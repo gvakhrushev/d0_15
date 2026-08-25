@@ -4,9 +4,9 @@ _Generated from `CLAIM_TO_LEAN_MAP.csv` + on-disk artifacts by `tools/d0_score.p
 
 ## Headline
 
-- **Realized strength:** 8360 / 11107 (**75.3%** of track-fair max)
-- **Core spine:** 6560 / 9240 (headroom **2680** points to take every core claim to L5)
-- Claims: 634 active (636 total); integrity demotions: 0; duplicates: 0
+- **Realized strength:** 8836 / 11583 (**76.3%** of track-fair max)
+- **Core spine:** 6940 / 9620 (headroom **2680** points to take every core claim to L5)
+- Claims: 661 active (663 total); integrity demotions: 0; duplicates: 0
 
 ## Repository hygiene / refactor score
 
@@ -92,11 +92,11 @@ _Generated from `CLAIM_TO_LEAN_MAP.csv` + on-disk artifacts by `tools/d0_score.p
 
 | domain | n | realized | max | core headroom |
 |---|--:|--:|--:|--:|
-| formal_core | 370 | 5438 | 6621 | 1143 |
+| formal_core | 392 | 5822 | 7005 | 1143 |
 | frontier | 62 | 284 | 1240 | 956 |
 | cosmology | 50 | 752 | 930 | 178 |
 | smooth_geometry | 41 | 517 | 678 | 152 |
-| empirical_passport | 39 | 418 | 571 | 144 |
+| empirical_passport | 44 | 510 | 663 | 144 |
 | spectral_action | 11 | 143 | 195 | 52 |
 | gauge_bridge | 50 | 685 | 724 | 39 |
 | rg | 7 | 93 | 113 | 16 |
@@ -108,16 +108,16 @@ _Generated from `CLAIM_TO_LEAN_MAP.csv` + on-disk artifacts by `tools/d0_score.p
 
 | book | n | realized | max | core headroom |
 |---|--:|--:|--:|--:|
-| BOOK_04 | 112 | 1436 | 1942 | 486 |
+| BOOK_04 | 123 | 1624 | 2130 | 486 |
 | BOOK_08 | 87 | 1159 | 1563 | 395 |
-| BOOK_02 | 85 | 1038 | 1384 | 336 |
+| BOOK_02 | 87 | 1078 | 1424 | 336 |
 | BOOK_07 | 73 | 947 | 1253 | 292 |
-| BOOK_01 | 59 | 848 | 1104 | 256 |
+| BOOK_01 | 60 | 868 | 1124 | 256 |
 | BOOK_06 | 45 | 547 | 776 | 224 |
 | BOOK_05 | 31 | 384 | 555 | 171 |
 | BOOK_01/02 | 15 | 284 | 284 | 0 |
+| BOOK_00/01 | 17 | 266 | 292 | 26 |
 | BOOK_00 | 12 | 145 | 222 | 77 |
-| BOOK_00/01 | 9 | 122 | 148 | 26 |
 | BOOK_07/08 | 9 | 96 | 163 | 62 |
 | BOOK_05/06 | 6 | 96 | 96 | 0 |
 | BOOK_03 | 7 | 82 | 90 | 8 |
@@ -125,11 +125,12 @@ _Generated from `CLAIM_TO_LEAN_MAP.csv` + on-disk artifacts by `tools/d0_score.p
 | BOOK_06/07 | 4 | 80 | 80 | 0 |
 | BOOK_01/04 | 3 | 60 | 60 | 0 |
 | BOOK_01/03 | 3 | 60 | 60 | 0 |
+| BOOK_02/04 | 4 | 58 | 71 | 13 |
 | BOOK_04/08 | 7 | 52 | 140 | 88 |
 | METROLOGY | 5 | 51 | 100 | 49 |
+| BOOK_02/04/08 | 3 | 44 | 44 | 0 |
 | BOOK_06/08 | 4 | 41 | 80 | 39 |
 | BOOK_02/03 | 2 | 40 | 40 | 0 |
-| BOOK_02/04 | 3 | 38 | 51 | 13 |
 | D0_OPERATOR_BRIDGE_TRIPLE_CLOSURE | 3 | 33 | 33 | 0 |
 | BOOK_05/08 | 2 | 32 | 32 | 0 |
 | Lean formalization | 2 | 31 | 31 | 0 |
@@ -154,11 +155,12 @@ _Generated from `CLAIM_TO_LEAN_MAP.csv` + on-disk artifacts by `tools/d0_score.p
 | BOOK_00/07 | 1 | 20 | 20 | 0 |
 | BOOK_03/04 | 1 | 20 | 20 | 0 |
 | BOOK_00/06 | 1 | 20 | 20 | 0 |
+| BOOK_02/04/07/08 | 1 | 20 | 20 | 0 |
 | BOOK_04/05 | 2 | 18 | 18 | 0 |
 | BOOK_06/01 | 2 | 14 | 40 | 26 |
 | BOOK_04/07 | 2 | 13 | 31 | 18 |
 | BOOK_02/04/05/06/07 | 1 | 12 | 12 | 0 |
-| BOOK_02/04/08 | 1 | 12 | 12 | 0 |
+| BOOK_01/03/04/07 | 1 | 12 | 12 | 0 |
 | BOOK_00/08 | 1 | 11 | 11 | 0 |
 | BOOK_01/03/06/07/08 | 1 | 11 | 11 | 0 |
 | BOOK_04/05/08 | 1 | 7 | 7 | 0 |

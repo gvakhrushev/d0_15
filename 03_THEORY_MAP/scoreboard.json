@@ -19,22 +19,22 @@
     }
   },
   "totals": {
-    "realized": 8360,
-    "track_fair_max": 11107,
-    "pct_strength": 75.3,
-    "core_realized": 6560,
-    "core_potential": 9240,
+    "realized": 8836,
+    "track_fair_max": 11583,
+    "pct_strength": 76.3,
+    "core_realized": 6940,
+    "core_potential": 9620,
     "core_headroom": 2680,
-    "n_claims": 636,
-    "n_active": 634,
+    "n_claims": 663,
+    "n_active": 661,
     "duplicates": [],
     "integrity_demotions": 0
   },
   "by_domain": {
     "formal_core": {
-      "n": 370,
-      "realized": 5438,
-      "max": 6621,
+      "n": 392,
+      "realized": 5822,
+      "max": 7005,
       "core_headroom": 1143
     },
     "smooth_geometry": {
@@ -44,9 +44,9 @@
       "core_headroom": 152
     },
     "empirical_passport": {
-      "n": 39,
-      "realized": 418,
-      "max": 571,
+      "n": 44,
+      "realized": 510,
+      "max": 663,
       "core_headroom": 144
     },
     "gauge_bridge": {
@@ -118,9 +118,9 @@
       "core_headroom": 0
     },
     "BOOK_04": {
-      "n": 112,
-      "realized": 1436,
-      "max": 1942,
+      "n": 123,
+      "realized": 1624,
+      "max": 2130,
       "core_headroom": 486
     },
     "BOOK_02/08": {
@@ -130,9 +130,9 @@
       "core_headroom": 0
     },
     "BOOK_02": {
-      "n": 85,
-      "realized": 1038,
-      "max": 1384,
+      "n": 87,
+      "realized": 1078,
+      "max": 1424,
       "core_headroom": 336
     },
     "BOOK_08": {
@@ -154,9 +154,9 @@
       "core_headroom": 0
     },
     "BOOK_01": {
-      "n": 59,
-      "realized": 848,
-      "max": 1104,
+      "n": 60,
+      "realized": 868,
+      "max": 1124,
       "core_headroom": 256
     },
     "BOOK_05": {
@@ -178,9 +178,9 @@
       "core_headroom": 0
     },
     "BOOK_02/04": {
-      "n": 3,
-      "realized": 38,
-      "max": 51,
+      "n": 4,
+      "realized": 58,
+      "max": 71,
       "core_headroom": 13
     },
     "BOOK_06/07": {
@@ -292,9 +292,9 @@
       "core_headroom": 0
     },
     "BOOK_00/01": {
-      "n": 9,
-      "realized": 122,
-      "max": 148,
+      "n": 17,
+      "realized": 266,
+      "max": 292,
       "core_headroom": 26
     },
     "BOOK_00/01/02/04/05/06": {
@@ -334,9 +334,9 @@
       "core_headroom": 0
     },
     "BOOK_02/04/08": {
-      "n": 1,
-      "realized": 12,
-      "max": 12,
+      "n": 3,
+      "realized": 44,
+      "max": 44,
       "core_headroom": 0
     },
     "BOOK_02/05": {
@@ -454,6 +454,18 @@
       "core_headroom": 0
     },
     "BOOK_00/06": {
+      "n": 1,
+      "realized": 20,
+      "max": 20,
+      "core_headroom": 0
+    },
+    "BOOK_01/03/04/07": {
+      "n": 1,
+      "realized": 12,
+      "max": 12,
+      "core_headroom": 0
+    },
+    "BOOK_02/04/07/08": {
       "n": 1,
       "realized": 20,
       "max": 20,
@@ -8465,6 +8477,20 @@
       "integrity_flag": null
     },
     {
+      "claim_id": "D0-M1-CLASS-ADMISSIBILITY-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_00/01",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
       "claim_id": "D0-HYDRO-NO-BLOWUP-KAPPA-001",
       "track": "CORE",
       "level": 5,
@@ -12427,6 +12453,104 @@
       "integrity_flag": null
     },
     {
+      "claim_id": "D0-DETECTION-SCENE-BOUND-EQUIVALENCE-001",
+      "track": "NO_GO",
+      "level": 4,
+      "level_name": "LEAN_PROVED",
+      "score": 12,
+      "ceiling": 12,
+      "release_status": "NO-GO",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_00/01",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-DETECTOR-CATALOGUE-FREEDOM-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_00/01",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-DETECTOR-M1-PREDICATE-BOUNDARY-001",
+      "track": "NO_GO",
+      "level": 4,
+      "level_name": "LEAN_PROVED",
+      "score": 12,
+      "ceiling": 12,
+      "release_status": "NO-GO",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_00/01",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-DETECTOR-LAYER-EQUIVALENCE-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_00/01",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-TYPED-DETECTOR-PRIMITIVE-EXHAUSTION-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_00/01",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-DETECTOR-M1-CLASS-REPRESENTATION-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_00/01",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-CONCRETE-PHYSICAL-DETECTOR-REPRESENTATION-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_00/01",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
       "claim_id": "D0-PORT-GOLDEN-SPLIT-BRIDGE-001",
       "track": "CORE",
       "level": 1,
@@ -13127,6 +13251,160 @@
       "integrity_flag": null
     },
     {
+      "claim_id": "D0-YUKAWA-QUALITATIVE-SELECTOR-NOGO-001",
+      "track": "NO_GO",
+      "level": 4,
+      "level_name": "LEAN_PROVED",
+      "score": 12,
+      "ceiling": 12,
+      "release_status": "NO-GO",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-YUKAWA-SPECTRAL-FIBER-LADDER-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-TRANSPORT-ROOT-LABELING-CANONICAL-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "empirical_passport",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-MASS-SECTOR-ORIENTATION-BIT-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "empirical_passport",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-GENERATION-ROOT-ORDER-BRIDGE-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "empirical_passport",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-CHARGED-LEPTON-SHELL-BRIDGE-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "empirical_passport",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-MASS-SECTOR-METRIC-UNDERDETERMINATION-001",
+      "track": "NO_GO",
+      "level": 4,
+      "level_name": "LEAN_PROVED",
+      "score": 12,
+      "ceiling": 12,
+      "release_status": "NO-GO",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-MASS-SECTOR-COMPLETION-NOGO-001",
+      "track": "NO_GO",
+      "level": 4,
+      "level_name": "LEAN_PROVED",
+      "score": 12,
+      "ceiling": 12,
+      "release_status": "NO-GO",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-AFFINE-SHELL-READOUT-NOGO-001",
+      "track": "NO_GO",
+      "level": 4,
+      "level_name": "LEAN_PROVED",
+      "score": 12,
+      "ceiling": 12,
+      "release_status": "NO-GO",
+      "lean_status": "LEAN_PROVED",
+      "domain": "empirical_passport",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-CANONICAL-PUISEUX-SHELL-TRANSFER-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-PUISEUX-TRANSFER-SATURATION-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_04",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
       "claim_id": "D0-SEAM-CROSSING-WEIGHT-001",
       "track": "CORE",
       "level": 5,
@@ -13165,6 +13443,34 @@
       "lean_status": "PYTHON_CERTIFIED",
       "domain": "spectral_action",
       "book": "BOOK_07",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-EDGE359-SCENE-SELECTION-NOGO-001",
+      "track": "NO_GO",
+      "level": 4,
+      "level_name": "LEAN_PROVED",
+      "score": 12,
+      "ceiling": 12,
+      "release_status": "NO-GO",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_01/03/04/07",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-SCENE-INVARIANT-OVERDETERMINATION-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_01",
       "leverage": 0,
       "integrity_flag": null
     },
@@ -13277,6 +13583,90 @@
       "lean_status": "LEAN_PROVED",
       "domain": "formal_core",
       "book": "BOOK_00",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-SECTOR-FIELD-INDEPENDENCE-001",
+      "track": "NO_GO",
+      "level": 4,
+      "level_name": "LEAN_PROVED",
+      "score": 12,
+      "ceiling": 12,
+      "release_status": "NO-GO",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_02/04/08",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-SECTOR-GALOIS-CLOSURE-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_02/04/08",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-FIVE-SECTOR-FIELD-LEDGER-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_02/04/07/08",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-TRANSPORT-CUBIC-GALOIS-CONFINEMENT-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_02",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-TRANSPORT-CUBIC-GALOIS-S3-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_02",
+      "leverage": 0,
+      "integrity_flag": null
+    },
+    {
+      "claim_id": "D0-SEAM-RETURN-ADDRESS-RIGIDITY-001",
+      "track": "CORE",
+      "level": 5,
+      "level_name": "CORE_FORMALIZED",
+      "score": 20,
+      "ceiling": 20,
+      "release_status": "CORE-FORMALIZED",
+      "lean_status": "LEAN_PROVED",
+      "domain": "formal_core",
+      "book": "BOOK_02/04",
       "leverage": 0,
       "integrity_flag": null
     }
