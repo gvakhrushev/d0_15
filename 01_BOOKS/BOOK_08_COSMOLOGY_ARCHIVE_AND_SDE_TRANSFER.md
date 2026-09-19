@@ -1349,7 +1349,13 @@ The internal cosmology chain is machine-owned where closed, with every remaining
 In `D0.Cosmology.FiedlerHodgeProjection`, the ontological cause of the smoothing arbitrariness is resolved: continuous Gaussian smoothing $e^{-u\lambda}$ artificially mixes distinct combinatorial eigenspaces.
 1. Projecting the SDE relaxation via the canonical Hodge spectral projector $\Pi_{\le \lambda_2}$ isolates the lowest connected Fiedler mode $\lambda_{\mathrm{Fiedler}} = 20$ (multiplicity 12).
 2. The projected tilt $n_{\mathrm{eff}} - 1 = (k/P)P'(k)$ is proven strictly invariant under any overall kernel weighting $w > 0$ (`fiedler_tilt_kernel_invariant`).
-3. At the canonical freeze-out scale $k_*^2 = \lambda_2 = 20$, the tilt evaluates to the exact rational integer $-1$ (`fiedler_freezeout_tilt_exact`), eliminating arbitrary smoothing width dependencies.## 08.50 Orbit-averaged trace expansion
+3. At the canonical freeze-out scale $k_*^2 = \lambda_2 = 20$, the tilt evaluates to the exact rational integer $-1$ (`fiedler_freezeout_tilt_exact`), eliminating arbitrary smoothing width dependencies.
+
+**[SymTFT smoothing underdetermination no-go (`D0-SYMTFT-SMOOTHING-UNDERDETERMINATION-NOGO-001`)].**
+The conjectural Fibonacci SymTFT candidate saddle $u^* = \frac{1}{\lambda_2} \ln(d_\tau^2 / \mathcal{D}^2) = \frac{1}{20} \ln\frac{\varphi^2}{1 + \varphi^2}$ fails to force $n_s$ internally (`D0.Cosmology.SymTFTSmoothingNoGo`):
+1. In the Fibonacci category the quantum dimension ratio $\rho = d_\tau^2 / (1 + d_\tau^2) < 1$ is strictly less than 1 (`symtft_ratio_lt_one`), yielding a formally negative diffusion parameter $u^* < 0$.
+2. Even if $u$ is fixed by an ad-hoc normalization, the tilt strictly varies with the evaluation wavenumber $k$ between $k=1$ and $k=2$ (`tilt_k_underdetermined_at_fixed_weights`).
+3. Without a coupled joint variational functional $F(k, u)$ whose saddle uniquely locks both $k$ and $u$, uncoupled category dimensions do not overcome the tilt maximality no-go `D0-CMB-CANONICAL-SMOOTHING-MAXIMALITY-NOGO-001`.## 08.50 Orbit-averaged trace expansion
 
 Cosmological expansion is the macroscopic orbit-average of completed terminal trace emissions. With
 

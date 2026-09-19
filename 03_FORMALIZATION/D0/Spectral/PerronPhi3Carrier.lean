@@ -220,4 +220,22 @@ theorem perron_phi3_carrier_owner :
   · rw [← log_alpha_eq]; exact normLog_tendsto
   · intro c; rw [← log_alpha_eq]; exact logCesaroPhi3_tendsto c
 
+/-- **Structural Criticality (Independent of Normalization):**
+Any nonzero level constant `c ≠ 0` yields a strictly nonzero Dixmier trace coefficient,
+establishing that the φ³-carrier lies on the critical L^{1,∞} line without tuning `c`. -/
+theorem perron_phi3_structural_criticality (c : ℝ) (hc : c ≠ 0) :
+    c / (3 * Real.log phi) ≠ 0 := by
+  have hlog : 3 * Real.log phi = Real.log alpha := log_alpha_eq.symm
+  rw [hlog]
+  exact dixmier_coefficient_ne_zero hc
+
+/-- **Calibration Boundary Guard:**
+The convergence to `μ₂` when setting `c = c₂` is a calibrated normalization identity
+because `c₂ := μ₂ · log α`. It demonstrates the existence of a level constant realizing `μ₂`,
+but does NOT constitute an internal derivation of `μ₂` or `α` from the carrier. -/
+theorem perron_phi3_calibration_is_normalized (c : ℝ) (h : c = mu2 * Real.log alpha) :
+    c / Real.log alpha = mu2 := by
+  rw [h]
+  exact mul_div_cancel_right₀ mu2 (ne_of_gt log_alpha_pos)
+
 end D0.Spectral.PerronPhi3Carrier

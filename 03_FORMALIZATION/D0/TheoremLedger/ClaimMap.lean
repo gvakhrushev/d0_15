@@ -1136,15 +1136,15 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-LUCAS-MUON-ELECTRON-RATIO-001", moduleName := "D0.Matter.LucasMuonElectronRatio",
       theoremName := "phi_inv_sq;lucasRatio_eq;lucasRatio_interval;lucasRatio_pdg_defect;lucasRatio_algebraic;lucas_muon_electron_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-PERRON-PHI3-CARRIER-OWNER-001", moduleName := "D0.Spectral.PerronPhi3Carrier",
-      theoremName := "carrier_not_trace_class;normLog_tendsto;logCesaroPhi3_tendsto;dixmier_coefficient_ne_zero;logCesaroPhi3_c2_tendsto_mu2;carrier_vs_present_core;perron_phi3_carrier_owner", status := ClaimStatus.leanCoreProved },
+      theoremName := "carrier_not_trace_class;normLog_tendsto;logCesaroPhi3_tendsto;dixmier_coefficient_ne_zero;logCesaroPhi3_c2_tendsto_mu2;carrier_vs_present_core;perron_phi3_carrier_owner;perron_phi3_structural_criticality;perron_phi3_calibration_is_normalized", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-SEDENIONS-THREE-GENERATIONS-001", moduleName := "D0.Algebra.Sedenions",
-      theoremName := "octonion_branch_card;branch_generation_bijective;s3_cycle_order3;s3_swap_order2;s3_action_transitive;sedenion_cayley_dickson_dim;octonion_subalgebra_intersection_dim;sedenion_three_generation_forcing", status := ClaimStatus.leanCoreProved },
+      theoremName := "octonion_branch_card;branch_generation_bijective;s3_cycle_order3;s3_swap_order2;s3_action_transitive;sedenion_cayley_dickson_dim;octonion_subalgebra_intersection_dim;octonion_branch_threeset_scaffold;bare_threeset_insufficient_for_sedenion_realization", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-ALBERT-JORDAN-BL-ELIMINATION-001", moduleName := "D0.Algebra.AlbertJordan",
       theoremName := "albert_algebra_dim_eq;e6_fundamental_eq_albert;majorana_charge_eq_two_b;majorana_invariance_forces_b_zero;majorana_singlet_forces_sm_hypercharge;albert_jordan_bl_elimination", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-SOLID-PHI-CYCLOTOMIC-TRACE-001", moduleName := "D0.Condensed.SolidPhi",
       theoremName := "ZPhi.toReal_zero;ZPhi.toReal_one;ZPhi.toReal_add;ZPhi.toReal_mul;mu2_pos;mu2_eq_frac;solid_phi_cyclotomic_trace_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-GROMOV-HAUSDORFF-DEQUARANTINE-001", moduleName := "D0.Bridge.GromovHausdorff",
-      theoremName := "quantum_ghp_cauchy_discharged;gromov_hausdorff_dequarantine_owner", status := ClaimStatus.leanCoreProved },
+      theoremName := "quantum_ghp_cauchy_discharged;gromov_hausdorff_dequarantine_owner;pseudometric_cauchy_not_propinquity", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-ALBERT-SM-GAUGE-PROJECTION-001", moduleName := "D0.Gauge.AlbertSMProjection",
       theoremName := "sm_gauge_dim_eq_twelve;sm_gauge_dim_le_f4;sm_factor_count_eq_three;albert_hypercharge_matches_weyl_generation;albert_sm_gauge_projection_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-FIEDLER-HODGE-PROJECTION-001", moduleName := "D0.Cosmology.FiedlerHodgeProjection",
@@ -1164,7 +1164,11 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-REPRESENTATION-AND-CIRCULATION-CANONICITY-001", moduleName := "D0.Synthesis.RepresentationAndCirculationCanonicity",
       theoremName := "admissible_grading_21;all_admissible_gradings_give_eight;nc_count_eight_m1_forced;circulation_ratio_invariant;representation_circulation_canonicity_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-SCENE-PATH-COMPOSITION-CANONICITY-001", moduleName := "D0.VNext2.ScenePathHistoryCanonicity",
-      theoremName := "composition_complete_eq_all_walks;nonBacktracking_not_composition_closed;immediate_return_cardinality;depth2_carrier_decomposition;directed_edges_are_level_one_histories;scene_path_composition_canonicity_owner", status := ClaimStatus.leanCoreProved }
+      theoremName := "composition_complete_eq_all_walks;nonBacktracking_not_composition_closed;immediate_return_cardinality;depth2_carrier_decomposition;directed_edges_are_level_one_histories;scene_path_composition_canonicity_owner", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-SYMTFT-SMOOTHING-UNDERDETERMINATION-NOGO-001", moduleName := "D0.Cosmology.SymTFTSmoothingNoGo",
+      theoremName := "total_dim_gt_tau_dim;symtft_ratio_lt_one;tilt_k_underdetermined_at_fixed_weights;symtft_smoothing_underdetermination_nogo", status := ClaimStatus.leanNoGoProved },
+    { claimId := "D0-SEDENION-D0-REPRESENTATION-FUNCTOR-001", moduleName := "D0.Algebra.Sedenions",
+      theoremName := "", status := ClaimStatus.openObligation }
   ]
 
 theorem claimMap_nonempty : claimMap ≠ [] := by

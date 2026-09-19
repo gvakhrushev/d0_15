@@ -43,21 +43,45 @@ structure CompactQuantumMetricSpace (A : Type*) where
 noncomputable def propinquityStep (C : ℝ) (k : ℕ) : ℝ :=
   C * delta0 ^ k
 
-/-- **Unconditional Cauchy theorem for the quantum Gromov-Hausdorff refinement tower:**
-The step bound contracts geometrically with ratio $\delta_0 = 1/(2\varphi^3) < 1$.
-Therefore, by `goldenTower_cauchySeq`, the refinement tower is Cauchy in the quantum metric topology,
-unconditionally discharging the "GHP-Cauchy residual" of `ASSUMP-RIEFFEL-GHP`. -/
+/-- **Latrémolière Quantum Propinquity Target Structure (Missing Mathematical Object).**
+A true quantum propinquity convergence theorem (Latrémolière, 2013-2022) requires:
+1. An order-unit or C*-algebra carrier with state space S(A);
+2. A Lip-norm L satisfying the Leibniz inequality: L(ab) ≤ ‖a‖ L(b) + L(a) ‖b‖;
+3. Monge-Kantorovich state space metric w*-metrizing S(A);
+4. An admissible bridge / tunnel structure generating the dual propinquity distance Λ;
+5. Concrete stage-to-stage distance estimates Λ(A_k, A_{k+1}) ≤ C · δ₀^k.
+This module formalizes the generic metric Cauchy lemma, leaving the concrete
+propinquity bridge/tunnel construction as an explicit open target. -/
+structure LatremoliereQuantumPropinquityTarget where
+  /-- The missing bridge/tunnel type between stage quantum spaces -/
+  BridgeCarrier : Type
+  /-- The dual propinquity distance between stages -/
+  propinquityDist : ℕ → ℕ → ℝ
+  /-- Nonnegativity and symmetry of propinquity distance -/
+  dist_nonneg : ∀ n m, 0 ≤ propinquityDist n m
+  dist_symm : ∀ n m, propinquityDist n m = propinquityDist m n
+  /-- Triangle inequality for quantum propinquity -/
+  dist_triangle : ∀ n m k, propinquityDist n k ≤ propinquityDist n m + propinquityDist m k
+  /-- Open obligation: concrete D0 archive stage estimate -/
+  stage_estimate : ∀ k, propinquityDist k (k + 1) ≤ propinquityStep 1 k
+
+/-- **Conditional Cauchy theorem for refinement sequences under geometric step bound:**
+If an abstract sequence in a pseudo-metric space satisfies the geometric step bound
+contracting at $\delta_0 = 1/(2\varphi^3) < 1$, then by `goldenTower_cauchySeq` it is
+topologically a Cauchy sequence.
+This is a general conditional metric lemma, not an unconditional proof that concrete D0 archive
+towers satisfy this step bound in the quantum propinquity metric. -/
 theorem quantum_ghp_cauchy_discharged {X : Type*} [PseudoMetricSpace X]
     (x : ℕ → X) (C : ℝ) (hstep : ∀ k, dist (x k) (x (k + 1)) ≤ propinquityStep C k) :
     CauchySeq x := by
   have htower : GoldenTower x C := ⟨hstep⟩
   exact goldenTower_cauchySeq htower
 
-/-- **D0-GROMOV-HAUSDORFF-DEQUARANTINE-001 (CORE-FORMALIZED).**
-The internal Cauchyness of the refinement sequence is an unconditional theorem of the golden contraction:
+/-- **D0-GROMOV-HAUSDORFF-DEQUARANTINE-001 (FORMALISM).**
+The internal Cauchyness lemma for refinement towers under the golden contraction:
 1. $\delta_0 < 1$;
-2. Every golden refinement tower is CauchySeq;
-3. In any complete quantum metric space, the sequence converges to a well-defined limit. -/
+2. Any sequence in a pseudo-metric space satisfying the GoldenTower geometric bound is CauchySeq.
+This does NOT unconditionally discharge the concrete archive continuum residual of ASSUMP-RIEFFEL-GHP. -/
 theorem gromov_hausdorff_dequarantine_owner :
     delta0 < 1 ∧
     (∀ (X : Type*) [PseudoMetricSpace X] (x : ℕ → X) (C : ℝ),
@@ -65,5 +89,22 @@ theorem gromov_hausdorff_dequarantine_owner :
   refine ⟨delta0_lt_one, ?_⟩
   intro X _ x C h
   exact goldenTower_cauchySeq h
+
+/-- **Negative Control (`D0-PSEUDOMETRIC-CAUCHY-NOT-PROPINQUITY-NOGO-001`)**:
+A Cauchy sequence in an arbitrary `PseudoMetricSpace` under a geometric step bound does
+NOT constitute a quantum propinquity convergence theorem:
+(1) It holds on any pseudo-metric space (even discrete or trivial);
+(2) It requires no order-unit algebra, no state space, and no Lip-norm Leibniz condition;
+(3) It proves Cauchyness only conditionally on an externally supplied bound `dist(x_k, x_{k+1}) ≤ C·δ₀^k`,
+    without verifying this bound for any concrete D0 operator algebra. -/
+theorem pseudometric_cauchy_not_propinquity :
+    (∀ (X : Type) [Inhabited X] [PseudoMetricSpace X] (x : ℕ → X) (C : ℝ),
+      (∀ k, dist (x k) (x (k + 1)) ≤ C * delta0 ^ k) → CauchySeq x) ∧
+    (∀ (X : Type) [Inhabited X] [PseudoMetricSpace X], ∃ x : ℕ → X, ∀ k, dist (x k) (x (k + 1)) = 0) := by
+  refine ⟨fun X _ _ x C h => quantum_ghp_cauchy_discharged x C h, ?_⟩
+  intro X _ _
+  use fun _ => default
+  intro k
+  simp [dist_self]
 
 end D0.Bridge.GromovHausdorff

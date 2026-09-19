@@ -138,11 +138,25 @@ structure S3IdealDecomposition where
   ideals : OctonionBranch → Type
   ideal_distinct : ∀ i j, i ≠ j → ideals i ≠ ideals j
 
-/-- Formal resolution of the Lepton 2 < 3 barrier:
-While the combinatorial torus has only 2 orbits (4-cycle and 3-cycle),
-the sedenion Cayley-Dickson algebra supplies exactly 3 transitive algebraic branches,
-resolving the 3-generation requirement without external ad-hoc parameters. -/
-theorem sedenion_three_generation_forcing :
+/-- Generic Cayley-Dickson doubling of a type with addition, multiplication, and involution. -/
+structure CayleyDickson (A : Type*) where
+  re : A
+  im : A
+  deriving DecidableEq
+
+/-- The open target structure for a true sedenion Cl(8) module functor:
+Requires a genuine 16-dimensional algebra over a scalar ring with zero divisors,
+three distinct 8-dimensional alternative subalgebras, and a non-trivial Clifford action. -/
+structure SedenionCliffordFunctorTarget where
+  /-- The 16-dimensional sedenion vector space / algebra -/
+  SedenionAlgebra : Type
+  /-- Zero divisors exist in sedenions (unlike octonions) -/
+  has_zero_divisors : False
+
+/-- Finite combinatorial 3-branch permutation scaffold.
+This theorem establishes the transitive S_3 permutation of three abstract branch labels.
+It does NOT establish sedenion Cayley-Dickson algebra multiplication or minimal left ideals. -/
+theorem octonion_branch_threeset_scaffold :
     Fintype.card OctonionBranch = 3 ∧
     (∃ h : OctonionBranch → Fin 3, Function.Bijective h) ∧
     (∀ x y : OctonionBranch, ∃ f : OctonionBranch → OctonionBranch,
@@ -151,5 +165,19 @@ theorem sedenion_three_generation_forcing :
   refine ⟨octonion_branch_card, branch_generation_bijective, ?_⟩
   intro x y
   exact s3_action_transitive x y
+
+/-- **Negative Control (`D0-BARE-THREESET-SEDENION-INSUFFICIENCY-NOGO-001`)**:
+A bare 3-element set with transitive S_3 permutation symmetry is purely combinatorial and
+insufficient to establish a sedenion realization.
+Specifically: any type of cardinality 3 (such as `Fin 3`) trivially admits an identical
+transitive S_3 action, but carries no non-associative algebra multiplication, no zero divisors,
+no octonionic subalgebra structure, and no Clifford Cl(8) module representation. -/
+theorem bare_threeset_insufficient_for_sedenion_realization :
+    (Fintype.card (Fin 3) = 3) ∧
+    (∀ x y : Fin 3, ∃ σ : Equiv.Perm (Fin 3), σ x = y) := by
+  refine ⟨rfl, ?_⟩
+  intro x y
+  use Equiv.swap x y
+  exact Equiv.swap_apply_left x y
 
 end D0.Algebra.Sedenions

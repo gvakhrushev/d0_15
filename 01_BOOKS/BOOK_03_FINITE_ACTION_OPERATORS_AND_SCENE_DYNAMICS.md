@@ -860,7 +860,8 @@ In `D0-PERRON-PHI3-CARRIER-OWNER-001` (`D0.Spectral.PerronPhi3Carrier`), the mat
 - `carrier_not_trace_class`: the partial sums are unbounded for any positive step weight $c > 0$;
 - `normLog_tendsto`: the normalized logarithmic level count satisfies $\frac{\ln(1 + M_K)}{K + 1} \to 3 \ln \varphi = \ln \alpha$;
 - `logCesaroPhi3_tendsto`: the log-Cesàro ratio converges rigorously to $c / (3 \ln \varphi) \ne 0$;
-- `logCesaroPhi3_c2_tendsto_mu2`: under the canonical capacity calibration $c_2 = 3 \mu_2 \ln \varphi$, the limit converges exactly to $\mu_2 = 12288/5$, proving that the $\varphi^3$ growth rate is the unique algebraic structure capable of landing on the Dixmier critical line and matching the moment $\mu_2$.
+- `perron_phi3_structural_criticality`: for any $c \ne 0$, the Dixmier trace coefficient is non-vanishing, establishing structural criticality;
+- `logCesaroPhi3_c2_tendsto_mu2` / `perron_phi3_calibration_is_normalized`: under the calibrated level constant $c_2 = 3 \mu_2 \ln \varphi$, the limit converges to $\mu_2 = 12288/5$. This proves that the $\varphi^3$ growth rate is structurally compatible with landing on the Dixmier critical line, while the internal derivation of $c$ remains an open residual (not a closed internal deduction of $\mu_2$).
 
 **[Solid $\mathbb{Z}[\varphi]^\blacksquare$ modules and cyclotomic trace representation (`D0-SOLID-PHI-CYCLOTOMIC-TRACE-001`)].**
 In `D0.Condensed.SolidPhi`, the condensed mathematics of Clausen–Scholze and Efimov's large categories are applied to bypass the classical $\mathcal{L}^{1,\infty}$ divergence dilemma altogether:
