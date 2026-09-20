@@ -119,20 +119,35 @@ outcomes; the existence of sharper continuation targets does not reopen them.
 
 The A1/C1 research passes reduce one broad Level-II ambiguity into typed pieces:
 
-- the A1 compensator construction gives a genuine finite variational Ward identity on the unsigned endpoint-sum carrier;
-- C1 gives an explicit Euclidean H-equivariant isometric embedding from its 326-dimensional kernel into the 327-dimensional signed-current/Hodge kernel, with one canonical matter-only complement mode;
-- these two statements do **not** identify the unsigned Ward operator with the signed Hodge divergence.
+- the A1 compensator construction gives a genuine finite variational Ward identity on the
+  unsigned endpoint-sum carrier;
+- C1 gives an explicit Euclidean H-equivariant isometric embedding from its 326-dimensional
+  kernel into the 327-dimensional signed-current/Hodge kernel, with one canonical matter-only
+  complement mode;
+- these two statements do **not** identify the unsigned Ward operator with the signed Hodge
+  divergence.
 
-Accordingly, the former blocker "no common matter/gravity carrier map exists" is no longer the correct frontier description.
+A subsequent ownership audit closes the previously listed rho/metric sub-blocker for the
+currently owned scene action: `D0-SCENE-SPECTRAL-ACTION-001` is literally instantiated with
+the unit conformal weight `ρ1≡1`. Hence its A1 edge weight is `W=I`, exactly the Euclidean
+metric used by C1. The Perron profile remains a compatible optional weighted extension, not a
+required ownership bridge for this lane.
 
-The active residual is narrower:
+Accordingly, the former blocker "no common matter/gravity carrier map exists" and the later
+"prove A1 uses Perron rho" formulation are both no longer the correct frontier description.
+
+The active residual is now:
 
 1. formalize the explicit C1 map and projector in Lean;
-2. type the A1 vertex weight. The already-owned positive Perron profile would select the same C1 polar sign, but this use is not yet owned by A1;
-3. prove the source/action coupling across the map and classify the one-dimensional signed-current complement;
-4. determine whether the completed A1 action derives any nontrivial Poisson/TT kinetic operator (separate A-X research).
+2. prove typed source/action coupling across U and classify the one-dimensional signed-current
+   complement omega;
+3. determine whether the completed A1 action derives any nontrivial Poisson/TT kinetic operator
+   (separate A-X research).
 
-This is one coupled Level-II assembly blocker, not four independent theory failures.
+This remains one coupled Level-II assembly blocker, not three independent theory failures.
+A future decision to replace the owned unit-weight scene action by an inhomogeneously weighted
+scene action would create a new extension obligation; it must not be retroactively counted as
+an unresolved blocker of the present lane.
 
 ## 6. Stop rule
 
