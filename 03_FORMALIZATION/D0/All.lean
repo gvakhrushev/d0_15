@@ -350,6 +350,7 @@ import D0.Geometry.SceneActiveEigenvalues
 import D0.Geometry.SpatialCrossRoleFluxCanonicity
 import D0.Geometry.SpectralActionAdmissibility
 import D0.Geometry.SpectralActionLadder
+import D0.Geometry.StageTowerSelection
 import D0.Geometry.ToralCanonicalMarkovNoGo
 import D0.Geometry.ToralIntegralConjugacy
 import D0.Geometry.ToralLucasPeriodicSeed
