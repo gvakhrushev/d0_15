@@ -192,63 +192,74 @@ This correction strengthens the architecture by separating two operator types th
 
 The old blocker "there is no shared carrier map" is substantially reduced.
 
-The exact residual is now:
+### Metric compatibility: CLOSED for the currently owned scene spectral-action lane
 
-1. RHO OWNERSHIP / METRIC COMPATIBILITY.
-   A1's variational universal property uses the rho-weighted edge pairing, while the canonical U above is selected by the Euclidean edge metric. The already-owned Perron profile would give the same polar sign, but A1 has not yet been typed to that profile.
+A post-C1 ownership audit found a stronger existing fact than the conditional Perron route:
+the theorem-owned scene spectral action `D0-SCENE-SPECTRAL-ACTION-001` is instantiated in
+`D0.Synthesis.SceneSpectralAction` with the literal unit conformal weight
 
-   For zone-constant rho, the A_11 overlap sign is controlled by
+`ρ1(i)=1`
 
-   sign(13 rho_9 - 9 rho_13).
+on all 33 scene vertices. Therefore, for the exact owned scene action,
 
-   It can flip and degenerates when
+`W_ij = 1/(ρ1_i ρ1_j)=1`
 
-   13 rho_9 = 9 rho_13.
+on every edge. The A1 weighted edge pairing is consequently exactly the Euclidean edge
+pairing used to define the C1 polar isometry U. No additional Perron-ownership theorem is
+required to identify the metrics in this already-owned scene-A2 lane.
 
-   Therefore the Euclidean polar U and the A1-weighted polar map are not automatically the same.
+The module now exports theorem-level guards:
 
-2. OPERATOR/SEMANTIC COUPLING.
-   A typed theorem must state how the A1 response is converted by U into the signed Hodge current carrier and how source/action pairings transform.
+- `ρ1_inverse_edge_weight_eq_one`;
+- `ρ1_c1_middle_polar_discriminant`, giving the exact A11 discriminant `13-9=4>0`.
 
-3. MATTER-ONLY COMPLEMENT.
+This resolves the former "prove A1 uses the owned Perron rho" blocker **for the current
+scene spectral-action owner**.
+
+The generic rho-weighted theory remains valuable as an extension. For any positive
+zone-constant rho, the A11 sign is still controlled by
+
+`sign(13 rho_9 - 9 rho_13)`.
+
+The canonical Perron profile also has positive sign and therefore supplies a compatible
+weighted extension, but choosing that weighted extension is a separate theory choice; it is
+not required to close metric compatibility of the existing unit-weight scene action.
+
+### Active C-track residual
+
+The remaining load-bearing pieces are now:
+
+1. OPERATOR/SEMANTIC COUPLING.
+   A typed theorem must state how the A1 response is converted by U into the signed Hodge
+   current carrier and how source/action pairings transform.
+
+2. MATTER-ONLY COMPLEMENT.
    The one-dimensional omega mode has no A1 preimage. The theory must either:
    - identify it as a genuine matter-only conserved mode;
    - constrain it away;
    - or couple it through additional structure.
 
-4. TT/GRAVITY DYNAMICS.
-   C1 supplies a carrier map, not a derivation of the existing TT wave operator or continuum Einstein dynamics.
+3. TT/GRAVITY DYNAMICS.
+   C1 supplies a carrier map, not a derivation of the existing TT wave operator or continuum
+   Einstein dynamics. This is the separate A-X question.
 
-## Metric residual sharpened by an existing owned Perron profile
+### Optional weighted extension: Perron profile
 
-The repository already owns a canonical normalized positive scene Perron profile in
-D0.VNext2.ScenePerronTraceCanonicity:
+The repository also owns the canonical normalized positive scene Perron profile in
+`D0.VNext2.ScenePerronTraceCanonicity`:
 
-rho_9  = 1/(sceneRho+9),
-rho_11 = 1/(sceneRho+11),
-rho_13 = 1/(sceneRho+13),
+`rho_9=1/(sceneRho+9)`,
+`rho_11=1/(sceneRho+11)`,
+`rho_13=1/(sceneRho+13)`,
 
-with sceneRho>0.
+with `sceneRho>0`. For this profile,
 
-For this profile,
+`13 rho_9 - 9 rho_13
+ = (4 sceneRho + 88)/((sceneRho+9)(sceneRho+13)) > 0`.
 
-13 rho_9 - 9 rho_13
- = (4 sceneRho + 88) / ((sceneRho+9)(sceneRho+13))
- > 0.
-
-Therefore, IF this owned Perron profile is the rho used by the A1 variational action,
-the rho-weighted polar sign on A_11 agrees with the Euclidean C1 polar sign and the
-explicit U above survives unchanged.
-
-A second natural but currently certificate-level choice, rho_i=deg(i), gives
-(rho_9,rho_11,rho_13)=(24,22,20) and likewise
-13*24-9*20=132>0.
-
-Do not collapse this conditional into an ownership claim. The exact remaining metric task is now:
-
-> type the rho used in A1 and prove it is the owned Perron profile (or another internally forced profile satisfying 13 rho_9 > 9 rho_13).
-
-Once that is done, the sign/degeneracy concern is discharged for the physical scene.
+Hence the weighted polar sign agrees with Euclidean C1 if a future weighted scene action is
+explicitly instantiated at this Perron profile. This is an extension theorem, not an ownership
+precondition for the present unit-weight scene action.
 
 ## Lean-ready theorem package
 
@@ -285,4 +296,4 @@ U^*U=I and UU^*=I-omega omega^T/42471.
 
 C1 may be promoted beyond FORMALISM only after the actual finite edge carrier, B_+, B_-, U and omega are typed in Lean and T1-T8 are proved.
 
-D0-HODGE-LINKS-001 remains a PROOF-TARGET until the rho-metric compatibility and typed matter/gravity coupling theorem are settled.
+D0-HODGE-LINKS-001 remains a PROOF-TARGET until the typed matter/gravity source/action coupling, omega-mode classification, and downstream dynamics are settled. Metric compatibility is already closed for the currently owned unit-weight scene spectral action.
