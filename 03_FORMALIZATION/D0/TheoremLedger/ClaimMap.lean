@@ -1284,7 +1284,7 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-ARCHIVE-ROLE-SIGNATURE-SEPARATION-001", moduleName := "D0.Geometry.ArchiveRoleEquivalence",
       theoremName := "roleRoleSigEquiv;role_signature_datum_independent", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-ARCHIVE-PRODUCT-SPECTRUM-CONVERGENCE-001", moduleName := "D0.Geometry.ArchiveProductSpectrumConvergence",
-      theoremName := "discrete_product_zero_mode;continuum_flat_zero_mode;heatTraceFactorizationPower_eq_card_role;archive_product_spectrum_convergence_owner", status := ClaimStatus.openObligation },
+      theoremName := "discrete_product_zero_mode;continuum_flat_zero_mode;single_mode_discrepancy_bound;product_spectrum_discrepancy_bound;heat_trace_factorization;archive_product_spectrum_convergence_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-ARCHIVE-NATURAL-TWISTED-DIRAC-OWNER-001", moduleName := "D0.Geometry.ArchiveNaturalTwistedDirac",
       theoremName := "mod_succ_ne_self;forward_adjoint_eq_neg_backward;archive_natural_twisted_dirac_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001", moduleName := "D0.Geometry.ArchiveConcreteSpectralPropinquity",
