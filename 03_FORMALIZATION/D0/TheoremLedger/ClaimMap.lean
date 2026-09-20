@@ -1154,7 +1154,7 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-CLIFFORD-THREE-INDEPENDENT-FAMILIES-001", moduleName := "D0.Algebra.CliffordThreeFamilies",
       theoremName := "disjoint_S1_S2;disjoint_S1_S3;disjoint_S2_S3;disjoint_S12_S3;semiSpinorCarrierDim_eq;semiSpinor_rank_additivity;three_families_linear_independent;clifford_three_independent_families_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-CLIFFORD-SINGLE-GAUGE-SECTOR-001", moduleName := "D0.Algebra.CliffordThreeFamilies",
-      theoremName := "clifford_single_gauge_sector_owner", status := ClaimStatus.openObligation },
+      theoremName := "color_generators_lie_bracket;weak_su2_bracket_t3_plus;weak_su2_bracket_t3_minus;weak_su2_bracket_plus_minus;hypercharge_commutes_color;commonScalarGauge_commutes_Ppsi;clifford_single_gauge_sector_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-GRAVITY-VARIATIONAL-CARRIER-AUDIT-001", moduleName := "D0.Gravity.VariationalCarrierAudit",
       theoremName := "raw_edge_variation_divergence_obstruction;laplacian_response_conserved;constant_scalar_shift_annihilates_traceless_variation;gravity_variational_carrier_audit_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-GRAVITY-VARIATIONAL-A2-TYPES-001", moduleName := "D0.Gravity.VariationalA2Types",
