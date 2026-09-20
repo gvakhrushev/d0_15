@@ -1157,6 +1157,8 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "clifford_single_gauge_sector_owner", status := ClaimStatus.openObligation },
     { claimId := "D0-GRAVITY-VARIATIONAL-CARRIER-AUDIT-001", moduleName := "D0.Gravity.VariationalCarrierAudit",
       theoremName := "raw_edge_variation_divergence_obstruction;laplacian_response_conserved;constant_scalar_shift_annihilates_traceless_variation;gravity_variational_carrier_audit_owner", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-GRAVITY-VARIATIONAL-A2-TYPES-001", moduleName := "D0.Gravity.VariationalA2Types",
+      theoremName := "raw_divergence_G_A2;two_L_M_conserved;completion_identity_two_L;variational_a2_types_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-CARRIER-CENSUS-001", moduleName := "D0.Geometry.PhysicalCarrierInventory",
       theoremName := "dim_c0_eq;dim_c1_eq;dim_c2_eq;hodge_c1_rank_nullity;hodge_c1_no_harmonic;euler_poincare_census;carrier_census_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-LOCAL-TICK-GAUGE-DISCRIMINATION-001", moduleName := "D0.Bridge.LocalTickGaugeDiscrimination",
