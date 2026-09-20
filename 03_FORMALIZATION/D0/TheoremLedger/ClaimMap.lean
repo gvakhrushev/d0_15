@@ -1171,6 +1171,8 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "scene_d1_d0_zero;orientation_reversal_pairing_invariant;scene_cochain_complex_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-TICK-GAUGE-SUBGROUP-001", moduleName := "D0.Bridge.TickGaugeSubgroup",
       theoremName := "GlobalScaleGroup.mul_left_inv;local_tick_ratio_scale_invariant;scale_orbit_differential_linear;tick_gauge_subgroup_owner", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-RADIAL-SYMMETRY-QUOTIENT-001", moduleName := "D0.Gravity.RadialSymmetryQuotient",
+      theoremName := "factor_is_radially_symmetric;radial_summation_reduction;non_invariant_fails_factorization;radial_symmetry_quotient_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-ALBERT-JORDAN-BL-ELIMINATION-001", moduleName := "D0.Algebra.AlbertJordan",
       theoremName := "albert_algebra_dim_eq;e6_fundamental_eq_albert;majorana_charge_eq_two_b;majorana_invariance_forces_b_zero;majorana_singlet_forces_sm_hypercharge;albert_jordan_bl_elimination", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-SOLID-PHI-CYCLOTOMIC-TRACE-001", moduleName := "D0.Condensed.SolidPhi",
