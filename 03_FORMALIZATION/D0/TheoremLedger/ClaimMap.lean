@@ -1161,6 +1161,8 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "dim_c0_eq;dim_c1_eq;dim_c2_eq;hodge_c1_rank_nullity;hodge_c1_no_harmonic;euler_poincare_census;carrier_census_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-LOCAL-TICK-GAUGE-DISCRIMINATION-001", moduleName := "D0.Bridge.LocalTickGaugeDiscrimination",
       theoremName := "global_tick_rescaling_is_gauge;local_inhomogeneous_tick_is_physical_field;local_tick_gauge_discrimination_owner", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-STAGE-TOWER-SELECTION-001", moduleName := "D0.Geometry.StageTowerSelection",
+      theoremName := "stage_fiber_growth;stage_mode_growth;stage_projection_surjective;stage_tower_selection_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-ALBERT-JORDAN-BL-ELIMINATION-001", moduleName := "D0.Algebra.AlbertJordan",
       theoremName := "albert_algebra_dim_eq;e6_fundamental_eq_albert;majorana_charge_eq_two_b;majorana_invariance_forces_b_zero;majorana_singlet_forces_sm_hypercharge;albert_jordan_bl_elimination", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-SOLID-PHI-CYCLOTOMIC-TRACE-001", moduleName := "D0.Condensed.SolidPhi",
