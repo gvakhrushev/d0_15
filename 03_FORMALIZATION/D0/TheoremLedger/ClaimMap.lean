@@ -1169,6 +1169,8 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "gauge_component_symmetric;gauge_component_annihilates_admissible;physical_gradient_represents_restricted_variation;laplacian_response_physical_gradient;gravity_constrained_variation_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-HODGE-CANONICAL-CORE-001", moduleName := "D0.Geometry.SceneCochainComplex",
       theoremName := "scene_d1_d0_zero;orientation_reversal_pairing_invariant;scene_cochain_complex_owner", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-TICK-GAUGE-SUBGROUP-001", moduleName := "D0.Bridge.TickGaugeSubgroup",
+      theoremName := "GlobalScaleGroup.mul_left_inv;local_tick_ratio_scale_invariant;scale_orbit_differential_linear;tick_gauge_subgroup_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-ALBERT-JORDAN-BL-ELIMINATION-001", moduleName := "D0.Algebra.AlbertJordan",
       theoremName := "albert_algebra_dim_eq;e6_fundamental_eq_albert;majorana_charge_eq_two_b;majorana_invariance_forces_b_zero;majorana_singlet_forces_sm_hypercharge;albert_jordan_bl_elimination", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-SOLID-PHI-CYCLOTOMIC-TRACE-001", moduleName := "D0.Condensed.SolidPhi",
