@@ -370,6 +370,7 @@ import D0.Gravity.HorizonJetAndBaryonPole
 import D0.Gravity.HorizonlessEchoDelay
 import D0.Gravity.LocalPressureCapacityDynamics
 import D0.Gravity.MacroEinsteinInterface
+import D0.Gravity.MeasureCovariation
 import D0.Gravity.MeasurementHorizonEquivalence
 import D0.Gravity.OpticalJetBackreaction
 import D0.Gravity.PageCurveFiniteRankOwner
