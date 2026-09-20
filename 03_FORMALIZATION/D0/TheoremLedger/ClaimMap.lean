@@ -891,6 +891,8 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "abstract_shift_commute_implies_diagonal_constant;commute_with_shift_step;shift_matrix_mul_left;shift_matrix_mul_right", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-GAP-W-WITNESS-PLUS-ONE-001", moduleName := "D0.Core.WitnessForcing;D0.Core.WRecArchitecture",
       theoremName := "card_base_forced_conditional;card_base_forced_wrec", status := ClaimStatus.leanBridgeAssumptionsExplicit },
+    { claimId := "D0-A2-COMPENSATOR-NOETHER-RESEARCH-001", moduleName := "D0.Gravity.A2CompensatorNoether",
+      theoremName := "row_divergence_is_shift_adjoint;S_ext_finite_shift_invariant;off_shell_noether_identity;nonneg_divRow_zero_implies_edge_zero;compensatorK_ker_eq_shiftJ_ker;compensated_w_unique;physical_response_row_divergence_zero;S_phys_gauge_invariant;S_phys_minimality;weighted_orthogonality_to_divergence_free;S_phys_envelope_first_order_pure;scene_incidence_rank_and_nullity;zone_constant_is_pure_gauge;zone_constant_projected_response_vanishes;a2_compensator_noether_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-CANONICAL-WITHIN-ZONE-SELECTOR-M1-NOGO-001", moduleName := "D0.Foundation.CanonicalSelectorNoGo",
       theoremName := "canonical_within_zone_selector_nogo", status := ClaimStatus.leanNoGoProved },
     { claimId := "D0-SCENE-DIM-EVEN-FIBONACCI-FORCING-001", moduleName := "D0.VNext2.SceneDimEvenFibonacci",
