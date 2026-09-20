@@ -360,6 +360,7 @@ import D0.Geometry.TorusShellAttachment
 import D0.Gravity.BlackHoleCapacityA4
 import D0.Gravity.BoundaryRelaxationSpectrum
 import D0.Gravity.CompactnessLimit
+import D0.Gravity.ConstrainedVariation
 import D0.Gravity.CriticalCollapseDSS
 import D0.Gravity.EntropicArchiveInterface
 import D0.Gravity.HorizonHumTransfer
