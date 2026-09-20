@@ -341,6 +341,7 @@ import D0.Geometry.HeatTraceEHProxy
 import D0.Geometry.HigherCurvatureSuppression
 import D0.Geometry.HurwitzRigidPhaseGenerator
 import D0.Geometry.LucasVoronoiMarkovPartition
+import D0.Geometry.MetricSpectralStage
 import D0.Geometry.PhaseReturnBranchCount
 import D0.Geometry.PhaseUnfoldingQuasicrystal
 import D0.Geometry.PhysicalCarrierInventory
