@@ -153,25 +153,41 @@ sign <v_+,v_->_rho = sign(13 rho_9 - 9 rho_13).
 
 This theorem must remain visible because it prevents silently replacing A1's rho-weighted pairing by the Euclidean pairing used to define U.
 
-## C1-T9 — canonical rho sign bridge
+## C1-T9 — owned scene metric bridge + optional weighted extension
 
-Import the owned scene Perron profile from D0.VNext2.ScenePerronTraceCanonicity.
+First import `D0.Synthesis.SceneSpectralAction`.
 
-Prove:
+For the currently owned scene spectral action, reuse/prove the literal unit-weight facts:
 
-13 * (1/(sceneRho+9)) - 9 * (1/(sceneRho+13)) > 0
+`ρ1(i)=1`,
 
-using sceneRho_pos.
+`1/(ρ1 i * ρ1 j)=1`,
 
-Conclude that the rho-weighted A_11 polar sign equals the Euclidean sign for this profile.
+and therefore the A1 edge pairing is exactly Euclidean.
 
-IMPORTANT: this theorem does not prove A1 uses that rho. Keep a separate typed hypothesis/bridge:
+Use the exported guards:
 
-A1VertexWeight = fullScenePerronVector
+- `ρ1_inverse_edge_weight_eq_one`;
+- `ρ1_c1_middle_polar_discriminant`.
 
-or the exact repository-equivalent statement.
+Conclude that, **for the owned `D0-SCENE-SPECTRAL-ACTION-001` lane**, the C1 Euclidean
+polar map U is already metric-compatible with A1. Do not require a theorem
+`A1VertexWeight = fullScenePerronVector` for this lane.
 
-If that ownership bridge is absent, leave it OPEN rather than silently substituting the Perron profile.
+Keep the generic rho sign theorem visible:
+
+`sign <v_+,v_->_rho = sign(13 rho_9 - 9 rho_13)`.
+
+As an optional weighted-extension theorem, import
+`D0.VNext2.ScenePerronTraceCanonicity` and prove
+
+`13 * (1/(sceneRho+9)) - 9 * (1/(sceneRho+13)) > 0`
+
+using `sceneRho_pos`. This shows that a future scene action explicitly instantiated at the
+owned Perron profile would choose the same A11 polar sign.
+
+Do not silently promote the Perron profile to the physical A1 weight; it is not needed for
+the current unit-weight scene owner.
 
 ## Negative controls
 
@@ -184,7 +200,7 @@ If that ownership bridge is absent, leave it OPEN rather than silently substitut
 
 After T1-T8:
 - create/upgrade a dedicated common-carrier LEAN_PROVED claim;
-- D0-HODGE-LINKS-001 must remain OPEN unless the rho-weighted metric compatibility and typed source/action coupling are also proved.
+- D0-HODGE-LINKS-001 must remain OPEN after metric compatibility: the current unit-weight scene action already matches the Euclidean C1 metric, but typed source/action coupling, omega classification, and TT/dynamical linkage are still required.
 
 ## Final report
 
@@ -193,7 +209,7 @@ Return:
 - theorem names T1-T8;
 - explicit U definition;
 - orientation convention;
-- rho-metric theorem;
+- unit-scene metric theorem and generic rho sign theorem;
 - negative controls;
 - claim status changes;
 - validate_repo.py;
