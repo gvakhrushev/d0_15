@@ -79,9 +79,9 @@ Core deliverables:
 4. explicit rank-10 correction U on block (11,13);
 5. omega=(13,-11,9), ||omega||^2=42471 and image complement theorem;
 6. U*U=I, UU*=I-omega omega^T/42471;
-7. rho-weighted sign theorem sign(13 rho_9 - 9 rho_13).
+7. owned scene metric bridge: D0.Synthesis.SceneSpectralAction has rho1≡1, hence W=I and the A1 pairing is exactly Euclidean; also keep the generic rho-weighted sign theorem sign(13 rho_9 - 9 rho_13) for optional weighted extensions.
 
-Semantic firewall: B_+ is Weyl/trace-like; B_- is signed current divergence. U is a carrier bridge, not a diffeomorphism or Bianchi identity.
+Semantic firewall: B_+ is Weyl/trace-like; B_- is signed current divergence. U is a carrier bridge, not a diffeomorphism or Bianchi identity. Do not make Perron-profile ownership a mandatory blocker for the already-owned unit-weight scene action.
 
 ## W-C1 — Derive the cochain census from the actual scene
 
