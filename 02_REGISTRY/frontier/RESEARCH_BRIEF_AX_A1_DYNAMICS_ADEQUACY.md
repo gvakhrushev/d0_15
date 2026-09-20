@@ -11,6 +11,32 @@ Do not search broadly.
 
 This is a finite linear-algebra / variational question. Return exact formulas, proofs/no-go statements, spectral calculations, and theorem-ready outputs.
 
+## Post-C1 mandatory override
+
+This brief predates the C1 common-carrier result. The following corrections override any older wording below.
+
+1. `B_+` is the unsigned endpoint-sum operator and `B_+^T xi` acts by
+   `xi_i+xi_j`. The A1 compensator identity is a Weyl/conformal/Stueckelberg Ward identity,
+   **not** a signed-current Bianchi identity.
+2. The signed current divergence is the separate oriented incidence `B_-`.
+3. C1 research already supplies the canonical Euclidean isometric embedding
+   `U : ker(B_+) -> ker(B_-)` with
+   `dim ker(B_+)=326`, `dim ker(B_-)=327`,
+   `im U = ker(B_-) ∩ omega^perp`,
+   `omega=(13,-11,9)`, and
+   `UU*=I-omega omega^T/42471`.
+4. The current theorem-owned scene spectral action is instantiated at
+   `D0.Synthesis.SceneSpectralAction.ρ1 ≡ 1`. Hence its A1 edge weight is exactly
+   `W=I`, so the A1 pairing is Euclidean and no Perron-ownership bridge is required
+   for this existing scene lane. Perron weighting is an optional extension.
+5. The adequacy test must therefore ask whether A1 **and its C1 transport** generate
+   genuine dispersion. In particular analyze `U H_+ U*` on `im U` and the
+   one-dimensional `omega` complement. An isometry must not be credited with creating
+   spectral dispersion that was absent before transport.
+
+Any later phrase in this file calling the A1 mechanism "Bianchi" should be read as the
+older pre-C1 terminology and must not be used in the final result.
+
 ## Why this task exists
 
 The A1 research pass found a genuine variational/Noether completion of the raw a2 response.
