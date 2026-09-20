@@ -1163,6 +1163,8 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "global_tick_rescaling_is_gauge;local_inhomogeneous_tick_is_physical_field;local_tick_gauge_discrimination_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-STAGE-TOWER-SELECTION-001", moduleName := "D0.Geometry.StageTowerSelection",
       theoremName := "stage_fiber_growth;stage_mode_growth;stage_projection_surjective;stage_tower_selection_owner", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-RADIAL-FINITE-SCAFFOLD-001", moduleName := "D0.Gravity.RadialFiniteScaffold",
+      theoremName := "compactness_nonneg;static_equilibrium_preserves_profile;perturbed_compactness_zero;compactness_scaling;radial_finite_scaffold_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-ALBERT-JORDAN-BL-ELIMINATION-001", moduleName := "D0.Algebra.AlbertJordan",
       theoremName := "albert_algebra_dim_eq;e6_fundamental_eq_albert;majorana_charge_eq_two_b;majorana_invariance_forces_b_zero;majorana_singlet_forces_sm_hypercharge;albert_jordan_bl_elimination", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-SOLID-PHI-CYCLOTOMIC-TRACE-001", moduleName := "D0.Condensed.SolidPhi",
