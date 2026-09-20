@@ -55,6 +55,7 @@ import D0.Bridge.SICalibrationBoundary
 import D0.Bridge.SICalibrationClosure
 import D0.Bridge.SmoothMetricBridge
 import D0.Bridge.TickGaugeLorentz
+import D0.Bridge.TickGaugeSubgroup
 import D0.Bridge.TomitaTakesakiBridge
 import D0.Bridge.VerlindeEntropicBridge
 import D0.CVFT.BoundaryRankLocalization
