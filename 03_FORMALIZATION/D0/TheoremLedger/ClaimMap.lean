@@ -1160,7 +1160,7 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-GRAVITY-VARIATIONAL-A2-TYPES-001", moduleName := "D0.Gravity.VariationalA2Types",
       theoremName := "raw_divergence_G_A2;two_L_M_conserved;completion_identity_two_L;variational_a2_types_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-CARRIER-CENSUS-001", moduleName := "D0.Geometry.PhysicalCarrierInventory",
-      theoremName := "dim_c0_eq;dim_c1_eq;dim_c2_eq;hodge_c1_rank_nullity;hodge_c1_no_harmonic;euler_poincare_census;carrier_census_owner", status := ClaimStatus.leanCoreProved },
+      theoremName := "derived_card_c0;derived_card_c1;derived_card_c2;derived_boundary1_rank;derived_boundary2_rank;derived_top_cycle_finrank;derived_first_homology_zero;carrier_census_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-LOCAL-TICK-GAUGE-DISCRIMINATION-001", moduleName := "D0.Bridge.LocalTickGaugeDiscrimination",
       theoremName := "global_tick_rescaling_is_gauge;local_inhomogeneous_tick_is_physical_field;local_tick_gauge_discrimination_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-STAGE-TOWER-SELECTION-001", moduleName := "D0.Geometry.StageTowerSelection",
