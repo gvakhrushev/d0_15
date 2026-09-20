@@ -1152,7 +1152,7 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-SEDENION-D0-REPRESENTATION-FUNCTOR-001", moduleName := "D0.Algebra.SedenionClifford8",
       theoremName := "clifford8_relations;clifford_monomial_tr_id;clifford_monomial_tr_zero;witt_car_aa;witt_car_adag_adag;witt_car_a_adag;sedenion_clifford8_car_generation_core", status := ClaimStatus.openObligation },
     { claimId := "D0-CLIFFORD-THREE-INDEPENDENT-FAMILIES-001", moduleName := "D0.Algebra.CliffordThreeFamilies",
-      theoremName := "semi_spinor_total_dim_eq;full_gen_total_dim_eq;vac_proj0_nonzero;clifford_three_independent_families_owner", status := ClaimStatus.openObligation },
+      theoremName := "disjoint_S1_S2;disjoint_S1_S3;disjoint_S2_S3;disjoint_S12_S3;semiSpinorCarrierDim_eq;semiSpinor_rank_additivity;three_families_linear_independent;clifford_three_independent_families_owner", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-CLIFFORD-SINGLE-GAUGE-SECTOR-001", moduleName := "D0.Algebra.CliffordThreeFamilies",
       theoremName := "clifford_single_gauge_sector_owner", status := ClaimStatus.openObligation },
     { claimId := "D0-GRAVITY-VARIATIONAL-CARRIER-AUDIT-001", moduleName := "D0.Gravity.VariationalCarrierAudit",
