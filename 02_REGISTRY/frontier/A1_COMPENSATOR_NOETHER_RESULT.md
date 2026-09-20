@@ -259,7 +259,7 @@ A1 is considered mathematically closed only after:
 1. A1-T1 through A1-T5 are Lean theorems on an actual typed edge carrier;
 2. the extended diagonal/Stueckelberg carrier is accepted as the physical/gauge completion rather
    than an arbitrary new field;
-3. the resulting G_phys is connected through the explicit C1 map U:ker(B_+)->ker(B_-) to the signed matter-current carrier, with the rho-vs-Euclidean metric compatibility proved rather than assumed;
+3. the resulting G_phys is connected through the explicit C1 map U:ker(B_+)->ker(B_-) to the signed matter-current carrier. For the currently owned scene spectral action this metric compatibility is already exact because D0.Synthesis.SceneSpectralAction uses the unit conformal weight rho1≡1 (hence W=I); any future inhomogeneously weighted scene extension must prove its own rho-vs-Euclidean compatibility;
 4. weak-field/TT reductions are derived from the same completed action.
 
 Until then this result is the preferred positive successor mechanism and a precise implementation target.
