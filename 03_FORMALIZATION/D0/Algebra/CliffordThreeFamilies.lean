@@ -291,23 +291,131 @@ theorem vac_proj0_nonzero :
     vacProj0 ≠ cmZero := by
   native_decide
 
+/-- Matrix commutator on CMat16: [A, B] = AB - BA. -/
+def cmComm (A B : CMat16) : CMat16 :=
+  cmAdd (cmMul A B) (cmScaleReal (-1) (cmMul B A))
+
 /-- SU(3) color generators T_a (a = 1..8) constructed from the Witt ladder bivectors
     T_{jk} ~ [A_j†, A_k] on the first 3 Witt pairs (j,k ∈ {0,1,2}). -/
 def colorBivector (j k : Fin 3) : CMat16 :=
   cmMul (wittAdag ⟨j.val, by omega⟩) (wittA ⟨k.val, by omega⟩)
 
-/-- U(1)_Y weak hypercharge generator proportional to the difference of lepton
-    and quark projectors (P_lept - (1/3) P_quark). -/
-def hyperchargeOp : CMat16 :=
-  let Nq := cmAdd (colorBivector 0 0) (cmAdd (colorBivector 1 1) (colorBivector 2 2))
-  let Nl := cmMul (wittAdag 3) (wittA 3)
-  cmAdd (cmScaleReal (-1) Nq) (cmScaleReal 3 Nl)
+/-- Exact Lie bracket relations for SU(3) color ladder bivectors:
+    [T_{jk}, T_{lm}] = 4 (δ_{kl} T_{jm} - δ_{jm} T_{lk}). -/
+theorem color_generators_lie_bracket :
+    ∀ (j k l m : Fin 3),
+      cmComm (colorBivector j k) (colorBivector l m) =
+        cmAdd
+          (if k = l then cmScaleReal 4 (colorBivector j m) else cmZero)
+          (if j = m then cmScaleReal (-4) (colorBivector l k) else cmZero) := by
+  native_decide
 
-/-- SU(2)_L weak isospin generators acting on the doublets. -/
+/-- SU(2)_L weak isospin raising generator T+ on the doublets. -/
+def weakPlus : CMat16 :=
+  cmMul (wittAdag 2) (wittA 1)
+
+/-- SU(2)_L weak isospin lowering generator T- on the doublets. -/
+def weakMinus : CMat16 :=
+  cmMul (wittAdag 1) (wittA 2)
+
+/-- SU(2)_L diagonal isospin generator T3 = A_2† A_2 - A_1† A_1. -/
 def weakT3 : CMat16 :=
   let N3 := cmMul (wittAdag 2) (wittA 2)
   let N2 := cmMul (wittAdag 1) (wittA 1)
   cmAdd N3 (cmScaleReal (-1) N2)
+
+/-- SU(2)_L commutation: [T3, T+] = 8 T+. -/
+theorem weak_su2_bracket_t3_plus :
+    cmComm weakT3 weakPlus = cmScaleReal 8 weakPlus := by
+  native_decide
+
+/-- SU(2)_L commutation: [T3, T-] = -8 T-. -/
+theorem weak_su2_bracket_t3_minus :
+    cmComm weakT3 weakMinus = cmScaleReal (-8) weakMinus := by
+  native_decide
+
+/-- SU(2)_L commutation: [T+, T-] = 4 T3. -/
+theorem weak_su2_bracket_plus_minus :
+    cmComm weakPlus weakMinus = cmScaleReal 4 weakT3 := by
+  native_decide
+
+/-- Quark number operator Nq = sum of color bivectors. -/
+def colorNumber : CMat16 :=
+  cmAdd (colorBivector 0 0) (cmAdd (colorBivector 1 1) (colorBivector 2 2))
+
+/-- Lepton number operator Nl = A_3† A_3. -/
+def leptonNumber : CMat16 :=
+  cmMul (wittAdag 3) (wittA 3)
+
+/-- U(1)_Y weak hypercharge generator proportional to the difference of lepton
+    and quark projectors (3 Nl - Nq). -/
+def hyperchargeOp : CMat16 :=
+  cmAdd (cmScaleReal (-1) colorNumber) (cmScaleReal 3 leptonNumber)
+
+/-- Weak hypercharge commutes with all SU(3) color generators: [Y, T_{jk}] = 0. -/
+theorem hypercharge_commutes_color :
+    ∀ (j k : Fin 3), cmComm hyperchargeOp (colorBivector j k) = cmZero := by
+  native_decide
+
+/-- Diagonal single-gauge action for a scalar/weight w on each generation subspace. -/
+def commonScalarGaugeAction (w : ℝ) : SemiSpinorCarrier →ₗ[ℝ] SemiSpinorCarrier where
+  toFun := fun v i => w * v i
+  map_add' := by intro x y; ext i; dsimp; ring
+  map_smul' := by intro c x; ext i; dsimp; ring
+
+/-- The common single gauge action commutes with the Brown order-three operator Ppsi:
+    Ppsi (T_w v) = T_w (Ppsi v). -/
+theorem commonScalarGauge_commutes_Ppsi (w : ℝ) (v : SemiSpinorCarrier) :
+    Ppsi (commonScalarGaugeAction w v) = commonScalarGaugeAction w (Ppsi v) := by
+  ext i
+  rfl
+
+/-- Common single gauge action preserves generation subspace S1. -/
+theorem commonScalarGauge_preserves_S1 (w : ℝ) (v : SemiSpinorCarrier) (hv : v ∈ S1) :
+    commonScalarGaugeAction w v ∈ S1 := by
+  intro i hi
+  dsimp [commonScalarGaugeAction]
+  rw [hv i hi, mul_zero]
+
+/-- Common single gauge action preserves generation subspace S2. -/
+theorem commonScalarGauge_preserves_S2 (w : ℝ) (v : SemiSpinorCarrier) (hv : v ∈ S2) :
+    commonScalarGaugeAction w v ∈ S2 := by
+  intro i hi
+  dsimp [commonScalarGaugeAction]
+  rw [hv i hi, mul_zero]
+
+/-- Common single gauge action preserves generation subspace S3. -/
+theorem commonScalarGauge_preserves_S3 (w : ℝ) (v : SemiSpinorCarrier) (hv : v ∈ S3) :
+    commonScalarGaugeAction w v ∈ S3 := by
+  intro i hi
+  dsimp [commonScalarGaugeAction]
+  rw [hv i hi, mul_zero]
+
+/-- Triplicated gauge action with independent weights w1, w2, w3 per generation. -/
+def triplicatedGaugeAction (w1 w2 w3 : ℝ) : SemiSpinorCarrier →ₗ[ℝ] SemiSpinorCarrier where
+  toFun := fun v i =>
+    if i.val < 8 then w1 * v i
+    else if i.val < 16 then w2 * v i
+    else w3 * v i
+  map_add' := by
+    intro x y; ext i; dsimp
+    split_ifs <;> ring
+  map_smul' := by
+    intro c x; ext i; dsimp
+    split_ifs <;> ring
+
+/-- Negative Control: Triplicated gauge couplings (w1 != w2) strictly break
+    Brown order-three intertwining: Ppsi (T v) != T (Ppsi v). -/
+theorem negative_control_triplicated_gauge_fails_intertwining :
+    ∃ (w1 w2 w3 : ℝ) (v : SemiSpinorCarrier),
+      Ppsi (triplicatedGaugeAction w1 w2 w3 v) ≠ triplicatedGaugeAction w1 w2 w3 (Ppsi v) := by
+  use 1, 0, 0
+  let v : SemiSpinorCarrier := fun i => if i.val = 0 then 1 else 0
+  use v
+  intro h
+  have h_val := congr_fun (congr_arg (fun f => f) h) ⟨8, by omega⟩
+  dsimp [Ppsi, triplicatedGaugeAction, shift16, v] at h_val
+  norm_num at h_val
 
 /-! ## 7. Master Packaging Theorems for Track B -/
 
@@ -340,10 +448,43 @@ theorem clifford_three_independent_families_owner :
 
 /-- **D0-CLIFFORD-SINGLE-GAUGE-SECTOR-001 (Owner)**:
 The Standard Model gauge algebra SU(3) × SU(2) × U(1) is realized on the Clifford carrier
-with exact Lie dimensions 8, 3, 1 (total 12) without triplication across families. -/
+with exact Lie dimensions 8, 3, 1 (total 12) without triplication across families:
+1. Exact Lie dimension partition: 8 + 3 + 1 = 12;
+2. Exact SU(3) color Lie bracket relations: [T_{jk}, T_{lm}] = 4 (δ_{kl} T_{jm} - δ_{jm} T_{lk});
+3. Exact SU(2)_L isospin brackets: [T3, T+] = 8 T+, [T3, T-] = -8 T-, [T+, T-] = 4 T3;
+4. Exact U(1)_Y weak hypercharge commutativity with all color generators: [Y, T_{jk}] = 0;
+5. Brown S3 intertwining: Ppsi T_w = T_w Ppsi for common gauge action across families;
+6. Generation preservation: T_w preserves S1, S2, and S3;
+7. Negative control: triplicated generation-dependent gauge coupling strictly breaks Brown S3 intertwining. -/
 theorem clifford_single_gauge_sector_owner :
     (8 + 3 + 1 = 12) ∧
-    (∀ j k : Fin 3, colorBivector j k = colorBivector j k) :=
-  ⟨by decide, fun j k => rfl⟩
+    (∀ (j k l m : Fin 3),
+      cmComm (colorBivector j k) (colorBivector l m) =
+        cmAdd
+          (if k = l then cmScaleReal 4 (colorBivector j m) else cmZero)
+          (if j = m then cmScaleReal (-4) (colorBivector l k) else cmZero)) ∧
+    (cmComm weakT3 weakPlus = cmScaleReal 8 weakPlus) ∧
+    (cmComm weakT3 weakMinus = cmScaleReal (-8) weakMinus) ∧
+    (cmComm weakPlus weakMinus = cmScaleReal 4 weakT3) ∧
+    (∀ (j k : Fin 3), cmComm hyperchargeOp (colorBivector j k) = cmZero) ∧
+    (∀ (w : ℝ) (v : SemiSpinorCarrier),
+      Ppsi (commonScalarGaugeAction w v) = commonScalarGaugeAction w (Ppsi v)) ∧
+    (∀ (w : ℝ) (v : SemiSpinorCarrier),
+      (v ∈ S1 → commonScalarGaugeAction w v ∈ S1) ∧
+      (v ∈ S2 → commonScalarGaugeAction w v ∈ S2) ∧
+      (v ∈ S3 → commonScalarGaugeAction w v ∈ S3)) ∧
+    (∃ (w1 w2 w3 : ℝ) (v : SemiSpinorCarrier),
+      Ppsi (triplicatedGaugeAction w1 w2 w3 v) ≠ triplicatedGaugeAction w1 w2 w3 (Ppsi v)) :=
+  ⟨by decide,
+   color_generators_lie_bracket,
+   weak_su2_bracket_t3_plus,
+   weak_su2_bracket_t3_minus,
+   weak_su2_bracket_plus_minus,
+   hypercharge_commutes_color,
+   commonScalarGauge_commutes_Ppsi,
+   fun w v => ⟨commonScalarGauge_preserves_S1 w v,
+               commonScalarGauge_preserves_S2 w v,
+               commonScalarGauge_preserves_S3 w v⟩,
+   negative_control_triplicated_gauge_fails_intertwining⟩
 
 end D0.Algebra.CliffordThreeFamilies
