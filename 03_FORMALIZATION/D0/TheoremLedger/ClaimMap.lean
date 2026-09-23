@@ -1402,7 +1402,9 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-CAR-OCCUPATION-PROJECTOR-001", moduleName := "D0.Geometry.ArchiveCARAssociativeEnvelope",
       theoremName := "occupationProjector_matrixUnit;carEnd_linear_span_misses_vacuum_projector;car_unital_envelope_dimension", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-CARTAN-LINK-SCOPED-NOGO-001", moduleName := "D0.Geometry.ArchiveCartanLinkNoGo",
-      theoremName := "centered_conjugation_distance_two_entry;centered_conjugation_not_elementary_link_tangent;flat_wilson_curvature_cannot_equal_centered_defect;sameFock_flat_links_square_entry", status := ClaimStatus.leanCoreProved }
+      theoremName := "centered_conjugation_distance_two_entry;centered_conjugation_not_elementary_link_tangent;flat_wilson_curvature_cannot_equal_centered_defect;sameFock_flat_links_square_entry", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-TYPED-ROLE-OPPOSITE-CUT-WELD-001", moduleName := "D0.Geometry.TypedSceneOppositeCut;D0.Geometry.TypedRoleOppositeCut;D0.Geometry.TypedTowerResidualClosure;D0.Representation.TypedRoleSceneAction",
+      theoremName := "typed_scene_opposite_cut_factorization;typed_role_cut_factorization;typed_role_residual_v9Summand_zero;typed_role_residual_roleSummand;typed_role_cut_rank_three;typed_role_residual_eq_zero_iff;balancedRole_finrank;typed_dyad_cut_factorization;typed_dyad_cut_rank_one;typed_omega8_cut_factorization;typed_omega8_cut_rank_seven;typed_tower_probe_residual_zero_iff_uniform_weights;role_sector_alone_does_not_force_uniform_weights;typedRoleOppositeCut_perm_equivariant;typed_role_weighted_incidence_perm_equivariant;balancedRole_basis_apply;roleSummand_landing_not_forced_by_cardinality;structuredBridge_transports_roleCut;role_summand_perm_ne_orientation_flip", status := ClaimStatus.leanCoreProved }
   ]
 
 theorem claimMap_nonempty : claimMap ≠ [] := by

@@ -123,6 +123,17 @@
       ],
       "exit_condition": "The nonlinear solder Gram flat tangent, Lorentz frame tangent algebra, literal archive spatial factor and A-invariant Hodge-square intertwiner are Lean-owned, validated, and submitted in one PR for CONTROL review, retaining the physical representation and constitutive boundaries.",
       "brief": "00_WORK/tasks/WRK-A4D-SOLDER-METRIC-HISTORY-SPATIAL-SPLIT.md"
+    },
+    {
+      "id": "WRK-TYPED-SCENE-ROLE-OPPOSITE-CUT-WELD",
+      "class": "WORKER",
+      "parent": "CTRL-GRAVITY-DYNAMICS-CLOSURE",
+      "state": "REVIEW",
+      "affected_claims": [
+        "D0-TYPED-ROLE-OPPOSITE-CUT-WELD-001"
+      ],
+      "exit_condition": "The typed opposite-cut weld on D0.V9, D0.V11, and D0.V13, the Role-cut rank 3, the algebraic uniform-weight locus of the three typed probes, and Perm Role equivariance are Lean-owned and submitted in one PR. A bare Fin 13 equivalence does not choose the Role image. Uniform weights are not an M1 theorem.",
+      "brief": "00_WORK/tasks/WRK-TYPED-SCENE-ROLE-OPPOSITE-CUT-WELD.md"
     }
   ]
 }
