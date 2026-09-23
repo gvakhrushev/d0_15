@@ -1398,11 +1398,19 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-FINITE-CHAIN-CURVATURE-001", moduleName := "D0.Geometry.ArchiveChainCurvature",
       theoremName := "transport_commutator_apply;curvature_gauge;curvature_eq_holonomy_defect;basedHolonomy_gauge;trivialLink_curvature_zero;nonabelian_curvature_nonzero;period_two_square_uses_both_slots", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-COEFFICIENT-COVARIANT-DIFFERENTIAL-001", moduleName := "D0.Geometry.ArchiveCovariantCubicalDifferential",
-      theoremName := "dConn_add;dConn_smul;dConn_raises_degree;dConn_radius_one;dConn_trivial_eq_dForward;dConn_gauge;cartanConn_comm_dConn", status := ClaimStatus.leanCoreProved },
+      theoremName := "dConn_add;dConn_smul;dConn_raises_degree;dConn_radius_one;dConn_trivial_eq_dForward;dConn_gauge;cartanConn_comm_dConn;dConn_sq_eq_curvature;dConn_sq_apply_eq_curvature;dConn_sq_zero_of_flat", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-CAR-OCCUPATION-PROJECTOR-001", moduleName := "D0.Geometry.ArchiveCARAssociativeEnvelope",
       theoremName := "occupationProjector_matrixUnit;carEnd_linear_span_misses_vacuum_projector;car_unital_envelope_dimension", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-CARTAN-LINK-SCOPED-NOGO-001", moduleName := "D0.Geometry.ArchiveCartanLinkNoGo",
-      theoremName := "centered_conjugation_distance_two_entry;centered_conjugation_not_elementary_link_tangent;flat_wilson_curvature_cannot_equal_centered_defect;sameFock_flat_links_square_entry", status := ClaimStatus.leanCoreProved }
+      theoremName := "centered_conjugation_distance_two_entry;centered_conjugation_not_elementary_link_tangent;flat_wilson_curvature_cannot_equal_centered_defect;sameFock_flat_links_square_entry", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-MOVING-GRADED-DIFFERENTIAL-001", moduleName := "D0.Geometry.ArchiveMovingDifferential",
+      theoremName := "movingDifferential_comp;movingDifferential_curvature;movingDifferential_preserves_sq_zero;movingDifferential_infinitesimal", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-PRIMAL-DUAL-MOVING-ACTION-001", moduleName := "D0.Geometry.ArchivePrimalDualMovingAction",
+      theoremName := "pairing_dualAction;dualAction_unique;dualAction_mul;dualAction_inv;dualAction_invTranspose;movingHodge_comp;movingHodge_eq_self_iff_fixed;fixedHodge_iff_bilinearStabilizer", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-PATH-HODGE-STABILIZER-001", moduleName := "D0.Geometry.A4DPathCovariantHodge",
+      theoremName := "pathDressing_eq_iff_relativeHolonomy_stabilizes;all_pathDressing_independent_iff_holonomy_subset_stabilizer;nontrivial_holonomy_can_preserve_seed;holonomy_outside_stabilizer_changes_dressing;fullScalarClosure_invariantBilinear_zero;flat_plaquettes_do_not_force_trivial_periods;pointwiseKernel_cannot_realize_staggeredTangent;periodTwo_centeredMetric_blind_oneFormTangent;flatFirstJet_extensions_not_unique", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-MOVING-D-PARENT-WARD-001", moduleName := "D0.Geometry.A4DPathWordParentWard",
+      theoremName := "mixedConstraint_transform;mixedAction_transform;mixedMovingConstraintVariation_covariant;mixedMovingPrimalDualWard_invariant;movingWard_specializes_fixedWard;frozenDifferential_movingWard_fails;physicalMovingWard_of_constitutiveAction;movingWard_keeps_independentFieldEuler", status := ClaimStatus.leanCoreProved }
   ]
 
 theorem claimMap_nonempty : claimMap ≠ [] := by

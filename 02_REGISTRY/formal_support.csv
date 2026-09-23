@@ -89,3 +89,7 @@ D0.Geometry.ArchiveCARAssociativeEnvelope,D0/Geometry/ArchiveCARAssociativeEnvel
 D0.Geometry.ArchiveCartanLinkNoGo,D0/Geometry/ArchiveCartanLinkNoGo.lean,EXPLICIT_SUPPORT,D0-CARTAN-LINK-SCOPED-NOGO-001
 D0.Geometry.A4DSolderMetricCompletion,D0/Geometry/A4DSolderMetricCompletion.lean,EXPLICIT_SUPPORT,D0-HODGE-LINKS-001
 D0.Geometry.ArchiveSpatialHistorySplit,D0/Geometry/ArchiveSpatialHistorySplit.lean,EXPLICIT_SUPPORT,D0-HODGE-LINKS-001
+D0.Geometry.ArchiveMovingDifferential,D0/Geometry/ArchiveMovingDifferential.lean,EXPLICIT_SUPPORT,02_REGISTRY/research/MEMO_A4D_MOVING_D_PARENT_WARD.md
+D0.Geometry.ArchivePrimalDualMovingAction,D0/Geometry/ArchivePrimalDualMovingAction.lean,EXPLICIT_SUPPORT,02_REGISTRY/research/MEMO_A4D_MOVING_D_PARENT_WARD.md
+D0.Geometry.A4DPathCovariantHodge,D0/Geometry/A4DPathCovariantHodge.lean,EXPLICIT_SUPPORT,02_REGISTRY/research/MEMO_A4D_MOVING_D_PARENT_WARD.md
+D0.Geometry.A4DPathWordParentWard,D0/Geometry/A4DPathWordParentWard.lean,EXPLICIT_SUPPORT,02_REGISTRY/research/MEMO_A4D_MOVING_D_PARENT_WARD.md
