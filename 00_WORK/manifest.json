@@ -148,6 +148,17 @@
       ],
       "exit_condition": "The typed opposite-cut weld on D0.V9, D0.V11, and D0.V13, the Role-cut rank 3, the algebraic uniform-weight locus of the three typed probes, and Perm Role equivariance are Lean-owned and submitted in one PR. A bare Fin 13 equivalence does not choose the Role image. Uniform weights are not an M1 theorem.",
       "brief": "00_WORK/tasks/WRK-TYPED-SCENE-ROLE-OPPOSITE-CUT-WELD.md"
+    },
+    {
+      "id": "WRK-A4D-AFFINE-CARTAN-PATH-ALGEBRA-CLOSURE",
+      "class": "WORKER",
+      "parent": "CTRL-GRAVITY-DYNAMICS-CLOSURE",
+      "state": "REVIEW",
+      "affected_claims": [
+        "D0-AFFINE-CARTAN-PATH-CLOSURE-001"
+      ],
+      "exit_condition": "Affine Cartan path geometry, the scalar Lie closure and its uniform-radius no-go, the vanishing of finite pointwise derivations, and the crossed-product identification with End are Lean-owned and submitted in one PR. The physical constitutive action and Hodge selector remain missing.",
+      "brief": "00_WORK/tasks/WRK-A4D-AFFINE-CARTAN-PATH-ALGEBRA-CLOSURE.md"
     }
   ]
 }
