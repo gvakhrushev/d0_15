@@ -82,3 +82,5 @@ D0.Geometry.ArchiveHodgeCARDiracKernel,D0/Geometry/ArchiveHodgeCARDiracKernel.le
 D0.Geometry.FiniteCycleFourier,D0/Geometry/FiniteCycleFourier.lean,EXPLICIT_SUPPORT,finite-cycle Fourier symbol for the spatial shell
 D0.Geometry.ArchiveHodgeCARDiracShell,D0/Geometry/ArchiveHodgeCARDiracShell.lean,EXPLICIT_SUPPORT,spatial first-shell rank 96 and E_1 to 2pi
 D0.Geometry.ExtraRayFrameNoGo,D0/Geometry/ExtraRayFrameNoGo.lean,EXPLICIT_SUPPORT,rational Euclidean and Lorentz frame witnesses for E-RAYSEL
+D0.Geometry.A4DSolderMetricCompletion,D0/Geometry/A4DSolderMetricCompletion.lean,EXPLICIT_SUPPORT,D0-HODGE-LINKS-001
+D0.Geometry.ArchiveSpatialHistorySplit,D0/Geometry/ArchiveSpatialHistorySplit.lean,EXPLICIT_SUPPORT,D0-HODGE-LINKS-001

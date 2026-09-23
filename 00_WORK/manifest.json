@@ -97,6 +97,17 @@
       ],
       "exit_condition": "All three affected certificate paths detect stale tracked artifacts, registered cert execution leaves the tracked tree unchanged, and mutation controls prove stale evidence cannot remain green.",
       "brief": "00_WORK/tasks/WRK-CERT-ARTIFACT-FRESHNESS.md"
+    },
+    {
+      "id": "WRK-A4D-SOLDER-METRIC-HISTORY-SPATIAL-SPLIT",
+      "class": "WORKER",
+      "parent": "CTRL-GRAVITY-DYNAMICS-CLOSURE",
+      "state": "REVIEW",
+      "affected_claims": [
+        "D0-HODGE-LINKS-001"
+      ],
+      "exit_condition": "The nonlinear solder Gram flat tangent, Lorentz frame tangent algebra, literal archive spatial factor and A-invariant Hodge-square intertwiner are Lean-owned, validated, and submitted in one PR for CONTROL review, retaining the physical representation and constitutive boundaries.",
+      "brief": "00_WORK/tasks/WRK-A4D-SOLDER-METRIC-HISTORY-SPATIAL-SPLIT.md"
     }
   ]
 }
