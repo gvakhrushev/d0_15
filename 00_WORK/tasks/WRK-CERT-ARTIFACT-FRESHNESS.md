@@ -1,7 +1,7 @@
 # WRK-CERT-ARTIFACT-FRESHNESS
 
 ## Queue state
-**PLANNED.** Rehomed under `CTRL-REVIEW-SEMANTIC-HARDENING`; execute only after CONTROL explicitly promotes it. It is independent of the active gravity closure sequence.
+**REVIEW.** Promoted by CONTROL for execution; implementation and regression coverage are ready for review. It is independent of the active gravity closure sequence.
 
 Repository: https://github.com/gvakhrushev/d0_15
 
