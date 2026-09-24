@@ -6,8 +6,8 @@
 |---|---|---|---|---|---|---|
 | CONTROL | 0 | 2 | 0 | 0 | 2 | 2 / 2 |
 | EXPENSIVE | 0 | 0 | 0 | 0 | 0 | 0 / 3 |
-| WORKER | 2 | 0 | 0 | 0 | 2 | 0 / 5 |
-| **Total** | **2** | **2** | **0** | **0** | **4** | **2 / 10** |
+| WORKER | 1 | 1 | 0 | 0 | 2 | 1 / 5 |
+| **Total** | **1** | **3** | **0** | **0** | **4** | **3 / 10** |
 
 ## Active Tasks
 
@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | CTRL-GRAVITY-DYNAMICS-CLOSURE | CONTROL | IN_PROGRESS | ROOT | D0-HODGE-LINKS-001 |
 | CTRL-REVIEW-SEMANTIC-HARDENING | CONTROL | IN_PROGRESS | ROOT | - |
-| WRK-A4D-SECOND-ORDER-CELL-ENERGY-WARD | WORKER | PLANNED | CTRL-GRAVITY-DYNAMICS-CLOSURE | D0-HODGE-LINKS-001 |
+| WRK-A4D-SECOND-ORDER-CELL-ENERGY-WARD | WORKER | IN_PROGRESS | CTRL-GRAVITY-DYNAMICS-CLOSURE | D0-HODGE-LINKS-001 |
 | WRK-A4D-OBSERVER-FRAME-CAR-LIFT | WORKER | PLANNED | CTRL-GRAVITY-DYNAMICS-CLOSURE | D0-HODGE-LINKS-001 |
 
 ## Registry Health & Metrics

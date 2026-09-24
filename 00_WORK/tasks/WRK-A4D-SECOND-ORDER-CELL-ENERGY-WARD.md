@@ -10,7 +10,7 @@ WORKER / FORMALIZATION + INTEGRATION
 
 ## State
 
-PLANNED
+IN_PROGRESS
 
 ## Start gate
 
@@ -309,6 +309,16 @@ S_J=\iota_J^{-1}W.
 ]
 
 The same `J` may support different `W`.
+
+## Lean integration recorded by this worker
+
+The implementation is owned by:
+
+- `D0.Geometry.A4DSecondOrderEnergyCovariance`: formal inverse/congruence coefficient, supplied-Hessian chain rule, exponential specialization, typed second derivative of moving `d`, six-term mixed-parent second derivative, and conditional action-groupoid coefficient identities. The latter retain the background derivative and do not construct a matter action.
+- `D0.Geometry.A4DSecondOrderCartanWitness`: exact `L=5` delta Cartan witness, exponential and zero-jet noncompletion for every rational `c` and arbitrary scalar acceleration, the complete symmetric `K` block including the mixed endpoint, a generic occupied three-site block for `L ≥ 3`, the scoped noncommuting-tangent obstruction, and the conditional constants-preserving `c=0` necessity.
+- `D0.Geometry.A4DLocatedMatterCellEnergy`: two full uncentered strict-cell reference laws, their common flat value and first jet, their explicit second-order separation, `L=2` Nyquist and `L=3` corner first-jet controls, onsite quadratic support, degree/parity preservation, fixed-pairing nonselection, and a squared uncentered plaquette-curl deformation that vanishes on pure-gauge coframes.
+
+The independent affine translation owner remains the source of the background gauge. The arbitrary-acceleration lemmas are algebraic stress controls; they do not replace the owned flat orbit, whose acceleration is zero. No physical Lorentz covariance, unique energy law, or canonical matter `K` is claimed. `D0-HODGE-LINKS-001` remains at its existing `PROOF-TARGET` boundary.
 
 ## Truth boundaries
 
