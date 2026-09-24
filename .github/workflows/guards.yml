@@ -18,6 +18,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Validate canonical architecture
         run: python tools/validate_repo.py
+      - name: Public claim-strength lint fixtures
+        run: python tools/test_claim_strength_lint.py
       - name: Check generated Lean views
         run: python tools/generate_lean_views.py --check
       - name: Active work control

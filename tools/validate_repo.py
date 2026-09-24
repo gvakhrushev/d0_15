@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 from pathlib import Path
-import csv, re, sys, collections, os
+import csv, importlib.util, re, sys, collections, os
 
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / '02_REGISTRY'
@@ -153,6 +153,16 @@ for top in [BOOKS,REG,CERT,LEAN,ROOT/'05_EXPERIMENTS',ROOT/'tools']:
         for old in legacy:
             if old in text:
                 err(f'{p.relative_to(ROOT)} contains legacy token {old}')
+
+lint_path = ROOT / 'tools' / 'lint_public_claim_strength.py'
+lint_spec = importlib.util.spec_from_file_location('lint_public_claim_strength', lint_path)
+lint_mod = importlib.util.module_from_spec(lint_spec)
+lint_spec.loader.exec_module(lint_mod)
+try:
+    for finding in lint_mod.scan_tree(ROOT):
+        err(f'claim-strength: {finding}')
+except ValueError as exc:
+    err(f'claim-strength: {exc}')
 
 print(f'claims={len(claims)} assumptions={len(assumptions)} aliases={len(aliases)} formal_support={len(support)} lean_closure={len(closure)}')
 for w in warnings[:100]: print('WARN',w)

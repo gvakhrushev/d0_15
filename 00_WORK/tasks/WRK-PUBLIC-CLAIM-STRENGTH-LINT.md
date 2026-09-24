@@ -7,7 +7,7 @@ WORKER
 CTRL-REVIEW-SEMANTIC-HARDENING
 
 ## State
-PLANNED
+REVIEW
 
 ## Objective
 
@@ -70,6 +70,8 @@ Completion requires normal tooling tests/guards and a small set of negative test
 - `D0-RADIUS-ONE-WARD-KERNEL-001`
 - `D0-CONSTITUTIVE-KERNEL-FAMILY-001`
 - `D0-CONSTITUTIVE-HOLONOMY-COMPATIBILITY-001`
-- `D0-AFFINE-CARTAN-PATH-CLOSURE-001`## Cloud-first phase
+- `D0-AFFINE-CARTAN-PATH-CLOSURE-001`
 
-A cloud coding agent may prepare this task now on `draft/public-claim-strength-lint` while the one local worker slot is occupied by primal/dual parent verification. Keep the task PLANNED, do not edit manifest/status/generated views in the draft, and end with `CLOUD_DRAFT_READY`. CONTROL/local verification later runs guards and negative fixtures on fresh main.
+## Result
+
+`tools/lint_public_claim_strength.py` scans `README.md`, `01_BOOKS/`, and `02_REGISTRY/frontier/` using `tools/claim_strength_rules.json` and `tools/claim_strength_allowlist.json`. `tools/validate_repo.py` and the guards workflow run that scan, and `tools/test_claim_strength_lint.py` checks the negative fixtures. Claim release status is unchanged. Stale area-preservation and phi-route sentences in BOOK_00, BOOK_01, and BOOK_02 now cite `BornAreaPreservationNoGo` or the shared premises in `forcing_routes.json`.

@@ -1,0 +1,179 @@
+{
+  "schema": "d0-claim-strength/1",
+  "surfaces": ["README.md", "01_BOOKS", "02_REGISTRY/frontier"],
+  "suffixes": [".md"],
+  "default_window_lines": 8,
+  "routes_file": "02_REGISTRY/forcing_routes.json",
+  "rules": [
+    {
+      "id": "born-area-uniqueness-stale",
+      "kind": "absent",
+      "claim_ids": ["D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001"],
+      "patterns": [
+        "(?i)enforcing area-preservation there topologically forces",
+        "(?i)area-preservation constraint closes that loophole",
+        "(?i)unique scalar response compatible with finite positivity, phase symmetry, and 2D area preservation is"
+      ],
+      "message": "Area preservation is not the uniqueness premise for the quadratic Born response. The owned premise is QuarterTurnInvariant; BornAreaPreservationNoGo is the negative control."
+    },
+    {
+      "id": "born-area-uniqueness-qualified",
+      "kind": "qualified",
+      "claim_ids": ["D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001"],
+      "patterns": [
+        "(?i)generic symplectic-area preservation uniquely forces",
+        "(?i)area preservation alone uniquely forces"
+      ],
+      "repair": "(?i)(remove the false premise|false premise|BornAreaPreservationNoGo|does not force|do not|not a sufficient|insufficient)",
+      "message": "A sentence that says area preservation uniquely forces the Born quadratic needs the insufficiency no-go or an explicit negation in the same window."
+    },
+    {
+      "id": "lcdm-unconditional-exclusion",
+      "kind": "qualified",
+      "claim_ids": ["D0-DARK-EOS-DISCRETE-SET-001"],
+      "patterns": [
+        "(?i)every open graph with unitary archive dissipation excludes",
+        "(?i)LambdaCDMExcluded\\s+proves\\s+that\\s+every",
+        "(?i)excludes\\s+ΛCDM\\s+for\\s+every\\s+open\\s+graph",
+        "(?i)excludes\\s+\\\\Lambda\\s*CDM\\s+for\\s+every\\s+open\\s+graph"
+      ],
+      "repair": "(?i)(not a theorem|does not|do not|is not|adopted discrete|inside the adopted|modelling premises|modeling premises)",
+      "message": "LambdaCDMExcluded is scoped to the adopted discrete EOS family and role-assignment models. It is not an exclusion for every open graph with unitary archive dissipation."
+    },
+    {
+      "id": "sm-automorphism-derivation",
+      "kind": "qualified",
+      "claim_ids": ["D0-ALBERT-SM-GAUGE-DIMENSION-ALIGNMENT-001"],
+      "patterns": [
+        "(?i)derived automorphism algebra",
+        "(?i)automorphism algebra derives\\s+SU\\(3\\)",
+        "(?i)commutant derivation of\\s+SU\\(3\\)",
+        "(?i)automorphism/commutant derivation of"
+      ],
+      "repair": "(?i)(do not|does not|until an actual representation|dimension alignment|frozen|without claiming)",
+      "message": "SM-facing prose may record a frozen ledger or dimension alignment. It may not claim an automorphism or commutant derivation of SU(3) x SU(2) x U(1)."
+    },
+    {
+      "id": "forcing-routes-unqualified-independence",
+      "kind": "forcing_route_independence",
+      "claim_ids": ["D0-PHI-HURWITZ-CLASS-CANONIZATION-001"],
+      "patterns": [
+        "(?i)\\b(?:two|three|four|five|\\d+)\\s+independent\\s+(?:forcings|forcing routes|convergences)\\b",
+        "(?i)\\bfive independent derivations\\b",
+        "(?i)\\broutes give independent\\b",
+        "(?i)\\btwo independent routes\\b",
+        "(?i)structurally independent",
+        "(?i)\\bindependent forcing routes\\b",
+        "(?i)\\bfive independent branches\\b",
+        "(?i)route to [^\\.\\n]{0,80}independent of\\b"
+      ],
+      "repair": "(?i)(\\bnot\\b.{0,12}independent|forcing_routes\\.json|shared premises|must not be counted twice|premise overlap|audited route inventory|replace\\b.{0,40}independent)",
+      "message": "forcing_routes.json records shared premises for these routes. Unqualified independence wording is stronger than that ledger."
+    },
+    {
+      "id": "shell-compression-is-book-feedback",
+      "kind": "qualified",
+      "claim_ids": ["D0-SPATIAL-HODGE-SHELL-OPERATOR-001"],
+      "patterns": [
+        "(?i)shell compression is (?:the )?(?:BOOK |book )?F_N\\b",
+        "(?i)spatial shell Hodge square compression is (?:the )?(?:BOOK |finite )?feedback operator",
+        "(?i)rank-96 spatial shell is (?:the )?BOOK F_N"
+      ],
+      "repair": "(?i)(is not|not the BOOK|not the finite feedback|do not identify)",
+      "message": "The spatial-shell Hodge compression is not the BOOK finite feedback operator F_N."
+    },
+    {
+      "id": "ua-is-physical-time",
+      "kind": "qualified",
+      "claim_ids": ["D0-MOVING-GRADED-DIFFERENTIAL-001", "D0-MOVING-D-PARENT-WARD-001"],
+      "patterns": [
+        "(?i)\\bU_A is physical time\\b",
+        "(?i)\\bU_A\\b[^\\n]{0,40}\\bphysical time\\b"
+      ],
+      "repair": "(?i)(not physical time|is not physical|do not identify|does not identify)",
+      "message": "U_A is an archive coordinate role, not physical time."
+    },
+    {
+      "id": "located-j-parity",
+      "kind": "qualified",
+      "claim_ids": ["D0-PRIMAL-DUAL-MOVING-ACTION-001", "D0-PATH-HODGE-STABILIZER-001"],
+      "patterns": [
+        "(?i)located J (?:breaks|flips|violates) parity",
+        "(?i)located J does not preserve parity"
+      ],
+      "repair": "(?i)(preserves parity|does not break parity|parity is preserved)",
+      "message": "Located J preserves parity in 4D."
+    },
+    {
+      "id": "nyquist-selects-nonlinear-law",
+      "kind": "qualified",
+      "claim_ids": ["D0-RADIUS-ONE-WARD-KERNEL-001", "D0-CONSTITUTIVE-KERNEL-FAMILY-001"],
+      "patterns": [
+        "(?i)(?:Nyquist|corner support)[^\\n]{0,80}(?:distinguishes|selects|chooses)[^\\n]{0,80}(?:strict-cell|nonlinear law|constitutive law|W_1|W_2)"
+      ],
+      "repair": "(?i)(do not distinguish|does not distinguish|do not select|does not select|nonselection|not a selector)",
+      "message": "Nyquist mode and corner support do not distinguish the two strict-cell nonlinear laws."
+    },
+    {
+      "id": "shell-intertwiner-matter-selector",
+      "kind": "qualified",
+      "claim_ids": ["D0-DIAGONAL-ROLE-HODGE-SYMMETRY-001", "D0-HODGE-GRADING-SYMMETRY-001"],
+      "patterns": [
+        "(?i)48-dimensional[^\\n]{0,60}(?:matter selector|selects matter)",
+        "(?i)48-dimensional shell intertwiner space is a matter"
+      ],
+      "repair": "(?i)(nonselection|not a matter selector|does not select matter)",
+      "message": "The 48-dimensional shell intertwiner space is a nonselection result, not a matter selector."
+    },
+    {
+      "id": "cut99-direct-shell-coupling",
+      "kind": "qualified",
+      "claim_ids": ["D0-TYPED-ROLE-OPPOSITE-CUT-WELD-001"],
+      "patterns": [
+        "(?i)99-cut couples directly into the shell",
+        "(?i)99-cut[^\\n]{0,40}directly into the shell"
+      ],
+      "repair": "(?i)(coframe|source data|not directly|does not couple directly)",
+      "message": "The 99-cut couples through coframe and source data, not directly into the shell."
+    },
+    {
+      "id": "located-dirac-sign-erasure",
+      "kind": "qualified",
+      "claim_ids": ["D0-HODGE-GRADING-SYMMETRY-001", "D0-DIAGONAL-ROLE-HODGE-SYMMETRY-001"],
+      "patterns": [
+        "(?i)(?:erase|drop|ignore)[^\\n]{0,40}(?:degree|chirality) signs[^\\n]{0,40}located Dirac",
+        "(?i)located Dirac conjugacy[^\\n]{0,40}without (?:degree|chirality) signs"
+      ],
+      "repair": "(?i)(must not be erased|signs are retained|do not erase|does not erase)",
+      "message": "Degree and chirality signs stay in located Dirac conjugacy."
+    },
+    {
+      "id": "reverse-star-negates-located-j",
+      "kind": "qualified",
+      "claim_ids": ["D0-PATH-HODGE-STABILIZER-001", "D0-PRIMAL-DUAL-MOVING-ACTION-001"],
+      "patterns": [
+        "(?i)reverse-star locality no-go (?:negates|refutes|kills) located J",
+        "(?i)reverse-star no-go (?:negates|refutes) located J"
+      ],
+      "repair": "(?i)(does not negate|do not negate|does not refute)",
+      "message": "The reverse-star locality no-go does not negate located J."
+    },
+    {
+      "id": "core-formalized-gravity-closure",
+      "kind": "qualified",
+      "claim_ids": [
+        "D0-AFFINE-CARTAN-PATH-CLOSURE-001",
+        "D0-CONSTITUTIVE-KERNEL-FAMILY-001",
+        "D0-CONSTITUTIVE-HOLONOMY-COMPATIBILITY-001",
+        "D0-RADIUS-ONE-WARD-KERNEL-001"
+      ],
+      "patterns": [
+        "(?i)CORE-FORMALIZED subclaims (?:complete|close) the (?:full )?gravity closure",
+        "(?i)full gravity closure is CORE-FORMALIZED",
+        "(?i)CORE-FORMALIZED[^\\n]{0,60}promotes the full gravity closure"
+      ],
+      "repair": "(?i)(do not promote|does not complete|does not close|still missing|constitutive action)",
+      "message": "A CORE-FORMALIZED subclaim does not promote the full gravity closure."
+    }
+  ]
+}

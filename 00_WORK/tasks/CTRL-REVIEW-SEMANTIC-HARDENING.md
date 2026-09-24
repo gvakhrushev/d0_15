@@ -36,7 +36,7 @@ Current execution:
 
 - P2 `EXP-SM-GAUGE-REPRESENTATION-COMMUTANT` — IN_PROGRESS;
 - P1 universal M1 carrier classification — TERMINAL / `M1-UNIVERSALITY-COUNTEREXAMPLE`; task removed per `RESEARCH_LEDGER`;
-- `WRK-PUBLIC-CLAIM-STRENGTH-LINT` — PLANNED, cloud-first draft permitted;
+- `WRK-PUBLIC-CLAIM-STRENGTH-LINT` — REVIEW; the phrase lint runs inside `validate_repo.py`;
 - `WRK-CERT-ARTIFACT-FRESHNESS` — PLANNED under this control;
 - public Born / ΛCDM / SM-gauge / φ-route wording repairs are landed and must remain regression-protected.
 

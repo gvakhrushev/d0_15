@@ -79,7 +79,9 @@ The current physical frontier is no longer the historical CAR-dispersion repair.
 The remaining P3 demand is sharper: obtain or terminally classify a frame-covariant matter action on the existing finite carrier, then define stress/source by variation of that same action. Topological located duality, positive observer energy and Lorentzian exterior star remain distinct until a theorem connects them.
 ## Semantic CI hardening
 
-Task: \`WRK-PUBLIC-CLAIM-STRENGTH-LINT\` (PLANNED, **cloud-first draft allowed while the sole local worker verifies the primal/dual parent draft**).
+Task: \`WRK-PUBLIC-CLAIM-STRENGTH-LINT\` (REVIEW).
+
+The guard is \`tools/lint_public_claim_strength.py\`. Rules and the allowlist are \`tools/claim_strength_rules.json\` and \`tools/claim_strength_allowlist.json\`. \`tools/validate_repo.py\` prints \`path:line: rule_id\`. A later NO-GO repair is a new row in that table.
 
 Minimum scope:
 
@@ -108,7 +110,7 @@ New decorative prediction lanes are not a priority.
 1. Immediate semantic repairs, including the second-pass top-level M1/Born/Layer-III qualifiers — **APPLIED**.
 2. Continue active gravity/matter dynamics — **NOW**.
 3. Cloud-first theorem-ready formalization packages — **NOW**.
-4. Claim-strength lint — **NEXT worker/tooling lane**.
+4. Claim-strength lint — **in CI**.
 5. P1 universal carrier classification — **TERMINAL / removed**.
 6. Continue P2 SM gauge commutant/representation — **IN PROGRESS**.
 7. Re-audit README/BOOK/monograph after P2/P3 updates.

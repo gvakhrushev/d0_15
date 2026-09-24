@@ -570,9 +570,9 @@ The equation is not selected because it is pretty. It is selected because all co
 
 Thus the primitive assumptions of D0 are the finite detector obligations. The scalar branch equation is the first theorem of those obligations.
 
-### 01.6.1a Two independent forcings of `\varphi` [^b01-27]
+### 01.6.1a Two recorded routes to `\varphi` [^b01-27]
 
-The golden ratio is forced from M1 by **two independent routes**, and they agree. Either alone fixes `\varphi`; the agreement is what removes the last suspicion of numerology.
+The golden ratio is named by two recorded routes. `02_REGISTRY/forcing_routes.json` records shared premises, so they are not independent forcings. Agreement of the labels is not a second derivation.
 
 **Route A — channel balance (the route above).** Memory of depth 1 admits exactly two channels: direct registration of weight `p`, and the first self-return of weight `p^2`. Exhausting the unit section, `p+p^2=1`, gives `p=\varphi^{-1}`. This is the detector-skeleton derivation of §01.6.
 

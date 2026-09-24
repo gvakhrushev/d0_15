@@ -303,8 +303,12 @@ tools/              Repository validator, Lean view generator, and test runners
 ### Fast Structural & Integrity Validation
 
 ```bash
-# Validate CSV registry integrity, imports, and lack of orphan Lean modules
+# Validate CSV registry integrity, imports, orphan Lean modules, and public claim strength
 python tools/validate_repo.py
+
+# Phrase lint alone: README, books, and frontier prose against the rule table
+python tools/lint_public_claim_strength.py
+python tools/test_claim_strength_lint.py
 
 # Verify machine-generated Lean views are up to date
 python tools/generate_lean_views.py --check
@@ -365,7 +369,7 @@ For full technical specifications, advanced mathematical integrations, and Lean 
 ### Active Work Status (CP1 Control Plane)
 
 - **Active Tasks**: CONTROL: 2, EXPENSIVE: 3, WORKER: 7 (Total: 12)
-- **WIP Utilization**: CONTROL: 2/2, EXPENSIVE: 3/3, WORKER: 1/5
+- **WIP Utilization**: CONTROL: 2/2, EXPENSIVE: 3/3, WORKER: 2/5
 - **Legacy Scaffolds Remaining**: 12
 - **Detailed Status Report**: [00_WORK/STATUS.md](00_WORK/STATUS.md)
 <!-- D0-WORK-STATUS:END -->

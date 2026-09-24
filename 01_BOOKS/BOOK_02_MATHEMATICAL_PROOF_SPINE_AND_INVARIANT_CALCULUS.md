@@ -325,13 +325,13 @@ p+p^2=1,
 
 The role of these identities in Book 02 is operational. They define the finite terminal quotient ideal and admissible runtime calculus. A sector formula may use a φ lift, echo, boundary correction or archive leakage only if the use is typed by the finite operator grammar.
 
-### 02.5.0 Two independent forcings of `φ`
+### 02.5.0 Two recorded routes to `φ`
 
-Book 01 owns the φ derivation; Book 02 inherits it but records *that the same constant is forced twice by independent routes*, because the proof calculus below treats every φ-typed operator as over-determined, not chosen. The two routes are:
+Book 01 owns the φ derivation; Book 02 inherits it. `02_REGISTRY/forcing_routes.json` records shared premises, so the two routes are not independent forcings. The proof calculus below still treats every φ-typed operator as over-determined, not chosen. The two routes are:
 
 **Route 1 — positive-response quadratic (return branch).** `p+p^2=1` with `p=\varphi^{-1}` (canonical owner BOOK_01 §01.6); this is the route Book 02 uses operationally above.
 
-**Route 2 — self-similarity of refinement (no step-catalog).** This is a *second, structurally independent* forcing and it is the one Book 02's descent calculus actually instantiates.
+**Route 2 — self-similarity of refinement (no step-catalog).** This is the refinement fixed-point calculation Book 02's descent calculus instantiates. `02_REGISTRY/forcing_routes.json` records its shared premises with the quadratic route.
 
 [LEM 2.5.0.S1] [^b02-6]. Run the two-step mediator scheme `S,T\mapsto P=S\oplus T`, then `T,P\mapsto Q=T\oplus P`. Let
 
@@ -591,7 +591,7 @@ Book 03 will own the action/operator dynamics as a sector of construction. Book 
 
 The invariants of the mathematical spine are not an unordered list of lucky formulas. They are deductive consequences of one root: a finite carrier must *read itself* with no external catalog (M1; forcing-by-contradiction, DEF-0.2.2). Reading-without-a-catalog means the carrier's own boundary record is the only admissible generator of its dynamics — a holographic self-reading constraint. The four spine invariants below are the forced shadows of that single requirement [^b02-13].
 
-**[THE] 02.7A.1 (Quadratic response is forced — Gleason loophole closure).** The self-reading map lives on a 2D retained/archive phase pair and must preserve the boundary area it reads, since area is the only catalog-free measure available to it. An area-preserving readout on a 2D phase cell admits no admissible *linear* scalar response: a linear functional on the retained amplitude bypasses the archive coordinate and so fails to be a function of the area the carrier actually records. The unique scalar response compatible with finite positivity, phase symmetry, and 2D area preservation is **quadratic**. This is exactly where Gleason's theorem leaves a loophole at low dimension; the D0 area-preservation constraint closes that loophole by construction rather than by dimension count [^b02-14]. The quadratic readout is then *used* in proof form in §02.8 ([THE] 2.12, Quadratic Readout Form); §02.7A supplies the *why*.
+**[THE] 02.7A.1 (Quadratic response is forced — Gleason loophole closure).** The self-reading map lives on a 2D retained/archive phase pair and must preserve the boundary area it reads, since area is the only catalog-free measure available to it. An area-preserving readout on a 2D phase cell admits no admissible *linear* scalar response: a linear functional on the retained amplitude bypasses the archive coordinate and so fails to be a function of the area the carrier actually records. Quarter-turn phase blindness (`QuarterTurnInvariant`) forces a phase-quadratic response to a scalar multiple of `x^2+y^2`. Area preservation alone does not: `BornAreaPreservationNoGo` gives an area-preserving shear that preserves a different quadratic. Gleason's theorem leaves a loophole at low dimension; the owned closure is that quarter-turn invariant [^b02-14]. The quadratic readout is then *used* in proof form in §02.8 ([THE] 2.12, Quadratic Readout Form); §02.7A supplies the *why*.
 
 **[THE] 02.7A.2 (φ is forced — Fibonacci fusion and Jones subfactor index).** The self-reading carrier has exactly one nontrivial fusion channel: reading a state alongside its own archive reproduces the Fibonacci fusion rule `1 × 1 = 1 ⊕ 1`. The minimal index of a subfactor realizing this single-channel fusion is the Jones index `[M:N] = φ²`, whose unique generator above the integer floor is
 
