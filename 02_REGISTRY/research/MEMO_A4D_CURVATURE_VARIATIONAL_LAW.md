@@ -429,6 +429,28 @@ each character is. The bounded curvature action has to be written in the
 boost/rotation basis directly, as `(-4ρ-2)|R|² + (4ρ-2)|B|²` with `|ρ| < 1/2`,
 and it cannot be repackaged as a trace.
 
+## 6g. The linear curvature scalar is identically zero
+
+The Hilbert term is linear in curvature, so it was the obvious thing to reach
+for once the quadratic ray refused to collapse. It is typed: `solderMatrix`
+exists, equals `η` at the flat coframe, and `SolderNondegenerate` puts the
+inverse on exactly the admissible configurations. No `ε` is needed.
+
+It is also zero. The scalar contracts both algebra indices of `F` against
+`η`, giving `tr(η F)`. Every `F` in `so(1,3)` satisfies `Fᵀ η + η F = 0`, so
+`η F` is skew, and the trace of a skew matrix vanishes. Checked on all six
+basis generators and on five random algebra elements drawn by projecting to
+the constraint. All ten values are zero.
+
+So the linear term is not unselected and not untyped. It is the zero
+functional on this carrier. A torsionful correction does not revive it: the
+torsion action is indefinite at generic momentum by section 5c, and adding
+zero to an indefinite form leaves it indefinite.
+
+The curvature action is therefore quadratic or nothing. The ray
+`|ρ| < 1/2` is not a temporary stand-in for a linear term that will
+eventually be derived. There is no linear term to derive.
+
 ## 7. Reproducibility
 
 All numbers in §§3–4 come from one computation: bases built from `η`,
