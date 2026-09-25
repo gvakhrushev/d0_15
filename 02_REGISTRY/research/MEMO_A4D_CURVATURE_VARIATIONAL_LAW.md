@@ -451,6 +451,43 @@ The curvature action is therefore quadratic or nothing. The ray
 `|ρ| < 1/2` is not a temporary stand-in for a linear term that will
 eventually be derived. There is no linear term to derive.
 
+## 6h. The ray is the dimension of the frame, not a choice of form
+
+`.lin` is typed as `V ≃ₗ V`, a bare linear equivalence. `IsRoleLorentz` is not
+part of that type. `LorentzAffineExteriorConnection` adds it afterwards as a
+`Prop`, and the comment there says the translations stay unconstrained. So
+even curvature lives in `GL(4)` unless something narrows it.
+
+The narrowing decides everything, and the decision is a dimension count.
+
+| algebra | dimension | invariant quadratic forms |
+|---|---|---|
+| `gl(4)` | 16 | 2: `tr(XY)` and `(tr X)(tr Y)` |
+| `so(1,3)` | 6 | 2: Killing and `η`-trace, not proportional |
+| `so(4)` | 6 | 2 |
+| `so(1,2)` | 3 | 1 |
+| `so(3)` | 3 | 1 |
+
+The lemma that simple algebras have one form is right, and it applies exactly
+where the frame is three-dimensional. `so(1,2)` and `so(3)` each give a single
+invariant, so there `ρ` is an overall scale and there is no family. `so(1,3)`
+and `so(4)` give two, with residual 8 between Killing and the trace form, so
+the ray is real. The signature is irrelevant: `so(4)` matches `so(1,3)`, and
+`so(3)` matches `so(1,2)`.
+
+What produces the second form is the fourth role. The role set is
+`{A, B, C, D}`, four elements, and the fourth is what stops the algebra being
+simple. The clothing block of degree 1 lives on an `so(1,2)` bracket and
+therefore has no ray; it also does not vote, because even curvature is read
+off `.lin`, not off the clothing.
+
+So the live fork is no longer "which form". It is "does the variational
+channel narrow `.lin` to a three-role subalgebra". If it does, `ρ` collapses
+to a scale and the even action is unique up to normalization. If the fourth
+role stays in the frame, the ray is forced and the verdict is a two-parameter
+family. Nothing owned says which. The fourth role is the whole of the
+question.
+
 ## 7. Reproducibility
 
 All numbers in §§3–4 come from one computation: bases built from `η`,
