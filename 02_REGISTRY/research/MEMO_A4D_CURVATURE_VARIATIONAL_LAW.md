@@ -330,6 +330,30 @@ picking a point. Two floors, one shape of obstruction. A principle that fixes
 either fixes the pattern for both; a computation on one floor cannot close the
 other, because both are already fully constrained by the same condition.
 
+## 6c. The weight ladder offers a number and withholds the map
+
+`hodgeGramTraceDegree` (`ArchiveRefinementHodgeWeights.lean`) is not a free
+parameter. At coarse cycle `L = 2` the node mass is `2` at zero and `1`
+elsewhere, so the Gram trace at form degree `k` is `3^(4-k)`: `81, 27, 9, 3, 1`.
+The ratio per degree is exactly 3, and the binomial sum is `(1+3)^4 = 256`.
+
+`kernelPoly` weights powers of `H` by `(1, 1, α)`. These are different
+gradings: form degree against polynomial degree in an endomorphism. Nothing
+owned maps one to the other. But the two naive readings are no longer equal.
+
+- Degree 2 against degree 1 gives `9/27 = 1/3`, and `1/3 > 1/4`, so it lands
+  inside the positivity ray.
+- Degree 2 against degree 0 gives `9/81 = 1/9`, and `1/9 < 1/4`, so positivity
+  kills it outright.
+
+`refinement_sameTrace_distinct` already shows a trace cannot select a matrix.
+What it did not show is that the ladder distinguishes the candidates once a
+grading identification is supplied: one reading survives, one is excluded. The
+missing datum is therefore smaller than a principle. It is a single typed map
+from form degree to polynomial degree in `H`. With it, `α` is either `1/3` or
+impossible. Without it, the ladder and the kernel sit on adjacent floors with
+no stair between them.
+
 ## 7. Reproducibility
 
 All numbers in §§3–4 come from one computation: bases built from `η`,
