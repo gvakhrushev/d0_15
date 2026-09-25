@@ -307,6 +307,29 @@ owned principle supplies either.
 
 ---
 
+## 6b. The same shape of gap one floor down
+
+`kernelPoly` (`A4DConstitutiveKernelClassification.lean:31`) is the family
+
+    K_α = I + H + α H²
+
+on the constitutive shadow. `squaredFlux_same_flat_value_and_firstJet` proves
+every member shares the flat value and the first jet, so matching `H` kills
+nothing. What does cut is positivity: `kernelPoly_positive_of_quarter_lt`
+proves `K_α` strictly positive for `α > 1/4`.
+
+The bound is sharp, not an artifact of the proof. On a symmetric `H` the form
+in an eigenvalue `λ` reads `1 + λ + α λ²`, with discriminant `1 - 4α`. For
+`α < 1/4` the discriminant is positive and the form takes a negative value
+(minimum eigenvalue `-0.6` at `α = 0.1` on `H = [[0,2],[2,0]]`). At `α = 1/4`
+the minimum is zero. Above it the form is positive.
+
+So the constitutive floor has exactly the gap the curvature floor has: an open
+ray of viable coefficients, cut by definiteness, with no owned principle
+picking a point. Two floors, one shape of obstruction. A principle that fixes
+either fixes the pattern for both; a computation on one floor cannot close the
+other, because both are already fully constrained by the same condition.
+
 ## 7. Reproducibility
 
 All numbers in §§3–4 come from one computation: bases built from `η`,
