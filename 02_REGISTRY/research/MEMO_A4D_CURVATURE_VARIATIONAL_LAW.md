@@ -404,6 +404,31 @@ The curvature ratio `ρ` is not affected, because `K` and `T` are built from
 The constitutive ray was a misreading, and the two gaps are not the same
 shape after all.
 
+## 6f. The plain character is excluded by definiteness
+
+The cheapest even scalar is `4 - tr Λ`. Expanded through the exponential,
+`tr Λ = 4 + φ²` on a boost of rapidity `φ` and `tr Λ = 4 - θ²` on a rotation
+by `θ`, verified to `10⁻⁴` at three amplitudes. So
+
+    4 - tr Λ = -|boost|² + |rotation|²
+
+at quadratic order: signature `(3, 3)`. In the eigenbasis of section 4 that is
+the Killing direction, and every indefinite point lies outside `|ρ| < 1/2`.
+Definiteness removes it at once.
+
+This is the same statement as the trace blindness, one step sharper. The
+character does not merely ignore the translation block. On the rotational
+block it lands in the sector the energy condition has already ruled out. The
+viable ray is exactly the set of forms that are **not** characters: each of
+them weights boosts and rotations with the same sign, which no class function
+built from `tr Λⁿ` does, since every such power repeats the sign split.
+
+The consequence is practical. A Wilson plaquette action, summed characters of
+`Λ`, is indefinite on this carrier for every choice of coefficients, because
+each character is. The bounded curvature action has to be written in the
+boost/rotation basis directly, as `(-4ρ-2)|R|² + (4ρ-2)|B|²` with `|ρ| < 1/2`,
+and it cannot be repackaged as a trace.
+
 ## 7. Reproducibility
 
 All numbers in §§3–4 come from one computation: bases built from `η`,
