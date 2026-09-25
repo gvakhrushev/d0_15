@@ -1,0 +1,255 @@
+# MEMO — Finite curvature variational law: torsion forced, rotation bounded, ratio open
+
+**Status:** RESEARCH SYNTHESIS / candidate, not ledger-minted.
+**Grade:** narrated from machine-checked owners, plus exact finite linear algebra
+run in this packet. Weakest load-bearing leg: the invariant computation is
+`numpy.linalg` over `float64` with residual `1e-8`, reproducible from the script
+below, **not** Lean. Nothing here is `CORE-FORMALIZED`.
+**Parents:** `A4DAffineOriginSolderBoundary`, `ArchiveAffineCartanConnection`,
+`A4DCoframeParentConstraint`, `A4DPrimalDualCellPairing`, `RoleSignature`.
+**Does not touch:** the two named parent memos
+`MEMO_A4D_MIXED_LETTER_PLAQUETTE_CURVATURE` and
+`MEMO_A4D_CURVATURE_ACTION_GRAVITY_GATE` are absent from the tree; this packet
+does not reconstruct them.
+
+---
+
+## 0. Verdict
+
+`ROTATIONAL-ACTION-BOUNDED-RATIO-OPEN`
+
+The odd/translation sector splits in two, and only one half is physical:
+
+- On faces with rotational holonomy `P = I`, the translation block is a genuine
+  vector, its quadratic action is **unique up to scale**, and its Hessian is
+  computed in closed form.
+- On faces with `P ≠ I`, the translation block is **pure gauge**: a node
+  translation deletes it. No invariant sees it, and none should.
+
+The rotational sector is two-dimensional. Every conjugation-invariant quadratic
+form on `so(1,3)` is `α K + β T` with `K` the Killing form and `T` the
+`η`-trace form. One-sided definiteness, the energy condition already used for
+`fluxEnergy`, forces the ratio into the open interval `|α/β| < 1/2`. It does
+**not** pick a point inside it. The two endpoints are degenerate, with kernels
+equal to the pure boosts and the pure rotations respectively.
+
+The single missing datum is one real parameter, `α/β`, or a principle that sets
+it. No section, no pairing, and no new carrier is missing.
+
+---
+
+## 1. Owned facts used, quoted by file
+
+1. Based gauge law (`ArchiveAffineCartanConnection.lean`,
+   `affineBasedHolonomy_gauge_shift`): for a node gauge `h_x = (E, c)`,
+   `t' = E t + (I - P') c` and `P' = E P E⁻¹`.
+2. Full origin covariance (`A4DAffineOriginSolderBoundary.lean`,
+   `affineOrigin_fullCovariance`): a difference of two affine points of the
+   **same** node gauge transforms by `E` alone.
+3. Linear-only defect (`affineOrigin_linearOnlySolder_defect`,
+   `affineOrigin_pureTranslation_residual`): transporting the solder leg by the
+   linear part only leaves residual exactly `c`.
+4. Raw frame action is linear (`rawFullSolderFrameAction_is_linear_right_action`):
+   right multiplication by `Λ`, no additive `RoleSpace` term.
+5. `roleSign` (`Algebra/RoleSignature.lean`): `A ↦ +1`, `B, C, D ↦ -1`. A
+   signature, not an ordering.
+6. `algebraicComplementPairing` pairs scalar cochain degrees `k` with `4 - k`
+   only. It does not apply to `AffineCartanMap`.
+
+---
+
+## 2. The translation block is gauge whenever P ≠ I
+
+From fact 1 with `E = I`: `t' = t + (I - P) c`. If `P ≠ I` then `I - P` is
+invertible on a line and `c = -(I - P)⁻¹ t` is a node gauge. It sends `t` to
+`0`. Explicitly `(L, t) = (2, 5)` is conjugate to `(2, 0)`.
+
+Hence no conjugation invariant of the holonomy depends on `t` when `P ≠ I`.
+The character blindness `tr(T_Θ ρ(Λ)) = tr ρ(Λ)` is the abelian face of this,
+not a separate defect: `t` carries no conjugacy information there.
+
+At `P = I` the same formula gives `t' = t` for every translation `c`, so no
+gauge removes it. That is the only physical odd sector.
+
+### Consequence for the solder section
+
+`q = t + (P - I) v` is a vector for any affine-point section `v`. But for
+`P ≠ I` it measures the displacement between the chosen section and a gauge in
+which `t = 0`. Two sections give two different `q` from one connection. The
+section adds a representative, not an observable. This is why
+`AffineSolderOriginAction` is correctly left uninstantiated: its own comment
+says so, and the gauge law shows an instantiation cannot change a gauge
+invariant.
+
+---
+
+## 3. The flat sector, computed
+
+With `P = I` the plaquette shift is the discrete exterior derivative of the
+translation field. In two base directions,
+
+```
+t_01(x) = b_0(x) + b_1(x+e_0) - b_1(x) - b_0(x+e_1).
+```
+
+### 3.1 The contraction is unique
+
+Symmetric bilinear forms on the 4-dimensional fibre: 10. Invariance under the
+owned Lorentz action `Aᵀ η + η A = 0`: constraint rank 9, kernel dimension 1,
+and that line is exactly `roleLorentzMetric`. So
+
+```
+S[b] = Σ_faces η(t(b), t(b))
+```
+
+is the unique quadratic, up to one overall scale.
+
+### 3.2 The Hessian
+
+At `L = 3`, one internal component, 18 real variables:
+
+```
+spec K = { 0 ×10,  3 ×4,  6 ×4 }
+```
+
+Kernel, exactly and with nothing left over (orthogonal residual `1.2e-15`):
+
+- 2 constant translations, one per direction;
+- the image of the discrete gradient `b_r = φ(x+e_r) - φ(x)`, dimension
+  `L² - 1 = 8`.
+
+No zero mode is physical. The nonzero spectrum has the closed form
+
+```
+λ(p) = 4 sin²(p_0/2) + 4 sin²(p_1/2)
+```
+
+once per momentum, the second branch being the kernel. It reproduces `L = 3`
+and `L = 5` exactly, including multiplicities
+`{0×26, 1.382×4, 2.764×4, 3.618×4, 5×8, 7.236×4}` at `L = 5`. The momentum
+dependence comes from the plaquette. No Laplacian was inserted.
+
+`{0×10, 3×4, 6×4}` is the spectrum quoted for `K_A` in the frozen
+action-selection no-go. `K_A` is this operator. `K_B` needs a fibre metric
+other than `η`, which the Lorentz action excludes in this sector.
+
+---
+
+## 4. The rotational sector
+
+Near the identity the rotational holonomy lands in `so(1,3)`, dimension 6.
+Quadratic forms: 21. Invariance under `A ↦ [X, A]` for all `X ∈ so(1,3)`:
+constraint rank 19, so **two** invariants.
+
+| form | definition | signature | rank |
+|---|---|---|---|
+| `T` | `tr(A η C η)` | `(0, 6)` negative definite | 6 |
+| `K` | `tr(ad_A ad_C)`, Killing | `(3, 3)` | 6 |
+
+`[K, T] = 0`, so they share an eigenbasis, which is the boost/rotation split of
+the basis `{(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)}`:
+
+```
+T = -2 · 1_6
+K = diag(+4,+4,+4, -4,-4,-4)     on (boosts, rotations)
+```
+
+Hence
+
+```
+α K + β T = diag( 4α - 2β  [×3 boosts],   -4α - 2β  [×3 rotations] ).
+```
+
+### 4.1 What definiteness gives, and where it stops
+
+Requiring one-sided definiteness, the condition already imposed on
+`fluxEnergy`:
+
+| `α/β` | signature on (boosts, rotations) |
+|---|---|
+| `0` | `(0, 6)` definite |
+| `±1/2` | `(0, 3)` plus a 3-dimensional kernel |
+| `|α/β| > 1/2` | `(3, 3)` indefinite |
+
+So the energy condition forces `|α/β| < 1/2` and **nothing inside it**. The
+interval is the result, not a step toward a point.
+
+The two endpoints are not anonymous. At `α/β = +1/2` the kernel is the three
+boosts; at `α/β = -1/2` it is the three rotations. Each is a different theory:
+one charges only rotations, the other only boosts.
+
+### 4.2 Why there is no third invariant
+
+The Pontryagin pairing needs the Hodge star on 2-forms, hence `ε_abcd`. With
+only `roleSign` available the star is identically zero: its matrix on the basis
+has rank 0, and so does the cross term `tr(A η (*C) η)`. The parity-odd
+invariant is untypable, not unselected. This matches the typing audit, where
+the internal orientation was the one item with no owner.
+
+---
+
+## 5. The map
+
+| object | status |
+|---|---|
+| translation curvature at `P = I` | forced, spectrum computed (§3) |
+| translation curvature at `P ≠ I` | pure gauge, no invariant (§2) |
+| solder section `v_x` | changes representative only, not observable (§2) |
+| rotational curvature, quadratic | `α K + β T`, ratio in `(-1/2, 1/2)` (§4) |
+| parity-odd curvature term | untypable, no internal orientation (§4.2) |
+| coframe quartic `e⁴` | possible, noncanonical: `referenceCellWeight` carries a free coefficient `c` |
+
+---
+
+## 6. What remains
+
+Exactly one number: `ρ = α/β ∈ (-1/2, 1/2)`, or a principle fixing it.
+
+Owned conditions that were checked and do **not** fix it: conjugation
+covariance, Lorentz covariance, one-sided definiteness, locality, the tested
+lattice symmetries. Each is already spent above.
+
+The smallest principle that would fix it is a **relative weighting of boosts
+against rotations**. Two concrete forms it could take:
+
+1. equality of the two eigenvalues, which gives `ρ = 0` and recovers the pure
+   trace form `T`;
+2. vanishing on boosts or on rotations, which gives the endpoints `ρ = ±1/2`
+   and a half-flat theory.
+
+Nothing currently owned chooses among these three. Choosing is the whole of the
+remaining freedom in the quadratic curvature action.
+
+---
+
+## 7. Reproducibility
+
+All numbers in §§3–4 come from one computation: bases built from `η`,
+invariance imposed as `ad_Xᵀ G + G ad_X = 0`, kernels by SVD with tolerance
+`1e-8`. The script lives in the working notes for this packet and uses only
+`numpy`. Rerunning it is the can-fail check: flipping the sign in
+`A[j,i] = -η_ii η_jj` takes the basis out of `so(1,3)` and the invariant
+dimension jumps.
+
+## 8. Reopening hooks
+
+- An owned internal orientation `ε_abcd` revives the Pontryagin term and adds a
+  third, parity-odd, modulus. Currently no source for it.
+- An owned boost/rotation weighting principle collapses `(-1/2, 1/2)` to a
+  point and makes the rotational action computable at `L = 3` with no fitted
+  coefficient.
+- A physical, gauge-invariant reading of `t` at `P ≠ I` would require structure
+  beyond `AffineCartanMap` conjugation. None is visible in the owned algebra.
+
+## 9. Formalization queue (not done here)
+
+In order, each independently checkable:
+
+1. `translation_block_gauge_trivial_of_rotational_holonomy` — from fact 1,
+   constructing `c` explicitly.
+2. `flat_torsion_action_unique` — the rank-9 constraint on `Sym²(RoleSpace)`.
+3. `flat_torsion_hessian_spectrum_L3` — the `{0×10, 3×4, 6×4}` evaluation.
+4. `rotational_quadratic_invariant_dimension_two` — the rank-19 constraint.
+5. `definiteness_forces_open_interval` — the signature table of §4.1.
+
+No item depends on the two absent parent memos.
