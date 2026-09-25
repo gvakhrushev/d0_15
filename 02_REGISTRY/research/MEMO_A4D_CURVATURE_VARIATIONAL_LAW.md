@@ -354,6 +354,31 @@ from form degree to polynomial degree in `H`. With it, `α` is either `1/3` or
 impossible. Without it, the ladder and the kernel sit on adjacent floors with
 no stair between them.
 
+## 6d. The grading map is not missing. It is excluded.
+
+`kernelPoly_degree_preserving` derives degree preservation from one hypothesis:
+`H` commutes with the degree operator. That hypothesis is not free.
+`flatStaggeredH_preserves_degree` (`A4DDiscreteEnergyKernel.lean:920`) proves
+the staggered first jet preserves each literal Fock degree. So `H` maps each
+form degree to itself, and both `H` and `H²` stay inside one degree sector.
+
+The two readings of section 6c compared Gram traces of **different** degrees,
+`9/27` and `9/81`. Both are untyped. A ratio of traces from two sectors cannot
+weight an operator that never mixes those sectors. The candidate `α = 1/3` is
+withdrawn, and so is `α = 1/9`; neither had a carrier.
+
+What survives inside a single degree is the trace of that degree alone, and a
+single trace is a scale, not a ratio. `refinement_sameTrace_distinct` then
+applies directly: equal trace, distinct matrices. The ladder fixes the mass of
+each sector and says nothing about `α` inside it.
+
+The gap therefore moves back from "one typed map" to a genuine absence. No
+owned quantity distinguishes `α` above `1/4`, and the obvious source, the
+refinement weights, is structurally barred from doing so because `H` is
+degree-diagonal. The same bar applies to `ρ`: the boost and rotation sectors
+are likewise unmixed at quadratic order, so no cross-sector trace can set
+their ratio either.
+
 ## 7. Reproducibility
 
 All numbers in §§3–4 come from one computation: bases built from `η`,
