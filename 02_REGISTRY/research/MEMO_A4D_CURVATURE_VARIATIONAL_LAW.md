@@ -379,6 +379,31 @@ degree-diagonal. The same bar applies to `ρ`: the boost and rotation sectors
 are likewise unmixed at quadratic order, so no cross-sector trace can set
 their ratio either.
 
+## 6e. Retraction: alpha was never a D0 coefficient
+
+The header of `A4DConstitutiveKernelClassification.lean` states the premise
+this packet treated as a conclusion: "`H` is an independently supplied
+symmetric linear symbol. The constructive flux operator is not on this
+baseline, so the family is stated for that supplied `H`. Counting positivity
+for `α > 1/4` is not Lorentzian Hodge positivity. No value of `α` is
+selected."
+
+`kernelPoly` is used nowhere except its own file and the claim map. The
+constructive energy is `fluxEnergy` (`A4DDiscreteEnergyKernel.lean:480`), and
+it contains only `ψ·ψ` and terms linear in the coframe. There is no `H²` term
+in it at all. So `α` does not range over an open ray of D0 theories. It
+ranges over ways to complete an operator that was handed in from outside.
+
+Sections 6b, 6c and 6d are correct about that supplied operator and are
+withdrawn as statements about D0. The degree obstruction of 6d explains why
+the file's own theorems cannot select `α`; it does not record a gap in the
+theory. The theory never contained `α`.
+
+The curvature ratio `ρ` is not affected, because `K` and `T` are built from
+`η` and the bracket, both owned, and neither is supplied. That ray stands.
+The constitutive ray was a misreading, and the two gaps are not the same
+shape after all.
+
 ## 7. Reproducibility
 
 All numbers in §§3–4 come from one computation: bases built from `η`,
