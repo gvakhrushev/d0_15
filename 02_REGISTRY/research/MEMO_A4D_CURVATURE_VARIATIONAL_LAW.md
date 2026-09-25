@@ -226,6 +226,28 @@ as health: the only invariant in that sector is ghostly. Removing the
 timelike component by hand would take a preferred direction, which is exactly
 the frame structure excluded in section 6.1.
 
+## 5c. No torsion contraction is healthy at generic momentum
+
+Identifying the internal index with the base index at the flat background
+`e = delta` allows three independent contractions of the torsion 3-tensor
+`t^a_{mn}`:
+
+    A = t_lmn t^lmn,   B = t_lmn t^mln,   C = v_n v^n  with  v_n = t^l_{l n}.
+
+Each is indefinite separately. The teleparallel combination `A/4 + B/2 - C` is
+also indefinite: signature `(5,1)` at `p = (2 pi/3, 0, 0, 0)`.
+
+The best-looking alternative, `-A + 2B`, is negative semidefinite on every
+momentum with at least one vanishing component, and it fails as soon as all
+four are nonzero. At `p = (1.0, 0.7, -0.4, 2.0)` a scan of `17^3` coefficient
+triples, all nonzero ratios up to scale 2, finds **no** semidefinite form.
+The axis-aligned semidefiniteness is an artifact of a degenerate momentum.
+
+So the ghost in section 5b is not an artifact of using only `A`. It persists
+across the whole three-dimensional space of index contractions. Boundedness of
+a torsion quadratic requires something other than an index contraction, and
+nothing else is typed.
+
 ## 6. What remains
 
 Exactly one number: `ρ = α/β ∈ (-1/2, 1/2)`, or a principle fixing it.
