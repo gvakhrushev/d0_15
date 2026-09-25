@@ -488,6 +488,43 @@ role stays in the frame, the ray is forced and the verdict is a two-parameter
 family. Nothing owned says which. The fourth role is the whole of the
 question.
 
+## 6i. The family is forced, because the frame dimension is
+
+Section 6h left a fork: narrow `.lin` to three roles and the ray dies, keep
+four and it survives. The fork was already closed by a theorem.
+
+`role_signature_1_3` proves `positiveRoles = 1` and `negativeRoles = 3`.
+`role_cardinality_four` proves the frame has four elements. Dropping `A`
+would drop the unique positive role and falsify the first. Dropping any
+spatial role would falsify the second. The frame dimension is not a dial.
+
+And the dimension is exactly the one that produces the ray. Counting
+invariant quadratic forms on `so(1, d-1)`:
+
+| d | algebra dim | invariants |
+|---|---|---|
+| 2 | 1 | 1 |
+| 3 | 3 | 1 |
+| 4 | 6 | 2 |
+| 5 | 10 | 1 |
+| 6 | 15 | 1 |
+
+Four is the unique Lorentzian dimension in this range with two invariants.
+It is the dimension where 2-forms are dual to 2-forms, so the algebra splits
+into two three-dimensional ideals and each ideal carries its own form. Every
+neighbouring dimension is simple and has one.
+
+Since the owned frame has dimension 4 and cannot be narrowed, the even
+curvature action is a two-parameter family. Not a fork, not a missing
+principle: a consequence of `role_cardinality_four` together with the
+invariant count. The verdict is
+
+    VARIATIONAL-LAW-FORCED-UP-TO-FINITE-FAMILY,  dim = 2.
+
+One parameter is the overall scale. The other is `ρ ∈ (-1/2, 1/2)`, the
+relative weight of the two ideals, bounded by definiteness and not fixed by
+anything owned. That is the whole of the freedom, and it is finite.
+
 ## 7. Reproducibility
 
 All numbers in §§3–4 come from one computation: bases built from `η`,
