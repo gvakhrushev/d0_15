@@ -193,3 +193,58 @@ witnesses: one visible skew, and the spatial factor that commutes.
 ## 9. Checker
 
 `python3 02_REGISTRY/research/certificates/a4d_crossed_dressing_mismatch_check.py`
+
+## 10. Correction of the fused joint letter
+
+A proposed single product
+
+\[
+\ell^{+}=F\,T_{R}\,\rho(L)\,U\,F^{-1}
+\]
+
+does not specialize to the owned pure-gauge letter.
+
+The owned letter on the exact chart is \(F U F^{-1}\). There is no
+\(\rho(L)\) in it. Take the rigid point \(T_R=I\) and \(F=I\), and let
+\(\rho\) swap Role \(A\) with Role \(B\) on the Fock factor. This
+\(\rho\) commutes with a spatial cycle \(U\) because the two factors are
+different, and \(\rho\neq I\). The fused product collapses to
+\(\rho U\), while the owned letter collapses to \(U\). They differ.
+The checker records this as `fused_formula_fails_rigid_limit`.
+
+The frame law that is actually owned is the separate identity
+\(\rho(L) T_b \rho(L)^{-1}=T_{Lb}\). It changes the translation vector.
+It is not a third factor standing between \(T_R\) and \(U\).
+
+The product that does survive the rigid limit is
+
+\[
+\boxed{
+\ell(F,\kappa)=F\,T_{\kappa}\,U\,F^{-1}.
+}
+\tag{10.1}
+\]
+
+At \(\kappa=0\), \(T_0=I\), so \(\ell(F,0)=F U F^{-1}\). That is the
+owned letter, including its right constant-potential isotropy: if \(R\)
+commutes with both \(T_0\) and \(U\), the class \([c]\) cancels.
+
+Two readings that this formula does not support:
+
+- \(F=W\). An orthogonal dressing has \(W(F)=I\) and \(F\neq I\). The
+  collapsed sector \(c=0\), \(\Xi\) trivial, \(\kappa=0\) still shows
+  the pair \((FUF^{-1},\,W)\), not one object called both \(F\) and \(W\).
+- \(\rho(L)\) inside the same conjugate. Removed by the witness above.
+
+\(\Xi\) enters (10.1) only by choosing \(\kappa\). It is not given a
+new transport law here. Site-dependent \(\kappa\) may fail to commute
+with \(U\); (10.1) fixes the order \(T\) then \(U\) and does not claim
+the opposite order is equal.
+
+The order in (10.1) is the composition \((F T_\kappa F^{-1})(F U F^{-1})\).
+It is not optional when \(\kappa\) varies by site. On a \(\mathbb Z/3\)
+cycle, a site-independent \(N_b\) commutes with the cycle, so the two
+orders agree. A bump \(b=e_A\) on one site and \(0\) on the others does
+not: \(T U\neq U T\). The checker records this as
+`sitewise_kappa_order_is_visible`. Reversing the product is a different
+letter, not a rewriting of (10.1).

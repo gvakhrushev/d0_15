@@ -149,6 +149,109 @@ def nilpotence_and_injectivity():
     # T_b T_c = T_{b+c}
     assert eq(mul(T_of(b), T_of(c)), T_of([b[i] + c[i] for i in range(4)]))
 
+
+def fused_formula_fails_rigid_limit():
+    """The proposed product F T rho(L) U F^{-1} at T=I is not the owned letter.
+    rho swapping Role A/B commutes with the spatial cycle and is not I.
+    """
+    L = 3
+    nF = 16
+    def z(n):
+        return [[Q(0) for _ in range(n)] for _ in range(n)]
+    def e(n):
+        return [[Q(1) if i == j else Q(0) for j in range(n)] for i in range(n)]
+    def mm(A, B):
+        n = len(A)
+        C = z(n)
+        for i in range(n):
+            for j in range(n):
+                C[i][j] = sum((A[i][k] * B[k][j] for k in range(n)), Q(0))
+        return C
+    def kron(A, B):
+        na, nb = len(A), len(B)
+        C = z(na * nb)
+        for i in range(na):
+            for j in range(na):
+                for k in range(nb):
+                    for l in range(nb):
+                        C[i * nb + k][j * nb + l] = A[i][j] * B[k][l]
+        return C
+    U = z(L)
+    for i in range(L):
+        U[(i + 1) % L][i] = Q(1)
+    rho = e(nF)
+    rho[1][1] = Q(0)
+    rho[2][2] = Q(0)
+    rho[1][2] = Q(1)
+    rho[2][1] = Q(1)
+    fullU = kron(U, e(nF))
+    fullRho = kron(e(L), rho)
+    assert mm(fullRho, fullU) == mm(fullU, fullRho)
+    assert mm(fullRho, fullU) != fullU
+    # orthogonal F with W=I is not the letter and not W's matrix in the other slot
+    F = e(nF)
+    F[0][0], F[0][1] = Q(3, 5), Q(-4, 5)
+    F[1][0], F[1][1] = Q(4, 5), Q(3, 5)
+    assert mm(transpose(F), F) == e(nF)
+    assert F != e(nF)
+
+
+def sitewise_kappa_order_is_visible():
+    """Constant b commutes with the spatial cycle. A bump on one site does not.
+    The two products T U and U T differ exactly then.
+    """
+    L, nF = 3, 16
+    def z(n):
+        return [[Q(0) for _ in range(n)] for _ in range(n)]
+    def e(n):
+        return [[Q(1) if i == j else Q(0) for j in range(n)] for i in range(n)]
+    def mm(A, B):
+        n = len(A)
+        C = z(n)
+        for i in range(n):
+            for j in range(n):
+                C[i][j] = sum((A[i][k] * B[k][j] for k in range(n)), Q(0))
+        return C
+    def sub(A, B):
+        return [[A[i][j] - B[i][j] for j in range(len(A))] for i in range(len(A))]
+    def kron(A, B):
+        na, nb = len(A), len(B)
+        C = z(na * nb)
+        for i in range(na):
+            for j in range(na):
+                for k in range(nb):
+                    for l in range(nb):
+                        C[i * nb + k][j * nb + l] = A[i][j] * B[k][l]
+        return C
+    def N_of(b):
+        M = z(nF)
+        for i, bi in enumerate(b):
+            M[1 << i][0] = bi
+        return M
+    def sitewise(bs):
+        M = z(L * nF)
+        for s, b in enumerate(bs):
+            Nb = N_of(b)
+            for i in range(nF):
+                for j in range(nF):
+                    M[s * nF + i][s * nF + j] = Nb[i][j]
+        return M
+    U = z(L)
+    for i in range(L):
+        U[(i + 1) % L][i] = Q(1)
+    fullU = kron(U, e(nF))
+    const = sitewise([[Q(1), Q(0), Q(0), Q(0)]] * 3)
+    vary = sitewise([
+        [Q(1), Q(0), Q(0), Q(0)],
+        [Q(0), Q(0), Q(0), Q(0)],
+        [Q(0), Q(0), Q(0), Q(0)],
+    ])
+    def comm(A, B):
+        return sub(mm(A, B), mm(B, A))
+    assert comm(const, fullU) == z(L * nF)
+    assert comm(vary, fullU) != z(L * nF)
+    assert mm(vary, fullU) != mm(fullU, vary)
+
 def main():
     tests = [
         same_W_different_skew_changes_crossed,
@@ -156,6 +259,8 @@ def main():
         adjoint_image_leaves_the_family,
         constant_potential_spatial_commutes,
         nilpotence_and_injectivity,
+        fused_formula_fails_rigid_limit,
+        sitewise_kappa_order_is_visible,
     ]
     for t in tests:
         t()
