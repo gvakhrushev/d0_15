@@ -273,6 +273,7 @@ import D0.Gauge.SMGaugeDecomposition
 import D0.Gauge.WilsonLinkGaugeCovariance
 import D0.Gauge.YangMillsKillingPositivity
 import D0.Geometry.A4DActionGroupoidSecondJet
+import D0.Geometry.A4DActiveSpanExtensionIndependence
 import D0.Geometry.A4DAffineMatterLiftObstruction
 import D0.Geometry.A4DAffineOriginSolderBoundary
 import D0.Geometry.A4DAffineShiftExteriorBlindness
@@ -280,6 +281,7 @@ import D0.Geometry.A4DCellHessianTransverseModulus
 import D0.Geometry.A4DCenteredCartanClosureNoGo
 import D0.Geometry.A4DCoframeParentConstraint
 import D0.Geometry.A4DComparisonJetNonselection
+import D0.Geometry.A4DConditionalSourcedDiagonalTransport
 import D0.Geometry.A4DConstitutiveHolonomyStabilizer
 import D0.Geometry.A4DConstitutiveKernelClassification
 import D0.Geometry.A4DCrossedDerivationIntegrability
@@ -307,6 +309,7 @@ import D0.Geometry.A4DPrimalDualCellPairing
 import D0.Geometry.A4DRawSolderFrameAction
 import D0.Geometry.A4DReferenceJunctionCompressionBoundary
 import D0.Geometry.A4DReferenceLocalCandidateNoGo
+import D0.Geometry.A4DRelativeAEComparisonSpan
 import D0.Geometry.A4DRoleOverlapTwistedCocycle
 import D0.Geometry.A4DRolePairMetricCarrier
 import D0.Geometry.A4DRoleSpatialRepresentationWeld
