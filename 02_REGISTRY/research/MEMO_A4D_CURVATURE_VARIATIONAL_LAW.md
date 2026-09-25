@@ -201,6 +201,31 @@ the internal orientation was the one item with no owner.
 
 ---
 
+## 5b. The torsion action is indefinite, and the rotational one is not
+
+`roleLorentzMetric` has signature `(1,3)`. The scalar Hessian of section 3 is
+positive semidefinite, with eigenvalues `mu(p) >= 0`. The full torsion Hessian
+is their tensor product, so its eigenvalues are `sign(eta_c) * mu(p)`. One
+internal component propagates with the wrong sign.
+
+No overall rescaling repairs it. Flipping the global sign makes the three
+spatial components ghostly instead of the one timelike component; both signs
+are present either way. At `L = 3` that is 8 propagating modes of the bad sign
+against 24 of the good sign, per the `{3 x4, 6 x4}` nonzero spectrum.
+
+By contrast `T = tr(A eta C eta)` is negative definite on all six generators of
+`so(1,3)`, boosts and rotations alike, because it is an adjoint form rather
+than a vector form. So `-T` is positive definite on the whole rotational
+curvature. The rotational action is bounded. The torsion action is not, and
+the obstruction is the signature of the owned metric, not a missing
+constraint.
+
+This demotes section 3. The torsion quadratic is still the unique
+Lorentz-invariant one, and its spectrum stands, but uniqueness no longer reads
+as health: the only invariant in that sector is ghostly. Removing the
+timelike component by hand would take a preferred direction, which is exactly
+the frame structure excluded in section 6.1.
+
 ## 6. What remains
 
 Exactly one number: `ρ = α/β ∈ (-1/2, 1/2)`, or a principle fixing it.
