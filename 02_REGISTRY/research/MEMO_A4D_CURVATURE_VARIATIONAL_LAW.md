@@ -220,6 +220,44 @@ against rotations**. Two concrete forms it could take:
 Nothing currently owned chooses among these three. Choosing is the whole of the
 remaining freedom in the quadratic curvature action.
 
+### 6.1 The selector no-go does not transfer
+
+`FINITE-LORENTZ-SELECTOR-NOGO-TERMINAL` leaves a ratio `beta_N` unfixed in
+`E_N = c_N(E_{eta,N} + beta_N E_{sp,N})`. That looks identical to `rho` and is
+not. `E_sp` retains a preferred unit timelike vector `T`
+(`A4D_ANISOTROPIC_RAYS_NATURALITY_SELECTOR`), and a boost moves it, so `E_sp`
+is a metric-plus-frame law. Both `K` and `T` here are built from `eta` and the
+bracket alone, so both are invariant under the full Lorentz action, boosts
+included. The no-go blocks a frame-dependent ray. There is no such ray here.
+
+### 6.2 The Hessian order cannot see rho
+
+The discrete curl is linear, so at quadratic order a pure boost curls to a pure
+boost. The Hessian is block diagonal and
+
+    lambda_boost(p) = (4 rho - 2) mu(p),   lambda_rot(p) = (-4 rho - 2) mu(p),
+
+with the same `mu(p) = 4 sin^2(p/2)` as in section 3. The spectrum reports the
+two eigenvalues separately. It does not relate them.
+
+### 6.3 The first order that could
+
+The commutator `[w_r, w_s]` enters one order higher, and the bracket relates
+the sectors:
+
+    [B_i, B_j] = rotation,   [R_i, R_j] = rotation,   [B_i, R_j] = boost.
+
+The rotation-only subsector is closed: pure rotation links produce only
+rotation commutators, the boost component stays zero, and the energy collapses
+to the single eigenvalue `-4 rho - 2`. That subsector is as computable as
+section 3, for any fixed `rho`.
+
+The cross bracket is the first coupling, and it multiplies the boost eigenvalue
+`4 rho - 2`. A cubic observable built from it depends on `rho` in a way the
+quadratic spectrum does not. It measures `rho`; it does not fix it. Fixing
+still requires equality of the eigenvalues or the vanishing of one, and no
+owned principle supplies either.
+
 ---
 
 ## 7. Reproducibility
