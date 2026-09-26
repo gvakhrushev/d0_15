@@ -1018,3 +1018,69 @@ a small branch or solve the remaining internal Euler equations. No exact
 active-residual full-Euler witness has been reconstructed, and the L=3 hostile
 control has not been run. Those remain open; the present scoped parabolic
 no-go is not extended to the deformed carrier.
+
+### 9.4 Unique all-face-active minimum support: exact full-Euler first-jet obstruction
+
+The controlled-normal certificate now prints all eight minimum size-seven
+supports. Among them, exactly one contains both cofactor-active columns
+`N2@Role2` and `N3@Role3`, so it is the unique minimum support whose first
+adjugate jet can activate all four curved faces. The exact support-specific
+certificate is
+`a4d_resolved_curved_stationary_e2_support7_order1_check.py`.
+
+For the base generators
+
+```text
+A0(0) = A1(0) = -2 J23,  A2(0) = M3,  A3(0) = M2,
+```
+
+the selected support and its unique missing-Euler correction are
+
+```text
+(K1_0, K1_2, N2_2, N3_0, N3_1, N3_2, N3_3)
+(-346/13, -22/13, -609/26, 58/13, 311/13, -24/13, -11/26).
+```
+
+The exact group ansatz is `U_r(epsilon)=Cayley(A_r(epsilon))`, with
+
+```text
+A0(epsilon) = -2 J23 + epsilon*(-346/13 K1 + 58/13 N3)
+A1(epsilon) = -2 J23 + epsilon*(311/13 N3)
+A2(epsilon) = M3 + epsilon*(-22/13 K1 - 609/26 N2 - 24/13 N3)
+A3(epsilon) = M2 - epsilon*(11/26 N3).
+```
+
+Every `I-A_r(epsilon)/2` chart denominator is nonzero at zero, and the exact
+Cayley links are Lorentz. The selected missing-Euler Jacobian is `8x7`, has
+rank 7 and zero kernel; the displayed correction is therefore forced. It
+cancels the order-one coefficients of all eight missing `(N2,N3)` equations.
+But the full link Euler first jet, in row order `(M2,M3,-J23,K1,N2,N3)` for
+each role, is
+
+```text
+Role 0: (-3040/13, -2408/13,   480,    368, 0, 0)
+Role 1: ( 7088/13,  2408/13, -2292/13, -4016/13, 0, 0)
+Role 2: (-3872/13, -9584/13,  -632/13, -6888/13, 0, 0)
+Role 3: ( 8816/13, 13792/13,  6744/13, -5752/13, 0, 0).
+```
+
+In particular, the first compatibility equation already fails:
+`d/d epsilon E_{Role0,M2}(0) = -3040/13 != 0`. Since the missing-equation
+correction is unique, no alternative tangent in this support removes that
+component; a second-order correction `epsilon^2 w` cannot change a first-order
+coefficient. This kills this support at the linearized full-Euler order, before
+any nonlinear solve.
+
+Along the same exact path, each base face has rank-two `I-P` and zero
+adjugate. The first determinant derivative is zero on all four faces, while
+each first adjugate derivative has rank 2. Thus cofactor geometry activates at
+order `epsilon`; this is only `adj(I-P)` activation. No affine translation
+jet was supplied, so this result does **not** claim `R != 0`, solve
+`R=R_*(C)`, or produce a four-channel stationary point.
+
+Scope: this exact obstruction retires only the unique all-four-face-active
+minimum support. It is not a no-go for the other seven minimum supports or
+larger controlled carriers. Next gate: run the same full-Euler first-jet
+compatibility test on the remaining minimum supports, ordered by cofactor
+activation and exact support simplicity. No L=3 test is started without an
+exact L=2 witness.
