@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 0 | 0 | 0 | 1 | 1 | 1 / 2 |
 | EXPENSIVE | 2 | 0 | 0 | 0 | 2 | 0 / 3 |
-| WORKER | 3 | 1 | 0 | 0 | 4 | 1 / 5 |
-| **Total** | **5** | **1** | **0** | **1** | **7** | **2 / 10** |
+| WORKER | 2 | 2 | 0 | 0 | 4 | 2 / 5 |
+| **Total** | **4** | **2** | **0** | **1** | **7** | **3 / 10** |
 
 ## Repository Queue / Control Tasks
 
@@ -21,7 +21,7 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | WRK-A4D-JOINT-RESONANCE-LINEAR-KERNEL | WORKER | IN_PROGRESS | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
 | WRK-A4D-JOINT-DIAGONAL-INVISIBLE-GERM | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
 | WRK-A4D-227-TORSION-DIAGNOSTIC | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
-| WRK-A4D-JOINT-ONE-D-RESIDUAL-GERMS | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
+| WRK-A4D-JOINT-ONE-D-RESIDUAL-GERMS | WORKER | IN_PROGRESS | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
 
 ## Registry Health & Metrics
 
