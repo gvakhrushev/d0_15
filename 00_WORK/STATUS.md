@@ -6,10 +6,10 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 
 | Class | PLANNED | IN_PROGRESS | BLOCKED | REVIEW | Total Tracked | WIP (Active / Limit) |
 |---|---|---|---|---|---|---|
-| CONTROL | 0 | 0 | 0 | 1 | 1 | 1 / 2 |
+| CONTROL | 0 | 0 | 0 | 2 | 2 | 2 / 2 |
 | EXPENSIVE | 2 | 0 | 0 | 0 | 2 | 0 / 3 |
-| WORKER | 3 | 0 | 0 | 0 | 3 | 0 / 5 |
-| **Total** | **5** | **0** | **0** | **1** | **6** | **1 / 10** |
+| WORKER | 4 | 0 | 0 | 0 | 4 | 0 / 5 |
+| **Total** | **6** | **0** | **0** | **2** | **8** | **2 / 10** |
 
 ## Repository Queue / Control Tasks
 
@@ -21,6 +21,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | WRK-A4D-JOINT-DIAGONAL-INVISIBLE-GERM | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
 | WRK-A4D-METRIC-ONLY-SEED-SYMBOL-RELATION | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
 | WRK-A4D-ELIN-ESP-EXECUTABLE-OWNER | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
+| CTRL-D0-OPERATIONAL-CUT-RESEARCH-INTAKE | CONTROL | REVIEW | ROOT | - |
+| WRK-D0-OPERATIONAL-CUT-PROTOCOL-PAIR | WORKER | PLANNED | CTRL-D0-OPERATIONAL-CUT-RESEARCH-INTAKE | D0-POPPERIAN-BOOTSTRAP-001, D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001 |
 
 ## Registry Health & Metrics
 
