@@ -13,9 +13,10 @@
 J2-POLARIZED-L4-JOINT-NULLSPACE-CENSUS-CERTIFIED
 ```
 
-The terminal is deliberately narrower than the brief's wording. Section 0.2
-lists the two brief obligations that are **not** met and are recorded as open
-rather than claimed.
+The terminal is narrower than the brief's wording. Section 0.2 lists the one
+brief gap that remains: gauge is not assigned, because that needs the actual
+Lorentz/metric quotient, which this task does not build. The dimensional
+metric/connection/mixed split itself is certified in section 6c.
 
 ## 0.1 Corrections to the first revision of this memo
 
