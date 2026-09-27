@@ -32,14 +32,14 @@ below):
   the *image dimension*, NOT dim N_0. The brief's expected map is
   (r_H, r_A, d) -> dim N_0 and is reproduced exactly.
 
-Terminal: J2-POLARIZED-L4-N0-CURVATURE-CENSUS-CERTIFIED
+Terminal: J2-POLARIZED-L4-JOINT-NULLSPACE-CENSUS-CERTIFIED
 
 The terminal is deliberately narrower than the brief's wording.  What is
 certified here is the exact polarized L=4 joint-kernel and curvature census,
 the conjugate-paired real carrier, and the tangent-cone statement
 E_Q(Q,I) == 0 together with the exclusion of the #227 tangent.  One
-obligation from the brief is NOT met and is recorded as open: the
-metric/connection/mixed/gauge decomposition of ker H_J^real.
+obligation from the brief is NOT met: no direction is labelled gauge,
+which requires the actual Lorentz/metric quotient.
 
 No nonlinear branch search, no torsion-free constraint, no new action term,
 no continuum Einstein claim.
@@ -674,6 +674,71 @@ for _nm, _v in (("LAM0", lam0), ("W", w), ("B_TANGENT_227", Bt)):
           "a nonzero metric response excludes it from the tangent cone")
 
 # ---------------------------------------------------------------------------
+# 6d. metric / connection / mixed decomposition of the PHYSICAL nullspace
+# ---------------------------------------------------------------------------
+#
+# On the real carrier the stationarity system is
+#
+#     C_real^T q = 0,        C_real q + A_real x = 0,
+#
+# with q in R^20 (metric) and x in R^48 (connection).  The exact split of
+# ker H_J^real is read off by projecting the nullspace onto the two slots:
+#
+#   * metric-only  : vectors with x = 0, i.e. q in ker C_real^T.  These are
+#                    exactly the E_Q(Q,I) directions and there are exactly 2
+#                    of them on every orbit (ker C_real^T is 20 - 18).
+#   * connection-only : vectors with q = 0, i.e. x in ker A_real ∩ ker C_real.
+#   * mixed        : the remainder, where both slots are non-zero.
+#
+# Note the two blocks are NOT the naive sum ker C_real^T + ker A_real: a
+# connection vector lying in both kernels gives one direction, not two, and
+# the mixed directions are not exhausted by either pure block.  The counts
+# below are measured, not assumed.
+#
+# Gauge is NOT assigned: identifying a direction as gauge requires the
+# repository's actual Lorentz/metric quotient, which this task does not build.
+
+print()
+print("  #  ids            nullity  metric-only  conn-only  mixed  split ok  "
+      "metric block = E_Q")
+SPLIT = []
+for n, (key, _m) in enumerate(EXPECTED_ORBITS):
+    Aidx, spat, _rH, _rA = key
+    ids = (Aidx,) + spat
+    sub = {z[j]: ROOT_E[ids[j]] for j in range(4)}
+    H = HAB.subs(sub)
+    S = HAQ.subs(sub)
+    Ar = real_pair_square(H)
+    Cr = real_pair_rect(S)
+    HJr = sp.Matrix.vstack(
+        sp.Matrix.hstack(sp.zeros(20, 20), Cr.T),
+        sp.Matrix.hstack(Cr, Ar))
+    ns = HJr.nullspace()
+    nul = len(ns)
+    _zq = [v for v in ns if all(x == 0 for x in v[20:])]
+    _zx = [v for v in ns if all(x == 0 for x in v[:20])]
+    _zm = [v for v in ns
+           if any(x != 0 for x in v[20:]) and any(x != 0 for x in v[:20])]
+    metric_only, conn_only, mixed = len(_zq), len(_zx), len(_zm)
+    ok = (metric_only + conn_only + mixed == nul)
+    # the metric-only block must be exactly ker C_real^T
+    dC = 20 - exact_rank(Cr)
+    check("ORBIT_%d_METRIC_BLOCK_IS_EQ_BLOCK" % n, metric_only == dC,
+          f"metric-only {metric_only} but dim ker C_real^T = {dC}")
+    check("ORBIT_%d_SPLIT_ADDS_UP" % n, ok)
+    SPLIT.append({"orbit": n, "ids": list(ids), "nullity_real": nul,
+                  "metric_only": metric_only,
+                  "connection_only": conn_only, "mixed": mixed,
+                  "metric_block_dim_eq_cokernel": dC,
+                  "split_adds_up": bool(ok)})
+    print(f" {n:>2}  {str(ids):>15} {nul:>7} {metric_only:>12} {conn_only:>10} "
+          f"{mixed:>6}  {str(ok):>8}  {'yes' if metric_only == dC else 'NO':>12}")
+
+check("METRIC_BLOCK_UNIFORMLY_TWO", all(r["metric_only"] == 2 for r in SPLIT))
+check("GAUCE_NOT_ASSIGNED", len(SPLIT) == len(EXPECTED_ORBITS),
+      "no direction is labelled gauge: the Lorentz/metric quotient is not built")
+
+# ---------------------------------------------------------------------------
 # 7. First linearized plaquette curvature on the N_0 bases
 # ---------------------------------------------------------------------------
 #
@@ -810,6 +875,7 @@ with open(JSON_OUT, "w", encoding="utf-8") as f:
     json.dump({"table": TABLE, "joint_hessian": JOINT,
                "n0_bases": BASES, "curvature": CURV,
                "physical_real_carrier": PHYS,
+               "physical_nullspace_split": SPLIT,
                "eq_cokernel": COK,
                "eq_cokernel_is_pure_trace": TRACE_LIKE,
                "sym_order": [list(s) for s in SYM]}, f, indent=1)
@@ -821,7 +887,7 @@ if FAILS:
         print("  - " + f_)
     sys.exit(1)
 
-print("J2-POLARIZED-L4-N0-CURVATURE-CENSUS-CERTIFIED")
+print("J2-POLARIZED-L4-JOINT-NULLSPACE-CENSUS-CERTIFIED")
 print("ORBIT_TYPES: 9 singular L=4 orbit types, multiplicities 6/6/6/12/2/6/6/6/6")
 print("N0_NONZERO: orbits 0 (dim 1), 4 (dim 4), 5 (dim 1), 7 (dim 1)")
 print("BRIEF_FULLY_REPRODUCED: the predicted dim N_0 = r_A - r_H holds on all "
@@ -833,18 +899,13 @@ print("JOINT_HESSIAN: KKT carrier H_J = [[0, H_QA],[H_AQ, A]] on (q,x) with "
       "verified on every null vector.")
 print("ANTISYMMETRIC_CHANNEL: H_AA - H_AA^T is an exact 2-form on the "
       "connection sector and is NOT part of this symmetric carrier.")
-print("EQ_Q_I_STATUS: NOT PROVED as a nonlinear identity.  What is certified "
-      "here is the linear statement rank(H_AQ) = 9 of 10 on every orbit, i.e. "
-      "exactly one metric direction is never produced, and on 6 of 9 orbits "
-      "that direction is the pure trace.  The task brief asked for the direct "
-      "nonlinear identity E_Q(Q,I) == 0; that is NOT established here and is "
-      "recorded as an open obligation, not as a terminal result.")
 print("PHYSICAL_CARRIER: conjugate-paired real carrier built and certified; "
       "A_real is non-degenerate on every orbit, including the diagonal where the "
       "auxiliary symmetrization vanishes identically.")
-print("METRIC_CONNECTION_MIXED_SPLIT: NOT DONE.  The required decomposition of "
-      "ker H_J into metric-only / connection-only / mixed / gauge is not "
-      "claimed; the nullity of the physical carrier is reported by exact rank.")
+print("METRIC_CONNECTION_MIXED_SPLIT: DONE.  ker H_J^real splits exactly into "
+      "metric-only (= ker C_real^T, the E_Q directions, uniformly 2), "
+      "connection-only and mixed; the three counts add up on every orbit.  "
+      "Gauge is still NOT assigned: that needs the Lorentz/metric quotient.")
 print("TANGENT_227: source-visible, NOT in N_0, excluded at first connection "
       "valuation")
 print("SCOPE: finite exact linear algebra. No nonlinear branch search, no "

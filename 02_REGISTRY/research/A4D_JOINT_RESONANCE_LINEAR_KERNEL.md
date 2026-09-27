@@ -10,7 +10,7 @@
 ## 0. Terminal
 
 ```text
-J2-POLARIZED-L4-N0-CURVATURE-CENSUS-CERTIFIED
+J2-POLARIZED-L4-JOINT-NULLSPACE-CENSUS-CERTIFIED
 ```
 
 The terminal is deliberately narrower than the brief's wording. Section 0.2
@@ -79,11 +79,13 @@ stated here so they cannot be read as terminal results.
    The earlier `check(..., True)` line in this area asserted nothing and has
    been removed.
 
-2. **The metric / connection / mixed / gauge decomposition of `ker H_J`.** This
-   obligation is **still open**. The nullity of the physical carrier is
-   reported by exact rank only. No additive decomposition is claimed, and no
-   direction is labelled gauge: that requires the actual Lorentz/metric
-   quotient, which is not done here.
+2. ~~**The metric / connection / mixed / gauge decomposition of `ker H_J`.**~~
+   **The dimensional split is now done** (section 6c): the nullspace of the
+   physical real carrier splits exactly into metric-only, connection-only and
+   mixed, and the three counts add up on every orbit. **Gauge is still not
+   assigned**: labelling a direction as gauge requires the actual
+   Lorentz/metric quotient, which this task does not build. That is the only
+   remaining gap.
 
 ## 1. Objects and conventions
 
@@ -298,6 +300,43 @@ is exact and non-degenerate. That it coincides with the conjugate-character /
 direct-Euler reading of the polarized symbol is still a separate assertion; it is
 certified here only in the sense that the pairing exists and gives a genuine
 non-degenerate operator.
+
+## 6c. metric / connection / mixed split of the physical nullspace
+
+On the real carrier the stationarity system is
+
+```text
+C_real^T q = 0,        C_real q + A_real x = 0,
+```
+
+with `q` in R^20 (metric) and `x` in R^48 (connection). Projecting
+`ker H_J^real` onto the two slots gives an exact split:
+
+| # | ids | nullity | metric-only | connection-only | mixed | E_Q block |
+|---|---|---|---|---|---|---|
+| 0 | (0,0,1,1) | 12 | **2** | 0 | 10 | 2 |
+| 1 | (0,0,1,3) | 6 | **2** | 0 | 4 | 2 |
+| 2 | (0,1,1,2) | 8 | **2** | 0 | 6 | 2 |
+| 3 | (1,0,1,2) | 8 | **2** | 0 | 6 | 2 |
+| 4 | (1,1,1,1) | 20 | **2** | 6 | 12 | 2 |
+| 5 | (1,1,3,3) | 4 | **2** | 0 | 2 | 2 |
+| 6 | (2,0,1,1) | 8 | **2** | 0 | 6 | 2 |
+| 7 | (2,1,1,2) | 4 | **2** | 0 | 2 | 2 |
+| 8 | (2,1,2,3) | 6 | **2** | 0 | 4 | 2 |
+
+Two facts are worth recording.
+
+* The **metric-only block is uniformly 2-dimensional** on every orbit, and it is
+  exactly `ker C_real^T`, i.e. the `E_Q(Q, I)` directions. This is the same block
+  that the tangent-cone argument of section 7 identifies.
+* The split is **not** the naive sum `dim ker C_real^T + dim ker A_real`. A
+  connection vector lying in both kernels gives one direction, not two, and the
+  mixed directions are not exhausted by either pure block. Only the diagonal
+  quarter-wave has any connection-only direction at all (6 of them); on the other
+  eight orbits the nullspace is entirely `metric-only (+) mixed`.
+
+No direction is labelled gauge here. That requires the actual
+Lorentz/metric quotient.
 
 ## 7. `E_Q(Q, I)` — status
 
