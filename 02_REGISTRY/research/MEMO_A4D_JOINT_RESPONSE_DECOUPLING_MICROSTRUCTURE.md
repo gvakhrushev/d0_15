@@ -444,6 +444,7 @@ python3 02_REGISTRY/research/certificates/a4d_y_phase_resolved_compatible_respon
 python3 02_REGISTRY/research/certificates/a4d_y_singleq_curvature_witness_check.py
 python3 02_REGISTRY/research/certificates/a4d_y_joint_first_slow_injectivity_check.py
 python3 02_REGISTRY/research/certificates/a4d_y_product_plane_seed_check.py
+python3 02_REGISTRY/research/certificates/a4d_y_j12_product_plane_local_ideal_check.py
 python3 02_REGISTRY/research/certificates/a4d_y_curved_normaljet_degree2_obstruction_check.py
 python3 02_REGISTRY/research/certificates/a4d_y_stationary_center_family_coker_check.py
 python3 02_REGISTRY/research/certificates/a4d_y_variable_curvature_normal_jet_check.py
@@ -526,3 +527,29 @@ why the regular periodic mean certificate cannot be promoted to an exact
 every-period tower identity by zero-padding means or invoking M1, and why
 the #216 coupled normal rescue is not supplied by #275's macroscopically
 flat exact Y lift. Neither task-level terminal is changed.
+
+## Exact `J12` product-plane local ideal
+
+The checker `a4d_y_j12_product_plane_local_ideal_check.py` verifies the
+phase-0 ordered link `C_Y(1) C_B(-d) C_J12(rho)` with independent values
+`f0=f(x), f_i=f(x-e_i)`. Put
+
+```text
+D = 3*d^4*(rho+3)^2 + 4*(rho-4)^2.
+```
+
+An explicit rational combination of the three boost Euler rows equals
+`D*(3*f0^2-f1^2-f2^2-f3^2)`. Thus every allowed real `d != 0` and every real
+`rho` force the local squared-profile Laplacian to vanish. At `d=0`,
+`rho=4/3` is also regular (`D=256/9`); the only real local exception is
+`(d,rho)=(0,4)`. There the role-0 ideal has a positive nonconstant witness
+`(1,3/7,1,1)` with Laplacian `40/49`.
+
+On the homogeneous phase-link slice at this exceptional point, three spatial
+connection rows are `(3*f0-2*f2-f3)/3`, `(f2-f3)/3`, and `(f1-f3)/3`; they
+force all four local solder values to agree, so the witness does not extend
+to a stationary solution on this slice. The check allows an independent
+phase-2 `J12` parameter but keeps phase-0 link amplitudes homogeneous across
+spatial sites. Arbitrary sitewise transverse links, the metric equations on
+a complete surviving component, and the refinement-uniform response remain
+open. This finite local calculation does not change either PR terminal.

@@ -1,0 +1,37 @@
+{
+  "schema": "a4d-y-j12-product-plane-local-ideal-v1",
+  "owner": "a4d_y_slow_exact_plane_check.py::edge_euler",
+  "ansatz": "phase-0 K0=CY(1) CB(-d) CJ12(rho); spatial links identity; f is time-independent",
+  "variables": [
+    "f0=f(x)",
+    "f1=f(x-e1)",
+    "f2=f(x-e2)",
+    "f3=f(x-e3)"
+  ],
+  "role0_boost_combination": "sum_i alpha_i*E_Ki = D*(3*f0^2-f1^2-f2^2-f3^2)",
+  "D": "3*d^4*(rho+3)^2 + 4*(rho-4)^2",
+  "chart": "real d,rho; 3*d^2 != 4; rho^2+4 > 0",
+  "generic_consequence": "the role-0 boost Euler block forces the squared-profile Laplacian to vanish except at (d,rho)=(0,4); in particular for every allowed d!=0, all real rho are covered",
+  "rho_4_over_3": "not exceptional; D(0,4/3)=256/9",
+  "exceptional_role0_real_component": {
+    "equation": "21*f0^2-7*f1^2+10*f1-7*f2^2-2*f2-7*f3^2-8*f3=0",
+    "positive_witness": [
+      "1",
+      "3/7",
+      "1",
+      "1"
+    ],
+    "laplacian_at_witness": "40/49"
+  },
+  "exceptional_full_local_control": {
+    "phase2_link": "CY(-1) CJ12(tau), arbitrary real tau, homogeneous over spatial sites",
+    "spatial_rows": [
+      "E_(role1,J12)=(3*f0-2*f2-f3)/3",
+      "E_(role1,J23)=(f2-f3)/3",
+      "E_(role2,J13)=(f1-f3)/3"
+    ],
+    "consequence": "these full-connection rows force f0=f1=f2=f3 on this homogeneous phase-link slice",
+    "limitation": "not checked for arbitrary sitewise phase-0 link parameters; the nonconstant role-0 witness is not a joint stationary branch"
+  },
+  "scope": "exact finite local Euler ideal; no global PR terminal, metric closure, or refinement-uniform theorem"
+}
