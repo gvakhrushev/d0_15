@@ -1,204 +1,105 @@
-# A4D-Y temporal Lorentz product rigidity audit
+# A4D Y temporal Lorentz product-rigidity audit
 
 Task: `EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE`  
 PR: #310  
-Status: exact scoped advances; global terminal not reached.
+Status: exact scoped results; global terminal remains open.
 
-## 1. Scope correction for the submitted extra-boost factor
+## The submitted extra boost is not an independent direction
 
-The current owner convention in
-`a4d_y_two_center_cartan_transport_check.py` is
+In the owned convention, `B=K1+K2+K3`. The proposed added generator was also
+`W=K1+K2+K3`, so `C_B(-d) C_W(kappa)` stays in the same one-dimensional
+subgroup. Exact Cayley composition gives
 
-[
-B=K_1+K_2+K_3.
-]
+```text
+C_B(-d) C_B(kappa) = C_B(t),
+t = 4*(kappa-d)/(4-3*d*kappa).
+```
 
-The submitted follow-up also names its added generator
-(W=K_1+K_2+K_3). Under those definitions the product
+The submitted coefficient is exactly `(3*t^2+4)/(3*t^2-4)`. Its negative
+discriminant is correct, but it reparameterizes the already owned boost row.
+A genuinely new boost direction must be specified as a different generator.
 
-[
-C_B(-d)C_W(kappa)
-]
+Owner: `a4d_y_boost_cayley_composition_check.py`.
 
-does not add an independent boost direction. Exact Cayley composition gives
+## Arbitrary temporal boost direction is excluded on the `z=1` seed
 
-[
-C_B(-d)C_B(kappa)=C_B(t),
-qquad
-t=rac{4(kappa-d)}{4-3dkappa}.
-]
+Let `V=u1*K1+u2*K2+u3*K3`, `r2=u1^2+u2^2+u3^2`, and `s=u1+u2+u3`. For the
+product-plane solder `S_f=I+(f-1)*P_perp` and temporal link `C_Y(1)*C_V`, the
+literal role-0 boost Euler rows have an exact polynomial combination
 
-Moreover the submitted coefficient is exactly
+```text
+P1*E_K1 + P2*E_K2 + P3*E_K3
+  = ((r2+4)*(s^2*r2+64)/(r2-4)) * (3*f0^2-f1^2-f2^2-f3^2).
+```
 
-[
-c(d,kappa)=rac{3t^2+4}{3t^2-4}.
-]
+On the real Cayley chart `r2 != 4`, the multiplier is nonzero because
+`r2+4>0` and `s^2*r2+64>=64`. Stationarity therefore makes `f^2`
+backward-harmonic; the finite maximum principle makes `f` constant on a
+connected periodic spatial carrier. This covers all three real temporal
+boost directions, including those transverse to `K1+K2+K3`.
 
-Its discriminant
-(-48(3d^2-4)^2) is correct, but in the current owner notation this is a
-reparameterization of the existing one-dimensional (B) subgroup. If a
-different generator was intended, it must be specified explicitly.
+Owner: `a4d_y_full_boost_product_rigidity_check.py`.
 
-Owner:
-`a4d_y_boost_cayley_composition_check.py`.
+## Arbitrary temporal `SO(3)` spin with the owned boost-dual factor
 
-## 2. Exact full temporal boost rigidity
+Let `R=a*J12+b*J13+c*J23` and use `K0=C_Y(1)*C_B(-d)*C_R`. Three literal
+role-0 boost rows have the exact combination
 
-Let
+```text
+C1*E_K1 + C2*E_K2 + C3*E_K3
+  = -2*(3*d^2+4)/(3*d^2-4) * Mspin * (3*f0^2-f1^2-f2^2-f3^2),
+Mspin = 3*d^4*(a-b+c+3)^2 + 4*(a-b+c-4)^2.
+```
 
-[
-V=u_1K_1+u_2K_2+u_3K_3,qquad
-r^2=u_1^2+u_2^2+u_3^2,qquad
-s=u_1+u_2+u_3,
-]
+The multiplier vanishes over the reals only when `d=0` and `a-b+c=4`.
+On that full exceptional plane, nine spatial-role rotation rows are linear
+in `(f0,f1,f2,f3)`, have rank 3, and have kernel exactly
+`span{(1,1,1,1)}`. The exceptional case therefore also forces a constant
+product profile. The exact checker verifies both reciprocal phase-2
+completion and the alternative `C_Y(1)^(-1)*C_R` phase-2 ordering.
 
-and use the temporal link
+Owner: `a4d_y_full_spin_product_rigidity_check.py`.
 
-[
-K_0=C_Y(1)C_V
-]
+## Independent `J12` coordinate audit
 
-on the product-plane solder (S_f=I+(f-1)P_perp).
+The separate local certificate for `C_Y(1)*C_B(-d)*C_J12(rho)` writes the
+boost-row multiplier as
 
-A polynomial combination of the three literal role-0 boost Euler rows is
+```text
+D = 3*d^4*(rho+3)^2 + 4*(rho-4)^2.
+```
 
-[
-P_1E_{K_1}+P_2E_{K_2}+P_3E_{K_3}
-=
-rac{(r^2+4)(s^2r^2+64)}{r^2-4}
-left(3f_0^2-f_1^2-f_2^2-f_3^2ight).
-]
+It confirms that `rho=4/3` at `d=0` is regular. At `(d,rho)=(0,4)` the role-0
+boost block alone has the positive nonconstant witness
+`(f0,f1,f2,f3)=(1,3/7,1,1)` with Laplacian `40/49`; three selected spatial
+rows kill it on the homogeneous phase-link slice, allowing an independent
+phase-2 `J12` parameter. This is a coordinate cross-check of the full-spin
+result, not a classification with arbitrary sitewise link amplitudes.
 
-On the real Cayley chart (r^2
-e4),
+Owner: `a4d_y_j12_product_plane_local_ideal_check.py`.
 
-[
-r^2+4>0,qquad s^2r^2+64ge64,
-]
-
-so stationarity forces the backward-harmonic product equation. On a connected
-periodic spatial carrier the finite maximum principle makes (f) constant.
-
-Thus all three real temporal boost directions, including the two directions
-transverse to (K_1+K_2+K_3), are excluded as a product-profile rescue in this
-ansatz.
-
-Owner:
-`a4d_y_full_boost_product_rigidity_check.py`.
-
-## 3. Exact full temporal SO(3) spin rigidity
-
-Let
-
-[
-R=aJ_{12}+bJ_{13}+cJ_{23}
-]
-
-and use
-
-[
-K_0=C_Y(1)C_B(-d)C_R.
-]
-
-Three literal role-0 boost rows have a polynomial combination
-
-[
-C_1E_{K_1}+C_2E_{K_2}+C_3E_{K_3}
-=
--rac{2(3d^2+4)}{3d^2-4}
-M_{m spin}
-left(3f_0^2-f_1^2-f_2^2-f_3^2ight),
-]
-
-with
-
-[
-M_{m spin}
-=
-3d^4(a-b+c+3)^2+4(a-b+c-4)^2.
-]
-
-For real parameters the multiplier can vanish only on
-
-[
-d=0,qquad a-b+c=4.
-]
-
-On that complete exceptional plane the nine spatial-role rotation rows are
-linear in ((f_0,f_1,f_2,f_3)), have rank three, and have kernel exactly
-
-[
-operatorname{span}(1,1,1,1).
-]
-
-Hence the exceptional plane also forces
-(f_1=f_2=f_3=f_0).
-
-The exceptional transport rows are unchanged under the two phase-2
-conventions checked explicitly:
-
-1. reciprocal completion ([K,I,K^{-1},I]);
-2. same-spin ordering (C_Y^{-1}C_R) on phase 2.
-
-Therefore the result is not a phase-order artifact.
-
-Owner:
-`a4d_y_full_spin_product_rigidity_check.py`.
-
-## 4. What is now excluded
-
-For the (z=1) product-plane background, nonconstant (f) cannot be rescued
-by either of the following temporal-only correction classes:
-
-- an arbitrary real pure boost Cayley factor;
-- an arbitrary real spatial (SO(3)) rotation Cayley factor together with
-  the owned boost-dual (B) factor.
-
-This strictly strengthens the earlier commuting (Y/B) necessary-row no-go.
-
-## 5. Remaining temporal question: noncommuting boost + rotation
+## Remaining temporal question: noncommuting boost and spin
 
 The genuinely new six-parameter factor is
+`K0=C_Y(1)*C_V*C_R`, with arbitrary `V` and `R`. The reported numerical
+scout found a one-dimensional left-null combination of the three boost rows
+that cancels all linear neighbour-`f` terms at its sampled parameter points;
+the remaining quadratic coefficients had the Laplacian ratio `3:-1:-1:-1`.
+That is diagnostic evidence only. No exact multiplier or complete real zero
+locus has been established for the mixed six-parameter family.
 
-[
-K_0=C_Y(1)C_VC_R
-]
+The exact `J12` certificate above is the slice `V=d*(K1+K2+K3)` and
+`R=rho*J12`; it is a regression control for the next elimination, not a
+substitute for it.
 
-with arbitrary (V) and (R).
+## Global boundary
 
-A direct exact six-parameter SymPy factorization exceeded the current symbolic
-runtime. A numerical coefficient-level scout was therefore used only to choose
-the next exact target:
+Even full temporal Lorentz product rigidity would not close PR #310. Arbitrary
+transverse corrections on spatial links, an exact all-Bloch classification
+of the full joint symbol, a refinement-uniform range estimate, and nonlinear
+center/range control or an admissible joint-critical countersequence remain
+open. The most negative eigenvalue of the connection Hessian is not a
+uniform inverse certificate; the required linear object is a projected
+smallest-singular-value bound or an exact Laurent-minor equivalent.
 
-- 500 initial random real points and 5000 wider samples were checked;
-- at every checked point the three boost Euler rows possessed a one-dimensional
-  left-null combination cancelling all terms linear in the neighbouring
-  (f_i);
-- the remaining quadratic coefficients had the Laplacian ratio
-  (3:-1:-1:-1) to numerical precision;
-- no counterexample to that structure was observed.
-
-This is diagnostic only. It is not promoted to an exact theorem.
-
-The exact missing object is the rational multiplier of that six-parameter
-combination and its real zero locus. The likely first hostile control is the
-known spin exceptional locus (V=0, a-b+c=4), but no claim that it is the
-complete zero set is made.
-
-## 6. Global boundary
-
-Even a full temporal-Lorentz product rigidity theorem would not close PR #310.
-Still open are:
-
-- arbitrary transverse corrections on spatial links;
-- exact all-Bloch classification of the full (136	imes96) joint symbol;
-- a refinement-uniform range estimate in the declared owner topology;
-- nonlinear reduced center/range control or a genuine joint-critical
-  countersequence.
-
-The connection-only quantity (minlambda(H_{AA})) is not accepted as a
-uniform inverse certificate. The required linear object is a smallest
-singular-value/lower-bound statement for the correctly projected full joint
-operator, or an exact Laurent-minor equivalent.
-
-No task-level terminal is claimed here.
+No task-level `CLOSED` or global `NOGO` is claimed.
