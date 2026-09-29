@@ -2,11 +2,11 @@
 >
 > A follow-up literal-pairing audit found that the mixed metric/connection Bloch phase in the ea6e9d0 response assembly did not follow the same test-variable placement convention as the connection block. The flat z=0 control did not detect this because the sign enters quadratically there. Therefore the exported z=1 TT defect at ea6e9d0 must **not** be used as an on-shell or physical response obstruction.
 >
-> After correcting that phase convention in the follow-up calculation, a phase-resolved metric Euler term appears already at first slow order and vanishes only after four-phase averaging. Solving the full normal-jet compatibility problem, rather than the one-direction ansatz, removes most of these apparent defects. In the reported 20-component geodesic-normal curvature test, the linear compatibility system leaves one physical compatible curvature component; on that surviving component the corrected response agrees exactly with the flat Einstein control.
+> A corrected exact checker is now integrated for the 10-component low-color response, all four Bloch axes, and the four-axis averaged `q12` values. It reproduces the supplied averages, but it does not yet check the 40-component phase-resolved metric Euler or the reported 20-component normal-curvature compatibility calculation. Those latter claims remain provisional.
 >
-> The corrected replay/certificate for this follow-up result is **not yet present in this branch**. Until it is committed and independently replayed, treat the preceding paragraph as a reviewed execution result awaiting repository certification, not as a registered theorem.
+> The corrected checker covers only the finite low-color averages. Treat per-site values, the `240`-entry count, and the normal-jet compatibility result in the supplied report as awaiting exact repository replay.
 >
-> Consequently the task terminal remains OPEN. The smallest live blocker is now: construct the exact nonlinear stationary branch from the compatible genuinely-curved normal jet and prove a refinement-uniform remainder estimate strong enough that the h^-2-normalized response converges to the Einstein value; or produce a corrected on-shell compatible curvature direction with a persistent exact response defect.
+> Consequently the task terminal remains OPEN. The next gate is an owner-faithful phase-resolved 40-row mixed Euler and the exact curvature-to-center compatibility map. Only then can the nonlinear stationary branch and refinement-uniform remainder be attempted.
 
 # A4D joint response decoupling — stationary-center quotient
 
@@ -49,47 +49,36 @@ Separate the stationary center from transverse range directions. Normal rescue m
 
 The decisive finite test is the slow Bloch metric symbol around a genuinely curved point of the Y branch, with a Lyapunov–Schmidt reduction at the singular zero-momentum connection Hessian. No inverse of that singular Hessian is used.
 
-## 3. Exact finite-cell response at z = 1
+## 3. Corrected finite response at z = 1
 
-The certificate a4d_y_curved_response_quotient_check.py reconstructs the full 96 by 96 connection Hessian from the four oriented face factors using exact rational arithmetic.
+The historical `a4d_y_curved_response_quotient_check.py` and its JSON retain the superseded one-axis phase assignment. The current checker is `a4d_y_curved_response_phase_corrected_check.py`; it reconstructs the 96 by 96 connection Hessian and uses the corrected mixed convention: connection RHS `B(lambda^-1)`, metric readout `B(lambda)`.
 
-At z = 0, the reconstructed Hessian equals the owned #275 matrix L2/2 entry by entry. Its exact rank is 80 and its kernel has dimension 16. This is the flat assembly control.
+At z = 0, the reconstructed Hessian equals the owned #275 matrix `L2/2` entry by entry, has exact rank 80 and kernel dimension 16, and the low-color quadratic symbol matches one half of the Einstein symbol in all four axes. At z = 1, the Hessian has exact rank 94 and a two-dimensional center spanned by the right-log Y tangent and the phase-0/2 boost-dual direction. The checker solves the range and center equations exactly for each axis.
 
-At z = 1, the Hessian has two independent exact null vectors: the right-log Y tangent and the phase-0/2 boost-dual direction. Clearing denominators by 14 and reducing modulo 1,000,003 gives rank at least 94; the two exact null vectors give rank at most 94. Hence the rational rank is exactly 94 and the center dimension is exactly two.
+For the 10-component metric perturbation shared across the four phases, the corrected `q12` coefficient and its defect from the flat control are:
 
-For Bloch modulation in role direction e0, set lambda = exp(t) and use one low-color metric perturbation q shared across the four phases. The exact reduced center matrix at order t² is diagonal with entries -2500/8967 and -49/356, so it is nondegenerate. The left-center compatibility conditions at orders zero and one vanish exactly. The connection range and center corrections are solved with a bordered exact system, and the certificate checks the full range equations and the reduced center equation with zero residual. The JSON exports the exact right-kernel columns, left-cokernel rows, and the 96-entry q12 range-correction witnesses at orders t⁰ and t¹.
+| Bloch axis | Curved `q12` coefficient | Defect vs flat | Defect rank |
+|---|---:|---:|---:|
+| `e0` | `-186451/236250` | `-34163/118125` | 6 |
+| `e1` | `-2665927/85127280` | `-2665927/85127280` | 8 |
+| `e2` | `-2665927/85127280` | `-2665927/85127280` | 8 |
+| `e3` | `177811967/340509120` | `7557407/340509120` | 8 |
 
-The flat control reproduces the owned Einstein symbol: the coefficient of t² per site agrees entry by entry with one half of the linearized Einstein symbol in the repository Gram convention. Since t = i k0, this is the required negative one-half Einstein coefficient in physical k0².
-
-At z = 1 the transverse-traceless q12 component for momentum e0 has these exact coefficients per site:
-
-| Quantity | Coefficient of t² |
-|---|---:|
-| Flat Einstein control | -1/2 |
-| Curved Y branch, z = 1 | 38218/13125 |
-| Difference, curved minus flat | 89561/26250 |
-
-The full TT subspace for momentum e0 is spanned by q12 and q13. Its exact per-site defect matrix is [[89561/26250, -92753/52500], [-92753/52500, 89561/26250]], with determinant 2504701/294000, so the response mismatch survives the linearized diffeomorphism quotient. The q12 diagonal witness is already nonzero by itself. In physical k0² the matrix sign is reversed. The discrepancy is an exact rational Hessian/Schur response defect, not a floating-point or rank-threshold artifact.
-
-Two independent exact Schur evaluations at lambda = 1 + 1/20 and 1 + 1/100 converge toward the computed quadratic coefficient, with the latter error smaller. They are corroborating finite controls; the Lyapunov–Schmidt coefficient calculation is the exact derivation.
+In this 10-component reduction the averaged first-order response vanishes in each axis. This is a finite low-color result. It is not the full local 40-component Euler readout, and the reported per-site coefficients are not asserted by this checker. The `e0,q12` averaged coefficient is a finite TT-sector entry, but its on-shell status still depends on phase-resolved and normal-jet compatibility.
 
 ## 4. Reproduction
 
 Run:
 
-    python3 02_REGISTRY/research/certificates/a4d_y_curved_response_quotient_check.py
+    python3 02_REGISTRY/research/certificates/a4d_y_curved_response_phase_corrected_check.py
 
-The script checks the flat owner match, exact flat and curved ranks, center vectors, Fredholm compatibility, nondegenerate reduced center matrix, exact range solves, Einstein control, TT non-gauge defect, direct-lambda convergence, and a hostile wrong-phase-transpose control that fails. It also compares its result with the pinned JSON. The certified finite-cell terminal is:
+The script checks the flat owner match, exact ranks and center vectors, four-axis Fredholm compatibility, exact range solves, all-axis Einstein controls, the submitted averaged ledger, a direct rational Schur limit control, and a hostile swapped-phase control. The exact generated output is `a4d_y_curved_response_phase_corrected_results.json`; the submitted JSON is retained as `a4d_y_curved_response_corrected_report.json` (source SHA-256 `79e6db7d96a0863a6af56e94752d080d5505a7fc47a307b752269dd092c4e230`). Only its four-axis aggregate fields are cross-checked; per-site entries are explicitly outside this certificate.
 
-    A4D-Y-CURVED-RESPONSE-QUOTIENT-OBSTRUCTED-AT-Z1-TT
-
-The JSON records the full 10 by 10 flat and curved t² matrices, center matrix, rank evidence, exact TT defect, and the finite scope.
+The registered scope is `A4D-Y-CURVED-RESPONSE-PHASE-CORRECTED-FINITE-RESPONSE`, not an Einstein no-go terminal.
 
 ## 5. What this settles and what it does not
 
-The coefficient identity S_z^[2] = S_0^[2] fails at the curved #232 vacuum z = 1 in a physical TT component. Therefore the proposed finite stationary-center response-equivalence identity is false in this tested direction. This is a concrete response-quotient obstruction at the Hessian level.
-
-It does not yet close #310 negatively. The task requires an actual smooth-background, source-compatible exact joint-critical sequence in the genuine Lorentz quotient whose normalized response gap has a nonzero limit or liminf. A Hessian defect at one curved vacuum is not that nonlinear sequence. It also does not prove global homogenization failure for every source convention or every physical branch.
+The corrected four-axis aggregate contains nonzero finite response differences at z = 1. It does not settle the response on the full phase-resolved physical quotient. The task requires the exact source-compatible normal-jet map and then an actual smooth-background joint-critical sequence before either finite mismatch can support a continuum conclusion.
 
 The following distinctions remain binding:
 
@@ -101,9 +90,9 @@ The following distinctions remain binding:
 
 ## 6. Single remaining gate
 
-The smallest missing result is a uniform nonlinear Lyapunov–Schmidt continuation of the z = 1 Y stationary center over a genuinely curved sampled smooth metric, with the declared #216 comparator and source convention, and with a remainder that is o(1) after the h^-2 normalization. The exact TT Hessian defect supplies the candidate nonzero response gap; the continuation must show that it persists on an exact source-compatible joint-critical sequence.
+The smallest missing repository result is the owner-faithful 40-row phase-resolved response plus the exact 20-component normal-curvature compatibility map. If that map leaves a nonzero compatible direction, continue it through a uniform nonlinear Lyapunov--Schmidt construction over a genuinely curved sampled metric and prove an `o(1)` remainder after `h^-2` normalization. The submitted report's claim of one surviving curvature component is not yet independently certified.
 
-Until that continuation is proved or refuted, keep PR #310 Draft and Lifecycle IN_PROGRESS. Do not promote the finite certificate to either task terminal:
+Until these gates are proved or refuted, keep PR #310 Draft and Lifecycle IN_PROGRESS. Do not promote the finite certificate to either task terminal:
 
 - Positive: A4D-JOINT-PALATINI-RESPONSE-DECOUPLING-CLOSED.
 - Negative: A4D-JOINT-MICROSTRUCTURE-METRIC-RESPONSE-NOGO.

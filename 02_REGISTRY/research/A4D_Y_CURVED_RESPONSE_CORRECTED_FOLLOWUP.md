@@ -11,25 +11,35 @@ The exact finite response certificate committed at ea6e9d0 established a nonzero
 
 Therefore:
 
-- the ea6e9d0 TT numbers remain a useful regression fixture;
+- the ea6e9d0 TT numbers remain a historical regression fixture only;
 - they are not a valid physical no-go witness;
-- the response problem must be redone with phase-resolved metric Euler output and the full geodesic-normal curvature compatibility system.
+- the corrected convention is connection RHS `B(lambda^-1)` and metric readout `B(lambda)`;
+- the response problem must still be completed with phase-resolved metric Euler output and the full geodesic-normal curvature compatibility system.
 
-The follow-up execution reported three important facts that now define the research frontier:
+## 0.1 Independently replayed finite correction
 
-1. after the phase correction, the full 40-component phase-resolved metric Euler has a first-slow-order contribution that disappears under four-phase averaging;
-2. one-coordinate slow ansätze are too restrictive because spatial center variations cancel part of the apparent obstruction;
-3. in the full 20-component geodesic-normal curvature test, the linear compatibility system leaves one compatible physical curvature component, and on that surviving component the corrected response equals the flat Einstein control exactly.
+The new certificate `a4d_y_curved_response_phase_corrected_check.py` independently reconstructs the corrected **10-component low-color response** for each of the four Bloch axes. It verifies the submitted `q12` coefficient, defect, and defect rank in `a4d_y_curved_response_corrected_report.json`; it also checks the flat Einstein control, exact center/range equations, and direct rational Schur values. The regenerated exact output is `a4d_y_curved_response_phase_corrected_results.json`.
 
-These follow-up claims still require repository-level exact replay and must not be promoted before that replay exists.
+This does **not** certify the report's four per-site `q12` lists or its 40-row phase-resolved Euler. The committed checker aggregates the metric variable across the four phases. Nor does it certify the reported 20-component normal-curvature compatibility result. Keep those claims provisional until their full owner-level builders and exact outputs are committed.
+
+The submitted four-axis averages are reproduced exactly:
+
+| Bloch axis | corrected `q12` coefficient | defect vs flat | exact defect rank |
+|---|---:|---:|---:|
+| `e0` | `-186451/236250` | `-34163/118125` | 6 |
+| `e1` | `-2665927/85127280` | `-2665927/85127280` | 8 |
+| `e2` | `-2665927/85127280` | `-2665927/85127280` | 8 |
+| `e3` | `177811967/340509120` | `7557407/340509120` | 8 |
+
+The average first-order response vanishes in each direction in this 10-component reduction. This average result alone does not establish that the local 40-component readout vanishes or has a particular sparsity pattern.
 
 ## 1. Immediate certificate target
 
-Create a corrected exact certificate, separate from the historical ea6e9d0 artifact.
+Extend the corrected certificate without replacing the historical ea6e9d0 artifact.
 
 Required outputs:
 
-- literal mixed-block phase convention derived from the same oriented-edge/test-variable placement used for A;
+- literal mixed-block phase convention derived from the same oriented-edge/test-variable placement used for A, including the phase-resolved metric readout;
 - phase-resolved 40-component metric Euler, not only the four-phase average;
 - exact z=0 owner/Schur/Einstein control;
 - exact z=1 connection rank/kernel/cokernel;
