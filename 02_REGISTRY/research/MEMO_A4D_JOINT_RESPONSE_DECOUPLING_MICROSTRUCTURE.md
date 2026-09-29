@@ -528,28 +528,46 @@ every-period tower identity by zero-padding means or invoking M1, and why
 the #216 coupled normal rescue is not supplied by #275's macroscopically
 flat exact Y lift. Neither task-level terminal is changed.
 
-## Exact `J12` product-plane local ideal
 
-The checker `a4d_y_j12_product_plane_local_ideal_check.py` verifies the
-phase-0 ordered link `C_Y(1) C_B(-d) C_J12(rho)` with independent values
-`f0=f(x), f_i=f(x-e_i)`. Put
+## Exact temporal SO(3)-spin product rigidity
 
-```text
-D = 3*d^4*(rho+3)^2 + 4*(rho-4)^2.
-```
+The scoped result in
+[`A4D_Y_TEMPORAL_SPIN_PRODUCT_RIGIDITY.md`](A4D_Y_TEMPORAL_SPIN_PRODUCT_RIGIDITY.md)
+extends the product-plane transport test from separate spin axes to an
+arbitrary simultaneous real spatial rotation
+`R=a J12+b J13+c J23` on the curved temporal links, together with the
+independent boost-dual amplitude `d`.  Exact elimination of the three
+role-0 boost Euler rows leaves the nonnegative multiplier
 
-An explicit rational combination of the three boost Euler rows equals
-`D*(3*f0^2-f1^2-f2^2-f3^2)`. Thus every allowed real `d != 0` and every real
-`rho` force the local squared-profile Laplacian to vanish. At `d=0`,
-`rho=4/3` is also regular (`D=256/9`); the only real local exception is
-`(d,rho)=(0,4)`. There the role-0 ideal has a positive nonconstant witness
-`(1,3/7,1,1)` with Laplacian `40/49`.
+`3*d^4*(a-b+c+3)^2 + 4*(a-b+c-4)^2`.
 
-On the homogeneous phase-link slice at this exceptional point, three spatial
-connection rows are `(3*f0-2*f2-f3)/3`, `(f2-f3)/3`, and `(f1-f3)/3`; they
-force all four local solder values to agree, so the witness does not extend
-to a stationary solution on this slice. The check allows an independent
-phase-2 `J12` parameter but keeps phase-0 link amplitudes homogeneous across
-spatial sites. Arbitrary sitewise transverse links, the metric equations on
-a complete surviving component, and the refinement-uniform response remain
-open. This finite local calculation does not change either PR terminal.
+Its only real exceptional locus is `d=0, a-b+c=4`.  There the nine
+spatial-role rotation Euler rows have exact rank 3 on
+`(f0,f1,f2,f3)` and kernel `span(1,1,1,1)`.  Hence both the generic and
+exceptional cases force the product profile to be constant on a connected
+periodic spatial carrier.  Replay with
+`python3 02_REGISTRY/research/certificates/a4d_y_temporal_spin_transport_check.py`.
+
+This is not a full transverse theorem: spatial links are fixed to identity
+in this certificate.  Together with the 96-variable degree-two normal-jet
+obstruction, it leaves singular/refinement-dependent high-Bloch
+spatial-transverse corrections as the relevant local loophole.  A numerical
+full-joint singular-value scout suggests that, after the folded Y-center is
+separated, the next singular value stays near `0.1128`; that observation is
+diagnostic only.  The required next theorem is an exact all-Bloch lower bound
+on the transverse complement plus a uniform nonlinear remainder estimate.
+
+The directly replayable full-spin checker is
+`a4d_y_full_spin_product_rigidity_check.py`; it rebuilds the literal Euler
+rows and verifies the displayed combination and exceptional rank. The
+shorter `a4d_y_temporal_spin_transport_check.py` is a reduced algebra replay.
+
+As a separate `J12` coordinate audit,
+`a4d_y_j12_product_plane_local_ideal_check.py` writes the multiplier as
+`D=3*d^4*(rho+3)^2+4*(rho-4)^2`. It confirms that `rho=4/3` at `d=0` is
+regular, while the role-0 row block alone has a positive nonconstant witness
+at `(d,rho)=(0,4)`, namely `(f0,f1,f2,f3)=(1,3/7,1,1)` with Laplacian
+`40/49`. Its three selected spatial rows kill that witness on the homogeneous
+phase-link slice, allowing an independent phase-2 `J12` parameter. Neither
+this coordinate check nor the full-spin certificate allows arbitrary
+spatial transverse links or proves the global response terminal.
