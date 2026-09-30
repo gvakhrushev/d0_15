@@ -555,3 +555,36 @@ full-joint singular-value scout suggests that, after the folded Y-center is
 separated, the next singular value stays near `0.1128`; that observation is
 diagnostic only.  The required next theorem is an exact all-Bloch lower bound
 on the transverse complement plus a uniform nonlinear remainder estimate.
+
+## Exact curved joint locus on the quarter-wave character grid
+
+The certificate
+`a4d_y_curved_joint_mu4_locus_check.py` assembles the literal curved `z=1`
+joint Bloch symbol `Q(lambda)=[A(lambda);C(lambda)]` with shape `136x96`.
+Its Laurent stencil is compiled once, and the ranks are computed exactly over
+`Q(i)` at all 256 points of `mu_4^4`. Exactly the four diagonal characters
+`(omega,omega,omega,omega)` have rank 95; the other 252 have rank 96. Since
+there are 96 columns, each folded rank-95 kernel is exactly one-dimensional.
+Replay with
+`python3 02_REGISTRY/research/certificates/a4d_y_curved_joint_mu4_locus_check.py`.
+
+The same owner checks a coefficientwise folding covariance. For every
+`omega in mu_4`,
+
+`Q(omega*lambda) = R(omega) Q(lambda) D(omega)`,
+
+where `D` multiplies each connection column of phase `q` by `omega^q`, and
+`R` multiplies each connection or phase-resolved metric row of phase `p` by
+`omega^(-p)`. Both factors are unitary on the torus. Thus any valid local
+singular-value estimate near the all-one folded character transports with the
+same constant to the other three folded characters.
+
+This finite character census does not exclude additional singularities at
+other torus points. The exact first-slow minor gives
+`||M v||_2 > ||v||_2/8` for the five-column metric constraint `M`; that
+constant is not by itself a lower bound `sigma_min(Q(lambda)) >= |k|/8`.
+Transporting the local first-slow argument to a usable punctured-neighborhood
+bound for the full joint symbol still requires explicit range-inverse and
+Taylor-remainder constants. The exact rational torus cover therefore remains
+open, as do the nonlinear center/transverse reduced equation and its uniform
+remainder.
