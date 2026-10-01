@@ -31,6 +31,12 @@ finite stationary tangent memory = 8 response-visible directions
 
 The second summand is not gauge. Response invisibility does not identify a connection direction with a Lorentz gauge orbit.
 
+A scoped coupled-boost candidate is independently killed on a nonconstant coframe. Fix \(S_h=\operatorname{diag}(1,1,f(hx_1),f(hx_1))\) and the external source \(\tau=0\) before choosing the candidate, with \(f(y)=1+(1-\cos(2\pi y))/50\). For \(B=K_1+K_2+K_3\), \(U(t)=\operatorname{Cayley}(tB)\), and temporal links \((U,I,U^{-1},I)\), direct face differentiation gives
+\[
+(E_K)_{x,0;J_{12}}=-\frac{2t}{4-3t^2}\bigl(f(hx_1)^2-f(h(x_1-1))^2\bigr).
+\]
+The exact replay at \(h=1/4\), \(x_1=1\), \(t=1/5\) is nonzero, so this prescribed-source family is not connection-stationary for \(t\ne0\) in the Cayley chart. The source is not assigned from the residual. Certificate: `02_REGISTRY/research/certificates/a4d_coupled_boost_nonconstant_coframe_check.py`. This is the first of the two requested outcomes; it does not classify other coupled sectors and does not mint a lane terminal.
+
 ## Correct quotient order
 
 For the raw stationary carrier define, where the declared readout topology permits it,
