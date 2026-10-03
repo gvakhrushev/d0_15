@@ -1452,7 +1452,9 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-A4D-CROSSED-PATH-ALGEBRA-BOUNDARY-001", moduleName := "D0.Geometry.A4DCrossedPathAlgebraBoundary",
       theoremName := "crossedPathAlgebraBoundary", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-A4D-CROSSED-DERIVATION-INTEGRABILITY-001", moduleName := "D0.Geometry.A4DCrossedDerivationIntegrability",
-      theoremName := "scalarCandidate_eq_wordMixing;cycle_relation_forces_zero_period;commute_relation_forces_plaquette;pureGauge_preserves_relations;harmonic_period_three;harmonic_period_five;curl_period_three;curl_period_five;period_two_formula_is_zero;scalarCrossedFirstJet_integrability_boundary", status := ClaimStatus.leanCoreProved }
+      theoremName := "scalarCandidate_eq_wordMixing;cycle_relation_forces_zero_period;commute_relation_forces_plaquette;pureGauge_preserves_relations;harmonic_period_three;harmonic_period_five;curl_period_three;curl_period_five;period_two_formula_is_zero;scalarCrossedFirstJet_integrability_boundary", status := ClaimStatus.leanCoreProved },
+    { claimId := "D0-D0-QUOTIENT-SATURATED-CLOSURE-001", moduleName := "D0.Verification.FinalResearchClosureBoundary",
+      theoremName := "final_research_closure_boundary", status := ClaimStatus.pythonCertRequired }
   ]
 
 theorem claimMap_nonempty : claimMap ≠ [] := by

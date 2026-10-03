@@ -49,4 +49,5 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | NO_GO_PROVED | 6 |
 | PASSPORT-CLOSED | 20 |
 | PROOF-TARGET | 74 |
-| **Total** | **889** |
+| RESEARCH-CLASSIFIED | 1 |
+| **Total** | **890** |
