@@ -106,7 +106,66 @@ This artifact does not claim continuum Einstein equations, a unique nonlinear
 connection, Higgs condensation from present-core data, Dirac-compatible
 inductive spectral triples, or physical mass/Yukawa clustering.
 
-## 7. Reproduction commands
+## 7. The actual synthesis theorem and its obstruction
+
+The owned results compose into the following mathematically precise statement.
+
+**Quotient-saturated Einstein-seed theorem (scoped).** Let a finite sampled
+configuration lie on the declared regular IR realization, let its metric
+normal reconstruction be nondegenerate, and assume the joint critical sequence
+has the uniform normal-rescue estimate required by the fixed-realization
+stationary-correspondence lemma. Then the metric projection of the finite
+Euler operator has the limit
+
+\[
+ h^{-2}E_{\star,Q}[g_h](x)=-\frac12G[g](x)+o(1).
+\]
+
+The coefficient is not a fit: the metric Schur symbol is exactly
+\[
+K_{\rm Schur}(k)=\frac14K_{E_\eta}(k)=-\frac12K_G(k),
+\]
+and the parent Ward identity supplies the descended divergence only after the
+auxiliary and coframe equations are imposed. Consequently the physical
+quotient is the response readout \(\Xi\), not the raw connection
+representative. Hidden joint-vacuum curves with \(\Xi=0\) are the same physical
+metric response; response-visible curves are not quotiented away.
+
+This is the strongest honest synthesis currently derivable. It is **not** an
+unconditional theorem, because the hypothesis “every relevant joint critical
+sequence satisfies normal rescue” is exactly the missing compactness/
+stationary-correspondence statement.
+
+There is also a sharp negative result for the most tempting completion route.
+For the fixed cosine warp
+\[
+f(y)=1+(1-\cos 2\pi y)/50,
+\qquad g=\operatorname{diag}(1,-1,-f^2,-f^2),
+\]
+and its independently declared sampled Einstein source, every exact
+connection-stationary field has algebraic total action, while the source trace
+is \(\pi^2L^2/1250\) (for \(L\ge3\)). The two are incompatible because
+\(\pi^2\) is transcendental. Thus this background has **no exact sourced joint
+field**. It cannot serve as either a positive closure proof or a sourced
+counterexample. It closes the source-existence branch itself.
+
+The remaining positive route therefore cannot be “choose a better warp” or
+“quotient all stationary connections.” It must prove one of exactly two
+statements:
+
+1. a uniform joint-critical compactness/normal-rescue theorem on the declared
+   smooth-source domain; or
+2. a weaker metric-only theorem that obtains the same \(-\tfrac12G\) limit
+   directly from the physical response image, without first selecting a
+   connection representative.
+
+The existing source-image reduction does not prove either implication. It
+reduces the question to the literal-current estimate and leaves the domain of
+exact sourced roots nonempty as an explicit hypothesis. Hence no further
+certificate, quotient relabelling, or canonicalization step can close the
+mathematical gap.
+
+## 8. Reproduction commands
 
 ```bash
 python3 04_CERTIFICATES/vp_total_closure_board.py
