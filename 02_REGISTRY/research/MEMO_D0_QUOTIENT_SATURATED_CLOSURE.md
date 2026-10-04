@@ -106,7 +106,70 @@ This artifact does not claim continuum Einstein equations, a unique nonlinear
 connection, Higgs condensation from present-core data, Dirac-compatible
 inductive spectral triples, or physical mass/Yukawa clustering.
 
-## 7. Reproduction commands
+## 7. The actual synthesis theorem and its obstruction
+
+The owned results compose into the following mathematically precise statement.
+
+**Quotient-saturated Einstein-seed theorem (scoped).** Let a finite sampled
+configuration lie on the declared regular IR realization, let its metric
+normal reconstruction be nondegenerate, and assume the joint critical sequence
+has the uniform normal-rescue estimate required by the fixed-realization
+stationary-correspondence lemma. Then the metric projection of the finite
+Euler operator has the limit
+
+\[
+ h^{-2}E_{\star,Q}[g_h](x)=-\frac12G[g](x)+o(1).
+\]
+
+The coefficient is not a fit: the metric Schur symbol is exactly
+\[
+K_{\rm Schur}(k)=\frac14K_{E_\eta}(k)=-\frac12K_G(k),
+\]
+and the parent Ward identity supplies the descended divergence only after the
+auxiliary and coframe equations are imposed. Consequently the physical
+quotient is the response readout \(\Xi\), not the raw connection
+representative. Hidden joint-vacuum curves with \(\Xi=0\) are the same physical
+metric response; response-visible curves are not quotiented away.
+
+This is the strongest honest synthesis currently derivable. It is **not** an
+unconditional theorem, because the hypothesis “every relevant joint critical
+sequence satisfies normal rescue” is exactly the missing compactness/
+stationary-correspondence statement.
+
+A substantial sector of that hypothesis is now closed rather than merely proposed. The exact regular stationary germ theorem in [A4D_CANONICAL_CONSTITUTIVE_GERM_SYNTHESIS.md](A4D_CANONICAL_CONSTITUTIVE_GERM_SYNTHESIS.md) proves that, in a fixed analytic chart, uniformly bounded $C^R$ extensions with $R\ge 7$ are controlled by the sampled Euler residual. In particular, exact regular roots have a unique smooth germ up to a super-algebraic error, and their normalized metric readout agrees with the canonical germ. The theorem includes translated nodal reconstruction, all-solder Schur/Einstein checks, and a hostile UV stencil showing why $R=6$ cannot replace $R=7$. Thus the remaining compactness gap is not “regular fields in general”; it is precisely the non-regular realizable source-image (or an independently proved detector transfer for it).
+
+There is also a sharp negative result for the most tempting completion route.
+For the fixed cosine warp
+\[
+f(y)=1+(1-\cos 2\pi y)/50,
+\qquad g=\operatorname{diag}(1,-1,-f^2,-f^2),
+\]
+and its independently declared sampled Einstein source, every exact
+connection-stationary field has algebraic total action, while the source trace
+is \(\pi^2L^2/1250\) (for \(L\ge3\)). The two are incompatible because
+\(\pi^2\) is transcendental. Thus this background has **no exact sourced joint
+field**. It cannot serve as either a positive closure proof or a sourced
+counterexample. It closes the source-existence branch itself.
+
+The remaining positive route therefore cannot be “choose a better warp” or
+“quotient all stationary connections.” It must prove one of exactly two
+statements:
+
+1. a uniform joint-critical compactness/normal-rescue theorem on the declared
+   smooth-source domain; or
+2. a weaker metric-only theorem that obtains the same \(-\tfrac12G\) limit
+   directly from the physical response image, without first selecting a
+   connection representative.
+
+The existing source-image reduction does not prove either implication. It
+reduces the question to the literal-current estimate and leaves the domain of
+exact sourced roots nonempty as an explicit hypothesis. Hence no further
+certificate, quotient relabelling, or canonicalization step can close the
+mathematical gap.
+
+A second boundary is now exact. The source-image formulation in [A4D_SOURCE_IMAGE_COLLAPSE.md](A4D_SOURCE_IMAGE_COLLAPSE.md) constructs a source *before* solving the links and inverts the owned constitutive law. It gives a genuine joint stationary family whose prescribed mesh sources converge to the smooth zero source in $C^3$, while the unweighted owner-$\ell^1$ normalized response gap stays exactly $6$. The corresponding certificate is `A4D-JOINT-MICROSTRUCTURE-METRIC-RESPONSE-NOGO`. This is a real no-go for the original raw owner topology, not a post-hoc source assignment. Its scope is exact and important: the sources are mesh-dependent, uniformly $C^4$ but not $C^5$, and it does not decide exact samples of one fixed smooth source, the discrete vacuum, or a volume-normalized detector. Therefore the remaining positive theorem cannot retain that raw topology with only $C^3$ source convergence; it must either strengthen source regularity/compatibility or change the detector topology.
+
+## 8. Reproduction commands
 
 ```bash
 python3 04_CERTIFICATES/vp_total_closure_board.py
