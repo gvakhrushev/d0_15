@@ -173,6 +173,10 @@ A third result supplies the completed physical escape hatch without changing tha
 
 The resulting status is precise: the physical observable bridge is complete on its declared preparation domain; the stronger raw connection-to-metric theorem is not a consequence of that bridge and must not be promoted by relabelling.
 
+The remaining fixed-source branch has now been narrowed further. The exact fixed-cosine Einstein source is not merely lacking a response estimate: it is infeasible at every finite mesh. The algebraic stationarity certificate proves that every real physical connection-stationary critical action at the algebraic sampled coframe is algebraic, whereas the prescribed source together with the exact radial action identity would force $\mathscr A_h=\pi^2L^2/1250$. Hence no exact joint pair exists for that source, and G2 cannot be used there as a non-vacuous closure argument. The independently checked stationary-response memory and regular-germ certificates confirm the positive regular sector but do not alter this existence obstruction.
+
+This yields the current terminal decomposition rather than another open-ended search: (i) the regular canonical germ and its Einstein observable are closed; (ii) the fixed cosine continuum-source branch is exactly empty; (iii) unrestricted full-Lorentz instantaneous response has an exact no-go; and (iv) the only unresolved statement is a raw owner-$\ell^1$ collapse for a separately realizable, fixed smooth source in the small identity chart. Any future positive theorem must first exhibit such a nonempty source/root class and then derive a response estimate from its equations; reusing the infeasible cosine source cannot close that gap.
+
 ## 8. Reproduction commands
 
 ```bash
