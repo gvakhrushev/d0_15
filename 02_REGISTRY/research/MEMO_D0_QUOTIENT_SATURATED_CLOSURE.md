@@ -204,6 +204,8 @@ The remaining fixed-source branch has now been narrowed further. The exact fixed
 
 This yields the current terminal decomposition rather than another open-ended search: (i) the regular canonical germ and its Einstein observable are closed; (ii) the fixed cosine continuum-source branch is exactly empty; (iii) unrestricted full-Lorentz instantaneous response has an exact no-go; and (iv) the only unresolved statement is a raw owner-$\ell^1$ collapse for a separately realizable, fixed smooth source in the small identity chart. Any future positive theorem must first exhibit such a nonempty source/root class and then derive a response estimate from its equations; reusing the infeasible cosine source cannot close that gap.
 
+A further synthesis pass consumes the exact Laurent resonance result from PR #317. The owned holomorphic connection operator splits into conjugate chiral blocks; on each generic arithmetic chiral divisor the full operator has rank $23$, while the recorded irreducibility result does not classify higher-codimension rank drops. This is useful structural input, not a nonlinear closure theorem. Combined with the corrected finite Y calculation, it sharpens the last live nonlinear gate: continue the surviving $-Y$ tensor-$Y$ normal jet through the resonance strata and prove a refinement-uniform $o(h^2)$ raw response remainder, or produce a small-chart fixed-source rooted counterexample. The scalar golden tower and generic-divisor rank statement cannot substitute for that continuation, because neither controls the slow source-visible correlations in the full coupled equations.
+
 ## 8. Reproduction commands
 
 ```bash
