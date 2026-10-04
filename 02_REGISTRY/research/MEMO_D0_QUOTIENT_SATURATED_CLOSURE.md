@@ -78,6 +78,21 @@ The designated smooth branch remains admissible and carries the owned IR
 response. Its theorem is branch-scoped. It does not quantify over the curved
 stationary family above.
 
+The quotient branch was rechecked against the owned finite carriers. The exact
+L4 real-carrier census has rank-stable conjugate pairing and a uniform
+two-dimensional metric-only block; the diagonal quarter-wave is the only orbit
+with connection-only null directions. The affine-resolution certificate
+separately proves the flat endpoint dimensions `rank D₀ = 60`, `dim(E/U)=196`,
+and the generic supplied-incidence dimension `192`, with a four-dimensional
+lost incidence datum. The nonlinear proper-Lorentz quotient is complete on
+nondegenerate solder, so local Lorentz directions are not an additional
+unclassified quotient inside the `(Q,K)` carrier. The remaining issue is
+specifically the period lift of the separate affine node-gauge/resolution
+structure to the L4 quotient-coordinate carrier. The exact certificates for
+the real-carrier census, affine image resolution, and nonlinear solder quotient
+all pass; none licenses identifying the L2 affine image with the L4 physical
+carrier.
+
 ## 5. Remaining load-bearing primitive
 
 The only unresolved internal A4D primitive required for a stronger quotient
