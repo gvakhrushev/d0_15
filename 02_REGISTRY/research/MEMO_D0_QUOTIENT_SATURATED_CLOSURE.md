@@ -167,6 +167,8 @@ exact sourced roots nonempty as an explicit hypothesis. Hence no further
 certificate, quotient relabelling, or canonicalization step can close the
 mathematical gap.
 
+A second boundary is now exact. The source-image formulation in [A4D_SOURCE_IMAGE_COLLAPSE.md](A4D_SOURCE_IMAGE_COLLAPSE.md) constructs a source *before* solving the links and inverts the owned constitutive law. It gives a genuine joint stationary family whose prescribed mesh sources converge to the smooth zero source in $C^3$, while the unweighted owner-$\ell^1$ normalized response gap stays exactly $6$. The corresponding certificate is `A4D-JOINT-MICROSTRUCTURE-METRIC-RESPONSE-NOGO`. This is a real no-go for the original raw owner topology, not a post-hoc source assignment. Its scope is exact and important: the sources are mesh-dependent, uniformly $C^4$ but not $C^5$, and it does not decide exact samples of one fixed smooth source, the discrete vacuum, or a volume-normalized detector. Therefore the remaining positive theorem cannot retain that raw topology with only $C^3$ source convergence; it must either strengthen source regularity/compatibility or change the detector topology.
+
 ## 8. Reproduction commands
 
 ```bash
