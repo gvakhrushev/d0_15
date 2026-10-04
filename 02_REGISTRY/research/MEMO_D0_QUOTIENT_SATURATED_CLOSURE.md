@@ -136,6 +136,8 @@ unconditional theorem, because the hypothesis “every relevant joint critical
 sequence satisfies normal rescue” is exactly the missing compactness/
 stationary-correspondence statement.
 
+A substantial sector of that hypothesis is now closed rather than merely proposed. The exact regular stationary germ theorem in [A4D_CANONICAL_CONSTITUTIVE_GERM_SYNTHESIS.md](A4D_CANONICAL_CONSTITUTIVE_GERM_SYNTHESIS.md) proves that, in a fixed analytic chart, uniformly bounded $C^R$ extensions with $R\ge 7$ are controlled by the sampled Euler residual. In particular, exact regular roots have a unique smooth germ up to a super-algebraic error, and their normalized metric readout agrees with the canonical germ. The theorem includes translated nodal reconstruction, all-solder Schur/Einstein checks, and a hostile UV stencil showing why $R=6$ cannot replace $R=7$. Thus the remaining compactness gap is not “regular fields in general”; it is precisely the non-regular realizable source-image (or an independently proved detector transfer for it).
+
 There is also a sharp negative result for the most tempting completion route.
 For the fixed cosine warp
 \[
