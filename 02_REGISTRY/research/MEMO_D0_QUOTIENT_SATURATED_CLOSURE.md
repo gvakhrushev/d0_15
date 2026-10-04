@@ -109,6 +109,18 @@ The external spectral-triple, smooth quantum metric, and physical
 representation interfaces remain named passports. They are not silently
 promoted to CORE.
 
+The lower-wall curved-dynamics audit was also refreshed against PR #202.
+Its corrected full-Euler calculation removes the previously advertised
+parabolic curved stationary germ: the true complement equations force
+$j=\gamma=\delta=0$, and the remaining flat line is critical only at the
+origin. The subsequent exact finite chart point has an invertible 16-by-16
+solder Hessian, so no arbitrary coframe can repair that candidate or its open
+neighbourhood. These are exact exclusions of the tested sheets, not a global
+no-go: the PR explicitly leaves the untruncated full configuration-space
+stationary witness/classification open. Therefore the affine upper-wall
+terminal and the curved lower-wall search cannot be conflated into an
+unconditional nonlinear Einstein theorem.
+
 ## 6. Final status
 
 The D0 theory is closed at its declared boundary: the condensed core,
