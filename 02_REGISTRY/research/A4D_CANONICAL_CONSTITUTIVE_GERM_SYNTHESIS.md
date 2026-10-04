@@ -339,6 +339,147 @@ cosine phase as well loses one-periodicity. Neither operation supplies a
 source lift. Arbitrary Borel representatives also retain flat-in-$h$
 freedom; formal uniqueness does not make every such finite representative exact.
 
+### 4.1 The golden residue has enough decay for the original four-dimensional owner sum
+
+There is a useful quantitative synthesis of the two constants, without
+changing the source, comparator or norm. The scale is
+$h_n=h_0\phi^{-n}$; $\phi$ itself is fixed. The scalar formula
+$\phi_{n+1}=\phi_n+1$ is not a refinement identity. The owned identities
+are the scale step in
+[PhiDiscreteRG](../../03_FORMALIZATION/D0/Bridge/PhiDiscreteRG.lean)
+and the Fibonacci/Perron recurrence in
+[FibonacciAFTower](../../03_FORMALIZATION/D0/Algebra/FibonacciAFTower.lean).
+
+The closure balance for $\pi_0$ supplies
+
+\[
+ \delta_0=\frac{3}{5\pi_0\phi}=\frac1{2\phi^3},
+ \qquad
+ \boxed{\phi^4\delta_0=\frac{\phi}{2}<1.}
+ \tag{G1}
+\]
+
+Thus a golden residue for the **normalized metric response** would
+outpace the growth of the four-dimensional site count. This is more
+than an assertion that a ladder has a limit: it fixes the exact decay
+budget needed for this owner's raw norm.
+
+Here is the complete implication, with the missing premise visible.
+For every allowed mesh put
+
+\[
+ n(h)=\left\lfloor\log_\phi\frac{L}{4}\right\rfloor,\qquad h=L^{-1},
+ \qquad
+ D_h(y)=\tau(y)-h^{-2}\Xi_h^{\rm sm}(y).
+\]
+
+The comparator has its owned continuous finite-stencil extension.
+For exact joint roots, $h^{-2}(\Xi-\Xi_{\rm sm})(x)=D_h(hx)$
+by the prescribed source equation; no extension or derivative bound
+of the unknown connection is involved. If native response descent
+proves the single uniform estimate
+
+\[
+ \sup_{\substack{L\in4\mathbb N\\ n(1/L)=n}}
+     \|D_{1/L}\|_{C^0,\mathrm{packed},1}
+ \le C\delta_0^n
+ \quad\text{on every realizable fixed-source pair},
+ \tag{G2}
+\]
+
+then the unchanged full owner sum obeys
+
+\[
+ \begin{aligned}
+ h^{-2}\|\Xi-\Xi_{\rm sm}\|_{\mathrm{owner},1}
+ &\le L^4\|D_h\|_{C^0,\mathrm{packed},1}\\
+ &\le C(4\phi)^4(\phi^4\delta_0)^{n(h)}
+ =C(4\phi)^4(\phi/2)^{n(h)}\longrightarrow0 .
+ \end{aligned}
+ \tag{G3}
+\]
+
+This covers all admitted meshes, not just a selected subsequence.
+Equivalently the rate is $O(h^\gamma)$ with
+$\gamma=\log_\phi 2-1>0$. It is a $C^7$-free sufficient
+closure estimate for the original response object. It would force
+precisely the fixed-source comparator jet gate already proved in the
+[end-to-end owner](A4D_SOURCE_IMAGE_END_TO_END_ATTEMPT.md#2-the-complete-logical-endpoint);
+it does not evade that gate.
+
+A compatible, calibrated response-error family with consecutive
+sup-norm increments bounded by $C\delta_0^n$ has a tail bounded by
+$C\delta_0^n/(1-\delta_0)$, by the actual
+[golden Cauchy owner](../../03_FORMALIZATION/D0/Geometry/GHPGoldenCauchySequence.lean).
+Calibration of the limiting error to zero and control of every mesh
+in (G2) are necessary; a subsequence step bound alone is insufficient.
+The Cauchy owner concerns a supplied step inequality and does not
+prove (G2) for gravitational responses.
+
+The normalization is load-bearing. A bound only on the
+**unnormalized** $\Xi-\Xi_{\rm sm}$ by $C\delta_0^n$ incurs both
+the site count and $h^{-2}$; its majorant has ratio
+$\phi^6\delta_0=\phi^3/2>1$ and does not imply this closure.
+Likewise the golden cylinder mass identity proves exact preservation
+of weights, rather than a contraction of metric-response error.
+Neither a phase constant nor the four scalar branch identities supplies
+the response inequality in (G2).
+
+Consequently (G1)--(G3) identify exactly where $\phi$ and $\pi_0$ could
+close the original object. The quantitative implication is proved;
+its native metric-response premise is not asserted. A finite current,
+signed record or operator refinement must derive (G2) from the original
+joint equations, rather than insert it as a new admissibility selector.
+
+### 4.2 A structural turn cannot change a fixed smooth Einstein source by relabeling its angle
+
+The machine-checked
+[pi0 forcing](../../03_FORMALIZATION/D0/Geometry/Pi0DiscreteAngle.lean)
+solves $\delta_0=3/(5p\phi)$ uniquely for $p=\pi_0$ and proves
+$2\pi_0(2-\phi)=12/5$. It does not assert that ordinary real
+sine and cosine have period $2\pi_0$.
+
+If the structural full-turn coordinate is denoted $a=2\pi_0 y$,
+a continuous faithful one-turn rotation bridge must have angular rate
+$\pi/\pi_0$ (up to orientation). Indeed a one-parameter rotation
+$R(\omega a)$ closes at $2\pi_0$ only if
+$\omega\,2\pi_0\in2\pi\mathbb Z$; faithfulness makes the degree
+$\pm1$. In positive orientation this gives
+
+\[
+ \cos_0(a):=\cos(\pi a/\pi_0),\qquad
+ \cos_0(2\pi_0y)=\cos(2\pi y).
+ \tag{G4}
+\]
+
+This is a conditional smooth bridge computation, not an additional
+CORE circle owner. It keeps both constants in their own types.
+If it describes the same fixed metric, the Gram components, volume
+element and derivative operator must transform with the coordinate.
+In particular $\partial_y=2\pi_0\partial_a$ and the factor $\pi/\pi_0$
+in (G4) restores the original $2\pi$ derivative. The Einstein tensor,
+its variational source and the finite samples are unchanged after
+conversion back to the declared $y$-coordinates.
+
+The critical-value obstruction is over all real algebraic numbers,
+not merely Q(phi), and covers arbitrary real Lorentz link entries.
+Thus the algebraic-critical-value obstruction (16) survives the
+structural phase spelling of that **same** cosine metric. Replacing
+only the derivative factor $\pi^2$ by $\pi_0^2$ prescribes a different
+source; replacing the ordinary phase by $2\pi_0y$ fails unit
+periodicity. A genuinely finite native cycle may be read without
+classical trigonometry, but its realization as this fixed smooth
+metric requires a bridge and cannot be obtained by scalar substitution.
+
+There is also a direct finite control:
+[the full-Lorentz witness, Section 3.1](A4D_GLOBAL_LORENTZ_FIXED_SOURCE_NOGO.md#31-the-same-field-has-an-actual-signed-native-q8-lift),
+has links that are integer matrices obtained from actual signed Q8
+words, with $\tau=0$ fixed in advance. No classical angle is an input
+to those links. The refusal of unrestricted instantaneous Einstein
+response therefore cannot be removed by attributing their finite-cycle
+construction to an imported value of $\pi$. Q8 support still does not
+supply full native admissibility or settle the original small-chart task.
+
 ## 5. What the native projection tests establish
 
 The [owned Role projection](../../03_FORMALIZATION/D0/Geometry/ArchiveRolePhaseCarrier.lean)
@@ -365,32 +506,57 @@ fields nevertheless retain macroscopic sup variation across threads at each
 level. A geometric response/jet map must be proved, not inferred from
 point coherence or from equal carrier cardinalities.
 
-## 6. The remaining physical arrow and the revised closure criterion
+## 6. Constructed finite-probe transfer and its exact boundary
 
-The proved target is now a canonical variational constitutive germ, with a
-positive regular realization theorem. Working backwards, the remaining
-native arrow should be **state to response germ**, allowing response-null
-UV holonomy in its fibers. Requiring a smooth connection representative
-for every native state would discard precisely the null microstructure
-the parent task requires us to retain.
+The [finite action-probe completion](A4D_NATIVE_FINITE_PROBE_COMPLETION.md)
+now supplies a complete quantitative construction of one measured response
+factor, retaining arbitrary exact log-$O(h)$ UV central states. On a fixed
+smooth metric pencil, the explicit preparations
+$\exp(h\omega_{\rm LC})$ have full connection residual $O(h^2)$.
+The full-field action secant identity gives action diameter $O(h)$ for
+every log-$O(h)$ preparation with that residual tolerance, without a
+derivative bound or a full UV inverse. The literal smooth action converges
+globally to the owned Einstein-Hilbert functional, and all ten Gram
+components of its variation are identified on general smooth coframes.
 
-A usable native transfer must provide an independently owned, nonempty
-state domain, response fidelity with the corrections computed by (12),
-compatibility with its actual bonding maps, and a uniform residue bound
-in the stated detector topology. It must allow the #232 null fiber and
-must not identify the #227 visible response with zero by definition.
+Read the central and two independently prepared endpoint actions. The
+average of the two one-sided readings is the centered action probe;
+its error is $O(h/\epsilon+\epsilon^2)$, uniformly over every endpoint
+choice. Taking $\epsilon=h^{1/3}$ gives $O(h^{2/3})$ and proves one
+catalogue-independent output from actual finite data. Geometric measurement
+intervals construct its singleton completion; predeclared localized probes
+give the pointwise canonical Einstein germ. The generic native canonicity
+interface is instantiated after this physical constancy estimate is proved.
+This analytic construction is not claimed to be a new Lean owner.
 
-This is a proposed closure architecture for the physical constitutive
-bridge, not a proof that the original raw fixed-source theorem follows.
-For that original theorem the first missing result remains a uniform
-response estimate on the full realizable source image, including UV fields
-that have no uniform $C^7$ connection extensions. The existing native tools
-do not yet prove that estimate or the weaker detector transfer automatically.
+The finite record retains the original central connection and its sitewise
+Xi. Thus the #232 curved nongauge null family is retained; the #227 visible
+family is retained too, with its raw Xi still nonzero. Their completed
+action-probe outputs agree at a flat metric. This explicitly describes a
+coarser measured factor, rather than declaring #227 invisible in the
+original response topology.
+
+The [exact full-Lorentz witness](A4D_GLOBAL_LORENTZ_FIXED_SOURCE_NOGO.md)
+now rules out extending instantaneous-response fidelity to every state of
+the full nondegenerate Lorentz configuration domain. It has one fixed
+curved metric, one fixed smooth vacuum source and zero full Euler rows,
+but a nonzero continuum comparator gap. Its involutive plaquette spectrum
+excludes every sufficiently small identity chart, in every node gauge.
+Thus it coexists with the small-log positive construction and identifies
+the actual domain restriction an unrestricted native transfer would need.
+
+For the original fixed-source, unweighted owner theorem, the outstanding
+result remains a uniform comparator estimate on the full realizable source
+image, including UV fields without uniform C7 extensions. Constructible
+approximate probe preparations do not imply exact independently sourced
+joint roots. The new experiment closes its own response completion; it is
+not substituted for the parent raw-response assertion or a proof that
+every untyped native state has an owned metric realization.
 
 Allowing canonically determined refinement corrections to the metric or
 source is a different coupled realization question. Its existence requires
-metric/gauge/source compatibility in addition to (12). It is not obtained
-by renaming the connection recurrence or choosing the source from a candidate.
+metric/gauge/source compatibility in addition to (12); neither the
+connection recurrence nor a candidate-dependent source supplies it.
 
 ## 7. Verification and exact hostile controls
 
