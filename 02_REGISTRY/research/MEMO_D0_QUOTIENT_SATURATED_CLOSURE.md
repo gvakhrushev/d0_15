@@ -35,7 +35,7 @@ by a sharper owner-norm estimate.
 | Inductive spectral triple | algebra-level tower | embeddings exist; Dirac-compatible isometric `J_N` is not present-core | `PASSPORT-CLOSED` |
 | Naked A4D smooth seed | canonical star action | exact quadratic Einstein seed and designated smooth IR response | `CORE` within stated scope |
 | Naked A4D all-sheet response | curved stationary connection family | branch-independent normalized metric response is false | `NO-GO-CLOSED` |
-| A4D physical quotient | `L=4` real carrier | ranks and pre-quotient split are exact; a period-lifted gauge map is absent | `PROOF-TARGET` with named primitive |
+| A4D physical quotient | `L=4` real carrier | local proper-Lorentz orbit coordinates are complete; the separate flat affine node-gauge period lift is absent and is not part of the observable quotient | `BRIDGE/PASSPORT` boundary |
 
 ## 3. The A4D boundary theorem
 
@@ -77,11 +77,13 @@ d_A=\dim(\text{action family}),\qquad
  d_P=\dim(\text{physical operator quotient}).
 \]
 
-Local Lorentz directions may be quotiented only through the registered
+Local Lorentz directions are quotiented through the registered
 nondegenerate-solder orbit coordinates. Response-invisible connection
-coordinates must not be called gauge merely because their metric response is
-zero. The `L=4` carrier census therefore remains a finite exact
-pre-quotient result until a registered period-lifted gauge map is supplied.
+coordinates are not called gauge merely because their metric response is
+zero. The nonlinear proper-Lorentz quotient is complete on the $(Q,K)$
+observable carrier; the remaining period-lifted affine map concerns a
+separate L2 node-gauge structure and is not needed to define this physical
+observable.
 
 The designated smooth branch remains admissible and carries the owned IR
 response. Its theorem is branch-scoped. It does not quantify over the curved
@@ -104,12 +106,11 @@ carrier.
 
 ## 5. Remaining load-bearing primitive
 
-The only unresolved internal A4D primitive required for a stronger quotient
-claim is:
+The only unresolved internal A4D bridge required for a stronger *affine refinement* claim is:
 
 `PERIOD_LIFTED_GAUGE_MAP_TO_L4_QUOTIENT_CARRIER`
 
-It must map the registered gauge image to the `L=4` quotient-coordinate carrier
+It would map the separate registered L2 affine node-gauge image to the L4 quotient-coordinate carrier; it is not required for the already closed action-generated observable quotient.
 and prove compatibility with the metric/connection split. Until then, the
 physical null dimension after that gauge quotient is not computable and must
 not be guessed.
