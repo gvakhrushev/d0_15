@@ -4,6 +4,21 @@ Task: `EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE`, Draft PR #310.
 Lifecycle: `IN_PROGRESS`. The parent NO-GO/retirement announced at `530a5132`
 is withdrawn: it closed a weaker source convention, not the theory target.
 
+The [actual weighted Hodge–Dirac follow-up](A4D_NATIVE_WEIGHTED_DIRAC_BOUNDARY.md)
+constructs the documented weighted adjoint on the real D0 cochains instead
+of relying on the old Boolean owner. Twenty-eight propositions compile
+with 43 transitive D0 pins and standard axioms only; the two finite CAR
+leaves and actual nilpotencies are rebuilt by kernel reduction. The full
+mixed metric binding and all ten derivatives are retained. Its direct
+flat Lorentz continuation has nonconstant null modes and negative spatial
+modes, so neither positive Hilbert self-adjointness nor the counting
+constant-only kernel transfers. At L=4 the Dirac and square kernels have
+dimensions 232 and 448. At each fixed t>0 the normalized ordinary heat
+trace is at least 4608*t^3*L^2 and diverges. Ninety-two exact controls
+include full periodic cochain matrices at L=2,4,8 and all 24 Role orders.
+These operator statements do not select physical matter or an action,
+exclude every alternative spectral prescription, or close any parent.
+
 The [coframe-coupled Hodge follow-up](A4D_NATIVE_COUPLED_HODGE_SCALE_BOUNDARY.md)
 now treats a genuine exception to coframe blindness. Actual degree-two
 Hodge weights and dressed links are invariant under uniform raw scaling,

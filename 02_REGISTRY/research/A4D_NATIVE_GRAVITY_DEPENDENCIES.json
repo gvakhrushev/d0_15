@@ -892,6 +892,32 @@
         "native_connection_action",
         "probe_law"
       ]
+    },
+    {
+      "id": "native_weighted_dirac",
+      "scope": "Actual-cochain construction for supplied invertible graded weights and the complete flat direct-Lorentz spectral/kernel/ordinary-heat boundary.",
+      "hypotheses": [
+        "The frozen differential and counting adjoint are the literal dForward and hodgeCodifferential on the four-Role carrier.",
+        "Invertibility, gradedness, symmetry and positive definiteness of the supplied weight are distinct hypotheses; physical selection is not assumed.",
+        "The flat Lorentz binding uses eta=(+---), full Fock compound Hodge weights and periodic L=N+2; L in 4N is included.",
+        "The ordinary heat-trace obstruction uses one fixed real t>0 and normalization L^-4.",
+        "No physical action, matter source, gauge quotient, causal prescription or interlevel admission is introduced."
+      ],
+      "owners": [
+        "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean",
+        "03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDirac.lean",
+        "03_FORMALIZATION/D0/Geometry/ArchiveCARRelations.lean",
+        "02_REGISTRY/research/A4D_NATIVE_WEIGHTED_DIRAC_BOUNDARY.md",
+        "02_REGISTRY/research/certificates/a4d_native_weighted_dirac_boundary.lean",
+        "02_REGISTRY/research/certificates/a4d_native_weighted_dirac_boundary_check.py"
+      ],
+      "verification": "Twenty-eight compiled propositions, 43 transitive source pins, standard axioms only; kernel reduction rebuilds the actual finite CAR leaves and both nilpotencies. Ninety-two exact controls check all grades, 24 Role orders, ten full metric derivatives with packed weights, and full integer periodic matrices at L=2,4,8. Analytic all-size Fourier classification gives negative spatial modes and nonconstant null modes, with ker D dimension 232 and ker Delta dimension 448 at L=4. Ordinary fixed-t>0 heat trace has normalized lower bound 4608*t^3*L^2. Eleven false ledgers are rejected. The old weighted capstone is explicitly Boolean; positive Euclidean/observer pairings, mesh-dependent times, separate renormalized/oscillatory laws and alternative independently owned physical sectors remain outside this boundary.",
+      "status": "PROVED_WEIGHTED_OPERATOR_AND_SCOPED_LORENTZ_BOUNDARY_PENDING_CONTROL",
+      "terminal_class": null,
+      "required_terminal": "CONTROL_ACCEPTED_OPERATOR_CONSTRUCTION_AND_STATED_BOUNDARIES",
+      "depends_on": [
+        "cochain_refinement_construction"
+      ]
     }
   ],
   "preserved_parent_tasks": [
@@ -925,5 +951,6 @@
   "centered_metric_lift_input_head": "98269b4ffbd19338a2b162d4e14ea8c4ec08609a",
   "transported_connection_input_head": "fc12fc7800eff1a0fb74d73c9d920128cbc9450f",
   "connection_action_input_head": "59fef13f804d4c5706ef86fe6df01a53f214c565",
-  "coupled_hodge_scale_input_head": "2d3f5fff0273ae5c028c07343a72b27b54374602"
+  "coupled_hodge_scale_input_head": "2d3f5fff0273ae5c028c07343a72b27b54374602",
+  "weighted_dirac_input_head": "139ba614c85381a0b2c2cdf432d2912e852a92c3"
 }
