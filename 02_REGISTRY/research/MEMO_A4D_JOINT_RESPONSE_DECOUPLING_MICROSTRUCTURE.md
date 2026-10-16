@@ -6028,3 +6028,28 @@ full-Lorentz path. The old state remains a valid scoped result in its smaller
 stored-source domain. Other q modes, coupled nonlinear kernels, native gate
 admission, refinement, and Einstein dynamics remain open; do not transfer
 either branch's result across the preparation boundary.
+
+## Curved tensor16 `a4` source and ellipticity
+
+The latest curved-coefficient owner now computes the full tensor16 `a4` on
+the positive Riemannian principal-metric slice, retaining the mixed Hodge and
+right-connection curvature. At `T=0` on an Einstein `G`, both its projected
+16-component tensor source and the metric variation of the geometric `a4`
+vanish; its principal tensor symbol is strongly elliptic with exact energy
+eigenvalues `4/3` (10 directions) and `4/9` (6 directions). The flat-torus
+quartic bound and elliptic IFT also isolate `T=0` among all sufficiently
+small variable tensor critical fields of this coefficient, not only
+constant tensors. See
+[A4D_CURVED_TENSOR_A4_SOURCE_AND_ELLIPTICITY.md](A4D_CURVED_TENSOR_A4_SOURCE_AND_ELLIPTICITY.md)
+and its replay packet.
+
+This is a positive coefficient-level compatibility result, not full native
+stationarity or physical Lorentz-Einstein closure. `G` remains distinct from
+the reconstructed Lorentz metric `g`; the natural-measure hypothesis is
+explicit. It does not remove the flat-modulus discrepancy of the full fixed
+v8 price, determine the actual matter/observer/measure source, or supply a
+nonflat joint native root. The finite-price coefficients, short-time scale,
+physical admission and refinement/recovery remain the next source-chain
+obligations. The checker passed 427 exact conditions in both ordinary and
+optimized runs with byte-identical output; all four mathematical mutation
+controls were rejected. No Lean or parent suite was run for this increment.
