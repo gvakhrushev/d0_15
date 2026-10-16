@@ -5254,34 +5254,58 @@ internal refinement laws or close the ten transverse equations, native
 source, exact-root, or GR tasks.
 Proof and source pins: [fixed-branch rigidity note](A4D_NATIVE_ISOMETRIC_COMMON_PROCESS_METRIC_RIGIDITY.md).
 
-## Raw AF coefficient lattice obstructs the named metric chart (2026-10-16)
+## Raw AF coefficient lattice and fixed-lift chart obstructions (2026-10-16)
 
-A 64-check cross-owner certificate now records two different interface
-results. First, at the unshifted center of the genuinely curved
-`lambda=1` chart, the native lift is `F=sqrt(2/p^3) O H^(1/2)` for every
-`O in O(4)`. The raw CAR state's grade-one squared norm is exactly
-`26 p^3/5`, independent of O. Its trace from `Q(a)` to `Q` is `-208/5`,
-so it is not an algebraic integer and the full raw vector cannot lie in the
-engine's exact `Z[a]^16` storage. The current literal raw engine therefore
-has no input at this named chart base under the direct identification of its
-CAR state with native `m=rho(F)m0`.
+A 93-check cross-owner certificate now records four distinct interface
+results on the named genuinely curved `lambda=1` matter-clock chart.
 
-Second, if the gate is instead applied directly to the rest-coordinate vector
-`m0`, the 37 exact controls from the same certificate show that the candidate
-update `m0 -> U_+m0` makes a reused channel weight less than `-7/40` after one
-step on a curved germ. This conditional test preserves a timelike chart
-current and nonzero top grade, but does not prove that the physical transition
-acts on `m0`.
+First, at its unshifted center the native lift is
+`F=sqrt(2/p^3) O H^(1/2)` for every `O in O(4)`. The raw CAR state's
+grade-one squared norm is exactly `26 p^3/5`, independent of O. Its trace
+from `Q(a)` to `Q` is `-208/5`, so it is not an algebraic integer and the
+full raw vector cannot lie in the engine's exact `Z[a]^16` storage. The
+current literal raw engine therefore has no input at this named chart base
+under the direct identification of its CAR state with `m=rho(F)m0`.
 
-<<<<<<< HEAD
-It therefore leaves the real probability domain after one direct rest-
-coordinate step. The AF/CAR engine owner acts on raw `m`, whereas this chart
-uses `m0=rho(F)^-1m`; the map between a raw engine step and the next chart
-state has not been derived. This result rules out only the candidate direct
-update `m0 -> U_+m0` with unchanged wiring on this curved germ. The next task
-is to derive or exclude `m=rho(F)m0`, `m'=U_s m`, `m0'=rho(F')^-1m'`, with
-all ten matching rows, all sixteen matter coordinates and the full action
-derivative. Evidence: [domain obstruction note](A4D_NATIVE_COMMON_PROCESS_DOMAIN_OBSTRUCTION.md) and [exact checker](certificates/a4d_native_common_process_domain_check.py).
+Second, for the proper future-preserving coframe
+`O=((3,2),(-2,3))/sqrt(13) ⊕ I2`, the scalar extension of `U_+` from
+`Q(a)` to `Q(a,sqrt(2),sqrt(13))`, followed by readout with the same fixed F,
+produces first effect
+`w'_0=-2N/(5*(sqrt(5)-1)^(3/2))`. Exact rational radical bounds give
+`N>14749/50000`, so this effect is negative. All six engine guard rows stay
+zero and the selector is positive. This is a diagnostic for the fixed-lift
+map only: the raw input is outside `Z[a]^16`, so the calculation is not an
+admitted engine transition and does not exclude a variable lift `F'`.
+
+The failure is stable under raw-state approximation. `Z[a]` is dense in `R`
+because `a` is irrational and `Z[a]` contains `Z+aZ`; the six guard-zero
+coordinates can be held exactly at zero. The first effect is an affine
+functional of the raw state with row `(a,-p,0,...,0)` and l1 norm below 2.
+The exact base margin exceeds `2/25`, so every raw perturbation of sup norm
+below `1/50` still yields a first effect below `-1/25`. The engine preserves
+the golden-integer ring and guard-zero sector, and both selectors are positive
+at the base. By openness, exact engine-ring states exist arbitrarily close
+whose input readout remains inside a nearby curved probability chart while
+the actual fixed-F engine step exits it. This local result still does not
+place the perturbed state on the ten-row matching graph or decide a variable
+lift.
+
+Third, applying the gate directly to the rest-coordinate vector `m0` makes a
+reused channel weight less than `-7/40` after one step. This candidate update
+preserves a timelike chart current and nonzero top grade, but does not prove
+that the physical transition acts on `m0`.
+
+These scoped interface obstructions are not a global native no-go. They rule
+out only the tested raw-coordinate identification at this chart base, the
+fixed-lift scalar extension at the displayed coframe, and the separate
+rest-only candidate update. The common map
+`m=rho(F)m0`, `m'=U_s m`, `m0'=rho(F')^-1m'` is still unowned. It must be
+derived or excluded with all ten matching rows, all sixteen matter
+coordinates, the selector, AF admission and the complete action derivative.
+Other chart points, an engine-on-rest adapter, primitive AF admission, all
+ten transverse equations, full action roots and GR remain open. Evidence:
+[domain obstruction note](A4D_NATIVE_COMMON_PROCESS_DOMAIN_OBSTRUCTION.md) and
+[exact checker](certificates/a4d_native_common_process_domain_check.py).
 
 ## Complete raw record source, Lorentz-link transport and measure (2026-10-16)
 
@@ -5330,12 +5354,7 @@ derived address/site/clock readout with its actual measure. If that measure
 is to be normalized geometric volume, its complete test-function source
 must agree with the derived operator/pushforward source, including sampling,
 normalizer and boundary terms. This is a specified comparison to prove,
-not an action or measure chosen to force the answer. Temporal field evolution,
-all other native equations, exact roots/refinement and the original
+not an action or measure chosen to force the answer. The actual raw-step
+obstruction additionally leaves the moving lift law `F'` open. Temporal field
+evolution, all other native equations, exact roots/refinement and the original
 fixed-source/raw-owner terminal remain OPEN.
-=======
-These are scoped interface obstructions, not a global native no-go. The
-coordinate bridge, any engine-on-rest adapter, other chart points, primitive
-AF admission, all ten transverse equations, full action derivative, exact
-roots and GR remain open. Evidence: [domain note](A4D_NATIVE_COMMON_PROCESS_DOMAIN_OBSTRUCTION.md) and [exact checker](certificates/a4d_native_common_process_domain_check.py).
->>>>>>> d527e092 (research(a4d): prove raw frame lattice mismatch)
