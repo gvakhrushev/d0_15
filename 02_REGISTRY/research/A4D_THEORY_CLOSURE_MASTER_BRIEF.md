@@ -307,37 +307,17 @@ This closes the finite phase/normal-curvature gate. The per-site `q12` arrays in
 
 ### 4.1 Certified center-envelope principal symbol
 
-The response lane additionally owns `a4d_y_center_envelope_symbol_check.py` and its pinned JSON. After exact elimination of the 94 range directions at (z=1), the two stationary-center amplitudes decouple at quadratic principal order.
+The response lane also contains `a4d_y_center_envelope_symbol_check.py` and its pinned JSON. At `z=1`, after exact elimination of the 94 range directions, the two stationary-center amplitudes decouple at quadratic principal order.
 
-Let
-[
-s=t_1+t_2+t_3,qquad
-r_perp^2=t_1^2+t_2^2+t_3^2-rac{s^2}{3}.
-]
+Let `s=t1+t2+t3` and `r_perp^2=t1^2+t2^2+t3^2-s^2/3`. The Y-tangent center has symbol
 
-The Y-tangent center has principal form
-[
--rac{2}{188307}left[
-26250left(t_0-rac{16}{75}sight)^2
--rac{2283779}{2}r_perp^2
-ight],
-]
-and the boost-dual center has
-[
--rac{1}{6408}left[
-882left(t_0-rac{16}{21}sight)^2
--rac{603687}{2}r_perp^2
-ight].
-]
+`-2/188307 * (26250*(t0-16*s/75)^2 - (2283779/2)*r_perp^2)`
 
-Thus the residual center is a pair of decoupled transported (2+1) hyperbolic envelope sectors, not an elliptically isolated kernel. A global spectral-gap rescue is therefore the wrong mechanism. The correct nonlinear architecture is
-[
-94 	ext{range directions: analytic elimination}
-quad+quad
-2 	ext{center envelopes: hyperbolic evolution/energy control}.
-]
+and the boost-dual center has symbol
 
-Independent exact rational reruns at (z=1/2) and (z=1/4) preserve the finite compatibility ranks (10), (43), curvature projection (20	o1), smooth-source rank (5), and zero emergent-minus-Einstein rank. They support, but do not yet certify symbolically in (z), a full amplitude-family theorem.
+`-1/6408 * (882*(t0-16*s/21)^2 - (603687/2)*r_perp^2)`.
+
+These are two decoupled transported (2+1) hyperbolic envelope modes at this `z=1` point. The pinned certificate proves only the quadratic principal symbol there; it does not supply an elliptic spectral gap, nonlinear envelope existence, an energy estimate, or uniformity as `z` varies. The next architecture must combine analytic elimination of the transverse range with hyperbolic evolution and energy control for the two center envelopes.
 
 ## 5. Next gate: curved normal-jet realization and on-shell continuation
 
