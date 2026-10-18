@@ -18,7 +18,37 @@ The mathematical compatibility checker [full16 Fraction test](sources/d0_density
 
 ## 18 October 2026 — native source, preparation and nonlinear GR synthesis
 
-**Actual-root reduction, input `bf74b2b9`:**
+**Consumed full scalar-source test, input `8b331ce8`:**
+[Strategic §7.14](A4D_STRATEGIC_SYNTHESIS_FOUNDATIONS_TO_GR_2026_10_17.md)
+and [full-source §§6.36–6.40](A4D_LABELLED_GOLDEN_RECORD_FULL_SOURCE_2026_10_18.md)
+evaluate the actual full-price consumer. The scalar normal space must
+retain the observer-relative boost coframe direction in addition to four
+links and both Fourier phases. Its continuum kernel/mixed compatibility
+are exact. The fixed-beta infinite-spectrum reduced lapse coefficient is
+strictly positive in (0.0057230,0.0057231); bounded internal compensation
+does not produce the Einstein vacuum gauge source. This is a continuum
+conditional-price result, not a finite native Schur limit or D0 no-go.
+The exact time-pullback plus genuine operator measure restores the whole
+conditional Ward. Its native sampling/embedding law, determinant jet and
+own complete source are the remaining geometric execution consumer.
+
+The original noncollinear chronology now executes on known Golden code
+with all16 coefficients and the existing codec. A separate exact all-input
+compilation test excludes its updated query in the G/CNOT palette with
+returned integral workspace; an explicit controlled-G word is sufficient.
+A supplied creator-Julia query realizes that word on all32 inputs and
+returns the existing coefficient bit exactly; its native generation and
+controller price remain unproved. Classical computation on known code
+is distinct from an unknown-input quantum update. The same word transfers a nonzero
+material first jet if its Julia operand actually varies with retained code.
+This supplied family is not an autonomous unknown-amplitude update.
+The parent route now continues through the two native execution laws, followed
+by the same full reduced source and joint recovery. The finite float64
+explorations are explicitly separate; no new price/measure/stress or GR
+closure is asserted. Two bounded entrypoints check the new exact/interval
+consumers without old root/heat/Lean replay.
+
+**Previous actual-root reduction, input `bf74b2b9`:**
 [Full-source §§6.34–6.35](A4D_LABELLED_GOLDEN_RECORD_FULL_SOURCE_2026_10_18.md)
 consume the already proved full rank128 shell gap. The exact fixed-RIGHT
 Riesz preparation section exists on the actual faithful joint root;
