@@ -67,3 +67,9 @@ or change `GR_closed`.
 - `#202` head `224ccb2c` → `edb35a87cbbb695579a3000ad4f258f409a9d1fa`, still draft.
 - In-tree replay of `sources/a4d_rational_segment_solder_hessian/check.py` exited 0. On one Cayley segment, for rational `s` with all four charts open, `det H(s)=0` if and only if `s=0`. The primitive cofactor `q` has degree 70, nonzero constant term, and no rational root. Modulo `104729` its factor degrees are `7,10,11,42`. `H(0)` has rank 6. Flat links give the zero Hessian. The local block equals `H/16` at the tested points `s=1` and `s=3` only.
 - Verdict: rejected for `applications.json`. The zero homogeneous coframe is degenerate, so this segment has no nondegenerate homogeneous stationary point at those rationals. Real roots of `q` are not classified. The memo states that this segment does not close the full-affine obligation. Continuation `01a15110-768d-7313-81fa-85171bc154b6` is on that real-root hook only, same draft. Ready is not requested. `joint_nonlinear_solve` is not started.
+
+## 2026-10-19T01:17:19+03:00 cycle 1, #334 Book 03 source germ
+
+- `#334` head `e6b9a132` → `f721bbecad5b0177c9f9cd3d96bbe69ad77195f5`. Replay of `check_golden_mode_field_pullback.py` exited 0.
+- On the golden two-port, `U_λ(0)=G` and `S_fb(0)=-log(1-ζ p^2)` for every slope `λ`. The field derivative is `D S_fb(0)[K]=2λ ζ p^(3/2)/(1-ζ p^2)`. `λ=0` gives source 0 and `λ=1` gives a nonzero source. The mode-price derivative and the unique-mode margin above `1/2` still pass.
+- Verdict: rejected for `applications.json`. The checker scope line says this is a smooth unitary-germ interface and physical D0 admission is not proved. The memo says the native map from `(q,D,b,m,record)` to `U_N` is still missing, and this component is not the complete Cost−Info stack. It does not discharge `positive_gr` or raw `#216`. No `Assembly-Acceptance` marker.
