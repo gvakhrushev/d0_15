@@ -55,3 +55,9 @@ or change `GR_closed`.
 - `check_flat_null_sideband_equalizer.py`: 36 categories, 24832 sites. Scope flags in its JSON: flat old-v8 CAR symbol true; curved operator, full H+J+R, reference128, and physical admission false. The audit memo says the same code is not yet an eigenstate of the curved `Δ`.
 - `check_microhistory_einstein_quotient.py` still has constant `|DΨ|²=0.000625` and `Ric_uu≈0.029270508440`. The new `conditional_prefix_detector` sample uses fixed weights `(.11,.23,.66)` and checks `dH=2κ dJ` at one point. `linear_angle_first_source` matches the owned arcsin jets. The prose says `C_Y` copies a LEFT address and does not cancel `DH(π)`, and that raw `#216` and upstream H+J+R stay separate.
 - Verdict: rejected for `applications.json`. The flat sideband is a different carrier from the curved Brinkmann root. The prefix identity is the fixed-`π` chain rule, not a proof that every aggregation of the full price has the two-jet form. No `Assembly-Acceptance` marker.
+
+## 2026-10-19T00:56:59+03:00 cycle 1, #317 geometric components
+
+- `#317` head `745bb073` → `45afee1fea0ab94acbb3a8764d981935714946a7`, still draft.
+- In-tree replay of `sources/a4d_resonance_divisor_geometric_component/check.py` exited 0. Numerator has 671 terms. Chart leading coefficient is the constant `-1024`. Gao at primes 1009 and 1021 gives dimension 1. Generic rank on each geometric component is 23, generic nullity 1. Off the divisor the rank is 24. At `(-1,-1,i,i)` the phase-count law predicts nullity 4; the exact rank is 22 and the nullity is 2, and that point lies on both components.
+- Verdict: rejected for `applications.json`. The certified object is the pair `V(P+)` and `V(conjugate(P+))`. The nullity-at-least-2 stratum, including their intersection, is the named missing stratum. `gauge_range` is not discharged. Continuation `01a15106-e601-7850-a39c-82e93988be8b` is on that stratum only, same draft. Ready is not requested.
