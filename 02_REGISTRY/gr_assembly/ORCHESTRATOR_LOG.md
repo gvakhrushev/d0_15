@@ -41,3 +41,10 @@ or change `GR_closed`.
 - `#334` moved through `a2b28a95`, `a5f73195`, `f6b3bcfa` to `b1d55d2e2883e6a21934fcb0f26a9b18ab2f98ef`. Diff since `884b81bb` is prose only: the Brinkmann memo gains conditional two-jet formula (18)–(19) and a Ward line `∇T=2(∂_v E)k`, plus parent cross-links. No new checker. The parent text still names upstream H+J+R and raw `#216` as different. Verdict: rejected for `applications.json`. The two-jet equation is conditional on `a_h D∑f̂+b_h D∑q`. It does not show that the full price has that form.
 - `#353` head `d8a48cdb` → `304a6dd3c53b7cf3c35353fbdc40aa0444fc77ec`, still draft. The push adds `CANDIDATE_NOTE.md` and `RESULT_RU.md` only. `MemoryTangentSpan.lean` is unchanged and already contains `trace_vanishes_iff_memRealSpan` with no `sorry`. The note states the iff for Hermitian `J₁,J₂,J₃,M`. `validate_repo.py`, as quoted by the note, still reports the module orphan. `formal_support.csv` and `All.lean` were not edited. Skeptic was not run. Verdict: rejected for `applications.json`. This does not discharge `mv_tangent_span` or `matter_source_ward`. The worker is finished; a second writer is not started. Ready is not requested.
 - `#202`, `#317`, `#342` heads unchanged and still draft.
+
+## 2026-10-19T00:43:42+03:00 cycle 1, #342 moving residual
+
+- `#342` head `a2ca66cc` → `9e3073851e9fa59d3564caeb02a8a5cb4d6d936b`, still draft.
+- Lean changed. `movingWordResidual_eq_orderedSum` equates the word residual to the ordered sum when each vertex has its own intertwiner. `jet_movingWordResidual_eq_orderedSum` is that identity in the jet ring. `constantVertices_specialize_fixed` recovers `wordResidual_eq_orderedSum` by `rfl`. No `sorry`.
+- The worker note says the narrow lake build exited 0 with axioms `propext`, `Classical.choice`, `Quot.sound`, and `validate_repo.py` still reports `PrimitiveJetComposition.lean` orphan. `formal_support.csv` and `All.lean` were not edited. Skeptic was not run.
+- Verdict: rejected for `applications.json`. This does not discharge `primitive_jet_composition` or `native_sector`. The worker is finished; a second writer is not started. Ready is not requested.
