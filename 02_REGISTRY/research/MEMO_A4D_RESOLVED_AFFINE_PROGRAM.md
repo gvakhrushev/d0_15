@@ -45,6 +45,8 @@ null-projected source after genuine inner equations; volume invariance
 alone is insufficient. Continue through the record/address/query interface,
 not a new heat coefficient or unrelated action. Original raw#216 remains.
 
+Merged main `77d3ab60` records four scoped checks. They are not relaunched, and none of them is the full reduced source. LEFT residual (#369) has `identity_holds` false and `scoped_nogo` true: the missing primitive is `fiber_resolved_cochain_shift_effect`, and the phase marginal `i mod 4` is not the coframe site of the dressed metric. Matter on the dressed metric (#371) has `stress_on_dressed_metric` false, `grade0_only` true, and no symmetric spin stress; copying the Einstein tensor into `T` stays refused. The quantile engine (#370) does not execute the moving map (`engine_executes_map` false). The lapse-versus-Reynolds residual (#372) stays inside `(0.0057230, 0.0057231)` with `coefficient_chosen` false; the Q7 sum is cell mass. The next decisive consumer is unchanged in kind: the actual full reduced source on one admitted record/address/query programme after genuine inner equations. The nine-null volume bypass drops the placement channel and does not supply that source. Source-as-divergence on the full operator remains open. Equations (20) and (28) stay open. `D0-HODGE-LINKS-001` stays open. This merge does not derive GR.
+
 Full scalar-source result, input `8b331ce8`: [strategic §7.14](A4D_STRATEGIC_SYNTHESIS_FOUNDATIONS_TO_GR_2026_10_17.md)
 and [full-source §§6.36–6.40](A4D_LABELLED_GOLDEN_RECORD_FULL_SOURCE_2026_10_18.md)
 consume the actual-root matrix problem. Retaining the observer-relative
