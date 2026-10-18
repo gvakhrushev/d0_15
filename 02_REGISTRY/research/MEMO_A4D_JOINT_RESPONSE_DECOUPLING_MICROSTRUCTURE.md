@@ -1,5 +1,24 @@
 # A4D joint response on fixed smooth sources: PARTIAL / OPEN
 
+## 19 October 2026 — repeated field-to-instrument proposal audited; finite frontier integrated
+
+[Strategic §§7.29–7.30](A4D_STRATEGIC_SYNTHESIS_FOUNDATIONS_TO_GR_2026_10_17.md)
+records that the new pasted text is byte-identical to the archived 15 October
+input. Its proposed unitary tangent cannot generate its own coherence-changing
+`sigma` family; tomography does not supply an admitted field-to-return map.
+The exact first-jet checker passes 33 controls, while physical admission and
+refinement compatibility remain open. A fixed-`beta` continuum heat bound is
+sharpened to `>1/30` for the stated volume-preserving shear, as a property of
+that heat component only.
+
+The latest separate conditional finite-price branch is full-source §§8.29–8.36:
+finite preparation, all coframe/observer rows and nonzero Fourier rows are
+solved; the remaining homogeneous Lorentz-link source is explicit, but its
+joint root is not. Exact CAR16 splitting disproves a uniform link-curvature
+bound, and the weak-history metric collapses on a fixed grid. Physical
+code/Info admission, complete resource price, link closure and spatial recovery
+remain open; this branch does not replace the main same-source GR route.
+
 ## 18 October 2026 — full polynomial at the actual root, native clock and complete copy price
 
 [Strategic §§7.25–7.28](A4D_STRATEGIC_SYNTHESIS_FOUNDATIONS_TO_GR_2026_10_17.md)
