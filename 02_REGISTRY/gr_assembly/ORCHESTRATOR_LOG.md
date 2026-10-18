@@ -61,3 +61,9 @@ or change `GR_closed`.
 - `#317` head `745bb073` → `45afee1fea0ab94acbb3a8764d981935714946a7`, still draft.
 - In-tree replay of `sources/a4d_resonance_divisor_geometric_component/check.py` exited 0. Numerator has 671 terms. Chart leading coefficient is the constant `-1024`. Gao at primes 1009 and 1021 gives dimension 1. Generic rank on each geometric component is 23, generic nullity 1. Off the divisor the rank is 24. At `(-1,-1,i,i)` the phase-count law predicts nullity 4; the exact rank is 22 and the nullity is 2, and that point lies on both components.
 - Verdict: rejected for `applications.json`. The certified object is the pair `V(P+)` and `V(conjugate(P+))`. The nullity-at-least-2 stratum, including their intersection, is the named missing stratum. `gauge_range` is not discharged. Continuation `01a15106-e601-7850-a39c-82e93988be8b` is on that stratum only, same draft. Ready is not requested.
+
+## 2026-10-19T01:07:02+03:00 cycle 1, #202 rational Cayley segment
+
+- `#202` head `224ccb2c` → `edb35a87cbbb695579a3000ad4f258f409a9d1fa`, still draft.
+- In-tree replay of `sources/a4d_rational_segment_solder_hessian/check.py` exited 0. On one Cayley segment, for rational `s` with all four charts open, `det H(s)=0` if and only if `s=0`. The primitive cofactor `q` has degree 70, nonzero constant term, and no rational root. Modulo `104729` its factor degrees are `7,10,11,42`. `H(0)` has rank 6. Flat links give the zero Hessian. The local block equals `H/16` at the tested points `s=1` and `s=3` only.
+- Verdict: rejected for `applications.json`. The zero homogeneous coframe is degenerate, so this segment has no nondegenerate homogeneous stationary point at those rationals. Real roots of `q` are not classified. The memo states that this segment does not close the full-affine obligation. Continuation `01a15110-768d-7313-81fa-85171bc154b6` is on that real-root hook only, same draft. Ready is not requested. `joint_nonlinear_solve` is not started.
