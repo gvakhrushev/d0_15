@@ -21,3 +21,11 @@ or change `GR_closed`.
 - Accepted this cycle: 0. Rejected this cycle: 0.
 - Applications were not edited. `contract.json`, `AGENTS.md`, and the work lifecycle were not edited.
 - Blocker: `next` has five resumes and no sixth eligible obligation. The fifth resume is #334, held as above. New obligations were not created.
+
+## 2026-10-19T00:33:10+03:00 cycle 1, #334 moved
+
+- `#334` head `2df4412a` → `8743fc2b` → `042a181cdc9885792c6a8a20505f5fd7f3a08467`. The branch still contains `origin/main`. No sub-agent was writing this PR.
+- `8743fc2b` adds `A4D_ARBITRARY_BRINKMANN_ALL40_CARTAN_DISCRETE_EINSTEIN_2026_10_19.md` and cites `sources/d0_arbitrary_brinkmann_all40_2026-10-19/check_all40_arbitrary_brinkmann.py`, which is absent at that SHA.
+- `042a181c` adds that checker. Ran it: exit 0. Density 0. On the background `U_v=U_x=U_y=I` and `U_u=exp(K_2 N_2+K_3 N_3)`, with `H` independent of `v`, fifteen solder rows and twenty-two link rows are identically zero; the two link rows force `K_2,K_3` one `u`-step ahead; the remaining solder row is `-h^3/2` times the transverse five-point Laplacian. Cubic and `h^2`-corrected quartic harmonics pass.
+- Verdict: rejected for `applications.json`. The checker does not contain the CAR source, `λ_-`, mean/MAP, or the Dirichlet `O(h^2)` estimate. The word «unrestricted» in its PASS line is this Brinkmann background, not a free connection. The memo itself leaves `#216` and foundational D0⇒GR open. No `Assembly-Acceptance` marker. No new obligation.
+- `#202`, `#317`, `#342`, `#353` heads unchanged. `next` still resumes all five. Those four agents stay. `#334` stays unwritten by the coordinator.
