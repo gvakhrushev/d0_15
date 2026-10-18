@@ -48,3 +48,10 @@ or change `GR_closed`.
 - Lean changed. `movingWordResidual_eq_orderedSum` equates the word residual to the ordered sum when each vertex has its own intertwiner. `jet_movingWordResidual_eq_orderedSum` is that identity in the jet ring. `constantVertices_specialize_fixed` recovers `wordResidual_eq_orderedSum` by `rfl`. No `sorry`.
 - The worker note says the narrow lake build exited 0 with axioms `propext`, `Classical.choice`, `Quot.sound`, and `validate_repo.py` still reports `PrimitiveJetComposition.lean` orphan. `formal_support.csv` and `All.lean` were not edited. Skeptic was not run.
 - Verdict: rejected for `applications.json`. This does not discharge `primitive_jet_composition` or `native_sector`. The worker is finished; a second writer is not started. Ready is not requested.
+
+## 2026-10-19T00:48:58+03:00 cycle 1, #334 endgame prose
+
+- `#334` head `b1d55d2e` → `e6b9a13217663501ee62a150955cbfb925b670e6`. Four commits. Two checkers ran, both exit 0.
+- `check_flat_null_sideband_equalizer.py`: 36 categories, 24832 sites. Scope flags in its JSON: flat old-v8 CAR symbol true; curved operator, full H+J+R, reference128, and physical admission false. The audit memo says the same code is not yet an eigenstate of the curved `Δ`.
+- `check_microhistory_einstein_quotient.py` still has constant `|DΨ|²=0.000625` and `Ric_uu≈0.029270508440`. The new `conditional_prefix_detector` sample uses fixed weights `(.11,.23,.66)` and checks `dH=2κ dJ` at one point. `linear_angle_first_source` matches the owned arcsin jets. The prose says `C_Y` copies a LEFT address and does not cancel `DH(π)`, and that raw `#216` and upstream H+J+R stay separate.
+- Verdict: rejected for `applications.json`. The flat sideband is a different carrier from the curved Brinkmann root. The prefix identity is the fixed-`π` chain rule, not a proof that every aggregation of the full price has the two-jet form. No `Assembly-Acceptance` marker.
