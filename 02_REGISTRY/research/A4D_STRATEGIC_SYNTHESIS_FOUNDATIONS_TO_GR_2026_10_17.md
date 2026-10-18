@@ -2815,7 +2815,7 @@ Choi-reference, matter и ВСЮ RIGHT/reference128; только внешняя
 price jets, admission, общие источники и recovery.
 
 
-### 7.25. GR как строгий quotient микроскопических записей: источнику достаточно двух first-jet коэффициентов
+### 7.29. GR как строгий quotient микроскопических записей: источнику достаточно двух first-jet коэффициентов
 
 Новый positive theorem [A4D_MICROHISTORY_EINSTEIN_QUOTIENT_AND_PRICE_EULER_UNIVERSALITY_2026_10_18.md](A4D_MICROHISTORY_EINSTEIN_QUOTIENT_AND_PRICE_EULER_UNIVERSALITY_2026_10_18.md) потребляет ТЕ ЖЕ corrected all40 Lorentz-star Euler, original Hodge scalar/top full CAR16, настоящую old AF LEFT/PF меру и один исходный **двухтактовый** scene Book03 \(J_2\). Его смысл для общей D0⇒ОТО стрелки значительно шире очередного конкретного pp-wave.
 
@@ -2846,7 +2846,7 @@ D S_{\rm mean}=\kappa(g)D S_{\rm MAP}=2\kappa(g)D[J/\log\varphi],
 
 **Новая стратегия одной задачи:** exact microscopically inequivalent histories with one Einstein metric снимают требование искать специальное состояние или полный nonlinear action для этого null-sector. Значит физический финал теперь — доказать, что истинная **compulsory** whole-book/full-history first source имеет \(a_h,b_h\), и что оставшиеся REAL oscillator/clock/preparation/old archive source rows зануляются на jointly admitted lift. Затем их же analytic source/norm перенос к общему GR+matter. Не подменять этот переход выбором MAP вместо mean, затёртой old price, отдельным stress или произвольной E-подготовкой. Оригинальные fixed-g/tau/raw#216 и all-time physical selection остаются OPEN.
 
-### 7.29. Повторный вывод «поле → прибор» уже имеет точный аудит
+### 7.30. Повторный вывод «поле → прибор» уже имеет точный аудит
 
 Новый присланный текст побайтно совпадает с сохранённым входом
 `sources/d0_record_source_pullback_2026-10-15/INPUT_FIELD_INSTRUMENT_PROPOSAL_RU.txt`
@@ -2896,7 +2896,7 @@ D S_{\rm mean}=\kappa(g)D S_{\rm MAP}=2\kappa(g)D[J/\log\varphi],
 `H+J+R`, нормировку и все разрешённые поля; равенство по одной скалярной
 материйной вариации не заменяет эти уравнения.
 
-### 7.30. Последний конечный потребитель полного источника — link-система
+### 7.31. Последний конечный потребитель полного источника — link-система
 
 Более поздние full-source §§8.29–8.36 теперь потребляются рядом с §§6.79–6.81.
 Для фиксированной условной code−coherent цены и конечного `n` получены
@@ -2928,7 +2928,7 @@ resource/controller цена, независимая материя и совм�
 восстановление. Ветка остаётся условной и не заменяет основной same-source
 Palatini/Einstein маршрут.
 
-### 7.31. Один complete-record source соединяет точный Einstein–CAR корень с полной материей
+### 7.32. Один complete-record source соединяет точный Einstein–CAR корень с полной материей
 
 Главный новый потребитель — [direct densitized LEFT feedback](A4D_DIRECT_DENSITIZED_LEFT_FEEDBACK_EINSTEIN_SCALAR_SOURCE_2026_10_18.md).
 В одном и том же исправленном двухтактовом AF×scene `J₂` он подаёт
@@ -3064,10 +3064,48 @@ Einstein–scalar уже построены; compulsory native selection и по
 физическая D0→ОТО-теорема остаются OPEN.
 
 
-### 7.32. Когерентная null-sideband подготовка открывает плоский вход в pp-wave ветвь
+### 7.33. Когерентная null-sideband подготовка открывает плоский вход в pp-wave ветвь
 
 В full source добавлена узкая точная конструкция: исходная локально чистая CAR16-запись использует две вырожденные Fourier-моды \(m=(1,-1,-1,-1)\) и \(m'=(-1,1,-1,-1)\). Их энергию старый flat символ не различает, а исходные density-coherences читают \((\psi_0,\psi_4)=a(\cos 2\pi qX,\sin 2\pi qX)\) при \(q=(-2,2,0,0)\). Поэтому одновременно получены собственное состояние CAR-only плоской preparation equation и ненулевой null Hodge stress. Профиль имеет точно постоянный конечный Hodge-инкремент и подходит к matter-shape уже построенной обратной pp-wave конструкции.
 
 Это выходит за same-row pure-section класс §6.63, не отменяя его точного no-go. Новый bounded checker пересчитал old-symbol degeneracy, полную CAR16 current compression, нормировку/readout и конечные null identities на всех 24 832 узлах \(N=8,12\).
 
 Следующий решающий тест теперь узкий и физически содержательный: подставить ту же запись в **actual curved** pp-wave preparation operator и проверить все retained full-source строки на одном carrier. Требуемый первый equality — \((\Delta_{\widehat e,U}-\Xi)C=0\) для фактических coframe/link/frame terms; затем отдельно проверяются полные \(H+J+R\), complete Book history и действительный coherence-query/clean-work price. Flat eigenstate не разрешает заменить любой из этих операторов спектральным компаратором. Если curved eigen-equation не сохраняется, её точный residual будет конкретным препятствием этой ветви; если сохраняется, появится кандидат на объединённый корень, который всё ещё должен пройти same-source stationarity/admission и physical limit. До этих шагов полная физическая D0→ОТО остаётся OPEN.
+
+
+### 7.34. Произвольная sourced Brinkmann-геометрия уже сведена к одной native J₂-цене
+
+Новый full-source owner [A4D_ARBITRARY_BRINKMANN_ALL40_CARTAN_DISCRETE_EINSTEIN_2026_10_19.md](A4D_ARBITRARY_BRINKMANN_ALL40_CARTAN_DISCRETE_EINSTEIN_2026_10_19.md) существенно расширяет обратную стрелку. Для произвольного независимого finite \(H(u,x,y)\) исходная шестигранная Palatini-star цена варьируется по всем 16 coframe- и 24 link-направлениям. При этом 40 строк тождественно сводятся к трём: две реальные link-строки сами определяют сдвинутую на один u-шаг nilpotent connection; оставшаяся coframe-строка становится точным дискретным поперечным уравнением Пуассона. \(H\) не предполагается квадратичным, гладким, гармоническим или близким к фиксированному фону.
+
+На том же operational density-dressed метрике уже принадлежащий исправленный двухтактный AF×scene \(J_2\) даёт настоящий full-CAR null-matter source с \(\lambda_-=-23.416406751884\ldots\), используя истинные неравномерные Fibonacci/F-R веса и все исходные failure modes. Для произвольной периодической материальной истории \(\Psi(u)\) остаются \(q=0\), \(D_v^+q=-2|D_u^+\Psi|^2/h\) и независимые scalar/top Euler, зануляемые настоящей v-суммой-телескопом. В итоге точная finite equation одного и того же feedback имеет вид
+\[
+\Delta_h^\perp H(u+h,x,y)=-4\lambda_-\,|D_u^+\Psi(u)|^2.
+\]
+Все 40 геометрических и обе материальные interior-строки решены на каждом конечном mesh; здесь не добавляется EH-функционал или независимо подогнанный стресс.
+
+Свободная часть решения — любая transverse harmonic \(W(u,x,y)\). Для гладких данных на ограниченном поперечном прямоугольнике настоящая finite Dirichlet-задача \(\Delta_h^\perp W_h=0\) даёт равномерное \(C^0\)-восстановление \(O(h^2)\); staggering связи и материального источника даёт metric recovery \(O(h)\). Тем самым получена бесконечномерная time-dependent Einstein–null-scalar Brinkmann-семья, включая произвольный \(E(u)\), гладкие гармоники с поперечными граничными данными и множество различимых CAR16-историй с тем же гравитационным source.
+
+Два новых потребителя проверяют точное сжатие исходных 40 строк и actual full-J₂ конечный source на неравномерных golden weights. Оба завершились PASS: all40 checker проверяет 18 независимых H-коэффициентов и 16 link-переменных, forced staggering и произвольные harmonic controls; time-dependent checker на \(L=4,8\) получил \(E\in[0.0004,0.0009]\), source residual не выше \(5.9\cdot10^{-15}\) и полный J₂ Euler residual не выше \(2.4\cdot10^{-14}\).
+
+Это закрывает основной геометрический и null-matter **existence/reconstruction сектор** гораздо шире прежнего квадратичного pp-wave корня. Оно не доказывает, что исходные аксиомы D0 обязуют выбирать именно этот complete AF×scene feedback, его controller и Book-цену; не решает обязательные полные upstream \(H+J+R\), clock/PREP/observer и moving-history строки; и не подменяет отдельный raw \(\#216\) терминал. Новый sideband результат §7.33 остаётся лишь отдельным кандидатом для плоской CAR-only части R-подготовки и не склеивается с этим корнем без общей AF/RIGHT факторизации и полного источника.
+
+Поэтому следующий стратегический шаг теперь не поиск ещё одной метрики или ещё одного Einstein-подобного тензора. Он — точная **forcing/admission стрелка** на одном carrier: вывести из операционных D0-правил actual complete Book/source, выполнить full controller/clean-work, разрешить branchwise positive effect и решить preparation, observer, clock и сохранённые старые history rows. Если эти условия вынуждают два уже вычисленных first-source коэффициента этого \(J_2\), установленный geometric quotient сразу даёт всю указанную Einstein-семью; если нет, требуется конкретный native контрпример или obstruction. До этой forcing-стрелки полная физическая D0→ОТО остаётся OPEN.
+
+
+### 7.35. Для переноса на полную цену нужны только два измеренных source-коэффициента
+
+Разделы 5.1–5.2 arbitrary-Brinkmann owner усиливают результат §7.34 до точного критерия для **любого** полного same-carrier функционала \(\mathcal S_h\). На общей null/star-стратификации \(f_i=q_i=0\), после решения его независимых внутренних строк, предположим тождество всех coframe, link и двух matter first sources
+\[
+D\mathcal S_h
+=a_hD\sum_z\widehat f_z+b_hD\sum_zq_z,\qquad a_h\ne0,
+\]
+где \(a_h,b_h\) — измеренные коэффициенты этой фактической цены, а не подставленные параметры; site/PF-меры, полный upstream record и Book normalizer уже включены. Тогда собственные исходные finite Palatini rows принуждают
+\[
+K_a(z)=\tfrac12[H(z+\hat u)-H(z+\hat u-h\hat a)],\qquad
+\Delta_h^\perp H(z+\hat u)=-4(b_h/a_h)|D_u^+\Psi|^2
+\]
+для произвольной time-dependent CAR16 истории \(\Psi(u)\) и любого transverse harmonic \(W(u,x,y)\). Все независимые 40 геометрических и две scalar/top строки закрыты на этом секторе. Higher nonlinearities полного \(\mathcal S_h\) на этом первом stationary source не требуют отдельного равенства действий. Условие остаётся условием: цена, не удовлетворяющая ему, теоремой не поглощается.
+
+Тот же CAR источник порождает Ward identity. В continuum \(T_{\mu\nu}=2E(u)(du)_\mu(du)_\nu\) с \(E=|\Psi'|^2\); \(du\) ковариантно постоянен в Brinkmann-метрике, а \(E\) не зависит от \(v\), поэтому \(\nabla^\mu T_{\mu\nu}=0\). Независимые scalar/top Euler дают \(\Box_g\Psi=0\). На finite lattice тот же баланс обеспечен точной v-суммой-телескопом. Сохранение источника здесь выводится из той же native matter variation.
+
+Это превращает endgame в один decisive whole-source test. На original совместном carrier надо вычислить \(D\mathcal S_{\rm whole}\) **включая** complete Book/history, старую цену при её обязательности, query/clean-work, moving normalizer, observer, clock и preparation. Затем решить дополнительные Euler-строки и проверить двухкоэффициентную форму на всех независимых полях. Если форма верна, \(b_h/a_h\) и исходный Cartan theorem дают весь sourced Brinkmann GR-sector; если нет — точный ненулевой остаток меняет вывод и локализует препятствие. Нельзя объявить source condition выполненным самим существованием конечного J₂-root. Физическая compulsory D0→ОТО-теорема остаётся OPEN ровно до этого исполнения/отождествления полного источника.
