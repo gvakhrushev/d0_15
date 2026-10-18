@@ -29,3 +29,9 @@ or change `GR_closed`.
 - `042a181c` adds that checker. Ran it: exit 0. Density 0. On the background `U_v=U_x=U_y=I` and `U_u=exp(K_2 N_2+K_3 N_3)`, with `H` independent of `v`, fifteen solder rows and twenty-two link rows are identically zero; the two link rows force `K_2,K_3` one `u`-step ahead; the remaining solder row is `-h^3/2` times the transverse five-point Laplacian. Cubic and `h^2`-corrected quartic harmonics pass.
 - Verdict: rejected for `applications.json`. The checker does not contain the CAR source, `λ_-`, mean/MAP, or the Dirichlet `O(h^2)` estimate. The word «unrestricted» in its PASS line is this Brinkmann background, not a free connection. The memo itself leaves `#216` and foundational D0⇒GR open. No `Assembly-Acceptance` marker. No new obligation.
 - `#202`, `#317`, `#342`, `#353` heads unchanged. `next` still resumes all five. Those four agents stay. `#334` stays unwritten by the coordinator.
+
+## 2026-10-19T00:35:37+03:00 cycle 1, #334 checker added
+
+- `#334` head `042a181c` → `884b81bba1ac1186aa5487183dfdf942efe7377f`. Still contains `origin/main`. The other four heads are unchanged.
+- Added `check_time_dependent_golden_source.py`. Ran it: exit 0. At `L=4,n=20` the Fibonacci cover is 10946 leaves, 256 sites, counts 29..78. At `L=8,n=24` it is 75025 leaves, 4096 sites, counts 4..43. Antipodal velocities with varying speed close the tape. Sampled five-point residual of `H=-λ_- E(u-h)(x^2+y^2)+W` is about `10^{-15}`.
+- Verdict: rejected for `applications.json`. The printed «full J2 Euler» is the one-row combination `-Δ_h/(2h)+λ_-(-2E/h)` on 24 sample points. The unequal golden counts are not multiplied into that residual. Mean/MAP, the 40 symbolic rows, and raw `#216` are not in this file. No `Assembly-Acceptance` marker.
