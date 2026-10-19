@@ -103,3 +103,9 @@ or change `GR_closed`.
 - `#334` head `b5d607b3` → `5009e9d8eb80301bd11d5eda13427f0e4f174220`. The same checker was edited and replayed: exit 0, 12 checks.
 - The living gap is no longer `17 log(2)/32`. Same toy compression `K=diag(3/4,1/2)`, but the failure subspace is now rotated by the owned golden gate `G`. Entropy gap `17 H(p)/32` with `H(p)=-p log p - p^2 log(p^2)`. Golden coefficient `(1-2 a_R) H(p) ≈ -0.385468213132`. The split probabilities on that gate are `p` and `p^2`.
 - Verdict: rejected for `applications.json`. `K` is still the toy diagonal, not the golden `Q/R` blocks. The control shows a kinematic ambiguity of the readout basis. It does not admit the rotated completion at the same Book cost, and it does not choose `λ_mean` or close raw `#216`.
+
+## 2026-10-19T03:44:01+03:00 cycle 1, #334 polar-minimum prose
+
+- `#334` head `5009e9d8` → `b8c99d2d3ae7f69a77414a79a1e54e4377edbf66`. Two memo paragraphs, no new checker.
+- The prose states a chain rule `H(q)=Σ h(a_i)+Σ q_I H(J|I;U)` and says the paired polar completion minimizes the Shannon part on the completion fiber, with equality only up to failure-row permutation and phase. It conditions that conclusion on native minimization of this mean price and leaves fiber admission, execution cost, and the other native rows open.
+- Verdict: rejected for `applications.json`. The replayed checker compares two completions of one toy `K`. It does not certify the minimum over every isometry `U`. The paragraph does not discharge `positive_gr`, does not select `λ_mean`, and does not close raw `#216`.
