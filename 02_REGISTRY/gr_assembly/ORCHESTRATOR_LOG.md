@@ -255,3 +255,10 @@ or change `GR_closed`.
 - Deser's reprint is `gr-qc/0411023`. The named multi-graviton paper of Boulanger, Damour, Gualtieri, and Henneaux is `hep-th/0007220`. The text writes `hep-th/0009109`.
 - The closing recital repeats the unrecomputed all-`16+24+2` transfer and the all-40 factor copy. The section's own status line says neither the linear TT certificate nor an AF-specific Einstein action closes the selection of the complete D0 source.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
+
+## 2026-10-19T06:00:00+03:00 cycle 1, #334 names D_min as a candidate
+
+- `#334` head `8cf9203e` → `09912b6032e782c865a203fac2d03a6b37a73648`. Section §7.43 only. No checker.
+- The citations match the owners. Book 01 defines `F_0(X)=|D_min(X)|`. Book 00 is the admissibility contract. The operative golden note proves a prefix-code rate approaching `H_φ(q)` with the Kraft bound, and it boxes `E(C−I)=H_φ(q)`, not `D_φ(q‖μ)`. That note also says the two AF source signs differ. Book 01's two independent loops fix the repair arities `0,1,2` on a budget of two loops. They are not a theorem of arbitrarily many repeated detector outcomes.
+- The section says the `D_min` code and the F/R prefix code are not proved to be the same physical code, and that their field derivatives are not proved to be the same complete source. It does not choose an AF coefficient to match Einstein. Raw `#216` stays in force.
+- Verdict: rejected for `applications.json`. This is a candidate route, not a selector. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
