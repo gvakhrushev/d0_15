@@ -247,3 +247,11 @@ or change `GR_closed`.
 - `74597cea` adds §7.41. It copies the factor identity from `RECOVERY_COMPOSITION_RU.md`: `w_reg=c_m w_Book` and, for a fixed scene, `D[J_{AF⊗scene}/(2 N_n t^2)][V]=c_scene c_m DP_Book[V]`. That recovery note says the geometric computations were not rechecked there, and §7.41 says the geometric checker is not rerun. This audit did not rerun it. The zero transfer is that factor statement, not a new evaluation of 16 coframe rows and 24 link rows.
 - §7.41 leaves physical selection, the complete Cost–Info source, matter and observer equations, the global boundary, and raw `#216` open. It says the result is not positive closure of D0⇒GR.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
+
+## 2026-10-19T05:52:00+03:00 cycle 1, #334 states the second-jet gap
+
+- `#334` head `74597cea` → `8cf9203e7de4d93ced45e94cdecda329b03c05b2`. Section §7.42 only. No checker.
+- The section says a match of the linearized operators does not fix the quadratic source. The stated counterexample is `α ∫ √|g| R^3`: around a flat metric that term begins at cubic order in the action, so its Euler derivative begins at quadratic order. No normalization `c` is chosen.
+- Deser's reprint is `gr-qc/0411023`. The named multi-graviton paper of Boulanger, Damour, Gualtieri, and Henneaux is `hep-th/0007220`. The text writes `hep-th/0009109`.
+- The closing recital repeats the unrecomputed all-`16+24+2` transfer and the all-40 factor copy. The section's own status line says neither the linear TT certificate nor an AF-specific Einstein action closes the selection of the complete D0 source.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
