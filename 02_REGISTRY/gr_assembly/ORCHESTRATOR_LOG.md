@@ -91,3 +91,9 @@ or change `GR_closed`.
 - `#334` head `8aa6cc4e` → `2b2eae3a0ebef3132988063c6c378b8ce233e490`. One prose section, §7.36. No new checker.
 - The paragraph points at the already replayed exterior packet and states that `λ_mean≈24.0231937147` and the mode value `23.3434588481` are a different price from the two-tick `J₂` coefficient `λ_-(2^{-20})`. It says they must not be substituted, and that native selection and physical D0→GR stay open.
 - Verdict: rejected for `applications.json`. This is a cross-link, not a new identity and not an `Assembly-Acceptance`. `positive_gr` and raw `#216` stay open.
+
+## 2026-10-19T03:39:52+03:00 cycle 1, #334 failure-basis control
+
+- `#334` head `2b2eae3a` → `b5d607b3a50999ce76cc4c867a37187c8283b388`. Replay of `check_exterior_basis_ambiguity.py` exited 0, 11 checks.
+- Same good compression `K=diag(3/4,1/2)`. Polar occupation masses `9/64, 0, 27/64, 7/64, 0, 21/64`. Hadamard failure completion masses `9/64, 27/128, 27/128, 7/128, 7/128, 21/64`. Entropy gap `17 log(2)/32`. Golden first-source coefficient `(1-2 a_R) log 2 ≈ -0.401772658583`.
+- Verdict: rejected for `applications.json`. The control shows the polar readout basis is not fixed by `K` alone. It does not admit either completion, does not choose `λ_mean` over `J₂`, and does not close `positive_gr` or raw `#216`.
