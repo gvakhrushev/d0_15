@@ -379,3 +379,11 @@ or change `GR_closed`.
 - The joint effects are given the shape `M_{y,s}=T_s P_y^L` from §6.13. That owner already has this shape inside the declared active-LEFT grammar, says `C_Y` is field-independent, and says (13ab) adds no field jets. A branch-dependent `V_y` is an extra ansatz on that shape. The price `S_all=H(q)/ℓ` in (13ae) holds only under whole-programme `w=q`. The displayed gradient divides the §7.49 covector by `ℓ` on geometric and CAR directions at fixed address state. `DH(π)` is named as remaining for moving address and preparation variations.
 - The LEFT leaf of §6.13 is not shown to be the exterior cell mass. `λ_mean` stays `σ 24.0231937147407…`. Book `w=q`, the moving normalizer, preparation/observer/clock/work, old `H+J+R`, recovery, and raw `#216` stay open. `next` still has the same five resumes. `positive_gr` still misses `matter_source_ward`, `physical_constraints`, `recovery`, and `soundness`. This audit does not open native execution of `V_L`.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T07:13:11+03:00 cycle 1, #334 restates the capacity-vacuum boundary
+
+- `#334` head `88296898` → `c75453a59ff324b6e222ab121ea7f5e8396ba58c`. One paragraph in §7.50. No checker.
+- The arrow `C_Y → H(Y,J) → Crit P → G=0` is already scoped in §§7.33 and 7.35 to the prepared capacity profile of §§6.10–6.17 and 6.33, exact at fixed `t>0`. The new sentence repeats that scope.
+- §7.40 already says the response-preserving leaf kernel is the identity and that `Pr(Y=enc(i))=π_i`. Its §7.5 extremum is uniform at equal vacuum `Z_i` and is not a substitute for a nonuniform fixed-input marginal. A separate preparation law would have to carry `DH(π)` and the preparation/clock source. The new paragraph repeats that boundary. It does not measure a new leaf-mass table.
+- The paragraph says this boundary leaves the CAR row of the conditional full price in place. That row stays the conditional §7.49 source, including `DH(π)` and `λ_mean=σ 24.0231937147407…`. No price is selected. This audit does not open a preparation law.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
