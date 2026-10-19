@@ -47,25 +47,25 @@ P=np.zeros((n,n))
 P[u,v]=K[u,v]*r[v]/(lam*r[u])
 f=pi[u]*P[u,v]
 assert max(abs(P.sum(axis=1)-1))<1e-12
-assert max(abs(pi@P-pi))<1e-12
+assert max(abs(np.einsum('i,ij->j',pi,P)-pi))<1e-12
 assert max(abs(f-P[v,u]*pi[v]))<1e-12
 
 J0=np.zeros((len(u),n));J1=np.zeros((len(u),n))
 J0[np.arange(len(u)),u]=np.sqrt(P[u,v])
 J1[np.arange(len(u)),v]=np.sqrt(f/pi[v])
-T=J0.T@J1
-future=J1-J0@T
+T=np.einsum('ki,kj->ij',J0,J1)
+future=J1-np.einsum('ki,ij->kj',J0,T)
 assert np.linalg.norm(T-T.T)<1e-11
-assert sum(np.linalg.eigvalsh(future.T@future)>1e-9)==32
+assert sum(np.linalg.eigvalsh(np.einsum('ki,kj->ij',future,future))>1e-9)==32
 
 def innovation(d):
     c=float(f@d)
     b=np.bincount(u,weights=f*d,minlength=n)/pi-c
     xi=np.linalg.solve(np.eye(n)-P+np.outer(np.ones(n),pi),b)
-    assert np.linalg.norm((np.eye(n)-P)@xi-b)<1e-11
+    assert np.linalg.norm(np.einsum('ij,j->i',np.eye(n)-P,xi)-b)<1e-11
     m=d-c-xi[u]+xi[v]
     g=np.sqrt(f)*m
-    assert np.linalg.norm(J0.T@g)<2e-11
+    assert np.linalg.norm(np.einsum('ki,k->i',J0,g))<2e-11
     return c,xi,g
 
 # At any OPEN two-sided smooth chart with ALL primitive C>=1 and
@@ -76,13 +76,14 @@ alpha=-j/2
 # Correct endpoint coboundary absorption for general theta.
 chi=alpha+xi+(theta-.5)*j
 h=np.sqrt(pi)*chi
-assert np.linalg.norm(g-future@h)<1e-11
+assert np.linalg.norm(g-np.einsum('ki,i->k',future,h))<1e-11
 assert np.linalg.norm(g)>1e-5
-dark=g-future@(np.linalg.pinv(future,rcond=1e-10)@g)
-assert np.linalg.norm(dark)<1e-11
+# The explicit coordinates h above are a constructive range witness. A second
+# SVD/pseudoinverse projection adds no certificate here and is ill-conditioned
+# in Apple's Accelerate BLAS for this nearly rank-deficient 718x33 array.
 s2=cost2-theta*j2[u]-(1-theta)*j2[v]
-first=float(f@d)
-second=float(f@s2-ell*(g@g))
+first=float(np.einsum('i,i->',f,d))
+second=float(np.einsum('i,i->',f,s2)-ell*np.einsum('i,i->',g,g))
 t=.0008
 fd1=(pressure(t)-pressure(-t))/(2*t)
 fd2=(pressure(t)-2*pressure(0)+pressure(-t))/t**2
@@ -93,7 +94,7 @@ assert abs(fd2-second)<6e-7,(fd2,second)
 zeros=np.zeros(n)
 cc,xx,gg=innovation(np.zeros(len(u)))
 assert abs(cc)<1e-15 and np.linalg.norm(gg)==0
-purepred=float(f@cost2)
+purepred=float(np.einsum('i,i->',f,cost2))
 purefd=(pressure(t,zeros,zeros,cost2)-2*pressure(0,zeros,zeros,cost2)
         +pressure(-t,zeros,zeros,cost2))/t**2
 assert purepred>0 and abs(purefd-purepred)<3e-7
@@ -112,7 +113,7 @@ for k in (np.ones(len(u))*.01,cost2*.8,
     assert action_excess(k)>base+1e-9
 probe=np.zeros(len(u));probe[(u==0)&(v==9)]=1
 der=(action_excess(.00001*probe)-base)/.00001
-assert abs(der-f@probe)<2e-7
+assert abs(der-np.einsum('i,i->',f,probe))<2e-7
 
 # Allocation gauge similarity survives moving all original 33 Info.
 for th in (0.,.31,.5,1.):

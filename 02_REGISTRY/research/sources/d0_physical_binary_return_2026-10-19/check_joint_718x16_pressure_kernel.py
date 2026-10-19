@@ -22,7 +22,7 @@ def scene(profile):
     eigen,vecs=np.linalg.eigh(K)
     lam=float(eigen[-1]);r=vecs[:,-1]
     if sum(r)<0:r=-r
-    assert abs(r@r-1)<1e-13
+    assert abs(np.einsum('i,i->',r,r)-1)<1e-13
     pi=r*r
     mu=K[u,v]*r[u]*r[v]/lam
     assert abs(mu.sum()-1)<1e-12
@@ -53,11 +53,11 @@ for i in range(n):
     dK=np.zeros((n,n))
     dK[u,v]=ell/2*K[u,v]*(j[u]+j[v])
     dlam=ell*lam*pi[i]
-    dr=np.linalg.solve(Q,(dK-dlam*np.eye(n))@r)
-    assert abs(r@dr)<2e-12
+    dr=np.linalg.solve(Q,np.einsum('ij,j->i',dK-dlam*np.eye(n),r))
+    assert abs(np.einsum('i,i->',r,dr))<2e-12
     D[:,i]=(ell/2)*(j[u]+j[v])+dr[u]/r[u]+dr[v]/r[v]-dlam/lam
-assert max(abs(D@np.ones(n)))<1e-10
-FI=(D.T*mu)@D
+assert max(abs(np.einsum('ij,j->i',D,np.ones(n))))<1e-10
+FI=np.einsum('ki,k,kj->ij',D,mu,D)
 eig=np.linalg.eigvalsh(FI)
 assert abs(eig[0])<1e-12 and eig[1]>1e-5
 assert sum(eig>1e-9)==32
@@ -69,7 +69,7 @@ for i in range(6):
     Dq[2*i,i]=p**4/(12*sqrt(2))
     Dq[2*i+1,i]=-p**4/(12*sqrt(2))
 assert max(abs(Dq.sum(axis=0)))<1e-14
-Fcar=(Dq.T/q)@Dq
+Fcar=np.einsum('ki,k,kj->ij',Dq,1/q,Dq)
 assert max(abs(Fcar-(p**4/6)*np.eye(6)).flatten())<1e-14
 
 # One complete joint 718x16 physical-type law, without success selection.
@@ -77,7 +77,7 @@ SI=np.repeat(D,16,axis=0)
 SX=np.tile(Dq/q[:,None],(E,1))
 weights=joint.reshape(-1)
 scores=np.concatenate((SI,SX),axis=1)
-Fjoint=(scores.T*weights)@scores
+Fjoint=np.einsum('ki,k,kj->ij',scores,weights,scores)
 assert max(abs(Fjoint[:n,n:]).flatten())<5e-14
 assert max(abs(Fjoint[:n,:n]-FI).flatten())<5e-13
 assert max(abs(Fjoint[n:,n:]-Fcar).flatten())<5e-13
