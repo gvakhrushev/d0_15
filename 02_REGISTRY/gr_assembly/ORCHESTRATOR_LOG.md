@@ -332,3 +332,18 @@ or change `GR_closed`.
 - Book 03 §03.26 and `GoldenOrderInterferometer.lean` use the first column `(√p,p)`. With `p+p^2=1` that column is a unit vector, and its squared entries are `(p,p^2)`. A square-root lift `φ^{-S/2}` matches those two entries. §7.48 does not select that lift.
 - The section calls this a type mismatch under the direct cost-exponent reading, not a D0 inconsistency. Equality of the Born law with the cost weight is one open hypothesis of the conditional §7.47 composition. The binary frame, preparation, clock, controller, and the remaining Euler rows stay open. This audit does not open the named amplitude derivation.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T06:39:29+03:00 cycle 1, #334 restores the trace factor
+
+- `#334` head `fbf4bd25` → `34e55b24e3670ec853c37d1168ea9c159b244656`. The conditional composition paragraph and §7.48 are rewritten. No checker.
+- The sum now uses the owner's `μ_α`. On the one-cost READY support the factor `Σ μ_α DJ_α=χ_N Σ π_α DJ_α` is (M5), and the collapse to `DJ_trace` has the coefficient of (M10). The sentence still calls the fixed law old-LEFT. The owner produces those LEFT probabilities from the immutable RIGHT density and sets `Dμ=0` on fixed-RIGHT tangents.
+- `r_10=p^{20}/(1-p^{20})=-1/2+123√5/550` is exact. The published formula `λ_σ(z)=2σ p^{-5}(R/Q+p^6)` gives `λ_-(r_10)=-23.4163306960748…` and `λ_-(2^{-20})=-23.416406751884…`. They stay different coefficients.
+- The printed tails `g_10=0.7594607702777649…` and `κ=0.8731713949067889…` are the checker's float64 values. The same formula at higher precision continues `0.759460770277814…` and `0.873171394907049…`, which round to the owner's `0.759460770278` and `0.873171394907`.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T06:40:10+03:00 cycle 1, #334 calls the square-root lift forced
+
+- `#334` head `34e55b24` → `5573334f7fcc98bb5b3d8d7cb6d1452fd31ddd16`. Section §7.48 is retitled. No checker.
+- On an orthogonal path record the section sets `q_γ=w_γ/N` and `|A_γ|^2=q_γ`, then concludes `A_γ=e^{iθ_γ}√(w_γ/N)`. That is what Born requires after the path probabilities have been set equal to the normalized cost weights. For the primitive tensor tree, `p+p^2=1` gives `N=1` and `A_γ=φ^{-S_γ/2}`. The literal Book 03 §03.10(c) coefficient remains `φ^{-S}`, whose n-step normalizer is `(p^2+p^4)^n`.
+- The section says this does not select a gate, an exponent, or a probability law, and that the ten-coin pointer is not identified with the resolved path frame. Equality with the Book weight is still the hypothesis under which the conditional §7.47 source would apply. This audit does not open that binding.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
