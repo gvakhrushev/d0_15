@@ -412,3 +412,11 @@ or change `GR_closed`.
 - For one lapse coordinate, every nonconstant root of unity makes the phase-common augmented system rank 97. The first minor has degree at most 141 and is not the zero polynomial. Orders with `phi(n)<=141` are 268, maximum 510; an independent totient count through `2*141^2+50000` finds the same set and none beyond it. The two minors fail separately on `{183,336}` and `{16,42,106}`, with no uncovered order. The sampled orders through 1056 each give correction rank 96 and augmented rank 97.
 - The certificate's own scope line leaves nonregular exact roots and response gaps open. §7.51 says the same: this is one phase-common linear continuation of the flat #232 field in one periodic lapse coordinate. It does not close raw `#216`, does not supply a normalized response gap, and is not a no-go for GR. This audit does not open another continuation.
 - Verdict: rejected for `applications.json`. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T07:37:59+03:00 cycle 1, #334 keeps the address derivative
+
+- `#334` head `452d814b` → `9875bf149bd6b20ce481f95fbe0530c698d29d6a`. One paragraph in §7.50. No checker.
+- For `q_{i,s}=π_i r_{s|i}` the chain rule is `H(Y,S)=H(π)+Σ π_i H(r_{·|i})`. Its derivative keeps `DH(π)`. When every conditional law agrees, the cross term `Σ H(r_{·|i}) Dπ_i` cancels because `Σ Dπ_i=0`. That cancellation is already in §7.37, §7.49, and the fine-history owner.
+- The common vacuum `a_i=p^2` is the fine-history point `f_i=0` in its formula (20). There `z'(a_i)` is common because that owner has `z'(a_i)=z'(a_j)` only when `a_i=a_j`. The new sentence does not recompute `z'`. It says those equal values support the conditional field row at fixed `π` and do not give stationarity of a moving address.
+- `C_Y` preserves the copied address law. §7.40 already makes that kernel the identity. Preservation of `π` does not set `DH(π)` to zero and does not derive the preparation equation. The native law for `π(g)`, with clock, work, and old history, stays open. This audit does not open that law.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
