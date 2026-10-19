@@ -232,3 +232,18 @@ or change `GR_closed`.
 - The commutator `dot U=[ρ_*(A),U]` is an unnumbered sentence after (6). Equation (9) of the chronology note is the scalar `dot c`, not that commutator.
 - The new section keeps the map on `(q,m)` in the timelike sector. It says this is not the pair of `U(4)` return generators, the homogeneous choice `D_e=I`, `b_e=0` does not give general link or affine response, the endpoint isometry is not proved, and the coherent angle `θ` is not identified with this map.
 - Verdict: rejected for `applications.json`. No new computation. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
+
+## 2026-10-19T05:40:00+03:00 cycle 1, #334 cites the owned heat residual
+
+- `#334` head `b074151a` → `834b18b86d7ee2695d640bd474a68a8c917e32a9`. One section in the jet note. No checker.
+- The displayed identity is equation (12) of the chronology owner. On the congruent path, `c_t=c_0`, the feedback derivative is 0, and `Q_t=diag(4e^{2t},e^{-2t}/4,1,1)`. At `β=log 2` that owner states `d/dt[β^{-1} log Tr e^{-βΔ}+J_t]=2(E_1-E_2)>1/10000` for every `L≥2`. The new paragraph repeats that the tangent is volume-preserving, the flat comparator and the constraint multiplier vanish, and the comparison does not prove that matter stress vanishes.
+- The added sentence says an enlarged `H+J+R` is stationary on this tangent only if `Ṙ=-2(E_1-E_2)`, and it calls that value a necessary source rather than a counterterm. No coefficient was selected to cancel the heat. The all-`L` margin `1/10000` and the continuum margin `1/30` stay separate bounds. The heat checker was not rerun.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
+
+## 2026-10-19T05:44:00+03:00 cycle 1, #334 separates vacuum EH and consumes the factor
+
+- `#334` head `834b18b8` → `5cd7da9b` → `74597ceab21a3409b59a3f3c8a78f8bda9649376`. No new checker.
+- `5cd7da9b` says vacuum Einstein–Hilbert plus `Λ` has zero derivative on the same heat path. There `q_t=F_t η F_t^T` with `F_t=diag(2e^t,e^{-t}/2,1,1)`, so the entries `4e^{2t}` and `e^{-2t}/4` depend on `t`, the metric stays homogeneous and flat, and `det Q_t` stays fixed. The vacuum Einstein tensor of a flat metric is zero, and the volume derivative on this tangent is zero. The nonzero `H+J` derivative therefore separates this candidate from that vacuum action. `Λ` is not installed as a counterterm. The inequality `>1/10000` was not rerun.
+- `74597cea` adds §7.41. It copies the factor identity from `RECOVERY_COMPOSITION_RU.md`: `w_reg=c_m w_Book` and, for a fixed scene, `D[J_{AF⊗scene}/(2 N_n t^2)][V]=c_scene c_m DP_Book[V]`. That recovery note says the geometric computations were not rechecked there, and §7.41 says the geometric checker is not rerun. This audit did not rerun it. The zero transfer is that factor statement, not a new evaluation of 16 coframe rows and 24 link rows.
+- §7.41 leaves physical selection, the complete Cost–Info source, matter and observer equations, the global boundary, and raw `#216` open. It says the result is not positive closure of D0⇒GR.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
