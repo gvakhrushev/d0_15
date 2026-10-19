@@ -85,3 +85,9 @@ or change `GR_closed`.
 - `#334` head `f721bbec` → `8aa6cc4e961679ef13f2c32a8b04b4ba7b3196ba`. Replay of `check_exterior_mean_source.py` on that commit exited 0, 25 checks.
 - The identity is `DH_ext=2 Σ κ(a_i) D[-log(1-r f_i)]` on a fixed polar occupation basis, `C1` only. At `σ=+1`, `λ_mean≈24.0231937147407` and `λ_mode≈23.3434588481236=(33+27√5)/4`. The ratio `κ_Q/κ_R≈1.03074695112576` makes them different. Neither number is `λ_-(2^{-20})=-23.416406751884`.
 - Verdict: rejected for `applications.json`. The checker and the integration memo both say this is a detector-only consumer. It does not enter the full H+J+R price, does not replay the 40 lattice rows, and does not close raw `#216`. The memo forbids substituting `λ_mean` for the previous J2 coefficient. No `Assembly-Acceptance` marker.
+
+## 2026-10-19T03:39:04+03:00 cycle 1, #334 routes the mean source
+
+- `#334` head `8aa6cc4e` → `2b2eae3a0ebef3132988063c6c378b8ce233e490`. One prose section, §7.36. No new checker.
+- The paragraph points at the already replayed exterior packet and states that `λ_mean≈24.0231937147` and the mode value `23.3434588481` are a different price from the two-tick `J₂` coefficient `λ_-(2^{-20})`. It says they must not be substituted, and that native selection and physical D0→GR stay open.
+- Verdict: rejected for `applications.json`. This is a cross-link, not a new identity and not an `Assembly-Acceptance`. `positive_gr` and raw `#216` stay open.
