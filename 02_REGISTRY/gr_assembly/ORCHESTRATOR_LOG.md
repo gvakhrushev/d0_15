@@ -324,3 +324,11 @@ or change `GR_closed`.
 - Under that hypothesis the derivative has the shape of the aggregation owner's (M9) at ten coins, where `κ(g_10)>0`. The owner zeros the address weights by a fixed RIGHT law. The paragraph says a fixed old-LEFT PF law. It writes `π_α` for the owner's `μ_α` and does not reprint the trace factor `χ_N/(ν K)` from (M10). The ten-coin ratio stays `σ 23.416330696075`, not `λ_-(2^{-20})`.
 - The paragraph calls the result conditional source composition and says the binary frame, the Book weight contract, and the remaining Euler rows are still unproved. The four aggregators stay unselected. This audit does not open the named price-selection gate.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T06:31:15+03:00 cycle 1, #334 separates the cost weight from the amplitude
+
+- `#334` head `faed4bc8` → `fbf4bd25c34bcc1e426e255a720a77c37e7ac0b8`. Section §7.48 and one memo paragraph. No checker.
+- Book 03 §03.3.0 sets the history weight `w=φ^{-S}`. The same section also says the continuation `S→iS` recovers an amplitude. §03.10(b) sets the primitive vertex weights `(φ^{-1},φ^{-2})=(p,p^2)`. §03.10(c) writes the amplitude factor `W(γ)=∏ φ^{-a_i}`, and §03.10(e) squares at readout. For costs `(1,2)` the squared norm is `p^2+p^4=5-2√5<1`, so those squared weights are not `(p,p^2)`.
+- Book 03 §03.26 and `GoldenOrderInterferometer.lean` use the first column `(√p,p)`. With `p+p^2=1` that column is a unit vector, and its squared entries are `(p,p^2)`. A square-root lift `φ^{-S/2}` matches those two entries. §7.48 does not select that lift.
+- The section calls this a type mismatch under the direct cost-exponent reading, not a D0 inconsistency. Equality of the Born law with the cost weight is one open hypothesis of the conditional §7.47 composition. The binary frame, preparation, clock, controller, and the remaining Euler rows stay open. This audit does not open the named amplitude derivation.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
