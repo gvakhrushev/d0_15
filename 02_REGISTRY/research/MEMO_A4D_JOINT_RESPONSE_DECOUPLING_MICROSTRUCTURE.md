@@ -8418,3 +8418,57 @@ changes fresh fineRIGHT descendant supply on the actual K_j wires while
 preserving the whole old jointRIGHT/reference and carrying its complete
 history and price. This integration does not discharge the task's #216/#232
 normalized response terminal, select a physical action, or close GR.
+
+
+## One-history readout and memory-class MAP are separate physical gates (2026-10-19)
+
+Three newer results are integrated on this #334 head:
+[A4D_FULL128_NATIVE_MEMORY_CLASS_MODAL_INVERSION_AND_SOURCE_2026_10_19.md](A4D_FULL128_NATIVE_MEMORY_CLASS_MODAL_INVERSION_AND_SOURCE_2026_10_19.md),
+[A4D_ONE_RECORDED_SCENE_HISTORY_CONSTRUCTS_BOOK_FEEDBACK_2026_10_19.md](A4D_ONE_RECORDED_SCENE_HISTORY_CONSTRUCTS_BOOK_FEEDBACK_2026_10_19.md),
+and the updated [two-round full128 source packet](sources/d0_native_full128_order_readout_2026-10-19/RESULT.md).
+Their scoped checkers pass, including the 1,803-check complete two-round Shannon replay.
+
+The full128 class-quotient result proves an exact MAP inversion without changing
+the 128-outcome instrument. On the L=4 J23 shell at n=1024, the all-blank
+complete tape remains the unique pathwise winner, while the complementary
+nonblank output class is the two-class MAP winner. Their conditional MDL
+sources are opposite, -4.581893845... for the path and +0.056666144... for
+the class; the binary Shannon mean has a third source, +0.245875999.... The
+integer interval certificate proves this inversion throughout 162≤n≤1267.
+The class partition is a statistic of the full tape; no result identifies it
+with the noncommutative Book03 memory classes Γ_D(k). At the original flat
+star-Palatini vacuum, neither bare path-MDL nor bare class-MDL is stationary
+on J23, so selecting either alone cannot supply the compulsory physical price.
+
+The two-round Shannon check certifies the assigned original full128 matrix
+instrument's mixed AB−BA J23 source in
+[8.0230437693961338e-8, 8.0230437693961339e-8], with all 16,384 ordered
+histories accounted for and zero-support branches treated explicitly. It is
+not a proof that those two rounds are an admitted D0 memory word or the
+mandatory full Book Cost-Info action.
+
+A separate positive result reconstructs the rank-32 covariance feedback
+F=I−P_π†P and its small logdet candidate from ONE recorded 33-state/718-edge
+Perron path. Its one-path empirical estimator converges almost surely under
+the stated one-sided native path law; the checked 50,000- and 300,000-step
+runs track the exact finite operator. The moving symmetric edge-cost source
+also agrees with a finite-difference check. This removes the need for
+independent duplicate-successor samples to estimate that classical statistic,
+but it still does not identify the statistic with Book03's compulsory
+coherent action, its controller/clock costs, or the Einstein source.
+
+The finite geometric continuation is independently sharper: the new modular
+oblique-null TT jet has solvable quadratic dispersion correction on one
+F1009 ray, with common shift 504; cubic correction removes the plus-mode
+cubic term, while both polarizations retain a nonzero quartic source. The
+quarter-wave Fredholm checker isolates the finite shears and gradient modes.
+Neither result gives a rational all-wavevector characteristic theorem, a
+periodic nonlinear root, or native physical source.
+
+The next physical interface is now singular and testable: derive the actual
+map from complete retained tapes and their operations to Book03 Γ_D(k),
+including the selected class/path/mean functional, then bind its same-run
+Cost-Info, controller, work, preparation, clock and normalizer to the full
+40+matter Lorentz source. Do not switch among the three MAP/mean sources by
+mathematical preference. This still leaves the #216/#232 normalized response
+terminal open and does not close GR.
