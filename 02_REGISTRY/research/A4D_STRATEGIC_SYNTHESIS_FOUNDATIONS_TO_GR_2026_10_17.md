@@ -4546,13 +4546,30 @@ Cost−Info. Это prerequisite уже существующего consumer §7.
 Пятиузловой скалярный источник также точен:
 \(\Delta_h(|x|^4-h^2|x|^2)=16|x|^2\).
 
-Итак, формальный continuum metric jet этой локальной семьи решает
-\(R_{\mu\nu}=0\) по всем амплитудным коэффициентам до полной степени4.
-Это не решает конечные исходные 24 link + 16 coframe Euler на
-\([a^2b],[ab^2],[a^2b^2]\), не межузловая совместимость и не предел
-\(h\to0\). Это не доказывает, что D0 выбирает \(\sigma,\chi\): полный
-same-history Cost−Info, native admission/preparation/clock и физическое
-исполнение остаются отдельными открытыми воротами. Следующий решающий шаг —
-поднять эти две моды и cubic profiles в оригинальные конечные 40 уравнений
-и одновременно свести их к уже существующему same-programme price binding;
-не запускать независимый повтор continuum no-go. `GR_closed=false`.
+Финитный [cubic Cartan range checker](sources/d0_two_null_crossing_2026-10-19/check_cubic_finite_cartan_range.py)
+поднимает профиль в исходные шесть plaquette и все 24 proper-Lorentz
+link-вариации. Один только source-forced `H_3,J_3` и link-lift оставляют
+четыре ненулевые coframe-строки при осевой ортогональной паре; hostile control
+подтверждает, что настройка только этих двух радиальных профилей не снимает
+остаток. Решающий шаг освобождает все 16 исходных coframe-компонентов и
+одновременно дополняет degree-2 Lorentz-link jets. Получается точная
+`192 × 240` response-система для каждого из `[a²b]` и `[ab²]`. При
+`A=(r,q), B=k(-q,r)` checker строит символический witness: после подстановки
+все 40 link/coframe Euler-строк равны нулю как полиномы по `x,y,r,q,k` для
+всех десяти amplitude-мономов полной степени ≤3; экспоненты links сохраняют
+Lorentz-ограничение до того же порядка. Исходный квадратичный crossed-Weyl
+коэффициент не меняется.
+
+Это закрывает конечный **локальный cubic perturbative jet**, а не периодическое
+решение на `L^4`-торе: профиль не периодичен, сходимость amplitude-ряда и
+uniform refinement не установлены. Continuum Ricci family остаётся нулевой
+до полной степени4. Отдельный [finite mixed-quartic checker](sources/d0_two_null_crossing_2026-10-19/check_quartic_finite_cartan_range.py)
+и его [pinned result receipt](sources/d0_two_null_crossing_2026-10-19/quartic_finite_cartan_range_result.json)
+теперь решает `[a²b²]` всех исходных 24+16 строк для `A=(1,0), B=(0,1)`:
+освобождены все 192 кубические coframe-моды, а quartic link-профили взяты
+до пространственной степени5. Полная карта имеет размер `480 × 696`;
+точная подстановка и proper-Lorentz проверка проходят. Это один коэффициент
+на выбранной кубической link-ветви; остальные quartic sectors, cubic
+link-kernels и periodic compatibility остаются открыты. Полный same-history
+Cost−Info, native admission/preparation/clock и физическое исполнение
+остаются отдельными воротами. `GR_closed=false`.
