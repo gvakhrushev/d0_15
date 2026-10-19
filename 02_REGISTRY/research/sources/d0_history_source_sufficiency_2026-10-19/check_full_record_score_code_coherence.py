@@ -46,21 +46,27 @@ for y in [-.2,0,.2]:
     assert abs(KL(q,mu)-KL(Qp,Mp))<3e-14
 print('PASS exact Golden nonblank source gap E(y)*p^3 and port-retaining repair')
 
-y0=0.;h=1.e-5
-q,mu=pair(y0)
-qp,mup=pair(y0+h);qm,mum=pair(y0-h)
-dq=(qp-qm)/(2*h)
-Q,M=group(q,mu,blank_vs_exit)
-Qp,_=group(qp,mup,blank_vs_exit)
-Qm,_=group(qm,mum,blank_vs_exit)
-dQ=(Qp-Qm)/(2*h)
-Ifull=sum(dq*dq/q)
-Icoarse=sum(dQ*dQ/Q)
-assert abs(Ifull-Icoarse)<1e-12
-source_full=(KL(qp,mup)-KL(qm,mum))/(2*h)
-source_coarse=(KL(*group(qp,mup,blank_vs_exit))
-               -KL(*group(qm,mum,blank_vs_exit)))/(2*h)
-assert abs(source_full-source_coarse-p**3*.17)<1.e-8
+e0=.42
+de=.17
+# The four nonblank labels have fixed conditional proportions c_i, so
+# sum_i ((de*c_i)^2/(e*c_i)) + de^2/(1-e) = de^2/(e*(1-e)).
+# Evaluate both score norms from the complete probability vectors and their
+# exact analytic tangent; the quotient is the blank-vs-exit Bernoulli law.
+q0,mu0=pair(0.)
+dq=de*np.array([-1.,alpha*p*p,alpha*p,(1-alpha)*p*p,(1-alpha)*p])
+Q0,M0=group(q0,mu0,blank_vs_exit)
+dQ,_=group(dq,np.zeros_like(dq),blank_vs_exit)
+I_full_exact=float(sum(dq*dq/q0))
+I_coarse_exact=float(sum(dQ*dQ/Q0))
+assert abs(I_full_exact-I_coarse_exact)<3e-15
+
+# KL chain rule gives the entire fine/coarse derivative difference exactly:
+# the moving Bernoulli blank/exit term cancels and the fixed port KL is p^3.
+# The two marginal constants alpha and ref_nonblank above are illustrative
+# test marginals, not native full128 likelihood or native field-source data.
+source_full=float(sum(dq*(np.log(q0/mu0)+1.))/ell)
+source_coarse=float(sum(dQ*(np.log(Q0/M0)+1.))/ell)
+assert abs(source_full-source_coarse-de*p**3)<1.e-14
 print('PASS all classical field Fisher unchanged by blank-vs-exit forgetting')
 print('PASS true CLASSICAL code source still lost:',source_full-source_coarse)
 
@@ -76,7 +82,8 @@ def quantumKL(t):
 base=KL(pointer,prior)
 t=.08
 coherent_price=quantumKL(t)-base
-coh_source=(quantumKL(t+h)-quantumKL(t-h))/(2*h)
+h_source=1.e-5
+coh_source=(quantumKL(t+h_source)-quantumKL(t-h_source))/(2*h_source)
 assert abs(coherent_price-.027572064175238)<2e-12
 assert abs(coh_source-.69255063855078)<2e-8
 print('PASS pointer classical source exactly zero while coherent quantum source is',coh_source)
