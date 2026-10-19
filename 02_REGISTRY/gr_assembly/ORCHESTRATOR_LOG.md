@@ -128,3 +128,16 @@ or change `GR_closed`.
 - It cites `sources/d0_balanced_native_quantile_einstein_2026-10-19/check_balanced_native_source.py`. That path is absent at this SHA.
 - The prose claims an exact first-jet match of local `J₂` and moving-volume `J₂` on a balanced old-LEFT subrecord, and a transfer of the finite Brinkmann roots. It also says the selector's native execution is unproved, off-shell actions are not equal, and raw `#216` plus the historical H+J+R price stay open. The coefficient it names is `λ_-(2^{-20})`, not `λ_mean`.
 - Verdict: rejected for `applications.json`. No replay is possible from the published commit. The word unrestricted in the input list is the already scoped Brinkmann background, not a free connection. No `Assembly-Acceptance` marker.
+
+## 2026-10-19T04:00:31+03:00 cycle 1, #334 adds the seam checker
+
+- `#334` head `a49168b5` → `0928060247c7d2eefbd859525ce37ebb132e3978`. The cited checker is now present. Replay exited 0.
+- Printed counts: `n=20,L=4` has 10946 words, cells 29..78, 7424 activated, 3522 retained; ready-pair PF mass `0.231713978002`. `n=28,L=8` has 514229 words, cells 45..232, 184320 activated, 329909 retained; ready-pair mass `0.122457562229`. The full exact-cost prefix mass printed for both is about `0.7236068`, which is the archive total, not the activated fraction.
+- After taking the same count in every cell, an arbitrary site average matches the uniform average to `1e-12`. The unbalanced counts miss it by `0.16799189` and `0.08101329`. The moving test is a 1D Newton quantile at `ε=10^{-4}`, matched to `1e-6`. The Einstein test is one five-point Laplacian row, matched to `1e-9`. `λ_-` is pinned to `-23.416406751884`, not derived in this file.
+- Verdict: rejected for `applications.json`. These checks do not establish the memo's boxed 4D identity (10) or a transfer of all `16+24+2` Euler rows. The checker scope line excludes full H+J+R and raw `#216`. No `Assembly-Acceptance` marker.
+
+## 2026-10-19T04:01:34+03:00 cycle 1, #334 Fibonacci decoder memo
+
+- `#334` head `09280602` → `0d6eac93a9a1f5f63176f1130001fbffab45d947`. One new memo. It cites `sources/d0_balanced_fibonacci_left_quantile_2026-10-19/check_balanced_left_quantile.mjs`. That path is absent at this SHA.
+- The prose describes a reversible Fibonacci rank decoder, different from the min-per-cell cut replayed above. It says this decoder is not the original `X_w` placement, that native admissibility is unproved, and that whole-v8 `H+J+R` and compulsory selection are outside the theorem. A sentence also says all-40 residuals were below `1.1×10^{-something}` at three fixtures. That run is not in the commit.
+- Verdict: rejected for `applications.json`. No replay. The claimed 40-row residual is not the one Laplacian row in `check_balanced_native_source.py`. Raw `#216` stays open.
