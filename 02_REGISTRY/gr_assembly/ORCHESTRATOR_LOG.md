@@ -187,3 +187,11 @@ or change `GR_closed`.
 - `#334` head `f65b6bda` → `7329b195d6b7ed37f8d9806f0de639bc0b1ead7d`. Replay of `check_balanced_native_source.py` exited 0. The older counts, gaps, pinned `λ_-`, and one-coordinate midpoint errors are unchanged.
 - The new function `exact_all_order_selector_quotient` sets `J_k = J_0 + k * source` and then checks `(J_k-J_0)/k = source`. That equality is the assignment. The function does not build two different within-cell word subsets, and it does not compare their returned operators. The PASS line therefore does not certify the all-order conjugacy boxed in §1.2.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `GR_closed` was not set.
+
+## 2026-10-19T04:22:00+03:00 cycle 1, #334 quotes two selectors without storing them
+
+- `#334` head `7329b195` → `e4049d856af8b975f26f6c2359e3e284f10993e0`. Four commits, all prose. No checker changed.
+- The new sentence says the first 29 and the last 29 words in each of the 256 cells differ by 6930 labels, and both return prices equal `10.699245706697`, with a float gap `9.5e-13`. The published checker stores cell counts only, not word lists.
+- Recomputed from those counts: the symmetric difference of the two end-segments is `Σ 2 min(29, c−29) = 6930`. The price of the cell-constant two-tick leaf at `t²=0.01`, multiplicity 29, scene rank 528 and `σ=−1` is `10.699245706696`. A forward sum and a reverse sum of that same list differ by `2.1e-12`. The value does not depend on which of the 6930 labels are chosen, because `f` and `q` are functions of the cell index.
+- The parent paragraphs again box a transfer of all `16+24+2` rows and an all-order jet identity. They keep compulsory selection, H+J+R, and raw `#216` open. The cited scripts do not evaluate those 40 rows. The sentence that an all-40 residual was below `1.1e-17` is not a run contained in this diff.
+- Verdict: rejected for `applications.json`. The 6930 count and the printed price are the cell-constant quotient. They do not certify two different returned operators. No `Assembly-Acceptance` marker. `GR_closed` was not set.
