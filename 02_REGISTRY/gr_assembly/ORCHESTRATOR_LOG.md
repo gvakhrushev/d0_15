@@ -121,3 +121,10 @@ or change `GR_closed`.
 - `#334` head `6c703605` → `5150605f61eec874cf9dbcf00214a475f3941b91`. Nine added lines and seven removed, no checker.
 - The edit replaces the word `W` by the full POVM in the sentence that says admission is not proved, and replaces «controlled completion» by the branch family. `DH(π)` is unchanged. The affine memo only rewraps the same next-step sentence.
 - Verdict: rejected for `applications.json`. No new identity. `positive_gr` and raw `#216` stay open.
+
+## 2026-10-19T03:59:05+03:00 cycle 1, #334 source-seam memo without its verifier
+
+- `#334` head `5150605f` → `a49168b5b5aa762d897abd08b8caf0e9628d5b3c`. One new memo, `A4D_BALANCED_NATIVE_GOLDEN_EXACT_SOURCE_SEAM_LOCAL_TO_VOLUME_MEAN_2026_10_19.md`.
+- It cites `sources/d0_balanced_native_quantile_einstein_2026-10-19/check_balanced_native_source.py`. That path is absent at this SHA.
+- The prose claims an exact first-jet match of local `J₂` and moving-volume `J₂` on a balanced old-LEFT subrecord, and a transfer of the finite Brinkmann roots. It also says the selector's native execution is unproved, off-shell actions are not equal, and raw `#216` plus the historical H+J+R price stay open. The coefficient it names is `λ_-(2^{-20})`, not `λ_mean`.
+- Verdict: rejected for `applications.json`. No replay is possible from the published commit. The word unrestricted in the input list is the already scoped Brinkmann background, not a free connection. No `Assembly-Acceptance` marker.
