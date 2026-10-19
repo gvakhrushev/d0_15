@@ -217,3 +217,18 @@ or change `GR_closed`.
 - The jet paragraph uses the file's existing dimension `66 L^4`. At `L=4` the Hom-space count is `540672` and the kernel lower bound is `16864`. The factor `6/5 p^4` is not attached to a matrix written in this diff, so that trace number was not replayed. Cyclicity of `tr(σ i[H,σ])` is the general identity.
 - The heat paragraph at fixed `β=log 2` gives the rational lower bound `511/14592` before the `2^{-144}` correction. With that correction the displayed value `0.03501918859649123` matches, and it is greater than `1/30`. No new checker covers the direct sum `0.042110004806` or the five finite-`L` decimals. The paragraph says this bound does not select a readout and does not identify the heat functional with the complete action.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
+
+## 2026-10-19T05:28:00+03:00 cycle 1, #334 cites the coherent source
+
+- `#334` head `2a095e29` → `8c27ec5427bd04521f8f04f27008d65153c33b9e`. One paragraph in the jet-boundary note. No checker.
+- The paragraph cites the existing coherent AF owner. That owner already says the golden direct/return instrument has the native golden probabilities at every cost cut, the classical net-cost source vanishes, and the coherent source at `cos θ=3/5` lies in `(-0.8803064263350401, -0.8803064263350399)`. The new sentence says that source is strictly nonzero and that coherence changes the response of that candidate. It also says `θ` is not mapped to the joint field tangent, operator entropy is not selected as native `Info(v)`, and the full Cost−Info is not identified with one physical action.
+- The coherent checker was not rerun for this citation. The factor `6/5 p^4` from the previous paragraph remains without a displayed matrix.
+- Verdict: rejected for `applications.json`. The missing field-to-return map stays missing. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
+
+## 2026-10-19T05:32:00+03:00 cycle 1, #334 cites the restricted CAR gate
+
+- `#334` head `8c27ec54` → `b074151ab8510dd2b510d90c0364a0da34b1d9ee`. One section in the same jet note. No checker.
+- The formulas it names are in the cited owners. Chronology (3) is the gate `U_n` and the cut `P_n`. (4) is the joint derivative of `k`, `Q`, and `G`. (5) is `q_+`. (6) is the fixed-`Q` tangent, and that owner says it is not ten-component GR. Pairing (7)–(9) are the joint `Q` derivative, the rest-base components, and the covector coefficients.
+- The commutator `dot U=[ρ_*(A),U]` is an unnumbered sentence after (6). Equation (9) of the chronology note is the scalar `dot c`, not that commutator.
+- The new section keeps the map on `(q,m)` in the timelike sector. It says this is not the pair of `U(4)` return generators, the homogeneous choice `D_e=I`, `b_e=0` does not give general link or affine response, the endpoint isometry is not proved, and the coherent angle `θ` is not identified with this map.
+- Verdict: rejected for `applications.json`. No new computation. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
