@@ -434,3 +434,11 @@ or change `GR_closed`.
 - Replay at this head exited 0. For symbolic real amplitude, `cayley_simple(Y,3,amplitude)` stays Lorentz. Its denominator is `4+3 amplitude^2`, hence at least 4 on the real line. At all four fast phases the solder rows vanish, and the only connection rows are `E(role 2,J12)=E(role 3,J13)=N_{-1}-N_0`, with the amplitude absent after factoring.
 - The memo limits this to amplitude retuning on the uncorrected Y orbit with the flat links held fixed. Off-orbit connection corrections, disconnected or nonanalytic roots, and a normalized response gap stay open. The earlier phase-common cyclotomic obstruction is unchanged: ranks 95, 97, 98 and pairing `-220912187/1561479` replayed again. This is not a no-go for GR and does not close raw `#216`. This audit does not open an off-orbit correction.
 - Verdict: rejected for `applications.json`. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T07:50:46+03:00 cycle 1, #334 states the moving-code necessary condition
+
+- `#334` head `7f4d7f67` → `447d3fe7717c128ee60440e67ffe6418bf39bc9e`. One paragraph in §7.50. No checker.
+- The map `g_i=e^{-2J_i}` is the owned fine-bad law `g=det(I-zF)^2=e^{-2J}` already used in §7.40. With fixed `π_i>0` and fixed failure law `β`, `Dq_{i,good}=-2π_i g_i DJ_i` and `Dq_{i,ζ}=2π_i g_i β_ζ DJ_i`. Both are nonzero when `DJ_i≠0`.
+- A field-independent code weight `μ_{i,s}=φ^{-C_{i,s}}` and a field-independent normalizer `N` cannot satisfy `q=μ/N` on an open family with `DJ_i≠0`, because that equality would force `Dq=0`. If the cost may depend on the field, `D log μ=D log q+D log N` is the differential of `q=μ/N`. It is necessary for that equality. It does not establish the equality.
+- §03.26 fixes `(p,p^2)` on the blank gate. The paragraph says that gate does not prove the moving-field equality for the later feedback readout. Vacuum-point agreement of the Born law does not close the source binding. This audit does not open the named Book-cost derivation.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
