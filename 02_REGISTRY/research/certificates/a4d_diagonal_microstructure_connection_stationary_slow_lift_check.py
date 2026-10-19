@@ -672,6 +672,58 @@ for p in (1, 2, 3):
         )
         phase_difference_base[out] = metric_base[p * 10 + k] - metric_base[k]
 
+# The curvature-only h^2*z^2 correction above solved every connection row,
+# but the ten metric rows at this bidegree were not yet tested.  Reuse the
+# same full 96-link tangent map and ask for a joint zero-source correction:
+# all 96 connection coefficients and all 40 metric coefficients must vanish.
+curvature_metric_base = sp.Matrix([
+    coefficient_h2_z2(metric_euler_full(
+        (p, 0, 0, 0), row, col, curvature_corrected_links, metric_solder,
+    ))
+    for p in range(4)
+    for row, col in SYM
+])
+check("H2_Z2_METRIC_ROWS_ZERO_ON_CONNECTION_ONLY_CORRECTION",
+      curvature_metric_base == sp.zeros(40, 1))
+curvature_joint_matrix = full_jacobian.col_join(metric_link_map)
+curvature_joint_rhs = sp.zeros(96, 1).col_join(-curvature_metric_base)
+curvature_joint_rank = sp.polys.matrices.DomainMatrix.from_Matrix(
+    curvature_joint_matrix
+).rank()
+curvature_joint_augmented_rank = sp.polys.matrices.DomainMatrix.from_Matrix(
+    curvature_joint_matrix.row_join(curvature_joint_rhs)
+).rank()
+print("H2_Z2_JOINT_METRIC_RANKS", curvature_joint_rank,
+      curvature_joint_augmented_rank)
+if curvature_joint_rank == curvature_joint_augmented_rank:
+    check("H2_Z2_ALL_40_METRIC_ROWS_JOINTLY_COMPATIBLE", True)
+    curvature_joint_solution, curvature_joint_parameters = (
+        curvature_joint_matrix.gauss_jordan_solve(curvature_joint_rhs)
+    )
+    curvature_joint_nullity = 96 - curvature_joint_rank
+    check("H2_Z2_JOINT_PARAMETER_COUNT_MATCHES_NULLITY",
+          len(curvature_joint_parameters) == curvature_joint_nullity)
+    curvature_joint_solution = curvature_joint_solution.subs(
+        {parameter: 0 for parameter in curvature_joint_parameters}
+    )
+    check("H2_Z2_JOINT_EULER_CORRECTION_EXACT",
+          curvature_joint_matrix * curvature_joint_solution
+          == curvature_joint_rhs)
+    curvature_metric_after_joint = (
+        curvature_metric_base + metric_link_map * curvature_joint_solution
+    )
+    check("H2_Z2_JOINT_METRIC_ALL_40_ZERO",
+          curvature_metric_after_joint == sp.zeros(40, 1))
+    print("H2_Z2_JOINT_METRIC_NULLITY", curvature_joint_nullity)
+    print("H2_Z2_JOINT_METRIC_BASE",
+          [str(sp.factor(value)) for value in curvature_metric_base])
+    print("H2_Z2_JOINT_METRIC_AFTER",
+          [str(sp.factor(value)) for value in curvature_metric_after_joint])
+else:
+    check("H2_Z2_ALL_40_METRIC_ROWS_JOINT_OBSTRUCTION", True)
+    print("H2_Z2_JOINT_METRIC_BASE",
+          [str(sp.factor(value)) for value in curvature_metric_base])
+
 joint_slope_matrix = full_jacobian.col_join(phase_difference_map)
 joint_slope_rhs = (-slope_source).col_join(-phase_difference_base)
 joint_slope_rank = sp.polys.matrices.DomainMatrix.from_Matrix(

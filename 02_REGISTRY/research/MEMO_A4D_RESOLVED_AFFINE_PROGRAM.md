@@ -1600,13 +1600,18 @@ also been continued through \(h^3zx_0\) with all 96 coefficients of each
 layer free: 388 equations and 288 unknowns have rank 264 on both sides, with
 24 surviving directions. Across that entire 24-dimensional formal solution
 family, the ten native metric coefficients at both mixed orders are
-identically zero. This removes a low-order local obstruction, but it does not
-compare them with the independently declared smooth-source comparator, give
-an exact periodic root, or establish a continuum source. The next #334 test is
-to evaluate the designated #216 smooth branch on this same local slow profile
-and compare its own metric coefficient with the 24-dimensional jet before
-claiming a response gap; finite-amplitude exact roots and refinement remain
-after that comparison.
+identically zero. This removes a low-order local obstruction, but the lift
+alone neither compared them with the independently declared smooth-source
+comparator nor gave an exact periodic root or continuum source. The
+same-profile comparison is now done: the designated #216 smooth sheet
+depends on the sampled metric and its derivatives, not the #232 fast
+amplitude. Its \(h^2zx_0\) and \(h^3zx_0\) coefficients vanish. The native coefficients
+vanish throughout the 24-dimensional formal family as well, so this local
+jet supplies no normalized response gap. The exact companion check also
+computes the continuum Einstein tensor of the corresponding \(h\)-dependent
+slow profile; it confirms curvature at finite \(h\) but not a fixed-metric
+refinement sequence. Finite-amplitude exact roots and the fixed smooth
+#216 owner-sum response comparison remain open.
 
 For the execution rhythm, checks and handoff, use [00_WORK/README.md](../../00_WORK/README.md).
 The historical task lists below are **not launch instructions**.
