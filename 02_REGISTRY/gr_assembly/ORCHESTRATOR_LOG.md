@@ -270,3 +270,11 @@ or change `GR_closed`.
 - The note says this is one Taylor coefficient. It does not clear `h^2 z^2` or higher rows, the ten metric equations, or a uniform grid estimate, and it does not discharge the exact joint-critical sequence for #232. The printed terminal name remains the older response-cancellation label.
 - The jet receipt's `proof_sha256` now matches the current jet-boundary note. That jet checker was not rerun.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T05:43:16+03:00 cycle 1, #334 cancels a separate curvature coefficient
+
+- `#334` head `9a934b28` → `05ac729a7158dbf439ad0766de3dcd6745b3fca2`. Replay of `certificates/a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py` exited 0. The new lines are `FULL_ORDER_H2_Z2_CURVATURE_SOURCE`, `FULL_96_ROW_H2_Z2_CURVATURE_COMPATIBILITY`, `FULL_96_ROW_H2_Z2_CURVATURE_LINK_CORRECTION`, `H2_Z2_CORRECTION_IS_TWO_PHASE_J12`, and `FULL_96_ROW_CORRECTED_H2_Z2_CURVATURE_ZERO`.
+- On the 96 connection rows the `h^2 z^2` source is four role-0 entries: phase 1, generators `b01` and `b02` (indices 0 and 1), values `-1/8` and `+1/8`, and the opposite pair at phase 3. The correction is `+1/8` on phase 0 role 0 generator `J12` (index 3) and `-1/8` on phase 2 role 0 `J12`. The augmented rank stays 80.
+- The coefficient is taken on the full rational first-order lift and a solder with no `x0` term. The earlier `h^2 z x0` correction is not inserted into that carrier, and the two corrections are not substituted together. The note calls them separate Taylor coefficients.
+- The printed terminal name remains `J2-DIAGONAL-MICROSTRUCTURE-CONNECTION-STATIONARY-RESPONSE-CANCELS`. The first-order lift is unchanged. The note leaves higher connection coefficients, the ten metric rows, the matter equations, and a uniform grid estimate open. It names the remaining parent blocker as an exact same-source joint-critical continuation at nonconstant `Q_h`. This audit does not open that obligation and does not discharge the exact joint-critical sequence for #232.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
