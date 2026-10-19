@@ -387,3 +387,12 @@ or change `GR_closed`.
 - §7.40 already says the response-preserving leaf kernel is the identity and that `Pr(Y=enc(i))=π_i`. Its §7.5 extremum is uniform at equal vacuum `Z_i` and is not a substitute for a nonuniform fixed-input marginal. A separate preparation law would have to carry `DH(π)` and the preparation/clock source. The new paragraph repeats that boundary. It does not measure a new leaf-mass table.
 - The paragraph says this boundary leaves the CAR row of the conditional full price in place. That row stays the conditional §7.49 source, including `DH(π)` and `λ_mean=σ 24.0231937147407…`. No price is selected. This audit does not open a preparation law.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T07:23:52+03:00 cycle 1, #334 archives the field-instrument input
+
+- `#334` head `c75453a5` → `4aa504953bd2d5dcebda16d7efdbbddace563a78`. §7.31 states the jet-kernel count, the pullback README records that audit, and the HTML companion is archived. The heat-certificate pin is corrected. No checker.
+- The HTML sha256 `95bfe3c82f74f8bee9b90f78e02d4d5e7a2ba41a52d418e9016844a5cccc1222` matches the committed file and the Downloads original. The prose calls both archived files user source material. They are not a new proof.
+- For nonzero `tau`, `P_tau(Gamma)=Gamma* tau` on `Hom(T_xX,Y)` with `dim Y=32` is onto: choose `y` with `tau(y)=1` and set `Gamma(V)=alpha(V)y`. Then `dim ker P_tau=31·66 L^4=2046 L^4`, which is `523776` at `L=4`. `dim Hom=540672` at the same `L`. The pullback owner already states this as formula (10) and says it counts changes of the map. The descent test remains formula (9). Readout injectivity is not established and is not required.
+- For one selected `Gamma:T_xX→Y`, rank-nullity gives `dim ker Gamma≥66 L^4−32`, at least `16864` at `L=4`. That kernel is not `ker P_tau`.
+- The heat markdown is byte-identical at the parent and at this head, sha256 `e9c2259b…`. The certificate had pinned `2a5dfbba…`. The new pin matches the unchanged file. The markdown was not recomputed.
+- `why positive_gr` on this checkout still has `application: null` and the same four missing inputs. Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
