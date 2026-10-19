@@ -1,0 +1,10 @@
+{
+  "base_head": "81137038dbbf0f07c6d563a522fce33663a9de29",
+  "inputs": {
+    "02_REGISTRY/research/A4D_NATIVE_GOLDEN_COST_REFINEMENT.md": "9971253d0ba13b9b66ff28a6bedf166b9de265821a9380b969ba6e23ec9ee0f3",
+    "02_REGISTRY/research/A4D_NATIVE_FIBONACCI_RECORD_ACTIVATION.md": "012455bdd3845e1d95f5270bbdcf105c753013d6e0b2339e2c001332e1fe4ee6",
+    "02_REGISTRY/research/A4D_GOLDEN_LEFT_LIVE_PREFIX_BEFORE_OLD_RIGHT_G0_ACTUATION_2026_10_19.md": "018510bd16d5a22e32146c310cb18ddf065a0a475f8a022ad1370123b477df6f",
+    "03_FORMALIZATION/D0/Representation/GoldenCoherentMemory.lean": "6ea993e22c8b7d0b8a93b9537d51893cb4aff45af858d82ec7f9005ead96e2d7",
+    "02_REGISTRY/research/certificates/a4d_native_fibonacci_record_activation_results.json": "875200fb8337d1f4d9f1361bbc3f73c22c43b039c584371ea11be1a1710aea9c"
+  }
+}
