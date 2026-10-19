@@ -115,3 +115,9 @@ or change `GR_closed`.
 - `#334` head `b8c99d2d` → `6c70360538bef242c71417a09c9085d683f9748b`. Three memo edits, no new checker.
 - The prose writes `P(Y=α,S=s)=π_α q_{αs}` and `DH(Y,S)=DH(π)+Σ Dπ_α H(q_α)+Σ π_α DH(q_α)`, then substitutes the polar mean jet inside each branch. It says `DH(π)` remains, one `λ_mean` does not transfer to the mixture, the known `C_Y` theorem does not establish this exterior POVM, and native selection, the joint Ward identity, and raw `#216` stay open.
 - Verdict: rejected for `applications.json`. This is a conditional chain rule. It does not admit the instrument on one carrier and does not discharge `positive_gr`.
+
+## 2026-10-19T03:56:31+03:00 cycle 1, #334 hypothesis wording
+
+- `#334` head `6c703605` → `5150605f61eec874cf9dbcf00214a475f3941b91`. Nine added lines and seven removed, no checker.
+- The edit replaces the word `W` by the full POVM in the sentence that says admission is not proved, and replaces «controlled completion» by the branch family. `DH(π)` is unchanged. The affine memo only rewraps the same next-step sentence.
+- Verdict: rejected for `applications.json`. No new identity. `positive_gr` and raw `#216` stay open.
