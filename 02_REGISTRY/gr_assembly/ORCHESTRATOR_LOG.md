@@ -362,3 +362,11 @@ or change `GR_closed`.
 - The cancellation `Σ (w/ρ) DG=w̄ Σ DG` is §7.39's identity for the `J_2` query, where `(ρ^{AF})^{-1}=w̄/w_x`. Its boxed source uses the two-tick coefficient `λ_σ`. §7.49 writes the sum with the `C_Y` probabilities `π_w` and the coefficient `λ_mean`. §7.40's preserved leaf marginal is not shown to be the cell mass `w_x`. The exterior owner says the 40-row replay was not repeated and that `λ_mean` must not silently replace the `J_2` coefficient.
 - The section conditions the transfer on the branchwise query, the price `H(Y,S)/ℓ`, and `N≡1`, and says this is not physical `D0→GR`. `DH(π)`, the v8 `H+J+R` price, and raw `#216` stay open. This audit does not open those bindings.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T07:08:23+03:00 cycle 1, #334 bounds the one-way query
+
+- `#334` head `755911c0` → `0f3d6c0790d5af1b6da773dde5cc67805aa74113`. Section §7.50, one memo paragraph, and a README pointer from §§7.49–7.50. No checker.
+- The displayed source repeats the conditional §7.49 formula, including `DH(π)` and `λ_mean=σ 24.0231937147407…`. The 40→3→1 roots stay conditional on the preparation and observer rows. The CAR coordinate `q_x` is called a matter source of the full POVM, not an external `T_{μν}` and not a capacity defect. This is not a physical selection of the price.
+- The retained-record owner says every generator of the one-way class commutes with `X_t`, and the class does not include an old record controlling the active register. For a controlled dilation with unequal branches, translation invariance forces every branch to use the same query. If `[X_t,W]=0` and `||X_t||=1`, then `||W−V||≥(1/2)||[X_t,V]||`. For the copied-bit CNOT, `||[X,V]||=2`, so the distance is at least 1.
+- The section says this obstruction is that class, not every D0 operation, and that `C_Y` does not itself supply branch-to-active-query control. Book `w=q`, the moving normalizer, `DH(π)`, preparation/observer/clock/work, old `H+J+R`, and raw `#216` stay open. This audit does not open the named two-way actuator.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
