@@ -396,3 +396,10 @@ or change `GR_closed`.
 - For one selected `Gamma:T_xX→Y`, rank-nullity gives `dim ker Gamma≥66 L^4−32`, at least `16864` at `L=4`. That kernel is not `ker P_tau`.
 - The heat markdown is byte-identical at the parent and at this head, sha256 `e9c2259b…`. The certificate had pinned `2a5dfbba…`. The new pin matches the unchanged file. The markdown was not recomputed.
 - `why positive_gr` on this checkout still has `application: null` and the same four missing inputs. Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T07:30:46+03:00 cycle 1, #334 retargets two certificate pins
+
+- `#334` head `4aa50495` → `923b7c4c99692f33fb52ab2e937f1819a234351b`. Two certificate JSON pins change. No source file and no checker output changes.
+- `A4D_NATIVE_HISTORY_ACTION_BOUNDARY.md` is byte-identical at the parent and at this head. Its sha256 is `ed820f46…`. The certificate had pinned `da3a5a7f…`. The new pin matches. `input_head` stays `27175008`. Scope flags stay false, including `G0_closed`, `positive_gr`, `all_path_weights_selected`, and `logarithm_is_native_physical_action`.
+- The three partition `source_blobs` now match `git hash-object` of the unchanged files: jet boundary `e565b713…`, info-contract audit `cab908a8…`, jet results `48f24f9b…`. The previous pins did not. Status stays `EXACT_FINITE_PARTITION_SOURCE_AND_JOINT_JET`. The recorded open list still names the Book/Born binding, the physical normalizer, the joint `(q,D,b,m)` owner, and the physical matter action.
+- No checker was rerun. Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
