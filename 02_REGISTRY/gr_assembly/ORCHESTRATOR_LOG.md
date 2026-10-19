@@ -97,3 +97,9 @@ or change `GR_closed`.
 - `#334` head `2b2eae3a` → `b5d607b3a50999ce76cc4c867a37187c8283b388`. Replay of `check_exterior_basis_ambiguity.py` exited 0, 11 checks.
 - Same good compression `K=diag(3/4,1/2)`. Polar occupation masses `9/64, 0, 27/64, 7/64, 0, 21/64`. Hadamard failure completion masses `9/64, 27/128, 27/128, 7/128, 7/128, 21/64`. Entropy gap `17 log(2)/32`. Golden first-source coefficient `(1-2 a_R) log 2 ≈ -0.401772658583`.
 - Verdict: rejected for `applications.json`. The control shows the polar readout basis is not fixed by `K` alone. It does not admit either completion, does not choose `λ_mean` over `J₂`, and does not close `positive_gr` or raw `#216`.
+
+## 2026-10-19T03:42:09+03:00 cycle 1, #334 replaces the Hadamard gap
+
+- `#334` head `b5d607b3` → `5009e9d8eb80301bd11d5eda13427f0e4f174220`. The same checker was edited and replayed: exit 0, 12 checks.
+- The living gap is no longer `17 log(2)/32`. Same toy compression `K=diag(3/4,1/2)`, but the failure subspace is now rotated by the owned golden gate `G`. Entropy gap `17 H(p)/32` with `H(p)=-p log p - p^2 log(p^2)`. Golden coefficient `(1-2 a_R) H(p) ≈ -0.385468213132`. The split probabilities on that gate are `p` and `p^2`.
+- Verdict: rejected for `applications.json`. `K` is still the toy diagonal, not the golden `Q/R` blocks. The control shows a kinematic ambiguity of the readout basis. It does not admit the rotated completion at the same Book cost, and it does not choose `λ_mean` or close raw `#216`.
