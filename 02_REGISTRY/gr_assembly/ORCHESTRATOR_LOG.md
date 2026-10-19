@@ -295,3 +295,16 @@ or change `GR_closed`.
 - `bootstrap_heat_identification` is the string `OPEN` in the soldered-heat certificates. Book 03 §§03.1.1–03.1.2 and 03.25 define the scene triple, `Δ_G=D^2`, and `Δ_N(V)` without a map onto `(q,D,b,m)`. The homogeneous heat certificate is the identity-link replay.
 - The section's own conclusion stays conditional: if that CAR operator is the selected heat operator, then `d(H+J)[δb]=0`, and stationarity of `H+J+R` on an admitted shift forces `dR[δb]=0`. It leaves the `24v` Lorentz-link block, physical admission, the §7.44 continuation, and Einstein closure open.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T06:11:14+03:00 cycle 1, #334 restates the C_Y price boundary
+
+- `#334` head `512fbe37` → `9c951f9a522aeff6d7c9c2d1735e7e22458b9c80`. Section §7.46 and a range pointer `§§7.25–7.46` in the affine memo. No checker.
+- The pinned synthesis file hashes to `d5706efac0dc8791f010557810a1e1ad835b3fdc2f8578432e5f13f883bd2570`. It displays `H(Y,J)=log D`. The C_Y owner keeps the effect identity `J_Y*(I⊗|enc(i)⟩⟨enc(i)|)J_Y=P_i^L` and `Pr(Y=i)=π_i`. Its joint entropy is `H(π)+Σ_i π_i H(q_i)`, and for the owned good/failure law that conditional entropy is `h(g_i)+(1-g_i)H_β`. The capacity profile in the owner is `r_i^*=Z_i/Σ_j Z_j`; §7.46 writes that profile as `π_i`. `D H(π)` stays in the source when that preparation variation is admitted.
+- Full-source §6.81 gives the mean and MAP identities only on one fixed history frame and says Book03 does not prove that the terminal pointer exhausts that frame. §6.70 gives the positive distance `(s_*-13p^6)/2` inside the fineRIGHT-preserving class and says one `C_Y` address copy does not actuate the fresh descendant. §6.82 is the flat old-v8 Rayleigh preparation; its audit says the null two-field readout is not a curved root and not a full `H+J+R` proof.
+- The paragraph names a next same-process derivation and does not carry it out. This audit does not open that obligation.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T06:11:48+03:00 cycle 1, #334 renders the same C_Y formulas
+
+- `#334` head `9c951f9a` → `452c789bcee8afef5b6340d942e00d7ba51372b2`. Four formula fences in §7.46 lose their backticks. The expressions `q_i(s)`, `H(π)+Σ_i π_i H(q_i)`, `log D`, `π_i=Z_i/Σ_j Z_j`, and `D H(π)` are unchanged. No checker.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
