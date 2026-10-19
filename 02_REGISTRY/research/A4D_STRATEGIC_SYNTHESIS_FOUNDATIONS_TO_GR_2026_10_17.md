@@ -5063,7 +5063,7 @@ scalar character.
 There is also a newly exact finite instrument result on the same #334 route:
 the [original full128 order-readout packet](sources/d0_native_full128_order_readout_2026-10-19/RESULT.md)
 has probability-response rank 6 on the 24 independent Lorentz-link jets at
-its fixed (L=4) background, while the 128 outcome-labelled CAR16 branch
+its fixed `L=4` background, while the 128 outcome-labelled CAR16 branch
 states have an exact rank-24 minor. Two rounds of classical outcomes certify
 rank at least 7. This is concrete evidence that the retained quantum record
 contains first-order link information that the one-round probability vector
@@ -5797,4 +5797,23 @@ J^{-1}=\frac14\begin{pmatrix}
 
 Геометрический actuator существует как математический локальный кандидат: исходный [two-null regular identity atlas](A4D_TWO_NULL_REGULAR_IDENTITY_WORD_REVERSE_GR_SYNTHESIS_2026_10_19.md) строит 12 исходных null-flow операций, full-rank six-control Jacobian и локальное управление любым достаточно близким face holonomy; его checker проходит `REGULAR_IDENTITY_WORD_12=True`, rank `6`, pivot minor `1/26214400000000`. Но этот endpoint map не доказывает, что literal G0/Book `fullStep` допускает условное управление по адресам, сохраняет oldRIGHT и полные BAD/failure ветви или оплачивает все 12 операций. Label count и mathematical control map не равны native actuator.
 
-Точный потребитель уже записан как одно same-carrier равенство: полный выбранный native action source после собственной стационарности внутренних переменных должен совпасть на одном непустом curved class с `c_h·D(P⋆,h+P_CAR,h)`, где нормировку задаёт оригинальный прибор и коэффициент не подгоняется; при этом остаётся проверить тот же action-Hessian/исторический Schur с preparation, clock, work, oldRIGHT/ref128 и всеми GOOD/BAD исходами. Самый быстрый диагностический запуск — `L=4`, одна грань, две ориентированные адресные истории, один bounded two-null control, затем полный `16+24+CAR+prep+clock/work` first/second source. Если native map не существует или равенство нарушено, фиксируется scoped physical no-go; если проходит, уже принадлежащие нелинейные геометрические и refinement-потребители закрывают последующие шаги. На сегодня сам физически admitted controller и выбранный whole `H+J+R` source ещё отсутствуют, поэтому `GR_closed=false`.
+Точный потребитель записан как одно same-carrier равенство:
+
+\[
+D_{e,U,\Psi}S_{h,\mathrm{native}}\big|_{\nu=\nu_h}
+\stackrel{?}{=}
+c_{\star,h}D_{e,U,\Psi}P_{\star,h}
++c_{\mathrm{CAR},h}D_{e,U,\Psi}P_{\mathrm{CAR},h}.
+\]
+
+Обе нормировки и особенно их отношение должны следовать из одного оригинального native исполнения, без fitted коэффициента; если в выбранной цене есть иные реальные сектора, их source остаётся в левой части и решается, а не отбрасывается. Одновременно проверяется тот же action-Hessian/исторический Schur с preparation, clock, work, oldRIGHT/ref128 и всеми GOOD/BAD исходами. Самый быстрый диагностический запуск — `L=4`, одна грань, две ориентированные адресные истории, один bounded two-null control, затем полный `16+24+CAR+prep+clock/work` first/second source. Если native map не существует или равенство нарушено, фиксируется scoped physical no-go; если проходит, уже принадлежащие нелинейные геометрические и refinement-потребители закрывают последующие шаги. На сегодня сам физически admitted controller и выбранный whole `H+J+R` source ещё отсутствуют, поэтому `GR_closed=false`.
+
+### 7.94. Живой префикс связывает адрес с геометрией; полная цена остаётся единственным физическим мостом
+
+Новый [live-Perron face synthesis](A4D_LIVE_PERRON_FACE_CONTROLLER_AND_NATIVE_ACTION_SELECTION_SYNTHESIS_2026_10_19.md) уточняет, как совместить два ранее раздельных результата. Исходные возвраты дают для каждой ориентированной Role-грани отдельный literal адрес с одинаковым настоящим Perron-весом; активный префикс можно сохранить на живом рабочем носителе, скопировать в свежий архив и выполнить face-query **до** потери активного управления. Управление от live-префикса коммутирует со всеми сдвигами старого RIGHT и потому не попадает под уже доказанное `Δ/2` препятствие oldRIGHT→active. Это конструкция в щедром классе active-orthogonal/one-way записи, не теорема о literal `GoldenCoherentMemory.fullStep` или обязательном G0-процессе.
+
+Копия `C_Y` сама не создаёт ни действия, ни геометрического источника: в полном исходе `(L,J)` после копирования `Y=L`, поэтому `H(Y,L,J)=H(L,J)` и равны их полевые производные. Исходная подготовка и закон всех ветвей при этом сохраняются, а не зануляются. Аналогично Perron-адреса дают условное равное среднее и конечную ненулевую выбранную массу, но декодер, отбор, часы и work остаются платными. Значит, полезный ход — не считать CNOT или ёмкость новой ценой, а держать активную историю доступной до ориентированного CAR/face readout и включать это действие в один полный Book03-счёт.
+
+Независимая материя имеет уже построенного кандидата: исходная [LEFT-coded CAR16 trace-log цена](A4D_LOCAL_LEFT_CODED_CAR_NULL_MATTER_EINSTEIN_2026_10_18.md) даёт конечный non-vacuum null-scalar Einstein-решатель и коэффициент из исходных `p,z`, без добавленного скалярного действия. Совместно с точной нелинейной AF-геометрией это снимает математическое возражение «есть только вакуум». Но это всё ещё условная controlled-программа; действительный native выбор, полная история `H+J+R+Cost−Info`, движущиеся начальные Perron-веса/нормировщик, все GOOD/BAD ветви, field-code, preparation, clock и work не сведены к этому trace-log.
+
+Поэтому один оставшийся тест теперь предельно конкретен: на `L=4` взять один адресованный based-face, обе ориентации и ограниченный исходный two-null control; на одном и том же G0-исполнении вывести допустимость live-prefix word и вычислить полный первый/второй jet цены по `16+24+CAR+prep+clock/work+oldRIGHT/ref128`. Сравнить его без подгонки с уже принадлежащими star/Palatini и CAR-источниками, включая отдельные коэффициенты, `D log N`, действительную preparation-строку и source-Hessian. Если равенство проходит на непустом curved классе, дальше используются уже имеющиеся nonlinear roots/Ward/recovery; если нет — фиксируется точный scoped барьер этого native маршрута. Проверка finite address map или endpoint rank сама по себе её не заменяет. Пока этот один физический weld открыт, `GR_closed=false`.
