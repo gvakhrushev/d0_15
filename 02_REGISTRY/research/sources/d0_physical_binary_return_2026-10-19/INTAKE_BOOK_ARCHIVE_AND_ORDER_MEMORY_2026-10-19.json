@@ -1,0 +1,48 @@
+{
+  "intake": "Scoped source update from downstream PR #384 into the existing #334 scientific owner; no new task or physical selector",
+  "source_pr": "https://github.com/gvakhrushev/d0_15/pull/384",
+  "source_head": "00c3a5bf6de52f500d8f04607859c085e1f444ad",
+  "source_base_at_intake": "8f327fcaf38d2579515c94276c6431dbc3f5ce76",
+  "target_pr": "https://github.com/gvakhrushev/d0_15/pull/334",
+  "target_head_before_intake": "90fc38d972cc8538ce6fff2912906a496733c097",
+  "transfer": "Four scoped research notes and their four controls were copied byte-identically from source PR #384.",
+  "files": [
+    {
+      "path": "02_REGISTRY/research/A4D_NATIVE_BOOK_PATH_ARCHIVE_GROWTH_AND_PERRON_PRESSURE_FORCING_2026_10_19.md",
+      "sha256": "ac4893ce9921c19e43ff1ab23b0a0c18e77367ab55625384260be9c3dc383726"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_physical_binary_return_2026-10-19/check_full_history_archive_capacity.py",
+      "sha256": "dc23e61f04e2e399b0bc535cbc11929942a99e542107a5635603230cf211ac48"
+    },
+    {
+      "path": "02_REGISTRY/research/A4D_ORIGINAL_BOOK_ALL_PATHS_FLOW_PRESSURE_ACTION_AND_EXACT_HISTORY_SCHUR_2026_10_19.md",
+      "sha256": "21300f0d518581bf32f2bfb82e4eece9724f84d454b17db474daa3bc1d4ed778"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_physical_binary_return_2026-10-19/check_native_book_flow_pressure_action.py",
+      "sha256": "0fac67f18207681c049037f068c6088c00e00124e9af4161c6eb11bc8c818425"
+    },
+    {
+      "path": "02_REGISTRY/research/A4D_BOOK_FLOW_HESSIAN_EQUALS_ORIGINAL_ARCHIVE_METRIC_AND_FUTURE_SOURCE_SELECTOR_2026_10_19.md",
+      "sha256": "fb22e6afbf20b471e71e80b1f8bc2c9425106eed7cd72b428d9ac3ef14318a7c"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_physical_binary_return_2026-10-19/check_book_archive_hessian_isometry.py",
+      "sha256": "8d8dfd3f33db657710363af3d879cef41aaab346791f37afcf4a61f6ff77fef7"
+    },
+    {
+      "path": "02_REGISTRY/research/A4D_BOOK_718_EDGE_SCALAR_HISTORY_ORDER_MEMORY_GAUGE_TRACE_NOGO_2026_10_19.md",
+      "sha256": "bed3f818333a696c9a228266a6481ccbfa05c71fd11dddf824d9e8c657235fe6"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_physical_binary_return_2026-10-19/check_native_book_order_trace_obstruction.py",
+      "sha256": "3e3eef8c1f8ff7f6cebe96b87ca787875840d40cc736ac1232be1cf6b7b3660e"
+    }
+  ],
+  "validation": {
+    "mode": "local replay of the four source checkers at source head 00c3a5bf",
+    "result": "All assertions passed. The archive-isometry NumPy checker emitted RuntimeWarnings during matrix products in this environment; its numerical assertions passed, and the accompanying note gives the algebraic identity. Treat that checker run as a numerical control with an environment warning.",
+    "scope": "Finite original-scene path, scalar-action, and archive results only. No physical Lorentz/CAR compiler, complete same-history price/source, accepted application, or GR closure."
+  }
+}

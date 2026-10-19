@@ -8510,3 +8510,15 @@ source on the actual stationary section, or the actual doubled variational
 principle. The result is integrated in strategic §7.87 with an exact
 SymPy checker and scoped independent analytical review. Full physical GR
 and original raw-216 remain open.
+
+
+## 19 October: original Book memory, scalar-history action, and archive source gate
+
+The latest scoped source checkpoint from PR #384 is integrated without creating a second scientific owner. Exact file hashes and the four replay results are pinned in [the supplemental intake](sources/d0_physical_binary_return_2026-10-19/INTAKE_BOOK_ARCHIVE_AND_ORDER_MEMORY_2026-10-19.json); all four source notes and controls remain unmodified.
+
+The intake closes three adjacent mathematical seams in the original (K(9,11,13)) scene. First, the original two rooted loops generate (2^m) distinct length-(3m) histories; a finite-depth prefix archive faithfully represents each declared cutoff, while a fixed 4-, 16-, 33-, or 718-dimensional matrix carrier cannot faithfully encode all unrestricted linear path sums. Second, the native all-walk scalar Cost−Info rate has the exact KL/Perron variational form and its balanced-flow Hessian is the norm on the original 685-dimensional archive innovation space. Its exact source force is fully visible to the existing rank-32 future comparison iff the primitive edge-cost derivative separates into source- and target-vertex terms; localized nonseparable edge costs have a nonzero residual outside that comparison.
+
+Third, the original 718-edge scene contains two nine-step ordered histories with identical complete edge/vertex multiplicities. Their scalar Book prices and every scalar field derivative are therefore identical for arbitrary primitive field-dependent Cost and Info. A conditional assignment of the already-owned Lorentz generators distinguishes their gauge-invariant ordered traces by (-1/32005) at the certified point, and a complete Julia/Choi mathematical readout distinguishes them with all outcomes retained. That assignment is explicitly **not** an admitted D0 edge-to-Lorentz program.
+
+The parent substitution is now precise: Book03 already requires algebra-valued ordered path memory ([q(\gamma)]), and the finite archive gives a bounded-cutoff representation candidate, but neither result selects or prices a Lorentz/CAR realization. The remaining constitutive step is to derive, on one physically admitted program, the map from coframe/Lorentz/CAR/preparation/clock variations to both the primitive edge-cost derivatives and the ordered-memory readout, with the complete controller, archive and reference costs. Then its full source—including the scalar archive Schur term—must be compared with the original 16-coframe, 24-link and matter equations on the same history and carried through the owned refinement argument. No scalar-only pressure or conditional transport is promoted to the full D0 action; `GR_closed=false`.
+
