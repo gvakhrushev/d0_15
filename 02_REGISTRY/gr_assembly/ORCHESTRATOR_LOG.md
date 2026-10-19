@@ -442,3 +442,10 @@ or change `GR_closed`.
 - A field-independent code weight `μ_{i,s}=φ^{-C_{i,s}}` and a field-independent normalizer `N` cannot satisfy `q=μ/N` on an open family with `DJ_i≠0`, because that equality would force `Dq=0`. If the cost may depend on the field, `D log μ=D log q+D log N` is the differential of `q=μ/N`. It is necessary for that equality. It does not establish the equality.
 - §03.26 fixes `(p,p^2)` on the blank gate. The paragraph says that gate does not prove the moving-field equality for the later feedback readout. Vacuum-point agreement of the Born law does not close the source binding. This audit does not open the named Book-cost derivation.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T07:54:42+03:00 cycle 1, #334 states the normalization-free odds jet
+
+- `#334` head `447d3fe7` → `26436352760f3b7b029a5daa5ec243dc1a9e73b7`. One paragraph in §7.50. No checker.
+- With `μ=φ^{-S}`, one common normalizer, and a failure law that sums to 1, the address `π_i` and `N` cancel in the good/failure ratio. The necessary difference is `S_{i,good}-S_{i,F}^{eff}=(2J_i+log(1-e^{-2J_i}))/log φ`, and its derivative is `2 DJ_i/(log φ (1-g_i))`. Here `S_{i,F}^{eff}` is minus the base-`φ` log of the summed failure weights, not a sum of costs.
+- That identity is the differential of `q=μ/N` under the owned map `g=e^{-2J}`. It does not show that Book `S=Σ Cost−Σ Info` realizes the jet, and it does not set Info equal to Shannon. The blank gate still does not prove the moving readout. This audit does not open that derivation.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
