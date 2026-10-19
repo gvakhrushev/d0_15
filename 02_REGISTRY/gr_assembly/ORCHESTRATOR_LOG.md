@@ -262,3 +262,11 @@ or change `GR_closed`.
 - The citations match the owners. Book 01 defines `F_0(X)=|D_min(X)|`. Book 00 is the admissibility contract. The operative golden note proves a prefix-code rate approaching `H_φ(q)` with the Kraft bound, and it boxes `E(C−I)=H_φ(q)`, not `D_φ(q‖μ)`. That note also says the two AF source signs differ. Book 01's two independent loops fix the repair arities `0,1,2` on a budget of two loops. They are not a theorem of arbitrarily many repeated detector outcomes.
 - The section says the `D_min` code and the F/R prefix code are not proved to be the same physical code, and that their field derivatives are not proved to be the same complete source. It does not choose an AF coefficient to match Einstein. Raw `#216` stays in force.
 - Verdict: rejected for `applications.json`. This is a candidate route, not a selector. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set.
+
+## 2026-10-19T06:20:00+03:00 cycle 1, #334 cancels one slow-lift slope
+
+- `#334` head `09912b60` → `9a934b28663bc9b391b1a447fc11015badf664ce`. Replay of `certificates/a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py` exited 0. The new lines are `FULL_ORDER_H2_Z_SLOPE_SUPPORT`, `SLOPE_NEEDS_FULL_LINK_CARRIER`, `FULL_96_ROW_SLOPE_COMPATIBILITY`, `FULL_96_ROW_SECOND_ORDER_LINK_CORRECTION`, and `FULL_96_ROW_CORRECTED_H2_Z_SLOPE_ZERO`.
+- On the 96 connection rows the `h^2 z x_0` source is the six role-0 entries printed in the note: phases 1 and 3, generators 3, 4, and 5, with values `∓1/2`, `±1/2`, and `±1`. The four-mode augmented rank is larger than the four-mode rank. The full augmented matrix has rank 80, the same as the Jacobian, and the RREF correction makes those 96 coefficients zero.
+- The note says this is one Taylor coefficient. It does not clear `h^2 z^2` or higher rows, the ten metric equations, or a uniform grid estimate, and it does not discharge the exact joint-critical sequence for #232. The printed terminal name remains the older response-cancellation label.
+- The jet receipt's `proof_sha256` now matches the current jet-boundary note. That jet checker was not rerun.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
