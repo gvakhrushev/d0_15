@@ -119,7 +119,9 @@ All fields are actual independent coframe16/link24/CAR matter/oldRIGHT/AF prepar
 
 **Scientific advancement:** replacing an amorphous demand to 'remember all sources' by exact finite necessary/sufficient CLASSICAL CODE, STATISTICAL SCORE and QUANTUM COHERENCE recovery tests; one can decide rigorously which historical detail may be forgotten while retaining the actual variational source of the selected action. It closes this mathematical equivalence and locates the real full action/selector gate; it does not assert that selected GR is already forced.
 
-**Executable:** \`sources/d0_history_source_sufficiency_2026-10-19/check_full_record_score_code_coherence.py\`; uses exact native Golden p, the actual conditional nonblank port/code values from original full128, analytic finite source, strict Fisher equality and quantum hostile coherences; no original full128 Kraus array is re-created by this bounded consumer.
+**Executable:** \`sources/d0_history_source_sufficiency_2026-10-19/check_full_record_score_code_coherence.py\`; uses exact native Golden p, the actual conditional nonblank port/code values from original full128, analytic finite source, strict Fisher equality and quantum hostile coherences; no original full128 Kraus array is re-created by this bounded consumer. The checker evaluates the classical Fisher equality and KL source gap from the analytic tangent, and the 2×2 coherence source from its closed-form eigenvalue derivative, without finite-difference thresholds.
+
+**Replay receipt (19 October 2026):** ordinary \`python3\` execution passes the full checker. SHA-256: \`a9cca12fa24deef9cbe5152c62c4e2ee836de78c581695cb68c747403b44d1c9\`. The alpha and reference marginals in that finite carrier are illustrative test fixtures, not native full128 likelihood or field-source evidence.
 
 **External mathematics:** D. Petz, equality in relative-entropy data processing, and finite-dimensional sufficiency/recovery (e.g. Carlen–Vershynina, arXiv:1710.02409; and the finite quantum recovery theorem of Petz). Their mathematical guarantees do not select D0's physical instrument or Book price.
 
