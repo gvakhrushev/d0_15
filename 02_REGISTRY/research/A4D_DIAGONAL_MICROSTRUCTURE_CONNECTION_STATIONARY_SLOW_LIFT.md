@@ -136,6 +136,9 @@ rows vanish at \(h^2z^2\). Thus this coefficient also gives no vacuum
 joint-lift obstruction. The calculation does not rebuild the full discrete
 #216 smooth comparator even on this flat profile.
 
+An independent direct substitution on the original connection-only
+representative also gives zero in all 40 metric rows.
+
 These are isolated formal Taylor coefficients, not an all-orders root. They
 do not show that the 16-dimensional Jacobian kernel is gauge, solve higher
 connection coefficients, or give a uniformly controlled correction on
@@ -164,10 +167,10 @@ not an obstruction to the #232 continuation. The exact replay is part of
 `a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py`.
 
 This is still only the first amplitude coefficient of one local slow jet. It
-does not test \(h^3zx_0\), finite \(z\), spatially varying neighboring
-solder data, exact periodic roots, or a normalized response gap. The separate
-\(h^2z^2\) coefficient now has its own full joint connection/metric check,
-but the constant-solder cell does not compare against a curved #216 branch.
+does not test finite \(z\), actual neighbor-dependent solder data, exact
+periodic roots, or a normalized response gap. The separate \(h^2z^2\)
+coefficient has its own full joint connection/metric check above, but the
+constant-solder cell does not by itself compare against a curved #216 branch.
 
 ### First-amplitude joint continuation through \(h^3zx_0\)
 
@@ -203,19 +206,59 @@ metric readout through \(h^3x_0\). Keeping all 24 free directions in the
 parametric solution shows that both ten-component common metric coefficient
 vectors, at \(h^2x_0\) and \(h^3x_0\), are identically zero throughout this
 formal solution family. These are the native \(E_Q\) coefficients; this
-calculation does not identify their difference from the independently
-prescribed smooth comparator source.
+jet calculation by itself does not identify their difference from the
+independently prescribed smooth comparator source; that comparison is below.
 
 This remains a local formal jet: it omits the \(h^2\) value (non-slope)
 equations, higher amplitude powers, actual neighbor-dependent solder values,
-an exact periodic root, and the normalized same-source response comparison.
-Along with the joint \(h^2z^2\) check above, it removes these low-order local
-compatibility obstructions but neither proves an exact continuation nor
-closes the #334 target. The next decisive test must put the same #232 carrier
-on an actually sampled nonconstant metric with nonzero curvature and compare
-its full joint/source equations with the designated #216 smooth branch. The
-continuum Einstein source vanishes on the cell-constant probe, but the full
-discrete #216 branch is not recomputed in this certificate.
+and an exact periodic root. Along with the joint \(h^2z^2\) check above, this
+removes low-order local compatibility obstructions but neither proves an
+exact continuation nor closes the #334 target. The same-profile comparison
+below finds no response gap at the two displayed mixed bidegrees. Its local
+continuum extension has a nonzero Einstein tensor at finite \(h\), beginning
+at order \(h^2\), but tends to the flat metric; it is not a fixed nonconstant
+refinement family. The next decisive test is an actual joint-critical
+sequence on a fixed curved profile, with the designated #216 branch and all
+joint/source equations evaluated on the same sampled metric.
+
+### Same-profile comparison with the designated #216 smooth sheet
+
+This comparison keeps the metric input fixed while varying the fast
+connection amplitude. The sampled solder is
+\[
+S_h(x_0)=I+hA+h^2x_0B,
+\qquad A=(\alpha\eta/2)^T,\quad B=(\beta\eta/2)^T,
+\]
+so its Gram metric \(Q_h=S_h^T\eta S_h\) is independent of the microstructure
+parameter \(z\). The designated #216 smooth sheet is constructed from this
+sampled metric and its smooth derivatives,
+\(A_h^{\rm sm}=\sum_{j\ge1}h^jA_j[Q_h]\); its value is not fitted to the
+candidate connection. Consequently the complete comparator metric response
+\(E_Q(Q_h,K_h^{\rm sm}(Q_h))\) has no positive powers of \(z\), regardless of
+the values of its other coefficients.
+
+The pinned 24-dimensional joint #232 calculation gives zero in all ten metric
+slots for both \(h^2zx_0\) and \(h^3zx_0\), throughout its full formal solution
+family. The #216 comparator has zero coefficients at those same bidegrees by
+its independent dependence on \(Q_h\). Therefore the same-profile response
+difference is exactly zero there in all ten slots, including after the
+owner's \(h^{-2}\) normalization. This local jet is not a nonzero response-gap
+witness.
+
+As a separate continuum check on what this shrinking profile represents, set
+the physical coordinate \(X=h x_0\) and extend the same coframe as
+\(S_h(X)=I+hA+hXB\). Direct symbolic curvature gives
+\[
+G[g_h]=h^2\operatorname{diag}(0,0,\tfrac14,\tfrac14)
+-\tfrac{h^3}{4}(E_{12}+E_{21})+O(h^4)
+\]
+in the standard covariant component convention. This confirms local
+nonflatness at finite \(h\), while the metric tends to \(\eta\); it is an
+\(h\)-dependent slow profile, not the fixed nonconstant metric family required
+by the #334 terminal. The exact 11-check same-profile comparison is
+[`a4d_diagonal_microstructure_same_profile_comparator_check.py`](certificates/a4d_diagonal_microstructure_same_profile_comparator_check.py).
+It uses the #216 smooth-sheet theorem as a pinned input and does not compute a
+discrete Levi-Civita branch or an exact finite smooth root.
 
 ## 6. Validation
 
