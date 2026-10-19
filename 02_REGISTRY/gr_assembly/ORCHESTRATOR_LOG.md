@@ -195,3 +195,10 @@ or change `GR_closed`.
 - Recomputed from those counts: the symmetric difference of the two end-segments is `Σ 2 min(29, c−29) = 6930`. The price of the cell-constant two-tick leaf at `t²=0.01`, multiplicity 29, scene rank 528 and `σ=−1` is `10.699245706696`. A forward sum and a reverse sum of that same list differ by `2.1e-12`. The value does not depend on which of the 6930 labels are chosen, because `f` and `q` are functions of the cell index.
 - The parent paragraphs again box a transfer of all `16+24+2` rows and an all-order jet identity. They keep compulsory selection, H+J+R, and raw `#216` open. The cited scripts do not evaluate those 40 rows. The sentence that an all-40 residual was below `1.1e-17` is not a run contained in this diff.
 - Verdict: rejected for `applications.json`. The 6930 count and the printed price are the cell-constant quotient. They do not certify two different returned operators. No `Assembly-Acceptance` marker. `GR_closed` was not set.
+
+## 2026-10-19T04:24:00+03:00 cycle 1, #334 consumes the inverse-PF bridge in prose
+
+- `#334` head `e4049d85` → `2f930abe5dca9b8753609384cdab22f93155405a`. One section, §7.39. No new checker.
+- It keeps the inverse-PF operand on every original equal-cost word, separate from the min-per-cell cut. The counts, the ratio interval, the READY-pair mass `≈0.34164079`, the inverse-CDF slope `0.1875`, and the two logdet values `-1.2104388620983245e-6` and `-1.210438851307872e-6` are the arithmetic already replayed by the Python port of the JavaScript checker. `λ_-(2^{-20})` stays the pinned coefficient.
+- The section boxes a transfer of all `16+24+2` finite roots onto this operand, and a log-depth cell-coverage bound. The cited checker does not evaluate those rows and does not check the boundary-strip estimate. Compulsory selection, H+J+R, and raw `#216` are left open.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `GR_closed` was not set.
