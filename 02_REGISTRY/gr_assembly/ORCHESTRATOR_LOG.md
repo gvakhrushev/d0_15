@@ -347,3 +347,9 @@ or change `GR_closed`.
 - On an orthogonal path record the section sets `q_γ=w_γ/N` and `|A_γ|^2=q_γ`, then concludes `A_γ=e^{iθ_γ}√(w_γ/N)`. That is what Born requires after the path probabilities have been set equal to the normalized cost weights. For the primitive tensor tree, `p+p^2=1` gives `N=1` and `A_γ=φ^{-S_γ/2}`. The literal Book 03 §03.10(c) coefficient remains `φ^{-S}`, whose n-step normalizer is `(p^2+p^4)^n`.
 - The section says this does not select a gate, an exponent, or a probability law, and that the ten-coin pointer is not identified with the resolved path frame. Equality with the Book weight is still the hypothesis under which the conditional §7.47 source would apply. This audit does not open that binding.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T06:43:21+03:00 cycle 1, #334 keeps the v8 profile auxiliary
+
+- `#334` head `5573334f` → `b5841c4cdafe89df9a45399909726368cb19b3bc`. One paragraph in §7.48. No checker.
+- The unfolding owner sets `σ_*=K/Tr K` and calls it the unique auxiliary profile of the unchanged v8 price. It says this profile does not need to be declared a physically prepared Gibbs state. Its finite history readout estimates expectations and is not an exact oracle. The owner does not name the Book history law. The new paragraph adds that boundary and says a POVM/event map, the retained records, and the normalizer derivative would still be required.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
