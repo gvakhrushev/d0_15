@@ -141,3 +141,11 @@ or change `GR_closed`.
 - `#334` head `09280602` → `0d6eac93a9a1f5f63176f1130001fbffab45d947`. One new memo. It cites `sources/d0_balanced_fibonacci_left_quantile_2026-10-19/check_balanced_left_quantile.mjs`. That path is absent at this SHA.
 - The prose describes a reversible Fibonacci rank decoder, different from the min-per-cell cut replayed above. It says this decoder is not the original `X_w` placement, that native admissibility is unproved, and that whole-v8 `H+J+R` and compulsory selection are outside the theorem. A sentence also says all-40 residuals were below `1.1×10^{-something}` at three fixtures. That run is not in the commit.
 - Verdict: rejected for `applications.json`. No replay. The claimed 40-row residual is not the one Laplacian row in `check_balanced_native_source.py`. Raw `#216` stays open.
+
+## 2026-10-19T04:03:44+03:00 cycle 1, #334 orders the cells and adds the decoder script
+
+- `#334` moved `0d6eac93` → `cb75803d` → `7bc6db29` → `bdac82675f7a89305db4d9205e010769f3755a28`.
+- `cb75803d` sorts the cell counts before the hostile average. Replay of the python checker exited 0. The unbalanced gaps are now `0.06227314` at `L=4` and `0.01560235` at `L=8`. The earlier gaps `0.16799189` and `0.08101329` were dict order. The Laplacian row and the pinned `λ_-` are unchanged.
+- `7bc6db29` adds `check_balanced_left_quantile.mjs`. `node` is not installed here, so that file was not executed. The same arithmetic, replayed in Python, passed: rank/unrank at costs 5, 11, 20, 191; exact `F_k` divisible by `L^4` at `(L,cost)=(2,11),(4,191),(8,3071)`; near-balance at cost 20 and `L=4` has total variation `0.004292378494427188`; the two-tick ratio matches `λ_-`; the `L=2` finite-difference relative error is `2.44×10^{-8}`.
+- `bdac8267` is parent prose. It boxes a transfer of the whole 40-row family onto the min-per-cell carrier. Neither published checker evaluates those 40 rows. The rank decoder and the min-per-cell cut are different carriers. Both checker scope lines exclude full H+J+R and raw `#216`.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker.
