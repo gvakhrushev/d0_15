@@ -79,3 +79,9 @@ or change `GR_closed`.
 - The 45-minute read of `next` still lists the same five resumes. `positive_gr` is undischarged. No STOP.
 - `#334` at `f721bbec` was already audited in the previous entry. Heads of `#202`, `#317`, `#342`, and `#353` are unchanged.
 - The two continuations were cancelled by the session stop before either pushed. Restarted on the same drafts: resonance stratum `01a15196-39e0-7be3-a060-15b418e9e786`, Cayley real-root hook `01a15196-39e0-7be3-a060-15c4749aa93f`. No second writer on `#342` or `#353`. `#334` stays unwritten.
+
+## 2026-10-19T03:37:06+03:00 cycle 1, #334 exterior Shannon mean
+
+- `#334` head `f721bbec` → `8aa6cc4e961679ef13f2c32a8b04b4ba7b3196ba`. Replay of `check_exterior_mean_source.py` on that commit exited 0, 25 checks.
+- The identity is `DH_ext=2 Σ κ(a_i) D[-log(1-r f_i)]` on a fixed polar occupation basis, `C1` only. At `σ=+1`, `λ_mean≈24.0231937147407` and `λ_mode≈23.3434588481236=(33+27√5)/4`. The ratio `κ_Q/κ_R≈1.03074695112576` makes them different. Neither number is `λ_-(2^{-20})=-23.416406751884`.
+- Verdict: rejected for `applications.json`. The checker and the integration memo both say this is a detector-only consumer. It does not enter the full H+J+R price, does not replay the 40 lattice rows, and does not close raw `#216`. The memo forbids substituting `λ_mean` for the previous J2 coefficient. No `Assembly-Acceptance` marker.
