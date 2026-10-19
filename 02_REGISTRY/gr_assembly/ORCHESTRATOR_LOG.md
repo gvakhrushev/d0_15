@@ -353,3 +353,12 @@ or change `GR_closed`.
 - `#334` head `5573334f` → `b5841c4cdafe89df9a45399909726368cb19b3bc`. One paragraph in §7.48. No checker.
 - The unfolding owner sets `σ_*=K/Tr K` and calls it the unique auxiliary profile of the unchanged v8 price. It says this profile does not need to be declared a physically prepared Gibbs state. Its finite history readout estimates expectations and is not an exact oracle. The owner does not name the Book history law. The new paragraph adds that boundary and says a POVM/event map, the retained records, and the normalizer derivative would still be required.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T06:58:47+03:00 cycle 1, #334 conditions the mean-source transfer
+
+- `#334` head `b5841c4c` → `755911c0f19b8dc43acd0a121f606413ab89538d`. Section §7.49, one memo paragraph, and a README pointer. No checker.
+- The chain rule and the survival of `DH(π)` are already in §7.37 and the exterior owner. When the conditional laws agree, only the cross term `H_* Σ Dπ` vanishes.
+- The displayed `λ_mean=2σ p^{-5}[(κ_Q/κ_R)(R_0/Q_0)+p^6]` has magnitude `24.0231937147407…` at `σ=+1`. That matches the exterior owner. It is not `λ_mode=(33+27√5)/4`, not `λ_-(r_10)`, and not `λ_-(2^{-20})`.
+- The cancellation `Σ (w/ρ) DG=w̄ Σ DG` is §7.39's identity for the `J_2` query, where `(ρ^{AF})^{-1}=w̄/w_x`. Its boxed source uses the two-tick coefficient `λ_σ`. §7.49 writes the sum with the `C_Y` probabilities `π_w` and the coefficient `λ_mean`. §7.40's preserved leaf marginal is not shown to be the cell mass `w_x`. The exterior owner says the 40-row replay was not repeated and that `λ_mean` must not silently replace the `J_2` coefficient.
+- The section conditions the transfer on the branchwise query, the price `H(Y,S)/ℓ`, and `N≡1`, and says this is not physical `D0→GR`. `DH(π)`, the v8 `H+J+R` price, and raw `#216` stay open. This audit does not open those bindings.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
