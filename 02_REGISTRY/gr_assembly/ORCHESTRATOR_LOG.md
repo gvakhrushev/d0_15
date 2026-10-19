@@ -308,3 +308,19 @@ or change `GR_closed`.
 
 - `#334` head `9c951f9a` → `452c789bcee8afef5b6340d942e00d7ba51372b2`. Four formula fences in §7.46 lose their backticks. The expressions `q_i(s)`, `H(π)+Σ_i π_i H(q_i)`, `log D`, `π_i=Z_i/Σ_j Z_j`, and `D H(π)` are unchanged. No checker.
 - Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T06:25:45+03:00 cycle 1, #334 restates the four Book aggregators
+
+- `#334` head `452c789b` → `7e0ce98ef04c10da3623388a0614023b78952c53`. Section §7.47 and a range pointer `§§7.25–7.47`. No checker in the diff. The aggregation checker was not rerun.
+- The displayed identities match the aggregation owner. `r_2=p^4/(1-p^4)=(3√5-5)/10` is the owner's third form of `(3p-1)/5`. `DS_mode|α=2/log(φ) DJ_α` is (M8). The two-coin ratio is `σ(646+530√5)/79≈σ 23.178683899682`, printed as `σ 23.1787`. The fine-occupation ratio at two coins is `σ 135.4469`. Ten coins give `g_10≈0.759460770278`, `κ≈0.873171394907`, and `Λ_mat(r_10)≈σ 23.416330696075`, printed as `σ 23.41633070`. That coefficient is not `λ_-(2^{-20})`.
+- The owner states a positive multiple only when the measured factor `c_*` is positive. At two coins the binary `κ` is negative. §7.47 later says the binary sign depends on the coin count. The global-MAP formula is the owner's (M12): a constant plus `2/log(φ)` times the minimum of the READY leaf sources. The four aggregators stay unselected.
+- The owner says an admitted modal or binary event inherits the conditional geometric roots of the selected `J` source. §7.47 calls that a transfer and leaves the choice of the complete output law open. It names the next proof target and does not carry it out. This audit does not open that obligation. The `32`-versus-`66L^4` injectivity sentence is the existing jet boundary.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
+
+## 2026-10-19T06:26:40+03:00 cycle 1, #334 states a conditional Book composition
+
+- `#334` head `7e0ce98e` → `faed4bc88ede7b6a41b1de4ec61b0c6531c4af26`. One unnumbered paragraph after §7.47. No checker.
+- The displayed expectation is the partition note's mean path action: when `q_ω=φ^{-S_ω}/N` and `S=C-I`, the mean is `H_φ(q)-log_φ N`, which is `(H(q)-log N)/log φ`. The operative box is the case `N=1`, where the mean is `H_φ(q)` and not `D_φ(q‖μ)`. The backward identity (38) keeps a raw normalizer. The paragraph sets `D log N=0` as a hypothesis.
+- Under that hypothesis the derivative has the shape of the aggregation owner's (M9) at ten coins, where `κ(g_10)>0`. The owner zeros the address weights by a fixed RIGHT law. The paragraph says a fixed old-LEFT PF law. It writes `π_α` for the owner's `μ_α` and does not reprint the trace factor `χ_N/(ν K)` from (M10). The ten-coin ratio stays `σ 23.416330696075`, not `λ_-(2^{-20})`.
+- The paragraph calls the result conditional source composition and says the binary frame, the Book weight contract, and the remaining Euler rows are still unproved. The four aggregators stay unselected. This audit does not open the named price-selection gate.
+- Verdict: rejected for `applications.json`. No `Assembly-Acceptance` marker. `positive_gr` is not discharged. `GR_closed` was not set. Raw `#216` stays open.
