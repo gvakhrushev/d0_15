@@ -109,3 +109,9 @@ or change `GR_closed`.
 - `#334` head `5009e9d8` → `b8c99d2d3ae7f69a77414a79a1e54e4377edbf66`. Two memo paragraphs, no new checker.
 - The prose states a chain rule `H(q)=Σ h(a_i)+Σ q_I H(J|I;U)` and says the paired polar completion minimizes the Shannon part on the completion fiber, with equality only up to failure-row permutation and phase. It conditions that conclusion on native minimization of this mean price and leaves fiber admission, execution cost, and the other native rows open.
 - Verdict: rejected for `applications.json`. The replayed checker compares two completions of one toy `K`. It does not certify the minimum over every isometry `U`. The paragraph does not discharge `positive_gr`, does not select `λ_mean`, and does not close raw `#216`.
+
+## 2026-10-19T03:53:04+03:00 cycle 1, #334 address-exterior composition
+
+- `#334` head `b8c99d2d` → `6c70360538bef242c71417a09c9085d683f9748b`. Three memo edits, no new checker.
+- The prose writes `P(Y=α,S=s)=π_α q_{αs}` and `DH(Y,S)=DH(π)+Σ Dπ_α H(q_α)+Σ π_α DH(q_α)`, then substitutes the polar mean jet inside each branch. It says `DH(π)` remains, one `λ_mean` does not transfer to the mixture, the known `C_Y` theorem does not establish this exterior POVM, and native selection, the joint Ward identity, and raw `#216` stay open.
+- Verdict: rejected for `applications.json`. This is a conditional chain rule. It does not admit the instrument on one carrier and does not discharge `positive_gr`.
