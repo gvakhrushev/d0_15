@@ -82,6 +82,14 @@ independent conditional premises in parallel, with their assumptions retained.
 | Live execution | GitHub PRs resolved by the existing dispatcher |
 | Composition overview | Generated `VIEW.md`; never edit it by hand |
 
+In this schema, an obligation is the assembly slot; do not create a parallel
+`slots.json`. Add a result node only when it changes an open slot's route,
+readiness or a material substitution decision. New evidence should point to
+the existing research owner by commit/path/SHA. Copy source bytes only when
+they are otherwise unavailable at the pinned Git commit. Active result nodes
+are capped at 50; strengthen an existing node when new evidence supports the
+same scoped result.
+
 The frozen gravity graph preserves all 44 IDs and its complete source bytes.
 `migration` maps each original ID to a searchable `legacy:ID`; unresolved
 historical scope stays historical. Its old root pin, next-step prose and
@@ -100,14 +108,53 @@ independently accepted application records the exact substitution. Keep such a
 result on its own interface when it does not yet transport to
 `native-programme-v1`.
 
+## Current scientific gate
+
+The geometric side is no longer the immediate bottleneck: the pinned #334
+`brinkmann-j2-null-family` result has the exact unrestricted 40→3→1 reduction,
+the forced one-step null-link stagger, and a constructed two-tick J2 source
+with arbitrary time-dependent null energy and transverse discrete harmonics.
+That is a mathematical carrier/price family, not proof that the compulsory
+full D0 action selects it. The `lorentz-null-conjugacy-cost-blindness` and
+`full128-opposite-null-two-round-shannon-order-source` results narrow the
+memory question: scalar single-plaquette class Costs erase null amplitude,
+while an oriented retained-history readout can detect order, but literal
+`fullStep` admission and payment remain open.
+
+The shortest vacuum gate is now sharper than full off-shell price matching:
+after solving the actual preparation, clock, work, oldRIGHT and internal
+history Euler equations, check on the true zero-density shell that the selected
+source has one value and `DS = Σ w_i df_i` with nonzero site weights. In a
+regular chart, a locally bounded squared-ideal remainder then protects the exact
+nonlinear vacuum stationary set and the raw 16+24 linearized kernel even when
+the Book price has vertical history dependence away from the shell. The
+48-field sourced-root Hessian test remains a separate check for the nonvacuum
+response. Full Golden17 pointer Shannon and allowed Cost≥1 shape terms are
+hostile controls, not substitutes for the selected total action. Only after
+the selected source is shown to be local and linear on the five-point
+Brinkmann stratum should four harmonic profiles identify its stencil. The
+later recovery gate still needs a same-metric null system, full Ward transfer,
+boundary/seam flux balance and refinement. These are decision criteria for the
+existing route, not extra result nodes or permission to start a parallel task.
+
 ## Register or revise an execution
 
 CONTROL adds the semantic binding in `contract.json` while registering the
-ordinary task. Add exactly one line to its brief:
+ordinary task. Add these exact lines to its brief:
 
 ```text
 Assembly: `TASK-ID`
+Assembly-Slot: `constitutive`
+Assembly-Carrier: `native-programme-v1`
 ```
+
+`Assembly-Slot` names the primary obligation; `Assembly-Carrier` names the
+interface whose full carrier/action/source contract dispatch will print. These
+must match the registered binding. A different carrier requires an explicit
+`distinct-from` edge in `carrier_distinctions` and an
+`Assembly-Distinct-From: edge-id` line in its brief; it remains separate until
+a reviewed transport proves it can fill the slot. A slot already accepted on
+the same carrier is blocked before a new branch starts.
 
 The binding records its exact statement, interface version, scientific work
 key, named consumer, disjoint write paths, `start_requires`, retained `assumes`
