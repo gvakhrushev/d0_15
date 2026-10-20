@@ -86,3 +86,13 @@ does not derive physical selection. A compulsory future task/decoder
 or full continuation price must change this actual comparison. The
 independent review pins this analytical addition; the checker and its
 executed evidence are unchanged.
+
+## Full future selection and the Golden residual proposal
+
+The [source-selection extension](source_selection/README.md) closes the
+fixed-scene expected-feedback C1 recovery seam, gives the exact global
+bit-conditioned continuation window for the existing joint J2 reporter,
+and tests the Fisher/Beatty/refinement proposals with complete source
+accounting. It consumes the separately supplied stopped Golden task and
+preserves its actual task, compiler and information hypotheses. All
+original frozen packet evidence above remains unchanged.

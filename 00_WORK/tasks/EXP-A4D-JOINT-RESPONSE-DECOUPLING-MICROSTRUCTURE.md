@@ -2786,3 +2786,36 @@ terminal-price family. The selected alternatives have zero first source
 on Sigma. This continuation therefore targets a possible derived future
 task/decoder and actual continuation price, or requires a different
 programme; it cannot assert that history completion selects G^2.
+
+### 20 October continuation: Golden full source and actual future selection
+
+Phase: native realization and final composition, same #334/native-programme-v1
+constitutive owner. Inputs: user-specified4867b6d4 and concurrent stopped
+selection/Beatty controls throughf22c1864. Reuse the joint full-J2 scalar
+query, quartic work cleanup, all16+24+2 stationary source and midpoint
+recovery. Do not rebuild the geometric reporter or change the physical
+Info by decree.
+
+Write surface: `A4D_GOLDEN_FULL_SOURCE_SELECTION_SYNTHESIS_2026_10_20.md`,
+the disjoint `source_selection/` extension of
+`sources/d0_native_gr_completion_synthesis_2026-10-20/`, a consuming
+section in the existing causal synthesis, and the scoped application in
+the one-record feedback owner. A targeted correction of the stopped
+checker removes its expected-value factor two atT0=5; its analytical
+source formula and strict minimum theorem are unchanged.
+
+Parent substitutions: prove uniform C1 recovery of the expected empirical
+feedback on compact strictly positive original718-edge charts; compute
+the actual whole-source consequence of a specified future price; test the
+proposed seven identities and Golden averaging without crossing operator,
+scalar, information-algebra or refinement types. The exact bit-conditioned
+price window selectsG2 among allGk under unit actual compiler cost; the
+already owned stopped task has its different complete random-clock price.
+Required goal/admission, actual prefix/compiler work, physical Info and
+full independent upstream source remain premises. A programme minimum at
+fixed fields does not establish a field minimum.
+
+Validation: exact source/algebra/endpoint controls, rational native path
+counts, source-score derivative check, original interval Schur input and
+analytical independent review. Reuse unchanged all40/continuum/Lean
+owners. No new task, raw terminal, assembly acceptance or lifecycle claim.
