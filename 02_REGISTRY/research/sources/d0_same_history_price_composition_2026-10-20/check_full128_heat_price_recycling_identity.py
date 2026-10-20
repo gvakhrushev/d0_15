@@ -142,7 +142,7 @@ def N2(Y):
 n2=35
 E2n=I2
 for _ in range(n2): E2n=s.simplify(N2(E2n))
-diff=(E2n-(I2-vA*Delta2)**n).evalf()
+diff=(E2n-(I2-vA*Delta2)**n2).evalf()
 norm=lambda M:max(abs(complex(ev)) for ev in M.eigenvals())
 delta1=norm(TS2(Delta2)-Delta2)
 delta2=norm(TS2(Delta2**2)-TS2(Delta2)**2)
