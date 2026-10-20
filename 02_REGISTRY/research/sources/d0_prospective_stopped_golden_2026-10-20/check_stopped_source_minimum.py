@@ -167,8 +167,10 @@ with localcontext() as ctx:
     q2n=qs[2];qp=4*(a*a-pp*pp)*(2*a*pp)
     require(abs(q2n-4*pp**3)<D("1e-60"),"decimal q2 diagnostic")
     require(abs(qp-8*pp**D("4.5"))<D("1e-59"),"decimal q2 derivative diagnostic")
-    source=-(qp/(q2n*q2n))*(D(7)+((1-q2n)/pp).ln()/ll)
-    target=-D(1)/(pp**D("1.5"))
-    require(abs(source-target)<D("1e-57"),"T0=5 source coefficient is -p^(-3/2)")
-    print("G2 stopped-source coefficient at T0=5:",round(source,16))
+    for t0 in (3,5,30,50):
+        source=-(qp/(q2n*q2n))*(D(t0+2)+((1-q2n)/pp).ln()/ll)
+        target=-D(t0-3)/(2*pp**D("1.5"))
+        require(abs(source-target)<D("1e-57"),f"T0={t0} exact source coefficient")
+        if t0==5:
+            print("G2 stopped-source coefficient at T0=5:",round(source,16))
     print("PASS: original Golden prospective first source and exact 0/10 code.")
