@@ -4637,3 +4637,10 @@ NEW exact mathematical owner: the first fixed temporal collar link T0 restricts 
 The measured raw n3 84x84 Hessian has six near-zero gauge singular directions; after deflation n3 78x78 min singular=0.001226 and n4 114x114 min=0.000525, with every omitted time Euler row checked near machine zero. Do not misidentify those exact orbit directions as physical propagators or claim uniform h inverse from finite numerics.
 
 NEXT: gauge-fixed quantitative block-Schur/Green inverse and interval/Krawczyk validation of one exact full finite stationary root, then genuine mesh continuation with original AF/PF leaves and physical full Book03/preparation/clock/controller/field writer admission. The configured CQ saddle is not a proved prospective native minimum. GR_closed=false.
+
+
+### 22 October audit: physical cut and protected-input predicates remain open
+
+The temporal gauge quotient and coherent Golden palindrome strengthen the configured finite mathematics and the paid logical gate palette, but neither selects the physical READY/full128 Book cut. The source audit of Book01 §§01.0–01.1.2 found only the retained/traced complement contract and Query_O admissibility interface; it does not map the actual paid execution to an operator P_N. The concrete rank-one P_ret in WRecArchitecture.lean is explicitly a model, and Book06 requires an explicit functor before identifying observed and measured projections.
+
+The same-history 376-check control shows abstractly that identical U and input can support rank-one and rank-W cuts with different feedback-source gains; it does not establish either cut as physical. Consequently the no-loss/minimum-rank predicate on the full protected input remains unevaluated. The protected-input scalar-effect test also remains unevaluated: check_one_moment_source.mjs tests a mathematical one-moment theorem, but its `native_42_effect_scalar_on_actual_root: false` is a literal status field at lines 43–45, not a computed full42 effect-matrix test. Neither the coherent rank-one bridge nor the charged XGX inverse compiler closes these same-history Book03 admission, writer, clock, and source obligations. Keep GR_closed=false.
