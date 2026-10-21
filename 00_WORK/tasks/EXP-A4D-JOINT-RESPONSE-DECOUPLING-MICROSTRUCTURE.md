@@ -3732,3 +3732,32 @@ independent preparation/clock/work equations, or provide the original
 finite-lattice lift. Package provenance and source mapping are recorded in
 the [parent integration memo](../../02_REGISTRY/research/MEMO_A4D_JOINT_RESPONSE_DECOUPLING_MICROSTRUCTURE.md).
 The constitutive obligation remains open; `GR_closed=false`.
+
+The new weighted-continuum consumer uses the actual prescribed positive PF
+profile `rho` and proves
+`d(F-x F_x)+y F_y dlog(rho)=0`, hence `d(rho y/F_x)=0`, together with a
+local dust realization for every such smooth positive `rho`. This does not
+assume that `rho` is constant. Its separate finite-source result retains
+the exact two Ward defects; neither defect is set to zero by the continuum
+proof.
+
+For the existing finite N=1 CQ price
+`S_z=M rho_z F(xi_z,eta_z)`, with `xi_z=tau fhat_z/rho_z` and
+`eta_z=tau qhat_z/rho_z`, an allowed variation holding the price function
+`F` and `M,tau` fixed obeys
+
+\[
+D S_z=M tau(F_xi D fhat_z+F_eta D qhat_z)
++M(F-xi F_xi-eta F_eta)D rho_z.
+\]
+
+The operational-weight source vanishes on the finite common-null stratum
+because `F(0,0)=fhat=qhat=0`; off that stratum it must be retained.
+Variations of `M`, `tau`, or the price function require their corresponding
+explicit chain-rule terms. The next bridge test is to derive the actual
+refinement map from the finite `rho_z,fhat_z,qhat_z` to the continuum
+`rho,x,y`, and control the two finite Ward defects in that limit. It must
+also transport the complete 42-field, preparation, clock, internal and
+baseline source. The continuum weighted theorem does not itself provide
+this finite/refinement estimate, compulsory Book03 selection, or physical
+admission.
