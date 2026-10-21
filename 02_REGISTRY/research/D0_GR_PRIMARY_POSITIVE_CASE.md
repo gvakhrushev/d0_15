@@ -600,6 +600,77 @@ refinement. GR_closed=false.
 Archive hashes, source revisions and bounded replay evidence are recorded in
 the [integration provenance file](sources/d0_pr334_integration_2026-10-21/IMPORT_PROVENANCE.json).
 
+## 21 October: native preparation, paid port source and the Golden herald
+
+The [full128 native-preparation result](A4D_NATIVE_PREPARATION_AND_GOLDEN_OFFSHELL_SOURCE_2026_10_21.md)
+closes an important mathematical component of the price route. For the
+original recycling map, the invariant DATA density is
+\(\rho_*=(D^2)^{-1}/\operatorname{Tr}(D^{-2})\) when \(D\) is invertible;
+under the stated traceless-contraction condition it is the unique fixed
+density. Its exact finite port-cost price is
+\[
+C_{\mathrm{port},n}=n(1+\kappa)+\operatorname{Tr}(\rho_0Y)
+-\operatorname{Tr}(\Phi^n(\rho_0)Y),\qquad
+(I-\Phi^*)Y=E_{\mathrm{port1}}-\kappa I .
+\]
+The initial boundary survives after the DATA state forgets \(\rho_0\).
+This values the original port-cost component, while label, factory,
+compiler, other work and Book03 Info sources remain unassigned. The
+convergence statement has no uniform-in-refinement gap or exact finite-time
+preparation.
+
+The [native paid-cost herald](A4D_NATIVE_GOLDEN_PAID_COST_HERALD_2026_10_21.md)
+and its [two-forward-letter realization](A4D_TWO_LETTER_GOLDEN_COST_HERALD_SOURCE_2026_10_21.md)
+retain failures and reduce the specified controlled marker to forward
+\(G\) and CNOT letters. Their finite interpolation uses independent
+same-input experiments; native control/flag admission is assumed, and the
+original full128 rows are not replayed. The [timestamp-price calculation](A4D_GOLDEN_ARCHIVE_TIMESTAMP_PRICE_DEFECT_2026_10_21.md)
+exhibits a nonzero difference from the known logical Cost−Info at matching
+limiting Book feedback, but does not select compulsory Book03 Info or
+construct the physical padding controller.
+
+Two related tests remain conditional and scoped. The [absolute-loop
+inverse](A4D_ABSOLUTE_LOOP_ANCHOR_AND_GR_ERROR_BUDGET_2026_10_21.md)
+assumes \(F=aF_0\); it does not identify that family in the original
+full128 execution. The [half-Julia writer exclusion](A4D_EXACT_GOLDEN_WRITER_PROJECTIVE_FIELD_OBSTRUCTION_2026_10_21.md)
+rules out only the supplied exact computational-code candidate, not all
+native writers or paid approximations. In the same full128 preparation,
+the actual two-round complementary Book determinant has a positive
+noncommuting defect, so the scalar-shell replacement cannot absorb this
+source as a free normalization.
+
+The [paid moment-field writer](A4D_PAID_MOMENT_FIELD_WRITER_2026_10_21.md)
+is a distinct constructive replacement on its declared addressed
+Golden/CNOT and counted-CQ interface. One uniform-code instrument reaches
+every finite catalogue node from one complete initial state, and the
+common initialized-work cut has a code-independent computed Book
+determinant. The exact finite-price differences converge to all42 original
+source rows on the stated chart, with failures, unused rows, code entropy
+and work retained. This removes the supplied moving quantum resource and
+uncomputed CQ preparation-price premise for that interface. It remains a
+controlled source limit, not an exact finite-code stationary point or a
+differentiable finite-code field map.
+
+The moment writer and the original full128 preparation/herald are
+complementary calculations, not one transported execution. The moment
+writer does not cancel the full128 boundary/recycling source or identify
+its DATA marginal with the retained full history. Its code-independent
+cut does not identify the compulsory Book03 cut, heat, branch Info or
+controller. The original native Book03 route therefore still lacks its
+same-execution writer/valuation binding; the moment route has a concrete
+writer but still needs that compulsory physical binding, its genuinely
+independent input equations and constraint reactions, and physical
+refinement.
+
+For the separate Golden/Beatty selector, the first missing map in the
+[TRIZ/phi handoff](D0_TRIZ_PHI_AGENT_HANDOFF_2026_10_20.md) remains the
+canonical paid-history-to-return-time map and equivariance; only then
+come the literal full-price residual and paid paired programme, followed
+by the hierarchy average with all field, clock and matter jets. The native
+K913 prospective law is not a Beatty history map until this transport is
+proved. No supplied result identifies all these interfaces or closes
+physical GR; GR_closed=false.
+
 ## Exact programme-writer obstruction and a constructive vacuum prefix
 
 The [exact-writer continuation](A4D_EXACT_RESOURCE_WRITER_OBSTRUCTION_2026_10_21.md)
