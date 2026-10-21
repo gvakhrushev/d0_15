@@ -3841,6 +3841,7 @@ Historical full128/all40/Lean evidence is reused. Keep source-test versus
 field-writer, fixed-volume continuum versus finite lattice, and on-shell
 matter covariance versus off-shell physical metric descent distinct. No
 new task, source selector, minimum/Book/assembly/GR promotion is introduced.
+
 The new weighted-continuum consumer uses the actual prescribed positive PF
 profile `rho` and proves
 `d(F-x F_x)+y F_y dlog(rho)=0`, hence `d(rho y/F_x)=0`, together with a
