@@ -10281,3 +10281,37 @@ does not prove that Book03 leaves \(J\) free: the owned memory-algebra sum,
 quadratic response and complete feedback partition must still determine
 \(J,DJ\) on the original fully paid full128 execution. This carrier remains
 distinct from the cap-one N=1 CQ compiler.
+
+
+### 21 October: causal-cut minimum, evaluated normalization and source rigidity
+
+The [causal clock-minimum synthesis](A4D_CAUSAL_CLOCK_MINIMUM_AND_STATIONARY_SOURCE_DESCENT_2026_10_21.md)
+proves that every feedback-minimizing cut in its retained-initial-epoch,
+no-return class has the same feedback value and field source. For a
+phase-dependent complete word, selection by the full price requires the
+actual remaining-price inequality. The literal Book03 one-tick application
+has the same first-gate compression in both programmes, so this minimization
+does not supply their completed-word contrast. The result is conditional on
+admission of that causal comparison class and does not solve upstream
+preparation or full Book03 valuation.
+
+The [absolute-normalization application](A4D_NATIVE_ABSOLUTE_NORMALIZATION_AND_FULL_SOURCE_2026_10_21.md)
+evaluates the finite polar/Doob operator, its changed input, the complementary
+Book determinant and the complete inherited HJR source. The normalized tilted
+record fails the same-initial RIGHT-marginal criterion on the tested L4
+primary preparation, and the normalized return has a nonzero radial source
+at the original L8 HJR root. A failure-retaining construction is a distinct
+paid tape with its own clock and gate charges. The calculation therefore
+removes a source-neutral normalization shortcut on those carriers; it does
+not choose the native Book03 programme or identify its separate executions.
+
+The [two-witness price-source rigidity result](A4D_TWO_WITNESS_PRICE_SOURCE_RIGIDITY_2026_10_21.md)
+computes the complete Ricci-square Euler source on the crossing witness and
+uses exact anisotropic representatives of the owned two-scalar continuum
+class. It excludes the stated f(R)+beta Ricci^2 correction class when the
+same solutions and matter normalization are preserved, modulo the Euler
+boundary term. The higher-curvature det(G^mu_nu)^2 control remains invisible
+on the entire rank-two solution class; arbitrary action uniqueness and
+Book03 selection remain open. These three results narrow candidate bridges,
+but their carriers and physical hypotheses are not yet bound into one
+admitted complete execution. GR_closed=false.

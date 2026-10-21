@@ -540,3 +540,35 @@ processing-source theorem with real failures and independent inputs, not
 full physical D0 selection; `GR_closed=false`. The next same-history
 resource-writer, complete-price and Book03 binding calculation is specified
 in the [common-map construction gate](A4D_NEXT_COMMON_MAP_CONSTRUCTION_GATE_2026_10_21.md).
+
+## 21 October: clock, absolute-source and continuum-correction constraints
+
+Three new results constrain separate candidate bridges to this positive case.
+The [causal-clock minimum theorem](A4D_CAUSAL_CLOCK_MINIMUM_AND_STATIONARY_SOURCE_DESCENT_2026_10_21.md)
+shows that every minimizing cut in its admitted retained-epoch class has the
+same feedback value and field source. Its application to the literal Book03
+one-tick operator has no completed-word contrast; a minimum of the full price
+still requires the actual remaining-price comparison.
+
+The [evaluated absolute-normalization calculation](A4D_NATIVE_ABSOLUTE_NORMALIZATION_AND_FULL_SOURCE_2026_10_21.md)
+finds that the proposed normalized tilted record generally needs a changed
+initial state. On the original L4 primary preparation its RIGHT-marginal
+criterion fails strictly, and at the L8 HJR root the normalized return changes
+the radial first source. Retaining failure outcomes gives a different paid
+execution with its own clocks and charges. This closes the tested
+normalization shortcut while leaving physical Book03 selection open.
+
+The [two-witness source-rigidity result](A4D_TWO_WITNESS_PRICE_SOURCE_RIGIDITY_2026_10_21.md)
+excludes `f(R)+beta Ricci^2` metric corrections that preserve the specified
+crossing and anisotropic scalar solutions with their original matter source,
+modulo the four-dimensional Euler boundary term. The explicit
+`det(G^mu_nu)^2` control remains invisible on the full rank-two solution
+class, so this does not establish general action uniqueness.
+
+These are compatible constraints with distinct carriers and hypotheses; they
+have not yet been evaluated as one admitted, fully paid physical execution.
+The remaining composition is still the same-process Book03/Info/work/clock/
+preparation source and independent-input equations, followed by its transport
+to the finite 16+24+2 equations and physical refinement. `GR_closed=false`.
+Archive hashes, source revisions and bounded replay evidence are recorded in
+the [integration provenance file](sources/d0_pr334_integration_2026-10-21/IMPORT_PROVENANCE.json).
