@@ -386,14 +386,6 @@ For a deterministic cap at K comparisons its actual expected number of trials is
 
 \[
  \boxed{
- L_K(\gamma,r)=4-
- \gamma^K-(1-\gamma+\gamma r)^K-(1-\gamma r)^K
- }
-\]
-
-**after correcting each survival probability exactly**:
-\[
- \boxed{
  L_K^{\rm correct}(\gamma,r)=4-
  \gamma^K-
  [1-\gamma(1-r)]^K-
@@ -403,4 +395,4 @@ For a deterministic cap at K comparisons its actual expected number of trials is
 
 The first term \(\gamma^K=(1-q_{\rm fail})^K\) and remaining terms are the TWO READY-status nonmatch probabilities. Formula (29), not a frozen 4, must be inserted into the full finite clock/source rule (14); its full derivative includes actual \(D\gamma\) whenever readiness moves. A claimed uniform cap/source refinement requires a strictly positive lower bound on all three true native probabilities, particularly \(\gamma r\), not just on \(r\). The numeric finite h=1/4 root persists for sufficiently high K under the explicit C²/independent-trial hypotheses of §5. This does not prove a compulsory Book03 or generic GR root.
 
-**Code:** \`check_first_match_wald.mjs\` directly tests (27)--(29) on two distinct genuine native nonzero report probabilities and multiple readiness values and their 42 independent formal source directions. No original 42-field Euler/interval certificate is claimed rerun.
+**Code:** \`check_first_match_wald.mjs\` directly tests (27)--(29) on two distinct nonzero report probabilities and multiple readiness values, and checks the \(D\gamma,D r\) chain rule across all 42 formal field-coordinate components. It does not map those formal derivatives to a native field writer or rerun an original 42-field Euler/interval certificate.
