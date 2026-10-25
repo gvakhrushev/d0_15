@@ -12273,3 +12273,119 @@ Directed receipt2605bytes, SHA256db4eaedf7cb1567f3c01f6b7d585cd70ae7d0655ef8169b
 Python3.11.9/mpmath1.3.0; final changed calculation PASS. Earlier nearest-rounded tail/receipt endpoints were corrected to exact-rational interval radius and directed Decimal serialization BEFORE freezing this evidence. No old GR, all40, Lean, SOURCE-amplifier or incoming two-context replay was repeated. Source/type and valuation reviews are pinned separately in the primary receipt. Validation/publication evidence follows after final integration.
 
 Affected integration on1393a45a plus this insertion PASS: validate_work; validate_agent_protocol; gr_assembly check(valid=true,54active/98results/5discharged/22obligations,scientific_promotion=false); validate_repo(889claims/31assumptions/58aliases/183formal_support/918Lean closure,warnings0); git diff --check. Final source/type and interval reviewers ACCEPT15937-byte proof pin165b053c; valuation accepted15897-byte pin742c26f, whose later changes are equation cross-references and the7bf/7bg heat-scope sentence, checked by the integrator. The actual mathematical checker is unchanged. Removing only the insertion restores the incoming primary exactly; incoming brief remains an exact prefix. No prior result or limitation was retired. Remote publication must be verified separately from these local checks.
+
+### 25 October: actual native SOURCE packets supply the current whole-return field map
+
+Phase: native realization / actual SOURCE-to-field and full covector
+application. SAME PR334, constitutive/native-programme-v1. Scientific
+input907a470c with7bd--7bg plus OWNED7s/7ac. Only existing primary7bi
+and this brief are written; no new task, registry, action or selector.
+
+Current primary7bi508--514 applies the complete one-slot processor
+method to the CURRENT oriented geometry plus pure-fresh material cold
+return. It fixes the SAME i_h and true rankr_h=(2N_faces+1)q, full balanced
+reflection target and all complementary modes before compilation. Its
+ideal gamma1 target is NOT a claim that the finite7bf amplifier has
+readiness1. The new hardware approximates that complete operator by
+one fixed field-independent processor. The old rank8/lambda_minus are
+not imported; full target source/gain and derivedlambda_echo are kept.
+
+Missing parent application: current7bd--bg formerly consumed supplied
+field operands. The new process reads fields from ACTUAL unconditional
+native packets: psi_A=A|0>, r_A=<O>, Y_A=R_h(r_A). One private positive
+G_CX word is executed on n fresh packets; their storage, freshRIGHT,
+padding, actual adjoint and source helper/spin are inside the full price.
+No arbitrary external runtime field key or READY renormalization occurs.
+Packet approximation only locates actual moments in the existing chart;
+it is not a length-times-state-error assumption in the new differential.
+
+Fixed read-once SIGN effects and coherent ordered injections yield
+FULL DATA-valued cold kernel509 with the one-slot alphabet on every
+packet column. Table entries are FULL existing target operators, not
+action values, scalar log prices or reduced channels. Matrix Bernstein
+then approximates the actual cold return in C1; a smooth chart clamp
+is identity near the declared physical feature window. True material
+moment scales, M1/M2, r_h, feature Jacobian and Gamma_h enter511.
+No free moment amplification or mesh-uniform compiler is assumed.
+
+At the true actual IID packet base, the first Hoeffding conditional
+513 is scalar plus g_m/n times the moment operators. Higher components
+remain in the entire kernel; they are orthogonal to actual one-packet
+SOURCE lightcones. Thus the local SOURCE covector is EXACTLY the field
+pullback even when finiteg_m!=0. Vertical local RETURN rows vanish for the
+ideal processor. A SINGLE independent forward/reverse leg has HALF
+of the corresponding paired Born-moment row;514 uses the averaged
+forward/adjoint SOURCE reader and preserves both independent legs.
+The adjoint context is not a free performed additional measurement.
+
+Exact SOURCE inverse still uses7j SourceI/routing, with a dedicated
+source port/spin outside the packets and restored on all completed
+columns. Raw inverse insertions can touch one packet+helper; other
+completed packets are helper identity. No arbitrary cross-bank SOURCE
+edit is covered. QUERY approximation is selected only afterm,n,A and
+N_SOURCE; full-rank resolvent and weighted33scene heat debts are
+4r_h zeta N_SOURCE e_Q/(1-zeta)^2 and N_SOURCE L_scene,N. Real
+SOURCE liftB_lift,h remains in raw gate-max bounds. In particular
+neitherB_lift*h^4 nor length*g_m is declared small. The explicitly named
+readout-graph norm is mathematical bookkeeping, not a new physical law
+or a proved native norm equivalence.
+
+New decisive check only: literal3-stage private G/CX packet with actual
+noncommuting moments and exact positive covariance; separate rational
+full cold-matrix fixture checks all16 complex local generators, the
+independent-leg half, and a connected TWO-packet tangent with zero
+moment derivative but strictly nonzero Book source. It also retains a
+nonzero finite-degree Bernstein derivative error. The rational state
+is explicitly NOT asserted to be an exact native preparation.
+
+The first run exposed a native-wire convention mistake in the fixture:
+native_execution wire0 is MSB, not LSB. The observable mask was corrected
+after checking native_execution.py:366. No expected mathematical answer
+or scientific premise was weakened. The corrected changed-step run
+PASSed; a final rerun after replacing the floating positivity diagnostic
+by exact symbolic positivity also PASSed. Python3.9.6/SymPy1.14.0.
+No old GR/root/density/clock/compiler/amplifier/Lean replay.
+
+Frozen7bi INCLUDING next-heading separator:19917bytes,
+SHA2563788febca5ee4c7b8324943008590ff3102387d4c9c9cf2a7d317b8925f37ecd.
+Embedded code excluding closing newline:3784bytes,
+SHA2561a159707988417219b17aef54edd754cfdf6a7b5a16f61610dad0a079d7d54d6.
+Final source-only reviews and structural validation are recorded below.
+
+Parent substitution is the CURRENT-target cold-kernel/SOURCE input law
+on the declared local preparation graph. Native ORIGINAL incidence/task
+admission, bounded field lifts, independent QUERY/cut/clock/cross-bank
+rows, joint finite critical existence and uniform physical refinement
+remain their own applications. No X_N equality is declared by definition;
+no physical GR, positive_gr or raw216 status is promoted.
+
+Protected-helper typing clarification: SOURCE spin retains its actual
+input promise. For a free spin514 uses forward/reverse ISOMETRIES and
+the normalized protected-input trace; that spin factor is already in
+the actual r_h and g_m. QUERY/target are exactly spectator on it. No
+new blank-spin promise or second SourceI capability is introduced.
+Vector moments are only the d_s=1 case. A non-spectator target needs
+its own operator-valued field reader. Code/calculations unchanged.
+
+Integration after incoming62483da5: its7bh499--507 and actual RawZone
+heat/source proof remain BYTE EXACT. Our insertion is renumbered7bi
+508--514. Its logical packet placement does not supply RawZone source
+admission. For the actual scene-stage operator the exact full covector
+retains DH_actual from incoming503; no SOURCE-vertical heat neutrality
+or homogeneous factorial transport is inferred. This changes no
+return-kernel/source calculation or embedded code.
+
+Final source-only reviews: native_source_application,
+price_geometry_bridge and stationary_root_transfer all ACCEPT
+19917/3788febca5ee4c7b8324943008590ff3102387d4c9c9cf2a7d317b8925f37ecd,
+including protected-spin isometries, independent-leg half and actual
+RawZone heat. No reviewer edited or reran mathematics. Code is unchanged.
+
+Affected final structural checks PASS: work, agent protocol, gravity
+assembly(valid=true;54active/98results/5discharged/22obligations;
+scientific_promotion=false), repository(889claims/31assumptions/
+58aliases/183formal_support/918Leanclosure;warnings0), and whitespace.
+This is local source/structural verification, not remote CI or physical
+acceptance. Removing7bi restores incoming62483da5 primary BYTE EXACT,
+SHA256c56e47768c75cfbae77498f2db4770af0b6051a55399721593120c32757a1106; incoming brief is an exact prefix.
+Only these two owned paths are changed.
