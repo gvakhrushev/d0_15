@@ -10888,3 +10888,103 @@ native_valuation_map both ACCEPT the exact19488-byte proof
 Removing the compatibility paragraph and reversing only section/equation
 renumbering restores the previously accepted18181 bytes exactly.
 No independent calculation replay or physical promotion is claimed.
+
+### 25 October: compose the local query theorem with its whole-query source boundary
+
+Phase: native realization / actual variation-domain application. SAME
+PR334, constitutive/native-programme-v1; integration inputd29871e0.
+The incoming7as393--401 POSITIVELY removes the fixed normalized query
+on its declared macro/packet/coin raw supports. Consume that result;
+do not restore DE=0 or repeat its compiler/conditional/label proof.
+The named remaining parent question is whether its source conclusion
+extends to whole-query matrices, hence whether finite compilation
+alone discharges the physical support/role-domain application.
+
+Primary7at402--407 gives a specified bounded whole-private-bank output
+rotation, preserving READY but changing the normalized effect by
+DE=E(I-E). It is computed from the actual all-input encoder columns,
+does not fit a chosen source state, is blind to the middle targets and
+protected oldRIGHT, and has norm<=1/4. One existing forward stage and
+one expanded inverse stage realize its matrix comparison with the
+stated raw Dirac norm. The same cumulative scalar return, whole heat
+conjugacy, original rank/cut/clock and actual gain give its full source.
+The operation is not assumed to be a local elementary physical gate;
+it may change other required records and is outside7as's local support
+contract. Its physical admission remains an application to original X_N.
+
+The actual old P5/C8 click needs one of TWO independent paid z-efficiency
+registers. The event-projector inequality supplies the NEW all-input
+operator bound E<=(2zeta-zeta^2)I, through genuine CAR/geometry pullbacks,
+weighted tags and injection averaging. This is not inferred from the
+small primary mean. The new unconditional7as table is bounded by the
+same number entrywise; its actual eta+2Delta errors give E_new<=I/4
+under prospective budgets. The direct query source therefore stays
+positive at the true normalized gain, regardless of improved source,
+coin, READY or middle precision. Original GM18 count/PF data provide
+c_quad<=W_h and gbar<=a0 for this actual source convention; an arbitrary
+slow envelope alone is not misused as a uniform upper bound.
+
+This excludes unrestricted whole-query controller closure on the current
+positive-gain product branch, while preserving the constructive LOCAL
+closure400. Any source-preserving tangent lift from that local graph
+to the displayed direction must have norm growing at least as the
+inverse normalized local-source bound. A finite universal compiler
+does not supply a bounded differential transport. The broader variance
+inequality407 is stated separately on its true product-cohort carrier;
+it does not promote the packet-local bound to an all-source-sphere
+bound, and is not needed for the actual operator-margin application.
+
+The parent physical application is now actual locality/role/task-boundary
+admission (or a genuinely selected additional source), rather than
+another precision/geometry/rank campaign. A task may hold its query
+fixed, or admit the local varying query400; neither automatically gives
+original X_N. No new selector, counterterm, raw terminal, accepted GR
+claim, task or lifecycle/assembly status is introduced. GR_closed=false.
+
+Write paths: primary7at and this existing brief only. Three bounded
+read-only assistants assessed source typing, full-input effect/circuit
+order, real gain/count normalization, query tangent and physical scope.
+They did not edit or run mathematics. Root's new rational control ran
+once, exit0/PASS, Python3.9.6/SymPy1.14.0: full6-column SO encoder target,
+all-input READY/report/failure derivatives, bounded generator, complete
+feedback source, exact resource-event ordering, and cumulative true-gain
+ratio despite zero preparation variance and decaying absolute source.
+The fixture is not a newly compiled native query or root certificate.
+No old query/READY/root/source/128/Lean or remote CI replay is claimed.
+
+The first successful code before integration had2473bytes/SHA256
+c756a2218d08cfd5c867ee154d90a0f73627842e9084962c2362b8922bd42977.
+Remote advanced to d29871e0 during this work. Its whole primary/brief
+were fast-forwarded and preserved exactly; the unpublished local result
+was renamed7at402--407 and explicitly composed with its new7as400.
+The only code change was the explanatory comment's397->407 reference;
+the FINAL2473-byte code SHA256 is
+2a8c5316bb13a85894617787c070c2126c54e16ab4d68bcc02a996ec6d1e7b18
+(excluding closing newline). Parsed ASTs are exactly identical to the
+executed code; no changed mathematical input or failed test was hidden.
+
+Primary7at INCLUDING next-heading separator13561bytes/SHA256
+6e8b150397b2b68e174cc3d721f2edf9230f4be543f41896b1cc96a0c1279f80.
+Removing only7at restores d29871e0 primary byte-for-byte, whole SHA256
+1ae0f9edb10d4e71b727a464573c6cf65ab6370834b7a19188c02f5d754a1da5.
+Its prior brief is an exact prefix. Incoming7as INCLUDING separator
+22615bytes/SHA256284f7962aa81ce22ecdcf55312470e41988308c325d4675a780b00f487be8bad
+is unchanged, as are7ar, all older proof/source/receipt pins and every
+other file. No scientific evidence or expected output is rewritten.
+
+Final pinned source-only reviews by native_source_application and
+stationary_root_transfer ACCEPT the exact13561-byte7at and2473-byte
+code above, including the new7as table/operator-error application,
+actual count/PF normalization, local/whole-query support distinction,
+full heat/source and quantitative lift boundary. They independently
+confirmed exact preservation of incoming7as, the old primary/brief
+and all20 inherited source/7section evidence pins. No mathematical
+replay or file edit was performed by a reviewer.
+
+Affected final structural gates PASS: work, agent protocol, gravity
+assembly, repository(warnings0) and staged-diff check. Counts remain
+claims889/assumptions31/aliases58/formal_support183/Lean closure918;
+assembly54active/98results/5discharged/22obligations with
+scientific_promotion=false. This is local structural validation, not
+remote CI or physical acceptance. Only the appended7at and this brief
+tail differ from integration inputd29871e0.
