@@ -5844,3 +5844,67 @@ snapshot `4443d184663c99ea09f003ff9fed6dd50ef17184`; their 57 declaration rows
 were unchanged. The proof-architecture suite then passed 45/45, and the
 focused Lean module build passed. This refresh records source provenance; it
 does not revise any claim, assembly edge, or physical interpretation.
+
+### Literal CAR hopping square: exact `L=2` counterexample (25 October 2026)
+
+The mapped OPEN row `D0-ARCHIVE-CAR-DIRAC-SQUARE-001` names the literal
+nearest-neighbour `carDirac`/`hoppingCarDirac` and the identity
+`D_L^2 = Delta_L^(4) tensor I_16`. A scoped counterexample is now formalized
+in `D0.Geometry.ArchiveCARDirac`:
+`carDirac_square_ne_archiveMetricProductLaplacian_at_zero` proves
+`carDirac 0 * carDirac 0 != tensorProduct
+(archiveMetricProductLaplacian 0) fockIdMatrix`, where `n=0` means the actual
+two-site period `L=2`.
+
+The proof uses the constant spatial vacuum vector. The metric product
+Laplacian kills its spatially constant profile. For the current hopping
+matrix, its image has a nonzero singleton-A component at the origin: the
+component is the sum of nonnegative nearest-neighbour coefficients and the
+site obtained by updating only coordinate A from 0 to 1 contributes exactly
+1. If the square identity held, self-adjointness would force the dot product
+`(D v) dot (D v)` to vanish; coordinatewise nonnegativity would then make
+every entry of `D v` zero, contradicting that component. The compiled
+declaration inventory records the exact type and axiom closure, including the
+existing finite `native_decide` support lemmas; no new axiom or `sorry` was
+introduced.
+
+This is a no-go only for the current `carDirac` matrix, the owned metric graph
+Laplacian, and the `L=2` carrier. It does not transfer the Hodge/cochain square
+to the CAR carrier, rule on a differently normalized or selected operator,
+or identify the absent `BOOK_06/06.spectral` source unit. The claim and
+`formal_support` rows remain unchanged and OPEN pending source/operator
+reconciliation and owner review. It is not a C0 disposition or a physical
+interpretation.
+
+The narrow Lean build passed for `D0.Geometry.ArchiveCARDirac` (2,977 Lake
+jobs) on Lean 4.30.0. The new compiled record is
+`sources/d0_proof_architecture_formalization_2026-10-24/car_dirac_square_l2_no_go_declaration_2026-10-25.json`
+(SHA-256 `b665cba639e9d22da7c068ebe0b45eef8c6f68b155115478d4be89a85fbc93d6`),
+collected at snapshot `f9afa4bcfffd8212fc23a3f5ba415aab0c3d3ad0` with
+`worktree_dirty=true`, public import root `D0.Geometry.ArchiveCARDirac`, and
+Lean-source digest
+`089f0e6d888039facb2fc3354eec21f40be34530bb5fde39d32c6a5c67974768`. The
+CAR/Hodge declaration-scope regression now checks this type and its exact
+trust footprint alongside the prior eleven declarations. This checkpoint
+does not run final `D0.All`, freeze C0, or accept the OPEN claim.
+
+All eleven pre-existing CAR/Hodge inventories were regenerated from the same
+dirty worktree snapshot so the current-source guard continues to cover the
+changed Lean tree. The new no-go inventory uses the same Lean-source digest
+and snapshot; all twelve records have `worktree_dirty=true`. Their SHA-256
+values are:
+
+| Inventory | SHA-256 |
+|---|---|
+| `car_zero_mode_claim_declarations_2026-10-25.json` | `c4b72c4550da1e2e15fb780bf263d5d83718855db05acdfd3e65e1d4cd5c24c0` |
+| `car_dirac_square_claim_declarations_2026-10-25.json` | `671ecf8af6cc9c7a1e6b5abfe70cf79c641de9af9fe0a07b052823daa81e0366` |
+| `car_spectrum_amplification_claim_declarations_2026-10-25.json` | `339e090fc1535a01ce07fe3062e65781787e0a232530b4400444e71e235e464c` |
+| `dirac_heattrace_multiplicity_claim_declarations_2026-10-25.json` | `f340a4620bd3091a0f8bc0f3ea4f208063c4a7990b14a4b713f20ad111aab39b` |
+| `hodge_car_dirac_square_declaration_2026-10-25.json` | `e3954da0b8bd99f2627bf2383e6ad992a30b3fe8daec749e81d08f636ff15596` |
+| `hodge_car_dirac_kernel_declaration_2026-10-25.json` | `32587b3dabd655b4564365d2408d780ec8c48c815cacdfb28041709f6ef930ec` |
+| `hodge_square_backward_forward_declaration_2026-10-25.json` | `a4600656800c47f0ad8eb9552509bad65c8a728d89d187d027691af66490d45e` |
+| `hodge_car_dirac_l2_normalization_declaration_2026-10-25.json` | `47fb1134d3647c5e46823a9e79a73e8c3c65be8e62e9b80b271144564957da89` |
+| `hodge_spatial_shell_claim_declarations_2026-10-25.json` | `b4c006b87e95bfd57d71f36df4102a22336e7baeae0e89461862a9b807167298` |
+| `hodge_shell_energy_limit_declaration_2026-10-25.json` | `d56100a81d62cd7f5c2659842484cbf136fcfdac226f33caa657065f750870c0` |
+| `hodge_shell_rank_l2_control_declaration_2026-10-25.json` | `6d21b2e65cd6443f90167070cf5571524178664f50bec8334e06326daee5d057` |
+| `car_dirac_square_l2_no_go_declaration_2026-10-25.json` | `b665cba639e9d22da7c068ebe0b45eef8c6f68b155115478d4be89a85fbc93d6` |
