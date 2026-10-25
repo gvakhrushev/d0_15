@@ -5008,3 +5008,37 @@ records snapshot `8d35e0c308e648281492cb1f9b4ed7a8cea70302` with
 `Classical.choice`, `propext`, and `Quot.sound`; the full cochain witness also
 retains the existing CAR computation leaves. No claim or `formal_support`
 entry changed, and the full `D0.All` build remains a Ready-checkpoint action.
+
+### Typed full-cochain CAR operator and additive null-kernel bound (25 October 2026)
+
+The full site × Fock CAR operator has a typed `LinearMap` API for arbitrary
+supplied role weights, with a specialized typed Lorentzian operator for the
+repository's declared role signs. The established function-level definitions
+remain available through exact compatibility theorems. The Fourier-mode
+embedding also has a typed linear-map form, and its intertwining identity
+transports each classified null-fibre kernel into the kernel of the actual
+full cochain operator.
+
+The new theorem
+`archiveLorentzian_full_cochain_kernel_finrank_ge_diagonal_family` proves
+`16 + 8 * (archiveFibers N - 1) ≤ finrank ℂ (ker D_full)`. Its family contains
+the sixteen-dimensional zero-frequency fibre and each of the `N+1`
+constructed, distinct diagonal null frequencies, whose fibre kernels have
+dimension eight. Exact character orthogonality on the finite product-cycle
+carrier proves that the sum of these mode embeddings is injective, so their
+dimensions add on the full site × Fock carrier. This strengthens the earlier
+one-fibre lower bound without requiring an exact total kernel computation.
+
+This remains a lower bound from an explicit family. The exact total null-root
+count and full kernel dimension, the physical gauge quotient, and
+source/action selection remain open. The role-sign assignment remains a
+mathematical input, not physical selection; no claim status or
+`formal_support` entry changed. The owning-module declaration inventory is
+stored alongside this memo; its refreshed snapshot and digest details will be
+recorded in the next checkpoint update. A full `D0.All` replay remains
+reserved for the Ready checkpoint.
+
+The source checkpoint is published commit
+`95cbbcfffd8441d529b0d4549b92d74bcd81b7db`. The narrow build of
+`D0.Research.NativeWeightedDiracFourierNullModes` passed with 3,410 Lake jobs
+under Lean 4.30.0.
