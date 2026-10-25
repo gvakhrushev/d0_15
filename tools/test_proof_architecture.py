@@ -1219,6 +1219,29 @@ class ProofArchitectureTests(unittest.TestCase):
             for query in case["queries"]
         ))
 
+    def test_transfer_cold_start_pins_countercontrols_and_conditional_bridge(self) -> None:
+        case = next(
+            item for item in cold_start.CASES
+            if item["id"] == "verification-kernel-transfer-outside-gr"
+        )
+        required_names = (
+            "constantFalseDecoder_fails_profile_correctness",
+            "twoToggleInterpretation_run_commutes",
+            "wrongSingleToggleWord_fails_step_commutes",
+            "connes_reconstruction_conditional",
+        )
+
+        self.assertIn(
+            "03_FORMALIZATION/D0/Bridge/ConnesReconstructionBridge.lean",
+            case["required_refs"],
+        )
+        for declaration in required_names:
+            self.assertTrue(any(declaration in query for query in case["queries"]))
+            self.assertIn(declaration, case["scope_review"])
+        self.assertIn("conditional on supplied ConnesReconstruction fields",
+                      case["scope_review"])
+        self.assertIn("do not select a physical execution", case["scope_review"])
+
     def test_native_weighted_dirac_cold_start_keeps_source_and_transfer_scopes(self) -> None:
         case = next(
             item for item in cold_start.CASES

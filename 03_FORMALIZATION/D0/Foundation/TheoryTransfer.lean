@@ -499,4 +499,98 @@ theorem extra_native_test_prevents_coverage :
   no_coverage_of_extra_distinction visibleBitInterpretation
     visibleBit_same_all_source_futures extraBit_different_native_futures
 
+/-! ## Countercontrols for supplied decoders and primitive operation maps
+
+These finite controls exercise the actual premises consumed by the foundation
+and transfer APIs. A profile decoder must be correct on the complete future
+profile, and an interpretation's primitive action word must satisfy the
+operation diagram. They do not select a physical execution.
+-/
+
+namespace Countercontrols
+
+/-- A one-bit execution exposes the state immediately and on every future. -/
+def decoderControlExecution : FutureExecution where
+  State := Bool
+  Action := Unit
+  Test := Unit
+  Outcome := Bool
+  step := fun _ s => s
+  observe := fun s _ => s
+
+/-- This deliberately collapsed memory and constant decoder erase `true`. -/
+def collapsedMemory : decoderControlExecution.State → Unit := fun _ => ()
+
+def constantFalseDecoder : Unit → List decoderControlExecution.Action →
+    decoderControlExecution.Test → decoderControlExecution.Outcome :=
+  fun _ _ _ => false
+
+/-- The bad decoder cannot satisfy the exact `correct` premise used by
+`sufficient_memory_reflects_future`; its failure is witnessed by the empty
+word and the admitted Boolean test. -/
+theorem constantFalseDecoder_fails_profile_correctness :
+    ¬ (∀ s, constantFalseDecoder (collapsedMemory s) =
+      decoderControlExecution.profile s) := by
+  intro h
+  have htrue := congrFun (congrFun (h true) []) ()
+  change false = true at htrue
+  cases htrue
+
+/-- Source stutters, while one native operation flips a Boolean state. -/
+def stutterControlExecution : FutureExecution where
+  State := Bool
+  Action := Unit
+  Test := Unit
+  Outcome := Bool
+  step := fun _ s => s
+  observe := fun s _ => s
+
+def toggleControlExecution : FutureExecution where
+  State := Bool
+  Action := Unit
+  Test := Unit
+  Outcome := Bool
+  step := fun _ s => !s
+  observe := fun s _ => s
+
+/-- The correct source operation is represented by two native toggles. -/
+def twoToggleInterpretation : Interpretation stutterControlExecution
+    toggleControlExecution where
+  stateMap := id
+  actionWord := fun _ => [(), ()]
+  testMap := id
+  outcomeMap := id
+  outcome_injective := Function.injective_id
+  step_commutes := by
+    intro a s
+    cases s <;> rfl
+  observe_commutes := by
+    intro s t
+    rfl
+
+/-- The checked operation diagram is the premise from which the full-word
+commutation theorem composes. -/
+theorem twoToggleInterpretation_run_commutes
+    (w : List stutterControlExecution.Action)
+    (s : stutterControlExecution.State) :
+    twoToggleInterpretation.stateMap (stutterControlExecution.run w s) =
+      toggleControlExecution.run (twoToggleInterpretation.compile w)
+        (twoToggleInterpretation.stateMap s) :=
+  twoToggleInterpretation.run_commutes w s
+
+def wrongSingleToggleWord (_ : Unit) : List toggleControlExecution.Action := [()]
+
+/-- A one-toggle operation map fails the exact primitive `step_commutes`
+equation required by `Interpretation`; downstream transfer cannot be built
+from this mismatched map. -/
+theorem wrongSingleToggleWord_fails_step_commutes :
+    ¬ (∀ a s, stutterControlExecution.step a s =
+      toggleControlExecution.run (wrongSingleToggleWord a) s) := by
+  intro h
+  have hfalse := h () false
+  change false = true at hfalse
+  cases hfalse
+
+end Countercontrols
+
 end D0.Foundation.TheoryTransfer

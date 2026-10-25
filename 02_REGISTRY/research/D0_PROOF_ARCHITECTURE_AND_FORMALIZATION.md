@@ -5078,3 +5078,30 @@ under Lean 4.30.0. On the final tree, repository validation passed with
 `stale=0`; the formalization-debt audit remained at five findings, its
 unchanged baseline; gravity assembly reported `valid=true` and
 `scientific_promotion=false`; and the EOL-aware diff check passed.
+
+### Decoder and operation-map countercontrols; conditional Connes bridge (25 October 2026)
+
+`D0.Foundation.TheoryTransfer.Countercontrols.constantFalseDecoder_fails_profile_correctness`
+proves that the constant-false decoder over collapsed `Unit` memory cannot
+satisfy the exact complete-profile correctness premise used by
+`sufficient_memory_reflects_future`; the counterexample is the `true` state,
+empty action word, and unit test. For the operation diagram, the source
+execution stutters and the native execution toggles a Boolean. Mapping each
+source operation to two native toggles satisfies the actual
+`Interpretation.step_commutes` field, and
+`twoToggleInterpretation_run_commutes` derives commutation for every action
+word. `wrongSingleToggleWord_fails_step_commutes` proves that mapping the same
+source operation to one toggle cannot satisfy that required primitive equation.
+
+The cold-start case also pins
+`D0.Bridge.connes_reconstruction_conditional`. Its metric conclusion remains
+conditional: `ConnesReconstruction` carries both the D0 finite-spectral-triple
+claim and the external metric-reconstruction result as fields, and the theorem
+projects their supplied witnesses. This does not prove the external theorem's
+D0-side hypotheses, select a physical execution, or close GR.
+
+The TheoryTransfer narrow build passed for this change (2,970 Lake jobs under
+Lean 4.30.0). A declaration check found no axioms in either negative
+countercontrol or the Connes projection theorem; the all-word composition
+theorem reports only the standard `propext` and `Quot.sound` footprint. These
+controls are finite interface checks and do not add a physical selector.
