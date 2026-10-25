@@ -6435,3 +6435,21 @@ control. An independent read-only review found no issue in the query,
 candidate-only wording, or four-row status guard. This closes a retrieval
 consumer for the new source view only; it does not resolve the missing
 Book 06 source unit, accept a claim, freeze C0, or change any physical owner.
+
+### Spectrum and Matter reuse the generic finite matrix tensor API (25 October 2026)
+
+The Spectrum operators `tensor_product_I` and `kronecker_C_I` now delegate to
+`D0.Algebra.finiteMatrixTensorProduct`; Matter's `kronecker_I_C` remains
+available as a compatibility name and delegates to Spectrum's `1 ⊗ C`
+operator. The entrywise constructor no longer requires `Fintype` instances
+that its pointwise definition does not use, preserving the old public
+signatures without adding a finiteness premise to callers.
+
+The generic algebra module now also proves the finite trace identity for
+`1 ⊗ B`, and `stage3_trace_relation` consumes it instead of repeating a
+coordinate-level trace sum. The matrix-shift and partial-trace commutation
+proofs still compile against the shared operator definitions. Narrow Lean
+builds pass for `D0.Spectrum.GenerationTensorExactness`,
+`D0.Matter.ArchivePartialTrace`, `D0.Geometry.ArchiveCARDirac`, and
+`D0.Bridge.FinalBridgeIndex`. This consolidates finite matrix algebra only: it
+changes no claim status, carrier interpretation, or physical conclusion.
