@@ -9554,3 +9554,42 @@ componentwise conditional estimate for sampled functions: it neither derives
 the derivative bound from CAR nor identifies the functions with an admitted
 D0 execution, selects native Book/clock/source, proves the 40→3→1 physical
 substitution, or closes the independent 16+24+2 Euler equations.
+
+### Five-card search and verified-pin ranking checkpoint (26 October 2026)
+
+The user-facing search card cap now matches the architecture contract: five
+text candidates, with exact verified pins prioritized when their pinned
+content matches the query. A pin affects navigation order only; it does not
+validate an owner or accept a mathematical relation. On the real Julia
+principal-frame query `Fbar equals U_mat transpose eta coframe inverse metric
+invariant IsRoleLorentz`, the first five include the exact §8.4–8.5 owner
+snapshot at commit `fe5cf335da04cac14e50407b03f98b96be17dc52`, blob
+`1c8d59e5533b443d9a015dc4512cfbc160ae7e62`, with verified pin and direct
+content. Its formal-support links remain metadata locators; no assembly owner
+link is inferred.
+
+The clean-snapshot cold-start replay at
+`d735943427dbd6cdb85d804f9ec21b25830b9793` found all **161/161** required
+references in **24/24** cases and passed **25/25** retrieval/source-impact
+checks. On the same 24 questions, all seven source-scoped expected sources
+remain surfaced (**7/7** current, **0/7** legacy assembly search). Serialized
+current answers fell from 864,808 bytes with ten candidates to 538,400 bytes
+with five, a **37.7%** reduction. The positive nonvacuum case still uses nine
+queries and finds all six required references.
+
+The 9,068,972-byte full replay has SHA-256
+`4c146fbd3933e5e4dc38c25447d688f6b9d0353e383a64ee250081b2b63c0588`; the
+7,961-byte compact receipt has SHA-256
+`1bbb3b1d6793c426f2dfe7f33714ef1b11f9b9f67e015bf56672df4eec25c5bb`. The
+search engine SHA-256 is
+`2b5af5c22d76b6b860f2530ff98d51648e7f686b5a2d407b7146f21f9375c660`; the
+cold-start runner remains
+`3a77ae890785c122c0374fa0908461fb7a964e1e49a9925233fe768a4dd01e39`. The
+69,742-byte comparison report has SHA-256
+`7449e975e1fa89dcd624d5f88b5690cc4af797858f6276f842fc8da883fe9e9f`. Seven
+expected sources still lack direct assembly-owner links. Search remains a
+retrieval aid; owner correctness, hypothesis preservation and semantic
+application review remain manual. Receipts:
+[`proof_architecture_cold_start_summary_2026-10-26_five_search_cards.json`](sources/d0_proof_architecture_formalization_2026-10-24/reports/proof_architecture_cold_start_summary_2026-10-26_five_search_cards.json)
+and
+[`proof_architecture_search_process_comparison_2026-10-26_five_search_cards.json`](sources/d0_proof_architecture_formalization_2026-10-24/reports/proof_architecture_search_process_comparison_2026-10-26_five_search_cards.json).
