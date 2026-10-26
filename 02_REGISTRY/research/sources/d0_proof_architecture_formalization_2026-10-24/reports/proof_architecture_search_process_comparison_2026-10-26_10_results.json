@@ -1,6 +1,6 @@
 {
   "schema": "d0-proof-architecture-search-comparison-v1",
-  "snapshot_commit": "731b66a533efe7eeb78d061155759097a5a7142e",
+  "snapshot_commit": "9b022751211650481b3300fd5dfac00da9783d90",
   "worktree_dirty": false,
   "authority_source_digests": {
     "02_REGISTRY/claims.csv": "6b19168191ad4e68e106f7b89dcd008b3ec3cabdca7b3266864f61fe64455fc8",
@@ -11,7 +11,7 @@
     "02_REGISTRY/gr_assembly/contract.json": "72fb3bbbc320b4af217cbe7c09580b44556b354e9668cbd11e76933fa8209ba6",
     "02_REGISTRY/presupposition_edges.json": "7ff9d1e4ac3447f321afd603eab66554468644bb5fddb33551fdfa22e3e2585d"
   },
-  "runner_sha256": "55f980cd1b08244ae4da37e85bdce07b91909d780642692ebb826bb0be36f49e",
+  "runner_sha256": "094d1b42f6d96c7306cec6e24f6ab15375f93c029177d034a343330c40faf5f9",
   "query_fixture_sha256": "dbbe10bad334798693ab6f92f5fbce3d75a9d6ee68226f2f3b8433ede40be55a",
   "comparison_scope": {
     "legacy": "gr_assembly.search over the existing assembly result records",
@@ -26,11 +26,14 @@
     "legacy_scoped_queries_with_expected_source": 0,
     "current_scoped_queries_with_expected_source": 7,
     "legacy_serialized_answer_bytes_total": 48,
-    "current_serialized_answer_bytes_total": 601966,
+    "current_serialized_answer_bytes_total": 863415,
     "legacy_average_answer_bytes": 2.0,
-    "current_average_answer_bytes": 25081.9,
+    "current_average_answer_bytes": 35975.6,
     "legacy_owner_bearing_queries": 0,
-    "current_owner_bearing_queries": 0,
+    "current_owner_bearing_queries": 8,
+    "current_scoped_queries_with_expected_source_owner_link": 1,
+    "current_expected_source_owner_link_count": 1,
+    "current_scoped_expected_sources_without_direct_owner_link": 7,
     "semantic_review_required_for_all_queries": true
   },
   "cases": [
@@ -71,12 +74,16 @@
         "expected_source_hits": [
           "02_REGISTRY/research/A4D_LABELLED_GOLDEN_RECORD_FULL_SOURCE_2026_10_18.md"
         ],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [
+          "02_REGISTRY/research/A4D_LABELLED_GOLDEN_RECORD_FULL_SOURCE_2026_10_18.md"
+        ],
         "relevant_text_candidate_count": 1,
         "text_candidate_count_not_in_scoped_source_set": 9,
-        "serialized_answer_bytes": 23360
+        "serialized_answer_bytes": 30341
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -100,7 +107,10 @@
       },
       "current": {
         "structured_matches": [],
-        "owners": [],
+        "owners": [
+          "Open scientific integrator PR #334; pinned evidence commit 9cd16820d020aed107b6db6215c44cfe3b7ea6f2",
+          "registered native response research owner #334"
+        ],
         "text_candidate_paths": [
           "02_REGISTRY/research/A4D_ARBITRARY_BRINKMANN_ALL40_CARTAN_DISCRETE_EINSTEIN_2026_10_19.md",
           "02_REGISTRY/research/A4D_ARBITRARY_BRINKMANN_ALL40_CARTAN_DISCRETE_EINSTEIN_2026_10_19.md",
@@ -118,12 +128,16 @@
         "expected_source_hits": [
           "02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md"
         ],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [
+          "02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md"
+        ],
         "relevant_text_candidate_count": 2,
         "text_candidate_count_not_in_scoped_source_set": 8,
-        "serialized_answer_bytes": 32519
+        "serialized_answer_bytes": 57245
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -147,7 +161,9 @@
       },
       "current": {
         "structured_matches": [],
-        "owners": [],
+        "owners": [
+          "existing CONTROL/main research owner"
+        ],
         "text_candidate_paths": [
           "02_REGISTRY/research/A4D_NATIVE_CONNECTION_ACTION_BOUNDARY.md",
           "02_REGISTRY/research/MEMO_A4D_STAR_DENSITY_LORENTZ_NONLINEAR_QUOTIENT.md",
@@ -165,12 +181,39 @@
         "expected_source_hits": [
           "02_REGISTRY/research/MEMO_A4D_NONLINEAR_EINSTEIN_J2_BRIDGE.md"
         ],
+        "expected_source_owner_links": [
+          {
+            "source": "02_REGISTRY/research/MEMO_A4D_NONLINEAR_EINSTEIN_J2_BRIDGE.md",
+            "result_id": "metric-provenance",
+            "owner": "existing CONTROL/main research owner",
+            "interface": "star-metric-v1",
+            "evidence": [
+              {
+                "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+                "path": "02_REGISTRY/research/MEMO_A4D_NONLINEAR_EINSTEIN_J2_BRIDGE.md",
+                "sha256": "ce56193edac787640840921310d265e5ebb5a0bd4d628414109dacaa6836b7bc",
+                "section_refs": [
+                  "L16: A. The selected finite action already owns a nonlinear metric carrier"
+                ]
+              },
+              {
+                "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+                "path": "02_REGISTRY/research/MEMO_A4D_NONLINEAR_EINSTEIN_J2_BRIDGE.md",
+                "sha256": "ce56193edac787640840921310d265e5ebb5a0bd4d628414109dacaa6836b7bc",
+                "section_refs": [
+                  "L48: B. The #201 Einstein detector differentiates that genuine metric quotient"
+                ]
+              }
+            ]
+          }
+        ],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 1,
         "text_candidate_count_not_in_scoped_source_set": 9,
-        "serialized_answer_bytes": 28125
+        "serialized_answer_bytes": 39144
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -192,7 +235,10 @@
       },
       "current": {
         "structured_matches": [],
-        "owners": [],
+        "owners": [
+          "existing CONTROL/main research owner",
+          "registered native response research owner #334"
+        ],
         "text_candidate_paths": [
           "03_FORMALIZATION/D0/Algebra/FiniteGramTangent.lean",
           "02_REGISTRY/research/D0_PROOF_ARCHITECTURE_AND_FORMALIZATION.md",
@@ -208,12 +254,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 29496
+        "serialized_answer_bytes": 45842
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -235,7 +283,10 @@
       },
       "current": {
         "structured_matches": [],
-        "owners": [],
+        "owners": [
+          "existing CONTROL/main research owner",
+          "registered native response research owner #334"
+        ],
         "text_candidate_paths": [
           "02_REGISTRY/research/D0_PROOF_ARCHITECTURE_AND_FORMALIZATION.md",
           "02_REGISTRY/gr_assembly/applications.json",
@@ -251,12 +302,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 29612
+        "serialized_answer_bytes": 51288
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -294,12 +347,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 34308
+        "serialized_answer_bytes": 41113
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -341,12 +396,16 @@
         "expected_source_hits": [
           "02_REGISTRY/research/A4D_EXACT_CURVED_NATIVE_DIRAC_FIXED_RIGHT_PREPARATION_AND_SOURCE_2026_10_20.md"
         ],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [
+          "02_REGISTRY/research/A4D_EXACT_CURVED_NATIVE_DIRAC_FIXED_RIGHT_PREPARATION_AND_SOURCE_2026_10_20.md"
+        ],
         "relevant_text_candidate_count": 1,
         "text_candidate_count_not_in_scoped_source_set": 9,
-        "serialized_answer_bytes": 29688
+        "serialized_answer_bytes": 35012
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -388,12 +447,16 @@
         "expected_source_hits": [
           "02_REGISTRY/research/A4D_SAME_HISTORY_PRICE_AND_SOURCE_COMPOSITION_2026_10_20.md"
         ],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [
+          "02_REGISTRY/research/A4D_SAME_HISTORY_PRICE_AND_SOURCE_COMPOSITION_2026_10_20.md"
+        ],
         "relevant_text_candidate_count": 1,
         "text_candidate_count_not_in_scoped_source_set": 9,
-        "serialized_answer_bytes": 35869
+        "serialized_answer_bytes": 40386
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -431,12 +494,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 29992
+        "serialized_answer_bytes": 35460
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -474,12 +539,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 28802
+        "serialized_answer_bytes": 35751
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -517,12 +584,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 15069
+        "serialized_answer_bytes": 21563
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -560,12 +629,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 34240
+        "serialized_answer_bytes": 41020
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -587,7 +658,9 @@
       },
       "current": {
         "structured_matches": [],
-        "owners": [],
+        "owners": [
+          "PR #386 / WRK-A4D-LEAN-FOUNDATION-THEORY-TRANSFER (composition executor)"
+        ],
         "text_candidate_paths": [
           "02_REGISTRY/research/D0_FOUNDATION_THEORY_TRANSFER_COMPOSITION_2026_10_20.md",
           "02_REGISTRY/research/D0_PROOF_ARCHITECTURE_AND_FORMALIZATION.md",
@@ -603,12 +676,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 22273
+        "serialized_answer_bytes": 65371
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -646,12 +721,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 20932
+        "serialized_answer_bytes": 28559
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -673,7 +750,9 @@
       },
       "current": {
         "structured_matches": [],
-        "owners": [],
+        "owners": [
+          "CONTROL result from PR #375; indexed as a scoped G0/constitutive boundary"
+        ],
         "text_candidate_paths": [
           "03_FORMALIZATION/D0/Synthesis/TopHodgeInverseSpectralRigidity.lean",
           "03_FORMALIZATION/D0/Synthesis/TopHodgeSpectralSceneReconstruction.lean",
@@ -689,12 +768,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 30385
+        "serialized_answer_bytes": 44706
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -716,7 +797,9 @@
       },
       "current": {
         "structured_matches": [],
-        "owners": [],
+        "owners": [
+          "CONTROL result from PR #375; indexed as a scoped G0/constitutive boundary"
+        ],
         "text_candidate_paths": [
           "03_FORMALIZATION/D0/Synthesis/DenseOperatorSceneRigidity.lean",
           "01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md",
@@ -732,12 +815,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 31467
+        "serialized_answer_bytes": 47312
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -775,12 +860,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 25389
+        "serialized_answer_bytes": 29599
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -811,12 +898,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 3,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 3292
+        "serialized_answer_bytes": 6210
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -848,12 +937,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 4,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 4600
+        "serialized_answer_bytes": 8008
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -895,12 +986,16 @@
         "expected_source_hits": [
           "02_REGISTRY/research/A4D_LABELLED_GOLDEN_RECORD_FULL_SOURCE_2026_10_18.md"
         ],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [
+          "02_REGISTRY/research/A4D_LABELLED_GOLDEN_RECORD_FULL_SOURCE_2026_10_18.md"
+        ],
         "relevant_text_candidate_count": 1,
         "text_candidate_count_not_in_scoped_source_set": 9,
-        "serialized_answer_bytes": 23897
+        "serialized_answer_bytes": 32816
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -922,7 +1017,9 @@
       },
       "current": {
         "structured_matches": [],
-        "owners": [],
+        "owners": [
+          "registered native response research owner #334"
+        ],
         "text_candidate_paths": [
           "03_FORMALIZATION/D0/Algebra/FiniteWeightedAdjoint.lean",
           "02_REGISTRY/research/D0_PROOF_ARCHITECTURE_AND_FORMALIZATION.md",
@@ -938,12 +1035,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 23342
+        "serialized_answer_bytes": 38913
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -981,12 +1080,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 20687
+        "serialized_answer_bytes": 28392
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -1024,12 +1125,14 @@
         "structured_match_count": 0,
         "text_candidate_count": 10,
         "expected_source_hits": [],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [],
         "relevant_text_candidate_count": 0,
         "text_candidate_count_not_in_scoped_source_set": null,
-        "serialized_answer_bytes": 26420
+        "serialized_answer_bytes": 33589
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
@@ -1073,12 +1176,17 @@
           "03_FORMALIZATION/D0/Geometry/ArchivePhaseShift.lean",
           "03_FORMALIZATION/D0/Topology/ArchiveShiftTopology.lean"
         ],
+        "expected_source_owner_links": [],
+        "expected_sources_without_direct_owner_link": [
+          "03_FORMALIZATION/D0/Geometry/ArchivePhaseShift.lean",
+          "03_FORMALIZATION/D0/Topology/ArchiveShiftTopology.lean"
+        ],
         "relevant_text_candidate_count": 2,
         "text_candidate_count_not_in_scoped_source_set": 8,
-        "serialized_answer_bytes": 18202
+        "serialized_answer_bytes": 25775
       },
       "semantic_review": {
-        "owner_correctness": "not_assessed_by_search_output",
+        "owner_correctness": "exact registered links are shown; independent owner correctness is not assessed by search output",
         "hypothesis_preservation": "not_assessed_by_search_output",
         "new_mathematics_required": "not_assessed_by_search_output"
       }
