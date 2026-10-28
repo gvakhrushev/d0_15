@@ -12051,3 +12051,67 @@ application. No formal-support locator or assembly acceptance is inferred
 from the archived source. The current moving-projector Lean theorem remains
 finite-matrix support on its declared chart; the full physical source and
 `GR_closed` remain open.
+
+### Complete finite moving-projector price and current #334 history source — 28 October 2026
+
+This increment continues the existing proof-architecture PR #402 and the
+existing scientific owner #334. It does not register a new task or change an
+assembly/claim status.
+
+The current #334 source head consumed here is
+`716387e3cb4c9ff08c44b5ac532db882ee1e394a`. Its three-commit retained-history
+delta is byte-pinned in
+[`d0_334_retained_history_full_delta_2026-10-28`](sources/d0_334_retained_history_full_delta_2026-10-28/README.md).
+The upstream proof differentiates the original multi-tick full128 return
+`K_n=C_n…C_1` with noncommuting tick operators and retains the whole
+left/right history source. Its two-tick control checks all 16,384 fine
+histories. The local replay passes 163 internal checks in ordinary and
+optimized modes, with identical output. Its 102 NumPy matrix warnings are
+preserved; this packet does not label that run warning-free.
+
+The source/result boundary remains exact: the full-history derivative is
+established for its declared original operators, but its first source
+difference against the existing geometric/all42 consumer has not been
+computed on the actual same-execution map. Its true gain, source norm and
+compatible refinement are also still open. The sufficient small-leakage
+condition is a route, not a new universal premise. No large-history heat
+replay, Lean theorem for the multi-tick source, physical admission, scientific
+acceptance or `GR_closed` is claimed.
+
+The Lean support now includes two additional finite algebra slices. The
+one-step `D0.Algebra.DirectFeedbackSource` theorem reduces the original
+polynomial return's resolvent-trace jet to `(1−2p²A)H` without assuming
+`[A,H]=0` or `A⁻¹`. The new
+`D0.Analysis.MovingProjectorBookPrice.hasDerivAt_moving_projector_book03_price`
+composes the existing thermal and feedback derivatives on one differentiable
+curve and proves the complete finite heat-plus-`−log det` source with an
+endogenous projector. With `K=[dP,P]`, `C=(1−P)UP`,
+`R=(I−zC†C)⁻¹`, and `V=(1−P)(dU−[K,U])P`, its real derivative is
+
+```text
+dB = −Re Tr(ρ (dΔ−[K,Δ])) + 2z Re Tr(R C† V),
+ρ = exp(−βΔ) / Re Tr exp(−βΔ).
+```
+
+The Lean theorem keeps fixed real `β` and `z`, Hermiticity of `Δ` at the
+evaluation point, a locally idempotent and self-adjoint projector curve, an
+actual `Δ/P/U` differentiable curve, and the feedback determinant's slit-plane
+chart explicit. It does not vary the Gram, thermal parameter, fugacity, or
+other physical costs, and it does not derive the curves from a native admitted
+execution. The formal-support table and generated `D0.All` import include both
+new modules; those locators do not accept the source claims or close the
+remaining physical application.
+
+Local checks for this increment: both changed modules pass narrow Lean builds;
+the generated-view check and `validate_repo.py` pass; `D0.All` passes 4,764
+Lake jobs with Lean 4.30.0 at source digest
+`afb5f1052f4e46b73d2ffb6753988468d53d0d5ff071b3f7e8f91915b2277d81`. The
+full build also reports existing linter warnings elsewhere in the import
+closure. The [compiled declaration inventory](sources/d0_proof_architecture_formalization_2026-10-24/reports/moving_projector_book_price_declarations_2026-10-28.json)
+records all three load-bearing declarations at that same source digest; its
+SHA-256 is `8adc0bb5767966499292a48d37e8ec057661d9fc5cd6bfd77c0fb8bc70a93948`.
+The reported axiom footprint is `Classical.choice`, `Quot.sound` and
+`propext`. `validate_repo.py` reports 889 claims, 31 assumptions, 58 aliases,
+230 formal-support rows and 953 modules in generated `D0.All`, with zero
+warnings. The retained-history source packet verifier also passes and records
+its checker warnings explicitly.
