@@ -788,9 +788,18 @@ def reconcile_kernel_sections(repo: Path, ref: str, *, pins=None,
                 raise MissingEvidence(pins.section_label + " primary review section lacks exact source/application pin")
         if git.blob(pins.source_commit, pins.source_path) != pins.source_blob:
             raise MissingEvidence(pins.section_label + " source blob mismatch at pinned commit")
-        if git.blob(snapshot, pins.source_path) != pins.source_blob:
-            raise MissingEvidence(pins.section_label + " source changed in selected snapshot")
         raw = git.data(pins.source_commit, pins.source_path)
+        current_blob = git.blob(snapshot, pins.source_path)
+        active_version = None
+        try:
+            from tools import c0_book02_version as book02_version
+        except ModuleNotFoundError:
+            import c0_book02_version as book02_version
+        if pins.source_path == book02_version.PATH and pins.source_blob == book02_version.ORIGINAL_BLOB:
+            active_version = book02_version.classify(
+                raw, pins.source_blob, git.data(snapshot, pins.source_path), current_blob)
+        elif current_blob != pins.source_blob:
+            raise MissingEvidence(pins.section_label + " source changed in selected snapshot")
         start, end = pins.section_range
         if not 0 <= start < end <= len(raw):
             raise MissingEvidence(pins.section_label + " section range is outside pinned source")
@@ -816,6 +825,11 @@ def reconcile_kernel_sections(repo: Path, ref: str, *, pins=None,
             "module_path": pins.module_path, "module_blob": pins.module_blob,
             "owner_modules": [{"module": m, "path": p, "blob": b} for m, p, b in module_pins],
         }
+        if active_version is not None:
+            # Units and byte ranges below still refer to the historical source.
+            # The corrected version is an exact mapped derivative, not acceptance
+            # or a semantic reclassification of either source version.
+            result["authority"]["active_source_version"] = active_version
         # Keep context/duplicate/open-obligation dispositions in their existing
         # owning prose instead of copying a second classification into code.
         result["context_dispositions"] = {
