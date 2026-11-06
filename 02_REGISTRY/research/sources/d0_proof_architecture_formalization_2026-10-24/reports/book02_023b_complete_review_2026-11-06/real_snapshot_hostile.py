@@ -16,6 +16,9 @@ base=args.snapshot
 root='02_REGISTRY/research/sources/d0_proof_architecture_formalization_2026-10-24/reports/book02_023b_complete_review_2026-11-06/'
 primary='02_REGISTRY/research/D0_PROOF_ARCHITECTURE_AND_FORMALIZATION.md'
 
+def require(condition, label):
+ if not condition: raise ValueError(label)
+
 def git(*args, data=None, env=None):
  return subprocess.run(['git','-C',repo,*args],input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,env=env).stdout
 
@@ -40,15 +43,15 @@ def mutated_commit(path, mode):
   return git('commit-tree',tree,'-p',base,data=b'hostile review fixture\n',env=env).decode().strip()
 
 v=view(base)
-assert len(v['units'])==30 and v['scope']['c0_acceptance_assessment']=='not_evaluated'
+require(len(v['units'])==30 and v['scope']['c0_acceptance_assessment']=='not_evaluated', 'view candidate count or acceptance status mismatch')
 r={x['atom']:x for x in v['units']}
-assert 'logically equivalent' in r['Interpretation.translate_future_observation']['statement']
-assert 'equals the actual' in r['Interpretation.translate_future_observation']['historical_statement']
-assert r['Interpretation.verifiedRun_image']['reviewed_proof_dependency']['declaration'].endswith('verifiedStateImageEquiv_representedState')
-assert all(x['semantic_acceptance']=='pending_independent_review' for x in v['units'])
-assert [x['check'] for x in v['issues']]==['current_compiled_evidence']
+require('logically equivalent' in r['Interpretation.translate_future_observation']['statement'], 'active observation correction missing')
+require('equals the actual' in r['Interpretation.translate_future_observation']['historical_statement'], 'historical observation statement missing')
+require(r['Interpretation.verifiedRun_image']['reviewed_proof_dependency']['declaration'].endswith('verifiedStateImageEquiv_representedState'), 'reviewed proof dependency missing')
+require(all(x['semantic_acceptance']=='pending_independent_review' for x in v['units']), 'unexpected semantic acceptance')
+require([x['check'] for x in v['issues']]==['current_compiled_evidence'], 'expected unresolved compiled evidence mismatch')
 print('PASS actual view: 30 candidates, corrections, unresolved historical inventory, no acceptance')
 for path, mode in [(root+'SUMMARY_RU.md','modify'),(root+'SUMMARY_RU.md','delete'),(root+'d0-book02-represented-emptyword.lean','modify'),(primary,'pointer')]:
  ref=mutated_commit(path,mode); v=view(ref)
- assert v['checks']['source_and_primary']['state']=='unresolved' and not v['units'], (mode,v['issues'])
+ require(v['checks']['source_and_primary']['state']=='unresolved' and not v['units'], 'hostile snapshot accepted: '+mode+' '+str(v['issues']))
  print('PASS rejects',path,mode, v['checks']['source_and_primary']['reason'])
