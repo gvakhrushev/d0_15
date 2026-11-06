@@ -1,0 +1,29 @@
+{
+  "status": "not_proved",
+  "reason": "rss_guard",
+  "exit_code": -15,
+  "wall_seconds": 23.23,
+  "preflight": {
+    "psutil_version": "5.9.8",
+    "psutil_available_bytes": 4363386880,
+    "mach": {
+      "free_count_includes_speculative": 5996,
+      "inactive_count": 260324,
+      "page_bytes": 16384,
+      "available_bytes": 4363386880
+    },
+    "disk_free_bytes": 1991659520,
+    "other_lean_processes": [],
+    "min_start_bytes": 4294967296,
+    "runtime_min_available_bytes": 1073741824,
+    "max_process_tree_rss_bytes": 3221225472,
+    "limit_scope": "sampled process-tree RSS, Lean -M; not an OS job hard limit"
+  },
+  "peak_sampled_rss_bytes": 3247505408,
+  "minimum_sampled_psutil_available_bytes": 3035332608,
+  "inputs_unchanged": true,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "olean_sha256": null,
+  "boundary": "external scratch; same cached dependencies; native_decide trust; no physical selection",
+  "equality_source_sha256": "256e6fdc53721ea06ce557168f12891bde7c1cb5e043da63276ba86fa59080a8"
+}

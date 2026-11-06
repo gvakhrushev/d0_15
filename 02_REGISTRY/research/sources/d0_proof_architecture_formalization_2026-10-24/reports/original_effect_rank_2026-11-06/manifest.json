@@ -1,0 +1,42 @@
+{
+  "schema": "d0-original-effect-rank-capsule-candidate-v1",
+  "input_snapshot": "294b388dcd2a6e07b88c621ded89d48c8229804e",
+  "source_pins": {
+    "03_FORMALIZATION/D0/Algebra/OriginalBookResidueWords.lean": {
+      "blob": "914e354436aa0d412593b4b69907f0cf1d733b70",
+      "sha256": "db71324591cc29691ff9c81e12bfa05a0f7d425cc76ecfe51e41f3249e06ab04"
+    },
+    "03_FORMALIZATION/D0/Algebra/OriginalBookResidueJuliaPairs.lean": {
+      "blob": "17c5afa03b03d5e0c4fbb381cda6b9a5f575a823",
+      "sha256": "474903a568a4d3dfacaec58b2d18ceb91abccc84e8e7a4f9edf9018f64ca62a5"
+    },
+    "03_FORMALIZATION/D0/Algebra/OriginalBookEffectSpanCertificate.lean": {
+      "blob": "59cd377afc6fd37d27b8fad940504ff062678868",
+      "sha256": "6aa0b54fce1c3b927853d5c27e45914f098405cbbc98dee7ad8a295b4e9be74c"
+    },
+    "02_REGISTRY/research/sources/d0_proof_architecture_formalization_2026-10-24/reports/original_future_selector_1009_2026-11-05/histories.canonical.json": {
+      "blob": "1813434386bdba0f65e8e00385a4e237355a38de",
+      "sha256": "7da6c5e307a8afac819f4096a8c173576b2498f9faede3e316ec21e7b0485e3a"
+    },
+    "02_REGISTRY/research/sources/d0_proof_architecture_formalization_2026-10-24/reports/saved_future_matrix_all_rows_2026-11-05/SavedFutureMatrixAllRows.lean": {
+      "blob": "2d5b38b17621e1b36e490f1bcba2aedf5cbd2ac2",
+      "sha256": "353879d776b8275e2bdf9244b621373c882bc27af0b1c6548349c5c80ddef5d0"
+    },
+    "02_REGISTRY/research/sources/d0_proof_architecture_formalization_2026-10-24/reports/saved_future_matrix_determinant_2026-11-05/SavedFutureMatrixDeterminant.lean": {
+      "blob": "8c93949c112e86a77c7618b3fb5d6a75fdf7497a",
+      "sha256": "e2e5d41317c6bece4ac1d74ff7155573ec6992b25c02e9f1a07f314d698f86b5"
+    }
+  },
+  "capsule_files": {
+    "CanonicalInputs.lean": "b860e53f1ca49918c93e0f82285345cc9fb902ae041989be400e255952c9e96e",
+    "coordinates.canonical.json": "e3ef3fb01a6ae687948466d1be79b272b4470c263318c817abf286856c760da2",
+    "Equality.lean": "256e6fdc53721ea06ce557168f12891bde7c1cb5e043da63276ba86fa59080a8",
+    "FinalCertificate.lean": "221f8fff7c141aabeb72fa294e5a42bcd03081fcf697d8263269d0999d98c80f",
+    "reify_inputs.py": "fb7d2651c0f9006e9f454b436e5921f50df6fae6398ed67f03f46a8c8cd7c833"
+  },
+  "generated_saved_a_sha256": "71b946cf358e3de6b6b7ecafca0e8d2c4b72132e5c93addbb757c7d0cad216a5",
+  "rewritten_determinant_sha256": "d7965115b7b8228cd9141f61437d394230fff2afa5de0dd705feccaaccad4965",
+  "status": "candidate_not_proved",
+  "native_decide_trust": "native computation adds explicit Lean axioms; no kernel-only claim",
+  "GR_closed": false
+}
