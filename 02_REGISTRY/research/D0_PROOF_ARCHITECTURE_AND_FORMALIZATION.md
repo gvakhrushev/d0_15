@@ -18230,3 +18230,10 @@ historical candidate JSON and its pins remain unchanged. The review's stated
 independence limits and remaining physical/Book01 obligations apply; this
 is a proposed bounded classification, not CONTROL acceptance or a global C0
 denominator.
+
+A [fresh independent second reading](sources/d0_proof_architecture_formalization_2026-10-24/reports/book02_023b_complete_review_2026-11-06/SECOND_READER.md)
+accepted the 30 corrected source-keyed statements as a complete classification
+of the specific active Book02 §02.3b at `e9a3a87dd`. This includes the scope
+and exclusions outside the mathematical spans. The decision covers this
+section only. Compiled evidence and the full C0 denominator retain their
+separate review requirements.
