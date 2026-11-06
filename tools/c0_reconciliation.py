@@ -743,6 +743,17 @@ BOOK02_REVIEW_SHA256 = "5163ffef52bf71dfe64820d33c5e94b874fa2e0c2ddba9381eea8217
 BOOK02_REVIEW_BASE = "a358e91e764655b16082bf7e6161a79df96a24a6"
 BOOK02_CONTROL = "d0-book02-represented-emptyword.lean"
 BOOK02_CONTROL_SHA256 = "9bb93ff0f4dd5d5a4b194cac1214ea85f19c978fc64d06cb0b773b5d47c67b38"
+BOOK02_SECOND_READER = BOOK02_REVIEW_DIR + "SECOND_READER.md"
+BOOK02_SECOND_READER_COMMIT = "294b388dcd2a6e07b88c621ded89d48c8229804e"
+BOOK02_REVIEWED_SNAPSHOT = "e9a3a87dd0ce46e74e4a41fcfad26e98e7e0fe39"
+BOOK02_SECOND_READER_BLOB = "ef867ec9dfdcb232f5862718e35e9790ed65d65d"
+BOOK02_SECOND_READER_SHA256 = "b35c67c70dd96f67d37e0bf33b763b17b4bce36a50a44f4fa6e090742ad29bc6"
+BOOK02_SECOND_READER_PARAGRAPH = """A [fresh independent second reading](sources/d0_proof_architecture_formalization_2026-10-24/reports/book02_023b_complete_review_2026-11-06/SECOND_READER.md)
+accepted the 30 corrected source-keyed statements as a complete classification
+of the specific active Book02 §02.3b at `e9a3a87dd`. This includes the scope
+and exclusions outside the mathematical spans. The decision covers this
+section only. Compiled evidence and the full C0 denominator retain their
+separate review requirements."""
 
 
 def book02_reviewed_corrections(git, snapshot, pins, primary, active_version, units):
@@ -801,6 +812,64 @@ def book02_reviewed_corrections(git, snapshot, pins, primary, active_version, un
             not isinstance(fixes[run].get("role"), str) or not fixes[run]["role"]):
         raise MissingEvidence("Book02 corrections do not match historical candidates")
     return fixes
+
+def book02_second_reader_applies(git, snapshot, pins):
+    """The decision applies only to descendants of its exact review commit."""
+    if pins != KernelSectionPins():
+        return False
+    try:
+        git.raw(BOOK02_SECOND_READER_COMMIT, "commit")
+        return (git.git("merge-base", BOOK02_SECOND_READER_COMMIT, snapshot)
+                .decode("ascii").strip() == BOOK02_SECOND_READER_COMMIT)
+    except MissingEvidence:
+        # An unavailable decision or unrelated history cannot support acceptance.
+        return False
+
+
+def book02_second_reader(git, snapshot, source, primary):
+    """Verify the exact decision and its dependencies, not its soundness."""
+    if (source["active_version"] is None or
+            source["active_version"].get("version") != "corrected" or
+            source["corrections"] is None or len(source["units"]) != 30):
+        raise MissingEvidence("second reader requires the reviewed 30 corrected Book02 records")
+    if primary.count(BOOK02_SECOND_READER_PARAGRAPH) != 1:
+        raise MissingEvidence("second reader primary decision missing or changed")
+    if (git.blob(snapshot, BOOK02_SECOND_READER) != BOOK02_SECOND_READER_BLOB or
+            hashlib.sha256(git.data(snapshot, BOOK02_SECOND_READER)).hexdigest()
+            != BOOK02_SECOND_READER_SHA256):
+        raise MissingEvidence("second reader decision bytes mismatch")
+
+    # The reviewed source-level comparison used the owner and its actual D0
+    # imports. Preserve their bytes and the Lean package inputs; unrelated new
+    # modules need not invalidate the decision. This is not a build replay.
+    pending = ["D0.Foundation.TheoryTransfer"]
+    seen = set()
+    while pending:
+        module = pending.pop()
+        if module in seen:
+            continue
+        seen.add(module)
+        path = "03_FORMALIZATION/" + module.replace(".", "/") + ".lean"
+        if git.blob(snapshot, path) != git.blob(BOOK02_REVIEWED_SNAPSHOT, path):
+            raise MissingEvidence("second reader Lean dependency changed: " + module)
+        raw = git.data(BOOK02_REVIEWED_SNAPSHOT, path).decode("utf-8")
+        pending.extend(re.findall(r"(?m)^import (D0\.[A-Za-z0-9_.]+)", raw))
+    for path in ("03_FORMALIZATION/lean-toolchain", "03_FORMALIZATION/lakefile.lean",
+                 "03_FORMALIZATION/lake-manifest.json"):
+        if git.blob(snapshot, path) != git.blob(BOOK02_REVIEWED_SNAPSHOT, path):
+            raise MissingEvidence("second reader Lean package input changed: " + path)
+    return {
+        "state": "accepted_bounded_section_classification",
+        "section": "Book02 §02.3b", "active_source_blob": "77d67c6fc1c14a08e2a3475843be745c27e57637",
+        "active_section_range": [12086, 15810], "records": 30,
+        "reviewed_snapshot": BOOK02_REVIEWED_SNAPSHOT,
+        "decision_commit": BOOK02_SECOND_READER_COMMIT, "path": BOOK02_SECOND_READER,
+        "blob": BOOK02_SECOND_READER_BLOB, "sha256": BOOK02_SECOND_READER_SHA256,
+        "lean_modules_checked": len(seen),
+        "scope": "section classification only; no global C0 or physical/application acceptance",
+        "verification": "exact tracked evidence and dependency bytes; no semantic or build replay",
+    }
+
 
 def reconcile_kernel_sections(repo: Path, ref: str, *, pins=None,
                               inventory_path=None, inventory_sha256=None) -> dict:
@@ -967,6 +1036,18 @@ def reconcile_kernel_sections(repo: Path, ref: str, *, pins=None,
 
     step("existing_application", application)
 
+    if book02_second_reader_applies(git, snapshot, pins):
+        def second_reader():
+            decision = book02_second_reader(git, snapshot, data["source_and_primary"],
+                                            git.data(snapshot, PRIMARY).decode("utf-8"))
+            result["authority"]["section_classification_review"] = decision
+            return decision
+        step("section_classification_review", second_reader,
+             dependencies=("source_and_primary", "existing_application"))
+        if "section_classification_review" in data:
+            result["checks"]["section_classification_review"]["state"] = (
+                "pinned_review_decision_reported_not_replayed")
+
     def inventory():
         units = data["source_and_primary"]["units"]
         if bool(inventory_path) != bool(inventory_sha256):
@@ -1128,6 +1209,9 @@ def reconcile_kernel_sections(repo: Path, ref: str, *, pins=None,
                         "contains_correction": (a < book02_version.OFFSET + len(book02_version.ORIGINAL)
                                                 and b > book02_version.OFFSET),
                     }
+            if "section_classification_review" in data:
+                row["classification_state"] = "accepted_as_part_of_bounded_section_classification"
+                row["semantic_acceptance"] = "source_correspondence_reviewed_applications_not_accepted"
             result["units"].append(row)
     result["interpretation"] = (
         f"This is a proposed finite {pins.section_label} atomization, not the C0 denominator. Shared source ranges "
@@ -1136,6 +1220,14 @@ def reconcile_kernel_sections(repo: Path, ref: str, *, pins=None,
         "these source classifications. All unselected slices and full C0 acceptance remain unresolved. Exact reported "
         "compiled signatures do not establish semantic correspondence or replay the build."
     )
+    if "section_classification_review" in data:
+        result["interpretation"] = (
+            "The independent second reading accepts the corrected Book02 section classification only. "
+            "Shared source ranges are evidence for distinct assertions, not disjoint byte units. "
+            "Existing application metadata, compiled evidence, unselected slices and the global C0 "
+            "denominator retain their separate assessments; no physical or application acceptance "
+            "or build replay follows."
+        )
     return result
 
 

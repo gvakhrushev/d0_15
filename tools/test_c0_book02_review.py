@@ -84,5 +84,84 @@ class ReviewCorrectionTests(unittest.TestCase):
         self.assertIsNone(self.run_overlay(pins=c0.BOOK01_PINS))
         self.assertIsNone(self.run_overlay(pins=c0.BOOK01_0116_PINS))
 
+class FakeDecisionGit:
+    def __init__(self):
+        self.common = c0.BOOK02_SECOND_READER_COMMIT
+        self.bad_path = None
+        self.delete_report = False
+        self.report = (ROOT / c0.BOOK02_SECOND_READER).read_bytes()
+
+    def raw(self, oid, kind):
+        if oid != c0.BOOK02_SECOND_READER_COMMIT or kind != 'commit':
+            raise c0.MissingEvidence('missing decision')
+        return b'review commit'
+
+    def git(self, *args):
+        if args != ('merge-base', c0.BOOK02_SECOND_READER_COMMIT, 'snapshot'):
+            raise AssertionError(args)
+        return (self.common + '\n').encode()
+
+    def blob(self, ref, path):
+        if path == c0.BOOK02_SECOND_READER:
+            if self.delete_report:
+                raise c0.MissingEvidence('missing decision report')
+            return c0.BOOK02_SECOND_READER_BLOB
+        if ref == 'snapshot' and path == self.bad_path:
+            return 'changed'
+        return 'same'
+
+    def data(self, ref, path):
+        if path == c0.BOOK02_SECOND_READER:
+            if self.delete_report:
+                raise c0.MissingEvidence('missing decision report')
+            return self.report
+        return (ROOT / path).read_bytes()
+
+
+class SecondReaderTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.primary = (ROOT / c0.PRIMARY).read_text()
+        cls.source = {'active_version': {'version': 'corrected'},
+                      'corrections': {'obs': {}, 'run': {}},
+                      'units': [{} for _ in range(30)]}
+
+    def test_decision_applies_only_to_its_descendant_and_section(self):
+        git = FakeDecisionGit()
+        self.assertTrue(c0.book02_second_reader_applies(git, 'snapshot', c0.KernelSectionPins()))
+        git.common = 'an older common commit'
+        self.assertFalse(c0.book02_second_reader_applies(git, 'snapshot', c0.KernelSectionPins()))
+        git.common = c0.BOOK02_SECOND_READER_COMMIT
+        self.assertFalse(c0.book02_second_reader_applies(git, 'snapshot', c0.BOOK01_PINS))
+        self.assertFalse(c0.book02_second_reader_applies(git, 'snapshot',
+                         replace(c0.KernelSectionPins(), units_sha256='f' * 64)))
+        self.assertFalse(c0.book02_second_reader_applies(git, 'snapshot',
+                         replace(c0.KernelSectionPins(), source_blob='f' * 40)))
+
+    def test_exact_bounded_acceptance_and_application_boundary(self):
+        result = c0.book02_second_reader(FakeDecisionGit(), 'snapshot', self.source, self.primary)
+        self.assertEqual(result['state'], 'accepted_bounded_section_classification')
+        self.assertEqual(result['records'], 30)
+        self.assertIn('no global C0 or physical/application acceptance', result['scope'])
+        self.assertIn('no semantic or build replay', result['verification'])
+        self.assertEqual(result['lean_modules_checked'], 20)
+
+    def test_decision_and_scope_substitutions_fail_closed(self):
+        for change in ('report', 'deleted', 'primary', 'lean', 'package', 'source', 'count'):
+            with self.subTest(change=change):
+                git = FakeDecisionGit()
+                primary = self.primary
+                source = dict(self.source)
+                if change == 'report': git.report += b'hostile'
+                if change == 'deleted': git.delete_report = True
+                if change == 'primary': primary = primary.replace(c0.BOOK02_SECOND_READER_PARAGRAPH, 'removed')
+                if change == 'lean': git.bad_path = '03_FORMALIZATION/D0/Foundation/FutureExecution.lean'
+                if change == 'package': git.bad_path = '03_FORMALIZATION/lake-manifest.json'
+                if change == 'source': source['active_version'] = {'version': 'historical'}
+                if change == 'count': source['units'] = [{} for _ in range(29)]
+                with self.assertRaises(c0.MissingEvidence):
+                    c0.book02_second_reader(git, 'snapshot', source, primary)
+
+
 if __name__ == '__main__':
     unittest.main()
