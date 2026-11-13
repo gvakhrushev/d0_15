@@ -1,0 +1,167 @@
+{
+  "schema": "d0-agent-preparation/1",
+  "prepared_date": "2026-11-13",
+  "repository_url": "https://github.com/gvakhrushev/d0_15.git",
+  "refs": {
+    "main": {
+      "sha": "8b94198c8dfbdf5983ad0b350b058fb30bb68a54",
+      "remote_ref": "refs/heads/main"
+    },
+    "research_334": {
+      "sha": "dc411daf01f697ec85dd22f28bfe124171796645",
+      "remote_ref": "refs/pull/334/head"
+    },
+    "formal_402": {
+      "sha": "e9a3a87dd0ce46e74e4a41fcfad26e98e7e0fe39",
+      "remote_ref": "refs/pull/402/head"
+    }
+  },
+  "sources": [
+    {
+      "id": "entry_contract",
+      "ref": "main",
+      "path": "AGENTS.md"
+    },
+    {
+      "id": "work_rules",
+      "ref": "main",
+      "path": "00_WORK/README.md"
+    },
+    {
+      "id": "assembly_guide",
+      "ref": "main",
+      "path": "02_REGISTRY/gr_assembly/README.md"
+    },
+    {
+      "id": "assembly_contract",
+      "ref": "main",
+      "path": "02_REGISTRY/gr_assembly/contract.json"
+    },
+    {
+      "id": "positive_case",
+      "ref": "main",
+      "path": "02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md"
+    },
+    {
+      "id": "architectural_objective",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md",
+      "start_line": 379,
+      "end_line": 461
+    },
+    {
+      "id": "book00",
+      "ref": "research_334",
+      "path": "01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md"
+    },
+    {
+      "id": "book03",
+      "ref": "research_334",
+      "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+    },
+    {
+      "id": "native_contract",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md"
+    },
+    {
+      "id": "lc9",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 151310,
+      "end_line": 151365
+    },
+    {
+      "id": "cd13",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 151795,
+      "end_line": 151930
+    },
+    {
+      "id": "correction_7fu",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 156244,
+      "end_line": 156381
+    },
+    {
+      "id": "record_7fv",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 156383,
+      "end_line": 157208
+    },
+    {
+      "id": "work_7fw",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 157209,
+      "end_line": 157767
+    },
+    {
+      "id": "parry_7fx",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 157768,
+      "end_line": 158773
+    },
+    {
+      "id": "repeat_7fy",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 158774,
+      "end_line": 159913
+    },
+    {
+      "id": "thermal_7fz",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 159914,
+      "end_line": 161558
+    },
+    {
+      "id": "theory_transfer",
+      "ref": "formal_402",
+      "path": "03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean"
+    },
+    {
+      "id": "prospective_execution",
+      "ref": "research_334",
+      "path": "03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean"
+    },
+    {
+      "id": "parry_price_review",
+      "ref": "formal_402",
+      "path": "02_REGISTRY/research/sources/d0_validated_parry_price_2026-11-06/README.md"
+    },
+    {
+      "id": "clock_formal_scope",
+      "ref": "formal_402",
+      "path": "02_REGISTRY/research/sources/d0_growing_clock_stages_2026-11-05/README.md"
+    },
+    {
+      "id": "h1_admission_domain",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 150884,
+      "end_line": 151309
+    },
+    {
+      "id": "h1_literal_word",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 153164,
+      "end_line": 153528
+    },
+    {
+      "id": "h1_original_cut",
+      "ref": "research_334",
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "start_line": 171556,
+      "end_line": 171609
+    }
+  ],
+  "scientific_status": "Input snapshot only; research_334 and formal_402 are published Drafts, not main acceptance. Physical C remains open under section 7fu.",
+  "source_priority": "For the current scientific conclusion use the explicit section 7fu correction plus later scoped sections 7fv–7fz. File order and optimistic historical titles do not supersede that correction."
+}
