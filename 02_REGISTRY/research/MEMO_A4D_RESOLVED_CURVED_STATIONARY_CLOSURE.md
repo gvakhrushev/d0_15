@@ -3299,3 +3299,20 @@ That is one root in `(-∞,-2)`, three in `(-2,-1/2)`, eight in `(s-,s+)`, three
 Certificate:
 `02_REGISTRY/research/sources/a4d_rational_segment_solder_hessian/real_root_check.py`.
 It exits 0 with 61 PASS lines. Candidate only.
+
+## 9.41. One-boost nodewise frame control (partial)
+
+For the earlier naked-star one-boost `L=2` background, a new exact standard-
+library certificate verifies one 16-site lower frame `C`, a nonuniform shear
+and a second nonuniform `SL(2,Q)` frame. All three mixed systems have rank 116
+and force `row(A_x) ⊆ row(C_x)`. More strongly, the first frame retains this
+property for **every `SL(2,C)` frame change at the origin**, with the other
+15 sites fixed. Polynomial-minor interpolation and exact exceptional-branch
+gcd checks justify the whole group, rather than extrapolating sampled ranks.
+An independent one-parameter shear proof is retained. The two nonconstant frame changes can alter
+the mixed kernel itself: the stacked ranks are 122 and 128 respectively.
+
+The complete proof, input pin, source comparison and runnable checker are in
+[A4D one-boost nodewise SL2 control](A4D_ONE_BOOST_NODEWISE_SL2_CONTROL_2026_11_28.md).
+This is not yet a simultaneous arbitrary-node `SL(2)` theorem, a no-go on all
+admissible lower frames, or closure of the selected four-channel action.
