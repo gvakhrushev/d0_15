@@ -31,6 +31,31 @@ zero. The certificate also constructs an `A` in the initial kernel which
 fails the sheared equations. Accordingly, invariance of the lower 2-plane or
 of `C_2 ∧ C_3` alone does not prove the desired general no-go.
 
+## A global reduction for all 16 independent frames
+
+For this same fixed lower-frame field, the
+[`a4d_one_boost_all_node_sl2_rank_reduction.py`](certificates/a4d_one_boost_all_node_sl2_rank_reduction.py)
+proves a result for **all** simultaneous, independent `g_x ∈ SL(2,C)`. Write
+`A_x[a]=u_x[a,2] C_x[2]+u_x[a,3] C_x[3]` on the plane-containment subspace.
+Then `A_x[a] ∧ C_x[2]=−u_x[a,3] W_x` and
+`A_x[a] ∧ C_x[3]=u_x[a,2] W_x`, where `W_x=C_x[2]∧C_x[3]` is unchanged
+by every `g_x`. The resulting 256×64 mixed operator has exact rank 52;
+the 64 independent rows of `L` define the containment subspace. Consequently
+
+`rank [M(g);L] = 64+52 = 116` for every `(g_x) ∈ SL(2,C)^16`.
+
+It follows that containment holds **if and only if** `rank M(g)=116`.
+The exact rank at the identity is 116, so a 116×116 minor is a nonzero
+polynomial on `SL(2,C)^16`. The desired degeneracy therefore holds on a
+nonempty Zariski-open set, including the identity; the product group is
+irreducible, so this set is dense. This is a generic all-node result, not a
+proof for its exceptional algebraic complement. The smallest remaining
+obligation on this frame orbit is to exclude a simultaneous-node rank drop
+`rank M(g)<116`, or exhibit one. `E_v=0` and `boost(0,1)=0` are preserved
+on the orbit by the local linearity and transverse-wedge invariance.
+
+Run `python3 -B -O 02_REGISTRY/research/certificates/a4d_one_boost_all_node_sl2_rank_reduction.py`.
+
 ## Every SL(2,C) frame change at one node
 
 For this same `C`, fix the other 15 sites and allow **every**
