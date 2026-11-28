@@ -3176,7 +3176,7 @@ It exits 0. Candidate only.
 
 Status of this section: **candidate**, pre-skeptic. No registry row was edited. This is not a DEF-0.2.2 forcing: nothing here is reduced to an exogenous parameter, and the word "forced" is not claimed. The skeptic pass was not run, because this continuation cannot spawn one. The task stays `IN_PROGRESS`. L=3 stays unopened. No coefficient, temperature, or action is chosen.
 
-**Pre-flight.** The skill paths `03_THEORY_MAP/`, `09_LEAN_FORMALIZATION/`, `05_CERTS/`, and `_TASKS_CENTER_ATTACK/` are absent in this checkout. Substitute greps of `02_REGISTRY/claims.csv`, `03_FORMALIZATION/`, and the research memos find no owner of a real-root count for this cofactor. The only owner is §9.39, which stops at the rational points and leaves the real roots open. This section does not recompute that rational classification.
+**Pre-flight.** The historical theory-map, Lean, certificate and attack-task directories are absent in this checkout. Searches of `02_REGISTRY/claims.csv`, `03_FORMALIZATION/`, and the research memos find no owner of a real-root count for this cofactor. The only owner is §9.39, which stops at the rational points and leaves the real roots open. This section does not recompute that rational classification.
 
 **Claim.** On the one Cayley segment of §9.39, the primitive cofactor `q` has exactly 18 distinct real roots. Each is simple. None lies on a chart wall. Each lies in an explicit rational open interval on which all four Cayley charts stay open, and that interval contains no other root of `q`. These are zeros of `det H` on this segment. They are not stationary witnesses.
 
