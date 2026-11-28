@@ -3311,6 +3311,11 @@ property for **every `SL(2,C)` frame change at the origin**, with the other
 gcd checks justify the whole group, rather than extrapolating sampled ranks.
 An independent one-parameter shear proof is retained. The two nonconstant frame changes can alter
 the mixed kernel itself: the stacked ranks are 122 and 128 respectively.
+For arbitrary independent nodewise frames of this same explicit `C`, the
+augmented matrix `[M;L]` has constant rank 116; hence containment holds on
+a nonempty Zariski-open set of the complete 16-node `SL(2,C)` orbit. The
+only remaining rank question on that orbit is its exceptional locus where
+`rank M<116`.
 
 The complete proof, input pin, source comparison and runnable checker are in
 [A4D one-boost nodewise SL2 control](A4D_ONE_BOOST_NODEWISE_SL2_CONTROL_2026_11_28.md).
