@@ -9,6 +9,9 @@ Base: `main`
 Branch: `exp/a4d-joint-response-decoupling-microstructure`  
 Primary artifact: `02_REGISTRY/research/MEMO_A4D_JOINT_RESPONSE_DECOUPLING_MICROSTRUCTURE.md`  
 Execution: `GitHub-first`
+Assembly: `EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE`
+Assembly-Carrier: `native-programme-v1`
+Assembly-Slot: `constitutive`
 
 ## Why delegated
 
@@ -17,6 +20,30 @@ The exact curved nongauge joint-vacuum family in merged #232 destroys connection
 ## Runtime / collision gate
 
 Before starting, use current `main`, confirm this row is still `PLANNED`, and search open PRs for this exact task ID. Continue an existing execution if one exists; do not create a duplicate. Pin the launch SHA and the current merged/live state and head of every cited input. Do not recompute delegated results except for narrow consistency checks that the response argument needs.
+
+## Current stopped-minimum source extension — 20 October 2026
+
+The [all-cost native stopped theorem](../../02_REGISTRY/research/A4D_NATIVE_STOPPED_MINIMUM_TO_J2_SOURCE_2026_10_20.md)
+removes the upper bound on fixed prefix cost and the exact-unit Golden-cost
+condition: every T >= 5, ell >= 1 minimum retains a nonzero original DJ2
+multiplier. A genuine local minimum of actual complete-record branches in
+the full field space requires DJ2 = 0, including ties. Conditional work,
+failed attempts and the corrected upstream finite-cap source are retained.
+The compulsory task, Book Info and complete native price/admission remain
+open. This stays within the existing native-realization owner and does not
+promote lifecycle, assembly, physical GR or raw216.
+
+## Current bounded complete-price application — 20 October 2026
+
+Continue the existing #334 execution through the
+[complete-record Info/price synthesis](../../02_REGISTRY/research/A4D_NATIVE_COMPLETE_RECORD_INFO_PRICE_SELECTION_2026_10_20.md).
+It consumes the owned full128 C1 history and recovered clock/source packet,
+solves the specified coherent-record limiting price and supplied binary-task
+paid horizon, and isolates the actual missing Info/task/payment definition.
+Independent analytical review and immutable targeted replay accompany the
+result. This native-realization application retains the all40+2 source,
+nonuniform carrier, full-price/admission and common-refinement premises;
+it does not retire this owner or promote physical GR/raw216.
 
 ## Objective
 
@@ -60,3 +87,44 @@ Start from current `main`; run `python tools/task_lifecycle.py start EXP-A4D-JOI
 ## Chat handoff
 
 Return the execution PR number, the exact theorem/no-go verdict, the validated response norm and source convention, the certificate/guard results, and the single smallest remaining blocker if the target is not closed.
+
+
+### 20 October: actual primary-carrier field-minimum exclusion and prospective price graph
+
+Phase: native realization / final composition, existing constitutive slot,
+native-programme-v1 and Draft #334. Input: published63221d4f, original
+all40+2 Brinkmann/CAR proof, whole-J2 cleanup, immutable all-cost stopped
+source, adaptive envelope and ProspectiveExecution. No new task or
+physical GR claim.
+
+Precise parent substitution: the field-minimum premise left by the
+stopped-minimality-to-source theorem is excluded on the actual primary
+open carrier. A buffered off-shell H/Cartan family keeps the complete
+configured stopped record and price constant, but its full normal
+coframe row changes by 2 a_J,h s/h^3. An original coframe variation
+produces a strict cubic decrease of the all-launch price. The same
+constant-family argument excludes every C1 completion preserving a
+nonzero whole-family DJ2 source and the fixed a_h,b_h all40 source target.
+Every active implementation is nonetheless optimal at nearby
+non-Einstein fields, for all fixed T>=5,ell>=1.
+
+The primary artifact is A4D_NATIVE_JOINT_FIELD_MINIMUM_EXCLUSION_2026_10_20.md;
+the disjoint packet is sources/d0_native_joint_field_minimum_2026-10-20.
+Its source convention retains every original16+24+2 variation, true
+weights, oldRIGHT, reference, failed attempts, work and fixed paid clocks.
+The positive stationary family is unchanged. Actual D0 field-writing
+admission is not inferred from fixed boundary field data.
+
+Corrected consumer: derive the same-initial-state reachable field-and-price
+graph or native stationary/constraint law. A sufficient exact/limiting
+price-graph bridge and its restricted tangent/source equation are proved.
+A finite Q8 Info comparison supplies a distinct exact detector-noise
+first jet; both stated readings preserve the stationary source for the
+literal paid implementation, without selecting physical Book03 Info.
+
+Validation: direct original six-face mixed witness and inverse-metric
+matter calculation, exact compact-support/Golden/price-graph controls,
+bounded quantum conditional-entropy controls, two independent analytical
+reviews and a read-only pinned replay entrypoint. Historical all40,
+continuum and Lean suites are consumed unchanged. Physical complete
+Book selection, reachable variations, refinement and raw216 stay open.

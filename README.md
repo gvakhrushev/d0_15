@@ -1,10 +1,155 @@
 # D0 — Finite Verification Theory
 
+## Current objective: close the D0 foundation through general relativity
+
+D0 begins with the operational functions required for verification:
+distinction, retained records, access and independent comparison without
+an obligatory external catalogue. The programme constructs mathematical
+realizations of that kernel, proves their interpretation and transfer
+maps, and composes them into physical theories. **General relativity is
+the first complete physical specialization to finish.** Its full native
+action, admissible variations and universal refinement remain open.
+
+**Current focus (22 October):** [work backwards from the exact solution,
+then prove the physical composition forwards](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#source-composition-first-backward-search-and-forward-proof).
+The priority is one complete admitted execution whose full field source,
+including preparation, retained information and clock/work, consumes the
+existing nonlinear solution or a compatible residual-continuation theorem.
+Faithful physical realization can use a proved source equivalence or controlled
+remainder; it does not require uniqueness of all microscopic actions. Keep the
+actual source gain, independent internal equations and refinement norm. Reuse
+the successful exact coupled-equation, same-carrier and invariant methods;
+measure progress by a proved substitution or a concrete changed route.
+First curved realization, uniform refinement and universal GR remain distinct
+conclusions with their own hypotheses.
+
+**Current synthesis:** [one composed route from actual records to geometry,
+complete price and gravitational response](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md).
+The results now do more than coexist: the native CAR readout reconstructs
+the primary metric and curvature; original Julia odds reconstruct its
+soldered geometric density; full compiler/clock histories determine
+explicit remaining price sources; and the field-writer invariant tests
+whether those observable fields are reachable by the proposed process.
+The synthesis states which output supplies each next premise and which
+physical identifications still require proof.
+
+| Part of the same argument | Result already available | Application still to establish |
+|---|---|---|
+| Verification kernel and theory interpretation | [VerificationCore / TheoryTransfer composition](02_REGISTRY/research/D0_FOUNDATION_THEORY_TRANSFER_COMPOSITION_2026_10_20.md): admitted future distinctions, finite-word/readout commutation and faithful common empirical image | Supply the actual physical interpretation and any claimed all-native context coverage |
+| Operational geometry | [Quantitative native recovery](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/OPERATIONAL_CURVATURE_RECOVERY.md): five macroscopic sites recover the quadratic/cubic primary sector; nine recover the entire owned common-harmonic polynomial class plus its radial coefficient | Retain actual readiness, preparation, sensitivity and observation precision; observation alone does not write a different field |
+| Original geometric and material source | [Whole-family CAR/Book/causal source](02_REGISTRY/research/A4D_CAUSAL_BOOK_SOURCE_TO_EXACT_GR_SYNTHESIS_2026_10_20.md) and [original Julia all-jet readout](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/HOLONOMY_SOURCE_AND_REFINEMENT.md): the original all40 covector and geometric coframe weight are recoverable | Derive physical admission and full Book valuation on this same carrier; a classical decoder is not a free coherent compiler |
+| Complete retained execution and price | [Retained clock/complete known cost](02_REGISTRY/research/A4D_NATIVE_CLOCK_PRESSURE_AND_COMPLETE_PRICE_SYNTHESIS_2026_10_20.md), [same-history source](02_REGISTRY/research/A4D_SAME_HISTORY_PRICE_AND_SOURCE_COMPOSITION_2026_10_20.md), and [new price composition](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/FULL_PRICE_COMPOSITION.md) include aborts, work, compiler occupation and moving-source terms | Anchor absolute Book normalization and derive the complete Info, preparation, clock and work valuation; matched reference and KL have different cancellation laws |
+| Prospective choice and genuine field variations | Existing Bellman/no-detour and [stopped implementation minima](02_REGISTRY/research/A4D_NATIVE_STOPPED_MINIMUM_TO_J2_SOURCE_2026_10_20.md), the [full-field minimum exclusion](02_REGISTRY/research/A4D_NATIVE_JOINT_FIELD_MINIMUM_EXCLUSION_2026_10_20.md), and [observable writer-image distance](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/OPERATIONAL_CURVATURE_RECOVERY.md#5-observable-separation-from-the-fixed-pairing-writer-image) | Derive an admitted joint field-and-price realization or native stationary/constraint law; a fixed-field implementation optimum does not select the field |
+| Exact nonvacuum GR and recovery | [Primary positive case](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md): the configured original action has exact finite 16+24+2 roots for one fixed nonlinear sourced metric at every mesh | Identify the physically selected source with this source on the actual ambient directions, with all internal equations retained |
+| Universal gravitational response | [Golden single-step rigidity](02_REGISTRY/research/A4D_GOLDEN_DISCRETE_BLOWUP_CONDENSED_GR_2026_10_20.md), [VSI/Lovelock two-witness route](02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md), and condensed source descent | Establish their metric-only, locality, physical weight, Ward and regularity hypotheses for the same complete selected source |
+
+## First physical proof route: exact nonlinear nonvacuum GR
+
+Read the [primary positive case](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
+and the [global composition](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md)
+before proposing more gravity work. The [original all40 theorem](02_REGISTRY/gr_assembly/sources/d0_double_null_quadratic_cartan_2026-10-19/arbitrary_brinkmann_all40.md)
+and [midpoint recovery](02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md)
+already give exact interior coframe, proper-link and matter Euler roots
+of the configured Golden-J2 action at every mesh. Their fixed continuum
+metric has nonzero Ricci and Weyl curvature, a real chronological CAR
+source and second-order matter recovery. They supply the nonempty
+curved test family for the remaining physical construction.
+
+The new operational inverse uses the actual complete three-outcome law,
+including aborts. Its nine-point determinant is `3456 a^18`. On this
+stated polynomial class, curvature error is bounded by
+`(12/a² + 16R/a³ + 12R²/a⁴) E_H`, with
+`E_H <= 27 epsilon_h / (16 L_min,h)` and the actual native sensitivity
+`L_min,h` retained. It measures the radial source coefficient independently;
+the Einstein equation is not inserted into the decoder. The separate
+Julia reconstruction gives an identity of original geometric functions
+and all their existing jets. Neither result assumes that every ambient
+field variation is an admitted operation.
+
+A [further composition with the new four-copy native response](02_REGISTRY/research/A4D_NATIVE_FOUR_COPY_TO_CURVATURE_APPLICATION_2026_10_20.md)
+now supplies the live material likelihood used by this inverse on its
+declared finite-code/reference interface. It uses one fixed Golden
+programme with all aborts retained and actual gain `1/(64 Lambda_h)`.
+Known pulse calibration and the paid copy/code supply remain explicit;
+the new sensitivity is `L_h = r p² s² delta²/(64 Lambda_h rho h²)`.
+This joins a concrete amplitude-query implementation to the five/nine-site
+geometry inverse without assuming a mesh-independent signal or continuous
+physical variations of discrete geometry codes. The companion also
+consumes the newer conditional paired-price, full-record and preparation
+results, retaining their distinct source hypotheses.
+
+The complete-price calculation is now equally concrete. Removing internal
+compiler records loses `zeta_pre + alpha zeta E_N(beta q)` of entropy;
+the occupied stage term survives a matched reference. Equal Julia odds
+under one versus four paid edges can leave a price difference
+`-1020 tanh²(xi)` after subtraction of the flat constant. These are tests
+for the true complete Info/work source, not prescribed counterterms.
+The specified fixed-coordinate-pairing writer has the independently
+measurable gap `dist_Q >= |Delta H|/4 >= TV/(8L)` on the primary chart.
+Its exact escape requires moving the coordinate pairing in a genuinely
+admitted joint step. This is a conditional result for that writer.
+
+### Main integration and the next proof stage
+
+Continue existing scientific [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334).
+The global packet is a bounded main research intake with immutable source
+snapshots, independent mathematical reviews and one ordinary read-only
+certificate for thirteen new narrow groups. It preserves the prior
+[complete-price intake #395](https://github.com/gvakhrushev/d0_15/pull/395),
+[joint-field minimum intake #396](https://github.com/gvakhrushev/d0_15/pull/396),
+and parallel research. It does not close `positive_gr`, `GR_closed`,
+the original raw216 terminal, or the scientific parent.
+
+For the prospective/Julia realization route, the next application has two
+coupled physical inputs. First, derive an
+actual joint solder/pairing/link step and its complete field-and-price
+image, or an independently justified native stationary law. Second,
+test the original same-prefix Julia two-ending odds against the owned
+prospective continuation law, with **equal full continuation partition
+weights**, actual absolute price anchoring and all retained work/clock
+sources. Equal minimum continuation prices alone do not suffice.
+Use the already-computed compiler and repeat-cost differences to decide
+whether the proposed complete source descends. Once it does, the existing
+exact Einstein–matter and universal-response theorems become consumers;
+they need no new geometric census.
+
+This is one sufficient realization route. A separately justified native
+stationary/constraint law or complete-source transport can use its own proved
+inputs; it need not establish this particular Julia continuation experiment.
+Every route retains the full physical source and its independent equations.
+
+The [shared TRIZ / Golden-Beatty handoff](02_REGISTRY/research/D0_TRIZ_PHI_AGENT_HANDOFF_2026_10_20.md)
+keeps the positive loop-void and matched-reference results, the exact
+failed uncentered Beatty residual test, and the properly typed paired
+return-time question visible. TRIZ locates the precise contradiction;
+Golden/Beatty/AF/Delone results retain their actual clock and history
+roles. The [fifteen-family dependency map and all eighteen preserved leads](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md#6-where-every-major-result-enters-the-same-argument)
+show where each line is used, including leads that remain downstream or
+need their own missing map. The [full preserved strategy](02_REGISTRY/research/D0_RESEARCH_STRATEGY_RU.md)
+and [original-source intake #323](https://github.com/gvakhrushev/d0_15/pull/323)
+remain programme context.
+
+Use the [central roadmap](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#current-route-to-general-relativity),
+[AGENTS.md](AGENTS.md), [work/validation flow](00_WORK/README.md), and
+[assembly](02_REGISTRY/gr_assembly/VIEW.md). One integrator owns the common
+carrier, action, variation image, norms and refinement maps. Each next
+bounded task supplies a named missing substitution. Generic
+[primitive-word/moving-jet transfer](https://github.com/gvakhrushev/d0_15/pull/342),
+[tangent-span](https://github.com/gvakhrushev/d0_15/pull/353), and
+[foundation intake](02_REGISTRY/research/D0_FOUNDATION_MAIN_INTAKE_2026_10_20.md)
+are reusable at their stated hypotheses. Resolve existing owners with
+`python3 tools/task_dispatch.py TASK-ID`; use
+`python3 tools/gr_assembly.py puzzle prospective-native-selection`
+for the existing physical bridge. Reading these maps does not create a
+new execution or discharge a premise.
+
+---
+
 > **How can a closed finite system produce reproducible facts without an external classical observer?**
 
 D0 is a mathematical and physical research programme that inverts the traditional foundational order: instead of postulating a smooth space-time continuum, background fields, and an external measuring apparatus, D0 begins from the **operational preconditions of verifiable detection** inside a closed finite system.
 
-> **Agent / automation cold start:** this repository is `gvakhrushev/d0_15`. Before executing any `EXP-*`, `WRK-*`, or `CTRL-*` task, read [AGENTS.md](AGENTS.md) and [00_WORK/README.md](00_WORK/README.md). Durable task definitions and outputs live in GitHub; chat is dispatch/status only.
+> **Agent / automation cold start:** this repository is `gvakhrushev/d0_15`. Before executing any `EXP-*`, `WRK-*`, or `CTRL-*` task, read [AGENTS.md](AGENTS.md) and [00_WORK/README.md](00_WORK/README.md). Discuss and synthesize in chat; keep durable definitions, derivations and results in GitHub.
 
 Discrete scene structure, registration channels, and (conditionally) continuum limits are derived as consequences of this operational contract. High-energy spectra, gauge structures, and cosmological evolutions are downstream readouts, not independent starting hypotheses.
 
@@ -12,6 +157,10 @@ Discrete scene structure, registration channels, and (conditionally) continuum l
 
 ## Table of Contents
 
+- [Current objective and scientific route](#current-objective-close-the-d0-foundation-through-general-relativity)
+- [Main integration and the next proof stage](#main-integration-and-the-next-proof-stage)
+- [Parallel execution and validation](00_WORK/README.md)
+- [Gravity assembly and result intake](02_REGISTRY/gr_assembly/README.md)
 - [1. The Core Inversion (Read This First)](#1-the-core-inversion-read-this-first)
   - [The Foundational Premise](#the-foundational-premise)
 - [2. Architecture & Flow of Forcing](#2-architecture--flow-of-forcing)
@@ -27,13 +176,14 @@ Discrete scene structure, registration channels, and (conditionally) continuum l
   - [BOOK 08: Cosmology, Archive, and SDE Transfer](#book-08-cosmology-archive-and-sde-transfer)
   - [BOOK 09: Gravitational Waves and Quantum Interferometry](#book-09-gravitational-waves-and-quantum-interferometry)
 - [4. The Three Architecture Layers](#4-the-three-architecture-layers)
-- [5. Spectral Rigidity: The Golden Ratio φ and Zero-Parameter Mass Sectors](#5-spectral-rigidity-the-golden-ratio-varphi-and-zero-parameter-mass-sectors)
+- [5. Spectral Rigidity: The Golden Ratio φ and Mass-Sector Boundaries](#5-spectral-rigidity-the-golden-ratio-varphi-and-mass-sector-boundaries)
   - [Audited Mathematical Routes to φ](#audited-mathematical-routes-to-varphi)
   - [Scientific Falsifiability](#scientific-falsifiability)
 - [6. Non-Trivial Theorems in the Corpus](#6-non-trivial-theorems-in-the-corpus)
 - [7. How to Read (Short Paths)](#7-how-to-read-short-paths)
 - [8. Canonical Repository Layout & Sources of Truth](#8-canonical-repository-layout--sources-of-truth)
   - [Source-of-Truth Rules](#source-of-truth-rules)
+  - [Audit and research navigation](#audit-and-research-navigation)
 - [9. Local Verification & Reproducibility](#9-local-verification--reproducibility)
 - [10. Epistemic Guardrails & Frontier Resolution Strategy](#10-epistemic-guardrails--frontier-resolution-strategy)
 - [Citation & Status](#citation--status)
@@ -166,30 +316,32 @@ The research corpus is structured into 10 sequential books (`01_BOOKS/BOOK_00` .
 ### BOOK 04: Spectrum, Matter, and Finite Selector Theory
 - **Matter as Resonant Modes:** Particles are terminally projected near-critical feedback modes ($F_N \psi_j = r_j \psi_j$ with $|z r_j| \approx 1$ and $P_\mathrm{term} \psi_j = \psi_j$).
 - **SM-Facing Gauge Ledger (frozen boundary):** `SMGaugeDecomposition.lean` freezes the factor labels $[\mathrm{SU}(3),\mathrm{SU}(2),\mathrm{U}(1)]$, the one-generation Weyl ledger, and exact rational anomaly cancellations. `AlbertSMProjection.lean` proves dimension/charge alignment only; the repository does **not yet own** an explicit commutant/automorphism theorem deriving the Standard Model gauge group from the finite carrier.
-- **Hypercharge Quantization:** Anomaly cancellation sums on the discrete lattice force hypercharge denominators to be quantized in multiples of $1/6$ (`SMCharges.lean`, `AnomalySums.lean`, `HyperchargeMinimalDenominator.lean`).
-- **Mass Hierarchy via Puiseux Series:** Lepton and quark mass eigenvalues expand in Puiseux series in deformation parameter $\varepsilon = \varphi^{-n}$ on Riemann–Hurwitz branched coverings (`LeptonRiemannHurwitzBranchIndex.lean`, `LeptonGreenPuiseuxOwner.lean`), removing arbitrary Yukawa couplings.
-- **CKM & PMNS Phason Holonomies:** Flavour mixing matrices are computed as topological holonomies of phason displacement waves around scene boundary singularities (`CKMPhasonHolonomy.lean`, `PMNSSeamTopology.lean`).
+- **Hypercharge quantization:** The anomaly equations select the five-field row up to normalization and the up/down exchange on its nondegenerate branch. The minimal denominator 6 follows separately from integer baryon charge with the declared doublet charges and color-singlet triples (`SMHyperchargeRowOwner.lean`, `HyperchargeMinimalDenominator.lean`).
+- **Clifford/CAR and the typed generation bridge:** Lean owns the finite Clifford relations, monomial traces and Witt CAR. The numerical rank checks at 24 and 48 are partial support. Explicit independent source families, the common gauge action and the typed map to the D0 generation carrier remain `PROOF-TARGET` in [BOOK_04 §04.8](01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#048-charged-leptons-as-a-concrete-finite-variational-selector-family).
+- **Majorana charge condition:** Uncompensated bilinear neutrality implies `b = 0` in the six-field charge family. A charged scalar allows cancellation with `qφ = -2b`. The [conditional algebra in §04.8](01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#majorana-albert-charge) and the [fixed-carrier obstruction in §04.11](01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#majorana-frozen-scene) address these premises at their respective scopes.
+- **Lepton branch data:** Riemann–Hurwitz and the finite Green/Puiseux model constrain the internal branch indices. The physical coefficient row and EFT/IR mass matching are separate obligations (`LeptonRiemannHurwitzBranchIndex.lean`, `LeptonGreenPuiseuxOwner.lean`).
+- **CKM and PMNS:** The finite CKM transport constrains the relative basis geometry (`CKMPhasonHolonomy.lean`). `PMNSSeamTopology.lean` checks the angle directions of the declared seam ansatz. Numerical mixing comparisons use the sector passports.
 
 ### BOOK 05: Verification Status and Certificate Discipline
-- **Status Classification:** Rigorous stratification of all claims into `CORE-FORMALIZED` (Lean 4, zero axioms), `OPERATOR-SCAFFOLD-CERTIFIED`, `PASSPORT-CLOSED`, and `PROOF-TARGET`.
+- **Status classification:** Claim records distinguish proof evidence, declared assumptions and release status. Read `CORE-FORMALIZED`, operator scaffolds, passports and proof targets at the scope given in [claims.csv](02_REGISTRY/claims.csv).
 - **Centralized No-Go Ledger:** Complete catalog of forbidden shortcuts (`D0_NOGO_LEDGER`) — forbidding flat tensors, non-topological selectors, non-quadratic measures, and ad-hoc continuum field substitutions.
 - **Phase-Unfolding Theorem:** Proof that irrational $\varphi^{-2}$ phase rotation on discrete lattices generates the exact return modulus $q_T = 44$ and electroweak modulus $q_\mathrm{EW} = 710$ (`PhaseUnfoldingQuasicrystal.lean`).
 
 ### BOOK 06: Evolution, Forgetting, and Time
-- **The Arrow of Time as a CPTP Channel:** Time direction is the ordering induced by normalized Markovian coarse-graining channels $\hat{\Phi}_N(\rho) = \Phi_N(\rho)/\mathrm{Tr}\Phi_N(\rho)$.
-- **Entropy Monotonicity:** Monotone information loss and entropy growth are proved on the finite carrier, providing an irreversible thermodynamic arrow from terminal readout.
+- **Finite evolution and conditional normalization:** The ordering uses the declared coarse-grained feedback map $\hat{\Phi}_N(\rho) = \Phi_N(\rho)/\mathrm{Tr}\Phi_N(\rho)$ when the trace is positive. Linearity and trace preservation belong to the chosen channel before any state-dependent normalization.
+- **Entropy monotonicity:** The finite inequalities apply to the designated normalized coarse-grained dynamics under the entropy-monotonicity hypotheses of BOOK_06.
 - **Seam Fluctuation Relaxation:** Renormalization-group flow and dissipation of boundary defect noise across coarse-graining scales.
 
 ### BOOK 07: Gravity Limit and Finite Geometry
 - **Noncommutative Spectral Geometry:** Connes spectral triple $(\mathcal{A}, \mathcal{H}, \mathcal{D})$ over the scene complex; discrete Dirac operator $\mathcal{D}$ with Hodge boundary weights (`CanonicalDiracCovariance.lean`).
-- **Heat Trace & Einstein–Hilbert Action:** Asymptotic heat trace $\mathrm{Tr}(e^{-t\mathcal{D}^2}) \sim \sum t^{(k-d)/2} a_k$; coefficient $a_2$ recovers the scalar curvature $R - 2\Lambda$ via the Dixmier trace (`ArchiveHeatTrace.lean`, `DixmierTraceBridge.lean`). Higher curvature terms ($R^2, R_{\mu\nu}R^{\mu\nu}$) are exponentially suppressed at the lattice scale.
+- **Conditional heat-trace route:** under the registered heat-trace and smooth-interpolation bridge assumptions, the expansion $\mathrm{Tr}(e^{-t\mathcal{D}^2}) \sim \sum t^{(k-d)/2} a_k$ relates geometric coefficients to curvature (`ArchiveHeatTrace.lean`, `DixmierTraceBridge.lean`). This is a conditional bridge, not a completed native nonlinear Einstein derivation; suppression of higher-curvature contributions requires its own scale estimates.
 - **Horizon Emission Law:** A macroscopic horizon is capacity-saturated seam aggregation; horizon emission $F_Q^\mathrm{emit} = Q U^\dagger P U Q \ge 0$ is archive-to-retained boundary leakage under capacity saturation (`HORIZON-EMISSION-LAW`).
 - **Quarantined Bridge Interface:** Assumptions of continuum limit existence (`HeatTraceWeyl.lean`, `SmoothInterpolation.lean`) are strictly quarantined in `Bridge/Assumptions/`.
 
 ### BOOK 08: Cosmology, Archive, and SDE Transfer
 - **Conditional dark-EOS exclusion of $w=-1$:** `LambdaCDMExcluded.lean` proves $w=-1$ is absent **inside the adopted discrete EOS family** $w=-\varphi+s/30$ (and companion role-assignment models give a separate arithmetic exclusion). The role-to-pressure/energy interpretation and weighted-mean EOS are modelling premises; this is not a theorem that every open graph with unitary archive dissipation excludes $\Lambda\mathrm{CDM}$.
-- **Cosmological SDE & $w(z)$ Drift:** Vacuum energy evolution obeys a stochastic differential equation (SDE) of phason-archive interaction, predicting a thawing/freezing deviation from $w=-1$ tested against DESI BAO and Planck CMB data (`DarkArchiveTransfer.lean`, `vp_phason_thawing.py`).
-- **Sandage–Loeb Redshift Drift:** Cosmic acceleration drift $\dot{v} = c \frac{\dot{z}}{1+z} + \Delta_\mathrm{phason}(z)$ derived from the desynchronization rate between detector and source discrete ticks (`RedshiftExpansionArchiveCoupling.lean`).
+- **Finite `S_DE` transfer:** The normalized active scene has a two-mode representation. A physical $w(z)$ profile requires a pressure/energy and redshift map. The internal phason envelope and the magnitude nonuniqueness are recorded separately in BOOK_08.
+- **Redshift drift:** The finite depth relation fixes changes in the internal redshift variable. The SI conversion requires a clock map. The direct drift test and the coupled constant-rate FLRW test have their own outcomes in [05_EXPERIMENTS](05_EXPERIMENTS/reports/).
 
 ### BOOK 09: Gravitational Waves and Quantum Interferometry
 - **Apple/Spindle Torus Horizon Geometry:** Binary merger boundary modeled as a finite toroidal readout geometry with two axial release lobes and an equatorial capacity belt.
@@ -315,7 +467,7 @@ Path C: Phenomenology & Stress-Tests (Only after A/B)
 01_BOOKS/           Narrative derivation (read BOOK_00 -> BOOK_09)
 02_REGISTRY/        Single canonical source of truth for all claims, assumptions, and proofs
 03_FORMALIZATION/   Machine-checked Lean 4 library (0 sorry in core)
-04_CERTIFICATES/    Self-contained, executable numerical/combinatorial certificates
+04_CERTIFICATES/    Executable numerical/combinatorial controls and shared helpers
 05_EXPERIMENTS/     Empirical observational passports, pinned survey data, and likelihoods
 tools/              Repository validator, Lean view generator, and test runners
 ```
@@ -325,15 +477,29 @@ tools/              Repository validator, Lean view generator, and test runners
 - **Books explain; they do not define release status.** Formal claim status and proof ownership are governed strictly by `02_REGISTRY/claims.csv`.
 - **Public prose cannot outrun its owner.** README/BOOK/monograph statements must preserve the theorem's actual quantifiers, candidate class, and BRIDGE/NO-GO conditions. A later NO-GO or scope repair overrides older narrative wording; stale stronger prose is a repository defect, not an alternative interpretation.
 - **Lean ownership is explicit.** `D0.All` and `ClaimMap.lean` are machine-generated from registered claims and audited in CI. Hand edits are rejected.
-- **Certificates are reachable evidence.** Every python certificate in `04_CERTIFICATES` must be referenced by an active claim in `claims.csv`.
+- **Certificate evidence needs a stated owner and scope.** Registered certificates are linked from `claims.csv`. Some other scripts are shared helpers, are consumed by aggregators, or remain standalone controls; their inventory records the distinction. A standalone PASS does not promote a claim.
+- **Research input pins apply to the recorded bytes.** Some replays hash entire book files. Historical book snapshots are supplied to applicable replays in isolated worktrees, with both historical and maintained hashes recorded. Such a replay checks its pinned input, not the current book; the maintained text needs its own validation.
 - **The release tree is immutable under verification.** Executing certificates writes only to temporary `.build/cert_outputs/`; the git working tree remains clean.
 - **Empirical results never silently promote a core theorem.** External data comparisons stay in `05_EXPERIMENTS/` as `PASSPORT-CLOSED` or `PROOF-TARGET`.
+
+### Audit and research navigation
+
+- [Book–claim coverage](02_REGISTRY/book_claim_coverage.csv) maps each registered claim to its declared book and exact ID mentions. An absent ID is a navigation finding, not proof that the underlying content is absent.
+- [Lean reference audit](02_REGISTRY/LEAN_REFERENCE_AUDIT.md) records checked statement scopes and the remaining unresolved declaration name. The automated scan is a non-growth screen, not a namespace or theorem-type proof.
+- [Statement and certificate scope audit](02_REGISTRY/CLAIM_SCOPE_AUDIT_2026_11_28.md) compares selected owner statements, executable checks and unresolved transport or representation steps.
+- [Certificate inventory](02_REGISTRY/CERTIFICATE_INVENTORY.md) and [archive review](02_REGISTRY/ARCHIVE_CERTIFICATE_REVIEW.md) distinguish dependencies, finite checks and unresolved ownership.
+- [Certificate consumer audit](02_REGISTRY/CERTIFICATE_CONSUMER_AUDIT_2026_11_28.md) records what the 19 previously unindexed files actually check, including historical and unresolved limitations.
+- [Research index](02_REGISTRY/research/RESEARCH_INDEX.md) and [synthesis priorities](02_REGISTRY/research/RESEARCH_PRIORITY_2026_11_26.md) link active interfaces to their evidence and remaining premises.
 
 ---
 
 ## 9. Local Verification & Reproducibility
 
 ### Fast Structural & Integrity Validation
+
+Choose checks by the changed surface using the
+[validation budget](00_WORK/README.md#validation-budget). The commands below
+use the CI baseline Python 3.11. Run them from the repository root.
 
 ```bash
 # Validate CSV registry integrity, imports, and lack of orphan Lean modules
@@ -342,15 +508,23 @@ python tools/validate_repo.py
 # Verify machine-generated Lean views are up to date
 python tools/generate_lean_views.py --check
 
+# Check the book coverage index and the documented Lean-reference baseline
+python tools/book_claim_coverage.py --check
+python tools/audit_lean_claim_references.py
+
 # Syntax check all certificate scripts
 python -m compileall -q tools 04_CERTIFICATES
 ```
 
+The Lean-reference scan reports the documented unresolved name. Its
+optional `--strict` mode fails until those references are reconciled with
+statements of the required scope.
+
 ### Running Executable Certificates
 
 ```bash
-# Run the fast suite of registered mathematical certificates (timeout 90s)
-python tools/run_registered_certs.py --timeout 90 --exclude vp_scene_bartholdi_typed.py
+# Integration suite when its dependency surface changes (timeout 90s per certificate)
+python tools/run_registered_certs.py --workers 6 --timeout 90 --exclude vp_scene_bartholdi_typed.py
 
 # Run the intensive Bartholdi scene certificate separately
 python 04_CERTIFICATES/vp_scene_bartholdi_typed.py
@@ -359,8 +533,10 @@ python 04_CERTIFICATES/vp_scene_bartholdi_typed.py
 ### Formal Lean 4 Build
 
 ```bash
-cd 03_FORMALIZATION
-lake build D0.All
+# While changing a proof: build only its module
+python tools/lean_task_build.py narrow D0.Geometry.SomeModule
+# Once the affected modules pass: one final integration build
+python tools/lean_task_build.py final
 ```
 
 *(The Lean toolchain version is pinned in `03_FORMALIZATION/lean-toolchain`)*.
@@ -375,16 +551,19 @@ To maintain scientific integrity, D0 explicitly records what has **not** been ac
 
 - **Continuum Limit as Finished Theorem:** D0 does **not** claim that the Einstein–Hilbert action or smooth Yang–Mills theory has been proved as an unconditional mathematical theorem from the graph. They are conditioned on explicitly quarantined bridge assumptions (`HeatTraceWeyl`, `SmoothInterpolation`).
 - **Empirical Confirmation:** D0 does **not** claim that observational hints (e.g. DESI $w(z)$ dynamical dark energy or LIGO black hole horizon step features) constitute verified empirical discoveries. They are structured, pre-registered falsification tests.
-- **Universal Metaphysical Uniqueness:** D0 does **not** claim that no other mathematical universe could ever be conceived. It claims that *within the regime of finite, catalogue-free, endogenous verifiability*, the canonical scene and functional tuple are mathematically forced.
+- **Universality of the scene:** the functional tuple and scene are derived inside the registered admissibility/forcing architecture. A classification of every finite catalogue-free carrier is not established; see the counterexamples in Section 1.
 
-### The Four Hard Frontiers: Interface Crisis, Not Missing Core Physics
+### Historical frontier map
 
-The remaining open questions in the registry (`02_REGISTRY/frontier/closure_frontier.csv`) do not reflect defects in the discrete algebraic core. They reflect the **interface crisis between an endogenous discrete operator framework and legacy continuum language**:
+The topics below describe earlier frontier routes. For current gravity work,
+use the [current route](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#current-route-to-general-relativity).
+The full action/source binding and general joint nonlinear limit remain
+scientific obligations; relabelling them as an interface problem does not close them.
 
 1. **Alpha Dixmier Trace (`AlphaProfiniteTowerNoGo`):** Rather than seeking external Feshbach regulators to force continuous integration on profinite sets, the tower is resolved as an inductive limit of Fibonacci $AF$-algebras (`D0/VNext/FibonacciAFAlgebra.lean`, `PerronGNSTower.lean`), whose unique tracial state normalizes the Cesàro residue endogenously via Perron–Frobenius powers $\varphi^{-k}$.
-2. **Metric Scale Underdetermination (`MassSectorMetricUnderdetermination`):** Extrinsic SI units (meters, seconds, eV) are historically contingent artifacts. The fundamental action quantum is fixed endogenously at $S_{\mathrm{min}} = \frac{1}{2}\hbar_{\mathrm{endogenous}} \equiv 1$, grounding energy scales in the topological capacity saturation of the scene relative to archive dissipation (`PreparationMemoryBound.lean`).
+2. **Action threshold and remaining price (`EndogenousActionQuantum`):** The abstract `ActionProtocol` has the unit lower bound $S_{\mathrm{min}}=1$ for nonidentity transitions. Its exact excess-profile classification leaves independent nonnegative excess costs; attainment and relative prices are not fixed by that floor. The [formal owner](03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean) and [prospective owner](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean) supply the reusable boundaries. The native full Cost-Info, field interpretation and continuation law remain the current physical bridge.
 3. **Finite-to-continuum quantum-metric boundary:** The internal Lean result is deliberately narrower than a quantum-propinquity theorem: a geometric stage-step bound $d(x_k,x_{k+1})\le C\delta_0^k$ implies Cauchyness in any pseudometric space, and convergence in a complete one. The repository does **not** currently construct Rieffel compact quantum metric spaces, tunnels/bridges, or a quantum Gromov–Hausdorff/propinquity distance for the D0 stages. Those objects and their convergence remain the explicit external bridge `ASSUMP-RIEFFEL-GHP` (`D0/Bridge/RieffelGHPBridge.lean`).
-4. **Cosmological SDE Smoothing (`CMBNsSmoothingUndeterminedNoGo`):** Spatial convolution with arbitrary continuous Gaussian kernels $\sigma$ is replaced by the canonical discrete spectral projector of the Hodge Laplacian onto the lowest non-trivial Fiedler eigenspace (`CMBFiedlerFreezeout.lean`), fixing $n_s$ through combinatorial projector ranks.
+4. **CMB smoothing (`CMBNsSmoothingUndeterminedNoGo`):** The finite Fiedler projector fixes a weight in the declared spectral model. The smoothing coordinate and scale still affect the tilt $n_s$. BOOK_08 records a separate control for the apparently universal value obtained by setting the smoothing scale to the eigenvalue.
 
 For full technical specifications, advanced mathematical integrations, and Lean formalization roadmaps, see:
 - [02_REGISTRY/frontier/FRONTIER_STRATEGY.md](02_REGISTRY/frontier/FRONTIER_STRATEGY.md) — Historical exploration of possible frontier routes; not the active definition of done.
@@ -397,9 +576,9 @@ For full technical specifications, advanced mathematical integrations, and Lean 
 <!-- D0-WORK-STATUS:BEGIN -->
 ### Work Queue & Control Plane
 
-- **Tracked Queue/Control Tasks**: CONTROL: 1, EXPENSIVE: 3, WORKER: 0 (Total: 4)
+- **Tracked Queue/Control Tasks**: CONTROL: 1, EXPENSIVE: 3, WORKER: 1 (Total: 5)
 - **Runtime Execution**: see open GitHub pull requests; PR number = execution ID
-- **WIP Utilization**: CONTROL: 1/2, EXPENSIVE: 1/3, WORKER: 0/5
+- **WIP Utilization**: CONTROL: 1/2, EXPENSIVE: 1/3, WORKER: 0/10
 - **Legacy Scaffolds Remaining**: 0
 - **Detailed Status Report**: [00_WORK/STATUS.md](00_WORK/STATUS.md)
 <!-- D0-WORK-STATUS:END -->
