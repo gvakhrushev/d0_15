@@ -116,6 +116,9 @@ jobs:
           python -B -O 02_REGISTRY/research/sources/d0_dixmier_af_trace_killfirst_2026_11_28/check.py
           python -B -O 02_REGISTRY/research/sources/d0_killing_heisenberg_2026_11_28/heisenberg_control.py
           python -B -O 02_REGISTRY/research/sources/d0_cmb_schur_killfirst_2026_11_28/check_schur.py
+          python -B -O 02_REGISTRY/research/certificates/a4d_one_boost_nodewise_sl2_control.py
+          python -B -O 02_REGISTRY/research/certificates/a4d_one_boost_origin_sl2_theorem.py
+          python -B -O 02_REGISTRY/research/certificates/a4d_resonance_absolute_irreducibility_and_strata_check.py --check
           python -B -O 02_REGISTRY/research/sources/d0_s3_action_comparison_2026_11_27/check.py
           python tools/test_research_input_closure.py
           python tools/test_ci_replay_reuse.py
