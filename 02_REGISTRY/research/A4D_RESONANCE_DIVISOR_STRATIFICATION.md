@@ -204,3 +204,18 @@ python3 02_REGISTRY/research/certificates/a4d_sd_asd_reduction_check.py
 python3 02_REGISTRY/research/sources/a4d_resonance_divisor_geometric_component/check.py
 python3 02_REGISTRY/research/sources/a4d_resonance_divisor_geometric_component/stratum_check.py
 ```
+
+## Smooth-point and rational-curve checkpoint (2026-11-28)
+
+An independent exact certificate supplies a smooth `Q(i)`-rational zero on
+`P_+`, at which the two component gradients are linearly independent and the
+full rank is 22. Combined with the existing pinned `Q(i)`-irreducibility, the
+Galois orbit argument proves absolute irreducibility; this independently
+supports the earlier geometric-component candidate without changing that
+candidate's review status. The checker also establishes 12 generic rank-20
+curves, the six/six generic rank-22/rank-24 diagonal-pair split, and the exact
+256-point fourth-root census. The full rank-at-most-20 locus is not classified.
+
+See [the detailed checkpoint](A4D_RESONANCE_SMOOTH_WITNESS_AND_CURVES_2026_11_28.md)
+for the executable, exact input pins, generic-rank and intersection caveats,
+and the unchanged obstruction. No claim or release status is changed.
