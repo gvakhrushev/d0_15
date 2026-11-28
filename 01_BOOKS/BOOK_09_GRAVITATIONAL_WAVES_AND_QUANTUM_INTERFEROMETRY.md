@@ -13,7 +13,7 @@
 
 ## 09.00 Scope and claim discipline
 
-Book 09 collects the gravitational-wave and interferometric material that should not be hidden inside Book 07.  The core gravity operators remain in Book 07.  This book states the bridge grammar, passport targets, negative controls, and future residual-observable programme for gravitational-wave data.
+BOOK_09 collects the gravitational-wave and interferometric material that should not be hidden inside BOOK_07.  The core gravity operators remain in BOOK_07.  This book states the bridge grammar, passport targets, negative controls, and future residual-observable programme for gravitational-wave data.
 
 Allowed verbs: `defines`, `models`, `predicts as a target`, `tests`, `rejects as current evidence`.
 
@@ -41,7 +41,7 @@ with the bridge normalization
 \operatorname{Tr}(2\Pi_{axis}-\Pi_{transverse})=0.
 \]
 
-This is the finite readout expression of volume-preserving quadrupole deformation: axial extension and transverse compression balance at trace level.  The spin-2 interpretation is a bridge target: the TT gravitational-wave carrier in Book 07 is the core finite spin-2 operator, while `Q_2` is the macroscopic interferometric picture.
+This is the finite readout expression of volume-preserving quadrupole deformation: axial extension and transverse compression balance at trace level.  The spin-2 interpretation is a bridge target: the TT gravitational-wave carrier in BOOK_07 is the core finite spin-2 operator, while `Q_2` is the macroscopic interferometric picture.
 
 ## 09.03 Horizon hum theorem-target
 
@@ -90,9 +90,9 @@ Z(event,\alpha)=\frac{S(event,\alpha)-\operatorname{median}_\alpha S(event,\alph
 
 or a stricter waveform-residual observable after external GR template subtraction.  Publication language must say `target`, `protocol`, or `negative-control`, not `discovery` or `confirmation`.
 
-## 09.08 Relation to Book 07
+## 09.08 Relation to BOOK_07
 
-Book 07 owns the finite gravity operators: horizon capacity, seam emission, TT spin-2 sector, and jet/channel observables.  Book 09 owns the gravitational-wave and interferometric bridge material.  If a future residual observable survives negative controls, it may be promoted to an empirical passport, not to a core theorem.
+BOOK_07 owns the finite gravity operators: horizon capacity, seam emission, TT spin-2 sector, and jet/channel observables.  BOOK_09 owns the gravitational-wave and interferometric bridge material.  If a future residual observable survives negative controls, it may be promoted to an empirical passport, not to a core theorem.
 ## 09.09 Horizonless ringdown: a second falsifier
 
 Beyond the `I_f = log φ` horizon-hum target of §09.05, the arrested-collapse picture of BOOK_07 §07.51 supplies an independent, sharper gravitational-wave falsifier. It is stated here strictly as a *prediction-as-target*, in the discipline of §09.00: it is not confirmed, not fitted, and never core.
@@ -103,7 +103,7 @@ If a compact remnant sits at the causal compactness ceiling `C = 3/8`, its surfa
 R = \frac{M}{C} = \frac{8M}{3} \approx 2.667\,M,
 ```
 
-which is **inside** the photon sphere `r_{ph} = 3M` and **outside** the horizon `2M`. The light-ring potential barrier together with the reflecting surface form a cavity, so the post-merger signal is not a pure prompt ringdown: it carries a train of **gravitational-wave echoes**. A true black hole has no surface outside the horizon, hence no cavity and no echoes. Echo presence is therefore the discriminator — present implies a horizonless seam, absent is consistent with a horizon.
+which is **inside** the photon sphere `r_{ph} = 3M` and **outside** the horizon `2M`. The light-ring potential barrier together with the reflecting surface form a cavity, so the post-merger signal is not a pure prompt ringdown: it carries a train of **gravitational-wave echoes**. A true black hole has no surface outside the horizon, hence no cavity and no echoes. Within this frozen reflecting-surface model, echo presence is a discriminator and absence is consistent with a horizon. An observed candidate echo is not unique to a D0 seam: instrumental, astrophysical and alternative physical explanations require independent controls.
 
 The characteristic echo delay is the light round-trip across the cavity in tortoise coordinate `r* = r + 2M·ln(r/2M − 1)`:
 
@@ -111,9 +111,9 @@ The characteristic echo delay is the light round-trip across the cavity in torto
 \tau_{\mathrm{echo}} = 2\,\big[\,r^\*(3M) - r^\*(8M/3)\,\big] \approx 2.3\,M .
 ```
 
-Two features make this falsifiable rather than decorative. First, `τ_echo` is **dimensionless** in units of the remnant mass `M`, so it scales with every event and is not a free fit. Second, it is a *short-delay* train — distinct from the long-delay echoes of objects pressed against the horizon (`R → 2M`, where `r*` diverges); the surface here sits well above `2M`, so the delay is of order a few `M`, a qualitatively different signature.
+Two features make this falsifiable rather than decorative. First, `τ_echo` measured in units of the remnant mass `M` gives the **dimensionless** ratio `τ_echo/M`, so the delay scales with every event and is not a free fit within this model. Second, it is a *short-delay* train — distinct from the long-delay echoes of objects pressed against the horizon (`R → 2M`, where `r*` diverges); the surface here sits well above `2M`, so the delay is of order a few `M`, a qualitatively different signature.
 
-The echo mechanism for ultracompact horizonless objects is standard (Cardoso–Pani); the D0-specific content is only the surface placement at the causal ceiling `C = 3/8`. This target is frozen as an empirical passport — a clean rejection criterion for the horizon hypothesis — and is not asserted from any current LIGO–Virgo–KAGRA event. As with the `I_f` target, a negative scan does not falsify D0; a confirmed short-delay echo train at the predicted scale would promote the target, never the converse.
+The echo mechanism for ultracompact horizonless objects is standard (Cardoso–Pani); the D0-specific content is only the surface placement at the causal ceiling `C = 3/8`. This target is frozen as an empirical passport — a clean rejection criterion for the horizon hypothesis — and is not asserted from any current LIGO–Virgo–KAGRA event. As with the `I_f` target, a negative scan does not falsify D0; a confirmed short-delay echo train at the predicted scale would support the target only after those controls, without uniquely identifying D0.
 ## 09.v15 Active standard-language contract
 
 _This section is the active standard-language layer of BOOK_09 and its first-use glossary. Every D0 mnemonic and every compressed metaphor used in this book is a typed abbreviation of the standard object listed below; the only admissible reading direction is the compression rule standard object -> finite D0 operator -> theorem/sector law -> bridge/passport boundary. It restates the Standard Physics Isomorphism block of the front matter as the book's binding standard-language contract; the corpus-wide crosswalk is the standard-language Rosetta, `02_REGISTRY/VOCABULARY.md`._

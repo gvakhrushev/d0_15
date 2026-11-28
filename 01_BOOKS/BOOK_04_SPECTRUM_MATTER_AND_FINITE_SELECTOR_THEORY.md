@@ -17,7 +17,7 @@
 
 ## 04.0 Active matter sector law
 
-Book 04 is a sector law, not a list of disconnected particle claims. A D0 matter candidate is a terminally projected near-critical feedback mode:
+BOOK_04 is a sector law, not a list of disconnected particle claims. A D0 matter candidate is a terminally projected near-critical feedback mode:
 
 ```text
 F_N psi_j = r_j psi_j
@@ -73,10 +73,10 @@ Mass-scale bridge [^b04-5]: reading mass as cycle density, the natural neutrino 
 
 M1 failure mode [^b04-7]: `Delta_alpha` is the *mismatch* of two independently admissible canonizations. If `Delta_alpha = 0` it would mean a hidden identity rule between the two canonizations — an external "dictionary of correspondence" — which M1 forbids. So `Delta_alpha != 0` is forced: it is the inevitable trace of the irreducibility of the two descriptions, and it is precisely this nonzero residue that seeds the leakage (and hence a nonzero neutrino mass scale).
 
-Status: `Delta_alpha` is CORE-measurable; the seam-alpha invariant `delta_alpha < eps2` is checked by an existing finite certificate, and the residual itself is held at CHK; `Delta_alpha` itself is now exact in Q(phi) and Lean-CORE (`D0-DELTA-ALPHA-EXACT-001` / `D0-DELTA-ALPHA-SEAM-CLOSED-001`), with its analytic route SPLIT: D0-internal moment form + mu2 selector CLOSED (`D0-DELTA-ALPHA-MOMENT-001` / `D0-ALPHA-MU2-FULL-LEDGER-001`), residue route closed-negative (`D0-CVFT-F1`), only the external Dixmier residue-extraction realization remains (`D0-DIXMIER-RESIDUE-OWNER-001`). The `m_nu ~ 0.088 eV` mass-scale step is a BRIDGE assignment, not a closed CORE theorem.
+Status: `Delta_alpha` is CORE-measurable; the seam-alpha invariant `delta_alpha < eps2` is checked by an existing finite certificate, and the residual itself is held at CHK; `Delta_alpha` itself is now exact in Q(phi) and Lean-CORE (`D0-DELTA-ALPHA-EXACT-001` / `D0-DELTA-ALPHA-SEAM-CLOSED-001`), with its analytic route SPLIT: D0-internal moment form + mu2 selector CLOSED (`D0-DELTA-ALPHA-MOMENT-001` / `D0-ALPHA-MU2-FULL-LEDGER-001`), residue route closed-negative (`D0-CVFT-F1`), only the external Dixmier residue-extraction realization remains (`D0-DIXMIER-RESIDUE-OWNER-001`). The `m_nu ~ 0.088 eV` mass-scale step is a BRIDGE assignment, not a closed CORE theorem [^b04-1].
 
 ```text
-[^b04-1]  # m_nu/m_e ~ Delta_alpha^2 is the PASSPORT-CLOSED neutrino bridge (D0-NEUTRINO-MASS-PASSPORT-001); Delta_alpha is exact+CORE (D0-DELTA-ALPHA-EXACT-001), residue route closed-negative (D0-CVFT-F1), only external Dixmier residue-realization open (D0-DIXMIER-RESIDUE-OWNER-001)
+# m_nu/m_e ~ Delta_alpha^2 is the PASSPORT-CLOSED neutrino bridge (D0-NEUTRINO-MASS-PASSPORT-001); Delta_alpha is exact+CORE (D0-DELTA-ALPHA-EXACT-001), residue route closed-negative (D0-CVFT-F1), only external Dixmier residue-realization open (D0-DIXMIER-RESIDUE-OWNER-001)
 D0.Matter.NeutrinoMassScaleFromGluingAnomaly
 ```
 
@@ -95,16 +95,16 @@ measurable charges = integer cohomology classes
 
 Forcing [^b04-8]: gauge-equivalent phase configurations are parametrized by `H^1(G, Z)`; the measurable invariants are exactly the integer cohomology classes, so charge is integer-valued. Charge is a counter of symmetry winding (group Z), not a tunable real.
 
-M1 failure mode [^b04-9]: charge discreteness is a consequence of the discreteness of the scene's fundamental cycles (memory/holonomy). A *continuous* charge would require an external resolution parameter to fix its scale — an external catalog — which M1 forbids. So continuous charge is not a different admissible physics; it is structurally excluded.
+M1 failure mode [^b04-9]: charge discreteness is a consequence of the discreteness of the scene's fundamental cycles (memory/holonomy). A *continuous* charge would require an external resolution parameter to fix its scale — an external catalog — which M1 forbids. So continuous charge is not a different admissible physics; it is structurally excluded [^b04-2].
 
 ```text
-[^b04-2]  # H^1(G,Z) charge-quantization forcing has no vp_*.py yet
+# H^1(G,Z) charge-quantization forcing has no vp_*.py yet
 D0.Matter.ChargeQuantizationH1Forcing
 ```
 
 ### Integer projection forces the Lucas trace selector
 
-Book 04 scales live in `Q(phi)`; every scale is a power `phi^k`, which is irrational. Interaction ("exchange of portions") requires a *whole* number of portions. The integer-projection problem [^b04-10]: how to extract an integer `N` from `phi^k` without an arbitrary `Round()` threshold — a `Round()` would import an external rounding catalog, forbidden by M1.
+BOOK_04 scales live in `Q(phi)`; every scale is a power `phi^k`, which is irrational. Interaction ("exchange of portions") requires a *whole* number of portions. The integer-projection problem [^b04-10]: how to extract an integer `N` from `phi^k` without an arbitrary `Round()` threshold — a `Round()` would import an external rounding catalog, forbidden by M1.
 
 The unique catalog-free answer is the algebraic trace [^b04-11]:
 
@@ -129,10 +129,10 @@ L_6 = 18  (composite 2x9, not prime)
 
 This is the structural reason the denominators 3, 7, 11 appear in mixing angles and corrections while 5 and 13 do not. Larger primes (29, 47, ...) arise at larger `k` from the same trace operation — not ad hoc.
 
-The signed Lucas *trace identity* `Tr(T^n) = (-1)^n L_n` is certified by existing finite certificates (the `L_2=3, L_3=-4, L_5=-11` layer diagnostic is among the checked data). What those certify is the identity; the *uniqueness-of-projection* forcing above is the matter-sector argument carried here.
+The signed Lucas *trace identity* `Tr(T^n) = (-1)^n L_n` is certified by existing finite certificates (the `L_2=3, L_3=-4, L_5=-11` layer diagnostic is among the checked data). What those certify is the identity; the *uniqueness-of-projection* forcing above is the matter-sector argument carried here [^b04-3].
 
 ```text
-[^b04-3]  # uniqueness "trace is the ONLY catalog-free integer projection" has no vp_*.py yet
+# uniqueness "trace is the ONLY catalog-free integer projection" has no vp_*.py yet
 D0.Matter.LucasTraceCanonicalIntegerProjection
 ```
 
@@ -151,7 +151,7 @@ The S3 carrier/symmetrizer scaffold is certified. Physical spin/flavour/mass ass
 
 ### Selector support origin
 
-Book 04 support sizes must come from finite combinatorics, not detached fixtures:
+BOOK_04 support sizes must come from finite combinatorics, not detached fixtures:
 
 ```text
 combinatorial origin of the supports
@@ -200,7 +200,7 @@ The three boundaries are machine-checked no-gos in `D0.Matter.Book04OperatorBoun
 
 ## 04.1 Role of the matter book
 
-Book 04 is the first place where the finite D0 construction is read as matter.  The detector, condensed support, graph birth, action gate and proof calculus are already fixed in Books 01--03.  Therefore the matter book is not allowed to introduce new primitive scales, new post-hoc labels or a fitted particle table.
+BOOK_04 is the first place where the finite D0 construction is read as matter.  The detector, condensed support, graph birth, action gate and proof calculus are already fixed in Books 01--03.  Therefore the matter book is not allowed to introduce new primitive scales, new post-hoc labels or a fitted particle table.
 
 The canonical matter chain is:
 
@@ -457,22 +457,22 @@ PDG names, GeV conversion, physical mass assignment and decay widths remain pass
 
 The active matter claims use the following proof owners.
 
-| Function in Book 04 | Owner |
+| Function in BOOK_04 | Owner |
 |---|---|
-| normalized finite readout | `D0.Core.BornFinite.finite_born_readout_unique_on_finite_outcomes` |
-| no alternative response readout | `D0.Core.BornFinite.finite_born_no_alternative_readout` |
+| normalized finite readout | `D0.finite_born_readout_unique_on_finite_outcomes` |
+| no alternative response readout | `D0.finite_born_no_alternative_readout` |
 | strict finite variational selector uniqueness | `D0.Matter.StrictSelectorCertificate`; `D0.Matter.strict_selected_unique` |
 | finite variational selector cannot change without score deformation | `D0.Matter.different_selection_requires_score_change` |
-| Book 04 sector finite variational selector contract | `D0.Matter.Book04SelectorClaim`; `D0.Matter.book04_finite variational selector_claim_no_free_alternative` |
+| BOOK_04 sector finite variational selector contract | `D0.Matter.Book04SelectorClaim`; `D0.Matter.book04_selector_claim_no_free_alternative` |
 | concrete charged terminal finite variational selector | `D0.Matter.chargedLeptonElectronTerminalClaim`; `D0.Matter.charged_lepton_terminal_no_free_alternative` |
 | full-support electroweak depth finite variational selector | `D0.Matter.electroweakDepth35FullSupportClaim`; `D0.Matter.electroweak_depth35_full_support_no_free_alternative` |
 | full-support proton readout finite variational selector | `D0.Matter.protonReadout306FullSupportClaim`; `D0.Matter.proton_readout306_full_support_no_free_alternative` |
 | concrete neutron/archive finite variational selector | `D0.Matter.neutronArchiveSiblingClaim`; `D0.Matter.neutron_archive_sibling_no_free_alternative` |
 | full-support beta unlock finite variational selector | `D0.Matter.betaUnlockDepth19FullSupportClaim`; `D0.Matter.beta_unlock_depth19_full_support_no_free_alternative` |
-| Book 04 operator boundary no-go | `D0.Matter.Book04OperatorBoundaryClosed`; `D0.Matter.book04_operator_boundaries_closed` |
+| BOOK_04 operator boundary no-go | `D0.Matter.Book04OperatorBoundaryClosed`; `D0.Matter.book04_operator_boundaries_closed` |
 | CKM matrix unique after bases fixed | `D0.Matter.ckm_no_free_matrix_at_fixed_bases` |
 | CKM basis-origin finite variational selector theorem | `D0.Matter.ckm_origin_candidate_matrix_unique`; `D0.Matter.ckm_no_free_matrix_at_fixed_basis_origin`; `D0.Matter.concreteCKMBasisOrigin` |
-| generation overlap response origin | `D0.Geometry.TorusCore13GeometryOrigin`; `D0.Matter.GenerationSelectorOrigin`; `D0.Matter.GenerationOverlapResponseOrigin`; `D0.Matter.torus_geometry_forces_generation_finite variational selector_noncommute`; `D0.Matter.torus_shell_noncommutativity_forces_nonpermutation_overlap_source` |
+| generation overlap response origin | `D0.Geometry.TorusCore13GeometryOrigin`; `D0.Matter.GenerationSelectorOrigin`; `D0.Matter.GenerationOverlapResponseOrigin`; `D0.Matter.torus_geometry_forces_generation_selector_noncommute`; `D0.Matter.torus_shell_noncommutativity_forces_nonpermutation_overlap_source` |
 | φ-quasicrystal gap-module / hull invariant | `D0.Claims.KTheoryGapModule`; `D0.Claims.ktheory_gap_module` (proof-of-record for the rank-2 gap-label module); Delone/FLC/aperiodicity statements are tracked separately |
 | K-theory / K0 Gap Labeling | `D0.Matter.KTheoryGapLabeling`; `gap_labeling_requires_frozen_operator`; `d0_gap_labels_are_countable` |
 | phason-strain generations | `D0.Matter.PhasonStrainGenerations`; `phason_strain_forces_three_generations` |
@@ -480,8 +480,8 @@ The active matter claims use the following proof owners.
 | non-abelian holonomy of finite generation-basis transport | `D0.Matter.CKMPhasonHolonomy`; `ckm_matrix_is_phason_holonomy_on_torus_core13` |
 | non-abelian seam obstruction gap (finite) | `D0.Gauge.NonAbelianSeamObstructionGap` |
 | tick/S3 baryon asymmetry scaffold | `D0.Matter.TickS3BaryonAsymmetry` |
-| window-sector fractional charge | `D0.Matter.WindowFractionalCharge`; `window_fractional_charge_is_boundary_readout` |
-| window-offset chirality | `D0.Matter.WindowOffsetChirality`; `window_offset_forces_chiral_orientation` |
+| window-sector fractional charge | `D0.Physics.WindowFractionalCharge`; `window_fractional_charge_is_boundary_readout` |
+| window-offset chirality | `D0.Physics.WindowOffsetChirality`; `window_offset_forces_chiral_orientation` |
 | neutrino phason waves | `D0.Matter.NeutrinoPhasonWaves`; `neutrino_is_neutral_bulk_phason_wave` |
 | matter generation multiplicity | `D0.Matter.matter_rep_generation_multiplicity_three` |
 | anomaly preservation | `D0.Matter.anomaly_zero_preserved` |
@@ -511,22 +511,22 @@ The `30`‑fold degeneracy is *why* the archive sector reads as a single undisti
 
 **[DEF] Canonical φ‑rescaling of scene eigenvalues [^b04-22].** The only dimensionless scale already forced (BOOK_01/BOOK_02, from `p + p² = 1`) is `φ`. Canonically reduce any scene eigenvalue by `tilde‑λ := λ / φ`, equivalently read the rescaled operator `G := φ^(−1) L_sym`. No new normalization parameter is introduced — `φ` is the sole admissible scale inside `ℚ(φ)`. Under this rescaling the bulk band sits at `tilde‑λ = 1/φ ≈ 0.6180339887` (×30), and the two active modes at `(3/2 − √10/40)/φ ≈ 0.878184…` (scalar) and `(3/2 + √10/40)/φ ≈ 0.975910…` (vector). The two `L_part` eigenvalues are now pinned to **exact closed form**: `3/2 ± √10/40`, the roots of `160λ² − 480λ + 359` — forced because the reduced off‑diagonal operator `S` (zero diagonal) has `det(S) = 2·(9·11·13)/√(528·440·480) = 2574/10560 = 39/160` (with `√(528·440·480) = 10560` exact), so `λ₁+λ₂ = 3` (trace) and `λ₁λ₂ = 2 + det(S) = 359/160`. This is a theorem (claim `D0-SCENE-ACTIVE-EIGENVALUES-001`, cert `vp_scene_active_eigenvalues_exact.py`, Lean `D0.Geometry.SceneActiveEigenvalues`). Correction: the earlier numerical readouts `1.420838…` / `1.579158…` were slightly inaccurate — they summed to `2.999997… ≠ 3`, whereas the exact eigenvalues `1.42094306…` / `1.57905694…` sum to `3`.
 
-This spectral split is the object the rest of Book 04 reads matter off of: the active pair drives the visible (transport) sector, the 30‑fold band is the archive the selector charges against, and the φ‑rescaling is what lets later sections compare a scene eigenvalue to a forced constant without smuggling in an external unit.
+This spectral split is the object the rest of BOOK_04 reads matter off of: the active pair drives the visible (transport) sector, the 30‑fold band is the archive the selector charges against, and the φ‑rescaling is what lets later sections compare a scene eigenvalue to a forced constant without smuggling in an external unit.
 
 ## 04.3 Matter objects are selectors, not passports
 
-Book 04 separates three different things: internal finite objects, dressed Standard-Model comparison values and external data checks. A matter object is admitted only through one of the following forms:
+BOOK_04 separates three different things: internal finite objects, dressed Standard-Model comparison values and external data checks. A matter object is admitted only through one of the following forms:
 
 1. **Finite support theorem.**  The carrier/support object is proved inside the finite D0 formalism.
 2. **Finite response theorem.**  A positive or quadratic response is normalized by the finite Born/readout theorem.
 3. **Strict finite variational selector certificate.**  A finite candidate family and score function select a unique internal object.
-4. **Basis-origin theorem.**  The up/down operator bases must themselves be outputs of finite basis finite variational selectors.  After those finite variational selectors are fixed, the mismatch matrix is unique up to declared quotient symmetries.
+4. **Basis-origin theorem.**  The up/down operator bases must themselves be outputs of finite-basis variational selectors.  After those finite variational selectors are fixed, the mismatch matrix is unique up to declared quotient symmetries.
 5. **Observable-transfer protocol.**  A frozen D0 object is compared to an external convention through a declared bridge.
 6. **No-go.**  The frozen operator family is insufficient to promote a claim.
 
 The word `finite variational selector` is therefore not a stylistic label.  It means a finite candidate set, a score functional and a strict minimizer/maximizer whose uniqueness is protected by the finite variational selector theorems.  Changing the selected object means changing the score functional, not changing a status table.
 
-The quasicrystal matter ontology used later in this book is summarized in 04.4: matter is read as defects, domain walls, holonomies, window weights and K0 gap-labeled spectra over the φ-quasicrystalline tiling hull. This ontology organizes the sector owners; it does not bypass the finite variational selector/readout/passport rules above.
+The quasicrystal matter ontology used later in this book is summarized in 04.4: matter is read as defects, domain walls, holonomies, window weights and K0 gap-labeled spectra over the φ-quasicrystalline tiling hull. This ontology organizes the sector owners; it does not bypass the variational selector, readout and passport rules above.
 
 ## 04.4 Matter as defects and gap-labeled spectra over the φ-quasicrystalline hull
 
@@ -614,11 +614,15 @@ This is the `3 angles + 1 phase` structure of CKM read off the scene topology, w
 
 **NO-GO on a 4th generation via M1 [^b04-30].** Suppose a 4th generation. A 4th generation is a 4th interface, which requires a 4th zone, which is a 4th structural necessity, hence a new distinguishing role, hence an entry in an external catalog to label that role — forbidden by M1. ⊥. The generation count is therefore closed at three not by tuning but by the catalog-freeness of the scene. **[^b04-24].**
 
+The preceding fourth-generation argument uses the chain from a further generation to a new zone and a new necessity-type as a premise. The full no-fourth-zone owner `D0-TOWER-STOP-NOEXT-001` remains PROOF-TARGET: its new-type branch requires a semantic exhaustivity theorem. The typed three-generation carriers keep their own stated scope.
+
 The static reading is separately ruled out: the bare interface-connectivity operator `M_ij = shared/√(cap_i·cap_j)` gives near-flat angle ratios `~1 : 1.09 : 0.90`, against the observed `1 : 0.19 : 0.017`. Hierarchy is therefore not static — M1 forces dynamical mass-dressing of the holonomy (GOLDEN D0-THEORY-DOSSIER THE IV.2). **[^b04-25].**
 
 ### 04.4.5 CKM K-class and oriented CP area
 
 The CP phase is the oriented noncommutative area of this holonomy, classifying the CKM K-class. By 04.4.4 the cycle rank of the interface triangle is `1`, so this oriented area carries exactly one irreducible phase — the single CKM CP phase, not a free parameter.
+
+This cycle-rank reading requires a bridge from the interface holonomy to the physical mixing phase. The finite cyclic-shift witness and the open basis-completion boundary are recorded in §04.10.
 
 ### 04.4.6 CKM↔PMNS hierarchy inversion from rank-nullity
 
@@ -628,6 +632,8 @@ The CP phase is the oriented noncommutative area of this holonomy, classifying t
 - **Neutrinos** live in the 30-fold degenerate kernel (the Sterile Archive). Degeneracy means no preferred basis, so rotation is unobstructed ⇒ **PMNS mixing is large**.
 
 So the long-standing Standard-Model puzzle — why quark mixing is tiny while lepton mixing is order-one — is read off `rank 3` vs `nullity 30` of one fixed scene, with **zero free parameters**. The kernel further inherits the three-zone split `30 = 8 ⊕ 10 ⊕ 12` (intra-zone difference vectors), so the zeroth-order PMNS pattern is zone democracy — the tri-bimaximal/trimaximal pattern is pulled into place rather than fitted (GOLDEN D0-THEORY-DOSSIER THE IV.4). **[^b04-26].**
+
+The preceding rank/nullity interpretation is qualitative. The finite Davis–Kahan bound `D0-CKM-DAVIS-KAHAN-GAP-BOUND-001` additionally requires a source mismatch and a spectral gap; the present-core basis completion is underdetermined by `D0-CKM-OVERLAP-UNDERDETERMINATION-NOGO-001`. Section §04.10 records the remaining Higgs/Yukawa selector and the status of the angle calculation.
 
 ### 04.4.7 Window-sector fractional charges
 
@@ -691,6 +697,8 @@ which BOOK_01 owns as the scene 1-skeleton edge count (cite, not re-derived here
 
 [^b04-33] — the primality→rigidity→discrete-defect chain is stated as a forcing argument; the executable certificate that checks "359 prime ⇒ no continuous internal gauge orbit on the edge carrier" is not yet present and must not be cited until it exists.
 
+The preceding rigidity argument is a forcing reading whose proposed certificate is still absent, as the note states. Separately, `D0-EDGE359-SCENE-SELECTION-NOGO-001` proves that the edge count alone does not select this scene; that finite result does not prove the primality-to-rigidity step.
+
 ### 04.5.2 The 359 ceiling is a distinguishability limit, not a normalization
 
 Elsewhere `359` appears as the count feeding `alpha_top` normalization. The sharper forcing reading is what makes `359` a *limit* rather than a tally:
@@ -698,6 +706,8 @@ Elsewhere `359` appears as the count feeding `alpha_top` normalization. The shar
 > The coherent-channel address space has cardinality exactly `359`. Injectively encoding more than `359` independent phase trajectories in one coherent cluster is impossible: addresses collide, and address collision is decoherence.
 
 This is a hard distinguishability ceiling in the sense of M1 — beyond `359` the cluster can no longer distinguish its own channels without an external catalog, which M1 forbids, so the encoding collapses. The edge count is therefore simultaneously the geometric 1-skeleton size and the coherent-address capacity; the two coincide because both are the same finite distinguishability budget. [^b04-38]
+
+The ceiling argument takes the stated coherent-channel address model and the identification of address collision with decoherence as premises. The edge count alone supplies the finite cardinality.
 
 ### 04.5.3 Companion embedding: the leakage/branching exponents are intrinsic
 
@@ -798,7 +808,7 @@ nonnegative detector state R(s);
 raw responses r_i = Σ_s E_i(s)R(s).
 ```
 
-Only then may Book 04 write
+Only then may BOOK_04 write
 
 ```math
 P(i)=\frac{r_i}{\sum_jr_j}.
@@ -820,7 +830,7 @@ This changes how matter claims are allowed to be written.  A particle table cann
 P_q(i)=\frac{r_i^q}{\sum_jr_j^q}
 ```
 
-is not a second D0 law.  At fixed response, it must collapse to the Born weight or fail the response-recovery equation.  Therefore Book 04 can no longer hide weak particle claims behind alternative weighting conventions.
+is not a second D0 law.  At fixed response, it must collapse to the Born weight or fail the response-recovery equation.  Therefore BOOK_04 can no longer hide weak particle claims behind alternative weighting conventions.
 
 ### 04.6.π The structural angle `π_0` is forced, not measured
 
@@ -926,6 +936,8 @@ The matter facts of this book (fractional charge, three generations, the spin-1/
 
 **[THE 04.6.M1.gen] Three boundary types ⇒ three generations [^b04-69]. [^b04-50].** The generation index is the zone label `9/11/13` of the minimal scene.  A fermion is a boundary resonance, and the 3D projection of the scene has exactly three boundary types: center/point `→ e`, torus/cycle `→ μ`, shell/sphere `→ τ`.  No fourth boundary type exists in 3D, so a fourth generation needs a fourth dimension or a hand-inserted boundary-type index — a catalog forbidden by M1.  This is the GOLDEN 3-boundary-type completeness argument; it is the structural complement to the `F₂` branch-defect generation index of BOOK_01 §01.23.
 
+The zone-to-lepton assignment in the preceding paragraph is a boundary-type reading. The canonical reconciliation of three geometric lines with the two nontrivial lepton orbits remains open in §04.10; the fourth-zone exhaustivity obligation remains `D0-TOWER-STOP-NOEXT-001` (PROOF-TARGET).
+
 **[THE 04.6.M1.grav] Gravity weakness as area-vs-volume holonomy [^b04-70]. [^b04-51].** Interaction strength scales as `1/N` with the number of interaction partners.  Local gauge forces act on the lightcone surface ("now"), `N∼R²`; gravity is a holonomic/memory force acting over the whole 4D history volume, `N∼R⁴`.  Hence the CORE ratio
 
 ```math
@@ -943,9 +955,9 @@ with `R` the dimensionless history scale (nodes/layers in the observer window). 
 **[THE 04.6.M1.time] Heat-trace monotonicity ⇒ time arrow [^b04-74]. [^b04-52].** A merge `A+B→C` is information-irreversible; reversing it requires knowing which `A,B` produced `C`, which must be stored in an external backup of the past.  The universe is autonomous (no external disk), so by M1 the past information is erased into heat/gravity and the chosen functional (heat-trace / diffusion entropy) is monotone under admissible dynamics.  Any model where this functional is non-monotone without external pumping is excluded as non-reproducible.  (`Tr(Tⁿ)=(−1)ⁿL_n` and the heat-trace channel are owned by BOOK_06; the matter-book contribution here is the no-external-backup forcing.)
 ## 04.7 Electroweak radial depth as a concrete finite variational selector
 
-The matter sector inherits the single action section from Book 03.  Electroweak quantities are therefore read as finite radial depths and comparison outputs, not as independent primitive constants.
+The matter sector inherits the single action section from BOOK_03.  Electroweak quantities are therefore read as finite radial depths and comparison outputs, not as independent primitive constants.
 
-The depth-35 reading has an explicit Book 04 finite variational selector owner:
+The depth-35 reading has an explicit BOOK_04 finite variational selector owner:
 
 ```text
 D0.Matter.electroweakDepth35FullSupportClaim
@@ -1056,7 +1068,7 @@ with `W` the memory winding number. There is no "substance" term: a leptonic res
 
 **[THE 04.8.L.0] Lepton/baryon copies are Lucas-quantized [^b04-88]. [^b04-79].** The reason the electron has copies `μ, τ` (and the baryon sector has heavy modes) is that in a discrete `φ`-graph the layer capacities cannot take arbitrary real values — they quantize *integrally* as Lucas numbers `L_n`. A non-integer layer capacity would need an external ruler to define the fractional part, ⊥M1. So the only admissible excitation capacities are `{L_n}`.  The signed Lucas *trace identity* `Tr(T^n)=(-1)^n L_n` and its uniqueness-of-projection forcing are owned by 04.0 (the Lucas-trace canonical integer projection, certified by existing finite certificates); the generation-count cutoff at `n=15` (the `9n` budget break) is owned by 04.4. What this section adds is the *mass-ratio* consequence of that same integer ladder.
 
-**[AUDIT 04.8.SEDENION.3] Real Cayley–Dickson core, representation bridge still open.**
+**[AUDIT 04.8.SEDENION.3] Exact Clifford/CAR core and open typed D0 representation bridge.**
 The former `D0-SEDENIONS-THREE-GENERATIONS-001` owner was status-inflated: its Lean content was only a three-element label type with hand-written permutations.  It did not define sedenion multiplication, octonionic subalgebras, algebra automorphisms, a Clifford representation, or minimal left ideals.  That positive claim is therefore deprecated.
 
 The algebraic carrier is now real and machine-owned in two layers.  `D0-CAYLEY-DICKSON-TOWER-001` constructs the recursive integer Cayley–Dickson tower
@@ -1073,17 +1085,23 @@ $\{0,2,4,6,8,10,12,14\}$,
 $\{0,3,4,7,8,11,12,15\}$,
 with common quaternion $\{0,4,8,12\}$.  These are now separately machine-checked as multiplicatively closed and stabilized setwise by the Brown $S_3$ generators.  They are **not** the older three $H=\{0,1,2,3\}$-containing canonical carriers used by the signed-monomial audit, so the positive Brown construction and `D0-SEDENION-SIGNED-BASIS-S3-NOGO-001` are complementary rather than contradictory.
 
-The `D0-SEDENION-D0-REPRESENTATION-FUNCTOR-001` representation bridge is now formalized and certified (`CORE-FORMALIZED`, Lean `D0.Algebra.SedenionClifford8`, cert `vp_sedenion_clifford8_car.py`):
+The finite Clifford/CAR core is `CORE-FORMALIZED` in `D0.Algebra.SedenionClifford8`. It provides partial support for `D0-SEDENION-D0-REPRESENTATION-FUNCTOR-001` (`PROOF-TARGET`). The Lean declarations check the Clifford relations, monomial traces and Witt CAR on integer matrices, with the Witt operators scaled by 2. The certificate `vp_sedenion_clifford8_car.py` also checks the normalized algebra and probes the proposed family sectors:
 1. The complexified sedenion left-multiplication operators $L_1, \dots, L_8$ satisfy the exact Clifford algebra relations $\{L_i, L_j\} = -2\delta_{ij} I_{16}$ for $C\ell(0,8)$.
 2. All 256 Clifford monomials are mutually orthogonal under the Frobenius inner product $\operatorname{Tr}(M_A^T M_B) = 16\delta_{AB}$, spanning the complete matrix algebra $\operatorname{Mat}(16, \mathbb{R})$.
 3. The four-pair Witt ladder operators $a_j = \frac{1}{2}(-L_j + \mathrm{i} L_{j+4})$ and $a_j^\dagger = \frac{1}{2}(L_j + \mathrm{i} L_{j+4})$ ($j=1,\dots,4$) satisfy the exact fermionic Canonical Anticommutation Relations (CAR): $\{a_j, a_k\} = 0$, $\{a_j^\dagger, a_k^\dagger\} = 0$, $\{a_j, a_k^\dagger\} = \delta_{jk} I_{16}$.
-4. Under the Brown $S_3$ automorphism $\psi_3$, the three generation sectors have exact rank 24 in the semi-spinor sector ($I_1^+ \oplus \psi_3(I_1^+) \oplus \psi_3^2(I_1^+)$) and rank 48 in the full generation sector ($\mathcal{S}_1 \oplus \mathcal{S}_2 \oplus \mathcal{S}_3$), establishing strict linear independence of three fermion generations with an untriplicated gauge algebra. This family $S_3$ remains distinct from standard $\operatorname{Spin}(8)$ triality. The legacy three-label scaffold remains a negative control.
+4. Under the Brown $S_3$ automorphism $\psi_3$, the certificate reports rank 24 in the semi-spinor sector ($I_1^+ \oplus \psi_3(I_1^+) \oplus \psi_3^2(I_1^+)$) and rank 48 in the full generation sector ($\mathcal{S}_1 \oplus \mathcal{S}_2 \oplus \mathcal{S}_3$). These ranks are computed by numerical elimination on Gram matrices. The code uses a pivot threshold of `1e-6` and an elimination threshold of `1e-9`. The family $S_3$ and standard $\operatorname{Spin}(8)$ triality are specified by different constructions. Equal group order alone does not identify their actions (`D0-TRIALITY-SEDENION-S3-DISJOINTNESS-GUARD-001`); the general counterexample does not decide whether an intertwiner exists for these particular actions. The legacy three-label scaffold remains a negative control.
+
+The Lean scaffold `D0.Algebra.CliffordThreeFamilies` proves the dimension counts and a nonzero vacuum projector. The common gauge-sector declaration checks a dimension sum and a reflexive equality. The pending owners `D0-CLIFFORD-THREE-INDEPENDENT-FAMILIES-001` and `D0-CLIFFORD-SINGLE-GAUGE-SECTOR-001` require explicit source subspaces, their independence and an operator-level common gauge action. The typed D0 bridge additionally needs an equivariant map into the existing D0 generation carrier.
+
+<a name="majorana-albert-charge"></a>
 
 **[THE 04.8.JORDAN.BL] Albert Jordan algebra and Majorana $B - L$ elimination (`D0-ALBERT-JORDAN-BL-ELIMINATION-001`).**
-In `D0.Algebra.AlbertJordan`, the 2-dimensional anomaly variety $\operatorname{span}\{Y, B - L\}$ is dynamically collapsed to the single Standard Model hypercharge ray $\operatorname{span}\{Y\}$:
-1. In the exceptional Jordan algebra $J_3(\mathbb{O})$ (dimension 27, automorphism $F_4 / E_6$), the right-handed neutrino Majorana mass term $\overline{(\nu^c)^c} \nu^c$ carries gauge charge $2b$ under general generator $aY + b(B - L)$.
-2. Majorana condensation and gauge invariance of the singlet condensate strictly demand $2b = 0 \implies b = 0$.
-3. This eliminates $B - L$ dynamically, transforming $Y_{\nu^c} = 0$ from an arbitrary convention into an algebraic consequence of Majorana neutrino mass generation.
+In `D0.Algebra.AlbertJordan`, neutrality of the uncompensated Majorana bilinear restricts the 2-dimensional anomaly variety $\operatorname{span}\{Y, B - L\}$ to the Standard Model hypercharge ray $\operatorname{span}\{Y\}$:
+1. The exceptional Jordan algebra $J_3(\mathbb{O})$ (dimension 27) and the $F_4 / E_6$ symmetry labels describe the Albert-algebra interpretation. In the Lean charge model, the right-handed neutrino Majorana mass term $\overline{(\nu^c)^c} \nu^c$ carries gauge charge $2b$ under general generator $aY + b(B - L)$.
+2. Gauge invariance of the uncompensated bilinear gives $2b = 0 \implies b = 0$.
+3. In that charge model, the elimination of $B - L$ gives $Y_{\nu^c} = 0$.
+
+The charged-scalar control `D0-MAJORANA-BL-SCALAR-COMPENSATION-NOGO-001` permits `2b + qφ = 0` through `qφ = -2b`. The charge theorem takes uncompensated neutrality as a premise. The [frozen-scene calculation in §04.11](#majorana-frozen-scene) tests whether the fixed carrier supplies that premise.
 
 ### The muon ratio: forced-additive integer part (THE), φ⁻² correction (HYP)
 
@@ -1143,7 +1161,7 @@ The active candidate family is the three terminal charged branches
 \mathcal G_\ell=\{e,\mu,\tau\}.
 ```
 
-The finite variational selector/action data are no longer an unowned coefficient table. The active charged-lepton coefficient owner is
+The variational selector and action data are no longer an unowned coefficient table. The active charged-lepton coefficient owner is
 
 ```text
 D0.Matter.ChargedLeptonCoefficientOrigin
@@ -1188,7 +1206,9 @@ The Lean no-retuning statement (`D0.Matter.charged_lepton_mass_transfer_no_free_
 
 **[Iter22 eight-front]** **Riemann-Hurwitz branch index (genus-0 consistency, no uniqueness).** The charged-lepton shell-torus cover is assembled from cyclic companion blocks — the 4-cycle C4 (charpoly z⁴−λ) and 3-cycle R3 (charpoly z³−λ) of D0-EDGE-RAMIFICATION-001. The new claim **D0-LEPTON-RIEMANN-HURWITZ-BRANCH-INDEX-001** (CERT-CLOSED) machine-checks three finite facts over ℚ/ℤ: (i) the cyclic relations C4⁴=λ·I and R3³=λ·I; (ii) the ramification index of an n-cycle is n with Puiseux/ramification exponent 1/n, giving the muon entry 1/4 and tau entry 1/3; and (iii) the Riemann-Hurwitz Euler-characteristic balance — for a connected cyclic degree-n cover of ℙ¹ totally ramified over two points (defect 2(n−1)), the genus solves 2−2g = n·2 − 2(n−1) = 2, forcing g=0. Crucially this is a *consistency* identity, NOT a selection principle: the same arithmetic yields genus 0 for n = 2,3,4,5 alike, so Riemann-Hurwitz does **not** single out the pair (4,3) — any uniqueness reading is false. Likewise the branch index does not determine the operator (the independently established NO-GO D0-LEPTON-PUISEUX-UNIQUENESS-OBSTRUCTION-001 exhibits two distinct 4×4 operators sharing index 1/4). No PDG mass enters anywhere; the finite Green resolvent over the full cover and the branch-index uniqueness certificate remain PROOF-TARGET under D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001.
 
-**[Lepton Green resolvent owned].** The finite shell-torus Green resolvent `G_shell(z)=(I-z*U_eff)^-1` over the cyclic companion cover `U_eff=diag(P4,P3)` (7x7 permutation, order `lcm(4,3)=12`, invertible) exists on a nonempty non-pole domain (`z=0`: `det=1`); `det(I-zU)=(1-z^4)(1-z^3)` so the pole set is finite (`D0-LEPTON-FINITE-GREEN-RESOLVENT-OWNER-001`, CERT-CLOSED, Lean `D0.Matter.LeptonFiniteGreenResolventOwner`). This closes the resolvent checkpoint; canonical branch projectors stay no-go-bounded (`D0-LEPTON-PUISEUX-UNIQUENESS-OBSTRUCTION-001`) and the mass decimals stay external EFT/IR (HYP).## 04.9 Neutrino leakage sector
+**[Lepton Green resolvent owned].** The finite shell-torus Green resolvent `G_shell(z)=(I-z*U_eff)^-1` over the cyclic companion cover `U_eff=diag(P4,P3)` (7x7 permutation, order `lcm(4,3)=12`, invertible) exists on a nonempty non-pole domain (`z=0`: `det=1`); `det(I-zU)=(1-z^4)(1-z^3)` so the pole set is finite (`D0-LEPTON-FINITE-GREEN-RESOLVENT-OWNER-001`, CERT-CLOSED, Lean `D0.Matter.LeptonFiniteGreenResolventOwner`). This closes the resolvent checkpoint; canonical branch projectors stay no-go-bounded (`D0-LEPTON-PUISEUX-UNIQUENESS-OBSTRUCTION-001`) and the mass decimals stay external EFT/IR (HYP).
+
+## 04.9 Neutrino leakage sector
 
 The neutrino sector is a neutral leakage representation.  Its internal support pattern is
 
@@ -1245,7 +1265,9 @@ The support ratio `Δm²_{21}/Δm²_{31}=δ_0/4` and the bridge "one external os
 
 **Neutrino mass as a closed passport (`D0-NEUTRINO-MASS-PASSPORT-001`, `PASSPORT-CLOSED`).** The D0-internal object is the dimensionless sterile-seam channel `P_sterile := Δα²`, over the CORE-exact gluing anomaly `Δα` (`D0-DELTA-ALPHA-EXACT-001`). The external reading `m_ν/m_e ~ P_sterile` is *packaging*: external neutrino data may be compared against it but may **not** tune `Δα`, `μ₁`, `μ₂`, or `α` (no reverse selection). Neutrino mass is **not** a CORE theorem; the bridge is closed as a passport per `D0-BRIDGE-COMPRESSION-001` (cert `vp_neutrino_mass_passport.py`).
 
-**[Alpha/neutrino seam stays dimensionless].** The profinite Dixmier campaign (Outcome B) closes only dimensionless internal structure (a trace-class no-go); it makes NO mass-passport promotion and does not derive the measured alpha. The alpha/neutrino seam remains dimensionless. See `D0-ALPHA-PROFINITE-TOWER-NOGO-001`.## 04.10 CKM as finite basis origin, not a free matrix
+**[Alpha/neutrino seam stays dimensionless].** The profinite Dixmier campaign (Outcome B) closes only dimensionless internal structure (a trace-class no-go); it makes NO mass-passport promotion and does not derive the measured alpha. The alpha/neutrino seam remains dimensionless. See `D0-ALPHA-PROFINITE-TOWER-NOGO-001`.
+
+## 04.10 CKM as finite basis origin, not a free matrix
 
 ### Arity first: the CKM parameter count is forced, not assumed
 
@@ -1281,6 +1303,8 @@ Status: NO-GO (by contradiction, DEF 0.2.2). Four generations are forbidden: the
 
 This is an *arity* closure only: it fixes how many angles and phases exist and forbids a fourth generation. It does NOT pin the numerical angles, the CP phase value, or RG-dressed passport entries — those remain downstream of the external convention/RG/readout layer (see the closing scope note).
 
+The fourth-generation chain above uses the extra-interface and new-necessity-type steps as premises. The full no-fourth-zone owner `D0-TOWER-STOP-NOEXT-001` remains PROOF-TARGET until the new-type semantic exhaustivity joint is proved.
+
 ### CKM <-> PMNS hierarchy inversion is rank-nullity, zero parameters
 
 The same scene that fixes the arity also explains, with zero free parameters, one of the standing unexplained facts of the Standard Model: why quarks mix *weakly* and leptons mix *strongly*. The split is rank-nullity of the scene adjacency operator A (rank(A)=3, nullity=30; the bare rank/nullity bookkeeping is owned by BOOK_01 and BOOK_03 — here it is the load-bearing flavor statement, not gauge bookkeeping):
@@ -1294,6 +1318,8 @@ neutrinos       -> sterile traced-out complement (D0: archive): kernel 30-fold d
 ```
 
 Status: THE (zero-parameter). Strong lepton mixing vs. weak quark mixing is a consequence of the rank-3 / nullity-30 split of the scene, with no fitted parameter: a non-degenerate spectrum forces a hierarchical (Fadeev-N / FN-style) basis whose overlaps are small, while a 30-fold degenerate kernel is rotation-invariant, so its diagonalizing basis is unconstrained and the overlap is generically large [^b04-102]. The CKM-side reading: CKM is small *because* the up/down bases below sit in the non-degenerate active sector — smallness is inherited from the spectrum, not imposed.
+
+The preceding hierarchy reading is qualitative. `D0-CKM-DAVIS-KAHAN-GAP-BOUND-001` bounds mixing given a source mismatch and an isolated gap, while `D0-CKM-OVERLAP-UNDERDETERMINATION-NOGO-001` records the missing canonical basis completion.
 
 ### The two-step finite object
 
@@ -1359,15 +1385,19 @@ phase/permutation quotient.
 
 It is not an internal free parameter and it is no longer merely a matrix theorem after hand-picked bases.  What remains open is narrower: the physical CKM passport must evaluate the frozen origin object without post-hoc permutation, with concrete physical score terms declared before comparison, and any comparison to observed CKM entries must still pass through the external convention/RG/readout layer.
 
+The preceding statement is conditional on the specified fixed origin and basis data. The basis-completion no-go below retains the additional internal selector obligation.
+
 **Deep-stitch status (Iteration 22): CKM class-5 parity exclusion is an honest PROOF-TARGET (parity alone is insufficient).** Finite arithmetic on `(ℤ/44)*` gives `|·|=φ(44)=20`, subgroup orders `{1,2,4,5,10,20}`, class-5 odd, shell step `+2` even, `det(T)=−1`. But the Lean lemma `parity_only_does_not_witness_obligation` **proves** that parity alone cannot separate class 5 from class 1 (same parity fibre), so the proposed parity/orientation exclusion is **not** a rigorous contradiction. The exact missing artifact is a formal orientation-parity selector `sel(order,step,det)` landing class 5 (not 20/1) in a forbidden coset; class-20 stays allowed and no measured CKM angle is used. Owner: `D0-CKM-CLASS5-PARITY-EXCLUSION-001` (PROOF-TARGET), Lean `D0.Matter.CKMClass5ParityExclusion`, cert `vp_ckm_class5_parity_exclusion.py`.
 
-**[Iter22 eight-front]** **Class-5 selector owner (Front F2, D0-CKM-CLASS5-SELECTOR-OWNER-001, CERT-CLOSED).** The class-5 aliasing exclusion is owned upstream (D0-CLASS5-ALIASING-001); §04.10 now also carries its *selector owner* — the finite witness that wires the pointer collision to the proven M1 selector spine. The M1-admissible characteristic classes {1, 5, 20} are separated by their cyclic winding-orbit lengths (orbitLength d = d), and class 5 is the unique one whose orbit length equals the operational address count D_Σ = 5; classes 1 and 20 do not collide, so class 20 is explicitly NOT excluded. The owner object is a concrete `FiniteSelector` over the readout candidates {diagonal/no-hidden-register, partial register, full register} with register-cost {0, 1, 20}: the diagonal is the unique strict minimum, hence `M1Forced` via the proven `selector_M1Forced`, and every hidden-register alternative `RequiresExternalCatalogue` via `m1_alternative_needs_catalogue` (D0.Matter.CKMClass5SelectorOwner.class5_selector_owner) — a genuine term-mode witness, not a ¬Forced shell. A parity-only rule cannot do this work: orbit-1 and orbit-5 are both odd and map to the same fibre (certified negative control). The full M1 hidden-memory contradiction (grammar 01.11C, holographic pointer machine) remains the upstream frontier obligation; this owner certifies only the finite selector witness.
+**[Iter22 eight-front]** **Class-5 selector owner (Front F2, D0-CKM-CLASS5-SELECTOR-OWNER-001, CERT-CLOSED).** The class-5 aliasing exclusion is owned upstream (D0-CLASS5-ALIASING-001); §04.10 now also carries its *selector owner* — the finite witness that wires the pointer collision to the proven M1 selector spine. The M1-admissible characteristic classes {1, 5, 20} are separated by their cyclic winding-orbit lengths (orbitLength d = d), and class 5 is the unique one whose orbit length equals the operational address count D_Σ = 5; classes 1 and 20 do not collide, so class 20 is explicitly NOT excluded. The owner object is a concrete `FiniteSelector` over the readout candidates {diagonal/no-hidden-register, partial register, full register} with register-cost {0, 1, 20}: the diagonal is the unique strict minimum, hence `M1Forced` via the proven `selector_M1Forced`, and every hidden-register alternative `RequiresExternalCatalogue` via `m1_alternative_needs_catalogue` (D0.Matter.class5_selector_owner) — a genuine term-mode witness, not a ¬Forced shell. A parity-only rule cannot do this work: orbit-1 and orbit-5 are both odd and map to the same fibre (certified negative control). The full M1 hidden-memory contradiction (grammar 01.11C, holographic pointer machine) remains the upstream frontier obligation; this owner certifies only the finite selector witness.
 
 **[CKM overlap underdetermination].** The mismatch matrix is unique *given* fixed bases, but present-core does not force the basis completion: two admissible rational-orthogonal completions (3-4-5 and 5-12-13 rotations) give different Cabibbo overlap invariants `|V_mix_12|^2 = 16/25` vs `144/169` (`D0-CKM-OVERLAP-UNDERDETERMINATION-NOGO-001`, Lean `D0.Matter.CKMOverlapUnderdeterminationNoGo`). The overlap is underdetermined by present-core; a canonical selector (symmetry-breaking / modulus-fixing) is a new primitive, not a present-core theorem.
 
 **[CKM/PMNS dichotomy from the derived generation algebra `⟨D_zone, S_zone⟩` — qualitative, downstream of F6].** The generation matrix algebra is `M₃(ℂ) = Alg*(D_zone, S_zone)` on the three zone-lines, with `D_zone = diag(24,22,20)` (degree frame) and `S_zone[i,j] = √(n_i n_j)` the zone-transfer, sharing the eigenvector `v = √n` (`D_zone − S_zone = 33·I − v·vᵀ`, `|v|² = 33`) while `[D_zone, S_zone] ≠ 0` — a single derived algebra with structural, nonzero family mixing. Read in the two Yukawa frames it gives a **dichotomy**: *misaligned* frames yield **large** (PMNS-scale) angles and *aligned* frames yield **small** (CKM-scale) angles, with exact-zero mixing as the degenerate negative control. This is recorded as a *qualitative* structural observation only — the exact-angle attempts remain open and downstream of the F6 Higgs/Yukawa selector, not a closed prediction.
 
-**[The systematic 3↔2 generation tension.]** One obstruction recurs identically in three structures built from the same data: the degree frame forces a clean geometric **3** (`g₂₄, g₂₂, g₂₀`), while the `(ℤ/44)*` window classes and the lepton cycle-orbits (`blockdiag(4-cycle, 3-cycle)`) each split **2**. So `PRIM-LEPTON-BRANCH-FIXING-OPERATOR` and the window `MECH-LIMIT-D` are the *same* open gap seen twice — a missing canonical reconciliation `π : 𝒢_zone^{(3)} → {window classes}^{(2)}` with the third generation as `ker π`. This is D0's recurring open generation structure, recorded as a scoped open target, not a closed result.## 04.11 SM-facing finite gauge decomposition
+**[The systematic 3↔2 generation tension.]** One obstruction recurs identically in three structures built from the same data: the degree frame forces a clean geometric **3** (`g₂₄, g₂₂, g₂₀`), while the `(ℤ/44)*` window classes and the lepton cycle-orbits (`blockdiag(4-cycle, 3-cycle)`) each split **2**. So `PRIM-LEPTON-BRANCH-FIXING-OPERATOR` and the window `MECH-LIMIT-D` are the *same* open gap seen twice — a missing canonical reconciliation `π : 𝒢_zone^{(3)} → {window classes}^{(2)}` with the third generation as `ker π`. This is D0's recurring open generation structure, recorded as a scoped open target, not a closed result.
+
+## 04.11 SM-facing finite gauge decomposition
 
 The matter/gauge row is not merely the statement that D0 has an anomaly-compatible representation. The core object is a finite gauge-decomposition ledger:
 
@@ -1424,25 +1454,27 @@ A different gauge factor list or a different one-generation ledger is not a seco
 
 This still does not prove the full Standard-Model Lagrangian from first principles.  What is closed is the finite carrier/representation/anomaly skeleton and the rule that the SM/EFT bridge cannot alter it.  The remaining work is stronger: derive the representation ledger itself from the lower D0 matter-operator origin and then evaluate running couplings/masses as external transfer, not as core knobs.
 
-**Hypercharge as a graph current and the anomaly-cancellation owner (`D0-SM-ANOMALY-CANCELLATION-OWNER-001`).** On the complete tripartite carrier `K(9,11,13)` (33 vertices, 359 cross-zone edges) the one-generation hypercharge row (left-handed Weyl convention `Y = (1/6, −2/3, 1/3, −1/2, 1, 0)`) is **anomaly-free**: the gravitational·U(1), U(1)³, SU(2)²·U(1) and SU(3)²·U(1) sums all vanish exactly over `ℚ` (Lean `D0.Matter.HyperchargeGraphFlowOwner.sm_anomaly_cancellation_owner`, consolidating the CORE `D0.Gauge.AnomalySums` / `D0-GAUGE-MATTER-002` with the `K(9,11,13)` framing; cert `vp_sm_anomaly_cancellation_owner.py`, controls: omit `eRc` ⇒ U(1)³ ≠ 0, a stray denominator-5 charge breaks a sum, SM-table-as-origin rejected). **The minimal hypercharge denominator `6` is now CLOSED (`D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001`, CERT-CLOSED).** It is *derived*, not read off the table, by the correct route — integer-charge quantization of colour-singlet bound states, using only structure D0 carries (SU(2) doublet splitting `Q = T3 + Y`, `T3 = ±1/2`; colour triality, a baryon = **3** quarks = the rank-3 / three-zone structure): a 3-quark baryon `uud` has charge `3Y_q + 1/2`, which is an integer iff `Y_q = (2m+1)/6`, so the **minimal positive quark hypercharge is `1/6`** (`one_sixth_minimal`); the lepton-doublet quantum `1/2` and the charged-singlet quantum `1` are integer multiples, so the hypercharge lattice is `(1/6)ℤ` and the minimal denominator is exactly `6` (Lean `D0.Matter.HyperchargeMinimalDenominator`, cert `vp_sm_hypercharge_minimal_denominator.py`; controls: `Y_q = 1/3 ⇒` non-integer baryon, the row is not in `(1/5)ℤ`, SM-table-as-origin rejected since `1/6` is the *derived* minimal value). **Honest demotion of the wrong route:** the divergence-free edge-current space of `K(9,11,13)` has dimension `E − V + 1 = 327`, so the graph flow **alone** underdetermines a five-entry row — deriving the *full* row as such a current stays PROOF-TARGET (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`), but the denominator is closed by integrality, not by topology. No SM charge table is imported as a proof of origin.
+**Hypercharge as a graph current and the anomaly-cancellation owner (`D0-SM-ANOMALY-CANCELLATION-OWNER-001`).** On the complete tripartite carrier `K(9,11,13)` (33 vertices, 359 cross-zone edges) the one-generation hypercharge row (left-handed Weyl convention `Y = (1/6, −2/3, 1/3, −1/2, 1, 0)`) is **anomaly-free**: the gravitational·U(1), U(1)³, SU(2)²·U(1) and SU(3)²·U(1) sums all vanish exactly over `ℚ` (Lean `D0.Matter.sm_anomaly_cancellation_owner`, consolidating the CORE `D0.Gauge.AnomalySums` / `D0-GAUGE-MATTER-002` with the `K(9,11,13)` framing; cert `vp_sm_anomaly_cancellation_owner.py`, controls: omit `eRc` ⇒ U(1)³ ≠ 0, a stray denominator-5 charge breaks a sum, SM-table-as-origin rejected). **The minimal hypercharge denominator `6` is now CLOSED (`D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001`, CERT-CLOSED).** It is *derived*, not read off the table, by the correct route — integer-charge quantization of colour-singlet bound states, using only structure D0 carries (SU(2) doublet splitting `Q = T3 + Y`, `T3 = ±1/2`; colour triality, a baryon = **3** quarks = the rank-3 / three-zone structure): a 3-quark baryon `uud` has charge `3Y_q + 1/2`, which is an integer iff `Y_q = (2m+1)/6`, so the **minimal positive quark hypercharge is `1/6`** (`one_sixth_minimal`); the lepton-doublet quantum `1/2` and the charged-singlet quantum `1` are integer multiples, so the hypercharge lattice is `(1/6)ℤ` and the minimal denominator is exactly `6` (Lean `D0.Matter.HyperchargeMinimalDenominator`, cert `vp_sm_hypercharge_minimal_denominator.py`; controls: `Y_q = 1/3 ⇒` non-integer baryon, the row is not in `(1/5)ℤ`, SM-table-as-origin rejected since `1/6` is the *derived* minimal value). **Honest demotion of the wrong route:** the divergence-free edge-current space of `K(9,11,13)` has dimension `E − V + 1 = 327`, so the graph flow **alone** underdetermines a five-entry row — deriving the *full* row as such a current stays PROOF-TARGET (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`), but the denominator is closed by integrality, not by topology. No SM charge table is imported as a proof of origin.
 
 **Deep-stitch closure (Iteration 22): the divergence-free hypercharge flow lattice has dimension 327 (CERT-CLOSED), but underdetermines the row.** On `K(9,11,13)` (V=33, E=359) the space of divergence-free integer edge-currents is the cycle lattice `dim ker(B)=E−V+1=327` with `rank(B)=V−1=32`. Honestly, this 327-dimensional flow alone underdetermines the hypercharge row, and anomaly-freedom is met by a 2-dimensional space (B−L is itself anomaly-free with denominator 3), so neither the flow nor anomaly-freedom forces the row or the denominator. The flow→Weyl-ledger map `Φ` is now a certified NO-GO (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`; see the Iter25 four-wall closure below); the denominator 6 is owned separately by the integrality route `D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001`. Owner: `D0-HYPERCHARGE-FLOW-LATTICE-001` (CERT-CLOSED), Lean `D0.Matter.HyperchargeFlowLattice`, cert `vp_hypercharge_graph_flow_owner.py`.
 
-**[Iter22 eight-front]** Front F7 (NO-GO), closed honestly. The Standard-Model hypercharge row Y=(1/6,-2/3,1/3,-1/2,1,0) on the one-generation charge 6-vector (q_L,u^c,d^c,ℓ_L,e^c,ν^c) is NOT forced by anomaly-freedom plus the proposed constraints. Over Q we prove: (a) the three linear anomaly/gauge constraints — gravitational·U(1), SU(2)²·U(1) and SU(3)²·U(1) — are the rows of the 3×6 multiplicity matrix A=[[6,3,3,2,1,1],[3,0,0,1,0,0],[2,1,1,0,0,0]], which has rank exactly 3 (an explicit 3×3 minor on columns {0,1,4} has determinant 3≠0, and A has only three rows), so by rank–nullity the solution space has dimension 6−3=3; (b) both Y and B−L=(1/3,-1/3,-1/3,-1,1,1) satisfy every constraint — gravitational, SU(2), SU(3) and the cubic U(1)³ — and are Q-linearly independent; (c) therefore the joint anomaly-free set contains the 2-dimensional span{Y,B−L}: it is not a single ray, so the SM row is underdetermined. The only thing that removes B−L is imposing Y_{ν^c}=0 (that the right-handed neutrino is hypercharge-neutral), which is an SM convention — an input, not a derived consequence — so singling out Y this way is question-begging. (The minimal denominator 6 of Y is a separate fact, owned by the integrality route D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001, and likewise does not single out the row: B−L is anomaly-free with denominator 3.) Lean: D0.Matter.HyperchargeAnomalyVariety (theorem anomaly_free_contains_two_independent); certificate `vp_hypercharge_anomaly_variety.py`. Claim D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001 (CERT-CLOSED, NO-GO). Uniqueness owner D0-SM-HYPERCHARGE-ROW-OWNER-001 is NOT minted (it is false); the flow→Weyl-ledger map Φ is the named missing artifact under D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001.
+**[Iter22 eight-front]** Front F7 (NO-GO), closed honestly. The Standard-Model hypercharge row Y=(1/6,-2/3,1/3,-1/2,1,0) on the one-generation charge 6-vector (q_L,u^c,d^c,ℓ_L,e^c,ν^c) is NOT forced by anomaly-freedom plus the proposed constraints. Over Q we prove: (a) the three linear anomaly/gauge constraints — gravitational·U(1), SU(2)²·U(1) and SU(3)²·U(1) — are the rows of the 3×6 multiplicity matrix A=[[6,3,3,2,1,1],[3,0,0,1,0,0],[2,1,1,0,0,0]], which has rank exactly 3 (an explicit 3×3 minor on columns {0,1,4} has determinant 3≠0, and A has only three rows), so by rank–nullity the solution space has dimension 6−3=3; (b) both Y and B−L=(1/3,-1/3,-1/3,-1,1,1) satisfy every constraint — gravitational, SU(2), SU(3) and the cubic U(1)³ — and are Q-linearly independent; (c) therefore the joint anomaly-free set contains the 2-dimensional span{Y,B−L}: it is not a single ray, so the SM row is underdetermined. The only thing that removes B−L is imposing Y_{ν^c}=0 (that the right-handed neutrino is hypercharge-neutral), which is an SM convention — an input, not a derived consequence — so singling out Y this way is question-begging. (The minimal denominator 6 of Y is a separate fact, owned by the integrality route D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001, and likewise does not single out the row: B−L is anomaly-free with denominator 3.) Lean: D0.Matter.HyperchargeAnomalyVariety (theorem anomaly_free_contains_two_independent); certificate `vp_hypercharge_anomaly_variety.py`. Claim D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001 (CERT-CLOSED, NO-GO). The six-field row remains underdetermined here. D0-SM-HYPERCHARGE-ROW-OWNER-001 below concerns the separate five-field problem. The flow→Weyl-ledger map Φ remains the named artifact under D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001.
 
 **[Iter25 — the flow→Weyl map `Φ` is now a certified NO-GO (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`, cert `vp_hypercharge_flow_weyl_nogo.py`).** No canonical flow on `K(9,11,13)` carries the `SU(3)×SU(2)×U(1)` root/Weyl structure, so `Φ` cannot exist internally and any hypercharge labeling is an external passport. Four independent walls: (1) **rank** — active adjacency rank `3` < SM Cartan rank `4`; (2) **Weyl** — the induced graph-automorphism action on the three eigendirections is *trivial* (order 1) versus `|W_SM| = 12`; (3) **roots** — the three active eigendirections are orthogonal (`90°`) with *unequal* lengths (eigenvalues `−12.08, −9.76, 21.84`), not the `120°`-equal `A₂` geometry; (4) **pigeonhole** — hypercharge takes 6 distinct values but the scene canonically distinguishes only 3 `Aut`-invariant (zone-constant) functionals. The seductive coincidence is *rejected out loud*: the active cubic `λ³ − 359λ − 2574` has non-square discriminant `6185264`, so its **Galois** group is `S₃ = |Weyl(SU(3))|` — an order-6 group-name match, but a Galois group permuting conjugate algebraic numbers is **not** an orthogonal graph symmetry (it cannot permute eigenvectors of distinct eigenvalues and commute with `A`), so asserting it as a physical Weyl carrier is exactly the back-fit the entry contract forbids. **Root cause:** for equal zones `K(n,n,n)` the zone-block permutations `S₃` *are* graph automorphisms (a geometric Weyl `S₃` exists, and the quotient degenerates to a repeated eigenvalue — a genuine symmetric point), so the M1-forced `+2` progression `{L₅−2, L₅, L₅+2}` that makes the zones pairwise-distinct is precisely what destroys the `SU(3)` Weyl carrier — one cause, two effects, the same carrier-count wall as the owned LEPTON-BRANCH (`2 < 3`) and role-cycle NO-GOs, one dimension up. This *sharpens* the root-carrier reason of `D0-DSIGMA-ROLE-CYCLE-CARRIER-CANONICAL-NOGO-001` into four explicit spectral walls. Honest scope: this does not touch the anomaly row (owned, 2-dim variety, `B−L` in RH singlets), and does not claim the SM group is wrong — only that the canonical scene data cannot geometrically derive its root/Weyl structure.
 
 **[Iter23 — where the `B−L` freedom lives (localization of the F7 NO-GO).** One might hope to escape the `ν^c`-neutrality convention by instead reading off the *observed electric charges* through the Gell-Mann–Nishijima completion `Q = T3 + gen`. This does not help, and the reason is exact and instructive. Imposing the two left-handed **doublet** charges — up-quark `Q_u = +1/2 + gen[q_L] = 2/3`, electron `Q_e = −1/2 + gen[l_L] = −1` — forces only `gen[q_L] = 1/6` and `gen[l_L] = −1/2`, i.e. the line `a = 1 − 2b` in the `span{Y, B−L}` plane; along this line the two doublet entries are **`b`-independent**, while all four right-handed singlet entries `gen[u^c], gen[d^c], gen[e^c], gen[ν^c]` carry `b` linearly (coefficients `+1, −1, −1, +1`). Hence the entire `B−L` residual is carried by the **right-handed singlet sector**, and the left-handed doublet electric charges are `B−L`-**blind**: no selector using charged-fermion (doublet) charges alone can remove `B−L`. Any `Y`-selector must therefore assign a right-handed-singlet charge, and `ν^c` uncharged is the minimal such input — which is exactly the convention flagged above. This does not overturn the NO-GO; it *localizes* it, showing the obstruction is not removable by electric-charge observation on charged fermions, only by a right-handed-singlet input or a new scene primitive (cert `vp_hypercharge_bl_freedom_localized.py`, failable; status unchanged, NO-GO).
 
-**Literature grounding of the singlet selector (independent support, not a closure).** The standard-physics literature reaches exactly this structure and names the *physical* selector. Lohitsiri–Tong (*Hypercharge Quantisation and Fermat's Last Theorem*, arXiv:1907.00514) show that, once hypercharge is quantised, the cubic `U(1)³` gauge-anomaly condition can be recast as `x³ + y³ = z³`, whose only integer solutions (`x=0` or `y=0`, by Fermat) reproduce Nature's hypercharge assignments (the mixed gauge-gravitational anomaly is then automatic). The D0 cubic factorization `−18a(t−3a)(t+3a)=0` is the same statement in D0's `(a,t)` coordinates: its three linear branches `{a=0}, {t=3a}, {t=−3a}` are exactly those trivial solutions, and the SM row sits on the `t=−3a` branch (verified by `sympy` factorization). Their non-question-begging selector is *not* "declare `ν^c` uncharged" but the physical requirement that `ν^c` **admit a gauge-invariant Majorana mass**: a term `∼ (ν^c)²` is gauge invariant iff `2·Y_{ν^c}=0`, i.e. `b=0`, which singles out `Y`. This is the seesaw origin of neutrino mass, and it gives the D0 bridge (`D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001`, currently grounded in `ν_R ∈ ker A`, the R2 localization MECH-LIMIT) a *second, independent* support with the same endpoint `Y_{ν^c}=0`. It is recorded here as a cross-reference that strengthens the bridge's credibility; it is **not** a proof that D0's `ker A` localization is equivalent to Majorana-admissibility (that would need a scene-level argument), and it does **not** change the status — hypercharge-row selection stays a bridge/NO-GO.
+**Literature grounding of the singlet selector (independent support, not a closure).** The standard-physics literature reaches exactly this structure and names the *physical* selector. Lohitsiri–Tong (*Hypercharge Quantisation and Fermat's Last Theorem*, arXiv:1907.00514) show that, once hypercharge is quantised, the cubic `U(1)³` gauge-anomaly condition can be recast as `x³ + y³ = z³`, whose only integer solutions (`x=0` or `y=0`, by Fermat) reproduce Nature's hypercharge assignments (the mixed gauge-gravitational anomaly is then automatic). The D0 cubic factorization `−18a(t−3a)(t+3a)=0` is the same statement in D0's `(a,t)` coordinates: its three linear branches `{a=0}, {t=3a}, {t=−3a}` are exactly those trivial solutions, and the SM row sits on the `t=−3a` branch (verified by `sympy` factorization). Their non-question-begging selector is *not* "declare `ν^c` uncharged" but the physical requirement that `ν^c` **admit a gauge-invariant Majorana mass**: an uncompensated term `∼ (ν^c)²` is gauge invariant iff `2·Y_{ν^c}=0`, i.e. `b=0`, which singles out `Y`. This is the seesaw origin of neutrino mass, and it gives the D0 bridge (`D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001`, currently grounded in `ν_R ∈ ker A`, the R2 localization MECH-LIMIT) a *second, independent* support with the same endpoint `Y_{ν^c}=0`. It is recorded here as a cross-reference that strengthens the bridge's credibility; it is **not** a proof that D0's `ker A` localization is equivalent to Majorana-admissibility (that would need a scene-level argument), and it does **not** change the status — hypercharge-row selection stays a bridge/NO-GO.
 
-**[Iter23 — the Majorana follow-up, resolved: the scene does NOT force it (NO-GO).** The natural next question — does the φ-quasicrystalline scene *carry* a Majorana structure for `ν^c`, which would let D0 adopt the seesaw selector internally and turn the bridge into a forced identity? — has been investigated and answered **no**, on three independent, separately-verified routes (cert `vp_majorana_not_forced.py`, failable; the routes were tested in parallel and each reproduced against the corpus's own Lean owners):
+<a name="majorana-frozen-scene"></a>
+
+**[Iter23 — the Majorana follow-up, resolved: the scene does NOT force it (NO-GO).]** The natural next question — does the φ-quasicrystalline scene *carry* a Majorana structure for `ν^c`, which would let D0 adopt the seesaw selector internally and turn the bridge into a forced identity? — has been investigated and answered **no**, on three independent, separately-verified routes (cert `vp_majorana_not_forced.py`, failable; the routes were tested in parallel and each reproduced against the corpus's own Lean owners):
 
 1. **Real-structure route.** A Majorana mass requires `ν^c` in a *real* representation with a graded antilinear charge-conjugation `J` (`J²=−1`, `JΓ=−ΓJ`, KO-dimension 6). The scene's one-generation spinor carrier is the `Q₈` two-dimensional irrep, whose Frobenius–Schur indicator is `−1` (**quaternionic / pseudoreal**, not real), and the *frozen* role real structure is KO-dimension 0 (`J²=+1`, Dirac-compatible), not KO-6. The precondition fails on the carrier itself (owner `D0.Representation.RoleRealStructureNoGo`).
 2. **`ker A` ⟺ Majorana route.** The membership `ν_R ∈ ker(A)` is codimension 3 (zone-balanced, 30-dim of 33) while Majorana-admissibility `2·Y_{ν^c}=0` is codimension 1 in `span{Y, B−L}` — strictly stronger, *not* equivalent. Worse, no scene-*forced* functional can bridge them: the only `Aut(K(9,11,13)) = S₉×S₁₁×S₁₃`-invariant covectors are the three zone-indicators (distinct zone sizes ⇒ no zone swaps), and every one of them vanishes on `ker(A)`; `Y_{ν^c}` reads a single vertex, is not zone-constant, hence is not `Aut`-invariant and needs an exogenous label (owners `D0.Foundation.GraphSpaceNoIsometry`, `D0.Matter.HyperchargeU1MassKernelA2`).
 3. **`359`-rigidity route.** The `E=359`-primality rigidity removes continuous internal gauge *orbits* on the edge carrier; `B−L` is a discrete rational charge direction (never gauged in D0), so rigidity does not touch it — wrong category. And "`B−L` removed" and "Majorana admissible" are the *same* condition `b=0` (circular, not cause→effect); removing a protecting symmetry *permits* the `(ν^c)²` term but never *forces* a nonzero mass.
 
-So `ν^c` is at most **Dirac** from the frozen scene, and the seesaw selector remains an *external* cross-reference, not an internalizable one. The single missing statement all three routes converge on — a scene-derived, `Aut`-equivariant charge-localization operator (equivalently a frozen KO-6 antilinear real structure `J`) — is exactly the object the corpus flags as absent (the flow→ledger map `Φ` of `D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`, now a certified NO-GO; the missing primitive of `D0-HYPERCHARGE-U1-MASS-KERNEL-A2`, NO-GO⁺). This **confirms** the bridge stays `BRIDGE-ASSUMPTIONS-EXPLICIT` rather than upgrading; it is registered as a companion NO-GO on `D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001`, not a status change.
+On the frozen `Q₈ / K(9,11,13)` carrier, the available real structure is Dirac-compatible. The [conditional Albert/Jordan charge theorem in §04.8](#majorana-albert-charge) starts from uncompensated Majorana neutrality. Deriving that premise internally would require a scene-derived, `Aut`-equivariant charge-localization operator and compatible KO-6 data `J`. The canonical flow→ledger map `Φ` tested under `D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001` has the obstruction above. `D0-HYPERCHARGE-U1-MASS-KERNEL-A2` records the missing primitive (NO-GO⁺). This **confirms** the bridge stays `BRIDGE-ASSUMPTIONS-EXPLICIT` rather than upgrading; it is registered as a companion NO-GO on `D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001`, not a status change.
 
 **[Gauge-matter: hypercharge row owner].** The one-generation **5-field** hypercharge row is the unique anomaly-free assignment, up to overall normalization (electron readout `Y_e=1`), the `u↔d` labeling, and exclusion of the degenerate `Y_Q=0` branch: the three linear anomaly conditions give the family `Y_Q=a, Y_u=−a+t, Y_d=−a−t, Y_L=−3a, Y_e=6a`, and the cubic `U(1)_Y³` anomaly factors **exactly** as `−18a(t−3a)(t+3a)`, so the anomaly-free rays are `{a=0}∪{t=3a}∪{t=−3a}` and the non-degenerate `t=−3a` branch at `a=1/6` is `(1/6,−2/3,1/3,−1/2,1)`. The 2-dimensional freedom seen when a right-neutral `ν_R` is added is the `B−L` direction, not the row (`D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001`). The row is derived from the anomaly solve, never imported (`D0-SM-HYPERCHARGE-ROW-OWNER-001`, Lean `D0.Matter.SMHyperchargeRowOwner`, cert `vp_sm_hypercharge_row_owner.py`). The graph flow→Weyl map `Φ` (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`) is a certified NO-GO (four spectral walls, Iter25).
 
@@ -1718,7 +1750,9 @@ projector, no second mass anchor). The remaining hierarchy problem is not an uns
 the shell route needs one gap-sensitive scalar equation plus the Green/EFT–IR transfer to
 physical masses.
 
-**[2026-08-22 selector boundary.]** The equivariant commutant route now has a theorem-level
+### 04.16.1 Coefficient selector boundary
+
+The equivariant commutant route now has a theorem-level
 selection no-go (`D0-YUKAWA-QUALITATIVE-SELECTOR-NOGO-001`). Every non-scalar
 `a+bQ+cQ²` gives three pairwise-distinct irrational values, but all such coefficient triples
 have the same full currently-owned equality/rationality profile; the injective family
@@ -1728,7 +1762,9 @@ quantitative functional not constant on that family, or (ii) the separately regi
 shell-overlap/Green-function/Puiseux/EFT–IR route. Thus “numerical passport only” is too weak:
 the missing mathematical object is now exactly identified.
 
-**[2026-08-22 exact shell-metric boundary.]** The separate shell/Puiseux route now closes all
+### 04.16.2 Shell-metric boundary
+
+The separate shell/Puiseux route now closes all
 combinatorial ambiguity. The Puiseux order uniquely sends
 `electron/muon/tau → innerD9/coreD11/outerD13`, and the shell order uniquely sends those modes
 to the low/middle/high transport roots (`D0-CHARGED-LEPTON-SHELL-BRIDGE-001`,
@@ -1740,7 +1776,9 @@ so Lean proves that no order-only selector can fix the metric. The exact remaini
 primitive is one gap-sensitive scalar condition; physical mass decimals still require the
 Green/EFT–IR bridge and an empirical comparison.
 
-**[2026-08-22 joint completion boundary.]** Combining the two present routes does not cancel
+### 04.16.3 Joint completion boundary
+
+Combining the two present routes does not cancel
 their fibers (`D0-MASS-SECTOR-COMPLETION-NOGO-001`). On
 `YukawaCoeff × TorusParameter`, the owned qualitative coefficient profile and owned radial order
 are jointly constant over all non-scalar candidates. A metric-sensitive but coefficient-profile
@@ -1749,7 +1787,9 @@ be unique. Therefore the missing Green/EFT–IR owner must carry load-bearing in
 axes, possibly through one cross-coupled functional. Neither current route can use the other's
 coarse invariant as a substitute for its own missing quantitative selector.
 
-**[2026-08-22 transfer must be nonlinear.]** The missing functional's shape is also pinned
+### 04.16.4 Nonlinear transfer requirement
+
+The missing functional's shape is also pinned
 (`D0-AFFINE-SHELL-READOUT-NOGO-001`). A linear readout `m(s)=α+β·radius(s)` of the affine shell
 `(1,1+g,1+2g)` is always equally spaced: its second difference is identically zero and its span
 is exactly twice its first gap for every `g, α, β`. The owned Puiseux exponent row `(0,1/4,1/3)`
@@ -1757,7 +1797,9 @@ has gaps `1/4` and `1/12`, so it is provably not a linear shell readout. Hence t
 Green transfer must be genuinely nonlinear in the shell radius; a linear rescaling of the shells
 is excluded without any PDG input.
 
-**[2026-08-22 unique minimal transfer.]** The nonlinear lower bound is attained uniquely
+### 04.16.5 Unique minimal transfer
+
+The nonlinear lower bound is attained uniquely
 (`D0-CANONICAL-PUISEUX-SHELL-TRANSFER-001`). The intrinsic coordinate
 `u=(radius−1)/g` sends inner/core/outer to `0/1/2` for every admissible metric. The unique
 quadratic matching `(p_e,p_mu,p_tau)=(0,1/4,1/3)` is
@@ -1766,15 +1808,19 @@ the minimal polynomial transfer degree is exactly two. This closes the three-she
 shape, but not its dynamical origin: the finite Green resolvent must still derive this polynomial,
 and the EFT/IR functor must still map its exponents to physical masses.
 
-**[2026-08-22 saturation law.]** The unique quadratic obeys
+### 04.16.6 Saturation law
+
+The unique quadratic obeys
 `P(2)−P(u)=(u−2)²/12` (`D0-PUISEUX-TRANSFER-SATURATION-001`), so the outer/tau shell is its
 unique global vertex. Its successive exponent increments are exactly `1/4` and `1/12`, giving a
 parameter-free `3:1` compression. This is a structural law of the Puiseux exponent transfer, not
 a statement that physical mass differences have ratio three.
 
-**Rank-3 shell-overlap Yukawa tensor and the Higgs-as-condensation reading (`D0-YUKAWA-SHELL-OVERLAP-MATRIX-001`).** Beyond the rank-2 scalar projector, the Yukawa coupling is read as a rank-3 shell-overlap tensor on the three-shell space `V9 ⊕ V11 ⊕ V13`: a symmetric `3×3` matrix over `ℚ` with nonzero off-diagonal overlap (the shells genuinely mix; it is not diagonal), gauge-compatible with the frozen rank-2 projector (Lean `D0.Matter.YukawaShellOverlapMatrix.yukawa_shell_overlap_scaffold`, cert `vp_yukawa_shell_overlap_matrix.py`, controls: rank-1/diagonal overlap rejected, a 246 GeV or PDG-mass entry rejected). The Higgs is then a macroscopic phason condensation in the V13 shell. **Honest residuals (PROOF-TARGET):** the macroscopic order-parameter EOM deriving the Higgs VEV from the V13 condensation (`D0-HIGGS-PHASON-CONDENSATION-OWNER-001`; the shell geometry `D0-TORUS-CORE13-GEOMETRY-001` and the rank-2 projector are CORE, the EOM is missing), and the generation mass HIERARCHY from the overlap eigenvalues + ramification exponents (`D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001`; the exponent row `(0,1/4,1/3)` is exact THE, the Green function / branch-index uniqueness / EFT–IR functor are missing, decimals stay HYP). No `246 GeV` VEV and no PDG mass enters as a core input.
+### 04.16.7 Yukawa overlap and scalar-sector boundary
 
-**[Iter22 eight-front]** **Scalar-sector stationary condition (F6, CERT-CLOSED).** On the scalar sector the Jacobi/log-det free-energy functional `S_fb(θ) = −2·log(1 − z·f(θ))` has first variation `dS_fb/dθ = 2·z·f'(θ)/(1 − z·f(θ))` (the chain rule, with the matrix provenance `d/dt(−log det(I−zF)) = Tr[(I−zF)⁻¹·z·dF/dt]` verified symbolically for a concrete 2×2 `F`). On the resolvent domain `1 − z·f ≠ 0` with nonzero coupling `z ≠ 0` the prefactor is a nonzero scalar, so the stationary condition collapses **exactly** to the scalar first-order condition `dS_fb/dθ = 0 ⇔ f'(θ) = 0`. This is machine-checked over ℚ (`D0.Matter.HiggsLogdetStationary.higgs_logdet_scalar_sector_stationary`) — the coefficient relation `D·S' = 2·z·f'`, the equivalence, and a concrete Lorentzian profile `f(θ)=θ/(1+θ²)` with `f'(1)=0` (stationary) and `f'(0)=1≠0` (non-stationary) — and the cert `vp_higgs_logdet_stationary.py`. We deliberately do **not** claim the quartic Mexican-hat `V_eff=λ(θ²−v²)²` (it is not an identity: a genuine log-det expansion carries a nonzero `θ⁶` term, coefficient `z⁶/3`), nor the SSB sign (the quadratic coefficient is `z²≥0`, never forced negative), nor any 246 GeV value (an external SI datum). The full order-parameter EOM with a proven double-well negative-quadratic sign remains owned, open, under `D0-HIGGS-PHASON-CONDENSATION-OWNER-001` (PROOF-TARGET).
+**Rank-3 shell-overlap Yukawa tensor and the Higgs-as-condensation reading (`D0-YUKAWA-SHELL-OVERLAP-MATRIX-001`).** Beyond the rank-2 scalar projector, the Yukawa coupling is read as a rank-3 shell-overlap tensor on the three-shell space `V9 ⊕ V11 ⊕ V13`: a symmetric `3×3` matrix over `ℚ` with nonzero off-diagonal overlap (the shells genuinely mix; it is not diagonal), gauge-compatible with the frozen rank-2 projector (Lean `D0.Matter.yukawa_shell_overlap_scaffold`, cert `vp_yukawa_shell_overlap_matrix.py`, controls: rank-1/diagonal overlap rejected, a 246 GeV or PDG-mass entry rejected). The Higgs is then a macroscopic phason condensation in the V13 shell. **Honest residuals (PROOF-TARGET):** the macroscopic order-parameter EOM deriving the Higgs VEV from the V13 condensation (`D0-HIGGS-PHASON-CONDENSATION-OWNER-001`; the shell geometry `D0-TORUS-CORE13-GEOMETRY-001` and the rank-2 projector are CORE, the EOM is missing), and the generation mass HIERARCHY from the overlap eigenvalues + ramification exponents (`D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001`; the exponent row `(0,1/4,1/3)` is exact THE, the Green function / branch-index uniqueness / EFT–IR functor are missing, decimals stay HYP). No `246 GeV` VEV and no PDG mass enters as a core input.
+
+**[Iter22 eight-front]** **Scalar-sector stationary condition (F6, CERT-CLOSED).** On the scalar sector the Jacobi/log-det free-energy functional `S_fb(θ) = −2·log(1 − z·f(θ))` has first variation `dS_fb/dθ = 2·z·f'(θ)/(1 − z·f(θ))` (the chain rule, with the matrix provenance `d/dt(−log det(I−zF)) = Tr[(I−zF)⁻¹·z·dF/dt]` verified symbolically for a concrete 2×2 `F`). On the resolvent domain `1 − z·f ≠ 0` with nonzero coupling `z ≠ 0` the prefactor is a nonzero scalar, so the stationary condition collapses **exactly** to the scalar first-order condition `dS_fb/dθ = 0 ⇔ f'(θ) = 0`. This is machine-checked over ℚ (`D0.Matter.higgs_logdet_scalar_sector_stationary`) — the coefficient relation `D·S' = 2·z·f'`, the equivalence, and a concrete Lorentzian profile `f(θ)=θ/(1+θ²)` with `f'(1)=0` (stationary) and `f'(0)=1≠0` (non-stationary) — and the cert `vp_higgs_logdet_stationary.py`. We deliberately do **not** claim the quartic Mexican-hat `V_eff=λ(θ²−v²)²` (it is not an identity: a genuine log-det expansion carries a nonzero `θ⁶` term, coefficient `z⁶/3`), nor the SSB sign (the quadratic coefficient is `z²≥0`, never forced negative), nor any 246 GeV value (an external SI datum). The full order-parameter EOM with a proven double-well negative-quadratic sign remains owned, open, under `D0-HIGGS-PHASON-CONDENSATION-OWNER-001` (PROOF-TARGET).
 
 **[Higgs phason orbit: Outcome B].** The finite scalar-condensation route (return action → archive-projector orbit → log-det EOM → Hessian → condensate) is closed-negative from present inputs. The return modulus `q_T=44` is **not** a toral period: `T=[[0,1],[1,-1]]` has infinite order in `GL(2,ℤ)` and order **30** on `ZMod 44`, so `T⁴⁴ ≠ I` (`D0-HIGGS-RETURN-QUOTIENT-ACTION-OWNER-001`). A nontrivial conjugation orbit `Q_n = Tⁿ Q₀ T⁻ⁿ` requires a `Q₀` that does not commute with `T` — a commuting `Q₀` gives a constant orbit — and the corpus supplies no canonically-frozen non-commuting `(U, Q₀, Π_H)`; choosing one is the forbidden arbitrary step (`D0-HIGGS-PHASON-ORBIT-TRIVIAL-NOGO-001`, NO-GO). The finite-condensation owner stays PROOF-TARGET with the exact blocker: a new independently-forced non-commuting scalar/archive action, derived not chosen. No quartic potential, 246 GeV, or Higgs-mass input enters. See `02_REGISTRY/frontier/higgs_phason_frontier.csv`.
 
@@ -1822,7 +1868,7 @@ external carrier data
 
 The internal D0 target is a finite orientation/generation index.  The external construction is useful only if it realizes the D0 admissibility filter without adding hidden scales or fitted flux choices.  It cannot choose D0 signs, multiplicities or mass readouts.
 
-## 04.19 Claim classification for the active matter book
+## 04.19 Bare invariants and dressed comparison values
 
 The D0 matter sector distinguishes a bare finite invariant from a dressed comparison value.
 
@@ -1856,26 +1902,26 @@ New particles, hidden thresholds, hidden dark-sector fields or fitted beta-funct
 
 ## 04.20 Claim classification for the active matter book
 
-Book 04 uses the following classification.
+BOOK_04 uses the following classification.
 
 | Sector | Active reading |
 |---|---|
 | photon | massless line carrier; core readout |
-| charged leptons | finite variational selector/action family; external mass comparison after electron section |
+| charged leptons | variational selector and action family; external mass comparison after electron section |
 | neutrinos | neutral leakage support; one-anchor oscillation bridge only |
 | CKM | finite up/down basis-origin finite variational selectors; D0 ordinal/adjacency generation finite variational selectors force noncommuting overlap origin; no free matrix at fixed origin; numerical passport remains downstream |
 | generation multiplicity | finite three-generation theorem |
 | anomaly behavior | finite anomaly-preservation theorem |
 | electroweak ratio | finite radial/runtime comparison; Higgs/Yukawa core promotion blocked until scalar projector bridge is supplied |
 | proton/neutron | terminal-destructive and beta/archive readouts; benchmarks not inputs |
-| full baryon multiplet | S3 tensor 10D symmetric carrier / decuplet-candidate carrier exists; current nucleon-line operator is still blocked from full multiplet promotion | masses and unstable-resonance comparison require spin/flavour transfer and external passport |
-| mesons | typed edge-generation defect-transfer algebra exists; lower-Hodge seed alone is internally degenerate and blocked | physical pion/kaon/rho masses require transfer window and external comparison |
+| full baryon multiplet | S3 tensor 10D symmetric carrier / decuplet-candidate carrier exists; current nucleon-line operator is still blocked from full multiplet promotion<br>masses and unstable-resonance comparison require spin/flavour transfer and external passport |
+| mesons | typed edge-generation defect-transfer algebra exists; lower-Hodge seed alone is internally degenerate and blocked<br>physical pion/kaon/rho masses require transfer window and external comparison |
 | SM/EFT numbers | dressed comparison values, not core theorems |
 | external carrier models | admissibility comparisons, not foundations |
 
 ## 04.21 Falsification rules
 
-A Book 04 claim fails if any of the following occurs:
+A BOOK_04 claim fails if any of the following occurs:
 
 1. a mass/mixing number is obtained by direct support reading without a transfer operator;
 2. a finite variational selector output changes without a declared score deformation;
@@ -1889,7 +1935,7 @@ A Book 04 claim fails if any of the following occurs:
 
 ## 04.22 Remaining matter operator frontiers
 
-All internal carriers, projectors, and typed operators for baryon 40/56 + anonymous poles, meson transfer, Higgs scalar projector, and Yukawa section are closed at the finite level (see closure classes in Book 05).
+All internal carriers, projectors, and typed operators for baryon 40/56 + anonymous poles, meson transfer, Higgs scalar projector, and Yukawa section are closed at the finite level (see closure classes in BOOK_05).
 
 Remaining work is exclusively external numerical spectroscopy / Yukawa / PDG comparison (passport-layer only).
 
@@ -1917,9 +1963,9 @@ The CKM block is more than "basis finite variational selectors determine a matri
 
 Positive Higgs/Yukawa promotion has only one admissible form: `D0.Matter.HiggsYukawaCorePromotion`, carrying `D0.Matter.HiggsScalarProjectorCertificate`. A constructive scalar projector closure is mathematically required.
 
-## 04.24 Final finite variational selector-origin closures
+## 04.24 Final variational selector-origin closures
 
-The finite variational selector-origin layer is locked. The active closures and certificates are:
+The variational selector-origin layer is locked. The active closures and certificates are:
 
 - **Charged-Lepton Coefficient**:
   - `D0.Matter.ChargedLeptonCoefficientOrigin`
@@ -1935,7 +1981,7 @@ The finite variational selector-origin layer is locked. The active closures and 
   - `frozen_ckm_exact_matrix_closed`
   - `ckm_no_free_matrix_at_fixed_bases`
   - `D0.Matter.StrictSelectorCertificate`
-  - `D0.Matter.book04_finite variational selector_claim_no_free_alternative`
+  - `D0.Matter.book04_selector_claim_no_free_alternative`
 
 - **Constructive Scalar Projector & SM Action**:
   - `D0.Matter.HiggsScalarProjectorConstructive`
@@ -1959,7 +2005,7 @@ For mesons, the lower-Hodge `400` seed is only a support seed. The flavour-defec
 
 ```text
 torus noncommuting shell finite variational selectors
--> torus_geometry_forces_generation_finite variational selector_noncommute
+-> torus_geometry_forces_generation_selector_noncommute
 -> torus_shell_noncommutativity_forces_nonpermutation_overlap_source
 -> F_fl
 -> F_fl^T F_fl positive defect transfer
@@ -1973,7 +2019,7 @@ For Higgs/Yukawa, the scalar projector is connected but not identical to torus g
 
 Constructive Scalar Projector Closure: `FrozenSU2_X` and `FrozenSU2_Z` force
 the admissible scalar projector to have form `P=aI`; its trace-rank is 2. Torus
-radius is not Higgs VEV, and torus aspect is not Higgs mass. Torus radius is not Higgs VEV.
+radius is not Higgs VEV, and torus aspect is not Higgs mass.
 
 ## 04.V Nuclear shell-contact SRC operator
 

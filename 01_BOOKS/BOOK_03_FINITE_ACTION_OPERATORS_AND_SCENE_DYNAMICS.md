@@ -20,7 +20,7 @@
 
 ## 03.0 Active action/variation layer
 
-Book 03 supplies the finite action and variation language for the feedback operator. It does not make empirical claims.
+BOOK_03 supplies the finite action and variation language for the feedback operator. It does not make empirical claims.
 
 ```text
 S_fb = -log det(I - z F_N)
@@ -39,7 +39,7 @@ The universal feedback source is:
 Pi_fb = z(I - z F_N)^(-1)
 ```
 
-Book 03 supplies the response source used by matter, gravity and cosmology sector reductions. Physical meaning is assigned only after sector projection and bridge/passport boundary.
+BOOK_03 supplies the response source used by matter, gravity and cosmology sector reductions. Physical meaning is assigned only after sector projection and bridge/passport boundary.
 
 ## 03.1 Standard reading of action and finite incidence/clique complex terminology
 
@@ -102,7 +102,7 @@ There is a constructive replacement on this terminal quotient. Rational left mul
 The finite proofs are in `D0/Representation/OrderMemoryReadout.lean` and `D0/Representation/GoldenOrderInterferometer.lean`; the derivation and exact controls are in `04_CERTIFICATES/order_memory_verify.py`. Both modules are built as standalone owners; this addition does not promote a claim to full quantum reconstruction or empirical closure. The quadratic-response step uses the existing Born owner, with its quadratic-family and calibration assumptions explicit. The CKM phason holonomy (BOOK_04 §04.4.4) remains a distinct downstream construct.
 ## 03.2 Role and boundary of this book
 
-Book 03 contains the finite action mechanism. It does not re-prove the condensed/profinite detector object, and it does not complete the particle, gravity or cosmology comparison protocols. Those are adjacent books.
+BOOK_03 contains the finite action mechanism. It does not re-prove the condensed/profinite detector object, and it does not complete the particle, gravity or cosmology comparison protocols. Those are adjacent books.
 
 The boundary rule is:
 
@@ -235,7 +235,9 @@ The log/Neumann expansion is allowed only under `|z|\rho(F_N)<1`; the resolvent 
 
 **[Static-to-dynamics pointer].** The finite log-det / action calculus scores histories over an ALREADY-FORCED tick: static self-readout produces the ordered archive-delay index `k` (BOOK_06 §06.8.S, `D0-STATIC-TO-DYNAMICS-OWNER-001`), so the action functional ranges over that forced discrete tick, not over a primitive background time.
 
-**[Constrained Hamiltonian embedding bridge].** The D0 feedback/action calculus has a standard formalism bridge to constrained Hamiltonian embeddings of non-reciprocal systems: in that language the enlarged finite space carries the Hamiltonian/symplectic structure (a symplectic `J` with `J²=−I`), while the effective active-sector dynamics appears on a constraint submanifold after auxiliary degrees are eliminated. This is a FORMALISM bridge, not a new D0 axiom (`D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001`, PASSPORT-CLOSED; Nature Physics 2026 `s41567-026-03317-0`).## 03.4 Scene/finite variational test functional backbone
+**[Constrained Hamiltonian embedding bridge].** The D0 feedback/action calculus has a standard formalism bridge to constrained Hamiltonian embeddings of non-reciprocal systems: in that language the enlarged finite space carries the Hamiltonian/symplectic structure (a symplectic `J` with `J²=−I`), while the effective active-sector dynamics appears on a constraint submanifold after auxiliary degrees are eliminated. This is a FORMALISM bridge, not a new D0 axiom (`D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001`, PASSPORT-CLOSED; Nature Physics 2026 `s41567-026-03317-0`).
+
+## 03.4 Scene/finite variational test functional backbone
 
 The finite incidence/clique complex is not background spacetime. It is the finite register on which action can be evaluated. The active action spine is:
 
@@ -380,7 +382,7 @@ The interaction-information cell used later is
 I_B=\frac{\Delta_\lambda^2\delta_0^3}{24}.
 ```
 
-Book 04 may use this cell in hadron or coefficient comparison protocols, but Book 03 owns the variational reason that the cell is non-diagonal and finite.
+BOOK_04 may use this cell in hadron or coefficient comparison protocols, but BOOK_03 owns the variational reason that the cell is non-diagonal and finite.
 
 ## 03.8 Finite equations of motion
 
@@ -402,7 +404,7 @@ Q^\dagger Q
 {\operatorname{Tr}(\Pi_aQ^\dagger Q)}\over{\operatorname{Tr}(Q^\dagger Q)}.
 ```
 
-The proof of the trace law is in Book 02; Book 03 uses it as the admissible dynamics-to-readout finite variational test functional.
+The proof of the trace law is in BOOK_02; BOOK_03 uses it as the admissible dynamics-to-readout finite variational test functional.
 
 ## 03.9 Runtime, forgetting and witness transport
 
@@ -414,7 +416,7 @@ The normalized witness transport is schematically
 \text{tick}\rightarrow\text{witness transport}\rightarrow\text{active/archive split}\rightarrow\text{quadratic readout}.
 ```
 
-Finite-window entropy and dynamic witness transport are proof-referenced to Book 02. Book 03 uses them to control when an action block is a real ordered finite evolution (D0: runtime) mechanism and when it is only a formal expression.
+Finite-window entropy and dynamic witness transport are proof-referenced to BOOK_02. BOOK_03 uses them to control when an action block is a real ordered finite evolution (D0: runtime) mechanism and when it is only a formal expression.
 
 ## 03.10 Vertex registry and finite scattering discipline
 
@@ -426,7 +428,7 @@ The vertex registry belongs here as action infrastructure. The finite S-matrix i
 P(i\to f)=|\langle f|\mathcal S_{finite}|i\rangle|^2
 ```
 
-provided the states are finite detector states and the bridge to external kinematics is typed. Collider and scattering comparison protocols are handed to Book 04.
+provided the states are finite detector states and the bridge to external kinematics is typed. Collider and scattering comparison protocols are handed to BOOK_04.
 
 ### Why the registry is finite, and why amplitudes (not probabilities) populate it
 
@@ -473,24 +475,24 @@ Any *dynamical* collapse (GRW-style wave-packet contraction) imports a free "com
 
 with `\(A(G,J)\)` the assembly cost (minimal code length of the geometry). Status: FORCED [^b03-40]. Caveat for cross-references: this `\(\mathcal Z_k\)` is the *diagram/geometry* sum — it is **not** the same object as the feedback partition `\(Z_N=\mathrm{Tr}\,e^{-\beta\Delta}\det(I-zF)^{-1}\)` used elsewhere in the action machinery; do not conflate them.
 
-**Net.** Clauses (a)–(f) discharge, one by one, every external-catalog escape a scattering registry could smuggle in: finiteness of the vertex table (a), fixed binary `\(\varphi\)`-weighted vertex alphabet (b), amplitude-valued (not probability-valued) entries (c), forced conditioning readout (d), the forced `\(|\cdot|^2\)` translation (e), and a dynamical-graph carrier (f). The "finite S-matrix registry" stated at the top is therefore the *only* M1-admissible transition object; the collider/kinematic comparison that consumes it is handed to Book 04.
+**Net.** Clauses (a)–(f) discharge, one by one, every external-catalog escape a scattering registry could smuggle in: finiteness of the vertex table (a), fixed binary `\(\varphi\)`-weighted vertex alphabet (b), amplitude-valued (not probability-valued) entries (c), forced conditioning readout (d), the forced `\(|\cdot|^2\)` translation (e), and a dynamical-graph carrier (f). The "finite S-matrix registry" stated at the top is therefore the *only* M1-admissible transition object; the collider/kinematic comparison that consumes it is handed to BOOK_04.
 ## 03.11 Electroweak and photon channels as action layers
 
-The electroweak material is retained as an action-layer owner block. Book 03 owns the action layer:
+The electroweak material is retained as an action-layer owner block. BOOK_03 owns the action layer:
 
 ```math
 \text{EW channel}=\text{single dimensional calibration section action layer}+\text{finite radial depth}+\text{typed weak unlock}.
 ```
 
-Particle masses, charged-lepton generation, CKM orientation and gauge coefficient normalization are Book 04 matters. Book 03 only states the admissibility rule: the electroweak formulas must use the single action section and may not import an independent `M_Z`, `M_W`, proton or collider anchor.
+Particle masses, charged-lepton generation, CKM orientation and gauge coefficient normalization are BOOK_04 matters. BOOK_03 only states the admissibility rule: the electroweak formulas must use the single action section and may not import an independent `M_Z`, `M_W`, proton or collider anchor.
 
 The photon channel is the straight transit/phase channel of the terminal section. It is admissible as a benchmark action channel only because it preserves the invariant causal section and does not introduce a rest-return mass section.
 
 ## 03.12 Proton, neutron and beta/archive blocks as action mechanisms
 
-The proton terminal-destructive readout and neutron beta/archive split blocks are not full hadron theory. They are action mechanisms handed to Book 04.
+The proton terminal-destructive readout and neutron beta/archive split blocks are not full hadron theory. They are action mechanisms handed to BOOK_04.
 
-Book 03 keeps only the generic operator form:
+BOOK_03 keeps only the generic operator form:
 
 ```math
 \text{terminal destructive readout}:
@@ -510,33 +512,33 @@ The exact proton/neutron numerical comparison protocols remain in the matter boo
 
 ## 03.13 Gravity and cosmology cross-reference
 
-The finite variational operator stack supplies one-section metrology and length-depth action. Gravity receives this in Book 07. Cosmology receives the finite-window archive-transfer mechanism in Book 08.
+The finite variational operator stack supplies one-section metrology and length-depth action. Gravity receives this in BOOK_07. Cosmology receives the finite-window archive-transfer mechanism in BOOK_08.
 
-The S_DE insertion is therefore not a cosmology derivation inside Book 03. It is the action-side rule:
+The S_DE insertion is therefore not a cosmology derivation inside BOOK_03. It is the action-side rule:
 
 ```math
 \text{closed static coefficient}\rightarrow\text{finite spectrum}\rightarrow\text{finite window}\rightarrow\text{typed transfer}.
 ```
 
-The actual BAO/archive pressure derivation belongs to Book 08.
+The actual BAO/archive pressure derivation belongs to BOOK_08.
 
 ## 03.14 Guardrails
 
-Book 03 rejects the following moves:
+BOOK_03 rejects the following moves:
 
 1. adding a second dimensional anchor after `Lambda_act`;
 2. reading a support eigenvalue directly as a particle mass without terminal/runtime transfer;
 3. using a continuum action as primitive input before the finite halt quotient;
 4. fitting bridge coefficients after seeing target data;
-5. moving sector formulas from Book 04/07/08 back into the action book as if they were action proofs.
+5. moving sector formulas from BOOK_04/07/08 back into the action book as if they were action proofs.
 
 ## 03.15 Claims covered or handed off
 
 | Claim | Status | Canonical placement | Name | Forbidden shortcut | Falsification hook |
 |---|---|---|---|---|---|
-| `D0-SCENE-002` | CORE-ACTION | BOOK_03 | J_finite incidence/clique complex selects K(9,11,13) | Do not read J_finite incidence/clique complex as fitted polynomial for later constants. | Different admissible zero of the same typed obligations or wrong graph invariants. |
+| `D0-SCENE-002` | CORE-ACTION | BOOK_03 | J_scene selects K(9,11,13) | Do not read J_scene as fitted polynomial for later constants. | Different admissible zero of the same typed obligations or wrong graph invariants. |
 | `D0-MATH-001` | D0-RESOLUTION-EXACT | BOOK_03 | Finite phi-runtime and stop ideal | Do not add infinite correction layers below I12. | A physical scalar claim requires distinguishing below I12 inside D0 grammar. |
-| `D0-ACTION-001` | CORE-ACTION | BOOK_03 | S_finite variational test functional/J_finite incidence/clique complex backbone | Do not close Born, entropy, leptons, or dynamics by unrelated formulas. | Mismatch between books or failure of Boundary Residual Eigenvalue r_∂ / I_B / action-spine consistency. |
+| `D0-ACTION-001` | CORE-ACTION | BOOK_03 | S_gate/J_scene backbone | Do not close Born, entropy, leptons, or dynamics by unrelated formulas. | Mismatch between books or failure of Boundary Residual Eigenvalue r_∂ / I_B / action-spine consistency. |
 | `D0-METRO-002` | SINGLE-SECTION-OUTPUT | BOOK_03 | Lambda_act single action section | No proton, W/Z, Planck, G_N, H0, or dark anchor as second scale. | Any closed prediction requiring an independent sector scale. |
 | `D0-BOUND-001` | D0-RESOLUTION-EXACT | BOOK_03 | Boundary Residual Eigenvalue r_∂ and boundary curvature residual | Do not fit q_res with arbitrary scalar factor or reopen an infinite residual spiral. | Boundary residual cannot be produced below I12 by admissible cell. |
 | `D0-QM-001` | CORE-MEASUREMENT | BOOK_02/BOOK_03 | Born/Hilbert finite trace ratio | Do not postulate continuum Hilbert space before finite trace. | Negative or unnormalized probabilities from finite Hessian readout. |
@@ -567,7 +569,7 @@ The integrated calibration DAG is
 ```text
 finite verification algebra
   -> delta0, Omega8, K(9,11,13), rank/nullity data
-  -> S_finite variational test functional / J_finite incidence/clique complex
+  -> S_gate / J_scene
   -> spectral and boundary invariants
   -> single action section Lambda_act
   -> matter, weak-rate, gravity, entropy, dynamics and survey readouts.
@@ -863,17 +865,25 @@ In `D0-PERRON-PHI3-STRUCTURAL-CRITICALITY-001` (`D0.Spectral.PerronPhi3Carrier`)
 
 The former normalization-owner wording is withdrawn.  The definition `c2 := μ2 * log alpha` already contains the target moment, so `logCesaroPhi3_c2_tendsto_mu2` is a correct **calibration identity**, not a derivation of $\mu_2$.  Lean now records this explicitly as `perron_phi3_calibration_is_normalized`.  The one remaining internal question is `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001`: derive $c$ from frozen D0 data without inserting $\mu_2$; otherwise the residue normalization stays at the existing external Dixmier/Wodzicki passport boundary.
 
-**[Solid $\mathbb{Z}[\varphi]^\blacksquare$ modules and cyclotomic trace representation (`D0-SOLID-PHI-CYCLOTOMIC-TRACE-001`)].**
-In `D0.Condensed.SolidPhi`, the condensed mathematics of Clausen–Scholze and Efimov's large categories are applied to bypass the classical $\mathcal{L}^{1,\infty}$ divergence dilemma altogether:
+**[Historical solid $\mathbb{Z}[\varphi]^\blacksquare$ and cyclotomic trace proposal (`D0-SOLID-PHI-CYCLOTOMIC-TRACE-001`, DEPRECATED)].**
+The former proposal described the following construction in `D0.Condensed.SolidPhi`, using condensed mathematics of Clausen–Scholze and Efimov's large categories to address the classical $\mathcal{L}^{1,\infty}$ divergence dilemma:
 1. Over the solid condensed ring $\mathbb{Z}[\varphi]^\blacksquare$, the projective limit of spectral layers $\varprojlim S_N$ is exact and preserves nuclearity.
 2. The cyclotomic trace $\mathrm{trc} : K(\mathbb{Z}[\varphi]) \to TC(\mathbb{Z}[\varphi])$ computes topological cyclic residues directly over the sphere spectrum $\mathbb{S}$.
-3. The rational moment $\mu_2 = 12288/5$ is proved to be a well-defined topological rational invariant without requiring singular logarithmic divergence of operator traces in Banach spaces.
+3. The rational moment $\mu_2 = 12288/5$ is a topological rational invariant without requiring singular logarithmic divergence of operator traces in Banach spaces.
+
+These three items describe the withdrawn proposal and are not established by the cited Lean module. Its current `D0-ZPHI-ARITHMETIC-OWNER-001` owner proves real-interpretation identities for integer pairs and the positivity and definitional value of the rational constant. The legacy theorem `D0.Condensed.SolidPhi.solid_phi_cyclotomic_trace_owner` packages multiplication compatibility and the constant properties. A cyclotomic-trace realization remains `D0-CYCLOTOMIC-MU2-REALIZATION-001` (PROOF-TARGET); no solid-category construction or TC/THH realization is supplied by this module.
+
+### AF martingale Dirac tower and scene comparison
+
+The scale calculation below assumes that the Dirac scale inherits the tower's Perron ratio at every level and that the scale values are nonzero. The formal identity under those assumptions and the missing scene comparison address different parts of the same tower interface. BOOK_05 §05.6 records the corresponding isometry, anchor and refinement boundaries.
 
 **[vNext: AF martingale Dirac is FORMALISM].** The AF martingale Dirac `D_AF=Sum lambda_N Delta_N` is a vNext FORMALISM candidate; the finite action and log-det calculus remain finite and the tower remains formalism until Feshbach compatibility is certified -- which is blocked upstream (`D0-VNEXT-FESHBACH-TOWER-COMPATIBILITY-OWNER-001`, PROOF-TARGET, needs the comparison map `Xi_N`). No arbitrary scalar-family rule: the scale law is provably underdetermined (`D0-VNEXT-MARTINGALE-DIRAC-OWNER-001`).
 
-**[vNext: the CANONICAL scale is `φ^N` — Outcome C localized (`D0-VNEXT-MARTINGALE-DIRAC-CANONICAL-SCALE-OWNER-001`).** The underdetermination above is exactly Christensen–Ivan's freedom: for a *generic* AF algebra, once a Dirac exists its eigenvalues may be scaled up arbitrarily, so `λ_N = φ^N` and `λ_N = 2^N` are equally admissible by the axioms alone. But this tower is not generic — it carries the already-Lean-proved Perron scale flow (`D0-PERRON-SCALE-FLOW-OWNER-001`: *every* internally-defined refinement scale of the golden Bratteli tower has step ratio exactly `φ`, the same "golden carrier, Perron `φ`" that fixes the multiplicity growth in the maximality no-go above). An *internally sourced* martingale-Dirac scale (ratio inherited from the tower's own refinement flow) therefore satisfies `λ_{N+1}/λ_N = φ` at every level, which pins `λ_N = λ_0·φ^N` — unique up to the free dimensionless base `λ_0` that is the standard overall-scale freedom of any spectral triple. The rival `2^N` is admissible-but-**external**: `2` is not a unit in `ℤ[φ]` (`N(2)=4`, while `N(φ^k)=(-1)^k` is always a unit), so `2` is not any power of `φ` and its ratio `2 ≠ φ` cannot be sourced from the tower. Moreover `φ^{kN}=(φ^N)^k`, so the whole `φ`-ladder consists of operator *powers* `D_1^k` of the fundamental Dirac — the standard "which power is the Dirac" freedom, not a fresh D0 primitive. So Outcome C does not say "the scale is a free internal degree of freedom"; it says, correctly, that *external* scale-import survives the axioms — and once the internal Perron flow is imposed, the residual freedom collapses to the dimensionless base. Lean `D0.VNext.CanonicalMartingaleDiracScale` (`canonical_martingale_dirac_scale_owner`, compiles against Mathlib, rc=0); failable cert `vp_vnext_canonical_dirac_scale_owner.py`.
+**[Conditional martingale-Dirac scale `φ^N` — Outcome C localized (`D0-VNEXT-MARTINGALE-DIRAC-CANONICAL-SCALE-OWNER-001`).** The underdetermination above is exactly Christensen–Ivan's freedom: for a *generic* AF algebra, once a Dirac exists its eigenvalues may be scaled up arbitrarily, so `λ_N = φ^N` and `λ_N = 2^N` are equally admissible by the axioms alone. But this tower is not generic — it carries the already-Lean-proved Perron scale flow (`D0-PERRON-SCALE-FLOW-OWNER-001`: the specifically defined golden refinement scale has step ratio exactly `φ`, the same "golden carrier, Perron `φ`" that fixes the multiplicity growth in the maximality no-go above). The named theorem defines an *internally sourced* martingale-Dirac scale by assuming the tower ratio, and thus it satisfies `λ_{N+1}/λ_N = φ` at every level, which pins `λ_N = λ_0·φ^N` — unique up to the free dimensionless base `λ_0` that is the standard overall-scale freedom of any spectral triple. The rival `2^N` fails that internal-source definition: `2` is not a unit in `ℤ[φ]` (`N(2)=4`, while `N(φ^k)=(-1)^k` is always a unit), so `2` is not any power of `φ` and its ratio `2 ≠ φ` does not satisfy the stipulated source condition. Moreover `φ^{kN}=(φ^N)^k`, so the scalar `φ`-ladder suggests the operator *powers* `D_1^k` of a fundamental Dirac when the operators and their domains are separately constructed. Outcome C leaves the generic scale underdetermined. Once the stated internal-source condition is imposed, the conditional identity leaves only the dimensionless base; deriving that condition for the actual Dirac remains a separate obligation. Lean `D0.VNext.CanonicalMartingaleDiracScale` (`canonical_martingale_dirac_scale_owner`, compiles against Mathlib, rc=0); failable cert `vp_vnext_canonical_dirac_scale_owner.py`. The displayed D0 label is a historical alias, not a separately registered release claim.
 
-**[vNext+1: AF martingale Dirac stays FORMALISM].** The anchored scene comparison fails (no canonical Xi; scale-independent spectral mismatch), so the AF martingale Dirac and its finite log-det action remain FORMALISM, not D0 physical dynamics. The two interfaces remain independent primitives (`D0-VNEXT-JOINT-DIRAC-ANCHOR-NOGO-001`). No physical sector is opened.## 03.21a Gap labels do not create new action sections
+**[vNext+1: AF martingale Dirac stays FORMALISM].** The anchored scene comparison fails (no canonical Xi; scale-independent spectral mismatch), so the AF martingale Dirac and its finite log-det action remain FORMALISM, not D0 physical dynamics. The two interfaces remain independent primitives (`D0-VNEXT-JOINT-DIRAC-ANCHOR-NOGO-001`). No physical sector is opened.
+
+## 03.21a Gap labels do not create new action sections
 
 The topological gap labels assigned to spectral gaps do not introduce new action sections or ad-hoc scalar field parameters. They serve as discrete indices of existing sectors on the tiling hull rather than defining new energy anchors. All calculations remain strictly constrained by the single metrological section $\Lambda_{act} = 38 m_e c^2$. The Lean owner records that gap labeling requires a frozen operator, and the integration is checked by the final bridge index.
 
@@ -916,7 +926,7 @@ The dimensionless torus aspect is frozen as
 (R+r)/(R-r) = phi^5
 ```
 
-with the algebraic core owner being the torus-core geometry origin.  Book 03
+with the algebraic core owner being the torus-core geometry origin.  BOOK_03
 does not use PDG data to create this geometry; PDG Core-13 is an external
 embedding passport (a PDG diagnostic, not the forcing certificate).
 

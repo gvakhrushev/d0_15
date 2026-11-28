@@ -19,7 +19,7 @@
 
 ## 01.0 Active support/foundation layer
 
-Book 01 is support and foundation only. It does not prove matter, gravity or cosmology claims. It supplies the finite/profinite carrier on which later books build operators.
+BOOK_01 is support and foundation only. It does not prove matter, gravity or cosmology claims. It supplies the finite/profinite carrier on which later books build operators.
 
 ```text
 finite/profinite support -> graph birth -> retained/traced split -> P_N,Q_N -> finite tick U_N -> Book 02 feedback operator
@@ -33,7 +33,7 @@ P_N + Q_N = I,
 P_N Q_N = 0.
 ```
 
-`P_N` is the retained/readout projection. `Q_N` is the traced/archive projection. `U_N` is the finite tick. The handoff to Book 02 is:
+`P_N` is the retained/readout projection. `Q_N` is the traced/archive projection. `U_N` is the finite tick. The handoff to BOOK_02 is:
 
 ```text
 F_N = P_N U_N^dagger Q_N U_N P_N.
@@ -156,7 +156,7 @@ For any operational theory to exist, M1 forces, via the binary fork:
 The condensed/profinite support and the `A,B,C,D` / `Ω8` finite-instrument language of this book are the standard-language reading of exactly this forced skeleton; the dynamics of transitions and the derivation of `φ` are built on it downstream.
 ## 01.2 Role of this book
 
-Book 01 is the first construction book. Book 00 states the entry contract; Book 01 constructs the first mathematical object to which that contract applies. The construction is deliberately before particle ontology, smooth geometry, continuum fields and SI calibration.
+BOOK_01 is the first construction book. BOOK_00 states the entry contract; BOOK_01 constructs the first mathematical object to which that contract applies. The construction is deliberately before particle ontology, smooth geometry, continuum fields and SI calibration.
 
 Definition. The primitive object is a finite-verifiable registration system. In mathematical language, D0 starts from a profinite/condensed support equipped with a restricted class of admissible morphisms and finite detector operators. In physical language, this is the minimal structure required for a completed measurement record.
 
@@ -182,7 +182,7 @@ from the positive response operator `R_N = D_N^dagger D_N`:
 F_N = P_N U_N^dagger Q_N U_N P_N
 ```
 
-ABCD determines what can be terminally registered; `F_N` determines what returns from the non-registered complement, with the internal feedback resolvent forced by the retained/traced split. Book 01 only hands this retained/traced split to downstream operator books; it does not import matter masses, electroweak constants, baryon data, cosmological surveys or neutrino passports.
+ABCD determines what can be terminally registered; `F_N` determines what returns from the non-registered complement, with the internal feedback resolvent forced by the retained/traced split. BOOK_01 only hands this retained/traced split to downstream operator books; it does not import matter masses, electroweak constants, baryon data, cosmological surveys or neutrino passports.
 
 ### What "mass/energy" is allowed to mean before calibration
 
@@ -570,9 +570,9 @@ The equation is not selected because it is pretty. It is selected because all co
 
 Thus the primitive assumptions of D0 are the finite detector obligations. The scalar branch equation is the first theorem of those obligations.
 
-### 01.6.1a Two independent forcings of `\varphi` [^b01-27]
+### 01.6.1a Routes to `\varphi` and their shared premises [^b01-27]
 
-The golden ratio is forced from M1 by **two independent routes**, and they agree. Either alone fixes `\varphi`; the agreement is what removes the last suspicion of numerology.
+The original presentation described the following two routes to `\varphi` as independent. The audit below identifies their shared dependence; the later Hurwitz and Jones variants have additional selection premises that must be checked at their stated scope.
 
 **Route A — channel balance (the route above).** Memory of depth 1 admits exactly two channels: direct registration of weight `p`, and the first self-return of weight `p^2`. Exhausting the unit section, `p+p^2=1`, gives `p=\varphi^{-1}`. This is the detector-skeleton derivation of §01.6.
 
@@ -584,16 +584,16 @@ The golden ratio is forced from M1 by **two independent routes**, and they agree
 
 the largest such constant — and this resistance holds at *every* finite truncation depth, so `\varphi` is compatible with the inverse limit of the carrier. A support whose scale ratio were captured by any rational `p/q` would, at some finite stage, be indistinguishable from a periodic catalog entry; only `\varphi` evades capture at all depths.
 
-The two THE derivations meet: the MDL-optimal irrational (Route B) is exactly the fixed point of the depth-1 self-return audit (Route A). The same `\varphi` underwrites the phase generator used later (Hurwitz extremality reappears in §01.21), but here it is forced *from M1 directly*, not assumed for the phase.
+The original account joined the two derivations as follows: the MDL-optimal irrational (Route B) is exactly the fixed point of the depth-1 self-return audit (Route A). The same `\varphi` underwrites the phase generator used later (Hurwitz extremality reappears in §01.21), but here it is forced *from M1 directly*, not assumed for the phase.
 
 **[Route-audit correction, 2026-07 — the independence claimed above did not hold, and has been repaired.]** As stated, Routes A and B are *not* independent, for two reasons found by the route audit and both checkable. First, the sentence immediately above concedes the collapse: Route B's object "is exactly the fixed point of" Route A's audit — `[1;1,1,1,\dots]` is by definition the fixed point of `x = 1 + 1/x`, which is `x^2 - x - 1 = 0` multiplied through by `x`. Second, and decisively, the *formal* owner made the dependency literal: `D0.NumberTheory.HurwitzMinimaxPhi` quantifies over `D0PhaseGeneratorAdmissible \alpha := \exists x, D0ResponseRoot x \wedge \alpha = x^2` with `D0ResponseRoot x := 0 < x \wedge x + x^2 = 1` — it maximises *inside Route A's own equation family*, so the "second route" imported the first route's conclusion as a hypothesis. Two further facts sharpen this: Hurwitz extremality selects the whole `GL(2,\mathbb Z)` **noble class**, not a number (`\varphi`, `1/\varphi`, `2+\varphi`, `(\varphi+1)/(\varphi+2)` all attain `1/\sqrt5`), and for a quadratic irrational `\liminf q^2|\alpha - p/q| = 1/\sqrt{\mathrm{disc}}`, so the extremality carries no information beyond the minimal polynomial.
 
-**The repaired pair.** Two routes now reach `\varphi` with the golden quadratic as the *output* rather than a hypothesis, and they share no load-bearing premise:
+**Conditional variants.** In the displayed finite arithmetic for `\varphi`, the golden quadratic is an *output* rather than a hypothesis. Whether the two routes are independent in the complete D0 argument depends on their additional selection premises:
 
 - **Hurwitz + `M1^+` canonization** (`D0-PHI-HURWITZ-CLASS-CANONIZATION-001`). Hurwitz, over *all* reals, selects the noble class; `M1^+` then selects its representative by minimal description. Within the period-one continued fractions `[n;n,n,\dots]` — roots of `x^2 - n x - 1`, discriminant `n^2+4` — minimal description selects `n = 1` uniquely, giving discriminant `5` and `(1+\sqrt5)/2`. At `n = 1` the equation `x^2 - x - 1 = 0` is the conclusion. Negative control: `n = 2` gives discriminant `8` and `1+\sqrt2`, so the canonization step can fail.
 - **Jones slot selection** (`D0-JONES-SLOT-SELECTOR-001`). Jones (1983) forces the subfactor index below `4` into `\{4\cos^2(\pi/n)\}`; finite depth gives `index < 4`; the owned M1 rational-capture clause (§01.21.1) gives irrationality; and by Niven the slots at `n = 3,4,6` are the rationals `1,2,3`, so the least irrational slot is `n = 5`, with value `(3+\sqrt5)/2 = \varphi^2`. Again `\varphi` is the output.
 
-The rigidity argument of §01.14 ("four unrelated failures at once") must be read on this repaired pair, not on four faces of one equation. Full verdict and evidence: `02_REGISTRY/forcing_routes.json`.
+The rigidity argument of §01.14 ("four unrelated failures at once") is subject to the shared-premise audit and the assumptions of these variants. Full verdict and evidence: `02_REGISTRY/forcing_routes.json`. The revised Hurwitz route uses the stated M1⁺ canonization, and the revised Jones route uses the stated finite-depth, irrationality and least-slot conditions. The audit's rejection of the earlier pair does not establish those additional premises.
 
 ### 01.6.1b Gleason-2D loophole and the Fibonacci fusion route [^b01-28]
 
@@ -1006,9 +1006,9 @@ i^2=-1\ \Rightarrow\ 2\pi\neq\mathrm{id},\quad 4\pi=\mathrm{id}.
 
 This is **fermionic statistics read straight off the orientation bit of the scene**: the `4\pi` periodicity is the central `\mathbb Z_2` of §01.7.1B, the spinor double-cover leaf index.  Status: **COROLLARY** [^b01-32].  The three pure-imaginary axes `i,j,k` are the **three transport directions** of the readout; this is the same `3` as `rank(A)=3` of the scene incidence matrix (cf. §01.8, `rank(A)=3,\ nullity(A)=30`).  Macroscopic `3`-space is the pushforward of the pure-imaginary subspace of `Q_8`.  The explicit map (`\Omega_8`-orientation groupoid `\to Z(Q_8)`) closing the spinor leaf to the holonomy parity is **written and machine-checked** (`D0-OMEGA8-CENTER-001`, Lean `D0.Foundation.Omega8Center`, cert `vp_omega8_center_collapse.py`): in exact `ℤ`-quaternion arithmetic over `Q_8=\{\pm1,\pm i,\pm j,\pm k\}` the center is exactly `Z(Q_8)=\{\pm1\}`, every commutator `[a,b]` lands in `\{\pm1\}` with `[i,j]=-1` realizing it, and (the abelianization `Q_8/[Q_8,Q_8]` being the Klein four-group, `g^2\in\{\pm1\}`) the Frattini subgroup coincides — so `[Q_8,Q_8]=Z(Q_8)=\Phi(Q_8)=\{\pm1\}`: the orientation `\pm` bit, the order-memory remainder and the non-generating remainder are one `\mathbb Z_2`. Status of that last step: **CORE-FORMALIZED** (the `\Omega_8\cong Q_8` identification itself stays owned by §01.7.1A / Dedekind).
 
-**Independent forcing-owner for the three imaginary axes (Frobenius 1877).**  That `Q_8` has *exactly* three pure-imaginary generators `i,j,k` is not only an internal count: it is also forced from outside by the **Frobenius theorem** — the only finite-dimensional *associative division algebras* over `\mathbb R` are `\mathbb R` (dim 1), `\mathbb C` (dim 2), `\mathbb H` (dim 4), and *no other*, in particular none of dimension 3.  The quaternions `\mathbb H` are therefore the **maximal** associative division algebra over `\mathbb R`, and `Q_8` is exactly their unit group; the imaginary part `\mathrm{Im}(\mathbb H)=\mathrm{span}\{i,j,k\}` is `3`-dimensional — the three reversible transport directions `=\mathrm{rank}=3=` space, the one real axis `=` time.  So the `3` of space is forced by a classical structure theorem, not chosen: claim `D0-FROBENIUS-DIVISION-3D-001` (BRIDGE owner-edge, `ASSUMP-FROBENIUS-1877`; Lean `D0.Foundation.FrobeniusDivision3D` proves the finite Hamilton relations `i^2=j^2=k^2=ijk=-1` and `\mathrm{Im}`-dim `=3`; cert `vp_frobenius_division_3d.py`).  This is a second independent channel to `\mathrm{rank}=3` beside the `Q_8`/Dedekind route here and the tripartite graph-rank, all converging on the tower stop at three zones (§01.19a "third channel"; `D0-TOWER-STOP-NOEXT-001`).  **Honest gap:** the `\mathbb H\to\mathbb O` octonion step (would it force the octet `|\Omega_8|=8`?) is **HYP, not a forcing** — `\dim\mathbb O=8` (algebra dimension) and `|\Omega_8|=|Q_8|=8` (group order) are two *different* eights, and the octet claim needs them identified first.
+**Frobenius owner-edge for the three imaginary axes (1877).**  That `Q_8` has *exactly* three pure-imaginary generators `i,j,k` is not only an internal count: it is also forced from outside by the **Frobenius theorem** — the only finite-dimensional *associative division algebras* over `\mathbb R` are `\mathbb R` (dim 1), `\mathbb C` (dim 2), `\mathbb H` (dim 4), and *no other*, in particular none of dimension 3.  The quaternions `\mathbb H` are therefore the **maximal** associative division algebra over `\mathbb R`, and `Q_8` is exactly their unit group; the imaginary part `\mathrm{Im}(\mathbb H)=\mathrm{span}\{i,j,k\}` is `3`-dimensional — the three reversible transport directions `=\mathrm{rank}=3=` space, the one real axis `=` time.  So the `3` of space is forced by a classical structure theorem, not chosen: claim `D0-FROBENIUS-DIVISION-3D-001` (BRIDGE owner-edge, `ASSUMP-FROBENIUS-1877`; Lean `D0.Foundation.FrobeniusDivision3D` proves the finite Hamilton relations `i^2=j^2=k^2=ijk=-1` and `\mathrm{Im}`-dim `=3`; cert `vp_frobenius_division_3d.py`).  This externally corroborates the three imaginary axes and `\mathrm{rank}=3` alongside the `Q_8`/Dedekind route here and the tripartite graph-rank, all converging on the tower stop at three zones (§01.19a "third channel"; `D0-TOWER-STOP-NOEXT-001`).  **Honest gap:** the `\mathbb H\to\mathbb O` octonion step (would it force the octet `|\Omega_8|=8`?) is **HYP, not a forcing** — `\dim\mathbb O=8` (algebra dimension) and `|\Omega_8|=|Q_8|=8` (group order) are two *different* eights, and the octet claim needs them identified first.
 
-Audited bound: this Frobenius edge is not an independent channel to rank 3. `02_REGISTRY/forcing_routes.json` records one route plus external corroboration.
+The Frobenius edge is not an independent channel to rank 3. `02_REGISTRY/forcing_routes.json` records one route plus external corroboration.
 
 We do **not** import the Leech/`\Lambda_{24}`-projection or "Ramanujan-expander" framing for the `30`-nullity here: those are overshoot-adjacent and not forced.  The forced content is `\Omega_8\cong Q_8`, the triple `\mathbb Z_2` identity, the spinor/rank-`3` corollary above, and the Frobenius owner-edge for the three imaginary axes.
 
@@ -1106,7 +1106,7 @@ and the shell degrees
 d_9=24,\qquad d_{11}=22,\qquad d_{13}=20.
 \]
 
-Book 01 stops at construction of the finite incidence graph. The action, boundary, matter, gravity and cosmology books may use this scene, but they may not refit it.
+BOOK_01 stops at construction of the finite incidence graph. The action, boundary, matter, gravity and cosmology books may use this scene, but they may not refit it.
 
 ### 01.8.1 Homology reads the quotient scene, not a preferred label
 
@@ -1501,21 +1501,21 @@ The neutrino is a neutral return without electromagnetic charge. Both appear onl
 
 ## 01.10 Boundary, mass forgetting and cross-book placement
 
-Book 01 does not use downstream bridge formulas to define the foundation. It keeps only the handoff map needed by later books.
+BOOK_01 does not use downstream bridge formulas to define the foundation. It keeps only the handoff map needed by later books.
 
-| object | Book 01 role | owner book |
+| object | BOOK_01 role | owner book |
 |---|---|---|
 | Boundary Residual Eigenvalue r_∂ | handed off as boundary-response data | Books 03, 04, 07 |
 | baryon-boundary information coefficient `I_B` | handed off as boundary-response data | Books 03, 04 |
 | residual smallness order `I_12` | kept as a finite-cycle audit scale | Books 03, 05 |
 | electron terminal coefficient `C_e=1/38` | section dictionary, not a foundation axiom | Books 03, 04 |
-| non-reduced Compton section and `Λ_act` | single-section metrology bridge | Book 03 |
+| non-reduced Compton section and `Λ_act` | single-section metrology bridge | BOOK_03 |
 | finite circle audit `π_0` | phase-closure audit, not continuum replacement | Books 02, 05 |
 
-The foundation rule is simple: Book 01 constructs support, response and construction of the finite incidence graph. It does not import mass, baryon, electroweak or cosmological bridges back into the primitive layer.
+The foundation rule is simple: BOOK_01 constructs support, response and construction of the finite incidence graph. It does not import mass, baryon, electroweak or cosmological bridges back into the primitive layer.
 ## 01.11 Contradiction theorems
 
-Book 01 closes by rejecting three common false starts.
+BOOK_01 closes by rejecting three common false starts.
 
 ### 01.11.1 No interaction without information
 
@@ -1527,7 +1527,7 @@ A bare information line is not a physical event. It becomes physical only throug
 
 ### 01.11.3 Particles are not the bottom layer
 
-Particles are stable re-detection classes over finite detector records. They are not primitive objects of Book 01.
+Particles are stable re-detection classes over finite detector records. They are not primitive objects of BOOK_01.
 
 ## 01.12 Active guardrails
 
@@ -1546,8 +1546,8 @@ Particles are stable re-detection classes over finite detector records. They are
 | `D0-FOUND-002` | CORE-FOUNDATION | Minimal addressable record split | Do not use delta0=phi^-3; active convention is 1/(2 phi^3). | (see canonical registry) |
 | `D0-SCENE-001` | CORE-SUPPORT | eight oriented terminal-role states Ω8 detector cycle | Do not treat phi alone as physical geometry before eight oriented terminal-role states Ω8 closure. | (see canonical registry) |
 | `D0-SCENE-002` | CORE-ACTION | J_scene selects K(9,11,13) | Do not read J_scene as fitted polynomial for later constants. | (see canonical registry) |
-| `D0-METRO-001` | CORE-FOUNDATION | Single causal line/tick invariant | Do not count c as a second sector anchor. | vp_c_time_length_single_section_closure.py |
-| `D0-METRO-002` | SINGLE-SECTION-OUTPUT | Lambda_act single action section | No proton, W/Z, Planck, G_N, H0, or dark anchor as second scale. | vp_c_time_length_single_section_closure.py |
+| `D0-METRO-001` | CORE-FOUNDATION | Single causal line/tick invariant | Do not count c as a second sector anchor. | (see canonical registry) |
+| `D0-METRO-002` | SINGLE-SECTION-OUTPUT | Lambda_act single action section | No proton, W/Z, Planck, G_N, H0, or dark anchor as second scale. | vp_calibration_dag_and_lambda_section_rigidity_20260522.py |
 
 ## 01.14 Integrated theorem: φ-rigidity and dimension-graded detector quantum
 
@@ -1597,7 +1597,7 @@ Away from \(\varphi\), normalization, algebraic closure and detector asymmetry n
 
 ### φ is cement, not an ingredient [^b01-35]
 
-φ is not one constant among the constants of D0; it is the cement — the thing the construction stands on at every point. The reason a perturbed φ is not a "nearby theory" is that φ is **one object showing four independent mathematical faces**, and each face is forced from a different branch of mathematics yet returns the same root. None is decorative; each one carries a structural floor of the spine. Audited bound: the four faces are not independent. The repaired pair is recorded in `02_REGISTRY/forcing_routes.json`.
+φ is not one constant among the constants of D0; it is the cement — the thing the construction stands on at every point. The reason a perturbed φ is not a "nearby theory" is that φ is **one object showing four mathematical faces**. Each carries a structural floor of the spine, and they return the same root. The four faces are not independent. The repaired pair is recorded in `02_REGISTRY/forcing_routes.json`.
 
 - **Algebra / Galois face.** \(\varphi^2=\varphi+1\): Vieta pair on \(C(x)=x^2-x-1\), roots \(\varphi,\psi=1-\varphi\), invariant under \(\mathrm{Gal}(\mathbb Q(\sqrt5)/\mathbb Q)=\mathbb Z_2\). Floor it carries: flavor, the ABCD role alphabet. Status: CERT-BACKED (forcing cert: `vp_vieta_galois_abcd.py`).
 - **Arithmetic face.** \(\varphi=[1;1,1,\dots]\): minimal continued fraction (MDL), Hurwitz-maximal irrationality, Lucas/Fibonacci convergents. Floor it carries: \(\alpha\), the \(+2\) step. Status: CERT-BACKED (forcing cert: `vp_v1142_hurwitz_phi_phase_rigidity.py`).
@@ -2032,7 +2032,7 @@ The bridge is an exact symbolic identity, checked letter-by-letter, not an analo
 - The time operator `T` has golden-slope eigendirections, namely `φ⁻¹` and `−φ` (the conjugate pair of the response equation `x²+x−1=0` re-used by the time layer).
 - The Fibonacci **substitution** word generated by `a→ab, b→a` and the Sturmian **cut-and-project** word of slope `φ⁻²` coincide **letter-by-letter**, now verified *exactly* to 4000 symbols by an executable certificate using exact integer floors `⌊kφ⌋=(k+⌊√(5k²)⌋)//2` (no floating point), under the canonical tile↔letter relabelling, with the rare-letter frequency equal to `φ⁻²` and a rational-slope negative control. The conjugate `ψ=−1/φ` is Pisot, `|ψ|=φ⁻¹<1` — the contracting direction that gives time its arrow.
 
-Therefore the phase unfolding of Book 01 — the irrational `φ⁻²` phase opening into residue branches — *is* exactly the symbolic dynamics of the golden foliation of the time torus:
+Therefore the phase unfolding of BOOK_01 — the irrational `φ⁻²` phase opening into residue branches — *is* exactly the symbolic dynamics of the golden foliation of the time torus:
 
 ```text
 quasicrystal carrier (space, seen statically)
@@ -2048,13 +2048,17 @@ The same `φ⁻²` rotation is also the address-defect of the memory torus on it
 
 **The uniqueness capstone (`D0-SCENE-TRIPLE-UNIQUE-001`, Lean `D0.VNext2.SceneTripleUnique.scene_triple_unique`, cert `vp_scene_triple_unique.py`).** The four forcing legs above — exactly three zones (`CarrierForcing.admissible_unique`), the `+2` address ladder (`address_ladder`), the centre `L₅ = 11`, and the odd-return parity — were, until now, *distinct* theorems a reader had to compose by hand. The capstone states and proves the composition as a *single* statement: **any** triple `(z₀,z₁,z₂)` that is a `+2` ladder whose centre `z₁` is a Lucas number in the window `[9,13]` is *uniquely* `(9,11,13)`. Its genuinely new content is the **Lucas-window uniqueness lemma** (`unique_lucas_in_window`): among *all* Lucas numbers, only `L₅ = 11` lies in `[9,13]` — `L₄ = 7 < 9`, `L₆ = 18 > 13`, and `Lₙ` is monotone so every higher return exceeds `13`. The theorem is proved non-vacuous (`scene_triple_realized`: the real scene at level `n = 5` satisfies every hypothesis), `rc = 0`, `0 sorry`. This is the theory's root-selection statement in one line: the scene is not chosen, it is the unique fixed point of its own admissibility window.
 
+The uniqueness theorem in the capstone takes the ladder and Lucas-window conditions as hypotheses. `D0-WINDOW-9-13-DISSOLVE-001` records the unconsumed ownership and remaining witness and extension-completeness joints for deriving that window. The independence of the time and capacity readings is subject to the shared-premise audit in `02_REGISTRY/forcing_routes.json`.
+
 ### 01.19a.3 Declared gap
 
 The letter-by-letter coincidence is closed by an **exact, executable** certificate (4000 symbols, exact integer floors) and the slope is force-derived, so the *symbolic* identity is not empirical. What remains an obligation is the **topological/measure conjugacy**: that the `φ⁻²` circle rotation is formally conjugate to the return map of the golden foliation of `T` is one page of standard ergodic mechanics (Sturm / Morse–Hedlund; golden-mean shift, Vershik) whose machinery is not yet in the formal kernel. Status: **PROOF-TARGET (topological conjugacy open; exact symbolic coincidence certified)** — promotion needs the conjugacy written out, not a new numeric check.
 
 The carrier side is verified by finite certificates covering φ-phase non-periodicity with finite return branches and the operator origin of the quasicrystal phenomenology; the time-side address identity is closed by its own finite certificate. The Lean owner packages the carrier.
 
-### 01.19a.4 The quasicrystal carrier is FORCED, not a convenience [FORCING]
+### 01.19a.4 Quasicrystal carrier argument and finite-check boundary [FORCING]
+
+The registry records `D0-QUASICRYSTAL-CARRIER-FORCING-001` as `CERT-CLOSED` and its finiteness edge `D0-LATTICE-FINITENESS-BRIDGE-001` as `BRIDGE-ASSUMPTIONS-EXPLICIT`. Their certificates check finite Fibonacci inflation and numerical identities; the first also encodes the periodic-lattice exclusion as declared Boolean values. These checks do not establish that rigorous non-perturbative gauge theory is possible only on finite lattices or that M1 excludes every other carrier. In particular, the open continuum mass-gap problem alone does not imply either statement. The following paragraphs preserve the registered historical argument and its named owners within that boundary.
 
 The cut-and-project carrier above is not one admissible choice among many — it is forced, and the lattice "bridge" is thereby upgraded to a forcing (claim `D0-QUASICRYSTAL-CARRIER-FORCING-001`). The chain: (i) **finite is rigorous-only** — non-perturbative gauge theory is defined with full mathematical rigour *only* on a finite lattice (Wilson 1974; the continuum Yang–Mills mass gap is an open Clay problem), so a finite carrier is the only one carrying rigorous meaning; (ii) **no preferred step** — a periodic lattice carries an arbitrary spacing `a` and needs the limit `a→0`, whereas a quasicrystal is self-similar by `φ` (inflation `[[1,1],[1,0]]`, Perron eigenvalue `φ`, `A/B→φ`) with no distinguished unit and no `a→0` limit; (iii) **M1** forbids the hand-chosen `a` as exogenous, so the carrier *must* be aperiodic-self-similar; (iv) aperiodic order + long-range order + 5-fold symmetry **⇒ `φ`** (Penrose / de Bruijn cut-and-project, `2cos(π/5)=φ`; Shechtman, Nobel 2011). So `φ` is forced from non-perturbative rigour + M1, not postulated — a new external channel to `φ` alongside Hurwitz extremality, the Jones index, KAM, and the quadratic Pisot property. (cert `vp_quasicrystal_carrier_forcing.py`.)
 
@@ -2064,7 +2068,7 @@ Leg (i) — "finite is rigorous-only" — is now carried as its **own explicit o
 
 **Resolved (separation).** The question — is `K(9,11,13)` itself a `33D→3D` icosahedral cut-and-project with `A₅` symmetry on its rank-3 image? — is answered **no**, decidably (claim `D0-CARRIER-NOT-ICOSAHEDRAL-001`, Lean `D0.Claims.CarrierNotIcosahedral`, cert `vp_carrier_not_icosahedral.py`). `Aut(K(9,11,13)) = S₉×S₁₁×S₁₃`, and because the zone sizes are *distinct* (`9≠11≠13`) the induced symmetry on the three zone-classes — the entire symmetry the rank-3 physical image can inherit — is the **trivial** group (only the identity preserves the size assignment). The icosahedral group `A₅` has order `60`; it cannot embed into the trivial induced symmetry (`60>1`), so `K(9,11,13)` carries **no** icosahedral symmetry on its rank-3 image and is **not** the icosahedral cut-and-project. The obstruction is exactly the size-asymmetry: an *equal*-zone `K(n,n,n)` would admit the full `S₃` zone-swap, but `9≠11≠13` kills it. So the icosahedral `A₅` belongs to the **flavor/`E₈`** side (the level-5 modular group `Γ₅≅A₅`, §06.30a, `D0-MODULAR-TIME-FLAVOR-001`), not the carrier; the `rank=3` convergence (carrier rank-3 ↔ icosahedral 3D-slice dimension) is **kept** as a real third channel to "3", and `nullity 30 = ` edges is a **confirmed coincidence**. The named gap is closed by a sharp negative — the same honest discipline that resolved the `γ`-packing probe and the `V_CKM U_PMNS^T=I` reading.
 
-**Third channel to the triple.** The `3D` physical slice (`A₅ = 2I/\{\pm1\} = \mathrm{PSL}(2,5) ⊂ SO(3)`) is a third independent route to `rank = 3`, alongside Frobenius (`ℍ` has three imaginary axes) and the linear-algebra theorem (the rank of a complete tripartite graph is its number of parts). These are three independent appearances of `3`; they do not prove that every admissible scene has exactly three zones. In particular, the former tower-stop argument (`D0-TOWER-STOP-NOEXT-001`) remains a **PROOF-TARGET**: its repeat branch is proved by copy-relabelling invariance, while its new-type branch still lacks a semantic exhaustivity theorem. And the icosahedral quasicrystal slices `E₈` (Elser–Sloane), the *same* `E₈` the icosian role lattice generates (BOOK_02 §02.18) — one object yields both the role lattice and the carrier slice (consistency, cert `vp_e8_quasicrystal_slice.py`; not a new derivation of the zones). The three channels are independent forcings — their convergence strengthens, it is not summed as a single proof. Audited bound: these channels are not independent. `02_REGISTRY/forcing_routes.json` records one route plus external corroboration.
+**Third channel to the triple.** The `3D` physical slice (`A₅ = 2I/\{\pm1\} = \mathrm{PSL}(2,5) ⊂ SO(3)`) is an appearance of `rank = 3`, alongside Frobenius (`ℍ` has three imaginary axes) and the linear-algebra theorem (the rank of a complete tripartite graph is its number of parts). These are three appearances of `3`; they do not prove that every admissible scene has exactly three zones. In particular, the former tower-stop argument (`D0-TOWER-STOP-NOEXT-001`) remains a **PROOF-TARGET**: its repeat branch is proved by copy-relabelling invariance, while its new-type branch still lacks a semantic exhaustivity theorem. And the icosahedral quasicrystal slices `E₈` (Elser–Sloane), the *same* `E₈` the icosian role lattice generates (BOOK_02 §02.18) — one object yields both the role lattice and the carrier slice (consistency, cert `vp_e8_quasicrystal_slice.py`; not a new derivation of the zones). These channels are not independent. `02_REGISTRY/forcing_routes.json` records one route plus external corroboration.
 ## 01.20 Capacity closure of four terminal roles A,B,C,D, Ω8 and V9
 
 The terminal readout alphabet is fixed by finite information capacity. A primitive two-port detector has a binary terminal dyad `D2`. The complete terminal role set is therefore `D2 × D2`, with four roles. This is the four terminal roles A,B,C,D alphabet:
@@ -2317,6 +2321,8 @@ Hurwitz extremality (§01.21.1), the Pisot/Sturmian symbolic dynamics (§01.21.2
 icosian→`E_8` embedding (BOOK_02 §02.18), `\varphi` is forced through four independent
 channels — the "`\varphi`-network".
 
+The independence wording above is a historical convergence reading. The audit in `02_REGISTRY/forcing_routes.json` records the Jones index as external corroboration of the already selected value; its selection of the five-slot uses the same golden input. The index-series theorem retains its stated external assumption.
+
 ### 01.21.4 `I_f = \log\varphi`: the categorical↔toral information rate [THE]
 
 The toral symbolic dynamics of §01.21.2 fixes the information rate `I_f = h_{KS} = \log\varphi`
@@ -2439,7 +2445,7 @@ This gives the electroweak radial depth as the per-oriented-role branch depth of
 
 ### The address step is forced to `+2` — the orientation-class no-sign-catalog argument (forcing: GOLDEN THE 3.11.B / COR 3.13.B(1), BOOK-I-ARCHITECTURE)
 
-The capacity construction above lands the scene on the spectrum `9, 11, 13` through the `Ω₈`-plus-basepoint / dyad `D₂` / terminal-role-square route.  That route fixes the *cardinalities*.  A second, independent forcing fixes the *step* between successive addresses: the address ladder is forced to advance by `+2`, never `+1`, because a `+1` step would demand an external orientation bit — a sign catalog — which is `⊥M1`. Audited bound: this is a decomposition, not an independent forcing. Capacity fixes the cardinalities and the orientation class fixes the step (`02_REGISTRY/forcing_routes.json`).
+The capacity construction above lands the scene on the spectrum `9, 11, 13` through the `Ω₈`-plus-basepoint / dyad `D₂` / terminal-role-square route.  That route fixes the *cardinalities*.  The orientation class fixes the *step* between successive addresses: the address ladder is forced to advance by `+2`, never `+1`, because a `+1` step would demand an external orientation bit — a sign catalog — which is `⊥M1`. This is a decomposition, not an independent forcing. Capacity fixes the cardinalities and the orientation class fixes the step (`02_REGISTRY/forcing_routes.json`).
 
 The argument is a reduction to holonomy parity.  In the discrete CORE world the powers `φ^n` are approximated by the integer Lucas numbers `L_n`, and the approximation defect carries an exact `Z₂`-orientation class:
 
