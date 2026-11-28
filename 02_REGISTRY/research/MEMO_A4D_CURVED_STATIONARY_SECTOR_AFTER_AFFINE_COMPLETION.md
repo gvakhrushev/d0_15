@@ -3,9 +3,10 @@
 **2026-11-28 checkpoint.** On one explicit lower frame for the
 one-boost naked-star background, a [new exact control](A4D_ONE_BOOST_NODEWISE_SL2_CONTROL_2026_11_28.md)
 proves degeneracy for every `SL(2,C)` frame at the origin with the other nodes
-fixed. It also tests two nonconstant 16-node frame changes and shows that the
-mixed kernels need not be invariant. Simultaneous arbitrary-node `SL(2)` and
-the joint full-affine stationary problem remain open.
+fixed. For all simultaneous nodewise frames, the same control proves
+`rank [M;L]=116` and degeneracy on a nonempty Zariski-open set, while showing
+that mixed kernels need not be invariant. The exceptional simultaneous-node
+case and the joint full-affine stationary problem remain open.
 
 **Task:** `EXP-A4D-CURVED-STATIONARY-SECTOR-AFTER-AFFINE-COMPLETION`  
 **Execution:** PR #187  
