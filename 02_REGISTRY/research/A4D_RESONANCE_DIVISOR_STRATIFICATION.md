@@ -1,5 +1,12 @@
 # A4D exact resonance divisor and rank strata
 
+**2026-11-28 checkpoint.** The earlier `Q(i)` irreducibility, combined with a
+new exact smooth rational point, gives absolute irreducibility and two
+geometric divisor components. The separate [smooth-witness and curve control](A4D_RESONANCE_SMOOTH_WITNESS_AND_CURVES_2026_11_28.md)
+records its precise input and proof. Earlier remarks below that absolute
+irreducibility is unproved predate this checkpoint. The complete higher-rank
+stratification and the task status remain open.
+
 **Task:** `EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION`  
 **Status:** `IN_PROGRESS / OPEN` (geometric codimension-one step is CANDIDATE; the nullity-at-least-2 step is a partial CANDIDATE with an explicit obstruction)  
 **Primary certificate:** [`certificates/a4d_resonance_divisor_slice_check.py`](certificates/a4d_resonance_divisor_slice_check.py)  
