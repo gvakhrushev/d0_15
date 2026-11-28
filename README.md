@@ -485,6 +485,8 @@ tools/              Repository validator, Lean view generator, and test runners
 ### Audit and research navigation
 
 - [Book–claim coverage](02_REGISTRY/book_claim_coverage.csv) maps each registered claim to its declared book and exact ID mentions. An absent ID is a navigation finding, not proof that the underlying content is absent.
+- [Book ownership view](02_REGISTRY/book_ownership_index.csv) preserves the original field and leaves the primary book unresolved where it is not uniquely specified.
+- [Assumption and registry audit](02_REGISTRY/ASSUMPTION_AND_BOOK_AUDIT_2026_11_28.md) distinguishes candidate scope tags from proven mathematical or physical bridges; it does not modify the canonical assumptions.
 - [Lean reference audit](02_REGISTRY/LEAN_REFERENCE_AUDIT.md) records checked statement scopes and the remaining unresolved declaration name. The automated scan is a non-growth screen, not a namespace or theorem-type proof.
 - [Statement and certificate scope audit](02_REGISTRY/CLAIM_SCOPE_AUDIT_2026_11_28.md) compares selected owner statements, executable checks and unresolved transport or representation steps.
 - [Certificate inventory](02_REGISTRY/CERTIFICATE_INVENTORY.md) and [archive review](02_REGISTRY/ARCHIVE_CERTIFICATE_REVIEW.md) distinguish dependencies, finite checks and unresolved ownership.

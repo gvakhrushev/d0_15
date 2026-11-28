@@ -102,10 +102,20 @@ jobs:
           python tools/test_desi_bao_pipeline_boundary.py
           python tools/test_finite_mincut_certificate.py
           python tools/test_feedback_optimization.py
+          python tools/test_book_markdown_audit.py
+          python tools/book_markdown_audit.py
+          python tools/test_d0_status_model.py
+          python tools/test_book_ownership_index.py
+          python tools/book_ownership_index.py --check
+          python tools/test_assumption_review.py
+          python tools/assumption_review.py --check
           python tools/test_audit_lean_claim_references.py
           python tools/audit_lean_claim_references.py
           python -B -O 02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/check.py
           python -B -O 02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/check_structural.py
+          python -B -O 02_REGISTRY/research/sources/d0_dixmier_af_trace_killfirst_2026_11_28/check.py
+          python -B -O 02_REGISTRY/research/sources/d0_killing_heisenberg_2026_11_28/heisenberg_control.py
+          python -B -O 02_REGISTRY/research/sources/d0_cmb_schur_killfirst_2026_11_28/check_schur.py
           python -B -O 02_REGISTRY/research/sources/d0_s3_action_comparison_2026_11_27/check.py
           python tools/test_research_input_closure.py
           python tools/test_ci_replay_reuse.py
