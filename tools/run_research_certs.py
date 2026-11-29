@@ -71,7 +71,7 @@ def certificate_timeout(source: str) -> int:
 
 
 def execution_profile(cert: str, source: str) -> tuple[int, dict[str, str]]:
-    """Narrow runtime controls for two immutable, measured certificates."""
+    """Narrow runtime controls for immutable, measured certificates."""
     seconds = certificate_timeout(source)
     fingerprint = hashlib.sha256(source.encode("utf-8")).hexdigest()
     environment: dict[str, str] = {}
@@ -87,6 +87,19 @@ def execution_profile(cert: str, source: str) -> tuple[int, dict[str, str]]:
             "d78de07609370a307f30d1daeec9d45dd81de1eb7558654105ef32dc51ba89dd"):
         # Exact symbolic channel and preparation calculations continue beyond
         # the default timeout on the pinned Python 3.11 certificate stack.
+        seconds = max(seconds, 1200)
+    # The slow-lift check timed out at the default on Linux; the other two
+    # exact polynomial checks took 91–125s on the faster local carrier and
+    # have the same 180s default. Preserve their bytes and all tolerances.
+    long_runtime = {
+        CERT_DIR + "/a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py":
+            "11479b60d96a8cb26ce963ac3c4c5190d3de179c433f1bb20b8ea1e5d0a1ad02",
+        CERT_DIR + "/a4d_y232_designated_warp_amplitude_generic_check.py":
+            "8d234c28cc734d4f8dcafd56255ebdbbe550ec878b09a61721ba4e8507aae66c",
+        CERT_DIR + "/a4d_y232_firstslow_laurent_scale_check.py":
+            "d83ab3baba5c1e8faa320d7de0da9532c11c37abb6ac093cc1818a8232a396de",
+    }
+    if long_runtime.get(cert) == fingerprint:
         seconds = max(seconds, 1200)
     if (cert == CERT_DIR + "/a4d_native_golden_channel_hs_contraction_check.py" and fingerprint ==
             "375249df9a8cd12146dd33ca699fb8bf8d944afcaf7826b8bb95fa4e0d50723e"):
