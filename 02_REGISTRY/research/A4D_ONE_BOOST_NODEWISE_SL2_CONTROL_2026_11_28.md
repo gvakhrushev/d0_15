@@ -1,5 +1,7 @@
 # One-boost stationary control under transverse frame changes
 
+For a wider gauge-fixed family without S3 symmetry and an additional explicit nonsymmetric lower field, see the [15-dimensional family control](A4D_ONE_BOOST_CONSTANT_C2_FAMILY_2026_11_29.md).
+
 For a second, S3-equivariant lower-plane field, see the
 [exceptional-rank control](A4D_ONE_BOOST_S3_PLANE_EXCEPTION_2026_11_29.md).
 It identifies an actual failure of mixed-kernel plane containment while

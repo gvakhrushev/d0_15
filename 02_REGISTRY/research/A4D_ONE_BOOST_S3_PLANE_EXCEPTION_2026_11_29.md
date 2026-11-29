@@ -1,5 +1,7 @@
 # One-boost S3 lower frames: an exceptional rank drop
 
+For a second member of this S3 subfamily, including an exact rank-100 mixed kernel with eight individually nonzero determinant directions, see the [separate rank-100 control](A4D_ONE_BOOST_S3_RANK100_EXCEPTION_2026_11_29.md).
+
 This is an exact control for the same naked one-boost, periodic `L=2`
 background and pinned Euler owner used by the
 [nodewise SL2 control](A4D_ONE_BOOST_NODEWISE_SL2_CONTROL_2026_11_28.md).
