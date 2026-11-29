@@ -36,6 +36,9 @@ class ExecutionProfileTest(unittest.TestCase):
             ("a4d_native_pure_field_check.py", 1200, None),
             ("a4d_y232_amplitude_exception_root_check.py", 1200, None),
             ("a4d_native_golden_channel_endogenous_preparation_check.py", 1200, None),
+            ("a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py", 1200, None),
+            ("a4d_y232_designated_warp_amplitude_generic_check.py", 1200, None),
+            ("a4d_y232_firstslow_laurent_scale_check.py", 1200, None),
             ("a4d_native_golden_channel_hs_contraction_check.py", 600, "python"),
         ):
             path = runner.CERT_DIR + "/" + name
