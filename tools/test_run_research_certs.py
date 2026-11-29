@@ -19,6 +19,58 @@ import run_research_certs as runner
 import native_checkpoint_inputs as historical
 
 
+class ExecutionProfileTest(unittest.TestCase):
+    def test_head_blob_receipt_uses_its_declared_historical_commit(self):
+        root = Path(__file__).resolve().parents[1]
+        cert = runner.CERT_DIR + "/a4d_native_engine_correlated_current_extension_check.py"
+        if not (root / cert).exists():
+            self.skipTest("historical engine is absent")
+        commit = runner.git(root, "rev-parse", "HEAD").decode().strip()
+        self.assertEqual(runner.execution_snapshot(root, commit, cert),
+                         "0be0e3be90b038198ca012874499b51638d44c06")
+        self.assertEqual(runner.execution_snapshot(root, commit, "other.py"), commit)
+
+    def test_profiles_apply_only_to_the_exact_pinned_checkers(self):
+        root = Path(__file__).resolve().parents[1]
+        for name, timeout, backend in (
+            ("a4d_native_pure_field_check.py", 1200, None),
+            ("a4d_y232_amplitude_exception_root_check.py", 1200, None),
+            ("a4d_native_golden_channel_endogenous_preparation_check.py", 1200, None),
+            ("a4d_native_golden_channel_hs_contraction_check.py", 600, "python"),
+        ):
+            path = runner.CERT_DIR + "/" + name
+            if not (root / path).exists():
+                continue
+            source = (root / path).read_text(encoding="utf-8")
+            seconds, env = runner.execution_profile(path, source)
+            self.assertEqual(seconds, timeout)
+            self.assertEqual(env.get("SYMPY_GROUND_TYPES"), backend)
+            changed_seconds, changed_env = runner.execution_profile(path, source + "\n")
+            self.assertEqual(changed_seconds, runner.certificate_timeout(source + "\n"))
+            self.assertNotIn("SYMPY_GROUND_TYPES", changed_env)
+
+    def test_live_lean_cache_is_isolated_and_requires_matching_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source, sandbox = root / "source", root / "sandbox"
+            for base in (source, sandbox):
+                (base / "03_FORMALIZATION").mkdir(parents=True)
+                for name in ("lean-toolchain", "lake-manifest.json", "lakefile.lean"):
+                    (base / "03_FORMALIZATION" / name).write_text(name)
+            cache = source / "03_FORMALIZATION/.lake"
+            cache.mkdir()
+            (cache / "witness").write_text("original")
+            cert = runner.CERT_DIR + "/a4d_native_shift_readout_refinement_check.py"
+            self.assertFalse(runner.prepare_lean_cache(source, sandbox, "other.py"))
+            (sandbox / "03_FORMALIZATION/lean-toolchain").write_text("other")
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                runner.prepare_lean_cache(source, sandbox, cert)
+            (sandbox / "03_FORMALIZATION/lean-toolchain").write_text("lean-toolchain")
+            self.assertTrue(runner.prepare_lean_cache(source, sandbox, cert))
+            (sandbox / "03_FORMALIZATION/.lake/witness").write_text("changed")
+            self.assertEqual((cache / "witness").read_text(), "original")
+
+
 class ReplayTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory(prefix="d0-replay-tests-")

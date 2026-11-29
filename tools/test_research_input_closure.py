@@ -10,6 +10,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 import research_input_closure as closure
 import run_research_certs as runner
@@ -67,6 +68,29 @@ class ClosureFixture(unittest.TestCase):
 
 
 class SelectorTests(ClosureFixture):
+    def test_git_blob_pin_is_not_misread_as_a_commit(self) -> None:
+        path = "shared/owner.py"
+        blob_id = self.git("rev-parse", f"{self.base}:{path}")
+        item = {"path": path, "pin_commit": blob_id}
+        self.assertEqual(closure.provenance_status(self.repo, self.base, item)["status"], "match")
+        (self.repo / path).write_text("VALUE = 2\n")
+        changed = self.commit()
+        self.assertEqual(closure.provenance_status(self.repo, changed, item)["status"], "sha-mismatch")
+
+    def test_shared_transitive_blob_is_cached_per_selection(self) -> None:
+        for index in range(4):
+            self.write_cert(f"shared{index}.py", "import shared.owner\n")
+        head = self.commit()
+        original = closure.blob
+        calls = []
+        def counted(repo, revision, path):
+            calls.append((revision, path))
+            return original(repo, revision, path)
+        with patch.object(closure, "blob", side_effect=counted):
+            closure.select(self.repo, head, None)
+        # One extraction and at most one shared provenance lookup.
+        self.assertLessEqual(sum(path == "shared/owner.py" for _, path in calls), 2)
+
     def test_imported_owner_change_selects_consumer_and_keeps_runner_narrow(self) -> None:
         consumer = self.write_cert(
             "consumer.py",

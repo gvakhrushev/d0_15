@@ -4,8 +4,9 @@ full-scene weak-source checks. Research only: no native matter forcing/GR.
 No matrix dimensions are silently removed: 264+184+36+44=528.
 """
 from dataclasses import dataclass
+from decimal import Decimal, localcontext
 from fractions import Fraction
-from math import sqrt, log
+from math import log
 import json
 
 
@@ -65,7 +66,14 @@ class Golden:
         return out
 
     def value(self):
-        return float(self.a) + float(self.b)*(sqrt(5)-1)/2
+        # Evaluate the exact Q(phi) element before converting to float.
+        # Its rational terms can be about 10^8 times larger than their sum,
+        # so independently rounding them destroys the displayed precision.
+        with localcontext() as context:
+            context.prec = 100
+            a = Decimal(self.a.numerator) / Decimal(self.a.denominator)
+            b = Decimal(self.b.numerator) / Decimal(self.b.denominator)
+            return float(a + b * (Decimal(5).sqrt() - 1) / 2)
 
 
 p = Golden(0, 1)

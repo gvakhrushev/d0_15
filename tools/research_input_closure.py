@@ -1126,9 +1126,10 @@ def build_index(repo: Path, commit: str) -> dict:
     }
 
 
-def provenance_status(repo: Path, commit: str, item: dict) -> dict:
+def provenance_status(repo: Path, commit: str, item: dict, load_blob=None) -> dict:
     path = item["path"]
-    data = blob(repo, commit, path)
+    load = load_blob or (lambda revision, name: blob(repo, revision, name))
+    data = load(commit, path)
     actual = sha256_hex(data) if data is not None else None
     status = "unpinned"
     if data is None:
@@ -1136,13 +1137,20 @@ def provenance_status(repo: Path, commit: str, item: dict) -> dict:
     elif item.get("pin_sha256") and actual != item["pin_sha256"]:
         status = "sha-mismatch"
     elif item.get("pin_commit"):
-        pinned = blob(repo, item["pin_commit"], path)
-        if pinned is None:
-            status = "deleted-input"
-        elif pinned != data:
+        pin = item["pin_commit"]
+        actual_blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if pin == actual_blob:
+            status = "match"
+        elif git_optional(repo, "cat-file", "-t", pin) == b"blob\n":
             status = "sha-mismatch"
         else:
-            status = "match"
+            pinned = load(pin, path)
+            if pinned is None:
+                status = "deleted-input"
+            elif pinned != data:
+                status = "sha-mismatch"
+            else:
+                status = "match"
     elif item.get("pin_sha256"):
         status = "match"
     return {
@@ -1159,6 +1167,7 @@ def provenance_status(repo: Path, commit: str, item: dict) -> dict:
 def select(repo: Path, commit: str, base: str | None) -> dict:
     """Conservative consumer selection. Does not execute certificates."""
     import native_checkpoint_inputs as historical
+    import pilot_historical_inputs as pilot
     repo = Path(repo)
     commit = resolve_commit(repo, commit)
     base_commit = resolve_commit(repo, base) if base is not None else None
@@ -1168,6 +1177,22 @@ def select(repo: Path, commit: str, base: str | None) -> dict:
     tree = tree_paths(repo, commit)
     selected = []
     provenance = []
+    # Git objects at resolved commit hashes are immutable. A per-selection
+    # cache avoids repeatedly spawning git for shared transitive inputs;
+    # unlike a process-wide cache it cannot go stale across ref updates.
+    blob_cache = {}
+    def load_blob(revision, path):
+        key = (revision, path)
+        if key not in blob_cache:
+            blob_cache[key] = blob(repo, revision, path)
+        return blob_cache[key]
+    manifest_raw = load_blob(commit, pilot.MANIFEST)
+    pilot_entries = {}
+    if manifest_raw is not None:
+        pilot_module = load_blob(commit, pilot.MODULE)
+        if pilot_module is None or sha256_hex(manifest_raw) != pilot.declared_manifest_hash(pilot_module):
+            raise ValueError("Historical pilot manifest hash mismatch")
+        pilot_entries = json.loads(manifest_raw)["entrypoints"]
     for cert in index["certificates"]:
         info = index["by_certificate"][cert]
         reasons = []
@@ -1181,6 +1206,14 @@ def select(repo: Path, commit: str, base: str | None) -> dict:
             reasons.append("historical-report-input-binding")
         if cert in historical.SUPPORT_ENTRYPOINTS and changed_set & historical.SUPPORT_SELECTION_INPUTS:
             reasons.append("historical-support-input-binding")
+        if cert in pilot_entries:
+            binding = pilot_entries[cert]
+            pilot_paths = {pilot.MANIFEST, "tools/pilot_historical_inputs.py",
+                           "tools/run_research_certs.py", cert}
+            for item in binding["inputs"]:
+                pilot_paths.update((item["target"], item["snapshot"]))
+            if changed_set & pilot_paths:
+                reasons.append("historical-pilot-input-binding")
         inputs = info["transitive"]
         if any(item["path"] in changed_set for item in inputs):
             reasons.append("changed-input")
@@ -1195,7 +1228,7 @@ def select(repo: Path, commit: str, base: str | None) -> dict:
             reasons.append("unknown-dependency")
         rows = []
         for item in inputs:
-            row = provenance_status(repo, commit, item)
+            row = provenance_status(repo, commit, item, load_blob)
             row["certificate"] = cert
             rows.append(row)
             if row["status"] == "deleted-input" and "deleted-input" not in reasons:

@@ -1,0 +1,1285 @@
+{
+  "entrypoints": {
+    "02_REGISTRY/research/certificates/a4d_diagonal_microstructure_same_profile_comparator_check.py": {
+      "checker_sha256": "06955ad8a21dc35a6f1748c871cf68e340973949629d3a7ecdbc0c96d0358f51",
+      "inputs": [
+        {
+          "git_blob": "21b768681cd4bf12b9dda22fc86c43d6b831bbec",
+          "sha256": "3ba0c4355999b147bc77048b082660558c538c48d49ef7fff98d4541069bf28a",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/3ba0c4355999b147bc77048b082660558c538c48d49ef7fff98d4541069bf28a",
+          "source_commit": "4baf14686bc7f7b9cd182bbcc346e6d17e97d73b",
+          "target": "02_REGISTRY/research/MEMO_A4D_J2_SMOOTH_RESONANCE_CLOSURE.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_global_result_composition_check.py": {
+      "checker_sha256": "e35d3d62eb49c5cc6ad6fc3ffed9cd96fabf8198430a503901446458700c24cf",
+      "inputs": [
+        {
+          "git_blob": "87f3dbd0e5e760d46a577a275aabc16623d3f09e",
+          "sha256": "668fc904b0585cc7fd5175babead5225c22051422c9c64e197d7b0d42d225342",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/668fc904b0585cc7fd5175babead5225c22051422c9c64e197d7b0d42d225342",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md"
+        },
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "050ee972efa0f2ae37206b2ef9e3b4122dbac204",
+          "sha256": "8dbca8ff9a4567a2baf216357b5d3ffa2d217281ced4e5d0e535257db2f5e83e",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/8dbca8ff9a4567a2baf216357b5d3ffa2d217281ced4e5d0e535257db2f5e83e",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/gr_assembly/sources/d0_brinkmann_j2_2026-10-19/theorem.md"
+        },
+        {
+          "git_blob": "b1923f70df7495d06f68b96e1e2179648bc8e629",
+          "sha256": "aa593fa464a4d7e067d0a1ba763121fd229192b6d5c79d6f9b20d06469cb1d25",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/aa593fa464a4d7e067d0a1ba763121fd229192b6d5c79d6f9b20d06469cb1d25",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md"
+        },
+        {
+          "git_blob": "bae5a11d0c14d6730d8b7a6191f828f1cace603d",
+          "sha256": "68ba2d4dbbf5a055b852755fcf1c811824743c096ddcf722086c4da993fd179d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/68ba2d4dbbf5a055b852755fcf1c811824743c096ddcf722086c4da993fd179d",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_GOLDEN_DISCRETE_BLOWUP_CONDENSED_GR_2026_10_20.md"
+        },
+        {
+          "git_blob": "85033ef1350a380770cd604e318a56dc0ab6fae3",
+          "sha256": "b5c96ef1d01ce6b53a30a1564dea2905f55624074afbc3a1a370bf45a4b8492d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/b5c96ef1d01ce6b53a30a1564dea2905f55624074afbc3a1a370bf45a4b8492d",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_addressed_third_role_check.py": {
+      "checker_sha256": "4a1a62d713455ec055f1fe3f7a829be38861676a7e0d231e3748f9104ffbb72c",
+      "inputs": [
+        {
+          "git_blob": "7437ab593c0e5d96c5841897d44fc56bbd51a0c9",
+          "sha256": "2823c5bf4517b77044029b06cade0b30cb817ace50a1b0e5dba62de479e25c5c",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2823c5bf4517b77044029b06cade0b30cb817ace50a1b0e5dba62de479e25c5c",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md"
+        },
+        {
+          "git_blob": "87f3dbd0e5e760d46a577a275aabc16623d3f09e",
+          "sha256": "668fc904b0585cc7fd5175babead5225c22051422c9c64e197d7b0d42d225342",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/668fc904b0585cc7fd5175babead5225c22051422c9c64e197d7b0d42d225342",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md"
+        },
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "70c8249f0e899d3295c3fdb1984931d2aff51f74",
+          "sha256": "e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean"
+        },
+        {
+          "git_blob": "c25b62081582975456cec03ecd4c498519e211cd",
+          "sha256": "43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean"
+        },
+        {
+          "git_blob": "dab5b67300a70768e0211159deb2ac6e53fa7b29",
+          "sha256": "692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "source_commit": "64cbac8d17028376ba2e5324da5014ebcfa053b1",
+          "target": "03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_af_hodge_expansion_boundary_check.py": {
+      "checker_sha256": "789bc6a52ac77c4c3fbf1fc30f663e9561cb0e2eef319636717b826f18c00276",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "abcfad24a9b2a6995fe9d8d3c08e6ce7b71a4ba8",
+          "sha256": "12a3922b4b0fb170f5451e32e6c5af9d8e341317d96883a1b63b348652eaa820",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/12a3922b4b0fb170f5451e32e6c5af9d8e341317d96883a1b63b348652eaa820",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_CORRELATED_CURRENT_TRANSITION.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "a27d5973ca9adab82333b2527a1af0d26fffb7dd",
+          "sha256": "aa2dbae962450fa1aa358553758ce22dfdc37947bb5878193ad895d4187f2614",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/aa2dbae962450fa1aa358553758ce22dfdc37947bb5878193ad895d4187f2614",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_constrained_price_source_certificate.json"
+        },
+        {
+          "git_blob": "2fd0bdef8467ceae71b18c0c500f409d7fca22b3",
+          "sha256": "e8bb8f7e777637034a9945a5ec7671dd872f5fa4c61f6ec7a5ad218088797f37",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e8bb8f7e777637034a9945a5ec7671dd872f5fa4c61f6ec7a5ad218088797f37",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_constrained_price_source_results.json"
+        },
+        {
+          "git_blob": "167095aa730e20a49090ba45ebc42b3988581976",
+          "sha256": "fa609b9d112d688f1ee4a78586db5ed25fc435041ae055ae73da0afc93af2c0c",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/fa609b9d112d688f1ee4a78586db5ed25fc435041ae055ae73da0afc93af2c0c",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_correlated_current_transition_certificate.json"
+        },
+        {
+          "git_blob": "72c1954889e814b3be73e7aacb42dcbab69e2fa7",
+          "sha256": "4a6cf3c0b11b9221386b96269c1762b06fb4ac7911a8bc2bf6249f81e4f66ed8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/4a6cf3c0b11b9221386b96269c1762b06fb4ac7911a8bc2bf6249f81e4f66ed8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_correlated_current_transition_check.py"
+        },
+        {
+          "git_blob": "f27f8e182c1ae0d76f1b899cba99cba69dcf09d7",
+          "sha256": "8807a418e67a4b2ac89495b7f80ab7e2924349067dea3f1aab5b8addf5b29f89",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/8807a418e67a4b2ac89495b7f80ab7e2924349067dea3f1aab5b8addf5b29f89",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_joint_field_quotient_certificate.json"
+        },
+        {
+          "git_blob": "7ed43d77e0fa4393eb6710870a69cc9f78a54e71",
+          "sha256": "069b454108cbccc42e33a31790e582579c47c5c3c8576c5f82463d39f0f698fc",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/069b454108cbccc42e33a31790e582579c47c5c3c8576c5f82463d39f0f698fc",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_joint_field_quotient_results.json"
+        },
+        {
+          "git_blob": "26d2558532a71699ec3d85845c42cc672dfcda65",
+          "sha256": "1c1f7f1c55eaa16d4b200d3557ad5744f10fc5aa1345a2c98a8454e64348295a",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/1c1f7f1c55eaa16d4b200d3557ad5744f10fc5aa1345a2c98a8454e64348295a",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_soldered_heat_source_certificate.json"
+        },
+        {
+          "git_blob": "072fa8039243fb8d5373f411d22ae14929405901",
+          "sha256": "1c99019091bd543fb43d1e8aafea3c83f656a1a45b5d7b54793a908d7914dc40",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/1c99019091bd543fb43d1e8aafea3c83f656a1a45b5d7b54793a908d7914dc40",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_soldered_heat_source_lean_results.json"
+        },
+        {
+          "git_blob": "12cbe924b12fc756fe5a7009db01c59f02539a83",
+          "sha256": "be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Geometry/ArchiveAffineExteriorLink.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_archive_apparatus_realization_check.py": {
+      "checker_sha256": "2c6db908249c1b4bf055501df11f7974564303a88fb9deb39cf559c867daf827",
+      "inputs": [
+        {
+          "git_blob": "7437ab593c0e5d96c5841897d44fc56bbd51a0c9",
+          "sha256": "2823c5bf4517b77044029b06cade0b30cb817ace50a1b0e5dba62de479e25c5c",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2823c5bf4517b77044029b06cade0b30cb817ace50a1b0e5dba62de479e25c5c",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md"
+        },
+        {
+          "git_blob": "87f3dbd0e5e760d46a577a275aabc16623d3f09e",
+          "sha256": "668fc904b0585cc7fd5175babead5225c22051422c9c64e197d7b0d42d225342",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/668fc904b0585cc7fd5175babead5225c22051422c9c64e197d7b0d42d225342",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md"
+        },
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "70c8249f0e899d3295c3fdb1984931d2aff51f74",
+          "sha256": "e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean"
+        },
+        {
+          "git_blob": "c25b62081582975456cec03ecd4c498519e211cd",
+          "sha256": "43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean"
+        },
+        {
+          "git_blob": "dab5b67300a70768e0211159deb2ac6e53fa7b29",
+          "sha256": "692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "source_commit": "64cbac8d17028376ba2e5324da5014ebcfa053b1",
+          "target": "03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_branch_information_cocycle_check.py": {
+      "checker_sha256": "22d3ac6a95d3b00626315af872151a668d72916e8bd21629f02215ff5447b32d",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_closed_record_engine_check.py": {
+      "checker_sha256": "7d4cd83521729b780758c8559b9168668f6aac8437f89c9b8652b1141f2692f8",
+      "inputs": [
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_coframe_record_frame_jet_check.py": {
+      "checker_sha256": "c21d75f46bc456dfbf23f7874bda3d8cd89a876f56f73f486c995d35ae029edf",
+      "inputs": [
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_coherent_af_cost_info_check.py": {
+      "checker_sha256": "98ba658e89bdf331baf3f205e329ec52699ae81196f9cc6d67c19903a12fc203",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_complete_source_reduction_check.py": {
+      "checker_sha256": "e462662e091a13674fe258abf35085cb9e492260585d047159639d01c5522891",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "99721fb50de66688564638f5f2b449a38675d7bd",
+          "sha256": "592bbbb1dae9cc599df2eef9cabf117b19f8566d755ad072b77beb04624271d7",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/592bbbb1dae9cc599df2eef9cabf117b19f8566d755ad072b77beb04624271d7",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_cost_minus_info_kl_check.py": {
+      "checker_sha256": "eaa505e230b2cedd62e6aa29c7ffd74200cf3329779e23b95b8d989f46c7ec0e",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "dab5b67300a70768e0211159deb2ac6e53fa7b29",
+          "sha256": "692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "source_commit": "64cbac8d17028376ba2e5324da5014ebcfa053b1",
+          "target": "03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_dynamical_ownership_check.py": {
+      "checker_sha256": "46fbae34008b1d84264e859d95a48ac5d7ae61e48c90c884f0c4dcd9446b0573",
+      "inputs": [
+        {
+          "git_blob": "70c8249f0e899d3295c3fdb1984931d2aff51f74",
+          "sha256": "e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean"
+        },
+        {
+          "git_blob": "c25b62081582975456cec03ecd4c498519e211cd",
+          "sha256": "43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean"
+        },
+        {
+          "git_blob": "dab5b67300a70768e0211159deb2ac6e53fa7b29",
+          "sha256": "692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "source_commit": "64cbac8d17028376ba2e5324da5014ebcfa053b1",
+          "target": "03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_engine_correlated_current_extension_check.py": {
+      "checker_sha256": "41799c23b455cf79e5641cc5ce61012c4fb821a9a1b54ed052a979d6d63beac2",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "abcfad24a9b2a6995fe9d8d3c08e6ce7b71a4ba8",
+          "sha256": "12a3922b4b0fb170f5451e32e6c5af9d8e341317d96883a1b63b348652eaa820",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/12a3922b4b0fb170f5451e32e6c5af9d8e341317d96883a1b63b348652eaa820",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_CORRELATED_CURRENT_TRANSITION.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "a27d5973ca9adab82333b2527a1af0d26fffb7dd",
+          "sha256": "aa2dbae962450fa1aa358553758ce22dfdc37947bb5878193ad895d4187f2614",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/aa2dbae962450fa1aa358553758ce22dfdc37947bb5878193ad895d4187f2614",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_constrained_price_source_certificate.json"
+        },
+        {
+          "git_blob": "2fd0bdef8467ceae71b18c0c500f409d7fca22b3",
+          "sha256": "e8bb8f7e777637034a9945a5ec7671dd872f5fa4c61f6ec7a5ad218088797f37",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e8bb8f7e777637034a9945a5ec7671dd872f5fa4c61f6ec7a5ad218088797f37",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_constrained_price_source_results.json"
+        },
+        {
+          "git_blob": "167095aa730e20a49090ba45ebc42b3988581976",
+          "sha256": "fa609b9d112d688f1ee4a78586db5ed25fc435041ae055ae73da0afc93af2c0c",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/fa609b9d112d688f1ee4a78586db5ed25fc435041ae055ae73da0afc93af2c0c",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_correlated_current_transition_certificate.json"
+        },
+        {
+          "git_blob": "72c1954889e814b3be73e7aacb42dcbab69e2fa7",
+          "sha256": "4a6cf3c0b11b9221386b96269c1762b06fb4ac7911a8bc2bf6249f81e4f66ed8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/4a6cf3c0b11b9221386b96269c1762b06fb4ac7911a8bc2bf6249f81e4f66ed8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_correlated_current_transition_check.py"
+        },
+        {
+          "git_blob": "f27f8e182c1ae0d76f1b899cba99cba69dcf09d7",
+          "sha256": "8807a418e67a4b2ac89495b7f80ab7e2924349067dea3f1aab5b8addf5b29f89",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/8807a418e67a4b2ac89495b7f80ab7e2924349067dea3f1aab5b8addf5b29f89",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_joint_field_quotient_certificate.json"
+        },
+        {
+          "git_blob": "7ed43d77e0fa4393eb6710870a69cc9f78a54e71",
+          "sha256": "069b454108cbccc42e33a31790e582579c47c5c3c8576c5f82463d39f0f698fc",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/069b454108cbccc42e33a31790e582579c47c5c3c8576c5f82463d39f0f698fc",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_joint_field_quotient_results.json"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        },
+        {
+          "git_blob": "26d2558532a71699ec3d85845c42cc672dfcda65",
+          "sha256": "1c1f7f1c55eaa16d4b200d3557ad5744f10fc5aa1345a2c98a8454e64348295a",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/1c1f7f1c55eaa16d4b200d3557ad5744f10fc5aa1345a2c98a8454e64348295a",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_soldered_heat_source_certificate.json"
+        },
+        {
+          "git_blob": "072fa8039243fb8d5373f411d22ae14929405901",
+          "sha256": "1c99019091bd543fb43d1e8aafea3c83f656a1a45b5d7b54793a908d7914dc40",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/1c99019091bd543fb43d1e8aafea3c83f656a1a45b5d7b54793a908d7914dc40",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_soldered_heat_source_lean_results.json"
+        },
+        {
+          "git_blob": "12cbe924b12fc756fe5a7009db01c59f02539a83",
+          "sha256": "be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Geometry/ArchiveAffineExteriorLink.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_factor_imbalance_remainder_check.py": {
+      "checker_sha256": "1fdb90d822d362a52200b42a4fb3e663efa59e3a2371f9da15cada1eed1363da",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "a2706fc04b355c2dc94889857b66b32b9ea360e4",
+          "sha256": "87de2c08a7767a1b9e9bd47105013f225cd44df43a03a5ac09d54ff9d193a8cb",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/87de2c08a7767a1b9e9bd47105013f225cd44df43a03a5ac09d54ff9d193a8cb",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_positive_heat_radial_balance_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_fock_record_binding_check.py": {
+      "checker_sha256": "42e83e6f93b48ce4d4420f829d8e79c993a215d7b1a4c6a2f812bd45fd914078",
+      "inputs": [
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_golden_channel_endogenous_preparation_check.py": {
+      "checker_sha256": "d78de07609370a307f30d1daeec9d45dd81de1eb7558654105ef32dc51ba89dd",
+      "inputs": [
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_golden_channel_hs_contraction_check.py": {
+      "checker_sha256": "375249df9a8cd12146dd33ca699fb8bf8d944afcaf7826b8bb95fa4e0d50723e",
+      "inputs": [
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_golden_hodge_state_separation_check.py": {
+      "checker_sha256": "93a114fbec086b8cf8ac31dd3979e4b7513bc594b796e3af60a2994c7c8b8a36",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_history_action_check.py": {
+      "checker_sha256": "d32907315c585788bdf1e630587399ab9ab508cc93fb80777bb04b43c613a19f",
+      "inputs": [
+        {
+          "git_blob": "70c8249f0e899d3295c3fdb1984931d2aff51f74",
+          "sha256": "e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean"
+        },
+        {
+          "git_blob": "c25b62081582975456cec03ecd4c498519e211cd",
+          "sha256": "43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean"
+        },
+        {
+          "git_blob": "dab5b67300a70768e0211159deb2ac6e53fa7b29",
+          "sha256": "692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "source_commit": "64cbac8d17028376ba2e5324da5014ebcfa053b1",
+          "target": "03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_check.py": {
+      "checker_sha256": "846bfd661416f67653417768c4f0f310bb9aa2a24d4ebe36181577400af949bd",
+      "inputs": [
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_nilpotent_vacuum_entropy_jet_check.py": {
+      "checker_sha256": "e6ed4bf3dc5d1e59e672f6bda25c785dcda00b55ad956a417550621979806e72",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "a2706fc04b355c2dc94889857b66b32b9ea360e4",
+          "sha256": "87de2c08a7767a1b9e9bd47105013f225cd44df43a03a5ac09d54ff9d193a8cb",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/87de2c08a7767a1b9e9bd47105013f225cd44df43a03a5ac09d54ff9d193a8cb",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_positive_heat_radial_balance_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_operational_gain_check.py": {
+      "checker_sha256": "41b6e5ecd88e16528cf2ac20e926e8b3affc09f0d365dfb285e0a5779f6ef256",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "extraction": "exact Git blob named by the original checker",
+          "git_blob": "011018f98d0162f474bddbbbef1c3c07d20f7953",
+          "sha256": "d8f1ab42a88b2f88a4e7db370c5cc3abbcdf09b55ac7444a29d0a5ec53661f76",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/d8f1ab42a88b2f88a4e7db370c5cc3abbcdf09b55ac7444a29d0a5ec53661f76",
+          "source_commit": null,
+          "target": "02_REGISTRY/research/A4D_NATIVE_BRANCH_INFORMATION_COCYCLE.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_partition_corrected_branch_info_check.py": {
+      "checker_sha256": "1c0a45daf22b7f9debd23cf5e8389393b8626041987a8a8afc72697a8ffea2ef",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_prepared_action_check.py": {
+      "checker_sha256": "326a567fab54cc0dadeb06ae09d7db8a2dae06c251cdc3f7c3e1d5207e8fa180",
+      "inputs": [
+        {
+          "git_blob": "f27f8e182c1ae0d76f1b899cba99cba69dcf09d7",
+          "sha256": "8807a418e67a4b2ac89495b7f80ab7e2924349067dea3f1aab5b8addf5b29f89",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/8807a418e67a4b2ac89495b7f80ab7e2924349067dea3f1aab5b8addf5b29f89",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_joint_field_quotient_certificate.json"
+        },
+        {
+          "git_blob": "7ed43d77e0fa4393eb6710870a69cc9f78a54e71",
+          "sha256": "069b454108cbccc42e33a31790e582579c47c5c3c8576c5f82463d39f0f698fc",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/069b454108cbccc42e33a31790e582579c47c5c3c8576c5f82463d39f0f698fc",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_joint_field_quotient_results.json"
+        },
+        {
+          "git_blob": "70c8249f0e899d3295c3fdb1984931d2aff51f74",
+          "sha256": "e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean"
+        },
+        {
+          "git_blob": "c25b62081582975456cec03ecd4c498519e211cd",
+          "sha256": "43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean"
+        },
+        {
+          "git_blob": "dab5b67300a70768e0211159deb2ac6e53fa7b29",
+          "sha256": "692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "source_commit": "64cbac8d17028376ba2e5324da5014ebcfa053b1",
+          "target": "03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean"
+        },
+        {
+          "git_blob": "12cbe924b12fc756fe5a7009db01c59f02539a83",
+          "sha256": "be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Geometry/ArchiveAffineExteriorLink.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_q8_af_spinor_seed_check.py": {
+      "checker_sha256": "65f95768f739152937f7a960a4ec1845b34017a122aef3c1a6f40941a6cdeccf",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "626e052f181d9498e116b1cbdbc4e7a03194fd2e",
+          "sha256": "5f121dc43aa9ea701fe055f72070f95339f607f267d411b1b9ae5e93c1c20ffc",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/5f121dc43aa9ea701fe055f72070f95339f607f267d411b1b9ae5e93c1c20ffc",
+          "source_commit": "6e1662d4840c58fae118a35c344dfedddea3e3b2",
+          "target": "02_REGISTRY/research/A4D_NATIVE_CORRELATED_CURRENT_TRANSITION.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_record_metric_chronology_check.py": {
+      "checker_sha256": "16929d026206ee69e126484ed2ac7b1dfd2537c1e50c0fc4c4293408caf58527",
+      "inputs": [
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_record_non_gaussian_link_check.py": {
+      "checker_sha256": "36878caf9f84121f83a326a0d6e2dedb040e4c64593638cb4097c754fbe9be34",
+      "inputs": [
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_recorded_observer_preparation_check.py": {
+      "checker_sha256": "e438fd5160de890a6a7d27eac8c1a78efbecc8403a7f1df824f1215eaf658028",
+      "inputs": [
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_reference_memory_preparation_check.py": {
+      "checker_sha256": "7954577955f9ba7e55232d569e190e94696bb79ad447b090290c52afdf1a3937",
+      "inputs": [
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "b9b9d5d045e307c133e44d3399fcd6dd7c57866c",
+          "sha256": "db17e7b82d056c8f241b432b081685e0001066dfda119ffe1f6621c20f4424c3",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/db17e7b82d056c8f241b432b081685e0001066dfda119ffe1f6621c20f4424c3",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_curved_soldered_heat_lean_results.json"
+        },
+        {
+          "git_blob": "85db9a3ad137f3352647137ab18fb1a0913e26e8",
+          "sha256": "6aff58a3ebda7ba359681c2aa2db1a263a91aa676be75731bcdbeb10311ec4b3",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/6aff58a3ebda7ba359681c2aa2db1a263a91aa676be75731bcdbeb10311ec4b3",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_joint_adjoint_source_lean_results.json"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        },
+        {
+          "git_blob": "072fa8039243fb8d5373f411d22ae14929405901",
+          "sha256": "1c99019091bd543fb43d1e8aafea3c83f656a1a45b5d7b54793a908d7914dc40",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/1c99019091bd543fb43d1e8aafea3c83f656a1a45b5d7b54793a908d7914dc40",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_soldered_heat_source_lean_results.json"
+        },
+        {
+          "git_blob": "12cbe924b12fc756fe5a7009db01c59f02539a83",
+          "sha256": "be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Geometry/ArchiveAffineExteriorLink.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_relative_observer_source_jet_check.py": {
+      "checker_sha256": "0c972c55373ab2607514e2f6a1d6bcc60e6b0606dc07701b316c355dc5d2847f",
+      "inputs": [
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_scene_payload_action_check.py": {
+      "checker_sha256": "8be46ac5fd8c83dc2475b40bc0ba0376909057474ff481c22d559f9f2b72506f",
+      "inputs": [
+        {
+          "git_blob": "70c8249f0e899d3295c3fdb1984931d2aff51f74",
+          "sha256": "e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean"
+        },
+        {
+          "git_blob": "c25b62081582975456cec03ecd4c498519e211cd",
+          "sha256": "43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean"
+        },
+        {
+          "git_blob": "dab5b67300a70768e0211159deb2ac6e53fa7b29",
+          "sha256": "692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "source_commit": "64cbac8d17028376ba2e5324da5014ebcfa053b1",
+          "target": "03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean"
+        },
+        {
+          "git_blob": "12cbe924b12fc756fe5a7009db01c59f02539a83",
+          "sha256": "be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Geometry/ArchiveAffineExteriorLink.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_shared_scene_price_source_check.py": {
+      "checker_sha256": "d586a4cd80b6ba39827b0d93cca6af60e4c87b7e5364a9cda23652e282ee3292",
+      "inputs": [
+        {
+          "git_blob": "a27d5973ca9adab82333b2527a1af0d26fffb7dd",
+          "sha256": "aa2dbae962450fa1aa358553758ce22dfdc37947bb5878193ad895d4187f2614",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/aa2dbae962450fa1aa358553758ce22dfdc37947bb5878193ad895d4187f2614",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_constrained_price_source_certificate.json"
+        },
+        {
+          "git_blob": "2fd0bdef8467ceae71b18c0c500f409d7fca22b3",
+          "sha256": "e8bb8f7e777637034a9945a5ec7671dd872f5fa4c61f6ec7a5ad218088797f37",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e8bb8f7e777637034a9945a5ec7671dd872f5fa4c61f6ec7a5ad218088797f37",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_constrained_price_source_results.json"
+        },
+        {
+          "git_blob": "f27f8e182c1ae0d76f1b899cba99cba69dcf09d7",
+          "sha256": "8807a418e67a4b2ac89495b7f80ab7e2924349067dea3f1aab5b8addf5b29f89",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/8807a418e67a4b2ac89495b7f80ab7e2924349067dea3f1aab5b8addf5b29f89",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_joint_field_quotient_certificate.json"
+        },
+        {
+          "git_blob": "7ed43d77e0fa4393eb6710870a69cc9f78a54e71",
+          "sha256": "069b454108cbccc42e33a31790e582579c47c5c3c8576c5f82463d39f0f698fc",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/069b454108cbccc42e33a31790e582579c47c5c3c8576c5f82463d39f0f698fc",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_joint_field_quotient_results.json"
+        },
+        {
+          "git_blob": "12cbe924b12fc756fe5a7009db01c59f02539a83",
+          "sha256": "be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Geometry/ArchiveAffineExteriorLink.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_shift_readout_refinement_check.py": {
+      "checker_sha256": "0005690ad7ca20485032f2e53ffd635895a529bf7527a5fee80a59a402e03e03",
+      "inputs": [
+        {
+          "git_blob": "7019ddd5b6ac2c086745f8fed053127832e98e04",
+          "sha256": "bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/bdc9f5adb152d42c1001ce2c34ab2cd8e4a07e58416552da989ac0d9a7e181c5",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_CONSTRAINT_MULTIPLIER_SOURCE.md"
+        },
+        {
+          "git_blob": "a4fa1a6332e3836757a901cc155762339cc52013",
+          "sha256": "2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2a5dfbbafc9c1c6fe20e31d6a99a949d25abd4f1a5dbe40bb5e08dd392f8d5b4",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_NATIVE_POSITIVE_HEAT_RADIAL_BALANCE.md"
+        },
+        {
+          "git_blob": "904610aaa59cff097a5817c53fb892ce769a9f2c",
+          "sha256": "da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/da99029a1c1421848c1b21692f202c38cac513f61a4bbbc1278f708bcc677e50",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_matter_observer_pairing_certificate.json"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_stopped_quantum_source_check.py": {
+      "checker_sha256": "5a6a6125151b828a6920fc28c55eba886faab7d96fa40fd6024de067eb1facd5",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "99721fb50de66688564638f5f2b449a38675d7bd",
+          "sha256": "592bbbb1dae9cc599df2eef9cabf117b19f8566d755ad072b77beb04624271d7",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/592bbbb1dae9cc599df2eef9cabf117b19f8566d755ad072b77beb04624271d7",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_uniform_memory_actuation_check.py": {
+      "checker_sha256": "a55d36eb4e1555bb0413e5995409cbd9a4986043d8fbe1c1abbbef4dee3dc85d",
+      "inputs": [
+        {
+          "git_blob": "7437ab593c0e5d96c5841897d44fc56bbd51a0c9",
+          "sha256": "2823c5bf4517b77044029b06cade0b30cb817ace50a1b0e5dba62de479e25c5c",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2823c5bf4517b77044029b06cade0b30cb817ace50a1b0e5dba62de479e25c5c",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md"
+        },
+        {
+          "git_blob": "87f3dbd0e5e760d46a577a275aabc16623d3f09e",
+          "sha256": "668fc904b0585cc7fd5175babead5225c22051422c9c64e197d7b0d42d225342",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/668fc904b0585cc7fd5175babead5225c22051422c9c64e197d7b0d42d225342",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md"
+        },
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "70c8249f0e899d3295c3fdb1984931d2aff51f74",
+          "sha256": "e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean"
+        },
+        {
+          "git_blob": "c25b62081582975456cec03ecd4c498519e211cd",
+          "sha256": "43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean"
+        },
+        {
+          "git_blob": "dab5b67300a70768e0211159deb2ac6e53fa7b29",
+          "sha256": "692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "source_commit": "64cbac8d17028376ba2e5324da5014ebcfa053b1",
+          "target": "03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_verification_refinement_check.py": {
+      "checker_sha256": "98098435694bb1d89ab9a1b82a0d7920758a8d7c82be4b962948a5d6da8e3453",
+      "inputs": [
+        {
+          "git_blob": "70c8249f0e899d3295c3fdb1984931d2aff51f74",
+          "sha256": "e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean"
+        },
+        {
+          "git_blob": "c25b62081582975456cec03ecd4c498519e211cd",
+          "sha256": "43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_verified_archive_actuation_check.py": {
+      "checker_sha256": "8580449540c77d4ac4edc1f7f275b47c5397705d8642a32aef624e361a725f98",
+      "inputs": [
+        {
+          "git_blob": "7437ab593c0e5d96c5841897d44fc56bbd51a0c9",
+          "sha256": "2823c5bf4517b77044029b06cade0b30cb817ace50a1b0e5dba62de479e25c5c",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/2823c5bf4517b77044029b06cade0b30cb817ace50a1b0e5dba62de479e25c5c",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md"
+        },
+        {
+          "git_blob": "87f3dbd0e5e760d46a577a275aabc16623d3f09e",
+          "sha256": "668fc904b0585cc7fd5175babead5225c22051422c9c64e197d7b0d42d225342",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/668fc904b0585cc7fd5175babead5225c22051422c9c64e197d7b0d42d225342",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md"
+        },
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "70c8249f0e899d3295c3fdb1984931d2aff51f74",
+          "sha256": "e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e4b9e32348f295a21450784a50516b8547dc9ac75afaf9dc097321e053b3aaf8",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean"
+        },
+        {
+          "git_blob": "c25b62081582975456cec03ecd4c498519e211cd",
+          "sha256": "43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/43e0a6a3715fdf9414b22a80d4a7f96a3562ef0809e4e8e3b4babc30f1fccb19",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean"
+        },
+        {
+          "git_blob": "dab5b67300a70768e0211159deb2ac6e53fa7b29",
+          "sha256": "692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/692f2b5929b001361a2f22d7dc224fba46a80738036f26a1ff7bdd5175fc80c4",
+          "source_commit": "64cbac8d17028376ba2e5324da5014ebcfa053b1",
+          "target": "03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_native_weighted_trace_lift_check.py": {
+      "checker_sha256": "996a8e65bd1d5c4913003fb840a8a7d32ff5b813ecf47a711980c4ca4a63f4a9",
+      "inputs": [
+        {
+          "git_blob": "45dc9a6914b5324383c2f8cbd66ff76dfa3ebef5",
+          "sha256": "a8c1efd9ecce9ccfd3865522df4e61ce96cb31c2c79dedd23d0b69e2b8fb8172",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/a8c1efd9ecce9ccfd3865522df4e61ce96cb31c2c79dedd23d0b69e2b8fb8172",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_flux_gate_results.json"
+        },
+        {
+          "git_blob": "49a93540da243711a2d21083dc83cc9a0c4f3718",
+          "sha256": "8e239b9dd82d1760646319ca2b935b1e5339645821ad2c039002a50eed3ee0f1",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/8e239b9dd82d1760646319ca2b935b1e5339645821ad2c039002a50eed3ee0f1",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_native_quadratic_gram_flux_results.json"
+        },
+        {
+          "git_blob": "12cbe924b12fc756fe5a7009db01c59f02539a83",
+          "sha256": "be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/be8f2a58cc7c055b6db13b4846437e89d5cc5bc979cc2ebb9429bdf82f45b1a1",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "03_FORMALIZATION/D0/Geometry/ArchiveAffineExteriorLink.lean"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_orth3_slow_t3h2_check.py": {
+      "checker_sha256": "df52ebe78ac9ea65f62e6bc69114d4e146c7bc2fff0862d42d5ee36b8810d3d9",
+      "inputs": [
+        {
+          "git_blob": "e8facf9287388d1f93c06321eef3fdd853c90a73",
+          "sha256": "07b91c59a6d1f8045d8d0c7e2b86845844edcf10c850e118208501bb48efcf23",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/07b91c59a6d1f8045d8d0c7e2b86845844edcf10c850e118208501bb48efcf23",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/certificates/a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_primary_full128_information_source_check.py": {
+      "checker_sha256": "c5d6f3fc8825600dd56055bf721dd785dc4fb8cc3da01671c0f764611a6eef31",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_primary_native_domain_source_check.py": {
+      "checker_sha256": "271ad66f17476c7dc95ef23c8e53b227e8934e2db577fcee84011ee886a493f2",
+      "inputs": [
+        {
+          "git_blob": "050ee972efa0f2ae37206b2ef9e3b4122dbac204",
+          "sha256": "8dbca8ff9a4567a2baf216357b5d3ffa2d217281ced4e5d0e535257db2f5e83e",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/8dbca8ff9a4567a2baf216357b5d3ffa2d217281ced4e5d0e535257db2f5e83e",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/gr_assembly/sources/d0_brinkmann_j2_2026-10-19/theorem.md"
+        },
+        {
+          "git_blob": "63c36b18af67fc1f113f9e33deb13cf43ddf4556",
+          "sha256": "16850557ba85a3cf648a3a425a4b41ac9c9658982bb1ac55336e3939b1b1f896",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/16850557ba85a3cf648a3a425a4b41ac9c9658982bb1ac55336e3939b1b1f896",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md"
+        },
+        {
+          "git_blob": "93ad103fa7db6b18287204a27cbac8a609e6fcaa",
+          "sha256": "1318f8a3719bffd11c8d319a04beede4bd2c872365fc87960a1110c01a2274a7",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/1318f8a3719bffd11c8d319a04beede4bd2c872365fc87960a1110c01a2274a7",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/research/A4D_SAME_HISTORY_PRICE_AND_SOURCE_COMPOSITION_2026_10_20.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_primary_paid_feedback_source_check.py": {
+      "checker_sha256": "6c0b6739eaaa30e79edcbf888e9cc3332451bd7e374dcbe919966834ecc8ace4",
+      "inputs": [
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_record_normal_volume_source_check.py": {
+      "checker_sha256": "72cf193ce4abcc6dd19277ff251513f3b40838d1db095c18e82d64bc9bfcc304",
+      "inputs": [
+        {
+          "extraction": "exact prefix of 1694 bytes",
+          "git_blob": "a572d73e9622ad105da689b183cc504f52ccd6d2",
+          "sha256": "630b2c945b8315e0e6353c7d0eb74c2c4ef546488dc6f0474c59606b8acb5ba7",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/630b2c945b8315e0e6353c7d0eb74c2c4ef546488dc6f0474c59606b8acb5ba7",
+          "source_commit": "6ff64200bc30b1c1ce5877a9f75f76d47d024736",
+          "target": "02_REGISTRY/research/sources/d0_record_normal_volume_2026-10-15/README.md"
+        }
+      ]
+    },
+    "02_REGISTRY/research/certificates/a4d_stationary_source_conormal_check.py": {
+      "checker_sha256": "a7a2008231b137eb22ca9018b27a17f9dad0cc31e1731cafcd2152c6ed23148b",
+      "inputs": [
+        {
+          "git_blob": "e88d3a476b287b406f58385574cfa91427bc1671",
+          "sha256": "e635ba0f2b4d28416ee3af5d6088bf8092a54fb4d26fbd266f4862d27c53991d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/e635ba0f2b4d28416ee3af5d6088bf8092a54fb4d26fbd266f4862d27c53991d",
+          "source_commit": "f4f88161325574e4c5750e0af4a8cc14a2f4b48e",
+          "target": "00_WORK/tasks/EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE.md"
+        },
+        {
+          "git_blob": "ecdd31abb52c94e9f2a157a80c7c49a6f5ac31aa",
+          "sha256": "dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d",
+          "source_commit": "2270d3eb238e0c078c7696548ee3968106adf272",
+          "target": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md"
+        },
+        {
+          "git_blob": "050ee972efa0f2ae37206b2ef9e3b4122dbac204",
+          "sha256": "8dbca8ff9a4567a2baf216357b5d3ffa2d217281ced4e5d0e535257db2f5e83e",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/8dbca8ff9a4567a2baf216357b5d3ffa2d217281ced4e5d0e535257db2f5e83e",
+          "source_commit": "0be0e3be90b038198ca012874499b51638d44c06",
+          "target": "02_REGISTRY/gr_assembly/sources/d0_brinkmann_j2_2026-10-19/theorem.md"
+        },
+        {
+          "git_blob": "21b768681cd4bf12b9dda22fc86c43d6b831bbec",
+          "sha256": "3ba0c4355999b147bc77048b082660558c538c48d49ef7fff98d4541069bf28a",
+          "snapshot": "02_REGISTRY/research/sources/d0_pilot_historical_inputs_2026-11-29/blobs/3ba0c4355999b147bc77048b082660558c538c48d49ef7fff98d4541069bf28a",
+          "source_commit": "4baf14686bc7f7b9cd182bbcc346e6d17e97d73b",
+          "target": "02_REGISTRY/research/MEMO_A4D_J2_SMOOTH_RESONANCE_CLOSURE.md"
+        }
+      ]
+    }
+  },
+  "schema": "d0-pilot-historical-inputs/1",
+  "scope": "HISTORICAL_REPLAY_NOT_CURRENT_SOURCE_PROOF"
+}
