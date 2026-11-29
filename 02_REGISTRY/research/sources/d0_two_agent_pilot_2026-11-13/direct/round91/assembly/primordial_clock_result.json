@@ -1,0 +1,29 @@
+{
+  "literal_live_tag_passive_overlap": "0",
+  "fail_tag_passive_overlap": "p^3",
+  "pre_supplier_test_return_scalar": 0.114697940245,
+  "full_growing_clock_fixture_dimension": 41,
+  "any_root_exact_J_secant_under_causal_stop": "0",
+  "tail_examples_for_normalized_1e-4": [
+    {
+      "illustrative_ready": "1.0",
+      "neutral_CX_pairs": 4,
+      "unguarded_independent_G2_births_for_J_rank_8": 8,
+      "heat_per_normalized_row_below": "7.400605e-8"
+    },
+    {
+      "illustrative_ready": "1.0e-30",
+      "neutral_CX_pairs": 10,
+      "unguarded_independent_G2_births_for_J_rank_8": 32,
+      "heat_per_normalized_row_below": "1.615365e-9"
+    },
+    {
+      "illustrative_ready": "1.0e-100",
+      "neutral_CX_pairs": 22,
+      "unguarded_independent_G2_births_for_J_rank_8": 88,
+      "heat_per_normalized_row_below": "6.515858e-11"
+    }
+  ],
+  "physical_C_closed": false,
+  "GR_closed": false
+}

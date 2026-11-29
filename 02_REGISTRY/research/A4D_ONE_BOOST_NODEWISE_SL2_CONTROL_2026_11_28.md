@@ -1,5 +1,11 @@
 # One-boost stationary control under transverse frame changes
 
+For a second, S3-equivariant lower-plane field, see the
+[exceptional-rank control](A4D_ONE_BOOST_S3_PLANE_EXCEPTION_2026_11_29.md).
+It identifies an actual failure of mixed-kernel plane containment while
+verifying determinant degeneracy for that whole exceptional kernel. The
+results below concern the original explicit lower-plane field.
+
 This is an exact **partial** result for the pinned naked `S_star` one-boost
 background on the periodic `L=2` lattice. It does not close the selected
 four-channel full-affine task, classify the full E(2) carrier, or establish a
@@ -85,6 +91,31 @@ Thus at least one minor is nonzero at every frame in `SL(2,C)` and
 Run `python3 -B -O 02_REGISTRY/research/certificates/a4d_one_boost_origin_sl2_theorem.py`.
 An independent symbolic calculation over `Q(a,b,c,d)` also returned the
 augmented residual rank 4 and confirmed both exceptional-branch gcds.
+
+## Any one node, for rational frames with good reduction
+
+The exact standard-library
+[`a4d_one_boost_single_node_good_reduction.py`](certificates/a4d_one_boost_single_node_good_reduction.py)
+extends the original-field one-node control to **each** of the 16 sites,
+with the other 15 frames fixed, for rational `g ∈ SL(2,Q)` whose entries
+have denominators not divisible by 11. It proves `rank M(g)=116`, and hence
+plane containment and coframe degeneracy, for this entire arithmetic class.
+
+The checker reduces the same pinned mixed equations modulo 11. After an
+invertible plane/complement change of basis, it eliminates the 52-dimensional
+plane operator and obtains a 204-by-64 quotient. The change of one node's
+frame affects only four columns. Six independently selected quotient minors
+reduce the coverage test to 4-by-4 determinants and cover all `16*1320=21120`
+one-node frames in `SL(2,F_11)`. The basis change is also invertible modulo 11,
+so a nonzero mod-11 minor lifts to a nonzero rational minor for every such
+good-reduction frame. The previously proved rank-116 upper bound completes
+the equality. The two zero/nonzero determinant controls are also checked.
+
+This arithmetic result does not cover rational matrices with a denominator
+divisible by 11, other complex matrices, or simultaneous changes at multiple
+sites. At the origin the stronger all-`SL(2,C)` theorem above already applies.
+
+Run `python3 -B -O 02_REGISTRY/research/certificates/a4d_one_boost_single_node_good_reduction.py`.
 
 ## Independent all-parameter shear subcase
 

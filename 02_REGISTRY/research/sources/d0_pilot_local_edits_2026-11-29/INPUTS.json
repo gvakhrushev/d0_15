@@ -1,0 +1,60 @@
+{
+  "schema": "d0-local-pilot-edit-preservation/1",
+  "source_head": "56d097dbae19d5dd9798150f5dd1ba3715dd33f6",
+  "patch_sha256": "46340b18b62151d7c63c23507b47576cc4a24b0f1f27683cb4d989ed4307c7de",
+  "scope": "HISTORICAL_NOT_AUTOMATICALLY_APPLIED",
+  "files": [
+    {
+      "path": "01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md",
+      "sha256": "e62cd18345605e45c299b8034f3bf847bcc9f3ff71009f6e0b9972f877ddde7d"
+    },
+    {
+      "path": "01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md",
+      "sha256": "8bf77bc2f6e9d9dae2d42e28479fcb31096252ff848b9d6fab688ca6a17277cc"
+    },
+    {
+      "path": "01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md",
+      "sha256": "7e1865552bb9ffbef60b8031726d258741b135261f2a53dc65a44a488c1b48cb"
+    },
+    {
+      "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+      "sha256": "f51dc2baccc384afdf1708590944378e8d9475b384c494de30b7ee1c17dd64c9"
+    },
+    {
+      "path": "01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md",
+      "sha256": "4ae1803e3c45a90cfd23598dffffb5ed14aded89f5a6568811df5a6dcd7bce65"
+    },
+    {
+      "path": "01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md",
+      "sha256": "8453f669aa28b796081732990c28e1274d01747e05c6e09dc003c5915c6c74fa"
+    },
+    {
+      "path": "01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md",
+      "sha256": "aff812d8be2c7c820a8c941ee2c2b3ba85f034175327058aabae366ef923b296"
+    },
+    {
+      "path": "01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md",
+      "sha256": "3486f9705dd424ed910fb756993476c972ee5cd825ef97405d1a31bf842f2354"
+    },
+    {
+      "path": "01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md",
+      "sha256": "5e70910b1fef2d5462afd70b8449ac2cdc91d06070ca74c16e8c3b400e4718db"
+    },
+    {
+      "path": "01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md",
+      "sha256": "2d2e99624c3cccd854d90a80c02f00c2929f9ed9ddfc38ca443772e39793db50"
+    },
+    {
+      "path": "02_REGISTRY/claims.csv",
+      "sha256": "a9f06c45376f968af077e5d63bc37a73cdbda072632d94e493967ae14cc730bd"
+    },
+    {
+      "path": "03_FORMALIZATION/README.md",
+      "sha256": "e618e73304862a880d9c4666b51b2ade96ee4ddf35fffa8b125b96640458063d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4e7219b4e88ea28e69f83410808855f5ab9ecf854d54ce1e9295c7f5a9ed702e"
+    }
+  ]
+}

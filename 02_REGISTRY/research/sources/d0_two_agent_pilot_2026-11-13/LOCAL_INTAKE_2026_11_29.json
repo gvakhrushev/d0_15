@@ -1,0 +1,60 @@
+{
+  "schema": "d0-user-local-pilot-intake/1",
+  "source_branch": "codex/d0-pilot-shared-20261118",
+  "source_head": "56d097dbae19d5dd9798150f5dd1ba3715dd33f6",
+  "scope": "USER_LOCAL_UNTRACKED_INPUTS_NOT_CLAIM_PROMOTION",
+  "files": [
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/assembly/check_primordial_clock.py",
+      "sha256": "3af97b24092a6cf885b8641ad4e62c84fc29190499a47cdc36761b4e1bea3827"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/assembly/primordial_clock_result.json",
+      "sha256": "8131cb883a86600cf6bd1b705087ac0fd2a99aaba29b83bbfd27dfdfee79d095"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/preparation/PREPARATION_TAPE_RU.md",
+      "sha256": "7e781e8380872c820fece0ce2db397cb2b0c2009a6b812f4dc39bc69811de0d9"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/preparation/check_preparation_tape.py",
+      "sha256": "07abfa0683373cff7142f6d7d3e43e802cc9ad5a3a766c636d950c9503d343b1"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/preparation/preparation_tape_result.json",
+      "sha256": "8d29b272e5cd0af81d30d8ee307eabb3613abd0aa67e281f03b59c2f121e311c"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/mask/PAIRED_GUARDED_MASK_RU.md",
+      "sha256": "756c4dbb5687a93a031e56d47d8488bb1442d3ad2571e22bc64779086f7a1435"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/mask/RESULT.json",
+      "sha256": "24913288a74c9d4b9bbf3ca4f5e60d915da0cbc5b396e3a16101e1920eca03c1"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/mask/check_guarded_mask.py",
+      "sha256": "6eca52c40c77b77dc299c75ae9f706c102cdd20c7dbc0944000c090bb2614979"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/spin/SPIN_COMMUTANT_ROUTE_RU.md",
+      "sha256": "d43d2983a0e36ea16698c2f5ed08b8776ecfa7f0ec0551a25b49d0a922b38188"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/spin/check_spin_commutant_route.py",
+      "sha256": "ea46ca64c0e498e3e87070e4964a50ef83e91a46d56dba58e1769b91c6715fa1"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round194/echo/RETAINED_ECHO_UNIT_REFERENCE_RU.md",
+      "sha256": "3aec6d96463dbc9f01bd0fc007549e2f67d6ef814ad73a50e4eaf4084347c6d1"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round194/echo/check_retained_echo_unit_reference.py",
+      "sha256": "ab224f5090a242b0b571b9292e6fc3ea7293019b2fce6cc01b268a2d4de60c5d"
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round195/check_guarded_x_route.py",
+      "sha256": "07f73857b3092ab2abc4b9b9e09eb2210dc27bec870cb2dc6e766e273a06a830"
+    }
+  ]
+}

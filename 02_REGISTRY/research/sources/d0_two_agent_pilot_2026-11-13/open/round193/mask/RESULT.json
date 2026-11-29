@@ -1,0 +1,52 @@
+{
+  "actual_fair_mask": {
+    "all_early_records": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ],
+    "success_records": [
+      "01",
+      "10"
+    ],
+    "per_success_mass": "p^3",
+    "total_ready": "2 p^3",
+    "all_failure_mass": "p^2+p^4",
+    "actual_NC1": 2,
+    "fresh_Golden_births": 4,
+    "native_gates_before_printing": 6
+  },
+  "finite_native_words": {
+    "19": {
+      "positive_local_CX_operand": "I+X_W X_port",
+      "positive_local_SourceI_operand": "I+SourceI (X_port tensor B) SourceI^*",
+      "old_columns": 32,
+      "decoded_masks_each": 2,
+      "old_PORT_and_Spin_restored": true,
+      "zero_GO_scalar_free_residual": "-2 P_1 tensor A_z",
+      "K_test_A_z": "ap/(4 cos(2 epsilon))",
+      "spin_sector_worst_scalar_error": "ap/(2 cos(2 epsilon))"
+    },
+    "66": {
+      "positive_local_CX_operand": "I+X_W X_port",
+      "positive_local_SourceI_operand": "I+SourceI (X_port tensor B) SourceI^*",
+      "old_columns": 32,
+      "decoded_masks_each": 2,
+      "old_PORT_and_Spin_restored": true,
+      "zero_GO_scalar_free_residual": "-2 P_1 tensor A_z",
+      "K_test_A_z": "ap/(4 cos(2 epsilon))",
+      "spin_sector_worst_scalar_error": "ap/(2 cos(2 epsilon))"
+    }
+  },
+  "paired_work_source": {
+    "input_route_image_rank_from_owner": 38,
+    "paired_zero_GO_rank": 19,
+    "kernel_dimension": 19,
+    "all_nineteen_survive_decoded_signal_mask": true
+  },
+  "worst_spin_late_calibration_limit": "0.24293413587832284",
+  "physically_selected_complete_tariff": false,
+  "complete_Guarded_Toffoli_and_H1_compiler_claimed": false,
+  "GR_closed": false
+}

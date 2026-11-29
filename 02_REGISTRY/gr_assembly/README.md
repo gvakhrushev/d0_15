@@ -242,7 +242,14 @@ they are otherwise unavailable at the pinned Git commit. The active result
 limit has one source of truth in `contract.json` under
 `registry_budget.max_active_results`; `next` prints the current count and
 remaining capacity. Strengthen an existing node when new evidence supports
-the same scoped result.
+the same scoped result. Increase the limit only through an explicit contract
+change tied to a concrete downstream consumer.
+
+The [pilot synthesis snapshot](SYNTHESIS_PILOT_20261129.md) retains the
+byte-identical manually extended synthesis from pilot commit
+`56d097dbae19d5dd9798150f5dd1ba3715dd33f6` (SHA-256
+`2c9d676d6f2e8f04d9ef34f7cf2485c316d6e1224ea53ee4f2daff87cc8e7ead`).
+`SYNTHESIS.md` remains generated from the current assembly contract.
 
 The frozen gravity graph preserves all 44 IDs and its complete source bytes.
 `migration` maps each original ID to a searchable `legacy:ID`; unresolved

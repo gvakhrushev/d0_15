@@ -1,0 +1,17 @@
+{
+  "schema": "d0-main-before-pilot/1",
+  "source_head": "0be0e3be90b038198ca012874499b51638d44c06",
+  "scope": "HISTORICAL_NOT_CURRENT_SCIENTIFIC_CONVENTION",
+  "files": [
+    {
+      "source_path": "02_REGISTRY/gr_assembly/sources/d0_brinkmann_j2_2026-10-19/theorem.md",
+      "snapshot": "01_theorem.md",
+      "sha256": "8dbca8ff9a4567a2baf216357b5d3ffa2d217281ced4e5d0e535257db2f5e83e"
+    },
+    {
+      "source_path": "02_REGISTRY/research/A4D_GOLDEN_DISCRETE_BLOWUP_CONDENSED_GR_2026_10_20.md",
+      "snapshot": "02_A4D_GOLDEN_DISCRETE_BLOWUP_CONDENSED_GR_2026_10_20.md",
+      "sha256": "68ba2d4dbbf5a055b852755fcf1c811824743c096ddcf722086c4da993fd179d"
+    }
+  ]
+}

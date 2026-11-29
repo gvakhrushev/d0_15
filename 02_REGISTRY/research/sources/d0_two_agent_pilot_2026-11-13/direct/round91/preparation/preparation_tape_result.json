@@ -1,0 +1,90 @@
+{
+  "actual_22_bit_native_key_permutation": {
+    "Toffolis_total_for_ticket_permutation": 3640,
+    "controlled_CX_per_key_bit": [
+      64,
+      62,
+      67,
+      71,
+      119,
+      101,
+      154,
+      166,
+      165,
+      208,
+      258,
+      255,
+      238,
+      230,
+      253,
+      212,
+      230,
+      235,
+      196,
+      166,
+      128,
+      62
+    ],
+    "group_order_primes": [
+      3,
+      23,
+      89,
+      683
+    ],
+    "primitive_modulus": "0x400003",
+    "width": 22
+  },
+  "cost_of_one_future_truthful_receipt": {
+    "complete_extra_code_minus_CQ_delta": "0.00015516165654318",
+    "literal_extra_one_delta": "1213/67108864"
+  },
+  "full_Book03_price_identified": false,
+  "new_fixed_positive_pulse_price_differences_divided_by_full_readiness": {
+    "01": "3.7439319657e-13",
+    "10": "-4.991909287798e-13",
+    "11": "-1.247977322098e-13"
+  },
+  "new_full_WORK_conditional_on_key": {
+    "actual_key_success": "4194303/4194304",
+    "entropy": "31.281011549029",
+    "mean_length": "137532010/4194303",
+    "n_real_bits": 22,
+    "prob0": "625/32768",
+    "registered_cost_minus_entropy": "1.5091826739448"
+  },
+  "original_A90_decimal": {
+    "entropy": "0.58162899997286",
+    "k": 22,
+    "largest_mask": "256640207/268435456",
+    "mean_length": "12351311425/536870912",
+    "nonzero_labels": 524288,
+    "price": "22.424481312444"
+  },
+  "original_A90_dyadic": {
+    "entropy": "0.58147547651216",
+    "k": 22,
+    "largest_mask": "256645059/268435456",
+    "mean_length": "1543913583/67108864",
+    "nonzero_labels": 1048576,
+    "price": "22.424629693142"
+  },
+  "original_price_delta_dyadic_minus_decimal_interval": "[0.00014838069,0.00014838071]",
+  "original_total_variation": "4051/134217728",
+  "real_old_port_test": {
+    "conditional_old_H_uniform": true,
+    "conditional_success_given_key_factory": "25/65536",
+    "each_mark_with_nonzero_WORK_and_any_old_label": "2023/983040",
+    "initial_key_readiness": "15/16",
+    "n": 32,
+    "roles": 2,
+    "scalar_full_effects_checked": 512
+  },
+  "staged_low_to_high_confirmation": {
+    "coherent_delta_when_enabled": "0.0035471940050481",
+    "new_coherent_common_when_enabled": "42.259799248542",
+    "new_registered_common": "32.849357709066",
+    "registered_actual_decimal": "22.111896116786",
+    "registered_actual_dyadic": "22.11185511315",
+    "registered_delta": "-4.1003635457658e-5"
+  }
+}

@@ -119,6 +119,8 @@ jobs:
           python -B -O 02_REGISTRY/research/certificates/a4d_one_boost_nodewise_sl2_control.py
           python -B -O 02_REGISTRY/research/certificates/a4d_one_boost_origin_sl2_theorem.py
           python -B -O 02_REGISTRY/research/certificates/a4d_one_boost_all_node_sl2_rank_reduction.py
+          python -B -O 02_REGISTRY/research/certificates/a4d_one_boost_s3_plane_exception_check.py
+          python -B -O 02_REGISTRY/research/certificates/a4d_one_boost_single_node_good_reduction.py
           python -B -O 02_REGISTRY/research/certificates/a4d_resonance_absolute_irreducibility_and_strata_check.py --check
           python -B -O 02_REGISTRY/research/sources/d0_s3_action_comparison_2026_11_27/check.py
           python tools/test_research_input_closure.py

@@ -1,0 +1,22 @@
+{
+  "schema": "d0-original-user-resonance-input/1",
+  "scope": "HISTORICAL_ORIGINAL_NOT_CURRENT_OWNER",
+  "files": [
+    {
+      "path": "a4d_resonance_absolute_irreducibility_and_strata_check.py",
+      "sha256": "4994478a8d94f31a5e676fbc22415302b44860d33f1872f2b8c5d0530e6b2ac0"
+    },
+    {
+      "path": "a4d_resonance_absolute_irreducibility_and_strata_results.json",
+      "sha256": "d6930da802e73b9c0a64db94d02e7a2ac84de5ec62a50db8aa94d511ac6ce35b"
+    },
+    {
+      "path": "a4d_resonance_divisor_chiral_numerator.json",
+      "sha256": "f4e97cfb2458d47bc3d3605687eb2297742d25ff88bb8f9e360552f6202e5f35"
+    },
+    {
+      "path": "A_and_mixed_symbol_entries.json",
+      "sha256": "2ea7e71d2ab0aafb447daf075e5d304eed8fe24eb89be8a40c6cb3457d87c516"
+    }
+  ]
+}
