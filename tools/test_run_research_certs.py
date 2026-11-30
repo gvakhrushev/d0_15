@@ -59,6 +59,24 @@ class ExecutionProfileTest(unittest.TestCase):
             self.assertEqual(changed_seconds, runner.certificate_timeout(source + "\n"))
             self.assertNotIn("SYMPY_GROUND_TYPES", changed_env)
 
+    def test_f4_cache_is_bound_to_exact_owner_and_present_helper(self):
+        root = Path(__file__).resolve().parents[1]
+        cert = runner.CERT_DIR + "/a4d_resolved_curved_stationary_f4_check.py"
+        source = (root / cert).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temp:
+            sandbox = Path(temp)
+            command, mode = runner.certificate_command(sandbox, cert, source)
+            self.assertIsNone(mode)
+            self.assertEqual(command[-1], str(sandbox / cert))
+            helper = sandbox / "tools/replay_f4_cached.py"
+            helper.parent.mkdir()
+            helper.write_text("fixture")
+            command, mode = runner.certificate_command(sandbox, cert, source)
+            self.assertEqual(mode, "PINNED_F4_EXACT_MEMOIZATION")
+            self.assertEqual(command[-1], str(helper))
+            self.assertIsNone(runner.certificate_command(sandbox, cert, source + "\n")[1])
+            self.assertIsNone(runner.certificate_command(sandbox, "other.py", source)[1])
+
     def test_live_lean_cache_is_isolated_and_requires_matching_inputs(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

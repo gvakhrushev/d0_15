@@ -1200,6 +1200,11 @@ def select(repo: Path, commit: str, base: str | None) -> dict:
             reasons.append("full-snapshot")
         elif cert in changed_set:
             reasons.append("changed-entrypoint")
+        if (cert == "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_f4_check.py"
+                and changed_set & {"tools/replay_f4_cached.py",
+                                   "tools/test_replay_f4_cached.py",
+                                   "tools/run_research_certs.py"}):
+            reasons.append("pinned-f4-runtime-binding")
         if cert in historical.ENTRYPOINTS and changed_set & historical.SELECTION_INPUTS:
             reasons.append("historical-input-binding")
         if cert in historical.REPORT_ENTRYPOINTS and changed_set & historical.REPORT_SELECTION_INPUTS:

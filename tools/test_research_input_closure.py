@@ -68,6 +68,18 @@ class ClosureFixture(unittest.TestCase):
 
 
 class SelectorTests(ClosureFixture):
+    def test_f4_runtime_change_reselects_the_pinned_consumer(self) -> None:
+        cert = self.write_cert("a4d_resolved_curved_stationary_f4_check.py", "VALUE = 1\n")
+        helper = self.repo / "tools/replay_f4_cached.py"
+        helper.parent.mkdir()
+        helper.write_text("VALUE = 1\n")
+        base = self.commit()
+        helper.write_text("VALUE = 2\n")
+        head = self.commit()
+        selected = {item["certificate"]: item["reasons"]
+                    for item in closure.select(self.repo, head, base)["selected"]}
+        self.assertIn("pinned-f4-runtime-binding", selected[cert])
+
     def test_git_blob_pin_is_not_misread_as_a_commit(self) -> None:
         path = "shared/owner.py"
         blob_id = self.git("rev-parse", f"{self.base}:{path}")

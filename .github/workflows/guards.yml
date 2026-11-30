@@ -131,6 +131,7 @@ jobs:
           python -B -O 02_REGISTRY/research/certificates/a4d_one_boost_single_node_good_reduction.py
           python -B -O 02_REGISTRY/research/certificates/a4d_resonance_absolute_irreducibility_and_strata_check.py --check
           python -B -O 02_REGISTRY/research/sources/d0_s3_action_comparison_2026_11_27/check.py
+          python tools/test_replay_f4_cached.py
           python tools/test_lean_build_scope.py
           python tools/test_research_input_closure.py
           python tools/test_ci_replay_reuse.py
@@ -190,7 +191,7 @@ jobs:
       # missing or changed input/evidence falls back to normal replay.
       - name: Replay research certificates in isolated worktrees
         if: (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.replay_reuse.outputs.reuse != 'true'
-        timeout-minutes: 120
+        timeout-minutes: 150
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}

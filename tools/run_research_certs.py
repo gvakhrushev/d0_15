@@ -130,6 +130,17 @@ def execution_profile(cert: str, source: str) -> tuple[int, dict[str, str]]:
     return seconds, environment
 
 
+def certificate_command(sandbox: Path, cert: str, source: str) -> tuple[list[str], str | None]:
+    """Use exact memoization only for the immutable F4 owner and present helper."""
+    f4 = CERT_DIR + "/a4d_resolved_curved_stationary_f4_check.py"
+    helper = sandbox / "tools/replay_f4_cached.py"
+    fingerprint = hashlib.sha256(source.encode("utf-8")).hexdigest()
+    if (cert == f4 and helper.is_file() and fingerprint ==
+            "071f252223065327fd827b1f8c279e349a49bef066ac62055edb83e624d7f253"):
+        return [sys.executable, str(helper)], "PINNED_F4_EXACT_MEMOIZATION"
+    return [sys.executable, str(sandbox / cert)], None
+
+
 def prepare_lean_cache(repo: Path, sandbox: Path, cert: str) -> bool:
     """Copy the matching Lean cache only for the capsule that compiles live."""
     if cert != CERT_DIR + "/a4d_native_shift_readout_refinement_check.py":
@@ -230,8 +241,14 @@ def run_certificate(repo: Path, commit: str, cert: str, log_dir: Path,
                     (logs / "historical-pilot-inputs.json").write_text(
                         json.dumps(pilot_inputs.provenance, indent=2) + "\n", encoding="utf-8")
                 with (logs / "stdout.log").open("wb") as stdout, (logs / "stderr.log").open("wb") as stderr:
+                    command, execution_mode = certificate_command(
+                        sandbox, cert, source.read_text(encoding="utf-8"))
+                    if execution_mode:
+                        result["execution_mode"] = execution_mode
+                        result["execution_helper_sha256"] = hashlib.sha256(
+                            (sandbox / "tools/replay_f4_cached.py").read_bytes()).hexdigest()
                     process = subprocess.Popen(
-                        [sys.executable, str(source)], cwd=sandbox,
+                        command, cwd=sandbox,
                         env={**os.environ, "PYTHONHASHSEED": "0", **runtime_env},
                         stdout=stdout, stderr=stderr, start_new_session=True,
                     )
@@ -316,6 +333,9 @@ def replay(repo: Path, commit: str, certs: list[str], workers: int, log_dir: Pat
             result = future.result()
             results[result["certificate"]] = result
             print(f"::group::{result['status']}: {result['certificate']}", flush=True)
+            if result.get("execution_mode"):
+                print(result["execution_mode"] + " helper_sha256=" +
+                      result["execution_helper_sha256"], flush=True)
             if result.get("historical_execution_commit"):
                 print(result["historical_execution_scope"] + " " +
                       result["historical_execution_commit"], flush=True)
