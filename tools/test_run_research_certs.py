@@ -39,6 +39,13 @@ class ExecutionProfileTest(unittest.TestCase):
             ("a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py", 1200, None),
             ("a4d_y232_designated_warp_amplitude_generic_check.py", 1200, None),
             ("a4d_y232_firstslow_laurent_scale_check.py", 1200, None),
+            ("a4d_resolved_curved_stationary_e2_support7_main_branch_check.py", 1200, None),
+            ("a4d_resolved_curved_stationary_e2_stationarity_deg_reduce_check.py", 1200, None),
+            ("a4d_resolved_curved_stationary_e2_role01_e3_ka_affine4_check.py", 1200, None),
+            ("a4d_resolved_curved_stationary_e2_kernel_field_rank_affine4_check.py", 1200, None),
+            ("a4d_resolved_curved_stationary_e2_stationarity_polys_check.py", 1200, None),
+            ("a4d_resolved_curved_stationary_e2_lean_nf_du1_subqr8_check.py", 1200, None),
+            ("a4d_resolved_curved_stationary_f4_check.py", 1800, None),
             ("a4d_native_golden_channel_hs_contraction_check.py", 600, "python"),
         ):
             path = runner.CERT_DIR + "/" + name

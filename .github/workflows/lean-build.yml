@@ -4,7 +4,9 @@ on:
   push:
     branches: ["main"]
     paths:
+      - ".github/workflows/lean-build.yml"
       - "03_FORMALIZATION/**"
+      - "tools/lean_build_scope.py"
       - "tools/native_checkpoint_inputs.py"
       - "tools/check_native_checkpoint_compatibility.py"
       - "02_REGISTRY/research/sources/d0_native_variational_checkpoint_2026-10-20/**"
@@ -16,6 +18,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "03_FORMALIZATION/**"
+      - "tools/lean_build_scope.py"
       - "tools/native_checkpoint_inputs.py"
       - "tools/check_native_checkpoint_compatibility.py"
       - "02_REGISTRY/research/sources/d0_native_variational_checkpoint_2026-10-20/**"
@@ -46,7 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           inputs=(03_FORMALIZATION .github/workflows/lean-build.yml
-            tools/native_checkpoint_inputs.py tools/check_native_checkpoint_compatibility.py
+            tools/lean_build_scope.py tools/native_checkpoint_inputs.py tools/check_native_checkpoint_compatibility.py
             02_REGISTRY/research/sources/d0_native_variational_checkpoint_2026-10-20
             02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/Structural.lean
             02_REGISTRY/research/sources/d0_dixmier_af_trace_killfirst_2026_11_28/Finite.lean
@@ -67,27 +70,12 @@ jobs:
               exit 0
             fi
 
-            action="${{ github.event.action }}"
-            if [[ "$action" == "opened" || "$action" == "reopened" || "$action" == "ready_for_review" ]]; then
-              if git diff --quiet HEAD^1 HEAD -- "${inputs[@]}"; then
-                echo "changed=false" >> "$GITHUB_OUTPUT"
-                echo "Ready/open PR has no D0 formalization diff."
-              else
-                echo "changed=true" >> "$GITHUB_OUTPUT"
-                echo "Ready/open PR changes D0 formalization: run one release closure."
-              fi
-              exit 0
-            fi
-
-            head="${{ github.event.pull_request.head.sha }}"
-            git fetch --no-tags --depth=2 origin "$head"
-            parent="$(git rev-parse "$head^")"
-            if git diff --quiet "$parent" "$head" -- "${inputs[@]}"; then
-              echo "changed=false" >> "$GITHUB_OUTPUT"
-              echo "Latest Ready PR commit does not change D0 formalization."
-            else
-              echo "changed=true" >> "$GITHUB_OUTPUT"
-            fi
+            # actions/checkout checks out the PR merge commit: its first
+            # parent is the base. Compare the entire candidate tree, so a
+            # later documentation-only commit cannot hide an earlier proof.
+            changed="$(python3 tools/lean_build_scope.py --base 'HEAD^1' --head HEAD "${inputs[@]}")"
+            echo "changed=$changed" >> "$GITHUB_OUTPUT"
+            echo "Cumulative PR formalization change: $changed"
             exit 0
           fi
 

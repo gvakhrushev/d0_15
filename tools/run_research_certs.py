@@ -99,8 +99,28 @@ def execution_profile(cert: str, source: str) -> tuple[int, dict[str, str]]:
         CERT_DIR + "/a4d_y232_firstslow_laurent_scale_check.py":
             "d83ab3baba5c1e8faa320d7de0da9532c11c37abb6ac093cc1818a8232a396de",
     }
+    # Independently measured exact E(2) checks run for 66–134 seconds on
+    # the local carrier. Match both name and bytes before extending the limit.
+    long_runtime.update({
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_support7_main_branch_check.py":
+            "97f11713c9d983137adaad5d8e93f85074ef2caf7a22f4ed3a6699bfc82315c0",
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_stationarity_deg_reduce_check.py":
+            "97e8a881e0c16e0179433e5eb64cf65153415285160db32b7cdb305a424c379f",
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_role01_e3_ka_affine4_check.py":
+            "2c91de17267a27af90d8fec68688c1892eea4894851c79e1c141cf8c2e4fcbb6",
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_kernel_field_rank_affine4_check.py":
+            "4104edc632ff6d0fb432862ea455490648d64f2ac437c8d20da8978262e1a657",
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_stationarity_polys_check.py":
+            "9db323bd0a8fe746532e2ede84e56b2ac66304f1a16730e912e7c37084243bb8",
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_lean_nf_du1_subqr8_check.py":
+            "0603cac3ef85e46482e1bf5ddd149b56ac4fa05720a60af62c6d828e3eb88826",
+    })
     if long_runtime.get(cert) == fingerprint:
         seconds = max(seconds, 1200)
+    if (cert == CERT_DIR + "/a4d_resolved_curved_stationary_f4_check.py" and fingerprint ==
+            "071f252223065327fd827b1f8c279e349a49bef066ac62055edb83e624d7f253"):
+        # Its exact finite torus and span controls are minutes-scale.
+        seconds = max(seconds, 1800)
     if (cert == CERT_DIR + "/a4d_native_golden_channel_hs_contraction_check.py" and fingerprint ==
             "375249df9a8cd12146dd33ca699fb8bf8d944afcaf7826b8bb95fa4e0d50723e"):
         # The recorded script passes Fraction directly to SymPy QQ; flint's
