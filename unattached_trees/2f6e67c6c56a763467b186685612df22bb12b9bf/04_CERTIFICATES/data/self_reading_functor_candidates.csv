@@ -1,0 +1,11 @@
+condition,status
+functoriality,required
+readout naturality,required
+retained/archive naturality,required
+terminal naturality,required
+tripartite compatibility,required
+role equivariance (Q8/Omega8/ABCD),required
+no-extra-catalog (raw only),required
+forced-skeleton S0 raw-derived,YES (RawSceneGraph)
+S0 unique on strict subcategory,YES (terminal S3)
+S0 extends to total functor,NO (4 two-completions)

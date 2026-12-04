@@ -1,0 +1,591 @@
+{
+  "schema": "d0-gr-architecture-analysis/1",
+  "analysis_date": "2026-10-18",
+  "timezone": "Europe/Moscow",
+  "generated_at": "2026-10-18T22:24:09.146032+03:00",
+  "scope": "Architecture and process analysis; proposed changes are not deployed. No scientific certificate replay or claim promotion.",
+  "main": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+  "source_files": [
+    {
+      "path": "AGENTS.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "c1feabfcffa170fd7795d3a847034d40106c2ebaa932a4ad1819e6d2bbce76ed",
+      "bytes": 10339
+    },
+    {
+      "path": "README.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "d70afe0e030a7d051380fd1f1187312d09113581b5c09d01167bca3427ee6cd1",
+      "bytes": 38980
+    },
+    {
+      "path": "02_REGISTRY/CLOSURE_CONTRACT.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "653467374e0acfd327d1ac6ba9e6f6c0a83f768fd6e9b057448ce5c907915377",
+      "bytes": 3695
+    },
+    {
+      "path": "02_REGISTRY/claims.csv",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "c9f0cc0e796ff78a200d1a7a4a9f475fb89e15cbe46b87230da34a317b52c424",
+      "bytes": 872625
+    },
+    {
+      "path": "02_REGISTRY/presupposition_edges.json",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "9740e8192f65f674f4d82013e526cf9d8524d2d74d75eed749f48dcf43bef5c1",
+      "bytes": 55690
+    },
+    {
+      "path": "02_REGISTRY/forcing_routes.json",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "5f756b48f12c4bdcc8ffb30b05d9d881d297fb7312dfb1ccccbba00f4bc4c036",
+      "bytes": 92065
+    },
+    {
+      "path": "02_REGISTRY/RESEARCH_LEDGER.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "5137d3e3ff10da08ffd308d5cd624d5406bddbcfb3ade63ab59819dcd3a3eb55",
+      "bytes": 105367
+    },
+    {
+      "path": "02_REGISTRY/research/README.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "952dda77cc8249cbf00158b70d23d762fe55947e982b235f881502923cb9c675",
+      "bytes": 4896
+    },
+    {
+      "path": "02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "8eacd0480c5bbcf8694fcfd4c39155ce95e7ff62259abdde766f1efe21688ace",
+      "bytes": 13018
+    },
+    {
+      "path": "02_REGISTRY/research/CONTROL_RESPONSE_MEMORY_CONSOLIDATION.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "63352461244dc40efdf5386a19d64cfc12eb9a9545452b0d9e81d2d1963d3d03",
+      "bytes": 8407
+    },
+    {
+      "path": "tools/task_dispatch.py",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "5b9f6783449bb487d162a186a1dd4ab577668f763f01bc085091079183b39bbd",
+      "bytes": 7682
+    },
+    {
+      "path": "tools/task_lifecycle.py",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "838ae3a13608200863f8806d716aa08a7de43e9d4ca8d2c238a317ebfd8ab644",
+      "bytes": 3455
+    },
+    {
+      "path": "tools/validate_work.py",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "e0effb8821b5747249cfffbf691d3d18e1dcb17e773b5e3a4c194fc228abbf9e",
+      "bytes": 31254
+    },
+    {
+      "path": "tools/validate_agent_protocol.py",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "77b74d89babd319957017e30f117960a098e1652c50b976e94d7f6f949fc76b0",
+      "bytes": 6991
+    },
+    {
+      "path": "tools/research_input_closure.py",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "7496e8525fad3e262c80394cd3f3b5808a3f157b1d6897ae2483b3eaf8e41698",
+      "bytes": 55245
+    },
+    {
+      "path": "tools/run_research_certs.py",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "c417c97f35f16eecb4ce639cae71885635cfa878685ea77c633a057a96b25e77",
+      "bytes": 11628
+    },
+    {
+      "path": "tools/test_task_dispatch.py",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "b8aaa46fa875592227868f70d9dc1446c4ca0315fd3f6c95b06525e8aacfcc78",
+      "bytes": 8997
+    },
+    {
+      "path": "tools/validate_pr_contract.py",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "b90d222cd85939ddff88239ee068f14a652bb6e6d7bae175154906c8b2ff656f",
+      "bytes": 15516
+    },
+    {
+      "path": ".github/workflows/guards.yml",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "ad15cff6976b9f5a0a8f0ce93014dd224b7da362eb2c250b22d9f900504d749a",
+      "bytes": 7073
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "af2ff039d9dce56843d01aae91607fc3d161308d93a6761e7343afbfbf960b79",
+      "bytes": 999
+    },
+    {
+      "path": "00_WORK/README.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "1cc9a63389520e901f193e85649228fa855cfb75bc52f3d157626af79c564042",
+      "bytes": 12563
+    },
+    {
+      "path": "00_WORK/STATUS.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "95204830fd9d835621878c3e6eba09d88eb3a4def2597c9a72a93ae2b589701b",
+      "bytes": 1937
+    },
+    {
+      "path": "00_WORK/manifest.json",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "a6ce8b21183d82037f946459242bb9a6d3e09c28282b140e2961bc7e839f6750",
+      "bytes": 4085
+    },
+    {
+      "path": "00_WORK/tasks/CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "b17d681d7615e6fa1d1060bf18b7ace93bf8029f37ec578bc3143ab5e94d93c7",
+      "bytes": 1923
+    },
+    {
+      "path": "00_WORK/tasks/EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "14f60469da1ebcf4139ddc5ea21da97f49b88d950cd48cc7498beff9d1f6df1a",
+      "bytes": 6473
+    },
+    {
+      "path": "00_WORK/tasks/EXP-A4D-RESOLVED-CURVED-STATIONARY-CLOSURE.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "2c13028126d7cd11ab019fdc92fb9daca20d52202499eb23bba85a7ce21163bf",
+      "bytes": 3812
+    },
+    {
+      "path": "00_WORK/tasks/EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "c66132a3a083d62c55a3818baef710c3f4b44bb39433318d71ebb88faa3b9cfe",
+      "bytes": 5425
+    },
+    {
+      "path": "00_WORK/tasks/WRK-A4D-LEAN-MV-TANGENT-SPAN.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "b37001ac907f7f623db559e764e011d618329235b17b285bd81f3b75d769788b",
+      "bytes": 3840
+    },
+    {
+      "path": "00_WORK/tasks/WRK-A4D-LEAN-PRIMITIVE-JET-COMPOSITION.md",
+      "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+      "sha256": "fbfc13ec5c2b1c322c807b0c5b6fb9839ce2d299c605aeae6016b9e04ad7fb1d",
+      "bytes": 8691
+    }
+  ],
+  "graphs": [
+    {
+      "path": "02_REGISTRY/research/A4D_NATIVE_GRAVITY_DEPENDENCIES.json",
+      "ref": "0576725516c741e64b73e372d0da583d117c6795",
+      "sha256": "937f5f01294785c787ebe71f1eb4121406f386630056e1bb06b0d6f46a4d58f2",
+      "bytes": 224847,
+      "node_count": 44,
+      "dependency_count": 44,
+      "unknown_dependencies": [],
+      "cycles": [],
+      "root_source_head": "af221e2fed92821c52afc88a5500774de8cd9a93",
+      "acceptance": "RESEARCH_PENDING_CONTROL",
+      "node_ids": [
+        "constitutive",
+        "native_sector",
+        "canonical_archive_gate",
+        "affine_profile_bridge",
+        "homogeneous_parent_bridge",
+        "signed_quadratic_gram_bridge",
+        "literal_flux_joint_gate",
+        "weighted_trace_volume_bridge",
+        "free_linear_lift_gate",
+        "weighted_compensator_full_gate",
+        "volume_only_native_bridge",
+        "probe_law",
+        "record_arrow",
+        "contrast_refinement_transfer",
+        "matter_source_ward",
+        "on_shell_stationarity",
+        "gauge_range",
+        "joint_nonlinear_solve",
+        "soundness",
+        "recovery",
+        "physical_constraints",
+        "positive_gr",
+        "binding_diagnostics",
+        "cochain_refinement_construction",
+        "composed_frozen_readout",
+        "reference_weight_lorentz",
+        "reference_weight_range",
+        "spectral_flux_descent",
+        "vector_commutator_source",
+        "mixed_parent_pointwise_source",
+        "verification_process_refinement",
+        "local_source_quotient_range",
+        "canonical_phase_variational_source",
+        "logdet_source_class",
+        "convex_profile_bridge",
+        "direct_coordinate_local_operator",
+        "bounded_logdet_flat_transfer",
+        "native_point_volume_recovery",
+        "native_centered_metric_lift",
+        "native_transported_connection",
+        "native_connection_action",
+        "native_coupled_hodge_scale",
+        "native_weighted_dirac",
+        "native_mixed_spectral_contrast"
+      ],
+      "verification_field_characters": {
+        "constitutive": 21299,
+        "native_sector": 26307,
+        "canonical_archive_gate": 140,
+        "affine_profile_bridge": 170,
+        "homogeneous_parent_bridge": 132,
+        "signed_quadratic_gram_bridge": 216,
+        "literal_flux_joint_gate": 507,
+        "weighted_trace_volume_bridge": 210,
+        "free_linear_lift_gate": 218,
+        "weighted_compensator_full_gate": 167,
+        "volume_only_native_bridge": 303,
+        "probe_law": 135,
+        "record_arrow": 76,
+        "contrast_refinement_transfer": 4780,
+        "matter_source_ward": 5641,
+        "on_shell_stationarity": 1873,
+        "gauge_range": 6031,
+        "joint_nonlinear_solve": 59,
+        "soundness": 383,
+        "recovery": 2629,
+        "physical_constraints": 67,
+        "positive_gr": 106,
+        "binding_diagnostics": 230,
+        "cochain_refinement_construction": 903,
+        "composed_frozen_readout": 920,
+        "reference_weight_lorentz": 185,
+        "reference_weight_range": 146,
+        "spectral_flux_descent": 244,
+        "vector_commutator_source": 407,
+        "mixed_parent_pointwise_source": 2965,
+        "verification_process_refinement": 396,
+        "local_source_quotient_range": 389,
+        "canonical_phase_variational_source": 292,
+        "logdet_source_class": 417,
+        "convex_profile_bridge": 355,
+        "direct_coordinate_local_operator": 276,
+        "bounded_logdet_flat_transfer": 297,
+        "native_point_volume_recovery": 746,
+        "native_centered_metric_lift": 3287,
+        "native_transported_connection": 3512,
+        "native_connection_action": 1603,
+        "native_coupled_hodge_scale": 1257,
+        "native_weighted_dirac": 2681,
+        "native_mixed_spectral_contrast": 825
+      }
+    },
+    {
+      "path": "02_REGISTRY/research/A4D_NATIVE_GRAVITY_DEPENDENCIES.json",
+      "ref": "e59050d347819d2bbbe9f1423bf109b9ed9f9440",
+      "sha256": "46547c1e4a16ea04643fad4c803f02119325cd6c36ef004106d88604b5fd6f51",
+      "bytes": 209594,
+      "node_count": 44,
+      "dependency_count": 44,
+      "unknown_dependencies": [],
+      "cycles": [],
+      "root_source_head": "af221e2fed92821c52afc88a5500774de8cd9a93",
+      "acceptance": "RESEARCH_PENDING_CONTROL",
+      "node_ids": [
+        "constitutive",
+        "native_sector",
+        "canonical_archive_gate",
+        "affine_profile_bridge",
+        "homogeneous_parent_bridge",
+        "signed_quadratic_gram_bridge",
+        "literal_flux_joint_gate",
+        "weighted_trace_volume_bridge",
+        "free_linear_lift_gate",
+        "weighted_compensator_full_gate",
+        "volume_only_native_bridge",
+        "probe_law",
+        "record_arrow",
+        "contrast_refinement_transfer",
+        "matter_source_ward",
+        "on_shell_stationarity",
+        "gauge_range",
+        "joint_nonlinear_solve",
+        "soundness",
+        "recovery",
+        "physical_constraints",
+        "positive_gr",
+        "binding_diagnostics",
+        "cochain_refinement_construction",
+        "composed_frozen_readout",
+        "reference_weight_lorentz",
+        "reference_weight_range",
+        "spectral_flux_descent",
+        "vector_commutator_source",
+        "mixed_parent_pointwise_source",
+        "verification_process_refinement",
+        "local_source_quotient_range",
+        "canonical_phase_variational_source",
+        "logdet_source_class",
+        "convex_profile_bridge",
+        "direct_coordinate_local_operator",
+        "bounded_logdet_flat_transfer",
+        "native_point_volume_recovery",
+        "native_centered_metric_lift",
+        "native_transported_connection",
+        "native_connection_action",
+        "native_coupled_hodge_scale",
+        "native_weighted_dirac",
+        "native_mixed_spectral_contrast"
+      ],
+      "verification_field_characters": {
+        "constitutive": 21299,
+        "native_sector": 26307,
+        "canonical_archive_gate": 140,
+        "affine_profile_bridge": 170,
+        "homogeneous_parent_bridge": 132,
+        "signed_quadratic_gram_bridge": 216,
+        "literal_flux_joint_gate": 507,
+        "weighted_trace_volume_bridge": 210,
+        "free_linear_lift_gate": 218,
+        "weighted_compensator_full_gate": 167,
+        "volume_only_native_bridge": 303,
+        "probe_law": 135,
+        "record_arrow": 76,
+        "contrast_refinement_transfer": 4780,
+        "matter_source_ward": 5641,
+        "on_shell_stationarity": 1873,
+        "gauge_range": 6031,
+        "joint_nonlinear_solve": 59,
+        "soundness": 383,
+        "recovery": 2629,
+        "physical_constraints": 67,
+        "positive_gr": 106,
+        "binding_diagnostics": 230,
+        "cochain_refinement_construction": 903,
+        "composed_frozen_readout": 920,
+        "reference_weight_lorentz": 185,
+        "reference_weight_range": 146,
+        "spectral_flux_descent": 244,
+        "vector_commutator_source": 407,
+        "mixed_parent_pointwise_source": 2965,
+        "verification_process_refinement": 396,
+        "local_source_quotient_range": 389,
+        "canonical_phase_variational_source": 292,
+        "logdet_source_class": 417,
+        "convex_profile_bridge": 355,
+        "direct_coordinate_local_operator": 276,
+        "bounded_logdet_flat_transfer": 297,
+        "native_point_volume_recovery": 746,
+        "native_centered_metric_lift": 3287,
+        "native_transported_connection": 3512,
+        "native_connection_action": 1603,
+        "native_coupled_hodge_scale": 1257,
+        "native_weighted_dirac": 2681,
+        "native_mixed_spectral_contrast": 825
+      }
+    }
+  ],
+  "open_pr_snapshot": [
+    {
+      "number": 363,
+      "url": "https://github.com/gvakhrushev/d0_15/pull/363",
+      "draft": true,
+      "head": "33911defe1607b94a895b455d3357ad2f3039e12",
+      "base": "exp/a4d-joint-response-continuation-2026-10-16",
+      "metadata": {
+        "Task": [],
+        "Class": [],
+        "Lifecycle": [],
+        "Primary-Artifact": []
+      }
+    },
+    {
+      "number": 353,
+      "url": "https://github.com/gvakhrushev/d0_15/pull/353",
+      "draft": true,
+      "head": "d8a48cdbd854abc8387931c6c6eac5df32febed2",
+      "base": "main",
+      "metadata": {
+        "Task": [
+          "WRK-A4D-LEAN-MV-TANGENT-SPAN"
+        ],
+        "Class": [
+          "WORKER"
+        ],
+        "Lifecycle": [
+          "IN_PROGRESS"
+        ],
+        "Primary-Artifact": [
+          "02_REGISTRY/research/sources/d0_rank_lean_mv_span_2026-10-16/RESULT_RU.md"
+        ]
+      }
+    },
+    {
+      "number": 342,
+      "url": "https://github.com/gvakhrushev/d0_15/pull/342",
+      "draft": true,
+      "head": "a2ca66cc7a4f2717968adba6ba659102c3900cf2",
+      "base": "main",
+      "metadata": {
+        "Task": [
+          "WRK-A4D-LEAN-PRIMITIVE-JET-COMPOSITION"
+        ],
+        "Class": [
+          "WORKER"
+        ],
+        "Lifecycle": [
+          "IN_PROGRESS"
+        ],
+        "Primary-Artifact": [
+          "02_REGISTRY/research/sources/d0_w2_primitive_jet_lean_2026-10-16/RESULT_RU.md"
+        ]
+      }
+    },
+    {
+      "number": 334,
+      "url": "https://github.com/gvakhrushev/d0_15/pull/334",
+      "draft": true,
+      "head": "d26199b73198e7e4e689e76174b51ad1df2797c0",
+      "base": "main",
+      "metadata": {
+        "Task": [
+          "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE"
+        ],
+        "Class": [
+          "EXPENSIVE"
+        ],
+        "Lifecycle": [
+          "IN_PROGRESS"
+        ],
+        "Primary-Artifact": [
+          "02_REGISTRY/research/MEMO_A4D_JOINT_RESPONSE_DECOUPLING_MICROSTRUCTURE.md"
+        ]
+      }
+    },
+    {
+      "number": 323,
+      "url": "https://github.com/gvakhrushev/d0_15/pull/323",
+      "draft": false,
+      "head": "2e183cd64a3fe65bcb55dff3a4ff9cf94c72b990",
+      "base": "main",
+      "metadata": {
+        "Task": [
+          "CONTROL-PLANE"
+        ],
+        "Class": [
+          "CONTROL"
+        ],
+        "Lifecycle": [
+          "REVIEW"
+        ],
+        "Primary-Artifact": [
+          "02_REGISTRY/research/D0_STRATEGY_HANDOFF_INTAKE_2026-10-15.md"
+        ]
+      }
+    },
+    {
+      "number": 322,
+      "url": "https://github.com/gvakhrushev/d0_15/pull/322",
+      "draft": false,
+      "head": "e59050d347819d2bbbe9f1423bf109b9ed9f9440",
+      "base": "main",
+      "metadata": {
+        "Task": [
+          "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE"
+        ],
+        "Class": [
+          "CONTROL"
+        ],
+        "Lifecycle": [
+          "REVIEW"
+        ],
+        "Primary-Artifact": [
+          "02_REGISTRY/research/CONTROL_A4D_NATIVE_VARIATIONAL_CHECKPOINT.md"
+        ]
+      }
+    },
+    {
+      "number": 317,
+      "url": "https://github.com/gvakhrushev/d0_15/pull/317",
+      "draft": true,
+      "head": "745bb0739b105e21c28d4dc5d4675726fce3deae",
+      "base": "main",
+      "metadata": {
+        "Task": [
+          "EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION"
+        ],
+        "Class": [
+          "EXPENSIVE"
+        ],
+        "Lifecycle": [
+          "IN_PROGRESS"
+        ],
+        "Primary-Artifact": [
+          "02_REGISTRY/research/A4D_RESONANCE_DIVISOR_STRATIFICATION.md"
+        ]
+      }
+    },
+    {
+      "number": 202,
+      "url": "https://github.com/gvakhrushev/d0_15/pull/202",
+      "draft": true,
+      "head": "224ccb2c66ed4e64cb29c24f2845eb383f2ae8f0",
+      "base": "main",
+      "metadata": {
+        "Task": [
+          "EXP-A4D-RESOLVED-CURVED-STATIONARY-CLOSURE"
+        ],
+        "Class": [
+          "EXPENSIVE"
+        ],
+        "Lifecycle": [
+          "IN_PROGRESS"
+        ],
+        "Primary-Artifact": [
+          "02_REGISTRY/research/MEMO_A4D_RESOLVED_CURVED_STATIONARY_CLOSURE.md"
+        ]
+      }
+    }
+  ],
+  "live_snapshot_note": "PR heads can advance during analysis; graph measurements use the explicit pinned refs. The PR snapshot is a separate observation.",
+  "code_dependency_selection": {
+    "ref": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+    "base": "bba70fe5015e2a9be33c034c5b067b2fb2d6a400",
+    "entrypoints": 75,
+    "selected": 1,
+    "unselected": 74,
+    "selected_reasons": {
+      "unknown-dependency": 1
+    },
+    "provenance_ok": true,
+    "provenance_entries": 69,
+    "provenance_status_counts": {
+      "unpinned": 54,
+      "match": 15
+    },
+    "ran": false,
+    "scientific_replay": false,
+    "report_sha256": "a67804e207827ad3e42f8c08c4b7e288c7f5f0ef3ef909fe8d4a9de839eeb5fe"
+  },
+  "request": {
+    "path": "/Users/grigorijvahrusev/.codex/attachments/ba714e9a-556c-4f9b-8e4b-fb75e5e5d437/Вставленный текст.txt",
+    "sha256": "14dd123cce3920a450ff54f103109ddc8916201c93d68705da17d888cab11ab5"
+  },
+  "governance_changed_paths": {
+    "pr322": [
+      "00_WORK/STATUS.md",
+      "00_WORK/tasks/CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE.md",
+      "02_REGISTRY/research/A4D_NATIVE_GRAVITY_DEPENDENCIES.json"
+    ],
+    "pr323": [
+      ".github/workflows/handoff.yml",
+      "02_REGISTRY/research/sources/d0_record_geometry_2026-10-15/expanded/D0_joint_ward_resonance_git_intake_2026-10-15/OFFLINE_DEPENDENCY/02_REGISTRY/research/sources/d0_full4d_intake_2026-10-15/restore.py"
+    ]
+  }
+}
