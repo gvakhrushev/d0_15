@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "placement_claimed": false,
+  "U_derived": false,
+  "V_derived": false,
+  "L": 8,
+  "theta0": "12/5",
+  "pi_enclosure_open": {
+    "lo": "1979/630",
+    "hi": "22/7",
+    "strict": true
+  },
+  "exp_i_theta_equals_1": false,
+  "exp_i_theta_is_L8_character": false,
+  "eighth_root_separations": [
+    {
+      "k": 0,
+      "separated": true,
+      "reason": "theta != 0"
+    },
+    {
+      "k": 1,
+      "pi_candidate": "48/5",
+      "separated": true
+    },
+    {
+      "k": 2,
+      "pi_candidate": "24/5",
+      "separated": true
+    },
+    {
+      "k": 3,
+      "pi_candidate": "16/5",
+      "separated": true
+    },
+    {
+      "k": 4,
+      "pi_candidate": "12/5",
+      "separated": true
+    },
+    {
+      "k": 5,
+      "pi_candidate": "48/25",
+      "separated": true
+    },
+    {
+      "k": 6,
+      "pi_candidate": "8/5",
+      "separated": true
+    },
+    {
+      "k": 7,
+      "pi_candidate": "48/35",
+      "separated": true
+    }
+  ],
+  "flat_kernel": "constants, simple, eigenvalue 0",
+  "flat_first_shell_modes": [
+    1,
+    7
+  ],
+  "substitutions": {
+    "S_gibbs": {
+      "kind": "owned diagnostic, replayed",
+      "orbit": [
+        0,
+        0,
+        0,
+        7
+      ],
+      "gap_gt_7": true,
+      "orbits": 330,
+      "modes": 4096,
+      "spectral_bloch_tuple": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "spectral_tuple_equals_orbit": false,
+      "kernel_property_broken": "exact support",
+      "preparation_changes": true,
+      "note": "The orbit is an exposed face of the V-moment polytope. It is not the kernel and not the spectral ground tuple of the Bloch defect."
+    },
+    "S_seam": {
+      "kind": "seam-local holonomy on one role",
+      "lambda_min": "0.08932702174878796071537954",
+      "residual": "2.100343757822944394046562e-51",
+      "kernel_nontrivial": false,
+      "rayleigh_on_constant": "0.4343484288853113749022056",
+      "ground_mass_on_flat_shell": "0.2859052414046186110763319",
+      "ground_mass_on_constants": "0.6078066026129501775602888",
+      "R_ground": "5.716929391922429485784291",
+      "ground_price_equals_bloch_ground_price": true,
+      "spectrum_distance_to_bloch": "1.069105884036878258456215e-50",
+      "limit_projector_equals_flat_first_shell": false,
+      "kernel_property_broken": "nontrivial exact annihilation",
+      "preparation_changes": true,
+      "note": "The defect spectrum matches the uniform Bloch spectrum because both shifts are single L-cycles with weight product h. The ground vector does not. Equal price is not equal preparation."
+    },
+    "S_bloch_one": {
+      "kind": "uniform per-step phase on one role",
+      "minimizing_fourier_index": 0,
+      "lambda_min": "0.08932702174878796071537954",
+      "kernel_nontrivial": false,
+      "ground_is_constant": true,
+      "ground_in_flat_first_shell": false,
+      "rayleigh_on_constant": "0.08932702174878796071537954",
+      "constant_price_differs_from_seam": true,
+      "R_ground": "5.716929391922429485784291",
+      "kernel_property_broken": "exact annihilation of the phase-constant sector",
+      "preparation_changes": true,
+      "index_is_not_a_placement": true
+    },
+    "S_bloch_four": {
+      "kind": "same uniform phase on all four roles",
+      "spectral_tuple": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "equals_diagnostic_orbit": false,
+      "equals_flat_first_shell_tuple": false,
+      "kernel_property_broken": "joint kernel equals the phase-constant sector",
+      "preparation_changes": true,
+      "tuple_is_not_a_placement": true
+    },
+    "S_eigen": {
+      "kind": "flat cycle, defect against exp(i*12/5)",
+      "minimizing_fourier_index": 3,
+      "lambda_min": "0.001918615853778256426162636",
+      "kernel_nontrivial": false,
+      "ground_in_flat_kernel_or_shell": false,
+      "R_ground": "0.1227914146418084112744087",
+      "kernel_property_broken": "exact annihilation",
+      "preparation_changes": true,
+      "index_is_not_a_placement": true
+    },
+    "S_snap": {
+      "kind": "nearest 8th root used as the defect target",
+      "snapped_index": 3,
+      "kernel_is_phase_constant": false,
+      "kernel_mode": 3,
+      "new_positive_shell": [
+        2,
+        4
+      ],
+      "old_shell_rayleigh_by_mode": {
+        "1": "2.0",
+        "7": "4.0"
+      },
+      "old_shell_is_one_price_level": false,
+      "new_shell_rayleigh": "0.5857864376269049511983113",
+      "kernel_property_broken": "phase-constancy",
+      "preparation_changes": true,
+      "snap_is_not_a_placement": true
+    },
+    "S_phase": {
+      "kind": "global phase of the state",
+      "rayleigh_difference": "0",
+      "kernel_changes": false,
+      "preparation_changes": false,
+      "kernel_property_broken": null,
+      "rejection": "inert: the kernel is not a state-phase"
+    },
+    "S_price": {
+      "R_kernel": "0",
+      "R_first_shell": "128 - 64*sqrt(2)",
+      "theta0": "12/5",
+      "shell_minus_theta_numerator_square_gap": 189584,
+      "shell_exceeds_theta0": true,
+      "kernel_equals_theta0": false,
+      "kind": "replace the quadratic value by 12/5",
+      "preparation_state_changes": false,
+      "kernel_property_broken": "zero locus of R",
+      "rejection": "neither the kernel value 0 nor the first-shell value equals 12/5"
+    },
+    "S_rename": {
+      "kind": "keep the flat defect and call the angle placed",
+      "flat_kernel_nontrivial": true,
+      "theta_defect_kernel_nontrivial": false,
+      "preparation_changes": false,
+      "kernel_property_broken": null,
+      "rejection": "the history still excludes ker(K_0), which is not the empty theta-eigenvalue kernel"
+    }
+  },
+  "necessary_kernel_property": {
+    "name": "nontrivial exact annihilation by the same defect the preparation diagonalizes: the kernel is the phase-constant sector",
+    "sufficient_for_placement": false,
+    "scope": "L=8 named substitutions above; not a universal quantifier over all operators",
+    "reopening_hook": "A defect whose kernel is trivial or nonconstant, but whose kernel-excluding history nevertheless returns the flat first-shell projector and the flat shell price, would reopen the claim that every loss of this property changes the preparation."
+  },
+  "mutations": {
+    "seam_holonomy_1_equals_flat_shift": true,
+    "theta_0_does_not_isolate_orbit_0007": true
+  }
+}
