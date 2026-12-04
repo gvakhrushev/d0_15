@@ -1,0 +1,14 @@
+{
+  "document": "/Users/grigorijvahrusev/Downloads/d0_15/output/theory_handoff_2026-10-07/D0_THEORY_TASK_2026-10-07.md",
+  "package": "/Users/grigorijvahrusev/Downloads/d0_15/output/theory_handoff_2026-10-07/D0_THEORY_PACKAGE_2026-10-07.zip",
+  "package_bytes": 11537396,
+  "cloud_package": "/Users/grigorijvahrusev/Downloads/d0_15/output/theory_handoff_2026-10-07/D0_THEORY_PACKAGE_2026-10-07.tar.xz",
+  "cloud_package_bytes": 8105564,
+  "package_sha256": "61d6b0a2e24499126fd21e93eb519da326824c14e5332bf48c4ef56fc738c51e",
+  "published_files": 2400,
+  "payload_files": 2422,
+  "zip_entries": 2424,
+  "source_head": "c9668dca8a900310cf49dbf56a8bcd8f51d872ab",
+  "control_head": "c0d85860d2fc9600b99821ba873b1f2b298d9b3c",
+  "page_creation_idempotency_key": "fee89d80-5d0e-4790-aedc-2d5a34f78d96"
+}
