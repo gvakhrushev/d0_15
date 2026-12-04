@@ -1,0 +1,5295 @@
+{
+  "schema": "d0-lean-declaration-inventory-v1",
+  "snapshot_commit": "e063c098ce6b62a496b7226e664fb1bae25deab3",
+  "worktree_dirty": true,
+  "lean_source_digest": "6901e9eadb25230df7bac4f3814c2caf0159c043ad5e3c72226c6fdb6e467e65",
+  "collector_sha256": "142a35835287d16180542f7a8acd3983d1e9ff0d51c10bbbfd4fceb87a8d5ae8",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "public_import_root": "D0.Geometry.ArchiveWeightedHodgeDirac",
+  "inventory_mode": "owning_module_enumeration",
+  "requested_modules": [
+    "D0.Algebra.FiniteHermitianAdjoint",
+    "D0.Geometry.ArchiveWeightedHodgeDirac"
+  ],
+  "module_prefix": null,
+  "declarations": [
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "A",
+          "type": "(ι → K) →ₗ[K] ι → K"
+        }
+      ],
+      "conclusion_whnf": "(ι → K) →ₗ[K] ι → K",
+      "declaration_kind": "definition",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 15,
+            "line": 41
+          },
+          "start": {
+            "column": 0,
+            "line": 30
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 26,
+            "line": 32
+          },
+          "start": {
+            "column": 4,
+            "line": 32
+          }
+        }
+      },
+      "elaborated_type": "{ι : Type u_1} →\n  {K : Type u_2} →\n    [Fintype ι] → [DecidableEq ι] → [inst : Field K] → [StarRing K] → ((ι → K) →ₗ[K] ι → K) → (ι → K) →ₗ[K] ι → K",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianAdjoint",
+      "proof_dependencies": [
+        "AddCommMagma.toAdd",
+        "AddCommMonoid.toAddCommSemigroup",
+        "AddCommMonoid.toAddMonoid",
+        "AddCommSemigroup.toAddCommMagma",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddHom.mk",
+        "AddMonoidWithOne.toOne",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint._proof_1",
+        "D0.Algebra.finiteHermitianAdjoint._proof_2",
+        "DFunLike.coe",
+        "DecidableEq",
+        "Distrib.toMul",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Finset.sum",
+        "Finset.univ",
+        "Fintype",
+        "HMul.hMul",
+        "InvolutiveStar.toStar",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "LinearMap.mk",
+        "MulZeroClass.toZero",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.single",
+        "Ring.toAddGroupWithOne",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "instDistribOfSemiring",
+        "instHMul",
+        "instMulZeroClassOfSemiring"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "DecidableEq",
+        "DivisionSemiring.toSemiring",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "LinearMap",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "A",
+          "type": "(ι → K) →ₗ[K] ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "z",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "(fun i => ∑ j, star (A (Pi.single i 1) j) * (y + z) j) =\n  (fun i => ∑ j, star (A (Pi.single i 1) j) * y j) + fun i => ∑ j, star (A (Pi.single i 1) j) * z j",
+      "declaration_kind": "theorem",
+      "declaration_ranges": null,
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : StarRing K]\n  (A : (ι → K) →ₗ[K] ι → K) (y z : ι → K),\n  (fun i => ∑ j, star (A (Pi.single i 1) j) * (y + z) j) =\n    (fun i => ∑ j, star (A (Pi.single i 1) j) * y j) + fun i => ∑ j, star (A (Pi.single i 1) j) * z j",
+      "exists": true,
+      "internal_name": true,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianAdjoint._proof_1",
+      "proof_dependencies": [
+        "AddCommMagma.toAdd",
+        "AddCommMonoid.toAddCommSemigroup",
+        "AddCommMonoid.toAddMonoid",
+        "AddCommSemigroup.toAddCommMagma",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoid.toAddSemigroup",
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidWithOne.toOne",
+        "AddSemigroup.toAdd",
+        "AddZero.toAdd",
+        "AddZeroClass.toAddZero",
+        "CommRing.toNonUnitalCommRing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "Distrib.leftDistribClass",
+        "Distrib.toMul",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.refl",
+        "Eq.trans",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Finset",
+        "Finset.instSetLike",
+        "Finset.sum",
+        "Finset.sum_add_distrib",
+        "Finset.sum_congr",
+        "Finset.univ",
+        "Fintype",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "InvolutiveStar.toStar",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Membership.mem",
+        "MulZeroClass.toZero",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.single",
+        "Ring.toAddGroupWithOne",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "SetLike.instMembership",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "True",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "funext",
+        "instDistribOfSemiring",
+        "instHAdd",
+        "instHMul",
+        "instMulZeroClassOfSemiring",
+        "mul_add",
+        "of_eq_true"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "AddCommMagma.toAdd",
+        "AddCommMonoid.toAddCommSemigroup",
+        "AddCommMonoid.toAddMonoid",
+        "AddCommSemigroup.toAddCommMagma",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoidWithOne.toOne",
+        "CommRing.toNonUnitalCommRing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "Distrib.toMul",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Finset.sum",
+        "Finset.univ",
+        "Fintype",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "InvolutiveStar.toStar",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "MulZeroClass.toZero",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.single",
+        "Ring.toAddGroupWithOne",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "instDistribOfSemiring",
+        "instHAdd",
+        "instHMul",
+        "instMulZeroClassOfSemiring"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3686370394._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "A",
+          "type": "(ι → K) →ₗ[K] ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "c",
+          "type": "K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "(fun i => ∑ j, star (A (Pi.single i 1) j) * (c • y) j) =\n  (RingHom.id K) c • fun i => ∑ j, star (A (Pi.single i 1) j) * y j",
+      "declaration_kind": "theorem",
+      "declaration_ranges": null,
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : StarRing K]\n  (A : (ι → K) →ₗ[K] ι → K) (c : K) (y : ι → K),\n  (fun i => ∑ j, star (A (Pi.single i 1) j) * (c • y) j) =\n    (RingHom.id K) c • fun i => ∑ j, star (A (Pi.single i 1) j) * y j",
+      "exists": true,
+      "internal_name": true,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianAdjoint._proof_2",
+      "proof_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidWithOne.toOne",
+        "AddZero.toZero",
+        "AddZeroClass.toAddZero",
+        "CommMagma.toMul",
+        "CommRing.toNonUnitalCommRing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "Distrib.toMul",
+        "DistribMulAction.toDistribSMul",
+        "DistribSMul.toSMulZeroClass",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.refl",
+        "Eq.trans",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Finset",
+        "Finset.instSetLike",
+        "Finset.mul_sum",
+        "Finset.sum",
+        "Finset.sum_congr",
+        "Finset.univ",
+        "Fintype",
+        "HMul.hMul",
+        "HSMul.hSMul",
+        "InvolutiveStar.toStar",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Membership.mem",
+        "Module.toDistribMulAction",
+        "MulZeroClass.toZero",
+        "NonUnitalCommRing.toNonUnitalCommSemiring",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalCommSemiring.toNonUnitalSemiring",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocCommSemiring.toCommMagma",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "NonUnitalNonAssocSemiring.toDistrib",
+        "NonUnitalSemiring.toSemigroupWithZero",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.single",
+        "Ring.toAddGroupWithOne",
+        "RingHom",
+        "RingHom.id",
+        "RingHom.instFunLike",
+        "SMulZeroClass.toSMul",
+        "Semifield.toDivisionSemiring",
+        "Semigroup.toMul",
+        "SemigroupWithZero.toSemigroup",
+        "Semiring.toModule",
+        "Semiring.toMonoid",
+        "Semiring.toNonAssocSemiring",
+        "SetLike.instMembership",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "True",
+        "congr",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "funext",
+        "instDistribOfSemiring",
+        "instHMul",
+        "instHSMul",
+        "instMulZeroClassOfSemiring",
+        "mul_assoc",
+        "mul_comm",
+        "of_eq_true"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidWithOne.toOne",
+        "AddZero.toZero",
+        "AddZeroClass.toAddZero",
+        "CommRing.toNonUnitalCommRing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "Distrib.toMul",
+        "DistribMulAction.toDistribSMul",
+        "DistribSMul.toSMulZeroClass",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Finset.sum",
+        "Finset.univ",
+        "Fintype",
+        "HMul.hMul",
+        "HSMul.hSMul",
+        "InvolutiveStar.toStar",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Module.toDistribMulAction",
+        "MulZeroClass.toZero",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.single",
+        "Ring.toAddGroupWithOne",
+        "RingHom",
+        "RingHom.id",
+        "RingHom.instFunLike",
+        "SMulZeroClass.toSMul",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toMonoid",
+        "Semiring.toNonAssocSemiring",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "instDistribOfSemiring",
+        "instHMul",
+        "instHSMul",
+        "instMulZeroClassOfSemiring"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1542203872._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1542203872._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1542203872._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1542203872._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "A",
+          "type": "(ι → K) →ₗ[K] ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "B",
+          "type": "(ι → K) →ₗ[K] ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": true,
+          "name": "hB",
+          "type": "∀ (x y : ι → K), D0.Algebra.finiteHermitianPairing (A x) y = D0.Algebra.finiteHermitianPairing x (B y)"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteHermitianAdjoint A = B",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 61,
+            "line": 176
+          },
+          "start": {
+            "column": 0,
+            "line": 165
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 37,
+            "line": 166
+          },
+          "start": {
+            "column": 8,
+            "line": 166
+          }
+        }
+      },
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : StarRing K]\n  (A B : (ι → K) →ₗ[K] ι → K),\n  (∀ (x y : ι → K), D0.Algebra.finiteHermitianPairing (A x) y = D0.Algebra.finiteHermitianPairing x (B y)) →\n    D0.Algebra.finiteHermitianAdjoint A = B",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianAdjoint_unique",
+      "proof_dependencies": [
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoidWithOne.toOne",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteHermitianPairing",
+        "D0.Algebra.finiteHermitianPairing_adjoint",
+        "D0.Algebra.finiteHermitianPairing_single_left",
+        "DFunLike.coe",
+        "DecidableEq",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.mp",
+        "Eq.symm",
+        "Eq.trans",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Fintype",
+        "LinearMap",
+        "LinearMap.ext",
+        "LinearMap.instFunLike",
+        "MulZeroClass.toZero",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.single",
+        "Ring.toAddGroupWithOne",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing",
+        "congr",
+        "congrArg",
+        "funext",
+        "instMulZeroClassOfSemiring"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteHermitianPairing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2301540504._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2301540504._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2301540504._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2301540504._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "A",
+          "type": "(ι → K) →ₗ[K] ι → K"
+        }
+      ],
+      "conclusion_whnf": "(ι → K) →ₗ[K] ι → K",
+      "declaration_kind": "definition",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 30,
+            "line": 142
+          },
+          "start": {
+            "column": 0,
+            "line": 139
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 43,
+            "line": 140
+          },
+          "start": {
+            "column": 18,
+            "line": 140
+          }
+        }
+      },
+      "elaborated_type": "{ι : Type u_1} →\n  {K : Type u_2} →\n    [Fintype ι] → [DecidableEq ι] → [inst : Field K] → [StarRing K] → ((ι → K) →ₗ[K] ι → K) → (ι → K) →ₗ[K] ι → K",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianHodgeDirac",
+      "proof_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "DecidableEq",
+        "DivisionSemiring.toSemiring",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "HAdd.hAdd",
+        "LinearMap",
+        "LinearMap.instAdd",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing",
+        "instHAdd"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "DecidableEq",
+        "DivisionSemiring.toSemiring",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "LinearMap",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1173896712._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1173896712._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1173896712._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1173896712._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "A",
+          "type": "(ι → K) →ₗ[K] ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteHermitianPairing ((D0.Algebra.finiteHermitianHodgeDirac A) x) y =\n  D0.Algebra.finiteHermitianPairing x ((D0.Algebra.finiteHermitianHodgeDirac A) y)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 14,
+            "line": 163
+          },
+          "start": {
+            "column": 0,
+            "line": 144
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 54,
+            "line": 146
+          },
+          "start": {
+            "column": 8,
+            "line": 146
+          }
+        }
+      },
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : StarRing K]\n  (A : (ι → K) →ₗ[K] ι → K) (x y : ι → K),\n  D0.Algebra.finiteHermitianPairing ((D0.Algebra.finiteHermitianHodgeDirac A) x) y =\n    D0.Algebra.finiteHermitianPairing x ((D0.Algebra.finiteHermitianHodgeDirac A) y)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianHodgeDirac_pairing_self_adjoint",
+      "proof_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteHermitianHodgeDirac",
+        "D0.Algebra.finiteHermitianHodgeDirac_pairing_self_adjoint._abel_1_1",
+        "D0.Algebra.finiteHermitianPairing",
+        "D0.Algebra.finiteHermitianPairing_add_left",
+        "D0.Algebra.finiteHermitianPairing_add_right",
+        "D0.Algebra.finiteHermitianPairing_adjoint",
+        "D0.Algebra.finiteHermitianPairing_adjoint_right",
+        "DFunLike.coe",
+        "DecidableEq",
+        "Distrib.toAdd",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.mpr",
+        "Eq.refl",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "HAdd.hAdd",
+        "LinearMap",
+        "LinearMap.instAdd",
+        "LinearMap.instFunLike",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instAdd",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing",
+        "Trans.trans",
+        "congrArg",
+        "id",
+        "instDistribOfSemiring",
+        "instHAdd",
+        "instTransEq"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianHodgeDirac",
+        "D0.Algebra.finiteHermitianPairing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1173896712._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1173896712._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1173896712._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.1173896712._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "A",
+          "type": "(ι → K) →ₗ[K] ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteHermitianPairing x ((D0.Algebra.finiteHermitianAdjoint A) y) +\n    D0.Algebra.finiteHermitianPairing x (A y) =\n  D0.Algebra.finiteHermitianPairing x (A y) +\n    D0.Algebra.finiteHermitianPairing x ((D0.Algebra.finiteHermitianAdjoint A) y)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": null,
+      "elaborated_type": "∀ {ι : Type u_2} {K : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : StarRing K]\n  (A : (ι → K) →ₗ[K] ι → K) (x y : ι → K),\n  D0.Algebra.finiteHermitianPairing x ((D0.Algebra.finiteHermitianAdjoint A) y) +\n      D0.Algebra.finiteHermitianPairing x (A y) =\n    D0.Algebra.finiteHermitianPairing x (A y) +\n      D0.Algebra.finiteHermitianPairing x ((D0.Algebra.finiteHermitianAdjoint A) y)",
+      "exists": true,
+      "internal_name": true,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianHodgeDirac_pairing_self_adjoint._abel_1_1",
+      "proof_dependencies": [
+        "AddCommGroup.toAddCommMonoid",
+        "AddCommMagma.toAdd",
+        "AddCommMonoid.toAddCommSemigroup",
+        "AddCommSemigroup.toAddCommMagma",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidWithOne.toAddMonoid",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteHermitianPairing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq.symm",
+        "Eq.trans",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Fintype",
+        "HAdd.hAdd",
+        "Int",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Mathlib.Tactic.Abel.const_add_termg",
+        "Mathlib.Tactic.Abel.subst_into_addg",
+        "Mathlib.Tactic.Abel.term_add_constg",
+        "Mathlib.Tactic.Abel.term_atomg",
+        "Mathlib.Tactic.Abel.termg",
+        "MulZeroClass.toZero",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Ring.toAddCommGroup",
+        "Ring.toAddGroupWithOne",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing",
+        "Zero.toOfNat0",
+        "add_zero",
+        "instHAdd",
+        "instMulZeroClassOfSemiring",
+        "instOfNat",
+        "zero_add"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteHermitianPairing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "Distrib.toAdd",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "HAdd.hAdd",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing",
+        "instDistribOfSemiring",
+        "instHAdd"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2029090141._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2029090141._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2029090141._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "K",
+      "declaration_kind": "definition",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 23,
+            "line": 22
+          },
+          "start": {
+            "column": 0,
+            "line": 20
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 26,
+            "line": 21
+          },
+          "start": {
+            "column": 4,
+            "line": 21
+          }
+        }
+      },
+      "elaborated_type": "{ι : Type u_1} → {K : Type u_2} → [Fintype ι] → [inst : Field K] → [StarRing K] → (ι → K) → (ι → K) → K",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianPairing",
+      "proof_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "CommRing.toNonUnitalCommRing",
+        "Distrib.toMul",
+        "DivisionSemiring.toSemiring",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Finset.sum",
+        "Finset.univ",
+        "Fintype",
+        "HMul.hMul",
+        "InvolutiveStar.toStar",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Semifield.toDivisionSemiring",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "instDistribOfSemiring",
+        "instHMul"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "Field",
+        "Field.toCommRing",
+        "Fintype",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "StarRing"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2029090141._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2029090141._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2029090141._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteHermitianPairing x y = ∑ i, star (x i) * y i",
+      "declaration_kind": "theorem",
+      "declaration_ranges": null,
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : StarRing K] (x y : ι → K),\n  D0.Algebra.finiteHermitianPairing x y = ∑ i, star (x i) * y i",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianPairing.eq_1",
+      "proof_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianPairing",
+        "Eq.refl",
+        "Field",
+        "Field.toCommRing",
+        "Fintype",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "StarRing"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianPairing",
+        "Distrib.toMul",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Finset.sum",
+        "Finset.univ",
+        "Fintype",
+        "HMul.hMul",
+        "InvolutiveStar.toStar",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Semifield.toDivisionSemiring",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "instDistribOfSemiring",
+        "instHMul"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2809781011._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2809781011._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2809781011._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "z",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteHermitianPairing (x + y) z =\n  D0.Algebra.finiteHermitianPairing x z + D0.Algebra.finiteHermitianPairing y z",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 36,
+            "line": 130
+          },
+          "start": {
+            "column": 0,
+            "line": 124
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 39,
+            "line": 126
+          },
+          "start": {
+            "column": 8,
+            "line": 126
+          }
+        }
+      },
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : StarRing K] (x y z : ι → K),\n  D0.Algebra.finiteHermitianPairing (x + y) z =\n    D0.Algebra.finiteHermitianPairing x z + D0.Algebra.finiteHermitianPairing y z",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianPairing_add_left",
+      "proof_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoid.toAddSemigroup",
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidWithOne.toAddMonoid",
+        "AddSemigroup.toAdd",
+        "AddZero.toAdd",
+        "AddZeroClass.toAddZero",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianPairing",
+        "Distrib.rightDistribClass",
+        "Distrib.toAdd",
+        "Distrib.toMul",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.refl",
+        "Eq.trans",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Finset",
+        "Finset.instSetLike",
+        "Finset.sum",
+        "Finset.sum_add_distrib",
+        "Finset.sum_congr",
+        "Finset.univ",
+        "Fintype",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "InvolutiveStar.toStar",
+        "Membership.mem",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.instAdd",
+        "Ring.toAddGroupWithOne",
+        "Semifield.toDivisionSemiring",
+        "SetLike.instMembership",
+        "Star.star",
+        "StarAddMonoid.star_add",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "True",
+        "add_mul",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "instDistribOfSemiring",
+        "instHAdd",
+        "instHMul",
+        "of_eq_true"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianPairing",
+        "Distrib.toAdd",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "HAdd.hAdd",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "Pi.instAdd",
+        "Semifield.toDivisionSemiring",
+        "StarRing",
+        "instDistribOfSemiring",
+        "instHAdd"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3083870288._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3083870288._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3083870288._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "z",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteHermitianPairing x (y + z) =\n  D0.Algebra.finiteHermitianPairing x y + D0.Algebra.finiteHermitianPairing x z",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 78,
+            "line": 137
+          },
+          "start": {
+            "column": 0,
+            "line": 133
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 40,
+            "line": 134
+          },
+          "start": {
+            "column": 8,
+            "line": 134
+          }
+        }
+      },
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : StarRing K] (x y z : ι → K),\n  D0.Algebra.finiteHermitianPairing x (y + z) =\n    D0.Algebra.finiteHermitianPairing x y + D0.Algebra.finiteHermitianPairing x z",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianPairing_add_right",
+      "proof_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "AddMonoid.toAddZeroClass",
+        "AddZero.toAdd",
+        "AddZeroClass.toAddZero",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianPairing",
+        "Distrib.leftDistribClass",
+        "Distrib.toAdd",
+        "Distrib.toMul",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.refl",
+        "Eq.trans",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Finset",
+        "Finset.instSetLike",
+        "Finset.sum",
+        "Finset.sum_add_distrib",
+        "Finset.sum_congr",
+        "Finset.univ",
+        "Fintype",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "InvolutiveStar.toStar",
+        "Membership.mem",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.instAdd",
+        "Semifield.toDivisionSemiring",
+        "SetLike.instMembership",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "True",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "instDistribOfSemiring",
+        "instHAdd",
+        "instHMul",
+        "mul_add",
+        "of_eq_true"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianPairing",
+        "Distrib.toAdd",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "HAdd.hAdd",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "Pi.instAdd",
+        "Semifield.toDivisionSemiring",
+        "StarRing",
+        "instDistribOfSemiring",
+        "instHAdd"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3336599272._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3336599272._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3336599272._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.3336599272._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "A",
+          "type": "(ι → K) →ₗ[K] ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteHermitianPairing (A x) y =\n  D0.Algebra.finiteHermitianPairing x ((D0.Algebra.finiteHermitianAdjoint A) y)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 33,
+            "line": 108
+          },
+          "start": {
+            "column": 0,
+            "line": 67
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 38,
+            "line": 69
+          },
+          "start": {
+            "column": 8,
+            "line": 69
+          }
+        }
+      },
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : StarRing K]\n  (A : (ι → K) →ₗ[K] ι → K) (x y : ι → K),\n  D0.Algebra.finiteHermitianPairing (A x) y =\n    D0.Algebra.finiteHermitianPairing x ((D0.Algebra.finiteHermitianAdjoint A) y)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianPairing_adjoint",
+      "proof_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "AddCommMonoidWithOne.toAddMonoidWithOne",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoidWithOne.toOne",
+        "CommRing.toNonUnitalCommRing",
+        "CommSemiring.toSemiring",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteHermitianPairing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "Distrib.toAdd",
+        "Distrib.toMul",
+        "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.mpr",
+        "Eq.refl",
+        "Eq.symm",
+        "Eq.trans",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Finset",
+        "Finset.instSetLike",
+        "Finset.mul_sum",
+        "Finset.sum",
+        "Finset.sum_apply",
+        "Finset.sum_comm",
+        "Finset.sum_congr",
+        "Finset.sum_mul",
+        "Finset.univ",
+        "Fintype",
+        "Function.hasSMul",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSMul.hSMul",
+        "InvolutiveStar.toStar",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "LinearMap.semilinearMapClass",
+        "Mathlib.Meta.NormNum.IsNat.of_raw",
+        "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+        "Mathlib.Meta.NormNum.isNat_mul",
+        "Mathlib.Tactic.Ring.Common.add_mul",
+        "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+        "Mathlib.Tactic.Ring.Common.atom_pf",
+        "Mathlib.Tactic.Ring.Common.mul_add",
+        "Mathlib.Tactic.Ring.Common.mul_congr",
+        "Mathlib.Tactic.Ring.Common.mul_pf_left",
+        "Mathlib.Tactic.Ring.Common.mul_pf_right",
+        "Mathlib.Tactic.Ring.Common.mul_zero",
+        "Mathlib.Tactic.Ring.Common.zero_mul",
+        "Mathlib.Tactic.Ring.of_eq",
+        "Membership.mem",
+        "Module.toDistribMulAction",
+        "Monoid.toPow",
+        "MulZeroClass.toZero",
+        "Nat",
+        "Nat.instCommSemiring",
+        "Nat.rawCast",
+        "NonAssocSemiring.toAddCommMonoidWithOne",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "NonUnitalNonAssocSemiring.toDistrib",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.single",
+        "Ring.toAddGroupWithOne",
+        "RingHom",
+        "RingHom.id",
+        "RingHom.instFunLike",
+        "Semifield.toCommSemiring",
+        "Semifield.toDivisionSemiring",
+        "SemilinearMapClass.distribMulActionSemiHomClass",
+        "SemilinearMapClass.toMulActionSemiHomClass",
+        "Semiring.toModule",
+        "Semiring.toMonoid",
+        "Semiring.toNonAssocSemiring",
+        "SetLike.instMembership",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarMul.star_mul",
+        "StarMul.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "StarRing.toStarMul",
+        "Trans.trans",
+        "True",
+        "Zero.toOfNat0",
+        "_private.D0.Algebra.FiniteHermitianAdjoint.0.D0.Algebra.pi_eq_sum_single",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "id",
+        "instDistribOfSemiring",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSMul",
+        "instMulZeroClassOfSemiring",
+        "instSMulOfMul",
+        "instTransEq",
+        "map_smul",
+        "map_sum",
+        "of_eq_true",
+        "rfl",
+        "star_sum"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteHermitianPairing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2211820751._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2211820751._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2211820751._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.2211820751._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "A",
+          "type": "(ι → K) →ₗ[K] ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteHermitianPairing ((D0.Algebra.finiteHermitianAdjoint A) x) y =\n  D0.Algebra.finiteHermitianPairing x (A y)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 77,
+            "line": 121
+          },
+          "start": {
+            "column": 0,
+            "line": 110
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 44,
+            "line": 111
+          },
+          "start": {
+            "column": 8,
+            "line": 111
+          }
+        }
+      },
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : StarRing K]\n  (A : (ι → K) →ₗ[K] ι → K) (x y : ι → K),\n  D0.Algebra.finiteHermitianPairing ((D0.Algebra.finiteHermitianAdjoint A) x) y =\n    D0.Algebra.finiteHermitianPairing x (A y)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianPairing_adjoint_right",
+      "proof_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteHermitianPairing",
+        "D0.Algebra.finiteHermitianPairing_adjoint",
+        "D0.Algebra.finiteHermitianPairing_conj",
+        "DFunLike.coe",
+        "DecidableEq",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.symm",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "InvolutiveStar.toStar",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "Trans.trans",
+        "congrArg",
+        "instTransEq"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteHermitianPairing",
+        "DFunLike.coe",
+        "DecidableEq",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fintype",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "StarRing"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.215555540._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.215555540._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.215555540._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "ι → K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "y",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "star (D0.Algebra.finiteHermitianPairing x y) = D0.Algebra.finiteHermitianPairing y x",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 51,
+            "line": 28
+          },
+          "start": {
+            "column": 0,
+            "line": 25
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 35,
+            "line": 26
+          },
+          "start": {
+            "column": 8,
+            "line": 26
+          }
+        }
+      },
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : StarRing K] (x y : ι → K),\n  star (D0.Algebra.finiteHermitianPairing x y) = D0.Algebra.finiteHermitianPairing y x",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianPairing_conj",
+      "proof_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianPairing",
+        "Distrib.toMul",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.refl",
+        "Eq.trans",
+        "Field",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Finset",
+        "Finset.instSetLike",
+        "Finset.sum",
+        "Finset.sum_congr",
+        "Finset.univ",
+        "Fintype",
+        "HMul.hMul",
+        "InvolutiveStar.toStar",
+        "Membership.mem",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Semifield.toDivisionSemiring",
+        "SetLike.instMembership",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarMul.star_mul",
+        "StarMul.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "StarRing.toStarMul",
+        "True",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "instDistribOfSemiring",
+        "instHMul",
+        "of_eq_true",
+        "star_star",
+        "star_sum"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianPairing",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Fintype",
+        "InvolutiveStar.toStar",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.4159945908._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.4159945908._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.4159945908._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.4159945908._hygCtx._hyg.13",
+          "type": "StarRing K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "i",
+          "type": "ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "z",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteHermitianPairing (Pi.single i 1) z = z i",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 39,
+            "line": 65
+          },
+          "start": {
+            "column": 0,
+            "line": 54
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 42,
+            "line": 56
+          },
+          "start": {
+            "column": 8,
+            "line": 56
+          }
+        }
+      },
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : StarRing K]\n  (i : ι) (z : ι → K), D0.Algebra.finiteHermitianPairing (Pi.single i 1) z = z i",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "D0.Algebra.finiteHermitianPairing_single_left",
+      "proof_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidWithOne.toOne",
+        "AddZero.toZero",
+        "AddZeroClass.toAddZero",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianPairing",
+        "DecidableEq",
+        "Distrib.toMul",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.mpr",
+        "Eq.trans",
+        "False",
+        "False.elim",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Finset",
+        "Finset.instSetLike",
+        "Finset.mem_univ",
+        "Finset.sum",
+        "Finset.sum_eq_single",
+        "Finset.univ",
+        "Fintype",
+        "HMul.hMul",
+        "InvolutiveStar.toStar",
+        "Membership.mem",
+        "MulOne.toOne",
+        "MulOneClass.toMulOne",
+        "MulZeroClass.toZero",
+        "MulZeroClass.zero_mul",
+        "MulZeroOneClass.toMulOneClass",
+        "Ne",
+        "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Not",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.single",
+        "Pi.single_eq_of_ne",
+        "Pi.single_eq_same",
+        "Ring.toAddGroupWithOne",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toNonAssocSemiring",
+        "SetLike.instMembership",
+        "Star.star",
+        "StarAddMonoid.toInvolutiveStar",
+        "StarRing",
+        "StarRing.toStarAddMonoid",
+        "StarRing.toStarMul",
+        "True",
+        "Zero.toOfNat0",
+        "congrArg",
+        "congrFun'",
+        "eq_false",
+        "eq_self",
+        "id",
+        "instDistribOfSemiring",
+        "instHMul",
+        "instMulZeroClassOfSemiring",
+        "instMulZeroOneClassOfSemiring",
+        "not_false_eq_true",
+        "of_eq_true",
+        "one_mul",
+        "star_one",
+        "star_zero"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoidWithOne.toOne",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianPairing",
+        "DecidableEq",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Fintype",
+        "MulZeroClass.toZero",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.single",
+        "Ring.toAddGroupWithOne",
+        "Semifield.toDivisionSemiring",
+        "StarRing",
+        "instMulZeroClassOfSemiring"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    },
+    {
+      "axioms": [],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "preserves",
+          "type": "Bool"
+        }
+      ],
+      "conclusion_whnf": "Prop",
+      "declaration_kind": "definition",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 18,
+            "line": 47
+          },
+          "start": {
+            "column": 0,
+            "line": 45
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 29,
+            "line": 46
+          },
+          "start": {
+            "column": 4,
+            "line": 46
+          }
+        }
+      },
+      "elaborated_type": "Bool → Prop",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.DegreePreservingLaplacian",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.true",
+        "Eq"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Bool"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "D0.Geometry.car_annihilate_anticommutator_int._native.native_decide.ax_1_1",
+        "D0.Geometry.car_create_anticommutator_int._native.native_decide.ax_1_1",
+        "D0.Geometry.car_mixed_anticommutator_int._native.native_decide.ax_1_1",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [],
+      "conclusion_whnf": "D0.Geometry.formDegreeCount4D = 5 ∧\n  Fintype.card D0.Geometry.CubicalCellType = 16 ∧\n    D0.Geometry.DegreePreservingLaplacian true ∧\n      Fintype.card D0.Role = 4 ∧\n        (∀ (N : ℕ) (ψ : D0.Geometry.ArchiveCochain N),\n            D0.Geometry.cubicalCoboundary N (D0.Geometry.cubicalCoboundary N ψ) = 0) ∧\n          (∀ (N k : ℕ) (ψ : D0.Geometry.ArchiveCochain N),\n              D0.Geometry.HomogeneousCochain N k ψ →\n                D0.Geometry.HomogeneousCochain N k (D0.Geometry.hodgeCarDirac N (D0.Geometry.hodgeCarDirac N ψ))) ∧\n            (∀ (N : ℕ) (ψ φ : D0.Geometry.ArchiveCochain N),\n                D0.Geometry.cochainPairing N (D0.Geometry.hodgeCarDirac N ψ) φ =\n                  D0.Geometry.cochainPairing N ψ (D0.Geometry.hodgeCarDirac N φ)) ∧\n              (∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ) (ψ φ : D0.Geometry.ArchiveCochain N),\n                  (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n                    D0.Algebra.finiteWeightedPairing w (D0.Geometry.hodgeCarDirac N ψ) φ =\n                      D0.Algebra.finiteWeightedPairing w ψ ((D0.Geometry.hodgeCarDiracDiagonalAdjoint N w) φ)) ∧\n                ∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n                  (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n                    D0.Algebra.finiteWeightedAdjoint w (D0.Geometry.hodgeCarDiracₗ N ∘ₗ D0.Geometry.hodgeCarDiracₗ N) =\n                      D0.Geometry.hodgeCarDiracDiagonalAdjoint N w ∘ₗ D0.Geometry.hodgeCarDiracDiagonalAdjoint N w",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 61,
+            "line": 292
+          },
+          "start": {
+            "column": 0,
+            "line": 252
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 42,
+            "line": 259
+          },
+          "start": {
+            "column": 8,
+            "line": 259
+          }
+        }
+      },
+      "elaborated_type": "D0.Geometry.formDegreeCount4D = 5 ∧\n  Fintype.card D0.Geometry.CubicalCellType = 16 ∧\n    D0.Geometry.DegreePreservingLaplacian true ∧\n      Fintype.card D0.Role = 4 ∧\n        (∀ (N : ℕ) (ψ : D0.Geometry.ArchiveCochain N),\n            D0.Geometry.cubicalCoboundary N (D0.Geometry.cubicalCoboundary N ψ) = 0) ∧\n          (∀ (N k : ℕ) (ψ : D0.Geometry.ArchiveCochain N),\n              D0.Geometry.HomogeneousCochain N k ψ →\n                D0.Geometry.HomogeneousCochain N k (D0.Geometry.hodgeCarDirac N (D0.Geometry.hodgeCarDirac N ψ))) ∧\n            (∀ (N : ℕ) (ψ φ : D0.Geometry.ArchiveCochain N),\n                D0.Geometry.cochainPairing N (D0.Geometry.hodgeCarDirac N ψ) φ =\n                  D0.Geometry.cochainPairing N ψ (D0.Geometry.hodgeCarDirac N φ)) ∧\n              (∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ) (ψ φ : D0.Geometry.ArchiveCochain N),\n                  (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n                    D0.Algebra.finiteWeightedPairing w (D0.Geometry.hodgeCarDirac N ψ) φ =\n                      D0.Algebra.finiteWeightedPairing w ψ ((D0.Geometry.hodgeCarDiracDiagonalAdjoint N w) φ)) ∧\n                ∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n                  (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n                    D0.Algebra.finiteWeightedAdjoint w (D0.Geometry.hodgeCarDiracₗ N ∘ₗ D0.Geometry.hodgeCarDiracₗ N) =\n                      D0.Geometry.hodgeCarDiracDiagonalAdjoint N w ∘ₗ D0.Geometry.hodgeCarDiracDiagonalAdjoint N w",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.archive_weighted_hodge_dirac_owner",
+      "proof_dependencies": [
+        "And",
+        "And.intro",
+        "Bool",
+        "Bool.fintype",
+        "Bool.true",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteWeightedAdjoint",
+        "D0.Algebra.finiteWeightedPairing",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.CubicalCellType",
+        "D0.Geometry.DegreePreservingLaplacian",
+        "D0.Geometry.HomogeneousCochain",
+        "D0.Geometry.card_archive_fock_state",
+        "D0.Geometry.cochainPairing",
+        "D0.Geometry.cubicalCoboundary",
+        "D0.Geometry.d_squared_eq_zero",
+        "D0.Geometry.formDegreeCount4D",
+        "D0.Geometry.formDegreeCount4D_eq_five",
+        "D0.Geometry.hodgeCarDirac",
+        "D0.Geometry.hodgeCarDiracDiagonalAdjoint",
+        "D0.Geometry.hodgeCarDirac_diagonal_weight_adjoint",
+        "D0.Geometry.hodgeCarDirac_self_adjoint",
+        "D0.Geometry.hodgeCarDirac_square_diagonal_weight_adjoint",
+        "D0.Geometry.hodgeCarDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Geometry.unweightedHodgeSquare_degree_preserving",
+        "D0.Role",
+        "D0.archiveFibers",
+        "D0.card_role",
+        "DFunLike.coe",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fin.fintype",
+        "Fintype.card",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "LinearMap.comp",
+        "LinearMap.instFunLike",
+        "Nat",
+        "Ne",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Pi.instZero",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instZero",
+        "Real.semiring",
+        "RingHom.id",
+        "RingHomCompTriple.ids",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat",
+        "rfl"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "And",
+        "Bool",
+        "Bool.fintype",
+        "Bool.true",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteWeightedAdjoint",
+        "D0.Algebra.finiteWeightedPairing",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.CubicalCellType",
+        "D0.Geometry.DegreePreservingLaplacian",
+        "D0.Geometry.HomogeneousCochain",
+        "D0.Geometry.cochainPairing",
+        "D0.Geometry.cubicalCoboundary",
+        "D0.Geometry.formDegreeCount4D",
+        "D0.Geometry.hodgeCarDirac",
+        "D0.Geometry.hodgeCarDiracDiagonalAdjoint",
+        "D0.Geometry.hodgeCarDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "DFunLike.coe",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fin.fintype",
+        "Fintype.card",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "LinearMap.comp",
+        "LinearMap.instFunLike",
+        "Nat",
+        "Ne",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Pi.instZero",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instZero",
+        "Real.semiring",
+        "RingHom.id",
+        "RingHomCompTriple.ids",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "r",
+          "type": "D0.Dyad × D0.Dyad"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "f",
+          "type": "D0.Geometry.ArchiveRolePhaseGroup N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "D0.Role → ZMod (D0.archiveFibers N)"
+        }
+      ],
+      "conclusion_whnf": "D0.Geometry.backwardDifference N r f x =\n  D0.Geometry.forwardDifferenceScale N * (f x - f (D0.Geometry.roleTranslateMinus N r x))",
+      "declaration_kind": "theorem",
+      "declaration_ranges": null,
+      "elaborated_type": "∀ (N : ℕ) (r : D0.Role) (f : D0.Geometry.ArchiveRolePhaseGroup N → ℝ) (x : D0.Geometry.ArchiveRolePhaseGroup N),\n  D0.Geometry.backwardDifference N r f x =\n    D0.Geometry.forwardDifferenceScale N * (f x - f (D0.Geometry.roleTranslateMinus N r x))",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.backwardDifference.eq_1",
+      "proof_dependencies": [
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.backwardDifference",
+        "D0.Role",
+        "Eq.refl",
+        "Nat",
+        "Real"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.backwardDifference",
+        "D0.Geometry.forwardDifferenceScale",
+        "D0.Geometry.roleTranslateMinus",
+        "D0.Role",
+        "Eq",
+        "HMul.hMul",
+        "HSub.hSub",
+        "Nat",
+        "Real",
+        "Real.instMul",
+        "Real.instSub",
+        "instHMul",
+        "instHSub"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        }
+      ],
+      "conclusion_whnf": "D0.Geometry.ArchiveCochain N →ₗ[ℝ] D0.Geometry.ArchiveCochain N",
+      "declaration_kind": "definition",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 59,
+            "line": 111
+          },
+          "start": {
+            "column": 0,
+            "line": 105
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 54,
+            "line": 108
+          },
+          "start": {
+            "column": 18,
+            "line": 108
+          }
+        }
+      },
+      "elaborated_type": "(N : ℕ) → (D0.Geometry.ArchiveCochainBasis N → ℝ) → D0.Geometry.ArchiveCochain N →ₗ[ℝ] D0.Geometry.ArchiveCochain N",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalCodifferentialDiagonalAdjoint",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedAdjoint",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "Nat",
+        "OfNat.ofNat",
+        "Pi.instFintype",
+        "Real",
+        "Real.instField",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "LinearMap",
+        "Nat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        }
+      ],
+      "conclusion_whnf": "D0.Geometry.cubicalCodifferentialDiagonalAdjoint N w =\n  D0.Algebra.finiteWeightedAdjoint w (D0.Geometry.cubicalCoboundaryₗ N)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": null,
+      "elaborated_type": "∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n  D0.Geometry.cubicalCodifferentialDiagonalAdjoint N w =\n    D0.Algebra.finiteWeightedAdjoint w (D0.Geometry.cubicalCoboundaryₗ N)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalCodifferentialDiagonalAdjoint.eq_1",
+      "proof_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.cubicalCodifferentialDiagonalAdjoint",
+        "Eq.refl",
+        "LinearMap",
+        "Nat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedAdjoint",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalCodifferentialDiagonalAdjoint",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "Nat",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "ψ",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        }
+      ],
+      "conclusion_whnf": "D0.Geometry.ArchiveCochainBasis N → ℝ",
+      "declaration_kind": "definition",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 34,
+            "line": 123
+          },
+          "start": {
+            "column": 0,
+            "line": 120
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 43,
+            "line": 121
+          },
+          "start": {
+            "column": 18,
+            "line": 121
+          }
+        }
+      },
+      "elaborated_type": "(N : ℕ) → (D0.Geometry.ArchiveCochainBasis N → ℝ) → D0.Geometry.ArchiveCochain N → D0.Geometry.ArchiveCochain N",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDirac",
+      "proof_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "DFunLike.coe",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Nat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "Nat",
+        "Real"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "ψ",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        }
+      ],
+      "conclusion_whnf": "D0.Geometry.cubicalWeightedHodgeDirac N w ψ = (D0.Geometry.cubicalWeightedHodgeDiracₗ N w) ψ",
+      "declaration_kind": "theorem",
+      "declaration_ranges": null,
+      "elaborated_type": "∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ) (ψ : D0.Geometry.ArchiveCochain N),\n  D0.Geometry.cubicalWeightedHodgeDirac N w ψ = (D0.Geometry.cubicalWeightedHodgeDiracₗ N w) ψ",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDirac.eq_1",
+      "proof_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "Eq.refl",
+        "Nat",
+        "Real"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "DFunLike.coe",
+        "Eq",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Nat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "D0.Geometry.carCreateInt_degree_raise._native.native_decide.ax_1_1",
+        "D0.Geometry.car_create_anticommutator_int._native.native_decide.ax_1_1",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [],
+      "conclusion_whnf": "(∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n    (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n      ∀ (ψ : D0.Geometry.ArchiveCochain N) (φ : D0.Geometry.ArchiveCochainBasis N → ℝ),\n        D0.Algebra.finiteWeightedPairing w (D0.Geometry.cubicalWeightedHodgeDirac N w ψ) φ =\n          D0.Algebra.finiteWeightedPairing w ψ (D0.Geometry.cubicalWeightedHodgeDirac N w φ)) ∧\n  (∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n      (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n        D0.Geometry.cubicalWeightedHodgeDiracₗ N w ∘ₗ D0.Geometry.cubicalWeightedHodgeDiracₗ N w =\n          D0.Geometry.cubicalCoboundaryₗ N ∘ₗ D0.Geometry.cubicalCodifferentialDiagonalAdjoint N w +\n            D0.Geometry.cubicalCodifferentialDiagonalAdjoint N w ∘ₗ D0.Geometry.cubicalCoboundaryₗ N) ∧\n    ∀ (N k : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ) (ψ : D0.Geometry.ArchiveCochain N),\n      (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n        D0.Geometry.HomogeneousCochain N k ψ →\n          D0.Geometry.HomogeneousCochain N k\n            (D0.Geometry.cubicalWeightedHodgeDirac N w (D0.Geometry.cubicalWeightedHodgeDirac N w ψ))",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 74,
+            "line": 250
+          },
+          "start": {
+            "column": 0,
+            "line": 227
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 45,
+            "line": 231
+          },
+          "start": {
+            "column": 8,
+            "line": 231
+          }
+        }
+      },
+      "elaborated_type": "(∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n    (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n      ∀ (ψ : D0.Geometry.ArchiveCochain N) (φ : D0.Geometry.ArchiveCochainBasis N → ℝ),\n        D0.Algebra.finiteWeightedPairing w (D0.Geometry.cubicalWeightedHodgeDirac N w ψ) φ =\n          D0.Algebra.finiteWeightedPairing w ψ (D0.Geometry.cubicalWeightedHodgeDirac N w φ)) ∧\n  (∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n      (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n        D0.Geometry.cubicalWeightedHodgeDiracₗ N w ∘ₗ D0.Geometry.cubicalWeightedHodgeDiracₗ N w =\n          D0.Geometry.cubicalCoboundaryₗ N ∘ₗ D0.Geometry.cubicalCodifferentialDiagonalAdjoint N w +\n            D0.Geometry.cubicalCodifferentialDiagonalAdjoint N w ∘ₗ D0.Geometry.cubicalCoboundaryₗ N) ∧\n    ∀ (N k : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ) (ψ : D0.Geometry.ArchiveCochain N),\n      (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n        D0.Geometry.HomogeneousCochain N k ψ →\n          D0.Geometry.HomogeneousCochain N k\n            (D0.Geometry.cubicalWeightedHodgeDirac N w (D0.Geometry.cubicalWeightedHodgeDirac N w ψ))",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDirac_application",
+      "proof_dependencies": [
+        "And",
+        "And.intro",
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedPairing",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.HomogeneousCochain",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalCodifferentialDiagonalAdjoint",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "D0.Geometry.cubicalWeightedHodgeDirac_pairing_self_adjoint",
+        "D0.Geometry.cubicalWeightedHodgeDirac_square",
+        "D0.Geometry.cubicalWeightedHodgeDirac_square_degree_preserving",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "HAdd.hAdd",
+        "LinearMap",
+        "LinearMap.comp",
+        "LinearMap.instAdd",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instZero",
+        "Real.semiring",
+        "RingHom.id",
+        "RingHomCompTriple.ids",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instHAdd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "And",
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedPairing",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.HomogeneousCochain",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalCodifferentialDiagonalAdjoint",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "HAdd.hAdd",
+        "LinearMap",
+        "LinearMap.comp",
+        "LinearMap.instAdd",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instZero",
+        "Real.semiring",
+        "RingHom.id",
+        "RingHomCompTriple.ids",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instHAdd",
+        "instOfNatNat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": true,
+          "name": "hw",
+          "type": "∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "ψ",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "φ",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteWeightedPairing w (D0.Geometry.cubicalWeightedHodgeDirac N w ψ) φ =\n  D0.Algebra.finiteWeightedPairing w ψ (D0.Geometry.cubicalWeightedHodgeDirac N w φ)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 33,
+            "line": 165
+          },
+          "start": {
+            "column": 0,
+            "line": 155
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 54,
+            "line": 158
+          },
+          "start": {
+            "column": 8,
+            "line": 158
+          }
+        }
+      },
+      "elaborated_type": "∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n  (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n    ∀ (ψ φ : D0.Geometry.ArchiveCochain N),\n      D0.Algebra.finiteWeightedPairing w (D0.Geometry.cubicalWeightedHodgeDirac N w ψ) φ =\n        D0.Algebra.finiteWeightedPairing w ψ (D0.Geometry.cubicalWeightedHodgeDirac N w φ)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDirac_pairing_self_adjoint",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedHodgeDirac_pairing_self_adjoint",
+        "D0.Algebra.finiteWeightedPairing",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Pi.instFintype",
+        "Real",
+        "Real.instField",
+        "Real.instZero",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "id",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedPairing",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Pi.instFintype",
+        "Real",
+        "Real.instField",
+        "Real.instZero",
+        "ZMod",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [],
+      "conclusion_whnf": "(∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n    (∀ (p : D0.Geometry.ArchiveCochainBasis N), 0 < w p) →\n      ∀ (ψ : D0.Geometry.ArchiveCochainBasis N → ℝ), ψ ≠ 0 → 0 < D0.Algebra.finiteWeightedPairing w ψ ψ) ∧\n  ∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n    (∀ (p : D0.Geometry.ArchiveCochainBasis N), 0 < w p) →\n      ∀ (ψ : D0.Geometry.ArchiveCochain N) (φ : D0.Geometry.ArchiveCochainBasis N → ℝ),\n        D0.Algebra.finiteWeightedPairing w (D0.Geometry.cubicalWeightedHodgeDirac N w ψ) φ =\n          D0.Algebra.finiteWeightedPairing w ψ (D0.Geometry.cubicalWeightedHodgeDirac N w φ)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 36,
+            "line": 184
+          },
+          "start": {
+            "column": 0,
+            "line": 167
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 62,
+            "line": 171
+          },
+          "start": {
+            "column": 8,
+            "line": 171
+          }
+        }
+      },
+      "elaborated_type": "(∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n    (∀ (p : D0.Geometry.ArchiveCochainBasis N), 0 < w p) →\n      ∀ (ψ : D0.Geometry.ArchiveCochainBasis N → ℝ), ψ ≠ 0 → 0 < D0.Algebra.finiteWeightedPairing w ψ ψ) ∧\n  ∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n    (∀ (p : D0.Geometry.ArchiveCochainBasis N), 0 < w p) →\n      ∀ (ψ : D0.Geometry.ArchiveCochain N) (φ : D0.Geometry.ArchiveCochainBasis N → ℝ),\n        D0.Algebra.finiteWeightedPairing w (D0.Geometry.cubicalWeightedHodgeDirac N w ψ) φ =\n          D0.Algebra.finiteWeightedPairing w ψ (D0.Geometry.cubicalWeightedHodgeDirac N w φ)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDirac_positive_profile_application",
+      "proof_dependencies": [
+        "And.intro",
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedPairing",
+        "D0.Algebra.finiteWeightedPairing_pos_def",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "D0.Geometry.cubicalWeightedHodgeDirac_pairing_self_adjoint",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "LT.lt",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Pi.instFintype",
+        "Pi.instZero",
+        "Real",
+        "Real.instField",
+        "Real.instLT",
+        "Real.instPreorder",
+        "Real.instZero",
+        "ZMod",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat",
+        "ne_of_gt"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "And",
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedPairing",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "LT.lt",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Pi.instFintype",
+        "Pi.instZero",
+        "Real",
+        "Real.instField",
+        "Real.instLT",
+        "Real.instZero",
+        "ZMod",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "D0.Geometry.car_create_anticommutator_int._native.native_decide.ax_1_1",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": true,
+          "name": "hw",
+          "type": "∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0"
+        }
+      ],
+      "conclusion_whnf": "D0.Geometry.cubicalWeightedHodgeDiracₗ N w ∘ₗ D0.Geometry.cubicalWeightedHodgeDiracₗ N w =\n  D0.Geometry.cubicalCoboundaryₗ N ∘ₗ D0.Geometry.cubicalCodifferentialDiagonalAdjoint N w +\n    D0.Geometry.cubicalCodifferentialDiagonalAdjoint N w ∘ₗ D0.Geometry.cubicalCoboundaryₗ N",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 70,
+            "line": 195
+          },
+          "start": {
+            "column": 0,
+            "line": 186
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 40,
+            "line": 188
+          },
+          "start": {
+            "column": 8,
+            "line": 188
+          }
+        }
+      },
+      "elaborated_type": "∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n  (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n    D0.Geometry.cubicalWeightedHodgeDiracₗ N w ∘ₗ D0.Geometry.cubicalWeightedHodgeDiracₗ N w =\n      D0.Geometry.cubicalCoboundaryₗ N ∘ₗ D0.Geometry.cubicalCodifferentialDiagonalAdjoint N w +\n        D0.Geometry.cubicalCodifferentialDiagonalAdjoint N w ∘ₗ D0.Geometry.cubicalCoboundaryₗ N",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDirac_square",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedHodgeDirac_square",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalCoboundaryₗ_comp_self_eq_zero",
+        "D0.Geometry.cubicalCodifferentialDiagonalAdjoint",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "HAdd.hAdd",
+        "LinearMap",
+        "LinearMap.comp",
+        "LinearMap.instAdd",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instZero",
+        "Real.semiring",
+        "RingHom.id",
+        "RingHomCompTriple.ids",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "id",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instHAdd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalCodifferentialDiagonalAdjoint",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "Eq",
+        "HAdd.hAdd",
+        "LinearMap",
+        "LinearMap.comp",
+        "LinearMap.instAdd",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instZero",
+        "Real.semiring",
+        "RingHom.id",
+        "RingHomCompTriple.ids",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "Zero.toOfNat0",
+        "instHAdd"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "D0.Geometry.carCreateInt_degree_raise._native.native_decide.ax_1_1",
+        "D0.Geometry.car_create_anticommutator_int._native.native_decide.ax_1_1",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "k",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": true,
+          "name": "hw",
+          "type": "∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "ψ",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": true,
+          "name": "hψ",
+          "type": "∀ (x : D0.Geometry.ArchiveRolePhaseGroup N) (S : D0.Geometry.ArchiveFockState),\n  D0.Geometry.fockDegree S ≠ k → ψ (x, S) = 0"
+        }
+      ],
+      "conclusion_whnf": "∀ (x : D0.Geometry.ArchiveRolePhaseGroup N) (S : D0.Geometry.ArchiveFockState),\n  D0.Geometry.fockDegree S ≠ k →\n    D0.Geometry.cubicalWeightedHodgeDirac N w (D0.Geometry.cubicalWeightedHodgeDirac N w ψ) (x, S) = 0",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 31,
+            "line": 225
+          },
+          "start": {
+            "column": 0,
+            "line": 197
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 58,
+            "line": 199
+          },
+          "start": {
+            "column": 8,
+            "line": 199
+          }
+        }
+      },
+      "elaborated_type": "∀ (N k : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n  (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n    ∀ (ψ : D0.Geometry.ArchiveCochain N),\n      D0.Geometry.HomogeneousCochain N k ψ →\n        D0.Geometry.HomogeneousCochain N k\n          (D0.Geometry.cubicalWeightedHodgeDirac N w (D0.Geometry.cubicalWeightedHodgeDirac N w ψ))",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDirac_square_degree_preserving",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteDegreeSupported",
+        "D0.Algebra.finiteWeightedHodgeDirac",
+        "D0.Algebra.finiteWeightedHodgeDirac_square_preserves_degree",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.HomogeneousCochain",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalCoboundaryₗ_comp_self_eq_zero",
+        "D0.Geometry.cubicalCoboundaryₗ_degree_raise",
+        "D0.Geometry.fockDegree",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "DFunLike.coe",
+        "DivisionSemiring.toSemiring",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "HAdd.hAdd",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Nat",
+        "Ne",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Prod.fst",
+        "Prod.mk",
+        "Prod.snd",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instZero",
+        "Real.semiring",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instAddNat",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instHAdd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.HomogeneousCochain",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Real",
+        "Real.instZero",
+        "Zero.toOfNat0"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        }
+      ],
+      "conclusion_whnf": "(D0.Geometry.cubicalWeightedHodgeDiracₗ N fun x => 1) =\n  D0.Algebra.finiteHermitianHodgeDirac (D0.Geometry.cubicalCoboundaryₗ N)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 69,
+            "line": 137
+          },
+          "start": {
+            "column": 0,
+            "line": 125
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 75,
+            "line": 128
+          },
+          "start": {
+            "column": 8,
+            "line": 128
+          }
+        }
+      },
+      "elaborated_type": "∀ (N : ℕ),\n  (D0.Geometry.cubicalWeightedHodgeDiracₗ N fun x => 1) =\n    D0.Algebra.finiteHermitianHodgeDirac (D0.Geometry.cubicalCoboundaryₗ N)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDirac_unit_profile_eq_finiteHermitianHodgeDirac",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteHermitianHodgeDirac",
+        "D0.Algebra.finiteWeightedAdjoint",
+        "D0.Algebra.finiteWeightedAdjoint_one_eq_finiteHermitianAdjoint",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.mpr",
+        "Eq.refl",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "HAdd.hAdd",
+        "LinearMap",
+        "LinearMap.instAdd",
+        "Nat",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instOne",
+        "Real.semiring",
+        "RingHom.id",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "congrArg",
+        "id",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instHAdd",
+        "instOfNatNat",
+        "instStarRingReal"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteHermitianHodgeDirac",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "Nat",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instOne",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat",
+        "instStarRingReal"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "ψ",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "φ",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteHermitianPairing (D0.Geometry.cubicalWeightedHodgeDirac N (fun x => 1) ψ) φ =\n  D0.Algebra.finiteHermitianPairing ψ (D0.Geometry.cubicalWeightedHodgeDirac N (fun x => 1) φ)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 30,
+            "line": 153
+          },
+          "start": {
+            "column": 0,
+            "line": 139
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 69,
+            "line": 141
+          },
+          "start": {
+            "column": 8,
+            "line": 141
+          }
+        }
+      },
+      "elaborated_type": "∀ (N : ℕ) (ψ φ : D0.Geometry.ArchiveCochain N),\n  D0.Algebra.finiteHermitianPairing (D0.Geometry.cubicalWeightedHodgeDirac N (fun x => 1) ψ) φ =\n    D0.Algebra.finiteHermitianPairing ψ (D0.Geometry.cubicalWeightedHodgeDirac N (fun x => 1) φ)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDirac_unit_profile_hermitian_self_adjoint",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteHermitianHodgeDirac",
+        "D0.Algebra.finiteHermitianHodgeDirac_pairing_self_adjoint",
+        "D0.Algebra.finiteHermitianPairing",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "D0.Geometry.cubicalWeightedHodgeDirac_unit_profile_eq_finiteHermitianHodgeDirac",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "DFunLike.coe",
+        "Eq",
+        "Eq.mpr",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Nat",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instOne",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "congrArg",
+        "id",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat",
+        "instStarRingReal"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteHermitianPairing",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalWeightedHodgeDirac",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "Nat",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.instFintype",
+        "Real",
+        "Real.instField",
+        "Real.instOne",
+        "ZMod",
+        "ZMod.fintype",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat",
+        "instStarRingReal"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        }
+      ],
+      "conclusion_whnf": "D0.Geometry.ArchiveCochain N →ₗ[ℝ] D0.Geometry.ArchiveCochain N",
+      "declaration_kind": "definition",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 62,
+            "line": 118
+          },
+          "start": {
+            "column": 0,
+            "line": 113
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 44,
+            "line": 115
+          },
+          "start": {
+            "column": 18,
+            "line": 115
+          }
+        }
+      },
+      "elaborated_type": "(N : ℕ) → (D0.Geometry.ArchiveCochainBasis N → ℝ) → D0.Geometry.ArchiveCochain N →ₗ[ℝ] D0.Geometry.ArchiveCochain N",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedHodgeDirac",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "Nat",
+        "OfNat.ofNat",
+        "Pi.instFintype",
+        "Real",
+        "Real.instField",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "LinearMap",
+        "Nat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        }
+      ],
+      "conclusion_whnf": "D0.Geometry.cubicalWeightedHodgeDiracₗ N w = D0.Algebra.finiteWeightedHodgeDirac w (D0.Geometry.cubicalCoboundaryₗ N)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": null,
+      "elaborated_type": "∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n  D0.Geometry.cubicalWeightedHodgeDiracₗ N w = D0.Algebra.finiteWeightedHodgeDirac w (D0.Geometry.cubicalCoboundaryₗ N)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.cubicalWeightedHodgeDiracₗ.eq_1",
+      "proof_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "Eq.refl",
+        "LinearMap",
+        "Nat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedHodgeDirac",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.cubicalCoboundaryₗ",
+        "D0.Geometry.cubicalWeightedHodgeDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "Nat",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [],
+      "conclusion_whnf": "ℕ",
+      "declaration_kind": "definition",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 50,
+            "line": 39
+          },
+          "start": {
+            "column": 0,
+            "line": 38
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 21,
+            "line": 39
+          },
+          "start": {
+            "column": 4,
+            "line": 39
+          }
+        }
+      },
+      "elaborated_type": "ℕ",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.formDegreeCount4D",
+      "proof_dependencies": [
+        "D0.Dyad",
+        "D0.Role",
+        "Fin.fintype",
+        "Fintype.card",
+        "HAdd.hAdd",
+        "Nat",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instFintypeProd",
+        "instHAdd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Nat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [],
+      "conclusion_whnf": "D0.Geometry.formDegreeCount4D = 5",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 16,
+            "line": 43
+          },
+          "start": {
+            "column": 0,
+            "line": 41
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 33,
+            "line": 41
+          },
+          "start": {
+            "column": 8,
+            "line": 41
+          }
+        }
+      },
+      "elaborated_type": "D0.Geometry.formDegreeCount4D = 5",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.formDegreeCount4D_eq_five",
+      "proof_dependencies": [
+        "D0.Dyad",
+        "D0.Geometry.formDegreeCount4D",
+        "D0.Role",
+        "D0.card_role",
+        "Eq",
+        "Eq.mpr",
+        "Eq.refl",
+        "Fin.fintype",
+        "Fintype.card",
+        "HAdd.hAdd",
+        "Nat",
+        "OfNat.ofNat",
+        "congrArg",
+        "id",
+        "instAddNat",
+        "instFintypeProd",
+        "instHAdd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "D0.Geometry.formDegreeCount4D",
+        "Eq",
+        "Nat",
+        "OfNat.ofNat",
+        "instOfNatNat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        }
+      ],
+      "conclusion_whnf": "D0.Geometry.ArchiveCochain N →ₗ[ℝ] D0.Geometry.ArchiveCochain N",
+      "declaration_kind": "definition",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 55,
+            "line": 67
+          },
+          "start": {
+            "column": 0,
+            "line": 61
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 46,
+            "line": 64
+          },
+          "start": {
+            "column": 18,
+            "line": 64
+          }
+        }
+      },
+      "elaborated_type": "(N : ℕ) → (D0.Geometry.ArchiveCochainBasis N → ℝ) → D0.Geometry.ArchiveCochain N →ₗ[ℝ] D0.Geometry.ArchiveCochain N",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.hodgeCarDiracDiagonalAdjoint",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedAdjoint",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.hodgeCarDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "Nat",
+        "OfNat.ofNat",
+        "Pi.instFintype",
+        "Real",
+        "Real.instField",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "LinearMap",
+        "Nat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        }
+      ],
+      "conclusion_whnf": "D0.Geometry.hodgeCarDiracDiagonalAdjoint N w = D0.Algebra.finiteWeightedAdjoint w (D0.Geometry.hodgeCarDiracₗ N)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": null,
+      "elaborated_type": "∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n  D0.Geometry.hodgeCarDiracDiagonalAdjoint N w = D0.Algebra.finiteWeightedAdjoint w (D0.Geometry.hodgeCarDiracₗ N)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.hodgeCarDiracDiagonalAdjoint.eq_1",
+      "proof_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.hodgeCarDiracDiagonalAdjoint",
+        "Eq.refl",
+        "LinearMap",
+        "Nat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedAdjoint",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.hodgeCarDiracDiagonalAdjoint",
+        "D0.Geometry.hodgeCarDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "Nat",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "ψ",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "φ",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": true,
+          "name": "a._@._internal._hyg.0",
+          "type": "∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteWeightedPairing w (D0.Geometry.hodgeCarDirac N ψ) φ =\n  D0.Algebra.finiteWeightedPairing w ψ ((D0.Geometry.hodgeCarDiracDiagonalAdjoint N w) φ)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 76,
+            "line": 78
+          },
+          "start": {
+            "column": 0,
+            "line": 69
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 45,
+            "line": 71
+          },
+          "start": {
+            "column": 8,
+            "line": 71
+          }
+        }
+      },
+      "elaborated_type": "∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ) (ψ φ : D0.Geometry.ArchiveCochain N),\n  (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n    D0.Algebra.finiteWeightedPairing w (D0.Geometry.hodgeCarDirac N ψ) φ =\n      D0.Algebra.finiteWeightedPairing w ψ ((D0.Geometry.hodgeCarDiracDiagonalAdjoint N w) φ)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.hodgeCarDirac_diagonal_weight_adjoint",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedPairing_adjoint",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.hodgeCarDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Pi.instFintype",
+        "Real",
+        "Real.instField",
+        "Real.instZero",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteWeightedPairing",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.hodgeCarDirac",
+        "D0.Geometry.hodgeCarDiracDiagonalAdjoint",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "DFunLike.coe",
+        "Eq",
+        "Fin.fintype",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instZero",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "w",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": true,
+          "name": "hw",
+          "type": "∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0"
+        }
+      ],
+      "conclusion_whnf": "D0.Algebra.finiteWeightedAdjoint w (D0.Geometry.hodgeCarDiracₗ N ∘ₗ D0.Geometry.hodgeCarDiracₗ N) =\n  D0.Geometry.hodgeCarDiracDiagonalAdjoint N w ∘ₗ D0.Geometry.hodgeCarDiracDiagonalAdjoint N w",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 44,
+            "line": 103
+          },
+          "start": {
+            "column": 0,
+            "line": 92
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 52,
+            "line": 95
+          },
+          "start": {
+            "column": 8,
+            "line": 95
+          }
+        }
+      },
+      "elaborated_type": "∀ (N : ℕ) (w : D0.Geometry.ArchiveCochainBasis N → ℝ),\n  (∀ (p : D0.Geometry.ArchiveCochainBasis N), w p ≠ 0) →\n    D0.Algebra.finiteWeightedAdjoint w (D0.Geometry.hodgeCarDiracₗ N ∘ₗ D0.Geometry.hodgeCarDiracₗ N) =\n      D0.Geometry.hodgeCarDiracDiagonalAdjoint N w ∘ₗ D0.Geometry.hodgeCarDiracDiagonalAdjoint N w",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.hodgeCarDirac_square_diagonal_weight_adjoint",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteWeightedAdjoint",
+        "D0.Algebra.finiteWeightedAdjoint_comp",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.hodgeCarDiracDiagonalAdjoint",
+        "D0.Geometry.hodgeCarDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "LinearMap.comp",
+        "Nat",
+        "Ne",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instZero",
+        "Real.semiring",
+        "RingHom.id",
+        "RingHomCompTriple.ids",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "id",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "CommRing.toNonUnitalCommRing",
+        "D0.Algebra.finiteWeightedAdjoint",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.hodgeCarDiracDiagonalAdjoint",
+        "D0.Geometry.hodgeCarDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field.toCommRing",
+        "Field.toSemifield",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "LinearMap.comp",
+        "Nat",
+        "Ne",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instZero",
+        "Real.semiring",
+        "RingHom.id",
+        "RingHomCompTriple.ids",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "Zero.toOfNat0",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        }
+      ],
+      "conclusion_whnf": "(D0.Geometry.hodgeCarDiracDiagonalAdjoint N fun x => 1) =\n  D0.Algebra.finiteHermitianAdjoint (D0.Geometry.hodgeCarDiracₗ N)",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 30,
+            "line": 90
+          },
+          "start": {
+            "column": 0,
+            "line": 80
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 68,
+            "line": 84
+          },
+          "start": {
+            "column": 8,
+            "line": 84
+          }
+        }
+      },
+      "elaborated_type": "∀ (N : ℕ),\n  (D0.Geometry.hodgeCarDiracDiagonalAdjoint N fun x => 1) =\n    D0.Algebra.finiteHermitianAdjoint (D0.Geometry.hodgeCarDiracₗ N)",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.hodgeCarDirac_unit_profile_adjoint_eq_finiteHermitianAdjoint",
+      "proof_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Algebra.finiteWeightedAdjoint_one_eq_finiteHermitianAdjoint",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.hodgeCarDiracDiagonalAdjoint",
+        "D0.Geometry.hodgeCarDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "Nat",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instOne",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "id",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat",
+        "instStarRingReal"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "Bool",
+        "Bool.fintype",
+        "D0.Algebra.finiteHermitianAdjoint",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveCochainBasis",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.hodgeCarDiracDiagonalAdjoint",
+        "D0.Geometry.hodgeCarDiracₗ",
+        "D0.Geometry.instNeZeroArchiveFibers",
+        "D0.Role",
+        "D0.archiveFibers",
+        "Eq",
+        "Fin.fintype",
+        "Fintype.decidablePiFintype",
+        "LinearMap",
+        "Nat",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.Function.module",
+        "Pi.addCommMonoid",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instField",
+        "Real.instOne",
+        "Real.semiring",
+        "RingHom.id",
+        "Semiring.toModule",
+        "Semiring.toNonAssocSemiring",
+        "ZMod",
+        "ZMod.decidableEq",
+        "ZMod.fintype",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqProd",
+        "instFintypeProd",
+        "instOfNatNat",
+        "instStarRingReal"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "D0.Geometry.car_annihilate_anticommutator_int._native.native_decide.ax_1_1",
+        "D0.Geometry.car_create_anticommutator_int._native.native_decide.ax_1_1",
+        "D0.Geometry.car_mixed_anticommutator_int._native.native_decide.ax_1_1",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "N",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "k",
+          "type": "ℕ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "ψ",
+          "type": "D0.Geometry.ArchiveCochainBasis N → ℝ"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": true,
+          "name": "hψ",
+          "type": "∀ (x : D0.Geometry.ArchiveRolePhaseGroup N) (S : D0.Geometry.ArchiveFockState),\n  D0.Geometry.fockDegree S ≠ k → ψ (x, S) = 0"
+        }
+      ],
+      "conclusion_whnf": "∀ (x : D0.Geometry.ArchiveRolePhaseGroup N) (S : D0.Geometry.ArchiveFockState),\n  D0.Geometry.fockDegree S ≠ k → D0.Geometry.hodgeCarDirac N (D0.Geometry.hodgeCarDirac N ψ) (x, S) = 0",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 73,
+            "line": 59
+          },
+          "start": {
+            "column": 0,
+            "line": 49
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 47,
+            "line": 50
+          },
+          "start": {
+            "column": 8,
+            "line": 50
+          }
+        }
+      },
+      "elaborated_type": "∀ (N k : ℕ) (ψ : D0.Geometry.ArchiveCochain N),\n  D0.Geometry.HomogeneousCochain N k ψ →\n    D0.Geometry.HomogeneousCochain N k (D0.Geometry.hodgeCarDirac N (D0.Geometry.hodgeCarDirac N ψ))",
+      "exists": true,
+      "internal_name": false,
+      "module": "D0.Geometry.ArchiveWeightedHodgeDirac",
+      "name": "D0.Geometry.unweightedHodgeSquare_degree_preserving",
+      "proof_dependencies": [
+        "AddCommGroup.toDivisionAddCommMonoid",
+        "AddCommMonoid.toAddMonoid",
+        "AddGroup.toSubNegMonoid",
+        "AddMonoid.toAddZeroClass",
+        "AddZero.toZero",
+        "AddZeroClass.toAddZero",
+        "D0.Dyad",
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.ArchiveFockState",
+        "D0.Geometry.ArchiveRolePhaseGroup",
+        "D0.Geometry.HomogeneousCochain",
+        "D0.Geometry.backwardDifference",
+        "D0.Geometry.fockDegree",
+        "D0.Geometry.forwardDifference",
+        "D0.Geometry.forwardDifferenceScale",
+        "D0.Geometry.hodgeCarDirac",
+        "D0.Geometry.hodgeCarDirac_sq_fibre",
+        "D0.Geometry.roleTranslateMinus",
+        "D0.Geometry.roleTranslatePlus",
+        "D0.Geometry.scalarDifferenceLaplacian",
+        "D0.Role",
+        "Eq",
+        "Eq.mpr",
+        "Eq.refl",
+        "Eq.trans",
+        "Fin.fintype",
+        "Finset",
+        "Finset.instSetLike",
+        "Finset.sum",
+        "Finset.sum_congr",
+        "Finset.sum_const_zero",
+        "Finset.univ",
+        "HMul.hMul",
+        "HSub.hSub",
+        "Membership.mem",
+        "MulZeroClass.mul_zero",
+        "MulZeroClass.toZero",
+        "Nat",
+        "Ne",
+        "Neg.neg",
+        "NegZeroClass.toZero",
+        "OfNat.ofNat",
+        "Prod.fst",
+        "Prod.mk",
+        "Prod.snd",
+        "Real",
+        "Real.instAddCommGroup",
+        "Real.instAddCommMonoid",
+        "Real.instAddGroup",
+        "Real.instMul",
+        "Real.instNeg",
+        "Real.instSub",
+        "Real.instZero",
+        "Real.semiring",
+        "SetLike.instMembership",
+        "SubNegMonoid.toAddMonoid",
+        "SubNegZeroMonoid.toNegZeroClass",
+        "SubtractionCommMonoid.toSubtractionMonoid",
+        "SubtractionMonoid.toSubNegZeroMonoid",
+        "True",
+        "Zero.toOfNat0",
+        "congr",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "funext",
+        "id",
+        "instFintypeProd",
+        "instHMul",
+        "instHSub",
+        "instMulZeroClassOfSemiring",
+        "instOfNatNat",
+        "neg_zero",
+        "of_eq_true",
+        "sub_self"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "D0.Geometry.ArchiveCochain",
+        "D0.Geometry.HomogeneousCochain",
+        "D0.Geometry.hodgeCarDirac",
+        "Nat"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binders": [
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "ι",
+          "type": "Type u_1"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.implicit",
+          "is_proposition": false,
+          "name": "K",
+          "type": "Type u_2"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.567834417._hygCtx._hyg.4",
+          "type": "Fintype ι"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.567834417._hygCtx._hyg.7",
+          "type": "(a b : ι) → Decidable (a = b)"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.instImplicit",
+          "is_proposition": false,
+          "name": "inst._@.D0.Algebra.FiniteHermitianAdjoint.567834417._hygCtx._hyg.10",
+          "type": "Field K"
+        },
+        {
+          "binder_info": "Lean.BinderInfo.default",
+          "is_proposition": false,
+          "name": "x",
+          "type": "ι → K"
+        }
+      ],
+      "conclusion_whnf": "x = ∑ i, x i • Pi.single i 1",
+      "declaration_kind": "theorem",
+      "declaration_ranges": {
+        "declaration": {
+          "end": {
+            "column": 8,
+            "line": 52
+          },
+          "start": {
+            "column": 0,
+            "line": 44
+          }
+        },
+        "selection": {
+          "end": {
+            "column": 32,
+            "line": 44
+          },
+          "start": {
+            "column": 16,
+            "line": 44
+          }
+        }
+      },
+      "elaborated_type": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] (x : ι → K),\n  x = ∑ i, x i • Pi.single i 1",
+      "exists": true,
+      "internal_name": true,
+      "module": "D0.Algebra.FiniteHermitianAdjoint",
+      "name": "_private.D0.Algebra.FiniteHermitianAdjoint.0.D0.Algebra.pi_eq_sum_single",
+      "proof_dependencies": [
+        "AddCommMonoid.toAddMonoid",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidWithOne.toOne",
+        "AddZero.toZero",
+        "AddZeroClass.toAddZero",
+        "CommRing.toNonUnitalCommRing",
+        "DecidableEq",
+        "Distrib.toMul",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Eq.mpr",
+        "Eq.refl",
+        "Eq.trans",
+        "False",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Finset",
+        "Finset.instSetLike",
+        "Finset.mem_univ._simp_1",
+        "Finset.sum",
+        "Finset.sum_apply",
+        "Finset.sum_congr",
+        "Finset.sum_eq_single",
+        "Finset.univ",
+        "Fintype",
+        "Function.hasSMul",
+        "HMul.hMul",
+        "HSMul.hSMul",
+        "IsEmpty.forall_iff._simp_1",
+        "Membership.mem",
+        "MulZeroClass.mul_zero",
+        "MulZeroClass.toZero",
+        "MulZeroOneClass.toMulOneClass",
+        "Ne",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "Not",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.addCommMonoid",
+        "Pi.single",
+        "Pi.single_eq_of_ne'",
+        "Pi.single_eq_same",
+        "Ring.toAddGroupWithOne",
+        "Semifield.toDivisionSemiring",
+        "SetLike.instMembership",
+        "True",
+        "Zero.toOfNat0",
+        "congrArg",
+        "congrFun'",
+        "eq_false",
+        "eq_self",
+        "funext",
+        "id",
+        "implies_congr",
+        "instDistribOfSemiring",
+        "instHMul",
+        "instHSMul",
+        "instIsEmptyFalse",
+        "instMulZeroClassOfSemiring",
+        "instMulZeroOneClassOfSemiring",
+        "instSMulOfMul",
+        "mul_one",
+        "not_false_eq_true",
+        "not_true_eq_false",
+        "of_eq_true"
+      ],
+      "proof_details_status": "collected",
+      "type_dependencies": [
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoidWithOne.toOne",
+        "CommRing.toNonUnitalCommRing",
+        "DecidableEq",
+        "Distrib.toMul",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Eq",
+        "Field",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "Finset.sum",
+        "Finset.univ",
+        "Fintype",
+        "Function.hasSMul",
+        "HSMul.hSMul",
+        "MulZeroClass.toZero",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Pi.addCommMonoid",
+        "Pi.single",
+        "Ring.toAddGroupWithOne",
+        "Semifield.toDivisionSemiring",
+        "instDistribOfSemiring",
+        "instHSMul",
+        "instMulZeroClassOfSemiring",
+        "instSMulOfMul"
+      ],
+      "source_path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean"
+    }
+  ]
+}
