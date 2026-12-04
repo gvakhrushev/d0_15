@@ -1,7 +1,0 @@
-# generated views and local build products
-.build/
-**/__pycache__/
-*.py[cod]
-03_FORMALIZATION/.lake/
-graphify-out/
-.DS_Store
