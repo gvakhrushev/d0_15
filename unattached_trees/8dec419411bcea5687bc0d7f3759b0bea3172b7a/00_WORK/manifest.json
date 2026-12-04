@@ -1,0 +1,114 @@
+{
+  "schema": "d0-work/1",
+  "limits": {
+    "EXPENSIVE": 3,
+    "WORKER": 5,
+    "CONTROL": 2
+  },
+  "legacy_scaffolds": [
+    "02_REGISTRY/frontier/A1_COMPENSATOR_NOETHER_LEAN_TASK.md",
+    "02_REGISTRY/frontier/A1_COMPENSATOR_NOETHER_RESULT.md",
+    "02_REGISTRY/frontier/C1_COMMON_CARRIER_LEAN_TASK.md",
+    "02_REGISTRY/frontier/C1_COMMON_CARRIER_RESULT.md",
+    "02_REGISTRY/frontier/LEVEL2_TRUTH_REPAIR_01.md",
+    "02_REGISTRY/frontier/LEVEL2_WORKER_QUEUE_AFTER_TRUTH_REPAIR.md",
+    "02_REGISTRY/frontier/RESEARCH_BRIEF_A1_VARIATIONAL_BIANCHI.md",
+    "02_REGISTRY/frontier/RESEARCH_BRIEF_AX_A1_DYNAMICS_ADEQUACY.md",
+    "02_REGISTRY/frontier/RESEARCH_BRIEF_BX_CLIFFORD10_TRANSPORT.md",
+    "02_REGISTRY/frontier/RESEARCH_BRIEF_C1_COMMON_CARRIER.md",
+    "02_REGISTRY/frontier/RESEARCH_BRIEF_DX_TWISTED_PROPINQUITY.md",
+    "02_REGISTRY/frontier/TASK_INDUCTIVE_SPECTRAL_TRIPLE_ALL_N.md"
+  ],
+  "legacy_frontier_markdown_paths": [
+    "02_REGISTRY/frontier/A1_COMPENSATOR_NOETHER_LEAN_TASK.md",
+    "02_REGISTRY/frontier/A1_COMPENSATOR_NOETHER_RESULT.md",
+    "02_REGISTRY/frontier/C1_COMMON_CARRIER_LEAN_TASK.md",
+    "02_REGISTRY/frontier/C1_COMMON_CARRIER_RESULT.md",
+    "02_REGISTRY/frontier/CLOSURE_CONTRACT.md",
+    "02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md",
+    "02_REGISTRY/frontier/FRONTIER_STRATEGY.md",
+    "02_REGISTRY/frontier/LEVEL2_TRUTH_REPAIR_01.md",
+    "02_REGISTRY/frontier/LEVEL2_WORKER_QUEUE_AFTER_TRUTH_REPAIR.md",
+    "02_REGISTRY/frontier/RESEARCH_BRIEF_A1_VARIATIONAL_BIANCHI.md",
+    "02_REGISTRY/frontier/RESEARCH_BRIEF_AX_A1_DYNAMICS_ADEQUACY.md",
+    "02_REGISTRY/frontier/RESEARCH_BRIEF_BX_CLIFFORD10_TRANSPORT.md",
+    "02_REGISTRY/frontier/RESEARCH_BRIEF_C1_COMMON_CARRIER.md",
+    "02_REGISTRY/frontier/RESEARCH_BRIEF_DX_TWISTED_PROPINQUITY.md",
+    "02_REGISTRY/frontier/TASK_INDUCTIVE_SPECTRAL_TRIPLE_ALL_N.md",
+    "02_REGISTRY/frontier/REVIEW_REMEDIATION_ROADMAP.md",
+    "02_REGISTRY/frontier/no_go_atlas.md",
+    "02_REGISTRY/frontier/verification_protocol.md"
+  ],
+  "tasks": [
+    {
+      "id": "CTRL-GRAVITY-DYNAMICS-CLOSURE",
+      "class": "CONTROL",
+      "parent": "ROOT",
+      "state": "IN_PROGRESS",
+      "affected_claims": [
+        "D0-HODGE-LINKS-001"
+      ],
+      "exit_condition": "The post-C1 gravity dynamics seam is terminally classified when the two-tick kinetic owner, the relative-normalization lane, and the spatial Hodge-operator selector are each assigned an honest CORE, NO-GO, BRIDGE/PASSPORT, or EMPIRICAL boundary, with no unclassified physical TT/propagation choice remaining.",
+      "brief": "00_WORK/tasks/CTRL-GRAVITY-DYNAMICS-CLOSURE.md"
+    },
+    {
+      "id": "CTRL-REVIEW-SEMANTIC-HARDENING",
+      "class": "CONTROL",
+      "parent": "ROOT",
+      "state": "IN_PROGRESS",
+      "affected_claims": [],
+      "exit_condition": "External-review remediation is closed: public README/BOOK/monograph wording is bounded by literal theorem/claim strength; universal M1 carrier completeness and SM gauge representation/commutant gaps are either proved, terminally no-go/bridge classified, or explicitly quarantined; CI contains a claim-strength semantic lint preventing known classes of stale overstatement.",
+      "brief": "00_WORK/tasks/CTRL-REVIEW-SEMANTIC-HARDENING.md"
+    },
+    {
+      "id": "EXP-M1-UNIVERSAL-CARRIER-CLASSIFICATION",
+      "class": "EXPENSIVE",
+      "parent": "CTRL-REVIEW-SEMANTIC-HARDENING",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-M1-REPRESENTATION-UNIQUENESS-001",
+        "D0-M1-MINIMALITY-THRESHOLD-FORCING-001"
+      ],
+      "exit_condition": "Determine whether the current M1 admissibility premises classify all finite/catalogue-free realizations up to the owned equivalences, rather than only the explicitly formalized candidate classes; return a positive universal classification theorem design or a terminal statement of the additional admissibility primitive needed.",
+      "brief": "00_WORK/tasks/EXP-M1-UNIVERSAL-CARRIER-CLASSIFICATION.md"
+    },
+    {
+      "id": "EXP-SM-GAUGE-REPRESENTATION-COMMUTANT",
+      "class": "EXPENSIVE",
+      "parent": "CTRL-REVIEW-SEMANTIC-HARDENING",
+      "state": "IN_PROGRESS",
+      "affected_claims": [
+        "D0-ALBERT-SM-GAUGE-DIMENSION-ALIGNMENT-001",
+        "D0-FOCK-INTRINSIC-COMMUTANT-001"
+      ],
+      "exit_condition": "The signed Perm Role cocycle and arbitrary CAR conjugation are owned. Derive or terminally classify the intrinsic commutant on the 16-state CAR/Fock carrier, using the signed transport, the corrected Hodge/CAR Dirac, and the degree/number structure. Albert dimension alignment and the frozen anomaly ledger are comparisons, not the definition.",
+      "brief": "00_WORK/tasks/EXP-SM-GAUGE-REPRESENTATION-COMMUTANT.md"
+    },
+    {
+      "id": "WRK-PUBLIC-CLAIM-STRENGTH-LINT",
+      "class": "WORKER",
+      "parent": "CTRL-REVIEW-SEMANTIC-HARDENING",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001",
+        "D0-DARK-EOS-DISCRETE-SET-001",
+        "D0-ALBERT-SM-GAUGE-DIMENSION-ALIGNMENT-001",
+        "D0-PHI-HURWITZ-CLASS-CANONIZATION-001"
+      ],
+      "exit_condition": "Repository tooling audits README/BOOK/frontier/monograph public claims against registry/forcing/no-go metadata for known overstatement classes, blocks stale phrases or missing qualifiers in CI, and the remaining high-risk public surfaces have an explicit reviewed allowlist or issue list.",
+      "brief": "00_WORK/tasks/WRK-PUBLIC-CLAIM-STRENGTH-LINT.md"
+    },
+    {
+      "id": "WRK-CERT-ARTIFACT-FRESHNESS",
+      "class": "WORKER",
+      "parent": "CTRL-REVIEW-SEMANTIC-HARDENING",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-DIRECT-REDSHIFT-DRIFT-PASSPORT-001",
+        "D0-REDSHIFT-DRIFT-EXPANSION-COUPLED-PASSPORT-001"
+      ],
+      "exit_condition": "All three affected certificate paths detect stale tracked artifacts, registered cert execution leaves the tracked tree unchanged, and mutation controls prove stale evidence cannot remain green.",
+      "brief": "00_WORK/tasks/WRK-CERT-ARTIFACT-FRESHNESS.md"
+    }
+  ]
+}
