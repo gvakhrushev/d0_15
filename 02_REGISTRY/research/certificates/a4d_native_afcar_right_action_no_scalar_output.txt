@@ -1,3 +1,0 @@
-'D0.Research.AFCarRightAction.no_unital_matrix_two_ring_hom_to_complex' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
