@@ -1,0 +1,121 @@
+{
+  "schema": "d0-pr334-af-paid-futures-source-v1",
+  "repository": "gvakhrushev/d0_15",
+  "pull_request": 334,
+  "owner_head": "e7e12c70eca25f724c609d813bd09d8c85c44d5",
+  "previous_checkpoint": "adc5bd97140caf18270b7b5e566a399946162039",
+  "owner_branch": "exp/a4d-joint-response-continuation-2026-10-16",
+  "changed_paths_from_previous_checkpoint": [
+    {
+      "path": "02_REGISTRY/research/A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md",
+      "commit": "e7e12c70eca25f724c609d813bd09d8c85c44d5",
+      "blob": "c09c68c1834e319a804ce31d45ed15a12117647b",
+      "bytes": 5145240,
+      "sha256": "bf969cf7348201ada3d8e89a0e39cd7d5ef94652c18d6c7f323682a77fec1fae",
+      "retrieval_mode": "exact-git-pin-only-over-search-limit"
+    },
+    {
+      "path": "00_WORK/tasks/EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE.md",
+      "commit": "e7e12c70eca25f724c609d813bd09d8c85c44d5",
+      "blob": "80a574b4e2ab85cf3d0a9732014f242f1795b239",
+      "bytes": 1318855,
+      "sha256": "b2718de236c3ec6135ce5659f544da48dd0237782284f40668e2bb2c8d787101",
+      "retrieval_mode": "exact-pinned-content"
+    }
+  ],
+  "sections": [
+    {
+      "section": "7es",
+      "start_line": 122665,
+      "end_line": 123357,
+      "path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/owner_section_7es.md",
+      "bytes": 37328,
+      "sha256": "c44db1f2535e04ff315db5e34a9a4e3d9f427349f968435f545b3b7c6c9577f6"
+    },
+    {
+      "section": "7et",
+      "start_line": 123358,
+      "end_line": 124047,
+      "path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/owner_section_7et.md",
+      "bytes": 41486,
+      "sha256": "36025fdf8915c90e35009564afd17d5b9f76698b1bfce6066d4b7b57a06d38f7"
+    },
+    {
+      "section": "task-brief-addendum",
+      "start_line": 20383,
+      "path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/owner_task_delta.md",
+      "bytes": 5919,
+      "sha256": "2974d8388c2da5635885d93c9a817ff78c794917846c7407b093649f44a3e7e4"
+    }
+  ],
+  "checkers": [
+    {
+      "marker": "<!-- 7es NATIVE AF CUT CHECKER -->",
+      "result_marker": "<!-- 7es NATIVE AF CUT RESULT -->",
+      "path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/check_native_af_cut.py",
+      "bytes": 13619,
+      "sha256": "d7e8de7243c1d56fef88e3f492ddb5df05a5fec28af41f17b9b3e6bfe40cf7c3",
+      "source_line_start": 122903,
+      "source_line_end": 123163,
+      "result_path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/check_native_af_cut_result.json",
+      "result_bytes": 3973,
+      "result_sha256": "7a52385bb57bb08cb88331dcebe22e1ce0b406915aeaf4ee8903444f632f8efd",
+      "result_exact_from_owner": true
+    },
+    {
+      "marker": "<!-- 7es WHOLE CLOCK CHECKER -->",
+      "result_marker": "<!-- 7es WHOLE CLOCK RESULT -->",
+      "path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/check_native_af_clock.py",
+      "bytes": 4346,
+      "sha256": "554266f026d64d6459d2d058407ddb21b11e5c17864e0e2c5942afe5918ea44a",
+      "source_line_start": 123171,
+      "source_line_end": 123282,
+      "result_path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/check_native_af_clock_result.json",
+      "result_bytes": 1450,
+      "result_sha256": "10373abf50121db90170a20918a189f1bb2da7239397253fbed35ae6128912e9",
+      "result_exact_from_owner": true
+    },
+    {
+      "marker": "<!-- 7et NATIVE FUTURE CHECKER -->",
+      "result_marker": "<!-- 7et NATIVE FUTURE RESULT -->",
+      "path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/check_native_future.py",
+      "bytes": 17536,
+      "sha256": "fdc9c8b2e9cbd65d4b98ab3525b1fca4ce82748ed1d97f0540964d4634d613f6",
+      "source_line_start": 123587,
+      "source_line_end": 123911,
+      "result_path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/check_native_future_result.json",
+      "result_bytes": 6054,
+      "result_sha256": "97d4a9689d17cbc6acbd8419427fa73e03dba6346bf2d7d36e733d8408b1d88e",
+      "result_exact_from_owner": true
+    },
+    {
+      "marker": "<!-- 7et EXACT HEAT BOUND CHECKER -->",
+      "result_marker": "<!-- 7et EXACT HEAT BOUND RESULT -->",
+      "path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/check_exact_heat_bound.py",
+      "bytes": 2638,
+      "sha256": "b42e993bb4985710ce17da2c3e75f1fa56b6a5196a830acdf95253ed376d61d0",
+      "source_line_start": 123919,
+      "source_line_end": 123974,
+      "result_path": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/check_exact_heat_bound_result.json",
+      "result_bytes": 1847,
+      "result_sha256": "83e8d0d4315ac469ec389b4a2a36c7cad5e5de0a0d6b3c6fe3b38c276833a05f",
+      "result_exact_from_owner": true
+    }
+  ],
+  "scope": {
+    "new_physical_Info_law": false,
+    "complete_physical_price_binding": false,
+    "same_task_admission": false,
+    "full_Einstein_source_transport": false,
+    "Lean_replay_in_owner": false,
+    "GR_closed": false
+  },
+  "local_integration": {
+    "checker_replay": "02_REGISTRY/research/sources/d0_proof_architecture_formalization_2026-10-24/reports/pr334_af_paid_futures_delta_2026-11-04_e7e12c7/checker_replay.json",
+    "checker_replay_status": "PASS",
+    "source_summary": "02_REGISTRY/research/sources/d0_pr334_native_af_paid_futures_2026-11-04/PROOF_RU.md",
+    "cold_start_case": "pr334-native-af-paid-futures-and-full-price-separation",
+    "lean_scope": "Existing NativePaidClockCredit ER5/ER6 only; no §§7es/7et Lean theorem added",
+    "GR_closed": false
+  }
+}
