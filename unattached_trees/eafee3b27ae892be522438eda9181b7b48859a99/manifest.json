@@ -1,0 +1,3207 @@
+{
+  "/Users/grigorijvahrusev/Downloads/d0_15/03_FORMALIZATION/lake-manifest.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "10c5be5372bd18559869bdcd0991a94d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/03_FORMALIZATION/tools/check_claim_map_coverage.py": {
+    "mtime": 1789394655.0,
+    "ast_hash": "7c50fde59539c1c5de0c00e19ba678db",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/03_FORMALIZATION/tools/check_no_sorry_in_core.py": {
+    "mtime": 1789394675.0,
+    "ast_hash": "9f87428e48c414ee3fc0966a53aad159",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/tools/d0_status_model.py": {
+    "mtime": 1789394287.0,
+    "ast_hash": "12f26e0a9d8b7a940fdc11c5a72053d0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/tools/generate_lean_views.py": {
+    "mtime": 1789578982.5468018,
+    "ast_hash": "07be089b3a197c3b20a53f0165079fba",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/tools/validate_repo.py": {
+    "mtime": 1789584383.0477645,
+    "ast_hash": "b51cb756510857d0f373e9421650dfcb",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/tools/run_registered_certs.py": {
+    "mtime": 1789572743.0,
+    "ast_hash": "5af8c654e0bea556c1e69c5b853177cf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_laplacian_3x3_correct.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "13348d86c78c484eb82e8993e1b4cb7c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/raise_m1core_check.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1ad3b02472bda3875c7ddda91c754dd2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vieta_galois_abcd.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c34941826ae79cb05804e581f17fcb41",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_af_scene_anchor_dimension_audit.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "39993ecfb3b37b9b05738241a7efb3cd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_grading_raw_commutant.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "a5cb002e7d1bfe2aad272fc5a81c9248",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_symplectic_gleason_uniqueness.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "36b857819701690356709d1d0a195432",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_icosian_e8_gram_finite.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3ae05fe705516af29f8111ebd2712d71",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_m1_repair_observational_quotient.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "914d1b1288f43bbe2aa820054f7ce9da",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_echo_no_detection_overclaim.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "8de4a427bf9c6e42755dd168de990369",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_smooth_manifold_internal_limit.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "4d9dc9675e7df4c0fb1b50ef3a665e1b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_mu2_full_ledger.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d2ddaf96d622552abf07e500c4fbe9a1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_spectral_action_expansion_stability.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "16a1da9fd72f507ed24ee046704800ef",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ckm_class5_selector_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1284746cfddaf0890c4f662164fce639",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_toral_shift_equivalence.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c59b015cfa60a5cb8867b4aab5914d1c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_smooth_manifold_formalism_passport.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "95aae742ca8061701f99776f9d998a81",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_variational_field_equation.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "14091df9f83929893be1f5bde83777f4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_feshbach_dixmier_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c428045577d278d9b12e008f248bdef0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_wz_transfer_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "295ef6b640125804cf0746dea19af2ae",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_finite_mincut_holographic_entropy.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "34f55533aebdb2bb519cd41c46eee2d3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_torus_core13_geometry_origin.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e9f6590a7a2282061f8e1fad086bb403",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_reheating_heat_trace_jump.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "745aeda2c2f2ce0fbcc821b46d575e31",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_fourcolor_horizon_capacity.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "093d177bbf626dc4bea70a99b33759a6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_root_r4_lepton_branch.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b18b78ea4af56170a4d3ff4b9ad87ee1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_af_one_dimensional_reduction_classification.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "fa60ba2549fbefa801707f24e265e502",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_inductive_spectral_triple_tower.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f7062fd0a577e8ba08298e7049533270",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_edge359_scene_selection_boundary.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "084880c330f45a3096a77a16e5159b68",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/order_memory_verify.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "5ba8ed449f891589afa5b87a3bacf5fc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_q8_holomorph_module.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9cf1cf399ad01b5e5ea37b87845b94bf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_inflationless_threshold_energy_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "7d40afc0607bbbd1128c960c272d9203",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_dsi_experimental.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "fa3e85d7af2d22457a74a5121273b82d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_loop_floor_epsilon.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b9852fa62c529e9567a292fd6c8f5400",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_quadratic_peel_born_holography.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "185a463a73b55e24f38ceaa7b6af0cbe",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_detector_layer_equivalence.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0bd93f94d1bd03690f19c62dd4118b36",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_scene_native_input_audit.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "70402286aa98d4f3eb2b269d88c3a2b6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_scene_active_eigenvalues_exact.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1dbe5987eadf22f96fbc16a3adf9d5c6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/einstein_field_eq_check.py": {
+    "mtime": 1789393573.0,
+    "ast_hash": "2d285e431c87343eb329fe3cdb6be7b4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_wz_logdet_window_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5368b2af7f34c821a4d2654e10699daf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_x5_no_scene_copy_refinement.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "fcb758192ae77f13601b27aeaff170b5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_toral_canonical_markov_partition_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "4aecc2a8da5dad1be6af2cea1751c724",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_rank3_cubic_symmetric_functions.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b8c4a25257228e4f6a80006d6dbf90c0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_generation_root_order_bridge.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "fb153568be0b5c7c4c628f0b4b1691df",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_analytic_formalism_boundary.py": {
+    "mtime": 1789572401.0,
+    "ast_hash": "2f553bbc68c8aa6d138ccf3e482f0221",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_heat_trace_weyl_dimension.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "be6a1399bc85657e86a3a6c38fbc7886",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_kernel_zone_split.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b46b6965e0d8de83f34c7cf65367c1db",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_hypercharge_flow_weyl_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c380467342d4d7a4325967014b4b0e0a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_phason_dark_matter.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "ff57132942f9fdff945ca99d3bb75e36",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cvft_boundary_channel_rank_REFORGED.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "35c0a634b9d90ce071ffc1abc452cf4c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ckm_exact_matrix_certificate.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "84c11445f94de965cefa17ccc827c5e2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/torsor_gauge_check.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c3589874b84397de4c6e2175b4690e7b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_archive_capacity_redshift.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "698b8819fbd5a77a91b68e9284bf7e1e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lattice_finiteness_bridge.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1cd7c707c254f3cdb0f7f50e4d316963",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_selector_ssb_nogo.py": {
+    "mtime": 1789393983.0,
+    "ast_hash": "c6d39491ee6082489dee056bc66b7ebe",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phi_ladder_semigroup.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "60696c137938fa7dec1f7d550fe0e8c5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_horizon_jet_axis_observable.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0c7b07c5975ef7802c47a3d39a1722c8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_baryon_s3_tensor_symmetrizer.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "763920943a242b800aef434a7edcce7f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_sm_hypercharge_row_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ee364816b97c123d980c89ce679ad07f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cascade_full_forcing_dag.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b788f8926bf60cc883742129a7d4f505",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_if_kolmogorov_sinai.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "aaf77c365cf577519a54becf21e43cbb",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ckm_phason_holonomy_k0.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1b37a397f9df7df1f076456cc5792521",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_scene_triple_unique.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5f6ea828a10415e4115b5cbb5cd1ed38",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_continuum_from_fractal_tick.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "459550dd299fcd26afb8eb3ec4a25327",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phi_cylinder_trace_unique.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "61a14dcdc62ccd9f5241a077bfd4faf4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_yukawa_spectral_fiber.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ec10ae6cceaddea8b639eaec0b6c6411",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_inflationless_early_universe_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0ed3c1c262ce52f378cc95f88d330f1a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ew_window_forcing.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "aa074b2b61641815277f50e3493a32c5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_connes_distance_geodesic.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "64e1daf593a8e175ccc9f18d67bd7e2a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/cert_runtime.py": {
+    "mtime": 1789574519.0,
+    "ast_hash": "cdb6764b288ca1dcd725a02fb04ac64c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_standard_language_rewrite_integrity.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "82b6d36a91a6d2a7500963d0b0cdae23",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_scene_invariant_overdetermination.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "8805f1ba0bdb39efba4440020928e6a2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_q8_sin_channel.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "75de3654a7518449bb0be917123f12aa",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/m2_phase_labeling_check.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "4b04248ac8025fd4505c49dfe54b84ab",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_postcore_e3_archive_coordinate.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e29984523f14969a4b75a5c319425829",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_time_2d_pisot.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "2a700629b14c46258726cc2168945117",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ckm_pmns_orthogonality.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b6fb757474cbf1fdc0264afc438854b6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_zone_current_spine.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "da55fcbee7718cbeac69a9485fdeb2b8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vacuum_cubic_window.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "43cc6b80240ce1ce6a704d767066fe32",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_baryon_asymmetry_delta0.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ef59863c74c4da46dfb56a1ce5c6e23e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_scene_native_maximality.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c569c4c65937fd52fc550dee3801dbc6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_yukawa_shell_overlap_matrix.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "2f09d7686b88324834006472aeba9f9f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_entropy_softmax_coupling.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "6d23dcc72a96c9652e6dd69d61b48503",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_postcore_e2_history_refinement.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f0cfee0b67b753479317d24cc7537852",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_completion_admissibility.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3b3c67f41e2871da0a2e1f3a46ba4c4d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_canonical_dirac_scale_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b8297c3025f471bdb29aacee82faff47",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_fibonacci_gap_labeling_owner_edge.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "4afe38c15674789a55aaca1095a4a3a2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cvft_refined_logdet_rank_bound_REFORGED.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "cfee9cdaada013a3d7b31909e08989db",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_xi5_torus_defect.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0832f12a94581f295ef4eb4f994b457a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_colour_generation_typed_carrier_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "374df06c4b272635eff9126d58c73b7d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_desi_bao_sde_failure_diagnostics.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "4e205638310afe61bba29f75ffa8d5a1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_holonomy_linear_form.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "7b1a829673872dc1f83cf99311cd50bd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_forcing.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "8fe2649492cd8abbf6f46deaf9700167",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_spectral_einstein_response.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5c30e1bfede43d785793e7321fdb4e2f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_g_a2_einstein_obstruction.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "47b780c2a53f7b98cc5f61b1f08bf0dd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_self_substrate_trace_principle.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "8cc46d9ca15f41d99a87ab8508fa0ac9",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_frobenius_division_3d.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "a3234a741d9ec6a048484c6aa0f7cd80",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_redshift_drift_expansion_coupled.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "50ff70ead677d3019092046259a273b1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_pdg_strict_passport.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "8fe8104059c659fc7fd6ec83f9568a75",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/d0_ckm_mismatch_bound_verify.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "609d1e66e6cb9ff8cd40af00a622475d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_charged_lepton_shell_bridge.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f07f13369bfff6de98ad788fb31132e7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/order_memory_control_verify.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "bf1db7818b9d7e2e35204ad485e1b369",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_selector_basepoint_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "aa864e7c47acfcb17323a94e27f09582",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_continuous_time_semigroup_envelope.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "2b0c4b8cbef65e657e67d32081f0609c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_master_bootstrap_and_volume_derivative.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e7b66429c446ad7547787543ef7ce15d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_connes_graph_distance_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "7cd24aa062447abd8cfe70729ca78c2c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_seam_form_forced.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "28088a62231d6c3d2d5d40a0631162e2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_five_primitive_no_rank_to_neutrino_shortcut.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "d370ea524be48509d22bfee5e8cc3c36",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_dsigma_role_cycle_carrier_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "221d384c91666c8e93778c65ad1a3ebf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_delta_alpha_exact.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "50f611072b5fc7d4613a30b4f1d75cf5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/order_memory_source_verify.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "77a102f4d0ca65d4b581d4981eef7065",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_self_reading_functor_input_audit.py": {
+    "mtime": 1789572421.0,
+    "ast_hash": "058189daf21e7cf794f4c1e0afc6a3ee",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_edge_alpha_trace_constructive.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "de68a6ca65646b52210dfc99e24deae4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_fibonacci_bratteli_refinement.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f810fd72ba6a0be75ca1d18e706d26a4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_postcore_e5_alpha_residue.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "abd7ae433e1e4fe31d8f5d2a31090eb2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_neutrino_delta_alpha_norm_square.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e5f2923378f7f5149e1936f270cf56de",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_detection_quadratic_types.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "678b7d3d7e40ec3c0311cac33648d5df",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_v1145_operator_bridge_triple.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "9d3530533a394946dc22b13e703b6004",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_concrete_physical_detector_representation.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f0c757c0c1b87c2b185873535bd689fe",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cosmology_entropy_flow_likelihood.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "ece117aa50610767fc60abcb9cdb961e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_present_core_maximality_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "84e7bb168f68a0561ff6b1609ac269b2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_af_d0_spectral_invariant_comparison.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5875252799e52b908b56aa7b94132a31",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_gravastar_os_arrest.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "93f41c08dc0118c6fbb174200ae54992",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_higgs_condensation_present_core_maximality_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5c48334ff004d12f8a60bef2a3dd466a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_final_continuation_dependency_graph.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "0f663d13fa7f87d3c8473ee46871a7dc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_strong_logdet_pressure_coupling.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f9ccf38195019efdd2323f2785e8ced5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_pi0_branch_defect_generation.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "e2c39c71c80bb93d03f84412bd4a6b99",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_generation_overlap_response_origin.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "6a062cca20949f4c4dd47876516de5fb",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_packing_limit_probe.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "96927766abd7402dfca2d1547e185de4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lucas_voronoi_markov_partition.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "526ee62144bdc5929bd1564cfd345b59",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_energy_pressure_compatibility.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "0dd0a2b6b6a1577db25590a5223000e5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_icecube_hese_baseline_comparison.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "cd025658b5e0957d13237f909c02839a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_finite_spin2_wave_operator.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f892da076f6575b893514937d7e5efbd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_raw_readout_input_provenance.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "49a344d21e73aca9286902d308ccbf30",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_carrier_not_icosahedral.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d61e5569d7d5c5a97628e0d6d5a2f449",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_hbar_symplectic_capacity_status.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "12010a71d61f01f717ca02a3ed152212",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_master_evolution_theorem.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "610dcdba76f91014ac361cb00dfac5f5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_independent_detection_repair_grammar.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "09d387d81f6d666ee0f0e000d0f5ee93",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_isotropization_residual.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ff3d70ed08f48c7e1dbadbd74adeaef6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_fractal_tick_informational_mechanics.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ddaf55e56ee931d4763eea0447d9e82f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_raw_hist_input_provenance.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "6a5cacaa9d66ff6da1cb729034f388ef",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_carrier_full_forcing.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "866d09fe3a2a45b267346de403bacb56",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_branch_index_unique.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9f5211d6f8717a2ab82c5f574af60a00",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phi_sturmian_profinite_code_conjugacy.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b52c0b78057ff9a8da773796d84e72db",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_yukawa_qualitative_selector_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "7d8dff884037e418900fba3331d40475",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_member_zone_isomorphism.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "16f69b10874bc4bd72ea2c99eaae9041",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_majorana_not_forced.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ce9b8f14377c26cb6c62dfb67f5b5b51",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_information_quasicrystal_phase_unfolding.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "57f59b417e890d262688d5b760c9f9eb",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_echo_passport_negative_controls.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e518e289f9a1a51f32465a2b9a8a9b60",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py": {
+    "mtime": 1789394410.0,
+    "ast_hash": "210cc0dc6d7f07f9ebfabcca823a88dc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_physical_redshift_detection_passport.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "10119b5349018c799384b4b36a7824d1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_final_core_maximality.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "235904a8a355920246bb8a9cae13e817",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_scene_matched_owners_derived_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "be525e88bbae2038ac10005d0292ec15",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_gauge_boundary_commutator_obstruction.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "adb625af3e2c946911ab0576e87501ff",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phi_qso_redshift_levels_desi_dr1.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "aa0e0829c84d5988c1556f8f91c7da4b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_page_turning_point_rank.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f790830d69b3c989c5d3b4d70cc17744",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_subgaussian_hst_admissibility.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "816e793798fda36460abcd1a446aab91",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_condensed_phi_vacuum_cut_project.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e4a08373119f314bc91081d1ba66bb03",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_scene_spectral_lift_interlacing_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "4c6246d2bd291e32a999543be88a2d4d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_higgs_phason_condensation_owner.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "deeade8e629233ff728baa5c2bf58f3d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_rank3_metric_transport.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "915379ecd11a2055f9cc5d15254bf5a8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phi_fractal_tick_dynamics.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "b23e19a72738f9c56d539fad6ca3c1ed",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_raw_alpha_no_bridge_as_core.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "f170325533c0b0d928c96f8b1e8ddac6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_quasi_generation_inflation.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "89caf9fb486b76c4c5d74b3b62ae0d24",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_wz_explicit_function.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0e22364855d4bb766afaf88202e5d17b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_heat_trace_expansion_fit.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1414fdd4eb27cc58793a2a8fd978fe6a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phi_sturmian_cylinder_conjugacy.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b3f58dd010e7db7df5176366540ad39a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_postcore_e1_representation_extension.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3fefac74afd10fa1e3e1cad2c93ebeaa",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_desi_bao_sde_real_data.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "2cf46383621cc8e558b42e94e230f8d6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_dusty_plasma_d0_mapping.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "17c1b91b22024a9d543f30b0d182f179",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_pmns_seam_topology.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "8e6ce6dda3c64566bf79c50c06ab674c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_sturmian_refinement_discharge_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e87cbf55790bd2514eadad3265858389",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_af_feshbach_compatibility.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "af4fb6dabe9f7633f4b64878b539df0c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_horizon_emission_conjugate_feedback.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "2f953df07f423197e0b4d193a4a70bd3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_horizon_feshbach_radiation_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "da40df63a610cf84c404e92852043085",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_scene_center_spacetime_convergence.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6b155412f5f38060e971fde849a2e72f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_initial_covariance_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "35a67e0f554952f909f28e10994afef7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_x5_no_manual_redshift.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "50e0dd6ff864f2f02da2d0b6240c3131",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_x5_primitive_contract_complete.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "b4dbd2c8e5c8e7a00774e73f21f6ec4c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_scene_bartholdi_typed.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "db2741acba29cae708c8b340207e80cc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_self_unfolding_observable_relations.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "095ea8b6bf220a8e6271faf2bb5408c1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_higgs_yukawa_section_transfer.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5ad7ce3f11193df10571d4ed5d3607d3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cosmology_closure_dependency_graph.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "1e1fe70f1552ba20114210ce34abc226",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phi_qso_redshift_levels_sdss_dr16q.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "5504ed3015169d49f3bdcd28b4f28d9a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_edge_moment_witness.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "64cd72401b9a57f82a3659a123429cfc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/raise_selector_minimal_check.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "894b95b09f00c9a8ae63c91c8f11cd2a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_sm_hypercharge_minimal_denominator.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "4c00186414af5e1f42c82599d38fdbd8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_critical_collapse_dss_echo_lattice.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "75674a4d8a2ff4fef0da72c27d7c33b6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_boundary_dark_survey_driver_kernel.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "cea2424f5c09e40df2215b1a1cc57ac8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/relational_coherent_verify.py": {
+    "mtime": 1789574441.0,
+    "ast_hash": "c2825ba245c5b5f8dfb6cfd23ef80dba",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_quasicrystal_carrier_forcing.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c87f396679ae8a61f42f849a2e5bc079",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_final_research_closure_map.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "ba03e209e6b5edd20349c7c417ed6d66",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_fractal_continuum_predictions.py": {
+    "mtime": 1789572526.0,
+    "ast_hash": "488b6f5e2fce6026864a22c3ffd05bff",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_flip_inertia.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "b280c4fa3db93b5fc54d6a6114922988",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_window_fractional_charge.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "12a7a41d8d208820255505fa38f5ac3a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_wz_no_survey_tuning.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "cc62d334ef1247c6129dfdfe35037cb3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_nonabelian_seam_gap.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "86ab7cab3c86e82b845f275c11a448df",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_five_primitive_operator_type_firewall.py": {
+    "mtime": 1789572421.0,
+    "ast_hash": "742133e3ac10fa4e9df607621cc25572",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_scene_dirac_covariance_selection.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6e3abd95c058cd9f776eff57e1117a5b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ftheory_lw2016_chiral_recombination_layer.py": {
+    "mtime": 1789574601.0,
+    "ast_hash": "bac3f5b0d73bc221a456b1163bbd870a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_pi0_discrete_angle.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ad7e8fc648e762d3c970826214729175",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_v1142_hurwitz_phi_phase_rigidity.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "aebdb5686508695b0f3094fd754bc5bd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_rosetta_standard_language_guard.py": {
+    "mtime": 1789393983.0,
+    "ast_hash": "ffe4900a08a471c1aa1a790445ad0526",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_dim8_network.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0411259b7a2a33b73dbf0bb6404b6f52",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_transport_cubic_galois.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "00868872735b5e9f506302a207bc524d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_gap_label_genericity_nogo.py": {
+    "mtime": 1789394410.0,
+    "ast_hash": "ceb60045559ae42cb1d18fed17abdb4a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_detector_catalogue_freedom.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "86c09f9f3153a8f1402fc56224d9d2b6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "0d8012c5d68a82127de7cda5137016f5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_noncommutative_solenoid_gravity.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "609f72a49c82e2c86ca07b2b40ad4651",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_dm_classicality_guardrail.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "9d6b67a9c73e7dc6be1cb3608833dabd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_flip_entropy_sde.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f4632648770740eec5e4e11a50042792",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_feshbach_schur_time_delay_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "78df08b80b199cbb21471738c4479180",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_dim_ladder_compact.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b5552479f9c0c2adbfb23773b4fc7587",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_signature_31_split.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "cd6b73fd52bf03ede82ca26b1fb61045",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_neumann_tick_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "2f0490f0c8805a114ff6f956e411376f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_window_offset_chirality.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "1225e2950dc26c9112587448c42ebb30",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_spectral_scene_rigidity.py": {
+    "mtime": 1789584111.9700503,
+    "ast_hash": "8f73b0a1fa13096f2382a429c6c17a97",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_root_operator_no_status_only_closure.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "1d4be7fda3246b5c088b547f18b66761",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_d0_composition_real_quotient.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "36704b3d380f84762da91ca2dca70da5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_trace_heat_capacity_gravity.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "4e13beef12e30cc44d6aa22871b560b3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_proton_terminal_destructive_readout.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b3f89dfc5063dbdbd34e5609a62cb064",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_h0_evolving_w.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1ab516fb7fb9e2aae016bcb9da72b3b0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/window_forcing_check.py": {
+    "mtime": 1789393983.0,
+    "ast_hash": "e7a0527ee0cfe09d90b766d37380256f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_charged_lepton_transfer_certificate.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6f94fefd07a8105771415a9b4960067a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_e8_quasicrystal_slice.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "fd85248778f980785ee092f018a0010d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_fibonacci_if_bratteli.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5190e838c87e3245bdddef10cf6be6c4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_profinite_tower_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "acd3a37ce84ab200ca394821dc1cd0bd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_black_hole_capacity_a4_witness.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "2df395be481ff6ab38e8c572a78b238b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_mass_sector_completion_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "671885c37362a3affdb68b806666bb1a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_pmns_baseline_correction.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "62fb97365dc5d12a86887763891b5a26",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_toral_seed_markov_maximality_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "dcbf005d183c0d05c2e5a15502d205ae",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_book04_centered_full_support_selectors.py": {
+    "mtime": 1789574441.0,
+    "ast_hash": "477363008c2c8574cee0b4e92fa41e2c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_seam_curvature_action.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "d24f96643e9ec501e19538483e64c186",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_gluing_anomaly_time.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9b0ba2670dbcab6f73f6c9be4dc4d493",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_born_quadratic_origin.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "443381212e777668f9feb165d3c446e1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cmb_ns_laplacian_ids.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "447df691fa467f5a1b4728313ca6c12e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_dark_archive_transfer_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9a58cd01c7688592a009874db2bc2276",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_dsigma_role_transition_graph.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "23f6d20e32e8561ebd8520f4b5d1d94e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_connectivity_spectral_gap_speed.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "615f6c31fc174e26837a544f7f57acf2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_x5_extension_status_discipline.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "7cb58afc04832dbc76f9edfbe151a13d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_book04_combinatorial_selector_origins.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f9c8d78e959e92f6c82e0c7525db314e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_no_axion_finite_cochain.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ff8b404bf9bae2b0240ea6e53aa49f92",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_scene_dim_even_fibonacci_forcing.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1e6a8acf9dcf1b572d74aae8c860c0fc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_degree2_three_types.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5f38512f5e1285151672b5a511fbf785",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_macro_einstein_interface.py": {
+    "mtime": 1789574359.0,
+    "ast_hash": "7211edb7a508e992d76c3a0d27cc25f8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_canonical_operator_search.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c811d5608f2ffedf44bf6909bdd29fcc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_generation_selector_origin.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d1c42b04afa331dcdd65d4d63b9c0b80",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_feedback_partition_function.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "b6c5b421eedf57323db789f8064a760b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_riemann_hurwitz_branch_index.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1d11bf254bd4907cb1fa95cd43d380af",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_leading_term_sweep.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "57506aea8d1679a3558fc021388e6189",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_two_completion_witness_audit.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d6c78b4ce6a2004497567d80b0703d3c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_assumption_ledger_green.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "6b647654637f966c2dd87a7b05ddc7d8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_total_extension_primitive_minimality.py": {
+    "mtime": 1789572401.0,
+    "ast_hash": "c1ad6d0433ef15e7d441552874e986cc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_finite_green_resolvent_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "00b787b81df5d1b6b4a87220d2c35df1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "7cb1be9df118e843013ad70387a11373",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_five_primitive_semantic_dependence.py": {
+    "mtime": 1789572421.0,
+    "ast_hash": "59120fd515ee0e12bed1237717bbf360",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_sde_feedback_reduction.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "1031d66dcf147c102858bc81381850ee",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_neutrino_mass_passport.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "25dc3796d382c37eef4274e51da50ae0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_bare_graph_decimal_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9d0135c198631345a56eaad3e86f3269",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_higgs_phason_orbit_nontriviality.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "78eb3b8b74847282fb5bd0e7e99e4267",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_quasi002_phason_strain_generations_baryon.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "07efdb96c433681a85e71eb9e1e8a63d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_baryon_40_56_anonymous_poles.py": {
+    "mtime": 1789574657.0,
+    "ast_hash": "11e28ae66de15cecc47d9458db3a5607",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_tripartite_scene_xi_intertwiner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f24acfd737153dcc5648b7d15db636ac",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_feshbach_schur_dynamics.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "8a717d2c76afa83bf6174db378e07bbb",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_static_dynamics_hamiltonian_bridge_integration.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "4ba6f6988d7acb250505c4609ace84c6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_class5_aliasing_cabibbo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "773995ccdf9dc47c057a3054dd4ca4c1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_hypercharge_graph_flow_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "fe77a312ccded2ed60418348af21a1fe",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_profinite_spectral_tower.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c5c39c6e38e5015f95e052dc4bf88cea",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_neutrino_phason_decoherence_passport.py": {
+    "mtime": 1789574601.0,
+    "ast_hash": "3824a88ef8eaef37642518c4f98eeade",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_smooth_manifold_passport.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "b5576905117272490c57096957a2bb71",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_window_scale_discriminant_forced.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6d7b4a0b0f979efaf112ae0d4f8a95cc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_window44_totient_m1.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c9a4c7ffa07a9dc97cf528c7ce9d60ef",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_raw_self_reading_actual_aut_group.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "2e788b235531409ca22860fd9bd9d5f5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ckm_class5_parity_exclusion.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9cd9b3629853652e93a13ff6545bd202",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_zone_repeat_catalog.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0415323b3761a346fc146871803f4af1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_canonical_refinement_scale.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3df5371a056f6bfab902a23b5b85ac44",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_delta_alpha_pi0_moment.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "9274976af337482b4b242608d0a7e4b2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_yukawa_hierarchy_owner.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "e502d86da0a0191e532862fe14248e34",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_logdet_window_scale_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c2fda94ce0f82d29e112ae01cc46134e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/process_memory_verify.py": {
+    "mtime": 1789574441.0,
+    "ast_hash": "4b4fb139ca9f1fb1fc441356acf483f3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_finite_feedback_equation_of_state.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "6ed8fb68da98e9a75227d94edbcb59b6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_continuation_no_status_only_diff.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "89c608d0a282af0ebf83564aa1db4946",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_transport_splitting_field.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ea6feea1a2b8b5ae95bda88f7a732263",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_detection_scene_bound_equivalence.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d2daf53d96d69c1c102a1612ca789ea2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_reheating_percolation_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "2837ff240dae467f76646e2c47d7bc66",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/bridge_invariant_generation_check.py": {
+    "mtime": 1789393983.0,
+    "ast_hash": "0b97f84ba72d6e1da3dd8b7cdb283366",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_neutron_lifetime_rate_closure.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6c3394f3fef32669021b27769127d8a3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_root_r3_multiscale_tower.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9cf647941512ed7d6b514b31ba74bba4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_sparc_hull_boundary_response_kernel.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "e7b1b791a75a76fdc3ed39344cc333ff",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_total_closure_board.py": {
+    "mtime": 1789572401.0,
+    "ast_hash": "c51e59cf87ae6593cbe460278ed53785",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_root_r5_alpha_log_cesaro.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "fa11ca07ec5f9be2d3ebfbfb6696e5fb",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_mass_sector_metric_underdetermination.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6ed2a4078542da2af30039885ceb9e90",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_toral_shift_equivalence_supplied.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f5c2afc956e5fd3ca63cfd9be96dff71",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_v1133_bao_sde_reproducible_passport.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "82abd2d89d7cf02f18d2903f71f8b13e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_meson_defect_transfer_algebra.py": {
+    "mtime": 1789574657.0,
+    "ast_hash": "cbbc41f64c4c81e73f17ba354d68b53c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ligo_discovery_negative_control.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5aff33176458755d4b4df273c44af5e6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_horizon_hum_transfer_observable.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "dbb7ec16e8f050f2a7c750fc46b88010",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_root_r2_archive_contraction.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "bb3472a4e585289d3e65fc14e770488e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "b44d2d26fc124a7d3950918f10f257fa",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "4d572bec958113eedfd77b00203828ab",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_qnm_delta0_overtone_ladder.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "13f6eff54c6dee3cb20c06fbd8656225",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_wde_sign_normalization_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "47e240d41250cb1d6fe97edf2ed985cc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_internal_feedback_resolvent.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "0e97f6698569248a13eaa77ff98a63af",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_reheating_energy_budget_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "44cba36e7e23b3afbabdd64e34b11f83",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cosmology_final_no_overclaim.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "eb469263a809f48c7ec094cfa7b950f0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_puiseux_decimal_section.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "07558b5c6eec4450c7d6fecd72b99c4b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_optical_jet_backreaction.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d8d07704d0056262d44ff376c9169a5e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_compactness_def_forcing.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "32b728daf7d8256b26a3948e0857fff0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_quasicrystal_phenomenology_operator_origin.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "9927ef197992c25aed9d9a13eb1f083f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_thawing.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1c63463988350386cc79b587f806ed53",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/gap_w_witness_check.py": {
+    "mtime": 1789393983.0,
+    "ast_hash": "b1f056e8c1894cf977928c5088ac713e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_sturmian_puiseux_coefficients.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b9daaa55e0aa8493c58787c48610c5c1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_xi5_cross_sector.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "4c21112b83f5327d97b5a0db5561fef7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_d0_tiling_hull.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "9a6102248dc411e71307fd9f2948255f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_mu1_rank_trace.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f081217896dca5a89b3a9afffc1f8744",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_raw_primitive_semantic_dependence.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "babdae3e1acdb0eab3f6cfabf65d812b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_perron_gns_tower.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c33f478356ec26e6570749ab99f109c1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_window44_group_spectrum.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "684175dc014a5da1498030099db9c026",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_gauge_boundary_commutator_theorem.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "2fcdeaf7045aa53051366e74a132d30d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_friedmann_instability.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "1b57a6fcfbfe510c2158378924128ed0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_echo_delay_exact_formula.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "aff30a32104cfcc6bfb9b2ce97fc5171",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cvft_baryon_s3_scaffold.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e9f5189ecc6d90496251aaff3376b3b4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_ramification_puiseux.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3b9372b2889808aaa17f276a98e92d19",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_verified_closure_protocol.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "affc7eee46598f673484bf931e233389",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_wde_z_map_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ebcefbb3f919b6fa0478d76e354f2cb1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_scene_laplacian_spectrum_forced.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ddb174886a8f06fce3e1fed40f6b24b8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cvft_uv_feedback_tail_bound_refined_REFORGED.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "4c429fe82acc9bf5201f26fa956125c8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_residue_delta_normalization_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b419c51ed1b36286061579f3ee0580b5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_sm_anomaly_cancellation_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e993653be7f0d3c510c9136a9cc17222",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_scene_native_feshbach_lift.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "58893f709ed843133f93cd5cc739d5d1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ligo_merger_mass_defect_current_catalog.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "b8a221e4402539fd27c2df0f9f8fb556",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_static_to_dynamics_owner.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "89c7578bd3baa9a48377c87fc9e0faef",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phi_step_h_desi_dr2.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "95fcee641cf8ed25441ef87a1aa3c3f5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_canonical_dirac_covariance_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "cdc336605cf6391cde8ddb1229afb3c8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ramification_edge_ueff_companion.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0cb3d13cceef17ce6265e5fb4b4838f0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_green_puiseux_scout.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "099593a42221b56aac680b5d2653021c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cmb_canonical_smoothing_maximality_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "20d4cd8670484b5ae7883ed3f99d68b5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_adler_weiss_symbolic_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "106367bda5c4a4d20e8eb317aac5103e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_bridge_compression.py": {
+    "mtime": 1789394287.0,
+    "ast_hash": "69006e7f15767e9db9eee99ec69491db",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ckm_overlap_underdetermination_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "481150688473fab014a84205aaaaf8c5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_m1_cascade_scene_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "a21452275353b31803ab79c94fde90d1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_x5_semantic_dependence.py": {
+    "mtime": 1789572421.0,
+    "ast_hash": "92c9cc49ae51319ba7dd78de0a49f9b2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_adler_weiss_internal_markov.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "2843be41f0cbec02d8366eb5e24dad36",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_fibonacci_anyon_uniqueness.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "10076bd2457cb6e25f91902b3dcccfe7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_quasicrystal_time_sturmian.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "16c3d605069a59a5ff050df49efd23a2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_root_r1_representation_reconstruction.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f44b4949ad94c55b087896ba8738ead3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_higgs_anchor_projector.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "cd927281ae8c099ff9b352ccedb350fb",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_postcore_nogo_strength.py": {
+    "mtime": 1789572421.0,
+    "ast_hash": "dc2600e9bd760d743decd801935af970",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_final_survey_likelihood_and_baryon_form_factor_closure_20260522.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9e8ab41a9131db112d26a03baa3361f0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_si_calibration_boundary.py": {
+    "mtime": 1789574359.0,
+    "ast_hash": "75983f9f6c98e9a9766b11210e7aa05e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_x5_operator_type_firewall.py": {
+    "mtime": 1789572421.0,
+    "ast_hash": "e4aafe56c5650beb261a9153ea1328fd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_black_hole_information_unitarity_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "44086c4f7c27e1985918a4c36f4dcb15",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_m1_class_admissibility.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "8f4372830a47ec3e404bb9c85a50dab7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_edge_invariant_cross_sector.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "dfee3e0e829fffb8da74dc424b34ed84",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_postcore_no_manual_extension_data.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "d73f5cc9b78c2c256228267e404260c0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_jones_index_phi_finite.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "25a0b53f17c2d7f6178f80d22c2500ff",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_postcore_e4_lepton_selector.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c9d86e7e0c7295827190ed60aa0072d7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_canonical_dirac_scale_selection.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c18b65d9214fab73176ba839cf6e7e5b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_seam_holonomy_alpha.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "54e006edbb52d9fba851820d70f8379f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_galois_lorentz_signature.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "368a8b746f6e9f4c37db00ef03bdca8c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_postcore_extension_boundary.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "a4eca06857d263eca96dd56d8bfdea46",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_detector_m1_class_representation.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "a1b717db547dd2fcec9bbdf9a9c8f1d7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_alg_closed.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0a8dd077bbd27c5f6a0ab3233e0e3266",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_x5_no_branch_to_generation_shortcut.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "c0da4b0c8133c0b3abcff6cc3fd1aa69",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_gravastar_gw_falsifier.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "8538df26b0de984f69e224dfcd2b1d67",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_joint_dirac_scale_selection.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9c584a7fcb081829ffaa881353fe8e43",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_no_false_physical_promotion.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e7820b21a927f83f3ebb4d14f079c6a4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_wz_cpl_passport.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ed33b99b33690565249e8358cfd8f87e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_gauge_mass_gap_plaquette.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c373ba1a1433bdc844eeec3babadec40",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_detector_m1_predicate_boundary.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "cebcf4910bcb925260940b4a709807c7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_seam_location.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "cb51f2bc24241f24654a1aeadaeb38a6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cvft_ueff_pole_discipline_REFORGED.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "52397099d48e7b4d3b533f5aa15a7ef7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_pressure_capacity_balance.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "31636a7263625350e8ba1ad3995adb1a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_hypercharge_bl_direction_bridge.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "974a0aea52b7fe739a3b66eb2f04fe85",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_higgs_cube_forcing.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "360acf13211feb655245c73a12d63305",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phi99_depth_forcing.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6e402c6a2a3ddd37d3d2e2c3eb9b807f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_five_primitive_no_manual_redshift.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "a7b1387ffe3b66c21e5516d66a9c98a4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_green_puiseux_operator.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "46515b8f18c70879d3e8ae420e649530",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_feshbach_residue_finite_sum.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "214a6664d5522019620822a47e5cfaa8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_q8_dedekind_minimality.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d3c0e525d3925385e6bad86b3cfeda3c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_sector_galois_closure.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "15f3206f8bd5c984d272a68b9d10ce8d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_finite_spin2_wave_operator_concrete.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "2aea60c916ccc4b3c62662cc75d7a3ac",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_domain_wall_mesons.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1e5a24e077e9efbe8649aa918e61e5ca",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_hypercharge_anomaly_variety.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "265a33ee3525d1cc623444be267304c7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_inductive_spectral_triple_isometric_leg.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "a4eb6b43cf69e2d8bbe9263b5f709c89",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_raw_graph_coefficient_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d9f200f6b8bdffc74935a58c2f349cdf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_connectivity_threshold_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "54aaa4b6e3964b27ac303e2feb7bdab3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cmb_fiedler_freezeout_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d9a731be7eeaa78abb4bdd29202a5873",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_raw_self_reading_no_stipulated_output.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "7543beb347676865818ee3b7c09279b2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_selector_dynamical_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3f5bbe2544b892c8b8d3a39db6ee2b09",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_alpha_measurement_limit.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0e402389c6901fb626a11c41c12f4847",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_terminal_feedback_modes.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "c2925fd2def07a7722def1f97c82cd1e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_rank3_causal_cone_forcing.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6ad16f7474e4a9e39042840f63ee20ae",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_horizon_hum_empirical_passport.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "46ca4a6076e2655f17f46b3591271c66",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_dirac_laplacian_compatibility.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3374b5b1b98ee47a5bb97be41af658cd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_icosahedral_cutproject.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9fc88556f139925e3606b58c77632bed",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_v1143_forced_return_windows_capacity.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "e7334a64643575c01c32918ea2dc7d74",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_mobius_witness_topological_halting.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "7426cb977968f400c959c1b5afaeabe8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_raw_grading_no_manual_signature.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "f705fbff39be942e29a6d5fc8134d689",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_magnitude_maximality_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f4575a4ef2110bf59cdb2bb66b60046f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_x5_model_witness_required.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "1018f80f15eec9cc78d256a93dbefa4d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_five_math_stitches_no_overclaim.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "b7c70495afbf1b99511e3a32c8bdcf47",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_transport_cubic_galois_s3.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3a68ce97688a8c7a88482607981e89b6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_pmns_delta0_nufit.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "8ec6c86afe249e5a6c40d52a8c2d750e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_unity_split_spacetime.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "445806c9c10080efdfe4f48504141232",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_puiseux_uniqueness_obstruction.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "99782c76c89ec853d92b29c74b1466d5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_z2_spinor_cover.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6a3e1c834f9696379065fdd4308a35e1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_heat_trace_energy_functional.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f1cd0080d3eaf74902a7810074c24365",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_xi_operator_family.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f5ef99c2929f4505320237b0df3d4a97",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_canonical_xi_anchor.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "edf1c8280cd7c713ebdbc5052407cc91",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phase_cycle_frequency_realization.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "bdbadd8d792a8b66ae83a20c41eb2364",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_puiseux_transfer_saturation.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1b09b5d2392a371b7ad0379d35079e5a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_tripartite_path_tower_classification.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "48305145d304ff8d4220c5706ab08c0e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/d0_branch_row_minimal_extension_verify.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5d50d938e541a1ecf56472a4e4692314",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_affine_shell_readout_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "697c0eb46d84d74ee75f7aa70c4c9505",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_canonical_puiseux_shell_transfer.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d9ae8ea545a6d3065c435fd26ae0364c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_omega8_center_collapse.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d4476b98121fb25d6c5bf1b041a9c53b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_page_curve_finite_rank_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ca53a2cde1122856e48dabd837ced9df",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_feshbach_residue_amplitudes.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "888cf9486e103be57e09dcee8a8f84d0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_gravastar_compactness.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1e7a17a8fef5b962e68372bb21b5f236",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_indirect_coefficient_owner.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "6d11f8c52d99e40c6e76c450f90aef1c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cmb_ns_smoothing_undetermined_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "a21e59a0b8859b587aad705da561f90c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_d0_redshift_drift_direct.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "bf38a8771fbca85652992b2ab8a4aece",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_five_primitive_no_scene_copy_refinement.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "ba9b584b5ff99e657f8863c972f47037",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/close_gap_e_dimensional_check.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e089d1fbd713b03c5c039334ee217106",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_no_go_stress_test_suite.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "4cbc0ffe0e0c4f3ff320e640f877ff38",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/order_memory_axis_verify.py": {
+    "mtime": 1789574479.0,
+    "ast_hash": "e5c97504b839d3c2375674ce17680815",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_scene_spectral_intertwining.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "089530942eb4c8adbed325d66ffa1a8d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_mass_chain_alpha.py": {
+    "mtime": 1789393983.0,
+    "ast_hash": "4b46e3f2968100bab61a95fcb3fe1925",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_five_sector_field_ledger.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "42cea6d15d888545d09c73f9679c5e6e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_higgs_return_quotient_action.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "970d6cc5cd10c69a47a2da0a55d4bbf9",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_higgs_logdet_stationary.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "501a086af0582c069554868c120b5745",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_entropic_archive_gravity.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c8fc46bc16c3ea0fcbcace19ebdc0e06",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_mixing_hierarchy_inversion.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "83fd50c820db7a86b4e389d6b0841515",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ising_anyon_exclusion.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c73ba80372fb2cb9540d9222c78384dc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_dixmier_feshbach_finite_heattrace.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "dd9762551b5eb1acdd758cae6cfe88a8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_single_section_gravity_completion.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3844637b5cc8a71ee584158f6686cbd6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_c_lightcone_percolation_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f81696d3db003575a462723240ba0b22",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_sector_field_independence.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "37d5901309b4d56e1d27d4bafb6c6fba",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_logdet_second_response_and_stability.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5b1d2a23911fe3ab9e56cdb1fd02a4fd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_pressure_eos.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "98569be4ce5cd92a3a9b1a4a0f7574d5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phi_cstar_passport.py": {
+    "mtime": 1789393691.0,
+    "ast_hash": "bcf822fd425edc6c23130b43f1e1c607",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_meson_positive_defect_transfer.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "b8c92769a65eeb5768071b4fdb60fa6e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_measurement_horizon_equivalence.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "08e3ef0f0f2454619c3a7b57f00e3487",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_nuclear_shell_contact_src.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "16d07d5bcb493fc162c8a20df964adfc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ftheory_lw2016_d0_filter.py": {
+    "mtime": 1789574601.0,
+    "ast_hash": "13af2f9e82dda2bbd3021750ca198806",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_root_operator_semantic_independence.py": {
+    "mtime": 1789572421.0,
+    "ast_hash": "f540b1652775bbe67120eb2b9e9f5ec2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_toral_automorphism_galois_balance.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9c31faf76c61ca367fadfed862683c75",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_wz_passport_boundary.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "86771d6b69a014db1e5b75d7fdb1e026",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext_scene_feshbach_compression_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5af54e55402417ce05475c63caeb9e33",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_delta_alpha_seam_closed.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "a6b980782415dd8870908a23f0cce2f7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_pressure_coupling_from_relative_acceleration.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "7a9f5e61ae8045e0c2f9dd9b7ab6a034",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_endpoint_conditional_expectation.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b8fa474aafaf59cd407070c17e891d84",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_hypercharge_bl_freedom_localized.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f378ad779c69c6a4b42f56d37a522ef3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_dynamics_not_primitive.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "fec2af66398c4b667691f5064d6441e3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_transport_root_labeling.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "08b8e0761fe99e935ef57b7d1817fcad",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_v1132_gauge_matter_ward_anomaly.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0c8dea76f42d1975d7fc651af3bebec7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_weak_field_poisson.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "01160ee1ce2ae8dea1c5201d9e770784",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_raw_self_reading_functor_naturality.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "6cd21de78b0a34344fbbbcdc5bce0644",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_fibonacci_if_bridge.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b7b6d0a38043caf8c6bbd9ee8737a05b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_scene_native_scale_cocycles.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "944b9e47586a56ef7fbee3b0d2850c7c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_lepton_branch_fixing_operator_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6ec493e3cc96c1773acf122b7c427e14",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_relative_archive_acceleration_cosmology_bridge.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f72eb6eb7a21003927b95bde8dc9dc60",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ghp_golden_cauchy_bound.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9e136b0a3c304ddf0a5a43506299784e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_mass_sector_orientation_bit.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "83ce450a9a5a8796878353c915fd9928",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_hodge_links_carrier_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5b0172b2751b3ee4f52a2e2b5a8de849",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext2_scene_native_refinement_category.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9c65f5317a24bab4e5d2b1eb5d3e5b5f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cmb_phason_spectrum_owner.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c3d025b0a4dd256af1684fc281d52294",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_modular_time_flavor.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "324111fe2cbbd6140a83c824f7b7ebe6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cvft_clifford_fock_capacity.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "fc25ab9d3d81000a431d0d68c81d620a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_v1141_abcd_omega8_v9_phi_capacity.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f0b931a12ff97a5fd700d22be2c851b1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_seam_return_address_rigidity.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "9a192372f9ce873dd82be72f75a833c1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_phason_continuum_envelope.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ea2dc185ef73f94c4b8ab3f2607240cf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/verify_unified_backbone.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "35bca4dfd168c5385950a8ad23ed9f7a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_postcore_extension_semantic_dependence.py": {
+    "mtime": 1789572421.0,
+    "ast_hash": "9f9114656e08ac5f3f0c891b8f7aea0d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_e8_coldea_anchor.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "4d0f7374b18d03051c038202fbbfd9a2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_zeta_residue_alpha.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "2da1699b91cea314f8b5463d9f46f5f5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_jy_noncommutative_order_obstruction.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c9c3760d2fa2a991fa5118b3a280364c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/verify_unified_feedback.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6340671c673cc6d773d8cf1a2e9211e1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_convex_order_domination.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "3d78407bfb8374cb6a564aa8ab5532fc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_archive_laplacian_rg_flow.py": {
+    "mtime": 1789574334.0,
+    "ast_hash": "a62576c5ed6b398cac3a5419c214a3c1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_final_external_passports.py": {
+    "mtime": 1789573030.0,
+    "ast_hash": "f671f33c9b19963c006baf4d89d87b28",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_rg_forgetting.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c8e525acdab3c53218feba5d30f250fb",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_cvft_baryon_spin_flavour_40_56.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6cd789ff8276f1f824cfba0358e171d8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_toral_lucas_periodic_seed.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f069aa45bccf7529d0705a2fd67fcba2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_typed_detector_primitive_exhaustion.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e8cac04c4a560f8435c8ab60e547311f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_spectral_action_eh_coefficient.py": {
+    "mtime": 1789574441.0,
+    "ast_hash": "f0a0aa330993a70ac3d110ed93ddcc2b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_quantum_metrology_limits.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "64e99648953a494eccbad6d6b1cdba40",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_toral_integral_conjugacy.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f69bf1e1fd4c902e32867ef594682a9d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_toral_time_markov_conjugacy.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c6b0b4bc1d1069b2e2b91f802b63f86b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_ktheory_gap_labels_finite.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c136af471d3ef12f57af0c08c6f30a01",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_selector_obstruction_nogo.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "17b6621901bf241e0bc8fe37a3eda88b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_core13_shell_geometry_passport.py": {
+    "mtime": 1789393445.0,
+    "ast_hash": "e0d61d7bb50f1588fd6c5c94208dfd1f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_higgs_scalar_projector_constructive.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "2468dd149f269ab08c08a58d7e6f50a8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_finite_hodge_complex_core.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "eca327be172bdc4e74f0a431eb112bea",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/vp_vnext33_no_overclaim.py": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0bb55c93f7fe27e49085203480ce0a99",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/schemas/qnm_extracted_modes.schema.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ccfd2496406f0d11569eb026b3c0292f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/schemas/qnm_delta0_model.schema.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "78e532d7014de1d78a2261102126cad9",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/data/self_reading_no_stipulated_output.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3c64b2ebf0147dde539ab0a13df236fd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/data/self_reading_functor_inputs.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6dc613af789c0874ce719584782d412b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/04_CERTIFICATES/data/raw_input_provenance.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "404fe2046611d1c4f0fe05b241ed7bb9",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/_DATA_MANIFESTS/gwosc_ligo_merger_mass_defect_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "16ce213871dca4c3f186ec77c2e066bb",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/_DATA_MANIFESTS/desi_bao_sde_phason_flip_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "bb3bf7804a5e65afe0c6e7dadd8f1019",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/_DATA_MANIFESTS/nature2026_src_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "8918c3c714594918efec662b04e141e6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/_DATA_MANIFESTS/icecube_hese12_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "5f91cf56c1afb63d78254fd287f439c6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/_DATA_MANIFESTS/planck_cmb_phason_flip_entropy_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "9e449701989dcb4b8423aee0a14099c4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/_DATA_MANIFESTS/ckm_holonomy_external_convention_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "bcd731e3c6745e7e10ce478340740ad8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/_DATA_MANIFESTS/sparc_archive_phason_halo_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "b0d826e3f8876d8300c2dee37452318c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/_DATA_MANIFESTS/icecube_tracks_dr2_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "10bcbbb54a3ffb43666fd27e9ec27f62",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/_DATA_MANIFESTS/icecube_pointsource_10yr_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "caf6acd0c5c2ef945a6870477a184402",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/_DATA_MANIFESTS/meson_domain_wall_pdg_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "783aac817222dc274e060a12e6d0789d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PlanckCMB/planck_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "9e449701989dcb4b8423aee0a14099c4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PlanckCMB/planck_pr3_cmb_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e28b61e71182d1d7385a736f1113b76f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PlanckCMB/planck_phason_flip_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "27ca254f46bf13e5c96d9dc94ee5e92f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PlanckCMB/planck_pr3_cmb_manifest.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "00ab765baeed368a6f9f27ac1b5adf3d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/NuclearSRC/nature2026_src_summary.json": {
+    "mtime": 1789573195.0,
+    "ast_hash": "2ff8a0282378d3fb94e1d2bd47e7b33d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/NuclearSRC/nature2026_src_manifest.schema.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "32e862a241969644d2245cbc17296060",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/NuclearSRC/nature2026_src_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "8918c3c714594918efec662b04e141e6",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PolymeraseFidelity/polymerase_fidelity_manifest.json": {
+    "mtime": 1789572580.0,
+    "ast_hash": "181e98a0b81787a9bf09abe4b0422e2c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PDG_Meson/pdg_meson_domain_wall_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "a284d7b7e6d603ab5c5d60b453f6b43c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PDG_Meson/pdg_meson_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "783aac817222dc274e060a12e6d0789d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/BlackHoleCapacity/bh_capacity_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "8aa03b58dda1d7aa9b181a53164e3504",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/BlackHoleCapacity/bh_capacity_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e82bf7986ea528534db097786b93d3e7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PDG/pdg_strict_protocol.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c1da34cc09839b9ed4d43ebbb22bcf19",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PDG/pdg_dataset_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "ab2f0361929cfe36615cc82a456a73a7",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PDG/core13_geometry_protocol.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "235e50d0fae50420e67239709d806f9f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/VacuumFeedback/terminal_feedback_modes_summary.json": {
+    "mtime": 1789574819.0,
+    "ast_hash": "eff1fc815fea95ef93362b724f13d054",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/VacuumFeedback/full_wave_summary.json": {
+    "mtime": 1789573460.0,
+    "ast_hash": "396e48edf2323a36597199d50aeaf91d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/VacuumFeedback/internal_feedback_resolvent_summary.json": {
+    "mtime": 1789574801.0,
+    "ast_hash": "d50c088da029a511f96e814aa30525f8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/VacuumFeedback/pressure_capacity_balance_summary.json": {
+    "mtime": 1789574804.0,
+    "ast_hash": "d6c886fda6a37a5ccec609d3b6493ec5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/VacuumFeedback/finite_feedback_equation_of_state_summary.json": {
+    "mtime": 1789574785.0,
+    "ast_hash": "a809b3324e688a8ded13894fe59b7b60",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/VacuumFeedback/vacuum_feedback_eos_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "06b9f93fc6d22ba34b291fcbc2621269",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/VacuumFeedback/feedback_partition_function_summary.json": {
+    "mtime": 1789574785.0,
+    "ast_hash": "19dc42f524d255eb174b9ca34f10c2ba",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/VacuumFeedback/sde_feedback_reduction_summary.json": {
+    "mtime": 1789574816.0,
+    "ast_hash": "18747827242527991226ecb196dd44a8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI_BAO/desi_dr2_bao_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "751c73ebcdb9312646defef68ffb532d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI_BAO/desi_dr2_bao_manifest.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c7d20587aa2d636ab8bf026382e6c56b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/MesonPDG/pdg_meson_domain_wall_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "336909f0103776d1bc47a13b26f1079d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/MesonPDG/pdg_meson_domain_wall_manifest.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ca0224cf6590275985f0c892f7971eaf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/BaryonAsymmetry/tick_s3_asymmetry_scaffold_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "17182e51603455f3491cdd14e4cabed9",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/CKM/ckm_holonomy_external_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "5a8f94f4a07dd0a39a88cdaa86eb01f2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/CKM/pdg_ckm_holonomy_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "2f9e5522fc7ec34e4dbfc30aea7d2df3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/CKM/pdg_ckm_manifest.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "709eca92253d876d9bb2c13d55074737",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/CKM/ckm_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "bcd731e3c6745e7e10ce478340740ad8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/GWOSC_LIGO/gwosc_current_merger_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "eef99372201ca29e7bf9a0080cba9baf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/GWOSC_LIGO/gwosc_current_merger_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "ab06795610b875a7d2588bcfffc21483",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/mers_v10_population_alpha_report.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3be5c3ebb1ce45239e47c305dd95cead",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/mers_v10_report.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3be5c3ebb1ce45239e47c305dd95cead",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/IceCube/icecube_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "27ee90dc61b10cd9ed40cf38e1860332",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/IceCube/icecube_phason_decoherence_summary.json": {
+    "mtime": 1789574801.0,
+    "ast_hash": "5158cca0074cebdea6c4d2aa7f9a6427",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/IceCube/icecube_phason_decoherence_protocol.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6460f6f0253060d4fad7bd1e4f40c57e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/IceCube/icecube_hese_baseline_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6c430fd9fbf55ecdcef1aad23e20cb52",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/FiniteHodgeComplex/no_axion_finite_cochain_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "7d65bdd586ee1de88633ff847b8b0a94",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/FiniteHodgeComplex/finite_hodge_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "4bb232f6050bf1dae8ed6017f12a0348",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/FiniteHodgeComplex/finite_hodge_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "830a8c9210d9c064f1bc99ad97e0961f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/desi_sde_next_operator_constraints.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "a0dea119bbb4442836d4d83543647d58",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/phi_qso_sdss_dr16q_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "a6d65acdec9c26e265c0f1b894bb2ea0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/phi_step_h_desi_dr2_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "abedf85f71893394e3056153622680b2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/desi_feedback_refinement_constraint.json": {
+    "mtime": 1789574816.0,
+    "ast_hash": "18747827242527991226ecb196dd44a8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/desi_bao_sde_failure_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "13f15a1418cc2a8e60ea56ae138e24ba",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/phi_qso_desi_dr1_verdict.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6812c991e096675e3ea4a5005175e0ef",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/desi_dr2_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "1e6665d4d6280982d1cc62bfa4c726da",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/desi_bao_sde_real_data_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "ef07bbf44acf4a75b3f0674679739b8d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/phi_p_desi_01_preregistration.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "81eeccdabb89565623283024e6465f8f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/desi_sde_feedback_constraint_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "aad052a3a4f4d2fe8466e1f4a481a73b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/phi_step_h_desi_dr2_verdict.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "fec1df1b80038de53d2c6fe19df3cd4a",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/desi_sde_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "30b555839dbfeedb2b89063baeee493d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/phi_qso_desi_dr1_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "2ab7092f8c7ff906e5206260e5e4d769",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/phi_qso_sdss_dr16q_verdict.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "cb90f6a9f0ec2329db62ce8cced6610b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/FiniteHolography/finite_mincut_entropy_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "eecb5cb4c05805a92c0c2bb162d0107d",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/FiniteHolography/finite_mincut_entropy_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "fc1c9523a3e714a4f6810562d0fd5ad9",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/GravityEH/eh_response_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "0f1812e03563ade6692e644d5f956fc0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/GravityEH/eh_response_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3378b434f51b8650ebc7df2ece08b318",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/d0_rdec_01_verdict.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b076a7f02d5ffe08375fe87a53e090e8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/d0_rdec_01_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "1dbfd8e7eddd3a2cb2711dac1a9dc564",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/SPARC/sparc_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "b0d826e3f8876d8300c2dee37452318c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/SPARC/sparc_failure_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "dfec457a439a6df1f1bf5b43556477b0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/SPARC/sparc_feedback_refinement_constraint.json": {
+    "mtime": 1789574816.0,
+    "ast_hash": "18747827242527991226ecb196dd44a8",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/SPARC/sparc_archive_phason_halo_manifest.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "bd99f559b43efd9bfd6ea22eda6073d0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/SPARC/sparc_phason_halo_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b6eff8c801400637c8865eec924849a4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/SPARC/sparc_archive_phason_halo_summary.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "98001f0bc2c9585aadf671d391522899",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/SPARC/sparc_hull_boundary_response_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "7c30bed1767628cd8286d5bad6d76091",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/REDSHIFT_DRIFT/d0_rd_01_verdict.json": {
+    "mtime": 1789573559.0,
+    "ast_hash": "63bffa59b9a37eddf1e4f57e45324eb4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/REDSHIFT_DRIFT/d0_rd_01_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "773de7e37dcd787cfc93588c9e1a0d77",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/CriticalCollapseDSS/dss_echo_lattice_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "c40585e0a8e3c5a107402d2d5c32252c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/CriticalCollapseDSS/dss_prl2026_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "8d1b6407c141ddfe47253323c3536101",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/GWOSC/gwosc_manifest.json": {
+    "mtime": 1789393445.0,
+    "ast_hash": "842c196595dd8a3e54be0ce114d46193",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/GWOSC/ligo_current_mass_defect_summary.json": {
+    "mtime": 1789573160.0,
+    "ast_hash": "83fa761d901ff21825f2923e36dc3dec",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/SeamGap/nonabelian_seam_gap_summary.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "72aa04192e431dbc16511a49b73ebdb3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/02_REGISTRY/forcing_routes.json": {
+    "mtime": 1789393983.0,
+    "ast_hash": "a8955f24a17612088ca2b450cbfd1694",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/02_REGISTRY/gap_labels.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "05c0dd637cbc62e07abb9af886c78684",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/02_REGISTRY/presupposition_edges.json": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0b48b02cb03773eeb812fe7ecdcf5122",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/requirements.txt": {
+    "mtime": 1789071236.0,
+    "ast_hash": "d277225f08bfc103a81dd4f8b9a61d7c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/README.md": {
+    "mtime": 1789575102.0,
+    "ast_hash": "014021006d3d88a0ab1084ac56ef9602",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/03_FORMALIZATION/README.md": {
+    "mtime": 1789393445.0,
+    "ast_hash": "f8ed20adbffdd1253c7310f5faf171b0",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/03_FORMALIZATION/D0/NumberTheory/EXTERNAL_BACKGROUND_HURWITZ_MINIMAX.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1454ea246eafd0144081a4641bb2229e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/03_FORMALIZATION/D0/Spectrum/NO_GO_GENERATION_RAYS_UNDEFINED.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "86111e77ba99ef2987a3ac76b3093bc3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/03_FORMALIZATION/D0/Spectrum/NO_GO_PI0_BRANCH_DEFECT_GENERATION.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "b37cc2c601cd26c84d2208f9290cfbc1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md": {
+    "mtime": 1789572401.0,
+    "ast_hash": "e74424084d281de392e72b962381bb88",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md": {
+    "mtime": 1789393445.0,
+    "ast_hash": "0d13fa29f1e1731d20da47d1bfae9a69",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md": {
+    "mtime": 1789584503.782827,
+    "ast_hash": "970a7da505e69f417c814a21a94212c5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md": {
+    "mtime": 1789572401.0,
+    "ast_hash": "806bce007844a11c4bf2a30a042ab0b3",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md": {
+    "mtime": 1789574441.0,
+    "ast_hash": "6ec36a6dce831ed62a9c2a330ec6d4ea",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md": {
+    "mtime": 1789393983.0,
+    "ast_hash": "e4ffd6268dbfa4e42a9ef80d671909ab",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md": {
+    "mtime": 1789572401.0,
+    "ast_hash": "d519191e8ed27202ea1e0c10765adfda",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md": {
+    "mtime": 1789572401.0,
+    "ast_hash": "85268f950af1ed8669cfe7fcc4561de1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md": {
+    "mtime": 1789572401.0,
+    "ast_hash": "63a808d932be7a22e19d1276b817b4cc",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md": {
+    "mtime": 1789572401.0,
+    "ast_hash": "522e0ab09beb2bc9d81b3683053663f1",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/.github/workflows/lean-build.yml": {
+    "mtime": 1789572744.0,
+    "ast_hash": "9046492ccbe397d4b0db416f0002ddbf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/.github/workflows/guards.yml": {
+    "mtime": 1789574645.0,
+    "ast_hash": "9b2adfef134b241fb5311d1303e68cca",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/passport_alpha.md": {
+    "mtime": 1789393445.0,
+    "ast_hash": "dc2ba10034b1e3366a31c92ba4b71b5c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/passport_pmns.md": {
+    "mtime": 1789393445.0,
+    "ast_hash": "9f336fb21f52dbb138413b07bf59b85c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/LEPTON_GM2_PASSPORT/D0_LEPTON_GM2_ANOMALOUS_ROTATION_PASSPORT.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "1ec890f8e9198caec23c20efb284c043",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/QFT_RG_ALPHA_PASSPORT/D0_V11_34_ALPHA_SCHEME_PASSPORT_EXECUTED.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "eae53168cc34a5c1b4979dda0ada0545",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/IceCube/README_DATA_REQUIREMENTS.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "cf6fd37f641ed21da83e1f4441ae32a2",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/IceCube/icecube_baseline_protocol.md": {
+    "mtime": 1789393445.0,
+    "ast_hash": "ed0cd51b4932a4f6a136cd52fe4c3d9e",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/IceCube/icecube_hese_baseline_summary.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "e2dfbca70e75987ed8c1a25e0d179eb5",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/BAO_SDE_REPRODUCIBLE_PASSPORT/D0_V11_33_BAO_SDE_REPRODUCIBLE_EMPIRICAL_PASSPORT.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "72c4640c0211784919dec95df3ba9051",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/desi_bao_sde_real_data_summary.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "29b0a0910ea07148b2e0a31c7a9ab35f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/PHI_P_DESI_01_PROTOCOL.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "bbda0ac508eeb1e5d68c3014b53d8f45",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/DESI/desi_bao_sde_failure_summary.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "6acaefc7a97da1aaaa977c36ac37572c",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/BAO_SDE_REPRODUCIBILITY_CONTRACT/D0_V11_34_BAO_SDE_REPRODUCIBILITY_CONTRACT.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "7ca497c442b31cec93d05d18e3d3fa6b",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/PDG_RG_SCHEME_TEMPLATES/README.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "adb2429b90c09879859102814d9ba42f",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/D0_RDEC_01_PROTOCOL.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3d5153c1da2d904294be0a65dd6feccf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/SPARC/sparc_failure_summary.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "fc8319ecd2687d2bc0d4fb78fc8d9dff",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/REDSHIFT_DRIFT/D0_RD_01_PROTOCOL.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "44f6478a1c58fd879179921518d78eec",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/REDSHIFT_DRIFT/source/A159_ReadMe.txt": {
+    "mtime": 1789071236.0,
+    "ast_hash": "f11329548540185fd49aff812e1e79ef",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/QFT_RG_SCHEME_PASSPORTS/D0_V11_33_QFT_RG_PDG_SCHEME_PASSPORTS.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "3bfa9ce20f1450961c479151af1c5d03",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/reports/redshift_drift_expansion_coupled.md": {
+    "mtime": 1789393445.0,
+    "ast_hash": "e213ccca660690121bb797805a620e25",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/reports/redshift_drift_direct.md": {
+    "mtime": 1789393445.0,
+    "ast_hash": "9f7962ab9f4cbc4080aed8eb1ee38e42",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/reports/phi_redshift_real_data.md": {
+    "mtime": 1789393445.0,
+    "ast_hash": "a1be26d68e80dff0052ebd667e647a43",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/02_REGISTRY/EPISTEMIC_ENGINE.md": {
+    "mtime": 1789393983.0,
+    "ast_hash": "9fe52dfcd3f401c68182cbd8e5f33f76",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/02_REGISTRY/VOCABULARY.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "31c267d23a22f45d07000ad2115c35a4",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/02_REGISTRY/CLOSURE_CONTRACT.md": {
+    "mtime": 1789393445.0,
+    "ast_hash": "fe71af2f9cab5a902cc6e41985cb4c69",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/02_REGISTRY/frontier/no_go_atlas.md": {
+    "mtime": 1789071236.0,
+    "ast_hash": "295a8ec5edc1845596b3a0c776bd17db",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/02_REGISTRY/frontier/verification_protocol.md": {
+    "mtime": 1789572401.0,
+    "ast_hash": "7882b05a92c0283ac1096e6ea987fabd",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/loo_stability_deltas.png": {
+    "mtime": 1789071236.0,
+    "ast_hash": "a2d61342f11c50b3a90c2bd407afacbf",
+    "semantic_hash": ""
+  },
+  "/Users/grigorijvahrusev/Downloads/d0_15/05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/population_alpha_curve.png": {
+    "mtime": 1789071236.0,
+    "ast_hash": "0c7fd33c5d4cba9816542e7f9284e9ef",
+    "semantic_hash": ""
+  }
+}
