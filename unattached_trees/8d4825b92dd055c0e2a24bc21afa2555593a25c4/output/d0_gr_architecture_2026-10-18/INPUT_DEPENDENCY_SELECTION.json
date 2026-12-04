@@ -1,0 +1,877 @@
+{
+  "execution": null,
+  "ran": false,
+  "schema": "research-input-closure/1",
+  "scientific_replay": false,
+  "selection": {
+    "base": "bba70fe5015e2a9be33c034c5b067b2fb2d6a400",
+    "changed": [
+      "00_WORK/STATUS.md",
+      "00_WORK/manifest.json",
+      "00_WORK/tasks/WRK-A4D-MATTER-ON-DRESSED-METRIC.md",
+      "02_REGISTRY/research/A4D_MATTER_ON_DRESSED_METRIC_2026_10_18.md",
+      "02_REGISTRY/research/sources/d0_matter_on_dressed_metric_2026-10-18/RESULT_RU.md",
+      "02_REGISTRY/research/sources/d0_matter_on_dressed_metric_2026-10-18/check_matter_on_dressed_metric.py",
+      "02_REGISTRY/research/sources/d0_matter_on_dressed_metric_2026-10-18/test_matter_on_dressed_metric.py",
+      "README.md"
+    ],
+    "commit": "77d3ab6059bd1a3ce48637b97b9f30aa8825fc5f",
+    "provenance": [
+      {
+        "actual_sha256": "a3e02e378f352a982e0465683b8af3f36c756968a2004d9379020a36b702bb5d",
+        "certificate": "02_REGISTRY/research/certificates/a4d_affine_coframe_joint_carrier_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_affine_coframe_joint_carrier_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e744981cbf722d1b442a4be4356711dfff22a1d8f95b679dd8d553af0a26b2c0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_affine_coframe_joint_carrier_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_kernel_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "cf93e47a12c01be468406c67da90322862ab20d4681f38e3245ad8c0ab259600",
+        "certificate": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_results.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "ebe9a53f88fc82a450f9287330fa0ed71a495e5134d29b87dae6b6ef5731887a",
+        "certificate": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/d0_a4d_slow_lift_result.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "8758fdd5ea96ffdad9220178342b25eb980b288a83ba7975acd2dfb90e552666",
+        "certificate": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/d0_a4d_closure_results.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "ebe9a53f88fc82a450f9287330fa0ed71a495e5134d29b87dae6b6ef5731887a",
+        "certificate": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/d0_a4d_slow_lift_result.json",
+        "pin_commit": null,
+        "pin_sha256": "ebe9a53f88fc82a450f9287330fa0ed71a495e5134d29b87dae6b6ef5731887a",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "2a7ef4720ec6645efd18bd84052be3ba7c8f6bc49af007903208da2e91317198",
+        "certificate": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/a4d_slow_lift_reconstruction_check.py",
+        "pin_commit": null,
+        "pin_sha256": "2a7ef4720ec6645efd18bd84052be3ba7c8f6bc49af007903208da2e91317198",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "8758fdd5ea96ffdad9220178342b25eb980b288a83ba7975acd2dfb90e552666",
+        "certificate": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/d0_a4d_closure_results.json",
+        "pin_commit": null,
+        "pin_sha256": "8758fdd5ea96ffdad9220178342b25eb980b288a83ba7975acd2dfb90e552666",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "cf87dcd06951c9923de06ed52621f9d93034612b5b4b6253e6a9bec0e9597fde",
+        "certificate": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/d0_a4d_closure_certificate.py",
+        "pin_commit": null,
+        "pin_sha256": "cf87dcd06951c9923de06ed52621f9d93034612b5b4b6253e6a9bec0e9597fde",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "e106d8937fad966eefd1838ce69e0bb32d7e34100e452b9a9c1f78ec78e454f5",
+        "certificate": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_coefficients.json",
+        "pin_commit": null,
+        "pin_sha256": "e106d8937fad966eefd1838ce69e0bb32d7e34100e452b9a9c1f78ec78e454f5",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "e4947400ab11c34d49cde4bad6e180734a85c51fbc7199dd89388362a9743a31",
+        "certificate": "02_REGISTRY/research/certificates/a4d_deep_gravity_synthesis_structure_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_deep_gravity_synthesis_structure_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_j2_smooth_resonance_closure_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e4947400ab11c34d49cde4bad6e180734a85c51fbc7199dd89388362a9743a31",
+        "certificate": "02_REGISTRY/research/certificates/a4d_deep_gravity_synthesis_structure_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_deep_gravity_synthesis_structure_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_j2_smooth_resonance_closure_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "f4e97cfb2458d47bc3d3605687eb2297742d25ff88bb8f9e360552f6202e5f35",
+        "certificate": "02_REGISTRY/research/certificates/a4d_hodge_structural_review_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_hodge_structural_review_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_resonance_divisor_chiral_numerator.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "2ea7e71d2ab0aafb447daf075e5d304eed8fe24eb89be8a40c6cb3457d87c516",
+        "certificate": "02_REGISTRY/research/certificates/a4d_hodge_structural_review_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_hodge_structural_review_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/A_and_mixed_symbol_entries.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "b32b68e98245a10121375758640a988e9b0ece09905b3724774d2e64fa676307",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_degree3_solder_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_degree3_solder_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_germ_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e744981cbf722d1b442a4be4356711dfff22a1d8f95b679dd8d553af0a26b2c0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_degree3_solder_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_germ_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_kernel_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "b32b68e98245a10121375758640a988e9b0ece09905b3724774d2e64fa676307",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_degree3_solder_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_degree3_solder_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_germ_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e744981cbf722d1b442a4be4356711dfff22a1d8f95b679dd8d553af0a26b2c0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_exact_axes_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_exact_axes_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_kernel_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e744981cbf722d1b442a4be4356711dfff22a1d8f95b679dd8d553af0a26b2c0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_germ_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_germ_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_kernel_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e744981cbf722d1b442a4be4356711dfff22a1d8f95b679dd8d553af0a26b2c0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_one_d_residual_germs_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_one_d_residual_germs_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_kernel_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e4947400ab11c34d49cde4bad6e180734a85c51fbc7199dd89388362a9743a31",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_one_d_residual_germs_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_one_d_residual_germs_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_j2_smooth_resonance_closure_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "5dfe24bd4835406964db03f9c11831eae9560a753e0be36e603173cd486c2692",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_real_carrier_quotient_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_real_carrier_quotient_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_real_carrier_quotient.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "a3e02e378f352a982e0465683b8af3f36c756968a2004d9379020a36b702bb5d",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_real_carrier_quotient_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_real_carrier_quotient_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e744981cbf722d1b442a4be4356711dfff22a1d8f95b679dd8d553af0a26b2c0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_real_carrier_quotient_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_kernel_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e744981cbf722d1b442a4be4356711dfff22a1d8f95b679dd8d553af0a26b2c0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_kernel_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "1883b7fedb278b19c969fa7b70c8d4718a59641d1c2ab8f050dbc6496fdc5824",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_response_solder01_defect_census_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_response_solder01_defect_census_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_response_solder01_defect_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e4947400ab11c34d49cde4bad6e180734a85c51fbc7199dd89388362a9743a31",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_response_solder01_defect_census_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_response_solder01_defect_census_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_j2_smooth_resonance_closure_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "83ab02b6fffdc504ed0685fb1be0a3ccfccca5074e753825a383318b86546296",
+        "certificate": "02_REGISTRY/research/certificates/a4d_joint_response_solder01_defect_census_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_response_solder01_defect_census_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_j2_fixed_realization_ir_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "f1f603c7a75c91ed7f4eda2b7b3245814108e955206c4c2fa08dd39f4f02061d",
+        "certificate": "02_REGISTRY/research/certificates/a4d_metric_only_seed_symbol_relation_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_metric_only_seed_symbol_relation_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_affine_coframe_joint_carrier_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "a3e02e378f352a982e0465683b8af3f36c756968a2004d9379020a36b702bb5d",
+        "certificate": "02_REGISTRY/research/certificates/a4d_metric_only_seed_symbol_relation_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_affine_coframe_joint_carrier_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e744981cbf722d1b442a4be4356711dfff22a1d8f95b679dd8d553af0a26b2c0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_metric_only_seed_symbol_relation_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_kernel_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "c835161feb041850c695a614f7d822764a6131110b4abd3678b4a03332f98675",
+        "certificate": "02_REGISTRY/research/certificates/a4d_metric_only_seed_symbol_relation_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_metric_only_seed_symbol_relation_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_elin_esp_executable_owner_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "07b91c59a6d1f8045d8d0c7e2b86845844edcf10c850e118208501bb48efcf23",
+        "certificate": "02_REGISTRY/research/certificates/a4d_orth3_slow_t3h2_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_orth3_slow_t3h2_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "84118d5f3a9bff478001fde97878c0b49ab1d2a40413352dcf09528fddb62315",
+        "certificate": "02_REGISTRY/research/certificates/a4d_orth3_slow_t3h2_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_orth3_slow_t3h2_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_y_slow_joint_cross_matrices.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "a3e02e378f352a982e0465683b8af3f36c756968a2004d9379020a36b702bb5d",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e744981cbf722d1b442a4be4356711dfff22a1d8f95b679dd8d553af0a26b2c0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_kernel_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "c794f7f87e35e3ed75fe8ca8e9c5d5a4a04286e25b0432c8a21e930a0954e1d0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_q0_harmonic_lift_obstruction_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_harmonic_lift_obstruction_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_harmonic_lift_obstruction_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e106d8937fad966eefd1838ce69e0bb32d7e34100e452b9a9c1f78ec78e454f5",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_coefficients.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "a3e02e378f352a982e0465683b8af3f36c756968a2004d9379020a36b702bb5d",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "7d10b29b190dda6dec885637a290a9abe579adea2b60c8918be6032b8ca2cbf3",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/A4D_Q0_HARMONIC_LIFT_OBSTRUCTION.md",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "c794f7f87e35e3ed75fe8ca8e9c5d5a4a04286e25b0432c8a21e930a0954e1d0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/a4d_q0_harmonic_lift_obstruction_check.py",
+        "pin_commit": null,
+        "pin_sha256": "c794f7f87e35e3ed75fe8ca8e9c5d5a4a04286e25b0432c8a21e930a0954e1d0",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "a3e02e378f352a982e0465683b8af3f36c756968a2004d9379020a36b702bb5d",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "pin_commit": null,
+        "pin_sha256": "a3e02e378f352a982e0465683b8af3f36c756968a2004d9379020a36b702bb5d",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "e106d8937fad966eefd1838ce69e0bb32d7e34100e452b9a9c1f78ec78e454f5",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_coefficients.json",
+        "pin_commit": null,
+        "pin_sha256": "e106d8937fad966eefd1838ce69e0bb32d7e34100e452b9a9c1f78ec78e454f5",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_harmonic_lift_obstruction_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_harmonic_lift_obstruction_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_harmonic_lift_obstruction_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_harmonic_lift_obstruction_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "a3e02e378f352a982e0465683b8af3f36c756968a2004d9379020a36b702bb5d",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_physical_forcing_image_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_physical_forcing_image_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "e744981cbf722d1b442a4be4356711dfff22a1d8f95b679dd8d553af0a26b2c0",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_physical_forcing_image_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_joint_resonance_kernel_census.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_q0_stationary_sheet_stress_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_q0_stationary_sheet_stress_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "f4e97cfb2458d47bc3d3605687eb2297742d25ff88bb8f9e360552f6202e5f35",
+        "certificate": "02_REGISTRY/research/certificates/a4d_resonance_divisor_slice_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_resonance_divisor_slice_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_resonance_divisor_chiral_numerator.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "2ea7e71d2ab0aafb447daf075e5d304eed8fe24eb89be8a40c6cb3457d87c516",
+        "certificate": "02_REGISTRY/research/certificates/a4d_resonance_divisor_slice_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_resonance_divisor_slice_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/A_and_mixed_symbol_entries.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "d7707248af8a30beb14591991d5a78f37cd73c9fef2ac7c29aae0e8b2003f0b7",
+        "certificate": "02_REGISTRY/research/certificates/a4d_schur_einstein_direct_identification_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_schur_einstein_direct_identification_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "94e5a24837d385a40dffe7255bc80d6d8c7244543f8a6970cdf2d633cd90c670",
+        "certificate": "02_REGISTRY/research/certificates/a4d_sd_asd_reduction_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_sd_asd_reduction_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_sd_asd_reduction_results.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "2ea7e71d2ab0aafb447daf075e5d304eed8fe24eb89be8a40c6cb3457d87c516",
+        "certificate": "02_REGISTRY/research/certificates/a4d_sd_asd_reduction_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_sd_asd_reduction_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/A_and_mixed_symbol_entries.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "84118d5f3a9bff478001fde97878c0b49ab1d2a40413352dcf09528fddb62315",
+        "certificate": "02_REGISTRY/research/certificates/a4d_y_slow_joint_continuation_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_y_slow_joint_continuation_check.py",
+        "kind": "read",
+        "path": "02_REGISTRY/research/certificates/a4d_y_slow_joint_cross_matrices.json",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "967de7e2d7a78cf9b116f16c028d123f825c64104d599cf6d2a428e0e5a07cfc",
+        "certificate": "02_REGISTRY/research/certificates/a4d_y_slow_joint_continuation_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_y_slow_joint_continuation_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_y_slow_jet_algebra.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "07b91c59a6d1f8045d8d0c7e2b86845844edcf10c850e118208501bb48efcf23",
+        "certificate": "02_REGISTRY/research/certificates/a4d_y_slow_joint_continuation_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/a4d_y_slow_joint_continuation_check.py",
+        "kind": "import",
+        "path": "02_REGISTRY/research/certificates/a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py",
+        "pin_commit": null,
+        "pin_sha256": null,
+        "status": "unpinned"
+      },
+      {
+        "actual_sha256": "94e5a24837d385a40dffe7255bc80d6d8c7244543f8a6970cdf2d633cd90c670",
+        "certificate": "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/a4d_sd_asd_reduction_results.json",
+        "pin_commit": null,
+        "pin_sha256": "94e5a24837d385a40dffe7255bc80d6d8c7244543f8a6970cdf2d633cd90c670",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "c90d95da46f67b675e8118efbe789ccdffb07ca7583f14ccdd9e0ebf99ffa5ae",
+        "certificate": "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/a4d_resonance_divisor_slice_results.json",
+        "pin_commit": null,
+        "pin_sha256": "c90d95da46f67b675e8118efbe789ccdffb07ca7583f14ccdd9e0ebf99ffa5ae",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "a64cd8c8b3d0e2f86bce13d0faaeda50c5e8b9c24dd46635bd99cc6b62f4e6e9",
+        "certificate": "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/a4d_hodge_structural_review_results.json",
+        "pin_commit": null,
+        "pin_sha256": "a64cd8c8b3d0e2f86bce13d0faaeda50c5e8b9c24dd46635bd99cc6b62f4e6e9",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "f4e97cfb2458d47bc3d3605687eb2297742d25ff88bb8f9e360552f6202e5f35",
+        "certificate": "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/a4d_resonance_divisor_chiral_numerator.json",
+        "pin_commit": null,
+        "pin_sha256": "f4e97cfb2458d47bc3d3605687eb2297742d25ff88bb8f9e360552f6202e5f35",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "2ea7e71d2ab0aafb447daf075e5d304eed8fe24eb89be8a40c6cb3457d87c516",
+        "certificate": "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py",
+        "declared_by": "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py",
+        "kind": "pin",
+        "path": "02_REGISTRY/research/certificates/A_and_mixed_symbol_entries.json",
+        "pin_commit": null,
+        "pin_sha256": "2ea7e71d2ab0aafb447daf075e5d304eed8fe24eb89be8a40c6cb3457d87c516",
+        "status": "match"
+      }
+    ],
+    "provenance_ok": true,
+    "ran": false,
+    "schema": "research-input-closure/1",
+    "scientific_replay": false,
+    "selected": [
+      {
+        "certificate": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+        "inputs": [
+          {
+            "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+            "kind": "read",
+            "path": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_results.json",
+            "pin_commit": null,
+            "pin_sha256": null
+          },
+          {
+            "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+            "kind": "read",
+            "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/d0_a4d_slow_lift_result.json",
+            "pin_commit": null,
+            "pin_sha256": null
+          },
+          {
+            "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+            "kind": "read",
+            "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/d0_a4d_closure_results.json",
+            "pin_commit": null,
+            "pin_sha256": null
+          },
+          {
+            "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+            "kind": "pin",
+            "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/d0_a4d_slow_lift_result.json",
+            "pin_commit": null,
+            "pin_sha256": "ebe9a53f88fc82a450f9287330fa0ed71a495e5134d29b87dae6b6ef5731887a"
+          },
+          {
+            "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+            "kind": "pin",
+            "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/a4d_slow_lift_reconstruction_check.py",
+            "pin_commit": null,
+            "pin_sha256": "2a7ef4720ec6645efd18bd84052be3ba7c8f6bc49af007903208da2e91317198"
+          },
+          {
+            "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+            "kind": "pin",
+            "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/d0_a4d_closure_results.json",
+            "pin_commit": null,
+            "pin_sha256": "8758fdd5ea96ffdad9220178342b25eb980b288a83ba7975acd2dfb90e552666"
+          },
+          {
+            "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+            "kind": "pin",
+            "path": "02_REGISTRY/research/sources/a4d_closure_packet_2026-09-28/d0_a4d_closure_certificate.py",
+            "pin_commit": null,
+            "pin_sha256": "cf87dcd06951c9923de06ed52621f9d93034612b5b4b6253e6a9bec0e9597fde"
+          },
+          {
+            "declared_by": "02_REGISTRY/research/certificates/a4d_closure_packet_integration_check.py",
+            "kind": "pin",
+            "path": "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_coefficients.json",
+            "pin_commit": null,
+            "pin_sha256": "e106d8937fad966eefd1838ce69e0bb32d7e34100e452b9a9c1f78ec78e454f5"
+          }
+        ],
+        "reasons": [
+          "unknown-dependency"
+        ],
+        "unknown": [
+          {
+            "candidates": [],
+            "detail": "path",
+            "reason": "dynamic-import"
+          },
+          {
+            "candidates": [],
+            "detail": "read",
+            "reason": "dynamic-import"
+          },
+          {
+            "candidates": [],
+            "detail": "sha256",
+            "reason": "dynamic-import"
+          }
+        ]
+      }
+    ],
+    "superset_of_runner": true,
+    "unselected": [
+      "02_REGISTRY/research/certificates/a4d_227_torsion_diagnostic_check.py",
+      "02_REGISTRY/research/certificates/a4d_affine_coframe_joint_carrier_check.py",
+      "02_REGISTRY/research/certificates/a4d_affine_coframe_period_descent_check.py",
+      "02_REGISTRY/research/certificates/a4d_affine_curvature_packet_check.py",
+      "02_REGISTRY/research/certificates/a4d_affine_gauge_image_resolution_memory_check.py",
+      "02_REGISTRY/research/certificates/a4d_affine_relative_solder_action_completion_check.py",
+      "02_REGISTRY/research/certificates/a4d_affine_translation_curvature_action_completion_check.py",
+      "02_REGISTRY/research/certificates/a4d_cartan_nonlinear_rigidity_check.py",
+      "02_REGISTRY/research/certificates/a4d_checkerboard_nonlinear_lift_obstruction_check.py",
+      "02_REGISTRY/research/certificates/a4d_checkerboard_nonlinear_obstruction_check.py",
+      "02_REGISTRY/research/certificates/a4d_crossed_dressing_mismatch_check.py",
+      "02_REGISTRY/research/certificates/a4d_curved_stationary_sector_check.py",
+      "02_REGISTRY/research/certificates/a4d_deep_gravity_synthesis_structure_check.py",
+      "02_REGISTRY/research/certificates/a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py",
+      "02_REGISTRY/research/certificates/a4d_diagonal_microstructure_slow_background_response_check.py",
+      "02_REGISTRY/research/certificates/a4d_discrete_palatini_target_span_check.py",
+      "02_REGISTRY/research/certificates/a4d_elin_esp_executable_owner_check.py",
+      "02_REGISTRY/research/certificates/a4d_equivariant_joint_dressing_check.py",
+      "02_REGISTRY/research/certificates/a4d_finite_graded_coframe_dressing_check.py",
+      "02_REGISTRY/research/certificates/a4d_flat_metric_euler_identity_check.py",
+      "02_REGISTRY/research/certificates/a4d_full_affine_solder_gauge_quotient_check.py",
+      "02_REGISTRY/research/certificates/a4d_grassmann_graph_closure_resolution_check.py",
+      "02_REGISTRY/research/certificates/a4d_haq_coefficientwise_identity_check.py",
+      "02_REGISTRY/research/certificates/a4d_hodge_structural_review_check.py",
+      "02_REGISTRY/research/certificates/a4d_j2_fixed_realization_ir_check.py",
+      "02_REGISTRY/research/certificates/a4d_j2_metric_response_sensitivity_check.py",
+      "02_REGISTRY/research/certificates/a4d_j2_normal_coordinate_locality_check.py",
+      "02_REGISTRY/research/certificates/a4d_j2_slow_background_diagonal_germ_check.py",
+      "02_REGISTRY/research/certificates/a4d_j2_smooth_resonance_closure_check.py",
+      "02_REGISTRY/research/certificates/a4d_j2_uniform_coupled_normal_rescue_check.py",
+      "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_degree3_solder_check.py",
+      "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_exact_axes_check.py",
+      "02_REGISTRY/research/certificates/a4d_joint_diagonal_invisible_germ_check.py",
+      "02_REGISTRY/research/certificates/a4d_joint_holonomy_quotient_completeness_check.py",
+      "02_REGISTRY/research/certificates/a4d_joint_one_d_residual_germs_check.py",
+      "02_REGISTRY/research/certificates/a4d_joint_palatini_exact_diagonal_vacuum_check.py",
+      "02_REGISTRY/research/certificates/a4d_joint_palatini_local_uniqueness_check.py",
+      "02_REGISTRY/research/certificates/a4d_joint_real_carrier_quotient_check.py",
+      "02_REGISTRY/research/certificates/a4d_joint_resonance_linear_kernel_check.py",
+      "02_REGISTRY/research/certificates/a4d_joint_response_solder01_defect_census_check.py",
+      "02_REGISTRY/research/certificates/a4d_metric_null_hessian_complex_check.py",
+      "02_REGISTRY/research/certificates/a4d_metric_only_seed_symbol_relation_check.py",
+      "02_REGISTRY/research/certificates/a4d_nonlinear_einstein_j2_bridge_check.py",
+      "02_REGISTRY/research/certificates/a4d_orth3_slow_t3h2_check.py",
+      "02_REGISTRY/research/certificates/a4d_q0_germ_tower_collapse_check.py",
+      "02_REGISTRY/research/certificates/a4d_q0_harmonic_lift_obstruction_check.py",
+      "02_REGISTRY/research/certificates/a4d_q0_joint_order3_obstruction_check.py",
+      "02_REGISTRY/research/certificates/a4d_q0_physical_forcing_image_check.py",
+      "02_REGISTRY/research/certificates/a4d_q0_sheet_kernel_ray_check.py",
+      "02_REGISTRY/research/certificates/a4d_q0_sheet_order3_obstruction_check.py",
+      "02_REGISTRY/research/certificates/a4d_q0_stationary_sheet_stress_check.py",
+      "02_REGISTRY/research/certificates/a4d_resolved_affine_quotient_variation_check.py",
+      "02_REGISTRY/research/certificates/a4d_resonance_divisor_counterexample_check.py",
+      "02_REGISTRY/research/certificates/a4d_resonance_divisor_slice_check.py",
+      "02_REGISTRY/research/certificates/a4d_response_memory_contract_check.py",
+      "02_REGISTRY/research/certificates/a4d_role_bivector_commutant_check.py",
+      "02_REGISTRY/research/certificates/a4d_role_spatial_stabilizer_selector_check.py",
+      "02_REGISTRY/research/certificates/a4d_schur_einstein_direct_identification_check.py",
+      "02_REGISTRY/research/certificates/a4d_sd_asd_reduction_check.py",
+      "02_REGISTRY/research/certificates/a4d_star_density_lorentz_nonlinear_quotient_check.py",
+      "02_REGISTRY/research/certificates/a4d_star_density_variation_pressure_check.py",
+      "02_REGISTRY/research/certificates/a4d_star_flat_jet_regression_check.py",
+      "02_REGISTRY/research/certificates/a4d_star_qr_einstein_detector_check.py",
+      "02_REGISTRY/research/certificates/a4d_star_qr_physical_survival_check.py",
+      "02_REGISTRY/research/certificates/a4d_star_translation_onshell_constraint_symmetry_check.py",
+      "02_REGISTRY/research/certificates/a4d_ward_diagonal_smith_check.py",
+      "02_REGISTRY/research/certificates/a4d_y_slow_exact_plane_check.py",
+      "02_REGISTRY/research/certificates/a4d_y_slow_jet_algebra.py",
+      "02_REGISTRY/research/certificates/a4d_y_slow_joint_continuation_check.py",
+      "02_REGISTRY/research/certificates/d0_operational_cut_protocol_pair_check.py",
+      "02_REGISTRY/research/certificates/d0_v16_moving_split_channel_sign_check.py",
+      "02_REGISTRY/research/certificates/d0_v16_one_tick_balance_two_split_check.py",
+      "02_REGISTRY/research/certificates/d0_v16_seam_purification_section_nogo_check.py",
+      "02_REGISTRY/research/certificates/zz_a4d_resonance_checkpoint_integrity_check.py"
+    ]
+  },
+  "workflow": null
+}
