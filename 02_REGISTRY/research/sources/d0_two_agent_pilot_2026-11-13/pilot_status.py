@@ -9,7 +9,7 @@ import sys
 from urllib.parse import quote, unquote, urlsplit
 
 PILOT = Path(__file__).resolve().parent
-BRANCH = "codex/d0-pilot-shared-20261118"
+BRANCH = "main"
 REMOTE_REF = f"refs/remotes/origin/{BRANCH}"
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 REPORT = re.compile(r"(direct|open)/round(\d+)/([^/]+\.md)")
