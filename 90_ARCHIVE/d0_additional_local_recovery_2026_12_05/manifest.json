@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "scope": "Historical uncommitted pilot snapshots; no scientific claim is promoted.",
+  "source": "D0 shared pilot worktree",
+  "source_head": "56d097dbae19d5dd9798150f5dd1ba3715dd33f6",
+  "files": [
+    {
+      "path": "01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md",
+      "archive_path": "snapshots/01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md",
+      "status": " M",
+      "git_blob": "d2f04a3b686c4398b270d71ca7b45be001cf6327",
+      "sha256": "e62cd18345605e45c299b8034f3bf847bcc9f3ff71009f6e0b9972f877ddde7d",
+      "bytes": 75767,
+      "mode": "0o644"
+    },
+    {
+      "path": "01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md",
+      "archive_path": "snapshots/01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md",
+      "status": " M",
+      "git_blob": "674ce1c54ca3fa10a92a8584f819430a3d9c1a54",
+      "sha256": "8bf77bc2f6e9d9dae2d42e28479fcb31096252ff848b9d6fab688ca6a17277cc",
+      "bytes": 192414,
+      "mode": "0o644"
+    },
+    {
+      "path": "01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md",
+      "archive_path": "snapshots/01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md",
+      "status": " M",
+      "git_blob": "db34ce6a29d3102f565b2a9b3f58154e25433865",
+      "sha256": "7e1865552bb9ffbef60b8031726d258741b135261f2a53dc65a44a488c1b48cb",
+      "bytes": 195851,
+      "mode": "0o644"
+    },
+    {
+      "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+      "archive_path": "snapshots/01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+      "status": " M",
+      "git_blob": "72faaa378b638b75381ef526796767a9cb5daba4",
+      "sha256": "f51dc2baccc384afdf1708590944378e8d9475b384c494de30b7ee1c17dd64c9",
+      "bytes": 86861,
+      "mode": "0o644"
+    },
+    {
+      "path": "01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md",
+      "archive_path": "snapshots/01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md",
+      "status": " M",
+      "git_blob": "d733826c61ec5a5dc5ee86f49afec15256f74b73",
+      "sha256": "4ae1803e3c45a90cfd23598dffffb5ed14aded89f5a6568811df5a6dcd7bce65",
+      "bytes": 189628,
+      "mode": "0o644"
+    },
+    {
+      "path": "01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md",
+      "archive_path": "snapshots/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md",
+      "status": " M",
+      "git_blob": "a8806580fd1017f02c879873de4f6086dec3d0f6",
+      "sha256": "8453f669aa28b796081732990c28e1274d01747e05c6e09dc003c5915c6c74fa",
+      "bytes": 124774,
+      "mode": "0o644"
+    },
+    {
+      "path": "01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md",
+      "archive_path": "snapshots/01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md",
+      "status": " M",
+      "git_blob": "8cd499a771dad5a92fcc74f35aa4db56608e41fe",
+      "sha256": "aff812d8be2c7c820a8c941ee2c2b3ba85f034175327058aabae366ef923b296",
+      "bytes": 141656,
+      "mode": "0o644"
+    },
+    {
+      "path": "01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md",
+      "archive_path": "snapshots/01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md",
+      "status": " M",
+      "git_blob": "f8c023b36831031ff21b52795b45f5b83ae10444",
+      "sha256": "3486f9705dd424ed910fb756993476c972ee5cd825ef97405d1a31bf842f2354",
+      "bytes": 135544,
+      "mode": "0o644"
+    },
+    {
+      "path": "01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md",
+      "archive_path": "snapshots/01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md",
+      "status": " M",
+      "git_blob": "38de11c66033f91beda76ea0ba623266934293fe",
+      "sha256": "5e70910b1fef2d5462afd70b8449ac2cdc91d06070ca74c16e8c3b400e4718db",
+      "bytes": 103645,
+      "mode": "0o644"
+    },
+    {
+      "path": "01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md",
+      "archive_path": "snapshots/01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md",
+      "status": " M",
+      "git_blob": "02de2dbdcfd95d41f703ad00dcdad32dec071d5a",
+      "sha256": "2d2e99624c3cccd854d90a80c02f00c2929f9ed9ddfc38ca443772e39793db50",
+      "bytes": 10728,
+      "mode": "0o644"
+    },
+    {
+      "path": "02_REGISTRY/claims.csv",
+      "archive_path": "snapshots/02_REGISTRY/claims.csv",
+      "status": " M",
+      "git_blob": "a4eddef3f7bbce29252eed15504c27d6140b2365",
+      "sha256": "a9f06c45376f968af077e5d63bc37a73cdbda072632d94e493967ae14cc730bd",
+      "bytes": 873164,
+      "mode": "0o644"
+    },
+    {
+      "path": "README.md",
+      "archive_path": "snapshots/README.md",
+      "status": " M",
+      "git_blob": "1098c3e5ce94ad2221b15ecdab976cadaaeb8358",
+      "sha256": "4e7219b4e88ea28e69f83410808855f5ab9ecf854d54ce1e9295c7f5a9ed702e",
+      "bytes": 54022,
+      "mode": "0o644"
+    }
+  ],
+  "references_in_main": [
+    {
+      "path": "03_FORMALIZATION/README.md",
+      "status": " M",
+      "git_blob": "2018340ffb4fb9e0df95ee996e78b41ea0267694",
+      "match": "same_main_path",
+      "main_paths": [
+        "03_FORMALIZATION/README.md"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/certificates/a4d_resonance_absolute_irreducibility_and_strata_check.py",
+      "status": "??",
+      "git_blob": "e46d53f59d48405fbd185ae86bdcb39c12d2177f",
+      "match": "same_main_elsewhere",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_resonance_user_original_2026_11_28/a4d_resonance_absolute_irreducibility_and_strata_check.py"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/certificates/a4d_resonance_absolute_irreducibility_and_strata_results.json",
+      "status": "??",
+      "git_blob": "5b2c5d60619eee7829fbda8834814cb3a40be104",
+      "match": "same_main_elsewhere",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_resonance_user_original_2026_11_28/a4d_resonance_absolute_irreducibility_and_strata_results.json"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/assembly/check_primordial_clock.py",
+      "status": "??",
+      "git_blob": "4334d13f63f99d0c3e27a6903418ef2677905a33",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/assembly/check_primordial_clock.py"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/assembly/primordial_clock_result.json",
+      "status": "??",
+      "git_blob": "b57d6b18ee7c05a335fefff8174479a74ed5ae0a",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/assembly/primordial_clock_result.json"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/preparation/PREPARATION_TAPE_RU.md",
+      "status": "??",
+      "git_blob": "e3e4ead2fa6885eb291750ca63947e02acd30f88",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/preparation/PREPARATION_TAPE_RU.md"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/preparation/check_preparation_tape.py",
+      "status": "??",
+      "git_blob": "3ac0b77f352cfa03ae0120763413cf5f9c33a668",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/preparation/check_preparation_tape.py"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/preparation/preparation_tape_result.json",
+      "status": "??",
+      "git_blob": "b58a47e1e393783a53eb85abab8b3f4d5bb341f4",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/direct/round91/preparation/preparation_tape_result.json"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/mask/PAIRED_GUARDED_MASK_RU.md",
+      "status": "??",
+      "git_blob": "5a03eea358058fba593704d926fa4892fbda5def",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/mask/PAIRED_GUARDED_MASK_RU.md"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/mask/RESULT.json",
+      "status": "??",
+      "git_blob": "a1dbeb1b19ed48e54751982f2062013226e2b2ed",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/mask/RESULT.json"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/mask/check_guarded_mask.py",
+      "status": "??",
+      "git_blob": "29108a7bc6c9d2b2f2cd0009514fbd88900866fc",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/mask/check_guarded_mask.py"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/spin/SPIN_COMMUTANT_ROUTE_RU.md",
+      "status": "??",
+      "git_blob": "fa0a86fe368ba29664962da002fddab5e675de10",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/spin/SPIN_COMMUTANT_ROUTE_RU.md"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/spin/check_spin_commutant_route.py",
+      "status": "??",
+      "git_blob": "d1471c69e56634e91ac03bf959bb956cddf3d385",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round193/spin/check_spin_commutant_route.py"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round194/echo/RETAINED_ECHO_UNIT_REFERENCE_RU.md",
+      "status": "??",
+      "git_blob": "abfd32480d30c758ec55bee85a32a77e62afbf34",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round194/echo/RETAINED_ECHO_UNIT_REFERENCE_RU.md"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round194/echo/check_retained_echo_unit_reference.py",
+      "status": "??",
+      "git_blob": "09349712e59d546a217488edbabda93e597b6147",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round194/echo/check_retained_echo_unit_reference.py"
+      ]
+    },
+    {
+      "path": "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round195/check_guarded_x_route.py",
+      "status": "??",
+      "git_blob": "3174d46b6cab0ae30bdd2f7d258c426797b82a22",
+      "match": "same_main_path",
+      "main_paths": [
+        "02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/open/round195/check_guarded_x_route.py"
+      ]
+    }
+  ],
+  "deletions": []
+}
