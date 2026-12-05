@@ -260,5 +260,59 @@
       ]
     }
   ],
-  "deletions": []
+  "deletions": [],
+  "staged_worktree": {
+    "source": "Recovered staged index from a no-longer-present local D0 worktree",
+    "source_head": "9679c694f985a2c056669099f388a50f13d7f8d4",
+    "files": [
+      {
+        "path": "03_FORMALIZATION/D0/Geometry/A4DLocatedFrameCompatibilityBoundary.lean",
+        "archive_path": "staged_documents/03_FORMALIZATION/D0/Geometry/A4DLocatedFrameCompatibilityBoundary.lean",
+        "mode": "100644",
+        "git_blob": "f81e35c02357eaa6394ca0c08422b8f4f4109224",
+        "sha256": "3cd25d51ea6852e3ee183e3f0221396f67677ca8341390cdf962f4777515f844",
+        "bytes": 2664
+      },
+      {
+        "path": "03_FORMALIZATION/D0/Geometry/A4DMetricStarSignatureBoundary.lean",
+        "archive_path": "staged_documents/03_FORMALIZATION/D0/Geometry/A4DMetricStarSignatureBoundary.lean",
+        "mode": "100644",
+        "git_blob": "753173fd5bd7022dcc78adec871af31a72723d59",
+        "sha256": "44e6e8d15f2cb2431ca389bfb573ab7fcd8112ddd029d57c1d7756a75e68d974",
+        "bytes": 3240
+      },
+      {
+        "path": "03_FORMALIZATION/D0/Geometry/A4DObserverPositiveExterior.lean",
+        "archive_path": "staged_documents/03_FORMALIZATION/D0/Geometry/A4DObserverPositiveExterior.lean",
+        "mode": "100644",
+        "git_blob": "5d2391f59a9114e05a25540c5ef8672db010f08c",
+        "sha256": "23598c2a6dc014277de538c49616ad44e0f4e2304a3cb8c5d8e684d5dbda88c6",
+        "bytes": 2888
+      },
+      {
+        "path": "03_FORMALIZATION/D0/Geometry/A4DRawSolderFrameAction.lean",
+        "archive_path": "staged_documents/03_FORMALIZATION/D0/Geometry/A4DRawSolderFrameAction.lean",
+        "mode": "100644",
+        "git_blob": "9effec815627d0726c60daa9964ae8364bf56e72",
+        "sha256": "21502ca3f77a6b42dc2a5316377f1cf982e66960b8e5b9b822d5f12b941e2e8b",
+        "bytes": 2878
+      },
+      {
+        "path": "03_FORMALIZATION/D0/Geometry/ArchiveAffineExteriorLink.lean",
+        "archive_path": "staged_documents/03_FORMALIZATION/D0/Geometry/ArchiveAffineExteriorLink.lean",
+        "mode": "100644",
+        "git_blob": "e17da5d7e8679bc8743240963c27b3d16d15fbb9",
+        "sha256": "b16b69d75646491be9f80931351127ea3247e619f0a72890940a75eeb57d9dda",
+        "bytes": 4493
+      },
+      {
+        "path": "03_FORMALIZATION/D0/Geometry/ArchiveExteriorFrameLift.lean",
+        "archive_path": "staged_documents/03_FORMALIZATION/D0/Geometry/ArchiveExteriorFrameLift.lean",
+        "mode": "100644",
+        "git_blob": "d39217175f9d2773c9cddd509d30cd5929494b4f",
+        "sha256": "374ffdd42f64789d276434ad4fc4d634debc9e569ba31f8fc37528a4f4eb0076",
+        "bytes": 10778
+      }
+    ]
+  }
 }

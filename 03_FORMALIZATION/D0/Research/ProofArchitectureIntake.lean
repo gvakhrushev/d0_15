@@ -79,6 +79,44 @@ import D0.Research.TaskFaithfulReturnContrast
 import D0.Research.TaskFaithfulReturnPrice
 import D0.Research.TaskFaithfulReturnProduct
 import D0.Research.TaskFaithfulReturnTemplateBudget
+import D0.Algebra.OriginalBookEffectSpanCertificate
+import D0.Algebra.OriginalBookJuliaLagrangeApplication
+import D0.Algebra.OriginalBookJuliaRightGram1009
+import D0.Algebra.OriginalBookLocalBoost
+import D0.Algebra.OriginalBookLocalCreators
+import D0.Algebra.OriginalBookLocalEffectTransport
+import D0.Algebra.OriginalBookLocalEffectWords
+import D0.Algebra.OriginalBookLocalJuliaPairs
+import D0.Algebra.OriginalBookLocalMovedGram
+import D0.Algebra.OriginalBookLocalMovedLeftGram
+import D0.Algebra.OriginalBookLocalMovedOperand
+import D0.Algebra.OriginalBookLocalMovedRoots
+import D0.Algebra.OriginalBookLocalStaticRoots
+import D0.Algebra.OriginalBookRadicalSourceConstants
+import D0.Algebra.OriginalBookResidueJuliaPairs
+import D0.Algebra.OriginalBookResidueWords
+import D0.Geometry.ArchiveCochainOccupancyMask
+import D0.Geometry.ArchiveLorentzianFourierApplication
+import D0.Geometry.OriginalBookAnalyticBoost
+import D0.Geometry.OriginalBookBoost
+import D0.Geometry.OriginalBookCreatorBridge
+import D0.Geometry.OriginalBookCreatorParity
+import D0.Geometry.OriginalBookEffectParity
+import D0.Geometry.OriginalBookEffectRadicalReduction
+import D0.Geometry.OriginalBookEffectSpanUpper
+import D0.Geometry.OriginalBookEffectWords
+import D0.Geometry.OriginalBookGoldenCompleteness
+import D0.Geometry.OriginalBookGoldenKraus
+import D0.Geometry.OriginalBookJuliaParity
+import D0.Geometry.OriginalBookJuliaRowCompleteness
+import D0.Geometry.OriginalBookJuliaWords
+import D0.Geometry.OriginalBookMovedJuliaLeft
+import D0.Geometry.OriginalBookMovedJuliaRight
+import D0.Geometry.OriginalBookSourceNormalization
+import D0.Geometry.OriginalBookStaticJuliaRoots
+import D0.Geometry.OriginalBookWalsh
+import D0.Geometry.OriginalBookWalshOrthogonality
+import D0.Geometry.OriginalBookWalshParseval
 
 
 /-! Scoped research intake from draft PR #402. The proof owners and
