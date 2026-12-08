@@ -1,0 +1,22 @@
+{
+ "status": "PASS_UNIFORM_C3_BOUND_ON_CERTIFIED_COLLAR",
+ "model": "certified_model.CQ (Book03_HJR_selected full42 price)",
+ "collar_box": {
+  "radius_inf": "0.0001",
+  "center": "CENTER['z42'] (certified Banach center)",
+  "uniform_price_bound": "10",
+  "certified_by": "check_interval42.py:87-93 (same assert reproduced here)"
+ },
+ "uniform_third_derivative_bound_inf": "6.0E+13",
+ "derivation": "multivariate Cauchy on polydisc torus: 3!*M/R^3",
+ "gate8_budget": {
+  "first_source_scale_certified": "2.001E-67",
+  "h_star_second_term_below_source_scale": "1.41456707158055959039886011951281586312901237136703826449386E-40",
+  "comment": "for grid spacing h < h* and eps_h=o(h), gate (8) closes"
+ },
+ "scope_flags": {
+  "certified_selected_static_scene_price": true,
+  "moving_P_DeltaN_Info_processor": false,
+  "full_physical_GR_closed": false
+ }
+}
