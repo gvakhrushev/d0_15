@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Termination prices on two actual horizons
+
+Draft #334 at a1861f4c, constitutive / native-programme-v1, B–D. Derive the termination correction from prefix prices, test the first two measured count bits without logical regrouping and quantify its field contrast. With full regrouping and consistent prefix gains, extend the sharp fourteen-run limit to history-dependent integer billing. These are conditional restrictions on available cuts. The native termination law, physical source and refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/CUT_PRICE_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_cut_price.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/cut_price_result.json)
+
 ## Physical count readout on the same charged tree
 
 Draft #334 at 520d513b, constitutive / native-programme-v1, B–D. Remove the logical regrouping assumption on a new graph. Compile two noisy counts with real NC1 before the old labels, retain all error leaves and bound the normalizer, modal and mean response from this chronological record alone. Compute the changed ranks, heat and operation inventory. Controller selection, physical admission, shared charging and refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/COUNT_HEADS_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_count_heads.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/count_heads_result.json)
