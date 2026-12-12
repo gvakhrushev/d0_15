@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Two fresh controls remove the baseline readiness derivative
+
+Draft #334 at 1378d94c, constitutive / native-programme-v1, C. Balance the failed branches of the A90 readout with two independent golden controls. All four readiness mass derivatives vanish at the fair base on the registered price and passive return. Recover the two strip responses with the mean of the two actual readiness factors and a relative estimate even for unequal factors. The conditional signal, physical price, choice of service and refinement require independent control. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/READY_BALANCE_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_ready_balance.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/ready_balance_result.json)
+
 ## Literal acceptance with one physical readout on the two A90 strips
 
 Draft #334 at 5182ae61, constitutive / native-programme-v1, C. Prove strict polarity separation in the single-pattern A91 word class for every control width from three. At one additional head, transfer the two A90 rows and their sum through registered prices and the actual return with a relative bound below 6e-24 under the stated clock and price conditions. The cheapest admissible integer receipt table reverses both responses. Actual payment, admission, readiness variations and refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/ACCEPTED_ORDER_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_accepted_order.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/accepted_order_result.json)
