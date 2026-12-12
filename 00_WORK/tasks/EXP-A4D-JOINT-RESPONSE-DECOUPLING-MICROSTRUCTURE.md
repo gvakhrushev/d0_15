@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Least common cost at the physical joint router
+
+Existing #334, constitutive / native-programme-v1, input 84ae7a98. For B–D, minimize a single table on the eight occupied leaves under BORN and conditional Shannon mean with nonnegative realized gains. Compare integer and real charges, derive the normalized A87 bound and challenge one-copy implementation using six actual addresses. Keep all work, information access, independent reactions and two-way refinement open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/COMMON_COST_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_common_cost.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/common_cost_result.json)
+
 ## Three-record controller and the admissible future tests
 
 Draft #334, constitutive / native-programme-v1, input 57322c1c. For condition D, test the K change on the same returned registers with a fixed recovered-control event. Compare both attainable signals and their angular limit with the full trace-norm bound. Recompute RC3 with multiplicity eight. Keep field-blind receiver, fixed angular scale, payable future access and independent apparatus reactions explicit. Whether this task is required and the complete physical price remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/CONTROLLER_TRANSPORT_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_controller_transport.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/controller_transport_result.json)
