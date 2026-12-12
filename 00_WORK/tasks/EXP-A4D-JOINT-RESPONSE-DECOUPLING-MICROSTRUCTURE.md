@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Three-record controller and the admissible future tests
+
+Draft #334, constitutive / native-programme-v1, input 57322c1c. For condition D, test the K change on the same returned registers with a fixed recovered-control event. Compare both attainable signals and their angular limit with the full trace-norm bound. Recompute RC3 with multiplicity eight. Keep field-blind receiver, fixed angular scale, payable future access and independent apparatus reactions explicit. Whether this task is required and the complete physical price remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/CONTROLLER_TRANSPORT_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_controller_transport.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/controller_transport_result.json)
+
 ## 12 December 2026 — common rotation and the terminal tariff on the registered word
 
 Existing Draft #334, native realization and full-source composition for constitutive / native-programme-v1. Draft input f982c03fde018e473b04109ccfe95ba00e7c79b2, pilot e9cb61f5be6c67919282c2392d57d5ca57f393dc. [Derivation](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/TERMINAL_GAIN_RU.md) · [Replay](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_terminal_gain.py) · [Bounds](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/terminal_gain_result.json)
