@@ -13,6 +13,14 @@ Assembly: `EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE`
 Assembly-Carrier: `native-programme-v1`
 Assembly-Slot: `constitutive`
 
+## 12 December 2026 — transfer test on the existing A90 registered material history
+
+Existing Draft #334, native realization and full-source composition for constitutive / native-programme-v1. Base ff0c9804c409138b7769f81166c7487238460545, pilot e9cb61f5be6c67919282c2392d57d5ca57f393dc. [Derivation and scope](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/A90_TRANSFER_RU.md) · [Replay](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_a90_transfer.py) · [Receipt](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/a90_transfer_result.json). Write paths are these three files, this brief and the existing GR evidence index.
+
+Use the actual A89 material background records, A90 protected Julia entries and A91 common ticket registration. Add one mixed input to the two published profiles to test an otherwise unidentified relative scale. The full vector of two odd responses on three inputs fixes the four effective branch coefficients up to scale in the stated linear class. The registered price passes. A transfer of the A89 positive sum with independent background, strip and material factors fails even at the finite A91 step. The lower error bound concerns positive sums with the specified terminal contrasts, recorded outcomes and common service law. It does not apply to arbitrary joint prices or to A89 on its own archive.
+
+CD13 retains the complete physical joint valuation, actual upstream variations, clock, admission and the full dual error divided by physical gain with right lift on refinement. This changes one route to C and makes no status promotion. GR_closed=false.
+
 ## 12 December 2026 — one raw access, paired A91 source and an absolute four-bit test
 
 Existing Draft #334, native realization, native-programme-v1 / constitutive. Base 31eca1e2ed8bc5247bc52f3898330babf31e19b9, pilot e9cb61f5be6c67919282c2392d57d5ca57f393dc. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/PAIRED_RU.md) · [Replay](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_paired.py) · [Receipt](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/paired_result.json). Write paths are these three files, this brief and the existing GR evidence index.
