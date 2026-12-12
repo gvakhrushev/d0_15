@@ -194244,3 +194244,13 @@ can grow linearly under repetition. HS5–7 give a conditional alternative
 using exchanged complete assignments and independently calibrated anchors.
 The physical order, price transport and refinement estimates remain open.
 The section 7fu correction stands. GR_closed=false.
+
+## 7ht. Transfer from the cost of complete executions
+
+[Full argument and replay](D0_GR_FULL_HISTORY_RU.md), input 3fd2f434.
+HT4 uses the operations of composing and specializing two continuations.
+HT6–7 transport finite comparisons on the independent product domain.
+HT8 applies to absolute branch weights of the whole graph at fixed
+layout. HT9–10 show why a minimum description need not pay for the
+execution. The actual Book history law, its physical comparisons and
+the joint refinement remain open. Section 7fu stands. GR_closed=false.

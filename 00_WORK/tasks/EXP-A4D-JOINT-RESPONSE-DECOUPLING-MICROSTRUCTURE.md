@@ -19,6 +19,17 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Compare complete executions at their actual scale
+
+Draft #334 at 3fd2f434, constitutive / native-programme-v1, C and D.
+[Section 7ht](../../02_REGISTRY/research/D0_GR_FULL_HISTORY_RU.md)
+bounds the source by the costs of assembling and specializing a paid
+choice. The absolute graph weights satisfy a direct bound at fixed
+layout. Test HT4 on the actual joint price, including HT10 where the
+information hypothesis applies. Keep all independent comparisons in
+HT6 or HT7. The identification with physical histories is open.
+GR_closed=false.
+
 ## Determine the physical unit of minimization
 
 Draft #334 at 5a099ebf, constitutive / native-programme-v1, C and D.
