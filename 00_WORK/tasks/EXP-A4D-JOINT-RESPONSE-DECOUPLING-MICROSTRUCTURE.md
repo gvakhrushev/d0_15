@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Exact mask reset with one retained qubit per independent input
+
+Draft #334 at 33a4afe4, constitutive / native-programme-v1, conditions C and D. Apply the native A88 controlled phase to recover all mask sources and both working lines on every leaf. Check the same determinant, transferred payments and common residual dimension over multiple settings. Preserving one existing archive line per input is an explicit assumption. Complete pricing, physical admission and joint refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/MASK_RETURN_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_mask_return.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/mask_return_result.json)
+
 ## Independent physical field preparations on a single returned cut
 
 Draft #334 at c48f8b5b, constitutive / native-programme-v1, B–D. Use the A86 mixed 02 jet, A87 polynomial, A88 echo and the three registrations with eight outcomes. Let each repeated field input vary independently. Calculate the full RC3, the payment for reversing preparation, the required residual memory and the physical gain on the same clock. Test whether the independent equations recover the original field covector on the stated stratum, keeping actual access, complete price, independent devices and uniform refinement open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/FIELD_PREPARATION_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_field_preparation.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/field_preparation_result.json)
