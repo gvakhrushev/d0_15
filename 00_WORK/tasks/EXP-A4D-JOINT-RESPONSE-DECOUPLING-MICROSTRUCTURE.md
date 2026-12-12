@@ -19,6 +19,24 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Recover the full source before solving for the connection
+
+Draft #334 at 346a938a, constitutive / native-programme-v1, B–D.
+[Section 7hx](../../02_REGISTRY/research/D0_GR_COMPLETE_SOURCE_RU.md)
+uses the original inverse legs in vector half-density coordinates.
+For a closed covariant response with the weak expansion in HX3–4,
+derive locality of both geometric blocks. A rank-two matter profile
+over an open range and one nonzero control then fix the coupled
+equations. Use HX15–17 to retain all independent connection
+variations at the original background. The leading signal of the
+actual moment inputs and the fixed test bound in HX18–20 give the
+scale at which to check the whole history. Determine whether the
+order-three response depends on the distant continuation after
+physical normalization. Keep the internal equations, actual gain,
+finite lifts, uniform errors and two-way recovery on this same
+execution. This is a conditional route alongside the direct
+CD13 comparison. The correction in 7fu stands. GR_closed=false.
+
 ## Test physical stationarity on the material scale map
 
 Draft #334 at e1a66c76, constitutive / native-programme-v1, B–D.

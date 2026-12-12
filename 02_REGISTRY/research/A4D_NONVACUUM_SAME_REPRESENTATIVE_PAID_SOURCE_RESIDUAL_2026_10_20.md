@@ -194297,3 +194297,20 @@ the hypotheses of §5 imply spurious vacuum solutions with nonzero Ricci,
 even allowing an independent metric-compatible connection. Use physical
 stationarity and retain the same-execution price, admission, gain and
 refinement obligations. The 7fu correction stands. GR_closed=false.
+
+## 7hx. Test the coupled response before eliminating the connection
+
+[Derivation and physical scope](D0_GR_COMPLETE_SOURCE_RU.md), input
+346a938a. In inverse half-density coordinates a closed covariant
+response admitting HX3–4 is local in both geometric blocks. The
+independent connection can retain interactions undetectable on
+the Brinkmann waves. HX10–13 give one explicit rank-two matter
+profile over an open range which separates those terms. With one
+nonzero control the calibration fixes the coupled source up to
+constant normalization and a constant Holst term. HX15 transports
+all variations at the same background and HX17 bounds the derivative
+loss in the smooth test norm. HX18–20 use the original geometry and
+material moments with the actual seven-call references. The full
+history still needs the physical transfer and weak regularity, the
+calibrations, all internal reactions, actual gain and uniform recovery.
+The correction in 7fu stands. GR_closed=false.
