@@ -1,0 +1,175 @@
+{
+  "GR_closed": false,
+  "G_CX_SourceI_direct": [
+    [
+      8,
+      8,
+      8
+    ],
+    [
+      8,
+      12,
+      4
+    ],
+    [
+      8,
+      8,
+      8
+    ],
+    [
+      8,
+      8,
+      8
+    ],
+    [
+      8,
+      8,
+      8
+    ],
+    [
+      8,
+      8,
+      8
+    ]
+  ],
+  "G_CX_SourceI_reverse": [
+    14,
+    8,
+    8
+  ],
+  "base": "fdb4565363c57cd23b0ee22e9bafdd7f5f3e973e",
+  "local_tariff": {
+    "address_specific_pivots": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        17,
+        10
+      ],
+      [
+        21,
+        12
+      ],
+      [
+        22,
+        13
+      ],
+      [
+        25,
+        14
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        12,
+        18
+      ]
+    ],
+    "two_layouts_rank": 17,
+    "uniform_pivots": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        8
+      ]
+    ]
+  },
+  "minimum_expanded_stages_resident": [
+    24,
+    30
+  ],
+  "minimum_with_common_port_swaps": [
+    30,
+    36
+  ],
+  "physical_C_closed": false,
+  "physical_fixture": {
+    "A91_Q_minus": "p*(4*p^3)",
+    "A91_Q_plus": "p*(4*p^3)*(1-4*p^3)",
+    "B_Wminus_minus_B_Wplus": [
+      "1.153e-14",
+      "1.154e-14"
+    ],
+    "G5_abs_heat_difference_upper": "1e-50",
+    "conditional_sensitivity_only": true,
+    "eta_is_a_Book_tariff": false,
+    "eta_sign_crossing": [
+      "3.05e-15",
+      "3.06e-15"
+    ],
+    "terminal_P1_slope": [
+      "-0.302",
+      "-0.301"
+    ]
+  },
+  "pilot": "e9cb61f5be6c67919282c2392d57d5ca57f393dc",
+  "reverse_walsh_norm_at_one_pulse": {
+    "14": 16,
+    "18": 112
+  },
+  "scope": "A91 101, paired SourceI, resident one-probe square block",
+  "unrestricted_minimum": false
+}

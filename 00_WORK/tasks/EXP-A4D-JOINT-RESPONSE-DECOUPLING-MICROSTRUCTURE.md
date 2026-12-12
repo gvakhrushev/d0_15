@@ -13,6 +13,14 @@ Assembly: `EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE`
 Assembly-Carrier: `native-programme-v1`
 Assembly-Slot: `constitutive`
 
+## 12 December 2026 — structural minimum and the remaining physical response of A91
+
+Existing Draft #334, native realization and full-source comparison on native-programme-v1 / constitutive. Base fdb4565363c57cd23b0ee22e9bafdd7f5f3e973e, pilot e9cb61f5be6c67919282c2392d57d5ca57f393dc. [Proof and scope](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/MINIMUM_RU.md) · [Read-only check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_minimum.py) · [Receipt](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/minimum_result.json). Write paths are this existing brief, the GR evidence index and that proof, check and receipt.
+
+Use the actual A91 three-control mark 101, full columns, paired SourceI, one probe, literal G/CX stages and identical external routing. The two polarities need exactly 24 and 30 resident stages. The shorter one has a positive J slope in the acceptance probability. Its own duration controls the two-degree G5 heat error on the small prepared comparison. For stationary additive real probe tariffs, equality of all seven relative charges on two shortest words forces a boundary potential under address independence. Six words for address-specific charges leave one additional middle-control term. The adverse positive tariffs show why a length minimum alone does not determine the physical response.
+
+Consumer CD13 retains the actual positive gain, full dual remainder times the right-lift norm, all initial and internal rows and physical admission. The bounded replacement concerns the probe contribution only under the stated tariff and invariance tests. A compulsory history valuation, the operative budget, continuation and the common H.1 refinement remain open. No new selector, independent task or assembly acceptance. GR_closed=false.
+
 ## 19 November 2026 — full fresh-query economic source without a known-one resource
 
 Same #334 / native-programme-v1 / constitutive; native realization and final composition, on published integration a1d77e3a. The [literal 35-stage reader](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FRESH_GUARD_READER_RU.md) removes the former LIVE requirement for a prepared H=1 by keeping both branches of one new Golden birth. Its complete code table, all-input effects, true nonscalar RAW cold and independent preparation rows are derived. This is a concrete admission-resource substitution for that reader, not complete Book valuation or a stationary apparatus claim.
