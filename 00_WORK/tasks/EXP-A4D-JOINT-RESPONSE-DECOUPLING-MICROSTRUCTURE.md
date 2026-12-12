@@ -19,6 +19,15 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Apply the structural minimum to the entire return and record
+
+Draft #334 at 884403a0, native-programme-v1, constitutive, C–D.
+[Section 7hp](../../02_REGISTRY/research/D0_GR_RECORD_AND_RETURN_RU.md)
+derives the cost of moving the comparison across record resolution,
+subject to the stated price convention. Test the actual whole-history
+cost on the kernel of the terminal response, including changes in
+earlier field marks, by HP10 before using LC16. GR_closed=false.
+
 ## Global priority for the physical source
 
 Draft #334 at 7547379d, constitutive / native-programme-v1, C and D.

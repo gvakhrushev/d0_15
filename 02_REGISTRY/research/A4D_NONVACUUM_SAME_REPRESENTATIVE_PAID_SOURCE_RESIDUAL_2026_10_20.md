@@ -194195,3 +194195,16 @@ the stated gluing, symmetry and regularity hypotheses, yields a conditional
 joint field classification. Physical Cost minus Info, independent rows,
 calibration and effective recovery still require the same-history proof.
 The correction in section 7fu stands. GR_closed=false.
+
+## 7hp. The complete record and the return source
+
+Existing Draft #334, constitutive, native-programme-v1, input 884403a0.
+[Comparison of the full record with the original return](D0_GR_RECORD_AND_RETURN_RU.md)
+uses LC1–16. One recovery minimizes subspace discrimination for every
+terminal decision loss in the stated order. Resolving all labels removes
+the current source of the one-sided support test. The weights and
+conditional states recover its coherent first variation via maximal
+purification overlap on the aligned section, with frozen-recovery error
+bounds. A terminal output alone cannot reproduce the earlier field chart.
+Physical monotonicity, net work and the full price estimate HP10 are open.
+The correction in section 7fu stands. GR_closed=false.
