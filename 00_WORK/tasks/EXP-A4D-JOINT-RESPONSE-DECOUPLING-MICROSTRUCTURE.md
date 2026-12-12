@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Literal acceptance with one physical readout on the two A90 strips
+
+Draft #334 at 5182ae61, constitutive / native-programme-v1, C. Prove strict polarity separation in the single-pattern A91 word class for every control width from three. At one additional head, transfer the two A90 rows and their sum through registered prices and the actual return with a relative bound below 6e-24 under the stated clock and price conditions. The cheapest admissible integer receipt table reverses both responses. Actual payment, admission, readiness variations and refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/ACCEPTED_ORDER_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_accepted_order.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/accepted_order_result.json)
+
 ## Signed comparisons of order on a single field preparation
 
 Draft #334 at a0c0b2a3, constitutive / native-programme-v1, B–D. Replace the free common rotation with fixed central signs on parity tests. Establish a twelve-letter phase minimum, determine the minimal signed multiplicities and carry one common coherent input through the record and clock. Control both sources under common charges with a total-variation estimate. Reversing an unoriented test costs as many letters and negates the leading response. The signed task, remaining work and physical refinement still require admission. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/ORDER_SOURCE_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_order_source.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/order_source_result.json)
