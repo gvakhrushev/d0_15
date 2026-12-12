@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Physical count readout on the same charged tree
+
+Draft #334 at 520d513b, constitutive / native-programme-v1, B–D. Remove the logical regrouping assumption on a new graph. Compile two noisy counts with real NC1 before the old labels, retain all error leaves and bound the normalizer, modal and mean response from this chronological record alone. Compute the changed ranks, heat and operation inventory. Controller selection, physical admission, shared charging and refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/COUNT_HEADS_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_count_heads.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/count_heads_result.json)
+
 ## Joint billing and the field response of a minimal record
 
 Draft #334 at 609f5932, constitutive / native-programme-v1, B–D. Bound the unknown normalizer for arbitrary common joint prices. One fixed reading order exposing two counts suffices to preserve the two response signs for the specified pair. Give integer examples, quantify the limit on repetition and evaluate the product RC3 and heat errors. The controller reverses the orientation. Admission of this reading order, payment outside the record, changes of horizon and physical refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/JOINT_HISTORY_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_joint_history.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/joint_history_result.json)
