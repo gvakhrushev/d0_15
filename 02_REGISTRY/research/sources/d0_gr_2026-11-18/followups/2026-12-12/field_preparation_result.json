@@ -1,0 +1,64 @@
+{
+  "A86_face_02_cross_before_weights": "nu",
+  "GR_closed": false,
+  "H_plus_J_difference": [
+    "0.0000000000000535735706410",
+    "0.0000000000000535735706413"
+  ],
+  "N": 32,
+  "both_active": [
+    [
+      "0.1987596809690788",
+      "0.1987596809690791"
+    ],
+    [
+      "0.8916494400134593",
+      "0.8916494400134596"
+    ]
+  ],
+  "draft_input": "c48f8b5b45f0f7e31b60b5439e367f18b0b0b351",
+  "echo_one_way": {
+    "CX": 26,
+    "absolute_G": 1160,
+    "control_columns_each_way": 32
+  },
+  "field_bank_leakage_after": [
+    "0.0000034189654869125",
+    "0.0000034189654869128"
+  ],
+  "incorrect_mean_h_minus_actual_after": [
+    "0.00000000000005546053947",
+    "0.00000000000005546053950"
+  ],
+  "k": 1,
+  "l_before_after": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "length_minus_entropy_difference": [
+    "0.0110476049538063",
+    "0.0110476049538066"
+  ],
+  "n": 44,
+  "paid_archive_variant": {
+    "CX_per_archived_wire": 3,
+    "second_input_rank": 2,
+    "three_angle_feature_rank": 3,
+    "two_group_density_determinant": [
+      "0.0000034189352383918",
+      "0.0000034189352383921"
+    ]
+  },
+  "physical_price_selected": false,
+  "rank_root_leaf": [
+    8,
+    64
+  ],
+  "split_and_null_control": true
+}

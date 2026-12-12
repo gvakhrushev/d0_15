@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Independent physical field preparations on a single returned cut
+
+Draft #334 at c48f8b5b, constitutive / native-programme-v1, B–D. Use the A86 mixed 02 jet, A87 polynomial, A88 echo and the three registrations with eight outcomes. Let each repeated field input vary independently. Calculate the full RC3, the payment for reversing preparation, the required residual memory and the physical gain on the same clock. Test whether the independent equations recover the original field covector on the stated stratum, keeping actual access, complete price, independent devices and uniform refinement open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/FIELD_PREPARATION_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_field_preparation.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/field_preparation_result.json)
+
 ## Order and record dependence of the required work
 
 Draft #334, constitutive / native-programme-v1, input 102a868b. Use the fixed-cost and future-profile results together. On the same zero monomial derive a sharp bound for joint programme and outcome costs under the stated weight and gain premises. Test the two inputs and angular limit without requery, and check which complete-history description lengths could meet the bound under independent repetitions. Keep the actual clock, admissible tasks and physical aggregation open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/REQUIRED_WORK_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_required_work.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/required_work_result.json)
