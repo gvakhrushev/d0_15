@@ -19,6 +19,15 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Determine the physical unit of minimization
+
+Draft #334 at 5a099ebf, constitutive / native-programme-v1, C and D.
+[Section 7hs](../../02_REGISTRY/research/D0_GR_MINIMUM_HISTORY_RU.md)
+shows why repeated observations need not suppress the coherent correction.
+Identify the paid history at the original STOP. Test HS5 and the actual
+ordering across assignments, including the extreme comparisons for sign,
+before using HS7 on the whole independent domain. GR_closed=false.
+
 ## Bind path weights before reading the action
 
 Draft #334 at 2529eb34, constitutive / native-programme-v1, C and D.

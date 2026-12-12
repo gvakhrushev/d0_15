@@ -194234,3 +194234,13 @@ The inclusive quadratic mass and a weighted terminal test give
 different sources. HR12 and HR17 feed HQ19 subject to the real history
 law and physical calibration. The correction in section 7fu stands.
 GR_closed=false.
+
+## 7hs. Minimum over paths versus minimum over registered executions
+
+[Proof and exact replay](D0_GR_MINIMUM_HISTORY_RU.md), input 5a099ebf.
+Under the calibrated HR8 hypotheses, taking the cheapest matrix path
+can erase the entire response at fixed inventory. The coherent correction
+can grow linearly under repetition. HS5–7 give a conditional alternative
+using exchanged complete assignments and independently calibrated anchors.
+The physical order, price transport and refinement estimates remain open.
+The section 7fu correction stands. GR_closed=false.
