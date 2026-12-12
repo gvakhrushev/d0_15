@@ -2,8 +2,10 @@
 """Replay research certificates from one committed snapshot in isolated worktrees.
 
 Local uncommitted edits are never copied. Each certificate gets a fresh detached
-worktree; generators may create untracked products but must not change tracked
-files or the checked commit. Logs are evidence, never a reusable result cache.
+worktree; one explicitly pinned HEAD-blob receipt is replayed at its historical
+commit, with that distinction recorded. Generators may create untracked products
+but must not change tracked files or the replay commit. Logs are evidence, never
+a reusable result cache.
 
 Selection is research_input_closure.certificate_paths. An unresolved dependency
 stays selected; the filename diff must not narrow the replay.
@@ -17,6 +19,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -25,7 +28,9 @@ import threading
 import time
 import uuid
 
+import historical_book_inputs
 import native_checkpoint_inputs
+import pilot_historical_inputs
 
 ROOT = Path(__file__).resolve().parents[1]
 CERT_DIR = "02_REGISTRY/research/certificates"
@@ -65,6 +70,119 @@ def certificate_timeout(source: str) -> int:
     return seconds
 
 
+def execution_profile(cert: str, source: str) -> tuple[int, dict[str, str]]:
+    """Narrow runtime controls for immutable, measured certificates."""
+    seconds = certificate_timeout(source)
+    fingerprint = hashlib.sha256(source.encode("utf-8")).hexdigest()
+    environment: dict[str, str] = {}
+    if (cert == CERT_DIR + "/a4d_native_pure_field_check.py" and fingerprint ==
+            "9155a3214e4bfd2749a5b106a6711d1769bd881a3790096ed1ddac8a18673a3b"):
+        # Its 488 exact interval blocks exceed the default on the CI carrier.
+        seconds = max(seconds, 1200)
+    if (cert == CERT_DIR + "/a4d_y232_amplitude_exception_root_check.py" and fingerprint ==
+            "df386ed8b69362e3e555f41175a70d6385841a6f8b4dad81a3a2991d2b743749"):
+        # Its exact 98-by-98 polynomial minor is fraction-free but expensive.
+        seconds = max(seconds, 1200)
+    if (cert == CERT_DIR + "/a4d_native_golden_channel_endogenous_preparation_check.py" and fingerprint ==
+            "d78de07609370a307f30d1daeec9d45dd81de1eb7558654105ef32dc51ba89dd"):
+        # Exact symbolic channel and preparation calculations continue beyond
+        # the default timeout on the pinned Python 3.11 certificate stack.
+        seconds = max(seconds, 1200)
+    # The slow-lift check timed out at the default on Linux; the other two
+    # exact polynomial checks took 91–125s on the faster local carrier and
+    # have the same 180s default. Preserve their bytes and all tolerances.
+    long_runtime = {
+        CERT_DIR + "/a4d_diagonal_microstructure_connection_stationary_slow_lift_check.py":
+            "11479b60d96a8cb26ce963ac3c4c5190d3de179c433f1bb20b8ea1e5d0a1ad02",
+        CERT_DIR + "/a4d_y232_designated_warp_amplitude_generic_check.py":
+            "8d234c28cc734d4f8dcafd56255ebdbbe550ec878b09a61721ba4e8507aae66c",
+        CERT_DIR + "/a4d_y232_firstslow_laurent_scale_check.py":
+            "d83ab3baba5c1e8faa320d7de0da9532c11c37abb6ac093cc1818a8232a396de",
+    }
+    # Independently measured exact E(2) checks run for 66–134 seconds on
+    # the local carrier. Match both name and bytes before extending the limit.
+    long_runtime.update({
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_support7_main_branch_check.py":
+            "97f11713c9d983137adaad5d8e93f85074ef2caf7a22f4ed3a6699bfc82315c0",
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_stationarity_deg_reduce_check.py":
+            "97e8a881e0c16e0179433e5eb64cf65153415285160db32b7cdb305a424c379f",
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_role01_e3_ka_affine4_check.py":
+            "2c91de17267a27af90d8fec68688c1892eea4894851c79e1c141cf8c2e4fcbb6",
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_kernel_field_rank_affine4_check.py":
+            "4104edc632ff6d0fb432862ea455490648d64f2ac437c8d20da8978262e1a657",
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_stationarity_polys_check.py":
+            "9db323bd0a8fe746532e2ede84e56b2ac66304f1a16730e912e7c37084243bb8",
+        CERT_DIR + "/a4d_resolved_curved_stationary_e2_lean_nf_du1_subqr8_check.py":
+            "0603cac3ef85e46482e1bf5ddd149b56ac4fa05720a60af62c6d828e3eb88826",
+    })
+    if long_runtime.get(cert) == fingerprint:
+        seconds = max(seconds, 1200)
+    if (cert == CERT_DIR + "/a4d_resolved_curved_stationary_f4_check.py" and fingerprint ==
+            "071f252223065327fd827b1f8c279e349a49bef066ac62055edb83e624d7f253"):
+        # Its exact finite torus and span controls are minutes-scale.
+        seconds = max(seconds, 1800)
+    if (cert == CERT_DIR + "/a4d_native_golden_channel_hs_contraction_check.py" and fingerprint ==
+            "375249df9a8cd12146dd33ca699fb8bf8d944afcaf7826b8bb95fa4e0d50723e"):
+        # The recorded script passes Fraction directly to SymPy QQ; flint's
+        # automatic QQ backend rejects that conversion. Its exact Python QQ
+        # backend preserves the same arithmetic and original checker bytes.
+        environment["SYMPY_GROUND_TYPES"] = "python"
+    return seconds, environment
+
+
+def certificate_command(sandbox: Path, cert: str, source: str) -> tuple[list[str], str | None]:
+    """Use exact memoization only for the immutable F4 owner and present helper."""
+    f4 = CERT_DIR + "/a4d_resolved_curved_stationary_f4_check.py"
+    helper = sandbox / "tools/replay_f4_cached.py"
+    fingerprint = hashlib.sha256(source.encode("utf-8")).hexdigest()
+    if (cert == f4 and helper.is_file() and fingerprint ==
+            "071f252223065327fd827b1f8c279e349a49bef066ac62055edb83e624d7f253"):
+        return [sys.executable, str(helper)], "PINNED_F4_EXACT_MEMOIZATION"
+    return [sys.executable, str(sandbox / cert)], None
+
+
+def prepare_lean_cache(repo: Path, sandbox: Path, cert: str) -> bool:
+    """Copy the matching Lean cache only for the capsule that compiles live."""
+    if cert != CERT_DIR + "/a4d_native_shift_readout_refinement_check.py":
+        return False
+    source_formal = repo / "03_FORMALIZATION"
+    target_formal = sandbox / "03_FORMALIZATION"
+    for name in ("lean-toolchain", "lake-manifest.json", "lakefile.lean"):
+        if (source_formal / name).read_bytes() != (target_formal / name).read_bytes():
+            raise ValueError("Lean cache does not match isolated snapshot: " + name)
+    source_cache = (source_formal / ".lake").resolve()
+    target_cache = target_formal / ".lake"
+    if not source_cache.is_dir() or target_cache.exists():
+        raise ValueError("Matching prepared Lean cache is required for live capsule replay")
+    # Reflinks keep the user's cache isolated and avoid duplicating blocks on
+    # supporting filesystems. The normal copy fallback preserves isolation.
+    if sys.platform == "darwin":
+        subprocess.run(["cp", "-cR", str(source_cache), str(target_cache)], check=True)
+    elif sys.platform.startswith("linux"):
+        subprocess.run(["cp", "-a", "--reflink=auto", str(source_cache), str(target_cache)], check=True)
+    else:
+        shutil.copytree(source_cache, target_cache, symlinks=True)
+    return True
+
+
+def execution_snapshot(repo: Path, commit: str, cert: str) -> str:
+    """One receipt explicitly records HEAD blobs, so replay its pinned tree."""
+    target = CERT_DIR + "/a4d_native_engine_correlated_current_extension_check.py"
+    if cert != target:
+        return commit
+    source_hash = "41799c23b455cf79e5641cc5ce61012c4fb821a9a1b54ed052a979d6d63beac2"
+    receipt_hash = "cb0f75f145a7f4b572a3ee59ce3e3cbf97b7d477f1baf810398ec5da5319b078"
+    receipt = CERT_DIR + "/a4d_native_engine_correlated_current_extension_results.json"
+    baseline = "0be0e3be90b038198ca012874499b51638d44c06"
+    if hashlib.sha256(git(repo, "show", f"{commit}:{target}")).hexdigest() != source_hash:
+        return commit
+    for revision in (commit, baseline):
+        for path, expected in ((target, source_hash), (receipt, receipt_hash)):
+            if hashlib.sha256(git(repo, "show", f"{revision}:{path}")).hexdigest() != expected:
+                raise ValueError("Historical HEAD-blob replay binding changed: " + path)
+    return baseline
+
+
 def select_certificates(repo: Path, commit: str, base: str | None) -> list[str]:
     if base is None:
         names = git(repo, "ls-tree", "-r", "--name-only", "-z", commit, "--", CERT_DIR)
@@ -89,15 +207,21 @@ def run_certificate(repo: Path, commit: str, cert: str, log_dir: Path,
     try:
         if cancelled.is_set():
             raise CancelledError()
+        replay_commit = execution_snapshot(repo, commit, cert)
+        if replay_commit != commit:
+            result["historical_execution_commit"] = replay_commit
+            result["historical_execution_scope"] = "HEAD_BLOB_RECEIPT_REPLAY_NOT_CURRENT_SOURCE_PROOF"
         # One checkout per certificate also isolates generators with common outputs.
         with tempfile.TemporaryDirectory(prefix="d0-research-cert-") as temp:
             sandbox = Path(temp).resolve() / "tree"
             try:
-                git(repo, "worktree", "add", "--detach", str(sandbox), commit)
+                git(repo, "worktree", "add", "--detach", str(sandbox), replay_commit)
                 source = sandbox / cert
                 if not source.resolve().is_relative_to(sandbox):
                     raise ValueError("Certificate must resolve inside its isolated worktree")
-                seconds = certificate_timeout(source.read_text(encoding="utf-8"))
+                seconds, runtime_env = execution_profile(cert, source.read_text(encoding="utf-8"))
+                if prepare_lean_cache(repo, sandbox, cert):
+                    result["isolated_lean_cache"] = True
                 result["timeout_seconds"] = seconds
                 if cancelled.is_set():
                     raise CancelledError()
@@ -106,10 +230,26 @@ def run_certificate(repo: Path, commit: str, cert: str, log_dir: Path,
                     result["historical_input"] = historical.provenance
                     (logs / "historical-input.json").write_text(
                         json.dumps(historical.provenance, indent=2) + "\n", encoding="utf-8")
+                historical_books = historical_book_inputs.apply(sandbox, cert)
+                if historical_books is not None:
+                    result["historical_book_inputs"] = historical_books.provenance
+                    (logs / "historical-book-inputs.json").write_text(
+                        json.dumps(historical_books.provenance, indent=2) + "\n", encoding="utf-8")
+                pilot_inputs = pilot_historical_inputs.apply(sandbox, cert)
+                if pilot_inputs is not None:
+                    result["historical_pilot_inputs"] = pilot_inputs.provenance
+                    (logs / "historical-pilot-inputs.json").write_text(
+                        json.dumps(pilot_inputs.provenance, indent=2) + "\n", encoding="utf-8")
                 with (logs / "stdout.log").open("wb") as stdout, (logs / "stderr.log").open("wb") as stderr:
+                    command, execution_mode = certificate_command(
+                        sandbox, cert, source.read_text(encoding="utf-8"))
+                    if execution_mode:
+                        result["execution_mode"] = execution_mode
+                        result["execution_helper_sha256"] = hashlib.sha256(
+                            (sandbox / "tools/replay_f4_cached.py").read_bytes()).hexdigest()
                     process = subprocess.Popen(
-                        [sys.executable, str(source)], cwd=sandbox,
-                        env={**os.environ, "PYTHONHASHSEED": "0"},
+                        command, cwd=sandbox,
+                        env={**os.environ, "PYTHONHASHSEED": "0", **runtime_env},
                         stdout=stdout, stderr=stderr, start_new_session=True,
                     )
                     try:
@@ -131,18 +271,25 @@ def run_certificate(repo: Path, commit: str, cert: str, log_dir: Path,
                     finally:
                         stop_process_group(process)
 
+                pilot_mutation = pilot_inputs.restore() if pilot_inputs is not None else False
+                book_mutation = historical_books.restore() if historical_books is not None else False
                 overlay_mutation = historical.restore() if historical is not None else False
+                overlay_mutation = overlay_mutation or book_mutation or pilot_mutation
                 status = git(sandbox, "status", "--porcelain=v1", "--untracked-files=no")
                 head = git(sandbox, "rev-parse", "HEAD").decode().strip()
                 (logs / "tracked-status.txt").write_bytes(status)
                 (logs / "tracked.patch").write_bytes(
-                    git(sandbox, "diff", "--no-ext-diff", "--binary", commit, "--"))
+                    git(sandbox, "diff", "--no-ext-diff", "--binary", replay_commit, "--"))
                 (logs / "index.patch").write_bytes(
-                    git(sandbox, "diff", "--no-ext-diff", "--binary", "--cached", commit, "--"))
+                    git(sandbox, "diff", "--no-ext-diff", "--binary", "--cached", replay_commit, "--"))
                 result["head_after"] = head
-                result["tracked_mutation"] = bool(status or head != commit or overlay_mutation)
+                result["tracked_mutation"] = bool(status or head != replay_commit or overlay_mutation)
                 if historical is not None:
                     result["historical_input_mutation"] = overlay_mutation
+                if historical_books is not None:
+                    result["historical_book_input_mutation"] = book_mutation
+                if pilot_inputs is not None:
+                    result["historical_pilot_input_mutation"] = pilot_mutation
                 if result["tracked_mutation"]:
                     result["execution_status"] = result["status"]
                     result["status"] = "MUTATION"
@@ -186,6 +333,12 @@ def replay(repo: Path, commit: str, certs: list[str], workers: int, log_dir: Pat
             result = future.result()
             results[result["certificate"]] = result
             print(f"::group::{result['status']}: {result['certificate']}", flush=True)
+            if result.get("execution_mode"):
+                print(result["execution_mode"] + " helper_sha256=" +
+                      result["execution_helper_sha256"], flush=True)
+            if result.get("historical_execution_commit"):
+                print(result["historical_execution_scope"] + " " +
+                      result["historical_execution_commit"], flush=True)
             if result.get("historical_input"):
                 pin = result["historical_input"]
                 if pin["mode"] == "HISTORICAL_REPORT_INPUT_NOT_CURRENT_ROUTE":

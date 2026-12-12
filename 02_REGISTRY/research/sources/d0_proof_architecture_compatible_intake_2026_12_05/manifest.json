@@ -1,0 +1,476 @@
+{
+  "schema": 1,
+  "source_pull_request": 402,
+  "source_head": "e9a3a87dd0ce46e74e4a41fcfad26e98e7e0fe39",
+  "base_main": "482f8c71cad7e1be6fde78aca5384690e758f6b3",
+  "scientific_promotion": false,
+  "physical_GR_closed": false,
+  "support_root": "D0.Research.ProofArchitectureIntake",
+  "validation": "Each included source compiled against current main; dependency equivalence to the historical branch is not asserted.",
+  "included": [
+    {
+      "module": "D0.Algebra.OriginalBookEffectSpanCertificate",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookEffectSpanCertificate.lean",
+      "source_git_blob": "59cd377afc6fd37d27b8fad940504ff062678868",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookJuliaLagrangeApplication",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookJuliaLagrangeApplication.lean",
+      "source_git_blob": "d462f55f1ae0c5a1a322625fda839732c80573cb",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookJuliaRightGram1009",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookJuliaRightGram1009.lean",
+      "source_git_blob": "c8b65ad3281fc4947a498587a0efe9895cd1d847",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookLocalBoost",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookLocalBoost.lean",
+      "source_git_blob": "4b5856f96b91714cc4825d25f94987917651adab",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookLocalCreators",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookLocalCreators.lean",
+      "source_git_blob": "8620fc1f525c494265edacb2a9c067e42b7ef206",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookLocalEffectTransport",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookLocalEffectTransport.lean",
+      "source_git_blob": "14765fac612363a1d5f5a25c610f50d4337531ad",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookLocalEffectWords",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookLocalEffectWords.lean",
+      "source_git_blob": "392f932a3b03173c37fbaded1e7edfb55e2179bd",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookLocalJuliaPairs",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookLocalJuliaPairs.lean",
+      "source_git_blob": "823c18d0e341d9497e8067f3988cc0a115dc74d1",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookLocalMovedGram",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookLocalMovedGram.lean",
+      "source_git_blob": "bcc706df469364deaa9c12067e6ab08f0f31c0e9",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookLocalMovedLeftGram",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookLocalMovedLeftGram.lean",
+      "source_git_blob": "30913210c824bb9340462821f5c6f272fd76b33c",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookLocalMovedOperand",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookLocalMovedOperand.lean",
+      "source_git_blob": "1229133ae6c2904b271f45237f70765a54a7185b",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookLocalMovedRoots",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookLocalMovedRoots.lean",
+      "source_git_blob": "1ba97d0a81ea373e07a16e4ed7ac424df54fe033",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookLocalStaticRoots",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookLocalStaticRoots.lean",
+      "source_git_blob": "56c906be81320d73fdd9b40dd3d21760572cab7f",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookRadicalSourceConstants",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookRadicalSourceConstants.lean",
+      "source_git_blob": "e7ebdef5d6ab13e3387a3ac0b64463d640ebebe9",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookResidueJuliaPairs",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookResidueJuliaPairs.lean",
+      "source_git_blob": "17c5afa03b03d5e0c4fbb381cda6b9a5f575a823",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Algebra.OriginalBookResidueWords",
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookResidueWords.lean",
+      "source_git_blob": "914e354436aa0d412593b4b69907f0cf1d733b70",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.ArchiveCochainOccupancyMask",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveCochainOccupancyMask.lean",
+      "source_git_blob": "446c01e4a743abb2954eb098d96de7ceef276b34",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.ArchiveLorentzianFourierApplication",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveLorentzianFourierApplication.lean",
+      "source_git_blob": "c49cd575799b51be1c4d6413b5f6d45212b8184c",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookAnalyticBoost",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookAnalyticBoost.lean",
+      "source_git_blob": "3f77724ff4d8fa6cbf3cbe4c1d4490238d969ce7",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookBoost",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookBoost.lean",
+      "source_git_blob": "40fa60e537ab9421467aa269ef1a7a5a15342cb7",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookCreatorBridge",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookCreatorBridge.lean",
+      "source_git_blob": "022d6d1cfb553c96c431f7a8658c1080429a0114",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookCreatorParity",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookCreatorParity.lean",
+      "source_git_blob": "aa0c5a7b449a024422ce47237fa7193099b6546d",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookEffectParity",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookEffectParity.lean",
+      "source_git_blob": "f5ef9f02de663e147e8245e880b9bf439312b1a8",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookEffectRadicalReduction",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookEffectRadicalReduction.lean",
+      "source_git_blob": "2e71226dc279340fff2231dbda089167b0721118",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookEffectSpanUpper",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookEffectSpanUpper.lean",
+      "source_git_blob": "c5d794f6b917d395f898f4b57171d501b6ffccb9",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookEffectWords",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookEffectWords.lean",
+      "source_git_blob": "00c19002c829ae461950e4b9719e7e9cee613a13",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookGoldenCompleteness",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookGoldenCompleteness.lean",
+      "source_git_blob": "b2dc2c204eb8a7ae48ae1cb502a324bca4059845",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookGoldenKraus",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookGoldenKraus.lean",
+      "source_git_blob": "043615f594a435923d1af86ab0f9c46cd0a55e6e",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookJuliaParity",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookJuliaParity.lean",
+      "source_git_blob": "49cd28604655f2f91eb5c6ba60b59bf72f2e48f2",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookJuliaRowCompleteness",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookJuliaRowCompleteness.lean",
+      "source_git_blob": "d1a046fa59c7897387717ced62b11ae9e0cbce84",
+      "source_mode": "100644",
+      "individual_build_status": "passed",
+      "integrated_git_blob": "f46a6d69d58e1ac6f55089c11b01f179da0019d4",
+      "normalization": "Removed extra blank lines at end of file only; original blob remains in the historical archive."
+    },
+    {
+      "module": "D0.Geometry.OriginalBookJuliaWords",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookJuliaWords.lean",
+      "source_git_blob": "03dc780336aa5d4ed3224b5945b3c09eff66c438",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookMovedJuliaLeft",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookMovedJuliaLeft.lean",
+      "source_git_blob": "1a733e18323b20c7e853829b619af479708ada33",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookMovedJuliaRight",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookMovedJuliaRight.lean",
+      "source_git_blob": "bbbebb4c2ac8aa777b31fc383959c93cc750aaf2",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookSourceNormalization",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookSourceNormalization.lean",
+      "source_git_blob": "f06c56a8aa5a1860cab1504c71a04ebb8cb1920c",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookStaticJuliaRoots",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookStaticJuliaRoots.lean",
+      "source_git_blob": "f2814ed5a96369b272eabe54fb0db9609d1b689e",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookWalsh",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookWalsh.lean",
+      "source_git_blob": "0ef748038ae44d2e4a0cb5192defa5679194a985",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    },
+    {
+      "module": "D0.Geometry.OriginalBookWalshOrthogonality",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookWalshOrthogonality.lean",
+      "source_git_blob": "20ce5982afa40b775fa589ab05d683ae06fcb67a",
+      "source_mode": "100644",
+      "individual_build_status": "passed",
+      "integrated_git_blob": "70672b76817be2dabafaf831256940d052c0558c",
+      "normalization": "Removed extra blank lines at end of file only; original blob remains in the historical archive."
+    },
+    {
+      "module": "D0.Geometry.OriginalBookWalshParseval",
+      "path": "03_FORMALIZATION/D0/Geometry/OriginalBookWalshParseval.lean",
+      "source_git_blob": "6bcd33e5af05de2b41886e6d028dabc5709e53ba",
+      "source_mode": "100644",
+      "individual_build_status": "passed"
+    }
+  ],
+  "not_included": [
+    {
+      "module": "D0.Geometry.A4DJuliaLinkPathDifferential",
+      "path": "03_FORMALIZATION/D0/Geometry/A4DJuliaLinkPathDifferential.lean",
+      "source_git_blob": "d07f76cb6d7c108bbd2e57ee0c16ab59fb07a947",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.A4DJuliaRecoveryComposition"
+      ]
+    },
+    {
+      "module": "D0.Geometry.A4DJuliaNonNullGammaRecovery",
+      "path": "03_FORMALIZATION/D0/Geometry/A4DJuliaNonNullGammaRecovery.lean",
+      "source_git_blob": "773307e5ec0adb1d500c16c8c93948283247f187",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.ArchiveJuliaRaisingOperatorReadout"
+      ]
+    },
+    {
+      "module": "D0.Geometry.A4DJuliaPrincipalFrameRecovery",
+      "path": "03_FORMALIZATION/D0/Geometry/A4DJuliaPrincipalFrameRecovery.lean",
+      "source_git_blob": "3b1ff593de05877fdd0574cbf546c6d08c284e92",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.ArchiveJuliaRaisingOperatorReadout"
+      ]
+    },
+    {
+      "module": "D0.Geometry.A4DJuliaRecoveryComposition",
+      "path": "03_FORMALIZATION/D0/Geometry/A4DJuliaRecoveryComposition.lean",
+      "source_git_blob": "70fdd22c2647d3f0ca68380498281cc29bc148dd",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.A4DJuliaNonNullGammaRecovery",
+        "D0.Geometry.A4DJuliaPrincipalFrameRecovery"
+      ]
+    },
+    {
+      "module": "D0.Geometry.Archive1DCochainRefinementBinding",
+      "path": "03_FORMALIZATION/D0/Geometry/Archive1DCochainRefinementBinding.lean",
+      "source_git_blob": "865403d4fb98ef60e0bc559a7b1593093891a133",
+      "source_mode": "100644",
+      "individual_build_status": "failed"
+    },
+    {
+      "module": "D0.Geometry.ArchiveGradedCochainGram",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveGradedCochainGram.lean",
+      "source_git_blob": "f9b886a064b119b9900e3be00e713c0f342f62d7",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.ArchiveGradedCochainRefinement"
+      ]
+    },
+    {
+      "module": "D0.Geometry.ArchiveGradedCochainGramTrace",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveGradedCochainGramTrace.lean",
+      "source_git_blob": "3c44701a0c35b291904655bfa6349290d9a7207b",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.ArchiveGradedCochainGram"
+      ]
+    },
+    {
+      "module": "D0.Geometry.ArchiveGradedCochainRefinement",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveGradedCochainRefinement.lean",
+      "source_git_blob": "78f6f82d59affdc9729b7cd2019560a69f6a9828",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.ArchiveRoleRefinementProjection"
+      ]
+    },
+    {
+      "module": "D0.Geometry.ArchiveGradedCochainSectorTrace",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveGradedCochainSectorTrace.lean",
+      "source_git_blob": "d69d3bbd2b5724d18816513c96ee46ce7400a0ed",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.ArchiveGradedCochainGramTrace"
+      ]
+    },
+    {
+      "module": "D0.Geometry.ArchiveGradedMetricMeasureBinding",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveGradedMetricMeasureBinding.lean",
+      "source_git_blob": "16ca3dbeae842d68da4f5859ae371c052ce36f23",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.ArchiveGradedCochainGramTrace"
+      ]
+    },
+    {
+      "module": "D0.Geometry.ArchiveGradedRefinementComposedReadout",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveGradedRefinementComposedReadout.lean",
+      "source_git_blob": "0fda2962ae5cefb4c0b1ec316f916e7aa2689e0f",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.ArchiveGradedCochainRefinement"
+      ]
+    },
+    {
+      "module": "D0.Geometry.ArchiveGradedRefinementWeakTest",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveGradedRefinementWeakTest.lean",
+      "source_git_blob": "4e6b5419f46a542091cec0d4f82d3b693f99cd26",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.ArchiveGradedRefinementComposedReadout"
+      ]
+    },
+    {
+      "module": "D0.Geometry.ArchiveJuliaRaisingOperatorReadout",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveJuliaRaisingOperatorReadout.lean",
+      "source_git_blob": "ec7aae9a48b38e70aa5c931898c1f422d69b6521",
+      "source_mode": "100644",
+      "individual_build_status": "failed"
+    },
+    {
+      "module": "D0.Geometry.ArchiveLorentzianCARDiracApplication",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveLorentzianCARDiracApplication.lean",
+      "source_git_blob": "f84d9e5c4ba76a3678195651f4043354f0a24604",
+      "source_mode": "100644",
+      "individual_build_status": "failed"
+    },
+    {
+      "module": "D0.Geometry.ArchiveRoleRefinementProjection",
+      "path": "03_FORMALIZATION/D0/Geometry/ArchiveRoleRefinementProjection.lean",
+      "source_git_blob": "5afb17f099cdfbdc647ccca1b2614b7af0160949",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.Archive1DCochainRefinementBinding"
+      ]
+    },
+    {
+      "module": "D0.Probability.FiniteArchiveHSTInput",
+      "path": "03_FORMALIZATION/D0/Probability/FiniteArchiveHSTInput.lean",
+      "source_git_blob": "6bbb09b5f8fb55d1a88be4a1044826c6e76490f4",
+      "source_mode": "100644",
+      "individual_build_status": "failed"
+    },
+    {
+      "module": "D0.Research.NativeWeightedDiracBoundary",
+      "path": "03_FORMALIZATION/D0/Research/NativeWeightedDiracBoundary.lean",
+      "source_git_blob": "0769ff99a5478f001a6092412d937fcb4e923a61",
+      "source_mode": "120000",
+      "individual_build_status": "passed",
+      "reason": "The historical certificate symlink target differs from current main; retain this module and its dependent in draft pending reconciliation."
+    },
+    {
+      "module": "D0.Research.NativeWeightedDiracFourierNullModes",
+      "path": "03_FORMALIZATION/D0/Research/NativeWeightedDiracFourierNullModes.lean",
+      "source_git_blob": "b8fd17a5b6a376344df0f6b4b2ee5467c2fbf817",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Geometry.ArchiveLorentzianCARDiracApplication"
+      ]
+    },
+    {
+      "module": "D0.Research.NativeWeightedDiracLinearOperator",
+      "path": "03_FORMALIZATION/D0/Research/NativeWeightedDiracLinearOperator.lean",
+      "source_git_blob": "d89b4e9a2930a6f8789a3bc93c5bf9e191d3a5ba",
+      "source_mode": "100644",
+      "individual_build_status": "failed"
+    },
+    {
+      "module": "D0.Research.NativeWeightedDiracMomentIdentities",
+      "path": "03_FORMALIZATION/D0/Research/NativeWeightedDiracMomentIdentities.lean",
+      "source_git_blob": "cb796c705ecc3ac37be87afc4fb06147fd4d1446",
+      "source_mode": "100644",
+      "individual_build_status": "passed",
+      "reason": "The historical certificate symlink target differs from current main; retain this module and its dependent in draft pending reconciliation."
+    },
+    {
+      "module": "D0.Research.NativeWeightedDiracNyquistApplication",
+      "path": "03_FORMALIZATION/D0/Research/NativeWeightedDiracNyquistApplication.lean",
+      "source_git_blob": "16c3a3977bef25c8eb7b8d8ede7f5c1f936698d1",
+      "source_mode": "100644",
+      "individual_build_status": "skipped",
+      "failed_dependencies": [
+        "D0.Research.NativeWeightedDiracLinearOperator"
+      ]
+    }
+  ]
+}

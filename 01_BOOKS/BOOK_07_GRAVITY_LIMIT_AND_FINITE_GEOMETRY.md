@@ -20,7 +20,7 @@
 
 ## 07.0 Active gravity/QG sector law
 
-Book 07 synthesizes finite spectral geometry, heat trace, feedback pressure, boundary capacity, rank localization, and UV tail cut.
+BOOK_07 synthesizes finite spectral geometry, heat trace, feedback pressure, boundary capacity, rank localization, and UV tail cut.
 
 **Horizon Emission Law (closed).**
 A nonzero \( QUP \) transition defines a local measurement seam. A macroscopic horizon is capacity-saturated seam aggregation. Horizon emission is archive-to-retained boundary leakage under capacity saturation. The conjugate archive-to-retained operator \( F_Q^{emit} = Q U^\dagger P U Q \) is positive semidefinite. Greybody candidates are certified at the finite operator level (HORIZON-EMISSION-LAW).
@@ -83,7 +83,7 @@ D0 gravitational language is read as finite spectral geometry. `Line covariance`
 
 ## 07.2 Role of this book
 
-Book 07 is the finite-geometry book of D0. It follows the detector foundation, mathematical proof spine, action stack, matter selector/readout protocols, verification discipline and runtime/forgetting theory. It therefore does not introduce gravity as a primitive smooth field. It constructs the gravitational shadow of finite readout.
+BOOK_07 is the finite-geometry book of D0. It follows the detector foundation, mathematical proof spine, action stack, matter selector/readout protocols, verification discipline and runtime/forgetting theory. It therefore does not introduce gravity as a primitive smooth field. It constructs the gravitational shadow of finite readout.
 
 The canonical chain is
 
@@ -227,7 +227,7 @@ The UV feedback-tail cut uses a = |z| rho(F) < 1 and the Neumann bound. δ_0^{12
 |T_M(z(L), F_N(L))| < δ_0^{12} means smooth heat-trace / macroscopic interface valid.
 |T_M(z(L), F_N(L))| >= δ_0^{12} means finite feedback algebra regime (readout tolerance forces the finite description).
 
-Only the first two are normative Book 07 material. Survey-level archive pressure and BAO/S_DE remain Book 08 material.
+Only the first two are normative BOOK_07 material. Survey-level archive pressure and BAO/S_DE remain BOOK_08 material.
 ## 07.3 Gravity as downstream geometry, not a primitive continuum
 
 D0 starts from finite registration, not from a differentiable manifold. Geometry becomes available only after the detector has produced a stable line covariance. The metric is therefore a coarse-grained shadow of covariance among finite line probes:
@@ -311,7 +311,7 @@ is **computable** [^b07-15]. Coupled with `K ∼ ϱ` (curvature
 proportional to closure density, with `f(0)=0` forced by the vacuum/flat boundary condition), this is
 the CORE statement whose covariant smooth shadow is the Einstein tensor; the numeric coefficient
 `a_unit` is a unit choice fixed only at the BRIDGE step, never a new dimensionless physical constant
-[^b07-16]. Book 07 keeps this as the *reason* the dimensionless
+[^b07-16]. BOOK_07 keeps this as the *reason* the dimensionless
 scale-separation invariant exported below is well-defined, not as a re-derivation of the field
 equation (that smooth-limit bridge is owned downstream).
 
@@ -324,7 +324,7 @@ The SI export of this section uses the terminal matter/readout bridge:
 \ell_0=c\tau_0=\frac{h}{38m_ec}.
 ```
 
-Book 07 uses this only as metrology. It is forbidden to use the electron terminal scale as a hidden
+BOOK_07 uses this only as metrology. It is forbidden to use the electron terminal scale as a hidden
 adjustable gravity parameter — by the topological-defect forcing above, that scale is a counted
 closure period in SI clothing, so promoting it to a free dial would smuggle in exactly the external
 substance catalog M1 forbids. The single-section discipline is
@@ -333,7 +333,7 @@ substance catalog M1 forbids. The single-section discipline is
 \Lambda_{act}=\frac{h}{\tau_0}=38m_ec^2,
 ```
 
-with action-scale closure assigned to Book 03/04 (`Λ_act=38`) and dimensionless spectral
+with action-scale closure assigned to BOOK_03/04 (`Λ_act=38`) and dimensionless spectral
 scale-separation invariant export assigned here.
 
 Type safety: `D_L` is the dimensionless finite spectral scale-separation invariant.  The
@@ -494,7 +494,7 @@ The horizon statement is therefore a finite-readout statement before it becomes 
 Y:\mathcal H_R(R)\to\mathcal H_N(R)
 ```
 
-sends inaccessible active boundary information into the traced-out complement/null sector. Book 07 uses Book 06 forgetting theory here: loss of active readout is not deletion of total mathematical information. The correct statement is
+sends inaccessible active boundary information into the traced-out complement/null sector. BOOK_07 uses BOOK_06 forgetting theory here: loss of active readout is not deletion of total mathematical information. The correct statement is
 
 ```math
 \text{loss of active readout}\neq\text{loss of total information}.
@@ -661,7 +661,7 @@ q_{mass}=(1+\delta_0^3)^{-1},
 q_{exact}=q_{mass}q_{res}.
 ```
 
-Here `q_mass` is the closure-density identity above, re-marked in `δ_0` units; it carries no freedom beyond `ρ`. The interpretation belongs to the matter/EW boundary layer in Book 04 and to the residual cut discipline in Book 05/07. It is forbidden to use `q_res` as a scalar-curvature fit parameter.
+Here `q_mass` is the closure-density identity above, re-marked in `δ_0` units; it carries no freedom beyond `ρ`. The interpretation belongs to the matter/EW boundary layer in BOOK_04 and to the residual cut discipline in BOOK_05/07. It is forbidden to use `q_res` as a scalar-curvature fit parameter.
 
 The canonical gravity equation must remain typed:
 
@@ -694,7 +694,7 @@ This is a bridge theorem, not a claim that D0 begins with a smooth pseudo-Rieman
 
 ## 07.14 Cosmology and archive pressure cross-reference
 
-Book 07 defines the geometric and boundary conditions that make an archive-pressure interpretation meaningful. It does not perform survey fitting and does not derive BAO parameters.
+BOOK_07 defines the geometric and boundary conditions that make an archive-pressure interpretation meaningful. It does not perform survey fitting and does not derive BAO parameters.
 
 The archive-pressure operator preserved from the source gravity file is
 
@@ -708,7 +708,7 @@ with trace
 \operatorname{Tr}_N\mathsf P_{archive}^{D0}=-\delta_0^8.
 ```
 
-Its cosmological use is handed to Book 08, where the allowed direction is
+Its cosmological use is handed to BOOK_08, where the allowed direction is
 
 ```math
 \text{finite archive/boundary operator}
@@ -750,37 +750,37 @@ The positive gravity chain is
 
 ## 07.16 Claims inherited from the theorem database
 
-**Canonical source: the claim registry** `02_REGISTRY/claims.csv` is the single source of truth for claim IDs and `release_status`. This table is the **Book 07 sector view** — the `Book 07 role` column is its only sector-specific content; the statuses mirror the registry and are not edited here independently. The parallel evolution-sector view is §06.17.
+**Canonical source: the claim registry** `02_REGISTRY/claims.csv` is the single source of truth for claim IDs and `release_status`. This table is the **BOOK_07 sector view** — the `Book 07 role` column is its only sector-specific content; the statuses mirror the registry and are not edited here independently. The parallel evolution-sector view is §06.17.
 
-| Claim ID | Status | Stage | Claim | Book 07 role |
+| Claim ID | Status | Stage | Claim | BOOK_07 role |
 |---|---|---|---|---|
 | `D0-FOUND-003` | `CORE-FOUNDATION` | Foundation | Minimal continuum-measurement skeleton | reference to Books 01-04; used in gravity bridge |
 | `D0-MATH-001` | `D0-RESOLUTION-EXACT` | Quotient/Resolution | Finite phi-runtime and stop ideal | reference to Books 01-04; used in gravity bridge |
 | `D0-METRO-001` | `CORE-FOUNDATION` | Bridge/Dictionary | Single causal line/tick invariant | reference to Books 01-04; used in gravity bridge |
 | `D0-METRO-002` | `SINGLE-SECTION-OUTPUT` | Single Section | Lambda_act single action section | reference to Books 01-04; used in gravity bridge |
 | `D0-BOUND-001` | `D0-RESOLUTION-EXACT` | Quotient/Resolution | Boundary Residual Eigenvalue r_∂ and boundary curvature residual | reference to Books 01-04; used in gravity bridge |
-| `D0-THERMO-001` | `CORE-MEASUREMENT` | Quadratic Readout | Finite-window entropy from archive forgetting | Book 06 runtime reference; boundary thermodynamics use |
+| `D0-THERMO-001` | `CORE-MEASUREMENT` | Quadratic Readout | Finite-window entropy from archive forgetting | BOOK_06 runtime reference; boundary thermodynamics use |
 | `D0-CARRIER-002` | `CORE-SUPPORT` | Finite Support | Lorentz and Einstein-Hilbert carrier | BOOK_07 normative |
 | `D0-GRAV-001` | `SINGLE-SECTION-OUTPUT` | Bridge/Dictionary | Length-depth theorem and Planck/Newton shadow | BOOK_07 normative |
 | `D0-GRAV-002` | `SINGLE-SECTION-OUTPUT` | Bridge/Dictionary | Newton coefficient finite-cycle holonomy closure | BOOK_07 normative |
 | `D0-GRAV-003` | `D0-RESOLUTION-EXACT` | Quotient/Resolution | Higher-curvature finite cut rule | BOOK_07 normative |
-| `D0-COSMO-001` | `CORE-MEASUREMENT` | Quadratic Readout | Archive-pressure operator | Book 08 cross-reference; gravity boundary only |
-| `D0-COSMO-003` | `ACTIVE-PASSPORT` | External Comparison Protocol | Boundary dark survey-driver kernel | Book 08 cross-reference; gravity boundary only |
-| `D0-COSMO-004` | `SINGLE-SECTION-OUTPUT` | Single Section | Cosmological archive-pressure coefficient closure | Book 08 cross-reference; gravity boundary only |
-| `D0-COSMO-005` | `EMPIRICAL-PASSPORT` | External Comparison Protocol | S_DE finite-window BAO archive-transfer shape | Book 08 cross-reference; gravity boundary only |
+| `D0-COSMO-001` | `CORE-MEASUREMENT` | Quadratic Readout | Archive-pressure operator | BOOK_08 cross-reference; gravity boundary only |
+| `D0-COSMO-003` | `ACTIVE-PASSPORT` | External Comparison Protocol | Boundary dark survey-driver kernel | BOOK_08 cross-reference; gravity boundary only |
+| `D0-COSMO-004` | `SINGLE-SECTION-OUTPUT` | Single Section | Cosmological archive-pressure coefficient closure | BOOK_08 cross-reference; gravity boundary only |
+| `D0-COSMO-005` | `EMPIRICAL-PASSPORT` | External Comparison Protocol | S_DE finite-window BAO archive-transfer shape | BOOK_08 cross-reference; gravity boundary only |
 | `D0-PI0-001` | `CORE-FOUNDATION` | Quotient/Resolution | pi0 finite-cycle versus pi continuum generator | BOOK_07 normative |
 
 ## 07.17 Cross-book boundary summary
 
-| Topic | Book 07 treatment | Final proof/comparison protocol location |
+| Topic | BOOK_07 treatment | Final proof/comparison protocol location |
 |---|---|---|
 | condensed support, `p+p^2`, `delta0`, ABCD | reference only | Books 01--02 |
-| `Lambda_act`, action scale | metrological input discipline | Book 03 |
-| electron terminal section, q-mass, EW residual | matter/metrology cross-reference | Book 04 |
-| promotion, forbidden shortcuts, cert status | referenced | Book 05 |
-| forgetting, entropy, active/archive quotient | boundary use | Book 06 |
-| line covariance, heat trace, `D_L`, `G_N`, Einstein limit | normative | Book 07 |
-| archive pressure as BAO/S_DE survey transfer | cross-reference | Book 08 |
+| `Lambda_act`, action scale | metrological input discipline | BOOK_03 |
+| electron terminal section, q-mass, EW residual | matter/metrology cross-reference | BOOK_04 |
+| promotion, forbidden shortcuts, cert status | referenced | BOOK_05 |
+| forgetting, entropy, active/archive quotient | boundary use | BOOK_06 |
+| line covariance, heat trace, `D_L`, `G_N`, Einstein limit | normative | BOOK_07 |
+| archive pressure as BAO/S_DE survey transfer | cross-reference | BOOK_08 |
 
 ## 07.18 Integrated continuum-division boundary-memory theorem and QG cut rule
 
@@ -940,19 +940,19 @@ S_{D0}^{BH}=A_{D0}/4.
 
 This is the D0 finite-channel version of the Bekenstein-Hawking area law. It does not import string microstates or continuum thermodynamics as primitive objects. Evaporation rates and greybody factors remain downstream external comparison protocols.
 
-The factor `4` follows from the ABCD readout alphabet, and two forcing arguments make it *exactly* four and not a tuned normalization. Both are given below; the ABCD role alphabet itself is owned by BOOK_01 §01.7 and is cited, not re-derived.
+The factor `4` is assigned through the ABCD readout alphabet. The two arguments below have different audited scopes; the ABCD role alphabet itself is owned by BOOK_01 §01.7 and is cited, not re-derived.
 
-**[THE 07.21.RT] Discrete Ryu-Takayanagi: horizon area = edge-cut rank, four edge units per resolvable bit [^b07-32].** On the minimal holographic carrier `K(9,11,13)` (rank 3 / nullity 30, BOOK_01) the horizon "area" is not a length — it is the *edge-cut rank* of the boundary seam: the min-cut separating the retained region `R` from its traced-out complement `R^c`. The discrete Ryu-Takayanagi reading is that boundary entanglement is carried by this cut. The forcing for the denominator: resolving one bit of boundary entanglement requires fixing the full symplectic phase, and symplectic phase resolution on `Omega8` consumes the entire four-dimensional terminal quotient `(A,B,C,D)`. So a single resolvable boundary bit costs exactly four geometric edge units, and
+**[THE 07.21.RT] Discrete Ryu-Takayanagi: boundary cut and four-unit normalization [^b07-32].** For the minimal holographic carrier `K(9,11,13)` (rank 3 / nullity 30, BOOK_01), the proposed horizon "area" is the *edge-cut rank* of the boundary seam: the min-cut separating the retained region `R` from its traced-out complement `R^c`. Identifying boundary entanglement with this cut is a separate physical reading. The forcing for the denominator: resolving one bit of boundary entanglement requires fixing the full symplectic phase, and symplectic phase resolution on `Omega8` consumes the entire four-dimensional terminal quotient `(A,B,C,D)`. So a single resolvable boundary bit costs exactly four geometric edge units, and
 
 ```math
 C_{\partial}=A_{D0}/4
 ```
 
-falls out as a finite topological count, not a thermodynamic fit. Cert status: the min-cut = 4 edge-cut structure is checked as a finite deterministic max-flow/min-cut object (cert: `vp_finite_mincut_holographic_entropy.py`, owned by §07.40 — cited, not duplicated here); the *identification* of that four-edge cut with the full `(A,B,C,D)` symplectic phase quotient is [^b07-30].
+is proposed as a finite topological count, subject to the phase-quotient identification. Cert status: the finite network in `vp_finite_mincut_holographic_entropy.py` (owned by §07.40) is a separate four-vertex model, not the scene; its named partition has cut capacity 4 and the entropy normalization is supplied as a definition. With its original source and sink the true max-flow and min-cut are both 0, so the cut of capacity 4 is not their minimum cut. The *identification* of that cut with the full `(A,B,C,D)` symplectic phase quotient is [^b07-30].
 
-**[THE 07.21.4C] Four-Color boundary limit: exactly four identifiers so no adjacent boundary cell aliases [^b07-33].** A second, independent forcing fixes the same `4`. To distinguish itself without an external catalog (M1), the boundary automaton must assign each cell a phase identifier such that no two adjacent cells share a state — otherwise adjacent quantum domains alias and the boundary cannot tell them apart, ⊥M1. The boundary resolves its information on a planar-equivalent surface, so by the Four-Color Theorem any contiguous planar map needs *exactly four* distinct identifiers to guarantee no adjacent regions collide. The four terminal detector roles `ABCD` are precisely that minimal four-coloring. Hence the maximal resolvable capacity is one logical bit per four geometric cells, and the `A/4` law is the macroscopic shadow of the Four-Color Theorem applied to the holographic boundary graph. This is a forcing for *why exactly four* that is independent of the symplectic-quotient count above; the two agreeing on `4` is the cross-check. [^b07-31] — no Four-Color-boundary cert exists in `04_CERTIFICATES/`; do NOT cite a `vp_*` token for this claim. Audited bound: this four-color necessity claim is not an independent forcing. It is killed by `D0-SCENE-CHROMATIC-THREE-NOGO-001`.
+**[THE 07.21.4C] Four-Color boundary limit [^b07-33].** The proposed boundary-coloring argument assigns phase identifiers to adjacent cells to avoid aliasing under M1, and compares them with the four terminal detector roles `ABCD`. The proposed M1 rationale treated an alias as ⊥M1. The Four-Color Theorem supplies a sufficiency bound for planar maps. On the scene, three identifiers suffice and a triangle makes three necessary. The stronger claim that the scene independently forces exactly four identifiers is closed by `D0-SCENE-CHROMATIC-THREE-NOGO-001`. Consequently the proposed coloring argument does not independently force the `A/4` law. [^b07-31] No Four-Color-boundary cert exists in `04_CERTIFICATES/`; do NOT cite a `vp_*` token for this claim.
 
-The downstream `S_{D0}^{BH}=A_{D0}/4` witness (boundary cells × ABCD denominator, with negative controls A/2, A/8, volume entropy, singularity-as-deletion all rejected) is owned by §07.50 and cert-backed there (`vp_black_hole_capacity_a4_witness.py`); this section owns only the two forcing roots for the denominator `4` and defers the saturation witness to §07.50.
+The downstream `S_{D0}^{BH}=A_{D0}/4` witness (boundary cells × ABCD denominator, with negative controls A/2, A/8, volume entropy, singularity-as-deletion all rejected) is owned by §07.50 and cert-backed there (`vp_black_hole_capacity_a4_witness.py`). The independent four-color forcing is excluded by the audited bound above.
 ## 07.22 Gravity-depth hostile uniqueness: the exponent 99
 
 The line-depth exponent is the active line-covariance channel count, not a fitted logarithm for Newton's constant.  The active propagation space before terminal readout is
@@ -1499,7 +1499,7 @@ is forced gapped. The continuum GR / Clay readings remain bridge calibrations,
 not core smooth-manifold theorems.
 ## 07.34 Cosmology boundary audit
 
-Book 07 does not compute Hubble, matter-density, survey-redshift-center or BAO-amplitude values as internal gravity constants. It supplies the finite geometry side of the bridge:
+BOOK_07 does not compute Hubble, matter-density, survey-redshift-center or BAO-amplitude values as internal gravity constants. It supplies the finite geometry side of the bridge:
 
 ```text
 line covariance
@@ -1518,7 +1518,7 @@ The status boundary is:
 | smooth Einstein-Hilbert language | `BRIDGE-CALIBRATION` |
 | survey likelihood and cosmological parameter comparison | `EMPIRICAL-PASSPORT` / `EXTERNAL-DATA-REQUIRED` |
 
-Any text that treats a survey value as a Book 07 internal theorem violates the final bridge index.
+Any text that treats a survey value as a BOOK_07 internal theorem violates the final bridge index.
 
 
 ## 07.35 Finite spin-2 derivation theorem
@@ -1582,7 +1582,7 @@ Longitudinal/gauge response can couple to conserved stress as physical spin-2.
 Einstein--Hilbert action is a core smooth-manifold theorem without the spectral bridge.
 ```
 
-Book 07 therefore has a sharper boundary: the finite theorem closes the D0
+BOOK_07 therefore has a sharper boundary: the finite theorem closes the D0
 carrier; the continuum Einstein language remains the declared smooth/spectral
 bridge.
 
@@ -1753,7 +1753,7 @@ the spectral A2-is-EH-proxy theorem.
 
 The active/archive split is not an extra matter component: active contraction and archive expansion are eigen-branches of one toral automorphism, and the determinant invariant gives exact phase-volume balance before the macro gravity interface is read.
 
-**The `A/4` coefficient: a Four-Color forcing attempt, with the honest gap named.** A proposed route reads the horizon capacity `C_∂ = A/4` off the Four-Color theorem (4 horizon colors = 4 roles). The forcing attempt has a real half and an open half (claim `D0-FOURCOLOR-HORIZON-CAPACITY-001`, cert `vp_fourcolor_horizon_capacity.py`): the **"4" is forced** — four mutually-adjacent horizon cells form `K_4` with `\chi(K_4)=4`, and the Four-Color theorem caps any sphere map at 4, so the address-coloring uses exactly 4 colors `=` the 4 `ABCD` roles. But the **"1/4" is not derived**: the chromatic number `4` and the Bekenstein coefficient `1/4` are different objects (4 colors carry `\log_2 4 = 2` bits, neither `1/4` nor the `A/4` coefficient). So `C_∂ = A/4` is **not** declared from chromatics; the coefficient `1/4` stays a named gap whose owner is the Bekenstein/Jacobson thermodynamic route (§07.51.3), not the colouring. The Four-Color step fixes the role count, nothing more.
+**The `A/4` coefficient: a Four-Color forcing attempt, with the honest gap named.** A proposed route reads the horizon capacity `C_∂ = A/4` off the Four-Color theorem (4 horizon colors = 4 roles). The forcing attempt (claim `D0-FOURCOLOR-HORIZON-CAPACITY-001`, cert `vp_fourcolor_horizon_capacity.py`) checks a separately constructed `K_4` with `\chi(K_4)=4` and the equality `=` between that color count and the 4 `ABCD` roles. The Four-Color theorem caps a planar map at 4. On the scene itself three colors suffice; §07.21.4C records the audited boundary and excludes the independent four-color forcing. But the **"1/4" is not derived**: the chromatic number `4` and the Bekenstein coefficient `1/4` are different objects (4 colors carry `\log_2 4 = 2` bits, neither `1/4` nor the `A/4` coefficient). So `C_∂ = A/4` is **not** declared from chromatics; the coefficient `1/4` stays a named gap whose owner is the Bekenstein/Jacobson thermodynamic route (§07.51.3), not the colouring. The constructed four-color example supplies a control; the scene does not independently fix the role count through chromatics.
 
 ## 07.41 Trace-Heat-Capacity Gravity
 
@@ -1873,9 +1873,9 @@ Typed owners:
 The A/4 witness is backed by a finite certificate and an external passport.
 
 Cross-book:
-- Book 06: saturation as runtime halt / active-archive quotient.
-- Book 05: D0-BH-CAP-NOGO-001 (singularity-as-information-deletion rejected).
-- Book 08: PBH formation must combine DSS echo-lattice birth + this finite A/4 capacity witness.
+- BOOK_06: saturation as runtime halt / active-archive quotient.
+- BOOK_05: D0-BH-CAP-NOGO-001 (singularity-as-information-deletion rejected).
+- BOOK_08: PBH formation must combine DSS echo-lattice birth + this finite A/4 capacity witness.
 
 **Finite-rank Page curve and information unitarity (`D0-PAGE-CURVE-FINITE-RANK-OWNER-001`).** The static `A/4` capacity witness extends to a dynamic, continuum-free Page curve. With a finite split `H = H_active ⊕ H_env` (ranks `n_A`, `n_E`, total `D = n_A + n_E`), the active-sector entropy is bounded by the finite-rank Page quantity `S_page = min(n_A, n_E)/D`: it is `0 ≤ S_page ≤ 1`, vanishes for a pure state (`n_E = 0`), and reaches its symmetric maximum `1/2` at the Page turn `n_A = n_E`, rising then falling (Lean `D0.Gravity.PageCurveFiniteRankOwner.page_curve_finite_rank_owner`, cert `vp_page_curve_finite_rank_owner.py`). A global unitary conserves the total rank (`D = n_A + n_E` invariant), so information is transferred, never deleted (`D0-BLACK-HOLE-INFORMATION-UNITARITY-OWNER-001`, `information_unitarity_owner`, cert `vp_black_hole_information_unitarity_owner.py`). The finite radiation channel is the active↔archive Feshbach coupling block `B` (`B ≠ 0`, norm-bounded; `D0-HORIZON-FESHBACH-RADIATION-OWNER-001`, cert `vp_horizon_feshbach_radiation_owner.py`). **Honest residuals:** the analytic von Neumann entropy `S(ρ) = −Tr(ρ log ρ)`, the Hawking emission SPECTRUM / temperature `T = κ/2π` (`ASSUMP-HAWKING-SPECTRUM`), and the island formula stay EXTERNAL (continuum QFT); only the finite-rank bound and the rank-conservation mechanism are owned. No black-hole datum enters; the dimensionful Bekenstein `S = A/4` stays the owner-edge.
 
@@ -2076,19 +2076,23 @@ with `rank = 3` the spatial-transport rank of the scene adjacency (owned by the 
 
 The algebra of `3/8` is exact. Its *identification* with `rank/|Ω₈|` rests on one postulated bridge — that rank-3 transport is the causal light-cone on the 3-sphere seam — which is **not** forced from M1. Accordingly the result is a **lemma with a single named gap**, not a theorem: the master equation is closed, the structural reading is the open obligation.
 
-### 07.51.3 The causal partition is forced (rank-3 = causal cone)
+### 07.51.3 The causal partition and its identification bridge
 
-The identification of the three rank-3 transport modes with the spatial directions of a light-cone — the single Pisot modular flow supplying the time direction — is **forced**, not postulated (claim `D0-RANK3-CAUSAL-CONE-FORCING-001`, Lean `D0.Synthesis.RankCausalConeForcing`, cert `vp_rank3_causal_cone_forcing.py`). The closure is by **counting**, not by a smooth-manifold construction:
+The identification of the three rank-3 transport modes with spatial light-cone directions and the Pisot modular flow with a time direction is a named bridge in claim `D0-RANK3-CAUSAL-CONE-FORCING-001` (`CORE_BRIDGE_SPLIT`). Lean `D0.Synthesis.RankCausalConeForcing` and cert `vp_rank3_causal_cone_forcing.py` establish the displayed finite arithmetic on a predefined form. The historical counting argument uses these separate facts:
 
 - The three rank-3 modes are **reversible**: the depressed cubic `λ³ − 359λ − 2574` has discriminant `−4(−359)³ − 27(−2574)² = 6\,185\,264 > 0`, so its three roots are *real* and distinct — the spatial modes carry no arrow.
 - The single Pisot modular flow is **irreversible**: exactly one direction with `|ψ| < 1` (the time arrow; "arrow = Pisot contraction" is already **FORCED**, BOOK_06 §06.30a).
-- A Lorentzian `(3,1)` form has exactly **one** timelike axis and **three** spacelike. The counts match — one arrow ↔ one timelike, three reversible ↔ three spacelike — and a Euclidean `(4,0)` is **excluded**, because the four directions are not alike (one carries an arrow, three do not), forcing the form *indefinite*. Since the timelike axis must be the arrow-direction (arrow = time), the timelike axis **is** the Pisot flow and the three spacelike axes **are** the reversible rank-3 modes.
+- A Lorentzian `(3,1)` form has exactly **one** timelike axis and **three** spacelike. These counts match one arrow ↔ one timelike and three reversible ↔ three spacelike directions. The count by itself does not provide an intertwining map from those finite modes to the axes of the form, or exclude a Euclidean `(4,0)` physical realization.
 
-So `rank-3 = the three spatial/causal directions of the cone` is forced, and `C_max = rank/|Ω₈| = 3/8` is structurally grounded (THE for the dimensionless ratio). **The only residual** is the cone-speed / smooth Lorentzian metric `g_{μν}` (the light-speed coefficient) — a *unit convention* whose smooth-manifold reconstruction is the **Connes-reconstruction** residual, owned by the cited edge `ASSUMP-CONNES-RECONSTRUCTION` (`D0.Bridge.ConnesReconstructionBridge`). The causal **structure** (signature + partition + null cone) is forced; the metric/cone-speed is the named Connes unit, not claimed here. The "static rank vs cone-speed/signature" gap is split: the *signature and partition* are forced; only the *cone-speed* remains, and it is a unit, not a derivation.
+The identification `rank-3 = the three spatial/causal directions of the cone` is a physical bridge. The dimensionless ratio `C_max = rank/|Ω₈| = 3/8` retains its THE classification on the declared finite inputs, separate from its identification with a causal compactness bound. A smooth Lorentzian metric `g_{μν}` and its physical realization require the stated continuum and transport conditions; the cited edge `ASSUMP-CONNES-RECONSTRUCTION` (`D0.Bridge.ConnesReconstructionBridge`) is conditional on its own hypotheses. The predefined signature and null vector do not by themselves select that physical metric or cone speed.
 
-**The spatial metric form is realized, with a falsifiable anisotropy (`D0-RANK3-METRIC-TRANSPORT-001`).** The rank-3 spatial metric is the equitable-quotient transport quadratic form of `K(9,11,13)`, `B = [[0,11,13],[9,0,13],[9,11,0]]`, with characteristic polynomial `λ³ − 359λ − 2574` — **both** non-leading coefficients forced scene invariants: `359 = |E|` (the sum of pairwise zone products `n₁n₂+n₁n₃+n₂n₃ = (N²−Σnᵢ²)/2` *is* the edge count) and `2574 = 2·n₁n₂n₃ = 2∏` (the zero-diagonal quotient determinant), so the cubic is exactly `λ³ − |E|·λ − 2∏(zones)` with zero free integers (`D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`, Lean `D0.VNext2.Rank3CubicSymmetricFunctions`, cert `vp_rank3_cubic_symmetric_functions.py`): eigenvalues `≈ {−12.08, −9.76, +21.84}` — a non-degenerate `(1+,2−)` form, so the light cone is its null set `{x : Q(x)=0}` (cert `vp_rank3_metric_transport.py`). Because the zones `9 ≠ 11 ≠ 13` are unequal, the two negative eigenvalues **split** (`−12.08 ≠ −9.76`): the spatial transport metric is **anisotropic at the carrier level**, becoming isotropic only in the equal-zone limit `(n,n,n)` (spectrum `{2n,−n,−n}`). This is a finite **falsifier**: D0 predicts a Planck-level anisotropy of the spatial form. The signature and the anisotropy are now Lean-proved directly (`D0.VNext2.Rank3MetricSignature`, rc=0): the symmetric functions `e₁=0, e₃=+2574>0` force the `(1+,2−)` split (a positive product of three reals with zero sum is one-positive-two-negative), and `equal_zone_discriminant_zero` proves — as a polynomial identity in `n` — that the equal-zone discriminant `−4p³−27q²` vanishes identically, so anisotropy ⇔ nonzero discriminant ⇔ unequal zones. Honest scope: this realizes the spatial quadratic *form* and its null cone; it does **not** fix the overall cone-speed / dimensionful unit (still the `c=1`/Connes question), and it is a distinct object from the `(3,1)` Pisot-counting signature above — the two are not conflated.
+The registry records `D0-RANK3-METRIC-TRANSPORT-001` as `CORE-FORMALIZED`. The named Lean theorem `D0.VNext2.Rank3MetricSignature.signature_one_plus_two_minus` packages positivity, vanishing and nonvanishing of defined integer coefficients; `D0.VNext2.Rank3MetricSignature.equal_zone_discriminant_zero` is a polynomial identity. Neither statement constructs a metric or identifies its null cone with a physical causal cone.
 
-**The cone-speed unit is `c=1=edge/tick`, internal — Connes is confirmation, not owner (`D0-CONNES-DISTANCE-GEODESIC-001`).** On the finite scene the Connes spectral distance `d_C(p,q)=sup{|f(p)−f(q)| : ‖[D,f]‖≤1}` **equals the graph geodesic** distance (the admissible `f` are exactly the 1-Lipschitz-per-edge functions; the sup is attained by `f=d_geo(·,p)` and bounded above by telescoping) — so the metric is an *internal* graph quantity, not an external input. And `‖[D,a]‖≤1` means a signal moves at most one edge per tick, so the cone speed is `c=1=edge/tick` — dimensionless, with **no external light-speed constant** (cert `vp_connes_distance_geodesic.py`). Therefore the last residual of §07.51.3 is internalized: the cone-speed unit is structural. `ASSUMP-CONNES-RECONSTRUCTION` is accordingly a **continuum-limit confirmation, not an owner**: the smooth-manifold (Connes 2008) reconstruction *confirms* that the internal geodesic metric converges to a Riemannian `g`, rather than *owning* the cone-speed gap. The single remaining external statement is the finite→smooth continuum limit itself, owned by the specific convergence framework — Rieffel compact quantum metric spaces + Gromov–Hausdorff(–Prokhorov) convergence (`D0-RIEFFEL-GHP-CONTINUUM-OWNER-001`, `ASSUMP-RIEFFEL-GHP`): each finite scene is an internal compact quantum metric space (Connes distance = geodesic), and the refinement sequence converges in quantum Gromov–Hausdorff distance to a smooth Riemannian limit. Connes reconstruction identifies the limit *object* (a commutative spectral triple is a spin manifold); Rieffel/GHP own the *convergence* to it. The named residual is exact: D0 does not prove the refinement sequence is GHP-Cauchy — that is not a finite computation — so the convergence is owned by Rieffel/GHP, not derived inside D0.
+**The spatial transport form and its proposed anisotropy (`D0-RANK3-METRIC-TRANSPORT-001`).** The finite rank-3 transport object is the equitable-quotient matrix of `K(9,11,13)`, `B = [[0,11,13],[9,0,13],[9,11,0]]`, with characteristic polynomial `λ³ − 359λ − 2574` — **both** non-leading coefficients forced scene invariants: `359 = |E|` (the sum of pairwise zone products `n₁n₂+n₁n₃+n₂n₃ = (N²−Σnᵢ²)/2` *is* the edge count) and `2574 = 2·n₁n₂n₃ = 2∏` (the zero-diagonal quotient determinant), so the cubic is exactly `λ³ − |E|·λ − 2∏(zones)` with zero free integers (`D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`, Lean `D0.VNext2.Rank3CubicSymmetricFunctions`, cert `vp_rank3_cubic_symmetric_functions.py`): eigenvalues `≈ {−12.08, −9.76, +21.84}` — a `(1+,2−)` sign pattern. Treating the null set `{x : Q(x)=0}` as a physical light cone additionally requires a defined quadratic form and a physical identification (cert `vp_rank3_metric_transport.py`). Because the zones `9 ≠ 11 ≠ 13` are unequal, the two negative eigenvalues **split** (`−12.08 ≠ −9.76`): the spatial transport metric is **anisotropic at the carrier level**, becoming isotropic only in the equal-zone limit `(n,n,n)` (spectrum `{2n,−n,−n}`). A Planck-level anisotropy is a proposed physical falsifier only after the finite form is connected to a physical metric. The Lean module (`D0.VNext2.Rank3MetricSignature`, rc=0) checks arithmetic used by the signature and anisotropy argument: the symmetric functions `e₁=0, e₃=+2574>0` force the `(1+,2−)` split (a positive product of three reals with zero sum is one-positive-two-negative), and `equal_zone_discriminant_zero` proves — as a polynomial identity in `n` — that the equal-zone discriminant `−4p³−27q²` vanishes identically, the stronger reading “anisotropy ⇔ nonzero discriminant ⇔ unequal zones” is not the statement of the named Lean theorem. Its actual conclusion is the nonzero scene discriminant and an equal-zone zero-discriminant identity. Honest scope: the finite matrix data do **not** fix the overall cone-speed / dimensionful unit (still the `c=1`/Connes question), and they are distinct from the predefined `(3,1)` form above. A physical metric and null cone require the named bridge.
+
+**Connes-distance and the proposed cone-speed unit `c=1=edge/tick` (`D0-CONNES-DISTANCE-GEODESIC-001`).** On the finite scene the Connes spectral distance `d_C(p,q)=sup{|f(p)−f(q)| : ‖[D,f]‖≤1}` **equals the graph geodesic** distance (the admissible `f` are exactly the 1-Lipschitz-per-edge functions; the sup is attained by `f=d_geo(·,p)` and bounded above by telescoping) — so the metric is an *internal* graph quantity, not an external input. And `‖[D,a]‖≤1` means a signal moves at most one edge per tick, so the cone speed is `c=1=edge/tick` — dimensionless, with **no external light-speed constant** (cert `vp_connes_distance_geodesic.py`). Therefore the last residual of §07.51.3 is internalized: the cone-speed unit is structural. `ASSUMP-CONNES-RECONSTRUCTION` is accordingly a **continuum-limit confirmation, not an owner**: the smooth-manifold (Connes 2008) reconstruction *confirms* that the internal geodesic metric converges to a Riemannian `g`, rather than *owning* the cone-speed gap. The single remaining external statement is the finite→smooth continuum limit itself, owned by the specific convergence framework — Rieffel compact quantum metric spaces + Gromov–Hausdorff(–Prokhorov) convergence (`D0-RIEFFEL-GHP-CONTINUUM-OWNER-001`, `ASSUMP-RIEFFEL-GHP`): each finite scene is an internal compact quantum metric space (Connes distance = geodesic), and the refinement sequence converges in quantum Gromov–Hausdorff distance to a smooth Riemannian limit. Connes reconstruction identifies the limit *object* (a commutative spectral triple is a spin manifold); Rieffel/GHP own the *convergence* to it. The named residual is exact: D0 does not prove the refinement sequence is GHP-Cauchy — that is not a finite computation — so the convergence is owned by Rieffel/GHP, not derived inside D0.
+
+The registry records `D0-CONNES-DISTANCE-GEODESIC-001` as `CERT-CLOSED`. Its certificate tests graph distances and sampled Lipschitz functions on a path, a cycle and `K(2,2,3)`; it does not construct a Dirac commutator or prove that its norm equals the edge-Lipschitz seminorm. A Lipschitz bound on a spatial observable alone also does not construct a time-step or a physical signal-speed bound. The finite-to-smooth and physical transfer requirements therefore remain separate from those graph checks.
 
 **Named external owner of the gap.** The classical theorem that *would* close "metric = spectrum" once the causal reading is supplied is the **Connes reconstruction theorem** (A. Connes, *On the spectral characterization of manifolds*, arXiv:0810.2088, 2008): a commutative real spectral triple satisfying the axioms is canonically the spectral triple of a compact oriented Riemannian spin manifold, with the metric recovered by the Connes distance. This is recorded as the forcing-owner edge `D0-CONNES-RECONSTRUCTION-OWNER-001` (assumption `ASSUMP-CONNES-RECONSTRUCTION`, Lean `D0.Bridge.ConnesReconstructionBridge`): naming the owner raises the gap from "asserted" to "owned by a cited classical theorem", without claiming D0 derives metric = spectrum and without closing the rank-3 = cone identification (BOOK_05 §05.8.R).
 
@@ -2096,7 +2100,7 @@ A complementary owner on the *thermodynamic* side is **Jacobson's derivation** (
 
 **The golden Cauchy bound — honest scope after the quantum-metric audit (`D0-GHP-GOLDEN-CAUCHY-BOUND-001`, `D0-GHP-GOLDEN-CAUCHY-SEQUENCE-001`, `D0-GOLDEN-PSEUDOMETRIC-CAUCHY-OWNER-001`).** The internal theorem is a genuine geometric-series result: if a sequence in an arbitrary `PseudoMetricSpace` has successive distances bounded by `C·δ₀^k`, with `δ₀ = 1/(2φ³) < 1`, then it is Cauchy; in a complete ambient metric space it converges and has the explicit geometric tail bound. This result is fully internal and useful, but it is **not** by itself a theorem about Rieffel compact quantum metric spaces or Latrémolière propinquity.
 
-The former `D0-GROMOV-HAUSDORFF-DEQUARANTINE-001` wording is therefore deprecated.  `D0.Bridge.GromovHausdorff` now explicitly exhibits an ordinary real-valued sequence as a scope witness and names `D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001` as the first missing object: genuine stage algebra/state spaces, an actual Rieffel Lip-norm, a valid tunnel/bridge-derived propinquity, and a D0-specific step estimate in that metric.  Those quantum-metric and smooth-reconstruction legs remain under the existing Rieffel/Connes assumption passports; no generic pseudometric theorem silently discharges them.  The finite-graph Connes=geodesic owner remains an independent finite metric anchor.
+The former `D0-GROMOV-HAUSDORFF-DEQUARANTINE-001` wording is therefore deprecated.  `D0.Bridge.GromovHausdorff` now explicitly exhibits an ordinary real-valued sequence as a scope witness and names `D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001` as the first missing object: genuine stage algebra/state spaces, an actual Rieffel Lip-norm, a valid tunnel/bridge-derived propinquity, and a D0-specific step estimate in that metric.  Those quantum-metric and smooth-reconstruction legs remain under the existing Rieffel/Connes assumption passports; no generic pseudometric theorem silently discharges them.  The finite-graph geodesic checks remain independent computational anchors within the certificate scope described above.
 ## 07.v15 Active standard-language contract
 
 _This section is the active standard-language layer of BOOK_07 and its first-use glossary. Every D0 mnemonic and every compressed metaphor used in this book is a typed abbreviation of the standard object listed below; the only admissible reading direction is the compression rule standard object -> finite D0 operator -> theorem/sector law -> bridge/passport boundary. The corpus-wide crosswalk is the standard-language Rosetta, `02_REGISTRY/VOCABULARY.md`._

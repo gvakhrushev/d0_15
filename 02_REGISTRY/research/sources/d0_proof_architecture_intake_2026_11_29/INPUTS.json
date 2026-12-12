@@ -1,0 +1,418 @@
+{
+  "draft_pr": "https://github.com/gvakhrushev/d0_15/pull/402",
+  "source_head": "e9a3a87dd0ce46e74e4a41fcfad26e98e7e0fe39",
+  "scope": "81 byte-identical research modules under an explicit support root; existing registry ownership and scientific status unchanged",
+  "files": [
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/DirectFeedbackSource.lean",
+      "git_blob": "289ca708bb5324ebceb1406079674083f3853f2b",
+      "sha256": "ed0d898ca1c5f1e2fcff2e567ab454344f1fc2b9af21439fd64cca3388a3da24"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/FaithfulMatrixPairBound.lean",
+      "git_blob": "00fc0f8443d14a8b9f34338edbbc8795f709bca6",
+      "sha256": "aee9a1a37cd70311811084e90fbd3ce7d1a2516b541de60a961b5b9d05f9eb3c"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/FaithfulMatrixPairStarWitness.lean",
+      "git_blob": "01828c8a3648a1f2f6a6a8f246acd77d8480773b",
+      "sha256": "19e0694e26c70867058b47d953de350cb1b7b381ba5502a449450d63b7958582"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/FiniteCoordinateBasis.lean",
+      "git_blob": "6863028135f5432653dd6359d27e18dea61165a6",
+      "sha256": "c4eb95a0e97acc43ef5f747f6430b83b0adbd56b8200438db9cae967f1bb0689"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/FiniteGramDerivative.lean",
+      "git_blob": "a606bacf28f55db0f97f241cde0f324b92ea8fac",
+      "sha256": "65b89305864cb933306cb930edf20afef8faf395a5203cb7f5dfdc63d9d43d5e"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/FiniteGramTangent.lean",
+      "git_blob": "6ad3efb3ef36900668786c5477f6a048cb220be3",
+      "sha256": "d64f088cc95c3ee3e37b15391a006c16ba6b9ea3b2541c4f995afd21113e12fd"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/FiniteHermitianAdjoint.lean",
+      "git_blob": "9914dc4b02cb471a522fe91d7402afc2ac4426e8",
+      "sha256": "6acb7a145d69736801f835ed655b6e1e89c2120fc565eee0fd6130a1202c06ef"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/FiniteMatrixPartialTrace.lean",
+      "git_blob": "ecb0d54ddb6da4d92b9bc8d696f8f0ecbf6c9ff6",
+      "sha256": "f269b5cc668e86066765ddfbef577ee39e3a9ced1f720971c49d95abd9451ec7"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/FiniteMatrixTensorProduct.lean",
+      "git_blob": "413143c6a6ce6f5620d3d6284e1be711d218583a",
+      "sha256": "492653410038d4177d32f6b297c153b6431899d4fc14567d842ce275aa985514"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/FiniteSpecialization.lean",
+      "git_blob": "52e3be8edcacedb9d5defab7adc46b22522e068b",
+      "sha256": "98864ef16ab3cf0d435fb1d24b303caa0692924bd1ec5adf0a8920b6d683fd72"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/FiniteWeightedAdjoint.lean",
+      "git_blob": "4fa2dae3339004b02a3992ccb979c974f78d401e",
+      "sha256": "a8360a1f30ce55a5320fed025d8c35cea2c9983e55d8d381c87665ef8cae87d0"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/GrowingClockFrame.lean",
+      "git_blob": "ea993367cf0a3bdf7830b89cf3513b83945716f4",
+      "sha256": "057de430a54f95a98bed1baf393caca5b2339bd010df2b8177bc645dce89ade2"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/GrowingClockStages.lean",
+      "git_blob": "d60d8e51d95ab11a093fc64bf58a8bfd3b80ed8f",
+      "sha256": "deb74a3113b72a2812f7ed5b44d55cd14ebe701a45c795b052a6b38ac4773373"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/IsometricClockDeterminant.lean",
+      "git_blob": "e37ec723de226abb47f6d8216b985ce72960a11b",
+      "sha256": "87756f761cc0abe1a50af82d82ed7f3420c5cedb88dea80311eccd7ffbaae8ad"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/MovingProjectorCalculus.lean",
+      "git_blob": "37305b34459ffa99189f91fbc3338c96562dc4fd",
+      "sha256": "436138899320f3c8b62009e69a01024e5a808326db77513ca5074baf8ae8b9e7"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/MovingProjectorPositiveChart.lean",
+      "git_blob": "90bb3051765733979f214ddc146e0ca02189b257",
+      "sha256": "55bcb353997d618499737b7b892094279c5198957e574339f3eaf9265681a41e"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/MovingProjectorTransport.lean",
+      "git_blob": "0c816d04b4575ce03623a85a1ce9a33c17b2b57e",
+      "sha256": "f10d424372a2bcb1960ee78f7ffa08d2957baa3b5d07aad4a7681bcc4e4ee642"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookJuliaLagrange1009.lean",
+      "git_blob": "b267fc33c8663dfdbd017c18ba9cb41a8113f831",
+      "sha256": "2fd2db39c6e2fb24aa0844b501ed599ad8ad9ac87ab9e7177c3493430fd1bf77"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookRadicalField.lean",
+      "git_blob": "68f350ffd9070837885d8728f5fb3aac962691d6",
+      "sha256": "69882ff56de48896358870dafc1119e82412dab62618c8b0a3de26c87f70c927"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookRadicalLocal.lean",
+      "git_blob": "0b606dd9fa3fb45d6832bc39e58f7910f55023b5",
+      "sha256": "494da1491c5e0b5193f6a486fc6d97a68df53a63561e31b204acb7e454b9dd36"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Algebra/OriginalBookRadicalMod1009.lean",
+      "git_blob": "12b7cafcd378d130ca7c691ee1f25ab35a115f2f",
+      "sha256": "5dd55700cdd57746848bca182f98a8197e218e46052a5e60522e42f4b5da5743"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/DirectFeedbackRowDerivative.lean",
+      "git_blob": "275d4ab85521c47141ecb02d5fb2bb146d285d32",
+      "sha256": "95c05560f301aac88b5cc3e42d493990001648e24ad2ec8420c6cee5aa711fd8"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/GramMatrixOrder.lean",
+      "git_blob": "a53b8229b6090061e2f2625f9e99c45ab94b11d4",
+      "sha256": "e6f4d7c0f9cb8a9643142d21c18e4ad6f935138117d43f29078763465692761a"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatchedBranchAmplitudeDerivative.lean",
+      "git_blob": "2aac198917319f30db73078a402650d7550f5d33",
+      "sha256": "04ec389f8aba34330633f17ab2a28a5c4049c103a15a0ffc704680dd91a92193"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatchedBranchAmplitudeFieldComposition.lean",
+      "git_blob": "008fe9bc1c31cd8faa25d96b36e8e3ee34ffe423",
+      "sha256": "13aeb3163524121ae46e5a7366e154133b5f931ea9ca3631cc9793e52ffb0e69"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatchedBranchFieldSource.lean",
+      "git_blob": "f0e8de03f9e5b8a92e7b5d42ec8b842f18349f63",
+      "sha256": "73e16a9f322878f754a635dbbbef2573575ff746561d2d6262d4cbf8d81532b8"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatchedBranchNormalizedPrice.lean",
+      "git_blob": "316e76ab9c7de99e9a39e17929b92b71629726c8",
+      "sha256": "eed18ad371ed3e778f2e43c438f4fecc41710545b5feaf2a750626361a249194"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatchedBranchResolventWeights.lean",
+      "git_blob": "e209ddea28078d6605677d1c275a5b76db4fb1f2",
+      "sha256": "7b9fe45dc74fb465dfc1713dc7584bfabeb9a09c2c1fd9d5a2622eaacfe371d7"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatchedBranchReturnDerivative.lean",
+      "git_blob": "b282d151bb9c4220f6253c83e04ace08266b9cb7",
+      "sha256": "b36339b0e882802abc6a41e4edb685bdbaba76b4bb7fd6ef9acf042c8827c6e9"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatchedBranchReturnPositiveChart.lean",
+      "git_blob": "949a21705f4d85ea16188ee0266428b3578a9013",
+      "sha256": "88e0ddaff11b9913179d7976e0775ad4f4c3b809f639ae33c0627a777e44ae73"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatchedWeightedMeanDerivative.lean",
+      "git_blob": "b3cb3c4fe14d83f2d7dbd4b3c4df0656c751372c",
+      "sha256": "3d3b1fa8d86385916b6ccab50d6c44da17e3e724fe3eb673f1136e8a44f07ac4"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatchedWeightedMeanFDeriv.lean",
+      "git_blob": "8fc609ef760475284b406bb1d256a061ad6ebc33",
+      "sha256": "a630add5ab42e425b0135e3347c71f80d41741e6fd6c9cd964e8616d592f6e5f"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatrixDeterminantDerivative.lean",
+      "git_blob": "3fe1c9c210e8b73373cf0b393af60341b570c29e",
+      "sha256": "796c9e198e8c4736ab3276039f9059671991f4891d64725d69609370367e6786"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatrixMovingHeatFeedback.lean",
+      "git_blob": "a16266af605f28005233ce6ffe973801fba748a7",
+      "sha256": "06bc7e99409525946dfc5767701c06506f97994a05f3d195ea8bfcd749c8350b"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatrixRelativeLogDetBound.lean",
+      "git_blob": "e0c096cd3b2c47016d1c2ab9d7926024c9a16c3d",
+      "sha256": "dad1cb9de9e92587c67058bdad04b845c65d9b16b89055597a4501db04ebc64b"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatrixRelativeLogDetContrast.lean",
+      "git_blob": "459d77e50b80c1ca5a256702dd0291474269e52c",
+      "sha256": "15af696cd8594260ca019e1eea6026c01d8cc455c1998554ba11d33c77bb432a"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatrixThermalDensityBridge.lean",
+      "git_blob": "817f4e9a1223ed51410cd1da4234c9d881d1d9b6",
+      "sha256": "53dc16aef5ef2226b9b78fef35c1e4f1e3f367aac214ebaee64f41d422d098fa"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatrixThermalTrace.lean",
+      "git_blob": "786c1d8f19a90ef5322c0795e169d0cd72557f95",
+      "sha256": "544f928907b097351c16a91fe1ae91150c2eb989c54f69618797d046cb5f7475"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MatrixTraceExponentialDerivative.lean",
+      "git_blob": "144525a528a67f0caea458bd8e5670cbf44d5b12",
+      "sha256": "ed6460b76a5a01e49bfaa237d42518c12b49c440456f58746913201bc197e36e"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MidpointQuadrature.lean",
+      "git_blob": "84533518ec401757790eb462ea1516fa6c0bacbd",
+      "sha256": "1e034400511259a9943965dc3bde6fb271fca762a3f59701ccc70e7b0ac4f538"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MovingCutQueryDerivativeAdapter.lean",
+      "git_blob": "0eec589e2411eb55d5518576f25a0cb26daa1f2a",
+      "sha256": "80e4dbaaa7f100670cf8f9e4969101412306d6381dbee1c65607d46610f607c4"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MovingProjectorBookPrice.lean",
+      "git_blob": "56d19de0e808f7eedc9b9b3445cd539290a44100",
+      "sha256": "0c0e5c6044455b3da882866b82f501750a233fc3a0b644b56019de67120fc478"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MovingProjectorBookPriceDensityBridge.lean",
+      "git_blob": "5c9d58e4486e82cfcd8bbae0db4da685f4a6f701",
+      "sha256": "ead88e80427095f02ce8e0773fcbcf2f6a99f743f79ba90e0c624c530d967058"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/MovingProjectorVariableParameters.lean",
+      "git_blob": "5af6f658d73e630170b6432b8b7a896c3232e7a4",
+      "sha256": "940087c0ed12f809b9998023959000d77025a50f2684960d14665ed84451708a"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/NoncommutingPerturbationProduct.lean",
+      "git_blob": "344f3baeae9982336fde41fa5dd75976ec5a9ae7",
+      "sha256": "31269a82ed66e98815cb2c8ee7b77a86a287676faabf46ffe4919b07230fe9c4"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/PositiveMatrixLogDet.lean",
+      "git_blob": "69b39c421015e9414d250973b214b32f71e3bdf2",
+      "sha256": "45b6fa3b66bb49eb18b0bbd11211b344dbe677af1fee085fe5f578ff1c71423f"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/RelativeLogDetScaleBound.lean",
+      "git_blob": "ee67bcc8e1a664026061bf3a1723bdc52e9d1103",
+      "sha256": "528371b4c0906ea77662e96ae134485eef8f93b5d6373d2c5a885087560fdc97"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/RetainedRecordSurprisal.lean",
+      "git_blob": "e6099f1f43c9fd11bdf51f12cab793ffdee5971e",
+      "sha256": "9e0ffac3a5ef57d417a5b138026e5bd5e1173d545dcfe7d5b8ac1bbe3beb780d"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/ReturnPriceLogScaleDerivative.lean",
+      "git_blob": "2cb856f5c92a19c60d3dda5704836620b5c12866",
+      "sha256": "318dbe4cd07f657c0dc68311f9a217bb3516185a898ecfd13f01a82c2be07db8"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Analysis/ReturnTemplateErrorBudget.lean",
+      "git_blob": "c20630a3528e9af6b2044459899ecf017789ddd8",
+      "sha256": "3de43fa58a9b338a91e824a1e33fd48580700e8299145f4fd336635bba90a375"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Combinatorics/TripartiteVieta.lean",
+      "git_blob": "fd331313d99452c97d8117016ea765f811404586",
+      "sha256": "cf048f006496e7d0fb86eb94bdd8414739129a2e33b4b7cc3ac2337ec2dfebde"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/ArchivePairCapacity.lean",
+      "git_blob": "a9f7c0e2b55bde2b6821d3b2c484453df2ecf141",
+      "sha256": "4db8dec0380b8e4328f376b40d4a7bdd89b46d489d17ffbf0be30015dbe79032"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/ExtraBitNativeMemory.lean",
+      "git_blob": "cc0918a0a93abf453a94633b938f88c126c2adb9",
+      "sha256": "83c361b48a38ca8e8a7c35f1f75353f2e187b9eec607c1587cdd705d63bdcef3"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/FutureCodeVerdict.lean",
+      "git_blob": "f7b3b3ecdb136620371d649a6b16c262054ae27e",
+      "sha256": "d3f8a1d316f3acf2ee9d54c47528884d9edfc157db9af34773907d1b83323127"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/FutureMemoryQuotientBound.lean",
+      "git_blob": "0306cd284c2d11b00f6130a8bfbe5e77c8fa8f14",
+      "sha256": "c0fd648e006e8a22d198d940baacc3952afb8251e2f4a9f1cdee7e63bf5a60f9"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/FutureProfileCountability.lean",
+      "git_blob": "3e399bec19c1c027410970c72f5e8831c3451472",
+      "sha256": "ad2213a0688ba49b8decf9857475e6239f248bc5370e458a2a574f5790fd3729"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/FutureShortlexAdapter.lean",
+      "git_blob": "4ecbb048faabcdd4b2a5a2b50141e86663d731de",
+      "sha256": "736afa38c8381e611d5a6225a403757db17b6a835128d0001c47c0fbbabc0595"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/InterpretedFutureMemoryBound.lean",
+      "git_blob": "f6fb7a10d0ce5ca2a98eabc5b08ad8178173fe95",
+      "sha256": "6409c208d525cb2d80ca549cdd1f82ef287fd7832f2fc19338aecf4a65b4124e"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/NativeCoverageSufficiencyCounterexample.lean",
+      "git_blob": "4d6768fe00276592230bff1769e905a38f5d03b1",
+      "sha256": "53953f1fa62724ab3ac9541e62743c6f2231bef5cc7e9e8bee5f0c97284bff0e"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/ShortlexCodeExistence.lean",
+      "git_blob": "9e6258b926796e371f960f2e0de1533915f5b827",
+      "sha256": "9417dec445f72ac26a45b8004edfc3c44469b72b26870b7a3b3e584a6a4b6086"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/ShortlexSetoidCodes.lean",
+      "git_blob": "dfc7322459220f96aa37608ac6f296b47e02e4b9",
+      "sha256": "f748b062c45832e1bc9290e3e3333f73799c6bfae64c525a9e92be12cc6743b4"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/UncoupledCenterRawWitness.lean",
+      "git_blob": "bf1468824fe63fc5f2fed59d74d44d1377923fa6",
+      "sha256": "20b657a38d6ce9651add15403d2e8919d8a3575cf3273eba23ab2515e0a64c35"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Foundation/VerificationTransferApplication.lean",
+      "git_blob": "ee97caf1f03e1930489008d5289149324ced8d75",
+      "sha256": "b8ea865e6b47998722c7f45b1eb86ff053e933783a90b66f57ed1fcaa9f88284"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Geometry/MovingCutQueryCancellation.lean",
+      "git_blob": "ffbbc0ff48646a8c08c58ba87bca8fc57aa05ea3",
+      "sha256": "ad032eb94eb2247b7d9dc7e7da55605a6602cff785eba6136e79d210a406afc6"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Geometry/NonvacuumBrinkmannStencil.lean",
+      "git_blob": "07a988011a77ee87aa13d5d816680920d51a3007",
+      "sha256": "8587488def51a552d85fecbfd8b4272a35b7aef21b3f602fdbd5806d1ef32aad"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Geometry/RefoliationWitnessCoefficientExtraction.lean",
+      "git_blob": "547251bbc6d86527870bfb38a2080df0ae76bd5e",
+      "sha256": "a7d7707f104a89556e8de5141cde878396a5b1fe918f87847ef25e777402866b"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/CalibratedQuerySourceFloor.lean",
+      "git_blob": "4aa12b9798316ca10164dbc7fff7de36776a8667",
+      "sha256": "d93235eefa427393e0f08e5aa66b652e738ea914261d1c4c13c9c2581c12258e"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/ClosedHistoryNonlinearDustBranch.lean",
+      "git_blob": "70682710df3e5cbb518dbb74a11ec5bdd5fdade4",
+      "sha256": "53e16c183ca24d3b4e5d2451a46764e0d881ce8a39976e7b52576158e84e8a3c"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/NativePaidClockCredit.lean",
+      "git_blob": "8f1d3638efedb37f65e2a3a4ed5e7df30b0d9b4c",
+      "sha256": "f61e811b14dcde66ba54c3df402b1436c6b71b1bcdef4407a9459504bf35c26e"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulAffineReporterDerivative.lean",
+      "git_blob": "3a3d20360547d32581ae5a793bd7b57b8421eaa9",
+      "sha256": "c8b9041455a328f81d04b39961b01eedc6e40bd63b1966d38857735096832a29"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulRadialPriceDerivative.lean",
+      "git_blob": "60fb259331ed1608150c6a861487d3cd88001ad9",
+      "sha256": "13dd1743228331c527718fbaa618de89c3cfccddcaa116dfaafe1e5bf2dda490"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulRepeatedReporterDerivative.lean",
+      "git_blob": "627ab7771232ad3cdc15e696928bfa2cee2b259f",
+      "sha256": "5d89c1b5c27fd8cda3ae3e8aeee2d88e8237be4a36765e598f6a47d528c6bb95"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulRepeatedReporterTransfer.lean",
+      "git_blob": "eae8f3a6dcb962f7350b818521ac3eaf5d365175",
+      "sha256": "772307063d793a965ffd855abde7025a269a5b3d72a0f36be83311542ac5e5d8"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulReporterAffineTransfer.lean",
+      "git_blob": "d819a96f73ff1bd4bd5096ac10c0829053d7ce72",
+      "sha256": "90d2e7d77cfa3f4b4d98b2aa31255006c4b5205b64f4107899b2500cb2817e59"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulReporterEffect.lean",
+      "git_blob": "05ca9d2d18f477707f6ea982815d93858edf00e0",
+      "sha256": "aa2723f52e3826131c920129fdf13a339bb9043a489f30b1b282d044b64d6cc7"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulReporterProductEquality.lean",
+      "git_blob": "83eadfb0251d10c61d5019726ee68daeb39dc02e",
+      "sha256": "5bd431723eb630cc76e97b14d76646dea08df7701731f7b0a96a1067e4f5b09d"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulReturnBound.lean",
+      "git_blob": "b7c153e0738250ce6b14173de6155202feaf3576",
+      "sha256": "0c605ee9d41a56cfa862dd8d282270c260c51da5b9e86e05cd76723887e8daf9"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulReturnContrast.lean",
+      "git_blob": "ae3149fe3c690a0f3cff536f075688648af8710c",
+      "sha256": "13ec0c7a667f269322c7bf82591a197038f04f36a59de417b3246787129b4954"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulReturnPrice.lean",
+      "git_blob": "2b0a523de26e2a464f05a80a622398c99046806b",
+      "sha256": "da4f00fcdb6a195a2a91466fe61d7f0fbd01b8c95b8502588a7efd7136bf501d"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulReturnProduct.lean",
+      "git_blob": "3358a0c19e0ed12f6b761c821bbd7be9e09ef5cd",
+      "sha256": "9e1931099f9f355a4bc119d721e96b28016b4603086fc74399ddfbf04e3db553"
+    },
+    {
+      "path": "03_FORMALIZATION/D0/Research/TaskFaithfulReturnTemplateBudget.lean",
+      "git_blob": "127141acd8b9e51f3e9135a76dd86606c26cfb4e",
+      "sha256": "f9b81d1912a2cd64e45ee5e2426b97fdb0936b11e87527c9488ba1a759f60976"
+    }
+  ],
+  "excluded_symlink_target_conflict": [
+    "D0.Research.NativeWeightedDiracBoundary",
+    "D0.Research.NativeWeightedDiracMomentIdentities"
+  ],
+  "other_dependency_conflicts": "retained in draft #402",
+  "GR_closed": false
+}

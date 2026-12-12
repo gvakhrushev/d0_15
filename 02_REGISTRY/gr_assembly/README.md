@@ -7,7 +7,7 @@ owns the argument. [VIEW.md](VIEW.md) is a generated composition overview.
 Claims, proof owners, the work queue and live GitHub execution keep their
 existing authorities. No graph label by itself promotes a scientific claim.
 
-For the shared 18 November GR results and the current physical-price question, see the [evidence register](../research/sources/d0_gr_2026-11-18/README.md). The [22 October research notes](#research-notes-from-22-october) are retained below.
+For the shared 18 November GR results and the current physical-price question, see the [evidence register](../research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md). The [22 October research notes](#research-notes-from-22-october) are retained below.
 
 ## Primary positive GR consumer, before the obligation DAG
 
@@ -168,9 +168,11 @@ python3 tools/gr_assembly.py attempts volume
 ```
 
 `next` and the dispatcher each obtain one live PR snapshot. Use the one that
-answers the current question. An existing Draft is resumed; a Ready PR awaits
-review. Offline mode prints **unverified planning** and never authorizes a new
-execution. An unavailable live lookup fails closed. These commands do not
+answers the current question. A Draft is resumable only after its merge state
+is known: `dirty` or `behind` requires base reconciliation first, and `unknown`
+fails closed pending a fresh status check. A Ready PR awaits review. Offline
+mode prints **unverified planning** and never authorizes a new execution. An
+unavailable live lookup fails closed. These commands do not
 reserve a task, create branches, message other agents or change statuses.
 If several open PRs claim one task, `next` checks whether they form one direct,
 same-repository branch stack. A stack is reported as
@@ -238,10 +240,18 @@ In this schema, an obligation is the assembly slot; do not create a parallel
 `slots.json`. Add a result node only when it changes an open slot's route,
 readiness or a material substitution decision. New evidence should point to
 the existing research owner by commit/path/SHA. Copy source bytes only when
-they are otherwise unavailable at the pinned Git commit. The authoritative
-active-result limit is `contract.json.registry_budget.max_active_results`; at
-capacity, strengthen an existing node. Increase the limit only through an
-explicit contract change tied to a concrete downstream consumer.
+they are otherwise unavailable at the pinned Git commit. The active result
+limit has one source of truth in `contract.json` under
+`registry_budget.max_active_results`; `next` prints the current count and
+remaining capacity. Strengthen an existing node when new evidence supports
+the same scoped result. Increase the limit only through an explicit contract
+change tied to a concrete downstream consumer.
+
+The [pilot synthesis snapshot](SYNTHESIS_PILOT_20261129.md) retains the
+byte-identical manually extended synthesis from pilot commit
+`56d097dbae19d5dd9798150f5dd1ba3715dd33f6` (SHA-256
+`2c9d676d6f2e8f04d9ef34f7cf2485c316d6e1224ea53ee4f2daff87cc8e7ead`).
+`SYNTHESIS.md` remains generated from the current assembly contract.
 
 The frozen gravity graph preserves all 44 IDs and its complete source bytes.
 `migration` maps each original ID to a searchable `legacy:ID`; unresolved

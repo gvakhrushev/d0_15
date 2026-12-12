@@ -1,0 +1,309 @@
+{
+  "heads": {
+    "resonance": "a672878cb5b347017c7a8b6b559135a35c3ac3b8",
+    "curved": "0362882dcf99b166dc45248a94407e63e8b1d975"
+  },
+  "files": {
+    "resonance": [
+      {
+        "path": "02_REGISTRY/research/sources/a4d_resonance_divisor_geometric_component/check.py",
+        "git_blob": "7ce358c7847a45886d508fd73ff9c9f2702176f1",
+        "sha256": "25653e4cc86b67e59b585a6fd6c88b711a795cf54a4d899a5b1ebaee348f9cac"
+      },
+      {
+        "path": "02_REGISTRY/research/sources/a4d_resonance_divisor_geometric_component/results.json",
+        "git_blob": "9d3d0a771ca2e330d941769a9fa8b872fbfdc5cd",
+        "sha256": "0e54366bef5070c0f68b88d3d056d5097beae78213c70cbff47b3ec035482010"
+      },
+      {
+        "path": "02_REGISTRY/research/sources/a4d_resonance_divisor_geometric_component/stratum_check.py",
+        "git_blob": "91a5db5397b9b05dd2e17e28191758224ecf0135",
+        "sha256": "8327425ef30e327ee86e840d8a3dc2daab1f73318b118e2d523e21b536b883f7"
+      },
+      {
+        "path": "02_REGISTRY/research/sources/a4d_resonance_divisor_geometric_component/stratum_results.json",
+        "git_blob": "3d33b2b9195c37bd5d53c226d64f40862f3db0ac",
+        "sha256": "a6dcf7a93d57059f0e69068b926a08ce6249a700ee556f579ac7667b00fcb287"
+      }
+    ],
+    "curved": [
+      {
+        "path": "02_REGISTRY/research/MEMO_A4D_RESOLVED_CURVED_STATIONARY_CLOSURE.md",
+        "git_blob": "147e8e5a91c017fcd819ce412ee8547e7133dada",
+        "sha256": "525269dfc72e06b4227b7a2090c2cf83f7885baea7144a0033b9920639da2252"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_curved_stationary_cayley_scout_candidate.json",
+        "git_blob": "d3700f22d77da44229f8c4a3ae8278a3f664a616",
+        "sha256": "326390221a9f2052340f5d740d1bfcbd4ff3c35e1805052ab0e60ae6b9bacbce"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_curved_stationary_e2_euler_jac_qr_dump.json",
+        "git_blob": "1e6b1ae339f9aa6abe39f9573c59e0cc00512951",
+        "sha256": "f5eb707353cbf8a951304b38cb8e669a29ca116afba066b01136180263510ea7"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_homogeneous_curved_stationary_controls_check.py",
+        "git_blob": "ad1cb84f9711eb8c4bf02a6a0b35c9580d58fa3c",
+        "sha256": "b6fad41de3ffb1f3053ade4949ec9f4508e69a9d0430cb2863d97dd7229cea67"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_q0_harmonic_small_h_scaling_check.py",
+        "git_blob": "e94928c47415ee6b056c7cfad3e419e17a545e37",
+        "sha256": "0a9fe034fade3e84aedae6a88841306c0ed316bd21941ba877d975f5eb121642"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_all_supports_joint_channel_check.py",
+        "git_blob": "e9f151d92cec793aecff6539fd75153407de0ef2",
+        "sha256": "ca1dfefa36b5bd2b9897b7dd82ed69682a4ba2afe6b95b189a2efc3535e43bf1"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_conformal_candidate_affine4_check.py",
+        "git_blob": "fc1502cfe220159f1674c39f2653c6acfb073d66",
+        "sha256": "cba5a417fe23dc0be91f254793c197262a6d18138ab0c48167168bf9e6e748a0"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_conformal_candidate_jet_check.py",
+        "git_blob": "03b0d639354c4a224209b04c44f8a44d55220f49",
+        "sha256": "e5ac6926169414fb5c09cbbb84aea1ebf883414ac1b5176fd3f5f0ce6d0f9723"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_conformal_free_tangent_affine4_check.py",
+        "git_blob": "bd719c94bb6de7232387cf397dfb0dfb461193a7",
+        "sha256": "39e0511d1206d39a5e4706a0ac32cf975acd700b16d3991608582aaf62a1ef67"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_conformal_solder_order3_check.py",
+        "git_blob": "f0c12afda23aa08403d304de68960747c9093487",
+        "sha256": "cf0da6382df3f5a73c43a39712ce604d611c99b30f62fda0f72b995b6c5d9905"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_conformal_translation_ratio_affine4_check.py",
+        "git_blob": "9f896478726600d85cccc219fc42318e6549b491",
+        "sha256": "b80bfcb6bdb5a80ba1919d880c7ab6f9c0e7ff6b85c9e4d3b9f61b35b5a031da"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_controlled_normal_gate_check.py",
+        "git_blob": "3b2d106915b021697138aec17c2532fd69184e9a",
+        "sha256": "9c321f74d860e7484d087f2a4248e77a2878e05f22fa1934f7d842ff58e6c5f6"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_critical_solder_range_check.py",
+        "git_blob": "b1498538f943f5263b1bd2f2018d3670c003eab5",
+        "sha256": "0be13bc3c6a05ce2e7fe1f2ac7affef0a0fc376e64fecfe018d8b7e31d66d2d1"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_eta_leading_seed_jet_check.py",
+        "git_blob": "b6b6adc3fe151d7354afc2bb5f81f9aa8fb4cfdb",
+        "sha256": "523d614f31327240a4c120a00a9f9cbf4bac318684dc3ac4e6d0f367e1cfcad5"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_exactify_check.py",
+        "git_blob": "36fd205f35cf4b8effb4c20cfaf671b46a8a8e0c",
+        "sha256": "2f9f94f2ab7d5f2d6ef6ca7b25733efafa63dc6480b4f3dbcb181612284b3b9e"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_gauge_canonical_packing_check.py",
+        "git_blob": "ee4691b0e6986a7617f893335f30fc11190b83ac",
+        "sha256": "db2495d0272ec4579b6d83fd2a7d12bc10205227ebe61d29a2ef9994ab4762a5"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_gauge_pack_scout_d_ufree_check.py",
+        "git_blob": "8a6e1ea8a2a41b0d16e0dd04ad5024c936e3af48",
+        "sha256": "c43327e1edf051727ddc6a3a16a0ff48163f1cfcd1c18a16150c806a7746eac2"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_gauge_pack_scout_u_dfree_check.py",
+        "git_blob": "5e0f849fedec3894f0c6c08910980d3f9a195e64",
+        "sha256": "b06972e33b1686e59093ae29fbd2212997f6da945ea86685ef7ff88a01365159"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_kernel_field_rank_affine4_check.py",
+        "git_blob": "7ab1b858709856b710b3dcb3dec384cab0ea9611",
+        "sha256": "4104edc632ff6d0fb432862ea455490648d64f2ac437c8d20da8978262e1a657"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_kernel_field_span_affine4_check.py",
+        "git_blob": "5f1e3ef8985d06db167677f52507ab6b0f1260e5",
+        "sha256": "db3d30abad9f4c8319b3007672592e8c992a70d7df1e337314e5cbbfe201bf64"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_kernel_quadratic_point_affine4_check.py",
+        "git_blob": "43c78091447926945d4cf0e71ff7f045c2234495",
+        "sha256": "aa94ccb246800723761b0490adaf4fd836983bc2e2855a02ee0ead96c8673288"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_kernel_rows0812_affine4_check.py",
+        "git_blob": "8ef0eb509f3a8ed2d5e26a6c1604bcf5d4b781f8",
+        "sha256": "5a6a5f18f3c158f5bef18cf10f9985baf85d867a495b86dc3215111022cb821e"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_lean_nf_du1_enlarged12_classical_8p6_check.py",
+        "git_blob": "c45dba5ade5a325f343d39f2a0646e6eef8e6122",
+        "sha256": "404789dde99fa22931a050efc5bdb5a0b8939d65eacb21cc03b9110ce4c00f04"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_lean_nf_du1_enlarged12_matched_b_r_activate_check.py",
+        "git_blob": "4f280afbbc4fce3f5a0656eac934662ebfd11e69",
+        "sha256": "fb9cdb32fcbd02b069b05ee1b7ecbcee6ba07158273fb69095acd2c31155771f"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_lean_nf_du1_enlarged12_newton_check.py",
+        "git_blob": "3ad1b0dd5502fac66618e6bf153ff3f32b169c42",
+        "sha256": "ddaefecff3185d518755bca93c45c5aa62481eac1df6845ebc3af15e7829cdc3"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_lean_nf_du1_enlarged12_pattern_exactify_check.py",
+        "git_blob": "3c8e204dd94bbf756305bc0d4c521bd8b0d29fe0",
+        "sha256": "98952399f8fa24f49cad0dfa6ed14b91615ef624d679085febea041231f67e95"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_lean_nf_du1_subqr8_check.py",
+        "git_blob": "8814fdba27e32eb8756baa0ea894a445682fc455",
+        "sha256": "0603cac3ef85e46482e1bf5ddd149b56ac4fa05720a60af62c6d828e3eb88826"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_lean_nf_du1_subqr8_locus_recon_check.py",
+        "git_blob": "0dcad5367098644bc8cca9ddfbe287bbd6b229e6",
+        "sha256": "df3b34c51712d8906f20c5a1fe0e6e172ec3bd1dbe34d351e74fa23844ff0cdf"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_lean_nf_du1_subqr8_transverse_family_check.py",
+        "git_blob": "b45b653c6900b4740d373f73d0bfdeb8985983c8",
+        "sha256": "a9d12a7c4e910047b55f19531cf1e701400df97ec9edb1b25d6968b1c4ee6658"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_lean_nf_du1_subqr8_transverse_family_newton_check.py",
+        "git_blob": "f233334071acd487f20da8e3b0c97f5ca6db26ba",
+        "sha256": "651bbdc5d2cbc9703a3d5ac606beee84040acb66c6ab5beb1b01f6e56fe1fa1a"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_lean_nf_free_e2_check.py",
+        "git_blob": "451842edc1ff3c637a2b2fb8d639fe21c8a19c91",
+        "sha256": "c67c531e68febfd8eb7a27e2254f649ea11d149bec0c8957f6d8cf857fac2025"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_point_untruncated_euler_check.py",
+        "git_blob": "17016d014d0c2c1734ce783f5af8c82734ff9eb2",
+        "sha256": "11a939324b7477f8c7bb3a56c470d514d515091c78ca93808fe58a7a97de836f"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_remaining_slots_affine4_check.py",
+        "git_blob": "97eb6a98bb4828504669194a6d3c20ebf26039bc",
+        "sha256": "7b82130bce0c52a0b1c3397f9b28f70ea96a41d299f8358255ac9e9e32fa480d"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_role01_e2_owned_affine4_check.py",
+        "git_blob": "6047922db20dfd62fc43d75baa34dab05946b597",
+        "sha256": "8b6a554bba087424b822edbc461d5106acd78949cdb816dfa4b284021be88157"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_role01_e3_ka_affine4_check.py",
+        "git_blob": "01c745aeecf101f6d106bebd4170fd3c68185f40",
+        "sha256": "2c91de17267a27af90d8fec68688c1892eea4894851c79e1c141cf8c2e4fcbb6"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_role01_transverse_axis_check.py",
+        "git_blob": "6986401aba330bf042ab6f8733050af1b35296cd",
+        "sha256": "5aba2ebc002db36bf1232dacfd8f20237e28851d03226cd9480657b8570e9e1a"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_stationarity_deg_reduce_check.py",
+        "git_blob": "e54e482e124a351266575e63d36d9b97c41c794d",
+        "sha256": "97e8a881e0c16e0179433e5eb64cf65153415285160db32b7cdb305a424c379f"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_stationarity_polys_check.py",
+        "git_blob": "22a7d52e7737b6a889a26bba69eaeb14d843bc65",
+        "sha256": "9db323bd0a8fe746532e2ede84e56b2ac66304f1a16730e912e7c37084243bb8"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_stationarity_specialize_du1_check.py",
+        "git_blob": "0ef589f1f9f3a6d306cf3a7fe51aa6673e71e3f4",
+        "sha256": "a73a62ada196c602af0793a56f1291e114dcac3d92dcf5e6b289a9bc512eaaad"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_stationarity_specialize_scout_du_check.py",
+        "git_blob": "028e77a1c4f31f0e7ca2216fe21f0c64cfd79db5",
+        "sha256": "b273a8d7376c187835aed1786ce6267419c010d66432be3f7205914f31f0ea59"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_affine_order2_check.py",
+        "git_blob": "95d791a63ce4112f6b4c08f9604993d6995563c4",
+        "sha256": "3154f550af4cacb42facb8c88af23bee547430c265ca1bf237db63594d50f2e9"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_affine_order3_check.py",
+        "git_blob": "31fbc8facab1a7894b13cf6ebecf70b67d29110b",
+        "sha256": "2ab55a63277d678a02cc4d64089305e2a222cd649a083ce5e03e41e5fdf57aab"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_finite_solder_check.py",
+        "git_blob": "a244f31dbe32e012c02eca910675f8536dd55ecb",
+        "sha256": "63f883443151f71b8fc9d00e68ed65d4b2767b1d409e5dd1e504fc7212c8e234"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_free_solder_line_check.py",
+        "git_blob": "54f0a371432be7fb69232f275370e588a16c9063",
+        "sha256": "68081b9fcc1a41f30461a028fce4685f10d3dde820285a4f418a7a9f0a0309a6"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_free_solder_root_data.json",
+        "git_blob": "a3a0d51047d44ae50d25d2394e6aa6e61cfd6489",
+        "sha256": "1487999a8c78f873da7d8682a971be85238539f64b4c31e61abaff30e62693cb"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_independent_solder_check.py",
+        "git_blob": "a32a20342c97f06bc7ddefa6eb4942ac0a9c892a",
+        "sha256": "f6c93d9bf55d558af5c1ea0cc4bd586c6e16d3ded6ed9ec548aa0b006ab163c8"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_joint_linear_gate_check.py",
+        "git_blob": "f89669b7e9aa312fe6f8092f5941104befdb9613",
+        "sha256": "3c24c30376197429a6217d1960a1dfc60be63e70d55c4b395d1b54195917a4c3"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_main_branch_check.py",
+        "git_blob": "31765bc043b347929a3085752107bd3f9e60a062",
+        "sha256": "97f11713c9d983137adaad5d8e93f85074ef2caf7a22f4ed3a6699bfc82315c0"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_order1_check.py",
+        "git_blob": "9850825ba945e4b0552cda63d1713a7078722219",
+        "sha256": "c9b36ded6eb3d8fa322532ecd7c64c6cbea091efd9d6a9727a3a5b2ca8a4447b"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_solder_cokernel_check.py",
+        "git_blob": "ffa2f6c9d12536b091b005c0cb1e2604e34a2474",
+        "sha256": "aad80d22bd3298058e20c0da5ad26bba7f7053f1d5f54899bcfb51ca80a98c05"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_support7_solder_reduced4.json",
+        "git_blob": "03003ec0d09b95e435a4e766b7f86f42ad8bb6bf",
+        "sha256": "f3ad7199e0e1c0e0df76a0b1ac2f1fb825eedb15d1abe5e7feb50bee3331d728"
+      },
+      {
+        "path": "02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_f4_check.py",
+        "git_blob": "642b2f687b7e7c0d677ba2bd2da05fbcd30f7da0",
+        "sha256": "071f252223065327fd827b1f8c279e349a49bef066ac62055edb83e624d7f253"
+      },
+      {
+        "path": "02_REGISTRY/research/sources/a4d_rational_segment_solder_hessian/check.py",
+        "git_blob": "19944362e600eb3b1cb98ad2c4716878e893b4c8",
+        "sha256": "ece41ef49488f0516950c1f1a626b5a6d86b4ec5f6c6abb294c6cabd061800e8"
+      },
+      {
+        "path": "02_REGISTRY/research/sources/a4d_rational_segment_solder_hessian/real_root_check.py",
+        "git_blob": "4431ef200d39b047e9abe56891fbb867632027ca",
+        "sha256": "d93a46beb61de923bb71ed74fcd5bdeb520ad2f78c34d197ce3c65302948504c"
+      }
+    ]
+  },
+  "merge_base": "0be0e3be90b038198ca012874499b51638d44c06",
+  "status": "research intake only; draft owners stay open",
+  "GR_closed": false,
+  "patch_sha256": {
+    "PR317_SHARED_FILES.patch": "14b8b523bbdc273e866d963461bbf2459ecbbb78aa55b2303a060af46c756f41",
+    "PR202_SHARED_FILES.patch": "c8f43e11c511f70492b814fc5ebf81daac7c160c449e886d3a12fc91f4c6e1a6"
+  }
+}

@@ -9,7 +9,7 @@ the scorer never drift from each other. Mirrors
 """
 from __future__ import annotations
 
-# --- Canonical release_status enum (Phase 3 collapses all drift into these 12) ---
+# --- Canonical release_status enum ---
 CANONICAL_RELEASE_STATUS: set[str] = {
     "CORE-FORMALIZED",
     "CERT-CLOSED",
@@ -24,6 +24,7 @@ CANONICAL_RELEASE_STATUS: set[str] = {
     "PROOF-TARGET",
     "DEPRECATED",
     "OPEN",
+    "FORMALISM",
 }
 
 # Collapse map: drifted/descriptive release_status -> canonical member.
@@ -66,6 +67,8 @@ VALID_LEAN_STATUS: set[str] = {
     "LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS",
     "PYTHON_CERTIFIED",
     "OPEN",
+    "UNPROVED",
+    "EMPIRICAL_PASSPORT",
     "DEPRECATED",
     "",
 }
@@ -86,6 +89,7 @@ RELEASE_TO_D0STATUS: dict[str, str | None] = {
     "PROOF-TARGET": None,
     "OPEN": None,
     "DEPRECATED": None,
+    "FORMALISM": None,
 }
 
 # canPromoteTo(s, CORE_CLOSED) = False for these (StatusTaxonomy.lean lines 12-17).
@@ -97,7 +101,10 @@ FORBIDDEN_PROMOTIONS_TO_CORE: set[str] = {
 
 
 def can_promote_to_core(d0status: str | None) -> bool:
-    return d0status not in FORBIDDEN_PROMOTIONS_TO_CORE
+    # Mirror the Lean relation only for known D0Status constructors. A True
+    # result is not evidence of a positive theorem or a registry promotion.
+    # None and unknown strings cannot authorize a promotion.
+    return d0status in {"CORE_CLOSED", "CERT_CLOSED", "NO_GO"}
 
 
 # --- Track-fair scoring ladder (cumulative, increasing increments 1,1,2,3,5,8) ---

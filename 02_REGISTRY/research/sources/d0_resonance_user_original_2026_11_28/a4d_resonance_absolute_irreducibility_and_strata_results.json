@@ -1,0 +1,77 @@
+{
+  "absolute_irreducibility_over_C": {
+    "status": "PROVED_EXACT",
+    "witness_point": [
+      "1",
+      "i",
+      "1",
+      "-i"
+    ],
+    "P_plus_value": "0",
+    "grad_P_plus": [
+      "-65536",
+      "-65536",
+      "-65536",
+      "-65536"
+    ],
+    "P_minus_value": "0",
+    "grad_P_minus": [
+      "65536",
+      "-65536",
+      "65536",
+      "-65536"
+    ],
+    "gradients_orthogonal": true,
+    "exact_rank_A_at_witness": 22,
+    "conclusion": "P_plus and conjugate(P_plus) are absolutely irreducible over C; V(P_+) and V(P_-) intersect transversely at (1, i, 1, -i)."
+  },
+  "counterexample_314_singular_on_P_plus": true,
+  "codimension_3_rank_20_curves_Q_i_t": {
+    "C_01_+i": 20,
+    "C_01_-i": 20,
+    "C_02_+i": 20,
+    "C_02_-i": 20,
+    "C_03_+i": 20,
+    "C_03_-i": 20,
+    "C_12_+i": 20,
+    "C_12_-i": 20,
+    "C_13_+i": 20,
+    "C_13_-i": 20,
+    "C_23_+i": 20,
+    "C_23_-i": 20
+  },
+  "codimension_3_rank_22_curves_Q_i_t": {
+    "D_01_+i": 24,
+    "D_01_-i": 24,
+    "D_02_+i": 24,
+    "D_02_-i": 24,
+    "D_03_+i": 24,
+    "D_03_-i": 24,
+    "D_12_+i": 22,
+    "D_12_-i": 22,
+    "D_13_+i": 22,
+    "D_13_-i": 22,
+    "D_23_+i": 22,
+    "D_23_-i": 22
+  },
+  "codimension_4_rank_16_points": [
+    [
+      "i",
+      "i",
+      "i",
+      "i"
+    ],
+    [
+      "-i",
+      "-i",
+      "-i",
+      "-i"
+    ]
+  ],
+  "fourth_roots_256_exact_rank_distribution": {
+    "16": 2,
+    "20": 30,
+    "22": 24,
+    "24": 200
+  }
+}

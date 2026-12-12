@@ -1,0 +1,74 @@
+{
+  "schema": "d0-work/1",
+  "limits": {
+    "EXPENSIVE": 3,
+    "WORKER": 10,
+    "CONTROL": 2
+  },
+  "legacy_scaffolds": [],
+  "legacy_frontier_markdown_paths": [
+    "02_REGISTRY/frontier/CLOSURE_CONTRACT.md",
+    "02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md",
+    "02_REGISTRY/frontier/FRONTIER_STRATEGY.md",
+    "02_REGISTRY/frontier/REVIEW_REMEDIATION_ROADMAP.md",
+    "02_REGISTRY/frontier/no_go_atlas.md",
+    "02_REGISTRY/frontier/verification_protocol.md"
+  ],
+  "tasks": [
+    {
+      "id": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "class": "CONTROL",
+      "parent": "ROOT",
+      "state": "REVIEW",
+      "affected_claims": [],
+      "exit_condition": "The current resolved-affine research frontier is integrated as a durable program, next EXPENSIVE tasks and Lean WORKER tasks are registered with explicit dependencies/collision fences, stale completed control tracking is retired, and launch-ready workers have isolated execution briefs.",
+      "brief": "00_WORK/tasks/CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE.md"
+    },
+    {
+      "id": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+      "class": "EXPENSIVE",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001"
+      ],
+      "exit_condition": "Prove normalized metric-response decoupling for exact joint-critical sequences including the #232 curved nongauge grid-scale family, with a precise topology and non-tautological source/comparator convention, or give a certified smooth-background joint-critical counterexample with a nonzero normalized response gap.",
+      "brief": "00_WORK/tasks/EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE.md"
+    },
+    {
+      "id": "EXP-A4D-RESOLVED-CURVED-STATIONARY-CLOSURE",
+      "class": "EXPENSIVE",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "state": "IN_PROGRESS",
+      "affected_claims": [
+        "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001",
+        "D0-AFFINE-CARTAN-PATH-CLOSURE-001"
+      ],
+      "exit_condition": "Either exactify a nondegenerate curved stationary witness for the selected four-channel full-affine family, or prove a precisely scoped no-go for the declared carrier; numerical E(2) scouts are not terminal.",
+      "brief": "00_WORK/tasks/EXP-A4D-RESOLVED-CURVED-STATIONARY-CLOSURE.md"
+    },
+    {
+      "id": "EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION",
+      "class": "EXPENSIVE",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001"
+      ],
+      "exit_condition": "Derive the exact Laurent factorization of the owned holomorphic A(z), certify the generic kernel rank on every irreducible divisor component and the full higher-codimension rank/nullity strata on (C^\u00d7)^4, and explicitly reject the refuted phase-count law.",
+      "brief": "00_WORK/tasks/EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION.md"
+    },
+    {
+      "id": "WRK-D0-PROOF-ARCHITECTURE-FORMALIZATION",
+      "class": "WORKER",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-LEAN-CORE-001",
+        "D0-LEAN-BRIDGE-001"
+      ],
+      "exit_condition": "The frozen mathematical corpus is formally covered at its honest scope, Lean declarations and concrete applications are type-checked against existing registry and assembly owners, the proof library and retrieval workflow are migrated with compatibility, real rediscovery regressions and current integration builds pass, and all remaining physical assumptions remain explicit.",
+      "brief": "00_WORK/tasks/WRK-D0-PROOF-ARCHITECTURE-FORMALIZATION.md"
+    }
+  ]
+}

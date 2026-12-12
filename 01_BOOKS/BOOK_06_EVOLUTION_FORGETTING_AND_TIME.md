@@ -135,7 +135,7 @@ Where the mass scale lives. The passage from `P_asym` to a neutrino mass scale (
 Cert status: the closure-defect statistics `P_asym = 1 - Z_closed/Z_all` under projection π and the `Theta(Delta_alpha^2)` symmetry-forcing are [^b06-2]; the seam numbers `alpha_top^-1` and the neutrino readout carry their own certs under BOOK_02/BOOK_03/BOOK_04 ownership and are not duplicated here.
 ## 06.2 Role of this book
 
-Book 06 is the ordered finite evolution book of D0.  Books 01--02 define the condensed/profinite detector support and the finite proof calculus.  Book 03 defines the action gate and scene dynamics.  Book 04 defines matter and particle-sector finite readouts.  Book 05 defines the verification grammar.  Book 06 explains how a sequence of completed finite registrations becomes time, evolution, phase transport, entropy, classicality and ordered finite evolution transfer.
+BOOK_06 is the ordered finite evolution book of D0.  Books 01--02 define the condensed/profinite detector support and the finite proof calculus.  BOOK_03 defines the action gate and scene dynamics.  BOOK_04 defines matter and particle-sector finite readouts.  BOOK_05 defines the verification grammar.  BOOK_06 explains how a sequence of completed finite registrations becomes time, evolution, phase transport, entropy, classicality and ordered finite evolution transfer.
 
 The central rule is:
 
@@ -260,7 +260,7 @@ The classical limit is therefore not a primitive assumption.  It is the regime i
 
 ## 06.6 Finite phi-ordered finite evolution and depth contraction
 
-The foundational split `p+p^2=1` is proved in Books 01--02.  Book 06 uses it as an ordered finite evolution contraction.  If a route or comparison chain has depth `N`, the finite continuation weight takes the form
+The foundational split `p+p^2=1` is proved in Books 01--02.  BOOK_06 uses it as an ordered finite evolution contraction.  If a route or comparison chain has depth `N`, the finite continuation weight takes the form
 
 ```math
 Q_N=Q_0\varphi^{-N}.
@@ -371,7 +371,7 @@ The D0 internal units may be represented by the normalized section
 \ell_0^{D0}=1,\qquad \tau_0^{D0}=1,\qquad c_{D0}=\frac{\ell_0^{D0}}{\tau_0^{D0}}=1.
 ```
 
-This is not a claim that laboratory SI units are trivial.  It is the internal statement that one line-step and one discrete evolution step-step form a single causal section before external metrology is attached.  The Lean owner records the internal cone speed as a dimensionless invariant of the normalized kinematic gauge.  SI light speed is therefore a metrological export, not a fitted D0 core parameter.
+This is not a claim that laboratory SI units are trivial.  It is the internal statement that one line-step and one discrete evolution step form a single causal section before external metrology is attached.  The Lean owner records the internal cone speed as a dimensionless invariant of the normalized kinematic gauge.  SI light speed is therefore a metrological export, not a fitted D0 core parameter.
 
 The physical export of the discrete evolution step convention is handled by the matter/metrology books. The terminal relation
 
@@ -379,11 +379,11 @@ The physical export of the discrete evolution step convention is handled by the 
 \tau_0=\frac{h}{38m_ec^2},
 ```
 
-enters Book 06 only as a cross-reference: the coefficient `38` (the action cycle `Lambda_act`) belongs to the terminal matter/readout analysis (BOOK_03-owned) and the SI-length/Newton shadow belongs to Book 07.
+enters BOOK_06 only as a cross-reference: the coefficient `38` (the action cycle `Lambda_act`) belongs to the terminal matter/readout analysis (BOOK_03-owned) and the SI-length/Newton shadow belongs to BOOK_07.
 
 ### The arrow is forced, not assumed
 
-The causal section above orders registrations but does not yet say *why* the order has a preferred direction. In D0 the arrow of time is not a phenomenological postulate added on top of the section; it is forced. Three independent routes converge on the same direction, and the convergence is the point — no single one is fitted. Audited bound: the route ledger counts two load-bearing routes, not three. `02_REGISTRY/forcing_routes.json` records a shared premise for the golden-quadratic pair.
+The causal section above orders registrations but does not yet say *why* the order has a preferred direction. In D0 the arrow of time is not a phenomenological postulate added on top of the section; it is forced. The discussion below presents three routes toward the same direction. The audited route ledger counts two load-bearing routes, with a shared premise for the golden-quadratic pair recorded in `02_REGISTRY/forcing_routes.json`.
 
 **Route 1 — unique reproducible assembly order [^b06-15].** The observable scene is assembled from two non-commuting role operators: `Y` (compactification / shell-fold of the outer scene into the effective 4D projection) and `J` (defect localization). The composites differ. Applying `Y` then `J` localizes the defect *inside* an already-fixed boundary structure, so the observer gets reproducible "objects": `Y∘J` is a repeatable assembly procedure. Applying `J` then `Y` localizes "out of boundary context" and the subsequent fold turns the result into noise: `J∘Y` is not reproducible.
 
@@ -422,14 +422,14 @@ The bare fact `det(T)=-1` and the trace law `Tr(T^n)=(-1)^n L_n` are present, bu
 
 The `|det(T^n)|=1` half is cert-backed by the finite certificate; the *identification* `det(T) = Vieta-B = orientation cause* is a structural weld onto the owned invariant `B`. [^b06-18].
 
-### 06.8.M The toral automorphism T IS the modular-time generator (Tomita-Takesaki)
+### 06.8.M Toral time and the external modular-flow bridge (Tomita-Takesaki)
 
 The FACTS are fixed — `T=[[0,1],[1,-1]]`, `chi_T=lambda^2+lambda-1`, `spec={phi^-1,-phi}`, the signed-Lucas trace, and active contraction / archive expansion as eigen-branches of one toral automorphism. What remains to state is the *algebraic WHY* time emerges at all from the active/archive restriction.
 
-**[THE 06.8.M] Time is the Tomita-Takesaki modular flow; `T^n` is its discrete realization [^b06-23].** D0 admits no background temporal parameter `t` — there is no external clock to distinguish, ⊥M1. Time is forced as follows:
+**[THE 06.8.M] Tomita-Takesaki modular flow and the proposed `T^n` realization [^b06-23].** D0 admits no background temporal parameter `t` — there is no external clock to distinguish, ⊥M1. The following modular interpretation uses the external owner described in §06.30a:
 
-- Whenever the holographic carrier is split into the retained/active sector `P_N` and the traced/archive sector `Q_N` (the split owned by BOOK_01), the restriction of the pure topological state to the active boundary is a highly entangled thermal density matrix `rho_active`. By Tomita-Takesaki, this state uniquely defines a modular operator `Delta` and a one-parameter automorphism group `sigma_s(O) = Delta^{is} O Delta^{-is}`. Time IS this modular flow; ordered finite registration is merely the discrete spectrum of `Delta`.
-- The integer toral automorphism `T` generates that flow explicitly: `T^n` is the modular flow, and the active-sector decay and archive-trace accumulation are the two eigen-branches of the SAME discrete automorphism. Time is thus the invariant trace sequence `Tr(T^n)=(-1)^n L_n` of a deterministic, non-invertible Fibonacci fusion process.
+- Whenever the holographic carrier is split into the retained/active sector `P_N` and the traced/archive sector `Q_N` (the split owned by BOOK_01), the restriction of the pure topological state to the active boundary is a highly entangled thermal density matrix `rho_active`. By Tomita-Takesaki, this state uniquely defines a modular operator `Delta` and a one-parameter automorphism group `sigma_s(O) = Delta^{is} O Delta^{-is}`. Time is read through this modular flow; ordered finite registration is merely the discrete spectrum of `Delta`.
+- The proposed identification reads the integer toral automorphism `T` as generating that flow: `T^n` is read as the modular flow, and the active-sector decay and archive-trace accumulation are the two eigen-branches of the SAME discrete automorphism. Time is thus the invariant trace sequence `Tr(T^n)=(-1)^n L_n` of a deterministic, non-invertible Fibonacci fusion process.
 - The fractal tick `A_{n+1} = phi^{-1} A_n` (owned by 06.40) is then not a fitted decay rule but the rigorous algebraic consequence of `Delta` transporting symplectic area into the archive. Time does not "pass"; time is the thermodynamic effort to hold the holographic boundary against the growing entanglement entropy of the bulk.
 - GOLDEN REM 51.6 gives the same origin algebraically: the modular group `sigma_t^omega` is induced by the pair `(A, omega)`, and the non-commutativity `[J, Y] != 0` (local insertion `J` vs trace-out `Y`) is the incompatibility that *makes* temporal ordering algebraic — a structure of the observable algebra and the choice of `omega`, never an external metric. The intrinsic-time conclusion (time from the toral automorphism `T`, not from a metric) is the same conclusion; this weld supplies the modular-operator mechanism behind it.
 
@@ -513,7 +513,9 @@ static finite scene -> self-readout -> [J,Y] != 0 -> ordered registration
 
 **[Reheating energy pointer].** The heat-trace time parameter `u` also owns the finite reheating energy functional used in BOOK_08: `E(u) = −∂_u log H(u)` (`D0-REHEATING-ENERGY-BUDGET-OWNER-001`). This is phase-time heat energy over the discrete archive tick, not SI time or an external clock.
 
-**[Cosmology handoff].** The heat-trace time `u` and the reheating energy `E(u)=−∂_u log H(u)` hand off to the cosmology chain in BOOK_08 §08.COSMOLOGY-CLOSURE: the post-threshold phason initial covariance `C_φ(u)` is the normalized heat-kernel covariance on the nonzero connected modes, with energy `ρ_φ(u) ∈ [λ₂, λ_max] = [20,33]` sourced by the same heat trace (`D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001`). Phase-time heat energy, not SI time.## 06.9 Phase transport and quantum emergence
+**[Cosmology handoff].** The heat-trace time `u` and the reheating energy `E(u)=−∂_u log H(u)` hand off to the cosmology chain in BOOK_08 §08.COSMOLOGY-CLOSURE: the post-threshold phason initial covariance `C_φ(u)` is the normalized heat-kernel covariance on the nonzero connected modes, with energy `ρ_φ(u) ∈ [λ₂, λ_max] = [20,33]` sourced by the same heat trace (`D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001`). Phase-time heat energy, not SI time.
+
+## 06.9 Phase transport and quantum emergence
 
 Quantum evolution appears when the finite active record is transported without being immediately forced into a commuting classical quotient.  The finite-stage transport has the standard unitary-looking form
 
@@ -553,13 +555,13 @@ Uncertainty is not imported as an independent metaphysical postulate.  It is the
 \Delta_J\Delta_\partial\ge 1.
 ```
 
-Here `J` denotes action/scene resolution and `partial` denotes boundary/derivative resolution.  Book 06 reads this as a protocol inequality: increasing precision in one finite channel consumes the detector window available to the conjugate channel.
+Here `J` denotes action/scene resolution and `partial` denotes boundary/derivative resolution.  BOOK_06 reads this as a protocol inequality: increasing precision in one finite channel consumes the detector window available to the conjugate channel.
 
 ## 06.11 Evolution of scales: selection, not new knobs
 
 Evolution may change which quotient is active, which transfer window is used, and which sector bridge is allowed.  It may not introduce a new scale by convenience.
 
-The active scale discipline is inherited from Book 03:
+The active scale discipline is inherited from BOOK_03:
 
 ```math
 \Lambda_{act}
@@ -577,7 +579,7 @@ This rule is essential.  Without it, evolution would become a place to hide fitt
 
 ## 06.12 Runtime coefficient readout sequence
 
-Several ordered finite evolution coefficient shadows are not independent derivations inside Book 06; they are read as a sequence of typed readouts from already-defined books:
+Several ordered finite evolution coefficient shadows are not independent derivations inside BOOK_06; they are read as a sequence of typed readouts from already-defined books:
 
 ```math
 \pi_0\text{-holonomy}\to G_N,
@@ -599,11 +601,11 @@ V_9\text{ two-way color holonomy}\to\alpha_s,
 \Lambda_{act}\varphi^5q_{mass}^{-(d_9+2Rank)}\to\Lambda_{QCD}.
 ```
 
-The proof locations are Books 02--04 and the metrological export is Book 07.  Book 06 keeps the ordering principle: coefficients become observed through ordered finite evolution quotients and transfer windows, not through free empirical anchoring.
+The proof locations are Books 02--04 and the metrological export is BOOK_07.  BOOK_06 keeps the ordering principle: coefficients become observed through ordered finite evolution quotients and transfer windows, not through free empirical anchoring.
 
 ## 06.13 Tick-to-scattering comparison protocol
 
-Scattering is the experimental form of finite ordered finite evolution.  The Book 06 contract is
+Scattering is the experimental form of finite ordered finite evolution.  The BOOK_06 contract is
 
 ```math
 \text{finite support}\to T_{discrete evolution step}^{D0}\to\mathcal U_\gamma^{D0}\to P(b|a,\gamma)\to\sigma_{exp}.
@@ -632,7 +634,7 @@ and the detector cut may be written schematically as
 \mathcal C_{det}=\delta_0^8I.
 ```
 
-The archive-pressure operator belongs to Book 06 as an ordered finite evolution kernel, but its cosmological empirical use belongs to Book 08.  This prevents a common error: using survey likelihoods to define the traced-out complement operator.
+The archive-pressure operator belongs to BOOK_06 as an ordered finite evolution kernel, but its cosmological empirical use belongs to BOOK_08.  This prevents a common error: using survey likelihoods to define the traced-out complement operator.
 
 The allowed direction is
 
@@ -654,7 +656,7 @@ The forbidden direction is
 
 ## 06.15 Saturation, horizons and the gravity cross-reference
 
-Finite ordered finite evolution can saturate, in horizon language and Einstein-side heat-trace language. Book 06 records the ordered finite evolution principle:
+Finite ordered finite evolution can saturate, in horizon language and Einstein-side heat-trace language. BOOK_06 records the ordered finite evolution principle:
 
 ```math
 \sigma(R)\to1
@@ -662,7 +664,7 @@ Finite ordered finite evolution can saturate, in horizon language and Einstein-s
 \text{saturated finite readout}.
 ```
 
-Detailed gravity statements, including the length-depth theorem, Newton/Planck shadows, Einstein heat trace and horizon archive interpretation, are assigned to Book 07.  Book 06 only fixes the ordered finite evolution boundary: saturation is a finite detector condition before it is a spacetime interpretation.
+Detailed gravity statements, including the length-depth theorem, Newton/Planck shadows, Einstein heat trace and horizon archive interpretation, are assigned to BOOK_07.  BOOK_06 only fixes the ordered finite evolution boundary: saturation is a finite detector condition before it is a spacetime interpretation.
 
 ## 06.16 Falsification rules for evolution claims
 
@@ -673,7 +675,7 @@ An evolution claim fails if any of the following occurs:
 3. it hides a fitted coefficient in an ordered finite evolution window;
 4. it uses cosmological, scattering or matter data to define the operator that is later claimed to predict them;
 5. it erases the distinction between active state and archive quotient;
-6. it moves a gravity or cosmology result into Book 06 to avoid its sector comparison protocol.
+6. it moves a gravity or cosmology result into BOOK_06 to avoid its sector comparison protocol.
 
 The positive test is:
 
@@ -684,9 +686,9 @@ The positive test is:
 
 ## 06.17 Claims inherited from the theorem database
 
-**Canonical source: the claim registry** `02_REGISTRY/claims.csv` is the single source of truth for claim IDs and `release_status`. This table is the **Book 06 sector view** — the `Book 06 role` column is its only sector-specific content; the statuses mirror the registry and are not edited here independently. The parallel gravity-sector view is §07.16.
+**Canonical source: the claim registry** `02_REGISTRY/claims.csv` is the single source of truth for claim IDs and `release_status`. This table is the **BOOK_06 sector view** — the `Book 06 role` column is its only sector-specific content; the statuses mirror the registry and are not edited here independently. The parallel gravity-sector view is §07.16.
 
-| Claim ID | Domain | Status | Claim | Book 06 role |
+| Claim ID | Domain | Status | Claim | BOOK_06 role |
 |---|---|---|---|---|
 | `D0-FOUND-002` | Foundation | `CORE-FOUNDATION` | Minimal addressable record split | foundation/metrology reference |
 | `D0-FOUND-003` | Continuum Measurement | `CORE-FOUNDATION` | Minimal continuum-measurement skeleton | foundation/metrology reference |
@@ -710,15 +712,15 @@ The positive test is:
 
 ## 06.18 Cross-book boundary summary
 
-| Topic | Book 06 treatment | Final proof/comparison protocol location |
+| Topic | BOOK_06 treatment | Final proof/comparison protocol location |
 |---|---|---|
 | `p+p^2=1`, `delta0`, `ABCD` | ordered finite evolution use only | Books 01--02 |
-| `S_gate`, `J_scene`, `Lambda_act` | ordering and scale discipline | Book 03 |
-| photon/electron/neutrino/QCD coefficients | evolution consequences | Book 04 |
-| verification and promotion statuses | referenced | Book 05 |
-| discrete evolution step, forgetting, entropy, phase transport | normative | Book 06 |
-| `pi0`, SI length, Newton/Planck, Einstein heat trace | boundary cross-reference | Book 07 |
-| boundary response of the traced-out sector in BAO and survey likelihood | ordered finite evolution kernel only | Book 08 |
+| `S_gate`, `J_scene`, `Lambda_act` | ordering and scale discipline | BOOK_03 |
+| photon/electron/neutrino/QCD coefficients | evolution consequences | BOOK_04 |
+| verification and promotion statuses | referenced | BOOK_05 |
+| discrete evolution step, forgetting, entropy, phase transport | normative | BOOK_06 |
+| `pi0`, SI length, Newton/Planck, Einstein heat trace | boundary cross-reference | BOOK_07 |
+| boundary response of the traced-out sector in BAO and survey likelihood | ordered finite evolution kernel only | BOOK_08 |
 
 ## 06.19 Integrated causal-information invariants
 
@@ -746,7 +748,7 @@ Forgetting is a quotient on this history, not destruction of the finite event:
 \Delta(\rho_N)=\sum_a \Pi_a\rho_N\Pi_a,
 ```
 
-with the discarded off-diagonal data entering the traced-out complement sector. This block is the evolution-side counterpart of Book 01's condensed detector halt.
+with the discarded off-diagonal data entering the traced-out complement sector. This block is the evolution-side counterpart of BOOK_01's condensed detector halt.
 
 ## 06.20 Wilsonian RG as a typed forgetting map
 
@@ -974,7 +976,7 @@ The terminal and electroweak return windows reached by this ordered-evolution qu
 By the Phase-Unfolding Theorem (D0.Geometry.PhaseUnfoldingQuasicrystal):
 
 ```text
-toral_ordered finite evolution_supplies_quasicrystal_order;
+toral_runtime_supplies_quasicrystal_order;
 quasicrystal_order_not_periodic_lattice.
 ```
 
@@ -1070,25 +1072,31 @@ Space (graph spectrum) and time (torus automorphism) are different objects, so r
 
 **Named external owner of "modular flow".** The word *modular* here is not borrowed loosely: its classical owner is **Tomita–Takesaki modular theory** (Tomita 1967; Takesaki, LNM 128, 1970), under which a von Neumann algebra with a cyclic–separating vector carries a *canonical* one-parameter modular automorphism group, unique up to inner automorphism (Connes' Radon–Nikodym cocycle) — the "thermal time" of Connes–Rovelli. That time is fixed by the (algebra, state) pair, **not** read from an external clock-catalogue — exactly the M1-compatible content D0 needs. This is recorded as the forcing-owner edge `D0-TIME-MODULAR-FLOW-OWNER-001` (assumption `ASSUMP-TOMITA-TAKESAKI`, Lean `D0.Bridge.TomitaTakesakiBridge`). Honest scope: D0 proves only the *Pisot/symbolic* structure of the single time flow above; identifying that flow with the Tomita–Takesaki modular automorphism is the named external owner, cited not re-derived (BOOK_05 §05.8.R).
 
-**Time and flavor share the SL(2,ℤ) modular group [LEM].** There is a second, *distinct* sense in which time is "modular" — and it links time to **flavor**. The D0 flavor group `A_5 = 2I/\{\pm1\}` (from the icosians → `E_8`, BOOK_02 §02.18) is exactly the **level-5 finite modular group**: `\overline{\Gamma}_5 = \mathrm{PSL}(2,\mathbb{Z})/\Gamma(5) = \mathrm{PSL}(2,5) \cong A_5` (the modular flavor symmetry of Feruglio; Ding–Everett–Stuart, *Nucl. Phys. B* **857**, 219; arXiv:1110.1688). The toral time generator `T=\begin{psmallmatrix}0&1\\1&-1\end{psmallmatrix}` is a golden/hyperbolic element of `\mathrm{GL}(2,\mathbb{Z})` (det `-1`, `h_{KS}=\log\varphi`). So **time (a `GL(2,ℤ)` element) and flavor (the level-5 quotient `A_5`) both live in the `SL(2,ℤ)` modular-group structure** (claim `D0-MODULAR-TIME-FLAVOR-001`, cert `vp_modular_time_flavor.py`). This also fixes the solar mixing: `\sin^2\theta_{12} = \tfrac13 - 2\delta_0^2 = 0.3055`, closest to NuFIT 6.0 (`0.307`) and beating the classical golden-ratio predictions GRA (`0.276`) and GRB (`0.346`). **Crucial distinction (mechanism filter):** this `SL(2,ℤ)` *modular group* is **NOT** the Tomita–Takesaki *modular automorphism* of the previous paragraph — the word "modular" carries two different mathematical meanings, and they are kept apart here, not conflated. **Status MECH-LIMIT** (time↔flavor identification): the real shared structure is the modular group; the full identification "the golden time element and the `A_5` level-5 quotient are one modular object" is the named open gap. The rate `h_{KS}=\log\varphi` here is *exactly* the closure-holonomy stretch per monodromy turn (§02.13.h, `D0-SEAM-HOLONOMY-001`); and `\sin^2\theta_{12}=\tfrac13-2\delta_0^2` is the **closed-loop (`δ₀²`) member** of the *derived* seam-topology rule (`D0-PMNS-SEAM-TOPOLOGY-001`, §04.5): the angle is derived (rule THE / value CHK, <0.5σ vs JUNO-2026); only the time↔flavor modular identification stays the named gap.
+**Time and flavor share the SL(2,ℤ) modular group [LEM].** There is a second, *distinct* sense in which time is "modular" — and it links time to **flavor**. The D0 flavor group `A_5 = 2I/\{\pm1\}` (from the icosians → `E_8`, BOOK_02 §02.18) is exactly the **level-5 finite modular group**: `\overline{\Gamma}_5 = \mathrm{PSL}(2,\mathbb{Z})/\Gamma(5) = \mathrm{PSL}(2,5) \cong A_5` (the modular flavor symmetry of Feruglio; Ding–Everett–Stuart, *Nucl. Phys. B* **857**, 219; arXiv:1110.1688). The toral time generator `T=\begin{psmallmatrix}0&1\\1&-1\end{psmallmatrix}` is a golden/hyperbolic element of `\mathrm{GL}(2,\mathbb{Z})` (det `-1`, `h_{KS}=\log\varphi`). The `GL(2,ℤ)` time element has determinant `-1`; its orientation-preserving square lies in `SL(2,ℤ)`, whose level-5 quotient supplies the flavor `A_5` structure (claim `D0-MODULAR-TIME-FLAVOR-001`, cert `vp_modular_time_flavor.py`). This also fixes the solar mixing: `\sin^2\theta_{12} = \tfrac13 - 2\delta_0^2 = 0.3055`, closest to NuFIT 6.0 (`0.307`) and beating the classical golden-ratio predictions GRA (`0.276`) and GRB (`0.346`). **Crucial distinction (mechanism filter):** this `SL(2,ℤ)` *modular group* is **NOT** the Tomita–Takesaki *modular automorphism* of the previous paragraph — the word "modular" carries two different mathematical meanings, and they are kept apart here, not conflated. **Status MECH-LIMIT** (time↔flavor identification): the real shared structure is the modular group; the full identification "the golden time element and the `A_5` level-5 quotient are one modular object" is the named open gap. The rate `h_{KS}=\log\varphi` here is *exactly* the closure-holonomy stretch per monodromy turn (§02.13.h, `D0-SEAM-HOLONOMY-001`); and `\sin^2\theta_{12}=\tfrac13-2\delta_0^2` is the **closed-loop (`δ₀²`) member** of the *derived* seam-topology rule (`D0-PMNS-SEAM-TOPOLOGY-001`, §04.5): the angle is derived (rule THE / value CHK, <0.5σ vs JUNO-2026); only the time↔flavor modular identification stays the named gap.
 
 **CKM ↔ PMNS: not mutual inverses, but complementary.** A proposed relation `V_{CKM} U_{PMNS}^{T} = I_3` is **false** (claim `D0-CKM-PMNS-COMPLEMENTARITY-001`, cert `vp_ckm_pmns_orthogonality.py`): `V_{CKM} U_{PMNS}^{T}=I` would force `V_{CKM}=U_{PMNS}` (i.e. CKM `=` PMNS), but CKM angles are **small** and PMNS **large** — in the 1–2 sector `R(\theta_C)R(\theta_{12})^{T}=R(\theta_C-\theta_{12})\approx R(-20.6^\circ)\neq I`. The salvaged, experimentally real content is **quark–lepton complementarity**: `\theta_C + \theta_{12} \approx 13.04^\circ + 33.6^\circ = 46.6^\circ \approx 45^\circ` (a `\sim1.6^\circ` near-coincidence). Status **HYP** — an approximate relation, not an exact identity; the strong orthogonality is rejected, the weaker complementarity kept.
 
-**Internal Lucas–Voronoi Markov partition (`D0-LUCAS-VORONOI-MARKOV-PARTITION-001`).** The toral time generator `T = \begin{psmallmatrix}0&1\\1&-1\end{psmallmatrix}` is read not via an *imported* Adler–Weiss theorem but through an **internal** partition built from integer Lucas-trace data: `Tr(Tⁿ) = (−1)ⁿ Lₙ` gives explicit boundary cuts `L₂ = 3, L₃ = 4, L₅ = 11`; the map is volume-preserving (`det(Tⁿ)² = 1`) and **κ-stable** (the Pisot contraction `|ψ| < 1` forces finite refinement) — Lean `D0.Geometry.LucasVoronoiMarkovPartition`, cert `vp_lucas_voronoi_markov_partition.py`. This is OPERATOR-SCAFFOLD-CERTIFIED: the explicit Lucas-boundary partition + κ-stability are owned; the exact Markov property is now realized internally via the golden `β = φ` natural extension (`D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001`, CERT-CLOSED — see the Iter25 closure below; the metric flat-torus embedding stays external), while the former raw-space claim `Torus² ≅` golden SFT is now closed **negatively** (`D0-TORAL-TIME-MARKOV-CONJUGACY-001`, NO-GO): the torus is connected and nontrivial whereas the raw SFT is totally disconnected, so no homeomorphism — hence no topological conjugacy — can exist. The D0-internal profinite-code conjugacy is already closed (`D0-PHI-STURMIAN-PROFINITE-CODE-CONJUGACY-001`); classical Adler–Weiss stays the cited external owner `D0-ADLER-WEISS-PARTITION-OWNER-001`, not re-derived.
+### 06.30a.1 Toral Markov coding and its boundary
 
-**[Iter23 — the partition's symbolic owner, pinned internally and exactly (`vp_adler_weiss_symbolic_owner.py`).** The one piece the Adler–Weiss internal-construction target still needs is *geometric* (the metric cells); the *symbolic* model behind them can, however, be named exactly, and it is. In exact integer arithmetic, `T = \begin{psmallmatrix}0&1\\1&-1\end{psmallmatrix}` is `GL(2,ℤ)`-conjugate to `−S`, where `S = \begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}` is the incidence matrix of the **Fibonacci substitution** `σ: 0 ↦ 01, 1 ↦ 0` (equivalently the golden-mean SFT matrix `N_τ`), the conjugator being the *minimal* unimodular `U = \begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}` (the 90° rotation, `det +1`): `U T U^{-1} = −S`, verified exactly. Hence the Adler–Weiss Markov partition of `T` is the geometric (Rauzy) realization of the Fibonacci substitution, **twisted by orientation** — `−S`, not `+S` (`tr T = −1 = tr(−S) ≠ tr S = 1`), which is precisely the orientation obstruction the periodic-point count exposes below. This *sharpens* the `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` missing statement from "find the symbolic model of the partition" to "realize the Rauzy parallelogram cells of the (now-known, orientation-twisted Fibonacci) substitution," a classical metric construction. The symbolic leg is owned internally.
+The registry records `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` as `CERT-CLOSED`. Its Lean owner `D0.VNext2.AdlerWeissInternalMarkov.conjugacy_T_negMphi` proves an integer matrix conjugacy to the negative Fibonacci matrix, and `det_T` proves the determinant. The certificate `vp_adler_weiss_internal_markov.py` checks golden interval endpoints, the transition pattern and the matrix identity. Neither constructs a map from the beta natural extension to the torus or proves that the interval partition transports to the toral Lucas–Voronoi cells. The seed-determined toral partition and its coding remain subject to `D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001` and the external owner `D0-ADLER-WEISS-PARTITION-OWNER-001`. The separate `D0.Geometry.lucas_voronoi_markov_partition_scaffold` proves trace identities, determinant identities and a scalar contraction bound; its statement does not construct partition cells or a refinement limit.
 
-**[Iter25 — the internal Markov realization is now CERT-CLOSED (`D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001`, cert `vp_adler_weiss_internal_markov.py`, Lean `D0.VNext2.AdlerWeissInternalMarkov`).** The exact 2-cell Markov partition is realized *internally* through the M1-forced golden `β = φ` natural extension, closing the symbolic-dynamical content of the target. The digit map `d(x) = ⌊φx⌋` on `[0,1)`, cut at the golden split `1/φ` (which satisfies the M1-forced `1/φ + 1/φ² = 1`, not a tuned threshold), gives cells `R₀ = [0, 1/φ)` and `R₁ = [1/φ, 1)`. The Markov property is *proven symbolically* (exact in `ℤ[φ]`, not simulated): `x ∈ R₁ ⟹ φx − 1 ∈ [0, 1/φ) = R₀` exactly (since `φ − 1 = 1/φ`), so digit `1` forces the successor digit `0` — the transition `1 → 1` is **forbidden**; and `x ∈ R₀ ⟹ φx ∈ [0,1) = R₀ ∪ R₁`, so digit `0 → {0,1}`. The transition matrix is therefore exactly `[[1,1],[1,0]]` — the golden SFT — which *is* the Markov property `T(int Pᵢ) ⊆ ⋃ int Pⱼ`, transported through the owned orientation-twisted conjugacy `T ∼ −M_φ` (Lean-verified `conjugacy_T_negMphi`, `det U = +1`, rc = 0). The Parry (maximal-entropy) cell measures are exactly `(φ², 1)/(φ²+1) = (0.7236, 0.2764)` and the topological entropy is `log φ` (also confirmed by a 3·10⁵-step natural-extension simulation: `1→1` empty, frequencies `0.723/0.277`). **Honest scope:** what is now internal is the *symbolic-dynamical* realization (the exact Markov property, golden SFT, Parry data) in the M1-native `β = φ` coordinates; the explicit flat-torus parallelogram (Rauzy) *embedding* with affine cell polygons, and the smooth/measure conjugacy, remain the external classical owner `D0-ADLER-WEISS-PARTITION-OWNER-001`. Two naive metric attempts (axis-aligned unstable strips; eigen-coordinate boxes) provably failed the 2-D torus tiling — the `β = φ` natural extension is the correct internal route.
+**Internal Lucas–Voronoi Markov partition (`D0-LUCAS-VORONOI-MARKOV-PARTITION-001`).** The toral time generator `T = \begin{psmallmatrix}0&1\\1&-1\end{psmallmatrix}` is read not via an *imported* Adler–Weiss theorem but through an **internal** partition built from integer Lucas-trace data: `Tr(Tⁿ) = (−1)ⁿ Lₙ` gives explicit boundary cuts `L₂ = 3, L₃ = 4, L₅ = 11`; the map is volume-preserving (`det(Tⁿ)² = 1`) and **κ-stable** (the Pisot contraction `|ψ| < 1` is proved; finite refinement is an interpretation beyond the named scaffold statement) — Lean `D0.Geometry.LucasVoronoiMarkovPartition`, cert `vp_lucas_voronoi_markov_partition.py`. This is OPERATOR-SCAFFOLD-CERTIFIED: the explicit Lucas-trace boundary values + κ-stability are owned; the golden `β = φ` interval model has the transition pattern (`D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001`, CERT-CLOSED — see the interval calculation below; the torus transport and metric embedding stay open), while the former raw-space claim `Torus² ≅` golden SFT is now closed **negatively** (`D0-TORAL-TIME-MARKOV-CONJUGACY-001`, NO-GO): the torus is connected and nontrivial whereas the raw SFT is totally disconnected, so no homeomorphism — hence no topological conjugacy — can exist. The D0-internal profinite-code conjugacy is already closed (`D0-PHI-STURMIAN-PROFINITE-CODE-CONJUGACY-001`); classical Adler–Weiss stays the cited external owner `D0-ADLER-WEISS-PARTITION-OWNER-001`, not re-derived.
+
+**[Iter23 — the partition's symbolic owner, pinned internally and exactly (`vp_adler_weiss_symbolic_owner.py`).** The one piece the Adler–Weiss internal-construction target still needs is *geometric* (the metric cells); the *symbolic* model behind them can, however, be named exactly, and it is. In exact integer arithmetic, `T = \begin{psmallmatrix}0&1\\1&-1\end{psmallmatrix}` is `GL(2,ℤ)`-conjugate to `−S`, where `S = \begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}` is the incidence matrix of the **Fibonacci substitution** `σ: 0 ↦ 01, 1 ↦ 0` (equivalently the golden-mean SFT matrix `N_τ`), the conjugator being the *minimal* unimodular `U = \begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}` (the 90° rotation, `det +1`): `U T U^{-1} = −S`, verified exactly. For `T`, this integer identity gives an orientation twist — `−S`, not `+S` (`tr T = −1 = tr(−S) ≠ tr S = 1`) — but does not itself construct the Adler–Weiss geometric partition. The orientation obstruction is exposed by the periodic-point count below. This supplies algebraic symbolic data for `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001`; a map connecting them to toral partition cells and the Rauzy parallelogram construction remain separate obligations. The algebraic symbolic leg is owned internally.
+
+**[Iter25 — the internal Markov realization is now CERT-CLOSED (`D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001`, cert `vp_adler_weiss_internal_markov.py`, Lean `D0.VNext2.AdlerWeissInternalMarkov`).** The golden `β = φ` interval map has the two-cell transition pattern described below. The registered `CERT-CLOSED` result and its Lean and certificate owners are subject to the torus-transport boundary stated above. The digit map `d(x) = ⌊φx⌋` on `[0,1)`, cut at the golden split `1/φ` (which satisfies the M1-forced `1/φ + 1/φ² = 1`, not a tuned threshold), gives cells `R₀ = [0, 1/φ)` and `R₁ = [1/φ, 1)`. The interval transition is *proven symbolically* (exact in `ℤ[φ]`, not simulated): `x ∈ R₁ ⟹ φx − 1 ∈ [0, 1/φ) = R₀` exactly (since `φ − 1 = 1/φ`), so digit `1` forces the successor digit `0` — the transition `1 → 1` is **forbidden**; and `x ∈ R₀ ⟹ φx ∈ [0,1) = R₀ ∪ R₁`, so digit `0 → {0,1}`. The transition matrix is therefore exactly `[[1,1],[1,0]]` — the golden SFT — which describes the interval transition structure. The Markov property `T(int Pᵢ) ⊆ ⋃ int Pⱼ` for the toral cells requires a transport map in addition to the owned orientation-twisted matrix conjugacy `T ∼ −M_φ` (Lean-verified `conjugacy_T_negMphi`, `det U = +1`, rc = 0). The Parry (maximal-entropy) cell measures are exactly `(φ², 1)/(φ²+1) = (0.7236, 0.2764)` and the topological entropy is `log φ` (also reported from a 3·10⁵-step natural-extension simulation: `1→1` empty, frequencies `0.723/0.277`). The cited certificate checks the stated Parry values and entropy numerically; it does not perform that simulation. **Honest scope:** what is now internal is the *symbolic-dynamical* realization (the exact Markov property, golden SFT, Parry data) in the M1-native `β = φ` coordinates; the explicit flat-torus parallelogram (Rauzy) *embedding* with affine cell polygons, and the smooth/measure conjugacy, remain the external classical owner `D0-ADLER-WEISS-PARTITION-OWNER-001`. Two naive metric attempts (axis-aligned unstable strips; eigen-coordinate boxes) provably failed the 2-D torus tiling — the `β = φ` natural extension provides the interval route; its connection to the torus remains to be established.
 
 **[Iter22 eight-front]** The shift-equivalence question for the D0 toral time operator now has a precisely-scoped internal closure (D0-WILLIAMS-SHIFT-EQUIVALENCE-OWNER-001, CERT-CLOSED). Over the integers we prove: charpoly(T)=X^2+X-1 and charpoly(M)=X^2-X-1 for the Fibonacci companion M=[[1,1],[1,0]] (from trace/determinant); an explicit GL(2,Z) similarity U*(-T)=M*U with U=[[0,1],[-1,0]] and det U=+1, exhibiting N=-T and M as conjugate over Z; and agreement of the two classical shift-equivalence invariants — equal nonzero spectrum (charpoly(N)=charpoly(M), the Galois sign-flip r<->-r of charpoly(T)) and equal Bowen-Franks group Z^2/(I-A)Z^2 (the Smith normal form of both I-M and I-N is diag(1,1), so both groups are trivial), each witnessed by explicit unimodular reductions P*(I-A)*Q=I. This is exactly the necessary-condition layer: the shift-equivalence invariants agree, but they are necessary not sufficient for conjugacy. The former **raw** topological-conjugacy target is now NO-GO-CLOSED: a connected two-torus cannot be homeomorphic to a totally disconnected raw SFT (`D0.Dynamics.ToralSFTConjugacyNoGo`). Williams strong-shift-equivalence and Adler-Weiss remain relevant to the correctly typed symbolic factor / Markov coding and to boundary-quotient models, not to a homeomorphism `Torus² ≃ raw SFT`. `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` still owns the symbolic-dynamical leg; the metric flat-torus embedding remains with the external owner. The cert `vp_toral_shift_equivalence.py` enforces this boundary with reachable controls rejecting (i) upgrading agreeing invariants to a conjugacy claim, (ii) a wrong companion matrix, and (iii) a non-golden/non-Lucas boundary matrix.
 
 **[Iter23 — the elementary strong-shift-equivalence datum, now internal.** The paragraph above supplies the shift-equivalence *invariants* (equal spectrum, equal Bowen–Franks group) but explicitly leaves the actual Williams `(R,S)` strong-shift-equivalence matrices *not constructed internally*. We now construct an explicit elementary `(R,S)` step, in exact integer `2×2` arithmetic. Using the nonnegative golden `φ²` SFT matrix `A = N_τ² = [[1,1],[1,2]]` (with `N_τ=[[0,1],[1,1]]`, `spec = {φ², φ⁻²}`), the nonnegative integer pair `R=[[1,0],[1,1]]`, `S=[[1,1],[0,1]]` gives `A = R S` and the elementary-equivalence partner `B = S R = [[2,1],[1,1]]`, with the Williams lag-1 identities `A R = R B` and `S A = B S` verified. This `B` is `GL(2,ℤ)`-conjugate to `T² = [[1,-1],[-1,2]]` (via `U=[[-1,0],[1,1]]`, `det=−1`), which — together with the unimodular `T ∼ −N_τ` conjugacy `P=[[0,-1],[1,1]]` above (so `T` is the *time-reversed* Fibonacci automorphism, `spec(T)=−spec(N_τ)`) — ties the elementary `(R,S)` step to the toral map's own square. This is a genuine internal advance on the **algebraic** leg: the `(R,S)` datum that was flagged "not constructed" now exists (cert `vp_toral_shift_equivalence_supplied.py`, failable). It remains one elementary step at the `φ²` level, **not** the full lag-`L` Williams chain, and it does **not** by itself establish topological conjugacy — that still requires the geometric Adler–Weiss Markov partition (whose owner `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` is since CERT-CLOSED on the symbolic leg, Iter25 above — the geometric/metric embedding stays with the external owner `D0-ADLER-WEISS-PARTITION-OWNER-001`), which the seed-Markov NO-GOs below show is not forced by the invariants alone. Owner `D0-TORAL-TIME-MARKOV-CONJUGACY-001` is now NO-GO for the raw-space formulation. The geometric partition leg remains meaningful only for the positive replacement: a finite-to-one symbolic factor/semiconjugacy or a boundary-quotient symbolic model.
 
-**[Iter23 — the orientation obstruction (why "T = golden SFT" is false as stated).** The same certificate records a partial NO-GO that sharpens the target further, using the most basic topological-conjugacy invariant: the periodic-point count. For the toral automorphism `|Fix(T^n)| = |det(T^n − I)|`; for the golden-mean subshift it is `tr(N_τ^n) = Lucas(n)`. These **disagree**: they are equal at odd `n` but differ by *exactly* `2` at even `n` (offsets `[0,2,0,2,0,2,0,2]` for `n=1..8`). A topological conjugacy would force equality at every `n`, so `T` is **not** conjugate to the plain (nonnegative) golden SFT `N_τ`. The offset pattern is the exact signature of `T ∼ −N_τ`: `T` realizes the SFT of the *orientation-reversed* matrix `−N_τ` (a signed/`±1` system), and the naive statement "the toral time-map is the golden SFT" is false as written. The honest positive target is therefore "`T` is topologically conjugate to the **orientation-reversed** golden SFT," whose remaining leg is still the geometric Adler–Weiss partition. This is not a gap to be filled by more shift-equivalence data — it is a genuine feature of the map (its determinant is `−1`), and it vindicates keeping `D0-TORAL-TIME-MARKOV-CONJUGACY-001` at PROOF-TARGET rather than closing it.
+**[Iter23 — the orientation obstruction (why "T = golden SFT" is false as stated).** The same certificate records a partial NO-GO that sharpens the target further, using the most basic topological-conjugacy invariant: the periodic-point count. For the toral automorphism `|Fix(T^n)| = |det(T^n − I)|`; for the golden-mean subshift it is `tr(N_τ^n) = Lucas(n)`. These **disagree**: they are equal at odd `n` but differ by *exactly* `2` at even `n` (offsets `[0,2,0,2,0,2,0,2]` for `n=1..8`). A topological conjugacy would force equality at every `n`, so `T` is **not** conjugate to the plain (nonnegative) golden SFT `N_τ`. The offset pattern is the exact signature of `T ∼ −N_τ` as an integer matrix conjugacy. For `T`, the signed matrix `−N_τ` (a signed/`±1` system) is not itself a nonnegative SFT transition matrix, and the naive statement "the toral time-map is the golden SFT" is false as written. The earlier positive target "`T` is topologically conjugate to the **orientation-reversed** golden SFT" must be read with the raw-space NO-GO above. The orientation distinction remains a feature of the map (its determinant is `−1`). The positive replacement is a symbolic factor or boundary-quotient model with the geometric Adler–Weiss partition. The former PROOF-TARGET `D0-TORAL-TIME-MARKOV-CONJUGACY-001` has the NO-GO status recorded above.
 
 **[Toral Markov: Outcome B].** The internal Lucas-Voronoi symbolic construction is closed-negative at the canonical-partition step: a 3-point periodic seed does not canonically determine a Markov partition (Adler-Weiss partitions are non-unique), and the integral conjugate `-M_phi` (negative entry, `!= M_phi`) is not the symbolic SSE (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`, NO-GO). The Markov-rectangle, coding, boundary-quotient, and Williams-SSE owners stay PROOF-TARGET; the exact missing artifact is a canonical seed-determined Markov partition whose nonnegative adjacency matrix is SSE-equivalent to `M_phi`. External Adler-Weiss remains the cited bridge owner, never a core import; ordinary shift equivalence is not sufficient for conjugacy. See `02_REGISTRY/frontier/toral_markov_frontier.csv`.
 
-**[Toral seed-Markov maximality].** The forced dynamical invariants (spectrum, entropy log phi, trace, det) do not determine the Markov partition: distinct admissible nonnegative-integer adjacencies carry the golden Perron data phi -- a 2-rectangle `Mphi=!![1,1;1,0]` (`Mphi^2=Mphi+I`) and a 3-rectangle `A3=!![1,1,0;1,0,0;0,1,0]` (`A3^3=A3^2+A3`, charpoly `x(x^2-x-1)`), plus a same-size relabel `M2!=Mphi` with identical invariants (`D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`, Lean `D0.Geometry.ToralSeedMarkovMaximalityNoGo`). The rectangle count and adjacency are not forced by the seed; a canonical partition requires an external Adler-Weiss/Williams choice (`D0-ADLER-WEISS-PARTITION-OWNER-001`, passport), not a present-core theorem.## 06.31 φ-discrete RG as a typed forgetting step
+**[Toral seed-Markov maximality].** The forced dynamical invariants (spectrum, entropy log phi, trace, det) do not determine the Markov partition: distinct admissible nonnegative-integer adjacencies carry the golden Perron data phi -- a 2-rectangle `Mphi=!![1,1;1,0]` (`Mphi^2=Mphi+I`) and a 3-rectangle `A3=!![1,1,0;1,0,0;0,1,0]` (`A3^3=A3^2+A3`, charpoly `x(x^2-x-1)`), plus a same-size relabel `M2!=Mphi` with identical invariants (`D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`, Lean `D0.Geometry.ToralSeedMarkovMaximalityNoGo`). The rectangle count and adjacency are not forced by the seed; a canonical partition requires an external Adler-Weiss/Williams choice (`D0-ADLER-WEISS-PARTITION-OWNER-001`, passport), not a present-core theorem.
+
+## 06.31 φ-discrete RG as a typed forgetting step
 
 The renormalization bridge is a typed forgetting map over the D0 scale ladder. At level `k`, the comparison scale is
 
@@ -1328,9 +1336,9 @@ c_D0 = 1 discrete evolution step gauge
 eta4 terminal signature
 ```
 
-DSS echoing (critical gravitational collapse) is the log-time recurrence counterpart of finite ordered finite evolution recurrence at a capacity boundary. It is not ordinary smooth evolution; it is discrete self-similar log-periodic readout at the horizon threshold (see Book 07 07.49).
+DSS echoing (critical gravitational collapse) is the log-time recurrence counterpart of finite ordered finite evolution recurrence at a capacity boundary. It is not ordinary smooth evolution; it is discrete self-similar log-periodic readout at the horizon threshold (see BOOK_07 07.49).
 
-Finite horizon capacity saturation is an ordered finite evolution halt: Cost_R(∂) → ∞ for external active extension. The archive quotient renders information inaccessible without deletion (cross-ref Book 07 07.50).
+Finite horizon capacity saturation is an ordered finite evolution halt: Cost_R(∂) → ∞ for external active extension. The archive quotient renders information inaccessible without deletion (cross-ref BOOK_07 07.50).
 
 δ₀ finite readout cut: heat trace scale is internal, not SI time.
 ## 06.37 φ⁵ torus invariant and ordered finite evolution quasicrystal geometry (Phi^5 Torus Invariant)
@@ -1450,7 +1458,7 @@ when \(B_0=0\). The retained component never vanishes in finite time. The contin
 
 ### The tick fraction is inherited, not postulated
 
-The retained fraction \(p=\varphi^{-1}\) is **not** a free parameter of the time layer. It is forced by the Book 01 detector asymmetry: the positive self-return condition \(p+p^2=1\) has the unique admissible root \(p=\varphi^{-1}\), so the per-tick decay law \(A_{t+1}=\varphi^{-1}A_t\) is the temporal image of that primitive. The tick envelope is inherited from the primitive detector, not declared here. Status: FORCED (owner BOOK_01 — \(p+p^2=1\), \(\varphi\)-from-detector; cited, not re-derived). [^b06-49]
+The retained fraction \(p=\varphi^{-1}\) is **not** a free parameter of the time layer. It is forced by the BOOK_01 detector asymmetry: the positive self-return condition \(p+p^2=1\) has the unique admissible root \(p=\varphi^{-1}\), so the per-tick decay law \(A_{t+1}=\varphi^{-1}A_t\) is the temporal image of that primitive. The tick envelope is inherited from the primitive detector, not declared here. Status: FORCED (owner BOOK_01 — \(p+p^2=1\), \(\varphi\)-from-detector; cited, not re-derived). [^b06-49]
 
 Equivalently the per-tick archive increment is \(B_{t+1}=B_t+(1-\varphi^{-1})A_t=B_t+\varphi^{-2}A_t\), which is why the increment coefficient above is exactly \(p^2=\varphi^{-2}\): the two retained-asymmetry channels of \(p+p^2=1\) are the retained share \(p\) and the archived share \(p^2\). Nothing in the time layer is tuned.
 
@@ -1468,7 +1476,7 @@ In a continuum envelope parameter \(s\) (the logarithmic tick coordinate) this i
 R''(s)=(\log\varphi)^2\,e^{s\log\varphi}>0 .
 \]
 
-The active component decays exponentially in finite tick depth; the *relative* archive ratio **accelerates**, because its denominator is the shrinking retained component, not because anything is added externally. This strictly positive second derivative is the time-layer origin of the internal cosmological mechanism that Book 08 carries to the continuum — Book 08 inherits this convexity, it does not re-postulate an acceleration. Status: FORCED (convexity is algebraic in \(\varphi\)); the archive-measure convex-order domination underpinning the Book 08 transfer is discharged by the finite convex-order-domination certificate.
+The active component decays exponentially in finite tick depth; the *relative* archive ratio **accelerates**, because its denominator is the shrinking retained component, not because anything is added externally. This strictly positive second derivative is the time-layer origin of the internal cosmological mechanism that BOOK_08 carries to the continuum — BOOK_08 inherits this convexity, it does not re-postulate an acceleration. Status: FORCED (convexity is algebraic in \(\varphi\)); the archive-measure convex-order domination underpinning the BOOK_08 transfer is discharged by the finite convex-order-domination certificate.
 
 ### Elimination of the shared refinement depth
 
@@ -1687,7 +1695,7 @@ the Galois-balanced trace with sign. One time step reverses orientation, \(\det 
 h_{\mathrm{KS}}=\log|\lambda_{\max}|=\log\varphi .
 \]
 
-Status: FORCED / certified by the finite toral-automorphism Galois-balance certificate; the address defect \(\xi_5=\varphi^{-5}\) of this torus is separately discharged by the finite ξ5 torus-defect certificate. [^b06-52] The entropy comb \(I_f=\log\varphi=h_{\mathrm{KS}}(T)\) is the owner of the Book 09 GW passport target; that ownership is recorded there, not re-derived here.
+Status: FORCED / certified by the finite toral-automorphism Galois-balance certificate; the address defect \(\xi_5=\varphi^{-5}\) of this torus is separately discharged by the finite ξ5 torus-defect certificate. [^b06-52] The entropy comb \(I_f=\log\varphi=h_{\mathrm{KS}}(T)\) is the owner of the BOOK_09 GW passport target; that ownership is recorded there, not re-derived here.
 
 ### Apparent running of constants is a finite-resolution projection artefact
 
@@ -1711,9 +1719,9 @@ where the \(O(\varphi^{-k})\) coefficients are computed from the projection/spec
 
 Status: `LAB-BRIDGE / TABLETOP-PASSPORT-SEED`.
 
-Electron-beam dusty-plasma experiments are admitted as an external bridge for the Book 06 claim that a finite readout medium is active rather than passive. In the bridge dictionary, the electron beam is a directed readout, dust grains are archive-capacity sinks, and the measured plasma channel is co-produced by beam propagation and archive loading. The laboratory fact that dust loading changes beam deposition, density profiles, and plasma-cloud geometry supports the finite-readout principle at the level of an external analogue.
+Electron-beam dusty-plasma experiments are admitted as an external bridge for the BOOK_06 claim that a finite readout medium is active rather than passive. In the bridge dictionary, the electron beam is a directed readout, dust grains are archive-capacity sinks, and the measured plasma channel is co-produced by beam propagation and archive loading. The laboratory fact that dust loading changes beam deposition, density profiles, and plasma-cloud geometry supports the finite-readout principle at the level of an external analogue.
 
-This bridge does not close a core theorem. In particular, the golden mass-loss and acoustic log-φ proposals remain external experimental targets, not Book 06 proofs.
+This bridge does not close a core theorem. In particular, the golden mass-loss and acoustic log-φ proposals remain external experimental targets, not BOOK_06 proofs.
 ## 06.v15 Active standard-language contract
 
 _This section is the active standard-language layer of BOOK_06 and its first-use glossary. Every D0 mnemonic and every compressed metaphor used in this book is a typed abbreviation of the standard object listed below; the only admissible reading direction is the compression rule standard object -> finite D0 operator -> theorem/sector law -> bridge/passport boundary. The corpus-wide crosswalk is the standard-language Rosetta, `02_REGISTRY/VOCABULARY.md`._

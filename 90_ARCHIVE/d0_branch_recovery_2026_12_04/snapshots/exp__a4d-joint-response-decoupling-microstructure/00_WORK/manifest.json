@@ -1,0 +1,106 @@
+{
+  "schema": "d0-work/1",
+  "limits": {
+    "EXPENSIVE": 3,
+    "WORKER": 5,
+    "CONTROL": 2
+  },
+  "legacy_scaffolds": [],
+  "legacy_frontier_markdown_paths": [
+    "02_REGISTRY/frontier/CLOSURE_CONTRACT.md",
+    "02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md",
+    "02_REGISTRY/frontier/FRONTIER_STRATEGY.md",
+    "02_REGISTRY/frontier/REVIEW_REMEDIATION_ROADMAP.md",
+    "02_REGISTRY/frontier/no_go_atlas.md",
+    "02_REGISTRY/frontier/verification_protocol.md"
+  ],
+  "tasks": [
+    {
+      "id": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "class": "CONTROL",
+      "parent": "ROOT",
+      "state": "REVIEW",
+      "affected_claims": [],
+      "exit_condition": "The current resolved-affine research frontier is integrated as a durable program, next EXPENSIVE tasks and Lean WORKER tasks are registered with explicit dependencies/collision fences, stale completed control tracking is retired, and launch-ready workers have isolated execution briefs.",
+      "brief": "00_WORK/tasks/CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE.md"
+    },
+    {
+      "id": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+      "class": "EXPENSIVE",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "state": "BLOCKED",
+      "affected_claims": [
+        "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001"
+      ],
+      "exit_condition": "Prove normalized metric-response decoupling for exact joint-critical sequences including the #232 curved nongauge grid-scale family, with a precise topology and non-tautological source/comparator convention, or give a certified smooth-background joint-critical counterexample with a nonzero normalized response gap.",
+      "brief": "00_WORK/tasks/EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE.md"
+    },
+    {
+      "id": "EXP-A4D-Q0-STATIONARY-SHEET-STRESS",
+      "class": "EXPENSIVE",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001"
+      ],
+      "exit_condition": "On the real conjugate-paired metric path induced by q0(z), prove exact response agreement along a continued connection-stationary sheet or compute the first exact stress/continuation obstruction with the source and comparator pinned; make no global response claim.",
+      "brief": "00_WORK/tasks/EXP-A4D-Q0-STATIONARY-SHEET-STRESS.md"
+    },
+    {
+      "id": "EXP-A4D-RESOLVED-CURVED-STATIONARY-CLOSURE",
+      "class": "EXPENSIVE",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001",
+        "D0-AFFINE-CARTAN-PATH-CLOSURE-001"
+      ],
+      "exit_condition": "Either exactify a nondegenerate curved stationary witness for the selected four-channel full-affine family, or prove a precisely scoped no-go for the declared carrier; numerical E(2) scouts are not terminal.",
+      "brief": "00_WORK/tasks/EXP-A4D-RESOLVED-CURVED-STATIONARY-CLOSURE.md"
+    },
+    {
+      "id": "WRK-A4D-JOINT-DIAGONAL-INVISIBLE-GERM",
+      "class": "WORKER",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001"
+      ],
+      "exit_condition": "Compute the first nonzero joint reduced E_K/E_Q germ on the diagonal four-dimensional source-invisible sector and certify whether the joint vacuum zero is isolated or supports a nontrivial curved germ.",
+      "brief": "00_WORK/tasks/WRK-A4D-JOINT-DIAGONAL-INVISIBLE-GERM.md"
+    },
+    {
+      "id": "WRK-A4D-METRIC-ONLY-SEED-SYMBOL-RELATION",
+      "class": "WORKER",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001"
+      ],
+      "exit_condition": "On the same conjugate-paired L=4 real metric-amplitude carrier used by #262, compare the exact two-dimensional metric-only kernel with the realified E_eta/E_sp response symbols and certify the exact intersection/kernel/image relation, without identifying an amplitude plane with an operator span by dimension alone.",
+      "brief": "00_WORK/tasks/WRK-A4D-METRIC-ONLY-SEED-SYMBOL-RELATION.md"
+    },
+    {
+      "id": "WRK-A4D-ELIN-ESP-EXECUTABLE-OWNER",
+      "class": "WORKER",
+      "state": "PLANNED",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "affected_claims": [
+        "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001"
+      ],
+      "exit_condition": "Independently reconstruct the finite signature-preserving signed-hypercubic degree-two metric-response constrained space from the E-LIN axioms, certify dimension 2, identify the E_eta ray, and publish a normalized executable coefficient/symbol owner for the complementary E_sp ray without using #262 data as an input.",
+      "brief": "00_WORK/tasks/WRK-A4D-ELIN-ESP-EXECUTABLE-OWNER.md"
+    },
+    {
+      "id": "WRK-A4D-Y-SLOW-JOINT-CONTINUATION",
+      "class": "WORKER",
+      "parent": "CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001"
+      ],
+      "exit_condition": "On the pinned #232 Y microstructure and #241/#259 valued slow background, continue the connection-stationary lift through the next unresolved order and certify whether the corrected metric response preserves the h^2 z factor (hence normalized O(h) at z=h) or develops an exact Fredholm/resonant obstruction with a named first nonzero coefficient.",
+      "brief": "00_WORK/tasks/WRK-A4D-Y-SLOW-JOINT-CONTINUATION.md"
+    }
+  ]
+}
