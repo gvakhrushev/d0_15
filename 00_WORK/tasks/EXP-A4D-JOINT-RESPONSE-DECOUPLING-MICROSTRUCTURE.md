@@ -19,6 +19,17 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Global priority for the physical source
+
+Draft #334 at 7547379d, constitutive / native-programme-v1, C and D.
+[Strategy and proof, section 7ho](../../02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md).
+Derive the complete price variation and its independent equations on one
+admitted H.1 execution. Separate realizable competitors from variations of
+the stationarity equations. Test compensated pairs with the original
+memory and price or bound the full CD13 residual directly. The coupled
+classification is conditional. Physical binding and recovery remain open.
+GR_closed=false.
+
 ## Two fresh controls remove the baseline readiness derivative
 
 Draft #334 at 1378d94c, constitutive / native-programme-v1, C. Balance the failed branches of the A90 readout with two independent golden controls. All four readiness mass derivatives vanish at the fair base on the registered price and passive return. Recover the two strip responses with the mean of the two actual readiness factors and a relative estimate even for unequal factors. The conditional signal, physical price, choice of service and refinement require independent control. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/READY_BALANCE_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_ready_balance.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/ready_balance_result.json)

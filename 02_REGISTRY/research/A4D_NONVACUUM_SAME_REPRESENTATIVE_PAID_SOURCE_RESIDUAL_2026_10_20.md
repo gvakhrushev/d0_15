@@ -194183,3 +194183,15 @@ On the guarded LIVE carrier two positive test valuations of one intermediate sta
 ## 7hn. Golden finite descriptor secants
 
 For the stated L=4 two-component Fourier material catalogue, a single reversible word on independent canonical births gives descriptor levels p² and p²+p^(N+1), preserving the programme and source bits. Two independently regenerated material legs yield two exact nonzero finite secants with the stated (+---) signature. For 32 descriptor seeds and appropriately increasing finite factory caps, the conditional seed-only success probability stays above 3(1−p^40)/4. This does not provide the remaining Fourier/geometry banks, full paid clock, physical descriptor source, the true gain or uniform lifted error after division by the shrinking step. [Golden descriptor secants and scope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/NATIVE_GOLDEN_DESCRIPTOR_SECANTS_RU.md). GR remains open.
+
+## 7ho. Physical dynamics and the complete coupled source
+
+12 December 2026, existing Draft #334, constitutive, native-programme-v1.
+[Strategy and proof](D0_GR_PHYSICAL_DYNAMICS_RU.md) treats the full price
+on one execution. Arbitrarily large blocks of both signs at every regular
+Einstein-two-CAR solution constrain the minimum interpretation under actual
+competitor lifts. Invariance of compensated pairs of variations, subject to
+the stated gluing, symmetry and regularity hypotheses, yields a conditional
+joint field classification. Physical Cost minus Info, independent rows,
+calibration and effective recovery still require the same-history proof.
+The correction in section 7fu stands. GR_closed=false.
