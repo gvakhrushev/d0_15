@@ -1,0 +1,51 @@
+{
+  "GR_closed": false,
+  "descent_zero_D_per_abs_angle_gt": "0.07",
+  "draft_input": "84ae7a98122b41b2945ed9cd00005d95e608600a",
+  "either_control_task_forced": false,
+  "free_registered_signed_gap_constant_work": 0,
+  "monomial": {
+    "control_minima": {
+      "-1028": {
+        "registered_k_zero_D": -21,
+        "spectral_k": -27
+      },
+      "1028": {
+        "registered_k_zero_D": 19,
+        "spectral_k": 25
+      }
+    },
+    "future": {
+      "distinct_competitors": 39,
+      "from_reference_error_gt": "0.00004",
+      "rotation_bound": 16,
+      "to_reference_error_gt": "0.000006"
+    },
+    "minimum_event_gap_gt": "0.00073884738",
+    "mirror_full_J_with_heat_and_optional_work": [
+      "-3.17886e-13",
+      "-3.17884e-13"
+    ],
+    "reference_gap_gt": "0.01235300928",
+    "registered_gap_zero_D_gt": "0.012",
+    "registered_penalty_at_spectral_choice_unit_D_gt": 1,
+    "reported_change_minus3_lt": "-0.012",
+    "spectral_gap_gt": "1e-13"
+  },
+  "null_stratum": {
+    "assembled_parity": {
+      "coframes": 16,
+      "link_occurrences": 144,
+      "requires_paired_weights_and_complete_stencils": true,
+      "scalar_masks": 2
+    },
+    "geometry_02_slope_k2_1_over_8": "-4",
+    "matter_slope_before_kappa_over_rho": "1/4",
+    "mesh_L": 4,
+    "original_jet_and_surrogate_checked": true,
+    "step_u00": "1/32",
+    "weights": "symbolic"
+  },
+  "pilot": "e9cb61f5be6c67919282c2392d57d5ca57f393dc",
+  "settings": 40
+}
