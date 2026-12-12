@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## The price of the modal history under a bounded range of paid work
+
+Draft #334 at 966f84c1, constitutive / native-programme-v1, B–D. Compare the minimum realized action with mean action and the normalization on the same physical prefixes. Bound all compatible tables by the range of their charges above actual 0/10 records. Prove sharp thresholds, challenge each with a reachable pair and transfer the result to the independent preparation equations. The physical price, archive admission, other free inputs and uniform refinement are open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/HISTORY_CAPACITY_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_history_capacity.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/history_capacity_result.json)
+
 ## Exact mask reset with one retained qubit per independent input
 
 Draft #334 at 33a4afe4, constitutive / native-programme-v1, conditions C and D. Apply the native A88 controlled phase to recover all mask sources and both working lines on every leaf. Check the same determinant, transferred payments and common residual dimension over multiple settings. Preserving one existing archive line per input is an explicit assumption. Complete pricing, physical admission and joint refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/MASK_RETURN_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_mask_return.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/mask_return_result.json)
