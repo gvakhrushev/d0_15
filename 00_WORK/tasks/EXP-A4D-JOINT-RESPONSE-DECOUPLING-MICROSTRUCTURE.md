@@ -13,6 +13,14 @@ Assembly: `EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE`
 Assembly-Carrier: `native-programme-v1`
 Assembly-Slot: `constitutive`
 
+## 12 December 2026 — retaining the original column while bounding maker work
+
+Existing Draft #334, native realization for constitutive / native-programme-v1. Input e049fde3281797ca03250b93d7eb43dda43e212c, pilot e9cb61f5be6c67919282c2392d57d5ca57f393dc. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/PASSIVE_TAG_RU.md) · [Replay](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_passive_tag.py) · [Bounds](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/passive_tag_result.json)
+
+Apply A88 parity preparation to the active inputs of the complete A91 word. A retained rotated copy selects the original column in the passive contraction while the reduced input approaches the trace state. Bound both passes, the A79 archive, clock and local information in differences of absolute prices. An explicit A91 joint tariff reverses the sign. Distributed copies handle any fixed extra support on preparation wires. On known dyadic A87 names the address-balanced A88 compiler gives a simultaneous normalized central-secant estimate for the 42 rows with the dual norm and a supplied right lift. Keeping one extra preparation bit in the same archive restores a uniform positive angular response of the joint length minus CQ entropy, even as the marginal output response tends to zero. Test a mixed face on all dirty columns and the two A90 material responses and sum on three profiles.
+
+This changes the preparation and the unconditional recorded law. The physical identification in C, actual common A90 word and gain, shared future tests, independent upstream equations and refinement in CD13 remain open. No change to claims or lifecycle. GR_closed=false.
+
 ## 12 December 2026 — transfer test on the existing A90 registered material history
 
 Existing Draft #334, native realization and full-source composition for constitutive / native-programme-v1. Base ff0c9804c409138b7769f81166c7487238460545, pilot e9cb61f5be6c67919282c2392d57d5ca57f393dc. [Derivation and scope](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/A90_TRANSFER_RU.md) · [Replay](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_a90_transfer.py) · [Receipt](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/a90_transfer_result.json). Write paths are these three files, this brief and the existing GR evidence index.

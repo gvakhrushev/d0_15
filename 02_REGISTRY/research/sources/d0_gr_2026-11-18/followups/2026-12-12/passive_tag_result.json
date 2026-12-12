@@ -1,0 +1,108 @@
+{
+  "GR_closed": false,
+  "columns": {
+    "early_columns": 8,
+    "exact_field": "Q(sqrt(p))",
+    "logs_per_column": 8,
+    "native_marker_columns": 64,
+    "omitting_tag_turn_changes_return": true
+  },
+  "distributed": {
+    "allowed_extra_wires_per_charge": 3,
+    "copies_per_group": 4,
+    "groups_per_bit": 4,
+    "n": 54,
+    "price_gap_with_optional_record_term": [
+      "6.87e-22",
+      "6.88e-22"
+    ]
+  },
+  "draft_input": "e049fde3281797ca03250b93d7eb43dda43e212c",
+  "dyadic": {
+    "active_signal_bits": 2,
+    "all42_scope": "analytic central secants on the A87 stratum only",
+    "marked_overlap": "p^3",
+    "mixed_face_columns_with_borrow": 512,
+    "sine_lower": "3/4"
+  },
+  "geometric": {
+    "applies_if_balanced_prepared_word_exists": true,
+    "full_A90_tape_built": false,
+    "relative_J_secant_error_lt": "3e-29",
+    "row_enclosures_0_1_sum": {
+      "AA": [
+        [
+          "0.9686611078",
+          "0.9686611079"
+        ],
+        [
+          "0.1773222156",
+          "0.1773222157"
+        ],
+        [
+          "1.1459833235",
+          "1.1459833236"
+        ]
+      ],
+      "AB": [
+        [
+          "0.9686611078",
+          "0.9686611079"
+        ],
+        [
+          "0.2823222156",
+          "0.2823222157"
+        ],
+        [
+          "1.2509833235",
+          "1.2509833236"
+        ]
+      ],
+      "BB": [
+        [
+          "0.8286611078",
+          "0.8286611079"
+        ],
+        [
+          "0.2823222156",
+          "0.2823222157"
+        ],
+        [
+          "1.1109833235",
+          "1.1109833236"
+        ]
+      ]
+    }
+  },
+  "joint_record": {
+    "CQ_slope_gt": "0.01",
+    "archived_bits": 2,
+    "extra_births": 7,
+    "extra_square_stages": 26,
+    "fixed_0_10_root_price_slope_gt": "0.01",
+    "q_conditional_between": [
+      "0.505",
+      "0.70"
+    ]
+  },
+  "main": "e9cb61f5be6c67919282c2392d57d5ca57f393dc",
+  "physical_price_selected": false,
+  "small": {
+    "J_negative_turn_minus_positive_turn": [
+      "1.80235034e-16",
+      "1.80235036e-16"
+    ],
+    "extra_vertex_entropy_bound_lt": "3.5e-23",
+    "heat_bound_lt": "1e-50",
+    "joint_gap_gt": ".0688",
+    "joint_tariff_reverses_sign": true,
+    "late_stages": 146,
+    "n": 44,
+    "price_gap_with_optional_record_term": [
+      "1.80235034e-16",
+      "1.80235036e-16"
+    ],
+    "record_bound_lt": "5.5e-27",
+    "work_bound_lt": "1.14e-25"
+  }
+}
