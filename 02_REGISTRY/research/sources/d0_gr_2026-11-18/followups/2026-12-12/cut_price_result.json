@@ -50,7 +50,7 @@
       10,
       5
     ],
-    "odd_given_low_bit": [
+    "next_bit_given_low_bit": [
       [
         "0.02656167789",
         "0.02656219373"

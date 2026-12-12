@@ -9,7 +9,7 @@ import check_count_heads as heads
 from check_count_heads import joint, I, one, N, fp, b, check, log, entropy, band, prior
 
 for name, pin in {
-    'COUNT_HEADS_RU.md':'8ef1c5c842c74b49d06b1778bfe66bcc231e42c2',
+    'COUNT_HEADS_RU.md':'3b49cb4c1346e0431d486f30116512297fe2891d',
     'check_count_heads.py':'cf7bdb7e7a63b741d03d76b20b7967a4572dd50a',
     '../../../../A4D_RETAINED_HISTORY_READOUT_AND_NORMALIZER.md':
         'efe9023de8f9b06fc69dbafd88eeb71962524fcf',
@@ -112,7 +112,7 @@ def count():
               'no fixed integer prices cancel the field contrast')
         changes[str(k)] = dict(least_change_at_11_14=endpoints(winner,19),
                                change_at_10_5=endpoints(deltas[10,5],19))
-    return dict(odd_given_low_bit=[endpoints(t,11) for t in ts],
+    return dict(next_bit_given_low_bit=[endpoints(t,11) for t in ts],
                 integer_ranges=[[s.start,s.stop-1] for s in sets],
                 checks=len(gaps)+1,nearest=[10,5],distance=endpoints(best,11),
                 changes=changes)

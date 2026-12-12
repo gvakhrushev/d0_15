@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Memory for a likelihood comparison and for the sign of the response
+
+Draft #334 at c5f668e7, constitutive / native-programme-v1, B–D. Count the distinct likelihood ratios. Evaluate a shorter actual NC1 record by exact cyclic convolution with outward bounds. Eight low bits suffice for the modal and mean signs on the fixed pair. Seven fail the particular variance bound. This does not establish minimal physical work, a compulsory record or a uniform limit. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/COUNT_CAPACITY_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_count_capacity.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/count_capacity_result.json)
+
 ## Termination prices on two actual horizons
 
 Draft #334 at a1861f4c, constitutive / native-programme-v1, B–D. Derive the termination correction from prefix prices, test the first two measured count bits without logical regrouping and quantify its field contrast. With full regrouping and consistent prefix gains, extend the sharp fourteen-run limit to history-dependent integer billing. These are conditional restrictions on available cuts. The native termination law, physical source and refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/CUT_PRICE_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_cut_price.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/cut_price_result.json)
