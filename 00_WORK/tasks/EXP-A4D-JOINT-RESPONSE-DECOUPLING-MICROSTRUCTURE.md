@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Signed comparisons of order on a single field preparation
+
+Draft #334 at a0c0b2a3, constitutive / native-programme-v1, B–D. Replace the free common rotation with fixed central signs on parity tests. Establish a twelve-letter phase minimum, determine the minimal signed multiplicities and carry one common coherent input through the record and clock. Control both sources under common charges with a total-variation estimate. Reversing an unoriented test costs as many letters and negates the leading response. The signed task, remaining work and physical refinement still require admission. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/ORDER_SOURCE_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_order_source.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/order_source_result.json)
+
 ## Memory for a likelihood comparison and for the sign of the response
 
 Draft #334 at c5f668e7, constitutive / native-programme-v1, B–D. Count the distinct likelihood ratios. Evaluate a shorter actual NC1 record by exact cyclic convolution with outward bounds. Eight low bits suffice for the modal and mean signs on the fixed pair. Seven fail the particular variance bound. This does not establish minimal physical work, a compulsory record or a uniform limit. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/COUNT_CAPACITY_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_count_capacity.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/count_capacity_result.json)
