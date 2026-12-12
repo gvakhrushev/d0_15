@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Joint billing and the field response of a minimal record
+
+Draft #334 at 609f5932, constitutive / native-programme-v1, B–D. Bound the unknown normalizer for arbitrary common joint prices. One fixed reading order exposing two counts suffices to preserve the two response signs for the specified pair. Give integer examples, quantify the limit on repetition and evaluate the product RC3 and heat errors. The controller reverses the orientation. Admission of this reading order, payment outside the record, changes of horizon and physical refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/JOINT_HISTORY_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_joint_history.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/joint_history_result.json)
+
 ## Compatibility with all questions about the same measured journal
 
 Draft #334 at 75e94cf4, constitutive / native-programme-v1, B–D. Require nonnegative conditional gains with a fixed individual total under all logical binary questions. Characterize the full finite event algebra. Check chronological prices, find the last feasible length for independent launches billed one at a time, and evaluate the modal response on a nonzero physical pair. The actual right to regroup, joint pricing, other inputs and physical refinement remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/EVENT_ORDER_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_event_order.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/event_order_result.json)

@@ -1,0 +1,91 @@
+{
+  "GR_closed": false,
+  "draft_input": "609f5932cfadb3905abaa15aa90463a50e1a1dd9",
+  "fixed_clock": {
+    "J_pair_upper": "10^(-327680)",
+    "heat_pair_upper": "1e-68",
+    "leaf_rank": "8^(N+1)",
+    "one_h_upper": "1e-5",
+    "root_rank": 8
+  },
+  "integer_example": {
+    "maximum_increment_total": 2561850,
+    "minimum_increment_total": 0,
+    "numerator": 20494805,
+    "range_K_upper": "1.451",
+    "resolution": 1048576
+  },
+  "k_minus27": {
+    "KL_exclusion_from_N": 100000000000000000,
+    "KL_sum_per_run_nats": [
+      "0.00000000000000008526215",
+      "0.00000000000000008526218"
+    ],
+    "abs_T_change_per_run_below": "8e-11",
+    "abs_log_odds_change_nats": [
+      "0.000000150405653078",
+      "0.000000150405653081"
+    ],
+    "active_rare": [
+      "0.00188807244556824149",
+      "0.00188807244556824152"
+    ],
+    "count_order_T_bound": [
+      "0.000000000437060433",
+      "0.000000000437060436"
+    ],
+    "count_order_depth": 34,
+    "joint_mean_change_per_run": [
+      "-0.0000000037682574",
+      "-0.0000000036183467"
+    ],
+    "joint_modal_change_per_run": [
+      "-0.0000000006650840",
+      "-0.0000000005151732"
+    ],
+    "no_identical_table_from_N": 45000000
+  },
+  "k_plus25": {
+    "KL_exclusion_from_N": 100000000000000000,
+    "KL_sum_per_run_nats": [
+      "0.00000000000000008526217",
+      "0.00000000000000008526220"
+    ],
+    "abs_T_change_per_run_below": "8e-11",
+    "abs_log_odds_change_nats": [
+      "0.000000150405650025",
+      "0.000000150405650028"
+    ],
+    "active_rare": [
+      "0.00188807408185001091",
+      "0.00188807408185001094"
+    ],
+    "count_order_T_bound": [
+      "0.000000000437060509",
+      "0.000000000437060512"
+    ],
+    "count_order_depth": 34,
+    "joint_mean_change_per_run": [
+      "0.0000000036183473",
+      "0.0000000037682581"
+    ],
+    "joint_modal_change_per_run": [
+      "0.0000000005151733",
+      "0.0000000006650841"
+    ],
+    "no_identical_table_from_N": 45000000
+  },
+  "normalized_center_T_slopes": {
+    "0": [
+      "-0.000085263277174695",
+      "-0.000085263277174692"
+    ],
+    "21670": [
+      "0.002271582546312020",
+      "0.002271582546312023"
+    ]
+  },
+  "physical_pricing_forced": false,
+  "product_runs": 65536,
+  "signed_G_shift": 1378591624
+}
