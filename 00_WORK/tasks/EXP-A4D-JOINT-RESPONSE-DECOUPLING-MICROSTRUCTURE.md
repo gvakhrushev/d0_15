@@ -19,6 +19,17 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Determine which transitions carry the physical action
+
+Draft #334 at de6c678b, constitutive / native-programme-v1, B–D.
+[Section 7hu](../../02_REGISTRY/research/D0_GR_ARCHIVE_ACTION_RU.md)
+uses the existing first-repeat archive. HU11 transfers all rows under
+the stated conditions on mean work. HU12 shows where history access
+matters. HU13 tests a path-level reading of the transition floor.
+Establish the physical carrier and aggregation before using either
+price, including the complete controller and clock. Section 7fu stands.
+GR_closed=false.
+
 ## Compare complete executions at their actual scale
 
 Draft #334 at 3fd2f434, constitutive / native-programme-v1, C and D.

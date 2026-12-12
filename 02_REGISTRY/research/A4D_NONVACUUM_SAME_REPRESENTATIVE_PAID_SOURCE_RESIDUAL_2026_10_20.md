@@ -194254,3 +194254,15 @@ HT8 applies to absolute branch weights of the whole graph at fixed
 layout. HT9–10 show why a minimum description need not pay for the
 execution. The actual Book history law, its physical comparisons and
 the joint refinement remain open. Section 7fu stands. GR_closed=false.
+
+## 7hu. Which past records can affect the full action
+
+[Proof and replay](D0_GR_ARCHIVE_ACTION_RU.md), input de6c678b.
+On the 7fy archive, HU1–6 separate the growth of total work from its
+first variation. HU7–11 transfer the full mean gradient for payments
+depending on sublinearly many specified words with controlled direct
+changes. HU12 reverses its sign using a linear prefix. HU13 excludes
+one direct transfer of the transition floor to coherent matrix paths
+even for typical stopped histories under the stated residual bounds.
+Physical selection of the price and actual joint refinement are open.
+The section 7fu correction stands. GR_closed=false.
