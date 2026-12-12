@@ -13,6 +13,14 @@ Assembly: `EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE`
 Assembly-Carrier: `native-programme-v1`
 Assembly-Slot: `constitutive`
 
+## 12 December 2026 — one raw access, paired A91 source and an absolute four-bit test
+
+Existing Draft #334, native realization, native-programme-v1 / constitutive. Base 31eca1e2ed8bc5247bc52f3898330babf31e19b9, pilot e9cb61f5be6c67919282c2392d57d5ca57f393dc. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/PAIRED_RU.md) · [Replay](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_paired.py) · [Receipt](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/paired_result.json). Write paths are these three files, this brief and the existing GR evidence index.
+
+Apply the A88 matched CX permutations and deterministic near-tracial preparation to A79 and A91 at the prepared early cut. The full archive needs one raw contact per independently readable input in the specified grammar. A parity-controlled five-bit marker keeps all failed outcomes and has a strictly positive calibrated J response. At fixed field the paired work bound uses actual addressed local Hermitian charges, including SourceI and the inverse. For the absolute CD10–CD13 source, reduce the added local work to raw single-wire and service observables plus a bounded operator remainder. Account for the common forward and dephased reverse price separately. The smallest checks use all eight logs, the physical source and inverse, and a hostile joint tariff. A separate four-bit execution compares absolute H + J + local work without a reference subtraction. Removing one record breaks the dephasing transport.
+
+The A90 application still needs the absolute common and marginal derivatives, the true Book03 valuation and its physical access model, internal equations, actual gain and dual physical norm with right lift on refinement. The finite permutation comparison does not establish a geometry supplier, compulsory relative valuation or physical closure. GR_closed=false.
+
 ## 12 December 2026 — structural minimum and the remaining physical response of A91
 
 Existing Draft #334, native realization and full-source comparison on native-programme-v1 / constitutive. Base fdb4565363c57cd23b0ee22e9bafdd7f5f3e973e, pilot e9cb61f5be6c67919282c2392d57d5ca57f393dc. [Proof and scope](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/MINIMUM_RU.md) · [Read-only check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_minimum.py) · [Receipt](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/minimum_result.json). Write paths are this existing brief, the GR evidence index and that proof, check and receipt.

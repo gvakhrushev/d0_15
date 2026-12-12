@@ -1,0 +1,80 @@
+{
+  "GR_closed": false,
+  "absolute_Book03_action_selected": false,
+  "absolute_fixture": {
+    "Q0": "w1*w0",
+    "Q1": "w1*w0^2",
+    "absolute_contrast_H_J_work_0_minus_1": [
+      "3.32086e-18",
+      "3.32089e-18"
+    ],
+    "changed_if_D_omitted": true,
+    "heat_upper": "1e-60",
+    "is_A90_geometry": false,
+    "raw_dephasing_matrix_units": 256,
+    "seeds_per_parity": 40,
+    "unit_width_local_work_only": true,
+    "work_and_heat_relative_upper": "1e-6",
+    "work_upper": [
+      "2.83e-24",
+      "2.84e-24"
+    ]
+  },
+  "base": "31eca1e2ed8bc5247bc52f3898330babf31e19b9",
+  "fixture": {
+    "A": [
+      "0.2434",
+      "0.2435"
+    ],
+    "B": [
+      "0.0346",
+      "0.0347"
+    ],
+    "delta": [
+      "2.68e-23",
+      "2.69e-23"
+    ],
+    "difference_of_paired_J_plus_H_plus_local_work": [
+      "2.5390e-16",
+      "2.5394e-16"
+    ],
+    "extra_births": 112,
+    "extra_square_stages": 456,
+    "joint_five_control_tariff_difference": [
+      "0.137",
+      "0.139"
+    ],
+    "min_gain_lower_bound": [
+      "4.13e-16",
+      "4.14e-16"
+    ],
+    "per_pair_abs_heat_upper": "1e-100",
+    "per_pair_unit_width_work_bound": [
+      "8.00e-21",
+      "8.02e-21"
+    ],
+    "seeds_per_parity": 36
+  },
+  "marker_G_CX_SourceI_external_CX": [
+    64,
+    160,
+    64,
+    6
+  ],
+  "paired_subtraction_compulsory": false,
+  "pilot": "e9cb61f5be6c67919282c2392d57d5ca57f393dc",
+  "switch": {
+    "P_TV": "0",
+    "Q_TV_given_d": "delta*d",
+    "guard_columns": 64,
+    "share_TV_given_d1_X_Y_XY_T_XT_YT_XYT": [
+      "0",
+      "0",
+      "0",
+      "delta^2",
+      "delta",
+      "delta",
+      "1"
+    ]
+  }
+}
