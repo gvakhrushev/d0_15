@@ -87,6 +87,20 @@
   },
   "main": "e9cb61f5be6c67919282c2392d57d5ca57f393dc",
   "physical_price_selected": false,
+  "registered": {
+    "CQ_plus_J_angular_slope_gt": "0.01",
+    "N_after_registration": 32,
+    "old_rank": 8,
+    "positive_records": 4,
+    "raw_J_angular_slope_between": [
+      "2e-13",
+      "2e-10"
+    ],
+    "retained_leaf_rank": 32,
+    "unnormalized_gram_rejected": true,
+    "unscaled_heat_pair_lt": "1e-68",
+    "with_equality_tariff_slope_lt": "-0.02"
+  },
   "small": {
     "J_negative_turn_minus_positive_turn": [
       "1.80235034e-16",

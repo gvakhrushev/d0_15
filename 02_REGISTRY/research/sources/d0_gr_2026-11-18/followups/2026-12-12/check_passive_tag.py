@@ -151,6 +151,85 @@ def joint_record():
             "extra_births": 7, "extra_square_stages": 26}
 
 
+def registered():
+    # The two actual CX,G,CX instruments are on the two A79 sharp
+    # heads. The tails and the full four conditional ranges are kept.
+    fk = prior.native.GOLDEN_FIELD
+    a, p = map(fk.from_sympy, (prior.native.A, prior.native.P))
+    one, zero = fk.one, fk.zero
+    cols = [(a, p), (-p, a)]
+    v = cols[0]
+    w = [(one+p**(3*N))/2, (one-p**(3*N))/2]
+
+    def dot(x, y):
+        return x[0]*y[0]+x[1]*y[1]
+
+    def turn(x):
+        return (a*x[0]-p*x[1], p*x[0]+a*x[1])
+
+    bank = []
+    for bit in (0, 1):
+        def cx(x):
+            return x[::-1] if bit else x
+        tail = cx(turn(cx(v)))
+        check(dot(tail, tail) == one and dot(v, tail) == a, "literal NC1")
+        check(not bit or tail == (one, zero), "dark 11")
+        # A79 sharp head plus five t and one u, then its NC1 tail.
+        t, u = turn(cx(v)), cx(turn(cx(turn(v))))
+        bank.append(v[bit]*dot(v, t)**5*dot(v, u)*dot(v, tail))
+    check(bank == [a*p**6]*2, "both registered archive slots")
+    c = dot(v, turn(turn(v)))
+    check(c == p**3, "probe")
+    for power in (10, 1038):
+        rot = list(cols)
+        for _ in range(power):
+            rot = [turn(x) for x in rot]
+        q = p**3+p**2*rot[0][1]**2
+        u = p**2+(w[0]*p**2+w[1]*p)*(rot[0][1]**2-p**2)
+        mass, amp = {}, {}
+        for x, y in product(range(2), repeat=2):
+            m, b = zero, zero
+            for i, control in product(range(2), repeat=2):
+                # H parity i, T parity x, H control, actual T archive y.
+                basis = rot if control else cols
+                forward = cols[i][control]*basis[x][y]
+                reverse = v[control]*basis[0][y]
+                m += w[i]*w[x]*forward**2
+                b += w[i]*w[x]*dot(v, cols[i])*dot(v, cols[x])*forward*reverse
+            mass[x, y] = m
+            amp[x, y] = b*bank[x]*bank[y]*(c if y else one)
+            check(m == w[x]*(u if x != y else one-u), "actual leaf mass")
+            expected = p**13*w[0]**2*(one-q if not y else c*q)
+            check(amp[x, y] == (zero if x else expected), "unnormalized return")
+        check(sum(mass.values(), zero) == one, "all paid leaves")
+        gram = sum((amp[j]**2/mass[j] for j in mass), zero)
+        exact = p**26*w[0]**3*((one-q)**2/(one-u)+c**2*q**2/u)
+        check(gram == exact and gram != sum((t*t for t in amp.values()), zero),
+              "RC3 must normalize every nonzero column")
+    # Uniform analytic bounds on [1,1.1], with r=8 and n>=2.
+    p = (I(5).sqrt()-1)/2
+    s_hi = sum((-1)**i*F(11, 10)**(2*i+1)/factorial(2*i+1) for i in range(3))
+    check(s_hi**2 < F(".80") and (p.hi**2+F(".80"))/2 < F(".60"), "u upper")
+    check(F(".76") < 2*p.lo**2 and 2*p.hi**2 < F(".77") and p.hi**6 < F(".056"),
+          "slope constants")
+    bracket = F(".625")-F(".76")+F(".056")*F(".77")
+    check(bracket*F(".75") < -F(".06"), "strict RC3 orientation")
+    lo = Z*p.lo**26*F(".06")
+    hi = 8*Z*p.hi**26*4/(1-Z)
+    check(lo > F("2e-13") and hi < F("2e-10"), "raw rank-eight J")
+    check(8*Z*p.hi**26*(60/(1-Z)+16*Z/(1-Z)**2) < F("1e-8"), "second derivative")
+    check(F(3, 2)**7*p.hi**6 < 1, "log_phi(3/2)")
+    check((F(".056")+F(6, 7)-1)*F(".28")+hi < -F(".02"), "equality tariff")
+    beta = F(4, 5)
+    heat = 132*2*(beta/11)**32/(F(3, 4)*359*factorial(32)*(1-beta/(11*33)))
+    check(heat < F("1e-68"), "both Hodge degrees")
+    return {"old_rank": 8, "retained_leaf_rank": 32, "positive_records": 4,
+            "raw_J_angular_slope_between": ["2e-13", "2e-10"],
+            "CQ_plus_J_angular_slope_gt": "0.01", "with_equality_tariff_slope_lt": "-0.02",
+            "unscaled_heat_pair_lt": "1e-68", "N_after_registration": 32,
+            "unnormalized_gram_rejected": True}
+
+
 def columns():
     # Real native algebra. Never take a floating difference of two near-unit determinants.
     prior.native_check(prior.DIRECT[0], False)
@@ -377,5 +456,5 @@ if __name__ == "__main__":
     print(json.dumps({"draft_input": OWNER, "main": transfer.MAIN, "columns": columns(),
                       "small": small(), "distributed": distributed(), "dyadic": dyadic(root),
                       "joint_record": joint_record(), "geometric": inputs,
-                      "physical_price_selected": False,
+                      "registered": registered(), "physical_price_selected": False,
                       "GR_closed": False}, indent=2, sort_keys=True))
