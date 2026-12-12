@@ -19,6 +19,21 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Resolve the cost of coherent work before reading out a history
+
+Draft #334 at f0434ae8, constitutive / native-programme-v1, B–D.
+[Section 7hv](../../02_REGISTRY/research/D0_GR_HISTORY_KERNEL_RU.md)
+relates the full minimum to the physical source by comparing a bank
+with series of retained canonical bits. HV19–22 require an increasing
+number of distinguishable transitions per fresh H.1 report on one
+side of a resolving off-shell pair, even over implementations.
+Determine whether the actual charge is incurred on those states,
+including the prepayment and end of the unused continuation, or on
+classes after composition with memory. Test HV22 in the former case
+and the full response in the latter. Use HV12 only with the resulting
+physical gain, preparation and clock equations. The additional fork
+requires its own admission. The 7fu correction stands. GR_closed=false.
+
 ## Determine which transitions carry the physical action
 
 Draft #334 at de6c678b, constitutive / native-programme-v1, B–D.

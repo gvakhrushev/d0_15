@@ -194266,3 +194266,19 @@ one direct transfer of the transition floor to coherent matrix paths
 even for typical stopped histories under the stated residual bounds.
 Physical selection of the price and actual joint refinement are open.
 The section 7fu correction stands. GR_closed=false.
+
+## 7hv. How resolving a field changes the minimum cost of its history
+
+[Proof, main comparison and replay](D0_GR_HISTORY_KERNEL_RU.md), input f0434ae8.
+HV1–5 identify a dense ambiguity of the direct transition-weight
+substitution on physically identical boundaries. HV8–13 give a conditional
+full-source transfer and test it against the observed stopping law.
+HV14–18 bracket the minimum on a paid fork using canonical flag series.
+HV19–22 give an implementation-independent lower bound in the fresh
+coherent grammar on the distinguishable work of one endpoint of an
+off-shell field comparison. With a charge per such transition, bounded
+record credit and bounded competing cost per flag, the group containing
+the most probable history loses the price comparison at fine resolution.
+Assignment of the physical charges, compensation on a common preparation,
+admission of the fork and full joint recovery remain open. Section 7fu
+stands. GR_closed=false.
