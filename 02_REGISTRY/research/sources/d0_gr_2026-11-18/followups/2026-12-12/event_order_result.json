@@ -1,0 +1,111 @@
+{
+  "GR_closed": false,
+  "bounds": {
+    "mean": {
+      "center_worst": [
+        "0.5387425178049377",
+        "0.5387425178049380"
+      ],
+      "last_safe": 21,
+      "next": [
+        "-0.4593694089313533",
+        "-0.4593694089313530"
+      ]
+    },
+    "modal": {
+      "center_worst": [
+        "0.0241850896407351",
+        "0.0241850896407354"
+      ],
+      "last_safe": 27,
+      "next": [
+        "-0.9739268370955558",
+        "-0.9739268370955555"
+      ]
+    },
+    "pressure": {
+      "center_worst": [
+        "0.0670821247100245",
+        "0.0670821247100248"
+      ],
+      "last_safe": 28,
+      "next": [
+        "-0.9310298020262664",
+        "-0.9310298020262661"
+      ]
+    }
+  },
+  "draft_input": "75e94cf4e8af9fb312f07a9ecb5fef196d63f049",
+  "example": {
+    "fourteen_changes": {
+      "mean": [
+        "-0.00000004737798988734",
+        "-0.00000004737798988731"
+      ],
+      "modal": [
+        "-0.00000000393356174423",
+        "-0.00000000393356174420"
+      ],
+      "pressure": [
+        "0.00000000432823859952",
+        "0.00000000432823859955"
+      ]
+    },
+    "rare_probability": [
+      "0.00188807244556824149",
+      "0.00188807244556824152"
+    ],
+    "signed_G_shift": 1378591624
+  },
+  "one": {
+    "covers": 1016,
+    "minimum_range": 19,
+    "scaled_slack_above": ".06"
+  },
+  "physical_event_invariance_forced": false,
+  "repetition": {
+    "attainable_at_6": [
+      18,
+      19
+    ],
+    "largest_match_count": 28,
+    "last_compatible_repeat_count": 14,
+    "obstructions": {
+      "6": {
+        "atom_matches": 5,
+        "gap_above": ".08",
+        "group_matches": 6,
+        "group_size": 59136,
+        "ideal_ratio": [
+          "111.864308531",
+          "111.864308534"
+        ],
+        "price_at_most": 17
+      },
+      "7": {
+        "atom_matches": 5,
+        "gap_above": ".08",
+        "group_matches": 7,
+        "group_size": 439296,
+        "ideal_ratio": [
+          "1.571941729",
+          "1.571941732"
+        ],
+        "price_at_most": 18
+      },
+      "15": {
+        "atom_matches": 11,
+        "gap_above": ".08",
+        "group_matches": 15,
+        "group_size": 5082890895360,
+        "ideal_ratio": [
+          "65.083241750",
+          "65.083241753"
+        ],
+        "price_at_most": 19
+      }
+    },
+    "only_contrast_at_7_to_14": 19,
+    "uniform_slack_above": ".012"
+  }
+}
