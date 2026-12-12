@@ -13,6 +13,14 @@ Assembly: `EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE`
 Assembly-Carrier: `native-programme-v1`
 Assembly-Slot: `constitutive`
 
+## 12 December 2026 — common rotation and the terminal tariff on the registered word
+
+Existing Draft #334, native realization and full-source composition for constitutive / native-programme-v1. Draft input f982c03fde018e473b04109ccfe95ba00e7c79b2, pilot e9cb61f5be6c67919282c2392d57d5ca57f393dc. [Derivation](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/TERMINAL_GAIN_RU.md) · [Replay](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_terminal_gain.py) · [Bounds](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/terminal_gain_result.json)
+
+Consume A71, A87–A89 and the two physical NC1 registrations in PASSIVE_TAG_RU §7.1. Replace the controlled bias by a common paid rotation. On the known dyadic chart bound the terminal contribution after physical normalization, uniformly over bounded joint tables. Test residual quantum access and two more physical registrations. Replay both directions of the mixed face on dirty columns, the normalized RC3 ranges and the opposite quantum charge. Preserve the dual norm after a supplied right lift, actual losses in gain and independent input equations.
+
+The finer registration preserves the coarse probabilities but changes future access and the determinant. The measured price, admissibility and controller constraints are hypotheses. No physical valuation or right lift is selected here. The original C and D remain open. GR_closed=false.
+
 ## 12 December 2026 — retaining the original column while bounding maker work
 
 Existing Draft #334, native realization for constitutive / native-programme-v1. Input e049fde3281797ca03250b93d7eb43dda43e212c, pilot e9cb61f5be6c67919282c2392d57d5ca57f393dc. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/PASSIVE_TAG_RU.md) · [Replay](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_passive_tag.py) · [Bounds](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/passive_tag_result.json)
