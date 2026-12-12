@@ -19,6 +19,10 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Order and record dependence of the required work
+
+Draft #334, constitutive / native-programme-v1, input 102a868b. Use the fixed-cost and future-profile results together. On the same zero monomial derive a sharp bound for joint programme and outcome costs under the stated weight and gain premises. Test the two inputs and angular limit without requery, and check which complete-history description lengths could meet the bound under independent repetitions. Keep the actual clock, admissible tasks and physical aggregation open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/REQUIRED_WORK_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_required_work.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/required_work_result.json)
+
 ## Least common cost at the physical joint router
 
 Existing #334, constitutive / native-programme-v1, input 84ae7a98. For B–D, minimize a single table on the eight occupied leaves under BORN and conditional Shannon mean with nonnegative realized gains. Compare integer and real charges, derive the normalized A87 bound and challenge one-copy implementation using six actual addresses. Keep all work, information access, independent reactions and two-way refinement open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/COMMON_COST_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_common_cost.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/common_cost_result.json)
