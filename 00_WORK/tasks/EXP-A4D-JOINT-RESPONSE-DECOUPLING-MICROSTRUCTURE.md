@@ -19,6 +19,15 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Test the complete early work and its physical calibration
+
+Draft #334 at e8d629c2, constitutive / native-programme-v1, C and D.
+[Section 7hq](../../02_REGISTRY/research/D0_GR_EARLY_WORK_RU.md)
+classifies stationary matrix payments under exact return identities and
+derives the whole-word source test HQ19. The original history still needs
+a physical valuation, with memory and absolute calibration. No change to
+admission, acceptance or task status. GR_closed=false.
+
 ## Apply the structural minimum to the entire return and record
 
 Draft #334 at 884403a0, native-programme-v1, constitutive, C–D.

@@ -194208,3 +194208,16 @@ purification overlap on the aligned section, with frozen-recovery error
 bounds. A terminal output alone cannot reproduce the earlier field chart.
 Physical monotonicity, net work and the full price estimate HP10 are open.
 The correction in section 7fu stands. GR_closed=false.
+
+## 7hq. Early execution work and the complete coupled equations
+
+Existing Draft #334, constitutive, native-programme-v1, input e8d629c2.
+[Proof and application](D0_GR_EARLY_WORK_RU.md) classify stationary
+matrix charges on the native six-or-more live WORK arena under exact
+return identities. A golden-angle relation excludes the unbounded
+rotation term. With uniform local tariffs, movable loops, independent
+apparatus tests and initial density rows, the resulting work depends
+only on actual call counts. HQ19 transports the errors through the
+same current and old source, conditional on the physical valuation.
+No universality of this payment model or these tests is assumed for
+Book03. The correction in section 7fu stands. GR_closed=false.
