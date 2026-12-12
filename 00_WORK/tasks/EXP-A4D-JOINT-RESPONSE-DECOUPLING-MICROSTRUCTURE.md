@@ -19,6 +19,16 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Bind path weights before reading the action
+
+Draft #334 at 2529eb34, constitutive / native-programme-v1, C and D.
+[Section 7hr](../../02_REGISTRY/research/D0_GR_COHERENT_PRICE_RU.md)
+uses the forbidden outcomes on the original input to classify positive
+coherent transition weights, including growing sizes. Apply HR15 to the
+actual valuation, retain both boundaries and identify the physical
+terminal reading and continuation before using HR12 and HQ19. The
+economic identification and full physical limit remain open. GR_closed=false.
+
 ## Test the complete early work and its physical calibration
 
 Draft #334 at e8d629c2, constitutive / native-programme-v1, C and D.

@@ -194221,3 +194221,16 @@ only on actual call counts. HQ19 transports the errors through the
 same current and old source, conditional on the physical valuation.
 No universality of this payment model or these tests is assumed for
 Book03. The correction in section 7fu stands. GR_closed=false.
+
+## 7hr. Coherent path weights on the complete growing arena
+
+Existing Draft #334, constitutive, native-programme-v1, input 2529eb34.
+[Proof and application](D0_GR_COHERENT_PRICE_RU.md) use forbidden
+WORK outcomes from genuine births to classify stationary positive
+reweightings of all supported primitive matrix entries. The common
+diagonal factors telescope through every tested birth. Two further
+calibrations leave an absolute input factor and the actual inventory.
+The inclusive quadratic mass and a weighted terminal test give
+different sources. HR12 and HR17 feed HQ19 subject to the real history
+law and physical calibration. The correction in section 7fu stands.
+GR_closed=false.
