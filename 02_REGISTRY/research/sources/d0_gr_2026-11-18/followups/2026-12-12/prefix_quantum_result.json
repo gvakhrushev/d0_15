@@ -1,0 +1,42 @@
+{
+  "GR_closed": false,
+  "higher_table": [
+    46,
+    26,
+    6,
+    26,
+    27,
+    7,
+    27,
+    47
+  ],
+  "independent_X_exact_stationarity_without_extra_work": false,
+  "input": "adedbe05370d63b74b9998f7d9d563d17823ba11",
+  "least_mean_abs_X_slope_gt": ".99",
+  "least_mean_advantage": "p^132",
+  "least_mean_table": [
+    20,
+    13,
+    6,
+    13,
+    14,
+    7,
+    14,
+    21
+  ],
+  "net_per_registered_step_gt": 1,
+  "orientation_arc_abs_d_le": "1/16",
+  "other_nondominated_table": [
+    21,
+    14,
+    7,
+    14,
+    13,
+    6,
+    13,
+    20
+  ],
+  "physical_selector_proved": false,
+  "pressure_slope_margin_over_2r_gt": ".15",
+  "random_preparation_v_le": ".002"
+}
