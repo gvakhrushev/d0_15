@@ -194282,3 +194282,18 @@ the most probable history loses the price comparison at fine resolution.
 Assignment of the physical charges, compensation on a common preparation,
 admission of the fork and full joint recovery remain open. Section 7fu
 stands. GR_closed=false.
+
+## 7hw. A scale test for the coupled equations and the obstruction to field minimization
+
+[Proof and applications](D0_GR_FIELD_EQUATIONS_RU.md), input e1a66c76.
+For a regular local natural response with the joint Ward identity,
+the original Brinkmann calibrations fix the leading coupled equations.
+HW2 and a right inverse on twelve quadratic perturbations then give
+pointwise equivalence in both directions. Alternatively HW16–19 recover
+the full reduced off-shell response from one-way transport of zero
+variations within individual raw coframe rows. Independently, if a
+stationary flat vacuum has a local price minimum over free fields,
+the hypotheses of §5 imply spurious vacuum solutions with nonzero Ricci,
+even allowing an independent metric-compatible connection. Use physical
+stationarity and retain the same-execution price, admission, gain and
+refinement obligations. The 7fu correction stands. GR_closed=false.

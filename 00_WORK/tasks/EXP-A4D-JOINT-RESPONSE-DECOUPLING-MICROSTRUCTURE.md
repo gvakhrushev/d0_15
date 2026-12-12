@@ -19,6 +19,22 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Test physical stationarity on the material scale map
+
+Draft #334 at e1a66c76, constitutive / native-programme-v1, B–D.
+[Section 7hw](../../02_REGISTRY/research/D0_GR_FIELD_EQUATIONS_RU.md)
+reuses the two-field Brinkmann family. On a regular natural local
+section with the joint Ward identity and physical calibration, a
+pointwise simultaneous zero preserved both ways under one scale
+suffices to recover the nonlinear equations. For the full off-shell
+source use HW16–19 on pairs of entries of one raw coframe row at a
+time, or the direct HO10 estimate. Distinguishing a curved vacuum
+control with nonzero Ricci rules out a free field minimum at flat
+space in the class of §5. Keep execution minimization separate.
+Derive the actual section, comparison and gain from the same complete
+history including the connection, preparation and clock equations.
+The 7fu correction stands. GR_closed=false.
+
 ## Resolve the cost of coherent work before reading out a history
 
 Draft #334 at f0434ae8, constitutive / native-programme-v1, B–D.
