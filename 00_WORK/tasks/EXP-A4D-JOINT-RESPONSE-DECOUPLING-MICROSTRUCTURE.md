@@ -65,6 +65,12 @@ Existing #334, constitutive / native-programme-v1, native realization and full-s
 
 Replace the continuous X-bias test by actual equal-inventory finite schedules, retain all 44 sources, compare full normalized passive returns and the conditional prefix prices, and check the future equality that can exclude this change. Preserve the prior field transfer and separate the unknown work budget, admissibility and common clock. Write paths are these followups and the owner index and brief. GR_closed=false.
 
+## Spectral selection of parity among deterministic readers
+
+Existing #334, constitutive / native-programme-v1, native realization and full-source composition. Input 966f84c1aa3d05800894ad14a050e8fe5c88fd8a. Consume Book 00 §00.3b and its registered certificate, PARITY_COPY, PREFIX_QUANTUM and FIELD_PREPARATION. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/PARITY_SELECTION_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_parity_selection.py) · [Bounds](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/parity_selection_result.json)
+
+Remove the externally prescribed equality for X wherever the actual normalized spectral comparison suffices. Separate the two orientations, sharp calibration gap, bounded price differences and the case where registered costs reverse the result. Retain the same old input, field bank, cuts, conditional ledger and work. Write paths are these followups and the owner index and brief. Physical admission, objective selection and joint refinement remain open. GR_closed=false.
+
 ## Three-record controller and the admissible future tests
 
 Draft #334, constitutive / native-programme-v1, input 57322c1c. For condition D, test the K change on the same returned registers with a fixed recovered-control event. Compare both attainable signals and their angular limit with the full trace-norm bound. Recompute RC3 with multiplicity eight. Keep field-blind receiver, fixed angular scale, payable future access and independent apparatus reactions explicit. Whether this task is required and the complete physical price remain open. GR_closed=false. [Proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/CONTROLLER_TRANSPORT_RU.md) · [Check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/check_controller_transport.py) · [Intervals](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-12/controller_transport_result.json)

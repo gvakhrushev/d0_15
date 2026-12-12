@@ -1,0 +1,12 @@
+{
+  "GR_closed": false,
+  "complement_requires_admission_or_tied_anchors": true,
+  "input": "966f84c1aa3d05800894ad14a050e8fe5c88fd8a",
+  "mandatory_minimization": false,
+  "next_bias_ratio": "phi^3",
+  "nonparity_classification_error_gt": ".000013",
+  "signed_bias_window": "7*p^132",
+  "sources": 44,
+  "spectral_margin_all_gt": "3.6e-31",
+  "spectral_plus_registered_margin_in_window_gt": "1.18e-17"
+}
