@@ -1,0 +1,30 @@
+{
+  "GR_closed": false,
+  "balanced_stages_each_bias_pass": 429,
+  "cold_return_nonconstant": true,
+  "common_rotation_registered_gap_gt": "0.39",
+  "common_rotation_spectral_gap_abs_lt": "1e-68",
+  "input": "bd019a5a265af9ab0d9d19c952310f6cdb3c07a5",
+  "leaf_rank": 64,
+  "normalized_gram_verified": true,
+  "physical_binding_proved": false,
+  "pilot": "e9cb61f5be6c67919282c2392d57d5ca57f393dc",
+  "raw_J_derivative_in_d_gt": "3e-13",
+  "records": 8,
+  "registered_gap_with_local_work_and_full_unit_terminal_charge_gt": "0.01",
+  "spectral_gap_with_optional_local_work": [
+    "4.57888e-14",
+    "4.57890e-14"
+  ],
+  "spectral_gap_without_control_turn": [
+    "-9.54449e-15",
+    "-9.54446e-15"
+  ],
+  "terminal_trace_norm_derivative_in_U_le": 8,
+  "two_direction_determinant_gt": "1.78e-14",
+  "word": {
+    "CX_per_pass_excluding_rotation_routing": 204,
+    "absolute_G_exponent_per_pass": 1029,
+    "columns_in_both_directions": 512
+  }
+}
