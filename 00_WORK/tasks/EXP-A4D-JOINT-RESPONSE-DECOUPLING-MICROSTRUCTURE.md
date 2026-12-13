@@ -19,6 +19,17 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Determine the physical transition before choosing its normalization
+
+Use [IF1–25](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md)
+on the original G5 clock. Derive the weighted amplitude blocks from the
+actual history, including terminal incidence and all memory endpoints.
+Check the address constraints IF6 before applying IF10–12 to the full
+action. Direct finite Golden sums with rational memory fail IF19 for
+the specified LC10 family. For approximate transfer test the actual
+normalized source and the physical work in IF25. Constructing a path
+expansion from a known target operator does not select that expansion.
+
 ## Identify the physical valuation on one registered history
 
 Use [IE1–17](../../02_REGISTRY/research/D0_GR_REGISTERED_PRICE_RU.md).

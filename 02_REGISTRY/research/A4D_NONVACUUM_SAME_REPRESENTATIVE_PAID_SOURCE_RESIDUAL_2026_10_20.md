@@ -194606,3 +194606,27 @@ alternative need not retain any information response. Physical
 selection, payment of the full implementation, independent equations,
 admission of this extension and the full GR claim remain open.
 GR_closed=false.
+
+### 7ic.4. From the primary path matrix to the full clock action
+
+13 December 2026. Input dd989794, same owner and unchanged A–D contract.
+[IF1–25](D0_GR_CLOCK_ACTION_RU.md) test the Book06 symmetric normalization
+of a full weighted history matrix against the unitary growing clock.
+One common positive solution of the linear conditions IF6 is necessary
+and sufficient. All allowed normalizations give the same generated-cut
+feedback and both heat degrees. IF10–12 recover these directly from the
+weighted matrix including odd lengths and eigenvalue multiplicities.
+
+With the primary coefficients and endpoints in the stated arithmetic
+class, every address trace must be fixed under the second real embedding
+over Q(p). The last fresh NPS2 block violates this on the T3 collar.
+The obstruction persists within 1/500 of the maximal cold overlap for
+the real supported even-edge LC10 compiler, with all earlier stages,
+AD2 and arbitrary address-preserving positive matrix normalizations.
+It concerns exact identified clocks. A separate coherent prefix expansion
+can approximate the complete operator and both sources with error IF25
+on the existing comparison domain. Its paths are constructed from the
+target tick. The physical admission, actual Cost minus Info valuation
+and source equivalence on the original history remain outstanding.
+The decision in §7fu stands. GR_closed=false.
+[Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
