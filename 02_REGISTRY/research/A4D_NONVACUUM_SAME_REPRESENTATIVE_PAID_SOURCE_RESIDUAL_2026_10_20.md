@@ -194346,3 +194346,19 @@ does not divide by the difference of the two field probabilities.
 Physical access to the tests, representation of the actual ledger,
 the stationarity law and independent clock and preparation equations
 remain open. GR_closed=false.
+
+## 7hz. Full processor work, storage freedom and fixed comparisons
+
+[Proof and checks](D0_GR_PROTECTED_EXECUTION_RU.md), input 62b904cc.
+Carry the real H.1 marked maps through a protected representation
+with two physical records. HZ1–19 bound all matched instantaneous
+work of fixed support through preparation, recording and reversal,
+with the actual passive contraction and growing heat. HZ20 retains
+the full norm and physical lift. HZ21–23 show why an unrestricted
+output representation can give constant optimal feedback within
+this family even with an unchanged recorded answer. HZ24–37 isolate
+the required tests on the initialized input. HZ38–39 recover the
+old-input Gram under both operator polarizations. A classical
+comparison alone can miss the change. Physical admission of these
+fixed tests, resources, the complete variation and the original
+refinement obligations remain open. GR_closed=false.

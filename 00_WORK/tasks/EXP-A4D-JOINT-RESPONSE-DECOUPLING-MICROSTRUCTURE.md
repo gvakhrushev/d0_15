@@ -19,6 +19,21 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Determine which physical comparisons must remain fixed
+
+Draft #334 at 62b904cc, constitutive / native-programme-v1, B–D.
+[Section 7hz](../../02_REGISTRY/research/D0_GR_PROTECTED_EXECUTION_RU.md)
+uses the marked H.1 instrument, actual cold cut and growing clock.
+For the new representation, HZ19–20 give the full dual budget for
+all field rows with matched instantaneous work of bounded support.
+HZ21–23 expose a free storage direction which screens the feedback
+at its minimum within that family. HZ34–39 recover the entire return
+Gram under fixed operational tests. Establish their physical status
+or evaluate the whole residual after free storage variations. Include
+independent preparation, time, controller and old-input equations at
+the actual gain. Replay check_protected_execution.py. This remains a
+conditional result in the current owner. GR_closed=false.
+
 ## Test cost records against the admissible future operations
 
 Draft #334 at 8b4a3053, constitutive / native-programme-v1, B–D.
