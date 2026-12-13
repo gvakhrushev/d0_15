@@ -21,6 +21,16 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+For coherent work use [IH1–43](../../02_REGISTRY/research/D0_GR_NONLINEAR_WORK_RU.md).
+On the specified growing clock the original action passes both exact
+comparisons, yet differs at equal inventory. This excludes an exact sum
+of continuous local gate tariffs on that domain. IH34–35 also distinguish
+exact heat from fixed finite linear memory. Keep the actual source on
+the kernel of every report variation in IH37–40. If the residual charge
+per copy is common and both sizes are physically admissible, IH41–43
+bound the gain of at least one size. Use the independent equations and
+the actual clock of that selected history.
+
 For the original feedback use [IG70–93](../../02_REGISTRY/research/D0_GR_SHARED_EXECUTION_RU.md#14-один-разрешённый-поворот-вместо-правила-для-всех-произведений).
 Determine what is charged on a split of the joint record and on
 variations preserving both the marked outcomes and the return operator.

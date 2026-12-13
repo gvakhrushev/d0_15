@@ -194894,3 +194894,25 @@ nor derives a tariff from the normalized data. Establish the paid
 operator binding and the residual IG91 before invoking IG49–50.
 The original physical and independent acceptance gates remain open.
 GR_closed=false.
+
+### 7ic.14. The complete clock, nonlinear work and the common response of independent copies
+
+Input [8258862f](https://github.com/gvakhrushev/d0_15/commit/8258862f631b7ac20463a06218d242d35e82bbb2).
+[Proof, IH1–43](D0_GR_NONLINEAR_WORK_RU.md)
+and [finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_nonlinear_work.py).
+
+For one fixed initial Spin, moving exact identities forces arbitrary
+continuous local gate charges to telescope up to actual call counts.
+A second comparison at equal compression eliminates both boundary
+potentials. Both tests hold for the complete action on the stated
+front-birth profile by EM9–11, including the two complex sectors.
+The unequal values at equal inventory in IH29 therefore exclude such
+an exact local representation. IH30–35 exclude fixed finite linear
+memory for the exact thermal contrast even at identical prepared outputs.
+
+For equations, retain the independent variations in IH37–40. At a common
+LC4 centre an unknown fixed charge derivative per copy cannot cancel the
+original feedback for two consecutive repetition counts. IH42–43 apply
+to one admitted size with its own residual, lift, history and clock.
+Actual physical admission, the full residual estimate and both directions
+of the physical limit remain open. GR_closed=false.
