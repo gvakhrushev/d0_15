@@ -194570,3 +194570,22 @@ can prevent a limiting connection response on the same limiting raw
 fields. Physical recognition of the metric, genuine control access
 and the complete primary price comparison ID22 remain open. The
 conditional result does not alter the §7fu withdrawal. GR_closed=false.
+
+### 7ic.2. What a complete common-field response must preserve
+
+[ID27–55](D0_GR_METRIC_LIMIT_RU.md#10-как-получить-полевые-уравнения-без-заранее-выбранной-меры)
+and [controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_metric_limit.py)
+extend [46817db9](https://github.com/gvakhrushev/d0_15/commit/46817db96b6dce5425eed73d6f694e289d6629fa).
+On a connected smooth chart with independent coframe, connection
+and both matter inputs, the linearized scalar density has either full
+compact test image or a single obstruction given by a positive density.
+The latter case is equivalent to the Einstein and two-scalar equations
+in the compatible coframe up to one unit. ID34 gives a sufficient
+one-sided paid comparison for the forward implication. ID41–47 prove
+conditional recovery under a calibrated range bound on the whole
+source, including independent copies, with a fixed point for the
+unknown spatial profiles. ID48–55 construct independent calibration
+directions near solutions. The work needed to preserve all marked tests
+at equal moments remains a separate physical cost. Charge selection,
+admission, physical readout and refinement of one execution still need
+proof. The §7fu withdrawal stands. GR_closed=false.

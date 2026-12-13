@@ -21,6 +21,14 @@ Assembly-Slot: `constitutive`
 
 ## Determine the operational metric under refinement
 
+Use [ID27–55](../../02_REGISTRY/research/D0_GR_METRIC_LIMIT_RU.md#10-как-получить-полевые-уравнения-без-заранее-выбранной-меры)
+to test the complete response with independent connection variations.
+At fixed moments compare the cost of changing the marked geometry and
+realizing all required future tests. Calibrate independent moment shifts
+by ID51–54 on that same domain. The direct criterion ID34 alone leaves
+recovery open. For two-way use check ID41 with actual lift errors, the
+internal equations, the conditions of ID44–47 and the metric readout.
+
 Apply the [common-input limit of §7ee](../../02_REGISTRY/research/D0_GR_METRIC_LIMIT_RU.md).
 The full spatial profile depends on the actual return ratios. ID23–26
 show that even a convergent raw field sequence can have two different

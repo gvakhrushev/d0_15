@@ -1,7 +1,6 @@
 """Independent controls for §7ic, metric limit. Run python3 -B or python3 -OB.
 
-The first two controls are symbolic. The rest use bounded numerical
-models of the given identities. No physical selection is assumed.
+The controls combine symbolic identities and bounded numerical models. No physical selection is assumed.
 """
 from itertools import product
 from math import exp, log
@@ -177,10 +176,134 @@ def growing_history():
     print("ID24-26  joint history, alternating connection responses and cumulative odds")
 
 
+def alternative():
+    # Test the principal symbol on all Lorentz pairs at a non-diagonal frame.
+    axes = range(4)
+    pairs = [(a, b, nu) for a,b,nu in product(axes, repeat=3) if a < b]
+    frame = sp.Matrix([[2,1,0,1],[0,1,2,0],[1,0,3,0],[0,0,0,1]])
+    inv = frame.inv()
+    b = sp.Matrix(4, len(pairs),
+                  lambda mu,k: inv[mu,pairs[k][0]]*inv[pairs[k][2],pairs[k][1]]
+                  - inv[mu,pairs[k][1]]*inv[pairs[k][2],pairs[k][0]])
+    right = b.T*(b*b.T).inv()
+    need(b*right == sp.eye(4), "ID27 full symbol")
+    for i,j,l in [(1,2,3),(2,3,1)]:
+        z = sp.Matrix([frame[l,nu] if (a,c)==(i,j) else 0 for a,c,nu in pairs])
+        need(b*z == sp.zeros(4,1), "ID49 no differentiated coefficient")
+    x,y = sp.symbols("x y", real=True)
+    f = (x+y**2)**2
+    def px(g):
+        return g.diff(x)+y*g
+    def py(g):
+        return g.diff(y)+3*x*g
+    need(sp.expand(px(py(f/2))-py(px(f/2))-f) == 0, "ID29 non-flat lift")
+    row = sp.Matrix([list(range(24))])
+    n = row*(sp.eye(24)-right*b)
+    need(n*right == sp.zeros(1,4) and not n.is_zero_matrix, "ID29 algebraic")
+    v = (sp.eye(24)-right*b)*n.T*f/(n*n.T)[0]
+    need(b*v == sp.zeros(4,1) and sp.expand((row*v)[0]-f)==0, "ID29 local lift")
+    h = 2+x
+    z = x**2*(1-x)**2*(y+x)
+    g = sp.cancel((h*z).diff(x)/h)
+    need(sp.integrate(sp.cancel(h*g),(x,0,1)) == 0, "ID30 moment")
+    need(sp.integrate(h*f,(x,0,1)).subs(y,1) > 0, "ID28 positive obstruction")
+    print("ID27-31  full spin symbol, both obstructions and the weighted primitive")
+
+
+def price():
+    q, r, alpha = sp.symbols("q r alpha", positive=True)
+    hx, hz, kl = sp.symbols("H_X H_Z D", real=True)
+    ax, dx = sp.symbols("a_X E_Zd_X")
+    w = sp.Symbol("W")
+    work = w-(ax+(1+alpha)*(hz+kl)+dx)
+    difference = w-hz-(ax+alpha*hx)
+    need(sp.expand(difference-alpha*(hz-hx)-(1+alpha)*kl-dx-work)==0, "ID32")
+    need(sp.expand(difference.subs({w:r+hz,ax:r-alpha*hx}))==0,
+         "compensated absolute work")
+    ent = -q*sp.log(q)-(1-q)*sp.log(1-q)
+    need(sp.simplify(ent.diff(q,2)+1/(q*(1-q)))==0, "ID33 concave entropy")
+    print("ID32-34  absolute work, entropy and exact cancellation")
+
+
+def readout():
+    # e=scale*I, m=4, P=I. Determine a varying profile from weak probes only.
+    x = sp.Symbol("x", real=True)
+    scale = 2+x
+    true = scale**2/4
+    trace = sum((int(i == 0)-1)*scale.diff(x)/scale for i in range(4))
+    need(sp.simplify(trace-3*(1/scale).diff(x)*scale)==0, "ID36")
+    basis = [sp.Integer(1),x,x**2]
+    tests = [scale**3*x**5*(1-x)**5, scale**3*x**6*(1-x)**5]
+    def weak(r,z):
+        return sp.integrate(sp.cancel(4*r*z.diff(x)/scale**2), (x,0,1))
+    for z in tests:
+        need(weak(true,z)==0 and weak(basis[0],z)!=0, "ID37 compatible profile")
+        t = x+3*x**2
+        defect = sp.cancel(4*true*(t/true).diff(x)*z/scale**2)
+        need(sp.simplify(weak(t,z)+sp.integrate(defect,(x,0,1)))==0, "ID38")
+    mat = sp.Matrix([[weak(t,z) for t in basis] for z in tests]+[[1,0,0]])
+    target = sp.Matrix([1,1,sp.Rational(1,4)])
+    need(mat.det()!=0 and mat.inv()*sp.Matrix([0,0,1])==target, "ID39 recovery")
+    print("ID36-39  weak profile reconstruction including the absolute unit")
+
+
+def recovery():
+    r = np.array([[1.,.3],[1.,-.3]])
+    w = np.array([.5,.5])
+    s = w @ r
+    slopes = r[:,1]-r[:,0]*s[1]/s[0]
+    need(abs(w@slopes)<1e-15 and w@abs(slopes)>.29, "ID47 independent rows")
+    # A coupled affine example with an invisible copy.
+    a = sp.Matrix([[0,sp.Rational(1,2),0],[sp.Rational(1,3),0,0],[0,0,0]])
+    bias = sp.Matrix([sp.Rational(1,8),sp.Rational(1,2),0])
+    masses = sp.diag(sp.Rational(2,3),sp.Rational(1,3),0)
+    eps = sp.Rational(1,100)
+    unit = sp.ones(3,1)
+    center = (masses*(sp.eye(3)-a)+eps*sp.eye(3)/3).inv()*(masses*bias+eps*unit/6)
+    need(all(0 < v < 1 for v in center), "ID44 admissible centers")
+    mismatch = masses*(a*center+bias-center)
+    need(mismatch == (center-unit/2)*eps/3 and sum(abs(v) for v in mismatch)<=eps,
+         "ID45 no division by zero shares")
+    print("ID40-47  common diagonal counterexample and coupled recovery with a zero share")
+
+
+def calibration():
+    x,y,a,u,v = sp.symbols("x y a u v", real=True)
+    eta = (1,-1,-1,-1)
+    z = np.zeros((4,4,4),dtype=object)
+    z[1,2,3],z[2,1,3],z[2,3,1],z[3,2,1] = u,-u,v,-v
+    q = sum(eta[k]*(z[i,k,i]*z[k,j,j]-z[i,k,j]*z[k,j,i])
+            for i,j,k in product(range(4),repeat=3))/2
+    need(sp.expand(q-u*v)==0 and sp.cancel(q.subs({u:a,v:x/a})-x)==0, "ID49-50")
+    target = np.array([.07,-.09,.12])
+    b = np.zeros_like(target)
+    def error(c):
+        return .1*np.sin(1+np.roll(c,1))
+    for _ in range(20):
+        b = target-error(b)
+    need(np.linalg.norm(b+error(b)-target,np.inf)<1e-14, "ID51-52 calibrated shifts")
+    # Equal moments need not imply equal prices. Vary hidden cost on a fiber.
+    h = sp.Matrix([x*y,x**2*y**2])
+    value = u+2*v+u*v
+    full = value.subs({u:h[0],v:h[1]})+x**2
+    lift = sp.Matrix([value]).jacobian([u,v]).subs({u:h[0],v:h[1]})*h.jacobian([x,y])
+    residual = sp.Matrix([full]).jacobian([x,y])-lift
+    need(residual.applyfunc(sp.expand)==sp.Matrix([[2*x,0]]), "ID53 absolute work")
+    tangent = sp.Matrix([x,-y])
+    need((h.jacobian([x,y])*tangent).applyfunc(sp.expand).is_zero_matrix and
+         (residual*tangent)[0].expand()==2*x**2, "ID54 nonzero work on kernel")
+    print("ID48-55  independent rotations, calibrated section and hidden work")
+
+
 if __name__ == "__main__":
     cartan()
     profiles()
     matrices()
     limit()
     growing_history()
+    alternative()
+    price()
+    readout()
+    recovery()
+    calibration()
     print("Physical selection and unrestricted GR remain open. GR_closed=false")
