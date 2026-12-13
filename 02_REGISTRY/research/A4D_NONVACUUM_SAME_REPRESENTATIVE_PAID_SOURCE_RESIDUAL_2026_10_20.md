@@ -194747,3 +194747,34 @@ The physical input, independent variations, horizon and sufficiently
 precise full §03.8 stationarity still have to follow from the same
 paid primary sum. GR_closed=false.
 [Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+### 7ic.9. What the physical clock forces and what a complete path must supply
+
+Input [550f37fa](https://github.com/gvakhrushev/d0_15/commit/550f37fabbbc898e5d9add4c2cdf6f1a838d5b23).
+For the actual NPS2 word and the stated class of recovery schedules,
+[IF195–204](D0_GR_CLOCK_ACTION_RU.md#36-прямая-проверка-первичной-суммы-на-всей-программе)
+give an obstruction before any choice of the field. Alternating products on
+two full paths eliminate every positive diagonal normalizer and common
+stage scale. Their ratio has a half-integral Golden exponent. Pairing
+outputs that differ on one bit gives a lower bound p(1−p^(1/4)) on the
+sum of stage operator errors for one integer price per transition, uniform
+in archive width and schedule length. Finite coherent sums over Q(p,i)
+with common stage factors also fail the exact diagonal test. The uniform
+bound concerns the single-price case. Source equivalence, other metrics
+and more general path weights require their own transport.
+
+[IF152–173](D0_GR_CLOCK_ACTION_RU.md#30-сколько-памяти-вынуждает-сама-история)
+recover the minimal dimension from forbidden first arrivals and expose
+the remaining unitary freedom. At zero old return a program-dependent
+twist can flatten the entire local action while preserving these tests.
+[IF174–181](D0_GR_CLOCK_ACTION_RU.md#34-что-сохраняется-при-любом-непрерывном-правиле-замыкания)
+show that the two youngest twists of IF166, continuous on the entire
+completion group, still leave every target completion attainable.
+The mod-two degree argument has a finite version using neighboring
+executed words. [IF182–194](D0_GR_CLOCK_ACTION_RU.md#35-как-вывести-весь-источник-из-сравнения-полных-цен)
+transfer full-price lower bounds and attained values to independent
+source probes. The price of all previous operations, actual gain and
+the physical availability of comparisons remain essential. The theorem
+does not derive a global selection law from memory size or promote
+stationarity of a chosen operator action to the complete primary law.
+Contract B–D and general physical closure remain open. GR_closed=false.

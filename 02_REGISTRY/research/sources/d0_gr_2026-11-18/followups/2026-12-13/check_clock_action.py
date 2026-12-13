@@ -1,4 +1,4 @@
-"""Finite controls for IF1-151. No identification of physical tariffs."""
+"""Finite controls for IF1-204. No identification of physical tariffs."""
 from fractions import Fraction
 from math import sqrt, log, asin, sin
 
@@ -1035,6 +1035,329 @@ def test_physical_heat():
     print('PASS  IF128-151 two physical ages, full Hodge heat, polar completion, both signs')
 
 
+def test_first_returns(T,e):
+    # Last physical command is CX. Work in coordinates immediately after it.
+    i=mm(e[-1],CX.T)
+    N=len(e)
+    def verify(U,port,root,extra):
+        d=len(U)
+        adj=lambda x: x.conj().T
+        E=mm(port,adj(port))
+        A=mm(I(d)-E,U)
+        X=port
+        Jm,Bm,Ks,chains={},{},{},[]
+        gram=np.zeros((4,4),complex)
+        for t in range(1,N+1):
+            k=mm(adj(port),U,X)
+            X=mm(A,X)
+            j,b=mm(adj(k),k),mm(k,adj(k))
+            close(mm(j,j),j,'IF152 initial projection')
+            close(mm(b,b),b,'IF152 final projection')
+            gram+=j
+            close(gram+mm(adj(X),X),I(4),'IF155 remainder retained')
+            if norm(j)<1.e-9:
+                continue
+            val,vec=np.linalg.eigh(j)
+            frame=vec[:,val>.5]
+            Jm[t],Bm[t],Ks[t]=j,b,k
+            close(mm(k,frame,adj(frame),adj(k)),b,'IF153 no other arrival')
+            chains.extend(mm(power(U,h),port,frame) for h in range(t))
+        close(X,0,'IF153 no missing mass')
+        need(set(Jm)=={3,5,6},'IF152 actual delays')
+        V=np.hstack(chains)
+        close(mm(adj(V),V),I(d-extra),'IF154 exact minimum')
+        close(sum(Jm.values()),I(4),'IF154 initial resolution')
+        close(sum(Bm.values()),I(4),'IF154 final resolution')
+        W=sum(Ks.values())
+        close(mm(adj(W),W),I(4),'IF154 W')
+        for t in Jm:
+            close(mm(W,Jm[t]),Ks[t],'IF154 delay decomposition')
+        # Reconstruct the original moving cut independently from H_0.
+        P=sum(mm(power(U,t),root,adj(root),adj(power(U,t))) for t in range(N))
+        P0=mm(port,Jm[N],adj(port))
+        Pc=sum(mm(power(U,t),P0,adj(power(U,t))) for t in range(1,N+1))
+        close(P,Pc,'IF156 every prefix')
+        F=mm(P,adj(U),I(d)-P,U,P)
+        close(F,mm(port,Bm[N],I(4)-Jm[N],Bm[N],adj(port)),'IF156 whole F')
+        for z in (.23,.56j):
+            K=sum(z**t*k for t,k in Ks.items())
+            close(np.linalg.det(I(d)-z*U),np.linalg.det(I(4)-K)*(1-z)**extra,
+                  'IF154 includes hidden sector')
+        return Jm,Ks,F
+    initial,keys,feedback=verify(T,i,e[0],0)
+    v,w=G[:,0],G[:,1]
+    frame=np.column_stack((np.kron(v,v),np.kron(w,v),np.kron(I(2),w[:,None])))
+    for t,col in [(6,[0]),(5,[1]),(3,[2,3])]:
+        close(initial[t],mm(frame[:,col],frame[:,col].T),'IF164 exact birth label')
+    larger=np.zeros((len(T)+1,len(T)+1))
+    larger[:-1,:-1]=T
+    larger[-1,-1]=1
+    verify(larger,np.pad(i,((0,1),(0,0))),np.pad(e[0],((0,1),(0,0))),1)
+    beta=2*p*p
+    close(heat_trace(larger,beta),heat_trace(T,beta)+heat_trace(I(1),beta),
+          'IF157 hidden heat')
+    phase=np.exp(.8j)
+    twist=I(4)+(phase-1)*initial[3]
+    alt=mm(T,I(len(T))+mm(i,twist-I(4),i.T))
+    j2,ks2,f2=verify(alt,i,e[0],0)
+    close(f2,feedback,'IF160 invariant feedback')
+    for t in j2:
+        close(j2[t],initial[t],'IF171 all durations')
+        close(ks2[t],keys[t]*(phase if t==3 else 1),'IF171 change one amplitude')
+    x=mm(frame,np.ones((4,1))/2)
+    cross=sum(mm(x.T,k.T,ks2[t],x)[0,0] for t,k in keys.items())
+    close(2*(1-cross.real),.5*abs(1-phase)**2,'IF173 reference')
+    # A different action on the longest column leaves durations unchanged.
+    rot=mm(frame,np.kron(I(2),G),frame.T)
+    altered=mm(T,I(len(T))+mm(i,rot-I(4),i.T))
+    # The prepared root changes too. A direct comparison uses the new i J_N.
+    port2=mm(i,rot.T)
+    _,_,f3=verify(altered,port2,e[0],0)
+    need(abs(np.trace(f3-feedback))>1.e-5,'IF153 alone does not determine J')
+
+
+def test_lists():
+    # Enumerate ordered outgoing lists independently of the determinant.
+    from itertools import product
+    B=np.array([[2.,1j],[1.,-1.],[.5j,1.]])/4
+    F=mm(B.conj().T,B)
+    c=[1.]
+    for n in range(1,5):
+        def lists(mat):
+            rows,cols=mat.shape
+            weights={}
+            for seq in product(range(rows*cols),repeat=n):
+                edges=[divmod(x,cols) for x in seq]
+                src=[j for i,j in edges]
+                if src!=sorted(src):
+                    continue
+                dest=[i for i,j in edges]
+                # Ascending start vertex concatenates its own ordered list.
+                key=(tuple(src),tuple(sorted(dest)))
+                weights[key]=weights.get(key,0)+np.prod([mat[i,j] for i,j in edges])
+            return weights
+        up,down=lists(B),lists(B.conj().T)
+        c.append(sum(value*down[(y,x)] for (x,y),value in up.items()))
+        close(c[n]-np.trace(F)*c[n-1]+(np.linalg.det(F)*c[n-2] if n>=2 else 0),
+              0,'IF162 all list coefficients through degree four')
+        need(c[n].real>0,'IF162 after grouping')
+
+
+def test_rotated_memory():
+    v,w=G[:,0],G[:,1]
+    beta=2*p*p
+    L=3
+    b=np.kron(v,v)
+    born=np.kron(v,b)
+    P=np.kron(I(4),np.outer(w,w))
+    Q=np.kron(I(2),np.outer(np.kron(w,v),np.kron(w,v)))
+    old=I(8)+np.kron(J-I(2),np.outer(b,b))
+    sizes=[1,2,4,8,8,8]
+    d=sum(sizes)
+    edges=np.cumsum([0]+sizes)
+    e=[I(d)[:,i:j] for i,j in zip(edges,edges[1:])]
+    steps=[np.kron(I(n),v[:,None]) for n in (1,2,4)]+[I(8),I(8)]
+    shift=sum(mm(e[j+1],g,e[j].T) for j,g in enumerate(steps))
+    R=mm(e[0],born[None,:])
+    for j in range(1,4):
+        D=I(sizes[j])-mm(steps[j-1],steps[j-1].T)
+        R+=mm(e[j],D,*[g.T for g in steps[j:]])
+    def body(q):
+        y=np.r_[sqrt(1-q)*v,sqrt(q),0.]
+        S=np.outer(y,b)-np.outer(b,y)
+        u=I(4)+S+mm(S,S)/(1+np.dot(b,y))
+        close(mm(u,b[:,None]).ravel(),y,'IF167 all labels')
+        return mm(np.kron(I(2),u),old)
+    def clock_of(W):
+        return shift+mm(R,W,e[-1].T)
+    def W_of(q,t):
+        return mm(body(q),I(8)+(np.exp(1j*t)-1)*P)
+    def response(q,t):
+        W=W_of(q,t)
+        close(mm(born[None,:],W,born[:,None]),0,'IF172 zero prefix')
+        return heat_trace(clock_of(W),beta)
+    base=body(.43)
+    close(mm(old,P),P,'IF166 no old action in newest layer')
+    close(mm(old,Q),Q,'IF166 no old action in second layer')
+    U0=mm(base,old.T)
+    dp,dq=I(8)+(1j-1)*P,I(8)-2*Q
+    D=mm(dp,dq)
+    actual=mm(U0,D.conj().T)
+    close(mm(actual,born[:,None]),mm(U0,born[:,None]),'IF167 inverse lift')
+    close(mm(actual,old,D),base,'IF167 exact inverse')
+    X=1j*P
+    dD=mm(X,D)
+    dU=-mm(actual,dD,D.conj().T)
+    close(mm(dU,D)+mm(actual,dD),0,'IF169 phase reaction')
+    q,t=.43,np.pi/2
+    W=W_of(q,t)
+    T=clock_of(W)
+    close(mm(T.conj().T,T),I(d),'IF168 minimal clock')
+    close(np.trace(power(T,L)),L*1j*np.trace(mm(P,U0)),'IF168 first term')
+    close(np.trace(power(T,L+1)),(L+1)*np.trace(mm(Q,U0)),'IF168 second term')
+    obs=np.trace(mm(P,U0)).real
+    need(obs>1,'IF172 nondegenerate')
+    ex=np.repeat([0,1,2],[9,11,13])
+    scene=(ex[:,None]!=ex[None,:]).astype(float)
+    h=(scene.sum(axis=0)+2)**(-.5)
+    coeff=np.fft.rfft([np.exp(-beta*np.linalg.eigvalsh(
+        I(33)-scene*np.outer(h,h)-2*np.cos(tau)*np.diag(h*h))).sum()
+        for tau in np.arange(64)*np.pi/32]).real/64
+    scale=4*L*coeff[L]
+    z0=response(q,t)
+    dt=.01
+    slope=(response(q,t+dt)-response(q,t-dt))/(2*dt*scale)
+    close(slope,-obs,'IF172 full heat derivative',.0006)
+    for q1 in (.416,.449):
+        lo,hi=t-.03,t+.03
+        need(response(q1,lo)>z0>response(q1,hi),'IF172 crossing')
+        for _ in range(20):
+            mid=(lo+hi)/2
+            if response(q1,mid)>z0:
+                lo=mid
+            else:
+                hi=mid
+        need(abs(response(q1,mid)-z0)/scale<1e-5,'IF172 cancellation on full clock')
+    print('PASS  IF152-173 minimum dimension, ordered returns, twists and full heat')
+
+def test_global_bounds(T,e):
+    # IF181. Use a mixed positive metric in actual addresses; the raw
+    # column has a component outside the eventual normalized image.
+    R=mm(T,e[-1],CX.T)
+    D=sum(mm(b,positive(b.shape[1]),b.T) for b in e)
+    S=mm(R.T,D,R)
+    Cf=mm(S,S)
+    V=mm(inv(S),Cf,inv(S))
+    close(V,I(4),'IF181 undo two positive factors')
+    df=mm(CX.T,S,CX)
+    raw=mm(D,R,CX,df)
+    close(mm(R.T,raw,CX.T),Cf,'IF181 compressed last column')
+    close(mm(inv(D),raw,inv(df),CX.T),R,'IF181 actual normalized closing')
+    need(norm(mm(I(len(T))-mm(R,R.T),raw))>.01,'IF181 off-image')
+    # Add a genuine gap. The only populated ages below 2L are L and L+1.
+    L=5
+    v=G[:,[0]]
+    sizes=[1,2]+[4]*(L+2)+[8]+[16]*L
+    cuts=np.cumsum([0]+sizes)
+    e=[I(sum(sizes))[:,i:j] for i,j in zip(cuts,cuts[1:])]
+    ops=[np.kron(I(i),v) if i!=j else I(i)
+         for i,j in zip(sizes,sizes[1:])]
+    ops=[CX if i==4 and j==4 else u for i,j,u in zip(sizes,sizes[1:],ops)]
+    close(mm(CX,CX),I(4),'CX gap pair')
+    U=sum(mm(e[j+1],u,e[j].T) for j,u in enumerate(ops))
+    R=mm(e[0],*[op.T for op in ops])
+    for j in range(1,len(sizes)):
+        R+=mm(e[j],I(sizes[j])-mm(ops[j-1],ops[j-1].T),
+              *[op.T for op in ops[j:]])
+    y=rng.normal(size=(16,16))+1j*rng.normal(size=(16,16))
+    W=np.linalg.qr(y)[0]
+    H=U+mm(R,W,e[-1].T)
+    close(mm(H.conj().T,H),I(len(H)),'IF190 unitary clock')
+    for j in range(1,2*L):
+        z=np.trace(power(H,j))
+        if j in (L,L+1):
+            need(abs(z)>1.e-4,'IF190 retained')
+        else:
+            close(z,0,'IF190 forbidden')
+    # Two-sided contact is stronger than a central secant alone.
+    t=.02
+    seq=[0.,0.,1.,1.]
+    for k in range(4):
+        close(abs(seq[(k+1)%4]-seq[k-1])/(2*t),1/(2*t),'IF186 finite control')
+    for K in (0.,.007,.15):
+        z=.51
+        B=-4*log(1-z)
+        J0=-4*log(1-z+z*K)
+        need(0<=B-J0<=4*z*K/(1-z),'IF191 loss on lower side')
+    # Odd-index powers used in the mod-two argument, for a range of group sizes.
+    for m in range(4,65,2):
+        for k in (m,m//2):
+            for i in range(1,k,2):
+                while i<k:
+                    i*=2
+                need(k<=i<2*m-1,'IF175 first missing real power')
+            for j in range(2,k+1):
+                while j<=k:
+                    j=2*j-1
+                need(k<j<=2*m-1,'IF176 first missing complex index')
+
+
+def test_path_bounds():
+    from itertools import product
+    # Follow two routes through NPS2. Tags are attached to complete
+    # coordinates, with no requirement of equal weights on distinct words.
+    for width in (2,3,6):
+        n=width+2
+        r,t=n-2,n-1
+        # Chronological CX/G skeleton of a reversible bank and paid inverse.
+        bank=[(0,1),(1,0),(0,), (1,0)]+[(i,0) for i in range(2,width)]
+        gates=bank+[(0,r),(),()]+bank[::-1]+[(r,t),(t,),(r,t)]
+        gates+=[(1,), (0,1),(1,), (0,1)]  # a closed two-mask rotation
+        for pairs in (0,7):
+            route=gates+[(r,t)]*(2*pairs)
+            values={}
+            potentials={}
+            def edge(x):
+                return potentials.setdefault(x,float(rng.normal()))
+            for bits in product((0,1),repeat=n):
+                state=[]
+                exponents=[]
+                ids=[()]
+                for bit in bits:
+                    state.append(bit)
+                    exponents.append(1+bit)
+                    ids.append(tuple(state))
+                for op in route:
+                    if len(op)==2:
+                        state[op[1]]^=state[op[0]]
+                    exponents.append(int(len(op)==1))
+                    ids.append(tuple(state))
+                # Last CX is composed with the root bra on this very tick.
+                exponents[-1]+=sum(1+bit for bit in state)
+                ids[-1]=()
+                N=len(exponents)
+                raw=[]
+                scaled=[]
+                for j,w in enumerate(exponents):
+                    u=edge((j,ids[j]))
+                    v=edge(((j+1)%N,ids[j+1]))
+                    raw.append(w/2+u+v)
+                    scaled.append(round(raw[-1])-u-v)
+                values[bits]=(tuple(state),np.array(exponents)/2,
+                              np.array(raw),np.array(scaled))
+            need(len(set(row[0] for row in values.values()))==2**n,'IF197 bijection')
+            single=[0]*n
+            for j in range(width):
+                single[j]=1
+                if values[tuple(single)][0][r]:
+                    break
+                single[j]=0
+            need(any(single),'IF197 nonzero row')
+            ix=single.index(1)
+            # A pair differs at the chosen input AND r. Only one output flips.
+            sign=(-1.)**np.arange(N)
+            mass=0
+            for bits,(out,x,y,z) in values.items():
+                if bits[ix]:
+                    continue
+                other=list(bits)
+                other[ix]=1
+                other[r]^=1
+                out2,x2,y2,z2=values[tuple(other)]
+                need(sum(v!=s for v,s in zip(out,out2))==1,'IF202 single bit')
+                h=np.dot(x-x2,sign)
+                close(h,np.dot(y-y2,sign),'IF196 all unknown normalizers')
+                close(h%1,.5,'IF198 half integer')
+                need((abs(z-x).sum()+abs(z2-x2).sum())>=.5-1.e-10,'IF199')
+                mass+=min(p**sum(1+i for i in b) for b in (out,out2))
+            close(mass,p*p,'IF202 total mass on smaller side')
+    bound=p*(1-p**.25)
+    need(.07005<bound<.07006,'IF201 width independent')
+    for h in np.linspace(0,bound,25):
+        need(h+p*(1-p**.25/(1-h/p))>=bound-1.e-13,'IF204')
+    print('PASS  IF174-204 age gap, raw closing, alternating paths and uniform bound')
+
+
 if __name__ == '__main__':
     T,e = clock(G)
     test_forms(T,e)
@@ -1052,6 +1375,11 @@ if __name__ == '__main__':
     test_clock_archive(T,e)
     test_optimal_archive()
     test_physical_heat()
+    test_first_returns(T,e)
+    test_lists()
+    test_rotated_memory()
+    test_global_bounds(T,e)
+    test_path_bounds()
     print('PASS  nested effects, one fixed-record tangent and forced response')
     print('PASS  enlarged memory, finite differences, gain, archive and mixtures')
     print('PASS  consistent and obstructed prices, one bit, births, phases, three calls')

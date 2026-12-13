@@ -21,6 +21,19 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+Start with the two full NPS2 routes in [IF195–204](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#36-прямая-проверка-первичной-суммы-на-всей-программе).
+Determine the actual paid path sums, tags, measure on inclusion, normalization
+and attainable probes on both sides of a field change. The integer
+single-weight rule with diagonal normalization fails even in summed step
+error. A physical source equivalence can bypass that operator test.
+[IF152–173](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#30-сколько-памяти-вынуждает-сама-история)
+exclude inferring the field response from dimension and timing alone.
+[IF174–194](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#34-что-сохраняется-при-любом-непрерывном-правиле-замыкания)
+give a global alternative if the physical law actually compares realizations.
+Retain the entire cost and independent old and current source rows.
+A local stationary plateau can still exist. The physical selection and
+the full Book III §03.8 binding remain open.
+
 First test whether the full primary history enforces the independent
 apparatus and last-block field variations of [IF140–150](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#29-нужен-ли-вообще-выбор-самого-дешёвого-завершения).
 For the stated H.1 profile this suffices for the field implication of
