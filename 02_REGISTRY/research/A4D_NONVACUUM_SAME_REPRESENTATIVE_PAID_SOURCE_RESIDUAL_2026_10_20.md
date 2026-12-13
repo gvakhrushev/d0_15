@@ -194814,3 +194814,38 @@ The consumer is [the full reduced comparison](D0_GR_PHYSICAL_DYNAMICS_RU.md#гд
 via ID53–55 and ID40–47. It requires the actual unabridged cost on the
 same generator, preserved future tests, independent variations, gain
 and recovery. The §7fu withdrawal stands. GR_closed=false.
+
+### 7ic.11. Whole-law obstruction and the source after preparation choice
+
+Input [1837a432](https://github.com/gvakhrushev/d0_15/commit/1837a432681db3882caeb76fb53e3cbddcc2f36f).
+[Proof, IG1–50](D0_GR_SHARED_EXECUTION_RU.md) and
+[finite checks](sources/d0_gr_2026-11-18/followups/2026-12-13/check_shared_execution.py).
+Same native-programme-v1 / constitutive consumer and A–D boundary.
+
+For a finite complete registered law P with probabilities in the real
+Golden field and a nonnegative second real embedding, the exact
+identity IG38 with algebraic total mass and mean work forces P to be
+fixed by that embedding. Baker independence first acts on coefficients,
+then the multiplicative relations act on the logarithms. The result
+is zero symmetrized relative entropy. A single differing visible
+bit rules out every such hidden refinement, even on different trees.
+IG42–43 give joint density of the two preparations already on the
+original controlled sampler with at least two freely addressable bits.
+This tests all admitted words when the assumed preparations are allowed.
+IG45–46 address a common unknown absolute factor under their own
+hypotheses. IG31–37 give a separate test for a common hidden law.
+
+IG4 retains the full internal preparation reaction. IG5–11 give
+a marked right lift uniform over the accessible pure preparations
+of each of a dense set of centres, even at sparse optima. IG16 obtains
+a nonzero diagonal response for every fixed algebraic finite-state
+payment rule under the stated information law. IG19–21 show why a
+single growing-memory algorithm need not give this scale, even on
+the independent input norm. IG47–50 consume the resulting bounds with
+the true remaining work and both directions of the regular limit.
+
+The physical aggregation of interfering paths, actual cost and clock
+reaction, admissible variation domain, and normalized source estimate
+are still required. No exact arithmetic obstruction is used as a
+lower bound on the physical derivative. The §7fu withdrawal and
+the full G0–G4 obligations stand. GR_closed=false.

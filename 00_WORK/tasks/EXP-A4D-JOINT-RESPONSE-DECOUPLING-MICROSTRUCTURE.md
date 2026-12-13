@@ -21,6 +21,17 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+Consume [IG1–50](../../02_REGISTRY/research/D0_GR_SHARED_EXECUTION_RU.md)
+at the same retained cut. IG39 tests the entire positive leaf law even
+when hidden records vary with the preparation. Check admission of the
+paired rotation family before invoking IG42. Exact algebraic failure
+does not bound the physical source error. Derive the actual remaining
+work in IG47 on the stationary section including the response to the
+stop rule, preparation, prior state and archive. Use the uniform lift
+IG10 only on the declared accessible inputs. A fixed finite tariff
+controller and a fixed algorithm with growing memory differ by IG16–21.
+Keep both directions of IG49 and the original G0–G4 scope.
+
 For the full GR implication prioritize the [two comparisons of the complete history](../../02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md#где-решается-физический-вывод-ото)
 on the actual generator after internal stationarity. Use the same reactions,
 physical gain and lift in both. Determine the remaining cost at unchanged
