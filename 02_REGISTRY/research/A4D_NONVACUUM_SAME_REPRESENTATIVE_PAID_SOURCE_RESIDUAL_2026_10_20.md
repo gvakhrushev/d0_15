@@ -194778,3 +194778,39 @@ the physical availability of comparisons remain essential. The theorem
 does not derive a global selection law from memory size or promote
 stationarity of a chosen operator action to the complete primary law.
 Contract B–D and general physical closure remain open. GR_closed=false.
+
+### 7ic.10. Whole history, unavoidable multiplicity and the direction of the reduced force
+
+Input c5957d45cc49d6baf6ea37f45ed1f6742f0f0378. Existing research owner #334.
+[Argument and boundary](D0_GR_CLOCK_ACTION_RU.md#37-какую-память-можно-считать-физическим-состоянием)
+and [finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+IF205–211 distinguish the full regular path memory from the normalized
+operator on the apparatus. IF212–217 use two equal-length NPS2 routes
+and a pair of linear intertwining equations. With raw entries over
+Q(p,i), positive normalization respecting each time and WORK address
+and a reducing copy of the specified clock, every address needs at
+least twice its original dimension. IF77 attains this bound. At minimum
+the additional sector is the conjugate clock up to signs on reducing
+subspaces. IF218–221 retain its full heat and return. On the positive
+old-return LC10 section the previous joint limiting estimates apply.
+IF222–225 exclude the exact return reading for the stated initial
+trace and finite memory class even with repeated adaptive attempts.
+The full-root trace loses asymptotically half of that signal.
+
+IF226–230 compare directions directly with no specified scalar gain.
+The zero spectral block separates the exterior product of the nonthermal
+rows. On the stated paired preparation probes at actual near-aligned
+centres those rows cannot be projectively identified with a nonzero
+Q(p)-valued differential. IF231–235 instead eliminate internal paired
+variations wherever actually admitted. A full Walsh tour and a suitable
+change of control force vanishing there under the specified arithmetic
+and stationarity assumptions. The original descriptor does not supply
+independent smooth rotations at all generated commands. No approximate
+separation, admission of a larger physical graph or suppression of the
+remaining marked rows follows.
+
+The consumer is [the full reduced comparison](D0_GR_PHYSICAL_DYNAMICS_RU.md#где-решается-физический-вывод-ото)
+via ID53–55 and ID40–47. It requires the actual unabridged cost on the
+same generator, preserved future tests, independent variations, gain
+and recovery. The §7fu withdrawal stands. GR_closed=false.

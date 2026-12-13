@@ -21,7 +21,14 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
-Start with the two full NPS2 routes in [IF195–204](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#36-прямая-проверка-первичной-суммы-на-всей-программе).
+For the full GR implication prioritize the [two comparisons of the complete history](../../02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md#где-решается-физический-вывод-ото)
+on the actual generator after internal stationarity. Use the same reactions,
+physical gain and lift in both. Determine the remaining cost at unchanged
+readings and the independent response to changing them. IF205–235 show why
+minimal memory and a presumed independent angle for each generated call
+cannot supply these premises. Test the actual marked input graph.
+
+For the exact clock route use the two full NPS2 routes in [IF195–204](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#36-прямая-проверка-первичной-суммы-на-всей-программе).
 Determine the actual paid path sums, tags, measure on inclusion, normalization
 and attainable probes on both sides of a field change. The integer
 single-weight rule with diagonal normalization fails even in summed step

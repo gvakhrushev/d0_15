@@ -1,4 +1,4 @@
-"""Finite controls for IF1-204. No identification of physical tariffs."""
+"""Finite controls for IF1-235. No identification of physical tariffs."""
 from fractions import Fraction
 from math import sqrt, log, asin, sin
 
@@ -1358,6 +1358,196 @@ def test_path_bounds():
     print('PASS  IF174-204 age gap, raw closing, alternating paths and uniform bound')
 
 
+def test_clock_extensions():
+    # IF205-206: signed regular action before taking a character.
+    r = 3
+    A0,A1,B0,B1 = [positive(r) for _ in range(4)]
+    u = np.ones((r,1))
+    rot = np.roll(I(r),1,axis=0)
+    left = np.vstack([mm(B0,p*I(r)+rot,A0,inv(A0),u),
+                      mm(B1,p**2*rot,A0,inv(A0),u)])
+    right = np.vstack([mm(B0,p**3*rot,A1,inv(A1),u),
+                       mm(B1,I(r),A1,inv(A1),u)])
+    cross = mm(left.conj().T,right).item()
+    close(cross,(1+p)*p**3*norm(mm(B0,u))**2+p**2*norm(mm(B1,u))**2,'IF206')
+    need(cross.real>0,'IF206 positive overlap')
+    for d in (1,2,3):
+        h=1/(1+p**d)
+        c,s=sqrt(h),sqrt(1-h)
+        C,D=np.linalg.qr(positive(r))[0],np.linalg.qr(positive(r))[0]
+        U,V=np.linalg.qr(positive(r))[0],np.linalg.qr(positive(r))[0]
+        t00,t01,t10,t11=c*mm(C,U),-s*mm(C,V),s*mm(D,U),c*mm(D,V)
+        blocks=np.block([[t00,t01],[t10,t11]])
+        close(mm(blocks.conj().T,blocks),I(2*r),'IF207')
+        raw=[mm(inv(b),x,inv(y)) for b,x,y in
+             [(B0,t00,A0),(B0,t01,A1),(B1,t10,A0),(B1,t11,A1)]]
+        close(mm(inv(raw[0]),raw[1],inv(raw[3]),raw[2]),-p**d*I(r),'IF208')
+        loss=p**2*norm(p*mm(t00,U.conj().T,u)+a*mm(t01,V.conj().T,u))**2/r
+        close(loss,p**2*(p*c-a*s)**2,'IF210 saturated')
+        need(loss>.00482 if d>=2 else loss<1.e-20,'IF211')
+    # Remove the first CX, leaving one parity-changing CX at the last step.
+    def asymmetric(g):
+        w,e=clock(g)
+        w=w-mm(e[4],CX-I(4),e[3].T)
+        close(mm(w.T,w),I(len(w)),'IF212 full clock')
+        def route(bit):
+            path=[0,bit,bit,2*bit,2*bit,2*bit,0]
+            legs=e+[e[0]]
+            return np.prod([mm(y[:,[j]].T,w,x[:,[i]]).item()
+                            for x,y,i,j in zip(legs,legs[1:],path,path[1:])])
+        return w,route(1)/route(0)
+    t,ratio=asymmetric(G)
+    other,alt=asymmetric(-a*I(2)+p*J)
+    close(ratio,-alt,'IF212 opposite parity')
+    need(abs(ratio)>.1,'IF212 nonzero paths')
+    n=len(t)
+    def constraint_rank(source,target):
+        k=len(source)//n
+        columns=[]
+        for side in range(2):
+            for i in range(k*n):
+                M=np.zeros((k*n,n))
+                M[i,i%n]=1.
+                terms=[mm(M,r) for r in (target,target.T)] if side else [
+                    mm(r,M) for r in (source,source.conj().T)]
+                columns.append(np.hstack(terms).ravel())
+        return len(columns)-np.linalg.matrix_rank(columns,tol=1.e-9)
+    need(constraint_rank(t,other)==0,'IF216 no intertwining pair')
+    need(constraint_rank(t,t)>0,'IF216 same sector')
+    X=I(2)[::-1]
+    P,Q=(I(2)+X)/2,(I(2)-X)/2
+    T=np.kron(P,t)+np.kron(Q,other)
+    S=np.kron(np.diag([1.,p*a]),I(n))
+    A=mm(S,T,S)
+    E=np.kron(np.array([[1.],[1.]])/sqrt(2),I(n))
+    F=np.kron(np.array([[1.],[-1.]])/sqrt(2),I(n))
+    close(mm(E.T,F),0.,'IF217')
+    for target,Y in [(t,E),(other,F)]:
+        need(constraint_rank(A,target)>0,'IF214 doubled clock')
+        plus,minus=mm(inv(S),Y),mm(S,Y)
+        for a0,t0 in [(A,target),(A.T,target.T)]:
+            close(mm(a0,plus),mm(minus,t0),'IF215')
+    flip=mm(A,np.kron(p*X+p*p*J,I(n)))
+    T2=mm(inv(S),flip,inv(S))/(p*a)
+    close(T2,np.kron(P,t)-np.kron(Q,other),'IF219 sign ambiguity')
+    close(power(T,2),power(T2,2),'IF218')
+    # Both physical clocks against raw propagation with alternating metrics.
+    state=np.zeros_like(T)
+    state[0,0]=state[n,n]=.5
+    root=2*state
+    rho=state.copy()
+    B=state.copy()
+    for i in range(6):
+        rho=mm(T,rho,T.T)
+        op=A if i%2==0 else inv(A.T)
+        B=mm(op,B,inv(op))
+        metric=S if i%2 else inv(S)
+        close(B,mm(inv(metric),rho,metric),'IF222',2.e-8)
+    m1=power(t,6)[0,0]**2
+    m2=power(other,6)[0,0]**2
+    close(np.trace(mm(root,B)),(m1+m2)/2,'IF225',2.e-8)
+    # A finite controller with an unreachable nonhalting loop.
+    continuation=np.diag([p,1.])
+    initial=I(2)[:,[0]]
+    exitrow=np.array([[p**2,0.]])
+    for x in (.1,.9,.9999):
+        close(mm(exitrow,inv(I(2)-x*continuation),initial),p**2/(1-x*p),'IF223')
+    close(p**2/(1-p),1.,'IF223 removable singularity')
+    print('PASS  IF205-225 shared labels, two paths, forced extension, signs, readout')
+
+
+def test_direction():
+    # IF226: cancellation at the zero exponent cannot use a positive mode.
+    Z1,Z2=[(0,3),(2,1)],[(0,2),(1,3),(2,1)]
+    def coefficients(first,second):
+        out={}
+        for l,m in Z1:
+            for k,n in Z2:
+                x=m*np.array(first)-np.array([l,2*l])
+                y=n*np.array(second)-np.array([k,-k])
+                out[l+k]=out.get(l+k,0)+x[0]*y[1]-x[1]*y[0]
+        return out
+    need(coefficients([1,2],[2,4])[0]==0 and coefficients([1,2],[2,4])[1]!=0,
+         'IF226 necessary condition is not sufficient')
+    need(coefficients([1,2],[3,4])[0]==-12,'IF226 independent forms')
+    X=I(2)[::-1]
+    v=G[:,[0]]
+    P0,P1=np.diag([1.,0.]),np.diag([0.,1.])
+    after=mm(G.T,P0,G)
+    close(after,p*P0+p**2*P1-a*p*X,'IF227')
+    u,d=(a+p)/2,(a-p)/2
+    for k in (9,10):
+        bank=power(G,k-1)
+        W=mm(bank.T,Z,bank)
+        q0=mm(v.T,bank.T,P1,bank,v).item()
+        need(.06<q0<.21,'IF228 calibration range')
+        w=1-2*q0
+        s=sqrt(1-w*w)
+        ell=(mm(W,v)-w*v)/s
+        H=mm(ell,v.T)-mm(v,ell.T)
+        old=np.kron(v,v)
+        psi=mm(np.kron(W,I(2)),old)
+        y=[u*psi+d*old,u*psi-d*old]
+        q=norm(y[1])**2
+        close(q,p*p+p**3*q0,'NPS10')
+        mu=[p,p**3]
+        f=sum(sqrt(m)*norm(c) for m,c in zip(mu,y))
+        # Include a nonzero discrepancy from ideal sector recovery.
+        b=[mm(np.kron(I(2)+1.e-4*J,I(2)),c) for c in y]
+        b=[c/norm(c) for c in b]
+        cov=sum(sqrt(m)*c for m,c in zip(mu,b))
+        c=sum(sqrt(m)*mm(z.T,t).item() for m,z,t in zip(mu,b,y))
+        need(0<f-c<1.e-7,'IF229 imperfect recovery')
+        def response(op):
+            dy=u*mm(np.kron(mm(W,H)-mm(H,W),op),old)
+            return mm(cov.T,dy).item(),2*mm(y[1].T,dy).item()
+        j0,j1,jx,jg=[response(t)[0] for t in (P0,P1,X,after)]
+        dq=response(X)[1]
+        close(dq,-2*a*p**4*s,'IF228 actual pointer')
+        df=a/2*(-1/sqrt(1-q)+p/sqrt(q))*dq
+        bound=sqrt(8*u*u*(a/sqrt(1-q)+a*p/sqrt(q))*(f-c))
+        need(abs(jx-df)<=bound<.001 and abs(df)>.012,'IF229')
+        close((p*j0+p*p*j1-jg)/(p*jx),a,'IF230 arbitrary scale')
+    print('PASS  IF226-230 thermal determinant and paired preparation directions')
+
+
+def test_internal_rows():
+    # Work alone on three live bits. All controlled flips are permutations.
+    n=8
+    def local(t,M):
+        return np.kron(I(n//(2<<t)),np.kron(M,I(1<<t)))
+    def cx(c,t):
+        return I(n)[[x^(1<<t) if x&(1<<c) else x for x in range(n)]]
+    basis=[]
+    for i in range(n):
+        for j in range(i):
+            H=np.zeros((n,n))
+            H[i,j],H[j,i]=1.,-1.
+            basis.append(H)
+    for t in range(3):
+        F=local(t,G)
+        K=local(t,J)
+        for H in basis:
+            close(mm(H,F)-mm(F,F.T,H,F),0.,'IF231')
+            close(mm(F,H,F.T),p*H-p*p*mm(K,H,K)+a*p*(mm(K,H)-mm(H,K)),
+                  'IF232')
+    def tour(t):
+        c,d=[k for k in range(3) if k!=t]
+        return [(t,j) for j in (c,d,c,d)]
+    R=I(n)
+    matrices=[]
+    for i,(t,c) in enumerate(tour(0)+tour(1)):
+        matrices.append(mm(R.T,local(t,J),R))
+        R=mm(cx(c,t),R)
+        if i in (3,7):
+            close(R,I(n),'IF233 complete cycle')
+            constraints=np.array([np.hstack([mm(H,M)-mm(M,H) for M in matrices]).ravel()
+                                  for H in basis])
+            need(len(basis)-np.linalg.matrix_rank(constraints)==(4 if i==3 else 0),
+                 'IF234 one target versus two')
+    print('PASS  IF231-235 stationary internal transport and independent work blocks')
+
+
 if __name__ == '__main__':
     T,e = clock(G)
     test_forms(T,e)
@@ -1380,6 +1570,9 @@ if __name__ == '__main__':
     test_rotated_memory()
     test_global_bounds(T,e)
     test_path_bounds()
+    test_clock_extensions()
+    test_direction()
+    test_internal_rows()
     print('PASS  nested effects, one fixed-record tangent and forced response')
     print('PASS  enlarged memory, finite differences, gain, archive and mixtures')
     print('PASS  consistent and obstructed prices, one bit, births, phases, three calls')
