@@ -19,6 +19,16 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Identify the physical valuation on one registered history
+
+Use [IE1–17](../../02_REGISTRY/research/D0_GR_REGISTERED_PRICE_RU.md).
+The same paid comparison separates the effect of a joint archive charge
+from either marginal archive. Derive which operations on the primary
+history sum apply at registration. Test the mandatory joint term IE12,
+the actual source of a possible early stop, and every independent input
+in IE17. Preserve the active controller and the fixed field bank domain.
+Check admission and full costs before using this extended instrument.
+
 ## Determine the operational metric under refinement
 
 Use [ID27–55](../../02_REGISTRY/research/D0_GR_METRIC_LIMIT_RU.md#10-как-получить-полевые-уравнения-без-заранее-выбранной-меры)

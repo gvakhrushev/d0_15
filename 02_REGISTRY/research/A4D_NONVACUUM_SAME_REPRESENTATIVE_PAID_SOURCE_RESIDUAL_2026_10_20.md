@@ -194589,3 +194589,20 @@ directions near solutions. The work needed to preserve all marked tests
 at equal moments remains a separate physical cost. Charge selection,
 admission, physical readout and refinement of one execution still need
 proof. The §7fu withdrawal stands. GR_closed=false.
+
+### 7ic.3. The full price of a registered history
+
+[IE1–17](D0_GR_REGISTERED_PRICE_RU.md) and [finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_registered_price.py)
+use [ae4565ee](https://github.com/gvakhrushev/d0_15/commit/ae4565ee37b12b40a712c1eac5baa171851fd11e).
+With actual early registrations, a modified selector on the same seven
+geometric banks places all dependence of the classical law on the
+field in the correlation between the two archives. A full average
+price under the stated access and entropy conditions has strictly
+positive calibrated response, including all early outcomes. A single
+positive weight per registered fact with pointwise gain instead requires
+a nonvanishing joint charge. Under a constant early-stop price its mean
+and minimum yield different field equations. The pure coherent
+alternative need not retain any information response. Physical
+selection, payment of the full implementation, independent equations,
+admission of this extension and the full GR claim remain open.
+GR_closed=false.
