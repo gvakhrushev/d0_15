@@ -194720,3 +194720,30 @@ the coefficient algebra. It does not represent each individual signed
 leaf or derive the normalized algebra and price of the physical graph.
 Original valuation, admission and full source equivalence remain open.
 GR_closed=false. [Checks](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+### 7ic.8. When stationary completions agree on the field equations
+
+Input [0a8f71e6](https://github.com/gvakhrushev/d0_15/commit/0a8f71e6d26fe327abd54fef6e5f25c40fa458f6).
+[IF140–151](D0_GR_CLOCK_ACTION_RU.md#29-нужен-ли-вообще-выбор-самого-дешёвого-завершения)
+remove the requirement to select a single implementation minimum for
+the stated forward implication of Book III §03.25. On literal H.1 words
+a nonzero overlap has an exponential lower bound in the complete stage
+count. At bounded ratio to the youngest age the thermal scale is smaller.
+At zero overlap the free completion equations of the youngest layer give
+a signed, nonvanishing response on the required code effect. Independent
+variation of the last block prevents cancellation across copies.
+[IF128–139](D0_GR_CLOCK_ACTION_RU.md#27-прямой-вывод-из-тепла-и-обратной-связи)
+use one actual prepared column, the other live columns and both Hodge
+degrees. A common completion minimizes the weighted first two thermal
+harmonics and J. The remaining source is controlled at the actual gain.
+For zero feedback the inherited history, comparison precision and full
+additional work have to pass the thermal-scale bounds. A zero derivative
+at a centre alone does not control literal finite differences.
+
+[IF89–127](D0_GR_CLOCK_ACTION_RU.md#22-что-сохраняется-при-нулевом-возврате-к-началу)
+separately solve a conditional archive valuation and show when physical
+pinching changes future tests. No archive tariff is added to §03.25.
+The physical input, independent variations, horizon and sufficiently
+precise full §03.8 stationarity still have to follow from the same
+paid primary sum. GR_closed=false.
+[Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).

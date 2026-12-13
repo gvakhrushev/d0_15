@@ -21,6 +21,18 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+First test whether the full primary history enforces the independent
+apparatus and last-block field variations of [IF140–150](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#29-нужен-ли-вообще-выбор-самого-дешёвого-завершения).
+For the stated H.1 profile this suffices for the field implication of
+Book III §03.25 even with different stationary completions. Retain the
+actual precision, old contributions, operation constraints and absolute
+gain of [IF128–139](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#27-прямой-вывод-из-тепла-и-обратной-связи).
+A zero initial overlap can leave a factorially small thermal signal.
+On finite comparisons check the feedback contrast even when its smooth
+derivative vanishes. Derive admission of the informative query, horizon
+and equation of motion on this same execution. Keep the archive entropy
+model conditional and preserve all required future distinctions.
+
 Start with the paid transition graph and the allowed input. The
 [two-sector clock](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#20-что-меняет-минимальное-расширение-памяти)
 retains both actions in the limit on the specified LC section.

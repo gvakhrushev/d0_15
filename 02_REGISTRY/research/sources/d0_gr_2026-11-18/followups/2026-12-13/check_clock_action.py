@@ -1,4 +1,4 @@
-"""Finite controls for IF1-88. No identification of physical tariffs."""
+"""Finite controls for IF1-151. No identification of physical tariffs."""
 from fractions import Fraction
 from math import sqrt, log, asin, sin
 
@@ -742,6 +742,299 @@ def test_full_input():
     print('PASS  IF79 uniform bounds, IF85-86 readout and IF88')
 
 
+def test_clock_archive(T,e):
+    v,perp=G[:,0],G[:,1]
+    out=mm(CX,e[5].T,power(T,5),e[0]).reshape(2,2)
+    full=mm(power(T,6),e[0])
+    masses=np.array([norm(mm(e[s].T,full))**2 for s in (0,1,3)])
+    close(masses.cumsum(),[norm(mm(v[None,:],out,v[:,None]))**2,
+                           norm(mm(out,v[:,None]))**2,1],'IF90 clock')
+    sectors=[mm(e[s],e[s].T,full) for s in (0,1,3)]
+    lost=mm(full,full.T)-sum(mm(w,w.T) for w in sectors)
+    close(mm(full.T,lost,full),1-sum(masses**2),'IF109 pinching')
+    diffs=[]
+    for _ in range(len(T)**2):
+        diffs.append(abs(mm(e[0].T,lost,e[0])[0,0]))
+        lost=mm(T,lost,T.T)
+    need(max(diffs)>1e-4,'IF109 future distinguishes pinching')
+    def unitary(n):
+        return np.linalg.qr(rng.normal(size=(n,n))+1j*rng.normal(size=(n,n)))[0]
+    def next_pair(q):
+        y=np.zeros((2,2))
+        y[0]=sqrt(1-q)*v
+        y[1,0]=sqrt(q)
+        return y
+    def S(q):
+        return (sqrt(p*(1-q))+sqrt(p**3*q))**2
+    # a,d,r1,t1,d2,r2,t2,Spin-out,Spin-in. d carries the old port.
+    q1,q2=.392,.483
+    tau=positive(4)
+    tau=tau/np.trace(tau)
+    for old in [np.einsum('d,sk->dsk',w,I(4)) for w in
+                (v,perp,mm(G,v[:,None]).ravel())]+[unitary(8)[:,:4].reshape(2,4,4)]:
+        c=np.einsum('d,dsk->sk',v,old)
+        O=mm(c.conj().T,c)
+        for exact in (True,False):
+            V=np.einsum('a,dsk,ij,u,lm->adijulmsk',v,old,next_pair(q1),
+                        v,next_pair(q2)).astype(complex)
+            if not exact:
+                for h1,h2 in np.ndindex(2,2):
+                    key=(slice(None),slice(None),h1,slice(None),slice(None),h2)
+                    V[key]=np.einsum('os,...sk->...ok',unitary(4),V[key])
+                    V[key]*=np.exp(1j*rng.normal(size=(2,1,2,2,2,1,1)))
+            # Contract every suffix without materializing exponential projectors.
+            row=V
+            probs=[]
+            for j in range(7,-1,-1):
+                mat=row.reshape(-1,4)
+                current=mm(mat.conj().T,mat)
+                limit=O.copy() if j<2 else I(4)
+                for r,q in [(3,q1),(6,q2)]:
+                    limit*=S(q) if j<r else 1-p*p*q if j==r else 1
+                need(np.linalg.eigvalsh(limit-current).min()>-1e-12,'IF91 PSD')
+                if exact:
+                    close(current,limit,'IF92 saturated all columns')
+                probs.append(np.trace(mm(tau,current)).real)
+                if j:
+                    row=np.tensordot(v,row,axes=(0,j-1))
+            probs=np.array(probs[::-1])
+            close(sum(1-probs[:-1]),sum(np.arange(8)*np.diff(probs,prepend=0)),'IF93')
+    depth=[]
+    for n in [0,2,4]:
+        rot=mm(Z,power(G,(4-n)//2),Z,power(G,(4+n)//2))
+        close(rot,power(G,n),'IF105 actual SC5 factors')
+        m=norm(mm(perp[None,:],rot,v[:,None]))**2
+        depth.append(sum(1-probs[:-1])*(1-m)+8*m)
+    close((depth[2]-depth[0])/(depth[1]-depth[0]),20-32*p,'IF105 ratio')
+
+
+def test_optimal_archive():
+    ell=log(1/p)
+    def lg(x):
+        return log(x)/ell
+    def nent(v):
+        return sum(x*lg(x) for x in v if x>0)
+    def bisect(fun,lo,hi):
+        for _ in range(58):
+            mid=(lo+hi)/2
+            if fun(mid)>0:
+                hi=mid
+            else:
+                lo=mid
+        return (lo+hi)/2
+    lo=p*p/(1+p*p)
+    k=p*p*lg(9*p*p*lo/(1-p*p*lo))
+    need(k>0,'IF116 positive margin')
+    def pair(q,W,d):
+        a=p*p*q
+        b0=p*p*(sqrt(1-q)-sqrt(q))**2
+        b=max(b0,(1-a)/(1+W))
+        c=1-a-b
+        f=nent((a,b,c))+d*a-c*lg(W)
+        grad=p*p*(d+lg(a/b))
+        if b0==b:
+            grad+=p*p*(1-(1-2*q)/sqrt(q*(1-q)))*lg(W*b/c)
+        need(grad>=k-1e-11 and b<a,'IF116 gradient')
+        need(f+(1-q)*grad<=lg(a)+p*p*d+1e-11,'IF120')
+        # Produce the two real conditional branches and contract them.
+        ang=(1-b/(p*p))/(2*sqrt(q*(1-q)))
+        need(abs(ang)<=1+1e-12,'IF114 Gram')
+        alpha=sqrt(1-q)*np.array([1.,0.])
+        gamma=sqrt(q)*np.array([ang,sqrt(max(0,1-ang**2))])
+        w=np.zeros((2,2,2))
+        w[0]=np.outer(G[:,0],alpha)
+        w[1,0]=gamma
+        pas=np.einsum('j,ijk->ik',G[:,0],w)
+        close([1-norm(pas)**2,norm(mm(G[:,1][None,:],pas))**2,
+               norm(mm(G[:,0][None,:],pas))**2],[a,b,c],'IF114 vector')
+        return f,grad,np.array([a,b,c])
+    # Independent competitor search over actual conditional port, tail and angle.
+    for q in [p*p,.433,.5]:
+        for W,d,D in [(8,0,0),(17,.1,.45),(430,1,2),(2e6,1,1.6)]:
+            def slope(x):
+                Q=(q-x)/(1-x)
+                f,g,_=pair(Q,W,d)
+                return D+lg(x/(1-x))-f-(1-Q)*g
+            xc=(q-lo)/(1-lo)
+            need(slope(xc)>0,'IF119 right endpoint')
+            x=bisect(slope,0,xc)
+            close(slope(x),0,'IF119')
+            Q=(q-x)/(1-x)
+            need(Q>=p/2,'IF121')
+            f,g,_=pair(Q,W,d)
+            val=x*D+nent((x,1-x))+(1-x)*f
+            for _ in range(80):
+                x1=q*rng.random()
+                x0=(1-q)*rng.random()
+                z0=1-q-x0
+                y=q-x1
+                u=z0*rng.random()
+                a=p*p*y+u
+                b=p*p*(z0-u+y-2*sqrt((z0-u)*y)*rng.uniform(-1,1))
+                c=1-x1-x0-a-b
+                cand=nent([x0+x1,a,b,c])+D*(x0+x1)+d*a-c*lg(W)
+                need(cand>=val-1e-10,'IF118 competitor')
+    # Old port is first, h is an old sector at d=2 after renaming.
+    # Keep the complete law to compare with the absolute objective.
+    def solve(qs,h,z,rate):
+        costs=rate*np.arange(3+11*len(qs)-1)
+        def linear(lam):
+            L=costs.copy()
+            L[0]+=lam
+            t=p**(L[1]-L[0])
+            law=np.array([(1-h)/(1+t),(1-h)*t/(1+t),h])
+            price=sum(law*L[:3])+nent(law)
+            deriv=np.zeros(len(qs)+1)
+            deriv[-1]=L[2]-L[0]+lg(1+t)+lg(h/(1-h)) if h<1 else 0.
+            for i,q in enumerate(qs):
+                r=len(law)+8
+                w=np.array([p**(price-L[r])]+list(p**(L[r-8:r]-L[r])))
+                W=sum(w)
+                d=L[r+1]-L[r]
+                last=(i==len(qs)-1)
+                D=0 if last else L[r+2]-L[r]
+                def grad(x):
+                    Q=(q-x)/(1-x)
+                    f,g,_=pair(Q,W,d)
+                    return D+lg(x/(1-x))-f-(1-Q)*g
+                x=0. if last else bisect(grad,0,(q-lo)/(1-lo))
+                Q=(q-x)/(1-x)
+                f,g,m=pair(Q,W,d)
+                a,b,c=m*(1-x)
+                price=L[r]+x*D+nent([x,1-x])+(1-x)*f
+                deriv*=c*w[0]/W
+                deriv[i]=g
+                law=np.r_[law*w[0]*c/W,w[1:]*c/W,b,a,[] if last else [x]]
+                close(law.sum(),1.,'IF125 probability')
+                close(sum(law*L[:len(law)])+nent(law),price,'IF112-118 reconstruction')
+            return law,deriv,price
+        def diff(lam):
+            v=linear(lam)[0][0]
+            return lam+4*z/(1-z+z*v)
+        lam=bisect(diff,-4*z/(1-z),-4*z)
+        law,deriv,price=linear(lam)
+        v=law[0]
+        close(lam,-4*z/(1-z+z*v),'IF122')
+        val=price-lam*v-4*log(1-z+z*v)
+        close(val,sum(law*costs)+nent(law)-4*log(1-z+z*v),'IF111 absolute')
+        return val,deriv
+    for h,z,rate in [(.31,0.,0.),(.6,.3,.05),(1.,.4,1.)]:
+        xs=np.array([.399,.442,.404,h])
+        val,deriv=solve(xs[:-1],h,z,rate)
+        need(min(deriv[:-1])>0 and deriv[-2]>=k,'IF125 positive late gain')
+        for i in range(3+int(h<1)):
+            def step(t):
+                ys=xs+t*I(len(xs))[i]
+                return solve(ys[:-1],ys[-1],z,rate)[0]
+            dt=1e-5
+            close((step(dt)-step(-dt))/(2*dt),deriv[i],'IF125 envelope',2e-8)
+    print('PASS  IF89-127 actual clock, PSD, port, entropy, optimum and derivatives')
+
+
+def test_physical_heat():
+    # One helper, the actual head and tail, and every unused column.
+    v,w=G[:,0],G[:,1]
+    b=np.kron(np.kron(v,v),v)
+    Pt=np.kron(I(4),w[:,None])
+    Qr=np.kron(I(2),np.kron(w,v)[:,None])
+    P,Q=mm(Pt,Pt.T),mm(Qr,Qr.T)
+    pe=np.hstack((Pt,Qr))
+    basis=np.column_stack((b,pe,np.kron(np.kron(w,v),v)))
+    close(mm(basis.T,basis),I(8),'IF128')
+    def completion(y,eta):
+        F=mm(I(8)-np.outer(y,y),pe)*np.array([1.]*4+[eta]*2)
+        left,sv,right=np.linalg.svd(F,full_matrices=False)
+        W=-mm(left,right)
+        last=np.linalg.svd(np.column_stack((y,W)),full_matrices=True)[0][:,-1]
+        U=mm(np.column_stack((y,W,last)),basis.T)
+        close(mm(U.T,U),I(8),'IF131 isometry')
+        close(mm(U,b[:,None]).ravel(),y,'IF131 prepared column')
+        close(np.trace(mm(P+eta*Q,U)),-sv.sum(),'IF131 polar')
+        return U
+    def law(q,eta):
+        A=p*p*q
+        B=p*p*(sqrt(1-q)-sqrt(q))**2
+        C=1-A-B
+        T=sqrt(1-A+eta*eta*(1-B)+2*eta*sqrt(C))
+        slope=-p*p*(1-2*q)/sqrt(q*(1-q))
+        grad=(p*p+eta*eta*slope+eta*(p*p+slope)/sqrt(C))/(2*T)
+        return -3-eta-T,grad
+    def y(q):
+        return np.kron(v,np.r_[sqrt(1-q)*v,sqrt(q),0.])
+    def full(U,L):
+        # Physical growing shift with all birth complements.
+        sizes=[1,2,4]+[8]*L
+        idx=np.cumsum([0]+sizes)
+        e=[I(sum(sizes))[:,i:j] for i,j in zip(idx,idx[1:])]
+        E=[np.kron(I(n),v[:,None]) for n in [1,2,4]]+[I(8)]*(L-1)
+        T=sum(mm(e[i+1],g,e[i].T) for i,g in enumerate(E))
+        R=mm(e[0],b[None,:])
+        for i in range(1,4):
+            l=mm(I(sizes[i])-mm(E[i-1],E[i-1].T),*[g.T for g in E[i:]])
+            R+=mm(e[i],l)
+        T+=mm(R,U,e[-1].T)
+        close(mm(T,T.T),I(len(T)),'IF129 physical shift')
+        for h in range(1,L):
+            close(np.trace(power(T,h)),0,'IF129 no early wrap')
+        close(np.trace(power(T,L)),L*np.trace(mm(P,U)),'IF129 youngest age')
+        close(np.trace(power(T,L+1)),(L+1)*np.trace(mm(Q,U)),'IF129 next age')
+        return T
+    for q in [p*p,.4,.46,.5]:
+        for eta in [.0005,.01,.1]:
+            U=completion(y(q),eta)
+            minimum,grad=law(q,eta)
+            close(np.trace(mm(P+eta*Q,U)),minimum,'IF131-132')
+            dt=1e-5
+            close((law(q+dt,eta)[0]-law(q-dt,eta)[0])/(2*dt),grad,'IF133',1e-8)
+            need(grad>=p*p*(1-eta)/2,'IF133 sign')
+            for _ in range(6):
+                p0,p1=rng.normal(size=(2,2)),rng.normal(size=2)
+                alt=np.zeros((2,2,2))
+                alt[:,0,:]=sqrt(1-q)*p0/norm(p0)
+                alt[:,1,0]=sqrt(q)*p1/norm(p1)
+                V=completion(alt.ravel(),eta)
+                need(np.trace(mm(P+eta*Q,V))>=minimum-1e-10,'IF131 competitor')
+    # Fourier coefficients from the complete scene, independent of the clock.
+    parts=np.repeat([0,1,2],[9,11,13])
+    adj=(parts[:,None]!=parts[None,:]).astype(float)
+    h=(adj.sum(axis=0)+2)**(-.5)
+    beta=2*p*p
+    hs=[]
+    for t in 2*np.pi*np.arange(64)/64:
+        D=I(33)-adj*np.outer(h,h)-2*np.cos(t)*np.diag(h*h)
+        hs.append(sum(np.exp(-beta*np.linalg.eigvalsh(D))))
+    coeff=np.fft.rfft(hs).real/64
+    L=3
+    eta=(L+1)*coeff[L+1]/(L*coeff[L])
+    need(0<eta<=beta/22/L,'IF129 scene ratio')
+    U=completion(y(.45),eta)
+    T=full(U,L)
+    Z=heat_trace(T,beta)
+    lead=len(T)*(359+2*coeff[0])+4*L*coeff[L]*law(.45,eta)[0]
+    bound=8*(L+3)/(L+2)*np.exp(beta/22)*(beta/22/L)**2
+    need(abs(Z-lead)/(4*L*coeff[L])<bound,'IF138 absolute two grades')
+    # Both signatures including saddles and head-0 non-passive tails.
+    for sigma in [-1,1]:
+        for u in [v,w]:
+            q=.451
+            Y=np.kron(v,np.r_[sqrt(1-q)*u,sqrt(q),0.])
+            Yq=np.kron(v,np.r_[-u/(2*sqrt(1-q)),1/(2*sqrt(q)),0.])
+            A=norm(mm(P,Y[:,None]))**2
+            F=mm(I(8)-np.outer(Y,Y),Pt)
+            W=sigma*mm(F,herm(mm(F.T,F),lambda x:1/np.sqrt(x)))
+            X=np.outer(Yq,Y)-np.outer(Y,Yq)
+            slope=np.trace(mm(Pt.T,X,W))
+            close(slope,-sigma*(p*p-abs(sum(w*u))**2)/(2*sqrt(1-A)),'IF148-149')
+            need(abs(slope)>=p*p/2,'IF149 nonzero')
+    t=.9
+    q=t*t/(1+t*t)
+    ds=-p*p*t/((1+t*t)**2*sqrt(1-p*p*q))
+    dlog=2*p*(1+p*t)*(p-t)/(1+t*t)**2
+    ratio=p*t/((1+p*t)*(t-p))/(2*sqrt(1-p*p*q))
+    close(ds-ratio*dlog,0,'IF151 competing slopes')
+    print('PASS  IF128-151 two physical ages, full Hodge heat, polar completion, both signs')
+
+
 if __name__ == '__main__':
     T,e = clock(G)
     test_forms(T,e)
@@ -756,6 +1049,9 @@ if __name__ == '__main__':
     test_selection()
     test_two_sector_clock(T,e)
     test_full_input()
+    test_clock_archive(T,e)
+    test_optimal_archive()
+    test_physical_heat()
     print('PASS  nested effects, one fixed-record tangent and forced response')
     print('PASS  enlarged memory, finite differences, gain, archive and mixtures')
     print('PASS  consistent and obstructed prices, one bit, births, phases, three calls')
