@@ -19,6 +19,17 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Determine the operational metric under refinement
+
+Apply the [common-input limit of §7ee](../../02_REGISTRY/research/D0_GR_METRIC_LIMIT_RU.md).
+The full spatial profile depends on the actual return ratios. ID23–26
+show that even a convergent raw field sequence can have two different
+limiting connection responses on the stated live controller domain.
+Identify the observable metric before using ID7. Check the admission of
+the persistent controller, the physical variation space, the accumulated
+ratios and the complete normalized residual ID22. Keep the programmed
+and compulsory prices distinct until this comparison is proved.
+
 ## Establish when the reduced field equations are local
 
 Use [§7ic](../../02_REGISTRY/research/D0_GR_CAUSAL_RESPONSE_RU.md)

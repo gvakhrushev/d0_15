@@ -194550,3 +194550,23 @@ the missing response required to restore order. The physical space of
 variations, the full reduced price, the applicability of the causal
 comparison and the two-way limit remain unproved. This does not change
 the §7fu withdrawal or scientific acceptance. GR_closed=false.
+
+### 7ic.1. Which metric is selected in the common-field limit of §7ee
+
+[Proof ID1–26](D0_GR_METRIC_LIMIT_RU.md) and
+[controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_metric_limit.py)
+use [4e53496b](https://github.com/gvakhrushev/d0_15/commit/4e53496bb516e98f9e1985b140f7656d1776cd4d).
+For one raw field shared across a fixed finite programme family, the
+regular limit uses the actual spatial profile. At fixed nonzero past,
+the admissible profiles across the stated approximate solutions fill
+the convex hull of the active ones. A compact connection correction
+realizes the missing independent moments through the linear and
+quadratic curvature terms, without a mesh error multiplied by the
+number of repetitions times the single-block gain. All independent
+repeat, controller and earlier rows retain their stated norm budgets.
+ID24–26 extend the construction to a continuing history under the
+live CODE and sector preservation assumptions. Alternating two profiles
+can prevent a limiting connection response on the same limiting raw
+fields. Physical recognition of the metric, genuine control access
+and the complete primary price comparison ID22 remain open. The
+conditional result does not alter the §7fu withdrawal. GR_closed=false.
