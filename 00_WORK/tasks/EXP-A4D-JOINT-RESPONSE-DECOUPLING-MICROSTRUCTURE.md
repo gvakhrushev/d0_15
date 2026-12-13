@@ -21,6 +21,12 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+For the regular limit first use [IG51–69](../../02_REGISTRY/research/D0_GR_SHARED_EXECUTION_RU.md#12-переход-к-приближённым-весам-на-физическом-вложении).
+Test IG65 on the physically allowed products after internal stationarity,
+measure one nonzero binary price contrast and bound the remaining paid work
+in IG69. Keep the actual change of generator in IG55. Agreement of
+normalized probabilities alone does not choose which object is stationary.
+
 Consume [IG1–50](../../02_REGISTRY/research/D0_GR_SHARED_EXECUTION_RU.md)
 at the same retained cut. IG39 tests the entire positive leaf law even
 when hidden records vary with the preparation. Check admission of the

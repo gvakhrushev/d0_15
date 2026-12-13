@@ -194849,3 +194849,27 @@ reaction, admissible variation domain, and normalized source estimate
 are still required. No exact arithmetic obstruction is used as a
 lower bound on the physical derivative. The §7fu withdrawal and
 the full G0–G4 obligations stand. GR_closed=false.
+
+### 7ic.12. The physical scale and the joint equation without choosing one entropy formula
+
+Input [93fa606d](https://github.com/gvakhrushev/d0_15/commit/93fa606d2cf15db0284f12c774d08704b191ad3a).
+[IG51–69](D0_GR_SHARED_EXECUTION_RU.md#12-переход-к-приближённым-весам-на-физическом-вложении)
+and [controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_shared_execution.py).
+
+The pure-input test IG52 bounds the entire absolute mass variation of
+one fixed linear history map using one sharp retained comparison, with
+a bound independent of dimension. IG55 keeps the actual change of the
+map. IG56–58 distinguish the total, mean and minimum prices even for
+arbitrarily close laws. The rare-leaf example removes the minimum's
+extensive derivative while the mean response survives.
+
+On a full registered product law, the product comparison IG65 suffices
+for either a constant binary response or a strictly positive derivative
+throughout the noisy interval, with relative modulus IG66. This includes
+the mean and minimum under the exact positive leaf assumptions. The
+proof uses the strict finite catalyst criterion of Klimesh only as a
+mathematical implication. It assumes no free physical catalyst. A single
+nonzero calibration then yields IG69 with a common all-field decoder
+and the explicit residual needed in both directions of IG49. Deriving
+the physical product comparison, paid calibration and remaining work on
+the same actual stationary history remains open. GR_closed=false.

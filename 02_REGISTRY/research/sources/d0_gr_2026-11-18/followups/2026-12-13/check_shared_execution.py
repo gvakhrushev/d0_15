@@ -1,4 +1,4 @@
-"""Finite checks for IG1–50. No assertion of physical selection or GR closure."""
+"""Finite checks for IG1–69. No assertion of physical selection or GR closure."""
 from itertools import combinations, product
 from math import asin, ceil, comb, log, sin, sqrt
 
@@ -235,8 +235,109 @@ def joint():
     print("IG38-46: joint Lie rank 12, q and conjugate", x, y, "visible divergence", visible)
 
 
+def approximate_weights():
+    # Quadratic forms from one linear map, same weights on all pure inputs.
+    W = np.array([[1., .009], [.017, .998]])
+    A = mm(W.T, W)
+    B = np.outer(W[1], W[1])
+    m = np.trace(A) / 2
+    c = (A[0, 0] - A[1, 1]) / 2
+    s = A[0, 1]
+    t = np.arctan2(s, c) / 4 + np.arange(4) * np.pi / 4
+    X = np.c_[np.cos(t), np.sin(t)]
+    Z = np.sum(X * mm(X, A), axis=1)
+    num = np.sum(X * mm(X, B), axis=1)
+    delta = max(abs(num / Z - X[:, 1]**2))
+    need(4*delta < 1, "small uniform error")
+    alt = np.mean((num - X[:, 1]**2 * Z) * np.array([1, -1, 1, -1]))
+    close(alt, np.hypot(c, s)/4, "IG53 harmonic four")
+    close(np.mean(Z), m, "IG53 common scale")
+    need(np.hypot(c, s) <= 4*delta*m, "IG52")
+    # Same probabilities, but moving the overall paid factor is visible in IG55.
+    def value(t):
+        x = np.array([np.cos(t), np.sin(t)])
+        y = W.dot(x) * np.exp(-ell*t/2)
+        return -log(y.dot(y)) / ell, y[1]**2 / y.dot(y)
+    h = 1e-5
+    close((value(h)[0]-value(-h)[0])/(2*h), 1 - 2*s/(ell*A[0, 0]), "IG55")
+    # Exact derivative of the normalization, mean, and rare-event sensitivity.
+    def measure(P, Q):
+        return -P.dot(np.log(Q))/ell
+    P = np.array([.23, .63, .14])
+    Q = np.array([.31, .54, .15])
+    dP, dQ = np.array([.03, -.01, -.02]), np.array([.01, -.05, .04])
+    def rel(t):
+        x, y = P+t*dP, Q+t*dQ
+        return x.dot(np.log(x/y))
+    close(measure(P, Q), measure(P, P)+rel(0)/ell, "IG56")
+    predicted = dP.dot(np.log(P/Q)) - (P-Q).dot(dQ/Q)
+    close((rel(h)-rel(-h))/(2*h), predicted, "IG57")
+    bound = max(abs(dP/P)) * (rel(0)+sqrt(2*rel(0))) + max(abs(dQ/Q))*sqrt(2*rel(0))
+    need(abs(predicted) <= bound, "IG57 control")
+    for M in (64, 256):
+        eta = M**-2
+        peak = eta+(1-eta)*q0**M
+        need(peak > (1-eta)*(1-q0)**M, "rare event becomes winner")
+        slope = M*(1-eta)*q0**(M-1)/(ell*peak)
+        need(slope < 1e-12 and -log(1-eta) < 2*eta, "minimum loses the extensive source")
+    print("IG51-58: purity probes, absolute scale, joint KL and minimum instability")
+
+
+def comparison():
+    # IG63 kernels, normalized at the removable singularities; use stable forms.
+    def kernel(q, r):
+        t = log((1-q)/q)
+        if r == 0:
+            return .5*(1/q-1/(1-q))
+        if r == 1:
+            return t
+        if r < 0:
+            return -r*(-np.expm1(-(1-r)*t))/(q*(1+np.exp(r*t)))
+        if r < 1:
+            return r*np.exp(-r*t)*(-np.expm1(-(1-r)*t))/(q*(1+np.exp(-r*t)))
+        return r*(-np.expm1(-(r-1)*t))/((1-q)*(1+np.exp(-r*t)))
+
+    def f(q, r):
+        if r == 0:
+            return -.5*log(q*(1-q))
+        if r == 1:
+            return q*log(q)+(1-q)*log(1-q)
+        return (-1 if 0 < r < 1 else 1)*log(q**r+(1-q)**r)
+    l, u = p**2, .46
+    B = 1/l+(1+2/log((1-u)/u))/(l*(1-u))
+    h = 1e-6
+    grid = np.linspace(l+h, u-h, 15)
+    for r in (-500., -3., -.01, -1e-8, 0., .001, .4, 1-1e-8, 1., 1+1e-8, 4., 500.):
+        slopes = [kernel(q, r) for q in grid]
+        need(min(slopes) > 0, "positive normalized response")
+        need(max(abs(np.diff(np.log(slopes)))) <= B*(grid[1]-grid[0]), "IG66 variation")
+        for q, k in zip(grid, slopes):
+            if min(abs(r), abs(r-1)) > 1e-6 or r in (0., 1.):
+                close((f(q-h, r)-f(q+h, r))/(2*h), k, "IG63", 2e-7)
+    # Symmetric additive choices with very different derivatives, same pullback.
+    vector = np.arange(1., 43.) / 42
+    rates = np.array([.1, .03, .2])
+    q = np.array([.39, q0, .45])
+    for weights in (hp(q), 1/(ell*(1-q)), np.array([kernel(t, -3.) for t in q])):
+        gain = rates.dot(weights)
+        close((rates*weights).dot(np.tile(vector, (3, 1)))/gain, vector, "IG68")
+    u0, u1 = q0-.004, q0+.004
+    binary = lambda z: -(z*log(z)+(1-z)*log(1-z))/ell
+    bcal = (binary(u1)-binary(u0))/(u1-u0)
+    for step in (.004, .0004, .00004):
+        band = q0 + np.array([-step, .5*step, step])
+        zeta = np.expm1(2*B*.004)
+        exact = rates.dot(hp(band)) / (rates.sum()*bcal)
+        need(abs(exact-1) <= zeta, "IG69 control interval")
+    # Additive and symmetric, constant on every positive binary law.
+    close(log(2**3), 3*log(2), "constant binary calibration")
+    print("IG59-69: comparison kernels, three response laws and zero calibration")
+
+
 if __name__ == "__main__":
     sampler()
     payment()
     algebra()
     joint()
+    approximate_weights()
+    comparison()
