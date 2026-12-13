@@ -194951,3 +194951,35 @@ the feedback differential, including independent preparations, history,
 clock and controls. The pure partition case needs a separate gain.
 Physical admission of the comparisons, the actual price, the kernel
 estimate and both directions of the physical limit are open. GR_closed=false.
+
+### 7ic.17. Which distinction forces continuation and when all near-minimal tests give the same response
+
+Input [ccadc346](https://github.com/gvakhrushev/d0_15/commit/ccadc346479875a1d6a574b417aa1e6511e7362f).
+[Proof, II1–60](D0_GR_HISTORY_SELECTION_RU.md) and
+[finite controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_history_selection.py).
+
+II1–7 distinguish modal records from modal classes. II8–33 derive the
+duration and the leading stopped price differential for testing the
+active records against the passive inclusion. With fixed irreducible
+algebraic finite memory, cancellation of every leading row at the H.1
+centre requires the conditional work 1+2b up to a state potential.
+Access to the unread NPS2 zero tail changes the comparison. II34–40 give
+a sharp active stopping bound and an insertion test on the whole paid
+future, with the new reading explicitly charged.
+
+[II41–60](D0_GR_HISTORY_SELECTION_RU.md#10-проверка-порядка-двух-действующих-исполнений)
+compare two active preparations in unknown order. Under the stated
+access and integrability conditions, every asymptotically shortest
+procedure has the same leading differential of duration in the dual
+norm over all reached probability rows. The implication for the price
+requires control of fluctuations around work proportional to duration
+and a separate bound on direct variations. A verdict charge can reverse
+the sign. Equal shifts of the two preparations cancel to leading order.
+At fixed error the optimal mean duration interpolates two neighboring
+thresholds. Every exact optimum stops between the corresponding first
+exit times. The common-price condition II58 transfers this to mean work.
+Reoptimizing at each field changes the leading scale on the paired
+inputs while keeping its orientation.
+The required physical distinction, actual paid law, admissible
+variations, joint internal equations and both physical limits remain
+open. GR_closed=false.

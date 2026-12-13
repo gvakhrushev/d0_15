@@ -21,6 +21,20 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+Establish which two physical histories still need to be distinguished.
+A witness of execution alone can be independent of the field. For two
+active H.1 inputs in unknown order, [II41–60](../../02_REGISTRY/research/D0_GR_HISTORY_SELECTION_RU.md#10-проверка-порядка-двух-действующих-исполнений)
+give a common leading differential across near-minimal stopping rules
+with controlled tails and price fluctuations. Check actual order memory,
+the available tests and any side information first. Then derive the
+paid law, bound direct work on all independent variations, and verify
+the physical lift on both sides. Equal common shifts can cancel.
+Distinguish the derivative of a fixed implementation from reoptimizing
+at fixed accuracy. II55–60 give the exact optimum and the limits of
+this comparison under the stated pricing and randomization assumptions.
+For active versus passive execution, a readable zero tail changes the
+duration bound (II34–40). Neither discrimination task is yet forced.
+
 For the whole physical history first determine which alternatives are paid
 as completed records. If two equally probable names with different passive
 weights and independent preparations are admitted, use [IH97–101](../../02_REGISTRY/research/D0_GR_NONLINEAR_WORK_RU.md#19-как-отделить-нормировку-всей-истории-от-цены-выбора).
