@@ -194873,3 +194873,24 @@ nonzero calibration then yields IG69 with a common all-field decoder
 and the explicit residual needed in both directions of IG49. Deriving
 the physical product comparison, paid calibration and remaining work on
 the same actual stationary history remains open. GR_closed=false.
+
+### 7ic.13. One native extension and a single joint comparison of the full archive
+
+Input [0811a058](https://github.com/gvakhrushev/d0_15/commit/0811a058c0887a45cc6dc1fac40c31997c95d21a).
+[Proof and physical scope](D0_GR_SHARED_EXECUTION_RU.md#14-один-разрешённый-поворот-вместо-правила-для-всех-произведений)
+and [finite checks](sources/d0_gr_2026-11-18/followups/2026-12-13/check_shared_execution.py).
+
+IG70–82 replace arbitrary product comparisons in IB126–127 with a
+single fixed extension on a fresh register. The exact relation at
+every address of its repeated use already forces the common mass.
+The absolute accuracy needed on rare addresses is retained.
+
+IG83–86 show why a fixed error penalty on the complete registered
+experiment can lose the field relative to an independent prior variation.
+IG87–93 recover the original differential using a joint comparison with
+the passive support inside each record, including nonscalar variations
+of the past. This identity neither authorizes disturbance of the past
+nor derives a tariff from the normalized data. Establish the paid
+operator binding and the residual IG91 before invoking IG49–50.
+The original physical and independent acceptance gates remain open.
+GR_closed=false.

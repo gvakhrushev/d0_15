@@ -1,4 +1,4 @@
-"""Finite checks for IG1–69. No assertion of physical selection or GR closure."""
+"""Finite checks for IG1–93. No assertion of physical selection or GR closure."""
 from itertools import combinations, product
 from math import asin, ceil, comb, log, sin, sqrt
 
@@ -334,6 +334,130 @@ def comparison():
     print("IG59-69: comparison kernels, three response laws and zero calibration")
 
 
+def archive():
+    """Joint laws, including the invalid answers and the old state."""
+    A, B = np.array([p**6, 4*p**3]), np.array([p, p**2])
+    gate, v = np.array([[a, -p], [p, a]]), np.array([a, p])
+    close((gate @ v)**2, A, "IG71 probabilities")
+    close(v @ gate @ v, a, "IG71 amplitude")
+    u, w = np.sqrt(A*B)
+    close(u+w, a, "IG74 joint mass")
+    l, b = 5*ell, log(4*p)
+    close(np.log(A/B), [-l, b], "IG79 increments")
+    close(u*np.sinh(l/2), w*np.sinh(b/2), "IG78 boundary root")
+    for j, k in product(range(9), repeat=2):
+        x, y = A[0]**j*A[1]**k, B[0]**j*B[1]**k
+        close(log(x/y), -l*j+b*k, "IG79 addresses")
+        close(np.sqrt((x*A)*(y*B)).sum()/sqrt(x*y), a, "IG72")
+    # A normalized symmetric law vanishing on the axes can fail IG72.
+    def wrong(x, y):
+        return 2*x*y/(x+y)
+    d = wrong(A, B).sum()
+    need(abs(wrong(.2*A, .7*B).sum() - d*wrong(.2, .7)) > .01, "IG72 falsification")
+    # An asymmetric power passes one orientation.
+    need(abs((A**.25*B**.75).sum() - (B**.25*A**.75).sum()) > .001, "IG75 reflection")
+    alpha, beta = u/a, w/a
+    H = l+b
+    for freq in (.001, .05, .45):
+        def F(t):
+            return .8+.2*np.cos(freq*t)
+        eps = .2*abs(alpha*np.exp(-1j*freq*l)+beta*np.exp(1j*freq*b)-1)
+        D = 2*eps/(alpha*beta)
+        for N in (2, 9, 35):
+            t = np.linspace(-80, 80, 1701)
+            need(np.all(abs(F(t+H)-F(t)) <= F(t)/N+(N+1)*D/2), "IG81 recurrence")
+            need(np.all(abs(F(t-l)-F(t)) <= eps+beta*(F(t-l)/N+(N+1)*D/2)), "IG81 shift")
+
+    S = p+p**3
+    R = np.array([p, p**3])/S
+    eta = .995
+    for q in (p**2, .5):
+        need(R.dot(np.sqrt([p/(1-q), p**3/q])) < eta, "IG84 contraction")
+
+    def risk(n, q, s, lam):
+        j = np.arange(n+1)
+        mult = np.array([comb(n, int(k)) for k in j], dtype=float)
+        X = mult * q**j * (1-q)**(n-j)
+        Y = lam*mult * p**(n+2*j)
+        T = lam*S**n
+        close(Y.sum()/T, 1, "IG83 valid passive mass")
+        close(X.sum(), 1, "IG83 full actual probability")
+        disc = np.hypot(X-Y, 2*sqrt(1-s)*np.sqrt(X)*np.sqrt(Y))
+        r = (2*s*X/(X+Y+disc))*Y
+        gap = 1-np.minimum(X, Y).sum()/T
+        need(-1e-12 <= gap <= sqrt(lam)*eta**n+1e-12, "IG84")
+        # Implicit derivative of r^2-(X+Y)r+sXY=0.
+        dX = X*(j-n*q)/(q*(1-q))
+        return r.sum()/T, (X/disc*Y).sum()/T, (dX/disc*(s*Y-r)).sum()/T
+    for lam in (.2, 1., 7.):
+        for q in (p**2, q0, .5):
+            for s in (.19, .6, .91):
+                n, h = 13, 1e-6
+                val, old, current = risk(n, q, s, lam)
+                close(old, (risk(n, q, s+h, lam)[0]-risk(n, q, s-h, lam)[0])/(2*h), "IG86 old", 1e-7)
+                close(current, (risk(n, q+h, s, lam)[0]-risk(n, q-h, s, lam)[0])/(2*h), "IG86 current", 1e-7)
+                need(0 < val < 1 and old > 0 and current < 0, "IG85 orientation")
+    val, old, current = risk(320, q0, .6, 1.)
+    need(abs(val-.6) < .001 and abs(old-1) < .001 and abs(current) < .01, "IG86 saturation")
+    print("IG70-86: one native rotation, countermodels and full-history risk")
+
+
+def joint_return():
+    # Keep both registered labels and the passive-only sector. Vary the
+    # old principal angles, the current masses and their completion.
+    r, z = 4, 2**-20
+    mu = np.array([p, p**3, p**4])
+    theta = .71
+    scale = sqrt(p*(1-q0)) + sqrt(p**3*q0)
+    directions = np.array([.6, -.8, .45, .2])
+
+    def compare(t, dq, old, angles):
+        mass = np.array([1-q0-dq*t, q0+dq*t, 0.])
+        k = np.cos(theta+t*old)
+        ds, aa = [], []
+        for i in range(3):
+            c = k*np.cos(angles[i]*t)
+            mat = np.vstack([np.diag(c), np.diag(np.sin(theta+t*old)*np.cos(angles[i]*t)),
+                             np.diag(np.sin(angles[i]*t))])
+            close(mat.T @ mat, np.eye(r), "IG87 isometry")
+            ds.append(sqrt(mass[i]*mu[i])*mat[:r])
+            aa.append(mass[i]*np.linalg.norm(mat[:r])**2/r)
+        close(sum(np.sqrt(mu*aa)), sum(np.linalg.norm(D)/sqrt(r) for D in ds), "IG88")
+        op = sum(ds)
+        cret = sum(np.sqrt(mu*aa))
+        lo = np.linalg.norm(op)/sqrt(r)
+        hi = np.max(k)*np.sqrt(mass*mu).sum()
+        need(lo-1e-13 <= cret <= hi+1e-13, "IG89 endpoints")
+        exact = -np.log1p(z*(np.linalg.eigvalsh(op.T @ op)-1)).sum()
+        readout = -r*np.log1p(z*(cret**2-1))
+        for i in range(2):
+            norm0 = sqrt(mu[i]*[1-q0, q0][i])*np.cos(theta)
+            X = ds[i]-norm0*np.eye(r)
+            rem = np.linalg.norm(ds[i])/sqrt(r)-norm0-np.trace(X)/r
+            need(-1e-14 <= rem <= np.linalg.norm(X)**2/(2*r*norm0)+1e-14, "IG93")
+        return np.array([exact/z, readout/z, sum(aa), cret])
+
+    angles = np.array([[.8, -.2, .3, -.6], [-.4, .7, .5, .1], np.zeros(r)])
+    c0 = np.cos(theta)**2*scale**2
+    w = r*c0/(1-z+z*c0)
+    slope = (.5*sqrt(p/(1-q0))-.5*sqrt(p**3/q0))/scale
+    for dq, old in ((1., np.zeros(r)), (0., directions), (.3, directions), (0., np.zeros(r))):
+        h = 1e-5
+        grad = (compare(h, dq, old, angles)-compare(-h, dq, old, angles))/(2*h)
+        close(grad[0], grad[1], "IG90 full operator", 2e-8)
+        close(grad[2], -np.sin(2*theta)*old.mean(), "support loses current", 2e-8)
+        close(grad[1], 2*w*(slope*dq+np.tan(theta)*old.mean()), "IG91 trace", 2e-8)
+    close(compare(0., 1., directions, angles)[3], sqrt(c0), "IG89 equality")
+    need(abs(compare(.35, .1, directions, angles)[0]-compare(.35, .1, directions, angles)[1]) > 1e-6,
+         "not an off-section identity")
+    delta = .004
+    HL = r*z*c0*(1+delta)**2/(1-z)
+    for factor in (1-delta, 1+delta):
+        err = r*abs(np.log1p(z*(c0*factor**2-1))-np.log1p(z*(c0-1)))
+        need(err <= -2*HL*np.log1p(-delta), "IG92")
+    print("IG87-93: support, joint reading, nonscalar past and independent first variations")
+
+
 if __name__ == "__main__":
     sampler()
     payment()
@@ -341,3 +465,5 @@ if __name__ == "__main__":
     joint()
     approximate_weights()
     comparison()
+    archive()
+    joint_return()

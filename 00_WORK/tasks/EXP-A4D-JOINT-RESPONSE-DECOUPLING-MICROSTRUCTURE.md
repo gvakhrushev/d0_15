@@ -21,7 +21,15 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
-For the regular limit first use [IG51–69](../../02_REGISTRY/research/D0_GR_SHARED_EXECUTION_RU.md#12-переход-к-приближённым-весам-на-физическом-вложении).
+For the original feedback use [IG70–93](../../02_REGISTRY/research/D0_GR_SHARED_EXECUTION_RU.md#14-один-разрешённый-поворот-вместо-правила-для-всех-произведений).
+Determine what is charged on a split of the joint record and on
+variations preserving both the marked outcomes and the return operator.
+IG72 tests one native extension. IG90 is an operator identity at LC4,
+not permission to measure sealed memory. Keep the absolute gain, full
+clock and actual residual in IG91. A fixed penalty in an optimal binary
+decision can amplify the prior contribution relative to the field.
+
+For a price on the registered law use [IG51–69](../../02_REGISTRY/research/D0_GR_SHARED_EXECUTION_RU.md#12-переход-к-приближённым-весам-на-физическом-вложении).
 Test IG65 on the physically allowed products after internal stationarity,
 measure one nonzero binary price contrast and bound the remaining paid work
 in IG69. Keep the actual change of generator in IG55. Agreement of
