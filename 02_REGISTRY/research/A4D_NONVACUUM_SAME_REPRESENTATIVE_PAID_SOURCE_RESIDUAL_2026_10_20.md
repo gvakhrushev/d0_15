@@ -195024,3 +195024,21 @@ retains an entropy term. IJ35–39 transfer its leading duration response
 through independently varied inputs across near-minimal rules under the
 stated conditions. No physical choice of task, ensemble or valuation,
 admission of the required variations, or GR limit follows. GR_closed=false.
+
+### 7ic.20. The operator action at a stopped decision and the common test of the entire record
+
+Input [8df8eee0](https://github.com/gvakhrushev/d0_15/commit/8df8eee06cc5090df511f8ce33ed7d4672e1266a).
+[IJ52–92](D0_GR_RETAINED_TESTS_RU.md#10-что-действительно-даёт-исходное-операторное-действие-на-том-же-различении)
+and [controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_retained_tests.py).
+
+With one internal order name and a fixed paid horizon the aligned
+feedback is dominated by rare short decision prefixes. All rules in the
+adjacent exit strip retain a positive common response. Near-minimal mean
+decision time alone allows opposite signs. A common test of total parsed
+length with sublinear error and a separate invalid sector controls the
+sum of the adverse independent rows of the overlap bound. Two exact
+joint counts already attain the fine-record value and its differential
+at the centre. IJ91–92 exclude even one unchanged passive all-valid
+probability for the early completions with exact active readback. Check actual attainability, common passive-reader masses,
+direct recovery derivatives and full physical residual at the true
+exponentially small gain. Unread suffixes remain paid. GR_closed=false.

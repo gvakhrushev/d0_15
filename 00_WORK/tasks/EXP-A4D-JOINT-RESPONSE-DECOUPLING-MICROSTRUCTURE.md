@@ -21,6 +21,13 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+For the original operator action, [IJ52–92](../../02_REGISTRY/research/D0_GR_RETAINED_TESTS_RU.md#10-что-действительно-даёт-исходное-операторное-действие-на-том-же-различении)
+compare a stopped record with all manufactured reports. Check the same
+reader on the passive embedding, including the invalid sector. Near-minimal
+decision time alone allows opposite signs. With the common length check
+use IJ86–89 and the actual gain in IJ66, including the cost of every
+manufactured suffix and the retained old input.
+
 First identify the physical ensemble and the observable part of the
 payment. [IJ1–51](../../02_REGISTRY/research/D0_GR_RETAINED_TESTS_RU.md)
 derive conditional equality of compatible side records from two delayed

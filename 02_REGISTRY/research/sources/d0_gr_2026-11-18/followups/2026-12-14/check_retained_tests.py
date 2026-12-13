@@ -1,6 +1,6 @@
-"""Finite checks for IJ1–51. No admission of the price, task or GR limit."""
+"""Finite checks for IJ1–92. No admission of the price, task or GR limit."""
 from itertools import product
-from math import ceil, cos, exp, floor, isclose, log, pi, sinh, sqrt, tanh
+from math import acosh, ceil, cos, cosh, exp, isclose, log, pi, prod, sin, sinh, sqrt, tanh
 
 import numpy as np
 
@@ -293,9 +293,186 @@ def ensemble_checks():
     need(abs(D) <= sqrt(log(2)**2+2)*(sqrt(Vplus)+sqrt(Vminus))/(2*ell), "IJ51")
 
 
+def return_masses(x, y):
+    return [sqrt(prob*p**(2+2*(length-2))) for _, prob, _, length in law(x, y)]
+
+
+def calibration(m, x, y):
+    w0, v, u, w1 = return_masses(x, y)
+    tau = acosh((1-w0-w1)/(2*sqrt(u*v)))
+    lam = log(x*(1-y)/(y*(1-x)))
+    return cosh(m*lam/4)/cosh(m*tau), tau
+
+
+def operator_checks():
+    # Full active words, passive sectors and a common finite ceiling.
+    x, y, m, n = .47, .41, 2, 5
+    weights = return_masses(x, y)
+    def enumerate_words(x, y):
+        w = return_masses(x, y)
+        def rec(steps, state):
+            if abs(state) == m or steps == n:
+                return 1.
+            return sum(weight*rec(steps+1, inc+state)
+                       for weight, inc in zip(w, (0, -1, 1, 0)))
+        return rec(0, 0)
+    D = sum(weights)
+    L = enumerate_words(x, y)
+    close(L, enumerate_words(y, x), "exchange")
+    need(0 < L-calibration(m, x, y)[0] < D**n, "IJ59 ceiling")
+    need(D <= 1-p**4, "honest passive branches")
+    head = sqrt(p*p*p)+sqrt(p**2*p**5)
+    close(head, p*sqrt(p)+p**3*sqrt(p), "name copy")
+    for h in (weights[0], weights[-1]):
+        flag = p**4
+        total = sum(pr*weight*(1 if early and weight == h else L)
+                    for early, pr in ((True, flag), (False, 1-flag))
+                    for weight in weights)
+        close(total, flag*h+(D-flag*h)*L, "IJ73 both continuations")
+
+    # Independently solve the discounted exit problem.
+    q, A = .412, log(4)
+    target = (3*q-1)/(2*q*(1-q)*sqrt(1-2*q+5*q*q))
+    for m in (4, 12, 32, 64, 128):
+        x, y = q, q/(q+(1-q)*exp(A/m))
+        L, tau = calibration(m, x, y)
+        w0, v, u, w1 = return_masses(x, y)
+        size = 2*m-1
+        G = np.eye(size)*(1-w0-w1)-np.eye(size, k=1)*u-np.eye(size, k=-1)*v
+        rhs = np.zeros(size)
+        rhs[0], rhs[-1] = v, u
+        values = np.linalg.solve(G, rhs)
+        weighted_time = np.linalg.solve(G, values)[m-1]/values[m-1]
+        close(values[m-1]/L, 1., "IJ59 exit")
+        close(weighted_time, m*tanh(m*tau)/(2*sqrt(u*v)*sinh(tau)), "IJ60")
+        dx = 5.e-7
+        flag = p**ceil(2*golden(m))
+        def ln_mass(t, which):
+            W, _ = calibration(m, x+t, y+t)
+            if which is None:
+                return log(W)
+            masses = return_masses(x+t, y+t)
+            h = masses[which]
+            return log(flag*h+(sum(masses)-flag*h)*W)
+        def response(which):
+            return (ln_mass(-dx, which)-ln_mass(dx, which))/(2*dx)
+        common = response(None)/m
+        if m == 128:
+            close(common, target, "IJ62 common scale", .015)
+            passive = (1-p**4)**(2*(1000+1))
+            for which in (0, 3):
+                # L_infinity is a lower bound at every finite horizon.
+                bound = head*exp(ln_mass(0, which))
+                need(bound**2 > passive, "IJ92 forbids passive preservation")
+                V = np.array([1., 0.])
+                B = np.array([bound, sqrt(1-bound**2)])
+                close(overlap(B, V)**2/bound**2, 1., "IJ91 sharp at zero miss")
+            close(response(0), 1/(1-q), "IJ74 early 00", .025)
+            close(response(3), -1/q, "IJ74 early 11", .025)
+            print("Operator calibration at m=128, common and two early signs",
+                  *(round(a, 5) for a in (common, response(0), response(3))))
+
+    eps = .21
+    A = log((1-eps)/eps)
+    x, y = .475, .425
+    d = x-y
+    lam = log(x*(1-y)/(y*(1-x)))
+    m = ceil(A/lam)+1
+    N = m*tanh(m*lam/2)/d
+    e = 1/(1+exp(m*lam))
+    r = (eps-e)/(.5-e)
+    def F(a):
+        return (1-2*a)*log((1-a)/a)
+    derivative = -2*A-(1-2*eps)/(eps*(1-eps))
+    e0 = 1/(1+exp(A/2))
+    gap = F(e0)-F(eps)-derivative*(e0-eps)
+    need(gap > 0 and r*gap <= lam*d*(1-r)*N-F(eps)+1.e-12, "IJ53")
+    theta = np.arcsin(p)
+    def rot(k):
+        return np.array([[cos(k*theta), -sin(k*theta)], [sin(k*theta), cos(k*theta)]])
+    X = np.array([[0., 1.], [1., 0.]])
+    for flip in (-1, 1):
+        for w in (0, 1):
+            cx = X if w else np.eye(2)
+            actual = np.einsum("ij,jk,kl,ln->in", cx, rot(flip*5), cx, rot(13))
+            need(np.max(abs(actual-rot(13+flip*5*(-1)**w))) < 1.e-12, "IJ68")
+
+
+def grouped_checks():
+    # All 256 active words, one name and independent prefix variations.
+    M = 8
+    def trial(x, y, kind):
+        groups = {}
+        words = list(product((0, 1), repeat=M))
+        freq = [x, y]*(M//2)
+        P, mu = {}, {}
+        for word in words:
+            P[word] = prod(t if bit else 1-t for bit, t in zip(word, freq))
+            mu[word] = p**(M+2*sum(word))
+            key = ((sum(word[::2]), sum(word[1::2])) if kind == 0 else
+                   sum(word) if kind == 1 else (sum(word)//3, word[:2]))
+            groups.setdefault(key, []).append(word)
+        fine = sum(sqrt(P[i]*mu[i]) for i in words)
+        total, Q, osc = 0., {}, 0.
+        for group in groups.values():
+            pg = sum(P[i] for i in group)
+            mg = sum(mu[i] for i in group)
+            total += sqrt(pg*mg)
+            logs = [log(P[i]/mu[i]) for i in group]
+            osc = max(osc, max(logs)-min(logs))
+            for i in group:
+                Q[i] = P[i]*sqrt(mg/pg)
+        Q = {i: q/total for i, q in Q.items()}
+        R = {i: sqrt(P[i]*mu[i])/fine for i in words}
+        kl = sum(Q[i]*log(Q[i]/R[i]) for i in words)
+        need(kl <= osc/2+1.e-12 and -1.e-12 < log(total/fine) <= osc/2+1.e-12,
+             "IJ80 full support")
+        gap = gap2 = norm = 0.
+        for level, t in enumerate(freq):
+            tilted = sqrt(p**3*t)/(sqrt(p*(1-t))+sqrt(p**3*t))
+            for pre in product((0, 1), repeat=level):
+                cells = [i for i in words if i[:level] == pre]
+                mass = sum(Q[i] for i in cells)
+                cond = sum(Q[i] for i in cells if i[level])/mass
+                row = mass*(t-cond)/(2*t*(1-t))
+                fine_row = sum(R[i]*(t-i[level]) for i in cells)/(2*t*(1-t))
+                if kind == 0 or (kind == 1 and x == y):
+                    close(row, fine_row, "IJ76 all prefix derivatives")
+                gap += mass*abs(cond-tilted)
+                gap2 += mass*(cond-tilted)**2
+                norm += abs(row)
+        need(2*gap2 <= kl+1.e-11 and gap**2 <= M*osc/4+1.e-11, "IJ86")
+        # Imperfect aligned scalar recoveries, including the direct derivative.
+        def retained(t):
+            return sum(Q[i]*(.5+t)*(1+.25*i[-1]) for i in words)
+        fraction = retained(0)
+        tilted_Q = {i: Q[i]*.5*(1+.25*i[-1])/fraction for i in words}
+        kl2 = sum(tilted_Q[i]*log(tilted_Q[i]/R[i]) for i in words)
+        need(kl2 <= osc/2-log(fraction)+1.e-12, "IJ88")
+        z, step, rank = .13, 2.e-6, 4
+        alpha = rank*z*(total*fraction)**2/(1-z+z*(total*fraction)**2)
+        def feedback(t):
+            return -rank*log(1-z+z*(total*retained(t))**2)
+        close((feedback(step)-feedback(-step))/(2*step), -4*alpha, "IJ89", 2.e-7)
+        if kind == 0 or (kind == 1 and x == y):
+            close(total, fine, "sharp joint counter")
+        else:
+            need(total > fine+1.e-9 and norm > 0, "loss in a coarse counter")
+    for kind in range(3):
+        trial(.47, .405, kind)
+        trial(.47, .47, kind)
+    x, y = .47, .405
+    marginal = sum(sign*weight/row[1] for sign, weight, row in
+                   zip((1, -1, -1, 1), return_masses(x, y), law(x, y)))/2
+    close(marginal, prod(sqrt(p/(1-t))-sqrt(p**3/t) for t in (x, y))/2, "IJ77")
+    need(marginal > 0, "marginals must fail")
+
+
 if __name__ == "__main__":
     side_checks()
     bellman_checks()
     walk_checks()
     ensemble_checks()
+    operator_checks()
+    grouped_checks()
     print("Retained tests, paid trees, clock and source controls passed.")
