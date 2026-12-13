@@ -194659,3 +194659,34 @@ The preserved ledger can carry additional distinctions. Physical
 Cost minus Info binding on the same execution and the complete source
 remainder remain open. The decision in §7fu stands. GR_closed=false.
 [Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+### 7ic.6. When a physical choice of implementation preserves the field equations
+
+13 December 2026. Input 55f58bd9, existing owner #334. The unchanged
+obligation is the physical full-price application in §7fu.
+
+[IF52–64](D0_GR_CLOCK_ACTION_RU.md#16-уравнение-архива-без-отождествления-памяти)
+replace full alignment with one conditional variation for the partial
+response to the measured frequencies. Its rank and norm bounds do not
+require a nonsingular old return on every input. Motion forced in the
+other branch can still reverse the full response.
+
+[IF65–68](D0_GR_CLOCK_ACTION_RU.md#18-может-ли-прошлое-навсегда-выключить-уравнения-поля)
+give an exact obstruction to unrestricted transfer through the original
+cut. A finite permitted extension of the grammar can make every subsequent
+J contrast vanish for all fields. The two schedules have identical
+address inventories and activity along corresponding basis paths.
+They differ in the archive. This rules out inferring strict gain from
+the records or even stationarity of J. LC13 assumes positive old return.
+
+[IF69–73](D0_GR_CLOCK_ACTION_RU.md#19-как-отбор-исполнения-может-сохранить-уравнения-всей-истории)
+give the complementary constructive argument. The LC10 compiler can use
+a common schedule of rotations with matched path activity for all choices
+of alignment. A one-sided comparison with a feasible recovery bounds
+the loss of signal for every nearly optimal implementation. Changes of
+the work lower bound between fields remain in the full-source budget.
+This argument retains all independent inputs of LC16 and applies to a
+proved reduction over implementations at fixed effects. A law selecting
+this reduction and the residual estimates on the original paid paths
+are still missing. The decision in §7fu stands. GR_closed=false.
+[Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).

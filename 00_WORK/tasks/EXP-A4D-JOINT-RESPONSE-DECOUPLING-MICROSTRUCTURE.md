@@ -19,6 +19,19 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Establish the physical choice of implementation and its field response
+
+Use the [exact zero-return history](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#18-может-ли-прошлое-навсегда-выключить-уравнения-поля)
+to check any claim of unrestricted transfer through the initial cut.
+For a fixed-effect minimum, derive the two [IF70–73 bounds](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#19-как-отбор-исполнения-может-сохранить-уравнения-всей-истории)
+on the actual full history before sealing. Account for the cost of reaching
+the common schedule and the variation of the remaining work across fields.
+Keep the actual initial return and test the measured gain. If the physical
+choice is stationary, apply [IF52–64](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#16-уравнение-архива-без-отождествления-памяти)
+only with an admissible variation and all other price rows retained.
+The source at zero return must be established independently of J.
+Do not minimize over the field or suppress a physical preparation input.
+
 ## Determine what the medium archive distinguishes
 
 Use [IF26–51](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#15-какие-различия-обязан-видеть-архив)

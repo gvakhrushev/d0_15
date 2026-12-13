@@ -1,4 +1,4 @@
-"""Finite controls for IF1-51. No identification of physical tariffs."""
+"""Finite controls for IF1-73. No identification of physical tariffs."""
 from fractions import Fraction
 from math import sqrt, log, asin, sin
 
@@ -406,6 +406,204 @@ def test_memory():
         close(np.sum(U[0]**2)/2,.5,'IF51 ordinary overlap')
 
 
+def test_single_branch():
+    # IF52-55. The derivative is allowed inside a projector in this test only.
+    P=I(4)[:,:2]
+    P=mm(P,P.T)
+    E=I(4)-np.diag([0.,0.,0.,1.])
+    V=np.array([[.6,0.],[0.,1.],[.8,0.],[0.,0.]])
+    Q=mm(V.T,P,V)
+    T=mm(V,V.T)
+    Z=mm(P,T)-mm(T,P)
+    close(mm(E,Z,E),Z,'IF54 support')
+    close(mm(V.T,mm(P,Z)-mm(Z,P),V),2*mm(Q,I(2)-Q),'IF54 derivative')
+    # Rotating the perfect and failed columns together with a varying M.
+    T=np.array([[0.,-1.],[1.,0.]])
+    Q=np.diag([1.,0.])
+    F=np.array([[.3,.4],[.4,-.2]])
+    dM=2*F
+    dH=mm(F,Q)+mm(Q,F)+mm(T,Q)-mm(Q,T)
+    z=.2
+    close(np.trace(mm(inv((1-z)*I(2)+z*Q),dH)),
+          np.trace(mm(Q,dM)),'IF55 projector blocks')
+
+    def adj(m):
+        return m.conj().T
+
+    def sym(m):
+        return (m+adj(m))/2
+
+    def rand(n,k):
+        return rng.normal(size=(n,k))+1j*rng.normal(size=(n,k))
+
+    s=3
+    U=np.linalg.qr(rand(6,s))[0]
+    # The other branch is a rank-two contraction. B has an extra input.
+    V=mm(rand(6,2),rand(2,s))
+    V=V/norm(V,2)
+    B=np.diag([.8,.45,.12])
+    B=np.column_stack([B,np.zeros(s)])
+    L=rand(3,6)
+    L=L/norm(L,2)
+    for q in (p**2,.44,.5):
+        alpha,beta=sqrt(p*(1-q)),sqrt(p**3*q)
+        da,db=-alpha/(2*(1-q)),beta/(2*q)
+        lo,hi=-2*(da+db)/(alpha+beta),-2*(da-db)/(alpha-beta)
+        A=alpha*U+beta*V
+        dA=da*U+db*V
+        C=mm(L,A,B)
+        M=mm(adj(U),A)
+        D=sym(mm(adj(U),dA))
+        for z in (.2,2**-20):
+            R=inv((1-z)*I(4)+z*mm(adj(C),C))
+            Q=z*mm(B,R,adj(B))
+            w=z*np.trace(mm(R,adj(C),C)).real
+            m=mm(M,Q)
+            need(norm(m-mm(Q,M))>z*1.e-3,'IF59 noncommuting input')
+            K=np.linalg.solve(np.kron(m,I(s))+np.kron(I(s),m.conj()),
+                              (2*D).ravel()).reshape(s,s)
+            close(K,adj(K),'IF59 Hermitian')
+            X=mm(Q,K)
+            close(sym(mm(M,X)),D,'IF59 equation')
+            root=herm(Q,np.sqrt)
+            Y=mm(root,K,root)
+            y=np.linalg.eigvalsh(Y)
+            need(-hi/2<=y.min() and y.max()<=-lo/2,'IF60 bounds')
+            Z0=(mm(A,X)-dA)/alpha
+            Z=mm(Z0,adj(U))-mm(U,adj(Z0))-mm(U,adj(U),Z0,adj(U))
+            close(Z,-adj(Z),'IF61 skew')
+            close(mm(Z,U),Z0,'IF61 tangent')
+            ue=mm(L,A,root)
+            close(norm(ue)**2,w,'IF62 weight')
+            def slope(d):
+                return -2*z*np.trace(mm(R,adj(C),L,d,B)).real
+            dboth=slope(dA)+slope(alpha*mm(Z,U))
+            close(dboth/w,-2*np.trace(mm(adj(ue),ue,Y))/w,'IF62 trace')
+            need(0<lo<=dboth/w<=hi,'IF58 sign')
+            size=sqrt(s)*(abs(da)+abs(db))
+            need(norm(X)<=(size/(alpha/sqrt(2)-beta)),'IF63 X')
+            need(norm(Z)<=sqrt(2)/alpha*((alpha+beta)*norm(X)+size),'IF63 Z')
+            need(norm(Z)<=sqrt(2)*norm(Z0),'IF63 block bound')
+
+    q=.44
+    alpha,beta=sqrt(p*(1-q)),sqrt(p**3*q)
+    z=.2
+    for k,sign in [(0,1),(3,-1)]:
+        def price(t):
+            c=sqrt(p*(1-q-t))+sqrt(p**3*(q+t))*sin(k*t)
+            return -log(1-z+z*c**2)
+        slope=-2*z*alpha*(-alpha/(2*(1-q))+k*beta)/(1-z+z*alpha**2)
+        close((price(1.e-5)-price(-1.e-5))/2.e-5,slope,'IF64 forced response')
+        need(sign*slope>0,'IF64 sign reversal')
+
+
+def test_sealed_prefix():
+    # Work 1..5, live port 0. Use the same exact Z[a] arithmetic and
+    # source-port routing as the HQ5 checker. No selected outcome.
+    from collections import Counter
+    import check_history_kernel as h
+    S=('SourceI',0,6,7)
+    b,d=('CX',5,0),('CX',0,1)
+    w=tuple((op,*(j+1 for j in addr)) for op,*addr in h.W)
+    last=max(i for i,g in enumerate(w) if g[0]=='G')
+    need(w[last]==('G',5),'last axis')
+    invs=h.literal((tuple(('T',i) for i in range(1,6)),))
+    out=tuple(('G',i) for i in range(1,6))
+    words=[]
+    # Port and Spin columns are arbitrary. Test the inverse route and
+    # both implementations of HY2 at every basis address.
+    choices=[(S,S,b,d,d,b,S,S),(S,S,b,S,S,b,d,d)]
+    for col in range(256):
+        for i in range(1,6):
+            wanted=h.P if (col>>i)&1 else h.neg(h.P)
+            need(h.primitive(h.macro(('T',i)),col,h.A,h.P)
+                 =={col:h.A,col^(1<<i):wanted},'actual inverse G')
+        activity=[]
+        for u,switch in enumerate(choices):
+            x=col
+            changed=[]
+            for g in switch:
+                y,=h.primitive((g,),x,h.A,h.P)
+                changed.append(x!=y)
+                x=y
+            activity.append(changed)
+            sign=h.neg(h.ONE) if u and (col>>5)&1 else h.ONE
+            need(h.primitive(switch,col,h.A,h.P)=={col:sign},'HY2 all columns')
+        need(activity[0]==activity[1],'matched path activity')
+    a7=h.A
+    for _ in range(3):
+        a7=h.mul(a7,h.P)
+    expected=(h.Z,h.mul(a7,h.plus(h.P,h.P)))
+    for u,switch in enumerate(choices):
+        core=w[:last]+switch+(w[last],)+switch+w[last+1:]
+        word=invs+core+out
+        words.append(word)
+        need(Counter(g[0] for g in word)=={'G':17,'CX':50,'SourceI':28},'IF66 cost')
+        for port in (0,1):
+            for spin in range(4):
+                col=port+64*spin
+                vec=h.primitive(core,col,h.A,h.P)
+                need(all((x & 193)==col for x in vec),'port and Spin unchanged')
+                need(vec.get(col,h.Z)==expected[u],'IF66 exact passive amplitude')
+                prob=h.Z
+                for x in vec.values():
+                    prob=h.plus(prob,h.mul(x,x))
+                need(prob==h.ONE,'IF66 normalization')
+    need(Counter(words[0])==Counter(words[1]),'same inventory by address')
+    need(expected[1]!=h.Z,'IF66 nonzero alternative')
+    print('PASS  exact sealed prefix, 95 calls, zero and 2 a^7 p')
+
+
+def test_selection():
+    from collections import Counter
+    from itertools import product
+    import check_history_kernel as h
+    # Two controls 2,3, target 1, port 0, helper 4, Spin 6,7.
+    S=('SourceI',0,6,7)
+    b,d=('CX',1,0),('CX',0,4)
+    switches=((S,S,b,d,d,b,S,S),(S,S,b,S,S,b,d,d))
+    inventory=None
+    for x,u in product(range(4),(-1,0,1)):
+        word=()
+        for l,nxt in ((0,1),(1,3),(3,2),(2,0)):
+            k=u*(-1)**bin(l&x).count('1')
+            for j in range(2):
+                switch=switches[int(j>=1+k)]
+                word+=switch+(('G',1),)+switch
+            word+=(('CX',2 if l^nxt==1 else 3,1),)
+        if inventory is None:
+            inventory=Counter(word)
+        need(inventory==Counter(word),'IF69 equal inventory')
+        for bits in range(4):
+            for target in (0,1):
+                col=1+target*2+4*bits+16+128
+                expected=h.primitive((('G',1),)*8 if bits==x and u else (),
+                                     col,h.A,h.neg(h.P) if u<0 else h.P)
+                need(h.primitive(word,col,h.A,h.P)==expected,'IF69 rotation on exact support')
+    z=.2
+    r=4
+    errors=[]
+    Wlo=[]
+    for q in (.39,.47):
+        f=sqrt(p*(1-q))+sqrt(p**3*q)
+        s=f*f
+        Jstar=-r*log(1-z+z*s)
+        # Same effects. The perfect recovery pays more non-return work.
+        W=np.array([.4,.39,.5 if q<.42 else .38])
+        Jvals=-r*np.log(1-z+z*s*np.array([1.,0.,.97]))
+        chosen=np.argmin(W+Jvals)
+        D=Jvals[0]-Jstar+W[0]-W.min()
+        errors.append((W[chosen]+Jvals[chosen]-Jstar,D))
+        Wlo.append(W.min())
+        need(-1.e-14<=errors[-1][0]-W.min()<=D+1.e-14,'IF70 sandwich')
+        need(0<Jvals[1]-Jstar and D<Jvals[1]-Jstar and chosen!=1,'IF71 nonzero')
+        need(r*s*(1-[1.,0.,.97][chosen])<=(1-z+z*s)*D/z+1.e-14,'IF71 trace')
+        need(Jvals[2]-Jstar<=2*r*z*(1-sqrt(.97))/(1-z),'IF72 recovery')
+    need(abs(errors[0][0]-errors[1][0])<=abs(Wlo[0]-Wlo[1])+
+         max(e[1] for e in errors)+1.e-14,'IF73 different choices')
+    print('PASS  equal inventories, exact supported rotations, price bounds')
+
+
 if __name__ == '__main__':
     T,e = clock(G)
     test_forms(T,e)
@@ -415,6 +613,10 @@ if __name__ == '__main__':
     test_stage_prices(T,e)
     test_predictions()
     test_memory()
+    test_single_branch()
+    test_sealed_prefix()
+    test_selection()
+    print('PASS  nested effects, one fixed-record tangent and forced response')
     print('PASS  enlarged memory, finite differences, gain, archive and mixtures')
     print('PASS  consistent and obstructed prices, one bit, births, phases, three calls')
     print('PASS  two births, address transport, inertia, noncommuting forms,')
