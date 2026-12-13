@@ -241,10 +241,106 @@ def stability():
                 close(value, w*lo, "IB36 at an exact stationary point")
 
 
+
+def delayed_clock():
+    # One canonical birth. In the frame of v the terminal rotation
+    # is a two-plane rotation with a one-dimensional complement.
+    t, power = sp.symbols("t power", positive=True)
+    a, b = (1-t*t)/(1+t*t), 2*t/(1+t*t)
+    w = a-power*b*b/(1-power*a)
+    defect = (1-power**2)*b*b/(1-power*a)**2
+    zero(sp.cancel(1-w*w-defect), "IB45 defect")
+    zero(sp.cancel(sp.diff(1-w*w, t)-sp.diff(defect, t)), "IB48 derivative")
+    direct = p-p*p
+    cross = 2*p*sp.sqrt(p)
+    zero(direct**2+cross**2-1, "actual Golden final gates")
+    for l in (2, 8, 14, 20):
+        series = -p**l*cross**2/(1-p**l*direct)
+        need(sp.simplify(series**2-p**(2*l)*cross**2/(1-p**2)) < 0,
+             "IB46 actual clock bound")
+        # Independently build the RAW clock in physical coordinates.
+        # S squared is Z. Count both calls, so each identity uses six gates.
+        P = float(p)
+        G = np.array([[math.sqrt(P), -P], [P, math.sqrt(P)]])
+        S = np.diag([1., 1j])
+        gates = [G, S, S, G, S, S]*((l-2)//6)+[G, G]
+        v = G[:, 0:1]
+        T = np.zeros((1+2*l, 1+2*l), dtype=complex)
+        T[1:3, 0:1] = v
+        U = np.zeros((len(T), l+1), dtype=complex)
+        U[0, 0], U[1:3, 1:2] = 1., v
+        for j, gate in enumerate(gates[:-1]):
+            k = 1+2*j
+            T[k+2:k+4, k:k+2] = gate
+            U[k+2:k+4, j+2] = mul(gate, U[k:k+2, j+1])
+        T[:1, -2:] = mul(v.T, gates[-1])
+        T[1:3, -2:] = mul(np.eye(2)-mul(v, v.T), gates[-1])
+        eye = np.eye(len(T))
+        close(mul(T.conj().T, T), eye, "G6")
+        close(mul(U.conj().T, U), np.eye(l+1), "G7")
+        Q = eye-mul(U, U.conj().T)
+        A, B = mul(U.conj().T, T, U), mul(U.conj().T, T, Q)
+        L, D = mul(Q, T, U), mul(Q, T, Q)
+        F = mul(L.conj().T, L)
+        close(F[-1, -1], float(cross**2), "IB43 exit")
+        close(A[0, -1], float(direct), "direct")
+        total = np.zeros_like(A)
+        survival = L.copy()
+        for k in range(3*l):
+            kernel = mul(B, survival)
+            expected = np.zeros_like(A)
+            if (k+1) % l == 0:
+                expected[0, -1] = -float(cross**2*direct**((k+1)//l-1))
+            close(kernel, expected, "first return delay and phase")
+            total += mul(kernel.conj().T, kernel)
+            survival = mul(D, survival)
+            close(total+mul(survival.conj().T, survival), F, "IB43 finite cap")
+        W = A+P*mul(B, np.linalg.solve(eye-P*D, L))
+        close(W[0, -1], float(direct+series), "IB45 index k+1")
+        close(np.linalg.det(mul(W.conj().T, W)), abs(W[0, -1])**2, "IB49")
+        eta = P**l/math.sqrt(1-P**2)
+        if eta < float(direct):
+            need(abs(2*math.log(abs(W[0, -1]/float(direct)))) <=
+                 2*eta/(float(direct)-eta), "IB50")
+        if l >= 10:
+            need(abs(F[-1, -1]) > .9, "finite window misses large mass")
+    c = sp.symbols("c", positive=True)
+    zero(-sp.diff(sp.log(c), c) + (1-z+z*c)/(z*c) *
+         sp.diff(sp.log(1-z+z*c), c), "IB51")
+    need(0 < p**18 < p**16 < 1, "loop floor")
+
+
+def time_records():
+    P = np.array([.12, .18, .11, .59])
+    logbase = math.log(float(1/p))
+    logp = lambda x: np.log(x)/logbase
+    cost = np.array([5., 6., 57., 69.])
+    H = lambda u: -mul(u, logp(u))
+    info = cost+logp(P)+2*H(P)-mul(P, cost)
+    close(mul(P, info), H(P), "GAIN")
+    R = P[:2]/P[:2].sum()
+    close(mul(P, cost)-mul(R, cost[:2]),
+          2*H(P)+logp(P[:2].sum())-H(R)-mul(R, info[:2]), "IB54")
+    need(mul(R, info[:2]) < 0, "delay violates nonnegative direct gain")
+
+    # Preserve the observed masses exactly, change the hidden law.
+    for gap in [2, 10, 40, 80]:
+        u = np.array([.999, .001])
+        gains = np.array([0., float(logp((float(p)**(-gap)-u[0])/u[1]))])
+        v = u*float(p)**(gap-gains)
+        close(v.sum(), 1., "equal observed masses")
+        close(mul(u, gains)+mul(u, logp(u/v)), gap, "IB56")
+        tv = np.sum(abs(v-u))/2
+        need(tv+1e-12 >= (1-float(p)**gap)*(1-mul(u, gains)/gap), "IB57")
+        need(tv > .5, "visible match hides a discrepancy")
+
+
 if __name__ == "__main__":
     gram_and_touch()
     terminal_and_port()
     matrix_variations()
     memory_scores()
     stability()
+    delayed_clock()
+    time_records()
     print("IB controls passed. Full physical valuation remains open.")

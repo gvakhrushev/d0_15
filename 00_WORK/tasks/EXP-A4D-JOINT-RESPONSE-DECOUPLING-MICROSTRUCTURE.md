@@ -19,6 +19,15 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Distinguish return delay from recording its time
+
+[§7ib.8–9](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md#8-цена-ожидания-на-настоящих-часах)
+keeps the unreturned outcome and transfers the Golden coherent tail
+through the actual gain and lift. Derive or test (IB52) on the same
+physical tape, retaining the source of the absolute normalization.
+A recorded delay instead needs the measured tree and its extra entropy
+under (IB54–57). Keep the remaining joint terms in (IB41).
+
 ## Resolve the operand of the stationary equation
 
 [Section 7ib](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md)

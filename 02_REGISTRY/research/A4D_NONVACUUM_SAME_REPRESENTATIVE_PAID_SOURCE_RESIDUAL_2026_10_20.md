@@ -194455,3 +194455,19 @@ to sealed oldRIGHT is used. The full selection and valuation test of
 §7fu remains, including access to the tested event, all independent
 rows, actual gain and the two-sided normalized bounds in IB41.
 GR_closed=false.
+
+### 7ib.8–9. Return delay and the price of a recorded time
+
+[Full derivation with the outstanding source test](D0_GR_WITNESS_TRANSPORT_RU.md#8-цена-ожидания-на-настоящих-часах)
+on input 7fd0fda588966eefe6040b4ae3f5d4985052103f. For the growing G
+clocks the archive flux equals the first returns plus the unreturned
+mass at every deadline. With the Book VI resolvent evaluated at the
+Golden parameter the entire delayed term is small even after the LC
+normalization and lift in the indicated order of limits (IB42–50).
+The absolute returned determinant has the same first equation up to
+a positive gain at a scalar direct compression (IB51). Establishing
+the physical input and its normalization in IB52 remains necessary.
+For an actual record of duration, IB54–57 constrain the required
+conditional entropy or change of hidden law under the respective
+valuation hypotheses. Retain the complete price, admissibility and
+both directions of IB41. GR_closed=false.
