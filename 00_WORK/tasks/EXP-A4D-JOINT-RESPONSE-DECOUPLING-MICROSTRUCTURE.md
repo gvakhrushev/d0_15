@@ -19,6 +19,18 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Test physical attainment of the minimum compatible with the full record
+
+[§7ib.10–13](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md#13-структурный-минимум-цены-при-сохранении-будущих-различий)
+distinguishes an exact finite obstruction from a controlled source limit.
+The weighted sum before registration and the cost of preserving a completed
+record need their own physical operands on the same tape. Test whether
+the available continuations and actual Cost minus Info can attain the
+bound IB82, with the full observer and the normalization before branching.
+IB96 rules out integral differences alone on the stated support. If the
+support changes, include the resulting information and controller work.
+Retain IB41 and both directions of recovery under the original A–D scope.
+
 ## Distinguish return delay from recording its time
 
 [§7ib.8–9](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md#8-цена-ожидания-на-настоящих-часах)

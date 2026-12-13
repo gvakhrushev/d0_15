@@ -194471,3 +194471,21 @@ For an actual record of duration, IB54–57 constrain the required
 conditional entropy or change of hidden law under the respective
 valuation hypotheses. Retain the complete price, admissibility and
 both directions of IB41. GR_closed=false.
+
+### 7ib.10–13. Structural minimum under a complete record constraint
+
+[Derivation and scope](D0_GR_WITNESS_TRANSPORT_RU.md#10-может-ли-конечная-сумма-первичных-весов-дать-хотя-бы-разность-цен)
+on input 35f1f68968f701873da683047c582d6f2c671ff3. IB58–62 obstruct
+exact finite comparisons for conjugate-positive weights at the original
+fixed z. IB63–73 give a uniform coherent construction with integer path
+costs and keep its absolute multiplier. This is an algebraic path
+representation. Physical admission, the interfering labels and the
+actual full-step valuation remain necessary. The two-exit test IB74–80
+separates the prior law from the effect of charging the record.
+IB81–96 determine a sharp minimum for nonnegative extra charges subject
+to a total variation bound. On the declared product section the exact
+and one approximate regime yield the same normalized joint field form
+with different gains. Integral extra differences leave a positive gap
+for an interior response. A physical mechanism attaining the bound, all
+remaining rows and the two-sided transport in IB41 are still required.
+GR_closed=false.

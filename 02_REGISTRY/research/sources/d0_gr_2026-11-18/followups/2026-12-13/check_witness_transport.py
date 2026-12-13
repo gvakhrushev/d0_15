@@ -335,6 +335,224 @@ def time_records():
         need(tv > .5, "visible match hides a discrepancy")
 
 
+def raw_paths():
+    # IB62. Use exact arithmetic for the stringent cutoffs.
+    j, m = 937874, 579639
+    need(5*(j-1)**2 < (2**21-2)**2 < 5*j*j < (2**21)**2 < 5*(j+1)**2,
+         "unique candidate multiple of sqrt(5)")
+    lo, hi = sp.Rational(6180339887498948, 10**16), sp.Rational(6180339887498949, 10**16)
+    need(lo+lo**2 < 1 < hi+hi**2, "bounds for p")
+    need(0 < m-j*hi < m-j*lo < 1-sp.Rational(916, 100000), "candidate")
+    need((1-lo**4)**30 < sp.Rational(882, 100000), "excluded at M=30")
+
+    def leaves(n, w="", cost=0):
+        if cost >= n:
+            yield w, p**cost
+        else:
+            for i in (0, 1):
+                yield from leaves(n, w+str(i), cost+1+i)
+
+    def table(n, maps):
+        weights = dict(leaves(n))
+        need(set(weights) == set(maps), "exact support of cut")
+        zero(sum(weights.values())-1, "complete positive raw mass")
+        return sum((weight*maps[w] for w, weight in weights.items()),
+                   sp.zeros(*next(iter(maps.values())).shape))
+
+    a = sp.sqrt(p)
+    X = sp.Matrix([[0, 1], [1, 0]])
+    Z = sp.diag(1, -1)
+    J, I = X*Z, sp.eye(2)
+    kron = sp.kronecker_product
+    R = X+p*J
+    zero(R*R-p*I, "IB63")
+    prep = table(2, {"00": I, "1": X, "01": J})
+    gate = table(3, {"000": kron(X, I), "01": sp.eye(4), "10": -sp.eye(4),
+                     "001": kron(J, I), "11": kron(I, J)})
+    zero(prep-p**2*(I+R), "IB65 prefix")
+    zero(gate-p**3*(kron(R, I)+p*kron(I, J)), "IB65 all G columns")
+    flip = kron(I, X)
+    det = table(3, {"000": flip, "01": flip, "10": -flip, "001": flip, "11": -flip})
+    zero(det-p**3*flip, "IB65 all deterministic columns")
+    # Multiply w by p*a to avoid negative powers.
+    for sign in [1, -1]:
+        w = sp.Matrix([p*a, sign])
+        V = kron(w, I)
+        zero(prep*w-p**2*(1+sign*a)*w, "IB66 prep")
+        zero(gate*V-p**3*V*(sign*a*I+p*J), "IB66 both sectors")
+    zero(p**3-1+p*(p**3+1), "overlap -p")
+    need(81*lo > 49, "delta_1 < 1/8")
+    need(2*p**6 > 0, "retained extra leaves in IB65")
+
+    P, A = float(p), float(a)
+    Rp, Gp = np.array(prep, float), np.array(gate, float)/P**3
+    scale = math.sqrt(1+P**(-3))
+    up, um = (np.array([[1.], [s*P**(-1.5)]])/scale for s in (1, -1))
+    cx = np.eye(4)[[0, 1, 3, 2]]
+    local = np.array(J, float)
+    tests = np.diag([0., 1., 1., 0.])
+    # Tensor order is auxiliary coordinate, input data, target.
+    pair = np.kron(Gp, np.eye(2)).reshape((2,)*6).transpose(0, 2, 1, 3, 5, 4).reshape(8, 8)
+    for n in [1, 3, 6, 10]:
+        delta = ((1-A)/(1+A))**n
+        s = (P**2*(1+A))**n*scale/2
+        prefix = np.array([[1.], [0.]])
+        for _ in range(n):
+            prefix = mul(Rp, prefix)
+        # Two input columns, rectangular birth and a noncommuting word.
+        W = np.kron(prefix/s, np.eye(4)[:, [0, 2]])
+        V = [np.eye(4)[:, [0, 2]] for _ in range(2)]
+        for i in range(301):
+            if i % 3 == 1:
+                W = mul(np.kron(np.eye(2), cx), W)
+                V = [mul(cx, v) for v in V]
+            else:
+                W = mul(pair, W)
+                V = [mul(np.kron(np.eye(2), t*A*np.eye(2)+P*local), v)
+                     for t, v in zip((1, -1), V)]
+            if i not in (0, 2, 30, 300):
+                continue
+            close(W, np.kron(up, V[0])+delta*np.kron(um, V[1]), "IB66 full word")
+            gram = mul(W.T, W)
+            effect = mul(W.T, np.kron(np.eye(2), tests), W)
+            target = mul(V[0].T, tests, V[0])
+            z0 = float(z)
+            cost = math.log(np.linalg.det(gram))-math.log(np.linalg.det(gram-z0*effect))
+            J0 = -math.log(np.linalg.det(np.eye(2)-z0*target))
+            need(abs(cost-J0) < 8*z0*delta/(1-z0)+1e-14, "IB68 full determinant")
+            mu = 1-(1-P**6)*target[0, 0]
+            actual = gram[0, 0]-(1-P**6)*effect[0, 0]
+            need(abs(math.sqrt(mu)-math.sqrt(actual)) < delta+1e-13, "IB71 absolute")
+
+
+def both_exits():
+    a = sp.sqrt(p)
+    G = sp.Matrix([[a, -p], [p, a]])
+    v = G[:, 0]
+    zero(G.T*v-sp.Matrix([1, 0]), "IB74 unchanged")
+    zero(G.T*sp.diag(1, -1)*v-sp.Matrix([p**3, -2*a*p]), "IB74 sign")
+    zero(1-p**6-4*p**3, "IB74 total")
+    d = 1-p**6
+    x, t = sp.symbols("x t", positive=True)
+    mu = 1-x+x*(p**6+t*4*p**3)
+    zero(mu-(1-(1-t)*d*x), "IB75 retain both exits")
+    zero(sp.diff(mu, x)+(1-t)*d, "IB75 sign")
+    zero(mu.subs(t, 1)-1, "no charge distinction")
+    base = math.log(1/float(p))
+    for q in [.39, .41, .49]:
+        P = np.array([1-q, q])
+        C = np.array([1., 2.])
+        info = -np.log(P)/base
+        H = mul(P, info)
+        calibrated = H+C-mul(P, C)
+        close(calibrated[1]-info[1], (1-q)*(1+math.log(q/(1-q))/base), "IB80")
+        need(calibrated[1] > info[1], "IA87 bound exceeded")
+        for nu in [1, 2]:
+            for gain in [calibrated, info]:
+                w = P*float(p)**(nu*(C-gain))
+                Q = w/w.sum()
+                div = mul(P, np.log(P/Q))/base
+                close(-math.log(w.sum())/(nu*base), mul(P, C-gain)-div/nu, "IB77")
+                u = Q/P-1
+                eta = max(abs(u))
+                need(eta < 1 and -1e-14 <= div <= mul(P, u*u)/(2*base*(1-eta)**2)+1e-14,
+                     "IB78")
+        if q == .39:
+            h = -float(d)*math.log(float(d)) - float(p**6)*math.log(float(p**6))
+            need(0 < base+math.log(q/(1-q)) < h, "joint gain reverses sign")
+
+
+def minimum_price():
+    ell = math.log(1/float(p))
+    for nu in [1, 2, .5, 2/3]:
+        # Construct a completion from the capacity inequalities.
+        for q in [[.39], [.399, .407, .49], [.41, .425, .432, .449, .5]]:
+            xs = np.array(list(product((0, 1), repeat=len(q))))
+            P = np.prod(np.where(xs, q, 1-np.array(q)), axis=1)
+            S = np.sum(1+xs, axis=1)+np.log(P)/ell
+            base = -math.log(mul(P, np.exp(-nu*ell*S)))/(nu*ell)
+            mean = mul(P, S)
+            close(S.max(), sum(2+math.log(u)/ell for u in q), "IB86")
+            gaps = [1+math.log(u/(1-u))/ell for u in q]
+            close(S.max()-S, mul(1-xs, np.array(gaps)), "IB86 overhead")
+            V = sum(x*x for x in gaps)
+            for eps in [0, 1e-5, .02, .4, .9]:
+                def cap(t):
+                    return P*np.exp(nu*ell*(t-S))
+                def loss(t):
+                    return np.maximum(0, P-cap(t)).sum()
+                lo, hi = base, max(S)
+                for _ in range(70):
+                    mid = (lo+hi)/2
+                    if loss(mid) > eps:
+                        lo = mid
+                    else:
+                        hi = mid
+                U = cap(hi)
+                extra = np.maximum(U-P, 0.)
+                Q = np.minimum(P, U)
+                if extra.sum() > 0:
+                    Q += extra*(loss(hi)/extra.sum())
+                w = np.log(U/Q)/(nu*ell)
+                need(w.min() > -1e-12, "IB84 nonnegative")
+                close(Q.sum(), 1, "IB84 total")
+                need(np.abs(Q-P).sum()/2 <= eps+1e-12, "IB81 error")
+                close(mul(P, np.exp(-nu*ell*(S+w))), math.exp(-nu*ell*hi), "IB81 charge")
+                if nu < 1:
+                    post = S+w+np.log(Q/P)/ell
+                    close(Q/P, np.exp((nu/(1-nu))*ell*(hi-post)), "posterior information")
+                if eps == 0:
+                    close(hi, max(S), "IB83")
+                else:
+                    l = mean-math.sqrt(V/2*math.log(2/(1-eps)))-math.log(2/(1-eps))/nu/ell
+                    r = mean+math.sqrt(V/2*math.log(1/eps))
+                    need(l <= hi <= r, "IB88")
+            for w in [np.zeros(len(P)), np.rint(S.max()-S), np.arange(len(P)) % 3]:
+                Q = P*np.exp(-nu*ell*(S+w))
+                Q /= Q.sum()
+                h = gaps[0]
+                r = math.exp(-nu*ell*min(h, 1-h))
+                need(np.abs(Q-P).sum() >= q[0]*(1-r)-1e-13, "integer gap")
+
+        # Change only one trial. Include every binomial tail entry.
+        for m, q in product([40, 120, 320], [.395, .43, .48]):
+            k = math.ceil(m*q+math.sqrt(m*math.log(m)))
+            h = 1+math.log(q/(1-q))/ell
+            c = math.exp(-nu*ell*h)
+            probs = np.array([math.comb(m-1, j)*q**j*(1-q)**(m-1-j) for j in range(m)])
+            B = probs[k-1]
+            def tail(i):
+                return math.sqrt(c)*sum(probs[j]*c**(j-i) for j in range(i, m))
+            T0, T1 = tail(k), tail(k-1)
+            T = (1-q)*T0+q*T1
+            b = (B+(nu-1)*(T1-T0))/(nu*ell*T)
+            need(min(nu, 1)*(1-c)/(nu*ell*math.sqrt(c)) <= b <= 2/(nu*ell*q*math.sqrt(c)), "IB92")
+            def loss(delta, u):
+                total = 0.
+                for x, ux, qx in [(0, 1-u, 1-q), (1, u, q)]:
+                    exponent = nu*(ell*(delta+(k-.5-np.arange(m)-x)*h)-math.log(ux/qx))
+                    total += ux*mul(probs, -np.expm1(np.minimum(exponent, 0.)))
+                return total
+            eps = loss(0., q)
+            need(0 < eps <= 1/m**2, "IB91")
+            def change(u):
+                lo, hi = -.3*h, .3*h
+                need(loss(lo, u) > eps > loss(hi, u), "inside fixed cell")
+                for _ in range(60):
+                    mid = (lo+hi)/2
+                    if loss(mid, u) > eps:
+                        lo = mid
+                    else:
+                        hi = mid
+                den = (1-q)*T0*((1-u)/(1-q))**(1-nu)+q*T1*(u/q)**(1-nu)
+                close(hi, math.log((T+(u-q)*B)/den)/(nu*ell), "IB93 independent bit")
+                return hi
+            step = 1.e-4
+            def chord(t):
+                return (change(q+t)-change(q-t))/(2*t)
+            close((4*chord(step/2)-chord(step))/3, b, "IB92 against original deficit")
+
+
 if __name__ == "__main__":
     gram_and_touch()
     terminal_and_port()
@@ -343,4 +561,7 @@ if __name__ == "__main__":
     stability()
     delayed_clock()
     time_records()
+    raw_paths()
+    both_exits()
+    minimum_price()
     print("IB controls passed. Full physical valuation remains open.")
