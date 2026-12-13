@@ -1,4 +1,4 @@
-"""Finite controls for IF1-25. No identification of physical tariffs."""
+"""Finite controls for IF1-51. No identification of physical tariffs."""
 from fractions import Fraction
 from math import sqrt, log, asin, sin
 
@@ -239,11 +239,183 @@ def test_approx(T,e):
         need(abs(action(t)-B)<bound,'IF24 full action')
 
 
+def test_stage_prices(T,e):
+    def scalar(values):
+        return sum(v*mm(x,x.T) for x,v in zip(e,values))
+    H=scalar([.3,.3,.7,.3,-.5,.8])
+    logs=scalar([.3,.5,.5,-.1,.15,.55])
+    close(H+mm(T.T,H,T),2*logs,'IF26 wrap and every stage')
+    X=scalar([1.5,.9,.7,.5,.75,3.])
+    Y=mm(X,herm(logs,np.exp))
+    S=sum(mm(x,positive(x.shape[1]),x.T) for x in e)
+    D=mm(X,S,herm(H,np.exp),S,X)
+    R=herm(D,lambda v:v**(-.5))
+    U=mm(R,X,S,T,S,Y,R)
+    close(U,T,'IF27 input and output scales')
+    close(mm(U.conj().T,U),I(len(T)),'IF27 unitary')
+    c=mm(e[0].T,power(T,len(e)),e[0]).item()
+    need(abs(c)>1.e-5 and len(e)%2==0,'IF26 even route')
+    # Inconsistent surcharge on the final gate, all address blocks.
+    cols=[]
+    for x in e:
+        for v in x.T:
+            for w in x.T:
+                b=np.outer(v,w)
+                cols.append((b+mm(T.T,b,T)).ravel())
+    design=np.column_stack(cols)
+    target=mm(e[-1],e[-1].T).ravel()
+    fit=np.linalg.lstsq(design,target,rcond=None)[0]
+    need(norm(mm(design,fit[:,None])[:,0]-target)>.01,'IF26 obstructed')
+    phases=scalar(np.exp(1j*np.array([.9,1.,1.2,.1,.4,.7])))
+    V=mm(T,phases)
+    L=len(e)-3
+    for j in range(1,L):
+        close(np.trace(power(V,j)),0.,'IF37 short winding')
+    close(abs(mm(e[0].T,power(V,len(e)),e[0]).item()),abs(c),'IF34 phases')
+    beta=2*p*p
+    x=2/55
+    budget=176/359*x**L/(6*(1-x*x)*(1-x/L))
+    need(abs(log(heat_trace(V,beta)/heat_trace(T,beta)))/beta<=2*budget,'IF37 heat')
+
+
+def test_predictions():
+    # Different unitary frames on each width. Complex conjugation is invisible.
+    def frame(n):
+        x=rng.normal(size=(n,n))+1j*rng.normal(size=(n,n))
+        return np.linalg.qr(x)[0]
+    def adj(x):
+        return x.conj().T
+    def ray(y):
+        return mm(y,adj(y))/norm(y)**2
+    def back(U,y):
+        return mm(adj(U),ray(y),U).conj()
+    def reading(P,x):
+        return np.trace(mm(P,ray(x)))
+    v=G[:,[0]]
+    A,B=frame(2),frame(4)
+    g1=[G,np.diag([1,1j])]
+    g2=[np.kron(G,I(2)),np.kron(I(2),G),CX,I(4)[[0,3,2,1]],np.diag([1,1,1j,1j])]
+    def table(Q,gates):
+        return [(0.4+0.1*i)*np.exp(1j*i)*mm(Q,u.conj(),adj(Q))
+                for i,u in enumerate(gates)]
+    w1,w2=table(A,g1),table(B,g2)
+    P=np.diag([0.,0.,1.,1.])
+    E=mm(B,P,adj(B))
+    birth=np.kron(I(2),v)
+    W=.7j*mm(B,birth,adj(A))
+    close(mm(adj(W),W),.49*I(2),'IF33')
+    ref=mm(birth,v)
+    h=mm(W,A,v)
+    close(back(B,h),ray(ref),'IF34 passive')
+    for i in range(32):
+        z,y=v,mm(A,v)
+        for j in rng.integers(2,size=i%9):
+            z,y=mm(g1[j],z),mm(w1[j],y)
+        close(back(A,y),ray(z),'IF29')
+        z,y=mm(birth,z),mm(W,y)
+        close(back(B,y),ray(z),'IF32 cross-width')
+        for j in rng.integers(5,size=i+1):
+            z,y=mm(g2[j],z),mm(w2[j],y)
+            close(reading(E,y),reading(P,z),'IF28')
+            close(back(B,y),ray(z),'IF30')
+        close(reading(ray(h),y),reading(ray(ref),z),'IF34 all histories')
+    # Operator orbit of the same terminal bit, and the birth input square.
+    def span(seed,letters,limit):
+        mats=[seed]
+        for _ in range(limit):
+            start=len(mats)
+            for v0 in mats[:start]:
+                for u in letters:
+                    z=mm(adj(u),v0,u)
+                    if np.linalg.matrix_rank(np.array(mats+[z]).reshape(len(mats)+1,-1),
+                                             tol=1.e-9)>len(mats):
+                        mats.append(z)
+            if len(mats)==start:
+                break
+        return len(mats)
+    need(span(P,g2,15)==16,'IF31 fixed detector spans')
+    need(span(ray(np.kron(v,v)),[np.kron(adj(u),adj(u)) for u in g1],8)==9,
+         'IF31 symmetric square')
+    u=mm(g2[3],g2[2],g2[0])
+    w=mm(w2[3],w2[2],w2[0])
+    close(np.trace(u),a-p,'IF35 three native calls')
+    close(4*abs(np.trace(w))**2/np.trace(mm(adj(w),w)),1-2*a*p,'IF35')
+    S=positive(4)
+    w=mm(inv(S),w,S)
+    close(np.trace(w)*np.trace(inv(w)),1-2*a*p,'IF36 similarity')
+    alt=mm(g2[3],g2[2],np.kron(-a*I(2)+p*J,I(2)))
+    close(np.trace(alt)**2,1+2*a*p,'IF36 conjugate')
+    hidden=mm(np.kron(I(2),Z),ref)
+    close(reading(ray(ref),hidden),p**6,'sealed phase')
+    close(reading(P,ref),reading(P,hidden),'unchanged live bit')
+    tilted=mm(I(4)+P,ref)
+    need(abs(reading(P,tilted)-reading(P,ref))>.1,'relative price is visible')
+
+
+def test_memory():
+    from math import comb,log1p,expm1
+    # Gram kernels on symmetric powers and the subset contrast.
+    for d,k in [(2,1),(2,2),(3,2)]:
+        q=comb(d+k-1,k)
+        x=rng.normal(size=(q*q+8,d))+1j*rng.normal(size=(q*q+8,d))
+        x/=norm(x,axis=1)[:,None]
+        kernel=abs(mm(x,x.conj().T))**(2*k)
+        need(np.linalg.matrix_rank(kernel,tol=1.e-10)==q*q,'IF41 rank')
+    for m in range(1,6):
+        h,u=Fraction(1,12),Fraction(1,3)
+        def g(t):
+            return (t*t+2*t**4)/3
+        def bits(i):
+            return bin(i).count('1')
+        value=sum((-1)**(bits(i)+bits(j))*g(u+h*bits(i&j))
+                  for i in range(2**m) for j in range(2**m))
+        expect=sum((-1)**(m-j)*comb(m,j)*g(u+j*h) for j in range(m+1))
+        need(value==expect and value>=0,'IF42-43 finite differences')
+    zeta=(a+1j*p)**2
+    close(zeta+1/zeta,4*p-2,'IF44')
+    need(-4/p-2 < -2,'IF44 conjugate')
+    for j in range(20):
+        q=power(G,j+1)[1,0]**2
+        close(q,.5-.5*(zeta**(j+1)).real,'IF44 port')
+    z=2.**-20
+    def price(t):
+        return -4*log1p(z*t/(1-z))   # constant cancels on each chord
+    for k in (1,2,7):
+        for b in (0.,.2,1.):
+            def F(t):
+                return b*t+(1-b)*t**k
+            def scale(t):
+                return (1-z+z*t)/(1-z+z*F(t))*(b+(1-b)*k*t**(k-1))
+            for s in (1.e-4,.2,.9):
+                old=.47
+                x=s*old
+                need(0<scale(x) and x**k<=F(x)+1.e-15 and F(x)<=x+1.e-15,'IF45')
+                need(scale(s)/scale(x)<=(1-z)**(-2)*old**(1-k),'IF48')
+                y=x*1.01
+                c=k-1+(1+k)*z/(1-z)
+                defect=abs((price(F(y))-price(F(x)))/scale(x)/(price(y)-price(x))-1)
+                need(defect<=expm1(c*log(1.01))+1.e-10,'IF47 relative gain')
+    v=G[:,[0]]
+    D=I(2)-mm(v,v.T)
+    S=np.kron(D,I(2))+np.kron(I(2),D)
+    close(np.linalg.eigvalsh(S),[0.,1.,1.,2.],'IF49 simple kernel')
+    close(np.linalg.eigvalsh(np.kron(S,I(2)))[:3],[0.,0.,1.],'IF49 memory')
+    for U,want in [(I(2),.5),(np.array([[1.,1.],[1.,-1.]])/sqrt(2),.25)]:
+        close(mm(U,U.T)/2,I(2)/2,'IF50 equal mixtures')
+        close(np.sum(U[0]**4)/2,want,'IF50 different memory')
+        close(np.sum(U[0]**2)/2,.5,'IF51 ordinary overlap')
+
+
 if __name__ == '__main__':
     T,e = clock(G)
     test_forms(T,e)
     test_heat()
     test_ledger()
     test_approx(T,e)
+    test_stage_prices(T,e)
+    test_predictions()
+    test_memory()
+    print('PASS  enlarged memory, finite differences, gain, archive and mixtures')
+    print('PASS  consistent and obstructed prices, one bit, births, phases, three calls')
     print('PASS  two births, address transport, inertia, noncommuting forms,')
     print('      NPS2 and conjugate, rational bounds, signed cuts, heat and return')

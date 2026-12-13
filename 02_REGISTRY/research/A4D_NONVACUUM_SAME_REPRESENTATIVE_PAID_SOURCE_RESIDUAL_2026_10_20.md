@@ -194630,3 +194630,32 @@ target tick. The physical admission, actual Cost minus Info valuation
 and source equivalence on the original history remain outstanding.
 The decision in §7fu stands. GR_closed=false.
 [Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+### 7ic.5. From operational predictions to the full return source
+
+13 December 2026. Input d7a41d64, existing owner #334. Under the stated
+open-programme hypotheses [IF26–39](D0_GR_CLOCK_ACTION_RU.md#9-какие-общие-расходы-исчезают-и-как-это-проверить)
+recover the whole scalar return from finite word predictions of one bit.
+Unknown linear gates on the minimal carrier must be scaled unitaries.
+This also covers singular candidates in the finite test. Two live wires
+already obstruct the specified arithmetic interpretation of the weights.
+The closed-graph alternative has the separate feasibility condition IF26.
+
+[IF40–48](D0_GR_CLOCK_ACTION_RU.md#13-если-первичная-память-больше-наблюдаемой)
+allow arbitrary finite coherent enlargement at each width. Isometric
+births and continuity of the passive return along the same paired
+preparations force a single polynomial with nonnegative coefficients.
+It preserves orientation at positive return. Its actual slope multiplies
+all the feedback rows, including the old history. The full heat, residual
+and independent apparatus errors still have to pass the adjusted gain
+and right-lift budget. IF44 excludes even unlimited finite dimension
+for projectively unitary Golden tables with the stated second embedding.
+
+[IF49–51](D0_GR_CLOCK_ACTION_RU.md#15-какие-различия-обязан-видеть-архив)
+isolate a direct physical question. Does the medium return distinguish
+mixtures with identical predictions on all available working registers?
+The finite Born owner fixes probabilities for one supplied response.
+The preserved ledger can carry additional distinctions. Physical
+Cost minus Info binding on the same execution and the complete source
+remainder remain open. The decision in §7fu stands. GR_closed=false.
+[Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).

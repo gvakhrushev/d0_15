@@ -19,6 +19,17 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Determine what the medium archive distinguishes
+
+Use [IF26–51](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#15-какие-различия-обязан-видеть-архив)
+on the same paid history. Test whether the medium return respects the
+finite preparation relations IF50, or bound its actual defect in IF38.
+For a larger coherent memory derive or test IF40 with the same actual
+birth embeddings on all old words. Use the true gain in IF45–48.
+Keep the independent archive, preparation and clock responses,
+including any physical register that distinguishes the mixtures.
+Fixed-response uniqueness alone leaves this application open.
+
 ## Determine the physical transition before choosing its normalization
 
 Use [IF1–25](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md)
