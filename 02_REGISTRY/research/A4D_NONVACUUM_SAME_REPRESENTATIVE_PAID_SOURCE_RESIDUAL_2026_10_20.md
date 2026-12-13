@@ -195000,3 +195000,27 @@ remove this discrepancy. II73–76 give the resulting leading equation
 on independently varied preparations at all reached nodes. Actual access,
 physical requirements on both errors, controller work, complete price,
 joint lift and both directions of the limit remain open. GR_closed=false.
+
+### 7ic.19. Retained tests, the absolute price and the time contribution to the field equations
+
+Input [1f68da71](https://github.com/gvakhrushev/d0_15/commit/1f68da71f09218ad9b955c984555edda2d4aeff8).
+[IJ1–51](D0_GR_RETAINED_TESTS_RU.md) and
+[finite controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_retained_tests.py).
+
+Two delayed questions about nonorthogonal conditional outputs force
+equality of every compatible side record. This includes a readable net
+payment. Under that equality, separate positive leaf normalization for
+the two hidden orders fails for any informative common bill. A single
+mixture avoids this contradiction. Its entropy differential is controlled
+by IJ50–51.
+
+For complete positive weights reproducing the leaf law with conditional
+entropy gain, IJ31 reduces the absolute source beyond direct work to
+the pairing of simultaneous gain errors and conditional scores. IJ41–46
+bound this term even for rare outcomes. On the specified growing random
+clock, a fixed mismatch between gross work rate and twice the entropy
+rate forces unbounded expected negative gain per pair. The mean price
+retains an entropy term. IJ35–39 transfer its leading duration response
+through independently varied inputs across near-minimal rules under the
+stated conditions. No physical choice of task, ensemble or valuation,
+admission of the required variations, or GR limit follows. GR_closed=false.

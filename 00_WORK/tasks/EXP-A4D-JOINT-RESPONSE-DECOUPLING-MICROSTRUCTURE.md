@@ -21,6 +21,17 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+First identify the physical ensemble and the observable part of the
+payment. [IJ1–51](../../02_REGISTRY/research/D0_GR_RETAINED_TESTS_RU.md)
+derive conditional equality of compatible side records from two delayed
+tests on nonorthogonal outputs. Separate normalization for each hidden
+order fails for a fully readable common net bill under these conditions.
+At a positive complete-leaf binding with conditional entropy gain, use
+IJ31 and IJ41 to test the absolute source against actual direct work and
+signed information. For a mean price, use IJ35–39 on near-minimal rules
+only with the paid continuation, accuracy, tail and lift conditions.
+The current physical task and the valuation of the operator sum remain open.
+
 Establish which two physical histories still need to be distinguished.
 A witness of execution alone can be independent of the field. For two
 active H.1 inputs in unknown order, [II41–76](../../02_REGISTRY/research/D0_GR_HISTORY_SELECTION_RU.md#10-проверка-порядка-двух-действующих-исполнений)
