@@ -1,4 +1,4 @@
-"""Finite controls for IH1–43. No inference of physical selection or GR closure."""
+"""Finite controls for IH1–62. No inference of physical selection or GR closure."""
 from collections import Counter
 from itertools import product
 from math import asin, sin, sqrt
@@ -253,6 +253,70 @@ def cycles():
             need(lengths.count(age) == (4, 1)[index], "IH34 shortest return")
 
 
+def continuations():
+    h = run_path(str(base/"2026-11-19/metric/check_heat_history.py"))
+    e = h["kron"](h["V"], h["V"])
+    gates = {"A": h["G0"], "C": h["CX"], "D": [h["eye"](4)[i] for i in (0, 3, 2, 1)]}
+    intervals = []
+    for word, expected in zip(("DAC", "CDA", "CAD"),
+                              ((12, 72, -19, -116), (0, 0, 1, 0), (-20, -96, 33, 156))):
+        need(Counter(word) == Counter(gates.keys()), "IH44 exact inventory")
+        col = e
+        for letter in word:
+            col = h["mul"](gates[letter], col)
+        value = h["mul"](h["transpose"](e), col)[0][0]**2
+        need(value.c == expected, "IH45 exact squared compression")
+        intervals.append(h["algebraic_bounds"](value))
+    for (lo, hi), floor in zip(intervals, (499, 618, 720)):
+        need(floor < 1000*lo <= 1000*hi < floor+1, "IH45 enclosure")
+    zeta = 2.**-20
+    rs = np.array([float(lo) for lo, _ in intervals])
+    for c in (.025, .4, .93):
+        ratios = rs*(1-zeta+zeta*p*c)/(p*(1-zeta+zeta*rs*c))
+        low, high = 1-ratios[0], ratios[2]-1
+        rho = min(low, high)
+        need(rho > .16 and low+high > .32, "IH48")
+        # Independent nonscalar old tangent plus all 42 field components.
+        x = random_array((42, 4, 4))
+        x = x + x.conj().transpose(0, 2, 1)
+        dj = []
+        for r in rs:
+            resolvent = np.linalg.inv((1-zeta+zeta*r*c)*np.eye(4))
+            dj.append(-zeta*r*np.einsum("ij,kji->k", resolvent, x).real)
+        j = dj[1]
+        near(np.array(dj)/zeta, ratios[:, None]*j/zeta, "IH47 nonscalar tangent")
+        probe = j/np.linalg.norm(j)
+        # Cancelling the centre exactly forces a strict order inversion.
+        early = -j
+        minus, plus = mm(early+dj[0], probe), mm(early+dj[2], probe)
+        tau = min(-minus, plus)
+        need(tau > 0, "IH51 cannot be inferred from common work")
+        near(tau/np.linalg.norm(j), rho, "IH52 sharp inversion lower bound")
+        near((plus-minus)/np.linalg.norm(j), low+high, "IH61 inclusion gap")
+        # Different unknown common derivatives, including a large transverse term.
+        for b in (early, 2*j, rng.normal(size=42)):
+            for _ in range(20):
+                v1 = rng.normal(size=42)
+                v1 /= np.linalg.norm(v1)
+                x1, x0, x2 = [mm(b+row, v1) for row in dj]
+                margin = max(0., min(-x1, x2), min(x1, -x2))
+                need(rho*abs(mm(j, v1)) <= abs(x0)+margin+1.e-14, "IH52")
+    for t in (.1, .001):
+        # Test at a zero with two nonparallel responses including leakage.
+        b = t*np.array([[1., .1, .2], [.1, 1., -.15]])
+        q = b + t*np.array([[.04, .05, 0.], [0., .06, .01]])
+        q *= np.array([[2.], [-4.]])
+        centre = t*np.array([.2, 1., -.7])
+        w = max(np.linalg.norm(row-centre) for row in q)
+        m0, n0, d0, L0 = .875, .125, .125, 1.1
+        angle = (n0+d0)/(m0-d0)
+        scale = (L0+d0)/(m0-d0)
+        for i in range(2):
+            need(abs(q[i, 1-i]) <= angle*abs(q[i, i]), "IH57 cross")
+            need(np.linalg.norm(q[i]) <= scale*abs(q[i, i]), "IH57 full norm")
+        need(np.linalg.norm(centre) <= (1+2*scale/(1-angle))*w, "IH58")
+
+
 def response():
     zeta = 2.**-20
     eta = (1-zeta)*p**4
@@ -275,7 +339,8 @@ def response():
                 need(c > d > 0 and 1-d/c >= eta, "IH41 relative gap")
                 for b in (0., -c, -d, -(c+d)/2, 5*c, -5*c):
                     need(max(abs(c+b), abs(d+b))/c >= eta/2, "IH41 cancellation")
-    print("IH1–43 controls passed. Physical selection and GR remain open.")
+    continuations()
+    print("IH1–62 controls passed. Physical selection and GR remain open.")
 
 
 if __name__ == "__main__":

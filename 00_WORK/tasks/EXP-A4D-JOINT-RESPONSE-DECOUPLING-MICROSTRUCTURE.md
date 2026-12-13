@@ -21,6 +21,14 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+For a fixed repetition count test [IH44–62](../../02_REGISTRY/research/D0_GR_NONLINEAR_WORK_RU.md#10-одно-фиксированное-исполнение-и-проверка-причинного-порядка)
+on three continuations at the same duration. Bound changes of the mixed
+price difference and reversals of the early order after internal reactions.
+IH54 transfers stationarity forward. The two connection perturbations
+IH59 give the reverse estimate under IH55–58. A common early price can
+be arbitrary. An invariant registered flag forces the inclusion cost
+difference IH61 on any probe with surviving feedback.
+
 For coherent work use [IH1–43](../../02_REGISTRY/research/D0_GR_NONLINEAR_WORK_RU.md).
 On the specified growing clock the original action passes both exact
 comparisons, yet differs at equal inventory. This excludes an exact sum

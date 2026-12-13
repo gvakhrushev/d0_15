@@ -194916,3 +194916,20 @@ original feedback for two consecutive repetition counts. IH42–43 apply
 to one admitted size with its own residual, lift, history and clock.
 Actual physical admission, the full residual estimate and both directions
 of the physical limit remain open. GR_closed=false.
+
+### 7ic.15. A preassigned repetition count and three paid continuations
+
+Input [8f7f20ad](https://github.com/gvakhrushev/d0_15/commit/8f7f20ad6988117111f59aeb2270e280934fa2bb).
+[Proof, IH44–62](D0_GR_NONLINEAR_WORK_RU.md#10-одно-фиксированное-исполнение-и-проверка-причинного-порядка)
+and [finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_nonlinear_work.py).
+
+Three permutations at one paid duration bracket the central feedback
+derivative with relative gaps above 0.16 on the scalar-centre profile.
+IH52–54 control every tested early direction of the preassigned central
+history from the mixed price differences and the order reversal margin.
+IH55–59 give the converse at a zero via two independent connection probes
+and continuity in calibrated units. This admits arbitrary common early
+work. On a registered fork at invariant prior odds, IH61–62 force a
+nonconstant inclusion correction wherever the feedback source survives.
+Native admissibility, absolute weights, order, internal equations and the
+uniform physical limit still require proof. GR_closed=false.
