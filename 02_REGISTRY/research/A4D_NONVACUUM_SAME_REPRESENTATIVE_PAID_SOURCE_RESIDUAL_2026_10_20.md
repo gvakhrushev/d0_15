@@ -194983,3 +194983,20 @@ inputs while keeping its orientation.
 The required physical distinction, actual paid law, admissible
 variations, joint internal equations and both physical limits remain
 open. GR_closed=false.
+
+### 7ic.18. Which other channels reveal the order and how both accuracy constraints enter every row
+
+Input [15a9fc97](https://github.com/gvakhrushev/d0_15/commit/15a9fc974d02cd8eaf2fad25c0535500e181abc5).
+[II61–76](D0_GR_HISTORY_SELECTION_RU.md#13-главная-проверка-допуска-на-самой-h1)
+and [controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_history_selection.py).
+
+For a single H.1 table an available SAM address can reveal the order in
+asymptotically fewer trials. II65–66 test a pair of shifted tables with
+the same address law. A small information advantage in value does not
+bound the first variation. Even exact optima can differ in the response
+to a common randomization. Under exact conditional equality of auxiliary
+laws, the adjacent stopping levels fix the two error multipliers and
+remove this discrepancy. II73–76 give the resulting leading equation
+on independently varied preparations at all reached nodes. Actual access,
+physical requirements on both errors, controller work, complete price,
+joint lift and both directions of the limit remain open. GR_closed=false.

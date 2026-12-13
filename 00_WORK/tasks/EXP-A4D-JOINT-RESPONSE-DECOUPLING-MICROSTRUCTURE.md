@@ -23,15 +23,18 @@ Assembly-Slot: `constitutive`
 
 Establish which two physical histories still need to be distinguished.
 A witness of execution alone can be independent of the field. For two
-active H.1 inputs in unknown order, [II41–60](../../02_REGISTRY/research/D0_GR_HISTORY_SELECTION_RU.md#10-проверка-порядка-двух-действующих-исполнений)
+active H.1 inputs in unknown order, [II41–76](../../02_REGISTRY/research/D0_GR_HISTORY_SELECTION_RU.md#10-проверка-порядка-двух-действующих-исполнений)
 give a common leading differential across near-minimal stopping rules
 with controlled tails and price fluctuations. Check actual order memory,
 the available tests and any side information first. Then derive the
 paid law, bound direct work on all independent variations, and verify
 the physical lift on both sides. Equal common shifts can cancel.
 Distinguish the derivative of a fixed implementation from reoptimizing
-at fixed accuracy. II55–60 give the exact optimum and the limits of
-this comparison under the stated pricing and randomization assumptions.
+at fixed accuracy. Test the live SAM address before assuming that only
+the reports carry information. II61–66 exclude the duration claim for
+a common table with accessible addresses in the small-width limit.
+Use II73–76 on independently varied nodes only after proving conditional
+equality of auxiliary channels and the physical error constraints.
 For active versus passive execution, a readable zero tail changes the
 duration bound (II34–40). Neither discrimination task is yet forced.
 

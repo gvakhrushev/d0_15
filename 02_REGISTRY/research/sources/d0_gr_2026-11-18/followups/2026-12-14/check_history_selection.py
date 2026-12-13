@@ -432,10 +432,91 @@ def optimum():
             near(slope_one, -2, "II60 one-sided at a knot", 2/k)
 
 
+def access():
+    def kl(x, y):
+        return x*log(x/y)+(1-x)*log((1-x)/(1-y))
+
+    def joint(w, Q):
+        return [z*r for z, t in zip((1-w, w), Q) for r in (1-t, t)]
+
+    def jeff(P, Q):
+        return sum((l-r)*log(l/r) for l, r in zip(P, Q))
+
+    # Same table, all evidence is already present in the address.
+    for width in (.03, .003, .0003):
+        Q = (q, q+width)
+        left, right = joint(.6, Q), joint(.4, Q)
+        near(jeff(left, right), kl(.6, .4)+kl(.4, .6), "II61 sufficient address")
+        near(sum(left[1::2])-sum(right[1::2]), .2*width, "II62 frequency loss")
+    # Same address distribution. Compare conditional divergence with
+    # variance of the table differences, including a negative control.
+    for scale in (.0003, .00003):
+        for width in (scale, scale*scale):
+            Q = (q+scale, q+scale+width)
+            R = (q, q+2*width)
+            P1, P2 = joint(a, Q), joint(a, R)
+            l, r = sum(P1[1::2]), sum(P2[1::2])
+            more = jeff(P1, P2) - kl(l, r) - kl(r, l)
+            base = sum(w*(kl(t, u)+kl(u, t)) for w, t, u in zip((p, a), Q, R))
+            near(jeff(P1, P2), base, "II64", 1e-13)
+            ratio = more/(l-r)**2
+            if width == scale:
+                need(ratio > .5, "II65 non-negligible side channel")
+            else:
+                need(abs(ratio) < .001, "II66 small side channel")
+
+
+def constrained():
+    from math import floor, tanh, expm1
+    eps = .1
+    A = log((1-eps)/eps)
+    for gap in (.02, .005, .001, .0002):
+        x, y = q+gap/2, q-gap/2
+        lam = log(x*(1-y)/(y*(1-x)))
+        k = floor(A/lam)
+
+        def boundary(j):
+            return j*tanh(j*lam/2)/gap, 1/(1+exp(j*lam))
+
+        N0, e0 = boundary(k)
+        N1, e1 = boundary(k+1)
+        theta = (e0-eps)/(e0-e1)
+        B = (N1-N0)/(e1-e0)
+        need(B < 0 and 0 < theta < 1, "interior optimum")
+        alpha = min(theta, 1-theta)/2
+        raw = alpha*(N1-N0)
+        risk = alpha*(e1-e0)
+        need(raw > 0 > risk, "II67 raw dependence")
+        near(raw-B*risk, 0, "II69 nuisance removed")
+
+        # Vary x only at the first pair, then use the exact continuation law.
+        # The probability derivative of that first pair sums to zero.
+        dN = dR = endpoint = 0.
+        for m, mix in ((k, 1-theta), (k+1, theta)):
+            e = boundary(m)[1]
+            fp = -2*log((1-e)/e)-(1-2*e)/(e*(1-e))
+            for j, prob, delta in ((1, x*(1-y), 1-y), (-1, y*(1-x), -y),
+                                   (0, 1-x-y+2*x*y, 2*y-1)):
+                hit = -expm1(-(j+m)*lam)/(-expm1(-2*m*lam))
+                wait = (m*(2*hit-1)-j)/gap
+                dN += mix*delta*wait
+                dR += mix*delta*(1-hit)
+                # Min posterior dp for sign +/- at the last level.
+                de = -e*(1-e)*j/(x*(1-x))
+                endpoint += mix*prob*(fp-lam*gap*B)*de*(2*hit-1)
+        dkl = lam+gap/(x*(1-x))
+        near(lam*gap*(dN-B*dR), -dkl+endpoint, "II73 single-prefix equation", 1e-10)
+        scaled = gap*(dN-B*dR)/2
+    near(scaled, -1, "II75 local control at first node", .003)
+    print(f"constrained first-pair response={scaled:.8f}, target=-1")
+
+
 def main():
     coarse()
     paired()
     optimum()
+    access()
+    constrained()
     count = independent_nodes()
     for m in (5, 16, 32, 64):
         act, pas, dX, dnet = tree(m)
