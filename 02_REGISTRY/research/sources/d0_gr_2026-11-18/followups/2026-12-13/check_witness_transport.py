@@ -867,6 +867,347 @@ def absolute_comparison():
         close(S-Jz, -np.linalg.slogdet(Ae)[1]-delta, "IB149–151 initial factor")
 
 
+def recorded_clock():
+    """IB153–168. Registered leaf geometry, independent legs, compensation."""
+    a, k = sp.sqrt(p), p**3
+    u, d = (a+p)/2, (a-p)/2
+    X, U, K, D = sp.symbols("X U K D", real=True)
+    for eps in [-1, 1]:
+        t = 1+eps*K*X
+        g = U*X+eps*D
+        zero((4*U*g/t-4*eps*K*g**2/t**2-4*(U-K*D)*g/t**2)*t**2,
+             "IB161–162 two independent coefficients")
+        zero(sp.cancel(sp.diff(g/t**2, X)*t**3-U+2*K*D+eps*K*U*X),
+             "IB162 forward derivative numerator")
+    zero(u+d-a, "IB162 upper endpoint plus")
+    zero(u-d-p, "IB162 upper endpoint minus")
+    zero(1+k-2*p, "IB162 denominator plus")
+    zero(1-k-2*p**2, "IB162 denominator minus")
+    zero((u+d)*(1-k)-a*(u-d)*(1+k), "IB162 concave polynomial at one")
+    # Matched NPS2 geometry in the plane spanned by the two signal vectors.
+    gp, uu, dd, kk = map(float, [p, u, d, k])
+    sig = np.array([1., -1.])
+    mu = np.array([gp**2, gp**3])
+    for x in [0., .13, .31, .57, .89, 1.]:
+        w = uu*x+sig*dd
+        q = (1+sig*kk*x)/2
+        h = (mu*w**2/q).sum()
+        db = 2*uu*(mu*w/q).sum()
+        nc = .5*kk*(sig*mu*w**2/q**2).sum()
+        ef = db-2*nc
+        need(4*dd*(uu-kk*dd)*(gp**2-gp**3)-1e-14 <= ef <= db+1e-14
+             and db <= 4*gp*uu**2+1e-14, "IB162 both positive")
+        close((ef+db)/(2*(db-nc)), 1., "IB164 physical lift")
+        if x == 1.:
+            continue
+        theta = np.arccos(x)/2
+
+        def response(front, back):
+            # K_b = A_back^t (u Z + eps d I) A_front.
+            yf = (uu+sig*dd)*np.cos(front)
+            ys = (-uu+sig*dd)*np.sin(front)
+            masses = yf**2 + ys**2
+            t = np.cos(back)*yf+np.sin(back)*ys
+            h_measured = (mu*t**2/masses).sum()
+            return gp+gp**2*h_measured
+
+        val = response(theta, theta)
+        close(val, gp+gp**2*h, "IB160 stop + both live addresses")
+        for fwd, bwd in [(1., 0.), (0., 1.), (.75, -.31), (1., 1.)]:
+            def slope(t):
+                return (response(theta+t*fwd, theta+t*bwd)
+                        -response(theta-t*fwd, theta-t*bwd))/(2*t)
+            hdot = -gp**2*np.sin(2*theta)*(ef*fwd+db*bwd)
+            close((4*slope(.0005)-slope(.001))/3, hdot, "IB161 independent legs")
+            Jdot = -4*float(z)*hdot/(1-float(z)+float(z)*val)
+            gain = 4*float(z)*gp**2*(ef+db)/(1-float(z)+float(z)*val)
+            close(Jdot/gain, np.sin(2*theta)*(ef*fwd+db*bwd)/(ef+db),
+                  "IB164 all section directions")
+    # Conditional matrices of unequal rank. Keep the zero mode and the
+    # actual off-diagonal blocks of the passive image on early and late.
+    rng = np.random.default_rng(839)
+    ranks = [2, 1, 2]
+    b = np.linalg.qr(rng.normal(size=(12, 2)))[0]
+    V = np.zeros((12, 5))
+    A = np.zeros((5, 6))
+    Omega = np.zeros((12, 12))
+    for j, r in enumerate(ranks):
+        slot = slice(4*j, 4*j+4)
+        cols = slice(sum(ranks[:j]), sum(ranks[:j+1]))
+        V[slot, cols] = np.linalg.qr(rng.normal(size=(4, r)))[0]
+        A[cols, 2*j:2*j+2] = np.eye(r, 2)+.12*rng.normal(size=(r, 2))
+        Y = rng.normal(size=(4, 4))
+        Omega[slot, slot] = Y-Y.T
+    eye, z0 = np.eye(12), .27
+    P = mul(V, V.T)
+    H = mul(b.T, P, b)
+    E = (1-z0)*eye+z0*mul(b, b.T)
+    root = (1-z0)*np.eye(2)+z0*H
+    Jz = -3*np.log1p(-z0)-np.linalg.slogdet(root)[1]
+
+    def volume(G):
+        ev = np.linalg.eigvalsh(G)
+        need(abs(ev[0]) < 1e-12 and ev[1] > 1e-6, "IB156 common rank")
+        return np.log(ev[1:]).sum()
+
+    for scale in [np.ones(6), np.array([.3, .1, 2., 3., 1.3, .9])]:
+        T = mul(V, A)*scale
+        G = mul(T.T, T)
+        close(mul(T, np.linalg.pinv(G), T.T), P, "IB155 full support")
+        close(volume(G)-volume(mul(T.T, E, T)), Jz, "IB156 branch gauges")
+        dT = mul(Omega, T) + T*scale
+        dP = mul(eye-P, dT, np.linalg.pinv(T))
+        dP = dP+dP.T
+        K0 = mul(dP, P)-mul(P, dP)
+        close(mul(K0, P)-mul(P, K0), dP, "IB165 reproducing tangent")
+        close(K0.T, -K0, "IB165 skew")
+        jdot = -z0*np.trace(mul(np.linalg.inv(root), b.T, dP, b))
+        fix = -z0*np.trace(mul(np.linalg.inv(root), b.T,
+                              mul(K0, P)-mul(P, K0), b))
+        need(abs(jdot) > .001, "IB166 nonconstant uncompensated source")
+        close(jdot, fix, "IB157–166 independent variation")
+        # Compensate the *recovery* only by a linear response of its
+        # actual compression. Compute differences of logdet separately.
+        def rotate(generator, t):
+            return np.linalg.solve(eye-.5*t*generator, eye+.5*t*generator)
+
+        def sample(t, recovery):
+            U = rotate(K0 if recovery else Omega, t)
+            Pt = mul(U, P, U.T)
+            change = z0*mul(b.T, Pt-P, b)
+            J = -3*np.log1p(-z0)-np.linalg.slogdet(root+change)[1]
+            work = np.trace(np.linalg.solve(root, change)) if recovery else .31*t
+            return np.array([J+work, work]), Pt
+
+        def chord(t, recovery):
+            return (sample(t, recovery)[0]-sample(-t, recovery)[0])/(2*t)
+
+        def richardson(recovery):
+            return (4*chord(.0002, recovery)-chord(.0004, recovery))/3
+
+        sf, uf = richardson(False)
+        sr, ur = richardson(True)
+        close(sr, 0., "IB166 independent stationarity")
+        close(sf, uf-ur, "IB166 joint source from actual chords")
+        for step in [.04, .013]:
+            df, du = chord(step, False)
+            dr, dw = chord(step, True)
+            err = sum(np.linalg.norm(sample(t, False)[1]-sample(t, True)[1], 2)
+                      for t in [-step, step])
+            bound = 2*z0*err/((1-z0)*2*step)
+            need(1e-10 < abs(df-du+dw-dr) <= bound, "IB167 finite residual")
+        # Several directions and a nonsquare lift with small defects.
+        forward = rng.normal(size=(2, 5))
+        lift = np.linalg.pinv(forward)
+        rec = rng.normal(size=(3, 5))
+        force = np.array([sf, .29])
+        residual, defect = rng.normal(size=3)*.01, rng.normal(size=5)*.02
+        work_r = rng.normal(size=3)
+        work_f = mul(forward.T, force)+defect+mul(rec.T, work_r-residual)
+        budget = np.linalg.norm(lift, 2)*(
+            np.linalg.norm(defect)+np.linalg.norm(work_f-mul(rec.T, work_r))
+            +np.linalg.norm(rec, 2)*np.linalg.norm(residual))
+        need(np.linalg.norm(force) <= budget, "IB168 lifted necessity")
+    # Distinct left frames can agree on each input effect.
+    P1 = np.diag([.4, .1])
+    P2 = np.diag([.3, .2])
+    Q2 = P2[::-1, :]
+    close(mul(P2.T, P2), mul(Q2.T, Q2), "IB158 same right Gram")
+    need(abs(np.linalg.det(np.eye(2)+mul(P1, P1.T)+mul(P2, P2.T)) -
+             np.linalg.det(np.eye(2)+mul(P1, P1.T)+mul(Q2, Q2.T))) > .001,
+         "IB158 left orientations survive")
+
+
+
+def transfer_costs():
+    """IB169–178. Entire distributions, both replacements, independent fields."""
+    ell = math.log(1/float(p))
+    q = np.array([.39, .44, .47, .405])
+    other = np.array([.45, .415, .47, .43])
+    bits = np.array(list(product([0., 1.], repeat=len(q))))
+    hidden = 1+(bits[:, 0]+2*bits[:, 1]+3*bits[:, 2]+4*bits[:, 3])**2
+
+    def weights(x):
+        return np.where(bits, x, 1-x).prod(axis=1)
+
+    def divergence(y, x):
+        return mul(y, np.log(y/x))/ell
+
+    px, py = weights(q), weights(other)
+    hx, hy = -np.log(px)/ell, -np.log(py)/ell
+    score = (bits-q)/(q*(1-q))
+    fisher = np.diag(1/(q*(1-q)))
+    close(mul(px, score), np.zeros(len(q)), "IB174 centered")
+    close(mul(score.T*px, score), fisher, "IB175 full Fisher")
+    need(divergence(py, px) <= ((other-q)**2/(q*(1-q))).sum()/ell,
+         "IB178 divergence in genuine units")
+    for alpha in [.5, 1.]:
+        kappa = 1+alpha
+        cx = 2.1+kappa*hx
+        cy = 2.3+kappa*hy
+        reweighted = np.exp(-ell*(cx-hx)/alpha)
+        close(reweighted/reweighted.sum(), px, "IB169 Born")
+        close(-alpha*np.log(reweighted.sum())/ell, 2.1, "IB169 shift")
+        close(np.ptp(cy-cx),
+              kappa*np.abs(np.log(other*(1-q)/(q*(1-other)))).sum()/ell,
+              "IB175 exact oscillation")
+        close(mul(py-px, cy-cx),
+              -kappa*(divergence(py, px)+divergence(px, py)), "IB173 both laws")
+        # Hold one actual receipt table fixed as a hostile alternative.
+        need(np.ptp(cy-cx) > .1 and np.ptp(cy-cx-2.) > .1, "IB173 shift alone fails")
+        for x, y, hx0, hy0, a0, a1 in [
+                (px, py, hx, hy, 2.1, 2.3), (py, px, hy, hx, 2.3, 2.1)]:
+            dx = .002*(hidden-mul(x, hidden))
+            old = a0+kappa*hx0+dx
+            fixed = mul(y, old)
+            # A physical comparison cannot underspend a true minimum.
+            extra = .013
+            replacement = a1+kappa*mul(y, hy0)+extra
+            transfer = replacement-fixed
+            budget = kappa*divergence(y, x)+mul(y, dx)+transfer
+            close(budget-(a1-a0), extra, "IB171 replacement gap")
+            need(abs(mul(y, dx)) <= np.sqrt(mul(x, dx**2)*mul((x-y)**2, 1/x)),
+                 "IB171 finite shift of hidden work")
+
+        # Ground cost depends directly on the field. Vary independently
+        # the law and the program calibrated at an input u. The latter
+        # is optimal at u=x for zero hidden term by relative entropy.
+        u_direction = np.array([.8, -.5, .23, -.4])
+        velocities = np.array([.05, .32, -.04, -.25])
+        gradient = np.array([.31, -.6, .44, .25])
+
+        def price(x, u):
+            return mul(x, gradient)-kappa*np.log(weights(u))/ell
+
+        def net(x, u):
+            actual = weights(x)
+            return mul(actual, price(x, u)+np.log(actual)/ell)
+
+        def diff(f, v):
+            def slope(t):
+                return (f(q+t*v)-f(q-t*v))/(2*t)
+            return (4*slope(.0004)-slope(.0008))/3
+
+        close(diff(lambda u: net(q, u), u_direction), 0., "IB172 stationarity")
+        close(diff(lambda x: net(x, x), velocities),
+              mul(gradient+alpha*np.log((1-q)/q)/ell, velocities),
+              "IB172 direct work persists")
+        # Complex step for component derivatives avoids cancellation
+        # in the off-diagonal Fisher entries that vanish identically.
+        def dc_along(v):
+            x = q+1.e-18j*v
+            return price(x, x).imag/1.e-18
+        dc = np.column_stack([dc_along(v) for v in np.eye(4)])
+        centered = dc-mul(px, dc)
+        close(centered, -kappa*score/ell, "IB174 centered cost response")
+        close(mul(centered.T*px, centered), (kappa/ell)**2*fisher,
+              "IB174 independent responses")
+        need(np.linalg.matrix_rank(centered) == len(q), "IB175 rank")
+        gain = np.array([1., .2, .3, 1.5])
+        coeff = alpha*np.log((1-q)/q)/ell
+        need(np.all(coeff > 0.), "IB177 positive entropy derivative")
+        lift = gain / mul(coeff, gain)
+        close(mul(coeff, lift), 1., "IB177 actual scaling")
+        # The cube diameter is in Hamming units even for additive shifts.
+        low, high = .4, .47
+        delta = kappa*math.log(high*(1-low)/(low*(1-high)))/ell
+        for x in bits:
+            costs = -kappa*np.log(weights(low+x*(high-low)))/ell
+            for y in bits:
+                other_costs = -kappa*np.log(weights(low+y*(high-low)))/ell
+                close(np.ptp(costs-other_costs), delta*np.count_nonzero(x-y),
+                      "IB176 cube diameter")
+
+
+
+def minimum_execution():
+    """IB179–183. Conditional continuations of a mandatory 0/10 record."""
+    v = sp.Matrix([sp.sqrt(p), p])
+    X = sp.Matrix([[0, 1], [1, 0]])
+    G = sp.Matrix([[sp.sqrt(p), -p], [p, sp.sqrt(p)]])
+    tail = v
+    for gate, mass in [(sp.eye(2), p**2), (X, p), (G, 1), (X, 0)]:
+        tail = gate*tail
+        zero(tail[1]**2-mass, "NC1 test conditioned on control one")
+    need(4*p**3 < 1, "IB179 three transitions dominate both alpha")
+    need(p**sp.Rational(4, 3)+p**2 < 1 < p+p**sp.Rational(3, 2),
+         "IB179 early head threshold depends on exponent")
+    need(p**sp.Rational(3, 2)+p**2 < 1,
+         "IB179 separate paid registration")
+    lower, upper = (sp.Rational(j, 10**17) for j in
+                    [12921646400972442, 12921646400972443])
+    need(sp.Rational(412, 1000) < p**2+p**3*lower
+         and p**2+p**3*upper < sp.Rational(413, 1000)
+         and sp.Rational(587, 413)**3 > 1/p**2, "IB183 JC2 sign collar")
+
+    gp, ell = float(p), -math.log(float(p))
+    bits = np.array(list(product([0., 1.], repeat=5)))
+    q = np.array([.403, .41, .41247, .401, .391])
+    prob = np.where(bits, q, 1-q).prod(axis=1)
+    h = -np.log(prob)/ell
+    base = 5+bits.sum(axis=1)
+    old = mul(prob, base-h)
+    for alpha in [.5, 1.]:
+        kappa = 1+alpha
+        g = base-kappa*h
+        a = np.max(g)
+        a_add = np.maximum(1+kappa*np.log1p(-q)/ell, 2+kappa*np.log(q)/ell).sum()
+        close(a, a_add, "IB180–183 complete maximizing history")
+        price = a+alpha*mul(prob, h)
+        close(np.max(3*len(q)-kappa*h)-a, 2*len(q), "IB183 obligatory gate gap")
+        need(2-kappa >= 0, "IB180 golden zero path")
+        R = np.array([.36, .49, .15])
+        k = np.array([3., 6., 6.])
+        masses = gp**(k/kappa)
+        need(masses.sum() < 1, "IB179 nonuniform stopped tree")
+        opt = masses/masses.sum()
+        optimum = -kappa*math.log(masses.sum())/ell
+        close(k+kappa*np.log(opt)/ell, optimum, "IB181 minimax witness")
+        need(np.max(k+kappa*np.log(R)/ell) >= optimum, "IB181 arbitrary law")
+        fine = np.outer(prob, R)
+        gross = base[:, None]+k
+        a1 = np.max(gross+kappa*np.log(fine)/ell)
+        full = a1-alpha*(fine*np.log(fine)).sum()/ell
+        close(full-price, a1-a-alpha*mul(R, np.log(R))/ell, "IB180 gap")
+        need(a1 > a and full > price, "IB180 strict refinement loss")
+
+        # Cheap-letter case with all compulsory histories, including overshoots.
+        target = g.min()
+        total, mass = 0., 0.
+        for i, pi in enumerate(prob):
+            stop = math.ceil((g[i]-target)/alpha)
+            reach = [0.]*(stop+2)
+            reach[0] = 1.
+            for j in range(stop):
+                reach[j+1] += reach[j]*gp
+                reach[j+2] += reach[j]*gp**2
+            for j in [stop, stop+1]:
+                if not reach[j]:
+                    continue
+                extra = target-g[i]+alpha*j
+                need(0 <= extra < 2*alpha, "IB182 one crossing")
+                gross_cost = base[i]+j+extra
+                close(gross_cost-kappa*(h[i]+j), target, "IB182 all leaves")
+                total += pi*reach[j]*(gross_cost-h[i]-j)
+                mass += pi*reach[j]
+        close(mass, 1., "IB182 no selection")
+        need(old <= total < old+2*alpha, "IB182 uniform overshoot bound")
+        x = sp.symbols("x", positive=True)
+        ell_s, k_s = sp.symbols("ell_s k_s", positive=True)
+        entropy = -(x*sp.log(x)+(1-x)*sp.log(1-x))/ell_s
+        for j, term in [(0, 1-x), (1, x)]:
+            value = 1+j+k_s*sp.log(term)/ell_s+(k_s-1)*entropy
+            slope = (k_s*(1 if j else -1)/term
+                     +(k_s-1)*(sp.log(1-x)-sp.log(x)))/ell_s
+            zero(sp.cancel(sp.diff(value, x)-slope), "IB183 two smooth sides")
+        for u in [.39, .41247, .48]:
+            lam = math.log((1-u)/u)/ell
+            left = u < 1/(1+gp**(-1/kappa))
+            slope = kappa*(-1/(1-u) if left else 1/u)/ell+alpha*lam
+            need(1-lam > 0 and (slope < 0 if left else slope > 0),
+                 "IB183 opposite signs and upper interval")
+
+
 if __name__ == "__main__":
     gram_and_touch()
     terminal_and_port()
@@ -881,4 +1222,7 @@ if __name__ == "__main__":
     full_refinements()
     reversible_tests()
     pair_costs()
+    recorded_clock()
+    transfer_costs()
+    minimum_execution()
     print("IB controls passed. Full physical valuation remains open.")

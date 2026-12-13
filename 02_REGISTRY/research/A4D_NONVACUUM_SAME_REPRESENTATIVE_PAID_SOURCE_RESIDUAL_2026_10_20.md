@@ -194507,3 +194507,22 @@ relative to the early one. Separate conditional laws leave that matrix
 free. Derivation of this common response, the physically selected price,
 and the independent full residual bound remain open under §7fu and IB41.
 GR_closed=false.
+
+### 7ib.19–21. Registered histories, apparatus stationarity and full cost
+
+[Registered tree](D0_GR_WITNESS_TRANSPORT_RU.md#19-что-даёт-первичная-сумма-на-дереве-реальных-остановок),
+[transfer of the controller](D0_GR_WITNESS_TRANSPORT_RU.md#20-что-обязана-делать-физическая-программа-при-смене-поля) and
+[structural minimum](D0_GR_WITNESS_TRANSPORT_RU.md#21-может-ли-лишняя-работа-удешевить-обязательную-историю)
+on input 675469928ec93cbf9fc46b52f3b6d9496617b96f. For RC3 on A67–68, the
+normalized leaf images determine the return. Independent admissible
+rotations reproducing their motion remove its explicit field variation
+from the joint stationary equations, including at saddles. The unmeasured
+sequential LC formula has a different cut. The residual in IB166 includes
+all work of the actual reader transport and preparation. For the conditional
+mean law IB169, IB172 isolates the direct work left after the frequency
+variation. IB173–176 bound how that work must change across histories.
+IB179–183 give a lower bound over arbitrary finite refinements, tested on
+literal NC1 with an explicit transition hypothesis. Whether these charges
+are compulsory and attainable on the same execution, the physical reading
+of the action, and the full normalized bound remain open. The withdrawal
+in §7fu stands. GR_closed=false.

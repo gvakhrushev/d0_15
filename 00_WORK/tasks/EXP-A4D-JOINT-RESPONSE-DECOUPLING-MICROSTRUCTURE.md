@@ -19,6 +19,20 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Determine the physical cost of a change of implementation
+
+[Registered tree](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md#19-что-даёт-первичная-сумма-на-дереве-реальных-остановок) and
+[full program](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md#20-что-обязана-делать-физическая-программа-при-смене-поля) on the same inputs.
+Use the actual paid transport permitted by AD1. In the scope of IB165,
+stationarity on the measured tree requires the remaining work difference
+in IB166. For a mean price, determine the direct cost of transferring
+the controller and the correlation with changed frequencies in IB172.
+[IB179–183](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md#21-может-ли-лишняя-работа-удешевить-обязательную-историю) bound a competing
+structural minimum under explicit information and transition assumptions.
+Check which transitions are paid, including the time of registration,
+and whether the full implementation attains the bound. Retain IB41,
+independent internal equations and the withdrawal in §7fu. GR_closed=false.
+
 ## Derive the full variation on one physical history
 
 [§7ib.17–18](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md#17-от-одного-такта-всей-истории-к-уравнениям-поля)
