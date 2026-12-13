@@ -19,6 +19,21 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Test cost records against the admissible future operations
+
+Draft #334 at 8b4a3053, constitutive / native-programme-v1, B–D.
+[Section 7hy.10–12](../../02_REGISTRY/research/D0_GR_HISTORY_INTERFERENCE_RU.md#10-какие-записи-совместимы-со-всеми-будущими-проверками)
+restricts a persistent classical record using alternative tests on the
+same live names. For a common cost record surviving both cuts, two
+different head probabilities suffice for independence over the connected
+palette. HY47–50 recover the parsed-code slope under the specified work
+and entropy reading with a bound valid at stationary fields. Check which
+costs are actually represented by compatible receipts and which require
+a separate variation on the original clock. Keep the admission of coherent
+name comparisons, physical information law and all internal equations
+explicit. This is a conditional substitution for the cost dependence.
+GR_closed=false.
+
 ## Identify the physical variation at a retained observation
 
 Draft #334 at c931ff51, constitutive / native-programme-v1, B–D.

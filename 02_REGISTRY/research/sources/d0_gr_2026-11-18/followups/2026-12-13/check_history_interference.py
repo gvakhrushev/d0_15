@@ -215,9 +215,147 @@ def refinement():
     print("HY26-32: 128 flag patterns, fixed SC1 slopes, HX10 and all four refined responses")
 
 
+def compatibility():
+    # Sharp name test diagonalizes D. A second sharp nontrivial test
+    # forces each diagonal pair equal. For an unsharp comparison the
+    # sharp bound is attained with a classical marker and sqrt weights.
+    x, y, b, L = sp.symbols("x y b L", real=True)
+    F = sp.ones(2)/2
+    D = sp.diag(x,y)
+    same(F*F,F,"balanced projection")
+    same(D*F-F*D, (x-y)*sp.Matrix([[0,1],[-1,0]])/2, "HY33-34 commutant")
+    e, f = sp.symbols("e f", positive=True)
+    vis = 0
+    for s,t in ((e,f),(1-e,1-f)):
+        root = sp.diag(sp.sqrt(s),sp.sqrt(t))
+        M = root*F*root
+        same(M+root*(sp.eye(2)-F)*root,sp.diag(s,t),"both joint effects")
+        vis += 2*M[0,1]
+    loss = ((sp.sqrt(e)-sp.sqrt(f))**2+(sp.sqrt(1-e)-sp.sqrt(1-f))**2)/2
+    equal(1-vis,loss,"HY36 sharp contrast")
+    # Real v birth and complementary rotation G on the conditional pair.
+    p, a = native.P, native.A
+    G = native.G_LOCAL
+    plus, minus = sp.Matrix([a,p]), sp.Matrix([a,-p])
+    mix = G.T*sp.diag(1,0)*G
+    equal(((plus.T*mix*plus)[0]-(minus.T*mix*minus)[0]),-4*p**3,
+          "contrast for two known phases")
+    equal(mix[0,1]**2,p**3,"nonmaximal exact G already mixes names")
+    same((D*mix-mix*D)[0:1,1:], sp.Matrix([[-a*p*(x-y)]]),"exact second test")
+    # Data processing for any retained detail and an additional bit.
+    i, q = sp.symbols("i q", positive=True)
+    weighted = (1-q)*((1-e)*x+e*y)+q*((1-f)*b+f*L)
+    equal(weighted.diff(q),((1-f)*b+f*L)-((1-e)*x+e*y),"HY35 arbitrary prices")
+    equal((1-e)*i+e*i,i,"HY46 pre-record invariant")
+    # Denominator term in the material conditional probability vanishes
+    # at leading order after factoring alpha*epsilon.
+    k, A, delta, r, B, C = sp.symbols("k A delta r B C", positive=True)
+    tdot = ((-r*k + A*delta*B)*r - A*C*A*delta*B)/r**2
+    equal(tdot.subs(delta,0),-k,"HY38 conditional leading term")
+    print("HY33-38: joint effects, optimal contrast and conditional refinement")
+
+
+def bank_return():
+    p, a = native.P, native.A
+    u, d = (a+p)/2, (a-p)/2
+    Q = sp.symbols("Q", positive=True)
+    t = sp.sqrt(Q*(1-Q))
+    E = sp.Matrix([[Q,t],[t,1-Q]])
+    P, I = sp.diag(1,0), sp.eye(2)
+    same(E*E,E,"HY40 projector")
+    same(P*E*P,Q*P,"compression")
+    W = I-2*E
+    same(W*W,I,"reflection")
+    for sign, law in ((1,p-p**3*Q), (-1,p**2+p**3*Q)):
+        out = (u*W+sign*d*I)[:,0]
+        h = u*(1-2*Q)+sign*d
+        equal(out[0]**2,h*h,"HY39 return")
+        equal(out[1]**2,4*u*u*Q*(1-Q),"HY39 failure")
+        equal(out.dot(out),law,"no head lost")
+        equal((h*h).diff(Q),-4*u*h,"pass slope")
+        equal((out[1]**2).diff(Q),4*u**2*(1-2*Q),"fail slope")
+    # Actual routed inverse on a WORK wire, then port, leaves Spin alone.
+    gates = tuple(native.Gate("G",(k,)) for k in (0,1))
+    forward = native.Execution(4,(),(),gates,native.G_CX_SOURCE_I,0,(2,3))
+    back = native.inverse_word(forward,max_qubits=4,max_expanded_stages=16)
+    require(len(back)==16,"inverse length")
+    inverse = native.Execution(4,(),(),back,native.G_CX_SOURCE_I,0,(2,3))
+    native.validate_execution(inverse,max_qubits=4,max_expanded_stages=16)
+    same(native.word_matrix(inverse)*native.word_matrix(forward),sp.eye(16),
+         "port/WORK/Spin inverse on every column")
+    R = sp.Rational
+    require(R(3,5)<p<R(5,8) and R(3,4)<a<R(4,5),"golden intervals")
+    require(6*R(5,8)**7<R(3,8)<p/(a+p)<R(1,2),"both heads regular")
+    require(1-16*R(5,8)**7>R(2,5),"HY41 worst count")
+    require(R(2,5)*u-d>R(9,50),"HY42 both signs")
+    B,C,D,l,m,n = sp.symbols("B C D l m n",positive=True)
+    gram = sp.Matrix([[1,l,m],[l,1,n],[m,n,1]])
+    v = sp.Matrix([B,C,D])
+    equal(sum(v)**2-(v.T*gram*v)[0],2*(B*C*(1-l)+B*D*(1-m)+C*D*(1-n)),
+          "HY43 arbitrary marker overlaps")
+    # Orthogonal histories, full normalized LC4 target and unread marker.
+    r = B+C
+    rot = sp.Matrix([[sp.sqrt(B),sp.sqrt(C)],[-sp.sqrt(C),sp.sqrt(B)]])/sp.sqrt(r)
+    same(rot*rot.T,I,"conditional recovery unitary")
+    amplitudes = rot*sp.diag(sp.sqrt(B),sp.sqrt(C))
+    same(amplitudes*sp.ones(2,1), sp.Matrix([sp.sqrt(r),0]),"coherent return")
+    equal(r-amplitudes[0,:].dot(amplitudes[0,:]),2*B*C/r,"HY45 archived gap")
+    x = sp.Matrix([sp.sqrt(Q),sp.sqrt(1-Q)])
+    L = P*x*x.T-x*x.T*P
+    same(L.T,-L,"legal real direction")
+    equal(2*(x.T*P*L*x)[0],2*Q*(1-Q),"HY44 full derivative")
+    rho = sp.diag(B,C)/r
+    same(P*rho-rho*P,sp.zeros(2),"stationary mixed obstruction")
+    equal((P*rho).trace()*(1-(P*rho).trace()),B*C/r**2,"no certain outcome")
+    z = sp.Matrix([1,sp.I])/sp.sqrt(2)
+    J = sp.Matrix([[0,-1],[1,0]])
+    equal((z.conjugate().T*(P*J-J*P)*z)[0],0,"complex obstruction")
+    equal((z.conjugate().T*P*z)[0],sp.Rational(1,2),"uncertain in real class")
+    print("HY39-45: original pointer, routed return, marker loss and recovery")
+
+
+def ledger():
+    q, x, y, C, D, h0, h1, ell = sp.symbols("q x y C D h0 h1 ell",positive=True)
+    entropy = -((1-q)*sp.log(1-q)+q*sp.log(q))/ell
+    # Independent charge per leaf on a joint two-head tree.
+    H = lambda a: -a*sp.log(a)/ell
+    Hbin = lambda a: H(a)+H(1-a)
+    ent = H((1-q)*(1-x))+H((1-q)*x)+H(q*(1-y))+H(q*y)
+    # Expand as formal logs on the positive interior q,x,y in (0,1).
+    equal(sp.expand_log(ent-entropy-(1-q)*Hbin(x)-q*Hbin(y),force=True),0,
+          "joint entropy")
+    price = (1-q)*C+q*D-entropy-(1-q)*h0-q*h1
+    equal(price.diff(q),D-h1-C+h0+(sp.log(q)-sp.log(1-q))/ell,
+          "HY47 slope incl complete record")
+    p = native.P
+    equal(p**2/(1-p**2),p,"slope threshold for original code")
+    # Chi-square bound via sqrt coordinates, no minimum atom required.
+    equal((x-y)**2-(x*x-y*y)**2/(2*(x*x+y*y)),
+          (x-y)**4/(2*(x*x+y*y)),"HY48 entropy correction")
+    equal(2*(x*x+y*y)-(x+y)**2,(x-y)**2,"HY48 second moments")
+    # One and the same receipt before registration and after either head.
+    Q, r, s = sp.symbols("Q r s",positive=True)
+    mix = lambda t,v,w: (1-t)*v+t*w
+    equal(mix(q,x,y)-mix(Q,x,y),(q-Q)*(y-x),"HY49 two cuts")
+    equal(mix(q,x,y)-mix(Q,r,s),
+          (q-Q)*(y-x)+(1-Q)*(x-r)+Q*(y-s),"HY50 weighted error")
+    both = (1-q)*Hbin(x)+q*Hbin(x)
+    common = (1-q)*(1+C)+q*(2+C)-entropy-both
+    equal(common.diff(q),1+(sp.log(q)-sp.log(1-q))/ell,"unchanged LC8")
+    # A charge for the conjunction of receipt and head survives.
+    surcharge = q*x
+    equal((common+surcharge).diff(q)-common.diff(q),x,"extra interaction")
+    # The entropy modulus used for the change in mixing weights is concave.
+    equal(Hbin(q).diff(q,2),-1/(q*(1-q)*ell),"HY50 concavity")
+    print("HY46-50: full record, both cuts, stability and omitted charge control")
+
+
 if __name__ == "__main__":
     grammar()
     polarize()
     control()
     records()
     refinement()
+    compatibility()
+    bank_return()
+    ledger()

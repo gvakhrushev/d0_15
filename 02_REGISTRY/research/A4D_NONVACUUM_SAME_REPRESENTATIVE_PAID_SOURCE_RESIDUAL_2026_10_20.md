@@ -194333,3 +194333,16 @@ HY29–32 keep all four refined outcomes and the actual gain.
 This leaves the physical status of the conditional
 variation, the retained facts, internal equations and quantitative
 recovery open. The correction in 7fu stands. GR_closed=false.
+
+[Future comparisons and full ledger, sections 10–12](D0_GR_HISTORY_INTERFERENCE_RU.md#10-какие-записи-совместимы-со-всеми-будущими-проверками),
+input 8b4a3053. HY33–38 use two alternative tests on the live field
+names to constrain every persistent classical refinement, including
+the earlier material bit on HX10. HY39–45 distinguish an unchanged
+bank return from a transported reader and keep the implementation
+variation. HY46–50 remove the entire common recorded cost contribution
+when the same record survives both cuts and the complete price has
+the stated mean work and entropy interpretation. The error estimate
+does not divide by the difference of the two field probabilities.
+Physical access to the tests, representation of the actual ledger,
+the stationarity law and independent clock and preparation equations
+remain open. GR_closed=false.
