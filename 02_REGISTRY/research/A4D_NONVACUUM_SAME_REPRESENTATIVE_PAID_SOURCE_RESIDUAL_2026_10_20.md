@@ -194431,3 +194431,27 @@ by the no-miss gain plus conditional GAIN would fix the individual
 information. Its physical force, the valuation of the original order
 memory sum, work differences and the admitted variation space remain
 open. The correction in §7fu stands. GR_closed=false.
+
+## 7ib. Weighted witness transport and all informative stationary completions
+
+[Proof and finite controls](D0_GR_WITNESS_TRANSPORT_RU.md) on input
+fa50be64fc1e2fef3182da1420f0cbcbbde7e0c7, same #334, final composition.
+The primary history weights enter both Gram forms in IB4–6. Equality
+of the two readout laws for one and the same event gives a precise
+determinant ratio. Absolute normalization can still carry a source.
+IB8–15 give a supporting effect on the actual record, with a single
+central contact test and a first-order formula using the raw weights.
+
+In the sequential H.1 completion fibre, stationarity with nonzero
+return and full sector tangents gives IB17–20 for every branch.
+A unique least-cost implementation is unnecessary for the sign
+of this term. Zero return can still screen every first derivative.
+IB24–32 control partial record comparisons and ordered Q8 memory.
+IB34–39 extend the sign bound to shared memory with complete
+independent conditional rotations, including an explicit residual.
+IB33 and IB40 distinguish frozen and restricted controls. The latter
+retains exact local stationarity with the wrong sign. No free access
+to sealed oldRIGHT is used. The full selection and valuation test of
+§7fu remains, including access to the tested event, all independent
+rows, actual gain and the two-sided normalized bounds in IB41.
+GR_closed=false.

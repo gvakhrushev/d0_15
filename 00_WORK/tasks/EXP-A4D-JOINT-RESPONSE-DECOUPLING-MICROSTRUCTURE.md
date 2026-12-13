@@ -19,6 +19,18 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Resolve the operand of the stationary equation
+
+[Section 7ib](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md)
+classifies the nonzero stationary completions of sequential H.1 under
+the stated fixed-effect controls. For a shared memory, use IB34–39
+only on the actual domain of independently available variations.
+IB40 tests the failure of partial control. Establish whether the full
+physical sum produces the same event in IB2 on each comparison, and
+whether the stationary object uses the ratio in IB4 or retains the
+absolute term in IB6. Carry all independent reactions, the true
+nonzero gain and the remaining price through IB41. GR_closed=false.
+
 ## Test the valuation on the common future experiments
 
 [Section 7ia, §§17–21](../../02_REGISTRY/research/D0_GR_CONDITIONAL_ACTION_RU.md#20-что-меняет-свобода-выбрать-любое-исполнение)
