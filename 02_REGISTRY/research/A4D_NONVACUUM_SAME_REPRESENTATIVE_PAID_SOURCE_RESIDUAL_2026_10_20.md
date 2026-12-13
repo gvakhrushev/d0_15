@@ -194370,3 +194370,41 @@ retain the NPS2 gain on every pointwise-equivalent realization.
 One inaccessible active wire suffices to break this implication.
 The physical choice of competitors and remaining action are open.
 GR_closed=false.
+
+### 7ia. Which history can carry the full source
+
+13 December 2026, input 8c42ce47, constitutive / native-programme-v1.
+[Proof, assumptions and reproducible controls](D0_GR_CONDITIONAL_ACTION_RU.md).
+
+On the cyclic Gray implementation of L1–3 with the retained name HY22,
+IA2–5 locate the entire change of the seven-call response in interference
+between distinct paths. Even the ordered path magnitudes at each output
+are unchanged. IA7–10 exclude bounded sparse lattice sums per compatible
+record on two probes at the stated contrast accuracy. IA11–17 recover a
+conditional price from full exchanges of independent executions. IA19–20
+test the necessary late cost on typical prefixes. Rearranging only the
+already written record does not entail those exchanges.
+
+For the mean action, IA21–25 recover the information rate from chronological
+conditional gains with a single name read last. IA31–34 retain conditional
+work differences over the entire continuation, the actual gain and the
+common lift. IA35–48 establish a sharp 3M bound and uniqueness up to
+independent ordering for the exact native encoder of M pairs, even with
+initialized tails and returned prepared helpers. A single full prepared
+output suffices with an untouched bank and the stated nonzero Gram bound.
+Moving a measurement can preserve registered maps while changing the
+actual schedule. Admission of the boundary, the physical object charged,
+the remaining full Cost minus Info response and independent variations
+remain open. The correction in §7fu stands. GR_closed=false.
+
+IA49–53 bound selection of paid histories by the relative entropy of
+the selected law, for prefix-based binary GAIN. The full thermal output
+has a uniform conditional bound independent of the number of calls.
+IA54–58 separate comparison of a single realized record from control
+of all independent variations. IA59–63 embed the sign tests in one
+address-first programme with conditional side prior p^3. The minimum
+within a dominant class admits the same normalized transport when the
+near-minimum mass, work difference, gain, lift and other rows pass the
+explicit bounds. None of these comparisons identifies the physical
+unnormalized sum with an average. Physical selection and the remaining
+work on the same programme are open. GR_closed=false.

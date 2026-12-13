@@ -19,6 +19,28 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Identify the physical selection of whole histories
+
+[Section 7ia, §§14–16](../../02_REGISTRY/research/D0_GR_CONDITIONAL_ACTION_RU.md#14-от-исполненной-истории-к-стационарности)
+bounds the change of the paid action under selection. IA53 controls the
+conditional thermal law, IA58 the full norm under independent variations,
+and IA59–62 one address-first implementation and near-minimum selection.
+Determine whether the physical comparison acts on registered histories
+or on the unnormalized memory-valued sum. Check residual work, admission
+and the source of the full operand under that rule. GR_closed=false.
+
+## Resolve the physical charge on the minimal registered execution
+
+[Section 7ia](../../02_REGISTRY/research/D0_GR_CONDITIONAL_ACTION_RU.md), input 8c42ce47,
+constitutive / native-programme-v1, G0–G1. IA40–48 force the precise
+minimal encoder on initialized tails for the retained input and fixed
+untouched bank. Decide which transitions are charged at the physical
+registration boundary. The minimum over the individual computational
+path magnitudes cannot supply the source (IA4). Test the chronological
+price against IA19 or carry the full conditional costs, gain and free
+rows through IA31–34. No identification of these variational principles
+or independent acceptance is implied. GR_closed=false.
+
 ## Determine which physical comparisons must remain fixed
 
 [Section 7hz.11](../../02_REGISTRY/research/D0_GR_PROTECTED_EXECUTION_RU.md#11-что-уже-вынуждает-исходный-класс-будущих-действий)
