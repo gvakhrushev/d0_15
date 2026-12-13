@@ -1,4 +1,4 @@
-"""Finite controls for IH1–62. No inference of physical selection or GR closure."""
+"""Finite controls for IH1–101. No inference of physical selection or GR closure."""
 from collections import Counter
 from itertools import product
 from math import asin, sin, sqrt
@@ -317,6 +317,331 @@ def continuations():
         need(np.linalg.norm(centre) <= (1+2*scale/(1-angle))*w, "IH58")
 
 
+def protected_records():
+    from itertools import combinations
+    # A clean parity address is prepared by the actual inverse on a born bit.
+    # Wires 0,1 are the two heads. Test every column including the dirty bit.
+    u = mm(cx(1, 2, 3), cx(0, 2, 3), one(mm(Z, G, Z), 2, 3))
+    near(mm(u.T, u), np.eye(8), "IH64 all columns")
+    for i, j in product(range(2), repeat=2):
+        for k, inp in enumerate((v, G[:, 1])):
+            near(mm(u, tensor(eye[i], eye[j], inp)), tensor(eye[i], eye[j], eye[i ^ j ^ k]),
+                 "IH64 filled and complementary input")
+    # Direct enumeration on seven vertices, subject only to the degree test.
+    # Zero duplicates follows from distance >=3 at degree 2.
+    edges = list(combinations(range(7), 2))
+    shapes = Counter()
+    for choice in combinations(edges, 7):
+        if any(x != 2 for x in np.bincount(np.ravel(choice), minlength=7)):
+            continue
+        reached = {0}
+        for _ in range(7):
+            for i, j in choice:
+                if i in reached or j in reached:
+                    reached.update((i, j))
+        shapes[len(reached)] += 1
+    need(shapes == {7: 360, 3: 45, 4: 60}, "IH74 cycle census")
+
+    def records(shape):
+        n = sum(shape)
+        bits = np.array(list(product((0, 1), repeat=n)))
+        start, checks = 0, []
+        for length in shape:
+            sub = bits[:, start:start+length]
+            checks.append(sub ^ np.roll(sub, 1, axis=1))
+            start += length
+        checks = np.hstack(checks)
+        need(np.min(bits[1:].sum(1)+checks[1:].sum(1)) == 3, "IH64 distance")
+        # Passive masses from LC2 and v, independent of the active blank.
+        mu = np.prod(np.where(bits, p**3, p), 1)*np.prod(np.where(checks, p**2, p), 1)
+        need(mu.sum() < 1, "IH65 invalid passive sectors retained")
+        near(mu, p**(2*n+2*bits.sum(1)+checks.sum(1)), "IH65")
+        return bits, checks, mu
+
+    def compression(data, settings):
+        labels, _, mu = data
+        root = np.sqrt(mu*np.prod(np.where(labels, settings, 1-settings), axis=1))
+        # Score of each actual Bernoulli branch, no replacement by the diagonal.
+        scores = (labels-settings)/(settings*(1-settings))
+        return root.sum(), -np.sum(root[:, None]*scores, axis=0)/root.sum()
+
+    eye7 = np.eye(7)
+    full, split = records([7]), records([3, 4])
+    for q in (p*p, .405, .4997, .5):
+        qs = np.full(7, q)
+        whole, _ = compression(full, qs)
+        c, row = compression(split, qs)
+        x = p*sqrt(q/(1-q))
+        d = sqrt((1-x)**2 + 4*p*x)
+        hi = (1+x+d)/2
+        r = (1+x-d)/(2*hi)
+        c0 = (p*sqrt(1-q)*hi)**7
+        near(c, c0*(1+r**3)*(1+r**4), "IH67 triangle and square")
+        near(whole, c0*(1+r**7), "IH67 heptagon")
+        near(row, [row[0]]*3+[row[3]]*4, "IH68 orbit")
+        diff = (1-x)/(q*(1-q)*d)*r**3*(1-r)/((1+r**3)*(1+r**4))
+        near(row[3]-row[0], diff, "IH68 independent derivatives")
+        need(diff > .0005, "IH68 uniform gap")
+        for j in range(7):
+            step = 2.e-5*eye7[j]
+            fd = (compression(split, qs-step)[0]-compression(split, qs+step)[0])/(step[j]*c)
+            need(abs(row[j]-fd) < 1.e-7, "IH66 actual finite difference")
+        z = 2.**-20
+        w = 4*z*c*c/(1-z+z*c*c)
+        jgap = 4*(np.log1p(z*(c*c-1))-np.log1p(z*(whole*whole-1)))
+        near(jgap/w, 4*np.log1p(z*(c*c-whole*whole)/(1-z+z*whole*whole))/w, "IH75")
+        need(jgap > 0, "IH74 preferred graph")
+        for extra in (-row[0], -row[3], -row.mean(), -100., 0.):
+            coefs = row+extra
+            total = np.abs(coefs).sum()
+            need(total >= 3*diff-1.e-13, "IH70 joint minimum signal")
+            near(mm(coefs/total, np.sign(coefs)), 1., "IH72")
+        # A zero average is compatible with a nonzero response on every graph.
+        active = []
+        for small in combinations(range(7), 3):
+            active.append([row[0] if i in small else row[3] for i in range(7)])
+        active = np.array(active)-row.mean()
+        near(active.mean(0), np.zeros(7), "IH76 convex hull")
+        test = np.array([1., 1., 1., -1., -1., -1., 0.])
+        early = rng.normal(size=7)
+        slopes = mm(active+early, test)
+        near(slopes.max()-slopes.min(), 6*diff, "IH77 arbitrary common work")
+
+
+def tariff_menu():
+    from fractions import Fraction
+    ell = -np.log(p)
+    # Multiple interacting charges on one, two and three old/new labels.
+    n, menus, beta = 3, 2, .4
+    probs = np.linspace(.39, .46, 4*menus)
+    h = probs[1]-probs[0]
+    grid = np.array(list(product(probs, repeat=n)))
+    labels = np.array(list(product((0, 1), repeat=n)))
+    masses = np.prod(np.where(labels, grid[:, None, :], 1-grid[:, None, :]), axis=2)
+    score = (labels-grid[:, None, :])/(grid[:, None, :]*(1-grid[:, None, :]))
+    u = np.log(grid/(1-grid))/ell
+    near(masses.sum(1), 1., "IH78 full law")
+    poor = np.zeros(len(grid), dtype=bool)
+    for target in (.4, .45):
+        tariff = -np.log(target/(1-target))/ell * labels.sum(1)
+        tariff += rng.normal(size=len(labels))*.02
+        row = u+np.einsum("ab,abc,b->ac", masses, score, tariff)
+        for axis in range(n):
+            diffs = np.diff(row[:, axis].reshape((4*menus,)*n), axis=axis)
+            need(diffs.min() >= 4*h/ell-1.e-12, "IH78 separate convexity")
+        small = np.sum(np.abs(row) < beta*4*h/ell, 1)
+        poor |= (small >= n/2)
+        need(np.all(np.sum(np.abs(row[small < n/2]), 1) >= n*beta*2*h/ell), "IH80 joint")
+    need(0 < poor.mean() <= 2*menus/len(probs), "IH79 common good settings")
+    # Verify the equal-duration preparation on both columns. The input table
+    # is a test fixture, not a numerical replay of the seven geometric banks.
+    for l in (-4, -2, 1, 3):
+        word = mm(np.linalg.matrix_power(G, 7+l), Z, np.linalg.matrix_power(G, 7-l), Z)
+        near(word, np.linalg.matrix_power(G, 2*l), "IH83 equal counts")
+    # Exact hostile example of IH86–90. Units are chosen so b=1 and
+    # a=0 after subtracting the common linear term from the two tables.
+    half = Fraction(1, 40)
+    centre = Fraction(17, 40)
+    for dim in (2, 3, 5):
+        outcomes = list(product((0, 1), repeat=dim))
+
+        def component(r):
+            out = half
+            for y in r:
+                out *= (y-centre)/half
+            return out
+
+        tab = [component(r) for r in outcomes]
+        bound = 1/(2*half)**(dim-1)
+        need(max(tab)-min(tab) >= bound, "IH88 necessary spread")
+        alternating = sum(x*(-1)**(dim-sum(r)) for r, x in zip(outcomes, tab))
+        need(half**(dim-1)*alternating == 1, "IH90 parity coefficient")
+        for signs in product((-1, 1), repeat=dim):
+            qs = [centre+half*s for s in signs]
+            val, grad = 0, [0]*dim
+            for r, x in zip(outcomes, tab):
+                w = x
+                for y, q in zip(r, qs):
+                    w *= q if y else 1-q
+                val += w
+                for i, (y, q) in enumerate(zip(r, qs)):
+                    grad[i] += w*(y-q)/(q*(1-q))
+            eps = (-1)**signs.count(-1)
+            need(eps*val == half, "IH87 strict minimizer")
+            need(all(s == eps*d for s, d in zip(signs, grad)), "IH89 all directions")
+
+
+def late_name():
+    """Test the extension on one coherent cut, then average over the full record."""
+    cnot = cx(0, 1, 2)
+    sn = mm(cnot, one(G, 1, 2), cnot)
+    for w, tail in enumerate((mm(G, v), eye[0])):
+        near(mm(sn, tensor(eye[w], v)), tensor(eye[w], tail), "SN1 before IH91")
+    for power in (1, 7, 19):
+        step = one(np.linalg.matrix_power(G, power), 1, 2)
+        compiled = mm(cnot, step, cnot, step)
+        expected = np.zeros((4, 4))
+        expected[:2, :2] = np.linalg.matrix_power(G, 2*power)
+        expected[2:, 2:] = eye
+        near(compiled, expected, "IH91 all columns")
+
+    pi = np.array([p, p*p])
+    d = np.array([a, p*a])
+    delta = p**2.5
+    near(d[0]-d[1], delta, "IH92 difference")
+    bar = mm(pi, d)
+    passive = tensor(*([v]*5))
+    bits = np.array(list(product(range(2), repeat=5)))
+    tags = [tensor(eye[0], v, eye[0]), tensor(eye[1], eye[0], eye[1])]
+
+    def joint(x):
+        return pi[:, None]*np.stack([1-x, x], axis=1)
+
+    def overlap(x):
+        state = sum(sqrt(pi[w])*tensor(tags[w], sqrt(1-u)*tensor(eye[0], v)
+                                       + sqrt(u)*tensor(eye[1], eye[0]))
+                    for w, u in enumerate(x))
+        near(mm(state, state), 1., "IH92 full norm")
+        prob = joint(x)
+        for w, r in product(range(2), repeat=2):
+            mask = ((bits[:, 0] == w) & (bits[:, 2] == w) & (bits[:, 3] == r)
+                    & (bits[:, 1]*w == 0) & (bits[:, 4]*r == 0))
+            mu = pi[w]**2*p**w*(p**3 if r else p)
+            near(np.sum(passive[mask]**2), mu, "IH92 passive mass")
+            near(np.sum(state[mask]**2), prob[w, r], "IH92 actual probability")
+            near(mm(passive[mask], state[mask]), sqrt(mu*prob[w, r]), "IH92 saturation")
+        c = mm(passive, state)
+        near(c, mm(pi*d, a*(np.sqrt(1-x)+p*np.sqrt(x))), "IH92 common return")
+        return c
+
+    zeta, kappa, step = 2.**-20, .73, 1.e-5
+    direction = np.array([pi[1], -pi[0]])
+    for q in (p*p+.0001, .414, .49):
+        x = np.array([q, q])
+        c = overlap(x)
+        ell = .5*a*(1/sqrt(1-q)-p/sqrt(q))*bar/c
+        left, right = x-step*direction, x+step*direction
+        near(joint(left).sum(0), joint(right).sum(0), "IH96 common answer law")
+        cn, cp = overlap(left), overlap(right)
+        for n in (1, 3):
+            t = zeta*kappa**2*c**(2*n)
+            weight = 4*t/(1-zeta+t)
+            scale = 2*weight*ell/bar
+            # Divide by the small feedback weight before differencing.
+            def diff_j(u):
+                return -4*np.log1p((weight/4)*((u/c)**(2*n)-1))/weight
+
+            measured = (diff_j(cp)-diff_j(cn))/(2*step)
+            predicted = n*scale/weight*pi.prod()*delta
+            need(abs(measured-predicted) < 2.e-9 and measured > 0, "IH93 contrast")
+            for charge in (0., -d[0], -d[1], .3, -.5*(d[0]+d[1])):
+                s = n*np.abs(pi*(d+charge)).sum()
+                need(s+1.e-14 >= n*pi[1]*delta, "IH95 arbitrary common slope")
+            fee = scale*np.array([[d[0], 0.], [d[0], delta]])
+            near(pi*(d+(fee[:, 1]-fee[:, 0])/scale), 0., "IH96 both rows cancel")
+            need(np.all(fee >= 0), "IH96 nonnegative fees")
+            law = tensor(*([joint(x).ravel()]*n))
+            h = -np.log(law)/(-np.log(p))
+            table = rng.random(4**n)
+            for i in range(n):
+                def prob(u):
+                    return tensor(*(joint(u if j == i else x).ravel() for j in range(n)))
+
+                tangent = pi.prod()*np.array([-1., 1., 1., -1.])
+                dprob = tensor(*(tangent if j == i else joint(x).ravel() for j in range(n)))
+                near((prob(right)-prob(left))/(2*step), dprob, "IH96 probability tangent")
+                near(mm(dprob, h), 0., "IH96 joint entropy")
+                means = np.array([mm(table, tensor(*(np.eye(4)[b] if j == i
+                                  else joint(x).ravel() for j in range(n))))
+                                  for b in range(4)])
+                contrast = means[1]-means[0]-means[3]+means[2]
+                near(mm(dprob, table), pi.prod()*contrast, "IH96 full interaction")
+            # Hidden continuations preserve visible weights but can alter mean price.
+            hidden = np.stack((.1+.5*table, .9-.5*table), axis=1)
+            ratio = .31
+            price = np.log(ratio*hidden)/np.log(p)
+            near((p**price).sum(1), ratio, "retained visible law")
+            near((price*hidden).sum(1), np.log(ratio)/np.log(p)
+                 + (hidden*np.log(hidden)).sum(1)/np.log(p), "conditional entropy")
+
+
+def separate_prices():
+    """Two equally frequent names have different passive weights."""
+    pi = mm(cx(0, 1, 2), tensor(v, v))**2
+    near(pi, [p**2, p**3, p**4, p**3], "IH97 CX")
+    symbols = [tensor(eye[0], v, eye[0]), tensor(eye[1], eye[0], eye[1])]
+    passive = tensor(*([v]*6))
+    columns = np.array([tensor(u, w) for u in symbols for w in symbols])
+    near(mm(columns, columns.T), np.eye(4), "IH97 name sectors")
+    mu = mm(columns, passive)**2
+    near(mu, [p**4, p**7, p**7, p**10], "IH97 passive sectors")
+    d = np.sqrt(mu/pi)
+    near(d, [p, p**2, p**1.5, p**3.5], "IH97 overlaps")
+    bar = mm(pi, d)
+    swap = np.array([0., 1., 0., -1.])
+    b = mm(swap, pi*d)
+    near(b, p**5*(1-p**1.5), "IH97 gap")
+    need(b > 0., "IH97 strict sign")
+    log_phi = -np.log(p)
+
+    def law(x):
+        return (pi[:, None]*np.stack([1-x, x], axis=1)).ravel()
+
+    for q in (.4, .45, .49):
+        x = np.full(4, q)
+        n = 3
+        t = .0001
+        plus = tensor(*([law(x+t*swap)]*n))
+        minus = tensor(*([law(x-t*swap)]*n))
+        near(np.sort(plus), np.sort(minus), "IH98 full record permutation")
+        mass = tensor(*([law(x)]*n))
+        need(mass.argmax() == 0 and (mass == mass[0]).sum() == 1, "unique minimum")
+        h = np.log((1-q)/q)/log_phi
+        m = 1/((1-q)*log_phi)
+        for mode, slope in (("mean", h), ("min", m)):
+            grad = []
+            for i, j in product(range(n), range(4)):
+                tangent = tensor(*(tensor(np.eye(4)[j]*pi[j], [-1., 1.])
+                                   if k == i else law(x) for k in range(n)))
+                grad.append(-mm(tangent, np.log(mass)+1)/log_phi if mode == "mean"
+                            else -tangent[0]/(mass[0]*log_phi))
+            g = np.array(grad).reshape(n, 4)
+            near(g.sum(), n*slope, "IH98 uniform field")
+            near(mm(g, swap), np.zeros(n), "IH98 price symmetry")
+            for coef in (-10., -slope/bar, -slope/(b+bar), 0., 1., 10.):
+                rows = g + coef*pi*d
+                norm = np.abs(rows).sum()
+                near(mm(rows, swap).sum(), n*coef*b, "IH99 extraction")
+                near(rows.sum()-bar/b*mm(rows, swap).sum(), n*slope, "IH99 elimination")
+                bound = max(abs(coef)*b, abs(coef*bar+slope))
+                need(norm/n+1.e-13 >= bound >= b*slope/(b+bar)-1.e-13, "IH99 bound")
+                field = rng.normal(size=42)
+                lifted = np.sign(rows)[:, :, None]*field
+                near((rows[:, :, None]*lifted).sum((0, 1))/norm, field, "IH100 lift")
+                if coef == -slope/bar:
+                    near(rows.sum(), 0., "common-input collapse")
+                    need(norm > .01, "independent inputs survive")
+
+
+def kernel_distance():
+    """Primal and dual witnesses for IH101 on the independent-input cube."""
+    for j in (np.zeros(9), np.array([1., -2., 0., .5]), rng.normal(size=42)):
+        n = rng.normal(size=len(j))
+        # The convex piecewise linear function attains a minimum at a breakpoint.
+        candidates = [0.] + [v/u for v, u in zip(n, j) if u != 0.]
+        coef = min(candidates, key=lambda c: np.abs(n-c*j).sum())
+        rem = n-coef*j
+        trial = np.sign(rem)
+        touched = np.abs(rem) < 1.e-13
+        trial[touched] = 0.
+        budget = np.abs(j[touched]).sum()
+        if budget:
+            trial[touched] = -mm(trial, j)*np.sign(j[touched])/budget
+        need(np.max(np.abs(trial)) <= 1.+1.e-12, "IH101 admissible unit cube")
+        near(mm(trial, j), 0., "IH101 kernel")
+        near(mm(trial, n), np.abs(rem).sum(), "IH101 norm attained")
+
+
 def response():
     zeta = 2.**-20
     eta = (1-zeta)*p**4
@@ -340,7 +665,12 @@ def response():
                 for b in (0., -c, -d, -(c+d)/2, 5*c, -5*c):
                     need(max(abs(c+b), abs(d+b))/c >= eta/2, "IH41 cancellation")
     continuations()
-    print("IH1–62 controls passed. Physical selection and GR remain open.")
+    protected_records()
+    tariff_menu()
+    late_name()
+    separate_prices()
+    kernel_distance()
+    print("IH1–101 controls passed. Physical selection and GR remain open.")
 
 
 if __name__ == "__main__":

@@ -21,6 +21,16 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+For the whole physical history first determine which alternatives are paid
+as completed records. If two equally probable names with different passive
+weights and independent preparations are admitted, use [IH97–101](../../02_REGISTRY/research/D0_GR_NONLINEAR_WORK_RU.md#19-как-отделить-нормировку-всей-истории-от-цены-выбора).
+At nonzero choice calibration the absolute price can have an arbitrary
+component along the feedback differential. Bound all remaining work on
+its kernel, including the clock, field preparation and internal variations.
+Check the common lift, residual and both limits. A pure partition price
+requires its own gain. The additional records and price law still require
+physical justification.
+
 For a fixed repetition count test [IH44–62](../../02_REGISTRY/research/D0_GR_NONLINEAR_WORK_RU.md#10-одно-фиксированное-исполнение-и-проверка-причинного-порядка)
 on three continuations at the same duration. Bound changes of the mixed
 price difference and reversals of the early order after internal reactions.

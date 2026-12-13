@@ -194933,3 +194933,21 @@ work. On a registered fork at invariant prior odds, IH61–62 force a
 nonconstant inclusion correction wherever the feedback source survives.
 Native admissibility, absolute weights, order, internal equations and the
 uniform physical limit still require proof. GR_closed=false.
+
+### 7ic.16. Separating the absolute normalization from physical choice on one history
+
+Input [63fa09dc](https://github.com/gvakhrushev/d0_15/commit/63fa09dcc83bcdd086056e2e09ebd685d4f224fa).
+[Full argument, IH63–101](D0_GR_NONLINEAR_WORK_RU.md#13-одно-уравнение-для-всей-истории-и-независимые-входы)
+and [finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_nonlinear_work.py).
+
+IH96 identifies the mixed charge that can cancel the response of a
+two-name coherent query. [IH97–101](D0_GR_NONLINEAR_WORK_RU.md#19-как-отделить-нормировку-всей-истории-от-цены-выбора)
+use two equally probable names with unequal passive weights on an extended
+query. A permutation isolates the feedback differential. A common change
+then isolates the complete record valuation. Its nonzero calibration
+bounds the gain even for arbitrary feedback coefficient and sign.
+The error to control is the norm of the remaining work on the kernel of
+the feedback differential, including independent preparations, history,
+clock and controls. The pure partition case needs a separate gain.
+Physical admission of the comparisons, the actual price, the kernel
+estimate and both directions of the physical limit are open. GR_closed=false.
