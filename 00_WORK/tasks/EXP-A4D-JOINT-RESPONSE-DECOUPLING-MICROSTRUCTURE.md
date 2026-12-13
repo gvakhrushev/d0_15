@@ -19,6 +19,21 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Establish when the reduced field equations are local
+
+Use [§7ic](../../02_REGISTRY/research/D0_GR_CAUSAL_RESPONSE_RU.md)
+on the same paid histories, after solving the independent preparation,
+apparatus and clock equations. For a registered comparison determine
+the mixed change IC11 of the cost of placing two realizations in one
+experiment, including the interchange of arms. Alternatively test the
+one-sided order condition IC5 on disjoint physical supports and the
+regularity in IC7. IC9 would supply locality through the common zeros
+for the fixed-window version of HX. The apparatus counterexample IC19
+rules out inferring the order condition from retention of the measured
+states alone. For a direct field comparison use IC30 in the existing
+physical norm and IC31 on independent inputs. Physical admission,
+nonzero gain, refinement and the hypotheses of HX remain open.
+
 ## Determine the physical cost of a change of implementation
 
 [Registered tree](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md#19-что-даёт-первичная-сумма-на-дереве-реальных-остановок) and

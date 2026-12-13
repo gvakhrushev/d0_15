@@ -194526,3 +194526,27 @@ literal NC1 with an explicit transition hypothesis. Whether these charges
 are compulsory and attainable on the same execution, the physical reading
 of the action, and the full normalized bound remain open. The withdrawal
 in §7fu stands. GR_closed=false.
+
+## 7ic. Causal order, the price of a continuation and locality of the field equations
+
+[Derivation and scope](D0_GR_CAUSAL_RESPONSE_RU.md) and
+[finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_causal_response.py)
+use [65b3aed8](https://github.com/gvakhrushev/d0_15/commit/65b3aed8e1cb143f4b19408d9ddfbb70fb142cf0)
+on the existing native programme. IC2 cancels a common continuation
+at an identical complete cut. For distinct cuts IC3 characterizes what
+would preserve the earlier ordering. For an actual reduced scalar,
+IC5 and spatial links on a dense set of regular backgrounds imply
+the off-diagonal identity IC6. A locally bounded scale coefficient
+suffices to integrate it through common zeros using two variations
+of the price. IC9 supplies locality for a fixed-window application of
+HX subject to its other hypotheses. IC11 isolates the attachment cost
+whose mixed variation has to vanish in a registered comparison.
+
+On a joint live register IC16 allows stationary completions that agree
+on every post-read state yet rotate the earlier response under a later
+setting. IC20 and IC25 give separate ways of removing mixed signs.
+IC30 retains the actual normalization and apparatus costs. IC31 bounds
+the missing response required to restore order. The physical space of
+variations, the full reduced price, the applicability of the causal
+comparison and the two-way limit remain unproved. This does not change
+the §7fu withdrawal or scientific acceptance. GR_closed=false.
