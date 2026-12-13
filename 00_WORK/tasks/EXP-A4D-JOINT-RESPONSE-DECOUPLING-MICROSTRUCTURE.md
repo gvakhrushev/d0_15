@@ -21,6 +21,13 @@ Assembly-Slot: `constitutive`
 
 ## Determine which physical comparisons must remain fixed
 
+[Section 7hz.11](../../02_REGISTRY/research/D0_GR_PROTECTED_EXECUTION_RU.md#11-что-уже-вынуждает-исходный-класс-будущих-действий)
+at 72f36a05 derives the original NPS2 feedback on the complete
+pointwise future class using the actual fixed SourceI frame and
+one-bit reads. Prove the physical time boundary of that class.
+A sealed active wire can invalidate the inference. Full remaining
+work, input and clock rows still require their own substitution.
+
 Draft #334 at 62b904cc, constitutive / native-programme-v1, B–D.
 [Section 7hz](../../02_REGISTRY/research/D0_GR_PROTECTED_EXECUTION_RU.md)
 uses the marked H.1 instrument, actual cold cut and growing clock.

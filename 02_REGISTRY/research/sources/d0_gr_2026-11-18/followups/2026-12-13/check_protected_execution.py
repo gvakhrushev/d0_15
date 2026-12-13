@@ -214,6 +214,65 @@ def check_old():
     equal(cold.T*cold, c0**2*old.T*old, 'full chronological determinant input')
 
 
+def check_fixed_future():
+    from dataclasses import replace
+    from pathlib import Path
+    import sys
+
+    source = Path(__file__).resolve().parents[3] / 'd0_native_execution_domain_2026-10-24'
+    sys.path.insert(0, str(source))
+    import native_execution as native
+
+    # The actual born vector is not the zero-blank helper of native_execution.
+    # One port, one WORK wire, fixed Spin frame and all four Spin columns.
+    g0 = native.Gate('G', (0,))
+    g1 = native.Gate('G', (1,))
+    s = native.Gate('SourceI', (0, 2, 3))
+    D = native.Gate('CX', (0, 1))
+    limits = dict(max_qubits=4, max_expanded_stages=128)
+    spec = native.Execution(4, (), (), (), native.G_CX_SOURCE_I, 0, (2, 3))
+    born = sp.kronecker_product(v, v, sp.eye(4))
+    inverse = native.inverse_word(replace(spec, gates=(g0, g1)), **limits)
+    require(len(inverse) == 16, 'routed inverse and port')
+    rot = native.word_matrix(replace(spec, gates=inverse), **limits)
+    require(native.exact_matrix_equal(rot*born, sp.eye(16)[:, :4]), 'true passive test')
+
+    def run(word):
+        return native.word_matrix(replace(spec, gates=word), **limits)
+
+    # Strictly non-real in the protected Spin algebra, with active routing.
+    U = run((D, g0, s, g1, D))
+    psi = U*born
+    cold = born.T*psi
+    require(not native.exact_matrix_equal(cold, cold.T), 'Spin term exercised')
+    ret = cold.T*cold
+    rotated = rot*psi
+    total = sp.zeros(4)
+    for mask in (1, 2, 3):
+        col = run((D,))*rotated if mask == 3 else rotated
+        row = 0 if mask == 2 else 1
+        one = (sp.eye(16)-wire(4, row, Z))/2
+        effect = col.T*one*col
+        require(native.exact_matrix_equal(effect, effect[0, 0]*sp.eye(4)), 'scalar effect')
+        total += effect
+    require(native.exact_matrix_equal(ret, sp.eye(4)-total/2), 'passive profile')
+
+    U0, U1 = [run(word) for word in ((g0, s, s, g0, s, s), (g0, g0, s, s, s, s))]
+    for U, amp in ((U0, 1), (U1, p**3)):
+        C = born.T*U*born
+        require(native.exact_matrix_equal(C.T*C, amp**2*sp.eye(4)), 'sealed gain')
+    # Equality as channels on all remaining matrix units after losing port.
+    def rest_channel(U):
+        # Column i of the original Spin is still a separate input.
+        im = U*born
+        return sum((sp.kronecker_product(im[t:t+8, :], im[t:t+8, :])
+                    for t in (0, 8)), sp.zeros(64, 16))
+
+    require(native.exact_matrix_equal(rest_channel(U0), rest_channel(U1)),
+            'all accessible continuations')
+    require(p**6 != 1, 'lost cold predicate')
+
+
 def check_gain():
     z, B, T, u = sp.symbols('z B T u', positive=True)
     val = 1-z + z*B**2*(1-2*u)**2*T
@@ -226,7 +285,9 @@ if __name__ == '__main__':
     check_storage()
     check_coherent_return()
     check_old()
+    check_fixed_future()
     check_gain()
     print('7hz: rotations, storage, four records, cold return, free echo,')
-    print('coherent test, independent operations and old memory and classical counterexample OK')
+    print('coherent test, independent operations, old memory, classical counterexample,')
+    print('fixed future and sealed-port counterexample OK')
     print('Physical selection and refinement open. GR_closed=false')

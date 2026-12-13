@@ -194362,3 +194362,11 @@ old-input Gram under both operator polarizations. A classical
 comparison alone can miss the change. Physical admission of these
 fixed tests, resources, the complete variation and the original
 refinement obligations remain open. GR_closed=false.
+
+[Original pre-registration future class](D0_GR_PROTECTED_EXECUTION_RU.md#11-что-уже-вынуждает-исходный-класс-будущих-действий),
+input 72f36a05. HZ41–45 identify the return Gram using the same
+one-bit future words, including the original unknown Spin, and
+retain the NPS2 gain on every pointwise-equivalent realization.
+One inaccessible active wire suffices to break this implication.
+The physical choice of competitors and remaining action are open.
+GR_closed=false.
