@@ -19,6 +19,24 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Identify the physical variation at a retained observation
+
+Draft #334 at c931ff51, constitutive / native-programme-v1, B–D.
+[Section 7hy](../../02_REGISTRY/research/D0_GR_HISTORY_INTERFERENCE_RU.md) gives HY22–26
+for the original NPS2 in one name-preserving processor. On equal
+prior names, either observed result gives the same stationary set
+if the physical law varies the joint weight at the retained fact.
+The summed mass has zero response. HY27–28 rule out extending this
+prescription to every refinement that retains a regular field decoder
+at finite resolution. On HX10, retaining the current material call
+event already gives a nonzero response in every joint outcome at
+the actual scale (HY29–32). Establish which preparation data define the
+alternatives and which records condition them. Derive the variation
+from the physical ledger, retaining internal equations, the true
+gain, the decoder norms and both recovery directions. For separate
+runs HY8 requires a common paid comparison. The correction in 7fu
+stands. GR_closed=false.
+
 ## Recover the full source before solving for the connection
 
 Draft #334 at 346a938a, constitutive / native-programme-v1, B–D.

@@ -194314,3 +194314,22 @@ material moments with the actual seven-call references. The full
 history still needs the physical transfer and weak regularity, the
 calibrations, all internal reactions, actual gain and uniform recovery.
 The correction in 7fu stands. GR_closed=false.
+
+## 7hy. Joint field weights at an actual record and the boundary of refinement
+
+[Proof, physical hypotheses and exact checks](D0_GR_HISTORY_INTERFERENCE_RU.md),
+input c931ff51. For separate schedules, matched activity and arm
+interchange determine the whole real path Gram up to a common scale
+under HY7 and calibrated readout. A pair-dependent price is invisible
+to this test. For one common processor, HY22–25 instead use the joint
+law of equal prior names and the observed NPS2 record. Either outcome
+gives the same zero equations with opposite orientations for the
+conditional log mass. The original event and tail refinement retains
+this property. Summing the records loses the field source. Requiring
+stationarity at every refined fact retaining a regular decoder incurs
+the lower bound HY28. Even a single earlier material event breaks
+recovery on the two-field solution HX10 under that prescription.
+HY29–32 keep all four refined outcomes and the actual gain.
+This leaves the physical status of the conditional
+variation, the retained facts, internal equations and quantitative
+recovery open. The correction in 7fu stands. GR_closed=false.
