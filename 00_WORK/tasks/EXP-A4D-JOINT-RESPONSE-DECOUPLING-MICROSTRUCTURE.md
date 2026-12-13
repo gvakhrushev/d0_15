@@ -19,6 +19,16 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Test the valuation on the common future experiments
+
+[Section 7ia, §§17–21](../../02_REGISTRY/research/D0_GR_CONDITIONAL_ACTION_RU.md#20-что-меняет-свобода-выбрать-любое-исполнение)
+allows a change of cheapest completion and implementation under IA81.
+The physical comparison must establish the order of selection, the actual
+Info at the final disclosure (IA76 or IA86–89), the remaining work at a
+fixed record and the admitted full variation map. A zero symmetric
+difference across a tie is insufficient (IA73–74). Check the whole
+unnormalized source separately if it is the physical operand. GR_closed=false.
+
 ## Identify the physical selection of whole histories
 
 [Section 7ia, §§14–16](../../02_REGISTRY/research/D0_GR_CONDITIONAL_ACTION_RU.md#14-от-исполненной-истории-к-стационарности)

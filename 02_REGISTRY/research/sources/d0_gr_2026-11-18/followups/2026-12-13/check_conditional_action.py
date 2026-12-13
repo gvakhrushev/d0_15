@@ -100,6 +100,44 @@ def paths():
         need(mass(w, 1, 0) == q, "NPS2 original formula")
         need(sum((sign(w, m)*v for m, v in coeff.items()), field.zero) == q,
              "IA3 complete pairs")
+        # Verify the actual reverse on each projected output, retaining
+        # every work coordinate and sign. Treat the name as a supplied column.
+        psi = {row: sum((sign(w, m)*v for m, v in vals.items()), field.zero)
+               for row, vals in data.items()}
+        reverse = ne.inverse_word(word(gates), max_qubits=7, max_expanded_stages=500)
+        inverse_birth = ne.inverse_word(word((g(2), g(3), g(4))),
+                                        max_qubits=7, max_expanded_stages=500)
+        for head in (None, 0, 1):
+            vec = {(w+row, 0): v for row, v in psi.items()
+                   if head is None or row[1] == head}
+            m0 = field.one if head is None else (q if head else field.one-q)
+            for gate in reverse+inverse_birth:
+                out = defaultdict(lambda: field.zero)
+                j = gate.wires[0]
+                for (x, phase), v in vec.items():
+                    if gate.op == "G":
+                        out[x, phase] += powers[1]*v
+                        y = list(x)
+                        y[j] ^= 1
+                        out[tuple(y), phase] += (-1)**x[j]*powers[2]*v
+                    elif gate.op == "CX":
+                        y = list(x)
+                        y[gate.wires[1]] ^= x[j]
+                        out[tuple(y), phase] += v
+                    else:
+                        need(gate == si, "reverse SourceI")
+                        out[x, (phase+x[j]) % 4] += v
+                vec = {key: v for key, v in out.items() if v}
+            amps = defaultdict(lambda: field.zero)
+            for (x, phase), v in vec.items():
+                need(phase % 2 == 0 and x[:2] == w, "IA89 returned Spin and name")
+                amps[x[2:]] += (-1)**(phase//2)*v
+            need(amps[0, 0, 0] == m0, "IA89 acceptance on original column")
+            bad = sum((v*v for row, v in amps.items() if any(row)), field.zero)
+            need(bad == m0*(field.one-m0), "IA89 support loss")
+            if head is not None:
+                need(bad != field.zero, "IA89 nonzero one-wire witness")
+    print("IA89 exact reverse: coherent input and both projections on every name")
     diff = mass((0, 1), 1, 0) - mass((1, 0), 1, 0)
     cross = sum((2*sign((0, 1), m)*v for m, v in coeff.items()
                  if m[0] != m[1]), field.zero)
@@ -436,6 +474,133 @@ def joint_action():
           "1024 joint probabilities, thermal bound and near minima")
 
 
+def rare_history():
+    # Conditional GAIN with nonconstant h, all cylinder doublings.
+    p = 2/(1+math.sqrt(5))
+    ell = -math.log(p)
+    log = lambda x: math.log(x)/ell
+    bound = lambda x: (1+x)*math.log1p(1/x)/ell
+    m = 4
+    words, names = list(strings(m)), list(strings(2))
+    mass = {}
+    for i in names:
+        probs = [p**(1+((j+i[0]+i[1]) % 2)) for j in range(m)]
+        for r in words:
+            mass[i, r] = p**(2+sum(i))*math.prod(
+                q if b else 1-q for q, b in zip(probs, r))
+    close(sum(mass.values()), 1, "IA64 normalization")
+    h = {x: (x[1][-1]-.5)/2 for x in mass}
+    mean = sum(h[x]*mass[x] for x in h)
+    h = {x: val-mean for x, val in h.items()}
+    close(sum(h[x]*mass[x] for x in h), 0, "IA64 nonconstant defect")
+
+    def gain(group):
+        a = sum(mass[x] for x in group)
+        return -log(a)+sum(mass[x]*h[x] for x in group)/a
+
+    for y in mass:
+        i, r = y
+        group = {y}
+        for d in (1, 2, 4, None):
+            bigger = (set(mass) if d is None else
+                      {(i, s) for s in words if s[:m-d] == r[:m-d]})
+            a = sum(mass[x] for x in group)
+            avg = sum(mass[x]*h[x] for x in group)/a
+            for x in bigger-group:
+                b = mass[x]
+                need(a/b >= (p if d == 1 else 1)-1e-12, "IA67 ratio")
+                increment = gain(group)-gain(group | {x})
+                need(increment >= -1e-12, "IA66 nonnegative")
+                close(increment, b/(a+b)*(bound(a/b)-h[x]+avg), "IA66")
+                close(a*increment+b*(gain({x})-gain(group | {x})),
+                      -a*log(a/(a+b))-b*log(b/(a+b)), "conditional GAIN")
+            group = bigger
+        need(max(h.values())-h[y] <= bound(p)+3*bound(1), "IA67")
+    need(64*abs(log(p)) > bound(p)+7*bound(1), "IA67 entropy counterexample")
+    for alpha in (0, .37, 1):
+        for u in (.5, .01, 1.e-30, 1.e-100):
+            sr, sc = -log(u), -math.log1p(-u)/ell
+            entropy = u*sr+(1-u)*sc
+            jr, jc = [alpha*s+(1-alpha)*entropy for s in (sr, sc)]
+            close((1-u)*jc+u*jr, entropy, "IA75")
+            need(abs((1-u)*jc-(1-alpha)*entropy) <= 3*u, "IA76")
+            need(max(abs(jr-alpha*sr), abs(jc-alpha*sc)) <= 3, "IA77")
+    for u in (.01, p*p, .41, .5):
+        h = -u*log(u)-(1-u)*log(1-u)
+        close(sum(p**(-log(x)) for x in (u, 1-u)), 1., "IA88")
+        need(2*p**h > 1 if u < .5 else abs(2*p**h-1) < 1e-12,
+             "IA88 entropy-only counterexample")
+    # Read the two name bits after the full R.
+    for r in words:
+        den = sum(mass[i, r] for i in names)
+        for i in names:
+            a = sum(mass[j, r] for j in names if j[0] == i[0])
+            close(-log(a/den)-log(mass[i, r]/a),
+                  -log(mass[i, r]/den), "IA78")
+    print("IA64–80 controls: all doubling transitions, both information laws")
+
+
+def active_minimum():
+    # Coupled work, exact ties, two implementations and every sign pair.
+    p = (math.sqrt(5)-1)/2
+    ell = -math.log(p)
+    log = lambda x: math.log(x)/ell
+    q = (.41, .43, .45, .48)
+    m = len(q)
+    rows = list(strings(m))
+    signs = list(product((-1, 1), repeat=m))
+    t = .005
+
+    def ll(r, x):
+        return sum(log(z if b else 1-z) for b, z in zip(r, x))
+
+    def cost(a, r):
+        return 10-ll(r, q)+.03*(r[0]*r[3]+(r[1] != r[2])+(r[0] != a))
+
+    work = {r: min(cost(a, r) for a in (0, 1)) for r in rows}
+    winners = [r for r in rows if abs(work[r]+ll(r, q)-10) < 1e-12]
+    need(len(winners) > 1, "switching fixture")
+    low, high = 1/(p*ell), 1/(p*p*ell)
+    noise = .0001
+
+    def price(x):
+        ref = min(work[r]+ll(r, x) for r in rows)
+        value = min(cost(a, r)+ll(r, x)+noise*math.sin(a+sum(r)+sum(x))
+                    for a in (0, 1) for r in rows)
+        need(abs(value-ref) <= noise+1e-12, "IA82")
+        return value
+
+    for d in ((1., -.5, 0., .7), (-.4, .6, -.3, 1.)):
+        step = lambda s: tuple(x+t*u*y for x, u, y in zip(q, s, d))
+        remainder = sum((t*y)**2 for y in d)/(2*p**4*ell)
+        drop = price(q)-min(price(step(s)) for s in signs)
+        need(t*low*sum(map(abs, d))-remainder-2*noise <= drop <=
+             t*high*sum(map(abs, d))+remainder+2*noise, "IA73")
+        for r in winners:
+            b = [(u-x)/(ell*x*(1-x)) for u, x in zip(r, q)]
+            need(all(low <= abs(x) <= high for x in b), "IA70")
+            eps = [-1 if x*y > 0 else 1 for x, y in zip(b, d)]
+            for s in signs:
+                first = step([u if u == e else 0 for u, e in zip(s, eps)])
+                second = step([e if u != e else 0 for u, e in zip(s, eps)])
+                target = t*sum(u*x*y for u, x, y in zip(s, b, d))
+                need(abs(price(first)-price(second)-target) <=
+                     2*noise+2*remainder+1e-12, "IA74")
+            gains = (1, 2, .5, 3)
+            total = sum(abs(x)*y for x, y in zip(b, gains))
+            close(sum(x*y*math.copysign(1, x) for x, y in zip(b, gains))/total,
+                  1, "IA83 signed lift")
+    for x in q:
+        penalty = log((1-x-t)/(x-t))
+        f = lambda u: min(log(1-u), penalty+log(u))
+        close(f(x+t), f(x-t), "false symmetric zero")
+        need(f(x) > f(x+t), "true one-sided descent")
+        for gap, target in ((0, 1), (1, 0)):
+            need(int(gap+log(x) < log(1-x)) == target, "IA69 sign")
+    print("IA69–85 controls: coupled costs, ties, full sign variations, "
+          "competing implementations and signed lift")
+
+
 if __name__ == "__main__":
     paths()
     calibration()
@@ -443,3 +608,5 @@ if __name__ == "__main__":
     controller()
     encoder()
     joint_action()
+    rare_history()
+    active_minimum()

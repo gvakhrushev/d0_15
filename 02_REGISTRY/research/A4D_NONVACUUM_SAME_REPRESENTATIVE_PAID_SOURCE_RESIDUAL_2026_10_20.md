@@ -194408,3 +194408,26 @@ near-minimum mass, work difference, gain, lift and other rows pass the
 explicit bounds. None of these comparisons identifies the physical
 unnormalized sum with an average. Physical selection and the remaining
 work on the same programme are open. GR_closed=false.
+
+#### 7ia.17–21. Selection of implementations and the last information gain
+
+[Proof and controls](D0_GR_CONDITIONAL_ACTION_RU.md#17-что-можно-доказать-для-самой-редкой-истории)
+on the previous input 1456b85989863d085becaaaadc4141d7e1e96c6d.
+IA64–68 use cylinder doublings to control even the rarest realization
+under the stated accounting comparisons. IA69–74 derive descent and
+one-sided full-source tests in the presence of arbitrary coupled work
+on the same recorded answers. Even every symmetric difference can vanish
+at a switch. IA75–79 isolate an alternative condition on actual late
+disclosure. A bounded total late contrast can erase the entire extensive
+response. Under IA81 the infimum over admitted completed histories and
+implementations retains the same structural form. IA82–85 track gain,
+orientation, physical lift and independent rows. Selecting a strategy
+before all outcomes requires its own valuation.
+
+IA86–89 compute a no-miss verification bound on the actual output.
+Projective conditioning preserves that bound, whereas a coherent return
+experiment can violate finite domination across all tests. A cap on Info
+by the no-miss gain plus conditional GAIN would fix the individual
+information. Its physical force, the valuation of the original order
+memory sum, work differences and the admitted variation space remain
+open. The correction in §7fu stands. GR_closed=false.
