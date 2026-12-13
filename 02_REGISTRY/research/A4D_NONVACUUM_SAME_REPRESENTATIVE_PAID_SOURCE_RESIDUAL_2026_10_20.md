@@ -194489,3 +194489,21 @@ with different gains. Integral extra differences leave a positive gap
 for an interior response. A physical mechanism attaining the bound, all
 remaining rows and the two-sided transport in IB41 are still required.
 GR_closed=false.
+
+### 7ib.14–18. Whole-clock feedback and absolute normalization
+
+[Whole-history derivation](D0_GR_WITNESS_TRANSPORT_RU.md#17-от-одного-такта-всей-истории-к-уравнениям-поля)
+on input 8494995e33d007ff6a947bce05c03a48a356a70e. IB97–136 delimit the information
+obtainable from paid refinements, reversible record comparisons and
+similarity of the two registered states. IB137–144 express the original
+feedback determinant as a relative entropy on the actual growing clock
+and relate its variation to one full passage of an arbitrary initial
+state under explicit scalarity or old-source control. Reading a quotient
+inside this identity does not authorize insertion of a measurement.
+IB145–152 derive a test of absolute normalization using the marginal of
+an earlier choice of stopping time. Conditional on one physical weighted
+response for both endpoints, the test fixes even the input Gram matrix
+relative to the early one. Separate conditional laws leave that matrix
+free. Derivation of this common response, the physically selected price,
+and the independent full residual bound remain open under §7fu and IB41.
+GR_closed=false.

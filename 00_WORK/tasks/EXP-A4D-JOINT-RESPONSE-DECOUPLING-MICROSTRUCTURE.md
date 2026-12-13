@@ -19,6 +19,21 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## Derive the full variation on one physical history
+
+[§7ib.17–18](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md#17-от-одного-такта-всей-истории-к-уравнениям-поля)
+identifies the feedback contribution from a full pass and isolates the
+absolute normalization in the same field equations. The unresolved parent
+premise is C of the A–D contract. Determine from the original ordered
+weights which histories share a single response operator. In the absolute
+case test the paid early and late blocks in IB146 and the variation of the
+early expense. Separate normalization at each endpoint cannot test this.
+For a relative reading prove the whole physical source binding to IB4 or
+the bound in IB41. Preserve every independent preparation, timing, work
+and controller variation. Apply the actual gain and lift before claiming
+either direction of the regular Einstein and matter limit. Additional
+terminal comparisons need a proved role in this substitution.
+
 ## Test physical attainment of the minimum compatible with the full record
 
 [§7ib.10–13](../../02_REGISTRY/research/D0_GR_WITNESS_TRANSPORT_RU.md#13-структурный-минимум-цены-при-сохранении-будущих-различий)

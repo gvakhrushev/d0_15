@@ -553,6 +553,320 @@ def minimum_price():
             close((4*chord(step/2)-chord(step))/3, b, "IB92 against original deficit")
 
 
+def full_refinements():
+    """IB97–107. Individual probabilities, including every rare word."""
+    t = sp.symbols("t", positive=True)
+    zero((t*p)**2*(1/t) - t*(1-p), "IB102 one symbol")
+    zero((p+p**2)**6-1, "IB97 complete tree")
+    gp = float(p)
+    ell = -math.log(gp)
+    q = np.array([.405, .443, .48, .495])
+    x = np.array(list(product([0, 1], repeat=len(q))))
+    P = np.prod(np.where(x, q, 1-q), axis=1)
+    W = gp**(len(q)+x.sum(axis=1))
+    close(W.sum(), 1., "IB98 complete")
+    pos = lambda a: np.maximum(a, 0.).sum()
+    D = lambda a: pos(P-np.exp(ell*a)*W)
+    epsilon = .53*D(0)
+    lo, hi = 0., max(np.log(P/W))/ell
+    for _ in range(65):
+        mid = .5*(lo+hi)
+        if D(mid) > epsilon:
+            lo = mid
+        else:
+            hi = mid
+    probe = hi+.08
+    mu = np.exp(ell*probe)*W/P
+    e = P*np.maximum(mu-1, 0.)
+    e *= D(probe)/e.sum()
+    for nu, n in product([1., 1.5, 2., 4.], [2, 6, 12]):
+        y = np.array(list(product([0, 1], repeat=n)))
+        l = n+y.sum(axis=1)
+        u = gp**l
+        F, G0 = [], []
+        for prob, w, m, excess in zip(P, W, mu, e):
+            if m < 1:
+                R, v = m*u, u
+                R[-1] += 1-m
+            else:
+                tau = (1+excess/prob)**(1/nu)/m
+                k = math.floor(-math.log(tau)/ell)
+                v = gp**(l+k)
+                count = np.searchsorted((1-gp)*np.cumsum(v), v.sum()-tau)+1
+                if v.sum() > tau:
+                    v[:count] *= gp
+                need(1-gp**(n+1)-1e-12 <= v.sum()/tau <= 1+1e-12, "IB101")
+                R = v/v.sum()
+            close(R.sum(), 1., "IB97 row")
+            F.extend(prob*R)
+            G0.extend(w*v)
+        F, G0 = np.array(F), np.array(G0)
+        B = F*(np.exp(ell*probe)*G0/F)**nu
+        Z = B.sum()
+        need(1-gp**(2*n)-nu*gp**(n+1) <= Z <= 1+1e-12, "IB99 mass")
+        A = probe-math.log(Z)/(nu*ell)
+        Q, G = B/Z, G0/G0.sum()
+        tv = pos(F-Q)
+        need(np.all(Q > 0) and np.all(F > 0), "IB97 support")
+        need(D(A)-1e-12 <= tv <= D(probe)+gp**(2*n)+nu*gp**(n+1), "IB100")
+        if n == 12:
+            need(hi < A < probe+.02 and tv <= epsilon, "IB99 joint")
+        H = np.sum(F*(Q/F)**(1/nu))
+        close(H, math.exp(ell*A)*G0.sum(), "IB103")
+        need(1-tv-1e-12 <= H <= 1+1e-12 and pos(F-G) <= tv+1e-12, "IB103 joint")
+    for h in [.01, .05, .14]:
+        F = np.array([.6, .4, 0.])
+        F1 = np.array([.6*math.cos(h)**2, .4, .6*math.sin(h)**2])
+        for change in [0., -.05]:
+            def measure(raw, shift):
+                ids = raw > 0
+                law = raw[ids]
+                cost = np.array([1., 2.+shift, 10.])
+                weights = gp**cost
+                m = weights[ids]**2/law
+                return -math.log(m.sum())/(2*ell), pos(law-m/m.sum()), weights[:2].sum()
+            a, b, w = measure(F, 0.)
+            c, d, v = measure(F1, change)
+            bound = -math.log((1-max(b, d+F1[-1]))*(1-max(b, d)))/ell
+            need(abs(c-a+math.log(v/w)/ell) <= bound, "IB105-106")
+            need(F1[-1] <= np.linalg.norm(np.sqrt(F1)-np.sqrt(F))**2, "IB107")
+
+
+def reversible_tests():
+    """IB108–125. Reconstruct both sides and keep invalid branches."""
+    gp = float(p)
+    ell = -math.log(gp)
+    kap = sp.Rational(3, 5)
+    # Exact old return makes the two extension vectors coincide.
+    v = sp.symbols("v")
+    zero(sp.solve(kap-kap*v, v)[0]-1, "IB110")
+    zero(1-kap**2-sp.Rational(16, 25), "IB120 threshold")
+    zero(p+p**3+p**4-1, "IB108")
+    for m, d in product([4, 7], [1, 2]):
+        q = .46
+        bits = np.array(list(product([0, 1], repeat=m)))
+        K = bits.sum(axis=1)
+        W = gp**(m+d*K)
+        invalid = 0. if d == 1 else 1-(gp+gp**3)**m
+        close(W.sum()+invalid, 1., "IB108 mass")
+        j = math.ceil(m*q)+1
+        E = K >= j
+        P = q**K*(1-q)**(m-K)
+        h = d+math.log(q/(1-q))/ell
+        avg = np.dot(P, np.log(P/W))/ell
+        t = m*(1+math.log1p(-q)/ell)+(j-.5)*h
+        lam = math.exp(ell*t)
+        eps = np.maximum(P-lam*W, 0.).sum()
+        need(lam*W.sum() > 1 and 0 < eps < 1 and t > 0, "IB114")
+        close(np.dot(P, np.log(P/(W/W.sum())))/ell,
+              avg+math.log(W.sum())/ell, "IB125")
+        close(t, math.log((P[E].sum()-eps)/W[E].sum())/ell, "IB123")
+        close(np.sum((P-lam*W)[E]), eps, "IB112")
+        # Optimal classical test with one partially accepted shell.
+        acc = np.zeros_like(P)
+        for level in range(m, -1, -1):
+            mask = K == level
+            acc[mask] = np.clip((1-eps-np.dot(P, acc))/P[mask].sum(), 0., 1.)
+        close(np.dot(P, acc), 1-eps, "IB109")
+        T = -math.log(np.dot(W, acc))/ell
+        radius = lambda u: h*math.sqrt(m*math.log(1/u)/2)
+        slack = .22
+        off = math.log(1-eps-slack)/ell
+        need(avg-radius(eps) <= T <= avg+radius(slack)-off, "IB119 test")
+        need(avg-radius(slack)+off <= t <= avg+radius(eps), "IB119 synthesis")
+        for delta in [0., eps/(2*W[E].sum())]:
+            nu = lam+delta
+            err = eps-delta*W[E].sum()
+            # Never emit 11 on the actual side, even at finite precision.
+            R = np.where(E, nu*W, P+err*(nu*W-P)/(nu*W.sum()-1+err))
+            Rfail = np.r_[nu*W-R, nu*invalid]/(nu-1)
+            need(min(R) > 0 and min(Rfail) >= -1e-13, "IB115 nonnegative")
+            close(R.sum(), 1., "IB115")
+            close(Rfail.sum(), 1., "IB115 negative answer")
+            close(np.r_[R, 0.]/nu+(1-1/nu)*Rfail, np.r_[W, invalid], "IB115 passive")
+            close(.5*abs(R-P).sum(), err, "IB115 measured")
+            a = np.min(abs(P-R)/P)
+            angle = math.sqrt(a*W[E].sum()*delta)
+            u = np.array([math.cos(angle), math.sin(angle)])
+            actual = .5*sum(np.linalg.norm(b*np.outer(u, u)-np.diag([r, 0.]), ord="nuc")
+                            for b, r in zip(P, R))
+            predicted = .5*sum(np.sqrt((P-R)**2+4*P*R*u[1]**2))
+            close(actual, predicted, "IB116 trace norm")
+            need(actual <= eps+1e-11, "IB117 entire channel")
+        def inverse(u):
+            rates = np.full(m, q)
+            rates[1] = u
+            probs = np.prod(np.where(bits, rates, 1-rates), axis=1)
+            lo, hi = 1., 2*lam
+            for _ in range(64):
+                mid = (lo+hi)*.5
+                if np.maximum(probs-mid*W, 0.).sum() > eps:
+                    lo = mid
+                else:
+                    hi = mid
+            return math.log(hi)/ell
+        step = 2e-6
+        b = math.comb(m-1, j-1)*q**(j-1)*(1-q)**(m-j)
+        close((inverse(q+step)-inverse(q-step))/(2*step),
+              b/(ell*(P[E].sum()-eps)), "IB124 independent slot")
+
+
+def pair_costs():
+    """IB126–136. Full support and independent rotations of active planes."""
+    gp = float(p)
+    q = np.array([.397, .462, .491])
+    bits = np.array(list(product(range(3), repeat=len(q))))
+    P = np.prod(np.select([bits == 0, bits == 1], [1-q, q], 0.), axis=1)
+    B = np.prod(np.select([bits == 0, bits == 1], [gp, gp**3], gp**4), axis=1)
+    close([P.sum(), B.sum()], [1., 1.], "IB126 all three letters")
+    f = np.sqrt(gp*(1-q)) + np.sqrt(gp**3*q)
+    overlap = np.sqrt(P*B).sum()
+    close(overlap, np.prod(f), "IB127 complete product")
+    knots = np.unique(np.r_[0., P/B, np.inf])
+    val = 0.
+    for a, b in zip(knots[:-1], knots[1:]):
+        above = P/B > a
+        if above.any():
+            val += 2*B[above].sum()*(np.sqrt(b)-np.sqrt(a))
+        if a:
+            val += 2*P[~above].sum()*(1/np.sqrt(a)-1/np.sqrt(b))
+    close(val/4, overlap, "IB128 all thresholds")
+    old = np.diag([.83, .61])
+    rng = np.random.default_rng(746)
+    V = np.vstack([np.eye(2), np.zeros((2, 2))])
+    for alpha in [1., 1.3, 2., 4.]:
+        total = 0.
+        rad = 0.
+        opt = overlap*np.mean(np.diag(old)**alpha)
+        for prob in np.sqrt(P*B):
+            R, _ = np.linalg.qr(np.eye(4)+.06*rng.normal(size=(4, 4)))
+            W = (R*np.sign(np.diag(R)))[:, :2]
+            rad = max(rad, np.linalg.norm(V-W, ord=2))
+            D = mul(V.T, W, old)
+            L = mul(D.T, D) - (1-rad**2)*mul(old.T, old)
+            need(np.linalg.eigvalsh(L).min() >= -1e-14, "IB135 matrix order")
+            total += prob*np.mean(np.linalg.svd(D, compute_uv=False)**alpha)
+        need(rad < 1 and opt*(1-rad**2)**(alpha/2) <= total <= opt,
+             "IB134–135 varying old overlap")
+    k, u = sp.symbols("k u", positive=True)
+    zero(sp.diff(-4*sp.log(1-z+z*(k*u)**2), u) +
+         8*z*k**2*u/(1-z+z*k**2*u**2), "IB130 slope")
+    clock_pair()
+    absolute_comparison()
+
+
+def clock_pair():
+    """IB137–144. Two initial columns, a birth and noncommuting real steps."""
+    gp = float(p)
+    J = np.kron(np.array([[gp**.5], [gp]]), np.eye(2))
+
+    def rot(a):
+        return np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+
+    G = np.kron(np.array([[gp**.5, gp], [gp, -gp**.5]]), np.eye(2))
+    n, dim = 8, 14
+    eye = np.eye(dim)
+    stages = [eye[:, :2], eye[:, 2:6], eye[:, 6:10], eye[:, 10:]]
+    R = mul(stages[0], J.T) + mul(stages[1], np.eye(4) - mul(J, J.T))
+    close(mul(R.T, R), np.eye(4), "G3 all birth details")
+    for theta, chi in [(.29, 0.), (.19, .43), (.73, .18)]:
+        D = np.block([[rot(.17), np.zeros((2, 2))],
+                      [np.zeros((2, 2)), rot(.17+chi)]])
+        g = np.kron(rot(theta), np.eye(2))
+        g = mul(g, np.diag([1., 1., 1., -1. if chi else 1.]))
+        T = mul(R, g, stages[-1].T)
+        V = [stages[0]]
+        for i, move in enumerate([J, G, D]):
+            step = mul(stages[i+1], move, stages[i].T)
+            T += step
+            V.append(mul(step, V[-1]))
+        close(mul(T.T, T), eye, "G6 full unitary")
+        W = np.hstack(V)
+        P = mul(W, W.T)
+        Q = eye-P
+        U = mul(T, V[-1])
+        C = mul(V[0].T, U)
+        H = mul(C.T, C)
+        F = mul(P, T.T, Q, T, P)
+        close(mul(P, U), mul(V[0], C), "IB137 final projection")
+        close(F, mul(V[-1], np.eye(2)-H, V[-1].T), "IB137 all columns")
+        sig = np.linalg.svd(mul(W.T, T, W), compute_uv=False)
+        lam = np.linalg.eigvalsh(H)
+        close(np.sort(sig**2), np.r_[lam, np.ones(n-2)], "IB138 principal angles")
+        for prob in [float(z), .37]:
+            M = (1-prob)*P+prob*mul(T, P, T.T)
+            pinched = mul(P, M, P) + mul(Q, M, Q)
+            Jz = -np.linalg.slogdet(eye-prob*F)[1]
+            close(-np.log(np.linalg.eigvalsh(mul(W.T, pinched, W))).sum(),
+                  Jz, "IB139 relative entropy on its support")
+            J3 = -2*np.log1p(-prob*(1-lam.mean()))
+            gap = .5*(prob/(1-prob))**2*np.sum((lam-lam.mean())**2)
+            need(-4e-14 <= Jz-J3 <= gap+4e-14, "IB140 clock coarse bound")
+        tau = np.array([[.76, .13], [.13, .24]])
+        loss = 1-np.trace(mul(tau, H))
+        close(sum(np.trace(mul(F, B, tau, B.T)) for B in V), loss, "IB141 pass")
+        sup = sum(x*B for x, B in zip([1., 2., 3., 4.], V))/np.sqrt(30.)
+        close(np.trace(mul(F, sup, sup.T))/2,
+              16*(1-lam.mean())/30, "IB142 clock address")
+        close(np.trace(mul(F, sup, tau, sup.T)), 16*loss/30, "IB142 unknown spin")
+        X = mul(U, tau, U.T)
+        diff = X-mul(P, X, P)-mul(Q, X, Q)
+        signal = 2*np.trace(mul(tau, H, np.eye(2)-H))
+        close(np.trace(mul(P, T.T, diff, T)), signal, "IB144 reverse")
+        need(signal > 1e-5, "IB144 nontrivial signal")
+        for h in range(dim**2):
+            observed = np.trace(mul(P, diff))
+            if h < len(V):
+                close(observed, 0., "IB144 forward before second cycle")
+            if abs(observed) > 1e-6:
+                break
+            diff = mul(T, diff, T.T)
+        else:
+            raise ArithmeticError("IB144 finite forward distinction")
+    m, t, s, k, b = sp.symbols("m t s k b", positive=True)
+    rho = sp.diag(t, 1-t)
+    dH = sp.diag(b, -b)
+    zero(sp.trace(dH), "IB142 trace")
+    zero(sp.trace(rho*dH)-(2*t-1)*b, "IB142 nonuniform")
+    X = (s-t*s*b)*(k**2*sp.eye(2)+t*sp.diag(1, -1))
+    tau = sp.diag(m+t, 1-m-t)
+    zero(sp.diff(1-sp.trace(tau*X), t).subs(t, 0)/(s*k**2)
+         - b + (2*m-1)/k**2, "IB143 moving input and old variation")
+
+
+def absolute_comparison():
+    """IB145–152. Compare one global and two separately normalized laws."""
+    lam, r, d, e = sp.symbols("lam r d e", positive=True)
+    x = lam*r/(1-lam+lam*r)
+    b = e*(1-x)+d*x
+    zero((1-lam)/lam*(b-e)/(d-b)-r, "IB146–148 clock odds")
+    zero(x.subs(r, 1)-lam, "IB146 anchored marginal")
+    A = sp.Matrix([[2, 1], [1, 3]])
+    B = sp.Matrix([[3, -1], [-1, 1]])
+    zero((1-p)*p*(A-B).T*(A-B) -
+         (p*A.T*A+p**2*B.T*B-(p*A+p**2*B).T*(p*A+p**2*B)), "IB152 variance")
+    zero((p-p**2)**2-p**6, "IB152 signed memory")
+    gp = float(p)
+    Ae = np.array([[2., .63], [.63, .51]])
+    for v in [-.42, .0, .61]:
+        Af = gp**(2*v)*Ae
+        Bf = .63*Af
+        x = gp*np.trace(Af)/(gp*np.trace(Af)+(1-gp)*np.trace(Ae))
+        close(.63*x, gp*np.trace(Bf)/(gp*np.trace(Af)+(1-gp)*np.trace(Ae)),
+              "IB146 actual joint law")
+        close(np.trace(Bf)/np.trace(Af), .63, "IB146 separate normalization")
+        need((abs(x-gp) < 1e-12) == (v == 0), "IB146 distinguishes common work")
+        eps = abs(x-gp)
+        def logit(t):
+            return np.log(t/(1-t))
+        D = max(abs(logit(gp+d)-logit(gp)) for d in [-eps, eps])
+        delta = np.linalg.slogdet(Af)[1]-np.linalg.slogdet(Ae)[1]
+        need(abs(delta) <= 2*D+1e-13, "IB147 log volume")
+        S = -np.linalg.slogdet(Af-float(z)*Bf)[1]
+        Jz = -2*np.log1p(-.63*float(z))
+        close(S-Jz, -np.linalg.slogdet(Ae)[1]-delta, "IB149–151 initial factor")
+
+
 if __name__ == "__main__":
     gram_and_touch()
     terminal_and_port()
@@ -564,4 +878,7 @@ if __name__ == "__main__":
     raw_paths()
     both_exits()
     minimum_price()
+    full_refinements()
+    reversible_tests()
+    pair_costs()
     print("IB controls passed. Full physical valuation remains open.")
