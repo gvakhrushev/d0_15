@@ -21,6 +21,16 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+Start with the paid transition graph and the allowed input. The
+[two-sector clock](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#20-что-меняет-минимальное-расширение-памяти)
+retains both actions in the limit on the specified LC section.
+[IF84–88](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#что-физический-вход-исключает-при-любом-числе-дополнительных-координат)
+rule out treating the second sector as an arbitrary unknown input with
+the same complete readout. For a coefficient representation derive its
+composition and reversal from the actual weighted paths before invoking
+the positive cylinder inclusion. Retain any physically distinguishable
+memory and test the entire remaining action against the measured gain.
+
 Use the [exact zero-return history](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#18-может-ли-прошлое-навсегда-выключить-уравнения-поля)
 to check any claim of unrestricted transfer through the initial cut.
 For a fixed-effect minimum, derive the two [IF70–73 bounds](../../02_REGISTRY/research/D0_GR_CLOCK_ACTION_RU.md#19-как-отбор-исполнения-может-сохранить-уравнения-всей-истории)

@@ -1,4 +1,4 @@
-"""Finite controls for IF1-73. No identification of physical tariffs."""
+"""Finite controls for IF1-88. No identification of physical tariffs."""
 from fractions import Fraction
 from math import sqrt, log, asin, sin
 
@@ -604,6 +604,144 @@ def test_selection():
     print('PASS  equal inventories, exact supported rotations, price bounds')
 
 
+def test_two_sector_clock(T,e):
+    X=I(2)[::-1]
+    H=np.diag([1.,p**3])
+    R=X+p*J
+    P,Q=(I(2)+X)/2,(I(2)-X)/2
+    s=np.diag([1.,p**1.5])
+    t=inv(s)
+    other=-a*I(2)+p*J
+    close(H,p*I(2)+p*p*Z,'IF74 normalizer')
+    close(mm(R,R),p*I(2),'IB63')
+    close(mm(H,R),p*p*X,'IF76 adjoint')
+    close(mm(s,R,t),a*X,'IF76 metric')
+    leaves=[np.kron(X,I(2)),np.kron(I(2),J),np.kron(Z,J)]
+    weights=[p*p,p*p,p**3]
+    raw=sum(w*r for w,r in zip(weights,leaves))
+    h=np.kron(t,I(2))
+    close(mm(h,raw,h),np.kron(P,G)+np.kron(Q,other),'IF74')
+    need(norm(mm(P,H)-mm(H,P))>.4,'root on + fails IF1')
+    need(norm(mm(X.T,H,X)-H)>.5,'X not an isometry in H')
+    diff=sum(u*v*mm((r-w).T,r-w)/2 for u,r in zip(weights,leaves)
+             for v,w in zip(weights,leaves))
+    close(I(4)-mm(raw.T,raw),diff,'IF88')
+    need(norm(diff)>.1,'raw differs from isometry')
+    # All unordered splits in Z[p], p^2=1-p.
+    powers=[(1,0)]
+    for _ in range(10):
+        x,y=powers[-1]
+        powers.append((y,x-y))
+    matches=[]
+    for tree in ((2,2,3),(1,3,4)):
+        for single in set(tree):
+            pair=list(tree)
+            pair.remove(single)
+            x,y=pair
+            prod=tuple(i-j for i,j in zip(powers[2*x],powers[2*y]))
+            for target in (-1,1):
+                if prod==powers[2*single+target]:
+                    matches.append((tree,single,target))
+    need(matches==[((2,2,3),2,1)],'IF75 unique cut')
+    reflection=np.array([[a,-p],[-p,-a]])
+    free=np.kron(G,P)+np.kron(reflection,Q)
+    d=np.diag(p**np.array([.75,.75,-.75,2.25]))
+    vals=np.sort(abs(mm(d,free,d)),axis=1)
+    close(vals[:,:2],0.,'IF75 alternate support')
+    close(np.sort(vals[:,2:].ravel()),[p**4]*2+[p*p]*4+[p]*2,'IF75 reflection')
+    # Five signed maps per factor, with all inactive addresses present.
+    n=len(T)
+    factors=[]
+    def weighted(active,rotate,perm):
+        u=np.kron(I(2),perm)
+        v=np.kron(I(2),active)
+        maps=(u+np.kron(X,active),u+v,-u-v,u+np.kron(J,active),-u+np.kron(I(2),rotate))
+        for w in maps:
+            close(mm(w.T,w),I(2*n),'IF77 signed permutation')
+            close(abs(w).sum(axis=1),1.,'IF77 one position')
+        factors.append(p**3*sum(maps[:3])+p**4*sum(maps[3:]))
+    def gate(k,idx,flip=False):
+        v=e[k][:,idx]
+        block=mm(v,v.T)
+        weighted(block,mm(v,-J if flip else J,v.T),I(n)-block)
+    def fixed(f):
+        zero=np.zeros((n,n))
+        weighted(zero,zero,f)
+    gate(1,[0,1])
+    fixed(I(n)+mm(e[3],CX-I(4),e[3].T))
+    for pair in ([0,1],[2,3]):
+        gate(4,pair)
+    fixed(I(n)+mm(e[5],CX-I(4),e[5].T))
+    for pair in ([0,1],[2,3]):
+        gate(5,pair,True)
+    gate(5,[0,2],True)
+    join=np.zeros_like(T)
+    for v,w in zip(e,e[1:]):
+        ident=I(v.shape[1])
+        injection=ident if v.shape==w.shape else np.kron(ident,I(2)[:,[0]])
+        join+=mm(w,injection,v.T)
+    for col,(j,row) in enumerate([(0,0),(3,1),(1,1),(3,3)]):
+        join+=np.outer(e[j][:,row],e[-1][:,col])
+    fixed(join)
+    gate(1,[0,1])
+    for pair in ([0,1],[2,3]):
+        gate(3,pair)
+    total=mm(np.kron(p*I(2)+p*p*Z,I(n)),*reversed(factors))
+    scale=p**(3*len(factors))
+    normstep=np.kron(t,I(n))/sqrt(scale)
+    full=mm(normstep,total,normstep)
+    alt,_=clock(other)
+    close(full,np.kron(P,T)+np.kron(Q,alt),'IF77 actual G5')
+    close(mm(full.T,full),I(2*n),'IF77 full norm')
+    close((3*p**3+2*p**4)**len(factors)*(p+p*p),1.,'IF77 all leaves')
+    beta,z=2*p*p,.12
+    close(heat_trace(full,beta),heat_trace(T,beta)+heat_trace(alt,beta),'IF78 heat')
+    def det(tick,base):
+        c=mm(base.T,power(tick,len(e)),base)
+        return np.linalg.det((1-z)*I(len(c))+z*mm(c.T,c))
+    base=np.kron(I(2),e[0])
+    close(det(full,base),det(T,e[0])*det(alt,e[0]),'IF78 both determinants')
+    # Reconstruct the full root response from the raw sum, D eliminated.
+    L=mm(inv(total.T),total)
+    A0=mm(base,base.T)
+    b=mm(base.T,power(L,-3),A0,power(L,3),base)
+    c=mm(base.T,power(full.T,6),A0,power(full,6),base)
+    close(np.trace(b),np.trace(c),'IF84 trace')
+    close(np.linalg.det(b),np.linalg.det(c),'IF84 determinant')
+    print('PASS  minimal three-leaf matrix, IF77 full signed clock, both actions')
+
+
+def test_full_input():
+    # Uniform constants for the LC10 collar, using test_ledger.
+    F=Fraction
+    boundary=F(899,1000)
+    need(F(786,1000)**2*F(1618,1000)**2>2*boundary**2,'IF79 f_min')
+    lo=F(12,100)*F(70,100)*(F(70,100)*F(168,100)-F(17,100)*F(44,100))
+    need(lo>F(925,10000),'IF79 new delta')
+    need(2*F(112,100)*F(1,10**7)<F(474,10**6)**2,'IF79 alignment')
+    need(boundary*(1-boundary)+F(1,1000)+F(2,10**7)<F(92026,10**6),'IF79 square')
+    need((boundary-F(1,10**7))**2>F(8,10),'IF82 floor')
+    # Both paid inverse words from births precede the test.
+    X=I(2)[::-1]
+    P,Q=(I(2)+X)/2,(I(2)-X)/2
+    def lift(g):
+        prep=mm(Z,g,Z,g[:,[0]])
+        close(prep,I(2)[:,[0]],'A90 paid preparation')
+        return mm(np.kron(g,g),CX,np.kron(g,I(2)),np.kron(prep,prep))
+    q0=p**3*(a+p)**2
+    q1=p**3*(a-p)**2
+    V=np.kron(P,lift(G))+np.kron(Q,lift(-a*I(2)+p*J))
+    detector=np.kron(I(2),np.diag([0.,0.,0.,1.]))
+    effect=mm(V.T,detector,V)
+    close(effect,q0*P+q1*Q,'IF85 one projector')
+    close(q0-q1,4*a*p**4,'IF85 gap')
+    for eta in [P,Q,I(2)/2,positive(2)]:
+        state=eta/np.trace(eta)
+        observed=np.trace(mm(effect,state))
+        close((q0-observed)/(4*a*p**4),np.trace(mm(Q,state)),'IF86')
+    print('PASS  IF79 uniform bounds, IF85-86 readout and IF88')
+
+
 if __name__ == '__main__':
     T,e = clock(G)
     test_forms(T,e)
@@ -616,6 +754,8 @@ if __name__ == '__main__':
     test_single_branch()
     test_sealed_prefix()
     test_selection()
+    test_two_sector_clock(T,e)
+    test_full_input()
     print('PASS  nested effects, one fixed-record tangent and forced response')
     print('PASS  enlarged memory, finite differences, gain, archive and mixtures')
     print('PASS  consistent and obstructed prices, one bit, births, phases, three calls')

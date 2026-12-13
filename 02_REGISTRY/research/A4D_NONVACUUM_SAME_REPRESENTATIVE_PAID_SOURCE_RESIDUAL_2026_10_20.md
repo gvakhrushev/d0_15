@@ -194690,3 +194690,33 @@ proved reduction over implementations at fixed effects. A law selecting
 this reduction and the residual estimates on the original paid paths
 are still missing. The decision in §7fu stands. GR_closed=false.
 [Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+### 7ic.7. A full limiting source can coexist with the wrong physical input
+
+13 December 2026. Input 2f1bf309, existing owner #334. Continuation
+of §7ic.4 on the original LC family, with the §7fu boundary unchanged.
+
+[IF74–78](D0_GR_CLOCK_ACTION_RU.md#20-что-меняет-минимальное-расширение-памяти)
+give a minimal three-leaf representation of one Golden rotation with
+a common diagonal normalization on one auxiliary bit. The full signed
+sum construction gives the exact two-sector normalized G5 clock with
+all birth complements, two feedback determinants and one full heat trace.
+
+[IF79–83](D0_GR_CLOCK_ACTION_RU.md#21-предел-всей-суммы-и-проверка-физического-входа)
+bound the second compression on the LC10 recovery section by
+0.999^M times the product of the first sector's squared block returns.
+The entire second source then vanishes relative to the gain under the
+stated joint precision and comparison conditions, including independent
+occurrence rows. The original regular two-way limit applies to this
+specified action on this section.
+
+[IF84–88](D0_GR_CLOCK_ACTION_RU.md#что-физический-вход-исключает-при-любом-числе-дополнительных-координат)
+give a separate physical test. At the A90 continuation an exact
+eigenvalue in the tested class forces a second, distinct eigenvalue of
+the same multiplicity, even for an unknown positive normalization and
+arbitrary finite hidden memory. The full extra input fails the original
+readout. The positive cylinder inclusion selects one real evaluation of
+the coefficient algebra. It does not represent each individual signed
+leaf or derive the normalized algebra and price of the physical graph.
+Original valuation, admission and full source equivalence remain open.
+GR_closed=false. [Checks](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
