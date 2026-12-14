@@ -1,199 +1,76 @@
 # D0 — Finite Verification Theory
 
+How can two observers inside one finite system establish that they are
+comparing the same fact? D0 starts with distinction, a retained record and
+independent comparison. The books develop the operational requirements,
+the formal library states the assumptions of each transfer, and the research
+programme asks which physical dynamics follow.
+
+**[Карта доказательства на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md)**
+ · [Ten books](#3-the-10-book-derivation-chain-from-admissibility-to-interferometry)
+ · [Claims](02_REGISTRY/claims.csv)
+ · [Lean](03_FORMALIZATION/D0)
+ · [Verification](#9-local-verification--reproducibility)
+ · [Contributing](AGENTS.md)
+
 ## Current objective: close the D0 foundation through general relativity
 
-D0 begins with the operational functions required for verification:
-distinction, retained records, access and independent comparison without
-an obligatory external catalogue. The programme constructs mathematical
-realizations of that kernel, proves their interpretation and transfer
-maps, and composes them into physical theories. **General relativity is
-the first complete physical specialization to finish.** Its full native
-action, admissible variations and universal refinement remain open.
+**The physical derivation remains open.** The [nonlinear example with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
+solves the specified discrete equations on every mesh in its family.
+[Condition C](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md#c-что-именно-склеиваем)
+asks why the actual D0 history, with preparation, clock, recorded information
+and work all included, gives that field response. The independent internal
+equations and recovery in the reverse direction also need proof.
 
-**Current focus (22 October):** [work backwards from the exact solution,
-then prove the physical composition forwards](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#source-composition-first-backward-search-and-forward-proof).
-The priority is one complete admitted execution whose full field source,
-including preparation, retained information and clock/work, consumes the
-existing nonlinear solution or a compatible residual-continuation theorem.
-Faithful physical realization can use a proved source equivalence or controlled
-remainder; it does not require uniqueness of all microscopic actions. Keep the
-actual source gain, independent internal equations and refinement norm. Reuse
-the successful exact coupled-equation, same-carrier and invariant methods;
-measure progress by a proved substitution or a concrete changed route.
-First curved realization, uniform refinement and universal GR remain distinct
-conclusions with their own hypotheses.
-
-### Current strongest finite D0 gravity evidence (22 October 2026)
-
-The original six-based-face geometry and TWO genuine real CAR scalar components now have a [strictly certified nonflat stationary solution of ALL 42 Euler equations with the ORIGINAL unequally priced 0/10 Golden reporter](02_REGISTRY/research/sources/d0_original_unpadded42_2026-10-22/RESULT.json), not just the earlier configured equal-width/padded CQ root. It is an exact finite mathematical theorem for one specified two-cell rational collar; it neither selects the full physical Book03 H+J+R action nor supplies a mesh-uniform Einstein limit.
-
-A [new unpadded all42 full-source recovery theorem](02_REGISTRY/research/A4D_ORIGINAL_UNPADDED_0_10_FULL42_SOURCE_ROBUSTNESS_2026_10_22.md) proves the exact stationary root persists under ANY continuous additional full42 source bounded by 1e-22 on its original radius-1e-20 field cube, with uniqueness if the source is Lipschitz <=0.01. It consumes the previous completed strict interval certificate, not a new action or a new geometric root. The actual remaining Book03+clock+preparation+oldRIGHT+work residual has NOT been shown to satisfy this bound; double charging the 0/10 reporter would be wrong. Small genuine C2 corrections preserve the certified indefinite saddle, so stationarity and prospective full-field minimum must be kept distinct.
-
-**Research priority:** bind the complete actual physical execution and its independent preparation/clock/field-writing equations to this precise same-price finite root; calculate the true remaining 42-covector and test the existing source budget or a larger legitimate continuation method. Then address native PF/scale-uniform refinement and generic physical GR separately. No new pure-boost root scan or output-only detector closes these transitions.
-
-
-**Current synthesis:** [one composed route from actual records to geometry,
-complete price and gravitational response](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md).
-The results now do more than coexist: the native CAR readout reconstructs
-the primary metric and curvature; original Julia odds reconstruct its
-soldered geometric density; full compiler/clock histories determine
-explicit remaining price sources; and the field-writer invariant tests
-whether those observable fields are reachable by the proposed process.
-The synthesis states which output supplies each next premise and which
-physical identifications still require proof.
-
-| Part of the same argument | Result already available | Application still to establish |
+| Start with a question | Find the evidence | Check before using it |
 |---|---|---|
-| Verification kernel and theory interpretation | [VerificationCore / TheoryTransfer composition](02_REGISTRY/research/D0_FOUNDATION_THEORY_TRANSFER_COMPOSITION_2026_10_20.md): admitted future distinctions, finite-word/readout commutation and faithful common empirical image | Supply the actual physical interpretation and any claimed all-native context coverage |
-| Operational geometry | [Quantitative native recovery](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/OPERATIONAL_CURVATURE_RECOVERY.md): five macroscopic sites recover the quadratic/cubic primary sector; nine recover the entire owned common-harmonic polynomial class plus its radial coefficient | Retain actual readiness, preparation, sensitivity and observation precision; observation alone does not write a different field |
-| Original geometric and material source | [Whole-family CAR/Book/causal source](02_REGISTRY/research/A4D_CAUSAL_BOOK_SOURCE_TO_EXACT_GR_SYNTHESIS_2026_10_20.md) and [original Julia all-jet readout](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/HOLONOMY_SOURCE_AND_REFINEMENT.md): the original all40 covector and geometric coframe weight are recoverable | Derive physical admission and full Book valuation on this same carrier; a classical decoder is not a free coherent compiler |
-| Complete retained execution and price | [Retained clock/complete known cost](02_REGISTRY/research/A4D_NATIVE_CLOCK_PRESSURE_AND_COMPLETE_PRICE_SYNTHESIS_2026_10_20.md), [same-history source](02_REGISTRY/research/A4D_SAME_HISTORY_PRICE_AND_SOURCE_COMPOSITION_2026_10_20.md), and [new price composition](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/FULL_PRICE_COMPOSITION.md) include aborts, work, compiler occupation and moving-source terms | Anchor absolute Book normalization and derive the complete Info, preparation, clock and work valuation; matched reference and KL have different cancellation laws |
-| Prospective choice and genuine field variations | Existing Bellman/no-detour and [stopped implementation minima](02_REGISTRY/research/A4D_NATIVE_STOPPED_MINIMUM_TO_J2_SOURCE_2026_10_20.md), the [full-field minimum exclusion](02_REGISTRY/research/A4D_NATIVE_JOINT_FIELD_MINIMUM_EXCLUSION_2026_10_20.md), and [observable writer-image distance](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/OPERATIONAL_CURVATURE_RECOVERY.md#5-observable-separation-from-the-fixed-pairing-writer-image) | Derive an admitted joint field-and-price realization or native stationary/constraint law; a fixed-field implementation optimum does not select the field |
-| Exact nonvacuum GR and recovery | [Primary positive case](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md): the configured original action has exact finite 16+24+2 roots for one fixed nonlinear sourced metric at every mesh | Identify the physically selected source with this source on the actual ambient directions, with all internal equations retained |
-| Universal gravitational response | [Golden single-step rigidity](02_REGISTRY/research/A4D_GOLDEN_DISCRETE_BLOWUP_CONDENSED_GR_2026_10_20.md), [VSI/Lovelock two-witness route](02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md), and condensed source descent | Establish their metric-only, locality, physical weight, Ward and regularity hypotheses for the same complete selected source |
-
-## First physical proof route: exact nonlinear nonvacuum GR
-
-Read the [primary positive case](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-and the [global composition](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md)
-before proposing more gravity work. The [original all40 theorem](02_REGISTRY/gr_assembly/sources/d0_double_null_quadratic_cartan_2026-10-19/arbitrary_brinkmann_all40.md)
-and [midpoint recovery](02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md)
-already give exact interior coframe, proper-link and matter Euler roots
-of the configured Golden-J2 action at every mesh. Their fixed continuum
-metric has nonzero Ricci and Weyl curvature, a real chronological CAR
-source and second-order matter recovery. They supply the nonempty
-curved test family for the remaining physical construction.
-
-The new operational inverse uses the actual complete three-outcome law,
-including aborts. Its nine-point determinant is `3456 a^18`. On this
-stated polynomial class, curvature error is bounded by
-`(12/a² + 16R/a³ + 12R²/a⁴) E_H`, with
-`E_H <= 27 epsilon_h / (16 L_min,h)` and the actual native sensitivity
-`L_min,h` retained. It measures the radial source coefficient independently;
-the Einstein equation is not inserted into the decoder. The separate
-Julia reconstruction gives an identity of original geometric functions
-and all their existing jets. Neither result assumes that every ambient
-field variation is an admitted operation.
-
-A [further composition with the new four-copy native response](02_REGISTRY/research/A4D_NATIVE_FOUR_COPY_TO_CURVATURE_APPLICATION_2026_10_20.md)
-now supplies the live material likelihood used by this inverse on its
-declared finite-code/reference interface. It uses one fixed Golden
-programme with all aborts retained and actual gain `1/(64 Lambda_h)`.
-Known pulse calibration and the paid copy/code supply remain explicit;
-the new sensitivity is `L_h = r p² s² delta²/(64 Lambda_h rho h²)`.
-This joins a concrete amplitude-query implementation to the five/nine-site
-geometry inverse without assuming a mesh-independent signal or continuous
-physical variations of discrete geometry codes. The companion also
-consumes the newer conditional paired-price, full-record and preparation
-results, retaining their distinct source hypotheses.
-
-The complete-price calculation is now equally concrete. Removing internal
-compiler records loses `zeta_pre + alpha zeta E_N(beta q)` of entropy;
-the occupied stage term survives a matched reference. Equal Julia odds
-under one versus four paid edges can leave a price difference
-`-1020 tanh²(xi)` after subtraction of the flat constant. These are tests
-for the true complete Info/work source, not prescribed counterterms.
-The specified fixed-coordinate-pairing writer has the independently
-measurable gap `dist_Q >= |Delta H|/4 >= TV/(8L)` on the primary chart.
-Its exact escape requires moving the coordinate pairing in a genuinely
-admitted joint step. This is a conditional result for that writer.
-
-### 21 October: three reconstructed results on the existing #334 carrier
-
-The [three reconstructed results](02_REGISTRY/research/A4D_THREE_RECOVERED_RESULTS_INTEGRATION_2026_10_21.md)
-restore the user's missing research from preserved texts and original owners:
-full Julia-flag readout has a polynomial local estimation budget; a finite
-paid Golden17 programme realizes an oriented mixed price source; and a
-given complete two-density price has an exact local stationary normal form
-with its nonlinear matter term retained. Its signed finite coupling matches
-the original lambda_minus exactly. The same-execution preparation, spatial
-weights, full internal sources and compulsory price selection are still
-required. New checks and independent reviews have their own provenance;
-historical missing archives/commits are not claimed recovered.
-
-### Same-execution spatial weights and complete CQ source
-
-The [new primary-family application](02_REGISTRY/research/A4D_SAME_EXECUTION_SPATIAL_WEIGHTS_AND_COMPLETE_SOURCE_2026_10_21.md)
-now closes those weight/source maps for one existing paid N=1 compiler:
-the original trace-copy counts and inverse-PF dictionary give one spatial
-coefficient for gravity and matter, even with unequal field-independent
-address costs. Its complete declared CQ source is `D_42 S=gamma1 D_42 J2`,
-with `gamma1=-12.4442926813187... !=0` and the same finite lambda_minus.
-The entropy adjoint also solves every generated bank/query/work/archive
-state equation at the same specified initial boundary. Compulsory Book03
-valuation, physical moving-query admission and genuinely independent
-upstream equations remain required; no field minimum or GR closure is claimed.
+| Which distinctions must survive? | [Book 00](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md) · [M1](03_FORMALIZATION/D0/Foundation/M1Universality.lean) · [VerificationCore](03_FORMALIZATION/D0/Foundation/VerificationCore.lean) | Specify the future questions available to the verifier. |
+| What survives a change of description? | [Book 02](01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md) · [TheoryTransfer](03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean) | Identify the operations and readouts on both sides. |
+| Which variables enter the price? | [Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) · [Physical dynamics](02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md) | Use the same preparation, cut, clock, variations and source normalization. |
+| Has this route been tried? | [Prior results and checks](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) · [Shared pilot](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md) · [Assembly](02_REGISTRY/gr_assembly/VIEW.md) | Match the hypotheses and the particular step each result can supply. |
 
 ### Main integration and the next proof stage
 
-Continue existing scientific [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334).
-The global packet is a bounded main research intake with immutable source
-snapshots, independent mathematical reviews and one ordinary read-only
-certificate for thirteen new narrow groups. It preserves the prior
-[complete-price intake #395](https://github.com/gvakhrushev/d0_15/pull/395),
-[joint-field minimum intake #396](https://github.com/gvakhrushev/d0_15/pull/396),
-and parallel research. It does not close `positive_gr`, `GR_closed`,
-the original raw216 terminal, or the scientific parent.
+The [14 December research snapshot](https://github.com/gvakhrushev/d0_15/commit/c796050285f4e2bca9426d85ae00d95ecfec1f04)
+from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) includes
+[IW34–42](02_REGISTRY/research/D0_GR_RETAINED_INPUT_RU.md#10-достаточен-один-проверяемый-факт-даже-при-доступе-ко-всему-архиву).
+A single bit about the order of two series can witness a nonzero field response
+if both answers are fixed before the question is chosen. The open step is
+to derive the required comparison from the original task or the full action.
+[The scientific contract](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
+sets the scope for both directions of the argument.
 
-For the prospective/Julia realization route, the next application has two
-coupled physical inputs. First, derive an
-actual joint solder/pairing/link step and its complete field-and-price
-image, or an independently justified native stationary law. Second,
-test the original same-prefix Julia two-ending odds against the owned
-prospective continuation law, with **equal full continuation partition
-weights**, actual absolute price anchoring and all retained work/clock
-sources. Equal minimum continuation prices alone do not suffice.
-Use the already-computed compiler and repeat-cost differences to decide
-whether the proposed complete source descends. Once it does, the existing
-exact Einstein–matter and universal-response theorems become consumers;
-they need no new geometric census.
+### Find a result locally
 
-This is one sufficient realization route. A separately justified native
-stationary/constraint law or complete-source transport can use its own proved
-inputs; it need not establish this particular Julia continuation experiment.
-Every route retains the full physical source and its independent equations.
+Run from the repository root with Python 3.11. The first two searches locate
+a formula and a correction in the GR research notes. The third follows
+conceptual dependencies in the registry. The last explains the missing
+application in the gravity assembly.
 
-The [shared TRIZ / Golden-Beatty handoff](02_REGISTRY/research/D0_TRIZ_PHI_AGENT_HANDOFF_2026_10_20.md)
-keeps the positive loop-void and matched-reference results, the exact
-failed uncentered Beatty residual test, and the properly typed paired
-return-time question visible. TRIZ locates the precise contradiction;
-Golden/Beatty/AF/Delone results retain their actual clock and history
-roles. The [fifteen-family dependency map and all eighteen preserved leads](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md#6-where-every-major-result-enters-the-same-argument)
-show where each line is used, including leads that remain downstream or
-need their own missing map. The [full preserved strategy](02_REGISTRY/research/D0_RESEARCH_STRATEGY_RU.md)
-and [original-source intake #323](https://github.com/gvakhrushev/d0_15/pull/323)
-remain programme context.
+```sh
+python3 -B tools/research_find.py IW34
+python3 -B tools/research_find.py '§7fu' --limit 1
+python3 -B tools/research_find.py --graph D0-SCENE-001 --depth 2
+python3 -B tools/gr_assembly.py why positive_gr
+```
 
-Use the [central roadmap](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#current-route-to-general-relativity),
-[AGENTS.md](AGENTS.md), [work/validation flow](00_WORK/README.md), and
-[assembly](02_REGISTRY/gr_assembly/VIEW.md). One integrator owns the common
-carrier, action, variation image, norms and refinement maps. Each next
-bounded task supplies a named missing substitution. Generic
-[primitive-word/moving-jet transfer](https://github.com/gvakhrushev/d0_15/pull/342),
-[tangent-span](https://github.com/gvakhrushev/d0_15/pull/353), and
-[foundation intake](02_REGISTRY/research/D0_FOUNDATION_MAIN_INTAKE_2026_10_20.md)
-are reusable at their stated hypotheses. Resolve existing owners with
-`python3 tools/task_dispatch.py TASK-ID`; use
-`python3 tools/gr_assembly.py puzzle prospective-native-selection`
-for the existing physical bridge. Reading these maps does not create a
-new execution or discharge a premise.
+Use `--json` with `research_find.py` for structured results. Check the
+[research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md) to trace
+a result to the books, Lean, its consumers and the evidence for each link.
 
----
-
-> **How can a closed finite system produce reproducible facts without an external classical observer?**
-
-D0 is a mathematical and physical research programme that inverts the traditional foundational order: instead of postulating a smooth space-time continuum, background fields, and an external measuring apparatus, D0 begins from the **operational preconditions of verifiable detection** inside a closed finite system.
-
-> **Agent / automation cold start:** this repository is `gvakhrushev/d0_15`. Before executing any `EXP-*`, `WRK-*`, or `CTRL-*` task, read [AGENTS.md](AGENTS.md) and [00_WORK/README.md](00_WORK/README.md). Discuss and synthesize in chat; keep durable definitions, derivations and results in GitHub.
-
-Discrete scene structure, registration channels, and (conditionally) continuum limits are derived as consequences of this operational contract. High-energy spectra, gauge structures, and cosmological evolutions are downstream readouts, not independent starting hypotheses.
-
----
+For active work, read [AGENTS.md](AGENTS.md) and the [workflow](00_WORK/README.md).
+The [queue](00_WORK/STATUS.md) is a snapshot. Check the
+[open pull requests](https://github.com/gvakhrushev/d0_15/pulls) for work in progress.
 
 ## Table of Contents
 
+<details>
+<summary>Books, theory, evidence and reproducibility</summary>
+
 - [Current objective and scientific route](#current-objective-close-the-d0-foundation-through-general-relativity)
 - [Main integration and the next proof stage](#main-integration-and-the-next-proof-stage)
+- [Find a result locally](#find-a-result-locally)
+- [October GR research notes](#october-gr-research-notes)
 - [Parallel execution and validation](00_WORK/README.md)
 - [Gravity assembly and result intake](02_REGISTRY/gr_assembly/README.md)
 - [1. The Core Inversion (Read This First)](#1-the-core-inversion-read-this-first)
@@ -222,6 +99,8 @@ Discrete scene structure, registration channels, and (conditionally) continuum l
 - [9. Local Verification & Reproducibility](#9-local-verification--reproducibility)
 - [10. Epistemic Guardrails & Frontier Resolution Strategy](#10-epistemic-guardrails--frontier-resolution-strategy)
 - [Citation & Status](#citation--status)
+
+</details>
 
 ---
 
@@ -499,11 +378,13 @@ Path C: Phenomenology & Stress-Tests (Only after A/B)
 ## 8. Canonical Repository Layout & Sources of Truth
 
 ```text
+00_WORK/            Task briefs, validation budget and queue snapshot
 01_BOOKS/           Narrative derivation (read BOOK_00 -> BOOK_09)
 02_REGISTRY/        Single canonical source of truth for all claims, assumptions, and proofs
 03_FORMALIZATION/   Machine-checked Lean 4 library (0 sorry in core)
 04_CERTIFICATES/    Executable numerical/combinatorial controls and shared helpers
 05_EXPERIMENTS/     Empirical observational passports, pinned survey data, and likelihoods
+90_ARCHIVE/         Historical snapshots and provenance
 tools/              Repository validator, Lean view generator, and test runners
 ```
 
@@ -608,7 +489,191 @@ For full technical specifications, advanced mathematical integrations, and Lean 
 
 ---
 
+## October GR research notes
+
+<details>
+<summary>Earlier source maps, continuation bounds and the exact nonlinear example</summary>
+
+These notes preserve the October 2026 evidence and the assumptions of each
+route. See [the current application](#main-integration-and-the-next-proof-stage)
+and [later corrections](02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md)
+before using a proposed physical interpretation.
+
+**22 October.** [work backwards from the exact solution,
+then prove the physical composition forwards](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#source-composition-first-backward-search-and-forward-proof).
+The priority is one complete admitted execution whose full field source,
+including preparation, retained information and clock/work, consumes the
+existing nonlinear solution or a compatible residual-continuation theorem.
+Faithful physical realization can use a proved source equivalence or controlled
+remainder; it does not require uniqueness of all microscopic actions. Keep the
+actual source gain, independent internal equations and refinement norm. Reuse
+the successful exact coupled-equation, same-carrier and invariant methods;
+measure progress by a proved substitution or a concrete changed route.
+First curved realization, uniform refinement and universal GR remain distinct
+conclusions with their own hypotheses.
+
+### Finite D0 gravity evidence (22 October 2026)
+
+The original six-based-face geometry and TWO genuine real CAR scalar components now have a [strictly certified nonflat stationary solution of ALL 42 Euler equations with the ORIGINAL unequally priced 0/10 Golden reporter](02_REGISTRY/research/sources/d0_original_unpadded42_2026-10-22/RESULT.json), not just the earlier configured equal-width/padded CQ root. It is an exact finite mathematical theorem for one specified two-cell rational collar; it neither selects the full physical Book03 H+J+R action nor supplies a mesh-uniform Einstein limit.
+
+A [new unpadded all42 full-source recovery theorem](02_REGISTRY/research/A4D_ORIGINAL_UNPADDED_0_10_FULL42_SOURCE_ROBUSTNESS_2026_10_22.md) proves the exact stationary root persists under ANY continuous additional full42 source bounded by 1e-22 on its original radius-1e-20 field cube, with uniqueness if the source is Lipschitz <=0.01. It consumes the previous completed strict interval certificate, not a new action or a new geometric root. The actual remaining Book03+clock+preparation+oldRIGHT+work residual has NOT been shown to satisfy this bound; double charging the 0/10 reporter would be wrong. Small genuine C2 corrections preserve the certified indefinite saddle, so stationarity and prospective full-field minimum must be kept distinct.
+
+**Research priority:** bind the complete actual physical execution and its independent preparation/clock/field-writing equations to this precise same-price finite root; calculate the true remaining 42-covector and test the existing source budget or a larger legitimate continuation method. Then address native PF/scale-uniform refinement and generic physical GR separately. No new pure-boost root scan or output-only detector closes these transitions.
+
+
+**October synthesis.** [one composed route from actual records to geometry,
+complete price and gravitational response](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md).
+The results now do more than coexist: the native CAR readout reconstructs
+the primary metric and curvature; original Julia odds reconstruct its
+soldered geometric density; full compiler/clock histories determine
+explicit remaining price sources; and the field-writer invariant tests
+whether those observable fields are reachable by the proposed process.
+The synthesis states which output supplies each next premise and which
+physical identifications still require proof.
+
+| Part of the same argument | Result already available | Application still to establish |
+|---|---|---|
+| Verification kernel and theory interpretation | [VerificationCore / TheoryTransfer composition](02_REGISTRY/research/D0_FOUNDATION_THEORY_TRANSFER_COMPOSITION_2026_10_20.md): admitted future distinctions, finite-word/readout commutation and faithful common empirical image | Supply the actual physical interpretation and any claimed all-native context coverage |
+| Operational geometry | [Quantitative native recovery](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/OPERATIONAL_CURVATURE_RECOVERY.md): five macroscopic sites recover the quadratic/cubic primary sector; nine recover the entire owned common-harmonic polynomial class plus its radial coefficient | Retain actual readiness, preparation, sensitivity and observation precision; observation alone does not write a different field |
+| Original geometric and material source | [Whole-family CAR/Book/causal source](02_REGISTRY/research/A4D_CAUSAL_BOOK_SOURCE_TO_EXACT_GR_SYNTHESIS_2026_10_20.md) and [original Julia all-jet readout](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/HOLONOMY_SOURCE_AND_REFINEMENT.md): the original all40 covector and geometric coframe weight are recoverable | Derive physical admission and full Book valuation on this same carrier; a classical decoder is not a free coherent compiler |
+| Complete retained execution and price | [Retained clock/complete known cost](02_REGISTRY/research/A4D_NATIVE_CLOCK_PRESSURE_AND_COMPLETE_PRICE_SYNTHESIS_2026_10_20.md), [same-history source](02_REGISTRY/research/A4D_SAME_HISTORY_PRICE_AND_SOURCE_COMPOSITION_2026_10_20.md), and [new price composition](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/FULL_PRICE_COMPOSITION.md) include aborts, work, compiler occupation and moving-source terms | Anchor absolute Book normalization and derive the complete Info, preparation, clock and work valuation; matched reference and KL have different cancellation laws |
+| Prospective choice and genuine field variations | Existing Bellman/no-detour and [stopped implementation minima](02_REGISTRY/research/A4D_NATIVE_STOPPED_MINIMUM_TO_J2_SOURCE_2026_10_20.md), the [full-field minimum exclusion](02_REGISTRY/research/A4D_NATIVE_JOINT_FIELD_MINIMUM_EXCLUSION_2026_10_20.md), and [observable writer-image distance](02_REGISTRY/research/sources/d0_global_result_composition_2026-10-20/OPERATIONAL_CURVATURE_RECOVERY.md#5-observable-separation-from-the-fixed-pairing-writer-image) | Derive an admitted joint field-and-price realization or native stationary/constraint law; a fixed-field implementation optimum does not select the field |
+| Exact nonvacuum GR and recovery | [Primary positive case](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md): the configured original action has exact finite 16+24+2 roots for one fixed nonlinear sourced metric at every mesh | Identify the physically selected source with this source on the actual ambient directions, with all internal equations retained |
+| Universal gravitational response | [Golden single-step rigidity](02_REGISTRY/research/A4D_GOLDEN_DISCRETE_BLOWUP_CONDENSED_GR_2026_10_20.md), [VSI/Lovelock two-witness route](02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md), and condensed source descent | Establish their metric-only, locality, physical weight, Ward and regularity hypotheses for the same complete selected source |
+
+## First physical proof route: exact nonlinear nonvacuum GR
+
+Read the [primary positive case](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
+and the [global composition](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md)
+before proposing more gravity work. The [original all40 theorem](02_REGISTRY/gr_assembly/sources/d0_double_null_quadratic_cartan_2026-10-19/arbitrary_brinkmann_all40.md)
+and [midpoint recovery](02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md)
+already give exact interior coframe, proper-link and matter Euler roots
+of the configured Golden-J2 action at every mesh. Their fixed continuum
+metric has nonzero Ricci and Weyl curvature, a real chronological CAR
+source and second-order matter recovery. They supply the nonempty
+curved test family for the remaining physical construction.
+
+The new operational inverse uses the actual complete three-outcome law,
+including aborts. Its nine-point determinant is `3456 a^18`. On this
+stated polynomial class, curvature error is bounded by
+`(12/a² + 16R/a³ + 12R²/a⁴) E_H`, with
+`E_H <= 27 epsilon_h / (16 L_min,h)` and the actual native sensitivity
+`L_min,h` retained. It measures the radial source coefficient independently;
+the Einstein equation is not inserted into the decoder. The separate
+Julia reconstruction gives an identity of original geometric functions
+and all their existing jets. Neither result assumes that every ambient
+field variation is an admitted operation.
+
+A [further composition with the new four-copy native response](02_REGISTRY/research/A4D_NATIVE_FOUR_COPY_TO_CURVATURE_APPLICATION_2026_10_20.md)
+now supplies the live material likelihood used by this inverse on its
+declared finite-code/reference interface. It uses one fixed Golden
+programme with all aborts retained and actual gain `1/(64 Lambda_h)`.
+Known pulse calibration and the paid copy/code supply remain explicit;
+the new sensitivity is `L_h = r p² s² delta²/(64 Lambda_h rho h²)`.
+This joins a concrete amplitude-query implementation to the five/nine-site
+geometry inverse without assuming a mesh-independent signal or continuous
+physical variations of discrete geometry codes. The companion also
+consumes the newer conditional paired-price, full-record and preparation
+results, retaining their distinct source hypotheses.
+
+The complete-price calculation is now equally concrete. Removing internal
+compiler records loses `zeta_pre + alpha zeta E_N(beta q)` of entropy;
+the occupied stage term survives a matched reference. Equal Julia odds
+under one versus four paid edges can leave a price difference
+`-1020 tanh²(xi)` after subtraction of the flat constant. These are tests
+for the true complete Info/work source, not prescribed counterterms.
+The specified fixed-coordinate-pairing writer has the independently
+measurable gap `dist_Q >= |Delta H|/4 >= TV/(8L)` on the primary chart.
+Its exact escape requires moving the coordinate pairing in a genuinely
+admitted joint step. This is a conditional result for that writer.
+
+### 21 October: three reconstructed results on the existing #334 carrier
+
+The [three reconstructed results](02_REGISTRY/research/A4D_THREE_RECOVERED_RESULTS_INTEGRATION_2026_10_21.md)
+restore the user's missing research from preserved texts and original owners:
+full Julia-flag readout has a polynomial local estimation budget; a finite
+paid Golden17 programme realizes an oriented mixed price source; and a
+given complete two-density price has an exact local stationary normal form
+with its nonlinear matter term retained. Its signed finite coupling matches
+the original lambda_minus exactly. The same-execution preparation, spatial
+weights, full internal sources and compulsory price selection are still
+required. New checks and independent reviews have their own provenance;
+historical missing archives/commits are not claimed recovered.
+
+### Same-execution spatial weights and complete CQ source
+
+The [new primary-family application](02_REGISTRY/research/A4D_SAME_EXECUTION_SPATIAL_WEIGHTS_AND_COMPLETE_SOURCE_2026_10_21.md)
+now closes those weight/source maps for one existing paid N=1 compiler:
+the original trace-copy counts and inverse-PF dictionary give one spatial
+coefficient for gravity and matter, even with unequal field-independent
+address costs. Its complete declared CQ source is `D_42 S=gamma1 D_42 J2`,
+with `gamma1=-12.4442926813187... !=0` and the same finite lambda_minus.
+The entropy adjoint also solves every generated bank/query/work/archive
+state equation at the same specified initial boundary. Compulsory Book03
+valuation, physical moving-query admission and genuinely independent
+upstream equations remain required; no field minimum or GR closure is claimed.
+
+### October integration priorities
+
+Continue existing scientific [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334).
+The global packet is a bounded main research intake with immutable source
+snapshots, independent mathematical reviews and one ordinary read-only
+certificate for thirteen new narrow groups. It preserves the prior
+[complete-price intake #395](https://github.com/gvakhrushev/d0_15/pull/395),
+[joint-field minimum intake #396](https://github.com/gvakhrushev/d0_15/pull/396),
+and parallel research. It does not close `positive_gr`, `GR_closed`,
+the original raw216 terminal, or the scientific parent.
+
+For the prospective/Julia realization route, the next application has two
+coupled physical inputs. First, derive an
+actual joint solder/pairing/link step and its complete field-and-price
+image, or an independently justified native stationary law. Second,
+test the original same-prefix Julia two-ending odds against the owned
+prospective continuation law, with **equal full continuation partition
+weights**, actual absolute price anchoring and all retained work/clock
+sources. Equal minimum continuation prices alone do not suffice.
+Use the already-computed compiler and repeat-cost differences to decide
+whether the proposed complete source descends. Once it does, the existing
+exact Einstein–matter and universal-response theorems become consumers;
+they need no new geometric census.
+
+This is one sufficient realization route. A separately justified native
+stationary/constraint law or complete-source transport can use its own proved
+inputs; it need not establish this particular Julia continuation experiment.
+Every route retains the full physical source and its independent equations.
+
+The [shared TRIZ / Golden-Beatty handoff](02_REGISTRY/research/D0_TRIZ_PHI_AGENT_HANDOFF_2026_10_20.md)
+keeps the positive loop-void and matched-reference results, the exact
+failed uncentered Beatty residual test, and the properly typed paired
+return-time question visible. TRIZ locates the precise contradiction;
+Golden/Beatty/AF/Delone results retain their actual clock and history
+roles. The [fifteen-family dependency map and all eighteen preserved leads](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md#6-where-every-major-result-enters-the-same-argument)
+show where each line is used, including leads that remain downstream or
+need their own missing map. The [full preserved strategy](02_REGISTRY/research/D0_RESEARCH_STRATEGY_RU.md)
+and [original-source intake #323](https://github.com/gvakhrushev/d0_15/pull/323)
+remain programme context.
+
+Use the [central roadmap](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#current-route-to-general-relativity),
+[AGENTS.md](AGENTS.md), [work/validation flow](00_WORK/README.md), and
+[assembly](02_REGISTRY/gr_assembly/VIEW.md). One integrator owns the common
+carrier, action, variation image, norms and refinement maps. Each next
+bounded task supplies a named missing substitution. Generic
+[primitive-word/moving-jet transfer](https://github.com/gvakhrushev/d0_15/pull/342),
+[tangent-span](https://github.com/gvakhrushev/d0_15/pull/353), and
+[foundation intake](02_REGISTRY/research/D0_FOUNDATION_MAIN_INTAKE_2026_10_20.md)
+are reusable at their stated hypotheses. Resolve existing owners with
+`python3 tools/task_dispatch.py TASK-ID`; use
+`python3 tools/gr_assembly.py puzzle prospective-native-selection`
+for the existing physical bridge. Reading these maps does not create a
+new execution or discharge a premise.
+
+</details>
+
 ## Citation & Status
+
+The figures below come from the branch manifest. For live assignments check
+[open pull requests](https://github.com/gvakhrushev/d0_15/pulls). A task can
+remain planned on main while its draft is active.
 
 <!-- D0-WORK-STATUS:BEGIN -->
 ### Work Queue & Control Plane

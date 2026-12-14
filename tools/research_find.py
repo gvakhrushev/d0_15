@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Find D0 → GR proof locations, mentions and linked sources in the working tree.
+
+Use gr_assembly.py for reviewed applications and pilot_status.py for pilot work.
+This reader neither executes the sources nor interprets a citation as acceptance.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import re
+
+if __package__:
+    from .research_graph import graph, render_graph
+else:
+    from research_graph import graph, render_graph
+
+ROOT = Path(__file__).resolve().parents[1]
+RESEARCH = Path("02_REGISTRY/research")
+GR = RESEARCH / "sources/d0_gr_2026-11-18"
+PAPER = RESEARCH / "A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md"
+INDEX = GR / "FOLLOWUPS_RU.md"
+ROUTE = RESEARCH / "D0_GR_PHYSICAL_DYNAMICS_RU.md"
+HEADING = re.compile(r"^#{1,6}\s+(.+)")
+FENCE = re.compile(r"^ {0,3}(~~~+|```+)")
+KINDS = ("formula", "heading", "title", "mention")
+LINK = re.compile(r"\]\(([^():?#\s]+\.(?:md|lean|py))(#[^()\s]+)?\)")
+SNIPPET = 175
+
+
+def documents(root: Path):
+    paths = [root / PAPER, root / INDEX, root / GR / "README.md",
+             *sorted((root / RESEARCH).glob("D0_GR_*.md")),
+             *sorted((root / GR / "followups").rglob("*.md"))]
+    for path in paths:
+        if path.is_file() and path.resolve().is_relative_to(root):
+            yield path.relative_to(root)
+
+
+def matcher(query: str):
+    """Match an exact section, a label (including printed ranges), or literal text."""
+    key = query.lstrip("§").strip()
+    if re.fullmatch(r"7[a-z]+(?:\.\d+)*", key, re.I):
+        pattern = re.compile(r"(?<!\w)" + re.escape(key) + r"(?!\w|\.\d)", re.I)
+        return pattern.search
+    label = re.fullmatch(r"([a-z]+)(\d+)", query, re.I)
+    if not label:
+        return re.compile(re.escape(query), re.I).search
+
+    prefix, number = label.groups()
+    pattern = re.compile(rf"(?<!\w){prefix}(\d+)(?:[–—-](?:{prefix})?(\d+))?(?!\w)", re.I)
+
+    def match(line):
+        for m in pattern.finditer(line):
+            if int(m[1]) <= int(number) <= int(m[2] or m[1]):
+                return m
+        return None
+
+    return match
+
+
+def sections(path: Path):
+    """Ignore fenced programs, including Python comments that look like headings."""
+    title, lines, fence = "", [], ""
+    with path.open(encoding="utf-8") as stream:
+        for n, line in enumerate(stream, 1):
+            if fence:
+                if line.strip().startswith(fence) and not line.strip().lstrip(fence[0]):
+                    fence = ""
+                continue
+            if opening := FENCE.match(line):
+                fence = opening[1]
+                continue
+            if heading := HEADING.match(line.rstrip()):
+                if lines:
+                    yield title, lines
+                title, lines = heading[1], []
+            lines.append((n, line.rstrip()))
+    if lines:
+        yield title, lines
+
+
+def links(root: Path, path: Path, lines: list) -> list[str]:
+    """Only return existing local targets, keeping published line fragments."""
+    found = {}
+    for _, line in lines:
+        for name, anchor in LINK.findall(line):
+            target = (root / path.parent / name).resolve()
+            if target.is_relative_to(root) and target.is_file():
+                found.setdefault(str(target.relative_to(root)) + anchor, None)
+    return list(found)
+
+
+def snippet(line: str, offset: int) -> str:
+    start = min(max(0, offset - SNIPPET // 3), max(0, len(line) - SNIPPET))
+    return ("…" if start else "") + line[start:start + SNIPPET].strip() + (
+        "…" if start + SNIPPET < len(line) else "")
+
+
+def search(root: Path, query: str, limit: int) -> dict:
+    root = root.resolve()
+    match = matcher(query)
+    tag = re.compile(r"\\tag\{" + re.escape(query) + r"\}", re.I)
+    hits = []
+    files = list(documents(root))
+    for path in files:
+        intro = []
+        for title, lines in sections(root / path):
+            if lines[0][1].startswith("# "):
+                intro = lines[:5]
+            candidates = []
+            for i, (_, line) in enumerate(lines):
+                m = match(line)
+                if not m:
+                    continue
+                if tag.search(line):
+                    kind = "formula"
+                elif i == 0 and title:
+                    kind = "heading" if m.start() <= line.index(title) + 1 else "title"
+                else:
+                    kind = "mention"
+                candidates.append((KINDS.index(kind), i, m.start()))
+            if not candidates:
+                continue
+            rank, i, pos = min(candidates)
+            kind = KINDS[rank]
+            n, line = lines[i]
+            if kind in ("heading", "title"):
+                # A short opening excerpt gives context without printing the title twice.
+                line = " ".join(text for _, text in lines[1:7])
+                pos = 0
+            elif kind == "formula" and i and tag.fullmatch(line.strip()):
+                line = lines[i - 1][1] + " " + line
+                pos = len(lines[i - 1][1]) + 1
+            context = lines[:7] if kind in ("heading", "title") else lines[i:i + 1]
+            targets = links(root, path, context)
+            if kind == "formula":
+                targets.extend(x for x in links(root, path, intro) if x.endswith((".py", ".lean")))
+            row = dict(path=str(path), line=n, heading=title, kind=kind,
+                       snippet=snippet(line, pos), links=list(dict.fromkeys(targets))[:5])
+            # Surface the paper, strategic roadmap and register before repeated mentions.
+            priority = 0 if path in (ROUTE, INDEX) else 1 if path == PAPER else 2
+            hits.append(((rank, priority, str(path), n), row))
+    hits.sort(key=lambda item: item[0])
+    return dict(query=query, documents=len(files), matching_sections=len(hits),
+                results=[row for _, row in hits[:limit]])
+
+
+def main(argv=None, root: Path = ROOT) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("query", nargs="*", help="IW34, §7fu, 7ic.33 or a literal phrase")
+    parser.add_argument("--graph", metavar="ID", help="look up a claim and its conceptual links")
+    extent = parser.add_mutually_exclusive_group()
+    extent.add_argument("--depth", type=int, help="levels in each direction with --graph (default 1)")
+    extent.add_argument("--to", metavar="ID", help="shortest claim → presupposition path with --graph")
+    parser.add_argument("--limit", type=int, default=8, help="maximum sections or text rows per graph direction (default 8)")
+    parser.add_argument("--json", action="store_true", help="machine-readable locations")
+    args = parser.parse_args(argv)
+    query = " ".join(args.query).strip()
+    if args.limit < 1:
+        parser.error("--limit must be positive")
+    if args.graph is not None:
+        if args.query:
+            parser.error("use --graph ID on its own or run a text search separately")
+        try:
+            output = graph(root, args.graph, args.depth if args.depth is not None else 1, args.to)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+    else:
+        if args.depth is not None or args.to is not None:
+            parser.error("--depth and --to require --graph ID")
+        if not query or not query.strip("§ "):
+            parser.error("provide a nonempty query or --graph ID")
+        output = search(root, query, args.limit)
+    if args.json:
+        print(json.dumps(output, ensure_ascii=False, indent=2))
+    elif args.graph is not None:
+        print(render_graph(output, args.limit))
+    else:
+        print(f"{output['matching_sections']} matching sections in {output['documents']} "
+              "local documents searched. Linked files have not been run.")
+        for row in output["results"]:
+            print(f"{row['path']}:{row['line']} [{row['kind']}] {row['heading']}")
+            if row["snippet"]:
+                print("  " + row["snippet"])
+            for target in row["links"]:
+                print("  → " + target)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -2,6 +2,12 @@
 
 This directory contains CONTROL-curated research packets that materially affect D0 roadmap decisions but are not yet proof owners.
 
+For work on D0 → GR, open the [research map in Russian](D0_RESEARCH_MAP_RU.md)
+and the [evidence index](sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md).
+Search the local notes from the repository root with
+`python3 -B tools/research_find.py IW34`. The [full price and field equations](D0_GR_PHYSICAL_DYNAMICS_RU.md)
+remain a research question in [#334](https://github.com/gvakhrushev/d0_15/pull/334).
+
 The [research index](RESEARCH_INDEX.md) maps open interfaces, research owners
 and the provenance of retained packets. The [prioritized synthesis queue](RESEARCH_PRIORITY_2026_11_26.md)
 records the checked snapshot, dependencies and proposed falsification tests.
