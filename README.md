@@ -31,14 +31,16 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-The [14 December checkpoint](https://github.com/gvakhrushev/d0_15/commit/fb19964936abf7e3d012ee3ccbb63f25318873fa)
-from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) connects four questions.
+The [14 December checkpoint](https://github.com/gvakhrushev/d0_15/commit/1c6751e0b4e7d7d85a6076ce35e365dcbae73f7d)
+from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) connects six questions.
 [JA81–89](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#19-возврат-двух-исполнений-без-выбора-старшей-оси)
 eliminate the choice of work basis for two matched preparations. For a single
 report, first test how much the apparatus can change while preserving the record.
 
 | Question | Result | What still needs proof |
 |---|---|---|
+| Does the field response survive free readout rotations? | [JC3–8](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#2-уравнение-прибора-при-свободном-переносе-чтения) recover all 42 field components from the heat term under the stated stationarity and error bounds. [JC9–10](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#3-точный-конечный-нуль-невозможен) exclude exact stationarity at a finite algebraic centre with all internal variations. [JC11–14](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#4-обратное-направление-на-живых-проводах) construct paired tests for the limit. | Derive the response of the full physical price on those same histories. The [absolute heat signal](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#5-что-должна-различать-физическая-цена) decays at least factorially. |
+| Can the two field probes use different preparations? | [JB39–42](02_REGISTRY/research/D0_GR_COMMON_EVENT_RU.md#10-конечное-сравнение-без-выбора-подготовки) bound the error for every calibrated pair, including preparations with zero amplitudes. [Lean](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-14/PairedSettings.lean) verifies the final error estimate. | Derive the fixed return test and control every other cost at the actual field step and gain. |
 | Can the apparatus absorb the field response? | [JA90–102](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#20-один-ответ-и-обращение-всей-подготовки) test the return on one input. [JA103–109](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#21-один-общий-бит-для-всех-полевых-направлений) show why a free common output operation can remove the response of the return term. | Establish which changes of the original pointer are admissible and include their full cost. |
 | Can one experiment recover the signed response? | [IZ29–39](02_REGISTRY/research/D0_GR_FIXED_RECORD_RU.md#9-две-производные-без-вырожденных-настроек-на-одной-подаче-sam) use two independent variations on the same input. | Show that the history admits both variations at the calibrated gain. |
 | What can an observer save by waiting for the later record? | [JA28–37](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#10-сравнение-со-всеми-кодами-минимальной-ширины) bound the savings across all codes of minimum width for a specified transmission. | Establish when delivery is required, what information the decoder has and how much the whole operation costs. |
@@ -59,6 +61,8 @@ module, and `why` for the open step in the gravity assembly.
 python3 -B tools/research_find.py JA36
 python3 -B tools/research_find.py '§7fu' --limit 1
 python3 -B tools/research_find.py --citations JA36 --to IX27
+python3 -B tools/research_find.py --citations JB42 --to IB161
+python3 -B tools/research_find.py --citations JC7 --to IB166
 python3 -B tools/research_find.py --graph D0-SCENE-001 --depth 2
 python3 -B tools/research_find.py --imports D0.Foundation.VerificationCore --depth 2
 python3 -B tools/gr_assembly.py why positive_gr
