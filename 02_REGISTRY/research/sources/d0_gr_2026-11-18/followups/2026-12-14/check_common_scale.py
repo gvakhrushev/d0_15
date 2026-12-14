@@ -66,6 +66,20 @@ def all_records():
     close(-(log(f(q+h))-log(f(q-h)))/h, b, "IM8", 1e-9)
 
 
+def passive_cut():
+    # Preparation belongs to the active leg. Moving it into both operands
+    # would add a fictitious undo on the return leg.
+    prep = mul(G, v)
+    close(abs(np.vdot(v, prep))**2, p, "physical passive reference")
+    close(abs(np.vdot(prep, prep))**2, 1, "wrong reference detects no change")
+    forward, backward = rotation(.24), rotation(-.14)
+    left = instrument(mul(forward, G), backward)
+    core = instrument(forward, backward)
+    for actual, inner in zip(left, core):
+        close(np.vdot(v, mul(actual, v)), np.vdot(v, mul(inner, prep)), "physical leg")
+        need(abs(np.vdot(v-prep, mul(inner, prep))) > .01, "fictitious return")
+
+
 def post_readout():
     # Move the legs and independently perturb the full bank/tail in branch 0.
     # Branch 1 retains its zero tail. This movement escapes the reciprocal task.
@@ -168,6 +182,7 @@ def absolute():
 
 if __name__ == "__main__":
     all_records()
+    passive_cut()
     post_readout()
     counter_derivative()
     absolute()
