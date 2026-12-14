@@ -21,6 +21,16 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+[IU1–27](../../02_REGISTRY/research/D0_GR_COMMON_CONE_RU.md)
+apply the common comparison to the full H.1 writer and A67 measured
+clock. In the forward implication test IU25 on one attainable response
+with the joint radial-address law fixed. Use the actual lift and gain
+of IU12–13. Check IU19 on the same calibrated connected patch to fix
+the remaining constant. The scale of the resulting metric requires
+the link-only comparison IU26–27 if IU9 does not already fix it. Establish physical stationarity
+on these preparations, including the independent radial and reverse
+equations, and recovery under refinement. GR_closed=false.
+
 [IT1–34](../../02_REGISTRY/research/D0_GR_LATE_QUESTION_RU.md)
 use the common NPS2 pointer before E0 on H.1. Determine which late
 questions and deadlines the actual task admits. With both calibrated

@@ -195328,3 +195328,29 @@ address weights, fixed one-bit marginals and the mixed connection term
 of ID49. Check the true admissible controls, error on that term and
 absolute work for the single selected programme. No physical equivalence,
 independent admission or mesh-uniform realization is assumed. GR_closed=false.
+
+### 7ic.31. A common cone and one complete-price test at fixed local volumes
+
+14 December 2026. Native realization and forward composition within #334.
+[Input 1166df20](https://github.com/gvakhrushev/d0_15/commit/1166df20797228087a70f3a9ecb3f67b3739dc4d).
+[Proof IU1–27](D0_GR_COMMON_CONE_RU.md) and
+[controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_common_cone.py).
+
+The principal right inverse of ID27 uses only independent connections.
+It survives removal of all radial coframe probes. The resulting local
+range obstruction for one fixed positive bump gives both matter
+equations, the full connection equation and Einstein with one constant
+per connected patch. The nine null directions and contracted Bianchi
+apply after solving the connection. IU7–9 retain the scale comparison
+with the material readout. IU26–27 isolate any mismatch using one
+connection-only change of the same programme. Unlike §7gl no transfer between cell volumes
+is required for this smooth forward implication.
+
+IU11 preserves the complete input law of radial addresses while changing
+shape, independent links and matter. IU17–19 use the absolute level of
+the original H.1 output to test the constant. IU20–25 apply the A67
+measured return and IS20 heat estimate on the same matched schedules.
+Only the requested one-sided comparison enters the forward argument.
+The primary history price beyond these terms, admission and actual
+stationarity of the central schedule, calibration of the level, all
+independent equations and reverse recovery remain open. GR_closed=false.
