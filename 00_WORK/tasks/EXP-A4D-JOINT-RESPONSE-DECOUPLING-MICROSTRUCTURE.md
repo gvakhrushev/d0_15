@@ -21,6 +21,19 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+[IN1–43](../../02_REGISTRY/research/D0_GR_ABSOLUTE_COMPARISON_RU.md)
+separate a common question about delivered memory from a question
+about its manufacture. On the original growing clock shortest equal
+preparations allow arbitrary signs of finitely many complete operator
+contrasts. A one-letter input intervention fixes the full operator
+on that minimal class. For the physical application determine which
+interventions survive on the same admitted history. Transfer the
+short clock returns and their variations up to the precision in IN41,
+together with the actual root return, old history and full residual.
+Use the positive gain and physical right lift of the selected map.
+IN19 bounds the separate typical-record hypothesis. The independent
+queries in IN36 are not identified with the 42 field variations.
+
 Use [IM1–22](../../02_REGISTRY/research/D0_GR_COMMON_SCALE_RU.md)
 to separate an operational scale from the absolute cost of building
 the history. A fixed two-line count gives the worst-case deadline for

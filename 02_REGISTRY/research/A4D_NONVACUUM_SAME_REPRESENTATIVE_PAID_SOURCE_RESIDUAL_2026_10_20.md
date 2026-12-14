@@ -195114,3 +195114,33 @@ conditional price contrast from the absolute mass of the remaining
 outcomes. The latter still contains common field-dependent payments.
 The physical choice of process and price, the normalized full residual
 and both directions of refinement remain open. GR_closed=false.
+
+### 7ic.24. Which part of manufacture must a common future question see?
+
+[Proof and scope IN1–43](D0_GR_ABSOLUTE_COMPARISON_RU.md) ·
+[Regression checks](sources/d0_gr_2026-11-18/followups/2026-12-14/check_absolute_comparison.py) ·
+[Input 0004d0c5](https://github.com/gvakhrushev/d0_15/commit/0004d0c50463778f2022101bf0ea29251f9bb869)
+
+A tagged common question controls every available distinction on a
+finite-rank family under independent choice and retention. For a
+stationary set of full recorded histories, IN7–19 remove arbitrary
+common first slopes of the normalization without a hidden independence
+premise. Applied to the recorded material in A90, this requirement can
+exclude typical histories even at cancellation of the mean field source.
+Book03 stationarity of the entire operator does not impose this extra law.
+
+Use the earlier heat walk in a bounded signed response for the complete
+two-grade heat and the nonscalar return determinant. IN24 has a constant
+positive conversion at fixed size. Access to those clock columns matters.
+IN26–36 give equal shortest G/CX preparations with identical outputs and
+proper returns, yet independently variable signs of any finite number of
+full Book03 action contrasts. The proof retains every thermal mode on
+the genuine growing clock and permits an arbitrary common past.
+
+IN42 fixes the entire operation on this shortest class with one input
+intervention per question. IN43 suffices on a recent addressed suffix
+under the specified access. IN38–41 bound the remaining thermal error
+even in the presence of common nonzero short returns. These queries are
+not the gravitational coordinates. Physical access, the normalized
+full-price comparison, internal equations and two-way refinement remain
+open. GR_closed=false.
