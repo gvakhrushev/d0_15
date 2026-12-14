@@ -1,0 +1,119 @@
+{
+ "status": "PASS_GATE_S5_STEPS34_PROTOTYPE_MEASUREMENT",
+ "claim_scope": "Candidate/DRAFT prototype: first numerical measurement of DJ_F on the ten metric tangents against the exact gate target (6). No Delta_N identification, no GR closure, no scientific acceptance asserted.",
+ "carrier": "structural full16 (metric-4 x roles-4), rank-8 moving split",
+ "heat_constants": {
+  "L": 4,
+  "beta": "log(2)/32",
+  "pack_C_owned": [
+   -21.333333333333332,
+   14.222222222222221,
+   14.222222222222221,
+   14.222222222222221,
+   21.333333333333332,
+   14.222222222222221,
+   14.222222222222221,
+   21.333333333333332,
+   14.222222222222221,
+   21.333333333333332
+  ]
+ },
+ "measurements": [
+  {
+   "tangent": "H_00",
+   "heat_source_exact": -21.333333333333332,
+   "DJ_F_moving_split": -0.8758201372268865,
+   "DJ_F_target_gate6": 21.333333333333332,
+   "total_source": -22.209153470560217,
+   "DJ_F_golden_control": -0.0,
+   "gap_from_gate_target": -22.209153470560217
+  },
+  {
+   "tangent": "H_01",
+   "heat_source_exact": 14.222222222222221,
+   "DJ_F_moving_split": -0.09051823547275388,
+   "DJ_F_target_gate6": -14.222222222222221,
+   "total_source": 14.131703986749468,
+   "DJ_F_golden_control": -0.0,
+   "gap_from_gate_target": 14.131703986749468
+  },
+  {
+   "tangent": "H_02",
+   "heat_source_exact": 14.222222222222221,
+   "DJ_F_moving_split": 6.736380701245067e-18,
+   "DJ_F_target_gate6": -14.222222222222221,
+   "total_source": 14.222222222222221,
+   "DJ_F_golden_control": 0.0,
+   "gap_from_gate_target": 14.222222222222221
+  },
+  {
+   "tangent": "H_03",
+   "heat_source_exact": 14.222222222222221,
+   "DJ_F_moving_split": -1.2540665011511038e-18,
+   "DJ_F_target_gate6": -14.222222222222221,
+   "total_source": 14.222222222222221,
+   "DJ_F_golden_control": -0.0,
+   "gap_from_gate_target": 14.222222222222221
+  },
+  {
+   "tangent": "H_11",
+   "heat_source_exact": 21.333333333333332,
+   "DJ_F_moving_split": -0.6321220145283188,
+   "DJ_F_target_gate6": -21.333333333333332,
+   "total_source": 20.701211318805015,
+   "DJ_F_golden_control": -0.0,
+   "gap_from_gate_target": 20.701211318805015
+  },
+  {
+   "tangent": "H_12",
+   "heat_source_exact": 14.222222222222221,
+   "DJ_F_moving_split": 1.1702127230186955e-18,
+   "DJ_F_target_gate6": -14.222222222222221,
+   "total_source": 14.222222222222221,
+   "DJ_F_golden_control": 0.0,
+   "gap_from_gate_target": 14.222222222222221
+  },
+  {
+   "tangent": "H_13",
+   "heat_source_exact": 14.222222222222221,
+   "DJ_F_moving_split": -5.8947665494569325e-18,
+   "DJ_F_target_gate6": -14.222222222222221,
+   "total_source": 14.222222222222221,
+   "DJ_F_golden_control": -0.0,
+   "gap_from_gate_target": 14.222222222222221
+  },
+  {
+   "tangent": "H_22",
+   "heat_source_exact": 21.333333333333332,
+   "DJ_F_moving_split": 0.8779850004623672,
+   "DJ_F_target_gate6": -21.333333333333332,
+   "total_source": 22.2113183337957,
+   "DJ_F_golden_control": 0.0,
+   "gap_from_gate_target": 22.2113183337957
+  },
+  {
+   "tangent": "H_23",
+   "heat_source_exact": 14.222222222222221,
+   "DJ_F_moving_split": -0.021689156843438584,
+   "DJ_F_target_gate6": -14.222222222222221,
+   "total_source": 14.200533065378783,
+   "DJ_F_golden_control": -0.0,
+   "gap_from_gate_target": 14.200533065378783
+  },
+  {
+   "tangent": "H_33",
+   "heat_source_exact": 21.333333333333332,
+   "DJ_F_moving_split": 0.7682915506761053,
+   "DJ_F_target_gate6": -21.333333333333332,
+   "total_source": 22.10162488400944,
+   "DJ_F_golden_control": 0.0,
+   "gap_from_gate_target": 22.10162488400944
+  }
+ ],
+ "gate6_H01_check": {
+  "DJ_F_measured": -0.09051823547275388,
+  "DJ_F_required": -14.222222222222221,
+  "satisfied": false
+ },
+ "GR_closed": false
+}
