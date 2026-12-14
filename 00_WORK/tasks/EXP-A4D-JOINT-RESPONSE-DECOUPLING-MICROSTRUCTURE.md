@@ -21,12 +21,14 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
-[IW1–33](../../02_REGISTRY/research/D0_GR_RETAINED_INPUT_RU.md)
+[IW1–42](../../02_REGISTRY/research/D0_GR_RETAINED_INPUT_RU.md)
 give a field test on the regular H.1 chart with a single earlier witness.
 For the native realization, use IW31 on the actual state after the two
 orders and before the late choice. Check both moments in IW32 with the
 physical gain and norm. Prove whether a joint stationary history must
-preserve the original comparison in IW33. In reverse, keep all independent
+preserve the original comparison in IW33. IW34–42 reduce the retained
+report to a single order bit even with coherent archive access.
+In reverse, keep all independent
 rows of the primary price on the same paid history. The test replaces the
 HY24 per-outcome stationarity premise only in the verification implication.
 The [Lean proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-14/RetainedInput.lean)

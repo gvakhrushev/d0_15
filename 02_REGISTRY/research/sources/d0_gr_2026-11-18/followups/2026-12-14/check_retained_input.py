@@ -1,10 +1,10 @@
-"""IW1–33. Finite tests of the blind input and two orders of H.1 reports.
+"""IW1–42. Finite tests of the blind input and two orders of H.1 reports.
 
 The NPS2 test uses a small real event bank and the actual pointer and tail.
 It does not implement the refining metric table or assume a price for it.
 """
 from itertools import product
-from math import exp, expm1, log1p, sqrt
+from math import acos, asin, comb, cos, exp, expm1, log1p, pi, sin, sqrt
 from pathlib import Path
 
 import numpy as np
@@ -203,6 +203,56 @@ def late_choice():
     print("IW30–33 one common state, sharp bound, signed count and late choice OK")
 
 
+def archived_bit():
+    def binom(n, q):
+        return np.array([comb(n, j)*q**j*(1-q)**(n-j) for j in range(n+1)])
+
+    for M in (1, 2, 3, 16, 75):
+        for q0, q1 in ((p*p, p), (.42, .42), (.413, .4105), (.55, .4)):
+            lower, upper = binom(M, q0), binom(M, q1)
+            joint = np.outer(upper, lower)
+            x1, x0 = np.tril(joint).sum(), np.triu(joint).sum()
+            mu = x1-x0
+            close(mu, np.sign(q1-q0)*np.abs(joint-joint.T).sum()/2, "IW35")
+            scale = sqrt(M)*abs(q1-q0)
+            need(3*min(scale, p)/32 <= abs(mu)+1.e-12 <= min(1, scale/p)+2.e-12, "IW36")
+            grad = upper*(np.arange(M+1)-M*q1)/(q1*(1-q1))
+            diff = np.outer(grad, lower)
+            slope = np.tril(diff, -1).sum()-np.triu(diff, 1).sum()
+            close(slope, M*binom(M-1, q1)@(lower[:-1]+lower[1:]), "IW37")
+
+    # A biased tie can move the optimum to either boundary.
+    H = np.array([[1., 1.], [1., -1.]])/sqrt(2)
+    for left, right in ((0., 1.), (.001, .06), (.94, .999), (.26, .74),
+                        (.5, .5), (.33, .817)):
+        lo, hi = asin(sqrt(left)), asin(sqrt(right))
+        emin = (1-cos(hi-lo))/2
+        need((right-left)**2/4 <= emin+1.e-12 <= (right-left)/2+2.e-12, "IW42")
+        for e in (0., .0002, .02, .16, .5):
+            eta = acos(1-2*e)
+            if eta >= hi-lo:
+                t, u, delta = lo, hi, 0.
+            else:
+                t = max(lo, min(hi-eta, pi/4-eta/2))
+                u = t+eta
+                delta = (right-left-sin(eta)*sin(2*t+eta))/2
+            amp = np.array([[sin(t), sin(u)], [cos(t), cos(u)]])
+            close(np.sum(amp**2, axis=0), 1., "IW40 complete")
+            close(np.abs(amp[0]**2-[left, right]).sum()/2, delta, "IW41 TV")
+            err = sum(np.sum((H@np.diag(row)@H)[(0, 1), (1, 0)]**2)
+                      for row in amp)/2
+            close(err, min(e, emin), "IW39 attainable")
+            if e == 0:
+                close(delta, (right-left)/2, "IW41 perfect agreement")
+            # Search the whole feasible region in one variable. For fixed
+            # angle t, the closest second angle is the projection of hi.
+            grid = np.linspace(0, pi/2, 20001)
+            other = np.clip(hi, grid-eta, grid+eta)
+            best = np.min(abs(np.sin(grid)**2-left)+abs(np.sin(other)**2-right))/2
+            need(delta-1.e-12 <= best <= delta+1.e-4, "IW41 independent minimum")
+    print("IW34–42 one-bit interference, tie bias and attainable frontier OK")
+
+
 def refine():
     for D in (0., -.43, .83):
         a0 = .45
@@ -231,4 +281,5 @@ if __name__ == "__main__":
     hostile()
     pairs()
     late_choice()
+    archived_bit()
     refine()

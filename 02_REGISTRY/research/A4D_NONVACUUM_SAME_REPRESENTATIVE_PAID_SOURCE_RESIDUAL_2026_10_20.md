@@ -195402,3 +195402,14 @@ whether joint stationary histories preserve this correlation, including
 the actual paid comparison and clock, and whether the reverse construction
 solves all independent price equations. Do not impose preservation as an
 off-shell admission filter. The §7fu correction stands. GR_closed=false.
+
+[IW34–42](D0_GR_RETAINED_INPUT_RU.md#L319-L399) at input
+[b27eb459](https://github.com/gvakhrushev/d0_15/commit/b27eb459b27ea12e2fc3e7f3d9927dc401d39edf)
+remove the need for a decohered full transcript in the forward test.
+Even with coherent access to the entire archive of the second line,
+a single simultaneously available order bit suffices. IW36 gives a
+uniform two-sided bound at the physical gain. IW41 solves the exact
+law-distortion problem including biased ties for a fully accessible
+isometric encoding. The individual identity of every microhistory
+is a stronger requirement. Book06 §06.24 alone allows alternative
+readbacks and does not entail their simultaneous availability.
