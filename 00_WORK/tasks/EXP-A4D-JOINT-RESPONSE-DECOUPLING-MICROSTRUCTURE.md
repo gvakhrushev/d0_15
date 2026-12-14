@@ -21,6 +21,17 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+[IO1–60](../../02_REGISTRY/research/D0_GR_PHYSICAL_HANDOFF_RU.md)
+consume IN41 on the growing NPS2 clock. IO51–56 separate the actual
+conditional records from the absolute return and extend the local source
+estimate to the age of the pointer under the stated support condition.
+On the same preparation and physical comparison space, establish IO36
+for one realization with its full positive gain and actual right lift.
+Control IO35 for the others and retain every independent IO30 equation.
+The finite algebraic choice law excluded by IO42–47 cannot supply this
+step. Neither a new spectral search nor a measurement of changes in
+conditional odds can determine the remaining common field source.
+
 [IN1–43](../../02_REGISTRY/research/D0_GR_ABSOLUTE_COMPARISON_RU.md)
 separate a common question about delivered memory from a question
 about its manufacture. On the original growing clock shortest equal

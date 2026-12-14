@@ -195144,3 +195144,42 @@ even in the presence of common nonzero short returns. These queries are
 not the gravitational coordinates. Physical access, the normalized
 full-price comparison, internal equations and two-way refinement remain
 open. GR_closed=false.
+
+### 7ic.25. What a common future comparison must retain on the physical clock
+
+14 December 2026. Same #334 constitutive execution, native realization
+and final composition. [Input e3a5e34b](https://github.com/gvakhrushev/d0_15/commit/e3a5e34bc400dd7e8245325c9d80e8a81f503e02).
+[Proof and application IO1–60](D0_GR_PHYSICAL_HANDOFF_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_physical_handoff.py).
+
+On the actual G1–14 clock postponing an unused birth past a disjoint
+square operation strictly decreases H with identical J. The sign is
+uniform in the common prefix and suffix. Fixed NPS2 places both births
+before the bank. An alternative schedule needs its own admission.
+IO8–13 separate the prepared support and the short return sector,
+including a paid native implementation of independent angular probes.
+
+IO21–25 exhibit k shortest preparations on a fixed birth layout with
+identical delivered state. Equal-capacity future price comparisons still
+distinguish all k last addresses. IO42–47 use the existing heat ratio
+criterion on products of four traces. The cross odds of an exact choice
+proportional to the full PS1 masses are transcendental even with arbitrary
+common factors per row and column. This excludes a fixed finite algebraic
+controller for that law, including unbounded attempts and nontermination.
+
+On the single matched NPS2, the first output moment distinguishing the
+two conditional record weights is at the pointer birth age. IO54 gives
+a strict upward bias for the normalized local Gibbs share of 10 over the
+actual probability throughout the informative interval. IO56 still gives
+factorial source control on the indicated directions even with a final
+three-call tail. It uses all terminal outcomes and the absolute J.
+
+IO57–60 apply the one-layer causal bound to the earliest joint answer.
+Attainability would calibrate distance by two comparison deadlines.
+The existence of a physical saturating signal is separate.
+
+IO35–41 require one full physical source comparison and a mixed bound
+over other implementations, with the complete internal equations and
+actual positive calibration. Conditional odds lose the common field
+charge. The physical selection of the continuation, absolute Cost−Info
+transfer and both physical limits remain open. GR_closed=false.
