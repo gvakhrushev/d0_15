@@ -1,0 +1,92 @@
+{
+  "GR_closed": false,
+  "calibration": {
+    "A90_A91_step": [
+      ".00081089",
+      ".00081090"
+    ],
+    "fine_sqrt_odds_unmodified": [
+      ".99631368070",
+      ".99631368071"
+    ],
+    "finite_min_odds_at_error_0.11": [
+      ".99763",
+      ".99765"
+    ],
+    "finite_relative_error_strictly_greater_than": "0.11",
+    "independent_background_reweighting_odds_strict_upper": ".997",
+    "mu": [
+      [
+        ".32462582583",
+        ".32462582584"
+      ],
+      [
+        ".32465818260",
+        ".32465818261"
+      ]
+    ],
+    "quadratic_discriminant": [
+      "-6.14e-7",
+      "-6.13e-7"
+    ],
+    "registered_CQ_odd_contrast_matches": true,
+    "required_joint_correction_factor_lower": "1.00286",
+    "required_odds_ratio": [
+      ".99985243125",
+      ".99985243126"
+    ],
+    "sharp_first_order_min_relative_error": [
+      "0.1122801224",
+      "0.1122801225"
+    ],
+    "symmetric_terminal_sqrt_contrast": 0,
+    "two_original_profiles_suffice_with_free_gains": false
+  },
+  "owner": "ff0c9804c409138b7769f81166c7487238460545",
+  "physical_valuation_selected": false,
+  "pilot": "e9cb61f5be6c67919282c2392d57d5ca57f393dc",
+  "tables_AA_BB_AB": [
+    {
+      "R": [
+        "16/25",
+        "-12/25"
+      ],
+      "dark_slots": 499712,
+      "padding_squares": [
+        22760,
+        88,
+        0,
+        0
+      ],
+      "work_zero": "625/32768"
+    },
+    {
+      "R": [
+        "1/2",
+        "-3/8"
+      ],
+      "dark_slots": 499712,
+      "padding_squares": [
+        22676,
+        308,
+        24,
+        24
+      ],
+      "work_zero": "625/32768"
+    },
+    {
+      "R": [
+        "16/25",
+        "-3/8"
+      ],
+      "dark_slots": 499712,
+      "padding_squares": [
+        22724,
+        256,
+        224,
+        32
+      ],
+      "work_zero": "625/32768"
+    }
+  ]
+}

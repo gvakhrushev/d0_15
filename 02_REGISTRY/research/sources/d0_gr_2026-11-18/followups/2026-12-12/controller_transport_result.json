@@ -1,0 +1,29 @@
+{
+  "1_to_39": {
+    "classical_gap_gt": ".00028",
+    "event_advantage_gt": ".00024",
+    "local_bias": 4,
+    "local_event_advantage_slope_gt": ".020",
+    "zero_weight": "2/5"
+  },
+  "39_to_1": {
+    "classical_gap_gt": ".0089",
+    "event_advantage_gt": ".00719",
+    "local_bias": 0,
+    "local_event_advantage_slope_gt": ".255",
+    "zero_weight": "1/2"
+  },
+  "GR_closed": false,
+  "full_rank": 64,
+  "input": "57322c1cc6b7be3f4d0bcad678543b05d4057f57",
+  "one_column_rejected": true,
+  "spectral_F": [
+    "3.66310e-13",
+    "3.66312e-13"
+  ],
+  "spectral_F_without_turn": [
+    "-7.63560e-14",
+    "-7.63556e-14"
+  ],
+  "wedge_gt": "1.42e-13"
+}

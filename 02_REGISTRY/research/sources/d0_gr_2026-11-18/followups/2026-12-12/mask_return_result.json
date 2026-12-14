@@ -1,0 +1,20 @@
+{
+  "GR_closed": false,
+  "draft_input": "33a4afe47b1714eed9c7e80524dc25725d1e4530",
+  "mixed_monomial": {
+    "archive_bits_needed": 2,
+    "common_dimension": 4,
+    "determinant_of_four_residual_vectors": [
+      "0.03522497739853464",
+      "0.03522497739853467"
+    ],
+    "fixed_single_input_rank": 2
+  },
+  "phase_and_two_block_gram": true,
+  "word_per_block": {
+    "CX": 23,
+    "SourceI": 5,
+    "all_columns": 64,
+    "extra_births": 0
+  }
+}

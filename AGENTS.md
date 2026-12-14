@@ -7,6 +7,8 @@ Default base: `main`
 This file is the cold-start contract for any new AI agent, researcher, worker, or
 automation process entering the repository without prior chat context.
 
+For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) in [Draft PR #334](https://github.com/gvakhrushev/d0_15/pull/334). Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
+
 **Parallel D0 → GR pilot.** Before claiming a Directed or Open investigation, read the
 [shared assignments and results](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
 and [agent instructions](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/AGENT_START_RU.md).
@@ -14,7 +16,32 @@ The pilot's shared reservations, partial results, negative results, and replayab
 checks are maintained in `main`. From the pilot directory, `python3 -B pilot_status.py --find "search terms"`
 reads the published `main` snapshot and links related results at one Git revision.
 
-**Current scientific focus (22 October):** read and apply
+## Find the relevant result before starting
+
+Start with the [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md).
+It connects M1, the verification kernel, theory transfer, Book 03, the
+[physical application](02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md)
+and the [assembly](02_REGISTRY/gr_assembly/VIEW.md). The physical binding in
+[condition C](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md#c-что-именно-склеиваем)
+remains open. Keep `GR_closed=false` until the full contract is met.
+
+Use the relevant lookup from the repository root. Replace the example ID or
+phrase. Follow the original evidence and corrections before reusing a result.
+
+```sh
+python3 -B tools/research_find.py IW34 --json
+python3 -B tools/research_find.py '§7fu' --limit 1
+python3 -B tools/research_find.py --graph D0-SCENE-001 --depth 2
+python3 -B tools/gr_assembly.py why positive_gr
+python3 -B tools/gr_assembly.py attempts source
+```
+
+The formula search reads local GR notes. The graph follows conceptual
+presuppositions only. Verify theorem hypotheses in the cited source and
+check the assembly for accepted applications. Missing matches establish
+nothing about the rest of the corpus.
+
+**Source composition.** Read and apply
 [source composition first: backward search and forward proof](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#source-composition-first-backward-search-and-forward-proof).
 Start from the owned nonlinear GR solution; identify the one physical
 operation, full-source term or transport that makes it applicable to an actual
@@ -28,142 +55,24 @@ existing result or remove a named premise; no renewed geometry/certificate
 campaign without a changed mathematical input. Conditional parallel work and
 the existing scientific owners remain available.
 
-## 22 October 2026: ORIGINAL 0/10 paid-code full42 root — current strengthened physical-source gate
+**Required scientific reading by topic.** The
+[GR instructions and source conventions](02_REGISTRY/research/D0_GR_AGENT_REFERENCES.md)
+remain part of this contract. Read the applicable sections before working
+on the corresponding question.
 
-Read the [new strict UNPADDED all42 source-robustness theorem](02_REGISTRY/research/A4D_ORIGINAL_UNPADDED_0_10_FULL42_SOURCE_ROBUSTNESS_2026_10_22.md) and the [original frozen 0/10 code certificate](02_REGISTRY/research/sources/d0_original_unpadded42_2026-10-22/RESULT.json) BEFORE another finite gravity root search. Stronger than the older equal-width/padded root: the ORIGINAL self-delimiting physical report outcomes 0 and 10 have costs 1 and 2, and their expected Cost 1+click is ALREADY in the configured full N1 CQ source. The original unrestricted six-face 16 coframe+24 SO(1,3) links+2 real CAR gradients have a STRICT EXACT nonflat stationary root with a fixed two-cell rational collar. Its certified full42 Hessian is invertible but INDEFINITE; it is not a prospective unrestricted minimum.
-
-For THAT SAME unpadded full42 chart, a new exact mathematical source-consumption theorem applies to any genuinely selected additional continuous full42 first-source whose sup-norm is <=1e-22 on B_infty(z0,1e-20): all42 stationary equations still have an exact root. Its distance from the unpadded root is <6.090e-21; source Lipschitz <=0.01 gives uniqueness. This does NOT prove the original Book03 HJR/clock/oldRIGHT/preparation/Info/work source is small or has been computed. Never count the native 0/10 reporter charge twice. If the extra source is genuinely C2 and has Hessian norm <=0.01, two opposite coframe Hessian signs survive, so this root remains a saddle. The older padded 3e-22 source theorem is a DIFFERENT configured price. Do not interchange either tolerance or its chart.
-
-**Next native challenge:** compute the true complete same-execution 42-covector Book03 residual in the unpadded original chart, with actual source normalization, original input/field writer, stopping language, every time/abort/oldRIGHT/quantum-work/cost term and independent upstream field/preparation variations. The new [stopped full128 quantum-price source](02_REGISTRY/research/A4D_NATIVE_STOPPED_QUANTUM_PRICE_AND_SOURCE_2026_10_22.md) has a real terminal DATA-return/relative-entropy formula, but it is a DIFFERENT execution until the physical map is proved. A rank42 mathematical field variation or a valid field-output readout is not a compulsory native writer. Do not revive the pure-boost obstruction as a no-go for the certified unrestricted root. GR_closed=false.
-
-
-## 22 October 2026: strongest finite nonvacuum root and exact source-continuation interface
-
-**Read these BEFORE proposing another geometric root search:**
-- [Original strict interval full42 rank-two configured N1 CQ root](02_REGISTRY/research/A4D_FULL42_RIGOROUS_INTERVAL_NONFLAT_N1_ROOT_2026_10_22.md), with its actual [original certificate receipt](02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/RESULT.json). On ONE specified two-cell rational collar at h≈0.18380152465817945 and original uniform positive two-cell PF, the complete 16+24+2 independent finite CQ first-source has a genuine exact nonflat rank-two stationary root, certified by Banach/interval arithmetic. It is an indefinite saddle, not a prospective field minimum. A separate h=1/4 strict interval certificate also exists. Neither is a physical compulsory Book03/whole-HJR theorem or mesh-uniform GR limit.
-- [NEW exact analytic open-family and complete 42-Euler source recovery](02_REGISTRY/research/A4D_EXACT_FULL42_OPEN_PF_COLLAR_BRANCH_AND_CONTINUOUS_BOOK_RESIDUAL_2026_10_22.md). The certified nondegenerate full42 Hessian forces an analytic local family of exact roots under nearby positive PF weights, fixed collars and finite h. It also supplies a quantified 42-COMPONENT continuous-source Brouwer gate: on the pinned short rational collar, any genuinely selected additional full42 first source bounded by 3e-22 on B_infty(z0,2e-20) leaves an exact stationary zero; Lipschitz bound 1e-3 yields uniqueness. The actual compulsory Book03 residual is NOT yet computed or known to satisfy these bounds. No assumption that 41 extra Euler components are zero or that additional Info has a C2 Hessian is needed for this bounded theorem.
-
-**Correct next physical route:** do not repeat the already certified N1 short-collar 42-root or old 42→12 pure-boost rank scans. Pull the ACTUAL originally defined Book03 §03.25 operator bootstrap, heat Hodge Delta_N(V), return/cut F_N(V) and original oldRIGHT/preparation/clock/controller/Info/work into the SAME admitted 42-field/independent-upstream execution. Evaluate its FULL source minus the configured CQ source with the true normalization and its independent initial-state/field-writer equations. Use the explicit full42 budget if actually justified; otherwise identify the concrete non-small component and address it without changing the action. Finite mathematical stationary roots ≠ native physical D0 action selection, minimum, generic Lorentzian GR or h→0 refinement. Preserve GR_closed=false.
-
-## PRIMARY scientific route for every GR agent — exact positive nonvacuum recovery
-
-Read the [primary nonlinear GR proof case](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-**before** proposing further gravity research, dispatch or new certificates.
-It combines the original fully varied finite 40-row Cartan/Palatini equations,
-the configured Golden-J2 CAR material source and an explicit
-infinite-dimensional family of NONVACUUM Einstein-null-scalar solutions.
-For one fixed curved continuum metric, all 16 coframe, 24 proper-Lorentz
-link and two matter Euler equations vanish EXACTLY on every refining
-mesh; the chronological CAR source is generated by real midpoint
-differences and has O(h²) matter recovery.
-
-**New finite solver contract (22 October 2026):** consume the [exact original temporal Gauss / Wilson-collar synthesis](02_REGISTRY/research/A4D_NATIVE_TEMPORAL_GAUSS_PROPAGATION_AND_WILSON_COLLAR_2026_10_22.md). Local SO+(1,3) covariance of the ORIGINAL all-six-face G2STAR plus TWO real CAR and the SAME nonlinear N=1 CQ source gives a finite Noether law transporting six temporal-link Euler constraints. On full free stencils, 16 coframe +18 spatial links +2 scalar Euler sources (36 components) together with SIX TRUE initial Gauss constraints imply the remaining six temporal-link rows along every time column; this does NOT provide an inverse or exact field root. For temporal gauge U0=I with BOTH endpoint frames fixed, the ordered temporal Wilson line MUST equal identity. Do not erase this holonomy or use an incompatible two-ended collar. In temporal gauge a per-slice O(h) source can accumulate to O(1) Gauss drift over O(1/h) steps: demand an actual time-summed residual norm. This result consumes the old local Lorentz quotient, NOT a selected Book03/clock/field-writer map. GR_closed=false.\n\n**Global-equation-class shortcut (read after positive case):**
-[Two-witness VSI + Lovelock synthesis](02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md)
-proves that the exact sourced/flat Brinkmann witnesses determine the
-entire Einstein equation class **IF** one selected native Euler source
-is metric-only, local-diffeomorphism natural, off-shell conserved,
-symmetric and genuinely second-order. Its exact R² counterexample shows
-why those properties cannot be inferred from agreement on this
-infinite-dimensional solution family alone. The entire pp-wave family
-is VSI: polynomial scalar curvature readout cannot distinguish its
-nonflat Weyl waves; use native relational/holonomy observations.
-**Make source order, metric-only descent, full observer/grid erasure
-and actual matter/clock selection the priority proof**, not another
-micro-curvature expansion. Do not report the conditional implication
-as physical D0 selection or completed GR.
-
-**New strongest CONDITIONAL universality shortcut:** first consume
-[Golden single-step Einstein rigidity and condensed metric/source descent](02_REGISTRY/research/A4D_GOLDEN_DISCRETE_BLOWUP_CONDENSED_GR_2026_10_20.md).
-ONE selected metric-only, locally Diff-natural, off-shell conserved
-gravitational source differentiable at flat fields, with ONE actual
-physical metric step `E[phi² g]=E[g]`, must equal `aG` for every
-Lorentz metric in the common chart. The `phi^(-n)` normal-coordinate
-blow-up proves this **without assuming second differential order or
-continuous scale invariance**. More powerfully, one full selected local
-Diff-invariant action with `I[phi² g]=phi² I[g]+constant/boundary`
-provides scale-weight and off-shell Ward automatically via Noether.
-
-**Mandatory anti-shortcut:** an internal Bratteli scale ratio
-`Lambda_(n+1)/Lambda_n=phi` is *not* a physical metric rescaling;
-condensed/profinite naturality alone does not select the native heat
-source or physical frame/clock. The earlier bare-HJR scale calculation
-uses shrinking native inverse legs, not a fixed physical Brinkmann metric;
-its raw scale defect does not establish failure of the physical Golden law.
-Use the [corrected inverse/coframe map](02_REGISTRY/research/A4D_PAID_MOMENT_FIELD_WRITER_2026_10_21.md#121-one-field-to-operator-map-with-the-actual-density-and-matter).
-Use this Golden universality route only when the actual selected full
-Book03/oldRIGHT/CAR/controller/clock/Info/work execution supplies its
-physical metric descent, smoothness, open-Diff coverage and Golden weight
-law. Preserve the prior J² Lovelock route with its own hypotheses as an
-independent alternative. Neither sufficient route adds a universal prerequisite
-to the first faithful curved realization. Full GR still requires its declared
-physical realization, dynamics and refinement obligations.
-
-**Default work:** keep this exact solution carrier and reproduce its
-actual geometry/readout/source maps; establish the ONE missing
-same-execution native Cost−Info/Book03/preparation/clock/controller/work
-selection and compatible matter/refinement. If a candidate fails
-same-source compatibility, state its precise scope. Do not start another
-rank scan, isolated geometric Taylor coefficient, or independent
-research task unless it removes an explicit parent premise that this
-positive solution requires. Generic D0 verification and TheoryTransfer
-owners are already accepted: reuse rather than reprove them.
-
-The [whole-family CAR/Book/causal composition](02_REGISTRY/research/A4D_CAUSAL_BOOK_SOURCE_TO_EXACT_GR_SYNTHESIS_2026_10_20.md)
-now supplies the geometric reporting first source on every 16+24 direction,
-its full-address input-preparation cancellation and causal-state elimination.
-Reuse these exact maps. The next native application is the complete absolute
-Book amplitude/Info/work effect and actual primitive admission, with every
-residual and genuine upstream preparation source retained. A normalized
-readout, a cost marker, a relative statistic and a full physical price are
-different objects until the same-execution binding is proved. Do not assign
-Info from a desired output law or freeze an independently selectable blank.
-
-This is a first **mathematical physical example**, not a claim that
-D0 necessarily selects the configured Golden-J2 action. The original
-full H+J+R, `positive_gr`, generic GR and raw216 remain open.
-Continue existing research owner [#334](https://github.com/gvakhrushev/d0_15/pull/334)
-without duplicating or retiring it. Main contains the proof as a
-research intake, not an independently accepted physical GR claim.
-
-The [same-carrier field-minimum exclusion](02_REGISTRY/research/A4D_NATIVE_JOINT_FIELD_MINIMUM_EXCLUSION_2026_10_20.md)
-now changes the prospective application: the configured source-preserving
-stopped price has no full-open-field minimum at this primary family.
-The genuine implementation optimum exists even at nearby non-Einstein
-fields. Preserve both results. The next bridge is the actual same-initial
-reachable field-and-price graph or a native stationary/constraint law;
-another source-neutral completion or a restriction chosen to enforce
-Einstein does not supply it. This is scoped research, not physical closure.
-
-## Use the global composition before selecting the next native application
-
-The [global result composition](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md)
-now gives the shared parent argument and consumers for fifteen result
-families and all eighteen preserved leads. Use its quantitative five/nine-site
-operational geometry inverse, original Julia all-jet density readout,
-complete compiler/clock price and conditional field-writer image together.
-Keep observation, ambient geometric differentiation and admitted field
-writing distinct. Preserve the actual error norm and full ambient covector;
-neutrality only along the primary family is not whole-source neutrality.
-
-For the prospective/Julia realization route, the next application is the
-actual joint solder/pairing/link step and its full price, or an independently
-derived native stationary/constraint law, together with the same-prefix
-two-ending Julia/prospective valuation test. Other justified native source
-routes retain their own proved inputs and need not establish this experiment.
-The Julia test needs equal continuation partition weights, not only equal
-minimum continuation prices. Test the actual complete valuation against
-the displayed compiler-occupation and repeat-cost source differences.
-Do not replace those maps by a fresh geometric root search or normalize
-away the absolute Book anchor. Reuse the existing #334 owner and shared
-CONTROL intake; the packet is scoped research, not physical GR closure.
-
-## MANDATORY TRIZ / Golden-Beatty native source checkpoint (20 October 2026)
-
-**Every agent touching physical GR selection, Book03 full Cost−Info, native residual `R`, prospective futures, phi/Beatty, references or full128 first-source MUST READ** the [shared TRIZ/phi exact integration handoff](02_REGISTRY/research/D0_TRIZ_PHI_AGENT_HANDOFF_2026_10_20.md) **after the primary positive GR case**. The bounded science proofs and exact checker live in **existing Draft PR [#334](https://github.com/gvakhrushev/d0_15/pull/334)**; this entry is routing, not a new theorem or task.
-
-The ORIGINAL feedback `J=-128 Tr log(I-z+zB^m)` has an exact positive loop-void/Poisson **mathematical** representation. Comparing TWO co-transported equally priced references algebraically cancels flat UV pressure while retaining the mixed coframe–Lorentz source. No physical mandatory paired programme, Info/work payment, or Einstein-source coefficient is thereby selected; do **not** add a hand-fitted negative counterterm or promote `GR_closed`.
-
-**Strict phi proposal checkpoint:** the owned residual `R=sum_omega xi_omega K_omega†K_omega` is an OPERATOR on an ACTUAL complete paid tape. The existing K913 prospective law gives no canonical Beatty numbering of alternative histories, and the neutral fixed-horizon `p^n` cancels. The one currently fully priced two-round full128 port-only control gives `xi=b1*b2` and **strictly positive** flat residual; a positive uncentered Beatty mean **cannot** equal a matched cocycle that is zero on the diagonal. Thus the literal proposed equation is FAIL/UNDEFINED, not an accepted φ-selection proof. The corrected scoped hypothesis is a **paired relative residual over canonically derived, actually paid return TIMES**, with all source jets and original stopping/clock/Info retained. Do not infer minimal discrepancy at every finite N solely from φ's golden continued fraction. No extra census, task or new selector before the same-programme finite test.
+- Before proposing gravity research, dispatch or certificates, read the
+  [primary positive GR case](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md).
+  For physical selection, Book03 Cost−Info, residuals, prospective futures,
+  φ/Beatty, references or full128 sources, then read the
+  [TRIZ/φ handoff](02_REGISTRY/research/D0_TRIZ_PHI_AGENT_HANDOFF_2026_10_20.md).
+- Before selecting a native application use the
+  [global composition](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md)
+  and its existing consumer. Preserve every independent equation and the actual
+  gain and norm. A minimum over implementations does not imply a field minimum.
+- For finite roots, temporal constraints, universality, scalar report reduction
+  or new physical sources, apply the [topic checks](02_REGISTRY/research/D0_GR_AGENT_REFERENCES.md#topic-checks).
+  Keep the two collar and price conventions separate. Count the original
+  0/10 reporter once. Do not reopen a scan without a changed mathematical input.
 
 ## 1. Never ask which project when a D0 task ID is provided
 
@@ -511,23 +420,3 @@ GitHub, verify its remote head and artifact blob. Preserve the source SHA and
 checker/ledger pair in checkpoint intake. The read-only history workflow exports
 published branch/tag/PR histories; its artifact has finite retention and cannot
 recover a commit that was never sent to a published ref.
-
-
-**Two-end axial-gauge improvement (22 October 2026):** The same [temporal Gauss / Wilson theorem](02_REGISTRY/research/A4D_NATIVE_TEMPORAL_GAUSS_PROPAGATION_AND_WILSON_COLLAR_2026_10_22.md) gives a positive alternative to the Wilson=I obstruction. With BOTH endpoint FRAMES fixed and W=ordered product of original U0 links, choose internal g_j=U0...U_(j−1). Then all but the last temporal links become I, while the LAST original link becomes exactly W. This is a valid exact gauge coordinate construction only when the actual boundary contract allows retyping its individual terminal link; it does not alter a separately locked link, erase W, or pay a missing Book clock. Prefer this one-link Wilson carrier to illegal all-links-identity gauge in a two-ended boundary solve.
-
-
-## Critical one-mean Book source anti-shortcut at exact off-null root (22 October 2026)
-
-**Before using any scalar averaged Golden report as a substitute for the complete native Book03 source**, read [the exact 41D critical-fiber no-go](02_REGISTRY/research/A4D_SINGLE_MEAN_REPORT_CRITICAL_MANIFOLD_NO_GO_2026_10_22.md). On the independently certified h=1/4 configured N1 full42 nonflat rank-two CQ root, the TRUE arithmetic mean of two distinct original reporter probabilities has |D29 mean|>2.68978050581795731e-14, while the original all42 CQ Hessian is nonsingular. ANY smooth price depending ONLY on this fixed one mean either has a nonzero first source at that CQ root, or a 41D manifold of nearby critical points and Hessian rank<=1 there. No smooth retuning of a lossy scalar mean reproduces the same isolated nondegenerate full42 source. Near-equal fixed positive mean weights also fail by the pinned entropy-slope ratio.
-
-This does NOT eliminate source-rich ORIGINAL Book03: actual distinct record/quantum-work channels, moving internal active cut, original clock/Hodge heat, independent branchwise Info and genuine field-writer/preparation may retain additional source. Do not deduce a compulsory Book selector from this limitation, and do not confuse the h=1/4 and h≈0.18380152 certified rational collars. GR_closed=false.
-
-
-## A source-sufficient addressed operator must RETAIN both off-null report eigenbands (22 October 2026)
-
-Before proposing a new full-Book physical source or another rank-two N1 instrument, consume [the strict two-band source interpolation](02_REGISTRY/research/A4D_TWO_BAND_NATIVE_REPORT_SPECTRAL_SOURCE_INTERPOLATION_2026_10_22.md) and [its finite statistical-cost boundary](02_REGISTRY/research/A4D_TWO_REPORT_MEAN_COLLISION_SUFFICIENCY_AND_NATIVE_COST_WALL_2026_10_22.md). The already defined TWO actual conditional Golden reporter addresses form ONE positive 2-band addressed mathematical effect E=diag(r0,r1). Its original configured reporter CQ entropy is exactly Tr h_phi(E); because r0<r1 strictly at the certified h4 full42 CQ root, two simple trace moments M1=Tr E and M2=Tr(E²)/2 reconstruct all source/higher jets. This is NOT a newly designed physical Book active cut. Compressing prematurely to mean M1/2 loses the contrast; no scalar function of that fixed mean can inherit both the same critical root and its invertible Hessian. A physically admitted Book03 Hodge heat/cut/Info/clock and real conditional quantum work source must be proved on ONE full tape before claiming the two eigenband score selected. The classical IID report decision lower wall (>2.59e14 full launches) is a scoped cost warning, not a lower bound for arbitrary coherent quantum operations. Preserve the different h4 versus h≈0.1838 collars and GR_closed=false.
-
-
-## 42 versus 1: a genuine nonlinear SECOND-JET requirement for GR-source synthesis (22 October 2026)
-
-[Original h=1/4 full42 CQ second-jet theorem](02_REGISTRY/research/A4D_OFF_NULL_FISHER_RANK1_SECOND_JET_41D_GEOMETRIC_HESSIAN_2026_10_22.md): At the rigorously certified configured nonflat full42 critical root, the TWO original coarse Bernoulli reporter first differentials are linearly dependent (rank1) by their exact stationary entropy source. Their FIRST-JET Fisher metric has rank<=1 and can NOT reproduce the strictly nonsingular configured 42-field action Hessian. The existing addressed 2-band effect E=diag(r0,r1) gives FULL reporter entropy H=Psi(Tr E,Tr E²/2); exact second chain rule forces at least RANK41 in the weighted field→report second jet alpha D² Tr E + beta D²[Tr E²/2]. This second-source form is intrinsic at the critical point (DH=0), not field-coordinate artifact. Do NOT claim physical D0→Einstein from Fisher of only two coarse probabilities, or assume source selection from tomography. The richer actual full128 conditional CAR output is NOT ruled out. Physically compulsory Book03 Hodge/Info/cut/clock/field writer and full selected source remain open, GR_closed=false.
