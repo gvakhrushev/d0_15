@@ -21,6 +21,17 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+[IP1–51](../../02_REGISTRY/research/D0_GR_VERDICT_MEMORY_RU.md)
+consume II41, IJ4, IL6 and IE3. For the two active lines identify the
+actual guaranteed verdict, the active memory bound and the cut allowing
+the reciprocal checks IP40–42. On the same execution test the independent
+key equation IP34 and the full cost changes on the four insertions IP16.
+Use IP33 only with an established positive gain, all internal reactions
+and a physical lift. If the primary absolute mass reproduces the complete
+journal, IP46–51 remove the frequency contribution. Compute the remaining
+IP49 term on the actual manufacturer with the IO35–41 tests. The new
+comparison predicate and the mean price still require physical admission.
+
 [IO1–60](../../02_REGISTRY/research/D0_GR_PHYSICAL_HANDOFF_RU.md)
 consume IN41 on the growing NPS2 clock. IO51–56 separate the actual
 conditional records from the absolute return and extend the local source

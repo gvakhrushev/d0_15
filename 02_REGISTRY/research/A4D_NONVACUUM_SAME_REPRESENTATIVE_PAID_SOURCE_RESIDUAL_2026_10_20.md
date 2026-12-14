@@ -195183,3 +195183,32 @@ over other implementations, with the complete internal equations and
 actual positive calibration. Conditional odds lose the common field
 charge. The physical selection of the continuation, absolute Cost−Info
 transfer and both physical limits remain open. GR_closed=false.
+
+### 7ic.26. What forces continuation and what the full record cannot price
+
+14 December 2026. Same #334 constitutive execution, native realization
+and final composition. [Input 33918658](https://github.com/gvakhrushev/d0_15/commit/3391865841ce4ceb6a588b6bebdb0d2482921825).
+[Proof and application IP1–51](D0_GR_VERDICT_MEMORY_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_verdict_memory.py).
+
+On II41 with confidence required on every independently auditable
+issued word, the minimum live decision dimension is 2m−1. Even a
+quantum controller attaining it must stop at the first threshold.
+IP6 gives the separate finite deadline statement with recorded failures.
+IP40–42 use IL5 on the entire fresh return to exclude side information
+for nonorthogonal submissions through the same instrument before sealing.
+
+IP19–23 reduce the sign of the mean cost response to actual changes on
+inserting neutral or opposite pairs, including all changes to the suffix.
+IP25–28 modify IE3 on the same seven banks so both physical field inputs
+can move together with nonzero contrast response. IP29–33 keep every
+independently admitted node and the true gain and right lift. A free
+contrast input obstructs stationarity even at an Einstein solution by
+IP34. Fixed calibration, the new task, the cut and the cost of the
+independent checks still require derivation.
+
+For an absolute mass normalized to the full journal, the four insertion
+ratios are equalities. The entire frequency term in IP49 is zero. The
+absolute derivative of the mass relative to that law is still needed.
+The conditional mean result does not establish this derivative or
+physical admission, the internal equations or either limit. GR_closed=false.
