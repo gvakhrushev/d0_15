@@ -21,6 +21,17 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+[IT1–34](../../02_REGISTRY/research/D0_GR_LATE_QUESTION_RU.md)
+use the common NPS2 pointer before E0 on H.1. Determine which late
+questions and deadlines the actual task admits. With both calibrated
+laws, use IT16 on the full real preparation space and the actual lift
+and norm of IS29–31. For an internal choice include the selector price
+and its own variations. For a claimed change of representation test
+IT25–29 on the same controls and physical gain. Test IT31–34 on the
+two connection directions of ID48 with the actual device error and
+the variation of all retained readouts. The absolute history, the
+whole physical source and its refinement remain open. GR_closed=false.
+
 [IS1–39](../../02_REGISTRY/research/D0_GR_PORT_RECORD_RU.md)
 address the native realization on H.1 and the measured RC3 carrier.
 Resolve which reader can access the comparator output before a mutable

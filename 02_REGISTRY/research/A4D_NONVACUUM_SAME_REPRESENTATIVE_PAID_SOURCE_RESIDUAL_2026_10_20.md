@@ -195296,3 +195296,35 @@ still allows transport of the reader with mutable hardware.
 Establish the actual timing and scope of independent verification and
 apply IS29–31 with the full historical Cost minus Info, actual gain and
 lift. No physical identification or refinement is assumed. GR_closed=false.
+
+### 7ic.30. What an independent comparison must still be able to ask
+
+14 December 2026. Native realization and final composition within #334.
+[Input 3df2d435](https://github.com/gvakhrushev/d0_15/commit/3df2d4359656dea87231ed699a7399cadf38af91).
+[Derivation IT1–34](D0_GR_LATE_QUESTION_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_late_question.py).
+
+An independent comparison downstream of both lines already supplies
+a common continuation. The possible second records determine which
+first records can be identified. For the NPS2 pointer the minimax
+report and the most sensitive error-free refutation of the event
+force two different sharp tests. An early classical report incurs
+worst-case simulation error at least p^8 on the second task.
+
+Only D implements AD1. A can be an alternative calibration before
+registration. A measured lottery including A is a distinct task.
+With both laws on the same real output before E0, IT7 fixes its Gram
+matrix. IT10–17 eliminate all live bank rotations without an extra
+sealed event port. The stable measured return has positive forward
+gain for every admitted independent distribution of the two questions.
+Post-choice recovery or an untested complex phase changes the problem.
+
+IT18–22 distinguish an internal paid choice from changes of the
+experiment. For the latter, subtracting the two complete mean prices
+removes any common earlier work. Even a first-order cancellation by
+fixed outcome tariffs leaves a rank-one difference of second variations
+under IT27. IT30–34 test the required compensation using actual T6
+address weights, fixed one-bit marginals and the mixed connection term
+of ID49. Check the true admissible controls, error on that term and
+absolute work for the single selected programme. No physical equivalence,
+independent admission or mesh-uniform realization is assumed. GR_closed=false.
