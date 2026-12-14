@@ -195415,3 +195415,32 @@ law-distortion problem including biased ties for a fully accessible
 isometric encoding. The individual identity of every microhistory
 is a stronger requirement. Book06 §06.24 alone allows alternative
 readbacks and does not entail their simultaneous availability.
+
+### 7ic.34. One price contrast for the complete countable field test
+
+[IX1–32](D0_GR_PAIRED_SETTINGS_RU.md) ·
+[Lean](sources/d0_gr_2026-11-18/followups/2026-12-14/PairedSettings.lean) ·
+[finite check](sources/d0_gr_2026-11-18/followups/2026-12-14/check_paired_settings.py).
+
+On the regular T5 chart the two controlled orders of IW23 now act on
+one of two independent paired witnesses. The registered early and late
+settings agree or disagree. The two local marginal laws stay fixed.
+The joint entropy difference is the mutual information of the order
+and its output. IX21–22 control this nonnegative quantity on both sides
+at the actual H.1 gain. One finite schedule per refinement assigns
+persistent weights with a uniform tail to every rational field probe.
+Its single normalized signal tends to zero exactly at the full
+Einstein and matter field equations of IW29.
+
+For the measured RC1 clock the reached terminal leaf projectors
+and their passive compression stay fixed under the setting variation
+on constant support. The heat comparison uses IS20, while the Gibbs endpoint
+difference TH5 on the isometric section supplies the entropy term
+if selected. Separately, on a single tree, IX28 uses BORN and GAIN
+with explicit defects. IX29 handles local paid instruments even
+with a shared entangled input. IX31–32 quantify the signed debit
+at the choice if a backward potential supplies the missing dependence.
+No extra X answer or stationary price on each individual leaf is used.
+The physical choice of valuation, admission of the joint test, actual
+cross-payment, internal equations and reverse recovery remain open.
+GR_closed=false.
