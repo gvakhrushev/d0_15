@@ -195492,3 +195492,13 @@ comparison. Independent outcome-specific recovery can also kill this
 signal. Physical admission and selection of the common comparison and
 axis, full residual at the stated gain, other internal and historical
 equations, existence and refinement remain open. GR_closed=false.
+
+#### 7ic.37. A reversible comparison for the full regular field on one archived execution
+
+[JA1–37](D0_GR_COMPARISON_PRICE_RU.md) · [finite replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_comparison_price.py) · [Lean reduction](sources/d0_gr_2026-11-18/followups/2026-12-14/PairedSettings.lean). Input [3d59dcaa](https://github.com/gvakhrushev/d0_15/commit/3d59dcaad09cbf6a585a6579f1bdd6eebad317b4). Native realization, condition C, same regular chart and calibrated physical gains as IW35–36 and IX21–27.
+
+On the positive 00 arm of JA16 use two independent blocks of the same probe. Their signed count comparisons control a reversible recoding of a single future bit. The control never reads the target bit. Decoding restores the original ordered archive on every record. The expected saving in literal 0/10 length per pair on this arm is $2p^6{\rm TV}(P_0,P_1)^2$. Neither orientation nor grouping requires knowledge of a solution. Conditional stochastic domination also allows the joint monotone delivery cost of IA37. JA32 includes the probability of the arm, retains the cost of every other branch and uses one sequence for all probes. No saving against this one admissible alternative, with subleading additional net work at the actual delivery scale, forces IX23 by contradiction. The reverse implication at this stage concerns the vanishing normalized length signal.
+
+JA19–23 separately allow joint payment for all accessible records on one tree, with an explicit entropy correction for further registrations. JA24–27 apply to the full predicted law after summing all extensions and quantify the price contribution that must connect the two archives. Coherent weights must first be composed at the actual output.
+
+JA33–36 remove the literal baseline assumption on the minimal classical interface. Exact recovery and full conditional support force permutations. The maximum possible saving in a monotone, uniformly bounded incremental delivery tariff, divided by block count and tariff scale, tends to zero exactly at the regular field equations. JA37 supplies a conditional operator identity for delayed first registration. The physical existence of the outstanding transmission, the delivery interface and time, early code selection and its comparison with the full cost of the admissible alternative remain unproved. An already paid record yields no refund. All independent equations, source binding and recovery remain required. **GR_closed=false.**
