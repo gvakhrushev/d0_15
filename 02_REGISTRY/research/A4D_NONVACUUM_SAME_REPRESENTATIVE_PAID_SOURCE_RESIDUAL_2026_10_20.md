@@ -195092,3 +195092,25 @@ return and equation. The AD1 report contract alone requires neither
 unmodified handoff. Physical continuation, absolute price on the same
 history, joint internal equations and the two limit directions remain
 open. GR_closed=false.
+
+### 7ic.23. A common scale from two independent reports
+
+[Proof and scope IM1–22](D0_GR_COMMON_SCALE_RU.md) ·
+[Regression checks](sources/d0_gr_2026-11-18/followups/2026-12-14/check_common_scale.py) ·
+[Input b134f232](https://github.com/gvakhrushev/d0_15/commit/b134f23281f902a9d309460a33533c4bb5484fc6)
+
+Compare active and fresh records in unknown order. Two counts give
+an exact tie statistic and the exponential rate of the best classical
+decision. The label test is minimax against arbitrary completions
+after registration when LC4 is in the accessible closure. The bank
+return test instead measures the physical NPS2 branch overlaps.
+At the positive T3–7 centre their phases align. The measured sum
+of moduli then recovers the first derivative of the coherent return
+even under independent full completion variations. A phase flip
+preserves every dephased observation and breaks that alignment.
+
+IM18 preserves independent repetition rows. IM19–22 separate the
+conditional price contrast from the absolute mass of the remaining
+outcomes. The latter still contains common field-dependent payments.
+The physical choice of process and price, the normalized full residual
+and both directions of refinement remain open. GR_closed=false.

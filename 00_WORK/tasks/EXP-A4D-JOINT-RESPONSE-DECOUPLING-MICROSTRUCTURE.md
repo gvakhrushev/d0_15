@@ -21,6 +21,16 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+Use [IM1–22](../../02_REGISTRY/research/D0_GR_COMMON_SCALE_RU.md)
+to separate an operational scale from the absolute cost of building
+the history. A fixed two-line count gives the worst-case deadline for
+registered labels in the LC4 closure. A passive return check recovers
+the true NPS2 feedback differential at the positive branch centre,
+even along independent completion variations. Determine the absolute
+contribution on the complementary outcomes in IM20, or the entire
+remainder relative to IM21 on the same cut. Repeated normalized
+comparisons alone leave a common field-dependent payment invisible.
+
 Apply [IL1–28](../../02_REGISTRY/research/D0_GR_TIMED_HANDOFF_RU.md)
 at the actual handoff. If the bank reaches an independent verifier before
 recovery, exchange the known forward and return legs in a second NPS2.
