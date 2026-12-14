@@ -195520,3 +195520,9 @@ For the original history one still needs physical admission and calibration of t
 Copy only the live pointer and reverse the entire square word before its sole E0. Same-frame repeat plus the one input return after forgetting give the saturation and first variation of RC3. The shared parity key suppresses changes in continuous local work with an attenuation bounded below by 1/4 in the return. Keep the actual old compression and H.5 decoder. The late probe differentiates a virtual preparation while the forward marks are fixed.
 
 Check JA108 before further geometric compilation. A free old-pointer row survives even at zero field derivative. One common reversible completion without access to the record suffices for a field-independent stationary value of J. The physical cut, admission, all work and internal rows and the physical field lift remain open. GR_closed=false.
+
+#### 7ic.40. Measured field comparisons on different preparations
+
+[JB1–42](D0_GR_COMMON_EVENT_RU.md) · [application to IG49](D0_GR_COMMON_EVENT_RU.md#10-конечное-сравнение-без-выбора-подготовки) · [return test](sources/d0_gr_2026-11-18/followups/2026-12-14/check_return_test.py) · [field comparison](sources/d0_gr_2026-11-18/followups/2026-12-14/check_field_secants.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-14/PairedSettings.lean)
+
+Use NPS11 and HZ25 on the original pointer before E₀. Calibration on the passive input suffices for IB160. The T5–7 error on arbitrary representatives at each end then gives JB42 for the measured action with the IS20 heat budget. This removes the smooth preparation choice at the stated resolution. Preserve the physical admission, return test, all remaining charges, independent equations and norm budgets in B–D. GR_closed=false.
