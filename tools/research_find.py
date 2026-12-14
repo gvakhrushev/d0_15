@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find D0 → GR proof locations, mentions and linked sources in the working tree.
+"""Find GR results, conceptual prerequisites and Lean imports in the working tree.
 
 Use gr_assembly.py for reviewed applications and pilot_status.py for pilot work.
 This reader neither executes the sources nor interprets a citation as acceptance.
@@ -13,8 +13,10 @@ import re
 
 if __package__:
     from .research_graph import graph, render_graph
+    from .research_imports import imports, render_imports
 else:
     from research_graph import graph, render_graph
+    from research_imports import imports, render_imports
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = Path("02_REGISTRY/research")
@@ -150,33 +152,38 @@ def search(root: Path, query: str, limit: int) -> dict:
 def main(argv=None, root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", nargs="*", help="IW34, §7fu, 7ic.33 or a literal phrase")
-    parser.add_argument("--graph", metavar="ID", help="look up a claim and its conceptual links")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--graph", metavar="ID", help="look up a claim and its conceptual links")
+    mode.add_argument("--imports", metavar="MODULE_OR_ID",
+                      help="trace local Lean imports from a module, file or registered claim")
     extent = parser.add_mutually_exclusive_group()
-    extent.add_argument("--depth", type=int, help="levels in each direction with --graph (default 1)")
-    extent.add_argument("--to", metavar="ID", help="shortest claim → presupposition path with --graph")
+    extent.add_argument("--depth", type=int, help="levels in each graph direction (default 1)")
+    extent.add_argument("--to", metavar="TARGET", help="shortest forward path in the selected graph")
     parser.add_argument("--limit", type=int, default=8, help="maximum sections or text rows per graph direction (default 8)")
     parser.add_argument("--json", action="store_true", help="machine-readable locations")
     args = parser.parse_args(argv)
     query = " ".join(args.query).strip()
     if args.limit < 1:
         parser.error("--limit must be positive")
-    if args.graph is not None:
+    if args.graph is not None or args.imports is not None:
         if args.query:
-            parser.error("use --graph ID on its own or run a text search separately")
+            parser.error("run a text search separately from --graph or --imports")
+        key, lookup, render = ((args.graph, graph, render_graph) if args.graph is not None
+                               else (args.imports, imports, render_imports))
         try:
-            output = graph(root, args.graph, args.depth if args.depth is not None else 1, args.to)
+            output = lookup(root, key, args.depth if args.depth is not None else 1, args.to)
         except (ValueError, OSError) as error:
             parser.error(str(error))
     else:
         if args.depth is not None or args.to is not None:
-            parser.error("--depth and --to require --graph ID")
+            parser.error("--depth and --to require --graph or --imports ID")
         if not query or not query.strip("§ "):
             parser.error("provide a nonempty query or --graph ID")
         output = search(root, query, args.limit)
     if args.json:
         print(json.dumps(output, ensure_ascii=False, indent=2))
-    elif args.graph is not None:
-        print(render_graph(output, args.limit))
+    elif args.graph is not None or args.imports is not None:
+        print(render(output, args.limit))
     else:
         print(f"{output['matching_sections']} matching sections in {output['documents']} "
               "local documents searched. Linked files have not been run.")

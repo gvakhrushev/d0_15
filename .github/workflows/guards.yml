@@ -136,6 +136,7 @@ jobs:
           python tools/test_research_input_closure.py
           python tools/test_research_find.py
           python tools/test_research_graph.py
+          python tools/test_research_imports.py
           python tools/test_ci_replay_reuse.py
 
       - name: Check unchanged scientific inputs against a successful Ready run

@@ -32,12 +32,15 @@ phrase. Follow the original evidence and corrections before reusing a result.
 python3 -B tools/research_find.py IW34 --json
 python3 -B tools/research_find.py '§7fu' --limit 1
 python3 -B tools/research_find.py --graph D0-SCENE-001 --depth 2
+python3 -B tools/research_find.py --imports D0.Foundation.VerificationCore --depth 2
 python3 -B tools/gr_assembly.py why positive_gr
 python3 -B tools/gr_assembly.py attempts source
 ```
 
-The formula search reads local GR notes. The graph follows conceptual
-presuppositions only. Verify theorem hypotheses in the cited source and
+The formula search reads local GR notes. Use `--graph` for conceptual
+presuppositions and `--imports` for Lean files and their importers.
+Module imports alone do not establish use of a theorem.
+Verify theorem hypotheses in the cited source and
 check the assembly for accepted applications. Missing matches establish
 nothing about the rest of the corpus.
 

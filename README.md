@@ -31,26 +31,28 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-The [14 December research snapshot](https://github.com/gvakhrushev/d0_15/commit/c796050285f4e2bca9426d85ae00d95ecfec1f04)
-from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) includes
-[IW34–42](02_REGISTRY/research/D0_GR_RETAINED_INPUT_RU.md#10-достаточен-один-проверяемый-факт-даже-при-доступе-ко-всему-архиву).
-A single bit about the order of two series can witness a nonzero field response
-if both answers are fixed before the question is chosen. The open step is
-to derive the required comparison from the original task or the full action.
+The [14 December research snapshot](https://github.com/gvakhrushev/d0_15/commit/300098c3d3bcb5410fed7ef1ba6a428e2185ece2)
+from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) brings together
+[the retained bit test](02_REGISTRY/research/D0_GR_RETAINED_INPUT_RU.md#10-достаточен-один-проверяемый-факт-даже-при-доступе-ко-всему-архиву)
+and [one test for all field equations](02_REGISTRY/research/D0_GR_PAIRED_SETTINGS_RU.md#7-один-общий-выбор-на-всю-систему-уравнений).
+On the regular calibrated family, nonnegative responses add without cancellation.
+The open step is to derive the information term and joint cost of the two
+records from the same physical history.
 [The scientific contract](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
 sets the scope for both directions of the argument.
 
 ### Find a result locally
 
 Run from the repository root with Python 3.11. The first two searches locate
-a formula and a correction in the GR research notes. The third follows
-conceptual dependencies in the registry. The last explains the missing
-application in the gravity assembly.
+a formula and a correction in the GR research notes. Use `--graph` for
+conceptual prerequisites, `--imports` to see which Lean files import a
+module, and `why` for the open step in the gravity assembly.
 
 ```sh
-python3 -B tools/research_find.py IW34
+python3 -B tools/research_find.py IX28
 python3 -B tools/research_find.py '§7fu' --limit 1
 python3 -B tools/research_find.py --graph D0-SCENE-001 --depth 2
+python3 -B tools/research_find.py --imports D0.Foundation.VerificationCore --depth 2
 python3 -B tools/gr_assembly.py why positive_gr
 ```
 
