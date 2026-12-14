@@ -38,7 +38,7 @@ from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) connects three 
 |---|---|---|
 | Can one experiment recover the signed response? | [IZ29–39](02_REGISTRY/research/D0_GR_FIXED_RECORD_RU.md#9-две-производные-без-вырожденных-настроек-на-одной-подаче-sam) use two independent variations on the same input. | Show that the history admits both variations at the calibrated gain. |
 | What can an observer save by waiting for the later record? | [JA28–37](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#10-сравнение-со-всеми-кодами-минимальной-ширины) bound the savings across all codes of minimum width for a specified transmission. | Establish when delivery is required, what information the decoder has and how much the whole operation costs. |
-| When does that test give all field equations? | [IX25–27](02_REGISTRY/research/D0_GR_PAIRED_SETTINGS_RU.md#7-один-общий-выбор-на-всю-систему-уравнений) and JA36 connect vanishing savings per block to the regular field equations. | Derive the physical choice of the early code and the bound on all remaining costs on that same history. |
+| When does that test give all field equations? | [IX25–27](02_REGISTRY/research/D0_GR_PAIRED_SETTINGS_RU.md#7-один-общий-выбор-на-всю-систему-уравнений) and JA36 connect the regular field equations to vanishing maximum transmission savings after division by the block count and the price scale $A_d$. | Derive the physical choice of the early code and the bound on all remaining costs on that same history. |
 
 [The scientific contract](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
 sets the scope for both directions of the argument.
