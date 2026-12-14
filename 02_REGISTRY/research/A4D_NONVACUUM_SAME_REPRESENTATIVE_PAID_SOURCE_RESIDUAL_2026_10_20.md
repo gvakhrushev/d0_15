@@ -195512,3 +195512,11 @@ Use two real IZ37 executions and pull the passive WORK comparison back to the no
 JA45–67 distinguish the signed response of a complete mean from that of a peak and a partition sum, even when every proper marginal agrees. JA68–73 cancel an arbitrary common prefix and varying incremental tariff for complementary interventions with a stop reference. JA74–80 use a squared characteristic polynomial to eliminate moving boundary and transfer terms in a different reading, subject to the full repeated transfer having no eigenvalue one. A normalized complete channel can retain precisely this mode.
 
 For the original history one still needs physical admission and calibration of the comparison, access to both live outputs and IZ29, the full price including independent work and clocks, existence and two-way refinement. None of these derivative identities alone supplies that identification. **GR_closed=false.**
+
+#### 7ic.39. One report, the original input test and the old pointer equation
+
+[JA90–102](D0_GR_COMPARISON_PRICE_RU.md#20-один-ответ-и-обращение-всей-подготовки) · [JA103–109](D0_GR_COMPARISON_PRICE_RU.md#21-один-общий-бит-для-всех-полевых-направлений) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_comparison_price.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-14/PairedSettings.lean).
+
+Copy only the live pointer and reverse the entire square word before its sole E0. Same-frame repeat plus the one input return after forgetting give the saturation and first variation of RC3. The shared parity key suppresses changes in continuous local work with an attenuation bounded below by 1/4 in the return. Keep the actual old compression and H.5 decoder. The late probe differentiates a virtual preparation while the forward marks are fixed.
+
+Check JA108 before further geometric compilation. A free old-pointer row survives even at zero field derivative. One common reversible completion without access to the record suffices for a field-independent stationary value of J. The physical cut, admission, all work and internal rows and the physical field lift remain open. GR_closed=false.

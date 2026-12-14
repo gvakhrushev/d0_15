@@ -1330,6 +1330,293 @@ def bell_return():
          "JA88 noncommuting frames have nonzero torque")
 
 
+def reversed_preparation():
+    """JA90–99. One copied head, with the original pointer inside B^t."""
+    old = tensor(v, v)  # event, original pointer r
+    mu = np.array([p**2, p**3])
+    blank = G.T@v
+    close(blank, I[:, 0], "JA90 fresh blank pointer")
+    close(mu[0]-mu[1], p**4, "JA90 passive gap")
+
+    def bank(t):
+        # Real two-wire NPS2 up to the only E0. t varies the event angle.
+        R = rot(t)@G
+        return tensor(R.T@Z, I)@CX@tensor(R, I)
+
+    def row(U):
+        return (U@old).reshape(2, 2).T
+
+    def q(U):
+        return np.sum(row(U)[1]**2)
+
+    def value(F, B):
+        psi = apply(tensor(old, blank, v), F, 0, 1)
+        psi = apply(psi, CX, 1, 2)
+        psi = apply(psi, B.T, 0, 1)
+        for op, sites in ((CX, (2, 3)), (G, (3,)), (CX, (2, 3))):
+            psi = apply(psi, op, *sites)
+        outputs = psi.reshape(4, 2, 2).transpose(1, 0, 2)
+        close(outputs[1, :, 1], 0., "JA90 impossible 11")
+        forward, backward = row(F), row(B)
+        prob = np.sum(forward**2, axis=1)
+        need(np.all(prob > 0), "JA90 both leaves live")
+        close(np.sum(outputs**2, axis=(1, 2)), prob, "JA90 sole 0/10 record")
+        amp = v*np.sum(outputs*np.outer(old, v), axis=(1, 2))
+        overlap = np.sum(forward*backward, axis=1)
+        close(amp, np.sqrt(mu)*overlap, "JA91 physical passive overlaps")
+        h = np.sum(amp**2/prob)
+        close(h, np.sum(mu*overlap**2/prob), "JA91 normalized leaf return")
+        residual = backward-(overlap/prob)[:, None]*forward
+        limit = np.sum(mu*np.sum(backward**2, axis=1))
+        close(limit-h, np.sum(mu[:, None]*residual**2), "JA92 exact deficit")
+        need(h <= limit+1.e-12, "JA92 upper bound")
+        return h
+
+    centre = bank(0.)
+    close(q(centre), nps(1)[0][1], "JA93 actual NPS2 head")
+    close(value(centre, centre), mu[0]-p**4*q(centre), "JA93 matched return")
+
+    def derivative(f):
+        step = 1.e-5
+        return (f(step)-f(-step))/(2*step)
+
+    dq = derivative(lambda t: q(bank(t)))
+    need(abs(dq) > .01, "JA94 nonzero bank variation")
+    close(derivative(lambda t: value(bank(t), centre)), 0., "JA94 forward", 1.e-9)
+    close(derivative(lambda t: value(centre, bank(t))), -p**4*dq, "JA94 backward", 1.e-9)
+    close(derivative(lambda t: value(bank(t), bank(t))), -p**4*dq, "JA94 both", 1.e-9)
+
+    # Distinct F and B on the same conditional rays. Rotate only the
+    # two-dimensional span of the normalized conditional outputs.
+    rays = np.diag(1/np.sqrt(np.sum(row(centre)**2, axis=1)))@row(centre)
+    plane = np.stack([tensor(rays[i], I[:, i]) for i in range(2)], axis=1)
+
+    def fixed(t):
+        return (np.eye(4)+plane@(rot(t)-I)@plane.T)@centre
+
+    F, B = fixed(-.12), fixed(.17)
+    need(abs(q(F)-q(B)) > .1, "JA95 unequal head probabilities")
+    close(value(F, B), mu[0]-p**4*q(B), "JA95 distinct fixed-ray equality")
+    close(derivative(lambda t: value(fixed(-.12+t), B)), 0., "JA95 forward", 1.e-9)
+    close(derivative(lambda t: value(F, fixed(.17+t))),
+          -p**4*derivative(lambda t: q(fixed(.17+t))), "JA95 backward", 1.e-9)
+    # Same bank head laws alone do not suffice. Move the residual on both
+    # leaves while keeping the original pointer distribution unchanged.
+    wrong = tensor(rot(.31), I)@centre
+    close(q(wrong), q(centre), "JA96 unchanged head")
+    close(value(centre, wrong), cos(.31)**2*value(centre, centre), "JA96 strict loss")
+    need(abs(derivative(lambda t: value(tensor(rot(t), I)@centre, wrong))) > .1,
+         "JA96 unmatched forward motion is visible")
+
+    # JA97. Reapply F to K_i=B^t P_i F. Every column remains in the
+    # same head sector, while a finer question on WORK detects the turn.
+    projectors = [tensor(I, np.diag(bit)) for bit in I]
+    need(value(centre, wrong) < value(centre, centre), "JA97 actual return loss")
+    for i, proj in enumerate(projectors):
+        K = wrong.T@proj@centre
+        close(projectors[1-i]@centre@K, 0., "JA97 opposite head impossible")
+        close(K.T@K, centre.T@proj@centre, "JA97 repeat succeeds on the whole sector")
+        fine = tensor(np.diag([1., 0.]), I)
+        before, after = proj@centre@old, centre@K@old
+        need(abs(np.sum((fine@before)**2)-np.sum((fine@after)**2)) > 1.e-4,
+             "JA97 computational WORK question distinguishes the residual")
+
+    # JA98. The two computational vertices alone cannot fix their relative
+    # sign. A G edge followed by the inverse G and a bit test can.
+    edge = tensor(G, I)
+    for i, proj in enumerate(projectors):
+        for signs, reject in ((tensor(Z, I), 4*p**3), (tensor(I, Z), 0.)):
+            replay = centre@(signs@centre).T@proj
+            close(replay**2, proj, "JA98 indistinguishable computational vertices")
+            test = edge.T@replay@edge
+            close(test[2+i, i]**2, reject, "JA98 G-edge sign test")
+    signed = tensor(I, Z)@centre
+    close(value(centre, signed), value(centre, centre), "JA98 sector signs irrelevant")
+
+    # JA99. Both fidelity tests use the actual x_i=P_i F j from the
+    # same input j. Include a mismatch that also mixes the two sectors.
+    for other in (centre, wrong, signed, tensor(Z, I)@centre, bank(.19),
+                  tensor(rot(.002), rot(-.001))@centre):
+        weighted = 0.
+        for proj in projectors:
+            x = proj@centre@old
+            f = x@x
+            eta = 1-((centre.T@x)@(other.T@x))**2/f**2
+            need(-1.e-12 <= eta <= 1+1.e-12, "JA99 conditional infidelity")
+            weighted += f*eta
+        deficit = mu[0]-p**4*q(other)-value(centre, other)
+        need(-1.e-12 <= deficit <= 4*p**2*weighted+1.e-12, "JA99 same-input deficit")
+
+
+    # JA100–102. The all-zero test after G^{-1} on each live wire
+    # uses the original j, without synthesizing a conditional projector.
+    balanced = plane@np.array([1., 1.])/sqrt(2)
+    mid = fixed(np.pi/4-atan2(sqrt(q(centre)), sqrt(1-q(centre))))
+    close(mid@old, balanced, "JA101 equal frequencies")
+    for F in (centre, mid):
+        for B in (F, tensor(rot(.31), I)@F, tensor(I, Z)@F, bank(.19),
+                  tensor(rot(.37), rot(.01))@F):
+            freq = np.sum(row(F)**2, axis=1)
+            target = freq@freq
+            S = flip = gap = 0.
+            for i, proj in enumerate(projectors):
+                x = proj@F@old
+                after = B.T@x
+                S += (tensor(G.T, G.T)@after)[0]**2
+                d = F@after
+                flip += np.sum((projectors[1-i]@d)**2)
+                gap += freq[i]**2-(x@d)**2
+            if flip < 1.e-23:
+                close(target-S, gap, "JA101 exact repeat")
+                if gap < 1.e-12:
+                    close(q(F), q(B), "JA101 same frequencies")
+                    close(value(F, B), mu@freq, "JA101 calibrated return")
+            error = abs(target-S)+2*sqrt(2*freq.prod()*flip)
+            need(gap <= error+1.e-12, "JA102 two actual tests")
+            need(mu[0]-p**4*q(B)-value(F, B) <= 4*p**2*error/min(freq)+1.e-12,
+                 "JA102 robust return")
+
+
+def protected_sam():
+    """JA103–109. Three SAM wires, an event and its original pointer."""
+    m, n = 3, 5
+    old = tensor(*([v]*n))
+    bank = [(CX, (0, 3)), (G, (3,)), (CX, (1, 3)), (G.T, (3,)), (CX, (2, 3))]
+    inverse = lambda ops: [(g.T, wires) for g, wires in reversed(ops)]
+    F = bank+[(CX, (3, 4)), (Z, (3,))]+inverse(bank)
+
+    def run(state, ops):
+        for g, wires in ops:
+            state = apply(state, g, *wires)
+        return state
+
+    def moves(angles):
+        return [(rot(t), (i,)) for i, t in enumerate(angles)]
+
+    def local(state, j):
+        mat = np.moveaxis(state.reshape((2,)*(state.size.bit_length()-1)), j, 0)
+        mat = mat.reshape(2, -1)
+        return mul(mat, mat.T)
+
+    columns = run(old, F).reshape(-1, 2)
+    prob = np.sum(columns**2, axis=0)
+    q = prob[1]
+    mu = np.array([p**2, p**3])
+    # The fresh literal head goes through E0 once. Keep the unmeasured
+    # zero tail when taking the passive overlap on that branch.
+    physical = run(tensor(old, G.T@v, v), F+[(CX, (4, 5)), (CX, (5, 6)),
+                    (G, (6,)), (CX, (5, 6))]+inverse(F)).reshape(32, 2, 2)
+    close(physical[:, 1, 1], 0., "JA103 no 11")
+    residual = []
+    for i in (0, 1):
+        x = tensor(columns[:, i], I[i])
+        psi = run(x, inverse(F))/sqrt(prob[i])
+        reduced = np.sum(physical[:, i, :]*v, axis=1)*v[i]
+        close(reduced, sqrt(prob[i]*mu[i])*psi, "JA103 actual E0 calibration")
+        need(np.linalg.matrix_rank(psi.reshape(8, 4)) > 1, "JA103 entangled SAM")
+        close(run(psi, F), x/sqrt(prob[i]), "JA103 calibrated sector")
+        residual.append(psi)
+
+    # The data wires remain first. All source flags survive the XOR.
+    cz = np.diag([1., 1., 1., -1.])
+    key = n
+    encode = [(gate, (key, j)) for j in range(m) for gate in (cz, CX)]+[(G, (key,))]
+    signed = [apply(psi, tensor(*([X@Z]*m)), *range(m)) for psi in residual]
+    angles = np.array([.17, -.28, .13])
+    for psi, other in zip(residual, signed):
+        code = run(tensor(psi, np.ones(2)/sqrt(2)), encode)
+        close(code, (tensor(psi, v)+tensor(other, G[:, 1]))/sqrt(2), "JA103 encoding")
+        for j in range(m):
+            close(local(code, j), I/2, "JA103 fair local SAM input")
+        close(run(code, moves(-angles)), run(tensor(run(psi, moves(-angles)),
+              np.ones(2)/sqrt(2)), encode), "JA103 simultaneous rotations commute")
+
+    def query(t):
+        return np.sum(run(old, moves(t)+F).reshape(-1, 2)[:, 1]**2)
+
+    dq = np.array([2*np.sum(columns[:, 1]*run(apply(old, X@Z, j), F).reshape(
+        -1, 2)[:, 1]) for j in range(m)])
+    need(np.all(np.abs(dq) > .01), "JA105 three active directions")
+    step = 1.e-5
+    for count in (1, 3, 5):
+        flags = tensor(*([v]*count))
+        fresh = tensor(G.T@v, flags)
+        prepare = [(CX, (key+1+j, key)) for j in range(count)]+encode
+        alpha = (1+p**(3*count))/2
+        codes = [run(tensor(psi, fresh), prepare) for psi in residual]
+
+        def height(t):
+            actual, raw = 0., 0.
+            for i, code in enumerate(codes):
+                moved = run(code, moves(-t))
+                plain = run(residual[i], moves(-t))
+                shortened = np.sum(moved.reshape(2**n, -1)*tensor(v, flags), axis=1)
+                close(shortened, alpha*plain, "JA104 passive key and flags")
+                actual += mu[i]*np.sum(old*shortened)**2
+                raw += mu[i]*np.sum(old*plain)**2
+            close(actual, alpha**2*raw, "JA104 return attenuation")
+            return actual
+
+        for psi, code in zip(residual, codes):
+            moved = run(code, moves(-angles))
+            recovered = run(moved, inverse(prepare)+moves(angles))
+            close(recovered, tensor(psi, fresh), "JA104 exact future inverse")
+            for j in range(m):
+                rho = local(psi, j)
+                close(local(code, j), alpha*rho+(1-alpha)*(I-rho),
+                      "JA104 golden parity local input")
+        height(angles)
+        close(height(np.zeros(m)), alpha**2*np.sum(mu*prob), "JA104 centre")
+        for j, axis in enumerate(np.eye(m)):
+            t = step*axis
+            close((query(t)-query(-t))/(2*step), dq[j], "JA105 q derivative", 1.e-9)
+            close((height(t)-height(-t))/(2*step), -alpha**2*p**4*dq[j],
+                  "JA105 attenuated independent SAM derivative", 1.e-9)
+
+    # JA108–109. Even one common reversible output completion can
+    # neutralize the entire return. First vary the old pointer alone.
+    event = np.sum(run(old, bank).reshape(8, 2, 2)[:, 1, :]**2)
+    rate = 2*a*p*(1-2*event)
+    close(q, p**2+p**3*event, "JA108 noisy pointer")
+    need(abs(rate) > 1.e-4, "JA108 nonzero pointer row")
+    def pointer(t):
+        return sum(g*(old@apply(psi, rot(-t), 4))**2 for g, psi in zip(mu, residual))
+    close((pointer(step)-pointer(-step))/(2*step), -p**4*rate,
+          "JA108 unscaled independent row", 1.e-9)
+    # Also take a constant field bank on which every SAM row vanishes.
+    Q0 = p**2
+    flat = [(CX, (3, 4)), (Z, (3,))]
+    for axis in np.eye(m):
+        out = run(old, moves(.37*axis)+flat).reshape(-1, 2)
+        close(np.sum(out[:, 1]**2), p**2+p**3*Q0, "JA108 flat table")
+    need(2*a*p*(1-2*Q0) > .1, "JA108 surviving pointer at zero field derivative")
+    weighted = sum(g*np.outer(w, w) for g, w in zip(mu, residual))
+    eigen = np.linalg.eigvalsh(weighted)
+    close(eigen, np.r_[np.zeros(len(old)-2), mu[::-1]], "JA109 spectrum")
+    diff = old-residual[0]
+    U = np.eye(len(old))-2*np.outer(diff, diff)/(diff@diff)
+    close(mul(U.T, U), np.eye(len(old)), "JA109 same unitary on both outcomes")
+    close(np.einsum("i,ij,jk,lk,l->", old, U, weighted, U, old), p*p, "JA109 shared maximum")
+
+    # JA106. Leave the SAM rotation in place for the original F test.
+    # Undoing the key alone commutes with the rotation and gives this law.
+    for j, axis in enumerate(np.eye(m)):
+        for t in (.17, -.41):
+            flip = 0.
+            for i, psi in enumerate(residual):
+                output = run(psi, moves(-t*axis)+F).reshape(-1, 2)
+                flip += prob[i]*np.sum(output[:, 1-i]**2)
+            bound = sin(t)**2*dq[j]**2/(4*q*(1-q))
+            need(flip >= bound-1.e-12 and bound > 0, "JA106 no inverse loses repeat")
+            # Also exercise a literal replay with the whole code intact.
+            intact = 0.
+            for i, code in enumerate(codes):
+                out = run(code, moves(-t*axis)+F).reshape(16, 2, -1)
+                intact += prob[i]*np.sum(out[:, 1-i]**2)
+            need(intact >= alpha*flip-1.e-12, "JA106 intact key keeps its even contribution")
+            need(intact >= bound-1.e-12, "JA106 intact replay on this fixture")
+
+
 def reversible_records(P, order):
     """JA27–31. Only two independent 00 blocks. Target the first z."""
     close(order[1], order[0].reshape(2, 2).T.ravel(), "JA28 NPS2 orders")
@@ -1503,6 +1790,8 @@ if __name__ == "__main__":
     same_past()
     positive_sums()
     bell_return()
+    reversed_preparation()
+    protected_sam()
     print(f"Star and triangle entropy gap={gap:.12f}. All proper marginals, widths 2–6 OK.")
     for i, j in ((1, 4), (4, 1), (1, 1)):
         base, retained = sealed(ordered(i, j))
@@ -1517,5 +1806,5 @@ if __name__ == "__main__":
           " charge, full Bellman tree, extra records, thermal KL, swap and"
           " reversible 0/10 coding bounds, READOUT, crossed heads, parity archive"
           " and star/triangle readout, exact same-past derivatives, positive sums"
-          " and Bell return OK."
+          " and Bell, reversed-preparation, common key and pointer checks OK."
           " GR_closed=false")
