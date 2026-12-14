@@ -195432,9 +195432,9 @@ persistent weights with a uniform tail to every rational field probe.
 Its single normalized signal tends to zero exactly at the full
 Einstein and matter field equations of IW29.
 
-For the measured RC1 clock all reached projectors and passive
-compressions stay fixed under the setting variation on constant
-support. The heat comparison uses IS20, while the Gibbs endpoint
+For the measured RC1 clock the reached terminal leaf projectors
+and their passive compression stay fixed under the setting variation
+on constant support. The heat comparison uses IS20, while the Gibbs endpoint
 difference TH5 on the isometric section supplies the entropy term
 if selected. Separately, on a single tree, IX28 uses BORN and GAIN
 with explicit defects. IX29 handles local paid instruments even
