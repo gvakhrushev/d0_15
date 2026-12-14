@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -315,5 +316,97 @@ theorem golden_overlap_rate (p dq μ₀ μ₁ dh : ℝ) (hp : p + p^2 = 1)
     dh = -(p^4) * dq := by
   rw [hr, h₀, h₁]
   linarith only [congrArg (fun a : ℝ => a * p^2 * dq) hp]
+
+section EventOverlap
+
+open scoped RealInnerProductSpace
+
+variable {V ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+/-- JB1–5. The event vectors can include all retained memory. -/
+theorem event_overlap_bound (s : Finset ι) (u v : ι → V) :
+    |∑ i ∈ s, ⟪u i, v i⟫| ≤ ∑ i ∈ s, ‖u i‖ * ‖v i‖ :=
+  (Finset.abs_sum_le_sum_abs _ _).trans
+    (sum_le_sum fun i _ => abs_real_inner_le_norm (u i) (v i))
+
+private theorem signed_deficit (x y : V) (σ : ℝ) (hs : |σ| = 1) :
+    ‖x‖ * ‖y‖ - σ * ⟪x, y⟫ =
+      ‖x‖ * ‖y‖ / 2 * ‖‖x‖⁻¹ • x - σ • (‖y‖⁻¹ • y)‖ ^ 2 := by
+  by_cases hx : x = 0
+  · simp [hx]
+  by_cases hy : y = 0
+  · simp [hy]
+  have normed (z : V) (hz : z ≠ 0) : ‖‖z‖⁻¹ • z‖ = 1 := by
+    rw [norm_smul, norm_inv, Real.norm_of_nonneg (norm_nonneg z),
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz)]
+  have scaled : (‖x‖ * ‖y‖) * ⟪‖x‖⁻¹ • x, ‖y‖⁻¹ • y⟫ = ⟪x, y⟫ := by
+    rw [mul_assoc, ← real_inner_smul_right, ← real_inner_smul_left,
+      smul_inv_smul₀ (norm_ne_zero_iff.mpr hx), smul_inv_smul₀ (norm_ne_zero_iff.mpr hy)]
+  rw [norm_sub_sq_real, normed x hx, norm_smul σ, normed y hy, Real.norm_eq_abs,
+    hs, real_inner_smul_right, ← scaled]
+  ring
+
+/-- The sign is chosen once for the entire sum. Zero vectors have zero
+weight and require no nonvanishing hypothesis. -/
+theorem event_overlap_deficit (s : Finset ι) (u v : ι → V) :
+    ∃ σ : ℝ, |σ| = 1 ∧
+      (∑ i ∈ s, ‖u i‖ * ‖v i‖) - |∑ i ∈ s, ⟪u i, v i⟫| =
+        ∑ i ∈ s, ‖u i‖ * ‖v i‖ / 2 *
+          ‖‖u i‖⁻¹ • u i - σ • (‖v i‖⁻¹ • v i)‖ ^ 2 := by
+  have sign (a : ℝ) : ∃ σ : ℝ, |σ| = 1 ∧ |a| = σ * a := by
+    rcases le_total 0 a with h | h
+    · exact ⟨1, abs_one, by rw [abs_of_nonneg h, one_mul]⟩
+    · exact ⟨-1, by simp, by rw [abs_of_nonpos h, neg_one_mul]⟩
+  obtain ⟨σ, hs, h⟩ := sign (∑ i ∈ s, ⟪u i, v i⟫)
+  refine ⟨σ, hs, ?_⟩
+  rw [h, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun i _ => signed_deficit (u i) (v i) σ hs
+
+/-- In particular the two NPS2 events may use different memory vectors. -/
+theorem event_overlap_saturated (s : Finset ι) (w : ι → V) (a b : ι → ℝ)
+    (ha : ∀ i ∈ s, 0 ≤ a i) (hb : ∀ i ∈ s, 0 ≤ b i) :
+    |∑ i ∈ s, ⟪a i • w i, b i • w i⟫| =
+      ∑ i ∈ s, ‖a i • w i‖ * ‖b i • w i‖ := by
+  have eq (i : ι) (hi : i ∈ s) : ⟪a i • w i, b i • w i⟫ =
+      ‖a i • w i‖ * ‖b i • w i‖ := by
+    rw [real_inner_smul_left, real_inner_smul_right, real_inner_self_eq_norm_sq,
+      norm_smul, norm_smul, Real.norm_of_nonneg (ha i hi), Real.norm_of_nonneg (hb i hi)]
+    ring
+  rw [Finset.sum_congr rfl eq]
+  exact abs_of_nonneg (sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+
+end EventOverlap
+
+/-- JB42. T is the actual positive scale g s t. Endpoint errors are
+measured before dividing by either the scale or the response gain. -/
+theorem preparation_secant_bound (T G ω δ E c qPlus qMinus SPlus SMinus : ℝ)
+    (hT : 0 < T) (hG : 0 < G)
+    (hqPlus : |qPlus - T * ω| ≤ δ) (hqMinus : |qMinus + T * ω| ≤ δ)
+    (hSPlus : |SPlus - (c + G * qPlus)| ≤ E) (hSMinus : |SMinus - (c + G * qMinus)| ≤ E) :
+    |(SPlus - SMinus) / (2 * G * T) - ω| ≤ δ / T + E / (G * T) ∧
+      (SPlus = SMinus → |ω| ≤ δ / T + E / (G * T)) := by
+  have den : 0 < 2 * G * T := mul_pos (mul_pos zero_lt_two hG) hT
+  have price (S q x : ℝ) (hs : |S - (c + G * q)| ≤ E) (hx : |q - x| ≤ δ) :
+      |S - (c + G * x)| ≤ E + G * δ := by
+    rw [show S - (c + G * x) = (S - (c + G * q)) + G * (q - x) by ring]
+    refine (abs_add_le _ _).trans (add_le_add hs ?_)
+    rw [abs_mul, abs_of_pos hG]
+    exact mul_le_mul_of_nonneg_left hx hG.le
+  have bound : |(SPlus - SMinus) / (2 * G * T) - ω| ≤ δ / T + E / (G * T) := by
+    have hp := price SPlus qPlus (T * ω) hSPlus hqPlus
+    have hm := price SMinus qMinus (-(T * ω)) hSMinus (by rwa [sub_neg_eq_add])
+    have eq : (SPlus - SMinus) / (2 * G * T) - ω =
+        ((SPlus - (c + G * (T * ω))) - (SMinus - (c + G * -(T * ω)))) / (2 * G * T) := by
+      rw [eq_div_iff den.ne', sub_mul, div_mul_cancel₀ _ den.ne']
+      ring
+    rw [eq, abs_div, abs_of_pos den, div_le_iff₀ den]
+    refine (abs_sub _ _).trans ((add_le_add hp hm).trans_eq ?_)
+    calc
+      _ = 2 * G * (δ / T * T) + 2 * (E / (G * T) * (G * T)) := by
+        rw [div_mul_cancel₀ _ hT.ne', div_mul_cancel₀ _ (mul_pos hG hT).ne']
+        ring
+      _ = _ := by ring
+  refine ⟨bound, fun h => ?_⟩
+  simpa only [h, sub_self, zero_div, zero_sub, abs_neg] using bound
 
 end PairedSettings
