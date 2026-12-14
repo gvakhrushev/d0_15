@@ -195377,3 +195377,28 @@ mass difference within readable sectors, without inverse rare-leaf
 probabilities. Joint access, the actual source of this difference,
 admission and stationarity, the remaining equations and both physical
 lifts under refinement remain open. GR_closed=false.
+
+### 7ic.33. A retained binary witness tests the entire field equation
+
+[Input 3fe19ad4](https://github.com/gvakhrushev/d0_15/commit/3fe19ad42350426956b157cf1db82623f21ed36a).
+[Proof IW1–33](D0_GR_RETAINED_INPUT_RU.md),
+[finite detector inequalities in Lean](sources/d0_gr_2026-11-18/followups/2026-12-14/RetainedInput.lean)
+and [controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_retained_input.py).
+
+Under the verification task in IW1–9, unrestricted completions cannot
+repair the loss of the earlier distinction by changing either absolute
+mass. IW23–26 turn the two orders of one full field comparison into a
+signed source test with no lower bound on either share. Only the two
+means and the pooled second moment are needed in the forward implication.
+IW30–33 use one shared state and late choice. The reader may retain an
+arbitrary inaccessible environment. An explicit native blockwise readout
+gives the reverse implication on the calibrated isometric series.
+IW29 covers the regular T5 field limit including matter.
+
+This removes the need to postulate separate stationarity after every
+printed outcome in HY24 for the stated verification implication.
+The original AD1 alone does not impose the new retention task. Derive
+whether joint stationary histories preserve this correlation, including
+the actual paid comparison and clock, and whether the reverse construction
+solves all independent price equations. Do not impose preservation as an
+off-shell admission filter. The §7fu correction stands. GR_closed=false.
