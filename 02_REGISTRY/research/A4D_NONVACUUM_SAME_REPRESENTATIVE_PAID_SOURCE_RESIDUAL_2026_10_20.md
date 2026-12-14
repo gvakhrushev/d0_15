@@ -195266,3 +195266,33 @@ when product rotations miss a mixed difference. The limit estimates
 retain the preparation lift and every price remainder. They supply
 neither physical admission, the primary law, nor reachability of a
 joint stationary completion under refinement. GR_closed=false.
+
+### 7ic.29. Which future comparison survives full live recovery
+
+14 December 2026. Native realization and final composition within #334.
+[Input e7ec68c2](https://github.com/gvakhrushev/d0_15/commit/e7ec68c23880d9bcf05eb50821f119b432ab391d).
+[Proof IS1–39](D0_GR_PORT_RECORD_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_port_record.py).
+
+IS3–10 use the actual SC6 comparator inside NPS2. A single calibrated
+port question surviving the handoff changes the flat A67 stationary
+return. All remaining live real WORK may rotate inside each record
+sector. Every stationary completion with nonzero return then supplies
+a positive multiple of the full forward Q covector. IS11 distinguishes
+exact finite-word nonvanishing from a uniform bound. IS13–17 eliminate
+the whole two-column bank frame from any smooth endpoint price up to
+the actual compensated work and the independent internal equations.
+IS18–21 bound the full measured heat by the common square segment
+even with short nonzero terminal cycles.
+
+IS22–28 compare actual record entropy on the corresponding TH5 clocks.
+Registering the check itself can reverse the code minus entropy slope
+and remove the return slope. IS32–35 derive the joint port weights from
+separate calibration and record tests. A local causal separation can
+reduce the required port calibration to the native birth and its cleaned
+state. IS36–39 separate one tagged test for the entire observable tangent
+space from mere discrimination among finitely many alternatives. AD1
+still allows transport of the reader with mutable hardware.
+Establish the actual timing and scope of independent verification and
+apply IS29–31 with the full historical Cost minus Info, actual gain and
+lift. No physical identification or refinement is assumed. GR_closed=false.

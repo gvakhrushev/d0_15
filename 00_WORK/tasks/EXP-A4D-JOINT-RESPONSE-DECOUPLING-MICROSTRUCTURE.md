@@ -21,6 +21,17 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+[IS1–39](../../02_REGISTRY/research/D0_GR_PORT_RECORD_RU.md)
+address the native realization on H.1 and the measured RC3 carrier.
+Resolve which reader can access the comparator output before a mutable
+translation. Test the actual propagation and calibration hypotheses of
+IS32–35. Use IS10 or IS17 with the compensated work on the whole
+preparation space. Keep separate the physical choices of recording the
+head and recording a second verdict. IS19–21 control only changes in the
+common square segment of one clock layout. Check the remaining source
+on all independent directions via IS29–31. Existing AD1 alone permits
+a transported reader and the flat A67 alternative. GR_closed=false.
+
 [IR1–55](../../02_REGISTRY/research/D0_GR_INACTIVE_CONTROL_RU.md)
 apply IQ35 to the actual 0/10 sectors and solve the internal return
 equations under independent SAM rotations after the bank. Use IR29–30
