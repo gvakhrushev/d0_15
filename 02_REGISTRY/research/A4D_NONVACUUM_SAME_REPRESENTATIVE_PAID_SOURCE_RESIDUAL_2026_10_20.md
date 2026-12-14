@@ -195444,3 +195444,22 @@ No extra X answer or stationary price on each individual leaf is used.
 The physical choice of valuation, admission of the joint test, actual
 cross-payment, internal equations and reverse recovery remain open.
 GR_closed=false.
+
+#### 7ic.35. Independent address variations and signed recovery on one report tree
+
+[Proof IY1–38](D0_GR_RETURN_ON_CODE_RU.md) and
+[finite replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_return_on_code.py).
+Retain the original NPS2 reports and inverse branch Gram matrices. Vary
+the coherent address after the bank. IY19–26 use the parity of the two
+sign wires and an actual common undo. Both independent real address
+derivatives of the feedback are controlled by the same field norm.
+IY27 shows why a plain undo fails for a local tariff. Two matched calls
+and one recording in IY28–33 make the reduced states of every matched
+local operation agree on opposite settings in the ideal comparison.
+IY35–38 solve the extra independent pointer rotation of J. The signed
+gain at a constant positive level is negative and vanishes at zero.
+For secants keep this pointer fixed at the central solution on both ends.
+The field inverse consumes T5 and IW27–29 at the actual gain. This does
+not establish the accumulated error IY34, physical admission or selection
+of this valuation, nonlocal payment, the rest of the two banks' equations,
+or existence and refinement of a joint solution. GR_closed=false.

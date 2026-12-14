@@ -21,6 +21,8 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+**§7ic.35, same native realization owner.** [IY19–38](../../02_REGISTRY/research/D0_GR_RETURN_ON_CODE_RU.md) invert the signed mask rows of the measured Book03 return on the protected two-report slice. They control both independent address derivatives of J and solve the second pointer row on a matched section. Consume T5 and IW27–29 in the field dual norm. Check the sign and actual nonzero gain IY37, the matched work IY30–34 and both scalar leaves with the [finite replay](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-14/check_return_on_code.py). Physical admission, accumulated error at that gain, complete valuation, other internal equations of both calls and simultaneous refinement remain open. GR_closed=false.
+
 [IX1–32](../../02_REGISTRY/research/D0_GR_PAIRED_SETTINGS_RU.md)
 replace preservation of X in the forward test by one joint price contrast
 for all rational field probes on the regular T5 chart. Use IX28 on the
