@@ -195463,3 +195463,32 @@ The field inverse consumes T5 and IW27–29 at the actual gain. This does
 not establish the accumulated error IY34, physical admission or selection
 of this valuation, nonlocal payment, the rest of the two banks' equations,
 or existence and refinement of a joint solution. GR_closed=false.
+
+#### 7ic.36. The full field differential from one calibrated comparison on one H.1 input
+
+[Derivation IZ1–39](D0_GR_FIXED_RECORD_RU.md) and
+[finite replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_fixed_record.py).
+Use §§9–10 for a single literal 0/10. The two-share instrument of §§1–5
+is a different comparison. The original IT6 calibration is available
+before the added operations. The outgoing D effect is AD1. A downstream
+fixed A test requires separate transport.
+
+At the fixed real protected cut retain the chosen value of e or f according
+to r, with a single exact value reader and coherent r on equal inputs.
+IZ35 forces the conditional overlap to be the equality indicator. For
+the two traceless real controls of a calibrated pair on the same pure
+SAM preparation, IZ37 gives equal report probabilities at opposite
+settings and a signed overlap difference. With the common principal
+WORK axis and the actual old root, IZ38 gives
+
+    D_(P,X) J = K ap n_P dQ[X],   n_Z^2+n_X^2=1.
+
+IZ33 with gain K ap g s now uses the IG10 right inverse and the IG11
+field norm. The entire remaining skew-on-control, symmetric-on-SAM
+sector has zero first J derivative. The allowed local inputs, exit work
+and finite precision costs are specified in IZ5–11 and IZ28. Moving
+an untested copy of the input label to a hidden wire destroys the
+comparison. Independent outcome-specific recovery can also kill this
+signal. Physical admission and selection of the common comparison and
+axis, full residual at the stated gain, other internal and historical
+equations, existence and refinement remain open. GR_closed=false.

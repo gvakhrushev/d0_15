@@ -21,6 +21,8 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+**§7ic.36, native realization on one H.1 input.** [IZ29–39](../../02_REGISTRY/research/D0_GR_FIXED_RECORD_RU.md#9-две-производные-без-вырожденных-настроек-на-одной-подаче-sam) consume IT5–11 and IG5–11. Use IZ33 with the actual old root, common stable WORK turn, calibrated retained comparison and gain IZ38. The two signed preparation variations remove the blind reader angle, the registered-law payment and the specified local first variations. Test the [literal-head example and hidden-label control](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-14/check_fixed_record.py). Resolve physical admission of those variations and the joint comparison, H and the missing full price at that gain, all other independent equations and joint refinement. The argument does not select a physical law. GR_closed=false.
+
 **§7ic.35, same native realization owner.** [IY19–38](../../02_REGISTRY/research/D0_GR_RETURN_ON_CODE_RU.md) invert the signed mask rows of the measured Book03 return on the protected two-report slice. They control both independent address derivatives of J and solve the second pointer row on a matched section. Consume T5 and IW27–29 in the field dual norm. Check the sign and actual nonzero gain IY37, the matched work IY30–34 and both scalar leaves with the [finite replay](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-14/check_return_on_code.py). Physical admission, accumulated error at that gain, complete valuation, other internal equations of both calls and simultaneous refinement remain open. GR_closed=false.
 
 [IX1–32](../../02_REGISTRY/research/D0_GR_PAIRED_SETTINGS_RU.md)
