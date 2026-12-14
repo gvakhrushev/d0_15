@@ -193892,3 +193892,1526 @@ print(json.dumps(dict(status='PASS_NUMERICAL_DIAGNOSTIC', exact_claim=False,
 }
 ```
 <!-- END D0 20261118 CONTINUATION independent_curve_receipt.json -->
+
+
+## 7gg. Full interval of noisy H.1 returns and the remaining paid-work source
+
+The [shared evidence index](sources/d0_gr_2026-11-18/README.md) contains the proof, exact gate tests and individually recoverable source releases. From LC1–LC6, rotations of the original unread tail achieve a dense set of squared cold returns in the entire interval from zero to f(q)². That interval shrinks on the noisy collar. The optimized specified code price plus any continuous function of this return increases at least by the known code-price increment. The result allows nonsmooth switches of minimizers and retains the old-source bound under its stated hypotheses. At any fixed layout only finitely many compiled angles are available.
+
+A pair of equal-length words with identical endpoint has a field-dependent difference for an explicit positive gate-local test tariff. This is a test of the missing constitutive identification on the full chronological execution. The actual Book03 price has not been assigned that tariff or proved to factor through the return. The status of physical C and `GR_closed=false` is preserved.
+
+
+## 7gh. Confirming the original noisy outcome and calibrating its economic source
+
+On the genuine internal NPS2 reader, the commutator norm restricted to tests on two adjacent stages gives exact costs both for the registered bit and for the full two-stage matrix algebra. The former mean is 1+2q(1-q) in coherent-tick units. The temporal scene normalization multiplies the spectral distance by sqrt(22). These two units yield opposite signs after subtracting the complete specified record entropy. A separate arithmetic theorem excludes exact cancellation at the true algebraic q by an algebraic work jet on the source-bearing direction, including its stated algebraic constraint quotient. The sign and the normalized refinement margin remain open for the larger class.
+
+[Proofs, original-source links and replay](sources/d0_gr_2026-11-18/README.md). The calculation uses the existing word, subsequent code, protected old reference and proper clock. The complete economic value of the execution remains to be identified. Physical C and full GR remain open.
+
+For M restored original scalar-effect reports, the first variation of an arbitrary fixed joint tariff is determined by its conditional means on the individual report bits. Its [variance bound](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/VARIANCE_SOURCE_RU.md) tests a residual in the actual norm of CD13. The bound includes the gain and the common right lift. A moving conditional tariff contributes a separate expected derivative. [Three-point and common-field diagonal comparisons](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/ARCHIVE_TARIFF_RU.md) eliminate any single fixed tariff, including arbitrary interactions between reports. The [positive-source theorem](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/PAID_SOURCE_RU.md) gives a lower slope for specified concave extra prices and a sharp test for approximately exchangeable branch costs. Positive fees for agreement and disagreement of two actual reports already give opposite slopes. Physical C still requires the true edge and vertex valuation or an estimate for its complete normalized residual.
+
+For a fixed positive coherent terminal weight, [four distinct marked probabilities on a frozen conditional-amplitude axis](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/PRESSURE_RU.md) give a sufficient test for a constant pressure on that axis. A scale-independent error bound covers imperfect preservation. At just one calibration a positive two-sector weight can preserve the mark exactly with a large nonzero pressure source. On the original initialized LC1 word the forbidden 11 code acquires the operator effect p⁴(t−s)² M H⁻¹ after any nonconstant positive two-level cold-return filter with amplitudes s,t. The old code alone detects a changed execution on the support of M. The same note recovers the operator log-determinant variation for the archive's fixed cold-return weight and gives the commuting classical pressure test. Application to full physical C requires the corresponding weight, admissible preparation comparisons and all moving state, weight and clock terms.
+
+## 7gi. Same-word Doob normalization of the original Book03 feedback block
+
+EOQ1 and G7–G10 fix the complete feedback operand before the terminal compression. Its nontrivial final block after the last real gate is E_hist=I+V(H−I)V*, where H=(1−z)I+zC*C. Pulling it back along the original stages yields H_j=I+V_j(H−I)V_j*. Functional calculus gives H_(j+1)^(1/2) W_j H_j^(−1/2)=W_j on every input column, including birth and complement modes. Consequently the [original feedback weight preserves the entire normalized history and its absolute determinant](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/GROWING_CLOCK_DOOB_RU.md). This resolves the marked-output obstruction for the actual clock block. The earlier forbidden outcome remains an exact obstruction for the different bare return-projector extension. For any weight preserving the full isometry, the log-determinant source is carried by its moving weight row. The [common-field record test](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/DIAGONAL_RECORD_PRESSURE_RU.md) gives a sharp extra-probe bound for a fixed terminal and the [equal-inventory heat comparison](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/HEAT_HISTORY_RU.md) constrains raw finite-history weight assignments. Derivation of the complete physical Cost−Info source on the admitted execution remains open.
+
+On the H.1 scalar return, a [race between two paid alternatives](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/PAID_MASTER_RACE_RU.md) has log odds beta B−log(425D). It uses the complete heat, the determinant and all preceding failures. When all randomness is realized by retained Golden source symbols, the same quantity is the conditional code-length and entropy contrast in natural units. The outcome law of the already incurred prefix is identical for the two accepted signs when the conditional decision odds are fixed after every prefix. Its true accrued additive cost cancels from this contrast. Costs of the decisive trial, the physical information functional and the admission of this comparison on the original history remain necessary for C.
+
+
+## 7gj. Physical reading time, prefix feedback and spatial preparation on H.1
+
+The [price-source register](sources/d0_gr_2026-11-18/README.md) links four tests on the actual H.1 inputs. For independent restored reports with freely recodable terminal blocks, the literal one-symbol Golden code minimizes expected cost through block size four at the true noisy centre. The five-report optimum has 100 active length assignments. Its one-sided directional source contains the sum of the three largest report variations. It has an ordinary field differential exactly when all five report differentials coincide on the allowed tangent space. In that case the net price differential is 0.21805435669… times the single report differential at the centre. In the declared coordinatewise symmetric comparison varying a single copy at a time, its coefficient is instead +0.06062401158… on each report differential, with an explicit finite-step error bound. A truly immediate per-report code has the specified additive price. Applying either valuation to physical C requires the admitted timing, accounting for the actual coding work and all other source rows.
+
+Two reversible descriptions of a declared native word can recover every intermediate stage with different byte-cost increments. Also, the change in the cold determinant across a native CX can differ for extended histories with the same local state at that gate and equal whole-word endpoints. At the literal comparator, a comparison of accessible cold prefixes eliminates a common nonzero old-return factor and recovers the scalar event probability. These tests separate description length, prefix pressure and an actual edge charge. At the geometric input, transferring probability mass across a SITE cell face contributes the physical comparator difference times the flux. A simultaneous transported bank can cancel that term. The fixed-centre cancellation alone supplies no Ward identity on the full metric domain. Physical C and the joint A–D conclusion remain open.
+
+
+## 7gk. The actual H.1 event, recoverable information, and the conditional Golden gain
+
+On the literal seven-call predicate with the original noisy CX reader, the registered bit has conditional probabilities l=p² and u=p²+p³ sin²(512θ) given rejection or acceptance of the predicate. Its paid code length minus the information gained about that predicate has true slope +0.326774694830… per dq at the original centre. For every fixed pair of conditionally independent finite quantum hypothesis states, conditional-entropy concavity gives a strictly positive lower slope on this whole two-column channel. A trace-norm estimate controls moving conditional states. The [information-source proof](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/EVENT_INFORMATION_RU.md) states the field and independent apparatus rows and the gain required for physical transfer.
+
+On the bank available before the LC4 restoration, the optimal classical prediction of the actual B, excluding B and copies from the whole predictor, leaves an exactly constant conditional entropy with or without access to the NC1 tail. The truly paid marked price minus this accessible mutual information has the specified 0/10 first source, including the actual scalar cold/noisy preparation. Subtracting instead the full conditional log-likelihood gain relative to the Golden binary code yields zero field source on this component. Keeping the complete canonical three-sector LC2 reference gives instead exactly −Dq. Coarsening 10 and the dark 11 changes the reference gain by precisely q while preserving every positive physical output. After LC4, choosing the literal remaining bank instead of the transported test algebra gives an independent fixed-effect rotation source of −1.154210428263… per radian at the centre, where the cold determinant has zero rotation derivative. Thus neither the inclusion of all records nor optimizing the predictor alone selects the Book03 physical valuation.
+
+The [shared results and checks](sources/d0_gr_2026-11-18/README.md) also give a finite native two-report predictor, the price of its two recorded symbols, a boundary-mixture calibration, an error bound for stopping on the original reports, and a three-stopping-rule constraint on any proposed absolute partition mass. The allowed physical target and timings, all actual nonparsed work, and the full normalized same-execution source are still required. Physical GR remains open.
+
+## 7gl. Reading the missing material volume source and selecting the shared scale
+
+The finite GENERAL target on the admitted physical coframe map has a distinguished radial tangent w normalized by dV(w)=1. Exact degree two of the full geometry and matter action and degree four of the material volume give dI_h(w)=I_h/(2V). Paired cell-volume transfers on a spanning tree, coframe shape, link and both matter variations span the fixed-total-volume tangent on the stated free chart. The actual seven-address H.1 mark, with its baseline, gain and value error on that representative, controls the remaining target coefficient. Its absolute value does not fix a volume-dependent physical work term. [Derivation, boundary and finite error](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/PROJECTIVE_QUOTIENT_RU.md).
+
+There is a stronger conditional test for the complete physical source. Suppose disjoint independent components share true additive physical variations, and the complete paid source is a single positive multiple of the target on each joint fixed-total-volume tangent, with the real physical lifts. A common nonstationary reference component then fixes two universal coefficients on its comparison class, giving P = α dI_h + β dV even when a different gain was originally allowed for each union. Two relative physical readings on one field and its realized native Golden coframe transform determine β/α = (R_phi − R_1)/phi. Their equality removes the extra volume source throughout this class. The construction controls errors and retains independent apparatus directions. Cluster decomposition of a chosen partition function and Golden covariance of an already normalized target component do not establish either physical reading for the original ledger. [Cluster argument and two-scale test](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/CLUSTER_SCALE_RU.md).
+
+The neutral NC1 reader realizes the rooted PF reference on all finite serialized prefixes. A raw concatenation of the two-register slots fails the same path test. Two queries on the same four canonical marks give identical individual PF weights and opposite source signs for the conditional relative information score. Pair calibration selects the full classical product reference under arbitrarily long exchangeable extension. A finite native working orbit also has a short-window inverse for arbitrary positive edge multipliers under the sufficient-state hypothesis. Their identification with the actual economic odds and all preparation, clock and memory prices remains open. [PF readout](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/PF_PATH_RU.md) · [Reference memory](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/REFERENCE_MEMORY_RU.md) · [Economic path comparisons](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/WORK_SELECTION_RU.md). Physical GR remains open.
+
+
+## 7gm. A direct two-row lower bound for the physical source defect
+
+At one off-shell field take true allowed z,w with dI(z)=1, dV(z)=0, dI(w)=0, dV(w)=1. For the complete paid covector P and R=P(w)/P(z), every proposed positive physical gain Γ obeys
+
+    ||P−Γ dI||*/Γ ≥ |R|/(||w||+|R| ||z||).
+
+The bound retains actual physical lift norms. The calibrated scalar reporter F(q) has R=0 when q=q_base+gI exactly, with an explicit perturbation bound for the true finite reporter. It proves no cancellation of the independent full history source. Equality of two Golden-scale ratios does not determine the volume term for an arbitrary moving gain; the common cluster gain in §7gl is indispensable. The exact positive-I model S=I²/2+βV has equal ratios at all scales with β≠0. The original Cost−Info source remains open. [Two-row test and sharp scope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SCALE_WITNESS_RU.md).
+
+
+The original SC1–SC7 reader on an explicit periodic matter field exhibits two volume-preserving unit target directions with opposite finite Golden-step ratio differences. Their signs persist for small positive attenuation, while their magnitude vanishes with attenuation under the stated control. On two geometric address groups sharing a single SITE, explicit real link fields with equal target and volume have distinct finite report probabilities. The same reader recovers additive target response at leading attenuation order. These are tests of the actual report component and its specified price, not a calculation of all microscopic Cost−Info terms. They constrain the application of §7gl before interpreting a ratio difference as a universal cosmological source. [Finite matter ratios](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FINITE_SCALE_SLIP_RU.md) · [Shared SITE geometry](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SHARED_SITE_UNION_RU.md).
+
+
+On the native G and SourceI² port, two equal-composition pairs of finite words plus one short comparison identify the first-order internal ratios of the stated positive coherent-amplitude weight model, leaving a common per-letter and boundary gauge. The calculations cover all eight protected Spin-port columns and the actual 0/10 encoder. Absolute source scale and the identification of this coherent weighting with full Cost−Info remain open. [Native coherent work tests](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/GOLDEN_WORK_GAUGE_RU.md).
+
+
+Eight positive attenuation settings of the original polynomial SC1 reporter recover the finite geometric and two-component material target exactly by interpolation, including the nonlinear shared-SITE contributions. A finite positive Golden-prefix selector implements the signed combination at the probability level with every rejection retained. Its gain is explicitly small and the controller plus all eight field words have not been compiled and priced. Identification of this new marked experiment with the original complete Cost−Info history and control of all physical source rows remain open. [Eight-reader construction and checks](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/EIGHT_READERS_RU.md).
+
+## 7gn. Original geometric calibration and retained eight-reader source
+
+The preceding eight-reader polynomial identity is valid for a common positive reference parameter. Its reported SC2 numerical example b=1/(2k0) is a scalar calibration, not a certification of the original full geometric F2–F6 reference. There b_ref=F_grid/(s_ref² k0), with F_grid<1/8 and s_ref≥1. The actual α_h and full source/gain must be retained. Eight transformed field inputs with fixed genuine references can be placed in one finite controlled catalogue under the documented common chart, admissibility and paid-preparation conditions. This is a new input instrument, not a proof of the complete original history. [Geometric audit and reconstruction](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/EIGHT_GEOMETRIC_AUDIT_RU.md).
+
+For the existing positive marked construction, retain the complete selector, original outcome and final mark. The specified average parsed length minus full CQ entropy has positive leading coefficient 68.535980396... times the eight-reader mark gain. Each extra independent native noisy read of the retained mark adds exactly p³ Pr(T=1) to this specified average, with all old archives retained. The actual additional conditional edge prices and physical Info must be bounded separately. [Retained histories and native repetition](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/EIGHT_RETAINED_RU.md).
+
+Two alternatives retain all outcomes: an exact fixed-reference interpolation with a separately calibrated matter input, and a direct reading of READY and REPORT from two original addresses. Both define new instruments. Their quoted SC2 gains use scalar readiness; the geometric writer, its actual paid readout, controller and complete source require their own calculation. [Fixed-reference construction](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FIXED_REFERENCE_RU.md) · [Direct address instrument](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/ADDRESS_READERS_RU.md). GR_closed=false.
+
+## 7go. Repeated physical readout, full clock and independent banks
+
+On the two actual six-wire NPS2 banks, add M genuine noisy CX/NC1 readers of the retained control. At M=12 the complete growing-clock spectral Book functional has a rigorously positive difference between the banks: feedback is enclosed and the total heat of both degrees is bounded, giving an interval [7.863819826e-11, 6.2351105286e-10]. Positivity holds for M≥13 as well. The specified registered-code mean differs by M p^11, while the spectral contrast vanishes with M. Immediate versus terminal registration and the original input cut are distinguished. This is a finite two-bank result, with moving prior Gram and the physical identification of the microscopic ledger still open. [Actual readout and full-clock calculation](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/REPEAT_CLOCK_RU.md).
+
+A finite field-independent cyclic selector extends the eight-setting geometric target to eight independently varied bank inputs. On the diagonal, all zero-sum differences of the ideal normalized source cancel. Address-error bounds include misrouting between active tags; they require a registered field-independent selector and do not include errors in the actual field preparations or their work. [Cyclic construction](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/CYCLIC_CATALOGUE_RU.md).
+
+For the canonical SC3 two-register preparer, a balanced address selection and 27 genuine copies of the registered REPORT give a positive leading dI_h coefficient for the full fine classical log, including READY=0 and the selector. The count is minimal in the specified family and a real finite equal-duration pair checks the sign. The complete full-CAR post-state, apparatus costs and remaining independent source rows are not fixed by SC3. [Full fine-log calculation](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/BALANCED_FINE_RU.md). Physical GR remains open.
+
+## 7gp. Weighted joint recovery, fine CQ cut and two independently varied legs
+
+For the original noisy scalar-effect report and m genuine conditional rereadings, full-joint-effect sector recovery simultaneously saturates the cold operator bound for every m. With N fresh queries the normalized contribution of an independently moving old Gram is O(1/N). The admissible fixed-joint-effect vertical rows vanish at this optimum. Variations of the conditional reread effects are separate physical rows, not included among those verticals. Later-reader transport, oldRIGHT, native compilation and the full physical economic ledger retain their stated conditions. [Weighted joint recovery and actual gain](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/WEIGHTED_RECOVERY_RU.md).
+
+The pinned EI14c full resource writer has an independent original READY and retained detector environments. On the declared scalar protected cut the complete CQ fine-record entropy follows from the joint scalar effects, including a retained read-only SITE. For arbitrary submitted mixed resource inputs, the exact 1024-entry report-effect interval bounds binary correlation information by 1.529e-11 nats per sample; this is a finite-contrast bound, not a uniform bound on its derivative. Unaccounted physical costs and field-dependent apparatus effects remain. [EI14c protected cut and quantitative limit](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/EI14_FINE_RU.md).
+
+On the independently variable forward/backward-leg arena, crossed native executions have identical cold determinants despite a nonzero change of the recorded bit; the entire heat difference is bounded. Their common positive calibration fails to match both compared full spectral contrasts. This independently varied leg is outside the mechanically reversed geometric compiler and outside a fixed-effect vertical fibre. Actual common physical lifts and the entire microscopic ledger remain necessary. [Four crossed native programs and scope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/CROSSED_REPEAT_RU.md). Physical GR remains open.
+
+## 7gq. Full-journal conditional stationarity on genuine noisy reports
+
+On the original binary noisy rereader, a physically recorded complement and conditionally paid zero tokens align both the normalized Kraft mass and the canonical born sector mass with the true conditional law of D given T. At the scalar joint-effect centre, the complete registered CQ code price is M(2+Pr(T=1)); arbitrary first-order changes of the conditional joint effects have zero contribution while the T source remains. The exact CQ relative-entropy identity and a dimension-independent quadratic effect bound include an arbitrary, even singular, retained old state. The construction requires real control and registration, and all controller work, rejected branches and microscopic valuation remain in scope. [Guarded noisy source and native operations](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/GUARDED_NOISE_RU.md).
+
+A distinct reference-calibrated retention mark is independent of T and maximizes the same cold conditional tree over all normalized permitted mark laws; this requires finite native compilation and is not a repeated read of T. An actual common marked-prefix comparison for EI14c bounds the complete CQ source despite correlations with SITE, subject to the named common-state and complete-dilation conditions. Finally, the explicit positive regular-Q8 path lift fails to reproduce two actual full spectral prices and gives a positive forbidden-11 effect. It is a counterexample to that specified lift, not to every possible Book valuation. [Calibrated retention](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/CALIBRATED_RETENTION_RU.md) · [Marked common prefix](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/MARKED_SPLICE_RU.md) · [Regular Q8 test](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/REGULAR_ENCODER_RU.md). Physical Cost−Info binding and GR remain open.
+
+## 7gr. A native guarded parser, absolute-site reports and the information operand
+
+A fixed native schedule with six births and 28 square calls generates the four guarded codes on all branches, with accessible live T and H=1. The exact word preserves the old controls; the parser, measurement transport, rejected branches and full microscopic work remain physical obligations. On this word a literal unit-multiplicity path sum with the explicit conditional self-information hypothesis has a nonzero first noise response, while the specified mean CQ code and optimized cold sector are stationary. The computation does not select that hypothesis as the unique Book valuation. [Native parser and three source responses](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/LIVE_PARSER_RU.md).
+
+Two sequential real address writers with scalar joint effects can report their complete outcomes in absolute SITE order without measuring the living SITE, including an entangled oldRIGHT. Arbitrary tariffs on that full registered outcome have equal means under the two temporal orders. Earlier chronological marks and unobserved path work remain separate. [Absolute-site finite instrument](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/ABSOLUTE_SITE_PAIR_RU.md).
+
+Changing a fresh pointer's noise does not give new information about the old hypothesis conditioned on the retained T, yet it changes the complete report entropy and its paid length. These are distinct precisely defined information operands on the same history. The graph statistical identity PA3–PA6 remains a conditional route with its actual heat, full source and right-lift budgets. Identification with the complete microscopic Cost−Info is still open. [Information comparison and graph source](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/GUARDED_INFORMATION_RU.md).
+
+## 7gs. Fresh-pointer coherence, full SITE sorting and the historical operand
+
+At the actual pre-read cut, a fresh pure golden pointer factors from every prior quantum WORK, matter and reference. Its new recorded noise is unpredictable from that old memory. The difference between record entropy and information accessible from a given old memory is exactly the pointer's relative coherence plus conditional information in a purification. An actual inverse test and a dimension-independent entropy bound handle imperfect preparation. The original physical price of losing this coherence remains unassigned. [Fresh pointer, information identity and native return](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/GUARDED_PURITY_RU.md).
+
+A conditional finite traversal of every real SITE cell, followed by sorting the complete address log, has scalar effects on the protected old SITE and oldRIGHT if the genuine regenerated per-cell effects are scalar and all factory outcomes remain. A full early chronological mark preserves this property only under the stated common conditional-law criterion. A real 4^4 matter field witnesses failure when a first field-dependent mark must be printed. Full path work and the large geometric catalogue remain physical requirements. [SITE traversal and early-mark criterion](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FULL_SITE_SORT_RU.md).
+
+Two actual NPS2 plus LIVE programs, with all H branches and K=15 paid later copies, have negative complete RAW and registered CQ contrasts but a positive counted-branch pressure contrast under the explicit terminal self-information and positive unit-multiplicity hypothesis. The full growing-clock heat bound is included. The golden irrationality also excludes exact Born marginal matching with any finite fixed multiplicities in that particular identical-per-outcome model. Other microscopic path costs, information assignments, phase cancellations and the complete physical Cost−Info remain open. [Full-clock finite comparison](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/COUNTED_SEPARATOR_RU.md).
+
+## 7gt. Retained SITE, clock coherence and the finite-tree information law
+
+For K full traversals of a single protected SITE, retain all early chronological marks. A genuine final SITE reading gives the exact full CQ entropy as the sum of the local report entropies plus the old-state dephasing increment. That increment cancels in same-input active versus null comparisons at each physical field, even for a correlated oldRIGHT. Without the final reading, the single remaining information term is between zero and log of the SITE size over all K traversals. Availability and cost of the last read, real common prefix and all internal field-work rows remain conditions. [Late SITE and native check](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/LATE_SITE_RU.md).
+
+At one interior clock stage the recorded pointer's lost coherence equals the change in relative entropy against the full-graph Gibbs state. A global record pinching introduces a separately bounded energy term; this does not assert the bound at the Gibbs optimizer. Under explicit BORN and local Shannon GAIN for the partial registered tree, four LIVE copies require a specified difference in conditional additional work if realized root information is nonnegative. Intermediate full-physical Info and costs remain unassigned. [Clock coherence and guarded Bellman test](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/CLOCK_COHERENCE_RU.md).
+
+On any finite registered tree, conditional likelihood gain against the normalized actual code reference yields weights proportional to the same Born leaf law, while its expected value is a relative entropy rather than local Shannon entropy. On two actual native noise settings these choices and the complete spectral functional have their independently computed source contrasts. Their selection, coherent phases, full costs and the binding of the physical Cost−Info remain open. [Likelihood tree and exact finite comparison](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/LIVE_GAIN_TREE_RU.md). GR remains open.
+
+## 7gu. Retained graph weights and a spectrally silent recorded source
+
+On the original growing clock, after a common paid return-age window, local compressions of the complete Gibbs heat operator approach a fixed scene operator times the identity on WORK with an explicit factorial tail. Positive weights formed from actual retained output blocks sum, after one calculated field-independent normalization, to the full two-degree graph partition up to the stated C1 error. All fine outcomes, rare probabilities and oldRIGHT can remain. The fixed scene, same stage and admissible input families are essential; the full geometric compiler was not replayed. Equality of these graph weights with microscopic Cost−Info is not asserted. [Local Gibbs and retained records](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/LOCAL_GIBBS_RECORDS_RU.md).
+
+On a single shared H.1 prefix with accessible recorded T, two two-birth NC1 suffixes have exactly conjugate full clocks and equal feedback, while the specified complete recorded CQ price differs by 0.4973840999466865... times Pr(T=1). Independent PVM stages, control routing and the complete economic work remain separate physical obligations. This supplies a same-history source test rather than identifying either price with the entire ledger. [Spectrally silent recorded source](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SILENT_NC1_RU.md).
+
+The two native LIVE programs retain a strict full-spectral contrast even after 64 actually paid tail-reading registrations. Under the explicitly conditional unit-normalized BORN plus local Shannon-GAIN interpretation, their finite entropy and path-cost budgets constrain unaccounted history information and work. This tests that interpretation on the declared reader and is not a physical selection of all Book03 economic operands. [Paid tail audit](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/PAID_TAIL_AUDIT_RU.md). Full physical Cost−Info binding and GR remain open.
+
+## 7gv. A full-tree balance and the remaining physical root source
+
+For any finite registered tree with positive spectral weights Q, full path costs C and actual Born law P, matching all normalized economic weights to Q while imposing local Shannon means uniquely determines the edge increments. The resulting root residual is E_P C − (1 + 1/ν) H_φ(P) + [log_φ Z_N − D_φ(P||Q)]/ν. Its physical variation, with all independent rows and right lifts, is the exact remaining source difference under those hypotheses. The rare-outcome correction has an explicit bound without inverse minimum P. Absolute unit normalization fails on the declared paid example, while a field-independent constant can still leave stationarity unchanged. The finite scalar secant then constrains the change of unaccounted work to [0.184079147532, 0.184079717293]. These statements do not establish the physical Shannon operand or the full microscopic costs. [Full-tree theorem and checks](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SPECTRAL_TREE_BALANCE_RU.md).
+
+A distinct likelihood gain exactly reconstructs the same graph ratios and its root normalization; for the specified actual noisy reader it is incompatible with local Shannon under the stated continuation prices. A second native two-sector comparison rules out the particular code-only ledger at ten copies. The physically selected information task, control, all other work and source derivatives remain open. [Gibbs root ledger and native witnesses](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/GIBBS_ROOT_LEDGER_RU.md). Physical GR remains open.
+
+Four native reader programs isolate the correlation of their registered reports while cancelling any sum of prices determined by each active reader and the entire old memory. Their joint information contrast is (1−q)·0.363618690621..., under coherent retention of the shadow wires. A real joint controller on both new results can change the sign, and its physical implementation and routing require payment. Thus the cross-reader physical price is an independent source obligation, not a proved closure. [Paired readers and scope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/PAIRED_READERS_RU.md).
+
+## 7gw. Complementary joint prices and the scope of golden refinements
+
+Two complementary native preparations and four reader programs each cancel a shared measurable joint reader price, even one involving both reports and arbitrary old memory. Their full registered entropy contrast has coefficient 0.204490084039... before the common field factor. Prices depending on the hidden heads, shadows, preparation label or program address and the actual routing remain independent obligations. [Eight-program comparison](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/COMPLEMENT_PRICE_RU.md).
+
+Any finite positive complete binary refinement tree with actual edge costs 1 and 2 preserves each parent reference mass by p+p²=1. Thus, on the declared last LIVE error, such refinements cannot by themselves reconcile the graph-likelihood gain with local Shannon. The quantitative incomplete-tree bounds and the distinction from quantum holonomies and unpriced controllers are essential. [Complete refinements and scope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/REFINEMENT_MASS_RU.md). Neither result establishes the selected physical Cost−Info or GR closure.
+
+On a finite Born tree, event surprisal and the realised change of the remaining-leaf entropy have the same local Shannon average but distinct path values. Monotonicity across attainable independent events with additivity, or an explicit repeated-event compatibility plus nonnegative complements, selects surprisal. Neither extra physical condition is derived from the Book definitions. A native two-history comparison quantifies the different required path prices, including the positive Gibbs correction. [Information selection and assumptions](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/EVENT_GAIN_SELECTION_RU.md).
+
+A signed comparison of 24 native programs strengthens the cancellation to every affine mean price on the complete post-preparation work memory, including hidden sources, shadows, readers, retained outcomes and old reference. An exact five-frequency recurrence annihilates the prepared-state mixture; the registered-information contrast retains a coefficient Γ in (0.07196831, 0.07196833). It requires the same post-preparation physical instrument across six settings. Accessible preparation labels or graph history, nonlinear pricing, actual routing and all CD13 lifts remain open. [Memory recurrence and full limits](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/MEMORY_RECURRENCE_RU.md).
+
+## 7gx. Source transfer without matching leaf weights and the program memory
+
+The full scalar or orthogonal-amplitude source can be compared with the same graph partition without equating their individual normalized leaf weights and without selecting local Shannon Info. The exact source difference is bounded by the variation of the full price defect plus sinh(osc(defect)/2) times the square root of the graph-law Fisher information. An actual retained quantum dilation bounds that Fisher term without dividing by the least outcome probability. The sufficient condition uses the same gain, physical norm, independent inputs and right lift as CD13. A finite full H.1 clock with entangled oldRIGHT verifies one preparation row. The physical full price, its derivatives and the admitted geometry still require proof. [Unequal-weight source bridge](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/UNMATCHED_WEIGHT_BRIDGE_RU.md).
+
+The 24-program recurrence uses six separate fixed schedules and does not require a common program register. If an implementation instead uses one reversible controller with six orthogonal program inputs, indistinguishable prepared work outputs at T=0 force the program information to survive in the complete environment. An early diagnostic distinguishes two schedules but disturbs the original run and does not show the label is accessible at its final cut. Actual history-dependent tariffs and controller costs remain independent obligations. [Program-memory audit](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/PROGRAM_MEMORY_NOHIDING_RU.md). GR remains open.
+
+A constructive suffix rereads one previously registered field bit twice, without cloning or rereading SITE. For the declared registered code-minus-CQ operand, it retains every old record, flags, new reports and rejected branch. An independently admitted controller preparation u_z for each old positive record z has unique stationary value p^2 and positive L2(P) Hessian; after that stationary reduction, the added source is 2p^6 D Pr(T=1). Applied to the conditional eight-setting relation Pr(T=1)=pi_0+g_h I_h at fixed actual calibration, the added geometric-matter source is 2p^6 g_h D I_h. The old catalogue's source, finite compilation and routing, physical admissibility and cost of u_z, full clock, Book Info and every other independent row remain necessary, with the real norm and right lift divided by the actual gain. [Balanced controller and same-record construction](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/BALANCED_CONTROLLER_SOURCE_RU.md). Full physical GR remains open.
+
+If a complete additional physical price W couples all independent controller preparations, its stationary response displaces the registered-only optimum. Strong convexity gives a quadratic bound on the resulting registered field-source error via the fourth moment of the P-weighted W gradient and the Fisher information of the complete old record; a retained isometric dilation bounds that Fisher quantity. The weighted gradient may itself diverge on rare records. Explicit field derivatives of W and of the old price, field-dependent calibration, all other stationary rows and the gain/right-lift normalization remain independent obligations. [Controller stability and its physical boundary](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/CONTROLLER_STABILITY_BOUND_RU.md).
+
+## 7gy. Native controller compilation and conditional envelope
+
+A forward-only 14-letter SourceI/G/CX word equalizes the retained NC1 controller tail for both N sectors, preserving N and its recorded complement. Its operator identity holds on all 32 columns including the old Spin and port. After equalization the full final reader states are related by the simultaneous swap of N with its complement and of both complete readers and their tails. Any actually established invariant terminal operand therefore has equal N-sector values; the full conditional CQ envelope and its field derivative are explicit even without that symmetry. The initial measurement, intermediate work states, growing clock, routes and physical Book valuation are not inferred from this final-state identity. [Tail equalizer and exact controller envelope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/BALANCED_TAIL_ENVELOPE_RU.md).
+
+The two conditional-address readers admit an explicit finite CX/marked-Toffoli implementation with resources prepared before the new controller, both Toffoli completed before either final report, and every success and abort retained. Scalar input-independent service effects give a complete declared registered code-minus-CQ ledger; for the stated finite caps the successful report coefficient is 0.291450701145... times D Pr(T=1). Actual SourceI routing, the full adaptive clock and Book Cost-Info remain open. [Native balanced factory](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/BALANCED_FACTORY_RU.md).
+
+The eight-setting selector now has an exact finite Boolean compilation: all 2^36 tapes are covered by a shared 648-node diagram with six outputs and at most 2592 marked Toffoli, 1304 CX and 656 clean work wires. It retains all 36 physically printed Golden symbols, including the paid extensions after the old stopping time. An explicit heralded construction, with resources and failures retained before the field, has stated success probability beta=0.999301158232... under independent fresh-factory assumptions; the complete multi-million-birth word has not been executed, nor has its full physical clock and price been selected. SC2 gain is not the calibrated geometric-bank gain. [Finite selector and exact masses](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SELECTOR36_NATIVE_RU.md). Full physical GR remains open.
+
+## 7gz. Compact fixed-reference selector
+
+The previously proved fixed-reference geometric interpolation admits an exact 24-symbol reversible selector. A shared 363-node Boolean diagram covers all 2^24 tapes and requires at most 1452 marked Toffoli, 734 CX and 371 zero WORK wires, retaining every Golden symbol and all heralded failures. With the declared independent finite factories, readiness is about 0.99960845709. Under the stated common fixed calibration and equal true geometric-bank readiness, its marker gain is between 3.06757 and 3.06759 times that of the published 36-symbol selector at the same interpolation step. The two are different field programs; no full-source equivalence follows. In a finite F2-F6 reference example the true readiness alpha_H and physical norms remain uncomputed, and the total Book price, old bank source, routing and global clock are not selected. [Compact selector, assumptions and checks](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SELECTOR24_NATIVE_RU.md). GR remains open.
+
+An explicit smooth F2-F6 reference uses both original real CAR components as sine and cosine with one common amplitude. Their full forward-difference square is site-independent and gives both required metric signs; with chi_H=1 the geometric reference F_H remains in (160/1601,1/8) and tends to 1/10. The full CAR16 moment and finite periodic edges were checked, and a site-controlled SO(16) target is given. Its native loader, true readiness alpha_H, complete operator norm and physical price remain uncomputed. At H=1/4 a witness gives Lambda>=1 for the declared full material operator, excluding the scalar t=1/256 example in the variable-attenuation contract; this restriction is not asserted for the distinct fixed-writer interpolation. [Smooth two-CAR reference and scope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SMOOTH_TWO_CAR_REFERENCE_RU.md).
+
+A conditional composition retains one actual SITE, oldRIGHT, the 36-symbol selector, the recorded T and the marked balanced reader. An explicit SourceI word prepares T=0 even for early abort. At the stated F2-F6 reference and fixed calibration, the additional registered T-plus-suffix source has coefficient about 9.03749e-31 alpha_H^2; the actual geometric bank, its true preparation, all prior Cost-Info and one common adaptive clock remain uncompiled. [Composed geometric instrument](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/COMPOSED_GEOMETRIC_INSTRUMENT_RU.md).
+
+For the separate 14-operation tail corrector, the complete 448-dimensional circular clock and both Hodge degrees are calculated with actual SourceI and all workspace columns. The genuine post-NC1 rank-16 cut has positive feedback J=7.204226189964e-6; the full rank-32 cut is a different F=0 problem. The prior registered NC1 code-CQ source is p^3 Dq while this fixed clock has zero source in q. This is a scoped segment, not the complete coupled adaptive clock or a physical Cost-Info identification. [Full corrector clock](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/CORRECTOR_FULL_CLOCK_RU.md). Full GR remains open.
+
+## 7ha. A single recorded adaptive clock
+
+One explicitly compiled growing clock joins actual NC1, a retained orthogonal outcome environment, data-controlled continuation and the tail equalizer. It has 57 stages, four births and 16 SourceI calls; its full input cut and all old-input columns are checked with arbitrary protected RIGHT. The exact feedback spectrum and the two-degree thermal trace include the entire 22944-dimensional clock without adding independent segment prices. This is a smaller execution than the complete BALANCED factory: its known-one factory and failures, geometric bank, full physical Cost-Info and admitted geometric source rows remain open. [One recorded adaptive clock](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/NATIVE_ADAPTIVE_CLOCK_RU.md).
+
+A new SITE-controlled material effect compresses only CAR classes 0, 1 and 15 to a fixed Fourier band while retaining the entire high-frequency filler. On independently regenerated copies in the stated uniform-density band it reproduces every original local q_x and its in-band tangents, with an explicit H-uniform operator norm bound. It is a different effect; its Naimark implementation, full postmeasurement history and physical price are not inherited. Conversely, any joint linear projector on all 82 equal Choi-programme copies which exactly preserves an open smooth family also preserves a homogeneous high-curvature witness by analyticity, forcing the original compressed H_f norm to be at least 1028/(65025 H^2). This does not rule out a different effect, finite catalogue or approximate encoding. [Band-limited material effect and joint geometric bound](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/BANDLIMIT_JOINT_HQ_RU.md). GR remains open.
+
+Scope clarification: the material projection above preserves the explicitly introduced site-expanded resource, not the original Fourier128 together with its right register. On the latter, the L=4 vacuum counterexample retains only 1−27p/64 of the norm. [Original Fourier check and conditional fresh-purifier decoder](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FOURIER_FRESH_LOCALIZATION_RU.md).
+
+The smooth two-CAR reference has a finite dyadic SITE-controlled loader using one shared SITE and native G/CX plus marked Toffoli/CZ/CCZ factories. For L=4 all CAR columns and exact SITE controls are checked after fixing the physically prepared auxiliaries; the specific run-length word approximates its chosen SO(16) completion within 3.858e-8 while preserving the desired prepared |1> column. Its approximately 59.7 million G letters have not been replayed individually, and its completion is not the earlier O_n away from that column. The finite error is far from a sufficient normalized GR-source bound, while the other Choi/Julia copies, full bank, adaptive clock, complete price and independent rows remain open. [Dyadic material loader](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/DYADIC_CAR_LOADER_RU.md).
+
+## 7hb. Local full-norm route and native-reference recalibration
+
+A new declared single-SITE site-local architecture uses two regenerated groups of five complete CAR16 inputs and two Choi programmes per material query. Its specified tensor-monomial Hq and full normal-projected CAR16 Hf obey the explicit full-Hilbert bound max(norm Hf,norm Hq)<2^973/H^2. Separately paid high-curvature reference fields then give a fixed positive reference argument and, under the stated independent-factory readiness and ideal effect hypotheses, a positive marker gain proportional to H^2. This is not the old global Fourier resource: physical local-state writing, geometric admission, actual costs, the enormous norm constant and all CD13 source rows remain open. [Local high-reference route and scope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/LOCAL_GEO_HIGH_REFERENCE_RU.md).
+
+For L=4 the smooth two-component CAR reference admits a different exactly realized common radius: the 8xG^89 Gray word supplies A*=p sin(712 theta_G) with positive filler, and its entire 712-G sequence has been replayed on full matrices. Recomputing the physical fixed matter scale a*=Delta_y*/Delta_x yields the original target I_H in the exact eight-point SC1 interpolation. This removes the previously estimated *common reference-amplitude approximation* from that conditional identity. A globally heralded 32-loader preparation and independently ready individual report arms are distinguished, with their different source factors; neither their actual factorization nor the native current-field scaling, whole bank and Book price have been established. [Common native calibration and independent exact-field replay](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/COMMON_NATIVE_CALIBRATION_RU.md).
+
+For L=2^d with d>=4, an exact coherent circular CAR-reference loader with a common success factor cannot be built from the stated finite real Golden/Hadamard alphabet even on one prepared CAR column: the ratio of its two SITE amplitudes would force cos(pi/8) into the native coefficient field. Finite approximation, input-dependent success, another alphabet or a restricted set of sites remain possible. A concrete bound includes all dyadic carry edges and the periodic wrap; physical kappa limits and complete CD13 remain open. [Dyadic phase field and scope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/DYADIC_PHASE_FIELD_RU.md). Full physical GR remains open.
+
+## 7hc. Carry compensation, original Fourier and retained record
+
+For approximate native SITE phases, an explicitly site-dependent reference coframe and a field-independent local rescaling of the current coframe give an exact eight-setting polynomial identity for I_H, including carry and wrap. The L=16 numerical control uses the actual long-word phase intervals, not a letter-by-letter replay. The site-dependent coframe, complete common readiness, paid clock and all physical Cost−Info rows remain unconstructed. [Carry compensation and lifted error budget](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/CARRY_COMPENSATED_GEOMETRY_RU.md).
+
+An original Fourier128 vacuum counterexample fixes the scope of the earlier site-expanded bandlimit. A fresh and accessible purified Fourier resource admits an additional conditional controlled decoder and local filtering on one retained SITE, without acting on an independent oldRIGHT. This uses a new paid preparation, changes the original resource's full right-record history, and does not establish source or price equivalence. [Fourier resource and conditional decoder](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FOURIER_FRESH_LOCALIZATION_RU.md).
+
+Reversibly replacing the output flag by E=N xor T yields a 102-stage native growing clock. For one specified terminal E-code, one particular full-block code-minus-CQ operand vanishes; E alone also has zero q response and does not recover the geometric marker. A previously printed N-code must still be paid and retains its p^3 Dq source. Physical readout of the retained signal, the actual terminal printer, selected Book03 information and all other source terms remain open. [Error-coded clock and retained histories](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/REVERSIBLE_ERROR_CODE_RU.md). GR remains open.
+
+## 7hd. Native Fourier decoding and the retained marker
+
+On the explicitly accessible fresh Fourier purifier, one native reversible schedule computes the original 64-pair lookup and cleans its own scratch before the equality filter. Its successful logical word uses 456 marked Toffoli, 225 CX and two SourceI, plus genuinely prepared scratch; its action and source-port/Spin route are checked on the full declared columns. The conditional factory readiness does not include original resource production, actual Choi format or a complete clock. [Native Fourier uncompute](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/NATIVE_FOURIER_UNCOMPUTE_RU.md).
+
+In the specific conditional one-attempt, unamplified 80-Fourier/180-Choi local-filter architecture, localization readiness behaves as H^1040, so its ideal high-reference gain is O(H^2082) rather than retaining the numerical constant evaluated at H=1/4. This is not a bound on other native architectures or on the conditional coherent amplification described below. The resulting actual normalized source and Book03 costs are not computed. [Refinement and exact prefactor](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FOURIER_FRESH_LOCALIZATION_RU.md).
+
+The terminal E=N xor T effect is p² I on the full old carrier, while the retained N effect is diag(p²,p) on T. Thus E alone has zero input response; the N/E joint record contains the old marker but its physical readout and complete price remain separate. [Signal and complete effect](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/ERROR_CODE_SIGNAL_RU.md). Full physical GR remains open.
+
+## 7he. Fixed-coframe Julia words and terminal-code scope
+
+For the fixed L=16, rho=nu=1 example, SITE-dependent full Julia32 reference coframes and one current coframe have finite native run-length schedules; all 32 columns are checked via the specified idealized rotations and separate integer Gray control. The about 79 trillion G letters and their inverse-routing CX are counted, not replayed. Programme multiplexing, other input fields, the common carrier, norms and complete physical price remain open. [SITE-controlled Julia32 fixture](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SITE_COFRAME_JULIA_RU.md).
+
+Routing the final NC1 to retained N instead of E preserves the nonzero marker in one specified code. Both resulting full 102-stage clocks have the same feedback operator at the fixed cut, and their heat traces admit an analytic bound on a fixed scene. Equal logical counts do not identify physical route prices. [Signal-routed clocks](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SIGNAL_ROUTED_CLOCK_RU.md).
+
+For all 16 deterministic one-bit terminal recodings, the partial registered code-minus-CQ source equals the corresponding output slope when the old N outcome is actually registered and only that terminal code is priced. If N and its already known complement are both priced, the visible code source cancels while their joint signal remains. Coherent unrecorded environments, full Book03 information and all execution prices require separate analysis. [Exact recoding classes and scope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/TERMINAL_RECODING_CLASSES_RU.md). GR remains open.
+
+## 7hf. Conditional coherent localization and a complete pair clock
+
+If complete coherent resource preparations, their inverses and the relevant phase reflections are physically available, SITE-controlled amplitude amplification replaces the one-attempt localization probability by a common success probability on every SITE while retaining arbitrary oldRIGHT. The exact L=4 ideal example yields probability about 0.639 for all 80 Fourier and 180 conditionally specified Choi copies with 4700 source or inverse calls. This does not establish the real seed, reflection circuits, coherent access to failure environments, physical gate cost or their field derivatives. [Coherent localization and limits](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/COHERENT_LOCALIZATION_AMPLIFICATION_RU.md).
+
+An explicit controlled Julia catalogue covers all eight field settings on the declared fixed L=16, rho=nu=1, e=8I fixture, with about 7.89e14 G calls in compressed run-length form, not literal replay. Full-programme admission at kappa, arbitrary fields, remaining banks and complete cost remain open. [Eight-setting catalogue](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SITE_EIGHT_CONTROLLED_CATALOGUE_RU.md).
+
+A single 99-stage clock retains both H outcomes and performs real NC1 readings of N and N xor H. The H=1 pair is complementary, while H=0 continues as the distinct (N,N) branch. The all-branch three-code conditional operand has source 2p^4 Dq; this does not identify Book03 Info or implement abort, a physical H-and-N reporter, terminal printers or the full BALANCED_FACTORY. [Native pair clock](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/NATIVE_BALANCED_PAIR_CLOCK_RU.md). GR remains open.
+
+## 7hg. Address reflection, native inverse and stopped-pair interface
+
+The L=4 Fourier neighbor-address phase oracle has a literal reversible logical schedule verified on every SITE/address pair, including wrap, with 14 marked Toffoli, 70 or 74 CX and two SourceI before scratch preparation and factories. READY-and-address and Choi reflections, the full raw preparation and Book03 price are not supplied. [Native neighbor phase oracle](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/NATIVE_NEIGHBOR_PHASE_ORACLE_RU.md).
+
+For an arbitrary target, port and Spin, SourceI² routed through SWAP implements Z and gives the exact native inverse G†=ZGZ without a success-only known-one assumption. A direct fixed-vacuum Fourier seed has a conditional one-attempt readiness around 2.19e-3347 for its stated unoptimized factories, not a lower bound for other constructions. Coherent birth dilation, full field-dependent U_C and its source remain open. [Raw vacuum and full-column inverse](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/RAW_FOURIER_VACUUM_INVERSE_RU.md).
+
+A three-outcome typed early-abort pair has a zero partial code-minus-CQ source and a nonzero joint marker effect, conditional on an admitted stopping dispatcher. The actual branch-controlling scheduler and physical terminal transmission are not compiled; a comparison of two explicitly specified non-abort programs shows that final effects and feedback alone do not fix the full heat clock. [Typed abort and controller gap](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/TYPED_ABORT_PAIR_RU.md). GR remains open.
+
+## 7hh. Complete work pullback of the literal 34-stage reader
+
+The actual LIVE_PARSER word now has a complete price-marked calculation for the declared additive local-mean work class. Every one of its six births and 28 square calls is included, with the actual SourceI port routing, arbitrary old Spin/port states and all local Hermitian marks. The deferred joint terminal-check variant is explicit. Exact native arithmetic computes all 604 post-stage basis maps and 580 pre-gate maps; the full old-input work image is B_Spin+B_port+A_T, of dimension 22 before and 20 after recording T. These dimensions describe the fixed-word operator, not all independent apparatus derivatives. Current spectral-work sensitivity on T has the sharp bound 9−4p for independently bounded positive local marks. Real spectator and moving-mark sources remain.
+
+With fixed canonical noise, full CQ and old-hypothesis Info differ by a constant on this field section. All stages charged by I give a complete specified suffix price 38+π. Changing only the actual first CX charge to I+λP(T=0), for fixed λ=0,1,2, gives 38+λ+(1−λ)π with every stage still positively charged. The actual current unitary/isometry work rows vanish at the canonical recorded-T centre; the specified parsed source is stationary on the declared conditional fixed-effect fibre. The three models therefore have positive, zero and negative field sources without omitting a stage. None is asserted to be the original physical valuation. A free λ would add its real equation.
+
+The new CW3 and CW12a retain initial-state, independently varying gate/birth, moving-price and cross-copy adjoints. CW14 is the direct full-dual binding budget with actual M(1+d)g_h and the physical right lift. The physical input still missing is the genuine native stage-valuation law or an equivalent transfer, together with all outside preparation/controller/terminal charges. Uniform gate counts, positivity, fixed noise and small endpoint observables do not supply that law. [Complete proof, all-stage table and reproducible calculation](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/COMPLETE_WORK_SOURCE_RU.md). Obligation C remains open; GR_closed=false. This does not promote a scoped terminal, the assembly, or the existing task lifecycle.
+
+
+## 7hi. Actual reference compilation in the complete same-history source budget
+
+The actual L=4 dyadic CAR loader has one common radial error and exact SITE phases. Its true material references remain exactly opposite, with squared amplitude ratio tau in (1.0000040951338097, 1.0000040951338098). The original eight-setting polynomial cancellation therefore survives without changing the programme: the marker source has actual gain tau*g and matter coefficient k0/tau. On the original fixed physical calibration the coupling error is in (-0.000095892926298, -0.000095892926297). Its normalized source is exactly minus this coefficient times the complete material covector. It does not incur the generic inverse-small-gain penalty for an arbitrary probability error; the material dual/right-lift norm is still required. All true readiness, offset and calibration derivatives remain. [Exact source theorem, native-word intervals and check](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/DYADIC_REFERENCE_SOURCE_RU.md).
+
+For finer dyadic SITE phases, the positive and negative reference profiles can differ at a site. The same eight settings retain one exact degree-ten polynomial term, with eighth-moment -40320, rather than cancelling it. Its full density/PF source and a phase-error bound are retained. Controlled actual norms, radial convergence and phase error o(H) suffice for this reference component; they do not control the price or smoothness of the full growing compiled history. A constant-tau matter rescaling is recorded only as a conditional mathematical map with its real readout and boundary obligations, not a changed physical normalization.
+
+The [single full binding composition](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SAME_HISTORY_BINDING_RU.md) inserts this structured source into the complete native-stage work formula. SB6-SB8 use actual gain N(1+d)*g_tilde, common prefixes, the complete dual and lifted norms, and every independent internal row. The general-dyadic interpolation residual lives on the full physical carrier and can retain a PF source in the kernel of the geometry map. Moving calibration is counted once. Uncomputed outside prices may grow with N and are not diluted by assumption. The mean-work model remains one sufficient interface; the original physical valuation may instead use the existing unequal-weight economic-sum bridge. Thus no new requirement to assign 604 arbitrary microscopic tariffs is added to C.
+
+This consumes a named compilation-error component and supplies one combined source expression, not a numerical full physical epsilon_bind. The original complete Cost-Info, common geometric bank admission, independent stationary rows and required refinement application remain open. GR_closed=false; no scientific terminal, assembly acceptance or task-lifecycle promotion is made.
+
+## 7hj. Fixed-word realization and source preparation
+
+A fixed native logical word with three reusable dummy wires implements the typed three-outcome pair on successful marked Toffoli branches, preserving all old inputs and the two H branches. H=0 continues the common physical schedule, so this is not physical early stopping. Its 914-stage clock treats Toffoli as ideal letters; the factory-expanded clock, outcomes and full Book03 price remain uncomputed. [Guarded pair](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FREDKIN_GUARDED_PAIR_RU.md).
+
+For the two declared L=4 material Fourier128 reference preparations, the existing exact W_Y is involutive and constructs the original fresh reference rather than requiring a separate unary lookup. The conditional success probability of the specified marked factories is about 0.9732 for one reference. This is not the general field-dependent writer or its coherent factory-history inverse. [Fourier reference synthesis](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FOURIER_REFERENCE_BDD_SYNTHESIS_RU.md).
+
+A paid known-one and clean scratch permit an explicit native reflection of a separately specified block of n already present canonical fresh wires. That does not establish a full coherent source preparation with all births and flags on one carrier. [Canonical birth reflection](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/NATIVE_BIRTH_REFLECTION_RU.md).
+
+For one registered amplifier success flag, the explicit partial code-minus-CQ source vanishes if its raw scalar success probability is constant on the actual physical family. When it varies, the source includes its derivative; continuing all 260 flags and stopping at first failure produce distinct exact expressions. This is not an identification of complete Book03 information or CD13. [Amplifier record source](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/AMPLIFIER_RECORD_SOURCE_RU.md). GR remains open.
+
+## 7hk. Guarded LIVE on the common recorded branch
+
+An explicit fixed logical schedule routes the original 28-letter LIVE word to its data only when the retained H is one; the H=0 branch runs on three retained dummy wires and preserves the old carrier. All 32 old columns are checked. On the admitted H=1 branch this permits the same LIVE price model without identifying the random H with an unconditional known-one. A conditional composition with SB4–SB8 keeps the actual branch gain, the complete active work covector and separate costs of all guards, prefixes and failure paths. The full factory-expanded clock and original Book03 valuation remain open. [Guarded LIVE and conditional binding](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/GUARDED_LIVE_BINDING_RU.md).
+
+At the first guarded SWAP, an actual intermediate dummy temporarily holds the old T on H=0. Positive test work marks on that stage therefore have opposite q sources even though the final H=0 dummy is independent of T. These are explicit tests of a model, not selected D0 tariffs; their conditional all-success normalization does not include late-failure costs. Thus the source of the added routing cannot be inferred from the final channel or omitted from the full physical residual. GR remains open.
+
+## 7hl. Fresh native source without a known-one resource and its full economic binding
+
+The actual LIVE word no longer needs a supplied H=1 for the new declared implementation. A seventh Golden birth supplies H; the same 28 square calls keep both H outcomes, all four code slots and arbitrary old Spin/port/RIGHT. All 16 input columns give the complete eight (T,H,E) effects and their actual code lengths. The full conditional code-minus-CQ price is 4p+(5-6p)q, with positive field slope. Its independent H/noise preparation rows are generally nonzero and are not replaced by the older H=1 stationary section. For the separately declared Born-weighted exponential operand, the true four-branch factors are a0=p^3+p^5 and a1=2p^5, with kappa=1/sqrt(5); literal counting has a different ratio and different apparatus rows. No operand is selected as physical Book Cost-Info by this calculation. [Exact 35-stage construction and all sources](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FRESH_GUARD_READER_RU.md).
+
+The real RAW cold is I_old tensor diag(c0,c1), with c1=p^4(1+sqrt(p)), c0=c1+p^6(sqrt(p)-p), and norm <1/3. It is not the former scalar cold. Retaining each completed suffix's fresh wires allows a norm-product bound through arbitrary noncommuting current-query blocks, without resetting old memory. Per-operation query derivative norms are required: derivatives of the uninserted whole-query endpoint can cancel while the inserted source does not. A moving global cut keeps its own full derivative.
+
+On one actual full growing graph, fresh instruments with complete scalar effects have a normalized weighted CP factorization even with entangled oldRIGHT. The absolute weights use the true Z_N=Z_H exp(J), not a prepared local heat slice. The resulting source has positive conditional economic gain, the full graph-root source, the actual normalized heat-ratio source and any independent anisotropic-effect row. There is no division of the thermal error by the exponentially small product of all success masses. This remains a conditional economic-source theorem until the original physical weights and all work/preparation/terminal costs are identified. [One graph, exact source and full dual/lift bound](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FRESH_QUERY_ECONOMIC_SOURCE_RU.md).
+
+The corresponding shortcut using repeated readings of one retained T is excluded on a fixed positive economic collar: the log-sum coefficient lies strictly between -1/(ell*nu) and 1/(ell*(1-nu)), independent of the number of copies. Its conditional-price derivatives remain separate. The N factor in the mean code-CQ source cannot be imported into this log-sum. [Exact old-history source and sharp bound](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/ECONOMIC_REPEAT_SOURCE_RU.md).
+
+SB12 in the [same-history composition](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/SAME_HISTORY_BINDING_RU.md) now combines the fresh source with the existing structured reference/matter error, readiness and calibration derivatives, the full graph and the actual physical residual. The removed premise is the reader's known-one resource; the changed route is from repeated old-bit log-sums to fresh complete queries. The original physical valuation residual, admitted full fresh geometry loader, independent apparatus equations and genuine gain/lift/refinement still require proof. C and GR_closed remain open; no scientific terminal or lifecycle change is made.
+
+## 7hm. Material finite catalogue and physical-price tests
+
+For L=4 one SITE-controlled full-CAR/Fourier word gives four fixed current material configurations with two independent finite field secants. The (+---) signature is retained. A mathematical two-parameter mixed-input section has two independent field tangents only if its two material copies use independently prepared descriptors; the older one-copy Q_z yields a different mixture. Physical Bernoulli preparations, all sixteen material copies for the ten-sign report, general geometry and complete field/source admission are not established. [Two-parameter catalogue](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/TWO_PARAMETER_FOURIER_CATALOGUE_RU.md).
+
+For one physical routing-factory interface, all logical teleport signs and first-cap failure types are retained. The tiny p^384 failures remain positive; the displayed partial code-minus-CQ ledger is conditional on its actual declared registration and does not compute Book03 cost or the factory-expanded clock. [Routing factory records](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/FACTORY_ROUTING_COST_RU.md).
+
+On the guarded LIVE carrier two positive test valuations of one intermediate stage have identical golden spectrum but different input sources. Conditional on the separate unit-step hypothesis and a fixed graph, the omitted physical source must compensate -p²Dpi on the stated independent row. Neither that hypothesis nor the necessary physical row is selected by this test. [Golden work binding test](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/GUARDED_GOLDEN_WORK_BINDING_RU.md). GR remains open.
+
+## 7hn. Golden finite descriptor secants
+
+For the stated L=4 two-component Fourier material catalogue, a single reversible word on independent canonical births gives descriptor levels p² and p²+p^(N+1), preserving the programme and source bits. Two independently regenerated material legs yield two exact nonzero finite secants with the stated (+---) signature. For 32 descriptor seeds and appropriately increasing finite factory caps, the conditional seed-only success probability stays above 3(1−p^40)/4. This does not provide the remaining Fourier/geometry banks, full paid clock, physical descriptor source, the true gain or uniform lifted error after division by the shrinking step. [Golden descriptor secants and scope](sources/d0_gr_2026-11-18/followups/2026-11-19/metric/NATIVE_GOLDEN_DESCRIPTOR_SECANTS_RU.md). GR remains open.
+
+## 7ho. Physical dynamics and the complete coupled source
+
+12 December 2026, existing Draft #334, constitutive, native-programme-v1.
+[Strategy and proof](D0_GR_PHYSICAL_DYNAMICS_RU.md) treats the full price
+on one execution. Arbitrarily large blocks of both signs at every regular
+Einstein-two-CAR solution constrain the minimum interpretation under actual
+competitor lifts. Invariance of compensated pairs of variations, subject to
+the stated gluing, symmetry and regularity hypotheses, yields a conditional
+joint field classification. Physical Cost minus Info, independent rows,
+calibration and effective recovery still require the same-history proof.
+The correction in section 7fu stands. GR_closed=false.
+
+## 7hp. The complete record and the return source
+
+Existing Draft #334, constitutive, native-programme-v1, input 884403a0.
+[Comparison of the full record with the original return](D0_GR_RECORD_AND_RETURN_RU.md)
+uses LC1–16. One recovery minimizes subspace discrimination for every
+terminal decision loss in the stated order. Resolving all labels removes
+the current source of the one-sided support test. The weights and
+conditional states recover its coherent first variation via maximal
+purification overlap on the aligned section, with frozen-recovery error
+bounds. A terminal output alone cannot reproduce the earlier field chart.
+Physical monotonicity, net work and the full price estimate HP10 are open.
+The correction in section 7fu stands. GR_closed=false.
+
+## 7hq. Early execution work and the complete coupled equations
+
+Existing Draft #334, constitutive, native-programme-v1, input e8d629c2.
+[Proof and application](D0_GR_EARLY_WORK_RU.md) classify stationary
+matrix charges on the native six-or-more live WORK arena under exact
+return identities. A golden-angle relation excludes the unbounded
+rotation term. With uniform local tariffs, movable loops, independent
+apparatus tests and initial density rows, the resulting work depends
+only on actual call counts. HQ19 transports the errors through the
+same current and old source, conditional on the physical valuation.
+No universality of this payment model or these tests is assumed for
+Book03. The correction in section 7fu stands. GR_closed=false.
+
+## 7hr. Coherent path weights on the complete growing arena
+
+Existing Draft #334, constitutive, native-programme-v1, input 2529eb34.
+[Proof and application](D0_GR_COHERENT_PRICE_RU.md) use forbidden
+WORK outcomes from genuine births to classify stationary positive
+reweightings of all supported primitive matrix entries. The common
+diagonal factors telescope through every tested birth. Two further
+calibrations leave an absolute input factor and the actual inventory.
+The inclusive quadratic mass and a weighted terminal test give
+different sources. HR12 and HR17 feed HQ19 subject to the real history
+law and physical calibration. The correction in section 7fu stands.
+GR_closed=false.
+
+## 7hs. Minimum over paths versus minimum over registered executions
+
+[Proof and exact replay](D0_GR_MINIMUM_HISTORY_RU.md), input 5a099ebf.
+Under the calibrated HR8 hypotheses, taking the cheapest matrix path
+can erase the entire response at fixed inventory. The coherent correction
+can grow linearly under repetition. HS5–7 give a conditional alternative
+using exchanged complete assignments and independently calibrated anchors.
+The physical order, price transport and refinement estimates remain open.
+The section 7fu correction stands. GR_closed=false.
+
+## 7ht. Transfer from the cost of complete executions
+
+[Full argument and replay](D0_GR_FULL_HISTORY_RU.md), input 3fd2f434.
+HT4 uses the operations of composing and specializing two continuations.
+HT6–7 transport finite comparisons on the independent product domain.
+HT8 applies to absolute branch weights of the whole graph at fixed
+layout. HT9–10 show why a minimum description need not pay for the
+execution. The actual Book history law, its physical comparisons and
+the joint refinement remain open. Section 7fu stands. GR_closed=false.
+
+## 7hu. Which past records can affect the full action
+
+[Proof and replay](D0_GR_ARCHIVE_ACTION_RU.md), input de6c678b.
+On the 7fy archive, HU1–6 separate the growth of total work from its
+first variation. HU7–11 transfer the full mean gradient for payments
+depending on sublinearly many specified words with controlled direct
+changes. HU12 reverses its sign using a linear prefix. HU13 excludes
+one direct transfer of the transition floor to coherent matrix paths
+even for typical stopped histories under the stated residual bounds.
+Physical selection of the price and actual joint refinement are open.
+The section 7fu correction stands. GR_closed=false.
+
+## 7hv. How resolving a field changes the minimum cost of its history
+
+[Proof, main comparison and replay](D0_GR_HISTORY_KERNEL_RU.md), input f0434ae8.
+HV1–5 identify a dense ambiguity of the direct transition-weight
+substitution on physically identical boundaries. HV8–13 give a conditional
+full-source transfer and test it against the observed stopping law.
+HV14–18 bracket the minimum on a paid fork using canonical flag series.
+HV19–22 give an implementation-independent lower bound in the fresh
+coherent grammar on the distinguishable work of one endpoint of an
+off-shell field comparison. With a charge per such transition, bounded
+record credit and bounded competing cost per flag, the group containing
+the most probable history loses the price comparison at fine resolution.
+Assignment of the physical charges, compensation on a common preparation,
+admission of the fork and full joint recovery remain open. Section 7fu
+stands. GR_closed=false.
+
+## 7hw. A scale test for the coupled equations and the obstruction to field minimization
+
+[Proof and applications](D0_GR_FIELD_EQUATIONS_RU.md), input e1a66c76.
+For a regular local natural response with the joint Ward identity,
+the original Brinkmann calibrations fix the leading coupled equations.
+HW2 and a right inverse on twelve quadratic perturbations then give
+pointwise equivalence in both directions. Alternatively HW16–19 recover
+the full reduced off-shell response from one-way transport of zero
+variations within individual raw coframe rows. Independently, if a
+stationary flat vacuum has a local price minimum over free fields,
+the hypotheses of §5 imply spurious vacuum solutions with nonzero Ricci,
+even allowing an independent metric-compatible connection. Use physical
+stationarity and retain the same-execution price, admission, gain and
+refinement obligations. The 7fu correction stands. GR_closed=false.
+
+## 7hx. Test the coupled response before eliminating the connection
+
+[Derivation and physical scope](D0_GR_COMPLETE_SOURCE_RU.md), input
+346a938a. In inverse half-density coordinates a closed covariant
+response admitting HX3–4 is local in both geometric blocks. The
+independent connection can retain interactions undetectable on
+the Brinkmann waves. HX10–13 give one explicit rank-two matter
+profile over an open range which separates those terms. With one
+nonzero control the calibration fixes the coupled source up to
+constant normalization and a constant Holst term. HX15 transports
+all variations at the same background and HX17 bounds the derivative
+loss in the smooth test norm. HX18–20 use the original geometry and
+material moments with the actual seven-call references. The full
+history still needs the physical transfer and weak regularity, the
+calibrations, all internal reactions, actual gain and uniform recovery.
+The correction in 7fu stands. GR_closed=false.
+
+## 7hy. Joint field weights at an actual record and the boundary of refinement
+
+[Proof, physical hypotheses and exact checks](D0_GR_HISTORY_INTERFERENCE_RU.md),
+input c931ff51. For separate schedules, matched activity and arm
+interchange determine the whole real path Gram up to a common scale
+under HY7 and calibrated readout. A pair-dependent price is invisible
+to this test. For one common processor, HY22–25 instead use the joint
+law of equal prior names and the observed NPS2 record. Either outcome
+gives the same zero equations with opposite orientations for the
+conditional log mass. The original event and tail refinement retains
+this property. Summing the records loses the field source. Requiring
+stationarity at every refined fact retaining a regular decoder incurs
+the lower bound HY28. Even a single earlier material event breaks
+recovery on the two-field solution HX10 under that prescription.
+HY29–32 keep all four refined outcomes and the actual gain.
+This leaves the physical status of the conditional
+variation, the retained facts, internal equations and quantitative
+recovery open. The correction in 7fu stands. GR_closed=false.
+
+[Future comparisons and full ledger, sections 10–12](D0_GR_HISTORY_INTERFERENCE_RU.md#10-какие-записи-совместимы-со-всеми-будущими-проверками),
+input 8b4a3053. HY33–38 use two alternative tests on the live field
+names to constrain every persistent classical refinement, including
+the earlier material bit on HX10. HY39–45 distinguish an unchanged
+bank return from a transported reader and keep the implementation
+variation. HY46–50 remove the entire common recorded cost contribution
+when the same record survives both cuts and the complete price has
+the stated mean work and entropy interpretation. The error estimate
+does not divide by the difference of the two field probabilities.
+Physical access to the tests, representation of the actual ledger,
+the stationarity law and independent clock and preparation equations
+remain open. GR_closed=false.
+
+## 7hz. Full processor work, storage freedom and fixed comparisons
+
+[Proof and checks](D0_GR_PROTECTED_EXECUTION_RU.md), input 62b904cc.
+Carry the real H.1 marked maps through a protected representation
+with two physical records. HZ1–19 bound all matched instantaneous
+work of fixed support through preparation, recording and reversal,
+with the actual passive contraction and growing heat. HZ20 retains
+the full norm and physical lift. HZ21–23 show why an unrestricted
+output representation can give constant optimal feedback within
+this family even with an unchanged recorded answer. HZ24–37 isolate
+the required tests on the initialized input. HZ38–39 recover the
+old-input Gram under both operator polarizations. A classical
+comparison alone can miss the change. Physical admission of these
+fixed tests, resources, the complete variation and the original
+refinement obligations remain open. GR_closed=false.
+
+[Original pre-registration future class](D0_GR_PROTECTED_EXECUTION_RU.md#11-что-уже-вынуждает-исходный-класс-будущих-действий),
+input 72f36a05. HZ41–45 identify the return Gram using the same
+one-bit future words, including the original unknown Spin, and
+retain the NPS2 gain on every pointwise-equivalent realization.
+One inaccessible active wire suffices to break this implication.
+The physical choice of competitors and remaining action are open.
+GR_closed=false.
+
+### 7ia. Which history can carry the full source
+
+13 December 2026, input 8c42ce47, constitutive / native-programme-v1.
+[Proof, assumptions and reproducible controls](D0_GR_CONDITIONAL_ACTION_RU.md).
+
+On the cyclic Gray implementation of L1–3 with the retained name HY22,
+IA2–5 locate the entire change of the seven-call response in interference
+between distinct paths. Even the ordered path magnitudes at each output
+are unchanged. IA7–10 exclude bounded sparse lattice sums per compatible
+record on two probes at the stated contrast accuracy. IA11–17 recover a
+conditional price from full exchanges of independent executions. IA19–20
+test the necessary late cost on typical prefixes. Rearranging only the
+already written record does not entail those exchanges.
+
+For the mean action, IA21–25 recover the information rate from chronological
+conditional gains with a single name read last. IA31–34 retain conditional
+work differences over the entire continuation, the actual gain and the
+common lift. IA35–48 establish a sharp 3M bound and uniqueness up to
+independent ordering for the exact native encoder of M pairs, even with
+initialized tails and returned prepared helpers. A single full prepared
+output suffices with an untouched bank and the stated nonzero Gram bound.
+Moving a measurement can preserve registered maps while changing the
+actual schedule. Admission of the boundary, the physical object charged,
+the remaining full Cost minus Info response and independent variations
+remain open. The correction in §7fu stands. GR_closed=false.
+
+IA49–53 bound selection of paid histories by the relative entropy of
+the selected law, for prefix-based binary GAIN. The full thermal output
+has a uniform conditional bound independent of the number of calls.
+IA54–58 separate comparison of a single realized record from control
+of all independent variations. IA59–63 embed the sign tests in one
+address-first programme with conditional side prior p^3. The minimum
+within a dominant class admits the same normalized transport when the
+near-minimum mass, work difference, gain, lift and other rows pass the
+explicit bounds. None of these comparisons identifies the physical
+unnormalized sum with an average. Physical selection and the remaining
+work on the same programme are open. GR_closed=false.
+
+#### 7ia.17–21. Selection of implementations and the last information gain
+
+[Proof and controls](D0_GR_CONDITIONAL_ACTION_RU.md#17-что-можно-доказать-для-самой-редкой-истории)
+on the previous input 1456b85989863d085becaaaadc4141d7e1e96c6d.
+IA64–68 use cylinder doublings to control even the rarest realization
+under the stated accounting comparisons. IA69–74 derive descent and
+one-sided full-source tests in the presence of arbitrary coupled work
+on the same recorded answers. Even every symmetric difference can vanish
+at a switch. IA75–79 isolate an alternative condition on actual late
+disclosure. A bounded total late contrast can erase the entire extensive
+response. Under IA81 the infimum over admitted completed histories and
+implementations retains the same structural form. IA82–85 track gain,
+orientation, physical lift and independent rows. Selecting a strategy
+before all outcomes requires its own valuation.
+
+IA86–89 compute a no-miss verification bound on the actual output.
+Projective conditioning preserves that bound, whereas a coherent return
+experiment can violate finite domination across all tests. A cap on Info
+by the no-miss gain plus conditional GAIN would fix the individual
+information. Its physical force, the valuation of the original order
+memory sum, work differences and the admitted variation space remain
+open. The correction in §7fu stands. GR_closed=false.
+
+## 7ib. Weighted witness transport and all informative stationary completions
+
+[Proof and finite controls](D0_GR_WITNESS_TRANSPORT_RU.md) on input
+fa50be64fc1e2fef3182da1420f0cbcbbde7e0c7, same #334, final composition.
+The primary history weights enter both Gram forms in IB4–6. Equality
+of the two readout laws for one and the same event gives a precise
+determinant ratio. Absolute normalization can still carry a source.
+IB8–15 give a supporting effect on the actual record, with a single
+central contact test and a first-order formula using the raw weights.
+
+In the sequential H.1 completion fibre, stationarity with nonzero
+return and full sector tangents gives IB17–20 for every branch.
+A unique least-cost implementation is unnecessary for the sign
+of this term. Zero return can still screen every first derivative.
+IB24–32 control partial record comparisons and ordered Q8 memory.
+IB34–39 extend the sign bound to shared memory with complete
+independent conditional rotations, including an explicit residual.
+IB33 and IB40 distinguish frozen and restricted controls. The latter
+retains exact local stationarity with the wrong sign. No free access
+to sealed oldRIGHT is used. The full selection and valuation test of
+§7fu remains, including access to the tested event, all independent
+rows, actual gain and the two-sided normalized bounds in IB41.
+GR_closed=false.
+
+### 7ib.8–9. Return delay and the price of a recorded time
+
+[Full derivation with the outstanding source test](D0_GR_WITNESS_TRANSPORT_RU.md#8-цена-ожидания-на-настоящих-часах)
+on input 7fd0fda588966eefe6040b4ae3f5d4985052103f. For the growing G
+clocks the archive flux equals the first returns plus the unreturned
+mass at every deadline. With the Book VI resolvent evaluated at the
+Golden parameter the entire delayed term is small even after the LC
+normalization and lift in the indicated order of limits (IB42–50).
+The absolute returned determinant has the same first equation up to
+a positive gain at a scalar direct compression (IB51). Establishing
+the physical input and its normalization in IB52 remains necessary.
+For an actual record of duration, IB54–57 constrain the required
+conditional entropy or change of hidden law under the respective
+valuation hypotheses. Retain the complete price, admissibility and
+both directions of IB41. GR_closed=false.
+
+### 7ib.10–13. Structural minimum under a complete record constraint
+
+[Derivation and scope](D0_GR_WITNESS_TRANSPORT_RU.md#10-может-ли-конечная-сумма-первичных-весов-дать-хотя-бы-разность-цен)
+on input 35f1f68968f701873da683047c582d6f2c671ff3. IB58–62 obstruct
+exact finite comparisons for conjugate-positive weights at the original
+fixed z. IB63–73 give a uniform coherent construction with integer path
+costs and keep its absolute multiplier. This is an algebraic path
+representation. Physical admission, the interfering labels and the
+actual full-step valuation remain necessary. The two-exit test IB74–80
+separates the prior law from the effect of charging the record.
+IB81–96 determine a sharp minimum for nonnegative extra charges subject
+to a total variation bound. On the declared product section the exact
+and one approximate regime yield the same normalized joint field form
+with different gains. Integral extra differences leave a positive gap
+for an interior response. A physical mechanism attaining the bound, all
+remaining rows and the two-sided transport in IB41 are still required.
+GR_closed=false.
+
+### 7ib.14–18. Whole-clock feedback and absolute normalization
+
+[Whole-history derivation](D0_GR_WITNESS_TRANSPORT_RU.md#17-от-одного-такта-всей-истории-к-уравнениям-поля)
+on input 8494995e33d007ff6a947bce05c03a48a356a70e. IB97–136 delimit the information
+obtainable from paid refinements, reversible record comparisons and
+similarity of the two registered states. IB137–144 express the original
+feedback determinant as a relative entropy on the actual growing clock
+and relate its variation to one full passage of an arbitrary initial
+state under explicit scalarity or old-source control. Reading a quotient
+inside this identity does not authorize insertion of a measurement.
+IB145–152 derive a test of absolute normalization using the marginal of
+an earlier choice of stopping time. Conditional on one physical weighted
+response for both endpoints, the test fixes even the input Gram matrix
+relative to the early one. Separate conditional laws leave that matrix
+free. Derivation of this common response, the physically selected price,
+and the independent full residual bound remain open under §7fu and IB41.
+GR_closed=false.
+
+### 7ib.19–21. Registered histories, apparatus stationarity and full cost
+
+[Registered tree](D0_GR_WITNESS_TRANSPORT_RU.md#19-что-даёт-первичная-сумма-на-дереве-реальных-остановок),
+[transfer of the controller](D0_GR_WITNESS_TRANSPORT_RU.md#20-что-обязана-делать-физическая-программа-при-смене-поля) and
+[structural minimum](D0_GR_WITNESS_TRANSPORT_RU.md#21-может-ли-лишняя-работа-удешевить-обязательную-историю)
+on input 675469928ec93cbf9fc46b52f3b6d9496617b96f. For RC3 on A67–68, the
+normalized leaf images determine the return. Independent admissible
+rotations reproducing their motion remove its explicit field variation
+from the joint stationary equations, including at saddles. The unmeasured
+sequential LC formula has a different cut. The residual in IB166 includes
+all work of the actual reader transport and preparation. For the conditional
+mean law IB169, IB172 isolates the direct work left after the frequency
+variation. IB173–176 bound how that work must change across histories.
+IB179–183 give a lower bound over arbitrary finite refinements, tested on
+literal NC1 with an explicit transition hypothesis. Whether these charges
+are compulsory and attainable on the same execution, the physical reading
+of the action, and the full normalized bound remain open. The withdrawal
+in §7fu stands. GR_closed=false.
+
+## 7ic. Causal order, the price of a continuation and locality of the field equations
+
+[Derivation and scope](D0_GR_CAUSAL_RESPONSE_RU.md) and
+[finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_causal_response.py)
+use [65b3aed8](https://github.com/gvakhrushev/d0_15/commit/65b3aed8e1cb143f4b19408d9ddfbb70fb142cf0)
+on the existing native programme. IC2 cancels a common continuation
+at an identical complete cut. For distinct cuts IC3 characterizes what
+would preserve the earlier ordering. For an actual reduced scalar,
+IC5 and spatial links on a dense set of regular backgrounds imply
+the off-diagonal identity IC6. A locally bounded scale coefficient
+suffices to integrate it through common zeros using two variations
+of the price. IC9 supplies locality for a fixed-window application of
+HX subject to its other hypotheses. IC11 isolates the attachment cost
+whose mixed variation has to vanish in a registered comparison.
+
+On a joint live register IC16 allows stationary completions that agree
+on every post-read state yet rotate the earlier response under a later
+setting. IC20 and IC25 give separate ways of removing mixed signs.
+IC30 retains the actual normalization and apparatus costs. IC31 bounds
+the missing response required to restore order. The physical space of
+variations, the full reduced price, the applicability of the causal
+comparison and the two-way limit remain unproved. This does not change
+the §7fu withdrawal or scientific acceptance. GR_closed=false.
+
+### 7ic.1. Which metric is selected in the common-field limit of §7ee
+
+[Proof ID1–26](D0_GR_METRIC_LIMIT_RU.md) and
+[controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_metric_limit.py)
+use [4e53496b](https://github.com/gvakhrushev/d0_15/commit/4e53496bb516e98f9e1985b140f7656d1776cd4d).
+For one raw field shared across a fixed finite programme family, the
+regular limit uses the actual spatial profile. At fixed nonzero past,
+the admissible profiles across the stated approximate solutions fill
+the convex hull of the active ones. A compact connection correction
+realizes the missing independent moments through the linear and
+quadratic curvature terms, without a mesh error multiplied by the
+number of repetitions times the single-block gain. All independent
+repeat, controller and earlier rows retain their stated norm budgets.
+ID24–26 extend the construction to a continuing history under the
+live CODE and sector preservation assumptions. Alternating two profiles
+can prevent a limiting connection response on the same limiting raw
+fields. Physical recognition of the metric, genuine control access
+and the complete primary price comparison ID22 remain open. The
+conditional result does not alter the §7fu withdrawal. GR_closed=false.
+
+### 7ic.2. What a complete common-field response must preserve
+
+[ID27–55](D0_GR_METRIC_LIMIT_RU.md#10-как-получить-полевые-уравнения-без-заранее-выбранной-меры)
+and [controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_metric_limit.py)
+extend [46817db9](https://github.com/gvakhrushev/d0_15/commit/46817db96b6dce5425eed73d6f694e289d6629fa).
+On a connected smooth chart with independent coframe, connection
+and both matter inputs, the linearized scalar density has either full
+compact test image or a single obstruction given by a positive density.
+The latter case is equivalent to the Einstein and two-scalar equations
+in the compatible coframe up to one unit. ID34 gives a sufficient
+one-sided paid comparison for the forward implication. ID41–47 prove
+conditional recovery under a calibrated range bound on the whole
+source, including independent copies, with a fixed point for the
+unknown spatial profiles. ID48–55 construct independent calibration
+directions near solutions. The work needed to preserve all marked tests
+at equal moments remains a separate physical cost. Charge selection,
+admission, physical readout and refinement of one execution still need
+proof. The §7fu withdrawal stands. GR_closed=false.
+
+### 7ic.3. The full price of a registered history
+
+[IE1–17](D0_GR_REGISTERED_PRICE_RU.md) and [finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_registered_price.py)
+use [ae4565ee](https://github.com/gvakhrushev/d0_15/commit/ae4565ee37b12b40a712c1eac5baa171851fd11e).
+With actual early registrations, a modified selector on the same seven
+geometric banks places all dependence of the classical law on the
+field in the correlation between the two archives. A full average
+price under the stated access and entropy conditions has strictly
+positive calibrated response, including all early outcomes. A single
+positive weight per registered fact with pointwise gain instead requires
+a nonvanishing joint charge. Under a constant early-stop price its mean
+and minimum yield different field equations. The pure coherent
+alternative need not retain any information response. Physical
+selection, payment of the full implementation, independent equations,
+admission of this extension and the full GR claim remain open.
+GR_closed=false.
+
+### 7ic.4. From the primary path matrix to the full clock action
+
+13 December 2026. Input dd989794, same owner and unchanged A–D contract.
+[IF1–25](D0_GR_CLOCK_ACTION_RU.md) test the Book06 symmetric normalization
+of a full weighted history matrix against the unitary growing clock.
+One common positive solution of the linear conditions IF6 is necessary
+and sufficient. All allowed normalizations give the same generated-cut
+feedback and both heat degrees. IF10–12 recover these directly from the
+weighted matrix including odd lengths and eigenvalue multiplicities.
+
+With the primary coefficients and endpoints in the stated arithmetic
+class, every address trace must be fixed under the second real embedding
+over Q(p). The last fresh NPS2 block violates this on the T3 collar.
+The obstruction persists within 1/500 of the maximal cold overlap for
+the real supported even-edge LC10 compiler, with all earlier stages,
+AD2 and arbitrary address-preserving positive matrix normalizations.
+It concerns exact identified clocks. A separate coherent prefix expansion
+can approximate the complete operator and both sources with error IF25
+on the existing comparison domain. Its paths are constructed from the
+target tick. The physical admission, actual Cost minus Info valuation
+and source equivalence on the original history remain outstanding.
+The decision in §7fu stands. GR_closed=false.
+[Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+### 7ic.5. From operational predictions to the full return source
+
+13 December 2026. Input d7a41d64, existing owner #334. Under the stated
+open-programme hypotheses [IF26–39](D0_GR_CLOCK_ACTION_RU.md#9-какие-общие-расходы-исчезают-и-как-это-проверить)
+recover the whole scalar return from finite word predictions of one bit.
+Unknown linear gates on the minimal carrier must be scaled unitaries.
+This also covers singular candidates in the finite test. Two live wires
+already obstruct the specified arithmetic interpretation of the weights.
+The closed-graph alternative has the separate feasibility condition IF26.
+
+[IF40–48](D0_GR_CLOCK_ACTION_RU.md#13-если-первичная-память-больше-наблюдаемой)
+allow arbitrary finite coherent enlargement at each width. Isometric
+births and continuity of the passive return along the same paired
+preparations force a single polynomial with nonnegative coefficients.
+It preserves orientation at positive return. Its actual slope multiplies
+all the feedback rows, including the old history. The full heat, residual
+and independent apparatus errors still have to pass the adjusted gain
+and right-lift budget. IF44 excludes even unlimited finite dimension
+for projectively unitary Golden tables with the stated second embedding.
+
+[IF49–51](D0_GR_CLOCK_ACTION_RU.md#15-какие-различия-обязан-видеть-архив)
+isolate a direct physical question. Does the medium return distinguish
+mixtures with identical predictions on all available working registers?
+The finite Born owner fixes probabilities for one supplied response.
+The preserved ledger can carry additional distinctions. Physical
+Cost minus Info binding on the same execution and the complete source
+remainder remain open. The decision in §7fu stands. GR_closed=false.
+[Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+### 7ic.6. When a physical choice of implementation preserves the field equations
+
+13 December 2026. Input 55f58bd9, existing owner #334. The unchanged
+obligation is the physical full-price application in §7fu.
+
+[IF52–64](D0_GR_CLOCK_ACTION_RU.md#16-уравнение-архива-без-отождествления-памяти)
+replace full alignment with one conditional variation for the partial
+response to the measured frequencies. Its rank and norm bounds do not
+require a nonsingular old return on every input. Motion forced in the
+other branch can still reverse the full response.
+
+[IF65–68](D0_GR_CLOCK_ACTION_RU.md#18-может-ли-прошлое-навсегда-выключить-уравнения-поля)
+give an exact obstruction to unrestricted transfer through the original
+cut. A finite permitted extension of the grammar can make every subsequent
+J contrast vanish for all fields. The two schedules have identical
+address inventories and activity along corresponding basis paths.
+They differ in the archive. This rules out inferring strict gain from
+the records or even stationarity of J. LC13 assumes positive old return.
+
+[IF69–73](D0_GR_CLOCK_ACTION_RU.md#19-как-отбор-исполнения-может-сохранить-уравнения-всей-истории)
+give the complementary constructive argument. The LC10 compiler can use
+a common schedule of rotations with matched path activity for all choices
+of alignment. A one-sided comparison with a feasible recovery bounds
+the loss of signal for every nearly optimal implementation. Changes of
+the work lower bound between fields remain in the full-source budget.
+This argument retains all independent inputs of LC16 and applies to a
+proved reduction over implementations at fixed effects. A law selecting
+this reduction and the residual estimates on the original paid paths
+are still missing. The decision in §7fu stands. GR_closed=false.
+[Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+### 7ic.7. A full limiting source can coexist with the wrong physical input
+
+13 December 2026. Input 2f1bf309, existing owner #334. Continuation
+of §7ic.4 on the original LC family, with the §7fu boundary unchanged.
+
+[IF74–78](D0_GR_CLOCK_ACTION_RU.md#20-что-меняет-минимальное-расширение-памяти)
+give a minimal three-leaf representation of one Golden rotation with
+a common diagonal normalization on one auxiliary bit. The full signed
+sum construction gives the exact two-sector normalized G5 clock with
+all birth complements, two feedback determinants and one full heat trace.
+
+[IF79–83](D0_GR_CLOCK_ACTION_RU.md#21-предел-всей-суммы-и-проверка-физического-входа)
+bound the second compression on the LC10 recovery section by
+0.999^M times the product of the first sector's squared block returns.
+The entire second source then vanishes relative to the gain under the
+stated joint precision and comparison conditions, including independent
+occurrence rows. The original regular two-way limit applies to this
+specified action on this section.
+
+[IF84–88](D0_GR_CLOCK_ACTION_RU.md#что-физический-вход-исключает-при-любом-числе-дополнительных-координат)
+give a separate physical test. At the A90 continuation an exact
+eigenvalue in the tested class forces a second, distinct eigenvalue of
+the same multiplicity, even for an unknown positive normalization and
+arbitrary finite hidden memory. The full extra input fails the original
+readout. The positive cylinder inclusion selects one real evaluation of
+the coefficient algebra. It does not represent each individual signed
+leaf or derive the normalized algebra and price of the physical graph.
+Original valuation, admission and full source equivalence remain open.
+GR_closed=false. [Checks](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+### 7ic.8. When stationary completions agree on the field equations
+
+Input [0a8f71e6](https://github.com/gvakhrushev/d0_15/commit/0a8f71e6d26fe327abd54fef6e5f25c40fa458f6).
+[IF140–151](D0_GR_CLOCK_ACTION_RU.md#29-нужен-ли-вообще-выбор-самого-дешёвого-завершения)
+remove the requirement to select a single implementation minimum for
+the stated forward implication of Book III §03.25. On literal H.1 words
+a nonzero overlap has an exponential lower bound in the complete stage
+count. At bounded ratio to the youngest age the thermal scale is smaller.
+At zero overlap the free completion equations of the youngest layer give
+a signed, nonvanishing response on the required code effect. Independent
+variation of the last block prevents cancellation across copies.
+[IF128–139](D0_GR_CLOCK_ACTION_RU.md#27-прямой-вывод-из-тепла-и-обратной-связи)
+use one actual prepared column, the other live columns and both Hodge
+degrees. A common completion minimizes the weighted first two thermal
+harmonics and J. The remaining source is controlled at the actual gain.
+For zero feedback the inherited history, comparison precision and full
+additional work have to pass the thermal-scale bounds. A zero derivative
+at a centre alone does not control literal finite differences.
+
+[IF89–127](D0_GR_CLOCK_ACTION_RU.md#22-что-сохраняется-при-нулевом-возврате-к-началу)
+separately solve a conditional archive valuation and show when physical
+pinching changes future tests. No archive tariff is added to §03.25.
+The physical input, independent variations, horizon and sufficiently
+precise full §03.8 stationarity still have to follow from the same
+paid primary sum. GR_closed=false.
+[Finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+### 7ic.9. What the physical clock forces and what a complete path must supply
+
+Input [550f37fa](https://github.com/gvakhrushev/d0_15/commit/550f37fabbbc898e5d9add4c2cdf6f1a838d5b23).
+For the actual NPS2 word and the stated class of recovery schedules,
+[IF195–204](D0_GR_CLOCK_ACTION_RU.md#36-прямая-проверка-первичной-суммы-на-всей-программе)
+give an obstruction before any choice of the field. Alternating products on
+two full paths eliminate every positive diagonal normalizer and common
+stage scale. Their ratio has a half-integral Golden exponent. Pairing
+outputs that differ on one bit gives a lower bound p(1−p^(1/4)) on the
+sum of stage operator errors for one integer price per transition, uniform
+in archive width and schedule length. Finite coherent sums over Q(p,i)
+with common stage factors also fail the exact diagonal test. The uniform
+bound concerns the single-price case. Source equivalence, other metrics
+and more general path weights require their own transport.
+
+[IF152–173](D0_GR_CLOCK_ACTION_RU.md#30-сколько-памяти-вынуждает-сама-история)
+recover the minimal dimension from forbidden first arrivals and expose
+the remaining unitary freedom. At zero old return a program-dependent
+twist can flatten the entire local action while preserving these tests.
+[IF174–181](D0_GR_CLOCK_ACTION_RU.md#34-что-сохраняется-при-любом-непрерывном-правиле-замыкания)
+show that the two youngest twists of IF166, continuous on the entire
+completion group, still leave every target completion attainable.
+The mod-two degree argument has a finite version using neighboring
+executed words. [IF182–194](D0_GR_CLOCK_ACTION_RU.md#35-как-вывести-весь-источник-из-сравнения-полных-цен)
+transfer full-price lower bounds and attained values to independent
+source probes. The price of all previous operations, actual gain and
+the physical availability of comparisons remain essential. The theorem
+does not derive a global selection law from memory size or promote
+stationarity of a chosen operator action to the complete primary law.
+Contract B–D and general physical closure remain open. GR_closed=false.
+
+### 7ic.10. Whole history, unavoidable multiplicity and the direction of the reduced force
+
+Input c5957d45cc49d6baf6ea37f45ed1f6742f0f0378. Existing research owner #334.
+[Argument and boundary](D0_GR_CLOCK_ACTION_RU.md#37-какую-память-можно-считать-физическим-состоянием)
+and [finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_clock_action.py).
+
+IF205–211 distinguish the full regular path memory from the normalized
+operator on the apparatus. IF212–217 use two equal-length NPS2 routes
+and a pair of linear intertwining equations. With raw entries over
+Q(p,i), positive normalization respecting each time and WORK address
+and a reducing copy of the specified clock, every address needs at
+least twice its original dimension. IF77 attains this bound. At minimum
+the additional sector is the conjugate clock up to signs on reducing
+subspaces. IF218–221 retain its full heat and return. On the positive
+old-return LC10 section the previous joint limiting estimates apply.
+IF222–225 exclude the exact return reading for the stated initial
+trace and finite memory class even with repeated adaptive attempts.
+The full-root trace loses asymptotically half of that signal.
+
+IF226–230 compare directions directly with no specified scalar gain.
+The zero spectral block separates the exterior product of the nonthermal
+rows. On the stated paired preparation probes at actual near-aligned
+centres those rows cannot be projectively identified with a nonzero
+Q(p)-valued differential. IF231–235 instead eliminate internal paired
+variations wherever actually admitted. A full Walsh tour and a suitable
+change of control force vanishing there under the specified arithmetic
+and stationarity assumptions. The original descriptor does not supply
+independent smooth rotations at all generated commands. No approximate
+separation, admission of a larger physical graph or suppression of the
+remaining marked rows follows.
+
+The consumer is [the full reduced comparison](D0_GR_PHYSICAL_DYNAMICS_RU.md#где-решается-физический-вывод-ото)
+via ID53–55 and ID40–47. It requires the actual unabridged cost on the
+same generator, preserved future tests, independent variations, gain
+and recovery. The §7fu withdrawal stands. GR_closed=false.
+
+### 7ic.11. Whole-law obstruction and the source after preparation choice
+
+Input [1837a432](https://github.com/gvakhrushev/d0_15/commit/1837a432681db3882caeb76fb53e3cbddcc2f36f).
+[Proof, IG1–50](D0_GR_SHARED_EXECUTION_RU.md) and
+[finite checks](sources/d0_gr_2026-11-18/followups/2026-12-13/check_shared_execution.py).
+Same native-programme-v1 / constitutive consumer and A–D boundary.
+
+For a finite complete registered law P with probabilities in the real
+Golden field and a nonnegative second real embedding, the exact
+identity IG38 with algebraic total mass and mean work forces P to be
+fixed by that embedding. Baker independence first acts on coefficients,
+then the multiplicative relations act on the logarithms. The result
+is zero symmetrized relative entropy. A single differing visible
+bit rules out every such hidden refinement, even on different trees.
+IG42–43 give joint density of the two preparations already on the
+original controlled sampler with at least two freely addressable bits.
+This tests all admitted words when the assumed preparations are allowed.
+IG45–46 address a common unknown absolute factor under their own
+hypotheses. IG31–37 give a separate test for a common hidden law.
+
+IG4 retains the full internal preparation reaction. IG5–11 give
+a marked right lift uniform over the accessible pure preparations
+of each of a dense set of centres, even at sparse optima. IG16 obtains
+a nonzero diagonal response for every fixed algebraic finite-state
+payment rule under the stated information law. IG19–21 show why a
+single growing-memory algorithm need not give this scale, even on
+the independent input norm. IG47–50 consume the resulting bounds with
+the true remaining work and both directions of the regular limit.
+
+The physical aggregation of interfering paths, actual cost and clock
+reaction, admissible variation domain, and normalized source estimate
+are still required. No exact arithmetic obstruction is used as a
+lower bound on the physical derivative. The §7fu withdrawal and
+the full G0–G4 obligations stand. GR_closed=false.
+
+### 7ic.12. The physical scale and the joint equation without choosing one entropy formula
+
+Input [93fa606d](https://github.com/gvakhrushev/d0_15/commit/93fa606d2cf15db0284f12c774d08704b191ad3a).
+[IG51–69](D0_GR_SHARED_EXECUTION_RU.md#12-переход-к-приближённым-весам-на-физическом-вложении)
+and [controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_shared_execution.py).
+
+The pure-input test IG52 bounds the entire absolute mass variation of
+one fixed linear history map using one sharp retained comparison, with
+a bound independent of dimension. IG55 keeps the actual change of the
+map. IG56–58 distinguish the total, mean and minimum prices even for
+arbitrarily close laws. The rare-leaf example removes the minimum's
+extensive derivative while the mean response survives.
+
+On a full registered product law, the product comparison IG65 suffices
+for either a constant binary response or a strictly positive derivative
+throughout the noisy interval, with relative modulus IG66. This includes
+the mean and minimum under the exact positive leaf assumptions. The
+proof uses the strict finite catalyst criterion of Klimesh only as a
+mathematical implication. It assumes no free physical catalyst. A single
+nonzero calibration then yields IG69 with a common all-field decoder
+and the explicit residual needed in both directions of IG49. Deriving
+the physical product comparison, paid calibration and remaining work on
+the same actual stationary history remains open. GR_closed=false.
+
+### 7ic.13. One native extension and a single joint comparison of the full archive
+
+Input [0811a058](https://github.com/gvakhrushev/d0_15/commit/0811a058c0887a45cc6dc1fac40c31997c95d21a).
+[Proof and physical scope](D0_GR_SHARED_EXECUTION_RU.md#14-один-разрешённый-поворот-вместо-правила-для-всех-произведений)
+and [finite checks](sources/d0_gr_2026-11-18/followups/2026-12-13/check_shared_execution.py).
+
+IG70–82 replace arbitrary product comparisons in IB126–127 with a
+single fixed extension on a fresh register. The exact relation at
+every address of its repeated use already forces the common mass.
+The absolute accuracy needed on rare addresses is retained.
+
+IG83–86 show why a fixed error penalty on the complete registered
+experiment can lose the field relative to an independent prior variation.
+IG87–93 recover the original differential using a joint comparison with
+the passive support inside each record, including nonscalar variations
+of the past. This identity neither authorizes disturbance of the past
+nor derives a tariff from the normalized data. Establish the paid
+operator binding and the residual IG91 before invoking IG49–50.
+The original physical and independent acceptance gates remain open.
+GR_closed=false.
+
+### 7ic.14. The complete clock, nonlinear work and the common response of independent copies
+
+Input [8258862f](https://github.com/gvakhrushev/d0_15/commit/8258862f631b7ac20463a06218d242d35e82bbb2).
+[Proof, IH1–43](D0_GR_NONLINEAR_WORK_RU.md)
+and [finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_nonlinear_work.py).
+
+For one fixed initial Spin, moving exact identities forces arbitrary
+continuous local gate charges to telescope up to actual call counts.
+A second comparison at equal compression eliminates both boundary
+potentials. Both tests hold for the complete action on the stated
+front-birth profile by EM9–11, including the two complex sectors.
+The unequal values at equal inventory in IH29 therefore exclude such
+an exact local representation. IH30–35 exclude fixed finite linear
+memory for the exact thermal contrast even at identical prepared outputs.
+
+For equations, retain the independent variations in IH37–40. At a common
+LC4 centre an unknown fixed charge derivative per copy cannot cancel the
+original feedback for two consecutive repetition counts. IH42–43 apply
+to one admitted size with its own residual, lift, history and clock.
+Actual physical admission, the full residual estimate and both directions
+of the physical limit remain open. GR_closed=false.
+
+### 7ic.15. A preassigned repetition count and three paid continuations
+
+Input [8f7f20ad](https://github.com/gvakhrushev/d0_15/commit/8f7f20ad6988117111f59aeb2270e280934fa2bb).
+[Proof, IH44–62](D0_GR_NONLINEAR_WORK_RU.md#10-одно-фиксированное-исполнение-и-проверка-причинного-порядка)
+and [finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_nonlinear_work.py).
+
+Three permutations at one paid duration bracket the central feedback
+derivative with relative gaps above 0.16 on the scalar-centre profile.
+IH52–54 control every tested early direction of the preassigned central
+history from the mixed price differences and the order reversal margin.
+IH55–59 give the converse at a zero via two independent connection probes
+and continuity in calibrated units. This admits arbitrary common early
+work. On a registered fork at invariant prior odds, IH61–62 force a
+nonconstant inclusion correction wherever the feedback source survives.
+Native admissibility, absolute weights, order, internal equations and the
+uniform physical limit still require proof. GR_closed=false.
+
+### 7ic.16. Separating the absolute normalization from physical choice on one history
+
+Input [63fa09dc](https://github.com/gvakhrushev/d0_15/commit/63fa09dcc83bcdd086056e2e09ebd685d4f224fa).
+[Full argument, IH63–101](D0_GR_NONLINEAR_WORK_RU.md#13-одно-уравнение-для-всей-истории-и-независимые-входы)
+and [finite controls](sources/d0_gr_2026-11-18/followups/2026-12-13/check_nonlinear_work.py).
+
+IH96 identifies the mixed charge that can cancel the response of a
+two-name coherent query. [IH97–101](D0_GR_NONLINEAR_WORK_RU.md#19-как-отделить-нормировку-всей-истории-от-цены-выбора)
+use two equally probable names with unequal passive weights on an extended
+query. A permutation isolates the feedback differential. A common change
+then isolates the complete record valuation. Its nonzero calibration
+bounds the gain even for arbitrary feedback coefficient and sign.
+The error to control is the norm of the remaining work on the kernel of
+the feedback differential, including independent preparations, history,
+clock and controls. The pure partition case needs a separate gain.
+Physical admission of the comparisons, the actual price, the kernel
+estimate and both directions of the physical limit are open. GR_closed=false.
+
+### 7ic.17. Which distinction forces continuation and when all near-minimal tests give the same response
+
+Input [ccadc346](https://github.com/gvakhrushev/d0_15/commit/ccadc346479875a1d6a574b417aa1e6511e7362f).
+[Proof, II1–60](D0_GR_HISTORY_SELECTION_RU.md) and
+[finite controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_history_selection.py).
+
+II1–7 distinguish modal records from modal classes. II8–33 derive the
+duration and the leading stopped price differential for testing the
+active records against the passive inclusion. With fixed irreducible
+algebraic finite memory, cancellation of every leading row at the H.1
+centre requires the conditional work 1+2b up to a state potential.
+Access to the unread NPS2 zero tail changes the comparison. II34–40 give
+a sharp active stopping bound and an insertion test on the whole paid
+future, with the new reading explicitly charged.
+
+[II41–60](D0_GR_HISTORY_SELECTION_RU.md#10-проверка-порядка-двух-действующих-исполнений)
+compare two active preparations in unknown order. Under the stated
+access and integrability conditions, every asymptotically shortest
+procedure has the same leading differential of duration in the dual
+norm over all reached probability rows. The implication for the price
+requires control of fluctuations around work proportional to duration
+and a separate bound on direct variations. A verdict charge can reverse
+the sign. Equal shifts of the two preparations cancel to leading order.
+At fixed error the optimal mean duration interpolates two neighboring
+thresholds. Every exact optimum stops between the corresponding first
+exit times. The common-price condition II58 transfers this to mean work.
+Reoptimizing at each field changes the leading scale on the paired
+inputs while keeping its orientation.
+The required physical distinction, actual paid law, admissible
+variations, joint internal equations and both physical limits remain
+open. GR_closed=false.
+
+### 7ic.18. Which other channels reveal the order and how both accuracy constraints enter every row
+
+Input [15a9fc97](https://github.com/gvakhrushev/d0_15/commit/15a9fc974d02cd8eaf2fad25c0535500e181abc5).
+[II61–76](D0_GR_HISTORY_SELECTION_RU.md#13-главная-проверка-допуска-на-самой-h1)
+and [controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_history_selection.py).
+
+For a single H.1 table an available SAM address can reveal the order in
+asymptotically fewer trials. II65–66 test a pair of shifted tables with
+the same address law. A small information advantage in value does not
+bound the first variation. Even exact optima can differ in the response
+to a common randomization. Under exact conditional equality of auxiliary
+laws, the adjacent stopping levels fix the two error multipliers and
+remove this discrepancy. II73–76 give the resulting leading equation
+on independently varied preparations at all reached nodes. Actual access,
+physical requirements on both errors, controller work, complete price,
+joint lift and both directions of the limit remain open. GR_closed=false.
+
+### 7ic.19. Retained tests, the absolute price and the time contribution to the field equations
+
+Input [1f68da71](https://github.com/gvakhrushev/d0_15/commit/1f68da71f09218ad9b955c984555edda2d4aeff8).
+[IJ1–51](D0_GR_RETAINED_TESTS_RU.md) and
+[finite controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_retained_tests.py).
+
+Two delayed questions about nonorthogonal conditional outputs force
+equality of every compatible side record. This includes a readable net
+payment. Under that equality, separate positive leaf normalization for
+the two hidden orders fails for any informative common bill. A single
+mixture avoids this contradiction. Its entropy differential is controlled
+by IJ50–51.
+
+For complete positive weights reproducing the leaf law with conditional
+entropy gain, IJ31 reduces the absolute source beyond direct work to
+the pairing of simultaneous gain errors and conditional scores. IJ41–46
+bound this term even for rare outcomes. On the specified growing random
+clock, a fixed mismatch between gross work rate and twice the entropy
+rate forces unbounded expected negative gain per pair. The mean price
+retains an entropy term. IJ35–39 transfer its leading duration response
+through independently varied inputs across near-minimal rules under the
+stated conditions. No physical choice of task, ensemble or valuation,
+admission of the required variations, or GR limit follows. GR_closed=false.
+
+### 7ic.20. The operator action at a stopped decision and the common test of the entire record
+
+Input [8df8eee0](https://github.com/gvakhrushev/d0_15/commit/8df8eee06cc5090df511f8ce33ed7d4672e1266a).
+[IJ52–92](D0_GR_RETAINED_TESTS_RU.md#10-что-действительно-даёт-исходное-операторное-действие-на-том-же-различении)
+and [controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_retained_tests.py).
+
+With one internal order name and a fixed paid horizon the aligned
+feedback is dominated by rare short decision prefixes. All rules in the
+adjacent exit strip retain a positive common response. Near-minimal mean
+decision time alone allows opposite signs. A common test of total parsed
+length with sublinear error and a separate invalid sector controls the
+sum of the adverse independent rows of the overlap bound. Two exact
+joint counts already attain the fine-record value and its differential
+at the centre. IJ91–92 exclude even one unchanged passive all-valid
+probability for the early completions with exact active readback. Check actual attainability, common passive-reader masses,
+direct recovery derivatives and full physical residual at the true
+exponentially small gain. Unread suffixes remain paid. GR_closed=false.
+
+### 7ic.21. What a common future comparison requires of the physical reader
+
+Input [52e39c1a](https://github.com/gvakhrushev/d0_15/commit/52e39c1ad9e6f3225e4b4c1e41242f9aa48ed6a9).
+[IK1–33](D0_GR_COMMON_READER_RU.md) and
+[controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_common_reader.py).
+
+A retained distinction needs a common question on the declared domain.
+On live single-SourceI WORK, fresh births supply the reference on the same
+history. IK8–11 recover the current return from attainable binary decisions
+across different readers. A single encoding with a pure canonical birth
+image and perfect individual raw-bit answers preserves every overlap with
+that birth. IK18–23 bound relative error and its derivative for two local
+settings, subject to uniform subspace accuracy and pure images.
+
+An implementation with paid active readback can still rotate the unread
+zero tail. IK25–28 preserve all three code effects yet reverse the
+feedback response on the matched section. Even the finite H+J contrasts
+have opposite signs under the IF37 margin with equal counts per gate
+and address. IK31–33 retain both legs and the independent physical cost. Admission of
+the joint memory comparison, actual selection across implementations,
+the complete action and both directions of the limit remain open.
+GR_closed=false.
+
+### 7ic.22. A reciprocal future check and the time of the handoff
+
+[Proof and scope IL1–28](D0_GR_TIMED_HANDOFF_RU.md) ·
+[Regression checks](sources/d0_gr_2026-11-18/followups/2026-12-14/check_timed_handoff.py) ·
+[Input 730c774a](https://github.com/gvakhrushev/d0_15/commit/730c774a18d4ea5457ad60993a2fd80018d310bb)
+
+At the live NPS2 handoff, exchange the known forward and backward
+legs in a second paid invocation. Opposite reports return the original
+bank with amplitude ap on every input. Together with the decoded tail,
+this gives a dark event whose failure probability controls distance
+to the two reference rays even after dephasing the head. The original
+report masses fix the norms. A held reference upgrades the test to an
+identity on the whole input of a fixed operation. The relative phase
+survives all post-registration tests. One coherent question before
+registration fixes it.
+
+IL13–16 give a positive radial feedback coefficient for every fixed
+phase and the exact extra row for general complex, independently varied
+legs. IL17–20 substitute the independent phase equation where physically
+available, retaining its real price. A second argument derives the
+birth calibration for minimum-width transmission from the ability to
+answer three sets of timed questions. Extra memory retains its own
+return and equation. The AD1 report contract alone requires neither
+unmodified handoff. Physical continuation, absolute price on the same
+history, joint internal equations and the two limit directions remain
+open. GR_closed=false.
+
+### 7ic.23. A common scale from two independent reports
+
+[Proof and scope IM1–22](D0_GR_COMMON_SCALE_RU.md) ·
+[Regression checks](sources/d0_gr_2026-11-18/followups/2026-12-14/check_common_scale.py) ·
+[Input b134f232](https://github.com/gvakhrushev/d0_15/commit/b134f23281f902a9d309460a33533c4bb5484fc6)
+
+Compare active and fresh records in unknown order. Two counts give
+an exact tie statistic and the exponential rate of the best classical
+decision. The label test is minimax against arbitrary completions
+after registration when LC4 is in the accessible closure. The bank
+return test instead measures the physical NPS2 branch overlaps.
+At the positive T3–7 centre their phases align. The measured sum
+of moduli then recovers the first derivative of the coherent return
+even under independent full completion variations. A phase flip
+preserves every dephased observation and breaks that alignment.
+
+IM18 preserves independent repetition rows. IM19–22 separate the
+conditional price contrast from the absolute mass of the remaining
+outcomes. The latter still contains common field-dependent payments.
+The physical choice of process and price, the normalized full residual
+and both directions of refinement remain open. GR_closed=false.
+
+### 7ic.24. Which part of manufacture must a common future question see?
+
+[Proof and scope IN1–43](D0_GR_ABSOLUTE_COMPARISON_RU.md) ·
+[Regression checks](sources/d0_gr_2026-11-18/followups/2026-12-14/check_absolute_comparison.py) ·
+[Input 0004d0c5](https://github.com/gvakhrushev/d0_15/commit/0004d0c50463778f2022101bf0ea29251f9bb869)
+
+A tagged common question controls every available distinction on a
+finite-rank family under independent choice and retention. For a
+stationary set of full recorded histories, IN7–19 remove arbitrary
+common first slopes of the normalization without a hidden independence
+premise. Applied to the recorded material in A90, this requirement can
+exclude typical histories even at cancellation of the mean field source.
+Book03 stationarity of the entire operator does not impose this extra law.
+
+Use the earlier heat walk in a bounded signed response for the complete
+two-grade heat and the nonscalar return determinant. IN24 has a constant
+positive conversion at fixed size. Access to those clock columns matters.
+IN26–36 give equal shortest G/CX preparations with identical outputs and
+proper returns, yet independently variable signs of any finite number of
+full Book03 action contrasts. The proof retains every thermal mode on
+the genuine growing clock and permits an arbitrary common past.
+
+IN42 fixes the entire operation on this shortest class with one input
+intervention per question. IN43 suffices on a recent addressed suffix
+under the specified access. IN38–41 bound the remaining thermal error
+even in the presence of common nonzero short returns. These queries are
+not the gravitational coordinates. Physical access, the normalized
+full-price comparison, internal equations and two-way refinement remain
+open. GR_closed=false.
+
+### 7ic.25. What a common future comparison must retain on the physical clock
+
+14 December 2026. Same #334 constitutive execution, native realization
+and final composition. [Input e3a5e34b](https://github.com/gvakhrushev/d0_15/commit/e3a5e34bc400dd7e8245325c9d80e8a81f503e02).
+[Proof and application IO1–60](D0_GR_PHYSICAL_HANDOFF_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_physical_handoff.py).
+
+On the actual G1–14 clock postponing an unused birth past a disjoint
+square operation strictly decreases H with identical J. The sign is
+uniform in the common prefix and suffix. Fixed NPS2 places both births
+before the bank. An alternative schedule needs its own admission.
+IO8–13 separate the prepared support and the short return sector,
+including a paid native implementation of independent angular probes.
+
+IO21–25 exhibit k shortest preparations on a fixed birth layout with
+identical delivered state. Equal-capacity future price comparisons still
+distinguish all k last addresses. IO42–47 use the existing heat ratio
+criterion on products of four traces. The cross odds of an exact choice
+proportional to the full PS1 masses are transcendental even with arbitrary
+common factors per row and column. This excludes a fixed finite algebraic
+controller for that law, including unbounded attempts and nontermination.
+
+On the single matched NPS2, the first output moment distinguishing the
+two conditional record weights is at the pointer birth age. IO54 gives
+a strict upward bias for the normalized local Gibbs share of 10 over the
+actual probability throughout the informative interval. IO56 still gives
+factorial source control on the indicated directions even with a final
+three-call tail. It uses all terminal outcomes and the absolute J.
+
+IO57–60 apply the one-layer causal bound to the earliest joint answer.
+Attainability would calibrate distance by two comparison deadlines.
+The existence of a physical saturating signal is separate.
+
+IO35–41 require one full physical source comparison and a mixed bound
+over other implementations, with the complete internal equations and
+actual positive calibration. Conditional odds lose the common field
+charge. The physical selection of the continuation, absolute Cost−Info
+transfer and both physical limits remain open. GR_closed=false.
+
+### 7ic.26. What forces continuation and what the full record cannot price
+
+14 December 2026. Same #334 constitutive execution, native realization
+and final composition. [Input 33918658](https://github.com/gvakhrushev/d0_15/commit/3391865841ce4ceb6a588b6bebdb0d2482921825).
+[Proof and application IP1–51](D0_GR_VERDICT_MEMORY_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_verdict_memory.py).
+
+On II41 with confidence required on every independently auditable
+issued word, the minimum live decision dimension is 2m−1. Even a
+quantum controller attaining it must stop at the first threshold.
+IP6 gives the separate finite deadline statement with recorded failures.
+IP40–42 use IL5 on the entire fresh return to exclude side information
+for nonorthogonal submissions through the same instrument before sealing.
+
+IP19–23 reduce the sign of the mean cost response to actual changes on
+inserting neutral or opposite pairs, including all changes to the suffix.
+IP25–28 modify IE3 on the same seven banks so both physical field inputs
+can move together with nonzero contrast response. IP29–33 keep every
+independently admitted node and the true gain and right lift. A free
+contrast input obstructs stationarity even at an Einstein solution by
+IP34. Fixed calibration, the new task, the cut and the cost of the
+independent checks still require derivation.
+
+For an absolute mass normalized to the full journal, the four insertion
+ratios are equalities. The entire frequency term in IP49 is zero. The
+absolute derivative of the mass relative to that law is still needed.
+The conditional mean result does not establish this derivative or
+physical admission, the internal equations or either limit. GR_closed=false.
+
+### 7ic.27. The full source in the unchanged recorded sector
+
+14 December 2026. Native realization and final composition within #334.
+[Input e7b740c0](https://github.com/gvakhrushev/d0_15/commit/e7b740c051eabfd4b18b1a718925605e7f252be1).
+[Proof IQ1–40](D0_GR_INPUT_RESPONSE_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_input_response.py).
+
+For IP49, IQ4 and IQ9 extract the incoming variation at a single
+preparation, conditional on sector transport or an early two-probe
+calibration. IQ11–21 address identical submissions. Real homogeneous
+tests admit exponential instability. A complex return test controls
+the derivative with polynomial accuracy under its stronger access
+and common-operator hypotheses. Neither fixes a moving weight.
+
+IQ34 uses HY2–5 with an already distinguishable flag and no final
+interference. If the complete mass normalized over the two sectors
+gives the causal early law, its log change is the absolute log change
+of the sector whose own continuation was unchanged. A purely separate
+branch price therefore misses the entire common response. IQ38–40
+calculate the nonzero cross dependence for the actual growing-clock
+feedback weight on the fresh coherent flag, including an RP1 record
+copy. The original and copied gains differ. Both independent legs have
+their own rows. The full physical price on the registered cut still
+needs the application IQ28–29 including implementation, heat, archive,
+choice, information, internal equations and refinement. GR_closed=false.
+
+### 7ic.28. What survives the three independent SAM return equations
+
+14 December 2026. Native realization and final composition within #334.
+[Input 825585d4](https://github.com/gvakhrushev/d0_15/commit/825585d482471364040916c39a5f48d5fb36c327).
+[Proof IR1–55](D0_GR_INACTIVE_CONTROL_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_inactive_control.py).
+
+IR11–31 test IQ35 directly on the original NPS2 record. A change
+controlled by the head preserves every working path of 0. A second
+change controlled by the tail preserves those of 10. At the unmodified
+centre IR29–30 separate the missing absolute mass response from the
+observable frequencies, including delivery failures. IR17–25 constrain
+time and address charges even with signed coherent cross terms.
+
+IR32–48 use a different completion freedom from IB17 and IF140–150.
+Only SAM can rotate independently at the 00, 01 and 10 components.
+The other bank outputs are fixed. IR33 excludes exact zero current
+compression for the specified finite alphabet at the born input.
+The actual SC6 visibility gives a uniform sign for every address
+at every nonzero stationary completion. The reduced source includes
+a variance derivative. IR52–55 give two-sided norm transfer on the
+full real input sphere. Exact input stationarity of the return alone
+requires a constant bank probability on the occupied support, even
+when product rotations miss a mixed difference. The limit estimates
+retain the preparation lift and every price remainder. They supply
+neither physical admission, the primary law, nor reachability of a
+joint stationary completion under refinement. GR_closed=false.
+
+### 7ic.29. Which future comparison survives full live recovery
+
+14 December 2026. Native realization and final composition within #334.
+[Input e7ec68c2](https://github.com/gvakhrushev/d0_15/commit/e7ec68c23880d9bcf05eb50821f119b432ab391d).
+[Proof IS1–39](D0_GR_PORT_RECORD_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_port_record.py).
+
+IS3–10 use the actual SC6 comparator inside NPS2. A single calibrated
+port question surviving the handoff changes the flat A67 stationary
+return. All remaining live real WORK may rotate inside each record
+sector. Every stationary completion with nonzero return then supplies
+a positive multiple of the full forward Q covector. IS11 distinguishes
+exact finite-word nonvanishing from a uniform bound. IS13–17 eliminate
+the whole two-column bank frame from any smooth endpoint price up to
+the actual compensated work and the independent internal equations.
+IS18–21 bound the full measured heat by the common square segment
+even with short nonzero terminal cycles.
+
+IS22–28 compare actual record entropy on the corresponding TH5 clocks.
+Registering the check itself can reverse the code minus entropy slope
+and remove the return slope. IS32–35 derive the joint port weights from
+separate calibration and record tests. A local causal separation can
+reduce the required port calibration to the native birth and its cleaned
+state. IS36–39 separate one tagged test for the entire observable tangent
+space from mere discrimination among finitely many alternatives. AD1
+still allows transport of the reader with mutable hardware.
+Establish the actual timing and scope of independent verification and
+apply IS29–31 with the full historical Cost minus Info, actual gain and
+lift. No physical identification or refinement is assumed. GR_closed=false.
+
+### 7ic.30. What an independent comparison must still be able to ask
+
+14 December 2026. Native realization and final composition within #334.
+[Input 3df2d435](https://github.com/gvakhrushev/d0_15/commit/3df2d4359656dea87231ed699a7399cadf38af91).
+[Derivation IT1–34](D0_GR_LATE_QUESTION_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_late_question.py).
+
+An independent comparison downstream of both lines already supplies
+a common continuation. The possible second records determine which
+first records can be identified. For the NPS2 pointer the minimax
+report and the most sensitive error-free refutation of the event
+force two different sharp tests. An early classical report incurs
+worst-case simulation error at least p^8 on the second task.
+
+Only D implements AD1. A can be an alternative calibration before
+registration. A measured lottery including A is a distinct task.
+With both laws on the same real output before E0, IT7 fixes its Gram
+matrix. IT10–17 eliminate all live bank rotations without an extra
+sealed event port. The stable measured return has positive forward
+gain for every admitted independent distribution of the two questions.
+Post-choice recovery or an untested complex phase changes the problem.
+
+IT18–22 distinguish an internal paid choice from changes of the
+experiment. For the latter, subtracting the two complete mean prices
+removes any common earlier work. Even a first-order cancellation by
+fixed outcome tariffs leaves a rank-one difference of second variations
+under IT27. IT30–34 test the required compensation using actual T6
+address weights, fixed one-bit marginals and the mixed connection term
+of ID49. Check the true admissible controls, error on that term and
+absolute work for the single selected programme. No physical equivalence,
+independent admission or mesh-uniform realization is assumed. GR_closed=false.
+
+### 7ic.31. A common cone and one complete-price test at fixed local volumes
+
+14 December 2026. Native realization and forward composition within #334.
+[Input 1166df20](https://github.com/gvakhrushev/d0_15/commit/1166df20797228087a70f3a9ecb3f67b3739dc4d).
+[Proof IU1–27](D0_GR_COMMON_CONE_RU.md) and
+[controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_common_cone.py).
+
+The principal right inverse of ID27 uses only independent connections.
+It survives removal of all radial coframe probes. The resulting local
+range obstruction for one fixed positive bump gives both matter
+equations, the full connection equation and Einstein with one constant
+per connected patch. The nine null directions and contracted Bianchi
+apply after solving the connection. IU7–9 retain the scale comparison
+with the material readout. IU26–27 isolate any mismatch using one
+connection-only change of the same programme. Unlike §7gl no transfer between cell volumes
+is required for this smooth forward implication.
+
+IU11 preserves the complete input law of radial addresses while changing
+shape, independent links and matter. IU17–19 use the absolute level of
+the original H.1 output to test the constant. IU20–25 apply the A67
+measured return and IS20 heat estimate on the same matched schedules.
+Only the requested one-sided comparison enters the forward argument.
+The primary history price beyond these terms, admission and actual
+stationarity of the central schedule, calibration of the level, all
+independent equations and reverse recovery remain open. GR_closed=false.
+
+### 7ic.32. What a full history must pay on the shortest preparations
+
+[Input 96b40aa2](https://github.com/gvakhrushev/d0_15/commit/96b40aa2565fd035babae8b86e98c674e9a92d15).
+[Proof IV1–29](D0_GR_MINIMAL_PREPARATION_RU.md) and
+[controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_minimal_preparation.py).
+
+IV2 achieves the joint preparation lower bound and the all-column
+inverse bound. IV7 selects an actual permutation for the fixed-volume
+forward test IU3–9. IV9 retains the matched measured return, history
+price, heat, true old Gram and finite clock. It needs a physical law
+excluding this improvement at the chosen centre. Discrete permutations
+alone do not test smooth stationarity.
+
+For the stronger open-domain transfer, IV13–20 isolate two distant
+changes using four equal-inventory minimal preparations. A sum of prices
+of bounded schedule windows vanishes in the mixed contrast. Individual
+path additivity still allows an interaction through the path sum.
+IV22–25 give its signed pair formula. IV26–29 require a controlled
+mass difference within readable sectors, without inverse rare-leaf
+probabilities. Joint access, the actual source of this difference,
+admission and stationarity, the remaining equations and both physical
+lifts under refinement remain open. GR_closed=false.
+
+### 7ic.33. A retained binary witness tests the entire field equation
+
+[Input 3fe19ad4](https://github.com/gvakhrushev/d0_15/commit/3fe19ad42350426956b157cf1db82623f21ed36a).
+[Proof IW1–33](D0_GR_RETAINED_INPUT_RU.md),
+[finite detector inequalities in Lean](sources/d0_gr_2026-11-18/followups/2026-12-14/RetainedInput.lean)
+and [controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_retained_input.py).
+
+Under the verification task in IW1–9, unrestricted completions cannot
+repair the loss of the earlier distinction by changing either absolute
+mass. IW23–26 turn the two orders of one full field comparison into a
+signed source test with no lower bound on either share. Only the two
+means and the pooled second moment are needed in the forward implication.
+IW30–33 use one shared state and late choice. The reader may retain an
+arbitrary inaccessible environment. An explicit native blockwise readout
+gives the reverse implication on the calibrated isometric series.
+IW29 covers the regular T5 field limit including matter.
+
+This removes the need to postulate separate stationarity after every
+printed outcome in HY24 for the stated verification implication.
+The original AD1 alone does not impose the new retention task. Derive
+whether joint stationary histories preserve this correlation, including
+the actual paid comparison and clock, and whether the reverse construction
+solves all independent price equations. Do not impose preservation as an
+off-shell admission filter. The §7fu correction stands. GR_closed=false.
+
+[IW34–42](D0_GR_RETAINED_INPUT_RU.md#L319-L401) at input
+[b27eb459](https://github.com/gvakhrushev/d0_15/commit/b27eb459b27ea12e2fc3e7f3d9927dc401d39edf)
+remove the need for a decohered full transcript in the forward test.
+Even with coherent access to the entire archive of the second line,
+a single simultaneously available order bit suffices. Both replies must
+come from a common reader before the free reference setting is revealed.
+Even the same joint output law can hide a switch of reader. IW36 gives a
+uniform two-sided bound at the physical gain. IW41 solves the exact
+law-distortion problem including biased ties for a fully accessible
+isometric encoding. The individual identity of every microhistory
+is a stronger requirement. Book06 §06.24 alone allows alternative
+readbacks and does not entail their simultaneous availability.

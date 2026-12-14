@@ -1,0 +1,39 @@
+{
+  "GR_closed": false,
+  "input": "b9941a4b6dbf52c23ac06d0f610983648a772fb8",
+  "parity_size": 44,
+  "take_after_four": {
+    "S": [
+      "-.00154279",
+      "-.00154278"
+    ],
+    "T": [
+      "-.00153778",
+      "-.00153777"
+    ],
+    "mismatch": [
+      ".49999",
+      ".50001"
+    ],
+    "spectral": [
+      "1.14618e-12",
+      "1.14620e-12"
+    ]
+  },
+  "take_before_last": {
+    "S": [
+      "-1e-26",
+      "0"
+    ],
+    "mismatch": [
+      ".38196",
+      ".38197"
+    ],
+    "spectral": [
+      "1.08230e-12",
+      "1.08233e-12"
+    ]
+  },
+  "unchanged_passive_return": false,
+  "universal_admission": false
+}

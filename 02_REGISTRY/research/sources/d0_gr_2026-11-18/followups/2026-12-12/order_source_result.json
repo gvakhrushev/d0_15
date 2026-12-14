@@ -1,0 +1,75 @@
+{
+  "GR_closed": false,
+  "clock": {
+    "J_change_below": "10^(-314584)",
+    "heat_change_below": "1e-68",
+    "root_rank": 8,
+    "terminal_rank": "8*2^1572924"
+  },
+  "comparison": {
+    "bright": [
+      "0.944271909999158784",
+      "0.944271909999158787"
+    ],
+    "dark_on_agreement": true,
+    "minimum_SourceI_alone": 5,
+    "minimum_phase_length": 12,
+    "positive_and_negative_phase_equal_length": true,
+    "used_CX": 4,
+    "used_SourceI": 8,
+    "verified_columns": 64
+  },
+  "draft_input": "a0c0b2a35e6a1e9bcb6393cd5f9e7984a800fcb8",
+  "order_measurements": {
+    "CX": 238030064,
+    "G": 775845805307325187039428,
+    "SourceI": 81790296,
+    "any_count_error_below": "2.5e-18",
+    "births": 31457400,
+    "count_heads": 60,
+    "counts": 3,
+    "offset": 42219672400831,
+    "powers": [
+      2695026866813341,
+      10494910976415598,
+      5247455488207799,
+      -6523669798905028,
+      7518272567800850,
+      -7020971183352939,
+      -5143195515920906,
+      -2571597757960453,
+      346911045264210,
+      -10606651944621259,
+      -6936035896555066,
+      7312089518975831,
+      5288754683732352,
+      -8135730125387188,
+      6712242404559770,
+      3356121202279885,
+      -10734756790357858,
+      -5367378395178929,
+      -1050979273345028,
+      10254617830580850
+    ],
+    "report_heads": 1572864
+  },
+  "shared_field": {
+    "integer_range_below": "1.011",
+    "mean_change": [
+      "0.0000002142209182",
+      "0.0000006103853027"
+    ],
+    "mixture_chi_square_below": "0.000000000000000151230",
+    "modal_change": [
+      "0.0000068024866073",
+      "0.0000071988720467"
+    ],
+    "normalization_below": "0.00000019808219188",
+    "reverse_negates_both_intervals": true,
+    "scaled_polynomial_change": [
+      "0.000007532887437906",
+      "0.000007532887437909"
+    ]
+  },
+  "signed_task_forced": false
+}

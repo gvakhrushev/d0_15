@@ -1,0 +1,53 @@
+{
+  "GR_closed": false,
+  "draft": "f982c03fde018e473b04109ccfe95ba00e7c79b2",
+  "intervals": {
+    "CQ_with_work_clock_and_terminal_range_one_gap_gt": {
+      "four": "0.033",
+      "two": "0.016"
+    },
+    "U_at_one_between": [
+      "0.955",
+      "0.957"
+    ],
+    "U_at_zero_between": [
+      "0.944",
+      "0.945"
+    ],
+    "coarse_hidden_equality_slope_divided_by_r_lt_at_k322": "-0.74",
+    "conditional_free_common_shift_slope_gt_at_k1": "3.08",
+    "heat_pair_lt": "1e-68",
+    "k_to_strict_log_phi_odds_lower": {
+      "1": 5,
+      "322": 23,
+      "39": 12
+    },
+    "paid_stages_in_difference_le": 23167,
+    "positive_step_gt": "0.011",
+    "work_pair_lt": "5e-23"
+  },
+  "physical_binding_proved": false,
+  "pilot": "e9cb61f5be6c67919282c2392d57d5ca57f393dc",
+  "registration": {
+    "RC3_constant_only_after_fine_registration": true,
+    "all_outcomes_retained": true,
+    "coarse_leaf_rank": 32,
+    "coarse_records": 4,
+    "early_rank": 8,
+    "exact_marginal_on_both_faces": true,
+    "fine_leaf_rank": 128,
+    "fine_records": 16
+  },
+  "tariff": {
+    "fine_derivative_operator_norm_on_range_one_at_endpoints": [
+      "47/25",
+      "957/500"
+    ],
+    "norm_of_first_odds_in_Qsqrt5": -16
+  },
+  "word": {
+    "CX_per_pass_excluding_rotation_routing": 204,
+    "absolute_G_exponent_per_pass": 1029,
+    "columns_in_both_directions": 512
+  }
+}

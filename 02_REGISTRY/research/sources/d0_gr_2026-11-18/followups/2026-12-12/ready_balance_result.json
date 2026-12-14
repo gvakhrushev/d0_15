@@ -1,0 +1,60 @@
+{
+  "A90": {
+    "balanced_intercept": 0,
+    "max_relative_step": "0.00000000000015587520045",
+    "mean_factor_from_extra_flag": "1/2",
+    "same_readiness_relative_error": "0.0000000000000000000000000067253",
+    "uncompensated_intercept_per_half_readiness": [
+      "0.2360679774997895",
+      "0.2360679774997898"
+    ],
+    "unequal_readiness_relative_error": "0.00000000000033885913140"
+  },
+  "GR_closed": false,
+  "controls": {
+    "distinct_increasing_progressions": [
+      0,
+      0,
+      8
+    ],
+    "fail": "00",
+    "peak_contrast": [
+      "0.7639320225002102",
+      "0.7639320225002105"
+    ],
+    "ready_one": [
+      "00",
+      "10",
+      "11"
+    ],
+    "ready_zero": []
+  },
+  "draft_input": "1378d94c8324e722d5bb17ad66237fad323a7440",
+  "gain": {
+    "absolute_second_and_third_derivatives_below": 2,
+    "mean_slope_over_t_above": ".46",
+    "minimum_slope_above": ".27",
+    "q": [
+      "0.3819660112501050",
+      "0.4723800466325248"
+    ]
+  },
+  "physical_selection_proved": false,
+  "signed_test": {
+    "G_for_n1": [
+      30,
+      36
+    ],
+    "k": 2
+  },
+  "words": {
+    "complete_words_checked": 60,
+    "flags_including_O": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "single_ready_pattern": true
+  }
+}
