@@ -21,6 +21,19 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+[IR1–55](../../02_REGISTRY/research/D0_GR_INACTIVE_CONTROL_RU.md)
+apply IQ35 to the actual 0/10 sectors and solve the internal return
+equations under independent SAM rotations after the bank. Use IR29–30
+at the unmodified output centre. Establish which rotations and
+comparisons are admitted on the paid cut. With the rest of the bank
+fixed and all three reverse rotations free, use IR43–55 at a stationary
+completion. Bound the physical remainder and preparation norm on the
+whole joint domain, including hidden correlations, before applying
+IO40. A finite nonconstant bank excludes exact stationarity of the
+return term alone on a freely variable full-support input. The limit
+test still requires the actual lift, reachable witnesses, all other
+internal equations and the primary physical law.
+
 [IQ1–40](../../02_REGISTRY/research/D0_GR_INPUT_RESPONSE_RU.md)
 consume IP49, HY2–5, T6–10, NPS12 and the growing-clock weight. On the
 same held early record change the programme assigned to its other outcome.

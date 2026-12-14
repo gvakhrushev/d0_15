@@ -195238,3 +195238,31 @@ copy. The original and copied gains differ. Both independent legs have
 their own rows. The full physical price on the registered cut still
 needs the application IQ28–29 including implementation, heat, archive,
 choice, information, internal equations and refinement. GR_closed=false.
+
+### 7ic.28. What survives the three independent SAM return equations
+
+14 December 2026. Native realization and final composition within #334.
+[Input 825585d4](https://github.com/gvakhrushev/d0_15/commit/825585d482471364040916c39a5f48d5fb36c327).
+[Proof IR1–55](D0_GR_INACTIVE_CONTROL_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_inactive_control.py).
+
+IR11–31 test IQ35 directly on the original NPS2 record. A change
+controlled by the head preserves every working path of 0. A second
+change controlled by the tail preserves those of 10. At the unmodified
+centre IR29–30 separate the missing absolute mass response from the
+observable frequencies, including delivery failures. IR17–25 constrain
+time and address charges even with signed coherent cross terms.
+
+IR32–48 use a different completion freedom from IB17 and IF140–150.
+Only SAM can rotate independently at the 00, 01 and 10 components.
+The other bank outputs are fixed. IR33 excludes exact zero current
+compression for the specified finite alphabet at the born input.
+The actual SC6 visibility gives a uniform sign for every address
+at every nonzero stationary completion. The reduced source includes
+a variance derivative. IR52–55 give two-sided norm transfer on the
+full real input sphere. Exact input stationarity of the return alone
+requires a constant bank probability on the occupied support, even
+when product rotations miss a mixed difference. The limit estimates
+retain the preparation lift and every price remainder. They supply
+neither physical admission, the primary law, nor reachability of a
+joint stationary completion under refinement. GR_closed=false.
