@@ -64,4 +64,117 @@ theorem joint_iff (w f : ℕ → ℕ → ℝ)
     change (∑ i ∈ range k, f h i) < b / 2 at hsum
     linarith
 
+
+open Filter Topology Finset
+
+/-- JA16. The retained value is also charged in the second arm. Summing out
+only its isolated label gives the same law even for a biased binary key. -/
+theorem sealed_bit (p₀ p₁ q₀ q₁ : ℝ) (hp : p₀ + p₁ = 1) :
+    (p₀ * p₀ * q₀ + p₁ * p₁ * q₁ =
+       p₀ * (p₀ * p₀ * q₀ + p₁ * p₁ * q₁) +
+       p₁ * (p₀ * p₀ * q₀ + p₁ * p₁ * q₁)) ∧
+    (p₁ * p₀ * q₁ + p₀ * p₁ * q₀ =
+       p₀ * (p₀ * p₁ * q₀ + p₁ * p₀ * q₁) +
+       p₁ * (p₀ * p₁ * q₀ + p₁ * p₀ * q₁)) := by
+  obtain rfl := show p₁ = 1 - p₀ by linarith
+  constructor <;> ring
+
+/-- An arbitrary tariff may couple all accessible early and late outcomes.
+Only equality of the visible law across the first setting is needed. -/
+theorem joint_charge {Ω : Type*} (outcomes : Finset Ω)
+    (mass : Bool → Bool → Ω → ℝ) (charge : Bool → Ω → ℝ)
+    (early : Bool → ℝ) (same : ∀ b x, mass false b x = mass true b x) :
+    mixed (fun a b => early a + ∑ x ∈ outcomes, mass a b x * charge b x) = 0 := by
+  simp only [mixed, same]
+  ring
+
+/-- JA18–21. Under the measured channel comparison, the new balance tests
+exactly the old pointwise limits. No uniform bound on the number of probes
+or on the values of a joint tariff is used here. -/
+theorem retained_iff (w f j : ℕ → ℕ → ℝ) (balance : ℕ → ℝ)
+    (c r : ℝ) (hc : 0 < c) (hr : 0 < r)
+    (hw : ∀ h i, 0 ≤ w h i) (hf : ∀ h i, 0 ≤ f h i)
+    (hw1 : ∀ h i, w h i ≤ 1)
+    (persistent : ∀ i, ∃ c : ℝ, 0 < c ∧ ∀ᶠ h in atTop, c ≤ w h i)
+    (tails : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ, ∀ᶠ h in atTop,
+      signal w f h ≤ (∑ i ∈ range k, w h i * f h i) + ε)
+    (bounds : ∀ h i, c * f h i ≤ j h i ∧ j h i ≤ f h i)
+    (book : ∀ h, balance h = r * signal w j h) :
+    Tendsto balance atTop (𝓝 0) ↔ ∀ i, Tendsto (fun h => f h i) atTop (𝓝 0) := by
+  rw [← joint_iff w f hw hf hw1 persistent tails]
+  have nonneg : ∀ h, 0 ≤ signal w f h := fun h =>
+    sum_nonneg fun i _ => mul_nonneg (hw h i) (hf h i)
+  have lo : ∀ h, (r * c) * signal w f h ≤ balance h := by
+    intro h
+    rw [book h, mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ hr.le
+    unfold signal
+    rw [mul_sum]
+    refine sum_le_sum fun i _ => ?_
+    rw [mul_left_comm]
+    exact mul_le_mul_of_nonneg_left (bounds h i).1 (hw h i)
+  have hi : ∀ h, balance h ≤ r * signal w f h := by
+    intro h
+    rw [book h]
+    apply mul_le_mul_of_nonneg_left _ hr.le
+    exact sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (bounds h i).2 (hw h i)
+  constructor
+  · intro ht
+    refine tendsto_order.2 ⟨fun b hb => Eventually.of_forall fun h =>
+      hb.trans_le (nonneg h), ?_⟩
+    intro b hb
+    have hp := mul_pos hr hc
+    filter_upwards [ht.eventually (gt_mem_nhds (mul_pos hp hb))] with h hl
+    exact lt_of_mul_lt_mul_left ((lo h).trans_lt hl) hp.le
+  · intro ht
+    have hn : ∀ h, 0 ≤ balance h := fun h =>
+      (mul_nonneg (mul_pos hr hc).le (nonneg h)).trans (lo h)
+    refine tendsto_order.2 ⟨fun b hb => Eventually.of_forall fun h =>
+      hb.trans_le (hn h), ?_⟩
+    intro b hb
+    filter_upwards [ht.eventually (gt_mem_nhds (div_pos hb hr))] with h hu
+    apply (hi h).trans_lt
+    rw [mul_comm]
+    exact (lt_div_iff₀ hr).mp hu
+
+
+/-- JA29. All controls used in this relabelling are unchanged. -/
+theorem decode_bit (z control : Bool) :
+    ((z ^^ control) ^^ control) = z := by
+  cases z <;> cases control <;> rfl
+
+/-- JA30. Conditional on both r being one, let u and v be the two
+non-tie probabilities of L for K=1.  The control block has the same
+orientation.  Reversing the orientation in both blocks changes nothing. -/
+theorem paired_saving (u v t : ℝ) :
+    t * t * ((u * u + v * v) / 2 - (u * v + v * u) / 2)
+      = t^2 / 2 * (u - v)^2 := by ring
+
+/-- JA32. A single comparison of two executions suffices. The costs and
+the remaining work are normalized by the same positive scale. Both
+one-sided allowances must be proved for these actual executions. -/
+theorem paired_no_saving (w bias : ℕ → ℕ → ℝ)
+    (literal coded rest loss slack : ℕ → ℝ) (c : ℝ) (hc : 0 < c)
+    (hw : ∀ h i, 0 ≤ w h i) (hw1 : ∀ h i, w h i ≤ 1)
+    (persistent : ∀ i, ∃ a : ℝ, 0 < a ∧ ∀ᶠ h in atTop, a ≤ w h i)
+    (tails : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ, ∀ᶠ h in atTop,
+      signal w (fun d i => (bias d i)^2) h ≤
+        (∑ i ∈ range k, w h i * (bias h i)^2) + ε)
+    (price : ∀ h, c * signal w (fun d i => (bias d i)^2) h ≤
+      literal h - coded h + rest h)
+    (actual : ∀ h, literal h ≤ coded h + loss h)
+    (other : ∀ h, rest h ≤ slack h)
+    (small : Tendsto (fun h => loss h + slack h) atTop (𝓝 0)) :
+    ∀ i, Tendsto (fun h => (bias h i)^2) atTop (𝓝 0) := by
+  apply (joint_iff w (fun d i => (bias d i)^2) hw (fun _ _ => sq_nonneg _)
+    hw1 persistent tails).mp
+  refine tendsto_order.2 ⟨fun b hb => Eventually.of_forall fun h => ?_, ?_⟩
+  · exact lt_of_lt_of_le hb
+      (sum_nonneg fun i _ => mul_nonneg (hw h i) (sq_nonneg _))
+  · intro b hb
+    filter_upwards [small.eventually (gt_mem_nhds (mul_pos hc hb))] with h hs
+    apply lt_of_mul_lt_mul_left _ hc.le
+    refine (price h).trans_lt (lt_of_le_of_lt ?_ hs)
+    linarith only [actual h, other h]
+
 end PairedSettings

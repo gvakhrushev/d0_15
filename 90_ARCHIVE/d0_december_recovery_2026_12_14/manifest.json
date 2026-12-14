@@ -1,0 +1,171 @@
+{
+  "status": "historical_only",
+  "GR_closed": false,
+  "branch": "worktree-kappa-family-certificate",
+  "head": "a5ae5c3a0b591585084e006c7d20ab9cd04440c3",
+  "merge_base": "e9cb61f5be6c67919282c2392d57d5ca57f393dc",
+  "compared_with": "8185c171dbf6130d2b47601918ef1dcb3806e11e",
+  "files": [
+    {
+      "original": "02_REGISTRY/research/GATE_S5_FEEDBACK_MEASUREMENT_NEGATIVE_PROTOTYPE_2026-12-07.md",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/GATE_S5_FEEDBACK_MEASUREMENT_NEGATIVE_PROTOTYPE_2026-12-07.md.txt",
+      "mode": "100644",
+      "blob": "123af2380fb0869b9efe2053a1db950f74a9956f",
+      "sha256": "22b65b2b171157ee19cd686c90e26ba9c6f66a61d6034c4ef90b976d8ebf541f",
+      "bytes": 2866
+    },
+    {
+      "original": "02_REGISTRY/research/UNIFORM_C3_COLLAR_BOUND_FOR_C2_GATE_2026-12-07.md",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/UNIFORM_C3_COLLAR_BOUND_FOR_C2_GATE_2026-12-07.md.txt",
+      "mode": "100644",
+      "blob": "f196c27265168d81e6fdc4da53bf0d3ac5789bbc",
+      "sha256": "e59a40167f7318433af6ed026cda025829e0342d36bff6a8b36cd417f8be9f89",
+      "bytes": 4980
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/FAMILY_CERT_MEMO_2026-12-07.md",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/FAMILY_CERT_MEMO_2026-12-07.md.txt",
+      "mode": "100644",
+      "blob": "a3ba90390f8fbc49b63fe043d7a2bc2e55585bd6",
+      "sha256": "adf16fff6e338346664736f44b31964fae64f0692a7cea3ac00b40ae41cb8d2c",
+      "bytes": 3876
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/RESULT_family_t0.000003.json",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/RESULT_family_t0.000003.json",
+      "mode": "100644",
+      "blob": "c6900bbce38181f00a279eb744a0066593ca91d3",
+      "sha256": "36813a866b19857f6c16b412f4cba4792f48679326015385dd995891133108b3",
+      "bytes": 4083
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/RESULT_family_t0.00001.json",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/RESULT_family_t0.00001.json",
+      "mode": "100644",
+      "blob": "2fbdf0875fc544e5d17649c9e68c67349e53bd25",
+      "sha256": "cec1f657cd6948ce56100a41630852a0e2e255f579dc940b61c6e2e2142d3f05",
+      "bytes": 4083
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/RESULT_family_t1e-6.json",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/RESULT_family_t1e-6.json",
+      "mode": "100644",
+      "blob": "29c48d97589fb37918fb909361a699d4fcf1449d",
+      "sha256": "74c9ed5ea86fce8adb4f9d72a73b239ee6a7ecd674b37091133690edc34538a7",
+      "bytes": 4081
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/RESULT_uniform_c3.json",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/RESULT_uniform_c3.json",
+      "mode": "100644",
+      "blob": "de01b4b4906bef1518d130002bb499734f0b609f",
+      "sha256": "7459f3daf1a1fedbf515f2c682bb856154a45608b546896a4bc2f1fd785a8c36",
+      "bytes": 853
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/center_family_t0.000001.json",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/center_family_t0.000001.json",
+      "mode": "100644",
+      "blob": "3a1cb6bfa7b3aa300c10adfc14e87f26051c616e",
+      "sha256": "aab39e0c683a4ad4cbbceaf1c898813c94603ec15dbaeaf700afeeda5fba39c6",
+      "bytes": 5214
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/center_family_t0.000003.json",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/center_family_t0.000003.json",
+      "mode": "100644",
+      "blob": "11298104ca0f70f96280d81ddedd28ce9d3c2581",
+      "sha256": "fbaed3a51922d9e27dd8cccfa4831729bf0b4333f82772125c7574de617c9d35",
+      "bytes": 5212
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/center_family_t0.00001.json",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/center_family_t0.00001.json",
+      "mode": "100644",
+      "blob": "225a22c3d507f968f90a784551b7c081432e5685",
+      "sha256": "46a104c952eab6da233292bf913170cd14643d31975ceddef5570192f461d611",
+      "bytes": 5211
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/check_family_t.py",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/check_family_t.py.txt",
+      "mode": "100644",
+      "blob": "1c7f35661ba1e3d456c38842dfab503b96c82281",
+      "sha256": "e494d984ce173317a78b4086233b795e149d80a4ee4205e1fa66c24bc7e376a4",
+      "bytes": 11791
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/check_uniform_c3_collar.py",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/check_uniform_c3_collar.py.txt",
+      "mode": "100644",
+      "blob": "1f89745ecf30c478b60c832065a05a796ee4b061",
+      "sha256": "83f7abb578d3f883d41db2f79ed258c23e3a92509bf6fa38b61d5f5c18bf567c",
+      "bytes": 4445
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/newton_family_centers.py",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/newton_family_centers.py.txt",
+      "mode": "100644",
+      "blob": "8c1b115e9841d4ffac69065e0b5d0909ef5a0db7",
+      "sha256": "5c8d46060b4fb5813611958b1ea8a70319c0a178fd222c57e66a4c73f2180db3",
+      "bytes": 3303
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_gate_s5_feedback_measurement_2026-12-07/RESULT_gate_s5_steps34.json",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_gate_s5_feedback_measurement_2026-12-07/RESULT_gate_s5_steps34.json",
+      "mode": "100644",
+      "blob": "2a1dfee939443b19847bd432fa0171da1eddbea5",
+      "sha256": "ca48d090fdfd19a6c6cdf461a622f172b49920ddb71d7f516bede8344dbc1849",
+      "bytes": 3665
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_gate_s5_feedback_measurement_2026-12-07/check_gate_s5_feedback_measurement.py",
+      "source": "branch",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_gate_s5_feedback_measurement_2026-12-07/check_gate_s5_feedback_measurement.py.txt",
+      "mode": "100644",
+      "blob": "26a0ded467af37d4def885cc525e22c2b946d5e9",
+      "sha256": "8fef2c26d183b30cc0aab6addae2d7f812a3f249c8518888da85d3c90778c72f",
+      "bytes": 6540
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_gate_s5_feedback_measurement_2026-12-07/RESULT_gate_s5_step2_moving_adjoint.json",
+      "source": "local_at_branch_head",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_gate_s5_feedback_measurement_2026-12-07/RESULT_gate_s5_step2_moving_adjoint.json.txt",
+      "mode": "100644",
+      "blob": "087b3548decb1c59dc5ecd7043110616544f0ad6",
+      "sha256": "c77843c310e3e097367ea4c36b8c58fe5e06f87ba1dc544edcbb63d09585ca69",
+      "bytes": 1647
+    },
+    {
+      "original": "02_REGISTRY/research/sources/d0_gate_s5_feedback_measurement_2026-12-07/check_gate_s5_step2_moving_adjoint.py",
+      "source": "local_at_branch_head",
+      "stored": "snapshots/02_REGISTRY/research/sources/d0_gate_s5_feedback_measurement_2026-12-07/check_gate_s5_step2_moving_adjoint.py.txt",
+      "mode": "100644",
+      "blob": "527d74e12dd37255a985b32869b9164589bc9606",
+      "sha256": "de84d6217d29c7da87595e8b4f1c4b5f77e7141dc6d301be264bc46e1271d3a7",
+      "bytes": 7148
+    }
+  ],
+  "identical": [
+    {
+      "original": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/check_family_kappa.py",
+      "tracked": "02_REGISTRY/research/sources/d0_full42_interval_banach_2026-10-22/check_interval42.py",
+      "blob": "dff552df3aeae034c73f9b7943a1927bf9d4cfcb",
+      "sha256": "4bb5a03d4785ef550948913ce854be26a8de95b06ce7207763c86100dba8092f"
+    }
+  ]
+}

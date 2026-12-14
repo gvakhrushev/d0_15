@@ -1,0 +1,77 @@
+{
+ "status": "PASS_GATE_S5_STEP2_MOVING_ADJOINT_MEASUREMENT",
+ "claim_scope": "Candidate/DRAFT: full-form moving-adjoint feedback source with pre-registered observers; transport owned (conjugation); no fitting, no acceptance.",
+ "control_g0_reproduces_prototype": false,
+ "H01_rows": [
+  {
+   "observer": "g0_identity_control",
+   "tangent": "H_01",
+   "DJ_F_full_moving_adjoint": -0.12002376140262756,
+   "DJ_F_dG_terms_only": 0.0,
+   "target_gate6": -14.222222222222221,
+   "gap": 14.102198460819594
+  },
+  {
+   "observer": "g1_soldered_phases",
+   "tangent": "H_01",
+   "DJ_F_full_moving_adjoint": NaN,
+   "DJ_F_dG_terms_only": NaN,
+   "target_gate6": -14.222222222222221,
+   "gap": NaN
+  },
+  {
+   "observer": "g2_solder_swap",
+   "tangent": "H_01",
+   "DJ_F_full_moving_adjoint": -0.10220631666679415,
+   "DJ_F_dG_terms_only": -0.07613585877664364,
+   "target_gate6": -14.222222222222221,
+   "gap": 14.120015905555427
+  }
+ ],
+ "best_abs_gap_H01_over_candidates": 14.102198460819594,
+ "target": -14.222222222222221,
+ "gate6_satisfied_by_any_candidate": false,
+ "reachability_dG_terms": [
+  {
+   "tangent": "H_00",
+   "abs_dG_term": NaN
+  },
+  {
+   "tangent": "H_01",
+   "abs_dG_term": NaN
+  },
+  {
+   "tangent": "H_02",
+   "abs_dG_term": NaN
+  },
+  {
+   "tangent": "H_03",
+   "abs_dG_term": NaN
+  },
+  {
+   "tangent": "H_11",
+   "abs_dG_term": NaN
+  },
+  {
+   "tangent": "H_12",
+   "abs_dG_term": NaN
+  },
+  {
+   "tangent": "H_13",
+   "abs_dG_term": NaN
+  },
+  {
+   "tangent": "H_22",
+   "abs_dG_term": NaN
+  },
+  {
+   "tangent": "H_23",
+   "abs_dG_term": NaN
+  },
+  {
+   "tangent": "H_33",
+   "abs_dG_term": NaN
+  }
+ ],
+ "GR_closed": false
+}

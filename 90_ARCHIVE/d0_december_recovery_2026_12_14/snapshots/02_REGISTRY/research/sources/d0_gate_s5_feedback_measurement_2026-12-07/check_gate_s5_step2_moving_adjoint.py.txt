@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Gate §5 step 2 attack: the FULL moving-adjoint feedback first source.
+
+Filling the named gap from RESULT_gate_s5_steps34.json: the prototype used a
+FIXED adjoint (U.conj().T), so the metric-motion terms of the observer pairing
+were absent by construction. The owned gate form is
+
+    F = P U^dagger_G (I-P) U P,   U^dagger_G = G^{-1} U* G,
+
+and along a metric tangent W (owned conjugation transport from
+check_root_moving_cut.py, verified there as "Exact tangent lift"):
+
+    dU^dagger_G = G^{-1} U* dG + dG^{-1} U* G,   dG = [W, G].
+
+The dG terms are the only new first-order content of the full-form moving
+adjoint d^dagger_G = G^{-1} d* G.
+
+PRE-REGISTERED observer candidates (fixed BEFORE measurement, all from owned
+structures — no fitting to the target):
+  g0: G = I            — control; must reproduce the prototype near-zero.
+  g1: G = soldered phase observer, diagonal on the metric factor with the
+      owned heat-memo solder phases z_r(k) = L(e^{2*pi*i*k/L} - 1) (unit-modulus
+      normalized), identity on roles.
+  g2: G = role-metric solder swap: G = exp(i*pi/4 * S), S swaps the two tensor
+      factors on one role slice (the structural solder mixing record roles
+      with metric sites).
+Transport: dG = [W, G] for all candidates (owned transport; no free parameter).
+
+Also measured: the REACHABILITY UPPER BOUND of the dG-terms — max over the ten
+tangents of |z Tr(R dF_dG)| with ||G||=1 candidates scaled arbitrarily; this
+answers whether the moving-adjoint route can reach -128/9 at all on this
+carrier (if unreachable for every bounded G, the route is a named no-go).
+
+Target (owned comparator, gate eq (6)/(10)): DJ_F[H01] = -128/9.
+Falsification hook (pre-registered in the memo): |DJ_F[H01] + 128/9| < 1e-3
+on this carrier with the same heat constants opens the gate.
+
+No GR closure, no Delta_N identification, no acceptance asserted.
+"""
+from __future__ import annotations
+import json
+import numpy as np
+from scipy.linalg import expm
+
+L = 4
+PAIRS = [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1), (1, 2), (1, 3),
+         (2, 2), (2, 3), (3, 3)]
+PACK_C = np.array([
+    -64/3, 128/9, 128/9, 128/9,
+    64/3, 128/9, 128/9,
+    64/3, 128/9,
+    64/3,
+])
+D = 4
+NC = 16
+Z = 0.23
+
+
+def comm(a, b):
+    return a @ b - b @ a
+
+
+def H_of(idx):
+    i, j = PAIRS[idx]
+    H = np.zeros((D, D))
+    H[i, j] += 1.0
+    if i != j:
+        H[j, i] += 1.0
+    return H
+
+
+def herm(n, rng):
+    X = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))
+    return (X + X.conj().T) / (2 * np.sqrt(n))
+
+
+def moving_adjoint_source(P, U, G, dP, dU, dG, z):
+    """Full-form moving-adjoint feedback first source:
+    DJ_F = z Tr(R dF), F = P U^dag_G (I-P) U P,
+    dU^dag_G = G^{-1} U* dG + dG^{-1} U* G (U* frozen — execution fixed)."""
+    n = len(P)
+    Gi = np.linalg.inv(G)
+    Q = np.eye(n) - P
+    Ud = Gi @ U.conj().T @ G
+    F = P @ Ud @ Q @ U @ P
+    R = np.linalg.inv(np.eye(n) - z * F)
+    dGi = -Gi @ dG @ Gi
+    dUd = Gi @ U.conj().T @ dG + dGi @ U.conj().T @ G
+    dF = (dP @ Ud @ Q @ U @ P
+          + P @ dUd @ Q @ U @ P
+          + P @ Ud @ (-dP) @ U @ P
+          + P @ Ud @ Q @ dU @ P
+          + P @ Ud @ Q @ U @ dP)
+    return (z * np.trace(R @ dF)).real
+
+
+def dF_dG_part(P, U, G, dP, dU, dG, z):
+    """Only the dG-driven part of dF (for the reachability bound)."""
+    n = len(P)
+    Gi = np.linalg.inv(G)
+    Q = np.eye(n) - P
+    Ud = Gi @ U.conj().T @ G
+    F = P @ Ud @ Q @ U @ P
+    R = np.linalg.inv(np.eye(n) - z * F)
+    dGi = -Gi @ dG @ Gi
+    dUd = Gi @ U.conj().T @ dG + dGi @ U.conj().T @ G
+    dF = P @ dUd @ Q @ U @ P
+    return (z * np.trace(R @ dF)).real
+
+
+def observer_g1():
+    """Soldered phase observer: owned heat-memo phases z_r(k), unit-modulus,
+    diagonal on the metric factor, identity on the role factor."""
+    phases = []
+    for k in range(L):
+        zr = L * (np.exp(2j * np.pi * k / L) - 1.0)
+        phases.append(zr / abs(zr))
+    return np.kron(np.diag(phases), np.eye(L)).astype(complex)
+
+
+def observer_g2():
+    """Role-metric solder swap on one role slice."""
+    S = np.zeros((NC, NC), dtype=complex)
+    # metric factor index r, role factor index s; swap on role slice s=0
+    for r in range(D):
+        a = r * L + 0          # (metric r, role 0)
+        b = 0 * L + r          # (metric 0, role r) — crossed pair
+        S[a, b] = 1.0
+        S[b, a] = 1.0
+    return expm(1j * np.pi / 4 * S)
+
+
+def main():
+    rng = np.random.default_rng(20261208)
+    n = NC
+    P0 = np.diag([1.0] * 8 + [0.0] * 8).astype(complex)
+    U0 = expm(1j * herm(n, rng))
+    observers = {
+        "g0_identity_control": np.eye(n, dtype=complex),
+        "g1_soldered_phases": observer_g1(),
+        "g2_solder_swap": observer_g2(),
+    }
+    rows = []
+    for name, G0 in observers.items():
+        require_unit = abs(np.linalg.norm(G0) - np.sqrt(n)) < 1e-8 or name == "g0_identity_control"
+        for idx in range(10):
+            H = H_of(idx)
+            W = np.kron(H, np.eye(L)).astype(complex)
+            dP = comm(W, P0)
+            dU = comm(W, U0)
+            dG = comm(W, G0)
+            dj_full = moving_adjoint_source(P0, U0, G0, dP, dU, dG, Z)
+            dj_dg_only = dF_dG_part(P0, U0, G0, dP, dU, dG, Z)
+            rows.append({
+                "observer": name,
+                "tangent": f"H_{PAIRS[idx][0]}{PAIRS[idx][1]}",
+                "DJ_F_full_moving_adjoint": dj_full,
+                "DJ_F_dG_terms_only": dj_dg_only,
+                "target_gate6": -PACK_C[idx],
+                "gap": dj_full + PACK_C[idx],
+            })
+    # reachability bound: dG-driven terms with G the unit-modulus diagonal
+    # maximizer (worst-case alignment): |z Tr(R dF_dG)| <= z ||R||_2 ||dUd QUP||_*
+    G_big = observer_g1()
+    reach = []
+    for idx in range(10):
+        H = H_of(idx)
+        W = np.kron(H, np.eye(L)).astype(complex)
+        dG = comm(W, G_big)
+        dP = comm(W, P0)
+        dU = comm(W, U0)
+        val = abs(dF_dG_part(P0, U0, G_big, dP, dU, dG, Z))
+        reach.append({"tangent": f"H_{PAIRS[idx][0]}{PAIRS[idx][1]}",
+                      "abs_dG_term": val})
+    h01 = [r for r in rows if r["tangent"] == "H_01"]
+    g0_h01 = [r for r in h01 if r["observer"] == "g0_identity_control"][0]
+    require_ctrl = abs(g0_h01["DJ_F_full_moving_adjoint"]) < 1e-6
+    best_gap = min(abs(r["gap"]) for r in h01)
+    out = {
+        "status": "PASS_GATE_S5_STEP2_MOVING_ADJOINT_MEASUREMENT",
+        "claim_scope": ("Candidate/DRAFT: full-form moving-adjoint feedback "
+                        "source with pre-registered observers; transport "
+                        "owned (conjugation); no fitting, no acceptance."),
+        "control_g0_reproduces_prototype": bool(require_ctrl),
+        "H01_rows": h01,
+        "best_abs_gap_H01_over_candidates": best_gap,
+        "target": -128.0 / 9.0,
+        "gate6_satisfied_by_any_candidate": bool(best_gap < 1e-3),
+        "reachability_dG_terms": reach,
+        "GR_closed": False,
+    }
+    print(json.dumps(out, indent=1))
+    with open("RESULT_gate_s5_step2_moving_adjoint.json", "w") as fh:
+        fh.write(json.dumps(out, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    main()

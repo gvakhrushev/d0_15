@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find GR results, conceptual prerequisites and Lean imports in the working tree.
+"""Find GR results, citations, conceptual prerequisites and Lean imports locally.
 
 Use gr_assembly.py for reviewed applications and pilot_status.py for pilot work.
 This reader neither executes the sources nor interprets a citation as acceptance.
@@ -153,6 +153,8 @@ def main(argv=None, root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", nargs="*", help="IW34, §7fu, 7ic.33 or a literal phrase")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--citations", metavar="LABEL",
+                      help="trace formula references into and out of a tagged GR section")
     mode.add_argument("--graph", metavar="ID", help="look up a claim and its conceptual links")
     mode.add_argument("--imports", metavar="MODULE_OR_ID",
                       help="trace local Lean imports from a module, file or registered claim")
@@ -165,7 +167,19 @@ def main(argv=None, root: Path = ROOT) -> int:
     query = " ".join(args.query).strip()
     if args.limit < 1:
         parser.error("--limit must be positive")
-    if args.graph is not None or args.imports is not None:
+    if args.citations is not None:
+        if args.query:
+            parser.error("run a text search separately from --citations")
+        if __package__:
+            from .research_citations import citations, render_citations
+        else:
+            from research_citations import citations, render_citations
+        try:
+            output = citations(root, args.citations, args.depth if args.depth is not None else 1,
+                               args.limit, target=args.to)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+    elif args.graph is not None or args.imports is not None:
         if args.query:
             parser.error("run a text search separately from --graph or --imports")
         key, lookup, render = ((args.graph, graph, render_graph) if args.graph is not None
@@ -176,12 +190,14 @@ def main(argv=None, root: Path = ROOT) -> int:
             parser.error(str(error))
     else:
         if args.depth is not None or args.to is not None:
-            parser.error("--depth and --to require --graph or --imports ID")
+            parser.error("--depth and --to require --citations, --graph or --imports")
         if not query or not query.strip("§ "):
             parser.error("provide a nonempty query or --graph ID")
         output = search(root, query, args.limit)
     if args.json:
         print(json.dumps(output, ensure_ascii=False, indent=2))
+    elif args.citations is not None:
+        print(render_citations(output))
     elif args.graph is not None or args.imports is not None:
         print(render(output, args.limit))
     else:
