@@ -195065,3 +195065,30 @@ and address. IK31–33 retain both legs and the independent physical cost. Admis
 the joint memory comparison, actual selection across implementations,
 the complete action and both directions of the limit remain open.
 GR_closed=false.
+
+### 7ic.22. A reciprocal future check and the time of the handoff
+
+[Proof and scope IL1–28](D0_GR_TIMED_HANDOFF_RU.md) ·
+[Regression checks](sources/d0_gr_2026-11-18/followups/2026-12-14/check_timed_handoff.py) ·
+[Input 730c774a](https://github.com/gvakhrushev/d0_15/commit/730c774a18d4ea5457ad60993a2fd80018d310bb)
+
+At the live NPS2 handoff, exchange the known forward and backward
+legs in a second paid invocation. Opposite reports return the original
+bank with amplitude ap on every input. Together with the decoded tail,
+this gives a dark event whose failure probability controls distance
+to the two reference rays even after dephasing the head. The original
+report masses fix the norms. A held reference upgrades the test to an
+identity on the whole input of a fixed operation. The relative phase
+survives all post-registration tests. One coherent question before
+registration fixes it.
+
+IL13–16 give a positive radial feedback coefficient for every fixed
+phase and the exact extra row for general complex, independently varied
+legs. IL17–20 substitute the independent phase equation where physically
+available, retaining its real price. A second argument derives the
+birth calibration for minimum-width transmission from the ability to
+answer three sets of timed questions. Extra memory retains its own
+return and equation. The AD1 report contract alone requires neither
+unmodified handoff. Physical continuation, absolute price on the same
+history, joint internal equations and the two limit directions remain
+open. GR_closed=false.

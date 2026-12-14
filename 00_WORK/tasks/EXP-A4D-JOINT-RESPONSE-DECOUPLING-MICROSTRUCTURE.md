@@ -21,6 +21,16 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+Apply [IL1–28](../../02_REGISTRY/research/D0_GR_TIMED_HANDOFF_RU.md)
+at the actual handoff. If the bank reaches an independent verifier before
+recovery, exchange the known forward and return legs in a second NPS2.
+Zero failure plus the original masses fixes the two branch rays. For a
+fixed tested centre and real exterior legs, IL16 gives a positive return
+coefficient without a phase convention. Determine whether this interface
+or the timed register queries are physically required. Otherwise keep
+the unrestricted completion source. Use IL18–20 with the old Gram,
+independent preparation equations, measured gain and full price.
+
 Use [IK1–33](../../02_REGISTRY/research/D0_GR_COMMON_READER_RU.md)
 to test interchangeability at the actual live handoff. A common memory
 encoding that carries birth to birth and permits exact checks of each
