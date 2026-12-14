@@ -21,6 +21,17 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+[IX1–32](../../02_REGISTRY/research/D0_GR_PAIRED_SETTINGS_RU.md)
+replace preservation of X in the forward test by one joint price contrast
+for all rational field probes on the regular T5 chart. Use IX28 on the
+actual registered tree, with the physical gain and all costs. Determine
+where the joint payment is incurred relative to the cut in IX29. For the
+alternative stationarity route, apply IX13 to the same two setting wires
+including oldRIGHT, the clock, work and actual calibration. IX8 proves
+unchanged measured feedback on this variation. Neither route establishes
+selection of the entropy term by the primary action. In reverse, retain
+every independent equation and the original refinement obligations.
+
 [IW1–42](../../02_REGISTRY/research/D0_GR_RETAINED_INPUT_RU.md)
 give a field test on the regular H.1 chart with a single earlier witness.
 For the native realization, use IW31 on the actual state after the two
