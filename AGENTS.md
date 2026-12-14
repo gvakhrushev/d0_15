@@ -7,15 +7,21 @@ Default base: `main`
 This file is the cold-start contract for any new AI agent, researcher, worker, or
 automation process entering the repository without prior chat context.
 
+For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) in [Draft PR #334](https://github.com/gvakhrushev/d0_15/pull/334). Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
+
+**Parallel D0 → GR pilot.** Before claiming a Directed or Open investigation, read the
+[shared assignments and results](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
+and [agent instructions](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/AGENT_START_RU.md).
+The pilot's shared reservations, partial results, negative results, and replayable
+checks are maintained in `main`. From the pilot directory, `python3 -B pilot_status.py --find "search terms"`
+reads the published `main` snapshot and links related results at one Git revision.
+
 ## Find the relevant result before starting
 
 Start with the [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md).
 It connects M1, the verification kernel, theory transfer, Book 03, the
 [physical application](02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md)
-and the [assembly](02_REGISTRY/gr_assembly/VIEW.md). For work on GR,
-consult the [evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
-and check for later work in [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334).
-Continue that research in its existing execution. The physical binding in
+and the [assembly](02_REGISTRY/gr_assembly/VIEW.md). The physical binding in
 [condition C](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md#c-что-именно-склеиваем)
 remains open. Keep `GR_closed=false` until the full contract is met.
 
@@ -34,13 +40,6 @@ The formula search reads local GR notes. The graph follows conceptual
 presuppositions only. Verify theorem hypotheses in the cited source and
 check the assembly for accepted applications. Missing matches establish
 nothing about the rest of the corpus.
-
-**Parallel D0 → GR pilot.** Before claiming a Directed or Open investigation, read the
-[shared assignments and results](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
-and [agent instructions](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/AGENT_START_RU.md).
-The pilot's shared reservations, partial results, negative results, and replayable
-checks are maintained in `main`. From the pilot directory, `python3 -B pilot_status.py --find "search terms"`
-reads the published `main` snapshot and links related results at one Git revision.
 
 **Source composition.** Read and apply
 [source composition first: backward search and forward proof](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#source-composition-first-backward-search-and-forward-proof).
