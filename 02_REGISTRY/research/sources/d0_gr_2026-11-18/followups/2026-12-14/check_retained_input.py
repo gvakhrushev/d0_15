@@ -178,6 +178,13 @@ def late_choice():
         err = (1-corr.sum())/2
         need((N@d)**2 <= 4*err*(1-err)*(N*N@s)+1.e-13, "IW31 hidden outputs")
 
+    # A setting-dependent measurement can conceal its dependence even
+    # in the full returned A,B distribution. It is not a common reader.
+    sign = np.array(list(product((-1., 1.), repeat=2)))
+    for setting in (0, 1):
+        outcome = sign[:, setting]
+        close(np.mean(sign*outcome[:, None], axis=0), np.eye(2)[setting],
+              "IW34 setting must be hidden until both replies")
     # Equality in IW31 with a two-leaf outcome.
     d = .6
     error = .5*(1-sqrt(1-d*d))
