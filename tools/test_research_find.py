@@ -99,5 +99,119 @@ class ResearchFindTests(unittest.TestCase):
             self.assertEqual(result.exception.code, 2)
 
 
+class ResearchCitationTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.notes = self.root / finder.RESEARCH
+        self.notes.mkdir(parents=True)
+        self.first = self.notes / "D0_GR_FIRST.md"
+        self.second = self.notes / "D0_GR_SECOND.md"
+        self.first.write_text(
+            "# Первый\n\\tag{AA1}\nBB2–3, BB2 и bb3\n[BB2](D0_GR_SECOND.md#CC4)\n"
+            "~~~python\n## Fake\n\\tag{AA1} CC4\n~~~\n"
+            "CC40, DCC4, CC4b, https://example.org/CC4\n", encoding="utf-8")
+        self.second.write_text(
+            "# Второй\n\\tag{BB2}\n\\tag{BB3}\nCC4\n"
+            "## Третий\n\\tag{CC4}\n", encoding="utf-8")
+
+    def test_range_preserves_each_mention_and_definition_line(self):
+        from research_citations import citations
+        result = citations(self.root, "aa1")
+        self.assertEqual((result["label"], result["definition_line"]), ("AA1", 2))
+        self.assertEqual(result["incoming"], [])
+        self.assertEqual(len(result["outgoing"]), 1)
+        edge = result["outgoing"][0]
+        self.assertEqual(edge["source"], result["section"])
+        self.assertEqual(edge["source"]["path"], str(self.first.relative_to(self.root)))
+        self.assertEqual(edge["target"]["path"], str(self.second.relative_to(self.root)))
+        self.assertEqual(edge["target"]["labels"], ["BB2", "BB3"])
+        self.assertCountEqual([(m["line"], m["label"], m["definition_line"])
+                               for m in edge["mentions"]],
+                              [(3, "BB2", 2), (3, "BB3", 3), (4, "BB2", 2)])
+
+    def test_incoming_does_not_reverse_the_citation(self):
+        from research_citations import citations
+        middle = citations(self.root, "BB3")
+        self.assertEqual(middle["definition_line"], 3)
+        self.assertEqual(middle["section"]["line"], 1)
+        self.assertEqual(middle["incoming"][0]["target"], middle["section"])
+        self.assertEqual(middle["outgoing"][0]["source"], middle["section"])
+        end = citations(self.root, "CC4", depth=2)
+        self.assertEqual(end["section"]["line"], 5)
+        self.assertEqual(end["outgoing"], [])
+        self.assertCountEqual([(e["depth"], e["source"]["heading"], e["target"]["heading"])
+                               for e in end["incoming"]],
+                              [(1, "Второй", "Третий"), (2, "Первый", "Второй")])
+
+    def test_depth_and_limit_are_distinct(self):
+        from research_citations import citations
+        isolated = citations(self.root, "BB2", depth=0)
+        self.assertEqual(isolated["incoming"] + isolated["outgoing"], [])
+        limited = citations(self.root, "AA1", depth=2, limit=1)
+        self.assertEqual(limited["outgoing_total"], 2)
+        self.assertEqual(len(limited["outgoing"]), 1)
+        self.assertEqual(limited["outgoing"][0]["depth"], 1)
+        self.assertEqual(len(limited["outgoing"][0]["mentions"]), 3)
+
+    def test_only_unique_definitions_in_research_notes_are_roots(self):
+        from research_citations import citations
+        (self.notes / "OTHER.md").write_text("\\tag{AA1}\n\\tag{ZZ9}\n", encoding="utf-8")
+        (self.notes / "D0_GR_EXTRA.md").write_text(
+            "# Other\n\\tag{BB2}\n~~~\n\\tag{ZZ9}\n~~~\n", encoding="utf-8")
+        self.assertEqual(citations(self.root, "AA1")["definition_line"], 2)
+        for label in ("BB2", "ZZ9", "XX99"):
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                citations(self.root, label)
+
+    def test_read_only_cli_and_rendered_json(self):
+        from research_citations import render_citations
+
+        def snapshot():
+            return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+
+        before = snapshot()
+        args = ["--citations", "AA1", "--depth", "2", "--limit", "1"]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(finder.main(args + ["--json"], self.root), 0)
+        data = json.loads(out.getvalue())
+        self.assertEqual((data["depth"], data["limit"], data["outgoing_total"]), (2, 1, 2))
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(finder.main(args, self.root), 0)
+        self.assertEqual(out.getvalue().strip(), render_citations(data).strip())
+        self.assertIn("AA1", out.getvalue())
+        self.assertIn("BB2", out.getvalue())
+        self.assertEqual(before, snapshot())
+
+    def test_shortest_directed_route_preserves_every_hop(self):
+        from research_citations import citations, render_citations
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            finder.main(["--citations", "AA1", "--to", "cc4", "--limit", "1", "--json"],
+                        self.root)
+        data = json.loads(out.getvalue())
+        self.assertEqual((data["target"], data["target_definition_line"]), ("CC4", 6))
+        self.assertEqual([e["depth"] for e in data["path"]], [1, 2])
+        self.assertEqual([e["mentions"][0]["label"] for e in data["path"]], ["BB2", "CC4"])
+        self.assertIn("CC4", render_citations(data))
+        self.assertIsNone(citations(self.root, "CC4", target="AA1")["path"])
+        self.assertEqual(citations(self.root, "BB2", target="BB3")["path"], [])
+        # A cycle through CC4 must not mask a shorter direct link.
+        with self.first.open("a", encoding="utf-8") as f:
+            f.write("CC4\n")
+        with self.second.open("a", encoding="utf-8") as f:
+            f.write("AA1\n")
+        self.assertEqual(len(citations(self.root, "AA1", target="CC4")["path"]), 1)
+
+    def test_cli_rejects_conflicting_modes_and_invalid_requests(self):
+        for extra in (["--to", "UNKNOWN99"], ["--graph", "AA1"], ["--imports", "AA1"],
+                      ["--to", "CC4", "--depth", "2"],
+                      ["text"], ["--depth", "-1"], ["--limit", "0"]):
+            with self.subTest(extra=extra), contextlib.redirect_stderr(io.StringIO()), \
+                 self.assertRaises(SystemExit) as error:
+                finder.main(["--citations", "AA1", *extra], self.root)
+            self.assertEqual(error.exception.code, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

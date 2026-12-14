@@ -31,32 +31,37 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-The [14 December research snapshot](https://github.com/gvakhrushev/d0_15/commit/300098c3d3bcb5410fed7ef1ba6a428e2185ece2)
-from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) brings together
-[the retained bit test](02_REGISTRY/research/D0_GR_RETAINED_INPUT_RU.md#10-достаточен-один-проверяемый-факт-даже-при-доступе-ко-всему-архиву)
-and [one test for all field equations](02_REGISTRY/research/D0_GR_PAIRED_SETTINGS_RU.md#7-один-общий-выбор-на-всю-систему-уравнений).
-On the regular calibrated family, nonnegative responses add without cancellation.
-The open step is to derive the information term and joint cost of the two
-records from the same physical history.
+The [14 December checkpoint](https://github.com/gvakhrushev/d0_15/commit/2c869d9d59a3a75df93adbb025e3feb75ccd1162)
+from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) connects three questions.
+
+| Question | Result | What still needs proof |
+|---|---|---|
+| Can one experiment recover the signed response? | [IZ29–39](02_REGISTRY/research/D0_GR_FIXED_RECORD_RU.md#9-две-производные-без-вырожденных-настроек-на-одной-подаче-sam) use two independent variations on the same input. | Show that the history admits both variations at the calibrated gain. |
+| What can an observer save by waiting for the later record? | [JA28–37](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#10-сравнение-со-всеми-кодами-минимальной-ширины) bound the savings across all codes of minimum width for a specified transmission. | Establish when delivery is required, what information the decoder has and how much the whole operation costs. |
+| When does that test give all field equations? | [IX25–27](02_REGISTRY/research/D0_GR_PAIRED_SETTINGS_RU.md#7-один-общий-выбор-на-всю-систему-уравнений) and JA36 connect vanishing savings per block to the regular field equations. | Derive the physical choice of the early code and the bound on all remaining costs on that same history. |
+
 [The scientific contract](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
 sets the scope for both directions of the argument.
 
 ### Find a result locally
 
 Run from the repository root with Python 3.11. The first two searches locate
-a formula and a correction in the GR research notes. Use `--graph` for
+a formula and a correction in the GR research notes. Use `--citations` to
+trace mentions between tagged sections in both directions, `--graph` for
 conceptual prerequisites, `--imports` to see which Lean files import a
 module, and `why` for the open step in the gravity assembly.
 
 ```sh
-python3 -B tools/research_find.py IX28
+python3 -B tools/research_find.py JA36
 python3 -B tools/research_find.py '§7fu' --limit 1
+python3 -B tools/research_find.py --citations JA36 --to IX27
 python3 -B tools/research_find.py --graph D0-SCENE-001 --depth 2
 python3 -B tools/research_find.py --imports D0.Foundation.VerificationCore --depth 2
 python3 -B tools/gr_assembly.py why positive_gr
 ```
 
-Use `--json` with `research_find.py` for structured results. Check the
+A citation path locates the text to review. Verify the assumptions at each
+step before using the result. Use `--json` for structured results. Check the
 [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md) to trace
 a result to the books, Lean, its consumers and the evidence for each link.
 
