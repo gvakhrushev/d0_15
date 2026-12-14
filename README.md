@@ -31,11 +31,15 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-The [14 December checkpoint](https://github.com/gvakhrushev/d0_15/commit/2c869d9d59a3a75df93adbb025e3feb75ccd1162)
-from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) connects three questions.
+The [14 December checkpoint](https://github.com/gvakhrushev/d0_15/commit/fb19964936abf7e3d012ee3ccbb63f25318873fa)
+from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) connects four questions.
+[JA81–89](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#19-возврат-двух-исполнений-без-выбора-старшей-оси)
+eliminate the choice of work basis for two matched preparations. For a single
+report, first test how much the apparatus can change while preserving the record.
 
 | Question | Result | What still needs proof |
 |---|---|---|
+| Can the apparatus absorb the field response? | [JA90–102](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#20-один-ответ-и-обращение-всей-подготовки) test the return on one input. [JA103–109](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#21-один-общий-бит-для-всех-полевых-направлений) show why a free common output operation can remove the response of the return term. | Establish which changes of the original pointer are admissible and include their full cost. |
 | Can one experiment recover the signed response? | [IZ29–39](02_REGISTRY/research/D0_GR_FIXED_RECORD_RU.md#9-две-производные-без-вырожденных-настроек-на-одной-подаче-sam) use two independent variations on the same input. | Show that the history admits both variations at the calibrated gain. |
 | What can an observer save by waiting for the later record? | [JA28–37](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#10-сравнение-со-всеми-кодами-минимальной-ширины) bound the savings across all codes of minimum width for a specified transmission. | Establish when delivery is required, what information the decoder has and how much the whole operation costs. |
 | When does that test give all field equations? | [IX25–27](02_REGISTRY/research/D0_GR_PAIRED_SETTINGS_RU.md#7-один-общий-выбор-на-всю-систему-уравнений) and JA36 connect the regular field equations to vanishing maximum transmission savings after division by the block count and the price scale $A_d$. | Derive the physical choice of the early code and the bound on all remaining costs on that same history. |
