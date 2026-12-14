@@ -21,6 +21,17 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+[IQ1–40](../../02_REGISTRY/research/D0_GR_INPUT_RESPONSE_RU.md)
+consume IP49, HY2–5, T6–10, NPS12 and the growing-clock weight. On the
+same held early record change the programme assigned to its other outcome.
+Derive the absolute sector change IQ35 from the primary path price with
+all clocks, earlier preparation, information, work and return retained.
+A separately priced sector loses the source under the stated causal
+normalization. IQ38–40 exhibit the required dependence for the moving
+feedback weight even with a paid copy. Test the complete price on IQ28–29
+and both legs independently. Do not transfer the moving weight, record
+cut, normalization or the common calibration from a different execution.
+
 [IP1–51](../../02_REGISTRY/research/D0_GR_VERDICT_MEMORY_RU.md)
 consume II41, IJ4, IL6 and IE3. For the two active lines identify the
 actual guaranteed verdict, the active memory bound and the cut allowing

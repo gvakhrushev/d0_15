@@ -195212,3 +195212,29 @@ ratios are equalities. The entire frequency term in IP49 is zero. The
 absolute derivative of the mass relative to that law is still needed.
 The conditional mean result does not establish this derivative or
 physical admission, the internal equations or either limit. GR_closed=false.
+
+### 7ic.27. The full source in the unchanged recorded sector
+
+14 December 2026. Native realization and final composition within #334.
+[Input e7b740c0](https://github.com/gvakhrushev/d0_15/commit/e7b740c051eabfd4b18b1a718925605e7f252be1).
+[Proof IQ1–40](D0_GR_INPUT_RESPONSE_RU.md) and
+[replay](sources/d0_gr_2026-11-18/followups/2026-12-14/check_input_response.py).
+
+For IP49, IQ4 and IQ9 extract the incoming variation at a single
+preparation, conditional on sector transport or an early two-probe
+calibration. IQ11–21 address identical submissions. Real homogeneous
+tests admit exponential instability. A complex return test controls
+the derivative with polynomial accuracy under its stronger access
+and common-operator hypotheses. Neither fixes a moving weight.
+
+IQ34 uses HY2–5 with an already distinguishable flag and no final
+interference. If the complete mass normalized over the two sectors
+gives the causal early law, its log change is the absolute log change
+of the sector whose own continuation was unchanged. A purely separate
+branch price therefore misses the entire common response. IQ38–40
+calculate the nonzero cross dependence for the actual growing-clock
+feedback weight on the fresh coherent flag, including an RP1 record
+copy. The original and copied gains differ. Both independent legs have
+their own rows. The full physical price on the registered cut still
+needs the application IQ28–29 including implementation, heat, archive,
+choice, information, internal equations and refinement. GR_closed=false.
