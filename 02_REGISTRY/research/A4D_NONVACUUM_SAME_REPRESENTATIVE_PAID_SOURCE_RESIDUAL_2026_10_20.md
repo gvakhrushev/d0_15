@@ -195354,3 +195354,26 @@ Only the requested one-sided comparison enters the forward argument.
 The primary history price beyond these terms, admission and actual
 stationarity of the central schedule, calibration of the level, all
 independent equations and reverse recovery remain open. GR_closed=false.
+
+### 7ic.32. What a full history must pay on the shortest preparations
+
+[Input 96b40aa2](https://github.com/gvakhrushev/d0_15/commit/96b40aa2565fd035babae8b86e98c674e9a92d15).
+[Proof IV1–29](D0_GR_MINIMAL_PREPARATION_RU.md) and
+[controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_minimal_preparation.py).
+
+IV2 achieves the joint preparation lower bound and the all-column
+inverse bound. IV7 selects an actual permutation for the fixed-volume
+forward test IU3–9. IV9 retains the matched measured return, history
+price, heat, true old Gram and finite clock. It needs a physical law
+excluding this improvement at the chosen centre. Discrete permutations
+alone do not test smooth stationarity.
+
+For the stronger open-domain transfer, IV13–20 isolate two distant
+changes using four equal-inventory minimal preparations. A sum of prices
+of bounded schedule windows vanishes in the mixed contrast. Individual
+path additivity still allows an interaction through the path sum.
+IV22–25 give its signed pair formula. IV26–29 require a controlled
+mass difference within readable sectors, without inverse rare-leaf
+probabilities. Joint access, the actual source of this difference,
+admission and stationarity, the remaining equations and both physical
+lifts under refinement remain open. GR_closed=false.

@@ -21,6 +21,16 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+[IV1–29](../../02_REGISTRY/research/D0_GR_MINIMAL_PREPARATION_RU.md)
+replace the central identity words of IU20 with shortest joint CX
+preparations. Test actual admission and the one-sided law in IV9 with
+the measured gain, full clock and physical norm. For an open-domain
+identification with the primary log mass, compute IV20 on the preserved
+zero-control event with all failures included. Test IV24 and IV29
+inside the readable sectors if these joint questions survive. A zero
+mixed difference excludes this transfer when IV15 applies. It leaves
+the separate question of coincident stationary sets open. GR_closed=false.
+
 [IU1–27](../../02_REGISTRY/research/D0_GR_COMMON_CONE_RU.md)
 apply the common comparison to the full H.1 writer and A67 measured
 clock. In the forward implication test IU25 on one attainable response
