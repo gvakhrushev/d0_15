@@ -195042,3 +195042,26 @@ at the centre. IJ91–92 exclude even one unchanged passive all-valid
 probability for the early completions with exact active readback. Check actual attainability, common passive-reader masses,
 direct recovery derivatives and full physical residual at the true
 exponentially small gain. Unread suffixes remain paid. GR_closed=false.
+
+### 7ic.21. What a common future comparison requires of the physical reader
+
+Input [52e39c1a](https://github.com/gvakhrushev/d0_15/commit/52e39c1ad9e6f3225e4b4c1e41242f9aa48ed6a9).
+[IK1–33](D0_GR_COMMON_READER_RU.md) and
+[controls](sources/d0_gr_2026-11-18/followups/2026-12-14/check_common_reader.py).
+
+A retained distinction needs a common question on the declared domain.
+On live single-SourceI WORK, fresh births supply the reference on the same
+history. IK8–11 recover the current return from attainable binary decisions
+across different readers. A single encoding with a pure canonical birth
+image and perfect individual raw-bit answers preserves every overlap with
+that birth. IK18–23 bound relative error and its derivative for two local
+settings, subject to uniform subspace accuracy and pure images.
+
+An implementation with paid active readback can still rotate the unread
+zero tail. IK25–28 preserve all three code effects yet reverse the
+feedback response on the matched section. Even the finite H+J contrasts
+have opposite signs under the IF37 margin with equal counts per gate
+and address. IK31–33 retain both legs and the independent physical cost. Admission of
+the joint memory comparison, actual selection across implementations,
+the complete action and both directions of the limit remain open.
+GR_closed=false.

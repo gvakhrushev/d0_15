@@ -21,6 +21,15 @@ Assembly-Slot: `constitutive`
 
 ## Establish the physical choice of implementation and its field response
 
+Use [IK1–33](../../02_REGISTRY/research/D0_GR_COMMON_READER_RU.md)
+to test interchangeability at the actual live handoff. A common memory
+encoding that carries birth to birth and permits exact checks of each
+raw bit preserves the return. Determine whether an independent verifier
+can query that register, including the unread tail, before decoding by the
+manufacturer. If only the reports are fixed, IK25–28 allow either
+sign even with equal word lengths. Keep the tail equation, both independent
+legs and the price of each executed test in IK31–33.
+
 For the original operator action, [IJ52–92](../../02_REGISTRY/research/D0_GR_RETAINED_TESTS_RU.md#10-что-действительно-даёт-исходное-операторное-действие-на-том-же-различении)
 compare a stopped record with all manufactured reports. Check the same
 reader on the passive embedding, including the invalid sector. Near-minimal
