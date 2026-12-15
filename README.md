@@ -52,6 +52,8 @@ separates the hypotheses that still need a derivation.
 |---|---|
 | A sum of amplitudes with the original signs and support | [JX1–6](02_REGISTRY/research/D0_GR_PROGRAM_PRICE_RU.md) recover the independent rotations and identify the charge that fixes them. |
 | Known open operations with unknown return weights | [JY7–14](02_REGISTRY/research/D0_GR_RETURN_SELECTION_RU.md) distinguish a stationary saddle from a minimum. Check whether the return weights preserve the old history under extension. |
+| One credit for each shared vertex | [KA1–19](02_REGISTRY/research/D0_GR_COHERENT_COPY_RU.md) test the actual charges before closure. Multiple paths can reverse the gain. |
+| A bound on the number of binary rotations | [KB2–16](02_REGISTRY/research/D0_GR_FIRST_HALT_RU.md) separate the count of mixed pairs from the count of addressed gates. For the latter, check the target address and archive transport. |
 | A common positive pairing of the two boundary tests | [JW16](02_REGISTRY/research/D0_GR_CYLINDER_SOURCE_RU.md#что-остаётся-от-равенства-при-фиксированных-адресах) checks that normalization preserves the physical addresses. |
 | A measurement with an actual classical record | [JU](02_REGISTRY/research/D0_GR_SINGLE_SIGN_SOURCE_RU.md) uses one report. [JV](02_REGISTRY/research/D0_GR_INTEGER_CLOCK_RU.md) changes the program to use integer path costs. |
 
@@ -62,6 +64,8 @@ dir=02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15
 python3 -OB -W error "$dir/check_clock_ratio.py"
 python3 -OB -W error "$dir/check_clock_gain.py"
 python3 -OB -W error "$dir/check_return_selection.py"
+python3 -OB -W error "$dir/check_coherent_copy.py"
+python3 -OB -W error "$dir/check_first_halt.py"
 python3 -B tools/research_find.py --citations JX8 --to JX5
 ```
 
