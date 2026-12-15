@@ -195718,3 +195718,9 @@ KJ1–5 use fixed sets of four reports with individual recovery before sealing. 
 [KK1–9](D0_GR_HISTORY_OBSTRUCTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_history_obstruction.py)
 
 KK1 controls every right inverse and scalar multiplier for decoders annihilating the independent old slots. KK2–9 exhibit a positive lower bound on the lift-weighted full residual for one of two laws on the very same words in the KJ7 model. The alternative changes the canonical passive contraction. Its physical admissibility is not established. GR_closed=false.
+
+### 7ic.73. A common stationary section for both ordered-history prices
+
+[KL1–9](D0_GR_STATIONARY_RECOVERY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_stationary_recovery.py)
+
+KL1–9 restore the full limiting source for both KK prices by one physical sign in each group. All four independent coefficients have positive margin, with unchanged AD1 and immediate sealing. The historical obstruction holds on the old section. It is not a no-go on all stationary sections. A physical choice of action and section remains open. GR_closed=false.
