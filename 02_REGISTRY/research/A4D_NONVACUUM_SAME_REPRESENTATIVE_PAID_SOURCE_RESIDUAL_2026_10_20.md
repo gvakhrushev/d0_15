@@ -195658,3 +195658,9 @@ JY3–12 give a positive field gain for a stationary saddle under arbitrary perm
 [KA1–19](D0_GR_COHERENT_COPY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_coherent_copy.py)
 
 Counting one vertex credit at a junction rules out integer work on the open H.1 bank with its paid reverse, before any choice of closure. With the residues KA9 and one term per arrow, KA10–16 recover the complete return on all words, including extension, and give zero additional residual in CP13. Positive finite sums per arrow can reverse the sign at the minimum. KA19 relates this freedom to missing mass before coherent addition in the common-sign model. The identification of the physical charges and paths remains open. GR_closed=false.
+
+### 7ic.63. Binary mixing cost and the earliest full return
+
+[KB1–16](D0_GR_FIRST_HALT_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_first_halt.py)
+
+KB1 reverses the gain with a complete signed code. KB2 gives a tight lower bound on the number of binary pair rotations without separate synthesis of births. KB3–8 control coherent paths by the depth of the root. For a dense positive return row to zero with the minimum number of addressed G calls, KB9–12 give a positive gain for every linear routing. KB15b gives a uniform gap for archive mixing, and KB16 consumes the result on a growing history. The physical identification of the return with this computation remains open. GR_closed=false.
