@@ -195676,3 +195676,9 @@ One unchanged probability at each partial refinement fixes every return bit afte
 [KD1–18](D0_GR_COMMON_RESPONSE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_common_response.py)
 
 KD1–3 preserve path signs and each endpoint price histogram, changing their pairing. KD9–12 transport the entire source with a uniform positive signed fraction. KD13–18 rule out any rescaling on the SC10 perturbation under the same lift and bounded target contrast when this fraction vanishes. This concerns source transport, not equality of zero sets or two valuations of fixed RAW. GR_closed=false.
+
+### 7ic.66. A vanishing action density with nonzero torsion on the original chart
+
+[KE1–15](D0_GR_ZERO_ACTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_zero_action.py)
+
+KE1–6 give a regular off-shell witness and a finite periodic sum of squares. KE7 separates every fixed graded head from the actual reference probability. KE9–15 reach it in the limit by a single indexed code, with a false zero in second-order units and no rescaling to the first source under KD14 on the same history. Physical admission of the second assignment remains unproved. GR_closed=false.
