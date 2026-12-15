@@ -133,12 +133,15 @@ def _edges(definitions, refs):
 
 
 def citations(root: Path, label: str, depth: int = 1, limit: int = 8,
-              target: str | None = None, *, reverse: bool = False) -> dict:
-    """Walk both neighborhoods, a directed path, or shortest paths from citing sections."""
+              target: str | None = None, *, reverse: bool = False,
+              common: str | None = None) -> dict:
+    """Find neighborhoods, directed paths or sections cited from both starting points."""
     if depth < 0:
         raise ValueError("depth must be nonnegative")
     if limit < 1:
         raise ValueError("limit must be positive")
+    if common is not None and (target is not None or reverse):
+        raise ValueError("common citations cannot be combined with a target or reverse paths")
     if reverse and target is not None:
         raise ValueError("reverse citation paths cannot be combined with a target")
     nodes, definitions, refs, direct = _index(root.resolve())
@@ -178,20 +181,39 @@ def citations(root: Path, label: str, depth: int = 1, limit: int = 8,
         return dict(depth=distance, source=nodes[src], target=nodes[dst],
                     mentions=list(evidence[src, dst].values()))
 
+    def forward_path(seen, end):
+        path = []
+        while seen[end][0]:
+            distance, previous = seen[end]
+            path.append(edge(previous, end, distance))
+            end = previous
+        return path[::-1]
+
     if target is not None:
         end, at, tag = resolve(target)
         data.update(target=tag, target_section=nodes[end], target_definition_line=at, path=None)
         seen = _walk(forward, start, None)
         if end in seen:
-            path = []
-            while end != start:
-                distance, previous = seen[end]
-                path.append(edge(previous, end, distance))
-                end = previous
-            data["path"] = path[::-1]
+            data["path"] = forward_path(seen, end)
         return data
 
     data.update(depth=depth, limit=limit)
+    if common is not None:
+        other, at, tag = resolve(common)
+        left = _walk(forward, start, depth)
+        right = _walk(forward, other, depth)
+
+        def rank(key):
+            a, b = left[key][0], right[key][0]
+            return max(a, b), a + b, key
+
+        shared = sorted(left.keys() & right.keys(), key=rank)
+        matches = [dict(section=nodes[key], left_path=forward_path(left, key),
+                        right_path=forward_path(right, key)) for key in shared[:limit]]
+        data.update(common=tag, common_section=nodes[other], common_definition_line=at,
+                    matches_total=len(shared), matches=matches)
+        return data
+
     if reverse:
         # One predecessor per section, even for cycles and tied shortest paths.
         # Trace only the displayed paths, in the actual direction of citation.
@@ -232,15 +254,36 @@ def render_citations(data: dict) -> str:
     lines = [data["scope"],
              f"{data['label']}  {start['path']}:{data['definition_line']}  {start['heading']}"]
 
-    def show(rows):
+    def show(rows, *, compact=False):
         for row in rows:
             source, target = row["source"], row["target"]
-            lines.append(f"  [{row['depth']}] {source['heading']} → {target['heading']}")
-            for ref in row["mentions"]:
+            mentions = row["mentions"]
+            suffix = ""
+            if compact:
+                # One supporting mention per hop. JSON retains every occurrence.
+                if len(mentions) > 1:
+                    suffix = f" (+{len(mentions) - 1})"
+                mentions = mentions[:1]
+            else:
+                lines.append(f"  [{row['depth']}] {source['heading']} → {target['heading']}")
+            for ref in mentions:
                 lines.append(f"    {source['path']}:{ref['line']} → {ref['label']}  "
-                             f"{target['path']}:{ref['definition_line']}")
+                             f"{target['path']}:{ref['definition_line']}{suffix}")
 
-    if "paths" in data:
+    if "matches" in data:
+        other = data["common_section"]
+        lines.append(f"{data['common']}  {other['path']}:{data['common_definition_line']}  "
+                     f"{other['heading']}")
+        lines.append(f"Common sections ({len(data['matches'])}/{data['matches_total']})")
+        for match in data["matches"]:
+            section = match["section"]
+            lines.append(f"{', '.join(section['labels'])}  {section['path']}:{section['line']}  "
+                         f"{section['heading']}")
+            for side, name in (("left_path", data["label"]), ("right_path", data["common"])):
+                path = match[side]
+                lines.append(f"  From {name} (length {len(path)})")
+                show(path, compact=True)
+    elif "paths" in data:
         lines.append(f"Shortest paths from citing sections ({len(data['paths'])}/{data['paths_total']})")
         for row in data["paths"]:
             source = row["source"]

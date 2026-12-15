@@ -161,6 +161,8 @@ class ResearchFindTests(unittest.TestCase):
         for args in (["  "], ["§"], ["IW34", "--limit", "0"], [], ["--depth", "2"],
                      ["--to", "X"], ["--graph", "A", "unexpected"],
                      ["AA1", "--reverse"], ["--graph", "A", "--reverse"],
+                     ["AA1", "--common", "BB2"], ["--graph", "A", "--common", "BB2"],
+                     ["--imports", "A", "--common", "BB2"],
                      ["--graph", "A", "--depth", "2", "--to", "B"]):
             with self.subTest(args=args), contextlib.redirect_stderr(io.StringIO()), \
                  self.assertRaises(SystemExit) as result:
@@ -313,9 +315,86 @@ class ResearchCitationTests(unittest.TestCase):
             finder.main([*args, "--limit", "1"], self.root)
         self.assertIn("Shortest paths from citing sections (1/2)", out.getvalue())
 
+    def test_common_cli_defaults_to_one_hop_and_preserves_both_paths(self):
+        args = ["--citations", "AA1", "--common", "bb3"]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(finder.main([*args, "--json"], self.root), 0)
+        data = json.loads(out.getvalue())
+        self.assertEqual((data["common"], data["common_definition_line"]), ("BB3", 3))
+        self.assertEqual(data["common_section"]["labels"], ["BB2", "BB3"])
+        self.assertEqual((data["depth"], data["matches_total"]), (1, 1))
+        match, = data["matches"]
+        self.assertEqual(match["section"], data["common_section"])
+        self.assertEqual(match["right_path"], [])
+        self.assertEqual(match["left_path"], citations(self.root, "AA1", target="BB3")["path"])
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(finder.main([*args, "--depth", "2", "--json"], self.root), 0)
+        deeper = json.loads(out.getvalue())
+        self.assertEqual(deeper["matches_total"], 2)
+        last = deeper["matches"][1]
+        for side, label in (("left_path", "AA1"), ("right_path", "BB3")):
+            path = citations(self.root, label, target="CC4")["path"]
+            self.assertEqual(last[side], path)
+            self.assertEqual(last["section"], path[-1]["target"])
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(finder.main([*args, "--depth", "2"], self.root), 0)
+        self.assertEqual(out.getvalue().strip(), render_citations(deeper).strip())
+        self.assertIn("Unverified mentions", out.getvalue())
+        self.assertIn("Common sections (2/2)", out.getvalue())
+        self.assertIn("CC4", out.getvalue())
+
+    def test_common_zero_hop_aliases_and_mutual_citations(self):
+        self.assertEqual(citations(self.root, "AA1", common="BB2", depth=0)["matches"], [])
+        same = citations(self.root, "BB2", common="BB3", depth=0)
+        self.assertEqual(same["matches"], [dict(section=same["section"],
+                                                left_path=[], right_path=[])])
+        self.second.write_text("# Other\n\\tag{BB2}\nAA1\n", encoding="utf-8")
+        cycle = citations(self.root, "AA1", common="BB2", depth=100)
+        self.assertEqual(cycle["matches_total"], 2)
+        self.assertEqual([(m["section"]["labels"], len(m["left_path"]), len(m["right_path"]))
+                          for m in cycle["matches"]], [(["AA1"], 0, 1), (["BB2"], 1, 0)])
+
+    def test_common_orders_by_max_depth_then_sum_then_section_before_limiting(self):
+        # The four matches have path lengths (1,3), (2,2), (2,1), (1,2) in file order.
+        self.first.write_text(
+            "# Left\n\\tag{AA1}\nXX1 DD4 VV1\n# Right\n\\tag{BB2}\nYY2 EE5\n"
+            "# Far\n\\tag{VV1}\n# Both\n\\tag{FF6}\n"
+            "# Zulu\n\\tag{EE5}\n# Alpha\n\\tag{DD4}\n"
+            "# One\n\\tag{XX1}\nEE5 FF6\n# Two\n\\tag{YY2}\nDD4 FF6 ZZ9\n"
+            "# Three\n\\tag{ZZ9}\nVV1\n", encoding="utf-8")
+        self.second.unlink()
+        result = citations(self.root, "AA1", common="BB2", depth=3)
+        self.assertEqual([m["section"]["heading"] for m in result["matches"]],
+                         ["Zulu", "Alpha", "Both", "Far"])
+        limited = citations(self.root, "AA1", common="BB2", depth=3, limit=1)
+        self.assertEqual(limited["matches_total"], 4)
+        self.assertEqual(limited["matches"], result["matches"][:1])
+        self.assertEqual(len(limited["matches"][0]["left_path"]), 2)
+
+    def test_common_ignores_shared_citers_ambiguous_labels_and_distinct_paper_lines(self):
+        (self.root / finder.PAPER).write_text(
+            "# One\n    x = 1.    (CP13)\n# Two\n    x = 2.    (CP13)\n", encoding="utf-8")
+        for path, label, line in ((self.first, "AA1", 2), (self.second, "BB2", 4)):
+            path.write_text(f"# Start\n\\tag{{{label}}}\nDD4 ZZ9 [CP13]({finder.PAPER.name}#L{line})\n"
+                            "# Duplicate\n\\tag{DD4}\n", encoding="utf-8")
+        with self.first.open("a", encoding="utf-8") as f:
+            f.write("# Cites both\n\\tag{CC3}\nAA1 BB2\n")
+        self.assertEqual(citations(self.root, "AA1", common="BB2", depth=5)["matches"], [])
+        linked = citations(self.root, "AA1", common="cp13@2")
+        self.assertEqual((linked["common"], linked["common_definition_line"]), ("CP13", 2))
+        self.assertEqual(linked["matches_total"], 1)
+        for label in ("DD4", "ZZ9", "CP13"):
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                citations(self.root, "AA1", common=label)
+
     def test_cli_rejects_conflicting_modes_and_invalid_requests(self):
+        for mode in (dict(target="CC4"), dict(reverse=True)):
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                citations(self.root, "AA1", common="BB2", **mode)
         for extra in (["--to", "UNKNOWN99"], ["--graph", "AA1"], ["--imports", "AA1"],
                       ["--to", "CC4", "--depth", "2"], ["--to", "CC4", "--reverse"],
+                      ["--common", "UNKNOWN99"], ["--common", "BB2", "--reverse"],
+                      ["--common", "BB2", "--to", "CC4"],
                       ["text"], ["--depth", "-1"], ["--limit", "0"]):
             with self.subTest(extra=extra), contextlib.redirect_stderr(io.StringIO()), \
                  self.assertRaises(SystemExit) as error:
