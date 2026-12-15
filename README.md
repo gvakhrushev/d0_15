@@ -31,34 +31,36 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-The [latest integration from #334](https://github.com/gvakhrushev/d0_15/commit/2488a9048252b4dc2592f8fe6d322b68c80e2c07)
-uses [one report](02_REGISTRY/research/D0_GR_SINGLE_SIGN_SOURCE_RU.md) to
-recover the discrete field response. The observer reads two signs together
-on three geometric preparations and two matter preparations. The coefficients
-come from the existing A12 table. Changing the preparation changes which
-questions this experiment can answer.
+The [coherent history result](https://github.com/gvakhrushev/d0_15/commit/e0c5c459aed2db46ad9407fb3c7ca10e019f75b4)
+starts with an unknown price for each branch of a binary choice. When the
+choice has the same relative charge at birth, use and return, the native
+birth fixes the difference at **half a code unit**. With the complete
+reversible clock, its original signs and addresses, and one diagonal
+normalization, this fixes every transition. The additional source residual
+in [JX8](02_REGISTRY/research/D0_GR_PROGRAM_PRICE_RU.md#4-полный-источник-и-контроль-остатка)
+then vanishes at every finite resolution. JX10 bounds errors after division
+by the actual gain and accounts for the lift to independent variables.
 
-**What changed in the proof?** The [joint variation in JU24–26](02_REGISTRY/research/D0_GR_SINGLE_SIGN_SOURCE_RU.md#9-как-получить-стационарную-подготовку-и-вне-решения)
-allows the starting geometry and the sampling probabilities to vary separately.
-At a fixed visible field, the part of the price that depends on the report
-has a stationary sampling choice even away from a solution. The external
-derivative retains all 16 coframe, 24 connection and 2 matter components.
-[JU29](02_REGISTRY/research/D0_GR_SINGLE_SIGN_SOURCE_RU.md#10-конечное-изготовление-полей-с-новыми-адресами)
-bounds preparation errors at a fixed centre. A change of centre requires a
-comparison of the two actual programs.
+**What remains open?** The [history sum in Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330-why-an-action-exists-at-all-the-statistical-sum-over-histories)
+fixes the exponential weight. It does not specify that a physical branching
+charge obeys [JX5](02_REGISTRY/research/D0_GR_PROGRAM_PRICE_RU.md#достаточное-правило-на-уровне-первичных-путей).
+Mean information gains can also be consistent with different rotations.
+The [Russian research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#где-требуется-физический-вывод)
+separates the hypotheses that still need a derivation.
 
-**What still needs a physical argument?** Establish which histories require
-this test, how the [Book 03 action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action)
-prices them, and whether the independent apparatus and clock equations
-preserve the response at the physical gain. The [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#где-требуется-физический-вывод)
-separates these steps and links each one to its evidence.
+| Which input is available? | Where to start |
+|---|---|
+| A sum of amplitudes with the original signs and support | [JX1–6](02_REGISTRY/research/D0_GR_PROGRAM_PRICE_RU.md) recover the independent rotations and identify the charge that fixes them. |
+| A common positive pairing of the two boundary tests | [JW16](02_REGISTRY/research/D0_GR_CYLINDER_SOURCE_RU.md#что-остаётся-от-равенства-при-фиксированных-адресах) checks that normalization preserves the physical addresses. |
+| A measurement with an actual classical record | [JU](02_REGISTRY/research/D0_GR_SINGLE_SIGN_SOURCE_RU.md) uses one report. [JV](02_REGISTRY/research/D0_GR_INTEGER_CLOCK_RU.md) changes the program to use integer path costs. |
 
-To check the 2,688 sampling directions and the effect of removing the second
-selector, run the following from the root with the research dependencies installed.
+Reproduce the coherent example and locate its price assumption from the repository root.
 
 ```sh
-python3 -OB -W error 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15/check_single_sign_stationary.py
-python3 -B tools/research_find.py --citations JU20 --to IG4
+dir=02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15
+python3 -OB -W error "$dir/check_clock_ratio.py"
+python3 -OB -W error "$dir/check_clock_gain.py"
+python3 -B tools/research_find.py --citations JX8 --to JX5
 ```
 
 <details>
