@@ -103,9 +103,15 @@ def snippet(line: str, offset: int) -> str:
 
 
 def formula_snippet(lines: list, index: int, tag: re.Match) -> str:
-    r"""Keep the last equation and its tag, even after \end{aligned}."""
+    r"""Keep the last equation and its tag, including wrapped display math."""
     excerpt = tag[0]
-    multiline = False
+    # Inside a display, a continued fraction or closing brace need not
+    # start with an operator. Outside one, avoid pulling in preceding prose.
+    n, line = lines[index]
+    closing = line[tag.end():].strip()
+    if not closing and index + 1 < len(lines) and lines[index + 1][0] == n + 1:
+        closing = lines[index + 1][1].strip()
+    multiline = closing in ("$$", r"\]")
     for i in range(index, -1, -1):
         line = lines[i][1]
         text = (line[:tag.start()] if i == index else line).strip()
@@ -114,7 +120,9 @@ def formula_snippet(lines: list, index: int, tag: re.Match) -> str:
         if text in ("$$", r"\[", r"\]") or (excerpt != tag[0] and text.endswith(r"\\")):
             break
         multiline = multiline or bool(DISPLAY.search(text))
-        opening = text.startswith(r"\begin{")
+        opening = text.startswith((r"\begin{", "$$", r"\["))
+        if text.startswith(("$$", r"\[")):
+            text = text[2:].strip()
         text = DISPLAY.sub("", text).strip()
         if text:
             excerpt = text + " " + excerpt
@@ -189,7 +197,7 @@ def main(argv=None, root: Path = ROOT) -> int:
     parser.add_argument("query", nargs="*", help="IW34, §7fu, 7ic.33 or a literal phrase")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--citations", metavar="LABEL",
-                      help="trace formula references into and out of a tagged GR section")
+                      help="trace GR formulas and linked source equations (use LABEL@line for a paper label)")
     mode.add_argument("--graph", metavar="ID", help="look up a claim and its conceptual links")
     mode.add_argument("--imports", metavar="MODULE_OR_ID",
                       help="trace local Lean imports from a module, file or registered claim")
