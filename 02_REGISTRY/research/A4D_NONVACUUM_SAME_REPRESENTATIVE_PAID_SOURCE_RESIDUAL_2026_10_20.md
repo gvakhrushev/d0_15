@@ -195550,3 +195550,9 @@ For the original unitary clock and JE1 the direct argument now allows every suff
 [JF1–24](D0_GR_MEASURED_LEDGER_RU.md) · [one-pass clock](sources/d0_gr_2026-11-18/followups/2026-12-15/check_measured_ledger.py) · [price comparison](sources/d0_gr_2026-11-18/followups/2026-12-15/check_ledger_calibration.py)
 
 Apply the leakage operator of RC3 to the physical measured visits on A67. The one-pass lower bound in JF4 is the parsed length times p² outcome by outcome. TH5 gives JF6 with two nonnegative corrections. JF10 covers every stationary completion of this reading with the specified entropy credit. For unknown fixed conditional work use JF19–21 on a stable apparatus. In CD12–13 keep every term outside that reading, including the variation of the conditional charges, and use JF22 with the actual gain. Neither the archive observable nor the selected heat action identifies the full physical Cost−Info. GR_closed=false.
+
+#### 7ic.45. Arbitrary quantum side information before the two records meet
+
+[JG1–27](D0_GR_QUANTUM_WITNESS_RU.md) · [channel, full bank and quarter-turn tests](sources/d0_gr_2026-11-18/followups/2026-12-15/check_event_reference.py)
+
+Use the two unmodified NPS11–13 columns and one parsed report. JG9 controls the information derivative of any common quantum channel. JG17 trades knowledge of the entire fixed work observable on that side for one comparison at the same field. A strict local minimum can have the opposite sign by JG23. Use JG27 with the actual independent frame motions and full lift. The credit convention, physical admission and payment for the comparison, joint charges and every other independent equation retain the §7fu boundary. GR_closed=false.
