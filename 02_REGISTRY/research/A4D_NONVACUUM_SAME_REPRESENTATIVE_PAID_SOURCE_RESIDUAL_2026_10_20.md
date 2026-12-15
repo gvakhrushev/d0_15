@@ -195532,3 +195532,15 @@ Use NPS11 and HZ25 on the original pointer before E₀. Calibration on the passi
 [JC1–17](D0_GR_MEASURED_HEAT_RU.md#2-уравнение-прибора-при-свободном-переносе-чтения) · [full measured clock](sources/d0_gr_2026-11-18/followups/2026-12-14/check_measured_heat.py) · [stationarity](sources/d0_gr_2026-11-18/followups/2026-12-14/check_measured_stationarity.py) · [paired rotations](sources/d0_gr_2026-11-18/followups/2026-12-14/check_dark_pair.py)
 
 Use the A67 ends in RC1 and the measured cut in RC3. The spectral decomposition JC3 transfers IF129 to the actual clock, including the constant cycles in its normalization. For §03.25 the right side of IB166 retains the field derivative at the scale of heat without a fixed terminal reader. JC9–10 forbid exact algebraic stationarity on the specified internal domain. JC11–14 use five live wires, the original support compiler and paired contrasts for the limiting application. This is a first-variation construction with a transverse maximum of J. The origin and precision of the physical price, independent controls, availability of the variations and refinement conditions are still required. GR_closed=false.
+
+#### 7ic.42. First sensitive path length on the measured clock
+
+[JD1–20](D0_GR_FIRST_RESPONSE_RU.md) · [two obstructions in Lean](sources/d0_gr_2026-11-18/followups/2026-12-15/GoldenResponse.lean) · [the two routes into one register](sources/d0_gr_2026-11-18/followups/2026-12-15/check_meeting.py)
+
+Keep the measured JC3 split, including the zero-probability sector and both Hodge degrees. At twice the path cutoff equal to the first return length, JD4 is exact even with different stage prices. JD7 reduces loss of the response at stationary completions to two scalar equalities. JD12 excludes both on the stated band for all integer differences of the three amplitude prices. Use JD14 in IB166 with the actual gain and lift. The prepared column alone does not certify the ordered memory in JD19–20.
+
+#### 7ic.43. Response after all longer returns
+
+[JE1–17](D0_GR_ALL_HORIZONS_RU.md) · [uniform bound](sources/d0_gr_2026-11-18/followups/2026-12-15/check_horizon.py) · [stationary row](sources/d0_gr_2026-11-18/followups/2026-12-15/check_horizon_stationarity.py)
+
+For the original unitary clock and JE1 the direct argument now allows every sufficient cutoff, including the full heat of §03.25. At L at least 256 use JE4 and the projected internal equation JE14 in JD14. The positive recovery section JE15 requires its own schedule. For nonuniform stage weights JE17 computes the full first variation without claiming that it is nonzero. The physical price, retained alternatives, independent reactions and refinement remain subject to B–D. GR_closed=false.
