@@ -195622,3 +195622,9 @@ JQ2–4 derive the T3 polynomial from equal answers to two presentations of the 
 [JT1–10](D0_GR_HIDDEN_PORTS_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_exchange_ports.py)
 
 JT4 gives a single measured multiplier for arbitrary joint errors behind private addresses. At a pointwise null this removes the apparatus rows. JT7–10 replace the background to protect against bounded-support source variations. The original logical reference, admission and the full price remain separate. GR_closed=false.
+
+### 7ic.57. One report for all field rows and an exact finite displacement rule
+
+[JU1–23](D0_GR_SINGLE_SIGN_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_single_sign_colors.py)
+
+JU3 extracts the singleton responses of A12 before averaging. JU10 measures both on three Choi and two CAR preparations. JU14 uses the original B25 controls on the canonical input. With different preparations JU18–20 remove the sampling remainder and the hidden correlation rows of IG4. JU22 treats moving centres separately. The changed loader, physical choice, costs and recovery remain open. GR_closed=false.
