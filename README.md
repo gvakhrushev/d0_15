@@ -31,24 +31,24 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-The [15 December checkpoint](https://github.com/gvakhrushev/d0_15/commit/4c3150e7a151a589667e7ba9f3ccb7f43984a0fa)
-from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) extends the
-[14 December result](https://github.com/gvakhrushev/d0_15/commit/1c6751e0b4e7d7d85a6076ce35e365dcbae73f7d)
-to longer paths. Start with the measurement and its actual cost.
-[JA81–89](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#19-возврат-двух-исполнений-без-выбора-старшей-оси)
-eliminate the choice of work basis for two matched preparations. For a single
-report, first test how much the apparatus can change while preserving the record.
+The [15 December results](https://github.com/gvakhrushev/d0_15/commit/e989269bc6974580c0a60e9062b77d503b16ca67)
+from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) give a way to test the
+weighted history **before the first record**. Start with [JH15–22](02_REGISTRY/research/D0_GR_COHERENT_RETURN_RU.md#5-перенос-на-действительные-измеренные-часы).
+Each comparison must preserve both preparations as they occur on the paid history.
+This physical condition and the clock normalization remain open.
 
 | Question | Result | What still needs proof |
 |---|---|---|
+| Where does the full price enter the field equations? | [JH20–22](02_REGISTRY/research/D0_GR_COHERENT_RETURN_RU.md#все-тепловые-моды-и-конечное-сравнение) bound the change in the measured action even with arbitrary unitary completions along the long interior sequence. | Derive the measured clock and the same paid inputs. Control all independent variations at the actual gain. |
+| Can prior knowledge change the response? | [JG17–27](02_REGISTRY/research/D0_GR_QUANTUM_WITNESS_RU.md#4-неизвестная-работа-на-всём-выходе-до-встречи-с-записью) give a sufficient comparison before the reader gets the answer. Local angular stability alone can give the opposite sign. | Establish the reader’s access and charge for the whole comparison. |
+| How much of the cost can we measure on one pass? | [JF3–7](02_REGISTRY/research/D0_GR_MEASURED_LEDGER_RU.md) relate archive leakage to one parsed report and compute the excess. | Identify the physical charge and the information credited by the original history. |
 | Can later returns cancel the field response? | [JE1–14](02_REGISTRY/research/D0_GR_ALL_HORIZONS_RU.md) give a positive lower bound on its normalized magnitude under the stated weight and stationarity conditions for every sufficient cutoff at L ≥ 256. This includes the full heat in §03.25. | Derive which [paths share a record](02_REGISTRY/research/D0_GR_FIRST_RESPONSE_RU.md#6-какую-память-должны-разделять-два-пути), the actual price and the allowed variations. [JD14](02_REGISTRY/research/D0_GR_FIRST_RESPONSE_RU.md#4-подстановка-в-полную-вариацию) gives the required error scale. |
 | Does the field response survive free readout rotations? | [JC3–8](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#2-уравнение-прибора-при-свободном-переносе-чтения) recover all 42 field components from the heat term under the stated stationarity and error bounds. [JC9–10](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#3-точный-конечный-нуль-невозможен) exclude exact stationarity at a finite algebraic centre with all internal variations. [JC11–14](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#4-обратное-направление-на-живых-проводах) construct paired tests for the limit. | Derive the response of the full physical price on those same histories. The [absolute heat signal](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#5-что-должна-различать-физическая-цена) decays at least factorially. |
 | Can the two field probes use different preparations? | [JB39–42](02_REGISTRY/research/D0_GR_COMMON_EVENT_RU.md#10-конечное-сравнение-без-выбора-подготовки) bound the error for every calibrated pair, including preparations with zero amplitudes. [Lean](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-14/PairedSettings.lean) verifies the final error estimate. | Derive the fixed return test and control every other cost at the actual field step and gain. |
 | Can the apparatus absorb the field response? | [JA90–102](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#20-один-ответ-и-обращение-всей-подготовки) test the return on one input. [JA103–109](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#21-один-общий-бит-для-всех-полевых-направлений) show why a free common output operation can remove the response of the return term. | Establish which changes of the original pointer are admissible and include their full cost. |
-| Can one experiment recover the signed response? | [IZ29–39](02_REGISTRY/research/D0_GR_FIXED_RECORD_RU.md#9-две-производные-без-вырожденных-настроек-на-одной-подаче-sam) use two independent variations on the same input. | Show that the history admits both variations at the calibrated gain. |
-| What can an observer save by waiting for the later record? | [JA28–37](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#10-сравнение-со-всеми-кодами-минимальной-ширины) bound the savings across all codes of minimum width for a specified transmission. | Establish when delivery is required, what information the decoder has and how much the whole operation costs. |
-| When does that test give all field equations? | [IX25–27](02_REGISTRY/research/D0_GR_PAIRED_SETTINGS_RU.md#7-один-общий-выбор-на-всю-систему-уравнений) and JA36 connect the regular field equations to vanishing maximum transmission savings after division by the block count and the price scale $A_d$. | Derive the physical choice of the early code and the bound on all remaining costs on that same history. |
 
+[Earlier comparisons and proofs](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#где-требуется-физический-вывод) cover
+transmission costs, paired settings and the measured return.
 [The scientific contract](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
 sets the scope for both directions of the argument.
 
@@ -61,19 +61,19 @@ conceptual prerequisites, `--imports` to see which Lean files import a
 module, and `why` for the open step in the gravity assembly.
 
 ```sh
-python3 -B tools/research_find.py JA36
+python3 -B tools/research_find.py JH20 --limit 1
 python3 -B tools/research_find.py '§7fu' --limit 1
-python3 -B tools/research_find.py --citations JA36 --to IX27
-python3 -B tools/research_find.py --citations JB42 --to IB161
-python3 -B tools/research_find.py --citations JC7 --to IB166
+python3 -B tools/research_find.py --citations JH22 --to CP13
+python3 -B tools/research_find.py --citations JH20 --to RC3@160233
 python3 -B tools/research_find.py 'condition C' --limit 1
-python3 -B tools/research_find.py --citations JE15 --to IB166
 python3 -B tools/research_find.py --graph D0-SCENE-001 --depth 2
 python3 -B tools/research_find.py --imports D0.Foundation.VerificationCore --depth 2
 python3 -B tools/gr_assembly.py why positive_gr
 ```
 
-A citation path locates the text to review. Verify the assumptions at each
+A citation path locates the text to review. For the original paper,
+the label in the link must match an equation in the cited lines.
+Use `LABEL@line` to distinguish reused labels. Verify the assumptions at each
 step before using the result. Use `--json` for structured results. Check the
 [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md) to trace
 a result to the books, Lean, its consumers and the evidence for each link.

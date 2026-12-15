@@ -95,6 +95,32 @@ class ResearchFindTests(unittest.TestCase):
         self.assertEqual(row["snippet"], r"s |B| \ge 0.014 - e >0.013 - e. \tag{JE14}")
         self.assertEqual(row["line"], 7)
 
+    def test_boxed_display_and_continued_fraction_keep_the_left_side(self):
+        for left, right in (("$$", "$$"), (r"\[", r"\]")):
+            with self.subTest(left=left):
+                self.write(self.proof, "# Работа\n## Оценка\n[Проза](" + finder.PAPER.name +
+                           ")\n" + left + "\n\\boxed{\n|a-b|\n\\le c,\n c=1.\n}\\tag{JH20}\n" +
+                           right + "\n" + left + "\n|x|\n\\le y+\n\\frac{a\n+b}{c}.\n"
+                           "\\tag{JH21}" + right + "\n")
+                for label, number, expected in (
+                        ("JH20", 9, r"\boxed{ |a-b| \le c, c=1. } \tag{JH20}"),
+                        ("JH21", 16, r"|x| \le y+ \frac{a +b}{c}. \tag{JH21}")):
+                    row = self.rows(label)[0]
+                    self.assertEqual(row["snippet"], expected)
+                    self.assertEqual((row["path"], row["line"]), (str(self.proof), number))
+                    self.assertEqual(row["links"], [])
+
+    def test_display_excerpt_does_not_cross_a_fence_or_previous_tag(self):
+        for boundary in ("~~~\nignored\n~~~", r"a=b \tag{JH19}"):
+            with self.subTest(boundary=boundary):
+                self.write(self.proof, "# Work\n$$\nprevious\n" + boundary +
+                           "\nx\n\\le y.\n\\tag{JH20}\n$$\n")
+                self.assertEqual(self.rows("JH20")[0]["snippet"], r"x \le y. \tag{JH20}")
+
+    def test_inline_display_opener_stops_before_prose(self):
+        self.write(self.proof, "# Work\nPrevious text.\n$$ x = y\n\\tag{AA5} $$\n")
+        self.assertEqual(self.rows("AA5")[0]["snippet"], r"x = y \tag{AA5}")
+
     def test_nested_followup_fences_and_literal_query(self):
         self.write(self.check.parent / "notes/RU.md",
                    "# Сводка\n~~~python\n# 7fu. ложный заголовок\n~~~\n" +
@@ -243,6 +269,44 @@ class ResearchCitationTests(unittest.TestCase):
         with self.second.open("a", encoding="utf-8") as f:
             f.write("AA1\n")
         self.assertEqual(len(citations(self.root, "AA1", target="CC4")["path"]), 1)
+
+    def test_explicit_paper_links_need_both_the_caption_and_the_printed_label(self):
+        from research_citations import citations
+        paper = self.root / finder.PAPER
+        paper.write_text(
+            "# Earlier\n    x = 1.    (RC3)\n## Later\n    x = 2.    (RC3)\n"
+            "    y = 3.    (CP13)\n    y = 4.    (CP14)\n    z = 5.    (ZZ9)\n"
+            "    v = 6.    (CC4)\n~~~\n    x = 5.    (TT9)\n~~~\n", encoding="utf-8")
+        with self.first.open("a", encoding="utf-8") as f:
+            f.write(f"[RC3]({paper.name}#L2) [RC3]({paper.name}#L4-L6)\n"
+                    f"[CP13–14]({paper.name}#L5-L7) [CC4]({paper.name}#L8)\n"
+                    f"[TT9]({paper.name}#L10) [ZZ9]({paper.name}#L2-L6) ZZ9\n")
+        for label, line in (("RC3@2", 2), ("RC3@4", 4), ("cp13", 5), ("CP14", 6), ("CC4@8", 8)):
+            result = citations(self.root, "AA1", target=label)
+            self.assertEqual(result["target_definition_line"], line)
+            self.assertEqual(result["target_section"]["path"], str(finder.PAPER))
+            self.assertEqual(len(result["path"]), 1)
+            self.assertEqual(result["path"][0]["mentions"][0]["definition_line"], line)
+        # Existing note definition takes precedence. CC4 in the paper is a separate node.
+        self.assertEqual(len(citations(self.root, "AA1", target="CC4")["path"]), 2)
+        self.assertEqual(citations(self.root, "CP13")["incoming_total"], 1)
+        with self.assertRaisesRegex(ValueError, "RC3@2, RC3@4"):
+            citations(self.root, "RC3")
+        for unknown in ("TT9", "ZZ9", "CP13@6", "CC4@5", "CP13@"):
+            with self.subTest(label=unknown), self.assertRaises(ValueError):
+                citations(self.root, unknown)
+
+    def test_paper_must_stay_in_the_checkout(self):
+        from research_citations import citations
+        paper = self.root / finder.PAPER
+        with self.first.open("a", encoding="utf-8") as f:
+            f.write(f"[ZZ9]({paper.name}#L2)\n")
+        with tempfile.TemporaryDirectory() as outside:
+            target = Path(outside) / "source.md"
+            target.write_text("# Hidden\n    x = 3.    (ZZ9)\n", encoding="utf-8")
+            paper.symlink_to(target)
+            with self.assertRaises(ValueError):
+                citations(self.root, "ZZ9")
 
     def test_cli_rejects_conflicting_modes_and_invalid_requests(self):
         for extra in (["--to", "UNKNOWN99"], ["--graph", "AA1"], ["--imports", "AA1"],
