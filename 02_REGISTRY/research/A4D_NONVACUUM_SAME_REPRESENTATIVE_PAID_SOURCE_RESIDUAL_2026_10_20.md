@@ -195700,3 +195700,9 @@ KG6–11 bound the common gain from below via coordinate flips at the upper endp
 [KH1–13](D0_GR_INTEGER_EXECUTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_integer_execution.py)
 
 KH4–6 align the unknown logarithmic denominators of all rotations and the terminal tree. KH8–11 implement the parity conditions with the seven original calls and immediate archiving after recovery. KH12–13 identify the full functional within the single-arrow integer model with the specified physical evaluation. This does not make that model compulsory or cover every AD1 alternative. GR_closed=false.
+
+### 7ic.70. Complete positive path codes, absolute normalization and full source separation
+
+[KI1–14](D0_GR_COMPLETE_PATH_CODES_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_complete_path_codes.py)
+
+KI1–7 realize two signed transfers with one complete tree, integer positive continuation costs and fixed holonomy on each named leaf. KI9a excludes the full coherent clock with unmodified gluing even at an unknown embedding. Under the same sector normalization KI10–14 control both heat sectors and rule out every scalar calibration for one law with the original common lift and bounded target contrast. These are not two established physical laws of D0. GR_closed=false.
