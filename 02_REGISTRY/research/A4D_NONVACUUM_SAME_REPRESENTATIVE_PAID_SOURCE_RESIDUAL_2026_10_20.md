@@ -195706,3 +195706,9 @@ KH4–6 align the unknown logarithmic denominators of all rotations and the term
 [KI1–14](D0_GR_COMPLETE_PATH_CODES_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_complete_path_codes.py)
 
 KI1–7 realize two signed transfers with one complete tree, integer positive continuation costs and fixed holonomy on each named leaf. KI9a excludes the full coherent clock with unmodified gluing even at an unknown embedding. Under the same sector normalization KI10–14 control both heat sectors and rule out every scalar calibration for one law with the original common lift and bounded target contrast. These are not two established physical laws of D0. GR_closed=false.
+
+### 7ic.71. Ordered histories and loss of the common response throughout the field collar
+
+[KJ1–11](D0_GR_ORDERED_HISTORY_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_ordered_history_source.py)
+
+KJ1–5 use fixed sets of four reports with individual recovery before sealing. Their return law uses no value of the field or reference value of the reporter. KJ6–11 retain distinct holonomies up to any finite horizon with a compatible lift, keep all heat modes and include actual gain. This rules out the original common lift with bounded contrast in that model, not arbitrary lifts or a canonical passive return mandated by a different law. GR_closed=false.
