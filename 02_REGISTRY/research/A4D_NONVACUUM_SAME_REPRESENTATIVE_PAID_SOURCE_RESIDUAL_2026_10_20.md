@@ -195580,3 +195580,21 @@ At fixed width with full address readout, two finite preparation families force 
 [JK1–25](D0_GR_WEIGHTED_CUT_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_weighted_a67.py)
 
 JK2–5 extend IF10–12 to the generated cut on a measured tree, including child rank loss. JK6–10 identify the extra return slot and give the two joint tests for A67 without a prescribed passive closure. JK12 compares a whole square word. JK13–16 explain when absolute arrival at one deadline is sufficient on the real input. JK17–25 give a finite bound after block rescaling and a first variation on the full measured history. Matching the original weighted matrix, its normalization, and the remaining physical source is still required. GR_closed=false.
+
+### 7ic.50. When first returns force a unitary clock
+
+[JL1–12](D0_GR_RETURN_BUDGET_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_return_volume.py)
+
+JL2–6 derive IF153 from the earliest columns, total dimension and one absolute step budget. For contractions JL11 controls the whole trace deficit using an unconditional first moment. JL12 is a work identity on that terminal ensemble. Admission of the tests and their relation to the generated root remain open. GR_closed=false.
+
+### 7ic.51. Manufacture and the complete joint record tariff
+
+[JM1–22](D0_GR_MARKED_ENSEMBLE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_masked_record.py)
+
+JM7 gives a sharp oscillation threshold over all joint record tariffs on an extended terminal registration. JM10–19 control finite preparation, WORK cost, retained memory, heat and return within stated assumptions. JM22 keeps the actual gain and the independent residuals. Physical use of the entropy functional is open. GR_closed=false.
+
+### 7ic.52. The return source under a repeated registration on one purification
+
+[JN1–14](D0_GR_REPEAT_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_masked_full42.py)
+
+JN2–5 identify the same-frame instrument by repeat tests on the retained reference. JN7–12 use one coherent input to control WORK cost and isolate the clean event in RC3. Both leg derivatives are retained. JN14 gives the error at the actual gain. A two-cell check compares all 42 components away from a solution. The physical task, clock, extra charges and refinement remain open. GR_closed=false.
