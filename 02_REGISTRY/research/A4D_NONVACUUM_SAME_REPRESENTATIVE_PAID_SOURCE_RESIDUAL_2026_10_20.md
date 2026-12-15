@@ -195616,3 +195616,9 @@ JP1–4 connect the JO7 determinant to the one-pass archive under actual normali
 [JQ1–10](D0_GR_EXCHANGE_READER_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_exchange_kernel.py)
 
 JQ2–4 derive the T3 polynomial from equal answers to two presentations of the same attenuation, up to an offset and scale. JQ6–8 recover PC14 by a blind exchange. JQ9–10 fix the remaining constants at the original SC6 separate Gray budget. Merged synthesis has different thresholds. The task, physical budget, actual marks and full price remain open. GR_closed=false.
+
+### 7ic.56. Hidden addresses for the joint seven-port channel
+
+[JT1–10](D0_GR_HIDDEN_PORTS_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_exchange_ports.py)
+
+JT4 gives a single measured multiplier for arbitrary joint errors behind private addresses. At a pointwise null this removes the apparatus rows. JT7–10 replace the background to protect against bounded-support source variations. The original logical reference, admission and the full price remain separate. GR_closed=false.
