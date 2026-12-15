@@ -195562,3 +195562,9 @@ Use the two unmodified NPS11–13 columns and one parsed report. JG9 controls th
 [JH1–22](D0_GR_COHERENT_RETURN_RU.md) · [live field register](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_palette.py) · [separate words](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_switch.py) · [single detector](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_plane.py) · [adjacent cuts](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_forward.py) · [A67](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_clock.py)
 
 One coherent return fixes the hidden vector across a programmed family. Four permutations can link separate executions under a missing Fourier coefficient, with the [JH10 estimate in Lean](sources/d0_gr_2026-11-18/followups/2026-12-15/EchoSwitch.lean). On A67 a forward comparison of correlated inputs can replace the long inverse. JH20 uses the actual measured cut and IS20 to bound the CP13 secant without resolving square completions. The valuation still needs to give these marginals, the same admissible clock, ranks and normalized physical response on all independent comparisons. GR_closed=false.
+
+### 7ic.47. Finite comparisons on an unknown alphabet before registration
+
+[JI1–21](D0_GR_FINITE_COMPARISON_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_selector_field.py)
+
+The calibrated effects and the input in IF28 can be replaced by affine relations and a nonconstant bit under JI2–5. Even a completely positive operation with an unknown mass then has a single unitary representative up to scale, in one common frame. Actual terminal projections and the shared passive preparation give JI15 on the measured clock. This needs physical access to those normalized comparisons on the same cut. It does not set the absolute mass or close C. GR_closed=false.
