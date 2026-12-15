@@ -195670,3 +195670,9 @@ KB1 reverses the gain with a complete signed code. KB2 gives a tight lower bound
 [KC1–17](D0_GR_CARRIED_TRACE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_carried_trace.py)
 
 One unchanged probability at each partial refinement fixes every return bit after the first. KC7–10 remove the first weight from the determinant by an exact native history, including transfer of the apparatus. KC11–14 retain old variations, actual gain and thermal error. Coarse graining alone does not imply the required comparison of compressed traces. KC17 gives a diagonal alternative. GR_closed=false.
+
+### 7ic.65. Common-field gain versus independent sensitivities on one growing history
+
+[KD1–18](D0_GR_COMMON_RESPONSE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_common_response.py)
+
+KD1–3 preserve path signs and each endpoint price histogram, changing their pairing. KD9–12 transport the entire source with a uniform positive signed fraction. KD13–18 rule out any rescaling on the SC10 perturbation under the same lift and bounded target contrast when this fraction vanishes. This concerns source transport, not equality of zero sets or two valuations of fixed RAW. GR_closed=false.
