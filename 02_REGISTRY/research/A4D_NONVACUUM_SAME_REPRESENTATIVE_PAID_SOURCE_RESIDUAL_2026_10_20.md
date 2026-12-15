@@ -195556,3 +195556,9 @@ Apply the leakage operator of RC3 to the physical measured visits on A67. The on
 [JG1–27](D0_GR_QUANTUM_WITNESS_RU.md) · [channel, full bank and quarter-turn tests](sources/d0_gr_2026-11-18/followups/2026-12-15/check_event_reference.py)
 
 Use the two unmodified NPS11–13 columns and one parsed report. JG9 controls the information derivative of any common quantum channel. JG17 trades knowledge of the entire fixed work observable on that side for one comparison at the same field. A strict local minimum can have the opposite sign by JG23. Use JG27 with the actual independent frame motions and full lift. The credit convention, physical admission and payment for the comparison, joint charges and every other independent equation retain the §7fu boundary. GR_closed=false.
+
+### 7ic.46. From one forbidden readout to the measured source of the complete path sum
+
+[JH1–22](D0_GR_COHERENT_RETURN_RU.md) · [live field register](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_palette.py) · [separate words](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_switch.py) · [single detector](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_plane.py) · [adjacent cuts](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_forward.py) · [A67](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_clock.py)
+
+One coherent return fixes the hidden vector across a programmed family. Four permutations can link separate executions under a missing Fourier coefficient, with the [JH10 estimate in Lean](sources/d0_gr_2026-11-18/followups/2026-12-15/EchoSwitch.lean). On A67 a forward comparison of correlated inputs can replace the long inverse. JH20 uses the actual measured cut and IS20 to bound the CP13 secant without resolving square completions. The valuation still needs to give these marginals, the same admissible clock, ranks and normalized physical response on all independent comparisons. GR_closed=false.
