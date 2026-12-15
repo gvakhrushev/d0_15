@@ -24,15 +24,17 @@ GR = RESEARCH / "sources/d0_gr_2026-11-18"
 PAPER = RESEARCH / "A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md"
 INDEX = GR / "FOLLOWUPS_RU.md"
 ROUTE = RESEARCH / "D0_GR_PHYSICAL_DYNAMICS_RU.md"
+CONTRACT = RESEARCH / "A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md"
 HEADING = re.compile(r"^#{1,6}\s+(.+)")
 FENCE = re.compile(r"^ {0,3}(~~~+|```+)")
 KINDS = ("formula", "heading", "title", "mention")
 LINK = re.compile(r"\]\(([^():?#\s]+\.(?:md|lean|py))(#[^()\s]+)?\)")
+DISPLAY = re.compile(r"\\(?:begin|end)\{(?:aligned|align\*?|split|gathered|equation\*?)\}")
 SNIPPET = 175
 
 
 def documents(root: Path):
-    paths = [root / PAPER, root / INDEX, root / GR / "README.md",
+    paths = [root / PAPER, root / INDEX, root / CONTRACT, root / GR / "README.md",
              *sorted((root / RESEARCH).glob("D0_GR_*.md")),
              *sorted((root / GR / "followups").rglob("*.md"))]
     for path in paths:
@@ -100,18 +102,46 @@ def snippet(line: str, offset: int) -> str:
         "…" if start + SNIPPET < len(line) else "")
 
 
+def formula_snippet(lines: list, index: int, tag: re.Match) -> str:
+    r"""Keep the last equation and its tag, even after \end{aligned}."""
+    excerpt = tag[0]
+    multiline = False
+    for i in range(index, -1, -1):
+        line = lines[i][1]
+        text = (line[:tag.start()] if i == index else line).strip()
+        if i != index and (not text or r"\tag{" in text or HEADING.match(text)):
+            break
+        if text in ("$$", r"\[", r"\]") or (excerpt != tag[0] and text.endswith(r"\\")):
+            break
+        multiline = multiline or bool(DISPLAY.search(text))
+        opening = text.startswith(r"\begin{")
+        text = DISPLAY.sub("", text).strip()
+        if text:
+            excerpt = text + " " + excerpt
+            if len(excerpt) > SNIPPET:
+                return "…" + excerpt[-SNIPPET:]
+        if (opening or (text and not multiline and not text.startswith(
+                ("<", ">", "=", "+", "-", r"\le", r"\ge", r"\approx")))
+                or i == 0 or lines[i - 1][0] != lines[i][0] - 1):
+            break
+    return excerpt
+
+
 def search(root: Path, query: str, limit: int) -> dict:
     root = root.resolve()
     match = matcher(query)
     tag = re.compile(r"\\tag\{" + re.escape(query) + r"\}", re.I)
+    condition = re.fullmatch(r"(?:условие|condition)\s+([A-D])", query, re.I)
     hits = []
     files = list(documents(root))
     for path in files:
         intro = []
         for title, lines in sections(root / path):
             if lines[0][1].startswith("# "):
-                intro = lines[:5]
+                intro = lines
             candidates = []
+            if path == CONTRACT and condition and title.startswith(condition[1].upper() + ". "):
+                candidates.append((KINDS.index("heading"), 0, 0))
             for i, (_, line) in enumerate(lines):
                 m = match(line)
                 if not m:
@@ -132,15 +162,20 @@ def search(root: Path, query: str, limit: int) -> dict:
                 # A short opening excerpt gives context without printing the title twice.
                 line = " ".join(text for _, text in lines[1:7])
                 pos = 0
-            elif kind == "formula" and i and tag.fullmatch(line.strip()):
-                line = lines[i - 1][1] + " " + line
-                pos = len(lines[i - 1][1]) + 1
-            context = lines[:7] if kind in ("heading", "title") else lines[i:i + 1]
+            context = lines[i:i + 1]
+            if kind in ("heading", "title"):
+                context = lines if path == CONTRACT else lines[:7]
             targets = links(root, path, context)
+            excerpt = snippet(line, pos)
             if kind == "formula":
-                targets.extend(x for x in links(root, path, intro) if x.endswith((".py", ".lean")))
+                excerpt = formula_snippet(lines, i, tag.search(line))
+                # Carry only explicit links, retaining the author's original fragment.
+                for target in links(root, path, intro):
+                    name = target.partition("#")[0]
+                    if name == str(CONTRACT) or name.endswith((".py", ".lean")):
+                        targets.append(target)
             row = dict(path=str(path), line=n, heading=title, kind=kind,
-                       snippet=snippet(line, pos), links=list(dict.fromkeys(targets))[:5])
+                       snippet=excerpt, links=list(dict.fromkeys(targets))[:5])
             # Surface the paper, strategic roadmap and register before repeated mentions.
             priority = 0 if path in (ROUTE, INDEX) else 1 if path == PAPER else 2
             hits.append(((rank, priority, str(path), n), row))

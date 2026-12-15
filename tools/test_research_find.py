@@ -41,7 +41,7 @@ class ResearchFindTests(unittest.TestCase):
         self.assertEqual([row["kind"] for row in rows], ["formula", "mention", "mention"])
         self.assertEqual(rows[0]["line"], 6)
         self.assertEqual(rows[0]["heading"], "Формула")
-        self.assertIn("x + y = 0", rows[0]["snippet"])
+        self.assertEqual(rows[0]["snippet"], r"x + y = 0 \tag{IW34}")
         self.assertEqual(rows[0]["links"], [str(self.check)])
         self.assertIn([str(self.proof) + "#L4-L6"], [r["links"] for r in rows])
         self.assertEqual(len(self.rows("IW43")), 0)
@@ -53,6 +53,47 @@ class ResearchFindTests(unittest.TestCase):
         self.assertEqual(self.rows("7ic"), [])
         self.assertEqual(self.rows("7fu")[0]["snippet"], "Full text.")
         self.assertEqual(self.rows(".*"), [])
+
+    def test_contract_headings_and_explicit_intro_links(self):
+        self.write(finder.CONTRACT, "# Контракт\n## B. Источник\nПервый.\n"
+                   "## C. Что именно склеиваем\nТот же носитель.\n" + "\n" * 6 +
+                   f"[Источник]({finder.PAPER.name})\n")
+        anchor = "#b-источник"
+        self.write(self.proof, "# Работа\n\n[Другой текст](" + finder.PAPER.name + ")\n"
+                   "[Код](sources/d0_gr_2026-11-18/followups/now/check.py)\n\n"
+                   f"[Условия B–D]({finder.CONTRACT.name}{anchor})\n"
+                   "## Подстановка\n$$\nx = y \\tag{JD14}\n$$\n")
+        for query in ("условие C", "condition c", "Что именно склеиваем"):
+            with self.subTest(query=query):
+                row = self.rows(query)[0]
+                self.assertEqual((row["path"], row["line"]), (str(finder.CONTRACT), 4))
+                self.assertEqual(row["heading"], "C. Что именно склеиваем")
+                self.assertIn("Тот же носитель", row["snippet"])
+                self.assertEqual(row["links"], [str(finder.PAPER)])
+        row = self.rows("jd14")[0]
+        self.assertEqual(row["heading"], "Подстановка")
+        self.assertEqual(row["links"], [str(self.check), str(finder.CONTRACT) + anchor])
+        self.assertEqual(row["snippet"], r"x = y \tag{JD14}")
+        (self.root / finder.CONTRACT).unlink()
+        self.assertEqual(self.rows("JD14")[0]["links"], [str(self.check)])
+
+    def test_formula_excerpt_uses_math_before_closing_environment(self):
+        for sep in ("", " ", "\n"):
+            with self.subTest(separator=sep):
+                self.write(self.proof, "# Статья\n## Расчёт\n$$\n\\begin{aligned}\n"
+                           "a &= 1,\\\\\nx &\\le y +\nz\n\\end{aligned}" + sep +
+                           "\\tag{JD14}\n$$\n")
+                row = self.rows("JD14")[0]
+                self.assertEqual(row["snippet"], r"x &\le y + z \tag{JD14}")
+                self.assertEqual(row["line"], 8 + sep.count("\n"))
+                self.assertEqual(row["kind"], "formula")
+
+    def test_multiline_inequality_without_aligned_environment(self):
+        self.write(self.proof, "# Работа\n## Оценка\n$$\ns |B|\n"
+                   "\\ge 0.014 - e\n>0.013 - e.\n\\tag{JE14}\n$$\n")
+        row = self.rows("JE14")[0]
+        self.assertEqual(row["snippet"], r"s |B| \ge 0.014 - e >0.013 - e. \tag{JE14}")
+        self.assertEqual(row["line"], 7)
 
     def test_nested_followup_fences_and_literal_query(self):
         self.write(self.check.parent / "notes/RU.md",
