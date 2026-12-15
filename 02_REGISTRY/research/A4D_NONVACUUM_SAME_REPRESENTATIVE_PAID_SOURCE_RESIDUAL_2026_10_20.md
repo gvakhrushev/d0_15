@@ -195724,3 +195724,9 @@ KK1 controls every right inverse and scalar multiplier for decoders annihilating
 [KL1–9](D0_GR_STATIONARY_RECOVERY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_stationary_recovery.py)
 
 KL1–9 restore the full limiting source for both KK prices by one physical sign in each group. All four independent coefficients have positive margin, with unchanged AD1 and immediate sealing. The historical obstruction holds on the old section. It is not a no-go on all stationary sections. A physical choice of action and section remains open. GR_closed=false.
+
+### 7ic.74. The unresolved first hit and the complete source before clock wrap
+
+[KM1–9](D0_GR_FIRST_HIT_ACTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_first_hit_action.py)
+
+KM1–9 recover the source before wrap for an active quotient carrying the undecided first-hit question. The law of the final return and the stationary orientation of the apparatus disappear from J. On the same priced paths a different question can erase the source. The quotient differs from RAW R6. Physical selection of the cut and the price remains open. GR_closed=false.
