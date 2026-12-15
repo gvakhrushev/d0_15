@@ -195598,3 +195598,9 @@ JM7 gives a sharp oscillation threshold over all joint record tariffs on an exte
 [JN1–14](D0_GR_REPEAT_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_masked_full42.py)
 
 JN2–5 identify the same-frame instrument by repeat tests on the retained reference. JN7–12 use one coherent input to control WORK cost and isolate the clean event in RC3. Both leg derivatives are retained. JN14 gives the error at the actual gain. A two-cell check compares all 42 components away from a solution. The physical task, clock, extra charges and refinement remain open. GR_closed=false.
+
+### 7ic.53. Width-independent relative gain from the original pointer
+
+[JO1–12](D0_GR_POINTER_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_pointer_full42.py)
+
+JO1–8 combine JN with IZ5–6 and JB6–8 on a single physical record. JO10 removes the dependence of the relative gain floor on WORK width for the IH1 local cost model. JO11 controls the additional errors on finite comparisons. JO12 keeps both maps and the full product norm. Actual task selection, timing, internal equations and residual price are open. GR_closed=false.
