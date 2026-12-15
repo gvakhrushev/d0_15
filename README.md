@@ -55,6 +55,17 @@ immediately still needs its own proof. For a positive transfer on the full
 memory, check [KF1–14](02_REGISTRY/research/D0_GR_POSITIVE_STABILITY_RU.md)
 before assuming that a stable clock has a unitary spin sector.
 
+**When reports are sealed one at a time**, check what fixes the return.
+[KH](02_REGISTRY/research/D0_GR_INTEGER_EXECUTION_RU.md) treats one path
+per transition. [KI](02_REGISTRY/research/D0_GR_COMPLETE_PATH_CODES_RU.md)
+and [KJ](02_REGISTRY/research/D0_GR_ORDERED_HISTORY_SOURCE_RU.md) allow
+multiple paid paths with ordered memory. Under their normalization,
+[KK1–9](02_REGISTRY/research/D0_GR_HISTORY_OBSTRUCTION_RU.md) exhibit two
+laws on the same program. One transfers the source. For the other, the
+error stays positive for every scalar calibration and right inverse that
+keeps past inputs independent of today's fields. The second law changes
+the passive return. Its physical admissibility remains open.
+
 **Open step.** Derive how [Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330-why-an-action-exists-at-all-the-statistical-sum-over-histories)
 assigns work to each ordered path on the admitted history, or bound the
 resulting source error after calibration. The [research map in Russian](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#где-требуется-физический-вывод)
