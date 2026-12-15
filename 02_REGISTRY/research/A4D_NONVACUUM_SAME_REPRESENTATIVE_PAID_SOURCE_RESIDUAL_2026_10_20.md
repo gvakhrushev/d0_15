@@ -195625,6 +195625,6 @@ JT4 gives a single measured multiplier for arbitrary joint errors behind private
 
 ### 7ic.57. One report for all field rows and an exact finite displacement rule
 
-[JU1–23](D0_GR_SINGLE_SIGN_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_single_sign_colors.py)
+[JU1–30](D0_GR_SINGLE_SIGN_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_single_sign_colors.py)
 
-JU3 extracts the singleton responses of A12 before averaging. JU10 measures both on three Choi and two CAR preparations. JU14 uses the original B25 controls on the canonical input. With different preparations JU18–20 remove the sampling remainder and the hidden correlation rows of IG4. JU22 treats moving centres separately. The changed loader, physical choice, costs and recovery remain open. GR_closed=false.
+JU3 extracts the singleton responses of A12 before averaging. JU10 measures both on three Choi and two CAR preparations. JU18–20 eliminate the mixed rows of IG4. JU24–26 give a stationary sampling section at every field for costs through q. JU29 bounds the changed preparation on the B25 centre. Physical choice, the complete price, apparatus equations and recovery remain open. GR_closed=false.
