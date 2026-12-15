@@ -133,12 +133,14 @@ def _edges(definitions, refs):
 
 
 def citations(root: Path, label: str, depth: int = 1, limit: int = 8,
-              target: str | None = None) -> dict:
-    """Walk both neighborhoods or one shortest directed path between tagged sections."""
+              target: str | None = None, *, reverse: bool = False) -> dict:
+    """Walk both neighborhoods, a directed path, or shortest paths from citing sections."""
     if depth < 0:
         raise ValueError("depth must be nonnegative")
     if limit < 1:
         raise ValueError("limit must be positive")
+    if reverse and target is not None:
+        raise ValueError("reverse citation paths cannot be combined with a target")
     nodes, definitions, refs, direct = _index(root.resolve())
     # Existing note labels keep their meaning. Paper nodes are endpoints,
     # never implicit bridges through plain text in the much larger paper.
@@ -167,10 +169,10 @@ def citations(root: Path, label: str, depth: int = 1, limit: int = 8,
     data = dict(label=tag, section=nodes[start], definition_line=at, scope=SCOPE)
     evidence = _edges(definitions, refs)
     evidence.update(direct)
-    forward, reverse = defaultdict(list), defaultdict(list)
+    forward, reverse_links = defaultdict(list), defaultdict(list)
     for src, dst in evidence:
         forward[src].append(dst)
-        reverse[dst].append(src)
+        reverse_links[dst].append(src)
 
     def edge(src, dst, distance):
         return dict(depth=distance, source=nodes[src], target=nodes[dst],
@@ -190,7 +192,27 @@ def citations(root: Path, label: str, depth: int = 1, limit: int = 8,
         return data
 
     data.update(depth=depth, limit=limit)
-    for direction, links in (("outgoing", forward), ("incoming", reverse)):
+    if reverse:
+        # One predecessor per section, even for cycles and tied shortest paths.
+        # Trace only the displayed paths, in the actual direction of citation.
+        seen = _walk(reverse_links, start, depth)
+        paths = []
+        for source, (distance, _) in seen.items():
+            if source == start:
+                continue
+            if len(paths) >= limit:
+                break
+            path = []
+            here = source
+            while here != start:
+                there = seen[here][1]
+                path.append(edge(here, there, len(path) + 1))
+                here = there
+            paths.append(dict(source=nodes[source], depth=distance, path=path))
+        data.update(paths=paths, paths_total=len(seen) - 1)
+        return data
+
+    for direction, links in (("outgoing", forward), ("incoming", reverse_links)):
         rows, total = [], 0
         for here, (distance, _) in _walk(links, start, depth).items():
             if distance >= depth:
@@ -218,7 +240,14 @@ def render_citations(data: dict) -> str:
                 lines.append(f"    {source['path']}:{ref['line']} → {ref['label']}  "
                              f"{target['path']}:{ref['definition_line']}")
 
-    if "path" in data:
+    if "paths" in data:
+        lines.append(f"Shortest paths from citing sections ({len(data['paths'])}/{data['paths_total']})")
+        for row in data["paths"]:
+            source = row["source"]
+            lines.append(f"{', '.join(source['labels'])}  {source['path']}:{source['line']}  "
+                         f"{source['heading']}  (length {row['depth']})")
+            show(row["path"])
+    elif "path" in data:
         end = data["target_section"]
         lines.append(f"{data['target']}  {end['path']}:{data['target_definition_line']}  {end['heading']}")
         if data["path"] is None:
