@@ -195712,3 +195712,9 @@ KI1–7 realize two signed transfers with one complete tree, integer positive co
 [KJ1–11](D0_GR_ORDERED_HISTORY_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_ordered_history_source.py)
 
 KJ1–5 use fixed sets of four reports with individual recovery before sealing. Their return law uses no value of the field or reference value of the reporter. KJ6–11 retain distinct holonomies up to any finite horizon with a compatible lift, keep all heat modes and include actual gain. This rules out the original common lift with bounded contrast in that model, not arbitrary lifts or a canonical passive return mandated by a different law. GR_closed=false.
+
+### 7ic.72. The historical source obstructs every lift preserving the present field
+
+[KK1–9](D0_GR_HISTORY_OBSTRUCTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_history_obstruction.py)
+
+KK1 controls every right inverse and scalar multiplier for decoders annihilating the independent old slots. KK2–9 exhibit a positive lower bound on the lift-weighted full residual for one of two laws on the very same words in the KJ7 model. The alternative changes the canonical passive contraction. Its physical admissibility is not established. GR_closed=false.
