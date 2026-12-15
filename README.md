@@ -31,11 +31,30 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-The [15 December results](https://github.com/gvakhrushev/d0_15/commit/e989269bc6974580c0a60e9062b77d503b16ca67)
-from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) give a way to test the
-weighted history **before the first record**. Start with [JH15–22](02_REGISTRY/research/D0_GR_COHERENT_RETURN_RU.md#5-перенос-на-действительные-измеренные-часы).
-Each comparison must preserve both preparations as they occur on the paid history.
-This physical condition and the clock normalization remain open.
+The [15 December results](https://github.com/gvakhrushev/d0_15/commit/2dbddeb8feb3a2780883d0753316cb18572e9d09)
+from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) start from the
+physical sum of paid paths. [JK1–5](02_REGISTRY/research/D0_GR_WEIGHTED_CUT_RU.md)
+recover the return term without solving for a separate normalization at every
+step, provided the closed clock admits the stated unitary normalization.
+JK17–25 bound the error in the full response when the weights change.
+Trace the comparison with `python3 -B tools/research_find.py --citations JK25 --to CP13`.
+
+For unknown commands on the same finite memory there are two ways to proceed.
+Choose the test by what the apparatus can read. Both routes need the same
+physical operations during the tests and the paid history.
+
+| Available readout | What the test establishes | Check before applying it |
+|---|---|---|
+| The complete string | [JJ1–16](02_REGISTRY/research/D0_GR_ZERO_RECOVERY_RU.md) use forbidden outcomes and frequency comparisons to recover the commands up to a common change of coordinates and scalar factors. | Prove the readout is sharp and the forbidden outcomes have exactly zero weight. A finite sample cannot establish this. |
+| One bit | [JI3–15](02_REGISTRY/research/D0_GR_FINITE_COMPARISON_RU.md#2-конечная-проверка-и-доказательство) use a finite table of equalities between mixtures. | Verify preparation and mixing on the same memory. [JI16–18](02_REGISTRY/research/D0_GR_FINITE_COMPARISON_RU.md#4-как-получить-шкалу-без-внешней-монеты) require independent trials when using the internal randomizer. |
+
+[JJ15](02_REGISTRY/research/D0_GR_ZERO_RECOVERY_RU.md#5-что-теперь-следует-из-нормировки-по-входу)
+reduces the normalization check to one actual input per step. Conditioning on
+success can hide failures. Both their weight and the work of the apparatus
+matter for condition C.
+
+<details>
+<summary>Earlier results on the measured clock and the field response</summary>
 
 | Question | Result | What still needs proof |
 |---|---|---|
@@ -46,6 +65,8 @@ This physical condition and the clock normalization remain open.
 | Does the field response survive free readout rotations? | [JC3–8](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#2-уравнение-прибора-при-свободном-переносе-чтения) recover all 42 field components from the heat term under the stated stationarity and error bounds. [JC9–10](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#3-точный-конечный-нуль-невозможен) exclude exact stationarity at a finite algebraic centre with all internal variations. [JC11–14](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#4-обратное-направление-на-живых-проводах) construct paired tests for the limit. | Derive the response of the full physical price on those same histories. The [absolute heat signal](02_REGISTRY/research/D0_GR_MEASURED_HEAT_RU.md#5-что-должна-различать-физическая-цена) decays at least factorially. |
 | Can the two field probes use different preparations? | [JB39–42](02_REGISTRY/research/D0_GR_COMMON_EVENT_RU.md#10-конечное-сравнение-без-выбора-подготовки) bound the error for every calibrated pair, including preparations with zero amplitudes. [Lean](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-14/PairedSettings.lean) verifies the final error estimate. | Derive the fixed return test and control every other cost at the actual field step and gain. |
 | Can the apparatus absorb the field response? | [JA90–102](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#20-один-ответ-и-обращение-всей-подготовки) test the return on one input. [JA103–109](02_REGISTRY/research/D0_GR_COMPARISON_PRICE_RU.md#21-один-общий-бит-для-всех-полевых-направлений) show why a free common output operation can remove the response of the return term. | Establish which changes of the original pointer are admissible and include their full cost. |
+
+</details>
 
 [Earlier comparisons and proofs](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#где-требуется-физический-вывод) cover
 transmission costs, paired settings and the measured return.
@@ -63,7 +84,8 @@ module, and `why` for the open step in the gravity assembly.
 ```sh
 python3 -B tools/research_find.py JH20 --limit 1
 python3 -B tools/research_find.py '§7fu' --limit 1
-python3 -B tools/research_find.py --citations JH22 --to CP13
+python3 -B tools/research_find.py --citations JJ16 --to CP13
+python3 -B tools/research_find.py --citations CP13 --reverse --depth 2
 python3 -B tools/research_find.py --citations JH20 --to RC3@160233
 python3 -B tools/research_find.py 'condition C' --limit 1
 python3 -B tools/research_find.py --graph D0-SCENE-001 --depth 2
@@ -71,7 +93,9 @@ python3 -B tools/research_find.py --imports D0.Foundation.VerificationCore --dep
 python3 -B tools/gr_assembly.py why positive_gr
 ```
 
-A citation path locates the text to review. For the original paper,
+Use `--reverse` to find sections that cite a result directly or through other
+sections. It shows one shortest path per section up to the chosen depth.
+For the original paper,
 the label in the link must match an equation in the cited lines.
 Use `LABEL@line` to distinguish reused labels. Verify the assumptions at each
 step before using the result. Use `--json` for structured results. Check the

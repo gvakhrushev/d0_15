@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import research_find as finder
+from research_citations import citations, render_citations
 
 
 class ResearchFindTests(unittest.TestCase):
@@ -159,6 +160,7 @@ class ResearchFindTests(unittest.TestCase):
     def test_cli_rejects_invalid_requests(self):
         for args in (["  "], ["§"], ["IW34", "--limit", "0"], [], ["--depth", "2"],
                      ["--to", "X"], ["--graph", "A", "unexpected"],
+                     ["AA1", "--reverse"], ["--graph", "A", "--reverse"],
                      ["--graph", "A", "--depth", "2", "--to", "B"]):
             with self.subTest(args=args), contextlib.redirect_stderr(io.StringIO()), \
                  self.assertRaises(SystemExit) as result:
@@ -184,7 +186,6 @@ class ResearchCitationTests(unittest.TestCase):
             "## Третий\n\\tag{CC4}\n", encoding="utf-8")
 
     def test_range_preserves_each_mention_and_definition_line(self):
-        from research_citations import citations
         result = citations(self.root, "aa1")
         self.assertEqual((result["label"], result["definition_line"]), ("AA1", 2))
         self.assertEqual(result["incoming"], [])
@@ -199,7 +200,6 @@ class ResearchCitationTests(unittest.TestCase):
                               [(3, "BB2", 2), (3, "BB3", 3), (4, "BB2", 2)])
 
     def test_incoming_does_not_reverse_the_citation(self):
-        from research_citations import citations
         middle = citations(self.root, "BB3")
         self.assertEqual(middle["definition_line"], 3)
         self.assertEqual(middle["section"]["line"], 1)
@@ -213,7 +213,6 @@ class ResearchCitationTests(unittest.TestCase):
                               [(1, "Второй", "Третий"), (2, "Первый", "Второй")])
 
     def test_depth_and_limit_are_distinct(self):
-        from research_citations import citations
         isolated = citations(self.root, "BB2", depth=0)
         self.assertEqual(isolated["incoming"] + isolated["outgoing"], [])
         limited = citations(self.root, "AA1", depth=2, limit=1)
@@ -223,7 +222,6 @@ class ResearchCitationTests(unittest.TestCase):
         self.assertEqual(len(limited["outgoing"][0]["mentions"]), 3)
 
     def test_only_unique_definitions_in_research_notes_are_roots(self):
-        from research_citations import citations
         (self.notes / "OTHER.md").write_text("\\tag{AA1}\n\\tag{ZZ9}\n", encoding="utf-8")
         (self.notes / "D0_GR_EXTRA.md").write_text(
             "# Other\n\\tag{BB2}\n~~~\n\\tag{ZZ9}\n~~~\n", encoding="utf-8")
@@ -233,7 +231,6 @@ class ResearchCitationTests(unittest.TestCase):
                 citations(self.root, label)
 
     def test_read_only_cli_and_rendered_json(self):
-        from research_citations import render_citations
 
         def snapshot():
             return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
@@ -252,7 +249,6 @@ class ResearchCitationTests(unittest.TestCase):
         self.assertEqual(before, snapshot())
 
     def test_shortest_directed_route_preserves_every_hop(self):
-        from research_citations import citations, render_citations
         with contextlib.redirect_stdout(io.StringIO()) as out:
             finder.main(["--citations", "AA1", "--to", "cc4", "--limit", "1", "--json"],
                         self.root)
@@ -271,7 +267,6 @@ class ResearchCitationTests(unittest.TestCase):
         self.assertEqual(len(citations(self.root, "AA1", target="CC4")["path"]), 1)
 
     def test_explicit_paper_links_need_both_the_caption_and_the_printed_label(self):
-        from research_citations import citations
         paper = self.root / finder.PAPER
         paper.write_text(
             "# Earlier\n    x = 1.    (RC3)\n## Later\n    x = 2.    (RC3)\n"
@@ -297,7 +292,6 @@ class ResearchCitationTests(unittest.TestCase):
                 citations(self.root, unknown)
 
     def test_paper_must_stay_in_the_checkout(self):
-        from research_citations import citations
         paper = self.root / finder.PAPER
         with self.first.open("a", encoding="utf-8") as f:
             f.write(f"[ZZ9]({paper.name}#L2)\n")
@@ -308,14 +302,117 @@ class ResearchCitationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 citations(self.root, "ZZ9")
 
+    def test_reverse_paths_cli(self):
+        args = ["--citations", "CC4", "--reverse", "--depth", "2"]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            finder.main([*args, "--json"], self.root)
+        data = json.loads(out.getvalue())
+        self.assertEqual(data["paths_total"], 2)
+        self.assertEqual([r["depth"] for r in data["paths"]], [1, 2])
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            finder.main([*args, "--limit", "1"], self.root)
+        self.assertIn("Shortest paths from citing sections (1/2)", out.getvalue())
+
     def test_cli_rejects_conflicting_modes_and_invalid_requests(self):
         for extra in (["--to", "UNKNOWN99"], ["--graph", "AA1"], ["--imports", "AA1"],
-                      ["--to", "CC4", "--depth", "2"],
+                      ["--to", "CC4", "--depth", "2"], ["--to", "CC4", "--reverse"],
                       ["text"], ["--depth", "-1"], ["--limit", "0"]):
             with self.subTest(extra=extra), contextlib.redirect_stderr(io.StringIO()), \
                  self.assertRaises(SystemExit) as error:
                 finder.main(["--citations", "AA1", *extra], self.root)
             self.assertEqual(error.exception.code, 2)
+
+
+class ReverseCitationsTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.notes = self.root / finder.RESEARCH
+        self.notes.mkdir(parents=True)
+        self.path = self.notes / "D0_GR_TEST.md"
+        self.path.write_text(
+            "# Root\n\\tag{AA1}\nDD4\n"
+            "# Left\n\\tag{BB2}\n\\tag{BB3}\nAA1\n"
+            "# Right\n\\tag{CC3}\nAA1\n"
+            "# Diamond\n\\tag{DD4}\nCC3, BB2–3, BB3\n"
+            "# End\n\\tag{EE5}\nDD4\n"
+            "# Noise\n\\tag{FF6}\nhttps://example.org/AA1\n~~~\nAA1\n~~~\n",
+            encoding="utf-8")
+
+    def reverse(self, label="aa1", **options):
+        return citations(self.root, label, reverse=True, **options)
+
+    def test_cycle_and_diamond_give_one_shortest_path_per_other_section(self):
+        result = self.reverse(depth=100)
+        self.assertEqual(result["paths_total"], 4)
+        paths = result["paths"]
+        self.assertEqual([(r["source"]["heading"], r["depth"]) for r in paths],
+                         [("Left", 1), ("Right", 1), ("Diamond", 2), ("End", 3)])
+        path = paths[-1]["path"]
+        self.assertEqual([e["depth"] for e in path], [1, 2, 3])
+        self.assertEqual([e["source"]["heading"] for e in path], ["End", "Diamond", "Left"])
+        self.assertEqual(path[-1]["target"], result["section"])
+        self.assertEqual([(m["label"], m["line"], m["definition_line"])
+                          for m in path[1]["mentions"]], [("BB2", 13, 5), ("BB3", 13, 6)])
+        rendered = render_citations(result)
+        self.assertIn("Unverified mentions", rendered)
+        self.assertIn("Diamond → Left", rendered)
+        self.assertIn("D0_GR_TEST.md:13 → BB3", rendered)
+
+    def test_bound_depth_separately_from_number_of_complete_paths(self):
+        self.assertEqual(self.reverse(depth=0)["paths"], [])
+        self.assertEqual(self.reverse()["paths_total"], 2)
+        self.assertEqual(self.reverse(depth=2)["paths_total"], 3)
+        result = self.reverse(depth=3, limit=3)
+        self.assertEqual(result["paths_total"], 4)
+        self.assertEqual(len(result["paths"]), 3)
+        self.assertEqual(len(result["paths"][-1]["path"]), 2)
+        self.assertIn("(3/4)", render_citations(result))
+        for options in (dict(target="DD4"), dict(depth=-1), dict(limit=0)):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                self.reverse(**options)
+
+    def test_ambiguous_mentions_do_not_create_a_bridge(self):
+        with self.path.open("a", encoding="utf-8") as stream:
+            stream.write("# Duplicate\n\\tag{DD4}\n")
+        with self.assertRaisesRegex(ValueError, "ambiguous formula"):
+            self.reverse("DD4")
+        with self.assertRaisesRegex(ValueError, "unknown formula"):
+            self.reverse("ZZ9")
+        self.assertEqual(self.reverse(depth=5)["paths_total"], 3)
+
+    def test_many_tied_routes_stay_bounded_by_sections(self):
+        # Two choices at each layer, without enumerating all combinations.
+        layers = ["# Start\n\\tag{AA1}\n"]
+        refs = "AA1"
+        for n in range(1, 33):
+            for prefix in ("BB", "CC"):
+                layers.append(f"# {prefix} {n}\n\\tag{{{prefix}{n}}}\n{refs}\n")
+            refs = f"BB{n} CC{n}"
+        self.path.write_text("".join(layers), encoding="utf-8")
+        result = self.reverse(depth=32, limit=3)
+        self.assertEqual(result["paths_total"], 64)
+        self.assertEqual([r["depth"] for r in result["paths"]], [1, 1, 2])
+
+    def test_source_paper_paths_resolve_only_the_linked_lines(self):
+        (self.root / finder.PAPER).write_text(
+            "# First\n    x = 1.    (CP13)\n# Second\n    x = 2.    (CP13)\n",
+            encoding="utf-8")
+        with self.path.open("a", encoding="utf-8") as stream:
+            stream.write(f"# Proof\n\\tag{{JH20}}\n[CP13]({finder.PAPER.name}#L2)\n"
+                         f"# Another\n\\tag{{GG7}}\n[CP13]({finder.PAPER.name}#L4)\n"
+                         "# Late\n\\tag{HH8}\nJH20\n"
+                         "# Plain\n\\tag{II9}\nCP13\n")
+        with self.assertRaisesRegex(ValueError, "CP13@2, CP13@4"):
+            self.reverse("CP13")
+        result = self.reverse("cp13@2", depth=2)
+        self.assertEqual(result["paths_total"], 2)
+        path = result["paths"][1]["path"]
+        self.assertEqual([e["source"]["labels"] for e in path], [["HH8"], ["JH20"]])
+        self.assertEqual(path[-1]["target"]["path"], str(finder.PAPER))
+        self.assertEqual(path[-1]["mentions"][0]["definition_line"], 2)
+        self.assertEqual(self.reverse("CP13@4", depth=3)["paths_total"], 1)
 
 
 if __name__ == "__main__":
