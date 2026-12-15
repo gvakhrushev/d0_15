@@ -195628,3 +195628,9 @@ JT4 gives a single measured multiplier for arbitrary joint errors behind private
 [JU1–30](D0_GR_SINGLE_SIGN_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_single_sign_colors.py)
 
 JU3 extracts the singleton responses of A12 before averaging. JU10 measures both on three Choi and two CAR preparations. JU18–20 eliminate the mixed rows of IG4. JU24–26 give a stationary sampling section at every field for costs through q. JU29 bounds the changed preparation on the B25 centre. Physical choice, the complete price, apparatus equations and recovery remain open. GR_closed=false.
+
+### 7ic.58. A single paid wire for an integer path representation of the measured clock
+
+[JV1–14](D0_GR_INTEGER_CLOCK_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_single_sign_clock_gauge.py)
+
+JV1–6 change the word to eliminate the obstruction IF198, including every birth and unused sector. JV7 checks normalization using two mixtures. JV10 tests the return on dephased records including passive 11. JV12–14 control both new angles and give the JU27 source with finite errors. The path representation still needs physical admission, actual prices and the other independent equations. GR_closed=false.
