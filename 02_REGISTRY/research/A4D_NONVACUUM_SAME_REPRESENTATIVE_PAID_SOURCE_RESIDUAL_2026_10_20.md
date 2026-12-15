@@ -195544,3 +195544,21 @@ Keep the measured JC3 split, including the zero-probability sector and both Hodg
 [JE1–17](D0_GR_ALL_HORIZONS_RU.md) · [uniform bound](sources/d0_gr_2026-11-18/followups/2026-12-15/check_horizon.py) · [stationary row](sources/d0_gr_2026-11-18/followups/2026-12-15/check_horizon_stationarity.py)
 
 For the original unitary clock and JE1 the direct argument now allows every sufficient cutoff, including the full heat of §03.25. At L at least 256 use JE4 and the projected internal equation JE14 in JD14. The positive recovery section JE15 requires its own schedule. For nonuniform stage weights JE17 computes the full first variation without claiming that it is nonzero. The physical price, retained alternatives, independent reactions and refinement remain subject to B–D. GR_closed=false.
+
+#### 7ic.44. Archive increment on the actual measured visits
+
+[JF1–24](D0_GR_MEASURED_LEDGER_RU.md) · [one-pass clock](sources/d0_gr_2026-11-18/followups/2026-12-15/check_measured_ledger.py) · [price comparison](sources/d0_gr_2026-11-18/followups/2026-12-15/check_ledger_calibration.py)
+
+Apply the leakage operator of RC3 to the physical measured visits on A67. The one-pass lower bound in JF4 is the parsed length times p² outcome by outcome. TH5 gives JF6 with two nonnegative corrections. JF10 covers every stationary completion of this reading with the specified entropy credit. For unknown fixed conditional work use JF19–21 on a stable apparatus. In CD12–13 keep every term outside that reading, including the variation of the conditional charges, and use JF22 with the actual gain. Neither the archive observable nor the selected heat action identifies the full physical Cost−Info. GR_closed=false.
+
+#### 7ic.45. Arbitrary quantum side information before the two records meet
+
+[JG1–27](D0_GR_QUANTUM_WITNESS_RU.md) · [channel, full bank and quarter-turn tests](sources/d0_gr_2026-11-18/followups/2026-12-15/check_event_reference.py)
+
+Use the two unmodified NPS11–13 columns and one parsed report. JG9 controls the information derivative of any common quantum channel. JG17 trades knowledge of the entire fixed work observable on that side for one comparison at the same field. A strict local minimum can have the opposite sign by JG23. Use JG27 with the actual independent frame motions and full lift. The credit convention, physical admission and payment for the comparison, joint charges and every other independent equation retain the §7fu boundary. GR_closed=false.
+
+### 7ic.46. From one forbidden readout to the measured source of the complete path sum
+
+[JH1–22](D0_GR_COHERENT_RETURN_RU.md) · [live field register](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_palette.py) · [separate words](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_switch.py) · [single detector](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_plane.py) · [adjacent cuts](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_forward.py) · [A67](sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_clock.py)
+
+One coherent return fixes the hidden vector across a programmed family. Four permutations can link separate executions under a missing Fourier coefficient, with the [JH10 estimate in Lean](sources/d0_gr_2026-11-18/followups/2026-12-15/EchoSwitch.lean). On A67 a forward comparison of correlated inputs can replace the long inverse. JH20 uses the actual measured cut and IS20 to bound the CP13 secant without resolving square completions. The valuation still needs to give these marginals, the same admissible clock, ranks and normalized physical response on all independent comparisons. GR_closed=false.

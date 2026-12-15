@@ -1,6 +1,7 @@
 """Trace explicit formula mentions between tagged sections of local GR notes."""
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from pathlib import Path
 import re
@@ -10,7 +11,7 @@ if __package__:
 else:
     from research_graph import _walk
 
-SCOPE = ("Unverified mentions between tagged sections in D0_GR_*.md. "
+SCOPE = ("Unverified mentions in tagged GR sections and explicit links to the source paper. "
          "An arrow points from the citing section to the definition. "
          "Proof dependencies and scientific acceptance require separate evidence.")
 TAG = re.compile(r"\\tag\{([A-Za-z]+[0-9]+[A-Za-z]?)\}")
@@ -26,22 +27,70 @@ HIDDEN = re.compile(
 )
 
 
+# The source paper reuses labels. Only index a printed equation when a
+# citation explicitly names it and points at the corresponding local lines.
+PAPER_TAG = re.compile(r"^(?:    |\t).*?\s{2,}\(([A-Z]+\d+[a-z]?)\)\s*$")
+PAPER_LINK = re.compile(r"\[([^][]+)\]\(([^()\s]+\.md)#L(\d+)(?:-L(\d+))?\)")
+
+
+def _paper_targets(root, paper, sections, links, nodes):
+    """Resolve explicit line references only, keeping label collisions distinct."""
+    direct = defaultdict(dict)
+    path = root / paper
+    if not links or not path.is_file() or not path.resolve().is_relative_to(root):
+        return direct
+    rows = {}
+    for title, block in sections(path):
+        for line, text in block:
+            if match := PAPER_TAG.match(text):
+                rows[line] = match[1], title
+    lines = sorted(rows)
+    for key, line, caption, low, high in links:
+        for at in lines[bisect_left(lines, low):bisect_right(lines, high)]:
+            tag, title = rows[at]
+            for ref in MENTION.finditer(caption):
+                prefix, start, suffix, end = ref.groups()
+                if end and not suffix:
+                    label = re.fullmatch(re.escape(prefix) + r"([0-9]+)", tag, re.I)
+                    if not label or not int(start) <= int(label[1]) <= int(end):
+                        continue
+                elif tag.upper() != ref[0].upper():
+                    continue
+                dst = str(paper), at
+                nodes[dst] = dict(path=str(paper), line=at, heading=title, labels=[tag])
+                direct[key, dst][line, tag] = dict(
+                    line=line, label=tag, definition_line=at, text=ref[0])
+    return direct
+
+
 def _index(root: Path):
     # Import lazily so research_find can expose this lookup from its CLI.
     if __package__:
-        from .research_find import RESEARCH, sections
+        from .research_find import PAPER, RESEARCH, sections
     else:
-        from research_find import RESEARCH, sections
+        from research_find import PAPER, RESEARCH, sections
 
     nodes, definitions, refs = {}, defaultdict(list), {}
+    paper_links = []
     for path in sorted((root / RESEARCH).glob("D0_GR_*.md")):
         if not path.is_file() or not path.resolve().is_relative_to(root):
             continue
         name = str(path.relative_to(root))
         for title, lines in sections(path):
             key = name, lines[0][0]
-            labels, mentions = [], []
+            labels, mentions, linked = [], [], []
+
             for line, text in lines:
+                # Never route an explicit paper citation to a local homonym.
+                if PAPER.name in text:
+                    def capture(link):
+                        caption, dest, first, last = link.groups()
+                        if dest != PAPER.name:
+                            return link[0]
+                        linked.append((key, line, caption, int(first), int(last or first)))
+                        return " "
+
+                    text = PAPER_LINK.sub(capture, text)
                 visible = HIDDEN.sub(" ", text)
                 for tag in TAG.findall(visible):
                     labels.append(tag)
@@ -51,7 +100,9 @@ def _index(root: Path):
                 nodes[key] = dict(path=name, line=key[1], heading=title,
                                   labels=list(dict.fromkeys(labels)))
                 refs[key] = mentions
-    return nodes, definitions, refs
+                paper_links.extend(linked)
+    direct = _paper_targets(root, PAPER, sections, paper_links, nodes)
+    return nodes, definitions, refs, direct
 
 
 def _edges(definitions, refs):
@@ -88,12 +139,26 @@ def citations(root: Path, label: str, depth: int = 1, limit: int = 8,
         raise ValueError("depth must be nonnegative")
     if limit < 1:
         raise ValueError("limit must be positive")
-    nodes, definitions, refs = _index(root.resolve())
+    nodes, definitions, refs, direct = _index(root.resolve())
+    # Existing note labels keep their meaning. Paper nodes are endpoints,
+    # never implicit bridges through plain text in the much larger paper.
+    book = defaultdict(dict)
+    for _, dst in direct:
+        tag = nodes[dst]["labels"][0]
+        book[tag.upper()][dst[1]] = dst, dst[1], tag
 
     def resolve(name):
-        matches = definitions.get(name.strip().upper())
+        label, sep, at = name.strip().upper().partition("@")
+        if sep and at.isdecimal() and int(at) in book.get(label, {}):
+            return book[label][int(at)]
+        matches = definitions.get(label) if not sep else None
+        if not matches and not sep and label in book:
+            if len(book[label]) > 1:
+                choices = ", ".join(f"{label}@{n}" for n in sorted(book[label]))
+                raise ValueError(f"ambiguous source label {name!r}, choose {choices}")
+            return next(iter(book[label].values()))
         if not matches:
-            raise ValueError(f"unknown formula label {name!r} in D0_GR_*.md")
+            raise ValueError(f"unknown formula label {name!r} in GR notes or linked paper lines")
         if len(matches) != 1:
             raise ValueError(f"ambiguous formula label {name!r}: {len(matches)} definitions")
         return matches[0]
@@ -101,6 +166,7 @@ def citations(root: Path, label: str, depth: int = 1, limit: int = 8,
     start, at, tag = resolve(label)
     data = dict(label=tag, section=nodes[start], definition_line=at, scope=SCOPE)
     evidence = _edges(definitions, refs)
+    evidence.update(direct)
     forward, reverse = defaultdict(list), defaultdict(list)
     for src, dst in evidence:
         forward[src].append(dst)
