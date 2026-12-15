@@ -31,25 +31,31 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-The [coherent history result](https://github.com/gvakhrushev/d0_15/commit/e0c5c459aed2db46ad9407fb3c7ca10e019f75b4)
-starts with an unknown price for each branch of a binary choice. When the
-choice has the same relative charge at birth, use and return, the native
-birth fixes the difference at **half a code unit**. With the complete
-reversible clock, its original signs and addresses, and one diagonal
-normalization, this fixes every transition. The additional source residual
-in [JX8](02_REGISTRY/research/D0_GR_PROGRAM_PRICE_RU.md#4-полный-источник-и-контроль-остатка)
-then vanishes at every finite resolution. JX10 bounds errors after division
-by the actual gain and accounts for the lift to independent variables.
+**Can the price recover the field equations?** For the coherent history
+with separate returns, [KD7–14](02_REGISTRY/research/D0_GR_COMMON_RESPONSE_RU.md#4-строгая-граница-для-переноса)
+compare two changes of the same experiment. Vary the physical field in
+all copies together, then keep the independent responses of each copy.
+If a positive fraction of their total absolute sensitivity survives the
+common change, the source transfers under the stated error bounds.
+When that fraction vanishes, a scalar calibration can fail even if
+every copy responds.
 
-**What remains open?** The [history sum in Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330-why-an-action-exists-at-all-the-statistical-sum-over-histories)
-fixes the exponential weight. It does not specify that a physical branching
-charge obeys [JX5](02_REGISTRY/research/D0_GR_PROGRAM_PRICE_RU.md#достаточное-правило-на-уровне-первичных-путей).
-Mean information gains can also be consistent with different rotations.
-The [Russian research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#где-требуется-физический-вывод)
-separates the hypotheses that still need a derivation.
+[KE1–15](02_REGISTRY/research/D0_GR_ZERO_ACTION_RU.md) give a test case.
+A local change of the coframe leaves the action density zero and violates
+the connection equation. A growing family of binary codes misses the
+violation in second-order units. It preserves the signs of the paths and
+the prices counted between endpoints, yet assigns those prices to different
+paths. The example uses a different return rule from the fixed RAW clock.
+
+**Open step.** Derive how [Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330-why-an-action-exists-at-all-the-statistical-sum-over-histories)
+assigns work to each ordered path on the admitted history, or bound the
+resulting source error after calibration. The [research map in Russian](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#где-требуется-физический-вывод)
+connects the available tests to their assumptions.
 
 | Which input is available? | Where to start |
 |---|---|
+| A common charge at birth, use and return | [JX5–10](02_REGISTRY/research/D0_GR_PROGRAM_PRICE_RU.md) fix the difference at half a code unit under the stated clock assumptions. The additional source residual then vanishes at every finite resolution. |
+| A probability carried across a finer partition | [KC1–17](02_REGISTRY/research/D0_GR_CARRIED_TRACE_RU.md) distinguish compression onto a single state from summing probabilities over its descendants. |
 | A sum of amplitudes with the original signs and support | [JX1–6](02_REGISTRY/research/D0_GR_PROGRAM_PRICE_RU.md) recover the independent rotations and identify the charge that fixes them. |
 | Known open operations with unknown return weights | [JY7–14](02_REGISTRY/research/D0_GR_RETURN_SELECTION_RU.md) distinguish a stationary saddle from a minimum. Check whether the return weights preserve the old history under extension. |
 | One credit for each shared vertex | [KA1–19](02_REGISTRY/research/D0_GR_COHERENT_COPY_RU.md) test the actual charges before closure. Multiple paths can reverse the gain. |
@@ -66,6 +72,10 @@ python3 -OB -W error "$dir/check_clock_gain.py"
 python3 -OB -W error "$dir/check_return_selection.py"
 python3 -OB -W error "$dir/check_coherent_copy.py"
 python3 -OB -W error "$dir/check_first_halt.py"
+python3 -OB -W error "$dir/check_carried_trace.py"
+python3 -OB -W error "$dir/check_common_response.py"
+python3 -OB -W error "$dir/check_zero_action.py"
+python3 -B tools/research_find.py --citations KE15 --to KD14
 python3 -B tools/research_find.py --citations JX8 --to JX5
 ```
 
