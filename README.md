@@ -51,6 +51,7 @@ separates the hypotheses that still need a derivation.
 | Which input is available? | Where to start |
 |---|---|
 | A sum of amplitudes with the original signs and support | [JX1–6](02_REGISTRY/research/D0_GR_PROGRAM_PRICE_RU.md) recover the independent rotations and identify the charge that fixes them. |
+| Known open operations with unknown return weights | [JY7–14](02_REGISTRY/research/D0_GR_RETURN_SELECTION_RU.md) distinguish a stationary saddle from a minimum. Check whether the return weights preserve the old history under extension. |
 | A common positive pairing of the two boundary tests | [JW16](02_REGISTRY/research/D0_GR_CYLINDER_SOURCE_RU.md#что-остаётся-от-равенства-при-фиксированных-адресах) checks that normalization preserves the physical addresses. |
 | A measurement with an actual classical record | [JU](02_REGISTRY/research/D0_GR_SINGLE_SIGN_SOURCE_RU.md) uses one report. [JV](02_REGISTRY/research/D0_GR_INTEGER_CLOCK_RU.md) changes the program to use integer path costs. |
 
@@ -60,6 +61,7 @@ Reproduce the coherent example and locate its price assumption from the reposito
 dir=02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15
 python3 -OB -W error "$dir/check_clock_ratio.py"
 python3 -OB -W error "$dir/check_clock_gain.py"
+python3 -OB -W error "$dir/check_return_selection.py"
 python3 -B tools/research_find.py --citations JX8 --to JX5
 ```
 
