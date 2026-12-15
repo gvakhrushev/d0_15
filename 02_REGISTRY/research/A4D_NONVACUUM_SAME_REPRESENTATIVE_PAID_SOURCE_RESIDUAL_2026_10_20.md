@@ -195664,3 +195664,9 @@ Counting one vertex credit at a junction rules out integer work on the open H.1 
 [KB1–16](D0_GR_FIRST_HALT_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_first_halt.py)
 
 KB1 reverses the gain with a complete signed code. KB2 gives a tight lower bound on the number of binary pair rotations without separate synthesis of births. KB3–8 control coherent paths by the depth of the root. For a dense positive return row to zero with the minimum number of addressed G calls, KB9–12 give a positive gain for every linear routing. KB15b gives a uniform gap for archive mixing, and KB16 consumes the result on a growing history. The physical identification of the return with this computation remains open. GR_closed=false.
+
+### 7ic.64. A carried trace and a weight-independent initial compression
+
+[KC1–17](D0_GR_CARRIED_TRACE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_carried_trace.py)
+
+One unchanged probability at each partial refinement fixes every return bit after the first. KC7–10 remove the first weight from the determinant by an exact native history, including transfer of the apparatus. KC11–14 retain old variations, actual gain and thermal error. Coarse graining alone does not imply the required comparison of compressed traces. KC17 gives a diagonal alternative. GR_closed=false.
