@@ -195568,3 +195568,9 @@ One coherent return fixes the hidden vector across a programmed family. Four per
 [JI1–21](D0_GR_FINITE_COMPARISON_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_selector_field.py)
 
 The calibrated effects and the input in IF28 can be replaced by affine relations and a nonconstant bit under JI2–5. Even a completely positive operation with an unknown mass then has a single unitary representative up to scale, in one common frame. Actual terminal projections and the shared passive preparation give JI15 on the measured clock. This needs physical access to those normalized comparisons on the same cut. It does not set the absolute mass or close C. GR_closed=false.
+
+### 7ic.48. Reconstructing a measured source from forbidden outcomes
+
+[JJ1–16](D0_GR_ZERO_RECOVERY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_projective_gate.py)
+
+At fixed width with full address readout, two finite preparation families force projective identity relations on arbitrary CP primitives. A single old HQ5 zero fixes both the dual origin and the remaining angle polynomial. Marginal comparisons eliminate the diagonal metric and the nonreal root. An order or a verified relative sign chooses the real orientation. JJ15 needs one actual input per command for the input-trace law. Availability of these comparisons on the paid history and the use of this normalization remain open. GR_closed=false.
