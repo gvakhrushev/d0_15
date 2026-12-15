@@ -195634,3 +195634,15 @@ JU3 extracts the singleton responses of A12 before averaging. JU10 measures both
 [JV1–14](D0_GR_INTEGER_CLOCK_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_single_sign_clock_gauge.py)
 
 JV1–6 change the word to eliminate the obstruction IF198, including every birth and unused sector. JV7 checks normalization using two mixtures. JV10 tests the return on dephased records including passive 11. JV12–14 control both new angles and give the JU27 source with finite errors. The path representation still needs physical admission, actual prices and the other independent equations. GR_closed=false.
+
+### 7ic.59. One pairing on histories with a fixed physical address algebra
+
+[JW1–19](D0_GR_CYLINDER_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_cylinder_clock.py)
+
+JW16a–e distinguish the normalization of two frames from the single physical degree. At the output Gram degree with all final cylinders fixed and arbitrary Spin, a conserved complete step forces the compression of the price to be scalar. JW17–19 give zero CP13 residual within the stated class. Positivity of the response after interference alone does not imply this model. GR_closed=false.
+
+### 7ic.60. A complete price class on the original coherent programme
+
+[JX1–13](D0_GR_PROGRAM_PRICE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_clock_ratio.py)
+
+JX2–4 recover the independent binary rotations from support, signs and full unitarity. In the common binary tariff class JX5 the native birth fixes a net difference of one half for all uses of its bit. JX8 substitutes the entire operator into CP13 and LC15–16, with a quantitative bound in JX10. JX11–13 derive the consistency system for conditional mean gains and its obstruction under reversal. The class is nonempty. Its physical selection in the original history sum is open. GR_closed=false.
