@@ -195730,3 +195730,9 @@ KL1–9 restore the full limiting source for both KK prices by one physical sign
 [KM1–9](D0_GR_FIRST_HIT_ACTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_first_hit_action.py)
 
 KM1–9 recover the source before wrap for an active quotient carrying the undecided first-hit question. The law of the final return and the stationary orientation of the apparatus disappear from J. On the same priced paths a different question can erase the source. The quotient differs from RAW R6. Physical selection of the cut and the price remains open. GR_closed=false.
+
+### 7ic.75. The existing forbidden output and elimination of the reverse dynamics from the source
+
+[KN1–13](D0_GR_ELEMENTARY_CLOCK_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_elementary_clock.py)
+
+KN1–13 split the active and passive clock stages. Testing the original passive inclusion before moving back leaves the entire RAW determinant plus separate reverse terms. Unchanged reverse dynamics drop out of every comparison. One real forbidden output selects two shared forward angle types. The physical cut, shared mechanism and normalized sewing in KN11 are conditional. GR_closed=false.
