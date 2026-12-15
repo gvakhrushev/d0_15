@@ -195652,3 +195652,9 @@ JX2–4 recover the independent binary rotations from support, signs and full un
 [JY1–18](D0_GR_RETURN_SELECTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_return_selection.py)
 
 JY3–12 give a positive field gain for a stationary saddle under arbitrary permutations of golden conditional masses. JY14a–d constrain an entire tree from the fractional parts of the charges and give the minimum of J a positive gain with an additional paid birth. JY12a–c carry this to one growing history under a restriction on old and fresh marginals. JY15 allows dependence on the recovered operator. In the enlarged continuous model JY17–18 can erase the return source on the minimum for every field. These statements do not assign two physical valuations to a fixed RAW word. The original price and extension law still need a physical derivation. GR_closed=false.
+
+### 7ic.62. Junction credits and selection of the full return
+
+[KA1–19](D0_GR_COHERENT_COPY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_coherent_copy.py)
+
+Counting one vertex credit at a junction rules out integer work on the open H.1 bank with its paid reverse, before any choice of closure. With the residues KA9 and one term per arrow, KA10–16 recover the complete return on all words, including extension, and give zero additional residual in CP13. Positive finite sums per arrow can reverse the sign at the minimum. KA19 relates this freedom to missing mass before coherent addition in the common-sign model. The identification of the physical charges and paths remains open. GR_closed=false.
