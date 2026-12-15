@@ -201,8 +201,11 @@ def main(argv=None, root: Path = ROOT) -> int:
     mode.add_argument("--graph", metavar="ID", help="look up a claim and its conceptual links")
     mode.add_argument("--imports", metavar="MODULE_OR_ID",
                       help="trace local Lean imports from a module, file or registered claim")
-    parser.add_argument("--reverse", action="store_true",
-                        help="with --citations, show one shortest path per citing section")
+    direction = parser.add_mutually_exclusive_group()
+    direction.add_argument("--reverse", action="store_true",
+                           help="with --citations, show one shortest path per citing section")
+    direction.add_argument("--common", metavar="LABEL",
+                           help="with --citations, trace both formulas to common cited sections within --depth")
     extent = parser.add_mutually_exclusive_group()
     extent.add_argument("--depth", type=int, help="levels in each graph direction (default 1)")
     extent.add_argument("--to", metavar="TARGET", help="shortest forward path in the selected graph")
@@ -214,6 +217,8 @@ def main(argv=None, root: Path = ROOT) -> int:
         parser.error("--limit must be positive")
     if args.reverse and args.citations is None:
         parser.error("--reverse requires --citations")
+    if args.common is not None and args.citations is None:
+        parser.error("--common requires --citations")
     if args.citations is not None:
         if args.query:
             parser.error("run a text search separately from --citations")
@@ -223,7 +228,7 @@ def main(argv=None, root: Path = ROOT) -> int:
             from research_citations import citations, render_citations
         try:
             output = citations(root, args.citations, args.depth if args.depth is not None else 1,
-                               args.limit, target=args.to, reverse=args.reverse)
+                               args.limit, target=args.to, reverse=args.reverse, common=args.common)
         except (ValueError, OSError) as error:
             parser.error(str(error))
     elif args.graph is not None or args.imports is not None:

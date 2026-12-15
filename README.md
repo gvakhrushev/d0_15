@@ -31,9 +31,37 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-The [15 December results](https://github.com/gvakhrushev/d0_15/commit/2dbddeb8feb3a2780883d0753316cb18572e9d09)
-from [Draft #334](https://github.com/gvakhrushev/d0_15/pull/334) start from the
-physical sum of paid paths. [JK1–5](02_REGISTRY/research/D0_GR_WEIGHTED_CUT_RU.md)
+The [latest integration from #334](https://github.com/gvakhrushev/d0_15/commit/8055e55e8bf0c8cfea761e84c2aab5bd71f187a0)
+links a repeat test to the return term of the [Book 03 action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action).
+[JN2–5](02_REGISTRY/research/D0_GR_REPEAT_SOURCE_RU.md) test whether repeated
+registration preserves the joint state with its reference. Under that condition
+[JO10](02_REGISTRY/research/D0_GR_POINTER_SOURCE_RU.md#3-источник-без-потери-по-ширине)
+removes the exponential loss in sensitivity as the number of working bits grows
+for a local model of operation costs. The original geometric signal can still
+be small.
+
+The [two-cell calculation](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15/check_pointer_full42.py)
+checks the same factor on 16 coframe, 24 connection and 2 matter components
+away from a solution. Run it from the repository root with Python and mpmath.
+
+```sh
+python3 -OB -W error 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15/check_pointer_full42.py
+```
+
+**What would close the gap?** Establish which physical histories must preserve
+the tested joint record, then bound the remaining work in JO11 at the actual
+gain. Include independent variations of the apparatus, timing and old memory.
+The test uses a prescribed clock and preparation.
+
+<details>
+<summary>Alternative registrations, clock normalization and how to identify the operations</summary>
+
+[JM6–8](02_REGISTRY/research/D0_GR_MARKED_ENSEMBLE_RU.md#2-одна-граница-сразу-для-всех-совместных-тарифов)
+give an independent test of an entropy-based price on an extended record.
+It uses a different registration. [JL5–12](02_REGISTRY/research/D0_GR_RETURN_BUDGET_RU.md)
+give criteria for a unitary clock from absolute return masses. The
+[earlier results](https://github.com/gvakhrushev/d0_15/commit/2dbddeb8feb3a2780883d0753316cb18572e9d09)
+start from the physical sum of paid paths. [JK1–5](02_REGISTRY/research/D0_GR_WEIGHTED_CUT_RU.md)
 recover the return term without solving for a separate normalization at every
 step, provided the closed clock admits the stated unitary normalization.
 JK17–25 bound the error in the full response when the weights change.
@@ -52,6 +80,8 @@ physical operations during the tests and the paid history.
 reduces the normalization check to one actual input per step. Conditioning on
 success can hide failures. Both their weight and the work of the apparatus
 matter for condition C.
+
+</details>
 
 <details>
 <summary>Earlier results on the measured clock and the field response</summary>
@@ -86,6 +116,7 @@ python3 -B tools/research_find.py JH20 --limit 1
 python3 -B tools/research_find.py '§7fu' --limit 1
 python3 -B tools/research_find.py --citations JJ16 --to CP13
 python3 -B tools/research_find.py --citations CP13 --reverse --depth 2
+python3 -B tools/research_find.py --citations JO11 --common JM22 --depth 2 --limit 3
 python3 -B tools/research_find.py --citations JH20 --to RC3@160233
 python3 -B tools/research_find.py 'condition C' --limit 1
 python3 -B tools/research_find.py --graph D0-SCENE-001 --depth 2
@@ -95,8 +126,11 @@ python3 -B tools/gr_assembly.py why positive_gr
 
 Use `--reverse` to find sections that cite a result directly or through other
 sections. It shows one shortest path per section up to the chosen depth.
-For the original paper,
-the label in the link must match an equation in the cited lines.
+Use `--common` to compare two approaches. The example above traces both JO11
+and JM22 to LC9 in the original paper. Each path shows where the section
+cites its next source. The search includes each starting section at depth
+zero. It only follows a link into the paper when the label in the link
+matches an equation in the cited lines.
 Use `LABEL@line` to distinguish reused labels. Verify the assumptions at each
 step before using the result. Use `--json` for structured results. Check the
 [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md) to trace
