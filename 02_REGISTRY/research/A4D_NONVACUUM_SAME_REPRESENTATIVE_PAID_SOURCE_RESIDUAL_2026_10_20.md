@@ -195604,3 +195604,27 @@ JN2–5 identify the same-frame instrument by repeat tests on the retained refer
 [JO1–12](D0_GR_POINTER_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_pointer_full42.py)
 
 JO1–8 combine JN with IZ5–6 and JB6–8 on a single physical record. JO10 removes the dependence of the relative gain floor on WORK width for the IH1 local cost model. JO11 controls the additional errors on finite comparisons. JO12 keeps both maps and the full product norm. Actual task selection, timing, internal equations and residual price are open. GR_closed=false.
+
+### 7ic.54. Stopping price of the complete measured record
+
+[JP1–14](D0_GR_STOPPING_PRICE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_stopping_identity.py)
+
+JP1–4 connect the JO7 determinant to the one-pass archive under actual normalized occupations. JP8–11 prove the strictly positive derivative of the full coded record minus joint entropy for every finite horizon and either common coding orientation. JP14 keeps the full gain and the two legs. Physical choice, access to the tests, retained witness, remaining price and internal equations are still required. GR_closed=false.
+
+### 7ic.55. When two presentations of the same attenuation determine the seven-slot reader
+
+[JQ1–10](D0_GR_EXCHANGE_READER_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_exchange_kernel.py)
+
+JQ2–4 derive the T3 polynomial from equal answers to two presentations of the same attenuation, up to an offset and scale. JQ6–8 recover PC14 by a blind exchange. JQ9–10 fix the remaining constants at the original SC6 separate Gray budget. Merged synthesis has different thresholds. The task, physical budget, actual marks and full price remain open. GR_closed=false.
+
+### 7ic.56. Hidden addresses for the joint seven-port channel
+
+[JT1–10](D0_GR_HIDDEN_PORTS_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_exchange_ports.py)
+
+JT4 gives a single measured multiplier for arbitrary joint errors behind private addresses. At a pointwise null this removes the apparatus rows. JT7–10 replace the background to protect against bounded-support source variations. The original logical reference, admission and the full price remain separate. GR_closed=false.
+
+### 7ic.57. One report for all field rows and an exact finite displacement rule
+
+[JU1–30](D0_GR_SINGLE_SIGN_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_single_sign_colors.py)
+
+JU3 extracts the singleton responses of A12 before averaging. JU10 measures both on three Choi and two CAR preparations. JU18–20 eliminate the mixed rows of IG4. JU24–26 give a stationary sampling section at every field for costs through q. JU29 bounds the changed preparation on the B25 centre. Physical choice, the complete price, apparatus equations and recovery remain open. GR_closed=false.
