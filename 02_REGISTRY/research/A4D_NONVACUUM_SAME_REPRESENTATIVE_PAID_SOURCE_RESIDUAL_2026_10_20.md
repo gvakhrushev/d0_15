@@ -195574,3 +195574,9 @@ The calibrated effects and the input in IF28 can be replaced by affine relations
 [JJ1–16](D0_GR_ZERO_RECOVERY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_projective_gate.py)
 
 At fixed width with full address readout, two finite preparation families force projective identity relations on arbitrary CP primitives. A single old HQ5 zero fixes both the dual origin and the remaining angle polynomial. Marginal comparisons eliminate the diagonal metric and the nonreal root. An order or a verified relative sign chooses the real orientation. JJ15 needs one actual input per command for the input-trace law. Availability of these comparisons on the paid history and the use of this normalization remain open. GR_closed=false.
+
+### 7ic.49. Measured feedback from the paid adjacency and the error of the full transfer
+
+[JK1–25](D0_GR_WEIGHTED_CUT_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_weighted_a67.py)
+
+JK2–5 extend IF10–12 to the generated cut on a measured tree, including child rank loss. JK6–10 identify the extra return slot and give the two joint tests for A67 without a prescribed passive closure. JK12 compares a whole square word. JK13–16 explain when absolute arrival at one deadline is sufficient on the real input. JK17–25 give a finite bound after block rescaling and a first variation on the full measured history. Matching the original weighted matrix, its normalization, and the remaining physical source is still required. GR_closed=false.
