@@ -31,27 +31,49 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-The [latest integration from #334](https://github.com/gvakhrushev/d0_15/commit/8055e55e8bf0c8cfea761e84c2aab5bd71f187a0)
-links a repeat test to the return term of the [Book 03 action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action).
-[JN2–5](02_REGISTRY/research/D0_GR_REPEAT_SOURCE_RU.md) test whether repeated
-registration preserves the joint state with its reference. Under that condition
-[JO10](02_REGISTRY/research/D0_GR_POINTER_SOURCE_RU.md#3-источник-без-потери-по-ширине)
-removes the exponential loss in sensitivity as the number of working bits grows
-for a local model of operation costs. The original geometric signal can still
-be small.
+The [latest integration from #334](https://github.com/gvakhrushev/d0_15/commit/2488a9048252b4dc2592f8fe6d322b68c80e2c07)
+uses [one report](02_REGISTRY/research/D0_GR_SINGLE_SIGN_SOURCE_RU.md) to
+recover the discrete field response. The observer reads two signs together
+on three geometric preparations and two matter preparations. The coefficients
+come from the existing A12 table. Changing the preparation changes which
+questions this experiment can answer.
 
-The [two-cell calculation](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15/check_pointer_full42.py)
-checks the same factor on 16 coframe, 24 connection and 2 matter components
-away from a solution. Run it from the repository root with Python and mpmath.
+**What changed in the proof?** The [joint variation in JU24–26](02_REGISTRY/research/D0_GR_SINGLE_SIGN_SOURCE_RU.md#9-как-получить-стационарную-подготовку-и-вне-решения)
+allows the starting geometry and the sampling probabilities to vary separately.
+At a fixed visible field, the part of the price that depends on the report
+has a stationary sampling choice even away from a solution. The external
+derivative retains all 16 coframe, 24 connection and 2 matter components.
+[JU29](02_REGISTRY/research/D0_GR_SINGLE_SIGN_SOURCE_RU.md#10-конечное-изготовление-полей-с-новыми-адресами)
+bounds preparation errors at a fixed centre. A change of centre requires a
+comparison of the two actual programs.
+
+**What still needs a physical argument?** Establish which histories require
+this test, how the [Book 03 action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action)
+prices them, and whether the independent apparatus and clock equations
+preserve the response at the physical gain. The [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#где-требуется-физический-вывод)
+separates these steps and links each one to its evidence.
+
+To check the 2,688 sampling directions and the effect of removing the second
+selector, run the following from the root with the research dependencies installed.
 
 ```sh
-python3 -OB -W error 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15/check_pointer_full42.py
+python3 -OB -W error 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15/check_single_sign_stationary.py
+python3 -B tools/research_find.py --citations JU20 --to IG4
 ```
 
-**What would close the gap?** Establish which physical histories must preserve
-the tested joint record, then bound the remaining work in JO11 at the actual
-gain. Include independent variations of the apparatus, timing and old memory.
-The test uses a prescribed clock and preparation.
+<details>
+<summary>How the source enters the return term and where alternative readings differ</summary>
+
+[JN2–5](02_REGISTRY/research/D0_GR_REPEAT_SOURCE_RU.md) test joint repeatability
+with a reference. [JO10–12](02_REGISTRY/research/D0_GR_POINTER_SOURCE_RU.md#3-источник-без-потери-по-ширине)
+carry the field response through a return term under local cost assumptions.
+The [two-cell replay](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15/check_pointer_full42.py)
+uses the earlier seven calls. [JQ](02_REGISTRY/research/D0_GR_EXCHANGE_READER_RU.md)
+studies that reader and [JT](02_REGISTRY/research/D0_GR_HIDDEN_PORTS_RU.md) changes
+the routing to isolate detector errors. [JP](02_REGISTRY/research/D0_GR_STOPPING_PRICE_RU.md)
+checks the effect of stopping at different times in a monitored experiment.
+
+</details>
 
 <details>
 <summary>Alternative registrations, clock normalization and how to identify the operations</summary>
