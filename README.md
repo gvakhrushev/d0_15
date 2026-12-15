@@ -47,6 +47,14 @@ violation in second-order units. It preserves the signs of the paths and
 the prices counted between endpoints, yet assigns those prices to different
 paths. The example uses a different return rule from the fixed RAW clock.
 
+[KG1–15](02_REGISTRY/research/D0_GR_CORRELATED_SOURCE_RU.md) give a way to
+retain a common response even when the return price couples all addresses.
+It requires two allowed predicates, the same positive return row for all
+comparisons, and joint recovery before sealing. A task that seals each report
+immediately still needs its own proof. For a positive transfer on the full
+memory, check [KF1–14](02_REGISTRY/research/D0_GR_POSITIVE_STABILITY_RU.md)
+before assuming that a stable clock has a unitary spin sector.
+
 **Open step.** Derive how [Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330-why-an-action-exists-at-all-the-statistical-sum-over-histories)
 assigns work to each ordered path on the admitted history, or bound the
 resulting source error after calibration. The [research map in Russian](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#где-требуется-физический-вывод)
@@ -75,6 +83,9 @@ python3 -OB -W error "$dir/check_first_halt.py"
 python3 -OB -W error "$dir/check_carried_trace.py"
 python3 -OB -W error "$dir/check_common_response.py"
 python3 -OB -W error "$dir/check_zero_action.py"
+python3 -OB -W error "$dir/check_positive_stability.py"
+python3 -OB -W error "$dir/check_correlated_source.py"
+(cd 03_FORMALIZATION && lake env lean -DwarningAsError=true "../$dir/D0PriceSpread.lean")
 python3 -B tools/research_find.py --citations KE15 --to KD14
 python3 -B tools/research_find.py --citations JX8 --to JX5
 ```
