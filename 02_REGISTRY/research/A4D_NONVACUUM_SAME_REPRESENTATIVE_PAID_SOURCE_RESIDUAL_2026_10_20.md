@@ -195610,3 +195610,9 @@ JO1–8 combine JN with IZ5–6 and JB6–8 on a single physical record. JO10 re
 [JP1–14](D0_GR_STOPPING_PRICE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_stopping_identity.py)
 
 JP1–4 connect the JO7 determinant to the one-pass archive under actual normalized occupations. JP8–11 prove the strictly positive derivative of the full coded record minus joint entropy for every finite horizon and either common coding orientation. JP14 keeps the full gain and the two legs. Physical choice, access to the tests, retained witness, remaining price and internal equations are still required. GR_closed=false.
+
+### 7ic.55. When two presentations of the same attenuation determine the seven-slot reader
+
+[JQ1–10](D0_GR_EXCHANGE_READER_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_exchange_kernel.py)
+
+JQ2–4 derive the T3 polynomial from equal answers to two presentations of the same attenuation, up to an offset and scale. JQ6–8 recover PC14 by a blind exchange. JQ9–10 fix the remaining constants at the original SC6 separate Gray budget. Merged synthesis has different thresholds. The task, physical budget, actual marks and full price remain open. GR_closed=false.
