@@ -195682,3 +195682,9 @@ KD1–3 preserve path signs and each endpoint price histogram, changing their pa
 [KE1–15](D0_GR_ZERO_ACTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_zero_action.py)
 
 KE1–6 give a regular off-shell witness and a finite periodic sum of squares. KE7 separates every fixed graded head from the actual reference probability. KE9–15 reach it in the limit by a single indexed code, with a false zero in second-order units and no rescaling to the first source under KD14 on the same history. Physical admission of the second assignment remains unproved. GR_closed=false.
+
+### 7ic.67. A spectral obstruction on the full positive memory algebra
+
+[KF1–14](D0_GR_POSITIVE_STABILITY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_positive_stability.py)
+
+KF2–6 rule out a stable positive regular carrier with scalar single-credit gluing and any branching unitary Spin restriction, including arbitrary positive normalizers and singular adjacency. KF8–10 test only first returns. KF11 preserves the entire determinant despite incompatible late returns. KF12–13 bound the leakage on a recurrent contractive carrier. No price-source obstruction follows just from a value gap. GR_closed=false.
