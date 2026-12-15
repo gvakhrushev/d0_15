@@ -195646,3 +195646,9 @@ JW16a–e distinguish the normalization of two frames from the single physical d
 [JX1–13](D0_GR_PROGRAM_PRICE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_clock_ratio.py)
 
 JX2–4 recover the independent binary rotations from support, signs and full unitarity. In the common binary tariff class JX5 the native birth fixes a net difference of one half for all uses of its bit. JX8 substitutes the entire operator into CP13 and LC15–16, with a quantitative bound in JX10. JX11–13 derive the consistency system for conditional mean gains and its obstruction under reversal. The class is nonempty. Its physical selection in the original history sum is open. GR_closed=false.
+
+### 7ic.61. Return selection without a common tariff on the analysis tree
+
+[JY1–18](D0_GR_RETURN_SELECTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-15/check_return_selection.py)
+
+JY3–12 give a positive field gain for a stationary saddle under arbitrary permutations of golden conditional masses. JY14a–d constrain an entire tree from the fractional parts of the charges and give the minimum of J a positive gain with an additional paid birth. JY12a–c carry this to one growing history under a restriction on old and fresh marginals. JY15 allows dependence on the recovered operator. In the enlarged continuous model JY17–18 can erase the return source on the minimum for every field. These statements do not assign two physical valuations to a fixed RAW word. The original price and extension law still need a physical derivation. GR_closed=false.
