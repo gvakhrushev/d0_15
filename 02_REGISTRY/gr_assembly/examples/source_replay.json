@@ -1,0 +1,113 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "KI",
+      "question": "Which complete path tariffs survive the stability test?",
+      "role": "verification",
+      "key": "replay-complete_path_codes",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 5,
+      "argument": "02_REGISTRY/research/D0_GR_COMPLETE_PATH_CODES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_complete_path_codes.py"
+    },
+    {
+      "id": "KM",
+      "question": "What does the first registration do to the active cut?",
+      "role": "verification",
+      "key": "replay-first_hit_action",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 5,
+      "argument": "02_REGISTRY/research/D0_GR_FIRST_HIT_ACTION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_first_hit_action.py"
+    },
+    {
+      "id": "KP",
+      "question": "Do successive and joint registrations have equal leakage?",
+      "role": "verification",
+      "key": "replay-record_equality",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 4,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_EQUALITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_record_equality.py"
+    },
+    {
+      "id": "KR",
+      "question": "Does rooted transport preserve the logical arrows?",
+      "role": "verification",
+      "key": "replay-stationary_cylinder",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 5,
+      "argument": "02_REGISTRY/research/D0_GR_ROOTED_TRANSFER_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_stationary_cylinder.py"
+    },
+    {
+      "id": "KS",
+      "question": "Does a conditional effect control the deadline response?",
+      "role": "verification",
+      "key": "replay-deadline_source",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 6,
+      "argument": "02_REGISTRY/research/D0_GR_DEADLINE_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_deadline_source.py"
+    },
+    {
+      "id": "KT",
+      "question": "Does the mixed stopping rule preserve the full feedback estimate?",
+      "role": "verification",
+      "key": "replay-absorbing_record",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 8,
+      "argument": "02_REGISTRY/research/D0_GR_ABSORBING_RECORD_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_absorbing_record.py"
+    },
+    {
+      "id": "KU",
+      "question": "Can a cut extension erase the signal?",
+      "role": "verification",
+      "key": "replay-active_cut_selection",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [
+        "KT"
+      ],
+      "paths": [],
+      "cost": 1,
+      "priority": 9,
+      "argument": "02_REGISTRY/research/D0_GR_ACTIVE_CUT_SELECTION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_active_cut_selection.py"
+    }
+  ]
+}
