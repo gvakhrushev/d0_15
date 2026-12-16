@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 import gr_assembly as gr
+import gr_consult
 from d0_helper_routes import assign, _route_paths
 
 ROOT = gr.ROOT
@@ -126,7 +127,7 @@ def replay(row, revision):
                     tail=run.stdout[-700:].decode(errors="replace"))
 
 
-def execute(team, size, run, report, publish):
+def execute(team, size, run, report, publish, consult=None):
     workers = [f"helper-{i:02}" for i in range(1, size + 1)]
     passed, results, pending = set(), {}, {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=size) as pool:
@@ -136,7 +137,9 @@ def execute(team, size, run, report, publish):
             if not run:
                 return dict(report, **batch)
             for row in batch["assigned"]:
-                pending[pool.submit(replay, row, report["head"])] = row
+                future = (pool.submit(consult, row) if consult is not None else
+                          pool.submit(replay, row, report["head"]))
+                pending[future] = row
             snapshot = dict(report, **dict(batch, assigned=list(pending.values())), results=results.copy())
             publish(snapshot)
             if not pending:
@@ -149,7 +152,7 @@ def execute(team, size, run, report, publish):
                 except (OSError, subprocess.SubprocessError) as exc:
                     result = dict(ok=False, reason=str(exc))
                 results[row["id"]] = dict(worker=row["worker"], **result)
-                if result["ok"]:
+                if consult is None and result["ok"]:
                     passed.add(row["id"])
 
 
@@ -161,13 +164,23 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path, nargs="?", default=DEFAULT)
     parser.add_argument("--jobs", type=int, default=5, choices=range(1, 21))
-    parser.add_argument("--replay", action="store_true", help="run trusted Python companions on clean HEAD")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--consult", action="store_true", help="send only the explicit questions to the supplied URL")
+    parser.add_argument("--endpoint", default="")
+    parser.add_argument("--model", default="")
+    parser.add_argument("--max-calls", type=int, default=0)
+    parser.add_argument("--tokens", type=int, default=2048)
+    mode.add_argument("--replay", action="store_true", help="run trusted Python companions on clean HEAD")
     parser.add_argument("--state", type=Path, help="new JSON file outside this checkout for a single lead")
     args = parser.parse_args(argv)
     try:
         head = git("rev-parse", "HEAD")
         plan = json.loads(args.plan.read_text(encoding="utf8"))
         team = prepare(gr.load(ROOT), plan)
+        if args.consult:
+            gr.require(args.state and 1 <= args.tokens <= 16384,
+                       "consultation requires a new external --state file and 1 to 16384 tokens")
+            gr_consult.validate(team, args.endpoint, args.model, args.max_calls)
         if args.replay:
             gr.require(all(replayable(row) for row in team["helpers"]),
                        "only read-only Python verification briefs support replay")
@@ -191,11 +204,25 @@ def main(argv=None):
                     f.write(dump(data))
                 os.replace(f.name, args.state)
 
-        result = execute(team, args.jobs, args.replay, report, publish)
-        if not args.replay:
+        consult = None
+        if args.consult:
+            report.update(mode="unverified consultation", requested_model=args.model, tokens=args.tokens)
+            key = gr_consult.read_key(args.endpoint)
+
+            def consult(row):
+                return gr_consult.ask(row, args.endpoint, args.model, key, args.tokens)
+
+        run = args.replay or args.consult
+        result = execute(team, args.jobs, run, report, publish, consult)
+        if not run:
             publish(result)
-        sys.stdout.write(dump(result))
-        return int(args.replay and (len(result["results"]) != len(team["helpers"])
+        if args.consult:
+            # Do not print arbitrary model-generated text to the terminal, even on failure.
+            print(dump({k: {field: val for field, val in v.items() if field != "unverified_answer"}
+                        for k, v in result["results"].items()}), end="")
+        else:
+            sys.stdout.write(dump(result))
+        return int(run and (len(result["results"]) != len(team["helpers"])
                                    or not all(r["ok"] for r in result["results"].values())))
     except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))

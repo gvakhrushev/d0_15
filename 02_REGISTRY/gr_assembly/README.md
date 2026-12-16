@@ -52,7 +52,34 @@ Only trusted read-only verification jobs in the named followup capsule can run
 automatically. The runner uses Python with warnings as errors. Its archive also
 includes the native execution domain. External dependencies require the normal
 project environment. A temporary directory provides file separation, **no
-security isolation**. There are no model calls or tokens in this tool.
+security isolation**. Planning and certificate replay run locally.
+
+### Optional review of a mathematical question
+
+Use a separate plan for independent proof, map or falsification questions.
+Write each question so it stands alone. The argument and companion identify the
+existing result being challenged. Keep `paths` and `depends` empty. Review the
+outbound text in plan mode first. The user must have authorized sending the
+questions to the intended service. The CLI accepts an HTTPS chat completions
+endpoint and a model ID. No provider is selected by default.
+
+```sh
+python3 -B tools/gr_team.py /tmp/questions.json --jobs 3
+python3 -B tools/gr_team.py /tmp/questions.json --jobs 3 --consult \
+  --endpoint "$MODEL_CHAT_URL" --model "$MODEL_ID" --max-calls 3 --tokens 4096 \
+  --state /tmp/d0-private-review.json
+```
+
+Enter the key at the hidden terminal prompt. The lead sends only the question
+of each eligible brief as the user message, alongside the model ID and output
+limit. It never uploads files, previous answers or Git history automatically.
+The call cap covers one run, including failures. There are no automatic retries
+or redirects. The state file can contain sensitive material. Keep it private.
+Model output stays untrusted. The lead checks the requested name and completion
+status reported by the service and cannot authenticate the underlying model.
+A truncated answer or a mismatched name returns failure. No answer can launch
+a command, release a dependent check or count as scientific evidence. Test a
+candidate separately against the named artifact and its assumptions.
 
 A replay checks the cited calculation. Check the actual theorem hypotheses,
 norm, gain, variations and parent application separately. For new library Lean
