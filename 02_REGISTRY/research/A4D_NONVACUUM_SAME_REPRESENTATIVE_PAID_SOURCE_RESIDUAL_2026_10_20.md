@@ -195832,3 +195832,9 @@ With the pointer born just before copying, the actual one-call stopping asymmetr
 [LB18–24](D0_GR_ONE_FORBIDDEN_OUTPUT_RU.md) · [exact replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_forbidden_output.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0ForbiddenOutput.lean)
 
 With canonical births on both types, all square rotations in the KR9 class have an integer index. A single forbidden full WORK output forces coprime indices and selects G for a common angle within the actual block, without an optimization principle. If comparator visibility is free, two assignments of central signs on identical positive histories preserve the full heat trace and yield a strict action decrease on the less sensitive detector. That variation is excluded in the fixed H.1 graph. Physical uniformity or equivalent binding and the rest of C and D remain open. GR_closed=false.
+
+### 7ic.92. Independent detector equations and the gain of the complete source
+
+[LB25–41](D0_GR_REJECTION_SOURCE_RU.md) · [two independent answers](sources/d0_gr_2026-11-18/followups/2026-12-16/check_free_answers.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0RejectionSource.lean)
+
+On the actual open KT6 comparisons with matched switches, the residual of two independently variable real port answers controls the total gain of every response bounded away from unit contrast. The normalization is by the executed gain. This removes a per-address sensitivity floor in the source comparison, even with signed local responses. The separate restricted rejection equation restores the exact T2 comparator on every control column. A shared offset instead gives two spectral branches. The modified task, physical variations, cut and all independent terms in LB38 still require admission and control. No new terminal or claim. GR_closed=false.
