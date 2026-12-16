@@ -77,7 +77,20 @@ a clean checkout with NumPy, SymPy and the locally built project dependencies.
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/terminal_replay.json --jobs 5 --replay --state /tmp/d0-terminal-report.json
 ~~~
 
-The eleven Python checks and five standalone Lean files come from the same revision.
+The terminal plan covers eleven Python checks and five standalone Lean files.
+The [history plan](examples/history_replay.json) covers the two rate signs,
+order memory and late questions in LB82–101 and VA1–26. It checks three Python
+files and audits the three standalone Lean companions.
+
+~~~sh
+python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/history_replay.json --jobs 4 --replay --state /tmp/d0-history-report.json
+~~~
+
+The [archive proof](../research/D0_GR_VERIFIABLE_ARCHIVE_RU.md#9-воспроизведение-и-пределы-проверки)
+also imports the project's VerificationCore. Use its separate command on the
+same revision. The standalone runner intentionally excludes project imports.
+
+Each plan reads all of its arguments and checks from one revision.
 For Lean, install the pinned toolchain and use the package revisions in the Lake
 manifest. The runner reads the local cache or the primary checkout cache. It
 does not fetch packages or rebuild them. It requires sandbox-exec on macOS or

@@ -1,0 +1,96 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "LB-rates",
+      "question": "Do the fixed-prefix bound and the reversed port response hold on the same golden tree?",
+      "role": "verification",
+      "key": "replay-check_history_rate",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_HISTORY_RATE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_history_rate.py"
+    },
+    {
+      "id": "LB-rate-lean",
+      "question": "Does the parity bound give a uniform positive report slope for the stated weights?",
+      "role": "verification",
+      "key": "replay-D0HistoryRate",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_HISTORY_RATE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0HistoryRate.lean"
+    },
+    {
+      "id": "LB-port-lean",
+      "question": "Is the full joint derivative negative on the declared port interval?",
+      "role": "verification",
+      "key": "replay-D0PortRate",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_HISTORY_RATE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0PortRate.lean"
+    },
+    {
+      "id": "LB-memory",
+      "question": "Does order memory preserve the golden input and the full coefficient algebra across refinements?",
+      "role": "verification",
+      "key": "replay-check_memory_descent",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_GOLDEN_MEMORY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_memory_descent.py"
+    },
+    {
+      "id": "LB-memory-lean",
+      "question": "Does unit compressed norm force recovery for any isometric extension with a contractive left inverse?",
+      "role": "verification",
+      "key": "replay-D0MemoryDescent",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_GOLDEN_MEMORY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0MemoryDescent.lean"
+    },
+    {
+      "id": "VA-archive",
+      "question": "Which record comparisons survive late questions, code changes and actual halt costs?",
+      "role": "verification",
+      "key": "replay-check_verifiable_archive",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_VERIFIABLE_ARCHIVE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_verifiable_archive.py"
+    }
+  ]
+}
