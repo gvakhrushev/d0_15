@@ -195886,3 +195886,10 @@ A single paid comparison within the current conditional sectors suffices for a q
 [LB144–160](D0_GR_WHOLE_CUT_RU.md) · [routed KA](sources/d0_gr_2026-11-18/followups/2026-12-17/check_port_cut.py) · [full tree](sources/d0_gr_2026-11-18/followups/2026-12-17/check_whole_cut.py)
 
 On an open KT tree, AD2 transports arbitrary old inputs. Holding live outputs and testing fresh births on the entire retained space yield a scalar termination effect at each mixed vertex, with its actual rank in the gain. A separate stationary-cut criterion propagates over adjacent extra subspaces and fails without birth compatibility. The active support of the physical task, valuation and normalized residual LB151 still require justification. GR_closed=false.
+
+### 7ic.101. A finite field saddle and a calibration line on the original sampler
+
+17 December 2026. Input 29864be81e7ab13fbf1c07489762829c1bea2b83.
+[LB161–173](D0_GR_FIELD_SADDLE_RU.md) · [SC1](sources/d0_gr_2026-11-18/followups/2026-12-17/check_field_saddle.py) · [scale](sources/d0_gr_2026-11-18/followups/2026-12-17/check_field_scale.py)
+
+The original seven-bank T3 has a nonzero mixed response on some pair of material inputs at each regular centre with a free full stencil. This supplies both signs in HO3 on a common schedule and a regular calibration line. KW7 still applies to a fixed centre. With movable names, order against one line on the complete variation graph and effective regularity on the line give positive calibration without assuming a nonzero slope at the initial name. Independent rows, physical order and the actual scaled error LB173 must still be established for the full paid law. GR_closed=false.

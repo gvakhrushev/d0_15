@@ -68,6 +68,15 @@ existing forbidden output 11 on multiple continuations of one bank.
 For unknown birth weights, the same detector must also catch a deliberate
 error on each Spin input. Only reached inputs require norm preservation.
 
+**Can the shortest history select the gravitational field?** On the original
+H.1 apparatus with two independently adjustable matter inputs, [LB161–167](02_REGISTRY/research/D0_GR_FIELD_SADDLE_RU.md)
+give both a cheaper and a more expensive competitor for the same setup.
+The result includes heat and the optimal implementation of each response.
+It rules out field minimization on those schedules. Stationarity remains
+possible. To test an unknown price scale, [LB168–173](02_REGISTRY/research/D0_GR_FIELD_SADDLE_RU.md#5-когда-одной-общей-линии-хватает-даже-при-нулевой-производной-шкалы)
+use a nearby preparation of the same limiting field. Agreement of the
+physical price order across all independent variations remains unproved.
+
 **Which result applies to the physical device?** Start from the assumption
 you can justify on the actual history.
 
@@ -86,8 +95,8 @@ in [conditions C and D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_20
 **How can I check this chain?** Run `python3 -B tools/gr_team.py --jobs 5`
 from the repository root to see which obligations are ready for review.
 The [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise)
-explains how to reproduce seventeen checks on one Git revision and send a separate
-set of questions for independent review. The [terminal plan](02_REGISTRY/gr_assembly/examples/terminal_replay.json)
+lists the checks for each part of the argument and explains how to send a separate
+set of questions for independent review. Start with the [field comparison plan](02_REGISTRY/gr_assembly/examples/field_saddle_replay.json) for LB161–173. The [terminal plan](02_REGISTRY/gr_assembly/examples/terminal_replay.json)
 also checks the Lean proofs and lists the axioms they use. A passing check leaves the physical
 hypotheses above in force.
 
