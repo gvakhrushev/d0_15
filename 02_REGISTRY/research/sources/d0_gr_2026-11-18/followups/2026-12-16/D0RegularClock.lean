@@ -73,10 +73,6 @@ theorem equal_ratio (x y : ℝ) (hx : 0 < x) (hy : 0 < y)
   rw [mul_zero]
   linear_combination hh
 
-end D0RegularClock
-
-namespace D0RegularClock
-
 open Matrix
 
 /-- U' and Z are the conjugate logical step and the twisted lift.
@@ -102,10 +98,6 @@ theorem resolvent (z a x f : ℝ) (h1 : 1 - z * a * x ≠ 0)
       ((1 - z * a * x) * (1 - z * a * f) * (1 - z * x)) := by
   field_simp
   ring
-
-end D0RegularClock
-
-namespace D0RegularClock
 
 /-- Only the Gram data of u and R u are used.
 The second moment must belong to the same response. -/

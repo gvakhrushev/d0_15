@@ -86,10 +86,6 @@ theorem rank_budget (q d extra : ℝ) (hq : 0 ≤ q) (hq' : q ≤ 1/16)
     _ ≤ d * q * 4 := mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg hd.le hq)
     _ = _ := by ring
 
-end D0PrefixEndpoints
-
-namespace D0PrefixEndpoints
-
 /-- After fixing the signs, a single forward input leaves one overlap.
 The two premises below are Bessel's inequality and the unit vector bound. -/
 theorem hidden_record (p variance overlap dist2 : ℝ)
@@ -110,10 +106,6 @@ theorem leakage (p xi : ℝ) (mass : p+p^2=1) :
     p + 2*p^2*(1-xi) + 2*p^2*(1-xi) + p^2 =
     1 + 4*p^2*(1-xi) := by
   linear_combination mass
-
-end D0PrefixEndpoints
-
-namespace D0PrefixEndpoints
 
 /-- After the copied report, X is a controlled flip, B the actual reverse
 bank and H the helper rotation. K and L are the two paid inverses. -/

@@ -195874,3 +195874,9 @@ Regular orbits inside the original R2 wires carry the full coefficient algebra w
 [LB102–132](D0_GR_REACHED_PRICE_RU.md) · [prefix check](sources/d0_gr_2026-11-18/followups/2026-12-17/check_reached_prefix.py) · [positive endpoint](sources/d0_gr_2026-11-18/followups/2026-12-17/D0PositiveEndpoint.lean) · [heat](sources/d0_gr_2026-11-18/followups/2026-12-17/check_hidden_heat.py)
 
 For the KR5 tree, a strong response on a prepared input and pure births fix the terminal credit on its support. For rooted PE13 all reached logical record effects follow under LB123. Compatible compressed identity gluing also fixes the reached memory. An unrestricted dark endpoint can still change the full heat. LB129–132 control the finite and diagonal differential contributions to PE22. The physical choice of paths, preparation, cut, work and the full stationary history remains open. GR_closed=false.
+
+### 7ic.99. One concurrent completion test on the actual history
+
+[LB133–143](D0_GR_LOCAL_COMPLETION_RU.md) · [finite and differential checks](sources/d0_gr_2026-11-18/followups/2026-12-17/check_local_completion.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-17/D0LocalCompletion.lean)
+
+A single paid comparison within the current conditional sectors suffices for a quantitative bound on the full source defect, even with simultaneous zero overlaps. The bound keeps the old variation, actual gain, full independent rows and changes of the remaining price. Physical admission and the comparison inequality LB135 remain to be established. First variation alone cannot imply this inequality. GR_closed=false.
