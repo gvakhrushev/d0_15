@@ -108,6 +108,90 @@
       "priority": 9,
       "argument": "02_REGISTRY/research/D0_GR_ACTIVE_CUT_SELECTION_RU.md",
       "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_active_cut_selection.py"
+    },
+    {
+      "id": "KV",
+      "question": "When do the recorded effects determine the determinant on generated inputs?",
+      "role": "verification",
+      "key": "replay-future_norm",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [
+        "KT"
+      ],
+      "paths": [],
+      "cost": 1,
+      "priority": 9,
+      "argument": "02_REGISTRY/research/D0_GR_FUTURE_NORM_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_future_norm.py"
+    },
+    {
+      "id": "KW",
+      "question": "Can ordered programme prices determine the stationary field?",
+      "role": "verification",
+      "key": "replay-price_identification",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 9,
+      "argument": "02_REGISTRY/research/D0_GR_PRICE_IDENTIFICATION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_price_identification.py"
+    },
+    {
+      "id": "KX",
+      "question": "How do binary comparisons constrain the conditional paid source on the golden cut?",
+      "role": "verification",
+      "key": "replay-golden_majority",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [
+        "KV",
+        "KW"
+      ],
+      "paths": [],
+      "cost": 1,
+      "priority": 9,
+      "argument": "02_REGISTRY/research/D0_GR_GOLDEN_MAJORITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_golden_majority.py"
+    },
+    {
+      "id": "KY",
+      "question": "Can zero outcomes determine the entire paid command table with unknown birth weights?",
+      "role": "verification",
+      "key": "replay-paid_reset",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [
+        "KV"
+      ],
+      "paths": [],
+      "cost": 1,
+      "priority": 9,
+      "argument": "02_REGISTRY/research/D0_GR_PAID_RESET_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_paid_reset.py"
+    },
+    {
+      "id": "KZ",
+      "question": "Does a single forbidden detector sector suffice across multiple nominally valid continuations?",
+      "role": "verification",
+      "key": "replay-single_invalid_sector",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [
+        "KY"
+      ],
+      "paths": [],
+      "cost": 1,
+      "priority": 9,
+      "argument": "02_REGISTRY/research/D0_GR_SINGLE_INVALID_SECTOR_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_single_invalid_sector.py"
     }
   ]
 }
