@@ -195760,3 +195760,9 @@ KQ1–14 construct positive integer paths with KF2 sewing and bounded credits. O
 [KR1–12](D0_GR_ROOTED_TRANSFER_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_stationary_cylinder.py)
 
 KR1–12 remove the extra counter and preserve earlier prices under right extension. The rooted measure fixes the relative boundary credit from path counts in the common reference class. At depth at most two a whole repeatable program already fixes the angles under direct priority. The KI11 realization preserves the entire difference of the master at the stated cut. The actual physical input and class still need justification. GR_closed=false.
+
+### 7ic.80. Relative record probabilities and full source control without fixing the hidden dynamics
+
+[KS1–14](D0_GR_DEADLINE_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_deadline_source.py)
+
+KS1–14 derive the relative credit on reached rooted addresses under deadline saturation. Independently, the two Book II identities on the unresolved first-hit cut and the actual exhaustive prefix probabilities fix J. Full thermal source errors vanish on the signed basis of the repeatable chart even if every hidden column changes, or on the original axes under the proved rooted tail bound. Physical identification of that cut and output with the paid tick remains open. GR_closed=false.
