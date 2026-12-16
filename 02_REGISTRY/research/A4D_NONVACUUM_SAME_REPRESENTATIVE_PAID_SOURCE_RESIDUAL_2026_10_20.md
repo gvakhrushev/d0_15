@@ -195790,3 +195790,9 @@ KV1–13 recover the exact open determinant on generated inputs from the termina
 [KW1–24](D0_GR_PRICE_IDENTIFICATION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_price_identification.py)
 
 KW1–24 classify additive prices with the same completion gaps in Lean. Even the full ordering of single-task completions from a common root permits a false stationary field that no scalar calibration repairs on two fixed directions. On the KR law, an optional earlier split can change the entire leaf contribution without changing the final instrument. Minimizing over its timing removes that contribution. This excludes a selection argument from ordinal optimality and optional registration. It does not exclude the original AD1 task with compulsory marks or resolve its physical price. GR_closed=false.
+
+### 7ic.85. Binary frequency comparisons and the full source on a golden cost cut
+
+[KX1–11](D0_GR_GOLDEN_MAJORITY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_golden_majority.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0Majority.lean)
+
+For the mixed stopping layer KX replaces the exact joint law KV7 by inequalities on a predetermined quadratic family of binary events. The resulting bound covers missing addresses, noncommuting effects with spanning inputs, the full heat price and independent variations under the stated execution and lift hypotheses. The verification kernel alone does not entail cross-model frequency agreement. Physical admission remains open. GR_closed=false.
