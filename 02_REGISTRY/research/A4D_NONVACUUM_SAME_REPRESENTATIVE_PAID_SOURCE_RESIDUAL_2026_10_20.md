@@ -195820,3 +195820,9 @@ For arbitrary dependence on history, LA7 bounds each actual response using finit
 [LB1–9](D0_GR_WHOLE_WORD_COST_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_whole_word_cost.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0WholeWordCost.lean)
 
 Under a common KR9 frame, two-type canonical births and feasible replacements, the minimum positive-path expected clean length of the entire fixed schedule forces every reached square to be golden. Each wrong activation costs at least $(1+p^2)p^9$ per expected visit including future transfers. A terminal advantage requires the LB8 budget. The minimum value itself is constant across fields on a common layout, so it cannot replace the full master action. The choice principle and its physical application remain open. GR_closed=false.
+
+### 7ic.90. Late pointer birth and a paid stopping decision
+
+[LB10–17](D0_GR_LATE_POINTER_RU.md) · [literal replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_late_pointer.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0LatePointer.lean)
+
+With the pointer born just before copying, the actual one-call stopping asymmetry of KX7 admits a uniform golden continuation spread below p before that birth. LB15 proves positive regret per wrong angle at h=6 with arbitrary depth, including independent forward and backward words. The two open determinant errors vanish on this schedule under the specified implementation minimum. Heat, closure, comparison and physical selection hypotheses remain. LB17 disproves an unrestricted extension to larger terminal payments. GR_closed=false.
