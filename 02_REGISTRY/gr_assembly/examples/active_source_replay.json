@@ -1,0 +1,231 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "LB-reached-credits",
+      "question": "Which KA7(e) credits are fixed by the strong response, and which change on the dark 11 sector remains invisible?",
+      "role": "verification",
+      "key": "replay-check_paid_rigidity",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 15,
+      "argument": "02_REGISTRY/research/D0_GR_REACHED_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_paid_rigidity.py"
+    },
+    {
+      "id": "LB-stochastic-slack-lean",
+      "question": "Does the weighted slack telescope on a finite chain, forcing zero slack on positive mass and propagating terminal value one?",
+      "role": "verification",
+      "key": "replay-D0PaidRigidity",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 7,
+      "argument": "02_REGISTRY/research/D0_GR_REACHED_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0PaidRigidity.lean"
+    },
+    {
+      "id": "LB-birth-leakage-lean",
+      "question": "How do transition defects and birth leakage enter the adjoint pullback and the terminal projection error?",
+      "role": "verification",
+      "key": "replay-D0ReachedPrice",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 6,
+      "argument": "02_REGISTRY/research/D0_GR_REACHED_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ReachedPrice.lean"
+    },
+    {
+      "id": "LB-separated-leaves",
+      "question": "Do exposed intermediate leaves and their order pass the deadline test in the two signed merge windows?",
+      "role": "verification",
+      "key": "replay-check_paid_compression",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 14,
+      "argument": "02_REGISTRY/research/D0_GR_REACHED_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_paid_compression.py"
+    },
+    {
+      "id": "LB-destructive-merge-lean",
+      "question": "What lower bound does a nonpositive overlap of an orthogonal pack impose on adjoint error and norm loss?",
+      "role": "verification",
+      "key": "replay-D0PaidCompression",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 5,
+      "argument": "02_REGISTRY/research/D0_GR_REACHED_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0PaidCompression.lean"
+    },
+    {
+      "id": "LB-prefix-counterexamples",
+      "question": "Which sharp prefix constraints recover the reached state, and which weakened tests still permit a different continuation?",
+      "role": "verification",
+      "key": "replay-check_reached_prefix",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 13,
+      "argument": "02_REGISTRY/research/D0_GR_REACHED_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_reached_prefix.py"
+    },
+    {
+      "id": "LB-positive-endpoint-lean",
+      "question": "For a positive endpoint operator, does the compressed square residual control the first residual when it lies in the tested range?",
+      "role": "verification",
+      "key": "replay-D0PositiveEndpoint",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 4,
+      "argument": "02_REGISTRY/research/D0_GR_REACHED_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0PositiveEndpoint.lean"
+    },
+    {
+      "id": "LB-two-witnesses",
+      "question": "Do the two flagged masses determine the active pairs of all three KA words, and when does a one-sided test fail?",
+      "role": "verification",
+      "key": "replay-check_witness_flag",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 12,
+      "argument": "02_REGISTRY/research/D0_GR_REACHED_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_witness_flag.py"
+    },
+    {
+      "id": "LB-hidden-heat",
+      "question": "Do the R2 loop spectra and actual golden clock sizes satisfy the rank bound, and does the heat derivative match finite differences?",
+      "role": "verification",
+      "key": "replay-check_hidden_heat",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 11,
+      "argument": "02_REGISTRY/research/D0_GR_REACHED_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_hidden_heat.py"
+    },
+    {
+      "id": "LC-joint-completion",
+      "question": "Do the real arcs on complex branches reach the simultaneous product bound, including sharp zero blocks and the two-endpoint price budget?",
+      "role": "verification",
+      "key": "replay-check_local_completion",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 16,
+      "argument": "02_REGISTRY/research/D0_GR_LOCAL_COMPLETION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_local_completion.py"
+    },
+    {
+      "id": "LC-coordinate-gap-lean",
+      "question": "Does a common local completion fraction imply the product gain and a single-coordinate error bound when the target product is positive?",
+      "role": "verification",
+      "key": "replay-D0LocalCompletion",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_LOCAL_COMPLETION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0LocalCompletion.lean"
+    },
+    {
+      "id": "LB-port-probes",
+      "question": "Does the scalar terminal effect hold on mixed old inputs of all three routed KA words?",
+      "role": "verification",
+      "key": "replay-check_port_cut",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_WHOLE_CUT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_port_cut.py"
+    },
+    {
+      "id": "LB-port-lean",
+      "question": "Does vanishing total defect on a retained space imply scalar compression for every prefix length?",
+      "role": "verification",
+      "key": "replay-D0PortCut",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_WHOLE_CUT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0PortCut.lean"
+    },
+    {
+      "id": "LB-tree-stationarity",
+      "question": "Which stationary tree cuts preserve the differential, and can the additional integer jump?",
+      "role": "verification",
+      "key": "replay-check_whole_cut",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_WHOLE_CUT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_whole_cut.py"
+    },
+    {
+      "id": "LB-tree-lean",
+      "question": "Does the commuting projection calculation eliminate the intermediate band with disjoint support?",
+      "role": "verification",
+      "key": "replay-D0WholeCut",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_WHOLE_CUT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0WholeCut.lean"
+    }
+  ]
+}

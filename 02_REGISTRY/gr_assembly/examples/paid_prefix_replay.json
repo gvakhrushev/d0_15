@@ -1,0 +1,156 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "VR-clock-signs",
+      "question": "Do the regular-clock column tests distinguish the valid memory characters, the forbidden sign and the two return moments?",
+      "role": "verification",
+      "key": "replay-check_regular_clock",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 17,
+      "argument": "02_REGISTRY/research/D0_GR_REGULAR_CLOCK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_regular_clock.py"
+    },
+    {
+      "id": "VR-crossing-lean",
+      "question": "Do the VR input and output constraints, rectangular crossing identity and second-moment decomposition hold under their stated hypotheses?",
+      "role": "verification",
+      "key": "replay-D0RegularClock",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 10,
+      "argument": "02_REGISTRY/research/D0_GR_REGULAR_CLOCK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0RegularClock.lean"
+    },
+    {
+      "id": "LW-work-and-returns",
+      "question": "Do the eight local work rules, paid return maps and independent helper variations pass the exact KA7 checks?",
+      "role": "verification",
+      "key": "replay-check_local_work",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 18,
+      "argument": "02_REGISTRY/research/D0_GR_LOCAL_WORK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_local_work.py"
+    },
+    {
+      "id": "LW-gap-parity-lean",
+      "question": "Do the allowed price gaps force the stated integral reduction and the parity law for an arbitrary charge list?",
+      "role": "verification",
+      "key": "replay-D0LocalWork",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 9,
+      "argument": "02_REGISTRY/research/D0_GR_LOCAL_WORK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0LocalWork.lean"
+    },
+    {
+      "id": "PE-prefix-transport",
+      "question": "Do the signed prefix trees implement the forward and adjoint gate maps on every tested column, and do the paid KA completions agree?",
+      "role": "verification",
+      "key": "replay-check_prefix_endpoints",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 19,
+      "argument": "02_REGISTRY/research/D0_GR_PREFIX_ENDPOINTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_prefix_endpoints.py"
+    },
+    {
+      "id": "PE-endpoint-algebra-lean",
+      "question": "Do the endpoint ratios, quadratic return identity, rank budget, hidden-record loss and matched clock identities hold?",
+      "role": "verification",
+      "key": "replay-D0PrefixEndpoints",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 8,
+      "argument": "02_REGISTRY/research/D0_GR_PREFIX_ENDPOINTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0PrefixEndpoints.lean"
+    },
+    {
+      "id": "AP-port-check",
+      "question": "Do the two port responses account for the old register under actual AD2 and all eight LW laws?",
+      "role": "verification",
+      "key": "replay-check_archive_port",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ARCHIVE_PORT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_archive_port.py"
+    },
+    {
+      "id": "AP-port-lean",
+      "question": "Does the smaller port coordinate system preserve the real quadratic form on the required directions?",
+      "role": "verification",
+      "key": "replay-D0ArchivePort",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ARCHIVE_PORT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ArchivePort.lean"
+    },
+    {
+      "id": "ZD-zero-check",
+      "question": "Can complete calendars with matched positive work reverse the order of two paid continuations?",
+      "role": "verification",
+      "key": "replay-check_zero_return_probe",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ZERO_RETURN_PROBE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_zero_return_probe.py"
+    },
+    {
+      "id": "ZD-zero-lean",
+      "question": "Do the continuation identities retain the unknown earlier signal and the remaining cost contrast?",
+      "role": "verification",
+      "key": "replay-D0ZeroReturnProbe",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ZERO_RETURN_PROBE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ZeroReturnProbe.lean"
+    }
+  ]
+}
