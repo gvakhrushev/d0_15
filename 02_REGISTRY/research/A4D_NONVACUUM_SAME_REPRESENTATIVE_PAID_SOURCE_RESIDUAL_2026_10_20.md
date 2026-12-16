@@ -195754,3 +195754,9 @@ KP1–12 compute the full feedback term on the pending comparison of two jointly
 [KQ1–14](D0_GR_CYLINDER_CLOCK_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_cylinder_transfer.py)
 
 KQ1–14 construct positive integer paths with KF2 sewing and bounded credits. On the retained representation both arrows intertwine. For KI11 comparisons the entire thermal difference vanishes, preserving the full J source on that cut. A fixed-horizon KH7 realization dispenses with the independent counter. Access to the input cylinders, the boundary state for extension, the price mechanism and the physical cut are not selected by this construction. GR_closed=false.
+
+### 7ic.79. Boundary credit on rooted cylinders and selection by a repeatable program
+
+[KR1–12](D0_GR_ROOTED_TRANSFER_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_stationary_cylinder.py)
+
+KR1–12 remove the extra counter and preserve earlier prices under right extension. The rooted measure fixes the relative boundary credit from path counts in the common reference class. At depth at most two a whole repeatable program already fixes the angles under direct priority. The KI11 realization preserves the entire difference of the master at the stated cut. The actual physical input and class still need justification. GR_closed=false.
