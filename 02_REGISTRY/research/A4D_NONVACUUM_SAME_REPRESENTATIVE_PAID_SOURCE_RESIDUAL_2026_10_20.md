@@ -195832,3 +195832,21 @@ With the pointer born just before copying, the actual one-call stopping asymmetr
 [LB18–24](D0_GR_ONE_FORBIDDEN_OUTPUT_RU.md) · [exact replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_forbidden_output.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0ForbiddenOutput.lean)
 
 With canonical births on both types, all square rotations in the KR9 class have an integer index. A single forbidden full WORK output forces coprime indices and selects G for a common angle within the actual block, without an optimization principle. If comparator visibility is free, two assignments of central signs on identical positive histories preserve the full heat trace and yield a strict action decrease on the less sensitive detector. That variation is excluded in the fixed H.1 graph. Physical uniformity or equivalent binding and the rest of C and D remain open. GR_closed=false.
+
+### 7ic.92. Independent detector equations and the gain of the complete source
+
+[LB25–41](D0_GR_REJECTION_SOURCE_RU.md) · [two independent answers](sources/d0_gr_2026-11-18/followups/2026-12-16/check_free_answers.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0RejectionSource.lean)
+
+On the actual open KT6 comparisons with matched switches, the residual of two independently variable real port answers controls the total gain of every response bounded away from unit contrast. The normalization is by the executed gain. This removes a per-address sensitivity floor in the source comparison, even with signed local responses. The separate restricted rejection equation restores the exact T2 comparator on every control column. A shared offset instead gives two spectral branches. The modified task, physical variations, cut and all independent terms in LB38 still require admission and control. No new terminal or claim. GR_closed=false.
+
+### 7ic.93. The path minimum and the complete normalized operator on one stopped history
+
+[LB42–57](D0_GR_TERMINAL_CREDIT_RU.md) · [stopped circuit](sources/d0_gr_2026-11-18/followups/2026-12-16/check_dark_frame.py) · [path minima](sources/d0_gr_2026-11-18/followups/2026-12-16/check_terminal_frame.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0TerminalFrame.lean)
+
+On the declared KR5 circuit, impose the actual information credits of the two readable outcomes at the final boundary, fixed normalized marked arrows and full conditional mass. The two positive weights on the coherent zero 11 indexed by the second copy are then unique with the entire forward bank unchanged. The minimum over positive paths on matched words changes by half the log of the executed 10 probability in golden units. Its source and the full open operator source have a common positive orientation and the LB56–57 finite comparison bounds. This requires real prices, the stated terminal accounting, access to the measured law, admissibility and an actual variational principle. No terminal acceptance. GR_closed=false.
+
+### 7ic.94. Exact field row on one paid simplex with arbitrary preparation multiplicity
+
+[LB58–70](D0_GR_SIMPLEX_SOURCE_RU.md) · [prefix tree](sources/d0_gr_2026-11-18/followups/2026-12-16/check_prefix_star.py) · [cube](sources/d0_gr_2026-11-18/followups/2026-12-16/check_simplex_source.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0SimplexSource.lean)
+
+For a fixed complete bank with equal responses within each class and an invertible marked decoder, the field fixes all d+1 class masses, eliminating preparation correlations on that carrier. A scalar feed also solves all traceless first variations with those masses. Finite comparisons recover the preparation covector exactly, with the real inverse gain in LB69–70. Cost binding, the admissible joint variations, the remaining internal rows and the physical stationarity law still require proof. GR_closed=false.

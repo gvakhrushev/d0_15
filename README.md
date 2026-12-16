@@ -73,6 +73,9 @@ you can justify on the actual history.
 
 | Available input | What can be substituted into the source calculation |
 | --- | --- |
+| A complete marked bank on a small field chart | [LB58–70](02_REGISTRY/research/D0_GR_SIMPLEX_SOURCE_RU.md) recover a field row from finite changes of preparation. The proof requires equal responses within each class and an invertible decoder. |
+| Information credited to readable outcomes at storage | [LB42–57](02_REGISTRY/research/D0_GR_TERMINAL_CREDIT_RU.md) relate the path minimum to the operator source for the stated credits. Without them this minimum is constant on the matched words. |
+| Two independently adjustable answers of the detector | [LB25–41](02_REGISTRY/research/D0_GR_REJECTION_SOURCE_RU.md) retain both internal equations and their effects on gain. |
 | One forbidden output and one unknown rotation inside a single block | [LB18–24](02_REGISTRY/research/D0_GR_ONE_FORBIDDEN_OUTPUT_RU.md) force the golden angle with canonical births in the common KR frame. If detector sensitivity can vary separately, the full action can decrease when the detector becomes less sensitive, even at equal heat. |
 | A minimum of expected clean path length | [LB1–9](02_REGISTRY/research/D0_GR_WHOLE_WORD_COST_RU.md) handle fixed schedules. [LB10–17](02_REGISTRY/research/D0_GR_LATE_POINTER_RU.md) allow the extra call after 0 when the pointer is born just before copying. The physical choice principle remains open. |
 | Responses can depend on history | [LA1–17](02_REGISTRY/research/D0_GR_FUTURE_RANK_RU.md) bound the error using consistency of three outcomes or stability at the least rank of future profiles. |
@@ -84,7 +87,8 @@ in [conditions C and D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_20
 from the repository root to see which obligations are ready for review.
 The [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise)
 explains how to reproduce seventeen checks on one Git revision and send a separate
-set of questions for independent review. A passing check leaves the physical
+set of questions for independent review. The [terminal plan](02_REGISTRY/gr_assembly/examples/terminal_replay.json)
+also checks the Lean proofs and lists the axioms they use. A passing check leaves the physical
 hypotheses above in force.
 
 **Which inputs belong to the active cut?** The cut selects the states

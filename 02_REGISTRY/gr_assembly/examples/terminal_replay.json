@@ -1,0 +1,216 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "LB-compiler",
+      "question": "Do the signed rotation words reach the required angle with the stated length and parity bounds?",
+      "role": "verification",
+      "key": "replay-rotation_compiler",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_REJECTION_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_rotation_compiler.py"
+    },
+    {
+      "id": "LB-compiler-lean",
+      "question": "Does an admissible compiled word have odd length and preserve the required Boolean tag?",
+      "role": "verification",
+      "key": "replay-D0RotationCompiler",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_REJECTION_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0RotationCompiler.lean"
+    },
+    {
+      "id": "LB-complement",
+      "question": "Does the paid complement rotate only rejected inputs at the claimed cost?",
+      "role": "verification",
+      "key": "replay-born_complement",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_REJECTION_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_born_complement.py"
+    },
+    {
+      "id": "LB-modes",
+      "question": "Which mixed Walsh coefficients force the first harmonic for a binary answer?",
+      "role": "verification",
+      "key": "replay-binary_modes",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_REJECTION_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_binary_modes.py"
+    },
+    {
+      "id": "LB-tour",
+      "question": "Does the explicit mask tour realize the controlled rotation on all inputs within the command budget?",
+      "role": "verification",
+      "key": "replay-mask_tour",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_REJECTION_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_mask_tour.py"
+    },
+    {
+      "id": "LB-offset",
+      "question": "Which of the two offset branches yields the claimed gain and why can the other branch fail?",
+      "role": "verification",
+      "key": "replay-offset",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_REJECTION_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_offset.py"
+    },
+    {
+      "id": "LB-answers",
+      "question": "How do independently adjustable answers affect the measured response after normalization by the actual gain?",
+      "role": "verification",
+      "key": "replay-free_answers",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_REJECTION_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_free_answers.py"
+    },
+    {
+      "id": "LB-rejection-lean",
+      "question": "Do the finite response identities and contrast bounds hold under the stated hypotheses?",
+      "role": "verification",
+      "key": "replay-D0RejectionSource",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_REJECTION_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0RejectionSource.lean"
+    },
+    {
+      "id": "LB-dark",
+      "question": "Do the dark endpoint corrections preserve all positive column sums and the coherent output?",
+      "role": "verification",
+      "key": "replay-dark_frame",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_TERMINAL_CREDIT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_dark_frame.py"
+    },
+    {
+      "id": "LB-terminal",
+      "question": "Which terminal paths minimize the full cost after the endpoint credit is included?",
+      "role": "verification",
+      "key": "replay-terminal_frame",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_TERMINAL_CREDIT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_terminal_frame.py"
+    },
+    {
+      "id": "LB-terminal-lean",
+      "question": "Do the endpoint shifts telescope and give the claimed minimum and response bounds?",
+      "role": "verification",
+      "key": "replay-D0TerminalFrame",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_TERMINAL_CREDIT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0TerminalFrame.lean"
+    },
+    {
+      "id": "LB-simplex",
+      "question": "Do the supported rotations have matched inventories and full grouped response rank on all cube spanning trees?",
+      "role": "verification",
+      "key": "replay-simplex_source",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_SIMPLEX_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_simplex_source.py"
+    },
+    {
+      "id": "LB-prefix",
+      "question": "Does the common prefix rotation recover each source component from finite price differences while retaining unused suffixes?",
+      "role": "verification",
+      "key": "replay-prefix_star",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_SIMPLEX_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_prefix_star.py"
+    },
+    {
+      "id": "LB-simplex-lean",
+      "question": "Do the finite inversion and simultaneous comparison formulas hold for the stated simplex weights?",
+      "role": "verification",
+      "key": "replay-D0SimplexSource",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_SIMPLEX_SOURCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0SimplexSource.lean"
+    }
+  ]
+}

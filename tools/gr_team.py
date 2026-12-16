@@ -4,19 +4,23 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+from datetime import date
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
+import threading
 
 import gr_assembly as gr
 import gr_consult
 from d0_helper_routes import assign, _route_paths
 
 ROOT = gr.ROOT
+LEAN_SLOT = threading.Lock()
 CAPSULE = Path("02_REGISTRY/research/sources/d0_gr_2026-11-18/followups")
 INPUTS = (CAPSULE, CAPSULE.parents[1] / "d0_native_execution_domain_2026-10-24")
 DEFAULT = ROOT / gr.DIRECTORY / "examples" / "source_replay.json"
@@ -101,30 +105,133 @@ def route(team, workers, passed=(), busy=()):
                 deferred=sorted({r["id"] for r in eligible} - {r["id"] for r in picks}))
 
 
-def git(*args):
-    return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True).strip()
+def git(*args, root=ROOT, raw=False):
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1",
+               GIT_ALLOW_PROTOCOL="", GIT_NO_REPLACE_OBJECTS="1")
+    data = subprocess.check_output(["git", "--literal-pathspecs", "-C", str(root), *args], env=env)
+    return data if raw else data.decode().strip()
 
 
 def replayable(row):
     path = Path(row["check"])
-    # The runner executes only checked-in Python certificates from this research capsule.
-    return (row["role"] == "verification" and not row["paths"] and
-            path.parent.parent == CAPSULE and path.name.startswith("check_")
-            and path.suffix == ".py" and ".." not in path.parts)
+    day = path.parent.name
+    try:
+        if path.parent.parent != CAPSULE or date.fromisoformat(day).isoformat() != day:
+            return False
+    except ValueError:
+        return False
+    python = path.name.startswith("check_") and path.suffix == ".py"
+    lean = re.fullmatch(r"D0[A-Za-z0-9_]+\.lean", path.name)
+    return (row["role"] == "verification" and not row["paths"] and str(path) == row["check"]
+            and ".." not in path.parts and bool(python or lean))
+
+
+def lean_paths(revision):
+    # Read already built libraries only. Never run Lake, load project oleans or install dependencies.
+    base = Path("03_FORMALIZATION")
+    manifest = json.loads(git("cat-file", "blob", f"{revision}:{base}/lake-manifest.json"))
+    packages = base / ".lake/packages"
+    cache = ROOT / packages
+    if not (cache / "mathlib").is_dir():
+        cache = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir")).parent / packages
+    paths = []
+    for package in manifest["packages"]:
+        name = package["name"]
+        gr.require(re.fullmatch(r"[A-Za-z0-9_-]+", name), "invalid Lean package name")
+        directory = cache / name
+        gr.require((directory / ".git").exists() and git("rev-parse", "HEAD", root=directory) == package["rev"],
+                   f"missing or wrong cached revision for {name}")
+        paths.append(str(directory / ".lake/build/lib/lean"))
+    return os.pathsep.join(paths)
+
+
+def lean_queries(source):
+    """Supported capsule grammar: simple names, one optional namespace, ordinary imports."""
+    # This scanner accepts flat comments and declines nested blocks or strings.
+    text = re.sub(r"--[^\n]*|/-(?:(?!/-|-/)[\s\S])*-/", " ", source.decode("utf8"))
+    gr.require('/-' not in text and '"' not in text, "unsupported Lean syntax")
+    ident = r"[A-Za-z_][A-Za-z0-9_']*"
+    scopes = re.findall(rf"(?m)^[ \t]*namespace[ \t]+({ident})[ \t]*$", text)
+    names = re.findall(rf"(?m)^[ \t]*(?:theorem|lemma)[ \t]+({ident})(?=[ \t\n:({{\[])", text)
+    gr.require(text.lstrip().startswith("import ") and len(re.findall(r"\bnamespace\b", text)) == len(scopes) <= 1
+               and names and len(re.findall(r"\b(?:theorem|lemma)\b", text)) == len(set(names)) == len(names),
+               "expected simple Lean theorem or lemma declarations")
+    if scopes:
+        gr.require(not re.search(r"\b(theorem|lemma)\b", text.split("namespace", 1)[0])
+                   and text.rstrip().endswith("end " + scopes[0]), "unsupported Lean namespace")
+        names = [f"{scopes[0]}.{name}" for name in names]
+    checks = "".join(f"\n#print axioms {name}" for name in names)
+    return source + checks.encode() + b"\n", dict(enumerate(names, source.count(b"\n") + 2))
+
+
+def lean_audit(output, expected):
+    """Check every diagnostic, including pre-existing queries, before taking the output tail."""
+    missing, reports = expected.copy(), {}
+    first = min(expected)
+    for line in output.decode("utf8").splitlines():
+        row = json.loads(line)
+        gr.require(isinstance(row, dict) and row.get("severity") == "information"
+                   and isinstance(row.get("data"), str) and isinstance(row.get("pos"), dict)
+                   and type(row["pos"].get("line")) is int, "invalid Lean diagnostic")
+        match = re.fullmatch(r"'([\w.']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]+)\])",
+                             row["data"])
+        gr.require(match, "invalid Lean axiom report")
+        name, deps = match.groups()
+        used = {x.strip() for x in deps.split(",")} if deps else set()
+        gr.require(used <= {"propext", "Classical.choice", "Quot.sound"}, f"unexpected axiom in {name}")
+        n = row["pos"]["line"]
+        gr.require(n > 0, "invalid Lean position")
+        if n >= first:
+            gr.require(missing.pop(n, None) == name, "wrong or repeated Lean axiom report")
+            reports[name] = sorted(used)
+    gr.require(not missing, "incomplete Lean axiom reports")
+    return reports
+
+
+def run_lean(path, revision, tmp):
+    # Trusted companions only. Accept the simple one-line imports of this capsule.
+    source = git("cat-file", "blob", f"{revision}:{path}", raw=True)
+    body = re.sub(rb"(?m)^[ \t]*import[ \t]+(?:Mathlib|Init|Std)(?:\.[A-Za-z0-9_]+)*[ \t]*$", b"", source)
+    gr.require(not re.search(rb"\b(import|sorry|sorryAx|admit|axiom|set_option|run_tac|run_cmd|initialize|unsafe|elab|macro|syntax)\b"
+                             rb"|#(?!print axioms )", body), "unsupported Lean companion")
+    source, expected = lean_queries(source)
+    toolchain = git("cat-file", "blob", f"{revision}:03_FORMALIZATION/lean-toolchain")
+    gr.require(re.fullmatch(r"leanprover/lean4:v4\.\d+\.\d+", toolchain), "unsupported Lean pin")
+    home = Path(os.environ.get("ELAN_HOME", Path.home() / ".elan"))
+    lean = home / "toolchains" / toolchain.replace("/", "--").replace(":", "---") / "bin/lean"
+    env = {"HOME": tmp, "LEAN_PATH": lean_paths(revision) if re.search(rb"import[ \t]+Mathlib", source) else ""}
+    if sys.platform == "darwin":
+        guard = ["/usr/bin/sandbox-exec", "-p",
+                 "(version 1)(allow default)(deny network*)(deny file-write*)(deny process-fork)"]
+    else:
+        guard = ["/usr/bin/bwrap", "--unshare-all", "--die-with-parent", "--ro-bind", "/", "/", "--"]
+    with LEAN_SLOT:
+        run = subprocess.run([*guard, str(lean), "-j1", "-M4096", "-DwarningAsError=true", "--json", "--stdin"],
+                             env=env, cwd=tmp, input=source, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             timeout=120)
+    return run, lean_audit(run.stdout, expected) if not run.returncode else {}
 
 
 def replay(row, revision):
     with tempfile.TemporaryDirectory(prefix="d0-replay-") as tmp:
-        archive = subprocess.check_output(["git", "-C", str(ROOT), "archive", revision, "--", *map(str, INPUTS)])
-        subprocess.run(["tar", "-xf", "-", "-C", tmp], input=archive, check=True)
         try:
-            run = subprocess.run([sys.executable, "-E", "-B", "-W", "error", row["check"]],
-                                 cwd=tmp, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
+            gr.require(replayable(row) and gr.SHA.fullmatch(revision), "invalid replay input")
+            audit = {}
+            if row["check"].endswith(".lean"):
+                run, reports = run_lean(row["check"], revision, tmp)
+                audit["axioms"] = reports
+            else:
+                archive = git("archive", revision, "--", *map(str, INPUTS), raw=True)
+                subprocess.run(["tar", "-xf", "-", "-C", tmp], input=archive, check=True)
+                run = subprocess.run([sys.executable, "-E", "-B", "-W", "error", row["check"]],
+                                     cwd=tmp, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
         except subprocess.TimeoutExpired:
             return dict(ok=False, reason="timeout")
+        except (ValueError, RecursionError) as exc:
+            return dict(ok=False, reason=str(exc))
         return dict(ok=run.returncode == 0, code=run.returncode,
                     output_sha256=hashlib.sha256(run.stdout).hexdigest(),
-                    tail=run.stdout[-700:].decode(errors="replace"))
+                    tail=run.stdout[-700:].decode(errors="replace"), **audit)
 
 
 def execute(team, size, run, report, publish, consult=None):
@@ -171,7 +278,7 @@ def main(argv=None):
     parser.add_argument("--model", default="")
     parser.add_argument("--max-calls", type=int, default=0)
     parser.add_argument("--tokens", type=int, default=2048)
-    mode.add_argument("--replay", action="store_true", help="run trusted Python companions on clean HEAD")
+    mode.add_argument("--replay", action="store_true", help="run trusted Python or standalone Lean companions on clean HEAD")
     parser.add_argument("--state", type=Path, help="new JSON file outside this checkout for a single lead")
     args = parser.parse_args(argv)
     try:
@@ -185,7 +292,7 @@ def main(argv=None):
             service = gr_consult.provenance(args.endpoint, args.reviewed_digest, gr.digest(plan))
         if args.replay:
             gr.require(all(replayable(row) for row in team["helpers"]),
-                       "only read-only Python verification briefs support replay")
+                       "only read-only Python or standalone Lean verification briefs support replay")
         # A clean tracked snapshot binds the DAG, the argument, all imports and the checker.
         paths = [gr.DIRECTORY, *map(str, INPUTS)] + [r["argument"] for r in team["helpers"]]
         paths.extend(r["check"] for r in team["helpers"])
