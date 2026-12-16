@@ -9,6 +9,59 @@ existing authorities. No graph label by itself promotes a scientific claim.
 
 For the shared 18 November GR results and the current physical-price question, see the [evidence register](../research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md). The [22 October research notes](#research-notes-from-22-october) are retained below.
 
+## Parallel helpers for one open premise
+
+Run from the repository root. The first command plans. The second replays the
+[seven paired arguments and Python checks](examples/source_replay.json) on the
+current commit with up to five workers. Use a new filename for each run.
+
+```sh
+python3 -B tools/gr_team.py --jobs 5
+python3 -B tools/gr_team.py --jobs 5 --replay --state /tmp/d0-source-run.json
+```
+
+The lead walks backwards from the existing task's consumer through the assembly.
+It stops at open obligations with at least one method whose inputs are accepted.
+For the current #334 scope that gives `constitutive`. The count of reachable
+consumers describes graph impact only. It does not measure probability of a proof.
+If the assembly changes, select an open owner again. Never add a graph edge to
+make a helper eligible.
+
+One lead owns the run. The optional JSON snapshot is atomically replaced after
+each completion. It gives the Git revision, plan digest, questions, assignments,
+blocked inputs, output digests and failure tails. Workers use separate temporary
+directories extracted from that revision. A free worker takes the next eligible
+check immediately. On failure independent checks continue, descendants remain
+blocked and the command exits nonzero. The lead can give a new plan after
+diagnosis. Record the argument, companion and corrective change in the existing
+research PR. Keep transient assignments outside the repository.
+
+For a different question pass a JSON file as the positional argument. Use the
+example's existing task and owner or another matching pair. Each bounded brief
+names one semantic key, a question, an existing argument linking its Lean or
+Python companion, required accepted obligations (`needs`), local handoffs
+(`depends`), reserved output paths, integer priority and positive cost. A local
+handoff such as inspecting the KT fixture before KU has no effect on the proof
+graph. A proof, map, falsification or integration role is a proposed assignment
+for a human or agent. The lead still checks live ownership and applies the
+repository's dispatch rules. Use the proposal's paths only after that check.
+
+The scheduler maximizes simultaneous compatible assignments, then priority,
+role coverage and finally minimizes cost. It supports 1–20 briefs and workers.
+Only trusted read-only verification jobs in the named followup capsule can run
+automatically. The runner uses Python with warnings as errors. Its archive also
+includes the native execution domain. External dependencies require the normal
+project environment. A temporary directory provides file separation, **no
+security isolation**. There are no model calls or tokens in this tool.
+
+A replay checks the cited calculation. Check the actual theorem hypotheses,
+norm, gain, variations and parent application separately. For new library Lean
+results run the targeted module, inspect theorem axioms, then use the existing
+[final build](../../tools/lean_task_build.py) and an independent replay on
+the pinned inputs. A standalone research file outside the library needs its
+own Lean invocation even when the library passes. The assembly and reviewed
+application remain the authorities for acceptance.
+
 ## Primary positive GR consumer, before the obligation DAG
 
 Read the [main primary exact nonvacuum Einstein recovery case](../research/D0_GR_PRIMARY_POSITIVE_CASE.md),
