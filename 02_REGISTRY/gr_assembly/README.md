@@ -61,13 +61,15 @@ security isolation**. Planning and certificate replay run locally.
 Use a separate plan for independent proof, map or falsification questions.
 Write each question so it stands alone. The argument and companion identify the
 existing result being challenged. Keep `paths` and `depends` empty. Review the
-outbound text in plan mode first. The user must have authorized sending the
+outbound text in plan mode first. Copy the printed `plan_digest` into
+`REVIEWED_DIGEST`. A changed plan fails before the key prompt. The user must have authorized sending the
 questions to the intended service. The CLI accepts an HTTPS chat completions
 endpoint and a model ID. No provider is selected by default.
 
 ```sh
 python3 -B tools/gr_team.py /tmp/questions.json --jobs 3
 python3 -B tools/gr_team.py /tmp/questions.json --jobs 3 --consult \
+  --reviewed-digest "$REVIEWED_DIGEST" \
   --endpoint "$MODEL_CHAT_URL" --model "$MODEL_ID" --max-calls 3 --tokens 4096 \
   --state /tmp/d0-private-review.json
 ```
@@ -77,7 +79,8 @@ of each eligible brief as the user message, alongside the model ID and output
 limit. It never uploads files, previous answers or Git history automatically.
 The call cap covers one run, including failures. There are no automatic retries
 or redirects. The state file can contain sensitive material. Keep it private.
-Model output stays untrusted. The lead checks the requested name and completion
+The private report records the host, endpoint hash, sanitized model name and
+finish reason. Model output stays untrusted. The lead checks the requested name and completion
 status reported by the service and cannot authenticate the underlying model.
 A truncated answer or a mismatched name returns failure. No answer can launch
 a command, release a dependent check or count as scientific evidence. Test a

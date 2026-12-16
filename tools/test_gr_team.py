@@ -129,6 +129,18 @@ class Consultation(TestCase):
             with self.assertRaises(ValueError):
                 t.gr_consult.validate(dict(helpers=[self.row, other]), self.url, "model", 2)
 
+    def test_only_the_reviewed_plan_can_run(self):
+        plan = dict(helpers=[self.row])
+        digest = t.gr.digest(plan)
+        changed = dict(helpers=[dict(self.row, question="Another question")])
+        for previous in (None, "", t.gr.digest(changed)):
+            with self.assertRaises(ValueError):
+                t.gr_consult.provenance(self.url, previous, digest)
+        a = t.gr_consult.provenance(self.url, digest, digest)
+        b = t.gr_consult.provenance(self.url.replace("/v1/", "/v2/"), digest, digest)
+        self.assertEqual(a["host"], "example.test")
+        self.assertNotEqual(a["endpoint_sha256"], b["endpoint_sha256"])
+
     def test_minimal_outbound_and_untrusted_output(self):
         for model, reason, ok in (("model", "stop", True), ("model", "length", False),
                                   ("other", "stop", False), ("model", None, False)):
@@ -138,12 +150,25 @@ class Consultation(TestCase):
                 opener.return_value.open.return_value = io.BytesIO(json.dumps(body).encode())
                 result = t.gr_consult.ask(self.row, self.url, "model", "test-credential", 300)
                 self.assertEqual(result["ok"], ok)
+                self.assertEqual(result["reported_model"], model)
+                self.assertEqual(result["finish_reason"], reason)
                 self.assertNotIn("test-credential", str(result))
                 request = opener.return_value.open.call_args.args[0]
                 self.assertEqual(request.full_url, self.url)
                 self.assertEqual(json.loads(request.data), dict(model="model", max_tokens=300,
                     messages=[dict(role="user", content=self.row["question"])]))
                 self.assertIsNone(opener.call_args.args[0]().redirect_request(None, None, 302, "", {}, ""))
+
+    def test_untrusted_metadata_is_bounded_and_redacted(self):
+        with patch.object(t.gr_consult.urllib.request, "build_opener") as opener:
+            body = dict(model="test-credential" + "x" * 400,
+                        choices=[dict(message=dict(content="answer"), finish_reason="test-credential\n")])
+            opener.return_value.open.return_value = io.BytesIO(json.dumps(body).encode())
+            result = t.gr_consult.ask(self.row, self.url, "model", "test-credential", 300)
+            self.assertFalse(result["ok"])
+            self.assertNotIn("test-credential", str(result))
+            self.assertEqual(len(result["reported_model"]), 128)
+            self.assertEqual(result["finish_reason"], "[redacted]")
 
     def test_http_failure_discards_response_and_does_not_retry(self):
         with patch.object(t.gr_consult.urllib.request, "build_opener") as opener:

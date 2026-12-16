@@ -1,6 +1,7 @@
 """Optional, single-turn consultation. The only outbound text is the approved question."""
 
 import getpass
+import hashlib
 import http.client
 import warnings
 import json
@@ -35,6 +36,13 @@ def validate(team, endpoint, model, budget):
         seen.add(key)
 
 
+def provenance(endpoint, reviewed_digest, actual_digest):
+    if not reviewed_digest or reviewed_digest != actual_digest:
+        raise ValueError("supply --reviewed-digest from plan mode and review any changed question")
+    return dict(host=urllib.parse.urlsplit(endpoint).hostname,
+                endpoint_sha256=hashlib.sha256(endpoint.encode("utf8")).hexdigest())
+
+
 def read_key(endpoint):
     if not sys.stdin.isatty():
         raise ValueError("use an interactive terminal for the API key")
@@ -65,7 +73,13 @@ def ask(row, endpoint, model, key, tokens):
             raise ValueError
         reported = data.get("model")
         reason = choice.get("finish_reason")
+        def label(value):
+            if not isinstance(value, str):
+                return None
+            return "".join(c for c in value.replace(key, "[redacted]")[:128] if c.isprintable())
+
         return dict(ok=reported == model and reason == "stop",
+                    reported_model=label(reported), finish_reason=label(reason),
                     model_match=reported == model, finished=reason == "stop",
                     unverified_answer=answer.replace(key, "[redacted]"))
     except urllib.error.HTTPError as exc:

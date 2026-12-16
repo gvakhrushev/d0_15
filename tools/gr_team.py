@@ -167,6 +167,7 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--consult", action="store_true", help="send only the explicit questions to the supplied URL")
     parser.add_argument("--endpoint", default="")
+    parser.add_argument("--reviewed-digest", help="plan_digest from the reviewed plan output")
     parser.add_argument("--model", default="")
     parser.add_argument("--max-calls", type=int, default=0)
     parser.add_argument("--tokens", type=int, default=2048)
@@ -181,6 +182,7 @@ def main(argv=None):
             gr.require(args.state and 1 <= args.tokens <= 16384,
                        "consultation requires a new external --state file and 1 to 16384 tokens")
             gr_consult.validate(team, args.endpoint, args.model, args.max_calls)
+            service = gr_consult.provenance(args.endpoint, args.reviewed_digest, gr.digest(plan))
         if args.replay:
             gr.require(all(replayable(row) for row in team["helpers"]),
                        "only read-only Python verification briefs support replay")
@@ -206,7 +208,8 @@ def main(argv=None):
 
         consult = None
         if args.consult:
-            report.update(mode="unverified consultation", requested_model=args.model, tokens=args.tokens)
+            report.update(mode="unverified consultation", requested_model=args.model, tokens=args.tokens,
+                          service=service, max_calls=args.max_calls)
             key = gr_consult.read_key(args.endpoint)
 
             def consult(row):
@@ -218,7 +221,7 @@ def main(argv=None):
             publish(result)
         if args.consult:
             # Do not print arbitrary model-generated text to the terminal, even on failure.
-            print(dump({k: {field: val for field, val in v.items() if field != "unverified_answer"}
+            print(dump({k: {field: val for field, val in v.items() if field in {"ok", "model_match", "finished", "reason", "worker"}}
                         for k, v in result["results"].items()}), end="")
         else:
             sys.stdout.write(dump(result))
