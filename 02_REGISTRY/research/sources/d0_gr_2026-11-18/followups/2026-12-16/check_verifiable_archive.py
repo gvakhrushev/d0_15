@@ -226,6 +226,125 @@ def positive_controls(ell):
     return float(u), float(kl(P, N)), float(G)
 
 
+def anchored_port():
+    """Rational certificates for VA21--26. Inclusive interval operations."""
+    from math import isqrt
+
+    def point(a):
+        return F(a), F(a)
+
+    def add(a, b):
+        return a[0]+b[0], a[1]+b[1]
+
+    def neg(a):
+        return -a[1], -a[0]
+
+    def sub(a, b):
+        return add(a, neg(b))
+
+    def mul(a, b):
+        p = [x*y for x in a for y in b]
+        return min(p), max(p)
+
+    def div(a, b):
+        require(b[0] > 0, "positive divisor")
+        return mul(a, (1/b[1], 1/b[0]))
+
+    def sq(a):
+        return mul(a, a)
+
+    def within(a, lo, hi, name):
+        require(F(lo) < a[0] <= a[1] < F(hi), name)
+
+    unit, two, four = point(1), point(2), point(4)
+
+    def comp(a):
+        return sub(unit, a)
+
+    scale = 10**32
+
+    def outward(a):
+        return (F(a[0]*scale // 1, scale), F(-(-a[1]*scale // 1), scale))
+
+    def log_upper_lower(x):
+        require(x >= 1, "log argument")
+        y = (x-1)/(x+1)
+        n = 64
+        s = 2*sum(y**(2*j+1)/(2*j+1) for j in range(n))
+        tail = 2*y**(2*n+1)/((2*n+1)*(1-y*y))
+        return outward((s, s+tail))
+
+    def log_iv(a):
+        return log_upper_lower(a[0])[0], log_upper_lower(a[1])[1]
+
+    root = isqrt(5*scale**2)
+    p = F(root-scale, 2*scale), F(root+1-scale, 2*scale)
+    ell = log_iv(div(unit, p))
+    p2, p3 = sq(p), mul(sq(p), p)
+    k = p2
+    for _ in range(9):
+        k = outward(mul(four, mul(k, comp(k))))
+    base = outward(mul(four, mul(k, mul(p, sq(p3)))))
+    within(base, '.12921646400972', '.12921646400973', "actual SC7 center")
+    # Temperature-independent ratios of the actual compatible LB83 outcomes.
+    Q = F('.129'), F('.1294')
+    require(Q[0] < base[0] <= base[1] < Q[1], "center collar")
+    q = add(p2, mul(p3, Q))
+    h = mul(two, mul(p3, mul(Q, comp(Q))))
+    dh = mul(two, mul(p3, comp(mul(two, Q))))
+
+    def collision(v, dv):
+        v2 = sq(v)
+        c = comp(div(h, v2))
+        dc = sub(div(mul(two, mul(h, dv)), mul(v2, v)), div(dh, v2))
+        return c, div(dc, c)
+
+    c0, d0 = collision(comp(q), neg(p3))
+    c1, d1 = collision(q, p3)
+    within(c0, '.845', '.847', "collision 0")
+    within(c1, '.686', '.690', "collision 10")
+    correction = neg(div(log_iv(outward(div(c0, c1))), ell))
+    rate = div(sub(d1, d0), ell)
+    within(correction, '-.45', '-.41', "work span")
+    within(rate, '-2.5', '-2.2', "work slope")
+
+    def slope(a):
+        h1 = log_iv(div(comp(a), a))
+        h2 = div(mul(two, comp(mul(two, a))), add(sq(a), sq(comp(a))))
+        return div(sub(h1, h2), ell)
+
+    require(slope(point('.12841926'))[0] > 0 and
+            slope(point('.12841928'))[1] < 0, "critical point bracket")
+    within(slope(base), '-.01230', '-.01228', "fixed gross at center")
+    within((slope(point(Q[1]))[0], slope(point(Q[0]))[1]), '-.016', '-.008',
+           "monotone fixed-gross slope")
+    anchored = div(mul(p2, log_iv(div(comp(Q), Q))), ell)
+    within(anchored, '1.51', '1.52', "early-end mean slope")
+
+    # Exact same class mass after forgetting the port. No extra path.
+    for t in (point('.13')[0], F(1, 5)):
+        for y in (F(3, 5), F(5, 8)):
+            # General symmetric noisy binary channel with error 1-y.
+            m = ((1-t)*y, (1-t)*(1-y), t*(1-y), t*y)
+            B = [m[j]+m[j+2] for j in range(2)]
+            V = [m[j]**2+m[j+2]**2 for j in range(2)]
+            f = [V[j]/B[j]**2 for j in range(2)]
+            require(f[0] > f[1] and sum(B) == 1, "coarsening obstruction")
+            require(sum(V) == (t*t+(1-t)**2)*(y*y+(1-y)**2), "joint collision")
+            require(sum(u/fj for u, fj in zip(V, f)) == sum(z*z for z in B),
+                    "wrong work adjustment")
+    # K_C / p^c = 1 + p^2 collision(Y) at an early terminal.
+    require(add(p, p3)[1] < F(855, 1000), "gross completeness obstruction")
+    # KR3 at j=1 is the smallest positive boundary mass at h=6.
+    m1 = div(mul(p2, comp(sq(mul(p3, p3)))), add(unit, p2))
+    require(m1[0] > F(1, 4) and m1[1] < p2[0] and p[1] < F(3, 4),
+            "KR6 departure enclosures")
+    require(F(3, 4)**8 < F(1, 8) and sq(p2)[0] > F(1, 8),
+            "nine commands versus terminal-only credit")
+    require(p2[0] * log_iv(div(comp(Q), Q))[0] > 0, "anchored positive gain")
+    return "rational bounds passed"
+
+
 def main():
     bit_tests(5)
     with localcontext() as ctx:
@@ -266,7 +385,7 @@ def main():
             evaluate(v, ell)
         # A supplied count is insufficient for delayed site comparisons.
         require(sum([0, 1]) == sum([1, 0]) and (0, 1)[0] != (1, 0)[0], "count")
-        print(json.dumps(dict(status="finite controls only",
+        print(json.dumps(dict(status="finite controls only", port=anchored_port(),
             half_work_u=u, KL5=div, redundancy_nats5=G, gap5=str(gap), inside=float(inside), outside=float(outside),
             max_dual_error5=float(error)), sort_keys=True))
 

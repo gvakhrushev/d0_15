@@ -236,4 +236,56 @@ theorem forced_half_law
   linarith
 
 end Credit
+
+section LatePort
+
+/-- Two reports with masses a > b, each formed by merging a pair with
+the same product t > 0. If gross work is the same before and after the
+merge, the fine and coarse half-work laws cannot both hold, even with
+two unrelated normalizers. This includes the compatible LB83 port. -/
+theorem incompatible_merge {a b t j : ℝ} (ha : b < a) (hb : 0 < b)
+    (ht : 0 < t) (hj : 0 < j) :
+    ¬ ∃ k : ℝ, j*(a^2-2*t) = k*a^2 ∧ j*(b^2-2*t) = k*b^2 := by
+  rintro ⟨k, h₁, h₂⟩
+  have hp : 0 < 2*j*t*(a-b)*(a+b) := by
+    have le : 0 < a := lt_trans hb ha
+    have hd : 0 < a-b := sub_pos.mpr ha
+    positivity
+  linarith only [hp, congrArg (· * b^2) h₁, congrArg (· * a^2) h₂]
+
+/-- At the early terminal the ratio of the two squared probabilities
+fixes the gross mass of the continuation. Even an arbitrary continuation
+with collision probability at most one leaves a positive Kraft gap. -/
+theorem anchor_mass {p w c : ℝ} (pos : 0 < p) (gold : p+p^2=1)
+    (wpos : 0 ≤ w) (cap : w ≤ p) (collision : c ≤ 1) :
+    w*(1+p^2*c) ≤ 1-p^4 := by
+  calc
+    w*(1+p^2*c) ≤ w*(1+p^2) := by
+      gcongr
+      nlinarith [mul_le_mul_of_nonneg_left collision (sq_nonneg p)]
+    _ ≤ p*(1+p^2) := by gcongr
+    _ = 1-p^4 := by
+      linear_combination (p^2 + 1) * gold
+
+/-- KR6 on the actual rooted address law. Even without the work type
+or the common offset, a noninitial departure has factor below 3/4. -/
+theorem departure {p m : ℝ} (pos : 0 < p) (gold : p+p^2=1)
+    (lo : 1/4 < m) (hi : m ≤ p^2) :
+    1-m < 3/4 ∧ m/p < 3/4 := by
+  constructor
+  · linarith
+  · rw [div_lt_iff₀ pos]
+    have hp : p < 3/4 := by nlinarith
+    nlinarith
+
+/-- Summation over a hidden fiber cannot undo a common pathwise loss. -/
+theorem fiber_bound {α : Type} [Fintype α] {a b : α → ℝ}
+    (cap : ∀ x, a x ≤ (3/4 : ℝ)^8 * b x) (total : 0 < ∑ x, b x) :
+    (∑ x, a x) / (∑ x, b x) < 1/8 := by
+  rw [div_lt_iff₀ total]
+  have h := Finset.sum_le_sum (s := Finset.univ) (fun x _ => cap x)
+  rw [← Finset.mul_sum] at h
+  linarith
+
+end LatePort
 end D0VerifiableArchive
