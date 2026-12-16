@@ -68,10 +68,22 @@ existing forbidden output 11 on multiple continuations of one bank.
 For unknown birth weights, the same detector must also catch a deliberate
 error on each Spin input. Only reached inputs require norm preservation.
 
+**Which result applies to the physical device?** Start from the assumption
+you can justify on the actual history.
+
+| Available input | What can be substituted into the source calculation |
+| --- | --- |
+| One forbidden output and one unknown rotation inside a single block | [LB18–24](02_REGISTRY/research/D0_GR_ONE_FORBIDDEN_OUTPUT_RU.md) force the golden angle with canonical births in the common KR frame. If detector sensitivity can vary separately, the full action can decrease when the detector becomes less sensitive, even at equal heat. |
+| A minimum of expected clean path length | [LB1–9](02_REGISTRY/research/D0_GR_WHOLE_WORD_COST_RU.md) handle fixed schedules. [LB10–17](02_REGISTRY/research/D0_GR_LATE_POINTER_RU.md) allow the extra call after 0 when the pointer is born just before copying. The physical choice principle remains open. |
+| Responses can depend on history | [LA1–17](02_REGISTRY/research/D0_GR_FUTURE_RANK_RU.md) bound the error using consistency of three outcomes or stability at the least rank of future profiles. |
+
+Each route retains the costs of the actual clock and the independent equations
+in [conditions C and D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
+
 **How can I check this chain?** Run `python3 -B tools/gr_team.py --jobs 5`
 from the repository root to see which obligations are ready for review.
 The [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise)
-explains how to reproduce twelve checks on one Git revision and send a separate
+explains how to reproduce seventeen checks on one Git revision and send a separate
 set of questions for independent review. A passing check leaves the physical
 hypotheses above in force.
 
