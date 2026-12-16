@@ -195736,3 +195736,9 @@ KM1–9 recover the source before wrap for an active quotient carrying the undec
 [KN1–13](D0_GR_ELEMENTARY_CLOCK_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_elementary_clock.py)
 
 KN1–13 split the active and passive clock stages. Testing the original passive inclusion before moving back leaves the entire RAW determinant plus separate reverse terms. Unchanged reverse dynamics drop out of every comparison. One real forbidden output selects two shared forward angle types. The physical cut, shared mechanism and normalized sewing in KN11 are conditional. GR_closed=false.
+
+### 7ic.76. Retained reports bound scalar sewing on open histories
+
+[KO1–13](D0_GR_RETAINED_CAPACITY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_retained_capacity.py)
+
+KO1–13 rule out direct amplitude use of conditional path masses with bounded scalar frames on histories with an increasing number of retained absolute reports. An open realization with growing outgoing credit preserves the full source on matched switches. The first birth separates that rule from one credit per elementary boundary. The physical frame and cut are unresolved. GR_closed=false.
