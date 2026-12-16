@@ -31,45 +31,40 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-**Can the price recover the field equations?** For the coherent history
-with separate returns, [KD7–14](02_REGISTRY/research/D0_GR_COMMON_RESPONSE_RU.md#4-строгая-граница-для-переноса)
-compare two changes of the same experiment. Vary the physical field in
-all copies together, then keep the independent responses of each copy.
-If a positive fraction of their total absolute sensitivity survives the
-common change, the source transfers under the stated error bounds.
-When that fraction vanishes, a scalar calibration can fail even if
-every copy responds.
+**Which question does the clock still have to answer?** The same paid
+paths can give different field responses depending on where the verifier
+tests the record. Choose the result that matches the experiment.
 
-[KE1–15](02_REGISTRY/research/D0_GR_ZERO_ACTION_RU.md) give a test case.
-A local change of the coframe leaves the action density zero and violates
-the connection equation. A growing family of binary codes misses the
-violation in second-order units. It preserves the signs of the paths and
-the prices counted between endpoints, yet assigns those prices to different
-paths. The example uses a different return rule from the fixed RAW clock.
+| What does the experiment allow? | What follows, and where it stops |
+|---|---|
+| A separate return phase | [KN1–13](02_REGISTRY/research/D0_GR_ELEMENTARY_CLOCK_RU.md) retain the RAW determinant by testing passive inclusion before the return. A fixed return program cancels from the comparison. The forbidden record `11` fixes both forward angles if each type shares one rule. KN11 leaves the physical normalization open. |
+| The clock tracks whether `10` has occurred and retains the full record | [KM1–9](02_REGISTRY/research/D0_GR_FIRST_HIT_ACTION_RU.md) use the unresolved question as the cut and recover the source in the κ limit independently of the recovery operation. Testing whether the two answers differ can erase the response on the same paths. This cut differs from RAW R6. |
+| Each report is sealed immediately | [KK1–9](02_REGISTRY/research/D0_GR_HISTORY_OBSTRUCTION_RU.md) compare two prices on one program. For one price, every scalar calibration and right inverse fails if past inputs stay independent of present fields. [KL1–9](02_REGISTRY/research/D0_GR_STATIONARY_RECOVERY_RU.md) change one recovery operation and recover all 42 equations for both prices in the κ limit. The new solution is a stationary saddle. |
+| Reports can be recovered together before sealing | [KG1–15](02_REGISTRY/research/D0_GR_CORRELATED_SOURCE_RU.md) preserve a common response even with correlated return costs. Both predicates must be allowed and every comparison must use the same positive return weights. |
 
-[KG1–15](02_REGISTRY/research/D0_GR_CORRELATED_SOURCE_RU.md) give a way to
-retain a common response even when the return price couples all addresses.
-It requires two allowed predicates, the same positive return row for all
-comparisons, and joint recovery before sealing. A task that seals each report
-immediately still needs its own proof. For a positive transfer on the full
-memory, check [KF1–14](02_REGISTRY/research/D0_GR_POSITIVE_STABILITY_RU.md)
-before assuming that a stable clock has a unitary spin sector.
+**Check the price model.** [KH](02_REGISTRY/research/D0_GR_INTEGER_EXECUTION_RU.md)
+uses one path per transition and a parity condition on the clock.
+[KI](02_REGISTRY/research/D0_GR_COMPLETE_PATH_CODES_RU.md) and
+[KJ](02_REGISTRY/research/D0_GR_ORDERED_HISTORY_SOURCE_RU.md) allow multiple
+paid paths with ordered memory and normalize each sector separately.
+[KF1–14](02_REGISTRY/research/D0_GR_POSITIVE_STABILITY_RU.md)
+limit when a stable positive transfer on the full memory can support a
+unitary spin sector.
 
-**When reports are sealed one at a time**, check what fixes the return.
-[KH](02_REGISTRY/research/D0_GR_INTEGER_EXECUTION_RU.md) treats one path
-per transition. [KI](02_REGISTRY/research/D0_GR_COMPLETE_PATH_CODES_RU.md)
-and [KJ](02_REGISTRY/research/D0_GR_ORDERED_HISTORY_SOURCE_RU.md) allow
-multiple paid paths with ordered memory. Under their normalization,
-[KK1–9](02_REGISTRY/research/D0_GR_HISTORY_OBSTRUCTION_RU.md) exhibit two
-laws on the same program. One transfers the source. For the other, the
-error stays positive for every scalar calibration and right inverse that
-keeps past inputs independent of today's fields. The second law changes
-the passive return. Its physical admissibility remains open.
+**Test the field response.** [KD7–14](02_REGISTRY/research/D0_GR_COMMON_RESPONSE_RU.md#4-строгая-граница-для-переноса)
+give a transfer bound when a common field change retains a positive fraction
+of the total absolute sensitivity of the individual copies.
+[KE1–15](02_REGISTRY/research/D0_GR_ZERO_ACTION_RU.md) show how reassigning
+the same prices between paths can hide a violated connection equation
+under a different return rule.
 
-**Open step.** Derive how [Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330-why-an-action-exists-at-all-the-statistical-sum-over-histories)
-assigns work to each ordered path on the admitted history, or bound the
-resulting source error after calibration. The [research map in Russian](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#где-требуется-физический-вывод)
-connects the available tests to their assumptions.
+**Next proof.** Derive the physical cut and the normalized
+[Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330-why-an-action-exists-at-all-the-statistical-sum-over-histories)
+price on the same admitted history, or bound the full source error at
+the actual gain. Keep the independent equations for preparation and control.
+
+<details>
+<summary>Earlier tests by available input</summary>
 
 | Which input is available? | Where to start |
 |---|---|
@@ -82,7 +77,10 @@ connects the available tests to their assumptions.
 | A common positive pairing of the two boundary tests | [JW16](02_REGISTRY/research/D0_GR_CYLINDER_SOURCE_RU.md#что-остаётся-от-равенства-при-фиксированных-адресах) checks that normalization preserves the physical addresses. |
 | A measurement with an actual classical record | [JU](02_REGISTRY/research/D0_GR_SINGLE_SIGN_SOURCE_RU.md) uses one report. [JV](02_REGISTRY/research/D0_GR_INTEGER_CLOCK_RU.md) changes the program to use integer path costs. |
 
-Reproduce the coherent example and locate its price assumption from the repository root.
+</details>
+
+<details>
+<summary>Reproduce the price and response checks from the repository root</summary>
 
 ```sh
 dir=02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15
@@ -96,10 +94,20 @@ python3 -OB -W error "$dir/check_common_response.py"
 python3 -OB -W error "$dir/check_zero_action.py"
 python3 -OB -W error "$dir/check_positive_stability.py"
 python3 -OB -W error "$dir/check_correlated_source.py"
+python3 -OB -W error "$dir/check_integer_execution.py"
 (cd 03_FORMALIZATION && lake env lean -DwarningAsError=true "../$dir/D0PriceSpread.lean")
+dir=02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16
+python3 -OB -W error "$dir/check_complete_path_codes.py"
+python3 -OB -W error "$dir/check_ordered_history_source.py"
+python3 -OB -W error "$dir/check_history_obstruction.py"
+python3 -OB -W error "$dir/check_stationary_recovery.py"
+python3 -OB -W error "$dir/check_first_hit_action.py"
+python3 -OB -W error "$dir/check_elementary_clock.py"
 python3 -B tools/research_find.py --citations KE15 --to KD14
 python3 -B tools/research_find.py --citations JX8 --to JX5
 ```
+
+</details>
 
 <details>
 <summary>How the source enters the return term and where alternative readings differ</summary>
