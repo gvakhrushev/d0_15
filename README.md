@@ -63,11 +63,15 @@ preserved norm if the same signed contractions act in the tests and the
 paid history. This removes both open feedback errors in the bound above.
 The physical availability of those tests and the remaining heat, return
 and field estimates still require verification.
+[KZ1–10](02_REGISTRY/research/D0_GR_SINGLE_INVALID_SECTOR_RU.md) use the
+existing forbidden output 11 on multiple continuations of one bank.
+For unknown birth weights, the same detector must also catch a deliberate
+error on each Spin input. Only reached inputs require norm preservation.
 
 **How can I check this chain?** Run `python3 -B tools/gr_team.py --jobs 5`
 from the repository root to see which obligations are ready for review.
 The [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise)
-explains how to reproduce eleven checks on one Git revision and send a separate
+explains how to reproduce twelve checks on one Git revision and send a separate
 set of questions for independent review. A passing check leaves the physical
 hypotheses above in force.
 

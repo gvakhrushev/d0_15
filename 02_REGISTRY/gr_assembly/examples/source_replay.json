@@ -175,6 +175,23 @@
       "priority": 9,
       "argument": "02_REGISTRY/research/D0_GR_PAID_RESET_RU.md",
       "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_paid_reset.py"
+    },
+    {
+      "id": "KZ",
+      "question": "Does a single forbidden detector sector suffice across multiple nominally valid continuations?",
+      "role": "verification",
+      "key": "replay-single_invalid_sector",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [
+        "KY"
+      ],
+      "paths": [],
+      "cost": 1,
+      "priority": 9,
+      "argument": "02_REGISTRY/research/D0_GR_SINGLE_INVALID_SECTOR_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_single_invalid_sector.py"
     }
   ]
 }
