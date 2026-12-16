@@ -68,6 +68,28 @@ includes the native execution domain. External dependencies require the normal
 project environment. A temporary directory provides file separation, **no
 security isolation**. Planning and certificate replay run locally.
 
+### Replaying the terminal arguments
+
+The [terminal plan](examples/terminal_replay.json) covers LB25–70. Run it from
+a clean checkout with NumPy, SymPy and the locally built project dependencies.
+
+~~~sh
+python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/terminal_replay.json --jobs 5 --replay --state /tmp/d0-terminal-report.json
+~~~
+
+The ten Python checks and four standalone Lean files come from the same revision.
+For Lean, install the pinned toolchain and use the package revisions in the Lake
+manifest. The runner reads the local cache or the primary checkout cache. It
+does not fetch packages or rebuild them. It requires sandbox-exec on macOS or
+bubblewrap on Linux. Use trusted sources and trusted build products only.
+
+The supported files use ordinary one-line imports of Init, Std or Mathlib and
+simple theorem or lemma names, with at most one namespace. The runner appends
+an axiom query per declaration, checks its name and position in the Lean output
+and records the full result under `axioms`. It allows only `propext`,
+`Classical.choice` and `Quot.sound`. This check covers the named proofs.
+The connection to the physical task still requires review of the linked arguments.
+
 ### Optional review of a mathematical question
 
 Use a separate plan for independent proof, map or falsification questions.

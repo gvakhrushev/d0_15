@@ -110,6 +110,87 @@ class Routes(TestCase):
             self.assertFalse(t.replayable(dict(row, **patch_)))
 
 
+class LeanReplay(TestCase):
+    row = dict(role="verification", paths=[], check=str(t.CAPSULE / "2026-12-16/D0PaidReset.lean"))
+    head = "a" * 40
+
+    def test_iso_day_inside_capsule(self):
+        for day, valid in (("2028-02-29", True), ("2026-02-29", False), ("20261216", False),
+                           ("2026-2-09", False), ("x/2026-12-17", False)):
+            path = str(t.CAPSULE / day / "D0Other.lean")
+            self.assertEqual(t.replayable(dict(self.row, check=path)), valid)
+
+    @staticmethod
+    def message(n, text):
+        return json.dumps(dict(severity="information", data=text, pos=dict(line=n))).encode()+b"\n"
+
+    def test_complete_axiom_reports(self):
+        source = b"import Std\nnamespace D0X\ntheorem a : True := by trivial\nlemma b : True := a\nend D0X"
+        program, expected = t.lean_queries(source)
+        self.assertEqual(program, source+b"\n#print axioms D0X.a\n#print axioms D0X.b\n")
+        a = self.message(6, "'D0X.a' does not depend on any axioms")
+        b = self.message(7, "'D0X.b' depends on axioms: [propext, Quot.sound]")
+        self.assertEqual(t.lean_audit(b+a, expected), {"D0X.a": [], "D0X.b": ["Quot.sound", "propext"]})
+        bad = self.message(3, "'D0X.a' depends on axioms: [Lean.trustCompiler]")
+        native = self.message(6, "'D0X.a' depends on axioms: [D0X.a._native.native_decide.ax_1_1]")
+        for report in (b"", a, native+b, b+a+a, b+b, a+b"{}\n", b+b"not JSON", b+b"\xff",
+                       bad+self.message(4, "'D0X.a' does not depend on any axioms")*12+a+b):
+            with self.subTest(report=report[:100]), self.assertRaises(ValueError):
+                t.lean_audit(report, expected)
+
+    def test_reject_before_reading_blobs(self):
+        self.assertTrue(t.replayable(self.row))
+        with patch.object(t, "git") as git:
+            for arg in (dict(role="proof"), dict(paths=["out"]), dict(check="D0Other.lean"),
+                        dict(check=self.row["check"].replace("/D0", "/../D0")),
+                        dict(check=self.row["check"].replace("D0", "D0--"))):
+                self.assertFalse(t.replay(dict(self.row, **arg), self.head)["ok"])
+            self.assertFalse(t.replay(self.row, "--help")["ok"])
+            git.assert_not_called()
+
+    def test_reject_unsupported_sources(self):
+        for source in (b"import D0.Foundation.ProspectiveExecution", b"import Std\nimport Lean",
+                       b"import/-note-/ Lake", b"import Mathlib Bad", b"import Mathlib\n#eval 1",
+                       b"theorem bad : False := by sorry", b"set_option warningAsError false",
+                       b"example : False := by admit", b"axiom bad : False", b"import Std\n",
+                       b"import Std\n/-\ntheorem trivial : True := by trivial\n-/",
+                       b"import Std\nprivate theorem x : True := trivial", b"import Std\ntheorem \xff"):
+            with self.subTest(source=source), patch.object(t, "git", return_value=source), \
+                    patch.object(t.subprocess, "run") as run:
+                self.assertFalse(t.replay(self.row, self.head)["ok"])
+                run.assert_not_called()
+
+    def test_pinned_blob_and_fixed_command(self):
+        for header in (b"import Mathlib.Tactic.Ring", b"import Std", b"import Init.Data.Nat.Basic"):
+            source = header + b"\ntheorem good : True := by trivial\n"
+            with patch.object(t, "git", side_effect=[source, "leanprover/lean4:v4.30.0"]) as git, \
+                    patch.object(t, "lean_paths", return_value="/trusted") as paths, \
+                    patch.object(t.subprocess, "run") as run:
+                msg = self.message(4, "'good' does not depend on any axioms")
+                run.return_value = t.subprocess.CompletedProcess([], 0, msg)
+                result = t.replay(dict(self.row, command="bad"), self.head)
+                self.assertTrue(result["ok"])
+                self.assertEqual(result["axioms"], {"good": []})
+                git.assert_any_call("cat-file", "blob", self.head + ":" + self.row["check"], raw=True)
+                cmd, kwargs = run.call_args.args[0], run.call_args.kwargs
+                self.assertIn("-DwarningAsError=true", cmd)
+                self.assertIn("-j1", cmd)
+                self.assertNotIn("bad", cmd)
+                self.assertEqual(cmd[-1], "--stdin")
+                self.assertIn("--json", cmd)
+                self.assertEqual(kwargs["input"], source+b"\n#print axioms good\n")
+                self.assertEqual(paths.called, b"Mathlib" in header)
+                self.assertEqual(kwargs["env"]["LEAN_PATH"], "/trusted" if paths.called else "")
+                self.assertTrue(cmd[0].endswith(("sandbox-exec", "bwrap")))
+
+    def test_missing_or_mismatched_cache(self):
+        manifest = json.dumps(dict(packages=[dict(name="mathlib", rev=self.head)]))
+        with patch.object(t, "git", side_effect=[manifest, "b" * 40]), \
+                patch.object(t.Path, "is_dir", return_value=True), patch.object(t.Path, "exists", return_value=True):
+            with self.assertRaisesRegex(ValueError, "cached revision"):
+                t.lean_paths(self.head)
+
+
 class Consultation(TestCase):
     url = "https://example.test/v1/chat/completions"
     row = dict(id="x", question="Prove or disprove.", role="proof",
