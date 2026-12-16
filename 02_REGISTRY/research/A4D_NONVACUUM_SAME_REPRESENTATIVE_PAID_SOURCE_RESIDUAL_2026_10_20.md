@@ -195742,3 +195742,9 @@ KN1–13 split the active and passive clock stages. Testing the original passive
 [KO1–13](D0_GR_RETAINED_CAPACITY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_retained_capacity.py)
 
 KO1–13 rule out direct amplitude use of conditional path masses with bounded scalar frames on histories with an increasing number of retained absolute reports. An open realization with growing outgoing credit preserves the full source on matched switches. The first birth separates that rule from one credit per elementary boundary. The physical frame and cut are unresolved. GR_closed=false.
+
+### 7ic.77. The source of first disagreement and a bound independent of hidden dynamics
+
+[KP1–12](D0_GR_RECORD_EQUALITY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_record_equality.py)
+
+KP1–12 compute the full feedback term on the pending comparison of two jointly registered records. The multiplicity of sharply retained equal prefixes controls the entire heat error for arbitrary hidden dynamics under the comparison budget. The physical identification of the normalized paid tick and active cut remains open. GR_closed=false.
