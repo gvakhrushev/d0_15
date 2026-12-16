@@ -31,16 +31,32 @@ equations and recovery in the reverse direction also need proof.
 
 ### Main integration and the next proof stage
 
-**Which question does the clock still have to answer?** The same paid
-paths can give different field responses depending on where the verifier
-tests the record. Choose the result that matches the experiment.
+**Can the paid paths carry the entire record?** [KO1–13](02_REGISTRY/research/D0_GR_RETAINED_CAPACITY_RU.md)
+test path masses as amplitudes with one starting address, one output
+address per path and bounded endpoint factors. As the record grows, the
+total variation distance from the required distribution approaches one.
+
+[KQ1–14](02_REGISTRY/research/D0_GR_CYLINDER_CLOCK_RU.md) construct the
+open clock step and its adjoint using three coherent cylinder letters per
+command. For compatible switches the change in the full price equals the
+change in the feedback term. Physical access to the input state and
+preparation of the memory still need proof.
 
 | What does the experiment allow? | What follows, and where it stops |
 |---|---|
-| A separate return phase | [KN1–13](02_REGISTRY/research/D0_GR_ELEMENTARY_CLOCK_RU.md) retain the RAW determinant by testing passive inclusion before the return. A fixed return program cancels from the comparison. The forbidden record `11` fixes both forward angles if each type shares one rule. KN11 leaves the physical normalization open. |
-| The clock tracks whether `10` has occurred and retains the full record | [KM1–9](02_REGISTRY/research/D0_GR_FIRST_HIT_ACTION_RU.md) use the unresolved question as the cut and recover the source in the κ limit independently of the recovery operation. Testing whether the two answers differ can erase the response on the same paths. This cut differs from RAW R6. |
+| Compare two records until their first difference | [KP1–12](02_REGISTRY/research/D0_GR_RECORD_EQUALITY_RU.md) bound the full source error when each pair is registered jointly and matching prefixes remain independently readable. Before the last pair, registering the left answer first reverses the right response when both probabilities are below ½. |
+| A separate return phase | [KN1–13](02_REGISTRY/research/D0_GR_ELEMENTARY_CLOCK_RU.md) retain the RAW determinant by testing passive inclusion before the return. A fixed return program cancels from the comparison. KN11 leaves the physical normalization open. |
+| Track the first `10` while retaining every report | [KM1–9](02_REGISTRY/research/D0_GR_FIRST_HIT_ACTION_RU.md) recover the source in the κ limit independently of the recovery operation. The cut follows the unresolved question and differs from RAW R6. |
 | Each report is sealed immediately | [KK1–9](02_REGISTRY/research/D0_GR_HISTORY_OBSTRUCTION_RU.md) compare two prices on one program. For one price, every scalar calibration and right inverse fails if past inputs stay independent of present fields. [KL1–9](02_REGISTRY/research/D0_GR_STATIONARY_RECOVERY_RU.md) change one recovery operation and recover all 42 equations for both prices in the κ limit. The new solution is a stationary saddle. |
 | Reports can be recovered together before sealing | [KG1–15](02_REGISTRY/research/D0_GR_CORRELATED_SOURCE_RU.md) preserve a common response even with correlated return costs. Both predicates must be allowed and every comparison must use the same positive return weights. |
+
+**Next proof.** Derive the active cut and the normalized
+[Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330-why-an-action-exists-at-all-the-statistical-sum-over-histories)
+price on the same admitted history, or bound the full source error at
+the actual gain. Keep the independent equations for preparation and control.
+
+<details>
+<summary>Other price models and tests of the field response</summary>
 
 **Check the price model.** [KH](02_REGISTRY/research/D0_GR_INTEGER_EXECUTION_RU.md)
 uses one path per transition and a parity condition on the clock.
@@ -58,10 +74,7 @@ of the total absolute sensitivity of the individual copies.
 the same prices between paths can hide a violated connection equation
 under a different return rule.
 
-**Next proof.** Derive the physical cut and the normalized
-[Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330-why-an-action-exists-at-all-the-statistical-sum-over-histories)
-price on the same admitted history, or bound the full source error at
-the actual gain. Keep the independent equations for preparation and control.
+</details>
 
 <details>
 <summary>Earlier tests by available input</summary>
@@ -103,6 +116,9 @@ python3 -OB -W error "$dir/check_history_obstruction.py"
 python3 -OB -W error "$dir/check_stationary_recovery.py"
 python3 -OB -W error "$dir/check_first_hit_action.py"
 python3 -OB -W error "$dir/check_elementary_clock.py"
+python3 -OB -W error "$dir/check_retained_capacity.py"
+python3 -OB -W error "$dir/check_record_equality.py"
+python3 -OB -W error "$dir/check_cylinder_transfer.py"
 python3 -B tools/research_find.py --citations KE15 --to KD14
 python3 -B tools/research_find.py --citations JX8 --to JX5
 ```
