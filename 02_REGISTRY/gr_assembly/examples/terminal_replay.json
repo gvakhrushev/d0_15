@@ -211,6 +211,36 @@
       "priority": 1,
       "argument": "02_REGISTRY/research/D0_GR_SIMPLEX_SOURCE_RU.md",
       "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0SimplexSource.lean"
+    },
+    {
+      "id": "LB-order",
+      "question": "Do all tested contractions and balanced comparisons agree on the whole cut, and does an address-dependent charge break cancellation?",
+      "role": "verification",
+      "key": "replay-return_universality",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_RETURN_UNIVERSALITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_return_universality.py"
+    },
+    {
+      "id": "LB-flag-lean",
+      "question": "Does the same conditional charge on disjoint triples give a rank-independent bound for the sum of all mixed entries?",
+      "role": "verification",
+      "key": "replay-D0SingleFlag",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 1,
+      "argument": "02_REGISTRY/research/D0_GR_RETURN_UNIVERSALITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0SingleFlag.lean"
     }
   ]
 }

@@ -70,14 +70,14 @@ security isolation**. Planning and certificate replay run locally.
 
 ### Replaying the terminal arguments
 
-The [terminal plan](examples/terminal_replay.json) covers LB25–70. Run it from
+The [terminal plan](examples/terminal_replay.json) covers LB25–81. Run it from
 a clean checkout with NumPy, SymPy and the locally built project dependencies.
 
 ~~~sh
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/terminal_replay.json --jobs 5 --replay --state /tmp/d0-terminal-report.json
 ~~~
 
-The ten Python checks and four standalone Lean files come from the same revision.
+The eleven Python checks and five standalone Lean files come from the same revision.
 For Lean, install the pinned toolchain and use the package revisions in the Lake
 manifest. The runner reads the local cache or the primary checkout cache. It
 does not fetch packages or rebuild them. It requires sandbox-exec on macOS or
