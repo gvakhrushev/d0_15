@@ -195862,3 +195862,9 @@ At the original KR12 matched switches every natural price of the transported pai
 [LB82–91](D0_GR_HISTORY_RATE_RU.md) · [exact history counts](sources/d0_gr_2026-11-18/followups/2026-12-16/check_history_rate.py) · [record slope](sources/d0_gr_2026-11-18/followups/2026-12-16/D0HistoryRate.lean) · [joint slope](sources/d0_gr_2026-11-18/followups/2026-12-16/D0PortRate.lean)
 
 At unchanged KR5 weights on LB46, contracting the positive path sum at fixed report frequencies yields a strictly increasing rate. Retaining the jointly transportable port frequency reverses its derivative. The full positive prefix marginal and the physical port marginal cannot both be imposed on a classical lift. LB90–91 transfer the stationary zero for either orientation under a common section and an effective full residual bound with the actual gains. This does not transfer minima. Physical identification of the complete action, admission and the residual bound remain open. GR_closed=false.
+
+### 7ic.97. Faithful order memory on the original golden cylinders
+
+[LB92–101](D0_GR_GOLDEN_MEMORY_RU.md) · [shifts, witnesses and finite towers](sources/d0_gr_2026-11-18/followups/2026-12-16/check_memory_descent.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0MemoryDescent.lean)
+
+Regular orbits inside the original R2 wires carry the full coefficient algebra without a separate uniform state. The reached determinant is unchanged. All exceptional words are retained in both Hodge degrees and LB101 controls the resulting contribution to CP13 at the real gain and lift cost. Admitting these operations at their actual work and clock, selecting the physical task and cut, and controlling the other terms in the complete variation remain open. GR_closed=false.
