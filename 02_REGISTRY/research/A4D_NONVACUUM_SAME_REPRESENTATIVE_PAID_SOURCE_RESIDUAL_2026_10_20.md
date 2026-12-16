@@ -195778,3 +195778,9 @@ KT1–20 distinguish immediate storage from unitary closure at the actual mixed 
 [KU1–22](D0_GR_ACTIVE_CUT_SELECTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_active_cut_selection.py)
 
 KU1–22 solve the extra cut equations at mixed exits of KT with fixed surplus dimensions. Both preservation and loss of the entire feedback source occur at one rank, with unchanged U and the same tests from the prepared root. If surplus inputs can instead be removed in temporal order, all minimizing cuts have the generated price under the stated incidence conditions. The estimate includes the full heat and specifies where a change of the apparatus or independent physical inputs prevents that reduction. GR_closed=false.
+
+### 7ic.83. Recovering the feedback determinant from the ordered terminal effects
+
+[KV1–13](D0_GR_FUTURE_NORM_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_future_norm.py)
+
+KV1–13 recover the exact open determinant on generated inputs from the terminal effects of the same ordered history, up to a common invertible input frame. They prove a sufficient zero-duration condition for gluing on the reached states, exhibit the failure of total normalization and bound the lifted full source on KT. This does not derive the actual terminal law or the choice of input quotient from physical Cost minus Info. GR_closed=false.
