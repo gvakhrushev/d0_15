@@ -195880,3 +195880,9 @@ For the KR5 tree, a strong response on a prepared input and pure births fix the 
 [LB133–143](D0_GR_LOCAL_COMPLETION_RU.md) · [finite and differential checks](sources/d0_gr_2026-11-18/followups/2026-12-17/check_local_completion.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-17/D0LocalCompletion.lean)
 
 A single paid comparison within the current conditional sectors suffices for a quantitative bound on the full source defect, even with simultaneous zero overlaps. The bound keeps the old variation, actual gain, full independent rows and changes of the remaining price. Physical admission and the comparison inequality LB135 remain to be established. First variation alone cannot imply this inequality. GR_closed=false.
+
+### 7ic.100. Source on all retained inputs of a fresh bank
+
+[LB144–160](D0_GR_WHOLE_CUT_RU.md) · [routed KA](sources/d0_gr_2026-11-18/followups/2026-12-17/check_port_cut.py) · [full tree](sources/d0_gr_2026-11-18/followups/2026-12-17/check_whole_cut.py)
+
+On an open KT tree, AD2 transports arbitrary old inputs. Holding live outputs and testing fresh births on the entire retained space yield a scalar termination effect at each mixed vertex, with its actual rank in the gain. A separate stationary-cut criterion propagates over adjacent extra subspaces and fails without birth compatibility. The active support of the physical task, valuation and normalized residual LB151 still require justification. GR_closed=false.
