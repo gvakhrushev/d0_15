@@ -195808,3 +195808,27 @@ A common table of signed contractions, one norm-saturating programme with full S
 [KZ1–10](D0_GR_SINGLE_INVALID_SECTOR_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_single_invalid_sector.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0SingleSector.lean)
 
 KZ derives the full letter isometries of KY from KS6 on reached Spin inputs and uses the original invalid 11 sector across a finite family of nominally correct continuations. For canonical paid R2 births the common forbidden sector suffices. For unknown births one additional detectable error on the same detector per basis input excludes all 32-step resonances. This removes the need for intermediate reset readouts in KY. The common normalized physical table, admissible continuations, negative control where needed, all costs, and the remaining source estimates retain their hypotheses. GR_closed=false.
+
+### 7ic.88. Conditional bank price without a common paid letter table
+
+[LA1–17](D0_GR_FUTURE_RANK_RU.md) · [triads](sources/d0_gr_2026-11-18/followups/2026-12-16/check_ternary_bounds.py) · [rank](sources/d0_gr_2026-11-18/followups/2026-12-16/check_future_rank.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0FutureRank.lean)
+
+For arbitrary dependence on history, LA7 bounds each actual response using finite consistency of three labelled outcomes and two endpoint controls. Independently, under stable endpoint answers with tolerance ε the least real rank of future profiles is d² and at this rank the uniform error is at most √ε, sharply. LA16 replaces the two KX8 errors in KX11 directly without identifying address masses. Both routes retain the actual clock, continuation, rank, cost, admission and variation requirements. Neither finite coarse graining alone nor M1 implies the cross-execution hypotheses. GR_closed=false.
+
+### 7ic.89. Whole-word selection over arbitrary finite positive code trees
+
+[LB1–9](D0_GR_WHOLE_WORD_COST_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_whole_word_cost.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0WholeWordCost.lean)
+
+Under a common KR9 frame, two-type canonical births and feasible replacements, the minimum positive-path expected clean length of the entire fixed schedule forces every reached square to be golden. Each wrong activation costs at least $(1+p^2)p^9$ per expected visit including future transfers. A terminal advantage requires the LB8 budget. The minimum value itself is constant across fields on a common layout, so it cannot replace the full master action. The choice principle and its physical application remain open. GR_closed=false.
+
+### 7ic.90. Late pointer birth and a paid stopping decision
+
+[LB10–17](D0_GR_LATE_POINTER_RU.md) · [literal replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_late_pointer.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0LatePointer.lean)
+
+With the pointer born just before copying, the actual one-call stopping asymmetry of KX7 admits a uniform golden continuation spread below p before that birth. LB15 proves positive regret per wrong angle at h=6 with arbitrary depth, including independent forward and backward words. The two open determinant errors vanish on this schedule under the specified implementation minimum. Heat, closure, comparison and physical selection hypotheses remain. LB17 disproves an unrestricted extension to larger terminal payments. GR_closed=false.
+
+### 7ic.91. One forbidden output, arithmetic of every rotation and loss of visibility
+
+[LB18–24](D0_GR_ONE_FORBIDDEN_OUTPUT_RU.md) · [exact replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_forbidden_output.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0ForbiddenOutput.lean)
+
+With canonical births on both types, all square rotations in the KR9 class have an integer index. A single forbidden full WORK output forces coprime indices and selects G for a common angle within the actual block, without an optimization principle. If comparator visibility is free, two assignments of central signs on identical positive histories preserve the full heat trace and yield a strict action decrease on the less sensitive detector. That variation is excluded in the fixed H.1 graph. Physical uniformity or equivalent binding and the rest of C and D remain open. GR_closed=false.

@@ -12,7 +12,7 @@ For the shared 18 November GR results and the current physical-price question, s
 ## Parallel helpers for one open premise
 
 Run from the repository root. The first command plans. The second replays the
-[twelve paired arguments and Python checks](examples/source_replay.json) on the
+[seventeen paired arguments and Python checks](examples/source_replay.json) on the
 current commit with up to five workers. Use a new filename for each run.
 
 ```sh
@@ -46,7 +46,14 @@ graph. The KX review follows KV and KW so that the reviewer can check the
 transfer of the determinant and the counterexample to selection by rankings first.
 KY also consumes the KV determinant calculation. Its checks can run even if the
 ordinal comparison branch fails. KZ then checks which assumptions of KY can
-be recovered from the existing detector. A proof, map, falsification or integration role is a proposed assignment
+be recovered from the existing detector. LA tests two independent ways to
+handle history-dependent responses. LB-word checks the positive tree cost.
+LB-stop then checks the one-call stopping rule. LB-zero uses the same ring
+arithmetic to test the single-block selection argument and its failure when
+visibility is free. Its independent mathematical argument uses no minimum
+of path length.
+
+A proof, map, falsification or integration role is a proposed assignment
 for a human or agent. The lead still checks live ownership and applies the
 repository's dispatch rules. Use the proposal's paths only after that check.
 

@@ -192,6 +192,89 @@
       "priority": 9,
       "argument": "02_REGISTRY/research/D0_GR_SINGLE_INVALID_SECTOR_RU.md",
       "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_single_invalid_sector.py"
+    },
+    {
+      "id": "LA-triads",
+      "question": "Can three labelled outcomes fix the response with arbitrary memory?",
+      "role": "verification",
+      "key": "replay-ternary_bounds",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 8,
+      "argument": "02_REGISTRY/research/D0_GR_FUTURE_RANK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_ternary_bounds.py"
+    },
+    {
+      "id": "LA-rank",
+      "question": "Which stability bound survives at the least rank of future profiles?",
+      "role": "verification",
+      "key": "replay-future_rank",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 8,
+      "argument": "02_REGISTRY/research/D0_GR_FUTURE_RANK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_future_rank.py"
+    },
+    {
+      "id": "LB-word",
+      "question": "How much can a change of the future route save at fixed length?",
+      "role": "verification",
+      "key": "replay-whole_word_cost",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [
+        "KR"
+      ],
+      "paths": [],
+      "cost": 1,
+      "priority": 9,
+      "argument": "02_REGISTRY/research/D0_GR_WHOLE_WORD_COST_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_whole_word_cost.py"
+    },
+    {
+      "id": "LB-stop",
+      "question": "Does a real stopping charge preserve the chosen rotation with independent preparations?",
+      "role": "verification",
+      "key": "replay-late_pointer",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [
+        "LB-word",
+        "KT"
+      ],
+      "paths": [],
+      "cost": 1,
+      "priority": 10,
+      "argument": "02_REGISTRY/research/D0_GR_LATE_POINTER_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_late_pointer.py"
+    },
+    {
+      "id": "LB-zero",
+      "question": "Which angles admit a forbidden output and what does the full action select if visibility is free?",
+      "role": "verification",
+      "key": "replay-forbidden_output",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [
+        "LB-word",
+        "KV"
+      ],
+      "paths": [],
+      "cost": 1,
+      "priority": 11,
+      "argument": "02_REGISTRY/research/D0_GR_ONE_FORBIDDEN_OUTPUT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_forbidden_output.py"
     }
   ]
 }
