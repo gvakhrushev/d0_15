@@ -14,6 +14,9 @@ For the shared 18 November GR results and the current physical-price question, s
 Run from the repository root. The first command plans. The second replays the
 [seventeen paired arguments and Python checks](examples/source_replay.json) on the
 current commit with up to five workers. Use a new filename for each run.
+The KW calculation imports NumPy. Check that the interpreter used for replay
+can load it with `python3 -E -B -c 'import numpy'`. A failed prerequisite
+blocks dependent checks and leaves independent calculations running.
 
 ```sh
 python3 -B tools/gr_team.py --jobs 5
