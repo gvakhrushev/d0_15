@@ -195766,3 +195766,9 @@ KR1–12 remove the extra counter and preserve earlier prices under right extens
 [KS1–14](D0_GR_DEADLINE_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_deadline_source.py)
 
 KS1–14 derive the relative credit on reached rooted addresses under deadline saturation. Independently, the two Book II identities on the unresolved first-hit cut and the actual exhaustive prefix probabilities fix J. Full thermal source errors vanish on the signed basis of the repeatable chart even if every hidden column changes, or on the original axes under the proved rooted tail bound. Physical identification of that cut and output with the paid tick remains open. GR_closed=false.
+
+### 7ic.81. Mixed terminal outputs of a single call and the full source on a stopped tree
+
+[KT1–20](D0_GR_ABSORBING_RECORD_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_absorbing_record.py)
+
+KT1–20 distinguish immediate storage from unitary closure at the actual mixed final call. On the generated command inputs, the latter only removes a root-rank term from the open stopping Gram. The resulting error and all heat terms vanish relative to the true gain on the stated complete comparisons even with independent banks per registered prefix. The paid live compression and the physical scope of the cut remain open. GR_closed=false.
