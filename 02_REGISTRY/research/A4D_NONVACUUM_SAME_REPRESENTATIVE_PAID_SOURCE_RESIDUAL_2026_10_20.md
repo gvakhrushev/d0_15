@@ -195808,3 +195808,9 @@ A common table of signed contractions, one norm-saturating programme with full S
 [KZ1–10](D0_GR_SINGLE_INVALID_SECTOR_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_single_invalid_sector.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0SingleSector.lean)
 
 KZ derives the full letter isometries of KY from KS6 on reached Spin inputs and uses the original invalid 11 sector across a finite family of nominally correct continuations. For canonical paid R2 births the common forbidden sector suffices. For unknown births one additional detectable error on the same detector per basis input excludes all 32-step resonances. This removes the need for intermediate reset readouts in KY. The common normalized physical table, admissible continuations, negative control where needed, all costs, and the remaining source estimates retain their hypotheses. GR_closed=false.
+
+### 7ic.88. Conditional bank price without a common paid letter table
+
+[LA1–17](D0_GR_FUTURE_RANK_RU.md) · [triads](sources/d0_gr_2026-11-18/followups/2026-12-16/check_ternary_bounds.py) · [rank](sources/d0_gr_2026-11-18/followups/2026-12-16/check_future_rank.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0FutureRank.lean)
+
+For arbitrary dependence on history, LA7 bounds each actual response using finite consistency of three labelled outcomes and two endpoint controls. Independently, under stable endpoint answers with tolerance ε the least real rank of future profiles is d² and at this rank the uniform error is at most √ε, sharply. LA16 replaces the two KX8 errors in KX11 directly without identifying address masses. Both routes retain the actual clock, continuation, rank, cost, admission and variation requirements. Neither finite coarse graining alone nor M1 implies the cross-execution hypotheses. GR_closed=false.
