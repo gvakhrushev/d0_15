@@ -195718,3 +195718,21 @@ KJ1–5 use fixed sets of four reports with individual recovery before sealing. 
 [KK1–9](D0_GR_HISTORY_OBSTRUCTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_history_obstruction.py)
 
 KK1 controls every right inverse and scalar multiplier for decoders annihilating the independent old slots. KK2–9 exhibit a positive lower bound on the lift-weighted full residual for one of two laws on the very same words in the KJ7 model. The alternative changes the canonical passive contraction. Its physical admissibility is not established. GR_closed=false.
+
+### 7ic.73. A common stationary section for both ordered-history prices
+
+[KL1–9](D0_GR_STATIONARY_RECOVERY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_stationary_recovery.py)
+
+KL1–9 restore the full limiting source for both KK prices by one physical sign in each group. All four independent coefficients have positive margin, with unchanged AD1 and immediate sealing. The historical obstruction holds on the old section. It is not a no-go on all stationary sections. A physical choice of action and section remains open. GR_closed=false.
+
+### 7ic.74. The unresolved first hit and the complete source before clock wrap
+
+[KM1–9](D0_GR_FIRST_HIT_ACTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_first_hit_action.py)
+
+KM1–9 recover the source before wrap for an active quotient carrying the undecided first-hit question. The law of the final return and the stationary orientation of the apparatus disappear from J. On the same priced paths a different question can erase the source. The quotient differs from RAW R6. Physical selection of the cut and the price remains open. GR_closed=false.
+
+### 7ic.75. The existing forbidden output and elimination of the reverse dynamics from the source
+
+[KN1–13](D0_GR_ELEMENTARY_CLOCK_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_elementary_clock.py)
+
+KN1–13 split the active and passive clock stages. Testing the original passive inclusion before moving back leaves the entire RAW determinant plus separate reverse terms. Unchanged reverse dynamics drop out of every comparison. One real forbidden output selects two shared forward angle types. The physical cut, shared mechanism and normalized sewing in KN11 are conditional. GR_closed=false.
