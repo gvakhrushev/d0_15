@@ -195772,3 +195772,9 @@ KS1–14 derive the relative credit on reached rooted addresses under deadline s
 [KT1–20](D0_GR_ABSORBING_RECORD_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_absorbing_record.py)
 
 KT1–20 distinguish immediate storage from unitary closure at the actual mixed final call. On the generated command inputs, the latter only removes a root-rank term from the open stopping Gram. The resulting error and all heat terms vanish relative to the true gain on the stated complete comparisons even with independent banks per registered prefix. The paid live compression and the physical scope of the cut remain open. GR_closed=false.
+
+### 7ic.82. Stationary cuts on the same paid execution and the cost of unused inputs
+
+[KU1–22](D0_GR_ACTIVE_CUT_SELECTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_active_cut_selection.py)
+
+KU1–22 solve the extra cut equations at mixed exits of KT with fixed surplus dimensions. Both preservation and loss of the entire feedback source occur at one rank, with unchanged U and the same tests from the prepared root. If surplus inputs can instead be removed in temporal order, all minimizing cuts have the generated price under the stated incidence conditions. The estimate includes the full heat and specifies where a change of the apparatus or independent physical inputs prevents that reduction. GR_closed=false.
