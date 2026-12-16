@@ -195748,3 +195748,9 @@ KO1–13 rule out direct amplitude use of conditional path masses with bounded s
 [KP1–12](D0_GR_RECORD_EQUALITY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_record_equality.py)
 
 KP1–12 compute the full feedback term on the pending comparison of two jointly registered records. The multiplicity of sharply retained equal prefixes controls the entire heat error for arbitrary hidden dynamics under the comparison budget. The physical identification of the normalized paid tick and active cut remains open. GR_closed=false.
+
+### 7ic.78. Transport of the paid tick and its adjoint on cylinder inputs
+
+[KQ1–14](D0_GR_CYLINDER_CLOCK_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_cylinder_transfer.py)
+
+KQ1–14 construct positive integer paths with KF2 sewing and bounded credits. On the retained representation both arrows intertwine. For KI11 comparisons the entire thermal difference vanishes, preserving the full J source on that cut. A fixed-horizon KH7 realization dispenses with the independent counter. Access to the input cylinders, the boundary state for extension, the price mechanism and the physical cut are not selected by this construction. GR_closed=false.
