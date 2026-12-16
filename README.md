@@ -50,6 +50,13 @@ show that if a recording time is optional, minimizing over it can erase
 the entire signal from counting outcomes. Check which earlier readings
 the task actually requires.
 
+**How much of the joint law must be identified?** On the golden cost cut,
+[KX1–11](02_REGISTRY/research/D0_GR_GOLDEN_MAJORITY_RU.md) recover a bound
+on the full source from binary comparisons of events with their complements.
+The list can be chosen before seeing the physical response. A proof still
+has to show why the paid operator agrees on these comparisons and why
+the same recording schedule and independent variations are admissible.
+
 **Which inputs belong to the active cut?** The cut selects the states
 retained for the next command. [KU1–22](02_REGISTRY/research/D0_GR_ACTIVE_CUT_SELECTION_RU.md)
 exhibit two stationary cuts of equal rank at every address on the same
