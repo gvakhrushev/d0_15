@@ -50,6 +50,31 @@ show that if a recording time is optional, minimizing over it can erase
 the entire signal from counting outcomes. Check which earlier readings
 the task actually requires.
 
+**How much of the joint law must be identified?** On the golden cost cut,
+[KX1–11](02_REGISTRY/research/D0_GR_GOLDEN_MAJORITY_RU.md) recover a bound
+on the full source from binary comparisons of events with their complements.
+The list can be chosen before seeing the physical response. A proof still
+has to show why the paid operator agrees on these comparisons and why
+the same recording schedule and independent variations are admissible.
+
+**Can the weights themselves be derived?** [KY1–9](02_REGISTRY/research/D0_GR_PAID_RESET_RU.md)
+recover all birth weights and rotations from forbidden outcomes and one
+preserved norm if the same signed contractions act in the tests and the
+paid history. This removes both open feedback errors in the bound above.
+The physical availability of those tests and the remaining heat, return
+and field estimates still require verification.
+[KZ1–10](02_REGISTRY/research/D0_GR_SINGLE_INVALID_SECTOR_RU.md) use the
+existing forbidden output 11 on multiple continuations of one bank.
+For unknown birth weights, the same detector must also catch a deliberate
+error on each Spin input. Only reached inputs require norm preservation.
+
+**How can I check this chain?** Run `python3 -B tools/gr_team.py --jobs 5`
+from the repository root to see which obligations are ready for review.
+The [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise)
+explains how to reproduce twelve checks on one Git revision and send a separate
+set of questions for independent review. A passing check leaves the physical
+hypotheses above in force.
+
 **Which inputs belong to the active cut?** The cut selects the states
 retained for the next command. [KU1–22](02_REGISTRY/research/D0_GR_ACTIVE_CUT_SELECTION_RU.md)
 exhibit two stationary cuts of equal rank at every address on the same

@@ -12,7 +12,7 @@ For the shared 18 November GR results and the current physical-price question, s
 ## Parallel helpers for one open premise
 
 Run from the repository root. The first command plans. The second replays the
-[seven paired arguments and Python checks](examples/source_replay.json) on the
+[twelve paired arguments and Python checks](examples/source_replay.json) on the
 current commit with up to five workers. Use a new filename for each run.
 
 ```sh
@@ -42,7 +42,11 @@ names one semantic key, a question, an existing argument linking its Lean or
 Python companion, required accepted obligations (`needs`), local handoffs
 (`depends`), reserved output paths, integer priority and positive cost. A local
 handoff such as inspecting the KT fixture before KU has no effect on the proof
-graph. A proof, map, falsification or integration role is a proposed assignment
+graph. The KX review follows KV and KW so that the reviewer can check the
+transfer of the determinant and the counterexample to selection by rankings first.
+KY also consumes the KV determinant calculation. Its checks can run even if the
+ordinal comparison branch fails. KZ then checks which assumptions of KY can
+be recovered from the existing detector. A proof, map, falsification or integration role is a proposed assignment
 for a human or agent. The lead still checks live ownership and applies the
 repository's dispatch rules. Use the proposal's paths only after that check.
 
@@ -52,7 +56,37 @@ Only trusted read-only verification jobs in the named followup capsule can run
 automatically. The runner uses Python with warnings as errors. Its archive also
 includes the native execution domain. External dependencies require the normal
 project environment. A temporary directory provides file separation, **no
-security isolation**. There are no model calls or tokens in this tool.
+security isolation**. Planning and certificate replay run locally.
+
+### Optional review of a mathematical question
+
+Use a separate plan for independent proof, map or falsification questions.
+Write each question so it stands alone. The argument and companion identify the
+existing result being challenged. Keep `paths` and `depends` empty. Review the
+outbound text in plan mode first. Copy the printed `plan_digest` into
+`REVIEWED_DIGEST`. A changed plan fails before the key prompt. The user must have authorized sending the
+questions to the intended service. The CLI accepts an HTTPS chat completions
+endpoint and a model ID. No provider is selected by default.
+
+```sh
+python3 -B tools/gr_team.py /tmp/questions.json --jobs 3
+python3 -B tools/gr_team.py /tmp/questions.json --jobs 3 --consult \
+  --reviewed-digest "$REVIEWED_DIGEST" \
+  --endpoint "$MODEL_CHAT_URL" --model "$MODEL_ID" --max-calls 3 --tokens 4096 \
+  --state /tmp/d0-private-review.json
+```
+
+Enter the key at the hidden terminal prompt. The lead sends only the question
+of each eligible brief as the user message, alongside the model ID and output
+limit. It never uploads files, previous answers or Git history automatically.
+The call cap covers one run, including failures. There are no automatic retries
+or redirects. The state file can contain sensitive material. Keep it private.
+The private report records the host, endpoint hash, sanitized model name and
+finish reason. Model output stays untrusted. The lead checks the requested name and completion
+status reported by the service and cannot authenticate the underlying model.
+A truncated answer or a mismatched name returns failure. No answer can launch
+a command, release a dependent check or count as scientific evidence. Test a
+candidate separately against the named artifact and its assumptions.
 
 A replay checks the cited calculation. Check the actual theorem hypotheses,
 norm, gain, variations and parent application separately. For new library Lean
