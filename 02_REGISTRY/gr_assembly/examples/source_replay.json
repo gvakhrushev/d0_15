@@ -158,6 +158,23 @@
       "priority": 9,
       "argument": "02_REGISTRY/research/D0_GR_GOLDEN_MAJORITY_RU.md",
       "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_golden_majority.py"
+    },
+    {
+      "id": "KY",
+      "question": "Can zero outcomes determine the entire paid command table with unknown birth weights?",
+      "role": "verification",
+      "key": "replay-paid_reset",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [
+        "KV"
+      ],
+      "paths": [],
+      "cost": 1,
+      "priority": 9,
+      "argument": "02_REGISTRY/research/D0_GR_PAID_RESET_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/check_paid_reset.py"
     }
   ]
 }

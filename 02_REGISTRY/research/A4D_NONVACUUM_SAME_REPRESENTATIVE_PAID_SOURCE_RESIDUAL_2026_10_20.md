@@ -195796,3 +195796,9 @@ KW1–24 classify additive prices with the same completion gaps in Lean. Even th
 [KX1–11](D0_GR_GOLDEN_MAJORITY_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_golden_majority.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0Majority.lean)
 
 For the mixed stopping layer KX replaces the exact joint law KV7 by inequalities on a predetermined quadratic family of binary events. The resulting bound covers missing addresses, noncommuting effects with spanning inputs, the full heat price and independent variations under the stated execution and lift hypotheses. The verification kernel alone does not entail cross-model frequency agreement. Physical admission remains open. GR_closed=false.
+
+### 7ic.86. Identification of the paid command on a full set of live addresses
+
+[KY1–9](D0_GR_PAID_RESET_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_paid_reset.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0PaidReset.lean)
+
+A common table of signed contractions, one norm-saturating programme with full Spin support and specified zero outcomes force every paid birth and rotation. The argument admits a different angle on every background. The exact ordered effects remove both KX8 terms from KX11. The physical origin of these tables and the availability of the tests at unchanged tariffs remain open. Preserve all costs, variations, heat and return hypotheses of KV12 and KX11. GR_closed=false.

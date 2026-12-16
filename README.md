@@ -57,10 +57,17 @@ The list can be chosen before seeing the physical response. A proof still
 has to show why the paid operator agrees on these comparisons and why
 the same recording schedule and independent variations are admissible.
 
+**Can the weights themselves be derived?** [KY1–9](02_REGISTRY/research/D0_GR_PAID_RESET_RU.md)
+recover all birth weights and rotations from forbidden outcomes and one
+preserved norm if the same signed contractions act in the tests and the
+paid history. This removes both open feedback errors in the bound above.
+The physical availability of those tests and the remaining heat, return
+and field estimates still require verification.
+
 **How can I check this chain?** Run `python3 -B tools/gr_team.py --jobs 5`
 from the repository root to see which obligations are ready for review.
 The [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise)
-explains how to reproduce ten checks on one Git revision and send a separate
+explains how to reproduce eleven checks on one Git revision and send a separate
 set of questions for independent review. A passing check leaves the physical
 hypotheses above in force.
 
