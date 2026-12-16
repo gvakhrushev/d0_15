@@ -195754,3 +195754,27 @@ KP1–12 compute the full feedback term on the pending comparison of two jointly
 [KQ1–14](D0_GR_CYLINDER_CLOCK_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_cylinder_transfer.py)
 
 KQ1–14 construct positive integer paths with KF2 sewing and bounded credits. On the retained representation both arrows intertwine. For KI11 comparisons the entire thermal difference vanishes, preserving the full J source on that cut. A fixed-horizon KH7 realization dispenses with the independent counter. Access to the input cylinders, the boundary state for extension, the price mechanism and the physical cut are not selected by this construction. GR_closed=false.
+
+### 7ic.79. Boundary credit on rooted cylinders and selection by a repeatable program
+
+[KR1–12](D0_GR_ROOTED_TRANSFER_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_stationary_cylinder.py)
+
+KR1–12 remove the extra counter and preserve earlier prices under right extension. The rooted measure fixes the relative boundary credit from path counts in the common reference class. At depth at most two a whole repeatable program already fixes the angles under direct priority. The KI11 realization preserves the entire difference of the master at the stated cut. The actual physical input and class still need justification. GR_closed=false.
+
+### 7ic.80. Relative record probabilities and full source control without fixing the hidden dynamics
+
+[KS1–14](D0_GR_DEADLINE_SOURCE_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_deadline_source.py)
+
+KS1–14 derive the relative credit on reached rooted addresses under deadline saturation. Independently, the two Book II identities on the unresolved first-hit cut and the actual exhaustive prefix probabilities fix J. Full thermal source errors vanish on the signed basis of the repeatable chart even if every hidden column changes, or on the original axes under the proved rooted tail bound. Physical identification of that cut and output with the paid tick remains open. GR_closed=false.
+
+### 7ic.81. Mixed terminal outputs of a single call and the full source on a stopped tree
+
+[KT1–20](D0_GR_ABSORBING_RECORD_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_absorbing_record.py)
+
+KT1–20 distinguish immediate storage from unitary closure at the actual mixed final call. On the generated command inputs, the latter only removes a root-rank term from the open stopping Gram. The resulting error and all heat terms vanish relative to the true gain on the stated complete comparisons even with independent banks per registered prefix. The paid live compression and the physical scope of the cut remain open. GR_closed=false.
+
+### 7ic.82. Stationary cuts on the same paid execution and the cost of unused inputs
+
+[KU1–22](D0_GR_ACTIVE_CUT_SELECTION_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_active_cut_selection.py)
+
+KU1–22 solve the extra cut equations at mixed exits of KT with fixed surplus dimensions. Both preservation and loss of the entire feedback source occur at one rank, with unchanged U and the same tests from the prepared root. If surplus inputs can instead be removed in temporal order, all minimizing cuts have the generated price under the stated incidence conditions. The estimate includes the full heat and specifies where a change of the apparatus or independent physical inputs prevents that reduction. GR_closed=false.
