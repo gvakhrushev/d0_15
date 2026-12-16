@@ -195802,3 +195802,9 @@ For the mixed stopping layer KX replaces the exact joint law KV7 by inequalities
 [KY1–9](D0_GR_PAID_RESET_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_paid_reset.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0PaidReset.lean)
 
 A common table of signed contractions, one norm-saturating programme with full Spin support and specified zero outcomes force every paid birth and rotation. The argument admits a different angle on every background. The exact ordered effects remove both KX8 terms from KX11. The physical origin of these tables and the availability of the tests at unchanged tariffs remain open. Preserve all costs, variations, heat and return hypotheses of KV12 and KX11. GR_closed=false.
+
+### 7ic.87. One invalid output on the full front-loaded bank
+
+[KZ1–10](D0_GR_SINGLE_INVALID_SECTOR_RU.md) · [replay](sources/d0_gr_2026-11-18/followups/2026-12-16/check_single_invalid_sector.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0SingleSector.lean)
+
+KZ derives the full letter isometries of KY from KS6 on reached Spin inputs and uses the original invalid 11 sector across a finite family of nominally correct continuations. For canonical paid R2 births the common forbidden sector suffices. For unknown births one additional detectable error on the same detector per basis input excludes all 32-step resonances. This removes the need for intermediate reset readouts in KY. The common normalized physical table, admissible continuations, negative control where needed, all costs, and the remaining source estimates retain their hypotheses. GR_closed=false.
