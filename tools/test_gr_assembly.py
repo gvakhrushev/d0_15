@@ -1163,5 +1163,15 @@ class AssemblyTests(unittest.TestCase):
             self.model()
 
 
+def load_tests(loader, tests, pattern):
+    """Run helper controls in the existing assembly guard."""
+    import test_d0_helper_routes
+    import test_gr_team
+
+    for module in (test_d0_helper_routes, test_gr_team):
+        tests.addTests(loader.loadTestsFromModule(module))
+    return tests
+
+
 if __name__ == "__main__":
     unittest.main()
