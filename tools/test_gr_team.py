@@ -74,6 +74,7 @@ class Routes(TestCase):
         self.assertEqual(team["target"], "positive_gr")
         first = t.route(team, list("abcdef"))
         self.assertEqual(first["blocked"]["KU"]["helpers"], ["KT"])
+        self.assertEqual(first["blocked"]["KX"]["helpers"], ["KV", "KW"])
         self.assertEqual(len(first["assigned"]), 6)
         for owner in ("probe_law", "positive_gr", "native_sector", "raw_response_terminal"):
             with self.subTest(owner=owner), self.assertRaises(ValueError):
@@ -95,8 +96,9 @@ class Routes(TestCase):
             result = t.execute(team, 3, True, {"head":"test"}, snapshots.append)
         self.assertEqual(len(result["results"]), len(team["helpers"]))
         for snap in snapshots:
-            if any(r["id"] == "KU" for r in snap["assigned"]):
-                self.assertTrue(snap["results"]["KT"]["ok"])
+            for row in snap["assigned"]:
+                for dependency in row["depends"]:
+                    self.assertTrue(snap["results"][dependency]["ok"])
         self.assertFalse(result["blocked"])
         self.assertFalse(result["assigned"])
 

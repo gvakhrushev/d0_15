@@ -12,7 +12,7 @@ For the shared 18 November GR results and the current physical-price question, s
 ## Parallel helpers for one open premise
 
 Run from the repository root. The first command plans. The second replays the
-[seven paired arguments and Python checks](examples/source_replay.json) on the
+[ten paired arguments and Python checks](examples/source_replay.json) on the
 current commit with up to five workers. Use a new filename for each run.
 
 ```sh
@@ -42,7 +42,9 @@ names one semantic key, a question, an existing argument linking its Lean or
 Python companion, required accepted obligations (`needs`), local handoffs
 (`depends`), reserved output paths, integer priority and positive cost. A local
 handoff such as inspecting the KT fixture before KU has no effect on the proof
-graph. A proof, map, falsification or integration role is a proposed assignment
+graph. The KX review follows KV and KW so that the reviewer can check the
+transfer of the determinant and the counterexample to selection by rankings first.
+A proof, map, falsification or integration role is a proposed assignment
 for a human or agent. The lead still checks live ownership and applies the
 repository's dispatch rules. Use the proposal's paths only after that check.
 

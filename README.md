@@ -57,6 +57,13 @@ The list can be chosen before seeing the physical response. A proof still
 has to show why the paid operator agrees on these comparisons and why
 the same recording schedule and independent variations are admissible.
 
+**How can I check this chain?** Run `python3 -B tools/gr_team.py --jobs 5`
+from the repository root to see which obligations are ready for review.
+The [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise)
+explains how to reproduce ten checks on one Git revision and send a separate
+set of questions for independent review. A passing check leaves the physical
+hypotheses above in force.
+
 **Which inputs belong to the active cut?** The cut selects the states
 retained for the next command. [KU1–22](02_REGISTRY/research/D0_GR_ACTIVE_CUT_SELECTION_RU.md)
 exhibit two stationary cuts of equal rank at every address on the same
