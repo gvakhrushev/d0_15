@@ -195868,3 +195868,9 @@ At unchanged KR5 weights on LB46, contracting the positive path sum at fixed rep
 [LB92–101](D0_GR_GOLDEN_MEMORY_RU.md) · [shifts, witnesses and finite towers](sources/d0_gr_2026-11-18/followups/2026-12-16/check_memory_descent.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0MemoryDescent.lean)
 
 Regular orbits inside the original R2 wires carry the full coefficient algebra without a separate uniform state. The reached determinant is unchanged. All exceptional words are retained in both Hodge degrees and LB101 controls the resulting contribution to CP13 at the real gain and lift cost. Admitting these operations at their actual work and clock, selecting the physical task and cut, and controlling the other terms in the complete variation remain open. GR_closed=false.
+
+### 7ic.98. Endpoint credit on the reached support and full heat on the unseen addresses
+
+[LB102–132](D0_GR_REACHED_PRICE_RU.md) · [prefix check](sources/d0_gr_2026-11-18/followups/2026-12-17/check_reached_prefix.py) · [positive endpoint](sources/d0_gr_2026-11-18/followups/2026-12-17/D0PositiveEndpoint.lean) · [heat](sources/d0_gr_2026-11-18/followups/2026-12-17/check_hidden_heat.py)
+
+For the KR5 tree, a strong response on a prepared input and pure births fix the terminal credit on its support. For rooted PE13 all reached logical record effects follow under LB123. Compatible compressed identity gluing also fixes the reached memory. An unrestricted dark endpoint can still change the full heat. LB129–132 control the finite and diagonal differential contributions to PE22. The physical choice of paths, preparation, cut, work and the full stationary history remains open. GR_closed=false.
