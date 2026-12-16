@@ -195850,3 +195850,9 @@ On the declared KR5 circuit, impose the actual information credits of the two re
 [LB58–70](D0_GR_SIMPLEX_SOURCE_RU.md) · [prefix tree](sources/d0_gr_2026-11-18/followups/2026-12-16/check_prefix_star.py) · [cube](sources/d0_gr_2026-11-18/followups/2026-12-16/check_simplex_source.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0SimplexSource.lean)
 
 For a fixed complete bank with equal responses within each class and an invertible marked decoder, the field fixes all d+1 class masses, eliminating preparation correlations on that carrier. A scalar feed also solves all traceless first variations with those masses. Finite comparisons recover the preparation covector exactly, with the real inverse gain in LB69–70. Cost binding, the admissible joint variations, the remaining internal rows and the physical stationarity law still require proof. GR_closed=false.
+
+### 7ic.95. Return order on a full working cut and the surviving marked source
+
+[LB71–81](D0_GR_RETURN_UNIVERSALITY_RU.md) · [contractions and balanced comparisons](sources/d0_gr_2026-11-18/followups/2026-12-16/check_return_universality.py) · [Lean](sources/d0_gr_2026-11-18/followups/2026-12-16/D0SingleFlag.lean)
+
+At the original KR12 matched switches every natural price of the transported paid tree alone has zero contrast. The untransported preparation and tests must supply the off-shell source in LB81. On the open KX7 spectrum, uniform conditional pivot accounting implies a rank-independent error bound of five times the aggregate accounting tolerance. Separately, for positive unrestricted pair contractions, LB77 transfers the full independent finite comparison covector using the actual diagonal gain, including global chronological lists under LB79. Neither accounting assumption is a consequence of the bare tree. The physical application, admission of joint variations and stationarity remain open. GR_closed=false.
