@@ -53,8 +53,35 @@ def centers(seqs, node):
             yield label, i, j, factor, points-x, direction
 
 
-def gradient(h, state, slopes, seqs, sample=None):
-    ans = np.zeros((3, 74))
+def open_readout(vf, vl, ls, ii, jj, factor, first, second, a1, a2, b):
+    unique_sel = np.arange(len(ls))
+    e0, e1 = (x[:, :, :16].reshape(len(ls), -1, 4, 4) for x in (vf, vl))
+    out = np.linalg.inv(e0)[unique_sel, :, ii, :]
+    last = np.linalg.inv(e1)[unique_sel, :, jj, :]
+    y = vl[:, :, 66:].reshape(len(ls), -1, 2, 4)[unique_sel, :, ls, :]
+    query = np.concatenate((np.einsum("bni,ij->bnj", last, eta),
+                            np.einsum("bni,bni->bn", last, y)[..., None]), axis=-1)
+    need(np.max(abs(np.linalg.det(e0))*np.linalg.norm(out, axis=-1)*
+                np.linalg.norm(query, axis=-1)) < old.L, "common detector reserve")
+
+    def scalar(w):
+        return (factor[:, None]*np.linalg.det(e0)*
+                np.einsum("...i,...ij,...j->...", out, w[..., :4, :], query))
+
+    v, w = scalar(first), scalar(second)
+    issued = a1*v-a2*w
+    plain = v-w
+    delta = b*issued.real
+    g = 2*old.a0-1
+    ratio = (1+2*delta/g)/(1-z*z*delta*(g+delta)/old.D0)
+    need(np.max(abs(delta)) < .1, "unconditional binary probability")
+    dx = np.array([issued.imag*ratio, plain.imag, (a1.imag*v.real-a2.imag*w.real)*ratio])
+    return dx
+
+
+def gradient(h, state, slopes, seqs, sample=None, *, readout=open_readout, size=74):
+    ans = np.zeros((3, size))
+    node_rows = np.r_[rows, 74:size]
     if sample is None:
         def sample(x):
             return state + np.einsum("bi,ij->bj", x, slopes)
@@ -68,14 +95,14 @@ def gradient(h, state, slopes, seqs, sample=None):
     for node in (True, False):
         ls, ii, jj, factor, rel, direction = (np.array(x) for x in zip(*centers(seqs, node)))
         unique_sel = np.arange(len(ls))
-        dim = len(rows) if node else 6
+        dim = len(node_rows) if node else 6
         ans_dtype = np.complex128
 
         def column(x):
             raw = sample(h*x)
             raw = raw[:, None, :].astype(ans_dtype)
             if node:
-                raw = raw+1j*tiny*(x == 0).all(axis=1)[:, None, None]*np.eye(74)[rows]
+                raw = raw+1j*tiny*(x == 0).all(axis=1)[:, None, None]*np.eye(size)[node_rows]
             return raw
 
         # A finite list of midpoints, shared by both paths and all probes.
@@ -128,30 +155,10 @@ def gradient(h, state, slopes, seqs, sample=None):
         if node:
             need(np.max(abs(a1-a2)) > 1.e-19, "do not identify survival factors")
         vf, vl = column(rel[:, 0, 0]), column(rel[:, 0, -1])
-        e0, e1 = (x[:, :, :16].reshape(len(ls), -1, 4, 4) for x in (vf, vl))
-        out = np.linalg.inv(e0)[unique_sel, :, ii, :]
-        last = np.linalg.inv(e1)[unique_sel, :, jj, :]
-        y = vl[:, :, 66:].reshape(len(ls), -1, 2, 4)[unique_sel, :, ls, :]
-        query = np.concatenate((np.einsum("bni,ij->bnj", last, eta),
-                                np.einsum("bni,bni->bn", last, y)[..., None]), axis=-1)
-        need(np.max(abs(np.linalg.det(e0))*np.linalg.norm(out, axis=-1)*
-                    np.linalg.norm(query, axis=-1)) < old.L, "common detector reserve")
-
-        def scalar(w):
-            return (factor[:, None]*np.linalg.det(e0)*
-                    np.einsum("...i,...ij,...j->...", out, w[..., :4, :], query))
-
-        v, w = scalar(first), scalar(second)
-        issued = a1*v-a2*w
-        plain = v-w
-        delta = b*issued.real
-        g = 2*old.a0-1
-        ratio = (1+2*delta/g)/(1-z*z*delta*(g+delta)/old.D0)
-        need(np.max(abs(delta)) < .1, "unconditional binary probability")
-        dx = np.array([issued.imag*ratio, plain.imag, (a1.imag*v.real-a2.imag*w.real)*ratio])
+        dx = readout(vf, vl, ls, ii, jj, factor, first, second, a1, a2, b)
         dx /= 4*signs*tiny*h*h
         if node:
-            ans[:, rows] += dx.sum(axis=1)
+            ans[:, node_rows] += dx.sum(axis=1)
         else:
             for s in range(2):
                 for i in range(4):
