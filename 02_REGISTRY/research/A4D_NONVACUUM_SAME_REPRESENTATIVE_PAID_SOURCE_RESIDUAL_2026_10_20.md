@@ -195909,3 +195909,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.105. Existence of a retained distinction without fixing the predicate
 
 [LB215–224](D0_GR_FIRST_DISTINCTION_RU.md) derive the only nonconstant recoverable predicate from connected routing of a single mark. Two literal golden columns per address replace uniform control preparation. Their parity kernels recover every row of LB207, with an explicit attenuation for higher masks. This consumes LB208–214 on the same paid cycle. Physical access, the full cost and the obligation to use this process remain open. GR_closed=false.
+
+### 7ic.106. Absolute first returns of the paid clock
+
+[LB225–232](D0_GR_TWO_RETURNS_RU.md) derive full cyclic unitarity from two absolute first-hit masses for a contraction with no early returns, scalar first effect and the stated total dimension. A trace-norm bound quantifies the heat error before saturation. Section 7 substitutes it into both single-preparation budgets. A separate physical test of the working cut remains essential. The companion checks cover the real moment identity and the literal finite ZC12c wiring with negative controls. The physical admission and full independent acceptance remain open. GR_closed=false.
