@@ -195953,3 +195953,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.116. A single delayed question detects a wrong stationary rotation
 
 [LB312–319](D0_GR_WEAK_READ_RU.md) replace the global minimum or a quantitative transmission threshold by injectivity under common attenuation and on the all-refusal word. The block Jacobi equation detects loss of an old direction even when high axes do not commute. Charging a common counter on all its inputs retains the derivative. The right to ask this family of coherent questions and the physical binding of the controlled step remain open. GR_closed=false.
+
+### 7ic.117. Which order trace transfers the field source across the entire clock
+
+[LB320–328](D0_GR_CROSS_RETURN_RU.md) use both recorded branches to cancel the class error in a disagreement. For an increasing smooth spectral charge with positive interior slopes, the stationary memory equations leave at most one interior spectral value on the entire cycle. Its presence is equivalent to detectable order of some adjacent cuts. The normalized off-shell section retains the independent field variation. An order trace across nonadjacent cuts can coexist with zero gain. Physical choice of the task, actual cut and valuation remains open. GR_closed=false.
