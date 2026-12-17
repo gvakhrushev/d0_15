@@ -1,0 +1,36 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "independent-passes",
+      "question": "Do both independent sphere derivatives appear at the single release, with all old inputs and rejection flags?",
+      "role": "verification",
+      "key": "replay-check_two_pass",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_PASS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_two_pass.py"
+    },
+    {
+      "id": "transfer-bound",
+      "question": "Does signed alignment hold on each branch, and can the determinant correction change a gradient zero?",
+      "role": "verification",
+      "key": "replay-D0TwoPass",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_PASS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TwoPass.lean"
+    }
+  ]
+}
