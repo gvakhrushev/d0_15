@@ -68,6 +68,13 @@ existing forbidden output 11 on multiple continuations of one bank.
 For unknown birth weights, the same detector must also catch a deliberate
 error on each Spin input. Only reached inputs require norm preservation.
 
+**Does a remembered return set a deadline in the field program?**
+[The stopped record](02_REGISTRY/research/D0_GR_ROOT_VERDICT_RU.md)
+forces the next step when a new comparison is available at each live
+arrival for addresses already present at the root. Creating the address
+after launch changes the question. Even an immediate answer then has
+a positive error floor for the original comparison.
+
 **Can every past record agree while the force changes sign?**
 [Two clocks with identical measured histories](02_REGISTRY/research/D0_GR_FORWARD_PRICE_RU.md)
 have opposite derivatives at one common setting. When the times of
