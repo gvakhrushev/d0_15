@@ -95,6 +95,7 @@ Each row covers the listed arguments and their Python and Lean companions.
 
 | Question | Plan | Scope |
 | --- | --- | --- |
+| Can a shared record fix the price while the second witness waits? | [common_verdict](examples/common_verdict_replay.json) | [LB241–249](../research/D0_GR_COMMON_VERDICT_RU.md), [one local bit](../research/D0_GR_ONE_LOCAL_BIT_RU.md) |
 | Does keeping a record imply a deadline or fix the price? | [history_deadline](examples/history_deadline_replay.json) | [LB233–240](../research/D0_GR_HISTORY_DEADLINE_RU.md), [return bit](../research/D0_GR_RETURN_BIT_RU.md), [replica](../research/D0_GR_REPLICA_TAG_RU.md), [two lines](../research/D0_GR_TWO_LINES_RU.md), [joint input](../research/D0_GR_JOINT_STATIONARITY_RU.md) |
 | When does a preserved reference fix the working cut? | [one_column](examples/one_column_replay.json) | [One column, §§1–7](../research/D0_GR_ONE_COLUMN_RU.md) |
 | Which distinction survives, and how accurately can its execution be priced? | [first_return](examples/first_return_replay.json) | [LB215–224](../research/D0_GR_FIRST_DISTINCTION_RU.md), [first record](../research/D0_GR_FIRST_RECORD_RU.md), [one preparation](../research/D0_GR_SINGLE_PREPARATION_RU.md), [LB225–232](../research/D0_GR_TWO_RETURNS_RU.md) |
@@ -107,6 +108,10 @@ Each row covers the listed arguments and their Python and Lean companions.
 ~~~sh
 # The history and deadline checks use NumPy and SciPy.
 python3 -E -B -c 'import numpy, scipy.sparse.csgraph'
+python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/common_verdict_replay.json --jobs 4 --replay --state /tmp/d0-verdict-report.json
+# The local bit proof imports project modules. Run it separately on the same revision.
+file="$PWD/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0OneLocalBit.lean"
+(cd 03_FORMALIZATION && lake env lean "$file")
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/history_deadline_replay.json --jobs 4 --replay --state /tmp/d0-deadline-report.json
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/one_column_replay.json --jobs 4 --replay --state /tmp/d0-column-report.json
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/first_return_replay.json --jobs 4 --replay --state /tmp/d0-first-return-report.json

@@ -1,0 +1,81 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "parity-query",
+      "question": "Does keeping both marginals still permit waiting on a closed branch, and what changes under coherent parity readout?",
+      "role": "verification",
+      "key": "replay-check_parity_query",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_COMMON_VERDICT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_parity_query.py"
+    },
+    {
+      "id": "joint-readout",
+      "question": "Can commutation with the measured difference recover the hidden projection through all three stages?",
+      "role": "verification",
+      "key": "replay-D0JointReadout",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_COMMON_VERDICT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0JointReadout.lean"
+    },
+    {
+      "id": "readout-error",
+      "question": "Does the scalar bound in LB247 hold for either ordering of the two error terms?",
+      "role": "verification",
+      "key": "replay-D0ReadoutError",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_COMMON_VERDICT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ReadoutError.lean"
+    },
+    {
+      "id": "parity-query-lean",
+      "question": "Does an unchanged sharp pass under the one-bit query exclude transmission of the remaining live component?",
+      "role": "verification",
+      "key": "replay-D0ParityQuery",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_COMMON_VERDICT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ParityQuery.lean"
+    },
+    {
+      "id": "one-local-bit",
+      "question": "Which joint variations can one controlled interaction implement, and can the two registrations be distinguished before solving for a stationary input?",
+      "role": "verification",
+      "key": "replay-check_one_local_bit",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ONE_LOCAL_BIT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_one_local_bit.py"
+    }
+  ]
+}

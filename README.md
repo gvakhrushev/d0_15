@@ -79,6 +79,13 @@ and [joint stationarity](02_REGISTRY/research/D0_GR_JOINT_STATIONARITY_RU.md).
 The [15 companion checks](02_REGISTRY/gr_assembly/examples/history_deadline_replay.json)
 include the archive obstruction and the full-price calculation.
 
+**Can the full price be recovered without a deadline?**
+[A shared record](02_REGISTRY/research/D0_GR_COMMON_VERDICT_RU.md) with both
+correct marginals on all inputs fixes the price up to counted integer losses
+in the stated apparatus. A deadline also requires that a closed branch
+cannot pass again. [One local bit](02_REGISTRY/research/D0_GR_ONE_LOCAL_BIT_RU.md)
+explains which preparation changes the two-line argument must include.
+
 **Which part of the argument still needs physics?** The
 [single-column construction](02_REGISTRY/research/D0_GR_ONE_COLUMN_RU.md)
 recovers both directions of the regular Einstein and two-scalar limit
