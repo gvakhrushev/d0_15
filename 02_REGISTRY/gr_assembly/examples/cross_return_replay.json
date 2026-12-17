@@ -1,0 +1,186 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "return",
+      "question": "Does one step of order memory recover the field gain with a coupled spectral valuation?",
+      "role": "verification",
+      "key": "replay-check_cross_return",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CROSS_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_cross_return.py"
+    },
+    {
+      "id": "records",
+      "question": "Can a silent class calibration cancel both copies of the error, including on finite secants?",
+      "role": "verification",
+      "key": "replay-D0CrossReturn",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CROSS_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0CrossReturn.lean"
+    },
+    {
+      "id": "memory",
+      "question": "Can the same ranks and the same endpoint answers hide a different source?",
+      "role": "verification",
+      "key": "replay-check_m1_return",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_M1_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_m1_return.py"
+    },
+    {
+      "id": "pair",
+      "question": "Does reading the two registers force transmission?",
+      "role": "verification",
+      "key": "replay-check_record_parity",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_PARITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_record_parity.py"
+    },
+    {
+      "id": "neutral",
+      "question": "How do signed counts depend on neutral entries?",
+      "role": "verification",
+      "key": "replay-check_neutral_register",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_PARITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_neutral_register.py"
+    },
+    {
+      "id": "pair-proof",
+      "question": "Which parity conclusions follow in the two-register comparison?",
+      "role": "verification",
+      "key": "replay-D0RecordParity",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_PARITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0RecordParity.lean"
+    },
+    {
+      "id": "count",
+      "question": "What extra transitions does the adjacent count detect?",
+      "role": "verification",
+      "key": "replay-check_tag_count",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_COUNT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_count.py"
+    },
+    {
+      "id": "free-count",
+      "question": "Can the price be bounded with freely rotating cuts?",
+      "role": "verification",
+      "key": "replay-check_tag_count_free",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_COUNT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_count_free.py"
+    },
+    {
+      "id": "count-proof",
+      "question": "Which determinant consequences follow from the count?",
+      "role": "verification",
+      "key": "replay-D0TagCount",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_COUNT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagCount.lean"
+    },
+    {
+      "id": "back",
+      "question": "Does the returned address preserve the old indication?",
+      "role": "verification",
+      "key": "replay-check_tag_return",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_return.py"
+    },
+    {
+      "id": "bound",
+      "question": "How tight are the bounds away from the ideal return?",
+      "role": "verification",
+      "key": "replay-check_tag_return_bounds",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_return_bounds.py"
+    },
+    {
+      "id": "back-proof",
+      "question": "Which return hypotheses fix the charged sensitivity?",
+      "role": "verification",
+      "key": "replay-D0TagReturn",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagReturn.lean"
+    }
+  ]
+}

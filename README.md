@@ -50,11 +50,26 @@ The last column gives a way to test the scope of each result.
 | Recover two scalar fields from the observed weights | [Local units, LB283–294](02_REGISTRY/research/D0_GR_LOCAL_UNITS_RU.md) give the exact channel criterion and the transformation of the field equations. | Direct assignment loses one scalar. A freely varying local split permits negative Ricci curvature along light rays. |
 | Account for all field and instrument equations | [Affine transport](02_REGISTRY/research/D0_GR_AFFINE_LOOP_RU.md) and [the two tables](02_REGISTRY/research/D0_GR_TWO_LINES_RU.md) retain both connections, the origin readouts and all intermediate answers. | One shared readout can hide the difference between the two fields. |
 | Derive the complete derivative from an old distinction | [Two independent passes, LB266–276](02_REGISTRY/research/D0_GR_TWO_PASS_RU.md) test the empty record against all old marks after the first zero. | An early copy of the answer defeats the test. |
+| Decide whether a field source survives at all | [Order of adjacent checks, LB320–328](02_REGISTRY/research/D0_GR_CROSS_RETURN_RU.md) relates a single detectable order difference anywhere in the cycle to the gain of a smooth spectral price with positive interior slopes. | A memory of order across separated steps can survive with zero gain. The result assumes a scalar verdict effect and stationary internal memory. |
 | Select the direction on a stationary path | [Delayed reading, LB312–319](02_REGISTRY/research/D0_GR_WEAK_READ_RU.md) tests whether every old input can still be detected from a coherent count of rejections. | A record already split into irreversible outcomes does not allow this question. |
 | Allow every intermediate rank and direction to vary | [Free memory, LB302–311](02_REGISTRY/research/D0_GR_FREE_PATH_RU.md) sum over lost records and include the whole return in the derivative. | Even perfect retention permits a reversed derivative without selection of the path. |
 | Pay for the controls and independent reader | [Open port, LB295–301](02_REGISTRY/research/D0_GR_OPEN_PORT_RU.md) load both programs on one clock and audit prefixes that must transmit without loss. | A change of initial data alone leaves the operator price unchanged. |
 | Fix the gain with extra active memory | [Old marks, LB277–282](02_REGISTRY/research/D0_GR_OLD_MARK_RU.md) use a compulsory answer on every accepted visit. | A hidden direction can cancel the source if the archive need never answer. |
 | Identify the full clock and active cut of a reference program | [Two replicas and a golden sign](02_REGISTRY/research/D0_GR_TAG_COMPARE_RU.md) give a separate test under dimension, phase access and transmission assumptions. | Unseen paid directions or additional costs of the tests need their own control. |
+
+**How to test the price assumption.** A two-pass calculation can give the
+same verdict on every old address while the actual active space hides the
+whole response. Follow the evidence according to what the apparatus records.
+
+| Available information | What it determines | First check |
+|---|---|---|
+| Change of the old class on return | [The two errors cancel](02_REGISTRY/research/D0_GR_CROSS_RETURN_RU.md#1-две-записи-о-разных-событиях) in the disagreement with the first answer. | Can the second reader see the private input or the first bit? |
+| Previous admission and local answers | [Return memory](02_REGISTRY/research/D0_GR_M1_RETURN_RU.md) identifies the missing directions. [Two recorded outcomes](02_REGISTRY/research/D0_GR_RECORD_PARITY_RU.md) test the transport. | Can both refusals be checked? |
+| Observed histories at fixed settings | [Transition count](02_REGISTRY/research/D0_GR_TAG_COUNT_RU.md) and [returned address](02_REGISTRY/research/D0_GR_TAG_RETURN_RU.md) control the absolute price under their recording assumptions. | Which extra visits enter the count? |
+
+[Replay these results](02_REGISTRY/gr_assembly/examples/cross_return_replay.json)
+and [check the two D0 imports separately](02_REGISTRY/research/D0_GR_M1_RETURN_RU.md#9-воспроизведение).
+The physical task and the dependence of the entire charge on the measured spectrum remain open.
 
 **Which question is actually preserved?**
 [Two saved bits](02_REGISTRY/research/D0_GR_TWO_WITNESSES_RU.md#8-без-доступа-к-журналу-цена-при-сохранении-измеренного-ответа)
