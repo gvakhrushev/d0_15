@@ -195941,3 +195941,19 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.113. Which choice of ruler preserves both scalar equations
 
 [LB283–294](D0_GR_LOCAL_UNITS_RU.md) absorb a common local gain by exact affine edge conjugation and keep the derivative of the relative weight in the connection reaction. For two retained disagreements the regular Einstein and two-scalar transfer in calibrated coordinates works for every fixed two-output channel with both outputs live and at least one cross transition. Direct assignment alone loses a scalar. An independently variable local split admits a null Ricci source of the wrong sign. Task admission and complete physical payment remain open. GR_closed=false.
+
+### 7ic.114. Which operation pays for the interaction between two passes
+
+[LB295–301](D0_GR_OPEN_PORT_RU.md) load both controls from the same root, repeat the actual word for the second reader and include the full zero port in the price. A stopped first-return journal pins every prefix projector under lossless transmission. A data-only switch with fixed matrices cannot change this price. Admission of the task and the actual medium rule remain open. GR_closed=false.
+
+### 7ic.115. The full return price with every intermediate cut free
+
+[LB302–311](D0_GR_FREE_PATH_RU.md) show that exact old-record recovery without an intermediate transcript implies the two-pass equations for arbitrary cuts. Minimizing over all ranks and directions on both arms gives an explicit angular price. Stationary rotations with a transmission bound give the same covector. The measured channel includes every rejection. Even perfect retention without that selection permits a reversed derivative. Physical admission of these variations and of the task remains open. GR_closed=false.
+
+### 7ic.116. A single delayed question detects a wrong stationary rotation
+
+[LB312–319](D0_GR_WEAK_READ_RU.md) replace the global minimum or a quantitative transmission threshold by injectivity under common attenuation and on the all-refusal word. The block Jacobi equation detects loss of an old direction even when high axes do not commute. Charging a common counter on all its inputs retains the derivative. The right to ask this family of coherent questions and the physical binding of the controlled step remain open. GR_closed=false.
+
+### 7ic.117. Which order trace transfers the field source across the entire clock
+
+[LB320–328](D0_GR_CROSS_RETURN_RU.md) use both recorded branches to cancel the class error in a disagreement. For an increasing smooth spectral charge with positive interior slopes, the stationary memory equations leave at most one interior spectral value on the entire cycle. Its presence is equivalent to detectable order of some adjacent cuts. The normalized off-shell section retains the independent field variation. An order trace across nonadjacent cuts can coexist with zero gain. Physical choice of the task, actual cut and valuation remains open. GR_closed=false.
