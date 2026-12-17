@@ -195941,3 +195941,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.113. Which choice of ruler preserves both scalar equations
 
 [LB283–294](D0_GR_LOCAL_UNITS_RU.md) absorb a common local gain by exact affine edge conjugation and keep the derivative of the relative weight in the connection reaction. For two retained disagreements the regular Einstein and two-scalar transfer in calibrated coordinates works for every fixed two-output channel with both outputs live and at least one cross transition. Direct assignment alone loses a scalar. An independently variable local split admits a null Ricci source of the wrong sign. Task admission and complete physical payment remain open. GR_closed=false.
+
+### 7ic.114. Which operation pays for the interaction between two passes
+
+[LB295–301](D0_GR_OPEN_PORT_RU.md) load both controls from the same root, repeat the actual word for the second reader and include the full zero port in the price. A stopped first-return journal pins every prefix projector under lossless transmission. A data-only switch with fixed matrices cannot change this price. Admission of the task and the actual medium rule remain open. GR_closed=false.
