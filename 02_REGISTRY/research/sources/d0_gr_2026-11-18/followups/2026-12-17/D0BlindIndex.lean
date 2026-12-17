@@ -11,7 +11,7 @@ namespace D0BlindIndex
 
 variable {I : Type*} [Fintype I] [Nonempty I]
 
-private theorem constant_average (u : I → ℝ) (h : ∀ i j, u i = u j) (i : I) :
+theorem constant_average (u : I → ℝ) (h : ∀ i j, u i = u j) (i : I) :
     u i = (∑ j, u j) / (Fintype.card I : ℝ) := by
   have hn : 0 < (Fintype.card I : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
   rw [eq_div_iff hn.ne']

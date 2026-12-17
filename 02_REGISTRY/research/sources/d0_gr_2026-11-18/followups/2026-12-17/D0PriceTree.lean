@@ -60,7 +60,7 @@ theorem energy_nonneg (t : Tree) : 0 ≤ energy t := by
     exact add_nonneg (mul_nonneg (mul_nonneg hq.le hc) (sq_nonneg _))
       (add_nonneg (mul_nonneg hc ihl) (mul_nonneg hq.le ihr))
 
-private theorem mix {a m q x y u v : ℝ} (ha : 0 ≤ a) (hq : 0 ≤ q) (hc : 0 ≤ 1 - q)
+theorem mix {a m q x y u v : ℝ} (ha : 0 ≤ a) (hq : 0 ≤ q) (hc : 0 ≤ 1 - q)
     (hl : x ^ 2 * a ≤ m * u) (hr : y ^ 2 * a ≤ m * v) :
     ((1 - q) * x + q * y) ^ 2 * a ≤ m * ((1 - q) * u + q * v) := by
   have hj : ((1 - q) * x + q * y) ^ 2 ≤ (1 - q) * x ^ 2 + q * y ^ 2 := by
@@ -69,7 +69,7 @@ private theorem mix {a m q x y u v : ℝ} (ha : 0 ≤ a) (hq : 0 ≤ q) (hc : 0 
   linarith only [mul_le_mul_of_nonneg_left hl hc, mul_le_mul_of_nonneg_left hr hq]
 
 /-- The square comparison avoids division even when the subtree depth is zero. -/
-private theorem add_root {a m w e s : ℝ} (d : ℝ) (ha : 0 ≤ a) (hm : 0 ≤ m)
+theorem add_root {a m w e s : ℝ} (d : ℝ) (ha : 0 ≤ a) (hm : 0 ≤ m)
     (he : 0 ≤ e) (hw : a ≤ w) (hs : s ^ 2 * a ≤ m * e) :
     (d + s) ^ 2 * a ≤ (m + 1) * (w * d ^ 2 + e) := by
   have cross : 2 * a * d * s ≤ m * a * d ^ 2 + e := by
@@ -80,7 +80,7 @@ private theorem add_root {a m w e s : ℝ} (d : ℝ) (ha : 0 ≤ a) (hm : 0 ≤ 
     (mul_nonneg (add_nonneg hm zero_le_one) (sq_nonneg d))
   linarith only [cross, hs, hw']
 
-private theorem depth_bound {a : ℝ} (ha : 0 ≤ a) (t : Tree) (hw : covered a t) :
+theorem depth_bound {a : ℝ} (ha : 0 ≤ a) (t : Tree) (hw : covered a t) :
     contrasts t ^ 2 * a ≤ (depth t : ℝ) * energy t := by
   induction t with
   | leaf x => simp [depth, contrasts, energy]
