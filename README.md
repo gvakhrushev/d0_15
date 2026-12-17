@@ -68,6 +68,15 @@ existing forbidden output 11 on multiple continuations of one bank.
 For unknown birth weights, the same detector must also catch a deliberate
 error on each Spin input. Only reached inputs require norm preservation.
 
+**Can every past record agree while the force changes sign?**
+[Two clocks with identical measured histories](02_REGISTRY/research/D0_GR_FORWARD_PRICE_RU.md)
+have opposite derivatives at one common setting. When the times of
+measurement can be chosen, forward trials from a single root recover
+the entire feedback determinant. Under compulsory readings,
+[the number of archive crossings](02_REGISTRY/research/D0_GR_FORWARD_PRICE_RU.md#6-что-даёт-само-обязательное-чтение-без-выбора-расписания)
+tests whether hidden losses vanish on calibrated inputs. The physical
+upper bound for this count remains open.
+
 **Does a memory of the return force the next step?**
 [The deadline proof](02_REGISTRY/research/D0_GR_HISTORY_DEADLINE_RU.md)
 shows that storing a verdict permits waiting, whereas the ability to compare

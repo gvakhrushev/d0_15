@@ -195921,3 +195921,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.108. A common record fixes the price before it fixes the deadline
 
 [LB241–249](D0_GR_COMMON_VERDICT_RU.md) derive the full feedback variation from compatibility of the difference effect with the sharp continuation event. This permits arbitrary waiting. A single additional joint zero on the old input excludes waiting for a genuine chronological record. A two-projection estimate controls the error of the full price and its normalized secants for the joint stationary apparatus. The physical common record and admission of the actual operations remain open. GR_closed=false.
+
+### 7ic.109. Is the force determined by every recorded history?
+
+[LB250–260](D0_GR_FORWARD_PRICE_RU.md) give opposite feedback derivatives with identical probabilities of all compulsory records. Optional measurement times recover every feedback moment through actual forward probabilities on one root. With compulsory measurements the expected number of active-to-archive transitions up to the first root return gives the entire first moment on a cyclic clock and replaces the full mixture in [tag selection (8)](D0_GR_TAG_SELECTION_RU.md). Saturation suffices with the specified working effects. The physical upper bound on that count and the full admission in C are open. GR_closed=false.
