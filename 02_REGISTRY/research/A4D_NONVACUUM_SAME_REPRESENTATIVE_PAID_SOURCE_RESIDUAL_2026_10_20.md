@@ -195913,3 +195913,19 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.106. Absolute first returns of the paid clock
 
 [LB225–232](D0_GR_TWO_RETURNS_RU.md) derive full cyclic unitarity from two absolute first-hit masses for a contraction with no early returns, scalar first effect and the stated total dimension. A trace-norm bound quantifies the heat error before saturation. Section 7 substitutes it into both single-preparation budgets. A separate physical test of the working cut remains essential. The companion checks cover the real moment identity and the literal finite ZC12c wiring with negative controls. The physical admission and full independent acceptance remain open. GR_closed=false.
+
+### 7ic.107. Which fact survives an arbitrary finite archive continuation?
+
+[LB233–240](D0_GR_HISTORY_DEADLINE_RU.md) distinguish a single immutable bit on all monitored returns from a fresh comparison at each active input. On a cyclic clock the former is impossible if one label contains the full live image, even with an immediate second issue. Keeping the computed verdict through a pause permits delay. Reopening the comparison on every live input gives a sharp lower bound on the error of any late readout and controls the complete feedback price through the replica bound. The physical right and requirement to perform that comparison are still open. GR_closed=false.
+
+### 7ic.108. A common record fixes the price before it fixes the deadline
+
+[LB241–249](D0_GR_COMMON_VERDICT_RU.md) derive the full feedback variation from compatibility of the difference effect with the sharp continuation event. This permits arbitrary waiting. A single additional joint zero on the old input excludes waiting for a genuine chronological record. A two-projection estimate controls the error of the full price and its normalized secants for the joint stationary apparatus. The physical common record and admission of the actual operations remain open. GR_closed=false.
+
+### 7ic.109. Is the force determined by every recorded history?
+
+[LB250–260](D0_GR_FORWARD_PRICE_RU.md) give opposite feedback derivatives with identical probabilities of all compulsory records. Optional measurement times recover every feedback moment through actual forward probabilities on one root. With compulsory measurements the expected number of active-to-archive transitions up to the first root return gives the entire first moment on a cyclic clock and replaces the full mixture in [tag selection (8)](D0_GR_TAG_SELECTION_RU.md). Saturation suffices with the specified working effects. The physical upper bound on that count and the full admission in C are open. GR_closed=false.
+
+### 7ic.110. A fresh comparison on the stopped compulsory record
+
+[LB261–265](D0_GR_ROOT_VERDICT_RU.md) use the occupation identity to remove optional measurement times from the second-witness argument. With old addresses the fresh verdict forces the deadline and protects the working source. New names registered after the initial root instead impose a positive error floor, even at immediate closure. Do not apply the old root test to the joint field program. Its calibrated count test in LB260 remains available under the stated hypotheses. GR_closed=false.

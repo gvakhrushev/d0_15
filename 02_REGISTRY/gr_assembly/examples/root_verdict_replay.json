@@ -1,0 +1,36 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "stopped-bit",
+      "question": "Do a pause and a hidden copy each leave ambiguous origins, and what happens after creation of a new name?",
+      "role": "verification",
+      "key": "replay-check_root_verdict",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ROOT_VERDICT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_root_verdict.py"
+    },
+    {
+      "id": "stopped-bound",
+      "question": "What error is forced on a common ray, and when can the variance of the answer probabilities vanish?",
+      "role": "verification",
+      "key": "replay-D0RootVerdict",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ROOT_VERDICT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0RootVerdict.lean"
+    }
+  ]
+}
