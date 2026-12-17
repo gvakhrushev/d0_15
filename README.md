@@ -50,10 +50,17 @@ The last column gives a way to test the scope of each result.
 | Recover two scalar fields from the observed weights | [Local units, LB283–294](02_REGISTRY/research/D0_GR_LOCAL_UNITS_RU.md) give the exact channel criterion and the transformation of the field equations. | Direct assignment loses one scalar. A freely varying local split permits negative Ricci curvature along light rays. |
 | Account for all field and instrument equations | [Affine transport](02_REGISTRY/research/D0_GR_AFFINE_LOOP_RU.md) and [the two tables](02_REGISTRY/research/D0_GR_TWO_LINES_RU.md) retain both connections, the origin readouts and all intermediate answers. | One shared readout can hide the difference between the two fields. |
 | Derive the complete derivative from an old distinction | [Two independent passes, LB266–276](02_REGISTRY/research/D0_GR_TWO_PASS_RU.md) test the empty record against all old marks after the first zero. | An early copy of the answer defeats the test. |
+| Allow every intermediate rank and direction to vary | [Free memory, LB302–311](02_REGISTRY/research/D0_GR_FREE_PATH_RU.md) sum over lost records and include the whole return in the derivative. | Even perfect retention permits a reversed derivative without selection of the path. |
+| Pay for the controls and independent reader | [Open port, LB295–301](02_REGISTRY/research/D0_GR_OPEN_PORT_RU.md) load both programs on one clock and audit prefixes that must transmit without loss. | A change of initial data alone leaves the operator price unchanged. |
 | Fix the gain with extra active memory | [Old marks, LB277–282](02_REGISTRY/research/D0_GR_OLD_MARK_RU.md) use a compulsory answer on every accepted visit. | A hidden direction can cancel the source if the archive need never answer. |
 | Identify the full clock and active cut of a reference program | [Two replicas and a golden sign](02_REGISTRY/research/D0_GR_TAG_COMPARE_RU.md) give a separate test under dimension, phase access and transmission assumptions. | Unseen paid directions or additional costs of the tests need their own control. |
 
-[Replay the seven checks](02_REGISTRY/gr_assembly/examples/ruler_channel_replay.json)
+[Compare free memory, lossless transfer and calibrated tests](02_REGISTRY/gr_assembly/examples/free_memory_replay.json).
+The [calibration calculation](02_REGISTRY/research/D0_GR_TAG_REACTIONS_RU.md)
+keeps the reactions of independently rotating ports. Its internal transfers
+still need a protected input.
+
+[Replay the seven ruler and clock checks](02_REGISTRY/gr_assembly/examples/ruler_channel_replay.json)
 with the [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise).
 The remaining question is why the same physical history requires these comparisons
 and pays for the entire preparation, controls and return. The clock test alone
