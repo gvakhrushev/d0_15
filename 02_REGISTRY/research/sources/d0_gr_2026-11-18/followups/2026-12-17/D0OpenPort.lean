@@ -85,10 +85,6 @@ theorem marked_error {q a c d x : R} (ha : a ^ 2 = 1 - q)
   have hpos : 0 ≤ 1 - q := by rw [← ha]; exact OrderedRing.sq_nonneg
   exact OrderedRing.mul_le_mul_of_nonneg_left hbound hpos
 
-end D0OpenPort
-
-namespace D0OpenPort
-
 /-- Cumulative allowance on transitions 0 → 1 through (m-1) → m. -/
 def rankSpent (a : Nat → Nat) : Nat → Nat
   | 0 => 0
