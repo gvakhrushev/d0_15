@@ -5,6 +5,7 @@ Run with python3 -B -W error check_retained_batch.py, no third-party packages.
 from collections import Counter
 from itertools import product
 from math import comb
+from fractions import Fraction as Q
 from check_verified_copy import (old, E, C, F, R, Z, P, p, one, zero, need,
                                  tail, errors, label, dec, w, native, paths)
 
@@ -274,6 +275,60 @@ def serial(qs):
         print("serial", m, "pivotal", signal, "full", full)
 
 
+def return_ports():
+    # Coordinates x,e,l (the root, the other input, a live successor)
+    # and k hidden ports. R sends t to x. In the good case the other
+    # terminal b feeds a chain of k hidden ports, returning to e.
+    def dot(u, v):
+        return sum(x*y for x, y in zip(u, v))
+
+    def rank(rows):
+        basis = {}
+        for row in rows:
+            for i, t in enumerate(row):
+                if not t:
+                    continue
+                if i not in basis:
+                    basis[i] = [Q(x)/t for x in row]
+                    break
+                row = [x-t*y for x, y in zip(row, basis[i])]
+        return len(basis)
+
+    def apply(cols, row):
+        return [dot(row, u) for u in zip(*cols)]
+
+    for a, b in [(Q(21, 29), Q(20, 29)), (Q(55, 73), Q(48, 73))]:
+        q = b*b
+        need(a*a+q == 1 and 0 < q*(1-q), "sharp projection fails on G7")
+        for k in range(1, 10):
+            d = k+3
+            eye = [[Q(i == j) for j in range(d)] for i in range(d)]
+            for good in (True, False):
+                e = eye[3] if good else eye[1]
+                extra = eye[4:] + [eye[1]] if good else eye[3:]
+                cols = [[a*x+b*y for x, y in zip(eye[2], e)],
+                        [-b*x+a*y for x, y in zip(eye[2], e)], eye[0]] + extra
+                need([[dot(x, y) for y in cols] for x in cols] == eye, "unitary")
+                # F on the actual x,l cut is diag(q,0) in both cases.
+                block = [[v[t] for t in (1, *range(3, d))] for v in (cols[0], cols[2])]
+                need([[dot(x, y) for y in block] for x in block] == [[q, 0], [0, 0]],
+                     "same feedback with and without dark sector")
+                row = eye[0]
+                rows = []
+                for _ in range(d):
+                    rows.append(row)
+                    row = [dot(row, v) for v in cols]
+                need(rank(rows) == (d if good else 3), "root observability")
+                for t in (1, *range(3, d)):
+                    x = eye[t]
+                    for _ in range(k+1):
+                        x = apply(cols, x)
+                        x[0] = x[2] = Q(0)
+                    factor = a if good else (a**(k+1) if t == 1 else Q(1))
+                    need(x == [factor*y for y in eye[t]], "full archive power")
+    print("unitary completions with 1 to 9 hidden ports, same F, opposite convergence")
+
+
 def memory():
     # A left product of elementary positive matrices; read the final
     # operation from the larger row and subtract. Powers of 2 refine.
@@ -307,4 +362,5 @@ if __name__ == "__main__":
     read_groups()
     serial(qs)
     decision()
+    return_ports()
     memory()
