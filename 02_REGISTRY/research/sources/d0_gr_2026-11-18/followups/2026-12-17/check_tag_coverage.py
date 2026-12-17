@@ -303,6 +303,87 @@ def heat_test():
         bound += 264*np.exp(chi)*chi**n/(359*beta*factorial(n))
         need(1.e-12 < err < bound, "heat estimate for a non-cyclic perturbation")
 
+    # One fixed raw matrix with two different positive end normalizations.
+    # The monitor acts on T itself. Do not balance or renormalize a loss.
+    for cmplx in (False, True):
+        for d in (4, 7, 11):
+            u = frame(d, cmplx)
+            e0 = d//2
+            w = frame(d, cmplx)
+            h, e = pro(w[:, :1]), pro(w[:, :e0])
+            q = np.eye(d) - e
+
+            def feedback(v):
+                f = gram(mat(q, v, e))
+                return -np.log1p(-z*np.linalg.eigvalsh(f)).sum()
+
+            for strength in (1.e-4, .003):
+                dep = np.diag(np.exp(-strength*rng.uniform(.05, 1., d)))
+                t = mat(dep, u, dep)
+                loss = tr(np.eye(d)-gram(t))
+                sq = norm2(t-u)
+                discrepancy = -loss-np.log(np.linalg.eigvalsh(gram(t))).sum()
+                need(0 < sq <= discrepancy+1.e-12, "raw normalization midpoint")
+                need(discrepancy <= loss**2/(2*(1-loss))+1.e-12, "log budget")
+                x = h
+                spent = visits = first = 0.
+                for k in range(750):
+                    visits += tr(mat(q, x))
+                    y = mat(t, x, adj(t))
+                    first += (k+1)*tr(mat(h, y))
+                    spent += (k+1)*(tr(x)-tr(y))
+                    x = mat(e-h, y, e-h)+mat(q, y, q)
+                dn, an = d-first, d-e0-visits
+                need(dn+1.e-10 >= spent >= loss-1.e-10, "monitored loss")
+                need(-1.e-10 <= an <= dn+1.e-10, "no counts in a minimal cut")
+                # Test the stronger true-loss version, as well as d_N when small.
+                for v in [loss]+([dn] if dn < 1 else []):
+                    dist = v/sqrt(2*(1-v))
+                    thermal = slope/sqrt(d)*dist
+                    archive = 2*z*sqrt(e0)/(1-z)*dist
+                    need(abs(actual_heat(t)-actual_heat(u)) <= thermal+1.e-12,
+                         "full heat with continuous end weights")
+                    need(abs(feedback(t)-feedback(u)) <= archive+1.e-16,
+                         "full feedback with continuous end weights")
+
+
+def recorded_frame():
+    # Intermediate readings are compulsory here. Even changing the partition
+    # at each step does not evade the finite Hilbert-Schmidt contraction.
+    for n in (2, 3, 5):
+        m = 2*n
+        b = sqrt(1-h0*h0)
+        U = cyclic(np.array([[h0, -b], [b, h0]]), n)
+        H = np.diag([1.] + [0.]*(m-1))
+        gramian = np.zeros((m, m))
+        v = np.eye(m)
+        for _ in range(m):
+            v = mat(U, v)
+            gramian += mat(adj(v), H, v)
+        close(np.linalg.eigvalsh(gramian), [1-h0]*n + [1+h0]*n, "return Gramian")
+        close((1-h0)/(1+h0), p, "golden observability ratio")
+        for varied in (False, True):
+            op = np.eye(m*m)
+            x = frame(m, True)
+            original = norm2(x)
+            dissipation = 0.
+            for i in range(m):
+                if i == 0 or varied:
+                    w = np.eye(m)[:, 1:]
+                    w = mat(w, frame(m-1, True))
+                    projectors = [pro(g) for g in np.array_split(w, 2+(i % 2), axis=1)]
+                    lost = [mat(g, U) for g in projectors]
+                    sup = sum(np.kron(g, g.conj()) for g in lost)
+                y = mat(U, x, adj(U))
+                x = sum(mat(g, y, g) for g in projectors)
+                close(mat(H, x), np.zeros_like(x), "root removed")
+                dissipation += norm2(y-x)
+                op = mat(sup, op)
+            close(original, norm2(x)+dissipation, "measured and missing HS energy")
+            need((1-h0)*original <= m*(1+h0)*dissipation + 1.e-12, "observability")
+            need(np.linalg.svd(op, compute_uv=False)[0]**2 <= 1-p/m+1.e-12,
+                 "uniform bound over all input matrices")
+
 
 def secants():
     # A concrete physical coordinate of the 48 measured loop contrasts.
@@ -343,12 +424,15 @@ def verify():
     hostile()
     return_tests()
     heat_test()
+    recorded_frame()
     secants()
     print("Real and complex cuts: coverage, hidden trace and price bounds.")
     print("Root moment: nonscalar returns, loss, Gram and short thermal moments.")
     print("Averages falsely accept a lossy clock. Fourth-moment defect = 2*p^12.")
     print("Direct heat on K(9,11,13), n=1..4. Numerical controls only.")
     print("A wait away from the root changes short traces. One-column secants, m=48..3072.")
+    print("Recorded histories: uniform HS contraction with fixed and changing projections.")
+    print("Continuous changes of the raw end weights: heat and feedback from loss.")
 
 
 if __name__ == "__main__":
