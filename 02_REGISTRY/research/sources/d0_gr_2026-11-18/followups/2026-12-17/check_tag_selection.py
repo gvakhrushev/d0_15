@@ -155,7 +155,7 @@ def frame_mark(frame, w):
     return product(gates, product(z, adjoint(gates)))
 
 
-def certificate(layers, extra, dormant=False):
+def cut_data(layers, extra, dormant=False):
     # At t=1 the extra column was prepared from 4, at t=2 it is 4 or 8.
     frames = [ID, layers[0], ID, ID]
     live = [v[0] for v in frames]
@@ -166,6 +166,11 @@ def certificate(layers, extra, dormant=False):
         cuts[2] = proj(live[2], ID[extra])
     if dormant:
         cuts[4] = proj(ID[4])   # No live address left, no tag at this stage.
+    return frames, live, active, cuts
+
+
+def certificate(layers, extra, dormant=False):
+    frames, live, active, cuts = cut_data(layers, extra, dormant)
     baseline_data, first_moment, cover, hidden = [], [], [], 0
     reached = [ROOT]
     for t, (u, e, p) in enumerate(zip(layers, active, cuts)):

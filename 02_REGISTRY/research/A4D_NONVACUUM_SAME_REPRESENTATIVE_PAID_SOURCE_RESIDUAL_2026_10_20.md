@@ -195929,3 +195929,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.110. A fresh comparison on the stopped compulsory record
 
 [LB261–265](D0_GR_ROOT_VERDICT_RU.md) use the occupation identity to remove optional measurement times from the second-witness argument. With old addresses the fresh verdict forces the deadline and protects the working source. New names registered after the initial root instead impose a positive error floor, even at immediate closure. Do not apply the old root test to the joint field program. Its calibrated count test in LB260 remains available under the stated hypotheses. GR_closed=false.
+
+### 7ic.111. When retaining one old distinction gives the full two-pass equations
+
+[LB266–276](D0_GR_TWO_PASS_RU.md) put the joint differential into the off-diagonal entries of one issued effect. Reading the old empty record against all marks on the continuing branch is equivalent to joint stationarity on the stated paid class. The two independent rays must agree up to sign. The local reductions factor on a sufficiently large reserve, without the former purity term. Both directions of the regular field transfer use the actual gain. The question, the old inputs, the clock, the working support and the full physical price still need admission under C and D. GR_closed=false.

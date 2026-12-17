@@ -1,0 +1,126 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "tag-choice",
+      "question": "Are the tag and defect zeros compatible with distinct hidden integer losses?",
+      "role": "verification",
+      "key": "replay-check_tag_selection",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_SELECTION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_selection.py"
+    },
+    {
+      "id": "tag-coverage",
+      "question": "Do the clock, working subspace and untapped tag directions satisfy the stated quantitative controls?",
+      "role": "verification",
+      "key": "replay-check_tag_coverage",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_CLOCK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_coverage.py"
+    },
+    {
+      "id": "journal-control",
+      "question": "Can a finite stopped readout certify the joint deficit and exclude extra active axes on the same paid clock?",
+      "role": "verification",
+      "key": "replay-check_tag_journal",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_JOURNAL_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_journal.py"
+    },
+    {
+      "id": "journal-proof",
+      "question": "Can the measured time and inactive counts force a lossless contraction and the active projection under the stated integer gap?",
+      "role": "verification",
+      "key": "replay-D0TagJournal",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_JOURNAL_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagJournal.lean"
+    },
+    {
+      "id": "clock-bound",
+      "question": "Which algebraic steps in clock normalization follow from the stability condition?",
+      "role": "verification",
+      "key": "replay-D0TagRigidity",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_RIGIDITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagRigidity.lean"
+    },
+    {
+      "id": "clock-test",
+      "question": "Does dropping a hypothesis change the full normalized clock?",
+      "role": "verification",
+      "key": "replay-check_tag_rigidity",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_RIGIDITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_rigidity.py"
+    },
+    {
+      "id": "pair-bound",
+      "question": "When do integer arrow costs and contraction force a lossless mirrored clock?",
+      "role": "verification",
+      "key": "replay-D0TagWeights",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_WEIGHTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagWeights.lean"
+    },
+    {
+      "id": "pair-test",
+      "question": "Which orientation and closure controls are needed for the pair argument?",
+      "role": "verification",
+      "key": "replay-check_tag_weights",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_WEIGHTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_weights.py"
+    }
+  ]
+}

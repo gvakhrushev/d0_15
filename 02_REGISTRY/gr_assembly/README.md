@@ -95,6 +95,8 @@ Each row covers the listed arguments and their Python and Lean companions.
 
 | Question | Plan | Scope |
 | --- | --- | --- |
+| Can retention give the full equations of two independent passes? | [two_pass](examples/two_pass_replay.json) | [LB266–276](../research/D0_GR_TWO_PASS_RU.md) |
+| What controls the number of active inputs and the full clock weights? | [tag_clock](examples/tag_clock_replay.json) | [finite record](../research/D0_GR_TAG_JOURNAL_RU.md), [normalization](../research/D0_GR_TAG_RIGIDITY_RU.md), [mirrored pairs](../research/D0_GR_TAG_WEIGHTS_RU.md) |
 | What changes when a question is named after the first preparation? | [root_verdict](examples/root_verdict_replay.json) | [LB261–265](../research/D0_GR_ROOT_VERDICT_RU.md) |
 | What can compulsory records and optional readings determine from a single root? | [forward_price](examples/forward_price_replay.json) | [LB250–260](../research/D0_GR_FORWARD_PRICE_RU.md), [archive trace](../research/D0_GR_TAG_SELECTION_RU.md), [clock](../research/D0_GR_TAG_CLOCK_RU.md) |
 | Can a shared record fix the price while the second witness waits? | [common_verdict](examples/common_verdict_replay.json) | [LB241–249](../research/D0_GR_COMMON_VERDICT_RU.md), [one local bit](../research/D0_GR_ONE_LOCAL_BIT_RU.md) |
