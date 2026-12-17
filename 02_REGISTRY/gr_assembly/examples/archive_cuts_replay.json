@@ -1,0 +1,141 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "check-archive-interval",
+      "question": "When do durations identify the paid cut on all relevant components?",
+      "role": "verification",
+      "key": "replay-check_archive_interval",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ARCHIVE_INTERVAL_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_archive_interval.py"
+    },
+    {
+      "id": "check-archive-law",
+      "question": "When do durations identify the paid cut on all relevant components?",
+      "role": "verification",
+      "key": "replay-check_archive_law",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ARCHIVE_INTERVAL_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_archive_law.py"
+    },
+    {
+      "id": "d0archiveinterval",
+      "question": "When do durations identify the paid cut on all relevant components?",
+      "role": "verification",
+      "key": "replay-D0ArchiveInterval",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ARCHIVE_INTERVAL_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ArchiveInterval.lean"
+    },
+    {
+      "id": "check-archive-tick",
+      "question": "Which archive tick and final comparison can act on the same golden clock?",
+      "role": "verification",
+      "key": "replay-check_archive_tick",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ARCHIVE_TICK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_archive_tick.py"
+    },
+    {
+      "id": "check-tick-law",
+      "question": "Which archive tick and final comparison can act on the same golden clock?",
+      "role": "verification",
+      "key": "replay-check_tick_law",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ARCHIVE_TICK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tick_law.py"
+    },
+    {
+      "id": "d0archivetick",
+      "question": "Which archive tick and final comparison can act on the same golden clock?",
+      "role": "verification",
+      "key": "replay-D0ArchiveTick",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ARCHIVE_TICK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ArchiveTick.lean"
+    },
+    {
+      "id": "check-two-pulses",
+      "question": "Does turning the same aperture reach every unused direction and preserve the full charge?",
+      "role": "verification",
+      "key": "replay-check_two_pulses",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_PULSES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_two_pulses.py"
+    },
+    {
+      "id": "check-pulse-variations",
+      "question": "Does turning the same aperture reach every unused direction and preserve the full charge?",
+      "role": "verification",
+      "key": "replay-check_pulse_variations",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_PULSES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_pulse_variations.py"
+    },
+    {
+      "id": "d0twopulses",
+      "question": "Does turning the same aperture reach every unused direction and preserve the full charge?",
+      "role": "verification",
+      "key": "replay-D0TwoPulses",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_PULSES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TwoPulses.lean"
+    }
+  ]
+}
