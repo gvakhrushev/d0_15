@@ -95,15 +95,21 @@ Each row covers the listed arguments and their Python and Lean companions.
 
 | Question | Plan | Scope |
 | --- | --- | --- |
+| Which equations follow from recovering one hidden distinction? | [blind_balance](examples/blind_balance_replay.json) | [LB206–214](../research/D0_GR_BLIND_BALANCE_RU.md), [joint arithmetic](../research/D0_GR_ONE_BANK_RU.md), [two scales](../research/D0_GR_RULER_LOOP_RU.md) |
+| Which work belongs to a retained sequence of answers? | [retained_history](examples/retained_history_replay.json) | [LB174–190](../research/D0_GR_BORN_RETEST_RU.md), [LB191–205](../research/D0_GR_LAST_RETURN_RU.md), [archive](../research/D0_GR_PAID_ARCHIVE_RETURN_RU.md) |
 | Is there a minimum over fields? Can a nearby input calibrate a flat scale? | [field_saddle](examples/field_saddle_replay.json) | [LB161–173](../research/D0_GR_FIELD_SADDLE_RU.md) |
 | Which retained inputs and completions affect the full source? | [active_source](examples/active_source_replay.json) | [LB102–132](../research/D0_GR_REACHED_PRICE_RU.md), [LB133–143](../research/D0_GR_LOCAL_COMPLETION_RU.md), [LB144–160](../research/D0_GR_WHOLE_CUT_RU.md) |
 | How does a continuation transport earlier work? | [paid_prefix](examples/paid_prefix_replay.json) | [VR](../research/D0_GR_REGULAR_CLOCK_RU.md), [LW](../research/D0_GR_LOCAL_WORK_RU.md), [PE](../research/D0_GR_PREFIX_ENDPOINTS_RU.md), [AP](../research/D0_GR_ARCHIVE_PORT_RU.md), [ZD](../research/D0_GR_ZERO_RETURN_PROBE_RU.md) |
 
 ~~~sh
+python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/blind_balance_replay.json --jobs 4 --replay --state /tmp/d0-blind-report.json
+python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/retained_history_replay.json --jobs 4 --replay --state /tmp/d0-retained-report.json
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/field_saddle_replay.json --jobs 4 --replay --state /tmp/d0-field-report.json
 ~~~
 
-The two other plans run the same way. Use a separate output path for each run.
+For the blind reader use Python 3.10 or later with mpmath available to the interpreter.
+The runner includes the tracked chart, source inventories and pilot inputs
+for the checks that import them. The other plans run the same way. Use a separate output path for each run.
 The full physical price and its admissible variations still require a proof.
 
 Each plan reads all of its arguments and checks from one revision.
