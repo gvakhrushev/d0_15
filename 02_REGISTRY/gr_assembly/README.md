@@ -95,6 +95,7 @@ Each row covers the listed arguments and their Python and Lean companions.
 
 | Question | Plan | Scope |
 | --- | --- | --- |
+| Which rule for choosing a ruler preserves both scalar fields? | [ruler_channel](examples/ruler_channel_replay.json) · NumPy, SymPy and Lean with Mathlib | [gain and free choice](../research/D0_GR_LOCAL_UNITS_RU.md), [old mark](../research/D0_GR_OLD_MARK_RU.md), [clock and cut](../research/D0_GR_TAG_COMPARE_RU.md) |
 | Can retention give the full equations of two independent passes? | [two_pass](examples/two_pass_replay.json) | [LB266–276](../research/D0_GR_TWO_PASS_RU.md) |
 | What controls the number of active inputs and the full clock weights? | [tag_clock](examples/tag_clock_replay.json) | [finite record](../research/D0_GR_TAG_JOURNAL_RU.md), [normalization](../research/D0_GR_TAG_RIGIDITY_RU.md), [mirrored pairs](../research/D0_GR_TAG_WEIGHTS_RU.md) |
 | What changes when a question is named after the first preparation? | [root_verdict](examples/root_verdict_replay.json) | [LB261–265](../research/D0_GR_ROOT_VERDICT_RU.md) |

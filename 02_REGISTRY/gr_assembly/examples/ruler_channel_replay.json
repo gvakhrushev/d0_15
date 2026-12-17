@@ -1,0 +1,111 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "units-replay",
+      "question": "Do finite local unit changes preserve every variational row and can a free split produce negative null Ricci?",
+      "role": "verification",
+      "key": "replay-check_local_units",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_LOCAL_UNITS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_local_units.py"
+    },
+    {
+      "id": "units-channel",
+      "question": "Which channel entries retain the contrast after the connection reaction?",
+      "role": "verification",
+      "key": "replay-D0LocalUnits",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_LOCAL_UNITS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0LocalUnits.lean"
+    },
+    {
+      "id": "old-replay",
+      "question": "How does the measured response depend on the protected rank and the compulsory archive answer?",
+      "role": "verification",
+      "key": "replay-check_old_mark",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_OLD_MARK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_old_mark.py"
+    },
+    {
+      "id": "old-archive",
+      "question": "Can the two conflicting origins share a perfect answer, and how is the error on each secant bounded?",
+      "role": "verification",
+      "key": "replay-D0OldMark",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_OLD_MARK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0OldMark.lean"
+    },
+    {
+      "id": "sign",
+      "question": "Do the two copies distinguish a faulty step and an incorrect cut?",
+      "role": "verification",
+      "key": "replay-check_tag_compare",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_COMPARE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_compare.py"
+    },
+    {
+      "id": "sign-error",
+      "question": "How does an error in the observed comparison affect the price?",
+      "role": "verification",
+      "key": "replay-check_tag_compare_bounds",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_COMPARE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_compare_bounds.py"
+    },
+    {
+      "id": "sign-proof",
+      "question": "What transmission and clock hypotheses suffice for the common price?",
+      "role": "verification",
+      "key": "replay-D0TagCompare",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_COMPARE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagCompare.lean"
+    }
+  ]
+}
