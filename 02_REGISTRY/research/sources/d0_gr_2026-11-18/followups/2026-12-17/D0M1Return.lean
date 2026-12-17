@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Abel
 
 /-! M1 applied to a fixed future profile and to the value of the physical row.
 The classification of the stationary matrices is in the accompanying note. -/
@@ -200,6 +201,54 @@ theorem two_ports (J : Matrix m n ℝ) (P Q C : Matrix m m ℝ)
 theorem paid_return (d b p q x y price : ℝ) :
     (d-p)*price + x + (y+(b-q)*price) + q*price =
       (d-p+b)*price + x + y := by ring
+
+/-- Accessible histories with a positive central answer and at least
+    one successful endpoint. No decoder or orientation is preselected. -/
+theorem blind_comparison (live : Bool → Bool → Bool → Bool → Prop)
+    (base : live true true true true)
+    (active : ∀ a e u v, live a e u v → a = true ∨ e = true)
+    (left : ∀ a e u v, live a e u v → a = true → u = true)
+    (right : ∀ a e u v, live a e u v → e = true → v = true) :
+    (∃ read : Bool → Bool → Bool, ∀ a e u v, live a e u v →
+        read u v = (a != e)) ↔
+      (¬live true false true true ∧ ¬live false true true true) := by
+  constructor
+  · rintro ⟨read, reread⟩
+    have same := reread _ _ _ _ base
+    constructor
+    · intro h
+      have diff := reread _ _ _ _ h
+      rw [same] at diff
+      contradiction
+    · intro h
+      have diff := reread _ _ _ _ h
+      rw [same] at diff
+      contradiction
+  · rintro ⟨no₁, no₂⟩
+    refine ⟨fun u v => u != v, ?_⟩
+    intro a e u v h
+    have ha := active a e u v h
+    have hu := left a e u v h
+    have hv := right a e u v h
+    cases a <;> cases e <;> cases u <;> cases v <;>
+      simp_all
+
+/-- Summing over forgotten outcomes preserves every transmitted sector,
+    independently of the angles on its orthogonal complement. -/
+theorem forgotten_sector [DecidableEq m] (P H : Matrix m m ℝ)
+    (pp : P * P = P) (ph : P * H = H) (hp : H * P = H) :
+    P * (1-H) * P + (1-P) * (1-H) * (1-P) = 1-H := by
+  have cut : (1-P) * (1-H) = 1-P := by
+    rw [Matrix.mul_sub, Matrix.mul_one, Matrix.sub_mul, Matrix.one_mul,
+        ph, sub_self, sub_zero]
+  have idem : (1-P) * (1-P) = 1-P := by
+    rw [Matrix.mul_sub, Matrix.mul_one, Matrix.sub_mul, Matrix.one_mul,
+        pp, sub_self, sub_zero]
+  rw [cut, idem, Matrix.mul_sub, Matrix.mul_one, ph, Matrix.sub_mul, pp, hp]
+  abel
+
+theorem reverse_chain (x y b r price : ℝ) :
+    x + (y+(b-r)*price) + r*price = b*price+x+y := by ring
 
 end Return
 

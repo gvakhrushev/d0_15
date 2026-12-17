@@ -260,6 +260,83 @@ def test_paid_return():
     print("paid return: full 48-axis price, doubled response, independent failures")
 
 
+def test_endpoints():
+    # Physical readouts at the two ends of the word, in the common frame.
+    # No normalisation on any of the eight blocks, including the double refusal.
+    eye = np.eye(8)
+    zero = 0*eye
+    h, k = eye[:, :2], eye[:, 2:4]
+    H, K0 = proj(h), proj(k)
+    L1 = proj(eye[:, 4:6])
+    q = np.array([.39, .57])
+    dq = np.array([.09, -.12])
+    j1 = -np.log1p(-z)
+    def centre(t):
+        w = q + t*dq
+        return proj(h*np.sqrt(1-w)+k*np.sqrt(w))+L1
+    C = centre(0)
+    B = mul(eye-H, C, H)
+    def full(left, right, t=0.):
+        return [H, *left, centre(t), *right[::-1], H, zero]
+    def run(left, right, endpoints=False):
+        path = full(left, right)[:-1]
+        cut = 1+len(left)
+        defect = np.zeros((2, 2))
+        norm = 0.
+        nonzero = set()
+        for bits in product(range(2), repeat=len(path)):
+            a, c, e = bits[0], bits[cut], bits[-1]
+            u, v = bits[cut-1], bits[cut+1]
+            op = eye
+            for p0, bit in zip(path, bits):
+                op = mul(p0 if bit else eye-p0, op)
+            if endpoints:
+                ideal = mul(H if e else eye-H, C if c else eye-C, H if a else eye-H)
+                if (a, c, e) in nonzero:
+                    near(op, zero, "no second history")
+                elif np.linalg.norm(op) > 1e-10:
+                    near(op, ideal, "full Kraus matrix, including rejected inputs")
+                    nonzero.add((a, c, e))
+            prob = (op*op).sum()
+            norm += prob
+            if (a and not all(bits[1:cut])) or (e and not all(bits[cut+1:-1])):
+                near(prob, 0., "both transmissions")
+            if a != e and u == v:
+                defect[c, a] += prob
+        if endpoints:
+            check(len(nonzero) == 8, "eight operators")
+        near(norm, 8, "no history lost")
+        near(defect[0], defect[1], "the central answer may also be hidden")
+        near(defect[1], [np.linalg.norm(mul(p0-H, B))**2 for p0 in (left[-1], right[-1])],
+             "both blind errors on a faithful input")
+        def chain(seq):
+            return price([H, *seq, C], z)
+        near(price(full(left, right), z), tr(C)*j1+chain(left)+chain(right),
+             "reverse telescoping with all ranks", 1e-18)
+        return defect[1]
+    slopes = []
+    for U, V in product((eye, H), repeat=2):
+        left, right = [U, U], [V]*3
+        defect = run(left, right, True)
+        copies = int(U is H)+int(V is H)
+        near(sum(defect), (2-copies)*sum(q*(1-q)), "missing axes")
+        def cost(t):
+            val = price(full(left, right, t), z)
+            near(val, (tr(C)+(2-copies)*(len(eye)-tr(C)))*j1
+                 -copies*np.log1p(-z*(q+t*dq)).sum(), "whole price", 1e-18)
+            return val
+        step = 1e-4
+        slope = (cost(step)-cost(-step))/(2*step*z)
+        near(slope, copies*sum(dq/(1-z*q)), "absolute gain", 4e-10)
+        slopes.append(slope)
+    # Hidden projections may mix different angles and unused directions.
+    D = proj(rot(8, 2, 4, .39)[:, [2, 5]])
+    E = proj(rot(8, 3, 5, -.8)[:, [3, 6, 7]])
+    run([H+D, eye, H+E], [H+K0, H+D])
+    run([H+E, H+D, H+L1], [H+K0, H+proj(eye[:, 6:])])
+    print("eight equal endpoint operators, slopes/z", np.round(slopes, 9))
+
+
 def test_fills_and_source():
     # Every coefficient is an integer in units 1/d. Distinguish all token IDs.
     m = 16
@@ -325,3 +402,4 @@ if __name__ == "__main__":
     test_same_price()
     test_fills_and_source()
     test_paid_return()
+    test_endpoints()
