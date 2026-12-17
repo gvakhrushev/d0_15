@@ -195913,3 +195913,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.106. Absolute first returns of the paid clock
 
 [LB225–232](D0_GR_TWO_RETURNS_RU.md) derive full cyclic unitarity from two absolute first-hit masses for a contraction with no early returns, scalar first effect and the stated total dimension. A trace-norm bound quantifies the heat error before saturation. Section 7 substitutes it into both single-preparation budgets. A separate physical test of the working cut remains essential. The companion checks cover the real moment identity and the literal finite ZC12c wiring with negative controls. The physical admission and full independent acceptance remain open. GR_closed=false.
+
+### 7ic.107. Which fact survives an arbitrary finite archive continuation?
+
+[LB233–240](D0_GR_HISTORY_DEADLINE_RU.md) distinguish a single immutable bit on all monitored returns from a fresh comparison at each active input. On a cyclic clock the former is impossible if one label contains the full live image, even with an immediate second issue. Keeping the computed verdict through a pause permits delay. Reopening the comparison on every live input gives a sharp lower bound on the error of any late readout and controls the complete feedback price through the replica bound. The physical right and requirement to perform that comparison are still open. GR_closed=false.

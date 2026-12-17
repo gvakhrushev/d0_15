@@ -68,6 +68,17 @@ existing forbidden output 11 on multiple continuations of one bank.
 For unknown birth weights, the same detector must also catch a deliberate
 error on each Spin input. Only reached inputs require norm preservation.
 
+**Does a memory of the return force the next step?**
+[The deadline proof](02_REGISTRY/research/D0_GR_HISTORY_DEADLINE_RU.md)
+shows that storing a verdict permits waiting, whereas the ability to compare
+the original return with each new active input gives a sharp error threshold
+for delay. A single unchanged bit readable after every subsequent arrival
+is impossible on the stated cyclic system. For the causal and physical
+assumptions, see [the two lines](02_REGISTRY/research/D0_GR_TWO_LINES_RU.md)
+and [joint stationarity](02_REGISTRY/research/D0_GR_JOINT_STATIONARITY_RU.md).
+The [15 companion checks](02_REGISTRY/gr_assembly/examples/history_deadline_replay.json)
+include the archive obstruction and the full-price calculation.
+
 **Which part of the argument still needs physics?** The
 [single-column construction](02_REGISTRY/research/D0_GR_ONE_COLUMN_RU.md)
 recovers both directions of the regular Einstein and two-scalar limit

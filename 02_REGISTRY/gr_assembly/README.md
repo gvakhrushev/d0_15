@@ -95,6 +95,7 @@ Each row covers the listed arguments and their Python and Lean companions.
 
 | Question | Plan | Scope |
 | --- | --- | --- |
+| Does keeping a record imply a deadline or fix the price? | [history_deadline](examples/history_deadline_replay.json) | [LB233–240](../research/D0_GR_HISTORY_DEADLINE_RU.md), [return bit](../research/D0_GR_RETURN_BIT_RU.md), [replica](../research/D0_GR_REPLICA_TAG_RU.md), [two lines](../research/D0_GR_TWO_LINES_RU.md), [joint input](../research/D0_GR_JOINT_STATIONARITY_RU.md) |
 | When does a preserved reference fix the working cut? | [one_column](examples/one_column_replay.json) | [One column, §§1–7](../research/D0_GR_ONE_COLUMN_RU.md) |
 | Which distinction survives, and how accurately can its execution be priced? | [first_return](examples/first_return_replay.json) | [LB215–224](../research/D0_GR_FIRST_DISTINCTION_RU.md), [first record](../research/D0_GR_FIRST_RECORD_RU.md), [one preparation](../research/D0_GR_SINGLE_PREPARATION_RU.md), [LB225–232](../research/D0_GR_TWO_RETURNS_RU.md) |
 | Which equations follow from recovering one hidden distinction? | [blind_balance](examples/blind_balance_replay.json) | [LB206–214](../research/D0_GR_BLIND_BALANCE_RU.md), [joint arithmetic](../research/D0_GR_ONE_BANK_RU.md), [two scales](../research/D0_GR_RULER_LOOP_RU.md) |
@@ -104,6 +105,9 @@ Each row covers the listed arguments and their Python and Lean companions.
 | How does a continuation transport earlier work? | [paid_prefix](examples/paid_prefix_replay.json) | [VR](../research/D0_GR_REGULAR_CLOCK_RU.md), [LW](../research/D0_GR_LOCAL_WORK_RU.md), [PE](../research/D0_GR_PREFIX_ENDPOINTS_RU.md), [AP](../research/D0_GR_ARCHIVE_PORT_RU.md), [ZD](../research/D0_GR_ZERO_RETURN_PROBE_RU.md) |
 
 ~~~sh
+# The history and deadline checks use NumPy and SciPy.
+python3 -E -B -c 'import numpy, scipy.sparse.csgraph'
+python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/history_deadline_replay.json --jobs 4 --replay --state /tmp/d0-deadline-report.json
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/one_column_replay.json --jobs 4 --replay --state /tmp/d0-column-report.json
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/first_return_replay.json --jobs 4 --replay --state /tmp/d0-first-return-report.json
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/blind_balance_replay.json --jobs 4 --replay --state /tmp/d0-blind-report.json
