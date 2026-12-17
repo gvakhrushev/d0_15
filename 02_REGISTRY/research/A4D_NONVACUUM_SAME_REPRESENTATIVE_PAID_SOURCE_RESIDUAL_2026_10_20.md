@@ -195945,3 +195945,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.114. Which operation pays for the interaction between two passes
 
 [LB295–301](D0_GR_OPEN_PORT_RU.md) load both controls from the same root, repeat the actual word for the second reader and include the full zero port in the price. A stopped first-return journal pins every prefix projector under lossless transmission. A data-only switch with fixed matrices cannot change this price. Admission of the task and the actual medium rule remain open. GR_closed=false.
+
+### 7ic.115. The full return price with every intermediate cut free
+
+[LB302–311](D0_GR_FREE_PATH_RU.md) show that exact old-record recovery without an intermediate transcript implies the two-pass equations for arbitrary cuts. Minimizing over all ranks and directions on both arms gives an explicit angular price. Stationary rotations with a transmission bound give the same covector. The measured channel includes every rejection. Even perfect retention without that selection permits a reversed derivative. Physical admission of these variations and of the task remains open. GR_closed=false.
