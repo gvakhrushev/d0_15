@@ -55,9 +55,9 @@ theorem returns (hv : V * W = 1) (hw : W * V = 1) (hb : B * B = B) :
     Semiring.mul_one, Semiring.one_mul, Ring.mul_neg, Ring.neg_mul, h]
   grind
 
-theorem Split.swap (s : Split e m) : Split m e := ⟨s.mm, s.ee, s.me, s.em⟩
+theorem split_swap (s : Split e m) : Split m e := ⟨s.mm, s.ee, s.me, s.em⟩
 
-theorem Split.idem (s : Split e m) : (e + m) * (e + m) = e + m := by
+theorem split_idem (s : Split e m) : (e + m) * (e + m) = e + m := by
   simp only [Semiring.left_distrib, Semiring.right_distrib, s.ee, s.mm, s.em, s.me]
   grind
 
@@ -142,7 +142,7 @@ theorem branch (s : Split e m) (hx : x = e * x * m + m * x * e)
   have h' : (m + e) * T * (m + e) = q * (m + e) + c * x := by
     rw [Semiring.add_comm m e, h]
   obtain ⟨hee, hem⟩ := corners s hx hq hc h
-  obtain ⟨hmm, hme⟩ := corners s.swap (by rw [Semiring.add_comm]; exact hx) hq hc h'
+  obtain ⟨hmm, hme⟩ := corners (split_swap s) (by rw [Semiring.add_comm]; exact hx) hq hc h'
   have p : pin e m T = q * (e + m) := by rw [pin, hee, hmm, Semiring.left_distrib]
   have a : same e m T = q * q * (e + m) := by
     rw [same, hee, hmm, scaled hq, scaled hq, s.ee, s.mm, ← Semiring.left_distrib]
@@ -179,7 +179,7 @@ theorem cross_return (s : Split e m) (hx : x = e * x * m + m * x * e)
     rw [Ring.mul_neg, Ring.neg_mul, hc X]
   have h' : (e + m) * ret W V (1 - B) * (e + m) = (1 - q) * (e + m) + (-c) * x := by
     rw [hN, Ring.sub_eq_add_neg, Semiring.left_distrib (e + m) 1, Semiring.mul_one, Ring.mul_neg,
-      Semiring.right_distrib, s.idem, Ring.neg_mul, h]
+      Semiring.right_distrib, split_idem s, Ring.neg_mul, h]
     rw [Ring.sub_eq_add_neg, Semiring.right_distrib, Semiring.one_mul, Ring.neg_mul,
       Ring.neg_mul]
     grind
