@@ -68,6 +68,24 @@ existing forbidden output 11 on multiple continuations of one bank.
 For unknown birth weights, the same detector must also catch a deliberate
 error on each Spin input. Only reached inputs require norm preservation.
 
+**When does one old distinction give the field equations?**
+[Two independent passes](02_REGISTRY/research/D0_GR_TWO_PASS_RU.md)
+turn the overlap of the empty record with each old mark into a component
+of the joint derivative. On the specified clock the ability to read that
+distinction after the first zero is equivalent to stationarity. The proof
+keeps both preparation equations and the full determinant. It still needs
+a physical reason for this comparison program and its active inputs.
+[Replay the checks](02_REGISTRY/gr_assembly/examples/two_pass_replay.json).
+
+**What fixes the active inputs and the clock?**
+[The finite return record](02_REGISTRY/research/D0_GR_TAG_JOURNAL_RU.md)
+tests the number of active directions.
+[Book VI stability with contraction](02_REGISTRY/research/D0_GR_TAG_RIGIDITY_RU.md)
+fixes the normalization on the stated golden clocks.
+[Mirrored pairs](02_REGISTRY/research/D0_GR_TAG_WEIGHTS_RU.md) allow the
+underlying arrow costs to vary under additional orientation and closure
+conditions. Each result uses its own clock hypotheses.
+
 **Does a remembered return set a deadline in the field program?**
 [The stopped record](02_REGISTRY/research/D0_GR_ROOT_VERDICT_RU.md)
 forces the next step when a new comparison is available at each live
