@@ -1,0 +1,171 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "check-affine-vacuum",
+      "question": "Does translating the empty record determine the five columns and eight controls?",
+      "role": "verification",
+      "key": "replay-check_affine_vacuum",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_AFFINE_VACUUM_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_affine_vacuum.py"
+    },
+    {
+      "id": "check-vacuum-source",
+      "question": "Does translating the empty record determine the five columns and eight controls?",
+      "role": "verification",
+      "key": "replay-check_vacuum_source",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_AFFINE_VACUUM_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_vacuum_source.py"
+    },
+    {
+      "id": "d0affinevacuum",
+      "question": "Does translating the empty record determine the five columns and eight controls?",
+      "role": "verification",
+      "key": "replay-D0AffineVacuum",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_AFFINE_VACUUM_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0AffineVacuum.lean"
+    },
+    {
+      "id": "check-role-exchange",
+      "question": "What part of the response is fixed by relabelling and exchanging the two lines?",
+      "role": "verification",
+      "key": "replay-check_role_exchange",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ROLE_EXCHANGE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_role_exchange.py"
+    },
+    {
+      "id": "check-role-exchange-source",
+      "question": "What part of the response is fixed by relabelling and exchanging the two lines?",
+      "role": "verification",
+      "key": "replay-check_role_exchange_source",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ROLE_EXCHANGE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_role_exchange_source.py"
+    },
+    {
+      "id": "d0roleexchange",
+      "question": "What part of the response is fixed by relabelling and exchanging the two lines?",
+      "role": "verification",
+      "key": "replay-D0RoleExchange",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ROLE_EXCHANGE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0RoleExchange.lean"
+    },
+    {
+      "id": "check-golden-boost",
+      "question": "Are the two affine transfers and every independent angle realized with the charged amplitude?",
+      "role": "verification",
+      "key": "replay-check_golden_boost",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_GOLDEN_BOOST_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_golden_boost.py"
+    },
+    {
+      "id": "check-boost-planes",
+      "question": "Are the two affine transfers and every independent angle realized with the charged amplitude?",
+      "role": "verification",
+      "key": "replay-check_boost_planes",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_GOLDEN_BOOST_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_boost_planes.py"
+    },
+    {
+      "id": "check-affine-pulses",
+      "question": "Are the two affine transfers and every independent angle realized with the charged amplitude?",
+      "role": "verification",
+      "key": "replay-check_affine_pulses",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_GOLDEN_BOOST_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_affine_pulses.py"
+    },
+    {
+      "id": "check-boost-source",
+      "question": "Are the two affine transfers and every independent angle realized with the charged amplitude?",
+      "role": "verification",
+      "key": "replay-check_boost_source",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_GOLDEN_BOOST_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_boost_source.py"
+    },
+    {
+      "id": "d0goldenboost",
+      "question": "Are the two affine transfers and every independent angle realized with the charged amplitude?",
+      "role": "verification",
+      "key": "replay-D0GoldenBoost",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_GOLDEN_BOOST_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0GoldenBoost.lean"
+    }
+  ]
+}

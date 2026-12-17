@@ -1,0 +1,156 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "name",
+      "question": "Do the three families of forbidden answers determine the remaining amplitude and both open columns?",
+      "role": "verification",
+      "key": "replay-check_four_name",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_four_name.py"
+    },
+    {
+      "id": "gates",
+      "question": "Does the golden gate accept precisely the signed permutations on the full carrier?",
+      "role": "verification",
+      "key": "replay-check_four_gates",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_four_gates.py"
+    },
+    {
+      "id": "clock",
+      "question": "Are there two directional contact spectra with free tape variations and actual vacancies?",
+      "role": "verification",
+      "key": "replay-check_four_clock",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_four_clock.py"
+    },
+    {
+      "id": "heights",
+      "question": "Do the 74 joint variations and the right lift preserve the 42 off-shell rows?",
+      "role": "verification",
+      "key": "replay-check_four_heights",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_four_heights.py"
+    },
+    {
+      "id": "attenuation",
+      "question": "Does the marked correction enter once with quartic accuracy and cubic derivative?",
+      "role": "verification",
+      "key": "replay-check_four_attenuation",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_four_attenuation.py"
+    },
+    {
+      "id": "blind",
+      "question": "Does a joint decision with one copy of each signed input produce the claimed density?",
+      "role": "verification",
+      "key": "replay-check_four_blind",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_four_blind.py"
+    },
+    {
+      "id": "matches",
+      "question": "Which conditional laws allow a comparison of the two full sets of marks?",
+      "role": "verification",
+      "key": "replay-check_four_matches",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_four_matches.py"
+    },
+    {
+      "id": "orientation",
+      "question": "Is the sign forced by quarter turns and binary continuation?",
+      "role": "verification",
+      "key": "replay-check_four_orientation",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_four_orientation.py"
+    },
+    {
+      "id": "comparison",
+      "question": "What positivity follows from the single-pair no-error tests and parity?",
+      "role": "verification",
+      "key": "replay-check_four_comparison",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_four_comparison.py"
+    },
+    {
+      "id": "reader",
+      "question": "Does zero on all duplicate inputs determine each recorded component and give the return formula?",
+      "role": "verification",
+      "key": "replay-D0FourReports",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0FourReports.lean"
+    }
+  ]
+}
