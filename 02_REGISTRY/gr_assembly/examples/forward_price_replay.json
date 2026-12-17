@@ -1,0 +1,126 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "record-phase",
+      "question": "Do all angular changes preserve the compulsory record probabilities while changing the feedback derivative?",
+      "role": "verification",
+      "key": "replay-check_forward_price",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FORWARD_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_forward_price.py"
+    },
+    {
+      "id": "forward-moments",
+      "question": "Do positive-time schedules recover the first four moments, separate the two real endpoints and detect disturbance?",
+      "role": "verification",
+      "key": "replay-check_forward_moments",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FORWARD_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_forward_moments.py"
+    },
+    {
+      "id": "occupation",
+      "question": "Does the compulsory count determine the first moment within the observed time deficit including the dark control?",
+      "role": "verification",
+      "key": "replay-check_root_occupation",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FORWARD_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_root_occupation.py"
+    },
+    {
+      "id": "clock-inverse",
+      "question": "Do survival sums telescope and does the quadratic clock give the claimed inverse on matrices?",
+      "role": "verification",
+      "key": "replay-D0ForwardPrice",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FORWARD_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ForwardPrice.lean"
+    },
+    {
+      "id": "balance",
+      "question": "How do binary transition counts constrain the remaining time under the specified trace interval?",
+      "role": "verification",
+      "key": "replay-D0Occupation",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FORWARD_PRICE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0Occupation.lean"
+    },
+    {
+      "id": "tag-choice",
+      "question": "Are the tag and defect zeros compatible with distinct hidden integer losses?",
+      "role": "verification",
+      "key": "replay-check_tag_selection",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_SELECTION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_selection.py"
+    },
+    {
+      "id": "tag-coverage",
+      "question": "Do the clock, working subspace and untapped tag directions satisfy the stated quantitative controls?",
+      "role": "verification",
+      "key": "replay-check_tag_coverage",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_CLOCK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_coverage.py"
+    },
+    {
+      "id": "tag-selection-lean",
+      "question": "Do the trace gap and rank constraints transfer under the hypotheses of the selection argument?",
+      "role": "verification",
+      "key": "replay-D0TagSelection",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_SELECTION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagSelection.lean"
+    }
+  ]
+}

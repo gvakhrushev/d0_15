@@ -1,0 +1,231 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "return-bit",
+      "question": "Does the marked return test distinguish the admissible cut from a full copy or a delay while retaining the independent field variations?",
+      "role": "verification",
+      "key": "replay-check_return_bit",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RETURN_BIT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_return_bit.py"
+    },
+    {
+      "id": "return-bit-lean",
+      "question": "Do the two orthogonality conditions force the leakage decomposition and exclude waiting on the live branch?",
+      "role": "verification",
+      "key": "replay-D0ReturnBit",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RETURN_BIT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ReturnBit.lean"
+    },
+    {
+      "id": "two-lines",
+      "question": "Do the exact address matchings preserve mass and the independent variations of both preparations under the stated joint tests?",
+      "role": "verification",
+      "key": "replay-check_two_lines",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_LINES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_two_lines.py"
+    },
+    {
+      "id": "two-lines-lean",
+      "question": "Do the verdict and agreement equations give the stated interference and expose the effect of a correlated input?",
+      "role": "verification",
+      "key": "replay-D0TwoLines",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_LINES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TwoLines.lean"
+    },
+    {
+      "id": "joint-stationarity",
+      "question": "Do the integer multiplicities and local signs give the joint stationarity equations for complex inputs with passive memory?",
+      "role": "verification",
+      "key": "replay-check_joint_stationarity",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_JOINT_STATIONARITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_joint_stationarity.py"
+    },
+    {
+      "id": "local-contrast",
+      "question": "Do all 144 address pairs reproduce the signed amplitudes and the paired logarithm on a joint input?",
+      "role": "verification",
+      "key": "replay-check_local_contrast",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_JOINT_STATIONARITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_local_contrast.py"
+    },
+    {
+      "id": "vacant-axis",
+      "question": "Can an allowed rotation on unused axes lower the paired price while preserving the reached records?",
+      "role": "verification",
+      "key": "replay-check_vacant_axis",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_JOINT_STATIONARITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_vacant_axis.py"
+    },
+    {
+      "id": "joint-stationarity-lean",
+      "question": "Do the remainder and variance bounds force the product law and the strict price change under the stated hypotheses?",
+      "role": "verification",
+      "key": "replay-D0JointStationarity",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_JOINT_STATIONARITY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0JointStationarity.lean"
+    },
+    {
+      "id": "replica-tag",
+      "question": "Do the two tensor outputs reproduce the tag and price errors while detecting hidden address mixing and false saturation?",
+      "role": "verification",
+      "key": "replay-check_replica_tag",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_REPLICA_TAG_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_replica_tag.py"
+    },
+    {
+      "id": "degree-normalization",
+      "question": "Can the ZC12c step and both returns be recovered from the raw signed prices for 6, 12 and 24 axes?",
+      "role": "verification",
+      "key": "replay-check_degree_normalization",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_REPLICA_TAG_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_degree_normalization.py"
+    },
+    {
+      "id": "gray-clock",
+      "question": "Do the Gray clocks for 8 and 16 words preserve the return orbit with every routing, sign and timing step counted?",
+      "role": "verification",
+      "key": "replay-check_gray_clock",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_REPLICA_TAG_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_gray_clock.py"
+    },
+    {
+      "id": "replica-tag-lean",
+      "question": "Do the tag identities and the two nonnegative errors give the stated commutation criterion?",
+      "role": "verification",
+      "key": "replay-D0ReplicaTag",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_REPLICA_TAG_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ReplicaTag.lean"
+    },
+    {
+      "id": "history-deadline",
+      "question": "Do the monitored first returns reach the entire active basis, and when does repeating a cut preserve an earlier answer?",
+      "role": "verification",
+      "key": "replay-check_history_deadline",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_HISTORY_DEADLINE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_history_deadline.py"
+    },
+    {
+      "id": "archive-orbit-lean",
+      "question": "Does the first-return recurrence bound the word length and exclude a second answer under the two orbit inclusions?",
+      "role": "verification",
+      "key": "replay-D0ArchiveOrbit",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_HISTORY_DEADLINE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ArchiveOrbit.lean"
+    },
+    {
+      "id": "history-deadline-lean",
+      "question": "Does the common output ray force the deadline error bound even with a later shared continuation or an omitted answer?",
+      "role": "verification",
+      "key": "replay-D0HistoryDeadline",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_HISTORY_DEADLINE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0HistoryDeadline.lean"
+    }
+  ]
+}
