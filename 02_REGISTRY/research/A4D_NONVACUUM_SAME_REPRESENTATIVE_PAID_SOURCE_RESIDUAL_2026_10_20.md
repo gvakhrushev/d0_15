@@ -195905,3 +195905,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.104. A blind address check and one retained distinction
 
 [LB206–214](D0_GR_BLIND_BALANCE_RU.md) apply a single calibrated joint detector and two independently variable address laws to the coupled graph. Exact recovery of a hidden bit after registration for all single-input marks is equivalent to stationarity on all six groups. A late test gives the original dual norm. The physical obligation to admit this process, its full price and the admissible comparison map remain open. GR_closed=false.
+
+### 7ic.105. Existence of a retained distinction without fixing the predicate
+
+[LB215–224](D0_GR_FIRST_DISTINCTION_RU.md) derive the only nonconstant recoverable predicate from connected routing of a single mark. Two literal golden columns per address replace uniform control preparation. Their parity kernels recover every row of LB207, with an explicit attenuation for higher masks. This consumes LB208–214 on the same paid cycle. Physical access, the full cost and the obligation to use this process remain open. GR_closed=false.
