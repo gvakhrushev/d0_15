@@ -1,0 +1,66 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "natural-cut",
+      "question": "Does preserving the reference distinguish a compatible cut from one that preserves only observed probabilities?",
+      "role": "verification",
+      "key": "replay-check_natural_cut",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ONE_COLUMN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_natural_cut.py"
+    },
+    {
+      "id": "exchange-reader",
+      "question": "Do the two lists and their common comparison fix the sign across all 256 inversions?",
+      "role": "verification",
+      "key": "replay-check_exchange_reader",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ONE_COLUMN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_exchange_reader.py"
+    },
+    {
+      "id": "column-equations",
+      "question": "Do the single-column equations recover the independent amplitude responses for 48, 192 and 768 outputs?",
+      "role": "verification",
+      "key": "replay-check_column_equations",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ONE_COLUMN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_column_equations.py"
+    },
+    {
+      "id": "one-column-lean",
+      "question": "Do the intertwining, compression and spanning hypotheses imply the stated column norms and scalar balance?",
+      "role": "verification",
+      "key": "replay-D0OneColumn",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ONE_COLUMN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0OneColumn.lean"
+    }
+  ]
+}

@@ -68,6 +68,18 @@ existing forbidden output 11 on multiple continuations of one bank.
 For unknown birth weights, the same detector must also catch a deliberate
 error on each Spin input. Only reached inputs require norm preservation.
 
+**Which part of the argument still needs physics?** The
+[single-column construction](02_REGISTRY/research/D0_GR_ONE_COLUMN_RU.md)
+recovers both directions of the regular Einstein and two-scalar limit
+for a particular family of physical questions. Its proof requires the
+actual continuation channel to preserve a reference on the full range
+of testable inputs. A visible record alone does not establish that.
+[Two first returns](02_REGISTRY/research/D0_GR_TWO_RETURNS_RU.md)
+bound the heat error independently of that channel under the stated
+dimension, contraction and timing assumptions.
+[Connected preparations](02_REGISTRY/research/D0_GR_FIRST_DISTINCTION_RU.md)
+also determine which distinction a blind reader could preserve.
+
 **When does keeping one bit force the equations?** A blind reader must tell
 whether a sender changed one input before the result was registered.
 In the [joint experiment](02_REGISTRY/research/D0_GR_BLIND_BALANCE_RU.md),
@@ -107,7 +119,9 @@ in [conditions C and D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_20
 from the repository root to see which obligations are ready for review.
 The [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise)
 lists the checks for each part of the argument and explains how to send a separate
-set of questions for independent review. Start with the [blind reader](02_REGISTRY/gr_assembly/examples/blind_balance_replay.json) and [recorded history](02_REGISTRY/gr_assembly/examples/retained_history_replay.json) checks for LB174–214. Use the [field comparison plan](02_REGISTRY/gr_assembly/examples/field_saddle_replay.json) for LB161–173. The [terminal plan](02_REGISTRY/gr_assembly/examples/terminal_replay.json)
+set of questions for independent review. Start with the [single column](02_REGISTRY/gr_assembly/examples/one_column_replay.json)
+and [preparation and first returns](02_REGISTRY/gr_assembly/examples/first_return_replay.json)
+plans for the current argument. Use the [blind reader](02_REGISTRY/gr_assembly/examples/blind_balance_replay.json) and [recorded history](02_REGISTRY/gr_assembly/examples/retained_history_replay.json) checks for LB174–214. Use the [field comparison plan](02_REGISTRY/gr_assembly/examples/field_saddle_replay.json) for LB161–173. The [terminal plan](02_REGISTRY/gr_assembly/examples/terminal_replay.json)
 also checks the Lean proofs and lists the axioms they use. A passing check leaves the physical
 hypotheses above in force.
 
