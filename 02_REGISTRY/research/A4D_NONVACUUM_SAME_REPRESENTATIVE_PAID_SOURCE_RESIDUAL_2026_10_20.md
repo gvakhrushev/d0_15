@@ -195937,3 +195937,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.112. The protected multiplicity of the two-pass source
 
 [LB277–282](D0_GR_OLD_MARK_RU.md) replace the active support condition LB273 by the requirement to distinguish both old classes on every accepted arrival with one answer for archive inputs. Only the class sharing that answer contributes a variable term. The other class contributes integer losses. Both calibrations retain the regular equations. An unrestricted archive response permits exact cancellation by a moving hidden direction. Physical admission and full payment are still open. GR_closed=false.
+
+### 7ic.113. Which choice of ruler preserves both scalar equations
+
+[LB283–294](D0_GR_LOCAL_UNITS_RU.md) absorb a common local gain by exact affine edge conjugation and keep the derivative of the relative weight in the connection reaction. For two retained disagreements the regular Einstein and two-scalar transfer in calibrated coordinates works for every fixed two-output channel with both outputs live and at least one cross transition. Direct assignment alone loses a scalar. An independently variable local split admits a null Ricci source of the wrong sign. Task admission and complete physical payment remain open. GR_closed=false.
