@@ -10,11 +10,10 @@ open Matrix
 open scoped Matrix
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
-local notation "Mat" => Matrix ι ι ℝ
 
 /-- An odd product of two sharp answers is impossible, even for
     unequal ranks. Z is the reflection of the old register. -/
-theorem odd_zero (Z P Q : Mat) (zz : Z * Z = 1)
+theorem odd_zero (Z P Q : Matrix ι ι ℝ) (zz : Z * Z = 1)
     (pp : P * P = P) (qq : Q * Q = Q)
     (ps : Pᴴ = P) (qs : Qᴴ = Q)
     (odd : Z * (Q * P) * Z = -(Q * P)) : Q * P = 0 := by
@@ -25,7 +24,7 @@ theorem odd_zero (Z P Q : Mat) (zz : Z * Z = 1)
   rw [conjTranspose_mul, ps, qs, Matrix.mul_assoc, ← Matrix.mul_assoc Q Q,
       qq, trace_mul_comm, Matrix.mul_assoc, pp, t0]
 
-theorem even_product (Z P Q : Mat) (zz : Z * Z = 1)
+theorem even_product (Z P Q : Matrix ι ι ℝ) (zz : Z * Z = 1)
     (pp : P * P = P) (qq : Q * Q = Q)
     (ps : Pᴴ = P) (qs : Qᴴ = Q)
     (parity : Z * (Q * P) * Z = Q * P ∨ Z * (Q * P) * Z = -(Q * P)) :
@@ -35,22 +34,22 @@ theorem even_product (Z P Q : Mat) (zz : Z * Z = 1)
   · rw [odd_zero Z P Q zz pp qq ps qs h, Matrix.mul_zero, Matrix.zero_mul]
 
 /-- Summing over the other letter forces preservation of the old sectors. -/
-theorem sector (Z P Q : Mat) (zz : Z * Z = 1)
+theorem sector (Z P Q : Matrix ι ι ℝ) (zz : Z * Z = 1)
     (h : Z * (Q * P) * Z = Q * P)
     (k : Z * ((1-Q) * P) * Z = (1-Q) * P) : Z * P = P * Z := by
   have a := congrArg₂ (· + ·) h k
   dsimp only at a
   have e : Q * P + (1-Q) * P = P := by rw [Matrix.sub_mul, Matrix.one_mul]; abel
   rw [← Matrix.add_mul, ← Matrix.mul_add, e] at a
-  have t := congrArg (fun Y : Mat => Y * Z) a
+  have t := congrArg (fun Y : Matrix ι ι ℝ => Y * Z) a
   simpa only [Matrix.mul_assoc, zz, Matrix.mul_one] using t
 
 /-- A nonzero odd block forces a second one on the opposite pair. -/
-theorem opposite_block (P Q B : Mat) (qp : Q * P = 0) (bs : Bᴴ = B)
+theorem opposite_block (P Q B : Matrix ι ι ℝ) (qp : Q * P = 0) (bs : Bᴴ = B)
     (ps : Pᴴ = P) (qs : Qᴴ = Q)
     (nonzero : Q * B * P ≠ 0) : (1-Q) * B * (1-P) ≠ 0 := by
   intro zero
-  have back := congrArg (fun A : Mat => Q * Aᴴ * P) zero
+  have back := congrArg (fun A : Matrix ι ι ℝ => Q * Aᴴ * P) zero
   simp only [conjTranspose_mul, conjTranspose_sub, conjTranspose_one, ps, qs, bs,
     conjTranspose_zero, Matrix.mul_zero, Matrix.zero_mul] at back
   have l : Q * (1-P) = Q := by rw [Matrix.mul_sub, Matrix.mul_one, qp, sub_zero]
@@ -58,7 +57,7 @@ theorem opposite_block (P Q B : Mat) (qp : Q * P = 0) (bs : Bᴴ = B)
   rw [← Matrix.mul_assoc, l, Matrix.mul_assoc, Matrix.mul_assoc B, r, ← Matrix.mul_assoc] at back
   exact nonzero back
 
-theorem complementary (P Q : Mat) (qp : Q * P = 0)
+theorem complementary (P Q : Matrix ι ι ℝ) (qp : Q * P = 0)
     (opp : (1-Q) * (1-P) = 0) : Q = 1-P := by
   rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one, qp,
     sub_zero, sub_eq_zero] at opp
@@ -66,10 +65,10 @@ theorem complementary (P Q : Mat) (qp : Q * P = 0)
 
 /-- For old success and the two old rejection channels it is enough
     to have scalar path sums. On the rejection block T need not be invertible. -/
-theorem rejection_scalar (T D : Mat) (b c : ℝ)
+theorem rejection_scalar (T D : Matrix ι ι ℝ) (b c : ℝ)
     (mixed : T * (1-T) ≠ 0)
     (yes : T * D = b • T) (no : (1-T) * D = c • (1-T)) :
-    D = b • (1 : Mat) := by
+    D = b • (1 : Matrix ι ι ℝ) := by
   have swap : (1-T) * T = T * (1-T) := by
     rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one]
   have equal : b • (T * (1-T)) = c • (T * (1-T)) := by
@@ -86,10 +85,10 @@ theorem rejection_scalar (T D : Mat) (b c : ℝ)
   dsimp only at h
   rwa [← Matrix.add_mul, ← smul_add, sub_add_cancel, Matrix.one_mul] at h
 
-theorem scalar_cut (D : Mat) (b : ℝ) (dd : D * D = D)
-    (scale : D = b • (1 : Mat)) : D = 0 ∨ D = 1 := by
+theorem scalar_cut (D : Matrix ι ι ℝ) (b : ℝ) (dd : D * D = D)
+    (scale : D = b • (1 : Matrix ι ι ℝ)) : D = 0 ∨ D = 1 := by
   rw [scale, Matrix.smul_mul, Matrix.one_mul] at dd
-  have h : (b-1) • (b • (1 : Mat)) = 0 := by rw [sub_smul, one_smul, dd, sub_self]
+  have h : (b-1) • (b • (1 : Matrix ι ι ℝ)) = 0 := by rw [sub_smul, one_smul, dd, sub_self]
   rcases smul_eq_zero.mp h with e | e
   · right
     rw [scale, sub_eq_zero.mp e, one_smul]
