@@ -195917,3 +195917,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.107. Which fact survives an arbitrary finite archive continuation?
 
 [LB233–240](D0_GR_HISTORY_DEADLINE_RU.md) distinguish a single immutable bit on all monitored returns from a fresh comparison at each active input. On a cyclic clock the former is impossible if one label contains the full live image, even with an immediate second issue. Keeping the computed verdict through a pause permits delay. Reopening the comparison on every live input gives a sharp lower bound on the error of any late readout and controls the complete feedback price through the replica bound. The physical right and requirement to perform that comparison are still open. GR_closed=false.
+
+### 7ic.108. A common record fixes the price before it fixes the deadline
+
+[LB241–249](D0_GR_COMMON_VERDICT_RU.md) derive the full feedback variation from compatibility of the difference effect with the sharp continuation event. This permits arbitrary waiting. A single additional joint zero on the old input excludes waiting for a genuine chronological record. A two-projection estimate controls the error of the full price and its normalized secants for the joint stationary apparatus. The physical common record and admission of the actual operations remain open. GR_closed=false.
