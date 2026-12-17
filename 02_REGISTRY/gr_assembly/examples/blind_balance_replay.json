@@ -1,0 +1,231 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "ZQ-comparison",
+      "question": "Do the A12 control inputs and hidden comparison yield the calibrated response in all 42 field directions?",
+      "role": "verification",
+      "key": "replay-check_blind_comparison",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BLIND_COMPARISON_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_blind_comparison.py"
+    },
+    {
+      "id": "ZC-payment",
+      "question": "Do the synchronized clocks preserve the archive Gram matrices and conjugacy on the full regular carrier?",
+      "role": "verification",
+      "key": "replay-check_cyclic_payment",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CYCLIC_PAYMENT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_cyclic_payment.py"
+    },
+    {
+      "id": "ZC-payment-lean",
+      "question": "Do the payment and gluing rules preserve the normalized transport and the compressed effect?",
+      "role": "verification",
+      "key": "replay-D0CyclicPayment",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CYCLIC_PAYMENT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0CyclicPayment.lean"
+    },
+    {
+      "id": "ZC-minimum",
+      "question": "Do the clock controls distinguish equal traces from the claimed minimum and reproduce the field and apparatus slopes?",
+      "role": "verification",
+      "key": "replay-check_cyclic_minimum",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CYCLIC_MINIMUM_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_cyclic_minimum.py"
+    },
+    {
+      "id": "ZC-minimum-lean",
+      "question": "When do the margin and trace conditions force the projection to vanish and propagate that conclusion?",
+      "role": "verification",
+      "key": "replay-D0CyclicMinimum",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CYCLIC_MINIMUM_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0CyclicMinimum.lean"
+    },
+    {
+      "id": "ruler-loop",
+      "question": "Does reversing the reader order change the measured law when all failure flags and independent reader rows are kept?",
+      "role": "verification",
+      "key": "replay-check_ruler_loop",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RULER_LOOP_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_ruler_loop.py"
+    },
+    {
+      "id": "ruler-loop-lean",
+      "question": "Do the independent balance equations and replay error imply the stated lower bound on gain?",
+      "role": "verification",
+      "key": "replay-D0RulerLoop",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RULER_LOOP_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0RulerLoop.lean"
+    },
+    {
+      "id": "verdict-order",
+      "question": "Which orders of the registered letters preserve the field response and solve the independent reference rows?",
+      "role": "verification",
+      "key": "replay-check_verdict_order",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_VERDICT_ORDER_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_verdict_order.py"
+    },
+    {
+      "id": "verdict-order-lean",
+      "question": "Do the unresolved branches and free reference variations force the stated order of the verdict letters?",
+      "role": "verification",
+      "key": "replay-D0VerdictOrder",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_VERDICT_ORDER_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0VerdictOrder.lean"
+    },
+    {
+      "id": "one-bank",
+      "question": "Does the single A11 bank reproduce the field response and its normal directions with the controls held fixed?",
+      "role": "verification",
+      "key": "replay-check_one_bank",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ONE_BANK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_one_bank.py"
+    },
+    {
+      "id": "one-bank-lean",
+      "question": "Do the constraint equations give the claimed pullback and expose the bias from a shared random answer?",
+      "role": "verification",
+      "key": "replay-D0OneBank",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ONE_BANK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0OneBank.lean"
+    },
+    {
+      "id": "LB-balance",
+      "question": "Do the A12 signs, six controls and independent tables recover the derivatives from the single-group Walsh coefficients?",
+      "role": "verification",
+      "key": "replay-check_blind_balance",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BLIND_BALANCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_blind_balance.py"
+    },
+    {
+      "id": "LB-sampler-lean",
+      "question": "Do separate changes of each free answer control the residual when the sampling weights stay fixed?",
+      "role": "verification",
+      "key": "replay-D0FreeSampler",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BLIND_BALANCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0FreeSampler.lean"
+    },
+    {
+      "id": "LB-index-lean",
+      "question": "Do independent variations of the two index laws enforce uniformity with the stated error bounds?",
+      "role": "verification",
+      "key": "replay-D0BlindIndex",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BLIND_BALANCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0BlindIndex.lean"
+    },
+    {
+      "id": "LB-witness-lean",
+      "question": "Does one distinguished column recover all responses on its support and their weighted variance?",
+      "role": "verification",
+      "key": "replay-D0SingleWitness",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BLIND_BALANCE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0SingleWitness.lean"
+    }
+  ]
+}

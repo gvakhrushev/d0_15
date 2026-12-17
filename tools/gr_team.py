@@ -21,9 +21,40 @@ from d0_helper_routes import assign, _route_paths
 
 ROOT = gr.ROOT
 LEAN_SLOT = threading.Lock()
-CAPSULE = Path("02_REGISTRY/research/sources/d0_gr_2026-11-18/followups")
-INPUTS = (CAPSULE, CAPSULE.parents[1] / "d0_native_execution_domain_2026-10-24")
+SOURCES = Path("02_REGISTRY/research/sources")
+CAPSULE = SOURCES / "d0_gr_2026-11-18/followups"
+INPUTS = (CAPSULE, SOURCES / "d0_native_execution_domain_2026-10-24")
+FULL42 = SOURCES / "d0_exact_full42_h4_2026-10-22"
+PILOT = SOURCES / "d0_two_agent_pilot_2026-11-13"
+# check_blind_comparison imports check_single_sign_source, which in turn
+# loads the chart and the round 49 owner at import time.
+BLIND_INPUTS = (
+    FULL42 / "mp_euler.py",
+    FULL42 / "rational_root_center.json",
+    PILOT / "open/round49/SC6_ACTIVE_PORT_OWNER_CHECK.json",
+    PILOT / "direct/round12/compile_source_selectors.py",
+    PILOT / "direct/round12/SELECTOR_COMPILATION.json",
+    PILOT / "direct/round12/TEN_SIGN_REPORT_PALETTE.json",
+)
+EXTRA_INPUTS = {
+    CAPSULE / "2026-12-17/check_blind_comparison.py": BLIND_INPUTS,
+    CAPSULE / "2026-12-17/check_blind_balance.py": BLIND_INPUTS,
+    CAPSULE / "2026-12-17/check_cyclic_minimum.py": BLIND_INPUTS,
+    CAPSULE / "2026-12-17/check_one_bank.py": (
+        *BLIND_INPUTS,
+        PILOT / "direct/round11/source_operator_dag.py",
+        PILOT / "direct/round11/SOURCE_TENSOR_DAG.json",
+    ),
+}
 DEFAULT = ROOT / gr.DIRECTORY / "examples" / "source_replay.json"
+
+
+def replay_inputs(checks):
+    """Use the same tracked inputs for the clean-snapshot check and git archive."""
+    paths = list(INPUTS)
+    for check in checks:
+        paths.extend(EXTRA_INPUTS.get(Path(check), ()))
+    return tuple(dict.fromkeys(map(str, paths)))
 
 
 def frontier(model, target, closed):
@@ -221,7 +252,7 @@ def replay(row, revision):
                 run, reports = run_lean(row["check"], revision, tmp)
                 audit["axioms"] = reports
             else:
-                archive = git("archive", revision, "--", *map(str, INPUTS), raw=True)
+                archive = git("archive", revision, "--", *replay_inputs([row["check"]]), raw=True)
                 subprocess.run(["tar", "-xf", "-", "-C", tmp], input=archive, check=True)
                 run = subprocess.run([sys.executable, "-E", "-B", "-W", "error", row["check"]],
                                      cwd=tmp, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
@@ -294,7 +325,8 @@ def main(argv=None):
             gr.require(all(replayable(row) for row in team["helpers"]),
                        "only read-only Python or standalone Lean verification briefs support replay")
         # A clean tracked snapshot binds the DAG, the argument, all imports and the checker.
-        paths = [gr.DIRECTORY, *map(str, INPUTS)] + [r["argument"] for r in team["helpers"]]
+        inputs = replay_inputs(r["check"] for r in team["helpers"])
+        paths = [gr.DIRECTORY, *inputs] + [r["argument"] for r in team["helpers"]]
         paths.extend(r["check"] for r in team["helpers"])
         gr.require(not git("status", "--porcelain", "--untracked-files=all", "--", *paths),
                    "commit assembly and evidence before routing")
