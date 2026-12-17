@@ -1,0 +1,111 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "free-cycle",
+      "question": "Do arbitrary surplus cuts retain both monitored channels and the full angular price on a closed cycle?",
+      "role": "verification",
+      "key": "replay-check_free_path",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FREE_PATH_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_free_path.py"
+    },
+    {
+      "id": "free-reflection",
+      "question": "How do equal midpoint equations force one rotation for the whole path?",
+      "role": "verification",
+      "key": "replay-D0FreePath",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FREE_PATH_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0FreePath.lean"
+    },
+    {
+      "id": "port-cycle",
+      "question": "Does a common port retain the mixed price of two separately loaded settings?",
+      "role": "verification",
+      "key": "replay-check_open_port",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_OPEN_PORT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_open_port.py"
+    },
+    {
+      "id": "port-bounds",
+      "question": "What does the second reader recover and when is excess rank excluded?",
+      "role": "verification",
+      "key": "replay-D0OpenPort",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_OPEN_PORT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0OpenPort.lean"
+    },
+    {
+      "id": "reaction",
+      "question": "Is the complete calibration paid for including the rejections?",
+      "role": "verification",
+      "key": "replay-check_tag_reactions",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_REACTIONS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_reactions.py"
+    },
+    {
+      "id": "angles",
+      "question": "Do all rotations and both calibration derivatives agree with the full cost?",
+      "role": "verification",
+      "key": "replay-check_tag_stationary",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_REACTIONS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_stationary.py"
+    },
+    {
+      "id": "transfer",
+      "question": "How do the signed contacts constrain the target and the price?",
+      "role": "verification",
+      "key": "replay-D0TagReactions",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_REACTIONS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagReactions.lean"
+    }
+  ]
+}
