@@ -40,6 +40,9 @@ EXTRA_INPUTS = {
     CAPSULE / "2026-12-17/check_blind_comparison.py": BLIND_INPUTS,
     CAPSULE / "2026-12-17/check_blind_balance.py": BLIND_INPUTS,
     CAPSULE / "2026-12-17/check_cyclic_minimum.py": BLIND_INPUTS,
+    # Both reuse the exact arithmetic fixture from check_blind_balance.
+    CAPSULE / "2026-12-17/check_golden_pairs.py": BLIND_INPUTS,
+    CAPSULE / "2026-12-17/check_unlabelled_witness.py": BLIND_INPUTS,
     CAPSULE / "2026-12-17/check_one_bank.py": (
         *BLIND_INPUTS,
         PILOT / "direct/round11/source_operator_dag.py",

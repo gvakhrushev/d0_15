@@ -1,0 +1,261 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "displacement",
+      "question": "Do the measured displacement tables give the stated joint variations and the cost of extra rank?",
+      "role": "verification",
+      "key": "replay-check_displacement",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_DISPLACEMENT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_displacement.py"
+    },
+    {
+      "id": "displacement-lean",
+      "question": "Do the two independent rows and the tree argument give the claimed address response and excess bound?",
+      "role": "verification",
+      "key": "replay-D0Displacement",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_DISPLACEMENT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0Displacement.lean"
+    },
+    {
+      "id": "first-record",
+      "question": "Do the hidden mixtures and paired clocks distinguish a newly issued record from a copy of a previous fact?",
+      "role": "verification",
+      "key": "replay-check_first_record",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIRST_RECORD_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_first_record.py"
+    },
+    {
+      "id": "first-record-lean",
+      "question": "When does leakage from the registered column give a positive response despite equal local traces?",
+      "role": "verification",
+      "key": "replay-D0FirstRecord",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIRST_RECORD_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0FirstRecord.lean"
+    },
+    {
+      "id": "affine-algebra",
+      "question": "Are the two affine blocks of full rank in both frames when all 48 coordinates are independent?",
+      "role": "verification",
+      "key": "replay-check_affine_algebra",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_AFFINE_LOOP_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_affine_algebra.py"
+    },
+    {
+      "id": "affine-reader",
+      "question": "Do the two path orders preserve the failure flags, reverse transport and cyclic return on all 512 columns?",
+      "role": "verification",
+      "key": "replay-check_affine_reader",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_AFFINE_LOOP_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_affine_reader.py"
+    },
+    {
+      "id": "affine-source",
+      "question": "Do the scalar probes reproduce the periodic action and all 42 independent variations?",
+      "role": "verification",
+      "key": "replay-check_affine_source",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_AFFINE_LOOP_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_affine_source.py"
+    },
+    {
+      "id": "affine-loop-lean",
+      "question": "Do the two ruler readings, raw probes and determinant step give the stated stationary equations?",
+      "role": "verification",
+      "key": "replay-D0AffineLoop",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_AFFINE_LOOP_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0AffineLoop.lean"
+    },
+    {
+      "id": "single-preparation",
+      "question": "Do the five sharp addresses give the claimed leakage and recovery on the same prepared input?",
+      "role": "verification",
+      "key": "replay-check_single_preparation",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_SINGLE_PREPARATION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_single_preparation.py"
+    },
+    {
+      "id": "single-stencil",
+      "question": "Do the independent arithmetic rows hold for all 48 oriented cells at a single base point?",
+      "role": "verification",
+      "key": "replay-check_single_stencil",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_SINGLE_PREPARATION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_single_stencil.py"
+    },
+    {
+      "id": "prefix-isometry",
+      "question": "Do the two stopping times detect the false normalizations on the 23-layer clock?",
+      "role": "verification",
+      "key": "replay-check_prefix_isometry",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_SINGLE_PREPARATION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_prefix_isometry.py"
+    },
+    {
+      "id": "single-preparation-lean",
+      "question": "Do the recovery bounds, preserved bit and label equations force a common gain and balanced response?",
+      "role": "verification",
+      "key": "replay-D0SinglePreparation",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_SINGLE_PREPARATION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0SinglePreparation.lean"
+    },
+    {
+      "id": "golden-pairs",
+      "question": "Do all four outcomes of the golden pair reproduce the six group responses with their measured biases?",
+      "role": "verification",
+      "key": "replay-check_golden_pairs",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIRST_DISTINCTION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_golden_pairs.py"
+    },
+    {
+      "id": "unlabelled-witness",
+      "question": "Which overlaps connect the unlabelled inputs for both answers, and which faults survive a missing group?",
+      "role": "verification",
+      "key": "replay-check_unlabelled_witness",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIRST_DISTINCTION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_unlabelled_witness.py"
+    },
+    {
+      "id": "unknown-fact-lean",
+      "question": "Does readability of one unknown fact on both outputs force equality along the overlap graph?",
+      "role": "verification",
+      "key": "replay-D0UnknownFact",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIRST_DISTINCTION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0UnknownFact.lean"
+    },
+    {
+      "id": "return-saturation",
+      "question": "Do the paid ZC12c clocks for two and four pairs give the exact signed returns and Gram matrix under the stated controls?",
+      "role": "verification",
+      "key": "replay-check_return_saturation",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_RETURNS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_return_saturation.py"
+    },
+    {
+      "id": "return-saturation-lean",
+      "question": "Do the two return moments of a contraction force saturation and the recurrence on the reached inputs?",
+      "role": "verification",
+      "key": "replay-D0ReturnSaturation",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_RETURNS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ReturnSaturation.lean"
+    }
+  ]
+}

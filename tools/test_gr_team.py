@@ -131,8 +131,12 @@ class PythonReplay(TestCase):
             self.day / "check_blind_comparison.py": common,
             self.day / "check_blind_balance.py": common,
             self.day / "check_cyclic_minimum.py": common,
+            self.day / "check_golden_pairs.py": common,
+            self.day / "check_unlabelled_witness.py": common,
             self.day / "check_one_bank.py": bank,
             self.day / "check_field_scale.py": t.INPUTS,
+            self.day / "check_return_saturation.py": t.INPUTS,
+            self.day / "check_single_stencil.py": t.INPUTS,
             t.CAPSULE / "2026-12-16/check_one_bank.py": t.INPUTS,
         }
         for check, inputs in checks.items():
