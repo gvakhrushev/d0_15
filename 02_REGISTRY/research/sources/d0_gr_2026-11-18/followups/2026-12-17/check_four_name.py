@@ -92,7 +92,8 @@ def dilate(a):
 
 
 K = 2.0  # one attenuation for every edge in either order
-L = 2.0  # each of the two open columns and the input lift
+L = 2.0  # input lift
+SCALE = 1.5  # per presented old letter
 
 
 def detector(km, kn, lift, route, psi):
@@ -103,7 +104,7 @@ def detector(km, kn, lift, route, psi):
     a = np.einsum("ij,jklm->iklm", G, root)
     a[1] = np.einsum("ij,jlm->ilm", G, a[1])
     for side, path in enumerate(([np.linalg.inv(g) for g in route[::-1]], route)):
-        blocks = [extend(kn.T)/L, lift/L, *(g/K for g in path[::-1]), extend(km)/L]
+        blocks = [extend(kn.T)/SCALE**3, lift/L, *(g/K for g in path[::-1]), extend(km)/SCALE**3]
         for j, block in enumerate(blocks, 1):
             wires = [*range(5), *range(5*j, 5*j+5)]
             a[1, side, wires] = dilate(block)@a[1, side, wires]
@@ -116,9 +117,14 @@ def detector(km, kn, lift, route, psi):
 
 
 def test():
-    w = np.array([.2, -.35, .24])
+    w = np.array([.2, -.35, .24])/3
+    need(0 < 24*(w@w) <= 1, "full name contraction")
     F = w[:, None, None, None, None]*constraints()
+    form = F.reshape(3, -1)
+    close(form@form.T, 24*np.outer(w, w), "full accepted block on all inputs")
+    need(np.linalg.norm(form, 2) <= 1, "reader must extend on the whole tensor space")
     e = axes+.18*rng.normal(size=(4, 4))
+    need(max(np.linalg.norm(e, axis=0)) < SCALE, "old column preparations")
     b, E = np.linalg.inv(e), np.linalg.det(e)
     need(E > 0 and abs(E-1) > .05, "nonunit frame")
     k = [opened(F, e, i) for i in range(4)]
@@ -127,7 +133,7 @@ def test():
     sigma = psi@psi.T
     need(np.linalg.eigvalsh(sigma)[0] > 0, "positive memory")
     weight = w@sigma@w
-    gain = 2*p**3*p*np.sqrt(p)/(K**4*L**3)
+    gain = 2*p**3*p*np.sqrt(p)/(K**4*L*SCALE**6)
     missing_name = np.outer(np.cross(w, axes[0, :3]), axes[0, :3])
     missing_name /= np.linalg.norm(missing_name)
     deviations = []

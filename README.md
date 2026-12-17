@@ -49,7 +49,7 @@ substitutions to check in order, working backwards from the field equations.
 | Required operation | Derivation | Physical input to verify |
 |---|---|---|
 | Recover all 42 equations from 74 variations | [Eight inputs from one record](02_REGISTRY/research/D0_GR_AFFINE_VACUUM_RU.md) and [the actual lift](02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md#5-предел-остаток-и-проверка-вмешательства-в-прибор) | Vary both connections and both sets of four amplitudes independently. Bound the gain and every probe norm. |
-| Obtain the two dual directions | [One reader in both directions](02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md#прямой-и-обратный-запрос-к-одному-прибору) | The same memory must be available on reversal. A shared table of probabilities is insufficient. |
+| Obtain the two dual directions | [One reader in both directions](02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md#прямой-и-обратный-запрос-к-одному-прибору) | The same memory must be available on reversal. The prepared input must overlap the successful output. |
 | Carry the signal around each cell | [Golden pulses on the two rulers](02_REGISTRY/research/D0_GR_GOLDEN_BOOST_RU.md) and [exchange of readers](02_REGISTRY/research/D0_GR_ROLE_EXCHANGE_RU.md) | Keep rejected outputs and the derivative of the actual attenuation. |
 | Identify the two paid changes of question | [Current claims](02_REGISTRY/research/D0_GR_RECORD_WINDOW_RU.md) and [a returned bit](02_REGISTRY/research/D0_GR_RECORD_ECHO_RU.md) | A right to check a record later does not imply a present right to issue it. Parallel records can hide both changes. |
 
