@@ -95,6 +95,7 @@ Each row covers the listed arguments and their Python and Lean companions.
 
 | Question | Plan | Scope |
 | --- | --- | --- |
+| Which old questions survive a change in the timing of readout? | [delayed_reading](examples/delayed_reading_replay.json) · NumPy and Lean with Mathlib | [common attenuation](../research/D0_GR_WEAK_READ_RU.md), [two bits and the separate Lean check](../research/D0_GR_TWO_WITNESSES_RU.md#10-воспроизведение-и-область-проверки), [shared cut](../research/D0_GR_TAG_PAIRED_RU.md), [exchange](../research/D0_GR_TAG_EXCHANGE_RU.md) |
 | Does retention fix the price when the cut itself varies? | [free_memory](examples/free_memory_replay.json) · NumPy and Lean with Mathlib | [arbitrary ranks](../research/D0_GR_FREE_PATH_RU.md), [lossless transfer](../research/D0_GR_OPEN_PORT_RU.md), [paid calibration](../research/D0_GR_TAG_REACTIONS_RU.md) |
 | Which rule for choosing a ruler preserves both scalar fields? | [ruler_channel](examples/ruler_channel_replay.json) · NumPy, SymPy and Lean with Mathlib | [gain and free choice](../research/D0_GR_LOCAL_UNITS_RU.md), [old mark](../research/D0_GR_OLD_MARK_RU.md), [clock and cut](../research/D0_GR_TAG_COMPARE_RU.md) |
 | Can retention give the full equations of two independent passes? | [two_pass](examples/two_pass_replay.json) | [LB266–276](../research/D0_GR_TWO_PASS_RU.md) |

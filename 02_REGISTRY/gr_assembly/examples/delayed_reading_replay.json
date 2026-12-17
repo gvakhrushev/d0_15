@@ -1,0 +1,156 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "weak-cycle",
+      "question": "Can a delayed reading detect lost directions for noncommuting rotations while retaining the full price?",
+      "role": "verification",
+      "key": "replay-check_weak_read",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_WEAK_READ_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_weak_read.py"
+    },
+    {
+      "id": "weak-recurrence",
+      "question": "Does elimination lead to the symmetric recurrence and its terminal condition?",
+      "role": "verification",
+      "key": "replay-D0WeakRead",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_WEAK_READ_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0WeakRead.lean"
+    },
+    {
+      "id": "bits",
+      "question": "How does preserving the measured law constrain intermediate ranks?",
+      "role": "verification",
+      "key": "replay-check_two_witnesses",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_WITNESSES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_two_witnesses.py"
+    },
+    {
+      "id": "port",
+      "question": "Does the old response survive the open-port clock?",
+      "role": "verification",
+      "key": "replay-check_tag_open",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_PAIRED_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_open.py"
+    },
+    {
+      "id": "twice",
+      "question": "Does the paired full price give twice the response?",
+      "role": "verification",
+      "key": "replay-check_tag_double_source",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_PAIRED_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_double_source.py"
+    },
+    {
+      "id": "pair",
+      "question": "Which reactions are fixed by the two charged runs?",
+      "role": "verification",
+      "key": "replay-check_tag_paired",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_PAIRED_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_paired.py"
+    },
+    {
+      "id": "same",
+      "question": "Which hypotheses transport the paired derivative?",
+      "role": "verification",
+      "key": "replay-D0TagPaired",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_PAIRED_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagPaired.lean"
+    },
+    {
+      "id": "swap",
+      "question": "Do exchanged records detect extra directions?",
+      "role": "verification",
+      "key": "replay-check_tag_exchange",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_EXCHANGE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_exchange.py"
+    },
+    {
+      "id": "anon",
+      "question": "What can be recovered without access to the old address?",
+      "role": "verification",
+      "key": "replay-check_tag_anonymous",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_EXCHANGE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_anonymous.py"
+    },
+    {
+      "id": "swap-proof",
+      "question": "Which rank bounds are forced by the exchange?",
+      "role": "verification",
+      "key": "replay-D0TagExchange",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_EXCHANGE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagExchange.lean"
+    }
+  ]
+}
