@@ -41,6 +41,27 @@ is the missing physical step. Derive the full response of the
 on those same inputs, or bound the difference after calibration and
 lifting back to the field tests.
 
+**How does the proposed field experiment work?** Start with the last row of
+the derivation and check each earlier operation on the same execution.
+The last column gives a way to test the scope of each result.
+
+| Required step | Evidence | What can break the argument? |
+|---|---|---|
+| Recover two scalar fields from the observed weights | [Local units, LB283–294](02_REGISTRY/research/D0_GR_LOCAL_UNITS_RU.md) give the exact channel criterion and the transformation of the field equations. | Direct assignment loses one scalar. A freely varying local split permits negative Ricci curvature along light rays. |
+| Account for all field and instrument equations | [Affine transport](02_REGISTRY/research/D0_GR_AFFINE_LOOP_RU.md) and [the two tables](02_REGISTRY/research/D0_GR_TWO_LINES_RU.md) retain both connections, the origin readouts and all intermediate answers. | One shared readout can hide the difference between the two fields. |
+| Derive the complete derivative from an old distinction | [Two independent passes, LB266–276](02_REGISTRY/research/D0_GR_TWO_PASS_RU.md) test the empty record against all old marks after the first zero. | An early copy of the answer defeats the test. |
+| Fix the gain with extra active memory | [Old marks, LB277–282](02_REGISTRY/research/D0_GR_OLD_MARK_RU.md) use a compulsory answer on every accepted visit. | A hidden direction can cancel the source if the archive need never answer. |
+| Identify the full clock and active cut of a reference program | [Two replicas and a golden sign](02_REGISTRY/research/D0_GR_TAG_COMPARE_RU.md) give a separate test under dimension, phase access and transmission assumptions. | Unseen paid directions or additional costs of the tests need their own control. |
+
+[Replay the seven checks](02_REGISTRY/gr_assembly/examples/ruler_channel_replay.json)
+with the [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise).
+The remaining question is why the same physical history requires these comparisons
+and pays for the entire preparation, controls and return. The clock test alone
+does not select a question.
+
+<details>
+<summary>Earlier routes, counterexamples and checks by type of device</summary>
+
 **What can rule out a shortcut?** [KW2–8](02_REGISTRY/research/D0_GR_PRICE_IDENTIFICATION_RU.md#L15-L96)
 show why even perfect rankings of individual programs from one initial
 state can give the wrong stationary fields. The [Lean proof](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-16/D0PriceIdentification.lean)
@@ -191,6 +212,8 @@ the actual inputs.
 | A command stops some branches and continues others | [KT1–20](02_REGISTRY/research/D0_GR_ABSORBING_RECORD_RU.md) bound the feedback correction from closing the unitary clock by the initial rank times `−log(1−z)`. On the generated cut, the normalized error vanishes under the stated comparison bounds. |
 | The paid step preserves norms and reports conditional probabilities | [KS1–14](02_REGISTRY/research/D0_GR_DEADLINE_SOURCE_RU.md) recover the feedback term for the first `10` when the two reported outcomes exhaust each unresolved input. An extra failure channel can change the result. |
 | The payment follows the original code from its empty address | [KR1–12](02_REGISTRY/research/D0_GR_ROOTED_TRANSFER_RU.md) use counts of past paths to preserve earlier charges as the history grows. Physical access to the required initial state remains open. |
+
+</details>
 
 <details>
 <summary>Earlier choices of record, clock and return rule</summary>
