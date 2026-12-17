@@ -1,0 +1,66 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "LB-saddle",
+      "question": "Does SC1 give nonzero mixed differences and opposite price movements on two SAM inputs?",
+      "role": "verification",
+      "key": "replay-check_field_saddle",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIELD_SADDLE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_field_saddle.py"
+    },
+    {
+      "id": "LB-saddle-lean",
+      "question": "Are the two sides certified for asymmetric brackets with endpoint errors?",
+      "role": "verification",
+      "key": "replay-D0FieldSaddle",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIELD_SADDLE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0FieldSaddle.lean"
+    },
+    {
+      "id": "LB-scale",
+      "question": "When does a change of representative avoid the false zero of a powered price?",
+      "role": "verification",
+      "key": "replay-check_field_scale",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIELD_SADDLE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_field_scale.py"
+    },
+    {
+      "id": "LB-scale-lean",
+      "question": "Do the measured rise and actual gains transfer the full unit-ball residual?",
+      "role": "verification",
+      "key": "replay-D0FieldScale",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIELD_SADDLE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0FieldScale.lean"
+    }
+  ]
+}
