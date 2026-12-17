@@ -195925,3 +195925,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.109. Is the force determined by every recorded history?
 
 [LB250–260](D0_GR_FORWARD_PRICE_RU.md) give opposite feedback derivatives with identical probabilities of all compulsory records. Optional measurement times recover every feedback moment through actual forward probabilities on one root. With compulsory measurements the expected number of active-to-archive transitions up to the first root return gives the entire first moment on a cyclic clock and replaces the full mixture in [tag selection (8)](D0_GR_TAG_SELECTION_RU.md). Saturation suffices with the specified working effects. The physical upper bound on that count and the full admission in C are open. GR_closed=false.
+
+### 7ic.110. A fresh comparison on the stopped compulsory record
+
+[LB261–265](D0_GR_ROOT_VERDICT_RU.md) use the occupation identity to remove optional measurement times from the second-witness argument. With old addresses the fresh verdict forces the deadline and protects the working source. New names registered after the initial root instead impose a positive error floor, even at immediate closure. Do not apply the old root test to the joint field program. Its calibrated count test in LB260 remains available under the stated hypotheses. GR_closed=false.
