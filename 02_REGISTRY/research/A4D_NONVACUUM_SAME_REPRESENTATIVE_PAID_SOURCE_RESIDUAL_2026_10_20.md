@@ -195893,3 +195893,15 @@ On an open KT tree, AD2 transports arbitrary old inputs. Holding live outputs an
 [LB161–173](D0_GR_FIELD_SADDLE_RU.md) · [SC1](sources/d0_gr_2026-11-18/followups/2026-12-17/check_field_saddle.py) · [scale](sources/d0_gr_2026-11-18/followups/2026-12-17/check_field_scale.py)
 
 The original seven-bank T3 has a nonzero mixed response on some pair of material inputs at each regular centre with a free full stencil. This supplies both signs in HO3 on a common schedule and a regular calibration line. KW7 still applies to a fixed centre. With movable names, order against one line on the complete variation graph and effective regularity on the line give positive calibration without assuming a nonzero slope at the initial name. Independent rows, physical order and the actual scaled error LB173 must still be established for the full paid law. GR_closed=false.
+
+### 7ic.102. A retained preparation test and the complete field variation
+
+[LB174–190](D0_GR_BORN_RETEST_RU.md) pull the least accepting test after both actual reported outcomes back to the H.1 preparation. With perfect acceptance of the born input, false acceptance of an orthogonal column measures the squared first variation. The original physical test ball and gain in LB181 give a two-way field criterion. Exact finite preservation fails even on shell by LB182. At fixed passive addresses on the real scalar sector, LB183–186 replace the implementation comparison by a no-rejection condition at the centre of the paid instrument, retaining both signs and all independent variations. A transported reader alone fails this substitution. The actual paid operator, the choice of tests and duration, and the full remainder still require physical justification. GR_closed=false.
+
+### 7ic.103. A last execution witness and the price of the whole recorded history
+
+[LB191–205](D0_GR_LAST_RETURN_RU.md) consume II34 and the paid archive transfer on the same recorded tree. The expected KR price has a positive extensive slope for either uniform orientation. Orthogonal increments control the full dual contribution of any bounded terminal correction. The required test, work law, physical cut and remaining rows are premises.
+
+### 7ic.104. A blind address check and one retained distinction
+
+[LB206–214](D0_GR_BLIND_BALANCE_RU.md) apply a single calibrated joint detector and two independently variable address laws to the coupled graph. Exact recovery of a hidden bit after registration for all single-input marks is equivalent to stationarity on all six groups. A late test gives the original dual norm. The physical obligation to admit this process, its full price and the admissible comparison map remain open. GR_closed=false.

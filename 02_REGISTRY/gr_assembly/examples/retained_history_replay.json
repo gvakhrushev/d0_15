@@ -1,0 +1,261 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "UR-replay",
+      "question": "Does the paid replay recover the native conditional states without knowing the initial report probability?",
+      "role": "verification",
+      "key": "replay-check_uniform_replay",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_UNIFORM_REPLAY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_uniform_replay.py"
+    },
+    {
+      "id": "UR-replay-lean",
+      "question": "Do the branch and product estimates control the loss and its variation under replay?",
+      "role": "verification",
+      "key": "replay-D0UniformReplay",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_UNIFORM_REPLAY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0UniformReplay.lean"
+    },
+    {
+      "id": "ZV-copy",
+      "question": "Do two paid copies preserve the old inputs and distinguish early from late registration in the determinant?",
+      "role": "verification",
+      "key": "replay-check_verified_copy",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_VERIFIED_COPY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_verified_copy.py"
+    },
+    {
+      "id": "ZV-copy-lean",
+      "question": "When do the capacity and refinement inequalities force the credit for each reported symbol?",
+      "role": "verification",
+      "key": "replay-D0VerifiedCopy",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_VERIFIED_COPY_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0VerifiedCopy.lean"
+    },
+    {
+      "id": "LB-retest",
+      "question": "Does the minimum false acceptance rate recover the squared response, including the loss under finer registration?",
+      "role": "verification",
+      "key": "replay-check_born_retest",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BORN_RETEST_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_born_retest.py"
+    },
+    {
+      "id": "LB-retest-lean",
+      "question": "Do the slope and false acceptance bounds hold for both real orientations and the tested directions?",
+      "role": "verification",
+      "key": "replay-D0BornRetest",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BORN_RETEST_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0BornRetest.lean"
+    },
+    {
+      "id": "LB-contrast",
+      "question": "How much contrast survives two records on the full SAM effect, and which tests miss dephasing?",
+      "role": "verification",
+      "key": "replay-check_retained_contrast",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BORN_RETEST_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_retained_contrast.py"
+    },
+    {
+      "id": "LB-contrast-lean",
+      "question": "Do the overlap bounds control repeated loss and its inverse in the stated probability range?",
+      "role": "verification",
+      "key": "replay-D0RetainedContrast",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BORN_RETEST_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0RetainedContrast.lean"
+    },
+    {
+      "id": "ZB-batch",
+      "question": "Do the paid pointer programs and their positive paths give the claimed counts of pivotal and completed histories?",
+      "role": "verification",
+      "key": "replay-check_retained_batch",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RETAINED_BATCH_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_retained_batch.py"
+    },
+    {
+      "id": "ZB-batch-lean",
+      "question": "Do the gain, lift and address bounds transfer the source for the stated verdict rules?",
+      "role": "verification",
+      "key": "replay-D0RetainedBatch",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RETAINED_BATCH_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0RetainedBatch.lean"
+    },
+    {
+      "id": "paid-archive",
+      "question": "Does the paid archive transfer preserve the rooted adjoint and the changing determinant terms on the tested clocks?",
+      "role": "verification",
+      "key": "replay-check_paid_archive_return",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_PAID_ARCHIVE_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_paid_archive_return.py"
+    },
+    {
+      "id": "paid-archive-lean",
+      "question": "Do the archive and last-step conditions imply the stated leakage and finite return bounds?",
+      "role": "verification",
+      "key": "replay-D0PaidArchiveReturn",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_PAID_ARCHIVE_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0PaidArchiveReturn.lean"
+    },
+    {
+      "id": "LB-last",
+      "question": "Does the final tail test give the exact active and passive laws and the KR5 minima for each retained journal?",
+      "role": "verification",
+      "key": "replay-check_last_return",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_LAST_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_last_return.py"
+    },
+    {
+      "id": "LB-return-lean",
+      "question": "Does a positive success requirement bound the number of contributing addresses and their gain?",
+      "role": "verification",
+      "key": "replay-D0ReturnWitness",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_LAST_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ReturnWitness.lean"
+    },
+    {
+      "id": "LB-delivery-lean",
+      "question": "Which delivery inputs are excluded from the retained subspace when the archive is fixed?",
+      "role": "verification",
+      "key": "replay-D0ArchiveDelivery",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_LAST_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ArchiveDelivery.lean"
+    },
+    {
+      "id": "LB-journal-lean",
+      "question": "Given the lower bound on direct choices, which counts attain the two parity-dependent journal prices?",
+      "role": "verification",
+      "key": "replay-D0JournalPrice",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_LAST_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0JournalPrice.lean"
+    },
+    {
+      "id": "LB-tree-lean",
+      "question": "Does the sum of conditional contrasts give the variance bound on a finite binary journal tree?",
+      "role": "verification",
+      "key": "replay-D0PriceTree",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_LAST_RETURN_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0PriceTree.lean"
+    }
+  ]
+}

@@ -68,6 +68,17 @@ existing forbidden output 11 on multiple continuations of one bank.
 For unknown birth weights, the same detector must also catch a deliberate
 error on each Spin input. Only reached inputs require norm preservation.
 
+**When does keeping one bit force the equations?** A blind reader must tell
+whether a sender changed one input before the result was registered.
+In the [joint experiment](02_REGISTRY/research/D0_GR_BLIND_BALANCE_RU.md),
+perfect recovery is equivalent to stationarity of the field, the internal
+arithmetic and both address distributions. The reader can fail even on a
+solution if changes to two inputs must also be recognized. The
+[history price bound](02_REGISTRY/research/D0_GR_LAST_RETURN_RU.md#7-почему-усреднение-полной-цены-меняет-вывод)
+controls a separate choice of payment by the expected cost of the recorded
+sequence. We still need a physical reason to require these tests and account
+for the cost of the actual execution.
+
 **Can the shortest history select the gravitational field?** On the original
 H.1 apparatus with two independently adjustable matter inputs, [LB161–167](02_REGISTRY/research/D0_GR_FIELD_SADDLE_RU.md)
 give both a cheaper and a more expensive competitor for the same setup.
@@ -96,7 +107,7 @@ in [conditions C and D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_20
 from the repository root to see which obligations are ready for review.
 The [parallel review guide](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise)
 lists the checks for each part of the argument and explains how to send a separate
-set of questions for independent review. Start with the [field comparison plan](02_REGISTRY/gr_assembly/examples/field_saddle_replay.json) for LB161–173. The [terminal plan](02_REGISTRY/gr_assembly/examples/terminal_replay.json)
+set of questions for independent review. Start with the [blind reader](02_REGISTRY/gr_assembly/examples/blind_balance_replay.json) and [recorded history](02_REGISTRY/gr_assembly/examples/retained_history_replay.json) checks for LB174–214. Use the [field comparison plan](02_REGISTRY/gr_assembly/examples/field_saddle_replay.json) for LB161–173. The [terminal plan](02_REGISTRY/gr_assembly/examples/terminal_replay.json)
 also checks the Lean proofs and lists the axioms they use. A passing check leaves the physical
 hypotheses above in force.
 

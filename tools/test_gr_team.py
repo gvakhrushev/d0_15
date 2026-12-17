@@ -110,6 +110,41 @@ class Routes(TestCase):
             self.assertFalse(t.replayable(dict(row, **patch_)))
 
 
+class PythonReplay(TestCase):
+    day = t.CAPSULE / "2026-12-17"
+    head = "a" * 40
+
+    def test_scoped_archive_and_batch_inputs(self):
+        sources = t.CAPSULE.parents[1]
+        pilot = sources / "d0_two_agent_pilot_2026-11-13"
+        full42 = sources / "d0_exact_full42_h4_2026-10-22"
+        common = (
+            *t.INPUTS, full42 / "mp_euler.py", full42 / "rational_root_center.json",
+            pilot / "open/round49/SC6_ACTIVE_PORT_OWNER_CHECK.json",
+            pilot / "direct/round12/compile_source_selectors.py",
+            pilot / "direct/round12/SELECTOR_COMPILATION.json",
+            pilot / "direct/round12/TEN_SIGN_REPORT_PALETTE.json",
+        )
+        bank = (*common, pilot / "direct/round11/source_operator_dag.py",
+                pilot / "direct/round11/SOURCE_TENSOR_DAG.json")
+        checks = {
+            self.day / "check_blind_comparison.py": common,
+            self.day / "check_blind_balance.py": common,
+            self.day / "check_cyclic_minimum.py": common,
+            self.day / "check_one_bank.py": bank,
+            self.day / "check_field_scale.py": t.INPUTS,
+            t.CAPSULE / "2026-12-16/check_one_bank.py": t.INPUTS,
+        }
+        for check, inputs in checks.items():
+            with self.subTest(check=check), patch.object(t, "git", return_value=b"archive") as git, \
+                    patch.object(t.subprocess, "run") as run:
+                run.return_value = t.subprocess.CompletedProcess([], 0, b"ok")
+                result = t.replay(dict(role="verification", paths=[], check=str(check)), self.head)
+                self.assertTrue(result["ok"])
+                git.assert_called_once_with("archive", self.head, "--", *map(str, inputs), raw=True)
+        self.assertCountEqual(t.replay_inputs(map(str, checks)), map(str, bank))
+
+
 class LeanReplay(TestCase):
     row = dict(role="verification", paths=[], check=str(t.CAPSULE / "2026-12-16/D0PaidReset.lean"))
     head = "a" * 40
