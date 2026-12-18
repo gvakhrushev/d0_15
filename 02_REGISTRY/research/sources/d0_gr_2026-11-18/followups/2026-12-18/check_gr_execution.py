@@ -386,6 +386,154 @@ def literal_clock(coef):
     print("literal G X CX clock, length, edges, gross", counts, "price change", delta, flush=True)
 
 
+def paired_price(mon, derivative, coef, L):
+    """Derivative from the work channel at exactly one refused lap."""
+    Z = thermal_sum(mon, coef, L)
+    y = mon.T
+    answer = 0.
+    for k in range(L, len(coef), L):
+        answer += (k//L)*coef[k]*math.cos(k*ALPHA)*np.trace(product(y, derivative))
+        y = product(y, mon)
+    return 4*L*answer/(BETA*Z)
+
+
+def from_active(W, first, twice, coef, L, coherent=False):
+    """Only ordinary active outputs at one and two periods. No intermediate flag."""
+    if coherent:
+        u = math.cos(L*ALPHA)
+        divisor = -math.sin(L*ALPHA)**2
+    else:
+        u = (1+(p-p*p)**L)/2
+        divisor = (1-u)**2
+    gap = twice-u*(product(W, first)+product(first, W))
+    return paired_price(W, gap/divisor, coef, L)
+
+
+def active_only(stages, U, W, coef, eps, price, scale):
+    """One and two complete active outputs, both with and without dephasing.
+    For every column independently take the derivative of the output density
+    times the calibrated output. No reference copy or sum of path amplitudes.
+    """
+    L, d = len(stages), len(W)
+    # input index, output ket, output bra
+    pure = np.einsum("ij,ik->ijk", np.eye(d), np.eye(d))
+    counts = [pure, 0.*pure]
+    def propagate(matrix, xs):
+        tmp = np.einsum("ij,bjk->bik", matrix, xs)
+        return np.einsum("bik,jk->bij", tmp, matrix)
+    def recover(xs, target):
+        return np.einsum("bij,jb->ib", xs.imag/eps, target)
+    split, joined = [], []
+    target, full = np.eye(d), np.eye(2*d)
+    for lap in (1, 2):
+        for sides in stages:
+            moved = [propagate(side, x) for side, x in zip(sides, counts)]
+            counts = [p*moved[b]+p*p*moved[1-b] for b in (0, 1)]
+        target, full = product(W, target), product(U, full)
+        expected = np.einsum("ij,kj->jik", target, target)
+        factor = (1+(p-p*p)**(lap*L))/2
+        close(counts[0].real, factor*expected, "unobserved archive and all active columns")
+        split.append(recover(counts[0], target))
+        factor = math.cos(lap*L*ALPHA)
+        data = propagate(full[:d, :d], pure)
+        close(data.real, factor**2*expected, "coherent active channel, same clock")
+        joined.append(recover(data, target)/factor)
+    for coherent, pair in enumerate((split, joined)):
+        cost = from_active(W, *pair, coef, L, coherent)
+        need(abs(cost-price) < 5.e-9*scale, "all price derivatives using active endpoints only")
+    return split
+
+
+def two_laps(cmds, directions, coef, density=False):
+    """Independently compare the coherent heat and genuinely separated medium histories.
+    All intermediate outcomes are unobserved. Keep the first refusal and second acceptance.
+    """
+    L, d, eps = len(cmds), len(cmds[0]), 1.e-20
+    G = np.array([[a, -p], [p, a]])
+    H = np.kron(G, np.eye(d))
+    stages = []
+    U, W = np.eye(2*d), np.eye(d)
+    for command, K in zip(cmds, directions):
+        sides = [command+1j*eps*product(command, A) for A in K]
+        stages.append(sides)
+        mixed = np.zeros((2*d, 2*d), dtype=complex)
+        mixed[:d, :d], mixed[d:, d:] = sides
+        U = product(H, mixed, U)
+        W = product(command, W)
+    # Coherent action on both sectors on the full clock.
+    power = np.eye(2*d)
+    Z = (359+2*coef[0])*L*2*d
+    for k in range(L, len(coef), L):
+        power = product(power, U)
+        Z += 4*L*coef[k]*np.trace(power)
+    price = np.log(Z).imag/(eps*BETA)
+    # Actual conditional channel on the retained input with reference.
+    v = np.ones(1)
+    for _ in range((d-1).bit_length()):
+        v = np.kron(v, [a, p])
+    omega = np.diag(v).ravel()
+    if density:
+        matrix = np.outer(omega, omega)
+        states = [matrix, 0.*matrix]
+    paths = [np.eye(d), np.zeros((d, d))]
+    flip = (1-(p-p*p)**L)/2
+    for i, sides in enumerate(stages*2):
+        evolved = [product(side, x) for side, x in zip(sides, paths)]
+        paths = [p*evolved[b]+p*p*evolved[1-b] for b in (0, 1)]
+        if density:
+            maps = [np.kron(side, np.eye(d)) for side in sides]
+            evolved = [product(side, x, side.T) for side, x in zip(maps, states)]
+            states = [p*evolved[b]+p*p*evolved[1-b] for b in (0, 1)]
+        if i == L-1:
+            direct = paths[0].imag/eps/(1-flip)
+            paths[0] *= 0.
+            if density:
+                states[0] *= 0.
+    pair = paths[0]/(flip*flip)
+    close(pair.real, product(W, W), "conditional transfer for two actual laps")
+    derivative = pair.imag/eps
+    if density:
+        rho = states[0]/(flip*flip)
+        end = (product(W, W)*v[None, :]).ravel()
+        close(rho.real, np.outer(end, end), "true unmarked work and its reference")
+        response = np.einsum("ij,j->i", rho.imag/eps, end).reshape(d, d)/v[None, :]
+        close(response, derivative, "operator from the density of one actual pair")
+        derivative = response
+    pulled = paired_price(W, derivative, coef, L)
+    scale = 4*L*coef[L]/(BETA*Z.real)
+    need(abs(pulled-price)/scale < 2.e-10, "unrestricted archive and retained variations")
+    first, second = active_only(stages, U, W, coef, eps, price, scale)
+    close(direct, first/(1-flip), "ordinary one-lap observation")
+    return direct, derivative, price/scale
+
+
+def pressure_test(cmds, mon, coef):
+    rng = np.random.default_rng(712)
+    def twisting(L, d):
+        noise = rng.normal(size=(L, 2, d, d))
+        return noise-noise.transpose(0, 1, 3, 2)
+    n = len(mon)
+    probe = twisting(len(cmds), n)
+    _, _, full = two_laps(cmds, probe, coef)
+    need(abs(full) > .01, "a nonzero combined response")
+    # Relative changes are allowed to violate single-delay agreement away from the centre.
+    probe[:, 1] = -probe[:, 0]
+    fast, pair, relative = two_laps(cmds, probe, coef)
+    need(abs(relative) < 1.e-10 and np.linalg.norm(pair) > .1, "free relative equation solved")
+    # A change at the seam on the archive input never acts on the first lap.
+    probe[:, 0] *= 0
+    probe[1:, 1] *= 0
+    fast, pair, from_q = two_laps(cmds, probe, coef)
+    close(fast, 0., "an ordinary success alone misses the perturbation")
+    need(abs(from_q) > .01 and np.linalg.norm(pair) > .1, "a return detects the missed price")
+    # Independent channel-level replay at a small size. No amplitudes are
+    # combined across lost statuses in this density calculation.
+    for L in (1, 2, 3, 5, 9):
+        short = [np.linalg.qr(rng.normal(size=(4, 4)))[0] for _ in range(L)]
+        two_laps(short, twisting(L, 4), coef, density=True)
+    print("all stages, relative, archive only, same heat units", full, relative, from_q, flush=True)
+
+
 def book_clock():
     coef, B, c = thermal_coefficients()
     literal_clock(coef)
@@ -424,6 +572,7 @@ def book_clock():
         cmds += [np.kron(np.eye(8), slot(y)) for y in (np.eye(2)[::-1], G, np.eye(2)[::-1])]
         cmds += [np.kron(toggle, np.eye(4)), cross, np.kron(toggle, np.eye(4))]
     need(len(cmds) == L, "no free closing command")
+    pressure_test(cmds, mon, coef)
     V = np.zeros((dim*L, dim*L))
     for i, cmd in enumerate(cmds):
         j = (i+1) % L
@@ -477,8 +626,7 @@ def book_clock():
     return coef
 
 
-def thermal_sum(mon, coef):
-    L = PERIOD
+def thermal_sum(mon, coef, L=PERIOD):
     Z = (359+2*coef[0])*L*2*len(mon)
     power = np.eye(len(mon))
     for k in range(L, len(coef), L):
@@ -505,7 +653,26 @@ def calibrated_source(delta, vectors, prefactor, h, coef, report):
     if report:
         need(abs(value(1).imag/(step*slope)-1) < 2.e-12, "first term and full heat derivative")
         print("calibrated heat gain, block model", gamma, "sign", np.sign(slope), flush=True)
-    return np.sign(slope)*out
+    # Give every column a different independent relative orientation as well
+    # as the actual field change. Transfer its measured two-lap response.
+    direction = second_word(q+1j*step)[0].imag/step
+    rng = np.random.default_rng(7418)
+    paired = []
+    for dq in vectors:
+        R = rng.normal(size=mon.shape)
+        R = product(mon, R-R.T)
+        # Opposite additive changes on the two seam inputs. Both are skew in
+        # their input frames. The centre has one common transfer.
+        M = product(mon, direction-R)+product(direction+R, mon)
+        # Coarse active density with the intermediate status discarded. The
+        # geometric perturbation and the relative one sit at the first seam.
+        keep = .5*(1+(p-p*p)**L)
+        first = keep*(direction-R)
+        twice = keep*(product(mon, first)+product(first, mon))+(1-keep)**2*M
+        paired.append(from_active(mon, dq*first, dq*twice, coef, L))
+    via_return = np.array(paired)/(gamma*h**4)
+    close(via_return, out, "two-lap operator and all 74 full price derivatives", 8.e-11)
+    return np.sign(slope)*via_return
 
 
 def source(h, sample, info, weights, coef, inspect=False):

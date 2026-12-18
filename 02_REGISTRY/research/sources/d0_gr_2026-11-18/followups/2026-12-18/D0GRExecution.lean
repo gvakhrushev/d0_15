@@ -321,4 +321,63 @@ theorem witnessed_return (W : Matrix ι ι ℝ) (X : Matrix ι κ ℝ) (Y : Matr
 
 end
 
+
+section
+variable {ι σ : Type*} [Fintype σ]
+
+/-- Expected insertion on one conditioned lap. The two matrices for
+each stage already include the ordered prefix and suffix of the work. -/
+def inserts (r : σ → ℝ) (A B : σ → Matrix ι ι ℝ) : Matrix ι ι ℝ :=
+  ∑ i, (r i • A i + (1-r i) • B i)
+
+/-- Complementing every medium status leaves each transition probability
+unchanged. The two successive endpoint-conditioned laps use complementary
+weights. No relation between the two command variations is needed. -/
+theorem complementary_insertions (r : σ → ℝ) (A B : σ → Matrix ι ι ℝ) :
+    inserts r A B + inserts (fun i => 1-r i) A B = ∑ i, (A i + B i) := by
+  unfold inserts
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [add_add_add_comm, ← add_smul, ← add_smul,
+      add_sub_cancel, add_sub_cancel, one_smul, one_smul]
+
+variable [Fintype ι]
+
+/-- Each thermal harmonic of the full clock is determined by the
+two-lap response. H is the power W to j-2, including the inverse for the
+first harmonic. The statement allows noncommuting perturbations. -/
+theorem paired_clock_covector (W H : Matrix ι ι ℝ) (comm : W * H = H * W)
+    (r : σ → ℝ) (A B : σ → Matrix ι ι ℝ) :
+    trace (H * (W * inserts r A B + inserts (fun i => 1-r i) A B * W)) =
+      trace (H * W * (∑ i, (A i + B i))) := by
+  rw [← complementary_insertions r A B, Matrix.mul_add, Matrix.mul_add,
+      ← Matrix.mul_assoc H W, ← Matrix.mul_assoc H _ W,
+      trace_add, trace_add, trace_mul_comm _ W, ← Matrix.mul_assoc W H, comm]
+
+/-- A projection of the intermediate medium is unnecessary. Subtraction of
+the two direct contributions exposes the same paired covector using only
+the active output at one and two turns. The coefficient d is signed.
+The scalar factors on the two cross blocks are included in B and C. -/
+theorem active_output_covector (W H Y₁ Y₂ B C : Matrix ι ι ℝ)
+    (u d : ℝ) (r : σ → ℝ) (A D : σ → Matrix ι ι ℝ) (comm : W * H = H * W)
+    (step : Y₂ = u • (W * Y₁ + Y₁ * W) + (W * B + C * W))
+    (bc : B + C = d • (inserts r A D + inserts (fun i => 1-r i) A D)) :
+    trace (H * (Y₂ - u • (W * Y₁ + Y₁ * W))) =
+      d * trace (H * W * (∑ i, (A i + D i))) := by
+  rw [step, add_sub_cancel_left, Matrix.mul_add, trace_add,
+      ← Matrix.mul_assoc H W, ← Matrix.mul_assoc H C W, trace_mul_comm _ W,
+      ← Matrix.mul_assoc W H, comm, ← trace_add, ← Matrix.mul_add, bc,
+      complementary_insertions, Matrix.mul_smul, trace_smul, smul_eq_mul]
+
+/-- One real density response recovers the derivative on its reference.
+Here column vectors have one column indexed by Unit. -/
+theorem reference_response (v u : Matrix ι Unit ℝ)
+    (normal : vᴴ * v = 1) (tangent : uᴴ * v = 0) :
+    (u * vᴴ + v * uᴴ) * v = u := by
+  rw [Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_assoc v, normal,
+      tangent, Matrix.mul_one, Matrix.mul_zero, add_zero]
+
+end
+
 end D0GRExecution
