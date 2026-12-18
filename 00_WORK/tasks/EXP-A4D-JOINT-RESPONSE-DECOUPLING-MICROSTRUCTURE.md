@@ -19,6 +19,28 @@ Assembly-Slot: `constitutive`
 > physical GR closure; the live [assembly contract](../../02_REGISTRY/gr_assembly/contract.json)
 > retains its independent admission and complete-price obligations.
 
+## One end-to-end argument on the actual execution
+
+**Native realization and final composition, 18 December 2026.**
+At [c729c9df8](https://github.com/gvakhrushev/d0_15/commit/c729c9df84a9987ed86a9385814fedc6b6ba89ed)
+use Books 00 §3e, I §§1–6, III §§3,25,26, VI §§8,40 and Кв14–33.
+[§7 of the existing argument](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
+binds one returning record to the full price and the two conditional κ limits
+on `native-programme-v1`. Use the first remaining assumption printed by
+`python3 -B tools/gr_assembly.py firewall`. The parent needs physical admission
+of that actual record and its original source in `constitutive`. The ordered
+inputs in §7 remain explicit. Preserve all physical variations, the 74 rows,
+the max dual norm, the 32 internal equations and the actual gain in Ск14–16.
+The smallest decisive test compares the complete history, the hidden duplicate,
+the off-shell source and the nonvacuum lift in
+[one calculation](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py) with its
+[matrix proof](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean).
+Use those two paths and §7 for the argument, with pointers here, in the
+primary artifact and in FOLLOWUPS. Scope enforcement uses AGENTS and
+`tools/gr_assembly.py`, `tools/gr_firewall.py` and their tests. Replacing a
+hypothesis requires a proof at its use. This prototype has no independent
+acceptance. `GR_closed=false`.
+
 ## Establish the physical choice of implementation and its field response
 
 **§7ic.46, native realization, constitutive → B–D.** [JH1–22](../../02_REGISTRY/research/D0_GR_COHERENT_RETURN_RU.md) test a missing map from the original weighted paths to IB155–164 and CP13 at the measured A67 cut. Use one prohibited outcome before registration or compare consecutive actual preparations by JH15–16. Preserve the true paid marginals, rank, exact invalid support, clock, gain and every independent equation. Evaluate JH20 on the full finite probe family and JH21 only on matched endpoints. No assumption on the orientation of square completions inside the IS18 chain. Physical compatibility of payment, readout and RC1 still needs proof. Update the same note and indices. Replay [forward comparison](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_forward.py) and [the clock test](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-15/check_echo_clock.py). GR_closed=false.

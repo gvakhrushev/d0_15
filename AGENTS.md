@@ -9,6 +9,27 @@ automation process entering the repository without prior chat context.
 
 For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) in [Draft PR #334](https://github.com/gvakhrushev/d0_15/pull/334). Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
 
+**D0 → GR on #334.** Start with `python3 -B tools/gr_assembly.py firewall`
+and [the full argument](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
+Take the first unresolved physical premise. Work forward from the books and
+M1 on the actual retained record. Try to falsify necessity with the same
+preparation and allowed operations. Carry the result through the existing
+calculation of the full price, all independent equations and both limits
+before refining any component. Stop a calculation that cannot change this
+argument. A new example, rank table, extra local theorem or repeated check
+does not justify a research checkpoint.
+
+Edit the same proof and replay. For a substitution, move the exact first
+assumption from the list into the proof as a Markdown quote and derive it.
+Keep every remaining input in order. An independently reviewed change of
+route uses the existing assembly evidence. Run
+`python3 -B tools/gr_assembly.py firewall --cached` before committing and
+`python3 -B tools/gr_assembly.py firewall --line` before publishing.
+The PR guard checks each checkpoint. Its result is a proposed change only.
+A reviewer must check that the proof does not assume the conclusion under
+another name and that the physical inputs and gain still match.
+This scope is specific to the shared #334 line.
+
 **Parallel D0 → GR pilot.** Before claiming a Directed or Open investigation, read the
 [shared assignments and results](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
 and [agent instructions](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/AGENT_START_RU.md).

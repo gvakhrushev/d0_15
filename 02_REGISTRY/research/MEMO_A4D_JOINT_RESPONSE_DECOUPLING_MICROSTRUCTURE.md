@@ -1,5 +1,11 @@
 # A4D joint response on fixed smooth sources: PARTIAL / OPEN
 
+**18 December 2026.** [One execution from the first record to the field equations](D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
+is now the working proof for the native application on #334. Its remaining
+physical hypotheses are part of the statement. Run
+`python3 -B tools/gr_assembly.py firewall` to find the first one.
+The conditional calculation does not discharge `constitutive`. `GR_closed=false`.
+
 ## 22 October 2026 — exact original addressed J2 root and independent N1 preparation lift
 
 [Actual full42 J2 continuation and preparation application](A4D_ORIGINAL_J2_FULL42_AND_N1_PREPARATION_JOINT_ROOT_2026_10_22.md) closes two concrete premises of the global existence programme. On the original unpadded h≈0.183801524658 carrier, the entire literal feedback source was evaluated. Its mismatch at the old N1 root exceeds the earlier tiny sufficient budget. A new all42 continuation instead reaches a distinct exact nonflat root of J2=-528 sum_j log(1-r_j), retaining both original eigenbands and all six Lorentz faces. The new outward interval Banach certificate encloses all 1764 Hessian entries, gives q<0.000143094791 in the radius-1e-30 cube, and rigorously protects nonflat holonomy and both matter gradients. Literal J2 has inertia 26 negative/16 positive. The comparison normalization is constant and changes no root.
