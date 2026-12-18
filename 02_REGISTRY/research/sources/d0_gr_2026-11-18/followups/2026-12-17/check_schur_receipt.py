@@ -134,9 +134,10 @@ def hidden(cuts, pos, v):
 
 def check_loss(steps, live, cuts, variant):
     """Evaluate every original feedback block and every old sign."""
+    check(len(steps) == len(cuts) >= 4 and len(live) == 4, "one cut at each clock position")
     extra = 0
     for t, (u, p) in enumerate(zip(steps, cuts)):
-        r = product(adjoint(u), product(cuts[(t+1) % 11], u))
+        r = product(adjoint(u), product(cuts[(t+1) % len(steps)], u))
         e = proj(live[t]) if t < 4 else ZERO
         check(product(p, e) == e, "mandatory working response")
         x = linear((I, p), (neg(I), e))
