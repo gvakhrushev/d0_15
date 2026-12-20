@@ -16,6 +16,7 @@ import subprocess
 import sys
 
 import gr_synthesis
+import gr_firewall
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = "02_REGISTRY/gr_assembly"
@@ -1414,6 +1415,12 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("check")
+    p = sub.add_parser("firewall", help="show the first unresolved physical premise or test a PR 334 change")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--base", help="compare one checkpoint against this commit")
+    mode.add_argument("--cached", action="store_true", help="test staged changes against HEAD")
+    mode.add_argument("--line", action="store_true", help="test every checkpoint on the PR 334 line")
+    p.add_argument("--ref", default="HEAD")
     sub.add_parser("show")
     sub.add_parser("dag")
     p = sub.add_parser("puzzle", help="fast local composition reading; no replay or live lookup")
@@ -1433,12 +1440,22 @@ def main(argv=None) -> int:
             print(json.dumps(data, ensure_ascii=False, indent=2) if args.json else gr_synthesis.render(data), end="\n")
             return 0
         model = load(args.repo_root)
-        if args.command == "check":
+        if args.command == "firewall":
+            if args.line:
+                data = gr_firewall.check_line(model, args.ref)
+            elif args.base or args.cached:
+                data = gr_firewall.compare(model, args.base or "HEAD", args.ref, cached=args.cached)
+            else:
+                data = gr_firewall.focus(model)
+        elif args.command == "check":
             validate_queue(args.repo_root, model)
             data = {"valid": True, "obligations": len(model["obligations"]), "results": len(model["results"]),
                     "active_results": len(model["intake"]["results"]),
                     "active_result_limit": model["contract"]["registry_budget"]["max_active_results"],
                     "discharged": len(evaluate(model)["closed"]), "scientific_promotion": False}
+            line = gr_firewall.ci_check(model)
+            if line is not None:
+                data["firewall"] = line
         elif args.command == "render":
             text = overview(model)
             target = args.repo_root / DIRECTORY / "VIEW.md"
