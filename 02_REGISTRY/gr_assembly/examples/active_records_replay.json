@@ -1,0 +1,171 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "check-record-echo",
+      "question": "Can a single returned bit determine all intermediate cuts on repeated inputs?",
+      "role": "verification",
+      "key": "replay-check_record_echo",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_ECHO_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_record_echo.py"
+    },
+    {
+      "id": "check-record-echo-clock",
+      "question": "Can a single returned bit determine all intermediate cuts on repeated inputs?",
+      "role": "verification",
+      "key": "replay-check_record_echo_clock",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_ECHO_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_record_echo_clock.py"
+    },
+    {
+      "id": "d0recordecho",
+      "question": "Can a single returned bit determine all intermediate cuts on repeated inputs?",
+      "role": "verification",
+      "key": "replay-D0RecordEcho",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_ECHO_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0RecordEcho.lean"
+    },
+    {
+      "id": "check-tag-steps",
+      "question": "Does a finite golden realization control the free-cut equations at both scales?",
+      "role": "verification",
+      "key": "replay-check_tag_steps",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_STEPS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_steps.py"
+    },
+    {
+      "id": "check-tag-steps-bounds",
+      "question": "Does a finite golden realization control the free-cut equations at both scales?",
+      "role": "verification",
+      "key": "replay-check_tag_steps_bounds",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_STEPS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_tag_steps_bounds.py"
+    },
+    {
+      "id": "d0tagsteps",
+      "question": "Does a finite golden realization control the free-cut equations at both scales?",
+      "role": "verification",
+      "key": "replay-D0TagSteps",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TAG_STEPS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TagSteps.lean"
+    },
+    {
+      "id": "check-record-link",
+      "question": "Which complete transmission test determines both arms and the constraint reactions?",
+      "role": "verification",
+      "key": "replay-check_record_link",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_LINK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_record_link.py"
+    },
+    {
+      "id": "check-link-variations",
+      "question": "Which complete transmission test determines both arms and the constraint reactions?",
+      "role": "verification",
+      "key": "replay-check_link_variations",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_LINK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_link_variations.py"
+    },
+    {
+      "id": "d0recordlink",
+      "question": "Which complete transmission test determines both arms and the constraint reactions?",
+      "role": "verification",
+      "key": "replay-D0RecordLink",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_LINK_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0RecordLink.lean"
+    },
+    {
+      "id": "check-record-window",
+      "question": "When do simultaneous current claims determine both contacts?",
+      "role": "verification",
+      "key": "replay-check_record_window",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_WINDOW_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_record_window.py"
+    },
+    {
+      "id": "d0recordwindow",
+      "question": "When do simultaneous current claims determine both contacts?",
+      "role": "verification",
+      "key": "replay-D0RecordWindow",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RECORD_WINDOW_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0RecordWindow.lean"
+    }
+  ]
+}

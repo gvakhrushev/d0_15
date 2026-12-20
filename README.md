@@ -41,6 +41,21 @@ is the missing physical step. Derive the full response of the
 on those same inputs, or bound the difference after calibration and
 lifting back to the field tests.
 
+**Can the physical reader recover the source without a formula for the volume?**
+The [old-name test](02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md) starts with a
+reader that may refuse but must never certify the wrong name. These are the
+substitutions to check in order, working backwards from the field equations.
+
+| Required operation | Derivation | Physical input to verify |
+|---|---|---|
+| Recover all 42 equations from 74 variations | [Eight inputs from one record](02_REGISTRY/research/D0_GR_AFFINE_VACUUM_RU.md) and [the actual lift](02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md#5-предел-остаток-и-проверка-вмешательства-в-прибор) | Vary both connections and both sets of four amplitudes independently. Bound the gain and every probe norm. |
+| Obtain the two dual directions | [One reader in both directions](02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md#прямой-и-обратный-запрос-к-одному-прибору) | The same memory must be available on reversal. The prepared input must overlap the successful output. |
+| Carry the signal around each cell | [Golden pulses on the two rulers](02_REGISTRY/research/D0_GR_GOLDEN_BOOST_RU.md) and [exchange of readers](02_REGISTRY/research/D0_GR_ROLE_EXCHANGE_RU.md) | Keep rejected outputs and the derivative of the actual attenuation. |
+| Identify the two paid changes of question | [Current claims](02_REGISTRY/research/D0_GR_RECORD_WINDOW_RU.md) and [a returned bit](02_REGISTRY/research/D0_GR_RECORD_ECHO_RU.md) | A right to check a record later does not imply a present right to issue it. Parallel records can hide both changes. |
+
+[Replay each step](02_REGISTRY/gr_assembly/README.md#parallel-helpers-for-one-open-premise).
+The original physical choice of these presentations and their full price remains open.
+
 **How does the proposed field experiment work?** Start with the last row of
 the derivation and check each earlier operation on the same execution.
 The last column gives a way to test the scope of each result.

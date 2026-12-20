@@ -195957,3 +195957,7 @@ The original seven-bank T3 has a nonzero mixed response on some pair of material
 ### 7ic.117. Which order trace transfers the field source across the entire clock
 
 [LB320–328](D0_GR_CROSS_RETURN_RU.md) use both recorded branches to cancel the class error in a disagreement. For an increasing smooth spectral charge with positive interior slopes, the stationary memory equations leave at most one interior spectral value on the entire cycle. Its presence is equivalent to detectable order of some adjacent cuts. The normalized off-shell section retains the independent field variation. An order trace across nonadjacent cuts can coexist with zero gain. Physical choice of the task, actual cut and valuation remains open. GR_closed=false.
+
+### 7ic.118. Recovering an old name by excluding three alternatives
+
+[LB329–342](D0_GR_FOUR_REPORTS_RU.md) derive the successful multilinear amplitude from zero probability of certifying a wrong name on a repeated presentation. The adjoint of the same reader supplies the second cofactor. A single return then measures the whole affine contraction with a positive gain. The construction retains both rulers, the actual marked amplitudes, the independent tape equations and a bounded lift of the 42 field rows. In the parallel task a shared vacancy on a contact is decisive. The physical rights to these queries, their reversal and the same charged cuts have not been derived from bare retention. GR_closed=false.
