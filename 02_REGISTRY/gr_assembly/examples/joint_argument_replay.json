@@ -1,0 +1,291 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "D0CarWalks",
+      "question": "Which Lean lemmas and axioms support the car walks argument?",
+      "role": "verification",
+      "key": "replay-D0CarWalks",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CAR_WALKS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0CarWalks.lean"
+    },
+    {
+      "id": "D0ForwardArchive",
+      "question": "Which Lean lemmas and axioms support the forward archive argument?",
+      "role": "verification",
+      "key": "replay-D0ForwardArchive",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FORWARD_ARCHIVE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ForwardArchive.lean"
+    },
+    {
+      "id": "D0GoldenCompletion",
+      "question": "Which Lean lemmas and axioms support the golden completion argument?",
+      "role": "verification",
+      "key": "replay-D0GoldenCompletion",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_GOLDEN_COMPLETION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0GoldenCompletion.lean"
+    },
+    {
+      "id": "D0OrderWitness",
+      "question": "Which Lean lemmas and axioms support the order witness argument?",
+      "role": "verification",
+      "key": "replay-D0OrderWitness",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ORDER_WITNESS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0OrderWitness.lean"
+    },
+    {
+      "id": "D0Q8Exchange",
+      "question": "Which Lean lemmas and axioms support the q8 exchange argument?",
+      "role": "verification",
+      "key": "replay-D0Q8Exchange",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_Q8_EXCHANGE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0Q8Exchange.lean"
+    },
+    {
+      "id": "D0TwoNames",
+      "question": "Which Lean lemmas and axioms support the two names argument?",
+      "role": "verification",
+      "key": "replay-D0TwoNames",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_NAMES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TwoNames.lean"
+    },
+    {
+      "id": "check_car_source",
+      "question": "How does the signed CAR sum enter the field variation?",
+      "role": "verification",
+      "key": "replay-check_car_source",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CAR_WALKS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_car_source.py"
+    },
+    {
+      "id": "check_car_walks",
+      "question": "Which CAR walk pairs contribute signed curvature?",
+      "role": "verification",
+      "key": "replay-check_car_walks",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CAR_WALKS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_car_walks.py"
+    },
+    {
+      "id": "check_forward_archive",
+      "question": "When can a forward-only archive return with the same clock?",
+      "role": "verification",
+      "key": "replay-check_forward_archive",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FORWARD_ARCHIVE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_forward_archive.py"
+    },
+    {
+      "id": "check_golden_completion",
+      "question": "Is the whole paid cut controlled at positive error?",
+      "role": "verification",
+      "key": "replay-check_golden_completion",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_GOLDEN_COMPLETION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_golden_completion.py"
+    },
+    {
+      "id": "check_open_routes",
+      "question": "Do the open-route contractions preserve all independent variations?",
+      "role": "verification",
+      "key": "replay-check_open_routes",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ORDER_WITNESS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_open_routes.py"
+    },
+    {
+      "id": "check_open_solution",
+      "question": "Does the open-route lift reproduce the separate solution test?",
+      "role": "verification",
+      "key": "replay-check_open_solution",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ORDER_WITNESS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_open_solution.py"
+    },
+    {
+      "id": "check_order_witness",
+      "question": "Can two ordered open routes supply both curvature signs?",
+      "role": "verification",
+      "key": "replay-check_order_witness",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_ORDER_WITNESS_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_order_witness.py"
+    },
+    {
+      "id": "check_q8_exchange",
+      "question": "What order information survives the two Q8 readings?",
+      "role": "verification",
+      "key": "replay-check_q8_exchange",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_Q8_EXCHANGE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_q8_exchange.py"
+    },
+    {
+      "id": "check_q8_source",
+      "question": "Can the angular equation exclude the loss of one order component?",
+      "role": "verification",
+      "key": "replay-check_q8_source",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_Q8_EXCHANGE_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_q8_source.py"
+    },
+    {
+      "id": "check_two_name_source",
+      "question": "Does the actual two-name gain carry the curved source?",
+      "role": "verification",
+      "key": "replay-check_two_name_source",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_NAMES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_two_name_source.py"
+    },
+    {
+      "id": "check_two_names",
+      "question": "Can a direct call supply both old names without an inverse call?",
+      "role": "verification",
+      "key": "replay-check_two_names",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_NAMES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_two_names.py"
+    },
+    {
+      "id": "D0GRExecution",
+      "question": "Which Lean lemmas and axioms support the closure contract argument?",
+      "role": "verification",
+      "key": "replay-D0GRExecution",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean"
+    },
+    {
+      "id": "check_gr_execution",
+      "question": "Can the same clock carry the full price through the 74 independent variations?",
+      "role": "verification",
+      "key": "replay-check_gr_execution",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py"
+    }
+  ]
+}
