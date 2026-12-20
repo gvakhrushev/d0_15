@@ -41,6 +41,14 @@ is the missing physical step. Derive the full response of the
 on those same inputs, or bound the difference after calibration and
 lifting back to the field tests.
 
+**Which part is still conditional?** In [the argument on one clock](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений),
+the full, calibrated active outputs after one and two turns determine the
+price derivative in the stated golden model. The first open step is to derive
+why the actual history must compare the [order of the old names](02_REGISTRY/research/D0_GR_Q8_EXCHANGE_RU.md)
+on both rulers or supply the same field response. The complete Cost−Info
+and all independent variations must still be justified on that history.
+[Find the first open assumption and replay the argument](02_REGISTRY/gr_assembly/README.md#which-physical-step-is-still-missing).
+
 **Can the physical reader recover the source without a formula for the volume?**
 The [old-name test](02_REGISTRY/research/D0_GR_FOUR_REPORTS_RU.md) starts with a
 reader that may refuse but must never certify the wrong name. These are the

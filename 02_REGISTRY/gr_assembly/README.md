@@ -9,6 +9,24 @@ existing authorities. No graph label by itself promotes a scientific claim.
 
 For the shared 18 November GR results and the current physical-price question, see the [evidence register](../research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md). The [22 October research notes](#research-notes-from-22-october) are retained below.
 
+## Which physical step is still missing?
+
+Follow [the argument on a single execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
+from the first record through equations Ск16–17. Run these from the repository root.
+
+```sh
+python3 -B tools/gr_assembly.py firewall
+python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/joint_argument_replay.json --jobs 3 --replay
+python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/clock_cut_replay.json --jobs 3 --replay
+```
+
+The first command reads the ordered assumptions on your checkout. For a claim in
+[#334](https://github.com/gvakhrushev/d0_15/pull/334), compare the actual research head
+with this snapshot before working on a premise. The two replay commands use
+NumPy, SciPy, SymPy and the installed Lean libraries. They test the derivations
+under their stated assumptions. Independent acceptance of the physical inputs
+is still required.
+
 ## Parallel helpers for one open premise
 
 Run from the repository root. The first command plans. The second replays the
@@ -95,6 +113,8 @@ Each row covers the listed arguments and their Python and Lean companions.
 
 | Question | Plan | Scope |
 | --- | --- | --- |
+| Which physical comparison feeds the field equations? | [joint_argument](examples/joint_argument_replay.json) | [Full argument](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений), [Q₈ exchange](../research/D0_GR_Q8_EXCHANGE_RU.md), [CAR walks](../research/D0_GR_CAR_WALKS_RU.md), [two names](../research/D0_GR_TWO_NAMES_RU.md) and [complete return](../research/D0_GR_GOLDEN_COMPLETION_RU.md) |
+| Do repeated records select the paid clock and the cut? | [clock_cut](examples/clock_cut_replay.json) | [Signed record](../research/D0_GR_SIGNED_REGISTER_RU.md), [two deadlines](../research/D0_GR_TWO_DEADLINES_RU.md), [one repeated answer](../research/D0_GR_REPEATED_ANSWER_RU.md) and [coherent return](../research/D0_GR_SCHUR_RECEIPT_RU.md) |
 | Can the same name check supply both dual columns? | [four_reports](examples/four_reports_replay.json) · NumPy, SymPy and Lean with Mathlib | [No false names, exact gate, two contacts and 74 variations](../research/D0_GR_FOUR_REPORTS_RU.md) |
 | How do the two rulers and independent angles enter? | [affine_columns](examples/affine_columns_replay.json) | [Vacuum](../research/D0_GR_AFFINE_VACUUM_RU.md), [exchange](../research/D0_GR_ROLE_EXCHANGE_RU.md) and [pulse amplitudes](../research/D0_GR_GOLDEN_BOOST_RU.md) |
 | Which old claim is active now? | [active_records](examples/active_records_replay.json) | [Echo](../research/D0_GR_RECORD_ECHO_RU.md), [two probe scales](../research/D0_GR_TAG_STEPS_RU.md), [transfer](../research/D0_GR_RECORD_LINK_RU.md) and [current claims](../research/D0_GR_RECORD_WINDOW_RU.md) |
