@@ -1,4 +1,4 @@
-"""Finite checks for §§29–69, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–70, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2361,8 +2361,7 @@ def pair_refund(traces, offsets, local_invoice):
 
 
 def four_bills(traces, offsets):
-    # Compare at a fixed input. Index the four outcomes by the TWO
-    # individual remainders, not by their xor or arbitrary graph numbers.
+    # Compare at fixed input, indexing by both individual remainders.
     def cross(table):
         assert len(table) == 4
         return table[0, 0]+table[1, 1]-table[0, 1]-table[1, 0]
@@ -2387,12 +2386,36 @@ def four_bills(traces, offsets):
                         raw[f, g] = bill-left-right
                         normal[f, g] = 2*bill-left-right
                         assert normal[f, g] == k+2*m
+                    paid_sites(b, d, m, split, charge)
                     assert cross(charge) == split-1
                     assert cross(raw) == 1-split
                     assert cross(normal) == 0
                     if t == i == m == 0:
                         assert charge == {(0, 0): 4, (0, 1): 4, (1, 0): 4, (1, 1): 3+split}
     assert len(traces[0]) == 128
+
+
+def paid_sites(b, d, m, split, charge):
+    # Reconstruct unnormalized bills from occurrences, without querying a price.
+    # A position may be empty (0). The first entry includes all fixed costs.
+    parts = {}
+    for f, g in charge:
+        local = (b*f, d*g)
+        if split:
+            parts[f, g] = (4+m, *local)
+        else:
+            parts[f, g] = (3+m-b*d, *local, 1-f*g)
+        assert min(parts[f, g]) >= 0 and sum(parts[f, g]) == charge[f, g]
+        if b == d == m == split == 0:
+            # At the initial input f=g=1 means no old bit changed.
+            old = (0, 0)
+            new = (1-f, 1-g)
+            assert charge[f, g] == 3+int(new != old)
+
+    a, r, s, z = (parts[t] for t in ((0, 0), (0, 1), (1, 0), (1, 1)))
+    shared = [(u, v, w, x) for u, v, w, x in zip(a, r, s, z)
+              if not ((u == v and w == x) or (u == w and v == x))]
+    assert shared == ([] if split else [(1, 1, 1, 0)])
 
 
 if __name__ == "__main__":
@@ -2439,6 +2462,7 @@ if __name__ == "__main__":
     print("Parity tag: exact response loss on the full prepared subspace, active fraction below 0.50037")
     print("Same gross bills (3,1): no refund (2,0) or one untouched pair returned (3,-1)")
     print("Four outcomes: raw ratio p versus 1, same normalized product at all parallel inputs")
+    print("Paid sites: disjoint dependence gives equal increments, one joint bit realizes the pooled discount")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()

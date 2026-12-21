@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 
 /-!
-A boundary for the second line, §§60–69. This file uses the existing verification
+A boundary for the second line, §§60–70. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -299,6 +299,86 @@ theorem four_bills (a b c d x input m u v w z : ℤ)
   dsimp
   omega
 
+/-- One charged occurrence, including its absence. The datum at the occurrence
+can depend on either local result, but not on both. This is the exact condition
+for every function of that datum to have zero mixed difference. -/
+theorem one_site_iff {α : Type} (a b c d : α) :
+    ((a = b ∧ c = d) ∨ (a = c ∧ b = d)) ↔
+    ∀ q : α → ℝ, q a + q d = q b + q c := by
+  classical
+  constructor
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) q <;> ring
+  · intro h
+    have hit (z : α) := h (fun w => if w = z then 1 else 0)
+    by_cases ab : a = b
+    · left
+      refine ⟨ab, ?_⟩
+      by_contra cd
+      have t := hit d
+      rw [ab] at t
+      simp [cd] at t
+    · right
+      have ac : a = c := by
+        by_contra ac
+        have t := hit a
+        simp [Ne.symm ab, Ne.symm ac] at t
+        split_ifs at t <;> norm_num at t
+      refine ⟨ac, ?_⟩
+      by_contra bd
+      have t := hit d
+      rw [ac] at t
+      simp [bd] at t
+
+/-- Sum over the paid occurrences of a single clock interval, keeping any
+common preparation and any fixed shared tick. No normalization is used. -/
+theorem separate_increments {ι α : Type} [Fintype ι] (q : ι → α → ℝ)
+    (a b c d : ι → α)
+    (locality : ∀ s, (a s = b s ∧ c s = d s) ∨ (a s = c s ∧ b s = d s)) :
+    let C := fun x : ι → α => ∑ s, q s (x s)
+    C c - C a = C d - C b := by
+  dsimp
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro s _
+  linarith [(one_site_iff _ _ _ _).mp (locality s) (q s)]
+
+/-- Project the registered state to the two old bits. A joint edge can charge
+one extra unit if either changes, while the entire old prefix stays recorded. -/
+def anyChange {α : Type} [DecidableEq α] (read : P.Record → α) : ActionProtocol P where
+  action x y := (if x = y then 0 else 3) +
+      (if read (P.record x) = read (P.record y) then 0 else 1)
+  action_refl := by intro x; simp
+  action_nontrivial := by
+    intro x y ne
+    simp only [if_neg ne]
+    split <;> norm_num
+
+theorem anyChange_triangle {α : Type} [DecidableEq α] (read : P.Record → α)
+    (x y z : P.State) :
+    (anyChange (P := P) read).action x z ≤
+      (anyChange (P := P) read).action x y + (anyChange (P := P) read).action y z := by
+  by_cases xy : x = y
+  · subst y; simp [ActionProtocol.action_refl]
+  by_cases yz : y = z
+  · subst z; simp [ActionProtocol.action_refl]
+  simp only [anyChange, if_neg xy, if_neg yz]
+  split_ifs <;> norm_num
+
+/-- When the pair is itself registered, any valid line computes precisely
+this extra bit, without a distinguished catalogue. -/
+theorem anyChange_compare {Q : VerificationProtocol} (V : VerificationContract Q)
+    (read : P.Record → Q.State) (l : Q.Line) (c : Q.Catalogue)
+    {x y : P.State} (changed : x ≠ y) :
+    (anyChange (P := P) read).action x y =
+      3 + if Q.compare l c (Q.record (read (P.record x))) (Q.record (read (P.record y)))
+        then 1 else 0 := by
+  by_cases e : read (P.record x) = read (P.record y) <;>
+    simp [anyChange, changed, V.correct, e]
+
+#print axioms one_site_iff
+#print axioms separate_increments
+#print axioms anyChange_triangle
+#print axioms anyChange_compare
 #print axioms four_bills
 #print axioms paid_stock
 #print axioms refund_limit
