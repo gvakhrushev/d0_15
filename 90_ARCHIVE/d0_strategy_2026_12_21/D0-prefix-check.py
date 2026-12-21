@@ -1,4 +1,4 @@
-"""Finite checks for §§29–38, including the auxiliary registers of §§35–38."""
+"""Finite checks for §§29–39, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -421,6 +421,66 @@ def repeated_call():
     print("Repeated call: diagonal fixed, worst signed gap 4 d(T) - 8 d(2T), two cancellations")
 
 
+def near_record():
+    # Pull endpoint name tests back through the actual four signed commands.
+    # Each old r has all four nonzero s amplitudes. Divide the four coordinates
+    # by those amplitudes before taking ranks, so the calculation is integral.
+    from fractions import Fraction
+
+    def rank(rows):
+        pivots = {}
+        for row in rows:
+            v = list(map(Fraction, row))
+            for i in range(len(v)):
+                if not v[i]:
+                    continue
+                if i not in pivots:
+                    pivots[i] = [x/v[i] for x in v]
+                    break
+                v = [x-v[i]*b for x, b in zip(v, pivots[i])]
+        return len(pivots)
+
+    assert rank([[1, 1], [1, 0]]) == 2
+    assert rank([[1, 1], [1, 1]]) == 1
+    # Squared amplitudes p,p^2 on the one-letter test, computed in Z[p].
+    mul = lambda a, b: (a[0]*b[0]+a[1]*b[1],
+                        a[0]*b[1]+a[1]*b[0]-a[1]*b[1])
+    p, q = (0, 1), (1, -1)
+    assert mul(p, p) == q and mul(p, q) == (-1, 2)  # squared cross term
+    assert (p[0]-q[0], p[1]-q[1]) == mul(p, q)       # sharp contrast threshold
+
+    names = list(product(BITS, repeat=2))
+    for f, ready in product(BITS, range(2)):
+        records = []
+        for hostile in (False, True):
+            stages = [dict.fromkeys(names, 1)]
+            boundary = {}
+            for r, s in names:
+                a, b, signum = r, s, 1
+                for j in range(1, 5):
+                    if j % 2:
+                        if hostile and not (f & 2) and a & 2:
+                            signum *= -1
+                        a ^= f
+                    elif ready:
+                        a, b = b, a
+                    if j == len(stages):
+                        stages.append({})
+                    assert (a, b) not in stages[j]
+                    stages[j][a, b] = signum
+                boundary[r, s] = a, b, signum
+            assert all(set(layer) == set(names) for layer in stages)
+            # E_t = M* [second output = t] M. Phases on actual paths cancel.
+            rows = [[int(i == r and t == boundary[i, j][1])*boundary[i, j][2]**2
+                     for i, j in names] for r, t in names]
+            changes = [[int(i == r and t == (j ^ boundary[i, j][1]))
+                        for i, j in names] for r, t in names]
+            assert rank(rows) == 16 and rank(changes) == 4
+            records.append(rows)
+        assert records[0] == records[1]
+    print("Old port: signed and unsigned names span 16/16, changes alone span 4/16")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -436,3 +496,4 @@ if __name__ == "__main__":
     closed_paths()
     golden_return()
     repeated_call()
+    near_record()
