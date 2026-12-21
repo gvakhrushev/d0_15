@@ -7,40 +7,12 @@ import D0.Foundation.CascadeFloorShellClosure
 import D0.Foundation.CascadeTerminalCount
 
 /-!
-# The carried cascade, assembled: seven floors, four links, the count leg — one theorem
+# D0-CASCADE-CARRIED-ASSEMBLY-001 — collection of six tests
 
-**Target: `D0-CASCADE-INSUFFICIENCY-CHAIN-001`** (umbrella). Its registered FORMALIZATION
-SHAPE asks for "the unifying 'each floor forced by the insufficiency of the previous'
-statement". The full statement remains OPEN (the floor↔prose identifications carry their
-registered grades; the chain ORDER is the scaffold's; the topological closure reading and
-the typed count seam remain with their owners). What EXISTS after the 2026-08-09 session is
-substantial and scattered across six modules; this module assembles ALL carried content
-into one citable theorem — the umbrella's Lean spine.
-
-**Assembled (everything cited, nothing re-proved):**
-* the extended floor list — the scaffold's four carried floors plus the two new floors
-  (`stepDefectClosure`, `stepShellClosure`) — with EVERY floor genuine
-  (`extended_floors_are_genuine`, via the scaffold's own `step_discriminates`);
-* the four links: 4→5→5→6 (scaffold), 5→6→6→7 (scale, shared-object),
-  order→defect-closure (shared-object), closure→shell (prose-anchored, its registered
-  grade); each cited from its minted module;
-* the count leg (`cascade_terminal_count`, every admissible parameter);
-* the address-ladder floor as a separate conjunct (`stepOrientationParity` genuine —
-  outside the chain order, cited at its own row's grade).
-
-The orientation-parity floor (`D0-CASCADE-FLOOR-ORIENTATION-PARITY-001`,
-`stepOrientationParity` — it IS a `CascadeStep`, the registry's "fifth registered floor")
-is anchored at the ADDRESS-LADDER prose, not a step of the one-liner chain, so it has no
-position in the ORDERED list; it is assembled as a separate seventh conjunct
-(`stepOrientationParity_genuine` grade), not inserted into the chain order.
-
-**Honest scope.** This is an ASSEMBLY of carried content — a conjunction of minted
-theorems, each at its own registered grade (the prose-anchored fourth link stays
-prose-anchored; the proxy grades stay proxy; the seam of `D0-SCENE-COUNT-REDUCTION-001`
-stays unconstructed; the umbrella stays OPEN). Its value is citability: one theorem the
-umbrella row can point to as "the carried cascade", replacing six scattered pointers.
-No new mathematics is claimed; the assembly itself (the conjunction being well-formed and
-provable from the six modules with clean axioms) is the content.
+`carriedFloorsExtended` adds commutator and shell comparisons to the four
+tests of `CascadeChain`. The orientation test is separate. The three-point
+count concerns the chosen reflection closure. For the later comparison
+with a constructed repair scene see `CascadeFullForcingSynthesis`.
 -/
 
 namespace D0.Foundation

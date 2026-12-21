@@ -5,50 +5,11 @@ import D0.Foundation.CascadeFloorScaleRatio
 import D0.Geometry.TorusShellAttachment
 
 /-!
-# Cascade floor: closure ⇒ shell
+# D0-CASCADE-FLOOR-SHELL-CLOSURE-001 — two conditional results
 
-**Target: `D0-CASCADE-INSUFFICIENCY-CHAIN-001`** (umbrella, #2 of the computed attack queue).
-The §01.6.1c cascade reads `… defect ⇒ circulation needs closure ⇒ shell …`; the owned
-reading of THIS step is BOOK_03 §03.23.5 (FORCED), verbatim: "An interior defect (03.23.4)
-plus a memory-circulation zone (03.23.3) leaves the global topology open; closing it requires
-an outer shell (the Closure role D of 03.23.1). The shell's scaling cannot carry a free
-parameter (M1). The only self-consistent parameter-free scale is the positive root of
-`r² − r − 1 = 0 ⇒ r = φ`."
-
-**The floor, formalized on the OWNED shell geometry** (`D0.Geometry.TorusShellAttachment`:
-radii `inner = R−r`, `core = R`, `outer = R+r` for every admissible parameter). The bridging
-proxy, stated as this module's own definition (scoped, not smuggled): *closure* is read as
-closure of the radius set under the radial REFLECTION around the core, `ρ(x) = 2·core − x` —
-the canonical completion move of the three-term radial progression (the reflection that fixes
-the circulation core and exchanges interior with exterior). Under that reading:
-
-* the INTERIOR pair `{inner, core}` — §03.23.5's own identification: the interior defect
-  layer (03.23.4) plus the memory-circulation zone (03.23.3) — is NOT reflection-closed:
-  `ρ(inner) = outer` lies outside it, for EVERY admissible parameter
-  (`interior_not_reflection_closed`);
-* the three-shell set `{inner, core, outer}` IS reflection-closed, for every admissible
-  parameter (`shells_reflection_closed`) — the outer shell is exactly what the completion
-  demands;
-* the M1 leg: the shell's scaling carries no free parameter — the fixed-point equation
-  `x = 1 + 1/x` has EXACTLY ONE positive solution, and it is `φ`
-  (`shell_scale_forced`, real level, from the golden quadratic); and `φ` is precisely the
-  scale floor's own survivor (`phi_non_captured`, cited): the forced shell scale SATISFIES
-  the scale obligation — the cascade's `φ` reappears at the shell, closing the loop between
-  the two floors (`shell_scale_is_scale_survivor`).
-
-**Honest scope (pre-registered).**
-1. "Global topology open/closed" (genus, boundary) is NOT formalized; the reflection-closure
-   proxy is this module's bridging definition, anchored on the owned radius values. A
-   different owned reading of shell-closure is new work with its own audit.
-2. The `φ⁵` aspect `(R+r)/(R−r) = φ⁵` is §03.23.6's separate content — NOT claimed here.
-3. The `+2` zone spectrum {9,11,13} and the address-parity floor
-   (`CascadeFloorOrientationParity`) are separate owned pieces — cited, not absorbed; the
-   zone sizes enter only through the owned attachment.
-4. The geometry parameter is RATIONAL (`TorusParameter`, `1 < a`); the forced `φ`-scale is
-   the separate REAL M1 statement — the two meet only through §03.23.5's prose, and this
-   module keeps them in separate theorems (no rational-φ conflation).
-5. The umbrella stays OPEN: the terminal step `three insufficiencies = three zones` remains
-   unformalized.
+The shell radii close under the prescribed reflection. Separately the
+fixed-point equation `x = 1 + 1/x` selects `φ` for positive `x`.
+The geometry and scale conditions are inputs to distinct statements.
 -/
 
 namespace D0.Foundation
@@ -110,7 +71,7 @@ def stepShellClosure : CascadeStep where
   insufficient := interior_not_reflection_closed
   control := shells_reflection_closed
 
-/-- **The M1 leg: the shell scale is forced, parameter-free.** The fixed-point equation
+/-- The supplied fixed-point equation
 `x = 1 + 1/x` of §03.23.5 has exactly one positive solution, and it is `φ`. -/
 theorem shell_scale_forced (x : ℝ) (hx : 0 < x) : x = 1 + 1 / x ↔ x = φ := by
   constructor

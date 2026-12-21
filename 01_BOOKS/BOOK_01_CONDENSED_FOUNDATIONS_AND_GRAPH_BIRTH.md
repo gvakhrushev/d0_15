@@ -621,189 +621,189 @@ The spectral ratio `2 cos(π/5)=φ` can be compared with an external measurement
 
 ### 01.6.1c Which implications survive? [^b01-29]
 
-A direct inference from irrational scale to two-loop memory fails. `D0-CASCADE-INSUFFICIENCY-CHAIN-001` records the
-obstruction. `D0-CASCADE-FULL-FORCING-DAG-001` keeps the comparison, memory, scale and scene arguments as separate branches.
+**One read or two?** Fix the starting value $k$. A write increases
+it by one. A read leaves it unchanged. The histories $R$
+and $RR$ end at the same value for every $k$. A comparison of
+the value with an identical copy can accept both histories.
 
-**Example.** A record that counts the occurrences of `a` and
-`b` distinguishes `aa` from `ab`. The same record assigns
-`(1,1)` to both `ab` and `ba`. If a later test asks which
-letter came first, both counters together are insufficient.
+Now increment a second counter on every operation. Write $w(h)$ for
+the number of writes in a word $h$. Starting from $(k,n)$ we obtain
 
-A noncommuting representation can separate this pair. To use it for a particular history one must
-still show that the representation preserves all the distinctions needed by the chosen tests.
+$$
+(k+w(h),\ n+|h|).
+$$
 
-**How to read the following results**
+This distinguishes $R$ from $RR$. It loses the order in $RW$ and $WR$, even inside a longer
+word. The [register proof](../03_FORMALIZATION/D0/Foundation/CascadeFloorOneLoop.lean)
+gives both directions of the test in `runTwo_eq_iff`. Two words end at
+the same pair exactly when they have the same length and write count.
 
-1. Specify the task. In the example, the task changes when the order question is admitted.
-2. Exhibit two inputs with the same proposed record and different
-  required answers. This disproves sufficiency for that record.
-3. Give a representation that separates the pair. Check it on the full task before claiming sufficiency.
-4. For uniqueness, rule out every admissible alternative or
-  show that all agree on the observables needed downstream.
+A noncommuting action can distinguish the two orders. For example, the products $(12)(23)$ and $(23)(12)$
+act differently on $1$. Recovering an entire history requires more information than separating this pair.
 
-The scale question has its own criterion. A nonperiodic rotation need not keep track of an ordered pair
-of operations. A finite group can record the difference between two words without selecting a scale.
+**What changes if we add a scale?** Give the first register the irrational ratio $\varphi$. Its read rule still
+forgets how many times it has been used. This is the counterexample in `D0-CASCADE-INSUFFICIENCY-CHAIN-001`.
 
-**Four floors are carried, machine-checked** (`D0-CASCADE-CHAIN-SCAFFOLD-001`, Lean `D0.Foundation.CascadeChain`):
+**Four tests** in `D0-CASCADE-CHAIN-SCAFFOLD-001` ([Lean](../03_FORMALIZATION/D0/Foundation/CascadeChain.lean)) compare specified rules.
 
-| step | obligation | fails on | repaired by | owner |
+| Step | Required observation | Failing example | Successful example | Result |
 |---|---|---|---|---|
-| 2→3 | verifiability — the acceptor must be able to fail | a monopoly acceptor, *provably constant* | the dyad: direct vs return | `D0-CASCADE-FLOOR-COMPARISON-001` |
-| 4→5 | operation memory — the state determines its history | one `ℤ` register | two registers | `D0-CASCADE-FLOOR-ONE-LOOP-001` |
-| 5→6 | order memory — the record distinguishes `ab` from `ba` | `π₁(T²) = ℤ×ℤ`, abelian | `S₃`, and `Q₈` | `D0-CASCADE-FLOOR-ORDER-MEMORY-001` |
-| 6→7 | non-capture — no finite stage matches the scale ratio | any rational ratio | an irrational one | `D0-CASCADE-FLOOR-SCALE-RATIO-001` |
+| 2→3 | Both acceptance and refusal occur | Constant acceptor | Equality of two readings | `D0-CASCADE-FLOOR-COMPARISON-001` |
+| 4→5 | Distinguish one and two reads | Value only | Value and operation count | `D0-CASCADE-FLOOR-ONE-LOOP-001` |
+| 5→6 | Some products satisfy $ab\ne ba$ | Addition in $\mathbb Z^2$ | $S_3$ and $Q_8$ | `D0-CASCADE-FLOOR-ORDER-MEMORY-001` |
+| 6→7 | A scale outside the rationals | A ratio of finite counts | $\sqrt5$ and $\varphi$ | `D0-CASCADE-FLOOR-SCALE-RATIO-001` |
 
-The two-register example explains the role
-of `ℤ × ℤ`. It can remember both counts but
-commutation erases order. A nonabelian
-representation can preserve more of the history.
+**Limits of the comparison.** The second counter succeeds on the read test and fails on the order
+test. This distinguishes the two requirements. It
+leaves open whether a single change of encoding
+can satisfy both. [Book 03 §03.23.2](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03232-storing-a-value-and-an-access-mode) explains how the answer depends on the allowed operations.
 
-The non-capture criterion yields irrationality. For
-example, `√5` survives the same exclusion of rational
-scales. The additional selection step for `φ` is specified
-separately (`D0-PHI-HURWITZ-CLASS-CANONIZATION-001`).
+Every ratio of finite cardinalities with nonzero denominator is rational
+(`D0-CASCADE-INTERLOCK-SCALE-001`). An irrational scale therefore needs
+a different realization. Choosing $\varphi$ among irrational numbers
+takes an additional condition (`D0-PHI-HURWITZ-CLASS-CANONIZATION-001`).
 
-**Structural count boundary (2026-08-25).** The carried spine is now larger than the four-floor
-snapshot above: `D0-CASCADE-CARRIED-ASSEMBLY-001` assembles six genuine ordered floors, four
-interlocks, the terminal shell-count leg, and the separate orientation-parity floor. The remaining
-scene-count problem has also been settled at the correct logical level. The complete present
-package — carried cascade, three computed datum kinds, both no-extension owner facts, and the
-concrete two-sided class-M1 detector representation — admits variable-scene models with every
-positive zone count. In particular, the same premises survive at two and four zones
-(`D0-M1-CASCADE-SCENE-PARAMETRIC-NOGO-001`). Thus the current M1/cascade grammar does not determine
-any unique zone count; this is a formal non-derivability theorem, not a failed search.
+**How many zones?** `D0-CASCADE-CARRIED-ASSEMBLY-001` adds a conjugacy-class test and a reflection
+test to the table. Each test compares particular
+objects. Counting tests does not count physical zones.
 
-**What extra data fix the count?** Two realizations can
-satisfy the comparison task while having different
-numbers of zones. To identify a count, specify which
-repairs are observable and when two have the same effect.
+To check this, let the scene have $k>0$ zones. The present premises can be interpreted at every
+such $k$, including 2 and 4 (`D0-M1-CASCADE-SCENE-PARAMETRIC-NOGO-001`). A lower bound of three needs
+three distinguishable zones. An upper bound needs
+a way to assign every zone to a distinct one of
+three classes. The two embeddings in `D0-SCENE-COUNT-REDUCTION-001` give the exact count when supplied.
 
-Then check whether the equivalence classes map bijectively to the
-proposed zones. The choice of zone
-capacities is a further problem.
+**A different counting problem.** Start with two radii
+$r_{\rm in}<r_{\rm core}$ and require closure under reflection
+about $r_{\rm core}$. The image of the inner radius is
+$r_{\rm out}=2r_{\rm core}-r_{\rm in}$. Reflection interchanges
+the extreme radii and fixes the centre. These three points
+form the least closed set containing the initial two
+(`D0-CASCADE-FLOOR-SHELL-CLOSURE-001`, `D0-CASCADE-TERMINAL-COUNT-001`).
+Applying this result requires the reflection law.
 
-**Observational-quotient closure (2026-08-25).** That owner is now constructed in
-`D0-M1-REPAIR-OBSERVATIONAL-QUOTIENT-001`. The carrier being quotiented is the existing structural
-type `Discrimination`; two repairs are equivalent exactly when their observable failure kind
-agrees. Duplicate witnesses of the same failure collapse, while the carried comparison,
-one-loop-history and order-memory discriminations occupy distinct classes. Only after this quotient
-is fixed does Lean compute its cardinality.
+**Counting distinctions in a repair task.** In `D0-M1-REPAIR-OBSERVATIONAL-QUOTIENT-001` a repair is identified by the failure it
+addresses. We distinguish a failed comparison, loss of a read history
+and loss of order. Two witnesses of the same failure give one class.
 
-The no-extension leg is a universal M1 reductio over an arbitrary extension type `Θ`, not a fourth
-candidate list. A new tag `θ : Θ` is record-disconnected from every current quotient observer.
-Consequently it is underived in the current repair grammar, changes a distinguishable admissible
-outcome while current observations remain fixed, is not current protocol data, and every proposed
-value for it requires an external catalogue. Therefore a mandatory fourth repair class is
-incompatible with M1 resolution. Connecting `θ` to an existing component is an explicit mutation
-control and makes it resolvable, so the disconnection argument is load-bearing.
+Consider a proposed extra label $\theta$. The extension model disconnects it from all the current
+observers. Its value can change an outcome while
+all current readings stay fixed. In that model,
+requiring a specific value would require an outside
+catalogue. Connecting the label to an observed
+component changes the conclusion. The exclusion
+depends on which records the protocol lets us read.
 
-The quotient itself generates a variable `SceneCandidate`; Lean constructs embeddings in both
-directions between its repair classes and zones and derives `zoneCount = 3`. More generally, every
-external scene supplied with the same faithful representation has three zones. The remaining
-application obligation is concrete rather than foundational: identify the zones of an external
-physical scene with this derived observational quotient. Selection of the zone sizes
-`(9,11,13)` remains independent of the count theorem.
+On the scene built from these classes, a zone is a class. On a
+separately supplied scene we must establish the correspondence.
+In both cases Lean counts three zones once the representation
+is faithful. The size of each zone is a further question.
 
-**Counting by arity.** `D0-INDEPENDENT-DETECTION-REPAIR-GRAMMAR-COMPLETENESS-001`
-uses a budget of `b` registered loops. A test can
-depend on the histories of zero through `b` loops. If each arity occurs
-and labels carry no further distinction, there are `b+1` classes.
+**What can an observer tell apart?** Consider two repetitions of
+a test. Hold the present outcomes fixed and vary the recorded
+history on just one side. If the answer can change, the comparison
+uses that side. Call the set of used sides its support.
 
-For two loops these are the present reading,
-a single history and a comparison using both
-histories. A one-loop budget has only two possible arities. A three-loop budget has four.
+**Counting by arity.** The arity is the size of the support.
+A budget of $b$ histories allows values from 0 through $b$
+(`D0-INDEPENDENT-DETECTION-REPAIR-GRAMMAR-COMPLETENESS-001`). There are $b+1$
+possible values. A proposed classification
+by arity must answer two questions.
 
-The premise about labels matters. When the observer
-can address the two lines separately, changing the
-first history and changing the second may have different
-effects even though each changes just one history.
+1. Can a comparison realize each of the claimed supports?
+2. Does the task identify all supports with the same cardinality?
 
-**Concrete test.** `D0-CONCRETE-INDEPENDENT-DETECTION-REPAIR-SEMANTICS-001` computes
-the support of a comparison by varying each
-side's history at fixed present readings.
+For example, with one history there are at
+most two arities, and with three there
+are at most four. For two histories both
+questions can be checked directly.
 
-A test of present membership uses neither history.
-Reading the left side uses its history alone. Testing
-history equality uses both. The quotient by support
-cardinality is equivalent to the
-structural repair quotient.
+**Realization.** In `D0-CONCRETE-INDEPENDENT-DETECTION-REPAIR-SEMANTICS-001`
+the following comparisons suffice.
 
-For this quotient the equivalence `RepairObservationQuotient ≃ TorusShell`
-pairs arities 0, 1 and 2 with inner, core and outer shells. This gives a
-`FaithfulRepairSceneRepresentation`. A
-physical use must justify that quotient. With
-the additional capacities `(|Role|,q_T)=(4,44)`
-the centre is 11 and the spread is 2.
+| Comparison | Support | Arity |
+|---|---|---|
+| Current membership | $\varnothing$ | 0 |
+| Read the left history | $\{L\}$ | 1 |
+| Read the right history | $\{R\}$ | 1 |
+| Test equality of histories | $\{L,R\}$ | 2 |
 
-**Labelled-side boundary and structural repair (2026-08-25).** The preceding formulation needs one
-qualification. With the left and right repetitions kept as physical labels, the exact support
-grammar has four realised profiles, not three: `∅`, `{left}`, `{right}`, and `{left,right}`. The two
-singleton comparisons are distinct functions with distinct supports, and class-M1 admissibility
-does not force a comparison to be invariant under exchanging its arguments. This is formalized as
-the structural no-go `D0-INDEPENDENT-DETECTION-SIDE-SYMMETRY-BOUNDARY-001`. Therefore equality of
-support cardinality is not a consequence of M1 alone and must not be read as one.
+Vary the right history while keeping the
+left fixed. This can change the last
+two answers. The left-only answer stays fixed. Exchanging the two histories
+has the opposite effect on the single-side tests. Both arity-one supports are
+therefore realized, and one can tell
+them apart when the sides have names.
 
-The corrected positive theorem is
-`D0-CONCRETE-REPAIR-FORCING-CANONICITY-001`. The protocol preregisters two independent repetitions
-but treats their names as gauge: two exact supports represent the same repair precisely when a
-permutation of those registered labels carries one to the other. For arbitrary concrete
-comparisons, Lean proves structurally that this orbit relation is equivalent to equality of support
-arity; no catalogue of possible comparisons is enumerated. Hence the three repair classes are the
-three permutation orbits of the four labelled supports. The claim is deliberately conditional on
-this protocol-label gauge and does not assert that M1 forces every external detector to adopt it.
+**Labelled sides.** If the labels are
+physical, there are four distinct supports.
+The two single-side tests are distinct
+functions. Even an admissible comparison
+can change under exchange of the two
+arguments. Thus M1 alone gives no right to
+identify these tests (`D0-INDEPENDENT-DETECTION-SIDE-SYMMETRY-BOUNDARY-001`).
 
-The downstream choices are strengthened at the same time. The repair-to-shell equivalence is the
-unique equivalence preserving computed support rank and radial rank. Shell sizes are computed as
-`q_T/|Role| + (rank-1)|Dyad|`, giving `9,11,13`, and only afterwards proved equal to the legacy named
-shell table. Finally, the trivial defect class generates the zero cycle while the carried
-nontrivial closed defect generates the circulation filled by the shell cell. Thus the forcing DAG
-now consumes an orbit theorem, a unique rank-preserving representation, capacity-derived sizes,
-and a defect-generated cycle rather than four adjacent definitional choices.
+**Interchangeable labels.** Suppose the protocol treats the
+two names as arbitrary. A simultaneous relabelling can send
+either singleton support to the other. It preserves the empty
+and full supports. The four supports now give three orbits.
 
-**Composition boundary and relative repair data (2026-09-09).**
-The three support orbits classify individual repairs. They do not support composition of
-comparisons sharing an internal source. The separately built module
-`D0.Foundation.RelationalRepairClosure` proves that no operation on marginal repair ranks can
-compute the rank of output equality: comparing left-history with itself has rank `0`, whereas
-comparing left-history with right-history has rank `2`, although both inputs have rank `1` in
-both cases. A simultaneous swap of the whole apparatus preserves this distinction.
+Two supports belong to the same orbit exactly when their
+sizes agree (`D0-CONCRETE-REPAIR-FORCING-CANONICITY-001`).
+This result concerns supports. It leaves the truth tables of comparisons separate.
 
-Consequently composition must retain relative alignment in addition to marginal ranks. For an
-arbitrary group of frame changes, the module proves that the family `a⁻¹bᵢ` completely classifies
-joint frames modulo a common frame change, and that every invariant readout factors through this
-family. For binary frames, relative recording is reversible while retaining the reference; a
-record recovering `n` independently variable relative bits needs at least `2^n` states. These
-are joint configurations, not new repair kinds or spatial zones. The theorem does not supply
-the physical preparation or M1 admissibility of all such configurations.
+**Assigning shells.** The rank-preserving equivalence `RepairObservationQuotient ≃ TorusShell` sends
+arities 0, 1 and 2 to the inner, central and outer
+shells. Each rank occurs once on each side, so the
+correspondence is unique under this requirement. It
+supplies a `FaithfulRepairSceneRepresentation`. With
+$q_T=44$, four roles and a dyad of size two, the capacity
+rule gives $44/4+2(r-1)$ at rank $r$, hence $9,11,13$.
 
-Frame differences alone have trivial closed product. Nontrivial closed transport therefore
-needs actual edge transformations beyond local frame names. Given such transformations, their
-triangle product transforms by conjugation at the base point. This supplies a precise interface
-to the closed-defect layer; it does not yet force the transformation group or its dynamics.
-The earlier three-class count remains valid within its individual-support scope.
+**Why individual arities do not compose.** Take a test that returns the left history.
+Compare its output to itself. Agreement is constant, so this comparison has
+arity zero. Compare it to the right history. Agreement can change when either history
+changes, so the arity is two. Both inputs have arity one in either experiment.
 
-**Topological shell and full forcing architecture (2026-08-25).**
-`D0-CASCADE-TOPOLOGICAL-SHELL-ATTACHMENT-001` upgrades the reflection proxy to a finite cellular
-theorem. The closed conjugacy-class defect labels a nonzero three-edge circulation cycle. With no
-2-cell every cellular boundary is zero, so the cycle is not fillable; one shell 2-cell attached
-along that cycle fills it, and any filling needs a nonempty cell carrier. Thus `closure⇒shell` is
-owned at 2-cell grade and the one-cell shell is minimal.
+The joint question requires knowing whether two
+tests refer to the same side. A simultaneous
+exchange of all names preserves this relation.
+Relabelling each input independently would lose it.
 
-The two branches of `D0-CASCADE-FULL-FORCING-DAG-001`
-share the order-memory problem. A one-register
-model can carry an irrational scale, so the
-implication from that scale
-to two-loop memory fails.
+[RelationalRepairClosure](../03_FORMALIZATION/D0/Foundation/RelationalRepairClosure.lean) makes
+the same point for a group of frame changes. A common change of frame takes $(a,b_i)$ to
+$(ga,gb_i)$. The relative values $a^{-1}b_i$ classify
+the orbits, and every invariant observation
+factors through them. Retaining the reference
+$a$ makes the change of variables reversible.
 
-```text
-comparison → one-loop memory → order memory → scale non-capture
-                                 │
-                                 └→ closed defect → shell 2-cell
-                                                      → repair scene → (9,11,13).
-```
+If $n$ relative bits can vary independently and must all
+be recovered, a record needs at least $2^n$ states. This
+counts joint records. Applying the bound requires showing
+that all these configurations can be prepared and read.
 
-Use the witness and the failed obligation at each arrow. Applying the graph
-branch still requires the specified label symmetry and capacity data.
+**From order to circulation.** A product
+of mere frame differences around a loop
+telescopes to the identity. Actual edge transformations can give a nontrivial product.
+Changing the base frame conjugates that product. In $S_3$ the commutator itself can
+change, while its conjugacy class is invariant
+(`D0-CASCADE-FLOOR-DEFECT-CLOSURE-001`).
+
+`D0-CASCADE-TOPOLOGICAL-SHELL-ATTACHMENT-001` assigns the nontrivial
+closed defect a nonzero circulation around three edges. Without
+any 2-cell the boundary map has zero image. Attaching a cell along
+this cycle fills it. One cell is
+minimal for this filling task.
+
+**How the results fit together.** `D0-CASCADE-FULL-FORCING-DAG-001` collects the
+tests, the cellular construction and the selected scene. The capacity conditions can
+be checked directly. For sizes $m-d,m,m+d$, the edge deficit is $d^2$ and the triangle
+deficit is $md^2$. Requiring deficits 4 and 44 with $d\ge0$ gives $d=2$, $m=11$.
+
+A physical application must still justify the choice of comparisons,
+the identification of labels, the attachment rule and the
+two capacities. The example at the start of this section rules out
+inferring a history requirement from an irrational scale alone.
 
 ### 01.6.2 Recursive distinguishability and the detector ladder
 

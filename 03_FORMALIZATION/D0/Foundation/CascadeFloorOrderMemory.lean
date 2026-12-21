@@ -3,36 +3,11 @@ import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
 
 /-!
-# D0-CASCADE-FLOOR-ORDER-MEMORY-001 — the torus floor fails order-memory (cascade floor 5→6)
+# D0-CASCADE-FLOOR-ORDER-MEMORY-001 — a pair sensitive to order
 
-First formalized floor of `D0-CASCADE-INSUFFICIENCY-CHAIN-001` (BOOK_01 §01.6.1c). The cascade's
-content is in the **insufficiency**: each level exists because the one below it *provably fails* a
-named distinguishability obligation. This module carries one such step end to end, in the shape the
-chain claim fixes:
-
-```
-Floor        the two-loop memory carrier: π₁(T²) = ℤ × ℤ
-Obligation   ORDER MEMORY — the record must distinguish "write then read" from "read then write"
-insufficient ¬ OrderEncoded (ℤ × ℤ)          -- the load-bearing lemma
-control      OrderEncoded (Equiv.Perm (Fin 3))  -- the obligation IS satisfiable, so not vacuous
-minimal      any fix must be non-commutative; commutativity alone already decides the failure
-```
-
-The step being formalized (BOOK_03 §03.23.4, BOOK_01 §01.6.1c): *"on a pure torus the fundamental
-group `π₁(T²) = ℤ²` is abelian — any two base loops commute. Then 'Write then Read' and 'Read then
-Write' lie in the same path class: the order of the two operations is not encoded."* Hence a defect
-is forced, as the minimal injection of non-commutativity.
-
-**Why the control is the point.** `insufficient` alone could be vacuous — an obligation no structure
-whatever satisfies forces nothing, since the next floor would not satisfy it either. Exhibiting a
-group in which order *is* encoded shows the obligation is a real requirement that some structures
-meet and the torus does not. This is `check_cert_can_fail` discipline applied to the spine rather
-than to a certificate, and it is what makes a floor a theorem instead of a definition.
-
-Honest scope: this owns the *group-theoretic* content of the floor — that an abelian carrier cannot
-encode operation order and that non-abelian carriers can. The identification of "write/read
-composition" with the group operation, and of "one defect" with the minimal non-commutative
-injection, are the reading, owned by BOOK_03 §03.23.4.
+`OrderEncoded` asks for two elements with distinct forward and reverse
+products. It supplies no decoder for arbitrary words. The additive
+two-counter example is treated directly in `CascadeFloorOneLoop`.
 -/
 
 namespace D0.Foundation

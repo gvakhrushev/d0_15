@@ -1433,7 +1433,7 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "scene_chromatic_three_nogo",
       leanStatus := "LEAN_PROVED", releaseStatus := "NO-GO", status := ClaimStatus.leanNoGoProved },
     { claimId := "D0-CASCADE-FLOOR-ONE-LOOP-001", moduleName := "D0.Foundation.CascadeFloorOneLoop",
-      theoremName := "cascade_floor_one_loop",
+      theoremName := "cascade_floor_one_loop;runOne_writes;runTwo_eq_iff;runTwo_order_collision;value_mode_injective;winding_pair_no_additive_embedding",
       leanStatus := "LEAN_PROVED", releaseStatus := "CORE-FORMALIZED", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-CASCADE-FLOOR-ORDER-MEMORY-001", moduleName := "D0.Foundation.CascadeFloorOrderMemory",
       theoremName := "cascade_floor_order_memory",

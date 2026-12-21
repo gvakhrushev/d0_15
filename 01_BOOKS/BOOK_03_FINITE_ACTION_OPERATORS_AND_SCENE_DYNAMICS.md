@@ -967,22 +967,22 @@ and show how a step acts on the decoded role.
 
 ### 03.23.2 Storing a value and an access mode
 
-Suppose a winding number records a value [^b03-42].
-A read that leaves $k$ unchanged and a write that ends at $k$ cannot be distinguished by that final value alone.
+A winding number records a value [^b03-42]. If a read leaves $k$ unchanged and a
+write ends at $k$, that value alone does not identify the last operation. For the
+counters of [Book 01 §01.6.1c](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#L622-L663),
+$RW$ and $WR$ have the same final value and length.
 
-Two independent counters suffice for value and mode.
-There are other encodings if the operations are unrestricted.
-For example, a single integer can carry
-```math
-n=2k+m,\qquad m\in\{0,1\}.
-```
+To store a value $k$ and an access bit $m$, one integer is enough with unrestricted coding.
 
-Parity recovers the mode and $(n-m)/2$ recovers the value.
-This coding need not respect independent group translations.
-If the task requires an injective group map from two
-independent winding counters into one, that map is impossible.
-The homomorphism $(x,y)\mapsto ax+by$ kills $(b,-a)$,
-and for $a=b=0$ it kills every pair.
+$$n=2k+m,\qquad m\in\{0,1\}.$$
+
+Parity recovers $m$ and $(n-m)/2$ recovers $k$. The
+[Lean proof](../03_FORMALIZATION/D0/Foundation/CascadeFloorOneLoop.lean) calls this `value_mode_injective`.
+
+Two independent integer winding counts pose a different problem. An
+additive map $\mathbb Z^2\to\mathbb Z$ sends $(x,y)$ to $ax+by$.
+It kills $(b,-a)$, or every pair if both coefficients vanish. Hence
+no such map is injective (`winding_pair_no_additive_embedding`).
 
 ### 03.23.3 The least genus with two independent cycles
 
