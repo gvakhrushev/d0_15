@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
-
+import D0.Foundation.ObservableCompletionCanonicity
 /-!
-A boundary for the second line, §§60–70. This file uses the existing verification
+A boundary for the second line, §§60–73. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -375,6 +375,75 @@ theorem anyChange_compare {Q : VerificationProtocol} (V : VerificationContract Q
   by_cases e : read (P.record x) = read (P.record y) <;>
     simp [anyChange, changed, V.correct, e]
 
+open D0.Foundation D0.Foundation.ObservableCompletionCanonicity
+
+/-- s and t are marginal probabilities of a one. r is their joint probability.
+Only the mean of actual gross charges under a classical law is used. -/
+def meanBill (s t a b c d r : ℝ) : ℝ :=
+  (1-s-t+r)*a + (t-r)*b + (s-r)*c + r*d
+
+/-- Apply the repository M1 criterion to any nonempty set of joint laws
+at the fixed marginals. A single admissible pairing law is a genuine
+alternative to vanishing mixed differences of the four charges. -/
+theorem pairing_m1 (s t a b c d : ℝ) (allowed : ℝ → Prop) (live : ∃ r, allowed r) :
+    (∃ v, M1Forced (CompletionForcesReadout allowed (meanBill s t a b c d)) v) ↔
+    (∀ r u, allowed r → allowed u → r = u) ∨ c-a = d-b := by
+  rw [observable_canonicity_criterion _ _ live]
+  have change (r u : ℝ) :
+      meanBill s t a b c d r = meanBill s t a b c d u ↔ r = u ∨ c-a = d-b := by
+    rw [← sub_eq_zero, show meanBill s t a b c d r - meanBill s t a b c d u =
+        (u-r)*((c-a)-(d-b)) by unfold meanBill; ring, mul_eq_zero, sub_eq_zero, sub_eq_zero]
+    rw [eq_comm (a := u)]
+  constructor
+  · intro h
+    by_cases e : c-a = d-b
+    · exact Or.inr e
+    exact Or.inl fun r u hr hu => ((change r u).mp (h r u hr hu)).resolve_right e
+  · intro h r u hr hu
+    exact (change r u).mpr (h.imp_left fun unique => unique r u hr hu)
+
+/-- Binary specialization of the squared defect in Book 00, §00.3c. -/
+theorem pairing_defect (s t r : ℝ) :
+    (1-s-t+r-(1-s)*(1-t))^2 + (t-r-(1-s)*t)^2 +
+    (s-r-s*(1-t))^2 + (r-s*t)^2 = 4*(r-s*t)^2 := by ring
+
+/-- At a cut, a is the cost of the incoming edge, j the intermediate Info,
+b the cost to one fixed active successor for each work result. Indices are
+(f,g), with f the medium. Edge lengths add on both steps. The incoming
+ratio and the cancellation ratio acquire the very same exponent change. -/
+theorem cut_ratios (a j b : Bool → Bool → ℤ) (i : ℤ) (out : Bool → ℤ)
+    (first : let k := fun f g => 2*a f g - i - j f g
+             k false false + k true true = k false true + k true false)
+    (next : let k := fun f g => 2*b f g - j f g - out g
+            k false false + k true true = k false true + k true false) :
+    let fee := a false false + a true true - a false true - a true false
+    let raw := fun f g => a f g - i - j f g
+    let before := fun g => raw true g - raw false g
+    let cancel := fun g => (b false g - out g) - (b true g - out g)
+    (cancel true = cancel false ↔ fee = 0) ∧
+    cancel true - cancel false = -fee ∧ before true - before false = -fee ∧
+    before true - cancel true = before false - cancel false := by
+  dsimp at first next ⊢
+  omega
+
+/-- Two consecutive paid segments. The final medium result is fixed.
+The final work record may vary with g. S charges the cut exactly once.
+No absolute calibration of either layer or separated invoice is assumed. -/
+theorem glued_increments (a j b : Bool → Bool → ℤ) (i : ℤ) (out : Bool → ℤ)
+    (first : let k := fun f g => 2*a f g - i - j f g
+             k false false + k true true = k false true + k true false)
+    (next : let k := fun f g => 2*b f g - j f g - out g
+            k false false + k true true = k false true + k true false) :
+    let S := fun f g => a f g + b f g - i - j f g - out g
+    S true false - S false false = S true true - S false true := by
+  have h := (cut_ratios a j b i out first next).2.2.2
+  dsimp at h ⊢
+  linarith
+
+#print axioms glued_increments
+#print axioms cut_ratios
+#print axioms pairing_m1
+#print axioms pairing_defect
 #print axioms one_site_iff
 #print axioms separate_increments
 #print axioms anyChange_triangle
