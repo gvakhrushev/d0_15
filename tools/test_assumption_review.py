@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks that the assumption review is a derived, fail-closed view."""
 import csv
+import io
 from pathlib import Path
 import shutil
 import tempfile
@@ -25,9 +26,35 @@ class AssumptionReviewTest(unittest.TestCase):
         a, count, links = review.render(self.root)
         b, _, _ = review.render(self.root)
         self.assertEqual(a, b)
-        self.assertEqual((count, links), (31, 45))
+        self.assertEqual((count, links), (31, 39))
+        with p.with_name("claims.csv").open(encoding="utf-8", newline="") as f:
+            original = list(csv.DictReader(f))
+        expected = {(assumption, r["claim_id"]) for r in original
+                    for assumption in r["assumption_ids"].split(";") if assumption}
+        actual = {(r["assumption_id"], cid) for r in csv.DictReader(io.StringIO(a))
+                  for cid in r["direct_claim_refs"].split(";") if cid}
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(actual), links)
         self.assertEqual(before, p.read_bytes())
         self.assertIn('NONAUTHORITATIVE_AUDIT', a)
+
+    def test_unit_normalization_and_general_exclusion_have_different_hypotheses(self):
+        p = self.root / "02_REGISTRY" / "claims.csv"
+        with p.open(encoding="utf-8", newline="") as f:
+            claims = {r["claim_id"]:r for r in csv.DictReader(f)}
+        unit = ("D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001",
+                "D0-POSTCORE-DIXMIER-WODZICKI-PASSPORT-001",
+                "D0-POSTCORE-EXTENSION-BOUNDARY-001",
+                "D0-ALPHA-ANALYTIC-FORMALISM-BOUNDARY-001",
+                "D0-RAW-ALPHA-ANALYTIC-RESIDUE-BOUNDARY-001",
+                "D0-X5-ALPHA-BOUNDARY-001")
+        for k in unit:
+            with self.subTest(claim=k):
+                self.assertEqual(claims[k]["lean_status"], "LEAN_PROVED")
+                self.assertEqual(claims[k]["uses_bridge_assumptions"], "False")
+                self.assertEqual(claims[k]["assumption_ids"], "")
+        self.assertEqual(claims["D0-CVFT-F1"]["lean_status"], "LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS")
+        self.assertEqual(claims["D0-CVFT-F1"]["assumption_ids"], "ASSUMP-LINDEMANN-LNPHI")
 
     def test_missing_or_new_assumption_requires_review(self):
         p = self.root / '02_REGISTRY' / 'assumptions.csv'

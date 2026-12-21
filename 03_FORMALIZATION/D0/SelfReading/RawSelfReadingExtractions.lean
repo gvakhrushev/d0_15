@@ -7,12 +7,10 @@ import D0.Core.Phi
 import Mathlib.Tactic
 
 /-!
-# D0-RAW-SELF-READING-EXTRACTIONS-001 — Track II terminals (against the raw S₃ functor)
+# D0-RAW-SELF-READING-EXTRACTIONS-001 — four finite comparisons
 
-Run against the raw partial functor. For each front the FORCED part is a raw graph invariant and the DISPUTED
-part remains a two-completion (cite the prior post-core owners). Terminals: II-A grading → **G2**, II-B
-refinement/CMB → **C4** (no forced window), II-C lepton → **L3** (swap-invariant), II-D archive → **P3** (no
-common sector in the typed diagram class).
+Each statement concerns the indicated counts or exact numbers. A functor
+realizing all choices on the same input would need a separate construction.
 -/
 
 namespace D0.SelfReading.RawSelfReadingExtractions
@@ -26,7 +24,7 @@ theorem extraction_grading_G2 :
   ⟨commutant_dim_raw, D0.Extensions.RepresentationReadoutExtension.nc_divergent⟩
 
 /-- **II-B refinement (C4).** Forced: no-`φ³` (min-successor 19). Disputed: refinement carrier `15708 ≠ 14990`
-(no forced smoothing window). -/
+on two history rules. -/
 theorem extraction_refinement_C4 :
     phi ^ 3 < (D0.Extensions.SceneHistoryRefinementExtension.minSuccessor : ℝ) ∧ (15708 : ℕ) ≠ 14990 :=
   ⟨D0.Extensions.SceneHistoryRefinementExtension.path_perron_above_phi3,
@@ -39,7 +37,7 @@ theorem extraction_lepton_L3 :
   ⟨D0.Extensions.LeptonSelectorExtension.orbit_exponents_distinct,
     D0.Extensions.LeptonSelectorExtension.orbits_fewer_than_generations⟩
 
-/-- **II-D archive (P3).** Forced: window `359/160` (no common sector). Disputed: coordinate `φ−1 ≠ 1`. -/
+/-- **II-D archive (P3).** Forced: window `359/160` (two-mode product). Disputed: coordinate `φ−1 ≠ 1`. -/
 theorem extraction_archive_P3 :
     (3 / 2 - Real.sqrt 10 / 40) * (3 / 2 + Real.sqrt 10 / 40) = 359 / 160 ∧ phi - 1 ≠ 1 :=
   ⟨D0.Extensions.ArchiveCoordinateExtension.window_product,

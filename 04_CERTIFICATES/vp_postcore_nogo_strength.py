@@ -1,30 +1,35 @@
 #!/usr/bin/env python3
-"""vp_postcore_nogo_strength - D0-TWO-COMPLETION-NOGO-STRENGTH-001. The E1-E5 reclassification under the strengthened standard: E1 CLASS-SCOPED-NOGO, E2 TWO-COMPLETION-WITNESS-ONLY, E3 CLASS-SCOPED-NOGO, E4 TWO-COMPLETION-WITNESS-ONLY, E5 CLASS-SCOPED-NOGO. None FULL-MAXIMALITY, none INVALID. Controls reject a FULL-MAXIMALITY claim without whole-class exhaustion and an INVALID classification of an owner-preserving witness.
-"""
-import csv, json, pathlib, re, sys
-if hasattr(sys.stdout,"reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-def books():
-    return "\n".join(p.read_text(encoding="utf-8",errors="replace") for p in (ROOT/"01_BOOKS").rglob("*.md"))
-NEG=("no ","not ","never ","without ","does not ","is not ","are not ","do not ","cannot ","would ","if ","reject","only if","only when")
-def affirm(prose,phrases):
-    o,low=[],prose.lower()
-    for p in phrases:
-        for m in re.finditer(re.escape(p),low):
-            if not any(n in low[max(0,m.start()-46):m.start()] for n in NEG): o.append(p); break
-    return o
+"""Check each comparison in its stated class. E5 excludes a target by a limit."""
+from vp_raw_hist_input_provenance import DATA, rows
+from vp_root_r5_alpha_log_cesaro import unit_coefficient, MU2
+from vp_two_completion_witness_audit import compare
 
-def main() -> int:
-    print('STRUCTURE_FIXED_BEFORE_NUMBER: the strength is fixed by the 5-item audit; no prior no-go is FULL-MAXIMALITY (no whole-class exhaustion proved) and none is INVALID (all preserve owners). Downgrade-only.')
-    rows={r["frontier"]:r for r in csv.DictReader((ROOT/"04_CERTIFICATES/data/two_completion_witnesses.csv").open(encoding="utf-8",newline=""))}
-    exp={"E1":"CLASS-SCOPED-NOGO","E2":"TWO-COMPLETION-WITNESS-ONLY","E3":"CLASS-SCOPED-NOGO","E4":"TWO-COMPLETION-WITNESS-ONLY","E5":"CLASS-SCOPED-NOGO"}
-    for k,v in exp.items(): assert rows[k]["classification"]==v, (k,rows[k]["classification"])
-    print("PASS_RECLASSIFIED  E1/E3/E5 CLASS-SCOPED, E2/E4 WITNESS-ONLY (audited under the 5-item standard).")
-    assert all(r["classification"]!="FULL-MAXIMALITY-NOGO" for r in rows.values())
-    print("FAIL_FULL_MAXIMALITY_WITHOUT_EXHAUSTION_REJECTED  no frontier is FULL-MAXIMALITY (none proved whole-class exhaustion).")
-    assert all(r["classification"]!="INVALID-WITNESS" for r in rows.values())
-    print("FAIL_INVALID_OF_OWNER_PRESERVING_REJECTED  no owner-preserving witness is mislabeled INVALID.")
-    print('PASS_POSTCORE_NOGO_STRENGTH')
-    return 0
+METHODS = {"E1":"exhaustion", "E2":"two examples", "E3":"exhaustion",
+           "E4":"two examples", "E5":"limit exclusion"}
 
-if __name__ == "__main__": raise SystemExit(main())
+
+def valid(table, owners):
+    if len(table) != len(METHODS) or {r["frontier"] for r in table} != set(METHODS):
+        return False
+    for r in table:
+        method = METHODS[r["frontier"]]
+        level = "TWO-COMPLETION-WITNESS-ONLY" if method == "two examples" else "CLASS-SCOPED-NOGO"
+        if (r["owner"] not in owners or not all(v.strip() for v in r.values())
+                or r["classification"] != level or r["method"] != method):
+            return False
+    return True
+
+
+if __name__ == "__main__":
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Check the method of each of the five entries.")
+    table = rows(DATA / "two_completion_witnesses.csv")
+    owners = {r["claim_id"] for r in rows(DATA.parents[1] / "02_REGISTRY/claims.csv")}
+    if not valid(table, owners) or compare() != METHODS.keys() - {"E5"} or not unit_coefficient() < 1 < MU2:
+        raise ValueError("incorrect exclusion or missing evidence")
+    for change in (dict(classification="FULL-MAXIMALITY-NOGO"), dict(owner="D0-FAKE-999"),
+                   dict(method="none"), dict(preserved="")):
+        if valid(table[:-1] + [dict(table[-1], **change)], owners):
+            raise AssertionError("incorrect strength accepted")
+    print("PASS_NOGO_STRENGTH  Two finite classes, two example pairs and one excluded target")
+    print("FAIL_WHOLE_CLASS_REJECTED")
+    print("PASS_POSTCORE_NOGO_STRENGTH")

@@ -1,40 +1,32 @@
 #!/usr/bin/env python3
-"""vp_postcore_no_manual_extension_data - no extension Lean module defines an operator from manual/external data."""
-import csv, json, pathlib, re, sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-def regrows():
-    rs = list(csv.reader((ROOT/"02_REGISTRY/claims.csv").open(encoding="utf-8", newline="")))
-    return rs, rs[0]
-def books():
-    return "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in (ROOT/"01_BOOKS").rglob("*.md"))
-NEG = ("no ","not ","never ","without ","does not ","is not ","are not ","do not ","cannot ","would ","if ","reject","only if")
-def affirm(prose, phrases):
-    o, low = [], prose.lower()
-    for p in phrases:
-        for m in re.finditer(re.escape(p), low):
-            if not any(n in low[max(0,m.start()-46):m.start()] for n in NEG): o.append(p); break
-    return o
+"""Limited source scan for the named external inputs in extension definitions."""
+import re
+from pathlib import Path
+from vp_five_primitive_no_manual_redshift import verify
 
-def main() -> int:
-    print('STRUCTURE_FIXED_BEFORE_NUMBER: extension modules use only frozen scene/phi objects; no PDG/Planck/DESI/LIGO/CODATA/246.')
-    mods = list((ROOT/"03_FORMALIZATION/D0/Extensions").glob("*.lean"))
-    EXT = ["codata","planck","desi","ligo","246 gev","pdg mass"]
-    def strip_comments(txt):
-        # remove Lean block comments /- ... -/ (incl /-! and /--) and -- line comments, so only CODE is scanned
-        txt = re.sub(r"/-.*?-/", " ", txt, flags=re.DOTALL)
-        txt = re.sub(r"--.*", " ", txt)
-        return txt.lower()
-    for m in mods:
-        code = strip_comments(m.read_text(encoding="utf-8"))
-        hit = [e for e in EXT if e in code]
-        assert not hit, f"external datum in {m.name} CODE: {hit}"
-    assert len(mods) >= 6
-    print(f"PASS_NO_MANUAL_DATA  {len(mods)} extension modules name no PDG/Planck/DESI/LIGO/CODATA datum.")
-    e3 = (ROOT/"04_CERTIFICATES/vp_postcore_e3_archive_coordinate.py").read_text(encoding="utf-8")
-    assert "FAIL_CPL_DESI_REJECTED" in e3
-    print("FAIL_MANUAL_DATA_REJECTED  an external datum in an extension operator would be caught.")
-    print('PASS_POSTCORE_NO_MANUAL_EXTENSION_DATA')
-    return 0
+ROOT = Path(__file__).resolve().parents[1]
+TERMS = ("codata", "planck", "desi", "ligo", "246 gev", "pdg mass")
 
-if __name__ == "__main__": raise SystemExit(main())
+
+def hits(src):
+    # Preserve strings. Remove comments from the simple declarations checked here.
+    code = re.sub(r"/-.*?-/|--[^\n]*", " ", src, flags=re.S).lower()
+    return [term for term in TERMS if term in code]
+
+
+if __name__ == "__main__":
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Check an explicit spelling list and the related redshift rule.")
+    modules = list((ROOT / "03_FORMALIZATION/D0/Extensions").rglob("*.lean"))
+    if len(modules) < 6:
+        raise ValueError("missing extension modules")
+    for path in modules:
+        found = hits(path.read_text(encoding="utf-8"))
+        if found:
+            raise ValueError(f"{path.name} {found}")
+    for word in TERMS:
+        if word not in hits(f'-- test\ndef example := "{word}"'):
+            raise AssertionError(f"missed {word}")
+    verify()
+    print("PASS_NO_MANUAL_DATA", len(modules), "files checked for", TERMS)
+    print("FAIL_MANUAL_DATA_REJECTED")
+    print("PASS_POSTCORE_NO_MANUAL_EXTENSION_DATA")

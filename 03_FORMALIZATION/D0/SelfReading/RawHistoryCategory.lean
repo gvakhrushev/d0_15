@@ -3,14 +3,11 @@ import D0.Extensions.HistoryCategory
 import Mathlib.Tactic
 
 /-!
-# D0-RAW-HISTORY-CATEGORY-001 — Track I-A (raw Hist_D0)
+# D0-RAW-HISTORY-CATEGORY-001 — the base record
 
-The raw repository supplies the concrete base scene object and its derived automorphisms, but NOT a single
-general cross-stage refinement morphism. Terminal **H2**: a strict subcategory (the raw `Aut`-groupoid on the
-base scene, with the derived commutant 12) exists and is certified; the general refinement functor between
-stages is the exact missing object `PRIM-SCENE-HISTORY-REFINEMENT-RULE`. The automorphism group is derived
-raw: the part sizes `(9,11,13)` are pairwise distinct, so no graph automorphism permutes parts —
-`Aut = S₉×S₁₁×S₁₃`, and its commutant is the pair-orbit count `12` (from `RawSceneGraph`).
+Distinct part sizes, the pair-class count and reflexivity hold. For the
+automorphism argument see Book 04. The relation on depth and flags does not
+itself encode a group element or a general refinement map.
 -/
 
 namespace D0.SelfReading.RawHistoryCategory

@@ -28,18 +28,39 @@ def cycle_type(p):
     return tuple(sorted(lengths))
 
 
-def main():
-    order12 = [p for p in permutations(range(7)) if lcm(*cycle_type(p)) == 12]
+A = (1, 2, 3, 0, 5, 6, 4)
+B = (1, 2, 0, 4, 5, 6, 3)
+
+
+def cover_class(*, inputs=()):
+    if inputs:
+        raise ValueError("the seven-point cover takes no masses or assignments")
+    all_perms = list(permutations(range(7)))
+    types = {p: cycle_type(p) for p in all_perms}
+    if len(set(types.values())) != 15:
+        raise AssertionError("incomplete cycle types")
+    order12 = [p for p, t in types.items() if lcm(*t) == 12]
     if len(order12) != 420 or {cycle_type(p) for p in order12} != {(3, 4)}:
         raise AssertionError("expected one cycle type with 7!/(4*3) labelled permutations")
 
-    a = (1, 2, 3, 0, 5, 6, 4)
-    b = (1, 2, 0, 4, 5, 6, 3)
+    a, b = A, B
     change = (3, 4, 5, 6, 0, 1, 2)
     if a == b or a not in order12 or b not in order12:
         raise AssertionError("expected two distinct labelled witnesses")
     if any(change[a[i]] != b[change[i]] for i in range(7)):
         raise AssertionError("witnesses must agree after relabelling")
+    conjugators = {g for g in all_perms if all(g[a[i]] == b[g[i]] for i in range(7))}
+    if len(conjugators) != 12 or change not in conjugators or a[3] == b[3]:
+        raise AssertionError("labelled actions or number of conjugators")
+    # Restricting to C(A) fixes A by construction and excludes every change A -> B.
+    centralizer = {g for g in all_perms if all(g[a[i]] == a[g[i]] for i in range(7))}
+    if len(centralizer) != 12 or centralizer & conjugators:
+        raise AssertionError("centralizer control")
+    return types[a]
+
+
+def main():
+    cover_class()
     check_companions()
     print("420 permutations, one conjugacy class. The determinant fixes no labelling.")
 

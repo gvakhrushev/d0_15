@@ -3,18 +3,12 @@ import Mathlib.Data.Finset.Image
 import Mathlib.Tactic
 
 /-!
-# D0-RAW-SCENE-GRAPH-001 — the raw K(9,11,13) object (no stipulation)
+# D0-RAW-SCENE-GRAPH-001 — K(9,11,13)
 
-The scene is built from the partition `(9,11,13)` ALONE: `lab : Fin 33 → Fin 3` assigns each vertex its part
-by index range, and the adjacency `Aadj i j = 1` iff `i, j` lie in different parts. Every "forced" output the
-self-reading skeleton predicted is DERIVED here by `native_decide` from this raw object — not inserted as a
-literal:
-- degrees `{24, 22, 20}` (raw row sums);
-- `2|E| = 718`, hence `|E| = 359`;
-- `trace(A²) = 718`;
-- commutant dimension `= 12`, computed as the number of `Aut`-orbits of index pairs (since `Aut = S₉×S₁₁×S₁₃`
-  acts with distinct part sizes, two pairs `(i,j),(i',j')` are `Aut`-equivalent iff they share
-  `(lab i, lab j, [i=j])`). This DE-STIPULATES the prior hand-written isotypic list.
+Compute three possible row sums, then use symmetry and binary entries to
+obtain the adjacency-square trace. A pair label is realizable precisely when
+its equality flag implies equal parts. Two representatives per part suffice.
+The group action argument for interpreting labels as orbits is in Book 04.
 -/
 
 namespace D0.SelfReading.RawSceneGraph
@@ -28,21 +22,44 @@ def Aadj (i j : Fin 33) : ℕ := if lab i = lab j then 0 else 1
 /-- Raw degree = row sum of the adjacency. -/
 def degree (i : Fin 33) : ℕ := ∑ j : Fin 33, Aadj i j
 
-theorem adjacency_symmetric : ∀ i j : Fin 33, Aadj i j = Aadj j i := by decide
+theorem adjacency_symmetric : ∀ i j : Fin 33, Aadj i j = Aadj j i := by
+  intro i j
+  simp [Aadj, eq_comm]
 
-/-- Raw degree of part-0 (the 9-block) is `33 − 9 = 24`. -/
-theorem degree_part0 : ∀ i : Fin 33, i.val < 9 → degree i = 24 := by native_decide
-/-- Raw degree of part-1 (the 11-block) is `33 − 11 = 22`. -/
-theorem degree_part1 : ∀ i : Fin 33, 9 ≤ i.val → i.val < 20 → degree i = 22 := by native_decide
-/-- Raw degree of part-2 (the 13-block) is `33 − 13 = 20`. -/
-theorem degree_part2 : ∀ i : Fin 33, 20 ≤ i.val → degree i = 20 := by native_decide
+/-- Only the part label affects the row sum. -/
+theorem degree_by_part (i : Fin 33) : degree i = ![24,22,20] (lab i) := by
+  have sums : ∀ a : Fin 3, (∑ j : Fin 33, if a = lab j then 0 else 1) =
+      (![24,22,20] a : ℕ) := by decide
+  exact sums (lab i)
 
-/-- Raw `2|E| = Σ degrees = 718`. -/
-theorem two_edges : (∑ i : Fin 33, degree i) = 718 := by native_decide
-/-- Raw `|E| = 359`. -/
-theorem edges : (∑ i : Fin 33, degree i) / 2 = 359 := by native_decide
-/-- Raw `trace(A²) = Σ_{i,k} A_{ik} A_{ki} = 718`. -/
-theorem trace_A_sq : (∑ i : Fin 33, ∑ k : Fin 33, Aadj i k * Aadj k i) = 718 := by native_decide
+theorem degree_part0 : ∀ i : Fin 33, i.val < 9 → degree i = 24 := by
+  intro i h
+  rw [degree_by_part, lab, if_pos h]
+  rfl
+
+theorem degree_part1 : ∀ i : Fin 33, 9 ≤ i.val → i.val < 20 → degree i = 22 := by
+  intro i h k
+  rw [degree_by_part, lab, if_neg (not_lt.mpr h), if_pos k]
+  rfl
+
+theorem degree_part2 : ∀ i : Fin 33, 20 ≤ i.val → degree i = 20 := by
+  intro i h
+  rw [degree_by_part, lab, if_neg (by omega), if_neg (not_lt.mpr h)]
+  rfl
+
+theorem two_edges : (∑ i : Fin 33, degree i) = 718 := by
+  simp_rw [degree_by_part]
+  decide
+
+theorem edges : (∑ i : Fin 33, degree i) / 2 = 359 := by rw [two_edges]
+
+theorem trace_A_sq : (∑ i : Fin 33, ∑ k : Fin 33, Aadj i k * Aadj k i) = 718 := by
+  have binary (i k : Fin 33) : Aadj i k * Aadj k i = Aadj i k := by
+    rw [adjacency_symmetric k i]
+    unfold Aadj
+    split <;> decide
+  simp_rw [binary]
+  exact two_edges
 
 /-- The `Aut`-class of an index pair: `(lab i, lab j, [i = j])` (a complete invariant of the `S₉×S₁₁×S₁₃` orbit). -/
 def pairClass (p : Fin 33 × Fin 33) : Fin 3 × Fin 3 × Bool := (lab p.1, lab p.2, decide (p.1 = p.2))
@@ -50,12 +67,34 @@ def pairClass (p : Fin 33 × Fin 33) : Fin 3 × Fin 3 × Bool := (lab p.1, lab p
 /-- The commutant dimension = number of `Aut`-orbits of index pairs. -/
 def commutantDim : ℕ := (Finset.univ.image pairClass).card
 
-/-- **De-stipulated commutant**: `dim End_Aut(ℂ³³) = 12`, computed as the raw pair-orbit count (`3` diagonal +
-`3` same-part off-diagonal + `6` cross-part) — NOT a hand-written list. -/
-theorem commutant_dim_raw : commutantDim = 12 := by native_decide
+/-- Diagonal classes need equal parts. For distinct vertices choose the
+first vertex in one part and the second vertex in the other (possibly same) part. -/
+theorem pair_class_image :
+    Finset.univ.image pairClass =
+      Finset.univ.filter (fun p : Fin 3 × Fin 3 × Bool => p.2.2 = false ∨ p.1 = p.2.1) := by
+  let first : Fin 3 → Fin 33 := ![0,9,20]
+  have diag : ∀ a, pairClass (first a, first a) = (a,a,true) := by decide
+  have off : ∀ a b, pairClass (first a, first b + 1) = (a,b,false) := by decide
+  ext ⟨a,b,e⟩
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+  constructor
+  · rintro ⟨⟨i,j⟩, h⟩
+    change (lab i, lab j, decide (i = j)) = (a,b,e) at h
+    cases h
+    by_cases h' : i = j
+    · exact Or.inr (congrArg lab h')
+    · exact Or.inl (by simp [h'])
+  · rintro (rfl | rfl)
+    · exact ⟨_, off a b⟩
+    · cases e
+      · exact ⟨_, off a a⟩
+      · exact ⟨_, diag a⟩
 
-/-- **D0-RAW-SCENE-GRAPH-001.** The forced skeleton outputs are raw graph invariants of `K(9,11,13)`:
-degrees `{24,22,20}`, `2|E| = 718`, `trace(A²) = 718`, commutant dim `12` (pair-orbit count). -/
+theorem commutant_dim_raw : commutantDim = 12 := by
+  rw [commutantDim, pair_class_image]
+  decide
+
+/-- First part degree, directed edges, trace and pair-class count. -/
 theorem raw_scene_invariants :
     (∀ i : Fin 33, i.val < 9 → degree i = 24) ∧ (∑ i : Fin 33, degree i) = 718 ∧
       (∑ i : Fin 33, ∑ k : Fin 33, Aadj i k * Aadj k i) = 718 ∧ commutantDim = 12 :=

@@ -1,31 +1,24 @@
 #!/usr/bin/env python3
-"""vp_raw_readout_input_provenance - ReadoutRep_D0 inputs have raw provenance; Gamma/J/C derived-absent.
-"""
-import csv, json, pathlib, re, sys
-if hasattr(sys.stdout,"reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-def books():
-    return "\n".join(p.read_text(encoding="utf-8",errors="replace") for p in (ROOT/"01_BOOKS").rglob("*.md"))
-def lean(path):
-    return (ROOT/"03_FORMALIZATION"/path).read_text(encoding="utf-8")
-def vcsv(name):
-    return list(csv.DictReader((ROOT/"04_CERTIFICATES/data"/name).open(encoding="utf-8",newline="")))
-NEG=("no ","not ","never ","without ","does not ","is not ","are not ","do not ","cannot ","would ","if ","reject","only if","only when","derived","derive")
-def affirm(prose,phrases):
-    o,low=[],prose.lower()
-    for p in phrases:
-        for m in re.finditer(re.escape(p),low):
-            if not any(n in low[max(0,m.start()-46):m.start()] for n in NEG): o.append(p); break
-    return o
+"""Check what the finite readout record actually declares."""
+import re
+from vp_raw_hist_input_provenance import DATA, lean, resolve, rows
 
-def main() -> int:
-    print('STRUCTURE_FIXED_BEFORE_NUMBER: the response object maps to a Lean constant; optional Gamma/J/C are not assumed.')
-    rows=vcsv("readout_raw_object_map.csv"); assert rows and all(r["lean_constant"].startswith("D0.") for r in rows)
-    assert any("derived-absent" in r["optional_GammaJC"] for r in rows)
-    print("PASS_PROVENANCE  ReadoutRep object maps to a Lean constant; Gamma/J/C derived-absent.")
-    assert all("import" not in r["optional_GammaJC"].lower() for r in rows)
-    print("FAIL_ASSUMED_GAMMA_REJECTED  assuming Gamma/J/C as axioms would be caught.")
-    print('PASS_RAW_READOUT_INPUT_PROVENANCE')
-    return 0
 
-if __name__ == "__main__": raise SystemExit(main())
+def valid(table, text):
+    resolve(table, {"rawResponse"})
+    body = re.search(r"def rawResponse\b[^⟨]+⟨([^⟩]+)⟩", text)
+    return (body is not None and table[0]["optional_GammaJC"] == "Gamma/J/C absent in record"
+            and table[0]["admissible"] == "yes"
+            and body.group(1).split(", ") == ["33"] + ["true"]*4 + ["false"]*3 + ["true"])
+
+
+if __name__ == "__main__":
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Match flags in rawResponse to the readout table.")
+    src = lean("D0.SelfReading.RawReadoutRepresentationCategory")
+    table = rows(DATA / "readout_raw_object_map.csv")
+    if not valid(table, src):
+        raise ValueError("incorrect readout record")
+    if valid(table, src.replace("false", "true", 1)) or valid([dict(table[0], optional_GammaJC="import")], src):
+        raise AssertionError("accepted an imported structure")
+    print("FAIL_ASSUMED_GAMMA_REJECTED")
+    print("PASS_RAW_READOUT_INPUT_PROVENANCE")
