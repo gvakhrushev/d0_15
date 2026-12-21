@@ -1278,13 +1278,13 @@ The ratio fixes a relative scale. A dimensional prediction must specify the abso
 
 ## 02.15 Archive pressure and spectral transfer
 
-A proposed transfer to a survey observable has the form
+A survey test probes a whole chain. Fix its coefficient, operator, spectrum and window before comparison.
 
-```math
-C_{static}^{D0}\rightarrow L_D\rightarrow \operatorname{Spec}(L_D)\rightarrow S_{DE}(u)\rightarrow\mathcal T_{\mathcal O}^{D0}\rightarrow\mathcal O_{obs}.
-```
+$$
+C_{\rm static}^{D0}\to L_D\to\operatorname{Spec}(L_D)\to S_{\rm DE}(u)\to\mathcal T_{\mathcal O}^{D0}\to\mathcal O_{\rm obs}.
+$$
 
-Fix the static coefficient, finite operator, spectrum and window before comparison. A measured residual tests the whole transfer.
+**What a cover preserves.** For finite nonempty sets and $p:H\to V$, the ratio of pushed uniform mass to uniform mass at $v$ is $|p^{-1}(v)||V|/|H|$. Its mean is one. Thus any constant ratio equals one, as for a regular cover. The spectral product $359/160$ [cannot be this ratio](../03_FORMALIZATION/D0/Integration/V15/Refinement.lean) (`D0-ARCHIVE-REGULAR-REFINEMENT-NOGO-001`). To determine regularity or contraction one needs the actual bonding map and the quantity it transports.
 
 ### 02.15.1 Finite Feshbach and the profinite tower
 
@@ -1292,7 +1292,7 @@ The Schur complement $A-B(D-zI)^{-1}C$ requires $z$ outside the spectrum of $D$ 
 
 ### 02.15.2 Bratteli refinement and the finite Dirac-compatible leg
 
-For binary words forbidding `11`, the allowed continuations of `0` are `0,1` and the only continuation of `1` is `0`. The incidence matrix `[[1,1],[1,0]]` has Perron root `φ` (`D0-BRATTELI-FIBONACCI-REFINEMENT-OWNER-001`, `D0-PERRON-SCALE-FLOW-OWNER-001`). These data provide a scale for the proposed tower (`D0-CANONICAL-RENORMALIZATION-SPECTRAL-TOWER-001`).
+For words forbidding `11` the continuation matrix is `[[1,1],[1,0]]`. Its positive eigenpair with coordinates summing to one is $\varphi,(\varphi^{-1},\varphi^{-2})$ (`D0-BRATTELI-FIBONACCI-REFINEMENT-OWNER-001`, `D0-PERRON-SCALE-FLOW-OWNER-001`). Using this eigenvalue as a spectral scale is a further choice (`D0-CANONICAL-RENORMALIZATION-SPECTRAL-TOWER-001`).
 
 **A compatible tower on words.** Split the words of length $N+1$ by their last digit. The block sizes start at $(a,b)=(1,1)$ and grow to $(a+b,a)$. On $H_N=\mathbb C^a\oplus\mathbb C^b$ let $A_N=M_a(\mathbb C)\oplus M_b(\mathbb C)$ act blockwise. Appending 0 to every word fills the next first block. Only words ending in 0 can append 1. Choose
 
@@ -1330,19 +1330,19 @@ The relevant distinctions are visible in the following finite checks (`vp_vnext_
 
 **The 34-to-33 proposal.** For $M_5\oplus M_3$, keeping the two traceless blocks and one central line leaves $24,8,1$ dimensions. The line alone [excludes every permutation](../03_FORMALIZATION/D0/VNext/AFOneDimensionalReductionClassification.lean) of $9,11,13$ (`D0-VNEXT-AF-ONE-DIMENSIONAL-REDUCTION-CLASSIFICATION-001`). The spectral multiplicities also differ (`D0-VNEXT-AF-D0-SPECTRAL-COMPRESSION-OWNER-001`). This excludes an identification preserving these parts (`D0-VNEXT-33-SCENE-ANCHOR-NOGO-001`).
 
-**Histories.** The scene has Laplacian trace 718 (`D0-VNEXT2-SCENE-FINGERPRINT-OWNER-001`). Allowing all length-two walks gives 15708 histories. Excluding immediate reversals removes 718, leaving 14990. Vertex and directed-edge descriptions use 33 and 718 states respectively (`D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`). Specify a history rule and test whether the map preserves the generator, whole heat evolution or required Schur complement.
+### 02.15.5 What an endpoint forgets
 
-**Test the retained information.** On the [same directed edges](../04_CERTIFICATES/scene_history.py) let $Jg(u,v)=g(v)$ and let $C$ average uniformly over incoming edges at $v$. Write $P$ for the uniform neighbor step on vertices. Let $U$ act on observables by averaging over edges $(v,w)$ following $(u,v)$. Use all neighbors for rule W and exclude $w=u$ for rule NB. These are two specified stochastic tests. They supply no physical clock.
+**Which paths?** On the 33 vertices, admitting every edge and closing under concatenation gives all walks (W). The same rule follows if only the endpoint matters and singletons have the graph's outgoing edges. Excluding immediate returns (NB) needs the previous vertex. The 718 directed edges account for the Laplacian trace and the difference $15708-14990$ at depth two (`D0-VNEXT2-SCENE-FINGERPRINT-OWNER-001`, `D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`).
 
-For each possible successor $w$, exactly $d_v-1$ of the $d_v$ incoming edges permit it under NB. Thus $CUJ=P$ for **both** rules. For W the stronger equality $UJ=JP$ holds. For NB a function that distinguishes the previous vertex detects a difference. Inserting $I=JC+(I-JC)$ gives
+**Which mass?** For W let $\rho>20$ solve $\rho^3=359\rho+2574$. A path of length $n$ ending at $v$ in a part of size $s$ gets mass $\rho^{-n}r_v$, where $r_v=1/(\rho+s)$. The cubic gives $\sum_v r_v=1$ and the sum over neighbors is $1-sr_v=\rho r_v$. Thus the children split the parent's mass exactly. This construction assumes the Perron rule.
 
-$$
-CU^2J-P^2=CU(I-JC)UJ .
-$$
+**How many modes?** Summing those weights over all $N_n$ paths gives one. Hence $(\rho+9)\rho^n\le N_n\le(\rho+13)\rho^n$. Since $\varphi^4=3\varphi+2<20$, [the ratio](../03_FORMALIZATION/D0/Continuum/SceneHistoryWeyl4Compatibility.lean) $N_n/(\varphi^n)^4$ diverges. Assigning a mode to every path at this scale violates the four-dimensional count. A different scale or a reduction needs its own justification.
 
-Take a vertex in the part of size 9. Its two-step return probability under W is $(11/22+13/20)/24=23/480$. Under NB it is zero. The discarded component therefore contributes $-23/480$ to that diagonal entry under NB. The [intertwining test](../04_CERTIFICATES/vp_vnext2_scene_spectral_intertwining.py) and [second-step test](../04_CERTIFICATES/vp_vnext2_scene_native_feshbach_lift.py) isolate this difference. A full reduced resolvent still requires a justified transfer (`D0-VNEXT2-SCENE-FESHBACH-LIFT-OWNER-001`).
+**Which tests?** On [directed edges](../04_CERTIFICATES/scene_history.py) set $Jg(u,v)=g(v)$ and average incoming edges uniformly by $C$. Let $P$ average vertex neighbors and $U$ average allowed successors $(v,w)$ under W or NB. Each neighbor survives $d_v-1$ of $d_v$ incoming edges under NB. Thus $CUJ=P$ for both. Only W has $UJ=JP$. Inserting $I=JC+(I-JC)$ gives $CU^2J-P^2=CU(I-JC)UJ$.
 
-Even at the same endpoint, [the conditional law](../04_CERTIFICATES/vp_vnext2_endpoint_conditional_expectation.py) matters. The chance that the incoming vertex has degree 22 is $11/24$ under uniform edges and $(11/22)/(11/22+13/20)=10/23$ under uniform origins followed by a uniform step. Under NB the next degree-22 probability changes from $11/24$ to $(11-10/23)/23=243/529$ (`D0-VNEXT2-SCENE-XI-INTERTWINER-OWNER-001`). Distinct carrier sizes alone would establish none of these discrepancies.
+At a vertex in the part of size 9, [two uniform steps](../04_CERTIFICATES/vp_vnext2_scene_spectral_intertwining.py) return with probability $(11/22+13/20)/24=23/480$. Uniform whole paths give $24/502=12/251$. NB gives zero, a [memory correction](../04_CERTIFICATES/vp_vnext2_scene_native_feshbach_lift.py) of $-23/480$ to the two-step diagonal. A full reduced resolvent still requires a transfer (`D0-VNEXT2-SCENE-FESHBACH-LIFT-OWNER-001`).
+
+Even here [conditioning](../04_CERTIFICATES/vp_vnext2_endpoint_conditional_expectation.py) matters. An incoming neighbor has degree 22 with probability $11/24$ under uniform edges and $(11/22)/(11/22+13/20)=10/23$ under uniform origins followed by a uniform step. Under NB the next degree-22 probability changes from $11/24$ to $(11-10/23)/23=243/529$ (`D0-VNEXT2-SCENE-XI-INTERTWINER-OWNER-001`). These tests leave the physical clock and measure open.
 
 ## 02.16 Archive/cosmology proof cells
 

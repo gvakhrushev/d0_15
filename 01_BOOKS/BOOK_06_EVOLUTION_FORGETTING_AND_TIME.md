@@ -35,10 +35,10 @@ Even a trace-preserving reset to a pure state lowers the entropy of the maximall
 commutant (`D0-RAW-HISTORY-CATEGORY-001`). A rule for extending a history
 across levels is extra data (`PRIM-SCENE-HISTORY-REFINEMENT-RULE`).
 
-For degrees $24,22,20$ with multiplicities $9,11,13$, the number of directed walks of length two
-is $\sum_v d_v^2=15708$. Excluding immediate returns removes $\sum_v d_v=718$, leaving 14990
-(`D0-SCENE-HISTORY-REFINEMENT-RULE-OWNER-001`). The D0-X5 all-walks extension in `D0-X5-HISTORY-CONTRACT-001`
-realizes one choice. A cosmological application still needs the physical refinement rule.
+At depth two there are $\sum_v d_v^2=15708$ walks. Excluding immediate returns
+removes 718, leaving 14990 (`D0-SCENE-HISTORY-REFINEMENT-RULE-OWNER-001`).
+[Book 02 §02.15.5](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02155-what-an-endpoint-forgets) distinguishes endpoint tests, whole-path
+counts and Perron weights. The D0-X5 extension uses all walks (`D0-X5-HISTORY-CONTRACT-001`). Its use in cosmology needs physical justification.
 
 In the unit convention $c_{\rm D0}=1$ one length step corresponds to one tick
 (`D0.Bridge.finite_causal_tick_section_cone_speed_eq_one`). Section 06.7 describes the calibration.

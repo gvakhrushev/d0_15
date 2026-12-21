@@ -1,92 +1,37 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic
 import D0.Core.Phi
+import D0.VNext2.SceneHistoryPerronTrace
 
 /-!
-# D0.Continuum.SceneHistoryWeyl4Compatibility
+# Uniform counting versus Perron mass on the scene
 
-Theoretical owner: `D0-SCENE-HISTORY-WEYL4-COMPATIBILITY-001`.
-
-Dimensional compatibility audit between the scene history growth and the geometric 4D Weyl law:
-1. In `D0.VNext2.ScenePathHistoryCanonicity`, the canonical history of the scene tick
-   is uniquely the free path category (all-walks).
-2. The number of all-walks paths of length $N$ on $K(9,11,13)$ grows asymptotically with
-   rate $\rho^N$, where $\rho$ is the Perron root of the adjacency matrix $A_{\mathrm{scene}}$,
-   satisfying the transport cubic:
-   $$\rho^3 - 359 \rho - 2574 = 0, \quad \rho \approx 21.83738.$$
-3. The internally-sourced Dirac scale is geometric in $\varphi = (1 + \sqrt{5})/2$,
-   with eigenvalue growth $\lambda_N \sim \varphi^N$.
-4. If path history modes were naively identified with spectral modes without a coarse-graining
-   quotient, the effective spectral dimension would be:
-   $$d_{\mathrm{spec}} = \frac{\log \rho}{\log \varphi} \approx 6.408 \neq 4.$$
-5. Four-dimensional spectral compatibility ($d_{\mathrm{spec}} = 4$) strictly requires:
-   $$\rho = \varphi^4.$$
-   Since $\varphi^2 = \varphi + 1$, we have $\varphi^4 = (\varphi + 1)^2 = \varphi^2 + 2\varphi + 1 = 3\varphi + 2$.
-   Evaluating the transport cubic polynomial $P(x) = x^3 - 359 x - 2574$ at $x = \varphi^4$:
-   $$P(\varphi^4) = (3\varphi + 2)^3 - 359(3\varphi + 2) - 2574 \neq 0.$$
-   Specifically, $(3\varphi + 2)^3 = 27\varphi^3 + 54\varphi^2 + 36\varphi + 8 = 27(2\varphi + 1) + 54(\varphi + 1) + 36\varphi + 8 = 144\varphi + 89$.
-   Then:
-   $$P(\varphi^4) = (144\varphi + 89) - 359(3\varphi + 2) - 2574 = -933\varphi - 3203 < 0.$$
-6. Since $\rho$ is a root of $P$ ($P(\rho) = 0$) while $P(\varphi^4) \neq 0$, it follows that:
-   $$\rho \neq \varphi^4.$$
-
-Conclusion:
-The raw un-coarse-grained path history carrier cannot directly serve as the 4D spectral mode carrier.
-A non-trivial canonical coarse-graining quotient:
-$$\text{Path History Tower} \longrightarrow \text{4D Geometric Spectral Tower}$$
-is mathematically obligatory.
+For all walks, count one singleton at each vertex and append every allowed
+successor. The positive eigenvector normalizes cylinder mass at every depth.
+The same identity bounds the raw count without any asymptotic estimate.
+Assigning one mode per walk at scale φⁿ then violates a fourth-power bound.
 -/
 
 namespace D0.Continuum.SceneHistoryWeyl4Compatibility
 
-open D0
+open D0 D0.Claims D0.VNext2.ScenePerronTraceCanonicity
+open D0.VNext2.SceneHistoryPerronTrace Filter
 
-/-- The transport cubic polynomial whose root is the scene Perron eigenvalue:
-$P(x) = x^3 - 359 x - 2574$. -/
-def transportCubic (x : ℝ) : ℝ :=
-  x ^ 3 - 359 * x - 2574
+noncomputable section
 
-/-- Golden ratio power $\varphi^4 = 3\varphi + 2$. -/
+abbrev transportCubic := sceneTransportCubic
+
 theorem phi_pow_four : phi ^ 4 = 3 * phi + 2 := by
-  have hsq := phi_sq
-  calc phi ^ 4 = (phi ^ 2) ^ 2 := by ring
-  _ = (phi + 1) ^ 2 := by rw [hsq]
-  _ = phi ^ 2 + 2 * phi + 1 := by ring
-  _ = (phi + 1) + 2 * phi + 1 := by rw [hsq]
-  _ = 3 * phi + 2 := by ring
+  linear_combination (phi ^ 2 + phi + 2) * phi_sq
 
-/-- Cube of $(3\varphi + 2)$ in terms of $\varphi$: $(3\varphi + 2)^3 = 144\varphi + 89$. -/
 theorem three_phi_plus_two_cubed : (3 * phi + 2) ^ 3 = 144 * phi + 89 := by
-  have hsq := phi_sq
-  have hcub : phi ^ 3 = 2 * phi + 1 := by
-    calc phi ^ 3 = phi * phi ^ 2 := by ring
-    _ = phi * (phi + 1) := by rw [hsq]
-    _ = phi ^ 2 + phi := by ring
-    _ = (phi + 1) + phi := by rw [hsq]
-    _ = 2 * phi + 1 := by ring
-  calc (3 * phi + 2) ^ 3 = 27 * phi ^ 3 + 54 * phi ^ 2 + 36 * phi + 8 := by ring
-  _ = 27 * (2 * phi + 1) + 54 * (phi + 1) + 36 * phi + 8 := by rw [hcub, hsq]
-  _ = 144 * phi + 89 := by ring
+  linear_combination (27 * phi + 81) * phi_sq
 
-/-- Evaluation of the transport cubic at $\varphi^4$:
-$P(\varphi^4) = -933\varphi - 3203$. -/
 theorem transport_cubic_at_phi_four :
     transportCubic (phi ^ 4) = -933 * phi - 3203 := by
-  unfold transportCubic
-  rw [phi_pow_four]
-  rw [three_phi_plus_two_cubed]
+  rw [transportCubic, sceneTransportCubic, phi_pow_four, three_phi_plus_two_cubed]
   ring
 
-/-- $\varphi > 0$. -/
-theorem phi_pos : 0 < phi := by
-  have h5 : (1 : ℝ) < 5 := by norm_num
-  have hsqrt : 1 < Real.sqrt 5 := by
-    calc 1 = Real.sqrt 1 := by rw [Real.sqrt_one]
-    _ < Real.sqrt 5 := Real.sqrt_lt_sqrt (by norm_num) h5
-  unfold phi
-  linarith
+theorem phi_pos : 0 < phi := by unfold phi; positivity
 
-/-- $P(\varphi^4) \neq 0$: specifically, it is strictly negative. -/
 theorem transport_cubic_at_phi_four_ne_zero :
     transportCubic (phi ^ 4) ≠ 0 := by
   rw [transport_cubic_at_phi_four]
@@ -94,11 +39,7 @@ theorem transport_cubic_at_phi_four_ne_zero :
   have : -933 * phi - 3203 < 0 := by linarith
   linarith
 
-/-- **D0-SCENE-HISTORY-WEYL4-COMPATIBILITY-001 (CORE-FORMALIZED).**
-The raw un-coarse-grained scene history growth rate $\rho$ cannot equal $\varphi^4$:
-any root of the transport cubic is strictly distinct from $\varphi^4$.
-Therefore, four-dimensional Weyl growth cannot be obtained from the raw all-walks tower
-without a canonical coarse-graining quotient. -/
+/-- No real root of the transport cubic equals the proposed fourth power. -/
 theorem scene_history_weyl4_incompatibility (rho : ℝ) (h_root : transportCubic rho = 0) :
     rho ≠ phi ^ 4 := by
   intro heq
@@ -114,4 +55,78 @@ theorem scene_history_weyl4_compatibility_owner :
           transport_cubic_at_phi_four_ne_zero,
           scene_history_weyl4_incompatibility⟩
 
+/-- Number of walks of length n ending at v. The starting vertex is free. -/
+def walksTo : ℕ → Fin 33 → ℕ
+  | 0, _ => 1
+  | n + 1, w => ∑ v, if zone31 v = zone31 w then 0 else walksTo n v
+
+def walkCount (n : ℕ) : ℕ := ∑ v, walksTo n v
+
+/-- Append a step before summing, or sum the observable over all successors. -/
+theorem sum_extensions (n : ℕ) (f : Fin 33 → ℝ) :
+    (∑ w, walksTo (n + 1) w * f w) =
+    ∑ v, walksTo n v * ∑ w, (Adj31 v w : ℝ) * f w := by
+  simp only [walksTo, Nat.cast_sum, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun w _ => ?_
+  by_cases h : zone31 v = zone31 w <;> simp [Adj31, h]
+
+/-- Extend an individual cylinder by one edge. -/
+theorem perron_cylinder (n : ℕ) (v : Fin 33) :
+    (∑ w, (Adj31 v w : ℝ) * (fullScenePerronVector w / sceneRho ^ (n + 1))) =
+      fullScenePerronVector v / sceneRho ^ n := by
+  simp only [← mul_div_assoc, ← Finset.sum_div, fullScenePerron_eigen_equation]
+  have hp := sceneRho_pos
+  rw [pow_succ]
+  field_simp
+
+/-- Total mass one in the equivalent form without division by ρⁿ. -/
+theorem perron_all_depths (n : ℕ) :
+    (∑ v, walksTo n v * fullScenePerronVector v) = sceneRho ^ n := by
+  induction n with
+  | zero => simp [walksTo, fullScenePerronVector_sum_eq_one]
+  | succ n ih =>
+    rw [sum_extensions]
+    simp_rw [fullScenePerron_eigen_equation, mul_left_comm _ sceneRho]
+    rw [← Finset.mul_sum, ih, pow_succ']
+
+private theorem profile_bounds (v : Fin 33) :
+    (sceneRho + 9) * fullScenePerronVector v ≤ 1 ∧
+    1 ≤ (sceneRho + 13) * fullScenePerronVector v := by
+  have hp := sceneRho_pos
+  unfold fullScenePerronVector
+  split <;> constructor <;> field_simp <;> linarith
+
+/-- Raw multiplicities are uniformly comparable to ρⁿ, including depth zero. -/
+theorem walk_count_bounds (n : ℕ) :
+    (sceneRho + 9) * sceneRho ^ n ≤ (walkCount n : ℝ) ∧
+    (walkCount n : ℝ) ≤ (sceneRho + 13) * sceneRho ^ n := by
+  rw [← perron_all_depths, walkCount, Nat.cast_sum, Finset.mul_sum, Finset.mul_sum]
+  constructor <;> apply Finset.sum_le_sum <;> intro v _
+  · rw [mul_left_comm]
+    simpa using mul_le_mul_of_nonneg_left (profile_bounds v).1
+      (Nat.cast_nonneg (α := ℝ) (walksTo n v))
+  · rw [mul_left_comm]
+    simpa using mul_le_mul_of_nonneg_left (profile_bounds v).2
+      (Nat.cast_nonneg (α := ℝ) (walksTo n v))
+
+/-- D0-SCENE-HISTORY-WEYL4-COMPATIBILITY-001 at the specified scale.
+A mode for every walk would exceed every constant times (φⁿ)⁴. -/
+theorem raw_walks_exceed_weyl_four :
+    Tendsto (fun n : ℕ => (walkCount n : ℝ) / (phi ^ n) ^ 4) atTop atTop := by
+  have hr : 20 < sceneRho := by
+    by_contra! h
+    exact (scene_cubic_no_positive_root_le_20 _ sceneRho_pos h).ne sceneRho_cubic
+  have hp := phi_pos
+  have hg : 1 < sceneRho / phi ^ 4 := by
+    rw [one_lt_div (by positivity), phi_pow_four]
+    nlinarith [phi_sq]
+  apply tendsto_atTop_mono _ (tendsto_pow_atTop_atTop_of_one_lt hg)
+  intro n
+  rw [div_pow, ← pow_mul, mul_comm 4 n, pow_mul]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact le_trans (le_mul_of_one_le_left (by positivity) (by linarith : 1 ≤ sceneRho + 9))
+    (walk_count_bounds n).1
+
+end
 end D0.Continuum.SceneHistoryWeyl4Compatibility
