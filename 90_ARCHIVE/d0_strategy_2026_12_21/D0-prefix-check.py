@@ -1,4 +1,4 @@
-"""Finite checks for §§29–46, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–47, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1109,6 +1109,71 @@ def two_port_return(add, mul, scale, zero, one, a, p):
     print("Same pair: the refusal comparison and adjoint return imply BC=-p A^2")
 
 
+def two_old_questions(add, mul, scale, zero, one, a, p):
+    # b, plane index, two tape cells. Compute 5*N exactly in Z[a].
+    names = list(product(range(2), range(2), range(4)))
+    size = range(len(names))
+
+    def mm(X, Y):
+        return [[add(zero, *(mul(x, y) for x, y in zip(r, col) if x != zero and y != zero))
+                 for col in zip(*Y)] for r in X]
+
+    def tr(X):
+        return add(*(X[i][i] for i in size))
+
+    def times(k, X):
+        return [[scale(k, x) for x in r] for r in X]
+
+    def transpose(X):
+        return [list(r) for r in zip(*X)]
+
+    def norm(X):
+        return mm(transpose(X), X)
+
+    def build(f):
+        return [[f(*i, *j) for j in names] for i in names]
+
+    I = [[one if i == j else zero for j in size] for i in size]
+    B = ((a, p), (scale(-1, p), a))
+    v = (a, p)
+    pair = [mul(v[j//2], v[j % 2]) for j in BITS]
+    def write(b, h, i, c, l, j):
+        if (b, h) != (c, l):
+            return zero
+        r, s = divmod(i ^ (3*b), 2)
+        return mul(B[r][j//2], B[s][j % 2])
+
+    R = build(write)
+    assert norm(R) == I
+    for row, (b, h, u) in enumerate(names):
+        for c, l in product(range(2), repeat=2):
+            blank = add(*(mul(R[row][names.index((c, l, j))], pair[j]) for j in BITS))
+            assert blank == (one if (b, h, u) == (c, l, 3*c) else zero)
+    J = build(lambda b, h, i, c, l, j: scale(2*h-1, one)
+              if (b, h, i) == (c, l, j) else zero)
+    assert mm(J, R) == mm(R, J)
+    for x, w in ((-3, 4), (0, 5), (3, 4)):
+        D = ((x, -w), (w, x))
+        def step(b, h, i, c, l, j):
+            if i != j:
+                return zero
+            static = scale(5*int((b, h) == (c, l)), one)
+            return add(static, scale(D[h][l]-5*int(h == l), mul(v[b], v[c])))
+        N = build(step)
+        assert norm(N) == times(25, I)
+        assert mm(mm(J, N), J) == transpose(N) != N
+        main = mm(R, N)
+        # Off-diagonal phase blocks give zero first trace for both devices.
+        # Their squares have two diagonal blocks (each scaled by 25).
+        g = scale(4, mul(p, p))
+        second = add(tr(mm(N, main)), tr(mm(main, N)))
+        assert second == add(scale(2*25, tr(R)), scale(8*(x*x-25), g))
+        echo = mm(J, N)
+        assert mm(echo, main) == mm(mm(transpose(N), mm(J, R)), N)
+        assert mm(main, echo) == times(25, mm(R, J))
+    print("Two old questions: zero first trace, moving second trace vs a constant spectrum")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1131,6 +1196,7 @@ if __name__ == "__main__":
     print("Two consecutive readings: 6912 recovered exponents per word, 256 changed by a balanced fee")
     permutation_slope()
     two_port_return(*ring)
+    two_old_questions(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
