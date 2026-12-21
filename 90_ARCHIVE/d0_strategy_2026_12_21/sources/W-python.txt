@@ -1,0 +1,33 @@
+W / check_gr_execution.py / фрагменты рабочего текста на 21.12.2026
+SHA-256 целого файла при подготовке архива  369ba52f73764c9da6aa7e0fb5a33d66ff567e554ce1029d0e864314b26c1d03
+
+===== W  L9785–L9813 =====
+        r=p0*22*c[i]
+        return 4*n[i]*13*c[i]/22*r**3/(1-r)
+    t=sy.Rational(555841,321408)+sy.Rational(265837,4821120)*sy.sqrt(5)
+    need(sy.simplify(score(1)-t*score(0))==0 and math.gcd(555841,160704)==1,
+         "the signed products have no short rational relation")
+    for x,y in it(((1,0),(0,1),(1,1)),repeat=2):
+        need(any(j%2 for j in (x[0]*y[0],x[1]*y[0]+x[0]*y[1],x[1]*y[1])),
+             "the middle product cannot vanish modulo two")
+    print("record full price test two, four, mixed, six, longer, earlier",
+          *map(float,(min(gap2),min(gap4),mix,six,long,past)))
+    print("record margins before the common positive scale",float(min(gap2)-short-past),
+          float(min(gap4)-mix-six-long-past))
+
+
+def record_equal_signs():
+    """Strict price preference among lifts with the same sharp role
+    on the calibrated reversal. Compare the full heat, including all
+    lengths, on the changed output block.
+    """
+    from itertools import combinations,product as it
+    from fractions import Fraction as F
+    from math import factorial as fac,comb,isqrt
+    A=10**30
+    v=isqrt(5*A*A)
+    lo,hi=F(v-A,2*A),F(v+1-A,2*A)
+    lb,b=2*(1-hi),2*(1-lo)
+    n=(9,11,13)
+    c=[F(1,35-i) for i in n]
+    d=[x*y for x,y in zip(c,n)]

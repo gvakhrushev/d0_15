@@ -1,0 +1,438 @@
+"""Finite checks for §§29–38, including the auxiliary registers of §§35–38."""
+from collections import Counter
+from itertools import product
+
+BITS = range(4)
+ZONES = (9, 9, 11, 13)
+SIZES = (1, 8, 11, 13)
+SCALE = 3432
+
+
+def cycles(op, states):
+    todo = set(states)
+    assert set(map(op, todo)) == todo
+    lengths = Counter()
+    while todo:
+        start = x = min(todo)
+        n = 0
+        while x in todo:
+            todo.remove(x)
+            n += 1
+            x = op(x)
+        assert x == start
+        lengths[n] += 1
+    return lengths
+
+
+def program(f, ready, split):
+    # At the input of this illustrative transfer the two-bit f is available.
+    commands = ([2, 1, 0] if split else [3, 0]) * 2
+    T = len(commands)
+    states = set(product(range(T), BITS, BITS))
+
+    def W(x):
+        j, r, s = x
+        mask = commands[j]
+        if mask:
+            r ^= f & mask
+        elif ready:
+            r, s = s, r
+        return (j+1) % T, r, s
+
+    def V(x):
+        j, r, s = x
+        if ready and commands[:j].count(0) % 2:
+            return j, r, s ^ 3
+        return j, r ^ 3, s
+
+    n = 2*T if ready and f else T
+    expected = Counter({n: 16*T//n})
+    assert cycles(W, states) == expected
+    assert cycles(lambda x: V(W(x)), states) == expected
+    for x in states:
+        assert x != V(x) and V(V(x)) == x and W(V(x)) == V(W(x))
+        u = x
+        for _ in range(n):
+            assert u != V(x)
+            u = W(u)
+        assert u == x
+    for r, s in product(BITS, repeat=2):
+        a = b = (0, r, s)
+        for _ in range(T):
+            a, b = W(a), V(b)
+        delta = f if ready else 0
+        assert a == (0, r ^ delta, s ^ delta)
+        assert b == (0, r, s)
+
+
+def sign(r):
+    return (-1)**((r >> 1) + (r & 1))
+
+
+def interrupts():
+    for r in BITS:
+        assert sign(r ^ 2) == -sign(r)
+        assert sign(r ^ 3) == sign(r)
+        # A second physical state with the same parity can change the old label.
+        assert r ^ 3 != r
+        for f in BITS:
+            # The original r can be read if the partial correction is accessible.
+            assert sign(r ^ (f & 2))*sign(f & 2) == sign(r)
+    # With no retained mask, the same intermediate readout supports opposite old signs.
+    assert 0 ^ 2 == 2 ^ 0 and sign(0) != sign(2)
+
+
+def signed_counts(f, ready, hostile):
+    # The phase is applied at each D, as in the historical control (СкМ153).
+    counts = Counter()
+    seen = set()
+    for r, s in product(BITS, repeat=2):
+        if (r, s) in seen:
+            continue
+        u, v, total, n = r, s, 1, 0
+        while (u, v) not in seen:
+            seen.add((u, v))
+            n += 1
+            for _ in range(2):
+                if hostile and not (f & 2) and u & 2:
+                    total *= -1
+                u ^= f
+                if ready:
+                    u, v = v, u
+        assert (r, s) == (u, v)
+        counts[n, total] += 1
+    return counts
+
+
+def cancellation():
+    for f, ready, hostile in product(BITS, range(2), range(2)):
+        counts = signed_counts(f, ready, hostile)
+        N = int(bool(ready and f))
+        b, c = counts[1, -1], counts[2, -1]
+        assert 8*N+b == (8*ready if hostile else 8*N)
+        assert c == 0
+        for k in range(1, 18):
+            # Moments of W^T. Other powers have zero trace by the stage clock.
+            tr = sum(n*s**(k//n)*v for (n, s), v in counts.items() if k % n == 0)
+            assert tr == 16 - (8*N+b)*(2-2*(k % 2 == 0)) - c*(
+                4*(k % 2 == 0)-4*(k % 4 == 0))
+    # Also test the general formula when the long orbits carry negative signs.
+    for n in (1, 2):
+        for k in range(1, 18):
+            plus = n*int(k % n == 0)
+            minus = plus*(-1)**(k//n)
+            assert plus+minus == 2*n*int(k % (2*n) == 0)
+
+
+def heat_moments(n, moving, order):
+    """Exact traces of [3432 (I-Delta)]^k on TWO n-cycles, k <= order.
+
+    Use the four equitable classes in the row-normalized frame, then restore
+    all 7+10+12 zero-sum directions. Independent loop coordinates are the
+    W shift at the owner and the exchange of the two orbits elsewhere.
+    """
+    d = [SCALE//(35-z) for z in ZONES]
+    edges = [[] for _ in ZONES]
+    for i, j in product(range(4), repeat=2):
+        if ZONES[i] != ZONES[j]:
+            edges[i].append((j, 0, 0, d[i]*SIZES[j]))
+        elif i == j == 0:
+            edges[i].extend([(0, 1, 0, d[i]), (0, -1, 0, d[i])])
+        elif i == j:
+            edges[i].append((j, 0, int(moving), 2*d[i]))
+    assert all(sum(e[-1] for e in row) == SCALE for row in edges)
+    rows = [Counter({(i, 0, 0): 1}) for i in range(4)]
+    for k in range(order+1):
+        trace = sum(row[i, 0, 0] for i, row in enumerate(rows))
+        if not moving or k % 2 == 0:
+            trace += sum((SIZES[j]-1)*(2*d[j])**k for j in (1, 2, 3))
+        yield 2*n*trace
+        new = [Counter() for _ in rows]
+        for i, row in enumerate(rows):
+            for (j, shift, other), weight in row.items():
+                for target, step, flip, w in edges[j]:
+                    new[i][target, (shift+step) % n, other ^ flip] += weight*w
+        rows = new
+
+
+def heat():
+    for T in (4, 6):
+        differences = []
+        for moving in (False, True):
+            a, b = (list(heat_moments(n, moving, 24)) for n in (T, 2*T))
+            assert a[0] == 2*T*33 and b[0] == 4*T*33
+            gap = [2*x-y for x, y in zip(a, b)]
+            assert all(x >= 0 for x in gap) and not any(gap[:T])
+            assert gap[T] == 8*T*(SCALE//26)**T
+            differences.append(gap)
+        old, moving = differences
+        assert all(x <= y for x, y in zip(moving, old))
+        assert moving[T+3] < old[T+3]
+        print("T =", T, "paired heat moment gap at T =", moving[T],
+              "after scaling by 3432^T")
+
+
+
+def old_pair():
+    # At a common cut, reuse only the suffix of the returning word.
+    from pathlib import Path
+    import sys
+    root = Path(__file__).resolve().parents[2]
+    q8 = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17"
+    sys.path.insert(0, str(q8))
+    try:
+        from check_q8_exchange import I, NAMES, comp, matrix
+    finally:
+        sys.path.pop(0)
+    for profile in ("XXX", "ZZZ"):
+        letters = matrix(profile)
+        words = {I: ()}
+        frontier = [I]
+        for u in frontier:
+            for key, a in letters.items():
+                v = comp(a, u)
+                if v not in words:
+                    words[v] = words[u] + (key,)
+                    frontier.append(v)
+        assert len(words) == 32 and len(NAMES) == 16
+        for g, path in words.items():
+            suffix = I
+            for i, s in reversed(path):
+                suffix = comp(letters[i, -s], suffix)
+            assert comp(suffix, g) == I
+            for old in I:
+                other = letters[0, 1][old]
+                candidates = [comp(suffix, h) for h in words]
+                # One mark has a nontrivial stabilizer. Both marks separate actions.
+                assert sum(x[old] == old for x in candidates) == 2
+                assert [x for x in candidates if (x[old], x[other]) == (old, other)] == [I]
+    print("Old pair distinguishes both Q8 actions on every start")
+
+
+def visible_return():
+    # Same 32 boundary names and same two permitted calls, with/without the
+    # public receiver bit changing. The old writer label is never overwritten.
+    states = set(product(BITS, BITS, range(2)))
+    for f, toggle in product(BITS, range(2)):
+        def step(x):
+            r, s, b = x
+            return r ^ f, s ^ f, b ^ toggle
+
+        old, full, error = 0, 0, 0
+        for x in states:
+            y = step(x)
+            assert step(y) == x
+            assert (y[:2] == x[:2]) == (f == 0)
+            old += (y[:2] == x[:2])
+            full += y == x
+            error += (y if f == 0 else step(y)) != x
+        assert old - full == error == 32*toggle*(f == 0)
+        assert cycles(step, states) == ({1: 32} if not (f or toggle) else {2: 16})
+    print("Public bit control: 32 or 0 visible returns, 0 full returns in both cases")
+
+
+def coherent_return():
+    # Six columns in three old classes. Keep class A, exchange B and C.
+    # Within them use arbitrary rational orthogonal maps (integer numerators / 5).
+    unit = ((5, 0), (0, 5))
+    neg = ((-5, 0), (0, -5))
+    turn = ((3, -4), (4, 3))
+    back = ((3, 4), (-4, 3))
+
+    def transfer(v, blocks):
+        out = [0]*6
+        for j, block in enumerate(blocks):
+            target = (0, 2, 1)[j]
+            for i in range(2):
+                out[2*target+i] = sum(block[i][k]*v[2*j+k] for k in range(2))
+        return out
+
+    for a, b, c in product((unit, neg, turn, back), repeat=3):
+        blocks = a, b, c
+        basis = [[int(i == j) for i in range(6)] for j in range(6)]
+        power = basis
+        defects = []
+        for k in range(1, 13):
+            power = [transfer(v, blocks) for v in power]
+            scale = 5**k
+            ideal = 2 if k % 2 else 6
+            tr = sum(v[i] for i, v in enumerate(power))
+            defect = ideal*scale - tr
+            diff = sum((v[j]-scale*int(i == j))**2
+                       for i, v in enumerate(power) if i < ideal for j in range(6))
+            assert defect >= 0 and 2*scale*defect == diff
+            defects.append(defect)
+        exact = a == unit and c == tuple(zip(*b))
+        assert (defects[0] == defects[1] == 0) == exact == (not any(defects))
+    print("Coherent return: 64 orthogonal transfers, exact trace deficits through power 12")
+
+
+
+def closed_paths():
+    """Full 33-site heat moments. A swap in zone 11 can close a missing return.
+
+    Track the parity of crossings of the last stage on the old registers.
+    A nonzero translation of their 16 names has no fixed points. Exactly
+    the closed paths of odd parity contribute to the trace difference.
+    """
+    zones = [9]*9 + [11]*11 + [13]*13
+    d = [SCALE//(35-i) for i in zones]
+
+    def transitions(state, T, latch):
+        x, j, b, parity = state
+        for y in range(33):
+            if zones[x] != zones[y]:
+                yield (y, j, b, parity), d[x]
+        if x == 0:
+            for move in (-1, 1):
+                crossing = int(not 0 <= j+move < T)
+                yield (x, (j+move) % T, b ^ crossing, parity ^ crossing), d[x]
+        else:
+            flip = int(latch and j == 0 and zones[x] == 11)
+            yield (x, j, b ^ flip, parity), 2*d[x]
+
+    def gaps(T, latch):
+        edges = {x: list(transitions(x, T, latch)) for x in
+                 product(range(33), range(T), range(2), range(2))}
+        assert all(sum(w for y, w in row) == SCALE for row in edges.values())
+        if not latch:
+            # The public bit itself supplies a coloring of the entire graph.
+            for x, row in edges.items():
+                assert all(x[2] ^ y[2] == x[3] ^ y[3] for y, w in row)
+        out = [0]*(T+4)
+        # All vertices within a class are equivalent. Keep the actual
+        # 33 vertices in the walks, including every return to the start.
+        for x, size in zip((0, 1, 9, 20), SIZES):
+            for j in range(T):
+                row = {(x, j, 0, 0): 1}
+                for k in range(1, T+4):
+                    nxt = Counter()
+                    for start, weight in row.items():
+                        for end, w in edges[start]:
+                            nxt[end] += w*weight
+                    row = nxt
+                    out[k] += 16*2*size*row[x, j, 0, 1]
+        return out
+
+    for T in (4, 6):
+        assert not any(gaps(T, False))
+        signal = gaps(T, True)
+        assert not any(signal[:T+3])
+        assert signal[T+3] == (T+3)*2*16*2*11*2*d[0]**(T+1)*d[9]**2
+        print("Public bit T =", T, "first heat trace gap at", T+3,
+              "scaled by 3432^(T+3) =", signal[T+3])
+
+
+
+def golden_return():
+    # Exact arithmetic for a+b*p with p^2 = 1-p. The fair-coin bound is
+    # Book 00 §00.3b. Here test its connection to a missing paid return.
+    def power(n):
+        a, b = 1, 0
+        for _ in range(n):
+            a, b = b, a-b
+        return a, b
+
+    def plus(x, y):
+        return x[0]+y[0], x[1]+y[1]
+
+    def minus(x, y):
+        return x[0]-y[0], x[1]-y[1]
+
+    def times(x, y):
+        a, b = x
+        c, d = y
+        return a*c+b*d, a*d+b*c-b*d
+
+    for m in range(1, 10):
+        masses = [(0, 0), (0, 0)]
+        for w in product(range(2), repeat=m):
+            parity = sum(w) % 2
+            masses[parity] = plus(masses[parity], power(m+sum(w)))
+        assert plus(*masses) == (1, 0)
+        # Swapping the two sides changes the event probability by p^(3m).
+        assert minus(*masses) == power(3*m)
+        # Coherent return against the original positive two-coordinate state.
+        overlap2 = times((4, 0), times(*masses))
+        assert minus((1, 0), overlap2) == power(6*m)
+
+    # A permutation of AB and BA preserves the full, unequal-weight Bernoulli
+    # law. The two constant words still give odd returns. If only AB and BA
+    # are kept, their conditional law is fair and this obstruction disappears.
+    flip = lambda pair: pair[::-1]
+    words = set(product(range(2), repeat=2))
+    assert cycles(flip, words) == {1: 2, 2: 1}
+    sub = {w for w in words if w[0] != w[1]}
+    assert cycles(flip, sub) == {2: 1}
+    assert {power(2+sum(w)) for w in sub} == {power(3)}
+    print("Golden record: exact variation and return thresholds, including the AB/BA control")
+
+
+def repeated_call():
+    from pathlib import Path
+    from runpy import run_path
+    receipt = run_path(str(Path(__file__).with_name("D0-joint-transfer-check.py")))["receipt"]
+    # 0,1,2,3 encode 00,01,10,11. Compare all eight old places including misses.
+    patterns = ({2: 1}, {2: 1, 1: 1}, {3: 1, 1: 1})
+    for a, b, old in product(range(8), repeat=3):
+        fs = [receipt(x, old, a, b) for x in range(8)]
+        k = sum(f & 1 for f in fs)
+        assert Counter(f for f in fs if f) == patterns[k]
+
+    def half(x, f, rule):
+        r, s, b = x
+        return s, r ^ f, rule(r, s, b)
+
+    names = set(product(BITS, BITS, range(2)))
+    # Readable bit. Force the worst sign in the difference at k=2.
+    for target in BITS:
+        counts = {}
+        for f in BITS:
+            def h(r, s, b):
+                if not f:
+                    return b ^ (r < s)
+                # Flip at exactly one representative of each visible four-cycle.
+                orbit = ((r, s), (s, r ^ f), (r ^ f, s ^ f), (s ^ f, r))
+                return b ^ (target == f and (r, s) == min(orbit))
+
+            def twice(x):
+                return half(half(x, f, h), f, h)
+
+            count = cycles(twice, names)
+            for r, s, b in names:
+                assert twice((r, s, b))[:2] == (r ^ f, s ^ f)
+            if f == 0:
+                assert count == {1: 8, 2: 12}
+            else:
+                assert count == ({4: 8} if target == f else {2: 16})
+            counts[f] = count
+            # Unequal calls with a binary work cell, or equal calls with four states.
+            keep = lambda r, s, b: b
+            flip = lambda r, s, b: b ^ 1
+            rotate = lambda r, s, b: (b+1) % 4
+            assert cycles(lambda x: half(half(x, f, keep), f, flip), names) == {2: 16}
+            assert cycles(lambda x: half(half(x, f, rotate), f, rotate),
+                          product(BITS, repeat=3)) == {2: 32}
+        # Exact difference X(k=0)-X(k=2) in the basis X_T, X_2T, X_4T.
+        gap = [counts[0][j] + counts[2][j] - counts[1][j] - counts[3][j]
+               for j in (1, 2, 4)]
+        q = 8*((target in (1, 3)) - (target == 2))
+        assert gap == [8, 2*q-4, -q]  # 4 d_X(T) + q d_X(2T)
+    print("Repeated call: diagonal fixed, worst signed gap 4 d(T) - 8 d(2T), two cancellations")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Assertions are required.")
+    interrupts()
+    for params in product(BITS, range(2), range(2)):
+        program(*params)
+    cancellation()
+    heat()
+    print("OK  moving uncalled lines, interrupted parity and signed orbit cancellation")
+    old_pair()
+    visible_return()
+    coherent_return()
+    closed_paths()
+    golden_return()
+    repeated_call()
