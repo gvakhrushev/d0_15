@@ -1,4 +1,4 @@
-"""Finite checks for §§29–52, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–53, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1521,6 +1521,53 @@ def registered_answer(add, mul, scale, zero, one, a, p):
     print("Old answer: weight 4p^3 retained. New port: 4p^3, 0 or 2p^3; joint mismatch verified")
 
 
+def retained_prefix_scale(add, mul, scale, zero, one, a, p):
+    """A positive registered prefix fixes the common scale at equal duration."""
+    pp = mul(p, p)
+    p3, p4 = mul(p, pp), mul(pp, pp)
+    old = (mul(p3, p3), scale(4, p3))
+    assert add(*old) == one
+    good = ((a, scale(-1, p)), (p, a))
+    bad = ((a, scale(-1, p)), (p, scale(-1, a)))
+    fee = ((a, scale(-1, pp)), (p, mul(a, p)))
+
+    def square(x):
+        return mul(x, x)
+
+    def two_steps(second):
+        separated = {}
+        coherent = {}
+        for b, q in enumerate(old):
+            for j in (0, 1):
+                amps = [mul(good[h][0], second[j][h]) for h in (0, 1)]
+                for h in (0, 1):
+                    separated[b, h, j] = mul(q, square(amps[h]))
+                coherent[b, j] = mul(q, square(add(*amps)))
+        first = [add(*(x for (_, h, _), x in separated.items() if h == i)) for i in (0, 1)]
+        total = add(*first)
+        assert first[0] == p
+        for b, q in enumerate(old):
+            w = [add(*(separated[b, h, j] for j in (0, 1))) for h in (0, 1)]
+            assert w[0] == mul(p, q)
+            assert add(*w) == mul(q, total)
+            if first[0] == mul(total, p):
+                assert total == one and w[1] == mul(pp, q)
+            else:
+                assert total == add(p, p4) and w[1] == mul(p4, q)
+        return total, separated, coherent
+
+    norm, paths, combined = two_steps(good)
+    less, _, _ = two_steps(fee)
+    norm2, paths2, combined2 = two_steps(bad)
+    assert norm == norm2 == one != less and paths == paths2
+    assert add(*combined.values()) == one
+    assert add(*combined2.values()) == old[0]
+    for b, q in enumerate(old):
+        assert combined2[b, 1] == zero
+        assert combined2[b, 0] == mul(q, old[0])
+    print("A retained first port fixes Z2=1; fee and unrecorded controls separate p+p^4 and p^6")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1548,6 +1595,7 @@ if __name__ == "__main__":
     one_quiet_control(*ring)
     delay_response(*ring)
     registered_answer(*ring)
+    retained_prefix_scale(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
