@@ -598,6 +598,7 @@ import D0.ParallelClosure.CrossGate
 import D0.ParallelClosure.FiniteDavisKahanGapBound
 import D0.Passport.IceCubePhasonDecoherence
 import D0.Phase
+import D0.Phi
 import D0.Physics.ArchivePhasonDarkMatter
 import D0.Physics.GaloisLorentzSignature
 import D0.Physics.PhasonFlipInertia

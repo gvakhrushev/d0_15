@@ -528,11 +528,11 @@ A mass table is external input if a purported prediction has to read the mass fr
 \operatorname{compare}(l,c,Rx,Ry)=\operatorname{compare}(l,c',Rx,Ry).
 ```
 
-In §00.3e this follows by equating both sides to the inequality bit. The two-line premise enters separately.
+In §00.3e this follows by equating both sides to the inequality bit. The two-line premise enters separately. A whole class of tests can satisfy this equation. Uniqueness needs an independent constraint.
 
-**Description length.** Coding a pair can incur overhead and exploit shared information. There is no general exact identity `K(T,θ) = K(T) + K(θ | T)` that would imply a strict increase for every auxiliary datum.
+**Changing descriptions.** Suppose a map $F$ preserves and reflects admission of candidate answers, and only $a$ passes in the source. Then $F(a)$ is the unique target answer [exactly when](../03_FORMALIZATION/D0/Foundation/M1Universality.lean#L65-L104) every admitted target answer lies in the image. Conversely, given target uniqueness at $F(a)$, source uniqueness requires exactly $F^{-1}(F(a))=\{a\}$. A second accepted target outside the image or two sources with the same image defeat the respective inferences. For inhabited classes of implementations, apply the coverage test to actual readouts. Whether a datum is compulsory and affects a reading must still be checked (`D0-M1-UNIVERSALITY-001`).
 
-**External inputs.** [Masanes and Müller](https://arxiv.org/abs/1004.1483) use five physical requirements. Finite capacity alone gives no such reconstruction (`D0-M1-INFO-RECONSTRUCTION-001`, `ASSUMP-M1-INFO-RECONSTRUCTION`). Testing a real quantum model also requires its composition rule (`D0-COMPLEX-QM-FORCING-001`, `ASSUMP-COMPLEX-QM`). [Book 02 §02.28](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0228-bornepr-assumption-split) compares two rules.
+**Description length.** Shared information and coding overhead prevent an exact general rule $K(T,\theta)=K(T)+K(\theta\mid T)$. **External inputs.** [Masanes and Müller](https://arxiv.org/abs/1004.1483) use five physical requirements. Finite capacity alone gives no such reconstruction (`D0-M1-INFO-RECONSTRUCTION-001`, `ASSUMP-M1-INFO-RECONSTRUCTION`). Testing a real quantum model also requires its composition rule (`D0-COMPLEX-QM-FORCING-001`, `ASSUMP-COMPLEX-QM`). [Book 02 §02.28](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0228-bornepr-assumption-split) compares two rules.
 
 **Test an added structure `K` on the full set of admitted futures.**
 

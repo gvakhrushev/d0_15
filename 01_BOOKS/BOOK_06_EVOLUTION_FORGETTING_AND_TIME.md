@@ -290,7 +290,7 @@ for every $k$ in the intended sequence.
 
 ### 06.6.A Step weights and the golden split
 
-**THE 6.1.2 [^b06-10].** Suppose a step allocates nonnegative shares $W_{\rm ext}$ to transport and $W_{\rm int}$ to memory. Assume
+**The two weights [^b06-10].** Suppose a step allocates nonnegative shares $W_{\rm ext}$ to transport and $W_{\rm int}$ to memory. Assume
 
 $$
 W_{\rm ext}+W_{\rm int}=1,\qquad W_{\rm int}=W_{\rm ext}^2.
@@ -302,7 +302,7 @@ $$
 W_{\rm ext}=\varphi^{-1},\qquad W_{\rm int}=\varphi^{-2}.
 $$
 
-Indeed $x+x^2$ is strictly increasing for $x\ge0$ and equals one at $p$. Iterating the first share gives $Q_N$ above.
+Since $x+x^2$ increases strictly for $x\ge0$, the [only solution](../03_FORMALIZATION/D0/Phi.lean#L7-L18) uses $W_{\rm ext}=p$. Dividing $\varphi^2=\varphi+1$ by $\varphi^2$ gives the same identity. Iterating the first share gives $Q_N$ above (`D0-PORT-GOLDEN-SPLIT-BRIDGE-001`).
 
 The interpretation of a memory write as two successive uses of the transport weight is an input. Equal shares are also internally describable and normalized. Ruling them out
 requires the square relation or an equivalent operational condition. An argument based on

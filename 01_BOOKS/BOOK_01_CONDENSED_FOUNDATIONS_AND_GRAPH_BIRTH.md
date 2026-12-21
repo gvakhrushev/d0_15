@@ -2552,7 +2552,7 @@ The masks have sizes 9, 11, 11 and 13. Choosing one mask per swap orbit gives 33
 
 **Agreement and its limit** (`D0-TWO-CHANNEL-SCENE-WELD-001` and `D0-LUCAS-WELD-NOT-A-SELECTOR-NOGO-001`). Both constructions give the displayed tuple. The test that the first return count above `2q²` equals `2q²+q+1` also admits `q=42`. The equality cannot replace the centering rule.
 
-**Two actions on the masks** (`D0-THREE-ZONES-SEED-ORBIT-IDENTIFICATION-001`). The swap has three orbits indexed by Hamming weight. The reduction of `T` modulo two cycles the nonzero masks. With the extra requirement of a separate halt witness, a return carrier needs at least nine positions. The first qualifying return has 11 (`D0-M1-MINIMALITY-THRESHOLD-FORCING-001`).
+**Two actions on the masks** (`D0-THREE-ZONES-SEED-ORBIT-IDENTIFICATION-001`). The swap gives three orbits by weight. The return `T` cycles the three nonzero masks and separates the two weight-one masks into weights one and two. It therefore does not act on the swap quotient. Eight roles plus a separate halt require nine places. Taking the first eligible return gives 11 (`D0-M1-MINIMALITY-THRESHOLD-FORCING-001`). Every strict integer threshold from 5 to 10 gives the same answer. [Check the actions and thresholds](../04_CERTIFICATES/vp_three_zones_seed_orbit_functor.py).
 
 **Integral returns** (`D0-GLOBAL-RETURN-STERILITY-GOLDEN-FORCING-001`). For an integral unimodular matrix `A` with trace `t` and determinant `d`, the two unit fixed-point counts require `|1+d−t|=|1+d+t|=1` by factoring `A²−I`. At `d=1` the two conditions are incompatible. At `d=−1` they reduce to `|t|=1`.
 
