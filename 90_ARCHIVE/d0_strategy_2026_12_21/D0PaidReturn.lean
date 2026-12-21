@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 
 /-!
-A boundary for the second line, §§60–68. This file uses the existing verification
+A boundary for the second line, §§60–69. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -285,6 +285,21 @@ theorem refund_limit (free n₁ n₂ h₁ : ℤ)
     (n₂ < 0 → n₁ = 3 ∧ n₂ = -1 ∧ h₁ = 0) := by
   omega
 
+/-- One input index, four possible outcomes ordered by remaining position.
+The unchanged charges at the other three corners anchor the unit in which
+the last one is read. A common shift m cancels, without assuming it zero. -/
+theorem four_bills (a b c d x input m u v w z : ℤ)
+    (localLengths : u + z = v + w)
+    (p00 : 2*a = u + input + 2 + 2*m) (p01 : 2*b = v + input + 3 + 2*m)
+    (p10 : 2*c = w + input + 3 + 2*m) (p11 : 2*d = z + input + x + 2*m) :
+    let gap := a + d - b - c
+    let raw := (a-input-2) + (d-input-x) - (b-input-3) - (c-input-3)
+    2*gap = x - 4 ∧ raw = -gap ∧
+    (raw = 0 ↔ x = 4) ∧ (raw < 1 ↔ 4 ≤ x) := by
+  dsimp
+  omega
+
+#print axioms four_bills
 #print axioms paid_stock
 #print axioms refund_limit
 #print axioms price_tag_invisible_iff
