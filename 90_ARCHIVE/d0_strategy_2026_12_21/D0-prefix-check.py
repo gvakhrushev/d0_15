@@ -1,4 +1,4 @@
-"""Finite checks for §§29–63, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–67, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -923,8 +923,8 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
         assert add(*(W[i][i] for i in cells)) == expect
         v = [p, mul(a, p), mul(a, p), mul(p, p)]
         old = [[add(*(mul(row[4*j+i], v[i]) for i in BITS)) for j in BITS] for row in W]
+        terminal_price(traces, W, exact_gt, add, mul, scale, zero, one, a, p)
         return q, old
-
     plain = {u: run(u, False) for u in (3, 6)}
     q3, q6 = plain[3][0], plain[6][0]
     assert exact_gt(q6, Q(51, 100)) and exact_gt(add(q3, scale(-1, q6)), 0)
@@ -2030,6 +2030,7 @@ def two_places(traces, offsets, add, mul, scale, zero, one, p):
     cur = [one] + [zero]*31
     for lap in range(2):
         seen, loss = set(), set()
+        both, joint = set(), set()
         for t, layer in enumerate(traces):
             double = len(layer) == 128
             nxt = [zero]*32
@@ -2055,6 +2056,17 @@ def two_places(traces, offsets, add, mul, scale, zero, one, p):
                 nxt[j] = add(nxt[j], mul(cur[i], scale(sign, powers[k])))
                 if cur[i] == zero:
                     continue
+                if b == d == 0 and medium == 2 and ((i ^ j) % 16):
+                    # Both old parts actually change. Permutations buy no work pair.
+                    assert f == g == 0 and old == new == x == y == 2
+                    assert work == (2 if double else 0)
+                    pairs = 1+int(double)
+                    assert k == 2*pairs and cost == c == 2+pairs
+                    assert cost+m-pairs == 2+m
+                    both.add(t)
+                    if m < 0:
+                        assert double and cost+m == 3 and pairs == 2
+                        joint.add(t)
                 if cost+m < old:
                     assert m == -1 and double and b == d == 1 and f == g == 0
                     loss.add(t)
@@ -2062,8 +2074,250 @@ def two_places(traces, offsets, add, mul, scale, zero, one, p):
                     assert cost+m-old == m
                     seen.add(t)
             cur = nxt
+        assert set(range(76))-both == ({51} if lap == 0 else set())
+        assert joint == {t for t, m in enumerate(offsets) if m < 0}
         assert set(range(76))-seen == ({0} if lap == 0 else set())
         assert loss == {t for t, m in enumerate(offsets) if m < 0}
+    separate_charge(traces, offsets, add, mul, scale, zero, one, p)
+
+
+def separate_charge(traces, offsets, *ring):
+    # A separate, append-only code on each place. A pair always costs one.
+    def place(r, k, fee):
+        s = (r+k) % 2
+        n = (k+s-r)//2
+        assert n >= 0 and r+2*n == k+s
+        overhead = 1+r+fee
+        assert overhead >= 0 and overhead+n >= 1
+        assert 2*(overhead+n)-(1+r)-(1+s) == k+2*fee
+        return s, n, overhead+n
+
+    assert len(traces) == len(offsets) == 76 and sum(offsets) == 0
+    total = flat = 0
+    lost = set()
+    for t, (layer, m) in enumerate(zip(traces, offsets)):
+        local = {}
+        for (i, j), (k, base, x, y) in layer.items():
+            b = (i >> 4) ^ (t % 2)
+            d = b ^ (x-2)
+            ke = 1+((i ^ j) >> 4)
+            kw = k-ke
+            assert kw in ((1, 2) if len(layer) == 128 else (0,))
+            assert m == 0 or kw > 0
+            f, ne, ce = place(b, ke, 0)
+            g, nw, cw = place(d, kw, m)
+            assert f == (j >> 4) ^ ((t+1) % 2) and y == 2+(f ^ g)
+            # At this stage the work charge is independent of the medium.
+            tag = (i % 16, j % 16)
+            assert local.setdefault(tag, (d, g, nw, cw)) == (d, g, nw, cw)
+            assert place(d, kw, 0) == (g, nw, cw-m)
+            # One full pair per G, whether shared or assigned to its place.
+            assert ce >= 1 and cw >= int(kw > 0)
+            assert base+m >= 1+int(kw > 0) and k <= 2*(1+int(kw > 0))
+            total += ce+cw
+            flat += base+b*d+f*g
+            assert ce+cw == base+b*d+f*g+m
+            assert 2*(ce+cw)-(2+b+d)-(2+f+g) == 2*(base+m)-x-y
+            if ce+cw < 2+b+d:
+                assert (b, d, f, g, ne, nw, ce, cw) == (1, 1, 0, 0, 0, 0, 2, 1)
+                lost.add(t)
+    assert lost == {t for t, m in enumerate(offsets) if m < 0}
+    assert total == flat == 28992
+    count_interference(traces, *ring)
+
+
+def count_interference(traces, add, mul, scale, zero, one, p):
+    # First two actual layers, starting at 00000. A readable count is an
+    # orthogonal tag. Sum signed paths ONLY within a tag, then square.
+    a = (0, 1, 0, 0)
+    powers = [one]
+    for _ in range(16):
+        powers.append(mul(a, powers[-1]))
+
+    def pp(k):
+        return powers[2*k]
+
+    def pairs(k):
+        return (k+1)//2
+
+    def pool(e, w):
+        return pairs(e+w)
+
+    def split(e, w):
+        return pairs(e)+pairs(w)
+
+    histories = []
+    for (i, j), (k, c, x, y) in traces[0].items():
+        if i != 0:
+            continue
+        e, w = 1+(j >> 4), 1+int(bool(j & 8))
+        assert 2*c-x-y == k == e+w
+        for (v, z), (l, d, r, s) in traces[1].items():
+            if j != v:
+                continue
+            assert (j ^ z) in (8, 24) and y == r
+            assert 2*d-r-s == l == 1+((j ^ z) >> 4)
+            sign = -1 if (j & 16 and not z & 16) else 1
+            amp = scale(sign, powers[k+l])
+            histories.append((z, e, w, e+l, amp))
+    assert Counter(row[0] for row in histories) == {0: 2, 8: 2, 16: 2, 24: 2}
+    assert {(e, w, pool(e,w), split(e,w)) for _, e, w, _, _ in histories} == {
+        (1, 1, 1, 2), (1, 2, 2, 2), (2, 1, 2, 2), (2, 2, 2, 2)}
+
+    def weights(tag):
+        amps, out = {}, {}
+        for z, e, w, end, amp in histories:
+            key = z, tag(e, w, end)
+            amps[key] = add(amps.get(key, zero), amp)
+        for (z, _), amp in amps.items():
+            out[z] = add(out.get(z, zero), mul(amp, amp))
+        return out
+
+    clean = weights(lambda e, w, end: ())
+    assert clean == {0: pp(8), 8: pp(7), 16: scale(4, pp(5)), 24: scale(4, pp(4))}
+    first = weights(lambda e, w, end: pool(e, w))
+    assert first == {**clean, 8: add(pp(7), scale(2, pp(4))), 24: scale(2, pp(4))}
+    assert add(*clean.values()) == add(*first.values()) == one
+    assert weights(lambda e, w, end: split(e, w)) == clean
+    for counter in (pool, split):
+        last = weights(lambda e, w, end: counter(end, w))
+        assert last == {**clean, 0: add(pp(8), scale(2, pp(5))), 8: first[8]}
+        # Unnormalised path sum with a terminal tag. Compare ratios.
+        assert add(*last.values()) == add(one, scale(2, pp(3)))
+        for z in (0, 8):
+            assert scale(4, last[z]) == mul(add(pp(3), scale(2, one)), last[z+16])
+    # Provision a full pair per G in advance, even if only one slot is written.
+    ticks = [1+int(len(layer) == 128) for layer in traces]
+    assert ticks[:2] == [2, 1]
+    for _, e, w, end, _ in histories:
+        assert w+e <= 2*ticks[0] and w+end <= 2*sum(ticks[:2])
+    assert weights(lambda e, w, end: (ticks[0], sum(ticks[:2]))) == clean
+
+
+def terminal_price(traces, W, exact_gt, add, mul, scale, zero, one, a, p):
+    # Coefficients indexed by final address and total length K. Each integer
+    # counts signed paths BEFORE summing across different costs.
+    from fractions import Fraction as Q
+    from math import comb
+
+    def frame(i):
+        return 2+bin(i).count("1") % 2
+
+    steps = len(traces)
+    assert steps == 76
+    ng = sum(1+int(len(layer) == 128) for layer in traces)
+    assert ng == 108
+    powers = [one]
+    for _ in range(2*ng+4):
+        powers.append(mul(a, powers[-1]))
+
+    # Independent calculation of the medium column of G^76.
+    x, y = one, zero
+    for _ in traces:
+        x, y = add(mul(a, x), scale(-1, mul(p, y))), add(mul(p, x), mul(a, y))
+    ref = mul(x, x)
+    assert add(ref, mul(y, y)) == one
+    assert exact_gt(ref, Q(8700999, 10**7)) and exact_gt(scale(-1, ref), Q(-8701, 10000))
+
+    table = [[] for _ in range(16)]
+    for src in range(16):
+        paths = [Counter() for _ in range(32)]
+        paths[src][0] = 1
+        for layer in traces:
+            out = [Counter() for _ in range(32)]
+            for (i, j), (k, c, left, right) in layer.items():
+                assert k == 2*c-left-right
+                flips = (i ^ j) & (31 if len(layer) == 128 else 16)
+                sign = (-1)**bin(i & flips).count("1")
+                for n, v in paths[i].items():
+                    out[j][n+k] += sign*v
+            paths = out
+        for j, row in enumerate(paths):
+            column = zero
+            for k, v in row.items():
+                if not v:
+                    continue
+                assert ng <= k <= 2*ng
+                # S is the integer open-path cost with BOTH visits included.
+                s, rem = divmod(k-frame(src)-frame(j), 2)
+                assert rem == 0
+                pool = (k-(frame(src)-2)+1)//2
+                assert s == pool-frame(j)
+                table[src].append((j, s, k, v))
+                column = add(column, scale(v, powers[k]))
+            assert column == mul((x, y)[j >> 4], W[j % 16][src])
+
+    parity_on_subspace(table, powers, exact_gt, add, mul, scale, zero, one, a, p)
+    def check(weights):
+        total = add(*weights)
+        assert exact_gt(total, 10**14)
+        diff = add(weights[0], scale(-1, weights[1]))
+        assert exact_gt(diff, 0)
+        assert exact_gt(add(scale(2, total), scale(-10**15, diff)), 0)
+
+    def read(inputs):
+        # A superposition at entry. The tag covers only these 76 ticks.
+        amounts = {}
+        for src, degree in inputs:
+            for j, s, k, v in table[src]:
+                term = scale(v, powers[k+degree])
+                amounts[j, s] = add(amounts.get((j, s), zero), term)
+        for mode, label in enumerate((lambda s: 0, lambda s: s % 2, lambda s: s)):
+            groups = {}
+            for (j, s), value in amounts.items():
+                key = j, label(s)
+                groups[key] = add(groups.get(key, zero), value)
+            weights = [zero, zero]
+            for (j, _), value in groups.items():
+                q = j >> 4
+                weights[q] = add(weights[q], mul(value, value))
+            if mode == 0:
+                assert weights == [ref, mul(y, y)]
+            else:
+                check(weights)
+
+    for i in range(16):
+        read([(i, 0)])
+    for i in range(4):
+        read([(4*i+j, 2+bin(j).count("1")) for j in range(4)])
+
+    # An independent medium-only receipt of the exact number of pairs.
+    # Final parity fixes f from ceil((76+f)/2), with f medium flips.
+    check([add(*(scale(comb(steps, f)**2, mul(powers[steps+f], powers[steps+f]))
+                 for f in range(q, steps+1, 2))) for q in (0, 1)])
+
+
+def parity_on_subspace(table, powers, exact_gt, add, mul, scale, zero, one, a, p):
+    # Difference of the two parity sums, with each initial and final frame.
+    V = [[zero]*16 for _ in range(32)]
+    for i, paths in enumerate(table):
+        for j, s, k, v in paths:
+            V[j][i] = add(V[j][i], scale((-1)**s*v, powers[k]))
+    A = B = one
+    for _ in range(76):
+        A = mul(A, add(a, p))
+        B = mul(B, add(a, scale(-1, p)))
+    for j in range(16):
+        sign = (-1)**bin(j).count("1")
+        for i in range(16):
+            assert mul(add(A, B), V[j+16][i]) == scale(sign, mul(add(A, scale(-1, B)), V[j][i]))
+
+    # Keep the complete 4-dimensional input with both work bits prepared.
+    Y = [[add(*(mul(row[4*i+b], powers[2+bin(b).count("1")]) for b in range(4)))
+          for i in range(4)] for row in V]
+    def gram(i, j):
+        return add(scale(-1000 if i == j else 0, one),
+                   *(mul(row[i], row[j]) for row in Y))
+
+    def det(mat):
+        if not mat:
+            return one
+        return add(*(scale((-1)**j, mul(v, det([r[:j]+r[j+1:] for r in mat[1:]])))
+                     for j, v in enumerate(mat[0])))
+
+    for n in range(1, 5):
+        minor = [[gram(i, j) for j in range(n)] for i in range(n)]
+        assert exact_gt(det(minor), 0)
 
 
 if __name__ == "__main__":
@@ -2102,7 +2356,12 @@ if __name__ == "__main__":
     print("Prepaid pairs: 8 vs 14, same gross bill and old digits, full price gap above 0.0000016")
     print("Return receipts: exact inverse everywhere; adjoint detects the price of the occupied pair")
     print("Crossed orders: registered middle distinguishes a surcharge hidden by the full return")
-    print("Two places: all 76 stages on lap two, every discount requires a net refund in the separate tally")
+    print("Two places: all 76 stages on lap two, each discount makes C-J negative on a reachable hold")
+    print("Separate purchases: no refund, positive local charges, same shifted operator as §59")
+    print("Two old changes: 75 then 76 stages, every discounted work flip shares its unit with the pair")
+    print("First two ticks: exact retained pair counts can move output odds by at least 1/2")
+    print("76 ticks: price parity alone moves the active fraction from 0.8700999... to 1/2 within 1e-15")
+    print("Parity tag: exact response loss on the full prepared subspace, active fraction below 0.50037")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()

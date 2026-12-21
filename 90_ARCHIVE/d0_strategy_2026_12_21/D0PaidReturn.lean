@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 
 /-!
-A boundary for the second line, §§60–63. This file uses the existing verification
+A boundary for the second line, §§60–67. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -161,6 +161,119 @@ theorem calibrated_without_reverse {ι : Type} [Fintype ι]
     linarith [holds t, paid t, purchase t]
   exact fun t => (Finset.sum_eq_zero_iff_of_nonneg h).mp cycle t (Finset.mem_univ t)
 
+/-- At either place, n counts new pairs, h the other work. The payment for
+a nontrivial move is positive even when the work on a G drops by one.
+Keeping the bit with an odd slot consumes that slot without any refund. -/
+theorem separate_purchase (r k m : ℤ) (hr : 0 ≤ r ∧ r ≤ 1)
+    (step : (k = 0 ∧ m = 0) ∨ (1 ≤ k ∧ k ≤ 2 ∧ -1 ≤ m)) :
+    let s := (r + k) % 2
+    let n := (k + s - r) / 2
+    let h := 1 + r + m
+    let c := h + n
+    0 ≤ n ∧ r + 2 * n = k + s ∧ 0 ≤ h ∧ 1 ≤ c ∧
+    2 * c - (1 + r) - (1 + s) = k + 2 * m ∧
+    (r = 1 → k = 1 → n = 0 ∧ c - (1 + r) = m) := by
+  dsimp
+  omega
+
+/-- A changed old record at each of two places. The application must pay
+these actions *in addition* to the new pairs, on this very transition. -/
+theorem two_paid_changes {Q : VerificationProtocol} {ι : Type} [Fintype ι]
+    (A : ActionProtocol P) (B : ActionProtocol Q)
+    (x y : ι → P.State) (u v : ι → Q.State)
+    (m k cost pairs : ι → ℝ)
+    (changedA : ∀ t, P.record (x t) ≠ P.record (y t))
+    (changedB : ∀ t, Q.record (u t) ≠ Q.record (v t))
+    (space : ∀ t, k t ≤ 2 * pairs t)
+    (invoice : ∀ t, pairs t + A.action (x t) (y t) + B.action (u t) (v t) ≤ cost t)
+    (cell : ∀ t, 2 * cost t - 4 = k t + 2 * m t)
+    (cycle : ∑ t, m t = 0) : ∀ t, m t = 0 := by
+  have h : ∀ t ∈ Finset.univ, 0 ≤ m t := by
+    intro t _
+    have a := A.action_nontrivial (x t) (y t) (fun e => changedA t (congrArg P.record e))
+    have b := B.action_nontrivial (u t) (v t) (fun e => changedB t (congrArg Q.record e))
+    linarith [space t, invoice t, cell t]
+  exact fun t => (Finset.sum_eq_zero_iff_of_nonneg h).mp cycle t (Finset.mem_univ t)
+
+/-- Keep the whole prefix while changing the old bit and appending 10. -/
+abbrev Tape := Bool × List Bool
+
+def tapeProtocol : VerificationProtocol where
+  State := Tape
+  Record := Tape
+  Line := Bool
+  Catalogue := PUnit
+  stateDecidableEq := inferInstance
+  record := id
+  compare := fun l _ x y => if l then decide (x ≠ y) else decide (y ≠ x)
+
+theorem joint_charge :
+    VerificationContract tapeProtocol ∧
+    ∀ (b : Bool) (w : List Bool),
+      (canonicalActionProtocol tapeProtocol).action
+        (b, w) (!b, w ++ [true, false]) = 1 := by
+  constructor
+  · refine ⟨⟨⟨(false, []), (true, []), ?_⟩⟩, ⟨⟨false, true, ?_⟩⟩, ⟨PUnit.unit⟩, ?_⟩
+    · intro e; cases e
+    · intro e; cases e
+    · intro l c x y
+      cases l <;> simp [tapeProtocol, ne_comm]
+  · intro b w
+    cases b <;> simp [canonicalActionProtocol, tapeProtocol]
+
+/-- Exact ratio for the first two ticks. The real overlaps z and w of the
+retained records belong to [-1,1]. The total common weight has cancelled.
+An orthogonal tag on the destructive pair (z = 0) adds at least one half. -/
+theorem retained_count_gap {p z w : ℝ} (hp : 0 < p)
+    (hz : z ≤ 1) (hw : w ≤ 1) (live : -1 < w) :
+    let R := (p ^ 3 + 2 * (1 - z)) / (2 * (1 + w))
+    p ^ 3 / 4 + (1 - z) / 2 ≤ R ∧
+      (R = p ^ 3 / 4 ↔ z = 1 ∧ w = 1) := by
+  dsimp
+  have pos : 0 < 2 * (1 + w) := by linarith
+  have base : 0 < p ^ 3 := by positivity
+  have h : p ^ 3 / 4 + (1 - z) / 2 ≤ (p ^ 3 + 2 * (1 - z)) / (2 * (1 + w)) := by
+    rw [le_div_iff₀ pos]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hw) (sub_nonneg.mpr hz),
+               mul_nonneg (sub_nonneg.mpr hw) base.le]
+  refine ⟨h, ?_, ?_⟩
+  · intro e
+    rw [e] at h
+    have one : z = 1 := by linarith
+    rw [eq_div_iff (show (4 : ℝ) ≠ 0 by norm_num), div_mul_eq_mul_div,
+        div_eq_iff pos.ne', one] at e
+    exact ⟨one, by apply (mul_left_cancel₀ base.ne' : ∀ {a b : ℝ}, p ^ 3 * a = p ^ 3 * b → a = b); linarith⟩
+  · rintro ⟨rfl, rfl⟩
+    ring
+
+/-- The two parity vectors have real inner product 1-t. The unchanged
+response has unit total mass and active fraction q. Orthogonal tags give
+total mass M and fraction r. Only the common final normalization is used. -/
+theorem price_tag_invisible_iff {t M q r : ℝ}
+    (ht : 0 ≤ t) (hM : 1 ≤ M) (hr : r < q) :
+    let active := ((1-t)*q + t*M*r)/(1+t*(M-1))
+    (active = q ↔ t = 0) ∧
+      (1 ≤ t*M → (q-r)/2 ≤ q-active) := by
+  dsimp
+  have hp : 0 < 1+t*(M-1) := by
+    linarith [mul_nonneg ht (sub_nonneg.mpr hM)]
+  have gap := sub_pos.mpr hr
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · intro eq
+    rw [div_eq_iff hp.ne'] at eq
+    have h : t * (M * (q-r)) = 0 := by linarith
+    exact (mul_eq_zero.mp h).resolve_right (mul_pos (by linarith) gap).ne'
+  · rintro rfl
+    simp
+  · intro strong
+    rw [le_sub_comm, div_le_iff₀ hp]
+    nlinarith [mul_nonneg (sub_nonneg.mpr strong) gap.le, mul_nonneg ht gap.le]
+
+#print axioms price_tag_invisible_iff
+#print axioms retained_count_gap
+#print axioms two_paid_changes
+#print axioms joint_charge
+#print axioms separate_purchase
 #print axioms calibrated_without_reverse
 #print axioms return_with_receipt
 #print axioms two_lines_with_surcharge
