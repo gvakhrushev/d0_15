@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 
 /-!
-A boundary for the second line, §§60–62. This file uses the existing verification
+A boundary for the second line, §§60–63. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -146,6 +146,22 @@ theorem no_surcharge_iff {p c back info b o₀ o₁ o₂ : ℝ}
   rw [(Real.strictAnti_rpow_of_base_lt_one hp hp').le_iff_ge]
   constructor <;> intro h <;> linarith
 
+/-- One hold per stage. Old and new counts are the sums for the two
+places in the same payment frame. A hold consumes one odd position per G.
+Only the NET purchase has to be nonnegative on these particular cells. -/
+theorem calibrated_without_reverse {ι : Type} [Fintype ι]
+    (m k old new cost : ι → ℤ)
+    (cycle : ∑ t, m t = 0)
+    (holds : ∀ t, old t - new t = k t)
+    (paid : ∀ t, 2 * cost t - old t - new t = k t + 2 * m t)
+    (purchase : ∀ t, old t ≤ cost t) :
+    ∀ t, m t = 0 := by
+  have h : ∀ t ∈ Finset.univ, 0 ≤ m t := by
+    intro t _
+    linarith [holds t, paid t, purchase t]
+  exact fun t => (Finset.sum_eq_zero_iff_of_nonneg h).mp cycle t (Finset.mem_univ t)
+
+#print axioms calibrated_without_reverse
 #print axioms return_with_receipt
 #print axioms two_lines_with_surcharge
 #print axioms no_surcharge_iff

@@ -1,4 +1,4 @@
-"""Finite checks for §§29–61, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–63, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1882,8 +1882,8 @@ def prepaid_slots(traces, u, work, add, mul, scale, zero, one, p):
             assert (least+2*delta == 0) == (delta < 0)
     assert gross_total == 25536
     reverse_bills(traces, reserve, offsets, add, mul, scale, zero, one, p)
-    pp = mul(p, p)
-    invpp = add(scale(2, one), p)
+    two_places(traces, offsets, add, mul, scale, zero, one, p)
+    pp, invpp = mul(p, p), add(scale(2, one), p)
     shifts = [{1: pp, 0: one, -1: invpp}[m] for m in offsets]
     diag = [add(x, scale(-1, one)) for x in shifts]
     assert add(*diag) == scale(n, one)
@@ -2022,6 +2022,50 @@ def compare_line_orders(traces, offsets):
     assert seen[-8] == seen[8] == 128*offsets.count(-1) > 0
 
 
+def two_places(traces, offsets, add, mul, scale, zero, one, p):
+    # Propagate a single blank preparation without measuring a working bit.
+    a = (0, 1, 0, 0)
+    powers = [one, a, p, mul(a, p), mul(p, p)]
+    assert mul(a, a) == p
+    cur = [one] + [zero]*31
+    for lap in range(2):
+        seen, loss = set(), set()
+        for t, layer in enumerate(traces):
+            double = len(layer) == 128
+            nxt = [zero]*32
+            for (i, j), (k, c, x, y) in layer.items():
+                # Local remainders for the medium and the four work bits.
+                b, f = (i >> 4) ^ (t % 2), (j >> 4) ^ ((t+1) % 2)
+                d, g = (x-2) ^ b, (y-2) ^ f
+                medium = 1 + ((i ^ j) >> 4)
+                work = k-medium
+                assert f == (b+medium) % 2 and g == (d+work) % 2
+                assert work == (1 + int((i ^ j) % 16 != 0) if double else 0)
+                h, l = b*d, f*g
+                old, new = x+2*h, y+2*l
+                assert (old, new) == (2+b+d, 2+f+g)
+                cost = c+h+l
+                assert 2*cost-old-new == k
+                assert cost-old == (medium+f-b)//2 + (work+g-d)//2 >= 0
+                m = offsets[t]
+                assert c+m >= x and cost+m > 0
+                assert 2*(cost+m)-old-new == k+2*m
+                flips = (i ^ j) & (31 if double else 16)
+                sign = (-1)**bin(i & flips).count("1")
+                nxt[j] = add(nxt[j], mul(cur[i], scale(sign, powers[k])))
+                if cur[i] == zero:
+                    continue
+                if cost+m < old:
+                    assert m == -1 and double and b == d == 1 and f == g == 0
+                    loss.add(t)
+                if k == 1+int(double) and old-new == k:
+                    assert cost+m-old == m
+                    seen.add(t)
+            cur = nxt
+        assert set(range(76))-seen == ({0} if lap == 0 else set())
+        assert loss == {t for t, m in enumerate(offsets) if m < 0}
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2058,6 +2102,7 @@ if __name__ == "__main__":
     print("Prepaid pairs: 8 vs 14, same gross bill and old digits, full price gap above 0.0000016")
     print("Return receipts: exact inverse everywhere; adjoint detects the price of the occupied pair")
     print("Crossed orders: registered middle distinguishes a surcharge hidden by the full return")
+    print("Two places: all 76 stages on lap two, every discount requires a net refund in the separate tally")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
