@@ -1078,7 +1078,7 @@ both reversible and dissipative evolution. To extract a causal form one must spe
 
 ### 06.30a.1 Toral Markov coding and its boundary
 
-`D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` has a finite interval model and an integral matrix identity. The toral cells are still needed. The period-three seed is insufficient (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`), and the classical background is `D0-ADLER-WEISS-PARTITION-OWNER-001`.
+`D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` supplies an interval model. The period-three orbit in Book 01 §01.14 is invariant under $T$. An equivariant choice of one of its points would have to be fixed by $T$, which is impossible. A construction of rectangles from the whole orbit remains open (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`, `D0-ADLER-WEISS-PARTITION-OWNER-001`).
 
 **Trace data.** `D0-LUCAS-VORONOI-MARKOV-PARTITION-001`, `D0.Geometry.LucasVoronoiMarkovPartition` and `vp_lucas_voronoi_markov_partition.py` give $L_2=3,L_3=4,L_5=11$, determinant identities and contraction bounds. A raw symbolic space is totally disconnected. The nontrivial torus is connected. This rules out a homeomorphism (`D0-TORAL-TIME-MARKOV-CONJUGACY-001`). A coding may identify boundary points.
 
@@ -1094,7 +1094,7 @@ both reversible and dissipative evolution. To extract a causal form one must spe
 
 **What a coding still needs.** A symbolic factor requires a map from sequences to points satisfying the intertwining relation. A quotient description must also specify identifications on boundaries. The three periodic seed points alone supply no such construction (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`). See [the partition questions](../02_REGISTRY/frontier/toral_markov_frontier.csv). The interval construction belongs to `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` and the geometric input to `D0-ADLER-WEISS-PARTITION-OWNER-001`.
 
-**Labels.** `D0.Geometry.ToralSeedMarkovMaximalityNoGo` compares $S$, its relabelling $N_\tau$ and $A_3=\left(\begin{smallmatrix}1&1&0\\1&0&0\\0&1&0\end{smallmatrix}\right)$ with $A_3^3=A_3^2+A_3$. The zero column excludes the third symbol from every bi-infinite trajectory. These tests establish ambiguity of labelled presentations (`D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`). They exhibit no pair of inequivalent geometric partitions.
+**Labels.** `D0.Geometry.ToralSeedMarkovMaximalityNoGo` compares $S$, its relabelling $N_\tau$ and $A_3=\left(\begin{smallmatrix}1&1&0\\1&0&0\\0&1&0\end{smallmatrix}\right)$. Let $R$ be its first two columns and $Q=(I_2\ 0)$. Then [one elementary step](../03_FORMALIZATION/D0/Geometry/ToralSeedMarkovMaximalityNoGo.lean) gives $A_3=RQ$ and $S=QR$. The third symbol has no predecessor. Both zeta denominators are $1-z-z^2$. These presentations provide no evidence for a third rectangle (`D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`).
 
 ## 06.31 φ-discrete RG as a typed forgetting step
 

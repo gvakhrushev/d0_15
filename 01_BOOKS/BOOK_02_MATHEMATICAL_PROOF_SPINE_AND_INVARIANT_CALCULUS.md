@@ -1258,7 +1258,7 @@ Consequently Hypothesis 2.13A gives `F_lab ≥ φ⁻²Π_lab`. The general estim
 
 **Normalization.** Subtracting the same polynomial from different reference values gives different gaps (`D0-ALPHA-RESIDUE-DELTA-NORMALIZATION-NOGO-001`, `D0.Spectral.DeltaAlphaNormalizationNoGo`, `vp_alpha_residue_delta_normalization_nogo.py`). The trace realization is open (`D0-ALPHA-FESHBACH-DIXMIER-OWNER-001`, `D0-DIXMIER-RESIDUE-OWNER-001`). Squaring `Δ_α` is exact (`D0-NEUTRINO-DELTA-ALPHA-NORM-SQUARE-001`, `vp_neutrino_delta_alpha_norm_square.py`). Its interpretation as a probability is a further hypothesis.
 
-**Finite heat trace.** A sum of thirty exponentials is entire, equals thirty at zero and has no `1/s` term. Compare `Σ_{k≥1}exp(−sk)=1/(exp(s)−1)` for `s>0`. See `D0-DIXMIER-FESHBACH-FINITE-HEATTRACE-001`, `D0.Spectral.DixmierFeshbachFiniteHeatTrace` and `vp_dixmier_feshbach_finite_heattrace.py`. Passing to an infinite trace requires additional hypotheses.
+**Finite heat trace.** For any finite spectrum, [the sum of exponentials](../03_FORMALIZATION/D0/Spectral/DixmierFeshbachFiniteHeatTrace.lean) is entire. With thirty levels $\Theta(0)=30$ and $s\Theta(s)\to0$. For $s>0$ the infinite sum $\sum_{k\ge1}e^{-sk}=1/(e^s-1)$ instead gives a limit of one after multiplication by $s$. This comparison supplies no residue for the physical archive (`D0-DIXMIER-FESHBACH-FINITE-HEATTRACE-001`, `D0.Spectral.DixmierFeshbachFiniteHeatTrace`, `vp_dixmier_feshbach_finite_heattrace.py`).
 
 **Delay.** When `ρ(QUQ)<1` the Neumann series converges at unit parameter. Book 06 also uses the formal index `k` of `(QUQ)^k` as an excursion count (`D0-FESHBACH-SCHUR-TIME-DELAY-OWNER-001`, `D0-STATIC-TO-DYNAMICS-OWNER-001`).
 
