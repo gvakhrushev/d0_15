@@ -1533,18 +1533,18 @@ The number eight plays several roles. Each occurrence answers a different questi
 | $E_8$ lattice | Rank over the integers |
 | Vector representation of $\mathrm{Spin}(8)$ | Dimension of the representation |
 
-- **Division algebras.** The finite-dimensional unital normed division algebras
-  over the reals have dimensions 1, 2, 4
-  and 8. The octonions lose associativity.
-- **Periodicity.** Real Clifford algebras are eight-periodic up to matrix
-  factors, and real K-theory is eight-periodic. Complex K-theory has period two.
-- **Quaternion subgroups.** The orders of
-  the groups in §02.18.2 are 8, 24 and 120.
-- **Lattices.** Classification of
-  positive definite even unimodular
-  lattices of rank eight is used externally (`ASSUMP-MORDELL-E8`).
-- **Triality.** Permuting the three outer nodes of the `D₄` diagram
-  exchanges the vector and two half-spin representations of `Spin(8)`.
+- **Integer doubles.** Begin with $\mathbb Z$ and double by the product of Book 04 §04.8. The rank
+  after $k$ steps is $2^k$. Define $q$ by squaring at level zero and adding the two squares at each double.
+  The [integer theorem](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean) proves $q(xy)=q(x)q(y)$ for all octonion coordinates by polynomial expansion. It holds at earlier stages by $x\mapsto(x,0)$.
+  Since $q(x)>0$ away from zero, no such stage has zero divisors. At rank 16 the nonzero factors $e_1+e_{10}$ and $e_4-e_{15}$ multiply to zero. The same inclusion preserves that pair at every later stage.
+  Thus norm composition and absence of zero divisors both select precisely ranks $1,2,4,8$ **in this tower**. At
+  rank eight, $(e_1e_2)e_4\ne e_1(e_2e_4)$ rules out a faithful multiplicative map into any associative matrix algebra.
+- **Real algebras.** The [global classification](../03_FORMALIZATION/D0/Algebra/HurwitzLocalBoundary.lean) for arbitrary unital bilinear products preserving the
+  Euclidean norm is external. The [phase comparison](../03_FORMALIZATION/D0/NumberTheory/EXTERNAL_BACKGROUND_HURWITZ_MINIMAX.md) in §02.32 concerns continued fractions.
+- **Periodicity.** Real Clifford algebras are eight-periodic up to matrix factors. Real K-theory has period eight and complex K-theory period two.
+- **Quaternion subgroups.** The orders in §02.18.2 are 8, 24 and 120.
+- **Lattices.** Classification of positive definite even unimodular lattices of rank eight is used externally (`ASSUMP-MORDELL-E8`).
+- **Triality.** Permuting the three outer nodes of the `D₄` diagram exchanges the vector and two half-spin representations of `Spin(8)`.
 
 The finite checks in `D0-DIM8-NETWORK-001`
 ([DimensionEightNetwork](../03_FORMALIZATION/D0/Synthesis/DimensionEightNetwork.lean), `vp_dim8_network.py`) include `8=2·4`, the tower
