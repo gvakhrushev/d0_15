@@ -863,7 +863,7 @@ The sharper [spectral result](../03_FORMALIZATION/D0/Synthesis/YukawaSpectralFib
 
 ### 04.16.2 Shell-metric boundary
 
-Strictly matching the exponent order to the shells and then to the roots gives $e,\mu,\tau$ in inner, core, outer order and low, middle, high root order (`D0-CHARGED-LEPTON-SHELL-BRIDGE-001`, `D0-GENERATION-ROOT-ORDER-BRIDGE-001`). Under this order condition, the assignment is unique. The radii are $(1,1+g,1+2g)$ for rational $g>0$, with torus parameter $a=1+2g$. Every such gap preserves the order (`D0-MASS-SECTOR-METRIC-UNDERDETERMINATION-001`).
+Requiring increasing order assigns $e,\mu,\tau$ to the inner, core and outer shells and then to the low, middle and high roots (`D0-CHARGED-LEPTON-SHELL-BRIDGE-001`, `D0-GENERATION-ROOT-ORDER-BRIDGE-001`). Every rational $g>0$ gives the same order for $(1,1+g,1+2g)$ (`D0-MASS-SECTOR-METRIC-UNDERDETERMINATION-001`). The [torus parameter](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean) $a=1+2g$ is rational. The proposed $a=\varphi^5=5\varphi+3$ lies outside that domain. Using it exactly requires an extension to real or quadratic scalars.
 
 ### 04.16.3 Joint completion boundary
 

@@ -9,6 +9,14 @@ def mul(x, y):
     return (a * c + b * d, a * d + b * c + b * d)
 
 
+def scale(c, x):
+    return (c * x[0], c * x[1])
+
+
+def add(x, y):
+    return (x[0] + y[0], x[1] + y[1])
+
+
 def powphi(n):
     r = (F(1), F(0))
     factor = (F(0), F(1)) if n >= 0 else (F(-1), F(1))  # phi^-1 = phi - 1

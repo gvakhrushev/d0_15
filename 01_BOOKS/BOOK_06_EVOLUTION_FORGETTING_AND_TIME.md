@@ -1114,9 +1114,9 @@ For $g_k=g_0+ck$ the slope is $-c/\log\varphi$. Many smooth interpolants pass th
 
 ## 06.31a Gap-labeled RG bands
 
-A spectral gap refers to a specified operator and hull. For the Fibonacci example let $p=\varphi^{-1}$. The equation $p^2=1-p$ implies that $\mathbb Z+\mathbb Zp$ is closed under multiplication. This candidate label group is countable.
+A spectral gap belongs to an operator on a specified hull. For $p=1/\varphi$, `D0.Claims.KTheoryGapModule` proves $p^2=1-p$ and $0<p<1$. Hence $\mathbb Z+\mathbb Zp$ is a countable ring. [On a ring of 987 Fibonacci sites](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py) we rank adjacent eigenvalue spacings numerically. For the 25 widest at coupling 1, the count $k$ below each spacing satisfies $k=610m\bmod 987$ and $|k-987(n+mp)|<2$ with the same $|m|\le34$.
 
-`D0.Claims.KTheoryGapModule` proves the relation and $0<p<1$. Identifying the integrated density of states in a gap with a $K_0$ trace requires the hypotheses of a gap-labelling theorem. A check of eigenvalue counts on a periodic approximant cannot establish that identification for an arbitrary scale-dependent operator. See Book 04 on the proposed particle applications.
+The [comparison](../04_CERTIFICATES/vp_fibonacci_gap_labeling_owner_edge.py) also passes at coupling 4. On a 577-site silver chain at coupling 1, compare only the distance test at the same 15 widest spacings. The slope $1-1/\sqrt{2}$ fits all 15 and $p$ fits eight. This finite comparison leaves open which gaps persist. Identifying the integrated density of states with a $K_0$ trace requires the hypotheses of the gap-labeling theorem. Book 04 discusses the proposed particle applications.
 
 ## 06.32 Canonical cyclic phase distance and forgetting geometry
 
