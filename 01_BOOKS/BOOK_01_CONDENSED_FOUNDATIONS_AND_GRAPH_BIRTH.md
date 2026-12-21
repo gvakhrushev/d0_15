@@ -952,7 +952,7 @@ U_C=J,
 U_D=K.
 $$
 
-The detector closure is therefore not `8` as a graph vertex count.  It is a closed signed terminal role cycle.  The graph begins only after this cycle is lifted.
+The detector has eight signed outputs. Counting them as sites needs the construction in §01.8.
 
 ### 01.7.1A The quaternion representation of the signed roles
 
@@ -962,7 +962,7 @@ $$
 A\mapsto 1,\qquad B\mapsto i,\qquad C\mapsto j,\qquad D\mapsto k,
 $$
 
-extending it by signs [^b01-30]. This identifies the resulting group with `Q₈`.
+Extend the assignment by signs [^b01-30]. The [typed cocycle](../03_FORMALIZATION/D0/Representation/Omega8Q8TypedBridge.lean) lists the positive axes in order $D,C,B$. To preserve multiplication and the positive choices for $B,C$, [send](../03_FORMALIZATION/D0/Representation/OrientationZoneDescentNoGo.lean) $(i,j,k)$ to $(k,j,-i)$, since $kj=-i$. Merely exchanging $i$ and $k$ reverses this product.
 
 **Which group laws fit?** Suppose $G$ has at most eight elements and some $xy\ne yx$. Require each cyclic subgroup to be invariant
 under conjugation. This extra condition does not follow from M1. Given a group element, a process can compute a conjugate internally.
@@ -1046,17 +1046,17 @@ $$
 V_9=\Omega_8\sqcup\{\omega_0\}.
 $$
 
-Thus
+**What survives a change of labels?** Keep the four pair names and $A_+$ fixed. There are eight ways to choose the other signs. Preserving the product $BC=D$ leaves four. Specifying the positive member of every pair leaves one. None of this assigns a detector state to a particular graph vertex.
+
+The [projectors on the nine points](../03_FORMALIZATION/D0/Representation/OrientationZoneDescentNoGo.lean) are independent of those signs. Split off the added point, the mean over the eight states, the three even contrasts and the four odd directions. To pass to functions of mean zero on all nine points, replace the first two lines by their single contrast
 
 $$
-8\quad\text{belongs to detector closure},
+v(\omega_0)=8,\qquad v(x)=-1\quad(x\in\Omega_8),\qquad P_v=vv^\top/72.
 $$
 
-while
+The resulting ranks are $1,3,4$. On the original eight states the [left action and axis cycle](../04_CERTIFICATES/vp_q8_holomorph_module.py) preserve the same three sectors. Their restrictions realize cycles of lengths four and three on different spaces.
 
-$$
-9\quad\text{belongs to construction of the finite incidence graph}.
-$$
+A bijective label fixed by a nontrivial sign change would identify two different points. Fixing all signs removes that particular obstruction. The table itself has exponent four and supplies no translation of order eight. See [Book 05 §05.8.V](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#058v-within-zone-labels) for a test on the response.
 
 The following consistency check encodes the proposed capacities.
 

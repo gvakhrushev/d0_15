@@ -250,7 +250,7 @@ Find the ID or alias in the registry. Follow the proof and any correction before
 
 ### 05.8.V Within-zone labels
 
-Labelings form a torsor for $S_9\times S_{11}\times S_{13}$. To treat a choice of labels as gauge fixing, show that all subsequent operations respect relabelling and that the observables agree. If they differ, identify the extra input. With no admissible realization, existence itself is open. `D0-WITHINZONE-GAUGE-ORGANIZING-LEMMA-001` records this proposal.
+Within-zone labels form a torsor for $S_9\times S_{11}\times S_{13}$. Treat a choice as gauge only if the operations and observables respect it (`D0-WITHINZONE-GAUGE-ORGANIZING-LEMMA-001`). In [Book 01 §01.8](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#018-from-eight-oriented-terminal-role-states-ω8-to-v9-and-construction-of-the-finite-incidence-graph) the block projectors are invariant. An injective phase label cannot be invariant under a flip that moves a point (`D0-M2-PHASE-LABELING-V9-SHELL-001`, `D0-M2-NO-CANONICAL-CYCLIC-LABELING-V9-001`). For an [exact response test](../04_CERTIFICATES/m2_phase_labeling_check.py), take the diagonal involution $U$ with four signs of each kind and sign $b=\pm1$ at the added point. Write $e=\mathbf 1/3$, $Q=I-ee^\top$ and $v=QUe$. Then $\|v\|^2=80/81$ but $QUQv=-(b/9)v$. The sum of the resulting scalar series is $8/9$ for $b=1$ and $10/9$ for $b=-1$. This calculation uses only the reached line. Other modes have modulus one.
 
 ### 05.8.W Extremality and its domain
 
