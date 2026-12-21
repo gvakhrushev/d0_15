@@ -1,4 +1,4 @@
-"""Finite checks for §§29–40, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–41, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -631,6 +631,83 @@ def clock_comparison():
         print("Book III, n =", n, "dB/dq =", base, "ratios (00,01,10,11)", ratios)
 
 
+def exact_word_sign():
+    # Residue ring Z[a]/4, a^4=1-a^2. No floating point tests of equality.
+    from itertools import permutations
+    zero, one, a, p = ((0, 0, 0, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0))
+
+    def add(*xs):
+        return tuple(sum(v) % 4 for v in zip(*xs))
+
+    def neg(x):
+        return tuple(-v % 4 for v in x)
+
+    def mul(x, y):
+        t = [0]*7
+        for i, u in enumerate(x):
+            for j, v in enumerate(y):
+                t[i+j] += u*v
+        for i in (6, 5, 4):
+            t[i-4] += t[i]
+            t[i-2] -= t[i]
+        return tuple(v % 4 for v in t[:4])
+
+    c = add(p, p, neg(one))
+    s = add(mul(a, p), mul(p, a))
+    assert mul(c, c) == one and mul(s, s) == zero
+    assert len({one, neg(one), c, neg(c)}) == 4
+
+    # Rows of a word on three wires. A bare integer is G on a single mask.
+    # (i,j) gives CX from i to j, with 0 for the unconditional X control.
+    states = range(8)
+    def unit(i):
+        return [one if j == i else zero for j in states]
+
+    def check(word):
+        mat = list(map(unit, states))
+        affine = list(states)
+        for gate in word:
+            if isinstance(gate, int):
+                mat = [[add(mul(a, x), mul(p if i & gate else neg(p), y))
+                        for x, y in zip(mat[i], mat[i ^ gate])] for i in states]
+            else:
+                ctrl, bit = gate
+                flip = lambda j: j ^ (bit if not ctrl or j & ctrl else 0)
+                mat = [mat[flip(i)] for i in states]
+                affine = list(map(flip, affine))
+        # Diagonal of U* Z U. Also check all coefficients of U X U*
+        # in the computational basis, including off the predicted translation.
+        for x in states:
+            for j in (1, 2, 4):
+                qx = add(*(mul(mat[i][x], neg(mat[i][x]) if i & j else mat[i][x])
+                           for i in states))
+                val = neg(qx) if affine[x] & j else qx
+                assert val in (one, c)
+        for u in states:
+            shift = affine[u] ^ affine[0]
+            for i, j in product(states, repeat=2):
+                coef = add(*(mul(mat[i][x ^ u], mat[j][x]) for x in states))
+                if i ^ j == shift:
+                    assert coef in (one, c)
+                else:
+                    assert all(v % 2 == 0 for v in coef)
+
+    for i, j, k in permutations((1, 2, 4)):
+        check([i, (j, i), (0, k), j, (k, j), k, i, (i, k), (0, i), j])
+        check([i, (j, i), i, (j, i)])  # exact columns alongside a moving plane
+    # A status-dependent exchange is not an affine permutation of three bits.
+    for e0, e1 in product(range(2), repeat=2):
+        table = []
+        for b, r, s0 in product(range(2), repeat=3):
+            if (e0, e1)[b]:
+                r, s0 = s0, r
+            table.append(4*b + 2*(r ^ b) + (s0 ^ b))
+        affine = all(table[i] ^ table[j] == table[0] ^ table[i ^ j]
+                     for i, j in product(states, repeat=2))
+        assert affine == (e0 == e1)
+    print("Exact G, X, CX: no variable sign on exact columns, two affine writers")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -648,6 +725,7 @@ if __name__ == "__main__":
     repeated_call()
     near_record()
     two_tapes()
+    exact_word_sign()
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
