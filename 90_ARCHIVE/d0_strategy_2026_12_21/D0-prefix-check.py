@@ -1,4 +1,4 @@
-"""Finite checks for §§29–49, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–50, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1323,6 +1323,110 @@ def one_quiet_control(add, mul, scale, zero, one, a, p):
     print("Q8: both old bits, quiet and order responses, 272 arrows / 728 gross per 15-step word")
 
 
+def delay_response(add, mul, scale, zero, one, a, p):
+    """Same two ports, with or without a read between the two calls."""
+    from fractions import Fraction as F
+
+    def dot(A, B):
+        return tuple(tuple(add(mul(x, y), mul(z, w)) for y, w in zip(*B))
+                     for x, z in A)
+
+    def square(x):
+        return mul(x, x)
+
+    I = ((one, zero), (zero, one))
+    G = ((a, scale(-1, p)), (p, a))
+    Z = ((one, zero), (zero, scale(-1, one)))
+    Gt = tuple(zip(*G))
+    assert dot(dot(Z, G), Z) == Gt
+    pp, p3 = square(p), mul(square(p), p)
+    assert add(p, pp) == one and add(p, scale(-1, pp)) == p3
+    assert add(pp, scale(2, p3), square(pp)) == one
+    for eps, T in ((1, G), (-1, dot(G, Z))):
+        assert dot(tuple(zip(*T)), T) == I
+        assert square(mul(T[0][0], T[0][1])) == p3 != zero
+        for i, j in product(range(2), repeat=2):
+            assert square(T[i][j]) == (p if i == j else pp)
+        assert mul(T[0][1], T[1][0]) == scale(-eps, pp)
+        assert mul(T[1][1], T[1][0]) == scale(eps, mul(p, a))
+        assert square(dot(T, T)[1][0]) == (scale(4, p3) if eps == 1 else zero)
+
+    # Compare every medium word of length eight with its reduced form.
+    for bits in product((0, 1), repeat=8):
+        k, e, M = 0, 0, I
+        for bit in bits:
+            M = dot(M, dot(G, Z) if bit else G)
+            k += 1-2*e
+            e ^= bit
+        R = Z if e else I
+        for _ in range(abs(k)):
+            R = dot(G if k > 0 else Gt, R)
+        assert M == R
+        if e:
+            assert add(M[0][0], M[1][1]) == zero and dot(M, M) == I
+
+    # Compute tr(T_b T_c) directly from the two addressed cells of one tape.
+    def step(i, b, n):
+        for j in (0, 1):
+            w = (i & ~1) | (j ^ b)
+            yield ((w << 1) % (1 << n)) + (w >> (n-1)), Gt[j][i & 1]
+
+    for n in range(1, 7):
+        for b, c in product((0, 1), repeat=2):
+            trace = zero
+            for i in range(1 << n):
+                for j, s in step(i, c, n):
+                    for k, t in step(j, b, n):
+                        if i == k:
+                            trace = add(trace, mul(s, t))
+            if n % 2:
+                target = (scale(2, p3), zero, zero, scale(2, one))
+            else:
+                target = (scale(4, p), zero, zero, zero)
+            assert trace == target[2*b+c]
+
+    lo, hi = F(618, 1000), F(619, 1000)
+    left, right = F(51, 100), F(3, 5)
+    assert lo + lo**2 < 1 < hi + hi**2
+    assert left < lo**2 + lo**4 < hi**2 + hi**4 < right
+    m, dx = 1-2*(2*right-1)**2, 8*(2*left-1)
+    assert 64*dx*lo**4*(2*m-hi) > F(1, 10)
+    assert 16*dx*(2*(lo**8+lo**4)*m-hi**3*(1+hi**6)) > F(1, 10)
+    b = 8*F(1, 44*8)**8
+    assert b < F(1, 2) and 102400*b*b < F(1, 1000)
+    print("Archive signs: same readouts, different delay. Two tapes: t2' < -1/10, tail < 1/1000")
+
+
+def second_lap_check():
+    """Compare the second trace and its derivative with the actual Sk10 matrices."""
+    from pathlib import Path
+    from runpy import run_path
+    import numpy as np
+
+    root = Path(__file__).resolve().parents[2]
+    src = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups"
+    t = run_path(str(src / "2026-12-18/check_gr_execution.py"))
+    p, dot = t["p"], t["product"]
+    eps = 1.e-20
+    center = p*p+p**4
+    for n in (1, 2, 3):
+        for q0 in (0.51, center, 0.60):
+            q = q0+1j*eps
+            W = t["second_word"](q, bits=n)[0]
+            d = len(W)//(2*4**n)
+            x = 2*(2*q-1)**2-1
+
+            def work(w):
+                return d+4*p**3*(x-1)+4*w*w*(x*x-1)
+
+            theory = 16*p**2*work(p) if n % 2 == 0 else 4*(p**6*work(p)+work(p*p))
+            meas = np.trace(dot(W, W))
+            assert abs((theory-meas).imag/eps) < 1.e-11
+            assert abs(theory-meas) < 1.e-11 and meas.imag/eps < -0.1
+            if q0 == center:
+                print("Sk10, n =", n, "second trace derivative at center:", meas.imag/eps)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1348,7 +1452,9 @@ if __name__ == "__main__":
     two_old_questions(*ring)
     occupied_cut(*ring)
     one_quiet_control(*ring)
+    delay_response(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
         clock_writer_comparison()
+        second_lap_check()
