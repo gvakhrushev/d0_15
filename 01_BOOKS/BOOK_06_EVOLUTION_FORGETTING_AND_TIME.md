@@ -953,9 +953,9 @@ bounds below noise at one input. This [counterexample](../03_FORMALIZATION/D0/Pr
 
 The lepton anomalous magnetic moment $a_\ell=(g_\ell-2)/2$ is an observable. Intermediate parameters, matching and truncation of the [reference calculation](https://arxiv.org/abs/2505.21476) can depend on scheme and scale. Write the proposed additional contribution as
 
-\[
+$$
 a_\ell^{D0,S}(\mu)=a_\ell^{S,baseline}(\mu)+K_{g-2}^{D0}(\mu)\mathcal R_{residual}^{D0,S}.
-\]
+$$
 
 The [comparison protocol](../05_EXPERIMENTS/LEPTON_GM2_PASSPORT/D0_LEPTON_GM2_ANOMALOUS_ROTATION_PASSPORT.md) specifies a finite holonomy and a kernel. Check the reference calculation, uncertainty, input scale and whether any term has already been included. A numerical residual alone cannot identify a new field.
 

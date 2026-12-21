@@ -252,31 +252,31 @@ Positive-root uniqueness uses the stated equation. Applying this price to a phys
 
 ### 00.3a Exact verification forces orthogonal registration supports
 
-In `D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`, the primitive verification contract \(\operatorname{compare}(x, y) = [x \ne y]\) is analyzed on physical states represented by density operators \(\tau_x\). If a two-input measurement effect \(0 \le C \le I\) reliably outputs 0 for identical records and 1 for distinct records, the supports of distinct states are strictly orthogonal:
-\[
+In `D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`, the primitive verification contract $\operatorname{compare}(x, y) = [x \ne y]$ is analyzed on physical states represented by density operators $\tau_x$. If a two-input measurement effect $0 \le C \le I$ reliably outputs 0 for identical records and 1 for distinct records, the supports of distinct states are strictly orthogonal:
+$$
 \operatorname{supp}(\tau_x) \perp \operatorname{supp}(\tau_y)\qquad\text{for all }x \ne y.
-\]
+$$
 On the specified three-sector scene, the separate memory calculation gives dimension 30 when the middle sector is omitted. Under the three-record comparison requirement all three sectors participate and the minimal pure memory has dimension 31. These counts depend on the sector model.
 
 ### 00.3b Symmetrizing the golden source: exact price and parity uniqueness
 
-In `D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001`, the Bernoulli golden source with letters \(\{A, B\}\) and weights \(p = \varphi^{-1}\), \(q = \varphi^{-2}\) is tested by arbitrary deterministic binary tests \(f: \{A, B\}^N \to \{0, 1\}\). The exact minimum total variation distance to a fair coin is
-\[
+In `D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001`, the Bernoulli golden source with letters $\{A, B\}$ and weights $p = \varphi^{-1}$, $q = \varphi^{-2}$ is tested by arbitrary deterministic binary tests $f: \{A, B\}^N \to \{0, 1\}$. The exact minimum total variation distance to a fair coin is
+$$
 \varepsilon_N^* = \min_f \left|\Pr(f = 1) - \frac{1}{2}\right| = \frac{1}{2}\varphi^{-3N}.
-\]
-For every \(N \ge 1\), this lower bound is reached uniquely by the parity of the count of letter \(A\) and its logical negation. The lower bound is proved analytically via the non-zero integer norm in the quadratic ring \(\mathbb Z[p]\), establishing that \(\varepsilon_1^* = \delta_0\), and that parity is the unique algebraic extraction channel.
+$$
+For every $N \ge 1$, this lower bound is reached uniquely by the parity of the count of letter $A$ and its logical negation. The lower bound is proved analytically via the non-zero integer norm in the quadratic ring $\mathbb Z[p]$, establishing that $\varepsilon_1^* = \delta_0$, and that parity is the unique algebraic extraction channel.
 
 ### 00.3c Operational independence defect on finite preparation records
 
-In `D0-PREPARATION-INDEPENDENCE-DEFECT-001`, independence between two registered record components \((A, B)\) is tested without assuming prior knowledge of catalog labels or probabilities. Using pair coincidence events across at most four independently prepared records,
-\[
+In `D0-PREPARATION-INDEPENDENCE-DEFECT-001`, independence between two registered record components $(A, B)$ is tested without assuming prior knowledge of catalog labels or probabilities. Using pair coincidence events across at most four independently prepared records,
+$$
 J = \Pr[A_1 = A_2, B_1 = B_2],\quad M = \Pr[A_1 = A_2, B_1 = B_3],\quad K = \Pr[A_1 = A_2, B_3 = B_4],
-\]
+$$
 the operational independence defect is defined as:
-\[
+$$
 \Delta = J - 2M + K = \sum_{a,b} (p_{ab} - u_a v_b)^2 \ge 0,
-\]
-which vanishes if and only if the joint distribution factorizes: \(p = u \otimes v\). For independent preparations, the relative mean squared error \(\rho\) satisfies \(1 + \rho_{A \otimes B} = (1 + \rho_A)(1 + \rho_B)\), establishing the strict additivity of \(\log(1 + \rho)\).
+$$
+which vanishes if and only if the joint distribution factorizes: $p = u \otimes v$. For independent preparations, the relative mean squared error $\rho$ satisfies $1 + \rho_{A \otimes B} = (1 + \rho_A)(1 + \rho_B)$, establishing the strict additivity of $\log(1 + \rho)$.
 
 ## 00.3d External-input ledger after the two-channel origin
 
@@ -472,13 +472,13 @@ For a minimality claim, fix the task, alternatives, cost and conditions for a ti
 
 Existence, optimality and uniqueness are distinct. If only the observable result must be unique, prove equivalence of all minimizers on the required tests. To claim physical selection, also show that the actual process attains the bound.
 
-### Promotion discipline
+### From a finite result to a physical test
 
-In a typical application the evidence is used in the following order.
-
-```math
-\text{finite support}\rightarrow\text{operator}\rightarrow\text{stationarity or trace theorem}\rightarrow\text{certificate}\rightarrow\text{typed bridge}\rightarrow\text{falsification hook}.
-```
+1. Specify the support, operator and allowed comparisons.
+2. Prove the stationarity or trace statement under these conditions.
+3. Check the same operator on a reproducible example and a control that should fail.
+4. Give the map from the mathematical output to the measured quantity.
+5. State which observation would count against that map.
 
 A finite computation can establish uniqueness on an exhaustively covered finite class. The argument that this is the correct class belongs in the proof.
 
@@ -635,22 +635,22 @@ The entries below reproduce model outputs and proposed comparisons. The input co
 
 ## 00.11 Spectrum before transfer
 
-External observables are usually not the bare static coefficient.  They are the coefficient after a finite spectral transfer:
+A static coefficient alone rarely supplies a prediction. Even for a fixed finite operator, the trace over all modes and the trace over a selected band answer different questions.
 
-```math
-\boxed{
-\text{closed static coefficient}\rightarrow\text{finite spectrum}\rightarrow S_{DE}\text{/heat-trace window}\rightarrow\text{typed transfer}\rightarrow\text{observable comparison protocol}.
-}
-```
+For example, a zero eigenvalue contributes one to the heat trace and nothing to the weighted energy numerator. Removing this mode changes the normalized mean. If the detector sees only positive modes, justify that selection before comparing means.
 
-The allowed order is:
+| Step | What to fix |
+|---|---|
+| Coefficient | Give its definition, units and assumptions. |
+| Spectrum | Name the operator, support, multiplicities and zero modes. |
+| Window | Derive the weights from the proposed $S_{DE}$, heat trace, memory response or finite return. |
+| Transfer | Give the map to the observed quantity, including its calibration. |
+| Test | Reserve independent data and specify the negative controls. |
 
-1. identify the already closed static coefficient;
-2. identify the finite operator and active spectrum;
-3. derive the transfer window from `S_DE`, heat trace, memory pressure, or the sector's finite return spectrum;
-4. declare the typed transfer operator;
-5. test holdouts and negative controls;
-6. integrate the theorem only after the above survives.
+A successful comparison tests the composition under those inputs.
+It cannot identify which intermediate choice was necessary.
+If a coefficient was chosen from the same data,
+report it as a fit.
 
 For the BAO/S_DE example see [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md). Separate the finite window from the survey likelihood.
 
@@ -752,18 +752,18 @@ D0 assumes no external vacuum, no external observer and no background arena. Mot
 
 For a retained/traced split
 
-\[
+$$
 \mathcal H_N=\mathcal H_N^{ret}\oplus\mathcal H_N^{tr},
 \qquad
 P_N+Q_N=I,
-\]
+$$
 
-the trace intensity of a retained state \(\psi\) is
+the trace intensity of a retained state $\psi$ is
 
-\[
+$$
 \langle\psi,F_N\psi\rangle=\|Q_NU_NP_N\psi\|^2,
 \qquad
 F_N=(Q_NU_NP_N)^\dagger(Q_NU_NP_N).
-\]
+$$
 
 This identity quantifies leakage into the complement. A recorded event needs a readable trace, and a later test may require additional memory. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) develops the finite representation. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) considers what survives repeated steps.

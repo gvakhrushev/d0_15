@@ -48,9 +48,9 @@ In the [reduction of §7.7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md
 Eliminating 32 internal equations leaves 42. Any other independent input still needs its own equation. With gain $\Gamma_h$ evaluated at the centre, the required estimates include
 
 $$
-\ell_h=\Gamma_h^{-1}d\mathcal B_h,\qquad A_hR_h=I,\qquad
-\|\ell_h-A_h^*\mathscr E_{42,h}\|_{\max,*}\le Ch+\delta_h,\qquad
-(1+\|R_h\|)(Ch+\delta_h)\longrightarrow0 .
+\begin{aligned}\ell_h&=\Gamma_h^{-1}d\mathcal B_h,\qquad A_hR_h=I,\\
+\|\ell_h-A_h^*\mathscr E_{42,h}\|_{\max,*}&\le Ch+\delta_h,\\
+(1+\|R_h\|)(Ch+\delta_h)&\longrightarrow0 .\end{aligned}
 $$
 
 $R_h$ lifts variations. Its norm matters because an error small on one set of probes can become large on the physical ones. The gain divides the derivative. Differentiating the rescaled value $\mathcal B_h/\Gamma_h$ would generally add a term.

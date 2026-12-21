@@ -5,7 +5,7 @@ from urllib.parse import unquote, urlsplit
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = ("glued_headings", "tables", "fences", "footnotes_in_code",
+CATEGORIES = ("glued_headings", "tables", "fences", "math", "footnotes_in_code",
               "certificates", "selector_identifiers", "footnotes", "links")
 
 
@@ -143,11 +143,36 @@ def references(path, lines, skip, issues):
         issues['footnotes'].append(f'unused {name} at {definitions[name]}')
 
 
+def math_issues(lines, fenced):
+    """Check dollar pairs in prose. Treat fenced examples and inline code as opaque."""
+    block = None
+    for number, line in enumerate(lines, 1):
+        if number in fenced:
+            continue
+        text = re.sub(r'`+[^`]*`+', 'code', line).strip()
+        text = text.replace(r'\$', '')
+        if block is not None:
+            if text.endswith('$$'):
+                block = None
+            elif text.startswith('#') or '$' in text:
+                yield f'unclosed display at {block}'
+                block = None
+            continue
+        if text.startswith('$$'):
+            if text == '$$' or not text.endswith('$$'):
+                block = number
+        elif text.count('$') % 2:
+            yield f'unpaired inline dollar at {number}'
+    if block is not None:
+        yield f'unclosed display at {block}'
+
+
 def audit_book(path, certificate_dir):
     issues = {category: [] for category in CATEGORIES}
     text = path.read_text(encoding='utf-8')
     lines = text.splitlines()
     code_lines, unclosed = fenced_lines(lines)
+    issues["math"].extend(math_issues(lines, code_lines))
     if unclosed is not None:
         issues['fences'].append(unclosed)
     for number, line in enumerate(lines, 1):

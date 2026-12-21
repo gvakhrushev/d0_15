@@ -735,25 +735,25 @@ the previous `TypedRepresentationFunctor.degreeOp`
 (`D0-INTRINSIC-DEGREE-FIBRE-FRAME-001`).  Moreover its three lines are
 recovered without chosen eigenvectors by the Lagrange projectors
 
-\[
+$$
 P_{24}=\frac{(D-22I)(D-20I)}8,\quad
 P_{22}=-\frac{(D-24I)(D-20I)}4,\quad
 P_{20}=\frac{(D-24I)(D-22I)}8.
-\]
+$$
 
 Lean verifies that these projectors are pairwise orthogonal, sum to $I$, reconstruct $D$ and force commuting operators to be diagonal in this frame. The terminal $Q_8$ data supply ranks $(1,4,3)$. Without a map from the graph to that carrier, different assignments of these ranks are possible. Gradings of signatures $(3,0)$ and $(2,1)$ both commute with $D$ and its projectors.
 
 The same projectors give a quotient without a chosen vertex per zone (`D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`). Let $C$ lift zone values to constant values on the corresponding fibres and let $R$ average over those fibres. Then
 
-\[
+$$
 RC=I_3,\qquad CR=P_{\rm Reynolds}.
-\]
+$$
 
 Invariant rational vertex functions are exactly $\mathbb Q[\deg]$, by interpolation on the three degrees. Compression $R(-)C$ recovers adjacency, degree, transport and the normalized Laplacian. The latter splits as
 
-\[
+$$
 L_{\rm full}=(I-CR)+C\,L_{\rm quot}\,R.
-\]
+$$
 
 This identifies the quotient and its inclusion. A physical generation assignment still requires the cross-carrier map.
 
@@ -820,7 +820,7 @@ Adding spin and choosing separate or simultaneous symmetry gives the two project
 ## 04.15 Mesons and the chiral transfer
 
 The wall model of §04.4.2 uses a generation-blind lower Hodge value of 400. For the proposed transfer, put all four terms on $\mathrm{Fin}\ E\times\mathrm{Fin}\ Gen$ before adding them.
-\[
+$$
 \mathcal{C}_{\chi FV}^{D0}
 =
 \Pi_M
@@ -834,7 +834,7 @@ The wall model of §04.4.2 uses a generation-blind lower Hodge value of 400. For
 \operatorname{liftEdge}(V_{sp}^\dagger V_{sp})
 \Bigr)
 \Pi_M
-\]
+$$
 
 Here $\operatorname{liftEdge}(A)=A\otimes I_{\rm Gen}$ and $\operatorname{liftGen}(B)=I_E\otimes B$. Each defect square is positive semidefinite. If $L_M$ is positive semidefinite and $\Pi_M$ an orthogonal projector, the compression is positive semidefinite too. `D0.Matter.MesonDefectTransferOrigin` verifies idempotence of the finite mask, the form of the lifted sum and nonnegative column responses. The proposed $K_0$ labels are open (`D0-MESON-K0-001`). A support value of 400 alone gives no pion, kaon or rho mass.
 
@@ -1057,25 +1057,25 @@ python3 -B 04_CERTIFICATES/vp_nuclear_shell_contact_src.py --mode nature2026_sou
 ### 04.CVFT.Gauge-boundary commutator obstruction
 
 For $Q_N=I-P_N$ and an abelian generator commuting with $P_N$, $Q_Ng_{U(1)}P_N=0$. For a general update,
-\[
+$$
 \langle\psi,F_N\psi\rangle
 =
 \|Q_NU_NP_N\psi\|^2.
-\]
+$$
 The internal lower-bound target is
-\[
+$$
 \langle\psi_{color},F_N\psi_{color}\rangle\ge m_{gap}^2\|\psi_{color}\|^2.
-\]
+$$
 Noncommutation alone cannot provide this bound. It requires a positive least singular value of the leakage map restricted to the proposed colour space. Even then one needs a theorem relating the bound to stable poles and its behaviour under refinement to compare with confinement.
 
 ### 04.CVFT.Edge-sector electromagnetic coefficient target
 
 The finite model takes $F_E=\varphi^{-2}I_{359}-\varphi^{-5}|\omega_0\rangle\langle\omega_0|$ for a unit seam vector. Since its spectrum lies in $[0,1]$, set $S=\sqrt{F_E}$ and $C=\sqrt{I-F_E}$. The unitary block rotation with diagonal $C$ and off-diagonals $-S,S$ gives, on the first summand,
-\[
+$$
 F_E=P_EU_E^\dagger Q_EU_EP_E,
 \qquad
 \operatorname{Tr}(F_E)=\frac{359}{\varphi^2}-\varphi^{-5}.
-\]
+$$
 This [dilation](../04_CERTIFICATES/vp_edge_alpha_trace_constructive.py) realizes the assigned spectrum. The [zeta identity](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean) counts 358 bulk entries and one corrected entry. The physical origin of the seam remains a separate question. The companion cover of §04.8 also needs an embedding into physical edge dynamics. Its seven coordinates are auxiliary. See `D0-EDGE-ALPHA-001` and `D0-EDGE-002`.
 
 ## Apparatus — sources & open obligations

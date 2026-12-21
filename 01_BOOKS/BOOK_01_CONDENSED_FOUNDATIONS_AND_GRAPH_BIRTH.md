@@ -160,23 +160,23 @@ We next construct one such implementation.
 
 A finite registration is a readable record of an outcome. In the binary model, successive refinements supply longer prefixes.
 
-The diagram is a construction order. Branch weights, role inventory and graph realization have separate hypotheses.
+The construction has three stages. Each introduces assumptions that need checking in a physical application.
 
-\[
-\text{verification task}\leadsto
-S_{D0}^{\varphi}\leadsto
-\mathcal M^{D0}\subset\mathcal M\leadsto
-(\mathcal H_N,\mathcal D_N,R_N)\leadsto
-x^2=x+1\leadsto
-\delta_0\leadsto
-\{A,B,C,D\}\times\{\pm\}\simeq
-\Omega_8\hookrightarrow
-V_9\hookrightarrow
-K(9,11,13).
-\]
+| Stage | Construction | What to check |
+|---|---|---|
+| Verification | Put the test object $S_{D0}^{\varphi}$ in the selected class $\mathcal M^{D0}\subset\mathcal M$. | Which differences can both readers test? |
+| Response | Choose $(\mathcal H_N,\mathcal D_N,R_N)$ and impose the balance law. | For the reciprocal variable $x$ the positive solution of $x^2=x+1$ fixes the half-gap $\delta_0$. Why this law? |
+| Scene | Add signs to four roles, then extend the resulting eight labels to a part of size nine. | What fixes the witness, the two further sizes and the incidences? |
 
-The feedback-return object is derived, not primitive, and it is kept distinct
-from the positive response operator `R_N = D_N^dagger D_N`:
+With the choices in §§01.7 and 01.22 the carriers are
+
+$$
+\{A,B,C,D\}\times\{\pm\}\simeq\Omega_8
+\hookrightarrow V_9\hookrightarrow V(K(9,11,13)).
+$$
+
+The positive response operator is $R_N=D_N^\dagger D_N$.
+A second operator measures how much of an input enters the complement in one tick.
 
 ```text
 F_N = P_N U_N^dagger Q_N U_N P_N
@@ -190,17 +190,17 @@ One magnitude available before calibration is the length of the canonical code i
 
 Definition (F_0, owned here). For a state X with minimal code `D_min(X)`,
 
-\[
+$$
 F_0(X) := |D_{\min}(X)|.
-\]
+$$
 
 This is a size in symbols [^b01-14]. It can depend on the encoding even for identical records. A physical mass interpretation needs a separate invariant and calibration.
 
 Suppose the canonical pairing of `X` and `Y` is an admissible description of their composite. Prefixing the first code with its length gives
 
-\[
+$$
 F_0(X\oplus Y)\le F_0(X)+F_0(Y)+|\mathrm{EncLen}(F_0(X))|,
-\]
+$$
 
 where `EncLen` is the length code [^b01-15]. For a logarithmic prefix this bounds the overhead of this particular code [^b01-16]. A joint description can be much shorter if the parts share information. The inequality alone gives no binding energy.
 
@@ -222,15 +222,15 @@ This fixes the inputs of the binary model. It leaves the operations on those inp
 
 For example, consider an extra term [^b01-19].
 
-\[
+$$
 P(S,T)=S\oplus T\oplus G(S,T).
-\]
+$$
 
 On integer records take `G(S,T) = ST`. This is a finite symmetric rule with no adjustable constant. To exclude it one needs a further property, such as additivity of the mediator on pairs. In a scalar linear representation one may then write
 
-\[
+$$
 P(S,T)=aS\oplus bT.
-\]
+$$
 
 Symmetry on all pairs gives `a=b` by evaluating at `(1,0)` and `(0,1)`. Unit normalization `P(1,0)=1` fixes the common value [^b01-20]. These hypotheses specify the linear model used here.
 
@@ -245,24 +245,24 @@ The no-monopoly task requires two separately addressable checking lines. Its det
 
 D0 writes this as a detector/object exchange:
 
-\[
+$$
 D\otimes O\longrightarrow O\oplus\mathfrak q.
-\]
+$$
 
 Here `D` denotes the detector role, `O` the object and `𝔮` a finite record available after the comparison.
 
 For the subset of interactions designated as successful registrations we require
 
-\[
+$$
 \text{interaction}\Rightarrow\text{information},\qquad
 \text{information}\Rightarrow\text{detector/register}.
-\]
+$$
 
 The converse guardrail is equally important. D0 does not allow a bare information line to count as physics:
 
-\[
+$$
 \text{information line}\not\Rightarrow\text{physics}.
-\]
+$$
 
 Physics begins only when the information line enters a finite detector/register relation and admits a positive response functional.
 
@@ -270,46 +270,46 @@ Physics begins only when the information line enters a finite detector/register 
 
 The support of the first detector is an inverse system of finite address words. Let
 
-\[
+$$
 S_n=\{A,B\}^n,
-\]
+$$
 
 with projection maps that erase the final letter,
 
-\[
+$$
 \pi_{n+1,n}:S_{n+1}\to S_n.
-\]
+$$
 
 The profinite support is
 
-\[
+$$
 S_{D0}=\varprojlim_n S_n=\{A,B\}^{\mathbb N}.
-\]
+$$
 
 D0 does not use the ambient condensed mapping space without restriction. The physical subfunctor is the D0-admissible one:
 
-\[
+$$
 \mathcal M^{D0}(S_{D0}^{\varphi})\subset \mathcal M(S_{D0}).
-\]
+$$
 
 A morphism is D0-admissible only if it is visible through finite stages, has a halt quotient, produces a positive quadratic response, respects direct/return asymmetry, and does not introduce a second hidden calibration section.
 
 The weighted detector path object is
 
-\[
+$$
 \boxed{ S_{D0}^{\varphi}=(S_{D0},\mu_{\varphi}) }
-\]
+$$
 
 where cylinder weights are
 
-\[
+$$
 \mu_{\varphi}([w])=\prod_{i=1}^{|w|}\mu(w_i),\qquad
 \mu(A)=p,
 \qquad
 \mu(B)=p^2,
 \qquad
 p+p^2=1.
-\]
+$$
 
 For this model, summing over both extensions of a word preserves its weight. This follows from `p + p² = 1`. A particular detector can stop even when the tower admits further extensions.
 
@@ -334,27 +334,27 @@ The proof uses all finite projections [^b01-21]. Finitely many replay examples c
 
 The previous paragraph gives the support.  The present paragraph fixes the category-level meaning.  Let `\mathsf{ProfFin}` denote the test category of finite sets and profinite limits with continuous maps, equipped with the usual finite-cover topology.  D0 uses the condensed representative
 
-\[
+$$
 \underline S_{D0}:\mathsf{ProfFin}^{op}\to\mathsf{Set},
 \qquad
 T\mapsto\operatorname{Hom}_{\mathrm{cont}}(T,S_{D0}).
-\]
+$$
 
 At finite stage `N`, every admissible section must factor through a clopen quotient:
 
-\[
+$$
 T\times S_{D0}\longrightarrow T\times S_N\longrightarrow V_N,
-\]
+$$
 
 where `V_N` is a finite readout object or a finite-dimensional vector space assigned to the detector stage.  The full ambient condensed mapping object is too large because it contains maps with no finite halt, no positive response, and no stable terminal quotient.
 
 D0 therefore uses the subfunctor
 
-\[
+$$
 \underline{\mathrm{Obs}}^{D0}(S_{D0}^{\varphi})(T)
 \subset
 \underline{\mathrm{Obs}}(S_{D0})(T)
-\]
+$$
 
 whose sections are exactly those satisfying the following descent obligations:
 
@@ -397,13 +397,13 @@ The last two arrows require a representation. A continuum metric further needs a
 
 Let `T_φ` and `T_ψ` represent the two branches. At finite stages require
 
-\[
+$$
 P_{N+1,N}T_{\bullet,N+1}=T_{\bullet,N}P_{N+1,N},
-\]
+$$
 
 where `P_{N+1,N}:\mathcal H_{N+1}\to\mathcal H_N` is induced by the projection of address words.  Thus the four operators
 
-\[
+$$
 A_\Sigma=T_\varphi+T_\psi,
 \quad
 B_N=T_\varphi T_\psi,
@@ -411,7 +411,7 @@ B_N=T_\varphi T_\psi,
 C_+=T_\varphi^2-T_\varphi,
 \quad
 D_-=T_\psi^2-T_\psi
-\]
+$$
 
 commute with the same projections by substitution. Identifying these four expressions with physically necessary terminal operations requires a test for each.
 
@@ -419,47 +419,47 @@ commute with the same projections by substitution. Identifying these four expres
 
 At finite stage `N` the detector has the finite support
 
-\[
+$$
 S_N=\{A,B\}^N
-\]
+$$
 
 and finite-dimensional state space
 
-\[
+$$
 \mathcal H_N=\mathbb C^{S_N}.
-\]
+$$
 
 A detector amplitude map is a finite operator
 
-\[
+$$
 \mathcal D_N:\mathcal H_N\to \mathcal H_N,
-\]
+$$
 
 with positive response
 
-\[
+$$
 R_N=\mathcal D_N^\dagger\mathcal D_N.
-\]
+$$
 
 For a nonzero detector and an exhaustive orthogonal family of event projections `Π_a` the probabilities are
 
-\[
+$$
 P_N(a)=\frac{\operatorname{Tr}(\Pi_aR_N)}{\operatorname{Tr}(R_N)}.
-\]
+$$
 
 For an amplitude vector with squared moduli equal to the cylinder weights, dephasing in the word basis gives the diagonal state below. Readout probabilities use the separately specified response.
 
-\[
+$$
 \rho_N=|\psi_N\rangle\langle\psi_N|,
-\]
+$$
 
-\[
+$$
 \Delta(\rho_N)=\operatorname{diag}(\mu_\varphi([w])),
-\]
+$$
 
-\[
+$$
 P_N(a)=\operatorname{Tr}(\Pi_aR_N)/\operatorname{Tr}(R_N).
-\]
+$$
 
 Here `Δ` denotes dephasing. It is distinct from the comparison bit in §01.1. A halt quotient specifies when further admissible refinement leaves a completed event unchanged.
 
@@ -852,25 +852,25 @@ The pair `\varphi,\psi` gives a scalar presentation of the quadratic relation, b
 
 Let `T_\varphi` and `T_\psi` denote the two conjugate branch operators acting on the finite two-branch comparison module.  The four `A,B,C,D` roles are:
 
-\[
+$$
 A_\Sigma:\quad T_\varphi+T_\psi=I,
-\]
+$$
 
-\[
+$$
 B_N:\quad T_\varphi T_\psi=-I,
-\]
+$$
 
-\[
+$$
 C_+:\quad T_\varphi^2=T_\varphi+I,
-\]
+$$
 
-\[
+$$
 D_-:\quad T_\psi^2=T_\psi+I.
-\]
+$$
 
 They reduce on scalar representatives to
 
-\[
+$$
 A:\ \varphi+\psi=1,
 \qquad
 B:\ \varphi\psi=-1,
@@ -878,7 +878,7 @@ B:\ \varphi\psi=-1,
 C:\ \varphi^2=\varphi+1,
 \qquad
 D:\ \psi^2=\psi+1.
-\]
+$$
 
 The four labels identify what each relation checks.
 
@@ -894,10 +894,10 @@ The first equation gives `T_ψ=I−T_φ`. Substituting in the second gives the f
 **Example.** With a unit sum and the measured half-gap
 `δ₀`, both branch weights can be reconstructed.
 
-\[
+$$
 p_+=\frac12+\delta_0,\qquad
 p_-=\frac12-\delta_0.
-\]
+$$
 
 Their difference is `2δ₀`. A detector reporting only
 the total mass 1 loses the asymmetry. A detector
@@ -917,9 +917,9 @@ for the return, exactly as in §01.6.
 
 The dimension-graded quantum follows from the same centered split:
 
-\[
+$$
 Q(D)=2\delta_0\varphi^{D-1}=\varphi^{D-4}.
-\]
+$$
 
 This is the active `\varphi`-ladder relation used downstream.
 
@@ -927,22 +927,22 @@ This is the active `\varphi`-ladder relation used downstream.
 
 The physical two-port detector gives a terminal representation of the same four-role cycle.  For two inputs and two outputs there are four terminal registration roles:
 
-\[
+$$
 A=(3,3),\qquad
 B=(4,4),\qquad
 C=(3,4),\qquad
 D=(4,3).
-\]
+$$
 
 Two coincident and two separated outcomes give four ordered labels. Adding a sign produces
 
-\[
+$$
 \Omega_8=\{A,B,C,D\}\times\{+,-\}.
-\]
+$$
 
 The associated role representatives are recorded as
 
-\[
+$$
 U_A=Id,
 \qquad
 U_B=I,
@@ -950,7 +950,7 @@ U_B=I,
 U_C=J,
 \qquad
 U_D=K.
-\]
+$$
 
 The detector closure is therefore not `8` as a graph vertex count.  It is a closed signed terminal role cycle.  The graph begins only after this cycle is lifted.
 
@@ -958,9 +958,9 @@ The detector closure is therefore not `8` as a graph vertex count.  It is a clos
 
 Give the eight signed terminal labels the quaternion multiplication table by the correspondence
 
-\[
+$$
 A\mapsto 1,\qquad B\mapsto i,\qquad C\mapsto j,\qquad D\mapsto k,
-\]
+$$
 
 extending it by signs [^b01-30]. This identifies the resulting group with `Q₈`.
 
@@ -1000,9 +1000,9 @@ For example, `ij=k` while `ji=−k`. The sign records the difference of these tw
 
 Under the unit-quaternion double cover of spatial rotations, a lifted half-turn squares to `−1`. Along the same lifted path,
 
-\[
+$$
 q(2\pi)=-1,\qquad q(4\pi)=1.
-\]
+$$
 
 This is a rotation statement [^b01-32]. Particle exchange statistics need a separate argument. [Omega8Center](../03_FORMALIZATION/D0/Foundation/Omega8Center.lean) checks the centre and commutator facts (`D0-OMEGA8-CENTER-001`, `vp_omega8_center_collapse.py`). For the Frattini equality, intersect the three maximal cyclic subgroups of order four.
 
@@ -1042,69 +1042,69 @@ A=(3,3),\qquad B=(4,4),\qquad C=(3,4),\qquad D=(4,3).
 
 To record a separate halt state, extend the signed set by a point.
 
-\[
+$$
 V_9=\Omega_8\sqcup\{\omega_0\}.
-\]
+$$
 
 Thus
 
-\[
+$$
 8\quad\text{belongs to detector closure},
-\]
+$$
 
 while
 
-\[
+$$
 9\quad\text{belongs to construction of the finite incidence graph}.
-\]
+$$
 
 The following consistency check encodes the proposed capacities.
 
-\[
+$$
 J_{scene}=(\Omega-8)^2+(n_1-\Omega-1)^2+(n_2-n_1-2)^2+(n_3-n_2-2)^2+J_{coup}.
-\]
+$$
 
 with admissible order constraint
 
-\[
+$$
 0<\Omega<n_1<n_2<n_3,
-\]
+$$
 
 If `J_coup` is nonnegative and vanishes at the proposed tuple, the sum of squares has the unique zero
 
-\[
+$$
 (\Omega,n_1,n_2,n_3)=(8,9,11,13).
-\]
+$$
 
 Each square specifies the required value or difference. The minimum checks consistency of the inputs 8, 1, 2, 2. See §01.7 for the signed roles and §§01.20–22 for the proposed capacity rule. `D0-SCENE-002` is a historical label.
 
 With the additional complete tripartite incidence rule, the construction is
 
-\[
+$$
 \Omega_8\rightarrow (V_9,V_{11},V_{13})\rightarrow K(9,11,13).
-\]
+$$
 
 For the selected scene,
 
-\[
+$$
 |V|=33,
 \qquad
 |E|=9\cdot11+9\cdot13+11\cdot13=359,
 \qquad
 |T|=9\cdot11\cdot13=1287.
-\]
+$$
 
 The graph invariants used downstream include
 
-\[
+$$
 |V|=33,\qquad rank(A)=3,\qquad nullity(A)=30,\qquad \gamma=10,
-\]
+$$
 
 and the shell degrees
 
-\[
+$$
 d_9=24,\qquad d_{11}=22,\qquad d_{13}=20.
-\]
+$$
 
 BOOK_01 stops at construction of the finite incidence graph. The action, boundary, matter, gravity and cosmology books may use this scene, but they may not refit it.
 
@@ -1114,93 +1114,93 @@ There are now two non-circular reverse readings of the already-constructed
 scene.  The first fixes an ordered representative of the canonical
 complete-tripartite class,
 
-\[
+$$
 K(p+1,q+1,r+1),\qquad p\le q\le r.
-\]
+$$
 
 The pair of intrinsic coordinates
 
-\[
+$$
 |V|=33,\qquad
 \beta_2=\dim_{\mathbb Q}\ker\partial_2=960
-\]
+$$
 
 has exactly one preimage:
 
-\[
+$$
 (p,q,r)=(8,10,12),
 \qquad
 (|V_1|,|V_2|,|V_3|)=(9,11,13).
-\]
+$$
 
 The second coordinate is the Betti number of the actual generic boundary
 matrix, not an inserted arithmetic proxy: the constructive homology theorem
-proves \(\beta_2=pqr\).  The resulting predicate is therefore genuinely
+proves $\beta_2=pqr$.  The resulting predicate is therefore genuinely
 `M1Forced` in this candidate class
 (`D0-M1-HOMOLOGICAL-SCENE-READING-001`, Lean
 `D0.Synthesis.M1HomologicalSceneReading.homological_scene_m1_forced`).
 Both observations are load-bearing.  The vertex count alone also admits
-\((7,10,13)\), while \(\beta_2=960\) alone also admits \((8,8,15)\).
+$(7,10,13)$, while $\beta_2=960$ alone also admits $(8,8,15)$.
 
 The stronger form removes the order from the conclusion and removes the
 separately supplied vertex coordinate.  Use the spectrum of the one actual
 operator
 
-\[
+$$
 \Delta_2=\partial_2^{\mathsf T}\partial_2
-\]
+$$
 
 on top chains, and write
 
-\[
+$$
 D=\dim C_2,\qquad
 H=\dim\ker\Delta_2,\qquad
 M_2=\sum_{\lambda\in\operatorname{spec}(\Delta_2)}
        \operatorname{mult}(\lambda)\lambda^2 .
-\]
+$$
 
 The proved complete tensor eigenbasis gives, for zone sizes
-\(a=p+1,b=q+1,c=r+1\),
+$a=p+1,b=q+1,c=r+1$,
 
-\[
+$$
 D=abc,\qquad
 H=(a-1)(b-1)(c-1),\qquad
 M_2=D(a+b+c+6).
-\]
+$$
 
 Consequently the spectrum recovers all three elementary scene counts:
 
-\[
+$$
 T=D,\qquad
 V={M_2\over D}-6,\qquad
 E=T+V-1-H.
-\]
+$$
 
 Equivalently, it recovers the root multiset of
 
-\[
+$$
 x^3-Vx^2+Ex-T.
-\]
+$$
 
 For the source spectrum
 
-\[
+$$
 (D,H,M_2)=(1287,960,50193)
-\]
+$$
 
 this gives
 
-\[
+$$
 (V,E,T)=(33,359,1287),\qquad
 x^3-33x^2+359x-1287=(x-9)(x-11)(x-13),
-\]
+$$
 
 and Lean proves directly that every canonical tripartite preimage has the
 unordered zone multiset
 
-\[
+$$
 \{a,b,c\}=\{9,11,13\}.
-\]
+$$
 
 No ordering hypothesis and no numerical search bound occurs in this
 statement
@@ -1208,108 +1208,108 @@ statement
 `D0.Synthesis.TopHodgeSpectralSceneReconstruction.reconstruct_scene_unordered_from_topHodge_spectral_data`).
 The inverse statement is now generic, not only a classification of the source
 numbers.  For any two positive complete-tripartite scenes, equality of their
-actual triples \((D,H,M_2)\) forces equality of the unordered multisets of zone
+actual triples $(D,H,M_2)$ forces equality of the unordered multisets of zone
 sizes.  Lean constructs the common monic Vieta polynomial and identifies its
 actual root multiset with the three sizes, so no distinctness, ordering or
 finite search is hidden in the proof
 (`D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001`).  Permuting the zones proves
 that their displayed order is unrecoverable, while separate positive
-counterexamples show that deleting any one of \(D,H,M_2\) destroys the
+counterexamples show that deleting any one of $D,H,M_2$ destroys the
 generic conclusion.
 The harmonic coordinate is genuinely necessary:
-\(K(2,6,6)\) and \(K(3,3,8)\) have the same \(D=72\) and
-\(M_2=1440\), but \(H=25\) and \(H=28\), respectively.
+$K(2,6,6)$ and $K(3,3,8)$ have the same $D=72$ and
+$M_2=1440$, but $H=25$ and $H=28$, respectively.
 
 The same spectral triple also determines the normalized dynamics on the
 three quotient cells.  For a positive complete-tripartite scene write
 
-\[
+$$
 V=a+b+c,\qquad E=ab+ac+bc,\qquad T=abc
-\]
+$$
 
-and let \(L=I-M\), where \(M\) is the row-normalized equitable quotient.
-Direct computation of the actual \(3\times3\) determinant gives the generic
+and let $L=I-M$, where $M$ is the row-normalized equitable quotient.
+Direct computation of the actual $3\times3$ determinant gives the generic
 identity
 
-\[
+$$
 \det(xI-L)
   =x\left(x^2-3x+\frac{2VE}{VE-T}\right),
 \qquad
 VE-T=(a+b)(a+c)(b+c)>0.
-\]
+$$
 
-Since the top-Hodge data recover \(V,E,T\), they therefore recover the whole
+Since the top-Hodge data recover $V,E,T$, they therefore recover the whole
 active characteristic polynomial, not just the scene cardinalities.  For
-\((D,H,M_2)=(1287,960,50193)\) the active product is
+$(D,H,M_2)=(1287,960,50193)$ the active product is
 
-\[
+$$
 \frac{2VE}{VE-T}=\frac{359}{160},
-\]
+$$
 
 so the active factor is exactly
 
-\[
+$$
 x^2-3x+\frac{359}{160},
-\]
+$$
 
-the characteristic polynomial of the owned two-mode \(S_{DE}\) transfer
+the characteristic polynomial of the owned two-mode $S_{DE}$ transfer
 (`D0-TOP-HODGE-NORMALIZED-QUOTIENT-SPECTRUM-001`).  This implication is
 operator-level: Lean proves the determinant of the generic normalized
 quotient and then composes it with the actual top-Hodge reconstruction.
 The previous control pair remains destructive at this stronger level:
-\(K(2,6,6)\) and \(K(3,3,8)\) have active products \(35/16\) and \(266/121\).
-Thus omitting \(H\) changes the dynamics even when \(D\) and \(M_2\) agree.
+$K(2,6,6)$ and $K(3,3,8)$ have active products $35/16$ and $266/121$.
+Thus omitting $H$ changes the dynamics even when $D$ and $M_2$ agree.
 
 There is a deeper cross-dimensional product law.  Put
 
-\[
+$$
 d_a=b+c,\qquad d_b=a+c,\qquad d_c=a+b,\qquad
 S=ad_a+bd_b+cd_c=2E
-\]
+$$
 
-and let \(\delta\) be the second characteristic coefficient of \(L\), hence
+and let $\delta$ be the second characteristic coefficient of $L$, hence
 the product of its two nonzero eigenvalues.  The complete top-Hodge
 eigenbasis splits its positive pseudodeterminant into a low factor and
 
-\[
+$$
 K_{\rm high}
   =(a+b+c)d_a^{a-1}d_b^{b-1}d_c^{c-1}.
-\]
+$$
 
 Lean proves the exact restoration identity
 
-\[
+$$
 K_{\rm high}
  =\delta\,\frac{d_a^a d_b^b d_c^c}{S},
-\]
+$$
 
 and consequently
 
-\[
+$$
 \operatorname{pdet}^{+}(\Delta_2)
  =K_{\rm low}\,
    \delta\,\frac{d_a^a d_b^b d_c^c}{S}
-\]
+$$
 
 from the actual complete eigenbasis
 (`D0-TOP-HODGE-KIRCHHOFF-STATIONARY-BRIDGE-001`).  Thus the upper-Hodge
 spectral volume and the normalized active relaxation are two normalizations
 of one finite invariant; the stationary mass and literal degree volume carry
-the scale discarded by \(M\).  The control \(K(1,1,1)\) versus \(K(2,2,2)\)
-keeps the same \(\delta=9/4\) but changes \(K_{\rm high}\) from \(3\) to
-\(384\), proving those restoration factors necessary.
+the scale discarded by $M$.  The control $K(1,1,1)$ versus $K(2,2,2)$
+keeps the same $\delta=9/4$ but changes $K_{\rm high}$ from $3$ to
+$384$, proving those restoration factors necessary.
 
 The operator half of the classical Matrix-Tree reading is now internal.
-Starting from the actual `SimpleGraph` \(K(a,b,c)\), Lean forms its literal
+Starting from the actual `SimpleGraph` $K(a,b,c)$, Lean forms its literal
 graph Laplacian, deletes one vertex, and proves
 
-\[
+$$
 \det\widehat L_{K(a,b,c)}
   =(a+b+c)d_a^{a-1}d_b^{b-1}d_c^{c-1}
   =K_{\rm high}
-\]
+$$
 
-by a diagonal-plus-rank-three factorization and a \(3\times3\) determinant
+by a diagonal-plus-rank-three factorization and a $3\times3$ determinant
 compression
 (`D0-COMPLETE-TRIPARTITE-LAPLACIAN-COFACTOR-BRIDGE-001`).  What remains is
 now exactly combinatorial: the current Lean dependency graph still contains
@@ -1366,34 +1366,34 @@ A retained address can change the allowed swaps. The physical preparation
 must establish which addresses are available.
 
 The quotient itself is now reconstructed with the same intrinsic discipline.
-The three Lagrange projectors of the literal \(33\times33\) degree operator
-recover the degree fibres and their masses \(9,11,13\).  Their diagonal
-indicator \(C:\mathbb Q^3\to\mathbb Q^{33}\) and orbit-average restriction
-\(R:\mathbb Q^{33}\to\mathbb Q^3\) choose no representative vertex and obey
+The three Lagrange projectors of the literal $33\times33$ degree operator
+recover the degree fibres and their masses $9,11,13$.  Their diagonal
+indicator $C:\mathbb Q^3\to\mathbb Q^{33}$ and orbit-average restriction
+$R:\mathbb Q^{33}\to\mathbb Q^3$ choose no representative vertex and obey
 
-\[
+$$
 RC=I_3,\qquad CR=P_{\rm Reynolds}.
-\]
+$$
 
-Compression by \(R(-)C\) recovers the already-owned quotient adjacency,
+Compression by $R(-)C$ recovers the already-owned quotient adjacency,
 degree, random walk and normalized Laplacian.  At full-scene level,
 
-\[
+$$
 L_{\rm full}=(I-CR)+C\,L_{\rm quot}\,R,
-\]
+$$
 
-and \(I-CR\) is an exact two-sided eigenvalue-one block
+and $I-CR$ is an exact two-sided eigenvalue-one block
 (`D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`).  Combining this with the
 stationary/active quotient split gives three pairwise-annihilating projectors
-of traces \(30,1,2\) and the exact operator factorization
+of traces $30,1,2$ and the exact operator factorization
 
-\[
+$$
 \mathbb Q^{33}=A_{30}\oplus S_1\oplus D_2,\qquad
 L_{\rm full}\simeq I_{30}\oplus 0\oplus T_{S_{DE}}.
-\]
+$$
 
 Here the active embedding and retraction are explicit and the top-Hodge data
-force the active coefficient \(359/160\)
+force the active coefficient $359/160$
 (`D0-AUTOMORPHISM-HODGE-SDE-DECOMPOSITION-001`).  The three summands and the
 active similarity class are canonical; a basis on the active plane and
 physical names for the degree fibres are not.
@@ -1401,101 +1401,101 @@ physical names for the degree fibres are not.
 There is also a sharp orientation boundary.  Within-zone relabelings act on
 the actual integral top-homology lattice
 
-\[
+$$
 H_2\!\left(K(9,11,13);\mathbb Z\right)\cong\mathbb Z^{960}
-\]
+$$
 
 by pullback of 2-chains.  In the explicit octahedral basis the action matrix is
 the triple Kronecker product of the three augmentation-zero permutation
 actions.  Its determinant is
 
-\[
+$$
 \det(A)^{10\cdot12}\,
 \det(B)^{8\cdot12}\,
 \det(C)^{8\cdot10}=+1
-\]
+$$
 
-for every \((A,B,C)\in S_9\times S_{11}\times S_{13}\): each reduced integral
-determinant is \(\pm1\), while all three exponents are even
+for every $(A,B,C)\in S_9\times S_{11}\times S_{13}$: each reduced integral
+determinant is $\pm1$, while all three exponents are even
 (`D0-SCENE-TOP-HOMOLOGY-ORIENTATION-TRIVIAL-001`, Lean
 `D0.Topology.SceneTopHomologyOrientation.scene_topHomologyAction_det_one`).
-The determinant line of \(H_2\) is therefore trivial; it cannot be a hidden
+The determinant line of $H_2$ is therefore trivial; it cannot be a hidden
 source of the D0 orientation bit.  This is not true for every tripartite
-complex: the formal negative control \(K(2,2,2)\) has a one-zone swap acting
-with determinant \(-1\).  The no-go is specific to the parity of
-\((8,10,12)\), not an artefact of the construction.
+complex: the formal negative control $K(2,2,2)$ has a one-zone swap acting
+with determinant $-1$.  The no-go is specific to the parity of
+$(8,10,12)$, not an artefact of the construction.
 
 ### 01.8.2 Scene-free class selection by comparison statistics
 
 `D0-SCENE-FREE-PARTITION-SELECTOR-001` selects sizes from comparison statistics. Given 33 equiprobable alternatives with pair coincidence `P₂ = 371/1089`, there are 17 partitions satisfying the sum-of-squares constraint. The cubic coincidence probability has its unique minimum at
-\[
+$$
 (n_1, n_2, n_3) = (9, 11, 13),\qquad P_3 = \frac{4257}{35937} = \frac{43}{363}.
-\]
-The next smallest sum of cubes is 4617 (for \((1, 8, 9, 15)\)), or 4797 for partitions with all parts \(\ge 2\). Furthermore, this is proved for the infinite family: for any \(m \ge 9\), on partitions of \(3m\) with sum of squares \(3m^2 + 8\), the unique minimizer of the sum of cubes is \((m-2, m, m+2)\).
+$$
+The next smallest sum of cubes is 4617 (for $(1, 8, 9, 15)$), or 4797 for partitions with all parts $\ge 2$. Furthermore, this is proved for the infinite family: for any $m \ge 9$, on partitions of $3m$ with sum of squares $3m^2 + 8$, the unique minimizer of the sum of cubes is $(m-2, m, m+2)$.
 
-In `D0-COMPOSITIONAL-U-STATISTICS-VARIANCE-001`, this cubic selection criterion is given an operational origin: an unbiased U-statistic estimator \(\hat U_2\) of \(P_2\) from \(L\) independent preparations has exact sample variance
-\[
+In `D0-COMPOSITIONAL-U-STATISTICS-VARIANCE-001`, this cubic selection criterion is given an operational origin: an unbiased U-statistic estimator $\hat U_2$ of $P_2$ from $L$ independent preparations has exact sample variance
+$$
 \operatorname{Var}(\hat U_2) = \frac{2}{L(L-1)}P_2(1 - P_2) + \frac{4(L-2)}{L(L-1)}(P_3 - P_2^2).
-\]
+$$
 For `L ≥ 3` the coefficient of `P₃` is positive, so minimizing this variance at fixed `P₂` is equivalent to minimizing `P₃`. At `L=2` all candidates tie. Obtaining a graph from sizes additionally uses the incidence rule.
 
-In `D0-NATIVE-SIZE-COMPOSITIONAL-LIMIT-NOGO-001`, the limitations of this operational derivation are mapped: uniform scaling \(N \mapsto aN, n_i \mapsto a n_i\) preserves all moments \(P_k\) and all adaptive comparison experiments, showing that the micro-scale 33 cannot be derived from record statistics alone without a capacity anchor. Furthermore, for the tensor product \(K(9,11,13) \otimes K(9,11,13)\) on 1089 vertices, an asymmetric competitor partition achieves a smaller sum of cubes by 110,592, showing that naive \(P_3\) minimization is not tensor-compositional without preparation factorization.
+In `D0-NATIVE-SIZE-COMPOSITIONAL-LIMIT-NOGO-001`, the limitations of this operational derivation are mapped: uniform scaling $N \mapsto aN, n_i \mapsto a n_i$ preserves all moments $P_k$ and all adaptive comparison experiments, showing that the micro-scale 33 cannot be derived from record statistics alone without a capacity anchor. Furthermore, for the tensor product $K(9,11,13) \otimes K(9,11,13)$ on 1089 vertices, an asymmetric competitor partition achieves a smaller sum of cubes by 110,592, showing that naive $P_3$ minimization is not tensor-compositional without preparation factorization.
 
 `D0-FINITE-COST-COMPOSITIONAL-SELECTOR-001` considers a criterion including the cost of capacity,
-\[
+$$
 \mathcal C_{\lambda, L} = \log N + \lambda \log(1 + \rho_L),\qquad 0 < \lambda \le 1,
-\]
+$$
 where `ρ_L` is relative mean squared error. At `P₂ = 371/1089` it selects `(9,11,13)` for `L ≥ 3` among the 17 partitions of 33. The stated finite comparison keeps the capacity fixed.
 
 ### 01.8.3 Typed memory from future continuations and atomicity boundary
 
-In `D0-TYPED-MEMORY-CONTINUATION-MINIMALITY-001`, the memory required to maintain distinguishable records is reconstructed without assuming an ad-hoc state space. Under independent line filling and distinguishability under future write continuations, the minimal memory for \(r\) lines with an alphabet of size \(q\) is uniquely isomorphic to partial assignments:
-\[
+In `D0-TYPED-MEMORY-CONTINUATION-MINIMALITY-001`, the memory required to maintain distinguishable records is reconstructed without assuming an ad-hoc state space. Under independent line filling and distinguishability under future write continuations, the minimal memory for $r$ lines with an alphabet of size $q$ is uniquely isomorphic to partial assignments:
+$$
 M_r \simeq \{\bot, 0, \ldots, q-1\}^r,\qquad |M_r| = (q+1)^r.
-\]
+$$
 For two binary lines the nine states can be distinguished by at most one future write. Among the eight nonempty partial assignments, swapping lines fixes two, `(0,0)` and `(1,1)`. On `Role × Orient` it fixes four since either equal pair permits both signs. Hence no swap-equivariant bijection exists. [The check](../04_CERTIFICATES/vp_typed_memory_and_atomicity.py) distinguishes the 33 representative snapshots from 44 full inventory states and at most 32 swap orbits.
 
 ### 01.8.4 Compositional multi-register algebra, AF-tower and reference frame threshold
 
-In `D0-COMPOSITIONAL-SCENE-ALGEBRA-TOWER-001`, joint registers \(H^{\otimes k}\) of the scene \(K(9,11,13)\) are analyzed under the diagonal action of the automorphism group \(G = S_9 \times S_{11} \times S_{13}\). On two registers, the commutant \(\mathcal A_2 = \operatorname{End}_G(H^{\otimes 2})\) has dimension 309 (exceeding \(\dim(\mathcal A_1 \otimes \mathcal A_1) = 144\)), decomposing into
-\[
+In `D0-COMPOSITIONAL-SCENE-ALGEBRA-TOWER-001`, joint registers $H^{\otimes k}$ of the scene $K(9,11,13)$ are analyzed under the diagonal action of the automorphism group $G = S_9 \times S_{11} \times S_{13}$. On two registers, the commutant $\mathcal A_2 = \operatorname{End}_G(H^{\otimes 2})$ has dimension 309 (exceeding $\dim(\mathcal A_1 \otimes \mathcal A_1) = 144$), decomposing into
+$$
 \mathcal A_2 \simeq M_{12}(\mathbb C) \oplus M_7(\mathbb C)^{\oplus 3} \oplus \mathbb C^6 \oplus M_2(\mathbb C)^{\oplus 3}.
-\]
+$$
 For the stated tower construction the proposed limit has a unique trace and metric dimension `2 ln(33)/ln(b)` at scale `b>1`. Check the limit hypotheses separately from the finite computation. Fixing all but one vertex in each zone requires `8+10+12=30` addressed copies for the pointwise frame.
 
 ## 01.9 Internal causality and the single line/tick section
 
 The internal metrological section is defined before SI calibration:
 
-\[
+$$
 \ell_0=1,\qquad \tau_0=1,
-\]
+$$
 
 and therefore
 
-\[
+$$
 \boxed{c_{D0}=\ell_0/\tau_0=1.}
-\]
+$$
 
 This fixes units. Showing that a measured propagation speed has the same value requires the dynamics of the measured signal. The external section is
 
-\[
+$$
 c_{SI}:\quad [\ell_0]/[\tau_0]\mapsto \mathrm{m/s}.
-\]
+$$
 
 In the proposed photon representation the return map is taken to be the identity.
 
-\[
+$$
 T_B^\gamma=I,
 \qquad
 D_B^\gamma=T_B^\gamma-I=0,
-\]
+$$
 
 so
 
-\[
+$$
 m_\gamma^2\propto \|D_B^\gamma\gamma\|^2=0.
-\]
+$$
 
 The zero follows within that choice of operator and mass formula. Identifying a neutral return with a neutrino is another sector assignment.
 
@@ -1661,7 +1661,7 @@ Under exchange, `(1/2+s,1/2−s)` goes to the pair with `−s`. Independently, `
 
 ### Degree-2 from the detection act (the type-theoretic 2nd channel) [^b01-35]
 
-The quadratic recursion \(C(x)=x^2-x-1\) at the head of this section has a proposed **type-theoretic** reading (`D0-DETECTION-QUADRATIC-001`, `PROOF-TARGET`): membership and value are the two named comparison kinds. Lean verifies the algebra \(p+p^2=1\), the reduction \(p^3=2p-1\), and the cardinality of the explicitly declared inductive type `{membership, value}`. It does **not** prove that these constructors exhaust every admissible comparison kind. The 2026-07-29 stress test `D0.Tower.NoExtensionBoundary` also kills the former algebraic shortcut: because \(0<p=\varphi^{-1}<1\), the power ladder \(n\mapsto p^n\) is strictly decreasing and injective, so \(1,p,p^2,p^3\) are four distinct values even though \(p^3\in\mathrm{span}\{1,p\}\). Linear dependence is not repetition.
+The quadratic recursion $C(x)=x^2-x-1$ at the head of this section has a proposed **type-theoretic** reading (`D0-DETECTION-QUADRATIC-001`, `PROOF-TARGET`): membership and value are the two named comparison kinds. Lean verifies the algebra $p+p^2=1$, the reduction $p^3=2p-1$, and the cardinality of the explicitly declared inductive type `{membership, value}`. It does **not** prove that these constructors exhaust every admissible comparison kind. The 2026-07-29 stress test `D0.Tower.NoExtensionBoundary` also kills the former algebraic shortcut: because $0<p=\varphi^{-1}<1$, the power ladder $n\mapsto p^n$ is strictly decreasing and injective, so $1,p,p^2,p^3$ are four distinct values even though $p^3\in\mathrm{span}\{1,p\}$. Linear dependence is not repetition.
 
 `D0-ADMISSIBLE-COMPARISON-GRAMMAR-BOUNDARY-001` treats membership and value as two capabilities. The nonempty subsets are the two singletons and their union. Only the singletons are indecomposable under union. Extending this conclusion to every physical comparison still requires a representation (`D0-TOWER-STOP-NOEXT-001`, `D0-P-DEGREE2-EXHAUSTION-001`).
 
@@ -1684,25 +1684,25 @@ Equality and inequality have the same coordinate support. In this pair reflexivi
 
 The terminal-role presentation uses a different alphabet from §01.4. Write its stages as `S_N^role`. Identifying these records with binary histories requires a projection compatible with the operations and halt relation.
 
-\[
+$$
 S^{\rm role}=\varprojlim_N S_N^{\rm role},
 \qquad
 S_N^{\rm role}=\{A,B,C,D\}^{N}/\sim_N,
-\]
+$$
 
 where the equivalence uses finite halt, address stability and preservation of roles. For the remainder of this section abbreviate these objects to `S_D0` and `S_N`.
 
 The associated representable test functor is
 
-\[
+$$
 \underline S_{D0}(T)=\operatorname{Hom}_{cont}(T,S_{D0})
-\]
+$$
 
 for profinite test objects `T`.  The physically admissible observables are not all maps out of this functor.  They form a subfunctor
 
-\[
+$$
 \operatorname{Obs}^{D0}\subset \operatorname{Obs}
-\]
+$$
 
 whose sections satisfy the following finite obligations:
 
@@ -1713,11 +1713,11 @@ whose sections satisfy the following finite obligations:
 5. halt quotient and stable re-detection class;
 6. naturality under finite refinements:
 
-\[
+$$
 P_{N+1,N}D_{N+1}=D_NP_{N+1,N},
 \qquad
 P_{N+1,N}R_{N+1}=R_NP_{N+1,N}.
-\]
+$$
 
 Verify both commutation relations. An intertwiner for detector amplitudes need not intertwine their adjoints. For instance, projection onto the first coordinate intertwines a lower triangular matrix with its first diagonal entry but can fail for the transposed matrix.
 
@@ -1941,13 +1941,13 @@ The proposed window `44 ≈ 7τ₀` has 44 residue classes. Restricting to units
 
 ## 01.19 Phase-unfolding master chain
 
-D0 does not treat spatial branching as a primitive geometric background.  An ordered finite registration generates visible geometry through a phase quotient.  For a phase circumference \(\tau\), the map
+D0 does not treat spatial branching as a primitive geometric background.  An ordered finite registration generates visible geometry through a phase quotient.  For a phase circumference $\tau$, the map
 
-\[
+$$
 U_\tau(n)=(n,n\bmod \tau)
-\]
+$$
 
-turns the one-dimensional tick sequence into a branch foliation whenever an integer pair \((q,m)\) satisfies \(|q-m\tau|\ll 1\).  The residue classes modulo \(q\) are the coherent branches.  An admissibility filter selects the branches visible to the detector.
+turns the one-dimensional tick sequence into a branch foliation whenever an integer pair $(q,m)$ satisfies $|q-m\tau|\ll 1$.  The residue classes modulo $q$ are the coherent branches.  An admissibility filter selects the branches visible to the detector.
 
 Separate the steps in the construction.
 
@@ -1966,39 +1966,39 @@ without a map and a bound on the accumulated drift.
 
 The D0 structural return
 
-\[
+$$
 q_T=|\mathrm{Role}|\,|V_{11}|=4\cdot11=44,
 \qquad
 m_T=|\mathrm{Role}|+\operatorname{rank}(A_K)=4+3=7
-\]
+$$
 
 defines the first proposed terminal window. Its coprime branch count is
 
-\[
+$$
 \varphi_E(44)=20=d_{13}.
-\]
+$$
 
 The coincidence links two counts for this choice of window.
 
 The second return is
 
-\[
+$$
 q_{EW}=2(|\mathrm{Role}|+1)(2|V|+|\mathrm{Role}|+1)=710,
 \qquad
 m_{EW}=(|\mathrm{Role}|+1)d_{13}+|V_{13}|=113.
-\]
+$$
 
-Since \(710/113\) is a near-return for the Euclidean phase circumference, and
+Since $710/113$ is a near-return for the Euclidean phase circumference, and
 
-\[
+$$
 \varphi_E(710)=280=|\Omega_8|\cdot 35,
-\]
+$$
 
 the count per signed role under an equal partition is
 
-\[
+$$
 D_{EW}=35.
-\]
+$$
 
 Interpreting 35 as an electroweak depth requires the partition and physical identification. The totient calculation does not supply them.
 
@@ -2073,36 +2073,36 @@ See `vp_e8_quasicrystal_slice.py` for a separate lattice comparison. The complet
 
 Write `D₂` for a two-element set. If both terminal outputs can be registered jointly in either state, the complete alphabet is
 
-\[
+$$
 \mathrm{Role}=D_2\times D_2,
 \qquad |\mathrm{Role}|=4.
-\]
+$$
 
 Calling the four outcomes A, B, C and D specifies the registration format [^b01-45].
 
 Adjoin one readable sign to each joint label.
 
-\[
+$$
 \Omega_8=\mathrm{Role}\times\{+,-\},
 \qquad |\Omega_8|=8.
-\]
+$$
 
 This doubles the count. A sign distinguishing two orientations does not itself make a process irreversible [^b01-46].
 
 For a distinct stationary witness `ω₀`, the count becomes
 
-\[
+$$
 V_9=\Omega_8\sqcup\{\omega_0\},
 \qquad |V_9|=9.
-\]
+$$
 
 Extend the marked set by a dyad or the full role square.
 
-\[
+$$
 V_{11}=V_9\sqcup D_2,
 \qquad
 V_{13}=V_9\sqcup \mathrm{Role}.
-\]
+$$
 
 This construction gives `(9,11,13)`. Uniqueness depends on which extensions are admissible.
 
@@ -2118,9 +2118,9 @@ The centre of `Q₈` and its quotient by the centre have sizes 2 and 4. Identify
 
 The scene is the complete tripartite graph
 
-\[
+$$
 G:=K(9,11,13),\qquad V=V_9\sqcup V_{11}\sqcup V_{13}.
-\]
+$$
 
 Fix the partition and consider simple loopless graphs [^b01-47]. The following conditions suffice.
 
@@ -2140,13 +2140,13 @@ Exchangeability alone permits a clique within any part. To infer the graph from 
 
 **Adjacency matrix (DEF 17.0.2).** The block-constant form forced above is
 
-\[
+$$
 A=\begin{pmatrix}
 0_{9\times 9} & \mathbf{1}_{9\times 11} & \mathbf{1}_{9\times 13}\\
 \mathbf{1}_{11\times 9} & 0_{11\times 11} & \mathbf{1}_{11\times 13}\\
 \mathbf{1}_{13\times 9} & \mathbf{1}_{13\times 11} & 0_{13\times 13}
 \end{pmatrix},
-\]
+$$
 
 The off-diagonal blocks consist entirely of ones. See §01.8 for the separate role of `J_scene` and the historical label `D0-SCENE-002`.
 
@@ -2328,9 +2328,9 @@ explains which calculations reuse the golden root.
 In the basis `1,τ` the Fibonacci fusion
 rule of §01.6.1b gives the integer matrix
 
-\[
+$$
 N_\tau=\begin{pmatrix}0&1\\1&1\end{pmatrix},\qquad N_\tau^2=N_\tau+I.
-\]
+$$
 
 Its positive Perron root is `φ`. For the toral
 automorphism `T` the characteristic polynomial is
@@ -2506,18 +2506,18 @@ Fix    : 0      0      (Z/2)^2  Z/5    Z/11    (Z/4)^2
 
 For odd `n` the count is `L_n` and for even `n` it is `L_n−2`. The first two counts are one. The first nontrivial return consists of the four two-torsion points, since `T³≡I (mod 2)` and `|det(T³−I)|=4`. The three nonzero points form a cycle (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`).
 
-Now define, using `T` only (`D0-TORAL-ORIGIN-OF-QT-NONCIRCULAR-001`):
+For the first count beyond the signed role capacity, use the following rule (`D0-TORAL-ORIGIN-OF-QT-NONCIRCULAR-001`).
 
 ```math
-\mathrm{Role}_T := \mathrm{Fix}(T^3),\quad |\mathrm{Role}_T| = 4,\quad \Delta_T := \exp \mathrm{Fix}(T^3) = 2;
-\qquad
-\mathrm{Orient} := \mathbb Z/2 \ \text{(from } \det T = -1\text{)},\quad |\Omega_T| = 8;
+\begin{aligned}\mathrm{Role}_T&=\mathrm{Fix}(T^3),\quad |\mathrm{Role}_T|=4,\quad \exp \mathrm{Fix}(T^3)=\Delta_T=2,\\
+\mathrm{Orient}&=\mathbb Z/2\quad (\det T=-1),\\
+\Omega_T&=\mathrm{Role}_T\times\mathrm{Orient},\quad |\Omega_T|=8.\end{aligned}
 ```
 
 ```math
-m := \#\mathrm{Fix}_{n^*},\quad n^* := \min\{n : \#\mathrm{Fix}_n > |\Omega_T|\} = 5,\quad m = 11;
-\qquad
-q_T' := |\mathrm{Fix}(T^3)|\cdot|\mathrm{Fix}(T^5)| = 4\cdot 11 = 44.
+\begin{aligned}n^*&=\min\{n\ge1:\#\mathrm{Fix}_n>|\Omega_T|\}=5,\\
+m&=\#\mathrm{Fix}_{n^*}=11,\\
+q_T'&=|\mathrm{Fix}(T^3)|\,|\mathrm{Fix}(T^5)|=4\cdot11=44.\end{aligned}
 ```
 
 The first count strictly above eight is 11. This threshold matters. Thresholds 4 and 11 would instead yield 5 and 16. Here `m` is a capacity, distinct from the turn count `m_T=7` in §01.22.
@@ -2525,14 +2525,14 @@ The first count strictly above eight is 11. This threshold matters. Thresholds 4
 **Consequence for the invariant (`D0-TORAL-ORIGIN-OF-P2-001`).**  With `(m, Δ) = (11, 2)` read from `T`, the centred triple gives `N = 33`, `Σ n_i^2 = 371`, and the exact identities (`D0-EXCESS-COLLISION-EQUALS-OMEGA8-001`)
 
 ```math
-\sum_i n_i^2 - \frac{N^2}{3} = 2\Delta^2 = |\Omega_8| = 8,
-\qquad
-P_2 = \frac13 + \frac{|\Omega_8|}{N^2} = \frac{371}{1089},
-\qquad
-m^3 - \prod_i n_i = m\Delta^2 = 44 = q_T .
+\begin{aligned}
+\sum_i n_i^2 - \frac{N^2}{3} &= 2\Delta^2=|\Omega_8|=8,\\
+P_2 &= \frac13+\frac{|\Omega_8|}{N^2}=\frac{371}{1089},\\
+m^3-\prod_i n_i &= m\Delta^2=44=q_T .
+\end{aligned}
 ```
 
-The excess collision mass over the uniform three-block baseline is exactly the oriented role carrier, and the triangle deficit of the centred scene is exactly the return modulus.  `P_2 = 371/1089` is therefore no longer an independent external input: it is a function of the golden toral class and the first-return rule.
+The first difference equals the number of signed roles. The triangle deficit equals the return modulus. Once the return threshold and centring rule are given, $P_2$ is fixed. These equalities of counts do not identify the underlying sets.
 
 **Channel II. Typed preparation** (`D0-TYPED-LADDER-CENTERING-FORCES-Q2R2-001`). Use `r` independent write lines over `q` letters and an atomic snapshot with `a(q,k)=1+qᵏ` for `k≥1` and `a(q,0)=1`. A complete record includes one sign, so `|Ω|=2qʳ`. Define
 
@@ -2621,21 +2621,21 @@ Aperiodic geometry generated by $\varphi^{-2}$ irrational phase return:
 
 The signed terminal role cycle is
 
-\[
+$$
 \Omega_8=ABCD\times\{+,-\}.
-\]
+$$
 
-The witness/basepoint \(\omega_0\) gives the first addressable graph-birth shell
+The witness/basepoint $\omega_0$ gives the first addressable graph-birth shell
 
-\[
+$$
 V_9=\Omega_8\sqcup\{\omega_0\}.
-\]
+$$
 
 Suppose the halt rule reads the witness after the cycle and each symmetry-related contribution enters with equal weight. The resulting orbit average is
 
-\[
+$$
 E_\Omega = \frac{1}{|G_8|} \sum_{g \in G_8} P_g F_N P_g^\dagger.
-\]
+$$
 
 Conjugating by any group element permutes the summands. The average therefore commutes with the action. A complex irreducible representation suffices to make it scalar. For reducible representations one must check scalarity separately. Visiting all labels alone does not imply equal weights.
 

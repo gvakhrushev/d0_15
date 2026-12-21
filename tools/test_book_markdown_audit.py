@@ -21,6 +21,15 @@ class BookMarkdownAuditTest(unittest.TestCase):
         issues = self.check('| A | B |\n| --- | --- |\n| `x|y` | a\\|b |\n')
         self.assertEqual(issues['tables'], [])
 
+    def test_math_delimiters_and_examples(self):
+        valid = ("An inline $x$ and $`y`$ cost \\$3. `$`\n"
+                 "$$u+v$$\n$$\nx+y\n$$\n$$ t+\nz $$\n"
+                 "```text\n$$\n```\n```math\nF_N\n```\n")
+        self.assertEqual(self.check(valid)["math"], [])
+        self.assertEqual(self.check("An unfinished $x\n$$\ny\n## Heading\n$$z\n")["math"],
+                         ["unpaired inline dollar at 1", "unclosed display at 2",
+                          "unclosed display at 5"])
+
     def test_bad_table_and_glued_heading_are_reported(self):
         issues = self.check('end.## 04.9 title\n\n| a | b |\n| --- | --- |\n| 1 | 2 | 3 |\n')
         self.assertEqual(len(issues['glued_headings']), 1)

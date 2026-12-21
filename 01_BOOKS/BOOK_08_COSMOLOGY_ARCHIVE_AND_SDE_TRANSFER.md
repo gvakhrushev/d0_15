@@ -136,9 +136,9 @@ Given a reference expansion history, write $H(z)=H_{\rm ref}(z)e^{\Theta(z)}$. T
 ### 08.12.1 A log-Gaussian comparison
 
 $$
-G(z;s,\sigma)=\exp\left[-\frac{(\log(1+z)-\log(1+s))^2}{2\sigma^2}\right],
-\qquad
-\Theta(z)=A_c G(z;z_c,\sigma_c)-A_r G(z;z_r,\sigma_r)-\theta_0 e^{-(z/\xi_5)^2}.
+\begin{aligned}G(z;s,\sigma)&=\exp\left[-\frac{(\log(1+z)-\log(1+s))^2}{2\sigma^2}\right],\\
+\Theta(z)&=A_c G(z;z_c,\sigma_c)-A_r G(z;z_r,\sigma_r)-\theta_0 e^{-(z/\xi_5)^2}.
+\end{aligned}
 $$
 
 Use $z_i=\varphi(\lambda_i-1)$, $\sigma_c=\delta_0$, $\sigma_r=\delta_0/\sqrt\varphi$, $A_c=\sigma_c/\sqrt5$ and $A_r=A_c(\lambda_r-1)$. The retrospective calculation in §08.48 sets $\xi_5=\varphi^{-5}$ and $\theta_0$ equal to the first two terms evaluated at zero, so $H(0)=H_{\rm ref}(0)$. This choice and the background enter the comparison explicitly.
