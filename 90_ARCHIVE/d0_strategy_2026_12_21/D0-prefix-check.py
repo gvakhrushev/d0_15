@@ -1,4 +1,4 @@
-"""Finite checks for §§29–38, including the auxiliary registers of §§35–38."""
+"""Finite checks for §§29–46, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -421,6 +421,694 @@ def repeated_call():
     print("Repeated call: diagonal fixed, worst signed gap 4 d(T) - 8 d(2T), two cancellations")
 
 
+def near_record():
+    # Pull endpoint name tests back through the actual four signed commands.
+    # Each old r has all four nonzero s amplitudes. Divide the four coordinates
+    # by those amplitudes before taking ranks, so the calculation is integral.
+    from fractions import Fraction
+
+    def rank(rows):
+        pivots = {}
+        for row in rows:
+            v = list(map(Fraction, row))
+            for i in range(len(v)):
+                if not v[i]:
+                    continue
+                if i not in pivots:
+                    pivots[i] = [x/v[i] for x in v]
+                    break
+                v = [x-v[i]*b for x, b in zip(v, pivots[i])]
+        return len(pivots)
+
+    assert rank([[1, 1], [1, 0]]) == 2
+    assert rank([[1, 1], [1, 1]]) == 1
+    # Squared amplitudes p,p^2 on the one-letter test, computed in Z[p].
+    mul = lambda a, b: (a[0]*b[0]+a[1]*b[1],
+                        a[0]*b[1]+a[1]*b[0]-a[1]*b[1])
+    p, q = (0, 1), (1, -1)
+    assert mul(p, p) == q and mul(p, q) == (-1, 2)  # squared cross term
+    assert (p[0]-q[0], p[1]-q[1]) == mul(p, q)       # sharp contrast threshold
+
+    names = list(product(BITS, repeat=2))
+    for f, ready in product(BITS, range(2)):
+        records = []
+        for hostile in (False, True):
+            stages = [dict.fromkeys(names, 1)]
+            boundary = {}
+            for r, s in names:
+                a, b, signum = r, s, 1
+                for j in range(1, 5):
+                    if j % 2:
+                        if hostile and not (f & 2) and a & 2:
+                            signum *= -1
+                        a ^= f
+                    elif ready:
+                        a, b = b, a
+                    if j == len(stages):
+                        stages.append({})
+                    assert (a, b) not in stages[j]
+                    stages[j][a, b] = signum
+                boundary[r, s] = a, b, signum
+            assert all(set(layer) == set(names) for layer in stages)
+            # E_t = M* [second output = t] M. Phases on actual paths cancel.
+            rows = [[int(i == r and t == boundary[i, j][1])*boundary[i, j][2]**2
+                     for i, j in names] for r, t in names]
+            changes = [[int(i == r and t == (j ^ boundary[i, j][1]))
+                        for i, j in names] for r, t in names]
+            assert rank(rows) == 16 and rank(changes) == 4
+            records.append(rows)
+        assert records[0] == records[1]
+    print("Old port: signed and unsigned names span 16/16, changes alone span 4/16")
+
+
+def two_tapes():
+    from itertools import permutations
+
+    # (u, v) denotes u + v p in Z[p]. Pair indices 0..3 encode 00,01,10,11.
+    one, zero, p = (1, 0), (0, 0), (0, 1)
+    def add(*xs):
+        return tuple(map(sum, zip(*xs)))
+
+    def scale(k, x):
+        return k*x[0], k*x[1]
+
+    def mul(x, y):
+        a, b = x
+        c, d = y
+        return a*c+b*d, a*d+b*c-b*d
+
+    q = mul(p, p)
+    p3 = mul(p, q)
+    odd = (0, 1, 1, 0)
+    swap = (0, 2, 1, 3)
+
+    # After G* on both cells, two six-command classical writers.
+    for z, x, y in product(range(2), repeat=3):
+        z0, x0, y0 = z, x, y
+        z ^= 1
+        x ^= z
+        z ^= 1
+        z ^= 1
+        y ^= z
+        z ^= 1
+        assert (z, x, y) == (z0, x0 ^ (1-z0), y0 ^ (1-z0))
+        x, y = x0, y0
+        y ^= x
+        x ^= y
+        z ^= 1
+        x ^= z
+        z ^= 1
+        y ^= x
+        assert (z, x, y) == (z0, y0 ^ (1-z0), x0 ^ (1-z0))
+
+    def writer_trace(n, pi):
+        # (G* x G*)_{u,x} on the diagonal of the actual shifted tape.
+        # A contributing pair has even Hamming distance by the seam test.
+        acc = zero
+        for tape in product(BITS, repeat=n):
+            for u in BITS:
+                if tape != tape[1:]+(pi[u],):
+                    continue
+                diff = u ^ tape[0]
+                assert diff in (0, 3)
+                term = p if diff == 0 else scale((-1)**odd[u], q)
+                acc = add(acc, term)
+        return acc
+
+    possibilities = [[], []]
+    for b in range(2):
+        for pi in permutations(BITS):
+            if pi[0] != 3*b:
+                continue
+            # Two successive visits of this cell, fixed middle work path.
+            # Its output colour is forced by the next pair of golden gates.
+            seam = {odd[u] ^ odd[pi[u]] for u in BITS}
+            if len(seam) > 1:
+                continue
+            assert seam == {0}
+            crossed = pi[1] == (2 ^ (3*b))
+            assert all(pi[u] == ((swap[u] if crossed else u) ^ (3*b)) for u in BITS)
+            expected = ((scale(4, p), scale(2, p3)), (zero, scale(2, one)))[b][crossed]
+            assert all(writer_trace(n, pi) == expected for n in (1, 2, 3, 4))
+            # Sign on the one-dimensional antisymmetric subspace.
+            det = 1 if pi[1] == 1 else -1
+            assert det == (-1)**(b+crossed)
+            possibilities[b].append((expected, det))
+    assert list(map(len, possibilities)) == [2, 2]
+    for (l0, e0), (l1, e1) in product(*possibilities):
+        gain = add(mul(p, l0), mul(q, l1))
+        assert gain in (scale(4, q), add(scale(4, q), scale(2, q)),
+                        scale(2, mul(p3, p)), add(scale(2, mul(p3, p)), scale(2, q)))
+        if (e0, e1) == (1, -1):
+            assert add(scale(e0, p), scale(e1, q)) == p3
+            assert gain == scale(4, q)
+        if (e0, e1) == (-1, 1):
+            assert add(gain, scale(2, p3)) == scale(4, q)
+    print("Two tapes: old output fixed, hidden trace -w, positive gain for every integral seam")
+
+
+def clock_comparison():
+    """Optional comparison with the original full heat coefficients in #334."""
+    import math
+    from pathlib import Path
+    from runpy import run_path
+    import numpy as np
+
+    root = Path(__file__).resolve().parents[2]
+    src = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups"
+    t = run_path(str(src / "2026-12-18/check_gr_execution.py"))
+    dot = t["product"]  # explicit contractions on Apple Accelerate
+    coef, _, _ = t["thermal_coefficients"]()
+    p, a, beta, theta = (t[x] for x in ("p", "a", "BETA", "ALPHA"))
+    eps, L = 1.e-20, 36
+    q = 0.7 + eps*1j
+    w = 4*p**3*(1-(1-2*q)**2)
+
+    def parts(W):
+        Z = (359+2*coef[0])*2*L*len(W)
+        power = None
+        for k in range(L, len(coef), L):
+            power = W if power is None else dot(power, W)
+            Z += 8*L*coef[k]*math.cos(k*theta)*np.trace(power)
+        return np.log(Z).imag/(eps*beta)
+
+    for n in (1, 2, 3):
+        m = 2**n
+        W0 = t["second_word"](q, bits=n)[0]
+        v = np.ones(1)
+        for _ in range(2*n):
+            v = np.kron(v, [a, p])
+        J = np.kron(np.eye(8), v[:, None])
+        alt = np.zeros(m*m)
+        for i in range(m):
+            alt[i*m+(m-1-i)] = (-1)**bin(i).count("1")/math.sqrt(m)
+        K = np.kron(np.eye(8), alt[:, None])
+        np.testing.assert_allclose(dot(K.T, J), 0, atol=2.e-14)
+        np.testing.assert_allclose(dot(W0, K), dot(K, dot(K.T, W0, K)), atol=2.e-14)
+        tr_alt = np.trace(dot(K.T, W0, K))
+        assert abs(tr_alt+w) < 2.e-13 and abs((tr_alt+w).imag/eps) < 2.e-12
+        base = parts(W0)
+        ratios = []
+        for e0, e1 in product(range(2), repeat=2):
+            indices = []
+            mask = 1 << (1 % n)  # just-written pair after the ring rotation
+            for c, r, s in product(range(8), range(m), range(m)):
+                diff = ((r ^ s) & mask) if (e0, e1)[int(c < 4)] else 0
+                indices.append(c*m*m + (r ^ diff)*m + (s ^ diff))
+            W = W0[indices, :]
+            x = y = J
+            for _ in range(n+1):
+                x, y = dot(W, x), dot(W0, y)
+                np.testing.assert_allclose(x, y, atol=2.e-13)
+            l0, l1 = (4*p, 2*p**3)[e0], 2*e1
+            d = (p*l0+p*p*l1)/p**3
+            pred = 4*(l0+l1)-d*w
+            err = np.trace(W)-pred
+            assert abs(err) < 2.e-12 and abs(err.imag/eps) < 2.e-12
+            ratio = parts(W)/base
+            assert abs(ratio-d*p/4) < 2.e-12 and ratio > 0
+            ratios.append(round(float(ratio), 10))
+        print("Book III, n =", n, "dB/dq =", base, "ratios (00,01,10,11)", ratios)
+
+
+def exact_word_sign():
+    # Residue ring Z[a]/4, a^4=1-a^2. No floating point tests of equality.
+    from itertools import permutations
+    zero, one, a, p = ((0, 0, 0, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0))
+
+    def add(*xs):
+        return tuple(sum(v) % 4 for v in zip(*xs))
+
+    def neg(x):
+        return tuple(-v % 4 for v in x)
+
+    def mul(x, y):
+        t = [0]*7
+        for i, u in enumerate(x):
+            for j, v in enumerate(y):
+                t[i+j] += u*v
+        for i in (6, 5, 4):
+            t[i-4] += t[i]
+            t[i-2] -= t[i]
+        return tuple(v % 4 for v in t[:4])
+
+    c = add(p, p, neg(one))
+    s = add(mul(a, p), mul(p, a))
+    assert mul(c, c) == one and mul(s, s) == zero
+    assert len({one, neg(one), c, neg(c)}) == 4
+
+    # Rows of a word on three wires. A bare integer is G on a single mask.
+    # (i,j) gives CX from i to j, with 0 for the unconditional X control.
+    states = range(8)
+    def unit(i):
+        return [one if j == i else zero for j in states]
+
+    def check(word):
+        mat = list(map(unit, states))
+        affine = list(states)
+        for gate in word:
+            if isinstance(gate, int):
+                mat = [[add(mul(a, x), mul(p if i & gate else neg(p), y))
+                        for x, y in zip(mat[i], mat[i ^ gate])] for i in states]
+            else:
+                ctrl, bit = gate
+                flip = lambda j: j ^ (bit if not ctrl or j & ctrl else 0)
+                mat = [mat[flip(i)] for i in states]
+                affine = list(map(flip, affine))
+        # Diagonal of U* Z U. Also check all coefficients of U X U*
+        # in the computational basis, including off the predicted translation.
+        for x in states:
+            for j in (1, 2, 4):
+                qx = add(*(mul(mat[i][x], neg(mat[i][x]) if i & j else mat[i][x])
+                           for i in states))
+                val = neg(qx) if affine[x] & j else qx
+                assert val in (one, c)
+        for u in states:
+            shift = affine[u] ^ affine[0]
+            for i, j in product(states, repeat=2):
+                coef = add(*(mul(mat[i][x ^ u], mat[j][x]) for x in states))
+                if i ^ j == shift:
+                    assert coef in (one, c)
+                else:
+                    assert all(v % 2 == 0 for v in coef)
+
+    for i, j, k in permutations((1, 2, 4)):
+        check([i, (j, i), (0, k), j, (k, j), k, i, (i, k), (0, i), j])
+        check([i, (j, i), i, (j, i)])  # exact columns alongside a moving plane
+    # A status-dependent exchange is not an affine permutation of three bits.
+    for e0, e1 in product(range(2), repeat=2):
+        table = []
+        for b, r, s0 in product(range(2), repeat=3):
+            if (e0, e1)[b]:
+                r, s0 = s0, r
+            table.append(4*b + 2*(r ^ b) + (s0 ^ b))
+        affine = all(table[i] ^ table[j] == table[0] ^ table[i ^ j]
+                     for i, j in product(states, repeat=2))
+        assert affine == (e0 == e1)
+    print("Exact G, X, CX: no variable sign on exact columns, two affine writers")
+
+
+def occupied_writer():
+    # Z[a] in the ordered basis 1,a,a^2,a^3. Reduce only the final residue.
+    z = (0, 0, 0, 0)
+    one, a, p = (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0)
+    def add(*xs):
+        return tuple(map(sum, zip(*xs)))
+
+    def times(k, x):
+        return tuple(k*v for v in x)
+
+    def mul(x, y):
+        t = [0]*7
+        for i, u in enumerate(x):
+            for j, v in enumerate(y):
+                t[i+j] += u*v
+        for i in (6, 5, 4):
+            t[i-4] += t[i]
+            t[i-2] -= t[i]
+        return tuple(t[:4])
+
+    def matrix(f):
+        return [[f(i, j) for j in BITS] for i in BITS]
+
+    def dot(A, B):
+        return matrix(lambda i, j: add(*(mul(A[i][k], B[k][j]) for k in BITS)))
+
+    def tr(A):
+        return add(*(A[i][i] for i in BITS))
+
+    def perm(t):
+        return matrix(lambda i, j: one if i == t[j] else z)
+
+    I, S, F = map(perm, ((0, 1, 2, 3), (0, 2, 1, 3), (3, 2, 1, 0)))
+    Gt = ((a, p), (times(-1, p), a))
+    B = matrix(lambda i, j: mul(Gt[i//2][j//2], Gt[i%2][j%2]))
+
+    def turn(i):
+        T = perm(BITS)
+        T[i][i] = T[3][3] = add(times(2, p), times(-1, one))
+        T[3][i] = times(2, mul(a, p))
+        T[i][3] = times(-1, T[3][i])
+        return T
+
+    def gain(A, O):
+        U = dot(A, dot(O, B))
+        return add(mul(p, tr(U)), mul(mul(p, p), tr(dot(F, U))))
+
+    # For the two possible off-diagonal edges, orthogonality selects the
+    # diagonal of (O-I)/2 uniquely from 0 and p-1. Check both orientations.
+    for x, y in product(range(2), repeat=2):
+        O = dot(turn(1) if x else I, turn(2) if y else I)
+        for i, d in enumerate((0, x, y, x+y)):
+            diag = [v for v in (z, add(p, times(-1, one)))
+                    if all(k % 2 == 0 for k in add(v, mul(v, v), times(d, one)))]
+            assert len(diag) == 1
+            assert all(k % 4 == 0 for k in add(O[i][i], times(-1, one), times(-2, diag[0])))
+        for A, residue in ((I, times(4, one if x*y else add(one, p))),
+                           (S, times(2, p) if x != y else times(6, one))):
+            g = gain(A, O)
+            assert all((u-v) % 8 == 0 for u, v in zip(g, residue))
+            assert any(u % 8 for u in g)
+    # Transverse rotation G^-4 on 01,11 fixes the honest 00. Its gain is negative.
+    C = perm((0, 3, 2, 1))
+    R = matrix(lambda i, j: Gt[i//2][j//2] if i%2 == j%2 else z)
+    inv2 = dot(R, R)
+    plus2 = list(zip(*inv2))
+    plain = dot(plus2, dot(C, dot(C, inv2)))
+    other = dot(C, dot(plus2, dot(C, inv2)))
+    assert plain == I and all(other[i][0] == plain[i][0] for i in BITS)
+    assert gain(I, plain) == (4, 0, -4, 0)
+    assert gain(I, other) == (116, 0, -188, 0)
+    # 116/188 < p and, on the stated window, the relative tail is below 1/1000.
+    from fractions import Fraction as Q
+    r = Q(116, 188)
+    assert r*r + r < 1 and 8192000*Q(9, 22*8)**8 < Q(1, 1000)
+    print("Occupied writer: all integral residues nonzero, opposite slopes at equal duration")
+    literal_two_tapes(add, mul, times, z, one, a, p)
+    occupied_pair_test(add, mul, times, z, one, a, p)
+    return add, mul, times, z, one, a, p
+
+def clock_writer_comparison():
+    """Check both equal-length middle words against the old 33-mode heat code."""
+    from pathlib import Path
+    from runpy import run_path
+    import math
+    import numpy as np
+
+    root = Path(__file__).resolve().parents[2]
+    src = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups"
+    t = run_path(str(src / "2026-12-18/check_gr_execution.py"))
+    dot, p, a, beta, theta = (t[k] for k in ("product", "p", "a", "BETA", "ALPHA"))
+    coef, _, _ = t["thermal_coefficients"]()
+    eps, L = 1.e-20, 44
+    q = 0.7 + eps*1j
+    W0, _, N = t["second_word"](q)
+    G, X = np.array([[a, -p], [p, a]]), np.eye(2)[::-1]
+    C = np.eye(4)[:, (0, 3, 2, 1)]
+    R = np.kron(G, np.eye(2))
+    J = np.kron(np.eye(8), np.kron([a, p], [a, p])[:, None])
+    initial = np.kron(G.T, G.T)
+    F = np.kron(X, X)
+    slopes = []
+    for crossed in (False, True):
+        ops = [np.kron(X, np.eye(2)), R, R, np.kron(X, np.eye(2)), C]
+        ops.extend([R, R, C] if crossed else [C, R, R])
+        B = dot(*reversed(ops), initial)
+        wire = np.kron(np.diag([1.]*4+[0.]*4), dot(F, B))
+        wire += np.kron(np.diag([0.]*4+[1.]*4), B)
+        W = dot(wire, np.kron(N, np.eye(4)))
+        if not crossed:
+            np.testing.assert_allclose(W, W0, atol=1.e-14)
+        np.testing.assert_allclose(dot(W, J), dot(W0, J), atol=1.e-14)
+        g = (116-188*p) if crossed else 4*p*p
+        assert abs(np.trace(W).imag/eps-16*(2*q.real-1)*g) < 2.e-13
+        Z = (359+2*coef[0])*2*L*len(W)
+        Z += 8*L*coef[L]*math.cos(L*theta)*np.trace(W)
+        slopes.append(float(np.log(Z).imag/(eps*beta)))
+    ratio = slopes[1]/slopes[0]
+    assert ratio < 0 and abs(ratio-(116-188*p)/(4*p*p)) < 2.e-13
+    print("Same blank and L=44, two full clock slopes through degree 72:", slopes)
+
+
+def literal_two_tapes(add, mul, scale, zero, one, a, p):
+    # Actual 4 working wires + the Book III medium at each tick. The medium
+    # factors out of the work matrix but contributes both branches to the bill.
+    from fractions import Fraction as Q
+    def exact_gt(v, bound):
+        x, y, t, u = v
+        assert y == u == 0
+        c = x - Q(bound)
+        if t == 0:
+            return c > 0
+        cut = -c / t
+        above = cut < 0 or cut*cut + cut < 1
+        return above if t > 0 else not above
+
+    def run(u, mixed, reroute=False):
+        ops = []
+        def letters(bit, s):
+            ops.extend((g, bit, 0) for g in s)
+        def cx(ctrl, bit):
+            ops.append(("C", bit, ctrl))
+
+        letters(8, "GX")
+        for _ in range(2):
+            letters(4, "GGXX"*u+"GXGX"*(6-u))
+            cx(8, 4)
+        letters(8, "XXGX")
+        for bit in (2, 1):
+            letters(bit, "XGX")
+        letters(2, "XGGX")
+        if reroute:
+            # Finish the cancelling rotations first. The two remaining
+            # CX gates are exactly the second alternative of §43.
+            letters(2, "GG")
+            cx(2, 8)
+            cx(2, 1)
+        else:
+            cx(1, 2)
+            if mixed:
+                letters(2, "GG")
+            cx(1, 2)
+            if not mixed:
+                letters(2, "GG")
+        for bit in (2, 1):
+            letters(8, "X")
+            cx(8, bit)
+            letters(8, "X")
+
+        cells = range(16)
+        W = [[one if i == j else zero for j in cells] for i in cells]
+        start = [bin(i).count("1") % 2 for i in range(32)]
+        colour = start[:]
+        costs = Counter()
+        traces = []
+        for gate, bit, ctrl in ops:
+            traces.append({})
+            after = [None]*32
+            D = [[zero]*16 for _ in cells]
+            for i in range(32):
+                base = i ^ (bit if gate == "X" or (gate == "C" and i & ctrl) else 0)
+                choices = [(base, 0, one)]
+                if gate == "G":
+                    choices = [(i, 1, a), (i ^ bit, 2, scale(-1 if i & bit else 1, p))]
+                for j, k, factor in choices:
+                    if i < 16:
+                        D[j] = [add(y, mul(factor, x)) for x, y in zip(W[i], D[j])]
+                    for dest, power in ((j, k+1), (j ^ 16, k+2)):
+                        col = colour[i] ^ (power & 1)
+                        assert after[dest] in (None, col)
+                        after[dest] = col
+                        gross = (power+4+colour[i]+col)//2
+                        assert 2*gross - (2+colour[i]) - (2+col) == power
+                        costs[gross] += 1
+                        traces[-1][i, dest] = (power, gross, 2+colour[i], 2+col)
+            colour, W = after, D
+        occupied_prices(traces)
+        assert colour == start and len(ops) == 76
+        assert costs == {3: 2624, 4: 3776, 5: 512}
+        assert sum(k*n for k, n in costs.items()) == 25536
+        # Raw angles give q=sin^2(u theta). Check the compiled first trace.
+        X, Y = one, zero
+        for _ in range(u):
+            X, Y = add(mul(a, X), scale(-1, mul(p, Y))), add(mul(p, X), mul(a, Y))
+        q = mul(Y, Y)
+        r = add(one, scale(-2, q))
+        loss = add(one, scale(-1, mul(r, r)))
+        l0 = add(scale(116, p), scale(-72, one)) if mixed else scale(4, p)
+        expect = mul(l0, add(scale(2, one), scale(-4, mul(p, loss))))
+        if reroute:
+            g = add(scale(4, one), scale(-6, p))
+            expect = add(scale(4, p), scale(-4, mul(g, loss)))
+        assert add(*(W[i][i] for i in cells)) == expect
+        v = [p, mul(a, p), mul(a, p), mul(p, p)]
+        old = [[add(*(mul(row[4*j+i], v[i]) for i in BITS)) for j in BITS] for row in W]
+        return q, old
+
+    plain = {u: run(u, False) for u in (3, 6)}
+    q3, q6 = plain[3][0], plain[6][0]
+    assert exact_gt(q6, Q(51, 100)) and exact_gt(add(q3, scale(-1, q6)), 0)
+    assert not exact_gt(q3, Q(9, 10))
+    for u in (3, 6):
+        assert plain[u] == run(u, True)
+        assert plain[u] == run(u, False, reroute=True)
+    print("Literal words: equal prepared outputs at each q, 76 ticks, 6912 arrows, gross 25536")
+
+
+def occupied_pair_test(add, mul, times, zero, one, a, p):
+    # The old letters are read *before* B. Even an unobserved reading
+    # destroys the interference that usually resets the pair to 00.
+    Gt = ((a, p), (times(-1, p), a))
+    v = (a, p)
+    def sq(t):
+        return mul(t, t)
+
+    def gate(b, r, s, change):
+        if change:
+            b ^= r
+        else:
+            s ^= r
+        s ^= r
+        return b, r ^ b, s ^ b
+
+    names = list(product(range(2), repeat=3))
+    for change in (False, True):
+        outputs = [gate(*x, change) for x in names]
+        assert len(set(outputs)) == 8
+        assert all((sum(x)-sum(y)) % 2 == 0 for x, y in zip(names, outputs))
+        for b in range(2):
+            amps = dict.fromkeys(names, zero)
+            err, total = zero, zero
+            for i, j in product(range(2), repeat=2):
+                amp = mul(v[i], v[j])
+                assert sq(amp) != zero
+                for r, s in product(range(2), repeat=2):
+                    out = gate(b, r, s, change)
+                    entry = mul(amp, mul(Gt[r][i], Gt[s][j]))
+                    amps[out] = add(amps[out], entry)
+                    total = add(total, sq(entry))
+                    if out[0] != b:
+                        err = add(err, sq(entry))
+            assert total == one
+            assert amps == {x: (one if x == (b, b, b) else zero) for x in names}
+            assert err == (times(2, mul(p, sq(p))) if change else zero)
+    print("Occupied pair: exact blank outputs, error after reading the old names 0 vs 2p^3")
+
+
+def occupied_prices(traces):
+    # Each entry is an actual layer of §42. Keep the *gross* invoices and
+    # both endpoint credits until the last normalization of the odds.
+    assert len(traces) == 76
+    assert len(traces[2]) == len(traces[3]) == 128
+    assert sum(map(len, traces)) == 6912
+    parents = []
+    for layer in traces:
+        prev = {}
+        for i, j in layer:
+            if (i ^ j) & 16 == 0:
+                prev.setdefault(j, i)
+                assert (i, j ^ 16) in layer
+        assert set(prev) == set(range(32))
+        parents.append(prev)
+
+    for bump in (False, True):
+        delta = [0]*76
+        if bump:
+            delta[2:4] = [1, -1]
+        assert sum(delta) == sum(d*len(f) for d, f in zip(delta, traces)) == 0
+        errors = Counter()
+        for t, layer in enumerate(traces):
+            for (i, j), (k, _, _, _) in layer.items():
+                x = parents[t-1][i]
+                y = parents[t-2][x]
+                # g,h and the earlier u,v stop at the same work name,
+                # with opposite port labels. The stage indices wrap.
+                def power(r, b, c):
+                    length, cost, left, right = traces[r][b, c]
+                    cost += delta[r]
+                    assert cost > 0
+                    return 2*cost-left-right
+                g, h = power(t-1, x, i), power(t-1, x, i ^ 16)
+                u, v = power(t-2, y, x), power(t-2, y, x ^ 16)
+                re = g+power(t, i, j)-h
+                rg, rh = u+g-v, u+h-v
+                # Compare each separate odds ratio with the gate law, not
+                # just the cancellation in the final linear combination.
+                kg, kh = (traces[t-1][x, m][0] for m in (i, i ^ 16))
+                ku, kv = (traces[t-2][y, m][0] for m in (x, x ^ 16))
+                assert kh-kg == kv-ku == 1
+                assert re == k-1+2*delta[t]
+                assert (rg, rh) == (kg-1+2*delta[t-1], kh-1+2*delta[t-1])
+                recovered = re+rh-rg
+                assert recovered-k == 2*delta[t]
+                errors[recovered-k] += 1
+        assert errors == ({0: 6656, 2: 128, -2: 128} if bump else {0: 6912})
+
+    # A single undifferentiated readout misses a swap of old-name weights.
+    old = [2, 3, 3, 4]
+    paid = [d + 2*dc for d, dc in zip(old, [1, 0, 0, -1])]
+    assert old != paid and sorted(old) == sorted(paid)
+
+
+def permutation_slope():
+    from fractions import Fraction as Q
+
+    def entry(i, j):
+        b, x = divmod(i, 4)
+        c, y = divmod(j, 4)
+        power = b+c+bin(x ^ y).count("1")
+        sign = (-1)**bin(x & ~y).count("1")
+        return power, sign
+
+    def cells(power):
+        return {(i, j): sign for i, j in product(range(8), repeat=2)
+                for k, sign in [entry(i, j)] if k == power}
+    assert cells(0) == {(i, i): 1 for i in range(4)}
+    assert cells(4) == {(4, 7): 1, (5, 6): -1, (6, 5): -1, (7, 4): 1}
+    # The only integral candidate for zero would have odd signed cardinality.
+    assert all((n0, n4) == (1, -1)
+               for n0 in range(1, 5) for n4 in range(-1, 3) if n0+n4 == 0)
+    assert (1-1-1) % 2 != 8 % 2
+    assert 8*56**2 == 25088 and Q(16, 50*25088) == Q(1, 78400)
+    tail = 2*78400*16*16*8*16*Q(3, 22*8)**8
+    assert tail < Q(1, 1000)
+    print("Two exact columns: eight signs forbid zero slope for every unsigned permutation")
+
+
+def two_port_return(add, mul, scale, zero, one, a, p):
+    # E is an actual change of archive basis. E and V need not commute.
+    I = ((one, zero), (zero, one))
+    V = ((zero, one), (one, zero))
+    E = ((a, scale(-1, p)), (p, a))
+    ij = range(2)
+
+    def star(x):
+        return tuple(zip(*x))
+
+    def plus(x, y):
+        return tuple(tuple(add(x[i][j], y[i][j]) for j in ij) for i in ij)
+
+    def coeff(s, x):
+        return tuple(tuple(mul(s, u) for u in row) for row in x)
+
+    def prod(x, y, *rest):
+        out = tuple(tuple(add(*(mul(x[i][k], y[k][j]) for k in ij))
+                          for j in ij) for i in ij)
+        return prod(out, *rest) if rest else out
+
+    Z = coeff(zero, I)
+    assert prod(E, V) != prod(V, E) and prod(star(E), E) == I
+    for s in (one, p):
+        A = coeff(mul(s, a), V)
+        C = coeff(mul(s, p), prod(E, V))
+        D = prod(E, A, star(E))
+        B = coeff(scale(-1, a), prod(star(E), D))
+        assert prod(star(A), A) == coeff(mul(p, mul(s, s)), I)
+        assert prod(star(C), C) == coeff(mul(mul(p, p), mul(s, s)), I)
+        assert plus(prod(star(A), B), prod(star(C), D)) == Z
+        assert prod(C, A) == prod(D, C) != Z
+        assert prod(B, C) == coeff(scale(-1, p), prod(A, A))
+        assert prod(B, E) == coeff(scale(-1, a), A)
+        assert prod(D, E) == prod(E, A)
+        # Negating the entire second column passes the echo only.
+        badD, badB = coeff(scale(-1, one), D), coeff(scale(-1, one), B)
+        assert plus(prod(star(A), badB), prod(star(C), badD)) == Z
+        assert prod(C, A) != prod(badD, C)
+        # Changing B alone keeps CA=DC but destroys the echo.
+        assert plus(prod(star(A), badB), prod(star(C), D)) != Z
+    ref = ((a, p), (p, scale(-1, a)))
+    assert prod(ref, ref) == I
+    lap = I
+    for _ in range(44):
+        lap = prod(E, lap)
+    x, y, t, u = lap[0][0]
+    assert y == u == 0
+    # Exact sign via 2*cos(44 theta) = 2*x - t + t*sqrt(5).
+    b = 2*x-t
+    assert (b < 0 and b*b > 5*t*t) or (t < 0 and b*b < 5*t*t)
+    print("Same pair: the refusal comparison and adjoint return imply BC=-p A^2")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -436,3 +1124,14 @@ if __name__ == "__main__":
     closed_paths()
     golden_return()
     repeated_call()
+    near_record()
+    two_tapes()
+    exact_word_sign()
+    ring = occupied_writer()
+    print("Two consecutive readings: 6912 recovered exponents per word, 256 changed by a balanced fee")
+    permutation_slope()
+    two_port_return(*ring)
+    import sys
+    if "--clock" in sys.argv[1:]:
+        clock_comparison()
+        clock_writer_comparison()
