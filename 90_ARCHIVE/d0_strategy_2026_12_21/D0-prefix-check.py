@@ -1,4 +1,4 @@
-"""Finite checks for §§29–42, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–43, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -785,6 +785,8 @@ def occupied_writer():
     assert r*r + r < 1 and 8192000*Q(9, 22*8)**8 < Q(1, 1000)
     print("Occupied writer: all integral residues nonzero, opposite slopes at equal duration")
     literal_two_tapes(add, mul, times, z, one, a, p)
+    occupied_pair_test(add, mul, times, z, one, a, p)
+
 
 def clock_writer_comparison():
     """Check both equal-length middle words against the old 33-mode heat code."""
@@ -916,6 +918,46 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
     for u in (3, 6):
         assert plain[u] == run(u, True)
     print("Literal words: equal prepared outputs at each q, 76 ticks, 6912 arrows, gross 25536")
+
+
+def occupied_pair_test(add, mul, times, zero, one, a, p):
+    # The old letters are read *before* B. Even an unobserved reading
+    # destroys the interference that usually resets the pair to 00.
+    Gt = ((a, p), (times(-1, p), a))
+    v = (a, p)
+    def sq(t):
+        return mul(t, t)
+
+    def gate(b, r, s, change):
+        if change:
+            b ^= r
+        else:
+            s ^= r
+        s ^= r
+        return b, r ^ b, s ^ b
+
+    names = list(product(range(2), repeat=3))
+    for change in (False, True):
+        outputs = [gate(*x, change) for x in names]
+        assert len(set(outputs)) == 8
+        assert all((sum(x)-sum(y)) % 2 == 0 for x, y in zip(names, outputs))
+        for b in range(2):
+            amps = dict.fromkeys(names, zero)
+            err, total = zero, zero
+            for i, j in product(range(2), repeat=2):
+                amp = mul(v[i], v[j])
+                assert sq(amp) != zero
+                for r, s in product(range(2), repeat=2):
+                    out = gate(b, r, s, change)
+                    entry = mul(amp, mul(Gt[r][i], Gt[s][j]))
+                    amps[out] = add(amps[out], entry)
+                    total = add(total, sq(entry))
+                    if out[0] != b:
+                        err = add(err, sq(entry))
+            assert total == one
+            assert amps == {x: (one if x == (b, b, b) else zero) for x in names}
+            assert err == (times(2, mul(p, sq(p))) if change else zero)
+    print("Occupied pair: exact blank outputs, error after reading the old names 0 vs 2p^3")
 
 
 if __name__ == "__main__":
