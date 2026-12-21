@@ -1,4 +1,4 @@
-"""Finite checks for §§29–36. No extra work register and no fitted parameters."""
+"""Finite checks for §§29–37. No extra work register and no fitted parameters."""
 from collections import Counter
 from itertools import product
 
@@ -323,6 +323,51 @@ def closed_paths():
               "scaled by 3432^(T+3) =", signal[T+3])
 
 
+
+def golden_return():
+    # Exact arithmetic for a+b*p with p^2 = 1-p. The fair-coin bound is
+    # Book 00 §00.3b. Here test its connection to a missing paid return.
+    def power(n):
+        a, b = 1, 0
+        for _ in range(n):
+            a, b = b, a-b
+        return a, b
+
+    def plus(x, y):
+        return x[0]+y[0], x[1]+y[1]
+
+    def minus(x, y):
+        return x[0]-y[0], x[1]-y[1]
+
+    def times(x, y):
+        a, b = x
+        c, d = y
+        return a*c+b*d, a*d+b*c-b*d
+
+    for m in range(1, 10):
+        masses = [(0, 0), (0, 0)]
+        for w in product(range(2), repeat=m):
+            parity = sum(w) % 2
+            masses[parity] = plus(masses[parity], power(m+sum(w)))
+        assert plus(*masses) == (1, 0)
+        # Swapping the two sides changes the event probability by p^(3m).
+        assert minus(*masses) == power(3*m)
+        # Coherent return against the original positive two-coordinate state.
+        overlap2 = times((4, 0), times(*masses))
+        assert minus((1, 0), overlap2) == power(6*m)
+
+    # A permutation of AB and BA preserves the full, unequal-weight Bernoulli
+    # law. The two constant words still give odd returns. If only AB and BA
+    # are kept, their conditional law is fair and this obstruction disappears.
+    flip = lambda pair: pair[::-1]
+    words = set(product(range(2), repeat=2))
+    assert cycles(flip, words) == {1: 2, 2: 1}
+    sub = {w for w in words if w[0] != w[1]}
+    assert cycles(flip, sub) == {2: 1}
+    assert {power(2+sum(w)) for w in sub} == {power(3)}
+    print("Golden record: exact variation and return thresholds, including the AB/BA control")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -336,3 +381,4 @@ if __name__ == "__main__":
     visible_return()
     coherent_return()
     closed_paths()
+    golden_return()
