@@ -306,7 +306,7 @@ These are the proposed counts to check against the relevant operator.
 | EM residual exponent | `5/8+δ_0/384`; `5/8=(ABCD+1)/Ω_8`; `384=Ω_8·ABCD·dim(g_light)` |
 
 A missing derivation leaves an open selection problem (`STIFFNESS-PROOF-CELL-MISSING`).
-
+<a name="025-the-theorem-chain-inherited-from-book-01"></a>
 ## 02.5 The theorem chain inherited from BOOK_01
 
 The binary construction in §01.6 uses `𝔮=1` and the positive root. Then

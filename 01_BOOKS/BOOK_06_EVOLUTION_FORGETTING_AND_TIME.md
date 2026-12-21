@@ -437,8 +437,8 @@ an eigenvalue of modulus $\varphi$. Identifying $T^n$ with physical time needs a
 
 ### 06.8.K Entropy of the memory-torus automorphism
 
-For normalized Haar measure, the [entropy formula for toral automorphisms](https://ems.press/content/book-chapter-files/27393#page=8) sums $\log|\lambda|$ over the expanding
-eigenvalues, with multiplicity. Thus $h_{\rm KS}(T)=\log\varphi$ [^b06-24]. The same holds for $T^{-1}$. The proposed $I_f$ in Book 09 needs a transfer to an observed frequency statistic.
+For normalized Haar measure, the [entropy formula for toral automorphisms](https://ems.press/content/book-chapter-files/27393#page=8) sums $\log|\lambda|$ over the expanding eigenvalues, with multiplicity. Thus $h_{\rm KS}(T)=\log\varphi$ [^b06-24]. The same holds for $T^{-1}$. The proposed $I_f$ in Book 09 needs a transfer to an observed frequency statistic.
+<a name="068f-phenomenological-time-as-the-feshbach-schur-archive-circulation-delay"></a>
 ### 06.8.F The Feshbach–Schur archive-circulation delay
 
 Take complementary projections $P_N,Q_N$ of ranks 3 and 30. The direct
@@ -1034,12 +1034,12 @@ Both summands are nondecreasing for nonnegative times [^b06-33]. This supplies a
 For one generator, differentiate the finite sum directly [^b06-34],
 
 $$
-d_S(t)=2t\frac{\sum_i \widehat\lambda_i\,e^{-t\widehat\lambda_i}}{\sum_i
-e^{-t\widehat\lambda_i}}.
+d_S(t)=2t\frac{\sum_i \widehat\lambda_i\,e^{-t\widehat\lambda_i}}{\sum_i e^{-t\widehat\lambda_i}}.
 $$
 
-**Reproducing the four thresholds** [^b06-35]. Take $L_{\rm norm}$ on $K(9,11,13)$ with eigenvalues $0$, $1$ repeated 30 times and $3/2\pm\sqrt{10}/40$
-(`D0-SCENE-ACTIVE-EIGENVALUES-001`). Solve $D(\varepsilon^2 t)=\kappa$ by monotone bisection. The last column recovers the historical table.
+For a fixed finite spectrum $d_S(t)\to0$ as $t\downarrow0$. A four-dimensional Weyl law needs an actual family and a limit. [The old interface](../03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean) accepts every tower because its fields store propositions, even `False`, without proofs (`D0-ARCHIVE-WEYL-DIMENSION-VACUITY-NOGO-001`, formerly `D0-ARCHIVE-WEYL-INTERFACE-VACUITY-NOGO-001`).
+
+**Reproducing the four thresholds** [^b06-35]. Take $L_{\rm norm}$ on $K(9,11,13)$ with eigenvalues $0$, $1$ repeated 30 times and $3/2\pm\sqrt{10}/40$ (`D0-SCENE-ACTIVE-EIGENVALUES-001`). Solve $D(\varepsilon^2 t)=\kappa$ by monotone bisection. The last column recovers the historical table.
 
 | Threshold $\kappa$ | $G_{\rm scene}=L_{\rm norm}$ | $G_{\rm scene}=\varphi^{-1}L_{\rm norm}$ |
 |---|---:|---:|
@@ -1806,8 +1806,26 @@ $$
 B_n=A_0(1-\varphi^{-n}),\qquad B_{n+1}-B_n=p^2 A_n\ge0 .
 $$
 
-An observer can gain access to degrees of freedom previously outside the readout. Such a change can decrease the entropy of the observed subsystem while $B_n$ continues to grow.
+An observer can gain access to degrees of freedom previously outside the readout.
+Such a change can decrease the entropy of the observed subsystem while $B_n$ continues to grow.
 
-Keep the two projections $P_{\rm obs}$ and $P_{\rm med}$ separately typed. Identifying them requires an explicit map preserving histories and allowed tests. No equality or inequality of their numerical matrices follows merely from their names.
+Keep the two projections $P_{\rm obs}$ and $P_{\rm med}$ separately typed.
+Identifying them requires an explicit map preserving histories and allowed tests.
+No equality or inequality of their numerical matrices follows merely from their names.
 
 A Page curve for a specified subsystem needs a state, an evolution and a sequence of observer windows. Relabelling the monotone amount $B_n$ supplies none of these.
+
+## 06.spectral. Which site weights preserve the differential?
+
+At depth $N$ let $L=N+2$, let $U_r$ translate by one in role $r$ on $(\mathbb Z/L)^4$, and let $c_r^\dagger$ create that role in the 16-component exterior fibre. The [forward operator](../03_FORMALIZATION/D0/Geometry/ArchiveCubicalDifferential.lean)
+$d=L\sum_r c_r^\dagger(U_r-I)$ raises degree by one. Its square vanishes because the translations commute and the creation operators anticommute (`D0-ARCHIVE-CUBICAL-COBOUNDARY-001`).
+
+Suppose $w(x)>0$ everywhere and set $s=\sqrt w$, $d_w=s\,d$. **Then $d_w^2=0$ exactly for constant $w$.** A constant factor commutes with $d$. Otherwise some edge $x\to x+e_a$ changes $s$, since the role steps generate the carrier. Choose $b\ne a$ and put a unit scalar at $x+e_a$, zero elsewhere. The two orders of creation give the following coefficient at $x$.
+
+$$
+(d_w^2\psi)_{\{a,b\}}(x)
+ = \varepsilon_{ab} L^2 s(x)\,[s(x)-s(x+e_a)]\ne0,\qquad
+ \varepsilon_{ab}\in\{-1,1\}.
+$$
+
+The sign is fixed by the order of occupied roles. In the [two-site-per-role control](../02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md) the differences omit $L$, so the value $-1$ there corresponds to $-4$ here. The [all-level proof](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean) uses the same scalar probe and the full CAR operator (`D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001`). This test excludes one placement of a variable factor. Changing the inner product while holding $d$ fixed preserves nilpotency. Which metric and physical law to use remains a separate question.

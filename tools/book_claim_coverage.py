@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a book-to-claim mention index from the canonical registry."""
+"""Index literal book references and refresh line links on hand-maintained aliases."""
 from __future__ import annotations
 
 import argparse
@@ -14,21 +14,46 @@ OUTPUT = ROOT / "02_REGISTRY" / "book_claim_coverage.csv"
 FIELDS = ("claim_id", "release_status", "lean_status", "declared_book", "lean_module", "book_mentions")
 
 
-def render() -> tuple[str, int, int]:
-    mentions_by_id: dict[str, list[str]] = {}
-    token = re.compile(r"(?<![A-Z0-9-])D0-[A-Z0-9-]+")
-    for path in sorted((ROOT / "01_BOOKS").glob("BOOK_*.md")):
-        for claim_id in set(token.findall(path.read_text(encoding="utf-8"))):
-            mentions_by_id.setdefault(claim_id, []).append(path.name[:7])
-    with REGISTRY.open(encoding="utf-8", newline="") as source:
-        claims = list(csv.DictReader(source))
+TOKEN = re.compile(r"(?<![A-Z0-9-])D0-[A-Z0-9-]+")
+ALIASES = OUTPUT.with_name("aliases.csv")
 
+
+def book_references(root: Path) -> dict[str, list[tuple[Path, int]]]:
+    """Return the literal ID locations, whether current claims or historical labels."""
+    locations: dict[str, list[tuple[Path, int]]] = {}
+    for path in sorted((root / "01_BOOKS").glob("BOOK_*.md")):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for label in dict.fromkeys(TOKEN.findall(line)):
+                locations.setdefault(label, []).append((path, number))
+    return locations
+
+
+def alias_view(rows, claims, references):
+    """Refresh only line locations. Alias meanings are maintained by hand."""
+    seen = set()
+    for row in rows:
+        key = row["legacy_id"]
+        target = row["canonical_claim_id"]
+        if key in seen or key in claims or not key:
+            raise ValueError(f"{key!r} is not a unique historical label")
+        seen.add(key)
+        if target and target not in claims:
+            raise ValueError(f"{key} points to unknown claim {target}")
+        if row["kind"] != ("CANONICAL_TARGET" if target else "LEGACY_BOOK_LABEL"):
+            raise ValueError(f"{key} has inconsistent alias type and target")
+        if key not in references:
+            raise ValueError(f"{key} is no longer mentioned in the books")
+        path, line = references[key][0]
+        yield dict(row, first_reference=f"{path.name}:{line}")
+
+
+def render(claims, references) -> tuple[str, int, int]:
     output = io.StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n")
     writer.writeheader()
     unmentioned = 0
     for claim in sorted(claims, key=lambda row: row["claim_id"]):
-        mentions = mentions_by_id.get(claim["claim_id"], [])
+        mentions = dict.fromkeys(p.name[:7] for p, _ in references.get(claim["claim_id"], ()))
         unmentioned += not mentions
         writer.writerow({
             "claim_id": claim["claim_id"],
@@ -45,14 +70,32 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the committed index")
     args = parser.parse_args()
-    content, total, unmentioned = render()
-    if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != content:
-            print("FAIL book claim coverage index is stale")
+    references = book_references(ROOT)
+    with REGISTRY.open(encoding="utf-8", newline="") as source:
+        rows = list(csv.DictReader(source))
+    content, total, unmentioned = render(rows, references)
+    claims = {row["claim_id"] for row in rows}
+    with ALIASES.open(encoding="utf-8", newline="") as source:
+        aliases = list(csv.DictReader(source))
+        if not aliases:
+            print("FAIL empty label list")
             return 1
-    else:
-        OUTPUT.write_text(content, encoding="utf-8", newline="")
-    print(f"PASS book claim coverage claims={total} without_id_mention={unmentioned}")
+    labels = io.StringIO(newline="")
+    writer = csv.DictWriter(labels, fieldnames=aliases[0].keys(), lineterminator="\n")
+    writer.writeheader()
+    try:
+        writer.writerows(alias_view(aliases, claims, references))
+    except ValueError as error:
+        print(f"FAIL {error}")
+        return 1
+    for path, expected in ((OUTPUT, content), (ALIASES, labels.getvalue())):
+        if args.check:
+            if not path.exists() or path.read_text(encoding="utf-8") != expected:
+                print(f"FAIL {path.name} is stale, run tools/book_claim_coverage.py")
+                return 1
+        else:
+            path.write_text(expected, encoding="utf-8")
+    print(f"PASS claims={total} without_id_mention={unmentioned} labels={len(aliases)}")
     return 0
 
 

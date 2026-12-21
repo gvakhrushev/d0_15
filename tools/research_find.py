@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find GR results, citations, conceptual prerequisites and Lean imports locally.
+"""Find claims, GR results, citations, conceptual prerequisites and Lean imports locally.
 
 Use gr_assembly.py for reviewed applications and pilot_status.py for pilot work.
 This reader neither executes the sources nor interprets a citation as acceptance.
@@ -198,6 +198,8 @@ def main(argv=None, root: Path = ROOT) -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--citations", metavar="LABEL",
                       help="trace GR formulas and linked source equations (use LABEL@line for a paper label)")
+    mode.add_argument("--claim", metavar="ID_OR_TEXT",
+                      help="find registered claims, assumptions, aliases and source locations")
     mode.add_argument("--graph", metavar="ID", help="look up a claim and its conceptual links")
     mode.add_argument("--imports", metavar="MODULE_OR_ID",
                       help="trace local Lean imports from a module, file or registered claim")
@@ -219,7 +221,18 @@ def main(argv=None, root: Path = ROOT) -> int:
         parser.error("--reverse requires --citations")
     if args.common is not None and args.citations is None:
         parser.error("--common requires --citations")
-    if args.citations is not None:
+    if args.claim is not None:
+        if args.query or args.depth is not None or args.to is not None:
+            parser.error("use --claim with one ID or quoted phrase, --limit and/or --json")
+        if __package__:
+            from .research_claims import find_claims, render_claims
+        else:
+            from research_claims import find_claims, render_claims
+        try:
+            output = find_claims(root, args.claim, args.limit)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+    elif args.citations is not None:
         if args.query:
             parser.error("run a text search separately from --citations")
         if __package__:
@@ -248,6 +261,8 @@ def main(argv=None, root: Path = ROOT) -> int:
         output = search(root, query, args.limit)
     if args.json:
         print(json.dumps(output, ensure_ascii=False, indent=2))
+    elif args.claim is not None:
+        print(render_claims(output))
     elif args.citations is not None:
         print(render_citations(output))
     elif args.graph is not None or args.imports is not None:

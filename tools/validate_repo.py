@@ -133,7 +133,7 @@ for r in claims:
         elif len(ps)>1: err(f"{r['claim_id']}: ambiguous cert {b}: {[str(x.relative_to(ROOT)) for x in ps]}")
 
 # Every claim-like ID in books resolves to registry or assumptions.
-id_re=re.compile(r'\bD0-[A-Z0-9][A-Z0-9._-]*-\d{3}\b')
+id_re=re.compile(r'\bD0-[A-Z0-9][A-Z0-9._-]*-\d{3}[A-Z]?\b')
 unknown=collections.defaultdict(set)
 for b in BOOKS.glob('BOOK_*.md'):
     for cid in id_re.findall(b.read_text(errors='ignore')):

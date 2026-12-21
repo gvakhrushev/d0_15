@@ -1,6 +1,32 @@
 # Lean reference and statement audit
 
-Snapshot: the sources and registry at `e96eb6a732f86203b4a921239334de82f99197a1`, checked on 26 November 2026. Seven claim rows have since had their missing references replaced with declarations that occur in their owning modules, with notes scoped to their actual statements. Their statuses remain unchanged. The later triality guard and remaining weighted-leakage boundary are described after the historical findings.
+## Current checks
+
+`python3 -B tools/audit_lean_claim_references.py` looks for each short name in
+the modules listed on its own row, ignoring comments and strings. There are no
+permitted missing names. The generated claim map is checked against the built
+modules from `03_FORMALIZATION` using `lake env lean tools/CheckClaimReferences.lean`
+after the `D0.All` build. Each reference must match exactly one exported name
+by complete namespace suffix. This catches both missing and ambiguous names.
+A declaration can be a definition or structure. To judge a result, read its
+hypotheses and conclusion and check how the consumer uses them.
+
+The [cubical differential](../03_FORMALIZATION/D0/Geometry/ArchiveCubicalDifferential.lean)
+defines `dForward` and proves degree raising and nilpotency. The
+[weighted proof](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean)
+now supplies the registered `archive_naive_weighted_degree_leakage_nogo_owner`.
+At every depth and for any strictly positive nonconstant site weight, a
+scalar unit probe gives a nonzero two-form entry of the square. Its
+`#print axioms` lists `propext`, `Classical.choice` and `Quot.sound`.
+The older scalar example remains available to replay its historical
+diagnostic. The obstruction concerns multiplication on the left by the
+site factor only. It does not single out a unique Hodge modification.
+
+## Findings at the November snapshot
+
+The table records the sources at `e96eb6a732f86203b4a921239334de82f99197a1`
+on 26 November 2026 and the first corrections. Use the
+[current registry](claims.csv) for the owning modules and precise scope.
 
 | Claim | Finding on checked source |
 |---|---|
@@ -14,18 +40,10 @@ Snapshot: the sources and registry at `e96eb6a732f86203b4a921239334de82f99197a1`
 | `D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001` | `archive_naive_weighted_degree_leakage_nogo_owner` was not found. The module contains `archive_naive_weighted_car_degree_leakage_nogo_owner`; its statement must be checked before inferring the full prose claim. |
 | `D0-MATTER-LOCALIZATION-OBSERVABLE-CANONICITY-001` | `matter_neutrality_m1_forced` was not found and was removed from the references. The retained owner proves a constant total readout on a class whose definition already assumes a zero source sum. |
 
-The eight names identified after the first two row repairs were also checked
-with Lean 4.30.0 after importing their declared modules and using their source
-namespaces. Lean reported each checked qualified identifier as unknown. The
-source files matched the locally compiled module inputs. Subsequent repairs
-cover six of those names across five rows. At that snapshot the remaining two
-names concerned the triality and weighted-leakage NO-GO rows. Claim statuses
-are unchanged. [Archive certificate review](ARCHIVE_CERTIFICATE_REVIEW.md)
-
-A [finite weighted-differential witness](research/sources/d0_weighted_leakage_2026_11_27/RESULT_RU.md)
-now proves a concrete non-nilpotent example and an unweighted control.
-It does not prove the full weighted-leakage description or resolve the
-missing registry reference.
+The [archive certificate review](ARCHIVE_CERTIFICATE_REVIEW.md) records
+the original finite controls. The [four-point example](research/sources/d0_weighted_leakage_2026_11_27/RESULT_RU.md)
+and the [first-level CAR witness](research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md)
+are independently replayable special cases.
 
 The named `triality_sedenion_s3_disjointness_guard` now exists in its registered
 module. It constructs two actions of the same six-element permutation group,
@@ -36,10 +54,3 @@ identify actions. The proof does not construct Spin(8) triality or the Brown
 sedenion action and does not decide whether those particular actions admit an
 intertwiner. The [independent finite comparison](research/sources/d0_s3_action_comparison_2026_11_27/RESULT_RU.md)
 is consistent with this scope.
-
-`python tools/audit_lean_claim_references.py` scans registry names against
-source declarations with comments and strings excluded. CI checks that the
-documented unresolved set does not grow or silently change. The optional
-`--strict` mode exits with a failure while any unresolved reference remains.
-Both modes report the unresolved names. A textual match is a screening result,
-not a check of namespace, theorem type, or proof.

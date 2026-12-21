@@ -18,9 +18,10 @@ compares two positive times in the declared heat-weight family at fixed
 identification and general monotonicity are recorded as separate analytic
 arguments, and the observable transfer and scale selection remain open.
 
-The [weighted differential witness](sources/d0_weighted_leakage_2026_11_27/RESULT_RU.md)
-proves a finite counterexample to universal nilpotency and the unweighted
-control. Its scope is the displayed four-point construction.
+The [weighted differential example](sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md)
+checks level zero with unscaled differences. The [compiled theorem](../../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean)
+now covers every archive level for strictly positive nonconstant weights.
+Only the placement `sqrt(w) d` is ruled out as a nilpotent differential.
 
 The [S3 action comparison](sources/d0_s3_action_comparison_2026_11_27/RESULT_RU.md)
 gives a finite obstruction to inferring equivalence from group identity alone.

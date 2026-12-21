@@ -31,10 +31,8 @@ text at that step. The triality note was subsequently updated to describe the
 new theorem above. `tools/validate_repo.py` now rejects extra or missing parsed fields;
 the regression check covers both malformed forms and a correctly quoted comma.
 
-The remaining missing weighted-leakage owner is tracked in the
-[Lean reference audit](LEAN_REFERENCE_AUDIT.md). Its original general
-operator claim and the exclusive Hodge interpretation must not be inferred
-from a scalar inequality or from one finite counterexample alone. The new
-[structural witness](research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md)
-proves a general conditional two-shift criterion and a concrete four-role CAR
-leakage at level 0; it does not prove every-level leakage or Hodge uniqueness.
+The [November witness](research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md)
+established the two-shift criterion and a four-role CAR example at level 0.
+The [current Lean audit](LEAN_REFERENCE_AUDIT.md) links the subsequent proof
+at every level for strictly positive nonconstant weights. Hodge uniqueness
+remains outside that claim.

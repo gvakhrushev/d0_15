@@ -13,6 +13,78 @@ import research_find as finder
 from research_citations import citations, render_citations
 
 
+class ClaimLocationsTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        for name, text in {
+            "02_REGISTRY/claims.csv": (
+                "claim_id,book,section,lean_module,lean_theorem,lean_status,python_cert,"
+                "release_status,assumption_ids,notes\n"
+                "D0-A,BOOK_01,first,D0.A,test,LEAN_PROVED,test.py,NO-GO,,First note\n"
+                "D0-AA,BOOK_01/02,second,,,OPEN,,PROOF-TARGET,ASSUMP-A,Second note\n"),
+            "02_REGISTRY/aliases.csv": (
+                "legacy_id,kind,canonical_claim_id,note\n"
+                "D0-OLD,CANONICAL_TARGET,D0-A,Old name\n"
+                "D0-TAG,LEGACY_BOOK_LABEL,,Heading\n"),
+            "02_REGISTRY/assumptions.csv": (
+                "assumption_id,claim_id,status,justification,failure_meaning\n"
+                "ASSUMP-A,D0-A,EXPLICIT,Requires extra input,No transfer\n"),
+            "01_BOOKS/BOOK_01_A.md": "D0-AA D0-AA\nD0-TAG\nD0-OLD\n",
+            "03_FORMALIZATION/D0/A.lean": "-- theorem test\n\ntheorem test : True := by trivial\n",
+            "04_CERTIFICATES/test.py": "raise AssertionError('do not run')\n",
+        }.items():
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+
+    def query(self, value, *options):
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            self.assertEqual(finder.main(["--claim", value, "--json", *options], root=self.root), 0)
+        return json.loads(stdout.getvalue())
+
+    def test_exact_id_isolated_no_inferred_book_link(self):
+        result = self.query("d0-a")
+        self.assertEqual(result["match_count"], 1)
+        row = result["results"][0]
+        self.assertFalse(row["mentions"])
+        self.assertEqual(row["source"], "02_REGISTRY/claims.csv#L2")
+        self.assertEqual(row["declaration_sites"], {"test": ["03_FORMALIZATION/D0/A.lean#L3"]})
+        self.assertEqual(row["certificates"], ["04_CERTIFICATES/test.py"])
+        self.assertEqual(row["declared_assumptions"], [])
+        self.assertEqual(row["related_assumptions"], ["ASSUMP-A"])
+
+    def test_assumption_reports_both_directions_and_limits(self):
+        result = self.query("ASSUMP-A")
+        self.assertEqual(result["match_count"], 2)
+        self.assertEqual(result["assumptions"]["ASSUMP-A"]["status"], "EXPLICIT")
+        self.assertEqual(self.query("second note")["results"][0]["mentions"],
+                         ["01_BOOKS/BOOK_01_A.md#L1"])
+        self.assertEqual(len(self.query("note", "--limit", "1")["results"]), 1)
+
+    def test_old_name_and_standalone_label(self):
+        self.assertEqual(self.query("D0-OLD")["results"][0]["claim_id"], "D0-A")
+        label = self.query("D0-TAG")
+        self.assertEqual(label["results"], [])
+        self.assertEqual(label["label"]["mentions"], ["01_BOOKS/BOOK_01_A.md#L2"])
+        self.assertEqual(self.query("absent")["match_count"], 0)
+
+    def test_aliases_track_first_lines_and_reject_shadowing(self):
+        from book_claim_coverage import alias_view, book_references
+        refs = book_references(self.root)
+        row = dict(legacy_id="D0-OLD", kind="CANONICAL_TARGET", canonical_claim_id="D0-A")
+        self.assertEqual(list(alias_view([row], {"D0-A"}, refs))[0]["first_reference"],
+                         "BOOK_01_A.md:3")
+        for change in [dict(legacy_id="D0-A"), dict(canonical_claim_id="D0-NONE"),
+                       dict(legacy_id="D0-NONE"), dict(kind="LEGACY_BOOK_LABEL")]:
+            with self.subTest(change), self.assertRaises(ValueError):
+                list(alias_view([dict(row, **change)], {"D0-A"}, refs))
+        with self.assertRaises(ValueError):
+            list(alias_view([row, row], {"D0-A"}, refs))
+
+
 class ResearchFindTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

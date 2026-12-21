@@ -1539,7 +1539,7 @@ The exact test `vp_finite_spin2_wave_operator_concrete.py` checks all ten basis 
 The explicit projector has rank two and kernel dimension eight (`D0-SPIN2-001`). The two matrices above are linearly independent, and every output is a linear combination of them. The corresponding component arithmetic is $10-8=2$.
 
 `D0.Geometry.FiniteSpin2DOF` evaluates the supplied massless count $d(d-3)/2$ at $d=4$. To interpret the eight removed dimensions as gauge and constraints in a particular dynamics one needs its equations and a proof of independence of the reductions. The four gauge generators and one trace generator alone span at most five dimensions.
-
+<a name="0740-entropic-archive-to-macro-einstein-interface"></a>
 ## 07.40 Capacity, flux and a macroscopic interpretation
 
 [EntropicArchiveInterface](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean) uses symmetric nonnegative edge weights. A region $S$ has cut capacity

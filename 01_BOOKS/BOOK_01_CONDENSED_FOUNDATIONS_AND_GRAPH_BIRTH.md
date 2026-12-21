@@ -90,7 +90,7 @@ Consider a comparison that can be repeated after its original input disappears. 
 - **Test.** Without access to a verdict the reader cannot perform the specified check.
 
 These arguments motivate the functions [^b01-4]. Each implementation still has to supply its code and access procedures.
-
+<a name="0112-the-distinguishability-structure"></a>
 ### 01.1.2 The distinguishability tuple Σ (DEF 1.1.1)
 
 The distinguishability structure is the tuple

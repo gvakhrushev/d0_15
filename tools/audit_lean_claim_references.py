@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Detect registry theorem names absent from Lean source declarations.
+"""Check short names within the Lean modules listed by each claim.
 
-This lexical scan is a lower bound: matching short names do not establish a
-namespace, type, or proof. Resolve a candidate against Lean before changing an
-owner. The non-growth check reports the documented unresolved reference.
-Use --strict to fail on every unresolved name, including the known baseline.
+This fast lexical check rejects missing owners before a build. After building
+D0.All, tools/CheckClaimReferences.lean checks unique namespace suffixes in
+the compiled modules. Neither step establishes the meaning of a theorem.
 """
 from __future__ import annotations
 
@@ -14,12 +13,6 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-KNOWN_UNRESOLVED = {
-    (
-        "D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001",
-        "archive_naive_weighted_degree_leakage_nogo_owner",
-    ),
-}
 DECLARATION = re.compile(
     r"\b(?:theorem|lemma|def|abbrev|structure|inductive|class|axiom|opaque)"
     r"\s+([^\W\d][\w'?!]*(?:\.[^\W\d][\w'?!]*)*)"
@@ -89,54 +82,53 @@ def erase_comments_and_strings(source: str) -> str:
     return "".join(result)
 
 
-def find_unresolved(root: Path) -> tuple[set[tuple[str, str]], int]:
-    declarations: set[str] = set()
-    for path in (root / "03_FORMALIZATION" / "D0").rglob("*.lean"):
-        source = path.read_text(encoding="utf-8")
-        declarations.update(
-            name.rsplit(".", 1)[-1]
-            for name in DECLARATION.findall(erase_comments_and_strings(source))
-        )
+def declarations(path: Path) -> dict[str, list[int]]:
+    """Index declaration sites by short name. A name can occur in several namespaces."""
+    source = erase_comments_and_strings(path.read_text(encoding="utf-8"))
+    result: dict[str, list[int]] = {}
+    for match in DECLARATION.finditer(source):
+        key = match[1].rsplit(".", 1)[-1]
+        result.setdefault(key, []).append(source.count("\n", 0, match.start()) + 1)
+    return result
 
+
+def module_path(root: Path, module: str) -> Path:
+    return (root / "03_FORMALIZATION").joinpath(*module.split(".")).with_suffix(".lean")
+
+
+def find_unresolved(root: Path) -> tuple[set[tuple[str, str]], int]:
+    by_module = {}
     unresolved: set[tuple[str, str]] = set()
     checked = 0
     with (root / "02_REGISTRY" / "claims.csv").open(
         encoding="utf-8", newline=""
     ) as source:
         for row in csv.DictReader(source):
-            if not row["lean_module"].strip():
-                continue
+            modules = [m.strip() for m in row["lean_module"].split(";") if m.strip()]
+            for module in modules:
+                if module not in by_module:
+                    by_module[module] = declarations(module_path(root, module))
             for entry in row["lean_theorem"].split(";"):
                 name = entry.strip()
                 if not name:
                     continue
                 checked += 1
-                if name.rsplit(".", 1)[-1] not in declarations:
+                if not any(name.rsplit(".", 1)[-1] in by_module[m] for m in modules):
                     unresolved.add((row["claim_id"], name))
     return unresolved, checked
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--strict", action="store_true", help="fail if any name remains unresolved"
-    )
-    args = parser.parse_args()
+    parser.add_argument("--strict", action="store_true", help="kept for compatibility, now the default")
+    parser.parse_args()
     unresolved, checked = find_unresolved(ROOT)
     for claim, name in sorted(unresolved):
         print(f"UNRESOLVED {claim} {name}")
-    unexpected = unresolved - KNOWN_UNRESOLVED
-    resolved = KNOWN_UNRESOLVED - unresolved
-    if unexpected or resolved:
-        print("FAIL: unresolved Lean reference baseline changed; review the declarations")
-        return 1
-    if args.strict and unresolved:
+    if unresolved:
         print(f"FAIL: {len(unresolved)} unresolved Lean references")
         return 1
-    print(
-        f"PASS non-growth: {checked} registry references scanned, "
-        f"{len(unresolved)} known unresolved"
-    )
+    print(f"PASS: {checked} short names found in the listed Lean modules")
     return 0
 
 

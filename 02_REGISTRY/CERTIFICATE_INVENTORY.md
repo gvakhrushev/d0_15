@@ -70,8 +70,15 @@
 
 ## Проверка ID и статусов
 
-Regex действующего валидатора нашёл 482 уникальных ID в книгах. Из них 425 находятся только в `claims.csv`, 56 только в `aliases.csv`, один в обоих файлах, неразрешённых нет. Из 58 записей `aliases.csv` у 56 отсутствует каноническая цель, они маркированы как исторические идентификаторы. `D0-ACTION-001`, `D0-CARRIER-001` и `D0-CKM-001` уже входят в эту группу. `D0-3-` в [BOOK_07](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#L1387) входит в термин `D0-3-manifold`.
+Для актуальной привязки используйте `python3 -B tools/book_claim_coverage.py --check`.
+[Указатель](book_claim_coverage.csv) сопоставляет все зарегистрированные ID с буквальными
+упоминаниями во всех десяти книгах, включая имена без трёхзначного окончания.
+Пустое поле упоминаний само по себе ничего не говорит о наличии доказательства.
+В [таблице прежних обозначений](aliases.csv) вторая ссылка на существующий ID
+допускается только с явной канонической целью. Самостоятельному ID оставлена одна запись
+в [реестре](claims.csv). У методических меток и старых сокращений без цели
+нет собственного научного статуса.
 
 Единственный `UNPROVED` — `D0-ALBERT-SM-SUBGROUP-REPRESENTATION-OWNER-001`, `PROOF-TARGET`, для точного построения вложения и действия, без зарегистрированной теоремы. [Строка](claims.csv#L827).
 
-Шесть строк имеют `release_status=DEPRECATED`, ещё одна имеет `lean_status=DEPRECATED`, `release_status=EXTERNAL-BACKGROUND`. Три deprecated-записи названы в книгах с исторической квалификацией. [Седенионы](../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#L1072) · [solid/TC](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L868) · [Gromov–Hausdorff](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#L2099).
+Шесть строк имеют `release_status=DEPRECATED`, ещё одна имеет `lean_status=DEPRECATED`, `release_status=EXTERNAL-BACKGROUND`. Три deprecated-записи названы в книгах с исторической квалификацией. [Седенионы](../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#L496) · [solid/TC](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L868) · [Gromov–Hausdorff](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#L1773).

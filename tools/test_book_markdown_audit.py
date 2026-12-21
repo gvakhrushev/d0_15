@@ -39,5 +39,26 @@ class BookMarkdownAuditTest(unittest.TestCase):
         self.assertEqual(issues['certificates'], ['vp_missing.py'])
 
 
+    def test_relative_links_and_duplicate_headings(self):
+        issues = self.check(
+            '# One\n# One\n<a name="legacy"></a>\n'
+            '[heading](BOOK_00.md#one-1) [line](#L1-L2) [old](#legacy)\n'
+            '[url](https://example.com) `[code](missing.md)`\n'
+            '~~~\n# Sample\n[code](absent.md)\n~~~\n'
+            '[bad](#sample) [missing](missing.md) [back](#L2-L1) [beyond](#L99)\n'
+        )
+        self.assertEqual(len(issues['links']), 4)
+        self.assertIn('unknown heading #sample', issues['links'][0])
+        self.assertIn('missing file missing.md', issues['links'][1])
+
+    def test_footnotes_need_one_definition_and_at_least_one_use(self):
+        issues = self.check(
+            'OK[^ok] `[^sample]` and missing[^missing]\n'
+            '[^ok]: reference\n[^ok]: extra\n[^forgot]: orphan\n'
+        )
+        self.assertEqual(issues['footnotes'],
+                         ['duplicate ok at 3', 'undefined missing', 'unused forgot at 4'])
+
+
 if __name__ == '__main__':
     unittest.main()

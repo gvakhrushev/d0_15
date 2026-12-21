@@ -74,7 +74,7 @@ One can choose $D^2=L_{\rm sym}$ or specify another Laplacian. Record the choice
 Every term is entire in $s$. The proposed dimension pole [^b03-6] therefore requires a separate limit and proof of continuation [^b03-1]. At zero this sum counts the rank. Assigning mass units to the levels or using the A0/A2 expansion of Book 08 needs additional hypotheses.
 
 The edge model uses $\zeta_E(s)=358(p^2)^{-s}+(p^2-p^5)^{-s}$. Thus $\zeta_E(0)=359$ and $\zeta_E(-1)=359p^2-p^5=\alpha_{\rm top}^{-1}$, by [the two integer moments](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean). The latter is a trace. The shift $p^5=\xi_5$ is already included. The difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ is a separate question in Book 02 [^b03-7].
-
+<a name="0313-why-the-wavefunction-is-an-algebraic-sum-of-path-memory-classes-the-412"></a>
 ### 03.1.3 Path memory and a wavefunction model (THE 4.1.2)
 
 Assign a class to each path in an admitted finite family. Concatenation must respect multiplication in the chosen memory quotient [^b03-8].
@@ -139,7 +139,7 @@ The single-scale convention requires
 ```
 
 A second measured scale can test the model. Using it to set a sector parameter changes the calibration contract.
-
+<a name="0330-why-an-action-exists-at-all-the-statistical-sum-over-histories"></a>
 ### 03.3.0 Weights and the statistical sum over histories
 
 At level $k$ specify a finite set of admitted histories $\Gamma_D(k)$, a weight $w$ and a memory class $q$ [^b03-13]. Form
@@ -160,7 +160,7 @@ If a level allows arbitrarily many repetitions, bound the duration or supply a c
 Then $w(\gamma)=\varphi^{-S(\gamma)}$ [^b03-15]. Probabilities need normalization. Replacing $S$ by $iS$ gives a phase and changes the interpretation.
 
 **Factorization.** For Cartesian histories with product weights and tensor-product classes, distributivity gives $Z=Z_1\otimes Z_2$ [^b03-16] [^b03-17]. Disconnected paths can still share a preparation or a global constraint.
-
+<a name="0330a-action-is-assembly-cost-not-an-imported-functional"></a>
 ### 03.3.0a Work and information along a history
 
 The proposed physical score counts traversals and visits, including repetitions [^b03-18].
@@ -429,7 +429,7 @@ P(i\to f)=|\langle f|\mathcal S_{finite}|i\rangle|^2
 ```
 
 for normalized inputs, an isometry and a complete orthonormal output basis. With loss, include all omitted outcomes or label the conditional distribution. Book 04 handles the kinematic comparison.
-
+<a name="why-the-registry-is-finite-and-why-amplitudes-not-probabilities-populate-it"></a>
 ### Assumptions for a finite transition registry
 
 Distinguish the finite test alphabet, the set of histories, the rule for composing transitions and the final response [^b03-34]. Each needs a separate argument.
