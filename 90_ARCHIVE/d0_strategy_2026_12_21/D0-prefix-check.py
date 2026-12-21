@@ -1,4 +1,4 @@
-"""Finite checks for §§29–58, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–59, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -843,7 +843,7 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
         cut = -c / t
         above = cut < 0 or cut*cut + cut < 1
         return above if t > 0 else not above
-
+    prices = {3: [], 6: []}
     def run(u, mixed, reroute=False):
         ops = []
         def letters(bit, s):
@@ -904,7 +904,7 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
                         costs[gross] += 1
                         traces[-1][i, dest] = (power, gross, 2+colour[i], 2+col)
             colour, W = after, D
-        occupied_prices(traces, add, mul, scale, zero, one, p)
+        prices[u].append(occupied_prices(traces, u, W, add, mul, scale, zero, one, p))
         assert colour == start and len(ops) == 76
         assert costs == {3: 2624, 4: 3776, 5: 512}
         assert sum(k*n for k, n in costs.items()) == 25536
@@ -932,7 +932,7 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
     for u in (3, 6):
         assert plain[u] == run(u, True)
         assert plain[u] == run(u, False, reroute=True)
-    print("Literal words: equal prepared outputs at each q, 76 ticks, 6912 arrows, gross 25536")
+    compare_prepaid_prices(prices)
 
 
 def occupied_pair_test(add, mul, times, zero, one, a, p):
@@ -975,7 +975,7 @@ def occupied_pair_test(add, mul, times, zero, one, a, p):
     print("Occupied pair: exact blank outputs, error after reading the old names 0 vs 2p^3")
 
 
-def occupied_prices(traces, *ring):
+def occupied_prices(traces, turns, W, *ring):
     # Each entry is an actual layer of §42. Keep the *gross* invoices and
     # both endpoint credits until the last normalization of the odds.
     assert len(traces) == 76
@@ -1023,12 +1023,12 @@ def occupied_prices(traces, *ring):
                 assert recovered-k == 2*delta[t]
                 errors[recovered-k] += 1
         assert errors == ({0: 6656, 2: 128, -2: 128} if bump else {0: 6912})
-
+    scene_input_scale(traces, *ring)
     # A single undifferentiated readout misses a swap of old-name weights.
     old = [2, 3, 3, 4]
     paid = [d + 2*dc for d, dc in zip(old, [1, 0, 0, -1])]
     assert old != paid and sorted(old) == sorted(paid)
-    scene_input_scale(traces, *ring)
+    return prepaid_slots(traces, turns, W, *ring)
 
 def permutation_slope():
     from fractions import Fraction as Q
@@ -1844,6 +1844,109 @@ def clock_scale_derivative():
     print("G12 scale derivative, 425 x 8 modes; work and unbalanced control:", work, drift)
 
 
+def prepaid_slots(traces, u, work, add, mul, scale, zero, one, p):
+    # A free position is unfilled. Already written digits are never reused.
+    from fractions import Fraction as Q
+    import sys
+    L = len(traces)
+    double = [len(layer) == 128 for layer in traces]
+    reserve = [int(double[t-1] and double[t]) for t in range(L)]
+    offsets = [reserve[(t+1) % L]-reserve[t] for t in range(L)]
+    n = sum(reserve)
+    assert n == 2*u+2 and sum(offsets) == 0
+    assert offsets.count(1) == offsets.count(-1) == n
+    gross_total = 0
+    for t, layer in enumerate(traces):
+        delta = offsets[t]
+        assert not delta or double[t]
+        tickets = [set() for _ in range(32)]
+        for (i, j), (k, gross, left, right) in layer.items():
+            medium = "10" if (i ^ j) & 16 else "0"
+            command = ("10" if (i ^ j) & 15 else "0") if double[t] else ""
+            digits = medium+command
+            assert len(digits) == k
+            tickets[i].add(digits)
+            paid = gross+delta
+            gross_total += paid
+            available = left-2+2*reserve[t]
+            bought = 2*(paid-left)
+            free = right-2+2*reserve[(t+1) % L]
+            assert paid > 0 and bought >= 0
+            assert available+bought-len(digits) == free
+            assert 2*paid-left-right == k+2*delta
+        for row in tickets:
+            assert len(row) == (4 if double[t] else 2)
+            assert all(a == b or not b.startswith(a) for a, b in product(row, repeat=2))
+            least = min(map(len, row))
+            assert least in (1, 2)
+            assert (least+2*delta == 0) == (delta < 0)
+    assert gross_total == 25536
+    # Two moments of (I-T)* (I-T) minus 2I. Only shifts by 0 survive.
+    pp = mul(p, p)
+    invpp = add(scale(2, one), p)
+    shifts = [{1: pp, 0: one, -1: invpp}[m] for m in offsets]
+    diag = [add(x, scale(-1, one)) for x in shifts]
+    assert add(*diag) == scale(n, one)
+    assert add(*(mul(x, x) for x in diag), scale(2, add(*shifts))) == scale(2*L+5*n, one)
+    # p > 3/5, so beta < 4/5. exp(2*chi) <= 1/(1-2*chi).
+    assert Q(3, 5)**2+Q(3, 5) < 1
+    chi = Q(4, 5*22)
+    assert chi/(2*(1-2*chi)) < Q(1, 50)
+    gap = Q(6, L)-(2+5*Q(14, L))/50
+    assert 22*gap/(425*26) > Q(4, 10**5)
+    y = Q(2, 5*2**20)
+    assert y/(1-3*y+y*y) < Q(4, 10**7)
+    assert Q(4, 10**5)-16*6*Q(4, 10**7) == Q(16, 10**7)
+    if "--clock" in sys.argv[1:]:
+        return prepaid_price(work, offsets)
+
+
+def prepaid_price(work, offsets):
+    # Collapse the unitary parts onto the last link; keep every local scale.
+    import numpy as np
+    p, z = (np.sqrt(5.)-1)/2, 2.**-20
+    a, beta, L = np.sqrt(p), 2*p*p, len(offsets)
+    G = np.array([[a, -p], [p, a]])
+    # Evaluate integer residues before rounding; the coefficients nearly cancel.
+    from decimal import Decimal, localcontext
+    with localcontext() as ctx:
+        ctx.prec = 64
+        r = ((Decimal(5).sqrt()-1)/2).sqrt()
+        W = np.array([[float(i+r*(j+r*(k+r*l))) for i, j, k, l in row] for row in work])
+    U = np.eye(2)
+    for _ in offsets:
+        U = np.einsum("ij,jk->ik", G, U)
+    phases = np.linalg.eigvals(np.kron(U, W))
+    np.testing.assert_allclose(abs(phases), 1., atol=2.e-11, rtol=0)
+    s = p**np.array(offsets)
+    T = np.zeros((len(phases), L, L), dtype=complex)
+    T[:, (np.arange(L)+1) % L, np.arange(L)] = s
+    T[:, 0, -1] *= phases
+    d = np.eye(L)-T
+    x = np.linalg.eigvalsh(np.einsum("bki,bkj->bij", d.conj(), d)).ravel()
+    b = offsets.count(1)/L
+    np.testing.assert_allclose([np.mean(x-2), np.mean((x-2)**2)], [b, 2+5*b], atol=1.e-11, rtol=0)
+    part = np.repeat(np.arange(3), [9, 11, 13])
+    A = (part[:, None] != part[None, :]).astype(float)
+    c = 1/(2+A.sum(axis=1))
+    ls = np.sqrt(np.outer(c, c))*(np.diag(A.sum(axis=1))-A)
+    lam = np.linalg.eigvalsh(ls+x[:, None, None]*np.diag(c))
+    heat = np.log(359*len(x)+2*np.exp(-beta*lam).sum())/beta
+    fb = -16*np.log1p(-z*p*p*s*s).sum()
+    return heat, fb
+
+
+def compare_prepaid_prices(prices):
+    print("Literal words: equal prepared outputs at each q, 76 ticks, 6912 arrows, gross 25536")
+    assert len(prices[3]) == len(prices[6]) == 3
+    if prices[3][0] is None:
+        return
+    for (h3, j3), (h6, j6) in zip(prices[3], prices[6]):
+        assert h3-h6 > 4.e-5 and 0 < j6-j3 < 3.84e-5
+        assert h3+j3-h6-j6 > 1.6e-6
+        print("Prepaid comparison, u=3 minus u=6, heat and feedback:", h3-h6, j3-j6)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1877,6 +1980,7 @@ if __name__ == "__main__":
     print("Active invoices: unequal scene degrees detect each offset even at unchanged joint weight")
     print("One cut slope separates balanced fees and archive twists; fixed-angle and overlap controls verified")
     one_retained_bound(*ring)
+    print("Prepaid pairs: 8 vs 14, same gross bill and old digits, full price gap above 0.0000016")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
