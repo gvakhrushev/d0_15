@@ -60,7 +60,7 @@ On the same selected spectra:
 
 | estimator | core | side | core fraction | one-sided p | reading |
 |---|---:|---:|---:|---:|---|
-| final `Z` | 29,083 | 28,549 | 0.504633 | 0.01320 | below frozen threshold |
+| final `Z` | 29,083 | 28,549 | 0.504633 | 0.01320 | p above cutoff |
 | `Z_RR` | 29,274 | 28,906 | 0.503163 | 0.06406 | no excess |
 | `Z_QN` | 28,779 | 27,888 | 0.507862 | 0.00009245 | estimator-only formal excess |
 
@@ -75,7 +75,7 @@ a robust physical result.
 
 The identical frozen statistic was run without refitting on the SDSS DR16Q quasar-only catalogue,
 obtained as the two-column best-redshift table from CDS/VizieR VII/289.  It contains 750,414 unique
-quasars; the pinned response SHA-256 is
+identifiers. There are 750,404 finite positive redshifts. The original response SHA-256 was
 
 `996c167c6469b0dc01670d6b2d9de4241ea396ce50e2b1cdbb430effc901769e`.
 
@@ -116,21 +116,33 @@ power-law diagnostic gives \(\chi^2=26.00\).  Therefore the failure is not a rou
 single phi boundary: the recovered physical step law has the wrong global behavior and forces four
 widely separated BAO points inside one constant step.
 
-## Theory consequence
+Removing one bin and the matching covariance row and column at a time gives
+$\chi^2=6011.69,6320.62,4892.85,6699.77,7526.20,988.48$ in increasing redshift order,
+each on four degrees of freedom. No single omission restores this model.
 
-This is a useful negative closure, not a failure of the internal formalization.
+## Scope and replay
 
-1. The Lean-proved internal depth/frequency cocycle remains exactly what it was: a conditional
-   internal/bridge theorem.
-2. The stronger astronomical identification “QSO redshifts have phi-level excesses” is not
-   independently detected under the frozen local statistic.
-3. The direct identification of the recovered step function with conventional Hubble \(H(z)\) is
-   empirically false and must not be used as a D0 prediction.
-4. The `Z_QN` control demonstrates why the project requires two independent detections: a
-   catalogue algorithm can manufacture a formally impressive sigma without the final estimator or
-   an independent survey reproducing it.
+The measurements leave the internal depth and frequency identities unchanged. Neither
+catalogue meets the joint criterion. The direct stepwise expansion law fails the radial
+test. The [repeated-observation](redshift_drift_direct.md) and
+[drift plus expansion](redshift_drift_expansion_coupled.md) comparisons test different
+physical hypotheses.
 
-The next live red point should therefore be a bridge-derived relation whose apparatus mapping is
-specified before data — most naturally a calibrated redshift-drift relation — rather than another
-search for peaks at phi-labelled catalogue coordinates.
+Run from the repository root after installing the certificate requirements and Astropy
+(for the 816 MB FITS file). Each command verifies its inputs and compares the calculated
+selection, primary statistic, controls and decision with the original JSON. Only the ignored
+cache and runtime output directory are written.
 
+```sh
+python3 -B 04_CERTIFICATES/vp_phi_qso_redshift_levels_desi_dr1.py --fetch --check
+python3 -B 04_CERTIFICATES/vp_phi_qso_redshift_levels_sdss_dr16q.py --fetch --check
+python3 -B 04_CERTIFICATES/vp_phi_step_h_desi_dr2.py --fetch --check
+```
+
+A fresh [VizieR query](https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/289) contains
+a new time and server name. The [SDSS manifest](../DESI/phi_qso_sdss_dr16q_manifest.json)
+keeps the original hash and records a second, Harvard mirror response on 2026-12-21.
+For a new response the reader verifies the sorted designation and redshift rows against
+the mirror digest, including missing redshifts. All recorded counts and diagnostics agree.
+This comparison cannot establish byte equality with the earlier download. For DESI the
+checks use full file hashes.

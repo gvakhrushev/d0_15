@@ -30,9 +30,9 @@ D0-CMB-NS-LAPLACIAN-IDS-OWNER-001,C8-cmb,CERT-CLOSED,D0.Cosmology.CMBLaplacianID
 D0-REHEATING-HEAT-TRACE-JUMP-001,C8-cmb,CERT-CLOSED,D0.Cosmology.ReheatingHeatTraceJump,vp_reheating_heat_trace_jump.py,BOOK_08/08.v15,,,False
 D0-NEUTRINO-MASS-PASSPORT-001,D-passport,PASSPORT-CLOSED,,vp_neutrino_mass_passport.py,BOOK_04/04.8,,,False
 D0-REHEATING-ENERGY-BUDGET-OWNER-001,C8-cmb,CERT-CLOSED,D0.Cosmology.ReheatingEnergyBudgetOwner,vp_reheating_energy_budget_owner.py,BOOK_08/08.v15,,,False
-D0-REHEATING-HEATTRACE-ENERGY-FUNCTIONAL-001,C8-cmb,CERT-CLOSED,D0.Cosmology.HeatTraceEnergyFunctional,vp_heat_trace_energy_functional.py,BOOK_08/08.v15,,,False
-D0-INFLATIONLESS-THRESHOLD-ENERGY-OWNER-001,misc,CERT-CLOSED,D0.Cosmology.InflationlessThresholdEnergyOwner,vp_inflationless_threshold_energy_owner.py,BOOK_08/08.v15,,,False
-D0-REHEATING-NO-INFLATON-NOGO-001,C8-cmb,NO-GO,D0.Cosmology.InflationlessThresholdEnergyOwner,vp_inflationless_threshold_energy_owner.py,BOOK_08/08.v15,,,False
+D0-REHEATING-HEATTRACE-ENERGY-FUNCTIONAL-001,C8-cmb,CERT-CLOSED,D0.Cosmology.HeatTraceEnergyFunctional,vp_reheating_energy_budget_owner.py,BOOK_08/08.v15,,,False
+D0-INFLATIONLESS-THRESHOLD-ENERGY-OWNER-001,misc,CERT-CLOSED,D0.Cosmology.InflationlessThresholdEnergyOwner,vp_reheating_energy_budget_owner.py,BOOK_08/08.v15,,,False
+D0-REHEATING-NO-INFLATON-NOGO-001,C8-cmb,NO-GO,D0.Cosmology.InflationlessThresholdEnergyOwner,vp_reheating_energy_budget_owner.py,BOOK_08/08.v15,,,False
 D0-ALPHA-FESHBACH-DIXMIER-OWNER-001,C1-alpha,PROOF-TARGET,,vp_alpha_feshbach_dixmier_owner.py,BOOK_02/02.13,,missing profinite/tower Dixmier pairing: residue->Delta_alpha normalization over the infinite 2^11 tower (external Dixmier/Wodzicki); finite heat trace cannot supply the 1/s pole,True
 D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001,C3-lepton,PROOF-TARGET,,vp_lepton_indirect_coefficient_owner.py,BOOK_04/04.8,,"missing finite Green resolvent G_shell over the shell torus with provably-(0,1/4,1/3) branch indices PLUS operator uniqueness (branch index alone does not determine the operator)",True
 D0-PHASON-WZ-EXPLICIT-FUNCTION-001,C4-phason,PROOF-TARGET,,vp_phason_wz_explicit_function.py,BOOK_08/08.51,,missing continuum interpolation w_N -> w_D0(u) of the integer-window ratio on a declared late-time domain,True

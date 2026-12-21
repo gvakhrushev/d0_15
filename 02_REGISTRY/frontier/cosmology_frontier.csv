@@ -6,9 +6,9 @@ D0-PHASON-WDE-SIGN-NORMALIZATION-OWNER-001,frozen,CERT-CLOSED,D0.Cosmology.Phaso
 D0-PHASON-PRESSURE-EOS-SCAFFOLD-001,frozen,CERT-CLOSED,D0.Cosmology.PhasonWZTransfer,vp_phason_pressure_eos_scaffold.py,BOOK_08,,,False
 D0-CMB-NS-LAPLACIAN-IDS-OWNER-001,frozen,CERT-CLOSED,D0.Cosmology.CMBLaplacianIDS,vp_cmb_ns_laplacian_ids.py,BOOK_08/08.v15,,,False
 D0-PHI-LADDER-SEMIGROUP-001,frozen,CERT-CLOSED,D0.IM.ContinuumFromFractalTick,vp_continuum_from_fractal_tick.py,BOOK_02,,,False
-D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001,A,CERT-CLOSED,D0.Cosmology.PhasonInitialCovariance,vp_phason_initial_covariance_owner.py,BOOK_08/08.COSMOLOGY-CLOSURE,D0-REHEATING-ENERGY-BUDGET-OWNER-001,,False
-D0-PHASON-INITIAL-COVARIANCE-OWNER-001,A,CERT-CLOSED,D0.Cosmology.PhasonInitialCovariance,vp_phason_initial_covariance_owner.py,BOOK_08/08.COSMOLOGY-CLOSURE,D0-REHEATING-ENERGY-BUDGET-OWNER-001,,False
-D0-CMB-FIEDLER-FREEZEOUT-OWNER-001,D,CERT-CLOSED,D0.Cosmology.CMBFiedlerFreezeout,vp_cmb_fiedler_freezeout_owner.py,BOOK_08/08.COSMOLOGY-CLOSURE,D0-CONNECTIVITY-SPECTRAL-GAP-SPEED-001,,False
+D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001,A,CERT-CLOSED,D0.Cosmology.PhasonInitialCovariance,vp_reheating_energy_budget_owner.py,BOOK_08/08.COSMOLOGY-CLOSURE,D0-REHEATING-ENERGY-BUDGET-OWNER-001,,False
+D0-PHASON-INITIAL-COVARIANCE-OWNER-001,A,CERT-CLOSED,D0.Cosmology.PhasonInitialCovariance,vp_reheating_energy_budget_owner.py,BOOK_08/08.COSMOLOGY-CLOSURE,D0-REHEATING-ENERGY-BUDGET-OWNER-001,,False
+D0-CMB-FIEDLER-FREEZEOUT-OWNER-001,D,CERT-CLOSED,D0.Cosmology.CMBFiedlerFreezeout,vp_cmb_ns_laplacian_ids.py,BOOK_08/08.COSMOLOGY-CLOSURE,D0-CONNECTIVITY-SPECTRAL-GAP-SPEED-001,,False
 D0-DARK-RATIO-TRANSFER-OWNER-001,F,CERT-CLOSED,D0.Cosmology.DarkArchiveTransfer,vp_dark_archive_transfer_owner.py,BOOK_08/08.COSMOLOGY-CLOSURE,,,False
 D0-ARCHIVE-PHASON-METRIC-TRANSFER-OWNER-001,F,CERT-CLOSED,D0.Cosmology.DarkArchiveTransfer,vp_dark_archive_transfer_owner.py,BOOK_08/08.COSMOLOGY-CLOSURE,,,False
 D0-COSMOLOGY-INTERNAL-TRANSFER-COMPOSITION-001,F,CERT-CLOSED,D0.Cosmology.DarkArchiveTransfer,vp_dark_archive_transfer_owner.py,BOOK_08/08.COSMOLOGY-CLOSURE,D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001,,False
@@ -28,5 +28,5 @@ D0-CMB-PHASON-SPECTRUM-PASSPORT-001,G,PROOF-TARGET,,,BOOK_08/08.COSMOLOGY-CLOSUR
 D0-DARK-RATIO-PASSPORT-001,G,PROOF-TARGET,,,BOOK_08/08.COSMOLOGY-CLOSURE,D0-DARK-RATIO-TRANSFER-OWNER-001,external cosmological-parameter data manifest mapping the internal 10/11 to an observable tuple (seven-field passport; the internal owner is CERT-CLOSED),True
 D0-COSMOLOGY-FROZEN-PASSPORTS-OWNER-001,G,PROOF-TARGET,,,BOOK_08/08.COSMOLOGY-CLOSURE,D0-DARK-RATIO-PASSPORT-001,composition over CMB + dark passports once their external-data manifests exist (CPL passport already PASSPORT-CLOSED),True
 D0-COSMOLOGY-REHEATING-TO-CMB-CLOSURE-001,umbrella,PROOF-TARGET,,,BOOK_08/08.COSMOLOGY-CLOSURE,D0-CMB-NS-INTERNAL-EXPRESSION-001,"full chain has open links: n_s value via forced smoothing, and physical w_DE magnitude; the chain is machine-owned through reheating -> phason covariance -> Fiedler -> dark transfer",True
-D0-CMB-NS-SMOOTHING-UNDETERMINED-NOGO-001,D,NO-GO,D0.Cosmology.CMBNsSmoothingUndeterminedNoGo,vp_cmb_ns_smoothing_undetermined_nogo.py,BOOK_08/08.COSMOLOGY-CLOSURE,D0-CMB-FIEDLER-FREEZEOUT-OWNER-001,,False
+D0-CMB-NS-SMOOTHING-UNDETERMINED-NOGO-001,D,NO-GO,D0.Cosmology.CMBNsSmoothingUndeterminedNoGo,vp_cmb_ns_laplacian_ids.py,BOOK_08/08.COSMOLOGY-CLOSURE,D0-CMB-FIEDLER-FREEZEOUT-OWNER-001,,False
 D0-CMB-PHASON-TRANSFER-MAXIMALITY-NOGO-001,E,NO-GO,D0.Cosmology.PhasonTransferMaximalityNoGo,,BOOK_08/08.COSMOLOGY-CLOSURE,D0-CMB-PHASON-TRANSFER-OWNER-001,,False

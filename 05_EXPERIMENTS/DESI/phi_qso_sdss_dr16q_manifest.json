@@ -11,5 +11,13 @@
   "sample_data": false,
   "status": "READY",
   "same_frozen_levels_and_statistic_as_desi": true,
-  "no_refit": true
+  "no_refit": true,
+  "mirror": {
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VII/289/dr16q&-out=SDSS,z&-out.max=unlimited",
+    "local_path": "05_EXPERIMENTS/_EXTERNAL_DATA_CACHE/sdss_qso/SDSS_DR16Q_VII_289_vizier.tsv",
+    "request_date_utc": "2026-12-21T15:09:01Z",
+    "response_sha256_at_request": "e1d4a629222ebbe483b05fac4c25ce1ae06bdae59012bfa4d7e10ef5f23968f3",
+    "rows_sha256": "182f4d9e9d634607dfd2b26480fbd81dbec9be818909ee300b7ff69f72c21658",
+    "canonicalization": "Sort ASCII rows by unsigned byte order after stripping each field. Hash SDSS, tab, z (including empty), LF. Omit VizieR headers and blank lines."
+  }
 }

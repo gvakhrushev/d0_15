@@ -9,10 +9,12 @@ with one fitted positive normalization C.  No phase, base, boundary, or bin is f
 """
 from __future__ import annotations
 
-import hashlib
+import argparse
 import json
 import math
 from pathlib import Path
+
+from cert_runtime import assert_json_artifact_matches, output_path, pinned_input
 
 import mpmath as mp
 import numpy as np
@@ -26,30 +28,6 @@ PHI = (1.0 + math.sqrt(5.0)) / 2.0
 ALPHA_REJECT = 0.001
 
 
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def load_manifest() -> tuple[dict, Path, Path]:
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    mean_path = ROOT / manifest["mean_local_path"]
-    cov_path = ROOT / manifest["covariance_local_path"]
-    for label, path, expected in (
-        ("mean", mean_path, manifest["mean_sha256"]),
-        ("covariance", cov_path, manifest["covariance_sha256"]),
-    ):
-        assert path.is_file(), f"SKIP_EXTERNAL_DATA_REQUIRED: missing {label}: {path}"
-        actual = sha256(path)
-        assert expected and actual == expected, f"hash mismatch for {label}: {actual} != {expected}"
-    assert manifest["sample_data"] is False
-    assert manifest["status"] == "READY"
-    return manifest, mean_path, cov_path
-
-
 def read_measurements(path: Path) -> tuple[np.ndarray, np.ndarray, list[str]]:
     z: list[float] = []
     values: list[float] = []
@@ -59,7 +37,8 @@ def read_measurements(path: Path) -> tuple[np.ndarray, np.ndarray, list[str]]:
         if not line or line.startswith("#"):
             continue
         fields = line.split()
-        assert len(fields) == 3, f"unexpected mean row: {line}"
+        if len(fields) != 3:
+            raise ValueError(f"unexpected mean row: {line}")
         z.append(float(fields[0]))
         values.append(float(fields[1]))
         quantities.append(fields[2])
@@ -73,22 +52,22 @@ def gls_scale(y: np.ndarray, g: np.ndarray, inv_cov: np.ndarray) -> float:
 def fit_fixed_shape(y: np.ndarray, cov: np.ndarray, g: np.ndarray) -> tuple[float, float, np.ndarray]:
     inv_cov = np.linalg.inv(cov)
     scale = gls_scale(y, g, inv_cov)
-    assert scale > 0.0
+    if not scale > 0.0:
+        raise ValueError("Invalid distance scale")
     residual = y - scale * g
     statistic = float(residual @ inv_cov @ residual)
     return scale, statistic, residual
 
 
 def fit_power_law(z: np.ndarray, y: np.ndarray, cov: np.ndarray) -> tuple[float, float, float]:
-    inv_cov = np.linalg.inv(cov)
-
     def objective(alpha: float) -> float:
         g = np.power(1.0 + z, alpha)
         _, statistic, _ = fit_fixed_shape(y, cov, g)
         return statistic
 
     result = minimize_scalar(objective, bounds=(-5.0, 5.0), method="bounded")
-    assert result.success
+    if not result.success:
+        raise ArithmeticError(result.message)
     alpha = float(result.x)
     g = np.power(1.0 + z, alpha)
     scale, statistic, _ = fit_fixed_shape(y, cov, g)
@@ -100,37 +79,38 @@ def chi2_survival(statistic: float, dof: int) -> tuple[str, float]:
     mp.mp.dps = 80
     half_dof = mp.mpf(dof) / 2
     tail = mp.gammainc(half_dof, mp.mpf(statistic) / 2, mp.inf) / mp.gamma(half_dof)
-    assert tail > 0
+    if not tail > 0:
+        raise ArithmeticError("Chi-square survival function lost precision")
     return mp.nstr(tail, 12), float(mp.log10(tail))
 
 
-def main() -> int:
-    manifest_preview = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    mean_preview = ROOT / manifest_preview["mean_local_path"]
-    cov_preview = ROOT / manifest_preview["covariance_local_path"]
-    if not mean_preview.is_file() or not cov_preview.is_file():
-        assert SUMMARY.is_file(), "missing both raw external cache and committed verdict"
-        recorded = json.loads(SUMMARY.read_text(encoding="utf-8"))
-        assert recorded["hashes_verified"] is True and recorded["sample_data"] is False
-        assert recorded["dataset"] == manifest_preview["dataset_id"]
+def main(*, fetch=False, check=False):
+    manifest = json.loads(MANIFEST.read_text())
+    if (manifest["sample_data"] is not False or manifest["status"] != "READY"
+            or manifest["no_refit"] is not True):
+        raise ValueError("Expected the published DR2 BAO vector and covariance")
+    mean_path, cov_path = (pinned_input(manifest[k+"_local_path"], manifest[k+"_sha256"],
+                                       manifest[k+"_url"], fetch=fetch)
+                           for k in ("mean", "covariance"))
+    if mean_path is None or cov_path is None:
         print("SKIP_DESI_DR2_BAO_RAW_CACHE_REQUIRED")
-        print(f"PASS_RECORDED_VERDICT {recorded['decision']}")
-        return 0
-    manifest, mean_path, cov_path = load_manifest()
+        return int(check)
     all_z, all_y, quantities = read_measurements(mean_path)
     all_cov = np.loadtxt(cov_path)
-    assert all_cov.shape == (len(all_y), len(all_y))
-    assert np.allclose(all_cov, all_cov.T, rtol=0.0, atol=1e-12)
-    assert np.linalg.eigvalsh(all_cov).min() > 0.0
+    if (all_cov.shape != (len(all_y), len(all_y)) or not np.array_equal(all_cov, all_cov.T)
+            or not np.isfinite(all_cov).all() or np.linalg.eigvalsh(all_cov).min() <= 0.0):
+        raise ValueError("Invalid covariance")
 
     indices = np.asarray([i for i, quantity in enumerate(quantities) if quantity == "DH_over_rs"])
     z = all_z[indices]
     y = all_y[indices]
     cov = all_cov[np.ix_(indices, indices)]
-    assert len(y) == 6, f"expected six DESI DR2 DH/rd points, found {len(y)}"
+    if len(y) != 6:
+        raise ValueError(f"expected six DESI DR2 DH/rd points, found {len(y)}")
 
     k = np.floor(np.log1p(z) / math.log(PHI)).astype(int)
-    assert k.tolist() == [0, 1, 1, 1, 1, 2], f"step assignment mutated: {k.tolist()}"
+    if k.tolist() != [0, 1, 1, 1, 1, 2]:
+        raise ValueError(f"step assignment mutated: {k.tolist()}")
     frozen_shape = np.power(PHI, k)
     scale, statistic, residual = fit_fixed_shape(y, cov, frozen_shape)
     dof = len(y) - 1
@@ -145,10 +125,13 @@ def main() -> int:
     reverse_scale, reverse_statistic, _ = fit_fixed_shape(y, cov, reverse_shape)
     power_scale, power_alpha, power_statistic = fit_power_law(z, y, cov)
 
-    # Can-fail controls: the observable inversion and the frozen step allocation must matter.
-    assert not np.allclose(frozen_shape, reverse_shape)
-    assert statistic > reverse_statistic, "unexpected: frozen increasing DH ladder beats reverse-ladder control"
-    assert statistic > power_statistic, "unexpected: frozen step law beats smooth two-parameter diagnostic"
+    # Keep the original six-point verdict intact. The protocol also specifies
+    # removing each row and its covariance row and column in turn.
+    leave_one_out = []
+    for i in range(len(z)):
+        keep = np.arange(len(z)) != i
+        _, score, _ = fit_fixed_shape(y[keep], cov[np.ix_(keep, keep)], frozen_shape[keep])
+        leave_one_out.append(score)
 
     sigma = np.sqrt(np.diag(cov))
     rows = []
@@ -190,7 +173,10 @@ def main() -> int:
         },
         "measurements": rows,
     }
-    SUMMARY.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if check:
+        assert_json_artifact_matches(SUMMARY, result)
+    output_path(__file__, SUMMARY.name).write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    print("LEAVE_ONE_OUT_CHI2 dof=4", leave_one_out)
 
     print("=== PHI-P_DESI_01 Leg B — DESI DR2 BAO direct step-H test ===")
     print("HASHES_VERIFIED mean+covariance; SAMPLE_DATA=False")
@@ -203,4 +189,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fetch", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    raise SystemExit(main(**vars(parser.parse_args())))

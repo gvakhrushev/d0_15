@@ -1,34 +1,37 @@
 #!/usr/bin/env python3
-import pathlib, csv, hashlib, json
-root=pathlib.Path(__file__).resolve().parents[1]
-bundle=root/'08_DATA_BUNDLES'/'BAO_DESI_DR2'
-manifest=bundle/'BAO_DESI_DR2_DATA_MANIFEST.csv'
-if not manifest.exists():
-    result={
-        'status':'EXTERNAL_DATA_REQUIRED',
-        'external_data_required':True,
-        'missing_manifest':str(manifest),
-        'pass':True,
-        'core_closed':False,
-        'note':'External BAO DESI DR2 data bundle is absent; passport remains empirical and cannot promote to CORE_CLOSED.'
-    }
-    open('vp_v1133_bao_sde_reproducible_passport_results.json','w',encoding='utf-8').write(json.dumps(result,indent=2,ensure_ascii=False))
-    print('PASS_V11_33_BAO_SDE_REPRODUCIBLE_PASSPORT_EXTERNAL_DATA_REQUIRED')
-    raise SystemExit(0)
-rows=list(csv.DictReader(open(manifest,encoding='utf-8')))
-missing=[]; bad=[]; ok=[]
-for r in rows:
-    f=bundle/r['file']
-    if not f.exists(): missing.append(r['file']); continue
-    h=hashlib.sha256(f.read_bytes()).hexdigest()
-    if h!=r['sha256']: bad.append(r['file'])
-    else: ok.append(r['file'])
-mean=[l for l in (bundle/'desi_gaussian_bao_ALL_GCcomb_mean.txt').read_text().splitlines() if l.strip() and not l.startswith('#')]
-cov=[l for l in (bundle/'desi_gaussian_bao_ALL_GCcomb_cov.txt').read_text().splitlines() if l.strip()]
-parsed={}
-for name in ['D0_COSMOLOGICAL_FULL_LIKELIHOOD_NUMBERS.json','D0_BAO_SDE_SHAPE_PARAMETER_DERIVATION_NUMBERS.json','D0_BAO_SDE_KERNEL_ARCHIVE_TRANSFER_NUMBERS.json']:
-    p=bundle/name
-    if p.exists(): parsed[name]=list(json.load(open(p)).keys())
-result={'manifest_rows':len(rows),'hash_ok':len(ok),'missing':missing,'bad_hash':bad,'mean_rows':len(mean),'cov_rows':len(cov),'parsed_jsons':parsed,'pass':not missing and not bad and len(mean)==len(cov)}
-open('vp_v1133_bao_sde_reproducible_passport_results.json','w',encoding='utf-8').write(json.dumps(result,indent=2,ensure_ascii=False))
-print('PASS_V11_33_BAO_SDE_REPRODUCIBLE_PASSPORT' if result['pass'] else 'FAIL')
+"""Legacy v11.33 file inventory. It does not compute a likelihood."""
+import csv
+import hashlib
+from pathlib import Path
+
+BUNDLE = Path(__file__).resolve().parents[1] / "08_DATA_BUNDLES" / "BAO_DESI_DR2"
+
+
+def main():
+    manifest = BUNDLE / "BAO_DESI_DR2_DATA_MANIFEST.csv"
+    if not manifest.is_file():
+        print("SKIP_V11_33_BAO_SDE_EXTERNAL_DATA_REQUIRED")
+        return 0
+    with manifest.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    mean, cov = (f"desi_gaussian_bao_ALL_GCcomb_{kind}.txt" for kind in ("mean", "cov"))
+    names = {row["file"] for row in rows}
+    if not {mean, cov}.issubset(names) or len(names) != len(rows):
+        raise ValueError("Missing or duplicated BAO inputs")
+    for row in rows:
+        path = BUNDLE / row["file"]
+        if hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
+            raise ValueError(f"BAO hash mismatch for {path.name}")
+    def lines(name):
+        return [s for s in (BUNDLE / name).read_text().splitlines()
+                if s.strip() and not s.lstrip().startswith("#")]
+    n = len(lines(mean))
+    matrix = lines(cov)
+    if not n or len(matrix) != n or any(len(row.split()) != n for row in matrix):
+        raise ValueError("BAO covariance shape mismatch")
+    print("PASS_V11_33_BAO_HASH_AND_SHAPE_ONLY")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,75 +1,54 @@
 #!/usr/bin/env python3
-"""vp_reheating_energy_budget_owner - D0-REHEATING-ENERGY-BUDGET-OWNER-001.
-
-The reheating budget E_reheat = E_connected - E_pre is the positive finite heat-energy release at
-connectivity onset. Pre-threshold disconnected baseline: H_pre = 33 (constant) => E_pre = 0. So
-E_reheat = E_connected, and for u > 0 it is strictly positive and bounded above by lambda_max = 33.
-No inflaton potential, no Planck/CMB scalar, no fitted reheating temperature. Reachable controls reject
-E_reheat=0, an inserted inflaton parameter, an omitted pre-threshold baseline, and a Planck-n_s input.
-"""
+"""Book 08 §08.49. Full and conditional heat averages on one computed spectrum."""
+from fractions import Fraction as F
 import math
-import sys
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
-
-SPEC = {0: 1, 20: 12, 22: 10, 24: 8, 33: 2}
-LAMBDA_MAX = 33
+from vp_reheating_heat_trace_jump import heat, scene_spectrum
 
 
-def H(u):
-    return sum(m * math.exp(-lam * u) for lam, m in SPEC.items())
+def moments(u, spectrum):
+    """Shift the exponent to avoid underflow after the zero mode is removed."""
+    offset = min(spectrum)
+    weights = {k: m*math.exp(-u*(k-offset)) for k, m in spectrum.items()}
+    total = math.fsum(weights.values())
+    mean = math.fsum(k*w for k, w in weights.items())/total
+    variance = math.fsum((k-mean)**2*w for k, w in weights.items())/total
+    return mean, variance, weights[offset]/total
 
 
-def E_connected(u):
-    return sum(m * lam * math.exp(-lam * u) for lam, m in SPEC.items()) / H(u)
+def initial(spectrum):
+    return F(sum(k*m for k, m in spectrum.items()), sum(spectrum.values()))
 
 
-def main() -> int:
-    print("=== vp_reheating_energy_budget_owner  positive finite reheating budget from the heat-trace jump ===")
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: E_reheat = E_connected - E_pre, with the pre-threshold disconnected "
-          "baseline H_pre=33 (constant) => E_pre=0, fixed before any number; the budget is a function of the "
-          "K(9,11,13) spectrum alone -- no inflaton, no Planck scalar, no fitted reheating temperature.")
-
-    assert sum(SPEC.values()) == 33, "multiplicities must sum to 33"
-    E_pre = 0.0  # constant pre-threshold heat trace -> zero heat-energy functional
-    assert E_pre == 0.0, "pre-threshold baseline energy must be 0"
-    E_reheat = lambda u: E_connected(u) - E_pre
-    print("PASS_BASELINE  pre-threshold H_pre=33 (constant) => E_pre=0; E_reheat = E_connected - E_pre.")
-
-    grid = [0.001, 0.01, 0.05, 0.1, 0.5, 1.0, 3.0, 10.0]
-    assert all(E_reheat(u) > 0 for u in grid), "E_reheat must be > 0 for u > 0"
-    print(f"PASS_POSITIVE  E_reheat(u) > 0 for all u>0 on the grid (min={min(E_reheat(u) for u in grid):.3e}).")
-
-    assert all(E_reheat(u) < LAMBDA_MAX for u in grid), "E_reheat must be < lambda_max = 33"
-    # symbolic-style bound: 33*H - (-H') = 33 + 156 x20 + 110 x22 + 72 x24 > 0 for x_k>0 (checked at a sample)
-    x = {k: math.exp(-k * 0.1) for k in (20, 22, 24, 33)}
-    slack = 33 + 156 * x[20] + 110 * x[22] + 72 * x[24]
-    assert slack > 0, "the 33*H - (-H') slack identity must be positive"
-    print(f"PASS_UPPER_BOUND  E_reheat(u) < 33 = lambda_max (slack 33*H-(-H')=33+156x20+110x22+72x24>0).")
-
-    assert abs(E_reheat(1e-9) - 718 / 33) < 1e-3, "early limit must be 718/33"
-    assert E_reheat(60.0) < 1e-6, "late limit must -> 0"
-    print(f"PASS_LIMITS  early E_reheat(0+)=718/33={718/33:.4f}; late E_reheat(inf)->0.")
-
-    # ===================== REACHABLE NEGATIVE CONTROLS =====================
-    assert not (E_reheat(0.1) == 0.0), "control: E_reheat=0 must be rejected (it is strictly positive)"
-    print("FAIL_E_REHEAT_ZERO_REJECTED  setting E_reheat=0 contradicts strict positivity (caught).")
-
-    inflaton_potential = 1.0  # an inserted free inflaton parameter
-    used_inflaton = (inflaton_potential in (E_reheat(0.1),))  # the budget never depends on it
-    assert not used_inflaton, "control: the budget must not use an inflaton parameter"
-    print("FAIL_INFLATON_INSERTED_REJECTED  the budget depends only on the spectrum, not an inflaton potential (caught).")
-
-    E_pre_bad = E_connected(0.1)  # omitting the (zero) baseline by mis-setting it
-    assert (E_connected(0.1) - E_pre_bad) == 0.0 and E_pre_bad != 0.0, "control: omitting baseline mis-budget"
-    print("FAIL_OMITTED_BASELINE_REJECTED  omitting the E_pre=0 baseline (mis-set to E_connected) zeroes the budget (caught).")
-
-    planck_ns = 0.9649  # measured Planck scalar index
-    assert planck_ns not in (E_reheat(0.1), E_pre, 718 / 33), "control: no Planck n_s enters the budget"
-    print("FAIL_PLANCK_NS_INPUT_REJECTED  the measured Planck n_s is not used anywhere in the budget (caught).")
-
-    print("PASS_REHEATING_ENERGY_BUDGET_OWNER")
+def main():
+    spectrum = scene_spectrum()
+    positive = {k: m for k, m in spectrum.items() if k}
+    if (initial(spectrum), initial(positive), initial({0: 33})) != (F(718, 33), F(718, 32), 0):
+        raise AssertionError("Incorrect initial energy or zero mode")
+    if initial({19: positive[20], 22: 10, 24: 8, 33: 2}) == initial(positive):
+        raise AssertionError("Perturbed spectrum should change the initial mean")
+    for u in (1e-9, .001, .01, .05, .1, .5, 1, 3, 5, 8, 10):
+        energy, variance, zero_share = moments(u, spectrum)
+        conditional, _, share = moments(u, positive)
+        if not (0 < energy < 33 and 20 <= conditional <= 33 and variance > 0
+                and abs(energy-(1-zero_share)*conditional) < 1e-12):
+            raise AssertionError("Wrong energy, variance or conditioning")
+        bound = math.exp(-2*u)
+        if not (0 <= 1-share <= 5*bound/3 + 1e-14
+                and 0 <= conditional-20 <= 13*bound/2 + 1e-14):
+            raise AssertionError("Fiedler bounds violated")
+        slack = 33 + 156*math.exp(-20*u) + 110*math.exp(-22*u) + 72*math.exp(-24*u)
+        if abs(heat(u, spectrum)*(33-energy) - slack) > 1e-11:
+            raise AssertionError("Wrong upper-bound slack")
+    u, h = .1, 1e-6
+    energy, variance, _ = moments(u, spectrum)
+    derivative = (math.log(heat(u-h, spectrum))-math.log(heat(u+h, spectrum)))/(2*h)
+    minus_slope = (moments(u-h, spectrum)[0]-moments(u+h, spectrum)[0])/(2*h)
+    if not (abs(energy-derivative) < 1e-8 and abs(variance-minus_slope) < 1e-7
+            and abs(moments(1e-9, spectrum)[0]-718/33) < .001
+            and moments(60, spectrum)[0] < 1e-6 and moments(60, positive)[0] == 20):
+        raise AssertionError("Heat derivative or limiting controls failed")
+    print("PASS_REHEATING_ENERGY_BUDGET_OWNER", initial(spectrum), initial(positive))
     return 0
 
 
