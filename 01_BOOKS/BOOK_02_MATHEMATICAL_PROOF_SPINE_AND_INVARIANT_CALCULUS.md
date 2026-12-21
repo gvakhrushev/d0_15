@@ -1065,7 +1065,14 @@ Each ingredient has a different status.
 
 **Selection.** `D0-ALPHA-SEAM-FORM-FORCED-001` remains open. `vp_alpha_seam_form_forced.py` separates seven named alternatives. The multiplication of the two return factors, import of the toral rate (`D0-FIBONACCI-IF-FORCING-001`) and exhaustion of admissible alternatives require their stated hypotheses. The PMNS proposal in Book 04 uses different powers of `δ₀`.
 
-**Comparison.** `vp_seam_holonomy_alpha.py` compares the formula with the 2018 benchmark `137.035999084`, a difference of about `6.7×10⁻⁸` (`D0-ALPHA-HOLONOMY-002`). The hypothesis about future measurements (`D0-ALPHA-MEASUREMENT-LIMIT-001`) is distinct from the arithmetic and the open selection problem.
+**Comparison.** `vp_seam_holonomy_alpha.py` gives `137.035999150979` (`D0-ALPHA-HOLONOMY-002`). The four tested changes of channel, response or depth each miss both references by more than `10⁻⁵`. They leave selection among other admissible rules open.
+
+| Reference for α⁻¹ | Recommended value | Formula minus reference | Difference divided by reference uncertainty |
+|---|---:|---:|---:|
+| [CODATA 2018](https://physics.nist.gov/cuu/Constants/ArchiveASCII/allascii_2018.txt) | 137.035999084(21) | +6.698 × 10⁻⁸ | +3.19 |
+| [CODATA 2022](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) | 137.035999177(21) | −2.602 × 10⁻⁸ | −1.24 |
+
+Both editions give a standard uncertainty of `2.1×10⁻⁸`. The last column uses that uncertainty alone. The difference between editions is `9.3×10⁻⁸`. Any value strictly between them is automatically closer to each than this difference. `D0-ALPHA-MEASUREMENT-LIMIT-001` proposes a separate test for a future edition, an absolute distance strictly below `9.3×10⁻⁸` from the published rounded centre `137.035999151`. The historical bracket supplies neither that future result nor an error budget for D0.
 
 #### Consistency seam: the gluing anomaly `Δα` [^b02-31]
 

@@ -6,13 +6,10 @@ import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic
 
 /-!
-# D0-X5-P1 — PhasonPressureEnergy contract + model + deletion (Lane P1)
+# D0-X5-P1 — pressure and energy roles
 
-The pressure-energy common-sector primitive POSTULATED (HYP, D0-X5). Concrete model: `H_phi` = the `S_DE`
-two-mode sector, with `i_energy, i_pressure` the two window eigendirections (window product `359/160`).
-Deletion of the Galois-sign / role-assignment law admits both role assignments (`w_A ≠ w_B`) — the law is
-necessary. The operator-type firewall (`L_archive ≠ QUQ ≠ W_eff ≠ S_DE`) is maintained; no trace/det
-coincidence is an intertwiner. Internal only — no physical EOS.
+The window product is 359/160 and the two ratios differ. These computations
+leave the choice of physical pressure and energy roles open.
 -/
 
 namespace D0.Extensions.X5.Phason
@@ -34,15 +31,15 @@ theorem pe_model_window :
 def peModel : ModelWitness := ⟨2, 5, true⟩
 theorem pe_model_complete : peModel.complete peContract := ⟨rfl, by decide, rfl⟩
 
-/-- Deletion test: drop the Galois-sign role-assignment ⇒ `w_A` and `w_B` both admissible (≥2 role models). -/
+/-- Record the proposed deletion. The numerical threshold is checked below. -/
 def pe_deletion : DeletionTest := ⟨"galois-sign", 2⟩
 theorem pe_deletion_necessary : pe_deletion.lawNecessary := by decide
-/-- The two role models differ: `w_A ≠ w_B`. -/
+/-- The two ratios differ, `w_A ≠ w_B`. -/
 theorem pe_deletion_models_differ :
     (361 / 359 - 12 * Real.sqrt 10 / 359 : ℝ) ≠ 361 / 359 + 12 * Real.sqrt 10 / 359 :=
   D0.Cosmology.ArchiveContractionCriterion.w_underdetermined
 
-/-- **D0-X5-P1 terminal.** Contract well-formed, sector model complete, deletion-minimal. -/
+/-- Record checks and the displayed comparison. -/
 theorem phason_pe_x5_terminal :
     peContract.wellFormed ∧ peModel.complete peContract ∧ pe_deletion.lawNecessary ∧
       (361 / 359 - 12 * Real.sqrt 10 / 359 : ℝ) ≠ 361 / 359 + 12 * Real.sqrt 10 / 359 :=

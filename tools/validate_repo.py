@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 import csv, re, sys, collections, os
 from csv_integrity import record_width_errors
-from frontier_links import check_topics
+from frontier_links import check_summaries, check_topics
 
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / '02_REGISTRY'
@@ -49,6 +49,7 @@ aliases=read_csv(REG/'aliases.csv', ['legacy_id','kind','canonical_claim_id','fi
 
 try:
     check_topics(REG)
+    check_summaries(REG)
 except (ValueError, OSError, csv.Error, KeyError) as error:
     err(f'frontier: {error}')
 

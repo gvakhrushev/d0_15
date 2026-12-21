@@ -4,13 +4,10 @@ import D0.Core.Phi
 import Mathlib.Tactic
 
 /-!
-# D0-X5-P2 — PhasonCoordinate contract + model + deletion + redshift boundary (Lane P2)
+# D0-X5-P2 — two internal clock readings
 
-The internal coordinate functor POSTULATED (HYP, D0-X5). Concrete model: the φ-tick cocycle `z(s) = φ^s − 1`
-(`z(1) = φ − 1`). Deletion of the internal-normalization law admits the integer-tick model (`z(1) = 1`), and
-`φ − 1 ≠ 1` — the law is necessary. Two layers kept distinct: P2-internal (this cocycle) vs P2-passport (the
-physical redshift bridge). Terminal **P2-E**: the observed-redshift reading is external-passport-only; no
-internal coordinate equals observed redshift, and physical `w_DE(z)` stays a maximality no-go.
+At one step phi - 1 differs from 1. A cocycle at all times, its normalization
+and its connection to an observed redshift need separate arguments.
 -/
 
 namespace D0.Extensions.X5.Coordinate
@@ -30,7 +27,7 @@ theorem coord_model_z1 : phi - 1 ≠ 1 := D0.Extensions.ArchiveCoordinateExtensi
 def coordModel : ModelWitness := ⟨1, 4, true⟩
 theorem coord_model_complete : coordModel.complete coordContract := ⟨rfl, by decide, rfl⟩
 
-/-- Deletion test: drop internal-normalization ⇒ φ-tick (`φ−1`) and integer-tick (`1`) both admissible. -/
+/-- Record the proposed deletion. The numerical threshold is checked below. -/
 def coord_deletion : DeletionTest := ⟨"normalization-internal", 2⟩
 theorem coord_deletion_necessary : coord_deletion.lawNecessary := by decide
 

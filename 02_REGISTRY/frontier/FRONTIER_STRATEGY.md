@@ -58,3 +58,34 @@ The [previous proposals](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fb
 remain available for comparison. An AF trace alone supplies no residue
 normalization. Memory capacity needs a unit calibration. Quantum metric
 convergence and observation of a spectral tilt each require additional data.
+
+
+## Reading the summary tables
+
+The A–J status describes the first claim in that row. A related claim can have
+a different status. The [five operator questions](root_operator_frontier.csv)
+give the scope of each obstruction and the next required argument.
+The [seventeen selected results](research_closure_map.csv) retain their
+[original selection](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/frontier/research_closure_map.csv).
+For the proposed spectral triple the reusable result is the trace isometry.
+The proposed application remains a separate `open_target`.
+`required_for_proposed_extension` applies only to the indicated route.
+
+- [Core inventory](core_completion_inventory.csv) names six scoped exclusions,
+  the finite resolvent and their summary. The status of a conjunction applies
+  to its stated components.
+- [Passports](passport_index.csv) specify requirements. The [external
+  references](external_passports.csv) distinguish assumptions, conditional
+  bridges and open claims. A related exclusion indicates scope. It need not
+  prove the necessity of the external method.
+- [Extension inputs](extension_primitives.csv) include combined requirements.
+  The [earlier labels](external_primitives.csv) link to their catalogue entries
+  where available. Two local labels have no entry in the larger catalogue.
+  In the [matrix](extension_primitive_independence_matrix.csv) `independent`
+  means no direction is recorded in the [relation](extension_primitive_derive_edges.csv).
+  Its [pair annotations](extension_primitive_pair_justifications.csv) distinguish
+  the proposed inputs. A mathematical independence claim needs a further proof.
+
+`python3 -B tools/validate_repo.py` checks the summary references against the
+registry. Use `python3 -B 04_CERTIFICATES/vp_total_extension_primitive_minimality.py`
+to inspect the declared relation and its mutation tests.

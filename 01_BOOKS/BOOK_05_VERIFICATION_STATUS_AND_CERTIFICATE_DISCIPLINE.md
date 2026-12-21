@@ -62,7 +62,9 @@ The [root table](../02_REGISTRY/frontier/root_operator_frontier.csv) groups five
 
 The extension records `D0-POSTCORE-EXTENSION-CATEGORY-001`, `D0-POSTCORE-EXTENSION-SEMANTIC-DEPENDENCE-001` and `D0-POSTCORE-EXTENSION-BOUNDARY-001` distinguish the E2 and E3 inputs to E5. The self-reading construction retains four further choices (`D0-SELF-READING-PRIMITIVE-MINIMALITY-001`, `D0-RAW-PRIMITIVE-MINIMALITY-001`). The separate analytic question is `D0-ALPHA-ANALYTIC-FORMALISM-BOUNDARY-001`.
 
-The `D0-X5` model packages five hypotheses. Its coordinate construction uses the pressure-energy sector P1 → P2 (`D0-FIVE-PRIMITIVE-DEPENDENCE-001`). Joint compatibility (`D0-X5-FULL-MODEL-001`) does not show that verification forces those hypotheses. A missing table entry does not establish logical independence.
+The `D0-X5` extension records five hypotheses. The coordinate construction uses the pressure and energy sector P1 → P2 (`D0-FIVE-PRIMITIVE-DEPENDENCE-001`). The [joint record](../03_FORMALIZATION/D0/Extensions/X5/Synthesis.lean) checks the dimensions, counts and law names for each slot (`D0-X5-FULL-MODEL-001`). A recorded count of two surviving models still requires two actual witnesses satisfying the remaining laws. For example, the two labelled lepton assignments differ. To use this as a deletion proof one must show that each satisfies the other four requirements and that the omitted requirement distinguishes them.
+
+The [list of extension inputs](../02_REGISTRY/frontier/extension_primitives.csv) has twenty entries including bundles. The eleven codes in `D0-TOTAL-EXTENSION-PRIMITIVES-MINIMALITY-001` are distinct. Its two empty lists were supplied by definition. In the larger [matrix](../02_REGISTRY/frontier/extension_primitive_independence_matrix.csv), `independent` records the absence of a registered edge. A proof of logical independence would have to compare admissible models or rule out all permitted constructions.
 
 The comparison rule `D0-BRIDGE-COMPRESSION-001` (`vp_bridge_compression.py`) is stated in §05.6. The gravity criteria in §05.13 apply to the full physical derivation.
 

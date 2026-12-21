@@ -58,7 +58,7 @@ Read [claims](../02_REGISTRY/claims.csv) for release scope and [assumptions](../
 
 Five cases illustrate the limits. G gives the Wedderburn decomposition with a grading ambiguity. H admits several towers. L needs a row operator. P1 lacks a common sector. P2 is an external comparison.
 
-`D0-X5-EXTENSION-001` supplies five extra contracts with models and deletion tests. Cite the contracts used by any consequence of D0-X5.
+`D0-X5-EXTENSION-001` defines five optional contracts. Cite the contracts used, the concrete examples and any proof of their laws. [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) distinguishes the records from those proofs.
 
 ## 00.0 Publication entry status
 

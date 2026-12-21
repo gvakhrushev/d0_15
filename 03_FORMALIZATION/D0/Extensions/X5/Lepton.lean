@@ -2,13 +2,10 @@ import D0.Extensions.X5.PrimitiveContract
 import Mathlib.Tactic
 
 /-!
-# D0-X5-L — LeptonBranchFixer contract + model + deletion (Lane L)
+# D0-X5-L — two branch assignments
 
-The lepton branch-fixing primitive POSTULATED (HYP, D0-X5), acting on the FULL three-row triple
-`(0, 1/4, 1/3)` (including the `0`/electron branch). Concrete model: a bijection `B₃ : Fin 3 → Fin 3` assigning
-the three branches (0-branch, 4-cycle, 3-cycle) to the three rows, with the row-exponent triple `(0,1/4,1/3)`
-pairwise distinct. Deletion of the full-group-equivariance law admits a second bijection (`[0,2,1] ≠ [0,1,2]`)
-— the law is necessary. Masses/PDG are not used; the decimal map stays an EFT/IR passport.
+The three exponents are distinct. Two displayed assignment functions differ.
+The names of the laws give no action on the rows or proof of equivariance.
 -/
 
 namespace D0.Extensions.X5.Lepton
@@ -37,12 +34,12 @@ theorem row_exponents_distinct :
 def branchModel : ModelWitness := ⟨3, 5, true⟩
 theorem branch_model_complete : branchModel.complete branchContract := ⟨rfl, by decide, rfl⟩
 
-/-- Deletion test: drop full-group-equivariance ⇒ `B₃` and `B₃alt` both admissible (≥2 assignments). -/
+/-- Record the proposed deletion. The numerical threshold is checked below. -/
 def branch_deletion : DeletionTest := ⟨"full-group-equivariant", 2⟩
 theorem branch_deletion_necessary : branch_deletion.lawNecessary := by decide
 theorem branch_deletion_models_differ : B3 ≠ B3alt := by decide
 
-/-- **D0-X5-L terminal.** Contract well-formed, three-row model complete, deletion-minimal. -/
+/-- Record checks and the displayed comparison. -/
 theorem lepton_x5_terminal :
     branchContract.wellFormed ∧ branchModel.complete branchContract ∧
       branch_deletion.lawNecessary ∧ B3 ≠ B3alt ∧

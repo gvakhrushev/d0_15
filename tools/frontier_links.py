@@ -1,4 +1,4 @@
-"""Check the seven topic tables against the claim registry. Never infer proof from an edge."""
+"""Check topic tables and result summaries against the claim registry. Never infer proof from an edge."""
 from __future__ import annotations
 
 import csv
@@ -124,3 +124,151 @@ def check_campaign(reg: Path, topic: str, owners=()):
             print(f"FAIL_{tag}_REJECTED")
         else:
             raise AssertionError(f"{topic} accepted {tag}")
+# Counts describe the specific historical selections. Their status belongs to
+# the cited statement only. Cross-references never certify an application.
+SUMMARIES = {
+    "closure_frontier": (10, "lane"),
+    "research_closure_map": (17, "claim_id"),
+    "core_completion_inventory": (8, "front"),
+    "external_passports": (9, "boundary_id"),
+    "passport_index": (5, "passport_id"),
+    "root_operator_frontier": (5, "root"),
+    "external_primitives": (9, "primitive_id"),
+}
+CAPSTONE = "D0-FINAL-CORE-COMPLETION-001"
+AF_TARGET = "D0-INDUCTIVE-SPECTRAL-TRIPLE-OWNER-001"
+AF_FORM = "D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001"
+
+
+def check_summaries(reg: Path, *, mutations=False):
+    def read(name):
+        return rows(reg / "frontier" / (name + ".csv"))
+
+    claims = {r["claim_id"]: r for r in rows(reg / "claims.csv")}
+    status = {k: r["release_status"] for k, r in claims.items()}
+    assumptions = {r["assumption_id"] for r in rows(reg / "assumptions.csv")}
+    refs = status.keys() | assumptions
+    catalog = {r["primitive_id"] for r in read("extension_primitives")}
+    tables = {name: read(name) for name in SUMMARIES}
+    local = {r["primitive_id"] for r in tables["external_primitives"] if not r["extension_id"]}
+    primitives = catalog | local
+
+    def require(test, message):
+        if not test:
+            raise ValueError(message)
+
+    def check(name, table):
+        n, key = SUMMARIES[name]
+        require(len(table) == n and len({r[key] for r in table}) == n, f"expected {n} different {key}s")
+        if "claim_id" in table[0]:
+            require(len({r["claim_id"] for r in table}) == n, "duplicate primary result")
+        for i, r in enumerate(table, 2):
+            tag = f"{i} {r[key]}"
+            require(None not in r and None not in r.values() and r[key].strip(), f"{tag} incomplete row")
+            if "claim_id" in r:
+                cid = r["claim_id"]
+                require(cid in claims and status[cid] == r["status"], f"{tag} result or status {cid}")
+                for col, field in (("lean_module", "lean_module"), ("certificate", "python_cert")):
+                    if col in r:
+                        require(r[col] == claims[cid][field], f"{tag} incorrect {col}")
+            for col, allowed in (("external_passport", refs), ("external_ref", refs),
+                                 ("application_ref", refs | primitives), ("related_claims", claims),
+                                 ("minimum_new_primitive", primitives), ("primitive", primitives)):
+                if r.get(col):
+                    values = r[col].split(";")
+                    require(len(set(values)) == len(values) and all(v in allowed for v in values)
+                            and r.get("claim_id") not in values, f"{tag} invalid {col} {r[col]}")
+            if name == "closure_frontier":
+                lane = r["lane"].split()[0]
+                expected = {"F": "PASSPORT-CLOSED", "H": "EMPIRICAL-PASSPORT",
+                            "I": "CERT-CLOSED", "J": "CERT-CLOSED"}.get(lane, "NO-GO")
+                require(r["status"] == expected, f"{tag} lane status")
+                require(all(r[k].strip() for k in ("frozen_input", "allowed_next_move", "forbidden_route",
+                                                   "related_claims", "exit_condition")), f"{tag} application")
+                if lane in {"I", "J"}:
+                    require(len(r["review_evidence"].strip()) >= 20, f"{tag} missing evidence")
+                else:
+                    require(r["minimum_new_primitive"] or r["external_passport"], f"{tag} missing input")
+            elif name == "research_closure_map":
+                need = r["required_for_proposed_extension"]
+                require(r["status"] in SCOPED - {"BRIDGE-ASSUMPTIONS-EXPLICIT"} and r["scope"].strip(),
+                        f"{tag} missing scoped result")
+                require(need in {"True", "False"} and (need == "False" or r["primitive"]),
+                        f"{tag} missing primitive")
+                if r["open_target"]:
+                    require(status.get(r["open_target"]) == "PROOF-TARGET", f"{tag} target is not open")
+            elif name == "external_passports":
+                owner, kind = r["external_owner"], r["owner_kind"]
+                require(status.get(r["related_nogo"]) == "NO-GO", f"{tag} missing scoped exclusion")
+                require((kind == "ASSUMP" and owner in assumptions)
+                        or (kind == "BRIDGE" and status.get(owner) == "BRIDGE-ASSUMPTIONS-EXPLICIT")
+                        or (kind == "CLAIM" and status.get(owner) == "PROOF-TARGET"),
+                        f"{tag} wrong external owner {owner} or type {kind}")
+                require(r["boundary_type"] in {"method", "data"} and r["notes"].strip(), f"{tag} boundary")
+            elif name == "passport_index":
+                require(status.get(r[key]) == "PASSPORT-CLOSED" and all(v.strip() for v in r.values()),
+                        f"{tag} passport or requirements")
+            elif name == "external_primitives":
+                canonical = r["extension_id"]
+                require(canonical in catalog if canonical else r[key] not in catalog, f"{tag} extension")
+                require(r[key] not in catalog or canonical == r[key], f"{tag} shadowing canonical ID")
+            elif name == "root_operator_frontier":
+                require(r["status"] == "NO-GO" and all(v.strip() for v in r.values()), f"{tag} obstruction")
+        ids = {r.get("claim_id") for r in table}
+        if name == "closure_frontier":
+            require({r["lane"].split()[0] for r in table} == set("ABCDEFGHIJ"), "expected A through J")
+        if name == "root_operator_frontier":
+            require({r["root"] for r in table} == {"R1", "R2", "R3", "R4", "R5"}, "expected R1 through R5")
+        if name == "core_completion_inventory":
+            require(CAPSTONE in ids and status[CAPSTONE] == "CORE-FORMALIZED"
+                    and sum(status[k] == "NO-GO" for k in ids) == 6
+                    and any(status[k] == "CERT-CLOSED" for k in ids), "six exclusions, result and capstone")
+        if name == "research_closure_map":
+            require(sum(status[k] in {"CERT-CLOSED", "NO-GO"} for k in ids) >= 8, "missing results")
+            require(any(r["claim_id"] == AF_FORM and r["open_target"] == AF_TARGET for r in table),
+                    "the finite GNS isometry and the proposed spectral triple must be distinguished")
+
+    for name, table in tables.items():
+        try:
+            check(name, table)
+        except (KeyError, IndexError, ValueError) as e:
+            raise ValueError(f"{name}.csv {e}") from e
+    if mutations:
+        for name, table in tables.items():
+            for row_number, changes, reason in summary_controls(name, table):
+                mutated = table.copy()
+                mutated[row_number] = dict(table[row_number], **changes)
+                try:
+                    check(name, mutated)
+                except ValueError:
+                    print(f"FAIL_{reason}_REJECTED")
+                else:
+                    raise AssertionError(f"{name} accepted {reason}")
+    return tables
+
+
+def summary_controls(name, table):
+    if name == "closure_frontier":
+        yield 0, dict(status="CERT-CLOSED"), "NONADMISSIBLE_TERMINAL"
+        yield 0, dict(minimum_new_primitive="", external_passport=""), "UNNAMED_INPUT"
+        yield 0, dict(related_claims="D0-FAKE-999"), "UNKNOWN_RELATED"
+    elif name == "research_closure_map":
+        i = next(i for i, r in enumerate(table) if r["required_for_proposed_extension"] == "True")
+        yield i, dict(primitive=""), "BLOCKER_WITHOUT_PRIMITIVE"
+        yield i, dict(primitive="PRIM-MISSING"), "UNKNOWN_PRIMITIVE"
+        yield 0, dict(status="PROOF-TARGET"), "NONTERMINAL_STATUS"
+        yield 0, dict(open_target=AF_FORM), "RESULT_AS_TARGET"
+    elif name == "core_completion_inventory":
+        yield 0, dict(status="CERT-CLOSED"), "STATUS_MISMATCH"
+        i = next(i for i, r in enumerate(table) if r["claim_id"] == CAPSTONE)
+        yield i, dict(claim_id="D0-FAKE-999"), "MISSING_CAPSTONE"
+    elif name == "external_passports":
+        yield 0, dict(external_owner="ASSUMP-MISSING"), "FABRICATED_OWNER"
+        yield 0, dict(external_owner=CAPSTONE, owner_kind="CLAIM"), "CORE_AS_EXTERNAL"
+        yield 0, dict(related_nogo=AF_FORM), "NON_NOGO_ISOLATOR"
+    elif name == "passport_index":
+        yield 0, dict(passport_id=AF_TARGET), "OPEN_PASSPORT"
+    elif name == "external_primitives":
+        yield 0, dict(extension_id="PRIM-MISSING"), "MISSING_EXTENSION"
+    elif name == "root_operator_frontier":
+        yield 0, dict(certificate=table[1]["certificate"]), "WRONG_OPERATOR_CHECK"
