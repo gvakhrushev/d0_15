@@ -435,6 +435,7 @@ import D0.Geometry.ArchiveTensorSeamCrossRoleNoGo
 import D0.Geometry.ArchiveTickGaugeFixing
 import D0.Geometry.ArchiveTwistedHodgeDirac
 import D0.Geometry.ArchiveTwoLimitSeparation
+import D0.Geometry.ArchiveVariationDomains
 import D0.Geometry.ArchiveVariationDual
 import D0.Geometry.ArchiveWeightedExterior
 import D0.Geometry.ArchiveWeightedHodgeDirac

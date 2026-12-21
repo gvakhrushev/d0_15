@@ -1152,10 +1152,10 @@ At the endpoints keep only the relevant term and respect the boundary conditions
 occurrences of the lift. For an unknown internal variable there must
 either be an equation or an explicit restriction on its variation.
 
-`D0-ARCHIVE-FIELD-EQ-001` concerns a single step. The Lean definition
-of a vacuum equation is stationarity under the declared variations.
-Equality of a gradient matrix to a supplied source implies equality of
-their pairings. The converse generally requires a quotient (§07.31).
+For `D0-ARCHIVE-FIELD-EQ-001` the [single-step derivative](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L39-L59) pairs $G=-2B_n^\top C_n$ with $D$. On
+the full test space of §07.31, stationarity
+means $HSH=0$. A symmetric conserved source
+$T$ solves the variational equation exactly when $T=HSH$. This allows $T\ne G$.
 
 ### What would make the source physical?
 
@@ -1249,9 +1249,9 @@ $$
 \langle G,D\rangle=\langle S,D\rangle,\qquad S=(G+G^\top)/2.
 $$
 
-The Lean results `pairing_depends_only_on_symmetric_part` and
-`skew_part_annihilates_admissible_variations` imply the corresponding
-statements for `canonicalStressRepresentative`. See `raw_gradient_equivalent_to_canonical_stress` and `canonical_stress_symmetric`.
+Two Lean records describe these same tests (`D0-ARCHIVE-VARIATION-DUAL-001`). One stores a proposition `local_support`
+and the other proves a predicate defined as `True`. Neither
+requires edge support. Both discard the skew part.
 
 **Conservation.** Symmetrizing need not preserve zero row sums. For example,
 
@@ -1280,21 +1280,21 @@ $$
 T=S-\frac1N(v\mathbf1^\top+\mathbf1v^\top).
 $$
 
-This last expression uses the zero-sum hypothesis on $G$. The centred form works for arbitrary
-$G$. The two claims are `D0-ARCHIVE-STRESS-REP-001` and `D0-ARCHIVE-STRESS-CONSERVATION-001`.
+Only this shorter formula uses $G\mathbf1=0$. Uniqueness follows by
+[testing two representatives against their difference](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L61-L98). Its squared norm must vanish. See `D0-ARCHIVE-STRESS-REP-001` and `D0-ARCHIVE-STRESS-CONSERVATION-001`.
 
-**Locality.** A local change in conductance on edge $(i,j)$
-has matrix $D=(e_i-e_j)(e_i-e_j)^\top$. It measures exactly
-$T_{ii}+T_{jj}-2T_{ij}$. If only prescribed edges can be tested,
-even some symmetric conserved differences can be invisible.
+**Locality.** Changing conductance on $(i,j)$ gives $E_{ij}=(e_i-e_j)(e_i-e_j)^\top$
+and measures $T_{ii}+T_{jj}-2T_{ij}$. On a four-cycle the conserved difference
+$E_{02}-E_{13}$ pairs to zero on all four edges, yet to $4$ on $E_{02}$. The
+[numerical check](../04_CERTIFICATES/vp_archive_variational_field_equation.py) also tests the full basis.
 
-`LaplacianVariation` in the cited Lean file has proofs of symmetry and row sums. Its field
-`local_support : Prop` stores a proposition, with no accompanying proof of a specified support condition. The
-numerical test explicitly checks the nearest-neighbour support. For a formal statement on that subspace
-see `D0-ARCHIVE-LOCAL-LAPLACIAN-VARIATION-ISOMORPHISM-001` and `D0-ARCHIVE-STRESS-EDGE-READOUT-001`.
+On the four-Role product, edge weights parametrize local tests
+(`D0-ARCHIVE-LOCAL-LAPLACIAN-VARIATION-ISOMORPHISM-001`). For symmetric sources,
+[equality on those tests is equivalent to equality of the scaled edge readings](../02_REGISTRY/research/certificates/a4d_native_edge_source.lean#L113-L135).
+The scalar identities of `D0-ARCHIVE-STRESS-EDGE-READOUT-001` are just one part of this argument.
 
-The physical question is whether the real experiments supply that set of perturbations, a
-larger set, or a smaller one. A statement of source equality must keep this space fixed.
+On a single phase cycle of length at least three, [a scalar multiple of the cycle Laplacian fails](../02_REGISTRY/research/A4D_NATIVE_EDGE_SOURCE_QUOTIENT.md#L168-L198).
+On edges $01,12$ it gives $(6\alpha,6\alpha)$ against $(6,0)$. Which variations does the physical experiment allow?
 
 ## 07.32 The missing mode in the Poisson equation
 

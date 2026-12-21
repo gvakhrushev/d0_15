@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Archive seam-action variation and field-equation cert for v12.22.
+"""Archive seam variation on the full phase space and on its cycle edges.
 
-The v12.21 seam action uses
+For one fixed lift B_n use
 
     C_n = L_{n+1} B_n - B_n L_n
     rho_n = ||C_n||_HS^2.
@@ -20,7 +20,6 @@ the orthogonal symmetric conserved projection of the raw gradient.
 from __future__ import annotations
 
 import json
-import math
 import random
 import sys
 from pathlib import Path
@@ -89,37 +88,46 @@ def is_phase_local(a: np.ndarray) -> bool:
     return True
 
 
+def full_test(a: np.ndarray) -> bool:
+    return is_symmetric(a) and is_row_sum_zero(a)
+
+
 def is_admissible_variation(a: np.ndarray) -> bool:
-    return is_symmetric(a) and is_row_sum_zero(a) and is_phase_local(a)
+    """The historical numerical convention adds genuine nearest-neighbour support."""
+    return full_test(a) and is_phase_local(a)
+
+
+def edge_test(size: int, i: int, j: int) -> np.ndarray:
+    v = np.zeros(size, dtype=np.int64)
+    v[i] += 1
+    v[j] -= 1
+    return np.outer(v, v)
 
 
 def cycle_edge_variation(size: int, edge_start: int, weight: float = 1.0) -> np.ndarray:
-    edge_end = (edge_start + 1) % size
-    variation = np.zeros((size, size), dtype=float)
-    variation[edge_start, edge_start] += weight
-    variation[edge_end, edge_end] += weight
-    variation[edge_start, edge_end] -= weight
-    variation[edge_end, edge_start] -= weight
-    return variation
+    return weight * edge_test(size, edge_start, (edge_start + 1) % size)
 
 
 def admissible_variations(size: int) -> list[np.ndarray]:
-    variations = [cycle_edge_variation(size, edge) for edge in range(size)]
-    combined = cycle_edge_variation(size, 0, 0.5) + cycle_edge_variation(size, size - 1, -0.25)
-    variations.append(combined)
-    return variations
+    edges = [cycle_edge_variation(size, i) for i in range(size)]
+    return edges + [0.5 * edges[0] - 0.25 * edges[-1]]
 
 
-def nonlocal_edge_variation(size: int) -> np.ndarray:
-    end = size // 2
-    if end in (1, size - 1):
-        end = 2
-    variation = np.zeros((size, size), dtype=float)
-    variation[0, 0] += 1.0
-    variation[end, end] += 1.0
-    variation[0, end] -= 1.0
-    variation[end, 0] -= 1.0
-    return variation
+def pair_matrix(a: np.ndarray) -> np.ndarray:
+    """Every entry pairs with E_ij. Off-diagonals determine a full test."""
+    d = a.diagonal()
+    return d[:, None] + d[None, :] - a - a.T
+
+
+def four_cycle_separates_domains() -> bool:
+    """An integer conserved difference vanishes on every local basis vector."""
+    diff = edge_test(4, 0, 2) - edge_test(4, 1, 3)
+    pair = pair_matrix(diff)
+    return bool(
+        full_test(diff) and not is_admissible_variation(diff)
+        and all(np.sum(diff * edge_test(4, i, (i + 1) % 4)) == 0 for i in range(4))
+        and pair[0, 2] == 4 and pair[1, 3] == -4 and np.sum(diff * diff) == 8
+    )
 
 
 def symmetric_conserved_projection(gradient: np.ndarray) -> np.ndarray:
@@ -187,6 +195,10 @@ def variation_row(n: int) -> dict[str, object]:
         "stress_representative_rank": int(np.linalg.matrix_rank(stress, tol=TOL)),
         "stress_representative_symmetric": is_symmetric(stress),
         "stress_representative_conserved": is_row_sum_zero(stress),
+        "full_basis_tests": size * (size - 1) // 2,
+        "full_pairings_hold": bool(np.allclose(
+            pair_matrix(gradient), pair_matrix(stress), rtol=0.0, atol=TOL
+        )),
         "admissible_variations_checked": len(variations),
         "variation_first_values": [round(value, 12) for value in first_variations[: size]],
         "source_pairing_values": [round(value, 12) for value in source_pairings[: size]],
@@ -209,7 +221,7 @@ def negative_controls(n: int) -> dict[str, object]:
     non_row_sum_zero[0, 0] = 1.0
     non_row_sum_zero[1, 1] = 1.0
 
-    nonlocal_variation = nonlocal_edge_variation(size)
+    nonlocal_variation = edge_test(size, 0, size // 2)
 
     random_source = np.array(
         [[rng.uniform(-1.0, 1.0) for _ in range(size)] for _ in range(size)],
@@ -226,11 +238,11 @@ def negative_controls(n: int) -> dict[str, object]:
     random_seam = seam_commutator(n, mode="random_lift")
     shifted = symmetric_conserved_projection(gradient) + np.eye(size)
 
-
     return {
         "nonsymmetric_variation_rejected": not is_admissible_variation(nonsymmetric),
         "non_row_sum_zero_variation_rejected": not is_admissible_variation(non_row_sum_zero),
-        "nonlocal_variation_rejected": not is_admissible_variation(nonlocal_variation),
+        "nonlocal_variation_rejected": full_test(nonlocal_variation)
+        and not is_admissible_variation(nonlocal_variation),
         "random_source_not_conserved_rejected": not is_row_sum_zero(random_source),
         "wrong_projection_rejected": (
             int(np.linalg.matrix_rank(wrong_commutator, tol=TOL)) != 2
@@ -278,6 +290,8 @@ def main() -> int:
     negatives = {str(n): negative_controls(n) for n in levels}
 
     checks = {
+        "strict_local_kernel": four_cycle_separates_domains(),
+        "full_basis": all(row["full_pairings_hold"] for row in rows),
         "density_matches_seam_curvature": all(abs(row["density"] - 4.0) <= TOL for row in rows),
         "quadratic_expansion_holds": all(bool(row["quadratic_expansion_holds"]) for row in rows),
         "gradient_pairing_holds": all(bool(row["gradient_pairing_holds"]) for row in rows),
