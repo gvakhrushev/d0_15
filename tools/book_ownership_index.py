@@ -64,7 +64,7 @@ def main() -> int:
             print("FAIL book ownership index is missing or stale")
             return 1
     else:
-        OUTPUT.write_text(content, encoding="utf-8", newline="")
+        OUTPUT.write_bytes(content.encode("utf-8"))
     print("PASS book ownership index", " ".join(f"{k}={v}" for k, v in sorted(counts.items())))
     return 0
 

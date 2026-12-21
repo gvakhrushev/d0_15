@@ -146,7 +146,7 @@ def main() -> int:
                 print("FAIL assumption review is missing or stale")
                 return 1
         else:
-            OUTPUT.write_text(content, encoding="utf-8", newline="")
+            OUTPUT.write_bytes(content.encode("utf-8"))
     except (OSError, UnicodeError, csv.Error, ValueError) as exc:
         print(f"FAIL assumption review: {exc}", file=sys.stderr)
         return 1

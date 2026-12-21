@@ -14,9 +14,8 @@ forced at value level, and 13 is the unique zone size with no direct address in 
 (9 = F(4); 11 = F(5) = G(5)).
 
 * `nfermion_closed_form` — for ALL `n`: `det(Tⁿ + 1) = 1 + (−1)ⁿ·Lₙ + (−1)ⁿ`, i.e.
-  `F(n) = Lₙ + 2` at even `n` and `F(n) = Lₙ` at odd `n`. The owner's per-value `native_decide`
-  facts become one structural identity (generic 2×2 `det(A+1) = det A + tr A + 1` + the trace
-  and determinant laws, re-derived here with a clean axiom profile — no `native_decide`).
+  `F(n) = Lₙ + 2` at even `n` and `F(n) = Lₙ` at odd `n`. The shared proof in
+  `TraceHeatLucasCore` uses the two-by-two determinant identity and the trace recurrence.
 * `thirteen_no_direct_address` — **`F(n) ≠ 13` for every `n`** (anti-periodic family). Parity
   split: odd `n` needs `Lₙ = 13`, but 13 is not a Lucas number (`thirteen_not_lucas`; the gap is
   `L₅ = 11 < 13 < 18 = L₆`); even `n` needs `Lₙ = 11 = L₅` — but 11 sits at an ODD Lucas index
@@ -45,71 +44,39 @@ namespace D0.Synthesis.LefschetzZoneExclusion
 
 open D0.Dynamics
 
-/-! ## Clean re-derivation of the trace law (no `native_decide`) -/
+/-! ## Compatibility names for the shared trace and determinant laws -/
 
-/-- Generic 2×2: `det(A + 1) = det A + tr A + 1`. -/
 theorem det_add_one_fin_two (A : Matrix (Fin 2) (Fin 2) ℤ) :
-    Matrix.det (A + 1) = Matrix.det A + Matrix.trace A + 1 := by
-  rw [Matrix.det_fin_two, Matrix.det_fin_two, Matrix.trace_fin_two]
-  simp only [Matrix.add_apply, Matrix.one_apply]
-  norm_num
-  ring
+    Matrix.det (A + 1) = Matrix.det A + Matrix.trace A + 1 :=
+  toral_det_add_one A
 
-theorem detT_clean : Matrix.det T = -1 := by decide
+theorem detT_clean : Matrix.det T = -1 := det_T
 
-theorem Tsq_clean : T ^ 2 = 1 - T := by decide
+theorem Tsq_clean : T ^ 2 = 1 - T := T_squared_eq_identity_minus_T
 
 theorem trace_rec_clean (n : ℕ) :
-    Matrix.trace (T ^ (n + 2)) = Matrix.trace (T ^ n) - Matrix.trace (T ^ (n + 1)) := by
-  have h : T ^ (n + 2) = T ^ n - T ^ (n + 1) := by
-    calc T ^ (n + 2) = T ^ n * T ^ 2 := by rw [pow_add]
-    _ = T ^ n * (1 - T) := by rw [Tsq_clean]
-    _ = T ^ n - T ^ (n + 1) := by rw [mul_sub, mul_one, pow_succ]
-  rw [h, Matrix.trace_sub]
+    Matrix.trace (T ^ (n + 2)) = Matrix.trace (T ^ n) - Matrix.trace (T ^ (n + 1)) :=
+  trace_recurrence n
 
 theorem trace_T_pow_clean : ∀ n, Matrix.trace (T ^ n) = signedLucasTrace n :=
-  Nat.twoStepInduction (by decide) (by decide) (fun n ih1 ih2 => by
-    rw [trace_rec_clean n, ih1, ih2]
-    have hp2 : ((-1 : ℤ)) ^ (n + 2) = (-1) ^ n := by rw [pow_add]; ring
-    have hp1 : ((-1 : ℤ)) ^ (n + 1) = -((-1) ^ n) := by rw [pow_add]; ring
-    simp only [signedLucasTrace, hp2, hp1]
-    rw [show lucas (n + 2) = lucas (n + 1) + lucas n from rfl]
-    ring)
+  trace_T_pow_eq_signed_lucas
 
-/-- **The closed form, all `n`**: `det(Tⁿ + 1) = 1 + (−1)ⁿLₙ + (−1)ⁿ`. -/
 theorem nfermion_closed_form (n : ℕ) :
-    NFermionInt n = 1 + signedLucasTrace n + (-1) ^ n := by
-  unfold NFermionInt
-  rw [det_add_one_fin_two, Matrix.det_pow, detT_clean, trace_T_pow_clean]
-  ring
+    NFermionInt n = 1 + signedLucasTrace n + (-1) ^ n :=
+  antiperiodic_formula n
 
 /-! ## Lucas growth -/
 
-theorem lucas_nonneg : ∀ n, 0 ≤ lucas n :=
-  Nat.twoStepInduction (by decide) (by decide) (fun n ih1 ih2 => by
-    rw [show lucas (n + 2) = lucas (n + 1) + lucas n from rfl]
-    omega)
+theorem lucas_nonneg : ∀ n, 0 ≤ lucas n := lucas_nonnegative
 
-theorem lucas_step (n : ℕ) : lucas (n + 1) ≤ lucas (n + 2) := by
-  rw [show lucas (n + 2) = lucas (n + 1) + lucas n from rfl]
-  have := lucas_nonneg n
-  omega
+theorem lucas_step (n : ℕ) : lucas (n + 1) ≤ lucas (n + 2) :=
+  lucas_mono_from_one (by omega) (by omega)
 
-theorem lucas_lower_six : ∀ n, 6 ≤ n → 18 ≤ lucas n := by
-  intro n hn
-  induction n, hn using Nat.le_induction with
-  | base => decide
-  | succ n hn ih =>
-      obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-      exact le_trans ih (lucas_step m)
+theorem lucas_lower_six : ∀ n, 6 ≤ n → 18 ≤ lucas n :=
+  fun _ h => (show 18 ≤ lucas 6 by decide).trans (lucas_mono_from_one (by decide) h)
 
-theorem lucas_lower_seven : ∀ n, 7 ≤ n → 29 ≤ lucas n := by
-  intro n hn
-  induction n, hn using Nat.le_induction with
-  | base => decide
-  | succ n hn ih =>
-      obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-      exact le_trans ih (lucas_step m)
+theorem lucas_lower_seven : ∀ n, 7 ≤ n → 29 ≤ lucas n :=
+  fun _ h => (show 29 ≤ lucas 7 by decide).trans (lucas_mono_from_one (by decide) h)
 
 /-- 13 is not a Lucas number: `L₅ = 11 < 13 < 18 = L₆`. -/
 theorem thirteen_not_lucas (n : ℕ) : lucas n ≠ 13 := by

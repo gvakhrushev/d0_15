@@ -21,6 +21,11 @@ python3 -B tools/research_find.py --claim 'hodge' --limit 5
 | Has the result been applied? | [Research ledger](RESEARCH_LEDGER.md) · [GR assembly](gr_assembly/VIEW.md) | Historical dispositions and conceptual links locate prior work. Positive GR use requires an accepted application on the specified carrier or a proved transport. |
 | Who is doing the work? | [Manifest](../00_WORK/manifest.json) · [open PRs](https://github.com/gvakhrushev/d0_15/pulls) | Some live drafts still have planning rows on main. Files in `frontier/` are topic records. |
 
+Earlier arguments and corrections remain in [the registry before the book
+review](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/claims.csv).
+Follow a claim by its ID. A line in an earlier snapshot can refer to a
+different statement today.
+
 ## Status and scope
 
 `lean_status` records the kind of evidence or outstanding formal work.

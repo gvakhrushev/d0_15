@@ -2044,11 +2044,11 @@ A matching prefix leaves these obligations open beyond the tested depth [^b01-40
 
 For odd `n` the Lucas identity gives `φⁿ=Lₙ+φ⁻ⁿ`. Hence `φ⁵=11+φ⁻⁵` and `Tr(T⁵)=−11` [^b01-41].
 
-The quantities `L₅`, `round(φ⁵)`, `|Tr(T⁵)|` and `|det(T⁵−I)|` all give 11. Compare this with the capacity count using `vp_scene_center_spacetime_convergence.py` (historical label `D0-SCENE-CENTER-SPACETIME-CONVERGENCE-001`).
+The quantities `L₅`, `round(φ⁵)`, `|Tr(T⁵)|` and `|det(T⁵−I)|` all give 11. The [exact check](../04_CERTIFICATES/vp_scene_center_spacetime_convergence.py) compares them to [the capacity](../03_FORMALIZATION/D0/VNext2/SceneCenterSpacetimeConvergence.lean). The historical label is `D0-SCENE-CENTER-SPACETIME-CONVERGENCE-001`. These counts share inputs. See the [route comparison](../02_REGISTRY/forcing_routes.json).
 
-Given a step-two triple whose centre belongs to the Lucas sequence in `[9,13]`, `L₄=7`, `L₅=11` and `L₆=18` fix its centre. Subsequent Lucas numbers increase. Thus the triple is `(9,11,13)` (`D0-SCENE-TRIPLE-UNIQUE-001`, `vp_scene_triple_unique.py`).
+**With an interval.** Suppose the centre of a step-two triple is a Lucas number in `[9,13]`. With `L₀=2` and `L₁=1`, the values `L₄=7`, `L₅=11` and `L₆=18` fix the centre. Later terms increase. The triple is `(9,11,13)` (`D0-SCENE-TRIPLE-UNIQUE-001`, [check](../04_CERTIFICATES/vp_scene_triple_unique.py)). From 9, a positive step preserving parity and never skipping 11 must be 2. A step of 4 preserves parity too (`D0-SCENE-STEP-PARITY-001`).
 
-The uniqueness theorem in the capstone takes the ladder and Lucas-window conditions as hypotheses. `D0-WINDOW-9-13-DISSOLVE-001` records the unconsumed ownership and remaining witness and extension-completeness joints for deriving that window. The independence of the time and capacity readings is subject to the shared-premise audit in `02_REGISTRY/forcing_routes.json`.
+**From a record.** [`scene_triple_from_record`](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) needs no interval or Lucas condition. The invariant address test below gives a base of nine. Take two full binary alphabets over that same base with distinct positive ranks `r<s` bounded by the number of primitive detector profiles. In the two-sided model below that number is two. Thus `r=1` and `s=2`, giving `(9,9+2,9+4)`. [The replay](../04_CERTIFICATES/window_forcing_check.py) checks these assumptions separately (`D0-WINDOW-9-13-DISSOLVE-001`).
 
 ### 01.19a.3 Declared gap
 
@@ -2110,9 +2110,9 @@ This construction gives `(9,11,13)`. Uniqueness depends on which extensions are 
 
 The centre of `Q₈` and its quotient by the centre have sizes 2 and 4. Identifying these with physical extension alphabets requires maps of the actual operations and tests.
 
-**Lower bound.** `D0-GAP-W-WITNESS-PLUS-ONE-001` uses `ASSUMP-CLASS-RECORD-IS-ADDRESSABLE`. Eight signed roles plus an independently addressable witness require at least nine slots.
+**Which address survives?** Start with a rotating octet and `m` extra marks. Averaging a point marker over the octet gives the same matrix at every starting phase. Suppose [reading this average](../03_FORMALIZATION/D0/Core/WRecArchitecture.lean) selects one address (`ASSUMP-CLASS-RECORD-IS-ADDRESSABLE`), rotates with the phase and treats the marks as interchangeable. No octet address survives rotation. Selection therefore needs a mark. With two or more, exchanging the chosen mark with another contradicts uniqueness. One suffices (`D0-GAP-W-WITNESS-PLUS-ONE-001`). An invariant matrix can exist without selecting an address.
 
-**Upper bound.** Under the port-power rule `D₂ᵏ` with `1≤k≤2` the only extensions have size 2 or 4 (`D0-GAP-E-PORT-EXHAUSTION-001`). Allowing `k=3` adds size 8. Proving the physical two-kind bound in `D0-DETECTION-QUADRATIC-001` remains essential.
+**Which tests count?** In the [two-sided detector](../03_FORMALIZATION/D0/Synthesis/ConcretePhysicalDetectorRepresentation.lean) a comparison survives independent changes of the two histories. The only primitive profiles are membership and value (`D0-CONCRETE-PHYSICAL-DETECTOR-REPRESENTATION-001`). [If history counts](../04_CERTIFICATES/close_gap_e_dimensional_check.py), the third rank adds eight positions and admits size 17. Justify both the allowed tests and the full binary alphabet rule for a physical application (`D0-GAP-E-PORT-EXHAUSTION-001`). The algebra in `D0-DETECTION-QUADRATIC-001` alone supplies neither.
 
 ### Orbital rigidity for a fixed partition
 
