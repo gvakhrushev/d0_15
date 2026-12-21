@@ -1,4 +1,4 @@
-"""Finite checks for §§29–48, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–49, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1243,6 +1243,86 @@ def occupied_cut(add, mul, scale, zero, one, a, p):
     print("One occupied cut direction: exact derivative identity and two separate budget failures")
 
 
+def one_quiet_control(add, mul, scale, zero, one, a, p):
+    # Literal §03.26.1. The paths retain a split tag only in this calculation.
+    # No measurement is inserted in the interference computation.
+    from pathlib import Path
+    from runpy import run_path
+    root = Path(__file__).resolve().parents[2]
+    q8 = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17"
+    left = run_path(str(q8 / "check_q8_exchange.py"))["mul"]
+    pp, ap = mul(p, p), mul(a, p)
+    p3 = mul(pp, p)
+    assert add(one, p3) == scale(2, p)
+    p6 = mul(p3, p3)
+    assert add(p6, scale(4, p3)) == one
+    states = list(product(range(2), range(1, 5), range(2)))
+
+    def transitions(command, state, local):
+        b, u, r = state
+        if command == "G":
+            yield state, 1, a
+            yield (1-b, u, r), 2, scale((-1)**b, p)
+        elif command in "XY":
+            h = left(3, u) if command == "Y" else left(2, u) if b or not local else u
+            yield (b, abs(h), r), 0, scale(1 if h > 0 else -1, one)
+        else:
+            assert command in "W."
+            yield (b, u, r ^ (b if command == "W" else 0)), 0, one
+
+    def run(word, local):
+        seq = "G"+word+"XXGXXW"
+        assert len(seq) == 15
+        # Include both old record bits and every spin axis, with no extra port.
+        colour, gross, count = 0, 0, 0
+        for cmd in seq+".":
+            nxt = colour ^ int(cmd == "G")
+            for i in states:
+                for j, k, _ in transitions(cmd, i, local):
+                    total = 4+(i[0] ^ colour)+(j[0] ^ nxt)+k
+                    assert total % 2 == 0 and total >= 4
+                    gross += total//2
+                    count += 1
+            colour = nxt
+            if cmd == "W":
+                assert (count, gross) == (272, 728)
+        assert (colour, count, gross) == (0, 288, 768)
+        for u, r in product(range(1, 5), range(2)):
+            column = {(None, (0, u, r)): one}
+            for cmd in seq:
+                out = {}
+                for (tag, i), v in column.items():
+                    for j, _, amp in transitions(cmd, i, local):
+                        key = (j[0] if tag is None else tag, j)
+                        out[key] = add(out.get(key, zero), mul(amp, v))
+                column = out
+            assert len(column) == 4
+            x, y, z, w = (column[tag, (b, u, r ^ b)] for b in range(2) for tag in range(2))
+            if not local:
+                phase = 1 if word == "XXXXYYYY" else -1
+                assert (add(x, y), add(z, w)) == (scale(phase, p3), scale(2*phase, ap))
+            elif word == "XXXXYYYY":
+                assert (x, y, z, w) == (p, pp, scale(-1, ap), ap)
+                assert (add(x, y), add(z, w)) == (one, zero)
+            else:
+                assert (x, y, z, w) == (p, scale(-1, pp), scale(-1, ap), scale(-1, ap))
+                assert (add(x, y), add(z, w)) == (p3, scale(-2, ap))
+                # Signs may be changed silently on the recorded histories.
+                # Test the full unrecorded odds gap in all four cases.
+                for sy, sw in product((-1, 1), repeat=2):
+                    def sq(t):
+                        return mul(t, t)
+                    h, f = sq(add(x, scale(sy, y))), sq(add(z, scale(sw, w)))
+                    first = sq(add(scale(sy, y), mul(p, x)))
+                    second = sq(add(z, scale(-sw, w)))
+                    gap = add(h, scale(-1, mul(p6, add(h, f))))
+                    assert gap == add(scale(4, mul(pp, first)), mul(p6, second))
+                    assert (gap == zero) == (sy == sw == 1)
+    for word, local in product(("XXXXYYYY", "XYXXXYYY"), (True, False)):
+        run(word, local)
+    print("Q8: both old bits, quiet and order responses, 272 arrows / 728 gross per 15-step word")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1267,6 +1347,7 @@ if __name__ == "__main__":
     two_port_return(*ring)
     two_old_questions(*ring)
     occupied_cut(*ring)
+    one_quiet_control(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
