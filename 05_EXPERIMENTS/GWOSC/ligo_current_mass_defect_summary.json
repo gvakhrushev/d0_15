@@ -1,8 +1,85 @@
 {
-  "mode": "manifest_only",
-  "status": "SKIP_GWOSC_EXTERNAL_DATA_REQUIRED",
-  "missing": [
-    "sha256_pin_absent",
-    "local_file"
-  ]
+  "all_catalog_run": {
+    "beats_both": false,
+    "excluded": {
+      "missing_mass": 145,
+      "missing_p_astro_and_far": 10,
+      "missing_spin": 13
+    },
+    "excluded_outside_formula": [],
+    "invalid_selected": [
+      "GW190814_211039-v3",
+      "GW191219_163120-v1",
+      "GW200210_092254-v1"
+    ],
+    "selected": 324,
+    "selected_by_release": {
+      "GWTC-1-confident": 1,
+      "GWTC-2.1-confident": 43,
+      "GWTC-3-confident": 35,
+      "GWTC-4.1": 84,
+      "GWTC-5.0": 97,
+      "GWTC-6.0": 64
+    }
+  },
+  "clean_BBH_run": {
+    "beats_both": true,
+    "correlation": 0.635909426642,
+    "excluded": {
+      "component_below_3": 7,
+      "missing_mass": 145,
+      "missing_p_astro_and_far": 10,
+      "missing_spin": 13,
+      "negative_mass_defect": 2
+    },
+    "excluded_outside_formula": [
+      "GW190814_211039-v3",
+      "GW191219_163120-v1",
+      "GW200210_092254-v1"
+    ],
+    "invalid_selected": [],
+    "mean_observed_loss_fraction": 0.042014901321,
+    "rmse_d0": 0.007445924072,
+    "rmse_mean_baseline": 0.00950437711,
+    "rmse_spin_only_negative_control": 0.009421300449,
+    "selected": 315,
+    "selected_by_release": {
+      "GWTC-2.1-confident": 41,
+      "GWTC-3-confident": 31,
+      "GWTC-4.1": 84,
+      "GWTC-5.0": 96,
+      "GWTC-6.0": 63
+    }
+  },
+  "events": 492,
+  "historical_zero_spin_fallback_no_search_gate": {
+    "beats_both": true,
+    "correlation": 0.641517721745,
+    "excluded": {
+      "component_below_3": 7,
+      "missing_mass": 145,
+      "negative_mass_defect": 2
+    },
+    "excluded_outside_formula": [
+      "GW190814_211039-v3",
+      "GW191219_163120-v1",
+      "GW200210_092254-v1"
+    ],
+    "invalid_selected": [],
+    "mean_observed_loss_fraction": 0.041992402413,
+    "rmse_d0": 0.007334256597,
+    "rmse_mean_baseline": 0.009417921444,
+    "rmse_spin_only_negative_control": 0.009286601618,
+    "selected": 338,
+    "selected_by_release": {
+      "GWTC-2.1-confident": 51,
+      "GWTC-3-confident": 31,
+      "GWTC-4.1": 86,
+      "GWTC-5.0": 103,
+      "GWTC-6.0": 67
+    }
+  },
+  "sha256": "781bb3c1811dddc342f093c9f8ee803a78e7f21e894410d6ac328907fa28371a",
+  "snapshot": "https://zenodo.org/records/25386521",
+  "status": "PASS_LIGO_D0_MERGER_MASS_DEFECT_CURRENT_CLEAN_BBH"
 }

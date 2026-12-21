@@ -121,6 +121,8 @@ def projector_matrix(pi_tt, sym_basis):
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("Run this certificate with assertions enabled.")
     print("--- D0 FINITE SPIN-2 WAVE OPERATOR CONCRETE CERTIFICATE (exact) ---")
 
     e_plus, e_cross, pi_tt, sym_basis = tt_basis()
@@ -170,7 +172,16 @@ def main() -> int:
     print("FAIL_ETA_IS_NOT_TT_TRACE_NONZERO")
     assert rank != 3, "control: the TT projector rank is 2, not 3"
     print("FAIL_PROJECTOR_RANK_NOT_3")
+    # Conservation alone leaves a transverse trace. Projection removes it.
+    transverse_trace = [[F(0)] * N for _ in range(N)]
+    transverse_trace[2][2] = transverse_trace[3][3] = F(1)
+    assert div(transverse_trace) == zero_vec
+    assert tr_eta(transverse_trace) == -2
+    assert pi_tt(transverse_trace) == scal(0, ETA)
+    # W = Pi L Pi. Taking L = -I preserves the image but violates positivity.
+    assert pairing(e_plus, pi_tt(scal(-1, pi_tt(e_plus)))) == -2
     print("PASS_SPIN2_NEGATIVE_CONTROLS")
+    print("SCOPE  W uses identity between projectors. No propagation law is tested.")
 
     print("[CERT-CLOSED] PASS_FINITE_SPIN2_WAVE_OPERATOR_CONCRETE")
     return 0

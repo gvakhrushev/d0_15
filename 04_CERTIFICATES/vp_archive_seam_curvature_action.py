@@ -78,7 +78,7 @@ def seam_commutator(
     target_laplacian: np.ndarray,
     lift: np.ndarray,
 ) -> np.ndarray:
-    return source_laplacian @ lift - lift @ target_laplacian
+    return np.dot(source_laplacian, lift) - np.dot(lift, target_laplacian)
 
 
 def support_entries(matrix: np.ndarray) -> list[list[int]]:
@@ -125,6 +125,21 @@ def canonical_row(n: int) -> dict[str, object]:
     }
 
 
+def product_seam_test(side: int) -> bool:
+    """Four unscaled cycles with the tensor power of the duplication lift."""
+    lift = lift_matrix(projection_vector(side-2, "phase"), side)
+    coarse, fine = cycle_laplacian(side), cycle_laplacian(side+1)
+    c = seam_commutator(fine, coarse, lift)
+    product = np.zeros(((side+1)**4, side**4))
+    for axis in range(4):
+        term = np.ones((1, 1))
+        for j in range(4):
+            term = np.kron(term, c if axis == j else lift)
+        product += term
+    squared = np.sum(product**2)
+    return bool(squared == 16*(side+1)**2*(side+4) and squared != 4)
+
+
 def negative_row(n: int) -> dict[str, object]:
     target_size = archive_fibers(n)
     source_size = archive_fibers(n + 1)
@@ -140,7 +155,12 @@ def negative_row(n: int) -> dict[str, object]:
     negatives["nonlocal_laplacian"] = matrix_summary(
         seam_commutator(complete_graph_laplacian(source_size), target_laplacian, phase_lift)
     )
-    negatives["pullback_only_operator"] = matrix_summary(np.zeros((source_size, target_size)))
+    # Construct an actual intertwiner on the lift image by a left inverse.
+    left_inverse = np.linalg.solve(np.dot(phase_lift.T, phase_lift), phase_lift.T)
+    artificial = np.dot(np.dot(phase_lift, target_laplacian), left_inverse)
+    negatives["pullback_only_operator"] = matrix_summary(
+        seam_commutator(artificial, target_laplacian, phase_lift)
+    )
     return negatives
 
 
@@ -207,16 +227,13 @@ def main() -> int:
         "archive_action_prefix_linear": all(
             abs(value - 4.0 * (index + 1)) <= TOL for index, value in enumerate(action_prefix)
         ),
-        "curvature_density_matches_abcd_exponent": all(abs(density - 4.0) <= TOL for density in densities),
+        "four_factor_seam_has_different_norm": all(product_seam_test(side) for side in (3, 4)),
         "negative_random_lift_fails": random_support_fails,
         "negative_non_phase_projection_fails": non_phase_support_fails,
         "negative_nonlocal_laplacian_fails": nonlocal_support_fails,
         "negative_pullback_only_operator_fails": pullback_only_fails,
-        "negative_wrong_exponent_3_fails": 3 != 4,
-        "negative_wrong_exponent_5_fails": 5 != 4,
-        "negative_curvature_source_removed_fails": True,
-        "negative_seam_randomized_fails": random_support_fails,
-        "negative_rank_not_two_fails": pullback_only_fails,
+        "negative_wrong_exponent_3_fails": all(abs(v - 3.0) > TOL for v in densities),
+        "negative_wrong_exponent_5_fails": all(abs(v - 5.0) > TOL for v in densities),
     }
 
     payload = {

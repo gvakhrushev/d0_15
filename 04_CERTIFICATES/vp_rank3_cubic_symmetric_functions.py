@@ -18,7 +18,7 @@ Two identities make this forced, not a readout:
 Both are forced by the +2 zone sizes {9,11,13} alone (the same object underlying the forced Laplacian
 spectrum, D0-SCENE-LAPLACIAN-SPECTRUM-FORCED-001). This SHARPENS the prior note 'coeffs = scene symmetric
 functions (e2=359, 2e3=2574)' to the exact named-invariant identification e2 = -|E|, e3 = 2*prod, so the
-cubic that fixes the 3 reversible spacelike modes carries zero free integers.
+cubic is fixed once all three part sizes are specified.
 
 Honest scope: this owns the COEFFICIENTS as forced scene invariants. It does NOT touch the two standing
 limits: the isotropization dimensionful amplitude stays MECH-LIMIT (no number claimed), and the
@@ -103,8 +103,7 @@ def main():
         die(f"DISCRIMINANT  depressed-cubic discriminant must be > 0: {disc}")
     if disc != 6185264:
         die(f"DISCRIMINANT_VALUE  discriminant must be 6185264: {disc}")
-    print(f"PASS_DISCRIMINANT_POSITIVE  disc = -4p^3-27q^2 = {disc} > 0: 3 distinct REAL roots (the 3 "
-          f"reversible spacelike modes) — the downstream causal-cone consequence, re-checked.")
+    print(f"PASS_DISCRIMINANT_POSITIVE  disc = -4p^3-27q^2 = {disc} > 0: 3 distinct real roots.")
 
     print("PASS_RANK3_CUBIC_SYMMETRIC_FUNCTIONS — the rank-3 cubic lambda^3-359lambda-2574 is exactly "
           "lambda^3 - |E|*lambda - 2*prod(zones), both coefficients forced elementary symmetric functions "

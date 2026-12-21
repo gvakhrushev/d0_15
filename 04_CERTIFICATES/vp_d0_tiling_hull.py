@@ -1,60 +1,53 @@
 #!/usr/bin/env python3
-"""D0 tiling hull certificate."""
+"""Finite windows of the rotation coding 1[{i*phi} < phi-1]."""
 
 import json
-from pathlib import Path
+from math import isqrt
+
 from cert_runtime import output_path
 
 STATUS = "PASS_D0_TILING_HULL"
 
-def run_certificate() -> None:
-    print("--- D0 TILING HULL CERTIFICATE ---")
 
-    # 1. Finite approximants of phi-cut-and-project sequence
-    phi = (1 + 5**0.5) / 2
-    N = 100
-    sequence = [1 if (i * phi) % 1.0 < phi - 1 else 0 for i in range(N)]
-    print(f"    Generated {N} sequence elements: PASS")
+def prefix(n):
+    """The jth bit is floor(j*p)-floor((j-1)*p), p=(sqrt(5)-1)/2.
 
-    # 2. Non-periodicity on windows up to Q
-    is_periodic = False
-    for p in range(1, 20):
-        if all(sequence[i] == sequence[i+p] for i in range(N - p)):
-            is_periodic = True
-            break
-    assert not is_periodic
-    print("    Aperiodic on windows up to Q: PASS")
+    A rotation wraps precisely when its new fractional part is strictly
+    below p. Use integer square roots so the equality at j=1 is exact.
+    """
+    heights = [-1] + [(isqrt(5*j*j)-j)//2 for j in range(n)]
+    return tuple(b-a for a, b in zip(heights, heights[1:]))
 
-    # 3. Stable patch recurrence (repetitiveness / long-range order)
-    patch_len = 5
-    for start in range(N - 30):
-        patch = sequence[start : start + patch_len]
-        found = False
-        for offset in range(1, 25):
-            if sequence[start + offset : start + offset + patch_len] == patch:
-                found = True
-                break
-        assert found
-    print("    Stable patch recurrence / long-range order: PASS")
 
-    # 4. Finite local complexity
-    patches = set(tuple(sequence[i : i + patch_len]) for i in range(N - patch_len))
-    assert len(patches) <= patch_len + 1
-    print(f"    Finite local complexity (found {len(patches)} patches of length {patch_len}): PASS")
+def run_certificate():
+    word = prefix(100)
+    assert word[:5] == (1, 0, 1, 0, 1)
+    assert set(word) == {0, 1}
+    periods = range(1, 20)
+    for p in periods:
+        assert word[:-p] != word[p:], p
 
-    # 5. Export hull_manifest.json
+    width = 5
+    patches = [word[i:i+width] for i in range(len(word)-width+1)]
+    assert len(set(patches)) == width + 1
+    horizon = 24
+    for i in range(len(patches)-horizon):
+        assert patches[i] in patches[i+1:i+1+horizon], i
+
     manifest = {
-        "sequence_len": N,
-        "is_aperiodic": not is_periodic,
-        "patch_length": patch_len,
-        "distinct_patches": len(patches),
-        "finite_local_complexity": True,
-        "long_range_order": True
+        "sequence_len": len(word),
+        "excluded_prefix_periods": list(periods),
+        "patch_length": width,
+        "distinct_patches": len(set(patches)),
+        "return_search_horizon": horizon,
+        "starts_with_full_horizon": len(patches)-horizon,
     }
-    output_path(__file__, "hull_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print("    hull_manifest.json exported: PASS")
+    output_path(__file__, "hull_manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(manifest))
+    print(STATUS)
 
-    print(f"\n[CERT-CLOSED] {STATUS}")
 
 if __name__ == "__main__":
     run_certificate()
