@@ -1,0 +1,63 @@
+D0 #461. Paid transitions and future continuations.
+Base #334 bf7eaa88ff4b34a5cdc339c833c883bede462043. Previous #461 0151528f8c901b0e7a00e4d8228268babf0a4dea.
+Programs #458 bfe2adc184bb5962ea0c78c0619f07e3d7b566fb, D0-prefix-check.py lines 840-883.
+check_gr_execution.py blob 4eb786f5523d33964099763f8dac1ef77fd9862a.
+Python 3.9.6, NumPy 2.0.2, SciPy 1.13.1, SymPy 1.14.0, mpmath 1.3.0
+
+python3 -B -W error 90_ARCHIVE/d0_paid_existence_2026_12_21/check_paid_futures.py --fields
+K, gross cap 12000, clocks of 76. 77 adjacent last-command tests per case.
+u version frame triples N slack(first,last) changed_phases log10(P) min:max
+3 1 joint 21 3507 (260, 0) 8 -825.71:-732.92
+3 1 split 21 2713 (339, 3) 8 -692.79:-568.24
+3 2 joint 21 3507 (260, 0) 8 -825.71:-732.92
+3 2 split 21 2713 (339, 3) 8 -692.79:-568.24
+3 3 joint 22 3507 (260, 0) 8 -825.71:-732.92
+3 3 split 22 2713 (339, 3) 8 -692.79:-568.24
+6 1 joint 20 3507 (260, 0) 14 -825.71:-732.92
+6 1 split 20 2713 (339, 3) 14 -692.79:-568.24
+6 2 joint 20 3507 (260, 0) 14 -825.71:-732.92
+6 2 split 20 2713 (339, 3) 14 -692.79:-568.24
+6 3 joint 21 3507 (260, 0) 14 -825.71:-732.92
+6 3 split 21 2713 (339, 3) 14 -692.79:-568.24
+All 32 source and destination sums exact at all 76 stages.
+Every medium word of at most two laps is funded under both schedules.
+All nonzero reserve phases distinguished at the common finite boundary.
+Open 18-stage chain: D=1216, Z=474513.960317 J=0.000209820234825, work derivative exactly zero by conjugation.
+Closed #334 anchor dB/dq=2.98780863574e-45, fixed cut.
+signed links 71240 starts 1089 horizon 10 slope 0.0010352066717139534 test dimensions [4, 7, 8, 8]
+off      h=1/128 closed max abs of 74 rows 6.6931062313 / open work term 0
+off      h=1/256 closed max abs of 74 rows 13.4265213526 / open work term 0
+off      h=1/512 closed max abs of 74 rows 26.8741781764 / open work term 0
+solution h=1/128 closed max abs of 74 rows 0.0475190797095 / open work term 0
+solution h=1/256 closed max abs of 74 rows 0.0238438462428 / open work term 0
+solution h=1/512 closed max abs of 74 rows 0.0119324060821 / open work term 0
+Conditional funding test only. The open clock has no usable work gain. GR_closed=false.
+
+python3 -B -W error 90_ARCHIVE/d0_paid_existence_2026_12_21/check_stop_distribution.py
+Split gross frame, K. Two independent fixed-budget checks, no pooling of results.
+B=12000, deadlines 2564..2640, 6 words x 77 deadlines x 2 adjacent masses > 1e-16
+B=120000, deadlines 25981..26057, 6 words x 77 deadlines x 2 adjacent masses > 1.4e-4
+Orders are exponents of p, with probabilities p for stay and p^2 for flip.
+Conditional K support and gross cap. No empirical sampling or physical stock assumed.
+
+Lean 4.30.0, 03_FORMALIZATION. Same Foundation sources as the base.
+lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean
+'D0.PaidFutures.inclusion_pumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.finite_stop_loses_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.bounded_stock_loses_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.log_correct' does not depend on any axioms
+'D0.PaidFutures.write_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.write_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.positive_same_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.new_goal_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.latch_correct' does not depend on any axioms
+'D0.PaidFutures.latch_spends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.latch_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.depleted_same_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.triple_unit' depends on axioms: [propext, Quot.sound]
+'D0.PaidFutures.common_budget_identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.positive_at_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.balanced_no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.nested_sets_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.survival_resolves_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidFutures.two_deadlines' depends on axioms: [propext, Classical.choice, Quot.sound]

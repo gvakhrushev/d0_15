@@ -736,15 +736,36 @@ D0 uses finite-registration terminology because its primitive object is a finite
 | `MECH-LIMIT` | established mechanism with a remaining limit | name the missing estimate |
 | `THE` | theorem | inspect its hypotheses |
 
+For comparison with another theory, specify the carrier, observable and units on both sides.
+
 ## 00.23 Theory-improvement rule: no decorative layer
 
-An improvement resolves a concrete ambiguity. For a finite selector, identify the candidate set and explain how a tie is excluded. For a CKM basis, distinguish uniqueness at a fixed origin from the choice of that origin. For a spin-2 quotient, establish what survives the quotient before asking which nonlinear dynamics realize it.
+An improvement resolves a concrete ambiguity. For a finite selector, identify its candidate set and explain how a tie is excluded. In Book 04, uniqueness of a CKM matrix at a fixed origin leaves the origin to be selected. In Book 07, a spin-2 quotient leaves the nonlinear dynamics to be derived.
+
+**Which part of a payment can be checked?** Compare two represented states in the same experiment with the same tests. Three questions require different evidence.
+
+| Question | What suffices | What remains free |
+|---|---|---|
+| Did the state change? | A finite continuation and test with different answers. Under `ActionProtocol` this is equivalent to [positive cost](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidExistence.lean#L16-L32) between the represented states. | The amount above the unit floor. |
+| Where do two bills differ? | With one tariff and readable ordered endpoints, a changed bill implies a changed endpoint at [one of the two positions](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L44-L60). | An unknown tariff. |
+| Did a continuation disappear? | An executable word with a [finite stopping point](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L29-L41) loses at least one continuation after its first execution. | Positive cost alone allows all commands to remain executable. |
+
+**A total does not determine the first payment.** Keep three distinct represented states $x,y,z$ and the same archive of $x\to y\to z$. One symmetric tariff charges 2 then 1. Another charges 1 then 2. Both respect the unit floor and give the same total 3. A decoder using only the archive and this total must give the same answer in both cases and hence fails for one. See [no_tariff_free_decoder](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L61-L82).
+
+A way to measure an integer balance $B$ is to ask whether at least $k$ common units remain. Success at $k=B$ and failure at $k=B+1$ fix the threshold.
+For a comparison of two runs this requires the same unit, an actual stock and access to the two tests at each relevant time. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0619-integrated-causal-information-invariants) explains why the extra tests matter.
 
 ## 00.15 Assertion discipline
 
-Cite a result at the strongest scope for which the evidence actually supplies all the hypotheses. A measurement adds calibration, data provenance and an independent test.
+Cite a result at the strongest scope for which the evidence supplies all the hypotheses. A measurement adds calibration, data provenance and an independent test.
 
-**Example.** Quarter-turn invariance of `a x² + bxy + c y²` gives `a = c` and `b = 0` by coefficient comparison. Unit calibration fixes the remaining scalar. Probabilities then require normalization by a positive total.
+**Example.** Quarter-turn invariance of $a x^2 + bxy + c y^2$ gives $a=c$ and $b=0$ by coefficient comparison.
+Unit calibration fixes the remaining scalar. Probabilities then require normalization by a positive total.
+
+**Application to the price of a history.** A change of represented state can be detected by some allowed test.
+There is no guarantee that the test is already in the retained record, that performing it preserves interference,
+or that the work is proportional to the number of bits read.
+For the effect of adding one bit see [Book 03 §03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176).
 
 ## 00.17 Self-substrate trace and informational mechanics
 

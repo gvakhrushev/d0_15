@@ -726,15 +726,15 @@ the map to observations before using an empirical likelihood.
 
 A history is sufficient for a task only relative to its allowed future tests. Two completed records may have the same final readout and different responses to a later intervention (§06.6.B).
 
-For the finite measurement model used here, an evolution step must specify
+**Different answers or different legal commands?** A state bit starts at zero. The first command
+sets it to one and consumes the last unit. Further copies leave it at one and cost zero.
+Every word is still legal. A test of the bit sees a change even though the [set of executable words](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L165-L207) is unchanged.
 
-```text
-addressability,
-finite registration,
-quadratic response,
-causal ordering,
-archive/active separation.
-```
+In contrast, suppose $w$ is executable and $w^n$ fails for some finite $n$. Take the least such $n$. Then
+$w^{n-1}$ is legal initially and fails after the first $w$, since successful concatenation would execute
+$w^n$. A [strict decrease of a natural stock](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L29-L59) on each repetition suffices. The stopping point by itself leaves the value of each debit open.
+
+For the finite measurement model specify how to address and register the states, how to read a quadratic response, what fixes causal order and which parts remain active.
 
 Retain the ordered class of transitions
 
