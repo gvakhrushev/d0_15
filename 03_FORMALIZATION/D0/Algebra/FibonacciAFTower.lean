@@ -1,4 +1,4 @@
-import D0.VNext.FibonacciAFAlgebra
+import D0.Geometry.FibonacciBratteliRefinement
 import D0.VNext.PerronGNSTower
 
 /-!
@@ -14,21 +14,23 @@ namespace D0.Algebra.FibonacciAFTower
 
 open Matrix D0
 
-def Mphi : Matrix (Fin 2) (Fin 2) ℤ := VNext.FibonacciAFAlgebra.Mphi
-def pathCount (n : ℕ) : ℕ × ℕ := VNext.FibonacciAFAlgebra.pc n
-def dimA (n : ℕ) : ℕ := VNext.FibonacciAFAlgebra.dimA n
+def Mphi : Matrix (Fin 2) (Fin 2) ℤ := Geometry.FibonacciBratteliRefinement.Mphi
+
+/-- Words ending at each of the two vertices, starting from one path per vertex. -/
+def pathCount : ℕ → ℕ × ℕ
+  | 0 => (1, 1)
+  | n + 1 => ((pathCount n).1 + (pathCount n).2, (pathCount n).1)
+
+/-- The two full matrix blocks contribute their squared sizes. -/
+def dimA (n : ℕ) : ℕ := (pathCount n).1 ^ 2 + (pathCount n).2 ^ 2
 
 theorem af_dimensions_initial :
-    dimA 0 = 2 ∧ dimA 1 = 5 ∧ dimA 2 = 13 ∧ dimA 3 = 34 ∧ dimA 4 = 89 :=
-  VNext.FibonacciAFAlgebra.fibonacci_af_level_defined
+    dimA 0 = 2 ∧ dimA 1 = 5 ∧ dimA 2 = 13 ∧ dimA 3 = 34 ∧ dimA 4 = 89 := by decide
 
-theorem two_step_bratteli_matrix : Mphi * Mphi = !![2, 1; 1, 1] :=
-  VNext.FibonacciAFAlgebra.two_step_refinement
+theorem two_step_bratteli_matrix : Mphi * Mphi = !![2, 1; 1, 1] := by decide
 
 theorem af_dimensions_strictly_increasing :
-    dimA 0 < dimA 1 ∧ dimA 1 < dimA 2 ∧ dimA 2 < dimA 3 ∧ dimA 3 < dimA 4 := by
-  obtain ⟨h₀, h₁, h₂, h₃, _⟩ := VNext.FibonacciAFAlgebra.dimA_increasing_initial
-  exact ⟨h₀, h₁, h₂, h₃⟩
+    dimA 0 < dimA 1 ∧ dimA 1 < dimA 2 ∧ dimA 2 < dimA 3 ∧ dimA 3 < dimA 4 := by decide
 
 theorem phi_ne_zero : phi ≠ 0 := VNext.PerronGNSTower.phi_ne_zero
 

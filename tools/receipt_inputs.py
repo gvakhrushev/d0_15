@@ -134,6 +134,18 @@ def bindings():
         checker = DIR + stem.rsplit("_", 1)[0] + "_check.py"
         receipt = DIR + stem + ".json"
         result.setdefault(checker, {})[receipt] = targets
+    # Each of these two programs also checks every pin in the immediately
+    # preceding certificate. Copy the additional targets exactly once.
+    for child, parent in [
+        ("jones_record_transport", "fibonacci_record_activation"),
+        ("full_preparation_fiber", "jones_record_transport"),
+    ]:
+        node = DIR + "a4d_native_" + child
+        parent_stem = "a4d_native_" + parent + "_certificate"
+        targets = RECEIPTS[node.removeprefix(DIR) + "_certificate"]
+        result[node + "_check.py"][DIR + parent_stem + ".json"] = tuple(
+            path for path in RECEIPTS[parent_stem] if path not in targets
+        )
     return result
 
 

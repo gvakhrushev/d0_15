@@ -183,6 +183,9 @@ def navigation_paths(root):
     agents = root / 'AGENTS.md'
     paths = {root / 'README.md', agents, registry / 'research/README.md',
              *registry.glob('*.md'), *(registry / 'frontier').glob('*.md')}
+    formal = root / '03_FORMALIZATION/README.md'
+    if formal.is_file():
+        paths.add(formal)
     for url in LINK.findall(agents.read_text(encoding='utf-8')):
         parsed = urlsplit(url)
         if parsed.scheme or parsed.netloc:

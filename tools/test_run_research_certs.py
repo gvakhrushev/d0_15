@@ -30,6 +30,30 @@ class ExecutionProfileTest(unittest.TestCase):
                          "0be0e3be90b038198ca012874499b51638d44c06")
         self.assertEqual(runner.execution_snapshot(root, commit, "other.py"), commit)
 
+    def test_receipt_bindings_are_disjoint_and_include_previous_digests(self):
+        receipts = runner.receipt_inputs
+        for key, bindings in receipts.ENTRYPOINTS.items():
+            files = [file for group in bindings.values() for file in group]
+            self.assertEqual(len(files), len(set(files)), key)
+        for child, parent in [
+            ("jones_record_transport", "fibonacci_record_activation"),
+            ("full_preparation_fiber", "jones_record_transport"),
+        ]:
+            checker = receipts.DIR + "a4d_native_" + child + "_check.py"
+            targets = set().union(*receipts.ENTRYPOINTS[checker].values())
+            for stem in (parent, child):
+                self.assertLessEqual(set(receipts.RECEIPTS["a4d_native_" + stem + "_certificate"]),
+                                     targets, checker)
+
+    def test_native_axioms_are_scoped_to_their_original_proofs(self):
+        import check_native_checkpoint_compatibility as current
+        original = current.historical.CERT + "a4d_native_af_hodge_expansion_boundary.lean"
+        self.assertTrue(current.native_dependencies(original))
+        self.assertEqual(current.native_dependencies("any_other_capsule.lean"), set())
+        self.assertNotIn("sorryAx", current.native_dependencies(original))
+        self.assertEqual(current.dependencies("result depends on axioms: [propext,\n sorryAx]"),
+                         {"propext", "sorryAx"})
+
     def test_profiles_apply_only_to_the_exact_pinned_checkers(self):
         root = Path(__file__).resolve().parents[1]
         for name, timeout, backend in (

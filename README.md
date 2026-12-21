@@ -87,7 +87,10 @@ The [registry guide](02_REGISTRY/CLOSURE_CONTRACT.md) explains how to read
 and the [research ledger](02_REGISTRY/RESEARCH_LEDGER.md). A claim's
 formal status, its release scope and its use in the [GR assembly](02_REGISTRY/gr_assembly/README.md)
 are different questions. For an individual claim, `--claim` shows literal
-book mentions, source locations and registered checks. For an assumption,\nit gives the source, named uses and what would fail without it. The\n[compiled check](02_REGISTRY/LEAN_REFERENCE_AUDIT.md) traces dependencies\nin Lean types and proofs. Add `--json` for the
+book mentions, source locations and registered checks. For an assumption,
+it gives the source, named uses and what would fail without it. The
+[compiled check](02_REGISTRY/LEAN_REFERENCE_AUDIT.md) traces dependencies
+in Lean types and proofs. Add `--json` for the
 underlying fields. The [certificate inventory](02_REGISTRY/CERTIFICATE_INVENTORY.md)
 explains direct and indirect checks. Use `python3 -B tools/run_registered_certs.py --list`
 for a CSV of all scripts and their direct claim references without running them.
@@ -131,9 +134,10 @@ python3 -B tools/run_registered_certs.py --workers 6 --timeout 90 --exclude vp_s
 python3 -B 04_CERTIFICATES/vp_scene_bartholdi_typed.py
 ```
 
-The compiled [reference check](02_REGISTRY/LEAN_REFERENCE_AUDIT.md) locates
-declarations. Read their actual types before reusing them. A skipped data
-check or an explicitly open target supplies no positive evidence.
+For [research replays](02_REGISTRY/CERTIFICATE_INVENTORY.md#сверка-с-исходной-версией),
+keep Git history available. Read the [Lean check](03_FORMALIZATION/README.md)
+for the current definitions and the [certificate outcomes](02_REGISTRY/CERTIFICATE_INVENTORY.md)
+for skipped data or open targets.
 
 ## Work and provenance
 
