@@ -30,8 +30,11 @@ python3 -B tools/research_find.py --claim D0-ARCHIVE-CAR-RELATIONS-001
 
 [Общий запуск](../README.md#reproduce-a-result) выполняет каждый прямо
 указанный файл один раз. Результаты и последние строки вывода попадают
-в локальный `.build/cert_results.csv`. Для длинного расчёта Bartholdi
-используется отдельная команда. [Программа запуска](../tools/run_registered_certs.py)
+в локальный `.build/cert_results.csv`. [Проверка тождества Бартольди](../04_CERTIFICATES/vp_scene_bartholdi_typed.py)
+входит в этот запуск. Она сверяет полные определители и коэффициенты на
+типах рёбер. [Общая формула](../03_FORMALIZATION/D0/Integration/V15/Feshbach.lean)
+доказана в Lean для произвольного веса возврата.
+[Программа запуска](../tools/run_registered_certs.py)
 различает следующие исходы.
 
 - `PASS` означает нормальное завершение без сообщения о пропуске. Внутри

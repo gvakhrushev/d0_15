@@ -84,16 +84,25 @@ python3 -B tools/validate_work.py --self-test
 python3 -B tools/validate_work.py
 ```
 
+The first command checks the Lean and work views. To isolate a mismatch,
+run the corresponding renderer in read-only mode.
+
+```sh
+python3 -B tools/generate_lean_views.py --check
+python3 -B tools/render_work_status.py --check
+```
+
 For an affected Lean build, run `python3 -B tools/lean_task_build.py final` once
 after narrow checks succeed. In `03_FORMALIZATION` check the compiled names
 with `lake env lean tools/CheckClaimReferences.lean`. For full registered
 certificate integration use the [CI commands](../../.github/workflows/guards.yml).
 
 ```sh
-python3 -B tools/run_registered_certs.py --workers 6 --timeout 90 --exclude vp_scene_bartholdi_typed.py
-python3 -B 04_CERTIFICATES/vp_scene_bartholdi_typed.py
+python3 -B tools/run_registered_certs.py --workers 6 --timeout 90
 ```
 
+This includes [vp_scene_bartholdi_typed.py](../../04_CERTIFICATES/vp_scene_bartholdi_typed.py).
+Its full edge determinants use the same runner and appear in the same CSV.
 Report skipped inputs and open targets separately. A failed replay needs
 diagnosis. The [working contract](../../AGENTS.md) governs publication
 and independent acceptance.

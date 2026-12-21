@@ -1576,85 +1576,85 @@ $$
 Each row sums to one. Its characteristic polynomial is `(λ−1)(λ²+λ+39/160)`. Hence the eigenvalues
 are `1, −1/2 ± √10/40` (`D0-LAPLACIAN-SPECTRUM-FIX-001`, `vp_laplacian_3x3_correct.py`).
 
-The nonzero eigenvalues of `I−M` solve `160λ²−480λ+359=0`. They are the two relaxation
-values in §02.16.2. The factor `φ⁻¹` in Book 06 belongs to a different recurrence.
+The two relaxation values in §02.16.2 are the nonzero eigenvalues of `I−M`. They solve `160λ²−480λ+359=0`.
 
-To see how this operator arises, let `A₃₃`
-be the full adjacency matrix and let
-`C` lift a vector of three zone values
-to a vector constant on each zone. Put
+**Descent.** Let $A,D$ be the vertex adjacency and degree matrices. Let $C$ lift a zone
+value to every vertex in that zone. Then $AC=CA_W$, $DC=CD_W$ and $M=D_W^{-1}A_W$ for
 
 $$
 A_W=\begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix},
-\qquad
-D_W=\operatorname{diag}(24,22,20),
+\qquad D_W=\operatorname{diag}(24,22,20).
 $$
 
-Direct multiplication gives
+Thus $(I-D^{-1}A)C=C(I-M)$. The degrees recover the three zones. Their total degrees give the stationary row
+$\pi=(216,242,260)$, since $\pi_i M_{ij}=n_i n_j$ for $i\ne j$ (`D0-SCENE-NORMALIZED-QUOTIENT-DESCENT-001`).
 
-$$
-A_{33}C=CA_W,\qquad
-M=D_W^{-1}A_W,
-$$
-
-The full random-walk Laplacian descends through
-`C` to `I−M`. In this graph the three zones
-are uniquely recovered from the three distinct
-degrees. The stationary row weight is
-
-$$
-\pi=(9\cdot24,\ 11\cdot22,\ 13\cdot20)=(216,242,260)
-$$
-
-This is the pushforward of the degree measure. It satisfies
-detailed balance (`D0-SCENE-NORMALIZED-QUOTIENT-DESCENT-001`).
-
-Now let
+**Two active modes.** Set
 
 $$
 T_2=\begin{pmatrix}3/2&1/16\\1/10&3/2\end{pmatrix},
-\qquad
-X=\begin{pmatrix}-132&55\\-24&-120\\132&66\end{pmatrix}.
+\qquad X=\begin{pmatrix}-132&55\\-24&-120\\132&66\end{pmatrix}.
 $$
 
-For `Y` as defined in [activeRetraction](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean), direct multiplication verifies
+With $Y$ from [activeRetraction](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean), direct multiplication gives
 
 $$
 \begin{aligned}
-(I-M)X&=XT_2, & YX&=I_2,\\
-XY&=P_{\mathrm{act}}, & XT_2Y&=I-M,\\
-Y(I-M)X&=T_2.
+(I-M)X&=XT_2,& YX&=I_2,& XT_2Y&=I-M,\\
+XY&=P_{\mathrm{act}}=I-\frac{\mathbf1\pi}{718}
+=I-\frac{160M^2+160M+39I}{359}.
 \end{aligned}
 $$
 
-Moreover
+Hence $\operatorname{im}X=\ker\pi$ and $Y(I-M)X=T_2$. This is conjugacy on the degree-weighted subspace
+(`D0-PHASON-ACTIVE-SCENE-CONJUGACY-001`). Replacing $X,Y$ by $2X,Y/2$ preserves
+all five identities. Book 08 still needs dynamics for pressure and redshift.
+
+**Keeping the previous vertex.** There are $m=359$ edges and $n=33$ vertices.
+On the $2m$ directed edges let $J$ reverse each orientation, and let $S,T$ sum
+over tails and heads. Then $SJ=T$, $ST^\top=A$ and $TT^\top=D$. Give a reversal
+weight $t$ and every other permitted continuation weight one. With $h=1-t$, put
 
 $$
-\operatorname{im}X=\ker\pi,\qquad
-P_{\mathrm{act}}
-=I-\frac1{718}\mathbf1\pi
-=I-\frac{160M^2+160M+39I}{359}.
+B_t=T^\top S-hJ,\qquad
+\Phi=\begin{pmatrix}S\\ T\end{pmatrix},\qquad
+H_t=\begin{pmatrix}A&-hI\\D-hI&0\end{pmatrix}.
 $$
 
-Consequently the proposed two-mode matrix is
-similar to the restriction of `I−M` to `ker π`
-(`D0-PHASON-ACTIVE-SCENE-CONJUGACY-001`). This subspace uses the
-degree weights. Uniform zero sum would give a different subspace.
+Multiplying the two rows gives $\Phi B_t=H_t\Phi$. A calculation on the whole space gives
 
-The embedding is not unique. For example, replacing `X,Y` by
-`2X,Y/2` preserves every displayed identity and the projector.
+$$
+\det(I-uB_t)=(1-h^2u^2)^{m-n}
+ \det\!\left(I-uA+h u^2(D-hI)\right).
+$$
 
-**Where each operator is used**
+**Proof.** Put $r=hu$ and $f=1-r^2$. The second factor on the left has determinant
+$\det(I-uB_t)$ by eliminating its bottom right identity block. Multiply as shown.
 
-| Operator | Quantity |
-|---|---|
-| `A_W` | Raw zone adjacency. Its cubic spectrum differs from the stochastic spectrum. |
-| `M` | Transition probabilities with a stationary mode at one. |
-| `I−M` | A stationary mode at zero and the two relaxation modes. |
-| `A_{n+1}=φ⁻¹A_n` | A separately specified amplitude recurrence. |
+$$
+\begin{pmatrix}I&0\\-S(I-rJ)&fI\end{pmatrix}
+\begin{pmatrix}I+rJ&uT^\top\\ S&I\end{pmatrix}
+=\begin{pmatrix}I+rJ&uT^\top\\0&fI-u(A-rD)\end{pmatrix}.
+$$
 
-The finite conjugacy supplies a matrix for Book 08. Deriving pressure,
-an equation of state or the redshift map requires additional dynamics.
+Each reversal pair contributes $f$ to $\det(I+rJ)$. Cancel $f^n$ in the polynomial identity before evaluation, so the result
+includes $r=\pm1$. See [bartholdi](../03_FORMALIZATION/D0/Integration/V15/Feshbach.lean) (`D0-SCENE-BARTHOLDI-TYPED-001`).
+
+**Why the kernel has one extra dimension.** The two restrictions of $\Phi$ to the
+$J=\pm1$ subspaces reduce to unsigned and signed incidence. In the unsigned case a left
+null vector must change sign across each edge, so a triangle forces zero throughout
+the connected graph. In the signed case only constants remain. The ranks are $33,32$.
+
+Consequently $\ker\Phi$ splits into $326$ symmetric and $327$ antisymmetric dimensions. There $B_t=-hJ$. The kernel
+determinant is $f^{326}(1-hu)$. The missing line in the vertex pair is tested by $(\mathbf1^\top,-\mathbf1^\top)$,
+a left eigenvector of $H_t$ with eigenvalue $h$. It contributes exactly the same extra factor. The
+[endpoint check](../04_CERTIFICATES/vp_xi_operator_family.py) verifies both counts (`D0-XI-OPERATOR-FAMILY-001`).
+
+**What the weight changes.** At $t=0$ immediate return is forbidden. At $t=1$ the
+determinant reduces to $\det(I-uA)$. At $t=\varphi^{-1}$ one has $h=t^2$. The
+[finite check](../04_CERTIFICATES/vp_scene_bartholdi_typed.py) compares all coefficients of the six
+edge types with the three-zone determinant for free $t$. This identity cannot choose the weight.
+
 ## 02.19 What the proposed exponents count
 
 These counts are exact under the stated rules. Each physical use needs a reason why the rule applies to the measured operation.

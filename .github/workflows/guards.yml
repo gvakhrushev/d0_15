@@ -269,12 +269,7 @@ jobs:
 
       - name: Registered certificates
         if: steps.cert_scope.outputs.needs_certs == 'true'
-        run: python tools/run_registered_certs.py --workers 6 --timeout 90 --exclude vp_scene_bartholdi_typed.py
-
-      - name: Long-running Bartholdi certificate
-        if: steps.cert_scope.outputs.needs_certs == 'true'
-        timeout-minutes: 12
-        run: python 04_CERTIFICATES/vp_scene_bartholdi_typed.py
+        run: python tools/run_registered_certs.py --workers 6 --timeout 90
 
       - name: Certificates do not mutate release tree
         if: steps.cert_scope.outputs.needs_certs == 'true'

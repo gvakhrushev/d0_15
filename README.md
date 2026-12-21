@@ -132,8 +132,7 @@ For integration after the relevant inputs are final, run the affected suite.
 ```sh
 python3 -B tools/lean_task_build.py final
 (cd 03_FORMALIZATION && lake env lean tools/CheckClaimReferences.lean)
-python3 -B tools/run_registered_certs.py --workers 6 --timeout 90 --exclude vp_scene_bartholdi_typed.py
-python3 -B 04_CERTIFICATES/vp_scene_bartholdi_typed.py
+python3 -B tools/run_registered_certs.py --workers 6 --timeout 90
 ```
 
 For [research replays](02_REGISTRY/CERTIFICATE_INVENTORY.md#сверка-с-исходной-версией),

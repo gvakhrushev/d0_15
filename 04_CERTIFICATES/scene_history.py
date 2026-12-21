@@ -2,7 +2,35 @@
 from fractions import Fraction as F
 from functools import lru_cache
 
-from vp_scene_bartholdi_typed import tripartite, hashimoto
+import numpy as np
+
+
+def tripartite(sizes):
+    zone = [a for a, n in enumerate(sizes) for _ in range(n)]
+    adjacency = [[int(a != b) for b in zone] for a in zone]
+    arcs = [(u, v) for u, row in enumerate(adjacency) for v, edge in enumerate(row) if edge]
+    return adjacency, list(map(sum, adjacency)), zone, arcs
+
+
+def hashimoto(dedges, backtracking=False):
+    """Match head to tail. A reversal returns to the starting vertex."""
+    u, v = np.asarray(dedges, dtype=int).T
+    allowed = v[:, None] == u
+    if not backtracking:
+        allowed &= u[:, None] != v
+    return allowed.astype(np.int64)
+
+
+def backtrack_R(dedges):
+    index = {e: i for i, e in enumerate(dedges)}
+    return np.eye(len(index), dtype=np.int64)[[index[v, u] for u, v in dedges]]
+
+
+def endpoints(dedges, n):
+    """Incidence with columns indexed by directed edges."""
+    u, v = np.asarray(dedges, dtype=int).T
+    basis = np.eye(n, dtype=np.int64)
+    return basis[:, u], basis[:, v]
 
 
 def check(ok, reason):
