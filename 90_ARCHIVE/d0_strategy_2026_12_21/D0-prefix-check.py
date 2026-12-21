@@ -1,4 +1,4 @@
-"""Finite checks for §§29–59, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–60, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1881,7 +1881,7 @@ def prepaid_slots(traces, u, work, add, mul, scale, zero, one, p):
             assert least in (1, 2)
             assert (least+2*delta == 0) == (delta < 0)
     assert gross_total == 25536
-    # Two moments of (I-T)* (I-T) minus 2I. Only shifts by 0 survive.
+    reverse_bills(traces, reserve, offsets, add, mul, scale, zero, one, p)
     pp = mul(p, p)
     invpp = add(scale(2, one), p)
     shifts = [{1: pp, 0: one, -1: invpp}[m] for m in offsets]
@@ -1947,6 +1947,51 @@ def compare_prepaid_prices(prices):
         print("Prepaid comparison, u=3 minus u=6, heat and feedback:", h3-h6, j3-j6)
 
 
+def reverse_bills(traces, reserve, offsets, add, mul, scale, zero, one, p):
+    # Single signed cells of G on the medium, and G, X or CX on WORK.
+    from functools import lru_cache
+    a = (0, 1, 0, 0)
+    assert mul(a, a) == p
+    power = [one]
+    for _ in range(6):
+        power.append(mul(a, power[-1]))
+
+    @lru_cache(None)
+    def entry(k, l, sign):
+        return scale(sign, mul(power[k], power[l]))
+
+    missed = 0
+    for t, layer in enumerate(traces):
+        m, r, s = offsets[t], reserve[t], reserve[(t+1) % len(traces)]
+        rows = [[] for _ in range(32)]
+        for (i, j), (k, base, x, y) in layer.items():
+            direct, backward = base+m, base-m
+            assert direct > 0 and backward >= y
+            assert direct+backward-x-y == k
+            assert y-2+2*s+2*(backward-y)-(x-2+2*r) == k
+            equal_bill = 2*direct-x-y
+            if k <= 2 and equal_bill > 0:
+                assert m >= 0
+            if equal_bill == 0:
+                assert k == 2 and m == -1 and backward-direct == 2
+                missed += 1
+            flips = (i ^ j) & (31 if len(layer) == 128 else 16)
+            sign = (-1)**bin(i & flips).count("1")
+            f, b = equal_bill, 2*backward-x-y
+            assert 0 <= min(f, b) and max(f, b) < len(power)
+            rows[j].append((i, f, b, sign))
+        # Evaluate B*T and T^*T separately from the individual signed receipts.
+        inverse, adjoint = {}, {}
+        for row in rows:
+            for (i, f, b, v), (j, g, _, w) in product(row, repeat=2):
+                inverse[i, j] = add(inverse.get((i, j), zero), entry(b, g, v*w))
+                adjoint[i, j] = add(adjoint.get((i, j), zero), entry(f, g, v*w))
+        expected = {-1: add(scale(2, one), p), 0: one, 1: mul(p, p)}[m]
+        assert {ij: x for ij, x in inverse.items() if x != zero} == {(i, i): one for i in range(32)}
+        assert {ij: x for ij, x in adjoint.items() if x != zero} == {(i, i): expected for i in range(32)}
+    assert missed == 32*sum(reserve)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1981,6 +2026,7 @@ if __name__ == "__main__":
     print("One cut slope separates balanced fees and archive twists; fixed-angle and overlap controls verified")
     one_retained_bound(*ring)
     print("Prepaid pairs: 8 vs 14, same gross bill and old digits, full price gap above 0.0000016")
+    print("Return receipts: exact inverse everywhere; adjoint detects the price of the occupied pair")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
