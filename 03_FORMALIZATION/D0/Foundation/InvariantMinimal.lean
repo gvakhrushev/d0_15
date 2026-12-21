@@ -1,105 +1,62 @@
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Tactic
+import D0.Foundation.ZoneConnectivity
+import D0.SelfReading.RawSceneGraph
 
 /-!
-# D0-P-INVARIANT-MINIMAL-001 — orbit-minimality of `R^Aut` on the frozen scene (Lean lift)
+# D0-P-INVARIANT-MINIMAL-001
 
-Lean lift of the row-550 EXACT-MISSING item (1): the `Fin 33` decidable orbit-count /
-minimality lemma named as the mint path by `RAISE_SELECTOR_MINIMAL_MEMO.md` (§Verification,
-cert `raise_selector_minimal_check.py` 21/21 + 4 mutations; independent skeptic NO-KILL).
-
-**What is proved here (theorem-grade, this module):**
-
-* `orbit_count_three` — **`dim R^Aut = 3` as an orbit count**: the orbit closure of the
-  literal within-zone transposition list partitions `Fin 33` into exactly `3` orbits
-  (`R^Aut` = class functions = functions constant on orbits; its dimension is the orbit
-  count — the identification is the standard finite fact, cited in prose).
-* `deg_classifies_orbits` — the OWNED observable (the K(9,11,13) **degree function**,
-  computed from the adjacency, not declared) takes constant values on orbits and
-  separates them: `j ∈ orbit i ↔ deg i = deg j`.
-* `classifier_constant_on_orbits` — the abstract half: ANY classifier `c` invariant under
-  the generators is constant on orbits (structural induction on the orbit closure — this
-  is a genuine `∀`-statement over classifiers, NOT a finite enumeration).
-* `invariant_minimal_meet` — **the lattice-meet/minimality fact**: for ANY partition
-  classifier `c : Fin 33 → α` that is (i) Aut-closed (invariant under the generators) and
-  (ii) separates the degree function (`c i = c j → deg i = deg j`), the `c`-partition IS
-  the orbit partition: `c i = c j ↔ j ∈ orbit i`. So no Aut-closed proper refinement
-  separates the degree function, and every Aut-closed separating partition algebra
-  coincides with `R^Aut` — the meet of the separator lattice, attained.
-
-**Honest scope (RR-1/RR-2 of the memo, carried):** the quantification is over PARTITION
-classifiers (finite unital subalgebras of `ℚ^V` closed under pointwise multiplication are
-exactly partition algebras — standard finite fact, cited not formalized). Invariance is
-demanded only under the 30 LITERAL generators, which is WEAKER than full Aut-invariance
-(the generators generate `S₉ × S₁₁ × S₁₃` — standard, cited); an Aut-closed algebra
-a fortiori satisfies the hypothesis, so the conclusion applies to every Aut-closed
-separating algebra. The "every owned functional is a class function" universality stays
-EVIDENCE-grade at row-549 scope — this module upgrades ONLY the lattice-extremality leg
-(single-witness refinement RR-1 → universal over all partition classifiers).
-
-Model precedent: `D0.Foundation.CanonicalSelectorNoGo` (the equivariant no-go this raise
-has as corollary); `native_decide` per the 17-module precedent (no kernel evaluation of
-`Fintype (Fin n ≃ Fin n)`; cards appear only under `native_decide`).
+The graph and the list of swaps are independent inputs. Check the endpoints
+of the literal list against the adjacent moves in ZoneConnectivity, then use
+the connectivity proof. Iteration stops once each reachable vertex belongs
+to the orbit. A classifier must separate unequal degrees for the converse.
 -/
 
 namespace D0.Foundation.InvariantMinimal
 
-open Equiv
+open D0.SelfReading.RawSceneGraph ZoneConnectivity
 
-/-! ## The scene: zones, adjacency, degree (the owned observable) -/
+def zoneOf := lab
 
-/-- Zone map of `K(9,11,13)`: `0..8 → 0`, `9..19 → 1`, `20..32 → 2`. -/
-def zoneOf (i : Fin 33) : Fin 3 :=
-  if (i : ℕ) < 9 then 0 else if (i : ℕ) < 20 then 1 else 2
-
-/-- Complete-multipartite adjacency: `i ~ j` iff different zones. -/
 def adj (i j : Fin 33) : Prop := zoneOf i ≠ zoneOf j
 
 instance : DecidableRel adj := fun i j => by unfold adj; infer_instance
 
-/-- The **degree function** — the owned observable, COMPUTED from the adjacency
-(`deg = 24, 22, 20` on the three zones), not declared. -/
-def deg (i : Fin 33) : ℕ := (Finset.univ.filter (fun j => adj i j)).card
+def deg (i : Fin 33) : ℕ := (Finset.univ.filter (adj i)).card
 
-/-- The degree takes exactly `3` values on the scene (`{20, 22, 24}`). -/
-theorem deg_three_values : (Finset.univ.image deg).card = 3 := by native_decide
+theorem deg_by_part (i : Fin 33) : deg i = ![24,22,20] (zoneOf i) := by
+  change deg i = ![24,22,20] (lab i)
+  rw [← degree_by_part, deg, Finset.card_filter, degree]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp [adj, zoneOf, Aadj]
 
-/-! ## Orbits of the literal generator list -/
+theorem degree_zone (i j : Fin 33) : deg i = deg j ↔ zoneOf i = zoneOf j := by
+  rw [deg_by_part, deg_by_part]
+  have inj : Function.Injective (![24,22,20] : Fin 3 → ℕ) := by
+    intro a b
+    fin_cases a <;> fin_cases b <;> decide
+  exact inj.eq_iff
 
-/-- The 30 within-zone adjacent transpositions, as a **literal** list (same list as
-`D0.Claims.InvariantGenerationBridge.gens`; kept literal so nothing here is derived from
-`zoneOf`). -/
-def gens : List (Equiv.Perm (Fin 33)) :=
-  [ Equiv.swap 0 1, Equiv.swap 1 2, Equiv.swap 2 3, Equiv.swap 3 4,
-    Equiv.swap 4 5, Equiv.swap 5 6, Equiv.swap 6 7, Equiv.swap 7 8,
-    Equiv.swap 9 10, Equiv.swap 10 11, Equiv.swap 11 12, Equiv.swap 12 13,
-    Equiv.swap 13 14, Equiv.swap 14 15, Equiv.swap 15 16, Equiv.swap 16 17,
-    Equiv.swap 17 18, Equiv.swap 18 19,
-    Equiv.swap 20 21, Equiv.swap 21 22, Equiv.swap 22 23, Equiv.swap 23 24,
-    Equiv.swap 24 25, Equiv.swap 25 26, Equiv.swap 26 27, Equiv.swap 27 28,
-    Equiv.swap 28 29, Equiv.swap 29 30, Equiv.swap 30 31, Equiv.swap 31 32 ]
+theorem deg_three_values : (Finset.univ.image deg).card = 3 := by
+  rw [show deg = (![24,22,20] : Fin 3 → ℕ) ∘ zoneOf from funext deg_by_part,
+      ← Finset.image_image]
+  have h : Finset.univ.image zoneOf = Finset.univ := by decide
+  rw [h]
+  decide
 
-/-- One-step orbit expansion. -/
+/-- The two part boundaries are omitted explicitly, without a zone test. -/
+private def endpoints : List (Fin 33 × Fin 33) :=
+  [(0,1), (1,2), (2,3), (3,4), (4,5), (5,6), (6,7), (7,8),
+   (9,10), (10,11), (11,12), (12,13), (13,14), (14,15), (15,16), (16,17), (17,18), (18,19),
+   (20,21), (21,22), (22,23), (23,24), (24,25), (25,26),
+   (26,27), (27,28), (28,29), (29,30), (30,31), (31,32)]
+
+def gens : List (Equiv.Perm (Fin 33)) := endpoints.map fun p => Equiv.swap p.1 p.2
+
 def step (s : Finset (Fin 33)) : Finset (Fin 33) :=
   s ∪ s.biUnion (fun x => (gens.map (fun g => g x)).toFinset)
 
-/-- Orbit of `i` by finite closure (33 steps saturate on 33 points; the generators are
-involutions, so `gens`-word reachability is the group orbit). -/
 def orbit (i : Fin 33) : Finset (Fin 33) := step^[33] {i}
 
-/-- **`dim R^Aut = 3` as an orbit count**: exactly `3` orbits. (`R^Aut` = class
-functions = functions constant on orbits; dimension = number of orbits.) -/
-theorem orbit_count_three : (Finset.univ.image orbit).card = 3 := by native_decide
-
-/-- **The owned observable classifies the orbits**: the degree is constant on each orbit
-AND separates distinct orbits — `j ∈ orbit i ↔ deg i = deg j`. -/
-theorem deg_classifies_orbits : ∀ i j : Fin 33, (j ∈ orbit i ↔ deg i = deg j) := by
-  native_decide
-
-/-! ## The abstract minimality lemma (genuine `∀` over classifiers) -/
-
-/-- If a classifier is invariant under every generator, one expansion step preserves its
-constancy over a set. -/
 theorem step_constant {α : Type*} {c : Fin 33 → α}
     (hc : ∀ g ∈ gens, ∀ x, c (g x) = c x)
     {s : Finset (Fin 33)} {v : α} (hs : ∀ x ∈ s, c x = v) :
@@ -111,8 +68,6 @@ theorem step_constant {α : Type*} {c : Fin 33 → α}
   · exact hs x hx
   · rw [hc g hg y]; exact hs y hy
 
-/-- **Any generator-invariant classifier is constant on orbits** (structural induction on
-the orbit closure — not an enumeration over classifiers). -/
 theorem classifier_constant_on_orbits {α : Type*} {c : Fin 33 → α}
     (hc : ∀ g ∈ gens, ∀ x, c (g x) = c x) :
     ∀ i : Fin 33, ∀ j ∈ orbit i, c j = c i := by
@@ -126,25 +81,97 @@ theorem classifier_constant_on_orbits {α : Type*} {c : Fin 33 → α}
         intro j hj
         rw [Function.iterate_succ_apply'] at hj
         exact step_constant hc ih j hj
-  -- rewrite `orbit` syntactically (no whnf normalization of the closure term)
   simpa only [orbit] using key 33
 
-/- After this point `step`/`orbit` are OPAQUE: every computational fact about them is
-already proven above (`native_decide` uses the compiler, not the kernel normalizer), and
-leaving them semi-reducible lets the elaborator's `whnf` fall into the 33-step closure
-term (deterministic-timeout precedent, same family as the CanonicalSelectorNoGo
-kernel-`decide` wall). -/
+/-- An expanding finite set either stops or gains at least one point per step. -/
+private theorem stabilize {α : Type*} [Fintype α] (f : Finset α → Finset α)
+    (grow : ∀ s, s ⊆ f s) (x : α) (n : ℕ) (bound : Fintype.card α ≤ n) :
+    f (f^[n] {x}) = f^[n] {x} := by
+  have large : ∀ k, f (f^[k] {x}) ≠ f^[k] {x} → k < (f^[k] {x}).card := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Function.iterate_succ_apply']
+      intro h
+      have prev : f (f^[k] {x}) ≠ f^[k] {x} := fun e => h (congrArg f e)
+      have strict : f^[k] {x} ⊂ f (f^[k] {x}) :=
+        ⟨grow _, fun back => prev (Finset.Subset.antisymm back (grow _))⟩
+      exact lt_of_le_of_lt (ih prev) (Finset.card_lt_card strict)
+  exact by_contra fun h => (not_lt_of_ge ((Finset.card_le_univ _).trans bound)) (large n h)
+
+theorem swap_zone (i j : Fin 33) (h : zoneOf i = zoneOf j) (x : Fin 33) :
+    zoneOf (Equiv.swap i j x) = zoneOf x := by
+  by_cases hi : x = i
+  · subst x
+    simpa using h.symm
+  by_cases hj : x = j
+  · subst x
+    simpa using h
+  rw [Equiv.swap_apply_of_ne_of_ne hi hj]
+
+private theorem zone_fixed : ∀ g ∈ gens, ∀ x, zoneOf (g x) = zoneOf x := by
+  have ok : endpoints.all (fun p => zoneOf p.1 == zoneOf p.2) = true := by decide
+  intro g hg
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hg
+  exact swap_zone _ _ (eq_of_beq (List.all_eq_true.mp ok p hp))
+
+private theorem swap_adjacent (a b : Fin 33) (hv : b.val = a.val + 1)
+    (hz : zone a = zone b) : Equiv.swap a b ∈ gens := by
+  have cover : ∀ i : Fin 33, i.val + 1 < 33 → zone i = zone (i+1) →
+      (i, i+1) ∈ endpoints := by decide
+  have h : a.val + 1 < 33 := by omega
+  have e : b = a + 1 := Fin.ext (by rw [hv, Fin.val_add, Fin.val_one, Nat.mod_eq_of_lt h])
+  subst b
+  exact List.mem_map.mpr ⟨_, cover a h hz, rfl⟩
+
 attribute [irreducible] step orbit
 
-/-- **THE MINIMALITY / LATTICE-MEET FACT (D0-P-INVARIANT-MINIMAL-001, Lean leg).**
-For ANY partition classifier `c` on the scene that is (i) closed under the automorphism
-generators and (ii) separates the owned degree observable, the `c`-partition coincides
-exactly with the orbit partition: `c i = c j ↔ j ∈ orbit i`. Consequences: no Aut-closed
-proper refinement separates the degree function; every Aut-closed separating partition
-algebra IS `R^Aut` (dim 3, `orbit_count_three`) — the meet of the separator lattice is
-attained at `R^Aut`. The selector no-go (row 549, LEAN_PROVED
-`D0.Foundation.CanonicalSelectorNoGo`) is its corollary: an equivariant section would be
-an invariant proper refinement, forbidden here. -/
+theorem mem_orbit_iff_reach (i j : Fin 33) : j ∈ orbit i ↔ Reach i j := by
+  constructor
+  · exact fun h => sameZone_imp_reach i j (classifier_constant_on_orbits (c := zoneOf) zone_fixed i j h).symm
+  have grow : ∀ s, s ⊆ step s := by intro s; rw [step]; exact Finset.subset_union_left
+  have closed : step (orbit i) = orbit i := by
+    rw [orbit]
+    exact stabilize step grow i 33 (by simp)
+  intro h
+  induction h with
+  | refl =>
+    have keep : ∀ n, i ∈ step^[n] ({i} : Finset (Fin 33)) := by
+      intro n
+      induction n with
+      | zero => simp
+      | succ n ih => rw [Function.iterate_succ_apply']; exact grow _ ih
+    rw [orbit]
+    exact keep 33
+  | @tail a b _ edge ih =>
+    have swap : Equiv.swap a b ∈ gens := by
+      rcases edge with ⟨hv, hz⟩ | ⟨hv, hz⟩
+      · exact swap_adjacent a b hv hz
+      · rw [Equiv.swap_comm]
+        exact swap_adjacent b a hv hz.symm
+    rw [← closed, step]
+    exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
+      ⟨a, ih, List.mem_toFinset.mpr (List.mem_map.mpr ⟨_, swap, Equiv.swap_apply_left _ _⟩)⟩)
+
+theorem mem_orbit_iff_zone (i j : Fin 33) : j ∈ orbit i ↔ zoneOf i = zoneOf j :=
+  (mem_orbit_iff_reach i j).trans (reach_iff_sameZone i j)
+
+theorem deg_classifies_orbits (i j : Fin 33) : j ∈ orbit i ↔ deg i = deg j :=
+  (mem_orbit_iff_zone i j).trans (degree_zone i j).symm
+
+theorem orbit_eq_fibre (i : Fin 33) :
+    orbit i = Finset.univ.filter fun j => zoneOf i = zoneOf j := by
+  ext j
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, mem_orbit_iff_zone]
+
+theorem orbit_count_three : (Finset.univ.image orbit).card = 3 := by
+  let fibre (z : Fin 3) := Finset.univ.filter fun j => z = zoneOf j
+  rw [show orbit = fibre ∘ zoneOf from funext orbit_eq_fibre, ← Finset.image_image]
+  have h : Finset.univ.image zoneOf = Finset.univ := by decide
+  rw [h]
+  decide
+
 theorem invariant_minimal_meet {α : Type*} (c : Fin 33 → α)
     (hinv : ∀ g ∈ gens, ∀ x, c (g x) = c x)
     (hsep : ∀ i j : Fin 33, c i = c j → deg i = deg j) :

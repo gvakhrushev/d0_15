@@ -244,7 +244,7 @@ The model treats a phason as a change in the internal position of a cut-and-proj
 
 The budget $L_n\le9n$ first fails at 10. A threshold of ten in the ratio would give 15, but would require its own explanation. This test supplies no independent count of generations.
 
-**Orbit averages.** A function invariant under all within-zone permutations is constant on each zone. The fixed space is the same trivial component described in §04.1.SPINE. [InvariantGenerationBridge](../03_FORMALIZATION/D0/Claims/InvariantGenerationBridge.lean) verifies equality of the two averaging matrices, idempotence, trace three and three orbits. This is one subspace counted twice. Using it as the minimal observable algebra or as a physical generation space retains the scope of `D0-P-INVARIANT-MINIMAL-001` and `D0-INVARIANT-GENERATION-BRIDGE-001`.
+**Orbit averages.** [The 30 adjacent swaps](../03_FORMALIZATION/D0/Foundation/InvariantMinimal.lean) connect each zone and preserve degree. [InvariantGenerationBridge](../03_FORMALIZATION/D0/Claims/InvariantGenerationBridge.lean) sums over each orbit and divides by its size. This gives the same idempotent of trace three as averaging by zone. Book 01 §01.8 explains which observable algebras must contain its image (`D0-P-INVARIANT-MINIMAL-001`). Identifying the three lines with physical generations still requires a map (`D0-INVARIANT-GENERATION-BRIDGE-001`).
 
 ### 04.4.2 Mesons as phason domain walls
 

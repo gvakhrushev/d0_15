@@ -4,13 +4,8 @@ import Mathlib.Tactic
 /-!
 # Unital subalgebras of `V → ℚ` are exactly partition algebras
 
-`D0.Foundation.InvariantMinimal` records this as a gap, verbatim (`InvariantMinimal.lean:32`):
-
-> "finite unital subalgebras of `ℚ^V` closed under pointwise multiplication are
-> exactly partition algebras — standard finite fact, **cited not formalized**"
-
-It is load-bearing there: that module's universal is over *partition classifiers*, and the step
-from those to *observable algebras* runs through exactly this equivalence. This module supplies it.
+On the 33 vertices the application in `InvariantAlgebraDegree` uses this
+result to turn separation of degrees into an inclusion of observables.
 
 For a finite `V` and a unital subalgebra `A ⊆ (V → ℚ)`, write `v ≈ w` when every member of `A`
 agrees at `v` and `w`. Then `A` is precisely the set of functions constant on the `≈`-classes
@@ -157,7 +152,7 @@ theorem mem_of_constant_on_classes (A : Subalgebra ℚ (V → ℚ)) (f : V → �
   exact Subalgebra.sum_mem _ fun v _ => A.mul_mem (A.algebraMap_mem _) (classInd_mem A v)
 
 /-- **The equivalence.** `A` is exactly the algebra of functions constant on the blocks of the
-partition it induces — the fact `InvariantMinimal.lean:32` cites without formalizing. -/
+partition it induces. -/
 theorem mem_iff_constant_on_classes (A : Subalgebra ℚ (V → ℚ)) (f : V → ℚ) :
     f ∈ A ↔ ∀ v w : V, Insep A v w → f v = f w :=
   ⟨fun hf v w h => constant_on_classes_of_mem A hf h, mem_of_constant_on_classes A f⟩

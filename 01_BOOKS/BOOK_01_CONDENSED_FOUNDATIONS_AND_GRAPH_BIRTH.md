@@ -1317,53 +1317,53 @@ no theorem equating this cofactor with the cardinality of spanning trees.
 Thus the cofactor identity is formalized, while the spanning-tree count is
 not promoted.
 
-The same theorem package fixes the exact boundary of this self-reading.  The
-local gauge group \(S_9\times S_{11}\times S_{13}\) moves every typed vertex.
-Consequently every forcing predicate invariant under within-zone relabeling
-fails to M1-force an individual vertex
-(`no_invariant_m1_forced_scene_vertex`).  In general, a unique forced answer
-under an invariant predicate must be fixed by every allowed symmetry
-(`D0-EQUIVARIANT-M1-001`, Lean
+A unique answer to a symmetry-invariant question must be fixed by each
+allowed symmetry (`D0-EQUIVARIANT-M1-001`,
 `D0.Foundation.EquivariantM1.m1_forced_is_fixed_under_symmetry`).
+The group $S_9\times S_{11}\times S_{13}$ moves every vertex.
+So an invariant predicate cannot force a particular vertex
+(`no_invariant_m1_forced_scene_vertex`). A complete labelling would also
+have to survive a transposition (`D0-CANONICAL-WITHIN-ZONE-SELECTOR-M1-NOGO-001`).
 
-Thus the scene can read its orbit data — the three zone cardinalities — without
-reading a preferred name inside any orbit.  This is the positive quotient face
-of the canonical-selector no-go, not a way around it.  Ordering is load-bearing
-only for choosing the displayed representative \((9,11,13)\); it is not
-load-bearing for the quotient theorem.  Scope remains the canonical positive
-complete-tripartite class.  The spectral theorem does not classify arbitrary
-finite complexes, and it does not claim that M1 alone generates the numerical
-spectrum \((1287,960,50193)\).
+The unordered part sizes can still be read. Writing $(9,11,13)$ chooses
+the increasing order. The calculation assumes the positive complete
+tripartite family and the spectral data $(1287,960,50193)$.
+The numerical spectrum does not follow from M1 alone.
 
-The quotient statement is stronger than a count of three orbits.  On the
-frozen scene, let \(\mathrm{Aut}(K)\) mean the full graph-automorphism group,
-not a hand-selected generator list.  A machine-checked interpolation theorem
-now gives
+**Which vertex questions survive?** Take the [30 adjacent swaps](../03_FORMALIZATION/D0/Foundation/InvariantMinimal.lean).
+The list omits the two boundaries. Each move preserves the degree.
+Conversely, two vertices of equal degree lie in the same interval,
+and successive swaps join them (`D0-ZONE-CONNECTIVITY-001`).
+Thus every classifier fixed by these swaps that separates unequal
+degrees has exactly three fibres (`D0-P-INVARIANT-MINIMAL-001`).
+A constant classifier shows why separation matters.
 
-\[
+Graph automorphisms preserve degrees. Every swap inside a part is
+itself an automorphism. A rational vertex function is therefore
+invariant precisely when it is constant on the degree fibres.
+On these three fibres Lagrange interpolation gives
+$$
 \bigl(\mathbb Q^V\bigr)^{\mathrm{Aut}(K)}
-  =\mathbb Q[\deg]
-  =\operatorname{span}_{\mathbb Q}\{1,\deg,\deg^2\}.
-\]
+=\mathbb Q[\deg]
+=\operatorname{span}_{\mathbb Q}\{1,\deg,\deg^2\}.
+$$
 
-Equivalently, every rational intrinsic vertex observable has one and only one
-representation
-
-\[
-f(v)=a+b\,\deg(v)+c\,\deg(v)^2.
-\]
-
-The coefficients are recovered by Lagrange interpolation at the three actual
-degree values \(20,22,24\)
-(`D0-SCENE-DEGREE-INVARIANT-ALGEBRA-001`, Lean
+For each such function there is a unique triple $(a,b,c)$ with
+$f(v)=a+b\deg(v)+c\deg(v)^2$. The values $20,22,24$ determine the
+three coefficients. Two degrees would admit different quadratics
+with the same restriction (`D0-SCENE-DEGREE-INVARIANT-ALGEBRA-001`,
 `D0.Foundation.InvariantAlgebraDegree.degree_generates_full_invariant_algebra`).
-A two-degree negative control produces two distinct quadratics defining the
-same function, so the third orbit is essential to uniqueness.
 
-This closes the previously evidence-grade “every invariant scalar is a class
-function” leg for rational vertex observables on the fixed graph.  It still
-does not derive the graph, privilege degree before the graph is constructed,
-or select physical names for the three polynomial idempotents.
+**Inclusion and equality.** A unital rational algebra on a finite vertex set
+contains every function constant on the classes it distinguishes
+(`D0-PARTITION-ALGEBRA-001`). If it separates unequal degrees, it therefore
+contains the whole invariant algebra above. If the swaps also fix every
+member individually, the two algebras are equal by
+[`minimal_degree_algebra`](../03_FORMALIZATION/D0/Foundation/InvariantAlgebraDegree.lean).
+Stability of the algebra as a set is weaker. All vertex functions form
+a stable algebra, including single-vertex indicators that the swaps move.
+A retained address can change the allowed swaps. The physical preparation
+must establish which addresses are available.
 
 The quotient itself is now reconstructed with the same intrinsic discipline.
 The three Lagrange projectors of the literal \(33\times33\) degree operator

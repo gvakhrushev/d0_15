@@ -1,44 +1,45 @@
-import Mathlib.Tactic
+import D0.Matter.DSigmaRoleTransitionGraph
 
 /-!
-# D0-DSIGMA-ROLE-CYCLE-CARRIER-CANONICAL-NOGO-001 — no canonical rank-5 role-cycle carrier
+# D0-DSIGMA-ROLE-CYCLE-CARRIER-CANONICAL-NOGO-001
 
-The campaign asks for a CANONICAL (automorphism-orbit-determined, non-arbitrary) map from the five DΣ
-roles to five distinct graph-cycle classes of `K(9,11,13)`. **No such canonical map exists.**
-
-The oriented automorphism group `Aut(K(9,11,13)) = S₉ × S₁₁ × S₁₃` (parts are distinguishable by their
-distinct sizes 9,11,13, so there are no part swaps; the orientation `A→B→C→A` is preserved). It acts
-**transitively** on the `9·11·13 = 1287` oriented triangles `A→B→C`, so the primitive cycle class is a
-**single orbit**. The five operational roles (Code/Canon/Test/History/Access) carry no intrinsic
-geometric attachment to vertices or parts (manual vertices are forbidden), so a canonical assignment
-would have to inject the 5 roles into the canonical cycle-orbit-classes — but at the primitive level
-there is only **one** such class. By pigeonhole there is no injection `Fin 5 ↪ Fin 1`, hence no canonical
-rank-5 role-cycle carrier. Any rank-5 carrier must pick specific representatives = an arbitrary
-symmetry-breaking choice = the forbidden manual list.
-
-The orbit-transitivity count (1 primitive orbit) is grounded in the cert
-`vp_dsigma_role_cycle_carrier_nogo.py`; this module proves the decidable consequences: the triangle
-count, and the pigeonhole obstruction. EXACT MISSING STRUCTURE (named): a canonical role→vertex-sector
-attachment (a symmetry-breaking the scene does not supply).
+Fix the part order A → B → C → A. Every triangle has exactly one vertex in
+each part. Independent permutations of these parts preserve the orientation
+and the incidence relation “in different parts”. This subgroup already acts
+transitively, so a labelling by triangle orbits cannot distinguish the five
+operational roles. An internal role label is extra information.
 -/
 
 namespace D0.Matter.DSigmaRoleCycleCarrierNoGo
 
-/-- Number of DΣ roles. -/
-def numRoles : Nat := 5
+def numRoles : ℕ := Fintype.card DSigmaRoleTransitionGraph.Role
 
-/-- Oriented triangles `A→B→C` of `K(9,11,13)`: `9·11·13`. -/
-def triangleCount : Nat := 9 * 11 * 13
+abbrev Triangle := Fin 9 × Fin 11 × Fin 13
 
-/-- **There are 1287 oriented triangles.** -/
-theorem triangle_count_eq : triangleCount = 1287 := by decide
+def triangleCount : ℕ := Fintype.card Triangle
 
-/-- Number of CANONICAL primitive cycle-orbit-classes under `Aut = S₉×S₁₁×S₁₃`: the triangles form a
-SINGLE transitive orbit (grounded in the cert). -/
-def numCanonicalPrimitiveOrbits : Nat := 1
+theorem triangle_count_eq : triangleCount = 1287 := by
+  simp [triangleCount, Triangle]
 
-/-- **Pigeonhole obstruction**: there is no injection from the five roles into a single canonical
-orbit-class. (`Fin 5 ↪ Fin 1` would force `5 ≤ 1`.) -/
+def primitiveOrbit (x : Triangle) : Set Triangle :=
+  {y | ∃ (a : Equiv.Perm (Fin 9)) (b : Equiv.Perm (Fin 11)) (c : Equiv.Perm (Fin 13)),
+    (a x.1, b x.2.1, c x.2.2) = y}
+
+theorem primitiveOrbit_eq_univ (x : Triangle) : primitiveOrbit x = Set.univ := by
+  apply Set.eq_univ_of_forall
+  rintro ⟨i, j, k⟩
+  exact ⟨Equiv.swap x.1 i, Equiv.swap x.2.1 j, Equiv.swap x.2.2 k, by simp⟩
+
+noncomputable def numCanonicalPrimitiveOrbits : ℕ := by
+  classical
+  exact (Finset.univ.image primitiveOrbit).card
+
+theorem one_primitive_orbit : numCanonicalPrimitiveOrbits = 1 := by
+  classical
+  have h : primitiveOrbit = fun _ => Set.univ := funext primitiveOrbit_eq_univ
+  unfold numCanonicalPrimitiveOrbits
+  rw [h, Finset.image_const Finset.univ_nonempty, Finset.card_singleton]
+
 theorem no_canonical_rank5_injection :
     ¬ ∃ f : Fin 5 → Fin 1, Function.Injective f := by
   rintro ⟨f, hf⟩
@@ -46,15 +47,11 @@ theorem no_canonical_rank5_injection :
   simp only [Fintype.card_fin] at h
   omega
 
-/-- **D0-DSIGMA-ROLE-CYCLE-CARRIER-CANONICAL-NOGO-001.** With five roles but only one canonical
-primitive cycle-orbit-class (triangles, a single `Aut`-orbit), no canonical orbit-determined rank-5
-role-cycle carrier exists: any such carrier requires an arbitrary symmetry-breaking choice of
-representatives (the forbidden manual selection). The role-transition 5-cycle itself stays canonical
-(`D0.Matter.DSigmaRoleTransitionGraph`); what is absent is a canonical role→cycle-class embedding. -/
 theorem dsigma_role_cycle_carrier_canonical_nogo :
     triangleCount = 1287
       ∧ numCanonicalPrimitiveOrbits < numRoles
       ∧ ¬ ∃ f : Fin numRoles → Fin numCanonicalPrimitiveOrbits, Function.Injective f := by
+  rw [one_primitive_orbit, numRoles, DSigmaRoleTransitionGraph.dsigma_transition_graph_has_five_nodes]
   exact ⟨triangle_count_eq, by decide, no_canonical_rank5_injection⟩
 
 end D0.Matter.DSigmaRoleCycleCarrierNoGo
