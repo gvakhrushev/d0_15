@@ -49,6 +49,6 @@ D0-DELTA-ALPHA-HEATTRACE-COEFFICIENT-OWNER-001,C1-alpha,PROOF-TARGET,,,,,"no pos
 D0-LUCAS-MARKOV-PARTITION-OWNER-001,C5-toral,PROOF-TARGET,,,,,"missing internal Lucas/Voronoi Markov-partition existence proof; the GL(2,Z) similarity + SE invariants are CERT-CLOSED (D0-WILLIAMS-SHIFT-EQUIVALENCE-OWNER-001)",True
 D0-SMOOTH-MANIFOLD-INTERNAL-RECONSTRUCTION-001,D-geometry,PROOF-TARGET,,,,,missing finite-atlas -> smooth-shadow reconstruction (local-dim stability + discrete Poincare + heat-kernel Weyl); external Rieffel/GHP owner stands (ASSUMP-RIEFFEL-GHP),True
 D0-CONNES-GHP-SMOOTH-ATLAS-OWNER-001,D-geometry,PROOF-TARGET,,,,,missing GHP-Cauchy convergence proof for the D0 refinement sequence (external Rieffel quantum-metric / GHP limit),True
-D0-GW-HORIZON-HUM-PASSPORT-001,D-passport,PROOF-TARGET,,,,,missing external-data manifest (GWOSC event list + template-subtraction + pre-registered residual statistic); frozen internal object I_f=log phi exists,True
-D0-GW-ECHO-SHORT-DELAY-PASSPORT-001,D-passport,PROOF-TARGET,,,,,missing horizonless-seam short-echo-delay target + GWOSC external-data manifest,True
+D0-GW-HORIZON-HUM-PASSPORT-001,D-passport,PROOF-TARGET,,,,,D0-HORIZON-HUM-EMPIRICAL-PASSPORT-001 names the controls. Event list and calibrated residual rule missing,True
+D0-GW-ECHO-SHORT-DELAY-PASSPORT-001,D-passport,PROOF-TARGET,,,,,D0-HORIZONLESS-ECHO-PASSPORT-001 sets a conditional delay. Window and recovery threshold for GWOSC strain missing,True
 D0-DARK-RATIO-PASSPORT-001,D-passport,PROOF-TARGET,,,,,"missing cosmological-parameter external-data manifest for Omega_dark/Omega_visible; frozen internal object rank/nullity=3/30, visible 1/11, dark 10/11 exists",True

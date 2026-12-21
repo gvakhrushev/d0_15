@@ -178,6 +178,13 @@ def main() -> int:
     assert div(transverse_trace) == zero_vec
     assert tr_eta(transverse_trace) == -2
     assert pi_tt(transverse_trace) == scal(0, ETA)
+    # Book 09 §09.02. A traceless axial stretch has direction-dependent
+    # response. It vanishes for an aligned ray and survives for a cross ray.
+    axial = scal(0, ETA)
+    axial[1][1], axial[2][2], axial[3][3] = F(2), F(-1), F(-1)
+    assert tr_eta(axial) == 0 and div(axial) != zero_vec and pi_tt(axial) == scal(0, ETA)
+    axial[1][1], axial[2][2] = axial[2][2], axial[1][1]
+    assert tr_eta(axial) == 0 and pi_tt(axial) == scal(F(3, 2), e_plus)
     # W = Pi L Pi. Taking L = -I preserves the image but violates positivity.
     assert pairing(e_plus, pi_tt(scal(-1, pi_tt(e_plus)))) == -2
     print("PASS_SPIN2_NEGATIVE_CONTROLS")

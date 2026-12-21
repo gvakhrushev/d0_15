@@ -73,7 +73,7 @@ The [original 216-component response problem](../02_REGISTRY/research/D0_GR_CLOS
 - §§07.18–07.34 develop finite variations and weak-field tests. §§07.35–07.41 give a concrete transverse-traceless (TT) sector and conditions for a macroscopic action.
 - The horizon and laboratory sections describe separate observable tests. Book 08 handles cosmological comparisons and Book 09 handles wave searches.
 
-For example, a reflection model at $R/M=8/3$ gives $\tau_{\rm echo}/M=2/3+4\log(3/2)$ using the Schwarzschild tortoise coordinate (`D0-ECHO-DELAY-COMPACTNESS-OWNER-001`, `D0.Gravity.HorizonlessEchoDelay`). The location is assumed. `D0-HORIZONLESS-ECHO-PASSPORT-001` specifies a test.
+For example, a reflection model at $R/M=8/3$ gives $\tau_{\rm echo}/M=2/3+4\log(3/2)$ using the Schwarzschild tortoise coordinate (`D0-ECHO-DELAY-COMPACTNESS-OWNER-001`, `D0.Gravity.HorizonlessEchoDelay`). The location is assumed. `D0-HORIZONLESS-ECHO-PASSPORT-001` names the target and controls. Book 09 §09.09 lists the missing search inputs.
 
 A different test uses $I_f=\log\varphi$ (`D0-HORIZON-HUM-TRANSFER-OBSERVABLE-OWNER-001`, `D0.Gravity.HorizonHumTransfer`). The algebra gives $0<I_f<1$ and $2I_f=\log(\varphi+1)$. `D0-HORIZON-HUM-EMPIRICAL-PASSPORT-001` requires a transfer-corrected residual. Neither target is a detection.
 

@@ -1,137 +1,106 @@
-# BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY
+# BOOK 09 — Gravitational Waves and Quantum Interferometry
 
-> **[Standard Physics Isomorphism].** D0's coined terms in this book read, in mainstream physics, as:
->
-> - archive → integrated-out environment / environment bath (open-system trace-out)
-> - carrier → representation (state) space
-> - readout → measurement outcome (POVM effect)
->
-> Genuinely-D0 (kept, defined in-text against the standard notion): the scene `K(9,11,13)`, the M1 admissibility axiom (no obligatory external catalogue), `δ₀`, `φ`, and *forcing* (= reductio ad absurdum against M1). Full crosswalk: the language-normalization Rosetta (`02_REGISTRY/VOCABULARY.md`).
+**What reaches a detector?** The finite calculation supplies a projection and two candidate dimensionless numbers. A measured strain needs a source, propagation, detector response and a time calibration. This book follows those distinctions through the available tests.
 
+## 09.00 Three kinds of evidence
 
-> Publication status: publication addendum / GW and interferometry bridge.  This book is a guarded discovery-theory layer.  It does not claim LIGO confirmation of D0.
-
-## 09.00 Scope and claim discipline
-
-BOOK_09 collects the gravitational-wave and interferometric material that should not be hidden inside BOOK_07.  The core gravity operators remain in BOOK_07.  This book states the bridge grammar, passport targets, negative controls, and future residual-observable programme for gravitational-wave data.
-
-Allowed verbs: `defines`, `models`, `predicts as a target`, `tests`, `rejects as current evidence`.
-
-Forbidden verbs: `confirms`, `proves from LIGO`, `fits after tuning`, `establishes astrophysical identity`.
-
-The V3--V12 GWOSC/LIGO scans are admitted as negative-control discovery work.  Raw `phi` ladders, detector-frame `phi`, `mu/tau` ramified ratios, and fixed population `alpha` were not supported as evidence in the current proxy metrics.
-
-## 09.01 Apple torus / spindle torus geometry
-
-The binary horizon-interference picture is represented by a finite toroidal readout geometry: two axial release lobes and a transverse equatorial capacity belt.  The geometry is called the apple-torus or spindle-torus bridge because the retained/archive seam closes around an axial puncture while preserving a finite volume constraint.
-
-The bridge object is not an embedding claim about the literal astrophysical horizon.  It is a finite measurement instrument (D0: readout carrier) used to organize axial release, transverse saturation, and quadrupole strain.
-
-## 09.02 Volume-preserving quadrupole and spin-2 carrier
-
-Let `Pi_axis` and `Pi_transverse` be frozen axial and transverse readout projectors on the GW bridge carrier.  The trace-balanced quadrupole operator is
-
-\[
-Q_2 = 2\Pi_{axis}-\Pi_{transverse},
-\]
-
-with the bridge normalization
-
-\[
-\operatorname{Tr}(2\Pi_{axis}-\Pi_{transverse})=0.
-\]
-
-This is the finite readout expression of volume-preserving quadrupole deformation: axial extension and transverse compression balance at trace level.  The spin-2 interpretation is a bridge target: the TT gravitational-wave carrier in BOOK_07 is the core finite spin-2 operator, while `Q_2` is the macroscopic interferometric picture.
-
-## 09.03 Horizon hum theorem-target
-
-A single saturated horizon seam need not be perfectly static in the finite theory.  Its boundary between retained-sector and traced-out-complement can support small capacity-preserving micro-vibrations.  In external-transfer language this is the `horizon hum`: a low-amplitude quadrupole residual of an isolated seam.
-
-Status: `THEOREM-TARGET / PASSPORT-TARGET`.
-
-No LIGO or telescope evidence is claimed here.  The target observable is a residual line or envelope after known ringdown, detector response, and environmental lines have been removed.
-
-**The information rate carried by the hum is the Kolmogorov–Sinai entropy of the toral generator: `I_f = h_{KS} = \log|\lambda_{\max}(T)| = \log\varphi \approx 0.4812`.** The toral generator `T=\begin{psmallmatrix}0&1\\1&-1\end{psmallmatrix}` has eigenvalues `\{\varphi^{-1},-\varphi\}`, so `\lambda_{\max}(T)=-\varphi` and `h_{KS}=\log|\lambda_{\max}(T)|=\log\varphi`. It is the same `\log\varphi` reached by the Fibonacci route (BOOK_01 §01.21.4, via `|-\varphi|=\varphi`).
-
-## 09.04 Binary merger as Born-rule beat bridge
-
-If two finite horizon seams contribute amplitudes `A_1 e^{i\omega_1 t}` and `A_2 e^{i\omega_2 t}`, the macroscopic readout intensity contains the beat term
-
-\[
-|A_1e^{i\omega_1t}+A_2e^{i\omega_2t}|^2
-= |A_1|^2+|A_2|^2+2\Re(A_1\bar A_2e^{i(\omega_1-\omega_2)t}).
-\]
-
-The D0 interpretation is that the observable merger strain is a finite interference readout, not a direct photograph of a continuum geometry.  The beat frequency is a bridge coordinate and must be compared only after external waveform, detector response, and noise models are frozen.
-
-## 09.05 Dimensionless LIGO passport targets
-
-The clean dimensionless empirical-comparison targets (D0: passport targets) are:
-
-\[
-I_A = \varphi^{-1},
-\qquad
-I_f = \log\varphi.
-\]
-
-`I_A` is an amplitude/retained-fraction target.  `I_f` is a logarithmic frequency-spacing target.  Neither target is currently confirmed by the V3--V12 scans.  They are retained only as pre-registered residual-observable targets for future non-saturating metrics.
-
-## 09.06 Negative-control ledger: V3--V12
-
-The V3--V12 scans were run as negative controls: raw `phi` ladders, detector-frame `phi`, `mu/tau` ramified ratios, and fixed population `alpha` were all tested and none was supported as evidence. No LIGO confirmation claim is allowed in v16; the valid result is a negative-control map and a transfer-corrected residual programme. The canonical per-version record lives in the negative-control cert (`vp_ligo_discovery_negative_control.py`) and the theory-map negative-control doc.
-
-## 09.07 Residual programme after fixed-alpha failure
-
-The next admissible GW observable is not a fixed ratio.  It must be a transfer-corrected residual:
-
-\[
-Z(event,\alpha)=\frac{S(event,\alpha)-\operatorname{median}_\alpha S(event,\alpha)}{\operatorname{MAD}_\alpha S(event,\alpha)}
-\]
-
-or a stricter waveform-residual observable after external GR template subtraction.  Publication language must say `target`, `protocol`, or `negative-control`, not `discovery` or `confirmation`.
-
-## 09.08 Relation to BOOK_07
-
-BOOK_07 owns the finite gravity operators: horizon capacity, seam emission, TT spin-2 sector, and jet/channel observables.  BOOK_09 owns the gravitational-wave and interferometric bridge material.  If a future residual observable survives negative controls, it may be promoted to an empirical passport, not to a core theorem.
-## 09.09 Horizonless ringdown: a second falsifier
-
-Beyond the `I_f = log φ` horizon-hum target of §09.05, the arrested-collapse picture of BOOK_07 §07.51 supplies an independent, sharper gravitational-wave falsifier. It is stated here strictly as a *prediction-as-target*, in the discipline of §09.00: it is not confirmed, not fitted, and never core.
-
-If a compact remnant sits at the causal compactness ceiling `C = 3/8`, its surface lies at
-
-```math
-R = \frac{M}{C} = \frac{8M}{3} \approx 2.667\,M,
-```
-
-which is **inside** the photon sphere `r_{ph} = 3M` and **outside** the horizon `2M`. The light-ring potential barrier together with the reflecting surface form a cavity, so the post-merger signal is not a pure prompt ringdown: it carries a train of **gravitational-wave echoes**. A true black hole has no surface outside the horizon, hence no cavity and no echoes. Within this frozen reflecting-surface model, echo presence is a discriminator and absence is consistent with a horizon. An observed candidate echo is not unique to a D0 seam: instrumental, astrophysical and alternative physical explanations require independent controls.
-
-The characteristic echo delay is the light round-trip across the cavity in tortoise coordinate `r* = r + 2M·ln(r/2M − 1)`:
-
-```math
-\tau_{\mathrm{echo}} = 2\,\big[\,r^\*(3M) - r^\*(8M/3)\,\big] \approx 2.3\,M .
-```
-
-Two features make this falsifiable rather than decorative. First, `τ_echo` measured in units of the remnant mass `M` gives the **dimensionless** ratio `τ_echo/M`, so the delay scales with every event and is not a free fit within this model. Second, it is a *short-delay* train — distinct from the long-delay echoes of objects pressed against the horizon (`R → 2M`, where `r*` diverges); the surface here sits well above `2M`, so the delay is of order a few `M`, a qualitatively different signature.
-
-The echo mechanism for ultracompact horizonless objects is standard (Cardoso–Pani); the D0-specific content is only the surface placement at the causal ceiling `C = 3/8`. This target is frozen as an empirical passport — a clean rejection criterion for the horizon hypothesis — and is not asserted from any current LIGO–Virgo–KAGRA event. As with the `I_f` target, a negative scan does not falsify D0; a confirmed short-delay echo train at the predicted scale would support the target only after those controls, without uniquely identifying D0.
-## 09.v15 Active standard-language contract
-
-_This section is the active standard-language layer of BOOK_09 and its first-use glossary. Every D0 mnemonic and every compressed metaphor used in this book is a typed abbreviation of the standard object listed below; the only admissible reading direction is the compression rule standard object -> finite D0 operator -> theorem/sector law -> bridge/passport boundary. It restates the Standard Physics Isomorphism block of the front matter as the book's binding standard-language contract; the corpus-wide crosswalk is the standard-language Rosetta, `02_REGISTRY/VOCABULARY.md`._
-
-_Standard-language reading of the terms this book uses:_
-
-| D0 term | Standard object (standard-language reading) |
+| Question | What is available |
 |---|---|
-| ladder (raw φ ladders of the V3–V12 scans) | φ-graded discrete filtration: an indexed family of finite levels/scales of one finite operator family; the word names the index family, never an extra dynamical object |
-| archive | traced-out complement / environment sector (integrated-out environment bath) |
-| carrier | representation (state) space |
-| readout | positive measurement outcome (POVM/instrument response functional) |
-| bridge (Born-rule beat bridge) | typed transfer / calibration map from an internal finite object to an external model object |
-| passport (dimensionless LIGO passport targets) | external comparison protocol |
-| scene | finite incidence / clique complex K(9,11,13) |
+| Does an axial strain excite both transverse polarizations? | The [explicit projection](#0902-a-traceless-stretch) can vanish even for a nonzero deformation. |
+| Do archived event scores prefer the golden ratio? | [V10](#0906-replaying-the-score-table) ranks it 152nd among 261 candidates. |
+| Has a detector test established the proposed spacing or echo? | The [two specifications](../05_EXPERIMENTS/GWOSC_LIGO/README.md) name targets and controls. Neither contains a complete search or detection. |
 
-## 09.V16-WINDOWED-CHANNEL-SIGN
+**Standard-language guide.** A carrier is the space on which a model acts. A readout is a measured quantity or statistic. An archive is a designated complement. A comparison protocol is called a passport. For the full conventions see [Book 05 §05.6](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#056-status-vocabulary) and the [vocabulary](../02_REGISTRY/VOCABULARY.md).
 
-A nontrivial channel sign belongs to a declared window/history. The seam-window operator (W_R) and frozen axis/transverse projectors are legitimate places to define a restricted return/leak comparison; the unrestricted global one-tick trace ratio is identically balanced by unitarity.
+## 09.01 Choosing an axis
 
-White-hole-like late radiation therefore remains a residual/passport class attached to a declared observer window, not a sign read from one global finite unitary block. No LIGO confirmation follows. Any future sign observable must freeze its window/projectors before evaluation and pass the one-tick zero-sign and history-swap negative controls registered in `WRK-D0-V16-MOVING-SPLIT-CHANNEL-SIGN`.
+The older *spindle torus* picture labels an axis and an equatorial plane. The calculation needs only complementary orthogonal projectors $P$ and $I-P$ of ranks one and two in Euclidean three-space. Choosing this split does not specify a horizon topology, embedding or dynamics.
+
+## 09.02 A traceless stretch
+
+Let $Q=2P-(I-P)$. Its spectrum is $(2,-1,-1)$ and $\operatorname{tr}Q=0$. A finite linear increment gives
+
+$$
+\det(I+tQ)=(1+2t)(1-t)^2=1-3t^2+2t^3 .
+$$
+
+Volume is preserved to first order. The exponential $\exp(tQ)$ preserves it exactly.
+
+For a ray along $x$, the two transverse-traceless (TT) matrices of [Book 07 §07.38](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0738-the-explicit-four-role-projector) are supported on the $y,z$ plane. The plus matrix has diagonal $(1,-1)$ there, the cross matrix two unit off-diagonal entries. Each has squared norm two. With the time components zero,
+
+$$
+\Pi_{\rm TT}\operatorname{diag}(2,-1,-1)=0,\qquad
+\Pi_{\rm TT}\operatorname{diag}(-1,2,-1)=\tfrac32 e_+ .
+$$
+
+The first restriction is a pure transverse trace. The second has diagonal difference three. The [rational check](../04_CERTIFICATES/vp_finite_spin2_wave_operator_concrete.py) applies the same projector to both. A trace constraint alone cannot supply propagation or the viewing direction.
+
+## 09.03 An entropy per step
+
+For $T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$ the characteristic polynomial is $x^2+x-1$, the eigenvalues $\varphi^{-1},-\varphi$ and the spectral radius $\varphi$. The [algebraic result](../03_FORMALIZATION/D0/Claims/FibonacciIfBridge.lean) checks $(-\varphi)^2-\varphi-1=0$ and $|-\varphi|=\varphi$ (`D0-IF-KS-FORMULA-FIX-001`). The Fibonacci fusion relation uses the other polynomial $x^2-x-1$ (`D0-FIBONACCI-FUSION-RING-001`).
+
+On the torus with Haar probability, the [entropy formula for automorphisms](https://petersen.web.unc.edu/wp-content/uploads/sites/17054/2018/04/lecturespdf.pdf#page=22) sums $\log|\lambda|$ over expanding eigenvalues. Here this gives $\log\varphi$ nats per iterate. The invariant point mass at the origin has entropy zero for the very same map. The measure matters. A trace of a matrix logarithm cannot produce the proposed real rate either, since exponentiating that trace gives $\det T=-1$ ([calculation](../04_CERTIFICATES/vp_if_kolmogorov_sinai.py)).
+
+The name *horizon hum* denotes a proposed quadrupole residual of an isolated boundary. Equating its recorded log spacing or information rate to the Haar entropy requires a source model and an observing channel.
+
+## 09.04 A two-path interference test
+
+For two coherent complex amplitudes, quadratic readout gives
+
+$$
+|A_1e^{i\omega_1t}+A_2e^{i\omega_2t}|^2
+=|A_1|^2+|A_2|^2+2\Re\!\left(A_1\bar A_2 e^{i(\omega_1-\omega_2)t}\right).
+$$
+
+If the paths leave normalized records $r_1,r_2$, summing over the unobserved record multiplies the cross term inside the real part by $\langle r_2,r_1\rangle$. Orthogonal records erase the beat. Identical records recover the displayed formula. Thus even the presence of a beat depends on what records survive the measurement. Inferring a strain waveform from a quadratic intensity would require a detector model.
+
+## 09.05 Which quantity would be tested?
+
+The candidate fraction is $I_A=\varphi^{-1}$. An experiment would need to specify which pair of amplitudes forms this fraction. For the proposed spacing $I_f=\log\varphi$, [HorizonHumTransfer](../03_FORMALIZATION/D0/Gravity/HorizonHumTransfer.lean) gives $0<I_f<1$ and $2I_f=\log(\varphi+1)$ (`D0-HORIZON-HUM-TRANSFER-OBSERVABLE-OWNER-001`). Neither number has units of hertz. The old spacing proposal concerns residuals after accounting for the source waveform and detector transfer (`D0-HORIZON-HUM-EMPIRICAL-PASSPORT-001`).
+
+## 09.06 Replaying the score table
+
+The [historical account](../05_EXPERIMENTS/GWOSC_LIGO/README.md#provenance) reports unsuccessful scans of raw frequencies, detector-frame features, modified ratios and a common exponent. The [surviving V10 table](../05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/mers_v10_population_alpha_sweep_raw.csv) allows a narrower independent check (`D0-NOGO-LIGO-DISCOVERY-001`).
+
+For six events and $\alpha=0.5,0.505,\ldots,1.8$ the table gives $q=\varphi^\alpha$ and one score $S_e(\alpha)$ per pair. The mean peaks at $0.605$. At $\alpha=1$ it is $1.23190676$, with 151 larger values. For each event $e$, select $\hat\alpha_{-e}$ on the other five events. The differences $S_e(\hat\alpha_{-e})-S_e(1)$ are positive twice and negative four times, with mean $-0.32346980$.
+
+[vp_ligo_discovery_negative_control.py](../04_CERTIFICATES/vp_ligo_discovery_negative_control.py) reproduces the two stored summaries. The table gives no strain-to-score procedure or null distribution. The rank is descriptive. It supplies no significance level or independent catalogue test. See [Book 07 §07.48](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0748-merger-mass-loss-in-a-fixed-catalog) for the separate mass-loss comparison.
+
+## 09.07 A residual requires a sensitivity test
+
+A proposed diagnostic subtracts the median along the candidate grid for one event and divides by its median absolute deviation. A constant or heavily tied curve can have zero deviation. In that case the normalized statistic is undefined. Even a finite value is a within-event contrast.
+
+Before interpreting it, specify the waveform to subtract, instrument correction, event selection, time and frequency windows, background, trials correction and sensitivity to a stated signal family. Time shifts and off-source controls test contamination. Injection recovery tests what a null result could exclude. The [saved control list](../05_EXPERIMENTS/GWOSC_LIGO/protocols/HORIZON_HUM_NEGATIVE_CONTROL_MATRIX.csv) describes the checks. It reports no measured efficiency.
+
+## 09.08 Which channel has a sign?
+
+For a finite unitary on $P\oplus Q$, write $A=PUP$, $B=PUQ$, $C=QUP$. Row and column unitarity give
+
+$$
+\operatorname{Tr}(BB^\dagger)=\operatorname{rank}P-\operatorname{Tr}(AA^\dagger)
+=\operatorname{rank}P-\operatorname{Tr}(A^\dagger A)=\operatorname{Tr}(C^\dagger C).
+$$
+
+The global one-step difference vanishes. A ratio of difference to sum also needs a nonzero denominator.
+
+### 09.V16-WINDOWED-CHANNEL-SIGN
+
+In [WRK-D0-V16-MOVING-SPLIT-CHANNEL-SIGN](../02_REGISTRY/research/D0_V16_MOVING_SPLIT_CHANNEL_SIGN.md) compare different times with equal-rank windows. Channel sums change from $9/25+25/169$ to $16/25+25/169$. The normalized difference is $1183/5475$ and reversing the comparison reverses the sign. The spectator cancels from the numerator. This is a history statistic. A claim about radiation at infinity would also require a physical flux and a clock.
+
+## 09.09 A conditional echo delay
+
+Suppose a nonrotating exterior is Schwarzschild, a final surface reflects at $x=R/M=8/3$, and the outer turning point is idealized as $3M$, in units $G=c=1$. An initial compactness bound cannot fix the final surface ([Book 07 §07.51](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0751-initial-compactness-and-a-possible-reflector)).
+
+For $2<x\le3$ set $s(x)=x+2\log(x/2-1)$. The corresponding radial light travel time is
+
+$$
+\frac{\tau}{M}=2[s(3)-s(8/3)]=\frac23+4\log(3/2)\simeq2.288527 .
+$$
+
+[Lean](../03_FORMALIZATION/D0/Gravity/HorizonlessEchoDelay.lean) proves the identity and $2<8/3<3$ (`D0-ECHO-DELAY-COMPACTNESS-OWNER-001`). The [numerical control](../04_CERTIFICATES/vp_gravastar_gw_falsifier.py) changes the mass and radius (`D0-GRAVASTAR-GW-FALSIFIER-001`). The delay vanishes at $3M$ and diverges as the assumed radius approaches $2M$.
+
+An observable train needs nonzero reflectivity, a scattering response and separation from ordinary ringdown. The [wave treatment of Cardoso and Pani](https://arxiv.org/pdf/1904.05363#page=38) makes the role of reflectivity explicit. A travel time alone gives no detectable amplitude. A short residual would not uniquely identify a D0 boundary.
+
+The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.json) and [control matrix](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_NEGATIVE_CONTROL_MATRIX.csv) record what was proposed (`D0-HORIZONLESS-ECHO-PASSPORT-001`, `D0-ECHO-NEGATIVE-CONTROL-PROTOCOL-001`). The historical status string predates the present review. Without a numerical window, recovery threshold and statistical decision rule the comparison remains incomplete.
+
+**Back to gravity.** Even a successful wave search would leave the physical source, the independent equations and both limit arguments in [the GR closure contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) to be justified.
