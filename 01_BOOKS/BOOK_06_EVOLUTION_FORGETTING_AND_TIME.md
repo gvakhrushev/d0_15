@@ -362,8 +362,8 @@ on the device. It also has to relate $n$ to any refinement depth.
 
 ### 06.6.C From steps to continuous and symbolic descriptions
 
-**Continuous envelope.** For $A_0>0$, the positive continuous interpolation with $A(1)=A_0/\varphi$ and $A(s+t)=A(s)A(t)/A_0$ is $A(s)=A_0 e^{-s\log\varphi}$. Indeed $\log(A/A_0)$ is continuous and additive. Without the composition law, multiplication by $e^{b\sin(2\pi s)}$
-leaves all integer values unchanged. See `D0-PHI-LADDER-SEMIGROUP-001`, `vp_phi_ladder_semigroup.py` and the identities `env_cocycle` and `env_restricts_to_ladder` in `D0.IM.ContinuumFromFractalTick`. A smooth space limit is a separate problem (`D0-SMOOTH-MANIFOLD-PASSPORT-001`).
+**Continuous envelope.** For $A_0>0$, a positive continuous $A$ on $\mathbb R$ with $A(1)=A_0/\varphi$ and $A(s+t)=A(s)A(t)/A_0$ has $\log(A/A_0)$ continuous and additive. Its value at one fixes $A(s)=A_0e^{-s\log\varphi}$
+(`env_unique`, `env_cocycle` and `env_restricts_to_ladder` in `D0.IM.ContinuumFromFractalTick`, `D0-PHI-LADDER-SEMIGROUP-001`, `vp_phi_ladder_semigroup.py`). Multiplication by $e^{\sin(2\pi s)}$ preserves all integer samples but changes $A(1/4)^2/(A_0 A(1/2))$ from $1$ to $e^2$. A smooth spacetime limit is a separate problem (`D0-SMOOTH-MANIFOLD-PASSPORT-001`).
 
 **What is unique?** Put $S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. For $\pi=(x,y)$ with $x+y=1$, the equation $\pi S=\varphi\pi$ gives
 $1=\varphi x$ and hence $\pi=(p,p^2)$ (`D0-PHI-CYLINDER-TRACE-UNIQUE-001`, `vp_phi_cylinder_trace_unique.py`). Two different symbolic spaces use this matrix.
@@ -507,7 +507,7 @@ An independent binary selector assigns costs 0 and 1 to the ordered and commutin
 
 **II. Delay.** The Lean structure `ArchivePathTerm` stores $k$. Both `archiveCirculations` and `tickIndex` read that field (`D0-FESHBACH-SCHUR-TIME-DELAY-OWNER-001`, `D0-ARCHIVE-NEUMANN-TICK-OWNER-001`). The return series in §06.8.F requires $\rho(QUQ|_Q)<1$ and counts $k+2$ uses of $U$ per excursion. The two projections belong to the chosen medium split. The formal statement about the index alone has no convergence estimate.
 
-**III. Weight.** The prescribed sequence obeys $A_{k+1}=A_k/\varphi$ (`D0-PHI-FRACTAL-TICK-DYNAMICS-OWNER-001`, `D0-IM-003`). Section 06.6.C gives its continuous envelope (`D0-CONTINUOUS-TIME-SEMIGROUP-ENVELOPE-001`). `D0-DYNAMICS-NOT-PRIMITIVE-CERT-CLOSED-001` extracts I and the recurrence from the combined statement. It remains to derive why each actual archive circulation carries this weight.
+**III. Weight.** If the split $p_k+p_k^2=1$ governs each step $A_{k+1}=p_k A_k$ with $0<p_k<1$, then $A_k=A_0\varphi^{-k}$ (`repeated_split`, `D0-PHI-FRACTAL-TICK-DYNAMICS-OWNER-001`). Section 06.6.C gives its continuous envelope (`D0-CONTINUOUS-TIME-SEMIGROUP-ENVELOPE-001`, `D0-IM-003`). `D0-DYNAMICS-NOT-PRIMITIVE-CERT-CLOSED-001` extracts I and the recurrence from their conjunction. Applying the split to every actual return remains open.
 
 **Hamiltonian comparison.** An [embedding with auxiliary variables and a constraint](https://www.nature.com/articles/s41567-026-03317-0) can reproduce specified nonreciprocal dynamics. Identifying these variables with the archive would require a map preserving the constraint and observed motion (`D0-FESHBACH-CONSTRAINT-SUBMANIFOLD-BRIDGE-001`, `D0-FLOQUET-NONRECIPROCAL-DYNAMICS-BRIDGE-001`).
 
@@ -1454,7 +1454,7 @@ A_t=p^tA_0,
 B_t=(1-p^t)A_0
 $$
 
-If $A_0>0$, then $A_t$ is positive at every finite tick. The tick index can be reconstructed as $t=\log(A_0/A_t)/\log\varphi$. Extending the formula to real $t$ defines an interpolation.
+For $A_0>0$, the active amount stays positive and $t=\log(A_0/A_t)/\log\varphi$. On the column $(A,B)$ put $G=(\log\varphi)\left(\begin{smallmatrix}-1&0\\1&0\end{smallmatrix}\right)$. The two coordinates $A$ and $A+B$ evolve by decay and conservation respectively, giving $e^{tG}=\left(\begin{smallmatrix}p^t&0\\1-p^t&1\end{smallmatrix}\right)$ (`transfer_exp`, `transfer_tick`). Negative times give the inverse, which can make an archive amount negative.
 
 ### What fixes the fraction
 
@@ -1476,7 +1476,7 @@ $$
 R''(s)=(\log\varphi)^2e^{s\log\varphi}>0.
 $$
 
-The denominator shrinks. The amount $B_t$ itself increases with decreasing increments. A cosmological interpretation needs to specify which function of these quantities represents a scale factor and how $s$ is related to proper time. Convexity can change under reparametrization.
+The denominator shrinks. The amount $B_t$ itself has decreasing increments $\Delta B_t=A_0p^{t+2}$ (`D0-IM-PRED-001`). Both signs persist for any fixed retention in $(0,1)$, with increments $A_0(1-p)p^t$. A cosmological application needs a scale factor and a relation between $s$ and proper time. Reparametrization can change convexity.
 
 ### Elimination of the shared refinement depth
 

@@ -5,7 +5,7 @@ D0-PHASON-ARCHIVE-CAPACITY-REDSHIFT-001,,frozen,CERT-CLOSED,D0.Cosmology.PhasonA
 D0-PHASON-WDE-SIGN-NORMALIZATION-OWNER-001,,frozen,CERT-CLOSED,D0.Cosmology.PhasonWDESignNormalization,vp_phason_wde_sign_normalization_owner.py,,Conjugating the limiting value gives -phi. The conjugated sequence tends to zero.,,False
 D0-PHASON-PRESSURE-EOS-SCAFFOLD-001,,frozen,CERT-CLOSED,D0.Cosmology.PhasonWZTransfer,vp_phason_pressure_eos.py,,A specified pressure and positive energy give a ratio on their common domain.,,False
 D0-CMB-NS-LAPLACIAN-IDS-OWNER-001,,frozen,CERT-CLOSED,D0.Cosmology.CMBLaplacianIDS,vp_cmb_ns_laplacian_ids.py,,,,False
-D0-PHI-LADDER-SEMIGROUP-001,,frozen,CERT-CLOSED,,vp_phi_ladder_semigroup.py,,,,False
+D0-PHI-LADDER-SEMIGROUP-001,,frozen,CERT-CLOSED,D0.IM.ContinuumFromFractalTick,vp_phi_ladder_semigroup.py,,Unique positive continuous real cocycle for the fixed first tick and initial amount.,,False
 D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001,,A,CERT-CLOSED,D0.Cosmology.PhasonInitialCovariance,vp_reheating_energy_budget_owner.py,D0-REHEATING-ENERGY-BUDGET-OWNER-001,,,False
 D0-PHASON-INITIAL-COVARIANCE-OWNER-001,,A,CERT-CLOSED,D0.Cosmology.PhasonInitialCovariance,vp_reheating_energy_budget_owner.py,D0-REHEATING-ENERGY-BUDGET-OWNER-001,,,False
 D0-CMB-FIEDLER-FREEZEOUT-OWNER-001,,D,CERT-CLOSED,D0.Cosmology.CMBFiedlerFreezeout,vp_cmb_ns_laplacian_ids.py,D0-CONNECTIVITY-SPECTRAL-GAP-SPEED-001,,,False

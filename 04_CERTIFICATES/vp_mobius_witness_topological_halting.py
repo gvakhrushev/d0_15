@@ -1,28 +1,34 @@
-import numpy as np
+"""D0-IM-004. Exact cyclic conjugation, without a halt assumption."""
+from fractions import Fraction
 
 
 def main():
-    roles = ["A", "B", "C", "D"]
-    signs = ["+", "-"]
-    omega8 = [(r, s) for r in roles for s in signs]
-    assert len(omega8) == 8
-    v9 = omega8 + [("omega0", "witness")]
-    assert len(v9) == 9
-    F = np.diag(np.arange(1, 9, dtype=float))
-    # Cyclic role action: average over all cyclic shifts is invariant.
-    perms = []
-    for shift in range(8):
-        P = np.zeros((8, 8))
-        for i in range(8):
-            P[(i + shift) % 8, i] = 1.0
-        perms.append(P)
-    E = sum(P @ F @ P.T for P in perms) / 8.0
-    for P in perms:
-        assert np.allclose(P @ E @ P.T, E)
-    print("PASS_OMEGA8_SIGNED_ROLE_CYCLE")
-    print("PASS_V9_WITNESS_EXTENSION")
-    print("PASS_ORBIT_AVERAGED_TRACE_EMISSION")
-    print("PASS_TOPOLOGICAL_HALTING_QUOTIENT")
+    cycle = [(r, sign) for r in "ABCD" for sign in "+-"]
+    slots = range(len(cycle))
+    if len(set(cycle)) != 8 or len(set(cycle) | {("witness", "")}) != 9:
+        raise ArithmeticError("incorrect set of addresses")
+
+    def matrix(entry):
+        return tuple(tuple(entry(i, j) for j in slots) for i in slots)
+
+    def shift(m, k):
+        return matrix(lambda i, j: m[(i-k) % 8][(j-k) % 8])
+
+    def average(m):
+        images = [shift(m, k) for k in slots]
+        return matrix(lambda i, j: Fraction(sum(a[i][j] for a in images), 8))
+
+    diag = matrix(lambda i, j: i + 1 if i == j else 0)
+    e = average(diag)
+    if e != matrix(lambda i, j: Fraction(9, 2) if i == j else 0):
+        raise ArithmeticError("wrong diagonal average")
+    step = matrix(lambda i, j: int(i == (j + 1) % 8))
+    if average(step) != step or step[1][0] == 0:
+        raise ArithmeticError("lost invariant off-diagonal step")
+    if any(shift(m, k) != m for m in (e, step) for k in slots):
+        raise ArithmeticError("average depends on the origin")
+    print("PASS eight signed roles, nine addresses including the witness")
+    print("PASS diagonal mean 9/2 and nonscalar invariant step")
 
 
 if __name__ == "__main__":

@@ -613,11 +613,11 @@ Comparing coefficients gives `a=c` and `b=0` in `ax²+bxy+cy²`. This calculatio
 \tau\otimes\tau=1\oplus\tau.
 ```
 
-Taking quantum dimensions gives `d^2=1+d`, hence `d=\varphi`; normalized to unit probability capacity this is again `p+p^2=1`.
+The positive dimension solves $d^2=1+d$, hence $d=\varphi$. With $p=1/d$ this gives $p+p^2=1$. The integer matrix $N=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$ realizes $N^2=I+N$ in the ring (`D0-FIBONACCI-FUSION-RING-001`). This identity supplies no associativity maps for a category.
 
 A category with a third simple object falls outside a two-object problem. Excluding that carrier physically requires an argument that the allowed observations and dynamics admit no such sector.
 
-The spectral ratio `2 cos(π/5)=φ` can be compared with an external measurement only under a specified identification of the two modes. Numerical agreement cannot supply the fusion rule.
+The equality $2\cos(\pi/5)=\varphi$ in `D0-E8-COLDEA-ANCHOR-001` is an identity. A measurement comparison needs an identification of the two modes, data and uncertainties. The identity cannot supply the fusion rule.
 
 ### 01.6.1c Which implications survive? [^b01-29]
 
@@ -2066,7 +2066,7 @@ For a separate comparison of growth rates see §01.21.4.
 
 The icosahedral projection in `vp_icosahedral_cutproject.py` has rank three on a six-dimensional space. Its kernel has dimension three. The adjacency matrix on 33 vertices has kernel dimension 30. The two projections cannot be identified by rank alone (`D0-QUASICRYSTAL-PROJECTION-001`).
 
-In the graph, the distinct zone sizes make the induced permutation on zones trivial. It cannot support a faithful action of `A₅` (`D0-CARRIER-NOT-ICOSAHEDRAL-001`, `vp_carrier_not_icosahedral.py`). An application in `D0-MODULAR-TIME-FLAVOR-001` must use its own representation.
+**Which action?** Nonadjacency, including equality, recovers the three zones. Their sizes fix every zone under any graph automorphism. Even three equal sizes would allow only six permutations, too few to represent $A_5$ faithfully (`D0-CARRIER-NOT-ICOSAHEDRAL-001`). On the vertices, all 60 even permutations of five vertices in one zone preserve adjacency and fix every zone label (`vp_carrier_not_icosahedral.py`). See `D0-MODULAR-TIME-FLAVOR-001` for a different representation.
 
 See `vp_e8_quasicrystal_slice.py` for a separate lattice comparison. The completeness of the proposed extension types in `D0-TOWER-STOP-NOEXT-001` remains open.
 ## 01.20 Capacity closure of four terminal roles A,B,C,D, Ω8 and V9
@@ -2631,13 +2631,13 @@ $$
 V_9=\Omega_8\sqcup\{\omega_0\}.
 $$
 
-Suppose the halt rule reads the witness after the cycle and each symmetry-related contribution enters with equal weight. The resulting orbit average is
+Assume the witness is read after the cycle. The cardinalities eight and nine leave this rule open (`D0-IM-005`). Giving every shift the same weight yields
 
 $$
 E_\Omega = \frac{1}{|G_8|} \sum_{g \in G_8} P_g F_N P_g^\dagger.
 $$
 
-Conjugating by any group element permutes the summands. The average therefore commutes with the action. A complex irreducible representation suffices to make it scalar. For reducible representations one must check scalarity separately. Visiting all labels alone does not imply equal weights.
+Conjugation permutes the summands, so the average commutes with the action. For the eight cyclic shifts, every diagonal input gives the mean times $I$, for example $(9/2)I$ for entries $1,\ldots,8$ (`D0-IM-004`). The one-step shift itself survives unchanged and is nonscalar. A visit to each label alone does not imply equal weights.
 
 For a physical return, [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) needs the actual step and the active projection on the same history. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) explains what information can survive the projection.
 ## Apparatus — sources & open obligations
