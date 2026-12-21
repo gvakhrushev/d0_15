@@ -6,6 +6,7 @@ with this question and studies how far the resulting constraints determine a
 physical theory.
 
 **[Карта доказательства на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md)**
+ · [Десять книг в одном аргументе](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md)
  · [Books](#books) · [Results](#find-a-result) · [Checks](#reproduce-a-result)
  · [Working in the repository](AGENTS.md)
 
