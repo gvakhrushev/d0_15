@@ -209,7 +209,7 @@ This prevents a dimension count from being silently promoted to a physical/dynam
 theorem dynamic_measure_ne_static_dimension_share :
     dynamicArchiveShare 1 ≠ (darkShare : Real) := by
   rw [first_dynamic_archive_share_eq_golden_trace]
-  norm_num [darkShare]
+  norm_num [dark_ratio_transfer_owner.2.2.1]
   intro h
   have hphi : phi = (12 : Real) / 11 := by linarith
   have hs := phi_sq

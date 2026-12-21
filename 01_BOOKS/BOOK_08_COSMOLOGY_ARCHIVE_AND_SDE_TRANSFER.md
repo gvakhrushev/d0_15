@@ -91,7 +91,7 @@ The three zone indicators span the range of $A$. Vectors summing to zero in each
 
 ### 08.7.0 What weighting changes
 
-Assign positive weight $a$ to each active mode and $b$ to each archive mode. The first share is $3a/(3a+30b)$. It is $1/6$ at $a=2b$ and $1/21$ at $b=2a$. Both sectors participate in both examples. A ceiling of $1/11$ needs $a\le b$.[^b08-6] The heat trace generally assigns different weights to modes of different eigenvalues.
+With positive weights $a$ per active mode and $b$ per archive mode the active share is $3a/(3a+30b)$. Cross multiplication shows it is at most $1/11$ exactly when $a\le b$, with equality only at equal weights.[^b08-6] Doubling one weight gives $1/6$ or $1/21$. Spectral heat weights need not be uniform.
 
 ### 08.7.1 A conditional attenuation kernel
 
@@ -99,11 +99,11 @@ Set $A(c)=1/(1+\delta_0/c)$ for $c>0$. With input $\lambda_{B,\rm act}=0.0127634
 
 ### 08.7a Local archive strain
 
-A vector $e_i-e_j$ in one zone is invisible to $A$ and has squared norm two. A different probe can detect it. Identifying local transverse disorder with a dark component requires a coupling to the metric and a calculation of electromagnetic response, dynamics and abundance. Particle production, mass and binding each require further operators.
+Let $L=D-A$ and $E(v)=v^\top L v$. For $Av=0$ the energy is $\sum_i d_i v_i^2$, positive unless $v=0$. Take $v=e_i-e_j$ at distinct sites in the same zone. Every zone-constant probe reads zero and a probe at $i$ reads one. The energy is 48, 44 or 40 according to the zone. These graph measurements leave the electromagnetic and metric couplings open (`D0-ARCHIVE-PHASON-METRIC-TRANSFER-OWNER-001`).
 
-### 08.7b Scope of the transfer declarations
+### 08.7b What must survive the first observation?
 
-[DarkArchiveTransfer](../03_FORMALIZATION/D0/Cosmology/DarkArchiveTransfer.lean) defines the electromagnetic coupling as zero and the metric flag as true (`D0-ARCHIVE-PHASON-METRIC-TRANSFER-OWNER-001`). It counts five names for reheating, equation of state, branch choice, redshift and CMB (`D0-COSMOLOGY-INTERNAL-TRANSFER-COMPOSITION-001`). A physical composition requires functions with matching input and output spaces. The [finite example](../04_CERTIFICATES/vp_dark_archive_transfer_owner.py) tests the rank and the weighting counterexample above.
+Zero and $v$ above give identical $Av$ and different energies. No later processing of $Av$ can recover $E$ on all profiles. Adding linear readings $Bv$ works exactly when $\ker A\cap\ker B=\{0\}$. Necessity follows from positivity on the kernel. For sufficiency recover $v$ from the joint observation. This takes at least 30 extra rational coordinates. The [finite check](../04_CERTIFICATES/vp_dark_archive_transfer_owner.py) reads all sites except one per zone and attains the bound. [Lean](../03_FORMALIZATION/D0/Cosmology/DarkArchiveTransfer.lean) allows any decoder (`D0-COSMOLOGY-INTERNAL-TRANSFER-COMPOSITION-001`). A nonlinear instrument that measures $E$ directly falls outside this bound. Reheating, pressure, branch choice, redshift and the CMB still need compatible physical maps.
 
 ## 08.8 Calibration
 

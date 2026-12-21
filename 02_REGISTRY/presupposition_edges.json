@@ -432,7 +432,7 @@
     {
       "claim": "D0-COSMOLOGY-INTERNAL-TRANSFER-COMPOSITION-001",
       "presupposes": "D0-ARCHIVE-PHASON-METRIC-TRANSFER-OWNER-001",
-      "evidence": "The proposed composition requires a physical map from archive modes to a metric response. A declared zero coupling cannot supply it.",
+      "evidence": "The proposed composition requires a physical map from archive modes to a metric response. The finite energy distinguishes states that adjacency merges. The physical coupling remains open.",
       "source_line": 623
     },
     {
