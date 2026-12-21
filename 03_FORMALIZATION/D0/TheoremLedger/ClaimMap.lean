@@ -1157,7 +1157,7 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "postcore_extension_boundary",
       leanStatus := "LEAN_PROVED", releaseStatus := "CERT-CLOSED", status := ClaimStatus.leanFactProved },
     { claimId := "D0-COMPLETION-ADMISSIBILITY-001", moduleName := "D0.Extensions.CompletionAdmissibility",
-      theoremName := "exemplar_valid",
+      theoremName := "forced_on_records_iff;unique_decoder_iff;failure_iff_separating_pair;coarser_record_also_fails;valid_iff_validB;item4_necessary;item5_necessary;exemplar_valid",
       leanStatus := "LEAN_PROVED", releaseStatus := "CERT-CLOSED", status := ClaimStatus.leanFactProved },
     { claimId := "D0-TWO-COMPLETION-NOGO-STRENGTH-001", moduleName := "D0.Extensions.TwoCompletionNoGo",
       theoremName := "strong_classes_need_validity",

@@ -52,7 +52,7 @@ A finite theorem has its own scope. Translating it to an observable adds a separ
 
 Read [claims](../02_REGISTRY/claims.csv) for release scope and [assumptions](../02_REGISTRY/assumptions.csv) for named inputs. A book heading carries no independent status.
 
-**Testing uniqueness.** Specify the class, two completions, a separating observable and the results both must preserve. Universal exclusion further requires exhaustion or a universal property (`D0-COMPLETION-ADMISSIBILITY-001`). The E1–E5 results are class-scoped or individual witnesses (`D0-TWO-COMPLETION-NOGO-STRENGTH-001`). The partial functor fixes none of the four disputed outputs (`D0-CANONICAL-SELF-READING-FUNCTOR-001`).
+**Testing uniqueness.** Freeze the admission conditions, retained record and observable. On realized records, a unique decoder exists exactly when equal records always give equal answers. One admissible pair with equal records and different answers excludes every decoder, even after further forgetting. [Proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean) (`D0-COMPLETION-ADMISSIBILITY-001`). This does not classify all completions. E1–E5 state their scope separately (`D0-TWO-COMPLETION-NOGO-STRENGTH-001`). Four outputs remain undetermined by the partial functor (`D0-CANONICAL-SELF-READING-FUNCTOR-001`).
 
 **Example.** On K(9,11,13), the pair-orbit count 12 follows from the partition (`D0-RAW-SCENE-GRAPH-001`, `D0-SELF-READING-NO-STIPULATION-001`). The raw construction remains partial (`D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001`).
 
@@ -252,31 +252,31 @@ Positive-root uniqueness uses the stated equation. Applying this price to a phys
 
 ### 00.3a Exact verification forces orthogonal registration supports
 
-In `D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`, the primitive verification contract $\operatorname{compare}(x, y) = [x \ne y]$ is analyzed on physical states represented by density operators $\tau_x$. If a two-input measurement effect $0 \le C \le I$ reliably outputs 0 for identical records and 1 for distinct records, the supports of distinct states are strictly orthogonal:
+For density operators $\tau_x$ suppose one two-input effect $0\le C\le I$ reports inequality without error on independently prepared pairs. For $x\ne y$ the expectation of $C$ on $\tau_x\otimes\tau_x$ is zero, as is that of $I-C$ on $\tau_y\otimes\tau_x$. Positivity places their supports in the zero and unit eigenspaces of $C$. Taking the same nonzero vector from the second factor gives (`D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`)
 $$
 \operatorname{supp}(\tau_x) \perp \operatorname{supp}(\tau_y)\qquad\text{for all }x \ne y.
 $$
-On the specified three-sector scene, the separate memory calculation gives dimension 30 when the middle sector is omitted. Under the three-record comparison requirement all three sectors participate and the minimal pure memory has dimension 31. These counts depend on the sector model.
+Counting memory needs other inputs. One construction omitting the middle sector counts $2\cdot8+12+2=30$ dimensions. A coherent channel with one copy of each archive counts $1+8+10+12=31$ ([Book 02 §02.34c](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234c-covariant-active-archive-channels-memory-dimension-31-and-degree-preservation)). Orthogonality alone gives neither minimum.
 
 ### 00.3b Symmetrizing the golden source: exact price and parity uniqueness
 
-In `D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001`, the Bernoulli golden source with letters $\{A, B\}$ and weights $p = \varphi^{-1}$, $q = \varphi^{-2}$ is tested by arbitrary deterministic binary tests $f: \{A, B\}^N \to \{0, 1\}$. The exact minimum total variation distance to a fair coin is
+Take $N\ge1$ independent letters $A,B$ of weights $p=\varphi^{-1}$ and $q=p^2$. Among deterministic bits $f$ of the whole word, parity of the number of $A$'s and its complement attain (`D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001`)
 $$
 \varepsilon_N^* = \min_f \left|\Pr(f = 1) - \frac{1}{2}\right| = \frac{1}{2}\varphi^{-3N}.
 $$
-For every $N \ge 1$, this lower bound is reached uniquely by the parity of the count of letter $A$ and its logical negation. The lower bound is proved analytically via the non-zero integer norm in the quadratic ring $\mathbb Z[p]$, establishing that $\varepsilon_1^* = \delta_0$, and that parity is the unique algebraic extraction channel.
+Write $z=\sum_w(-1)^{f(w)}P(w)=1-2\Pr(f=1)$. In $\mathbb Z[p]$, $z\equiv1\bmod 2$, so its integer norm is odd. Under conjugation $p\mapsto-\varphi$ we have $|z'|\le(\varphi+\varphi^2)^N=\varphi^{3N}$. Thus $|z|\ge1/|z'|\ge\varphi^{-3N}$. Equality requires all conjugate summands to share a sign, forcing parity up to inversion. It works since $p-q=p^3$, giving $\varepsilon_1^*=\delta_0$. This proof assumes a fixed word length and no auxiliary randomness.
 
 ### 00.3c Operational independence defect on finite preparation records
 
-In `D0-PREPARATION-INDEPENDENCE-DEFECT-001`, independence between two registered record components $(A, B)$ is tested without assuming prior knowledge of catalog labels or probabilities. Using pair coincidence events across at most four independently prepared records,
+For a finite pair $(A,B)$ with law $p$ and marginals $u,v$, compare equalities in independent copies of the pair (`D0-PREPARATION-INDEPENDENCE-DEFECT-001`). Define
 $$
 J = \Pr[A_1 = A_2, B_1 = B_2],\quad M = \Pr[A_1 = A_2, B_1 = B_3],\quad K = \Pr[A_1 = A_2, B_3 = B_4],
 $$
-the operational independence defect is defined as:
+Expanding gives a defect measurable from these event probabilities,
 $$
 \Delta = J - 2M + K = \sum_{a,b} (p_{ab} - u_a v_b)^2 \ge 0,
 $$
-which vanishes if and only if the joint distribution factorizes: $p = u \otimes v$. For independent preparations, the relative mean squared error $\rho$ satisfies $1 + \rho_{A \otimes B} = (1 + \rho_A)(1 + \rho_B)$, establishing the strict additivity of $\log(1 + \rho)$.
+which vanishes exactly for $p=u\otimes v$. Four copies define an event. Determining its probability requires repeated trials or a law. For independent unbiased estimates of the two nonzero marginal coincidence probabilities, second moments multiply. Their product estimates the joint coincidence probability with relative mean squared error $\rho$ satisfying $1+\rho_{A\otimes B}=(1+\rho_A)(1+\rho_B)$.
 
 ## 00.3d External-input ledger after the two-channel origin
 

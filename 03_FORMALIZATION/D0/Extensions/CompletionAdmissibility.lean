@@ -1,20 +1,56 @@
-import Mathlib.Tactic
+import D0.Foundation.ObservableCompletionCanonicity
 
-/-!
-# D0-COMPLETION-ADMISSIBILITY-001 — the strengthened 5-item two-completion standard (Section 0)
-
-A two-completion no-go witness is VALID only if all five items hold:
-1. a precise admissible class `C_X`;
-2. two explicit completions `E_A, E_B ∈ C_X`;
-3. a frozen observable `O_X` with `O_X(E_A) ≠ O_X(E_B)`;
-4. both completions preserve every prior owner / finite readout rule / symmetry / terminal projection;
-5. either (a) an exhaustion theorem for `C_X`, or (b) a local universal-property theorem (no quotient /
-   natural transformation / canonical equivalence identifies `E_A` and `E_B`).
-
-Without item 4 the witness may be inadmissible; without item 5 it proves only that two examples differ.
--/
+/-! Book 00 §00.16. Take C to be the class of admitted completions
+(including all preservation obligations), r the retained record, o
+the specified observable. Results concern only records actually realized.
+The historical five flags below classify the scope of a submitted argument.
+They supply no evidence of admissibility or of separation. -/
 
 namespace D0.Extensions.CompletionAdmissibility
+
+open D0.Foundation D0.Foundation.ObservableCompletionCanonicity
+
+variable {C R O : Type} (r : C → R) (o : C → O)
+
+/-- An answer is forced on each realized record exactly when retaining
+that record suffices to determine the observable. -/
+theorem forced_on_records_iff :
+    (∀ p ∈ Set.range r, ∃ b, M1Forced (CompletionForcesReadout (fun c => r c = p) o) b)
+      ↔ o.FactorsThrough r := by
+  constructor
+  · intro h x y hxy
+    obtain ⟨_, hb⟩ := h (r y) ⟨y, rfl⟩
+    exact (hb.forced x hxy).trans (hb.forced y rfl).symm
+  · rintro h p ⟨x, rfl⟩
+    exact ⟨o x, constant_readout_m1_forced _ _ x rfl (fun _ he => h he)⟩
+
+/-- Keeping only realized records removes arbitrary extensions off the image. -/
+theorem unique_decoder_iff :
+    (∃! d : Set.range r → O, ∀ x, d (Set.rangeFactorization r x) = o x)
+      ↔ o.FactorsThrough r := by
+  constructor
+  · rintro ⟨d, hd, _⟩ x y he
+    exact (hd x).symm.trans ((congrArg d (Subtype.ext he)).trans (hd y))
+  · intro h
+    let d : Set.range r → O := fun p => o (Classical.choose p.property)
+    have hd : ∀ x, d (Set.rangeFactorization r x) = o x :=
+      fun x => h (Classical.choose_spec (Set.rangeFactorization r x).property)
+    refine ⟨d, hd, fun f hf => ?_⟩
+    funext p
+    obtain ⟨x, rfl⟩ := Set.rangeFactorization_surjective p
+    exact (hf x).trans (hd x).symm
+
+/-- One pair suffices. Enumerating the class is unnecessary. -/
+theorem failure_iff_separating_pair :
+    ¬ o.FactorsThrough r ↔ ∃ x y, r x = r y ∧ o x ≠ o y := by
+  unfold Function.FactorsThrough
+  simp only [not_forall, exists_prop]
+
+/-- Further forgetting cannot restore a distinction already lost. -/
+theorem coarser_record_also_fails {S : Type} (s : C → S)
+    (h : s.FactorsThrough r) {x y : C} (hr : r x = r y) (ho : o x ≠ o y) :
+    ¬ o.FactorsThrough s :=
+  fun hs => ho (hs (h hr))
 
 /-- The five checkable items of a two-completion witness, plus whether item-5a (exhaustion of the WHOLE class)
 holds (vs only a scoped universal-property). -/
@@ -41,12 +77,11 @@ theorem valid_iff_validB (w : CompletionWitness) : valid w ↔ validB w = true :
 theorem item4_necessary {w : CompletionWitness} (h : w.preservesOwners = false) : ¬ valid w := by
   rw [valid_iff_validB, validB, h]; simp
 
-/-- **Item 5 is necessary**: a witness with no exhaustion/universal-property is invalid (two examples differing
-is not structural nonuniqueness). -/
+/-- Item 5 is required for the stronger audit grade by definition. -/
 theorem item5_necessary {w : CompletionWitness} (h : w.item5 = false) : ¬ valid w := by
   rw [valid_iff_validB, validB, h]; simp
 
-/-- A fully-specified valid witness with whole-class exhaustion. -/
+/-- A test of the flag checker with each input set. -/
 def exemplarFull : CompletionWitness := ⟨true, true, true, true, true, true⟩
 theorem exemplar_valid : valid exemplarFull := by rw [valid_iff_validB]; rfl
 

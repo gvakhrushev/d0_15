@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 """Replay the four comparisons. Each has its own preserved data and observable."""
-from itertools import product
-from sympy import Rational, simplify
+from sympy import Rational
 
-from golden_arithmetic import powphi
+from vp_completion_admissibility import alternatives
 from scene_history import check, counts
 from vp_lepton_raw_graph_coefficient_nogo import A, B, cover_class
-from vp_logdet_window_scale_owner import LOWER, UPPER
-from vp_phason_thawing import archive
 from vp_postcore_e1_representation_extension import grading_counts
 from vp_raw_self_reading_actual_aut_group import invariants
 from vp_raw_self_reading_functor_naturality import DATA, rows, valid
@@ -19,11 +16,7 @@ def compare():
     check(set(grading_counts().values()) == {8,12}, "signature")
     w, b = counts()
     check(w-b == trace, "reversals")
-    roles = ((LOWER, UPPER), (UPPER, LOWER))
-    ticks = (archive(1), powphi(0))
-    check(all(simplify(a*b) == Rational(359,160) for a,b in roles), "window product")
-    options = {(simplify(a/b), t) for (a,b),t in product(roles,ticks)}
-    check(len(options) == 4 and ticks[0] == powphi(-1), "two roles and two clocks")
+    alternatives()  # E3 verifies the product and the four different answers
     cycle = cover_class()
     check(A[3] != B[3] and {Rational(1,n) for n in cycle} == {Rational(1,4),Rational(1,3)},
           "labelled examples and orbit exponents")
