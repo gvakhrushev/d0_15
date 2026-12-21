@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 
 /-!
-A boundary for the second line, §§60–64. This file uses the existing verification
+A boundary for the second line, §§60–65. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -176,6 +176,53 @@ theorem separate_purchase (r k m : ℤ) (hr : 0 ≤ r ∧ r ≤ 1)
   dsimp
   omega
 
+/-- A changed old record at each of two places. The application must pay
+these actions *in addition* to the new pairs, on this very transition. -/
+theorem two_paid_changes {Q : VerificationProtocol} {ι : Type} [Fintype ι]
+    (A : ActionProtocol P) (B : ActionProtocol Q)
+    (x y : ι → P.State) (u v : ι → Q.State)
+    (m k cost pairs : ι → ℝ)
+    (changedA : ∀ t, P.record (x t) ≠ P.record (y t))
+    (changedB : ∀ t, Q.record (u t) ≠ Q.record (v t))
+    (space : ∀ t, k t ≤ 2 * pairs t)
+    (invoice : ∀ t, pairs t + A.action (x t) (y t) + B.action (u t) (v t) ≤ cost t)
+    (cell : ∀ t, 2 * cost t - 4 = k t + 2 * m t)
+    (cycle : ∑ t, m t = 0) : ∀ t, m t = 0 := by
+  have h : ∀ t ∈ Finset.univ, 0 ≤ m t := by
+    intro t _
+    have a := A.action_nontrivial (x t) (y t) (fun e => changedA t (congrArg P.record e))
+    have b := B.action_nontrivial (u t) (v t) (fun e => changedB t (congrArg Q.record e))
+    linarith [space t, invoice t, cell t]
+  exact fun t => (Finset.sum_eq_zero_iff_of_nonneg h).mp cycle t (Finset.mem_univ t)
+
+/-- Keep the whole prefix while changing the old bit and appending 10. -/
+abbrev Tape := Bool × List Bool
+
+def tapeProtocol : VerificationProtocol where
+  State := Tape
+  Record := Tape
+  Line := Bool
+  Catalogue := PUnit
+  stateDecidableEq := inferInstance
+  record := id
+  compare := fun l _ x y => if l then decide (x ≠ y) else decide (y ≠ x)
+
+theorem joint_charge :
+    VerificationContract tapeProtocol ∧
+    ∀ (b : Bool) (w : List Bool),
+      (canonicalActionProtocol tapeProtocol).action
+        (b, w) (!b, w ++ [true, false]) = 1 := by
+  constructor
+  · refine ⟨⟨⟨(false, []), (true, []), ?_⟩⟩, ⟨⟨false, true, ?_⟩⟩, ⟨PUnit.unit⟩, ?_⟩
+    · intro e; cases e
+    · intro e; cases e
+    · intro l c x y
+      cases l <;> simp [tapeProtocol, ne_comm]
+  · intro b w
+    cases b <;> simp [canonicalActionProtocol, tapeProtocol]
+
+#print axioms two_paid_changes
+#print axioms joint_charge
 #print axioms separate_purchase
 #print axioms calibrated_without_reverse
 #print axioms return_with_receipt

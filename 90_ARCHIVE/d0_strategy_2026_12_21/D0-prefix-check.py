@@ -1,4 +1,4 @@
-"""Finite checks for §§29–64, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–65, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2030,6 +2030,7 @@ def two_places(traces, offsets, add, mul, scale, zero, one, p):
     cur = [one] + [zero]*31
     for lap in range(2):
         seen, loss = set(), set()
+        both, joint = set(), set()
         for t, layer in enumerate(traces):
             double = len(layer) == 128
             nxt = [zero]*32
@@ -2055,6 +2056,17 @@ def two_places(traces, offsets, add, mul, scale, zero, one, p):
                 nxt[j] = add(nxt[j], mul(cur[i], scale(sign, powers[k])))
                 if cur[i] == zero:
                     continue
+                if b == d == 0 and medium == 2 and ((i ^ j) % 16):
+                    # Both old parts actually change. Permutations buy no work pair.
+                    assert f == g == 0 and old == new == x == y == 2
+                    assert work == (2 if double else 0)
+                    pairs = 1+int(double)
+                    assert k == 2*pairs and cost == c == 2+pairs
+                    assert cost+m-pairs == 2+m
+                    both.add(t)
+                    if m < 0:
+                        assert double and cost+m == 3 and pairs == 2
+                        joint.add(t)
                 if cost+m < old:
                     assert m == -1 and double and b == d == 1 and f == g == 0
                     loss.add(t)
@@ -2062,6 +2074,8 @@ def two_places(traces, offsets, add, mul, scale, zero, one, p):
                     assert cost+m-old == m
                     seen.add(t)
             cur = nxt
+        assert set(range(76))-both == ({51} if lap == 0 else set())
+        assert joint == {t for t, m in enumerate(offsets) if m < 0}
         assert set(range(76))-seen == ({0} if lap == 0 else set())
         assert loss == {t for t, m in enumerate(offsets) if m < 0}
     separate_charge(traces, offsets)
@@ -2146,6 +2160,7 @@ if __name__ == "__main__":
     print("Crossed orders: registered middle distinguishes a surcharge hidden by the full return")
     print("Two places: all 76 stages on lap two, each discount makes C-J negative on a reachable hold")
     print("Separate purchases: no refund, positive local charges, same shifted operator as §59")
+    print("Two old changes: 75 then 76 stages, every discounted work flip shares its unit with the pair")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
