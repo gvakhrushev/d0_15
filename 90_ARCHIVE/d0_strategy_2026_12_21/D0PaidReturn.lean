@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 
 /-!
-A boundary for the second line, §§60–67. This file uses the existing verification
+A boundary for the second line, §§60–68. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -269,6 +269,24 @@ theorem price_tag_invisible_iff {t M q r : ℝ}
     rw [le_sub_comm, div_le_iff₀ hp]
     nlinarith [mul_nonneg (sub_nonneg.mpr strong) gap.le, mul_nonneg ht gap.le]
 
+/-- A net pair refund needs two spare positions beyond the new word.
+Two single remainders cannot fund it, even when pooled. -/
+theorem paid_stock (free k n : ℤ) (room : k ≤ free + 2 * n) :
+    (n < 0 → k + 2 ≤ free) ∧ (free ≤ 2 → 1 ≤ k → 0 ≤ n) := by
+  omega
+
+/-- Two work flips write four positions. At most one old position is free.
+A negative second purchase under a first gross charge of three can only be
+a one-pair refund. Then nothing on the first invoice remains outside purchases. -/
+theorem refund_limit (free n₁ n₂ h₁ : ℤ)
+    (stock : 0 ≤ free ∧ free ≤ 1) (room : 4 ≤ free + 2 * (n₁ + n₂))
+    (invoice : n₁ + h₁ = 3) (work : 0 ≤ h₁) :
+    h₁ - 1 ≤ n₂ ∧ (1 ≤ h₁ → 0 ≤ n₂) ∧
+    (n₂ < 0 → n₁ = 3 ∧ n₂ = -1 ∧ h₁ = 0) := by
+  omega
+
+#print axioms paid_stock
+#print axioms refund_limit
 #print axioms price_tag_invisible_iff
 #print axioms retained_count_gap
 #print axioms two_paid_changes
