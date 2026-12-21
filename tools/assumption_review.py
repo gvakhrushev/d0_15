@@ -58,8 +58,7 @@ TAGS = {'ADLER-WEISS': ('CLASSICAL_MATH_REFERENCE', 'SCOPE_REVIEW_REQUIRED'),
  'VERLINDE-ENTROPIC': ('EXTERNAL_PROGRAM_OR_FRAMEWORK', 'PHYSICAL_REPRESENTATION'),
  'WILSON-LATTICE-1974': ('EXTERNAL_PROGRAM_OR_FRAMEWORK', 'SCOPE_REVIEW_REQUIRED')}
 
-SCOPE_NOTES = {'ADLER-WEISS': 'Ledger says conjugacy=shift-equivalence; Lean bridge text itself distinguishes '
-                'strong shift-equivalence. Verify exact source and carrier.',
+SCOPE_NOTES = {'ADLER-WEISS': 'Check the symbolic presentations and boundary fibres. Ordinary shift equivalence does not establish conjugacy.',
  'COMPACT-LIE-KILLING-NEGATIVE': 'Semidefinite converse as worded needs extra conditions; see '
                                  'HEISENBERG_SCOPE_RU.md.',
  'CONNES-RECONSTRUCTION': 'A theorem of spectral triples does not supply its hypotheses or the D0 '
