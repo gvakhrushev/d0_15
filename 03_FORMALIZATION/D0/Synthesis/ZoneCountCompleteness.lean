@@ -376,4 +376,33 @@ theorem finite_cost_selector {L w : ℝ} (hL : 3 ≤ L) (hw : 0 < w) (hw' : w �
     exact (cost_gap hL hw').trans_le (hlog.trans (le_add_of_nonneg_right
       (mul_nonneg hw.le (Real.log_nonneg (le_add_of_nonneg_right hr)))))
 
+/-! ## Book 01 §01.22a. Counting complete records and atomic snapshots -/
+
+def snapshotSize (q r k : ℕ) :=
+  2 * q^r + 1 + if k = 0 then 0 else q^k
+
+/-- The constant-step requirement is an input. The first two steps
+determine the alphabet, and the third would break the equality. -/
+theorem snapshot_arithmetic {q r : ℕ} (hq : 1 ≤ q) (hr : 2 ≤ r) :
+    (∃ d : ℕ, 0 < d ∧ ∀ k, k < r → snapshotSize q r (k+1) = snapshotSize q r k + d)
+      ↔ q = 2 ∧ r = 2 := by
+  constructor
+  · rintro ⟨d, _, h⟩
+    have h₁ := h 0 (by omega)
+    have h₂ := h 1 (by omega)
+    norm_num [snapshotSize] at h₁ h₂
+    have hd : q = d := by omega
+    have hh : q = 2 := by
+      have hqq : q*q = q*2 := by nlinarith
+      exact Nat.eq_of_mul_eq_mul_left hq hqq
+    refine ⟨hh, ?_⟩
+    by_contra! hne
+    have h₃ := h 2 (by omega)
+    rw [← hd, hh] at h₃
+    norm_num [snapshotSize] at h₃
+    omega
+  · rintro ⟨rfl, rfl⟩
+    refine ⟨2, by decide, fun k hk => ?_⟩
+    interval_cases k <;> decide
+
 end D0.Synthesis.ZoneCountCompleteness

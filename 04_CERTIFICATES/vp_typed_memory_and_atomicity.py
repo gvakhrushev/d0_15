@@ -1,13 +1,9 @@
-"""Exact finite checks for d0_typed_memory_and_atomicity.md.
-
-No external packages. The proofs are in the note; this checks finite models,
-behavioral minimization, distinguishing continuations, and symmetry actions.
-Run: python3 vp_typed_memory_and_atomicity.py
-"""
-
+"""Book 01 §§01.8.3 and 01.22a. Writes, snapshots and exchange orbits."""
 from fractions import Fraction
 from itertools import combinations, product
 from math import comb
+
+from comparison_statistics import require
 
 MISSING = -1
 
@@ -58,7 +54,7 @@ def check_partial_memory(q, r):
         nxt = {write(s, i, b) for s in frontier for i in range(r) for b in range(q)}
         frontier = nxt - reached
         reached |= frontier
-    assert reached == set(states)
+    require(reached == set(states), "reachable states")
     # Constructively distinguish every pair by at most r-1 writes and one read.
     for a, b in combinations(states, 2):
         i = next(i for i in range(r) if a[i] != b[i])
@@ -66,17 +62,17 @@ def check_partial_memory(q, r):
         for j in range(r):
             if j != i:
                 aa, bb = write(aa, j, 0), write(bb, j, 0)
-        assert read(aa) != read(bb)
+        require(read(aa) != read(bb), "distinguishing suffix")
     count, rounds_ = minimize(q, r)
-    assert count == (q + 1) ** r
+    require(count == (q + 1) ** r, "minimal memory")
     expected = [1] if r == 0 else [
         1 + sum(comb(r, m) * q ** (r - m) for m in range(k + 1))
         for k in range(r)
     ]
-    assert rounds_ == expected
+    require(rounds_ == expected, "refinement rounds")
     atomic = {atomic_projection(s) for s in states}
-    assert len(atomic) == (1 if r == 0 else 1 + q ** r)
-    assert len({read(s) for s in states}) == len(atomic)
+    require(len(atomic) == (1 if r == 0 else 1 + q ** r), "atomic snapshots")
+    require(len({read(s) for s in states}) == len(atomic), "readout")
     return rounds_
 
 
@@ -84,19 +80,23 @@ def swap_mask(mask):
     return ((mask & 1) << 1) | ((mask & 2) >> 1)
 
 
-def exact_support_inventory(b, q=2):
+def support_inventory(live, q, r):
     states = []
-    for mask in range(4):
-        states.extend((mask, "live", j) for j in range(b))
-        archives = {(MISSING, MISSING)}
-        support = tuple(i for i in range(2) if mask & (1 << i))
+    for mask in range(2**r):
+        states.extend((mask, "live", j) for j in live)
+        archives = {(MISSING,) * r}
+        support = tuple(i for i in range(r) if mask & (1 << i))
         for values in product(range(q), repeat=len(support)):
-            state = [MISSING, MISSING]
+            state = [MISSING] * r
             for i, v in zip(support, values):
                 state[i] = v
             archives.add(tuple(state))
         states.extend((mask, "archive", s) for s in sorted(archives))
     return tuple(states)
+
+
+def exact_support_inventory(b, q=2):
+    return support_inventory(range(b), q, 2)
 
 
 def check_orbits(b, transpositions):
@@ -109,18 +109,18 @@ def check_orbits(b, transpositions):
         return (swap_mask(mask), mode, inv[state] if mode == "live" else state[::-1])
 
     inventory = exact_support_inventory(b)
-    assert len(inventory) == 4 * (b + 3)
-    assert all(swap(swap(t)) == t for t in inventory)
+    require(len(inventory) == 4 * (b + 3), "inventory count")
+    require(all(swap(swap(t)) == t for t in inventory), "swap squared")
     fixed = sum(swap(t) == t for t in inventory)
     orbits = {frozenset((t, swap(t))) for t in inventory}
     f = b - 2 * transpositions
-    assert fixed == 2 * f + 4
-    assert len(orbits) == 2 * b + 8 + f
-    assert len(orbits) < 3 * b + 9
+    require(fixed == 2 * f + 4, "fixed under swap")
+    require(len(orbits) == 2 * b + 8 + f, "orbits")
+    require(len(orbits) < 3 * b + 9, "mask count vs orbits")
     # An explicitly retained two-valued frame makes the diagonal action free.
     framed = [(t, frame) for t in inventory for frame in (0, 1)]
     framed_orbits = {frozenset(((t, frame), (swap(t), 1 - frame))) for t, frame in framed}
-    assert len(framed_orbits) == len(inventory)
+    require(len(framed_orbits) == len(inventory), "framed orbits")
     return f, len(orbits)
 
 
@@ -133,50 +133,45 @@ def main():
 
     # Snapshot equivalence is not a congruence for independent writes.
     s, t = (-1, -1), (0, -1)
-    assert atomic_projection(s) == atomic_projection(t)
-    assert atomic_projection(write(s, 1, 0)) != atomic_projection(write(t, 1, 0))
+    require(atomic_projection(s) == atomic_projection(t), "partial records collapsed")
+    require(atomic_projection(write(s, 1, 0)) != atomic_projection(write(t, 1, 0)), "write splits the snapshots")
 
     # Eight nonempty partial records and Role x Orient have different swap characters.
     nonempty = [s for s in partials(2, 2) if s != (-1, -1)]
     role_orient = list(product(range(2), repeat=3))
     partial_fixed = sum(s == s[::-1] for s in nonempty)
     product_fixed = sum((a, b, o) == (b, a, o) for a, b, o in role_orient)
-    assert len(nonempty) == len(role_orient) == 8
-    assert (partial_fixed, product_fixed) == (2, 4)
+    require(len(nonempty) == len(role_orient) == 8, "live and partial counts")
+    require((partial_fixed, product_fixed) == (2, 4), "different swap characters")
 
     # A fixed parity question sees two classes, while future coordinate writes force four.
     full = tuple(product(range(2), repeat=2))
-    assert len({a ^ b for a, b in full}) == 2
+    require(len({a ^ b for a, b in full}) == 2, "parity")
     for s, t in combinations(full, 2):
         i = next(i for i in range(2) if s[i] != t[i])
         ss, tt = write(s, 1 - i, 0), write(t, 1 - i, 0)
-        assert (ss[0] ^ ss[1]) != (tt[0] ^ tt[1])
+        require((ss[0] ^ ss[1]) != (tt[0] ^ tt[1]), "future parity")
 
-    assert [8 + len({atomic_projection(s) for s in partials(2, r)}) for r in range(3)] == [9, 11, 13]
-    assert [8 + len(partials(2, r)) for r in range(3)] == [9, 11, 17]
-    assert Fraction(9 ** 2 + 11 ** 2 + 13 ** 2, 33 ** 2) == Fraction(371, 1089)
-    assert Fraction(9 ** 2 + 11 ** 2 + 17 ** 2, 37 ** 2) == Fraction(491, 1369)
+    require([8 + len({atomic_projection(s) for s in partials(2, r)}) for r in range(3)] == [9, 11, 13], "atomic capacities")
+    require([8 + len(partials(2, r)) for r in range(3)] == [9, 11, 17], "asynchronous capacities")
+    require(Fraction(9 ** 2 + 11 ** 2 + 13 ** 2, 33 ** 2) == Fraction(371, 1089), "atomic pair rate")
+    require(Fraction(9 ** 2 + 11 ** 2 + 17 ** 2, 37 ** 2) == Fraction(491, 1369), "asynchronous pair rate")
 
     orbit_counts = [check_orbits(8, t) for t in range(5)]
     for b in range(1, 21):
         x, y, z = b + 1, b + 3, b + 5
         m = b + 3
-        assert x + y + z == 3 * m
-        assert x * x + y * y + z * z == 3 * m * m + 8
-        assert 3 * m * m - (x * y + x * z + y * z) == 4
-        assert m ** 3 - x * y * z == 4 * m == len(exact_support_inventory(b))
+        require(x + y + z == 3 * m, "total")
+        require(x * x + y * y + z * z == 3 * m * m + 8, "squares")
+        require(3 * m * m - (x * y + x * z + y * z) == 4, "edge deficit")
+        require(m ** 3 - x * y * z == 4 * m == len(exact_support_inventory(b)), "triangle deficit")
         check_orbits(b, b // 2)
     for q in range(2, 20):
-        assert ((q + 1) - 1 == (q * q + 1) - (q + 1)) == (q == 2)
+        require(((q + 1) - 1 == (q * q + 1) - (q + 1)) == (q == 2), "binary centring")
 
-    print("PASS: complete state minimization and all pairwise continuation witnesses")
-    for q, r, rounds_ in checked:
-        print(f"  alphabet={q}, lines={r}: observation refinement {rounds_}")
-    print("PASS: snapshot projection fails the transition-congruence test")
-    print("PASS: two eight-state carriers have swap fixed-point counts 2 and 4")
-    print("PASS: conditional atomic sizes 9,11,13; asynchronous sizes 9,11,17")
-    print("PASS: exact support inventory 44; (live fixed states, orbit counts):", orbit_counts)
-    print("PASS: general capacity identities; centered alphabet is binary")
+    require(orbit_counts[2] == (4, 28), "signed complete action")
+    print(f"PASS {len(checked)} memory minimizations, distinguishing suffixes and snapshot control")
+    print("PASS 44 entries, 33 mask representatives, 28 state orbits for the signed swap")
 
 
 if __name__ == "__main__":

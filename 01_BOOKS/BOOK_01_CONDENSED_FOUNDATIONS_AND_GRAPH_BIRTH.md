@@ -1453,7 +1453,7 @@ In `D0-TYPED-MEMORY-CONTINUATION-MINIMALITY-001`, the memory required to maintai
 $$
 M_r \simeq \{\bot, 0, \ldots, q-1\}^r,\qquad |M_r| = (q+1)^r.
 $$
-For two binary lines the nine states can be distinguished by at most one future write. Among the eight nonempty partial assignments, swapping lines fixes two, `(0,0)` and `(1,1)`. On `Role × Orient` it fixes four since either equal pair permits both signs. Hence no swap-equivariant bijection exists. [The check](../04_CERTIFICATES/vp_typed_memory_and_atomicity.py) distinguishes the 33 representative snapshots from 44 full inventory states and at most 32 swap orbits.
+For two binary lines the nine states can be distinguished by at most one future write. On the eight nonempty partial assignments, swapping lines fixes $(0,0)$ and $(1,1)$. On signed complete assignments it fixes both pairs with either sign. These carriers admit no swap-equivariant bijection. [The check](../04_CERTIFICATES/vp_typed_memory_and_atomicity.py) also distinguishes a choice of masks from the quotient of whole records (§01.22a).
 
 ### 01.8.4 Compositional multi-register algebra, AF-tower and reference frame threshold
 
@@ -2496,7 +2496,7 @@ Computing the centre from `q_T/4` after setting `q_T=4·11` would be circular. T
 (9,11,13),\qquad P_2=\tfrac{371}{1089}.
 ```
 
-**Channel I — return groups of the toral operator (`D0-TORAL-RETURN-GROUP-LADDER-001`, `D0-GOLDEN-CLASS-STERILE-RETURNS-001`).**  For `T = [[0,1],[1,-1]]` the periodic points of period dividing `n` form the finite group `Fix(T^n) = Z^2/(T^n - I)Z^2`, of order `#Fix_n = |det(T^n - I)|`.  Its Smith normal forms for `n = 1..6` are
+**Channel I. Toral returns** (`D0-TORAL-RETURN-GROUP-LADDER-001`, `D0-GOLDEN-CLASS-STERILE-RETURNS-001`). For $T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$ and $n>0$, multiplication by $T^n-I$ sends lifts of points of period dividing $n$ to $\mathbb Z^2$. Changing a lift adds $(T^n-I)\mathbb Z^2$. Since the matrix is nonsingular, this gives $\operatorname{Fix}(T^n)\simeq\mathbb Z^2/(T^n-I)\mathbb Z^2$ of order $|\det(T^n-I)|$. Smith reduction gives
 
 ```
 n      : 1      2      3        4      5       6
@@ -2504,7 +2504,7 @@ Fix    : 0      0      (Z/2)^2  Z/5    Z/11    (Z/4)^2
 #Fix_n : 1      1      4        5      11      16
 ```
 
-For odd `n` the count is `L_n` and for even `n` it is `L_n−2`. The first two counts are one. The first nontrivial return consists of the four two-torsion points, since `T³≡I (mod 2)` and `|det(T³−I)|=4`. The three nonzero points form a cycle (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`).
+The signed determinant is $(-1)^n-(-1)^nL_n+1$. Its absolute value is $L_n$ for odd $n$ and $L_n-2$ for even $n$ (`periodic_counts`). Since $T^3-I=-2T^2$ with $T$ unimodular, the third return is precisely the two-torsion. Its three nonzero points form one cycle (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`).
 
 For the first count beyond the signed role capacity, use the following rule (`D0-TORAL-ORIGIN-OF-QT-NONCIRCULAR-001`).
 
@@ -2540,7 +2540,7 @@ The first difference equals the number of signed roles. The triangle deficit equ
 z_k(q,r) = 2q^r + a(q,k),\qquad k = 0,\dots,r,\qquad \operatorname{rank} = r+1 .
 ```
 
-The steps are `z_1 - z_0 = q` and `z_k - z_{k-1} = q^k - q^{k-1}` for `k >= 2`.  They are all equal only if `q^2 - q = q`, i.e. `q = 2`, and then only up to `k = 2` (since `2^3 - 2^2 = 4 ≠ 2`).  Hence **the zone ladder is arithmetic with at least three zones iff `(q, r) = (2, 2)`** (certified for `q <= 300`, `r <= 12`), and at that point it is `(9, 11, 13)`.  The `+2` step of §01.22 is thus not only forced against `+1`; imposed as a constant step, it selects the binary alphabet and the two-line (dyadic, no-monopoly) verifier at once.  Rank `2` is arithmetic for every `q`, so the third zone is what makes the constraint bite.
+The first two increments are $q$ and $q^2-q$. For $q\ge1$ they coincide exactly at $q=2$. A third increment would then be $2^3-2^2=4$. Hence for $r\ge2$ all steps are equal exactly at $(q,r)=(2,2)$, giving $(9,11,13)$ (`snapshot_arithmetic`). With just two levels there is only one step and no comparison. The constant-step rule is an additional assumption.
 
 The same typed data compute the return modulus without `|V_11|` (`D0-TYPED-INVENTORY-ORIGIN-OF-QT-001`).  The exact support inventory over the `2^r` write masks — live states of the mask plus the atomic classes of the masked sub-register, the empty record counted once — is
 
@@ -2548,13 +2548,13 @@ The same typed data compute the return modulus without `|V_11|` (`D0-TYPED-INVEN
 \mathrm{Inv}(q,r) = 2^r\cdot 2q^r + 2^r + (1+q)^r - 1,\qquad \mathrm{Inv}(2,2) = 32 + 4 + 9 - 1 = 44 .
 ```
 
-The masks have sizes 9, 11, 11 and 13. Choosing one mask per swap orbit gives 33 representative entries. The full inventory has 44. Taking orbits of individual states would be a different operation. Under the swap, the signed complete records have four fixed points, the nonempty partial records two (§01.8.3 and `D0-OMEGA8-CARRIER-SWAP-EQUIVARIANCE-001`).
+**What is exchanged?** The four masks have 9, 11, 11 and 13 entries. Choose one mask at each weight and retain its whole fibre to obtain 33 entries. Under the swap on signed complete records, four live values are fixed, compared with two fixed nonempty partial records (§01.8.3, `D0-OMEGA8-CARRIER-SWAP-EQUIVARIANCE-001`). Only the empty and full masks are fixed. They contribute eight fixed live entries and four fixed archive entries. The action on all 44 entries therefore has $(44+12)/2=28$ orbits.
 
-**Agreement and its limit** (`D0-TWO-CHANNEL-SCENE-WELD-001` and `D0-LUCAS-WELD-NOT-A-SELECTOR-NOGO-001`). Both constructions give the displayed tuple. The test that the first return count above `2q²` equals `2q²+q+1` also admits `q=42`. The equality cannot replace the centering rule.
+**Agreement and its limit** (`D0-TWO-CHANNEL-SCENE-WELD-001`, `D0-LUCAS-WELD-NOT-A-SELECTOR-NOGO-001`). The calculated tuples agree in all five counts. At $q=42$ the first return above $2q^2=3528$ is also $2q^2+q+1=3571$, but the first two typed steps differ. Agreement of centres cannot replace the equal-step rule.
 
 **Two actions on the masks** (`D0-THREE-ZONES-SEED-ORBIT-IDENTIFICATION-001`). The swap gives three orbits by weight. The return `T` cycles the three nonzero masks and separates the two weight-one masks into weights one and two. It therefore does not act on the swap quotient. Eight roles plus a separate halt require nine places. Taking the first eligible return gives 11 (`D0-M1-MINIMALITY-THRESHOLD-FORCING-001`). Every strict integer threshold from 5 to 10 gives the same answer. [Check the actions and thresholds](../04_CERTIFICATES/vp_three_zones_seed_orbit_functor.py).
 
-**Integral returns** (`D0-GLOBAL-RETURN-STERILITY-GOLDEN-FORCING-001`). For an integral unimodular matrix `A` with trace `t` and determinant `d`, the two unit fixed-point counts require `|1+d−t|=|1+d+t|=1` by factoring `A²−I`. At `d=1` the two conditions are incompatible. At `d=−1` they reduce to `|t|=1`.
+**Integral returns** (`D0-GLOBAL-RETURN-STERILITY-GOLDEN-FORCING-001`). Factor $A^2-I=(A-I)(A+I)$. The two unit counts require $|1+d-t|=|1+d+t|=1$ for determinant $d$ and trace $t$. Among unimodular matrices this gives exactly $d=-1$ and $|t|=1$ (`unit_returns_iff`). Without unimodularity, $(t,d)=(0,0)$ and $(0,-2)$ also qualify.
 
 **Line count** (`D0-STEP-TWO-AND-LINE-COUNT-NOGO-001`). The atomic ladder above has equal increments over at least three levels only for two binary lines. This result concerns that ladder. A third checking line is compatible with the general verification contract.
 

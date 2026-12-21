@@ -2,42 +2,13 @@ import D0.Dynamics.TraceHeatLucasCore
 import Mathlib.Tactic
 
 /-!
-# The Lefschetz zone exclusion: 13 misses both owned toral address families
+# Book 01 §01.22a. Periodic and antiperiodic determinants
 
-The corpus owns TWO direct toral address families on the same `T`: the anti-periodic Lefschetz
-family `NFermion n = |det(Tⁿ + 1)|` with its scene unfolding
-(`D0-TRACE-HEAT-CAPACITY-GRAVITY-001`, `lefschetz_spectrum_unfolds_scene`: `F(3) = 4, F(4) = 9,
-F(5) = 11, F(6) = 20`, composite `13 = F(3) + F(4)`), and the periodic fixed-point family
-`G(n) = |det(Tⁿ − 1)|` (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`, `#Fix₅ = 11`). This module
-proves the zone size **13 lies outside BOTH families** — so the owner's composite reading is
-forced at value level, and 13 is the unique zone size with no direct address in either family
-(9 = F(4); 11 = F(5) = G(5)).
-
-* `nfermion_closed_form` — for ALL `n`: `det(Tⁿ + 1) = 1 + (−1)ⁿ·Lₙ + (−1)ⁿ`, i.e.
-  `F(n) = Lₙ + 2` at even `n` and `F(n) = Lₙ` at odd `n`. The shared proof in
-  `TraceHeatLucasCore` uses the two-by-two determinant identity and the trace recurrence.
-* `thirteen_no_direct_address` — **`F(n) ≠ 13` for every `n`** (anti-periodic family). Parity
-  split: odd `n` needs `Lₙ = 13`, but 13 is not a Lucas number (`thirteen_not_lucas`; the gap is
-  `L₅ = 11 < 13 < 18 = L₆`); even `n` needs `Lₙ = 11 = L₅` — but 11 sits at an ODD Lucas index
-  (`eleven_not_even_lucas`).
-* `thirteen_no_periodic_address` — **`G(n) ≠ 13` for every `n`** (periodic family): odd `n`
-  needs `Lₙ = 13` again; even `n` needs `Lₙ = 15`, also not Lucas (`fifteen_not_lucas`). With
-  `periodic_five` (`G(5) = 11`) this makes 13 the unique zone size outside both owned families —
-  scoped to these two; no claim about address families the corpus does not own.
-* `composite_address_value_unique` — if `F(m) + F(n) = 13` then the value pair is `{4, 9}`:
-  the owned composite reading is forced AT VALUE LEVEL. The index pair is NOT unique —
-  `(0, 4)` also lands on 13 (`F(0) = det(2·I) = 4`); necessity is claimed for the values only.
-* `lucas_recurrence_shares_degree_arithmetic` — `F(6) = F(4) + F(5)` (the Lucas recurrence
-  inside the family) and `33 − 13 = 9 + 11` (the scene degree identity `d₁₃ = n₉ + n₁₁`) share
-  the arithmetic `20 = 9 + 11`. A shared equation between two owned facts — **no binding is
-  minted**; whether the toral recurrence *is* the degree identity is not claimed (the name says
-  "shares", deliberately).
-
-**Scope honesty.** The positive values and the composite reading stay at the owner's grade;
-this module adds the necessity layer (exclusion + uniqueness) and the all-`n` closed form. The
-`+2` appearing at even `n` is the orientation term `1 + det(Tⁿ)`; any identification with other
-owned `+2`s (cascade floor, address `+2`) is a shared numeral across different carriers and is
-NOT made here.
+The signed Lucas trace supplies both families on the same operator T.
+Neither gives 13 directly. Under the two-term sum rule for NFermion,
+13 requires the values 4 and 9. Different indices can give the same value.
+No identification of these numbers with physical degrees is assumed.
+See D0-TRACE-HEAT-CAPACITY-GRAVITY-001 and D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001.
 -/
 
 namespace D0.Synthesis.LefschetzZoneExclusion
@@ -132,6 +103,39 @@ theorem det_sub_one_fin_two (A : Matrix (Fin 2) (Fin 2) ℤ) :
 theorem periodic_closed_form (n : ℕ) :
     Matrix.det (T ^ n - 1) = (-1) ^ n - signedLucasTrace n + 1 := by
   rw [det_sub_one_fin_two, Matrix.det_pow, detT_clean, trace_T_pow_clean]
+
+/-- For an integer unimodular matrix, counts one at the first two
+returns characterize the determinant and absolute trace, without a box. -/
+theorem unit_returns_iff (A : Matrix (Fin 2) (Fin 2) ℤ) (hu : A.det.natAbs = 1) :
+    ((A - 1).det.natAbs = 1 ∧ (A^2 - 1).det.natAbs = 1) ↔
+    A.det = -1 ∧ A.trace.natAbs = 1 := by
+  rw [show A^2 - 1 = (A-1)*(A+1) by noncomm_ring, Matrix.det_mul, Int.natAbs_mul,
+    det_sub_one_fin_two, det_add_one_fin_two]
+  constructor
+  · rintro ⟨h, h'⟩
+    rw [h, one_mul] at h'
+    omega
+  · rintro ⟨hd, ht⟩
+    have h : (A.det - A.trace + 1).natAbs = 1 := by omega
+    rw [h, one_mul]
+    omega
+
+/-- The signed formula gives these absolute counts for every positive n.
+The case n=0 happens to satisfy the determinant identity as well. -/
+theorem periodic_counts (n : ℕ) :
+    ((T^n - 1).det.natAbs : ℤ) = if Even n then lucas n - 2 else lucas n := by
+  rw [periodic_closed_form, signedLucasTrace]
+  rcases Nat.even_or_odd n with he | ho
+  · rw [if_pos he, he.neg_one_pow, one_mul]
+    by_cases h : n = 0
+    · subst n
+      decide
+    have h₂ : 2 ≤ n := by obtain ⟨m, hm⟩ := he; omega
+    have h₃ : 3 ≤ lucas n := lucas_mono_from_one (m := 2) (by decide) h₂
+    omega
+  · rw [if_neg (Nat.not_even_iff_odd.mpr ho), ho.neg_one_pow, neg_one_mul]
+    have := lucas_nonneg n
+    omega
 
 theorem fifteen_not_lucas (n : ℕ) : lucas n ≠ 15 := by
   by_cases h : n ≤ 5

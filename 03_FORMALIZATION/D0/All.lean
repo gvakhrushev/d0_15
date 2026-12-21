@@ -732,6 +732,7 @@ import D0.Synthesis.RoleAssignmentNarrowing
 import D0.Synthesis.RoleModelDiscrimination
 import D0.Synthesis.RoleOrientationEOS
 import D0.Synthesis.SDECubicSpectralDisjointness
+import D0.Synthesis.SceneAnisotropyCapacityWeld
 import D0.Synthesis.SceneHeatKernel
 import D0.Synthesis.SceneInvariantOverdetermination
 import D0.Synthesis.SceneNormalizedQuotientDescent

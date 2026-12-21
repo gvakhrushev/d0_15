@@ -23,6 +23,21 @@ theorem fixed_point_counts_one_to_five :
     numFix 1 = 1 ∧ numFix 2 = -1 ∧ numFix 3 = 4 ∧ numFix 4 = -5 ∧ numFix 5 = 11 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
+/-- Exact range of strict thresholds at which the fifth return qualifies
+first. Neither 8 nor 9 is determined by the resulting count 11. -/
+theorem fifth_return_threshold (b : ℕ) :
+    ((∀ n : ℕ, 1 ≤ n → n < 5 → (numFix n).natAbs ≤ b) ∧ b < (numFix 5).natAbs)
+      ↔ 5 ≤ b ∧ b ≤ 10 := by
+  obtain ⟨h₁, h₂, h₃, h₄, h₅⟩ := fixed_point_counts_one_to_five
+  constructor
+  · rintro ⟨h, h'⟩
+    have := h 4 (by decide) (by decide)
+    omega
+  · intro h
+    refine ⟨?_, by omega⟩
+    intro n hn hk
+    interval_cases n <;> omega
+
 theorem primitive_period_three_card_eq_three : (numFix 3).natAbs - (numFix 1).natAbs = 3 := by
   decide +kernel
 
