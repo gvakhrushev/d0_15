@@ -1,34 +1,12 @@
 #!/usr/bin/env python3
-"""D0-SCENE-ACTIVE-EIGENVALUES-001 — the two active scene-Laplacian eigenvalues are EXACTLY 3/2 ± √10/40.
+"""D0-SCENE-ACTIVE-EIGENVALUES-001. Two exact normalized scene roots.
 
-BOOK_04 §04.2 reduces the normalized scene Laplacian L_sym(K(9,11,13)) on the part-constant subspace
-to the 3×3 operator L_part = I − S, with S_ij = n_j/√(d_i d_j) (i≠j, zero diagonal), n=(9,11,13),
-d=(24,22,20). §04.2 gives the two active eigenvalues only as NUMERICAL readouts
-(1.420838683198…, 1.579158554151…) and explicitly says "do not cite as proven". This certificate
-closes that to an EXACT closed form — and corrects the §04.2 decimals, which are slightly wrong.
-
-EXACT DERIVATION (able to FAIL):
-  * tr(S)=0 (zero diagonal); the Perron mode gives eigenvalue μ=1 of S (⇒ L_part eigenvalue 0).
-  * The 3×3 zero-diagonal determinant is the sum of the two cyclic products:
-        det(S) = S12 S23 S31 + S13 S21 S32 = 2·(9·11·13)/√(528·440·480) = 2·1287/10560 = 39/160,
-    where √(528·440·480) = 10560 EXACTLY (10560² = 111 513 600 = 528·440·480).
-  * tr(S)=0 ⇒ μ1+μ2 = −1; det(S)=μ1·μ2 (the third eigenvalue is 1) ⇒ μ1 μ2 = 39/160.
-  * Active eigenvalues λ = 1−μ: λ1+λ2 = 2−(μ1+μ2) = 3; λ1 λ2 = (1−μ1)(1−μ2) = 2+det(S) = 359/160.
-  * So λ1, λ2 are the roots of  160 λ² − 480 λ + 359 = 0,  i.e. λ = 3/2 ± √10/40 (exact in ℚ(√10)):
-        160(3/2 ± √10/40)² − 480(3/2 ± √10/40) + 359 = (361 ± 12√10) − (720 ± 12√10) + 359 = 0.
-
-HONESTY / ERROR CORRECTION (printed): §04.2's stated decimals 1.579158554151, 1.420838683198 are
-WRONG — they sum to 2.999997… ≠ 3, but the exact eigenvalues must sum to tr(L_part)=3. The correct
-values are 3/2 ± √10/40 = 1.57905694…, 1.42094306…. This is an exact theorem (roots of a rational
-quadratic with det(S)=39/160), no longer a numerical readout.
+Book 06 also reports four numerical thresholds. They use a separate
+scale p=1/phi on the entire normalized spectrum. Recovering the table
+does not derive this choice of scale or an interpretation in cosmology.
 """
-from __future__ import annotations
-
-import sys
+import math
 from fractions import Fraction as F
-
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
 
 R10 = 10.0 ** 0.5
 
@@ -51,7 +29,40 @@ def val(x):
     return float(x[0]) + float(x[1]) * R10
 
 
+def thresholds(roots):
+    phi = (1 + math.sqrt(5)) / 2
+    levels = (phi**-16, phi**-8, phi**-5, phi**-3 / 2)
+    rates = [(1, 30)] + [(v, 1) for v in roots]  # zero mode contributes 0 to D
+
+    def defect(t, scale):
+        u = t * levels[0] * scale
+        return -math.fsum(m * math.expm1(-u*x) for x, m in rates) / 33
+
+    def solve(target, scale):
+        lo, hi = 0., 512.
+        assert defect(lo, scale) < target < defect(hi, scale)
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            if defect(mid, scale) < target:
+                lo = mid
+            else:
+                hi = mid
+        assert defect(lo, scale) <= target <= defect(hi, scale)
+        assert hi - lo < 1e-10
+        return lo
+
+    scaled = [solve(k, 1 / phi) for k in levels]
+    unit = [solve(k, 1) for k in levels]
+    assert [round(t, 4) for t in scaled] == [1.6184, 76.8719, 338.1960, 449.8500]
+    assert [round(t, 4) for t in unit] == [1.0002, 47.5094, 209.0166, 278.0226]
+    assert all(abs(x - phi*y) < 1e-10 for x, y in zip(scaled, unit))
+    for x, y in zip(scaled, unit):
+        print(f"Book 06 threshold  normalized={y:.8f}  scaled by 1/phi={x:.8f}")
+
+
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("Run certificate without -O")
     print("=== D0-SCENE-ACTIVE-EIGENVALUES-001  active eigenvalues = 3/2 ± √10/40 (exact) ===")
 
     n = (9, 11, 13)
@@ -83,13 +94,13 @@ def main() -> int:
         assert q == (F(0), F(0)), f"160λ²−480λ+359 must vanish at 3/2{tag}√10/40: {q}"
     print("PASS_EXACT_ROOTS  160λ²−480λ+359 = 0 at λ = 3/2 ± √10/40 (exact in ℚ(√10))")
 
-    # numeric: correct values, and §04.2's stated values are WRONG (sum ≠ 3)
+    # numeric: correct values, and the historical table's values are WRONG (sum ≠ 3)
     correct = (val(lam_plus), val(lam_minus))
     stated = (1.579158554151, 1.420838683198)
     assert abs(correct[0] + correct[1] - 3.0) < 1e-12, "exact eigenvalues sum to 3"
-    assert abs(stated[0] + stated[1] - 3.0) > 1e-6, "§04.2 stated values do NOT sum to 3 (they are wrong)"
+    assert abs(stated[0] + stated[1] - 3.0) > 1e-6, "legacy §04.2 stated values do NOT sum to 3 (they are wrong)"
     print(f"PASS_CORRECT_NUMERIC  λ = {correct[0]:.9f}, {correct[1]:.9f} (sum exactly 3)")
-    print(f"FAIL_BOOK_DECIMALS_WERE_WRONG  §04.2 stated {stated[0]:.9f}, {stated[1]:.9f} "
+    print(f"FAIL_BOOK_DECIMALS_WERE_WRONG  legacy §04.2 stated {stated[0]:.9f}, {stated[1]:.9f} "
           f"(sum {stated[0]+stated[1]:.9f} ≠ 3) — corrected to 3/2 ± √10/40")
 
     # negative control: a wrong determinant gives a different quadratic / non-vanishing
@@ -97,8 +108,7 @@ def main() -> int:
     assert bad != (F(0), F(0)), "control: 160λ²−480λ+360 does NOT vanish at 3/2+√10/40"
     print("FAIL_CONTROL_WRONG_CONSTANT_DOES_NOT_VANISH  (359 is forced by det(S)=39/160)")
 
-    print("HONEST_EXACT_CLOSED_FORM_3_HALVES_PLUS_MINUS_SQRT10_OVER_40_REPLACES_NUMERICAL_READOUT")
-    print("HONEST_BOOK_04_2_STATED_DECIMALS_WERE_SLIGHTLY_WRONG_NOW_CORRECTED")
+    thresholds(correct)
     print("PASS_SCENE_ACTIVE_EIGENVALUES")
     return 0
 

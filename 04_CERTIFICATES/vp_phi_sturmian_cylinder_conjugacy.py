@@ -1,24 +1,10 @@
 #!/usr/bin/env python3
-"""D0-PHI-STURMIAN-CYLINDER-CONJUGACY-001 - finite cylinder-language equivalence ONLY.
+"""D0-PHI-STURMIAN-CYLINDER-CONJUGACY-001. Compare two finite codings."""
 
-The golden substitution word (a->ab, b->a, the Fibonacci word) and the phi-rotation coding share the
-same FINITE cylinder language: (1) it avoids 'bb' (the golden-mean SFT constraint), (2) its factor
-complexity is exactly L+1 for each length L (Sturmian linear complexity), and (3) its single-letter
-frequencies converge to the golden split (freq(a), freq(b)) -> (phi^-1, phi^-2) -- the same stationary
-cylinder measure as D0-PHI-CYLINDER-TRACE-UNIQUE-001.
+from vp_quasicrystal_time_sturmian import PHI, mechanical_word
 
-SCOPE (honest): this closes the FINITE cylinder-language equivalence only. The full topological/measure
-conjugacy (rotation <-> tiling hull) stays the EXTERNAL owner D0-ADLER-WEISS-PARTITION-OWNER-001
-(ASSUMP-ADLER-WEISS), and the letter-by-letter symbolic coincidence to N=4000 is the existing cert
-vp_quasicrystal_time_sturmian.py. Not a new conjugacy claim.
-"""
-import sys
-
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
-
-PHI = (1.0 + 5.0 ** 0.5) / 2.0
-
+if not __debug__:
+    raise RuntimeError("Run certificate without -O")
 
 def fib_word(min_len: int) -> str:
     w = "a"
@@ -36,6 +22,9 @@ def main() -> int:
     print("STRUCTURE_FIXED_BEFORE_NUMBER: golden substitution a->ab, b->a (Fibonacci word); the finite factor "
           "language + cylinder frequencies are fixed before any value")
     w = fib_word(4000)
+    mechanical = "".join("a" if x else "b" for x in mechanical_word(len(w)))
+    assert mechanical == w, "Integer-floor coding differs from substitution"
+    assert "aaa" not in w and "bb" not in "aaa", "Strict subset of the shift forbidding bb"
 
     # (1) avoids 'bb' (golden-mean SFT constraint)
     assert "bb" not in w, "golden word must avoid 'bb' (golden-mean SFT)"
@@ -43,6 +32,7 @@ def main() -> int:
 
     # (2) factor complexity p(L) = L + 1 (Sturmian linear complexity = finite cylinder language)
     for L in range(1, 12):
+        assert factors(w, L) == factors(mechanical, L)
         p = len(factors(w, L))
         assert p == L + 1, f"factor complexity p({L}) must be L+1={L+1}: got {p}"
     print("PASS_STURMIAN_COMPLEXITY  factor complexity p(L)=L+1 for L=1..11 (linear/Sturmian cylinder language)")
@@ -52,7 +42,7 @@ def main() -> int:
     fb = w.count("b") / len(w)
     assert abs(fa - PHI ** -1) < 1e-3 and abs(fb - PHI ** -2) < 1e-3, f"letter freqs must -> golden split: {fa},{fb}"
     print(f"PASS_GOLDEN_CYLINDER_FREQUENCIES  freq(a)={fa:.5f}~phi^-1, freq(b)={fb:.5f}~phi^-2 "
-          "(same stationary measure as D0-PHI-CYLINDER-TRACE-UNIQUE-001)")
+          "(letter frequencies agree within tolerance with D0-PHI-CYLINDER-TRACE-UNIQUE-001)")
 
     # negative controls
     per = "ab" * 2000  # a periodic word
@@ -65,8 +55,7 @@ def main() -> int:
         "control: a 'bb'-containing word has factors outside the golden cylinder language"
     print("FAIL_NON_GOLDEN_WORD_REJECTED  a 'bb'-containing word has a factor outside the golden language (the golden word never does)")
 
-    print("HONEST_FINITE_ONLY  finite cylinder-language equivalence ONLY; full topological/measure conjugacy stays the "
-          "external owner D0-ADLER-WEISS-PARTITION-OWNER-001 (ASSUMP-ADLER-WEISS); coincidence cert vp_quasicrystal_time_sturmian.py.")
+    print(f"Finite checks on {len(w)} symbols. The golden-mean shift also allows aaa.")
     print("PASS_PHI_STURMIAN_CYLINDER_CONJUGACY")
     return 0
 

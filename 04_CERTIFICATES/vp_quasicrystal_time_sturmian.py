@@ -1,36 +1,9 @@
 #!/usr/bin/env python3
-"""D0-TIME-MODULAR-FLOW-001 — quasicrystal carrier = symbolic time; arrow = Pisot.
+"""D0-TIME-MODULAR-FLOW-001. Check a finite prefix and the conjugate modulus.
 
-ROOT B, T-B.2/T-B.3 (Iteration 3). The corpus asserts (BOOK_01 §01.19a) that the
-quasicrystal carrier IS the symbolic dynamics of the golden foliation of the time
-torus, and backs the load-bearing letter-by-letter coincidence with a PROSE-ONLY
-"verified to 40 symbols" claim (no executable artifact). This certificate UPGRADES
-that to an EXACT, executable, falsifiable check at large N, and is HONEST that the
-full topological conjugacy stays a theorem-target.
-
-WHAT IS PROVED (exact, able to FAIL):
-  * SYMBOLIC COINCIDENCE.  The cut-and-project (mechanical) word of slope φ⁻² and the
-    Fibonacci substitution word (a→ab, b→a) coincide letter-by-letter to N = 4000,
-    under the canonical tile↔letter relabelling (long↔a).  Floors are computed by
-    EXACT integer arithmetic via the closed form  ⌊kφ⌋ = (k + isqrt(5k²)) // 2  — no
-    floating point, so the check genuinely can FAIL (it is not a 40-symbol eyeball).
-    Slope = density of the rare letter = 2 - φ = φ⁻² (FORCED, not a tiling input).
-  * PISOT ARROW.  ψ = 1 - φ = -1/φ is the Galois conjugate; |ψ| = φ⁻¹ = 0.6180… < 1.
-    One conjugate outside the unit disk (φ > 1), one strictly inside (|ψ| < 1) ⇒ φ is
-    Pisot at degree 2 ⇒ a clean golden Markov partition (Adler–Weiss) and a CONTRACTING
-    direction: the arrow of time is the Pisot contraction of the conjugate.
-  * NON-PERIODICITY.  The mechanical word is aperiodic (no period p ≤ 200 repeats),
-    consistent with the irrational slope φ⁻² (a periodic carrier would mean rational
-    slope = a forbidden resonance).
-
-HONESTY BOUNDARY (printed, not hidden):
-  * The cert proves the EXACT SYMBOLIC coincidence (the substitution fixed point = the
-    slope-φ⁻² cut word). The full TOPOLOGICAL/MEASURE conjugacy — that the φ⁻² circle
-    rotation is conjugate to the first-return map of the golden foliation of T
-    (Morse–Hedlund / Sturm; golden-mean shift, Vershik) — is one page of standard
-    ergodic mechanics that needs machinery NOT in Mathlib; it stays a THEOREM-TARGET.
-  * The arrow-of-time INTERPRETATION ("|ψ|<1 ⇒ irreversibility") rests on Adler–Weiss
-    as an external citation; the cert closes only the algebra |ψ| = φ⁻¹ < 1.
+Count a as one in mechanical_word and b as one in the substitution.
+The complementary bit 1-m_k has slope 2-phi. Exact integer floors
+make the finite comparison independent of floating point arithmetic.
 """
 from __future__ import annotations
 
@@ -50,7 +23,7 @@ def floor_k_phi(k: int) -> int:
 
 
 def mechanical_word(n: int) -> list[int]:
-    """Cut-and-project word of slope φ⁻²: m_k = ⌊(k+1)φ⌋ - ⌊kφ⌋ - 1 ∈ {0,1}, k≥1."""
+    """Common-letter indicator of slope φ⁻¹: m_k = ⌊(k+1)φ⌋ - ⌊kφ⌋ - 1 ∈ {0,1}, k≥1."""
     return [floor_k_phi(k + 1) - floor_k_phi(k) - 1 for k in range(1, n + 1)]
 
 
@@ -63,7 +36,7 @@ def fibonacci_substitution_word(n: int) -> list[int]:
 
 
 def main() -> int:
-    print("=== D0-TIME-MODULAR-FLOW-001  quasicrystal = symbolic time; arrow = Pisot ===")
+    print("=== D0-TIME-MODULAR-FLOW-001  exact prefix and contraction ===")
 
     # ---- exact floor sanity (the load-bearing primitive) ---------------------------
     for k, want in [(1, 1), (2, 3), (3, 4), (4, 6), (5, 8), (10, 16)]:
@@ -82,7 +55,7 @@ def main() -> int:
         raise AssertionError(f"symbolic coincidence breaks at index {first}")
     if mech == sub:
         raise AssertionError("relabelling is trivial — coincidence is suspicious")
-    print(f"PASS_SYMBOLIC_COINCIDENCE_TO_{N}  cut(φ⁻²) = Fibonacci-subst word (exact)")
+    print(f"PASS_SYMBOLIC_COINCIDENCE_TO_{N}  common-letter mechanical code agrees with the Fibonacci prefix")
 
     # ---- slope = φ⁻² (frequency of the RARE letter b = the slope of the cut word) ---
     # the common letter has density φ⁻¹; the rare letter (b in the substitution) has
@@ -118,19 +91,15 @@ def main() -> int:
     # ---- negative controls (must differ) -------------------------------------------
     # a RATIONAL slope (e.g. 2/5) would be periodic and NOT match the Fibonacci word
     rat = [( (k + 1) * 2 // 5) - (k * 2 // 5) for k in range(1, N + 1)]
-    if rat == mech or rat == relabel:
+    if rat == mech or rat == relabel or rat == sub:
         raise AssertionError("rational-slope control matched the φ⁻² word")
     print("FAIL_RATIONAL_SLOPE_2_5_DOES_NOT_MATCH")
-    if floor_k_phi(7) == 7:                 # ⌊7φ⌋ = 11, not 7
+    if floor_k_phi(7) != 11:                 # ⌊7φ⌋ = 11, not 7
         raise AssertionError("floor control failed")
     print("FAIL_FLOOR_NOT_IDENTITY")
     print("PASS_TIME_MODULAR_FLOW_NEGATIVE_CONTROLS")
 
-    # ---- honesty boundary ----------------------------------------------------------
-    print("HONEST_PROVES_EXACT_SYMBOLIC_COINCIDENCE_NOT_TOPOLOGICAL_CONJUGACY")
-    print("HONEST_ROTATION_CONJUGATE_TO_FOLIATION_RETURN_MAP_IS_THEOREM_TARGET")
-    print("HONEST_ARROW_INTERPRETATION_RESTS_ON_ADLER_WEISS_EXTERNAL_CITATION")
-
+    print("Finite prefix only. A contracting eigendirection can belong to an invertible map.")
     print("PASS_QUASICRYSTAL_TIME_STURMIAN")
     return 0
 

@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
-"""vp_static_to_dynamics_owner - D0-STATIC-TO-DYNAMICS-OWNER-001 (combined chain).
-
-Re-verifies, with finite arithmetic, the three forced facts the Lean owner composes:
-  (I)  the self-readout commutator is nonzero: a concrete 4x4 integer J (nilpotent, J^3=0) and Y
-       (idempotent, Y*Y=Y) have J*Y != Y*J;
-  (II) the Feshbach archive-delay tick index equals the Neumann order k (3/30 retained/archive split);
-  (III) each tick multiplies the active amplitude by phi^-1, the unique root of p+p^2=1 in (0,1), and the
-       continuous envelope A(s)=A0*exp(-s*log phi) is a cocycle restricting to the integer ladder.
-No primitive time object, external clock, or SI unit (c, h, hbar, seconds) enters. Reachable controls
-reject a commuting (J,Y), a tick not tied to the Neumann index, an arbitrary envelope rate, and a
-planted primitive-time/SI insertion.
-"""
+"""D0-STATIC-TO-DYNAMICS-OWNER-001. Three finite statements under their own assumptions."""
+from vp_jy_noncommutative_order_obstruction import J, Y, matmul, sub
+from vp_archive_neumann_tick_owner import check_split, tick_index
 import math
 import pathlib
 import sys
@@ -23,34 +14,25 @@ LEAN = ROOT / "03_FORMALIZATION" / "D0" / "Evolution"
 PHI = (1 + 5 ** 0.5) / 2
 
 
-def matmul(A, B):
-    n = len(A)
-    return [[sum(A[i][k] * B[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
-
-
-def main() -> int:
-    print("=== vp_static_to_dynamics_owner  the static->dynamics chain (3 forced finite facts) ===")
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: the chain is fixed first -- noncommuting self-readout [J,Y]!=0 -> "
-          "ordered registration -> Feshbach archive-delay tick index = Neumann order k -> phi^-1 tick weight "
-          "-> exp(-s log phi) envelope -- with NO primitive time, clock, or SI unit; before any number.")
-
-    # (I) finite commutator witness: J nilpotent shift on {0,1,2}, Y idempotent boundary readout
-    J = [[0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
-    Y = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 0, 1]]
+def check_order():
+    if not __debug__:
+        raise RuntimeError("Run certificate without -O")
     assert matmul(matmul(J, J), J) == [[0] * 4 for _ in range(4)], "J not nilpotent (J^3 != 0)"
     assert matmul(Y, Y) == Y, "Y not idempotent"
     JY, YJ = matmul(J, Y), matmul(Y, J)
     assert JY != YJ, "[J,Y] = 0 -- the order obstruction must be nonzero"
-    print(f"PASS_BLOCK_I_ORDER_OBSTRUCTION  J^3=0, Y*Y=Y, and J*Y != Y*J (they differ; e.g. (J*Y)!=(Y*J)).")
+    expected = [[0] * 4 for _ in range(4)]
+    expected[3][1] = -1
+    assert sub(JY, YJ) == expected, "Match the Lean column convention"
+    print("PASS_BLOCK_I_ORDER_OBSTRUCTION  [J,Y] e1 = -e3")
 
-    # (II) Feshbach Neumann tick: order-k term has exactly k archive circulations; 3/30 split
+
+def main() -> int:
+    check_order()
     retained, archive = 3, 30
-    assert (retained, archive) == (3, 30), "retained/archive split must be 3/30"
-    tick_index = lambda k: k  # the order-k Neumann term P U Q (Q U Q)^k Q U P has k circulations
-    assert all(tick_index(k) == k for k in range(6)), "tick index must equal the Neumann order"
-    assert tick_index(0) == 0, "the direct P U P term (k=0) must carry 0 archive circulations"
-    print(f"PASS_BLOCK_II_FESHBACH_TICK  retained={retained}, archive={archive}; Neumann order-k term has "
-          f"k circulations (k=0 = direct P U P channel separated; tick index = k).")
+    assert check_split(retained, archive), "Zone decomposition"
+    assert all(tick_index(k) == k for k in range(6)), "Archive order"
+    print("PASS_BLOCK_II_FESHBACH_TICK  order zero gives PUQ QUP. PUP is a separate summand.")
 
     # (III) phi tick weight from p + p^2 = 1, ladder, cocycle envelope
     p = 1 / PHI

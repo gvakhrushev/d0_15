@@ -1,6 +1,6 @@
 # REDSHIFT-DRIFT / EXPANSION COUPLED OWNER — CLOSURE REPORT
 
-Status: uncommitted working-tree result, 2026-09-03.
+This retrospective comparison uses the [DESI DR2 Gaussian BAO likelihood](https://journals.aps.org/prd/abstract/10.1103/tr6y-kpc6). The [input manifest](../COUPLED_REDSHIFT_EXPANSION/d0_rdec_01_manifest.json) fixes the two data hashes and the earlier drift verdict. The [DESI manifest](../DESI/phi_step_h_desi_dr2_manifest.json) also gives the download URLs.
 
 Lean modules:
 
@@ -65,8 +65,7 @@ covariance hashes.  On the six `DH_over_rs` measurements:
 
 The direct redshift-drift block by itself had an acceptable constant-shape fit
 (`p=0.35617`) and only a null-level bound.  The independent DESI expansion observable is what kills
-the shared constant-rate physical bridge.  This is the desired two-observable knife: the same
-interpolation cannot be tuned independently in drift and expansion.
+the shared constant-rate physical bridge.  The two observables must use the same interpolation.
 
 Controls:
 

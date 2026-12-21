@@ -374,23 +374,23 @@
       "support_reason": "external corroboration correctly labelled; under M1 an imported owner is not an internal support"
     },
     {
-      "object": "arrow of time \u2014 BOOK_06 \u00a706.7 'Three independent routes converge'",
+      "object": "arrow of time in BOOK_06 \u00a706.7",
       "category": "REDUNDANCY-PARTIAL",
-      "independent": true,
+      "independent": false,
       "routes_claimed": 3,
-      "routes_real": 2,
+      "routes_real": 0,
       "shared_premises": [
         "the golden quadratic / degree-2 exhaustion (Routes 2 and 3)"
       ],
-      "verdict": "PARTIAL PASS -- two real routes, not three. Route 1 (Y-then-J is a reproducible assembly order, J-then-Y is not; M1 admits only the catalogue-free order) rests on the commutator obstruction [J,Y] != 0, which BOOK_02 \u00a702.9A derives from the scene's rank-3 / nullity-30 rigidity. Routes 2 (non-invertibility of the Fibonacci fusion tau(x)tau = 1 (+) tau) and 3 (eigenvalue split of T = [[0,1],[1,-1]], charpoly lambda^2 + lambda - 1) both rest on the golden quadratic -- the shared parent D0-P-DEGREE2-EXHAUSTION-001 the registry already mints -- so they collapse to one. Independence is judged at the level of the NAMED load-bearing premise, not the ultimate root: in a corpus with a single axiom every route traces to it eventually, and using ultimate roots as the test would make all multiplicity claims vacuous.",
-      "action": "restate as two routes (commutator-obstruction vs golden-quadratic); the arrow of time is then the first object outside phi with genuine support multiplicity m=2",
+      "verdict": "The three observations do not entail a physical arrow. The commutator separates two results without selecting their order. Fusion of objects is distinct from evolution of states. The hyperbolic time matrix has an integral inverse.",
+      "action": "Use section 06.7. State the comparison, record retention and irreversible operation for the process at hand.",
       "section": "\u00a706.7",
       "target_claims": [
         "D0-PISOT-CONTRACTION-TIME-ARROW-001",
         "D0-TIME-ARROW-ORDERED-SELF-READOUT-001"
       ],
-      "audited_support": 2,
-      "support_reason": "two real routes: commutator obstruction vs golden quadratic"
+      "audited_support": 0,
+      "support_reason": "The algebraic witnesses remain valid in their stated scope. A physical selection law is missing."
     },
     {
       "object": "the ABCD capacity 4 \u2014 BOOK_07 \u00a707.21.4C 'A second, independent forcing fixes the same 4'",
