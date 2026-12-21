@@ -8,10 +8,26 @@ permitted missing names. The generated claim map is checked against the built
 modules from `03_FORMALIZATION` using `lake env lean tools/CheckClaimReferences.lean`
 after the `D0.All` build. Each reference must match exactly one exported name
 by complete namespace suffix. This catches both missing and ambiguous names.
-The same command checks the complete name and defining module for every
-assumption in [the ledger](assumptions.csv). A declaration can be a
-definition or structure. To judge a result, read its
-hypotheses and conclusion and check how the consumer uses them.
+
+The same command resolves every assumption by its full Lean name and
+defining module. For each theorem named by `used_by_theorem` it follows
+references in elaborated types and bodies through the `D0` namespace to
+the registered assumption. A claim ID in that column denotes scope only.
+For every `LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS` row, at least one listed
+declaration must reach each declared assumption. Two examples illustrate
+why these checks are separate.
+
+- [HST](../03_FORMALIZATION/D0/Probability/HSTExternalInterface.lean)
+  occurs in the archive kernel existence theorem. The entropy uniqueness
+  proof for a given kernel can be used independently.
+- The [Smith record](../03_FORMALIZATION/D0/Bridge/Assumptions/SmithOnePositive.lean)
+  has a lemma that returns its input. The [multipartite quotient
+  calculation](../03_FORMALIZATION/D0/Combinatorics/MultipartiteLorentzian.lean)
+  uses no converse characterization.
+
+The check establishes a syntactic path only. An argument can receive
+the conclusion as a hypothesis. Read the statement, its proof and the
+application before treating any assumption as necessary or discharged.
 
 The [cubical differential](../03_FORMALIZATION/D0/Geometry/ArchiveCubicalDifferential.lean)
 defines `dForward` and proves degree raising and nilpotency. The

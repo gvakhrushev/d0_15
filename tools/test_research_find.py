@@ -29,8 +29,8 @@ class ClaimLocationsTests(unittest.TestCase):
                 "D0-OLD,CANONICAL_TARGET,D0-A,Old name\n"
                 "D0-TAG,LEGACY_BOOK_LABEL,,Heading\n"),
             "02_REGISTRY/assumptions.csv": (
-                "assumption_id,claim_id,status,justification,failure_meaning\n"
-                "ASSUMP-A,D0-A,EXPLICIT,Requires extra input,No transfer\n"),
+                "assumption_id,claim_id,status,justification,failure_meaning,lean_name,lean_file,used_by_theorem\n"
+                "ASSUMP-A,D0-A,EXPLICIT,Requires extra input,No transfer,D0.A.test,D0/A.lean,D0-A\n"),
             "01_BOOKS/BOOK_01_A.md": "D0-AA D0-AA\nD0-TAG\nD0-OLD\n",
             "03_FORMALIZATION/D0/A.lean": "-- theorem test\n\ntheorem test : True := by trivial\n",
             "04_CERTIFICATES/test.py": "raise AssertionError('do not run')\n",
@@ -59,10 +59,20 @@ class ClaimLocationsTests(unittest.TestCase):
     def test_assumption_reports_both_directions_and_limits(self):
         result = self.query("ASSUMP-A")
         self.assertEqual(result["match_count"], 2)
-        self.assertEqual(result["assumptions"]["ASSUMP-A"]["status"], "EXPLICIT")
+        row = result["assumptions"]["ASSUMP-A"]
+        self.assertEqual(row["status"], "EXPLICIT")
+        self.assertEqual(row["source"], "02_REGISTRY/assumptions.csv#L2")
+        self.assertEqual(row["declaration_sites"], ["03_FORMALIZATION/D0/A.lean#L3"])
+        self.assertEqual(row["named_uses"], [])
         self.assertEqual(self.query("second note")["results"][0]["mentions"],
                          ["01_BOOKS/BOOK_01_A.md#L1"])
         self.assertEqual(len(self.query("note", "--limit", "1")["results"]), 1)
+
+    def test_named_uses_are_kept_distinct_from_the_claim(self):
+        path = self.root / "02_REGISTRY/assumptions.csv"
+        path.write_text(path.read_text().replace("D0/A.lean,D0-A", "D0/A.lean,foo;bar"))
+        a = self.query("D0-A")["assumptions"]["ASSUMP-A"]
+        self.assertEqual(a["named_uses"], ["foo", "bar"])
 
     def test_old_name_and_standalone_label(self):
         self.assertEqual(self.query("D0-OLD")["results"][0]["claim_id"], "D0-A")

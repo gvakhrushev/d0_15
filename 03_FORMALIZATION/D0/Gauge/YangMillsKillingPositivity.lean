@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import D0.Bridge.Assumptions.YangMillsKilling
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic
 
@@ -14,7 +14,7 @@ noncomputable def discreteYangMillsAction {ι κidx g : Type}
 theorem discreteYangMillsAction_nonnegative_of_killing_nonpos {ι κidx g : Type}
     [Fintype ι] [Fintype κidx]
     (Killing : g → g → ℝ) (K : Matrix ι κidx g)
-    (hKilling : ∀ x : g, Killing x x ≤ 0) :
+    (hKilling : D0.Bridge.CompactLieKillingNegative Killing) :
     discreteYangMillsAction Killing K ≥ 0 := by
   unfold discreteYangMillsAction
   have hsum : (∑ i : ι, ∑ j : κidx, Killing (K i j) (K i j)) ≤ 0 := by

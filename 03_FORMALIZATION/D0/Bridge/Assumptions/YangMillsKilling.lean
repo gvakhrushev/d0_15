@@ -1,14 +1,13 @@
+import Mathlib.Data.Real.Basic
+
 namespace D0.Bridge
 
-namespace BridgeAssumption
+/-- ASSUMP-COMPACT-LIE-KILLING-NEGATIVE. This is the exact sign premise used in
+the finite action. Its converse does not characterize compact Lie algebras. -/
+abbrev BridgeAssumption.CompactLieKillingNegative {g : Type} (Killing : g → g → ℝ) : Prop :=
+  ∀ x : g, Killing x x ≤ 0
 
-structure CompactLieKillingNegative where
-  statement : Prop
-  cited : statement
-
-end BridgeAssumption
-
-abbrev CompactLieKillingNegative :=
-  BridgeAssumption.CompactLieKillingNegative
+abbrev CompactLieKillingNegative {g : Type} (Killing : g → g → ℝ) :=
+  BridgeAssumption.CompactLieKillingNegative Killing
 
 end D0.Bridge

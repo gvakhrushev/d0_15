@@ -1,6 +1,4 @@
-import D0.Core.Phi
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.RingTheory.Algebraic.Integral
+import D0.Bridge.Assumptions.LindemannLnPhi
 import Mathlib.Tactic
 
 /-!
@@ -32,7 +30,7 @@ open D0 Polynomial
 /-- **ASSUMP-LINDEMANN-LNPHI** — the single cited classical fact: `ln φ` is transcendental over ℚ
 (Lindemann–Weierstrass). Carried as an explicit hypothesis, not a global axiom; Mathlib 4.30 has
 only the analytic half of L–W. -/
-def LindemannLnPhi : Prop := Transcendental ℚ (Real.log phi)
+def LindemannLnPhi : Prop := D0.Bridge.LindemannLnPhiAssumption
 
 /-- `φ` is algebraic over ℚ: it is a root of the nonzero polynomial `X² − X − 1` (`φ² = φ + 1`). -/
 theorem isAlgebraic_phi : IsAlgebraic ℚ phi := by

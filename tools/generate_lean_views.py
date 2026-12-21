@@ -101,12 +101,27 @@ def render_claimmap(registry=REG):
           f'status := ClaimStatus.{claim_status(r)} }}' )
     body.append(',\n'.join(entries))
     body += ['  ]', '',
-             '-- Assumption ID, module and fully qualified declaration from assumptions.csv.',
-             'def assumptionMap : List (String × String × String) :=', '  [']
-    refs = [(r['assumption_id'], module_from_file(r['lean_file']), r['lean_name'])
-            for r in rows('assumptions.csv', registry)]
-    body.append(',\n'.join(f'    ("{esc(a)}", "{esc(m)}", "{esc(t)}")' for a, m, t in refs))
+             '-- (ID, defining module, declaration), owner, named uses, claims with formal inputs.',
+             'def assumptionBindings : List ((String × String × String) × String × String × String) :=',
+             '  [']
+    bindings = []
+    for r in rows('assumptions.csv', registry):
+        name = r['assumption_id']
+        claims = [c['claim_id'] for c in cr
+                  if c.get('lean_status') == 'LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS'
+                  and name in (s.strip() for s in c.get('assumption_ids', '').split(';'))]
+        mod = module_from_file(r['lean_file'])
+        owner = r.get('claim_id', '')
+        uses = r.get('used_by_theorem', '')
+        # Some earlier rows refer to the interpretation of a claim, with no theorem.
+        if uses == owner:
+            uses = ''
+        bindings.append(
+            f'    (("{esc(name)}", "{esc(mod)}", "{esc(r["lean_name"])}"), '
+            f'"{esc(owner)}", "{esc(uses)}", "{esc(";".join(claims))}")')
+    body.append(',\n'.join(bindings))
     body += ['  ]','',
+             'def assumptionMap : List (String × String × String) := assumptionBindings.map Prod.fst', '',
              'theorem claimMap_nonempty : claimMap ≠ [] := by',
              '  intro h',
              '  cases h',

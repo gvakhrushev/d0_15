@@ -1279,8 +1279,8 @@ These theorems use the same table. Their application to spacetime requires a phy
 
 There are three distinct calculations behind the proposed $3+1$ interpretation.[^b06-43]
 
-1. The adjacency of $K(9,11,13)$ factors through the three part indicators. A hollow $3\times3$
-  minor on one vertex per part has determinant two. Its rank is exactly three (Book 01).
+1. The adjacency of $K(9,11,13)$ factors through three part indicators and a three-vertex minor has determinant two. With $k\ge2$ positive sizes the symmetric quotient is $vv^T-\operatorname{diag}(n)$ for $v_i=\sqrt{n_i}$
+  (`D0-MULTIPARTITE-LORENTZIAN-001`). It is negative definite on $v^\perp$ and positive on the all-ones vector. This gives inertia $(1,k-1,0)$ on the quotient. The graph converse (`ASSUMP-SMITH-ONE-POSITIVE`) is separate.
 2. The toral automorphism $T$ has trace and determinant $-1$ and obeys $T^2+T=I$. Its roots are $p=\varphi^{-1}$ and
   $-\varphi$. In forward iteration the first contracts. Inverting the map exchanges expanding and contracting directions.
 3. The assigned role signs in §06.36 determine the inertia of a diagonal form on a real four-dimensional space.

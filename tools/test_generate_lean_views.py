@@ -109,6 +109,18 @@ class RenderingTests(unittest.TestCase):
             text = gen.render_claimmap()
         self.assertIn('("ASSUMP-MOCK", "D0.A", "D0.A.X")', text)
 
+    def test_named_uses_are_separate_from_claim_scope(self):
+        a = dict(assumption_id="ASSUMP-A", lean_file="D0/A.lean", lean_name="D0.A.X",
+                 claim_id="TEST", used_by_theorem="proof;second")
+        b = dict(a, assumption_id="ASSUMP-B", used_by_theorem="TEST")
+        scope = dict(assumption_ids="ASSUMP-A; ASSUMP-B", uses_bridge_assumptions="True")
+        claims = [row(lean_status="LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS", **scope),
+                  row(claim_id="OPEN", lean_status="OPEN", **scope)]
+        with patch.object(gen, "rows", side_effect=[claims, [a, b]]):
+            text = gen.render_claimmap()
+        self.assertIn('("ASSUMP-A", "D0.A", "D0.A.X"), "TEST", "proof;second", "TEST"', text)
+        self.assertIn('("ASSUMP-B", "D0.A", "D0.A.X"), "TEST", "", "TEST"', text)
+
     def test_names_are_preserved_not_interpreted_as_proofs(self):
         data=row(lean_module='D0.A;D0.B',lean_theorem='foo;Bar.baz')
         with patch.object(gen, 'rows', side_effect=[[data], []]):

@@ -73,17 +73,21 @@ def find_claims(root: Path, query: str, limit: int) -> dict:
                 matches.append((3, name))
 
     index = {}
+
+    def locations(path, term):
+        if path not in index:
+            index[path] = declarations(path)
+        lines = index[path].get(term.rsplit(".", 1)[-1], ())
+        return [f"{path.relative_to(root)}#L{n}" for n in lines]
+
     results = []
     for _, name in sorted(matches)[:limit]:
         row = records[name]
         sites = {}
         for module in fields(row["lean_module"]):
             path = module_path(root, module)
-            if path not in index:
-                index[path] = declarations(path)
             for term in fields(row["lean_theorem"]):
-                lines = index[path].get(term.rsplit(".", 1)[-1], ())
-                sites.setdefault(term, []).extend(f"{path.relative_to(root)}#L{n}" for n in lines)
+                sites.setdefault(term, []).extend(locations(path, term))
         results.append(dict(
             row, source=f"02_REGISTRY/claims.csv#L{source_lines[name]}",
             mentions=mentions(name), declaration_sites=sites,
@@ -95,6 +99,16 @@ def find_claims(root: Path, query: str, limit: int) -> dict:
             for key in result["declared_assumptions"] + result["related_assumptions"]}
     if exact in assumptions:
         keys.add(exact)
+    for line, (key, a) in enumerate(assumptions.items(), 2):
+        if key not in keys:
+            continue
+        a["source"] = f"02_REGISTRY/assumptions.csv#L{line}"
+        a["declaration_sites"] = []
+        a["named_uses"] = [name for name in fields(a.get("used_by_theorem", ""))
+                           if name != a["claim_id"]]
+        if a.get("lean_file") and a.get("lean_name"):
+            path = root / "03_FORMALIZATION" / a["lean_file"]
+            a["declaration_sites"] = locations(path, a["lean_name"]) or [str(path.relative_to(root))]
     return dict(scope=SCOPE, query=query, label=label, topics=topics, match_count=len(matches), results=results,
                 assumptions={key: assumptions[key] for key in sorted(keys)})
 
@@ -142,6 +156,14 @@ def render_claims(data):
             lines.append("Assumption rows naming claim  " + ", ".join(row["related_assumptions"]))
     for key, assumption in data["assumptions"].items():
         if data["match_count"] == 1 or key.casefold() == data["query"].strip().casefold():
-            lines.append(f"{key}  {assumption['status']}  {assumption['justification']}")
-            lines.append(f"  {assumption['failure_meaning']}")
+            lines.append(f"{key}  {assumption['status']}  {assumption['source']}")
+            if assumption["declaration_sites"]:
+                lines.append("  " + assumption["lean_name"] + "  " + ", ".join(assumption["declaration_sites"]))
+            if assumption["named_uses"]:
+                lines.append("  Named uses in ledger  " + ", ".join(assumption["named_uses"]))
+            else:
+                lines.append("  Scope of " + assumption["claim_id"] + ". No specific theorem named.")
+            lines.extend(("  " + assumption["justification"], "  " + assumption["failure_meaning"]))
+            if ref := assumption.get("external_source_or_cert"):
+                lines.append("  " + ref)
     return "\n".join(lines)

@@ -26,7 +26,7 @@ class AssumptionReviewTest(unittest.TestCase):
         a, count, links = review.render(self.root)
         b, _, _ = review.render(self.root)
         self.assertEqual(a, b)
-        self.assertEqual((count, links), (31, 33))
+        self.assertEqual((count, links), (31, 30))
         with p.with_name("claims.csv").open(encoding="utf-8", newline="") as f:
             original = list(csv.DictReader(f))
         expected = {(assumption, r["claim_id"]) for r in original
@@ -37,6 +37,16 @@ class AssumptionReviewTest(unittest.TestCase):
         self.assertEqual(len(actual), links)
         self.assertEqual(before, p.read_bytes())
         self.assertIn('NONAUTHORITATIVE_AUDIT', a)
+
+    def test_external_interpretations_do_not_enter_independent_arithmetic(self):
+        text, _, _ = review.render(self.root)
+        records = {r["assumption_id"]: r for r in csv.DictReader(io.StringIO(text))}
+        for key, claim in (("FROBENIUS-1877", "FROBENIUS-DIVISION-3D"),
+                           ("JONES-INDEX", "JONES-SLOT-SELECTOR"),
+                           ("SMITH-ONE-POSITIVE", "MULTIPARTITE-LORENTZIAN")):
+            r = records["ASSUMP-" + key]
+            self.assertEqual(r["ledger_claim_id"], "D0-" + claim + "-001")
+            self.assertEqual(r["direct_claim_refs"], "")
 
     def test_hst_is_only_used_by_the_gaussian_coupling(self):
         text, _, _ = review.render(self.root)

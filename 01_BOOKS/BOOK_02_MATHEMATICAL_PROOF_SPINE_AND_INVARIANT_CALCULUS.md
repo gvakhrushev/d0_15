@@ -228,9 +228,9 @@ A spectral pole acquires physical meaning only after specifying a probe and its 
 
 ## 02.K K-theory / Gap Labeling proof spine
 
-A gap label is defined for a specified operator on a hull with a chosen trace. A finite spectral gap supplies evidence at one stage. Its persistence and the class of the associated projection need justification.
+A gap label refers to an operator on a hull with a chosen trace. `ASSUMP-BELLISSARD-GAP-LABEL` concerns the allowed values. For the specific [Fibonacci Hamiltonian, Theorem 1.3](https://arxiv.org/pdf/1403.7823#page=7), every allowed gap opens for every positive coupling. To transfer that stronger statement one must identify the operator.
 
-A proposed transfer proceeds as follows.
+The [25 recorded levels](../02_REGISTRY/gap_labels.json) each admit the listed $n+m/\varphi$ within $2\cdot10^{-5}$. The [bounded check](../04_CERTIFICATES/vp_gap_label_genericity_nogo.py) finds one such pair per level for $|m|\le60$. Yet $8/\varphi-4$ is another allowed value outside all 25 intervals. Agreement with the module alone cannot identify the operator (`D0-GAP-LABEL-GENERICITY-NOGO-001`). The proposed transfer has the following steps.
 
 ```text
 tiling hull
@@ -771,7 +771,7 @@ Consider compatible sequences of finite levels `V_k`, with the equivalences at e
 
 A finite predicate permits checking an answer. Additional information is needed to find one efficiently.
 
-**What is proved.** In [HeatTraceLyapunov](../03_FORMALIZATION/D0/Complexity/HeatTraceLyapunov.lean), `LyapunovNavigable` supplies a finite score, a solution and a proof that it is strictly selected [^b02-23].
+**What is proved.** In [HeatTraceLyapunov](../03_FORMALIZATION/D0/Complexity/HeatTraceLyapunov.lean), `LyapunovNavigable` supplies a finite score, a solution and strict selection of that solution (`D0-PVSNP-LYAPUNOV-M1-001`, `ASSUMP-GLOBAL-LYAPUNOV-POTENTIAL`) [^b02-23].
 
 The solution is then unique for this score. Each other state fails the same selection criterion.
 
@@ -2016,7 +2016,7 @@ The [formal statement](../03_FORMALIZATION/D0/Topology/HodgeAlgebraicRealization
 1. `algebraic`
 2. `nonAlgebraicIndex`
 
-The field `algebraic_forced` assumes strict selection of the first label. Uniqueness then follows immediately.
+The field `algebraic_forced` supplies strict selection of the first label (`ASSUMP-HODGE-ALGEBRAIC-FORCING`). The uniqueness in `D0-HODGE-M1-REDUCTIO-001` follows from that field.
 The model does not construct cycles or show that a given cohomology class admits such a representative.
 
 In particular, stability under conjugation does not by itself determine Hodge type. A sum of conjugate classes of two different types can be fixed by conjugation.
@@ -2049,9 +2049,9 @@ A finite spectrum permits several encodings. One has to specify which, if any, h
 
 For example, on the nonzero spectrum of a finite self-adjoint `D` write `ζ_D(s)=Tr |D|^(−s)=Σ λ_n^(−s/2)` with `λ_n` the positive eigenvalues of `D²`.
 
-**Conditional result [^b02-55].** The real reflection
-`σ↦1−σ` fixes precisely `σ=1/2`, by solving the
-linear equation. This is the content of [CriticalAxisM1](../03_FORMALIZATION/D0/Spectral/CriticalAxisM1.lean).
+**Reflection [^b02-55].** The equation $\sigma=1-\sigma$ has the unique solution $\sigma=1/2$. This is the content of
+[CriticalAxisM1](../03_FORMALIZATION/D0/Spectral/CriticalAxisM1.lean) (`D0-RIEMANN-AXIS-M1-001`). The
+application of the reflection to a spectrum is an additional premise (`ASSUMP-PACKAGING-REFLECTION-SYMMETRY`).
 
 A spectral sum need not have this symmetry. For `D=[2]` the values at zero and one are 1 and 1/2. Even
 a reflection-symmetric function can have distinct
