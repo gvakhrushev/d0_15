@@ -1,4 +1,4 @@
-"""Finite checks for §§29–39, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–40, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -481,6 +481,156 @@ def near_record():
     print("Old port: signed and unsigned names span 16/16, changes alone span 4/16")
 
 
+def two_tapes():
+    from itertools import permutations
+
+    # (u, v) denotes u + v p in Z[p]. Pair indices 0..3 encode 00,01,10,11.
+    one, zero, p = (1, 0), (0, 0), (0, 1)
+    def add(*xs):
+        return tuple(map(sum, zip(*xs)))
+
+    def scale(k, x):
+        return k*x[0], k*x[1]
+
+    def mul(x, y):
+        a, b = x
+        c, d = y
+        return a*c+b*d, a*d+b*c-b*d
+
+    q = mul(p, p)
+    p3 = mul(p, q)
+    odd = (0, 1, 1, 0)
+    swap = (0, 2, 1, 3)
+
+    # After G* on both cells, two six-command classical writers.
+    for z, x, y in product(range(2), repeat=3):
+        z0, x0, y0 = z, x, y
+        z ^= 1
+        x ^= z
+        z ^= 1
+        z ^= 1
+        y ^= z
+        z ^= 1
+        assert (z, x, y) == (z0, x0 ^ (1-z0), y0 ^ (1-z0))
+        x, y = x0, y0
+        y ^= x
+        x ^= y
+        z ^= 1
+        x ^= z
+        z ^= 1
+        y ^= x
+        assert (z, x, y) == (z0, y0 ^ (1-z0), x0 ^ (1-z0))
+
+    def writer_trace(n, pi):
+        # (G* x G*)_{u,x} on the diagonal of the actual shifted tape.
+        # A contributing pair has even Hamming distance by the seam test.
+        acc = zero
+        for tape in product(BITS, repeat=n):
+            for u in BITS:
+                if tape != tape[1:]+(pi[u],):
+                    continue
+                diff = u ^ tape[0]
+                assert diff in (0, 3)
+                term = p if diff == 0 else scale((-1)**odd[u], q)
+                acc = add(acc, term)
+        return acc
+
+    possibilities = [[], []]
+    for b in range(2):
+        for pi in permutations(BITS):
+            if pi[0] != 3*b:
+                continue
+            # Two successive visits of this cell, fixed middle work path.
+            # Its output colour is forced by the next pair of golden gates.
+            seam = {odd[u] ^ odd[pi[u]] for u in BITS}
+            if len(seam) > 1:
+                continue
+            assert seam == {0}
+            crossed = pi[1] == (2 ^ (3*b))
+            assert all(pi[u] == ((swap[u] if crossed else u) ^ (3*b)) for u in BITS)
+            expected = ((scale(4, p), scale(2, p3)), (zero, scale(2, one)))[b][crossed]
+            assert all(writer_trace(n, pi) == expected for n in (1, 2, 3, 4))
+            # Sign on the one-dimensional antisymmetric subspace.
+            det = 1 if pi[1] == 1 else -1
+            assert det == (-1)**(b+crossed)
+            possibilities[b].append((expected, det))
+    assert list(map(len, possibilities)) == [2, 2]
+    for (l0, e0), (l1, e1) in product(*possibilities):
+        gain = add(mul(p, l0), mul(q, l1))
+        assert gain in (scale(4, q), add(scale(4, q), scale(2, q)),
+                        scale(2, mul(p3, p)), add(scale(2, mul(p3, p)), scale(2, q)))
+        if (e0, e1) == (1, -1):
+            assert add(scale(e0, p), scale(e1, q)) == p3
+            assert gain == scale(4, q)
+        if (e0, e1) == (-1, 1):
+            assert add(gain, scale(2, p3)) == scale(4, q)
+    print("Two tapes: old output fixed, hidden trace -w, positive gain for every integral seam")
+
+
+def clock_comparison():
+    """Optional comparison with the original full heat coefficients in #334."""
+    import math
+    from pathlib import Path
+    from runpy import run_path
+    import numpy as np
+
+    root = Path(__file__).resolve().parents[2]
+    src = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups"
+    t = run_path(str(src / "2026-12-18/check_gr_execution.py"))
+    dot = t["product"]  # explicit contractions on Apple Accelerate
+    coef, _, _ = t["thermal_coefficients"]()
+    p, a, beta, theta = (t[x] for x in ("p", "a", "BETA", "ALPHA"))
+    eps, L = 1.e-20, 36
+    q = 0.7 + eps*1j
+    w = 4*p**3*(1-(1-2*q)**2)
+
+    def parts(W):
+        Z = (359+2*coef[0])*2*L*len(W)
+        power = None
+        for k in range(L, len(coef), L):
+            power = W if power is None else dot(power, W)
+            Z += 8*L*coef[k]*math.cos(k*theta)*np.trace(power)
+        return np.log(Z).imag/(eps*beta)
+
+    for n in (1, 2, 3):
+        m = 2**n
+        W0 = t["second_word"](q, bits=n)[0]
+        v = np.ones(1)
+        for _ in range(2*n):
+            v = np.kron(v, [a, p])
+        J = np.kron(np.eye(8), v[:, None])
+        alt = np.zeros(m*m)
+        for i in range(m):
+            alt[i*m+(m-1-i)] = (-1)**bin(i).count("1")/math.sqrt(m)
+        K = np.kron(np.eye(8), alt[:, None])
+        np.testing.assert_allclose(dot(K.T, J), 0, atol=2.e-14)
+        np.testing.assert_allclose(dot(W0, K), dot(K, dot(K.T, W0, K)), atol=2.e-14)
+        tr_alt = np.trace(dot(K.T, W0, K))
+        assert abs(tr_alt+w) < 2.e-13 and abs((tr_alt+w).imag/eps) < 2.e-12
+        base = parts(W0)
+        ratios = []
+        for e0, e1 in product(range(2), repeat=2):
+            indices = []
+            mask = 1 << (1 % n)  # just-written pair after the ring rotation
+            for c, r, s in product(range(8), range(m), range(m)):
+                diff = ((r ^ s) & mask) if (e0, e1)[int(c < 4)] else 0
+                indices.append(c*m*m + (r ^ diff)*m + (s ^ diff))
+            W = W0[indices, :]
+            x = y = J
+            for _ in range(n+1):
+                x, y = dot(W, x), dot(W0, y)
+                np.testing.assert_allclose(x, y, atol=2.e-13)
+            l0, l1 = (4*p, 2*p**3)[e0], 2*e1
+            d = (p*l0+p*p*l1)/p**3
+            pred = 4*(l0+l1)-d*w
+            err = np.trace(W)-pred
+            assert abs(err) < 2.e-12 and abs(err.imag/eps) < 2.e-12
+            ratio = parts(W)/base
+            assert abs(ratio-d*p/4) < 2.e-12 and ratio > 0
+            ratios.append(round(float(ratio), 10))
+        print("Book III, n =", n, "dB/dq =", base, "ratios (00,01,10,11)", ratios)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -497,3 +647,7 @@ if __name__ == "__main__":
     golden_return()
     repeated_call()
     near_record()
+    two_tapes()
+    import sys
+    if "--clock" in sys.argv[1:]:
+        clock_comparison()
