@@ -1,4 +1,4 @@
-"""Finite checks for §§29–37. No extra work register and no fitted parameters."""
+"""Finite checks for §§29–38, including the auxiliary registers of §§35–38."""
 from collections import Counter
 from itertools import product
 
@@ -368,6 +368,59 @@ def golden_return():
     print("Golden record: exact variation and return thresholds, including the AB/BA control")
 
 
+def repeated_call():
+    from pathlib import Path
+    from runpy import run_path
+    receipt = run_path(str(Path(__file__).with_name("D0-joint-transfer-check.py")))["receipt"]
+    # 0,1,2,3 encode 00,01,10,11. Compare all eight old places including misses.
+    patterns = ({2: 1}, {2: 1, 1: 1}, {3: 1, 1: 1})
+    for a, b, old in product(range(8), repeat=3):
+        fs = [receipt(x, old, a, b) for x in range(8)]
+        k = sum(f & 1 for f in fs)
+        assert Counter(f for f in fs if f) == patterns[k]
+
+    def half(x, f, rule):
+        r, s, b = x
+        return s, r ^ f, rule(r, s, b)
+
+    names = set(product(BITS, BITS, range(2)))
+    # Readable bit. Force the worst sign in the difference at k=2.
+    for target in BITS:
+        counts = {}
+        for f in BITS:
+            def h(r, s, b):
+                if not f:
+                    return b ^ (r < s)
+                # Flip at exactly one representative of each visible four-cycle.
+                orbit = ((r, s), (s, r ^ f), (r ^ f, s ^ f), (s ^ f, r))
+                return b ^ (target == f and (r, s) == min(orbit))
+
+            def twice(x):
+                return half(half(x, f, h), f, h)
+
+            count = cycles(twice, names)
+            for r, s, b in names:
+                assert twice((r, s, b))[:2] == (r ^ f, s ^ f)
+            if f == 0:
+                assert count == {1: 8, 2: 12}
+            else:
+                assert count == ({4: 8} if target == f else {2: 16})
+            counts[f] = count
+            # Unequal calls with a binary work cell, or equal calls with four states.
+            keep = lambda r, s, b: b
+            flip = lambda r, s, b: b ^ 1
+            rotate = lambda r, s, b: (b+1) % 4
+            assert cycles(lambda x: half(half(x, f, keep), f, flip), names) == {2: 16}
+            assert cycles(lambda x: half(half(x, f, rotate), f, rotate),
+                          product(BITS, repeat=3)) == {2: 32}
+        # Exact difference X(k=0)-X(k=2) in the basis X_T, X_2T, X_4T.
+        gap = [counts[0][j] + counts[2][j] - counts[1][j] - counts[3][j]
+               for j in (1, 2, 4)]
+        q = 8*((target in (1, 3)) - (target == 2))
+        assert gap == [8, 2*q-4, -q]  # 4 d_X(T) + q d_X(2T)
+    print("Repeated call: diagonal fixed, worst signed gap 4 d(T) - 8 d(2T), two cancellations")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -382,3 +435,4 @@ if __name__ == "__main__":
     coherent_return()
     closed_paths()
     golden_return()
+    repeated_call()
