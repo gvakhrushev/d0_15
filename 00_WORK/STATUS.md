@@ -32,15 +32,15 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|
 | BRIDGE-ASSUMPTIONS-EXPLICIT | 30 |
 | BRIDGE-CALIBRATION | 3 |
-| CERT-CLOSED | 193 |
+| CERT-CLOSED | 190 |
 | CORE-FORMALIZED | 389 |
 | CORE_BRIDGE_SPLIT | 17 |
 | DEPRECATED | 6 |
-| EMPIRICAL-PASSPORT | 13 |
+| EMPIRICAL-PASSPORT | 16 |
 | EXTERNAL-BACKGROUND | 1 |
 | FORMALISM | 4 |
 | NO-GO | 133 |
 | NO_GO_PROVED | 6 |
-| PASSPORT-CLOSED | 20 |
-| PROOF-TARGET | 74 |
+| PASSPORT-CLOSED | 17 |
+| PROOF-TARGET | 77 |
 | **Total** | **889** |

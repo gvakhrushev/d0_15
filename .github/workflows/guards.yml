@@ -104,6 +104,7 @@ jobs:
           python tools/test_desi_bao_pipeline_boundary.py
           python tools/test_gwosc_catalog.py
           python tools/test_survey_replays.py
+          python tools/test_run_registered_certs.py
           python tools/test_finite_mincut_certificate.py
           python tools/test_feedback_optimization.py
           python tools/test_book_markdown_audit.py
