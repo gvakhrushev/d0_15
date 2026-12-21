@@ -1,4 +1,4 @@
-"""Finite checks for §§29–50, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–51, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1241,6 +1241,59 @@ def occupied_cut(add, mul, scale, zero, one, a, p):
     check(prod(W, V))
     check(plus(U, prod(W, V)))
     print("One occupied cut direction: exact derivative identity and two separate budget failures")
+
+    # §51. Use one mixed input on the occupied pair, and one final flag.
+    sigma = prod(U, rho, adj(U))
+    dephased = plus(prod(P, sigma, P), prod(Q, sigma, Q))
+    tau = plus(coeff(p, sigma), coeff(u, dephased))
+    k, p5 = scale(4, p3), mul(p3, u)
+    assert tr(tau) == one and add(p3, scale(-1, p5)) == p4
+
+    def flag(Y, den=1):
+        # Y is den times the second column. Both output masses are scaled by den^2.
+        op = plus(prod(coeff(scale(den, one), U), adj(J)), prod(Y, adj(E)))
+        mass = tr(prod(op, tau, adj(op)))
+        final = prod(op, sigma, adj(op))
+        f = tr(prod(Q, final))
+        err = sub(Y, coeff(scale(den, one), W))
+        loss = add(scale(den*den, k), scale(-1, f))
+        assert loss == add(
+            mul(scale(2, p), add(scale(den*den, one), scale(-1, mass))),
+            mul(scale(2, p3), norm(prod(P, err), K)),
+            mul(p5, norm(prod(Q, err), K)))
+        return mass, f, tr(final)
+
+    target = plus(prod(U, adj(J)), prod(W, adj(E)))
+    assert prod(Q, target, U) == coeff(scale(2, mul(a, p)), prod(E, V, V))
+    assert flag(W) == (one, k, one)
+    assert flag(coeff(scale(-1, one), W)) == (one, zero, one)
+    assert flag(prod(sub(coeff(a, E), J), V)) == (
+        add(one, mul(p3, p3)), k, add(one, scale(-1, mul(p3, p3))))
+    # f / r equals k, but r = 1/4. A normalized frequency would falsely pass.
+    assert flag(coeff(scale(-1, add(one, p)), prod(J, V)), 2) == (add(one, k), k, one)
+    flag(prod(W, V))
+    flag(plus(U, prod(W, V)))
+
+    # An old sharp question connecting the seed to both active names.
+    old = ((zero, zero), (zero, one))
+    question = prod(V, ((one, zero), (zero, zero)), adj(V))
+    assert prod(question, question) == question and question[1][0] != zero
+    link = prod(J, question, adj(J))
+    assert prod(link, Q) == prod(Q, link)
+    # The alternative flag is a retained name on *both* ports.
+    R = plus(prod(J, old, adj(J)), prod(E, old, adj(E)))
+    assert prod(R, R) == R and prod(R, link) != prod(link, R)
+    assert prod(R, J, ((one,), (zero,))) == ((zero,),)*4
+    initial = ((mul(p3, p3), zero), (zero, k))
+    assert tr(initial) == one
+    for eps in (1, -1):
+        op = plus(prod(plus(coeff(a, J), coeff(p, E)), adj(J)),
+                  prod(coeff(scale(eps, one), sub(coeff(a, E), coeff(p, J))), adj(E)))
+        assert prod(adj(op), op) == plus(P, Q)
+        assert prod(adj(E), adj(op), P, op, J) == coeff(scale(-eps, mul(a, p)), I)
+        final = norm(prod(R, op, op, J), initial)
+        assert final == k and norm(prod(Q, op, op, J), initial) == (k if eps == 1 else zero)
+    print("One old no: exact occupied mass identity, incompatible reading and normalization controls")
 
 
 def one_quiet_control(add, mul, scale, zero, one, a, p):
