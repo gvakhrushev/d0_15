@@ -25,6 +25,29 @@ class RunnerTests(unittest.TestCase):
         for code in (-9, 0, 1):
             self.assertEqual("FAIL", runner.classify(code, "RESULT: HONEST-OPEN rc=2", claims))
 
+    def test_inventory_is_read_only_and_keeps_every_owner(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            scripts = root / "04_CERTIFICATES"
+            scripts.mkdir()
+            (scripts / "shared.py").write_text("raise SystemExit(1)")
+            (scripts / "helper.py").touch()
+            (root / "02_REGISTRY").mkdir()
+            (root / "02_REGISTRY/claims.csv").write_text(
+                "claim_id,python_cert,release_status\nB,shared.py,PROOF-TARGET\n"
+                "A,shared.py,CERT-CLOSED\n")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf), patch.object(runner, "run") as execute:
+                self.assertEqual(0, runner.main(["--list"], root))
+                execute.assert_not_called()
+            self.assertFalse((root / ".build").exists())
+            self.assertEqual(list(csv.reader(io.StringIO(buf.getvalue()))), [
+                ["path", "claim_id", "release_status"],
+                ["04_CERTIFICATES/helper.py", "", ""],
+                ["04_CERTIFICATES/shared.py", "A", "CERT-CLOSED"],
+                ["04_CERTIFICATES/shared.py", "B", "PROOF-TARGET"],
+            ])
+
     @patch.dict(os.environ, PYTHONOPTIMIZE="1")
     def test_real_subprocess_results_and_shared_ownership(self):
         scripts = {

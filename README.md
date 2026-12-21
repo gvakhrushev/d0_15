@@ -88,7 +88,9 @@ and the [research ledger](02_REGISTRY/RESEARCH_LEDGER.md). A claim's
 formal status, its release scope and its use in the [GR assembly](02_REGISTRY/gr_assembly/README.md)
 are different questions. For an individual claim, `--claim` shows literal
 book mentions, source locations and registered checks. Add `--json` for the
-underlying fields.
+underlying fields. The [certificate inventory](02_REGISTRY/CERTIFICATE_INVENTORY.md)
+explains direct and indirect checks. Use `python3 -B tools/run_registered_certs.py --list`
+for a CSV of all scripts and their direct claim references without running them.
 
 ## Reproduce a result
 

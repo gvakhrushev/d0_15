@@ -35,6 +35,17 @@ def registered(root):
     return items
 
 
+def inventory(root, entries, output):
+    """One CSV row per direct link, or one empty link for an unlisted file."""
+    links = dict(entries)
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(("path", "claim_id", "release_status"))
+    for path in sorted((root / "04_CERTIFICATES").rglob("*.py")):
+        owners = links.get(path, {"": ""})
+        for key, status in sorted(owners.items()):
+            writer.writerow((path.relative_to(root).as_posix(), key, status))
+
+
 def classify(code, stdout, claims):
     # A traceback or partial run must not become a success just because
     # "SKIP" appears in an error message, comment, or earlier stage.
@@ -63,6 +74,8 @@ def run(root, path, claims, timeout):
 
 def main(argv=None, root=ROOT):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--list", action="store_true",
+                        help="print all Python files and direct claim links as CSV without running them")
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--timeout", type=int, default=30)
     parser.add_argument("--limit", type=int, default=0)
@@ -75,6 +88,11 @@ def main(argv=None, root=ROOT):
         entries = registered(root)
     except ValueError as exc:
         parser.error(str(exc))
+    if args.list:
+        if args.offset or args.limit or args.exclude:
+            parser.error("--list describes the full directory. Selection options apply to runs.")
+        inventory(root, entries, sys.stdout)
+        return 0
     selected = [(path, claims) for path, claims in entries
                 if not any(pattern in path.name for pattern in args.exclude)]
     jobs = selected[args.offset:][:args.limit or None]
