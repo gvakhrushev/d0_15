@@ -27,7 +27,7 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def check_level(side):
+def operators(side):
     sites = list(product(range(side), repeat=len(ROLES)))
     indices = {x: i for i, x in enumerate(sites)}
     spatial, fibre = identity(len(sites)), identity(FOCK_DIM)
@@ -38,9 +38,11 @@ def check_level(side):
     # Mutate exactly one role-dependent sign as in the old Fourier test.
     bad = hodge.copy()
 
+    shifts = []
     for r in ROLES:
         cols = [indices[x[:r] + ((x[r] + 1) % side,) + x[r + 1:]] for x in sites]
         shift = spatial[cols, :]
+        shifts.append(shift)
         c = sparse.csr_matrix(construct_annihilation_matrix(r), dtype=np.int64)
         grad = side * (shift - spatial)
         term = tensor(grad, c.T)
@@ -58,7 +60,12 @@ def check_level(side):
         graph += side**2 * (sparse.diags(degree, dtype=np.int64) - adj)
         twice_hop += tensor(side * adj, c + c.T)
 
-    target = tensor(lap, fibre)
+    return sites, shifts, hodge, lap, twice_hop, graph, bad
+
+
+def check_level(side):
+    _, _, hodge, lap, twice_hop, graph, bad = operators(side)
+    target = tensor(lap, identity(FOCK_DIM))
     require((hodge - hodge.T).count_nonzero() == 0, "adjoint")
     require((hodge @ hodge - target).count_nonzero() == 0, "Hodge square")
     require((bad @ bad - target).count_nonzero() > 0, "changed sign went undetected")

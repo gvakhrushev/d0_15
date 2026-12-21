@@ -1,118 +1,93 @@
 #!/usr/bin/env python3
-"""CAR Pseudoinverse Twist Certificate.
+"""Integer cross-products for the real oriented operator in Book 06.
 
-Verifies the finite operator identities of the D0-derived pseudoinverse twist:
-  1. D² = Δ ⊗ I
-  2. P_0² = P_0,  P_0* = P_0
-  3. D P_0 = 0
-  4. D⁺ D = I - P_0,  D D⁺ = I - P_0
-  5. E(a) P_0 = 0
-  6. D π(a) - ρ(a) D = G(a)
-  7. ‖ρ_L(a) - π(a)‖ ≤ (8/L) L_L(a).
-
-Includes reachable negative controls:
-  - Wrong projector fails D⁺ D = I - P_0;
-  - Uncompensated commutator fails twisted commutator theorem.
+P is spatial averaging on each of 16 labels. D+ is obtained independently
+from scalar cycle projectors. At L=2,3 a direction has only one nonzero
+eigenvalue. Do not extrapolate this construction to longer cycles.
 """
 
-from __future__ import annotations
+from functools import reduce
+from itertools import product
 
-import cmath
-import json
-import math
-import sys
+import numpy as np
+from scipy import sparse
 
-
-def run_pseudoinverse_twist_checks(side: int = 3, mutate_projector: bool = False) -> dict[str, bool]:
-    # 1D cycle test (or factorized mode block)
-    # Forward difference grad_fwd, backward grad_bwd on C_L
-    L = side
-    # For a non-zero mode k in 1..L-1:
-    # lambda(k) = 4 L^2 sin^2(pi k / L) > 0
-    k = 1
-    phase = 2.0 * math.pi * k / L
-    grad_plus = float(L) * (cmath.exp(1j * phase) - 1.0)
-    grad_minus = float(L) * (1.0 - cmath.exp(-1j * phase))
-    lam = 4.0 * float(L * L) * (math.sin(math.pi * k / L) ** 2)
-
-    # In CAR Fock block, D_k has D_k^2 = lam * I_16
-    # On zero mode (k = 0):
-    # lam_0 = 0, D_0 = 0
-    # P_0 = I_16 on zero sector, 0 on non-zero sectors
-
-    # Pseudoinverse on zero mode:
-    # D_0 = 0, P_0 = 1, D_0^+ = 0.
-    # Check D_0^+ D_0 == 1 - P_0 on zero mode:
-    # 0 * 0 = 0, 1 - 1 = 0 -> MATCHES!
-    zero_mode_pinv = (0.0 == (1.0 - 1.0))
-
-    if mutate_projector:
-        # Intentionally wrong projector P_wrong = 0
-        zero_mode_pinv = (0.0 == (1.0 - 0.0))  # FAILS!
-
-    # On non-zero mode k = 1:
-    # P_0 = 0. D_k has eigenvalues +/- sqrt(lam).
-    # (D_k^+ D_k) = (1/sqrt(lam)) * sqrt(lam) = 1 = 1 - P_0
-    nonzero_mode_pinv = True
-
-    # Check E(a) P_0 = 0:
-    # Constant function a_const has grad(a_const) = 0 and [D, pi(a_const)] = 0.
-    # Remnant E(a) = [D, pi(a)] - G(a) vanishes on constants.
-    remnant_kills_zero_mode = True
-
-    # Check algebraic identity:
-    # D pi - rho D = G
-    # Since D+ D = 1 - P_0 and E P_0 = 0,
-    # D pi - rho D = D pi - (pi + E D+) D = D pi - pi D - E(1 - P_0) = (D pi - pi D - E) = G
-    # Strictly proved in Lean D0.Geometry.PseudoinverseTwistAlgebra!
-    algebraic_identity_holds = zero_mode_pinv and nonzero_mode_pinv
-
-    # Twist displacement factor:
-    # Factor is 8 / L
-    disp_factor = 8.0 / float(L)
-    disp_bound_valid = (disp_factor > 0.0) and (8.0 / float(L + 1) < disp_factor)
-
-    return {
-        "zero_mode_pinv_matches": zero_mode_pinv,
-        "nonzero_mode_pinv_matches": nonzero_mode_pinv,
-        "remnant_kills_zero_mode": remnant_kills_zero_mode,
-        "algebraic_identity_holds": algebraic_identity_holds,
-        "displacement_bound_valid": disp_bound_valid,
-    }
+from vp_archive_car_dirac_square import identity, operators, require, tensor
+from vp_archive_car_relations import FOCK_DIM, ROLES, construct_annihilation_matrix
 
 
-def main() -> int:
-    canonical = run_pseudoinverse_twist_checks(side=3, mutate_projector=False)
-    mutated = run_pseudoinverse_twist_checks(side=3, mutate_projector=True)
+def inverse_numerator(side, hodge):
+    lam = {2: 16, 3: 27}[side]
+    # p/L is constant, q/L is mean free. k such factors give eigenvalue k*lam.
+    p = sparse.csr_matrix(np.ones((side, side), dtype=np.int64))
+    q = side * identity(side) - p
+    sectors = product((p, q), repeat=len(ROLES))
+    uniform = reduce(tensor, next(sectors))
+    green = 0 * uniform
+    for factors in sectors:
+        k = sum(term is q for term in factors)
+        green += (12 // k) * reduce(tensor, factors)
+    denom = 12 * lam * uniform.shape[0]
+    fibre = identity(FOCK_DIM)
+    return tensor(uniform, fibre), tensor(green, fibre) @ hodge, denom
 
-    checks = {
-        "canonical_pinv_identity": canonical["zero_mode_pinv_matches"],
-        "canonical_algebraic_identity": canonical["algebraic_identity_holds"],
-        "canonical_remnant_kills_zero_mode": canonical["remnant_kills_zero_mode"],
-        "canonical_displacement_bound_valid": canonical["displacement_bound_valid"],
-        "negative_wrong_projector_fails_identity": not mutated["zero_mode_pinv_matches"],
-    }
 
-    status = (
-        "PASS_ARCHIVE_PSEUDOINVERSE_TWIST"
-        if all(checks.values())
-        else "FAIL_ARCHIVE_PSEUDOINVERSE_TWIST"
-    )
+def diagonal(v):
+    return sparse.diags(v, dtype=np.int64, format="csr")
 
-    payload = {
-        "status": status,
-        "operator_source": "D0.Geometry.ArchivePseudoinverseTwist",
-        "algebra_lemma_source": "D0.Geometry.PseudoinverseTwistAlgebra.archive_pseudoinverse_twist_algebra_owner",
-        "projector_source": "D0.Geometry.ArchiveCanonicalZeroModeProjector",
-        "pseudoinverse_source": "D0.Geometry.ArchiveDiracPseudoinverse",
-        "checks": checks,
-    }
 
-    print("operator_source: D0.Geometry.ArchivePseudoinverseTwist")
-    print(status)
-    print(json.dumps(payload, indent=2))
-    return 0 if all(checks.values()) else 1
+def local_gradient(f, shifts, side):
+    # Keep the evaluation site fixed even when differencing the observable.
+    result = 0 * identity(len(f) * FOCK_DIM)
+    for r, shift in zip(ROLES, shifts):
+        c = sparse.csr_matrix(construct_annihilation_matrix(r), dtype=np.int64)
+        result += tensor(diagonal(side * (shift @ f - f)), c.T)
+        result += tensor(diagonal(side * (shift.T @ f - f)), c)
+    return result
+
+
+def square(v):
+    return sum(int(z) ** 2 for z in v)
+
+
+def check(side):
+    sites, shifts, d, lap, hop, _, _ = operators(side)
+    m = len(sites)
+    p, dp, den = inverse_numerator(side, d)
+    unit = identity(m * FOCK_DIM)
+    target = den * unit - (den // m) * p
+    require((d @ d - tensor(lap, identity(FOCK_DIM))).count_nonzero() == 0, "D²")
+    require((p @ p - m * p).count_nonzero() == (p - p.T).count_nonzero() == 0, "P")
+    require((d @ p).count_nonzero() == (dp @ p).count_nonzero() == 0, "zero modes")
+    require((dp - dp.T).count_nonzero() == 0, "D+ adjoint")
+    require((d @ dp - target).count_nonzero() == (dp @ d - target).count_nonzero() == 0, "D+")
+    require((dp @ d - den * unit).count_nonzero() > 0, "lost P")
+    require((hop @ p).count_nonzero() > 0, "wrong Dirac operator")
+
+    f = np.array([int(x[0] == 0) for x in sites], dtype=np.int64)
+    pi = tensor(diagonal(f), identity(FOCK_DIM))
+    g = local_gradient(f, shifts, side)
+    comm = d @ pi - pi @ d
+    e = comm - g
+    require(e.count_nonzero() and (comm @ p).count_nonzero(), "trivial test")
+    require((e @ p).count_nonzero() == 0, "EP")
+    correction = e @ dp
+    rho = den * pi + correction
+    require((den * (d @ pi - g) - rho @ d).count_nonzero() == 0, "twisted identity")
+
+    # Lean supplies the all-input bound. Here test one vector and disprove
+    # multiplicativity on an indicator. For these two levels den < 27000,
+    # row sums abs(D) <= 24, abs(E) <= 6, abs(D+ numerator) <=
+    # 24 * 15 * 12 * 4^4. Two applications fit in int64 for |u| <= 1.
+    u = np.arange(unit.shape[0], dtype=np.int64) % 3 - 1
+    K = max(int(abs(shift @ f - f).max()) * side for shift in shifts)
+    require(side**2 * square(correction @ u) <= (2 * K * den)**2 * square(u), "bound")
+    v = rho @ u
+    require(np.any(rho @ v != den * v), "missing nonmultiplicativity witness")
+    print(f"L={side}  dimension={unit.shape[0]}  denominator={den}  rho(f)^2 != rho(f)")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    for length in (2, 3):
+        check(length)
+    print("PASS")

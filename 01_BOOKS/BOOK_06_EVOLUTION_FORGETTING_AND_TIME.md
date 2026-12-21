@@ -1875,3 +1875,23 @@ $$
 This measures the part of $DJ$ outside the retained space (`D0-REFINEMENT-EXTRINSIC-CURVATURE-001`). On the unscaled oriented cycle take $D=\partial+\partial^\top$ on vertices and edges. The last edge sees equal endpoint values. For coarse edge amplitudes $e$, the two copies of vertex zero receive $-e_0$ and $e_{L-1}$. Their discarded difference has amplitude $(e_0+e_{L-1})/\sqrt2$. The Gram matrix is the projector on this unit row.
 
 Its rank and trace are one. For a sum of four such terms, each tensored with three identities of size $2L$, the trace is $4(2L)^3$ and the mean diagonal is $2/L$. [Lean](../03_FORMALIZATION/D0/Geometry/ArchiveExtrinsicRGCurvature.lean) proves the compression identity, the rank and the product calculation. [Exact finite checks](../04_CERTIFICATES/vp_archive_graded_rg_extrinsic_curvature.py) construct the cycle projector (`D0-ARCHIVE-1D-RG-EXTRINSIC-CURVATURE-001`). Identifying the four-term sum with a physical curvature still needs a derivation.
+
+### Which operators act on the 16 labels?
+
+Each site carries four binary occupations. [Permuting roles](../03_FORMALIZATION/D0/Geometry/RoleFockPermutation.lean) acts on these labels with the sign of the induced permutation of occupied roles. Omitting the sign already fails for a transposition. If the **full** matrix algebra on the labels acts unitally in characteristic zero, the dimension is a multiple of 16. Indeed the [diagonal matrix units](../03_FORMALIZATION/D0/Geometry/ArchiveCARAssociativeEnvelope.lean) have equal traces by cyclicity, and their sum is the identity. This argument requires the full algebra. It says nothing about minimality for the four Clifford generators alone.
+
+Keeping only vertices and oriented edges changes the answer. Put $m=L^4$. The incidence map $B$ from $m$ vertices to $4m$ edges kills exactly the constants, so $B$ and $B^\top$ have rank $m-1$. The [truncated operator](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeDiracZeroModePollutionNoGo.lean) sends $(u,v)$ to $(B^\top v,Bu)$. Its nullity is $5m-2(m-1)=3m+2$, already 50 at $L=2$.
+
+### How close is the corrected multiplier?
+
+Use the full real $D=D_H$ with counting measure. Let $P$ [average each label](../03_FORMALIZATION/D0/Geometry/ArchiveCanonicalZeroModeProjector.lean) over the sites. On constants $D+P$ is the identity. On their orthogonal complement it is invertible. Hence the [pseudoinverse](../03_FORMALIZATION/D0/Geometry/ArchiveDiracPseudoinverse.lean) $D^+=(D+P)^{-1}-P$ satisfies $D^+D=DD^+=I-P$.
+
+Write $\pi(f)$ for multiplication by a real site function. In $[D,\pi(f)]u$ each shift $x\mapsto y$ contributes a signed $L(f(y)-f(x))u(y,t)$, where $t$ flips the occupation of that role. Define $G(f)u$ by evaluating $u(x,t)$ instead. The [remainder](../03_FORMALIZATION/D0/Geometry/ArchivePseudoinverseTwist.lean) $E=[D,\pi(f)]-G(f)$ then vanishes on constants. Thus
+
+$$
+\rho(f)=\pi(f)+ED^+,\qquad D\pi(f)-\rho(f)D=G(f)+EP=G(f).
+$$
+
+Let $K$ bound $L|f(y)-f(x)|$ on every edge. Cauchy–Schwarz on the four terms per row and the energy identity for $D^2$ give $L^2\|Eu\|_2^2\le 4K^2\|Du\|_2^2$. Substitute $D^+u$ to get $\|\rho(f)-\pi(f)\|_{2\to2}\le 2K/L$. This tends to zero for uniformly bounded $K$.
+
+The identity does **not** imply multiplicativity. For $f=1_{\{x_A=0\}}$, [integer matrix products](../04_CERTIFICATES/vp_archive_pseudoinverse_twist.py) give $\rho(f)^2\ne\rho(f)$ at $L=2,3$, although $f^2=f$. See `D0-ARCHIVE-PSEUDOINVERSE-TWIST-OWNER-001` and `D0-ARCHIVE-TWIST-DISPLACEMENT-BOUND-001` for the scope of the two positive results.
