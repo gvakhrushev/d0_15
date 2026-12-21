@@ -1,4 +1,4 @@
-"""Finite checks for §§29–56, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–57, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1241,7 +1241,7 @@ def occupied_cut(add, mul, scale, zero, one, a, p):
     check(prod(W, V))
     check(plus(U, prod(W, V)))
     print("One occupied cut direction: exact derivative identity and two separate budget failures")
-
+    clock_cut_scale(add, mul, scale, zero, one, a, p, adj, prod, plus, coeff, tr, norm, sub, J, E, V, rho)
     # §51. Use one mixed input on the occupied pair, and one final flag.
     sigma = prod(U, rho, adj(U))
     dephased = plus(prod(P, sigma, P), prod(Q, sigma, Q))
@@ -1713,6 +1713,66 @@ def scene_input_scale(traces, add, mul, scale, zero, one, p):
         assert carried == mul(q0, p)
 
 
+def clock_cut_scale(add, mul, scale, zero, one, a, p, adj, prod, plus, coeff, tr, norm, sub, J, E, V, rho):
+    # Same active and archive embeddings as §48. No unitarity in F or dF.
+    I = prod(adj(J), J)
+    P, Q = prod(J, adj(J)), prod(E, adj(E))
+    minus, ap, pp = scale(-1, one), mul(a, p), mul(p, p)
+    inv = add(one, p)
+    stretch = ((a, zero), (zero, mul(a, inv)))
+    assert mul(inv, p) == one and norm(stretch, rho) == one
+    assert prod(adj(stretch), stretch) != I
+    # Control with overlapping columns, scaled by 1/(a+p).
+    bad = mul(add(a, scale(-1, p)), mul(inv, mul(inv, inv)))
+    assert mul(bad, add(a, p)) == one and mul(bad, bad) != one
+
+    def check(scales, twist=I, flat=False, overlap=False):
+        # z=2^-20. Clear the common denominator of all resolvents before squaring.
+        h = [mul(x, x) for x in scales]
+        den = [add(scale(2**20, one), scale(-1, mul(pp, g))) for g in h]
+        other = [mul(den[i-1], mul(den[i-2], den[i-3])) for i in BITS]
+        u = [mul(g, f) for g, f in zip(h, other)]
+        cuts, ticks, errors = [], [], []
+        K = rho
+        for t, s in enumerate(scales):
+            R = V if t % 2 == 0 else adj(V)
+            X = twist if t == 0 else I
+            assert norm(X, K) == one
+            U = prod(plus(coeff(a, J), coeff(p, E)), R)
+            W = prod(plus(coeff(p if overlap else scale(-1, p), J), coeff(a, E)), R, X)
+            assert norm(U, K) == norm(W, K) == one
+            assert (prod(adj(U), W) == coeff(zero, I)) == (not overlap)
+            ticks.append(coeff(s, plus(prod(U, adj(J)), prod(W, adj(E)))))
+            H = prod(E, K, adj(J))
+            cuts.append(coeff(one if flat else u[t-1], plus(H, adj(H))))
+            errors.append(norm(sub(X, I), K))
+            K = prod(R, K, adj(R))
+        assert K == rho
+        lhs, rhs = zero, zero
+        for t, T in enumerate(ticks):
+            def f(l, q, r):
+                return prod(l, adj(T), q, T, r)
+            assert f(P, Q, P) == coeff(mul(pp, h[t]), P)
+            d, e = cuts[t], cuts[(t+1) % 4]
+            df = sub(plus(f(d, Q, P), f(P, Q, d)), f(P, e, P))
+            assert tr(prod(Q, df, Q)) == zero
+            lhs = add(lhs, mul(other[t], tr(df)))
+            delta = add(u[t], mul(minus, u[t-1]))
+            rhs = add(rhs, mul(delta, delta), mul(mul(u[t-1], u[t]), errors[t]))
+        if flat:
+            assert lhs == zero and rhs != zero
+        else:
+            assert lhs == mul(mul(minus, ap), rhs)
+        return lhs
+
+    base = [one]*4
+    fees = [one, p, inv, one]
+    assert check(base) == check(fees, flat=True) == zero
+    assert check(fees) != zero and check(base, coeff(minus, I)) != zero
+    assert check(fees, stretch) != zero
+    assert check([bad]*4, overlap=True) == zero
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1744,6 +1804,7 @@ if __name__ == "__main__":
     occupied_answers(*ring)
     read_only_on_no(*ring)
     print("Active invoices: unequal scene degrees detect each offset even at unchanged joint weight")
+    print("One cut slope separates balanced fees and archive twists; fixed-angle and overlap controls verified")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
