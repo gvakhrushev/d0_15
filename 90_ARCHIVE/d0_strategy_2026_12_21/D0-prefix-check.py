@@ -1,4 +1,4 @@
-"""Finite checks for §§29–53, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–54, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1568,6 +1568,66 @@ def retained_prefix_scale(add, mul, scale, zero, one, a, p):
     print("A retained first port fixes Z2=1; fee and unrecorded controls separate p+p^4 and p^6")
 
 
+def occupied_answers(add, mul, scale, zero, one, a, p):
+    """Two distinct initial ports, in contrast to an active start for both."""
+    def adj(x):
+        return tuple(zip(*x))
+
+    def dot(A, *args):
+        for B in args:
+            assert len(A[0]) == len(B)
+            A = tuple(tuple(add(*(mul(x, y) for x, y in zip(row, col)))
+                            for col in adj(B)) for row in A)
+        return A
+
+    def times(c, M):
+        return tuple(tuple(mul(c, x) for x in row) for row in M)
+
+    def blocks(A, B, C, D):
+        return tuple(l+r for l, r in zip(A+C, B+D))
+
+    def mass(F, rho):
+        return add(*(row[i] for i, row in enumerate(dot(F, rho, adj(F)))))
+
+    pp = mul(p, p)
+    p3 = mul(p, pp)
+    q0, q1 = mul(p3, p3), scale(4, p3)
+    I = ((one, zero), (zero, one))
+    Z = times(zero, I)
+    X, G = I[::-1], ((a, scale(-1, p)), (p, a))
+    P = blocks(I, Z, Z, Z)
+    Q = blocks(Z, Z, Z, I)
+    rho = ((p, zero), (zero, pp))
+    no, yes = times(q0, rho), times(q1, rho)
+    # This extra S has unit mean squared norm on rho but is not an isometry.
+    inv_a = add(a, mul(a, p))
+    stretch = ((a, zero), (zero, inv_a))
+    assert mul(a, inv_a) == one and dot(adj(stretch), stretch) != I
+    V1, V2 = X, G
+    assert dot(V1, V2) != dot(V2, V1)
+    t2 = blocks(times(a, V2), times(p, V2), times(p, V2), times(scale(-1, a), V2))
+    assert dot(adj(t2), t2) == blocks(I, Z, Z, I)
+    for S in (V1, V2, stretch):
+        left = times(a, V1)+times(p, V1)
+        right = times(scale(-1, p), S)+times(a, S)
+        assert dot(adj(left), right) == Z
+        assert mass(left, no) == q0 and mass(right, yes) == q1
+        assert dot(Q, t2, left) == Z+Z and dot(P, t2, right) == Z+Z
+        assert dot(t2, left) == dot(V2, V1)+Z
+        assert dot(t2, right) == Z+times(scale(-1, one), dot(V2, S))
+        assert mass(dot(t2, left), no) == q0 and mass(dot(t2, right), yes) == q1
+    # Full result for a single arm. A postselected counterexample loses q1 of all mass.
+    sign = ((one, zero), (zero, scale(-1, one)))
+    assert dot(G, sign, G) == sign
+    assert mul(dot(G, G)[1][0], dot(G, G)[1][0]) == q1
+    first = ((a, p), (p, a))
+    last = ((a, scale(-1, p)), (p, scale(-1, a)))
+    assert dot(adj(first), first)[0][1] == scale(2, mul(a, p)) != zero
+    assert dot(last, first) == times(p3, sign)
+    assert mass(dot(last, first), ((q0, zero), (zero, q1))) == q0
+    print("Occupied old ports: exact echo preserves the old yes; normalized-only echo leaves p^6")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1596,6 +1656,7 @@ if __name__ == "__main__":
     delay_response(*ring)
     registered_answer(*ring)
     retained_prefix_scale(*ring)
+    occupied_answers(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
