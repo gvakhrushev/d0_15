@@ -477,7 +477,7 @@ $$
 M=D^{-1/2}AD^{-1/2},\qquad \rho(M)=1 .
 $$
 
-Indeed $M$ is similar to the stochastic matrix $D^{-1}A$, whose infinity norm is one and which fixes the constant vector. Symmetry gives $\|M\|_2=1$. A general action operator requires its own stability bound.
+Indeed $M$ is similar to the stochastic matrix $D^{-1}A$, which fixes the constant vector and has infinity norm one. Symmetry gives $\|M\|_2=1$. For [the paid return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1356-L1408) this argument would require a map establishing $\rho(T)=1$ on the same clock. Rescaling $T$ first can erase the very cost factor under investigation.
 
 For a route $\gamma$ and an isometry
 

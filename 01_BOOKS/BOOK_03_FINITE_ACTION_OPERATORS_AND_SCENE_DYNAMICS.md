@@ -171,7 +171,7 @@ S(\gamma):=\sum_{e\in\gamma}\operatorname{Cost}(e)\;-\;\sum_{v\in\gamma}\operato
 
 Use the same clock for both sums. Include generation and retention of memory, settings, failed attempts and comparison. On joining two open histories with both endpoints included, charge the shared visit once. A binary choice need not yield one new readable bit.
 
-M1 excludes an obligatory external catalogue [^b03-19] [^b03-20]. It leaves room for internally computed coefficients. Derive both the unit and any relative multiplier from the execution. The 359-edge count by itself gives no cost per operation.
+M1 excludes an obligatory external catalogue [^b03-19] [^b03-20]. Internal coefficients remain possible. For example, let $r(u)$ flag equality of the recorded state with the start. The transition cost $3\mathbf1_{u\ne v}+r(v)-r(u)$ preserves every closed bill by telescoping. A step away costs 2 and any return costs at least 4. [The proof](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean) works with both comparison lines from Book 00. To equate forward and return prices, justify the intermediate record, reserve and payment rule. The 359-edge count gives no cost per operation.
 
 With equal prior weights a most probable individual history minimizes $S$ [^b03-21] [^b03-22]. A macrostate can win by multiplicity. Actual selection, an interior differentiable extremum and stationarity of all field variables each require further arguments.
 

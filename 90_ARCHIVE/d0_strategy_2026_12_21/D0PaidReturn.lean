@@ -1,0 +1,153 @@
+import D0.Foundation.EndogenousActionQuantum
+
+/-!
+A boundary for the second line, §§60–62. This file uses the existing verification
+and action interfaces. An admissible abstract charge is not a physical admission
+of that charge in Book III. No choice of detectors or dynamics is added to D0.
+-/
+
+namespace D0PaidReturn
+
+open D0.Foundation.VerifiabilityNecessity
+open D0.Foundation.EndogenousActionQuantum
+
+variable {P : VerificationProtocol}
+
+/-- A property of a record, shared by all lines. -/
+def held (P : VerificationProtocol) (r : P.Record → Bool) (x : P.State) : ℝ :=
+  if r (P.record x) then 1 else 0
+
+/-- Ordinary transitions cost three, plus the change of a zero/one reserve. -/
+def pay (P : VerificationProtocol) (r : P.Record → Bool) : ActionProtocol P where
+  action x y := (if x = y then 0 else 3) + held P r y - held P r x
+  action_refl := by intro x; simp
+  action_nontrivial := by
+    intro x y h
+    simp only [if_neg h, held]
+    split_ifs <;> norm_num
+
+/-- The list consists of the intermediate states, so the empty list is one edge. -/
+noncomputable def bill (A : ActionProtocol P) : List P.State → P.State → P.State → ℝ
+  | [], x, y => A.action x y
+  | z :: rest, x, y => A.action x z + bill A rest z y
+
+theorem endpoints (r : P.Record → Bool) (via : List P.State) (x y : P.State) :
+    bill (pay P r) via x y =
+      bill (pay P (fun _ => false)) via x y + held P r y - held P r x := by
+  induction via generalizing x with
+  | nil => simp [bill, pay, held]
+  | cons z rest ih =>
+    rw [bill, bill, ih z]
+    simp only [pay, held, Bool.false_eq_true, if_false]
+    ring
+
+theorem closed_bill (r : P.Record → Bool) (via : List P.State) (x : P.State) :
+    bill (pay P r) via x x = bill (pay P (fun _ => false)) via x x := by
+  rw [endpoints]
+  ring
+
+/-- Even arbitrary detours cannot reduce the direct charge. -/
+theorem no_cheaper_route (r : P.Record → Bool) (via : List P.State) (x y : P.State) :
+    (pay P r).action x y ≤ bill (pay P r) via x y := by
+  induction via generalizing x with
+  | nil => exact le_rfl
+  | cons z rest ih =>
+    rw [bill]
+    refine le_trans ?_ (add_le_add_right (ih z) _)
+    change (pay P r).action x y ≤ (pay P r).action x z + (pay P r).action z y
+    simp only [pay]
+    by_cases hx : x = z
+    · subst z; simp
+    by_cases hy : z = y
+    · subst z; simp
+    simp only [if_neg hx, if_neg hy]
+    split <;> linarith
+
+/-- Restore a tested property, even if the history now has a new receipt
+and the final state is different. -/
+theorem return_with_receipt (r : P.Record → Bool) {x y z : P.State}
+    (hx : r (P.record x) = true) (hy : r (P.record y) = false)
+    (hz : r (P.record z) = true) :
+    (pay P r).action x y = 2 ∧ (pay P r).action y z = 4 ∧
+      (∀ via, 4 ≤ bill (pay P r) via y z) ∧
+      ∀ via, bill (pay P r) via x z = bill (pay P (fun _ => false)) via x z := by
+  have xy : x ≠ y := by intro h; subst y; simp [hx] at hy
+  have yz : y ≠ z := by intro h; subst z; simp [hy] at hz
+  have back : (pay P r).action y z = 4 := by norm_num [pay, held, hy, hz, yz]
+  refine ⟨?_, back, fun via => back ▸ no_cheaper_route r via y z, ?_⟩
+  · norm_num [pay, held, hx, hy, xy]
+  · intro via
+    rw [endpoints]
+    simp [held, hx, hz]
+
+/-- Use the old record itself as the reference. The chosen line and catalogue
+disappear from the answer on every actual record. -/
+def oldMark (P : VerificationProtocol) (l : P.Line) (c : P.Catalogue) (x : P.State) :
+    P.Record → Bool := fun w => !(P.compare l c (P.record x) w)
+
+theorem oldMark_iff (V : VerificationContract P) (l : P.Line) (c : P.Catalogue) (x z : P.State) :
+    oldMark P l c x (P.record z) = true ↔ x = z := by
+  simp [oldMark, V.correct]
+
+/-- The same record and two correct lines. For the price computed using either
+line, all closed bills agree with the flat price. EVERY different destination
+costs two to reach from the old reference, and at least four to return from. -/
+theorem two_lines_with_surcharge (V : VerificationContract P) (x : P.State) :
+    ∃ (l₀ l₁ : P.Line) (c : P.Catalogue) (A : ActionProtocol P),
+      l₀ ≠ l₁ ∧ A = pay P (oldMark P l₀ c x) ∧
+      (∀ l d z, oldMark P l d x (P.record z) = oldMark P l₀ c x (P.record z)) ∧
+      (∀ z w, verificationLineOutcome P l₀ c z w = verificationLineOutcome P l₁ c z w) ∧
+      (∀ via z, bill A via z z = bill (pay P (fun _ => false)) via z z) ∧
+      (∃ y, P.record x ≠ P.record y) ∧
+      ∀ y, x ≠ y → A.action x y = 2 ∧ A.action y x = 4 ∧
+        ∀ via, A.action x y + 2 ≤ bill A via y x := by
+  obtain ⟨l₀, l₁, h⟩ := V.line_nontrivial.exists_pair_ne
+  obtain ⟨c⟩ := V.catalogue_nonempty
+  let r := oldMark P l₀ c x
+  refine ⟨l₀, l₁, c, pay P r, h, rfl, ?_, ?_, closed_bill r, ?_, ?_⟩
+  · intro l d z
+    simp only [oldMark, V.correct]
+  · intro z w
+    rw [verificationLineOutcome_eq V l₀ l₁]
+  · letI := V.state_nontrivial
+    obtain ⟨y, hy⟩ := exists_ne x
+    exact ⟨y, (record_injective V).ne (Ne.symm hy)⟩
+  · intro y xy
+    have fee : (pay P r).action x y = 2 := by
+      norm_num [pay, held, r, oldMark, V.correct, xy]
+    have back : (pay P r).action y x = 4 := by
+      norm_num [pay, held, r, oldMark, V.correct, Ne.symm xy, xy]
+    refine ⟨fee, back, fun via => ?_⟩
+    have route := no_cheaper_route r via y x
+    linarith
+
+/-- The extra observable in §61. The two occurrences of b are the same
+relative gain of the lines. The middle odds must be obtained before the return. -/
+theorem no_surcharge_iff {p c back info b o₀ o₁ o₂ : ℝ}
+    (hp : 0 < p) (hp' : p < 1) (h₀ : 0 < o₀) (h₂ : 0 < o₂)
+    (first : o₁ * p ^ (2 * back - info) = b * o₀ * p ^ (2 * c - info))
+    (last : o₂ * p ^ (2 * c - info) = b * o₁ * p ^ (2 * back - info)) :
+    o₁ ^ 2 ≤ o₀ * o₂ ↔ back ≤ c := by
+  let f := p ^ (2 * c - info)
+  let r := p ^ (2 * back - info)
+  have pf : 0 < f := Real.rpow_pos_of_pos hp _
+  have pr : 0 < r := Real.rpow_pos_of_pos hp _
+  change o₁ * r = b * o₀ * f at first
+  change o₂ * f = b * o₁ * r at last
+  have cross : o₁ ^ 2 * r ^ 2 = o₀ * o₂ * f ^ 2 := by
+    calc
+      _ = (o₁ * r) * (o₁ * r) := by ring
+      _ = (b * o₀ * f) * (o₁ * r) := by rw [first]
+      _ = o₀ * f * (b * o₁ * r) := by ring
+      _ = o₀ * o₂ * f ^ 2 := by rw [← last]; ring
+  rw [← mul_le_mul_iff_left₀ (show 0 < r ^ 2 by positivity), cross,
+      mul_le_mul_iff_right₀ (mul_pos h₀ h₂), sq_le_sq₀ pf.le pr.le]
+  unfold f r
+  rw [(Real.strictAnti_rpow_of_base_lt_one hp hp').le_iff_ge]
+  constructor <;> intro h <;> linarith
+
+#print axioms return_with_receipt
+#print axioms two_lines_with_surcharge
+#print axioms no_surcharge_iff
+
+end D0PaidReturn

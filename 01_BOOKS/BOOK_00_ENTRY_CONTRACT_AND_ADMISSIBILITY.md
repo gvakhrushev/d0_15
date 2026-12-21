@@ -301,9 +301,9 @@ From these inputs the Lean file proves the following.
 - `alternative_burden` applies within this definition. `killing_test_does_not_fix_line_card` and `killing_test_does_not_fix_record_card` exhibit different implementations.
 
 [EndogenousActionQuantum](../03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean) (`D0-ENDOGENOUS-ACTION-QUANTUM-001`) adds `ActionProtocol`.
-- `endogenous_action_quantum_minimal` uses the unit lower bound in `action_nontrivial`. The protocol allows cost profiles unrelated by rescaling.
+- `endogenous_action_quantum_minimal` uses the unit floor in `action_nontrivial`. Every cost profile above it is allowed, with arbitrary nonnegative excess on each ordered pair of distinct states.
 - `subquantum_collapse` says a threshold detector returns false for `0 < s < 1`. It does not identify the underlying transition with the identity.
-- `relative_action_scale_invariant` preserves ratios under common positive rescaling. Book 03 still needs the physical price of the executed history.
+- `relative_action_scale_invariant` preserves ratios under common positive rescaling. It leaves the return price open. Even two agreeing lines can admit a forward cost of 2 and a least return cost of 4 with all closed bills unchanged. See [the counterexample](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L120) and Book 03 §03.3.0a.
 
 ## 00.4 Condensed/profinite placement
 
