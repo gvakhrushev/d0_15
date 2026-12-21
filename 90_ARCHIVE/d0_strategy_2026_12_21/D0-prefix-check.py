@@ -2247,6 +2247,7 @@ def terminal_price(traces, W, exact_gt, add, mul, scale, zero, one, a, p):
                 column = add(column, scale(v, powers[k]))
             assert column == mul((x, y)[j >> 4], W[j % 16][src])
 
+    parity_on_subspace(table, powers, exact_gt, add, mul, scale, zero, one, a, p)
     def check(weights):
         total = add(*weights)
         assert exact_gt(total, 10**14)
@@ -2284,6 +2285,39 @@ def terminal_price(traces, W, exact_gt, add, mul, scale, zero, one, a, p):
     # Final parity fixes f from ceil((76+f)/2), with f medium flips.
     check([add(*(scale(comb(steps, f)**2, mul(powers[steps+f], powers[steps+f]))
                  for f in range(q, steps+1, 2))) for q in (0, 1)])
+
+
+def parity_on_subspace(table, powers, exact_gt, add, mul, scale, zero, one, a, p):
+    # Difference of the two parity sums, with each initial and final frame.
+    V = [[zero]*16 for _ in range(32)]
+    for i, paths in enumerate(table):
+        for j, s, k, v in paths:
+            V[j][i] = add(V[j][i], scale((-1)**s*v, powers[k]))
+    A = B = one
+    for _ in range(76):
+        A = mul(A, add(a, p))
+        B = mul(B, add(a, scale(-1, p)))
+    for j in range(16):
+        sign = (-1)**bin(j).count("1")
+        for i in range(16):
+            assert mul(add(A, B), V[j+16][i]) == scale(sign, mul(add(A, scale(-1, B)), V[j][i]))
+
+    # Keep the complete 4-dimensional input with both work bits prepared.
+    Y = [[add(*(mul(row[4*i+b], powers[2+bin(b).count("1")]) for b in range(4)))
+          for i in range(4)] for row in V]
+    def gram(i, j):
+        return add(scale(-1000 if i == j else 0, one),
+                   *(mul(row[i], row[j]) for row in Y))
+
+    def det(mat):
+        if not mat:
+            return one
+        return add(*(scale((-1)**j, mul(v, det([r[:j]+r[j+1:] for r in mat[1:]])))
+                     for j, v in enumerate(mat[0])))
+
+    for n in range(1, 5):
+        minor = [[gram(i, j) for j in range(n)] for i in range(n)]
+        assert exact_gt(det(minor), 0)
 
 
 if __name__ == "__main__":
@@ -2327,6 +2361,7 @@ if __name__ == "__main__":
     print("Two old changes: 75 then 76 stages, every discounted work flip shares its unit with the pair")
     print("First two ticks: exact retained pair counts can move output odds by at least 1/2")
     print("76 ticks: price parity alone moves the active fraction from 0.8700999... to 1/2 within 1e-15")
+    print("Parity tag: exact response loss on the full prepared subspace, active fraction below 0.50037")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
