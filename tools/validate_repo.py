@@ -12,6 +12,7 @@ import book_markdown_audit
 import lint_claim_strength
 import registry_views
 from research_claims import route_reviews
+from research_graph import read_relations
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--refresh", action="store_true",
@@ -79,8 +80,9 @@ alias_ids={r['legacy_id'].strip() for r in aliases}
 
 try:
     route_reviews(REG, claim_ids)
+    read_relations(REG, claim_ids)
 except (ValueError, OSError, TypeError, KeyError) as error:
-    err(f'forcing_routes.json: {error}')
+    err(f'claim links: {error}')
 
 # Registry notes describe current scope, not development-session history.
 process_note_re = re.compile(

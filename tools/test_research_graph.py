@@ -74,6 +74,28 @@ class ResearchGraphTests(unittest.TestCase):
         self.assertIn("[1] G", text)
         self.assertEqual(graph(self.root, "A", 0, None)["edges"], [])
 
+    def test_comparisons_do_not_create_shortcuts(self):
+        path = self.root / "02_REGISTRY/presupposition_edges.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["source"] = "original"
+        data["comparisons"] = [dict(claim="A", related="D", evidence="Shared notation", source_line=91)]
+        path.write_text(json.dumps(data), encoding="utf-8")
+        direct = graph(self.root, "A", 1, "D")
+        self.assertEqual(direct["path"], ["A", "B", "D"])
+        self.assertIn("Shared notation [old L91]", render_graph(direct, 1))
+        reverse = graph(self.root, "D", 1, "A")
+        self.assertEqual(reverse["path"], [])
+        self.assertIn("excluded from paths", render_graph(reverse, 1))
+        visible = graph(self.root, "A", 1, None)
+        self.assertNotIn("D", visible["nodes"])
+        self.assertIn("Shared notation", render_graph(visible, 1))
+        self.assertEqual(graph(self.root, "D", 0, None)["comparisons"], [])
+        for other in ("B", "bad"):
+            data["comparisons"][0]["related"] = other
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                graph(self.root, "A", 1, None)
+
     def test_bad_inputs(self):
         for args in (("not-real", 2, None), ("A", 2, "not-real"), ("A", -1, None)):
             with self.assertRaises(ValueError):

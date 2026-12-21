@@ -29,6 +29,25 @@ def _walk(links: dict, start: str, depth: int | None) -> dict:
     return seen
 
 
+def read_relations(reg: Path, claims) -> dict:
+    """Only the directed records may participate in paths."""
+    data = json.loads((reg / "presupposition_edges.json").read_text(encoding="utf-8"))
+    if not isinstance(data["edges"], list) or not isinstance(data.get("comparisons", []), list):
+        raise ValueError("expected lists of conceptual links and comparisons")
+    pairs = set()
+    for group, key in (("edges", "presupposes"), ("comparisons", "related")):
+        for item in data.get(group, []):
+            a, b = item["claim"], item[key]
+            if a not in claims or b not in claims:
+                raise ValueError(f"unregistered claim in {group} {a} → {b}")
+            if not isinstance(item["evidence"], str) or not item["evidence"].strip() or a == b:
+                raise ValueError(f"invalid {group} {a} → {b}")
+            if group == "comparisons" and frozenset((a, b)) in pairs:
+                raise ValueError(f"comparison also used for traversal {a} → {b}")
+            pairs.add(frozenset((a, b)))
+    return data
+
+
 def graph(root: Path, key: str, depth: int, target: str | None) -> dict:
     """Two bounded neighborhoods or one shortest directed path over the full registry."""
     if depth < 0:
@@ -40,17 +59,21 @@ def graph(root: Path, key: str, depth: int, target: str | None) -> dict:
             raise ValueError(f"unknown claim ID {name!r} in 02_REGISTRY/claims.csv")
     ownership = _read(reg / "book_ownership_index.csv", "claim_id")
     assumptions = _read(reg / "assumptions.csv", "assumption_id")
-    edges = json.loads((reg / "presupposition_edges.json").read_text(encoding="utf-8"))["edges"]
+    ledger = read_relations(reg, claims)
     forward, backward, evidence = defaultdict(set), defaultdict(set), defaultdict(list)
-    for edge in edges:
+    for edge in ledger["edges"]:
         a, b = edge["claim"], edge["presupposes"]
-        if a not in claims or b not in claims:
-            raise ValueError(f"unregistered claim in conceptual edge {a} → {b}")
         evidence[a, b].append(edge)
         forward[a].add(b)
         backward[b].add(a)
 
-    result = dict(scope=SCOPE, claim=key, target=target)
+    result = dict(scope=ledger.get("scope", SCOPE), claim=key, target=target,
+                  historical_source=ledger.get("source"), comparisons=[])
+    if target is not None or depth:
+        for pair in ledger.get("comparisons", []):
+            endpoints = (pair["claim"], pair["related"])
+            if key in endpoints and (target is None or (key != target and target in endpoints)):
+                result["comparisons"].append(pair)
     result["coverage"] = dict(registered=len(claims), linked=len(set(forward) | set(backward)),
                               has_links=key in forward or key in backward)
     ids = {key}
@@ -107,7 +130,7 @@ def render_graph(data: dict, limit: int) -> str:
     lines = [data["scope"], describe(key)]
     coverage = data["coverage"]
     if not coverage["has_links"]:
-        lines.append(f"No links recorded here. The graph covers {coverage['linked']} of "
+        lines.append(f"No directed links recorded here. The graph covers {coverage['linked']} of "
                      f"{coverage['registered']} registered IDs. Independence is undetermined.")
     if node.get("release_status"):
         lines.append("Registry status  " + node["release_status"])
@@ -119,6 +142,11 @@ def render_graph(data: dict, limit: int) -> str:
                          ("Assumption rows naming this claim", "related_assumption_ids")):
         if node[field] and (field == "assumption_ids" or set(node[field]) != set(node["assumption_ids"])):
             lines.append(label + "  " + ", ".join(node[field]))
+    def reason(row):
+        line = row.get("source_line")
+        suffix = f" [old L{line}]" if line else ""
+        return row["evidence"] + suffix
+
     if data["target"] is not None:
         path = data["path"]
         if not path:
@@ -126,14 +154,31 @@ def render_graph(data: dict, limit: int) -> str:
         else:
             lines.append(" → ".join(path))
             for edge in data["edges"]:
-                lines.append(f"  {edge['claim']} → {edge['presupposes']}  {edge['evidence']}")
+                lines.append(f"  {edge['claim']} → {edge['presupposes']}  {reason(edge)}")
     else:
+        evidence = defaultdict(list)
+        for item in data["edges"]:
+            evidence[item["claim"], item["presupposes"]].append(item)
         for label in ("prerequisites", "consumers"):
             rows = data[label]
             lines.append(f"{label.capitalize()} through depth {data['depth']} ({len(rows)})")
             for row in rows[:limit]:
                 via = f" via {row['via']}" if row["depth"] > 1 else ""
                 lines.append(f"  [{row['depth']}] {describe(row['id'])}{via}")
+                pair = row["via"], row["id"]
+                if label == "consumers":
+                    pair = pair[::-1]
+                lines.extend("      " + reason(e) for e in evidence[pair])
             if len(rows) > limit:
                 lines.append(f"  … {len(rows) - limit} more")
+    comparisons = data["comparisons"]
+    if comparisons:
+        lines.append(f"Comparisons excluded from paths ({len(comparisons)})")
+        for item in comparisons[:limit]:
+            other = item["related"] if key == item["claim"] else item["claim"]
+            lines.append(f"  {other}  {reason(item)}")
+        if len(comparisons) > limit:
+            lines.append(f"  … {len(comparisons) - limit} more")
+    if data["historical_source"] and (data["edges"] or comparisons):
+        lines.append("Historical evidence  " + data["historical_source"])
     return "\n".join(lines)
