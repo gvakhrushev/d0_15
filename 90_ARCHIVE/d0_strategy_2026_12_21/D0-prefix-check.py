@@ -1,4 +1,4 @@
-"""Finite checks for §§29–54, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–55, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1628,6 +1628,47 @@ def occupied_answers(add, mul, scale, zero, one, a, p):
     print("Occupied old ports: exact echo preserves the old yes; normalized-only echo leaves p^6")
 
 
+def read_only_on_no(add, mul, scale, zero, one, a, p):
+    # Rows h=0,1 of the old "no" are distinguished, the "yes" stays coherent.
+    pp = mul(p, p)
+    p3, ap = mul(p, pp), mul(a, p)
+    q0, q1 = mul(p3, p3), scale(4, p3)
+    p7 = mul(q0, p)
+
+    def dot(A, B):
+        return tuple(tuple(add(*(mul(x, y) for x, y in zip(row, col)))
+                           for col in zip(*B)) for row in A)
+
+    def norm(c):
+        return add(*(mul(x, x) for x in c))
+
+    G = ((a, scale(-1, p)), (p, a))
+    bad = ((a, scale(-1, p)), (p, scale(-1, a)))
+    assert dot(bad, G) == ((p3, scale(-2, ap)), (zero, scale(-1, one)))
+    assert dot(tuple(zip(*bad)), bad)[0][1] == scale(-2, ap)
+    for B in (G, bad):
+        columns = tuple(zip(*B))
+        assert [norm(c) for c in columns] == [one, one]
+        coherent = norm(tuple(zip(*dot(B, G)))[0])
+        no_p = mul(p7, norm(columns[0]))
+        no_q = mul(mul(q0, pp), norm(columns[1]))
+        yes = mul(q1, coherent)
+        assert no_p == p7 != zero and add(no_p, no_q) == q0
+        assert coherent == (one if B == G else q0)
+        for fee in (one, q0):
+            # Different prices on the control alone can conceal an equal loss.
+            h = mul(fee, no_p)
+            total = add(h, mul(fee, no_q), yes)
+            retained_h = (h == mul(p7, total))
+            retained_yes = (yes == mul(q1, total))
+            assert retained_h == retained_yes == (fee == coherent)
+            if retained_h and h == p7:
+                assert total == one and yes == q1
+            if retained_h and B == bad:
+                assert total == q0 and yes != q1 and h != p7
+    print("Only no is read at the first port: p^7 detects hidden loss unless the reference is recharged")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1657,6 +1698,7 @@ if __name__ == "__main__":
     registered_answer(*ring)
     retained_prefix_scale(*ring)
     occupied_answers(*ring)
+    read_only_on_no(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
