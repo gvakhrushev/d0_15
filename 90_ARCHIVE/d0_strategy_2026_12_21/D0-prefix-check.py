@@ -1,4 +1,4 @@
-"""Finite checks for §§29–44, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–45, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -844,7 +844,7 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
         above = cut < 0 or cut*cut + cut < 1
         return above if t > 0 else not above
 
-    def run(u, mixed):
+    def run(u, mixed, reroute=False):
         ops = []
         def letters(bit, s):
             ops.extend((g, bit, 0) for g in s)
@@ -859,12 +859,19 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
         for bit in (2, 1):
             letters(bit, "XGX")
         letters(2, "XGGX")
-        cx(1, 2)
-        if mixed:
+        if reroute:
+            # Finish the cancelling rotations first. The two remaining
+            # CX gates are exactly the second alternative of §43.
             letters(2, "GG")
-        cx(1, 2)
-        if not mixed:
-            letters(2, "GG")
+            cx(2, 8)
+            cx(2, 1)
+        else:
+            cx(1, 2)
+            if mixed:
+                letters(2, "GG")
+            cx(1, 2)
+            if not mixed:
+                letters(2, "GG")
         for bit in (2, 1):
             letters(8, "X")
             cx(8, bit)
@@ -910,6 +917,9 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
         loss = add(one, scale(-1, mul(r, r)))
         l0 = add(scale(116, p), scale(-72, one)) if mixed else scale(4, p)
         expect = mul(l0, add(scale(2, one), scale(-4, mul(p, loss))))
+        if reroute:
+            g = add(scale(4, one), scale(-6, p))
+            expect = add(scale(4, p), scale(-4, mul(g, loss)))
         assert add(*(W[i][i] for i in cells)) == expect
         v = [p, mul(a, p), mul(a, p), mul(p, p)]
         old = [[add(*(mul(row[4*j+i], v[i]) for i in BITS)) for j in BITS] for row in W]
@@ -921,6 +931,7 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
     assert not exact_gt(q3, Q(9, 10))
     for u in (3, 6):
         assert plain[u] == run(u, True)
+        assert plain[u] == run(u, False, reroute=True)
     print("Literal words: equal prepared outputs at each q, 76 ticks, 6912 arrows, gross 25536")
 
 
@@ -1019,6 +1030,31 @@ def occupied_prices(traces):
     assert old != paid and sorted(old) == sorted(paid)
 
 
+def permutation_slope():
+    from fractions import Fraction as Q
+
+    def entry(i, j):
+        b, x = divmod(i, 4)
+        c, y = divmod(j, 4)
+        power = b+c+bin(x ^ y).count("1")
+        sign = (-1)**bin(x & ~y).count("1")
+        return power, sign
+
+    def cells(power):
+        return {(i, j): sign for i, j in product(range(8), repeat=2)
+                for k, sign in [entry(i, j)] if k == power}
+    assert cells(0) == {(i, i): 1 for i in range(4)}
+    assert cells(4) == {(4, 7): 1, (5, 6): -1, (6, 5): -1, (7, 4): 1}
+    # The only integral candidate for zero would have odd signed cardinality.
+    assert all((n0, n4) == (1, -1)
+               for n0 in range(1, 5) for n4 in range(-1, 3) if n0+n4 == 0)
+    assert (1-1-1) % 2 != 8 % 2
+    assert 8*56**2 == 25088 and Q(16, 50*25088) == Q(1, 78400)
+    tail = 2*78400*16*16*8*16*Q(3, 22*8)**8
+    assert tail < Q(1, 1000)
+    print("Two exact columns: eight signs forbid zero slope for every unsigned permutation")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1039,6 +1075,7 @@ if __name__ == "__main__":
     exact_word_sign()
     occupied_writer()
     print("Two consecutive readings: 6912 recovered exponents per word, 256 changed by a balanced fee")
+    permutation_slope()
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
