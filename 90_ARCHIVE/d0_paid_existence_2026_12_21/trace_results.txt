@@ -1,0 +1,33 @@
+D0 #461. Registered price traces on #334 bf7eaa88 with the previous supplement 9a196835.
+check_gr_execution.py blob 4eb786f5523d33964099763f8dac1ef77fd9862a.
+Python 3.9.6, NumPy 2.0.2, SciPy 1.13.1, SymPy 1.14.0, mpmath 1.3.0
+python3 -B -W error 90_ARCHIVE/d0_paid_existence_2026_12_21/check_paid_trace.py --fields
+76 stages. Work status b on the original |00> v v. Names 4 and 8, zero-based.
+a76 3.9490390884e-222. Derivative tail / first harmonic < 1e-190 for this generator.
+u=3 insertion=I b=1 0.538436067634 tagged 0.472135955000 shifts=8 delta48=+0.4810538964 dB=-7.43134835e-226
+u=3 insertion=II b=1 0.538436067634 tagged 0.472135955000 shifts=8 delta48=+0.2412739335 dB=-3.72721365e-226
+u=6 insertion=I b=1 0.925651405084 tagged 0.472135955000 shifts=14 delta48=-0.1351048450 dB=2.08710744e-226
+u=6 insertion=II b=1 0.925651405084 tagged 0.472135955000 shifts=14 delta48=-0.0677622147 dB=1.0467946e-226
+K and G: pure input and unsorted golden masses blind at first order.
+Order bit and two returned densities recover the nonzero slope.
+signed links 71240 starts 1089 horizon 10 slope 0.0010352066717139534 test dimensions [4, 7, 8, 8]
+Field test L=18 n=32 harmonics=4 joint mass=0.520491814293 min gap=0.000173070271712
+off      h=1/128 gamma=4.763255e-56 max abs over 74: direct 1.865e-14 K 5.596e-14 G 1.261e-13
+off      h=1/256 gamma=1.905302e-55 max abs over 74: direct 4.441e-14 K 1.19e-13 G 2.593e-13
+off      h=1/512 gamma=7.621207e-55 max abs over 74: direct 8.527e-14 K 2.522e-13 G 5.294e-13
+solution h=1/128 gamma=4.763255e-56 max abs over 74: direct 1.318e-16 K 2.082e-16 G 9.853e-16
+solution h=1/256 gamma=1.905302e-55 max abs over 74: direct 8.674e-17 K 1.249e-16 G 4.996e-16
+solution h=1/512 gamma=7.621207e-55 max abs over 74: direct 3.123e-17 K 5.204e-17 G 2.55e-16
+Conditional classical comparison only. No physical admission. GR_closed=false.
+
+Lean 4.30.0, D0.Foundation.VerificationCore and D0.Foundation.EndogenousActionQuantum.
+lake env lean -DwarningAsError=true PaidTrace.lean
+'D0.PaidTrace.retained_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidTrace.bill_difference_has_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidTrace.no_tariff_free_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidTrace.balance_unique' does not depend on any axioms
+'D0.PaidTrace.different_debit_has_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidTrace.tag_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidTrace.identical_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidTrace.order_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidTrace.recover_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
