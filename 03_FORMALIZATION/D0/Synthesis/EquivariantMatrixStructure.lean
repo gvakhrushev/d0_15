@@ -2,47 +2,14 @@ import D0.Synthesis.EquivariantHyperchargeCarrier
 import Mathlib.Tactic
 
 /-!
-# The equivariant normal form and the abelian archive
+# Equivariant matrices on the 33 vertices
 
-The corpus owns `dim Comm(Aut) = 12` twice over: as the isotype count `3²+1+1+1`
-(`D0-REPRESENTATION-RECONSTRUCTION-MAXIMALITY-NOGO-001`, "commutant = flavor-frame algebra
-End(generation space) ⊕ ℂ³") and as the raw pair-orbit count "3 diag + 3 same-part + 6
-cross-part" (`D0-RAW-SCENE-GRAPH-001`). This module gives the operator-level **normal form** —
-elementary, swap-generated, no Schur machinery:
-
-    `equivariant_normal_form`: every Aut-equivariant `M` satisfies
-    `M u w = diagC (zone u)` if `u = w`, `offC (zone u)` if same zone `u ≠ w`,
-    `crossC (zone u) (zone w)` otherwise —
-
-i.e. determination by ≤ 12 structure constants (the `dim ≤ 12` direction; the equality and the
-freeness of all 12 are owned at the count level, rows `D0-RAW-SCENE-GRAPH-001` /
-`D0-RAW-COMMUTANT-WEDDERBURN-001` — cite, not re-mint).
-
-Consequences proved here:
-
-* `archive_scalar_action` — on the dark archive (all zone sums zero) an equivariant `M` acts as
-  the **scalar** `diagC z − offC z` per zone. The archive part of the commutant is abelian —
-  the `ℂ³` of the flavor-frame algebra, now with an explicit spectral formula.
-* `archive_actions_commute` / `no_equivariant_archive_noncommutativity` — **any two equivariant
-  operators commute on the archive** of the 33-scene.
-
-**What this does and does NOT touch (post-skeptic 2026-08-02).** The Higgs condensation
-blocker (`D0-HIGGS-FINITE-CONDENSATION-OWNER-001`, via `D0-HIGGS-PHASON-ORBIT-TRIVIAL-NOGO-001`)
-is typed on a DIFFERENT carrier: a frozen idempotent `Q₀ ∈ M₂(ZMod 44)` with `[T, Q₀] ≠ 0`
-against the 2×2 toral return — the campaign's own J2 typing note firewalls it: "NOT the 33-dim
-scene". Moreover the GROUPE correction records the wall there as OWNERSHIP, not existence
-(non-commuting idempotents abound on that carrier). This module therefore closes only the
-*hypothetical 33-scene equivariant analogue* of a non-commuting archive action — a route the
-Higgs campaign never named and whose carrier it explicitly excluded. No relocation of the
-blocker's missing object is claimed. What IS new here: on the 33-scene, equivariant
-non-commutativity exists only through the visible/cross structure constants — e.g. the
-cross-indicator pair `M = [zone u = 0][zone w = 1]`, `N = [zone u = 1][zone w = 0]` has
-`MN ≠ NM` (values 11 vs 0 on the zone-0 diagonal) while both are equivariant; this witness is
-described, not formalized. The "only home" direction (a commutator annihilates every archive
-component) uses an unformalized linearity step and is stated as a remark, not a theorem.
-
-**Scope honesty.** No registry status changes; the Higgs PROOF-TARGET is untouched on its own
-carrier. Same externality pattern as `EquivariantSeamNoGo` and `EquivariantHyperchargeCarrier`.
+The within-zone swaps give twelve classes of ordered pairs. On a vector
+whose sum on each zone vanishes, a matrix acts by the diagonal value
+minus the off-diagonal value in that zone. Hence all such restrictions
+commute. For free realization of the twelve parameters and the additional
+constraint of adjacency see `D0.Spectral.JointCommutant`. This result concerns
+vertex functions and gives no action on a different charge carrier.
 -/
 
 namespace D0.Synthesis.EquivariantMatrixStructure

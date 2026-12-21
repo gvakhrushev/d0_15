@@ -80,7 +80,19 @@ coordinate projector onto the vertices of the corresponding degree fibre. -/
 theorem fullDegreeFibre_apply (z : Fibre3) (i j : Vertex33) :
     fullDegreeFibre z i j =
       if i = j ∧ D0.Claims.zone31 i = z then 1 else 0 := by
-  native_decide +revert
+  have h (x : ℚ) : fullDegree - x • (1 : Matrix Vertex33 Vertex33 ℚ) =
+      diagonal (fun k => fullDegreeValue k - x) := by
+    ext u v
+    by_cases huv : u = v <;> simp [fullDegree, huv]
+  fin_cases z <;> simp only [fullDegreeFibre, fullFibre24, fullFibre22, fullFibre20, h,
+    diagonal_mul_diagonal, Matrix.smul_apply, smul_eq_mul, diagonal_apply,
+    fullDegreeValue_eq_zoneDegree]
+  all_goals
+    by_cases hij : i = j
+    · subst j
+      generalize D0.Claims.zone31 i = k
+      fin_cases k <;> norm_num [zoneDegree]
+    · simp [hij]
 
 /-- The literal spectral blocks are pairwise orthogonal, complete, and idempotent. -/
 theorem full_degree_spectral_blocks :
@@ -90,19 +102,25 @@ theorem full_degree_spectral_blocks :
     fullDegreeFibre 0 * fullDegreeFibre 1 = 0 ∧
     fullDegreeFibre 0 * fullDegreeFibre 2 = 0 ∧
     fullDegreeFibre 1 * fullDegreeFibre 2 = 0 := by
-  constructor
-  · intro z
+  have product (a b : Fibre3) : fullDegreeFibre a * fullDegreeFibre b =
+      if a = b then fullDegreeFibre a else 0 := by
     ext i j
-    simp only [Matrix.mul_apply]
-    rw [Finset.sum_eq_single i]
-    · simp only [fullDegreeFibre_apply]
-      by_cases h : D0.Claims.zone31 i = z <;> simp [h]
+    rw [Matrix.mul_apply, Finset.sum_eq_single i]
+    · by_cases h : a = b
+      · subst b
+        by_cases hi : D0.Claims.zone31 i = a <;> simp [fullDegreeFibre_apply, hi]
+      · by_cases hi : D0.Claims.zone31 i = a <;> simp [fullDegreeFibre_apply, hi, h]
     · intro k _ hki
-      rw [fullDegreeFibre_apply]
-      simp [Ne.symm hki]
-    · intro hi
-      exact absurd (Finset.mem_univ i) hi
-  · native_decide
+      simp [fullDegreeFibre_apply, Ne.symm hki]
+    · simp
+  refine ⟨by simp [product], ?_, by simp [product], by simp [product], by simp [product]⟩
+  ext i j
+  by_cases hij : i = j
+  · subst j
+    simp only [Matrix.add_apply, fullDegreeFibre_apply]
+    generalize D0.Claims.zone31 i = k
+    fin_cases k <;> norm_num <;> decide
+  · simp [fullDegreeFibre_apply, hij]
 
 /-! ## The indicator and averaging restriction are recovered, not supplied -/
 
@@ -119,7 +137,8 @@ def intrinsicFibreMass (z : Fibre3) : ℚ :=
 theorem intrinsicFibreMass_values :
     intrinsicFibreMass = ![(9 : ℚ), 11, 13] := by
   funext z
-  fin_cases z <;> native_decide
+  simp only [intrinsicFibreMass, Matrix.trace, Matrix.diag_apply, fullDegreeFibre_apply]
+  fin_cases z <;> decide +kernel
 
 /-- Averaging restriction, normalized by the recovered spectral multiplicities.
 Unlike `representativeRestriction`, this chooses no vertex in any cell. -/
@@ -138,13 +157,17 @@ theorem intrinsicIndicator_eq_Cind31 :
 theorem intrinsicRestriction_indicator :
     intrinsicRestriction * intrinsicIndicator =
       (1 : Matrix Fibre3 Fibre3 ℚ) := by
-  native_decide
+  unfold intrinsicRestriction
+  rw [intrinsicIndicator_eq_Cind31, intrinsicFibreMass_values]
+  decide +kernel
 
 /-- The averaging inverse is genuinely different from choosing the fixed
 representatives `0,9,20`. -/
 theorem intrinsicRestriction_ne_representativeRestriction :
     intrinsicRestriction ≠ representativeRestriction := by
-  native_decide
+  unfold intrinsicRestriction
+  rw [intrinsicIndicator_eq_Cind31, intrinsicFibreMass_values]
+  decide +kernel
 
 /-! ## The quotient image is the already-owned invariant/generation space -/
 
@@ -158,7 +181,11 @@ the same three-dimensional averaging projector. -/
 theorem intrinsicQuotientProjector_eq_zoneProjector :
     intrinsicQuotientProjector =
       D0.Claims.InvariantGenerationBridge.Q := by
-  native_decide
+  ext i j
+  rw [intrinsicQuotientProjector, Matrix.mul_apply]
+  simp [intrinsicRestriction, intrinsicFibreMass_values, intrinsicIndicator_eq_Cind31,
+    D0.Claims.Cind31, D0.Claims.InvariantGenerationBridge.Q, D0.Claims.InvariantGenerationBridge.zoneSize]
+  split <;> simp_all
 
 /-- Stronger owner identification: the reconstructed quotient image is exactly the
 Reynolds fixed space computed from the literal list of within-zone generators. -/
@@ -493,7 +520,7 @@ def orderSwap : Matrix Fibre3 Fibre3 ℚ :=
 
 theorem orderSwap_square :
     orderSwap * orderSwap = (1 : Matrix Fibre3 Fibre3 ℚ) := by
-  native_decide
+  decide +kernel
 
 /-- The same quotient lift in a reversed coordinate order. -/
 def reorderedIndicator : Matrix Vertex33 Fibre3 ℚ :=
@@ -534,7 +561,7 @@ def scaleChoiceInv : Matrix Fibre3 Fibre3 ℚ :=
 theorem scaleChoice_inverse :
     scaleChoiceInv * scaleChoice = (1 : Matrix Fibre3 Fibre3 ℚ) ∧
       scaleChoice * scaleChoiceInv = 1 := by
-  constructor <;> native_decide
+  constructor <;> decide +kernel
 
 def scaledIndicator : Matrix Vertex33 Fibre3 ℚ :=
   intrinsicIndicator * scaleChoice
@@ -548,7 +575,8 @@ theorem scaling_changes_coordinates_not_image :
     scaledIndicator ≠ intrinsicIndicator ∧
       scaledIndicator * scaledRestriction = intrinsicQuotientProjector := by
   constructor
-  · native_decide
+  · rw [scaledIndicator, intrinsicIndicator_eq_Cind31]
+    decide +kernel
   · simp only [scaledIndicator, scaledRestriction, intrinsicQuotientProjector,
       Matrix.mul_assoc]
     rw [← Matrix.mul_assoc scaleChoice scaleChoiceInv intrinsicRestriction,

@@ -4,32 +4,14 @@ import D0.Cosmology.PhasonFlipEntropy
 import D0.Synthesis.SDECubicSpectralDisjointness
 
 /-!
-# The S_DE transfer is the active normalized-scene transfer
+# Two active modes of the normalized Laplacian
 
-The preceding spectral-disjointness result rules out an intertwiner between the
-owned two-mode S_DE transfer and the **unnormalized** rank-3 zone-quotient
-adjacency.  That no-go is load-bearing: it identifies the wrong operator.
-
-Here the normalized scene transport gives a positive result.  Let `M` be the
-owned row-stochastic `3 × 3` zone transport and `L = I - M` its normalized
-Laplacian.  The stationary weight is
-
-`π = (9·24, 11·22, 13·20) = (216,242,260)`.
-
-An explicit full-rank rational matrix `X : ℚ² → ℚ³` identifies the S_DE
-two-mode transfer with the restriction of `L` to the active hyperplane
-`ker π`.  An explicit retraction `Y` verifies both sides of the split.
-
-The active subspace and its spectral projector are basis-free.  The particular
-coordinate intertwiner `X` is **not canonical**: postcomposition by an
-invertible element of the S_DE centralizer gives another valid basis.  Thus the
-proved content is existence of an exact linear conjugacy/similarity class, not
-a unique coordinate identification.
-
-Honest scope: this is rational finite operator algebra for the already-owned
-normalized scene transport.  It does not identify the archive Laplacian, the
-unnormalized rank-3 adjacency, a log-det pressure operator, an EOS, redshift, or
-survey data with the S_DE transfer.
+For the row-stochastic scene transport `M`, use the stationary weight
+`π = (216,242,260)`. The matrices `X,Y` identify `I−M` on `ker π` with
+the two-dimensional transfer. The projector is canonical. Rescaling the
+coordinates changes `X` without changing the image. These identities
+alone imply no pressure or redshift law. The unnormalized adjacency
+quotient retains its separate obstruction.
 -/
 
 namespace D0.Synthesis.PhasonActiveSceneConjugacy
@@ -81,57 +63,63 @@ theorem activeProjector_closed_form :
       !![251 / 359, -121 / 359, -130 / 359;
          -108 / 359, 238 / 359, -130 / 359;
          -108 / 359, -121 / 359, 229 / 359] := by
-  native_decide
+  decide +kernel
 
 /-- The scene weight is stationary: `πM = π`. -/
 theorem stationaryWeight_mul_sceneTransport :
     stationaryWeight * sceneTransport = stationaryWeight := by
-  native_decide
+  decide +kernel
 
 /-- Total stationary degree mass is `718 = 2·359`. -/
 theorem stationaryWeight_total :
     stationaryWeight * stationaryColumn = !![718] := by
-  native_decide
+  decide +kernel
 
 /-- The explicit embedding lands in the active hyperplane: `πX = 0`. -/
 theorem stationaryWeight_mul_activeEmbedding :
     stationaryWeight * activeEmbedding = 0 := by
-  native_decide
+  decide +kernel
 
 /-- **Exact operator intertwining**: `(I-M)X = XT₂`. -/
 theorem normalized_scene_sde_intertwining :
     normalizedSceneLaplacian * activeEmbedding =
       activeEmbedding * sdeTransfer := by
-  native_decide
+  decide +kernel
 
 /-- The retraction is a left inverse, hence `X` has full column rank. -/
 theorem activeRetraction_mul_activeEmbedding :
     activeRetraction * activeEmbedding = 1 := by
-  native_decide
+  decide +kernel
 
 /-- The other composite is the basis-free active projector. -/
 theorem activeEmbedding_mul_activeRetraction :
     activeEmbedding * activeRetraction = activeProjector := by
-  native_decide
+  decide +kernel
 
 /-- Strong split factorization: transport to two modes, apply S_DE, and embed
 back gives the full normalized Laplacian. -/
 theorem normalizedSceneLaplacian_factorization :
     activeEmbedding * sdeTransfer * activeRetraction =
       normalizedSceneLaplacian := by
-  native_decide
+  decide +kernel
 
 /-- The reverse split factorization recovers the S_DE operator exactly. -/
 theorem sdeTransfer_factorization :
     activeRetraction * normalizedSceneLaplacian * activeEmbedding =
       sdeTransfer := by
-  native_decide
+  rw [Matrix.mul_assoc, normalized_scene_sde_intertwining, ← Matrix.mul_assoc,
+    activeRetraction_mul_activeEmbedding, Matrix.one_mul]
 
 /-- The normalized Laplacian is supported exactly on the active projector. -/
 theorem normalizedSceneLaplacian_projector_support :
     normalizedSceneLaplacian * activeProjector = normalizedSceneLaplacian ∧
       activeProjector * normalizedSceneLaplacian = normalizedSceneLaplacian := by
-  native_decide
+  rw [← normalizedSceneLaplacian_factorization, ← activeEmbedding_mul_activeRetraction]
+  constructor
+  · rw [← Matrix.mul_assoc, Matrix.mul_assoc _ activeRetraction activeEmbedding,
+      activeRetraction_mul_activeEmbedding, Matrix.mul_one]
+  · rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.mul_assoc _ activeRetraction activeEmbedding,
+      activeRetraction_mul_activeEmbedding, Matrix.mul_one]
 
 /-- The active projector is also the polynomial spectral projector
 
@@ -145,17 +133,18 @@ theorem activeProjector_polynomial :
     activeProjector =
       1 - (1 / 359 : ℚ) •
         (160 • (sceneTransport ^ 2) + 160 • sceneTransport + 39 • (1 : Matrix Zone3 Zone3 ℚ)) := by
-  native_decide
+  decide +kernel
 
 /-- The projector kills the stationary line. -/
 theorem activeProjector_kills_stationary :
     activeProjector * stationaryColumn = 0 := by
-  native_decide
+  decide +kernel
 
 /-- The projector fixes the active embedding. -/
 theorem activeProjector_fixes_embedding :
     activeProjector * activeEmbedding = activeEmbedding := by
-  native_decide
+  rw [← activeEmbedding_mul_activeRetraction, Matrix.mul_assoc,
+    activeRetraction_mul_activeEmbedding, Matrix.mul_one]
 
 /-- The active projector is idempotent. -/
 theorem activeProjector_idempotent :
@@ -264,7 +253,8 @@ def activeSceneOperator : Module.End ℚ ActiveScene where
       unfold IsActive
       rw [Matrix.mulVec_mulVec]
       have hzero : stationaryWeight * normalizedSceneLaplacian = 0 := by
-        native_decide
+        rw [normalizedSceneLaplacian, Matrix.mul_sub, Matrix.mul_one,
+          stationaryWeight_mul_sceneTransport, sub_self]
       rw [hzero]
       simp⟩
   map_add' v w := by
@@ -294,12 +284,12 @@ def uniformWeight : Matrix (Fin 1) Zone3 ℚ :=
 
 theorem uniformWeight_mul_activeEmbedding :
     uniformWeight * activeEmbedding = !![-24, 1] := by
-  native_decide
+  decide +kernel
 
 theorem activeEmbedding_not_uniform_zero_sum :
     uniformWeight * activeEmbedding ≠ 0 := by
   rw [uniformWeight_mul_activeEmbedding]
-  native_decide
+  decide +kernel
 
 /-- The chosen coordinates are not canonical: `X` and `2X` are distinct
 full-rank intertwiners with the same active image. -/

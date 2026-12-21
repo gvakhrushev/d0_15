@@ -853,13 +853,13 @@ The first condition restricts the image. The displayed block is Hermitian for ev
 
 ## 04.16 What determines a Yukawa hierarchy?
 
-There are two distinct sources of ambiguity, the operator coefficients and the shell metric.
+This section separates the choice of operator coefficients from the choice of shell metric. The physical identification of the generation space remains a premise.
 
 ### 04.16.1 Coefficient selector boundary
 
-For the transport operator $Q$, every non-scalar $aI+bQ+cQ^2$ with rational coefficients gives three distinct irrational values. These qualitative tests cannot separate $(a,b,c)=(0,1,t)$ for any rational $t$ (`D0-YUKAWA-QUALITATIVE-SELECTOR-NOGO-001`).
-
-The sharper [spectral result](../03_FORMALIZATION/D0/Synthesis/YukawaSpectralFiber.lean) (`D0-YUKAWA-SPECTRAL-FIBER-LADDER-001`) bounds the possibilities by six for given unordered eigenvalues. Labelling the eigenvalues determines the coefficients by quadratic interpolation at three distinct transport roots. The data must still supply the eigenvalues themselves.
+If the operator on the 33 vertices respects within-zone permutations and commutes with adjacency, its visible block is $aI+bQ+cQ^2$ by Book 02 §02.18.4. Requiring it also to commute with the degree matrix makes it diagonal. As every off-diagonal entry of $Q$ is nonzero, all diagonal entries must then agree.
+For adjacency alone within the equivariant class, [Lean](../03_FORMALIZATION/D0/Synthesis/YukawaCommutantSpectrum.lean) applies the visible matrix to each real transport mode. With rational coefficients and $(b,c)\ne(0,0)$ the values are distinct and irrational (`D0-YUKAWA-COMMUTANT-SPECTRUM-001`). Every $(0,1,t)$ for rational $t$ passes that test (`D0-YUKAWA-QUALITATIVE-SELECTOR-NOGO-001`).
+The [inverse problem](../03_FORMALIZATION/D0/Synthesis/YukawaSpectralFiber.lean) has at most six solutions for given unordered eigenvalues (`D0-YUKAWA-SPECTRAL-FIBER-LADDER-001`). Labelling them fixes the coefficients by interpolation at three distinct roots. The data must still supply the eigenvalues.
 
 ### 04.16.2 Shell-metric boundary
 

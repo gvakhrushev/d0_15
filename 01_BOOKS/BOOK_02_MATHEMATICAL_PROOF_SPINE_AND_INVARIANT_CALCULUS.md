@@ -403,17 +403,17 @@ C_+=I,
 D_-=I.
 ```
 
-On scalar branch representatives these are exactly
+On scalar representatives,
+$$
+\varphi+\psi=1,\qquad\varphi\psi=-1,\qquad
+\varphi^2=\varphi+1,\qquad\psi^2=\psi+1.
+$$
 
-```math
-\varphi+\psi=1,
-\qquad
-\varphi\psi=-1,
-\qquad
-\varphi^2=\varphi+1,
-\qquad
-\psi^2=\psi+1.
-```
+The map $x\mapsto1-x$ exchanges the roots and
+sends $1$ to $0$. Field conjugation fixes $1$.
+[Lean](../03_FORMALIZATION/D0/Algebra/GaloisPhiNontrivial.lean) proves that $\mathbb Q(\varphi)$
+has degree two and exactly two automorphisms over $\mathbb Q$. The nonidentity automorphism
+takes $\varphi$ to $\psi$ (`D0-GALOIS-PHI-IRRATIONAL-001`).
 
 The four expressions have the following proposed operational roles.
 
@@ -1566,28 +1566,28 @@ field and four quaternion coordinates give eight rational coordinates.
 
 ### 02.18.4 The zone matrix `M` and its active spectrum
 
-The degree-normalized transition matrix for the three zones is
+**Before normalization.** Let $C$ lift zone values to vertex functions, $n=(9,11,13)$ and $D_W=\operatorname{diag}(24,22,20)$.
+Adjacency and degree satisfy $AC=CQ$, $DC=CD_W$. In zone order,
 $$
-M=\begin{pmatrix}
-0&11/24&13/24\\9/22&0&13/22\\9/20&11/20&0
-\end{pmatrix}.
+Q=A_W=\mathbf1n^\top-\operatorname{diag}n=
+\begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix},\qquad
+M=D_W^{-1}Q=\begin{pmatrix}0&11/24&13/24\\9/22&0&13/22\\9/20&11/20&0\end{pmatrix}.
 $$
+For $Q$ the cubic $x^3-359x-2574$ has no root modulo 5. Monicity excludes rational roots.
+Each real root gives a nonzero eigenvector with entries $1/(n_i+x)$ (`D0-TRANSPORT-CLOSED-FORM-001`).
+A single root generates a degree-three field, which cannot contain $\varphi$ (`D0-TRANSPORT-FIELD-NO-GOLDEN-001`).
 
-Each row sums to one. Its characteristic polynomial is `(λ−1)(λ²+λ+39/160)`. Hence the eigenvalues
-are `1, −1/2 ± √10/40` (`D0-LAPLACIAN-SPECTRUM-FIX-001`, `vp_laplacian_3x3_correct.py`).
+**How many parameters survive?** Permutations within each zone leave a free $3\times3$ block on the zone constants
+and a scalar on each of the three zero-sum spaces (`D0-EQUIVARIANT-MATRIX-STRUCTURE-001`).
+Commuting with adjacency also requires the first block to commute with $Q$.
+Since $e_0,Qe_0,Q^2e_0$ span, this block is uniquely $aI+bQ+cQ^2$. The dimension drops from 12 to 6
+([Lean](../03_FORMALIZATION/D0/Spectral/JointCommutant.lean), `D0-SCENE-JOINT-COMMUTANT-SIX-001`).
 
-The two nonzero eigenvalues of `I−M` solve $160x^2-480x+359=0$, so $(40x-60)^2=10$. Both are irrational. [Lean](../03_FORMALIZATION/D0/Synthesis/ActiveSpectrumClosedForm.lean) bounds both roots to verify the rounding in §02.16.2 (`D0-SYMMETRIC-FUNCTION-ACTIVE-SPECTRUM-001`).
-
-**Descent.** Let $A,D$ be the vertex adjacency and degree matrices. Let $C$ lift a zone
-value to every vertex in that zone. Then $AC=CA_W$, $DC=CD_W$ and $M=D_W^{-1}A_W$ for
-
-$$
-A_W=\begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix},
-\qquad D_W=\operatorname{diag}(24,22,20).
-$$
-
-Thus $(I-D^{-1}A)C=C(I-M)$. The degrees recover the three zones. Their total degrees give the stationary row
-$\pi=(216,242,260)$, since $\pi_i M_{ij}=n_i n_j$ for $i\ne j$ (`D0-SCENE-NORMALIZED-QUOTIENT-DESCENT-001`).
+**After normalization.** $M$ has unit row sums and polynomial $(x-1)(x^2+x+39/160)$. The eigenvalues are
+$1,-1/2\pm\sqrt{10}/40$ (`D0-LAPLACIAN-SPECTRUM-FIX-001`, `vp_laplacian_3x3_correct.py`).
+For $I-M$ the nonzero roots satisfy $(40x-60)^2=10$ (`D0-SYMMETRIC-FUNCTION-ACTIVE-SPECTRUM-001`).
+The degrees recover the zones. The stationary weights $\pi=(216,242,260)$ satisfy $\pi_iM_{ij}=n_i n_j$
+for $i\ne j$, and $(I-D^{-1}A)C=C(I-M)$ (`D0-SCENE-NORMALIZED-QUOTIENT-DESCENT-001`).
 
 **Two active modes.** Set
 
@@ -1731,7 +1731,7 @@ $$
 \dim\mathfrak g_{light}=\dim SU(3)+\dim SU(2)+\dim U(1)=8+3+1=12.
 $$
 
-These numbers reconstruct the proposed exponent of §02.13.6. Its physical selection remains a separate question.
+These counts reproduce §02.13.6. The 12 parameters in §02.18.4 have a different decomposition, $9+1+1+1$, and adjacency reduces that number to six. Neither count specifies a duration or price per crossing (`D0-TRANSPORT-FORK-ENDGAME-001`).
 
 ### 02.19B Topological stratification of forces (the 0-1-2 skeleton)
 
