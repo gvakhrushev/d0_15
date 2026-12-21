@@ -1,4 +1,4 @@
-"""Finite checks for §§29–70, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–71, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2023,7 +2023,7 @@ def compare_line_orders(traces, offsets):
 
 
 def two_places(traces, offsets, add, mul, scale, zero, one, p):
-    # Propagate a single blank preparation without measuring a working bit.
+    compare_pairings(traces[0], add, mul, scale, zero, one, p)
     a = (0, 1, 0, 0)
     powers = [one, a, p, mul(a, p), mul(p, p)]
     assert mul(a, a) == p
@@ -2418,6 +2418,49 @@ def paid_sites(b, d, m, split, charge):
     assert shared == ([] if split else [(1, 1, 1, 0)])
 
 
+def compare_pairings(layer, add, mul, scale, zero, one, p):
+    # Two copies of the first column as a probability calculation only.
+    # No extra readout is inserted into the coherent word.
+    from fractions import Fraction as Q
+    from pathlib import Path
+    from runpy import run_path
+    owner = run_path(str(Path(__file__).resolve().parents[2] / "04_CERTIFICATES" /
+                         "vp_preparation_factorization_and_finite_cost.py"))
+    powers = [one]
+    for _ in range(6):
+        powers.append(mul(powers[-1], p))
+    law, pooled, separate = {}, {}, {}
+    for (i, j), (k, c, x, y) in layer.items():
+        if i:
+            continue
+        f = 1-(j >> 4)
+        g = (y-2) ^ f
+        assert x == 2
+        law[f, g] = powers[k]
+        pooled[f, g], separate[f, g] = c, c+f*g
+    assert add(*law.values()) == one
+    masses, totals = {}, [set(), set()]
+    for (f, g), (u, v) in product(law, repeat=2):
+        if f == u or g == v:
+            continue
+        masses[f, g] = mul(law[f, g], law[u, v])
+        totals[f != g].add(tuple(bill[f, g]+bill[u, v] for bill in (pooled, separate)))
+    assert len(masses) == 4 and set(masses.values()) == {powers[6]}
+    assert add(*masses.values()) == scale(4, powers[6]) != zero
+    assert totals == [{(7, 8)}, {(8, 8)}]
+    # Given both local inventories {0,1}, the first record is uniform.
+    # Fixing the matching leaves either diagonal or off-diagonal records.
+    h = Q(1, 2)
+    for r in (0, Q(1, 4), h):
+        table = [[r, h-r], [h-r, r]]
+        owner["four_record_check"](table)
+        rows, cols, _, _, _, defect = owner["ingredients"](table)
+        assert rows == cols == [h, h] and defect == 4*(r-Q(1, 4))**2
+        for bill in (pooled, separate):
+            mean = sum(table[f][g]*bill[f, g] for f, g in law)
+            assert mean == (4-r if bill is pooled else 4)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2463,6 +2506,7 @@ if __name__ == "__main__":
     print("Same gross bills (3,1): no refund (2,0) or one untouched pair returned (3,-1)")
     print("Four outcomes: raw ratio p versus 1, same normalized product at all parallel inputs")
     print("Paid sites: disjoint dependence gives equal increments, one joint bit realizes the pooled discount")
+    print("M1: equal local inventories can cost 7 or 8; statistical independence fixes one coupling only")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()

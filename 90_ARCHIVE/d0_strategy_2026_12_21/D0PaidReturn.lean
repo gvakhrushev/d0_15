@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
-
+import D0.Foundation.ObservableCompletionCanonicity
 /-!
-A boundary for the second line, §§60–70. This file uses the existing verification
+A boundary for the second line, §§60–71. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -375,6 +375,40 @@ theorem anyChange_compare {Q : VerificationProtocol} (V : VerificationContract Q
   by_cases e : read (P.record x) = read (P.record y) <;>
     simp [anyChange, changed, V.correct, e]
 
+open D0.Foundation D0.Foundation.ObservableCompletionCanonicity
+
+/-- s and t are marginal probabilities of a one. r is their joint probability.
+Only the mean of actual gross charges under a classical law is used. -/
+def meanBill (s t a b c d r : ℝ) : ℝ :=
+  (1-s-t+r)*a + (t-r)*b + (s-r)*c + r*d
+
+/-- Apply the repository M1 criterion to any nonempty set of joint laws
+at the fixed marginals. A single admissible pairing law is a genuine
+alternative to vanishing mixed differences of the four charges. -/
+theorem pairing_m1 (s t a b c d : ℝ) (allowed : ℝ → Prop) (live : ∃ r, allowed r) :
+    (∃ v, M1Forced (CompletionForcesReadout allowed (meanBill s t a b c d)) v) ↔
+    (∀ r u, allowed r → allowed u → r = u) ∨ c-a = d-b := by
+  rw [observable_canonicity_criterion _ _ live]
+  have change (r u : ℝ) :
+      meanBill s t a b c d r = meanBill s t a b c d u ↔ r = u ∨ c-a = d-b := by
+    rw [← sub_eq_zero, show meanBill s t a b c d r - meanBill s t a b c d u =
+        (u-r)*((c-a)-(d-b)) by unfold meanBill; ring, mul_eq_zero, sub_eq_zero, sub_eq_zero]
+    rw [eq_comm (a := u)]
+  constructor
+  · intro h
+    by_cases e : c-a = d-b
+    · exact Or.inr e
+    exact Or.inl fun r u hr hu => ((change r u).mp (h r u hr hu)).resolve_right e
+  · intro h r u hr hu
+    exact (change r u).mpr (h.imp_left fun unique => unique r u hr hu)
+
+/-- Binary specialization of the squared defect in Book 00, §00.3c. -/
+theorem pairing_defect (s t r : ℝ) :
+    (1-s-t+r-(1-s)*(1-t))^2 + (t-r-(1-s)*t)^2 +
+    (s-r-s*(1-t))^2 + (r-s*t)^2 = 4*(r-s*t)^2 := by ring
+
+#print axioms pairing_m1
+#print axioms pairing_defect
 #print axioms one_site_iff
 #print axioms separate_increments
 #print axioms anyChange_triangle
