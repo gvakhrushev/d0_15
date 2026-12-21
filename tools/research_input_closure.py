@@ -1168,6 +1168,7 @@ def select(repo: Path, commit: str, base: str | None) -> dict:
     """Conservative consumer selection. Does not execute certificates."""
     import native_checkpoint_inputs as historical
     import pilot_historical_inputs as pilot
+    import receipt_inputs
     repo = Path(repo)
     commit = resolve_commit(repo, commit)
     base_commit = resolve_commit(repo, base) if base is not None else None
@@ -1211,6 +1212,11 @@ def select(repo: Path, commit: str, base: str | None) -> dict:
             reasons.append("historical-report-input-binding")
         if cert in historical.SUPPORT_ENTRYPOINTS and changed_set & historical.SUPPORT_SELECTION_INPUTS:
             reasons.append("historical-support-input-binding")
+        if cert in receipt_inputs.ENTRYPOINTS and receipt_inputs.MODULE in tree:
+            receipts = receipt_inputs.ENTRYPOINTS[cert]
+            paths = set(receipts).union(*receipts.values())
+            if changed_set & (paths | receipt_inputs.SELECTION_INPUTS):
+                reasons.append("historical-receipt-input-binding")
         if cert in pilot_entries:
             binding = pilot_entries[cert]
             pilot_paths = {pilot.MANIFEST, "tools/pilot_historical_inputs.py",

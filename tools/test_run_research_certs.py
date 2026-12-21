@@ -139,6 +139,69 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual((self.repo / "tracked.txt").read_text(), "original\n")
         return result, Path(result["logs"])
 
+    def receipt_replay(self, change=""):
+        """A real Git revision, one pinned input and one live input."""
+        binding = runner.receipt_inputs
+        checker = self.cert_dir / "finite_check.py"
+        receipt = self.cert_dir / "finite_results.json"
+        module = self.repo / binding.MODULE
+        module.parent.mkdir()
+        module.write_text("fixture")
+        path = "03_FORMALIZATION/D0/Finite.lean"
+        source = self.repo / path
+        source.parent.mkdir(parents=True)
+        source.write_text("pinned")
+        sha = binding.digest(source.read_bytes()) if change != "pin" else "0" * 64
+        receipt.write_text(json.dumps({"inputs": {path: sha}}))
+        body = ("from pathlib import Path\n"
+                f"p = Path({path!r})\n"
+                "assert p.read_text() == 'pinned'\n"
+                "assert Path('tracked.txt').read_text() == 'current'\n")
+        if change == "write":
+            body += "p.write_text('mutated')\n"
+        checker.write_text(body)
+        ref = self.commit()
+        source.write_text("maintained")
+        (self.repo / "tracked.txt").write_text("current")
+        if change in {"checker", "receipt"}:
+            target = checker if change == "checker" else receipt
+            target.write_text(target.read_text() + "\n")
+        head = self.commit()
+        cert = checker.relative_to(self.repo).as_posix()
+        rule = {cert: {receipt.relative_to(self.repo).as_posix(): (path,)}}
+        with patch.object(binding, "REVISION", ref), patch.object(binding, "ENTRYPOINTS", rule):
+            result = runner.run_certificate(self.repo, head, cert, self.root / "receipt-logs")
+            if not change:
+                import research_input_closure
+                selected = research_input_closure.select(self.repo, head, ref)["selected"]
+                self.assertIn("historical-receipt-input-binding", selected[0]["reasons"])
+        self.assertEqual(source.read_text(), "maintained")
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        return result
+
+    def test_receipt_replay_reads_only_bound_source_and_logs_both_hashes(self):
+        result = self.receipt_replay()
+        self.assertEqual(result["status"], "PASS", result)
+        self.assertFalse(result["historical_receipt_input_mutation"])
+        evidence = Path(result["logs"]) / "historical-receipt-inputs.json"
+        original, = json.loads(evidence.read_text())["inputs"]
+        self.assertEqual(original["maintained_sha256"], runner.receipt_inputs.digest(b"maintained"))
+        self.assertEqual(original["historical_sha256"], runner.receipt_inputs.digest(b"pinned"))
+
+    def test_receipt_does_not_cover_edited_checker(self):
+        self.assertEqual(self.receipt_replay("checker")["status"], "ERROR")
+
+    def test_receipt_cannot_be_edited(self):
+        self.assertEqual(self.receipt_replay("receipt")["status"], "ERROR")
+
+    def test_receipt_pin_must_equal_historical_file(self):
+        self.assertEqual(self.receipt_replay("pin")["status"], "ERROR")
+
+    def test_historical_source_write_is_detected(self):
+        result = self.receipt_replay("write")
+        self.assertTrue(result["historical_receipt_input_mutation"])
+        self.assertEqual(result["status"], "MUTATION")
+
     def test_exit_failure_preserves_both_output_streams(self) -> None:
         result, logs = self.run_one("failure.py", "import os\nos.write(1, b'out\\x00\\n')\nos.write(2, b'err\\xff\\n')\nraise SystemExit(7)\n")
         self.assertEqual((result["status"], result["returncode"]), ("FAIL", 7), result)

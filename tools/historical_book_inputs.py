@@ -27,6 +27,18 @@ class Overlay:
         self.entries = entries
         self.provenance = provenance
 
+    def install(self) -> Overlay:
+        """Write a fully checked set, rolling back a partially installed set."""
+        written = []
+        try:
+            for entry in self.entries:
+                entry[0].write_bytes(entry[2])
+                written.append(entry)
+        except Exception:
+            Overlay(written, self.provenance).restore()
+            raise
+        return self
+
     def restore(self) -> bool:
         mutated = False
         for target, maintained, historical in reversed(self.entries):
@@ -69,13 +81,4 @@ def apply(root: Path, entrypoint: str) -> Overlay | None:
         "manifest": MANIFEST, "manifest_sha256": MANIFEST_SHA256,
         "source_commit": SOURCE_COMMIT, "books": book_provenance,
     }
-    overlay = Overlay(entries, provenance)
-    written = []
-    try:
-        for entry in entries:
-            entry[0].write_bytes(entry[2])
-            written.append(entry)
-    except Exception:
-        Overlay(written, provenance).restore()
-        raise
-    return overlay
+    return Overlay(entries, provenance).install()

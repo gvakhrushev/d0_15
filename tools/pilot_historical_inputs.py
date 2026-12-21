@@ -70,13 +70,4 @@ def apply(root: Path, entrypoint: str) -> Overlay | None:
                            "maintained_sha256": digest(maintained)})
     metadata = {"mode": data["scope"], "entrypoint": entrypoint,
                 "checker_sha256": binding["checker_sha256"], "inputs": provenance}
-    overlay = Overlay(entries, metadata)
-    written = []
-    try:
-        for entry in entries:
-            entry[0].write_bytes(entry[2])
-            written.append(entry)
-    except Exception:
-        Overlay(written, metadata).restore()
-        raise
-    return overlay
+    return Overlay(entries, metadata).install()
