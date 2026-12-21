@@ -1,3 +1,4 @@
+import D0.Foundation.Q8Anisotropy
 import Mathlib.LinearAlgebra.Trace
 import D0.Representation.Omega8Q8TypedBridge
 import Mathlib.Tactic
@@ -195,6 +196,16 @@ theorem cocycle_product (x y : Omega8) :
     Q8.mul (omegaToDedekind x) (omegaToDedekind y) =
     omegaToDedekind (x.1 + y.1, (x.2 ^^ y.2) ^^ (q8Cocycle x.1 y.1 == 1)) := by
   revert x y
+  decide +kernel
+
+/-- The squaring sign in this table is precisely the anisotropic form
+of Book 01. This checks the convention on both lifts of every role. -/
+theorem typed_square (x : Omega8) :
+    Q8.mul (omegaToDedekind x) (omegaToDedekind x) =
+      omegaToDedekind (A, D0.Foundation.Q8Anisotropy.qMinus
+        ![(x.1.1.val : ZMod 2), (x.1.2.val : ZMod 2)] == 1) := by
+  rw [cocycle_product]
+  revert x
   decide +kernel
 
 def permutePair (s : Flips) (x : Fin 8) : Fin 8 :=

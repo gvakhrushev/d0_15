@@ -975,8 +975,8 @@ excluded. If $x$ or $x^{-1}$ belonged to $\langle y\rangle$, the pair would comm
 It follows that $xy=yx^{-1}$. The eight words $x^i,yx^i$ for $0\le i<4$ are distinct since $y\notin\langle x\rangle$. They exhaust $G$ and multiply by the quaternion rules. Conversely,
 conjugation in $Q_8$ fixes or inverts each element. See the [proof and table map](../03_FORMALIZATION/D0/Foundation/CascadeFloorOrderMemory.lean) (`D0-Q8-DEDEKIND-MINIMALITY-001`).
 
-**Controls.** The [subgroup check](../04_CERTIFICATES/vp_q8_dedekind_minimality.py) finds three nonnormal subgroups in $S_3$ and four in the dihedral group
-of order eight. The cyclic group of order eight passes normality but loses order. The physical question is which operations on the record satisfy both tests.
+**Controls.** The [subgroup check](../04_CERTIFICATES/vp_q8_dedekind_minimality.py) finds three nonnormal subgroups in $S_3$ and four in the dihedral group of order eight. The cyclic group passes normality but commutes. A different test compares the square of
+a lift. In the typed product the central sign is $x^2+xy+y^2$ on $\mathbb F_2^2$ (`typed_square`), equal to one on every nonzero pair. The split form $xy$ vanishes at $(1,0)$ (`D0-Q8-ANISOTROPY-SELECT-001`). Excluding such directions needs a separate reason.
 
 ### 01.7.1B Which operations leave the same two signs?
 
@@ -1941,28 +1941,28 @@ The proposed window `44 ≈ 7τ₀` has 44 residue classes. Restricting to units
 
 ## 01.19 Phase-unfolding master chain
 
-D0 does not treat spatial branching as a primitive geometric background.  An ordered finite registration generates visible geometry through a phase quotient.  For a phase circumference $\tau$, the map
+A phase readout assigns a point on a circle to each recorded tick. For circumference $\tau>0$ and unit increment, keep the tick index as well as the reading.
 
 $$
 U_\tau(n)=(n,n\bmod \tau)
 $$
 
-turns the one-dimensional tick sequence into a branch foliation whenever an integer pair $(q,m)$ satisfies $|q-m\tau|\ll 1$.  The residue classes modulo $q$ are the coherent branches.  An admissibility filter selects the branches visible to the detector.
+If $q=m\tau+\varepsilon$, ticks in one class modulo $q$ drift by $\varepsilon$ each time the class is revisited. A detector with finite resolution can group such ticks for a bounded number of visits.
 
-Separate the steps in the construction.
+Two choices enter before one can interpret this grouping geometrically.
 
 ```text
-ordered ticks
--> irrational phi^-2 phase
--> finite return modulus
--> residue branches
--> specified readout into geometry
+recorded ticks
+  ├─ choose a phase increment and circumference → orbit on a circle
+  └─ choose an integer window and a residue test → finite labels
+compare phase drift within each label at the stated resolution
+specify a map to the proposed spatial observable
 ```
 
-An irrational phase prevents exact periodicity. A
-quotient modulo an integer labels a finite number of
-branches. Neither assertion yields a smooth geometry
-without a map and a bound on the accumulated drift.
+For increment $\alpha=\varphi^{-2}$ on the unit circle, the
+integer multiples are dense and no positive multiple is zero
+([`phase_orbit_dense` and `phase_no_positive_return`](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean), `D0-INFORMATION-QUASICRYSTAL-PHASE-UNFOLDING-001`).
+A constant readout still has period one. The finite windows below use their own arithmetic.
 
 The D0 structural return
 
@@ -1978,7 +1978,7 @@ $$
 \varphi_E(44)=20=d_{13}.
 $$
 
-The coincidence links two counts for this choice of window.
+The least positive multiple of both 4 and 11 is 44. Replacing the shell size $s$ by $\max(1,\varphi_E(\operatorname{lcm}(4,s)))$ gives $11\to20\to8\to4\to2\to2$. The shell remains two by induction, even though the step index increases (`D0-PHASE-TOWER-002`).
 
 The second return is
 
@@ -2002,7 +2002,7 @@ $$
 
 Interpreting 35 as an electroweak depth requires the partition and physical identification. The totient calculation does not supply them.
 
-The Lean owner establishes that the φ phase is non-periodic, that the finite return modulus unfolds branches, and that the quasicrystal order is not a periodic lattice.
+The second synchronization test requires divisibility by 10 and 71. Coprimality makes 710 the least positive solution (`D0-PHASE-TOWER-001`). This minimality depends on using those divisors.
 
 ## 01.19a Cut-and-project origin of visible branches
 
