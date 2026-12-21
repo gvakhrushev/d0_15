@@ -60,7 +60,7 @@ $$
 The scene calculation uses the normalized graph Laplacian unless stated otherwise. For a Cartesian product of four
 identical periodic lattices with the sum of the four one-dimensional operators, eigenvalues add and the trace factors as
 $\Theta_L(u)=(\sum_k e^{-u\lambda_{\rm 1d}(k)})^4$.
-This identity uses the product decomposition.
+This uses the product decomposition. The [sixteen copies in the Hodge heat trace](#which-operator-has-sixteen-copies) come from a different factor.
 
 **Units.** Each $u\lambda_i$ must be dimensionless. In normalized units both $u=t$ and
 $u=t^2$ satisfy that requirement for dimensionless $t$. If elapsed durations compose by
@@ -1829,3 +1829,33 @@ $$
 $$
 
 The sign is fixed by the order of occupied roles. In the [two-site-per-role control](../02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md) the differences omit $L$, so the value $-1$ there corresponds to $-4$ here. The [all-level proof](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean) uses the same scalar probe and the full CAR operator (`D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001`). This test excludes one placement of a variable factor. Changing the inner product while holding $d$ fixed preserves nilpotency. Which metric and physical law to use remains a separate question.
+
+### Which operator has sixteen copies?
+
+Fix counting measure on the same cycle product. For the [Hodge operator](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDirac.lean) $D_H=d+d^\ast$, where the forward difference includes $L$, the [square](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracSquare.lean) is
+
+$$
+D_H^2=\Delta_{\rm or}\otimes I_{16},\qquad
+\Delta_{\rm or}=L^2\sum_r(2I-U_r-U_r^{-1}).
+$$
+
+The cross terms cancel by the anticommutation relations. The sixteen occupancy labels are independent copies **for the square**. Each scalar difference must vanish on a zero mode, and the role steps generate every site. Hence the [kernel](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracKernel.lean#L319-L368) consists of constant sections with one amplitude per label. Its dimension is 16 at every level.
+
+Exponentiation commutes with the map $M\mapsto M\otimes I_{16}$. Taking the [matrix trace](../03_FORMALIZATION/D0/Geometry/ArchiveLatremoliereTorusInstantiation.lean#L37-L90) gives
+
+$$
+\operatorname{Tr} e^{-uD_H^2}=16\operatorname{Tr} e^{-u\Delta_{\rm or}}.
+$$
+
+Only the trace divided by the fibre dimension equals the scalar trace in §06.1.1, with the same Laplacian and units. Lean uses three [integer anticommutators](../03_FORMALIZATION/D0/Geometry/ArchiveCARRelations.lean#L136-L150) checked by `native_decide`. The [matrix check](../04_CERTIFICATES/vp_archive_car_dirac_square.py) independently constructs every entry at $L=2,3,4$ and changes one creation sign together with its adjoint.
+
+Two conventions can change the result.
+
+* **Edges.** At $L=2$ the two neighbours coincide. The oriented difference counts both directions. Its Laplacian is twice the simple graph Laplacian with the same edge weight $L^2$. For $L\ge3$ there are two distinct neighbours in each direction pair.
+* **Hopping.** The [hopping matrix](../03_FORMALIZATION/D0/Geometry/ArchiveCARDirac.lean#L74-L115) couples each distinct neighbour with coefficient $L/2$ and Clifford generator $\Gamma_r$. At $L=2$ it is $\sum_r U_r\otimes\Gamma_r$. The shifts commute and square to $I$, so the Clifford relations give $D_{\rm hop}^2=4I$. Its kernel is zero. This rules out transferring the preceding square, kernel or heat identity to both operators.
+
+The register keeps the original questions under `D0-ARCHIVE-CAR-DIRAC-OWNER-001`, `D0-ARCHIVE-CAR-DIRAC-SQUARE-001`, `D0-ARCHIVE-CAR-ZERO-MODE-OWNER-001`, `D0-ARCHIVE-DIRAC-HEATTRACE-MULTIPLICITY-001` and `D0-ARCHIVE-SPECTRAL-TRACE-MULTIPLICITY-GUARD-001`.
+
+On fields constant along role $A$, the first sine and cosine on the three remaining axes give a [proved subspace](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean) for $D_H^2$. Its eigenvalue is $(2L\sin(\pi/L))^2$. Its real dimension is $6\cdot16=96$ for $L\ge3$, and 48 at $L=2$ where the sine terms vanish. The frequency tends to $2\pi$. This one shell leaves open a decomposition into four continuum spinor copies (`D0-ARCHIVE-CAR-SPECTRUM-AMPLIFICATION-001`).
+
+For convergence of the whole geometry one would need a common comparison, the corresponding distance and an estimate for this sequence. The finite dimension and kernel checks (`D0-ARCHIVE-LATREMOLIERE-TORUS-INSTANTIATION-001`) supply only part of that input. If the distances of stages $L,M$ to the same limit are bounded by $C/L,C/M$, the [triangle inequality](../03_FORMALIZATION/D0/Geometry/ArchiveConcreteSpectralPropinquity.lean) gives $C(1/L+1/M)$ between them. Obtaining the stage bounds remains open (`D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001`). See Book 07 §07.52 for the extra condition on spectral windows.

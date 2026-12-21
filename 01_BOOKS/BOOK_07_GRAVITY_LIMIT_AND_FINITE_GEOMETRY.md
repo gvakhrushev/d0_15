@@ -1768,9 +1768,9 @@ d(x_k,x_m)\le C\delta_0^k\frac{1-\delta_0^{m-k}}{1-\delta_0}
 \le\frac{C\delta_0^k}{1-\delta_0}.
 $$
 
-This proves the Cauchy property. Completeness gives a limit with the same tail estimate. `D0-GHP-GOLDEN-CAUCHY-BOUND-001`, `D0-GHP-GOLDEN-CAUCHY-SEQUENCE-001` and `D0-GOLDEN-PSEUDOMETRIC-CAUCHY-OWNER-001` record these results.
+This gives the Cauchy property and, in a complete space, the same tail bound to the limit (`D0-GHP-GOLDEN-CAUCHY-BOUND-001`, `D0-GHP-GOLDEN-CAUCHY-SEQUENCE-001`, `D0-GOLDEN-PSEUDOMETRIC-CAUCHY-OWNER-001`). `D0-GROMOV-HAUSDORFF-DEQUARANTINE-001` is withdrawn. `D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001` requires actual stage algebras, Lip-norms, admissible comparisons and a distance bound (`ASSUMP-RIEFFEL-GHP`).
 
-The hypothesis still needs a distance and an estimate for the actual stages. `D0-GROMOV-HAUSDORFF-DEQUARANTINE-001` is withdrawn. `D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001` requires stage algebras, Lip-norms, admissible comparisons and a bound in the resulting metric. `ASSUMP-RIEFFEL-GHP` names the additional convergence input. Even a limit in that metric would need a separate smoothness argument.
+**Spectral windows.** Even $D=\mathrm{diag}(-1,1)$ and $D+aI$ have spectra at most $a$ apart for $0<a\le1$, yet clipping to $[-1,1]$ leaves $\{-1,1\}$ and $\{-1+a\}$ at distance $2-a$. The [Lean estimate and counterexample](../03_FORMALIZATION/D0/Continuum/SpectralPropinquityContinuityBridge.lean) explain the extra hypothesis in `D0-SPECTRAL-PROPINQUITY-CONTINUITY-BRIDGE-001`. A bound on the distance between the two nonempty windows by $C$ times the stage distance must itself be proved.
 
 [Connes reconstruction](https://arxiv.org/abs/0810.2088) requires structure on a commutative spectral triple beyond a list of eigenvalues. The [conditional Lean statement](../03_FORMALIZATION/D0/Bridge/ConnesReconstructionBridge.lean) simply joins supplied witnesses (`ASSUMP-CONNES-RECONSTRUCTION`). [Jacobson's thermodynamic argument](https://arxiv.org/abs/gr-qc/9504004) uses the Clausius relation, local causal horizons and a specified entropy density. Counting cells in §07.50 alone supplies none of those conditions.
 

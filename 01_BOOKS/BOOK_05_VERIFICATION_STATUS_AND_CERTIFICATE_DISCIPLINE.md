@@ -263,9 +263,9 @@ Labelings form a torsor for $S_9\times S_{11}\times S_{13}$. To treat a choice o
 
 These instances give no rule selecting an arbitrary physical objective. `D0-P-INVARIANT-MINIMAL-001` addresses a different minimum, the common classification by the three vertex orbits. Distinguish observables fixed individually from an algebra preserved as a set.
 
-## 05.9 Negative controls and hostile uniqueness
+## 05.9 What a negative control tests
 
-Try a relabelling, a competing support, a tied score, a changed operator and an extra calibration. Specify which controls must be rejected and which must preserve the answer. An invariant calculation that changes with labels is broken. A selector that accepts two inequivalent optima fails strict uniqueness. A suite that rejects five competitors says nothing about a sixth unless the five exhaust the alternatives.
+State which answers should change when a weight, support or operator changes. For example, a face weight $\theta$ kills every exact density $d_1 B$ [exactly when](../03_FORMALIZATION/D0/Topology/FiniteCochainNoAxion.lean) $d_1^\top\theta=0$. Changing one weight can break this while $d_1d_0=0$ stays true. The [tetrahedron test](../04_CERTIFICATES/vp_no_axion_finite_cochain.py) gives $b_1=0,0,1,3$ with four, three, two and no faces. Neither test excludes a physical axion (`D0-NOAXION-001`).
 
 ## 05.10 Certificate tiers
 

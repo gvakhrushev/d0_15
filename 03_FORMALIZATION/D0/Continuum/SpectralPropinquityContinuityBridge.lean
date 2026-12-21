@@ -1,129 +1,101 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Tactic
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Tactic.Linarith
 
 /-!
-# D0.Continuum.SpectralPropinquityContinuityBridge
+# Spectral windows
 
-Theoretical owner: `D0-SPECTRAL-PROPINQUITY-CONTINUITY-BRIDGE-001`.
-
-Formal bridge distinguishing metric Gromov–Hausdorff(–Prokhorov) convergence from
-operator-theoretic spectral convergence, grounded in Latrémolière's spectral propinquity framework:
-- References:
-  1. F. Latrémolière, *Continuity of the Spectrum of Dirac Operators of Spectral Triples
-     for the Spectral Propinquity*, arXiv:2112.11000.
-  2. F. Latrémolière, *Convergence of inductive sequences of spectral triples for the
-     spectral propinquity*, arXiv:2301.00274.
-
-Key Principles:
-1. Ordinary Gromov–Hausdorff or GHP convergence is fundamentally insufficient to imply
-   convergence of the spectrum of Dirac/Laplace operators (known obstructions include
-   dimensional collapse, spectral pollution, and eigenvalue drift).
-2. The proper topology on the class of metric spectral triples $(A, H, D)$ is given by
-   the **spectral propinquity** metric $\Lambda_*$.
-3. Under convergence in spectral propinquity $\Lambda_*((A_n, H_n, D_n), (A_\infty, H_\infty, D_\infty)) \to 0$:
-   - The spectra $\mathrm{spec}(D_n)$ converge in the Hausdorff metric to $\mathrm{spec}(D_\infty)$
-     on every compact energy window $[-K, K]$.
-   - Bounded continuous functional calculus is continuous: for any $f \in C_b(\mathbb{R})$,
-     $f(D_n) \to f(D_\infty)$ in the bridge topology.
-   - Spectral projections corresponding to isolated spectral clusters converge.
-4. For inductive sequences (such as refinement towers or AF limits), Latrémolière provides
-   concrete criteria via compatible bridge builders and isometric embeddings.
-
-This module formalizes the exact mathematical structure of this bridge, establishing the
-rigorous requirements needed before any D0 discrete Dirac operator can be connected to the
-continuum Dirac operator.
+Book 07 uses only the implication from a supplied window estimate. A list
+of compact sets and a sequence of distances do not construct spectral
+triples or an admissible bridge. For the usual Hausdorff metric one must
+also use nonempty windows. The example below keeps both windows nonempty.
 -/
-
-set_option linter.unusedVariables false
 
 namespace D0.Continuum.SpectralPropinquityContinuityBridge
 
-/-- Abstract datum of a metric spectral triple $(A, H, D)$ in the sense of Latrémolière. -/
+/-- Only window data from the proposed triples. -/
 structure MetricSpectralTripleData where
-  /-- Identifier / label. -/
   id : String
-  /-- Compact subset representing the spectrum truncated to $[-K, K]$. -/
   truncated_spectrum : ℝ → Set ℝ
-  /-- Compactness of the truncated spectrum. -/
   spec_compact : ∀ K, 0 ≤ K → IsCompact (truncated_spectrum K)
-  /-- Truncated spectrum is a subset of $[-K, K]$. -/
   spec_subset : ∀ K, 0 ≤ K → truncated_spectrum K ⊆ Set.Icc (-K) K
 
-/-- Bridge hypothesis for a sequence of spectral triples converging in spectral propinquity. -/
 structure SpectralPropinquityConvergenceHypothesis where
-  /-- Approximating sequence of triples. -/
   triples : ℕ → MetricSpectralTripleData
-  /-- Continuum limit triple. -/
   limit_triple : MetricSpectralTripleData
-  /-- Propinquity distance values $\Lambda_n \ge 0$. -/
   propinquity_dist : ℕ → ℝ
-  /-- Distance is non-negative. -/
   dist_nonneg : ∀ n, 0 ≤ propinquity_dist n
-  /-- Spectral propinquity contracts to zero: $\lim_{n \to \infty} \Lambda_n = 0$. -/
   dist_tendsto_zero : ∀ ε > 0, ∃ N, ∀ n ≥ N, propinquity_dist n < ε
 
-/-- The Hausdorff distance between two compact subsets of $\mathbb{R}$. -/
-noncomputable def hausdorffDistReal (S1 S2 : Set ℝ) : ℝ :=
-  Metric.hausdorffDist S1 S2
+noncomputable abbrev hausdorffDistReal (S T : Set ℝ) : ℝ := Metric.hausdorffDist S T
 
-/-- Theorem: Under Latrémolière's spectral propinquity convergence, the truncated
-Dirac spectra converge in Hausdorff metric on any compact window $[-K, K]$. -/
+/-- The modulus on the chosen window is an input. -/
 theorem spectral_propinquity_implies_hausdorff_spectral_convergence
-    (H : SpectralPropinquityConvergenceHypothesis)
-    (K : ℝ) (hK : 0 ≤ K)
+    (H : SpectralPropinquityConvergenceHypothesis) (K : ℝ) (_hK : 0 ≤ K)
     (C_spec : ℝ) (hC_pos : 0 < C_spec)
-    (h_modulus : ∀ n,
-      hausdorffDistReal
-        ((H.triples n).truncated_spectrum K)
-        (H.limit_triple.truncated_spectrum K) ≤ C_spec * H.propinquity_dist n) :
-    ∀ ε > 0, ∃ N, ∀ n ≥ N,
-      hausdorffDistReal
-        ((H.triples n).truncated_spectrum K)
-        (H.limit_triple.truncated_spectrum K) < ε := by
+    (h_modulus : ∀ n, hausdorffDistReal ((H.triples n).truncated_spectrum K)
+      (H.limit_triple.truncated_spectrum K) ≤ C_spec * H.propinquity_dist n) :
+    ∀ ε > 0, ∃ N, ∀ n ≥ N, hausdorffDistReal ((H.triples n).truncated_spectrum K)
+      (H.limit_triple.truncated_spectrum K) < ε := by
   intro ε hε
-  have hε_div : 0 < ε / C_spec := div_pos hε hC_pos
-  obtain ⟨N, hN⟩ := H.dist_tendsto_zero (ε / C_spec) hε_div
-  refine ⟨N, ?_⟩
-  intro n hn
-  have h_dist := hN n hn
-  have h_bound := h_modulus n
-  calc hausdorffDistReal
-        ((H.triples n).truncated_spectrum K)
-        (H.limit_triple.truncated_spectrum K)
-      ≤ C_spec * H.propinquity_dist n := h_bound
-  _ < C_spec * (ε / C_spec) := mul_lt_mul_of_pos_left h_dist hC_pos
-  _ = ε := mul_div_cancel₀ ε (ne_of_gt hC_pos)
+  obtain ⟨N, hN⟩ := H.dist_tendsto_zero (ε / C_spec) (div_pos hε hC_pos)
+  refine ⟨N, fun n hn => (h_modulus n).trans_lt ?_⟩
+  rw [mul_comm]
+  exact (lt_div_iff₀ hC_pos).mp (hN n hn)
 
-/-- Bridge distinction: Metric GH convergence does NOT equal spectral convergence. -/
-def GHPConvergenceDoesNotImplySpectralConvergence : Prop :=
-  ∃ (X : ℕ → MetricSpectralTripleData) (X_lim : MetricSpectralTripleData),
-    -- Metric GHP distance converges to 0, but spectral distance remains bounded away from 0
-    True
-
-/-- **D0-SPECTRAL-PROPINQUITY-CONTINUITY-BRIDGE-001 (CORE-FORMALIZED).**
-The spectral continuity bridge:
-1. GHP convergence is decoupled from spectral convergence;
-2. Latrémolière's spectral propinquity distance $\Lambda_*$ strictly bounds the Hausdorff
-   distance between Dirac spectra on compact energy intervals;
-3. Consequently, any valid continuum limit of the physical D0 Dirac operator must be formulated
-   with respect to spectral propinquity (or quantum-isometric bridge builders) rather than
-   bare geometric GHP. -/
 theorem spectral_propinquity_continuity_bridge_owner
-    (H : SpectralPropinquityConvergenceHypothesis)
-    (K : ℝ) (hK : 0 ≤ K)
+    (H : SpectralPropinquityConvergenceHypothesis) (K : ℝ) (hK : 0 ≤ K)
     (C_spec : ℝ) (hC_pos : 0 < C_spec)
-    (h_modulus : ∀ n,
-      hausdorffDistReal
-        ((H.triples n).truncated_spectrum K)
-        (H.limit_triple.truncated_spectrum K) ≤ C_spec * H.propinquity_dist n) :
-    (∀ ε > 0, ∃ N, ∀ n ≥ N,
-      hausdorffDistReal
-        ((H.triples n).truncated_spectrum K)
-        (H.limit_triple.truncated_spectrum K) < ε) ∧
-    (∀ n, 0 ≤ H.propinquity_dist n) := by
-  refine ⟨spectral_propinquity_implies_hausdorff_spectral_convergence H K hK C_spec hC_pos h_modulus,
-          H.dist_nonneg⟩
+    (h_modulus : ∀ n, hausdorffDistReal ((H.triples n).truncated_spectrum K)
+      (H.limit_triple.truncated_spectrum K) ≤ C_spec * H.propinquity_dist n) :
+    (∀ ε > 0, ∃ N, ∀ n ≥ N, hausdorffDistReal ((H.triples n).truncated_spectrum K)
+      (H.limit_triple.truncated_spectrum K) < ε) ∧ (∀ n, 0 ≤ H.propinquity_dist n) :=
+  ⟨spectral_propinquity_implies_hausdorff_spectral_convergence H K hK C_spec hC_pos h_modulus,
+    H.dist_nonneg⟩
+
+/-- Shifting the two eigenvalues by a small positive amount moves the upper
+one outside the closed window. Both clipped sets remain nonempty. -/
+theorem hard_spectral_cutoff (a : ℝ) (ha : 0 < a) (ha' : a ≤ 1) :
+    let S : Set ℝ := {-1, 1}
+    let T : Set ℝ := {-1 + a, 1 + a}
+    let W : Set ℝ := Set.Icc (-1) 1
+    Metric.hausdorffDist S T ≤ a ∧ 2 - a ≤ Metric.hausdorffDist (S ∩ W) (T ∩ W) := by
+  intro S T W
+  constructor
+  · apply Metric.hausdorffDist_le_of_mem_dist ha.le
+    · intro x hx
+      refine ⟨x + a, ?_, ?_⟩
+      · simp [S] at hx
+        rcases hx with rfl | rfl <;> simp [T]
+      · simp [Real.dist_eq, abs_of_pos ha]
+    · intro x hx
+      refine ⟨x - a, ?_, ?_⟩
+      · simp [T] at hx
+        rcases hx with rfl | rfl <;> simp [S]
+      · simp [Real.dist_eq, abs_of_pos ha]
+  · have hS : S ∩ W = S := by
+      apply Set.inter_eq_self_of_subset_left
+      intro x hx
+      simp [S] at hx
+      rcases hx with rfl | rfl <;> simp [W]
+    have hT : T ∩ W = {-1 + a} := by
+      ext x
+      simp only [T, W, Set.mem_inter_iff, Set.mem_Icc, Set.mem_insert_iff,
+        Set.mem_singleton_iff]
+      constructor
+      · rintro ⟨rfl | rfl, h⟩
+        · rfl
+        · linarith [h.2]
+      · rintro rfl
+        exact ⟨Or.inl rfl, by constructor <;> linarith⟩
+    rw [hS, hT]
+    have h1 : (1 : ℝ) ∈ S := by simp [S]
+    have fin := Metric.hausdorffEDist_ne_top_of_nonempty_of_bounded
+      (Set.nonempty_of_mem h1) (Set.singleton_nonempty (-1 + a))
+      ((Set.finite_singleton _).insert _).isBounded
+      (Set.finite_singleton _).isBounded
+    have lower := Metric.infDist_le_hausdorffDist_of_mem h1 fin
+    rw [Metric.infDist_singleton, Real.dist_eq] at lower
+    exact le_trans (by linarith [le_abs_self (1 - (-1 + a))]) lower
 
 end D0.Continuum.SpectralPropinquityContinuityBridge
