@@ -71,6 +71,23 @@ class ClaimLocationsTests(unittest.TestCase):
         self.assertEqual(label["label"]["mentions"], ["01_BOOKS/BOOK_01_A.md#L2"])
         self.assertEqual(self.query("absent")["match_count"], 0)
 
+    def test_topic_links_do_not_promote_local_questions(self):
+        from frontier_links import COLUMNS
+        directory = self.root / "02_REGISTRY/frontier"
+        directory.mkdir()
+        (directory / "continuation_frontier.csv").write_text(
+            ",".join(COLUMNS) + "\n"
+            "D0-A,D0-LEGACY-001,,NO-GO,D0.A,test.py,,Finite witness,,False\n"
+            ",D0-QUESTION-001,,PROOF-TARGET,,,D0-A,,Derive a common comparison map,True\n",
+            encoding="utf-8")
+        question = self.query("d0-question-001")
+        self.assertNotIn("research", question)
+        self.assertEqual(question["results"], [])
+        self.assertEqual(question["topics"][0]["depends_on"], "D0-A")
+        self.assertEqual(self.query("D0-LEGACY-001")["results"][0]["claim_id"], "D0-A")
+        self.assertEqual(self.query("D0-A")["topics"][0]["source"],
+                         "02_REGISTRY/frontier/continuation_frontier.csv#L2")
+
     def test_aliases_track_first_lines_and_reject_shadowing(self):
         from book_claim_coverage import alias_view, book_references
         refs = book_references(self.root)
@@ -149,6 +166,17 @@ class ResearchFindTests(unittest.TestCase):
         self.assertEqual(row["snippet"], r"x = y \tag{JD14}")
         (self.root / finder.CONTRACT).unlink()
         self.assertEqual(self.rows("JD14")[0]["links"], [str(self.check)])
+
+    def test_current_price_and_cyrillic_formula_labels(self):
+        self.write(finder.ARGUMENT, "# Контракт\n## На одной записи\nCost и Info\n"
+                   "x = y \\tag{Ск1}\n## Новый шаг\nСк1 и Кв12–14\ny = z \\tag{Ск11а}\n")
+        self.write(self.proof, "# Другая цена\n## Cost−Info\nf = g \\tag{Кв13}\n")
+        self.assertEqual(self.rows("Cost-Info")[0]["path"], str(finder.ARGUMENT))
+        self.assertEqual(self.rows("ск1")[0]["snippet"], r"x = y \tag{Ск1}")
+        self.assertEqual(len(self.rows("Ск11")), 0)
+        self.assertEqual(self.rows("Кв13")[1]["heading"], "Новый шаг")
+        path = citations(self.root, "Ск11а", target="кв13")["path"]
+        self.assertEqual(path[0]["mentions"][0]["text"], "Кв12–14")
 
     def test_formula_excerpt_uses_math_before_closing_environment(self):
         for sep in ("", " ", "\n"):

@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""vp_vnext2_scene_native_feshbach_lift - blocked: F_n^hist needs U_n^hist and Xi (both absent canonically). Controls reject a Feshbach operator defined before U_n."""
-import sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+"""Book 02 §02.15.4. Finite test on the given directed edges."""
+from scene_history import F, check, counts, memory, one_step
 
-def main() -> int:
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: scene-native structures fixed before numbers; no AF revival, "
-          "no manual refinement/measure/Xi/tick/scale, no pullback operator, no physical promotion.")
-    assert (9*24**2 + 11*22**2 + 13*20**2) != (9*24*23 + 11*22*21 + 13*20*19)
-    print('PASS_BLOCKED  no unique refinement rule (Outcome D) -> this owner is not canonically defined.')
-    assert 33 != 718
-    print('FAIL_FORCED_WITHOUT_RULE_REJECTED  declaring this canonical without a forced refinement rule is caught.')
-    print('PASS_VNEXT2_SCENE_NATIVE_FESHBACH_LIFT')
-    return 0
 
-if __name__ == "__main__": raise SystemExit(main())
+def main():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Use the same K(9,11,13) edges for both rules.")
+    counts()
+    one_step()
+    for v, expected in [(0, F(23, 480)), (9, F(9, 24*22) + F(13, 20*22)),
+                        (20, F(9, 24*20) + F(11, 22*20))]:
+        check(memory(True, v) == (expected, expected, 0), "unrestricted defect")
+        check(memory(False, v) == (0, expected, -expected), "non-backtracking defect")
+    print("PASS_LEADING_MEMORY_COEFFICIENT  C U (I-JC) U J differs on all three vertex classes.")
+    print("FAIL_ONE_STEP_SUFFICIENCY_REJECTED  Equal C U J does not fix the second step.")
+    print("MISSING_ARTIFACT  Physical transfer and the full reduced resolvent.")
+    print("PASS_VNEXT2_SCENE_NATIVE_FESHBACH_LIFT")
+
+
+if __name__ == "__main__":
+    main()

@@ -14,10 +14,10 @@ else:
 SCOPE = ("Unverified mentions in tagged GR sections and explicit links to the source paper. "
          "An arrow points from the citing section to the definition. "
          "Proof dependencies and scientific acceptance require separate evidence.")
-TAG = re.compile(r"\\tag\{([A-Za-z]+[0-9]+[A-Za-z]?)\}")
+TAG = re.compile(r"\\tag\{([^\W\d_]+[0-9]+[^\W\d_]?)\}")
 # A TeX command like \in2 is not a reference to IN2.
 MENTION = re.compile(
-    r"(?<![\w\\])([A-Za-z]+)([0-9]+)([A-Za-z]?)(?:[–—-](?:\1)?([0-9]+))?(?!\w)",
+    r"(?<![\w\\])([^\W\d_]+)([0-9]+)([^\W\d_]?)(?:[–—-](?:\1)?([0-9]+))?(?!\w)",
     re.IGNORECASE,
 )
 # Keep visible captions. Suppress destinations, bare URLs and reference definitions.
@@ -110,7 +110,7 @@ def _edges(definitions, refs):
     unique = {k: v[0] for k, v in definitions.items() if len(v) == 1}
     numbers = defaultdict(list)
     for label in unique:
-        if match := re.fullmatch(r"([A-Z]+)([0-9]+)", label):
+        if match := re.fullmatch(r"([^\W\d_]+)([0-9]+)", label):
             numbers[match[1]].append((int(match[2]), label))
 
     evidence = defaultdict(dict)

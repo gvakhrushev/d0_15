@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""vp_vnext2_endpoint_conditional_expectation - C_n is family- and measure-dependent; with no unique refinement rule + no unique measure, no canonical C_n. Controls reject C_n from a selected basis."""
-import sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+"""Book 02 §02.15.4. Finite test on the given directed edges."""
+from scene_history import F, average, check, counts, degree, edges, lift
 
-def main() -> int:
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: scene-native structures fixed before numbers; no AF revival, "
-          "no manual refinement/measure/Xi/tick/scale, no pullback operator, no physical promotion.")
-    assert (9*24**2 + 11*22**2 + 13*20**2) != (9*24*23 + 11*22*21 + 13*20*19)
-    print('PASS_BLOCKED  no unique refinement rule (Outcome D) -> this owner is not canonically defined.')
-    assert 33 != 718
-    print('FAIL_FORCED_WITHOUT_RULE_REJECTED  declaring this canonical without a forced refinement rule is caught.')
-    print('PASS_VNEXT2_ENDPOINT_CONDITIONAL_EXPECTATION')
-    return 0
 
-if __name__ == "__main__": raise SystemExit(main())
+def main():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Use the same K(9,11,13) edges for both rules.")
+    counts()
+    uniform_origins = [F(1, degree[u]) for u, v in edges]
+    observable = [int(degree[u] == 22) for u, v in edges]
+    for weights in (None, uniform_origins):
+        check(average(lift(degree), weights) == degree, "endpoint recovery")
+        expected = average(observable, weights)
+        check(average(lift(expected), weights) == expected, "projection")
+    a, b = average(observable)[0], average(observable, uniform_origins)[0]
+    check((a, b) == (F(11, 24), F(10, 23)), "measure dependence")
+    print("PASS_ENDPOINT_RECOVERY  C J = I on endpoint data.")
+    print("FAIL_MEASURE_INDEPENDENCE_REJECTED", a, b)
+    print("MISSING_ARTIFACT  Derive the physical history law.")
+    print("PASS_VNEXT2_ENDPOINT_CONDITIONAL_EXPECTATION")
+
+
+if __name__ == "__main__":
+    main()

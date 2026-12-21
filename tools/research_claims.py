@@ -7,10 +7,12 @@ if __package__:
     from .audit_lean_claim_references import declarations, module_path
     from .book_claim_coverage import book_references
     from .research_graph import _read
+    from .frontier_links import topic_rows
 else:
     from audit_lean_claim_references import declarations, module_path
     from book_claim_coverage import book_references
     from research_graph import _read
+    from frontier_links import topic_rows
 
 SCOPE = ("Registry and source locations only. Book mentions, declarations and "
          "registered checks each require a separate reading of their scope.")
@@ -36,10 +38,24 @@ def find_claims(root: Path, query: str, limit: int) -> dict:
     def mentions(name):
         return [f"{p.relative_to(root)}#L{n}" for p, n in refs.get(name, ())]
 
-    label = aliases.get(needle.upper())
+    key = needle.upper()
+    label = aliases.get(key)
+    topics = [
+        dict(row, source=f"02_REGISTRY/frontier/{topic}_frontier.csv#L{number}")
+        for topic, table in topic_rows(reg, required=False) for number, row in enumerate(table, 2)
+        if key in (row["claim_id"], row["local_label"])
+    ]
     if label:
         label = dict(label, mentions=mentions(label["legacy_id"]))
         needle = label["canonical_claim_id"].casefold()
+    if topics:
+        owners = {row["claim_id"] for row in topics}
+        if len(owners) != 1 or (label and label["canonical_claim_id"] not in owners):
+            raise ValueError(f"inconsistent registry links for {key}")
+        target = owners.pop()
+        if target and target not in records:
+            raise ValueError(f"unregistered topic result {target}")
+        needle = target.casefold()
     exact = needle.upper()
     matches = []
     source_lines = {name: line for line, name in enumerate(records, 2)}
@@ -79,7 +95,7 @@ def find_claims(root: Path, query: str, limit: int) -> dict:
             for key in result["declared_assumptions"] + result["related_assumptions"]}
     if exact in assumptions:
         keys.add(exact)
-    return dict(scope=SCOPE, query=query, label=label, match_count=len(matches), results=results,
+    return dict(scope=SCOPE, query=query, label=label, topics=topics, match_count=len(matches), results=results,
                 assumptions={key: assumptions[key] for key in sorted(keys)})
 
 
@@ -89,7 +105,19 @@ def render_claims(data):
         target = label["canonical_claim_id"] or "historical label without a release status"
         lines.extend([f"{label['legacy_id']} → {target}", label["note"], *label["mentions"]])
     results = data["results"]
-    if not results and not label and not data["assumptions"]:
+    for row in data["topics"]:
+        ref = row["local_label"] or row["claim_id"]
+        target = row["claim_id"] or "local question without a registered result"
+        lines.append(f"{ref}  {row['source']}  {row['status']}")
+        if row["local_label"]:
+            lines.append(f"  → {target}")
+        if row["exact_finite_object"]:
+            lines.append("  Scope  " + row["exact_finite_object"])
+        if row["exact_missing_artifact"]:
+            lines.append("  Open  " + row["exact_missing_artifact"])
+        if row["depends_on"]:
+            lines.append("  Related inputs  " + row["depends_on"])
+    if not results and not label and not data["assumptions"] and not data["topics"]:
         lines.append("No registered claim or historical label matched this query.")
     if data["match_count"] > 1:
         lines.append(f"{data['match_count']} matches, showing {len(results)}. Use --claim ID for details.")

@@ -1,35 +1,44 @@
 #!/usr/bin/env python3
-"""vp_vnext_perron_gns_tower - D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001 (Phase A2).
+"""Check trace-form preservation on the actual two-block inclusions of Book 02."""
+from golden_arithmetic import mul, powphi
+from vp_inductive_spectral_triple_isometric_leg import adj, check, eye, levels, matrix, mul as product
+from vp_inductive_spectral_triple_tower import extend
 
-The Perron trace is refinement-compatible: trace vectors t_N=(phi,1), t_{N+1}=phi^-1(phi,1) satisfy
-M_phi t_{N+1}=t_N, i.e. 1+phi^-1=phi and phi^-1*phi=1 (tau_{N+1} o iota_N = tau_N). A trace-preserving
-*-inclusion induces an isometry of GNS spaces <iota x,iota y>=<x,y> (form tau(y* x)). So the canonical
-AF/GNS isometric tower EXISTS -- the isometry half of PRIM-ISOMETRIC-DIRAC-J_N is realized for free.
-Reachable controls reject a non-trace-preserving embedding, a chosen GNS state, and a manual basis embedding.
-"""
-import sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
-phi = (1 + 5 ** 0.5) / 2
-def main() -> int:
-    print("=== vp_vnext_perron_gns_tower  trace-preserving inclusion -> GNS isometry (tower EXISTS) ===")
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: the Perron trace compatibility 1+phi^-1=phi is fixed first; the GNS "
-          "isometry <iota x,iota y>=<x,y> follows from trace preservation -- no chosen state, no manual embedding.")
-    assert abs((1 + 1 / phi) - phi) < 1e-12 and abs((1 / phi) * phi - 1) < 1e-12
-    print(f"PASS_TRACE_COMPATIBLE  1+phi^-1={1+1/phi:.6f}=phi; phi^-1*phi=1 (tau_(N+1) o iota_N = tau_N).")
-    # GNS isometry: trace-preserving star-hom preserves <x,y>=tau(star(y)*x). Numeric witness on a 2x2 model.
-    import numpy as np
-    tau = lambda X: float(np.trace(X).real) / X.shape[0]   # normalized trace
-    iota = lambda X: np.kron(X, np.eye(2))                  # a trace-preserving *-inclusion
-    A = np.array([[1.0, 2.0], [0.0, 1.0]]); B = np.array([[0.0, 1.0], [1.0, 1.0]])
-    lhs = tau(iota(B).conj().T @ iota(A)); rhs = tau(B.conj().T @ A)
-    assert abs(lhs - rhs) < 1e-12, "GNS isometry <iota A,iota B> = <A,B>"
-    print(f"PASS_GNS_ISOMETRY  <iota A,iota B>={lhs:.6f} = <A,B>={rhs:.6f} (trace-preserving inclusion is isometric).")
-    nonpres = {"embedding": "scales the trace", "trace_preserving": False}
-    assert not nonpres["trace_preserving"], "control: non-trace-preserving embedding rejected"
-    print("FAIL_NON_TRACE_PRESERVING_REJECTED  a non-trace-preserving embedding is caught.")
-    chosen = {"state": "chosen non-Perron GNS state", "canonical": False}
-    assert not chosen["canonical"], "control: chosen GNS state rejected"
-    print("FAIL_CHOSEN_GNS_STATE_REJECTED  a chosen (non-Perron) GNS state is caught.")
+
+def trace(t, a, n):
+    # tau_0(I) = phi^-2 (phi + 1) = 1.
+    x = sum(t[i][i] for i in range(a))
+    y = sum(t[i][i] for i in range(a, len(t)))
+    return mul(powphi(-n - 2), (y, x))
+
+
+def main():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Compare the same trace form before and after inclusion.")
+    check(powphi(-1) == (-1, 1) and mul(powphi(-1), powphi(1)) == (1, 0), "Perron identities")
+    for n, (x, y) in enumerate(levels(3)):
+        a, b = len(x), len(y)
+        unit = eye(a+b)
+        check(trace(unit, a, n) == trace(extend(unit, a), a+b, n+1) == (1, 0), "normalization")
+        # Pairing with every diagonal matrix unit determines the block trace.
+        for i in range(a+b):
+            p = matrix(a+b, a+b, lambda r, s: int(r == s == i))
+            check(trace(p, a, n) == trace(extend(p, a), a+b, n+1), "weight mismatch")
+        t = matrix(a+b, a+b, lambda i, j: (i-2*j) if (i<a) == (j<a) else 0)
+        u = matrix(a+b, a+b, lambda i, j: (2*i+j+1) if (i<a) == (j<a) else 0)
+        lhs = product(adj(extend(u, a)), extend(t, a))
+        rhs = product(adj(u), t)
+        check(lhs == extend(rhs, a) and trace(lhs, a+b, n+1) == trace(rhs, a, n), "GNS form")
+    print("PASS_TRACE_COMPATIBLE")
+    print("PASS_GNS_ISOMETRY")
+    p = [[1, 0], [0, 0]]
+    check(trace(p, 1, 0) != trace(extend(p, 1), 2, 0), "missed wrong trace scale")
+    print("FAIL_NON_TRACE_PRESERVING_REJECTED")
+    # Uniform normalized matrix traces would assign these projections 1/2 and 2/3.
+    q = extend(p, 1)
+    check(len(q) * p[0][0] != len(p) * sum(q[i][i] for i in range(len(q))), "state mismatch")
+    print("FAIL_CHOSEN_GNS_STATE_REJECTED")
     print("PASS_VNEXT_PERRON_GNS_TOWER")
-    return 0
-if __name__ == "__main__": raise SystemExit(main())
+
+
+if __name__ == "__main__":
+    main()

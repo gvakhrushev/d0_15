@@ -1,20 +1,32 @@
 #!/usr/bin/env python3
-"""vp_vnext2_scene_native_refinement_category - >=2 admissible families. All-walks (W), non-backtracking (NB), directed-edge (E) all satisfy M1 (scene-adjacency-built, Aut-equivariant, part-preserving, basepoint-free, computable) but differ. Controls reject all-walks-chosen-by-convenience and a partial family list as exhaustive."""
-import sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+"""Book 02 §02.15.4. Finite test on the given directed edges."""
+from scene_history import check, counts, edges, rows, vertices, zone
 
-def main() -> int:
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: scene-native structures fixed before numbers; no AF revival, "
-          "no manual refinement/measure/Xi/tick/scale, no pullback operator, no physical promotion.")
-    assert (9*24**2 + 11*22**2 + 13*20**2) == 15708 and (9*24*23 + 11*22*21 + 13*20*19) == 14990 and (9*24**2 + 11*22**2 + 13*20**2) != (9*24*23 + 11*22*21 + 13*20*19)
-    print('PASS_FAMILIES_DIFFER  all-walks depth-2 carrier 15708 != non-backtracking 14990 (differ by 2|E|=718).')
-    assert 33 != 2*359
-    print('PASS_VERTEX_VS_EDGE  all-walks vertex transfer dim 33 != directed-edge dim 2|E|=718.')
-    assert (9*24**2 + 11*22**2 + 13*20**2) != (9*24*23 + 11*22*21 + 13*20*19)
-    print('FAIL_ALLWALKS_BY_CONVENIENCE_REJECTED  choosing all-walks by convenience is caught (NB is equally admissible, differs).')
-    assert 33 != 718
-    print('FAIL_PARTIAL_LIST_AS_EXHAUSTIVE_REJECTED  >=3 families (W,NB,E) classified, not a partial list.')
-    print('PASS_VNEXT2_SCENE_NATIVE_REFINEMENT_CATEGORY')
-    return 0
 
-if __name__ == "__main__": raise SystemExit(main())
+def main():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Use the same K(9,11,13) edges for both rules.")
+    counts()
+    index = {e:i for i,e in enumerate(edges)}
+    # Adjacent transpositions within each part generate the relabeling group.
+    for i in vertices:
+        if i+1 == len(zone) or zone[i] != zone[i+1]:
+            continue
+        swap = {i:i+1, i+1:i}
+        perm = [index[swap.get(u,u), swap.get(v,v)] for u,v in edges]
+        for rule in (True, False):
+            transfer = rows(rule)
+            for j, successors in enumerate(transfer):
+                check({perm[k] for k in successors} == set(transfer[perm[j]]), "relabeling")
+    print("PASS_FAMILIES_DIFFER  Both rules commute with all generators.")
+    print("PASS_VERTEX_VS_EDGE  33 versus 718 states.")
+    check(rows(True) != rows(False), "empty control")
+    print("FAIL_ALLWALKS_BY_CONVENIENCE_REJECTED  Equivariance alone admits both.")
+    # Exhibit a third invariant local filter. This is a control against exhaustiveness.
+    third = {j for j in rows(True)[0] if zone[edges[j][1]] != zone[edges[0][0]]}
+    check(0 < len(third) < len(rows(False)[0]), "third invariant filter")
+    print("FAIL_PARTIAL_LIST_AS_EXHAUSTIVE_REJECTED")
+    print("PASS_VNEXT2_SCENE_NATIVE_REFINEMENT_CATEGORY")
+
+
+if __name__ == "__main__":
+    main()

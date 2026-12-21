@@ -5,37 +5,11 @@ import D0.Geometry.GHPGoldenCauchySequence
 import D0.VNext.AFD0SpectralInvariantComparison
 
 /-!
-# D0.Continuum.PhysicalSceneSpectralTowerInventory
+# D0-PHYSICAL-SCENE-SPECTRAL-TOWER-INVENTORY-001
 
-Theoretical owner: `D0-PHYSICAL-SCENE-SPECTRAL-TOWER-INVENTORY-001`.
-
-Comprehensive audit and structural inventory of N-indexed operators across present-core:
-1. `D0.Geometry.GHPGoldenCauchySequence`:
-   Proves an abstract conditional theorem in complete pseudometric spaces (if consecutive
-   step distances contract geometrically as $C \delta_0^k$, then the sequence is Cauchy and
-   converges). It does NOT construct an explicit sequence of physical D0 scene Dirac/Laplacian
-   operators on $K(9,11,13)$.
-2. `D0.ArchiveRefinementTower.archiveDelta` / `archiveG`:
-   At the base level ($n = 0$), `archiveDelta 0 a b` is defined as the trivial equality kernel:
-   `if a.val = b.val then 1 else 0`.
-   At higher levels ($n + 1$), it is defined strictly by pullback:
-   `archiveDelta (n + 1) a b = archiveDelta n (archiveProjection n a) (archiveProjection n b)`.
-   Therefore, projective compatibility holds by definition (`rfl`), and the operator has no
-   non-trivial geometric spectrum reflecting the spatial diffusion on $K(9,11,13)$.
-3. `D0.Geometry.InfiniteSpectralTower.branchLaplacian`:
-   Analogously defined on branching trees by identical projective pullback.
-4. `D0.VNext.AFD0SpectralInvariantComparison`:
-   The AF martingale Dirac² operator on the Bratteli/GNS space has reduced multiplicity
-   multiset `{1, 3, 8, 21}` (4 distinct eigenvalues), whereas the true scene graph Laplacian
-   has multiplicity multiset `{1, 2, 8, 10, 12}` (5 distinct eigenvalues, trace 718).
-   `spectral_invariant_obstruction` proves that no unitary intertwiner and no scale factor
-   can identify them.
-
-Conclusion / Missing Primitive:
-There is currently NO present-core owner `D0-PHYSICAL-SCENE-SPECTRAL-TOWER-OWNER-001`
-constructing a genuine, non-pullback, scene-anchored physical Laplacian/Dirac tower
-$(H_N, D_N, \pi_N)$ whose short-time asymptotics $a_2$ can be directly identified with
-the Einstein-Hilbert action.
+This module records three assigned classifications, unfolds the equality kernel
+and compares two lists of multiplicities. These tests cannot exclude other
+operators or certify a physical interpretation of the spectral action.
 -/
 
 namespace D0.Continuum.PhysicalSceneSpectralTowerInventory
@@ -97,13 +71,7 @@ structure PhysicalSceneSpectralTowerHypothesis where
   base_eigenvalue_count : ℕ
   h_base_count : base_eigenvalue_count = 5
 
-/-- **D0-PHYSICAL-SCENE-SPECTRAL-TOWER-INVENTORY-001 (CORE-FORMALIZED).**
-Formal inventory of present-core operator candidates:
-1. `GHPGoldenCauchySequence` is an abstract conditional theorem;
-2. `archiveDelta` is a pullback of the base equality kernel;
-3. `afMartingaleDirac` is obstructed by multiplicity mismatch ({1,3,8,21} vs {1,2,8,10,12});
-4. Consequently, no existing module realizes a genuine non-pullback physical scene spectral tower.
-A genuine owner `D0-PHYSICAL-SCENE-SPECTRAL-TOWER-OWNER-001` remains an explicit open primitive. -/
+/-- Classification tags, two defining equations and unequal list lengths. -/
 theorem physical_scene_spectral_tower_inventory_owner :
     ghpGoldenCauchyStatus = OperatorClassification.AbstractConditionalTheorem ∧
     archiveDeltaStatus = OperatorClassification.TrivialPullbackKernel ∧

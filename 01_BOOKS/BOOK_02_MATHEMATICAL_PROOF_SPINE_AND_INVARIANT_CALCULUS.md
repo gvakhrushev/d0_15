@@ -1287,7 +1287,19 @@ The finite Schur complement `W_eff(z)=A−B(D−zI)⁻¹C` is defined off the sp
 
 For binary words forbidding `11`, the allowed continuations of `0` are `0,1` and the only continuation of `1` is `0`. The incidence matrix `[[1,1],[1,0]]` has Perron root `φ` (`D0-BRATTELI-FIBONACCI-REFINEMENT-OWNER-001`, `D0-PERRON-SCALE-FLOW-OWNER-001`). These data provide a scale for the proposed tower (`D0-CANONICAL-RENORMALIZATION-SPECTRAL-TOWER-001`).
 
-For dimensions `2,3,5,8,13`, `vp_inductive_spectral_triple_isometric_leg.py` matches nested eigenbases at four steps and verifies `J_N*J_N=I` and `J_N*D_{N+1}J_N=D_N`. Nesting suffices for this construction. Other compressions may work without nesting. Selecting compatible upward maps from the downward projections of `D0-ARCHIVE-LIGHTPROFINITE-001` remains open (`D0-INDUCTIVE-SPECTRAL-TRIPLE-OWNER-001`, `ASSUMP-CONNES-RECONSTRUCTION`).
+**A compatible tower on words.** Split the words of length $N+1$ by their last digit. The block sizes start at $(a,b)=(1,1)$ and grow to $(a+b,a)$. On $H_N=\mathbb C^a\oplus\mathbb C^b$ let $A_N=M_a(\mathbb C)\oplus M_b(\mathbb C)$ act blockwise. Appending 0 to every word fills the next first block. Only words ending in 0 can append 1. Choose
+
+$$
+\iota_N(A,B)=(\operatorname{diag}(A,B), A),\qquad J_N x=(x,0),\qquad D_0=0,\qquad D_{N+1}=D_N\oplus (N+1)I_a .
+$$
+
+The inclusion preserves multiplication, adjoint and identity. Block multiplication gives $J_N^*J_N=I$, $\iota_N(T)J_N=J_NT$ and $D_{N+1}J_N=J_ND_N$. At every step the previous spectrum is retained and the new eigenvalue has multiplicity $a$. The dimensions $2,3,5,8,13$ belong to the **word spaces**. The algebra and faithful finite trace GNS dimensions are $2,5,13,34,89$.
+
+On the completed union the diagonal operator with domain $\sum_k k^2\|x_k\|^2<\infty$ in grade coordinates is self-adjoint. Its resolvent at $i$ is compact by truncation since each grade is finite and $|k-i|^{-1}\to0$. For $T\in A_N$ the next commutator is $[D_N,T]\oplus0$. Thus every element of the algebraic union preserves the domain and has a bounded commutator. The representations are faithful at each stage and preserve the operator norm.
+
+**Metric obstruction.** Take $p=(1,0)\in A_0$. It commutes with $D_0$, hence with $D$ under all inclusions. The two initial coordinate states evaluate $tp$ at $t$ and $0$. Since $\|[D,tp]\|=0$ for every real $t$, their distance defined by the commutator unit ball is infinite. Changing just the scalar eigenvalue of each new block leaves this obstruction intact. See [Antonescu and Christensen](https://arxiv.org/abs/math/0309044) for a different AF construction with metric hypotheses.
+
+**Scope of `D0-INDUCTIVE-SPECTRAL-TRIPLE-OWNER-001`.** The [embedding](../04_CERTIFICATES/vp_inductive_spectral_triple_isometric_leg.py) and [representation](../04_CERTIFICATES/vp_inductive_spectral_triple_tower.py) checks replay the first four transitions. The proof above concerns the auxiliary word spaces. Relating them to the downward maps of `D0-ARCHIVE-LIGHTPROFINITE-001` and obtaining a physical metric remain open. `ASSUMP-CONNES-RECONSTRUCTION` supplies no such identification.
 
 ### 02.15.3 Scene-matched owners and spectral obstructions
 
@@ -1312,6 +1324,18 @@ The relevant distinctions are visible in the following finite checks (`vp_vnext_
 **The 34-to-33 proposal.** `M₅⊕M₃` has dimension 34. Removing the trace direction leaves dimensions `24,8,1`, distinct from the scene partition `9,11,13` (`D0-VNEXT-AF-ONE-DIMENSIONAL-REDUCTION-CLASSIFICATION-001`). The reduced spectral multiplicities also differ (`D0-VNEXT-AF-D0-SPECTRAL-COMPRESSION-OWNER-001`). This rules out the proposed identification by subtraction (`D0-VNEXT-33-SCENE-ANCHOR-NOGO-001`).
 
 **Histories.** The scene has Laplacian trace 718 (`D0-VNEXT2-SCENE-FINGERPRINT-OWNER-001`). Allowing all length-two walks gives 15708 histories. Excluding immediate reversals removes 718, leaving 14990. Vertex and directed-edge descriptions use 33 and 718 states respectively (`D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`). Specify a history rule and test whether the map preserves the generator, whole heat evolution or required Schur complement.
+
+**Test the retained information.** On the [same directed edges](../04_CERTIFICATES/scene_history.py) let $Jg(u,v)=g(v)$ and let $C$ average uniformly over incoming edges at $v$. Write $P$ for the uniform neighbor step on vertices. Let $U$ act on observables by averaging over edges $(v,w)$ following $(u,v)$. Use all neighbors for rule W and exclude $w=u$ for rule NB. These are two specified stochastic tests. They supply no physical clock.
+
+For each possible successor $w$, exactly $d_v-1$ of the $d_v$ incoming edges permit it under NB. Thus $CUJ=P$ for **both** rules. For W the stronger equality $UJ=JP$ holds. For NB a function that distinguishes the previous vertex detects a difference. Inserting $I=JC+(I-JC)$ gives
+
+$$
+CU^2J-P^2=CU(I-JC)UJ .
+$$
+
+Take a vertex in the part of size 9. Its two-step return probability under W is $(11/22+13/20)/24=23/480$. Under NB it is zero. The discarded component therefore contributes $-23/480$ to that diagonal entry under NB. The [intertwining test](../04_CERTIFICATES/vp_vnext2_scene_spectral_intertwining.py) and [second-step test](../04_CERTIFICATES/vp_vnext2_scene_native_feshbach_lift.py) isolate this difference. A full reduced resolvent still requires a justified transfer (`D0-VNEXT2-SCENE-FESHBACH-LIFT-OWNER-001`).
+
+Even at the same endpoint, [the conditional law](../04_CERTIFICATES/vp_vnext2_endpoint_conditional_expectation.py) matters. The chance that the incoming vertex has degree 22 is $11/24$ under uniform edges and $(11/22)/(11/22+13/20)=10/23$ under uniform origins followed by a uniform step. Under NB the next degree-22 probability changes from $11/24$ to $(11-10/23)/23=243/529$ (`D0-VNEXT2-SCENE-XI-INTERTWINER-OWNER-001`). Distinct carrier sizes alone would establish none of these discrepancies.
 
 ## 02.16 Archive/cosmology proof cells
 
@@ -2171,29 +2195,17 @@ operator only. A physical intertwiner remains open.
 
 ### Seven uses of a sign
 
-The same two-valued arithmetic occurs in
-different constructions. To compare them,
-state the objects on which the signs act
-and the map that transports the action.
+The same two-valued arithmetic occurs in different constructions. To compare them, state the objects on which the signs act and the map that transports the action.
 
-**Elementary data [^b02-59].** Some signs record the parity of a
-step. Others label a central subgroup or the two embeddings of
-a field. An isomorphism of abstract
-groups of order two is unique.
-It does not automatically identify their actions on states.
+**Elementary data [^b02-59].** Some signs record the parity of a step. Others label a central subgroup or the two embeddings of a field. An isomorphism of abstract groups of order two is unique. It does not automatically identify their actions on states.
 
-1. Field conjugation exchanges `φ` and
-  `ψ`. It fixes their sum and product.
+1. Field conjugation exchanges `φ` and `ψ`. It fixes their sum and product.
 2. The error `ε_n=φⁿ−L_n=−ψⁿ` has sign `(−1)^{n+1}` [^b02-60].
-3. The centre, commutator and Frattini
-  subgroups of `Q₈` all equal `{±1}`.
-4. A spin double cover has a two-element kernel. A physical
-  use requires specifying rotations and their lift.
+3. The centre, commutator and Frattini subgroups of `Q₈` all equal `{±1}`.
+4. A spin double cover has a two-element kernel. A physical use requires specifying rotations and their lift.
 5. `Ω₈` includes a sign in its definition.
 6. The toral matrix `T` has determinant `−1`.
-7. The two real embeddings of
-  `ℚ(√5)` account for a factor of
-  two in the rational dimension
+7. The two real embeddings of `ℚ(√5)` account for a factor of two in the rational dimension
   of the quaternion construction.
 
 **Identities joining these counts.** For the given matrix the comparison between the
@@ -2211,30 +2223,18 @@ In particular,
 \det(T^{n+1})=-\det(T^n).
 \]
 
-The sign of the approximation error in item 2 is opposite to
-`det(Tⁿ)`. It has the same period. Requiring a step to preserve the
-determinant excludes odd steps. Selecting the smallest positive
-such step gives two. Parity alone allows every positive even step.
+The sign of the approximation error in item 2 is opposite to `det(Tⁿ)`. It has the same period. Requiring a step to preserve the determinant excludes odd steps. Selecting the smallest positive such step gives two. Parity alone allows every positive even step.
 
-The [formal synthesis](../03_FORMALIZATION/D0/Synthesis/Z2SpinorCover.lean)
-also checks that a specified quaternion sign squares to one,
-a Boolean label has cardinality two and `8=2·4`. These checks leave
-the spin representation and physical orientation map to be supplied.
+The [formal synthesis](../03_FORMALIZATION/D0/Synthesis/Z2SpinorCover.lean) also checks that a specified quaternion sign squares to one, a Boolean label has cardinality two and `8=2·4`. These checks leave the spin representation and physical orientation map to be supplied.
 
-For example, to use the sign as an observable of a scene,
-exhibit an action on the relevant records and a test
-distinguishing its two outcomes. The top-homology calculation below shows why a natural candidate can fail.
+For example, to use the sign as an observable of a scene, exhibit an action on the relevant records and a test distinguishing its two outcomes. The top-homology calculation below shows why a natural candidate can fail.
 
-**Top homology.** On the determinant line of `H₂(K(9,11,13),ℤ)`,
-the three permutation signs appear
-to powers `120,96,80`. All are
+**Top homology.** On the determinant line of `H₂(K(9,11,13),ℤ)`, the three permutation signs appear to powers `120,96,80`. All are
 even. Thus every automorphism acts
 by `+1` despite the top homology
 having rank 960 (`D0-SCENE-TOP-HOMOLOGY-ORIENTATION-TRIVIAL-001`).
 
-For `K(2,2,2)` a swap in one part
-acts by `−1`. This control shows
-that the trivial determinant depends on the sizes of the parts.
+For `K(2,2,2)` a swap in one part acts by `−1`. This control shows that the trivial determinant depends on the sizes of the parts.
 
 **Recovering the scene.** For a positive
 complete tripartite graph `K(a,b,c)` take the

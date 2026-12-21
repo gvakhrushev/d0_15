@@ -194,7 +194,7 @@ The historical summaries `D0-FINAL-CORE-COMPLETION-001` and `D0-FINAL-RESEARCH-T
 
 The incidence matrix of the Fibonacci refinement has Perron root $\varphi$ (`D0-CANONICAL-RENORMALIZATION-SPECTRAL-TOWER-001`, `D0-BRATTELI-FIBONACCI-REFINEMENT-OWNER-001`, `D0-PERRON-SCALE-FLOW-OWNER-001`). Its use as a ratio of nonzero physical scales requires the source condition in Book 03 §03.21.
 
-A trace-preserving $*$-homomorphism preserves the corresponding GNS inner product (`D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001`). This does not determine Dirac scales or ensure agreement with the D0 Laplacian (`D0-VNEXT-MARTINGALE-DIRAC-OWNER-001`, `D0-VNEXT-DIRAC-LAPLACIAN-COMPATIBILITY-OWNER-001`). `D0-INDUCTIVE-SPECTRAL-TRIPLE-OWNER-001` has finite eigenspace inclusions for sizes $2,3,5,8,13$. A compatible system intertwining the actual algebra representations at all levels remains open. The metric comparison is `D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001`.
+A trace-preserving $*$-homomorphism preserves the corresponding GNS inner product (`D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001`). This does not determine Dirac scales or ensure agreement with the D0 Laplacian (`D0-VNEXT-MARTINGALE-DIRAC-OWNER-001`, `D0-VNEXT-DIRAC-LAPLACIAN-COMPATIBILITY-OWNER-001`). `D0-INDUCTIVE-SPECTRAL-TRIPLE-OWNER-001` has an explicit all-level inclusion for the word representation in Book 02 §02.15.2. Its commutator seminorm vanishes on an initial nonscalar projection. A physical representation with a finite metric remains open. The metric comparison is `D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001`.
 
 #### 33-scene anchor and spectral obstruction
 

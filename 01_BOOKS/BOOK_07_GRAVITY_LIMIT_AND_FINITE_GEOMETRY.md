@@ -1610,7 +1610,7 @@ G_0=G-\frac{\operatorname{Tr}G}{32}H,\qquad
 \|G_0\|_{\rm HS}^2=4(15708+718)-1436^2/32=2527/2 .
 $$
 
-`vp_hodge_links_carrier_nogo.py` compares the two projections. The [research ledger](../02_REGISTRY/RESEARCH_LEDGER.md) withdrew the projection-independent claim. The representation question in `D0-HODGE-LINKS-001` remains open. In particular a map to the two polarizations of §07.38 needs frame or symmetry data. A nonzero traceless matrix on vertices supplies no such map.
+`vp_hodge_links_carrier_nogo.py` compares the two projections. The [A-GRAV review](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L14) withdrew the projection-independent claim. The representation question in `D0-HODGE-LINKS-001` remains open. In particular a map to the two polarizations of §07.38 needs frame or symmetry data. A nonzero traceless matrix on vertices supplies no such map.
 
 ### Where 359 is reused
 

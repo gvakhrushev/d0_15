@@ -24,6 +24,8 @@ GR = RESEARCH / "sources/d0_gr_2026-11-18"
 PAPER = RESEARCH / "A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md"
 INDEX = GR / "FOLLOWUPS_RU.md"
 ROUTE = RESEARCH / "D0_GR_PHYSICAL_DYNAMICS_RU.md"
+ARGUMENT = RESEARCH / "D0_GR_CLOSURE_CONTRACT_RU.md"
+PRICE = re.compile(r"\bCost\s*(?:[-−–]|и|and)\s*Info\b", re.I)
 CONTRACT = RESEARCH / "A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md"
 HEADING = re.compile(r"^#{1,6}\s+(.+)")
 FENCE = re.compile(r"^ {0,3}(~~~+|```+)")
@@ -48,11 +50,15 @@ def matcher(query: str):
     if re.fullmatch(r"7[a-z]+(?:\.\d+)*", key, re.I):
         pattern = re.compile(r"(?<!\w)" + re.escape(key) + r"(?!\w|\.\d)", re.I)
         return pattern.search
-    label = re.fullmatch(r"([a-z]+)(\d+)", query, re.I)
+    if PRICE.fullmatch(key):
+        return PRICE.search
+    label = re.fullmatch(r"([^\W\d_]+)(\d+)([^\W\d_]?)", query)
     if not label:
         return re.compile(re.escape(query), re.I).search
 
-    prefix, number = label.groups()
+    prefix, number, suffix = label.groups()
+    if suffix:
+        return re.compile(r"(?<!\w)" + re.escape(query) + r"(?!\w)", re.I).search
     pattern = re.compile(rf"(?<!\w){prefix}(\d+)(?:[–—-](?:{prefix})?(\d+))?(?!\w)", re.I)
 
     def match(line):
@@ -186,6 +192,9 @@ def search(root: Path, query: str, limit: int) -> dict:
                        snippet=excerpt, links=list(dict.fromkeys(targets))[:5])
             # Surface the paper, strategic roadmap and register before repeated mentions.
             priority = 0 if path in (ROUTE, INDEX) else 1 if path == PAPER else 2
+            if path == ARGUMENT and PRICE.fullmatch(query):
+                # The current physical premises are listed here even when no formula is tagged.
+                priority, rank = -1, 0
             hits.append(((rank, priority, str(path), n), row))
     hits.sort(key=lambda item: item[0])
     return dict(query=query, documents=len(files), matching_sections=len(hits),
@@ -199,7 +208,7 @@ def main(argv=None, root: Path = ROOT) -> int:
     mode.add_argument("--citations", metavar="LABEL",
                       help="trace GR formulas and linked source equations (use LABEL@line for a paper label)")
     mode.add_argument("--claim", metavar="ID_OR_TEXT",
-                      help="find registered claims, assumptions, aliases and source locations")
+                      help="find claims, assumptions, topic labels and source locations")
     mode.add_argument("--graph", metavar="ID", help="look up a claim and its conceptual links")
     mode.add_argument("--imports", metavar="MODULE_OR_ID",
                       help="trace local Lean imports from a module, file or registered claim")
@@ -230,6 +239,8 @@ def main(argv=None, root: Path = ROOT) -> int:
             from research_claims import find_claims, render_claims
         try:
             output = find_claims(root, args.claim, args.limit)
+            if not (output["results"] or output["label"] or output["assumptions"] or output["topics"]):
+                output["research"] = search(root, args.claim.strip(), args.limit)
         except (ValueError, OSError) as error:
             parser.error(str(error))
     elif args.citations is not None:
@@ -263,6 +274,10 @@ def main(argv=None, root: Path = ROOT) -> int:
         print(json.dumps(output, ensure_ascii=False, indent=2))
     elif args.claim is not None:
         print(render_claims(output))
+        if output.get("research", {}).get("results"):
+            print("Separate research mentions, outside the claim registry")
+            for hit in output["research"]["results"]:
+                print(f"  {hit['path']}:{hit['line']}  {hit['heading']}")
     elif args.citations is not None:
         print(render_citations(output))
     elif args.graph is not None or args.imports is not None:

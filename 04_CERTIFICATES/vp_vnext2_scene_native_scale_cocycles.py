@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""vp_vnext2_scene_native_scale_cocycles - the admissible scale cocycle family is refinement-dependent (different families give different gaps/diameters/heat-crossovers). No unique cocycle. Controls reject lambda_n=phi^n by declaration."""
-import sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+"""Book 02 §02.15.4. Finite test on the given directed edges."""
+from scene_history import F, check, counts, edges, rows, vertices
 
-def main() -> int:
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: scene-native structures fixed before numbers; no AF revival, "
-          "no manual refinement/measure/Xi/tick/scale, no pullback operator, no physical promotion.")
-    assert (9*24**2 + 11*22**2 + 13*20**2) != (9*24*23 + 11*22*21 + 13*20*19)
-    print('PASS_BLOCKED  no unique refinement rule (Outcome D) -> this owner is not canonically defined.')
-    assert 33 != 718
-    print('FAIL_FORCED_WITHOUT_RULE_REJECTED  declaring this canonical without a forced refinement rule is caught.')
-    print('PASS_VNEXT2_SCENE_NATIVE_SCALE_COCYCLES')
-    return 0
 
-if __name__ == "__main__": raise SystemExit(main())
+def main():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Use the same K(9,11,13) edges for both rules.")
+    counts()
+    sizes = [len(vertices), len(edges)]
+    extensions = [sum(map(len, rows(rule))) for rule in (True, False)]
+    ratios = [F(t, sizes[1]) for t in extensions]
+    check(ratios[0] - ratios[1] == 1, "first disagreement")
+    check(all(F(sizes[1], sizes[0])*r == F(t, sizes[0]) for r, t in zip(ratios, extensions)),
+          "two-step ratios do not compose")
+    print("PASS_COUNT_RATIOS", *ratios)
+    print("FAIL_UNIQUE_GROWTH_REJECTED  Path-count ratios alone depend on the rule.")
+    print("PASS_VNEXT2_SCENE_NATIVE_SCALE_COCYCLES")
+
+
+if __name__ == "__main__":
+    main()

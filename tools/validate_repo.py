@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 import csv, re, sys, collections, os
 from csv_integrity import record_width_errors
+from frontier_links import check_topics
 
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / '02_REGISTRY'
@@ -45,6 +46,11 @@ if physical_claim_rows != len(claims):
 assumptions=read_csv(REG/'assumptions.csv', ['assumption_id','lean_file','claim_id','status'])
 support=read_csv(REG/'formal_support.csv', ['lean_module','lean_file','role','referenced_by'])
 aliases=read_csv(REG/'aliases.csv', ['legacy_id','kind','canonical_claim_id','first_reference','note'])
+
+try:
+    check_topics(REG)
+except (ValueError, OSError, csv.Error, KeyError) as error:
+    err(f'frontier: {error}')
 
 # IDs are unique and nonempty.
 for rows,key,label in [(claims,'claim_id','claim'),(assumptions,'assumption_id','assumption')]:

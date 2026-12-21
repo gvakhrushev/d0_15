@@ -27,7 +27,7 @@ Status: **TERMINAL / M1-UNIVERSALITY-COUNTEREXAMPLE**.
 
 A killing test does not classify all finite catalogue-free carriers: inequivalent multi-line and unused-record carriers survive. Existing M1 uniqueness theorems remain valid only inside their stated admissible architecture classes.
 
-Authoritative statement: `02_REGISTRY/RESEARCH_LEDGER.md`, row `E-M1-UNIV`.
+See [the original E-M1-UNIV finding](../../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L101) and the [current claim scopes](../claims.csv).
 
 ## P2 — genuine SM gauge representation / commutant owner
 

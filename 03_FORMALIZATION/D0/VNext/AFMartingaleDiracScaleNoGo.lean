@@ -3,16 +3,10 @@ import D0.Core.Phi
 import Mathlib.Tactic
 
 /-!
-# D0-VNEXT-MARTINGALE-DIRAC-OWNER-001 — Dirac scale is underdetermined (Phase B, Outcome C)
+# D0-VNEXT-MARTINGALE-DIRAC-OWNER-001
 
-The martingale increments `K_{N+1} = H_{N+1}^GNS ⊖ J_N(H_N^GNS)` are nonzero (the AF dimensions strictly
-grow), so a martingale Dirac `D_AF = Σ_N λ_N Δ_N` is well-defined for any increasing scale `λ_N`. But the
-scale is **not uniquely forced**: distinct admissible laws — e.g. `λ_N = φ^N` and `λ_N = 2^N` — are each
-strictly increasing to `∞` (hence each gives a compact-resolvent AF spectral triple, à la
-Christensen–Ivan) yet differ already at `N=1` (`φ ≠ 2`). So the proposed primitive splits: the GNS
-isometry is one extension (realized), the Dirac **scale selection is a second independent primitive**.
-This is **Outcome C** — a scale-selection no-go. No law is chosen for convenience; the theorem states
-exactly that ≥2 admissible laws survive.
+Strict growth permits different numerical scales. Selecting a physical operator
+requires data beyond this test.
 -/
 
 namespace D0.VNext.AFMartingaleDiracScaleNoGo
@@ -44,20 +38,15 @@ noncomputable def scalePhi (n : ℕ) : ℝ := phi ^ n
 /-- Candidate scale law B: `λ_N = 2^N`. -/
 noncomputable def scaleTwo (n : ℕ) : ℝ := 2 ^ n
 
-/-- **Both candidate scale laws are admissible** (strictly increasing to ∞, giving compact-resolvent
-AF spectral triples). -/
+/-- Both sequences are strictly increasing. -/
 theorem candidate_dirac_scale_family :
     (∀ n, scalePhi n < scalePhi (n + 1)) ∧ (∀ n, scaleTwo n < scaleTwo (n + 1)) := by
   refine ⟨fun n => ?_, fun n => ?_⟩
   · simpa [scalePhi, pow_succ] using
       (lt_mul_iff_one_lt_right (pow_pos (lt_trans one_pos one_lt_phi) n)).mpr one_lt_phi
-  · simpa [scaleTwo, pow_succ] using
-      (lt_mul_iff_one_lt_right (pow_pos (by norm_num : (0:ℝ) < 2) n)).mpr (by norm_num : (1:ℝ) < 2)
+  · simp [scaleTwo, pow_succ]
 
-/-- **D0-VNEXT-MARTINGALE-DIRAC-OWNER-001 (Outcome C, scale-selection NO-GO).** The increments are
-nonzero and ≥2 admissible scale laws (`φ^N`, `2^N`) are each strictly increasing yet distinct at `N=1`
-(`φ ≠ 2`): the Dirac scale is NOT uniquely forced by the AF/Perron data. The scale selection is a second
-independent primitive. -/
+/-- The first increment is positive and the two increasing scales differ at level one. -/
 theorem dirac_scale_underdetermined :
     (0 < dimK 0)
       ∧ (∀ n, scalePhi n < scalePhi (n + 1)) ∧ (∀ n, scaleTwo n < scaleTwo (n + 1))

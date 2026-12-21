@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
-"""vp_vnext2_scene_spectral_intertwining - blocked: with no canonical Xi/operator, the intertwining hierarchy S1-S5 cannot be canonically tested. Controls reject one matching eigenvalue treated as intertwining."""
-import sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+"""Book 02 §02.15.4. Finite test on the given directed edges."""
+from scene_history import average, check, counts, edges, indicator, lift, one_step, step, subtract, vertex_step
 
-def main() -> int:
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: scene-native structures fixed before numbers; no AF revival, "
-          "no manual refinement/measure/Xi/tick/scale, no pullback operator, no physical promotion.")
-    assert (9*24**2 + 11*22**2 + 13*20**2) != (9*24*23 + 11*22*21 + 13*20*19)
-    print('PASS_BLOCKED  no unique refinement rule (Outcome D) -> this owner is not canonically defined.')
-    assert 33 != 718
-    print('FAIL_FORCED_WITHOUT_RULE_REJECTED  declaring this canonical without a forced refinement rule is caught.')
-    print('PASS_VNEXT2_SCENE_SPECTRAL_INTERTWINING')
-    return 0
 
-if __name__ == "__main__": raise SystemExit(main())
+def main():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Use the same K(9,11,13) edges for both rules.")
+    counts()
+    one_step()
+    g = indicator(0)
+    expected = lift(vertex_step(g))
+    check(step(lift(g), True) == expected, "all-walks intertwining")
+    f = step(lift(g), False)
+    check(f != expected and average(f) == vertex_step(g), "lost defect")
+    hidden = subtract(f, expected)
+    check(not any(average(hidden)) and any(average(step(hidden, False))), "kernel invariance")
+    ones = [1] * len(edges)
+    check(step(ones, False) == step(ones, True) == ones, "shared constant eigenvector")
+    print("PASS_ONE_STEP_COMPRESSION")
+    print("FAIL_SHARED_EIGENVALUE_REJECTED  C U J = P can hold when U J differs from J P.")
+    print("MISSING_ARTIFACT  A justified operator and comparison for the required dynamics.")
+    print("PASS_VNEXT2_SCENE_SPECTRAL_INTERTWINING")
+
+
+if __name__ == "__main__":
+    main()
