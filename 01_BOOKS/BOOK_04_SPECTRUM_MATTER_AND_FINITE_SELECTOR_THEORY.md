@@ -687,19 +687,19 @@ $$C=-18a(t-3a)(t+3a).$$
 
 Exclude $a=0$, set $6a=1$ and assign the up label by $t=-3a$. The opposite sign exchanges the two quark singlets. See `D0-SM-HYPERCHARGE-ROW-OWNER-001`, `D0.Matter.SMHyperchargeRowOwner` and `vp_sm_hypercharge_row_owner.py`.
 
-**Six fields.** The minor on columns $0,1,4$ has determinant 3, so the linear kernel has dimension three. The vector $X=B-L=(1/3,-1/3,-1/3,-1,1,1)$ passes all four tests and is independent of $Y$. Lean proves these facts in `D0.Matter.HyperchargeAnomalyVariety.anomaly_free_contains_two_independent`. To extend the cubic to the entire plane one also needs
+**Six fields.** The minor on columns $0,1,4$ has determinant 3. Solve the linear equations with $a=X_0$, $t=X_1+a$, $s=X_4-3a$. Substitution gives
 
-$$\sum_i m_i Y_i^2 X_i=\sum_i m_i Y_i X_i^2=0.$$
+$$X=(a,-a+t,-a-t,-3a,3a+s,3a-s),\qquad C(X)=18a(s-t)(s+t).$$
 
-Both vanish by substitution. Thus $C(aY+bX)=0$ for all $a,b$. The [exact test](../04_CERTIFICATES/vp_hypercharge_anomaly_variety.py) checks the mixed terms and rejects the analogous inference for $Y$ paired with its quark-singlet swap. This proves containment of the plane (`D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001`).
+All rational solutions lie on the three planes $a=0$, $s=t$ or $s=-t$, and every point on them works. See `D0.Matter.HyperchargeAnomalyVariety.six_field_classification` and the [exact test](../04_CERTIFICATES/vp_hypercharge_anomaly_variety.py) (`D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001`). Even with $\nu^c$ neutral ($s=3a$), both singlet orders and the line $a=s=0$ survive. Summing $Y$ and its quark-singlet swap fails the cubic.
 
 **Normalization.** If $Q=T_3+Y$ with $T_3=\pm1/2$ and a $uud$ baryon has integral charge, then $3Y_q+1/2$ is integral. The allowed $Y_q$ are odd multiples of $1/6$. Selecting the smallest positive value gives $1/6$ (`D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001`, `D0.Matter.HyperchargeMinimalDenominator.one_sixth_minimal`, `vp_sm_hypercharge_minimal_denominator.py`). The three-quark rule is a physical input. Counting graph zones cannot supply it.
 
-**Residual freedom.** On the plane above, the left-handed doublet charges fix $a+2b=1$. Varying $b$ now adds $b(0,1,-1,0,-1,1)$, preserving both doublets and changing all four singlets (`vp_hypercharge_bl_freedom_localized.py`). Requiring a neutral $\nu^c$ sets $b=0$. Compare [Lohitsiri and Tong, pp. 2–4](https://arxiv.org/pdf/1907.00514#page=2). Their quantized five-field argument obtains mixed gravitational cancellation from the gauge conditions. The factorization here already used gravitational cancellation. Their Majorana argument also needs a mass term invariant under this gauge group.
+**Choose the branch $s=-t$.** Now $X=uY+b(B-L)$ with $B-L=(1/3,-1/3,-1/3,-1,1,1)$, $a=u/6+b/3$, $t=-u/2$. The observed doublets fix $u+2b=1$. Varying $b$ adds $b(0,1,-1,0,-1,1)$ (`vp_hypercharge_bl_freedom_localized.py`). The sixth charge equals $b$, so neutrality selects the $Y$ line, including zero before normalization. [Lohitsiri and Tong, pp. 2–4](https://arxiv.org/pdf/1907.00514#page=2) use gauge conditions and quantization in the five-field case. Here gravitational cancellation was an input.
 
 ### From graph currents to charges
 
-The connected graph $K(9,11,13)$ has 33 vertices and 359 edges. A spanning tree gives incidence rank 32 and cycle rank $359-32=327$. `D0.Matter.HyperchargeFlowLattice` checks the count (`D0-HYPERCHARGE-FLOW-LATTICE-001`, `vp_hypercharge_graph_flow_owner.py`). A map from currents to the required field labels remains open (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`).
+On $K(9,11,13)$ a spanning tree gives incidence rank 32 and cycle rank $359-32=327$. `D0.Matter.HyperchargeFlowLattice` checks the counts. The [incidence certificate](../04_CERTIFICATES/vp_hypercharge_graph_flow_owner.py) exhibits a unit minor and two maps of the same triangle current to $Y$ and $B-L$ (`D0-HYPERCHARGE-FLOW-LATTICE-001`). Selecting the physical map remains open (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`).
 
 The [zone test](../04_CERTIFICATES/vp_hypercharge_flow_weyl_nogo.py) excludes several direct identifications.
 
@@ -707,7 +707,7 @@ The [zone test](../04_CERTIFICATES/vp_hypercharge_flow_weyl_nogo.py) excludes se
 - Distinct zone sizes make the induced action of graph automorphisms on the zone lines trivial. For equal sizes $11,11,11$ all six zone permutations act and the quotient has spectrum $22,-11,-11$.
 - On orthonormal zone indicators the symmetric adjacency has entries $\sqrt{n_i n_j}$ off the diagonal. Its orthogonal eigenlines do not give a pair of simple $A_2$ roots at $120^\circ$. The irreducible cubic $x^3-359x-2574$ has nonsquare discriminant $6\,185\,264$. Its Galois action on roots supplies no graph symmetry exchanging distinct eigenspaces while commuting with adjacency.
 
-These restrictions on the quotient leave maps from the full edge space undecided.
+**A sufficient condition.** Supply the six states, a common charge readout through the three zone sums with zero value at zero, and a sixth state in the adjacency kernel (`ASSUMP-KERNEL-CHARGE-LOCALIZATION`). All three sums then vanish for that state, hence $b=0$ on the chosen plane (`D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001`). The [converse fails](../04_CERTIFICATES/vp_hypercharge_bl_direction_bridge.py) if one reads only the first zone and the state is supported at a single vertex in the second. Neither the physical readout nor the branch follows from the graph.
 <a name="majorana-frozen-scene"></a>
 
 **Does the graph require a Majorana term?** The [charge result of §04.8](#majorana-albert-charge) assumes uncompensated neutrality. It implies $2b=0$. Conversely, $b=0$ permits the term but cannot force a nonzero mass.

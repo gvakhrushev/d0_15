@@ -1,30 +1,13 @@
 import Mathlib.Tactic
 
 /-!
-# D0-HYPERCHARGE-FLOW-LATTICE-001 — the K(9,11,13) divergence-free current lattice (Lean)
+# D0-HYPERCHARGE-FLOW-LATTICE-001
 
-Python certificate: `04_CERTIFICATES/vp_hypercharge_graph_flow_owner.py`.
-
-Front P1 carrier: the complete tripartite graph `K(9,11,13)` (zones 9, 11, 13). The space of
-**divergence-free** integer edge-currents (Kirchhoff conservation `div(J)(v) = 0` at every vertex)
-is the cycle lattice `ker(B)` of the oriented incidence matrix `B`. For a connected graph its
-dimension is the **cycle rank** (first Betti number)
-
-  `dim ker(B) = E − V + 1`,
-
-because `rank(B) = V − 1` on a connected graph. Here `V = 33`, `E = 9·11 + 9·13 + 11·13 = 359`, so the
-divergence-free current lattice has dimension `359 − 33 + 1 = 327`. That is the finite object closed here.
-
-HONESTY BOUNDARY.
-* **CERT-CLOSED here (`D0-HYPERCHARGE-FLOW-LATTICE-001`):** the cycle-rank identity — the
-  divergence-free edge-current lattice of `K(9,11,13)` has dimension exactly `327`.
-* **CRITICAL honest fact (also encoded):** the one-generation anomaly-free charge space is **2-dimensional**
-  (spanned by hypercharge `Y` and `B−L`). `B−L = (q=1/3, u^c=−1/3, d^c=−1/3, ℓ=−1, e^c=1, ν^c=1)` is itself
-  anomaly-free (gravitational and cubic `U(1)` sums vanish) with **denominator 3**. Hence neither the
-  327-dimensional graph flow NOR anomaly-freedom alone forces the hypercharge denominator `6`. (The `6` is
-  closed separately and correctly by the integrality route `D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001`.)
-* **Stays PROOF-TARGET (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`):** the flow→Weyl-ledger map `Φ` that would
-  pick out the SM hypercharge row from the 327-dimensional current lattice. It is not constructed.
+The connected-graph formulas give incidence rank 32 and cycle rank 327.
+This file evaluates those formulas and checks the B−L witnesses.
+`vp_hypercharge_graph_flow_owner.py` checks the actual matrix with a unit
+minor and exhibits two readouts of a common current. Physical selection
+remains open in D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001.
 -/
 
 namespace D0.Matter.HyperchargeFlowLattice
@@ -50,25 +33,18 @@ theorem vertexCount_eq : vertexCount = 33 := by decide
 /-- The edge count is `359` (a nontrivial finite identity: `99 + 117 + 143`). -/
 theorem edgeCount_eq : edgeCount = 359 := by decide
 
-/-- **Cycle-rank identity.** The divergence-free edge-current lattice of `K(9,11,13)` has dimension
-`E − V + 1 = 359 − 33 + 1 = 327`. -/
+/-- Cycle count using the connected-graph formula. -/
 theorem cycleDim_eq : cycleDim = 327 := by decide
 
-/-- The rank of the oriented incidence matrix on the connected carrier: `rank(B) = V − 1 = 32`.
-Combined with `cycleDim`, this is the rank–nullity split `rank(B) + dim ker(B) = E`. -/
+/-- Incidence count assuming connectedness. -/
 def incidenceRank : Nat := vertexCount - 1
 
 theorem incidenceRank_eq : incidenceRank = 32 := by decide
 
-/-- **Rank–nullity on the incidence matrix.** `rank(B) + dim ker(B) = E`, i.e. `32 + 327 = 359`. The
-edge space splits into the coboundary part (`rank 32`) and the divergence-free cycle lattice (`dim 327`). -/
+/-- Check that the two counts sum to the number of edges. -/
 theorem rank_nullity_split : incidenceRank + cycleDim = edgeCount := by decide
 
-/-! ## The anomaly-free charge space is 2-dimensional; `B−L` has denominator 3.
-
-The honest obstruction: anomaly-freedom does not pin the denominator to `6`. We exhibit a SECOND
-anomaly-free row, `B−L`, with denominator `3`. Together with hypercharge `Y` it spans a 2-dim space.
--/
+/-! ## A second solution with denominator 3. See `HyperchargeAnomalyVariety` for the full locus. -/
 
 /-- `B−L` charges of the one generation (left-handed Weyl convention), in the field order
 `(q, u^c, d^c, ℓ, e^c, ν^c)`. Note the denominators are all `3` or `1`. -/
@@ -120,10 +96,7 @@ theorem bMinusL_denominator_three :
   have hz : (1 : ℤ) = 3 * k := by exact_mod_cast h3
   omega
 
-/-- Hypercharge `Y` and `B−L` are **linearly independent** charge rows: a hypothetical scalar `c` with
-`Y = c · (B−L)` on the quark and lepton-singlet entries is impossible. (`Y_q = 1/6`, `Y_{e^c} = 1` vs.
-`(B−L)_q = 1/3`, `(B−L)_{e^c} = 1`: `c = 1/2` from the quark forces `Y_{e^c} = 1/2 ≠ 1`.) This witnesses
-that the anomaly-free space is at least 2-dimensional. -/
+/-- The quark and lepton-singlet charges would give incompatible proportionality factors. -/
 theorem Y_and_BminusL_independent :
     ¬ ∃ c : ℚ, (1 / 6 : ℚ) = c * bMinusL 0 ∧ (1 : ℚ) = c * bMinusL 4 := by
   rintro ⟨c, hq, he⟩
@@ -133,13 +106,7 @@ theorem Y_and_BminusL_independent :
   have hc2 : c = 1 := by linarith
   rw [hc1] at hc2; norm_num at hc2
 
-/-- **D0-HYPERCHARGE-FLOW-LATTICE-001 (CERT-CLOSED).** The finite cycle lattice of `K(9,11,13)`:
-(i) `V = 33`, `E = 359`; (ii) the divergence-free edge-current lattice has dimension `327`
-(`= E − V + 1`, the cycle rank, with incidence rank `32` giving the rank–nullity split `32 + 327 = 359`);
-(iii) anomaly-freedom does NOT force denominator `6` — `B−L` is a second anomaly-free row (gravitational
-and cubic sums vanish) with denominator `3`, linearly independent of hypercharge `Y`. Therefore the
-`327`-dim flow plus anomaly-freedom leave the SM hypercharge row underdetermined; the flow→Weyl-ledger
-map `Φ` (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`) is the exact missing artifact and stays PROOF-TARGET. -/
+/-- Graph counts, two B−L sums, the quark denominator and independence from Y. -/
 theorem hypercharge_flow_lattice_closed :
     vertexCount = 33
       ∧ edgeCount = 359
