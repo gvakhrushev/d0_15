@@ -1071,7 +1071,7 @@ $$
 
 Telescoping along a shortest path bounds $|f_p-f_q|$ by the graph distance on this unit ball. The function $f_x=d(p,x)$ attains equality (`D0-CONNES-DISTANCE-GEODESIC-001`). On the path of three vertices, using vertex adjacency for $D$ instead gives norm $\sqrt2$ for $f=(0,1,2)$, versus one with edge blocks. No clock enters this calculation.
 
-`D0-IM-003` supplies a semigroup identity. `D0-SMOOTH-001` takes compatibility, nondegeneracy, heat convergence, a four-dimensional Weyl law and signature as inputs. The smooth interpretation in `D0-SMOOTH-MANIFOLD-PASSPORT-001` also depends on two steps.
+`D0-IM-003` supplies a semigroup identity. `D0-SMOOTH-001` assumes compatibility, nondegeneracy, heat convergence, a four-dimensional Weyl law and signature. The [flat heat limit](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling) covers the specified periodic differences. The smooth interpretation in `D0-SMOOTH-MANIFOLD-PASSPORT-001` also needs the following two steps.
 
 - `D0-RIEFFEL-GHP-CONTINUUM-OWNER-001` requires a specified convergence claim (`ASSUMP-RIEFFEL-GHP`).
 - `D0-CONNES-RECONSTRUCTION-OWNER-001` requires the hypotheses of reconstruction on the limit (`ASSUMP-CONNES-RECONSTRUCTION`).
@@ -1562,7 +1562,7 @@ For a graph Laplacian $\Delta$ one possible local statistic is $I(S,u)=\sum_{i\i
 
 ### Three tests of a four-dimensional grid
 
-1. **Scaling.** In `vp_archive_heat_trace_weyl_dimension.py` a periodic side of length $N$ has eigenvalues $4N^2\sin^2(\pi j/N)$. The four-axis heat trace is the fourth power of the one-axis sum. For sides 48, 64, 96 and 128 the effective dimensions are about 4.081, 4.042, 4.018 and 4.010. Using two axes instead gives about 2.005 at side 128. The calculation tests the supplied dimension (`D0-ARCHIVE-HEATTRACE-001`).
+1. **Scaling.** `vp_archive_heat_trace_weyl_dimension.py` gives effective dimensions 4.081, 4.042, 4.018 and 4.010 at sides 48, 64, 96 and 128. Two axes give 2.005 at side 128 (`D0-ARCHIVE-HEATTRACE-001`). [Book 06 derives](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling) the fourth power from the supplied axes and shows why the coefficient $1/(16\pi^2)$ requires refinement before short time. Holding the side fixed gives zero for the same scaled limit.
 2. **Fit.** In `vp_archive_heat_trace_expansion_fit.py` a fit of $u^2\Theta(u)$ to $a_0+a_1u+a_2u^2$ at side 128 gives relative RMSE $0.0009124$ and $a_1\simeq-0.00541$ (`D0-HEAT-TRACE-FIT-001`). Finite spacing and the time window matter even on a flat torus. Compare with the analytic assumptions in §07.6.
 3. **Admissibility.** `D0-SPECTRAL-ACTION-ADMISS-001` assumes the heat trace, signature and cutoff conditions. `vp_spectral_action_expansion_stability.py` checks the finite model. An Einstein term would require control on curved inputs and their variations.
 

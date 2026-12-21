@@ -2030,7 +2030,7 @@ There are three objects to compare. A substitution produces a word, a rotation p
 Check the following data before identifying any of the three.
 
 - The time operator `T` has golden-slope eigendirections, namely `φ⁻¹` and `−φ` (the conjugate pair of the response equation `x²+x−1=0` re-used by the time layer).
-- Under the chosen relabelling the Fibonacci substitution `a→ab, b→a` and the mechanical word of slope `φ⁻²` agree for the first 4,000 letters in the finite check. Integer floors use `⌊kφ⌋ = (k+⌊√(5k²)⌋)//2` for positive `k`.
+- With the chosen labels, `a→ab, b→a` and the mechanical word of slope `φ⁻²` agree on the first 4,000 letters. For positive `k` use `⌊kφ⌋ = (k+⌊√(5k²)⌋)//2`. For every integer `m` the fractional parts of `mφ⁻²` and `−mφ` agree because their difference is `2m`. Detecting the corresponding Bragg peaks remains an experimental target (`D0-QUANT-MET-004`).
 
 An all-time comparison must specify
 

@@ -60,7 +60,7 @@ $$
 The scene calculation uses the normalized graph Laplacian unless stated otherwise. For a Cartesian product of four
 identical periodic lattices with the sum of the four one-dimensional operators, eigenvalues add and the trace factors as
 $\Theta_L(u)=(\sum_k e^{-u\lambda_{\rm 1d}(k)})^4$.
-This uses the product decomposition. The [sixteen copies in the Hodge heat trace](#which-operator-has-sixteen-copies) come from a different factor.
+See [the proof and order of limits](#06spectral1-what-converges-under-fresh-sampling). The [sixteen copies in the Hodge heat trace](#which-operator-has-sixteen-copies) count fibre labels.
 
 **Units.** Each $u\lambda_i$ must be dimensionless. In normalized units both $u=t$ and
 $u=t^2$ satisfy that requirement for dimensionless $t$. If elapsed durations compose by
@@ -1151,7 +1151,7 @@ B x=(x_0,\ldots,x_{N-1},x_0),\qquad
 (Bx)^\top L_{N+1}(Bx)=\sum_{j=0}^{N-1}(x_{j+1\bmod N}-x_j)^2.
 $$
 
-The added edge joins two equal values, contributing zero.
+The added edge contributes zero. [Sampling fixed frequencies](#06spectral1-what-converges-under-fresh-sampling) uses a different comparison between levels.
 
 By polarization $B^\top L_{N+1}B=L_N$. This equality compares quadratic forms. The lift is not an isometry in counting measure, since $B^\top B=I+e_0 e_0^\top$.
 
@@ -1806,8 +1806,8 @@ $$
 B_n=A_0(1-\varphi^{-n}),\qquad B_{n+1}-B_n=p^2 A_n\ge0 .
 $$
 
-An observer can gain access to degrees of freedom previously outside the readout.
-Such a change can decrease the entropy of the observed subsystem while $B_n$ continues to grow.
+This identity gives no calibrated observer flux. For any $\lambda$ with $F-\lambda P\succeq0$ and Hermitian $\Pi$, the trace of $\Pi(F-\lambda P)\Pi$ is nonnegative. Identifying $\lambda$ with $p^2$ requires a measurement (`D0-QUANT-MET-003`).
+An observer gaining access to more degrees of freedom may see entropy fall while $B_n$ grows.
 
 The observer and medium projections $P_{\rm obs},P_{\rm med}$ need a map preserving
 histories and tests. Suppose an old bit and a fresh flag are independent with the same
@@ -1895,3 +1895,36 @@ $$
 Let $K$ bound $L|f(y)-f(x)|$ on every edge. Cauchy–Schwarz on the four terms per row and the energy identity for $D^2$ give $L^2\|Eu\|_2^2\le 4K^2\|Du\|_2^2$. Substitute $D^+u$ to get $\|\rho(f)-\pi(f)\|_{2\to2}\le 2K/L$. This tends to zero for uniformly bounded $K$.
 
 The identity does **not** imply multiplicativity. For $f=1_{\{x_A=0\}}$, [integer matrix products](../04_CERTIFICATES/vp_archive_pseudoinverse_twist.py) give $\rho(f)^2\ne\rho(f)$ at $L=2,3$, although $f^2=f$. See `D0-ARCHIVE-PSEUDOINVERSE-TWIST-OWNER-001` and `D0-ARCHIVE-TWIST-DISPLACEMENT-BOUND-001` for the scope of the two positive results.
+
+### 06.spectral.1 What converges under fresh sampling?
+
+Keep the same oriented difference $\Delta_{\rm or}$ and put $\Theta_L(u)=\operatorname{Tr} e^{-u\Delta_{\rm or}}$. On each new grid sample the same integer frequency $k\in\mathbb Z^4$ by reduction modulo $L$. This choice differs from copying the first vertex in §06.33. The [Fourier calculation](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean) gives
+
+$$
+\lambda_L(k)=4L^2\sum_r\sin^2(\pi k_r/L),\qquad
+0\le4\pi^2\sum_r k_r^2-\lambda_L(k)\le
+\frac{4\pi^4}{3L^2}\sum_r k_r^4 .
+$$
+
+Indeed $0\le x^2-\sin^2 x\le x^4/3$ follows for $x\ge0$ from $x-x^3/6\le\sin x\le x$ and extends by symmetry. The bound is useful for fixed $k$. It grows with $k$, so summation needs another estimate.
+
+Fourier inversion gives every mode with its multiplicity. The trace factors as
+
+$$
+\Theta_L(u)=\left(\sum_{j=0}^{L-1} e^{-4uL^2\sin^2(\pi j/L)}\right)^4
+\ \longrightarrow\
+\left(\sum_{m\in\mathbb Z}e^{-4\pi^2 u m^2}\right)^4=:\Theta(u)
+\qquad(u>0).
+$$
+
+Choose the representatives $-L/2<m\le L/2$, counting the even endpoint once. The chord bound for sine gives $4L^2\sin^2(\pi m/L)\ge16m^2$. Extend each summand by zero outside this interval. The summable bound $e^{-16u m^2}$ permits the limit. The full Hodge square carries sixteen copies at every level and in this limit.
+
+**The order matters.** Poisson summation gives
+$$
+u^2\Theta(u)=\frac{1}{16\pi^2}\left(\sum_{m\in\mathbb Z} e^{-m^2/(4u)}\right)^4
+\ \longrightarrow\ \frac{1}{16\pi^2}
+\qquad(u\downarrow0).
+$$
+Only the zero term survives in the last sum. For fixed $L$ the finite trace tends to $L^4$ and $u^2\Theta_L(u)\to0$. The two iterated limits differ (`D0-ARCHIVE-PRODUCT-SPECTRUM-CONVERGENCE-001`).
+
+Assigning eigenvalues by list position gives $K+1$ values at or below each integer $0\le K<L^4$ (`D0-ARCHIVE-ENUMERATION-SPECTRUM-WEYL4-NOGO-001`). It cannot replace the oriented difference. The flat heat limit establishes no curved response, signature or compatibility of the transported record with the sampled modes. See [Book 07 §07.41](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0741-from-heat-traces-to-a-finite-response).
