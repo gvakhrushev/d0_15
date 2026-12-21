@@ -120,7 +120,7 @@ The [shared vocabulary](../02_REGISTRY/VOCABULARY.md) supplies a starting point.
 | Bridge | An implication requiring the stated identification or calibration |
 | External comparison | The outcome on the named data under the fixed protocol |
 
-A finite exhaustive check can establish a finite theorem. A numerical sample cannot replace exhaustiveness. A fit can suggest a model, but testing on the data used to select it is an in-sample comparison.
+A finite exhaustive check can prove a finite theorem. A fit on the data used to select it is an in-sample comparison. The [Lean status tests](../03_FORMALIZATION/D0/TheoremLedger/ReleaseStatus.lean) check three core labels (`D0-LEAN-CORE-001`) and two conditional labels (`D0-LEAN-BRIDGE-001`). Check the declarations and their hypotheses separately.
 
 ## 05.5 Claim object schema
 

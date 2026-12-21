@@ -712,7 +712,7 @@ Each check has a numeric part and a separate question about the model that suppl
 
 ### 03.19.1 From the electron slot to SI units
 
-Reproduce the example using $m_ec^2=0.5109989506917533\,{\rm MeV}$ as the fixed numerical input. Extra digits here allow a replay of the arithmetic.
+Reproduce the example in `D0-METRO-002` using $m_ec^2=0.5109989506917533\,{\rm MeV}$ as the fixed input. The extra digits allow a replay of the arithmetic.
 
 The conversion uses
 

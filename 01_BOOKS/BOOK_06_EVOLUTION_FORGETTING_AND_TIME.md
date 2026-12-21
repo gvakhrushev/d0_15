@@ -1800,20 +1800,20 @@ corresponding sections above. See also the [shared vocabulary](../02_REGISTRY/VO
 
 ## 06.V16-TWO-SPLIT-RULE — medium archive and observer purification
 
-In the medium split of §06.40, for $A_0\ge0$,
+In the medium split of §06.40, $B_n=A_0(1-\varphi^{-n})$ gives $B_{n+1}-B_n=p^2 A_n\ge0$ for $A_0\ge0$. An observer gaining access to more degrees of freedom may see entropy fall while $B_n$ grows.
+
+**What changes for the observer?** For nested orthogonal projections $\Pi\le P$, set $F(P)=PU^\dagger(I-P)UP$ as in Book 00. The difference $P-\Pi$ is itself an orthogonal projection (`D0-QUANT-MET-002`). With $V=(P-\Pi)U\Pi$,
 
 $$
-B_n=A_0(1-\varphi^{-n}),\qquad B_{n+1}-B_n=p^2 A_n\ge0 .
+F(\Pi)-\Pi F(P)\Pi=V^\dagger V\succeq0.
 $$
 
-This identity gives no calibrated observer flux. For any $\lambda$ with $F-\lambda P\succeq0$ and Hermitian $\Pi$, the trace of $\Pi(F-\lambda P)\Pi$ is nonnegative. Identifying $\lambda$ with $p^2$ requires a measurement (`D0-QUANT-MET-003`).
-An observer gaining access to more degrees of freedom may see entropy fall while $B_n$ grows.
+The traces agree exactly when $V=0$ ([proof](../03_FORMALIZATION/D0/Metrology/QuantumLimits.lean), `D0-QUANT-MET-001`). A state sent outside both windows can have nonzero leakage in both and zero difference. [Compare the three permutations](../04_CERTIFICATES/vp_quantum_metrology_limits.py).
+For any $\lambda$ with $F(P)-\lambda P\succeq0$, the trace after compression by $\Pi$ stays nonnegative. A flux value of $p^2$ needs an independent calibration (`D0-QUANT-MET-003`).
 
-The observer and medium projections $P_{\rm obs},P_{\rm med}$ need a map preserving
-histories and tests. Suppose an old bit and a fresh flag are independent with the same
-frequency $k$. They [disagree with probability](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1194-L1198) $2k(1-k)$. Read the old event across all its continuations.
+Changing the observer also requires a map preserving histories and tests. An old bit and an independent fresh flag of the same frequency $k$ [disagree with probability](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1194-L1198) $2k(1-k)$. Read the old event across all its continuations.
 
-A Page curve for a specified subsystem needs a state, an evolution and a sequence of observer windows. Relabelling the monotone amount $B_n$ supplies none of these.
+A Page curve for a specified subsystem needs a state, an evolution and a sequence of observer windows.
 
 ## 06.spectral. Which site weights preserve the differential?
 
