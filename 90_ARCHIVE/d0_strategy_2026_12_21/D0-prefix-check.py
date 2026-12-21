@@ -1,4 +1,4 @@
-"""Finite checks for §§29–57, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–58, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1773,6 +1773,77 @@ def clock_cut_scale(add, mul, scale, zero, one, a, p, adj, prod, plus, coeff, tr
     assert check([bad]*4, overlap=True) == zero
 
 
+def one_retained_bound(add, mul, scale, zero, one, a, p):
+    # Both stages have integer gross invoices and endpoint information.
+    inv = add(one, p)
+    weights = {-2: mul(inv, inv), -1: inv, 0: one}
+    for n in range(1, 5):
+        weights[n] = mul(weights[n-1], p)
+    assert mul(p, inv) == one
+    for offset in (0, 1, 2):
+        masses, held = [], []
+        for t, change in enumerate((-offset, offset)):
+            def info(stage, port):
+                return 2 + (port ^ ((stage*(1+offset)) % 2))
+            values = []
+            for j in range(2):
+                k, left, right = 1+j, info(t, 0), info(t+1, j)
+                bill = k+change+left+right
+                assert bill > 0 and bill % 2 == 0
+                assert (k+left+right) % 2 == offset % 2
+                c = bill//2
+                values.append(weights[2*c-left-right])
+            g = add(*values)
+            assert values == [mul(g, p), mul(g, weights[2])]
+            # The conjugate and norm in Z[p], p' = -1-p.
+            x, y, z, w = g
+            assert y == w == 0 and abs(x*(x-z)-z*z) == 1
+            masses.append(g)
+            held.append(values[0])
+        assert mul(*masses) == one
+        assert held == ([p, p], [one, weights[2]], [inv, weights[3]])[offset]
+    print("One retained bound: p, 1 and 1/p at exponent offsets 0, 1 and 2")
+
+
+def clock_scale_derivative():
+    # Complex step of G12 itself. Transpose continues the real adjoint analytically.
+    import numpy as np
+    p, z = (np.sqrt(5.)-1)/2, 2.**-20
+    beta, eps = 2*p*p, 1.e-18
+    G = np.array([[np.sqrt(p), -p], [p, np.sqrt(p)]])
+    parts = np.repeat(np.arange(3), [9, 11, 13])
+    graph = (parts[:, None] != parts[None, :]).astype(float)
+    assert graph.sum() == 2*359
+    c = 1/(2+graph.sum(axis=1))
+    spatial = np.sqrt(np.outer(c, c))*(np.diag(graph.sum(axis=1))-graph)
+    P = np.diag([1., 1., 0., 0.]*2)
+    I = np.eye(8)
+
+    def slope(rate, r, s):
+        h = 1j*eps
+        angle = 0.7+rate*h
+        work = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+        T = np.zeros((8, 8), dtype=complex)
+        T[4:, :4] = np.kron(G, work)*np.exp(r*h)
+        T[:4, 4:] = np.kron(G, np.eye(2))*np.exp(s*h)
+        lap = np.kron(spatial, I) + np.kron(np.diag(c), np.einsum("ki,kj->ij", I-T, I-T))
+        lam, axes = np.linalg.eigh(lap.real)
+        w = np.exp(-beta*lam)
+        diagonal = np.einsum("ji,jk,ki->i", axes, lap.imag/eps, axes)
+        heat = -2*sum(w*diagonal)/(359*len(T)+2*sum(w))
+        leak = (1-P.diagonal())[:, None]*T*P.diagonal()
+        F = np.einsum("ki,kj->ij", leak, leak)
+        fb = -np.log(np.linalg.det(I-z*F))
+        return np.array([heat, fb.imag/eps])
+
+    work, drift = slope(1, 0, 0), slope(0, 1, 0)
+    assert abs(work[0]) > 1.e-9 and abs(drift[0]) > 1.e-5
+    assert abs(drift[1]-4*z*p*p/(1-z*p*p)) < 1.e-16
+    np.testing.assert_allclose(slope(1, 1, -1), work, atol=2.e-14, rtol=1.e-10)
+    np.testing.assert_allclose(slope(0, 1, -1), 0, atol=2.e-14)
+    print("G12 scale derivative, 425 x 8 modes; work and unbalanced control:", work, drift)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1805,8 +1876,10 @@ if __name__ == "__main__":
     read_only_on_no(*ring)
     print("Active invoices: unequal scene degrees detect each offset even at unchanged joint weight")
     print("One cut slope separates balanced fees and archive twists; fixed-angle and overlap controls verified")
+    one_retained_bound(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
         clock_writer_comparison()
         second_lap_check()
+        clock_scale_derivative()
