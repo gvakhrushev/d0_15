@@ -1,41 +1,13 @@
-import Mathlib.Tactic
-import Mathlib.Data.Nat.Factorization.Defs
+import D0.Synthesis.ZoneCountFromSpectrum
+import Mathlib.Data.List.Prime
 
-/-!
-# Removing the enumeration assumption from the spectral zone-count derivation
-
-`D0.Synthesis.ZoneCountFromSpectrum` derives the zone count from the spectral pair
-`(D, H) = (1287, 960)`, but its enumeration of the eleven factorisations was justified by the
-arithmetic remark `Ω(1287) = 4`, taken as read. This module removes the guesswork in two steps.
-
-**Step 1 — the length is bounded, proved.** `two_pow_length_le_prod` and `length_bound`: a list of
-naturals each `≥ 2` has product at least `2 ^ length`, so a factorisation of `1287` has at most ten
-parts. This uses no factorisation theory.
-
-**Step 2 — the two parts are forced, decided.** This is the real content, and it needs neither the
-bound above nor any enumeration. Every part divides `1287`, so lies in
-
-    {3, 9, 11, 13, 33, 39, 99, 117, 143, 429, 1287},
-
-whose reduced values `n − 1` are
-
-    {2, 8, 10, 12, 32, 38, 98, 116, 142, 428, 1286}.
-
-Now `H = 960 = 2⁶ · 3 · 5`, so `5 ∣ H` and `3 ∣ H`. Among the reduced values
-
-* only `10` is divisible by `5` — so the part `11` must occur (`only_eleven_carries_five`);
-* only `12` is divisible by `3` — so the part `13` must occur (`only_thirteen_carries_three`).
-
-Removing them leaves product `1287 / 143 = 9` and reduced product `960 / 120 = 8`. The only
-factorisations of `9` into parts `≥ 2` are `[9]` and `[3,3]`, with reduced products `8` and `4`
-respectively, so the remainder is `[9]` (`remainder_forced`). Hence the scene is `[9, 11, 13]`, and
-in particular has three parts — with no enumeration and no length assumption.
-
-Each numbered fact below is machine-checked; what is not mechanised is the list surgery that
-threads them together, which is why the assembled statement still lives in the companion module.
--/
+/-! Book 01 §01.8.1. The pair of products identifies the scene up to
+permutation for an arbitrary list of natural sizes. No sorted input,
+length bound, or membership in the table of factorizations is required. -/
 
 namespace D0.Synthesis.ZoneCountCompleteness
+
+open D0.Synthesis.ZoneCountFromSpectrum
 
 /-- A list of naturals each at least `2` has product at least `2 ^ length`; this bounds the number
 of parts without any factorisation theory. -/
@@ -96,5 +68,77 @@ theorem completeness_backbone :
     (1287 / (11 * 13) = 9 ∧ 960 / (10 * 12) = 8) :=
   ⟨only_eleven_carries_five, only_thirteen_carries_three, target_carries_both,
    ⟨remainder_forced.1, remainder_forced.2.1⟩⟩
+
+/-- Split a divisor by the prime factors 3,3,11,13. -/
+private theorem part_of_dvd {x : ℕ} (hx : x ∣ 1287) (hne : x ≠ 1) : x ∈ parts := by
+  change x ∣ ((3 * 3) * 11) * 13 at hx
+  obtain ⟨ab, c, hab, hc, rfl⟩ := dvd_mul.mp hx
+  obtain ⟨aa, b, haa, hb, rfl⟩ := dvd_mul.mp hab
+  obtain ⟨a, d, ha, hd, rfl⟩ := dvd_mul.mp haa
+  rcases (Nat.dvd_prime Nat.prime_three).mp ha with rfl | rfl <;>
+    rcases (Nat.dvd_prime Nat.prime_three).mp hd with rfl | rfl <;>
+    rcases (Nat.dvd_prime (by decide : Nat.Prime 11)).mp hb with rfl | rfl <;>
+    rcases (Nat.dvd_prime (by decide : Nat.Prime 13)).mp hc with rfl | rfl <;>
+    first | exact (hne rfl).elim | decide
+
+private theorem forced_part {l : List ℕ} (hd : dimTop l = 1287) (hh : betti l = 960)
+    {p a : ℕ} (hp : Nat.Prime p) (hdv : p ∣ 960)
+    (h : ∀ n ∈ parts, p ∣ (n - 1) → n = a) : a ∈ l := by
+  rw [← hh] at hdv
+  obtain ⟨m, hm, hpm⟩ := hp.prime.dvd_prod_iff.mp hdv
+  obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hm
+  have hn : x ≠ 1 := by
+    rintro rfl
+    have := no_unit_part l hx
+    omega
+  have hdiv : x ∣ 1287 := hd ▸ (List.dvd_prod hx : x ∣ dimTop l)
+  exact h x (part_of_dvd hdiv hn) hpm ▸ hx
+
+private theorem betti_le_prod (l : List ℕ) : betti l ≤ l.prod := by
+  induction l with
+  | nil => exact le_rfl
+  | cons x t ih => exact Nat.mul_le_mul (Nat.sub_le x 1) ih
+
+/-- Losing only one on reducing every factor forces a single factor. -/
+private theorem singleton_remainder {l : List ℕ} (hd : l.prod = 9) (hh : betti l = 8) :
+    l = [9] := by
+  cases l with
+  | nil => contradiction
+  | cons a t =>
+    rw [List.prod_cons] at hd
+    change (a - 1) * betti t = 8 at hh
+    have he : t.prod = 1 := by
+      have hle := Nat.mul_le_mul_left (a - 1) (betti_le_prod t)
+      rw [hh, Nat.sub_mul, one_mul, hd] at hle
+      have ht : 0 < t.prod := Nat.pos_of_dvd_of_pos
+        (show t.prod ∣ 9 from ⟨a, hd.symm.trans (Nat.mul_comm _ _)⟩) (by decide)
+      omega
+    have hempty : t = [] := by
+      cases t with
+      | nil => rfl
+      | cons b s =>
+        have hb : b = 1 := Nat.dvd_one.mp ⟨s.prod, he.symm⟩
+        simp [betti, hb] at hh
+    subst t
+    simpa using hd
+
+theorem scene_from_products (l : List ℕ) (hd : dimTop l = 1287) (hh : betti l = 960) :
+    l.Perm scene ∧ l.length = 3 := by
+  have h11 := forced_part hd hh (by decide : Nat.Prime 5)
+    target_carries_both.1 only_eleven_carries_five
+  have h13 := forced_part hd hh Nat.prime_three
+    target_carries_both.2 only_thirteen_carries_three
+  have h13' : 13 ∈ l.erase 11 := (List.mem_erase_of_ne (by decide : 13 ≠ 11)).mpr h13
+  have perm := (List.perm_cons_erase h11).trans ((List.perm_cons_erase h13').cons 11)
+  let t := (l.erase 11).erase 13
+  have hd' : 11 * (13 * t.prod) = 1287 := perm.prod_eq.symm.trans hd
+  have hh' : 10 * (12 * betti t) = 960 :=
+    (perm.map (fun n => n - 1)).prod_eq.symm.trans hh
+  have ht := singleton_remainder (l := t) (by omega) (by omega)
+  have hperm : l.Perm scene := by
+    change l.Perm (11 :: 13 :: t) at perm
+    rw [ht] at perm
+    exact perm.trans (List.perm_middle (l₁ := [11, 13]) (l₂ := []) (a := 9))
+  exact ⟨hperm, hperm.length_eq⟩
 
 end D0.Synthesis.ZoneCountCompleteness

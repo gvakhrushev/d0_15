@@ -1078,13 +1078,13 @@ $$
 
 Each square specifies the required value or difference. The minimum checks consistency of the inputs 8, 1, 2, 2. See §01.7 for the signed roles and §§01.20–22 for the proposed capacity rule. `D0-SCENE-002` is a historical label.
 
-With the additional complete tripartite incidence rule, the construction is
+The incidence rule excludes every within-zone edge and includes every cross-zone edge (`D0-CARRIER-FULL-FORCING-001`). Forbidding loops at individual vertices would still allow edges between neighbours in one zone. On [three pairs](../04_CERTIFICATES/vp_carrier_full_forcing.py) the swap symmetries admit 64 loopless graphs, eight with all cross-edges and one with no internal edges among those eight. With the full rule,
 
 $$
 \Omega_8\rightarrow (V_9,V_{11},V_{13})\rightarrow K(9,11,13).
 $$
 
-For the selected scene,
+For the selected scene the vertex, edge and triangle counts are
 
 $$
 |V|=33,
@@ -1094,7 +1094,7 @@ $$
 |T|=9\cdot11\cdot13=1287.
 $$
 
-The graph invariants used downstream include
+Among positive ordered tripartite sizes the individual counts admit [91, 19 and 10 triples](../04_CERTIFICATES/vp_scene_invariant_overdetermination.py). Any two of these counts together select $(9,11,13)$ (`D0-SCENE-INVARIANT-OVERDETERMINATION-001`). Changing the edge count to 360 at fixed vertex count gives both $(9,12,12)$ and $(10,10,13)$. Downstream calculations use
 
 $$
 |V|=33,\qquad rank(A)=3,\qquad nullity(A)=30,\qquad \gamma=10,
@@ -1106,13 +1106,13 @@ $$
 d_9=24,\qquad d_{11}=22,\qquad d_{13}=20.
 $$
 
-BOOK_01 stops at construction of the finite incidence graph. The action, boundary, matter, gravity and cosmology books may use this scene, but they may not refit it.
+Fix this graph before using it in action, matter, gravity or cosmology calculations.
 
 ### 01.8.1 Homology reads the quotient scene, not a preferred label
 
-There are now two non-circular reverse readings of the already-constructed
-scene.  The first fixes an ordered representative of the canonical
-complete-tripartite class,
+Several inverse questions have different
+answers. Start with the top Betti
+number and vertex count, keeping three zones and ordering their sizes.
 
 $$
 K(p+1,q+1,r+1),\qquad p\le q\le r.
@@ -1125,7 +1125,7 @@ $$
 \beta_2=\dim_{\mathbb Q}\ker\partial_2=960
 $$
 
-has exactly one preimage:
+give a unique preimage in this class,
 
 $$
 (p,q,r)=(8,10,12),
@@ -1133,18 +1133,18 @@ $$
 (|V_1|,|V_2|,|V_3|)=(9,11,13).
 $$
 
-The second coordinate is the Betti number of the actual generic boundary
-matrix, not an inserted arithmetic proxy: the constructive homology theorem
-proves $\beta_2=pqr$.  The resulting predicate is therefore genuinely
-`M1Forced` in this candidate class
-(`D0-M1-HOMOLOGICAL-SCENE-READING-001`, Lean
-`D0.Synthesis.M1HomologicalSceneReading.homological_scene_m1_forced`).
-Both observations are load-bearing.  The vertex count alone also admits
-$(7,10,13)$, while $\beta_2=960$ alone also admits $(8,8,15)$.
+The boundary calculation gives $\beta_2=pqr$. The two values together therefore define an
+`M1Forced` answer in this class (`D0-M1-HOMOLOGICAL-SCENE-READING-001`). For $(p,q,r)$ the vertex
+constraint alone permits $(7,10,13)$, and the Betti constraint alone permits $(8,8,15)$. If
+the number of zones is free, sizes $(3,5,9,16)$ give the same sum 33 and reduced product 960.
 
-The stronger form removes the order from the conclusion and removes the
-separately supplied vertex coordinate.  Use the spectrum of the one actual
-operator
+In the three-level calculation (`D0-HODGE-THREE-LEVEL-SPECTRUM-001`) the top polynomial is $(8+x^9)(10+x^{11})(12+x^{13})$. The alternating sum of the three
+polynomials is the constant 961. Identifying the middle polynomial with the actual
+one-chain spectrum additionally requires the boundary maps and their eigenspaces.
+
+To replace the supplied vertex count
+by operator data,
+use the spectrum of
 
 $$
 \Delta_2=\partial_2^{\mathsf T}\partial_2
@@ -1202,23 +1202,23 @@ $$
 \{a,b,c\}=\{9,11,13\}.
 $$
 
-No ordering hypothesis and no numerical search bound occurs in this
-statement
-(`D0-TOP-HODGE-SPECTRAL-SCENE-RECONSTRUCTION-001`, Lean
-`D0.Synthesis.TopHodgeSpectralSceneReconstruction.reconstruct_scene_unordered_from_topHodge_spectral_data`).
-The inverse statement is now generic, not only a classification of the source
-numbers.  For any two positive complete-tripartite scenes, equality of their
-actual triples $(D,H,M_2)$ forces equality of the unordered multisets of zone
-sizes.  Lean constructs the common monic Vieta polynomial and identifies its
-actual root multiset with the three sizes, so no distinctness, ordering or
-finite search is hidden in the proof
-(`D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001`).  Permuting the zones proves
-that their displayed order is unrecoverable, while separate positive
-counterexamples show that deleting any one of $D,H,M_2$ destroys the
-generic conclusion.
-The harmonic coordinate is genuinely necessary:
-$K(2,6,6)$ and $K(3,3,8)$ have the same $D=72$ and
-$M_2=1440$, but $H=25$ and $H=28$, respectively.
+This conclusion allows any order (`D0-TOP-HODGE-SPECTRAL-SCENE-RECONSTRUCTION-001`). The same
+polynomial argument reconstructs the unordered sizes of any positive complete-tripartite scene from the
+triple (`D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001`). Removing one coordinate can destroy uniqueness.
+For instance, $K(2,6,6)$ and $K(3,3,8)$ both give $D=72$ and $M_2=1440$ but have $H=25$ and $H=28$.
+
+**At the stated values two products suffice, even with no prescribed number of zones.** Suppose a list of natural sizes satisfies
+$$
+\prod_i n_i=1287,\qquad \prod_i(n_i-1)=960 .
+$$
+Every part divides $1287=3^2\cdot11\cdot13$ and exceeds one. Among these divisors only 11 gives
+$5\mid n_i-1$ and only 13 gives $3\mid n_i-1$. Since $5$ and $3$ divide 960, both parts occur.
+
+The remaining products are 9 and 8. If a part $a$ has remaining cofactor $b$, reducing all
+factors by one gives at most $(a-1)b=9-b$. Hence $b=1$, and 9 is the only remaining part. The
+[proof for arbitrary lists](../03_FORMALIZATION/D0/Synthesis/ZoneCountCompleteness.lean) (`D0-ZONE-COUNT-MULTIPLICATIVE-001`)
+recovers exactly three parts up to permutation. Applying this test
+to a physical scene requires independent reasons for both products.
 
 The same spectral triple also determines the normalized dynamics on the
 three quotient cells.  For a positive complete-tripartite scene write
@@ -1854,13 +1854,13 @@ Assume the response is invariant under the quarter-turn
 (x,y)\mapsto(-y,x).
 ```
 
-Imposing `Q(x,y)=Q(-y,x)` for all finite amplitudes gives, by evaluating at `(1,0)` and `(1,1)`,
+Evaluating at $(1,0)$ and $(1,1)$ already gives (`D0-SYMPLECTIC-GLEASON-001`)
 
 ```math
 a=c,\qquad b=0.
 ```
 
-Hence every phase-blind quadratic detector response has the forced form
+Hence the response in this class is
 
 ```math
 Q(z)=a(x^2+y^2).
@@ -1872,7 +1872,7 @@ After unit calibration of the detector channel,
 Q(z)=x^2+y^2.
 ```
 
-This is the finite D0 content of the usual `D†D` response.  The probability rule is then not postulated: a finite family of amplitude channels first produces raw responses
+A shear has the same determinant and changes the squared norm. A fourth-power sum survives the quarter-turn but violates quadratic scaling. With the stated class, symmetry and calibration the channels give raw responses
 
 ```math
 r_i=\sum_s\bigl(x_{i,s}^2+y_{i,s}^2\bigr),
