@@ -1,4 +1,4 @@
-"""Finite checks for §§29–55, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–56, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -904,7 +904,7 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
                         costs[gross] += 1
                         traces[-1][i, dest] = (power, gross, 2+colour[i], 2+col)
             colour, W = after, D
-        occupied_prices(traces)
+        occupied_prices(traces, add, mul, scale, zero, one, p)
         assert colour == start and len(ops) == 76
         assert costs == {3: 2624, 4: 3776, 5: 512}
         assert sum(k*n for k, n in costs.items()) == 25536
@@ -975,7 +975,7 @@ def occupied_pair_test(add, mul, times, zero, one, a, p):
     print("Occupied pair: exact blank outputs, error after reading the old names 0 vs 2p^3")
 
 
-def occupied_prices(traces):
+def occupied_prices(traces, *ring):
     # Each entry is an actual layer of §42. Keep the *gross* invoices and
     # both endpoint credits until the last normalization of the odds.
     assert len(traces) == 76
@@ -1028,7 +1028,7 @@ def occupied_prices(traces):
     old = [2, 3, 3, 4]
     paid = [d + 2*dc for d, dc in zip(old, [1, 0, 0, -1])]
     assert old != paid and sorted(old) == sorted(paid)
-
+    scene_input_scale(traces, *ring)
 
 def permutation_slope():
     from fractions import Fraction as Q
@@ -1669,6 +1669,50 @@ def read_only_on_no(add, mul, scale, zero, one, a, p):
     print("Only no is read at the first port: p^7 detects hidden loss unless the reference is recharged")
 
 
+def scene_input_scale(traces, add, mul, scale, zero, one, p):
+    # Unnormalised contrasts of two vertices in each part, squared norm two.
+    part = [z for z, size in enumerate((9, 11, 13)) for _ in range(size)]
+    edges = [(i, j) for i in range(33) for j in range(i) if part[i] != part[j]]
+    assert len(edges) == 359
+    vectors, degrees = [], []
+    for start in (0, 9, 20):
+        v = [int(i == start) - int(i == start+1) for i in range(33)]
+        y = [v[i]-v[j] for i, j in edges]
+        assert all(sum(b*c for b, c in zip(y, x)) == 0 for x in vectors)
+        vectors.append(y)
+        degrees.append(sum(b*b for b in y)//2)
+    assert degrees == [24, 22, 20]
+
+    pp, p3 = mul(p, p), mul(p, mul(p, p))
+    q0, q1 = mul(p3, p3), scale(4, p3)
+    assert add(q0, q1) == one
+    powers = {0: one, -1: add(one, p)}
+    for k in range(1, 7):
+        powers[k] = mul(powers[k-1], p)
+    powers[-2] = mul(powers[-1], powers[-1])
+    for fees in ((0, 0), (1, -1)):
+        carried = q0
+        for step, (layer, fee) in enumerate(zip(traces[2:4], fees)):
+            amounts = [[zero, zero] for _ in range(16)]
+            for (i, j), (_, gross, left, right) in layer.items():
+                if i < 16:
+                    k = 2*(gross+fee)-left-right
+                    amounts[i][j//16] = add(amounts[i][j//16], powers[k])
+            for active, archived in amounts:
+                g = add(active, archived)
+                assert g == powers[2*fee]
+                assert (active, archived) == (mul(p, g), mul(pp, g))
+                for d, e in product(degrees, repeat=2):
+                    # Common denominator (d+2)(e+2) for the two output masses.
+                    u = scale(e+2, add(scale(d+1, one), g))
+                    v = scale(d+2, add(scale(e+1, one), g))
+                    total = add(mul(q0, u), mul(q1, v))
+                    assert (mul(q0, u) == mul(q0, total)) == (d == e or fee == 0)
+                    assert add(u, scale(-1, v)) == scale(e-d, add(g, scale(-1, one)))
+            carried = mul(carried, amounts[0][0] if step == 0 else add(*amounts[0]))
+        assert carried == mul(q0, p)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1699,6 +1743,7 @@ if __name__ == "__main__":
     retained_prefix_scale(*ring)
     occupied_answers(*ring)
     read_only_on_no(*ring)
+    print("Active invoices: unequal scene degrees detect each offset even at unchanged joint weight")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
