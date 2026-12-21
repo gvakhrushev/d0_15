@@ -30,11 +30,11 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 
 | Exact `release_status` | Count |
 |---|---|
-| BRIDGE-ASSUMPTIONS-EXPLICIT | 30 |
+| BRIDGE-ASSUMPTIONS-EXPLICIT | 26 |
 | BRIDGE-CALIBRATION | 3 |
 | CERT-CLOSED | 190 |
 | CORE-FORMALIZED | 389 |
-| CORE_BRIDGE_SPLIT | 17 |
+| CORE_BRIDGE_SPLIT | 21 |
 | DEPRECATED | 6 |
 | EMPIRICAL-PASSPORT | 16 |
 | EXTERNAL-BACKGROUND | 1 |
