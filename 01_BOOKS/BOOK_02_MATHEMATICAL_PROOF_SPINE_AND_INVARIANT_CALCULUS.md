@@ -947,23 +947,23 @@ the Hilbert--Schmidt action cost is
 }
 ```
 
-The equivalence of the two forms follows from
+How restrictive is equality? Take sizes $n,n+2,n+4$ with $n>0$, set $d=2n+2$ and supply the rule
+$\lambda_{B2}=2nd(n+2)$. Let $r$ be the number of removed directions. The two expressions become
 
-```math
-\lambda_{B2}=2V_9d_{13}V_{11}=3960,
-```
+$$
+\frac{2n\,[d(n+2)+1]}{n+4},\qquad 2n(d-r).
+$$
 
-and
+Cancelling $2n$ and clearing the last denominator gives
 
-```math
-d_{13}V_{11}+1
-=20\cdot11+1
-=221
-=(d_{13}-\operatorname{Rank})V_{13}
-=17\cdot13.
-```
+$$
+(4-r)(n+4)=13.
+$$
 
-The [rational identity](../03_FORMALIZATION/D0/Matter/ProtonReadout306.lean) fixes the value for these inputs. Equality of the counts alone cannot show that a proton readout subtracts this amount. A neutron lifetime would require its own dynamics.
+Since $n+4\ge5$ and 13 is prime, [the only integral solution](../03_FORMALIZATION/D0/Matter/ProtonReadout306.lean) is $n=9,r=3$. Indeed $20\cdot11+1=221=17\cdot13$ and $\lambda_{B2}=3960$.
+
+This tests the agreement of two formulas. Its inputs include the progression, gap rule and required equality.
+Deriving a proton subtraction of 306 still requires a physical readout. A neutron lifetime requires separate dynamics.
 
 ## 02.12 Gauge, electroweak, lepton and CKM proof obligations
 
@@ -1061,7 +1061,7 @@ Each ingredient has a different status.
 - **Rate.** The rotation preserves norms (`D0-SEAM-HOLONOMY-001`). `D0.Spectral.SeamRateImport` uses `h_KS=log φ` from the toral model. `D0-IF-KS-FORMULA-FIX-001` supplies the radius. Book 01 §01.21.4 states the entropy assumptions.
 - **Angle.** With `π₀=(6/5)φ²` the product `2π₀(2−φ)` equals `12/5` (`D0-PI0-DISCRETE-ANGLE-001`, `D0.Geometry.Pi0DiscreteAngle`).
 - **Channel.** For $U(\theta)=\cos\theta\,I+\sin\theta\,G$, a linear detector $L$ reads $\sin\theta$ for all angles exactly when $L(I)=0$ and $L(G)=1$. Evaluate at $0,\pi/2$ for necessity. The entries $(1,0)$ and $(0,1)$ have opposite signs ([sine_detector](../03_FORMALIZATION/D0/Spectral/SeamHolonomy.lean), `D0-Q8-SIN-CHANNEL-001`). The measurement must fix the orientation and scale.
-- **Linear response.** For `N=[[0,1],[0,0]]` we have `N²=0` and `(I+sN)(I+tN)=I+(s+t)N`. The chosen row sum is `1+s` (`D0-ALPHA-HOLONOMY-LINEAR-FORM-001`, `D0.Spectral.SeamTransportLinear`). A directed three-cycle (`D0-BARYON-ASYMMETRY-DELTA0-001`) by itself gives a permutation with cube `I`. Truncating to one crossing is extra input.
+- **Linear response.** For `N=[[0,1],[0,0]]` we have `N²=0` and `(I+sN)(I+tN)=I+(s+t)N`. The row sum is `1+s` (`D0-ALPHA-HOLONOMY-LINEAR-FORM-001`, `D0.Spectral.SeamTransportLinear`). Truncating a three-cycle to one crossing is extra input. Its [additive response](../03_FORMALIZATION/D0/Matter/TickS3BaryonAsymmetry.lean) is $3\delta_0$ exactly when the weights sum to three (`D0-BARYON-ASYMMETRY-DELTA0-001`). Unit weights and the normalized sizes $(9,11,13)/11$ give the same total.
 
 **Selection.** `D0-ALPHA-SEAM-FORM-FORCED-001` remains open. `vp_alpha_seam_form_forced.py` separates seven named alternatives. The multiplication of the two return factors, import of the toral rate (`D0-FIBONACCI-IF-FORCING-001`) and exhaustion of admissible alternatives require their stated hypotheses. The PMNS proposal in Book 04 uses different powers of `δ₀`.
 
@@ -1326,7 +1326,7 @@ The relevant distinctions are visible in the following finite checks (`vp_vnext_
 
 **Finite trace.** [FibonacciAFTower](../03_FORMALIZATION/D0/Algebra/FibonacciAFTower.lean) records the initial algebra dimensions `2,5,13,34,89`, two scalar identities and the square of the incidence matrix (`D0-FIBONACCI-AF-TOWER-OWNER-001`). For a map preserving multiplication, adjoint and trace, the induced trace form is preserved (`gns_refinement_isometry` and `D0.VNext.PerronGNSTower.perron_gns_tower_owner`, `D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001`).
 
-**Limit.** To construct an inductive limit one needs compatible inclusions and traces. The scalar identities do not supply a spectral comparison or residue normalization (`D0-ALPHA-FESHBACH-DIXMIER-OWNER-001`). See `D0-VNEXT-MARTINGALE-DIRAC-OWNER-001` for the ambiguity of the earlier scale test and `D0-VNEXT-DIRAC-LAPLACIAN-COMPATIBILITY-OWNER-001` for the dimension mismatch.
+**Limit.** A tower needs compatible inclusions and traces. For block weights $(\varphi^{a-3})^n$ with natural $a$, [the series](../03_FORMALIZATION/D0/Spectral/SubcriticalTraceClass.lean) converges exactly for $a\le2$. Applying this to an operator requires its multiplicities and singular values. Residue normalization (`D0-ALPHA-FESHBACH-DIXMIER-OWNER-001`), scale choice (`D0-VNEXT-MARTINGALE-DIRAC-OWNER-001`) and dimension matching (`D0-VNEXT-DIRAC-LAPLACIAN-COMPATIBILITY-OWNER-001`) remain separate checks.
 
 **The 34-to-33 proposal.** For $M_5\oplus M_3$, keeping the two traceless blocks and one central line leaves $24,8,1$ dimensions. The line alone [excludes every permutation](../03_FORMALIZATION/D0/VNext/AFOneDimensionalReductionClassification.lean) of $9,11,13$ (`D0-VNEXT-AF-ONE-DIMENSIONAL-REDUCTION-CLASSIFICATION-001`). The spectral multiplicities also differ (`D0-VNEXT-AF-D0-SPECTRAL-COMPRESSION-OWNER-001`). This excludes an identification preserving these parts (`D0-VNEXT-33-SCENE-ANCHOR-NOGO-001`).
 
