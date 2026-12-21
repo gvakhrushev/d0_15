@@ -964,25 +964,25 @@ A\mapsto 1,\qquad B\mapsto i,\qquad C\mapsto j,\qquad D\mapsto k,
 
 extending it by signs [^b01-30]. This identifies the resulting group with `Q₈`.
 
-Why use this group? A conditional classification requires two hypotheses.
+**Which group laws fit?** Suppose $G$ has at most eight elements and some $xy\ne yx$. Require each cyclic subgroup to be invariant
+under conjugation. This extra condition does not follow from M1. Given a group element, a process can compute a conjugate internally.
 
-1. **Normality.** Require every subgroup to be invariant under conjugation. M1 by itself does not establish this. A conjugate subgroup can be computed internally from a supplied group element.
+The commutator $z=xyx^{-1}y^{-1}$ is nontrivial. Normality of $\langle x\rangle$ puts $z=x(yx^{-1}y^{-1})$ in that subgroup. Normality of $\langle y\rangle$ puts it in the other one.
 
-2. **Order memory.** Require at least one pair whose product changes when the order is reversed. This excludes abelian groups.
+Both cyclic subgroups are proper, so each has order at most four. Write $z=x^i$ with $0<i<\operatorname{ord}(x)$. The first and last possible powers are
+excluded. If $x$ or $x^{-1}$ belonged to $\langle y\rangle$, the pair would commute. Only order four and $i=2$ remain. Exchanging the generators gives $z=x^2=y^2$.
 
-For the nonabelian groups of order at most eight, the counts of non-normal proper subgroups are
+It follows that $xy=yx^{-1}$. The eight words $x^i,yx^i$ for $0\le i<4$ are distinct since $y\notin\langle x\rangle$. They exhaust $G$ and multiply by the quaternion rules. Conversely,
+conjugation in $Q_8$ fixes or inverts each element. See the [proof and table map](../03_FORMALIZATION/D0/Foundation/CascadeFloorOrderMemory.lean) (`D0-Q8-DEDEKIND-MINIMALITY-001`).
 
-\[
-S_3:\ 3,\qquad D_4:\ 4,\qquad Q_8:\ 0.
-\]
+**Controls.** The [subgroup check](../04_CERTIFICATES/vp_q8_dedekind_minimality.py) finds three nonnormal subgroups in $S_3$ and four in the dihedral group
+of order eight. The cyclic group of order eight passes normality but loses order. The physical question is which operations on the record satisfy both tests.
 
-Here `D₄` has order eight. Only `Q₈` meets both requirements in this size range. This identifies a group type given the requirements. A physical application still needs to show that the operations on its actual records implement this multiplication.
+### 01.7.1B Which operations leave the same two signs?
 
-### 01.7.1B Triple identity: order-memory, orientation and remainder are one `\mathbb Z_2`
+In $Q_8$ the commutator subgroup, the centre and the intersection of the maximal subgroups coincide[^b01-31].
 
-In $Q_8$ three subgroups coincide[^b01-31].
-
-$
+$$
 [Q_8,Q_8]=Z(Q_8)=\Phi(Q_8)=\{\pm1\}.
 $$
 
@@ -990,9 +990,9 @@ On $Q_8/Z(Q_8)$ the commutator defines an alternating form on $\mathbb F_2^2$. I
 
 | object | what it records |
 |---|---|
-| `[Q_8,Q_8]` (commutator) | **order memory** — the non-commutativity remainder of read/write order |
-| `Z(Q_8)` (center) | the **orientation** `+/-` bit of `\Omega_8` |
-| `\Phi(Q_8)` (Frattini) | the **non-generating remainder** left after the role generators |
+| `[Q_8,Q_8]` | The signs of differences between the two orders of multiplication |
+| `Z(Q_8)` | The elements commuting with every signed unit (`D0-OMEGA8-CENTER-001`) |
+| `\Phi(Q_8)` | The two elements common to all three maximal subgroups |
 
 For example, `ij=k` while `ji=−k`. The sign records the difference of these two orders. It cannot recover every word, since `i⁴=1` also represents the empty product.
 

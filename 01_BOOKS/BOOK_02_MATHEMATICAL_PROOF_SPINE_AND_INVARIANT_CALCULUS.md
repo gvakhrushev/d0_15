@@ -1489,10 +1489,10 @@ Book 01 §01.20 gives eight labels. To select a group law one can impose the fol
 
 **Conditional classification [^b02-39].**
 
-1. Require every subgroup to be stable under conjugation. This is an extra symmetry assumption.
-2. Require a noncommutative product to encode the order of two operations.
-3. These are the defining conditions for a Hamiltonian group.
-4. Among the nonabelian groups of order at most eight, `S₃` has three nonnormal subgroups, the dihedral group of order eight has four, and `Q₈` has none. This selects `Q₈` within the class.
+1. Require normality of cyclic subgroups. This is an additional symmetry assumption.
+2. Require a pair of noncommuting elements to retain their order.
+
+[Book 01 §01.7.1A](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0171a-the-quaternion-representation-of-the-signed-roles) proves that the pair has a common nontrivial square and supplies eight distinct words with the quaternion product. The [Lean proof](../03_FORMALIZATION/D0/Foundation/CascadeFloorOrderMemory.lean) identifies all 64 products in the signed-unit table (`D0-Q8-DEDEKIND-MINIMALITY-001`).
 
 **Check.** Each pair of distinct quaternion generators anticommutes and their squares equal `−1`. The three maximal cyclic subgroups intersect in `{±1}`. Hence
 ```math

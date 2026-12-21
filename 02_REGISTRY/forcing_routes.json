@@ -214,7 +214,7 @@
         "D0-Q8-DEDEKIND-MINIMALITY-001"
       ],
       "independent": false,
-      "verdict": "On the three tested nonabelian groups only Q₈ has every subgroup normal. The cardinality alone specifies no multiplication, and M1 does not imply the normality test."
+      "verdict": "The common-square proof covers all groups of size at most eight. A noncommuting pair and normality of cyclic subgroups select Q₈. Size alone specifies no multiplication. M1 does not imply normality."
     }
   ],
   "repaired": [
