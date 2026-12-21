@@ -368,6 +368,7 @@ import D0.Geometry.ArchiveCanonicalZeroModeProjector
 import D0.Geometry.ArchiveCartanLinkNoGo
 import D0.Geometry.ArchiveChainConnection
 import D0.Geometry.ArchiveChainCurvature
+import D0.Geometry.ArchiveCochainRefinement
 import D0.Geometry.ArchiveConcreteSpectralPropinquity
 import D0.Geometry.ArchiveCovariantCubicalDifferential
 import D0.Geometry.ArchiveCubicalCartan

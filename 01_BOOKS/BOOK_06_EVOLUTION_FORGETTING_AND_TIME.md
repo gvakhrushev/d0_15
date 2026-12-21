@@ -1157,26 +1157,26 @@ By polarization $B^\top L_{N+1}B=L_N$. This equality compares quadratic forms. T
 
 ## 06.34 Refinement seam as archive forgetting boundary
 
-To compare the operators themselves, form the difference
+For $N\ge3$, only rows zero and $N$ of $C_N=L_{N+1}B-BL_N$ survive. They give $x_{N-1}-x_0$ and $x_1-x_0$. For the simple graph at $N=2$, the energy
+doubles and just the middle row survives, giving $x_1-x_0$. See `vp_archive_seam_curvature_action.py` and §07.29. Every constant input is in the kernel.
+
+### What survives repeated refinement?
+
+On a cycle of length $L$, copy the first vertex at the end ($B_0$) and append a zero edge ($B_1$). The oriented difference satisfies $\partial_{L+1} B_0=B_1\partial_L$. At $L=2$ it
+counts both orientations (`D0-ARCHIVE-1D-COCHAIN-REFINEMENT-001`). In a sector $S$ with $k$ occupied roles, use $B_1$ on those roles and $B_0$ on the others. Write the product as $B_S$.
+
+The differential in §06.spectral includes $L$. Each creation increases $k$ by one. With $c=(L+1)/L$, the identity $(L+1)c^k=Lc^{k+1}$ gives
 
 $$
-C_N=L_{N+1}B-B L_N.
+\widehat B_S=c^k B_S,\qquad d_{L+1}\widehat B=\widehat B d_L .
 $$
 
-For $N\ge3$ the only nonzero rows, zero and $N$, give $x_{N-1}-x_0$ and $x_1-x_0$. They are independent with squared norms two each. At $N=2$ the simple graph has only one edge. Its pullback factor is two and $C_2$ has only the middle row $x_1-x_0$. See `vp_archive_seam_curvature_action.py` and §07.29.
+[Lean](../03_FORMALIZATION/D0/Geometry/ArchiveCochainRefinement.lean) proves the identity on all sixteen sectors and their compositions (`D0-ARCHIVE-GRADED-REFINEMENT-CHAIN-MAP-001`). Yet a constant unit one-form transported from $L$ to $2L$ has value two on the old edges
+and zero on the new ones. Its absolute error against fresh sampling is **one at every site**, for every $L$. This rules out that [choice of continuum comparison](../02_REGISTRY/research/A4D_NATIVE_COCHAIN_REFINEMENT.md#5-one-step-estimates-and-composed-fixed-torus-failure).
 
-### What the defect measures
+For $B_S$ the counting Gram trace is $L^k(L+1)^{4-k}$ per sector. At $L=2$ the sum is **625**. Dividing each trace by $L^k$ gives **256** in total. For $\widehat B_S$ the factor is $c^{2k}$ instead and the total is **50625/16** (`D0-ARCHIVE-REFINEMENT-HODGE-WEIGHTS-001`).
 
-A constant input always lies in the kernel. Hence even a nonzero seam gives no positive lower
-bound on motion for arbitrary inputs. The comparison concerns the chosen operators and lift.
-
-The scalar $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ in
-`D0-DELTA-ALPHA-EXACT-001` arises from the two arithmetic expressions in Book
-02.[^b06-40] Identifying it with a statistic of $C_N$ requires a map, units
-and sign convention. The rank and squared norm above have no such dependence.
-
-An inference from M1 to a time direction would require a separate argument.[^b06-41] Specify the comparisons that have to survive, the operations
-available to the system and the cost of maintaining or altering their record. A polynomial identity for a selected lift cannot supply those data.
+Identifying $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ in `D0-DELTA-ALPHA-EXACT-001` with a statistic of $C_N$ would require a map, units and sign convention.[^b06-40] Inferring a time direction from M1 requires a separate argument.[^b06-41]
 
 ### 06.34a Four finite calculations for a proposed dynamics
 
