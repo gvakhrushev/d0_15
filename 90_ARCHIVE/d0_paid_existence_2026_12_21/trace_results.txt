@@ -31,3 +31,14 @@ lake env lean -DwarningAsError=true PaidTrace.lean
 'D0.PaidTrace.identical_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.PaidTrace.order_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.PaidTrace.recover_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidTrace.two_thresholds_fix_shift' depends on axioms: [propext, Quot.sound]
+'D0.PaidTrace.no_prefix_shift' depends on axioms: [propext, Quot.sound]
+
+python3 -B -W error 90_ARCHIVE/d0_paid_existence_2026_12_21/check_trace_balance.py
+u=3 insertion=I tick 4 norm^2 = (-177, 0, 288, 0) = 0.9937887599697, changed deadlines 8 of 76
+u=3 insertion=II tick 4 norm^2 = (-177, 0, 288, 0) = 0.9937887599697, changed deadlines 8 of 76
+u=6 insertion=I tick 4 norm^2 = (-177, 0, 288, 0) = 0.9937887599697, changed deadlines 14 of 76
+u=6 insertion=II tick 4 norm^2 = (-177, 0, 288, 0) = 0.9937887599697, changed deadlines 14 of 76
+Exact charge-tag overlap for columns 0 and 4 is a*p. Bare norm^2=1, tagged norm^2=1-2*p^12.
+Threshold check on the same support of charged terms. First change 3, last deadline unchanged.
+No simultaneous physical recording of interfering paths assumed. GR_closed=false.

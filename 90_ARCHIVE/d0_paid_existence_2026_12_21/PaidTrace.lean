@@ -131,6 +131,29 @@ theorem recover_skew {ι : Type} (w : ι → ℝ) (hw : Function.Injective w)
   · rw [h, hx, hy]
   · exact mul_left_cancel₀ (sub_ne_zero.mpr (hw.ne h)) (same i j)
 
+/-- The support of an integer balance can be tested without branch names.
+    At a deadline the available trials are exactly the thresholds ≤ B.
+    The shifted device answers k by the old answer at k + r. -/
+theorem two_thresholds_fix_shift (test : ℤ → Prop) (B r : ℤ)
+    (cut : ∀ k, test k ↔ k ≤ B) (last : test (B+r))
+    (next : ¬ test (B+1+r)) : r = 0 := by
+  rw [cut] at last next
+  omega
+
+/-- A stage-common price redistribution telescopes in the balance.
+    This premise concerns the actual remaining resource, not two copies
+    of a printed invoice or a sum of independently chosen lower bounds. -/
+theorem no_prefix_shift (test : ℕ → ℤ → Prop) (B r m : ℕ → ℤ) (L : ℕ)
+    (cut : ∀ t ≤ L, ∀ k, test t k ↔ k ≤ B t)
+    (last : ∀ t ≤ L, test t (B t + r t))
+    (next : ∀ t ≤ L, ¬ test t (B t + 1 + r t))
+    (charge : ∀ t < L, m t = r (t+1) - r t) :
+    ∀ t < L, m t = 0 := by
+  have h : ∀ t ≤ L, r t = 0 := fun t ht =>
+    two_thresholds_fix_shift _ _ _ (cut t ht) (last t ht) (next t ht)
+  intro t ht
+  rw [charge t ht, h (t+1) ht, h t (Nat.le_of_lt ht), sub_zero]
+
 #print axioms retained_position
 #print axioms bill_difference_has_position
 #print axioms no_tariff_free_decoder
@@ -140,4 +163,6 @@ theorem recover_skew {ι : Type} (w : ι → ℝ) (hw : Function.Injective w)
 #print axioms identical_tags
 #print axioms order_separates
 #print axioms recover_skew
+#print axioms two_thresholds_fix_shift
+#print axioms no_prefix_shift
 end D0.PaidTrace
