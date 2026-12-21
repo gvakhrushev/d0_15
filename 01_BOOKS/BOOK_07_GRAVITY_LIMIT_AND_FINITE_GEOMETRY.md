@@ -1090,27 +1090,27 @@ A common name cannot transfer conclusions between these spectra. For example, th
 
 ## 07.28 Compatibility of quadratic forms
 
-Let $Bf=(f_0,\ldots,f_{N-1},f_0)$. The fine cycle adds one edge with zero difference, so $B^\top L_{N+1}B=L_N$. This equality of energies leaves the lifted operator comparison open. For the scaled version $L_N^{\rm met}=N^2 L_N$ the same pullback gives $((N+1)/N)^2L_N^{\rm met}$ (`D0-ARCHIVE-METRIC-LAPLACIAN-SCALE-OWNER-001`).
+Let $Bf=(f_0,\ldots,f_{N-1},f_0)$ and use the simple cycle with $N=n+2$. For $N\ge3$ the extra edge has zero difference, so $B^\top L_{N+1}B=L_N$. At $N=2$ the triangle counts the original difference twice and gives $2L_2$. Replacing $L_N$ by $N^2 L_N$ multiplies each factor by $((N+1)/N)^2$ (`D0-ARCHIVE-METRIC-LAPLACIAN-SCALE-OWNER-001`).
 
-`D0-ARCHIVE-LAPLACIAN-RG` relates vanishing energy correction to the definition of energy compatibility. Entrywise agreement and intertwining are separate conditions.
+`D0-ARCHIVE-LAPLACIAN-RG` proves both energy factors. The lift fails to intertwine the two operators at every level.
 
 ## 07.29 The seam in one and four dimensions
 
-For the unscaled cycle and lift of §07.28, $C=L_{N+1}B-BL_N$ has only two nonzero rows. On $f$ they
-return $f_{N-1}-f_0$ and $f_1-f_0$. For $N\ge3$ the rows are independent. Thus $\operatorname{rank}C=2$,
-$\|C\|_{\rm HS}^2=4$ and $\langle C,B\rangle=-2$. Permuting the labels preserves the norm
-(`D0-ARCHIVE-SEAM-CANONICITY-001`). The sum of the squared
-norms vanishes exactly when each included step intertwines.
+For $N\ge3$, the only nonzero rows of $C=L_{N+1}B-BL_N$ return $f_{N-1}-f_0$ and $f_1-f_0$. They are
+independent. Hence $(\operatorname{rank}C,\|C\|_{\rm HS}^2,\langle C,B\rangle)=(2,4,-2)$. At $N=2$ only the middle
+row survives, returning $f_1-f_0$. The triple is $(1,2,1)$. Independent relabellings preserve the norm
+(`D0-ARCHIVE-SEAM-CANONICITY-001`). Starting at $n=0$,
+the first $m+1$ squared norms therefore sum to $2+4m$.
 
-For four unscaled cycles the sum of Laplacians and lift $B^{\otimes4}$ give four commutator terms, each
-replacing one $B$ by $C$. Since $\|B\|_{\rm HS}^2=N+1$, the four squares and twelve ordered cross terms give
+In four dimensions, each term in the commutator replaces one factor of $B^{\otimes4}$ by
+$C$. Write $b=\|B\|_{\rm HS}^2=N+1$. The four squares and twelve ordered cross terms give
 
 $$
-\|C^{(4)}\|_{\rm HS}^2=16(N+1)^3+48(N+1)^2=16(N+1)^2(N+4).
+\|C^{(4)}\|_{\rm HS}^2=4\|C\|_{\rm HS}^2 b^3+12\langle C,B\rangle^2 b^2=\begin{cases}324&N=2,\\16(N+1)^2(N+4)&N\ge3.\end{cases}
 $$
 
-See `D0-ARCHIVE-SEAM-CURVATURE-SCOPE-001`. The two-vertex simple graph requires a separate convention. Pulling
-back a term in one factor also introduces $B^\top B$ in each other factor (`D0-ARCHIVE-1D-TO-4D-RG-LIFT-NOGO-001`).
+Counting the two-vertex edge twice gives 864 instead of 324 (`D0-ARCHIVE-SEAM-CURVATURE-SCOPE-001`). In a pullback the other three factors contribute
+$B^\top B$ each. The diagonal ratios at the all-zero and all-one sites differ by $2^3$, ruling out any common scalar (`D0-ARCHIVE-1D-TO-4D-RG-LIFT-NOGO-001`).
 
 **Which limit?** Reducing one index modulo 16 from 81 states gives six
 preimages of zero. Reducing four ternary coordinates modulo two gives sixteen.

@@ -1163,12 +1163,12 @@ $$
 C_N=L_{N+1}B-B L_N.
 $$
 
-All interior rows cancel. Row zero gives $x_{N-1}-x_0$ and row $N$ gives $x_1-x_0$. The two row functionals are independent, hence $\operatorname{rank} C_N=2$. There are four nonzero entries, all of magnitude one, so $\|C_N\|_{\rm HS}^2=4$. The finite checks in `vp_archive_seam_curvature_action.py` include changed projections and a changed Laplacian.
+For $N\ge3$ the only nonzero rows, zero and $N$, give $x_{N-1}-x_0$ and $x_1-x_0$. They are independent with squared norms two each. At $N=2$ the simple graph has only one edge. Its pullback factor is two and $C_2$ has only the middle row $x_1-x_0$. See `vp_archive_seam_curvature_action.py` and §07.29.
 
 ### What the defect measures
 
-For this particular map the pulled-back energy is exact even though evolving a lifted vector and lifting an evolved vector can differ. Constant
-vectors lie in the kernel of the difference. A nonzero matrix alone therefore gives no positive lower bound on the motion of every admitted state.
+A constant input always lies in the kernel. Hence even a nonzero seam gives no positive lower
+bound on motion for arbitrary inputs. The comparison concerns the chosen operators and lift.
 
 The scalar $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ in
 `D0-DELTA-ALPHA-EXACT-001` arises from the two arithmetic expressions in Book
