@@ -1,4 +1,4 @@
-"""Finite checks for §§29–67, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–69, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2082,7 +2082,7 @@ def two_places(traces, offsets, add, mul, scale, zero, one, p):
 
 
 def separate_charge(traces, offsets, *ring):
-    # A separate, append-only code on each place. A pair always costs one.
+    four_bills(traces, offsets)
     def place(r, k, fee):
         s = (r+k) % 2
         n = (k+s-r)//2
@@ -2093,8 +2093,7 @@ def separate_charge(traces, offsets, *ring):
         return s, n, overhead+n
 
     assert len(traces) == len(offsets) == 76 and sum(offsets) == 0
-    total = flat = 0
-    lost = set()
+    total, flat, lost = 0, 0, set()
     for t, (layer, m) in enumerate(zip(traces, offsets)):
         local = {}
         for (i, j), (k, base, x, y) in layer.items():
@@ -2123,6 +2122,7 @@ def separate_charge(traces, offsets, *ring):
                 lost.add(t)
     assert lost == {t for t, m in enumerate(offsets) if m < 0}
     assert total == flat == 28992
+    pair_refund(traces, offsets, place)
     count_interference(traces, *ring)
 
 
@@ -2320,6 +2320,81 @@ def parity_on_subspace(table, powers, exact_gt, add, mul, scale, zero, one, a, p
         assert exact_gt(det(minor), 0)
 
 
+def pair_refund(traces, offsets, local_invoice):
+    # Allocate a new block for each GG. Only slots 0..3 ever receive digits.
+    # A fifth and sixth slot are optional and can be given back together.
+    assert all((m == 1) == (offsets[(t+1) % 76] == -1) for t, m in enumerate(offsets))
+    for t, m in enumerate(offsets):
+        if m != 1:
+            continue
+        witnessed = False
+        for (i, j), (k, _, x, _) in traces[t].items():
+            b = (i >> 4) ^ (t % 2)
+            d = (x-2) ^ b
+            left = k-1-((i ^ j) >> 4)
+            for (v, z), (l, _, _, _) in traces[t+1].items():
+                if v != j:
+                    continue
+                right = l-1-((j ^ z) >> 4)
+                g, _, c1 = local_invoice(d, left, 1)
+                _, _, c2 = local_invoice(g, right, -1)
+                code = {1: "0", 2: "10"}
+                digits = code[left]+code[right]
+                assert 2 <= len(digits) <= 4
+                for n1, n2 in ((2, 0), (3, -1)):
+                    work1, work2 = c1-n1, c2-n2
+                    assert work1 >= 0 and work2 >= 1
+                    assert work1+work2 == c1+c2-2
+                    if n2 == 0:
+                        assert min(work1, work2) >= 1
+                    free = 2*n1-left
+                    assert right <= free+2*n2
+                    assert n2 >= 0 or free >= right+2
+                    tape = digits + "."*(2*n1-len(digits))
+                    assert tape[4:] == "."*(-2*n2)
+                    assert tape[:2*(n1+n2)] == digits.ljust(4, ".")
+                    if d == 0 and left == right == 2:
+                        assert (c1, c2) == (3, 1)
+                        assert n2 == work1-1
+                        witnessed = True
+        assert witnessed
+
+
+def four_bills(traces, offsets):
+    # Compare at a fixed input. Index the four outcomes by the TWO
+    # individual remainders, not by their xor or arbitrary graph numbers.
+    def cross(table):
+        assert len(table) == 4
+        return table[0, 0]+table[1, 1]-table[0, 1]-table[1, 0]
+
+    for t, layer in enumerate(traces):
+        if len(layer) != 128:
+            continue
+        for i in range(32):
+            b = (i >> 4) ^ (t % 2)
+            for split in (0, 1):
+                for m in {0, offsets[t]}:
+                    charge, raw, normal = {}, {}, {}
+                    for (v, j), (k, c, x, y) in layer.items():
+                        if v != i:
+                            continue
+                        d = (x-2) ^ b
+                        f = (j >> 4) ^ ((t+1) % 2)
+                        g = (y-2) ^ f
+                        left, right = x+2*split*b*d, y+2*split*f*g
+                        bill = c+split*(b*d+f*g)+m
+                        charge[f, g] = bill
+                        raw[f, g] = bill-left-right
+                        normal[f, g] = 2*bill-left-right
+                        assert normal[f, g] == k+2*m
+                    assert cross(charge) == split-1
+                    assert cross(raw) == 1-split
+                    assert cross(normal) == 0
+                    if t == i == m == 0:
+                        assert charge == {(0, 0): 4, (0, 1): 4, (1, 0): 4, (1, 1): 3+split}
+    assert len(traces[0]) == 128
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2362,6 +2437,8 @@ if __name__ == "__main__":
     print("First two ticks: exact retained pair counts can move output odds by at least 1/2")
     print("76 ticks: price parity alone moves the active fraction from 0.8700999... to 1/2 within 1e-15")
     print("Parity tag: exact response loss on the full prepared subspace, active fraction below 0.50037")
+    print("Same gross bills (3,1): no refund (2,0) or one untouched pair returned (3,-1)")
+    print("Four outcomes: raw ratio p versus 1, same normalized product at all parallel inputs")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
