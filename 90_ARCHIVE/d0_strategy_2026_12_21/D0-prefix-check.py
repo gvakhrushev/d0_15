@@ -1,4 +1,4 @@
-"""Finite checks for §§29–46, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–51, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1109,6 +1109,377 @@ def two_port_return(add, mul, scale, zero, one, a, p):
     print("Same pair: the refusal comparison and adjoint return imply BC=-p A^2")
 
 
+def two_old_questions(add, mul, scale, zero, one, a, p):
+    # b, plane index, two tape cells. Compute 5*N exactly in Z[a].
+    names = list(product(range(2), range(2), range(4)))
+    size = range(len(names))
+
+    def mm(X, Y):
+        return [[add(zero, *(mul(x, y) for x, y in zip(r, col) if x != zero and y != zero))
+                 for col in zip(*Y)] for r in X]
+
+    def tr(X):
+        return add(*(X[i][i] for i in size))
+
+    def times(k, X):
+        return [[scale(k, x) for x in r] for r in X]
+
+    def transpose(X):
+        return [list(r) for r in zip(*X)]
+
+    def norm(X):
+        return mm(transpose(X), X)
+
+    def build(f):
+        return [[f(*i, *j) for j in names] for i in names]
+
+    I = [[one if i == j else zero for j in size] for i in size]
+    B = ((a, p), (scale(-1, p), a))
+    v = (a, p)
+    pair = [mul(v[j//2], v[j % 2]) for j in BITS]
+    def write(b, h, i, c, l, j):
+        if (b, h) != (c, l):
+            return zero
+        r, s = divmod(i ^ (3*b), 2)
+        return mul(B[r][j//2], B[s][j % 2])
+
+    R = build(write)
+    assert norm(R) == I
+    for row, (b, h, u) in enumerate(names):
+        for c, l in product(range(2), repeat=2):
+            blank = add(*(mul(R[row][names.index((c, l, j))], pair[j]) for j in BITS))
+            assert blank == (one if (b, h, u) == (c, l, 3*c) else zero)
+    J = build(lambda b, h, i, c, l, j: scale(2*h-1, one)
+              if (b, h, i) == (c, l, j) else zero)
+    assert mm(J, R) == mm(R, J)
+    for x, w in ((-3, 4), (0, 5), (3, 4)):
+        D = ((x, -w), (w, x))
+        def step(b, h, i, c, l, j):
+            if i != j:
+                return zero
+            static = scale(5*int((b, h) == (c, l)), one)
+            return add(static, scale(D[h][l]-5*int(h == l), mul(v[b], v[c])))
+        N = build(step)
+        assert norm(N) == times(25, I)
+        assert mm(mm(J, N), J) == transpose(N) != N
+        main = mm(R, N)
+        # Off-diagonal phase blocks give zero first trace for both devices.
+        # Their squares have two diagonal blocks (each scaled by 25).
+        g = scale(4, mul(p, p))
+        second = add(tr(mm(N, main)), tr(mm(main, N)))
+        assert second == add(scale(2*25, tr(R)), scale(8*(x*x-25), g))
+        echo = mm(J, N)
+        assert mm(echo, main) == mm(mm(transpose(N), mm(J, R)), N)
+        assert mm(main, echo) == times(25, mm(R, J))
+    print("Two old questions: zero first trace, moving second trace vs a constant spectrum")
+
+
+def occupied_cut(add, mul, scale, zero, one, a, p):
+    # Differentiate F with respect to the SAME cut at all three projectors.
+    # Use a nonuniform faithful preparation and a nondiagonal transported K.
+    def adj(x):
+        return tuple(zip(*x))
+
+    def prod(x, *others):
+        for y in others:
+            assert len(x[0]) == len(y)
+            x = tuple(tuple(add(*(mul(u, v) for u, v in zip(row, col)))
+                            for col in adj(y)) for row in x)
+        return x
+
+    def plus(x, y):
+        assert len(x) == len(y) and len(x[0]) == len(y[0])
+        return tuple(tuple(add(u, v) for u, v in zip(r, s)) for r, s in zip(x, y))
+
+    def coeff(s, x):
+        return tuple(tuple(mul(s, u) for u in row) for row in x)
+
+    def tr(x):
+        return add(*(r[i] for i, r in enumerate(x)))
+
+    def norm(x, rho):
+        return tr(prod(x, rho, adj(x)))
+
+    def sub(x, y):
+        return plus(x, coeff(scale(-1, one), y))
+
+    I = ((one, zero), (zero, one))
+    Z = ((zero, zero), (zero, zero))
+    J = I + Z
+    E = Z + I[::-1]
+    P, Q = prod(J, adj(J)), prod(E, adj(E))
+    V = ((a, scale(-1, p)), (p, a))
+    rho = ((p, zero), (zero, mul(p, p)))
+    K = prod(V, rho, adj(V))
+    assert K[0][1] != zero and tr(K) == one
+    U = prod(plus(coeff(a, J), coeff(p, E)), V)
+    W = prod(sub(coeff(a, E), coeff(p, J)), V)
+    outer = prod(E, K, adj(J))
+    dp = plus(outer, adj(outer))
+    assert prod(Q, U, rho, adj(U), P) == coeff(mul(a, p), outer)
+    def check(Y):
+        T = plus(prod(U, adj(J)), prod(Y, adj(E)))
+        def f(l, q, r):
+            return prod(l, adj(T), q, T, r)
+        assert f(P, Q, P) == coeff(mul(p, p), P)
+        df = sub(plus(f(dp, Q, P), f(P, Q, dp)), f(P, dp, P))
+        assert tr(prod(Q, df, Q)) == zero
+        no_read = norm(prod(T, T, J), rho)
+        recorded = add(norm(prod(T, P, T, J), rho), norm(prod(T, Q, T, J), rho))
+        error = norm(sub(Y, W), K)
+        rhs = add(one, scale(-1, no_read), mul(p, add(one, scale(-1, recorded), error)))
+        assert tr(df) == scale(-1, mul(a, rhs))
+        return tr(df), no_read, recorded, error
+
+    assert check(W) == (zero, one, one, zero)
+    assert check(coeff(scale(-1, one), W)) == (scale(-4, mul(a, p)), one, one, scale(4, one))
+    u = mul(p, p)
+    p3, p4 = mul(u, p), mul(u, u)
+    assert check(prod(coeff(a, E), V)) == (zero, add(one, p3, mul(p, p4)), add(one, scale(-1, p4)), u)
+    assert check(prod(sub(coeff(a, E), J), V)) == (
+        zero, add(one, scale(-1, mul(p3, p3))), add(one, p3), p4)
+    check(prod(W, V))
+    check(plus(U, prod(W, V)))
+    print("One occupied cut direction: exact derivative identity and two separate budget failures")
+
+    # §51. Use one mixed input on the occupied pair, and one final flag.
+    sigma = prod(U, rho, adj(U))
+    dephased = plus(prod(P, sigma, P), prod(Q, sigma, Q))
+    tau = plus(coeff(p, sigma), coeff(u, dephased))
+    k, p5 = scale(4, p3), mul(p3, u)
+    assert tr(tau) == one and add(p3, scale(-1, p5)) == p4
+
+    def flag(Y, den=1):
+        # Y is den times the second column. Both output masses are scaled by den^2.
+        op = plus(prod(coeff(scale(den, one), U), adj(J)), prod(Y, adj(E)))
+        mass = tr(prod(op, tau, adj(op)))
+        final = prod(op, sigma, adj(op))
+        f = tr(prod(Q, final))
+        err = sub(Y, coeff(scale(den, one), W))
+        loss = add(scale(den*den, k), scale(-1, f))
+        assert loss == add(
+            mul(scale(2, p), add(scale(den*den, one), scale(-1, mass))),
+            mul(scale(2, p3), norm(prod(P, err), K)),
+            mul(p5, norm(prod(Q, err), K)))
+        return mass, f, tr(final)
+
+    target = plus(prod(U, adj(J)), prod(W, adj(E)))
+    assert prod(Q, target, U) == coeff(scale(2, mul(a, p)), prod(E, V, V))
+    assert flag(W) == (one, k, one)
+    assert flag(coeff(scale(-1, one), W)) == (one, zero, one)
+    assert flag(prod(sub(coeff(a, E), J), V)) == (
+        add(one, mul(p3, p3)), k, add(one, scale(-1, mul(p3, p3))))
+    # f / r equals k, but r = 1/4. A normalized frequency would falsely pass.
+    assert flag(coeff(scale(-1, add(one, p)), prod(J, V)), 2) == (add(one, k), k, one)
+    flag(prod(W, V))
+    flag(plus(U, prod(W, V)))
+
+    # An old sharp question connecting the seed to both active names.
+    old = ((zero, zero), (zero, one))
+    question = prod(V, ((one, zero), (zero, zero)), adj(V))
+    assert prod(question, question) == question and question[1][0] != zero
+    link = prod(J, question, adj(J))
+    assert prod(link, Q) == prod(Q, link)
+    # The alternative flag is a retained name on *both* ports.
+    R = plus(prod(J, old, adj(J)), prod(E, old, adj(E)))
+    assert prod(R, R) == R and prod(R, link) != prod(link, R)
+    assert prod(R, J, ((one,), (zero,))) == ((zero,),)*4
+    initial = ((mul(p3, p3), zero), (zero, k))
+    assert tr(initial) == one
+    for eps in (1, -1):
+        op = plus(prod(plus(coeff(a, J), coeff(p, E)), adj(J)),
+                  prod(coeff(scale(eps, one), sub(coeff(a, E), coeff(p, J))), adj(E)))
+        assert prod(adj(op), op) == plus(P, Q)
+        assert prod(adj(E), adj(op), P, op, J) == coeff(scale(-eps, mul(a, p)), I)
+        final = norm(prod(R, op, op, J), initial)
+        assert final == k and norm(prod(Q, op, op, J), initial) == (k if eps == 1 else zero)
+    print("One old no: exact occupied mass identity, incompatible reading and normalization controls")
+
+
+def one_quiet_control(add, mul, scale, zero, one, a, p):
+    # Literal §03.26.1. The paths retain a split tag only in this calculation.
+    # No measurement is inserted in the interference computation.
+    from pathlib import Path
+    from runpy import run_path
+    root = Path(__file__).resolve().parents[2]
+    q8 = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17"
+    left = run_path(str(q8 / "check_q8_exchange.py"))["mul"]
+    pp, ap = mul(p, p), mul(a, p)
+    p3 = mul(pp, p)
+    assert add(one, p3) == scale(2, p)
+    p6 = mul(p3, p3)
+    assert add(p6, scale(4, p3)) == one
+    states = list(product(range(2), range(1, 5), range(2)))
+
+    def transitions(command, state, local):
+        b, u, r = state
+        if command == "G":
+            yield state, 1, a
+            yield (1-b, u, r), 2, scale((-1)**b, p)
+        elif command in "XY":
+            h = left(3, u) if command == "Y" else left(2, u) if b or not local else u
+            yield (b, abs(h), r), 0, scale(1 if h > 0 else -1, one)
+        else:
+            assert command in "W."
+            yield (b, u, r ^ (b if command == "W" else 0)), 0, one
+
+    def run(word, local):
+        seq = "G"+word+"XXGXXW"
+        assert len(seq) == 15
+        # Include both old record bits and every spin axis, with no extra port.
+        colour, gross, count = 0, 0, 0
+        for cmd in seq+".":
+            nxt = colour ^ int(cmd == "G")
+            for i in states:
+                for j, k, _ in transitions(cmd, i, local):
+                    total = 4+(i[0] ^ colour)+(j[0] ^ nxt)+k
+                    assert total % 2 == 0 and total >= 4
+                    gross += total//2
+                    count += 1
+            colour = nxt
+            if cmd == "W":
+                assert (count, gross) == (272, 728)
+        assert (colour, count, gross) == (0, 288, 768)
+        for u, r in product(range(1, 5), range(2)):
+            column = {(None, (0, u, r)): one}
+            for cmd in seq:
+                out = {}
+                for (tag, i), v in column.items():
+                    for j, _, amp in transitions(cmd, i, local):
+                        key = (j[0] if tag is None else tag, j)
+                        out[key] = add(out.get(key, zero), mul(amp, v))
+                column = out
+            assert len(column) == 4
+            x, y, z, w = (column[tag, (b, u, r ^ b)] for b in range(2) for tag in range(2))
+            if not local:
+                phase = 1 if word == "XXXXYYYY" else -1
+                assert (add(x, y), add(z, w)) == (scale(phase, p3), scale(2*phase, ap))
+            elif word == "XXXXYYYY":
+                assert (x, y, z, w) == (p, pp, scale(-1, ap), ap)
+                assert (add(x, y), add(z, w)) == (one, zero)
+            else:
+                assert (x, y, z, w) == (p, scale(-1, pp), scale(-1, ap), scale(-1, ap))
+                assert (add(x, y), add(z, w)) == (p3, scale(-2, ap))
+                # Signs may be changed silently on the recorded histories.
+                # Test the full unrecorded odds gap in all four cases.
+                for sy, sw in product((-1, 1), repeat=2):
+                    def sq(t):
+                        return mul(t, t)
+                    h, f = sq(add(x, scale(sy, y))), sq(add(z, scale(sw, w)))
+                    first = sq(add(scale(sy, y), mul(p, x)))
+                    second = sq(add(z, scale(-sw, w)))
+                    gap = add(h, scale(-1, mul(p6, add(h, f))))
+                    assert gap == add(scale(4, mul(pp, first)), mul(p6, second))
+                    assert (gap == zero) == (sy == sw == 1)
+    for word, local in product(("XXXXYYYY", "XYXXXYYY"), (True, False)):
+        run(word, local)
+    print("Q8: both old bits, quiet and order responses, 272 arrows / 728 gross per 15-step word")
+
+
+def delay_response(add, mul, scale, zero, one, a, p):
+    """Same two ports, with or without a read between the two calls."""
+    from fractions import Fraction as F
+
+    def dot(A, B):
+        return tuple(tuple(add(mul(x, y), mul(z, w)) for y, w in zip(*B))
+                     for x, z in A)
+
+    def square(x):
+        return mul(x, x)
+
+    I = ((one, zero), (zero, one))
+    G = ((a, scale(-1, p)), (p, a))
+    Z = ((one, zero), (zero, scale(-1, one)))
+    Gt = tuple(zip(*G))
+    assert dot(dot(Z, G), Z) == Gt
+    pp, p3 = square(p), mul(square(p), p)
+    assert add(p, pp) == one and add(p, scale(-1, pp)) == p3
+    assert add(pp, scale(2, p3), square(pp)) == one
+    for eps, T in ((1, G), (-1, dot(G, Z))):
+        assert dot(tuple(zip(*T)), T) == I
+        assert square(mul(T[0][0], T[0][1])) == p3 != zero
+        for i, j in product(range(2), repeat=2):
+            assert square(T[i][j]) == (p if i == j else pp)
+        assert mul(T[0][1], T[1][0]) == scale(-eps, pp)
+        assert mul(T[1][1], T[1][0]) == scale(eps, mul(p, a))
+        assert square(dot(T, T)[1][0]) == (scale(4, p3) if eps == 1 else zero)
+
+    # Compare every medium word of length eight with its reduced form.
+    for bits in product((0, 1), repeat=8):
+        k, e, M = 0, 0, I
+        for bit in bits:
+            M = dot(M, dot(G, Z) if bit else G)
+            k += 1-2*e
+            e ^= bit
+        R = Z if e else I
+        for _ in range(abs(k)):
+            R = dot(G if k > 0 else Gt, R)
+        assert M == R
+        if e:
+            assert add(M[0][0], M[1][1]) == zero and dot(M, M) == I
+
+    # Compute tr(T_b T_c) directly from the two addressed cells of one tape.
+    def step(i, b, n):
+        for j in (0, 1):
+            w = (i & ~1) | (j ^ b)
+            yield ((w << 1) % (1 << n)) + (w >> (n-1)), Gt[j][i & 1]
+
+    for n in range(1, 7):
+        for b, c in product((0, 1), repeat=2):
+            trace = zero
+            for i in range(1 << n):
+                for j, s in step(i, c, n):
+                    for k, t in step(j, b, n):
+                        if i == k:
+                            trace = add(trace, mul(s, t))
+            if n % 2:
+                target = (scale(2, p3), zero, zero, scale(2, one))
+            else:
+                target = (scale(4, p), zero, zero, zero)
+            assert trace == target[2*b+c]
+
+    lo, hi = F(618, 1000), F(619, 1000)
+    left, right = F(51, 100), F(3, 5)
+    assert lo + lo**2 < 1 < hi + hi**2
+    assert left < lo**2 + lo**4 < hi**2 + hi**4 < right
+    m, dx = 1-2*(2*right-1)**2, 8*(2*left-1)
+    assert 64*dx*lo**4*(2*m-hi) > F(1, 10)
+    assert 16*dx*(2*(lo**8+lo**4)*m-hi**3*(1+hi**6)) > F(1, 10)
+    b = 8*F(1, 44*8)**8
+    assert b < F(1, 2) and 102400*b*b < F(1, 1000)
+    print("Archive signs: same readouts, different delay. Two tapes: t2' < -1/10, tail < 1/1000")
+
+
+def second_lap_check():
+    """Compare the second trace and its derivative with the actual Sk10 matrices."""
+    from pathlib import Path
+    from runpy import run_path
+    import numpy as np
+
+    root = Path(__file__).resolve().parents[2]
+    src = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups"
+    t = run_path(str(src / "2026-12-18/check_gr_execution.py"))
+    p, dot = t["p"], t["product"]
+    eps = 1.e-20
+    center = p*p+p**4
+    for n in (1, 2, 3):
+        for q0 in (0.51, center, 0.60):
+            q = q0+1j*eps
+            W = t["second_word"](q, bits=n)[0]
+            d = len(W)//(2*4**n)
+            x = 2*(2*q-1)**2-1
+
+            def work(w):
+                return d+4*p**3*(x-1)+4*w*w*(x*x-1)
+
+            theory = 16*p**2*work(p) if n % 2 == 0 else 4*(p**6*work(p)+work(p*p))
+            meas = np.trace(dot(W, W))
+            assert abs((theory-meas).imag/eps) < 1.e-11
+            assert abs(theory-meas) < 1.e-11 and meas.imag/eps < -0.1
+            if q0 == center:
+                print("Sk10, n =", n, "second trace derivative at center:", meas.imag/eps)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1131,7 +1502,12 @@ if __name__ == "__main__":
     print("Two consecutive readings: 6912 recovered exponents per word, 256 changed by a balanced fee")
     permutation_slope()
     two_port_return(*ring)
+    two_old_questions(*ring)
+    occupied_cut(*ring)
+    one_quiet_control(*ring)
+    delay_response(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
         clock_writer_comparison()
+        second_lap_check()
