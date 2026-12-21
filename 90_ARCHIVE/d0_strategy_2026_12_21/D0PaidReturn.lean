@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 
 /-!
-A boundary for the second line, §§60–65. This file uses the existing verification
+A boundary for the second line, §§60–66. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -221,6 +221,32 @@ theorem joint_charge :
   · intro b w
     cases b <;> simp [canonicalActionProtocol, tapeProtocol]
 
+/-- Exact ratio for the first two ticks. The real overlaps z and w of the
+retained records belong to [-1,1]. The total common weight has cancelled.
+An orthogonal tag on the destructive pair (z = 0) adds at least one half. -/
+theorem retained_count_gap {p z w : ℝ} (hp : 0 < p)
+    (hz : z ≤ 1) (hw : w ≤ 1) (live : -1 < w) :
+    let R := (p ^ 3 + 2 * (1 - z)) / (2 * (1 + w))
+    p ^ 3 / 4 + (1 - z) / 2 ≤ R ∧
+      (R = p ^ 3 / 4 ↔ z = 1 ∧ w = 1) := by
+  dsimp
+  have pos : 0 < 2 * (1 + w) := by linarith
+  have base : 0 < p ^ 3 := by positivity
+  have h : p ^ 3 / 4 + (1 - z) / 2 ≤ (p ^ 3 + 2 * (1 - z)) / (2 * (1 + w)) := by
+    rw [le_div_iff₀ pos]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hw) (sub_nonneg.mpr hz),
+               mul_nonneg (sub_nonneg.mpr hw) base.le]
+  refine ⟨h, ?_, ?_⟩
+  · intro e
+    rw [e] at h
+    have one : z = 1 := by linarith
+    rw [eq_div_iff (show (4 : ℝ) ≠ 0 by norm_num), div_mul_eq_mul_div,
+        div_eq_iff pos.ne', one] at e
+    exact ⟨one, by apply (mul_left_cancel₀ base.ne' : ∀ {a b : ℝ}, p ^ 3 * a = p ^ 3 * b → a = b); linarith⟩
+  · rintro ⟨rfl, rfl⟩
+    ring
+
+#print axioms retained_count_gap
 #print axioms two_paid_changes
 #print axioms joint_charge
 #print axioms separate_purchase

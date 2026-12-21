@@ -1,4 +1,4 @@
-"""Finite checks for §§29–65, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–66, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2078,10 +2078,10 @@ def two_places(traces, offsets, add, mul, scale, zero, one, p):
         assert joint == {t for t, m in enumerate(offsets) if m < 0}
         assert set(range(76))-seen == ({0} if lap == 0 else set())
         assert loss == {t for t, m in enumerate(offsets) if m < 0}
-    separate_charge(traces, offsets)
+    separate_charge(traces, offsets, add, mul, scale, zero, one, p)
 
 
-def separate_charge(traces, offsets):
+def separate_charge(traces, offsets, *ring):
     # A separate, append-only code on each place. A pair always costs one.
     def place(r, k, fee):
         s = (r+k) % 2
@@ -2111,6 +2111,9 @@ def separate_charge(traces, offsets):
             tag = (i % 16, j % 16)
             assert local.setdefault(tag, (d, g, nw, cw)) == (d, g, nw, cw)
             assert place(d, kw, 0) == (g, nw, cw-m)
+            # One full pair per G, whether shared or assigned to its place.
+            assert ce >= 1 and cw >= int(kw > 0)
+            assert base+m >= 1+int(kw > 0) and k <= 2*(1+int(kw > 0))
             total += ce+cw
             flat += base+b*d+f*g
             assert ce+cw == base+b*d+f*g+m
@@ -2120,6 +2123,75 @@ def separate_charge(traces, offsets):
                 lost.add(t)
     assert lost == {t for t, m in enumerate(offsets) if m < 0}
     assert total == flat == 28992
+    count_interference(traces, *ring)
+
+
+def count_interference(traces, add, mul, scale, zero, one, p):
+    # First two actual layers, starting at 00000. A readable count is an
+    # orthogonal tag. Sum signed paths ONLY within a tag, then square.
+    a = (0, 1, 0, 0)
+    powers = [one]
+    for _ in range(16):
+        powers.append(mul(a, powers[-1]))
+
+    def pp(k):
+        return powers[2*k]
+
+    def pairs(k):
+        return (k+1)//2
+
+    def pool(e, w):
+        return pairs(e+w)
+
+    def split(e, w):
+        return pairs(e)+pairs(w)
+
+    histories = []
+    for (i, j), (k, c, x, y) in traces[0].items():
+        if i != 0:
+            continue
+        e, w = 1+(j >> 4), 1+int(bool(j & 8))
+        assert 2*c-x-y == k == e+w
+        for (v, z), (l, d, r, s) in traces[1].items():
+            if j != v:
+                continue
+            assert (j ^ z) in (8, 24) and y == r
+            assert 2*d-r-s == l == 1+((j ^ z) >> 4)
+            sign = -1 if (j & 16 and not z & 16) else 1
+            amp = scale(sign, powers[k+l])
+            histories.append((z, e, w, e+l, amp))
+    assert Counter(row[0] for row in histories) == {0: 2, 8: 2, 16: 2, 24: 2}
+    assert {(e, w, pool(e,w), split(e,w)) for _, e, w, _, _ in histories} == {
+        (1, 1, 1, 2), (1, 2, 2, 2), (2, 1, 2, 2), (2, 2, 2, 2)}
+
+    def weights(tag):
+        amps, out = {}, {}
+        for z, e, w, end, amp in histories:
+            key = z, tag(e, w, end)
+            amps[key] = add(amps.get(key, zero), amp)
+        for (z, _), amp in amps.items():
+            out[z] = add(out.get(z, zero), mul(amp, amp))
+        return out
+
+    clean = weights(lambda e, w, end: ())
+    assert clean == {0: pp(8), 8: pp(7), 16: scale(4, pp(5)), 24: scale(4, pp(4))}
+    first = weights(lambda e, w, end: pool(e, w))
+    assert first == {**clean, 8: add(pp(7), scale(2, pp(4))), 24: scale(2, pp(4))}
+    assert add(*clean.values()) == add(*first.values()) == one
+    assert weights(lambda e, w, end: split(e, w)) == clean
+    for counter in (pool, split):
+        last = weights(lambda e, w, end: counter(end, w))
+        assert last == {**clean, 0: add(pp(8), scale(2, pp(5))), 8: first[8]}
+        # Unnormalised path sum with a terminal tag. Compare ratios.
+        assert add(*last.values()) == add(one, scale(2, pp(3)))
+        for z in (0, 8):
+            assert scale(4, last[z]) == mul(add(pp(3), scale(2, one)), last[z+16])
+    # Provision a full pair per G in advance, even if only one slot is written.
+    ticks = [1+int(len(layer) == 128) for layer in traces]
+    assert ticks[:2] == [2, 1]
+    for _, e, w, end, _ in histories:
+        assert w+e <= 2*ticks[0] and w+end <= 2*sum(ticks[:2])
+    assert weights(lambda e, w, end: (ticks[0], sum(ticks[:2]))) == clean
 
 
 if __name__ == "__main__":
@@ -2161,6 +2233,7 @@ if __name__ == "__main__":
     print("Two places: all 76 stages on lap two, each discount makes C-J negative on a reachable hold")
     print("Separate purchases: no refund, positive local charges, same shifted operator as §59")
     print("Two old changes: 75 then 76 stages, every discounted work flip shares its unit with the pair")
+    print("First two ticks: exact retained pair counts can move output odds by at least 1/2")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
