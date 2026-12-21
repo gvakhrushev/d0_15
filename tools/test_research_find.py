@@ -45,6 +45,26 @@ class ClaimLocationsTests(unittest.TestCase):
             self.assertEqual(finder.main(["--claim", value, "--json", *options], root=self.root), 0)
         return json.loads(stdout.getvalue())
 
+    def test_shared_inputs_use_only_explicit_links(self):
+        ledger = dict(
+            verified=[dict(section="§1.2", object="Two readings", claim_ids=["D0-AA"],
+                           independent=False, verdict="Same operation")],
+            repaired=[dict(section="§1.3", object="Selection", claim_id="D0-A",
+                           independent_now=True, repair="Assume an order", negative_control="Unordered")],
+            adjudicated_by_hand=[])
+        path = self.root / "02_REGISTRY/forcing_routes.json"
+        path.write_text(json.dumps(ledger), encoding="utf-8")
+        reviews = self.query("D0-OLD")["results"][0]["route_reviews"]
+        self.assertEqual([r["negative_control"] for r in reviews], ["Unordered"])
+        self.assertIn("repaired #1", reviews[0]["source"])
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            finder.main(["--claim", "D0-AA"], root=self.root)
+        self.assertIn("Same operation", out.getvalue())
+        self.assertNotIn("Assume an order", out.getvalue())
+        from research_claims import route_reviews
+        with self.assertRaisesRegex(ValueError, "unknown claim"):
+            route_reviews(path.parent, {"D0-AA"})
+
     def test_exact_id_isolated_no_inferred_book_link(self):
         result = self.query("d0-a")
         self.assertEqual(result["match_count"], 1)

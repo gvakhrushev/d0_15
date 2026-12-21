@@ -6,9 +6,9 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 # D0-MULTIPARTITE-LORENTZIAN-001
 
 The quotient on the zone indicators can be symmetrized for positive sizes.
-The Lean statements give the entrywise conjugation, the identity S = vvᵀ − D,
-symmetry and zero trace. For k ≥ 2 positive sizes this quadratic form is
-negative on v-perp and positive on the all-ones vector, which gives the
+Entrywise conjugation gives S = vvᵀ − D, where vᵢ = √nᵢ. The form is
+strictly negative on nonzero vectors perpendicular to v. For k ≥ 2 positive
+sizes the vector with coordinates 1/vᵢ gives a positive value. This gives the
 inertia argument in Book 06 §06.36.1. A zero size spoils strict negativity.
 This proof does not use the converse graph characterization or select time.
 -/
@@ -64,6 +64,48 @@ theorem symmetrisedQuotient_trace_zero (n : Fin k → ℝ) :
     Matrix.trace (symmetrisedQuotient n) = 0 := by
   unfold Matrix.trace symmetrisedQuotient
   simp
+
+/-- The quadratic form of the actual symmetric quotient, in rescaled coordinates. -/
+theorem quotient_form (n x : Fin k → ℝ) (hn : ∀ i, 0 ≤ n i) :
+    x ⬝ᵥ (symmetrisedQuotient n *ᵥ x) =
+    (∑ i, Real.sqrt (n i) * x i)^2 - ∑ i, (Real.sqrt (n i) * x i)^2 := by
+  let y (i : Fin k) := Real.sqrt (n i) * x i
+  have row (i : Fin k) :
+      (symmetrisedQuotient n *ᵥ x) i = Real.sqrt (n i) * (∑ j, y j) - n i * x i := by
+    rw [symmetrised_eq_rankOneMinusDiag n hn]
+    simp [mulVec, dotProduct, rankOneMinusDiag, y, sub_mul, ite_mul,
+      Finset.sum_sub_distrib, mul_assoc, Finset.mul_sum]
+  change (∑ i, x i * (symmetrisedQuotient n *ᵥ x) i) = (∑ i, y i)^2 - ∑ i, y i^2
+  rw [sq, Finset.sum_mul, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [row]
+  unfold y
+  rw [mul_pow, Real.sq_sqrt (hn i)]
+  ring
+
+/-- Strict negativity on the hyperplane orthogonal to the square-root vector. -/
+theorem quotient_negative (n x : Fin k → ℝ) (hn : ∀ i, 0 < n i)
+    (hx : x ≠ 0) (hz : ∑ i, Real.sqrt (n i) * x i = 0) :
+    x ⬝ᵥ (symmetrisedQuotient n *ᵥ x) < 0 := by
+  obtain ⟨i, hi⟩ : ∃ i, x i ≠ 0 := by
+    by_contra! h
+    exact hx (funext h)
+  rw [quotient_form n x (fun j => (hn j).le), hz, zero_pow (by decide), zero_sub, neg_lt_zero]
+  exact Finset.sum_pos' (fun j _ => sq_nonneg _) ⟨i, Finset.mem_univ i,
+    sq_pos_of_ne_zero (mul_ne_zero (Real.sqrt_pos.mpr (hn i)).ne' hi)⟩
+
+/-- With at least two nonempty parts, the rescaled all-ones vector is positive. -/
+theorem quotient_positive (n : Fin k → ℝ) (hn : ∀ i, 0 < n i) (hk : 2 ≤ k) :
+    let x := fun i => (Real.sqrt (n i))⁻¹
+    0 < x ⬝ᵥ (symmetrisedQuotient n *ᵥ x) := by
+  dsimp only
+  have one (i : Fin k) : Real.sqrt (n i) * (Real.sqrt (n i))⁻¹ = 1 :=
+    mul_inv_cancel₀ (Real.sqrt_pos.mpr (hn i)).ne'
+  rw [quotient_form n _ (fun j => (hn j).le)]
+  simp only [one, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul, mul_one]
+  have hk' : (2 : ℝ) ≤ k := by exact_mod_cast hk
+  nlinarith
 
 def sceneSizes : Fin 3 → ℝ := ![9, 11, 13]
 

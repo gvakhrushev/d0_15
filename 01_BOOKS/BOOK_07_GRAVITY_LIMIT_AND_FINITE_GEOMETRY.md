@@ -1755,7 +1755,7 @@ $$
 x^3-\sum_{i<j}n_i n_j\,x-2n_1n_2n_3=x^3-359x-2574 .
 $$
 
-The discriminant is $6\,185\,264$. The roots are approximately $-12.0791,-9.7583,21.8374$. Their product is positive and their sum zero. The associated three-dimensional form has one positive and two negative directions. At equal zone sizes $n_i=s$ the eigenvalues are $2s,-s,-s$. See `D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`, `vp_rank3_cubic_symmetric_functions.py`, `D0-RANK3-METRIC-TRANSPORT-001` and `vp_rank3_metric_transport.py`. The statements in `D0.VNext2.Rank3MetricSignature` concern coefficients and discriminants.
+The discriminant is $6\,185\,264$. Each of $-12.0791,-9.7583,21.8374$ lies within $0.00005$ of a root. The [proof](../03_FORMALIZATION/D0/Combinatorics/TripartiteSignatureGeneral.lean) evaluates the determinant and checks a change of sign across each rounding interval. The intervals are disjoint, so they account for the entire cubic (`D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`, `vp_rank3_cubic_symmetric_functions.py`, `D0-RANK3-METRIC-TRANSPORT-001`, `vp_rank3_metric_transport.py`). At equal sizes $n_i=s$ the polynomial factors as $(x-2s)(x+s)^2$. The signs also follow from the quadratic form in Book 06 §06.36.1.
 
 The form $t^2-x^2-y^2-z^2$ instead has four arguments. `D0-RANK3-CAUSAL-CONE-001` and `D0-RANK3-CAUSAL-CONE-FORCING-001` evaluate a specified Minkowski form (`D0.Synthesis.RankCausalConeForcing`, `vp_rank3_causal_cone_forcing.py`). A contracting eigenvalue and three distinct real roots do not identify physical axes, rule out a Euclidean form or set a speed. The edge distance of §07.26 (`vp_connes_distance_geodesic.py`) is also independent of a clock.
 

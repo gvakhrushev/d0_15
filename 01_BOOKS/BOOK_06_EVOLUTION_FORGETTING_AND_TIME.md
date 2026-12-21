@@ -1279,8 +1279,8 @@ These theorems use the same table. Their application to spacetime requires a phy
 
 There are three distinct calculations behind the proposed $3+1$ interpretation.[^b06-43]
 
-1. The adjacency of $K(9,11,13)$ factors through three part indicators and a three-vertex minor has determinant two. With $k\ge2$ positive sizes the symmetric quotient is $vv^T-\operatorname{diag}(n)$ for $v_i=\sqrt{n_i}$
-  (`D0-MULTIPARTITE-LORENTZIAN-001`). It is negative definite on $v^\perp$ and positive on the all-ones vector. This gives inertia $(1,k-1,0)$ on the quotient. The graph converse (`ASSUMP-SMITH-ONE-POSITIVE`) is separate.
+1. The adjacency of $K(9,11,13)$ factors through three part indicators. Its three-vertex triangle minor has determinant two. For $k\ge2$ positive part sizes $n_i$ set $v_i=\sqrt{n_i}$. The symmetric quotient $S=vv^\top-\operatorname{diag}(n)$ satisfies $x^\top Sx=(v^\top x)^2-\sum_i n_i x_i^2$ ([proof](../03_FORMALIZATION/D0/Combinatorics/MultipartiteLorentzian.lean), `D0-MULTIPARTITE-LORENTZIAN-001`).
+  This is negative on every nonzero vector perpendicular to $v$. Taking $x_i=1/v_i$ gives $k(k-1)>0$. Thus the quotient has inertia $(1,k-1,0)$. For three parts Book 07 §07.51.3 checks the actual cubic (`D0-TRIPARTITE-SIGNATURE-GENERAL-001`). The graph converse (`ASSUMP-SMITH-ONE-POSITIVE`) is separate.
 2. The toral automorphism $T$ has trace and determinant $-1$ and obeys $T^2+T=I$. Its roots are $p=\varphi^{-1}$ and
   $-\varphi$. In forward iteration the first contracts. Inverting the map exchanges expanding and contracting directions.
 3. The assigned role signs in §06.36 determine the inertia of a diagonal form on a real four-dimensional space.

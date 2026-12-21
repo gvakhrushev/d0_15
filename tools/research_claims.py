@@ -1,6 +1,7 @@
 """Locate records, direct assumptions, literal mentions and candidate declaration lines."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 if __package__:
@@ -18,6 +19,23 @@ SCOPE = ("Registry and source locations only. Book mentions, declarations and "
          "registered checks each require a separate reading of their scope.")
 
 
+def route_reviews(reg: Path, claim_ids) -> dict:
+    """Read only explicit links. A comparison of arguments is not a proof dependency."""
+    ledger = json.loads((reg / "forcing_routes.json").read_text(encoding="utf-8"))
+    reviews = {}
+    for group in ("verified", "repaired", "adjudicated_by_hand"):
+        for index, row in enumerate(ledger[group], 1):
+            keys = [row["claim_id"]] if "claim_id" in row else row["claim_ids"]
+            source = f"02_REGISTRY/forcing_routes.json  {group} #{index}"
+            if len(keys) != len(set(keys)):
+                raise ValueError(f"{source} repeats a claim")
+            for key in keys:
+                if key not in claim_ids:
+                    raise ValueError(f"{source} references unknown claim {key}")
+                reviews.setdefault(key, []).append(dict(row, source=source))
+    return reviews
+
+
 def fields(value):
     return [v.strip() for v in value.split(";") if v.strip()]
 
@@ -30,6 +48,7 @@ def find_claims(root: Path, query: str, limit: int) -> dict:
     records = _read(reg / "claims.csv", "claim_id")
     aliases = _read(reg / "aliases.csv", "legacy_id")
     assumptions = _read(reg / "assumptions.csv", "assumption_id")
+    reviews = route_reviews(reg, records) if (reg / "forcing_routes.json").is_file() else {}
     refs = book_references(root)
     related = {}
     for key, row in assumptions.items():
@@ -93,7 +112,7 @@ def find_claims(root: Path, query: str, limit: int) -> dict:
             mentions=mentions(name), declaration_sites=sites,
             certificates=["04_CERTIFICATES/" + filename for filename in fields(row["python_cert"])],
             declared_assumptions=fields(row["assumption_ids"]),
-            related_assumptions=related.get(name, []),
+            related_assumptions=related.get(name, []), route_reviews=reviews.get(name, []),
         ))
     keys = {key for result in results
             for key in result["declared_assumptions"] + result["related_assumptions"]}
@@ -150,6 +169,13 @@ def render_claims(data):
         for term, sites in row["declaration_sites"].items():
             lines.append(f"  {term}  " + (", ".join(sites) or "no matching declaration"))
         lines.extend(row["certificates"])
+        if row["route_reviews"]:
+            lines.append("Shared premises and alternatives in 02_REGISTRY/forcing_routes.json")
+            for review in row["route_reviews"]:
+                lines.append(f"  {review['section']}  {review['object']}")
+                lines.append("    " + (review.get("repair") or review["verdict"]))
+                if "negative_control" in review:
+                    lines.append("    " + review["negative_control"])
         if row["declared_assumptions"]:
             lines.append("Declared by claim  " + ", ".join(row["declared_assumptions"]))
         if row["related_assumptions"]:

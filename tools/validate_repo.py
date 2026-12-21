@@ -11,6 +11,7 @@ import audit_lean_claim_references
 import book_markdown_audit
 import lint_claim_strength
 import registry_views
+from research_claims import route_reviews
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--refresh", action="store_true",
@@ -75,6 +76,11 @@ for rows,key,label in [(claims,'claim_id','claim'),(assumptions,'assumption_id',
 claim_ids={r['claim_id'].strip() for r in claims}
 assump_ids={r['assumption_id'].strip() for r in assumptions}
 alias_ids={r['legacy_id'].strip() for r in aliases}
+
+try:
+    route_reviews(REG, claim_ids)
+except (ValueError, OSError, TypeError, KeyError) as error:
+    err(f'forcing_routes.json: {error}')
 
 # Registry notes describe current scope, not development-session history.
 process_note_re = re.compile(

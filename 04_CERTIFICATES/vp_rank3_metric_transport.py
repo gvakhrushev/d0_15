@@ -1,41 +1,32 @@
 #!/usr/bin/env python3
-"""D0-RANK3-METRIC-TRANSPORT-001. Spectrum of a weighted quotient.
+"""D0-RANK3-METRIC-TRANSPORT-001. Book 07 §07.51.3, weighted adjacency."""
+import sympy as sp
 
-The normalized symmetric representative is similar to the raw quotient.
-Its eigenvalues alone do not choose a spacetime metric.
-"""
-import numpy as np
-
-
-def quotient(parts):
-    return np.tile(parts, (3, 1)) - np.diag(parts)
-
-
-def spectrum(parts):
-    raw = quotient(parts)
-    gram = np.diag(parts)
-    assert np.array_equal(gram @ raw, raw.T @ gram)
-    root = np.sqrt(parts)
-    symmetric = np.outer(root, root) - gram
-    np.fill_diagonal(symmetric, 0)
-    assert np.allclose(root[:, None]*raw, symmetric*root[None, :])
-    return np.linalg.eigvalsh(symmetric)
+from vp_rank3_cubic_symmetric_functions import quotient
 
 
 def main():
-    if not __debug__:
-        raise RuntimeError("Run this certificate with assertions enabled.")
-    parts = (9, 11, 13)
+    a, b, c = parts = sp.symbols("a b c", positive=True)
     raw = quotient(parts)
-    assert not np.array_equal(raw, raw.T)
-    ev = spectrum(parts)
-    assert np.allclose(np.poly(ev), [1, 0, -359, -2574], rtol=0, atol=1e-9)
-    assert ev[0] < ev[1] < 0 < ev[2]
-    assert ev[1] - ev[0] > 0.5
-    for n in (9, 11, 13):
-        assert np.allclose(spectrum((n, n, n)), [-n, -n, 2*n])
-    assert not np.allclose(np.poly(spectrum((9, 11, 12))), np.poly(ev))
-    print("Weighted quotient eigenvalues:", ev)
+    gram = sp.diag(*parts)
+    v = sp.Matrix([sp.sqrt(n) for n in parts])
+    scale = sp.diag(*v)
+    symmetric = v*v.T - gram
+    if gram*raw != raw.T*gram or scale**2 != gram or scale*raw != symmetric*scale:
+        raise AssertionError("Weighted symmetry or change of coordinates failed")
+
+    scene = raw.subs({a: 9, b: 11, c: 13})
+    if scene == scene.T or scene.charpoly() == quotient((9, 11, 12)).charpoly():
+        raise AssertionError("Lost the distinction between quotients")
+    # One root in each open interval. Three disjoint intervals exhaust the cubic.
+    poly = scene.charpoly()
+    radius = sp.Rational(1, 20000)
+    for printed in ("-12.0791", "-9.7583", "21.8374"):
+        centre = sp.Rational(printed)
+        left, right = centre - radius, centre + radius
+        if poly.eval(left) * poly.eval(right) >= 0:
+            raise AssertionError(f"Root outside the rounding interval for {printed}")
+        print(f"{left} < root < {right}")
     print("PASS_RANK3_METRIC_TRANSPORT")
 
 
