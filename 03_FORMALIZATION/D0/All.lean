@@ -635,6 +635,8 @@ import D0.Representation.PortFrameCovariance
 import D0.Representation.PreparationMemoryBound
 import D0.Representation.RoleRealStructureNoGo
 import D0.Representation.SourcePortPreparation
+import D0.Representation.TypedRepresentationFunctor
+import D0.Representation.TypedRepresentationFunctorClassification
 import D0.Representation.TypedRoleSceneAction
 import D0.Representation.VerifierSwapGradingNoGo
 import D0.Research.GoldenCurvatureKernel

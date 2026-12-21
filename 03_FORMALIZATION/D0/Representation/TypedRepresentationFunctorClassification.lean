@@ -1,51 +1,67 @@
-import Mathlib.Tactic
+import D0.Representation.OrderMemoryReadout
 import D0.Representation.TypedRepresentationFunctor
+import D0.Extensions.RepresentationReadoutExtension
 
 /-!
-# P3-A — Classification of `Hom_{Γ_typed}(ker B_graph, H_Weyl ledger)`
+# The three terminal sectors and their grading counts
 
-After the typed frame is forced (`TypedRepresentationFunctor.degree_commutant_diagonal`),
-the only surviving freedom is the grading / real-structure signature `(p,q)` with `p+q=3`
-on the 3-dim generation block.  Every typed operator is sign-definite / positive on the
-multiplicity lines, hence commutes with every diagonal sign pattern and cannot fix `(p,q)`.
-
-The neutral-current channel count of a signature is `ncCount p q = p² + q² + 3`
-(the `+3` = the three multiplicity-1 standard blocks; reused from E1).  Up to overall sign
-the admissible classes are `{(3,0),(0,3)}` and `{(2,1),(1,2)}`, i.e. exactly two, with
-`nc = 12` and `nc = 8`.
-
-Result: `dim Hom_{Γ_typed} = (frame: 1) + (signature bit: 1) > 1`.  The frame is forced;
-the signature bit is NOT.  This is the precise classification.
+Take the trace of each Fourier projector against the eight squared
+translations, with multiplicities retained. This gives one sign per
+sector. Reading a negative sign as the negative grading is an extra
+convention. These calculations do not classify representation functors.
 -/
 
 namespace D0.Representation.TypedRepresentationFunctorClassification
 
-/-- Neutral-current channel count for a grading signature `(p,q)` on the generation block. -/
-def ncCount (p q : ℕ) : ℕ := p * p + q * q + 3
+open D0.Claims (Q8)
+open D0.Representation.OrderMemoryReadout
+open D0.UnifiedFiniteCore.Q8Terminal
 
-theorem nc_30 : ncCount 3 0 = 12 := by decide
-theorem nc_21 : ncCount 2 1 = 8 := by decide
+abbrev ncCount := D0.Extensions.RepresentationReadoutExtension.ncCount
+theorem nc_30 : ncCount 3 0 = 12 := D0.Extensions.RepresentationReadoutExtension.nc_signature_30
+theorem nc_21 : ncCount 2 1 = 8 := D0.Extensions.RepresentationReadoutExtension.nc_signature_21
+theorem two_signature_classes : ncCount 3 0 ≠ ncCount 2 1 := by rw [nc_30, nc_21]; decide
 
-/-- The two surviving signature classes give DIFFERENT neutral-current counts. -/
-theorem two_signature_classes : ncCount 3 0 ≠ ncCount 2 1 := by decide
+/-- The projectors list positive units first. The group table uses adjacent pairs. -/
+def sectorIndex : Fin 8 → Fin 8 := ![0, 4, 1, 5, 2, 6, 3, 7]
 
-/-- The Frobenius–Schur candidate from the Q₈ terminal sectors `(E₀:+1, E₄:-1, E₃:+1)`
-is signature `(2,1)` — a single quaternionic (`-1`) sector. -/
-def q8FSsignature : ℕ × ℕ := (2, 1)
+theorem orders_match :
+    Function.LeftInverse sectorIndex terminalOrder ∧
+    Function.LeftInverse terminalOrder sectorIndex := by
+  constructor <;> unfold Function.LeftInverse <;> decide
 
-theorem q8FS_is_2_1 : q8FSsignature = (2, 1) := rfl
+def sectorTrace (P : M8) (g : Fin 8) : ℚ :=
+  ∑ x, P (sectorIndex x) (sectorIndex (Q8.mul g x))
 
-/-- **Classification.** The typed Hom-space splits as a forced 1-dim frame plus a free
-signature bit; the two signature classes are distinct invariants (`12 ≠ 8`). -/
-theorem typed_hom_classification :
-    ncCount 3 0 = 12 ∧ ncCount 2 1 = 8 ∧ ncCount 3 0 ≠ ncCount 2 1 ∧ q8FSsignature = (2, 1) :=
-  ⟨nc_30, nc_21, two_signature_classes, q8FS_is_2_1⟩
+theorem sectorTrace_eq (P : M8) (g : Fin 8) :
+    sectorTrace P g = Matrix.trace (P.submatrix sectorIndex sectorIndex * regular g) := by
+  simp [sectorTrace, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, regular]
 
-/-- OPEN OBLIGATION (named): the pullback of the Q₈ Frobenius–Schur indicator to the
-real-structure grading sign requires the KO-dimension convention `J² = ±1`, which is the
-external datum `PRIM-FINITE-SPECTRAL-TRIPLE-REP` and is NOT in the frozen source. -/
-def KO_dimension_convention_is_external : Prop :=
-  -- Placeholder proposition; the genuine content is that no frozen typed operator fixes J².
-  True
+def squareMean (P : M8) : ℚ := (∑ g, sectorTrace P (Q8.mul g g)) / 8
+
+theorem mean_formula (P : M8) :
+    squareMean P = (2 * sectorTrace P 0 + 6 * sectorTrace P 1) / 8 := by
+  have sq : ∀ g, Q8.mul g g = ![0,0,1,1,1,1,1,1] g := by decide
+  simp [squareMean, sq, Fin.sum_univ_succ]
+  ring
+
+theorem terminal_means :
+    [squareMean E0, squareMean E4, squareMean E3] = [1, -2, 3] := by
+  have h : sectorTrace E0 0 = 1 ∧ sectorTrace E0 1 = 1 ∧
+           sectorTrace E4 0 = 4 ∧ sectorTrace E4 1 = -4 ∧
+           sectorTrace E3 0 = 3 ∧ sectorTrace E3 1 = 3 := by
+    simp only [sectorTrace, Fin.sum_univ_succ]
+    decide +kernel
+  obtain ⟨a,b,c,d,e,f⟩ := h
+  norm_num [mean_formula,a,b,c,d,e,f]
+
+def counts (xs : List ℚ) : ℕ × ℕ :=
+  ((xs.filter (0 < ·)).length, (xs.filter (· < 0)).length)
+
+def q8FSsignature := counts [squareMean E0, squareMean E4, squareMean E3]
+
+theorem q8FS_is_2_1 : q8FSsignature = (2, 1) := by
+  rw [q8FSsignature, terminal_means]
+  decide
 
 end D0.Representation.TypedRepresentationFunctorClassification
