@@ -1086,7 +1086,7 @@ Telescoping along a shortest path bounds $|f_p-f_q|$ by the graph distance on th
 | Unit cycle $L_N$ for $N\ge3$ | Constant vector | Dirichlet energy and seam calculation |
 | Product of four cycles with each factor scaled by $N^2$ | Constant vector | Approximation on a flat unit torus |
 
-A common name cannot transfer conclusions between these spectra. For example, the diagonal operator applied to a constant vector of ones gives the vector of indices.
+The diagonal operator sends the constant one to the vector of indices. A second distinction concerns distance. At displacement $(1/4,1/4,0,0)$, $\ell^1$ gives $1/2$ while $\ell^2$ gives $\sqrt{1/8}$ (`D0-ARCHIVE-HODGE-DIRAC-EUCLIDEAN-METRIC-MISMATCH-NOGO-001`). For scalar point multiplication, the [finite Hodge/CAR calculation](../02_REGISTRY/research/A4D_NATIVE_HODGE_CONNES_METRIC.md) gives the Euclidean product of circle distances. The distance theorem is analytic. Lean checks the operator identities.
 
 ## 07.28 Compatibility of quadratic forms
 
@@ -1112,10 +1112,10 @@ $$
 Counting the two-vertex edge twice gives 864 instead of 324 (`D0-ARCHIVE-SEAM-CURVATURE-SCOPE-001`). In a pullback the other three factors contribute
 $B^\top B$ each. The diagonal ratios at the all-zero and all-one sites differ by $2^3$, ruling out any common scalar (`D0-ARCHIVE-1D-TO-4D-RG-LIFT-NOGO-001`).
 
-**Which limit?** Reducing one index modulo 16 from 81 states gives six
-preimages of zero. Reducing four ternary coordinates modulo two gives sixteen.
-See `D0-ARCHIVE-OPERATOR-IDENTITY-AUDIT-001` and `D0-ARCHIVE-TWO-LIMIT-SEPARATION-001`.
-Matching cardinalities at each stage cannot identify those maps.
+**Which limit?** Of 81 sites, reduction modulo 16 sends six to zero. Reducing four ternary coordinates modulo two sends sixteen. See
+`D0-ARCHIVE-OPERATOR-IDENTITY-AUDIT-001` and `D0-ARCHIVE-TWO-LIMIT-SEPARATION-001`. Even allowing arbitrary bijections with the Hodge sites, the
+[collapsed fibre on doubling](../02_REGISTRY/research/A4D_NATIVE_HODGE_ARCHIVE_METRIC_REFINEMENT.md#4-the-declared-physical-mesh-family-already-witnesses-the-obstruction)
+rules out uniform $O(1/L)$ distortion of the full point metric under archive forgetting. Slower convergence is a separate question.
 
 For the metric model see `D0-ARCHIVE-ROLE-PHASE-PRODUCT-CARRIER-001`, `D0-ARCHIVE-PHASE-EDGE-METRIC-SCALE-001`
 and `D0-ARCHIVE-4D-METRIC-LAPLACIAN-001`. The flat target in `D0-ARCHIVE-4D-CURVATURE-PERTURBATION-BRIDGE-001`

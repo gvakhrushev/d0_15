@@ -20,7 +20,7 @@ python3 -B tools/research_find.py --claim D0-ARCHIVE-CAR-RELATIONS-001
 
 | Вопрос | Проверяемый пример |
 |---|---|
-| Что покрывает Python, а что Lean? | [Сравнение CAR](research/sources/d0_archive_car_comparison_2026_11_27/check.py) и [Lean](research/sources/d0_archive_car_comparison_2026_11_27/Compare.lean) используют одну кодировку 16 состояний. В [задаче о метрике](../04_CERTIFICATES/vp_archive_tensor_seam_metric_measure.py) Python перебирает 81 точку, а утверждение Lean о компоненте относится к произвольной точке. |
+| Что покрывает Python, а что Lean? | [Сравнение CAR](research/sources/d0_archive_car_comparison_2026_11_27/check.py) и [Lean](research/sources/d0_archive_car_comparison_2026_11_27/Compare.lean) используют одну кодировку 16 состояний. В [задаче о метрике](../04_CERTIFICATES/vp_archive_tensor_seam_metric_measure.py) Python считает кратности на решётках со стороной 2, 3 и 4. Lean вычисляет поперечную разность на любом уровне. |
 | Как найти косвенный вызов? | [Обратная связь](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py) и [квазикристалл](../04_CERTIFICATES/vp_quasicrystal_phenomenology_operator_origin.py) вызывают группы программ. Для конкретной функции нужно проследить вызов в коде. |
 | Что делать со старым именем? | [Старая команда для тора](../04_CERTIFICATES/vp_toral_time_markov_conjugacy.py) выполняет проверку префикса и сравнение матриц. [Книга 01](../01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) разделяет топологическое сопряжение и кодирование. |
 | Что означает проверка статуса? | [Проверка границ вывода](../04_CERTIFICATES/vp_external_research_status_guard.py) сверяет статусы и имена теорем. Область самих утверждений проверяют по [типам в Lean](LEAN_REFERENCE_AUDIT.md) и доказательствам. |

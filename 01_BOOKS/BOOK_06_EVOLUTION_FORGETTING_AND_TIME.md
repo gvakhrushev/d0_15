@@ -1859,3 +1859,19 @@ The register keeps the original questions under `D0-ARCHIVE-CAR-DIRAC-OWNER-001`
 On fields constant along role $A$, the first sine and cosine on the three remaining axes give a [proved subspace](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean) for $D_H^2$. Its eigenvalue is $(2L\sin(\pi/L))^2$. Its real dimension is $6\cdot16=96$ for $L\ge3$, and 48 at $L=2$ where the sine terms vanish. The frequency tends to $2\pi$. This one shell leaves open a decomposition into four continuum spinor copies (`D0-ARCHIVE-CAR-SPECTRUM-AMPLIFICATION-001`).
 
 For convergence of the whole geometry one would need a common comparison, the corresponding distance and an estimate for this sequence. The finite dimension and kernel checks (`D0-ARCHIVE-LATREMOLIERE-TORUS-INSTANTIATION-001`) supply only part of that input. If the distances of stages $L,M$ to the same limit are bounded by $C/L,C/M$, the [triangle inequality](../03_FORMALIZATION/D0/Geometry/ArchiveConcreteSpectralPropinquity.lean) gives $C(1/L+1/M)$ between them. Obtaining the stage bounds remains open (`D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001`). See Book 07 §07.52 for the extra condition on spectral windows.
+
+### Which weight or projection is being used?
+
+With the products $B_S$ of §06.34, let $m_r=2$ at $x_r=0$ and $1$ elsewhere. The scalar and one-form Gram diagonals give $\mu=\prod_r m_r$ and $c_r=\mu/m_r$. Thus $g_{rr}=\mu/c_r=m_r$ is unchanged by every transverse shift (`D0-ARCHIVE-TENSOR-RG-METRIC-MEASURE-001`, `D0-ARCHIVE-TENSOR-SEAM-CROSS-ROLE-CURVATURE-NOGO-001`). This excludes cross-coordinate variation of that component.
+
+For an invertible symmetric positive weight $W$, keep $d$ fixed and use $W^{-1}d^\ast W$ for its adjoint. Its square vanishes by cancellation of the middle $WW^{-1}$. The [weighted operator calculation](../02_REGISTRY/research/certificates/a4d_native_weighted_dirac_boundary.lean#L175-L261) proves the square and symmetry for the corresponding pairing. The earlier `D0-ARCHIVE-WEIGHTED-HODGE-DIRAC-001` declaration alone counts degrees and sectors. The [Lorentzian example](../02_REGISTRY/research/A4D_NATIVE_WEIGHTED_DIRAC_BOUNDARY.md) falls outside the positive setting.
+
+For a different comparison, normalize the copied vertex by $1/\sqrt2$ at **both** copies. Keep the zero-extension of edges. The resulting map $J$ is isometric. With symmetric fine operator $D$ and $T=(I-JJ^\top)DJ$,
+
+$$
+J^\top D^2J-(J^\top DJ)^2=T^\top T .
+$$
+
+This measures the part of $DJ$ outside the retained space (`D0-REFINEMENT-EXTRINSIC-CURVATURE-001`). On the unscaled oriented cycle take $D=\partial+\partial^\top$ on vertices and edges. The last edge sees equal endpoint values. For coarse edge amplitudes $e$, the two copies of vertex zero receive $-e_0$ and $e_{L-1}$. Their discarded difference has amplitude $(e_0+e_{L-1})/\sqrt2$. The Gram matrix is the projector on this unit row.
+
+Its rank and trace are one. For a sum of four such terms, each tensored with three identities of size $2L$, the trace is $4(2L)^3$ and the mean diagonal is $2/L$. [Lean](../03_FORMALIZATION/D0/Geometry/ArchiveExtrinsicRGCurvature.lean) proves the compression identity, the rank and the product calculation. [Exact finite checks](../04_CERTIFICATES/vp_archive_graded_rg_extrinsic_curvature.py) construct the cycle projector (`D0-ARCHIVE-1D-RG-EXTRINSIC-CURVATURE-001`). Identifying the four-term sum with a physical curvature still needs a derivation.
