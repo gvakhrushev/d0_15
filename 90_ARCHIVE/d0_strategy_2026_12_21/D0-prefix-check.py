@@ -1,4 +1,4 @@
-"""Finite checks for §§29–32. No extra work register and no fitted parameters."""
+"""Finite checks for §§29–35. No extra work register and no fitted parameters."""
 from collections import Counter
 from itertools import product
 
@@ -172,6 +172,101 @@ def heat():
               "after scaling by 3432^T")
 
 
+
+def old_pair():
+    # At a common cut, reuse only the suffix of the returning word.
+    from pathlib import Path
+    import sys
+    root = Path(__file__).resolve().parents[2]
+    q8 = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17"
+    sys.path.insert(0, str(q8))
+    try:
+        from check_q8_exchange import I, NAMES, comp, matrix
+    finally:
+        sys.path.pop(0)
+    for profile in ("XXX", "ZZZ"):
+        letters = matrix(profile)
+        words = {I: ()}
+        frontier = [I]
+        for u in frontier:
+            for key, a in letters.items():
+                v = comp(a, u)
+                if v not in words:
+                    words[v] = words[u] + (key,)
+                    frontier.append(v)
+        assert len(words) == 32 and len(NAMES) == 16
+        for g, path in words.items():
+            suffix = I
+            for i, s in reversed(path):
+                suffix = comp(letters[i, -s], suffix)
+            assert comp(suffix, g) == I
+            for old in I:
+                other = letters[0, 1][old]
+                candidates = [comp(suffix, h) for h in words]
+                # One mark has a nontrivial stabilizer. Both marks separate actions.
+                assert sum(x[old] == old for x in candidates) == 2
+                assert [x for x in candidates if (x[old], x[other]) == (old, other)] == [I]
+    print("Old pair distinguishes both Q8 actions on every start")
+
+
+def visible_return():
+    # Same 32 boundary names and same two permitted calls, with/without the
+    # public receiver bit changing. The old writer label is never overwritten.
+    states = set(product(BITS, BITS, range(2)))
+    for f, toggle in product(BITS, range(2)):
+        def step(x):
+            r, s, b = x
+            return r ^ f, s ^ f, b ^ toggle
+
+        old, full, error = 0, 0, 0
+        for x in states:
+            y = step(x)
+            assert step(y) == x
+            assert (y[:2] == x[:2]) == (f == 0)
+            old += (y[:2] == x[:2])
+            full += y == x
+            error += (y if f == 0 else step(y)) != x
+        assert old - full == error == 32*toggle*(f == 0)
+        assert cycles(step, states) == ({1: 32} if not (f or toggle) else {2: 16})
+    print("Public bit control: 32 or 0 visible returns, 0 full returns in both cases")
+
+
+def coherent_return():
+    # Six columns in three old classes. Keep class A, exchange B and C.
+    # Within them use arbitrary rational orthogonal maps (integer numerators / 5).
+    unit = ((5, 0), (0, 5))
+    neg = ((-5, 0), (0, -5))
+    turn = ((3, -4), (4, 3))
+    back = ((3, 4), (-4, 3))
+
+    def transfer(v, blocks):
+        out = [0]*6
+        for j, block in enumerate(blocks):
+            target = (0, 2, 1)[j]
+            for i in range(2):
+                out[2*target+i] = sum(block[i][k]*v[2*j+k] for k in range(2))
+        return out
+
+    for a, b, c in product((unit, neg, turn, back), repeat=3):
+        blocks = a, b, c
+        basis = [[int(i == j) for i in range(6)] for j in range(6)]
+        power = basis
+        defects = []
+        for k in range(1, 13):
+            power = [transfer(v, blocks) for v in power]
+            scale = 5**k
+            ideal = 2 if k % 2 else 6
+            tr = sum(v[i] for i, v in enumerate(power))
+            defect = ideal*scale - tr
+            diff = sum((v[j]-scale*int(i == j))**2
+                       for i, v in enumerate(power) if i < ideal for j in range(6))
+            assert defect >= 0 and 2*scale*defect == diff
+            defects.append(defect)
+        exact = a == unit and c == tuple(zip(*b))
+        assert (defects[0] == defects[1] == 0) == exact == (not any(defects))
+    print("Coherent return: 64 orthogonal transfers, exact trace deficits through power 12")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -181,3 +276,6 @@ if __name__ == "__main__":
     cancellation()
     heat()
     print("OK  moving uncalled lines, interrupted parity and signed orbit cancellation")
+    old_pair()
+    visible_return()
+    coherent_return()
