@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 
 /-!
-A boundary for the second line, §§60–66. This file uses the existing verification
+A boundary for the second line, §§60–67. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -246,6 +246,30 @@ theorem retained_count_gap {p z w : ℝ} (hp : 0 < p)
   · rintro ⟨rfl, rfl⟩
     ring
 
+/-- The two parity vectors have real inner product 1-t. The unchanged
+response has unit total mass and active fraction q. Orthogonal tags give
+total mass M and fraction r. Only the common final normalization is used. -/
+theorem price_tag_invisible_iff {t M q r : ℝ}
+    (ht : 0 ≤ t) (hM : 1 ≤ M) (hr : r < q) :
+    let active := ((1-t)*q + t*M*r)/(1+t*(M-1))
+    (active = q ↔ t = 0) ∧
+      (1 ≤ t*M → (q-r)/2 ≤ q-active) := by
+  dsimp
+  have hp : 0 < 1+t*(M-1) := by
+    linarith [mul_nonneg ht (sub_nonneg.mpr hM)]
+  have gap := sub_pos.mpr hr
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · intro eq
+    rw [div_eq_iff hp.ne'] at eq
+    have h : t * (M * (q-r)) = 0 := by linarith
+    exact (mul_eq_zero.mp h).resolve_right (mul_pos (by linarith) gap).ne'
+  · rintro rfl
+    simp
+  · intro strong
+    rw [le_sub_comm, div_le_iff₀ hp]
+    nlinarith [mul_nonneg (sub_nonneg.mpr strong) gap.le, mul_nonneg ht gap.le]
+
+#print axioms price_tag_invisible_iff
 #print axioms retained_count_gap
 #print axioms two_paid_changes
 #print axioms joint_charge

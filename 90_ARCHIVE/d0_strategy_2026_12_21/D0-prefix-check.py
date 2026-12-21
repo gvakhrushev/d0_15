@@ -1,4 +1,4 @@
-"""Finite checks for §§29–66, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–67, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -923,8 +923,8 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
         assert add(*(W[i][i] for i in cells)) == expect
         v = [p, mul(a, p), mul(a, p), mul(p, p)]
         old = [[add(*(mul(row[4*j+i], v[i]) for i in BITS)) for j in BITS] for row in W]
+        terminal_price(traces, W, exact_gt, add, mul, scale, zero, one, a, p)
         return q, old
-
     plain = {u: run(u, False) for u in (3, 6)}
     q3, q6 = plain[3][0], plain[6][0]
     assert exact_gt(q6, Q(51, 100)) and exact_gt(add(q3, scale(-1, q6)), 0)
@@ -2194,6 +2194,98 @@ def count_interference(traces, add, mul, scale, zero, one, p):
     assert weights(lambda e, w, end: (ticks[0], sum(ticks[:2]))) == clean
 
 
+def terminal_price(traces, W, exact_gt, add, mul, scale, zero, one, a, p):
+    # Coefficients indexed by final address and total length K. Each integer
+    # counts signed paths BEFORE summing across different costs.
+    from fractions import Fraction as Q
+    from math import comb
+
+    def frame(i):
+        return 2+bin(i).count("1") % 2
+
+    steps = len(traces)
+    assert steps == 76
+    ng = sum(1+int(len(layer) == 128) for layer in traces)
+    assert ng == 108
+    powers = [one]
+    for _ in range(2*ng+4):
+        powers.append(mul(a, powers[-1]))
+
+    # Independent calculation of the medium column of G^76.
+    x, y = one, zero
+    for _ in traces:
+        x, y = add(mul(a, x), scale(-1, mul(p, y))), add(mul(p, x), mul(a, y))
+    ref = mul(x, x)
+    assert add(ref, mul(y, y)) == one
+    assert exact_gt(ref, Q(8700999, 10**7)) and exact_gt(scale(-1, ref), Q(-8701, 10000))
+
+    table = [[] for _ in range(16)]
+    for src in range(16):
+        paths = [Counter() for _ in range(32)]
+        paths[src][0] = 1
+        for layer in traces:
+            out = [Counter() for _ in range(32)]
+            for (i, j), (k, c, left, right) in layer.items():
+                assert k == 2*c-left-right
+                flips = (i ^ j) & (31 if len(layer) == 128 else 16)
+                sign = (-1)**bin(i & flips).count("1")
+                for n, v in paths[i].items():
+                    out[j][n+k] += sign*v
+            paths = out
+        for j, row in enumerate(paths):
+            column = zero
+            for k, v in row.items():
+                if not v:
+                    continue
+                assert ng <= k <= 2*ng
+                # S is the integer open-path cost with BOTH visits included.
+                s, rem = divmod(k-frame(src)-frame(j), 2)
+                assert rem == 0
+                pool = (k-(frame(src)-2)+1)//2
+                assert s == pool-frame(j)
+                table[src].append((j, s, k, v))
+                column = add(column, scale(v, powers[k]))
+            assert column == mul((x, y)[j >> 4], W[j % 16][src])
+
+    def check(weights):
+        total = add(*weights)
+        assert exact_gt(total, 10**14)
+        diff = add(weights[0], scale(-1, weights[1]))
+        assert exact_gt(diff, 0)
+        assert exact_gt(add(scale(2, total), scale(-10**15, diff)), 0)
+
+    def read(inputs):
+        # A superposition at entry. The tag covers only these 76 ticks.
+        amounts = {}
+        for src, degree in inputs:
+            for j, s, k, v in table[src]:
+                term = scale(v, powers[k+degree])
+                amounts[j, s] = add(amounts.get((j, s), zero), term)
+        for mode, label in enumerate((lambda s: 0, lambda s: s % 2, lambda s: s)):
+            groups = {}
+            for (j, s), value in amounts.items():
+                key = j, label(s)
+                groups[key] = add(groups.get(key, zero), value)
+            weights = [zero, zero]
+            for (j, _), value in groups.items():
+                q = j >> 4
+                weights[q] = add(weights[q], mul(value, value))
+            if mode == 0:
+                assert weights == [ref, mul(y, y)]
+            else:
+                check(weights)
+
+    for i in range(16):
+        read([(i, 0)])
+    for i in range(4):
+        read([(4*i+j, 2+bin(j).count("1")) for j in range(4)])
+
+    # An independent medium-only receipt of the exact number of pairs.
+    # Final parity fixes f from ceil((76+f)/2), with f medium flips.
+    check([add(*(scale(comb(steps, f)**2, mul(powers[steps+f], powers[steps+f]))
+                 for f in range(q, steps+1, 2))) for q in (0, 1)])
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2234,6 +2326,7 @@ if __name__ == "__main__":
     print("Separate purchases: no refund, positive local charges, same shifted operator as §59")
     print("Two old changes: 75 then 76 stages, every discounted work flip shares its unit with the pair")
     print("First two ticks: exact retained pair counts can move output odds by at least 1/2")
+    print("76 ticks: price parity alone moves the active fraction from 0.8700999... to 1/2 within 1e-15")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
