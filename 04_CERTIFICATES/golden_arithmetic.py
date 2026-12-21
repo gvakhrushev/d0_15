@@ -1,0 +1,36 @@
+"""Exact arithmetic for a + b*phi, with phi = (1 + sqrt(5))/2."""
+
+from fractions import Fraction as F
+
+
+def mul(x, y):
+    a, b = x
+    c, d = y
+    return (a * c + b * d, a * d + b * c + b * d)
+
+
+def powphi(n):
+    r = (F(1), F(0))
+    factor = (F(0), F(1)) if n >= 0 else (F(-1), F(1))  # phi^-1 = phi - 1
+    for _ in range(abs(n)):
+        r = mul(r, factor)
+    return r
+
+
+def to_surd(x):                               # returns (p, q) meaning p + q√5
+    return (x[0] + x[1] * F(1, 2), x[1] * F(1, 2))
+
+
+def surd_pos(p, q) -> bool:                    # is p + q√5 > 0 ?  (exact, no floats)
+    if p >= 0 and q >= 0:
+        return p > 0 or q > 0
+    if p <= 0 and q <= 0:
+        return False
+    if p < 0 < q:                              # q√5 vs −p, both ≥ 0 ⇒ square
+        return 5 * q * q > p * p
+    return p * p > 5 * q * q                    # p > 0 > q
+
+
+def positive(x):
+    """Strict sign test using only rational arithmetic."""
+    return surd_pos(*to_surd(x))

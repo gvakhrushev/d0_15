@@ -33,30 +33,13 @@ from __future__ import annotations
 import sys
 from fractions import Fraction as F
 
+from golden_arithmetic import mul, positive, powphi
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT5 = 5.0 ** 0.5
 PHI = (1.0 + ROOT5) / 2.0
-
-
-# --- exact Q(φ) arithmetic: x = a + b·φ, with φ² = φ + 1 -------------------------
-def mul(x, y):
-    a, b = x
-    c, d = y
-    return (a * c + b * d, a * d + b * c + b * d)
-
-
-def powphi(n):
-    if n >= 0:
-        r = (F(1), F(0))
-        for _ in range(n):
-            r = mul(r, (F(0), F(1)))
-        return r
-    r, inv = (F(1), F(0)), (F(-1), F(1))     # φ⁻¹ = φ − 1
-    for _ in range(-n):
-        r = mul(r, inv)
-    return r
 
 
 def val(x):
@@ -92,29 +75,18 @@ def main() -> int:
     assert da[1] != 0, "Δ_α has zero φ-coefficient (would be rational)"
     # if Δ_α = 0 then φ = -a/b ∈ ℚ, contradicting φ irrational; exact a,b shown nonzero-combo
     assert not (da[0] == 0 and da[1] == 0), "Δ_α is identically zero"
-    print("PASS_DELTA_ALPHA_NONZERO  φ-coeff 289442/15 ≠ 0 ⇒ Δ_α ∉ ℚ ⇒ Δ_α ≠ 0 (M1-forced)")
+    print("PASS_DELTA_ALPHA_NONZERO  φ-coeff 289442/15 ≠ 0 ⇒ Δ_α ∉ ℚ ⇒ Δ_α ≠ 0")
 
     # ---- |Δ_α| < φ⁻¹⁶ = 1597 − 987 φ  (exact Q(φ) inequality) ----------------------
     bound = powphi(-16)
     assert bound == (F(1597), F(-987)), f"φ⁻¹⁶ != 1597 − 987φ: {bound}"
     # compare exactly: |Δ_α| and φ⁻¹⁶ are both a+bφ; decide the sign of (φ⁻¹⁶ − |Δ_α|)
     # via the EXACT √5: a+bφ = (a + b/2) + (b/2)√5, then exact sign of p + q√5.
-    def to_surd(x):                               # returns (p, q) meaning p + q√5
-        return (x[0] + x[1] * F(1, 2), x[1] * F(1, 2))
-
-    def surd_pos(p, q) -> bool:                    # is p + q√5 > 0 ?  (exact, no floats)
-        if p >= 0 and q >= 0:
-            return p > 0 or q > 0
-        if p <= 0 and q <= 0:
-            return False
-        if p < 0 < q:                              # q√5 vs −p, both ≥ 0 ⇒ square
-            return 5 * q * q > p * p
-        return p * p > 5 * q * q                    # p > 0 > q
-
+    assert not positive(da), "the signed difference cannot be positive"
     absda = (-da[0], -da[1])                       # Δ_α < 0, so |Δ_α| = −Δ_α
+    assert positive(absda), "the signed difference must be strictly negative"
     diff = (bound[0] - absda[0], bound[1] - absda[1])   # φ⁻¹⁶ − |Δ_α|, want > 0
-    p, q = to_surd(diff)
-    assert surd_pos(p, q), "exact: φ⁻¹⁶ − |Δ_α| is not positive"
+    assert positive(diff), "exact: φ⁻¹⁶ − |Δ_α| is not positive"
     print(f"PASS_DELTA_ALPHA_BOUND  |Δ_α| = {abs(val(da)):.6e} < φ⁻¹⁶ = {val(bound):.6e} (exact)")
 
     # ---- negative controls (must differ) -------------------------------------------

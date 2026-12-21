@@ -82,9 +82,8 @@ def exact_rank(M):
     return r
 
 
-def main() -> int:
-    print("--- D0 FINITE SPIN-2 WAVE OPERATOR CONCRETE CERTIFICATE (exact) ---")
-
+def tt_basis():
+    """Polarizations, projection and elementary basis of Sym(4) over Q."""
     e_plus = [[F(0)] * N for _ in range(N)]
     e_plus[2][2] = F(1); e_plus[3][3] = F(-1)
     e_cross = [[F(0)] * N for _ in range(N)]
@@ -106,7 +105,25 @@ def main() -> int:
             m[i][j] = F(1); m[j][i] = F(1)
             sym_basis.append(m)
     assert len(sym_basis) == 10
+    return e_plus, e_cross, pi_tt, sym_basis
 
+
+def projector_matrix(pi_tt, sym_basis):
+    # 10x10 projector matrix in the sym basis: idempotent, rank 2 (exact)
+    P = [[F(0)] * 10 for _ in range(10)]
+    for col, b in enumerate(sym_basis):
+        p = pi_tt(b)
+        for row, rb in enumerate(sym_basis):
+            denom = sum(rb[i][j] * rb[i][j] for i in range(N) for j in range(N))
+            num = sum(p[i][j] * rb[i][j] for i in range(N) for j in range(N))
+            P[row][col] = num / denom
+    return P
+
+
+def main() -> int:
+    print("--- D0 FINITE SPIN-2 WAVE OPERATOR CONCRETE CERTIFICATE (exact) ---")
+
+    e_plus, e_cross, pi_tt, sym_basis = tt_basis()
     zero_vec = [F(0)] * N
     for b in sym_basis:
         p = pi_tt(b)
@@ -124,14 +141,7 @@ def main() -> int:
         assert pi_tt(sg) == [[F(0)] * N for _ in range(N)], "gauge mode not annihilated"
     print("[2] trace mode and 4 gauge generators annihilated (exact): PASS")
 
-    # 10x10 projector matrix in the sym basis: idempotent, rank 2 (exact)
-    P = [[F(0)] * 10 for _ in range(10)]
-    for col, b in enumerate(sym_basis):
-        p = pi_tt(b)
-        for row, rb in enumerate(sym_basis):
-            denom = sum(rb[i][j] * rb[i][j] for i in range(N) for j in range(N))
-            num = sum(p[i][j] * rb[i][j] for i in range(N) for j in range(N))
-            P[row][col] = num / denom
+    P = projector_matrix(pi_tt, sym_basis)
     assert matmul(P, P) == P, "projector not idempotent"
     rank = exact_rank(P)
     assert rank == 2, f"projector rank != 2: {rank}"
