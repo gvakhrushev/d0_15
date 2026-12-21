@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 
 /-!
-A boundary for the second line, §§60–63. This file uses the existing verification
+A boundary for the second line, §§60–64. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -161,6 +161,22 @@ theorem calibrated_without_reverse {ι : Type} [Fintype ι]
     linarith [holds t, paid t, purchase t]
   exact fun t => (Finset.sum_eq_zero_iff_of_nonneg h).mp cycle t (Finset.mem_univ t)
 
+/-- At either place, n counts new pairs, h the other work. The payment for
+a nontrivial move is positive even when the work on a G drops by one.
+Keeping the bit with an odd slot consumes that slot without any refund. -/
+theorem separate_purchase (r k m : ℤ) (hr : 0 ≤ r ∧ r ≤ 1)
+    (step : (k = 0 ∧ m = 0) ∨ (1 ≤ k ∧ k ≤ 2 ∧ -1 ≤ m)) :
+    let s := (r + k) % 2
+    let n := (k + s - r) / 2
+    let h := 1 + r + m
+    let c := h + n
+    0 ≤ n ∧ r + 2 * n = k + s ∧ 0 ≤ h ∧ 1 ≤ c ∧
+    2 * c - (1 + r) - (1 + s) = k + 2 * m ∧
+    (r = 1 → k = 1 → n = 0 ∧ c - (1 + r) = m) := by
+  dsimp
+  omega
+
+#print axioms separate_purchase
 #print axioms calibrated_without_reverse
 #print axioms return_with_receipt
 #print axioms two_lines_with_surcharge

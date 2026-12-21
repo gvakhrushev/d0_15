@@ -1,4 +1,4 @@
-"""Finite checks for §§29–63, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–64, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2064,6 +2064,48 @@ def two_places(traces, offsets, add, mul, scale, zero, one, p):
             cur = nxt
         assert set(range(76))-seen == ({0} if lap == 0 else set())
         assert loss == {t for t, m in enumerate(offsets) if m < 0}
+    separate_charge(traces, offsets)
+
+
+def separate_charge(traces, offsets):
+    # A separate, append-only code on each place. A pair always costs one.
+    def place(r, k, fee):
+        s = (r+k) % 2
+        n = (k+s-r)//2
+        assert n >= 0 and r+2*n == k+s
+        overhead = 1+r+fee
+        assert overhead >= 0 and overhead+n >= 1
+        assert 2*(overhead+n)-(1+r)-(1+s) == k+2*fee
+        return s, n, overhead+n
+
+    assert len(traces) == len(offsets) == 76 and sum(offsets) == 0
+    total = flat = 0
+    lost = set()
+    for t, (layer, m) in enumerate(zip(traces, offsets)):
+        local = {}
+        for (i, j), (k, base, x, y) in layer.items():
+            b = (i >> 4) ^ (t % 2)
+            d = b ^ (x-2)
+            ke = 1+((i ^ j) >> 4)
+            kw = k-ke
+            assert kw in ((1, 2) if len(layer) == 128 else (0,))
+            assert m == 0 or kw > 0
+            f, ne, ce = place(b, ke, 0)
+            g, nw, cw = place(d, kw, m)
+            assert f == (j >> 4) ^ ((t+1) % 2) and y == 2+(f ^ g)
+            # At this stage the work charge is independent of the medium.
+            tag = (i % 16, j % 16)
+            assert local.setdefault(tag, (d, g, nw, cw)) == (d, g, nw, cw)
+            assert place(d, kw, 0) == (g, nw, cw-m)
+            total += ce+cw
+            flat += base+b*d+f*g
+            assert ce+cw == base+b*d+f*g+m
+            assert 2*(ce+cw)-(2+b+d)-(2+f+g) == 2*(base+m)-x-y
+            if ce+cw < 2+b+d:
+                assert (b, d, f, g, ne, nw, ce, cw) == (1, 1, 0, 0, 0, 0, 2, 1)
+                lost.add(t)
+    assert lost == {t for t, m in enumerate(offsets) if m < 0}
+    assert total == flat == 28992
 
 
 if __name__ == "__main__":
@@ -2102,7 +2144,8 @@ if __name__ == "__main__":
     print("Prepaid pairs: 8 vs 14, same gross bill and old digits, full price gap above 0.0000016")
     print("Return receipts: exact inverse everywhere; adjoint detects the price of the occupied pair")
     print("Crossed orders: registered middle distinguishes a surcharge hidden by the full return")
-    print("Two places: all 76 stages on lap two, every discount requires a net refund in the separate tally")
+    print("Two places: all 76 stages on lap two, each discount makes C-J negative on a reachable hold")
+    print("Separate purchases: no refund, positive local charges, same shifted operator as §59")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
