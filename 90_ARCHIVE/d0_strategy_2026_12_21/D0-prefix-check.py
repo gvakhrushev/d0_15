@@ -1,4 +1,4 @@
-"""Finite checks for §§29–43, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–44, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -875,7 +875,9 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
         start = [bin(i).count("1") % 2 for i in range(32)]
         colour = start[:]
         costs = Counter()
+        traces = []
         for gate, bit, ctrl in ops:
+            traces.append({})
             after = [None]*32
             D = [[zero]*16 for _ in cells]
             for i in range(32):
@@ -893,7 +895,9 @@ def literal_two_tapes(add, mul, scale, zero, one, a, p):
                         gross = (power+4+colour[i]+col)//2
                         assert 2*gross - (2+colour[i]) - (2+col) == power
                         costs[gross] += 1
+                        traces[-1][i, dest] = (power, gross, 2+colour[i], 2+col)
             colour, W = after, D
+        occupied_prices(traces)
         assert colour == start and len(ops) == 76
         assert costs == {3: 2624, 4: 3776, 5: 512}
         assert sum(k*n for k, n in costs.items()) == 25536
@@ -960,6 +964,61 @@ def occupied_pair_test(add, mul, times, zero, one, a, p):
     print("Occupied pair: exact blank outputs, error after reading the old names 0 vs 2p^3")
 
 
+def occupied_prices(traces):
+    # Each entry is an actual layer of §42. Keep the *gross* invoices and
+    # both endpoint credits until the last normalization of the odds.
+    assert len(traces) == 76
+    assert len(traces[2]) == len(traces[3]) == 128
+    assert sum(map(len, traces)) == 6912
+    parents = []
+    for layer in traces:
+        prev = {}
+        for i, j in layer:
+            if (i ^ j) & 16 == 0:
+                prev.setdefault(j, i)
+                assert (i, j ^ 16) in layer
+        assert set(prev) == set(range(32))
+        parents.append(prev)
+
+    for bump in (False, True):
+        delta = [0]*76
+        if bump:
+            delta[2:4] = [1, -1]
+        assert sum(delta) == sum(d*len(f) for d, f in zip(delta, traces)) == 0
+        errors = Counter()
+        for t, layer in enumerate(traces):
+            for (i, j), (k, _, _, _) in layer.items():
+                x = parents[t-1][i]
+                y = parents[t-2][x]
+                # g,h and the earlier u,v stop at the same work name,
+                # with opposite port labels. The stage indices wrap.
+                def power(r, b, c):
+                    length, cost, left, right = traces[r][b, c]
+                    cost += delta[r]
+                    assert cost > 0
+                    return 2*cost-left-right
+                g, h = power(t-1, x, i), power(t-1, x, i ^ 16)
+                u, v = power(t-2, y, x), power(t-2, y, x ^ 16)
+                re = g+power(t, i, j)-h
+                rg, rh = u+g-v, u+h-v
+                # Compare each separate odds ratio with the gate law, not
+                # just the cancellation in the final linear combination.
+                kg, kh = (traces[t-1][x, m][0] for m in (i, i ^ 16))
+                ku, kv = (traces[t-2][y, m][0] for m in (x, x ^ 16))
+                assert kh-kg == kv-ku == 1
+                assert re == k-1+2*delta[t]
+                assert (rg, rh) == (kg-1+2*delta[t-1], kh-1+2*delta[t-1])
+                recovered = re+rh-rg
+                assert recovered-k == 2*delta[t]
+                errors[recovered-k] += 1
+        assert errors == ({0: 6656, 2: 128, -2: 128} if bump else {0: 6912})
+
+    # A single undifferentiated readout misses a swap of old-name weights.
+    old = [2, 3, 3, 4]
+    paid = [d + 2*dc for d, dc in zip(old, [1, 0, 0, -1])]
+    assert old != paid and sorted(old) == sorted(paid)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -979,6 +1038,7 @@ if __name__ == "__main__":
     two_tapes()
     exact_word_sign()
     occupied_writer()
+    print("Two consecutive readings: 6912 recovered exponents per word, 256 changed by a balanced fee")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
