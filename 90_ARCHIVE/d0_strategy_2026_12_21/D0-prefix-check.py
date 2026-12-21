@@ -1,4 +1,4 @@
-"""Finite checks for §§29–45, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–46, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -786,7 +786,7 @@ def occupied_writer():
     print("Occupied writer: all integral residues nonzero, opposite slopes at equal duration")
     literal_two_tapes(add, mul, times, z, one, a, p)
     occupied_pair_test(add, mul, times, z, one, a, p)
-
+    return add, mul, times, z, one, a, p
 
 def clock_writer_comparison():
     """Check both equal-length middle words against the old 33-mode heat code."""
@@ -1055,6 +1055,60 @@ def permutation_slope():
     print("Two exact columns: eight signs forbid zero slope for every unsigned permutation")
 
 
+def two_port_return(add, mul, scale, zero, one, a, p):
+    # E is an actual change of archive basis. E and V need not commute.
+    I = ((one, zero), (zero, one))
+    V = ((zero, one), (one, zero))
+    E = ((a, scale(-1, p)), (p, a))
+    ij = range(2)
+
+    def star(x):
+        return tuple(zip(*x))
+
+    def plus(x, y):
+        return tuple(tuple(add(x[i][j], y[i][j]) for j in ij) for i in ij)
+
+    def coeff(s, x):
+        return tuple(tuple(mul(s, u) for u in row) for row in x)
+
+    def prod(x, y, *rest):
+        out = tuple(tuple(add(*(mul(x[i][k], y[k][j]) for k in ij))
+                          for j in ij) for i in ij)
+        return prod(out, *rest) if rest else out
+
+    Z = coeff(zero, I)
+    assert prod(E, V) != prod(V, E) and prod(star(E), E) == I
+    for s in (one, p):
+        A = coeff(mul(s, a), V)
+        C = coeff(mul(s, p), prod(E, V))
+        D = prod(E, A, star(E))
+        B = coeff(scale(-1, a), prod(star(E), D))
+        assert prod(star(A), A) == coeff(mul(p, mul(s, s)), I)
+        assert prod(star(C), C) == coeff(mul(mul(p, p), mul(s, s)), I)
+        assert plus(prod(star(A), B), prod(star(C), D)) == Z
+        assert prod(C, A) == prod(D, C) != Z
+        assert prod(B, C) == coeff(scale(-1, p), prod(A, A))
+        assert prod(B, E) == coeff(scale(-1, a), A)
+        assert prod(D, E) == prod(E, A)
+        # Negating the entire second column passes the echo only.
+        badD, badB = coeff(scale(-1, one), D), coeff(scale(-1, one), B)
+        assert plus(prod(star(A), badB), prod(star(C), badD)) == Z
+        assert prod(C, A) != prod(badD, C)
+        # Changing B alone keeps CA=DC but destroys the echo.
+        assert plus(prod(star(A), badB), prod(star(C), D)) != Z
+    ref = ((a, p), (p, scale(-1, a)))
+    assert prod(ref, ref) == I
+    lap = I
+    for _ in range(44):
+        lap = prod(E, lap)
+    x, y, t, u = lap[0][0]
+    assert y == u == 0
+    # Exact sign via 2*cos(44 theta) = 2*x - t + t*sqrt(5).
+    b = 2*x-t
+    assert (b < 0 and b*b > 5*t*t) or (t < 0 and b*b < 5*t*t)
+    print("Same pair: the refusal comparison and adjoint return imply BC=-p A^2")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1073,9 +1127,10 @@ if __name__ == "__main__":
     near_record()
     two_tapes()
     exact_word_sign()
-    occupied_writer()
+    ring = occupied_writer()
     print("Two consecutive readings: 6912 recovered exponents per word, 256 changed by a balanced fee")
     permutation_slope()
+    two_port_return(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
