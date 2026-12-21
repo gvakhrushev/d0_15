@@ -1,4 +1,4 @@
-"""Finite checks for §§29–51, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–52, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1480,6 +1480,47 @@ def second_lap_check():
                 print("Sk10, n =", n, "second trace derivative at center:", meas.imag/eps)
 
 
+def registered_answer(add, mul, scale, zero, one, a, p):
+    """Keep the old event and the output port in a joint distribution."""
+    pp = mul(p, p)
+    p3 = mul(pp, p)
+    old = (mul(p3, p3), scale(4, p3))
+    assert add(*old) == one
+    assert add(p, scale(-1, pp)) == p3 and old[0] != zero
+
+    def step(port, bit, sign):
+        # G or G Z_0 acts on the medium, X on the old name at each paid tick.
+        if port:
+            column = (scale(-sign, p), scale(sign, a))
+        else:
+            column = (a, p)
+        for out, amp in enumerate(column):
+            yield out, bit ^ 1, amp
+
+    for sign, read in product((1, -1), (False, True)):
+        joint = [[zero, zero] for _ in old]
+        for bit, weight in enumerate(old):
+            paths = {}
+            for h, flipped, g in step(0, bit, 1):
+                assert flipped != bit
+                for j, restored, f in step(h, flipped, sign):
+                    assert restored == bit
+                    key = (h if read else None, j)
+                    paths[key] = add(paths.get(key, zero), mul(f, g))
+            for (_, j), amp in paths.items():
+                joint[bit][j] = add(joint[bit][j], mul(weight, mul(amp, amp)))
+            assert add(*joint[bit]) == weight
+        q = scale(2, p3) if read else (old[1] if sign == 1 else zero)
+        assert add(joint[0][1], joint[1][1]) == q
+        for bit in range(2):
+            assert joint[bit][1] == mul(old[bit], q)
+        if sign == 1 and not read:
+            assert add(joint[0][1], joint[1][0]) == scale(2, mul(*old)) != zero
+            assert joint[1][0] == scale(4, mul(p3, old[0]))
+        assert joint[1][0] != zero
+    print("Old answer: weight 4p^3 retained. New port: 4p^3, 0 or 2p^3; joint mismatch verified")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1506,6 +1547,7 @@ if __name__ == "__main__":
     occupied_cut(*ring)
     one_quiet_control(*ring)
     delay_response(*ring)
+    registered_answer(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
