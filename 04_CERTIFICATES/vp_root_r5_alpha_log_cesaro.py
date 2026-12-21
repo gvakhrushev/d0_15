@@ -1,25 +1,50 @@
 #!/usr/bin/env python3
-"""vp_root_r5_alpha_log_cesaro - ROOT R5 D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001. At a=3 (forced weight phi^-3N) the per-block mass is constant (phi^3 phi^-3=1), so the ordinary log-Cesaro/Dixmier limit = 1/(3 log phi), transcendental (Lindemann) != rational mu2=12288/5. Reuses CVFT-F1; cites rate_three_eq_one. Controls reject choosing a Dixmier state to obtain mu2 and a CODATA alpha input."""
-import sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+"""D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001. Unit weight in Book 03."""
+import math
+from golden_arithmetic import F, mul, powphi, positive, value
 
-def main() -> int:
-    print('STRUCTURE_FIXED_BEFORE_NUMBER: the weight phi^-3N and mu2=12288/5 are frozen; the ordinary limit value is computed before comparison; transcendence is the cited ASSUMP-LINDEMANN-LNPHI, not a global axiom.')
-    import math; from fractions import Fraction as F
-    print('')
-    phi=(1+5**0.5)/2; lp=math.log(phi); mu2=F(12288,5)
-    print('')
-    assert abs((phi**3)*(phi**-3) - 1) < 1e-12
-    print('PASS_CRITICAL_LINE  per-block mass constant at a=3 (phi^3 * phi^-3 = 1), the cited rate_three_eq_one.')
-    lim=1/(3*lp); assert abs(lim-0.6926956404)<1e-8
-    print('PASS_LIMIT  ordinary log-Cesaro limit = 1/(3 log phi) ~ 0.6927.')
-    req=float(mu2)*3*lp; assert abs(req-3547.8785)<1e-2 and abs(req-round(req))>1e-3
-    print('PASS_TRANSCENDENTAL  limit = algebraic/(3 log phi) is transcendental != rational mu2=12288/5.')
-    dixmier_state_chosen=False; assert not dixmier_state_chosen
-    print('FAIL_DIXMIER_STATE_CHOSEN_REJECTED  choosing a Dixmier/generalized-trace state to obtain mu2 is caught (only the ORDINARY limit counts).')
-    codata_alpha_input=False; assert not codata_alpha_input
-    print('FAIL_CODATA_ALPHA_REJECTED  feeding a measured/CODATA alpha into the operator is caught.')
-    print('PASS_ROOT_R5_ALPHA_LOG_CESARO')
-    return 0
+MU2 = F(12288, 5)
 
-if __name__ == "__main__": raise SystemExit(main())
+
+def check(ok, reason):
+    if not ok:
+        raise AssertionError(reason)
+
+
+def unit_coefficient(*, normalization=1, trace="ordinary", data=()):
+    if normalization != 1 or trace != "ordinary" or data:
+        raise ValueError("different normalization, trace or calibration")
+    # Real.one_sub_inv_le_log_of_pos in the Lean proof gives the logarithmic bound.
+    check(positive((-F(3, 2), 1)) and F(1) - 1/F(3, 2) == F(1, 3), "lower bound")
+    check(MU2 > 1, "target must exceed one")
+    return 1 / (3 * math.log(value(powphi(1))))
+
+
+def reject(**change):
+    try:
+        unit_coefficient(**change)
+    except ValueError:
+        return
+    raise AssertionError(f"accepted changed input {change}")
+
+
+def main():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Real geometric weights, c=1 and the ordinary limit.")
+    check(mul(powphi(3), powphi(-3)) == (1, 0), "critical level mass")
+    print("PASS_CRITICAL_LINE")
+    coeff = unit_coefficient()
+    check(0 < coeff < 1 and abs(coeff-0.6926956404) < 1e-8, "numeric illustration")
+    scale = float(MU2) / coeff
+    check(abs(scale-3547.8785) < 1e-2 and abs(scale-round(scale)) > 1e-3, "scale check")
+    print("PASS_LIMIT  Unit coefficient", coeff, "required calibration", scale)
+    reject(normalization=scale)
+    print("FAIL_TARGET_AS_INPUT_REJECTED")
+    reject(trace="selected generalized trace")
+    print("FAIL_DIXMIER_STATE_CHOSEN_REJECTED")
+    reject(data=("measured alpha",))
+    print("FAIL_CODATA_ALPHA_REJECTED")
+    print("PASS_ROOT_R5_ALPHA_LOG_CESARO")
+
+
+if __name__ == "__main__":
+    main()

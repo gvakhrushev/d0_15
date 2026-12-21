@@ -858,12 +858,12 @@ D0.Geometry.SpectralActionLadder.higher_powers_floor_bounded
 
 **Growth assumption.** For level weights $\varphi^{-3N}$ and multiplicity growing as $\varphi^{aN}$, the block ratio is $\varphi^{a-3}$. For natural $a\le2$ the geometric sum converges. At $a=3$ the ratio equals one (`D0-ALPHA-PRESENT-CORE-MAXIMALITY-NOGO-001`). Applying the exclusion to a proposed carrier requires its growth bound.
 
-[The critical example](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean), `D0-PERRON-PHI3-STRUCTURAL-CRITICALITY-001`, takes growth $\varphi^3$ and an independent level constant $c>0$.
-- The partial sums are unbounded.
-- The count satisfies $\log(1+M_K)/(K+1)\to3\log\varphi$.
-- The logarithmic average tends to $c/(3\log\varphi)$.
+[The critical example](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean), `D0-PERRON-PHI3-STRUCTURAL-CRITICALITY-001`, uses real weights $\varphi^{3N}$, with independent level constant $c>0$. These weights are generally irrational. Using the calculation for singular values requires a separate theorem on their integer multiplicities.
+- Each level contributes $c$, hence the partial sums diverge.
+- For $M_K=\sum_{N=0}^K\varphi^{3N}$ we have $\log(1+M_K)/(K+1)\to3\log\varphi$.
+- The logarithmic average tends to $y$ exactly when $c=3y\log\varphi$ (`logCesaroPhi3_tendsto_iff`). This follows by uniqueness of the limit $c/(3\log\varphi)$.
 
-Setting $c=3\mu_2\log\varphi$ reproduces the desired answer by calibration (`perron_phi3_calibration_is_normalized`). `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001` asks for an independent derivation of $c$.
+At $c=1$ the coefficient is less than one (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`). Setting $c=3\mu_2\log\varphi$ calibrates the answer (`perron_phi3_calibration_is_normalized`). `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001` asks for an independent derivation of $c$.
 
 **Withdrawn proposal (`D0-SOLID-PHI-CYCLOTOMIC-TRACE-001`, DEPRECATED).**
 The current [arithmetic proof](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean)

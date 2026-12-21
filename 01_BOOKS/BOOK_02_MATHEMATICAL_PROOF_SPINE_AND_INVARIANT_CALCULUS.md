@@ -86,8 +86,8 @@ For the Entropic archive gravity interface, Finite spin-2 wave operator, Higher-
 
 Book 04 uses §02.36.3b and `D0.Matter.book04_operator_boundaries_closed`. Its checks are `nucleon_line_cannot_promote_full_baryon_multiplet`, `lower_hodge_400_cannot_promote_meson_masses` and `missing_scalar_projector_cannot_promote_higgs_yukawa_core`.
 
-**Residue boundary.** On the specified `a=3` ladder the ordinary log-Cesàro value `1/(3 log φ)` differs from `μ₂=12288/5` under
-`ASSUMP-LINDEMANN-LNPHI` (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`, `D0-CVFT-F1`). Realizing the latter by an external trace would require another argument
+**Residue boundary.** Since $\varphi>3/2$, $\log\varphi\ge1-1/\varphi>1/3$. Thus $1/(3\log\varphi)<1<12288/5$ [for the unit coefficient](../03_FORMALIZATION/D0/Spectral/AlphaLogCesaroMeasurability.lean) (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`).
+Excluding $1/\log\varphi$ from the whole field $\mathbb Q(\varphi)$ uses `ASSUMP-LINDEMANN-LNPHI` (`D0-CVFT-F1`). A physical trace still needs a realization
 (`D0-EXTERNAL-DIXMIER-WODZICKI-PASSPORT-001`, `D0-POSTCORE-DIXMIER-WODZICKI-PASSPORT-001`). See `D0-RAW-ALPHA-ANALYTIC-RESIDUE-BOUNDARY-001` and
 `D0-X5-ALPHA-BOUNDARY-001` for the limits of `D0-X5`. Keep `L_archive`, `QUQ`, the Feshbach map and `S_DE` distinct until an intertwiner has been proved.
 ## 02.1 Standard proof-language convention
