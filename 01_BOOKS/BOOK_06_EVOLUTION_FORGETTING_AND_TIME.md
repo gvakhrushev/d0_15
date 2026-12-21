@@ -1809,9 +1809,9 @@ $$
 An observer can gain access to degrees of freedom previously outside the readout.
 Such a change can decrease the entropy of the observed subsystem while $B_n$ continues to grow.
 
-Keep the two projections $P_{\rm obs}$ and $P_{\rm med}$ separately typed.
-Identifying them requires an explicit map preserving histories and allowed tests.
-No equality or inequality of their numerical matrices follows merely from their names.
+The observer and medium projections $P_{\rm obs},P_{\rm med}$ need a map preserving
+histories and tests. Suppose an old bit and a fresh flag are independent with the same
+frequency $k$. They [disagree with probability](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1194-L1198) $2k(1-k)$. Read the old event across all its continuations.
 
 A Page curve for a specified subsystem needs a state, an evolution and a sequence of observer windows. Relabelling the monotone amount $B_n$ supplies none of these.
 

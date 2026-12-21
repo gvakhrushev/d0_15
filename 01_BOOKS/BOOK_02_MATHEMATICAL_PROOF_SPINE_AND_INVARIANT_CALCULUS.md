@@ -1865,8 +1865,8 @@ p_iR=r_i,\qquad R=\sum_i r_i.
 
 Dividing by $R$ and summing give $p_i=r_i/R$, $p_i\ge0$ and $\sum_i p_i=1$. The last equality is redundant as an input. This is the scope of `D0-QM-BORN-001` and `D0-QM-BORN-002`. For a record which already stores probabilities, the corresponding fields of `TwoOutcomeBorn` are assumptions.
 
-**Which information is lost?** Two raw responses $r,s$ give the same probabilities exactly when $s_i=c r_i$ for a common $c>0$. Indeed, equality forces
-$c=\sum_i s_i/R$ and the converse follows by cancellation. The total recovers this scale. Without it the normalized readout need not determine the full price in Book 03.
+Two positive-total families give the same probabilities exactly when $s_i=c r_i$ throughout, with $c=\sum_i s_i/R$. A single calibrated event $E$ with $r(E)>0$ recovers $R=r(E)/p(E)$. Its
+unnormalized weight must be known on [this very history](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1284-L1319). Rescaling the reference along with the signal defeats the test.
 
 ```text
 D0.finite_born_readout_unique_on_finite_outcomes

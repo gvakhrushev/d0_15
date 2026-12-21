@@ -1,4 +1,4 @@
-"""Finite checks for §§29–51, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–55, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1480,6 +1480,195 @@ def second_lap_check():
                 print("Sk10, n =", n, "second trace derivative at center:", meas.imag/eps)
 
 
+def registered_answer(add, mul, scale, zero, one, a, p):
+    """Keep the old event and the output port in a joint distribution."""
+    pp = mul(p, p)
+    p3 = mul(pp, p)
+    old = (mul(p3, p3), scale(4, p3))
+    assert add(*old) == one
+    assert add(p, scale(-1, pp)) == p3 and old[0] != zero
+
+    def step(port, bit, sign):
+        # G or G Z_0 acts on the medium, X on the old name at each paid tick.
+        if port:
+            column = (scale(-sign, p), scale(sign, a))
+        else:
+            column = (a, p)
+        for out, amp in enumerate(column):
+            yield out, bit ^ 1, amp
+
+    for sign, read in product((1, -1), (False, True)):
+        joint = [[zero, zero] for _ in old]
+        for bit, weight in enumerate(old):
+            paths = {}
+            for h, flipped, g in step(0, bit, 1):
+                assert flipped != bit
+                for j, restored, f in step(h, flipped, sign):
+                    assert restored == bit
+                    key = (h if read else None, j)
+                    paths[key] = add(paths.get(key, zero), mul(f, g))
+            for (_, j), amp in paths.items():
+                joint[bit][j] = add(joint[bit][j], mul(weight, mul(amp, amp)))
+            assert add(*joint[bit]) == weight
+        q = scale(2, p3) if read else (old[1] if sign == 1 else zero)
+        assert add(joint[0][1], joint[1][1]) == q
+        for bit in range(2):
+            assert joint[bit][1] == mul(old[bit], q)
+        if sign == 1 and not read:
+            assert add(joint[0][1], joint[1][0]) == scale(2, mul(*old)) != zero
+            assert joint[1][0] == scale(4, mul(p3, old[0]))
+        assert joint[1][0] != zero
+    print("Old answer: weight 4p^3 retained. New port: 4p^3, 0 or 2p^3; joint mismatch verified")
+
+
+def retained_prefix_scale(add, mul, scale, zero, one, a, p):
+    """A positive registered prefix fixes the common scale at equal duration."""
+    pp = mul(p, p)
+    p3, p4 = mul(p, pp), mul(pp, pp)
+    old = (mul(p3, p3), scale(4, p3))
+    assert add(*old) == one
+    good = ((a, scale(-1, p)), (p, a))
+    bad = ((a, scale(-1, p)), (p, scale(-1, a)))
+    fee = ((a, scale(-1, pp)), (p, mul(a, p)))
+
+    def square(x):
+        return mul(x, x)
+
+    def two_steps(second):
+        separated = {}
+        coherent = {}
+        for b, q in enumerate(old):
+            for j in (0, 1):
+                amps = [mul(good[h][0], second[j][h]) for h in (0, 1)]
+                for h in (0, 1):
+                    separated[b, h, j] = mul(q, square(amps[h]))
+                coherent[b, j] = mul(q, square(add(*amps)))
+        first = [add(*(x for (_, h, _), x in separated.items() if h == i)) for i in (0, 1)]
+        total = add(*first)
+        assert first[0] == p
+        for b, q in enumerate(old):
+            w = [add(*(separated[b, h, j] for j in (0, 1))) for h in (0, 1)]
+            assert w[0] == mul(p, q)
+            assert add(*w) == mul(q, total)
+            if first[0] == mul(total, p):
+                assert total == one and w[1] == mul(pp, q)
+            else:
+                assert total == add(p, p4) and w[1] == mul(p4, q)
+        return total, separated, coherent
+
+    norm, paths, combined = two_steps(good)
+    less, _, _ = two_steps(fee)
+    norm2, paths2, combined2 = two_steps(bad)
+    assert norm == norm2 == one != less and paths == paths2
+    assert add(*combined.values()) == one
+    assert add(*combined2.values()) == old[0]
+    for b, q in enumerate(old):
+        assert combined2[b, 1] == zero
+        assert combined2[b, 0] == mul(q, old[0])
+    print("A retained first port fixes Z2=1; fee and unrecorded controls separate p+p^4 and p^6")
+
+
+def occupied_answers(add, mul, scale, zero, one, a, p):
+    """Two distinct initial ports, in contrast to an active start for both."""
+    def adj(x):
+        return tuple(zip(*x))
+
+    def dot(A, *args):
+        for B in args:
+            assert len(A[0]) == len(B)
+            A = tuple(tuple(add(*(mul(x, y) for x, y in zip(row, col)))
+                            for col in adj(B)) for row in A)
+        return A
+
+    def times(c, M):
+        return tuple(tuple(mul(c, x) for x in row) for row in M)
+
+    def blocks(A, B, C, D):
+        return tuple(l+r for l, r in zip(A+C, B+D))
+
+    def mass(F, rho):
+        return add(*(row[i] for i, row in enumerate(dot(F, rho, adj(F)))))
+
+    pp = mul(p, p)
+    p3 = mul(p, pp)
+    q0, q1 = mul(p3, p3), scale(4, p3)
+    I = ((one, zero), (zero, one))
+    Z = times(zero, I)
+    X, G = I[::-1], ((a, scale(-1, p)), (p, a))
+    P = blocks(I, Z, Z, Z)
+    Q = blocks(Z, Z, Z, I)
+    rho = ((p, zero), (zero, pp))
+    no, yes = times(q0, rho), times(q1, rho)
+    # This extra S has unit mean squared norm on rho but is not an isometry.
+    inv_a = add(a, mul(a, p))
+    stretch = ((a, zero), (zero, inv_a))
+    assert mul(a, inv_a) == one and dot(adj(stretch), stretch) != I
+    V1, V2 = X, G
+    assert dot(V1, V2) != dot(V2, V1)
+    t2 = blocks(times(a, V2), times(p, V2), times(p, V2), times(scale(-1, a), V2))
+    assert dot(adj(t2), t2) == blocks(I, Z, Z, I)
+    for S in (V1, V2, stretch):
+        left = times(a, V1)+times(p, V1)
+        right = times(scale(-1, p), S)+times(a, S)
+        assert dot(adj(left), right) == Z
+        assert mass(left, no) == q0 and mass(right, yes) == q1
+        assert dot(Q, t2, left) == Z+Z and dot(P, t2, right) == Z+Z
+        assert dot(t2, left) == dot(V2, V1)+Z
+        assert dot(t2, right) == Z+times(scale(-1, one), dot(V2, S))
+        assert mass(dot(t2, left), no) == q0 and mass(dot(t2, right), yes) == q1
+    # Full result for a single arm. A postselected counterexample loses q1 of all mass.
+    sign = ((one, zero), (zero, scale(-1, one)))
+    assert dot(G, sign, G) == sign
+    assert mul(dot(G, G)[1][0], dot(G, G)[1][0]) == q1
+    first = ((a, p), (p, a))
+    last = ((a, scale(-1, p)), (p, scale(-1, a)))
+    assert dot(adj(first), first)[0][1] == scale(2, mul(a, p)) != zero
+    assert dot(last, first) == times(p3, sign)
+    assert mass(dot(last, first), ((q0, zero), (zero, q1))) == q0
+    print("Occupied old ports: exact echo preserves the old yes; normalized-only echo leaves p^6")
+
+
+def read_only_on_no(add, mul, scale, zero, one, a, p):
+    # Rows h=0,1 of the old "no" are distinguished, the "yes" stays coherent.
+    pp = mul(p, p)
+    p3, ap = mul(p, pp), mul(a, p)
+    q0, q1 = mul(p3, p3), scale(4, p3)
+    p7 = mul(q0, p)
+
+    def dot(A, B):
+        return tuple(tuple(add(*(mul(x, y) for x, y in zip(row, col)))
+                           for col in zip(*B)) for row in A)
+
+    def norm(c):
+        return add(*(mul(x, x) for x in c))
+
+    G = ((a, scale(-1, p)), (p, a))
+    bad = ((a, scale(-1, p)), (p, scale(-1, a)))
+    assert dot(bad, G) == ((p3, scale(-2, ap)), (zero, scale(-1, one)))
+    assert dot(tuple(zip(*bad)), bad)[0][1] == scale(-2, ap)
+    for B in (G, bad):
+        columns = tuple(zip(*B))
+        assert [norm(c) for c in columns] == [one, one]
+        coherent = norm(tuple(zip(*dot(B, G)))[0])
+        no_p = mul(p7, norm(columns[0]))
+        no_q = mul(mul(q0, pp), norm(columns[1]))
+        yes = mul(q1, coherent)
+        assert no_p == p7 != zero and add(no_p, no_q) == q0
+        assert coherent == (one if B == G else q0)
+        for fee in (one, q0):
+            # Different prices on the control alone can conceal an equal loss.
+            h = mul(fee, no_p)
+            total = add(h, mul(fee, no_q), yes)
+            retained_h = (h == mul(p7, total))
+            retained_yes = (yes == mul(q1, total))
+            assert retained_h == retained_yes == (fee == coherent)
+            if retained_h and h == p7:
+                assert total == one and yes == q1
+            if retained_h and B == bad:
+                assert total == q0 and yes != q1 and h != p7
+    print("Only no is read at the first port: p^7 detects hidden loss unless the reference is recharged")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1506,6 +1695,10 @@ if __name__ == "__main__":
     occupied_cut(*ring)
     one_quiet_control(*ring)
     delay_response(*ring)
+    registered_answer(*ring)
+    retained_prefix_scale(*ring)
+    occupied_answers(*ring)
+    read_only_on_no(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
