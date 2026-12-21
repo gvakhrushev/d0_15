@@ -1,6 +1,7 @@
 """Exact arithmetic for a + b*phi, with phi = (1 + sqrt(5))/2."""
 
 from fractions import Fraction as F
+from operator import index
 
 
 def mul(x, y):
@@ -20,8 +21,13 @@ def add(x, y):
 def powphi(n):
     r = (F(1), F(0))
     factor = (F(0), F(1)) if n >= 0 else (F(-1), F(1))  # phi^-1 = phi - 1
-    for _ in range(abs(n)):
-        r = mul(r, factor)
+    k = abs(index(n))
+    while k:
+        if k % 2:
+            r = mul(r, factor)
+        k //= 2
+        if k:
+            factor = mul(factor, factor)
     return r
 
 

@@ -1060,7 +1060,7 @@ Each ingredient has a different status.
 - **Depth.** The identities `φ⁻⁵=φ⁵−11`, `φ⁻¹²=322−φ¹²` and `L₁₇=L₁₂L₅+L₇` relate returns of the same toral map (`D0-TORAL-COMPOSITION-SEVENTEEN-001`). Identifying the physical transport with that twelfth return remains open.
 - **Rate.** The rotation preserves norms (`D0-SEAM-HOLONOMY-001`). `D0.Spectral.SeamRateImport` uses `h_KS=log φ` from the toral model. `D0-IF-KS-FORMULA-FIX-001` supplies the radius. Book 01 §01.21.4 states the entropy assumptions.
 - **Angle.** With `π₀=(6/5)φ²` the product `2π₀(2−φ)` equals `12/5` (`D0-PI0-DISCRETE-ANGLE-001`, `D0.Geometry.Pi0DiscreteAngle`).
-- **Channel.** For the chosen rotation the off-diagonal entry gives `sin θ` (`D0-Q8-SIN-CHANNEL-001`, `D0.Spectral.SeamHolonomy`). One must justify reading that entry.
+- **Channel.** For $U(\theta)=\cos\theta\,I+\sin\theta\,G$, a linear detector $L$ reads $\sin\theta$ for all angles exactly when $L(I)=0$ and $L(G)=1$. Evaluate at $0,\pi/2$ for necessity. The entries $(1,0)$ and $(0,1)$ have opposite signs ([sine_detector](../03_FORMALIZATION/D0/Spectral/SeamHolonomy.lean), `D0-Q8-SIN-CHANNEL-001`). The measurement must fix the orientation and scale.
 - **Linear response.** For `N=[[0,1],[0,0]]` we have `N²=0` and `(I+sN)(I+tN)=I+(s+t)N`. The chosen row sum is `1+s` (`D0-ALPHA-HOLONOMY-LINEAR-FORM-001`, `D0.Spectral.SeamTransportLinear`). A directed three-cycle (`D0-BARYON-ASYMMETRY-DELTA0-001`) by itself gives a permutation with cube `I`. Truncating to one crossing is extra input.
 
 **Selection.** `D0-ALPHA-SEAM-FORM-FORCED-001` remains open. `vp_alpha_seam_form_forced.py` separates seven named alternatives. The multiplication of the two return factors, import of the toral rate (`D0-FIBONACCI-IF-FORCING-001`) and exhaustion of admissible alternatives require their stated hypotheses. The PMNS proposal in Book 04 uses different powers of `δ₀`.
@@ -1111,7 +1111,7 @@ $$
 **What is counted?** A rank-one return in dimension three has normalized trace $1/3$. The whole block gives one (`D0-ALPHA-MU1-RANKTRACE-001`, `vp_alpha_mu1_rank_trace.py`). Starting at the empty record, the ability to toggle each of eleven bits independently reaches every subset.
 Counting each once at weight $6/5$ gives $\mu_2$. Permutations alone also preserve the even subsets, whose trace is $6144/5$ (`D0-ALPHA-MU2-FULL-LEDGER-001`, `vp_alpha_mu2_full_ledger.py`, `vp_cvft_clifford_fock_capacity.py`). The physical preparation, trace and weight require justification.
 
-**Can these be successive moments?** A Schur expansion $A+\sum_{k\ge0}z^{-k-1}BD^kC$ gives the powers (`D0-GENERATIVE-DYNAMICS-001`). For $B=C^*$ and $D=D^*$ the first three traces are $\|C\|_F^2$, $\langle C,DC\rangle_F$ and $\|DC\|_F^2$. Exact truncation after the second requires the third to vanish. That would also kill the second.
+**Can these be successive moments?** On vertices the adjacency kills the within-zone differences and the degree operator preserves them. Both commute with the zone projector, so their algebra has zero mixed blocks (`D0-ALPHA-SEAM-LOCATION-001`). On another carrier the expansion $A+\sum_{k\ge0} z^{-k-1}BD^kC$ gives the powers (`D0-GENERATIVE-DYNAMICS-001`). For $B=C^*$ and $D=D^*$ the first traces are $\|C\|_F^2,\langle C,DC\rangle_F,\|DC\|_F^2$. If the third vanishes then $DC=0$ and the second vanishes too.
 
 Even without truncation, $|M_2|\le\|D\|M_1$. On the line graph a row for edge $ij$ has sum $d_i+d_j-2\le44$. Symmetry bounds the operator norm and every orthogonal compression by 44. The required ratio $\mu_2/\mu_1=36864/5$ is impossible with one common trace scale (`D0-ALPHA-SEAM-REALIZATION-NOGO-001`, `vp_alpha_edge_moment_witness.py`). A directed operator or different normalizations would need their own calculation.
 
@@ -1288,7 +1288,7 @@ Fix the static coefficient, finite operator, spectrum and window before comparis
 
 ### 02.15.1 Finite Feshbach and the profinite tower
 
-The finite Schur complement `W_eff(z)=A−B(D−zI)⁻¹C` is defined off the spectrum of `D`. Its proposed moment is discussed in §02.13.7 (`D0-ALPHA-FESHBACH-RESIDUE-FINITE-SUM-001`). The finite heat trace has no pole at zero (`D0-DIXMIER-FESHBACH-FINITE-HEATTRACE-001`). On the separate tower with weights `φ^(−3N)` and fixed multiplicity `2¹¹`, the trace converges by a geometric sum (`D0-ALPHA-PROFINITE-SPECTRAL-TOWER-OWNER-001`). Its logarithmically normalized sum tends to zero (`D0-ALPHA-PROFINITE-TOWER-NOGO-001`).
+The Schur complement $A-B(D-zI)^{-1}C$ requires $z$ outside the spectrum of $D$ (`D0-ALPHA-FESHBACH-RESIDUE-FINITE-SUM-001`). The finite heat trace has no pole at zero (`D0-DIXMIER-FESHBACH-FINITE-HEATTRACE-001`). On the proposed tower, $2^{11}\sum_{N\ge0}\varphi^{-3N}=1024\varphi^2$ since $1-\varphi^{-3}=2\varphi^{-2}$ (`D0-ALPHA-PROFINITE-SPECTRAL-TOWER-OWNER-001`). Dividing the bounded partial sums by $\log(1+2^{11}(M+1))$ gives limit zero (`D0-ALPHA-PROFINITE-TOWER-NOGO-001`).
 
 ### 02.15.2 Bratteli refinement and the finite Dirac-compatible leg
 
@@ -1312,13 +1312,13 @@ On the completed union the diagonal operator with domain $\sum_k k^2\|x_k\|^2<\i
 
 The relevant distinctions are visible in the following finite checks (`vp_vnext_scene_matched_owners_derived_nogo.py` and the individual certificates).
 
-**Within the scene.** Eliminate the 13-vertex zone of the graph Laplacian. Its diagonal block is `20I₁₃`. At `z=0` the resulting operator `A_bb−BBᵀ/20` has eigenvalues `0,22,24,33` with multiplicities `1,10,8,1` (`D0-VNEXT-AF-D0-FESHBACH-COMPRESSION-OWNER-001`, `vp_vnext_scene_feshbach_compression_owner.py`). This uses a split of the scene itself.
+**Within the scene.** Eliminate the zone of size 13. Its diagonal block is $20I_{13}$ and the cross block has every entry $-1$. Thus $W(z)=L_{bb}-13\mathbf1\mathbf1^\top/(20-z)$. Its constant eigenvalue is $-13z/(20-z)$. All other modes are orthogonal to $\mathbf1$ and remain fixed. At $z=0$ the eigenvalues $0,22,24,33$ have multiplicities $1,10,8,1$ (`D0-VNEXT-AF-D0-FESHBACH-COMPRESSION-OWNER-001`, `vp_vnext_scene_feshbach_compression_owner.py`).
 
 **Between carriers.** For the unamplified 33-dimensional Laplacian, compare isometric compressions with the ordered target `0,cφ²,cφ²,cφ²,cφ⁴,…`. At dimension five or larger interlacing requires `20/φ² ≤ c ≤ 33/φ⁴`, impossible since `20φ²>33`. Initial dimensions through four pass the test (`vp_vnext2_scene_spectral_lift_interlacing_nogo.py`). The argument concerns a single isometry into this space. A general completely positive map may use an enlarged space.
 
 **Spectrum.** On each zone the zero-sum vectors have Laplacian eigenvalue `33−n_i`. The constant vector gives zero and the two independent zero-sum zone-constant directions give 33. Thus the bands are `0¹,20¹²,22¹⁰,24⁸,33²` (`D0-SCENE-LAPLACIAN-SPECTRUM-FORCED-001`, `D0.VNext2.SceneLaplacianSpectrumForced`, `vp_scene_laplacian_spectrum_forced.py`).
 
-**Dimension.** The reduced Fibonacci multiplicities `1,3,8,21` sum to `F₉−1=33` (`D0-SCENE-DIM-EVEN-FIBONACCI-FORCING-001`, `D0.VNext2.SceneDimEvenFibonacci`, `vp_scene_dim_even_fibonacci_forcing.py`). The total agrees with the scene. The individual multiplicities differ. For the assumptions behind the two counts see [the routes](../02_REGISTRY/forcing_routes.json) and Book 01 §01.19a.4.
+**Dimension.** Start the two blocks at $(1,1)$. At level $n$ the sum of their squared sizes is $F_{2n+3}$. Subtracting one leaves $\sum_{j=1}^{n+1}F_{2j}$ by telescoping. [Strict growth](../03_FORMALIZATION/D0/VNext2/SceneDimEvenFibonacci.lean) gives 33 only at $n=3$ (`D0-SCENE-DIM-EVEN-FIBONACCI-FORCING-001`, `vp_scene_dim_even_fibonacci_forcing.py`). The increments $1,3,8,21$ differ from the five Laplacian multiplicities. For the assumptions see [the routes](../02_REGISTRY/forcing_routes.json) and Book 01 §01.19a.4.
 
 **Scale.** Given the scale ratio `φ`, iteration gives `λ_N=λ₀φ^N` (`D0.VNext2.CanonicalDiracCovariance`, `vp_vnext2_canonical_dirac_covariance_owner.py`). The choice of a history carrier and a map intertwining its operators remains open (`D0-VNEXT2-SCENE-DIRAC-COVARIANCE-OWNER-001`, `D0-VNEXT-ISOMETRIC-DIRAC-TOWER-OWNER-001`).
 
@@ -1328,7 +1328,7 @@ The relevant distinctions are visible in the following finite checks (`vp_vnext_
 
 **Limit.** To construct an inductive limit one needs compatible inclusions and traces. The scalar identities do not supply a spectral comparison or residue normalization (`D0-ALPHA-FESHBACH-DIXMIER-OWNER-001`). See `D0-VNEXT-MARTINGALE-DIRAC-OWNER-001` for the ambiguity of the earlier scale test and `D0-VNEXT-DIRAC-LAPLACIAN-COMPATIBILITY-OWNER-001` for the dimension mismatch.
 
-**The 34-to-33 proposal.** `M₅⊕M₃` has dimension 34. Removing the trace direction leaves dimensions `24,8,1`, distinct from the scene partition `9,11,13` (`D0-VNEXT-AF-ONE-DIMENSIONAL-REDUCTION-CLASSIFICATION-001`). The reduced spectral multiplicities also differ (`D0-VNEXT-AF-D0-SPECTRAL-COMPRESSION-OWNER-001`). This rules out the proposed identification by subtraction (`D0-VNEXT-33-SCENE-ANCHOR-NOGO-001`).
+**The 34-to-33 proposal.** For $M_5\oplus M_3$, keeping the two traceless blocks and one central line leaves $24,8,1$ dimensions. The line alone [excludes every permutation](../03_FORMALIZATION/D0/VNext/AFOneDimensionalReductionClassification.lean) of $9,11,13$ (`D0-VNEXT-AF-ONE-DIMENSIONAL-REDUCTION-CLASSIFICATION-001`). The spectral multiplicities also differ (`D0-VNEXT-AF-D0-SPECTRAL-COMPRESSION-OWNER-001`). This excludes an identification preserving these parts (`D0-VNEXT-33-SCENE-ANCHOR-NOGO-001`).
 
 **Histories.** The scene has Laplacian trace 718 (`D0-VNEXT2-SCENE-FINGERPRINT-OWNER-001`). Allowing all length-two walks gives 15708 histories. Excluding immediate reversals removes 718, leaving 14990. Vertex and directed-edge descriptions use 33 and 718 states respectively (`D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`). Specify a history rule and test whether the map preserves the generator, whole heat evolution or required Schur complement.
 
