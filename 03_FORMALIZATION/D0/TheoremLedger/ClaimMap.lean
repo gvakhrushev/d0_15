@@ -2183,7 +2183,7 @@ def assumptionBindings : List ((String × String × String) × String × String 
     (("ASSUMP-LORENTZ-MACRO", "D0.Bridge.LorentzBridge", "D0.Bridge.BridgeAssumption.LorentzBridgeAssumptions"), "D0-CARRIER-003", "lorentz_bridge_promoted", "D0-CARRIER-003"),
     (("ASSUMP-SMOOTH-COVARIANCE", "D0.Bridge.SmoothMetricBridge", "D0.Bridge.BridgeAssumption.CovarianceSystem"), "D0-SMOOTH-001", "smooth_metric_bridge_conditional", "D0-SMOOTH-001"),
     (("ASSUMP-SMOOTH-HEATTRACE", "D0.Bridge.Assumptions.HeatTraceWeyl", "D0.Bridge.BridgeAssumption.HeatTraceWeylAssumptions"), "D0-SMOOTH-001", "smooth_metric_bridge_conditional", "D0-SMOOTH-001"),
-    (("ASSUMP-HST-EXTERNAL", "D0.Probability.HSTExternalInterface", "D0.ExternalHSTTheorem"), "D0-HST-ARCHIVE-001", "entropy_kernel_exists_if_HST", "D0-HST-ARCHIVE-001;D0-ARCHIVE-ENTROPY-001;D0-ARCHIVE-GAUSSIAN-CHANNEL-001"),
+    (("ASSUMP-HST-EXTERNAL", "D0.Bridge.Assumptions.ExternalHST", "D0.Bridge.BridgeAssumption.ExternalHSTTheorem"), "D0-HST-ARCHIVE-001", "entropy_kernel_exists_if_HST", "D0-HST-ARCHIVE-001;D0-ARCHIVE-ENTROPY-001;D0-ARCHIVE-GAUSSIAN-CHANNEL-001"),
     (("ASSUMP-COMPACT-LIE-KILLING-NEGATIVE", "D0.Bridge.Assumptions.YangMillsKilling", "D0.Bridge.BridgeAssumption.CompactLieKillingNegative"), "D0-GAUGE-YANG-MILLS-KILLING-POSITIVITY-001", "Gauge.discreteYangMillsAction_nonnegative_of_killing_nonpos", "D0-GAUGE-YANG-MILLS-KILLING-POSITIVITY-001"),
     (("ASSUMP-JONES-INDEX", "D0.Bridge.Assumptions.JonesIndex", "D0.Bridge.BridgeAssumption.JonesIndexQuantization"), "D0-JONES-SLOT-SELECTOR-001", "", ""),
     (("ASSUMP-MORDELL-E8", "D0.Bridge.Assumptions.MordellE8", "D0.Bridge.BridgeAssumption.MordellE8Uniqueness"), "D0-ICOSIAN-E8-GRAM-001", "", ""),

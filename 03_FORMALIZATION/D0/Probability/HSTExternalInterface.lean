@@ -65,13 +65,5 @@ def ExistsEntropySelectedArchiveKernel (n : ℕ) : Prop :=
 def hstExternalSource : String :=
   "Hua, Song and Tudose, arXiv:2605.10908v2, Proposition 3.3"
 
-/-- External input, not an axiom. Its application still requires the actual domination. -/
-def ExternalHSTTheorem (n : ℕ) : Prop :=
-  HSTAdmissibleArchive n → ExistsEntropySelectedArchiveKernel n
-
-theorem entropy_kernel_exists_if_HST {n : ℕ}
-    (hD0 : HSTAdmissibleArchive n) (hHST : ExternalHSTTheorem n) :
-    ExistsEntropySelectedArchiveKernel n := hHST hD0
-
 end
 end D0

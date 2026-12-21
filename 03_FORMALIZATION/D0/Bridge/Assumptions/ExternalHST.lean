@@ -1,11 +1,21 @@
 import D0.Probability.HSTExternalInterface
 
-namespace D0.Bridge
+namespace D0
 
-/-- ASSUMP-HST-EXTERNAL. A statement about a specified law and actual martingale
-moments. The proof in Book 06 supplies strict convex domination for the cross. -/
-abbrev BridgeAssumption.ExternalHSTAssumptions : Prop := ∀ n, D0.ExternalHSTTheorem n
+/-- ASSUMP-HST-EXTERNAL at the stage actually used by the consumer. -/
+def Bridge.BridgeAssumption.ExternalHSTTheorem (n : ℕ) : Prop :=
+  HSTAdmissibleArchive n → ExistsEntropySelectedArchiveKernel n
 
+abbrev ExternalHSTTheorem := Bridge.BridgeAssumption.ExternalHSTTheorem
+
+theorem entropy_kernel_exists_if_HST {n : ℕ}
+    (hD0 : HSTAdmissibleArchive n) (hHST : ExternalHSTTheorem n) :
+    ExistsEntropySelectedArchiveKernel n := hHST hD0
+
+namespace Bridge
+
+abbrev BridgeAssumption.ExternalHSTAssumptions : Prop := ∀ n, ExternalHSTTheorem n
 abbrev ExternalHSTAssumptions := BridgeAssumption.ExternalHSTAssumptions
 
-end D0.Bridge
+end Bridge
+end D0

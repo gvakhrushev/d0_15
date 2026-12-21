@@ -1,4 +1,4 @@
-import D0.Probability.HSTExternalInterface
+import D0.Bridge.Assumptions.ExternalHST
 
 /-!
 # Entropy at fixed masses and first moments
