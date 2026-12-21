@@ -1,4 +1,4 @@
-"""Finite checks for §§29–35. No extra work register and no fitted parameters."""
+"""Finite checks for §§29–36. No extra work register and no fitted parameters."""
 from collections import Counter
 from itertools import product
 
@@ -267,6 +267,62 @@ def coherent_return():
     print("Coherent return: 64 orthogonal transfers, exact trace deficits through power 12")
 
 
+
+def closed_paths():
+    """Full 33-site heat moments. A swap in zone 11 can close a missing return.
+
+    Track the parity of crossings of the last stage on the old registers.
+    A nonzero translation of their 16 names has no fixed points. Exactly
+    the closed paths of odd parity contribute to the trace difference.
+    """
+    zones = [9]*9 + [11]*11 + [13]*13
+    d = [SCALE//(35-i) for i in zones]
+
+    def transitions(state, T, latch):
+        x, j, b, parity = state
+        for y in range(33):
+            if zones[x] != zones[y]:
+                yield (y, j, b, parity), d[x]
+        if x == 0:
+            for move in (-1, 1):
+                crossing = int(not 0 <= j+move < T)
+                yield (x, (j+move) % T, b ^ crossing, parity ^ crossing), d[x]
+        else:
+            flip = int(latch and j == 0 and zones[x] == 11)
+            yield (x, j, b ^ flip, parity), 2*d[x]
+
+    def gaps(T, latch):
+        edges = {x: list(transitions(x, T, latch)) for x in
+                 product(range(33), range(T), range(2), range(2))}
+        assert all(sum(w for y, w in row) == SCALE for row in edges.values())
+        if not latch:
+            # The public bit itself supplies a coloring of the entire graph.
+            for x, row in edges.items():
+                assert all(x[2] ^ y[2] == x[3] ^ y[3] for y, w in row)
+        out = [0]*(T+4)
+        # All vertices within a class are equivalent. Keep the actual
+        # 33 vertices in the walks, including every return to the start.
+        for x, size in zip((0, 1, 9, 20), SIZES):
+            for j in range(T):
+                row = {(x, j, 0, 0): 1}
+                for k in range(1, T+4):
+                    nxt = Counter()
+                    for start, weight in row.items():
+                        for end, w in edges[start]:
+                            nxt[end] += w*weight
+                    row = nxt
+                    out[k] += 16*2*size*row[x, j, 0, 1]
+        return out
+
+    for T in (4, 6):
+        assert not any(gaps(T, False))
+        signal = gaps(T, True)
+        assert not any(signal[:T+3])
+        assert signal[T+3] == (T+3)*2*16*2*11*2*d[0]**(T+1)*d[9]**2
+        print("Public bit T =", T, "first heat trace gap at", T+3,
+              "scaled by 3432^(T+3) =", signal[T+3])
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -279,3 +335,4 @@ if __name__ == "__main__":
     old_pair()
     visible_return()
     coherent_return()
+    closed_paths()
