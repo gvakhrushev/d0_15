@@ -1,4 +1,4 @@
-"""Finite checks for §§29–47, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–48, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1174,6 +1174,75 @@ def two_old_questions(add, mul, scale, zero, one, a, p):
     print("Two old questions: zero first trace, moving second trace vs a constant spectrum")
 
 
+def occupied_cut(add, mul, scale, zero, one, a, p):
+    # Differentiate F with respect to the SAME cut at all three projectors.
+    # Use a nonuniform faithful preparation and a nondiagonal transported K.
+    def adj(x):
+        return tuple(zip(*x))
+
+    def prod(x, *others):
+        for y in others:
+            assert len(x[0]) == len(y)
+            x = tuple(tuple(add(*(mul(u, v) for u, v in zip(row, col)))
+                            for col in adj(y)) for row in x)
+        return x
+
+    def plus(x, y):
+        assert len(x) == len(y) and len(x[0]) == len(y[0])
+        return tuple(tuple(add(u, v) for u, v in zip(r, s)) for r, s in zip(x, y))
+
+    def coeff(s, x):
+        return tuple(tuple(mul(s, u) for u in row) for row in x)
+
+    def tr(x):
+        return add(*(r[i] for i, r in enumerate(x)))
+
+    def norm(x, rho):
+        return tr(prod(x, rho, adj(x)))
+
+    def sub(x, y):
+        return plus(x, coeff(scale(-1, one), y))
+
+    I = ((one, zero), (zero, one))
+    Z = ((zero, zero), (zero, zero))
+    J = I + Z
+    E = Z + I[::-1]
+    P, Q = prod(J, adj(J)), prod(E, adj(E))
+    V = ((a, scale(-1, p)), (p, a))
+    rho = ((p, zero), (zero, mul(p, p)))
+    K = prod(V, rho, adj(V))
+    assert K[0][1] != zero and tr(K) == one
+    U = prod(plus(coeff(a, J), coeff(p, E)), V)
+    W = prod(sub(coeff(a, E), coeff(p, J)), V)
+    outer = prod(E, K, adj(J))
+    dp = plus(outer, adj(outer))
+    assert prod(Q, U, rho, adj(U), P) == coeff(mul(a, p), outer)
+    def check(Y):
+        T = plus(prod(U, adj(J)), prod(Y, adj(E)))
+        def f(l, q, r):
+            return prod(l, adj(T), q, T, r)
+        assert f(P, Q, P) == coeff(mul(p, p), P)
+        df = sub(plus(f(dp, Q, P), f(P, Q, dp)), f(P, dp, P))
+        assert tr(prod(Q, df, Q)) == zero
+        no_read = norm(prod(T, T, J), rho)
+        recorded = add(norm(prod(T, P, T, J), rho), norm(prod(T, Q, T, J), rho))
+        error = norm(sub(Y, W), K)
+        rhs = add(one, scale(-1, no_read), mul(p, add(one, scale(-1, recorded), error)))
+        assert tr(df) == scale(-1, mul(a, rhs))
+        return tr(df), no_read, recorded, error
+
+    assert check(W) == (zero, one, one, zero)
+    assert check(coeff(scale(-1, one), W)) == (scale(-4, mul(a, p)), one, one, scale(4, one))
+    u = mul(p, p)
+    p3, p4 = mul(u, p), mul(u, u)
+    assert check(prod(coeff(a, E), V)) == (zero, add(one, p3, mul(p, p4)), add(one, scale(-1, p4)), u)
+    assert check(prod(sub(coeff(a, E), J), V)) == (
+        zero, add(one, scale(-1, mul(p3, p3))), add(one, p3), p4)
+    check(prod(W, V))
+    check(plus(U, prod(W, V)))
+    print("One occupied cut direction: exact derivative identity and two separate budget failures")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -1197,6 +1266,7 @@ if __name__ == "__main__":
     permutation_slope()
     two_port_return(*ring)
     two_old_questions(*ring)
+    occupied_cut(*ring)
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
