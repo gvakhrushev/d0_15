@@ -208,7 +208,7 @@ Removing one direction from 34 gives dimension 33. The proposed blocks $(24,8,1)
 
 The scene data (`D0-VNEXT2-SCENE-FINGERPRINT-OWNER-001`) allow ordinary walks and non-backtracking walks. Their depth-two counts differ by $\sum_v d_v=718$. The vertex and directed-edge spaces have dimensions 33 and 718. Choose or derive a history rule before comparing their operators (`D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`, `D0.VNext2.SceneNativeRefinementClassification`).
 
-**Checks used in this chapter.** The [verification protocol](../02_REGISTRY/frontier/verification_protocol.md) and `vp_verified_closure_protocol.py` describe `D0-VERIFIED-CLOSURE-PROTOCOL-001`. `D0-ASSUMPTION-LEDGER-GREEN-001` (`vp_assumption_ledger_green.py`) checks bookkeeping for external assumptions and internal targets. `vp_five_math_stitches_no_overclaim.py`, `vp_rosetta_standard_language_guard.py` and `vp_standard_language_rewrite_integrity.py` check wording or references. Their success alone cannot establish the corresponding mathematics.
+**What the checks cover.** `vp_verified_closure_protocol.py` checks the [written protocol](../02_REGISTRY/frontier/verification_protocol.md) (`D0-VERIFIED-CLOSURE-PROTOCOL-001`). `vp_assumption_ledger_green.py` checks how assumptions are recorded (`D0-ASSUMPTION-LEDGER-GREEN-001`). For `D0-EXTERNAL-RESEARCH-STATUS-INFLATION-AUDIT-001`, Lean counts four entries. `vp_external_research_status_guard.py` checks the associated statuses and theorem names. `vp_five_math_stitches_no_overclaim.py`, `vp_rosetta_standard_language_guard.py` and `vp_standard_language_rewrite_integrity.py` test phrases and references. The mathematics requires separate evidence.
 
 ## 05.7 One promotion process
 

@@ -3,20 +3,13 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic
 
 /-!
-# D0-EDGE-RAMIFICATION-001 — companion-cover ramification of the edge resolvent
+# D0-EDGE-RAMIFICATION-001 — companion identities
 
-BOOK edge layer. Python certificate: `04_CERTIFICATES/vp_ramification_edge_ueff_companion.py`.
-
-The edge resolvent acquires ramification through two explicit cyclic companion blocks: a 4-cycle
-terminal-capacity block `C4` (charpoly `x⁴ − λ`) and a 3-cycle scene-rank block `R3` (charpoly
-`x³ − λ`). The companion's defining (Cayley–Hamilton) relation is `C4⁴ = λ·I`, `R3³ = λ·I`: at the
-branch point `λ = 0` each cover **totally ramifies** (the block becomes nilpotent — all sheets collapse
-to the single eigenvalue 0), whereas the diagonal control `diag(1,2,3,4)` has 4 distinct sheets and is
-never nilpotent (no ramification).
-
-This module machine-checks that finite arithmetic over `ℚ`: the cyclic relations, total ramification
-(nilpotency) at `λ = 0`, and the unramified negative control. The physical-edge embedding (`C4 ↔ muon
-terminal capacity`, `R3 ↔ tau scene-rank holonomy`, no inflation of the 359-dim edge) stays in the cert.
+The matrices below are supplied. Specialising their cyclic identities
+at `λ = 0` proves nilpotence. The diagonal control has nonzero fourth
+power. See `04_CERTIFICATES/vp_ramification_edge_ueff_companion.py`
+for the characteristic polynomials. Applying these blocks to the physical
+edge resolvent, including the assignment of generations, remains open.
 -/
 
 namespace D0.Edge
@@ -53,23 +46,30 @@ theorem companionR3_cyclic (lam : ℚ) :
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.smul_apply]
 
-/-- **Total ramification at the branch point `λ = 0`:** `C4` becomes nilpotent (`C4⁴ = 0`). -/
-theorem companionC4_nilpotent_at_zero : (companionC4 0) ^ 4 = 0 := by native_decide
+/-- At zero `C4` becomes nilpotent (`C4⁴ = 0`). -/
+theorem companionC4_nilpotent_at_zero : (companionC4 0) ^ 4 = 0 := by
+  rw [companionC4_cyclic, zero_smul]
 
-/-- **Total ramification at the branch point `λ = 0`:** `R3` becomes nilpotent (`R3³ = 0`). -/
-theorem companionR3_nilpotent_at_zero : (companionR3 0) ^ 3 = 0 := by native_decide
+/-- At zero `R3` becomes nilpotent (`R3³ = 0`). -/
+theorem companionR3_nilpotent_at_zero : (companionR3 0) ^ 3 = 0 := by
+  rw [companionR3_cyclic, zero_smul]
 
-/-- **Negative control (no ramification):** the diagonal block is NOT nilpotent. -/
-theorem diagControl_not_nilpotent : (diagControl) ^ 4 ≠ 0 := by native_decide
+/-- The diagonal control retains its first entry in the fourth power. -/
+theorem diagControl_not_nilpotent : (diagControl) ^ 4 ≠ 0 := by
+  have d : diagControl = diagonal ![1, 2, 3, 4] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  rw [d, diagonal_pow]
+  intro h
+  have e := congrArg (fun A : Matrix (Fin 4) (Fin 4) ℚ => A 0 0) h
+  norm_num at e
 
 /-- The 4 control sheets are distinct (`1,2,3,4` pairwise distinct). -/
 theorem diagControl_distinct_sheets :
     (1 : ℚ) ≠ 2 ∧ (1 : ℚ) ≠ 3 ∧ (1 : ℚ) ≠ 4 ∧ (2 : ℚ) ≠ 3 ∧ (2 : ℚ) ≠ 4 ∧ (3 : ℚ) ≠ 4 := by
   norm_num
 
-/-- **D0-EDGE-RAMIFICATION-001.** The companion cover: `C4⁴ = λ·I`, `R3³ = λ·I`; both totally ramify
-(go nilpotent) at the branch point `λ = 0`; and the diagonal control is unramified (not nilpotent,
-4 distinct sheets). -/
+/-- The two cyclic relations and their comparison with the diagonal control. -/
 theorem ramification_companion_cover_cert :
     (∀ lam : ℚ, (companionC4 lam) ^ 4 = lam • (1 : Matrix (Fin 4) (Fin 4) ℚ)) ∧
     (∀ lam : ℚ, (companionR3 lam) ^ 3 = lam • (1 : Matrix (Fin 3) (Fin 3) ℚ)) ∧

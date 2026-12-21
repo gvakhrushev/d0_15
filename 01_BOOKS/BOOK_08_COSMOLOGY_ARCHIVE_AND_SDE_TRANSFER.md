@@ -511,7 +511,7 @@ Assign a whole block of each size $8,10,12$ to one of two roles. Then $s$, the s
 
 For the second formula Lean proves $w(s)w(30-s)=1$. Replacing the numerator and denominator weights by $v$ and $1/v$ multiplies the ratio by $v^2$. Their cancellation would need an additional normalization. Splitting the blocks also changes the admissible set. Neither calculation excludes a physical cosmological constant.
 
-The [CPL check](../04_CERTIFICATES/vp_phason_wz_cpl_passport.py) varies two synthetic curves independently of the ratio (`D0-PHASON-WZ-CPL-PASSPORT-001`). `vp_phason_wz_no_survey_tuning.py` and `vp_phason_wz_passport_boundary.py` check literal examples. `vp_phason_energy_pressure_compatibility.py` checks registry labels. None of these evaluates a likelihood.
+The [CPL check](../04_CERTIFICATES/vp_phason_wz_cpl_passport.py) varies two synthetic curves independently of the ratio (`D0-PHASON-WZ-CPL-PASSPORT-001`). `vp_phason_wz_no_survey_tuning.py` and `vp_phason_wz_passport_boundary.py` check literal examples. `vp_phason_energy_pressure_compatibility.py` checks the ratio and shows how adding one to pressure changes it while preserving every pressure increment. None of these evaluates a likelihood.
 
 ### A detector protocol
 

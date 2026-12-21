@@ -2,29 +2,16 @@ import D0.Edge.RamificationFromUeEffCompanion
 import Mathlib.Tactic
 
 /-!
-# D0-LEPTON-RIEMANN-HURWITZ-BRANCH-INDEX-001 — cyclic-cover branch index + genus-0 consistency
+# D0-LEPTON-RIEMANN-HURWITZ-BRANCH-INDEX-001 — two totally ramified fibres
 
-Python certificate: `04_CERTIFICATES/vp_lepton_riemann_hurwitz_branch_index.py`.
+Assume a connected degree-`n` cover of the sphere with total defect
+`2(n−1)` and the Riemann–Hurwitz balance. The arithmetic gives genus zero
+for every positive `n`. Changing the ramification data can change the genus.
+This calculation cannot select the degrees 4 and 3.
 
-Front F3 (narrow, NO uniqueness). The charged-lepton shell-torus cover is built from two cyclic
-companion blocks (`D0-EDGE-RAMIFICATION-001`): the 4-cycle `C4` (charpoly `x⁴ − λ`) and the 3-cycle
-`R3` (charpoly `x³ − λ`). At a branch point the cover `zⁿ − λ` solves as `z = λ^{1/n}`, so the
-**Puiseux / ramification exponent** of the `n`-cycle is `1/n` and the **ramification index** is `n`.
-This module machine-checks, over `ℚ` and `ℤ` with finite/decidable tactics:
-
-* the **cyclic relations** `C4⁴ = λ·I` and `R3³ = λ·I` (reused from `D0.Edge`);
-* the **ramification exponent** `1/n` (encoded as `ramIndex n = n`, `puiseuxExp n = 1/n`), for `n = 3,4`
-  and as the general definitional identity;
-* the **Riemann–Hurwitz genus-0 CONSISTENCY identity**: for a connected cyclic degree-`n` cover of `ℙ¹`
-  with total ramification defect `2(n−1)` (totally ramified over two points), the genus `g` solves
-  `2 − 2g = 2n − 2(n−1)`, which forces `g = 0` **for every** `n` (proved by `omega`/`decide`).
-
-HONESTY BOUNDARY — what is **NOT** claimed. Riemann–Hurwitz does **NOT** force the pair `(4, 3)`
-uniquely: EVERY connected cyclic cover is genus `0`, so the genus identity is satisfied by `n = 2,3,4,5,…`
-alike. The "branch index determines the operator" shortcut is independently FORBIDDEN
-(`D0-LEPTON-PUISEUX-UNIQUENESS-OBSTRUCTION-001`, two distinct operators with the same index `1/4`). No
-PDG mass enters. The finite Green resolvent + branch-index uniqueness stay PROOF-TARGET
-(`D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001`).
+The companion identities reuse `D0.Edge`. A finite resolvent at `λ = 1`
+is treated in `D0.Matter.LeptonFiniteGreenResolventOwner`. The physical
+assignment is still required in `D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001`.
 -/
 
 namespace D0.Matter
@@ -101,11 +88,7 @@ theorem genus_zero_not_unique :
     coverEuler 2 = 2 ∧ coverEuler 3 = 2 ∧ coverEuler 4 = 2 ∧ coverEuler 5 = 2 :=
   ⟨coverEuler_eq_two 2, coverEuler_eq_two 3, coverEuler_eq_two 4, coverEuler_eq_two 5⟩
 
-/-- **D0-LEPTON-RIEMANN-HURWITZ-BRANCH-INDEX-001 (CERT-CLOSED — narrow arithmetic + identity, NO
-uniqueness).** The cyclic companion cover carries: the relations `C4⁴ = λI`, `R3³ = λI`; ramification
-indices `4` and `3` with Puiseux exponents `1/4` and `1/3`; and the Riemann–Hurwitz genus-0 consistency
-identity `2 − 2g = coverEuler n ⇒ g = 0`, which holds for EVERY `n` (so it does NOT make `(4,3)` unique).
-No PDG mass enters; the operator-uniqueness and finite Green resolvent stay external. -/
+/-- The genus calculation uses the supplied defect. It also holds for degrees 2 and 5. -/
 theorem lepton_riemann_hurwitz_branch_index :
     -- (a) cyclic relations
     (∀ lam : ℚ, (companionC4 lam) ^ 4 = lam • (1 : Matrix (Fin 4) (Fin 4) ℚ))
