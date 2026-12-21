@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
 /-!
-A boundary for the second line, §§60–72. This file uses the existing verification
+A boundary for the second line, §§60–73. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -426,6 +426,21 @@ theorem cut_ratios (a j b : Bool → Bool → ℤ) (i : ℤ) (out : Bool → ℤ
   dsimp at first next ⊢
   omega
 
+/-- Two consecutive paid segments. The final medium result is fixed.
+The final work record may vary with g. S charges the cut exactly once.
+No absolute calibration of either layer or separated invoice is assumed. -/
+theorem glued_increments (a j b : Bool → Bool → ℤ) (i : ℤ) (out : Bool → ℤ)
+    (first : let k := fun f g => 2*a f g - i - j f g
+             k false false + k true true = k false true + k true false)
+    (next : let k := fun f g => 2*b f g - j f g - out g
+            k false false + k true true = k false true + k true false) :
+    let S := fun f g => a f g + b f g - i - j f g - out g
+    S true false - S false false = S true true - S false true := by
+  have h := (cut_ratios a j b i out first next).2.2.2
+  dsimp at h ⊢
+  linarith
+
+#print axioms glued_increments
 #print axioms cut_ratios
 #print axioms pairing_m1
 #print axioms pairing_defect

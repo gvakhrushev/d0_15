@@ -1,4 +1,4 @@
-"""Finite checks for §§29–72, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–73, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -567,7 +567,7 @@ def two_tapes():
     print("Two tapes: old output fixed, hidden trace -w, positive gain for every integral seam")
 
 
-def clock_comparison():
+def clock_comparison(ring):
     """Optional comparison with the original full heat coefficients in #334."""
     import math
     from pathlib import Path
@@ -583,7 +583,7 @@ def clock_comparison():
     eps, L = 1.e-20, 36
     q = 0.7 + eps*1j
     w = 4*p**3*(1-(1-2*q)**2)
-
+    source_increments(t, coef, ring)
     def parts(W):
         Z = (359+2*coef[0])*2*L*len(W)
         power = None
@@ -2462,7 +2462,7 @@ def compare_pairings(layer, add, mul, scale, zero, one, p):
 
 
 def next_zero(traces, offsets, add, mul, scale, zero, one, p):
-    # Read the active medium row of the NEXT command, using raw composition.
+    glued_start(traces[0], traces[1])
     a = (0, 1, 0, 0)
     powers = [one]
     for _ in range(12):
@@ -2478,7 +2478,7 @@ def next_zero(traces, offsets, add, mul, scale, zero, one, p):
     for t, layer in enumerate(traces):
         if len(layer) != 128:
             continue
-        s = (t+1) % 76
+        s = (t+1) % len(traces)
         def edge(h, i, j, data, split):
             k, cost, x, y = data
             b, f = (i >> 4) ^ (h % 2), (j >> 4) ^ ((h+1) % 2)
@@ -2524,6 +2524,61 @@ def next_zero(traces, offsets, add, mul, scale, zero, one, p):
                             assert hit == (zero if exp == null[-1] else mul(powers[12], total))
                 assert null[1]-null[0] == prefix[1]-prefix[0] == 1-split
                 assert signs[0] == signs[1]
+
+
+def glued_start(first, second):
+    # Order by intermediate f,g. Join on the very same address, take
+    # the active medium output and retain the deterministic work bit.
+    rows = []
+    for j in (24, 16, 8, 0):
+        k, a, left, cut = first[0, j]
+        z = (j ^ 8) & 15
+        l, b, same, right = second[j, z]
+        assert cut == same and 2*(a+b-left-cut-right) == k+l-left-right
+        rows.append((a, b, cut, right, a+b-left-cut-right))
+    a, b, cut, right, raw = zip(*rows)
+    assert a == (4, 4, 4, 3) and b == (3, 4, 3, 3)
+    assert cut == (2, 3, 3, 2) and right == (2, 3, 2, 3)
+    assert raw == (1, 0, 0, -1) and raw[2]-raw[0] == raw[3]-raw[1]
+
+
+def source_increments(owner, coef, ring):
+    # Observe the tables passed through the unmodified #334 literal_clock.
+    # Read only at its paid_step check; no substitution of operators or costs.
+    import math
+    import sys
+    layers = []
+    def collect(frame, event, arg):
+        if event != "call" or frame.f_code is not owner["close"].__code__:
+            return
+        if frame.f_locals["msg"] != "recover all normalized commands":
+            return
+        data = frame.f_back.f_locals
+        assert data["paid_step"] is frame.f_locals["x"]
+        layer = {}
+        for j, i, k, c in zip(data["rows"], data["cols"], data["k"], data["c"]):
+            x, y = int(data["colour"][i])+2, int(data["next_colour"][j])+2
+            mask = 31 if len(data["rows"]) == 128 else 16
+            sign = (-1)**bin(int(i & (i ^ j) & mask)).count("1")
+            raw = sign*owner["p"]**(int(c)-x-y)
+            assert math.isclose(data["A"][j, i], raw, rel_tol=1e-13)
+            layer[int(i), int(j)] = (int(k), int(c), x, y)
+        layers.append(layer)
+
+    previous = sys.getprofile()
+    try:
+        sys.setprofile(collect)
+        owner["literal_clock"](coef)
+    finally:
+        sys.setprofile(previous)
+    assert len(layers) == 72
+    add, mul, scale, zero, one, _, p = ring
+    for trial in (layers[:36], layers[36:]):
+        assert sum(len(t) for t in trial) == 3072
+        assert sum(bill for t in trial for _, bill, _, _ in t.values()) == 11136
+        four_bills(trial, [0]*36)
+        next_zero(trial, [0]*36, add, mul, scale, zero, one, p)
+    print("Both #334 clocks: first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
 
 
 if __name__ == "__main__":
@@ -2573,9 +2628,10 @@ if __name__ == "__main__":
     print("Paid sites: disjoint dependence gives equal increments, one joint bit realizes the pooled discount")
     print("M1: equal local inventories can cost 7 or 8; statistical independence fixes one coupling only")
     print("Next medium zero: raw null ratios (1,p) or (1,1), original preparation gives p^6 for both")
+    print("Joined Cost-Info before normalization: independent increments on the active return")
     import sys
     if "--clock" in sys.argv[1:]:
-        clock_comparison()
+        clock_comparison(ring)
         clock_writer_comparison()
         second_lap_check()
         clock_scale_derivative()
