@@ -1,39 +1,48 @@
-# Passport — PMNS neutrino mixing angles (seam-topology rule)
+# PMNS angles from the proposed golden corrections
 
-**Claim ids:** `D0-PMNS-SEAM-TOPOLOGY-001` (rule THE / numbers CHK), `D0-PMNS-DELTACP-PI0-001` (HYP),
-`D0-XI5-CROSS-SECTOR-001` (COR). **Cert:** `04_CERTIFICATES/vp_pmns_seam_topology.py`.
+**The three formulas do not all fall inside the quoted one-sigma intervals.**
+All three lie inside each of the four sets of individual three-sigma ranges below. These are marginal comparisons. No joint likelihood or statistical preference for this family follows.
 
-## The rule
+## Formulas and source of the earlier discrepancy
 
-One closure-holonomy rule projected onto the three channels of the kernel `30 = 8⊕10⊕12`: the **degree of
-δ₀** in an angle correction = the seam-cycle topology, `bare/open/closed → δ₀^{0,1,2}` (δ₀ = ½φ⁻³, forced).
+Write $s_{ij}=\sin^2\theta_{ij}$ and $\delta_0=(\sqrt5-2)/2$.
+The model in Book 04 §04.5.5 gives
 
-## σ-table vs pinned data
+| Quantity | Formula | Value |
+|---|---|---:|
+| $s_{12}$ | $1/3-2\delta_0^2$ | 0.30546929 |
+| $s_{13}$ | $\varphi^{-5}/4$ | 0.02254249 |
+| $s_{23}$ | $1/2+\delta_0/2$ | 0.55901699 |
 
-| Observable | D0 formula | D0 value | data (source) | σ |
-|---|---|---|---|---|
-| sin²θ₁₃ | φ⁻⁵/4 (bare, δ₀⁰) | 0.02254 | 0.02195 ± 0.0007 (NuFIT-6.0) | 0.85 |
-| sin²θ₂₃ | 1/2 + δ₀/2 (open, δ₀¹) | 0.55902 | 0.561 ± 0.020 (NuFIT-6.0) | 0.10 |
-| sin²θ₁₂ | 1/3 − 2δ₀² (closed, δ₀²) | 0.30547 | 0.3092 ± 0.0087 (JUNO-2026) | 0.43 |
-| δ_CP | ≈ π₀ ≈ π (HYP) | ~π | NuFIT-6.0 NO band | (prediction) |
+The historical check divided the last two residuals by 0.0007 and 0.020. Those project tolerances gave ratios of 0.85 and 0.10. At the same central values, [NuFIT 6.0, Table 1](https://arxiv.org/pdf/2410.05380#page=8) gives $s_{13}=0.02195^{+0.00054}_{-0.00058}$ and $s_{23}=0.561^{+0.012}_{-0.015}$. The reactor value lies above 0.02249. Its displacement divided by the quoted upper error is 1.097.
 
-All three angles land **< 1σ**. Data: NuFIT-6.0 (JHEP 12(2024)216, arXiv:2410.05380, normal ordering);
-JUNO-2026 (first solar-sector reactor result, Nature 2026).
+## Comparisons at fixed normal ordering
 
-## Pre-registered windows
-- `sin²θ₁₂ ∈ [0.300, 0.311]` — **passed** by JUNO-2026 (0.3092 ± 0.0087).
-- `δ_CP ≈ π` (CP near-conservation) — a normal-ordering prediction to confront with future δ_CP precision.
-- JUNO-2026 excluded tri-bimaximal / golden-A / golden-B at 2.8–4.2σ, while the δ₀-family held at 0.43σ.
+Use the published boundaries directly. The two selections in each release differ in their treatment of atmospheric data. SK denotes Super-Kamiokande.
 
-## Discriminating test (in the cert, must FAIL)
-Permuting the δ₀ degrees breaks the fits: `sin²θ₁₂` forced to degree-1 → **24.4σ** off JUNO; `sin²θ₂₃`
-forced to degree-2 → **2.7σ** off NuFIT. Correct degrees: all three < 1σ.
+| Source and selection | Outside the quoted 1σ interval | Published 1σ interval for that quantity | Published 3σ range |
+|---|---|---|---|
+| [6.0, IC19 without SK](https://www.nu-fit.org/sites/default/files/v60.tbl-parameters.pdf) | $s_{13}$ | 0.02137–0.02249 | 0.02023–0.02376 |
+| [6.0, IC24 with SK](https://www.nu-fit.org/sites/default/files/v60.tbl-parameters.pdf) | $s_{23}$ | 0.457–0.487 | 0.435–0.585 |
+| [6.1, IC23 without SK](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf) | $s_{23}$ | 0.456–0.487 | 0.432–0.587 |
+| [6.1, IC24 with SK](https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf) | $s_{23}$ | 0.456–0.487 | 0.435–0.584 |
 
-## Honest bounds
-- The degree↔topology **rule** is the THE content (directional structure machine-checked in
-  `D0.Matter.PMNSSeamTopology`: θ₁₃>0, θ₂₃>1/2, θ₁₂<1/3); the **numeric values** are CHK (this passport).
-- `δ_CP ≈ π₀` is **HYP** (a prediction), not derived.
-- `θ₁₃` carries the shared seam `ξ₅ = φ⁻⁵` (depth-5 geometry common with α — `D0-XI5-CROSS-SECTOR-001`, COR).
-- The cone-angle `2π₀` micro-derivation is now **machine-checked** (`π₀=(6/5)φ²` *forced* by the δ₀-closure
-  balance, `D0.Geometry.pi0_forced_by_closure_balance`); only the deeper closure-ratio origin (`§04.6.π.4`)
-  remains a narrower named residual.
+[NuFIT 6.1](https://www.nu-fit.org/node/309) reports intervals relative to a local minimum for each ordering. A single error width around one minimum cannot be extrapolated to infer an exclusion across octants.
+
+The project window for $s_{12}$ is 0.300–0.311. The [first JUNO result](https://arxiv.org/abs/2511.14593) gives $0.3092\pm0.0087$ and the [updated JUNO analysis](https://arxiv.org/abs/2609.37895v2) gives $0.3036\pm0.0064$. The absolute differences from the model are 0.43 and 0.29 in units of the corresponding errors. Do not count successive analyses or overlapping data sets as independent confirmations.
+
+## What would distinguish the rule?
+
+Changing only the solar exponent to one gives $1/3-2\delta_0\simeq0.0973$. Allowing the coefficient to change too gives $1/3-\delta_0/4\simeq0.30382$, also inside both JUNO intervals. Thus the data test a specified pair of exponent and coefficient. A physical derivation must fix both independently.
+
+The [finite sign theorem](../03_FORMALIZATION/D0/Matter/PMNSSeamTopology.lean) checks the chosen signs. The common factor $\xi_5=\varphi^{-5}$ is recorded in `D0-XI5-CROSS-SECTOR-001`. The phase conjecture $\delta_{\rm CP}\simeq\pi_0$ remains `D0-PMNS-DELTACP-PI0-001`.
+
+## Replay
+
+The first two checks support `D0-PMNS-DELTA0-NUFIT-001`. The third reproduces the historical tolerances and tests the stronger reading in `D0-PMNS-SEAM-TOPOLOGY-001`.
+
+```sh
+python3 -B 04_CERTIFICATES/vp_pmns_delta0_nufit.py
+python3 -B 04_CERTIFICATES/vp_pmns_baseline_correction.py
+python3 -B 04_CERTIFICATES/vp_pmns_seam_topology.py
+```

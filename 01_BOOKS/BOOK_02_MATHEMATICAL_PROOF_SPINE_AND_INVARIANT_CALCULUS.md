@@ -869,7 +869,7 @@ The bulk gate shift is
 \lambda_{N\text{-core}}=2640+\Delta_1+\Delta_2+\Delta_{bulk}\simeq2640.79859012885.
 ```
 
-**Precision.** The proton check uses `2640.7985901288725` as a supplied value. It agrees with the sum within `2×10⁻¹¹`. The exact rational check of the terminal subtraction below does not derive these corrections or the mass scale.
+**Precision.** The proton check compares this sum with the archived `2640.7985901288725`. They agree within `2×10⁻¹¹`. The exact rational check of the terminal subtraction below does not derive these corrections or the mass scale.
 
 ### 02.11.2 Terminal-destructive readout and the 306 action-cost theorem
 
@@ -1047,7 +1047,7 @@ The proposed topological value is
 \alpha_{top}^{-1}={359\over\varphi^2}-\varphi^{-5}\simeq137.035628095.
 ```
 
-##### 02.13.h Seam closure holonomy (the Closure-Holonomy Law) [^b02-alpha-hol]
+##### 02.13.h Seam closure holonomy (the Closure-Holonomy Law)
 
 The proposed correction to the inverse coupling is
 

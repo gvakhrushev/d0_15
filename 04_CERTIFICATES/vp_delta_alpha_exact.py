@@ -16,7 +16,7 @@ WHAT IS PROVED (exact, able to FAIL):
     α_alg⁻¹ = 159739/5 − (294902/15)·φ
     Δ_α = α_top⁻¹ − α_alg⁻¹ = −156109/5 + (289442/15)·φ   (|Δ_α| ≈ 4.1522e-4)
   * Δ_α ≠ 0 — the φ-coefficient 289442/15 ≠ 0, and φ is irrational, so Δ_α ∉ ℚ, in
-    particular Δ_α ≠ 0 (this is M1's "no hidden identity Δ_α=0" forced, now exact).
+    particular Δ_α ≠ 0 by irrationality.
   * |Δ_α| < φ⁻¹⁶ = 1597 − 987·φ ≈ 4.5310e-4 — an EXACT Q(φ) inequality (was a numeric CHK).
 
 HONESTY BOUNDARY (printed, not hidden):
@@ -33,18 +33,10 @@ from __future__ import annotations
 import sys
 from fractions import Fraction as F
 
-from golden_arithmetic import mul, positive, powphi
+from golden_arithmetic import mul, positive, powphi, value as val
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
-
-ROOT5 = 5.0 ** 0.5
-PHI = (1.0 + ROOT5) / 2.0
-
-
-def val(x):
-    return float(x[0]) + float(x[1]) * PHI
-
 
 def main() -> int:
     print("=== D0-DELTA-ALPHA-EXACT-001  gluing anomaly Δ_α as an exact Q(φ) element ===")

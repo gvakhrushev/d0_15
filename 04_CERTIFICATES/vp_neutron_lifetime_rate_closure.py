@@ -1,36 +1,25 @@
 #!/usr/bin/env python3
-"""D0-NEUTRON-002 — neutron lifetime beta/archive unlock-rate closure (can-FAIL).
-
-tau_n is built from the closed D0 primitives (lambda_p, lambda_n, Lambda_act, delta0, q_mass,
-the electron full-cycle rest slot 1/38); the measured neutron lifetime is a benchmark, not an
-input. Rewritten from a print-stub (hardcoded PASS) to assert the structural chain + the
-benchmark agreement, so it can FAIL.
-
-  beta window:   epsilon_beta = sqrt(lambda_n) - sqrt(lambda_p) - 1/38
-  rate:          Gamma_n * tau0 = epsilon_beta^5 * delta0^19 * q_mass^14,   q_mass = 1/(1+delta0^3)
-  lifetime:      tau_n = tau0 / (Gamma_n * tau0)
-"""
-from __future__ import annotations
+"""D0-NEUTRON-002. Test the proposed beta law on the same proton and clock."""
 
 import math
-import sys
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
+from vp_proton_terminal_destructive_readout import nucleon_inputs, terminal
 
-phi = (1 + math.sqrt(5)) / 2
-delta0 = (math.sqrt(5) - 2) / 2
-LAMBDA_P = 2334.7985901288725
-LAMBDA_N = 2341.241179437959
-LAMBDA_ACT_MEV = 19.417960126286623
-TAU0_S = 2.129815732459607e-22
-TAU_N_REF_S = 878.4               # CODATA-class benchmark (s), not input
-WEAK_UNLOCK_DEPTH = 19
+if not __debug__:
+    raise RuntimeError("Run this certificate with assertions enabled")
+
+CORE, delta0, LAMBDA_ACT_MEV = nucleon_inputs()
+LAMBDA_P = CORE - float(terminal(13))
+LAMBDA_N = LAMBDA_P + 2 * math.sqrt(10) + delta0
+TAU0_S = (6.62607015e-34 / 1.602176634e-13) / LAMBDA_ACT_MEV
+TAU_N_REF_S = 878.4  # frozen comparison in seconds
+WEAK_UNLOCK_DEPTH = 2 * 10 - 1
 TERMINAL_SLOT = 14
 
 
 def main() -> int:
-    print("=== D0-NEUTRON-002  neutron lifetime beta/archive unlock rate ===")
+    assert abs(LAMBDA_N - 2341.241179437959) < 2e-11
+    assert abs(TAU0_S - 2.129815732459607e-22) < 1e-35
     rest_slot = 1.0 / 38
     q_mass = 1.0 / (1 + delta0 ** 3)
 
@@ -51,7 +40,7 @@ def main() -> int:
     tau_wrong = TAU0_S / (eps ** 5 * delta0 ** 18 * q_mass ** TERMINAL_SLOT)
     assert abs(tau_wrong / TAU_N_REF_S - 1) > 0.5, "control: delta0^18 depth must miss the lifetime"
     print("FAIL_WRONG_UNLOCK_DEPTH_18_MISSES_THE_LIFETIME")
-    print("HONEST_NEUTRON_LIFETIME_IS_A_BENCHMARK_NOT_AN_INPUT_DOWNSTREAM_OF_CLOSED_PRIMITIVES")
+    print("The chosen transition law, exponents and calibration are inputs.")
     print("PASS_NEUTRON_LIFETIME_BETA_ARCHIVE_UNLOCK_RATE")
     return 0
 

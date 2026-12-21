@@ -1,4 +1,3 @@
-label,A,Z,N,neutron_excess,p_f7_2,n_f7_2,same_shell_contact
-Ca-40,40,20,20,0,0,0,0.0
-Ca-48,48,20,28,8,0,8,0.0
-Fe-54,54,26,28,2,6,8,6.0
+comparison,d0_shell_contact_increment,a_only_delta,neutron_excess_delta,observed_integral_ratio,observed_integral_error,observed_bin_weighted_mean,observed_bin_weighted_error
+Ca48/Ca40,0.0,8,8,1.097,0.028,1.0927013557,0.0175662056
+Fe54/Ca48,6.0,6,-6,1.493,0.039,1.4740987738,0.0263050392

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""D0-YUKAWA-SHELL-OVERLAP-MATRIX-001 (OPERATOR-SCAFFOLD) - rank-3 shell-overlap tensor.
+"""D0-YUKAWA-SHELL-OVERLAP-MATRIX-001 (OPERATOR-SCAFFOLD) - three-shell matrix of rank two.
 
 Front P3. The three radial shells (V9, V11, V13) of the Torus-Core13 finite geometry
-(D0-TORUS-CORE13-GEOMETRY-001, shellSpace.d = 3) carry a symmetric rank-3 overlap tensor
+(D0-TORUS-CORE13-GEOMETRY-001, shellSpace.d = 3) carry a symmetric rank-two overlap matrix
 
     M = [[0, 1, 0],
          [1, 0, 1],
@@ -20,7 +20,7 @@ D0-HIGGS-SCALAR-PROJECTOR-CONSTRUCTIVE-001 is REUSED as-is (the overlap tensor a
 they commute as a tensor product I_2 (x) M, so no new mass anchor and no broken gauge section).
 
 NEGATIVE CONTROLS (reachable FAIL_):
- (a) a rank-1 / diagonal overlap (identity, or all-zero off-diagonal) is REJECTED - no shell mixing.
+ (a) a diagonal overlap (identity, or all-zero off-diagonal) is REJECTED - no shell mixing.
  (b) a VEV = 246 GeV imported as a matrix entry is REJECTED (the overlap is integer Q scene data,
      not an SI electroweak scale).
  (c) a PDG-mass-tuned off-diagonal entry is REJECTED (overlap entries are forced shell-adjacency
@@ -50,7 +50,7 @@ SHELLS = ("V9", "V11", "V13")
 
 
 def shell_overlap():
-    """The rank-3 shell-overlap tensor over Q (D0.Matter.yukawaShellOverlap)."""
+    """The three-shell matrix of rank two over Q (D0.Matter.yukawaShellOverlap)."""
     return [
         [F(0), F(1), F(0)],
         [F(1), F(0), F(1)],
@@ -91,7 +91,7 @@ def charpoly_coeffs_3x3(M):
 
 
 def main() -> int:
-    print("=== D0-YUKAWA-SHELL-OVERLAP-MATRIX-001  rank-3 shell-overlap tensor (OPERATOR-SCAFFOLD) ===")
+    print("=== D0-YUKAWA-SHELL-OVERLAP-MATRIX-001  three-shell matrix of rank two (OPERATOR-SCAFFOLD) ===")
     print("STRUCTURE_FIXED_BEFORE_NUMBER: the three radial shells (V9,V11,V13) and their ADJACENCY "
           "(V9-V11, V11-V13 couple; V9-V13 do not) are fixed by the Torus-Core13 finite geometry "
           "(shellSpace.d=3) BEFORE any numeric entry; entries are integer adjacency flags over Q, not masses")
@@ -132,12 +132,12 @@ def main() -> int:
     print("PASS_CORE_ANCHORS_PRESENT  D0-TORUS-CORE13-GEOMETRY-001 + "
           "D0-HIGGS-SCALAR-PROJECTOR-CONSTRUCTIVE-001 both CORE-FORMALIZED (CORE reused, not re-derived)")
 
-    # ---- negative control (a): diagonal / rank-1 overlap rejected (no mixing) -----------
+    # ---- negative control (a): diagonal overlap rejected (no mixing) -----------
     identity3 = [[F(1) if i == j else F(0) for j in range(3)] for i in range(3)]
     zero_offdiag = [[F(2) if i == j else F(0) for j in range(3)] for i in range(3)]
     assert is_diagonal(identity3) and is_diagonal(zero_offdiag), "controls must be diagonal"
     assert identity3 != M and zero_offdiag != M, "a diagonal overlap must differ from the mixing tensor"
-    print("FAIL_DIAGONAL_OVERLAP_CAUGHT  a diagonal/rank-deficient overlap (identity, all-zero off-diag) "
+    print("FAIL_DIAGONAL_OVERLAP_CAUGHT  a diagonal overlap (identity, all-zero off-diag) "
           "is REJECTED -- it encodes NO shell mixing, contradicting the V9-V11-V13 adjacency")
 
     # ---- negative control (b): VEV = 246 GeV imported as an entry rejected ---------------
@@ -163,6 +163,9 @@ def main() -> int:
     c2, c1, c0 = charpoly_coeffs_3x3(M)
     # det(xI - M) = x^3 + c2 x^2 + c1 x + c0 ; for this M: x^3 - 2x = x(x^2-2) -> {0, +sqrt2, -sqrt2}
     assert (c2, c1, c0) == (F(0), F(-2), F(0)), f"charpoly must be x^3 - 2x: {(c2, c1, c0)}"
+    # Repeated outer rows give rank <= 2. The leading minor gives rank >= 2.
+    assert M[0] == M[2] and M[0][0]*M[1][1] - M[0][1]*M[1][0] == -1
+    print("PASS_MATRIX_RANK_TWO on a three-dimensional shell space")
     print(f"PASS_CHARPOLY_EXACT  det(xI - M) = x^3 + ({c2})x^2 + ({c1})x + ({c0}) = x(x^2 - 2) over Q "
           "(eigenvalues {0, +sqrt2, -sqrt2}; computed exactly, NOT from any mass)")
 

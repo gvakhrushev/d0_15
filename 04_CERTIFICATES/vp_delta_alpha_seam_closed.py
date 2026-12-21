@@ -14,20 +14,13 @@ The rational sign checks below also prove the strict bounds on its magnitude.
 import sys
 from fractions import Fraction as F
 
-from golden_arithmetic import positive, powphi
+from golden_arithmetic import positive, powphi, value as val
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-PHI = (1.0 + 5.0 ** 0.5) / 2.0
-
-
 def sub(x, y):
     return (x[0] - y[0], x[1] - y[1])
-
-
-def val(x):
-    return float(x[0]) + float(x[1]) * PHI
 
 
 def main() -> int:

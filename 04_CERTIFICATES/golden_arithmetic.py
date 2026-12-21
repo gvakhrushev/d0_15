@@ -34,3 +34,13 @@ def surd_pos(p, q) -> bool:                    # is p + q√5 > 0 ?  (exact, no 
 def positive(x):
     """Strict sign test using only rational arithmetic."""
     return surd_pos(*to_surd(x))
+
+
+def value(x):
+    """Approximate a + b*phi. For opposite signs divide the exact norm by the conjugate."""
+    a, b = x
+    phi = (1 + 5**0.5) / 2
+    if a * b < 0:
+        norm = a*a + a*b - b*b
+        return float(norm) / (float(a) - float(b) / phi)
+    return float(a) + float(b) * phi

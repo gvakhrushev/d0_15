@@ -166,7 +166,10 @@ def main() -> int:
 
     # ---- Lucas control impedance I_n = L_n/(9n) cross-check (convergent route) -------
     from fractions import Fraction as F
-    I = {n_: F(lucas(n_), 9 * n_) for n_ in (13, 14, 15, 16, 17)}
+    I = {n_: F(lucas(n_), 9 * n_) for n_ in range(1, 18)}
+    # Book 04 §04.4.1 distinguishes a budget of 9n from a threshold ten times larger.
+    assert next(n for n, ratio in I.items() if ratio > 1) == 10
+    assert next(n for n, ratio in I.items() if ratio > 10) == 15
     assert lucas(13) == 521 and lucas(15) == 1364, "Lucas anchors"
     # impedance climbs monotonically through and past the ladder top (control budget)
     vals = [I[k] for k in (13, 14, 15, 16, 17)]

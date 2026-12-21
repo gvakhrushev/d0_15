@@ -2152,7 +2152,7 @@ The off-diagonal blocks consist entirely of ones. See §01.8 for the separate ro
 
 ### Carrier invariants and honest spectrum
 
-The forced graph has fixed finite invariants [^b01-49]:
+For the selected graph the following finite invariants follow directly [^b01-49].
 
 - Vertices `|V|=33`; edges `9·11 + 9·13 + 11·13 = 359` (prime); triangles `9·11·13 = 1287`.
 - **Adjacency rank = 3, nullity = 30.** The three nonzero blocks collapse `A` onto a rank-3 image; the remaining 30 directions lie in the kernel.
