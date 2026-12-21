@@ -1,4 +1,4 @@
-"""Finite checks for §§29–41, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–42, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -708,6 +708,126 @@ def exact_word_sign():
     print("Exact G, X, CX: no variable sign on exact columns, two affine writers")
 
 
+def occupied_writer():
+    # Z[a] in the ordered basis 1,a,a^2,a^3. Reduce only the final residue.
+    z = (0, 0, 0, 0)
+    one, a, p = (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0)
+    def add(*xs):
+        return tuple(map(sum, zip(*xs)))
+
+    def times(k, x):
+        return tuple(k*v for v in x)
+
+    def mul(x, y):
+        t = [0]*7
+        for i, u in enumerate(x):
+            for j, v in enumerate(y):
+                t[i+j] += u*v
+        for i in (6, 5, 4):
+            t[i-4] += t[i]
+            t[i-2] -= t[i]
+        return tuple(t[:4])
+
+    def matrix(f):
+        return [[f(i, j) for j in BITS] for i in BITS]
+
+    def dot(A, B):
+        return matrix(lambda i, j: add(*(mul(A[i][k], B[k][j]) for k in BITS)))
+
+    def tr(A):
+        return add(*(A[i][i] for i in BITS))
+
+    def perm(t):
+        return matrix(lambda i, j: one if i == t[j] else z)
+
+    I, S, F = map(perm, ((0, 1, 2, 3), (0, 2, 1, 3), (3, 2, 1, 0)))
+    Gt = ((a, p), (times(-1, p), a))
+    B = matrix(lambda i, j: mul(Gt[i//2][j//2], Gt[i%2][j%2]))
+
+    def turn(i):
+        T = perm(BITS)
+        T[i][i] = T[3][3] = add(times(2, p), times(-1, one))
+        T[3][i] = times(2, mul(a, p))
+        T[i][3] = times(-1, T[3][i])
+        return T
+
+    def gain(A, O):
+        U = dot(A, dot(O, B))
+        return add(mul(p, tr(U)), mul(mul(p, p), tr(dot(F, U))))
+
+    # For the two possible off-diagonal edges, orthogonality selects the
+    # diagonal of (O-I)/2 uniquely from 0 and p-1. Check both orientations.
+    for x, y in product(range(2), repeat=2):
+        O = dot(turn(1) if x else I, turn(2) if y else I)
+        for i, d in enumerate((0, x, y, x+y)):
+            diag = [v for v in (z, add(p, times(-1, one)))
+                    if all(k % 2 == 0 for k in add(v, mul(v, v), times(d, one)))]
+            assert len(diag) == 1
+            assert all(k % 4 == 0 for k in add(O[i][i], times(-1, one), times(-2, diag[0])))
+        for A, residue in ((I, times(4, one if x*y else add(one, p))),
+                           (S, times(2, p) if x != y else times(6, one))):
+            g = gain(A, O)
+            assert all((u-v) % 8 == 0 for u, v in zip(g, residue))
+            assert any(u % 8 for u in g)
+    # Transverse rotation G^-4 on 01,11 fixes the honest 00. Its gain is negative.
+    C = perm((0, 3, 2, 1))
+    R = matrix(lambda i, j: Gt[i//2][j//2] if i%2 == j%2 else z)
+    inv2 = dot(R, R)
+    plus2 = list(zip(*inv2))
+    plain = dot(plus2, dot(C, dot(C, inv2)))
+    other = dot(C, dot(plus2, dot(C, inv2)))
+    assert plain == I and all(other[i][0] == plain[i][0] for i in BITS)
+    assert gain(I, plain) == (4, 0, -4, 0)
+    assert gain(I, other) == (116, 0, -188, 0)
+    # 116/188 < p and, on the stated window, the relative tail is below 1/1000.
+    from fractions import Fraction as Q
+    r = Q(116, 188)
+    assert r*r + r < 1 and 8192000*Q(9, 22*8)**8 < Q(1, 1000)
+    print("Occupied writer: all integral residues nonzero, opposite slopes at equal duration")
+
+
+def clock_writer_comparison():
+    """Check both equal-length middle words against the old 33-mode heat code."""
+    from pathlib import Path
+    from runpy import run_path
+    import math
+    import numpy as np
+
+    root = Path(__file__).resolve().parents[2]
+    src = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups"
+    t = run_path(str(src / "2026-12-18/check_gr_execution.py"))
+    dot, p, a, beta, theta = (t[k] for k in ("product", "p", "a", "BETA", "ALPHA"))
+    coef, _, _ = t["thermal_coefficients"]()
+    eps, L = 1.e-20, 44
+    q = 0.7 + eps*1j
+    W0, _, N = t["second_word"](q)
+    G, X = np.array([[a, -p], [p, a]]), np.eye(2)[::-1]
+    C = np.eye(4)[:, (0, 3, 2, 1)]
+    R = np.kron(G, np.eye(2))
+    J = np.kron(np.eye(8), np.kron([a, p], [a, p])[:, None])
+    initial = np.kron(G.T, G.T)
+    F = np.kron(X, X)
+    slopes = []
+    for crossed in (False, True):
+        ops = [np.kron(X, np.eye(2)), R, R, np.kron(X, np.eye(2)), C]
+        ops.extend([R, R, C] if crossed else [C, R, R])
+        B = dot(*reversed(ops), initial)
+        wire = np.kron(np.diag([1.]*4+[0.]*4), dot(F, B))
+        wire += np.kron(np.diag([0.]*4+[1.]*4), B)
+        W = dot(wire, np.kron(N, np.eye(4)))
+        if not crossed:
+            np.testing.assert_allclose(W, W0, atol=1.e-14)
+        np.testing.assert_allclose(dot(W, J), dot(W0, J), atol=1.e-14)
+        g = (116-188*p) if crossed else 4*p*p
+        assert abs(np.trace(W).imag/eps-16*(2*q.real-1)*g) < 2.e-13
+        Z = (359+2*coef[0])*2*L*len(W)
+        Z += 8*L*coef[L]*math.cos(L*theta)*np.trace(W)
+        slopes.append(float(np.log(Z).imag/(eps*beta)))
+    ratio = slopes[1]/slopes[0]
+    assert ratio < 0 and abs(ratio-(116-188*p)/(4*p*p)) < 2.e-13
+    print("Same blank and L=44, two full clock slopes through degree 72:", slopes)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -726,6 +846,8 @@ if __name__ == "__main__":
     near_record()
     two_tapes()
     exact_word_sign()
+    occupied_writer()
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
+        clock_writer_comparison()
