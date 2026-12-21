@@ -971,7 +971,7 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "dsigma_role_cycle_carrier_canonical_nogo",
       leanStatus := "LEAN_PROVED", releaseStatus := "NO-GO", status := ClaimStatus.leanNoGoProved },
     { claimId := "D0-HIGGS-RETURN-QUOTIENT-ACTION-OWNER-001", moduleName := "D0.Matter.HiggsReturnQuotientAction",
-      theoremName := "higgs_return_quotient_action_owner",
+      theoremName := "higgs_return_quotient_action_owner;return_action_order_exactly_30",
       leanStatus := "LEAN_PROVED", releaseStatus := "CERT-CLOSED", status := ClaimStatus.leanFactProved },
     { claimId := "D0-HIGGS-PHASON-ORBIT-TRIVIAL-NOGO-001", moduleName := "D0.Matter.HiggsPhasonOrbitNoGo",
       theoremName := "higgs_phason_orbit_trivial_nogo",

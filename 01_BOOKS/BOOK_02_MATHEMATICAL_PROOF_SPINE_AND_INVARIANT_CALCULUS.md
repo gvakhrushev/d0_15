@@ -1096,30 +1096,30 @@ This number is negative. Its magnitude satisfies
 \varepsilon^2=\varphi^{-16}\approx 4.53104\cdot10^{-4}.
 ```
 
-Reduction with `φ²=φ+1` gives exact coordinates
-
-```math
+In the basis $(1,\varphi)$ one has
+$$
 \alpha_{top}^{-1}=726-364\varphi,\qquad
 \alpha_{alg}^{-1}=\tfrac{159739}{5}-\tfrac{294902}{15}\varphi,\qquad
-\Delta_\alpha=-\tfrac{156109}{5}+\tfrac{289442}{15}\varphi ,
-```
+\Delta_\alpha=-\tfrac{156109}{5}+\tfrac{289442}{15}\varphi .
+$$
 
-The nonzero coefficient of `φ` excludes equality. `vp_delta_alpha_exact.py` verifies the sign and bound by comparing rational multiples of `√5`. In particular `φ⁻¹⁶=1597−987φ`.
+The nonzero coefficient of $\varphi$ excludes equality. `vp_delta_alpha_exact.py` checks the sign and the bound using $\varphi^{-16}=1597-987\varphi$. With $u=\varphi^{-3}=2\delta_0$ the [polynomial](../03_FORMALIZATION/D0/Spectral/DeltaAlphaMoment.lean) is
+$$
+\alpha_{alg}^{-1}=\mu_2u^2+\mu_1u,\qquad \mu_2=2^{11}\pi_0/\varphi^2=12288/5,\qquad \mu_1=1/3,\qquad \mu_0=0.
+$$
 
-Substituting `δ₀=φ⁻³/2` expresses the second value as a polynomial in `u=φ⁻³` (`D0-DELTA-ALPHA-MOMENT-001`),
+**What is counted?** A rank-one return in dimension three has normalized trace $1/3$. The whole block gives one (`D0-ALPHA-MU1-RANKTRACE-001`, `vp_alpha_mu1_rank_trace.py`). Starting at the empty record, the ability to toggle each of eleven bits independently reaches every subset.
+Counting each once at weight $6/5$ gives $\mu_2$. Permutations alone also preserve the even subsets, whose trace is $6144/5$ (`D0-ALPHA-MU2-FULL-LEDGER-001`, `vp_alpha_mu2_full_ledger.py`, `vp_cvft_clifford_fock_capacity.py`). The physical preparation, trace and weight require justification.
 
-```math
-\alpha_{alg}^{-1}=\mu_2\,u^{2}+\mu_1\,u,\qquad u=\varphi^{-3},\qquad
-\mu_2={2^{11}\pi_0\over\varphi^{2}}={12288\over5},\qquad \mu_1={1\over3},\qquad \mu_0=0,
-```
+**Can these be successive moments?** A Schur expansion $A+\sum_{k\ge0}z^{-k-1}BD^kC$ gives the powers (`D0-GENERATIVE-DYNAMICS-001`). For $B=C^*$ and $D=D^*$ the first three traces are $\|C\|_F^2$, $\langle C,DC\rangle_F$ and $\|DC\|_F^2$. Exact truncation after the second requires the third to vanish. That would also kill the second.
 
-[DeltaAlphaMoment](../03_FORMALIZATION/D0/Spectral/DeltaAlphaMoment.lean) and `vp_delta_alpha_pi0_moment.py` check the polynomial. A Schur expansion `A+Σ z^{−k−1} BD^k C` has compatible powers (`D0-GENERATIVE-DYNAMICS-001`). To identify coefficients one must construct the blocks and trace and control higher terms.
+Even without truncation, $|M_2|\le\|D\|M_1$. On the line graph a row for edge $ij$ has sum $d_i+d_j-2\le44$. Symmetry bounds the operator norm and every orthogonal compression by 44. The required ratio $\mu_2/\mu_1=36864/5$ is impossible with one common trace scale (`D0-ALPHA-SEAM-REALIZATION-NOGO-001`, `vp_alpha_edge_moment_witness.py`). A directed operator or different normalizations would need their own calculation.
 
-**Candidate counts.** A rank-one projection on a three-dimensional space has normalized trace $1/3$ (`D0-ALPHA-MU1-RANKTRACE-001`, `vp_alpha_mu1_rank_trace.py`). All subsets of eleven labels give $2^{11}$ states (`D0-ALPHA-MU2-FULL-LEDGER-001`, `vp_cvft_clifford_fock_capacity.py`). To use a [trace theorem](https://arxiv.org/abs/1210.3423) one needs an actual operator, its summability class and the residue normalization. The count alone fixes none of these (`D0-DIXMIER-RESIDUE-OWNER-001`, `ASSUMP-DIXMIER-TRACE`).
+`D0-DELTA-ALPHA-MOMENT-001` and `vp_delta_alpha_pi0_moment.py` verify the polynomial. For a [trace theorem](https://arxiv.org/abs/1210.3423) supply the operator, its summability class and the residue normalization (`D0-DIXMIER-RESIDUE-OWNER-001`, `ASSUMP-DIXMIER-TRACE`).
 
-**Checks [^b02-32].** `D0-ALPHA-ALG-CLOSED-001` and `vp_alpha_alg_closed.py` evaluate the second expression. `D0-DELTA-ALPHA-EXACT-001`, `D0-DELTA-ALPHA-SEAM-CLOSED-001` and `vp_delta_alpha_seam_closed.py` concern the algebraic difference. Its square can enter a hypothesis about a sterile sector. A mass needs an additional scale.
+**Checks [^b02-32].** `D0-ALPHA-ALG-CLOSED-001` and `vp_alpha_alg_closed.py` evaluate the second expression. `D0-DELTA-ALPHA-EXACT-001`, `D0-DELTA-ALPHA-SEAM-CLOSED-001` and `vp_delta_alpha_seam_closed.py` concern the algebraic difference. Its square can enter a sterile-sector hypothesis. A mass needs an additional scale.
 
-**Two residuals.** The identity `ξ₅=φ⁵−11=φ⁻⁵=5φ−8` is exact (`D0-XI5-TORUS-DEFECT-001`). The distance from `α_top⁻¹` to the 2018 benchmark is about `3.71×10⁻⁴`. The algebraic gap above is about `4.15×10⁻⁴`. The `D0-CVFT-F1` obstruction to a residue proportional to `1/log φ` uses `ASSUMP-LINDEMANN-LNPHI` (`D0.Spectral.delta_alpha_residue_route_blocked`).
+**Two residuals.** The identity $\xi_5=\varphi^5-11=\varphi^{-5}=5\varphi-8$ is exact (`D0-XI5-TORUS-DEFECT-001`). The distance from $\alpha_{top}^{-1}$ to the 2018 benchmark is about $3.71\times10^{-4}$. The algebraic gap is about $4.15\times10^{-4}$. The `D0-CVFT-F1` obstruction to a residue proportional to $1/\log\varphi$ uses `ASSUMP-LINDEMANN-LNPHI` (`D0.Spectral.delta_alpha_residue_route_blocked`).
 
 ### 02.13.5 QCD runtime and archive scale
 
