@@ -1,31 +1,62 @@
 #!/usr/bin/env python3
-"""Index literal book references and refresh line links on hand-maintained aliases."""
+"""Index reading sections and literal mentions. Refresh line links on aliases."""
 from __future__ import annotations
 
 import argparse
 import csv
 import io
+import os
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parents[1]
+if __package__:
+    from .book_markdown_audit import HEADING, fenced_lines
+    from .book_ownership_index import load_claims, location
+else:
+    from book_markdown_audit import HEADING, fenced_lines
+    from book_ownership_index import load_claims, location
+
+ROOT = Path(os.environ.get("D0_BOOK_REPO_ROOT", Path(__file__).resolve().parents[1]))
 REGISTRY = ROOT / "02_REGISTRY" / "claims.csv"
 OUTPUT = ROOT / "02_REGISTRY" / "book_claim_coverage.csv"
-FIELDS = ("claim_id", "release_status", "lean_status", "declared_book", "lean_module", "book_mentions")
+FIELDS = ("claim_id", "section", "line", "book_mentions", "declared_book", "primary_book",
+          "related_books", "classification", "release_status", "lean_status", "lean_module")
 
 
 TOKEN = re.compile(r"(?<![A-Z0-9-])D0-[A-Z0-9-]+")
 ALIASES = OUTPUT.with_name("aliases.csv")
 
 
-def book_references(root: Path) -> dict[str, list[tuple[Path, int]]]:
-    """Return the literal ID locations, whether current claims or historical labels."""
-    locations: dict[str, list[tuple[Path, int]]] = {}
+def book_index(root: Path) -> tuple[dict, dict]:
+    """Keep contextual starting points separate from literal ID occurrences."""
+    references, headings, files, sections = {}, {}, set(), set()
     for path in sorted((root / "01_BOOKS").glob("BOOK_*.md")):
-        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        book = path.name[:7]
+        if book in files:
+            raise ValueError(f"duplicate book {book}")
+        files.add(book)
+        lines = path.read_text(encoding="utf-8").splitlines()
+        code, _ = fenced_lines(lines)
+        for number, line in enumerate(lines, 1):
             for label in dict.fromkeys(TOKEN.findall(line)):
-                locations.setdefault(label, []).append((path, number))
-    return locations
+                references.setdefault(label, []).append((path, number))
+            if number in code or not (match := HEADING.match(line)):
+                continue
+            heading = match.group(1)
+            token = heading.partition(" ")[0].rstrip(".")
+            if not re.fullmatch(r"0\d\.[\w.-]+", token):
+                continue
+            section = "§" + token
+            if not book.endswith(token[:2]) or section.casefold() in sections:
+                raise ValueError(f"{path.name}:{number} misplaced or duplicate heading {section}")
+            sections.add(section.casefold())
+            headings[section] = dict(title=re.sub(r"\s*\[\^[\w-]+\]", "", heading), line=number,
+                                     path=f"{path.relative_to(root)}#L{number}")
+    return references, headings
+
+
+def book_references(root: Path) -> dict:
+    return book_index(root)[0]
 
 
 def alias_view(rows, claims, references):
@@ -47,7 +78,7 @@ def alias_view(rows, claims, references):
         yield dict(row, first_reference=f"{path.name}:{line}")
 
 
-def render(claims, references) -> tuple[str, int, int]:
+def render(claims, references, headings) -> tuple[str, int, int]:
     output = io.StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n")
     writer.writeheader()
@@ -57,6 +88,7 @@ def render(claims, references) -> tuple[str, int, int]:
         unmentioned += not mentions
         writer.writerow({
             "claim_id": claim["claim_id"],
+            **location(claim, headings),
             "release_status": claim["release_status"],
             "lean_status": claim["lean_status"],
             "declared_book": claim["book"],
@@ -67,10 +99,9 @@ def render(claims, references) -> tuple[str, int, int]:
 
 
 def render_views(root: Path):
-    references = book_references(root)
-    with (root / REGISTRY.relative_to(ROOT)).open(encoding="utf-8", newline="") as source:
-        rows = list(csv.DictReader(source))
-    content, total, unmentioned = render(rows, references)
+    references, headings = book_index(root)
+    rows = load_claims(root / REGISTRY.relative_to(ROOT))
+    content, total, unmentioned = render(rows, references, headings)
     claims = {row["claim_id"] for row in rows}
     with (root / ALIASES.relative_to(ROOT)).open(encoding="utf-8", newline="") as source:
         aliases = list(csv.DictReader(source))

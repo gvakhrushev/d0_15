@@ -65,6 +65,20 @@ class ClaimLocationsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown claim"):
             route_reviews(path.parent, {"D0-AA"})
 
+    def test_section_is_explicit_and_search_is_exact(self):
+        claims = self.root / "02_REGISTRY/claims.csv"
+        claims.write_text(claims.read_text().replace(",first,", ",§01.2,")
+                          .replace(",second,", ",§01.2a,"))
+        book = self.root / "01_BOOKS/BOOK_01_A.md"
+        book.write_text("## 01.2 First response\n## 01.2a Another response\n")
+        result = self.query("§01.2")
+        self.assertEqual(result["match_count"], 1)
+        row = result["results"][0]
+        self.assertEqual(row["claim_id"], "D0-A")
+        self.assertEqual(row["mentions"], [])
+        self.assertEqual(row["reading"]["path"], "01_BOOKS/BOOK_01_A.md#L1")
+        self.assertEqual(self.query("another response")["results"][0]["claim_id"], "D0-AA")
+
     def test_exact_id_isolated_no_inferred_book_link(self):
         result = self.query("d0-a")
         self.assertEqual(result["match_count"], 1)

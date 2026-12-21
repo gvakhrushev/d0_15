@@ -57,7 +57,7 @@ def graph(root: Path, key: str, depth: int, target: str | None) -> dict:
     for name in (key, target):
         if name is not None and name not in claims:
             raise ValueError(f"unknown claim ID {name!r} in 02_REGISTRY/claims.csv")
-    ownership = _read(reg / "book_ownership_index.csv", "claim_id")
+    ownership = _read(reg / "book_claim_coverage.csv", "claim_id")
     assumptions = _read(reg / "assumptions.csv", "assumption_id")
     ledger = read_relations(reg, claims)
     forward, backward, evidence = defaultdict(set), defaultdict(set), defaultdict(list)
@@ -111,7 +111,12 @@ def graph(root: Path, key: str, depth: int, target: str | None) -> dict:
         declared = [s for s in claim.get("assumption_ids", "").split(";") if s]
         related = [k for k, row in assumptions.items() if row["claim_id"] == name]
         referenced.update(declared + related)
-        nodes[name] = dict(claim, ownership=ownership.get(name),
+        entry = ownership.get(name)
+        if entry:
+            entry = dict(source_book=entry.get("declared_book", claim.get("book")),
+                         primary_book=entry["primary_book"], related_books=entry.get("related_books"),
+                         classification=entry.get("classification"), line=entry.get("line"))
+        nodes[name] = dict(claim, ownership=entry,
                            assumption_ids=declared, related_assumption_ids=related)
     result["nodes"] = nodes
     result["assumptions"] = {k: assumptions[k] for k in sorted(referenced) if k in assumptions}
@@ -122,8 +127,10 @@ def render_graph(data: dict, limit: int) -> str:
     """Keep a requested path intact. Limit each neighborhood independently."""
     def describe(name):
         node = data["nodes"][name]
-        book = (node["ownership"] or {}).get("primary_book") or node.get("book", "")
-        return f"{name}  {book}  {node.get('section', '')}".rstrip()
+        location = node["ownership"] or {}
+        book = location.get("primary_book") or node.get("book", "")
+        line = f"  L{location['line']}" if location.get("line") else ""
+        return f"{name}  {book}  {node.get('section', '')}{line}".rstrip()
 
     key = data["claim"]
     node = data["nodes"][key]

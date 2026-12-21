@@ -26,7 +26,7 @@ class RegistryViewsTest(unittest.TestCase):
 
     def test_read_only_then_refresh_then_check(self):
         views = registry_views.render(self.root)
-        self.assertEqual(len(views), 8)
+        self.assertEqual(len(views), 7)
         # The view collection must exactly reproduce the generators in the repository.
         for path, content in views.items():
             self.assertEqual(content, (ROOT / path.relative_to(self.root)).read_text(encoding="utf-8"))

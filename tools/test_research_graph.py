@@ -26,7 +26,7 @@ class ResearchGraphTests(unittest.TestCase):
         (reg / "assumptions.csv").write_text(
             "assumption_id,claim_id,status\nX,A,EXPLICIT\nY,I,EXPLICIT\nZ,A,EXPLICIT\n",
             encoding="utf-8")
-        (reg / "book_ownership_index.csv").write_text(
+        (reg / "book_claim_coverage.csv").write_text(
             "claim_id,primary_book\nA,BOOK_02\n", encoding="utf-8")
         edges = [dict(claim=a, presupposes=b, evidence=a + b)
                  for a, b in ("BD", "CD", "AC", "AB", "DC", "DE", "EF", "HB", "GA", "IG")]

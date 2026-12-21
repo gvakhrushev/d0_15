@@ -3,7 +3,6 @@ from pathlib import Path
 
 import assumption_review
 import book_claim_coverage
-import book_ownership_index
 import generate_lean_views
 import render_work_status
 
@@ -17,7 +16,6 @@ def render(root: Path) -> dict[Path, str]:
     return {
         registry / "aliases.csv": aliases,
         registry / "book_claim_coverage.csv": coverage,
-        registry / "book_ownership_index.csv": book_ownership_index.render(registry / "claims.csv")[0],
         registry / "assumption_review.csv": assumption_review.render(root)[0],
         lean / "All.lean": generate_lean_views.render_all(registry),
         lean / "TheoremLedger/ClaimMap.lean": generate_lean_views.render_claimmap(registry),

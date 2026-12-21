@@ -6,6 +6,7 @@ whose hypotheses hold in your application.
 
 ```sh
 python3 -B tools/research_find.py --claim D0-M1-UNIVERSALITY-001
+python3 -B tools/research_find.py --claim '§07.31a' --limit 20
 python3 -B tools/research_find.py --claim ASSUMP-HURWITZ-GOLDEN
 python3 -B tools/research_find.py --claim D0-JONES-SLOT-SELECTOR-001
 python3 -B tools/research_find.py --claim 'hodge' --limit 5
@@ -20,7 +21,7 @@ python3 -B tools/research_find.py --graph D0-SCENE-001 --to D0-Q8-DEDEKIND-MINIM
 | Which assumptions travel with it? | [Assumptions](assumptions.csv) · [review](assumption_review.csv) | Compare the IDs declared by the claim with the rows naming it from the other direction. Tags are suggestions for review. Inspect hypotheses even if both lists are empty. |
 | Do two arguments share a premise? | [Route review](forcing_routes.json) | The individual claim view lists linked arguments and counterexamples. Compare the conclusions, then withdraw the shared input. A new selection rule needs justification of its own. |
 | Does a step use a particular input? | [Conceptual links](presupposition_edges.json) | `--graph` traces recorded uses, including conditional ones. It lists comparisons separately. For example the scene counts survive a change of multiplication. Follow the historical line reference to review the original rationale. |
-| Where is it explained? | [Book ownership](book_ownership_index.csv) · [literal mentions](book_claim_coverage.csv) · [older labels](aliases.csv) | A reference to several books leaves primary ownership unresolved. An old label acquires a target only through an explicit mapping. |
+| Where should I start reading? | [Book sections and ID mentions](book_claim_coverage.csv) · [older labels](aliases.csv) | Follow the explicit section and line to the relevant argument. The ID may occur elsewhere or only in the registry. An old label acquires a target only through an explicit mapping. |
 | What can be checked? | [Lean locations](LEAN_REFERENCE_AUDIT.md) · [support modules](formal_support.csv) · [certificate inventory](CERTIFICATE_INVENTORY.md) | Check the quantified statement, exact inputs, execution mode and controls. Code under `04_CERTIFICATES` may also implement a negative example or an open test. |
 | Has the result been applied? | [Research ledger](RESEARCH_LEDGER.md) · [GR assembly](gr_assembly/VIEW.md) | Historical dispositions and conceptual links locate prior work. Positive GR use requires an accepted application on the specified carrier or a proved transport. |
 | Who is doing the work? | [Manifest](../00_WORK/manifest.json) · [open PRs](https://github.com/gvakhrushev/d0_15/pulls) | Some live drafts still have planning rows on main. Files in `frontier/` are topic records. |
@@ -44,8 +45,16 @@ a narrower scope.
 ## Updating the registry
 
 Edit the claim, assumption, book or manually maintained alias target.
+For each claim choose one numbered heading in `section`, for example
+`§07.31a`. Write the books in `book` as `BOOK_07` or `BOOK_03/07`.
+Order in a list carries no priority. The section selects the starting
+point for reading, even if the proof is entirely in code. Metrology and
+Lean metadata keep their labels and have no primary book.
+Use `--claim '§07.31a'` for just that section. Use `--claim ID` to see the
+scope, actual ID occurrences and source locations together.
+
 Run `python3 -B tools/validate_repo.py --refresh` from the repository root and
-review the diff. It updates the book references and ownership index, assumption
+review the diff. It updates the combined book index, assumption
 review, alias line references, Lean import list, Lean claim map, work status
 and the managed section of the root README. Without `--refresh` the same
 command checks for drift without writing. The [GR assembly](gr_assembly/README.md)

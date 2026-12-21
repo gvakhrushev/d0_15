@@ -6,12 +6,12 @@ from pathlib import Path
 
 if __package__:
     from .audit_lean_claim_references import declarations, module_path
-    from .book_claim_coverage import book_references
+    from .book_claim_coverage import book_index
     from .research_graph import _read
     from .frontier_links import topic_rows
 else:
     from audit_lean_claim_references import declarations, module_path
-    from book_claim_coverage import book_references
+    from book_claim_coverage import book_index
     from research_graph import _read
     from frontier_links import topic_rows
 
@@ -49,7 +49,7 @@ def find_claims(root: Path, query: str, limit: int) -> dict:
     aliases = _read(reg / "aliases.csv", "legacy_id")
     assumptions = _read(reg / "assumptions.csv", "assumption_id")
     reviews = route_reviews(reg, records) if (reg / "forcing_routes.json").is_file() else {}
-    refs = book_references(root)
+    refs, headings = book_index(root)
     related = {}
     for key, row in assumptions.items():
         related.setdefault(row["claim_id"], []).append(key)
@@ -78,17 +78,24 @@ def find_claims(root: Path, query: str, limit: int) -> dict:
     exact = needle.upper()
     matches = []
     source_lines = {name: line for line, name in enumerate(records, 2)}
-    if exact in records:
+    if needle.startswith("§"):
+        # No prefix matching. §01.6 and §01.6.1 name different sections.
+        matches = [(0, key) for key, row in records.items() if row["section"].casefold() == needle]
+    elif exact in records:
         matches.append((0, exact))
     elif needle:
+        slug = "-".join(needle.split())
         for name, row in records.items():
             meta = (row["lean_theorem"], row["lean_module"], row["python_cert"],
                     row["assumption_ids"], *related.get(name, ()))
-            if needle in name.casefold():
+            if slug == name.casefold().removeprefix("d0-").rsplit("-", 1)[0]:
+                matches.append((0, name))
+            elif needle in name.casefold() or slug in name.casefold():
                 matches.append((1, name))
             elif any(needle == item.casefold() for value in meta for item in fields(value)):
                 matches.append((2, name))
-            elif any(needle in s.casefold() for s in (*row.values(), *meta)):
+            elif any(needle in s.casefold() for s in (*row.values(), *meta,
+                                                       headings.get(row["section"], {}).get("title", ""))):
                 matches.append((3, name))
 
     index = {}
@@ -109,7 +116,7 @@ def find_claims(root: Path, query: str, limit: int) -> dict:
                 sites.setdefault(term, []).extend(locations(path, term))
         results.append(dict(
             row, source=f"02_REGISTRY/claims.csv#L{source_lines[name]}",
-            mentions=mentions(name), declaration_sites=sites,
+            reading=headings.get(row['section']), mentions=mentions(name), declaration_sites=sites,
             certificates=["04_CERTIFICATES/" + filename for filename in fields(row["python_cert"])],
             declared_assumptions=fields(row["assumption_ids"]),
             related_assumptions=related.get(name, []), route_reviews=reviews.get(name, []),
@@ -156,7 +163,11 @@ def render_claims(data):
         lines.append(f"{data['match_count']} matches, showing {len(results)}. Use --claim ID for details.")
     for row in results:
         lines.append(f"{row['claim_id']}  {row['release_status']}  {row['lean_status']}  {row['source']}")
-        lines.append(f"  {row['book']}  {row['section']}")
+        reading = row["reading"]
+        if reading:
+            lines.append(f"  {reading['title']}  {reading['path']}")
+        else:
+            lines.append(f"  {row['book']}  {row['section']}")
         if data["match_count"] != 1:
             aid = data["query"].strip().upper()
             if aid in row["declared_assumptions"]:

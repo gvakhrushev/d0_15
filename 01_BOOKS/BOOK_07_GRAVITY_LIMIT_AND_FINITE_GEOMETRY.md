@@ -1288,13 +1288,13 @@ and measures $T_{ii}+T_{jj}-2T_{ij}$. On a four-cycle the conserved difference
 $E_{02}-E_{13}$ pairs to zero on all four edges, yet to $4$ on $E_{02}$. The
 [numerical check](../04_CERTIFICATES/vp_archive_variational_field_equation.py) also tests the full basis.
 
-On the four-Role product, edge weights parametrize local tests
-(`D0-ARCHIVE-LOCAL-LAPLACIAN-VARIATION-ISOMORPHISM-001`). For symmetric sources,
-[equality on those tests is equivalent to equality of the scaled edge readings](../02_REGISTRY/research/certificates/a4d_native_edge_source.lean#L113-L135).
-The scalar identities of `D0-ARCHIVE-STRESS-EDGE-READOUT-001` are just one part of this argument.
+On the four-role product edge weights parametrize local tests (`D0-ARCHIVE-LOCAL-LAPLACIAN-VARIATION-ISOMORPHISM-001`). For symmetric sources [agreement on those tests amounts to agreement on scaled edge readings](../02_REGISTRY/research/certificates/a4d_native_edge_source.lean#L113-L135). `D0-ARCHIVE-STRESS-EDGE-READOUT-001` gives the scalar identities. On a cycle of length at least three [a multiple of the Laplacian fails](../02_REGISTRY/research/A4D_NATIVE_EDGE_SOURCE_QUOTIENT.md#L168-L198). It gives $(6\alpha,6\alpha)$ on edges $01,12$ against $(6,0)$.
 
-On a single phase cycle of length at least three, [a scalar multiple of the cycle Laplacian fails](../02_REGISTRY/research/A4D_NATIVE_EDGE_SOURCE_QUOTIENT.md#L168-L198).
-On edges $01,12$ it gives $(6\alpha,6\alpha)$ against $(6,0)$. Which variations does the physical experiment allow?
+### 07.31a What does the first variation leave free?
+
+Even when the allowed tests fix the first response, they can leave the second response undetermined. In the [finite family](../03_FORMALIZATION/D0/Geometry/A4DConstitutiveKernelClassification.lean) $W_\alpha(t)=I+tH+\alpha t^2H^2$ every symmetric $H$ gives $W_\alpha(0)=I$ and $W_\alpha'(0)=H$. For $\alpha>1/4$ the polynomial $1+x+\alpha x^2$ stays positive. Yet $W_\alpha''(0)=2\alpha H^2$ distinguishes the choices whenever $H\ne0$.
+
+Check the actual transport as well. For $Q(t)=I+tG+t^2K/2$ the [second derivative](../03_FORMALIZATION/D0/Geometry/A4DSecondOrderCartanCongruence.lean) of $Q^{-T}Q^{-1}$ at zero is $2(G^T)^2+2G^TG+2G^2-K^T-K$. [Endpoint changes](../03_FORMALIZATION/D0/Geometry/A4DHorizontalDressingSecondJetFreedom.lean) can preserve composition and reversal while leaving the second derivative of the frame free. Using $K=G^2$ assumes an exponential evolution through this order. A physical application must derive the needed variation or show that the remaining freedom disappears in the complete equations.
 
 ## 07.32 The missing mode in the Poisson equation
 

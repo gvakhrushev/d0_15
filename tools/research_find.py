@@ -208,7 +208,7 @@ def main(argv=None, root: Path = ROOT) -> int:
     mode.add_argument("--citations", metavar="LABEL",
                       help="trace GR formulas and linked source equations (use LABEL@line for a paper label)")
     mode.add_argument("--claim", metavar="ID_OR_TEXT",
-                      help="find claims, assumptions, topic labels and source locations")
+                      help="find claims by ID, exact book section (§07.31), text, assumption or topic label")
     mode.add_argument("--graph", metavar="ID", help="look up a claim and its conceptual links")
     mode.add_argument("--imports", metavar="MODULE_OR_ID",
                       help="trace local Lean imports from a module, file or registered claim")
@@ -232,7 +232,7 @@ def main(argv=None, root: Path = ROOT) -> int:
         parser.error("--common requires --citations")
     if args.claim is not None:
         if args.query or args.depth is not None or args.to is not None:
-            parser.error("use --claim with one ID or quoted phrase, --limit and/or --json")
+            parser.error("use --claim with one ID, book section (§07.31) or quoted phrase, --limit and/or --json")
         if __package__:
             from .research_claims import find_claims, render_claims
         else:

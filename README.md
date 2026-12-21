@@ -77,6 +77,7 @@ From the repository root, use one of these independent lookups.
 python3 -B tools/gr_assembly.py firewall
 python3 -B tools/research_find.py --claim D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001
 python3 -B tools/research_find.py --claim 'M1 predicate'
+python3 -B tools/research_find.py --claim '§07.31a' --limit 20
 python3 -B tools/research_find.py Cost-Info --limit 3
 python3 -B tools/research_find.py --citations Ск16 --limit 3
 python3 -B tools/gr_assembly.py why positive_gr
@@ -86,8 +87,9 @@ The [registry guide](02_REGISTRY/CLOSURE_CONTRACT.md) explains how to read
 [claims](02_REGISTRY/claims.csv), [assumptions](02_REGISTRY/assumptions.csv)
 and the [research ledger](02_REGISTRY/RESEARCH_LEDGER.md). A claim's
 formal status, its release scope and its use in the [GR assembly](02_REGISTRY/gr_assembly/README.md)
-are different questions. For an individual claim, `--claim` shows literal
-book mentions, source locations and registered checks. For an assumption,
+are different questions. Use [the book index](02_REGISTRY/book_claim_coverage.csv)
+to find a starting section even when the text omits the ID. Search by that
+section to see its claims or by ID for source locations and checks. For an assumption,
 it gives the source, named uses and what would fail without it. The
 [compiled check](02_REGISTRY/LEAN_REFERENCE_AUDIT.md) traces dependencies
 in Lean types and proofs. Add `--json` for the

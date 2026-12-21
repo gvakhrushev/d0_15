@@ -75,12 +75,15 @@ $$
 
 ## Как найти предыдущее доказательство
 
+[Указатель книг](../book_claim_coverage.csv) даёт раздел и строку для каждого результата. По разделу можно найти записи реестра, по ID — формулировку, условия и проверку. Раздел вводит в вопрос. Общность предпосылок проверяйте по самим доказательствам.
+
 Каждая команда запускается из корня независимо. Для машинного вывода поиска добавьте `--json`.
 
 ```sh
 python3 -B tools/research_find.py --claim D0-M1-UNIVERSALITY-001
 python3 -B tools/research_find.py --claim ASSUMP-HURWITZ-GOLDEN
 python3 -B tools/research_find.py Cost-Info --limit 2
+python3 -B tools/research_find.py --claim '§07.31a' --limit 20
 python3 -B tools/research_find.py Ск11а --limit 1
 python3 -B tools/research_find.py --citations Ск16 --to Кв30
 python3 -B tools/research_find.py --graph D0-SCENE-001 --depth 2

@@ -1,18 +1,11 @@
 #!/usr/bin/env python3
-"""Generate a lossless book-field view without inventing primary ownership."""
+"""Parse book labels and explicit reading sections for the joint book index."""
 from __future__ import annotations
 
-import argparse
 import csv
-import io
-import os
 from pathlib import Path
 import re
 
-ROOT = Path(os.environ.get("D0_BOOK_REPO_ROOT", Path(__file__).resolve().parents[1]))
-REGISTRY = ROOT / "02_REGISTRY/claims.csv"
-OUTPUT = ROOT / "02_REGISTRY/book_ownership_index.csv"
-FIELDS = ("claim_id", "source_book", "primary_book", "related_books", "classification")
 BOOK_FIELD = re.compile(r"BOOK_(0[0-9])(?:/(0[0-9]))*")
 
 
@@ -31,7 +24,8 @@ def parse_book_field(raw: str) -> tuple[str, str, str]:
     return "", ";".join(books), "MULTIBOOK_UNRESOLVED_PRIMARY"
 
 
-def render(registry: Path) -> tuple[str, dict[str, int]]:
+def load_claims(registry: Path) -> list[dict]:
+    """Fail before writing any view of a malformed registry."""
     with registry.open(encoding="utf-8", newline="") as source:
         reader = csv.DictReader(source)
         if not reader.fieldnames or not {"claim_id", "book"}.issubset(reader.fieldnames):
@@ -41,33 +35,28 @@ def render(registry: Path) -> tuple[str, dict[str, int]]:
         raise ValueError("malformed claim CSV record")
     if any(not row["claim_id"] for row in claims) or len({row["claim_id"] for row in claims}) != len(claims):
         raise ValueError("claim IDs must be nonempty and unique")
-    output = io.StringIO(newline="")
-    writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n")
-    writer.writeheader()
-    counts: dict[str, int] = {}
-    for claim in sorted(claims, key=lambda r: r["claim_id"]):
-        primary, related, classification = parse_book_field(claim["book"])
-        counts[classification] = counts.get(classification, 0) + 1
-        writer.writerow({"claim_id": claim["claim_id"], "source_book": claim["book"],
-                         "primary_book": primary, "related_books": related,
-                         "classification": classification})
-    return output.getvalue(), counts
+    return claims
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="check the committed index")
-    args = parser.parse_args()
-    content, counts = render(REGISTRY)
-    if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != content:
-            print("FAIL book ownership index is missing or stale")
-            return 1
-    else:
-        OUTPUT.write_bytes(content.encode("utf-8"))
-    print("PASS book ownership index", " ".join(f"{k}={v}" for k, v in sorted(counts.items())))
-    return 0
+def location(claim: dict, headings: dict) -> dict:
+    """The chosen reading section is editorial. A list alone has no priority."""
+    key = claim["claim_id"]
+    section = claim.get("section", "")
+    if section not in headings:
+        raise ValueError(f"{key} has no matching book heading for {section!r}")
+    target = "BOOK_" + section[1:3]
+    primary, related, classification = parse_book_field(claim["book"])
+    if classification == "MULTIBOOK_UNRESOLVED_PRIMARY" and target in related.split(";"):
+        primary = target
+        related = ";".join(b for b in related.split(";") if b != primary)
+        classification = "SECTION_EXPLICIT_PRIMARY"
+    if primary != target and classification != "NONBOOK_UNCLASSIFIED":
+        raise ValueError(f"{key} links to {section} outside {claim['book']!r}")
+    return dict(primary_book=primary, related_books=related, classification=classification,
+                section=section, line=headings[section]["line"])
 
 
 if __name__ == "__main__":
+    # The old entry point now maintains the single coverage table.
+    from book_claim_coverage import main
     raise SystemExit(main())

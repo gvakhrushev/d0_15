@@ -71,7 +71,7 @@
 активных необработанных ID; старые aliases не следует молча переназначать.
 
 Подготовлен неавторитативный [генератор индекса](../tools/book_ownership_index.py)
-и [результат](book_ownership_index.csv).
+и [результат на момент аудита](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/book_ownership_index.csv).
 Он сохраняет исходный текст `source_book` для всех 889 строк; однозначная одна
 книга отображается в `primary_book`, все явно перечисленные множественные книги
 — в `related_books`, при этом `primary_book` у 181 записей остаётся пустым.

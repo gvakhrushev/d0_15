@@ -6,7 +6,7 @@ A reader checking a claim needs the exact statement, its assumptions, the eviden
 
 | Question | Start here |
 |---|---|
-| Where does this claim occur? | [Book coverage](../02_REGISTRY/book_claim_coverage.csv) records literal ID mentions. A blank can also mean that the text uses another name. |
+| Where should I start? | The [book index](../02_REGISTRY/book_claim_coverage.csv) gives a section and line for every claim. The `book_mentions` field lists only books that print the ID. |
 | Which data enter the proof? | Read [explicit assumptions](../02_REGISTRY/assumptions.csv), the theorem hypotheses and the implementation of the score. |
 | What changes if it fails? | Identify the exact use in the consuming proof. A shared symbol or import is insufficient. |
 | How close is the gravity argument? | Follow [§7 of the closure contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) and run `python3 -B tools/gr_assembly.py firewall`. |
