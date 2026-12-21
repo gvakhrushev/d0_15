@@ -1011,11 +1011,11 @@ $$
 |710-113\cdot2\pi|\simeq6.03\times10^{-5}.
 $$
 
-Choosing a ratio error below $10^{-6}$ and denominators $m\ge1$ gives 113 as the first qualifying denominator. To check the finite claim,
-for each $m\le113$ compare $2\pi$ with $\operatorname{round}(2\pi m)/m$. For $m<113$ the closest is $377/60$, with error above $10^{-4}$.
+**Least denominator.** A ratio $q/m$ with $m>0$ and error below $10^{-6}$ beats $377/60$, whose error exceeds $10^{-4}$. Any improvement on $377/60$ lies strictly between $333/53$ and $377/60$. Thus $a=53q-333m$ and $b=377m-60q$ are positive integers.
+Since $53\cdot377-60\cdot333=1$, we have $m=60a+53b\ge113$ and $q=377a+333b$. Equality requires $a=b=1$ and gives $q=710$. See the [proof](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean) and the [rational check](../04_CERTIFICATES/vp_ew_window_forcing.py) (`D0-EW-WINDOW-FORCING-001`).
 
-This calculation tests a specified tolerance and phase convention. It does not explain why a
-physical readout must use them. The irrational rotation in §07.25 uses a different phase.
+The totient alone cannot choose this numerator. The alternatives $355$ and $568$ also have 280 units ([check](../04_CERTIFICATES/vp_v1143_forced_return_windows_capacity.py)). They omit the orientation factor or use four labels instead of five.
+The physical choice of a phase and tolerance remains open. The irrational rotation in §07.25 uses a different phase.
 
 ## 07.24 When a branch count gives a depth
 
