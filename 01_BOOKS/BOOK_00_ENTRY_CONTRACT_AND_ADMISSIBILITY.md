@@ -532,7 +532,7 @@ In §00.3e this follows by equating both sides to the inequality bit. The two-li
 
 **Description length.** Coding a pair can incur overhead and exploit shared information. There is no general exact identity `K(T,θ) = K(T) + K(θ | T)` that would imply a strict increase for every auxiliary datum.
 
-**External inputs.** The operational reconstruction and complex-quantum comparisons use additional premises (`D0-M1-INFO-RECONSTRUCTION-001`, `ASSUMP-M1-INFO-RECONSTRUCTION`, `D0-COMPLEX-QM-FORCING-001`, `ASSUMP-COMPLEX-QM`). Check the assumptions before transferring any conclusion to D0.
+**External inputs.** [Masanes and Müller](https://arxiv.org/abs/1004.1483) use five physical requirements. Finite capacity alone gives no such reconstruction (`D0-M1-INFO-RECONSTRUCTION-001`, `ASSUMP-M1-INFO-RECONSTRUCTION`). Testing a real quantum model also requires its composition rule (`D0-COMPLEX-QM-FORCING-001`, `ASSUMP-COMPLEX-QM`). [Book 02 §02.28](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0228-bornepr-assumption-split) compares two rules.
 
 **Test an added structure `K` on the full set of admitted futures.**
 

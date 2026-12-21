@@ -1115,7 +1115,7 @@ Substituting `δ₀=φ⁻³/2` expresses the second value as a polynomial in `u=
 
 [DeltaAlphaMoment](../03_FORMALIZATION/D0/Spectral/DeltaAlphaMoment.lean) and `vp_delta_alpha_pi0_moment.py` check the polynomial. A Schur expansion `A+Σ z^{−k−1} BD^k C` has compatible powers (`D0-GENERATIVE-DYNAMICS-001`). To identify coefficients one must construct the blocks and trace and control higher terms.
 
-**Candidate counts.** A rank-one projection on a three-dimensional space has normalized trace `1/3` (`D0-ALPHA-MU1-RANKTRACE-001`, `vp_alpha_mu1_rank_trace.py`). Keeping all subsets of eleven labels gives `2¹¹` states (`D0-ALPHA-MU2-FULL-LEDGER-001`, `vp_cvft_clifford_fock_capacity.py`). Using this space for a physical trace requires a separate map (`D0-DIXMIER-RESIDUE-OWNER-001`, `ASSUMP-DIXMIER-TRACE`).
+**Candidate counts.** A rank-one projection on a three-dimensional space has normalized trace $1/3$ (`D0-ALPHA-MU1-RANKTRACE-001`, `vp_alpha_mu1_rank_trace.py`). All subsets of eleven labels give $2^{11}$ states (`D0-ALPHA-MU2-FULL-LEDGER-001`, `vp_cvft_clifford_fock_capacity.py`). To use a [trace theorem](https://arxiv.org/abs/1210.3423) one needs an actual operator, its summability class and the residue normalization. The count alone fixes none of these (`D0-DIXMIER-RESIDUE-OWNER-001`, `ASSUMP-DIXMIER-TRACE`).
 
 **Checks [^b02-32].** `D0-ALPHA-ALG-CLOSED-001` and `vp_alpha_alg_closed.py` evaluate the second expression. `D0-DELTA-ALPHA-EXACT-001`, `D0-DELTA-ALPHA-SEAM-CLOSED-001` and `vp_delta_alpha_seam_closed.py` concern the algebraic difference. Its square can enter a hypothesis about a sterile sector. A mass needs an additional scale.
 
@@ -1992,20 +1992,20 @@ velocity trajectory satisfying fluid equations. The bound can grow with the numb
 Finite dimension alone permits finite-time divergence, as in `x′=x²` with `x(0)=1`. A fluid regularity argument needs evolution estimates that persist under refinement. No continuum regularity claim follows here.
 ## 02.28 Born/EPR assumption split
 
-To use the finite probability theorem, keep the following inputs visible.
+Finite normalization (§02.22.1) needs nonnegative responses with positive sum and the recovery equation $p_i\sum_j r_j=r_i$. Using a trace requires specified effects
+and a detector representation. A single basis need not identify the state. The two states $(|0\rangle\pm|1\rangle)/\sqrt 2$ give the same probabilities in that basis.
 
-```text
-finite outcome support
-nonnegative responses with positive sum
-recovery p_i sum_j r_j = r_i
-a specified detector or matrix representation if using a trace
-the domain of effects for any representation theorem
-a state and operator for a Bell comparison
-```
+[Busch](https://arxiv.org/abs/quant-ph/9909073) uses probability measures on effects, including the qubit case. [Masanes, Galley and Müller](https://arxiv.org/abs/1811.11060) use additional operational assumptions for the measurement postulates.
 
-A measurement basis need not determine the entire state. For a qubit measured in the computational basis, both signs in `(|0⟩±|1⟩)/√2` give equal outcome probabilities.
+**Which real model?** [Renou et al.](https://arxiv.org/abs/2101.10873) test a real theory with specified composition and independent sources. [Barrios Hita et al.](https://arxiv.org/abs/2503.17307) change the composition rule. For two qubits put
+$S(x)=(\Re x,\Im x)$, $T(A)=\begin{pmatrix}\Re A&-\Im A\\\Im A&\Re A\end{pmatrix}$. Embed the real and imaginary flags as $(|00\rangle-|11\rangle)/\sqrt2$ and $(|01\rangle+|10\rangle)/\sqrt2$, leaving the two base indices alone. Call this isometry $E$. Then
 
-**External results.** [Busch](https://arxiv.org/abs/quant-ph/9909073) uses probability measures on effects, including the qubit case. [Masanes, Galley and Müller](https://arxiv.org/abs/1811.11060) study the measurement postulates under additional operational assumptions. The normalization argument of §02.22.1 addresses only the recovery equation for given responses.
+$$ (T(A)\otimes T(B))E=E T(A\otimes B),\qquad S(x)^T T(C) S(y)=\Re(x^\dagger C y). $$
+
+The [finite check](../04_CERTIFICATES/vp_d0_composition_real_quotient.py) uses all 64 pairs of real basis elements of $M_2(\mathbb C)$ and the full real state basis
+(`D0-COMPOSITION-REAL-QUOTIENT-EQUIVALENCE-001`). The shared subspace has real dimension eight. In $Q_8$, $i^2=-1$ is central while $i$ is not. This relation alone does not prescribe the physical composition map.
+
+**Commutation and independence.** On $(|00\rangle+|11\rangle)/\sqrt2$, the two local $Z$ observables commute. Both means are zero and the mean of the product is one. A Bell comparison must specify the preparation, source assumptions and local measurements.
 
 ### A second example of a conditional result
 

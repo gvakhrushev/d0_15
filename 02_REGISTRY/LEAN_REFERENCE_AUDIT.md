@@ -8,7 +8,9 @@ permitted missing names. The generated claim map is checked against the built
 modules from `03_FORMALIZATION` using `lake env lean tools/CheckClaimReferences.lean`
 after the `D0.All` build. Each reference must match exactly one exported name
 by complete namespace suffix. This catches both missing and ambiguous names.
-A declaration can be a definition or structure. To judge a result, read its
+The same command checks the complete name and defining module for every
+assumption in [the ledger](assumptions.csv). A declaration can be a
+definition or structure. To judge a result, read its
 hypotheses and conclusion and check how the consumer uses them.
 
 The [cubical differential](../03_FORMALIZATION/D0/Geometry/ArchiveCubicalDifferential.lean)

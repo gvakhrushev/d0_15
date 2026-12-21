@@ -702,7 +702,7 @@ def claimMap : List ClaimMapEntry :=
       leanStatus := "LEAN_PROVED", releaseStatus := "CERT-CLOSED", status := ClaimStatus.leanFactProved },
     { claimId := "D0-FROBENIUS-DIVISION-3D-001", moduleName := "D0.Foundation.FrobeniusDivision3D",
       theoremName := "frobenius_division_3d",
-      leanStatus := "LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS", releaseStatus := "BRIDGE-ASSUMPTIONS-EXPLICIT", status := ClaimStatus.leanBridgeAssumptionsExplicit },
+      leanStatus := "LEAN_PROVED", releaseStatus := "CORE_BRIDGE_SPLIT", status := ClaimStatus.leanFactProved },
     { claimId := "D0-GALOIS-PHI-IRRATIONAL-001", moduleName := "D0.Algebra.GaloisPhiNontrivial",
       theoremName := "galois_z2_genuinely_nontrivial;irrational_phi;irrational_psi;phi_ne_psi;irrational_sqrt_five",
       leanStatus := "LEAN_PROVED", releaseStatus := "CORE-FORMALIZED", status := ClaimStatus.leanCoreProved },

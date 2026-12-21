@@ -12,34 +12,42 @@ from math import lcm
 from vp_lepton_puiseux_uniqueness_obstruction import check_companions
 
 
-def cycle_type(p):
+def cycles(p):
     n = len(p)
     seen = [False] * n
-    lengths = []
+    blocks = []
     for i in range(n):
         if not seen[i]:
-            length = 0
+            orbit = set()
             j = i
             while not seen[j]:
                 seen[j] = True
                 j = p[j]
-                length += 1
-            lengths.append(length)
-    return tuple(sorted(lengths))
+                orbit.add(j)
+            blocks.append(frozenset(orbit))
+    return tuple(sorted(blocks, key=len))
+
+
+def cycle_type(p):
+    return tuple(map(len, cycles(p)))
 
 
 A = (1, 2, 3, 0, 5, 6, 4)
 B = (1, 2, 0, 4, 5, 6, 3)
 
 
+def order_twelve(all_perms):
+    types = {p: cycle_type(p) for p in all_perms}
+    if len(set(types.values())) != 15:
+        raise AssertionError("incomplete cycle types")
+    return [p for p, t in types.items() if lcm(*t) == 12]
+
+
 def cover_class(*, inputs=()):
     if inputs:
         raise ValueError("the seven-point cover takes no masses or assignments")
     all_perms = list(permutations(range(7)))
-    types = {p: cycle_type(p) for p in all_perms}
-    if len(set(types.values())) != 15:
-        raise AssertionError("incomplete cycle types")
-    order12 = [p for p, t in types.items() if lcm(*t) == 12]
+    order12 = order_twelve(all_perms)
     if len(order12) != 420 or {cycle_type(p) for p in order12} != {(3, 4)}:
         raise AssertionError("expected one cycle type with 7!/(4*3) labelled permutations")
 
@@ -56,7 +64,7 @@ def cover_class(*, inputs=()):
     centralizer = {g for g in all_perms if all(g[a[i]] == a[g[i]] for i in range(7))}
     if len(centralizer) != 12 or centralizer & conjugators:
         raise AssertionError("centralizer control")
-    return types[a]
+    return cycle_type(a)
 
 
 def main():

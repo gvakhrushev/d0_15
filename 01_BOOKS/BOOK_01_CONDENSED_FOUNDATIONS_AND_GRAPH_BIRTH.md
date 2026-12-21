@@ -980,13 +980,13 @@ Here `D₄` has order eight. Only `Q₈` meets both requirements in this size ra
 
 ### 01.7.1B Triple identity: order-memory, orientation and remainder are one `\mathbb Z_2`
 
-Inside `Q_8` the three canonical structural subgroups collapse to a single copy of `\mathbb Z_2`:
+In $Q_8$ three subgroups coincide[^b01-31].
 
-\[
-[Q_8,Q_8]\;=\;Z(Q_8)\;=\;\Phi(Q_8)\;=\;\{\pm1\}.
-\]
+$
+[Q_8,Q_8]=Z(Q_8)=\Phi(Q_8)=\{\pm1\}.
+$$
 
-Status: **THEOREM** [^b01-31].  The three objects are:
+On $Q_8/Z(Q_8)$ the commutator defines an alternating form on $\mathbb F_2^2$. Its matrix has off-diagonal entry $a$ and determinant $a$ (`D0-BRANCH-SYMPLECTIC-FORCING-001`). The relation $ij=-ji$ gives $a=1$. The matrix calculation presupposes the plane and cannot select the group.
 
 | object | what it records |
 |---|---|
@@ -1006,7 +1006,7 @@ q(2\pi)=-1,\qquad q(4\pi)=1.
 
 This is a rotation statement [^b01-32]. Particle exchange statistics need a separate argument. [Omega8Center](../03_FORMALIZATION/D0/Foundation/Omega8Center.lean) checks the centre and commutator facts (`D0-OMEGA8-CENTER-001`, `vp_omega8_center_collapse.py`). For the Frattini equality, intersect the three maximal cyclic subgroups of order four.
 
-`Q₈` is a finite subgroup of the unit quaternions. The imaginary subspace of `ℍ` has basis `i,j,k`. The classification of real associative division algebras enters as `ASSUMP-FROBENIUS-1877` (`D0-FROBENIUS-DIVISION-3D-001`, `vp_frobenius_division_3d.py`). Identifying this space with measured directions requires a physical map. The tower argument `D0-TOWER-STOP-NOEXT-001` has its own hypotheses.
+$Q_8$ embeds in the unit quaternions. The [calculation over the integers](../03_FORMALIZATION/D0/Foundation/FrobeniusDivision3D.lean) checks the Hamilton relations and the rank of the imaginary factor (`D0-FROBENIUS-DIVISION-3D-001`, `vp_frobenius_division_3d.py`). The [classification of finite-dimensional associative real division algebras](https://arxiv.org/abs/2405.01876) is external (`ASSUMP-FROBENIUS-1877`). Choosing $\mathbb H$ and identifying its imaginary directions with measured space require further input. `D0-TOWER-STOP-NOEXT-001` has its own hypotheses.
 
 The [route analysis](../02_REGISTRY/forcing_routes.json) distinguishes the quaternion calculation from an independent derivation of spatial dimension.
 
@@ -2058,11 +2058,11 @@ For a separate comparison of growth rates see §01.21.4.
 
 ### 01.19a.4 What the carrier checks establish
 
-`D0-QUASICRYSTAL-CARRIER-FORCING-001` and `D0-LATTICE-FINITENESS-BRIDGE-001` compare finite inflation and an external lattice construction.
+**What fixes the length?** The substitution $A\mapsto AB,\ B\mapsto A$ requires lengths $(a\varphi,a)$ if both images stretch by $\varphi$. Indeed $\varphi+1=\varphi^2$. Any $a>0$ works.
 
-`vp_quasicrystal_carrier_forcing.py` checks the Fibonacci example. Its declared Boolean exclusions cannot prove that every periodic lattice violates M1.
+`vp_quasicrystal_carrier_forcing.py` checks the count matrix, its positive eigenvalue and $2\cos(\pi/5)=\varphi$. Reversing the images preserves the counts while changing the labelled word (`D0-QUASICRYSTAL-CARRIER-FORCING-001`).
 
-`vp_lattice_finiteness_bridge.py` uses `ASSUMP-WILSON-LATTICE-1974`. Availability of a rigorous finite construction leaves other carriers open.
+`vp_lattice_finiteness_bridge.py` checks that doubling $a$ preserves inflation in the same word (`D0-LATTICE-FINITENESS-BRIDGE-001`). [Wilson's lattice construction](https://doi.org/10.1103/PhysRevD.10.2445) leaves other formulations open. The stronger claim of exclusivity in `ASSUMP-WILSON-LATTICE-1974` is an unsupported hypothesis.
 
 The icosahedral projection in `vp_icosahedral_cutproject.py` has rank three on a six-dimensional space. Its kernel has dimension three. The adjacency matrix on 33 vertices has kernel dimension 30. The two projections cannot be identified by rank alone (`D0-QUASICRYSTAL-PROJECTION-001`).
 

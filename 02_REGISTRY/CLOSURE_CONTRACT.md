@@ -26,6 +26,17 @@ review](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc
 Follow a claim by its ID. A line in an earlier snapshot can refer to a
 different statement today.
 
+The [former certificate directory](https://github.com/gvakhrushev/d0_15/tree/8a2e9d97b2d5300210047c01ca745796a03329ad/05_CERTS)
+preserves the four superseded CVFT F4 and F7 programs, the alpha residue
+split and the five-primitive lepton test. Use the replacements named in
+`python_cert`. In particular, the old feedback check confused eigenvalues
+with singular values. The [earlier assumption list](https://github.com/gvakhrushev/d0_15/tree/8a2e9d97b2d5300210047c01ca745796a03329ad/04_VERIFICATION)
+(`EXTERNAL_ASSUMPTION_REGISTRY.csv`, rows 25–27)
+also discusses general real quantum composition, the absence of extra
+fermions and lepton matching. These remain restrictions on the proposed
+interpretations. The current [Lean assumption list](assumptions.csv) has
+a narrower scope.
+
 ## Updating the registry
 
 Edit the claim, assumption, book or manually maintained alias target.
