@@ -1,4 +1,4 @@
-"""Finite checks for §§29–60, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–61, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -1948,7 +1948,7 @@ def compare_prepaid_prices(prices):
 
 
 def reverse_bills(traces, reserve, offsets, add, mul, scale, zero, one, p):
-    # Single signed cells of G on the medium, and G, X or CX on WORK.
+    compare_line_orders(traces, offsets)
     from functools import lru_cache
     a = (0, 1, 0, 0)
     assert mul(a, a) == p
@@ -1992,6 +1992,36 @@ def reverse_bills(traces, reserve, offsets, add, mul, scale, zero, one, p):
     assert missed == 32*sum(reserve)
 
 
+def compare_line_orders(traces, offsets):
+    # Work with exact exponents of 0 < p < 1. The factors per leg
+    # include the common gain, the line gain and the actual gross invoices.
+    seen = Counter()
+    for layer, m in zip(traces, offsets):
+        for k, c, left, right in layer.values():
+            f, b = c+m, c-m
+            forward = 2*f-left-right
+            reverse = 2*b-left-right
+            assert forward+reverse == 2*k
+            for bias in ((0, 0), (2, 2), (4-4*m, 4+4*m)):
+                x, y = 1, 2  # two distinct old masses p and p^2
+                old = x-y
+                x, y = x+forward+bias[0]+3, y+reverse+3
+                first = x-y
+                x, y = x+reverse+bias[1]+1, y+forward+1
+                last = x-y
+                test = 2*first-old-last
+                assert test == 4*(f-b)+bias[0]-bias[1]
+                if bias[0] == bias[1]:
+                    assert (test >= 0) == (b <= f)
+                else:
+                    assert test == 0 and f != b
+                if bias == (0, 0):
+                    assert last == old and first-old == 4*m
+                    seen[test] += 1
+    assert sum(seen.values()) == 6912
+    assert seen[-8] == seen[8] == 128*offsets.count(-1) > 0
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2027,6 +2057,7 @@ if __name__ == "__main__":
     one_retained_bound(*ring)
     print("Prepaid pairs: 8 vs 14, same gross bill and old digits, full price gap above 0.0000016")
     print("Return receipts: exact inverse everywhere; adjoint detects the price of the occupied pair")
+    print("Crossed orders: registered middle distinguishes a surcharge hidden by the full return")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
