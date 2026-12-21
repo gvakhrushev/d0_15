@@ -784,7 +784,7 @@ def occupied_writer():
     r = Q(116, 188)
     assert r*r + r < 1 and 8192000*Q(9, 22*8)**8 < Q(1, 1000)
     print("Occupied writer: all integral residues nonzero, opposite slopes at equal duration")
-
+    literal_two_tapes(add, mul, times, z, one, a, p)
 
 def clock_writer_comparison():
     """Check both equal-length middle words against the old 33-mode heat code."""
@@ -826,6 +826,96 @@ def clock_writer_comparison():
     ratio = slopes[1]/slopes[0]
     assert ratio < 0 and abs(ratio-(116-188*p)/(4*p*p)) < 2.e-13
     print("Same blank and L=44, two full clock slopes through degree 72:", slopes)
+
+
+def literal_two_tapes(add, mul, scale, zero, one, a, p):
+    # Actual 4 working wires + the Book III medium at each tick. The medium
+    # factors out of the work matrix but contributes both branches to the bill.
+    from fractions import Fraction as Q
+    def exact_gt(v, bound):
+        x, y, t, u = v
+        assert y == u == 0
+        c = x - Q(bound)
+        if t == 0:
+            return c > 0
+        cut = -c / t
+        above = cut < 0 or cut*cut + cut < 1
+        return above if t > 0 else not above
+
+    def run(u, mixed):
+        ops = []
+        def letters(bit, s):
+            ops.extend((g, bit, 0) for g in s)
+        def cx(ctrl, bit):
+            ops.append(("C", bit, ctrl))
+
+        letters(8, "GX")
+        for _ in range(2):
+            letters(4, "GGXX"*u+"GXGX"*(6-u))
+            cx(8, 4)
+        letters(8, "XXGX")
+        for bit in (2, 1):
+            letters(bit, "XGX")
+        letters(2, "XGGX")
+        cx(1, 2)
+        if mixed:
+            letters(2, "GG")
+        cx(1, 2)
+        if not mixed:
+            letters(2, "GG")
+        for bit in (2, 1):
+            letters(8, "X")
+            cx(8, bit)
+            letters(8, "X")
+
+        cells = range(16)
+        W = [[one if i == j else zero for j in cells] for i in cells]
+        start = [bin(i).count("1") % 2 for i in range(32)]
+        colour = start[:]
+        costs = Counter()
+        for gate, bit, ctrl in ops:
+            after = [None]*32
+            D = [[zero]*16 for _ in cells]
+            for i in range(32):
+                base = i ^ (bit if gate == "X" or (gate == "C" and i & ctrl) else 0)
+                choices = [(base, 0, one)]
+                if gate == "G":
+                    choices = [(i, 1, a), (i ^ bit, 2, scale(-1 if i & bit else 1, p))]
+                for j, k, factor in choices:
+                    if i < 16:
+                        D[j] = [add(y, mul(factor, x)) for x, y in zip(W[i], D[j])]
+                    for dest, power in ((j, k+1), (j ^ 16, k+2)):
+                        col = colour[i] ^ (power & 1)
+                        assert after[dest] in (None, col)
+                        after[dest] = col
+                        gross = (power+4+colour[i]+col)//2
+                        assert 2*gross - (2+colour[i]) - (2+col) == power
+                        costs[gross] += 1
+            colour, W = after, D
+        assert colour == start and len(ops) == 76
+        assert costs == {3: 2624, 4: 3776, 5: 512}
+        assert sum(k*n for k, n in costs.items()) == 25536
+        # Raw angles give q=sin^2(u theta). Check the compiled first trace.
+        X, Y = one, zero
+        for _ in range(u):
+            X, Y = add(mul(a, X), scale(-1, mul(p, Y))), add(mul(p, X), mul(a, Y))
+        q = mul(Y, Y)
+        r = add(one, scale(-2, q))
+        loss = add(one, scale(-1, mul(r, r)))
+        l0 = add(scale(116, p), scale(-72, one)) if mixed else scale(4, p)
+        expect = mul(l0, add(scale(2, one), scale(-4, mul(p, loss))))
+        assert add(*(W[i][i] for i in cells)) == expect
+        v = [p, mul(a, p), mul(a, p), mul(p, p)]
+        old = [[add(*(mul(row[4*j+i], v[i]) for i in BITS)) for j in BITS] for row in W]
+        return q, old
+
+    plain = {u: run(u, False) for u in (3, 6)}
+    q3, q6 = plain[3][0], plain[6][0]
+    assert exact_gt(q6, Q(51, 100)) and exact_gt(add(q3, scale(-1, q6)), 0)
+    assert not exact_gt(q3, Q(9, 10))
+    for u in (3, 6):
+        assert plain[u] == run(u, True)
+    print("Literal words: equal prepared outputs at each q, 76 ticks, 6912 arrows, gross 25536")
 
 
 if __name__ == "__main__":
