@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как различить нулевые моды на конечном сроке</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.55 system-ui,sans-serif;background:#f5f5ef;color:#152c37;margin:0}
+main{max-width:890px;margin:4vh auto;padding:clamp(14px,4vw,38px)}section{padding:20px;border:1px solid #cdd5d2;border-radius:16px;background:white}
+h1{font:600 clamp(24px,4vw,39px)/1.15 Georgia,serif;margin:0 0 12px}p{margin:10px 0 20px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px}button{font:inherit;cursor:pointer;background:white;color:#074c63;border:1px solid #9ab6bd;border-radius:9px;padding:5px 12px}
+button[aria-pressed=true]{background:#07516b;border-color:#07516b;color:white}svg{width:100%;display:block;margin:15px auto 0}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{text-align:left;padding:7px 0;border-bottom:1px solid #dde4e4}
+td:last-child,th:last-child{text-align:right}.base{color:#086084}.shift{color:#ae4810}small{display:block;margin-top:17px;color:#46626e}code{font-size:.9em}
+</style>
+<main>
+<h1>Когда сдвиг нулевых мод становится видимым</h1>
+<p>У матрицы смежности K(9,11,13) ровно 30 нулевых собственных значений. Измените их на ε и посмотрите, что покажет один и тот же фильтр при увеличении срока наблюдения T.</p>
+<section>
+<nav aria-label="Выбор сдвига"><b>Сдвиг ε</b>
+<button value="0.001" aria-pressed="false">0,001</button><button value="0.01" aria-pressed="false">0,01</button>
+<button value="0.05" aria-pressed="true">0,05</button><button value="0.1" aria-pressed="false">0,1</button></nav>
+<svg role="img" aria-label="Оценка числа нулевых мод по времени от 1 до 200" viewBox="0 0 750 322">
+<g id="axes" font-size="15" fill="#415a64"></g>
+<path id="test" fill="none" stroke="#c65b1d" stroke-width="3.5"/>
+<path id="base" fill="none" stroke="#086084" stroke-width="2.5" stroke-dasharray="8,5"/>
+</svg>
+<table><thead><tr><th>Модель</th><th>Оценка при T = 200</th></tr></thead>
+<tbody aria-live="polite"><tr><td class="base">┄ Исходная</td><td id="old"></td></tr>
+<tr><td class="shift">━ Со сдвигом</td><td id="new"></td></tr></tbody></table>
+</section>
+<small>Для каждого собственного значения λ складываем вклады sinc²(λT/2), где sinc(x) = sin(x)/x и sinc(0) = 1. Три ненулевых значения приближённо равны −12,0791, −9,7583 и 21,8374. Изменение спектра здесь служит контрольным примером. Оно не устанавливает физическую допустимость такого изменения на исходном графе.</small>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const X=t=>46+682*(t-1)/199, Y=v=>276-8*v;
+const fmt=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:3,maximumFractionDigits:3});
+const weight=x=>x===0?1:(Math.sin(x)/x)**2;
+const spectrum=[-12.079099490894944,-9.75828291023021,21.837382401125154];
+const points=Array.from({length:1991},(_,i)=>{const t=1+i/10;
+  return [t,spectrum.reduce((s,v)=>s+weight(v*t/2),0)]});
+const buttons=[...document.querySelectorAll('button')];
+const draw=(id,eps)=>{
+  const rows=points.map(([t,f])=>[X(t),30*weight(eps*t/2)+f]);
+  get(id).setAttribute('d',rows.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+','+Y(y).toFixed(3)).join(' '));
+  return fmt.format(rows.at(-1)[1])
+};
+const grid=[0,10,20,30].map(v=>'<path stroke="#e1e7e8" d="M46,'+Y(v)+'h682"/><text x="9" y="'+(Y(v)+5)+'">'+v+'</text>');
+for(const t of [1,50,100,150,200]) grid.push('<text text-anchor="middle" x="'+X(t)+'" y="299">'+t+'</text>');
+grid.push('<text x="380" y="320" text-anchor="middle">Длительность наблюдения T</text>');
+get('axes').innerHTML=grid.join('');
+function show(eps){
+  get('new').textContent=draw('test',eps);
+  for(const b of buttons) b.setAttribute('aria-pressed',String(Number(b.value)===eps))
+}
+get('old').textContent=draw('base',0);
+for(const b of buttons) b.addEventListener('click',()=>show(Number(b.value)));
+show(.05);
+</script>
+</html>

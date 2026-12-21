@@ -1,0 +1,21 @@
+a_L 1.86736687272e-215, infinite tail / |leading difference| < 5.48e-208
+u 3 L 74 differing step [65] arrows 6528 gross 23904 histogram {3: 2656, 4: 3424, 5: 448}
+q 0.82779073125683 w 0.53843606763363 traces 1.4594404771989 2.5363126124662 gap=2w 1.0768721352673
+B(swap)-B(identity), leading log1p 9.62112031942e-219 first trace slope ratio 0.690983005625
+q=0.8277907313 swap errors (no comparison, CX)=(0, 0.4615639324); given old 11=(0,1)
+  hidden rotation 0.006077321137, other reflection 0.508430054, published §42 pair 0.8956046544
+  three returns: certified mu=0.007310123345, minimum occupied eigenvalue=0.01557997599, archive-only logical rotation error=0.003038660569
+u 6 L 74 differing step [65] arrows 6528 gross 23904 histogram {3: 2656, 4: 3424, 5: 448}
+q 0.57021294600844 w 0.92565140508425 traces -1.0466698306425 0.80463297952602 gap=2w 1.8513028101685
+B(swap)-B(identity), leading log1p 1.65401318327e-218 first trace slope ratio 0.690983005625
+q=0.5702129460 swap errors (no comparison, CX)=(0, 0.07434859492); given old 11=(0,1)
+  hidden rotation 0.0009789332652, other reflection 0.8740666203, published §42 pair 0.8763639551
+  three returns: certified mu=0.0002745027005, minimum occupied eigenvalue=0.0003199125744, archive-only logical rotation error=0.0004894666326
+q=0.5278640450 swap errors (no comparison, CX)=(0, 0.05866063974); given old 11=(0,1)
+  hidden rotation 0.0007723730579, other reflection 0.8888803157, published §42 pair 0.8755844219
+  three returns: certified mu=3.587326007e-05, minimum occupied eigenvalue=4.035814496e-05, archive-only logical rotation error=0.0003861865289
+K paths: exact reweighting of initial port only, mean visits (1/2,1/2) at every stage
+extra logical direction invisible on whole occupied plane, trace tangent 1.94347308703
+exact 6-tick comparisons: four matrix units -> Tr(.) I/2
+extra direction after addressed comparisons: mean quadratic loss 0.125
+GR_closed=false

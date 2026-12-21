@@ -1,0 +1,28 @@
+21 December 2026. D0, evidence supplement on the #334 base bf7eaa88.
+Python 3.9.6, NumPy 2.0.2, SymPy 1.14.0, mpmath 1.3.0
+
+python3 -B -W error check_paid_existence.py
+K(9,11,13): 359 edges, degrees 24,22,20. Moved readings at g=1: 1/26, 1/22
+Controls: one degree, raw pooling, different priors and one mixed input can miss a change
+76 ticks, u=3, both words: 6912 arrows, gross 25536, shifts +/-8 pairs
+  moved averages 14519/346294, 2087/42218; discrepancy 2672/1345219 = 0.00198629368155
+74 ticks, u=3: 32 names by step 61 in resolved test. Step 65 from name 2: {10,26} vs {3,19}.
+76 ticks, u=6, both words: 6912 arrows, gross 25536, shifts +/-14 pairs
+  moved averages 15419/346294, 2213/42218; discrepancy 4676/1345219 = 0.00347601394271
+74 ticks, u=6: 32 names by step 61 in resolved test. Step 65 from name 2: {10,26} vs {3,19}.
+Signed readout: (plus-minus)/(4ap) recovers an individual real amplitude on a coherent pair
+3-stage field-independent scale check [1.0, 0.0, 0.0] dH=-0.00108975142 dJ=7.28542615e-07 recovered mean=0.333333333
+3-stage field-independent scale check [1.0, -1.0, 0.0] dH=8.39064391e-21 dJ=1.05879118e-22 recovered mean=0
+3-stage field-independent scale check [-0.6, 0.8, 0.1] dH=-0.000326925425 dJ=2.18562784e-07 recovered mean=0.1
+All 425 x 12 modes, H and J checked separately. No identification of real tariffs assumed.
+Conditional event access only. GR_closed=false.
+
+Lean 4.30.0 with D0.Foundation.VerificationCore and D0.Foundation.EndogenousActionQuantum.
+lake env lean -DwarningAsError=true PaidExistence.lean
+'D0.PaidExistence.paid_iff_future_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidExistence.fixed_bill_same_observations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidExistence.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidExistence.two_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidExistence.receipt_has_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidExistence.same_stage_strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PaidExistence.unverified_label' depends on axioms: [Quot.sound]

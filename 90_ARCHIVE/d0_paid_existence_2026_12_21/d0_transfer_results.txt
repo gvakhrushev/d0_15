@@ -1,0 +1,87 @@
+21.12.2026   D0 §7   Python 3.9.6   NumPy 2.0.2   SciPy 1.13.1   mpmath 1.3.0
+Captured standard output. The supplementary tests are independent of any publication workflow.
+
+1. Revision 272e1f98bd60535fbf66b3cd06dc951111e3432e
+python3 -B -W error 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py
+272e1f98bd60535fbf66b3cd06dc951111e3432e
+literal G X CX clock, length, edges, gross (36, 3072, 11136) price change 7.615033903565285e-97
+independent archive / field 0.5 full price derivative 2.9878086357412866e-45
+all stages, relative, archive only, same heat units -16.117782070519578 1.2601299440814924e-14 1.3116326850218798
+calibrated clock 1152 time coordinates 489600 modes full Z 449479.500249345 a_L 6.228027137887033e-42
+signed links 71240 starts 1089 horizon 10 slope 0.0010352066717139534 test dimensions [4, 7, 8, 8]
+one answer 2178 entries 12 bits, overlap 0.00017307027171223948
+calibrated heat gain, block model 4.763254508214261e-56 sign 1.0
+off 128 0.02304006085 0.4105424076
+off 256 0.005769809345 0.2056518069
+off 512 0.001443065983 0.1028743849
+one answer 2178 entries 12 bits, overlap 0.00017307027171223948
+calibrated heat gain, block model 4.763254508214261e-56 sign 1.0
+solution 128 0.04724857893 0.4295643441
+solution 256 0.01185857223 0.2156877884
+solution 512 0.002967548111 0.1079564311
+
+python3 -B 90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-check.py --clock
+T = 4 paired heat moment gap at T = 9715064832 after scaling by 3432^T
+T = 6 paired heat moment gap at T = 253912934449152 after scaling by 3432^T
+OK  moving uncalled lines, interrupted parity and signed orbit cancellation
+Old pair distinguishes both Q8 actions on every start
+Public bit control: 32 or 0 visible returns, 0 full returns in both cases
+Coherent return: 64 orthogonal transfers, exact trace deficits through power 12
+Public bit T = 4 first heat trace gap at 7 scaled by 3432^(T+3) = 8076857594634436608
+Public bit T = 6 first heat trace gap at 9 scaled by 3432^(T+3) = 180940071508599115874304
+Golden record: exact variation and return thresholds, including the AB/BA control
+Repeated call: diagonal fixed, worst signed gap 4 d(T) - 8 d(2T), two cancellations
+Old port: signed and unsigned names span 16/16, changes alone span 4/16
+Two tapes: old output fixed, hidden trace -w, positive gain for every integral seam
+Exact G, X, CX: no variable sign on exact columns, two affine writers
+Occupied writer: all integral residues nonzero, opposite slopes at equal duration
+Literal words: equal prepared outputs at each q, 76 ticks, 6912 arrows, gross 25536
+Occupied pair: exact blank outputs, error after reading the old names 0 vs 2p^3
+Two consecutive readings: 6912 recovered exponents per word, 256 changed by a balanced fee
+Two exact columns: eight signs forbid zero slope for every unsigned permutation
+Same pair: the refusal comparison and adjoint return imply BC=-p A^2
+Two old questions: zero first trace, moving second trace vs a constant spectrum
+One occupied cut direction: exact derivative identity and two separate budget failures
+Q8: both old bits, quiet and order responses, 272 arrows / 728 gross per 15-step word
+Book III, n = 1 dB/dq = 8.302229917492397e-97 ratios (00,01,10,11) [1.0, 1.5, 0.1909830056, 0.6909830056]
+Book III, n = 2 dB/dq = 2.0755574793730993e-97 ratios (00,01,10,11) [1.0, 1.5, 0.1909830056, 0.6909830056]
+Book III, n = 3 dB/dq = 5.188893698432748e-98 ratios (00,01,10,11) [1.0, 1.5, 0.1909830056, 0.6909830056]
+Same blank and L=44, two full clock slopes through degree 72: [-2.9691190762494684e-121, 3.699872650773661e-122]
+
+2. Additional §50 calls on f8c19f4b1083ab2803e058e006f32fec5e98c515
+delay_response(*occupied_writer())
+second_lap_check()
+Occupied writer: all integral residues nonzero, opposite slopes at equal duration
+Literal words: equal prepared outputs at each q, 76 ticks, 6912 arrows, gross 25536
+Occupied pair: exact blank outputs, error after reading the old names 0 vs 2p^3
+Archive signs: same readouts, different delay. Two tapes: t2' < -1/10, tail < 1/1000
+Sk10, n = 1 second trace derivative at center: -0.5925410112547282
+Sk10, n = 2 second trace derivative at center: -5.7012409966343665
+Sk10, n = 3 second trace derivative at center: -0.5925410112547285
+
+3. Supplementary contrast check
+python3 -B -W error d0_transfer_test.py --fields
+f8c19f4b1083ab2803e058e006f32fec5e98c515
+L=18, dim W=32, q=0.527864045, u=0.500000000003, dB/dq=2.98780863574e-45
+One entangled preparation, s=5, gamma=0.027076510777, paired and column checks
+first = norm of the direct work change, return and direct = dB/(dB/dq)
+common             target=+1.00  first=11.3313  m1=+0.00000000  m2=+0.00000000  return=+1  direct=+1
+work only          target=+1.00  first=11.3313  m1=-1.36231912  m2=+0.29627051  return=+0.5  direct=+0.5
+archive only       target=+0.00  first=0  m1=+1.36231912  m2=-0.29627051  return=+0.5  direct=+0.5
+opposed            target=+0.00  first=11.3313  m1=+0.00000000  m2=-0.00000000  return=+4.88970465828e-16  direct=-3.28825985491e-17
+mixed              target=+0.40  first=4.53253  m1=-1.63478294  m2=+0.35552461  return=-0.2  direct=-0.2
+blind first        target=+0.00  first=0  m1=+0.00000000  m2=-3.88484088  return=+5.32778833063e-16  direct=-6.57651970982e-17
+abs(c2/c1)=3.871e-53, analytic tail bound=2.122e-40
+Small values in the blind-first row are rounding noise. Inspect m2.
+105-digit matrices, degree-72 heat weights at double precision
+blind first: m1 -6.813e-108 m2 -3.88484087625 normalized response -1.10395285776e-52
+absolute difference between returns and trace 5.665e-107
+central contrast/(4 p^3 gamma), coherent vs dephased: 1.8980337503252949 0.031625912191406154
+signed links 71240 starts 1089 horizon 10 slope 0.0010352066717139534 test dimensions [4, 7, 8, 8]
+field off       h=1/128  max abs over 74: paired=2.1316e-14 direct=1.8652e-14
+field off       h=1/256  max abs over 74: paired=5.1514e-14 direct=4.4409e-14
+field off       h=1/512  max abs over 74: paired=9.2371e-14 direct=8.5265e-14
+field solution  h=1/128  max abs over 74: paired=2.2898e-16 direct=1.3184e-16
+field solution  h=1/256  max abs over 74: paired=1.2143e-16 direct=8.6736e-17
+field solution  h=1/512  max abs over 74: paired=6.4185e-17 direct=3.1225e-17
+OK. Four harmonics of the degree-72 model checked. GR_closed=false.
