@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как проверка записи влияет на цену · D0</title>
+<style>
+:root{--foreground:#182a3a;--background:#fff;--border:#c9d5dd;--muted-foreground:#516478;--viz-series-1:#0c6c66;--viz-series-2:#524b9d}
+*{box-sizing:border-box}
+body{background:#eff4f6;color:var(--foreground);font:16px/1.55 system-ui,sans-serif;margin:0;padding:clamp(8px,4vw,54px)}
+main{max-width:780px;margin:auto;border-radius:18px;background:white;padding:clamp(12px,4vw,34px)}
+h3{font-size:1.48rem;line-height:1.2;margin:0 0 .5em}
+header{color:var(--viz-series-1);font-weight:650;font-size:.85rem;letter-spacing:.05em;margin-bottom:1rem}
+.text-small{font-size:.88rem}.text-muted{color:var(--muted-foreground)}
+.viz-controls,.viz-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.viz-row{justify-content:space-between}.form-label{width:100%}
+button,select{padding:.55em .8em;border:1px solid var(--border);border-radius:8px;color:var(--foreground);background:#fff;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:var(--viz-series-1)}
+button[aria-pressed=true]{background:var(--viz-series-1);color:white}
+select{display:block;width:100%;margin-top:.35em}
+table{border-collapse:collapse;width:100%;font-size:clamp(12px,2.4vw,16px);text-align:left;overflow-wrap:anywhere}
+td,th{padding:.55em .35em;border-bottom:1px solid var(--border)}
+thead{background:#f3f7f9}hr{border:0;border-top:1px solid var(--border);margin:1.3em 0}
+</style>
+</head>
+<body><main>
+<header>D0 · РАБОЧАЯ МОДЕЛЬ</header>
+<div id="d0-action-paths" lang="ru">
+  <style>
+    #d0-action-paths{display:grid;gap:14px;container-type:inline-size}
+    #d0-action-paths h3{padding-inline-end:86px}
+    #d0-action-paths .steps{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:stretch}
+    #d0-action-paths .shared{grid-column:1/-1;justify-self:center;width:84%}
+    #d0-action-paths .piece{--ink:var(--viz-series-1);display:grid;gap:4px;padding:11px 10px;text-align:center;border-radius:10px;background:color-mix(in srgb,var(--ink) 8%,var(--background));border:1px solid color-mix(in srgb,var(--ink) 38%,var(--background));align-content:center;overflow-wrap:anywhere}
+    #d0-action-paths .other{--ink:var(--viz-series-2)}
+    #d0-action-paths .neutral{--ink:var(--foreground);background:var(--background);border-color:var(--border)}
+    #d0-action-paths .piece b{font-weight:500}
+    #d0-action-paths .branch{height:22px;width:100%;display:block;grid-column:1/-1;color:var(--muted-foreground)}
+    #d0-action-paths .reverse{transform:scaleY(-1)}
+    #d0-action-paths .next{display:grid;gap:3px}
+    @container (max-width:450px){#d0-action-paths .shared{width:100%}#d0-action-paths .steps{gap:8px}#d0-action-paths .piece{padding:9px 5px}}
+  </style>
+  <h3>Как проверка записи влияет на цену</h3>
+  <div class="viz-controls">
+    <label class="form-label">Случай из локальных черновиков
+      <select class="form-select" id="d0-setting">
+        <option value="same">Два имени на сцене · СкМ26–29</option>
+        <option value="silent">Различимые записи · Ск422а′</option>
+        <option value="angle">Два знаковых контакта · Ск493</option>
+      </select>
+    </label>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="steps">
+      <div class="piece shared neutral"><span class="text-small">Сравнение</span><b data-key="q">Имена совпали или различны</b></div>
+      <svg class="branch" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <line x1="50%" x2="50%" y1="0" y2="11"/><line x1="25%" x2="75%" y1="11" y2="11"/><line x1="25%" x2="25%" y1="11" y2="22"/><line x1="75%" x2="75%" y1="11" y2="22"/>
+      </svg>
+      <div class="piece"><span class="text-small">Тепловой след</span><b data-key="heat">Выше при совпадении</b></div>
+      <div class="piece other"><span class="text-small">Вклад возврата</span><b data-key="ret">Одинаков</b></div>
+      <svg class="branch reverse" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <line x1="50%" x2="50%" y1="0" y2="11"/><line x1="25%" x2="75%" y1="11" y2="11"/><line x1="25%" x2="25%" y1="11" y2="22"/><line x1="75%" x2="75%" y1="11" y2="22"/>
+      </svg>
+      <div class="piece shared neutral"><span class="text-small">Действие Книги III</span><b data-key="verdict">Строгая конечная разность</b></div>
+    </div>
+    <hr>
+    <div class="next"><span class="text-small text-muted">Следующая проверка</span><span data-key="next">Обязательность двух обращений и перенос разности на поля</span></div>
+  </div>
+</div>
+<script>
+(() => {
+  const host=document.getElementById('d0-action-paths')
+  const select=host.querySelector('#d0-setting')
+  const cases={
+    same:{q:'Имена совпали или различны',heat:'Выше при совпадении',ret:'Одинаков',verdict:'Строгая конечная разность',next:'Обязательность двух обращений и перенос разности на поля'},
+    silent:{q:'Разные состояния переданной записи',heat:'Без изменения',ret:'Без изменения',verdict:'Нулевой отклик на изменение работы',next:'Обязательный вопрос, исключающий общую смену базисов'},
+    angle:{q:'Изменение перекрытия двух проекторов',heat:'Зависимость от перекрытия',ret:'Фиксирован на всех рабочих входах',verdict:'Ненулевая производная при условиях Ск493',next:'Допуск изменения, уравнение прибора и реальное усиление'}
+  }
+  const draw=key=>{
+    select.value=Object.hasOwn(cases,key)?key:'same'
+    host.querySelectorAll('[data-key]').forEach(el=>{el.textContent=cases[select.value][el.dataset.key]})
+  }
+  select.addEventListener('change', () => draw(select.value))
+  draw('same')
+})()
+</script>
+</main></body>
+</html>

@@ -1,0 +1,189 @@
+Z / check_gr_execution.py / фрагменты рабочего текста на 21.12.2026
+SHA-256 целого файла при подготовке архива  bb4d779a069bd33b1f0f3229ddbf47e099621deac469e824a34ee1de6bc52e4d
+
+===== Z  L7154–L7227 =====
+def pair_marks():
+    """Both complete registers, two actual address comparisons on the 33 sites.
+    Retain the input permutation, then compute a small exact trace difference
+    by summing over orbit types (with the invisible modes accounted for).
+    """
+    from fractions import Fraction as F
+    from itertools import product as tuples
+    from mpmath import mp
+    sizes,c,u,_=transfer_scene()
+    m=int(sizes[0])
+    active=product(u,u.T)
+    arch=np.eye(33)-active
+    X=np.array([[0.,1.],[1.,0.]])
+    xa,xb=kron(X,np.eye(2)),kron(np.eye(2),X)
+    def test(y,T):
+        flip=np.zeros(33)
+        flip[y]=1
+        return np.eye(33*4)+kron(np.diag(flip),T-np.eye(4))
+    def kron_active(T):
+        return product(kron(u.T,np.eye(4)),T.T,kron(arch,np.eye(4)),T,kron(u,np.eye(4)))
+    for bit,T in enumerate((xa,xb)):
+        for y in (0,1,8):
+            op=test(y,T)
+            close(product(op,op.T),np.eye(132),"permutation on all old settings")
+            desc=kron_active(op)
+            close(np.linalg.eigvalsh(desc),np.r_[np.zeros(10),2*[4*(m-1)/m**2]],
+                  "archive spectrum includes both old report axes")
+            for x in range(33):
+                prob=op[:,4*x]
+                need(np.flatnonzero(prob).tolist()==[4*x+int(x==y)*(2-bit)],
+                     "actual labelled answer at each site")
+    # One combined comparison: the extra copy kills the dependence.
+    for same,extra in tuples((False,True),repeat=2):
+        arrows=[]
+        for x in range(33):
+            flag=int(x==0)
+            val=int(flag and same)
+            arrows.append(np.eye(4)[val+2*flag*int(extra)])
+        H=np.array(arrows)
+        gram=product(H,H.T)
+        FF=product(u.T,arch*gram,u)
+        close(FF[0,0],2*(m-1)/m**2 if same or extra else 0.,"joint comparison obstruction")
+    # Compression is identical on *all* copies of the remaining trivial or
+    # standard subrepresentations. Compare both full single-coordinate clocks.
+    def zones(compress,root):
+        if compress:
+            parts=[1,1,7,11,13]
+            grp=[0,0,0,1,2]
+            tags=[0,1,2,9,20]
+        else:
+            parts=[1]*33
+            grp=np.repeat(np.arange(3),sizes).tolist()
+            tags=list(range(33))
+        coeff=[root(1)/(35-int(sizes[i])) for i in grp]
+        return parts,grp,tags,coeff
+    def build(b,first,last,y,use_mp,compress=True,signs=(-1,-1)):
+        scalar=mp.mpf if use_mp else float
+        sqrt=mp.sqrt if use_mp else math.sqrt
+        parts,grp,tags,cs=zones(compress,scalar)
+        L=len(tags)
+        size=L*(len(b)+1)
+        M=mp.zeros(size) if use_mp else np.zeros((size,size))
+        for k in range(len(b)+1):
+            for i,(t,D) in enumerate(zip(tags,cs)):
+                x=k*L+i
+                M[x,x]=D*(1-(b[k]**2 if k<len(b) else 0))
+                for j in range(i):
+                    if grp[i]!=grp[j]:
+                        M[x,k*L+j]=M[k*L+j,x]=sqrt(D*cs[j]*parts[i]*parts[j])
+                if k:
+                    s=signs[0] if k==first and t==0 else signs[1] if k==last and t==y else 1
+                    M[x,x-L]=M[x-L,x]=s*b[k-1]*D
+        return M
+    for signs in tuples((-1,1),repeat=2):
+
+===== Z  L7688–L7725 =====
+        even=[T for T in count if not count[T].bit_count()%2]
+        cc=list(tuples(count,(0,1),I))
+        def site(T,H,b,v,side):
+            if side=="old":
+                A=H
+            elif side=="left":
+                A=mult(T,H)
+            else:
+                A=mult(H,T)
+            return NAMES[(a0 if b else I)[A[v]]][1]
+        def rel(T,H,b,v,side):
+            return div(site(T,H,b,v,side),site(I,H,b,v,"old"))
+        # Full support of future answers is proved by the same three calls
+        # on every input, without filtering the actual contacts by signs.
+        support={}
+        for side,T in tuples(("left","right"),even):
+            allq={rel(A,H,b,v,side) for H,b,v in cc for A in (T,back(T))}
+            raw={site(T,H,b,v,side) for H,b,v in cc}
+            need(raw==set(OCTET),"independently fixed site would reveal all names")
+            for H,b,v in cc:
+                x=rel(T,H,b,v,side)
+                trial={x,rel(back(T),H,b,v,side),rel(T,H,1-b,a0[v],side)}
+                expect={x,-x} if count[T] else {x}
+                need(allq==trial==expect,"all relative questions, inversion and other old side")
+            support[side,T]=allq
+        need(len(cc)==1024 and len(count)==32,"full frame")
+        base={}
+        f=lambda k:k*(17-k)
+        ids={I:1,Z:-1}
+        for R,L in tuples(even,repeat=2):
+            Y=support["left",R]|support["right",L]
+            k=len(Y)
+            need(1<=k<=4,"joint profile is a partition of the old site")
+            pair=count[R],count[L]
+            score=ids.get(R,0)*ids.get(L,0)
+            for op in (f,lambda n:1+n,lambda n:n*n+3*n+2):
+                # The coefficient is a formal finite difference of any k-price.
+                constant=2*op(k)-(op(1)-op(2))*score
+
+===== Z  L7972–L8040 =====
+def old_delta():
+    """Compare one old relative observation after either proposed repair."""
+    from itertools import product as tuples
+    from collections import Counter
+    from check_q8_exchange import NAMES, OCTET, mul
+    sites = (0,)+OCTET
+    def inv(q):
+        return -q if abs(q)!=1 else q
+    def shape(obs):
+        n = Counter(tuple(o(x) for o in obs) for x in sites)
+        return len(n),81-sum(a*a for a in n.values())
+    for kind in ("XXX","ZZZ"):
+        U,mul0,I = scene.matrix(kind),scene.comp,scene.I
+        a0 = U[0,1]
+        Z = mul0(a0,a0)
+        masks = {}
+        for m in range(0,16):
+            if m.bit_count()%2:
+                continue
+            r = I
+            for j in range(4):
+                if m>>j&1:
+                    r = mul0(r,U[j,1])
+            masks[r] = masks[mul0(Z,r)] = m
+        def v0(s):
+            return NAMES[s][1]
+        # H,v,b are shared across the two routes. No independent choice of frame.
+        Hs = list(masks) + [mul0(a0,x) for x in masks]
+        frames = list(tuples(Hs,I,(I,a0)))
+        work = {}
+        for r in masks:
+            pairs = (r,tuple(r.index(x) for x in I))
+            for side in range(2):
+                profile = []
+                for h,v,b in frames:
+                    invq = inv(v0(b[h[v]]))
+                    profile.append({mul(v0(b[h[t[v]] if side else t[h[v]]]),invq) for t in pairs})
+                work[r,side] = profile
+        check = {}
+        central = {I:1,Z:-1}
+        need(len(frames)==1024 and len(set(Hs))==32,"shared frame count")
+        def old(x):
+            return x==1
+        for r,l in tuples(masks,repeat=2):
+            d,e = masks[r],masks[l]
+            a,b = work[r,0],work[l,1]
+            joint = {p for X,Y in zip(a,b) for p in tuples(X,Y)}
+            need(joint==set(tuples(set.union(*a),set.union(*b))),"simultaneous future probes")
+            def same(i,j):
+                return lambda x: (d,x==i)==(e,x==j)
+            tests = [same(*p) for p in joint]
+            both = shape([old]+tests)
+            only = shape(tests)
+            if d==e==0:
+                need(both==((2,16) if r==l else (3,30)),"same old bit, one new verdict")
+                need(only==((1,0) if r==l else (2,28)),"without the first observation")
+            elif d==e:
+                y0 = 1 if d==15 else 0
+                need(both==((3,30) if y0 else (3,40)) and only==(2,28),
+                     "the new pair at equal noncentral masks")
+            else:
+                need(both==(2,16) and only==(1,0),"unequal masks")
+            score = central.get(r,0)*central.get(l,0)
+            for variant,(D,h),dD,dh in (("joint",both,1,14),("only",only,1,28)):
+                val = (2*D+dD*score,2*h+dh*score)
+                key = d,e,variant
+                need(check.setdefault(key,val)==val,"constant on a complete mask pair")
+            new = {tuple(test(x) for test in tests) for x in sites if not old(x)}
+            need(len(new)==both[0]-1,"exactly one old positive answer")
