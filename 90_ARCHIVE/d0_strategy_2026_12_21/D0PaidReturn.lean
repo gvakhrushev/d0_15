@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
 /-!
-A boundary for the second line, §§60–71. This file uses the existing verification
+A boundary for the second line, §§60–72. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -407,6 +407,26 @@ theorem pairing_defect (s t r : ℝ) :
     (1-s-t+r-(1-s)*(1-t))^2 + (t-r-(1-s)*t)^2 +
     (s-r-s*(1-t))^2 + (r-s*t)^2 = 4*(r-s*t)^2 := by ring
 
+/-- At a cut, a is the cost of the incoming edge, j the intermediate Info,
+b the cost to one fixed active successor for each work result. Indices are
+(f,g), with f the medium. Edge lengths add on both steps. The incoming
+ratio and the cancellation ratio acquire the very same exponent change. -/
+theorem cut_ratios (a j b : Bool → Bool → ℤ) (i : ℤ) (out : Bool → ℤ)
+    (first : let k := fun f g => 2*a f g - i - j f g
+             k false false + k true true = k false true + k true false)
+    (next : let k := fun f g => 2*b f g - j f g - out g
+            k false false + k true true = k false true + k true false) :
+    let fee := a false false + a true true - a false true - a true false
+    let raw := fun f g => a f g - i - j f g
+    let before := fun g => raw true g - raw false g
+    let cancel := fun g => (b false g - out g) - (b true g - out g)
+    (cancel true = cancel false ↔ fee = 0) ∧
+    cancel true - cancel false = -fee ∧ before true - before false = -fee ∧
+    before true - cancel true = before false - cancel false := by
+  dsimp at first next ⊢
+  omega
+
+#print axioms cut_ratios
 #print axioms pairing_m1
 #print axioms pairing_defect
 #print axioms one_site_iff

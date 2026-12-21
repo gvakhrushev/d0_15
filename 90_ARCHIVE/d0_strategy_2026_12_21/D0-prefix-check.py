@@ -1,4 +1,4 @@
-"""Finite checks for §§29–71, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–72, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2023,14 +2023,14 @@ def compare_line_orders(traces, offsets):
 
 
 def two_places(traces, offsets, add, mul, scale, zero, one, p):
+    next_zero(traces, offsets, add, mul, scale, zero, one, p)
     compare_pairings(traces[0], add, mul, scale, zero, one, p)
     a = (0, 1, 0, 0)
     powers = [one, a, p, mul(a, p), mul(p, p)]
     assert mul(a, a) == p
     cur = [one] + [zero]*31
     for lap in range(2):
-        seen, loss = set(), set()
-        both, joint = set(), set()
+        seen, loss, both, joint = set(), set(), set(), set()
         for t, layer in enumerate(traces):
             double = len(layer) == 128
             nxt = [zero]*32
@@ -2461,6 +2461,71 @@ def compare_pairings(layer, add, mul, scale, zero, one, p):
             assert mean == (4-r if bill is pooled else 4)
 
 
+def next_zero(traces, offsets, add, mul, scale, zero, one, p):
+    # Read the active medium row of the NEXT command, using raw composition.
+    a = (0, 1, 0, 0)
+    powers = [one]
+    for _ in range(12):
+        powers.append(mul(a, powers[-1]))
+
+    def active(x, y, r):
+        # First cut: f=0 is physical bit 1. Raw ratio p^r, clear denominators.
+        u = powers[x+2*max(0, -r)]
+        v = powers[y+2*max(0, r)]
+        amp = add(scale(-1, mul(p, u)), mul(a, v))
+        return mul(amp, amp), add(mul(u, u), mul(v, v))
+
+    for t, layer in enumerate(traces):
+        if len(layer) != 128:
+            continue
+        s = (t+1) % 76
+        def edge(h, i, j, data, split):
+            k, cost, x, y = data
+            b, f = (i >> 4) ^ (h % 2), (j >> 4) ^ ((h+1) % 2)
+            d, g = (x-2) ^ b, (y-2) ^ f
+            left, right = x+2*split*b*d, y+2*split*f*g
+            gross = cost+split*(b*d+f*g)+offsets[h]
+            flips = (i ^ j) & (31 if len(traces[h]) == 128 else 16)
+            sign = (-1)**bin(i & flips).count("1")
+            assert 2*gross-left-right == k+2*offsets[h]
+            return f, g, left, right, gross, sign
+
+        for split in (0, 1):
+            forward = [dict() for _ in range(32)]
+            for (j, z), data in traces[s].items():
+                if z < 16:
+                    _, _, left, right, bill, sign = edge(s, j, z, data, split)
+                    forward[j][z] = (left, bill-right, sign)
+            inputs = [dict() for _ in range(32)]
+            for (i, j), data in layer.items():
+                f, g, left, right, bill, sign = edge(t, i, j, data, split)
+                inputs[i][f, g] = (j, right, bill-left-right, sign)
+            for i, table in enumerate(inputs):
+                null, prefix, signs = [], [], []
+                for g in (0, 1):
+                    j, x, r, e = table[0, g]
+                    v, y, u, h = table[1, g]
+                    assert j ^ v == 16 and forward[j].keys() == forward[v].keys()
+                    exponents = set()
+                    for z, (info, first, sig) in forward[j].items():
+                        other, last, sig2 = forward[v][z]
+                        assert (info, other, sig2) == (x, y, -sig)
+                        exponents.add(first-last)
+                    assert len(exponents) == 1
+                    null.append(exponents.pop())
+                    prefix.append(u-r)
+                    signs.append(e*h)
+                    if t == i == 0:
+                        assert signs[-1] == 1 and prefix[-1] == null[-1]-1
+                        assert null[-1] == (1-split)*g
+                        for exp in (0, prefix[-1]):
+                            hit, total = active(x, y, exp)
+                            assert total != zero
+                            assert hit == (zero if exp == null[-1] else mul(powers[12], total))
+                assert null[1]-null[0] == prefix[1]-prefix[0] == 1-split
+                assert signs[0] == signs[1]
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2507,6 +2572,7 @@ if __name__ == "__main__":
     print("Four outcomes: raw ratio p versus 1, same normalized product at all parallel inputs")
     print("Paid sites: disjoint dependence gives equal increments, one joint bit realizes the pooled discount")
     print("M1: equal local inventories can cost 7 or 8; statistical independence fixes one coupling only")
+    print("Next medium zero: raw null ratios (1,p) or (1,1), original preparation gives p^6 for both")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison()
