@@ -376,7 +376,7 @@ These are questions for the relevant calculation, without an implied numerical v
 | F-spec | Exact rank 3 and nullity $30=8+10+12$ for the adjacency of $K(9,11,13)$ | Check the matrix, field and proof. Over the rationals the quotient determinant is $2\cdot9\cdot11\cdot13\ne0$. |
 | F-alpha | Check $0<\lvert\Delta_\alpha\rvert<\varepsilon^2$ in §05.0 | This tests an inequality between two formulas. Comparison with a measured coupling needs a separate map. |
 | F-mu, F-p | Relative error in the frozen mass ratios of Book 04 | Check the coefficients, translation, data and tolerance. |
-| F-nu | A neutrino mass window from $\Delta_\alpha^2$ | Justify the scale and distinguish a sum from an effective mass. |
+| F-nu | A neutrino mass window from $\Delta_\alpha^2$ and a separate [IceCube damping test](../05_EXPERIMENTS/IceCube/README_DATA_REQUIREMENTS.md) (`D0-ICECUBE-001`) | Distinguish a mass sum from an effective mass. Fix the incident spectrum and exposure independently. A free spectrum can cancel damping in every bin. |
 | B-z | Acceleration onset from $q(z)=0$ | Check the redshift map and the assumed cosmological dynamics. |
 | B-tau_n | Neutron lifetime against bottle and beam determinations | Specify both experimental definitions and the predicted quantity. |
 

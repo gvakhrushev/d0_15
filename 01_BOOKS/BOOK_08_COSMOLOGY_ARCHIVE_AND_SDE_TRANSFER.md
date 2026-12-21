@@ -328,7 +328,7 @@ The links below give the files, commands and decisions for each measurement. Suc
 
 ## 08.42 Global pressure and local propagation
 
-The sign in §08.6.2 concerns a derivative of the full log determinant. A neutrino damping factor requires a propagation law and a detector model. The determinant sign alone supplies neither.
+The sign in §08.6.2 concerns a derivative of the full log determinant. In §08.45 the proposed [propagation law](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean) uses proxies $x,z$ and $u=x/\varphi^2$. With $g=(1+100|u-\operatorname{round}(u)|)^{-1}$, the damping is $D=\exp[-\delta_0^2\log(1+z)g]$. The distance to the nearest integer is at most $1/2$, so $1/51\le g\le1$. Thus $D=1$ at zero depth and $0<D<1$ for $z>0$. The determinant sign does not select this law.
 
 ## 08.43 Matter comparisons
 
@@ -340,7 +340,7 @@ Book 07 §07.42 gives a model in which one coordinate is invisible to an assigne
 
 ## 08.45 IceCube
 
-The [HESE replay](../05_EXPERIMENTS/IceCube/README_DATA_REQUIREMENTS.md) checks all 164 events and reproduces the proposed attenuation. Three bins contain 127, 33 and 4 events. Preserving the exact sample minimum restores one previously lost event. The mean high-bin damping is 0.99933634. The extrapolated count changes from 8.57480 to 8.56911. Computing the attenuation from the same four events and ignoring exposure prevents a physical verdict. `D0-PASSPORT-ICECUBE-HESE-001` still requires an admissible null.
+For fixed nonnegative incident intensities $w_i$ and detector response $R_{bi}$, damping changes $\sum_i R_{bi}w_i$ to $\sum_i R_{bi}D_iw_i$. A positive contribution at positive depth makes this count strictly smaller. With a free spectrum, replacing $w_i$ by $w_i/D_i$ restores every undamped count simultaneously, even with the same response ([proof](../03_FORMALIZATION/D0/Passport/IceCubePhasonDecoherence.lean), `D0-ICECUBE-001`). The [HESE replay](../05_EXPERIMENTS/IceCube/README_DATA_REQUIREMENTS.md) uses the numerical energy field $x$ and sets $z=x/10^6$. This supplies no independent propagation distance. The three bins contain 127, 33 and 4 events, including the sample minimum once lost to rounding. The high-bin mean damping is 0.99933634. The extrapolation changes from 8.57480 to 8.56911. It uses those same four observed events. `D0-PASSPORT-ICECUBE-HESE-001` still needs independent flux and exposure.
 
 ## 08.46 Cosmic microwave background
 

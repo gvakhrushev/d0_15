@@ -118,7 +118,7 @@ These limits persist in `D0-CANONICAL-SELF-READING-FUNCTOR-001` and `D0-RAW-SELF
 
 ## 04.U Matter as defects and gap-labeled spectra of the φ-quasicrystal hull
 
-The [neutral phason model](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean) sets its electromagnetic coupling to zero by definition. A derivation of decoupling from a microscopic charge operator would be stronger.
+Which probes can see a proposed neutral phason? On the 33-site scene, let $v$ be a rational profile in the adjacency kernel. Its sum in each zone vanishes. A linear reading $\sum_i c_i v_i$ vanishes for every such $v$ exactly when the coefficients $c_i$ are constant in each zone. Sufficiency follows by summing per zone. For necessity, use $v=e_i-e_j$ inside one zone. Its reading is $c_i-c_j$ ([proof](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean)).
 
 [Book04OperatorBoundary](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean) identifies missing inputs in three comparisons. The nucleon line alone does not give a full baryon multiplet. A lower Hodge dimension of 400 does not determine a pion mass. A Yukawa calculation needs a scalar projection. Later sections examine what the proposed 40/56 carrier, meson transfer and scalar construction supply.
 
@@ -290,7 +290,7 @@ A [centered window](../03_FORMALIZATION/D0/Physics/WindowOffsetChirality.lean) p
 
 ### 04.4.9 Neutrino as neutral bulk phason wave
 
-The model of §04.U defines zero electromagnetic coupling. The proposed mass assignment is $m_\nu/m_e\sim\Delta_\alpha^2$ [^b04-32]. A nonzero commutator on one space can vanish on another block. The four-state example of Book 03 does not identify a least positive eigenvalue on the 30-dimensional kernel. Section 04.9 describes what the detector would have to measure.
+To apply §04.U to a neutrino, identify both its mode and the actual electromagnetic probe. A single-site probe distinguishes $e_0-e_1$ from zero even though the mode belongs to the kernel. The proposed mass ratio $m_\nu/m_e\sim\Delta_\alpha^2$ [^b04-32] needs a separate mechanism. A nonzero commutator on one space can vanish on another block. The four-state example of Book 03 does not identify a least positive eigenvalue on the 30-dimensional kernel.
 
 ## 04.5 Terminal matter triad
 
@@ -601,7 +601,7 @@ For nonzero amplitudes and $f_c>0$, the modulation frequency is $|\Delta|f_c$. T
 
 ### 04.9.2 Distinct inputs to the comparison
 
-- [`NeutrinoPhasonWaves.lean`](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean) sets `BulkPhasonWave` to true and `neutralPhasonEMCoupling` to zero. The statement `neutral_phason_wave_has_no_em_coupling` follows by definition. An IceCube comparison would require actual propagation and detector response.
+- [The archive probe criterion](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean) concerns a linear observable on a finite graph. A propagation model needs an additional law. The proposed attenuation in [Book 08 §08.45](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0845-icecube) is strictly below one for positive depth. Whether this changes a detector prediction depends on the source spectrum and response.
 - The one-mode proposal [^b04-99] uses $P_{\rm sterile}=\Delta_\alpha^2$ (`D0-DELTA-ALPHA-EXACT-001`). `D0-NEUTRINO-MASS-PASSPORT-001` records the comparison $m_\nu/m_e\sim P_{\rm sterile}$ (`vp_neutrino_mass_passport.py`, `D0-BRIDGE-COMPRESSION-001`). `PASSPORT-CLOSED` applies to the comparison procedure. No eigenstate assignment or matching to the splitting scale above follows. A beat rate and a mass law need separate derivations.
 - The trace-class obstruction `D0-ALPHA-PROFINITE-TOWER-NOGO-001` concerns dimensionless internal structure. It supplies no mass scale or measured $\alpha$.
 

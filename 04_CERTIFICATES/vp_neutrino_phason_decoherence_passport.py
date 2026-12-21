@@ -34,6 +34,37 @@ def attenuation(x, z):
     return gamma, damping
 
 
+def check_model():
+    """Test the same endpoint, visibility and free-spectrum cases as the Lean model."""
+    for energy, gap in ((PHI**2, 1), (PHI**2/2, 1/51)):
+        if not math.isclose(hurwitz_gap_density(energy), gap, rel_tol=1e-13):
+            raise AssertionError("Unexpected phase endpoint")
+        if attenuation(energy, 0) != (0, 1):
+            raise AssertionError("Zero depth must preserve the spectrum")
+        rate, factor = attenuation(energy, 1)
+        if not (math.isclose(rate, DELTA**2*math.log(2)*gap, rel_tol=1e-13) and factor < 1):
+            raise AssertionError("Positive depth must attenuate these test inputs")
+    for energy, depth in ((0, 1), (1, -1), (math.nan, 1), (1, math.inf)):
+        try:
+            attenuation(energy, depth)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid proxy accepted")
+
+    # The last channel has no flux. The first has zero depth.
+    flux = (2, 3, 0)
+    factors = [attenuation(x, z)[1] for x, z in ((1, 0), (2, 1), (3, 2))]
+    adjusted = [w/d for w, d in zip(flux, factors)]
+    for row, strict in (((1, 0, 1), False), ((0, 2, 1), True), ((3, 1, 0), True)):
+        baseline = math.fsum(r*w for r, w in zip(row, flux))
+        lowered = math.fsum(r*w*d for r, w, d in zip(row, flux, factors))
+        restored = math.fsum(r*w*d for r, w, d in zip(row, adjusted, factors))
+        if (lowered < baseline) != strict or not 0 <= lowered <= baseline:
+            raise AssertionError("Exposure control failed")
+        if not math.isclose(restored, baseline, rel_tol=1e-14):
+            raise AssertionError("The same adjusted spectrum must restore every count")
+
+
 def event_curve(*, fetch=False):
     manifest = json.loads(MANIFEST_PATH.read_text())
     entries = manifest["files"]
@@ -72,8 +103,7 @@ def main():
         "icetracks_dr2", "pointsource_10yr"])
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
-    if not (attenuation(1, 0) == (0, 1) and attenuation(1, 1)[1] < 1):
-        raise AssertionError("Failed depth controls")
+    check_model()
     if args.mode == "synthetic":
         rows = []
         for k in range(20):

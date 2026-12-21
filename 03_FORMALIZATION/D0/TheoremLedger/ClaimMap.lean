@@ -437,7 +437,7 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "Matter.phason_mode_card_eq_three;Matter.generation_phason_mode_card_eq_three;Matter.baryon_phason_triple_card_eq_27;Matter.baryon_phason_symmetric_sector_dim_eq_ten;Matter.phason_s3_symmetrizer_admits_baryon_decuplet_transfer;Matter.full_baryon_multiplet_requires_phason_s3_symmetrizer;Matter.phason_strain_generations_baryon_closure",
       leanStatus := "LEAN_PROVED", releaseStatus := "CORE-FORMALIZED", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-ICECUBE-001", moduleName := "D0.Matter.NeutrinoPhasonWaves;D0.Passport.IceCubePhasonDecoherence",
-      theoremName := "Matter.neutrino_neutral_leakage_is_bulk_phason_wave;Matter.neutral_phason_wave_has_no_em_coupling;Matter.delta0_over_four_is_phason_birefringence_seed;Matter.phason_wave_decoherence_kernel_positive;Passport.icecube_decoherence_passport_requires_external_manifest;Passport.empty_icecube_manifest_cannot_run",
+      theoremName := "Matter.archive_invisible_iff;Matter.site_probe_sees_archive;Matter.birefringence_seed_value;Matter.phason_gap_bounds;Matter.damping_bounds;Matter.damping_at_zero;Matter.damping_strict;Passport.fixed_baseline_bounds;Passport.positive_exposed_bin_strict;Passport.free_baseline_absorbs_damping",
       leanStatus := "LEAN_PROVED", releaseStatus := "EMPIRICAL-PASSPORT", status := ClaimStatus.empiricalDataRequired },
     { claimId := "D0-NO-GO-STRESS-SUITE-001", moduleName := "D0.NoGo.StressTestSuite",
       theoremName := "NoGo.no_go_isolated_phason_generation_carrier;NoGo.no_go_isolated_phason_baryon_s3_sector;NoGo.no_go_euclidean_signature_export;NoGo.no_go_rank_one_higgs_scalar_projector;NoGo.no_go_stress_test_suite_closed",
