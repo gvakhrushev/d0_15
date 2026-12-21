@@ -1,23 +1,15 @@
-"""Exact checks for preparation factorization and finite-cost capacity-variance criterion.
+"""Check independence, product risk and the exact finite capacity comparison.
 
-Uses only the Python standard library.
-Checks:
-1. Operational independence defect Delta = J - 2M + K vanishes iff p = u (x) v.
-2. Unbiased sample check verifies factor risk and dependent bias formula.
-3. 4-record check matches Delta algebraically.
-4. Additivity 1 + rho_{A (x) B} = (1 + rho_A)(1 + rho_B) holds for independent products.
-5. Finite cost criterion C_{lambda, L} = log N + lambda log(1 + rho_L) uniquely selects (9, 11, 13)
-   at P2 = 371/1089 for all L >= 3 across all 17 partitions.
+The proof for all budgets, weights and capacities is finite_cost_selector
+in D0.Synthesis.ZoneCountCompleteness. This replay compares rational powers.
 """
-
 from fractions import Fraction as F
-from functools import reduce
 from itertools import combinations, product
-from math import comb, gcd, log
+from math import comb
 
-
-def moment(p, degree):
-    return sum(x**degree for x in p)
+from comparison_statistics import (
+    constrained_partitions, moment, predicted_variance as variance, probabilities, require,
+)
 
 
 def ingredients(table):
@@ -35,13 +27,8 @@ def ingredients(table):
         for i in range(len(rows))
         for j in range(len(cols))
     )
-    assert delta == joint - 2 * mixed + independent
+    require(delta == joint - 2 * mixed + independent, "independence identity")
     return rows, cols, joint, mixed, independent, delta
-
-
-def variance(p, L):
-    k, t = moment(p, 2), moment(p, 3)
-    return (2 * k * (1 - k) + 4 * (L - 2) * (t - k * k)) / (L * (L - 1))
 
 
 def sample_check(table, L):
@@ -59,13 +46,14 @@ def sample_check(table, L):
         mean += probability * estimate
         square_mean += probability * estimate**2
     expected_bias = -2 * (1 - F(2, L)) * (M - K) - (1 - F(2, L * (L - 1))) * delta
-    assert mean - J == expected_bias
+    require(mean - J == expected_bias, "product bias")
     if delta == 0:
         va, vb = variance(rows, L), variance(cols, L)
         ka, kb = moment(rows, 2), moment(cols, 2)
         expected_var = (ka * ka + va) * (kb * kb + vb) - ka * ka * kb * kb
-        assert square_mean - mean * mean == expected_var
-        assert expected_var <= variance([x for row in table for x in row], L)
+        require(square_mean - mean * mean == expected_var, "product variance")
+        joint_var = variance([x for row in table for x in row], L)
+        require(expected_var <= joint_var and (L == 2 or expected_var < joint_var), "joint risk")
 
 
 def four_record_check(table):
@@ -80,21 +68,39 @@ def four_record_check(table):
         m = int(s[0][0] == s[1][0] and s[0][1] == s[2][1])
         k = int(s[0][0] == s[1][0] and s[2][1] == s[3][1])
         expected += probability * (j - 2 * m + k)
-    assert expected == delta
+    require(expected == delta, "four-record identity")
 
 
-def constrained_partitions(total, squares, lower=1):
-    if total == 0:
-        if squares == 0:
-            yield ()
-        return
-    for first in range(lower, total + 1):
-        if first * first > squares:
-            break
-        for rest in constrained_partitions(
-            total - first, squares - first * first, first
-        ):
-            yield (first,) + rest
+def relative_risk(parts, n):
+    p = probabilities(parts)
+    k = moment(p, 2)
+    require(k == F(371, 1089), "pair probability changed")
+    r = F(sum(parts) * moment(parts, 3), moment(parts, 2)**2)
+    risk = variance(p, n) / k**2
+    require(r >= 1 and risk >= 0, "negative variance")
+    require(risk == (2 * F(718, 371) + 4*(n-2)*(r-1)) / (n*(n-1)), "Lean normalization")
+    return risk
+
+
+def compare_costs(core):
+    partitions = list(constrained_partitions(33, 371))
+    require(len(partitions) == 17, "fixed-capacity comparison")
+    require(len({relative_risk(p, 2) for p in partitions}) == 1, "L=2 should tie")
+    require(relative_risk(core, 3) == F(90686, 137641), "smallest budget")
+    other = (61, 83, 87)
+    require(relative_risk(other, 3) < relative_risk(core, 3), "capacity term matters")
+    for n in (3, 4, 10, 50):
+        require(relative_risk(core, n) < 1, "cost barrier at 66")
+        for weight in (F(1, 10), F(1, 2), F(1)):
+            d, a = weight.denominator, weight.numerator
+
+            def score(p):
+                # exp(d C) is strictly increasing in C.
+                return sum(p)**d * (1 + relative_risk(p, n))**a
+
+            rivals = partitions + [(18, 22, 26), other]
+            require(score(core) < 66**d, "cost gap")
+            require(all(score(core) < score(p) for p in rivals if p != core), (n, weight))
 
 
 def main():
@@ -107,10 +113,10 @@ def main():
 
     core = (9, 11, 13)
     table = [[F(a * b, 1089) for b in core] for a in core]
-    assert ingredients(table)[-1] == 0
+    require(ingredients(table)[-1] == 0, "factorization test")
     for i, n in enumerate((73, 145, 153)):
         table[i][i] = F(n, 1089)
-    assert ingredients(table)[-1] == F(294003328, 1406408618241)
+    require(ingredients(table)[-1] == F(294003328, 1406408618241), "factorization test")
 
     # Parity example is pairwise independent, but AB and C are dependent.
     xor_table = [
@@ -119,28 +125,11 @@ def main():
         [0, F(1, 4)],
         [F(1, 4), 0],
     ]
-    assert ingredients(xor_table)[-1] == F(1, 8)
+    require(ingredients(xor_table)[-1] == F(1, 8), "factorization test")
 
-    # All 17 partitions of N=33 at P2=371/1089 evaluated by finite cost criterion.
-    partitions = list(constrained_partitions(33, 371))
-    assert len(partitions) == 17
-    kappa = F(371, 1089)
-    for L in (3, 4, 10, 50):
-        for lam in (F(1, 10), F(1, 2), F(1)):
-            costs = []
-            for p in partitions:
-                weights = [F(n, 33) for n in p]
-                var = variance(weights, L)
-                rho = var / (kappa * kappa)
-                cost = log(33) + float(lam) * log(1 + float(rho))
-                costs.append((cost, p))
-            costs.sort()
-            assert costs[0][1] == (9, 11, 13)
-
-    print("Exact independence-event identities passed.")
-    print("Eight complete sample enumerations verify factor risk and dependent bias.")
-    print("Composition counterexample and parity counterexample detected by Delta.")
-    print("Finite-cost D0 minimum verified on all 17 native partitions at four budgets.")
+    compare_costs(core)
+    print("PASS independence defect, four-record contrast, product variance and bias")
+    print("PASS exact capacity comparison for 17 partitions and larger rivals")
 
 
 if __name__ == "__main__":

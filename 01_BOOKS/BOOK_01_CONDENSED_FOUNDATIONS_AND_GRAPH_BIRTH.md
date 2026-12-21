@@ -1427,25 +1427,25 @@ $(8,10,12)$, not an artefact of the construction.
 
 ### 01.8.2 Scene-free class selection by comparison statistics
 
-`D0-SCENE-FREE-PARTITION-SELECTOR-001` selects sizes from comparison statistics. Given 33 equiprobable alternatives with pair coincidence `P₂ = 371/1089`, there are 17 partitions satisfying the sum-of-squares constraint. The cubic coincidence probability has its unique minimum at
+Let $n_i$ be positive class sizes, $N=\sum n_i$ and $P_j=\sum(n_i/N)^j$. At $N=33$ and $P_2=371/1089$, exactly 17 unordered partitions qualify. The unique minimum of $P_3$ is (`D0-SCENE-FREE-PARTITION-SELECTOR-001`)
 $$
 (n_1, n_2, n_3) = (9, 11, 13),\qquad P_3 = \frac{4257}{35937} = \frac{43}{363}.
 $$
-The next smallest sum of cubes is 4617 (for $(1, 8, 9, 15)$), or 4797 for partitions with all parts $\ge 2$. Furthermore, this is proved for the infinite family: for any $m \ge 9$, on partitions of $3m$ with sum of squares $3m^2 + 8$, the unique minimizer of the sum of cubes is $(m-2, m, m+2)$.
+**Why just three classes?** For $m\ge9$, fix $\sum n_i=3m$ and $\sum n_i^2=3m^2+8$. Matching or beating the cube sum $3m^3+24m$ of $(m-2,m,m+2)$ gives $\sum f(n_i)\le35m-32$ for $f(x)=x(2x-2m-1)^2$. On $[1,m-3]$ the graph lies above its chord, by the factor $(x-1)(m-3-x)(4(m-x)+12)$. Both endpoints exceed the bound. Every part is therefore at least $m-2$, so four cannot fit. Cauchy excludes one and two parts. The three integral deviations from $m$ sum to zero and their squares sum to eight, forcing $-2,0,2$. See [`cubic_minimum`](../03_FORMALIZATION/D0/Synthesis/ZoneCountCompleteness.lean).
 
-In `D0-COMPOSITIONAL-U-STATISTICS-VARIANCE-001`, this cubic selection criterion is given an operational origin: an unbiased U-statistic estimator $\hat U_2$ of $P_2$ from $L$ independent preparations has exact sample variance
+**Why cubes?** Draw $L$ times independently with replacement. Let $\hat U_2$ be the mean of the $\binom L2$ indicators for matching labels. Each has mean $P_2$. For any pair there are $2(L-2)$ others with one shared draw, giving joint expectation $P_3$. Disjoint pairs are independent. Counting ordered covariance terms gives (`D0-COMPOSITIONAL-U-STATISTICS-VARIANCE-001`)
 $$
 \operatorname{Var}(\hat U_2) = \frac{2}{L(L-1)}P_2(1 - P_2) + \frac{4(L-2)}{L(L-1)}(P_3 - P_2^2).
 $$
-For `L ≥ 3` the coefficient of `P₃` is positive, so minimizing this variance at fixed `P₂` is equivalent to minimizing `P₃`. At `L=2` all candidates tie. Obtaining a graph from sizes additionally uses the incidence rule.
+At fixed $P_2$, variance increases strictly with $P_3$ for $L\ge3$. Two draws give a tie. The graph additionally requires the rule joining exactly the pairs in different classes.
 
-In `D0-NATIVE-SIZE-COMPOSITIONAL-LIMIT-NOGO-001`, the limitations of this operational derivation are mapped: uniform scaling $N \mapsto aN, n_i \mapsto a n_i$ preserves all moments $P_k$ and all adaptive comparison experiments, showing that the micro-scale 33 cannot be derived from record statistics alone without a capacity anchor. Furthermore, for the tensor product $K(9,11,13) \otimes K(9,11,13)$ on 1089 vertices, an asymmetric competitor partition achieves a smaller sum of cubes by 110,592, showing that naive $P_3$ minimization is not tensor-compositional without preparation factorization.
+**Why charge for capacity?** Uniform replication preserves the law of every label comparison, even for adaptive choices based only on earlier matches. At the same $P_2$, $(61,83,87)$ uses 231 atoms and has smaller $P_3$. On two copies the nine products $n_i n_j$ lose by 110,592 in cube sum to $(73,99,99,117,117,143,143,145,153)$ at equal size 1089 and equal second moment. The rival changes the preparation (`D0-NATIVE-SIZE-COMPOSITIONAL-LIMIT-NOGO-001`).
 
-`D0-FINITE-COST-COMPOSITIONAL-SELECTOR-001` considers a criterion including the cost of capacity,
+**One conditional solution.** For $\rho_L=\operatorname{Var}(\hat U_2)/P_2^2$, charge (`D0-FINITE-COST-COMPOSITIONAL-SELECTOR-001`)
 $$
 \mathcal C_{\lambda, L} = \log N + \lambda \log(1 + \rho_L),\qquad 0 < \lambda \le 1,
 $$
-where `ρ_L` is relative mean squared error. At `P₂ = 371/1089` it selects `(9,11,13)` for `L ≥ 3` among the 17 partitions of 33. The stated finite comparison keeps the capacity fixed.
+At $P_2=371/1089$ and $L\ge3$, this cost has the unique minimum $(9,11,13)$ over **all** positive integer capacities. Every larger feasible capacity is at least 66, while the triple costs strictly less than $\log 66$. See Book 02 §02.34b. The choice of cost and attainment by the actual process remain assumptions.
 
 ### 01.8.3 Typed memory from future continuations and atomicity boundary
 

@@ -2423,13 +2423,13 @@ and second moment from a verification process.
 
 ## 02.34b Scene selection from comparison statistics without rank bounds
 
-Alternatively, fix `N=33` and `P₂=Σ(n_i/N)²=371/1089`. There are 17 unordered integer partitions satisfying both constraints. Among those, minimizing `P₃=Σ(n_i/N)³` gives (`D0-SCENE-FREE-PARTITION-SELECTOR-001`)
+**Capacity.** Let $N$ vary over sums of positive integer sizes. Require $P_2=\sum(n_i/N)^2=371/1089$. Since this fraction is reduced, $33^2\mid N^2$, so $33\mid N$. At 33 the 17 possible partitions have the following unique minimum up to order (`D0-SCENE-FREE-PARTITION-SELECTOR-001`, Book 01 §01.8.2).
 $$
 \min_{\sum n_i=33, \sum n_i^2=371} \sum_{i} n_i^3 = 4257\quad\Longrightarrow\quad (n_1, n_2, n_3) = (9, 11, 13).
 $$
-The next cube sum is 4617, or 4797 if all parts are at least two. With the additional rule `A_uv=[π(u)≠π(v)]` the minimizing partition gives `K(9,11,13)`.
+The next cube sum is 4617 for $(1,8,9,15)$, or 4797 if each part is at least two. Joining different labels gives $K(9,11,13)$. Uniform replication preserves all label probabilities. Even a primitive partition at 231 can lower $P_3$ (`D0-NATIVE-SIZE-COMPOSITIONAL-LIMIT-NOGO-001`).
 
-For `L≥3` independent draws at fixed `P₂` the variance of the pair-coincidence U-statistic increases strictly with `P₃` (`D0-COMPOSITIONAL-U-STATISTICS-VARIANCE-001`). At `L=2` it is independent of `P₃`. Scaling all sizes preserves the probabilities, and tensor products need not minimize `P₃` (`D0-NATIVE-SIZE-COMPOSITIONAL-LIMIT-NOGO-001`). `D0-FINITE-COST-COMPOSITIONAL-SELECTOR-001` compares a capacity and variance cost. At fixed 33 the capacity term is constant.
+**Global comparison.** Set $r=P_3/P_2^2\ge1$ by Cauchy. For the pair estimator in Book 01, $\rho_L=[2(718/371)+4(L-2)(r-1)]/[L(L-1)]$ (`D0-COMPOSITIONAL-U-STATISTICS-VARIANCE-001`). For $L\ge3$ this is increasing in $r$. The triple gives $r=140481/137641$ and $0\le\rho_L\le\rho_3=90686/137641<1$, since $\rho_L=(510036/L+11360)/(137641(L-1))$ decreases for $L>1$. Thus $\log 33+\lambda\log(1+\rho_L)<\log66$ for $0<\lambda\le1$. Every larger eligible $N$ costs at least $\log66$. For $L=2$ all 17 tie. [`finite_cost_selector`](../03_FORMALIZATION/D0/Synthesis/ZoneCountCompleteness.lean) proves the strict comparison for real $L\ge3$ by the bound $\rho_L<1$ (`D0-FINITE-COST-COMPOSITIONAL-SELECTOR-001`). Deriving this criterion from a physical history remains open.
 
 ## 02.34c Covariant active-archive channels, memory dimension 31 and degree preservation
 

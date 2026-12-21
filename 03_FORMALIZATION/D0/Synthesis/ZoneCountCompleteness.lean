@@ -1,5 +1,6 @@
 import D0.Synthesis.ZoneCountFromSpectrum
 import Mathlib.Data.List.Prime
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-! Book 01 §01.8.1. The pair of products identifies the scene up to
 permutation for an arbitrary list of natural sizes. No sorted input,
@@ -140,5 +141,239 @@ theorem scene_from_products (l : List ℕ) (hd : dimTop l = 1287) (hh : betti l 
     rw [ht] at perm
     exact perm.trans (List.perm_middle (l₁ := [11, 13]) (l₂ := []) (a := 9))
   exact ⟨hperm, hperm.length_eq⟩
+
+/-! ## Book 01 §01.8.2. A different input, three moments instead of products
+
+For a part x use x(2x-2m-1)². The first three moments bound the sum of
+these nonnegative terms by 35m-32. Already one part in [1,m-3] exceeds
+this budget, by the chord joining the endpoints. Thus four parts cannot fit.
+-/
+
+private def squareTerm (a b x : ℤ) := x * (a*x - b)^2
+
+private theorem square_total (a b : ℤ) (l : List ℤ) :
+    (l.map (squareTerm a b)).sum = a^2 * (l.map (· ^ 3)).sum -
+      2*a*b * (l.map (· ^ 2)).sum + b^2*l.sum := by
+  induction l with
+  | nil => simp
+  | cons x l ih =>
+    simp only [List.map_cons, List.sum_cons, ih]
+    unfold squareTerm
+    ring
+
+private theorem square_nonneg (a b : ℤ) (l : List ℤ) (hp : ∀ x ∈ l, 0 < x) :
+    0 ≤ (l.map (squareTerm a b)).sum := by
+  apply List.sum_nonneg
+  intro y hy
+  obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hy
+  exact mul_nonneg (hp x hx).le (sq_nonneg _)
+
+private abbrev penalty (m : ℤ) := squareTerm 2 (2*m+1)
+
+private theorem small_part (m t : ℤ) (hm : 9 ≤ m) (ht : 1 ≤ t) (hs : t ≤ m-3) :
+    35*m-32 < penalty m t := by
+  have h₁ : 35*m-32 < penalty m 1 := by
+    unfold penalty squareTerm
+    nlinarith [sq_nonneg (m-9)]
+  have h₂ : 35*m-32 < penalty m (m-3) := by
+    unfold penalty squareTerm
+    linarith
+  have rem := mul_nonneg (mul_nonneg (show 0 ≤ t-1 by omega) (show 0 ≤ m-3-t by omega))
+    (show 0 ≤ 4*(m-t)+12 by omega)
+  have h : (m-4)*(35*m-32) < (m-4)*penalty m t := by
+    have a := mul_nonneg (show 0 ≤ m-3-t by omega) (show 0 ≤ penalty m 1 - (35*m-32) - 1 by omega)
+    have b := mul_nonneg (show 0 ≤ t-1 by omega) (show 0 ≤ penalty m (m-3) - (35*m-32) - 1 by omega)
+    have c := mul_nonneg (show 0 ≤ m-4 by omega) rem
+    unfold penalty squareTerm at *
+    linarith
+  exact lt_of_mul_lt_mul_left h (by omega)
+
+private theorem centered_triple (a b c m : ℤ) (hab : a ≤ b) (hbc : b ≤ c)
+    (hs : a+b+c = 3*m) (hq : a^2+b^2+c^2 = 3*m^2 + 8) :
+    a = m-2 ∧ b = m ∧ c = m+2 := by
+  have h : (a-m)^2 + (b-m)^2 + (c-m)^2 = 8 := by
+    linarith only [hq, congrArg (fun z => z*m) hs]
+  have ha : m-2 ≤ a := by
+    by_contra! hn
+    linarith only [h, sq_nonneg (b-m), sq_nonneg (c-m),
+      mul_nonneg (show 0 ≤ m-a-3 by omega) (show 0 ≤ m-a+3 by omega)]
+  have hc : c ≤ m+2 := by
+    by_contra! hn
+    linarith only [h, sq_nonneg (a-m), sq_nonneg (b-m),
+      mul_nonneg (show 0 ≤ c-m-3 by omega) (show 0 ≤ c-m+3 by omega)]
+  have hv : (b-a)^2 + (c-b)^2 + (c-a)^2 = 24 := by
+    linarith only [hq, congrArg (fun z => z^2) hs]
+  have hac : 4 ≤ c-a := by
+    by_contra! he
+    linarith only [hv, mul_nonneg (sub_nonneg.mpr hab) (sub_nonneg.mpr hbc),
+      mul_nonneg (show 0 ≤ 3-(c-a) by omega) (show 0 ≤ 3+(c-a) by omega)]
+  omega
+
+/-- A sorted positive partition with the first two moments fixed cannot match
+or improve the symmetric triple's third moment unless it is that triple. -/
+theorem scene_from_moments (m : ℤ) (hm : 9 ≤ m) (l : List ℤ)
+    (hp : ∀ x ∈ l, 0 < x) (ho : l.Pairwise (· ≤ ·))
+    (hs : l.sum = 3*m) (hq : (l.map (· ^ 2)).sum = 3*m^2 + 8)
+    (hc : (l.map (· ^ 3)).sum ≤ 3*m^3 + 24*m) :
+    l = [m-2,m,m+2] := by
+  have h : (l.map (penalty m)).sum ≤ 35*m-32 := by
+    rw [penalty, square_total, hs, hq]
+    linarith
+  match l with
+  | [] => simp at hs; omega
+  | [a] => simp at hs hq; nlinarith [mul_self_le_mul_self (by omega : 0 ≤ 3*m) hs.ge]
+  | [a,b] =>
+    simp at hs hq
+    nlinarith [sq_nonneg (a-b), congrArg (fun z => z^2) hs]
+  | [a,b,c] =>
+    simp [List.pairwise_cons] at ho hs hq
+    obtain ⟨ha, hb, hc'⟩ := centered_triple a b c m ho.1.1 ho.2
+      (by linarith) (by linarith)
+    simp [ha, hb, hc']
+  | t :: a :: b :: c :: rest =>
+    let tail := a :: b :: c :: rest
+    have hn := square_nonneg 2 (2*m+1) tail (fun x hx => hp x (List.mem_cons_of_mem _ hx))
+    unfold penalty at h
+    have hr : 0 ≤ rest.sum :=
+      List.sum_nonneg (fun x hx => (hp x (by simp [hx])).le)
+    simp only [List.map_cons, List.sum_cons] at h hs
+    simp only [tail, List.map_cons, List.sum_cons] at hn
+    have ht := (List.pairwise_cons.mp ho).1
+    have hs' : t ≤ m-3 := by
+      have := ht a (by simp)
+      have htb := ht b (by simp)
+      have htc := ht c (by simp)
+      omega
+    have := small_part m t hm (hp t (by simp)) hs'
+    unfold penalty at this
+    omega
+
+theorem cubic_minimum (m : ℤ) (hm : 9 ≤ m) (l : List ℤ)
+    (hp : ∀ x ∈ l, 0 < x) (ho : l.Pairwise (· ≤ ·))
+    (hs : l.sum = 3*m) (hq : (l.map (· ^ 2)).sum = 3*m^2 + 8) :
+    3*m^3 + 24*m ≤ (l.map (· ^ 3)).sum ∧
+    ((l.map (· ^ 3)).sum = 3*m^3 + 24*m ↔ l = [m-2,m,m+2]) := by
+  have only := scene_from_moments m hm l hp ho hs hq
+  have eq (h : l = [m-2,m,m+2]) : (l.map (· ^ 3)).sum = 3*m^3 + 24*m := by
+    rw [h]
+    simp
+    ring
+  exact ⟨le_of_not_gt fun h => h.ne (eq (only h.le)), fun h => only h.le, eq⟩
+
+/-- A fixed pair probability leaves a discrete scale ambiguity. -/
+theorem scale_gap (N C : ℤ) (hN : 0 < N) (h : 1089*C = 371*N^2) :
+    N = 33 ∨ 66 ≤ N := by
+  have lift (p : ℤ) (hprime : Prime p) (hd : p ∣ 1089) (hn : ¬ p ∣ 371) : p ∣ N := by
+    have hd' : p ∣ 371*N^2 := h ▸ dvd_mul_of_dvd_left hd C
+    exact hprime.dvd_of_dvd_pow ((hprime.dvd_or_dvd hd').resolve_left hn)
+  have h3 := lift 3 (by norm_num) (by decide) (by decide)
+  have h11 := lift 11 (by norm_num) (by decide) (by decide)
+  omega
+
+/-! ## Finite capacity cost, conditional on P₂ = 371/1089
+
+Writing r = P₃/P₂² gives the relative risk in the book. The cost function is
+a hypothesis of this comparison. The proof does not select a physical price.
+-/
+
+noncomputable def collisionRatio (l : List ℤ) : ℝ :=
+  (l.sum : ℝ) * (((l.map (· ^ 3)).sum : ℤ) : ℝ) / (((l.map (· ^ 2)).sum : ℤ) : ℝ)^2
+
+noncomputable def relativeRisk (L r : ℝ) : ℝ :=
+  (2 * (718 / 371) + 4 * (L-2) * (r-1)) / (L*(L-1))
+
+noncomputable def comparisonCost (L w : ℝ) (l : List ℤ) : ℝ :=
+  Real.log l.sum + w * Real.log (1 + relativeRisk L (collisionRatio l))
+
+private theorem ratio_lower (l : List ℤ) (hp : ∀ x ∈ l, 0 < x)
+    (hN : 0 < l.sum) (hC : 0 < (l.map (· ^ 2)).sum) : 1 ≤ collisionRatio l := by
+  let C := (l.map (· ^ 2)).sum
+  have h := square_nonneg l.sum C l hp
+  rw [square_total] at h
+  have h' : 0 ≤ l.sum * (l.sum * (l.map (· ^ 3)).sum - C^2) := by
+    unfold C at *
+    linarith
+  have h'' := sub_nonneg.mp (nonneg_of_mul_nonneg_right h' hN)
+  rw [collisionRatio, le_div_iff₀ (by positivity), one_mul]
+  exact_mod_cast h''
+
+private theorem risk_lower {L r : ℝ} (hL : 3 ≤ L) (hr : 1 ≤ r) :
+    0 ≤ relativeRisk L r := by
+  have : 0 < L := by linarith
+  have : 0 < L-1 := by linarith
+  have : 0 < L-2 := by linarith
+  have : 0 ≤ r-1 := by linarith
+  unfold relativeRisk
+  positivity
+
+private theorem risk_increasing {L : ℝ} (hL : 3 ≤ L) : StrictMono (relativeRisk L) := by
+  intro x y hxy
+  have h₁ : 0 < L := by linarith
+  have h₂ : 0 < L-1 := by linarith
+  have h₃ : 0 < L-2 := by linarith
+  unfold relativeRisk
+  exact div_lt_div_of_pos_right
+    (add_lt_add_right (mul_lt_mul_of_pos_left (sub_lt_sub_right hxy 1)
+      (by positivity : 0 < 4 * (L-2))) _) (mul_pos h₁ h₂)
+
+private theorem scene_ratio : collisionRatio [9,11,13] = 140481 / 137641 := by
+  norm_num [collisionRatio]
+
+private theorem cost_gap {L w : ℝ} (hL : 3 ≤ L) (hw : w ≤ 1) :
+    comparisonCost L w [9,11,13] < Real.log 66 := by
+  have hr : 0 ≤ relativeRisk L (collisionRatio [9,11,13]) :=
+    risk_lower hL (by rw [scene_ratio]; norm_num)
+  have hlt : relativeRisk L (collisionRatio [9,11,13]) < 1 := by
+    rw [scene_ratio, relativeRisk, div_lt_iff₀
+      (mul_pos (by linarith : 0 < L) (by linarith : 0 < L-1))]
+    nlinarith [sq_nonneg (L-3)]
+  have h := mul_le_of_le_one_left (Real.log_nonneg (show 1 ≤
+    1 + relativeRisk L (collisionRatio [9,11,13]) by linarith)) hw
+  have k := Real.log_lt_log (show 0 < 1 + relativeRisk L (collisionRatio [9,11,13]) by linarith)
+    (show 1 + relativeRisk L (collisionRatio [9,11,13]) < 2 by linarith)
+  have eq : Real.log (66 : ℝ) = Real.log 33 + Real.log 2 := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    norm_num
+  unfold comparisonCost
+  rw [eq, show (([9,11,13] : List ℤ).sum : ℝ) = 33 by norm_num]
+  exact add_lt_add_right (h.trans_lt k) _
+
+theorem scene_eligible :
+    let l : List ℤ := [9,11,13]
+    (∀ x ∈ l, 0 < x) ∧ l.Pairwise (· ≤ ·) ∧ 0 < l.sum ∧
+    1089*(l.map (· ^ 2)).sum = 371*l.sum^2 := by
+  norm_num [List.pairwise_cons]
+
+/-- Global strict minimum over *all* positive integer capacities. The moment
+ratio, estimator and cost remain inputs. Sorting names each partition once. -/
+theorem finite_cost_selector {L w : ℝ} (hL : 3 ≤ L) (hw : 0 < w) (hw' : w ≤ 1)
+    (l : List ℤ) (hp : ∀ x ∈ l, 0 < x) (ho : l.Pairwise (· ≤ ·))
+    (hN : 0 < l.sum) (hp₂ : 1089*(l.map (· ^ 2)).sum = 371*l.sum^2)
+    (hne : l ≠ [9,11,13]) :
+    comparisonCost L w [9,11,13] < comparisonCost L w l := by
+  rcases scale_gap _ _ hN hp₂ with h | h
+  · have hq : (l.map (· ^ 2)).sum = 371 := by rw [h] at hp₂; omega
+    have h₃ : 4257 < (l.map (· ^ 3)).sum := by
+      by_contra! hh
+      exact hne (scene_from_moments 11 (by decide) l hp ho h hq hh)
+    have hr : collisionRatio [9,11,13] < collisionRatio l := by
+      rw [scene_ratio, collisionRatio, h, hq]
+      generalize (l.map (· ^ 3)).sum = u at h₃ ⊢
+      norm_num
+      linarith [show (4257 : ℝ) < u by exact_mod_cast h₃]
+    have hr₀ : 0 ≤ relativeRisk L (collisionRatio [9,11,13]) :=
+      risk_lower hL (by rw [scene_ratio]; norm_num)
+    unfold comparisonCost
+    rw [h, show ([9,11,13] : List ℤ).sum = 33 by decide]
+    exact add_lt_add_right (mul_lt_mul_of_pos_left
+      (Real.log_lt_log (by linarith) (add_lt_add_right (risk_increasing hL hr) _)) hw) _
+  · have hC : 0 < (l.map (· ^ 2)).sum := by
+      have : 0 < l.sum^2 := by positivity
+      linarith
+    have hr := risk_lower hL (ratio_lower l hp hN hC)
+    have hlog := Real.log_le_log (by norm_num : (0:ℝ) < 66)
+      (show (66:ℝ) ≤ l.sum by exact_mod_cast h)
+    exact (cost_gap hL hw').trans_le (hlog.trans (le_add_of_nonneg_right
+      (mul_nonneg hw.le (Real.log_nonneg (le_add_of_nonneg_right hr)))))
 
 end D0.Synthesis.ZoneCountCompleteness
