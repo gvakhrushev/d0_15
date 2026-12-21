@@ -1857,35 +1857,35 @@ The resulting probabilities are
 P_N(a)=B_N(\Pi_a)=\frac{\operatorname{Tr}(\Pi_a R_N)}{\operatorname{Tr}(R_N)}.
 ```
 
-[BornFinite](../03_FORMALIZATION/D0/Core/BornFinite.lean) addresses the normalization step. Fix a finite family `r_i≥0` with positive sum and require response recovery
+[BornFinite](../03_FORMALIZATION/D0/Core/BornFinite.lean) addresses the normalization step. Fix a finite family $r_i\ge0$ with positive total $R$ and require response recovery
 
 ```math
-p_i\sum_jr_j=r_i.
+p_iR=r_i,\qquad R=\sum_i r_i.
 ```
 
-The theorem
+Dividing by $R$ and summing give $p_i=r_i/R$, $p_i\ge0$ and $\sum_i p_i=1$. The last equality is redundant as an input. This is the scope of `D0-QM-BORN-001` and `D0-QM-BORN-002`. For a record which already stores probabilities, the corresponding fields of `TwoOutcomeBorn` are assumptions.
+
+**Which information is lost?** Two raw responses $r,s$ give the same probabilities exactly when $s_i=c r_i$ for a common $c>0$. Indeed, equality forces
+$c=\sum_i s_i/R$ and the converse follows by cancellation. The total recovers this scale. Without it the normalized readout need not determine the full price in Book 03.
 
 ```text
 D0.finite_born_readout_unique_on_finite_outcomes
-```
-
-proves `p_i=r_i/(Σ_jr_j)` for every finite outcome, and
-
-```text
 D0.finite_born_no_alternative_readout
+D0.finite_response_equal_weights_iff
 ```
 
-excludes any other assignment under that equation. [BornFiniteEffects](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean) applies the same argument to frames, coarse-grained outcomes and product responses. A derivation of the response itself must come earlier.
+[BornFiniteEffects](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean) applies the same argument to frames, coarse-grained outcomes and product responses. If two unequal positive responses are reported in
+the ratio $(r_i/r_j)^e$ for a natural exponent $e$, recovery forces $e=1$. Equal channels cannot test this. Each conclusion assumes a response rule. A derivation of the physical response must come earlier.
 
 ### 02.22.2 Theorem: finite entropy/coupling macro bridge source
 
-The proposed HST comparison requires a centred subgaussian law. Start by specifying how a random variable is obtained from the operator
+Start with the random variable assigned to the proposed operator
 
 ```math
 \mathsf P_{archive}^{D0}=-\frac{\delta_0^8}{30}\Pi_N,
 ```
 
-The coefficient alone cannot ensure centring. The test in `vp_archive_subgaussian_hst_admissibility.py` uses a uniform distribution on the eight points `±0.2 e_i` in four dimensions. Their mean is zero by symmetry. In each unit direction the moment generating function is an average of `cosh(0.2 t v_i)≤exp(0.2² t²/2)`. Realizing that law from the archive operator is a separate input.
+The coefficient alone cannot ensure centering. The law in `vp_archive_subgaussian_hst_admissibility.py` is uniform on the eight points $\pm e_i/5$ in four dimensions. Its covariance is $I/100$. [Book 06 §06.26](../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0626-fluctuations-of-a-finite-archive-source) proves comparison with a contracted Gaussian and constructs the entropy maximizer. The physical map from the operator to this fixed law remains open.
 
 ### 02.22.3 Theorem: finite CHSH support
 
@@ -1934,7 +1934,7 @@ C_0\xleftarrow{\partial_1}C_1\xleftarrow{\partial_2}C_2,
 \qquad \partial_1\partial_2=0.
 ```
 
-Thus any edge current of the form `∂₂f` has zero boundary. To obtain a Ward identity for a physical action one must relate its actual current to this complex. Cancellation of chiral anomalies is an additional representation test.
+In `D0-GAUGE-MATTER-001` the generic pair stores compatibility. For the [tripartite boundary matrices](../03_FORMALIZATION/D0/Topology/GenericTripartiteFirstHomologyRing.lean), `boundary1R_boundary2R_zero` proves it over any commutative ring. An edge current of the form $\partial_2 f$ therefore has zero boundary. A physical Ward identity requires a derivation of this form for the actual current.
 
 For a specified left-handed Weyl inventory check
 
@@ -1945,7 +1945,7 @@ A_{YYY}=0,
 A_{grav^2Y}=0.
 ```
 
-Each sum depends on the assigned charges and multiplicities. Book 04 describes the inventory.
+In `D0-GAUGE-MATTER-002` the four sums vanish for the charges and multiplicities stated in Book 04. Omitting the charge $+1$ singlet changes the cubic and gravitational sums.
 
 ### Conditions for the gauge interpretation
 

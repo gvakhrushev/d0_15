@@ -97,14 +97,22 @@ class SummaryTests(unittest.TestCase):
 class RenderingTests(unittest.TestCase):
     def test_both_status_axes_survive(self):
         data=row(release_status='PROOF-TARGET')
-        with patch.object(gen, 'rows', return_value=[data]): text=gen.render_claimmap()
+        with patch.object(gen, 'rows', side_effect=[[data], []]):
+            text = gen.render_claimmap()
         self.assertIn('leanStatus := "LEAN_PROVED"', text)
         self.assertIn('releaseStatus := "PROOF-TARGET"', text)
         self.assertIn('status := ClaimStatus.openObligation', text)
 
+    def test_assumptions_keep_full_names(self):
+        assumption = dict(assumption_id="ASSUMP-MOCK", lean_file="D0/A.lean", lean_name="D0.A.X")
+        with patch.object(gen, "rows", side_effect=[[row()], [assumption]]):
+            text = gen.render_claimmap()
+        self.assertIn('("ASSUMP-MOCK", "D0.A", "D0.A.X")', text)
+
     def test_names_are_preserved_not_interpreted_as_proofs(self):
         data=row(lean_module='D0.A;D0.B',lean_theorem='foo;Bar.baz')
-        with patch.object(gen,'rows',return_value=[data]): text=gen.render_claimmap()
+        with patch.object(gen, 'rows', side_effect=[[data], []]):
+            text = gen.render_claimmap()
         self.assertIn('moduleName := "D0.A;D0.B"',text)
         self.assertIn('theoremName := "foo;Bar.baz"',text)
         self.assertIn('metadata, not elaborated references',text)
@@ -113,7 +121,7 @@ class RenderingTests(unittest.TestCase):
         self.assertEqual(gen.esc('A"B\\C\nD'),'A\\"B\\\\C D')
 
     def test_no_lean_rows_remain_outside_lean_view(self):
-        with patch.object(gen,'rows',return_value=[row(),row(claim_id='PY',lean_module='')]):
+        with patch.object(gen, 'rows', side_effect=[[row(), row(claim_id='PY', lean_module='')], []]):
             text=gen.render_claimmap()
         self.assertIn('claimId := "TEST"',text)
         self.assertNotIn('claimId := "PY"',text)

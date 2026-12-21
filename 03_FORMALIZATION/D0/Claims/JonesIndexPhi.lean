@@ -1,24 +1,11 @@
 import D0.Core.Phi
-import Mathlib.Tactic
+import D0.NumberTheory.JonesSlotSelector
 
 /-!
-# D0-JONES-INDEX-PHI-001 — φ is the n=5 Jones index value (Lean algebraic core)
+# D0-JONES-INDEX-PHI-001 — exact arithmetic at n = 5
 
-Python certificate: `04_CERTIFICATES/vp_jones_index_phi_finite.py` (the trig series `4cos²(π/n)`,
-n=3..6 = 1,2,φ²,3, is verified numerically there).
-
-Jones' subfactor index theorem (Invent. Math. 72, 1983) quantizes the index of a type-II₁
-subfactor: in `[1,4)` the only admissible values are `{4cos²(π/n) : n=3,4,5,…}`. The n=5 slot
-is `4cos²(π/5) = (3+√5)/2 = φ²` — the squared Fibonacci quantum dimension `d_τ = φ`. This
-module closes the **algebraic core** with no floating point, reusing the frozen `D0.Core.Phi`:
-
-  * `(3+√5)/2 = φ²`               (the n=5 value is exactly φ²);
-  * `φ² = φ + 1`                  (the Fibonacci fusion relation `τ⊗τ = 1 ⊕ τ`, `d_τ = φ`).
-
-The trig identity `4cos²(π/5) = (3+√5)/2` (via `cos(π/5) = (1+√5)/4`) is not available as a
-Mathlib lemma in this pin, so it is verified numerically in the cert; the algebraic value
-`(3+√5)/2 = φ²` is closed here. The Jones quantization OBSTRUCTION (no index in `(1,4)` other
-than the series) is the external owner `ASSUMP-JONES-INDEX`; it is not re-proved.
+The trigonometric identity uses `Real.cos_pi_div_five` through
+`jonesSlot_five`. The subfactor interpretation requires ASSUMP-JONES-INDEX.
 -/
 
 namespace D0.Claims
@@ -38,10 +25,9 @@ theorem fib_quantum_dim_fusion : phi ^ 2 = phi + 1 := phi_sq
 theorem jones_index_n5_eq_phi_add_one : (3 + Real.sqrt 5) / 2 = phi + 1 := by
   rw [jones_index_n5_value]; exact phi_sq
 
-/-- **D0-JONES-INDEX-PHI-001.** The Jones index value forced at slot n=5 of the quantized
-series is the golden number `φ² = φ + 1 = (3+√5)/2` — the squared Fibonacci quantum dimension.
-The quantization OBSTRUCTION (no index in `(1,4)` other than `4cos²(π/n)`) is the external
-owner `ASSUMP-JONES-INDEX`; here the n=5 value is closed exactly. -/
+theorem jones_slot_five_value : D0.NumberTheory.jonesSlot 5 = phi ^ 2 :=
+  D0.NumberTheory.jonesSlot_five.trans jones_index_n5_value
+
 theorem jones_index_phi :
     (3 + Real.sqrt 5) / 2 = phi ^ 2 ∧ phi ^ 2 = phi + 1 :=
   ⟨jones_index_n5_value, phi_sq⟩

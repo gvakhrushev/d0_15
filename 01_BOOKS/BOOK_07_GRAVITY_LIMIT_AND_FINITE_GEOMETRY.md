@@ -1061,7 +1061,7 @@ symbolic readout would also have to specify its partition.
 
 ## 07.26 Graph distance, signature and the smooth limit
 
-A role count permits the Clifford convention $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$ for $\eta=\operatorname{diag}(1,-1,-1,-1)$. Assigning opposite signs is a choice of form. The following distance calculation is positive.
+The four matrices in `D0-CARRIER-003` satisfy $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$ with the chosen convention $\eta=\operatorname{diag}(1,-1,-1,-1)$. The role count alone leaves the choice of sign open. The following distance calculation is positive.
 
 Give each unit edge $(i,j)$ a two-dimensional block with $D$ the endpoint swap and $f$ acting by $\operatorname{diag}(f_i,f_j)$. Taking their direct sums gives
 
@@ -1071,7 +1071,7 @@ $$
 
 Telescoping along a shortest path bounds $|f_p-f_q|$ by the graph distance on this unit ball. The function $f_x=d(p,x)$ attains equality (`D0-CONNES-DISTANCE-GEODESIC-001`). On the path of three vertices, using vertex adjacency for $D$ instead gives norm $\sqrt2$ for $f=(0,1,2)$, versus one with edge blocks. No clock enters this calculation.
 
-`D0-IM-003` supplies a semigroup identity. The smooth interpretation in `D0-SMOOTH-MANIFOLD-PASSPORT-001` depends on two additional steps.
+`D0-IM-003` supplies a semigroup identity. `D0-SMOOTH-001` takes compatibility, nondegeneracy, heat convergence, a four-dimensional Weyl law and signature as inputs. The smooth interpretation in `D0-SMOOTH-MANIFOLD-PASSPORT-001` also depends on two steps.
 
 - `D0-RIEFFEL-GHP-CONTINUUM-OWNER-001` requires a specified convergence claim (`ASSUMP-RIEFFEL-GHP`).
 - `D0-CONNES-RECONSTRUCTION-OWNER-001` requires the hypotheses of reconstruction on the limit (`ASSUMP-CONNES-RECONSTRUCTION`).

@@ -75,7 +75,7 @@ def render_all(registry=REG):
 
 def render_claimmap(registry=REG):
     cr=rows('claims.csv', registry)
-    body=['-- AUTO-GENERATED from 02_REGISTRY/claims.csv by tools/generate_lean_views.py.',
+    body=['-- AUTO-GENERATED from 02_REGISTRY/{claims,assumptions}.csv by tools/generate_lean_views.py.',
           '-- Do not edit by hand; run `python tools/generate_lean_views.py`.', '',
           '-- Names below are metadata, not elaborated references to Lean declarations.',
           '-- Only rows with a lean_module are emitted; claims.csv remains the full registry.',
@@ -100,6 +100,12 @@ def render_claimmap(registry=REG):
           f'releaseStatus := "{esc(r.get("release_status", "").strip())}", '
           f'status := ClaimStatus.{claim_status(r)} }}' )
     body.append(',\n'.join(entries))
+    body += ['  ]', '',
+             '-- Assumption ID, module and fully qualified declaration from assumptions.csv.',
+             'def assumptionMap : List (String × String × String) :=', '  [']
+    refs = [(r['assumption_id'], module_from_file(r['lean_file']), r['lean_name'])
+            for r in rows('assumptions.csv', registry)]
+    body.append(',\n'.join(f'    ("{esc(a)}", "{esc(m)}", "{esc(t)}")' for a, m, t in refs))
     body += ['  ]','',
              'theorem claimMap_nonempty : claimMap ≠ [] := by',
              '  intro h',

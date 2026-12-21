@@ -26,5 +26,12 @@ run_cmd do
       unless found.size == 1 do
         logError m!"{row.claimId}: {entry} in {row.moduleName} resolves to {found}"
       checked := checked + 1
+  if D0.assumptionMap.isEmpty then throwError "Empty assumption ledger"
+  for (id, mod, decl) in D0.assumptionMap do
+    let some i := env.getModuleIdx? mod.toName
+      | throwError "{id}: assumption module {mod} missing from D0.All"
+    unless env.header.moduleData[i]!.constNames.contains decl.toName do
+      logError m!"{id}: no declaration {decl} in {mod}"
+  logInfo m!"Checked {D0.assumptionMap.length} assumption declarations."
   if checked == 0 then throwError "The claim map contained no declaration references"
   logInfo m!"Checked {checked} declaration references in {D0.claimMap.length} rows with Lean modules."

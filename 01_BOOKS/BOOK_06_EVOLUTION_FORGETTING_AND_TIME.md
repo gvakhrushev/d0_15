@@ -918,29 +918,36 @@ K^*(y_j\mid r)=\frac{\exp(\theta(r)y_j)}{\sum_k\exp(\theta(r)y_k)},
 
 The derivative of $\log\sum_j\exp(\theta y_j)$ is the mean, and the second derivative is the strictly positive variance. The mean varies continuously from the minimum to the maximum, giving a unique finite $\theta(r)$. The difference in entropy from the optimum is the relative entropy of any feasible competitor with respect to $K^*$. This proves maximality and uniqueness.
 
-An endpoint mean forces support on the extremizers and the maximum-entropy law is uniform there. No finite $\theta$ realizes that endpoint on a nonconstant grid. A mean outside the closed interval is infeasible. A BAO or RG comparison must first verify these hypotheses for its own retained response.
+An endpoint mean forces support on its extremizers, with uniform weights at maximum entropy. No finite $\theta$ attains it. A mean outside the interval is infeasible. Applying this calculation to BAO or RG requires an appropriate retained response. The exact step $\Lambda\varphi^{-k}\mapsto\Lambda\varphi^{-(k+1)}$ in `D0-RG-001` leaves smooth interpolation open. Any nonzero step recovers the same slope for an affine function.
 
 ## 06.26 Fluctuations of a finite archive source
 
-Assume a real centered readout $\mathsf A_k$ satisfies $|\mathsf A_k|\le a$ with $a=\delta_0^8/30$. This is an assumption on the
-source. Set $Z_k=\mathsf A_k/a$. Convexity bounds $e^{tz}$ on $[-1,1]$ by the chord joining its endpoint values. Taking expectations gives
+Assume a centered real readout $|\mathsf A_k|\le a=\delta_0^8/30$. Set $Z_k=\mathsf A_k/a$. Bounding $e^{tz}$ by its chord on $[-1,1]$ gives $\mathbb E e^{tZ_k}\le\cosh t\le e^{t^2/2}$. [Lean](../03_FORMALIZATION/D0/Probability/SubgaussianArchive.lean) proves the projection bound for centered finite laws.
+
+For $N^{-1/2}\sum_{k=1}^N Z_k$, independence or conditional centering given the past lets us iterate the bound at $t/\sqrt N$. Marginal centering alone fails. If every $Z_k$ repeats the same fair sign, the variance of the sum after rescaling is $N$.
+
+**Exact Gaussian comparison for one law.** In `D0-HST-ARCHIVE-001` the same eight atoms $x_i=\pm e_j/5$ carry mass $1/8$ at every stage. Let $G$ be standard Gaussian in four dimensions. Independently choose a uniform axis $J$ and put $X=e_J\operatorname{sign}(G_J)/5$. For $c=\sqrt{\pi/2}/5<1$,
 
 $$
-\mathbb E e^{tZ_k}\le\cosh t\le e^{t^2/2}.
+\mathbb E[cG\mid X]=X,\qquad \mathbb E f(X)\le\mathbb E f(cG).
 $$
 
-To extend the same estimate to
+The first identity uses $\mathbb E|G_j|=\sqrt{2/\pi}$ and independence. The second follows by conditional Jensen for every integrable convex test. [Hua, Song and Tudose, Proposition 3.3](https://arxiv.org/pdf/2605.10908v2#page=7) therefore applies. Their strict comparison is stronger than a bound on selected moments.
+
+**A direct solution for these atoms.** Write $q_i(y)\propto\exp(\beta x_i\cdot y)$ with $\sum_iq_i=1$. Symmetry gives $\mathbb E q_i(G)=1/8$ and $\mathbb E[G q_i(G)]$ parallel to $x_i$ with one common coefficient. Requiring $\mathbb E[Gq_i(G)]=x_i/8$ reduces to
 
 $$
-X_N=N^{-1/2}\sum_{k=1}^N Z_k ,
+\mathbb E\sum_i q_i(G)\, x_i\cdot G=1/25.
 $$
 
-one needs control of dependence. Independence suffices by multiplying the bounds at $t/\sqrt N$. Conditional
-centering given the past also suffices by applying the chord bound inside successive conditional expectations.
+The left side starts at zero. Its derivative is the expected conditional variance of $x_i\cdot G$, strictly positive at every finite $\beta$. Its limit is $\mathbb E\max_j |G_j|/5\ge\sqrt{2/\pi}/5>1/25$. Gaussian first and second moments justify the limit and differentiation. Thus one positive $\beta$ works.
 
-If $Z_k=Z_1$ for all $k$, with $Z_1=\pm1$ equally likely, then $\operatorname{Var}X_N=N$. The claimed
-uniform bound would give variance at most one. This test rules out an inference from marginal bounds alone.
-For vector outputs give bounds on all required projections. `D0-HST-ARCHIVE-001` checks a particular finite distribution and selected tests. A Gaussian comparison needs the hypotheses of the external theorem.
+For any competitor $p$ with these masses and moments, $\mathbb E[H(q)-H(p)]=\mathbb E D_{\rm KL}(p\Vert q)\ge0$ since the expected logit terms cancel. [Lean](../03_FORMALIZATION/D0/Probability/EntropyCouplingKernel.lean) proves the entropy bound and equality if and only if the posteriors agree almost everywhere (`D0-ARCHIVE-ENTROPY-001`).
+
+**From the model to an instrument.** An atom label need not be a physical record. The map from the archive operator to the eight-point law remains open. A detector reading factors through a chosen posterior exactly when it agrees on inputs with that same posterior. Almost-everywhere uniqueness leaves exceptional inputs to the protocol (`D0-ARCHIVE-GAUSSIAN-CHANNEL-001`).
+
+In `D0-DM-CLASSICALITY-001` the assumed bound is $\eta B/\sqrt m$ for $m>1$ averaged modes, raw bound $B$ and coupling $\eta$. Even with $m=4$, $\eta=1$ and noise 1, the choices $B=0,1$ give different
+bounds below noise at one input. This [counterexample](../03_FORMALIZATION/D0/Probability/ArchiveClassicalGaussianChannel.lean) excludes a deduction of factorization from noise suppression alone.
 
 ## 06.27 Lepton magnetic moment as RG/forgetting bridge
 
@@ -957,17 +964,10 @@ The [comparison protocol](../05_EXPERIMENTS/LEPTON_GM2_PASSPORT/D0_LEPTON_GM2_AN
 An ordered index $n$ and a modulus $q>0$ give a map $n\mapsto(n,n\bmod q)$. Its branches are arithmetic progressions. A near return motivates a particular modulus only after a phase, tolerance and selection rule have been specified. Distances and a physical spatial interpretation need further structure.
 
 ## 06.29 Phase unfolding and return windows
+Book 01 §01.19 describes the residue classes. Section 06.8 supplies a matrix with traces $(-1)^n L_n$. The phase rotation in §01.21 instead adds $\alpha_{\rm D0}=\varphi^{-2}$ modulo one. An irrational rotation has no exact positive period. The toral automorphism itself has periodic points, including the origin.
 
-Book 01 §01.19 describes the residue classes. Section 06.8 supplies a
-matrix with traces $(-1)^n L_n$. The phase rotation in §01.21 instead adds
-$\alpha_{\rm D0}=\varphi^{-2}$ modulo one. An irrational rotation has no exact positive
-period. The toral automorphism itself has periodic points, including the origin.
-
-The two reported windows use $(q_T,m_T)=(44,7)$ and $(q_{\rm EW},m_{\rm EW})=(710,113)$ under
-the return conventions of §§01.22 and 07.23. Euler's totient gives $\varphi_E(44)=20=d_{13}$
-and $\varphi_E(710)=280=8\cdot35$. These are counts of coprime residue classes. Check which
-rotation is used for each approximation before
-interpreting a numerator as an observed winding.
+The conventions of §§01.22 and 07.23 give the windows $(44,7)$ and $(710,113)$. In `D0-PHASE-UNFOLD-002` the totients $\varphi_E(44)=20=d_{13}$
+and $\varphi_E(710)=280=8\cdot35$ count coprime residue classes. Check the rotation before interpreting a numerator as a physical winding.
 
 ## 06.30 Irrational rotation and the choice of phase
 

@@ -26,7 +26,7 @@ class AssumptionReviewTest(unittest.TestCase):
         a, count, links = review.render(self.root)
         b, _, _ = review.render(self.root)
         self.assertEqual(a, b)
-        self.assertEqual((count, links), (31, 39))
+        self.assertEqual((count, links), (31, 33))
         with p.with_name("claims.csv").open(encoding="utf-8", newline="") as f:
             original = list(csv.DictReader(f))
         expected = {(assumption, r["claim_id"]) for r in original
@@ -37,6 +37,22 @@ class AssumptionReviewTest(unittest.TestCase):
         self.assertEqual(len(actual), links)
         self.assertEqual(before, p.read_bytes())
         self.assertIn('NONAUTHORITATIVE_AUDIT', a)
+
+    def test_hst_is_only_used_by_the_gaussian_coupling(self):
+        text, _, _ = review.render(self.root)
+        records = {r["assumption_id"]: r for r in csv.DictReader(io.StringIO(text))}
+        hst = records["ASSUMP-HST-EXTERNAL"]
+        self.assertEqual(hst["ledger_claim_id"], "D0-HST-ARCHIVE-001")
+        self.assertEqual(set(hst["direct_claim_refs"].split(";")), {
+            "D0-HST-ARCHIVE-001", "D0-ARCHIVE-ENTROPY-001", "D0-ARCHIVE-GAUSSIAN-CHANNEL-001",
+        })
+        with (self.root / "02_REGISTRY/claims.csv").open(encoding="utf-8", newline="") as f:
+            claims = {r["claim_id"]: r for r in csv.DictReader(f)}
+        for k in ("D0-QM-BORN-001", "D0-QM-BORN-002", "D0-GAUGE-MATTER-001",
+                  "D0-LEAN-CORE-001", "D0-LEAN-BRIDGE-001"):
+            self.assertEqual(claims[k]["assumption_ids"], "", k)
+        for k in ("D0-LEAN-CORE-001", "D0-LEAN-BRIDGE-001"):
+            self.assertEqual(claims[k]["release_status"], "FORMALISM")
 
     def test_unit_normalization_and_general_exclusion_have_different_hypotheses(self):
         p = self.root / "02_REGISTRY" / "claims.csv"

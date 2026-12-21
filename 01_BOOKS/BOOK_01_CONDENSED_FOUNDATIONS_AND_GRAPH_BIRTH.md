@@ -2178,8 +2178,8 @@ Each vertex in the 13-zone has degree 20. The proposed mass comparison uses this
 
 ## 01.21 Hurwitz-rigid phase generator and non-resonant spatial unfolding
 
-The phase model identifies its increment in
-turns with the normalized return weight,
+In `D0-PHI-HURWITZ-001` the phase model identifies its
+increment in turns with the normalized return weight,
 
 ```math
 \alpha_{D0}=p^2=\varphi^{-2}.
@@ -2303,10 +2303,10 @@ algebraic value of the cosine.
 4\cos^2(\pi/5)=\tfrac{3+\sqrt5}{2}=\varphi^2,
 ```
 
-The third and fourth slots are 1 and 2. The fifth slot is irrational
-and therefore the first irrational value. The sixth is 3.
-This is the finite identity used by `D0-JONES-INDEX-PHI-001`
-(`vp_jones_index_phi_finite.py` and `D0.Claims.JonesIndexPhi`).
+At $n=3,4$ the values are 1 and 2. At $n=5$ the value is irrational, so this is the least such $n$. The
+value at 6 is 3. [JonesSlotSelector](../03_FORMALIZATION/D0/NumberTheory/JonesSlotSelector.lean) proves
+minimality by excluding just 3 and 4. [JonesIndexPhi](../03_FORMALIZATION/D0/Claims/JonesIndexPhi.lean)
+connects the exact trigonometric value to `D0-JONES-INDEX-PHI-001`. See also `vp_jones_index_phi_finite.py`.
 
 An application has three more obligations.
 

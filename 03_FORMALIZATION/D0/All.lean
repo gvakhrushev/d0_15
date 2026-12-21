@@ -609,6 +609,7 @@ import D0.Probability.EntropyCouplingKernel
 import D0.Probability.ForgettingChannelCP
 import D0.Probability.ForgettingChannelPTP
 import D0.Probability.HSTExternalInterface
+import D0.Probability.SubgaussianArchive
 import D0.Representation.ArchiveFiberConservation
 import D0.Representation.CompatibleInvolutionClassification
 import D0.Representation.CompletionResidualCollapse
@@ -764,6 +765,7 @@ import D0.Topology.ArchiveShiftTopology
 import D0.Topology.BoundaryBoundary
 import D0.Topology.DeloneInstance
 import D0.Topology.FiniteCochainNoAxion
+import D0.Topology.GenericTripartiteFirstHomologyRing
 import D0.Topology.GradedIncidenceComplex
 import D0.Topology.HodgeAlgebraicRealization
 import D0.Topology.SceneTopHomologyOrientation
