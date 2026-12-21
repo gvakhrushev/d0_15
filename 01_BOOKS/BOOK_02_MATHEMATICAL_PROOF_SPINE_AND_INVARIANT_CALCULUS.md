@@ -1576,7 +1576,7 @@ $$
 Each row sums to one. Its characteristic polynomial is `(λ−1)(λ²+λ+39/160)`. Hence the eigenvalues
 are `1, −1/2 ± √10/40` (`D0-LAPLACIAN-SPECTRUM-FIX-001`, `vp_laplacian_3x3_correct.py`).
 
-The two relaxation values in §02.16.2 are the nonzero eigenvalues of `I−M`. They solve `160λ²−480λ+359=0`.
+The two nonzero eigenvalues of `I−M` solve $160x^2-480x+359=0$, so $(40x-60)^2=10$. Both are irrational. [Lean](../03_FORMALIZATION/D0/Synthesis/ActiveSpectrumClosedForm.lean) bounds both roots to verify the rounding in §02.16.2 (`D0-SYMMETRIC-FUNCTION-ACTIVE-SPECTRUM-001`).
 
 **Descent.** Let $A,D$ be the vertex adjacency and degree matrices. Let $C$ lift a zone
 value to every vertex in that zone. Then $AC=CA_W$, $DC=CD_W$ and $M=D_W^{-1}A_W$ for
@@ -2267,25 +2267,25 @@ $$
 x^3-33x^2+359x-1287=(x-9)(x-11)(x-13).
 $$
 
-`D0-TOP-HODGE-SPECTRAL-SCENE-RECONSTRUCTION-001`
-recovers the unordered
-partition in this class
-without imposing an order
-or search bound. The
-same calculation gives the generic result
+**One moment at the stated value.** Put $a\le b\le c$ temporarily and $d=a+b+c+6$.
+From $abcd=50193$, all four numbers are odd. If $a=1$ then $bc(b+c)\equiv3\pmod 7$.
+But $(b+c)^3-b^3-c^3$ would be $2$ modulo 7 and each of its three terms is $\pm1$.
+Hence $a\ge3$.
 
-$$
-(D,H,M_2)=(D',H',M_2')
-\Longrightarrow
-\{a,b,c\}_{\rm multiset}=\{a',b',c'\}_{\rm multiset}
-$$
+If $d\le38$, then $a\le10$ and $4abc\le a(32-a)^2\le4854$, too small.
+If $d\ge99$, then $abc\le507$, so $c\le56$. Now $a+b+c\ge93$ gives $b\ge19$,
+contradicting $abc\le507$. The sole divisor of $50193$ in $[39,98]$ is $39$.
+This gives $V=33$ and $T=1287$, which fix the unordered sizes by §01.8.
+[Lean](../03_FORMALIZATION/D0/Synthesis/TopHodgeSpectralSceneReconstruction.lean) proves this
+without a search bound as input (`D0-TOP-HODGE-SPECTRAL-SCENE-RECONSTRUCTION-001`).
 
-for arbitrary positive complete-tripartite scenes.  The proof passes through
-the actual roots-with-multiplicity of the reconstructed Vieta polynomial and
-uses no order, distinctness or search bound
-(`D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001`).  Explicit counterexamples
-after removing each coordinate show that the triple is minimal for this
-generic theorem.
+**Generic inverse.** Equality of $(D,H,M_2)$ implies equality of the root multisets by the
+[common cubic argument](../03_FORMALIZATION/D0/Combinatorics/TripartiteVieta.lean), including repeated roots
+(`D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001`).
+Dropping $H$ fails for $(2,6,6)$ and $(3,3,8)$, dropping $M_2$ for $(2,15,15)$ and $(3,3,50)$,
+and dropping $D$ for $(3,17,22)$ and $(4,8,33)$.
+Each pair agrees on the remaining coordinates.
+No spectral coordinate singles out a labelling.
 
 **From top Hodge data to normalized
 transfer.** For the row-normalized quotient
@@ -2298,14 +2298,14 @@ $$
 VE-T=(a+b)(a+c)(b+c)>0.
 $$
 
-The reconstructed `V,E,T` therefore determine the active
-polynomial. For the given scene `2VE/(VE−T)=359/160`,
-precisely the determinant of the two-mode transfer `T₂` in
-§02.18.4 (`D0-TOP-HODGE-NORMALIZED-QUOTIENT-SPECTRUM-001`).
+The active product $2VE/(VE-T)$ is $359/160$ here, equal to $\det T_2$ in §02.18.4
+(`D0-TOP-HODGE-NORMALIZED-QUOTIENT-SPECTRUM-001`). The squared separation of the roots is
+$(VE-9T)/(VE-T)$. The numerator $\sum_{\rm cyc}a(b-c)^2$ vanishes exactly at $a=b=c$.
 
-The multiset of eigenvalues is fixed. Rescaling the embedding
-from `X` to `2X` illustrates the
-remaining coordinate freedom.
+On $(b-d,b,b+d)$ the numerator is $6bd^2$. Changing $(9,11,13)$ to $(10,11,12)$
+quarters it. The squared separation changes
+from $1/40$ to $1/161$ because the degree
+product changes as well. Choosing the embedding $X$ still needs coordinates.
 
 For this scene the distinct degree fibres define
 an indicator map `C` and averaging map `R` with

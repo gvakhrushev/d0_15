@@ -1195,17 +1195,17 @@ $$
 x^3-33x^2+359x-1287=(x-9)(x-11)(x-13),
 $$
 
-and Lean proves directly that every canonical tripartite preimage has the
-unordered zone multiset
+**In this case the second moment alone suffices.** In the positive complete tripartite family
+$M_2=50193$ forces $\{a,b,c\}=\{9,11,13\}$, including the multiplicities.
+[Book 02, §02.34](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234-master-evolution-and-φ-quasicrystal-proof-spine) gives the divisor argument
+(`D0-TOP-HODGE-SPECTRAL-SCENE-RECONSTRUCTION-001`).
 
-$$
-\{a,b,c\}=\{9,11,13\}.
-$$
+The generic inverse uses all three coordinates (`D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001`).
+For instance, $K(2,6,6)$ and $K(3,3,8)$ share $D=72$ and $M_2=1440$ but have $H=25$ and $H=28$.
 
-This conclusion allows any order (`D0-TOP-HODGE-SPECTRAL-SCENE-RECONSTRUCTION-001`). The same
-polynomial argument reconstructs the unordered sizes of any positive complete-tripartite scene from the
-triple (`D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001`). Removing one coordinate can destroy uniqueness.
-For instance, $K(2,6,6)$ and $K(3,3,8)$ both give $D=72$ and $M_2=1440$ but have $H=25$ and $H=28$.
+The number of parts matters for the one-moment test. With $k$ parts, each top simplex has diagonal
+entry $k$ and $\sum_i(n_i-1)$ neighbors sharing a facet, each contributing one squared entry.
+Thus $M_2=(\prod_i n_i)(k^2+\sum_i(n_i-1))$. For $K(1,1,1,3,117)$ this is also $351\cdot143=50193$.
 
 **At the stated values two products suffice, even with no prescribed number of zones.** Suppose a list of natural sizes satisfies
 $$
@@ -1325,10 +1325,10 @@ So an invariant predicate cannot force a particular vertex
 (`no_invariant_m1_forced_scene_vertex`). A complete labelling would also
 have to survive a transposition (`D0-CANONICAL-WITHIN-ZONE-SELECTOR-M1-NOGO-001`).
 
-The unordered part sizes can still be read. Writing $(9,11,13)$ chooses
-the increasing order. The calculation assumes the positive complete
-tripartite family and the spectral data $(1287,960,50193)$.
-The numerical spectrum does not follow from M1 alone.
+The unordered part sizes can still be read.
+Writing $(9,11,13)$ chooses the increasing order.
+For the one-moment calculation we assume the positive complete tripartite family and
+$M_2=50193$. This numerical input does not follow from M1 alone.
 
 **Which vertex questions survive?** Take the [30 adjacent swaps](../03_FORMALIZATION/D0/Foundation/InvariantMinimal.lean).
 The list omits the two boundaries. Each move preserves the degree.

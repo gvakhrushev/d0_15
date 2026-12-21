@@ -1,4 +1,3 @@
-import Mathlib.Tactic
 import D0.Synthesis.TopHodgeNormalizedQuotientSpectrum
 
 /-!
@@ -24,10 +23,7 @@ recover the three elementary symmetric functions
 V = a+b+c,  E = ab+ac+bc,  T = abc.
 ```
 
-The previous owners stopped at this `V,E,T` reconstruction generically and
-proved equality of the unordered zone multiset only for the numerical scene.
-This module closes the generic inverse problem.  The key algebraic owner is
-the monic polynomial
+Use the common polynomial in `D0.Combinatorics.TripartiteVieta`.
 
 ```
 (X-a)(X-b)(X-c) = X³ - V X² + E X - T.
@@ -61,17 +57,15 @@ open D0.Synthesis.TopHodgeNormalizedQuotientSpectrum
 
 /-- The monic cubic whose root multiset is the three zone sizes. -/
 noncomputable def zoneRootPolynomial (a b c : ℚ) : Polynomial ℚ :=
-  (X - Polynomial.C a) * (X - Polynomial.C b) *
-    (X - Polynomial.C c)
+  D0.Combinatorics.TripartiteVieta.zoneRootPolynomial a b c
 
 /-- Vieta expansion of the zone-root polynomial. -/
 theorem zoneRootPolynomial_vieta (a b c : ℚ) :
     zoneRootPolynomial a b c =
       X ^ 3 - Polynomial.C (tripartiteV a b c) * X ^ 2 +
         Polynomial.C (tripartiteE a b c) * X -
-          Polynomial.C (tripartiteT a b c) := by
-  simp [zoneRootPolynomial, tripartiteV, tripartiteE, tripartiteT]
-  ring
+          Polynomial.C (tripartiteT a b c) :=
+  D0.Combinatorics.TripartiteVieta.zoneRootPolynomial_vieta a b c
 
 /-- Equality of the three elementary symmetric invariants forces equality of
 the complete zone-root polynomials. -/
@@ -80,25 +74,14 @@ theorem zoneRootPolynomial_eq_of_VET_eq
     (hV : tripartiteV a b c = tripartiteV a' b' c')
     (hE : tripartiteE a b c = tripartiteE a' b' c')
     (hT : tripartiteT a b c = tripartiteT a' b' c') :
-    zoneRootPolynomial a b c = zoneRootPolynomial a' b' c' := by
-  rw [zoneRootPolynomial_vieta, zoneRootPolynomial_vieta, hV, hE, hT]
+    zoneRootPolynomial a b c = zoneRootPolynomial a' b' c' :=
+  D0.Combinatorics.TripartiteVieta.zoneRootPolynomial_eq_of_VET_eq hV hE hT
 
 /-- The polynomial owner remembers the full root multiset, including repeated
 zone sizes. -/
 theorem zoneRootPolynomial_roots (a b c : ℚ) :
-    (zoneRootPolynomial a b c).roots = ({a, b, c} : Multiset ℚ) := by
-  rw [zoneRootPolynomial,
-    Polynomial.roots_mul
-      (mul_ne_zero
-        (mul_ne_zero (Polynomial.X_sub_C_ne_zero a)
-          (Polynomial.X_sub_C_ne_zero b))
-        (Polynomial.X_sub_C_ne_zero c)),
-    Polynomial.roots_mul
-      (mul_ne_zero (Polynomial.X_sub_C_ne_zero a)
-        (Polynomial.X_sub_C_ne_zero b)),
-    Polynomial.roots_X_sub_C, Polynomial.roots_X_sub_C,
-    Polynomial.roots_X_sub_C]
-  rfl
+    (zoneRootPolynomial a b c).roots = ({a, b, c} : Multiset ℚ) :=
+  D0.Combinatorics.TripartiteVieta.zoneRootPolynomial_roots a b c
 
 /-- **Generic Vieta rigidity.**  Three rational triples with equal elementary
 symmetric invariants have the same unordered multiset.  This is the missing
@@ -108,11 +91,8 @@ theorem unordered_triple_eq_of_VET_eq
     (hV : tripartiteV a b c = tripartiteV a' b' c')
     (hE : tripartiteE a b c = tripartiteE a' b' c')
     (hT : tripartiteT a b c = tripartiteT a' b' c') :
-    ({a, b, c} : Multiset ℚ) = ({a', b', c'} : Multiset ℚ) := by
-  rw [← zoneRootPolynomial_roots a b c,
-    ← zoneRootPolynomial_roots a' b' c']
-  exact congrArg Polynomial.roots
-    (zoneRootPolynomial_eq_of_VET_eq hV hE hT)
+    ({a, b, c} : Multiset ℚ) = ({a', b', c'} : Multiset ℚ) :=
+  D0.Combinatorics.TripartiteVieta.unordered_triple_eq_of_VET_eq hV hE hT
 
 /-- Natural-number form of generic Vieta rigidity. -/
 theorem unordered_nat_triple_eq_of_VET_eq
@@ -123,10 +103,8 @@ theorem unordered_nat_triple_eq_of_VET_eq
       tripartiteE a b c = tripartiteE a' b' c')
     (hT :
       tripartiteT a b c = tripartiteT a' b' c') :
-    ({a, b, c} : Multiset ℕ) = ({a', b', c'} : Multiset ℕ) := by
-  apply Multiset.map_injective
-    (Nat.cast_injective : Function.Injective (fun n : ℕ => (n : ℚ)))
-  simpa using unordered_triple_eq_of_VET_eq hV hE hT
+    ({a, b, c} : Multiset ℕ) = ({a', b', c'} : Multiset ℕ) :=
+  D0.Combinatorics.TripartiteVieta.unordered_nat_triple_eq_of_VET_eq hV hE hT
 
 /-! ## Inverse rigidity from the actual top-Hodge data -/
 
@@ -146,26 +124,8 @@ theorem equal_topHodge_data_force_equal_VET
     recoveredV p q r = recoveredV p' q' r' ∧
       recoveredE p q r = recoveredE p' q' r' ∧
       recoveredT p q r = recoveredT p' q' r' := by
-  have hDq : spectralD p q r = spectralD p' q' r' := by
-    simpa [spectralD] using
-      congrArg (fun n : ℕ => (n : ℚ)) hD
-  have hHq : spectralH p q r = spectralH p' q' r' := by
-    simpa [spectralH] using
-      congrArg (fun n : ℕ => (n : ℚ)) hH
-  have hM2q : spectralM2 p q r = spectralM2 p' q' r' := hM2
-  have hV :
-      recoveredV p q r = recoveredV p' q' r' := by
-    simp only [recoveredV]
-    rw [hDq, hM2q]
-  have hT :
-      recoveredT p q r = recoveredT p' q' r' := by
-    simp only [recoveredT]
-    exact hDq
-  have hE :
-      recoveredE p q r = recoveredE p' q' r' := by
-    simp only [recoveredE]
-    rw [hT, hV, hHq]
-  exact ⟨hV, hE, hT⟩
+  simp only [recoveredE, recoveredV, recoveredT, spectralM2, spectralD, spectralH,
+    hD, hH, hM2, and_self]
 
 /-- **Generic inverse-spectral rigidity theorem.**  Equal actual top-Hodge
 data determine the complete-tripartite isomorphism class, represented
@@ -188,25 +148,10 @@ theorem topHodge_inverse_spectral_rigidity
   rw [recoveredV_eq_tripartiteV, recoveredV_eq_tripartiteV] at hV
   rw [recoveredE_eq_tripartiteE, recoveredE_eq_tripartiteE] at hE
   rw [recoveredT_eq_tripartiteT, recoveredT_eq_tripartiteT] at hT
-  have hV' :
-      tripartiteV ((p + 1 : ℕ) : ℚ) ((q + 1 : ℕ) : ℚ)
-          ((r + 1 : ℕ) : ℚ) =
-        tripartiteV ((p' + 1 : ℕ) : ℚ) ((q' + 1 : ℕ) : ℚ)
-          ((r' + 1 : ℕ) : ℚ) := by
-    simpa [zoneSizeQ] using hV
-  have hE' :
-      tripartiteE ((p + 1 : ℕ) : ℚ) ((q + 1 : ℕ) : ℚ)
-          ((r + 1 : ℕ) : ℚ) =
-        tripartiteE ((p' + 1 : ℕ) : ℚ) ((q' + 1 : ℕ) : ℚ)
-          ((r' + 1 : ℕ) : ℚ) := by
-    simpa [zoneSizeQ] using hE
-  have hT' :
-      tripartiteT ((p + 1 : ℕ) : ℚ) ((q + 1 : ℕ) : ℚ)
-          ((r + 1 : ℕ) : ℚ) =
-        tripartiteT ((p' + 1 : ℕ) : ℚ) ((q' + 1 : ℕ) : ℚ)
-          ((r' + 1 : ℕ) : ℚ) := by
-    simpa [zoneSizeQ] using hT
-  exact unordered_nat_triple_eq_of_VET_eq hV' hE' hT'
+  apply unordered_nat_triple_eq_of_VET_eq
+  · simpa [zoneSizeQ] using hV
+  · simpa [zoneSizeQ] using hE
+  · simpa [zoneSizeQ] using hT
 
 /-- The theorem cannot and should not recover an ordering of the zones:
 permuting zone labels preserves all actual top-Hodge data. -/
