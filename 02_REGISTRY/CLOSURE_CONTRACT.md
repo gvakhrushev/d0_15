@@ -26,6 +26,16 @@ review](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc
 Follow a claim by its ID. A line in an earlier snapshot can refer to a
 different statement today.
 
+## Updating the registry
+
+Edit the claim, assumption, book or manually maintained alias target.
+Run `python3 -B tools/validate_repo.py --refresh` from the repository root and
+review the diff. It updates the book references and ownership index, assumption
+review, alias line references, Lean import list, Lean claim map, work status
+and the managed section of the root README. Without `--refresh` the same
+command checks for drift without writing. The [GR assembly](gr_assembly/README.md)
+has a separate acceptance procedure.
+
 ## Status and scope
 
 `lean_status` records the kind of evidence or outstanding formal work.

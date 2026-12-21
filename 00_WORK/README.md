@@ -263,7 +263,10 @@ not establish input identity.
 | Lean source | `python tools/lean_task_build.py narrow D0.Geometry.SomeModule` | One `python tools/lean_task_build.py final` after narrow targets pass, plus affected guards |
 | Registered certificate / BOOK / release inputs | Changed certificate and relevant hostile control | Registered suite when its dependency surface changes; exact evidence stays immutable |
 
-Useful structural commands (select those affected by the change):
+Select the structural checks affected by the change. The first command
+includes book navigation, claim strength and generated views. Use its
+`--refresh` flag to regenerate stale book, registry, Lean and work views.
+The gravity overview has its own generator.
 
 ```bash
 python tools/validate_repo.py
@@ -271,8 +274,6 @@ python tools/validate_work.py
 python tools/validate_agent_protocol.py
 python tools/gr_assembly.py check
 python tools/gr_assembly.py render --check
-python tools/render_work_status.py --check
-python tools/generate_lean_views.py --check
 ```
 
 Draft CI runs architecture/work/semantic guards and tooling fixture tests.

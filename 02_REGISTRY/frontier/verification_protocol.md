@@ -70,7 +70,7 @@ Link the statement to its evidence in [claims.csv](../claims.csv). Use a
 backticked certificate filename in the books. Match the release scope to
 the consumed result and the Lean status to the actual proof. CP1 does not normalize
 these two fields into a single status. Preserve IDs, scope and any failed
-comparison. Refresh affected views using their generators. Follow the
+comparison. Run `python3 -B tools/validate_repo.py --refresh` to update the affected views. Follow the
 [work instructions](../../00_WORK/README.md) for active task updates.
 
 ## Phase 6 — full gate and final report
@@ -80,10 +80,8 @@ the final inputs. These commands check the metadata and generated views.
 
 ```sh
 python3 -B tools/validate_repo.py
-python3 -B tools/generate_lean_views.py --check
 python3 -B tools/validate_work.py --self-test
 python3 -B tools/validate_work.py
-python3 -B tools/render_work_status.py --check
 ```
 
 For an affected Lean build, run `python3 -B tools/lean_task_build.py final` once

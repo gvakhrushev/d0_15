@@ -9,8 +9,8 @@ LEAN=ROOT/'03_FORMALIZATION'
 ALL=LEAN/'D0/All.lean'
 CLAIMMAP=LEAN/'D0/TheoremLedger/ClaimMap.lean'
 
-def rows(name):
-    with (REG/name).open(encoding='utf-8',newline='') as f:
+def rows(name, registry=REG):
+    with (registry/name).open(encoding='utf-8',newline='') as f:
         return list(csv.DictReader(f))
 
 def module_from_file(f:str)->str:
@@ -57,14 +57,14 @@ def claim_status(r):
     if not r.get('lean_module','').strip(): return 'notInLeanScope'
     return 'pythonCertRequired'
 
-def render_all():
+def render_all(registry=REG):
     mods=set()
-    for r in rows('claims.csv'):
+    for r in rows('claims.csv', registry):
         mods.update(x.strip() for x in r.get('lean_module','').split(';') if x.strip())
-    for r in rows('assumptions.csv'):
+    for r in rows('assumptions.csv', registry):
         f=r.get('lean_file','').strip()
         if f: mods.add(module_from_file(f))
-    for r in rows('formal_support.csv'):
+    for r in rows('formal_support.csv', registry):
         m=r.get('lean_module','').strip()
         if m: mods.add(m)
     body=['-- AUTO-GENERATED from 02_REGISTRY/{claims,assumptions,formal_support}.csv.',
@@ -73,8 +73,8 @@ def render_all():
     body += ['']
     return '\n'.join(body)
 
-def render_claimmap():
-    cr=rows('claims.csv')
+def render_claimmap(registry=REG):
+    cr=rows('claims.csv', registry)
     body=['-- AUTO-GENERATED from 02_REGISTRY/claims.csv by tools/generate_lean_views.py.',
           '-- Do not edit by hand; run `python tools/generate_lean_views.py`.', '',
           '-- Names below are metadata, not elaborated references to Lean declarations.',

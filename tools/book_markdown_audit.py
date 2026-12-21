@@ -177,6 +177,35 @@ def audit_book(path, certificate_dir):
     return issues
 
 
+def navigation_paths(root):
+    """Audit the entry documents and the local Markdown linked from AGENTS."""
+    registry = root / '02_REGISTRY'
+    agents = root / 'AGENTS.md'
+    paths = {root / 'README.md', agents, registry / 'research/README.md',
+             *registry.glob('*.md'), *(registry / 'frontier').glob('*.md')}
+    for url in LINK.findall(agents.read_text(encoding='utf-8')):
+        parsed = urlsplit(url)
+        if parsed.scheme or parsed.netloc:
+            continue
+        path = (root / unquote(parsed.path)).resolve()
+        if path.is_relative_to(root) and path.suffix == '.md' and path.is_file():
+            paths.add(path)
+    return sorted(paths)
+
+
+def navigation_issues(paths):
+    targets = {}
+    for path in paths:
+        lines = path.read_text(encoding='utf-8').splitlines()
+        skip, _ = fenced_lines(lines)
+        for n, line in enumerate(lines, 1):
+            if n in skip:
+                continue
+            for url in LINK.findall(re.sub(r'`+[^`]*`+', '', line)):
+                if problem := link_problem(path, url, targets):
+                    yield path, n, problem
+
+
 def main():
     totals = {category: 0 for category in CATEGORIES}
     books = sorted((ROOT / '01_BOOKS').glob('BOOK_*.md'))
@@ -190,6 +219,9 @@ def main():
             totals[category] += len(items)
             for item in items:
                 print(f'ERROR {path.relative_to(ROOT)} {category}: {item}')
+    for path, line, problem in navigation_issues(navigation_paths(ROOT)):
+        print(f'ERROR {path.relative_to(ROOT)}:{line} {problem}')
+        totals['links'] += 1
     for category, count in totals.items():
         print(f'{category}={count}')
     if any(totals.values()):

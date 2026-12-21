@@ -39,6 +39,18 @@ class BookMarkdownAuditTest(unittest.TestCase):
         self.assertEqual(issues['certificates'], ['vp_missing.py'])
 
 
+    def test_navigation_follows_the_entry_contract_one_step(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / 'AGENTS.md').write_text('[first](target.md#scope) [web](https://example.com/x.md)')
+            (root / 'README.md').write_text('[root](AGENTS.md)')
+            (root / '02_REGISTRY/research').mkdir(parents=True)
+            (root / '02_REGISTRY/research/README.md').write_text('Entry')
+            path = root / 'target.md'
+            path.write_text('# Scope\n[broken](missing.md)\n`[literal](not-a-link.md)`')
+            self.assertEqual(list(audit.navigation_issues(audit.navigation_paths(root))),
+                             [(path, 2, 'missing file missing.md')])
+
     def test_relative_links_and_duplicate_headings(self):
         issues = self.check(
             '# One\n# One\n<a name="legacy"></a>\n'

@@ -45,30 +45,28 @@ jobs:
       - name: Install certificate dependencies
         run: pip install -r requirements.txt
 
-      - name: Validate canonical architecture
+      - name: Validate sources, book links, claim scope and generated views
         run: python tools/validate_repo.py
 
       - name: Formalization debt non-growth
         run: python tools/formalization_debt_audit.py --check
 
-      - name: Claim-strength lint
+      - name: Claim-strength negative controls
         run: |
           python tools/lint_claim_strength.py --self-test
-          python tools/lint_claim_strength.py
 
       - name: Claim metadata coverage and hostile controls
         run: |
           python tools/test_claim_map_coverage.py
           python 03_FORMALIZATION/tools/check_claim_map_coverage.py
-          python tools/book_claim_coverage.py --check
 
       - name: No proof shortcuts in core, bridges or support modules
         run: python 03_FORMALIZATION/tools/check_no_sorry_in_core.py --all
 
-      - name: Check generated Lean views
+      - name: Test Lean and registry rendering
         run: |
           python tools/test_generate_lean_views.py
-          python tools/generate_lean_views.py --check
+          python tools/test_registry_views.py
 
       - name: Active work control
         run: |
@@ -108,14 +106,10 @@ jobs:
           python tools/test_finite_mincut_certificate.py
           python tools/test_feedback_optimization.py
           python tools/test_book_markdown_audit.py
-          python tools/book_markdown_audit.py
           python tools/test_d0_status_model.py
           python tools/test_book_ownership_index.py
-          python tools/book_ownership_index.py --check
           python tools/test_assumption_review.py
-          python tools/assumption_review.py --check
           python tools/test_audit_lean_claim_references.py
-          python tools/audit_lean_claim_references.py
           python -B -O 02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/check.py
           python -B -O 02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/check_structural.py
           python -B -O 02_REGISTRY/research/sources/d0_dixmier_af_trace_killfirst_2026_11_28/check.py

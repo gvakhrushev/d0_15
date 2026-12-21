@@ -66,36 +66,40 @@ def render(claims, references) -> tuple[str, int, int]:
     return output.getvalue(), len(claims), unmentioned
 
 
+def render_views(root: Path):
+    references = book_references(root)
+    with (root / REGISTRY.relative_to(ROOT)).open(encoding="utf-8", newline="") as source:
+        rows = list(csv.DictReader(source))
+    content, total, unmentioned = render(rows, references)
+    claims = {row["claim_id"] for row in rows}
+    with (root / ALIASES.relative_to(ROOT)).open(encoding="utf-8", newline="") as source:
+        aliases = list(csv.DictReader(source))
+        if not aliases:
+            raise ValueError("empty label list")
+    labels = io.StringIO(newline="")
+    writer = csv.DictWriter(labels, fieldnames=aliases[0].keys(), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(alias_view(aliases, claims, references))
+    return content, labels.getvalue(), total, unmentioned, len(aliases)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the committed index")
     args = parser.parse_args()
-    references = book_references(ROOT)
-    with REGISTRY.open(encoding="utf-8", newline="") as source:
-        rows = list(csv.DictReader(source))
-    content, total, unmentioned = render(rows, references)
-    claims = {row["claim_id"] for row in rows}
-    with ALIASES.open(encoding="utf-8", newline="") as source:
-        aliases = list(csv.DictReader(source))
-        if not aliases:
-            print("FAIL empty label list")
-            return 1
-    labels = io.StringIO(newline="")
-    writer = csv.DictWriter(labels, fieldnames=aliases[0].keys(), lineterminator="\n")
-    writer.writeheader()
     try:
-        writer.writerows(alias_view(aliases, claims, references))
+        content, labels, total, unmentioned, count = render_views(ROOT)
     except ValueError as error:
         print(f"FAIL {error}")
         return 1
-    for path, expected in ((OUTPUT, content), (ALIASES, labels.getvalue())):
+    for path, expected in ((OUTPUT, content), (ALIASES, labels)):
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != expected:
                 print(f"FAIL {path.name} is stale, run tools/book_claim_coverage.py")
                 return 1
         else:
             path.write_text(expected, encoding="utf-8")
-    print(f"PASS claims={total} without_id_mention={unmentioned} labels={len(aliases)}")
+    print(f"PASS claims={total} without_id_mention={unmentioned} labels={count}")
     return 0
 
 

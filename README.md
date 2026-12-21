@@ -98,13 +98,17 @@ the checks affected by the change, following the [validation budget](00_WORK/REA
 
 <a name="9-local-verification--reproducibility"></a>
 
+Check the books, local links, registry, Lean declaration names and generated
+views without changing any files.
+
 ```sh
 python3 -B tools/validate_repo.py
-python3 -B tools/book_markdown_audit.py
-python3 -B tools/book_claim_coverage.py --check
-python3 -B tools/generate_lean_views.py --check
-python3 -B tools/audit_lean_claim_references.py
 ```
+
+After editing the books or the registry, use `python3 -B tools/validate_repo.py --refresh`
+to update the affected indexes, Lean views and work summary. Review the diff.
+[How to read a claim](02_REGISTRY/CLOSURE_CONTRACT.md) explains the source fields.
+A compiled reference check follows the Lean build.
 
 For example, [Book 06](01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral-which-site-weights-preserve-the-differential)
 uses a scalar point probe to detect the failure of nilpotency for every

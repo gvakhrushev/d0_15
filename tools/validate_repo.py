@@ -1,9 +1,21 @@
 #!/usr/bin/env python3
+"""Validate sources and derived views. The default mode never writes files."""
 from __future__ import annotations
+import argparse
 from pathlib import Path
 import csv, re, sys, collections, os
 from csv_integrity import record_width_errors
 from frontier_links import check_summaries, check_topics
+
+import audit_lean_claim_references
+import book_markdown_audit
+import lint_claim_strength
+import registry_views
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--refresh", action="store_true",
+                    help="regenerate stale book, registry, Lean and work views after checking inputs")
+args = parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / '02_REGISTRY'
@@ -168,6 +180,29 @@ for top in [BOOKS,REG,CERT,LEAN,ROOT/'05_EXPERIMENTS',ROOT/'tools']:
         for old in legacy:
             if old in text:
                 err(f'{p.relative_to(ROOT)} contains legacy token {old}')
+
+if not errors:
+    if book_markdown_audit.main():
+        err("book or navigation check failed")
+    if lint_claim_strength.main([]):
+        err("claim-strength check failed")
+    missing, checked = audit_lean_claim_references.find_unresolved(ROOT)
+    for claim, name in sorted(missing):
+        err(f"{claim}: missing Lean declaration {name}")
+    if not missing:
+        print(f"PASS lean_reference_names={checked}")
+
+if not errors:
+    try:
+        changed = registry_views.synchronize(ROOT, refresh=args.refresh)
+        for path in changed:
+            print("UPDATED" if args.refresh else "STALE", path)
+        if changed and not args.refresh:
+            err("run python3 -B tools/validate_repo.py --refresh to regenerate these files")
+        else:
+            print("PASS generated views")
+    except (ValueError, KeyError, OSError, csv.Error) as exc:
+        err(f"generated views: {exc}")
 
 print(f'claims={len(claims)} assumptions={len(assumptions)} aliases={len(aliases)} formal_support={len(support)} lean_closure={len(closure)}')
 for w in warnings[:100]: print('WARN',w)
