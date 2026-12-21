@@ -2433,15 +2433,15 @@ The next cube sum is 4617 for $(1,8,9,15)$, or 4797 if each part is at least two
 
 ## 02.34c Covariant active-archive channels, memory dimension 31 and degree preservation
 
-For the action of `S₉×S₁₁×S₁₃`, `PH` consists of invariant vectors and `QH` has none. Hence every equivariant linear operator preserves the split (apply the same argument to its adjoint).
+Let $P$ project onto the three zone constants and $Q=I-P$. Every operator commuting with $G=S_9\times S_{11}\times S_{13}$ preserves $PH$ and, by the adjoint argument, $QH$. The three distinct degrees distinguish the zone lines in $PH$.
 
-Under the proposed equivariant pure-memory construction, count one coherent forward channel plus a full copy of each of the three archive representations (`D0-COVARIANT-ARCHIVE-CHANNEL-CLASSIFICATION-001`),
-$$
-\dim \mathcal H_{\mathrm{mem}} = 1 + d_9 + d_{11} + d_{13} = 1 + 8 + 10 + 12 = 31.
-$$
-The dimension count assumes all three sectors participate. Book 01 explains the additional tests. The degree operator has three distinct eigenvalues on `PH`, so its eigenlines there are the zone lines. A proof that a channel implements a projective measurement must use more than this count.
+**Memory.** One forward channel and full copies of all three archive sectors require $1+8+10+12=31$ dimensions (`D0-COVARIANT-ARCHIVE-CHANNEL-CLASSIFICATION-001`). This count assumes participation of every sector. Exact comparison needs orthogonal record supports (`D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`). The count alone gives no projective measurement.
 
-Two copies under the diagonal action give commutant dimension `309=12²+3·7²+6+3·2²` (`D0-COMPOSITIONAL-SCENE-ALGEBRA-TOWER-001`). Exact comparison requires orthogonal record supports (`D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`). The infinite algebra, trace and metric require additional limit arguments beyond these finite counts.
+**Trace on the scene tower.** In Book 01 §01.8.4, $\mathcal A_k=\operatorname{End}_G(H^{\otimes k})$ has dimension $a_k=|G|^{-1}\sum_g f(g)^{2k}$, where $f$ counts fixed vertices and $a_0=1$ (`D0-COMPOSITIONAL-SCENE-ALGEBRA-TOWER-001`). Embed $X\mapsto X\otimes I$. For an irreducible character $\chi$ at level $n>k$, inserting its central projector gives the normalized block trace of $X$ as $\sum_g\overline{\chi(g)}\operatorname{Tr}(XU_k(g)) f(g)^{n-k}/\sum_g\overline{\chi(g)} f(g)^n$, where $U_k$ is the tensor action.
+
+Only the identity fixes 33 vertices. Every other element fixes at most 31. The ratios therefore tend uniformly over the finitely many blocks to $\operatorname{Tr}(X)/33^k$. Every trace restricts to a convex combination of block traces. The compatible normalized traces thus give the unique tracial state.
+
+**Choice of scale.** In the Hilbert completion for this trace, give $\mathcal A_k\ominus\mathcal A_{k-1}$ eigenvalue $b^k$ for $b>1$ and the constants eigenvalue zero. Each finite-level left multiplication preserves all later differences, so its commutator is supported on a finite level. Multiplicities $a_k-a_{k-1}$ give compact resolvent and, with $x=b^{-s}$, the reduced zeta function $|G|^{-1}\sum_g (f(g)^2-1)x/(1-f(g)^2 x)$. Summing first for $33^2|x|<1$ gives meromorphic continuation. The unique leading term puts the convergence boundary at $2\log(33)/\log b$. The choice of $b$ is additional input.
 
 ## 02.34d Centred-triple calculus: the excess-collision identity and the toral reading of $P_2$
 

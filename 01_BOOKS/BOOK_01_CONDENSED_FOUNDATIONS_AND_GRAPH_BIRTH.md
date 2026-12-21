@@ -1457,11 +1457,11 @@ For two binary lines the nine states can be distinguished by at most one future 
 
 ### 01.8.4 Compositional multi-register algebra, AF-tower and reference frame threshold
 
-In `D0-COMPOSITIONAL-SCENE-ALGEBRA-TOWER-001`, joint registers $H^{\otimes k}$ of the scene $K(9,11,13)$ are analyzed under the diagonal action of the automorphism group $G = S_9 \times S_{11} \times S_{13}$. On two registers, the commutant $\mathcal A_2 = \operatorname{End}_G(H^{\otimes 2})$ has dimension 309 (exceeding $\dim(\mathcal A_1 \otimes \mathcal A_1) = 144$), decomposing into
-$$
-\mathcal A_2 \simeq M_{12}(\mathbb C) \oplus M_7(\mathbb C)^{\oplus 3} \oplus \mathbb C^6 \oplus M_2(\mathbb C)^{\oplus 3}.
-$$
-For the stated tower construction the proposed limit has a unique trace and metric dimension `2 ln(33)/ln(b)` at scale `b>1`. Check the limit hypotheses separately from the finite computation. Fixing all but one vertex in each zone requires `8+10+12=30` addressed copies for the pointwise frame.
+Let $G=S_9\times S_{11}\times S_{13}$ permute the 33 basis vectors of $H$. For the diagonal action on $H^{\otimes k}$ write $\mathcal A_k=\operatorname{End}_G(H^{\otimes k})$ (`D0-COMPOSITIONAL-SCENE-ALGEBRA-TOWER-001`). Each $\dim\mathcal A_k$ counts the orbits on ordered $2k$-tuples. Thus $\dim\mathcal A_1=12$ and $\dim\mathcal A_2=309>12^2$. A tuple with trivial pointwise stabilizer must name all but at most one vertex per zone. This needs exactly $8+10+12=30$ slots.
+
+**Blocks at two copies.** Let $W_i$ be the zero-sum subspace in zone $i$. The three constant lines and three $W_i$ give $H$. In $H^{\otimes2}$ the trivial constituent occurs 12 times, each $W_i$ seven times, each $W_i\otimes W_j$ for $i<j$ twice, and the six constituents from $\wedge^2W_i$ and $\operatorname{Sym}^2W_i-\mathbf1-W_i$ once each. Thus $\mathcal A_2\simeq M_{12}(\mathbb C)\oplus M_7(\mathbb C)^{\oplus3}\oplus\mathbb C^6\oplus M_2(\mathbb C)^{\oplus3}$.
+
+[The exact check](../04_CERTIFICATES/vp_compositional_closure_spectral_limit.py) computes the character inner products using fixed points and two-cycles. The 13 virtual characters have Gram matrix $I$, positive dimensions and exhaust $33^2$ dimensions with the stated multiplicities. This verifies irreducibility and completeness. Book 02 §02.34c specifies the tower and its scale.
 
 ## 01.9 Internal causality and the single line/tick section
 
