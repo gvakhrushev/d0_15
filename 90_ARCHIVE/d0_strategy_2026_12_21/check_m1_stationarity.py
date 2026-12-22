@@ -1247,11 +1247,11 @@ def comparison_unit(c, markers):
             assert ratio == Q(3,16)*det and wide == 2*sheet
 
 
-def revised_clock(c, markers):
+def revised_clock(c, markers, rev="fd133d59d829abef4c693de721bfb53c48016a6e",
+                  expected="15f4dd3ede4a050c91a8187c21df931b7a3933645698066977f97b935a15b3ed"):
     """Revise only the counter (the ten original imports are byte-identical)."""
     from importlib.util import module_from_spec, spec_from_file_location
 
-    rev = "fd133d59d829abef4c693de721bfb53c48016a6e"
     p = Path(c.__file__).with_name("dial.py")
     for mod in (p.parent.parent / "2026-12-17").glob("check_*.py"):
         assert mod.read_bytes() == subprocess.check_output(
@@ -1259,7 +1259,7 @@ def revised_clock(c, markers):
     p.write_bytes(subprocess.check_output(
         ["git","show",f"{rev}:{ROOT}/2026-12-18/check_gr_execution.py"],cwd=HERE))
     digest = sha256(p.read_bytes()).hexdigest()
-    assert digest == "15f4dd3ede4a050c91a8187c21df931b7a3933645698066977f97b935a15b3ed"
+    assert digest == expected
     print("Dial",rev,digest,flush=True)
     spec = spec_from_file_location("revised_clock",p)
     dial = module_from_spec(spec)
@@ -1360,6 +1360,134 @@ def association(dial, markers):
             assert -1.00000000001*x <= exponent <= -.99999999999*x
             print("%4d %8s %7s  %.10g  %.10g  %.10g  %.10g" %
                   (n,label,sorted(missed),peak*D,L*peak,exponent,L*L*energy/148),flush=True)
+
+
+def receipt_calibration(c, markers):
+    """The active receiver of #334 at the revised unit-step argument."""
+    from scipy import sparse
+
+    v = revised_clock(c, markers, "0322296df75c39b3622667044f9c62dcd2494076",
+                      "1ab5c388eeebd1cff19121d6b5cd759ccaa0a22375259896f30c1ea1a5a65b3c")
+    p, z = v.p, v.z
+    unit = np.arange(4)
+    exact = (sp.sqrt(5)-1)/2
+    u = sp.Rational(19,21)**2
+    assert sp.simplify(u*(1-(1-u)/exact**2)-exact**2) > 0
+
+    def check_clock(turn, tail):
+        clock = v.complete_birth([unit,unit,tail],turn,mode="locked")
+        P, S, g = (clock[k] for k in ("P","S","g"))
+        L, n = clock["ticks"], clock["size"]
+        # Use the actual exchange, not the passive coordinate change R.
+        # Only A needs a successor after that exchange for the two probes.
+        V = sparse.block_diag((S,g),format="csr")
+        m = V.shape[0]
+        assert V.shape == (n+g.shape[0],n)
+        assert np.all(np.diff(V.indptr[:3])==0) and np.all(np.diff(V.indptr[2:])==1)
+        assert np.all(V.indices < np.arange(2,m))
+        assert np.all(abs(V.multiply(V).sum(axis=0).A1-1)<1.e-12)
+        # Recover the true parent and the most recent active name from
+        # every occupied output, including delays and incorrect requests.
+        parent = np.r_[0,1,V.indices]
+        active = np.r_[P.diagonal(),np.ones(g.shape[0])].astype(bool)
+        depth = np.zeros(m,dtype=int)
+        before = np.arange(m)
+        mu = np.r_[p,1-p,V.data**2]
+        for y in range(2,m):
+            x = parent[y]
+            depth[y] = depth[x]+1
+            before[y] = x if active[x] else before[x]
+            mu[y] *= mu[x]
+        assert depth[-1]==L and np.all(mu>0)
+        assert np.allclose(np.bincount(depth,weights=mu),1,rtol=0,atol=1.e-12)
+        A = np.unique(depth,return_index=True)[1]
+        assert np.allclose(mu[A],p) and np.all(parent[A[1:]]==A[:-1])
+        assert A[-1]==n and np.all(active[A])
+        ends = np.flatnonzero(active & (depth>0))
+        roots = before[ends]
+        # Check the actual P/Q waiting rule with sparse *amplitudes*.
+        a = sparse.diags(active[:n].astype(float))
+        now = V @ a
+        collected = sparse.csr_matrix(V.shape)
+        for _ in range(L):
+            collected += sparse.diags(active.astype(float)) @ now
+            now = V @ (sparse.diags((~active[:n]).astype(float)) @ now[:n])
+            now.eliminate_zeros()
+            if now.nnz==0:
+                break
+        assert now.nnz==0 and collected.nnz==len(ends)
+        measured = collected.multiply(collected).tocsr()
+        assert np.array_equal(measured.indices,roots)
+        path = mu[ends]/mu[roots]
+        assert np.max(abs(measured.data-path)) < 1.e-12
+        assert abs(path[(roots==1)&(depth[ends]>1)].sum()-p*p)<1.e-12
+        # All one-interval origins and just the required two-interval
+        # origins. The first A in the next issue still has one successor.
+        starts = np.r_[np.flatnonzero(active[:n]),n]
+        twice = np.r_[A[:-1],1]
+        support = np.r_[mu,p]
+        start_prob = support[starts]/np.sum(support[starts])
+        two_prob = support[twice]/np.sum(support[twice])
+        def read(fees):
+            cumulative = np.r_[1,np.cumprod(fees)]
+            paid = path*cumulative[depth[ends]]/cumulative[depth[roots]]
+            K = sparse.csr_matrix((np.r_[paid,fees[-1]],
+                                   (np.r_[roots,n],np.r_[ends,m])),shape=(m+1,m+1))
+            mass = K.sum(axis=1).A1
+            assert np.max(abs(mass[A]-fees)) < 1.e-12
+            assert mass[1] <= fees[0]*(p+p*p*fees[1])+1.e-12
+            assert np.all(mass[starts]>0) and max(mass)<=1+1.e-12
+            # Adversarial but passive single terminal efficiencies. The
+            # unique previous active name can be decoded at each exit.
+            c0 = .5*min(mass[starts])
+            b = np.ones(m+1)
+            b[ends] = c0/mass[roots]
+            b[m] = c0/mass[n]
+            assert min(b)>0 and max(b)<=1
+            one = K @ b
+            two = K @ one
+            ratio = two[twice]/c0
+            assert np.max(abs(one[starts]/c0-1))<1.e-12
+            assert np.max(abs(ratio-mass[twice]))<1.e-12
+            assert np.max(abs(start_prob*one[starts]/np.sum(start_prob*one[starts])
+                              /start_prob-1))<1.e-12
+            recovered = two[twice]/np.sum(two_prob*two[twice])
+            # Applying the terminal filter again at the intermediate
+            # answer masks every charge, as does normalization per origin.
+            clipped = K @ (b*one)
+            assert np.max(abs(clipped[twice]/c0**2-1))<1.e-12
+            norm = K[starts].multiply((1/mass[starts])[:,None])
+            assert np.max(abs(norm.sum(axis=1).A1-1))<1.e-12
+            return max(abs(recovered-1)),ratio[-1]
+        assert read(np.ones(L+1))[0]<1.e-12
+        for i in range(L):
+            fees = np.ones(L+1)
+            fees[i] = p**2
+            distortion,_ = read(fees)
+            assert distortion>.1
+        # A loss just beyond the observed release is not charged back.
+        assert read(np.r_[np.ones(L),p*p])[0] < 1.e-12
+        for common in (p*p,.99):
+            distortion,slow = read(np.full(L+1,common))
+            assert distortion>1.e-3
+            assert slow<=common*(p+p*p*common)+1.e-12
+        print("One vs two actual receipts",turn,n,L,len(starts),len(ends),
+              "single excess at each stage seen, intermediate filter hides it",flush=True)
+
+        # Restore the passive identification for the price only. Scaling
+        # every column leaves the heat conjugacy but changes the source.
+        U = sparse.hstack((S,clock["R"]@g),format="csr")
+        Q = sparse.eye(n,format="csr")-P
+        F = Q@U@P
+        G = F@F.T
+        diag = G.diagonal()
+        assert np.max(abs((G-sparse.diags(diag)).data),initial=0.)<1.e-12
+        assert np.count_nonzero(diag>1.e-10)==clock["ones"]+clock["middle"]
+        return [33*math.fsum(-np.log1p(-z*r*diag)) for r in (1.,p*p)]
+    x, y = (check_clock(t,m) for t,m in enumerate((unit,np.array([0,2,1,3]))))
+    for r,lo,hi in zip((1.,p*p),x,y):
+        assert abs(hi-lo+4*33*math.log1p(-z*r))<1.e-13
+        print("Same heat, complete price difference",round(r,9),round(hi-lo,13),flush=True)
 
 
 def reproduce_bit():
@@ -1546,6 +1674,7 @@ if __name__ == "__main__":
         markers = owner.literal_retention()
         dial = revised_clock(owner, markers)
         association(dial, markers)
+        receipt_calibration(owner, markers)
         smooth_saddle(dial, markers)
         comparison_unit(owner, markers)
         archive_overlap(owner, markers)

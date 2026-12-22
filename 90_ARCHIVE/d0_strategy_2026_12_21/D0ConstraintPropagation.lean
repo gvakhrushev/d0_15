@@ -559,6 +559,81 @@ theorem paid_saddle (B a q r lo hi : ℝ)
   by_contra! hf
   linarith
 
+/-- Any positive, already registered prior cancels. Its numerical value
+and the total of the detector need not coincide between the two trials. -/
+theorem preserve_origins (r d z : ℝ) (hr : 0 < r) (hz : 0 < z)
+    (same : r*d/z = r) : d = z := by
+  exact mul_left_cancel₀ hr.ne' ((div_eq_iff hz.ne').mp same)
+
+/-- Two readings with the same terminal response and with no intermediate
+filter give the raw mass of the *first* interval. Only reached successors
+need to be available as starting names for the single reading. -/
+theorem next_weight {X Y : Type*} [Fintype X] [Fintype Y]
+    (k : X → ℝ) (l : X → Y → ℝ) (b : Y → ℝ) (r : X → ℝ)
+    (c d : ℝ) (hc : 0 < c) (hd : 0 < d)
+    (hr : ∀ x, k x ≠ 0 → 0 < r x)
+    (one : ∀ x, k x ≠ 0 → r x * (∑ y, l x y * b y) / c = r x)
+    (u : ℝ) (hu : 0 < u)
+    (two : u * (∑ x, k x * (∑ y, l x y * b y)) / d = u) :
+    ∑ x, k x = d / c := by
+  apply (eq_div_iff hc.ne').mpr
+  rw [Finset.sum_mul, ← preserve_origins _ _ _ hu hd two]
+  refine Finset.sum_congr rfl fun x _ ↦ ?_
+  by_cases h : k x = 0
+  · simp [h]
+  rw [preserve_origins _ _ _ (hr x h) hc (one x h)]
+
+/-- A positive fraction q waits one more step. Apply the same row
+identity to the first two A starts and to B at the root. -/
+theorem delayed_unit (q a g w : ℝ) (hq : 0 < q) (ha : 0 < a)
+    (h : g ≤ 1) (old : w = a)
+    (wait : w ≤ a*((1-q)+q*g)) : g = 1 := by
+  have top : 1 ≤ (1-q)+q*g := by
+    apply le_of_mul_le_mul_left _ ha
+    simpa [old] using wait
+  exact le_antisymm h (le_of_mul_le_mul_left (by linarith : q*1 ≤ q*g) hq)
+
+/-- Pairwise distortion at most 1/u in the ratios of the two readings.
+The estimate is independent of the length and number of labels. -/
+theorem receipt_precision (q a g w u s : ℝ)
+    (hq : 0 < q) (ha : 0 < a) (hu : 0 ≤ u)
+    (old : u*a ≤ w) (other : u*g ≤ s)
+    (wait : w ≤ a*((1-q)+q*g)) :
+    u*(1-(1-u)/q) ≤ s := by
+  apply le_trans _ other
+  apply mul_le_mul_of_nonneg_left _ hu
+  rw [sub_le_comm, le_div_iff₀ hq]
+  have t : u ≤ (1-q)+q*g := by
+    apply le_of_mul_le_mul_left _ ha
+    rw [mul_comm a u]
+    exact old.trans wait
+  linarith
+
+#print axioms preserve_origins
+#print axioms next_weight
+#print axioms delayed_unit
+#print axioms receipt_precision
+/-- The same answer on every tested old origin once and twice forces
+all sampled A fees to be nominal, with an unknown final response b. -/
+theorem two_receipts {J X Y Z : Type*} [Fintype Y] [Fintype Z]
+    (k : X → Y → ℝ) (l : Y → Z → ℝ) (b : Z → ℝ)
+    (r : Y → ℝ) (u : X → ℝ) (c d : ℝ) (hc : 0 < c) (hd : 0 < d)
+    (hr : ∀ y, 0 < r y) (hu : ∀ x, 0 < u x)
+    (one : ∀ y, r y * (∑ z, l y z * b z) / c = r y)
+    (two : ∀ x, u x * (∑ y, k x y * (∑ z, l y z * b z)) / d = u x)
+    (A : J → X) (B : X) (g : J → ℝ) (i j : J)
+    (instant : ∀ s, ∑ y, k (A s) y = g s)
+    (q : ℝ) (hq : 0 < q) (bound : g j ≤ 1)
+    (wait : ∑ y, k B y ≤ g i * ((1-q)+q*g j)) : ∀ s, g s = 1 := by
+  have mass (x : X) : ∑ y, k x y = d/c :=
+    next_weight (k x) l b r c d hc hd (fun y _ ↦ hr y)
+      (fun y _ ↦ one y) _ (hu x) (two x)
+  have fee (s : J) : g s = d/c := (instant s).symm.trans (mass (A s))
+  rw [fee i] at wait
+  have hj := delayed_unit _ _ _ _ hq (div_pos hd hc) bound (mass B) wait
+  exact fun s ↦ (fee s).trans ((fee j).symm.trans hj)
+
+#print axioms two_receipts
 #print axioms private_sign
 #print axioms overlap_chain
 #print axioms old_cell

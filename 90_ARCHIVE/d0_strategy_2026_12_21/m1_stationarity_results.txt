@@ -26,6 +26,12 @@ n   centre    missed   max |d|     L*|bias|    log affinity  L^2 mean bias^2
 1024   affine    [66]  0.1875  5.333333333  -14.22222222  0.3843843844
 1024      two      []  3.304023721e-13  9.398111918e-12  -4.416225381e-23  3.006860281e-24
 1024  removed  [1, 5]  0.1812244791  5.154829627  -13.28613424  0.7181694185
+Dial 0322296df75c39b3622667044f9c62dcd2494076 1ab5c388eeebd1cff19121d6b5cd759ccaa0a22375259896f30c1ea1a5a65b3c
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+One vs two actual receipts 0 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
+One vs two actual receipts 1 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
+Same heat, complete price difference 1.0 0.0001258850698
+Same heat, complete price difference 0.381966011 4.80838038e-05
 Unit torus, 56 internal equations at the centres. Matter coefficient 268435456/1502700975 0.17863531099392546
 One old sign transported 4 4 1 time layers 96
 One old sign transported 4 256 64 time layers 96
@@ -118,6 +124,11 @@ Exposing the earlier threshold position leaks at least 3h/128.
 32  0.0000019170   0.1249787324
 64  0.0000004845   0.1249946815
 Conditional implication only. GR_closed=false.
+'D0.ConstraintPropagation.preserve_origins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.next_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.delayed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.receipt_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.two_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.private_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.overlap_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.old_cell' depends on axioms: [propext]
