@@ -766,6 +766,87 @@ def charging():
     retained_gain(v, markers)
     delivered_response(v)
     private_switches()
+    causal_receipts(v, markers)
+
+
+def causal_receipts(v, markers):
+    """Use the full-turn counter, with its T=n**12, not the early rate.
+
+    Test the graph of nearest-neighbour relays in #334. This graph need
+    not be the physical dependency graph of the program deciding the
+    matches. In particular a copy of the sign at each start changes it.
+    """
+    def ball(r):
+        # Exact count on the unrestricted 4D integer grid. An upper
+        # bound when the window clips the causal future of one site.
+        return sum(2**k * comb(4, k)*comb(r, k) for k in range(5))
+
+    seed = (0,)*4
+    reach = {seed}
+    for r in range(6):
+        assert len(reach) == ball(r)
+        reach |= {tuple(x[j]+s*(j == k) for j in range(4))
+                  for x in reach for k in range(4) for s in (-1, 1)}
+
+    # Relay across a cut: L_j is paired to R_{j+1}. One initially
+    # extra L and one unused L at the far end. Their sites differ.
+    for length in range(1, 9):
+        L = set(range(length+1))
+        R = set(range(1, length+1))
+        matched = {(x, x+1) for x in range(length)}
+        U = L - {x for x, _ in matched}
+        W = R - {x for _, x in matched}
+        assert U == {length} and W == set()
+        assert len(L)-len(R) == len(U)-len(W)
+        # Same local update on both sides, the sign arriving from 0.
+        for sources in ({0}, L):
+            cone = sources.copy()
+            for tick in range(length+1):
+                same_outside = (U-cone == W-cone)
+                assert same_outside == (sources == L or tick >= length)
+                if same_outside:
+                    assert len(L)-len(R) == len(U & cone)-len(W & cone)
+                cone |= {x+1 for x in cone if x < length}
+
+    print("Full turn: n, row, residual, minimum affected starts,"
+          " minimum grid radius, last relay distance")
+    for n in (32, 64, 128, 256):
+        def affine(x):
+            values = [0]*74
+            for j in (0, 5, 10, 15, 64, 65):
+                values[j] = n**6
+            values[64] += x[0]*n**5//8
+            return tuple(values)
+        signed = v.issued_differences(n, affine, markers)
+        peak, area, missing = v.local_box(n, signed)
+        assert len(signed) == 74 and peak == F(3, 16) and missing == [66]
+        T = n**12
+        cap = 96*192*(16*T)**3
+        unit = 128*(2*T)**4//n**8
+        for j, (minus, plus) in enumerate(signed):
+            delta = 2*(minus-plus)
+            assert F(delta, unit) == (F(3, 16) if j == 66 else 0)
+        demand = 2*(signed[66][0]-signed[66][1])
+        required = (demand+cap-1)//cap
+        assert required == area[66] == (n**4+196607)//196608
+        r = 0
+        while cap*ball(r) < demand:
+            r += 1
+        assert cap*ball(r-1) < demand <= cap*ball(r)
+        # Replay the actual one-step exchanges. At the sinks their
+        # unused unmatched counterparts still depend on the sign.
+        v.relayed_transfers(n, demand)
+        left, sinks = demand, {}
+        for pos in product(range(n//8), repeat=4):
+            if pos != seed:
+                sinks[pos] = min(cap, left)
+                left -= sinks[pos]
+                if left == 0:
+                    break
+        assert len(sinks) == required and sum(sinks.values()) == demand
+        far = max(map(sum, sinks))
+        assert far >= r and sum(v for x, v in sinks.items() if sum(x) < far) < demand
+        print(n, 66, peak, required, r, far)
 
 
 if __name__ == "__main__":

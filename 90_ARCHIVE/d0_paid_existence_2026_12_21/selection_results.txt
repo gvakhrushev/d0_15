@@ -1,8 +1,8 @@
-D0 #461. Two independently chosen receipt times and the common paid transfer.
-Source #334 23886b1b47c1e0538ec447f7ddd5b29169397805. Prior #461 6428da00435a8e631bdb7316d5ce5820651fa7a4.
+D0 #461. The same readout, the graph of causal dependencies and the 74 full-turn responses.
+Source #334 23886b1b47c1e0538ec447f7ddd5b29169397805. Prior #461 ad0e7e29cadface603a86145afa667198ce26e96.
 Sections 1-9 use #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd via clock334.py.
 Section 10 was originally tested on 0322296df75c39b3622667044f9c62dcd2494076.
-Sections 10 through 12 replay on the current #334 owner specified above.
+Sections 10 through 13 replay on the current #334 owner specified above.
 Comparison #458 sections 18 and 26 58fa19042b2150c7764e4b40496887355ac66244, blob 08673ed7b0582d3240a779fe7430ab53a6df8e85.
 Comparison #458 section 17 e3aa450bfa9806d01533e4a3f27aa3b660732eb3, blob e4f98118a89a4a88e8e48a6f16dde48ad905d571.
 Comparison #458 section 18 6212944a4a6904f8bda7bbaf858f000541338376, blob 766146eafd912637e71af335d8ebd2b77718f25f.
@@ -15,6 +15,10 @@ Git blobs
   BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md b034cb372a8871087e7a9d7f106811fb6e6ba753
   lean-toolchain af9e5d339aeb37e4e6ba2603fb873e637678e304
   lake-manifest.json 4f78983abd890ef48912c16091957084095ab1d2
+  BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md 101c01c510d8245b3cff2a1c586a64ef8d69d0fc
+  BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md bb06370700c1cc02b54c81222ca30138ca0283cf
+  InternalConeSpeed.lean b9703491a585ae2b5fab3f7e1405e46e3b7d7e8e
+  D0_GR_PHYSICAL_HANDOFF_RU.md 093652646899c914e8c5c111e8a2c17652271c74
   clock334.py 439d80656b48e428737737cba27b8c72cc5e5437
   clock_a1242e63.py 7c141ee6de3a9291862a58d3b21a8e6425cea981
   d0_price_relations_check.py 5658abecbdf2ad93083fbba518caf2ee0ade8887
@@ -27,11 +31,11 @@ Git blobs
   NECESSITY_RU.md 2c7ddbe596a2259aa10e853856df9f169ccb8d7e
   WORK_ORDER_RU.md 3328f1ab332cab5f33d5fe229c81c34237f03ad0
   CLOSURE_RU.md 83f2753811d73968a3ddf9e1608013c88d700451
-  check_selection.py c0f8a22958cdf6771a3eaff5392750889ac105b6
+  check_selection.py 3d30d943d8582030859c2a09567aeab6184cf79c
   Selection.lean 447936ca482d43acb05410180aa0e5ec2a7cb07b
-  SELECTION_RU.md 63456f98d77fe8e52d74c4eafc97061d65756abf
-  README.md 1022183faa7feca6f1c770c0b7db398c38242cf6
-  Receipt.lean a939babcc5bc76361cb35a3cbe1068f272440493
+  SELECTION_RU.md 4af43365e5846217f5dd18ee558fb4e9b2fbab82
+  README.md a6509cf3d28ddbe480e8fb5c638167f793342c9d
+  Receipt.lean 8d4c9f931d1012678b52de6b75948cbe52a443d8
 
 The system Accelerate build reports a RuntimeWarning in complete_birth.
 Used NumPy 2.0.2 with scipy-openblas and SciPy 1.13.1 as in REPRODUCTION_RU.md.
@@ -113,6 +117,15 @@ Paired odds from root, leaves, plain, each g, shifted BB: 65537 1 0.14589803375 
 Full exchange, leaves, raw A ratios (per exchange, shifted BB): 65537 0.14589803375 0.38196601125
 B-only excess, A share. Compensator for a fixed raw answer: 0.809016994375 0.38196601125
 Private switches, any omitted cell, shared vs delayed: 1/4 1
+Full turn: n, row, residual, minimum affected starts, minimum grid radius, last relay distance
+one-step reallocation 3/16, n, receiving sites 32 6
+32 66 3/16 6 1 3
+one-step reallocation 3/16, n, receiving sites 64 86
+64 66 3/16 86 3 14
+one-step reallocation 3/16, n, receiving sites 128 1366
+128 66 3/16 1366 7 34
+one-step reallocation 3/16, n, receiving sites 256 21846
+256 66 3/16 21846 13 82
 
 Additional exact checks with the same integer counter and dependencies
 cd "$p"
@@ -207,7 +220,7 @@ lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/S
 'D0.Selection.no_persistent_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Selection.quiet_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Use of verification_lines_agree and D0GRExecution.paid_interval. Section 11.6 from the repository root.
+Use of verification_lines_agree, D0GRExecution.paid_interval and D0GRExecution.local_density. Section 11.6 from the repository root.
 src="$PWD/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18"
 proof="$PWD/90_ARCHIVE/d0_paid_existence_2026_12_21/Receipt.lean"
 out=$(mktemp -d)
@@ -221,6 +234,9 @@ out=$(mktemp -d)
 'D0.Receipt.shared_word' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Receipt.realize_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Receipt.paid_from_two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.same_outside' does not depend on any axioms
+'D0.Receipt.unpaired_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.density_from_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Receipt.old_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Receipt.paid_from_one_old_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Receipt.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -236,6 +252,12 @@ spectra and paired odds on the clock are numerical checks. The #334 Lean
 owner was compiled in a temporary directory. The verification kernel
 narrow build succeeded with existing dependency warnings. The archived
 Receipt.lean was checked with warnings fatal against both imports.
+Section 13 proves the response bound using a common local rule, the graph
+of dependencies to the decision, a reversible partial pairing and the
+original return counts and capacities. The affine row and relay bounds
+use integers and fractions. The four-dimensional grid timing estimates
+are conditional on its adjacency governing the communication. The same
+assumption is not made for the archival address graph.
 Section 12 derives the prices conditional on a common ledger, the physical
 connection of both readers and full origin. Lean does not establish
 physical access, causal autonomy, a choice between the two ways of
