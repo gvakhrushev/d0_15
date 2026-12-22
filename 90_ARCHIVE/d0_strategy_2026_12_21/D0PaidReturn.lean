@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! A boundary for the second line, §§60–82. This file uses the existing verification
+/-! Results on the second line, §§60–82 and §85. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -954,6 +954,35 @@ theorem old_no_floor {ι : Type} [Fintype ι] {b : ℝ} (hb : 0 < b)
   rw [Finset.sum_mul]
   exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (floor i) (mass i)
 
+/-- Two encodings of the old bit on a single real two-dimensional register.
+A fixed symmetric effect killing the encoded one and fixing the encoded
+zero is the projector onto the latter. Compute the loss on the swapped ray. -/
+theorem old_port_loss {a p x y z : ℝ} (ha : a^2 = p) (gold : p+p^2 = 1)
+    (zero₁ : x*a+y*p = a) (zero₂ : y*a+z*p = p)
+    (one₁ : x*(-p)+y*a = 0) (one₂ : y*(-p)+z*a = 0) :
+    1 - (p*(x*p+y*a) + a*(y*p+z*a)) = p^6 := by
+  have unit : a^2+p^2=1 := by linarith
+  have hx : x = a^2 := by
+    linear_combination a*zero₁ - p*one₁ - x*unit
+  have hy : y = a*p := by
+    linear_combination p*zero₁ + a*one₁ - y*unit
+  have hz : z = p^2 := by
+    linear_combination p*zero₂ + a*one₂ - z*unit
+  rw [hx,hy,hz]
+  have g : p-p^2=p^3 := by linear_combination -p*gold
+  rw [show (6 : ℕ) = 3*2 from rfl, pow_mul, ← g]
+  linear_combination -(1+p^2+a^2)*unit + (a^2+p-2*p^2)*ha
+
+/-- The work and the phase labels are inaccessible. For uniform old blocks,
+the excess over the source comparison is precisely the read error divided
+by 2p^2. Uses only the number d of reversed blocks, not their locations. -/
+theorem reader_excess {p d : ℝ} (hp : 0 < p) :
+    (3+d/16)*p^4 - 3*p^4 = (d/8*p^6)/(2*p^2) := by
+  field_simp
+  ring
+
+#print axioms old_port_loss
+#print axioms reader_excess
 #print axioms previous_yes_loss
 #print axioms old_no_floor
 #print axioms binary_powers

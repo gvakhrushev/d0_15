@@ -1,4 +1,4 @@
-"""Finite checks for §§29–84, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–85, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3262,6 +3262,31 @@ def exact_alphabet(add, mul, scale, zero, one, a, p, solutions, B):
         assert any(v % 2 for v in bad) and residue(bad) not in (residue(one), residue(c))
     # Rays of individual columns do not record their relative signs.
     assert compose(tensor(X, X), left) != right
+    # §85. The old medium is read after the command. A fixed reader
+    # separates G|0>,G|1>, but G|1> overlaps V|0>. No frequency comparison.
+    def cross(A, i, C, j):
+        return add(*(mul(r[i], s[j]) for r, s in zip(A, C)))
+
+    p2 = mul(p, p)
+    p4 = mul(p2, p2)
+    p6 = mul(p4, p2)
+    assert mul(c, c) == p6
+    for A in (G, V):
+        assert cross(A, 0, A, 1) == zero     # with a visible stage tag
+        for i in (0, 1):
+            wrong = cross(G, 1-i, A, i)
+            assert mul(wrong, wrong) == (zero if A == G else p6)
+    # Even on the full pair at fixed spectator values, there is a common
+    # work component. Inputs 00 on the first tick, 10 on the second.
+    overlap = cross(right, 0, B, 2)
+    assert overlap == mul(a, c)
+    assert cross(left, 0, B, 2) == zero
+    from fractions import Fraction as Q
+    for d in range(9):
+        excess = scale(Q(d, 16), p4)
+        loss = scale(Q(d, 8), p6)
+        assert scale(2, mul(p2, excess)) == loss
+        assert (loss == zero) == (d == 0)
 
 
 if __name__ == "__main__":
@@ -3323,6 +3348,7 @@ if __name__ == "__main__":
     print("Old event vs fresh completion: same 3p^4, positive false yes on old no")
     print("One final medium bit: 2 P78 < p^7 detects the original orientation on all 76-tick words")
     print("Exact G X CX: the reversed orientation would implement a deterministic relative minus")
+    print("Old medium bit: common reader error d*p^6/8, tagged readers can agree on every old bit")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
