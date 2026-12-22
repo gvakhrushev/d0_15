@@ -694,6 +694,99 @@ theorem double_check {I : Type*} [Fintype I] (μ w x : I → ℝ)
   have hi' := nonpos_of_mul_nonpos_right hi (hm i)
   linarith [cost i, mul_nonneg (hw i) (sq_nonneg (x i-1))]
 
+/-- Weighted logarithmic deficit at one open cut. a is the ratio of
+gross code mass to cylinder mass. b and c are the two information ratios.
+No upper bound on individual a and no isometry are used. -/
+theorem open_cut_deficit {I : Type*} [Fintype I] (μ a b c : I → ℝ)
+    (hm : ∀ i, 0 < μ i) (ha : ∀ i, 0 < a i)
+    (hb : ∀ i, 1 ≤ b i) (hc : ∀ i, 1 ≤ c i)
+    (budget : ∑ i, μ i * a i ≤ ∑ i, μ i) :
+    let d := ∑ i, μ i * (Real.log (b i) + Real.log (c i) - 2 * Real.log (a i))
+    0 ≤ d ∧ (d = 0 → ∀ i, a i = 1 ∧ b i = 1 ∧ c i = 1) := by
+  let f (i : I) := μ i * (Real.log (b i) + Real.log (c i) +
+      2 * (a i - 1 - Real.log (a i)))
+  have nonneg (i : I) : 0 ≤ f i := by
+    apply mul_nonneg (hm i).le
+    linarith [Real.log_nonneg (hb i), Real.log_nonneg (hc i),
+      Real.log_le_sub_one_of_pos (ha i)]
+  have bound : ∑ i, f i ≤
+      ∑ i, μ i * (Real.log (b i) + Real.log (c i) - 2 * Real.log (a i)) := by
+    calc
+      _ = (∑ i, μ i * (Real.log (b i) + Real.log (c i) - 2 * Real.log (a i))) +
+          2 * ((∑ i, μ i * a i) - ∑ i, μ i) := by
+        rw [← Finset.sum_sub_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun i _ ↦ by unfold f; ring
+      _ ≤ _ := by linarith
+  refine ⟨(Finset.sum_nonneg fun i _ ↦ nonneg i).trans bound, ?_⟩
+  intro zero i
+  have fi : f i ≤ 0 := (Finset.single_le_sum (f := f) (fun j _ ↦ nonneg j)
+    (Finset.mem_univ i)).trans (bound.trans zero.le)
+  have eq := nonpos_of_mul_nonpos_right fi (hm i)
+  have h₁ := Real.log_nonneg (hb i)
+  have h₂ := Real.log_nonneg (hc i)
+  have h₃ := Real.log_le_sub_one_of_pos (ha i)
+  refine ⟨?_, le_antisymm ?_ (hb i), le_antisymm ?_ (hc i)⟩
+  · by_contra ne
+    linarith [Real.log_lt_sub_one_of_pos (ha i) ne]
+  · by_contra! lt
+    linarith [Real.log_pos lt]
+  · by_contra! lt
+    linarith [Real.log_pos lt]
+
+/-- A positive loss on a fixed prefix cannot be repaired by any continuation.
+The profitable continuation may depend on the requested precision. -/
+theorem extend_deficit {J : Type*} (d : ℝ) (bill : J → ℝ)
+    (hd : 0 ≤ d) (held : ∀ j, d ≤ bill j)
+    (test : ∀ ε : ℝ, 0 < ε → ∃ j, bill j < ε) : d = 0 := by
+  by_contra hn
+  obtain ⟨j, hj⟩ := test d (lt_of_le_of_ne hd (Ne.symm hn))
+  exact (not_lt_of_ge (held j)) hj
+
+/-- A fixed total attenuation on two successive parts of the walk
+does not fix the charged entry in the determinant. -/
+theorem split_entry (z d q : ℝ) (hz : 0 < z) (hz' : z < 1)
+    (hd : 0 < d) (hq : d < q) (h : q < 1) :
+    q * (d/q) = d ∧ 0 < d/q ∧ d/q < 1 ∧
+      -Real.log (1-z*q) < -Real.log (1-z) := by
+  have hp := hd.trans hq
+  refine ⟨mul_div_cancel₀ _ hp.ne', div_pos hd hp, (div_lt_one hp).mpr hq, ?_⟩
+  exact neg_lt_neg (Real.log_lt_log (by linarith) (by nlinarith))
+
+/-- The first output may have unknown relative weight b on the ancestor
+of the tested name. The early reference and its two readouts can also
+have different gain. r is the ratio of late to mixed odds, h and j the
+relative readings at the last and at the first actual handoff. -/
+theorem single_tail (b w a u v t : ℝ)
+    (hb : 0 < b) (hw : 0 < w) (ha : 0 < a)
+    (hu : 0 < u) (hv : 0 < v) (ht : 0 < t) :
+    let r := fun i : ℕ ↦ a * u^i
+    let h := fun i : ℕ ↦ b * w / a * v^i
+    let j := fun i : ℕ ↦ b * t^i
+    (r 1 * h 1 / j 1)^2 / (r 2 * h 2 / j 2) = w := by
+  dsimp
+  field_simp
+
+/-- Contractivity on the whole input, including the isometric
+complement at the actual exchange, forces the two child amplitudes
+to have the same multiplier. -/
+theorem birth_alignment (m c x y : ℝ) (hm : 0 ≤ m) (hc : 0 < c)
+    (test : ∀ t : ℝ, m + 2 * t * (c * (x-y)) + t^2 ≤ 1 + t^2) :
+    x = y ∧ m ≤ 1 := by
+  refine ⟨?_, by simpa using test 0⟩
+  by_contra h
+  have nz := mul_ne_zero hc.ne' (sub_ne_zero.mpr h)
+  have he : 2 * (c * (x-y))⁻¹ * (c * (x-y)) = 2 := by
+    rw [mul_assoc, inv_mul_cancel₀ nz, mul_one]
+  have htest := test (c * (x-y))⁻¹
+  rw [he] at htest
+  linarith
+
+#print axioms single_tail
+#print axioms birth_alignment
+#print axioms open_cut_deficit
+#print axioms extend_deficit
+#print axioms split_entry
+
 #print axioms serial_on_ray
 #print axioms paired_odds
 #print axioms receipt_through
