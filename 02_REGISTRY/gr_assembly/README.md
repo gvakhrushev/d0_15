@@ -12,7 +12,10 @@ For the shared 18 November GR results and the current physical-price question, s
 ## Which physical step is still missing?
 
 Follow [the argument on a single execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
-from the first record through equations Ск16–17. Run these from the repository root.
+from the first record through equations Ск16–17. If the list is empty,
+check the [three quoted assumptions](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
+against the same preparation, the delayed outputs and the lift in Ск41–43.
+The accepted applications remain in [VIEW.md](VIEW.md). Run these from the repository root.
 
 ```sh
 python3 -B tools/gr_assembly.py firewall

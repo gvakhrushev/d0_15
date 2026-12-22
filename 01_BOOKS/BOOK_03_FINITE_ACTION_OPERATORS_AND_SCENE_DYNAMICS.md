@@ -11,7 +11,7 @@ eigenvalues. A comparison of two records can still detect a change of orientatio
 3. Vary every independent field with its boundary conditions (§03.8). Test the physical source after transport and refinement in
   [the joint argument, §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
 
-Each step has conditional results. The physical application remains open.
+In [one proposed physical realization](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи), a branch already answered is still due at every handoff. It gives an absolute reference. Conditioning on the longer branch alone hides a common surcharge. The proposed application to gravity awaits review.
 
 **Standard-language guide.** A scene is a finite complex, a tick a step of evolution and the archive the complement of the retained space. A projection,
 a partial trace and a measurement give different maps. Specify the map at each
@@ -233,7 +233,7 @@ For a unitary step $U_N$, orthogonal projector $P_N$ and $Q_N=I-P_N$, define $F_
 
 If $|z|\rho(F_N)<1$, expand $S_{\rm fb}=\sum_{m\ge1}z^m\operatorname{Tr}(F_N^m)/m$. Away from this disk the inverse still exists wherever the determinant is nonzero. To recover a history sum, derive the cyclic trace weights and multiplicities. For pressure specify the ensemble and volume variable.
 
-Book 06 §06.8.S (`D0-STATIC-TO-DYNAMICS-OWNER-001`) distinguishes the order witness, the archive Neumann index $k$ and the calibrated ladder. Interpreting a series index as elapsed physical time needs a clock.
+Book 06 §06.8.S (`D0-STATIC-TO-DYNAMICS-OWNER-001`) separates a delay index from elapsed time. For a unitary tick $U$ on a complete record, write $L=Q_N U P_N$. Then $LL^\dagger=Q_N-(Q_N U Q_N)(Q_N U Q_N)^\dagger$. [Lean proof](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L545-L557). The nonzero eigenvalues of $LL^\dagger$ and $F_N=L^\dagger L$ coincide. Thus the delayed transfer fixes the feedback determinant even when the final delivery is not unique. The heat term still needs its own calculation.
 
 **Constrained Hamiltonian comparison.** `D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001` checks dimensions $3+3-3=3$, a mirror involution and $J_{\rm symp}^2=-I$. The auxiliary triple differs from the 30-dimensional archive. An embedding of the actual flow would also have to preserve the constraint.
 

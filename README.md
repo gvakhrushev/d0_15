@@ -21,24 +21,24 @@ transports finite procedures when a concrete interpretation preserves steps
 and observations and distinguishes the outcomes. An application must supply
 that interpretation.
 
-There is a [nonlinear solution with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-for specified finite field equations. Why should the actual record, with its
-preparation, clock and work, generate that source? The
-[argument on one execution](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
-identifies three steps still needed, in order.
+An [exact nonlinear solution with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
+is available for specified equations. The [new proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
+starts from the duty to keep an earlier verdict verifiable after a loss.
+It reaches the Einstein equations with two scalar fields on a local class.
+The physical application and the limiting argument await independent review.
 
-1. **Identify the compulsory comparison.** Fix a preparation and the future
-   questions. Could an allowed reader certify the same returned names while
-   losing their order or the field response? Test both orientations. Either
-   derive the required operations or establish equivalence of the full source.
-2. **Derive the price on that history.** Account for recording, retention,
-   preparation, controls and comparison. Relate [work minus information](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176)
-   to the [action including heat and return](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action).
-   Bound any difference in the response on the same clock.
-3. **Recover the equations and both limits.** Include independent internal
-   variations and boundary terms. Control the gain and the norm of the lift
-   under refinement. Prove that admitted limits solve the equations and that
-   regular solutions of the stated class can be recovered.
+1. **Can the verdict survive without the correction?** Keep the same holders,
+   signatures and deadlines. Two of nine questions change when the old name
+   changes. [Lean checks the determinant identity](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L850-L860).
+   The next inference concerns which records can continue immediately.
+2. **Can the cost be changed without detection?** Compare every record with
+   the already completed branch, including all delayed and rejected requests.
+   [Work and information](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176)
+   must induce the [full price](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения)
+   on the same clock.
+3. **Can an independent change cancel the field response?** Check all 74
+   equations before eliminating the 32 internal ones. The [physical lift](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление)
+   must recover every remaining direction as the same record grows.
 
 A minimum over ways of implementing a task does not give a minimum over
 physical fields. In [ProspectiveExecution](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157)

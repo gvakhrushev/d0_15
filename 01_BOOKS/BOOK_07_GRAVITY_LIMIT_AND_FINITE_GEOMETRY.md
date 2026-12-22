@@ -1,6 +1,6 @@
 # BOOK 07 — Gravity Limit and Finite Geometry
 
-**The open question.** Can the comparisons that D0 must retain determine a full gravitational and matter source on the same physical history? We have exact curved solutions for specified actions. Deriving the required process and its price from verification remains open. **`GR_closed=false`.**
+**The open question.** Can two internal readers who must preserve the same evidence determine both gravity and matter on one history? A proposed derivation now reaches the field equations for a local class of records. Its physical assumptions and both limiting arguments await independent review. The exact solutions below have their own hypotheses.
 
 **Standard-language guide.** A record stores information available to a later test. A projection selects degrees of freedom in a specified space. An operator on that space can have a
 spectrum, a heat trace and a first variation. A physical source requires the last of these on the full space of allowed changes. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
@@ -33,18 +33,18 @@ $$
 
 Thus one fixed nonlinear metric is sampled exactly, and the matter history converges at order $h^2$. The [smooth extension](../02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md) solves a Dirichlet problem and gives interior estimates. Keep the midpoint, regularity and boundary hypotheses when using it.
 
-### What must still be derived on one execution
+### A proposed derivation from two old answers
 
-1. **Necessary comparison.** From the preparation and allowed future operations, derive why an independent reader must be able to compare order, transport old names and addresses, and combine the two measuring conventions on the same
-  record. Account for both orientations and real fields. An equivalent complete source would also suffice. Start with the [test of order](../02_REGISTRY/research/D0_GR_ORDER_WITNESS_RU.md) and its hypotheses. A possible comparison need not be compulsory.
-2. **Whole price.** On those same clocks connect the sum of Cost minus Info in [§03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176) to the heat and feedback action of §03.25. Include the work of producing memory, storage, settings, comparisons and failures. Bound any remainder at the level of the full first variation.
-3. **Equations and limits.** Justify the independent physical changes, every internal equation, the boundaries and a lift to real executions with nonzero gain and uniform error control. Keep the physical norm when comparing sources.
+Start with a ruling on a particular answer. After a loss, the second reader has three signatures, the old question c and one bit b for the answer. It must still be possible to distinguish “the answer was right” from “it was wrong.” Let d and f be the old and current names of the change of order. The unique transmitted bit is $b'=b\oplus[c=d]\oplus[c=f]$. When the names differ, exactly two of the nine questions require correction.
 
-To test the first missing implication, fix the preparation, task and allowed operations. A cheaper implementation matters only if it answers every required future question. Use [§07.29](#0729-the-seam-in-one-and-four-dimensions) to test recovery from a reduced record. A minimum over implementations at fixed fields does not imply stationarity with respect to the fields.
+[Comparing the orders](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) gives the determinant of four signed sums. This identity is [proved in Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean). A different claim concerns the physical effect of the corrections. In a single occupied channel only matching addresses can proceed immediately. The correction changes how many records must wait.
+[The price calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи) uses a common, already answered branch to check the absolute normalization of [work minus information](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176). On this clock the heat is invariant under the field changes. The feedback determinant counts the affected delays. Averaging the net expenditure of the open paths alone would miss the effect.
 
-### How the conditional calculation uses these inputs
+**Test the physical step.** Keep the preparation, the holder of each record and the deadlines fixed. Can another implementation preserve every earlier answer yet change the number of delays, the calibration or an independent variation? A reader already able to consult the lost signature has a different task. [§07.29](#0729-the-seam-in-one-and-four-dimensions) gives a test for recovery from a reduced record.
 
-In the [reduction of §7.7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77-до-какой-строки-доходит-геометрия), the field comparison has 26 site and 48 angular components.
+### Which limit the new calculation must recover
+
+In [§§7.7е–ж](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77е-цена-в-физических-переменных), the 26 values at each site and 48 on links vary independently. Even the incoming links of a changed site enter the calculation.
 Eliminating 32 internal equations leaves 42. Any other independent input still needs its own equation. With gain $\Gamma_h$ evaluated at the centre, the required estimates include
 
 $$
@@ -63,7 +63,7 @@ D_\Omega e=0,\quad G_{\mu\nu}=\frac32\sum_{A\in\{0,15\}}
 \qquad \Box_g\Phi_A=0,\qquad g=e^\top\eta e.
 $$
 
-Conversely a computable regular solution in the stated class needs an admitted lift with vanishing normalized residual. This recovery criterion allows a nonzero residual at finite mesh size. The factor $3/2$ belongs to this elimination of internal variables. Substituting the configured $\lambda$ of the Brinkmann example would change the source.
+The proposed recovery encodes each computable regular solution in one growing record, keeping earlier releases readable. The [simultaneous test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) changes all 42 coordinates with a single pair of histories. A vanishing normalized residual in the limit allows nonzero errors at finite mesh size. The factor $3/2$ comes from eliminating the internal variables and is specific to this source.
 
 The [original 216-component response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) is tracked separately. A selector introduced for a particular physical model cannot settle that original question.
 
@@ -746,7 +746,7 @@ still be reported as a spectral calculation when the physical
 source is missing. It cannot settle the second question.
 
 For the present path to GR the relevant geometry already has an exact solution family.
-The first unresolved physical test concerns the required future comparison in §07.0.
+The first review question in [§07.0](#070-from-verification-to-the-field-equations) is whether another allowed execution could preserve the old verdict while changing the field response.
 
 ## 07.16 Finding the evidence
 

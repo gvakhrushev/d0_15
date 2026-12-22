@@ -7,9 +7,10 @@ tracks assignments.
 
 ## Current gravity closure map
 
-**GR is open.** The first unresolved physical input is the compulsory comparison
-of order and old names in both orientations, or a proved equivalent full source.
-Run `python3 -B tools/gr_assembly.py firewall` for the exact premise.
+**GR is open.** [The proposed application on two retained answers](research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
+covers the three quoted premises for a local class with two scalar fields.
+[Revision a1242e63](https://github.com/gvakhrushev/d0_15/commit/a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd) awaits independent review of physical access, the price on the same record and both limits.
+An empty premise list in `python3 -B tools/gr_assembly.py firewall` records the proposal only.
 
 | Question | Evidence to reuse | Boundary |
 |---|---|---|

@@ -216,7 +216,7 @@ A projector gives an orthogonal direct sum
 \mathcal H_{total}=\mathcal H_{active}\oplus\mathcal H_{archive}.
 ```
 
-The active part carries the next readout. Depending on the projection, the complement can include unresolved address data or phase information. A detector quotient has to specify whether later operations can couple to this complement.
+The active part carries the next readout. The complement can include unresolved address data or phase information. In the [two-list calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии), a common contact admits only matching addresses. Two different addresses must wait for the full release. Changing that deadline changes the physical test, even when the final list stays identical.
 
 With $K(u)=e^{-uL}$ a projected vector takes the form
 

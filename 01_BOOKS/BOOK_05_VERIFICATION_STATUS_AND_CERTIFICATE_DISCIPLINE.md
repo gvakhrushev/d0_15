@@ -302,7 +302,7 @@ Modify one assumption and identify the invariant that fails. For a useful exampl
 
 ## 05.13 Current inherited priority gates
 
-**General relativity.** Start at [§7 of the argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) and run `python3 -B tools/gr_assembly.py firewall`. A conditional calculation is available for one process. The first open premise concerns what the process must do with an actual retained record.
+**General relativity.** The [proposal for a single growing record](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) moves three premises into the argument for independent review. An empty list from `python3 -B tools/gr_assembly.py firewall` describes the submitted argument. Check the [assembly](../02_REGISTRY/gr_assembly/VIEW.md) for accepted applications. A finite proof of the determinant identity leaves the physical access rights, price and two directions of the limit to be checked.
 
 1. Derive the order comparison, preservation of old names and address, and agreement between the two measurements and addresses, or prove equality of the full physical source. Use both orientations and the actual fields. Test alternatives with the same preparation and allowed operations.
 2. Derive the complete Cost and Info on the same clock, including production, storage, settings and comparison. Relate the sum in §03.3.0a to §03.25 and control the entire remainder after differentiation.
