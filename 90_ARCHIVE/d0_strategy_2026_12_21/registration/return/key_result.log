@@ -1,0 +1,24 @@
+Certified by integer inequalities: 114-stage second gap survives; 132-stage old-order difference has magnitude strictly between 1e-421 and 1e-419
+Sharp names, literal 4 clock, arrows, gross (138, 23296, 84160) second traces [np.float64(8.790336402607132), np.float64(2.646667503096328)] log bound higher/leading before geometric sum -933.5848273845
+All names: 32/32 work, both ports; least second mass 0.00275773067598868 port weights [0.5048759709144237, 0.4951240290855795] both admission defects vanish
+Working answer, Sk10 and Pa4, raw status 1 0.9413393602557293 nonzero tag error 0.10428457594612123
+Two calls on 64 names: same masses, max difference at next read against Sk10 0.05341829208197436
+Two calls on 64 names: same masses, max difference at next read against Sk10 0.012257004184962521
+Sharp names, literal 4 clock, arrows, gross (114, 19200, 69312) second traces [np.float64(8.79033640260713), np.float64(2.646667503096328)] log bound higher/leading before geometric sum -749.0004556418781
+132 stages, 22016 arrows, gross 79232; only operation 110 differs; traces [4.887797701916661, 5.1836378796397025]
+Sharp names, literal 8 clock, arrows, gross (114, 19200, 69312) second traces [np.float64(8.790336402607132), np.float64(2.646667503096329)] log bound higher/leading before geometric sum -749.0004556418781
+132 stages, 22016 arrows, gross 79232; only operation 110 differs; traces [5.084795771936688, 4.9866398096196765]
+Sharp names: pairs 1 actual calls 3 paid names 64 minimum best intermediate mass 0.00015461165261627694
+Sharp names: pairs 2 actual calls 5 paid names 256 minimum best intermediate mass 1.1904112991046095e-07
+Sharp names: genuine gains [[-6.164712265993153e-116, -6.164712265993154e-116], [-6.164712265993153e-116, -6.164712265993154e-116]] second traces [25.799785347270983, 7.142647857712378]
+Two calls, same h, preserved bit: minimum selected raw mass 4.95163433057176e-06 all four blocks error 3.1911973064069343e-13 absolute field gains [-6.164712265993197e-116, -6.164712265993151e-116]
+Two calls: TV of one issued-wire change 1 0.4704242113333694
+Two calls: TV of one issued-wire change 2 0.05057186776653763
+Sk10 full slopes gate False pairs 1 duration 48 mean 9.133135758789407e-135 ratio [0.8291796067500635, 1.1708203932499366]
+tau^2 E00 on the old solution: -0.054662525839979714
+Sk10 full slopes gate True pairs 1 duration 48 mean 8.948987882715631e-135 ratio [1.174335451379339, 0.8256645486206611]
+tau^2 E00 on the old solution: 0.05578734444138839
+Fixed mixing times: direct 8020, inverse 8022, maximum certified 3-plane error 0.006818546326242016
+G12 direct and cycle expansion: absolute prices [np.float64(11.439737278627506), np.float64(11.43896022416798), np.float64(11.43896022416798), np.float64(11.43896022416798), np.float64(11.438959792120341)]
+G12 fixed nonuniform profile, first two winding coefficients [2.242541838923434e-112, 4.721405701270417e-249] raw gains [-6.136410004088541e-116, -6.136410004088541e-116]
+Finite checks complete. Physical status unchanged. GR_closed=false.

@@ -1,0 +1,600 @@
+literal G X CX clock, length, edges, gross (36, 3072, 11136) price change 7.615033903565285e-97
+independent archive / field 0.5 full price derivative 2.9878086357412866e-45
+all stages, relative, archive only, same heat units -16.117782070519578 1.2601299440814924e-14 1.3116326850218798
+calibrated clock 1152 time coordinates 489600 modes full Z 449479.500249345 a_L 6.228027137887033e-42
+fixed orientations, memory, same, central, spatial III 0.3826420816852709 2.7211592880947872e-09 4.794366445007257e-07
+fixed orientations, memory, same, central, spatial XXX 0.38264208167967295 2.7155613436354996e-09 2.7155613436354996e-09
+fixed orientations, memory, same, central, spatial ZZZ 0.3826420816852709 2.7211592880947872e-09 4.794366445007257e-07
+signed links 71240 starts 1089 horizon 10 slope 0.0010352066717139534 test dimensions [4, 7, 8, 8]
+including outer returns 89944 oriented links
+cyclic sign bit, old type, memory size, number of passing classes III 16 10
+cyclic sign bit, old type, memory size, number of passing classes XXX 32 9
+cyclic sign bit, old type, memory size, number of passing classes ZZZ 32 9
+one previous word, old frame, visits, scene edges, old sign, first-only misses, fields XXX 65536 9175040 0 1792 0.09985431737717693 -0.09985431737717693
+actual charged eight, two first traces after constants, passive initial bit XXX -3.5665977600538668 3.56659776005381 -5.684341886080802e-14
+three old answers, frame, fixed words tested, targets, linked, adaptive XXX 48 [0, 1, 2, 3] [0, 3] [1, 2, 3]
+actual full charge, two-CX probe included, stages, arrows, gross 118 129024 334848
+read through literal orders, affine, basis, slots, edges, gross without payload False 1024 116 126976 329728
+actual full charge, two-CX probe included, stages, arrows, gross 182 194560 498688
+read through literal orders, affine, basis, slots, edges, gross without payload True 1024 180 192512 493568
+old signs by order only, frame, complete basis, steps and visible labels XXX 64 16 32
+fixed route, visits, old edges, only sign-order pairs, smallest step, crossed leakage XXX 262144 36700160 74 0.000383863068940707 0.0
+old sign-order clock, L, work, Z, log10 aL, log10 visible price change, ratio tail, normalized 132 4243456 3311365420.5036187 -415.9022411108413 -421.42845055952847 1.2435488255118727e-85 0.0 -1.9999999999999987 1.9999999999999987 0.0
+old sign-order clock, L, work, Z, log10 aL, log10 visible price change, ratio tail, normalized 284 87818240 68528643451.34902 -988.7066635251069 -994.1343209943027 4.758834935283688e-94 0.0 -1.9999999999999474 1.999999999999976 2.873278209386798e-14
+old sign-order clock, L, work, Z, log10 aL, log10 visible price change, ratio tail, normalized 414 104857600 81825245912.05853 -1508.7438508457612 -1514.0571143477284 2.958398319165279e-98 0.0 -1.999999999999991 1.9999999999999758 -4.927602726243058e-15
+one previous word, old frame, visits, scene edges, old sign, first-only misses, fields ZZZ 65536 9175040 0 2048 0.09985431737717693 -0.09985431737717693
+actual charged eight, two first traces after constants, passive initial bit ZZZ -3.5665977600538668 3.56659776005381 -5.684341886080802e-14
+three old answers, frame, fixed words tested, targets, linked, adaptive ZZZ 48 [0, 1, 2, 3] [0, 3] [1, 2, 3]
+actual full charge, two-CX probe included, stages, arrows, gross 118 129024 334848
+read through literal orders, affine, basis, slots, edges, gross without payload False 1024 116 126976 329728
+actual full charge, two-CX probe included, stages, arrows, gross 182 194560 498688
+read through literal orders, affine, basis, slots, edges, gross without payload True 1024 180 192512 493568
+old signs by order only, frame, complete basis, steps and visible labels ZZZ 64 16 32
+fixed route, visits, old edges, only sign-order pairs, smallest step, crossed leakage ZZZ 262144 36700160 74 0.000383863068940707 0.0
+old sign-order clock, L, work, Z, log10 aL, log10 visible price change, ratio tail, normalized 132 4243456 3311365420.5036187 -415.9022411108413 -421.42845055952847 1.2435488255118727e-85 0.0 -1.9999999999999987 1.9999999999999987 0.0
+old sign-order clock, L, work, Z, log10 aL, log10 visible price change, ratio tail, normalized 284 87818240 68528643451.34902 -988.7066635251069 -994.1343209943027 4.758834935283688e-94 0.0 -1.9999999999999474 1.999999999999976 2.873278209386798e-14
+old sign-order clock, L, work, Z, log10 aL, log10 visible price change, ratio tail, normalized 414 104857600 81825245912.05853 -1508.7438508457612 -1514.0571143477284 2.958398319165279e-98 0.0 -1.999999999999991 1.9999999999999758 -4.927602726243058e-15
+one ready name, ordinary conditional responses, wrong ready name, contrast 0 0.38181325211694395 0.38187476443287444 2.051133891345954e-06 2.0552167052035545e-06 -6.152214209720341e-05
+one ready name, ordinary conditional responses, wrong ready name, contrast 1 0.3818132521169436 0.3818747644328745 0.004760795863424549 0.004761566607446769 -6.152214209542706e-05
+one ready name, ordinary conditional responses, wrong ready name, contrast 2 0.38181325211694384 0.3818747644328745 0.004760795863424549 0.004761566607446769 -6.15221420936507e-05
+golden square, false reverse fraction and mass excess 0.3819660112501052 0.13776741499453218
+linked transfer, derivative on shear and actual memory at 0.0625 -0.02402500000000001 0.0
+linked transfer, derivative on shear and actual memory at 0.03125 -0.02402500000000001 0.0
+linked transfer, derivative on shear and actual memory at 0.015625 -0.02402500000000001 0.0
+one linked memory equation is zero, but metric shear is -0.02402500000000001 Einstein shear correction 0.0120125
+one crossing, all 4 input columns, ambient variation before restriction 0.06649921617941634
+role retained with a live fifth direction, h, 74 and 120 0.0625 1.1594741815584841e-05 1.7293929159976287e-08
+role retained with a live fifth direction, h, 74 and 120 0.03125 2.8985976281356574e-06 4.323472814541897e-09
+role retained with a live fifth direction, h, 74 and 120 0.015625 7.246439183358766e-07 1.080867610464817e-09
+old action plus quaternion controls, 74 and 600, h, errors 0.0625 1.3618267280211815e-06 1.1560068994678763e-05 1.745505477369208e-06
+old action plus quaternion controls, 74 and 600, h, errors 0.03125 3.4046323421632607e-07 2.8899335879628563e-06 4.3637179158312334e-07
+old action plus quaternion controls, 74 and 600, h, errors 0.015625 8.511621804596636e-08 7.224781684161963e-07 1.0909266183467548e-07
+root and altered trace coefficients, higher terms kept -0.12461179749810725 -0.12461179749810722 8.149987165627964e-93 -3.597859529331304e-100
+active and archive rotations on the re-entered tape [0.5376563 1.0753126]
+root probability after 99 [[0.04702179834424779, 0.0027158087859144304], [0.001812415415139291, 0.001812415415139289]]
+finite differences at fixed and at field-dependent order -3.3595581399048865e-206 8.800827358336538e-77
+literal growing clock, arrows, gross, all modes, absolute Z, gain (112128, 507264, 14035200, np.float64(12885079.00714789), np.float64(3.55782916374996e-206))
+gaps 30 and 31 and Hankel determinants mod 1009 [(160, 90, 366), (849, 16, 765), (9, 919, 970), (1000, 993, 160)]
+one terminal read, exact length, order, c, product mod 1009 36 0 0 34
+one terminal read, exact length, order, c, product mod 1009 96 0 0 863
+one terminal read, exact length, order, c, product mod 1009 36 0 1 185
+one terminal read, exact length, order, c, product mod 1009 96 0 1 408
+one terminal read, exact length, order, c, product mod 1009 36 1 0 235
+one terminal read, exact length, order, c, product mod 1009 96 1 0 569
+one terminal read, exact length, order, c, product mod 1009 36 1 1 164
+one terminal read, exact length, order, c, product mod 1009 96 1 1 12
+one read, settings, stage probability at L+25, 16 output errors 0 0 0.004744965158568917 2.7755575615628914e-17
+one read, settings, stage probability at L+25, 16 output errors 1 0 0.004744965158568915 2.220446049250313e-16
+one read, settings, stage probability at L+25, 16 output errors 0 1 0.1250399714857967 1.9949319973733282e-17
+one read, settings, stage probability at L+25, 16 output errors 1 1 0.005993424091768815 2.220446049250313e-16
+second contact, gates, arrows, gross, modes, two flip sums, Z, a96, price 96 107776 493120 13110400 0.21048987994279741 7.343685400050482 12036062.17334357 4.869919368216805e-290 -1.2454887304505677e-293
+recheck confirmation, maximal sharp central mass, displacement mass, both-port bounds 0.4721359549995795 0.0 0.06907228402078242 0.986655805980059
+recheck same verdict on all constant pairs, H ranks and paid denominator 2880 5760 29791
+recheck exclusion at layer four, old root and all zone generators 33 30
+recheck own readers only, actual derivative ratio before angular tail 0.7999999999999997
+recheck direct prefix contraction, partial visible, hidden and ratios 5.397320055103557e-05 5.397320055103557e-05 1.2936857643563165e-05 7.965922260546958e-05 7.195978434316923e-29 0.5
+coverage fixed 234, 42 ticks, restored full ratios, extreme and two comparisons 10.017150898374261 10.017152671201725 0.35064925967265653 0.35064928186626565
+arity pair permutations, reached test, swap gap, re-encoding gap, moved marked blanks 961 961 5952 1920 5952 192
+arity, full k=15 derivative ratio and limit 4992 960 960 0.9999999863210522 1.000000013678948 1
+arity, full k=15 derivative ratio and limit 23839 5952 0 0.8002080582273486 0.8002080626882034 769/961
+arity, full k=15 derivative ratio and limit 22878 5952 0 0.7935483272136875 0.7935483320304116 123/155
+execution fixed program count, full weights, 42-tick ratio, limit 3 2499 2691 0.9286510333671162 0.9286510383150206 833/897
+execution fixed program count, full weights, 42-tick ratio, limit 4 3460 3460 0.9999999973164692 1.0000000026835307 1
+recheck common addresses 234, 17 terms and tails, inside and completed 1.2396904820482384 1.2396904859287374 0.8066530147490479 0.8066530172740463
+recheck fixed addresses 234, inside, k=120 1.2396904024634567
+recheck crossed comparison with no change of zone, full ratios, k=15 and 120 2.000000087945915 2.000000131316983 2.0000000033419996
+coverage both orientations, full angular enclosures [[5.451709655645167e-06, 5.451709656442231e-06], [8.956383329635702e-06, 8.956383330432765e-06], [5.451709655644409e-06, 5.451709656441473e-06]] ratio 0.6086954359267855 0.6086954360699497
+coverage full D*, absolute partials, common feedback 114728558745328284947446675904111824650177446076129437417275699392 [[1.209820363680529e-166, 3.079313004907964e-166], [1.9875627319774756e-166, 5.0588731616974665e-166]] 4.044415410718459e+57
+coverage true length 120, eight coefficients, limit constants and ratio 0.00017699864545878718 0.00029078348896800755 0.608695607890371
+recheck original clock, separate meters, rigorous ratio [0.7999999954442312, 0.8000000045557689]
+recheck true width per ruler, two-block feedback 57364279372664142473723337952055912325088723038064718708637849696 4.044415410718459e+57
+recheck common K_short units, long and short [5.732260448863191e-33, 5.732260509991677e-33] [0.0004120013713503962, 0.00041200137192621384]
+recheck crossing allowance, high powers 1.96507646506132e-13 1.927237526280054e-133
+recheck full 15-step mixed ratios [7.19597837291754e-29, 7.195978495215059e-29] [0.49999999560091396, 0.5000000043990861]
+recheck leading coefficient and real k=120 check XXXYXYYY 0.15007597674560857 0.15056261085590822
+recheck leading coefficient and real k=120 check XXXYYYXY 0.26382999362084814 0.264663656636138
+recheck one scale, integrated responses per amplitude and its square [0.30889849 0.30889849 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.20593233 0.41186466 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.27457644 0.34322055 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.41186466 0.20593233 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.34195664 0.27584035 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.27584035 0.34195664 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.23376097 0.38403602 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.38403602 0.23376097 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.23376102 0.38403597 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.38403597 0.23376102 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.56172105 0.05607594 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.1603896  0.45740739 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.27461612 0.34318087 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [0.27334183 0.34445516 0.61779699]
+recheck one scale, integrated responses per amplitude and its square [4.44565385e-29 6.17796990e-01 6.17796990e-01]
+arity exact coefficients and two lapse residuals 2307/1730 2883/1730 -768/21625 96/4613
+arity exact coefficients and two lapse residuals 369/278 465/278 -128/3475 16/743
+coverage independent nonvacuum residuals in both directions -72/925 9/212
+recheck independent nonvacuum profiles, both lapse residuals -0.0728547685722742 0.056215099207001705
+record ternary comparison, three real references and a central alternative [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+record faithful comparison, four and eight pulses, different answers with equal prices [256, 144]
+recheck actual 15 operations, smallest false positive mass except for Z 0.04968992024226972 three-subject contextual and six-subject controls
+recheck unrestricted extra lengths, minimum M3-M4 and M6 singular values, inverse gap 5.116858664397823e-07 0.0007143318125195133 7.103643994018834e-07
+recheck retained pairs, first 16 tail coefficients, k=15, least moment singular value 8.10586295468832e-07
+relabel sign classes, candidate entries, isolated pairs left, final nondiagonal 493 2176 24 0
+relabel local atom widths and signed trace on agreement 1 30 30 708 192 19685 19525 19549
+relabel old-input exchange, positive coherent questions, largest squared mass 6 4.646256087700006e-09
+arity spectator, minimum displaced, actual, one vertical before/current/loss 192 620 930 930 0.6180339887498949 0.3819660112501052 0.23606797749978975
+arity pair permutations, reached test, swap gap, re-encoding gap, moved marked blanks 961 961 5952 1920 5952 192
+arity real confirmations, full/low/unreadable, occupation ranks 29791 2791 11760 [    1    90  2700 27000]
+coverage exact 234, F101 root, local dimensions, joint, missing, diagonal 22 [94, 94, 94] 2974 26817 11760
+coverage maximal rank loss, normalized ratio and two residuals 29791/2974 214536/819125 -26817/83374
+coverage unrestricted anchored endpoints, scaled first nonzero term at N+2 0.02333961899379924 1.6458769352807219
+coverage recheck instrument, least false second mass, conditional smallest singular value 0.01173019897371846 3.1350415655603384e-05 1.682907546930866e-10 rank and alternative upper bound 29791 24031
+coverage single fresh birth, feedback excess floor before work probability 0.03928356813031019
+coverage paired anchors, largest crossing count, uniform relative remainder, port floor 5 0.07731284833374585 0.23606797749978953
+coverage all active wires, tested rows on t=1, three positive but silent masses 29791 20615 [1.3840992660209584e-09, 1.4373335222024232e-09, 1.4053934465093095e-09]
+coverage actual t=1 density lower bounds before the common positive factors 1.4417700687718275e-12 1.4417704233444623e-12
+recheck fixed addresses 235,245: full frame, least eigenvalue and weight on H 29791 1.4417700687718275e-12 8.453652471583584e-09
+recheck same-clock transfer, odd scales on both true programs, least density [0.04968992024226972, 1.73360895978465] 0.002448497790941737
+recheck summed false mass on the odd input, cyclic, full, two active masks [[2.1003065858705393e-10, 4.200613170688546e-10, 5.342508477116493e-09], [7.327663835657544e-09, 1.4655327667642956e-08, 1.8639234111259142e-07]]
+record displacement clock and full feedback 26 78859576575405818150587100432812237107328 2.7799607193300486e+33
+record displacement clock and full feedback 30 72828475019157107875404759495224584512160321632 2.5673521041995768e+39
+record displacement, three and six actual subjects, full-price changes [np.float64(1.0027594794717183), np.float64(0.3595596406696069)] [np.float64(3.4672179195693), np.float64(0.09937984048453943)] 0.0 0.0
+record two actual readouts on ready names, trace difference and price response [3.4672179195693, 0.09937984048453943] 3.3678380790847604 0.0
+record unprepared motion, norm of unequal frames and actual derivative 4.950345670984457 4.407584665810321
+record fixed pairs, live prefixes, all refusals, grouped comparison and one-slot change, true equality False
+execution square 0/10, ordered vertex factor, lower heat 26497/11778624 7.891909882462082e-05
+execution all tails, unit rank bounds 0.002452836923084984 1.4784457076214446e-06 2.9713364685319724e-10 5.963475358800794e-05 0.002474591526203241
+execution full price per rank, two toggles 2.0962233235549825e-35 3.260020751711351e-33 3.8807287028371916e-29
+execution visible choices, unequal intermediate choices 15 30
+execution balanced pure XXYYXYXY 0.0004120015158890145 0.00041200151646483217 0.00041200151617743353 0.2646636594665565
+execution balanced pure XXYXYYXY 0.000412001371350353 0.0004120013719261707 0.00041200137163876675 0.264663656636138
+execution balanced angular slopes, ratio 0.0003296869568465425 0.0003296869577009165 0.0004120014868145631 0.0004120014877839808 0.800208170654478 0.8002081746110412
+record full price test two, four, mixed, six, longer, earlier 1.783922490886011e-05 5.68282045265884e-13 3.678678445219979e-13 2.4341894551081224e-14 2.9860354077747945e-14 2.9926243615658667e-18
+record margins before the common positive scale 1.6360777600356314e-05 1.4620895949069542e-13
+record fixed pairs, live prefixes, all refusals, grouped comparison and one-slot change, true equality True
+record true equality, orientation gap, other 6/8/long/input, margin 5.019689178145249e-15 2.6570455569128245e-15 8.603103472759326e-18 1.916363864491275e-16 1.496110817990391e-15 6.990633351556408e-18 3.488263969380457e-22 6.59302331142193e-16
+record agreement of two verdicts on each unknown name separates displacement from the central action
+record full order at the first real return XYXY 2 0.2638299936208482
+record full order at the first real return YXYX 3 0.2638299936208482
+record full order at the first real return XYXXXYYY 6 0.0153192482884127
+record full order at the first real return XXXYXYYY 4 0.15007597674560863
+record full order at the first real return XXXYYYXY 2 0.2638299936208482
+record full order at the first real return equal 2 0.5382115502029735
+record full order at the first real return signed 2 0.2638299936208482
+record full order at the first real return earlier 4 0.026917577210498752
+record true equality ratios and all 74 on one active bump 15 5.9315491558835516e-30 3.0782468249989966e-30 1.4386997040705708e-28 12.12752070547635
+record true equality ratios and all 74 on one active bump 60 7.602093299361126e-34 7.6787574295240316e-34 1.8438908778593013e-32 12.12752070547635
+record true equality ratios and all 74 on one active bump 120 5.323332087149584e-36 5.351214836932541e-36 1.2911764021806643e-34 12.12752070547635
+record lower bound to any common single-letter implementation 0.4370160244488211
+record asymptotic scores, lower bound, two cyclic codings XYXY [0.45443902 0.24528595 0.        ] 0.042993794562424734 0.26382999362084814 0.2162731561998605
+record asymptotic scores, lower bound, two cyclic codings XYXXXYYY [0.11003734 0.05034569 0.        ] 0.002220679487266407 0.015319248288412694 0.012531763507483652
+record asymptotic scores, lower bound, two cyclic codings XXXYXYYY [0.34284079 0.18409368 0.        ] 0.02431135024028069 0.15007597674560857 0.12300082455936676
+record gain constants before the scale of the actual clock [[0.26382999 0.26382999]
+ [0.26382999 0.21627316]
+ [0.         0.        ]
+ [0.01531925 0.01531925]
+ [0.53821155 0.53821155]
+ [0.53821155 0.5592501 ]]
+record unbalanced Einstein coefficients [1.64858319 1.35141681] [1.47124471 1.52875529]
+record clock, direction, L,N, all states per vertex, full feedback XYXY False 21 34 67258626078166991422201678893789303513254812394891360 2.3710035826224973e+45
+record full derivative factor and log10 price difference XYXY False 0.0004120015093779324 0.0004120015229759674 [np.float64(-170.6939773426939), np.float64(-170.62068284688812)]
+record clock, direction, L,N, all states per vertex, full feedback XYXY True 20 34 67258626078166991422201678893789303513254812394891360 2.3710035826224973e+45
+record full derivative factor and log10 price difference XYXY True -6.30376593750803e-07 -6.303636432413337e-07 [np.float64(-167.33383131558432), np.float64(-167.26052791183852)]
+record clock, direction, L,N, all states per vertex, full feedback XYXXXYYY False 29 42 57364279372664142473723337952055912325088723038064718708637849696 2.0222077053592297e+57
+record full derivative factor and log10 price difference XYXXXYYY False 5.93636802184295e-06 5.93638680008168e-06 [np.float64(-235.1770132621862), np.float64(-235.10371740693273)]
+record clock, direction, L,N, all states per vertex, full feedback XYXXXYYY True 24 42 57364279372664142473723337952055912325088723038064718708637849696 2.0222077053592297e+57
+record full derivative factor and log10 price difference XYXXXYYY True -7.588081453960577e-08 -7.586527392824262e-08 [np.float64(-205.11889266140784), np.float64(-205.04550922605435)]
+record clock, direction, L,N, all states per vertex, full feedback live False 21 42 57364279372664142473723337952055912325088723038064718708637849696 2.0222077053592297e+57
+record full derivative factor and log10 price difference live False 0.0005619479695066316 0.0005619479831046666 [np.float64(-176.52462681880343), np.float64(-176.45133232682235)]
+record clock, direction, L,N, all states per vertex, full feedback earlier False 25 42 57364279372664142473723337952055912325088723038064718708637849696 2.0222077053592297e+57
+record full derivative factor and log10 price difference earlier False 3.890717028052455e-05 3.8907186468661386e-05 [np.float64(-205.75145877006304), np.float64(-205.67816410789382)]
+record clock, direction, L,N, all states per vertex, full feedback equal False 21 42 57364279372664142473723337952055912325088723038064718708637849696 2.0222077053592297e+57
+record full derivative factor and log10 price difference equal False 0.0005619479695065959 0.0005619479831046308 [np.float64(-176.52462681880345), np.float64(-176.45133232682238)]
+record clock, direction, L,N, all states per vertex, full feedback signed False 21 42 57364279372664142473723337952055912325088723038064718708637849696 2.0222077053592297e+57
+record full derivative factor and log10 price difference signed False 0.0004497655764785813 0.00044976559007661623 [np.float64(-176.62133671216097), np.float64(-176.54804221755867)]
+record exact bounds for two true comparisons [5.931546452526473e-30, 5.931611180276106e-30]
+record k=120 finite leading, scaled series, analytic limit XYXY False 0.26382999404967983 0.26466365946984083 0.26382999362084814
+record k=120 finite leading, scaled series, analytic limit XYXY True 1.1262464738619945e-06 1.129776439615868e-06 1.1262464723245004e-06
+record k=120 finite leading, scaled series, analytic limit XYXXXYYY False 0.015319248302843062 0.015379453208015748 0.015319248288412694
+record k=120 finite leading, scaled series, analytic limit XXXYXYYY False 0.1500759768767545 0.15056261085743383 0.15007597674560857
+record k=120 finite leading, scaled series, analytic limit live False 0.538211550997968 0.5432522479809879 0.5382115502029734
+record k=120 finite leading, scaled series, analytic limit earlier False 0.02691757725777881 0.02702810880737159 0.02691757721049874
+record k=120 finite leading, scaled series, analytic limit equal False 0.538211550997968 0.5432522479809878 0.5382115502029734
+record k=120 finite leading, scaled series, analytic limit signed False 0.26382999441586197 0.2666490586923765 0.26382999362084814
+record nonvacuum 00 residual at 1.21 0.021649987418094666 -0.004189919932086751
+record integrated tests per amplitude and square [0.30889849 0.30889849 0.61779699] vs orientation only [0. 0. 0.]
+record unequal tests, common normalization [0.33949658 0.27830041 0.61779699] [0.30297685 0.31482014 0.61779699]
+phase equal paths, full regular algebra, two blank scene readouts 9.195497235059119e-34 0.36067977499789716
+phase continuous matrix extension, readouts at fixed spectra 0.0 0.03569002875871134 0.1603997458454137 0.36067977499789705
+phase allowed horizontal variations, uncancelled and joint -0.016296105785749415 -2.525757381022231e-15
+phase dense: complete 33-vertex determinant and derivative, arbitrary real rotations
+phase zone, L,N, heat term, feedback 9 129 134 611.1136216086719 5.068994905890809e+192
+phase w0,S,tail,log10(g),log10(E) 0.8969108728398133 0.9046226173647389 1.2036158052592268e-22 -1093.6264617247396 -1039.6955809600172
+phase zone, L,N, heat term, feedback 11 129 134 611.1136216086719 5.068994905890809e+192
+phase w0,S,tail,log10(g),log10(E) 1.415885121352951 1.424200446509799 1.2036158052592268e-22 -1093.429358048919 -1039.6955809600172
+phase zone, L,N, heat term, feedback 13 129 134 611.1136216086719 5.068994905890809e+192
+phase w0,S,tail,log10(g),log10(E) 2.3127959938925913 2.3218558728816663 1.2036158052592268e-22 -1093.217093908712 -1039.6955809600172
+phase two uncalibrated directions, normalized thermal coefficients 2.0190755955074864 2.97807467397752
+phase three-zone exact reader, w0 and S per direction 2.9103459173835784 3.4277919811295643
+phase residue 31, mode, a,v, coefficients axis 24 9 19 0 20
+phase exact moment, mode/extend, three coefficients axis False -0.001966557585078634 0.004821344713165887 -0.0016795970755853328
+phase exact moment, mode/extend, three coefficients axis True -0.0003588313736890232 -0.00273373703722389 0.004637668153075502
+phase residue 31, mode, a,v, coefficients order 7 9 28 0 21
+phase exact moment, mode/extend, three coefficients order False -0.003805536328007692 0.005220681684704125 0.0044220722483734425
+phase exact moment, mode/extend, three coefficients order True 0.00022369873071526126 -0.004979366874589105 0.010047205813005463
+phase: Q8, genuine ports q,r and all 15 ticks in the common frame
+phase 15 ticks, mode/extend, k,L,N, w0,S per spin, log10 |g| axis False 125 129 140 -0.0016795970738633535 -0.0016518807527051238 -1100.2543105951008
+phase 15 ticks full heat term, feedback, scaled tail 641.7138730139461 7.198002620717347e+202 5.7022056212396935e-24
+phase 15 ticks, mode/extend, k,L,N, w0,S per spin, log10 |g| axis True 125 129 140 0.004637668152099128 0.0046177412969183405 -1099.8078596895512
+phase 15 ticks, mode/extend, k,L,N, w0,S per spin, log10 |g| order False 125 128 140 0.004422072250238048 0.004153462096050234 -1092.1169700165533
+phase 15 ticks full heat term, feedback, scaled tail 641.7138730139461 7.198002620717347e+202 5.7022056212396935e-24
+phase 15 ticks, mode/extend, k,L,N, w0,S per spin, log10 |g| order True 125 128 140 0.010047205811227046 0.009812102429726098 -1091.7436181948476
+phase ungauged 33-vertex contraction, mode and scaled error axis 1.27675647831893e-15
+phase ungauged 33-vertex contraction, mode and scaled error order 1.4455103780619538e-13
+phase pair 15 old actions, 2 contacts, 10 readouts, verification, slope, log10 gap 0.4458247200067299 0.0002628820156191814 -137.46302066535827
+phase double, k,L,N, old mass shift, live trace shift, log10 leading price gap 20 24 35 7.554175279993271 15.108350559986539 -187.68229408070354
+phase charge both ports, actual ready response, entire stationary rank, port gap 3.7770876399966355 7.999999999999999 7.554175279993272
+phase born arm and vote, k,L,N, trace gap, w0,S, log10 leading price difference 16 20 31 0.8916494400134591 -0.00032841021491357365 -0.0002686059535278896 -157.9357523452015
+phase two reports on one bit, vote held fixed, old and full trace changes 0.3200000000000001 -0.16000000000000003
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [-1, 1, 1] [1, -1, 1] 17 False 8.166274614038848e-05 0.18638835470043172 0.09768636610218578 -122.1291477118249
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [-1, 1, 1] [1, -1, 1] 17 True 8.161531930337016e-05 0.18628010693093727 0.09759199892537936 -122.12940000798156
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [-1, 1, 1] [1, -1, 1] 125 False 9.075285741959312e-07 0.09914525626071138 0.09768636610218578 -1055.2688823688961
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [-1, 1, 1] [1, -1, 1] 125 True 9.066593604991118e-07 0.09905029681021384 0.09759199892537936 -1055.2692985272597
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [1, -1, 1] [1, -1, 1] 17 False 0.00026335547195270993 0.6010867309585162 0.1542100519471703 -121.62062934555547
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [1, -1, 1] [1, -1, 1] 17 True 0.00026330805788999637 0.6009785123452988 0.15411568477036386 -121.62070754222066
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [1, -1, 1] [1, -1, 1] 125 False 1.4286845767444517e-06 0.15608026293007238 0.1542100519471703 -1055.0718063205338
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [1, -1, 1] [1, -1, 1] 125 True 1.427815363892087e-06 0.15598530357182944 0.15411568477036386 -1055.0720706260581
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [1, 1, -1] [1, 1, -1] 17 False 0.0004081257743055287 0.9315127788241846 0.4114634851937761 -121.43037766920304
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [1, 1, -1] [1, 1, -1] 17 True 0.00040805293510088047 0.9313465294613634 0.41130933989962165 -121.43045518571839
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [1, 1, -1] [1, 1, -1] 125 False 3.7968450070512664e-06 0.41479594352147514 0.4114634851937761 -1054.6473198076926
+phase pair cuts, L, initial birth, scaled slope, reduced, limit, log10 gain [1, 1, -1] [1, 1, -1] 125 True 3.795428013164352e-06 0.4146411404375475 0.41130933989962165 -1054.6474819179411
+phase true previous image, first scene neutral, scaled, reduced, limit -8.692149178552961e-10 -9.495958389271716e-05 -9.43671768064294e-05
+phase pair 33 vertices, previous birth, linear and actual response False 0.9558078414757776 0.9558078314632209 -1.0012556672656103e-08
+phase pair 33 vertices, previous birth, linear and actual response True 0.9557945695137131 0.9557945595012977 -1.0012415452287371e-08
+phase regular eight, unambiguous mass on each sharp name 0.22291236000336498
+phase literal eight with M1, contrast, heat, feedback 0.44582472000672996 92.39852324282231 4.074319869238594e+20
+phase current or archive: all vertical prefixes coincide; moved test 0.6180339887498949 0.3819660112501052
+phase real eight, orientation on middle zone, h4, tail4, tail2, trace and price bounds 0.007586440167324704 1.836815571232517e-05 0.0304793781707692 313.2352068517631 7.777043981756343e-29 7.104563096552476e-26
+phase first arm without blank, 14+8+10, confirmation change, log heat, feedback 0.42097975988559516 156.2379312096988 6.168063430339484e+41
+phase first arm one orientation on 11, first, S, log10 leading gap 1.6502331300669053 1.7378391566294449 -128.8618676942221
+phase same ready amplitudes, equal ranks, full trace slopes 0.9293098869563412 0.9293098869563394 1.8586197739126717 1.4210854715202004e-14
+phase continuum coefficients, 00 proper time, raw frame norm 1.5 1.5 2.7755575615628914e-17 8.308908960994733e-16
+phase continuum coefficients, 00 proper time, raw frame norm 1.0 2.0 -0.07285476857227416 0.1601122004665182
+phase continuum coefficients, 00 proper time, raw frame norm 1.1391844011878658 1.8608155988121338 -0.052574273897449036 0.1155419589769103
+phase necessary scalar and time-frame responses per amplitude 0.30889849499455047 0.6177969899891009
+phase integrated scalar and frame contrasts vs exact zero 16 0.30889849489624227 0.6177969902142629
+phase integrated scalar and frame contrasts vs exact zero 128 0.30889849499455047 0.6177969899891009
+phase integrated scalar and frame contrasts vs exact zero 256 0.30889849499455047 0.6177969899891009
+phase integrated scalar and frame contrasts vs exact zero 512 0.30889849499455047 0.6177969899891009
+phase affine 74, first frame entry for (1,1), (1,-1), (2,0) 0.04127039336434701 0.04127039336434657 0.08254078672869403
+transfer: first return cannot read before 4, full 2-cell trace distance 9 0.6390612227106743
+transfer: first return cannot read before 4, full 2-cell trace distance 11 0.621438453305323
+transfer: first return cannot read before 4, full 2-cell trace distance 13 0.6084298653561339
+transfer: Book 15, returned Q Q Q between P, all zones, two clicks exclusive [0.00711429 0.00585405 0.00496871] both verdicts 0.944271909999159
+transfer: Book full heat, feedback, constant for either eight 15 83.44978763299666 4.376432694547358e+17
+transfer: Book full heat, feedback, constant for either eight 19 101.43037806954536 4.04172749850107e+23
+transfer: Book full heat, feedback, constant for either eight 29 148.19653701602357 1.3250849570062331e+39
+transfer: only returned histories, no vertex or old bit, size, mass 9 9.702602201302124e-11
+transfer: only returned histories, no vertex or old bit, size, mass 11 1.2831196380497502e-10
+transfer: only returned histories, no vertex or old bit, size, mass 13 1.597299137901438e-10
+transfer: return-only reader N=72, last width, heat, feedback 4194304 351.4686400602442 3.6486041350773263e+106
+transfer: exact finite obstruction, both golden laws, all three even d
+transfer: confirmed controlled-CX, length, fresh flags, success, heat, feedback 155 51 4.065253739698685e-19 753.6008176424174 9.508389425010016e+239
+transfer: all eight regular columns included, constant sector retained
+transfer: scene 3+30, cell rank 31, absolute leak/return 0.3819660112501052 0.6180339887498949 [0.04774575 0.0381966  0.0318305 ]
+transfer: eight order, old overlap, q, y 0 1.0 0.5217259825077557 0.38196601125010626
+transfer: eight order, old overlap, q, y 0 0.0 0.5217259825077557 0.6044574963863988
+transfer: eight order, old overlap, q, y 0 -1.0 0.5217259825077557 0.8269489815226911
+transfer: eight order, old overlap, q, y 0 0.63 0.5217259825077557 0.4642878607505344
+transfer: eight order, old overlap, q, y 1 1.0 0.6180339887498956 0.3819660112501059
+transfer: eight order, old overlap, q, y 1 0.0 0.6180339887498956 0.5924558911929036
+transfer: eight order, old overlap, q, y 1 -1.0 0.6180339887498956 0.8029457711357014
+transfer: eight order, old overlap, q, y 1 0.63 0.6180339887498956 0.45984726682894106
+transfer: independent dense matrix elimination on K(9,11,13) verified
+transfer: one flag, one field, X and D, all old columns and both directions
+transfer price bounds, endpoint 0.6237422980744839 0.22091858367685008 free-angle derivative 0.08523273468017578 0.017199200784998543
+transfer: fixed old prefix, exact joint and fresh-only comparison verified
+transfer: minimal reversible XOR, common forward with unequal archive work
+transfer XOR: both tapes, every vertex and both orders [np.float64(0.6044574963863988), np.float64(0.5924558911929036)]
+transfer: two records alt, same, L,N, logZ/beta, J, log10|dB/dq| 0 False 133 138 632.7235778010448 7.4901172694117585e+199 -1132.0278803639217
+transfer: two records alt, same, L,N, logZ/beta, J, log10|dB/dq| 0 True 133 138 632.7235778010448 7.490117191172957e+199 -inf
+transfer: two records alt, same, L,N, logZ/beta, J, log10|dB/dq| 1 False 133 138 632.7235778010448 7.4901172694117585e+199 -1131.292852705873
+transfer: two records alt, same, L,N, logZ/beta, J, log10|dB/dq| 1 True 133 138 632.7235778010448 7.490117191172957e+199 -inf
+transfer minimal symmetric L,N, heat, feedback 129 129 591.3599078798542 1.4164569269667298e+186
+transfer price L,N,c 129 129 1.0 heat, feedback 590.4940258928741 1.8400470643785703e+186 first, scaled, bound, log10|dB/dq| 1.8710912637028256 1.8817434111742797 1.2036158052592268e-22 -inf
+transfer minimal gap, first eight 4.23589733444999e+185
+transfer price L,N,c 129 129 0.0 heat, feedback 591.3599078780193 1.8400466604117281e+186 first, scaled, bound, log10|dB/dq| 1.8710912637028256 1.8817434111742797 1.2036158052592268e-22 -1087.2633567303242
+transfer price L,N,c 129 129 -1.0 heat, feedback 590.4940258928741 1.8400470643785703e+186 first, scaled, bound, log10|dB/dq| 1.8710912637028256 1.8817434111742797 1.2036158052592268e-22 -1086.6750518025974
+transfer minimal symmetric L,N, heat, feedback 129 134 613.8356459255401 4.055195924712648e+193
+transfer price L,N,c 129 134 1.0 heat, feedback 612.9283044880553 2.027598075538184e+193 first, scaled, bound, log10|dB/dq| 1.8710912637028256 1.8812685093349542 1.2036158052592268e-22 -inf
+transfer minimal gap, first eight 4.23589733444999e+185
+transfer price L,N,c 129 134 0.0 heat, feedback 613.8356459255401 4.055195967071621e+193 first, scaled, bound, log10|dB/dq| 1.8710912637028256 1.8812685093349542 1.2036158052592268e-22 -1094.7202748182792
+transfer price L,N,c 129 134 -1.0 heat, feedback 612.9283044880553 2.027598075538184e+193 first, scaled, bound, log10|dB/dq| 1.8710912637028256 1.8812685093349542 1.2036158052592268e-22 -1094.1182148274395
+transfer signed scene rows c, copy, error, offset 0.0 False 6.938893903907228e-16 1e-25
+transfer signed scene rows c, copy, error, offset -1.0 False 8.326672684688674e-17 1e-25
+transfer signed scene rows c, copy, error, offset 1.0 False 6.018531076210113e-17 1e-25
+transfer signed scene rows c, copy, error, offset 0.0 True 6.938893903907228e-16 1e-25
+transfer: 110 digit center, scaled difference, error 9.346470295863821e-27 0.0
+paired equal ranks and aggregated Q records, exclusive return, balanced price gap 0.5172539803549927 0.010610064645428147 -504873.86240901466
+Q-only first two weights and their actual returns 0 0.37428849634810674 0.007677514901998527 0.14296548400688588 0.0029325497434296234
+actual 100 steps, sharp optimum: fixed determinant, event, both extra 9.235373146399496e+23 6993237160332.778 9.23537314209894e+23
+100 steps, orientation, active ranks, previous drops, copies, s, price gap 0 162249368398228233975306500702208 4132070672510939561984 590295810358705651712 0.02009999496256598 -4034101.402641262
+paired equal ranks and aggregated Q records, exclusive return, balanced price gap 0.04658430022712785 0.48127974477329305 -2062520.0383900786
+Q-only first two weights and their actual returns 1 0.033708716312775604 0.3482572949373299 0.012875583914352205 0.1330224498359633
+actual 100 steps, sharp optimum: fixed determinant, event, both extra 9.235373146399496e+23 30704343174734.414 9.23537314209894e+23
+100 steps, orientation, active ranks, previous drops, copies, s, price gap 1 162249368398228233975306500702208 4132070672510939561984 590295810358705651712 0.9117494349760258 -6439574.726490041
+root and both paid successors, s, unmarked, sharp minimum, rank gap 0.9413393602557294 1.737872833943939e-05 1.7517027453654874e-05 6.956947594724474e-08
+root and both paid successors, s, unmarked, sharp minimum, rank gap 0.2 1.737872833943939e-05 1.7850251052382727e-05 6.956947594724474e-08
+sharp width 0..8, s, fixed rank coefficient, shift per copy 0.9413393602557294 6.956947594724474e-08 3.457477855387125e-08
+sharp width 0..8, s, fixed rank coefficient, shift per copy 0.2 6.956947594724474e-08 1.1788067823583429e-07
+analytic zero, number of histories times Spin, r, q shift 590295810358705651712 295147828403420506259 1.332432918E-14
+analytic zero, number of histories times Spin, r, q shift 1393796574908163946345982392040522594123776 696898106172037234605235871238985908111507 -1.243537516E-36
+retained scalar increment, action change and selected row error 1.0000000000E-25 1.2406344602E-32 0.0
+arm slopes per copy at q 0.5278640450004207 -1.2406351056882187e-07 -7.266926475651949e-14 -6.454451511178935e-14 -0.0 1.2406344602430674e-07 actual gains per copy 4.96254042275287e-07 2.906770590260778e-13 2.581780604471578e-13 4.962537840972265e-07 max normalized row error 3.885780586188048e-16
+interior log determinant cost difference, coherent 0.008610468970, resolved 0.000000000000
+marked spectrum: stages 17, edges and charge (5120, 17792) record 0.360679774998 0.583592135001 gap 0.222912360003 slope -0.917583521959
+open independent cut derivative 9.267205214395833e-07
+open tree: actual active returns, leakage and full heat verified
+100 open movements: dimension, arrow count, gross 1298034580906224614605385810051040 1298351650726378129750107760230464 4220177920182182633195790554399120
+outgoing P rank, heat, log determinant (324498736794685580519536884449280, np.float64(107.61954661916603), 1.1820555756036552e+26)
+last increments: heat, determinant [np.float64(0.9073813579808245), 5.910638813695678e+25]
+work and orientation 0 0 record 0110 5.806770945416462e-35
+work and orientation 0 1 record 0110 5.806770945416462e-35
+work and orientation 1 0 record 0110 0.8916494400134598
+work and orientation 1 1 record 0110 0.8916494400134598
+sign reversals 0 [5.806770945416462e-35, 0.8916494400134598, 0.8916494400134598, 5.806770945416462e-35] mixed record -1.7832988800269196
+sign reversals 1 [5.806770945416462e-35, 0.8916494400134598, 0.8916494400134598, 5.806770945416462e-35] mixed record -1.7832988800269196
+terminal completion: depth 3 modes 3 first possible return 3
+terminal completion: depth 4 modes 3 first possible return 4
+terminal completion: depth 5 modes 3 first possible return 5
+terminal completion: depth 6 modes 3 first possible return 6
+boundary transport: prepared column fixed, first changed power 4
+depth 200 retained levels 50 derivative tail < 6.724676381979288e-112
+depth 201 retained levels 50 derivative tail < 4.738447463858254e-115
+active reset: failure at least 0.014131728243354298
+growing tree 0 0 two, one, gap in first units 7.343685400050475 3.566597760053839 3.777087639996636
+growing tree 0 1 two, one, gap in first units 7.343685400050475 3.566597760053839 3.777087639996636
+growing tree 1 0 two, one, gap in first units 0.2104898799427974 0.0 0.21048987994279744
+growing tree 1 1 two, one, gap in first units 0.21048987994279736 0.0 0.21048987994279744
+depths 200,201: trace factors 9.008397669550775e+19 -1.591565210708035 full normalized tail < 2.4804348737691066e-18
+disjoint slots, work and final order 0 0 coefficients [2.9994165989960964, 1.4567226046167843, 0.0]
+disjoint slots, work and final order 0 1 coefficients [2.9994165989960964, 1.4567226046167843, 0.0]
+disjoint slots, work and final order 1 0 coefficients [0.08597138976252734, -3.40090280347398e-17, 0.0]
+disjoint slots, work and final order 1 1 coefficients [0.08597138976252733, -1.13363426782466e-17, 0.0]
+c=0 order weights 0.8916494400134596 0.055728090000841245 finite tail < 5.3265296773103184e-30
+100 steps, work 0 contact traces [3.777087639996636, 3.5665977600538388] removed 1.5426939943793117 remaining 1.4567226046167843
+100 steps, work 1 contact traces [0.21048987994279714, -8.326672684688674e-17] removed 0.08597138976252737 remaining -3.40090280347398e-17
+tape tap 5 to 1, latest ticks [195, 196, 197, 198, 199] tail 5.3265296773103184e-30
+filled assignment L=100, N*a^L 1.4274375891125778e+49 repair gap > 0.006858 tail < 1.8930260436269882e-44
+prices by (c,u) per work dimension [[0.2228893482663078, 0.21474450747488297], [0.07032580165113704, -0.032108496392692226]] extra decrease 0.06421699278538445
+tied weights -1 1 joint weights -1 -0.23606797749978975 flat sum -1.2360679774997898
+exact cos(19 theta) coefficients (0, -62117747, 0, 100508628) signed factor 0.9957545599403118
+pair and port, order 0 at 113 1.7255397807026087 tail 1.2491614698415244e-28
+pair and port, order 1 at 113 -1.7255397807026087 tail 1.2491614698415244e-28
+a113/a100 4.462044500287413e-46 gain ratio 1.2292548137335819e-45
+exact r28 1 (2222760376084, 0, -3596501837344, 0) bounds 3.9621527454034706 3.9621527454034706 gap 678.0066406961869
+exact r28 7 (2225959353600, 0, -3601677891584, 0) bounds 72.02914721679996 72.02914721679996 gap 12325.683353154167
+tail per spectator in units of 4 nu a28 3.242816319524241e-05
+two programme orders, all Q8 actions, unequal and common field weights checked
+two controls, r100 0.4084347892919658 old traces [7.3436854000504725, 0.21048987994279741] joint remainder 5.3265296773103184e-30
+100 stages, old ledger (12384, 72704, 295616) normal, paired, single [-2.91344521  0.         -1.4567226 ]
+single-port remainder per N_h in gain units 5.883333920813106e-29
+periodic support 2 altered 2 of 8 terminal mass 0.20162612375115668 passive mass 0.14589803375031551
+periodic support 3 altered 10 of 32 terminal mass 0.2178873612627234 passive mass 0.20162612375115674
+periodic support 4 altered 22 of 128 terminal mass 0.12534493493396467 passive mass 0.11456180001682431
+periodic support 6 altered 212 of 2048 terminal mass 0.08111751154945625 passive mass 0.07246768197853619
+periodic support 8 altered 1862 of 32768 terminal mass 0.04857554147186364 passive mass 0.04156178363588336
+joint L=4 contrast -0.10522459157427022 2.220446049250313e-16
+L 100 K 150 mass upper 9.302362684944602e-11 lift norm upper 1.928975135655678e-05 trace factor 0.4084347892919651 changed 0 log10 tail per norm -107.3775709467182
+direct small clock, heat slopes -0.09848971428737814 -0.04924482345813885
+serial alt 0 trC100 0.4084347892919715 Z base 7.7645713724508e+66 Z short -1.071819568666571e-24 heat price 201.61504277391347 feedback price 3.624557266308202e+57 log10 gain per old trace -367.68363712493584 hidden slope in gain units -0.06693681582777389 tail bound 2.8053922275605266e-36 log10 signed tail bound per norm -280.3459692296273
+serial alt 1 trC100 0.4084347892919715 Z base 7.7645713724508e+66 Z short -1.071819568666571e-24 heat price 201.61504277391347 feedback price 3.624557266308202e+57 log10 gain per old trace -367.68363712493584 hidden slope in gain units 0.06693681582777389 tail bound 2.8053922275605266e-36 log10 signed tail bound per norm -280.3459692296273
+100-step contrast in units of 4 a_L L -2.913445209233615 signed contrast in those units 0.0
+no idle, memory 1 histories 4 Z [np.float64(3121.546842264604), np.float64(3121.385434836138)] delta B 6.768776515563109e-05 cut bound 1.3105807299493254e-06
+no idle, memory 3 histories 16 Z [np.float64(12485.703097460846), np.float64(12485.541690030825)] delta B 1.6922269651877086e-05 cut bound 1.3105807299493254e-06
+no idle, memory 5 histories 64 Z [np.float64(49942.32811823804), np.float64(49942.16671080957)] delta B 4.230587885403029e-06 cut bound 1.3105807299493254e-06
+100 steps twice, both outcomes and nonzero transverse control verified
+same deadline 174 smaller 14752 82176 326400 larger 50272 224256 788160
+same-stage 0 0 1 max error 4.163336342344337e-17 work 50272 224256 788160
+same-stage 0 0 -1 max error 5.551115123125783e-17 work 50272 224256 788160
+same deadline 174 smaller 14752 82176 326400 larger 50272 224256 788160
+same-stage 0 1 1 max error 4.163336342344337e-17 work 50272 224256 788160
+same-stage 0 1 -1 max error 8.326672684688674e-17 work 50272 224256 788160
+same deadline 174 smaller 14752 82176 326400 larger 50272 224256 788160
+same-stage 1 0 1 max error 2.7755575615628914e-17 work 50272 224256 788160
+same-stage 1 0 -1 max error 2.7755575615628914e-17 work 50272 224256 788160
+same deadline 174 smaller 14752 82176 326400 larger 50272 224256 788160
+same-stage 1 1 1 max error 8.326672684688674e-17 work 50272 224256 788160
+same-stage 1 1 -1 max error 8.326672684688674e-17 work 50272 224256 788160
+same first q, distinct m 0 [(np.float64(0.5091186271093946), np.float64(5.931941136211316e-17)), (np.float64(0.5091186271093946), np.float64(0.01856985166023015))]
+same first q, distinct m 1 [(np.float64(0.5091186271093948), np.float64(8.441869165515259e-17)), (np.float64(0.5091186271093949), np.float64(0.01856985166023027))]
+ready return mod 1000039 0 0 (6192, 303336, 910462, 151, 21520, 192067, 914737, 927996)
+serial two bits 0 0 0.21048987994279736
+single event at 103, old word, eight, mass, positive 0 0 0.4721359549995797 0.01242248006056743
+two-stage reading at 113 and first late coefficient 0 0.0019193787254996348 -0.9175835219592766
+serial 0 0 100 12384 72704 295616 7.343685400050475
+ready return mod 1000039 0 1 (6192, 696703, 910462, 151, 21520, 192067, 914737, 927996)
+serial two bits 0 1 0.21048987994279736
+single event at 103, old word, eight, mass, positive 0 1 0.47213595499957983 0.012422480060567433
+two-stage reading at 113 and first late coefficient 1 0.03444185374863307 0.9175835219592766
+serial 0 1 100 12384 72704 295616 7.343685400050475
+serial at 193 0 0.002195285878068229 0.0023997506595467796
+ready return mod 1000039 1 0 (6192, 303336, 768209, 151, 350472, 93006, 364206, 72043)
+serial two bits 1 0 7.343685400050477
+single event at 103, old word, eight, mass, positive 1 0 0.47213595499957967 0.43340223994616256
+two-stage reading at 113 and first late coefficient 0 0.0019193787254996333 -0.9175835219592766
+serial 1 0 100 12384 72704 295616 0.2104898799427974
+ready return mod 1000039 1 1 (6192, 696703, 768209, 151, 350472, 93006, 364206, 72043)
+serial two bits 1 1 7.343685400050477
+single event at 103, old word, eight, mass, positive 1 1 0.4721359549995798 0.43340223994616267
+two-stage reading at 113 and first late coefficient 1 0.03444185374863306 0.9175835219592766
+serial 1 1 100 12384 72704 295616 0.21048987994279736
+serial at 193 1 0.0027691595519775637 0.0022388959621480924
+100-command price 0 10526400 9663809.255360916 7.522329594696157e-304 4.627195521530028e-307
+100-command price 1 10526400 9663809.255360916 7.522329594696157e-304 4.627195521530028e-307
+serial first trace and price derivative 0 0 346.5793379456963 -2.2482074911258837e-307
+serial first trace and price derivative 0 1 346.5793379456963 -2.2482074911258837e-307
+serial first trace and price derivative 1 0 -346.5793379456963 2.2482074911258837e-307
+serial first trace and price derivative 1 1 -346.5793379456963 2.2482074911258837e-307
+serial recovered from old names 8 56 13.98709924728091 -6.483370058507833e-05
+registered letter, false answer and commutator 0.944271909999159 0.4858682717566457
+unused quadrant, extra edges and gross, equal on all prefixes 512 1664
+intermediate defect, actual and hidden derivatives 1.0 -25.427757187853327 0.0
+order III flat diagonal 0.38264208168527103 frame, frame at control zero 1.6083286664378156 1.5305683267416845
+order XXX flat diagonal 0.38264208167967295 frame, frame at control zero 1.6083285717954054 1.5305683267186916
+order ZZZ flat diagonal 0.38264208168527103 frame, frame at control zero 1.6083286664378156 1.5305683267416845
+altered heat coefficients [[ 0.00000000e+00  0.00000000e+00  0.00000000e+00]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00]
+ [-9.41339360e-01  2.77555756e-17  9.41339360e-01]]
+two old copies, unrestricted, protected, and late coefficient 0.0 -0.12461179749810725 5.347102923401814e-102
+ordered prefix, before any field, signed and literal flip probabilities 0.4706696801278645 0.2353348400639323
+both orientations, higher response weights [[[ 3.35469218e-083 -1.52837729e-116]
+  [-1.01649945e-079 -1.52837729e-116]]
+
+ [[ 2.56145607e-083 -1.52837729e-116]
+  [-7.76536348e-080 -1.52837729e-116]]]
+return weights on two truthful encodings 576 88 nonzero minimum gap 0.006672097009970568
+individual original densities and rejected internal derivative 0.07709090909090913 -0.07709090909090897 0.14982410707259453
+quantized previous history, width, old counts per orientation, quantization, minimum on sample edge 128 129703669268270284800 2.9103830456733704e-11 1494018698745600
+original one-bit flip mass, field and bounds 0 0.3446711887846208 0.5996007212145381
+old columns in the full trace 557568
+original one-bit flip mass, field and bounds 1 0.3446711887887365 0.5996007212104223
+two frame tests before division by 16 pi2 h^2 0.0078125 1.5613559325902764 1.5305682901672473 flat orders 1.5613559479265595 1.5305683158564465
+one answer 2178 entries 12 bits, overlap 0.00017307027171223948
+calibrated heat gain, block model 4.763254508214261e-56 sign 1.0
+record all 74 with full and zero currents 0.0078125 4.716227408607665e-13 0.0 4.716227408607665e-13
+phase all 74, parity error, equal error, unequal frame norm, solution 0.0078125 [4.47641924e-13 4.47641924e-13] [4.71622741e-13 4.71622741e-13] [0.8703597 0.8703597] False
+transfer: old flag, both orders on all signed field rows [4.89830398e-13 4.89830398e-13]
+transfer signed scene rows c, copy, error, offset 0.0 False 5.861977570020827e-14 -1.3054892011362451e-17
+transfer signed scene rows c, copy, error, offset -1.0 False 3.8191672047105385e-14 -1.3054892011362451e-17
+transfer signed scene rows c, copy, error, offset 1.0 False 2.0875805940315985e-15 -1.3054892011362451e-17
+transfer signed scene rows c, copy, error, offset 0.0 True 5.861977570020827e-14 -1.3054892011362451e-17
+transfer: 110 digit center, scaled difference, error -1.22017160399909e-18 3.552713678800501e-14
+retained scalar increment, action change and selected row error -1.3054892011E-17 -1.6196348904E-24 3.552713678800501e-14
+arm slopes per copy at q 0.5278640450004207 -1.2406351056882187e-07 -7.266926475651949e-14 -6.454451511178935e-14 -0.0 1.2406344602430674e-07 actual gains per copy 1.9778578485673785e-18 1.1585153038900323e-24 1.0289880981967841e-24 1.97785681957928e-18 max normalized row error 5.417888360170764e-14
+separate columns, normalized higher harmonics 1.8540721070215313e-126 ordinary off-centre response 99.5609759163876
+correction to normalized leading response [6.51158793e-90 3.29158705e-90] 3.2930867602302e-90
+late 113 solution False h 0.0078125 frame h^2 284493652.7501856 private 0,15 79567.24798393699 91949.63389031711 scalar pair 75.26316510017013 960.6225094190048
+disjoint c=1 solution False h 0.0078125 frame h^2 585536593.533048 scalar pair 154.67222502333803 1975.247042494187
+recorded 74 leading rows, solution False h 0.0078125 both and twisted frame norms 0.6780515075176214 0.34932498513551863 lost rows norm 0.0
+old address controls, h, shared, separate live and hidden frame norm, second rows 0.0078125 0.34932498513551863 0.6780515075176214 0.8314179503433835 12.522272492395043
+one old cyclic question, frame norm and next unweighted time change 0.0078125 0.6780515075176214 6417364979684.592
+opposite claims, leading error and higher on both words 2.6278978992877455e-13 [6.24250655e-66 5.50567860e-66]
+from same terminal probabilities, both densities 0.0078125 0.07440396986477359 -0.2762583250979336
+signed order projection of free old pair changes, h, max tested ratio 0.0078125 2.742244804010566
+one trajectory, old incidence to 74, h, smallest mass, right inverse error, largest entry, angular row error, frequency remainder 0.0078125 1.1518708045610284e-05 5.551115123125783e-16 0.0006432823064397512 1.1879386363489175e-14 465434.58985481435
+additional scalar flags, node, link, own eight and frame off 128 0.023033936342416253 0.4107726141040548 0.0017406928990976506 0.6780659177002627
+off 128 0.0230401245 0.4105424958
+quantized previous history, width, old counts per orientation, quantization, minimum on sample edge 256 8301034833169298227200 9.094947017729282e-13 95766525417830400
+two frame tests before division by 16 pi2 h^2 0.00390625 1.561355944091528 1.5305683094244724 flat orders 1.5613559479272257 1.5305683158564465
+late 113 solution False h 0.00390625 frame h^2 284493657.08467245 private 0,15 159564.0644790095 184385.3096672088 scalar pair 75.53401401352106 965.386106463114
+disjoint c=1 solution False h 0.00390625 frame h^2 585536602.4541787 scalar pair 155.22922914153503 1985.0460981389278
+recorded 74 leading rows, solution False h 0.00390625 both and twisted frame norms 0.680429905983859 0.3499986018099797 lost rows norm 0.0
+old address controls, h, shared, separate live and hidden frame norm, second rows 0.00390625 0.3499986018099797 0.6804299059838589 0.8340048147660374 24.90127266345047
+one old cyclic question, frame norm and next unweighted time change 0.00390625 0.6804299059838589 25669460569296.676
+from same terminal probabilities, both densities 0.00390625 0.07447675645456031 -0.27704642869312657
+signed order projection of free old pair changes, h, max tested ratio 0.00390625 2.742244804010566
+one trajectory, old incidence to 74, h, smallest mass, right inverse error, largest entry, angular row error, frequency remainder 0.00390625 1.1536697212155552e-05 4.440892098500626e-16 0.0006432823064396503 5.207639874882375e-14 233111.85422426378
+additional scalar flags, node, link, own eight and frame off 256 0.005768232224516785 0.20576642532653566 0.0008727753294235075 0.6804335302537498
+off 256 0.005769809756 0.2056518077
+quantized previous history, width, old counts per orientation, quantization, minimum on sample edge 512 531266229322835086540800 2.842170943040401e-14 6133836934017100800
+two frame tests before division by 16 pi2 h^2 0.001953125 1.5613559469681917 1.5305683142478457 flat orders 1.561355947927216 1.5305683158564465
+late 113 solution False h 0.001953125 frame h^2 284493658.170176 private 0,15 319342.53440383635 369016.24110712495 scalar pair 75.60245783387332 966.5800549018071
+disjoint c=1 solution False h 0.001953125 frame h^2 585536604.6883347 scalar pair 155.3699858161418 1987.502135243157
+recorded 74 leading rows, solution False h 0.001953125 both and twisted frame norms 0.6810261293760774 0.35016731848124083 lost rows norm 0.0
+old address controls, h, shared, separate live and hidden frame norm, second rows 0.001953125 0.35016731848124083 0.6810261293760774 0.8346530529988117 49.73001328634388
+one old cyclic question, frame norm and next unweighted time change 0.001953125 0.6810261293760774 102677842928208.89
+from same terminal probabilities, both densities 0.001953125 0.07449492944583591 -0.27724384247928163
+signed order projection of free old pair changes, h, max tested ratio 0.001953125 2.742244804010566
+one trajectory, old incidence to 74, h, smallest mass, right inverse error, largest entry, angular row error, frequency remainder 0.001953125 1.1545693280439525e-05 4.440892098500626e-16 0.0006432823064396722 8.029688025601445e-14 116600.63606217375
+additional scalar flags, node, link, own eight and frame off 512 0.001442669927452966 0.10293162823005253 0.000436691848118336 0.6810270368081728
+off 512 0.001443066252 0.1028743861
+old response errors for both fields off [array([9.70150731e-05, 1.05135659e-03]), array([2.42284833e-05, 2.63253000e-04]), array([6.05549204e-06, 6.58392135e-05])]
+quantized previous history, width, old counts per orientation, quantization, minimum on sample edge 128 129703669268270284800 2.9103830456733704e-11 1800215947411200
+original one-bit flip mass, field and bounds 0 0.3439874947480577 0.6002844152511013
+old columns in the full trace 557568
+original one-bit flip mass, field and bounds 1 0.3439874948193091 0.6002844151798498
+two frame tests before division by 16 pi2 h^2 0.0078125 1.5235281709657242 1.5305682700653134 flat orders 1.5235281998126227 1.5305683158564465
+one answer 2178 entries 12 bits, overlap 0.00017307027171223948
+calibrated heat gain, block model 4.763254508214261e-56 sign 1.0
+recheck real 74 rows, h, common maximum and unequal frame 0.0078125 4.4624677217330877e-13 [0.15086941 0.15086941]
+arity refined 74 rows h, rank ratio and both frame residuals 0.0078125 769 961 0.0454231726963742 0.0454231726963742
+arity refined 74 rows h, rank ratio and both frame residuals 0.0078125 123 155 0.04737726434163033 0.04737726434163033
+program refined 74 rows h, rank ratio and both frame residuals 0.0078125 833 897 0.010582940061248275 0.010582940061248275
+record solution h, common error, unequal frame (four and eight) 0.0078125 4.4624677217330877e-13 [0.05438164 0.05438164] [0.00321834 0.00321834]
+record all 74 with full and zero currents 0.0078125 4.4624677217330877e-13 0.0 4.4624720585417776e-13
+phase two actual M cells, limiting weights, 74 rows, frames 0.0078125 [0.75945627 1.24054373] [0.10685215 0.10685215]
+phase all 74, parity error, equal error, unequal frame norm, solution 0.0078125 [3.60888402e-13 3.60888402e-13] [4.46246772e-13 4.46246772e-13] [0.15086941 0.15086941] True
+transfer: old flag, both orders on all signed field rows [4.04178427e-13 4.04178427e-13]
+transfer signed scene rows c, copy, error, offset 0.0 False 2.5673907444456745e-16 2.331350280612801e-19
+transfer signed scene rows c, copy, error, offset -1.0 False 2.498001805406602e-16 2.331350280612801e-19
+transfer signed scene rows c, copy, error, offset 1.0 False 4.291900892334701e-18 2.331350280612801e-19
+transfer signed scene rows c, copy, error, offset 0.0 True 2.5673907444456745e-16 2.331350280612801e-19
+transfer: 110 digit center, scaled difference, error 2.1789896147001328e-20 2.7755575615628914e-16
+retained scalar increment, action change and selected row error 2.3313502806E-19 2.8923534970E-26 2.7755575615628914e-16
+arm slopes per copy at q 0.5278640450004207 -1.2406351056882187e-07 -7.266926475651949e-14 -6.454451511178935e-14 -0.0 1.2406344602430674e-07 actual gains per copy 1.9778578485673785e-18 1.1585153038900323e-24 1.0289880981967841e-24 1.97785681957928e-18 max normalized row error 5.967448757360216e-16
+frame l2, normal and altered 0.0078125 0.007791172054653116 0.24090289940582
+separate columns, normalized higher harmonics 8.881311468843162e-129 ordinary off-centre response 0.4768129131469666
+growing, frame l2 on both orders 0.0078125 0.007791172054650825 0.007791172054653184
+correction to normalized leading response [3.11850017e-92 6.67842901e-92] 6.5889860212961e-92
+old matched copies, raw then actual membership 0.0078125 0.2409028994058196 0.007791172054650825
+late 113 solution True h 0.0078125 frame h^2 879466423.8868021 private 0,15 314461.953306064 516902.12702813913 scalar pair -1705.0081520477515 -11924.795674376486
+disjoint c=1 solution True h 0.0078125 frame h^2 1810092313.1018848 scalar pair -3509.201068185428 -24543.285714291007
+recorded 74 leading rows, solution True h 0.0078125 both and twisted frame norms 0.007791172054652751 0.24090289940581994 lost rows norm 0.0
+old address controls, h, shared, separate live and hidden frame norm, second rows 0.0078125 0.24090289940581996 0.007791172054652755 0.47448294829116844 0.06563301961460337
+one old cyclic question, frame norm and next unweighted time change 0.0078125 0.007791172054652754 7243864007077.286
+only checking completed words, change in frame equation at 0.0078125 0.1857649092869391
+opposite claims, leading error and higher on both words 3.773890921987544e-13 [4.13148361e-65 3.64382812e-65]
+opposite physical records at 0.0078125 0.007791172054657517
+from same terminal probabilities, both densities 0.0078125 0.0776220510364571 -0.07401753943750584
+signed order projection of free old pair changes, h, max tested ratio 0.0078125 3.3751731403493075
+one trajectory, old incidence to 74, h, smallest mass, right inverse error, largest entry, angular row error, frequency remainder 0.0078125 1.3879452736897946e-05 4.440892098500626e-16 0.0006495509125120393 5.526720574244859e-17 705264.9873157062
+additional scalar flags, node, link, own eight and frame solution 128 0.04711489024360178 0.428693956958921 0.005309619525213721 0.0077556417725467485
+solution 128 0.04724835487 0.4295645583
+quantized previous history, width, old counts per orientation, quantization, minimum on sample edge 256 8301034833169298227200 9.094947017729282e-13 115308575864985600
+two frame tests before division by 16 pi2 h^2 0.00390625 1.5235281926037345 1.5305683043715206 flat orders 1.5235281998192758 1.5305683158564465
+recheck real 74 rows, h, common maximum and unequal frame 0.00390625 3.3229131252143773e-12 [0.1577894 0.1577894]
+arity refined 74 rows h, rank ratio and both frame residuals 0.00390625 769 961 0.051315653958570934 0.051315653958570934
+arity refined 74 rows h, rank ratio and both frame residuals 0.00390625 123 155 0.05329094553454192 0.05329094553454192
+program refined 74 rows h, rank ratio and both frame residuals 0.00390625 833 897 0.01589469303797996 0.01589469303797996
+record solution h, common error, unequal frame (four and eight) 0.00390625 3.3229131252143773e-12 [0.04927388 0.04927388] [0.00737571 0.00737571]
+phase two actual M cells, limiting weights, 74 rows, frames 0.00390625 [0.75945627 1.24054373] [0.11335595 0.11335595]
+phase all 74, parity error, equal error, unequal frame norm, solution 0.00390625 [3.12551547e-12 3.12551547e-12] [3.32291313e-12 3.32291313e-12] [0.1577894 0.1577894] True
+frame l2, normal and altered 0.00390625 0.0019533752159803684 0.24035179826070935
+growing, frame l2 on both orders 0.00390625 0.0019533752159730873 0.0019533752159734768
+old matched copies, raw then actual membership 0.00390625 0.2403517982607119 0.0019533752159730873
+late 113 solution True h 0.00390625 frame h^2 879466443.672031 private 0,15 631456.69340937 1038842.2308717694 scalar pair -1706.2535704540946 -11946.820910742412
+disjoint c=1 solution True h 0.00390625 frame h^2 1810092353.8232698 scalar pair -3511.7623389975847 -24588.604875903402
+recorded 74 leading rows, solution True h 0.00390625 both and twisted frame norms 0.0019533752159738346 0.24035179826071174 lost rows norm 0.0
+old address controls, h, shared, separate live and hidden frame norm, second rows 0.00390625 0.24035179826071176 0.0019533752159738354 0.47886832636972876 0.03211433465774221
+one old cyclic question, frame norm and next unweighted time change 0.00390625 0.0019533752159738367 28975456724978.06
+only checking completed words, change in frame equation at 0.00390625 0.18404586122581923
+opposite physical records at 0.00390625 0.001953375215984357
+from same terminal probabilities, both densities 0.00390625 0.07722463628116519 -0.07631890150295825
+signed order projection of free old pair changes, h, max tested ratio 0.00390625 3.3751731403526346
+one trajectory, old incidence to 74, h, smallest mass, right inverse error, largest entry, angular row error, frequency remainder 0.00390625 1.3890867606558553e-05 4.440892098500626e-16 0.0006495509125119718 5.369511259234461e-17 353766.5101545533
+additional scalar flags, node, link, own eight and frame solution 256 0.011825011608793488 0.21524864744741717 0.002664952464427685 0.0019444613229096994
+solution 256 0.01185858903 0.2156877916
+quantized previous history, width, old counts per orientation, quantization, minimum on sample edge 512 531266229322835086540800 2.842170943040401e-14 7382788499653862400
+two frame tests before division by 16 pi2 h^2 0.001953125 1.5235281980151387 1.5305683129828984 flat orders 1.52352819981925 1.5305683158564465
+recheck real 74 rows, h, common maximum and unequal frame 0.001953125 1.1935408390784108e-11 [0.15953076 0.15953076]
+arity refined 74 rows h, rank ratio and both frame residuals 0.001953125 769 961 0.05280945251587663 0.05280945251587663
+arity refined 74 rows h, rank ratio and both frame residuals 0.001953125 123 155 0.05478943822569728 0.05478943822569728
+program refined 74 rows h, rank ratio and both frame residuals 0.001953125 833 897 0.017297824157822137 0.017297824157822137
+record solution h, common error, unequal frame (four and eight) 0.001953125 1.1935408390784108e-11 [0.04800294 0.04800294] [0.00874363 0.00874363]
+phase two actual M cells, limiting weights, 74 rows, frames 0.001953125 [0.75945627 1.24054373] [0.11499464 0.11499464]
+phase all 74, parity error, equal error, unequal frame norm, solution 0.001953125 [1.16833791e-11 1.16833791e-11] [1.19354084e-11 1.19354084e-11] [0.15953076 0.15953076] True
+frame l2, normal and altered 0.001953125 0.0004886943662740219 0.24021416541035903
+growing, frame l2 on both orders 0.001953125 0.0004886943662876237 0.0004886943662836747
+old matched copies, raw then actual membership 0.001953125 0.2402141654103603 0.0004886943662876238
+late 113 solution True h 0.001953125 frame h^2 879466448.6633162 private 0,15 1264177.6949107451 2080200.8513646384 scalar pair -1706.545613638447 -11952.350126500953
+disjoint c=1 solution True h 0.001953125 frame h^2 1810092364.0961888 scalar pair -3512.362907673114 -24599.981791863625
+recorded 74 leading rows, solution True h 0.001953125 both and twisted frame norms 0.0004886943662853483 0.24021416541035642 lost rows norm 0.0
+old address controls, h, shared, separate live and hidden frame norm, second rows 0.001953125 0.24021416541035642 0.0004886943662853457 0.4799692272642083 0.015966814341598204
+one old cyclic question, frame norm and next unweighted time change 0.001953125 0.0004886943662853464 115901827600967.42
+only checking completed words, change in frame equation at 0.001953125 0.18361568400567016
+opposite physical records at 0.001953125 0.000488694366289751
+from same terminal probabilities, both densities 0.001953125 0.07712439998182362 -0.07689767743492415
+signed order projection of free old pair changes, h, max tested ratio 0.001953125 3.375173140352608
+one trajectory, old incidence to 74, h, smallest mass, right inverse error, largest entry, angular row error, frequency remainder 0.001953125 1.389658911514881e-05 4.440892098500626e-16 0.0006495509125119737 2.5722696542218593e-17 177012.1417303224
+additional scalar flags, node, link, own eight and frame solution 512 0.002959138226780278 0.10773648722420215 0.0013337479891259885 0.00048646393117398104
+solution 512 0.002967545837 0.1079564307
+old response errors for both fields solution [array([0.00053114, 0.00307337]), array([0.00013373, 0.00077201]), array([3.34908909e-05, 1.93231656e-04])]

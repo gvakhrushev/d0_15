@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! A boundary for the second line, §§60–80. This file uses the existing verification
+/-! A boundary for the second line, §§60–82. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -858,6 +858,107 @@ theorem local_reference {ι : Type} [Fintype ι] {p : ℝ} (hp : 0 < p)
     rw [paid, mul_div_cancel_left₀ _ (live i).ne', one_mul]
   · simpa using reading
 
+/-- Only the primitive pair splits one power into two positive powers.
+No bound on the integer prices is assumed. -/
+theorem binary_powers (f : ℤ → ℝ) (lt : StrictAnti f) (pos : ∀ n, 0 < f n)
+    (split : ∀ n, f n = f (n+1) + f (n+2)) (n u v : ℤ)
+    (eq : f u + f v = f n) :
+    (u = n+1 ∧ v = n+2) ∨ (v = n+1 ∧ u = n+2) := by
+  have hu : n < u := lt.lt_iff_gt.mp (by linarith [pos v])
+  have hv : n < v := lt.lt_iff_gt.mp (by linarith [pos u])
+  by_cases a : u = n+1
+  · exact Or.inl ⟨a, lt.injective (by rw [a] at eq; linarith [split n])⟩
+  by_cases b : v = n+1
+  · exact Or.inr ⟨b, lt.injective (by rw [b] at eq; linarith [split n])⟩
+  linarith [split n, lt (show n+1 < n+2 by omega),
+    lt.antitone (show n+2 ≤ u by omega), lt.antitone (show n+2 ≤ v by omega)]
+
+/-- The two even exponents and the two odd exponents are each sorted.
+This bounds the *entire* search for a signed unitary square in §81. -/
+theorem four_powers (f : ℤ → ℝ) (lt : StrictAnti f) (pos : ∀ n, 0 < f n)
+    (split : ∀ n, f n = f (n+1) + f (n+2)) (i j k l : ℤ)
+    (hi : i % 2 = 0) (hj : j % 2 = 0) (hk : k % 2 = 1) (hl : l % 2 = 1)
+    (ij : i ≤ j) (kl : k ≤ l) (eq : f i + f j + f k + f l = f 0) :
+    (i = 2 ∧ j = 4 ∧ k = 3 ∧ l = 3) ∨
+    (i = 4 ∧ j = 4 ∧ k = 1 ∧ l = 5) := by
+  have a : 0 < i := lt.lt_iff_gt.mp (by linarith [pos j, pos k, pos l])
+  have b : 0 < k := lt.lt_iff_gt.mp (by linarith [pos i, pos j, pos l])
+  have s0 : f 0 = f 1 + f 2 := split 0
+  have s1 : f 1 = f 2 + f 3 := split 1
+  have s2 : f 2 = f 3 + f 4 := split 2
+  have s3 : f 3 = f 4 + f 5 := split 3
+  by_cases h : k = 1
+  · subst k
+    have c : 2 < i := lt.lt_iff_gt.mp (by linarith [pos j, pos l])
+    have d : 2 < l := lt.lt_iff_gt.mp (by linarith [pos i, pos j])
+    by_cases e : l = 3
+    · subst l
+      have pair := binary_powers f lt pos split 4 i j (by linarith)
+      omega
+    have bi := lt.antitone (show 4 ≤ i by omega)
+    have bj := lt.antitone (show 4 ≤ j by omega)
+    have bl := lt.antitone (show 5 ≤ l by omega)
+    exact Or.inr ⟨lt.injective (by linarith), lt.injective (by linarith), rfl,
+      lt.injective (by linarith)⟩
+  by_cases e : j = 2
+  · have hi2 : i = 2 := by omega
+    subst i; subst j
+    have pair := binary_powers f lt pos split 3 k l (by linarith)
+    omega
+  have bi := lt.antitone (show 2 ≤ i by omega)
+  have bj := lt.antitone (show 4 ≤ j by omega)
+  have bk := lt.antitone (show 3 ≤ k by omega)
+  have bl := lt.antitone (show 3 ≤ l by omega)
+  exact Or.inl ⟨lt.injective (by linarith), lt.injective (by linarith),
+    lt.injective (by linarith), lt.injective (by linarith)⟩
+
+/-- One retained frequency on a preparation covering all blocks.
+This concerns the current split. A flag from an earlier tick gives no such
+lower bound on the current frequency. -/
+theorem issued_yes {ι : Type} [Fintype ι] {p : ℝ} (gap : p^2 < p)
+    (w hold : ι → ℝ) (live : ∀ i, 0 < w i)
+    (shape : ∀ i, hold i = p ∨ hold i = p^2)
+    (issued : ∑ i, w i * p ≤ ∑ i, w i * hold i) : ∀ i, hold i = p := by
+  intro i
+  rcases shape i with h | h
+  · exact h
+  exfalso
+  apply (not_lt_of_ge issued)
+  refine Finset.sum_lt_sum ?_ ⟨i, Finset.mem_univ i, ?_⟩
+  · intro j _
+    apply mul_le_mul_of_nonneg_left _ (live j).le
+    rcases shape j with e | e
+    · exact e.le
+    · exact e.le.trans gap.le
+  · exact mul_lt_mul_of_pos_left (by rw [h]; exact gap) (live i)
+
+/-- An old affirmative label already conditions the input of the next paid
+tick. Even the original orientation loses p^2 of this mass from the port. -/
+theorem previous_yes_loss {ι : Type} [Fintype ι] {p : ℝ}
+    (gold : p+p^2 = 1) (gap : p^2 < p) (w hold : ι → ℝ)
+    (mass : ∀ i, 0 ≤ w i) (shape : ∀ i, hold i = p ∨ hold i = p^2) :
+    p^2 * ∑ i, w i ≤ ∑ i, w i * (1 - hold i) := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [mul_comm]
+  apply mul_le_mul_of_nonneg_left _ (mass i)
+  rcases shape i with h | h <;> linarith
+
+/-- A score with a positive floor cannot be the indicator of an old
+registered event. The weights are the fine responses on the old "no". -/
+theorem old_no_floor {ι : Type} [Fintype ι] {b : ℝ} (hb : 0 < b)
+    (w score : ι → ℝ) (mass : ∀ i, 0 ≤ w i) (oldNo : 0 < ∑ i, w i)
+    (floor : ∀ i, b ≤ score i) :
+    0 < ∑ i, w i * score i := by
+  refine lt_of_lt_of_le (mul_pos oldNo hb) ?_
+  rw [Finset.sum_mul]
+  exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (floor i) (mass i)
+
+#print axioms previous_yes_loss
+#print axioms old_no_floor
+#print axioms binary_powers
+#print axioms four_powers
+#print axioms issued_yes
 #print axioms local_reference
 #print axioms exact_mass
 #print axioms one_comparison

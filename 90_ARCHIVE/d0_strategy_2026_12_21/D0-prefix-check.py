@@ -1,4 +1,4 @@
-"""Finite checks for §§29–80, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–83, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2746,7 +2746,7 @@ def alternating_price(layers, original):
             Y = np.einsum("ij,jk->ik", U, Y)
         np.testing.assert_allclose(np.einsum("ki,kj->ij", Y, Y), np.eye(size), atol=1.e-13, rtol=0)
         columns.append(Y)
-
+    reversed_block_price(layers, original, columns)
     def spectrum(shift):
         # Coefficients of f(2+shift-r), with the full 33 spatial modes.
         m = np.array([9., 11., 13.])
@@ -3033,6 +3033,200 @@ def reached_comparison(traces, add, mul, scale, zero, one, p):
         if mode == "outside":
             assert len(changed) == 4 and all((t, i) not in inputs for t, i, _ in changed)
     assert add(powers[2], add(scale(2, one), p)) == scale(3, one)
+    paid_orientations(traces, add, mul, scale, zero, one, p)
+
+
+def paid_orientations(traces, add, mul, scale, zero, one, p):
+    # §81. four_powers bounds the exponents without bounding the prices.
+    # A column lists (hold, work only, medium only, both) in XOR order.
+    patterns = ((2, 3, 3, 4), (4, 3, 3, 2), (4, 1, 5, 4), (4, 5, 1, 4))
+    a = (0, 1, 0, 0)
+    powers = [one]
+    for _ in range(12):
+        powers.append(mul(powers[-1], a))
+    assert powers[2] == p
+    def signed(i, j, h):
+        return scale((-1)**bin(i & (i ^ j)).count("1"), powers[h])
+
+    def gram(A, i, j, rows=BITS):
+        return add(*(mul(A[r][i], A[r][j]) for r in rows))
+
+    solutions = {}
+    for choices in product(BITS, repeat=4):
+        A = [[signed(i, r, patterns[choices[i]][i ^ r]) for i in BITS] for r in BITS]
+        if all(gram(A, i, j) == (one if i == j else zero)
+               for i in BITS for j in range(i+1)):
+            solutions[choices] = A
+    assert set(solutions) == {(0,)*4, (1,)*4}
+
+    # The odd entry of the two-term split is fixed by the medium bit.
+    B = [[zero if ((r ^ i) & 1) == 0 else signed(i >> 1, r >> 1, 1+((r ^ i) >> 1))
+          for i in BITS] for r in BITS]
+    for rev in (0, 1):
+        A = solutions[(rev,)*4]
+        pair = [[add(*(mul(B[r][k], A[k][i]) for k in BITS)) for i in BITS] for r in BITS]
+        for i, j in product(BITS, repeat=2):
+            assert gram(B, i, j) == (one if i == j else zero)
+            if (i ^ j) < 2:
+                rows = [r for r in BITS if (i ^ r) < 2]
+                assert gram(A, i, j, rows) == (powers[2+2*rev] if i == j else zero)
+                assert gram(pair, i, j, rows) == (powers[12] if i == j and not rev else zero)
+
+    first, second = traces[:2]
+    assert len(first) == 128 and len(second) == 64
+    for i in range(32):
+        for delta in BITS:
+            j = i ^ (8*delta)
+            k, c, x, y = first[i, j]
+            assert k == 2*c-x-y == patterns[0][delta]
+            # The two orientations are legal integral bills even at the same endpoints.
+            assert 3 <= c+3-k <= 5 and 2*(c+3-k)-x-y == patterns[1][delta]
+        for d in (0, 1):
+            k, c, x, y = second[i, i ^ 8 ^ (16*d)]
+            assert k == 2*c-x-y == 1+d
+    # One reversed block out of eight. The original preparation is in block 0.
+    defect = [(i, j, 3-k) for (i, j), (k, _, _, _) in first.items() if i % 8 == 1]
+    assert all(i % 8 == j % 8 == 1 for i, j, _ in defect)
+    assert sum(m for _, _, m in defect) == 0
+    assert add(*(add(powers[8+4*m], scale(-1, powers[8])) for _, _, m in defect)) == scale(4, powers[8])
+    # §82. The same completed cylinder and a fresh completion have identical
+    # marginals. Condition also on the old flag to see the difference.
+    from fractions import Fraction as Q
+    false_yes = total = zero
+    for n in (1, 2):
+        for prefix in product((1, 2), repeat=n):
+            k = sum(prefix)
+            q = powers[2*(4-k)]
+            prior = scale(Q(1, 2), powers[2*k])
+            tail = [word for word in product((1, 2), repeat=4-k)]
+            weights = [powers[2*sum(word)] for word in tail]
+            assert add(*weights) == one and weights[0] == q
+            total = add(total, mul(prior, q))
+            false_yes = add(false_yes, mul(prior, mul(add(one, scale(-1, q)), q)))
+    assert total == scale(3, powers[8]) and false_yes != zero
+    # The original first command also sends a positive old A mass to Q.
+    assert mul(p, add(one, scale(-1, p))) == powers[6] != zero
+    one_late_bit(traces, add, mul, scale, zero, one, powers)
+
+
+def one_late_bit(traces, add, mul, scale, zero, one, powers):
+    # §83. No split, restart or projection at the seam. Exact in Z[sqrt(p)].
+    from fractions import Fraction as Q
+
+    def above(x, y):
+        c, u, t, v = add(x, scale(-1, y))
+        assert u == v == 0
+        if not t:
+            return c > 0
+        cut = -Q(c)/t
+        below_p = cut < 0 or cut*cut+cut < 1
+        return below_p if t > 0 else not below_p
+
+    def step(v, t, swapped):
+        out = [zero]*32
+        layer = traces[t]
+        mask = 31 if len(layer) == 128 else 16
+        for (i, j), (k, c, left, right) in layer.items():
+            sign = (-1)**bin(i & (i ^ j) & mask).count("1")
+            bill = c+(3-k if t == 0 and swapped else 0)
+            h = 2*bill-left-right
+            assert 1 <= h <= 4
+            out[j] = add(out[j], scale(sign, mul(powers[h], v[i])))
+        return out
+
+    L = len(traces)
+    assert L in (36, 76)
+    threshold = mul(powers[12], powers[2])
+    stop = 16 if L == 36 else 0
+    factor = 1 if L == 36 else 2
+    margin = scale(Q(1, 1250 if L == 36 else 4000), one)
+    for started_reversed in (False, True):
+        # Only block 000 can affect the first lap.
+        v = [one]+[zero]*31
+        for t in range(L):
+            v = step(v, t, started_reversed)
+        assert add(*(mul(a, a) for a in v)) == one
+        assert all(any(a != zero for a in v[s:16:8]) for s in range(8))
+        # The last two ticks preserve s. Mixed choices select one of the
+        # two final columns below separately in each of the eight blocks.
+        def parts(swapped):
+            y = step(step(v, 0, swapped), 1, False)
+            return [scale(factor, add(*(mul(a, a) for a in y[stop+s:stop+16:8])))
+                    for s in range(8)]
+        plain, other = parts(False), parts(True)
+        assert all(above(y, x) for x, y in zip(plain, other))
+        score = add(*plain)
+        if started_reversed:
+            assert above(score, add(threshold, margin))
+        else:
+            assert above(threshold, add(score, margin))
+            for x, y in zip(plain[1:], other[1:]):
+                changed = add(score, y, scale(-1, x))
+                assert above(changed, add(threshold, margin))
+        if L == 36:
+            # The four columns of the altered block give an exact enclosure
+            # of the trace change; all other columns cancel in the difference.
+            diag = []
+            for i in range(1, 32, 8):
+                x = [one if j == i else zero for j in range(32)]
+                for t in range(L):
+                    x = step(x, t, started_reversed)
+                diag.append(x[i])
+            if not started_reversed:
+                base = add(*diag)
+            else:
+                delta = add(*diag, scale(-1, base))
+                assert any(above(delta, scale(Q(n, 1000), one)) and
+                           above(scale(Q(n+1, 1000), one), delta) for n in (110, 187))
+
+
+def reversed_block_price(layers, coef, before):
+    # Same cut and price as §76. Swap block 001 only at stage 0.
+    import math
+    from fractions import Fraction as Q
+    import numpy as np
+    L, size, z = 36, 32, 2.**-20
+    p = (math.sqrt(5.)-1)/2
+    beta = 2*p*p
+    # For a unitary clock ||I-Delta_0|| <= 1. Terms below order L cancel.
+    assert Q(2236, 1000)**2 < 5  # beta = 3-sqrt(5) < 0.764
+    assert 132*Q(764, 1000)**35/(359*math.factorial(36)) < Q(1, 10**46)
+    assert 2*Q(236, 1000)/2**20 - Q(1, 10**46) > Q(45, 10**8)
+    feedback = 2*math.log1p(z*(p-p*p)/(1-z*p))
+    assert 4.5026e-7 < feedback < 4.5027e-7
+    def turn(trial):
+        Y = np.eye(size)
+        for t, layer in enumerate(trial):
+            U = np.zeros_like(Y)
+            mask = 31 if len(layer) == 128 else 16
+            for (i, j), (k, c, x, y) in layer.items():
+                fee = 3-k if not t and i % 8 == 1 else 0
+                U[j, i] = (-1)**bin(i & (i ^ j) & mask).count("1")*p**(c+fee-(x+y)/2)
+            if not t:
+                F = np.einsum("ki,kj->ij", U[16:, :16], U[16:, :16])
+                diag = np.array([p if i % 8 == 1 else p*p for i in range(16)])
+                np.testing.assert_allclose(F, np.diag(diag), atol=1.e-14, rtol=0)
+            Y = np.einsum("ij,jk->ik", U, Y)
+        return Y
+    def signal(turns):
+        x, y = turns
+        Z = (359+2*coef[0])*L*size
+        difference = 0.
+        A, B = np.eye(size), np.eye(size)
+        for k in range(L, len(coef), L):
+            A, B = np.einsum("ij,jk->ik", A, x), np.einsum("ij,jk->ik", B, y)
+            Z += 4*L*coef[k]*np.trace(A)
+            difference += 4*L*coef[k]*np.trace(B-A)
+        return math.log1p(difference/Z)/beta
+    after = []
+    for x, trial, n in zip(before, (layers[:L], layers[L:]), (187, 110)):
+        y = turn(trial)
+        np.testing.assert_array_equal(x[:, 0], y[:, 0])
+        assert n < 1000*np.trace(y-x) < n+1
+        after.append(y)
+    u, v = signal(before), signal(after)
+    assert 7.615e-97 < u < 7.616e-97 and 7.454e-97 < v < 7.455e-97
+    print("Block 001: positive feedback increment, original and changed setting differences", feedback, u, v)
 
 
 if __name__ == "__main__":
@@ -3090,9 +3284,13 @@ if __name__ == "__main__":
     print("One blank, five laps: all signs tied by the paid suffix; cut 1 of lap 4 covers all 32 addresses")
     print("One comparison on 192 arrows: target 3p^4; alternating, middle, swapped and uniform charges detected")
     print("Reached inputs: one local reference per input, 12 paid arrows; a rescaled reference hides the surcharge")
+    print("Unitary paid blocks: precisely two orientations, coherent return p^6 or zero")
+    print("Old event vs fresh completion: same 3p^4, positive false yes on old no")
+    print("One final medium bit: 2 P78 < p^7 detects the original orientation on all 76-tick words")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
+        print("One final medium bit: Q38 < p^7 detects all eight orientations, margin > 1/1250")
         clock_writer_comparison()
         second_lap_check()
         clock_scale_derivative()
