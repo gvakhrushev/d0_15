@@ -1401,6 +1401,45 @@ The receiver with only that bit and data common to the two inputs must fail on a
 
 The comparison is exact for this schedule. Permitting a different order can move a disagreement away from this address. With unrestricted permutations one must instead use the count over all occupied names in §7.7ж.5. The [integer test](../05_EXPERIMENTS/CausalIntervals/check_price.py) checks both the address and the permutation control. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains when the temporal column at just one point matters. The [first-return proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы) supplies the schedule, deadline and available inputs for its stated family.
 
+#### Reading the response from the first return
+
+How much more can be recovered from the answers? Hold the question, copy, widths and gain fixed. Orient the two versions so that $Y^1-Y^0$ is the **positive** unit change even when comparing to the lower neighbour. Let $x$ be the signed density for $\widehat{\mathcal W}_h$, with the opposite sign to the price. In one polarity [(Ск43в, х, ч)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) give
+
+$$
+ \begin{aligned}
+ \Delta_n &=73728\,N_D n^8/T,\qquad
+ x=\Delta_n\frac{A_1-A_0}{g},\\
+ N_D&=(n/16)^4,\quad T=n^{12}\sqrt n
+       \quad\Longrightarrow\quad \Delta_n=\frac{9}{8\sqrt n}.
+ \end{aligned}
+$$
+
+On a later issue, use the [two exchanges](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) with both switches initially AB, a correct format, the other old bits correct, and $c\ne a$. Choose version 1. The first exchange leaves the address fixed. At the turn switch $1-B$ changes, with $B=m\oplus S_0\oplus S_1$. The return exchange moves the old letter $a$ exactly when that switch is $m$. Thus for an interior rank $i$,
+
+$$
+ \chi_i=[a'\ne a]=[S_0\ne S_1],\qquad
+ S_1-S_0=\chi_i(2[b\ne m]-1).
+$$
+
+The failed letter supplies the magnitude of a mismatch. Its sign uses the **earlier** polarity $b$. Exchanging the two lists preserves every $\chi_i$ and reverses the sign. Watching only the second return loses even the failures.
+
+**Paired order.** Count backwards from the end of the interior with $p=1,2,\ldots,(L-1)g$. Rank $i=(L-1)g-p$ changes exactly when $p\le H-g$. Let $J$ count the affected interior marks. A query at the last rank of the $k$th such block from the end asks whether $H>kg$.
+
+* One negative answer at $k=1$ bounds $|x|$ by $\Delta_n$. Every gap up to one block gives the same unchanged letters there and throughout the interior.
+* Otherwise double $k$ until the answer changes, using $L$ as a known upper bound. Bisect to find $J$. Then $J\Delta_n<|x|\le(J+1)\Delta_n$. One more bisection inside the boundary mark finds the exact number $F$ of changed interior ranks. Since $H=F+g$, a single recorded comparison $[b\ne m]$ at any changed rank now gives $x$ exactly.
+
+**Any pairing.** Sum $S_1-S_0$ over the interior instead. At most $g$ terms of absolute value at most one remain hidden. Multiplying the sum by $\Delta_n/g$ therefore recovers $x$ to within $\Delta_n$. If even one interior rank goes untested, it and the last $g$ ranks can carry $g+1$ discrepancies of one sign, with all other pairs equal. This sharp lower bound concerns unrestricted binary tables. The fast search uses the paired order.
+
+These estimates apply separately to every sign, site, coordinate and copy. Replace each density in $J_{\rm now}$ by an estimate with error at most $\Delta_n$. For $N$ free sites per copy, taking the maximum over the signs and summing gives
+
+$$
+ |\widehat J_{\rm now}-J_{\rm now}|\le 74Nh^4\Delta_n .
+$$
+
+This tends to zero on a fixed window with $Nh^4$ bounded. The same bound controls the current covector error when the signs are available. A further lift needs the bound multiplied by its norm to vanish. Previous issues and changes of work still need their own controls.
+
+[Run the inverse check](../05_EXPERIMENTS/CausalIntervals/README.md#что-видно-при-первом-возврате). This is a diagnostic on reproducible ranked replies, including failed trials. It assumes access to the indicated preparations. It gives the early holder no extra wire. Counting retrospective queries says nothing about the physical cost of adding a new measurement.
+
 ### 03.27.5 Read the field equations before the return
 
 There are two ways to check a component of the price on an issued grid. One changes its address and evaluates both signs as above. The other uses the **unchanged** displacements already present halfway through the squares of [(Ск21–22)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77б-что-именно-записано-у-четырёх-предъявителей). It needs neither a sampling law for the events nor a fit of the price.

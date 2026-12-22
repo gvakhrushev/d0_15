@@ -9,7 +9,7 @@ from mpmath import mp
 from sympy import Matrix as M, Rational as Q, diag
 
 from check_interval import check
-from check_price import ORIGIN, clock, issued_base
+from check_price import ORIGIN, clock, issued_base, raw_rows
 from delivery import STARTS, WORDS, read, recover_metric, wave_height
 
 ETA = diag(1, -1, -1, -1)
@@ -62,10 +62,7 @@ def collect(base, n, sector, stride=1, observed=None):
 def price(base, marks, n):
     t = n**12*isqrt(n)
     observed = {}
-    diffs = clock.issued_differences(n, base, marks, widths=(n**6, t), delivery=observed)
-    scale = Q(n**8, 32*(2*t)**4)
-    rows = [tuple(s*int(x)*scale for s, x in zip((-1, 1), row)) for row in diffs]
-    check(len(rows) == 74 and all(len(r) == 2 for r in rows), "all signs")
+    rows = raw_rows(marks, base, n, t, delivery=observed)
     return rows, observed
 
 

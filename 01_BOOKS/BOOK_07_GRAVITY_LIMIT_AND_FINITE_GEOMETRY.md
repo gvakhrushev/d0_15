@@ -1991,6 +1991,22 @@ For $C\ne0$, $|d|$ stays separated from zero. With $n=4^j$, $T=n^{12}\sqrt n$ an
 
 The [joint test](../05_EXPERIMENTS/CausalIntervals/check_price.py) compares the two procedures on four smooth backgrounds with matching derivatives through order two. To use the result on an actual record, the event distribution and the price must refer to that same record with an independently fixed clock and scale.
 
+### Which readings fail on the same mesh?
+
+At $n=1024$ the bound for [the first return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#reading-the-response-from-the-first-return) is $9/256$. Use both signs of all 74 changes in the [five preparations](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#пять-полей-для-численной-регрессии). The centre has $e=I$. The table records how many interior marks are reached for **each** sign. All other rows are within the bound.
+
+| Preparation | Temporal column | Each spatial diagonal | $\ell_0$ | $\ell_{15}$ |
+|---|---:|---:|---:|---:|
+| Straight field trajectory | 0 | 0 | 0 | 0 |
+| Two transverse gradients | 0 | 0 | 0 | 0 |
+| Circular field trajectory | 0 | 0 | 18 | 22 |
+| $a=\sqrt t$ without fields | 21 | 7 | 0 | 0 |
+| $a=t^{3/4}$ with $C=15/16$ | 26 | 26 | 53 | 53 |
+
+For the last row the temporal magnitude is between $26\cdot9/256$ and $27\cdot9/256$. Each scalar magnitude is between $53\cdot9/256$ and $54\cdot9/256$. These intervals come from the returned letters alone on the specified inputs. The [two independent integer calculations](../05_EXPERIMENTS/CausalIntervals/README.md#что-видно-при-первом-возврате) agree, including the signs obtained using the earlier polarity. Both signs of six coordinates fail even though the relative current vanishes and the scale response has magnitude below $6\cdot10^{-8}$.
+
+The first two rows give bounds at this mesh. Exact zeros cannot be inferred from an unchanged letter. The circular trajectory shows why testing only the metric would miss a failed field equation. The fourth row shows why testing only the two fields would miss a metric error.
+
 ### Nine directions and four checks
 
 With a common frame use the six boosts $(5/4,\pm 3\mathbf e_i/4)$ and the three $(9/7,4(\mathbf e_i+\mathbf e_j)/7)$ for $1\le i<j\le3$. Write $d_{\pm i},d_{ij}$ for their $E_{uu}$ estimates and take one independent trace $4\lambda$ from the first boost using triples. In the limit,

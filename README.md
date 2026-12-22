@@ -213,7 +213,7 @@ against the [field equations](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY
 The reduced tests miss an energy error of 15/16 at the reference time.
 
 ```sh
-python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py
+python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py --receipts
 ```
 
 [Book 06](01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral-which-site-weights-preserve-the-differential)
