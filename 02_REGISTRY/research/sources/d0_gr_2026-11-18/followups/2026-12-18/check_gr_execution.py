@@ -5060,6 +5060,9 @@ def verdict_probes():
     complementary_questions()
     field_arms(markers)
     stationary_charges()
+    reciprocal_charge()
+    charged_wave(markers)
+    fixed_charge()
     whole_turn(markers)
     unscaled_angles(markers)
     memory_gain()
@@ -5256,7 +5259,7 @@ def ordered_calls(clock, past=0):
     active_feedback(clock,U,Q,ideal,path,event,early,late)
     paid_pair(clock,path,past)
     if past:
-        previous_letter(clock,path,past)
+        previous_letter(clock,path,past,d)
     gap=actual-ideal
     delta=sp.csr_matrix(([p**4-p**2],([late],[late])),shape=gap.shape)
     close(err(gap-delta),0.,"one retained spectral change, even on continuation")
@@ -5814,7 +5817,351 @@ def stationary_charges():
           len(np.unique(fee.sum(axis=(1,2)))),round(diff*delta,10),flush=True)
 
 
-def previous_letter(clock,path,past):
+def reciprocal_charge():
+    """Bill the two *different* active entrances to a failed comparison.
+    Meter, free start z, version and polarity b are independent pairs.
+    The full exposed and invalid complements are counted by their first word.
+    """
+    size=4**4
+    v=np.arange(size)
+    signs=((v[None,:]>>(2*np.arange(4)[:,None]))&3)
+    meter,start,version,polar=signs
+    proper=np.all(np.isin(signs,[1,2]),axis=0)
+    c=v[proper]
+    N=size**3
+    active=(c[:,None,None]+size*c[None,:,None]+size**2*c[None,None,:]).ravel()
+    active.sort()
+    need(len(active)==16**3,"all proper names with no promised values")
+    X=(active%size,(active//size)%size,active//size**2)
+    def pay(a,b):
+        # A fixed choice on the two old names; it can see both whole lists.
+        s,t=np.minimum(a,b),np.maximum(a,b)
+        return np.where((17*s+3*t+1)%7<4,a<b,a>b).astype(int)
+    # Check all ordered pairs of valid unequal names. On every pair the
+    # same owner must be selected when the two records exchange sides.
+    pairs=0
+    for left in active.reshape(-1,64):
+        sel=left[:,None]!=active
+        raw=pay(left[:,None],active)
+        need(np.all((raw+pay(active,left[:,None]))[sel]==1),"one named holder per pair")
+        pairs+=int(raw[sel].sum())
+    need(2*pairs==len(active)*(len(active)-1),"both choices occur equally often")
+    lengths=(8+np.sum((signs&1)+(signs>>1),axis=0))
+    weights=p**lengths
+    sq=weights@weights
+    close(weights.sum(),1.,"all first words including errors")
+    # For every first word, sum over the two other words of the
+    # stationary list, then over all unequal first lists, in both directions.
+    wait=weights-sq**2*weights**2
+    close(wait.sum(),1-sq**3,"actual mass of the invalid and valid delays")
+    hist=[]
+    for side in (-1,0,1):
+        flip=start==2 if side==0 else (side<0)
+        mark=np.where(flip,2*(meter&1)+(meter>>1),meter)
+        fees=(((mark&1)==0)&np.isin(start,[1,2])).astype(int)
+        fees-=((mark&1)==1)&(start==3*(mark//2))
+        close(wait[fees==-1].sum(),p*p*wait[fees==1].sum(),"the aggregate before disclosure")
+        need(np.all(fees[c]>=0) and np.all(lengths[c]==12) and
+             int(fees[c].sum())*len(c)**2*(len(active)-1)==pairs,
+             "the paired assignment preserves the actual Q mass and the first two cuts")
+        hist.append(fees)
+    def by_value(f):
+        return np.bincount(f+1,minlength=3)
+    # One traversal of the three occupied slots. On false versions z
+    # changes regardless of b. On true versions z and b are both free.
+    cases=[]
+    for ruler in (1,2):
+        old=[]
+        for order in (1,2):
+            g0=v ^ (12*(proper & (version!=order)))
+            g1=v ^ (192*(proper & (version==2) & (meter==ruler)))
+            g2=v
+            G=g2[g1[g0]]
+            need(np.array_equal(G[~proper],v[~proper]) and
+                 all(np.array_equal(np.sort(g),v) and np.all(lengths[g]==lengths)
+                     for g in (g0,g1,g2)),"all incorrect starts fixed after the full turn")
+            def name(x,y,z):
+                return x+size*y+size**2*z
+            forward=name(g2[X[2]],g0[X[0]],g1[X[1]])
+            reverse=name(np.argsort(g0)[X[1]],np.argsort(g1)[X[2]],np.argsort(g2)[X[0]])
+            need(np.array_equal(np.sort(forward),active) and
+                 np.array_equal(reverse[np.searchsorted(active,forward)],active),
+                 "occupied forward and return permutations on all proper records")
+            keep=(forward==active)
+            need(np.array_equal(keep,reverse==active) and
+                 np.array_equal(np.sort(active[keep]%size),c[G[c]==c]),"both positive cuts, all free starts")
+            price=by_value(pay(forward[~keep],active[~keep]))
+            price+=by_value(pay(reverse[~keep],active[~keep]))
+            need(price.tolist()==[0,len(active)-int(keep.sum()),len(active)-int(keep.sum())],
+                 "paired spectrum with a nonconstant rule on the entire pair")
+            # Per first stationary word there are size^2 names, of which
+            # one for each invalid first word is a fixed point.
+            table=[]
+            for fees in hist:
+                total=size**2*by_value(fees)
+                bad=total-len(c)**2*by_value(fees[c])-by_value(fees[~proper])
+                same=2*bad+price
+                hostile=2*(total-by_value(fees[G==v]))
+                need(same.sum()==hostile.sum()==2*(N-int((G==v).sum())),
+                     "all paid contacts, no omission of the rejected words")
+                table.append([same,hostile])
+            old.append(np.array(table))
+        delta=old[1]-old[0]
+        need(np.all(delta[:,0]==[0,4,4]),"one coefficient for either meter before summing")
+        biased=delta[:,1]
+        want=np.array([[0,0,8],[0,4,4],[0,8,0]])
+        need(np.array_equal(biased,want if ruler==1 else want[::-1]),
+             "two rules with the same completed powers change the source")
+        cases.append(biased[:,1].tolist())
+    print("both active directions, full names, equal bill, split under a second assignment",
+          N,pairs,cases,flush=True)
+
+
+def charged_wave(markers):
+    """Compare the paired and unpaired receipts on the same curved
+    null wave. Bound the actual logs and both signs using rationals.
+    """
+    from fractions import Fraction as Q
+    a,b=Q(6180339887,10**10),Q(6180339888,10**10)
+    need(a+a*a<1<b+b*b and z==2.**-20,"interval for the actual golden charge")
+    j0,j1=Q(z)*a**4,Q(z)*b**4/(1-Q(z)*b**4)
+    k0,k1=Q(z)*a**6,Q(z)*b**6/(1-Q(z)*b**6)
+    lo,hi=Q(447,1000),Q(448,1000)
+    need(lo<(j0-k1)/(j0+k1)<(j1-k0)/(j1+k0)<hi,"bounds for unequal powers")
+    slopes=[Q(1,5),-Q(1,7)]
+    gap=3*(slopes[0]**2-slopes[1]**2)
+    for n in (256,1024,4096,16384):
+        t=n**12*math.isqrt(n)
+        base=material_wave(n,slopes,(0,0,0))
+        data=issued_differences(n,base,markers,widths=(n**6,t),separate=True)
+        need(len(data)==74 and all(len(pair)==2 for pair in data),"all independent terms")
+        scale=Q(n**8,32*(2*t)**4)
+        cap=Q(9,8*math.isqrt(n))
+        # log(425/359)/(2*p^2)<1. Drop the other factors >=1 in the gain.
+        heat=scale/k0
+        need(heat<Q(1,10**60),"uniform heat bound across all signs")
+        for delta in (-hi,-lo,Q(0),lo,hi):
+            for i,row in enumerate(data):
+                for sign,(u,v) in zip((-1,1),row):
+                    y=sign*scale*(int(u)+int(v)+delta*(int(u)-int(v)))
+                    target=delta*gap*((i==1)-(i==5))
+                    need(abs(y-target)+heat<Q(1,n*n),"paired and unequal source with the same orders")
+                    bad=i in (1,5) and n>=4096 and delta!=0
+                    need(abs(abs(y)-cap)>heat and (abs(y)>cap)==bad,
+                         "both signs after the heat allowance")
+    print("two null waves, equal gain, extra two rows without reciprocal billing",gap,flush=True)
+
+
+def fixed_charge():
+    """One identity, two old orders. Keep every letter of two
+    occupied pairs. Sum the full matrix by its stationary label.
+    """
+    N=16**3
+    names=np.arange(N)
+    words=names%16
+    x,y=words&3,words>>2
+    good=((x==1)|(x==2))&((y==1)|(y==2))
+    c0,c1,c2=words,(names>>4)&15,names>>8
+    digit=(names[:,None] >> np.arange(12)) & 1
+    lengths=digit.sum(axis=1)+12
+    mu=p**lengths
+    def controls(v):
+        return ((v&3)==2),((v>>2)==2)
+    first,second=controls(c1)
+    sig=names ^ (3*(first & ((x==1)|(x==2))))
+    sig^=12*(second & ((y==1)|(y==2)))
+    sig^=3*(second & ((x==1)|(x==2)))
+    need(np.array_equal(sig[sig],names) and np.array_equal(lengths[sig],lengths),
+         "three reversible switches including invalid formats")
+    def rule(b,side):
+        u,v=b&3,(b>>2)&3
+        reverse=(v==2) if not side else (side<0)
+        t=np.where(reverse,2*(u&1)+(u>>1),u)
+        return (((t%2==0)&((v==1)|(v==2))).astype(int)
+                - ((t%2==1)&(v==3*(t//2))).astype(int))
+    for word in (c0,c1):
+        for side in (1,-1,0):
+            fee=rule(word,side)
+            for share in (mu,mu**2,mu*(1-mu)):
+                close(share[fee==-1].sum(),p*p*share[fee==1].sum(),
+                      "both masses of Q, with the invalid words")
+    # Carrier size N^2. There is exactly one active input per physical B.
+    # For each of the two open entries N-1 arrows end in delay. For
+    # each internal cut count the actual active to delayed transitions.
+    out=[]
+    for group in (0,1,2,3):
+        move=((group>>(x-1).clip(0))&1).astype(bool)
+        last=words ^ (12*(good & move))
+        turn=last[c2]+16*c0+256*c1
+        need(np.array_equal(np.sort(turn),names) and
+             np.array_equal(lengths[turn],lengths),"whole paid shift")
+        fixed=turn==names
+        delivered=(sig[turn[sig]]==names)
+        reverse=(sig[np.argsort(turn)[sig]]==names)
+        need(np.array_equal(reverse,delivered) and np.array_equal(delivered[sig],fixed),
+             "both active cuts in the actual matching")
+        axes=np.flatnonzero(good & fixed)
+        labels=sig[axes]
+        need(np.array_equal(labels%16,4+y[axes]),"on each correct closed name only z is visible")
+        delays=2*(N-1)+(~delivered).astype(int)+(~reverse).astype(int)
+        hist=np.zeros(16,dtype=int)
+        np.add.at(hist,c0,delays)
+        out.append((axes,labels,hist))
+    # Compare the coefficient of EVERY possible reading before a tariff
+    # or an old address is selected. The two lanes carry equal weight.
+    gap=np.zeros(16,dtype=int)
+    gap[[5,6]]=1
+    for axes,labels,hist in out:
+        count=len(axes)
+        need(np.array_equal(hist-out[-1][-1],-count*gap),
+             "all price changes, all stationary readings, before summing")
+        for side in (-1,0,1):
+            bill=rule(labels%16,side)
+            need(np.sum(bill)*2==count and np.all(bill>=0),
+                 "all three local fees have the same exact mean")
+            copied=rule(labels//16,side)
+            need(np.all(copied>=0) and
+                 2*copied.sum()==count+side*np.sum(2*(x[axes]==2)-1),
+                 "the neighbouring word recovers the original split")
+    need([len(a) for a,_,_ in out]==[4,2,2,0],"same count, different surviving meters")
+    print("stationary charges, full axes, groups, hidden split if B1 is accessible",
+          N*N,[len(a) for a,_,_ in out],[int(rule(v//16,1).sum()) for _,v,_ in out],flush=True)
+
+
+def retained_event(clock,path,source,law,d):
+    """Read two old active rows of the actual PTP from all final names.
+    Only the issued word selects the old class. The new one pays the cost.
+    """
+    terminal=np.arange(len(source))
+    prior=source>>7
+    rows=np.array([path[0].min(),path[1].min()])+1
+    P,g,R=(clock[k] for k in ("P","g","R"))
+    need(np.all(P.diagonal()[rows]==1) and np.all(P.diagonal()[-len(source):]==1),
+         "both active receipts and every terminal input")
+    root,early=(P[rows,:]@R@g[:,1:]).toarray()
+    raw=root**2
+    now=early**2
+    close(raw,law[source]*law[terminal%len(law)],"all terminal powers at B")
+    close(now/raw,np.where(prior,p,p**3),"two active rows at the paid return")
+    qa,qb=p**3/(1+p**3),p*p
+    close(now/(raw+now),np.where(prior,qb,qa),"the old binary channel")
+
+    # Use the *whole* delayed signal, including its first row.
+    # The first old A sends its next refusal to exactly one occupied row.
+    # Compute a single column of D*D without materializing the dense square.
+    pos=int(rows[1])
+    column=d[:,pos]
+    need(column.nnz==1 and column.nonzero()[0][0]==path[2].min()+2,
+         "first A, second B on the extended clock")
+    overlap=(d.T@column).toarray().ravel()
+    word=overlap[-len(source):]
+    close(overlap[pos],p*p,"the first A is paid")
+    need(np.count_nonzero(overlap[:-len(source)])==1,"only other inputs are terminal")
+    second=(source>>6)&1
+    leaf=law[source]*law[terminal%len(law)]
+    tail=leaf/np.where(prior,p*p,p)/np.where(second,p*p,p)
+    detail=np.where(second,p,-p*math.sqrt(p))
+    close(word,p*detail*np.sqrt(tail)*(1-prior),"second birth detail, all terminal columns")
+    delayed=d[:,-len(terminal):].tocsc()
+    initial=d[:,int(rows[0])]
+    fee=float(np.sum(initial.data**2))
+    shared=(delayed.T@initial).toarray().ravel()
+    close(shared**2/fee,leaf*np.where(prior,1.,p*p),"root charge cancels")
+    close(now,p*shared**2/fee,"the early active row confirms the root result")
+    def read_signal(asked,out,inv):
+        selected=asked==1
+        lost=selected & (prior==0)
+        hits=selected & (word!=0)
+        amount=math.fsum(leaf[lost])
+        close(p*p-math.fsum(shared[selected]**2)/fee,p*amount,"root effect, paid entrance")
+        close(p**3-math.fsum(now[selected]),p*p*amount,"single active receipt")
+        close(p**4-p*p*math.fsum(shared[selected]**2)/fee,p**3*amount,
+              "root with unattenuated first step")
+        energy=math.fsum(word[hits]**2)
+        need(np.array_equal(hits,(asked==1)&(prior==0)),"all shared refusals")
+        need(not np.any(word[prior==1]),"replacing the old question by today's hides the loss")
+        need(not np.any(word[inv][asked==1]),"full cancellation before R also hides the loss")
+        if energy:
+            i=int(np.flatnonzero(hits)[0])
+            y=delayed[:,i].toarray().ravel()
+            need(abs(y[column.nonzero()[0][0]])>0 and
+                 0<word[i]**2<p*p*np.dot(y,y),"nonorthogonal full outputs")
+            # The terminal delay alone has Gram p(I-vv*). Both current
+            # and original names preserve its entries, including the loss.
+            idx=np.array([i,inv[i],0,1,2,3])
+            def gram(ix):
+                v=delayed[:,ix]
+                return (v.T@v).toarray()
+            close(gram(out[idx]),gram(idx),"terminal-only isometry hides the loss")
+            close(gram(idx),p*((idx[:,None]==idx)-np.sqrt(leaf[idx,None]*leaf[idx])),
+                  "all delayed birth details, including the empty prefix")
+        return energy
+
+    good=np.logical_and.reduce([np.isin((terminal>>k)&3,[1,2]) for k in (2,4,6)])
+    extreme=(terminal&2)!=0
+    def cost(v):
+        return np.sum([(v>>k)&1 for k in range(16)],axis=0)
+    def one(v,k):
+        return ((v>>k)&3)==2
+    def switch(v):
+        enter=good & ~extreme & (start==0) & one(v,6)
+        differ=((v^(v>>15))&1)!=0
+        return v ^ (32769*(enter & differ))
+    def pass_once(v):
+        preserve=np.where(one(v,4),s1,s0)
+        update_b=good & (preserve==0)
+        actual=((v//256)&1)==1
+        update_z=good & (actual!=one(v,4))
+        return v ^ (192*update_b) ^ (12*update_z)
+    status=[]
+    for s0,s1 in ((0,0),(1,1),(0,1),(1,0)):
+        for start,claim in ((0,1),(0,0),(1,0),(1,1)):
+            mid=switch(terminal)
+            changed=(mid//256==11)
+            turned=start ^ (good & (changed!=claim))
+            flip=good & ~extreme & (turned==0)
+            there=pass_once(mid)
+            back=pass_once(there ^ (60*flip))
+            out=switch(back)
+            need(np.array_equal(cost(terminal),cost(out)),"every name retains its total length")
+            need(np.array_equal(np.sort(out),terminal),"all occupied names, including errors")
+            need(np.array_equal(out&14,terminal&14) and
+                 np.all((out&48)==((terminal&48)^(48*flip))),"the stored correction returns")
+            need(np.all((out&192)==((terminal&192)^(192*(flip & (s0!=s1))))),
+                 "the return changes polarity exactly on unequal decisions")
+            need(np.array_equal(out&32512,terminal&32512),"all other old letters return")
+            inv=np.argsort(out)
+            asked=prior[inv]
+            need(np.array_equal(asked[out],prior),"recover the issued letter, including c")
+            moved=asked!=prior
+            need(np.all(moved[out]==(good & ~extreme & (start==0) & (changed==claim)
+                                     & (s0!=s1) & ((terminal&1)!=prior))),
+                 "only an interior disagreement on a presented address")
+            count=int(moved.sum())
+            energy=read_signal(asked,out,inv)
+            need(bool(energy)==bool(count),"loss of an old distinction and switch")
+            check=asked==1
+            need(2*int(np.sum(check&moved))==count,"both directions have equal counts")
+            for weights in (np.ones_like(root),raw,1+np.arange(len(raw))%5):
+                def total(v):
+                    return np.array([math.fsum((weights*v)[asked==i]) for i in (0,1)])
+                den=total(raw+now)
+                frequency=total(now)/den
+                rates=total(moved*(raw+now))/den
+                loss=(p*total(raw)-total(now))[1]
+                close(loss,p*p*total(raw*moved)[1],"defect in the two old active calls")
+                gap=frequency[1]-frequency[0]
+                close(gap,(qb-qa)*(1-sum(rates)),"binary recoding cannot restore lost separation")
+                need(np.all(rates<1) and (abs(gap)<qb-qa-1.e-13)==bool(count)
+                     and (loss>1.e-13)==bool(count)==bool(s0!=s1 and not start),
+                     f"one aggregate against a fully disclosed old name {s0,s1,start,claim,count,rates,loss,gap,qb-qa}")
+                if s0==0 and start==0 and weights.max()==1:
+                    status.append((count,round(energy,13),round(float(loss),13),round(float(gap),13)))
+            close(now[inv]/raw[inv],np.where(asked,p,p**3),"inverse in the active issue hides a change")
+    print("two versions, changes, loss and separation on active time slots",status,flush=True)
+
+
+def previous_letter(clock,path,past,d):
     """Append the switches to the actual returned word, before g.
     Resolve the previous delayed rows with the real g, R and P. Here
     the eight fresh letters represent h0, h1, z, a choice and c.
@@ -5833,6 +6180,7 @@ def previous_letter(clock,path,past):
     law=p**(8+np.array([bin(i).count('1') for i in seq]))
     terminal=np.arange(old*width)
     source=terminal//width
+    retained_event(clock,path,source,law,d)
     latest=source&1
     amplitude=np.sqrt(law[terminal%width])
     opp=np.where(np.arange(old)&1,p,p*p)

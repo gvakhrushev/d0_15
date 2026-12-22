@@ -117,7 +117,7 @@ flowchart TD
     o21 --> g4
 ```
 
-The historical catalogue preserves 44 IDs. The combined index contains 39 scoped negative results.
+The historical catalogue preserves 44 IDs. The combined index contains 40 scoped negative results.
 Use `search` for their exact scope and owners. No historical result is accepted automatically.
 
 ## Agent entry
