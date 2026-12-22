@@ -228,6 +228,73 @@ theorem old_slope (p v w h : ℝ) :
     (3*p - 4*(p-h*v+h^2*w/2) + (p-2*h*v+2*h^2*w))/2 = h*v := by
   ring
 
+
+/-- The weighted difference between tagging the first and the second
+    insertion depends precisely on the two marginal sums. The two
+    insertions need not have the same physical address. -/
+theorem cut_balance {A : Type*} [Fintype A] (p : A → A → ℝ) :
+    (∀ f : A → ℝ, ∑ i, ∑ j, (f i - f j)*p i j = 0) ↔
+      ∀ i, ∑ j, p i j = ∑ j, p j i := by
+  have rew (f : A → ℝ) :
+      ∑ i, ∑ j, (f i - f j)*p i j =
+      ∑ i, f i * (∑ j, p i j - ∑ j, p j i) := by
+    simp only [sub_mul, Finset.sum_sub_distrib]
+    rw [Finset.sum_comm (f := fun i j => f j * p i j)]
+    simp only [mul_sub, Finset.mul_sum, Finset.sum_sub_distrib]
+  constructor
+  · intro h i
+    classical
+    specialize h (fun k => if k = i then 1 else 0)
+    rw [rew] at h
+    simpa [ite_mul, sub_eq_zero] using h
+  · intro h f
+    rw [rew]
+    simp [h]
+
+/-- The two tests need only vanish on the commutator generators.
+    No rank condition on a matter background or its gradient appears. -/
+theorem mixed_frames {V Y : Type*} [AddCommGroup V] [Module ℝ V]
+    [AddCommGroup Y] [Module ℝ Y] (c : Set V)
+    (gen : Submodule.span ℝ c = ⊤) (p : V →ₗ[ℝ] Y)
+    (onto : Function.Surjective p)
+    (a : V →ₗ[ℝ] ℝ) (b : Y →ₗ[ℝ] ℝ)
+    (raw : ∀ v ∈ c, a v = 0)
+    (paired : ∀ v ∈ c, a v + b (p v) = 0) :
+    a = 0 ∧ b = 0 := by
+  have kill (l : V →ₗ[ℝ] ℝ) (h : ∀ v ∈ c, l v = 0) (v : V) : l v = 0 := by
+    have le : Submodule.span ℝ c ≤ LinearMap.ker l :=
+      Submodule.span_le.mpr (fun x hx => LinearMap.mem_ker.mpr (h x hx))
+    rw [gen] at le
+    exact LinearMap.mem_ker.mp (le (show v ∈ (⊤ : Submodule ℝ V) from trivial))
+  constructor
+  · exact LinearMap.ext (kill a raw)
+  · apply LinearMap.ext
+    intro y
+    obtain ⟨v,rfl⟩ := onto y
+    apply kill (b.comp p) _ v
+    intro x hx
+    simpa [raw x hx] using paired x hx
+
+/-- The coordinate tests isolate the trace. A change of the common
+    scale tests that last coefficient; the unit translations test both
+    scalar density components. -/
+theorem mixed_coordinates {V : Type*} [One V] (m tr : V → ℝ)
+    (u : Fin 2 → ℝ)
+    (place : ∀ B, tr B*m 1 - 4*m B = 0)
+    (unit : ∀ a, -4*u a = 0) (scale : m 1 - 3*m 1 = 0) :
+    (∀ B, m B = 0) ∧ (∀ a, u a = 0) := by
+  have h : m 1 = 0 := by linarith
+  constructor
+  · intro B
+    specialize place B
+    rw [h] at place
+    linarith
+  · intro a
+    linarith [unit a]
+
+#print axioms cut_balance
+#print axioms mixed_frames
+#print axioms mixed_coordinates
 #print axioms pair_readout
 #print axioms old_slope
 #print axioms transverse_prediction

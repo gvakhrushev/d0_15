@@ -1,4 +1,4 @@
-"""Reproduce the prediction and four comparison tests using the untouched #334 price."""
+"""Check prediction, mixed responses and four comparisons using the untouched #334 price."""
 from hashlib import sha256
 from itertools import combinations_with_replacement
 from pathlib import Path
@@ -213,11 +213,10 @@ def prices(c, markers):
 
 
 
-def slab_clock(c, markers):
+def count_at_base(c, markers):
     """At each base use all the owner's thresholded loops, including both
     sectors. Read the part of K tagged by its starting node, before division."""
     import types
-    from fractions import Fraction
     origin = (0,)*4
     pad = {origin: np.zeros(74, dtype=int)}
 
@@ -226,6 +225,34 @@ def slab_clock(c, markers):
         return out
 
     term = inner(inner(c.issued_source.__code__, "experiment"), "term")
+
+    def count(n, sample):
+        counts = {}
+
+        def capture(frame, event, value):
+            if event == "return" and frame.f_code is term and value is not None:
+                a = frame.f_locals
+                if a["x"] == origin and a["inc"] == 0:
+                    key = tuple(a[i] for i in ("r","s","t","u","A"))
+                    assert key not in counts and isinstance(value, (int,np.integer))
+                    counts[key] = int(value)
+
+        assert sys.getprofile() is None
+        try:
+            sys.setprofile(capture)
+            assert c.issued_source(n, sample, markers, pad) == 0
+        finally:
+            sys.setprofile(None)
+        assert len(counts) == 4*3*4*2
+        m, T = n**6, n**12
+        return 2*(2*T//m)**3*sum(counts.values())
+
+    return count
+
+
+def slab_clock(c, markers):
+    from fractions import Fraction
+    count = count_at_base(c, markers)
 
     def profile(t):
         x = max(0., min(1., 2*t-.5))
@@ -284,25 +311,7 @@ def slab_clock(c, markers):
                     row[16+6*r+r-1] = boost
             return out
 
-        counts = {}
-
-        def capture(frame, event, value):
-            if event == "return" and frame.f_code is term and value is not None:
-                a = frame.f_locals
-                if a["x"] == origin and a["inc"] == 0:
-                    key = tuple(a[i] for i in ("r","s","t","u","A"))
-                    assert key not in counts and isinstance(value, (int,np.integer))
-                    counts[key] = int(value)
-
-        assert sys.getprofile() is None
-        try:
-            sys.setprofile(capture)
-            assert c.issued_source(n, sample, markers, pad) == 0
-        finally:
-            sys.setprofile(None)
-        assert len(counts) == 4*3*4*2
-        m, T = n**6, n**12
-        return 2*(2*T//m)**3*sum(counts.values())
+        return count(n, sample)
 
     from scipy.integrate import quad
 
@@ -812,6 +821,169 @@ def before_reply(c, markers):
 
 
 
+def mixed_symbol(c):
+    """Compute the two-window coefficient on every residual, before any
+    equation for the matter fields. Include the trace and singular cases."""
+    from itertools import product
+    from sympy.polys.matrices import DomainMatrix
+    eta = sp.diag(1,-1,-1,-1)
+    J = [sp.Matrix(b.astype(int)) for b in c.scene.old.bases]
+    assert all(A.T*eta+eta*A==sp.zeros(4) for A in J)
+    ids = range(4)
+    euler = sp.Matrix(sp.symbols("r:74"))
+
+    def coeff(H):
+        return [(b.T*H).trace()/2 for b in J]
+
+    # At the test point the first frame parameter is zero with one
+    # chosen derivative. The other parameter is constant. For arbitrary
+    # e the block T has a right inverse C/3. Here we check e=I.
+    def linear(rows):
+        M = sp.linear_eq_to_matrix(rows, list(euler))[0]
+        return DomainMatrix.from_Matrix(M).rank()
+
+    comm = {}
+    for A,B in product(J,repeat=2):
+        C = B*A-A*B
+        w = coeff(C)
+        assert sum((d*b for d,b in zip(w,J)),sp.zeros(4)) == C
+        if C != sp.zeros(4):
+            comm[tuple(w)] = C
+    assert sp.Matrix(list(comm)).rank()==6
+
+    def T(Q):
+        return sp.Matrix([sum(Q[i][i,j] for i in ids) for j in ids])
+
+    p = sp.Matrix(sp.symbols("p:4"))
+    lift = [sp.eye(4)[:,k]*p.T-(eta*p)*eta[k,:] for k in ids]
+    assert T(lift) == 3*p
+    frames, traces = [], []
+    for a,k in product(range(2),ids):
+        r = 16+24*a+6*k
+        for C in comm.values():
+            z = [C if i==k else sp.zeros(4) for i in ids]
+            raw = euler[r:r+6,:].dot(sp.Matrix(coeff(C)))
+            paired = sp.Rational(4,3)*eta*T(z)
+            frames.append(raw)
+            traces.append(raw+euler[66+4*a:70+4*a,:].dot(paired))
+    assert linear(frames)==48
+    assert linear(frames+traces)==56
+
+    # These next tests are applied only after the 56 rows vanish.
+    # M = e^t E_e, with columns indexed by the derivative of X.
+    M = euler[:16,:].reshape(4,4)
+    I = sp.eye(4)
+    def dual(B):
+        return B.trace()*M-M*B.T
+    def pair(A,B):
+        return (A.T*B).trace()
+    def order(A,B):
+        return pair(dual(B),A)-pair(dual(A),B)
+    metric=[]
+    for i,j in product(ids,repeat=2):
+        B = I[:,i]*I[j,:]
+        val = order(I,B)
+        assert sp.expand(val-(B.trace()*M.trace()-4*pair(M,B)))==0
+        metric.append(val)
+    unit = [-4*euler[j] for j in (64,65)]
+    scale = [pair(M,I)-pair(dual(I),I)]
+    assert sp.expand(scale[0]+2*M.trace())==0
+    before = frames+traces+unit+metric
+    assert linear(before)==73 and linear(before+scale)==74
+    # A cosmological term is invisible to all the other probes.
+    for A in [I, *J, I[:,0]*I[1,:]]:
+        B=I[:,2]*I[1,:]
+        assert order(A,B).subs(dict(zip(euler[:16],list(I))))==0
+
+    # Two different orders of masking are indistinguishable by mixed
+    # measurements of *any* potential with no derivatives in the raw
+    # chart. This ceases to hold under the trace change of variables.
+    y = sp.Matrix(sp.symbols("y:4"))
+    potential = (y.T*eta*y)[0]
+    Hess = sp.hessian(potential,list(y))
+    f = sp.Symbol("f")
+    assert (f*I).T*Hess==Hess*(f*I)
+    d = eta*T([J[0],sp.zeros(4),sp.zeros(4),sp.zeros(4)])
+    assert d.dot(Hess*d)==-2
+    print("Mixed response on one history: 48, +8 for the second origin, +15, +2, +1.")
+    print("Missing scale: metric trace. Missing change of variables: two free origin covectors.")
+
+
+def frame_reciprocity(c, markers):
+    """Window the first or the second of two common changes of frame.
+    Keep the derivative of the actual coframe and both ruler connections."""
+    from fractions import Fraction
+    from functools import lru_cache
+    from itertools import product
+
+    count = count_at_base(c, markers)
+    I = np.eye(4)
+    eta = np.diag([1.,-1.,-1.,-1.])
+    bases = np.asarray(c.scene.old.bases)
+    L, G = bases[1], bases[3]
+    assert np.array_equal(L@G-G@L, bases[0])
+    v = np.array([0.,.25,0.,0.])
+    y = -4*eta@v
+    omega = np.array([np.outer(eta@v,eta@u)-np.outer(u,v) for u in I])
+    assert np.array_equal(np.einsum("iij->j",omega),-3*v)
+    assert np.array_equal(y,4/3*eta@np.einsum("iij->j",omega))
+
+    def trial(n, first, anchor, a, b):
+        @lru_cache(None)
+        def row(k):
+            t = (k % (2*n))/(2*n)
+            f = math.cos(math.tau*t)
+            wave = math.sin(math.tau*t)/math.tau
+            df = -math.tau**2*wave
+            # The changes are LINEAR in the chart except for the
+            # algebraic second terms common to the two mixed differences.
+            A,B = (a*f,b) if first else (a,b*f)
+            M = A*wave*L+B*G
+            dM = A*f*L + (a*df*wave*L if first else b*df*G)
+            D = np.linalg.inv(I-M/2)
+            R = 2*D-I
+            inv = eta@R.T@eta
+            assert np.max(abs(inv@R-I))<2.e-14
+            star = np.zeros_like(omega)
+            star[0] = -D@dM@D@inv
+            current = R@omega@inv
+            current[0] -= A*f*L
+            assert np.max(abs(eta@current+current.transpose(0,2,1)@eta))<2.e-13
+            z = np.zeros(74)
+            z[:16] = R.ravel()
+            for j,conn in enumerate((current,star)):
+                coeff = np.einsum("mij,lij->ml",conn,bases)/2
+                assert np.max(abs(np.einsum("ml,lij->mij",coeff,bases)-conn))<2.e-13
+                z[16+24*j:40+24*j] = coeff.ravel()
+            if anchor:
+                T = np.einsum("ij,ijl,lm->m",inv,current-star,R)
+                z[66:70] = 4/3*R@eta@T
+            else:
+                z[66:70] = R@y
+            return z
+
+        def layer(j):
+            def sample(points):
+                return np.array([row(j*2+round(float(x[0])*2*n)) for x in points])
+            return count(n,sample)
+        return n**3*sum(layer(j) for j in range(n))
+
+    print(" n   window exchange: original y chart, trace chart (0, 1/8)")
+    for n in (8,16,32,64):
+        vals = []
+        # t=h. Multiply by the inverse square of the step. The n^2
+        # cancels the n^2 in the denominator of the original price.
+        den = 4*32*(2*n**12)**4
+        for anchor in (False,True):
+            delta = sum(s*t*q*trial(n,q>0,anchor,s/n,t/n)
+                        for s,t,q in product((-1,1),repeat=3))
+            vals.append(Fraction(-delta,den))
+        print("%2d % .10f  % .10f" % (n,*vals),flush=True)
+        assert abs(vals[0]) < Fraction(1,n*n)
+        assert abs(vals[1]-Fraction(1,8)) < Fraction(1,n*n)
+        assert abs(vals[0]) < Fraction(1,16) < vals[1]
+
+
 if __name__ == "__main__":
     geometry()
     symbols()
@@ -823,8 +995,10 @@ if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         owner = read_owner(Path(tmp))
         markers = owner.literal_retention()
+        mixed_symbol(owner)
         prices(owner, markers)
         slab_clock(owner, markers)
         measured_patch(owner, markers)
         before_reply(owner, markers)
+        frame_reciprocity(owner, markers)
     print("Conditional implication only. GR_closed=false.")
