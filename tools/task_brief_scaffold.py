@@ -46,7 +46,9 @@ Parent: `CTRL-...`
 
 ## GitHub execution contract
 
-Read `AGENTS.md`, `00_WORK/README.md` and the
+Read `AGENTS.md`, `00_WORK/README.md`, the
+[M1 proof method](../../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
+and the
 [prospective-minimality programme](../../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution),
 then only the assigned premise's relevant inputs.
 
@@ -73,8 +75,13 @@ realization or final composition.
 - Consumer: exact parent premise and substitution location; for a supporting
   result, state the application or transport that remains to be proved.
 - Write paths: disjoint artifact paths owned by this execution.
-- Decisive check: smallest proof/calculation and relevant negative control;
-  prefer a structural inequality, invariant or classification before a census.
+- Decisive check: smallest proof/calculation and relevant negative control.
+  Prefer a structural inequality, invariant or classification before a census.
+  For necessity, drop or weaken each added condition on the same inputs.
+  Which required test could a second observer no longer repeat? Give the
+  counterexample or reuse the weaker result. Leave undecided cases open.
+  Test the choice of rule on both sides and stop if neither outcome would
+  change the parent argument. For finite cases use [the criteria check](../../README.md#checking-for-extra-conditions).
 - For gravity work: register this Assembly binding in gr_assembly/contract.json;
   distinguish start prerequisites from retained proof assumptions, and reuse
   `python tools/gr_assembly.py template {args.id}` for the result application.

@@ -7,6 +7,55 @@ Default base: `main`
 This file is the cold-start contract for any new AI agent, researcher, worker, or
 automation process entering the repository without prior chat context.
 
+## Start a D0 proof from M1 and independent verification
+
+For any claim of necessity, use the [common proof method](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
+before searching for candidates. In the existing proof or brief, answer these questions.
+
+1. Which missing premise `X` would change the parent proof? What admissible
+   execution satisfies the starting conditions without assuming `X`?
+2. What would refute `X`? How can another observer independently repeat the
+   test from the preparation, permitted operations and retained evidence?
+3. Assume `¬X`. For **every** alternative, which required comparison fails
+   or which compulsory external choice enters it? Exclude internal sources
+   and equivalent representations before invoking M1. Test our own choice
+   of rule just as strictly. A reproducible formula can encode an assumption.
+4. Does an admissible counterexample survive? One suffices to refute the
+   implication even if other alternatives exist. If the exclusion is
+   incomplete, name the gap. Stop local work when neither outcome changes
+   the parent argument. Reopen it only with a changed input.
+
+**Check for extra conditions before adding a premise and again at handoff.**
+Freeze the original question and required observations. Drop or weaken one
+proposed condition at a time. Carry a successful simplification through the
+parent proof and repeat. To keep a condition as necessary, give an admissible
+failure with the other conditions intact. A broken proof technique leaves
+necessity open. A sufficient route may still use a stronger hypothesis.
+Use [the finite check](README.md#checking-for-extra-conditions) when cases
+are available. For `repeated_inputs` inspect whether the same proof and maps
+can be reused. Keep all independent equations and physical obligations.
+
+## D0 → GR
+
+**Finish one family.** Read the [decision rule](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+and [A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
+Run `python3 -B tools/gr_assembly.py finish` and preflight a proposed physical
+substitution with `finish --target NAME` before calculating. Use the existing
+application. A pending substitution goes to independent review once. A closed
+target ends this work. Keep RAW-216 and universal microscopic uniqueness separate.
+For Lean changes run `python3 -B tools/gr_assembly.py finish --lean --base BASE`.
+Trace the proof into [sameFamily](02_REGISTRY/gr_assembly/GRFinish.lean).
+Only `finish --require-closed` tests discharge of the declared GR assembly.
+Public status still requires scientific review.
+
+**Measure the actual change.** Before a GR research PR goes to Ready, run
+`python3 -B tools/gr_assembly.py progress --base origin/main --require-increase`.
+Each mandatory obligation counts once after independent acceptance. Record the
+newly discharged IDs and pinned decisions. If the change is zero, keep the PR
+in Draft for review. A scoped exclusion can direct the next attempt within it.
+Other PRs show the change without a growth requirement. See the
+[metric and scope](02_REGISTRY/gr_assembly/README.md#gr-progress).
+
 For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) in [Draft PR #334](https://github.com/gvakhrushev/d0_15/pull/334). Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
 
 **D0 → GR on #334.** Start with `python3 -B tools/gr_assembly.py firewall`
@@ -33,7 +82,11 @@ route uses the existing assembly evidence. Run
 The PR guard checks each checkpoint. Its result is a proposed change only.
 A reviewer must check that the proof does not assume the conclusion under
 another name and that the physical inputs and gain still match.
-This scope is specific to the shared #334 line.
+Use the exact retained quote returned by `finish --target NAME`. Keep the
+first authored quote too while it is present in §7.
+The [checkpoint rule](02_REGISTRY/gr_assembly/README.md#one-family-and-the-stop-rule)
+applies to the shared #334 proof and its two active research archives on any PR.
+Separate pilots and release tasks retain their own contracts.
 
 **Parallel D0 → GR pilot.** Before claiming a Directed or Open investigation, read the
 [shared assignments and results](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
@@ -363,7 +416,9 @@ Only CONTROL registers new tasks. Executors do not mint child tasks from chat.
 
 ## 5. Research strategy: KILL-FIRST
 
-Do not search by accumulating attractive candidates.
+Use the [M1 argument](#start-a-d0-proof-from-m1-and-independent-verification)
+to identify what still needs a candidate. Prefer a proof covering the entire
+class to a sequence of examples.
 
 Use the following gates, stopping as soon as a candidate dies:
 
