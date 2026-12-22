@@ -1,4 +1,4 @@
-"""Finite checks for §§29–80, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–81, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3033,6 +3033,62 @@ def reached_comparison(traces, add, mul, scale, zero, one, p):
         if mode == "outside":
             assert len(changed) == 4 and all((t, i) not in inputs for t, i, _ in changed)
     assert add(powers[2], add(scale(2, one), p)) == scale(3, one)
+    paid_orientations(traces, add, mul, scale, zero, one, p)
+
+
+def paid_orientations(traces, add, mul, scale, zero, one, p):
+    # §81. four_powers bounds the exponents without bounding the prices.
+    # A column lists (hold, work only, medium only, both) in XOR order.
+    patterns = ((2, 3, 3, 4), (4, 3, 3, 2), (4, 1, 5, 4), (4, 5, 1, 4))
+    a = (0, 1, 0, 0)
+    powers = [one]
+    for _ in range(12):
+        powers.append(mul(powers[-1], a))
+    assert powers[2] == p
+    def signed(i, j, h):
+        return scale((-1)**bin(i & (i ^ j)).count("1"), powers[h])
+
+    def gram(A, i, j, rows=BITS):
+        return add(*(mul(A[r][i], A[r][j]) for r in rows))
+
+    solutions = {}
+    for choices in product(BITS, repeat=4):
+        A = [[signed(i, r, patterns[choices[i]][i ^ r]) for i in BITS] for r in BITS]
+        if all(gram(A, i, j) == (one if i == j else zero)
+               for i in BITS for j in range(i+1)):
+            solutions[choices] = A
+    assert set(solutions) == {(0,)*4, (1,)*4}
+
+    # The odd entry of the two-term split is fixed by the medium bit.
+    B = [[zero if ((r ^ i) & 1) == 0 else signed(i >> 1, r >> 1, 1+((r ^ i) >> 1))
+          for i in BITS] for r in BITS]
+    for rev in (0, 1):
+        A = solutions[(rev,)*4]
+        pair = [[add(*(mul(B[r][k], A[k][i]) for k in BITS)) for i in BITS] for r in BITS]
+        for i, j in product(BITS, repeat=2):
+            assert gram(B, i, j) == (one if i == j else zero)
+            if (i ^ j) < 2:
+                rows = [r for r in BITS if (i ^ r) < 2]
+                assert gram(A, i, j, rows) == (powers[2+2*rev] if i == j else zero)
+                assert gram(pair, i, j, rows) == (powers[12] if i == j and not rev else zero)
+
+    first, second = traces[:2]
+    assert len(first) == 128 and len(second) == 64
+    for i in range(32):
+        for delta in BITS:
+            j = i ^ (8*delta)
+            k, c, x, y = first[i, j]
+            assert k == 2*c-x-y == patterns[0][delta]
+            # The two orientations are legal integral bills even at the same endpoints.
+            assert 3 <= c+3-k <= 5 and 2*(c+3-k)-x-y == patterns[1][delta]
+        for d in (0, 1):
+            k, c, x, y = second[i, i ^ 8 ^ (16*d)]
+            assert k == 2*c-x-y == 1+d
+    # One reversed block out of eight. The original preparation is in block 0.
+    defect = [(i, j, 3-k) for (i, j), (k, _, _, _) in first.items() if i % 8 == 1]
+    assert all(i % 8 == j % 8 == 1 for i, j, _ in defect)
+    assert sum(m for _, _, m in defect) == 0
+    assert add(*(add(powers[8+4*m], scale(-1, powers[8])) for _, _, m in defect)) == scale(4, powers[8])
 
 
 if __name__ == "__main__":
@@ -3090,6 +3146,7 @@ if __name__ == "__main__":
     print("One blank, five laps: all signs tied by the paid suffix; cut 1 of lap 4 covers all 32 addresses")
     print("One comparison on 192 arrows: target 3p^4; alternating, middle, swapped and uniform charges detected")
     print("Reached inputs: one local reference per input, 12 paid arrows; a rescaled reference hides the surcharge")
+    print("Unitary paid blocks: precisely two orientations, coherent return p^6 or zero")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
