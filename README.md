@@ -85,39 +85,46 @@ and [пример на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.m
 
 ## Where the argument stands
 
-**The derivation of general relativity is open.** The [assembly](02_REGISTRY/gr_assembly/VIEW.md)
-records two results under their stated hypotheses. The
-[verification kernel](03_FORMALIZATION/D0/Foundation/VerificationCore.lean)
-identifies distinctions that an admissible future test can recover. A
-[transfer theorem](03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L32-L47)
-transports finite procedures when a concrete interpretation preserves steps
-and observations and distinguishes the outcomes. An application must supply
-that interpretation.
+**One local family has passed the [A–D review](02_REGISTRY/gr_assembly/VIEW.md#obligations).**
+The [construction](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) gives the Einstein equations with two massless scalars.
+It recovers every computable regular solution in the declared class in the stated
+κ-topology. The finite comparison has 74 coordinates in both signs. Solving 32
+internal equations leaves 42 components. Exact finite zeros are exhibited for
+a particular curved vacuum.
 
-An [exact nonlinear solution with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-is available for specified equations. The [proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
-starts with a verdict that must stay verifiable after a loss. It recovers
-the local equations with two scalar fields conditional on how that record is read and paid for.
+The [verification kernel](03_FORMALIZATION/D0/Foundation/VerificationCore.lean)
+requires retention of distinctions detectable by an admissible future test.
+The [transfer theorem](03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L32-L47)
+requires a concrete interpretation preserving operations and observations.
+The family uses designated holders, deadlines, the binary gate, history weights
+and the [Book 03 action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action).
+M1 alone leaves those choices open.
+
+A separate Codex reviewer using the shared Git account checked the
+[physical application](02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md)
+and [composition](02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md).
+[Lean](02_REGISTRY/gr_assembly/GRFinish.lean) checks the implication under
+`Limits`, `Admission` and `Work`. The reviews assess the applications of those inputs.
 
 <a id="from-one-early-answer-to-the-full-cost"></a>
 
 ### One record, two tests
 
-1. **What can the second reader tell?** Did a mark rise by one without
-   wrapping around? In [one proposed test](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) a wrong answer
-   makes two old records indistinguishable when one new letter is withheld.
-   [The same test in Lean](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L3330-L3401) shows why
-   every occupied name matters.
-2. **Which field pays?** Move a charge between the two ends of a transfer.
-   [Every completed transfer can agree](90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h)
-   while the two fields acquire different weights. On the same clock, test
-   [the weight of active requests](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) or establish
-   [which letters the charging rule can read](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания).
+1. **Which letter returned?** A wrong first handover makes two occupied
+   histories with different old answers indistinguishable at the deadline.
+   The second pass restores both. A check deferred until the end misses
+   the error. The [finite equivalence](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2945-L3025)
+   bounds both signs before the field equations enter the argument.
+2. **What did the history cost?** A common change on both arms can disappear
+   from the final normalized answer. At the [first receipt](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату)
+   one arm has already stopped. A shared partition of the outcomes detects
+   a common loss. A second run checks the overlap and every failure.
+   Together they determine the bill for this preparation.
 
 [Book 07](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
-takes both tests through the 74 responses, the 32 internal equations and
-the two directions of the limit. The [ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
-links each open physical step to a test that could disprove it.
+and the [replay](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py)
+connect the counts to the field response. The [paired measurements](05_EXPERIMENTS/CausalIntervals/README.md)
+test the scalar and energy rows independently.
 
 A minimum over ways of implementing a task does not give a minimum over
 physical fields. In [ProspectiveExecution](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157)
@@ -125,7 +132,7 @@ optimality is an input. The original [raw response problem](02_REGISTRY/gr_assem
 has its own acceptance conditions. `GR_closed=false`.
 
 [Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
- · [Physical assumptions awaiting review](02_REGISTRY/gr_assembly/VIEW.md#proposals-awaiting-independent-review)
+ · [Accepted steps and open obligations](02_REGISTRY/gr_assembly/VIEW.md#obligations)
  · [Physical binding and field tests](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
  · [Order and field response](90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md)
  · [Six independent residuals](90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#lapse)

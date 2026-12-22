@@ -2901,20 +2901,76 @@ theorem full_unit_bound [Fintype X] (Z : Finset X)
     (fun i => ⟨correct x hx false i,correct x hx true i⟩)
   simp [kept,eq]
 
+/-- Two already occupied marks. At the turn flip the one opposite
+the issued bit. Neither original orientation needs to be known. -/
+def marked (h : Bool → Bool) (b issued : Bool) : Bool → Bool :=
+  fun i => if issued && (i != b) then !(h i) else h i
+
+def pass_pair (k : Bool) (x : Bool × Bool) := if k then x.swap else x
+
+theorem paired_switch (a c m b enter issued : Bool) (h : Bool → Bool) :
+    pass_pair (enter && marked h b issued m)
+      (pass_pair (enter && h m) (a,c)) =
+    pass_pair (enter && issued && (m != b)) (a,c) := by
+  cases enter <;> cases issued <;> cases m <;> cases b <;>
+    simp [marked, pass_pair] <;> split <;> simp_all
+
+/-- The output of the *second* physical switch at the old position, on
+the checked interior inputs. The incoming labels are arbitrary. -/
+def returnsLetter (m b : Bool) : Prop :=
+  ∀ (a c : Bool) (h : Bool → Bool),
+    (pass_pair (true && marked h b true m)
+      (pass_pair (true && h m) (a,c))).1 = a
+
+theorem returnsLetter_iff (m b : Bool) : returnsLetter m b ↔ b = m := by
+  constructor
+  · intro h
+    have test := h false true (fun _ => false)
+    rw [paired_switch] at test
+    cases b <;> cases m <;> simp_all [pass_pair]
+  · rintro rfl a c h
+    rw [paired_switch]
+    simp [pass_pair]
+
+/-- At a given rank choose one polarity before either late submission.
+There is no decoding input from the omitted slot. -/
+def oldComparison (A B Z : Finset X) : Prop :=
+  ∃ (p q : Equiv.Perm X) (write : X → Equiv.Perm Bool),
+    ∀ x ∉ Z, ∀ m : Bool,
+      returnsLetter m (delivered (A.image p) x (write x m)) ∧
+      returnsLetter m (delivered (B.image q) x (write x m))
+
+/-- Any early decoder can be replaced by a choice of orientation made
+before the last submission. Conversely a returned letter gives a decoder. -/
+theorem early_iff_old (A B Z : Finset X) :
+    registersBefore A B Z ↔ oldComparison A B Z := by
+  simp only [oldComparison, returnsLetter_iff]
+  constructor
+  · rintro ⟨p,q,w,r,h⟩
+    let flipBit : Equiv.Perm Bool := ⟨Bool.not,Bool.not,by decide,by decide⟩
+    refine ⟨p,q,(fun x => if x ∈ A.image p then Equiv.refl Bool else flipBit),?_⟩
+    intro x hx m
+    have same := old_bit_frozen
+      (fun i => delivered (A.image p) x (w x i))
+      (fun i => delivered (B.image q) x (w x i)) (r x) (h x hx)
+    have t := congrFun same false
+    by_cases ha : x ∈ A.image p <;> by_cases hb : x ∈ B.image q <;>
+      simp [delivered,ha,hb,flipBit] at t ⊢
+  · rintro ⟨p,q,w,h⟩
+    exact ⟨p,q,w,fun _ => id,h⟩
+
 /-- Exact capacity of the early measurement. In the reverse direction
 each permutation works for both polarities, and decoding is the identity.
 There is no assumption about order or monotonicity of the submitted answers. -/
-theorem first_reading_iff [Fintype X] (A B Z : Finset X) :
-    registersBefore A B Z ↔
+theorem old_comparison_iff [Fintype X] (A B Z : Finset X) :
+    oldComparison A B Z ↔
       A.card ≤ B.card + Z.card ∧ B.card ≤ A.card + Z.card := by
   constructor
-  · rintro ⟨p,q,w,r,h⟩
+  · rintro ⟨p,q,w,h⟩
     have eq : ∀ x ∉ Z, x ∈ A.image p ↔ x ∈ B.image q := by
       intro x hx
-      have same := old_bit_frozen
-        (fun m => delivered (A.image p) x (w x m))
-        (fun m => delivered (B.image q) x (w x m)) (r x) (h x hx)
-      have t := congrFun same false
+      obtain ⟨ha,hb⟩ := h x hx false
+      have t := ((returnsLetter_iff _ _).mp ha).trans ((returnsLetter_iff _ _).mp hb).symm
       by_cases ha : x ∈ A.image p <;> by_cases hb : x ∈ B.image q <;>
         simp [delivered,ha,hb] at t ⊢
     have k := kept_count_bound _ _ _ eq
@@ -2954,10 +3010,14 @@ theorem first_reading_iff [Fintype X] (A B Z : Finset X) :
       by_contra e
       exact notin (Or.inr ⟨h,e⟩)
   let flipBit : Equiv.Perm Bool := ⟨Bool.not,Bool.not,by decide,by decide⟩
-  refine ⟨u,r,(fun x => if x ∈ A.image u then Equiv.refl Bool else flipBit),
-    (fun _ => id),?_⟩
+  refine ⟨u,r,(fun x => if x ∈ A.image u then Equiv.refl Bool else flipBit),?_⟩
   intro x hx m
-  by_cases h : x ∈ A.image u <;> simp [delivered,← fixed x hx,h,flipBit]
+  by_cases h : x ∈ A.image u <;> simp [returnsLetter_iff,delivered,← fixed x hx,h,flipBit]
+
+theorem first_reading_iff [Fintype X] (A B Z : Finset X) :
+    registersBefore A B Z ↔
+      A.card ≤ B.card + Z.card ∧ B.card ≤ A.card + Z.card :=
+  (early_iff_old A B Z).trans (old_comparison_iff A B Z)
 
 end FirstReading
 
@@ -3342,20 +3402,6 @@ theorem omitted_letter_iff (P : Equiv.Perm ((Bool × Y) × Bool))
   have same : v.1.1 = w.1.1 := by rw [← h v, ← h w, out]
   exact (congrArg (fun r => r.1.1) out).symm.trans (fixed.trans same.symm)
 
-/-- Two already occupied marks. At the turn flip the one opposite
-the issued bit. Neither original orientation needs to be known. -/
-def marked (h : Bool → Bool) (b issued : Bool) : Bool → Bool :=
-  fun i => if issued && (i != b) then !(h i) else h i
-
-def pass_pair (k : Bool) (x : Bool × Bool) := if k then x.swap else x
-
-theorem paired_switch (a c m b enter issued : Bool) (h : Bool → Bool) :
-    pass_pair (enter && marked h b issued m)
-      (pass_pair (enter && h m) (a,c)) =
-    pass_pair (enter && issued && (m != b)) (a,c) := by
-  cases enter <;> cases issued <;> cases m <;> cases b <;>
-    simp [marked, pass_pair] <;> split <;> simp_all
-
 /-- Supply the two actual submissions, once for every interior rank
 and initial sign. The other submitted signs have already been tested
 by comparing their old and returned z against the same zero word. -/
@@ -3594,6 +3640,62 @@ theorem price_from_same_receiver {T X : Type*} [Fintype T] [Fintype X]
   · exact passive
   · simp [unit]
 
+/-- At the old stopping cut there is at least unit power on the active
+word, without any hypothesis on the cost of the later clock movement.
+Either the final comparison has no unresolved detail or the visits
+are literal. Both cases force the same bill, including the first call. -/
+theorem paid_whole {T X : Type*} [Fintype T] [Fintype X]
+    (μ : X → ℝ) (r s u power : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (start : ∀ t x, μ x ≤ s t x) (finish : ∀ t x, μ x ≤ u t x)
+    (joint : ∀ t x, power t x = r t x ^ 2 / (s t x * u t x))
+    (amplitude : X → ℝ) (paths : ∀ x, amplitude x ^ 2 = ∏ t, power t x)
+    (early : 1 ≤ ∑ x, μ x * amplitude x ^ 2)
+    (test : (∑ x, μ x * amplitude x ^ 2) ≤ (∑ x, μ x * amplitude x)^2 ∨
+      ∀ t x, r t x ≤ μ x) :
+    ∀ t x, r t x = μ x ∧ s t x = μ x ∧ u t x = μ x := by
+  have sat (d : X → ℝ) (hd : ∀ x, 0 ≤ d x) (h : (∑ x, μ x * d x) ≤ 0) (x : X) :
+      d x = 0 := by
+    have nonneg (i) (_ : i ∈ Finset.univ) := mul_nonneg (positive i).le (hd i)
+    have eq := le_antisymm h (Finset.sum_nonneg nonneg)
+    exact (mul_eq_zero.mp ((Finset.sum_eq_zero_iff_of_nonneg nonneg).mp eq
+      x (Finset.mem_univ x))).resolve_left (positive x).ne'
+  apply passive_bill μ r s u power positive total gross prefixCode start finish joint
+    (fun _ => 1) (fun _ => zero_lt_one) _ (by simp)
+  intro x
+  rw [← paths]
+  rcases test with h | visits
+  · let q := ∑ i, μ i * amplitude i
+    have variance : (∑ i, μ i * (amplitude i - q)^2) ≤ 0 := by
+      have e (z : ℝ) : ∑ i, μ i * (amplitude i - z)^2 =
+          (∑ i, μ i * amplitude i ^ 2) - 2 * z * (∑ i, μ i * amplitude i) +
+          z^2 * (∑ i, μ i) := by
+        rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun i _ => by ring
+      rw [e q, total]
+      unfold q
+      linarith
+    have eq := sat (fun i => (amplitude i - q)^2) (fun i => sq_nonneg _) variance x
+    rw [sub_eq_zero.mp (sq_eq_zero_iff.mp eq)]
+    exact early.trans h
+  · have upper (i) : 0 ≤ 1 - amplitude i ^ 2 := by
+      rw [sub_nonneg, paths]
+      apply Finset.prod_le_one
+      · intro t _
+        rw [joint]
+        exact div_nonneg (sq_nonneg _) (mul_nonneg ((positive i).le.trans (start t i))
+          ((positive i).le.trans (finish t i)))
+      intro t _
+      have hs := (visits t i).trans (start t i)
+      have hu := (visits t i).trans (finish t i)
+      rw [joint, div_le_one (mul_pos ((gross t i).trans_le hs) ((gross t i).trans_le hu)), sq]
+      exact mul_le_mul hs hu (gross t i).le ((gross t i).le.trans hs)
+    have zero : (∑ i, μ i * (1 - amplitude i ^ 2)) ≤ 0 := by
+      simp only [mul_sub, mul_one, Finset.sum_sub_distrib, total, sub_nonpos]
+      exact early
+    exact (sub_eq_zero.mp (sat _ upper zero x)).le
+
 /-- Equality of the paid prefix and delivery factors forces both
 endpoint credits and the gross code, at *every* intervening address.
 No hypotheses on the unobserved internal stage normalizers. -/
@@ -3607,13 +3709,17 @@ theorem paid_interval {T X : Type*} [Fintype T] [Fintype X]
     (normalized : ∀ x, μ x * (z * ∏ t, power t x) / f = μ x) :
     ∀ t x, r t x = μ x ∧ s t x = μ x ∧ u t x = μ x := by
   subst f
+  let a (x : X) := Real.sqrt (∏ t, power t x)
   have paid (x) : ∏ t, power t x = 1 := by
     have h := mul_left_cancel₀ (positive x).ne' ((div_eq_iff pos.ne').mp (normalized x))
     exact mul_left_cancel₀ pos.ne' (h.trans (mul_one _).symm)
-  apply passive_bill μ r s u power positive total gross prefixCode start finish joint
-    (fun _ => 1) (fun _ => zero_lt_one)
-  · exact fun x => (paid x).symm.le
-  · simp
+  have unit (x) : a x = 1 := by simp [a,paid]
+  refine paid_whole μ r s u power positive total gross prefixCode start finish joint a
+    ?_ ?_ ?_
+  · intro x
+    simp [unit, paid]
+  · simp [unit, total]
+  · exact Or.inl (by simp [unit, total])
 
 end PaidCalls
 

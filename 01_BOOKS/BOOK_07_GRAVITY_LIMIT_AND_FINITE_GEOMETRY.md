@@ -2004,6 +2004,98 @@ $$
 
 These equalities follow by contracting the same symmetric tensor with each velocity. The trace is a tenth scalar datum. With the [original thirteen directions](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), the rest direction and the final three are now independent checks of the fit. Compare the trace and both wave readings across all directions as well. Shared events induce correlations, so these checks need not be statistically independent. If triples are too noisy, the original ten-direction estimate and its three checks remain available.
 
+## 07.55 Testing the field equations on the same events
+
+The [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) uses the old records and their first handover. Sections [07.53](#0753-which-equation-is-missing) and [07.54](#0754-what-one-causal-interval-can-measure) isolate two checks on its continuum interpretation. The following tests determine when a proposed event order could supply an independent measurement. None of the 74 variations is replaced by a sample of event pairs.
+
+**Scope.** The [price calculation](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#from-a-changed-address-to-the-first-variation) and the construction below check different parts of (Ск17). Use one history, one centre and a common local orthonormal frame with $g=\mathrm{diag}(1,-1,-1,-1)$. Fix the event rule, measure, directions, endpoints, physical midpoints and clock before comparing with the field equations. If the frame determines the intervals, the result is conditional on that frame. Reconstructing the Einstein tensor does not recover the Weyl tensor.
+
+### The event test comes first
+
+Unroll the clock before taking a strict order. For N internal events between two excluded endpoints, count oriented pairs and triples once, including transitive pairs,
+$$
+ f_2=\frac{C_2}{N(N-1)},\qquad f_3=\frac{C_3}{N(N-1)(N-2)} .
+$$
+The [replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py) distinguishes the following possibilities.
+
+| Candidate event or relation | Test on the actual operation | Consequence |
+|---|---|---|
+| A whole packet moving to its only successor | Every interval on its trajectory is a chain. Restriction to selected internal points preserves the order. | $f_2=1/2$, $f_3=1/6$ for $N\ge3$. |
+| Two valid pairs at a gate | Propagate one change at a time through the two routes of (Ск25). Take the interior between the first control and final target. | One round gives $(5/12,1/12)$ and $(3/10,1/30)$. Splitting each edge changes these numbers. Restricting the resulting order to the old vertices restores both. |
+| A change detectable after a single intervention | Two controlled flips can cancel an effect. The direct relation fails transitivity on both routes. | Reachability measures possible propagation. A physical order of interventions needs its own composition rule. |
+| Ten independent long chains between common endpoints | Equal chain lengths give limiting fractions $1/20,1/600$. | The first fraction alone can imitate a four-dimensional sample. |
+| Independent volume samples in a flat four-dimensional diamond | Exact integration gives $1/20,1/2100$. | Both are reference means. A new sampling law requires a separate calibration. |
+
+The two-wire obstruction persists for arbitrarily many turns in this example. If an induced order is covered by two chains of lengths $n_1+n_2=N$, then $C_k\ge\binom{n_1}{k}+\binom{n_2}{k}$. Moving one element from the longer chain to the shorter decreases or preserves this sum until their sizes differ by at most one. Thus $\liminf f_2\ge1/4$ and $\liminf f_3\ge1/24$. The bound applies to these two persistent wires. The general working width of (Ск25) may grow. Increasing the number of intermediate gates cannot by itself calibrate physical volume.
+
+### Reconstructing curvature and matter
+
+For a unit future timelike u take a convex normal diamond with geodesic endpoints at proper times $\pm\tau/2$. With the Ricci convention of (Ск17), the [small-diamond chain expansion, Eq. (53)](https://arxiv.org/pdf/1212.0631#page=13) becomes
+$$
+ \mathbb E f_2=\frac1{20}\left[1-\frac{2\tau^2}{315}
+       (R+3\operatorname{Ric}(u,u))+O(\tau^3)\right].
+$$
+The signature change reverses the scalar curvature for the same connection. For a Poisson sample conditioned on N, the interior points are independent volume draws, so the pair probability agrees with the ratio of the two mean counts used in the expansion. A dependent D0 record needs a proof of the same asymptotics or a corrected estimator.
+
+Put $P(u)=315(1-20f_2)/(2\tau^2)$. Its limiting tensor is $P=3\operatorname{Ric}+g R$. Estimate the two fields at the same events using $\Delta\Phi_a=\Phi_a(X)-\Phi_a(p)$, $D_a(u)=\langle(\Delta\Phi_a)^2\rangle/\tau^2$ and $A_a(u)=\langle\Delta\Phi_a\rangle/\tau^2$. In normal coordinates the time and spatial second moments of the unit flat diamond are $1/60$ and $1/30$. Boosting gives $C^{ij}=u^iu^j/20-g^{ij}/30$. When the first moment is $o(\tau^2)$ and the scaled second moment tends to C, the Taylor expansion yields, with $J_a=d\Phi_a\otimes d\Phi_a$ and $H_a=\nabla^2\Phi_a$,
+$$
+ D_a=J_a/20-g\,\mathrm{tr}_g J_a/30,\qquad
+ A_a=H_a/40-g\,\Box_g\Phi_a/60 .
+$$
+Write $D=D_0+D_{15}$ and keep both summands. In four dimensions this gives three independent readouts
+$$
+ G=P/3-5g\,\mathrm{tr}_g P/42,\qquad
+ T_{\rm D0}=60D-6g\,\mathrm{tr}_g D,\qquad
+ \Box_g\Phi_a=-24\,\mathrm{tr}_g A_a .
+$$
+The coefficient 3 in $T_{\rm D0}=3(J-g\,\mathrm{tr}_g J/2)$ comes from (Ск17) before any fit. It must be held fixed in the test.
+
+### Ten fitted directions and three independent checks
+
+Use rest, $(5/4,\pm3e_i/4)$ and $(9/7,4(e_i+e_j)/7)$ for $i<j$. The time component is listed first. The ten rows for a symmetric tensor include a factor of two on each off-diagonal component. In the column order used by the replay the determinant is $2460375/941192$ and the maximum absolute row sum of the inverse is $41/9$. Three further velocities are withheld from the fit. They are specified by the half-rapidity vectors $(1,-1,1)/5,(-1,2,1)/6,(2,0,-1)/7$ using $u=((1+|v|^2),2v)/(1-|v|^2)$.
+
+For quadratic readings q the seven axial readings give
+$$
+ \mathcal T(q)=\frac{28}3 q_0-\frac89\sum_i(q_{+i}+q_{-i})=\mathrm{tr}_g q.
+$$
+First divide every observation by its own squared duration. Evaluate the directional residual
+$$
+ b=P-180D+108g\,\mathrm{tr}_gD
+    =3F+g\,\mathrm{tr}_g F,\qquad F=\operatorname{Ric}-3J .
+$$
+The trace gives $7\,\mathrm{tr}_g F$. All ten components vanish exactly when the metric equation holds. The two scalar traces remain separate. The unscaled balance $\tau^2 b$ tends to zero even for a wrong smooth field.
+
+If the errors of the normalized directional data are bounded by $\epsilon_P,\epsilon_D,\epsilon_{A_a}$, the trace operator has norm $44/3$. By the inverse bound and triangle inequality,
+$$
+ \|\Delta(G-T_{\rm D0})\|_{\max}\le(617/189)\epsilon_P+(1084/3)\epsilon_D,
+ \qquad |\Delta\Box_g\Phi_a|\le352\epsilon_{A_a},\qquad
+ \|\Delta b(u)\|_{\infty}\le\epsilon_P+1764\epsilon_D .
+$$
+These are error propagation bounds for the algebraic map. Include geometric bias, centring, sampling and clock errors in the inputs. The three control directions can refute a proposed fit without changing its coefficients.
+
+### The independent tests that a metric alone misses
+
+Use $a(t)=t^{1/3}$, $v=\log t$ and $c=\sqrt2/3$. The two fields $c(1,v)$ and $c(\cos v,\sin v)$ have equal speed norms at every time. At $t=1$ they agree in value and first derivative. Both give $G=T_{\rm D0}=I_4/3$ there. The homogeneous wave operator is $t^{-2}d^2/dv^2$. Consequently $\Phi\cdot\Box\Phi$ is 0 on the line and $-2/9$ on the circle. The independent [signed price test of row 64](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#две-истории-на-одном-репере) detects exactly this distinction. The replay also checks the six independent spatial lapse perturbations with $G_{00}=0$. On the four homogeneous controls the [individual contributions](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#независимое-сопоставление-с-полевой-невязкой) from the analytic moments can be compared with the two integer counts before adding them. This detects an exchange of the two sources even when their sum is unchanged.
+
+For coordinate-symmetric endpoints $\pm Tu/2$, the geodesic midpoint is displaced by $T^2\Gamma(u,u)/8+o(T^2)$. On this FLRW example, omitting the displacement gives a spurious $2\sqrt2/3$ in the second wave equation. The replay tests 160 gradient and Hessian combinations. For $g=\sqrt w\,\eta$ with quadratic positive density near the centre, conditional integration over the future of X in the unit diamond uses $m=(q+X)/2$, $v=q-X$, $s^2=\eta(v,v)$ and
+$$
+ \langle YY^t\rangle_{X\prec Y\prec q}=mm^t+vv^t/20-s^2\eta/30.
+$$
+The integration weight is $s^4$ and the pair denominator is the squared total volume. Comparison with Ricci computed independently from $\log w$ at $T=1/64$ gives maximum component errors about $2.09\cdot10^{-5}$ for FLRW and $7.27\cdot10^{-6}$ for the mixed quadratic density. The flat error is zero. These are analytic controls.
+
+### What calibrates the event density
+
+For the same coordinate endpoints, constant intensity $\rho$ in $g=\Omega^2\eta$ and intensity $\rho\Omega^4$ in flat space have the same coordinate measure and the same cones. Their ordered Poisson samples agree in law for every density. No chain statistic alone resolves this ambiguity. Keep address multiplicity, golden mass and physical volume separate. A distinct clock, volume or other independent calibration is needed.
+
+Even under independent uniform sampling, pairs sharing an event are correlated. The symmetrized indicator is $1/2$ on comparable inputs and zero otherwise. Its variance is $9/400$, and the variance of its conditional mean is $1/400$. Counting overlapping pairs gives
+$$
+ \mathrm{Var}(f_2)=\frac{4(N-2)+18}{400N(N-1)},\qquad
+ \mathrm{sd}(P)\sim\frac{315}{\tau^2\sqrt N}.
+$$
+At $N=10^6,\tau=1/4$ the standard deviation is about 5.04. Consistency of this noise term requires $N\tau^4\to\infty$, or $\rho\tau^8\to\infty$ for $N\asymp\rho\tau^4$. These rates are specific to the stated sampling law.
+
+A further independent comparison is the small spatial ball at **fixed volume**. With a separately measured boundary, [Jacobson, Eqs. (5)–(7)](https://arxiv.org/pdf/1505.04753#page=2) gives $\delta A|_V=-(4\pi/15)r^4 G(u,u)+o(r^4)$. Choosing the area scale from the target Einstein tensor would invalidate the comparison. A local equilibrium argument needs its own entropy and flow law, as discussed in the [research map](../02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#источники-по-задачам). None of the interval identities selects the realized physical history.
+
 ## Sources for the historical notation
 
 The following labels locate earlier derivations and proposals. The hypotheses in the text control their use.

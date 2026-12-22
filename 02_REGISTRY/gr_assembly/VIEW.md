@@ -8,19 +8,14 @@ Scientific acceptance and live execution are separate. Historical research does 
 |---|---|
 | D0-FOUNDATION | DISCHARGED |
 | THEORY-TRANSFER | DISCHARGED |
-| GR | OPEN |
+| GR | DISCHARGED |
 | RAW-216 | OPEN |
 | D0-CLOSURE | OPEN |
 
-**Accepted GR obligations · 3/16 (18.75%).** Each mandatory obligation counts once after independent acceptance. [Method and PR rule](README.md#gr-progress).
+**Accepted GR obligations · 16/16 (100.00%).** Each mandatory obligation counts once after independent acceptance. [Method and PR rule](README.md#gr-progress).
 Use `python3 -B tools/gr_assembly.py progress` for the pinned decisions.
 
 For the short working composition and next scientific questions, use [SYNTHESIS.md](SYNTHESIS.md) or `python3 tools/gr_assembly.py puzzle`.
-
-## Proposals awaiting independent review
-
-- `constitutive` · [two-verdicts-to-constitutive](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) · `python3 tools/gr_assembly.py why constitutive`
-  - §§7.7г, 7.7с.4–5. Вывести оплату и сжатие с тем же R на обоих концах всех независимых проб. Для двух добавочных подтверждений проверить, какие старые буквы доступны при начислении, включая переданные заранее сведения. Учесть первую плату и все реакции. Даже одинаковые завершённые передачи и усиление не определяют источник.
 
 ## Obligations
 
@@ -28,20 +23,20 @@ For the short working composition and next scientific questions, use [SYNTHESIS.
 |---|---|---|---|
 | verification_core | foundation | none | lean-verification-core-to-foundation |
 | theory_transfer | foundation | none | lean-operational-transfer-to-theory-transfer |
-| constitutive | native | none | none |
-| native_sector | native | constitutive | none |
+| constitutive | native | none | two-verdicts-to-constitutive |
+| native_sector | native | none | same-clock-to-native-sector |
 | probe_law | geometry | none | endpoint-probe-to-geometric-law |
-| contrast_refinement_transfer | native | native_sector | none |
-| matter_source_ward | native | native_sector, constitutive | none |
-| on_shell_stationarity | native | contrast_refinement_transfer, matter_source_ward | none |
-| gauge_range | refinement | native_sector, matter_source_ward | none |
-| joint_nonlinear_solve | refinement | gauge_range | none |
-| soundness | composition | joint_nonlinear_solve, on_shell_stationarity | none |
-| recovery | composition | joint_nonlinear_solve, contrast_refinement_transfer | none |
-| physical_constraints | composition | native_sector | none |
-| positive_gr | composition | soundness, recovery, matter_source_ward, physical_constraints | none |
-| gr_operational_realization | composition | native_sector, physical_constraints, matter_source_ward, contrast_refinement_transfer | none |
-| gr_architectural_closure | composition | gr_operational_realization, positive_gr | none |
+| contrast_refinement_transfer | native | none | same-clock-to-contrast-refinement-transfer |
+| matter_source_ward | native | none | same-clock-to-matter-source-ward |
+| on_shell_stationarity | native | none | same-clock-to-on-shell-stationarity |
+| gauge_range | refinement | none | same-clock-to-gauge-range |
+| joint_nonlinear_solve | refinement | none | same-clock-to-joint-nonlinear-solve |
+| soundness | composition | none | same-clock-to-soundness |
+| recovery | composition | none | same-clock-to-recovery |
+| physical_constraints | composition | none | same-clock-to-physical-constraints |
+| positive_gr | composition | none | same-clock-to-positive-gr |
+| gr_operational_realization | composition | none | one-history-to-gr-operational-realization |
+| gr_architectural_closure | composition | none | one-history-to-gr-architectural-closure |
 | raw_response_terminal | original | none | none |
 | full_affine_stationarity | support | none | none |
 | resonance_divisor | support | none | none |

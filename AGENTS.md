@@ -48,6 +48,15 @@ Trace the proof into [sameFamily](02_REGISTRY/gr_assembly/GRFinish.lean).
 Only `finish --require-closed` tests discharge of the declared GR assembly.
 Public status still requires scientific review.
 
+**Use the reviewed family on revisions where `finish` reports `stop: true`.**
+[§7.7с.6](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) fixes the first handover and the old input comparison.
+Read the [price decision](02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md)
+and [composition decision](02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md).
+The earlier contact-delay proof gives a finite equivalence. Its extra detector
+is outside the reviewed clock. Preserve both signs, all 74 coordinates,
+the same gain and both limits when checking the argument. Distinguish the
+independent AI reviews from the conditional Lean theorem and external review.
+
 **Measure the actual change.** Before a GR research PR goes to Ready, run
 `python3 -B tools/gr_assembly.py progress --base origin/main --require-increase`.
 Each mandatory obligation counts once after independent acceptance. Record the
@@ -100,9 +109,10 @@ reads the published `main` snapshot and links related results at one Git revisio
 Start with the [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md).
 It connects M1, the verification kernel, theory transfer, Book 03, the
 [physical application](02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md)
-and the [assembly](02_REGISTRY/gr_assembly/VIEW.md). The physical binding in
+and the [assembly](02_REGISTRY/gr_assembly/VIEW.md). Check
 [condition C](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md#c-что-именно-склеиваем)
-remains open. Keep `GR_closed=false` until the full contract is met.
+on the specific family in the assembly. Its scoped acceptance leaves
+the public status `GR_closed=false` unchanged.
 
 Use the relevant lookup from the repository root. Replace the example ID or
 phrase. Follow the original evidence and corrections before reusing a result.
@@ -183,8 +193,9 @@ D0's primary object is the verification kernel: distinction, retained record
 and independent comparison without an obligatory external catalogue. The
 programme constructs theory interpretations over that kernel and proves their
 compatible transfer and composition within declared assumptions. General
-relativity is the first full specialization to complete. Its original native
-physical action/source, joint dynamics and refinement obligations remain.
+relativity is the first specialization. The accepted family has its own native
+source, joint dynamics and refinement. Applying it to another carrier requires
+a proof of transport on the same physical data.
 
 Read the [architectural objective](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#architectural-objective)
 before selecting work; the [current GR route](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#current-route-to-general-relativity)

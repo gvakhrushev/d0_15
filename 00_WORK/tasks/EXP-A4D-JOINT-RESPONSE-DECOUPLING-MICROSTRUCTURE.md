@@ -13,6 +13,21 @@ Assembly: `EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE`
 Assembly-Carrier: `native-programme-v1`
 Assembly-Slot: `constitutive`
 
+**Reviewed composition on #334.** For the scoped GR result use
+[§7.7с.6](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
+and the decisions of [the price reviewer](../../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md)
+and [the same-history reviewer](../../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md)
+from [#474](https://github.com/gvakhrushev/d0_15/pull/474). A separate Codex
+agent supplied both decisions. The first receipt, late overlap and two
+paid passes determine the full price for that family. The gain in (Ск86я.5)
+applies before solving the 32 internal equations. The accepted application
+uses both signs, all 74 coordinates and both limits. Its scope is one local
+regular family with two massless scalar fields. The comparison by contact
+duration below remains an alternative. It adds no physical input to the
+reviewed clock. Run `python3 -B tools/gr_assembly.py finish --require-closed`
+on the integrated revision. Earlier entries report their historical status.
+The EXPENSIVE task lifecycle and public `GR_closed=false` are unchanged.
+
 **The actual old contact on #334.** Test the registered `admission` input.
 Expose the first return of the same two old positions between V and its
 inverse. The old time is measured on the incoming history before the final

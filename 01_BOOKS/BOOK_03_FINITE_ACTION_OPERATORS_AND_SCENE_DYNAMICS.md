@@ -1249,7 +1249,9 @@ uses the gate, the full action and one retained comparison. Three questions dete
    Carry the internal equations and boundary data through the physical map.
    Estimate the error after division by the actual nonzero gain in the required norm.
 
-The [proposed answers](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) await review. Conditional on them, [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) tests §03.25 by counting which old replies can still be used in time. All four preparations preserve the verdict. Only one passes every field comparison at the tested centre.
+In [one family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the first handover and the final check have different duties. A common loss on both arms cancels from the late normalized answer. It changes the fraction delivered at the first handover, when one arm has already stopped. The [price review](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md) uses one complete partition of outcomes for this earlier test and the actual overlap on the second run. Both runs have the same paid transitions. The argument assumes the history weights and the action in this book. It supplies no universal rule for choosing the apparatus.
+
+[Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) tests §03.25 by counting which old replies can still be used in time. All four preparations preserve the verdict. Only one passes every field comparison at the tested centre.
 
 ### From changed answers to the norm of the price
 
@@ -1363,6 +1365,18 @@ in a list of length $Lg$. Ranks start at zero. Ask for **one fixed address** $(u
 The receiver with only that bit and data common to the two inputs must fail on at least one of them. A reader given the last version as well can invert the change in this example. If $H\le g$, every interior rank in this order succeeds. Hence the two required answers at this address already test $|\Delta K_*|\le16G$. The number of interior marks reached by the suffix is $\max(0,\lceil H/g\rceil-1)$.
 
 The comparison is exact for this schedule. Permitting a different order can move a disagreement away from this address. With unrestricted permutations one must instead use the count over all occupied names in §7.7ж.5. The [integer test](../05_EXPERIMENTS/CausalIntervals/check_price.py) checks both the address and the permutation control. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains when the temporal column at just one point matters. A physical argument must still establish the schedule, the deadline and the actual inputs of the receiver.
+
+### From a changed address to the first variation
+
+Apply the [action of §03.25](#0325-cvft-master-bootstrap-action) to the full history. In the [working comparison](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5б-когда-цена-меняется-вместе-с-числом-совпадений), hold the billing location, preparation and rate rule fixed on both sides of a probe. If g labels acquire a second confirmation and l lose it, then $\Delta K=g-l$. For a constant charge c per confirmation, $\Delta(\mathcal B-H)=-c(g-l)$. With a rate in $[j_-,j_+]$ the largest possible absolute change of the weighted count is
+$$
+ \tfrac12(j_++j_-)|g-l|+\tfrac12(j_+-j_-)(g+l).
+$$
+Common labels cancel. Assign the larger rate to one difference set and the smaller rate to the other, then reverse them. The maximum gives the formula. Nested sets remove the extra uncertainty at fixed $\Delta K$. A fixed arrangement that produces this nesting is a physical input to the calculation. Pairing addresses after the observed answer gives no such guarantee.
+
+In the illustrative four-place execution, the inlet has 96 gains and 128 losses. At the ranked cut the same change gives 0 gains and 32 losses. The billing rule can inspect the phase at this cut. Access to the original inlet can restore the ambiguity. Keep both signs of each of the 74 raw comparisons on every copy, the old issues and full thermal trace. The projection uses the gain of the actual clock. A bounded positive multiplier of each comparison suffices for the zero test under the norm and lift bounds of (Ск86ю.16). The simultaneous probe has its own multiplier.
+
+A normalized distribution cannot fix the thermal derivative. The weights $e^{-s},2e^{-s}$ give fixed probabilities $1/3,2/3$ while $\partial_s\log Z=-1$. On a general common support $\sum_i p_i\partial_s\log p_i=0$ by normalization. Hence one still needs a mechanism for the variation of H to balance the determinant on the admitted history. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0755-testing-the-field-equations-on-the-same-events) gives independent geometric tests and the assumptions behind a fixed-volume comparison.
 
 ## Apparatus — sources & open obligations
 
