@@ -2004,6 +2004,111 @@ $$
 
 These equalities follow by contracting the same symmetric tensor with each velocity. The trace is a tenth scalar datum. With the [original thirteen directions](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), the rest direction and the final three are now independent checks of the fit. Compare the trace and both wave readings across all directions as well. Shared events induce correlations, so these checks need not be statistically independent. If triples are too noisy, the original ten-direction estimate and its three checks remain available.
 
+## 07.55 Two clock readings per event
+
+There is a shorter test when clocks supply more than the order in §07.54. It uses the same physical volume and fields. For each event record the **squared geodesic proper times** $a$ from the past tip and $b$ to the future tip in a common unit. A route with waiting time measures something else.
+
+Take a volume average $\langle\cdot\rangle$ in the diamond. For calibrated cells use their positive volumes. Set
+
+$$
+ \begin{aligned}
+ s&=(a+b)/2,& \mu&=\langle s\rangle,& L^2&=6\mu,\\
+ x&=1-\frac{5\langle a^2+b^2\rangle}{18\mu^2},&
+ y&=\frac{5\langle ab\rangle}{3\mu^2}-1 .
+ \end{aligned}
+$$
+
+Use weights $1$ and $s$ in turn. Let $m_0,m_1$ be the two vector means of $\Phi$ and $V_0,V_1$ the corresponding mean squared deviations, summed over both fields. Divide each weighted sum by its own mass. Keep the variances in their original units.
+
+**One pass suffices.** For duration $\tau\to0$ and a smooth common centre,
+
+$$
+ \begin{aligned}
+ E(u,u)&=\frac{60}{L^2}(15x-3y-V_1)+o(1),\\
+ \lambda&=\frac{90}{L^2}(3x-2y+V_1-V_0)+o(1),\\
+ (\Box_g\Phi_0,\Box_g\Phi_{15})&=\frac{240}{L^2}(m_1-m_0)+o(1).
+ \end{aligned}
+$$
+
+These formulas do not use the event graph, the field at the centre or an independently supplied tip separation. On the reduced family of §07.53, $60(15x-3y-V_1)/L^2$ tends to $C e^{2\Sigma}$. Its negative is the limiting temporal density $d$ in §07.54. The zero test concerns this **ratio**. The numerator alone tends to zero even on the extra branch. A fixed common change of squared time unit rescales the three estimates together. Different units on the two arms spoil the test.
+
+### Where the constants come from
+
+Use the same $(+---)$ convention as in §07.54. Work in normal coordinates at the past tip, rescaled by $\tau$. The future tip is $(1,0)$ and $X=(t,\mathbf z)$, $r=|\mathbf z|$. Put $A=t^2-r^2$, $B=(1-t)^2-r^2$ and $U=\operatorname{Ric}(u,u)$. For orientation see the [small diamond expansion](https://arxiv.org/pdf/hep-th/0703098#page=3) and [the coordinate expansion of the world function, §III](https://arxiv.org/pdf/1204.0794#page=7). The following moments weight individual events.
+
+With the curvature at the past tip we have
+
+$$
+ \begin{aligned}
+ a/\tau^2&=A,&
+ b/\tau^2&=B-\tfrac{\tau^2}{3}R_{i0j0}z^iz^j+O(\tau^3),\\
+ dV/\tau^4&=\left(1-\tfrac{\tau^2}{6}\operatorname{Ric}(X,X)+O(\tau^3)\right)d^4X .
+ \end{aligned}
+$$
+
+The radial geodesic from the past tip is straight. For the other segment insert the normal metric expansion on the straight line to the future tip. The quadratic curvature term is constant there by antisymmetry. Deflecting the segment by $O(\tau^2)$ in the rescaled coordinates changes its energy only at higher order. In an angular average $R_{i0j0}z^iz^j$ gives $-Ur^2/3$.
+
+For a flat average $[\,\cdot\,]$ over $r<\min(t,1-t)$ use $96r^2\,dr\,dt$. In the table $T=[ft^2]/[f]$, $D=[fr^2]/(3[f])$. The last column is the additional coefficient of $U\tau^2$ in the integral divided by $[f]$.
+
+| Flat weight $f$ | $[f]$ | $T$ | $D$ | Boundary or clock |
+|---|---:|---:|---:|---:|
+| $1$ | $1$ | $4/15$ | $1/30$ | $1/12$ |
+| $A$ | $1/6$ | $3/8$ | $1/40$ | $1/10$ |
+| $A^2$ | $1/20$ | $16/35$ | $2/105$ | $1/9$ |
+| $AB$ | $1/60$ | $37/140$ | $3/140$ | $1/12$ |
+
+For $f=A^k$, the future cone moves radially by $\tau^2 U(1-t)/18$ on average. Its contribution is
+
+$$
+ \frac{16}{3[f]}\int_{1/2}^{1}(1-t)^3(2t-1)^k\,dt .
+$$
+
+Moving the intersection of the two cones gives no first variation because the two radii agree there. For $AB$ the integrand vanishes on the cone. The change inside gives $[Ar^2]/(9[AB])$ instead. The volume element adds $(DR-(T+D)U)/6$ in each row. Divide by the volume, subtracting $R/180+U/30$ from the relative coefficient. Reversing the two tips gives the same second-order coefficients. Transporting the curvature to the centre costs $O(\tau^3)$ in these equations.
+
+$$
+ \begin{aligned}
+ 6\mu/\tau^2 &=1-\tau^2 R/720+O(\tau^3),\\
+ 10\langle a^2+b^2\rangle/\tau^4 &=1-\tau^2(R/420+U/630)+O(\tau^3),\\
+ 60\langle ab\rangle/\tau^4 &=1+\tau^2(-R/504+U/420)+O(\tau^3).
+ \end{aligned}
+$$
+
+Thus $2520x/L^2\to4U-R$ and $1260y/L^2\to R+3U$. At the midpoint, the flat time and single spatial second moments are $(1/60,1/30)$ for the ordinary average and $(1/40,1/40)$ for the $s$ average. In midpoint normal coordinates the metric, cone and dimensionless weights first change at order $\tau^2$. Normalization cancels the constant field and reflection kills the flat linear term. Subtracting the two Taylor means leaves $\tau^2\Box_g\Phi/240+O(\tau^3)$. For $J=\sum_a d\Phi_a\otimes d\Phi_a$,
+
+$$
+ L^2J_{uu}=80V_1-60V_0+O(\tau^3),\qquad
+ L^2\operatorname{tr}_g J=120(V_1-V_0)+O(\tau^3).
+$$
+
+In particular the matter energy uses only $V_1$. Substitution into $E=G-3(J-g\,\operatorname{tr}_gJ/2)$ proves all three formulas. The nine directions of §07.54 still recover the tensor.
+
+### Comparing one issued record with its price
+
+If the actual durations are unavailable, the regular lift itself gives a **geometric prediction**. This comparison checks whether the price and the indicated metric give the same source. It cannot establish how physical influences travel between events.
+
+Use the four [issued columns and both scales](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77б-что-именно-записано-у-четырёх-предъявителей) on the same mesh as the price. Form $g_h=e_h^t\eta e_h$, $\Phi_{a,h}=\log\ell_{a,h}$ and give each cell weight $h^4|\det e_h|$. Equivalently, if the four displacements of (Ск21) are available, division by $h$ gives the columns up to $O(h)$ since the bounded linear transports differ from identity by $O(h)$. Do not assign one cell to every encoding of a name.
+
+Suppose the fields converge uniformly to a regular $C^3$ centre with error $O(h)$ on a fixed interior patch. Around the price reading $c$ choose tips $c\pm\rho u/2$ in a time-oriented chart with timelike time covector. Here $u$ is unit timelike at $c$. The geodesic midpoint differs from $c$ by $O(\rho^2)$ and $\tau/\rho\to1$. For a segment from $z$ to $z+d$ let $m=z+d/2$ and $A=\Gamma_c(d,d)$, with the Levi-Civita coefficients of the smooth metric. For $|d|=O(\rho)$ use the signed squared interval
+
+$$
+ \mathcal S(z,z+d)=
+  \tfrac16(g_z+4g_m+g_{z+d})(d,d)-\tfrac1{12}g_c(A,A).
+$$
+
+To see the correction, parametrize the straight segment by $m+td$, $|t|\le1/2$. Simpson integration of its metric energy has error $O(\rho^5)$. The geodesic equation with fixed endpoints adds $\delta(t)=A(1/4-t^2)/2+O(\rho^3)$ in $C^1$. Integrating by parts, the first change in energy is $-2\int g_c(A,\delta)=-g_c(A,A)/6+O(\rho^5)$. The velocity square adds $g_c(A,A)/12+O(\rho^5)$. The sum gives the stated formula even close to a null direction.
+
+Take the nearest available metric values and estimate the first derivatives at $c$ by centred differences over distance $\rho$. The error in $\Gamma_c$ is $O(\rho^2+h/\rho)$. The resulting squared intervals have absolute errors $O(\rho^5+h\rho^2)$. In a box containing the diamond, keep the cells between the tip times with both squared intervals positive.
+
+After rescaling by $\rho$ the uncertain part of a cone has relative volume $O(\rho^3+h)$. Indeed at fixed time the squared interval has radial derivative of order $r$ near the cone, while the volume factor is $r^2$. Equivalently one can integrate a strip of width $O(\rho^3+h)$ in $r^2$ in normal coordinates at its tip. Grid cells straddling the boundary contribute $O(h/\rho)$ more. The same bound controls ordinary quadrature of the smooth scaled moments. Their limiting denominators are nonzero. After division by $L^2$ the total error in the three estimates is
+
+$$
+                  O(\rho+h/\rho^3).
+$$
+
+For example $\rho=h^{1/4}$ suffices. This reasoning uses no field equation. On the regular stationary internal section, [§03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) independently gives the signed temporal density $-E(u,u)$ in the aligned frame and the scalar densities $3\Box_g\Phi_a/\ell_a$ per unit volume. Compare each sign before averaging and include the measured gain. On the extra branch the clock estimate stays away from zero while the old tolerance $9/(8\sqrt n)$ vanishes. An error tending to zero suffices to exclude any fixed nonzero limit. Certifying acceptance at a particular finite resolution would need a quantitative error smaller than the available margin.
+
+In [the joint calculation](../05_EXPERIMENTS/CausalIntervals/check_clocks.py) the homogeneous profiles allow radial integration. One route reads interpolated columns and fields on the issued grid. In this test the values are rounded to $h^6$, so even a centred difference over one mesh step suffices. The other solves the geodesic boundary problem in conformal time. At $\rho=1/256$ on the extra branch, the two energy readings are $0.93750259$ and $0.93750161$. The signed temporal price gives $0.93750000$ after changing sign. Omitting the bending term gives $-2.64844$. Dropping the metric volume in the proper time chart gives $-17.62502$. The [code and data format](../05_EXPERIMENTS/CausalIntervals/README.md) distinguish the two clock readings from the order measurement.
+
 ## Sources for the historical notation
 
 The following labels locate earlier derivations and proposals. The hypotheses in the text control their use.
