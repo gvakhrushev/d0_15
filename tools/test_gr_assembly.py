@@ -601,6 +601,31 @@ class AssemblyTests(unittest.TestCase):
         self.contract["task_bindings"][TASK]["reopens"] = {"attempt": "dead", "delta": "The fixed old hypothesis is replaced by this independently justified new one."}
         self.assertTrue(gr.launch_check(self.model(), TASK, [])["allowed"])
 
+    def test_reopening_two_obstructions_requires_both_deltas_and_a_new_question(self):
+        self.add_result(outcome="negative")
+        binding = self.contract["task_bindings"][TASK]
+        for name, assumptions in (("first", []), ("second", ["Fixed clock"])):
+            question = {"statement": binding["statement"], "assumes": assumptions}
+            attempt = {"id": name, "result": "r", "interface": "native", "work_key": "question-a",
+                       "scope": name, "reopen_when": "New input", "question": question,
+                       "question_digest": gr.work_digest(self.model(), {**binding, **question}),
+                       "review": {"state": "proposed"}}
+            self.intake["attempts"].append(attempt)
+            self.sign_attempt(attempt)
+        first = {"attempt": "first", "delta": "Compare the two signed probes"}
+        second = {"attempt": "second", "delta": "Compare two deadlines on the same record"}
+        binding["reopens"] = [first, second]
+        for unchanged in ([], ["Fixed clock"]):
+            binding["assumes"] = unchanged
+            self.assertIn("scoped no-go", " ".join(gr.launch_check(self.model(), TASK, [])["reasons"]))
+        binding["assumes"] = ["Signed probes", "Two deadlines"]
+        for invalid in (first, [second], [first, first, second], [first, {**second, "delta": " "}],
+                        [first, None], [first, {**second, "delta": 1}]):
+            binding["reopens"] = invalid
+            self.assertFalse(gr.launch_check(self.model(), TASK, [])["allowed"])
+        binding["reopens"] = [second, first]
+        self.assertTrue(gr.launch_check(self.model(), TASK, [])["allowed"])
+
     def test_acceptance_is_invalidated_by_interface_or_statement_change(self):
         self.add_result()
         self.sign(self.add_app())

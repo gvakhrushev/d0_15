@@ -643,6 +643,11 @@ The intake template supplies the readable scientific question and its digest;
 include both in an attempt. A reviewed obstruction applies to that frozen
 question. Use `application-digest ATTEMPT-ID` to obtain its acceptance marker.
 
+If several accepted attempts share a work key and interface, use a list of
+`{attempt, delta}` entries in `reopens`. Explain the changed input for each
+obstruction once. A single object still works for one attempt. No explanation
+reopens an unchanged question.
+
 ```bash
 python3 tools/gr_assembly.py impact --base origin/main --ref HEAD
 ```

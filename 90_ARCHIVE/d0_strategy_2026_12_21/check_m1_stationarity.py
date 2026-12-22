@@ -1238,6 +1238,247 @@ def comparison_unit(c, markers):
             assert ratio == Q(3,16)*det and wide == 2*sheet
 
 
+def nested_clock(c, markers):
+    """First receipts in P, then selected old receipts in Pi <= P.
+    The old paid exchange is read at the very next occupied root.
+    Test both price terms on the original clock as well as its extension.
+    """
+    from scipy import sparse as sp
+
+    v = revised_clock(c, markers, "23886b1b47c1e0538ec447f7ddd5b29169397805",
+                      "e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112")
+    p,s,z = v.p,math.sqrt(v.p),v.z
+    one,swap = np.arange(4),np.array([0,2,1,3])
+
+    def err(A):
+        return np.max(np.abs(A.data),initial=0.)
+
+    def close(a,b):
+        assert np.max(abs(a-b),initial=0.)<2.e-11
+
+    def inner(a,b):
+        return float(np.einsum("i,i->",a,b))
+
+    def j(x):
+        return -np.log1p(-z*x)
+
+    def same_matrix(M):
+        M = M.tocsr()
+        M.sort_indices()
+        return (M.shape,*(sha256(x).digest() for x in (M.data,M.indices,M.indptr)))
+
+    def paid(clock):
+        P = clock["P"]
+        size = P.shape[0]
+        Q = sp.eye(size,format="csr")-P
+        tail = clock["R"]@clock["g"]
+        U = sp.hstack((clock["S"],tail),format="csr")
+        U0 = sp.hstack((clock["bare"],tail),format="csr")
+        # Common p^2 in amplitude for A and BA. On BB charge p first
+        # and p on the next transmission. No change to the R columns.
+        S = clock["S"].tocsr()
+        assert S.indptr[2]==0 and np.all(np.diff(S.indptr)[2:]==1)
+        h = np.ones(size)
+        h[2:5] = [p*p,p*p,p]
+        h[np.flatnonzero(S.indices==4)+2] = p
+        E0 = sp.diags(h-1)@S
+        E = sp.hstack((E0,sp.csr_matrix(tail.shape)),format="csr")
+        T = U+E
+        G = clock["gauge"]
+        assert err(G@E-E)+err(E@G-E)<1.e-12
+        assert err(T@G-G@(U0+E))<1.e-12
+        # The heat uses T* T, including the cross with the last input.
+        cross = U.T@E
+        assert err(cross[-tail.shape[1]:,:])>.0001
+        change = cross+cross.T+E.T@E-E-E.T
+        assert err(change-G@change@G.T)<1.e-12
+        tiny = E[:12,:5].toarray()
+        assert E[:12,:5].nnz==E.nnz
+        norm = np.linalg.norm(tiny,ord=2)
+        assert np.array_equal(np.unique(E.indices),[0,1,4])
+        J = [0,1,4]
+        block = change[J,:][:,J].toarray()
+        cols = change[:,J]
+        outside = (cols.T@cols).toarray()-np.einsum("ki,kj->ij",block,block)
+        lam,V = np.linalg.eigh(outside)
+        assert lam.min()>-1.e-12
+        Y = np.sqrt(lam.clip(min=0))[:,None]*V.T
+        small = np.block([[block,Y.T],[Y,np.zeros_like(Y)]])
+        assert np.max(abs(np.linalg.eigvalsh(small)))<4*norm+norm**2
+        # The first column from B overlaps a unit terminal image,
+        # though each open transmission contracts separately.
+        assert err((T[:,1].T@T[:,-tail.shape[1]:]))>.0001
+        assert np.max(T.multiply(T).sum(axis=0))<=1+1.e-12
+        D = Q@T@P
+        gram = D@D.T
+        vals = gram.diagonal()
+        assert err(gram-sp.diags(vals))<1.e-12
+        nominal = Q@U@P
+        diag = (nominal@nominal.T).diagonal()
+        assert np.array_equal(np.flatnonzero(abs(vals-diag)>1.e-12),[4])
+        close(vals[4],p+p**4)
+        close(33*(j(vals)-j(diag)).sum(),33*(j(p+p**4)-j(1)))
+        return T,D,33*j(vals).sum(),same_matrix(U0+E)
+
+    def check(turn,cmd):
+        old = v.complete_birth([one,cmd],turn)
+        new = v.complete_birth([one,one],0,old,(11,[one,swap],1))
+        T,D,bill,base = paid(old)
+        U,H,extended,extended_base = paid(new)
+        n,N = old["size"],new["size"]
+        g,R = old["g"],old["R"]
+        d,m = g.shape[0],new["g"].shape[0]
+        S = new["S"].tocsr()
+        real = np.arange(n,n+d)
+        # The old exchange is a real row block of the continuation.
+        assert err(S[n:n+d,n-d:n]-g)==0
+        assert err(S[:n,:n-d]-old["S"])==0
+        active = new["P"].diagonal().astype(bool)
+        assert active[real].all() and active[N-m:].all()
+        parent = np.r_[0,1,S.indices]
+        ancestors = [real]
+        for _ in range(old["ticks"]):
+            ancestors.append(parent[ancestors[-1]])
+        route = np.stack(ancestors[::-1])
+        assert np.array_equal(route[0],np.r_[0,np.ones(d-1)])
+        assert np.array_equal(np.unique(route[1]),[2,3,4])
+        b = next(j for j in range(1,len(route)) if active[route[j]].all())
+        assert 1<b<len(route)-1 and len(np.unique(route[b]))==d
+        BA,BB = route[1]==3,route[1]==4
+        folded = (R.getrow(3)@g).toarray().ravel()
+        cols = route[-2,BB]-(n-d)
+        defect = inner(folded[cols],folded[cols])
+        assert np.all(folded[cols]!=0)
+        close(defect,p**4)
+        # The terminal rotation is not a second chronological handoff.
+        assert np.all(real!=3)
+        A = route[b,0]
+        # Marks are on real active slots. No duplicate of a stage in H.
+        full = active.copy()
+        full[2:n] = False
+        start = full.copy()
+        start[route[b]] = True
+        mixed = full.copy()
+        mixed[A] = True
+        both = full.copy()
+        both[[2,3]] = True
+        assert all(np.all(active[mask]) for mask in (start,mixed,both))
+        # Stop the source at D upon first exposure, or first at P then
+        # group successive P contacts. Causal paths cannot reach the
+        # passive tail of the new clock from the two initial columns.
+        a = np.array([s,p])
+        def probe(mask,step):
+            mat = step[:n+d,:n+d].tocsr()
+            x = np.zeros(n+d)
+            x[:2] = a
+            end = mask[:n+d]
+            P = active[:n+d]
+            def next_hit(y,mark):
+                r = np.zeros_like(y)
+                for _ in range(old["ticks"]):
+                    y = mat@y
+                    r[mark] += y[mark]
+                    y[mark] = 0
+                    if not np.any(y):
+                        break
+                assert not np.any(y)
+                return r
+            direct = next_hit(x,end)
+            grouped = np.zeros_like(x)
+            for _ in range(old["ticks"]):
+                x = next_hit(x,P)
+                grouped[end] += x[end]
+                x[end] = 0
+                if not np.any(x):
+                    break
+            assert not np.any(x)
+            close(grouped,direct)
+            return direct**2
+
+        raw = probe(full,U)
+        assert np.array_equal(np.flatnonzero(raw),real)
+        mu = raw[real]/raw.sum()
+        close(raw.sum(),p**4)
+        close(mu[0],p)
+        close(mu[BA].sum(),p**3)
+        close(mu[BB].sum(),p**4)
+        first = probe(start,U)
+        close(first[route[b]],raw[real])
+        held = probe(mixed,U)
+        close(held[A],first[A])
+        close(held[real[1:]],raw[real[1:]])
+        close(held[A]/held.sum(),p)
+        released = probe(both,U)
+        close(released.sum(),p**4)
+        close(released[3]/released.sum(),p**3)
+        close(released[real[BB]].sum()/released.sum(),p**4)
+        # One additional unit at the last actual handoff, before R.
+        # Ordinary checks are unchanged. Only the direct mixed answer
+        # sees it. Reweighting every date separately misses this defect.
+        rate = np.ones(N)
+        rate[n-d:n] = p
+        debit = U@sp.diags(rate)
+        end = probe(full,debit)
+        mid = probe(mixed,debit)
+        close(probe(start,debit),first)
+        close(end[real]/end.sum(),mu)
+        excess = mid[A]/mid.sum()
+        close(excess,p/(p+(1-p)*p*p))
+        assert excess>p
+        # Time-local, normalized data can assign p to this very answer.
+        close(first[A]/first.sum()+end[real[1:]].sum()/end.sum(),1.)
+        # The two other one-sided conditions also matter. With A
+        # attenuated only in the prefix and B only at the old g, the
+        # mixed and final checks pass but the first check fails.
+        rate[0] = p
+        rate[n-d] = 1.
+        bad = U@sp.diags(rate)
+        r,t,q = (probe(mask,bad) for mask in (start,full,mixed))
+        close(q[A]/q.sum(),p)
+        close(t[real]/t.sum(),mu)
+        assert r[A]/r.sum()<p
+        # Remove the end check. A fee only on A at g is invisible.
+        rate[:] = 1.
+        rate[n-d] = p
+        bad = U@sp.diags(rate)
+        close(probe(mixed,bad),held)
+        close(probe(start,bad),first)
+        assert abs(probe(full,bad).sum()-raw.sum())>.01
+        # Actual old stage embeddings with g present once. The new
+        # suffix has four letters per list. Build J from the literal
+        # roots by traversing the eight successive birth stages.
+        V = sp.eye(N,d,k=-n,format="csr")
+        for _ in range(new["ticks"]-old["ticks"]-1):
+            V = S@V[:S.shape[1]]
+        assert V[:-m].nnz==0 and V.nnz==m
+        last = V[-m:]@g
+        W = sp.eye(N,n,format="csr")
+        lift = sp.block_diag((sp.eye(N-m,n-d,format="csr"),last),format="csr")
+        assert err(lift.T@lift-sp.eye(n))<1.e-11
+        assert err(U@lift-W@T)+err(U.T@W-lift@T.T)<1.e-11
+        assert err(H@lift-lift@D)+err(H.T@lift-lift@D.T)<1.e-11
+        assert err(H.T@(H@lift)-lift@(D.T@D))<1.e-11
+        # Pi is NOT the active cut of the medium.
+        observ = sp.diags(mixed.astype(float))
+        wrong = (sp.eye(N)-observ)@U@observ
+        assert err(wrong-H)>.1
+        # Each open step contracts by columns with disjoint support.
+        # The closing block is isometric, so ||U||^2 <= 2 and
+        # z Tr F <= Tr j(F) <= z Tr F / (1-2z) on either cut.
+        traces = sorted(float(mat.multiply(mat).sum()) for mat in (wrong,H))
+        assert traces[1]>traces[0]/(1-2*z)+10
+        print("Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee",
+              n,N,b,d,*(round(float(x),12) for x in (defect,p,excess)),flush=True)
+        return bill,extended,base,extended_base
+
+    lo,hi = check(0,one),check(1,swap)
+    assert lo[2:]==hi[2:]
+    close(hi[0]-lo[0],132*j(1))
+    close(hi[1]-lo[1],132*j(1))
+    print("Nested: first archive shift and same full price differences",
+          *(round(float(x),13) for x in (33*(j(p+p**4)-j(1)),hi[0]-lo[0],hi[1]-lo[1])),flush=True)
+
+
 def first_wait(c, markers):
     """One stopped binary probe on the paid input, with the actual
     first two birth places and the full old g (not the passive R)."""
@@ -2420,6 +2661,7 @@ if __name__ == "__main__":
         association(dial, markers)
         receipt_calibration(owner, markers)
         first_wait(owner, markers)
+        nested_clock(owner, markers)
         smooth_saddle(dial, markers)
         comparison_unit(owner, markers)
         archive_overlap(owner, markers)

@@ -807,12 +807,14 @@ $$
 [Журнал](selection_results.txt) содержит версии, результаты обоих порядков и аксиомы Lean. Выполнить команды §9 для основного расчёта. Для отдельной проверки применения `paid_interval` из корня репозитория с готовым кэшем Mathlib
 
 ```sh
-src="$PWD/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18"
 proof="$PWD/90_ARCHIVE/d0_paid_existence_2026_12_21/Receipt.lean"
-out=$(mktemp -d)
 (
-  cd 03_FORMALIZATION || exit 1
-  lake env lean --root="$src" -o "$out/D0GRExecution.olean" "$src/D0GRExecution.lean" || exit 1
+  set -e
+  out=$(mktemp -d)
+  trap 'rm -f "$out"/D0GRExecution.* && rmdir "$out"' EXIT
+  python3 -B "$(dirname "$proof")/clock_sources.py" --lean > "$out/D0GRExecution.lean"
+  cd 03_FORMALIZATION
+  lake env lean --root="$out" -DwarningAsError=true -o "$out/D0GRExecution.olean" "$out/D0GRExecution.lean"
   lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH" && lean -DwarningAsError=true "$2"' sh "$out" "$proof"
 )
 ```

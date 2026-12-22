@@ -25,13 +25,17 @@ def imports():
     return files
 
 
+def archived(rev, name):
+    # Read only the requested member. Never unpack over the live sources.
+    with tarfile.open(HERE / "clocks_334.tar.xz", "r:xz") as snapshots:
+        return snapshots.extractfile(f"{rev}/{name}").read()
+
+
 def clock(rev, expected):
     if rev == OLD:
         data = (HERE / "clock_a1242e63.py").read_bytes()
     elif rev in (PAIR, BIT, RECEIPT):
-        # Read just the named member. Never unpack onto the live source.
-        with tarfile.open(HERE / "clocks_334.tar.xz", "r:xz") as snapshots:
-            data = snapshots.extractfile(f"{rev}/check_gr_execution.py").read()
+        data = archived(rev, "check_gr_execution.py")
     else:
         raise KeyError(rev)
     if sha256(data).hexdigest() != expected:
@@ -54,3 +58,15 @@ def stage(dest, rev, expected, filename="check_gr_execution.py"):
     target.parent.mkdir(exist_ok=True)
     target.write_bytes(clock(rev, expected))
     return target
+
+
+
+if __name__ == "__main__":
+    import sys
+
+    if sys.argv[1:] != ["--lean"]:
+        raise SystemExit("usage: python3 -B clock_sources.py --lean > D0GRExecution.lean")
+    proof = archived(RECEIPT, "D0GRExecution.lean")
+    if sha256(proof).hexdigest() != "1b8894328417b07f2cb236f7a6282d731c51846cd0bfc0b9329fa3f9d740006a":
+        raise RuntimeError("Unexpected Lean source for #334 at " + RECEIPT)
+    sys.stdout.buffer.write(proof)
