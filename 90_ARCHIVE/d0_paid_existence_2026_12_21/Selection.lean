@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.Combinatorics.SetFamily.LYM
 
 /-! Finite estimates for a law on actually issued settings. No price,
     Euler equation, or independence across releases is assumed in the
@@ -176,6 +177,191 @@ theorem two_failures {d f ep em r : ℝ} (hd : 0 < d)
     nlinarith
   exact abs_le.mpr ⟨by linarith [(abs_le.mp hm).1], by linarith [(abs_le.mp hp).1]⟩
 
+-- Each release uses a fresh finite question. Even pointwise settling
+-- after ONE finite prefix forces a uniform answer on all later choices.
+theorem fresh (U : ℕ → Type) (read : ∀ n, U n → Bool)
+    (equal : ∀ n, U n) (he : ∀ n, read n (equal n) = false)
+    (old : ∀ n, U n) (k : ℕ)
+    (settles : ∀ w : ∀ n, U n, (∀ n < k, w n = old n) →
+      ∃ b N, ∀ n ≥ N, read n (w n) = b) :
+    ∃ N, ∀ n ≥ N, ∀ u, read n u = false := by
+  classical
+  by_contra! bad
+  have often : ∀ N, ∃ n > N, ∃ u, read n u ≠ false := by
+    intro N
+    obtain ⟨n, hn, u, hu⟩ := bad (N+1)
+    exact ⟨n, hn, u, by simp [hu]⟩
+  obtain ⟨f, hf, good⟩ := Nat.exists_strictMono_subsequence often
+  let use (n : ℕ) := ∃ i, f (2*i) = n
+  have hit (n : ℕ) (h : use n) : ∃ u, read n u ≠ false := by
+    obtain ⟨i, rfl⟩ := h
+    exact good _
+  let w (n : ℕ) := if n < k then old n else
+    if h : use n then (hit n h).choose else equal n
+  obtain ⟨b, N, limit⟩ := settles w (by intro n hn; simp [w, hn])
+  let j := k + N
+  have even : 2*j ≤ f (2*j) := hf.id_le _
+  have odd : 2*j+1 ≤ f (2*j+1) := hf.id_le _
+  have yes : use (f (2*j)) := ⟨j, rfl⟩
+  have no : ¬use (f (2*j+1)) := by
+    rintro ⟨i, hi⟩
+    have := hf.injective hi
+    omega
+  have lo : k ≤ j := Nat.le_add_right _ _
+  have hi : N ≤ j := Nat.le_add_left _ _
+  have h₀ := limit (f (2*j+1)) (by omega)
+  have h₁ := limit (f (2*j)) (by omega)
+  rw [show w (f (2*j+1)) = equal _ by
+        simp only [w, if_neg (show ¬ f (2*j+1) < k by omega), dif_neg no],
+      he] at h₀
+  rw [← h₀] at h₁
+  unfold w at h₁
+  rw [if_neg (show ¬ f (2*j) < k by omega), dif_pos yes] at h₁
+  exact (hit _ yes).choose_spec h₁
+
+-- The target here is just distinguishability of two old messages.
+theorem survives (U : ℕ → Type) (distinguishes : ∀ n, U n → Prop)
+    (old : ∀ n, U n) (k : ℕ)
+    (seen : ∀ w : ∀ n, U n, (∀ n < k, w n = old n) →
+      ∃ N, ∀ n ≥ N, distinguishes n (w n)) :
+    ∃ N, ∀ n ≥ N, ∀ u, distinguishes n u := by
+  classical
+  by_contra! bad
+  let w (n : ℕ) := if n < k then old n else
+    if h : ∃ u, ¬distinguishes n u then h.choose else old n
+  obtain ⟨N, limit⟩ := seen w (by intro n hn; simp [w, hn])
+  obtain ⟨n, hn, failed⟩ := bad (k+N)
+  have h := limit n (by omega)
+  unfold w at h
+  rw [if_neg (show ¬ n < k by omega), dif_pos failed] at h
+  exact failed.choose_spec h
+
+-- One monotone anonymous question. The smaller standard is refused
+-- even on the high count, the larger accepted even on the low count.
+theorem readout_span (accept : ℤ → Prop)
+    (more : ∀ x y, x ≤ y → accept x → accept y)
+    {small large high low : ℤ}
+    (reject : ¬accept (high + small)) (grant : accept (low + large)) :
+    high - low < large - small := by
+  by_contra! h
+  exact reject (more _ _ (by omega) grant)
+
+-- The same reader at a lifted solution recovers both messages.
+theorem midpoint {small large v w : ℤ} (h : 2*|v-w| < large-small) :
+    2*(v+small) < 2*w+large+small ∧ 2*w+large+small ≤ 2*(v+large) := by
+  have := le_abs_self (v-w)
+  have := neg_le_abs (v-w)
+  omega
+
+-- L different side messages for m+1 successive reversals. Even a
+-- non-monotone encoding identifies two settings at distance floor(m/L).
+theorem repeated_label (m L : ℕ) (tag : ℕ → Fin L) :
+    ∃ i j : ℕ, i + m / L ≤ j ∧ j ≤ m ∧ tag i = tag j := by
+  let d := m / L
+  obtain ⟨p, q, hne, same⟩ := Fintype.exists_ne_map_eq_of_card_lt
+    (fun k : Fin (L+1) => tag (k.val*d)) (by simp)
+  have step (i j : Fin (L+1)) (h : i < j) :
+      i.val*d + d ≤ j.val*d ∧ j.val*d ≤ m := by
+    constructor
+    · rw [← Nat.succ_mul]
+      exact Nat.mul_le_mul_right d h
+    · exact (Nat.mul_le_mul_right d (Nat.le_of_lt_succ j.isLt)).trans
+        (Nat.mul_div_le m L)
+  rcases lt_or_gt_of_ne hne with h|h
+  · exact ⟨_, _, (step p q h).1, (step p q h).2, same⟩
+  · exact ⟨_, _, (step q p h).1, (step q p h).2, same.symm⟩
+
+-- A tag computed from the record, independent of the extra message.
+-- The floor argument works for negative changes to the count too.
+theorem correction_tag {v w small large : ℤ} (h : small < large) :
+    let b := large-small
+    let z := (v-w) / b
+    v + small < w + small + (z+1)*b ∧ w + small + (z+1)*b ≤ v + large := by
+  let b := large-small
+  have hb : 0 < b := sub_pos.mpr h
+  have r := Int.emod_add_mul_ediv (v-w) b
+  have lo := Int.emod_nonneg (v-w) hb.ne'
+  have hi := Int.emod_lt_of_pos (v-w) hb
+  change v + small < w + small + ((v-w)/b+1)*b ∧
+    w + small + ((v-w)/b+1)*b ≤ v + large
+  rw [add_mul, one_mul, mul_comm _ b]
+  omega
+
+-- The two opposite settings bound the sum of absolute values,
+-- before averaging over subsets of addresses. B = 1 for one standard.
+theorem block_sum {a ep em r B : ℝ} (hp : |ep| ≤ r) (hm : |em| ≤ r)
+    (refusal : (16/3)*a + ep - (-(16/3)*a + em) < B) :
+    a < 3/32 * (B+2*r) := by
+  linarith [(abs_le.mp hp).1, (abs_le.mp hm).2]
+
+-- Two runs of the same unmodified injection comparison. Swapping the
+-- standards can change its one bit only on this half-open interval.
+theorem swapped {v w k₀ k₁ : ℤ} (hk : k₁ < k₀) :
+    ((if w + k₁ ≤ v + k₀ then (1 : ℤ) else 0) -
+      (if w + k₀ ≤ v + k₁ then (1 : ℤ) else 0)) =
+    if -(k₀-k₁) ≤ v-w ∧ v-w < k₀-k₁ then 1 else 0 := by
+  split_ifs <;> omega
+
+-- A nonlinear integer counter is allowed. If nested sets of signs are
+-- separated, a single bin contains at most one middle layer's worth.
+theorem window_count {r : ℕ} (v : Finset (Fin r) → ℝ)
+    (a d : ℝ) (hd : 0 < d) (L : ℕ) (S : Finset (Finset (Fin r)))
+    (inside : ∀ x ∈ S, a ≤ v x ∧ v x < a + L * d)
+    (gap : ∀ x y : Finset (Fin r), x ⊆ y → x ≠ y → v x + d ≤ v y) :
+    S.card ≤ L * r.choose (r / 2) := by
+  let bin (x : Finset (Fin r)) := ⌊(v x - a) / d⌋₊
+  have hbin : Set.MapsTo bin ↑S ↑(range L) := by
+    intro x hx
+    obtain ⟨lo, hi⟩ := inside x hx
+    exact mem_range.mpr ((Nat.floor_lt (div_nonneg (sub_nonneg.mpr lo) hd.le)).mpr
+      ((div_lt_iff₀ hd).mpr (by linarith)))
+  rw [card_eq_sum_card_fiberwise hbin]
+  calc
+    _ ≤ ∑ _j ∈ range L, r.choose (r / 2) := by
+      refine sum_le_sum fun j _ => ?_
+      have ant : IsAntichain (· ⊆ ·)
+          (SetLike.coe (S.filter (fun x => bin x = j))) := by
+        intro x hx y hy hne hsub
+        obtain ⟨xs, bx⟩ := mem_filter.mp hx
+        obtain ⟨_, by'⟩ := mem_filter.mp hy
+        have h₁ : (v y - a) / d < (bin y : ℝ) + 1 := Nat.lt_floor_add_one _
+        have h₂ : (bin x : ℝ) ≤ (v x - a) / d :=
+          Nat.floor_le (div_nonneg (sub_nonneg.mpr (inside x xs).1) hd.le)
+        rw [by'] at h₁
+        rw [bx] at h₂
+        linarith [(div_lt_iff₀ hd).mp h₁, (le_div_iff₀ hd).mp h₂, gap x y hsub hne]
+      simpa only [Fintype.card_fin] using ant.sperner
+    _ = _ := by simp
+
+-- Bound for the middle layer of even dimension, in squared form.
+theorem middle_square (j : ℕ) :
+    ((j : ℝ) + 1) * (j.centralBinom : ℝ)^2 ≤ (4^j : ℝ)^2 := by
+  induction j with
+  | zero => norm_num [Nat.centralBinom]
+  | succ j ih =>
+    have h : ((j : ℝ)+1) * ((j+1).centralBinom : ℝ) =
+        2 * (2*(j : ℝ)+1) * (j.centralBinom : ℝ) := by
+      exact_mod_cast Nat.succ_mul_centralBinom_succ j
+    rw [Nat.cast_succ, pow_succ]
+    apply le_of_mul_le_mul_left _ (show 0 < ((j : ℝ)+1)^2 by positivity)
+    calc
+      _ = ((j : ℝ)+1+1) * (((j : ℝ)+1) * ((j+1).centralBinom : ℝ))^2 := by ring
+      _ ≤ 16 * ((j : ℝ)+1)^2 * (((j : ℝ)+1) * (j.centralBinom : ℝ)^2) := by
+        rw [h]
+        linarith only [show 0 ≤ (12 * (j : ℝ) + 8) * (j.centralBinom : ℝ)^2 by positivity]
+      _ ≤ 16 * ((j : ℝ)+1)^2 * (4^j : ℝ)^2 := by gcongr
+      _ = _ := by ring
+
+#print axioms fresh
+#print axioms survives
+#print axioms readout_span
+#print axioms midpoint
+#print axioms repeated_label
+#print axioms correction_tag
+#print axioms block_sum
+#print axioms swapped
+#print axioms window_count
+#print axioms middle_square
 #print axioms changes_bound
 #print axioms terminal
 #print axioms two_failures
