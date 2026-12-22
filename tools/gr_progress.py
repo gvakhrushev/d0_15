@@ -10,6 +10,9 @@ import re
 import gr_finish as finish
 import gr_firewall as guard
 
+SOURCES = guard.RESEARCH + "sources/"
+PILOT = SOURCES + "d0_two_agent_pilot_2026-11-13/"
+
 
 def required_inputs(model):
     """One proof method needs a union. Alternatives require only their intersection."""
@@ -86,24 +89,34 @@ def compare(root, base, ref="HEAD", *, cached=False, task=None):
 def research_path(path):
     if finish.protects(path) or path.startswith((
             guard.SOURCES, *finish.SATELLITES, "03_FORMALIZATION/D0/Gravity/",
+            PILOT + "direct/", PILOT + "open/", SOURCES + "d0_native_execution_domain_2026-10-24/",
             "02_REGISTRY/gr_assembly/reviews/", "02_REGISTRY/gr_assembly/sources/")):
         return True
     # Include new GR research notes, archives, proof sources and certificates,
     # even under another branch or an administrative PR title.
     if path.startswith((guard.RESEARCH, "03_FORMALIZATION/", "04_CERTIFICATES/",
                         "05_EXPERIMENTS/", "90_ARCHIVE/")):
-        return bool(re.search(r"(?:^|[./_-])(?:gr|a4d|ото)(?:$|[./_-])|einstein|gravity", path, re.I))
+        # Lean modules also use A4DName and D0GRName without separators.
+        return bool(re.search(r"(?:^|[./_-])(?:(?i:gr|ото)(?:$|[./_-])|(?i:a4d)|(?:D0)?GR[A-Z])"
+                              r"|(?i:einstein|gravity|brinkmann|full42)", path))
     return False
 
 
 def scope(before, after, paths, task, old):
     """Classify by work binding and actual changes, independently of CONTROL labels."""
+    packages = {p[len(SOURCES):].partition("/")[0] for p in paths if p.startswith(SOURCES)}
     for model in (before, after):
         for name, binding in model["contract"]["task_bindings"].items():
             if binding["slot"] in {"raw_response_terminal", "global_classification"}:
                 continue
             if name == task or paths.intersection(binding.get("write_paths", [])):
                 return "GR task"
+        # A checker next to a registered GR proof can have a completely neutral name.
+        # Do not extend that rule to shared books or general Lean foundations.
+        if packages and any(e["path"].startswith(SOURCES) and
+                            e["path"][len(SOURCES):].partition("/")[0] in packages
+                            for result in model["results"].values() for e in result.get("evidence", [])):
+            return "GR evidence"
     # This programme guide owns policy and other theory interpretations too.
     if any(research_path(p) for p in paths - {before["contract"]["route"]}):
         return "GR research"
@@ -156,12 +169,12 @@ def ci(root):
     base, ref = guard.ci_revisions(event)
     change = compare(root, base, ref, task=match.group(1) if match else None)
     change.update(pr=event["number"], head=pr["head"]["sha"])
-    if change["lost"]:
+    if change["scope"] == "outside":
+        gate = "informational"
+    elif change["lost"]:
         gate = "STOP"
     elif change["increased"]:
         gate = "increase"
-    elif change["scope"] == "outside":
-        gate = "informational"
     else:
         gate = "draft" if pr.get("draft") is True else "STOP"
     change["gate"] = gate

@@ -100,7 +100,10 @@ of elapsed effort or automatic change to a public scientific claim.
 Every PR gets a GitHub Actions summary with its base, checked tree, change
 in percentage points and newly accepted steps. The GR research gate checks
 both registered tasks and actual changes, including the shared §7 line,
-GR research files, gravity proofs, active GR archives and applications.
+GR research files, gravity and A4D proofs, active GR archives and applications.
+It includes the pilot's `direct/` and `open/` results and research source
+directories cited by the assembly, even for a new file with a neutral name.
+The pilot's administrative tools and general books stay outside this rule.
 A CONTROL label cannot exempt a research change. Put research in the
 registered paths and declare its owning task. General programme policy,
 CI and unrelated work receive the same summary without a growth condition.

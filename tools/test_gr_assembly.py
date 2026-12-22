@@ -1606,6 +1606,25 @@ class AssemblyTests(unittest.TestCase):
         self.assertIn(data["ref"], summary.read_text())
         return code, data
 
+    def test_progress_covers_gr_modules_pilot_and_registered_sources_only(self):
+        p = gr.gr_progress
+        self.add_result()
+        self.proof["path"] = p.SOURCES + "one_clock/owner.py"
+        model = self.model()
+        for path in ("03_FORMALIZATION/D0/Geometry/A4DComparisonJetNonselection.lean",
+                     "03_FORMALIZATION/D0/Geometry/NonvacuumBrinkmannStencil.lean",
+                     "03_FORMALIZATION/D0/Research/D0GRProof.lean",
+                     p.PILOT + "direct/round88/proof.md", p.PILOT + "open/check_open.py",
+                     p.SOURCES + "d0_full42_interval_banach_2026-10-22/RESULT.json",
+                     p.SOURCES + "one_clock/extra.py"):
+            with self.subTest(path=path):
+                self.assertNotEqual(p.scope(model, model, {path}, "CONTROL-PLANE", {}), "outside")
+        others = {"01_BOOKS/BOOK_03.md", "03_FORMALIZATION/D0/Foundation/VerificationCore.lean",
+                  "03_FORMALIZATION/D0/Algebra/Group.lean", ".github/workflows/guards.yml",
+                  p.PILOT + "pilot_status.py", p.SOURCES + "one_clock_other/extra.py",
+                  p.SOURCES + "d0_cmb_heat_window_2026_11_26/check.py"}
+        self.assertEqual(p.scope(model, model, others, None, {}), "outside")
+
     def test_progress_ready_gate_uses_task_and_paths_without_blocking_other_projects(self):
         self.finish_fixture()
         base = self.git("rev-parse", "HEAD").strip()
