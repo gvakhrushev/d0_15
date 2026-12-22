@@ -11,6 +11,8 @@ import subprocess
 import sys
 
 REPO = "gvakhrushev/d0_15"
+M1_METHOD = ("02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md"
+             "#necessity-from-m1-and-independent-verification")
 MERGE_STATES = {"behind", "blocked", "clean", "dirty", "unstable", "unknown"}
 
 
@@ -205,11 +207,16 @@ def print_execution(pr: dict, matched_by: str) -> None:
 
 
 def print_programme_focus() -> None:
+    print("M1 and independent verification: " + M1_METHOD)
+    print("For necessity, assume the claim is false on the same inputs. "
+          "Which required check could a second observer no longer repeat? "
+          "Trace any compulsory external choice in our rule and every alternative.")
     print("Read: AGENTS.md; 00_WORK/README.md; "
           "02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md"
           "#prospective-minimality-and-physical-execution")
-    print("Focus: Reuse pinned proof owners; identify the exact missing parent substitution "
-          "and remaining assumptions. Prefer structural certificates before enumerating histories.")
+    print("Focus: Reuse pinned proof owners and identify the exact missing parent substitution "
+          "and remaining assumptions. Prefer structural certificates before enumerating histories. "
+          "Stop if neither outcome changes the parent argument.")
     print("For minimality work: distinguish the generator, full Cost-Info price and physical selection.")
     print("Handoff: PR + exact conclusion + consumed parent premise "
           "(or missing application/changed route), checks, blocker.")

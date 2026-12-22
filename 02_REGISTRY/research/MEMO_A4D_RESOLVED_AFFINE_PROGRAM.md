@@ -7,7 +7,7 @@
 `dff7498b9071ad4d9fd1580b80829d91eb55f534`. Current research inputs retain their
 exact source pins in the [assembly](../gr_assembly/README.md#current-scientific-gate).
 
-
+Start with the [architecture](#architectural-objective) and the [M1 test for necessity](#necessity-from-m1-and-independent-verification).
 
 ## 25 October — ACTUAL original CAR2 source and global-time Book Born memory, not a fitted Einstein action
 
@@ -386,8 +386,8 @@ hypotheses of their existing proof owners. The
 [composed `verification_core` result](D0_FOUNDATION_THEORY_TRANSFER_COMPOSITION_2026_10_20.md#2-one-record-kernel-for-every-admitted-future)
 assembles that common foundation on one verified record/process carrier.
 Its exact scope and independent acceptance are recorded in the assembly.
-Reuse this result and preserve its representation and coding hypotheses when
-stating necessity for the declared class of verifiable theories.
+Reuse this result with its representation and coding hypotheses. Apply the
+[M1 argument](#necessity-from-m1-and-independent-verification) to the rule that selects an answer as well as to the answer itself.
 
 Map the book tuple to explicit representation witnesses. Where a coded
 interface requires finite encoding, effective canonicalization or computable
@@ -523,6 +523,68 @@ initial goal is already satisfied and every step has positive price, the
 optimum is empty. The native law must therefore supply an obligatory future
 distinction or a complete Cost-Info objective for which idle is not optimal.
 An externally chosen destination or current cannot stand in for that proof.
+
+### Necessity from M1 and independent verification
+
+**Which required comparison would fail if the claim were false?** Start
+here for any D0 necessity claim, including a proposed law of motion.
+[Book 00, DEF-0.2.2](../../01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L438-L460)
+gives the argument by contradiction. [M1](../../01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L513-L531)
+excludes a compulsory external choice. Independent verification tells us
+where a missing choice would have to enter a reproducible operation.
+
+1. **Work back from the conclusion.** Identify the premise `X` the parent
+   proof needs and the weakest equivalence that suffices there. Fix the
+   preparation, task, permitted operations and future tests independently of
+   `X`. Exhibit an admissible execution. Check that no definition, boundary
+   condition or choice of class has already imposed `X`.
+2. **Specify a [possible refutation](../../01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L287-L301).** Name the prediction, the reading that
+   would refute it and how a second observer can repeat the preparation,
+   operations and comparison without taking the first verdict on trust.
+   Identify the retained evidence and any shared inputs. Two copies of one
+   answer cannot establish [causal independence](../../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L62-L69).
+   For a statistical prediction, repeat the protocol with a fixed decision
+   criterion. Individual draws may differ.
+3. **Assume `¬X` for an arbitrary alternative.** Trace the required comparison
+   through the same allowed operations. Prove a contradiction with an
+   existing obligation, or locate the exact choice `θ` needed to perform it.
+   For an M1 contradiction prove that `θ` affects the verdict or law, is
+   unavailable from *any* admitted internal source and is extra to the
+   verification protocol. Rule out a change of representation. If all
+   readings agree, check any clock, work or source the parent also needs.
+4. **Apply the same test to our rule.** A deterministic formula in D0 symbols
+   can still encode a choice between two rules. Derive the selection or prove
+   that every admissible rule gives the same required result. If selection
+   remains an input, state the conditional conclusion. Failure to find an
+   internal construction leaves the question open.
+
+One admissible counterexample refutes the implication on its stated domain.
+It need not itself be the unique law. A rival with an extra input tests only
+the enlarged domain unless that input is recovered. To exclude a whole class,
+cover every alternative by the argument or by an exhaustive classification.
+Reuse the existing proof or change its route. Stop a calculation if neither
+outcome can affect the parent argument.
+
+**A contradiction that works.** Let an allowed future test `q` require different
+answers on `x` and `y`. Suppose the complete evidence available to the second
+observer is identical, `R(x) = R(y)`. Any correct decoder for that test would give
+`q(x) = d(R(x)) = d(R(y)) = q(y)`. Thus the evidence must preserve the
+distinction. An accessible independent register belongs in `R`. This
+[argument](../../03_FORMALIZATION/D0/Foundation/VerificationCore.lean)
+leaves the encoding free.
+
+**Where the same proof needs more.** [Catalogue independence](../../03_FORMALIZATION/D0/Foundation/M1ClassAdmissibility.lean#L38-L50)
+holds a candidate fixed. [M1Forced](../../03_FORMALIZATION/D0/Foundation/M1Predicate.lean#L31-L38)
+requires existence and uniqueness under a justified constraint. For example,
+[Book 03 §03.8](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L387-L395)
+imposes stationarity. To derive it, allow a nonzero first variation in an
+independent admissible direction. Which required check becomes impossible?
+In the [repeated request experiment](../../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#L219-L221),
+both rules can report the new result honestly. One leaves the order fixed,
+the other allows a change on a rare internal signal. Apply M1 to the rule
+that blocks the change, the rule that sets its frequency and any proposed
+rule that compels correction. Measuring a residual alone establishes none
+of these choices.
 
 ### Reuse before new derivation
 

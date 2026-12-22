@@ -10,6 +10,30 @@ physical theory.
  · [Books](#books) · [Results](#find-a-result) · [Checks](#reproduce-a-result)
  · [Working in the repository](AGENTS.md)
 
+## M1 and independent verification
+
+**Assume the proposed rule fails. Which required check can a second observer
+no longer perform?** Fix the preparation, allowed operations and the evidence
+available to that observer. Say in advance [what would refute the claim](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L287-L301)
+and how to repeat the test without relying on the first observer's verdict.
+
+Suppose a future question requires different answers in two cases. If all
+available evidence is identical, no reader can reliably tell which answer
+to give. That contradiction forces the system to preserve the distinction.
+It leaves open how the system records it.
+
+[M1](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L513-L531) rules out
+dependence on a compulsory external catalogue. Apply it **to the choice of
+rule itself**, including our preferred rule. Can every alternative be shown
+to lose a required distinction or to need an extra choice that the system
+cannot supply? One admissible counterexample defeats necessity. A successful
+replay of a chosen rule establishes only what that rule does.
+
+Use the [proof by contradiction in Book 00](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L438-L460)
+and the [D0 proof method](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification).
+Before calculating, say which step in the full argument each outcome would
+change. If neither would, stop and revisit the missing premise.
+
 ## Where the argument stands
 
 **The derivation of general relativity is open.** The [assembly](02_REGISTRY/gr_assembly/VIEW.md)

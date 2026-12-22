@@ -349,6 +349,8 @@ class AssemblyTests(unittest.TestCase):
             self.assertEqual(view["assembly"]["applications"], [
                 {"id": "app", "review": state, "retained_assumptions": ["Early access"]}])
             self.assertIn("retained assumptions", view["next_check"])
+            self.assertIn("second observer", view["next_check"])
+            self.assertIn("Apply M1", view["next_check"])
 
     def test_focus_with_no_owner_does_not_invent_an_application(self):
         with patch.dict(self.contract, task_bindings={}):
@@ -363,6 +365,7 @@ class AssemblyTests(unittest.TestCase):
         view = self.focus(["First", "Second"])
         self.assertEqual(view["first_unresolved"], "- First")
         self.assertIn("first listed premise", view["next_check"])
+        self.assertIn("Apply M1", view["next_check"])
         self.assertIn("quoted premises", self.focus()["next_check"])
         app["review"]["state"] = "rejected"
         self.assertEqual(self.focus()["assembly"]["applications"], [])
@@ -372,6 +375,7 @@ class AssemblyTests(unittest.TestCase):
         self.assertTrue(view["assembly"]["discharged"])
         self.assertEqual(view["assembly"]["application"], "app")
         self.assertIn("positive_gr", view["next_check"])
+        self.assertNotIn("If the premise fails", view["next_check"])
         self.assertFalse(view["scientific_promotion"])
 
     def test_retained_assumption_prevents_closure_even_after_review(self):

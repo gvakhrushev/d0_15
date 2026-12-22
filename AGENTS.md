@@ -7,6 +7,26 @@ Default base: `main`
 This file is the cold-start contract for any new AI agent, researcher, worker, or
 automation process entering the repository without prior chat context.
 
+## Start a D0 proof from M1 and independent verification
+
+For any claim of necessity, use the [common proof method](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
+before searching for candidates. In the existing proof or brief, answer these questions.
+
+1. Which missing premise `X` would change the parent proof? What admissible
+   execution satisfies the starting conditions without assuming `X`?
+2. What would refute `X`? How can another observer independently repeat the
+   test from the preparation, permitted operations and retained evidence?
+3. Assume `¬X`. For **every** alternative, which required comparison fails
+   or which compulsory external choice enters it? Exclude internal sources
+   and equivalent representations before invoking M1. Test our own choice
+   of rule just as strictly. A reproducible formula can encode an assumption.
+4. Does an admissible counterexample survive? One suffices to refute the
+   implication even if other alternatives exist. If the exclusion is
+   incomplete, name the gap. Stop local work when neither outcome changes
+   the parent argument. Reopen it only with a changed input.
+
+## D0 → GR
+
 For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) in [Draft PR #334](https://github.com/gvakhrushev/d0_15/pull/334). Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
 
 **D0 → GR on #334.** Start with `python3 -B tools/gr_assembly.py firewall`
@@ -363,7 +383,9 @@ Only CONTROL registers new tasks. Executors do not mint child tasks from chat.
 
 ## 5. Research strategy: KILL-FIRST
 
-Do not search by accumulating attractive candidates.
+Use the [M1 argument](#start-a-d0-proof-from-m1-and-independent-verification)
+to identify what still needs a candidate. Prefer a proof covering the entire
+class to a sequence of examples.
 
 Use the following gates, stopping as soon as a candidate dies:
 

@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 import pathlib
+import posixpath
 import subprocess
 import tempfile
 import unittest
@@ -72,11 +73,41 @@ class DispatchTests(unittest.TestCase):
                 code, out, err, _ = self.run_dispatch(pages, extra=extra)
                 self.assertEqual((code, err), (0, ""))
                 self.assertIn(action, out)
+                self.assertEqual(out.count(dispatch.M1_METHOD), 1)
+                self.assertIn("second observer", out)
+                self.assertIn("our rule and every alternative", out)
+                self.assertIn("Stop if neither outcome", out)
                 self.assertEqual(out.count("#prospective-minimality-and-physical-execution"), 1)
                 self.assertIn("Reuse pinned proof owners", out)
                 self.assertIn("exact missing parent substitution", out)
                 self.assertIn("missing application/changed route", out)
                 self.assertNotIn("verdict/PASS-FAIL", out)
+
+    def test_entry_points_and_generated_briefs_share_the_m1_method(self):
+        import task_brief_scaffold
+        import validate_agent_protocol
+
+        root = pathlib.Path(dispatch.__file__).resolve().parents[1]
+        path, anchor = dispatch.M1_METHOD.split("#")
+        heading = "Necessity from M1 and independent verification"
+        self.assertEqual(anchor, heading.lower().replace(" ", "-"))
+        self.assertIn("### " + heading, (root / path).read_text(encoding="utf-8").splitlines())
+        for entry in ("README.md", "AGENTS.md", "00_WORK/README.md", "02_REGISTRY/RESEARCH_LEDGER.md",
+                      "02_REGISTRY/research/D0_RESEARCH_MAP_RU.md"):
+            target = posixpath.relpath(path, posixpath.dirname(entry) or ".") + "#" + anchor
+            self.assertIn(f"]({target})", (root / entry).read_text(encoding="utf-8"), entry)
+        for cls, branch, tid in (("WORKER", "wrk/test", "WRK-TEST-001"), ("EXPENSIVE", "exp/test", TASK)):
+            with self.subTest(cls=cls):
+                argv = ["task_brief_scaffold.py", "--id", tid, "--class", cls,
+                        "--branch", branch, "--artifact", "memo.md", "--why",
+                        "An independent check is needed for the proposed physical premise."]
+                out = io.StringIO()
+                with patch("sys.argv", argv), contextlib.redirect_stdout(out):
+                    self.assertEqual(task_brief_scaffold.main(), 0)
+                brief = out.getvalue()
+                validate_agent_protocol.validate_brief({"id": tid, "class": cls}, brief)
+                self.assertIn(f"](../../{dispatch.M1_METHOD})", brief)
+                self.assertIn("second observer", brief)
 
     def test_dirty_or_behind_pr_is_reconciled_before_resume(self):
         for state in ("dirty", "behind"):

@@ -19,7 +19,8 @@ tracks source reconstruction on a shared history, clock and preparation effects,
 and independent tests of equation equivalence. Its linked index records the
 evidence, unresolved premises and a reproducible check for each direction.
 
-Every handoff carries the [shared prospective-minimality focus and closure roadmap](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution).
+Every handoff carries the [M1 proof method](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
+and the [shared prospective-minimality focus and closure roadmap](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution).
 The native front derives the complete Cost-Info/continuation law and why
 continuation is required or favoured; the existing `optimal` premise and
 conditional current/entropy assumptions must remain visible until discharged. Reuse the
@@ -206,8 +207,11 @@ actually revised, not a bulk cosmetic migration.
 
 1. Synthesize the existing proof of the parent statement, retaining every open
    assumption. Identify the next missing premise or application and its phase;
-   write the derivation in its primary artifact. Use representation theory and
-   classification before candidate searches.
+   write the derivation in its primary artifact. For necessity, negate the
+   premise on the same inputs. Name the check another observer can repeat
+   and trace any external choice in both the alternative and the proposed
+   rule. Stop if neither outcome would change the parent proof or its route.
+   Use representation theory and classification before candidate searches.
 2. Apply KILL-FIRST only to unresolved gates:
    type → representation/Hom-space → symmetry → moduli → flat limit → variation
    → constraint quotient → exact finite spectrum → physical interpretation.

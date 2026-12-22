@@ -1363,13 +1363,15 @@ def firewall_focus(model: dict) -> dict:
     applications = [a for a in slot["applications"] if a["review"] != "rejected"]
     view["assembly"] = {"obligation": slot["id"], "discharged": slot["discharged"],
                         "application": slot["application"], "applications": applications}
+    necessity = (" If the premise fails, which required check can a second observer no longer repeat? "
+                 "Apply M1 to the choice of rule on both sides.")
     if view["remaining"]:
-        step = "Test the first listed premise on the same record before refining a component."
+        step = "Test the first listed premise on the same record before refining a component." + necessity
     elif slot["discharged"]:
         step = "Run python3 -B tools/gr_assembly.py why positive_gr to check downstream obligations."
     elif any(a["retained_assumptions"] for a in applications):
         step = ("Test the retained assumptions on the same execution. "
-                "Check its full response and law of motion.")
+                "Check its full response and law of motion." + necessity)
     else:
         step = ("Review the quoted premises against the assembly. "
                 "An empty proof list does not discharge the physical obligation.")

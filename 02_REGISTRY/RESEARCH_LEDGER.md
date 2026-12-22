@@ -17,6 +17,13 @@ no physical assumptions, task slots or acceptance rules.
 
 ### Decide before calculating
 
+Apply the [M1 argument](research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
+to the proposed law and its alternatives. If the full response changed or
+a residual survived, which required test could a second observer no longer
+repeat? Trace any compulsory choice to the actual operation that needs it.
+The [Russian guide](research/D0_RESEARCH_MAP_RU.md#как-доказывать-необходимость-из-m1)
+works through the distinction between detecting a residual and correcting it.
+
 Run `python3 -B tools/gr_assembly.py firewall` in the checkout under review.
 Follow the first listed premise. If all three have moved into the proof,
 check the retained assumptions under `assembly.applications` and the actual
