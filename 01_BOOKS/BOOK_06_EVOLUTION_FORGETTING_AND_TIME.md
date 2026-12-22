@@ -1725,17 +1725,17 @@ spacing $\log\varphi$ would require measured values, a fixed extraction procedur
 
 ### Which information is required by gravity?
 
-The [full argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) uses results from this book at three distinct points.
+The [one-family argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) distinguishes three times.
 
-1. Identify what a later observer can vary (§06.6.B). In the [first check](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), the sender commits the bit before the last letter of the request arrives.
-  Read the unit increment before the reverse pass. Waiting for the full request lets the receiver reconstruct the answer by a different route.
-2. Identify the physical input **before** conditioning. A contraction on the entire space bounds the squared norm of each input column and each output row.
-   A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) between two children decreases the column norm while overloading the row due to wait.
-   [Two observers](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#switches) can choose when to collect a receipt. Counting the pair when both have received it differs from recounting it after the last handover. The [limit on causal influence](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#cones) concerns the number of sites a change can reach. It does not determine their prices.
-3. On refinement, include the internal equations, the old handovers and all boundary terms.
-   Equality of quadratic forms on a single cyclic projection cannot identify the full response.
+1. The old holder first sees the address again after one pass $V$. It can check its letter then, without access to the final new letter. After $V^2=I$ even a wrong first answer has disappeared.
+2. In the [stopped experiment](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price), one branch ends at handover. All outcomes, including refusals, enter a single normalization. Charging work performed after the handover to that earlier reading would erase the calibration.
+3. In the coherent repetition the holder checks the original input at the final recombination. Recording a branch in transit would change this experiment. Both repetitions use the same connections and prices.
 
-The observer may change which tests are available while the medium continues to evolve. The distinction
+A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) can decrease a column norm while overloading a row. [Changing when receipts are collected](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#switches) can also change the result. Both examples explain why the time of a test belongs to its specification.
+
+Refinement must preserve earlier handovers. [The joint argument](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) retains the internal equations and the boundary terms. Equality on one cyclic projection could hide a different full response.
+
+For physical time [the displacement before the return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) matters. The count of administrative steps does not supply that duration.
 at the end of this book is essential when using either a monotone archive amount or a purified readout.
 
 ## Sources and earlier formulations

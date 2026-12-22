@@ -9,7 +9,7 @@ A reader checking a claim needs the exact statement, its assumptions, the eviden
 | Where should I start? | The [book index](../02_REGISTRY/book_claim_coverage.csv) gives a section and line for every claim. The `book_mentions` field lists only books that print the ID. |
 | Which data enter the proof? | Read [explicit assumptions](../02_REGISTRY/assumptions.csv), the theorem hypotheses and the implementation of the score. |
 | What changes if it fails? | Identify the exact use in the consuming proof. A shared symbol or import is insufficient. |
-| How close is the gravity argument? | Follow [§7 of the closure contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) and run `python3 -B tools/gr_assembly.py firewall`. |
+| What has the gravity argument established? | [The scope and decisions](#0513-current-inherited-priority-gates) distinguish the accepted family from the wider theory. Use `python3 -B tools/gr_assembly.py finish --require-closed` to verify the current assembly. |
 
 ## 05.0 Active closure law and centralized no-go ledger
 
@@ -302,13 +302,18 @@ Modify one assumption and identify the invariant that fails. For a useful exampl
 
 ## 05.13 Current inherited priority gates
 
-**General relativity.** Run `python3 -B tools/gr_assembly.py firewall`. An empty list means the authors have addressed every item. Check acceptance in the [assembly](../02_REGISTRY/gr_assembly/VIEW.md). Two reviewed counterexamples test [continuous changes of discrete names](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md) and [prices that agree at the centre](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md). Neither comparison suffices for the [physical application](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах).
+**General relativity.** Run `python3 -B tools/gr_assembly.py finish --require-closed`. The [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations) records an accepted composition for **one** family under [A–D](../02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md). To check a particular application, compare its statement, hypotheses, evidence revision and signed decision. An empty proof list or a successful replay alone would be insufficient.
 
-1. Derive the order comparison, preservation of old names and address, and agreement between the two measurements and addresses, or prove equality of the full physical source. Use both orientations and the actual fields. Test alternatives with the same preparation and allowed operations.
-2. Derive the complete Cost and Info on the same clock, including production, storage, settings and comparison. Relate the sum in §03.3.0a to §03.25 and control the entire remainder after differentiation.
-3. Justify the independent variations, all internal and boundary equations, an admissible physical lift, the nonzero gain and estimates through refinement.
+| What was checked | What the result covers |
+|---|---|
+| [Old signal and payment](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md) | First-return access, the early receipt and the coherent test on the same charged process. |
+| [Composition on one history](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) | All 74 variations, actual gain and norm, the direct limit, and recovery of computable regular solutions with the two specified scalars. |
+| [Conditional Lean theorem](../02_REGISTRY/gr_assembly/GRFinish.lean) | Composition from its supplied hypotheses. The physical and analytic substitutions are reviewed in prose. |
+| [Wave comparison](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response) | Exact finite vacuum zeros, and the distinction between a limiting solution and zero response at every mesh. |
 
-The reduction uses 32 internal equations among 74 and keeps 42. Extra independent inputs need their own equations. Under the hypotheses of (Ск16–17), convergent approximate solutions satisfy the limit equations and admissible lifts of regular solutions have vanishing normalized residual. One exact family on the meshes is described in the [positive case](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md). Applying the argument to D0 requires all three steps. `GR_closed=false`.
+Both application decisions are internal AI reviews under a shared Git account. This is a scoped research result. It carries no automatic release of a CORE claim or experimental confirmation. The general status remains `GR_closed=false`. The [original response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) and universal selection of the apparatus remain separate.
+
+Keep the two failure tests at hand. [Continuity of discrete names](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md) misses a genuine one-step comparison. [Agreement of central prices](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) misses how the price changes. An [earlier exact solution family](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md) uses its own configured source.
 
 **Other reusable results.** Begin with the proposition in the linked module. The names below locate the point where additional physical assumptions enter.
 

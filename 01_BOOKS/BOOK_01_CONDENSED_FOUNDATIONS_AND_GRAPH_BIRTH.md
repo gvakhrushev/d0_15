@@ -2654,6 +2654,10 @@ Compute a deterministic finite table backwards from the deadline. At each step c
 
 There are three levels of information. The researcher can know the full profile of future answers. A holder has its local data at the deadline. One actual run supplies one transcript. For example, one query can ask either coordinate of an unknown two-bit word. Each pair of words is separated by some query. No single such query identifies all four words. With a uniform stored bit $r$, an early answer $r\oplus b$ has the same law for both values of $b$. Releasing $r$ later restores $b$ exactly. The first test that separates the histories is the joint reading after that release.
 
+**A return that conceals its own error.** In the [gravity comparison](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы), an old holder must recover the first letter when its socket is connected again. It has no extra copy and cannot see the last new letter. Compare two inputs with all other visible data equal. If $AB$ has become $BA$ and $BB$ stays $BB$, the holder sees $B$ in both cases but owes different answers. The comparison error is at least $1/2$ in the worst case.
+
+The second pass restores the input even when the first answer was wrong. The holder can already ask on the first return. Reversibility of the full history therefore misses a required distinction. In [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) the same timing also matters for charging work. The old letter and the absolute scale of the price are tested in separate repetitions.
+
 ### The cost of replacing an experiment
 
 Let $C$ give the required answer law and $Q$ a proposed substitute. A common stochastic matrix $D$ can process the available output without seeing the hidden history. The finite [Blackwell comparison](https://arxiv.org/pdf/1701.07602) motivates the error

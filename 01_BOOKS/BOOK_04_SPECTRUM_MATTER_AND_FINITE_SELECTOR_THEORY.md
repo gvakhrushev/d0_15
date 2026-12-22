@@ -1080,7 +1080,7 @@ This [dilation](../04_CERTIFICATES/vp_edge_alpha_trace_constructive.py) realizes
 
 ## 04.25 Distinguishing a matter weight from a volume term
 
-The two scalar scales in [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) have fixed independent readings. Consider two explanations of an observed metric error. The [payment ambiguity](../02_REGISTRY/gr_assembly/reviews/same-gain-returns-do-not-fix-source.md) gives opposite changes to their weights at the same total gain. A missing variation of the volume gives an error proportional to the metric. The following test separates them.
+The two scalar scales in [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) have fixed independent readings. Consider two explanations of an observed metric error. The [payment ambiguity](../02_REGISTRY/gr_assembly/reviews/same-gain-returns-do-not-fix-source.md) gives opposite changes to their weights at the same total gain. A missing variation of the volume gives an error proportional to the metric. The [early and coherent readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) rule out that freedom on the admitted two-pass clock. The following test separates these errors in observations or proposed changes of the clock.
 
 Write $J_a=d\Phi_a\otimes d\Phi_a$ and $T_a=3(J_a-\tfrac12\operatorname{tr}_g(J_a)g)$. For this test suppose the measured error relative to equal weights has the form
 
@@ -1095,7 +1095,7 @@ $$
                          \tfrac34r\operatorname{tr}_g D_J .
 $$
 
-The [interval moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) give $J_a(u,u)$ and $\operatorname{tr}_gJ_a$ by applying the variance formula to each field separately. Use other directions to test the same two coefficients. An interval with $U(u,u)=0$ cannot identify $r$ this way. Require a measured lower bound on the denominator before using noisy data.
+The [interval moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) give $J_a(u,u)$ and $\operatorname{tr}_gJ_a$ by applying the variance formula to each field separately. Use other directions to test the same two coefficients. An interval with $U(u,u)=0$ cannot identify $r$ this way. Require a measured lower bound on the denominator before using noisy data. Alternatively use the field slopes on the [five geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature). The square on the rest ray estimates each longitudinal component and the signed weighted sum of squares estimates its trace.
 
 If **all** directions fail, $D_J$ is proportional to $g$. Its rank is at most two, whereas $g$ has rank four. Hence $D_J=0$ and the two gradients agree up to sign, including zero and null gradients. Conversely, this equality makes every value of $r$ invisible in the metric. The [extra expanding branch](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) has this degeneracy, while two unequal null slopes need not. This is an identification test for the stated form of $E$. The scalar equations and the origin of each physical coefficient remain independent checks.
 

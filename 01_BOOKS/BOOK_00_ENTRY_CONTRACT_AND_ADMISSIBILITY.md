@@ -16,7 +16,7 @@ excludes a compulsory outside list of answers. [Vocabulary](../02_REGISTRY/VOCAB
 | What does the verification contract imply? | [The protocol and its counterexamples](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) |
 | What makes a solution unique? | [Proof by contradiction](#method-forcing-by-contradiction-not-enumeration) and §00.8 |
 | Where does a physical model enter? | [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) builds one support. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) assigns dynamics. |
-| What needs checking for gravity? | [Which measurement fixes the last constant?](#0018-a-worked-test-of-the-gravity-claim) Can a second observer [recover an earlier letter](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) while the same execution preserves the [weight of accepted requests](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) under all the required variations? |
+| What does the GR result cover? | [One admitted family](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) gives a local Einstein system with two scalar fields. [Test the missing energy equation](#0018-a-worked-test-of-the-gravity-claim) and [check the scope of acceptance](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates). |
 
 ## 00.16 Active entry contract
 
@@ -659,7 +659,7 @@ For the BAO/S_DE example see [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFE
 All external bridges are typed.  The following are downstream applications of finite readout, not new foundations:
 
 - Standard Model and QFT: dressing and operator-comparison languages after finite support and response are fixed.
-- General relativity requires a faithful physical realization, joint equations and both directions of the refinement limit.
+- The [gravity application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) carries one paid history through the joint equations and both directions of the refinement limit.
 - F-theory/carrier geometry: tested carrier application, not the source of D0.
 - Cosmology: survey readout of archive pressure and finite-window transfer.
 - Collider physics: transition probability, area section, luminosity/PDF/cuts/detector pipeline.
@@ -803,4 +803,4 @@ There is a precise repair on smooth connected regions, once the independent link
 | Check the result | With the issued record use [the two legs before a return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). With physical volume use [order](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) or [clock moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0755-two-clock-readings-per-event). With calibrated [geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature) the volume is unnecessary. |
 | Try to refute it | [Change the relative payment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term), [bend a scalar trajectory](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) and [test a null source](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source). |
 
-[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. To claim a physical derivation one still needs an actual execution with these comparisons, its work and information balance, and both directions of the limit. A local test on fields chosen by the analyst cannot establish that such an execution occurs.
+[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations, including the temporal one that rules out this expanding solution. A different apparatus would need its own derivation.

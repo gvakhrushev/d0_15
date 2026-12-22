@@ -11,7 +11,7 @@ eigenvalues. A comparison of two records can still detect a change of orientatio
 3. Vary every independent field with its boundary conditions (§03.8). Test the physical source after transport and refinement in
   [the joint argument, §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
 
-In [one proposed clock](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи), a holder who already knows the answer must pass it on. Count that work even when a request ends early. [One total work bill](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) and a bound on the response before normalization can determine every payment. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) explains how much accuracy the field equations require.
+On the [clock with two returns](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале), a holder who already knows the answer must pass it on. An [early receipt](#how-the-early-receipt-fixes-the-price) fixes a scale that could disappear from the final reading. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) explains how much accuracy the equations require.
 
 **Standard-language guide.** A scene is a finite complex, a tick a step of evolution and the archive the complement of the retained space. A projection,
 a partial trace and a measurement give different maps. Specify the map at each
@@ -1236,24 +1236,24 @@ The calculation assumes those resources and access to the joint test.
 
 ## 03.27 Applying the action to gravity
 
-The [joint derivation in §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
-uses the gate, the full action and one retained comparison. Three questions determine whether that calculation applies to a physical execution.
+The [application to one family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) uses two previous questions. A holder must recover an earlier letter on the first return of its address. The next holder must also be able to repeat the old answer about the preparation. These requirements are set before choosing fields.
 
-1. Which required future answer forces an actual comparison of order?
-   The operation must carry the old names and address and reconcile both references in both orientations, or give an equivalent complete source.
-2. Does the work and information balance of §03.3.0a
-   give the action of §03.25 on the same clock?
-   Include preparation, failed requests, controls and the final exchange.
-   Check the response to the first charge even when no receipt can measure it in isolation.
-3. Which variations are independent on that execution?
-   Carry the internal equations and boundary data through the physical map.
-   Estimate the error after division by the actual nonzero gain in the required norm.
+**First return.** Let $W$ be the exchange of the old and new letters, $F$ the forward computation and $C_*$ the controlled involution. The first return uses $V=WF^{-1}C_*FW$. Here $W$ names an exchange, distinct from the field functional $W_h$ below.
+A second pass gives $V^2=I$ even on an erroneous input. The old holder can ask for its letter after the first pass, before seeing the last new one. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) explains the information loss and [§03.27.4](#03274-which-old-address-would-fail-first) gives an address that detects it.
 
-The [proposed answers](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) await review. Conditional on them, [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) tests §03.25 by counting which old replies can still be used in time. All four preparations preserve the verdict. Only one passes every field comparison at the tested centre.
+**Price.** A comparison after both passages can miss a common charge. Keep the earlier handover available on a separate repetition, with identical preparation, prices and connections. Its probability bounds the absolute scale. A coherent repetition tests the individual paths. [The calculation below](#how-the-early-receipt-fixes-the-price) gives unit transmission relative to the prescribed name weights at both ends of each variation.
+
+**Variations.** At each free site keep 16 coframe entries, two scale readings and eight internal readings. Two connections have six coordinates each on each of four outgoing links. This gives $26+48=74$. Both signs matter before any elimination. A controlled address is recomputed at both endpoints of a comparison. A genuinely free input needs its own equation.
+
+The [review of the price](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md) uses both questions on that connection. The [review of the whole family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) carries the result through both limits. The conclusion concerns the declared access, common clock and work law. M1 alone leaves the choice of apparatus open.
+
+A direct check on the record is possible before closing the square. [§03.27.5](#03275-read-the-field-equations-before-the-return) recovers the metric from the first two legs. It also gives two records with identical geometry and different link responses.
+
+The [four homogeneous preparations](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) illustrate why a correct final verdict alone says too little.
 
 ### From changed answers to the norm of the price
 
-On one clock with common preparation, gain and earlier issues, ask which names still admit the next two joint readings. For a one-step change of raw coordinate $j$ to side $s$, call the numbers gaining and losing this right $P_{js},Q_{js}$. Label the two sets by the **same inputs** before the change. Then $\Delta K_*=P_{js}-Q_{js}$ by subtraction of indicator functions. In [the source calculation](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#5-от-адресов-к-вариации-без-нового-бита) the heat is unchanged and the price change is $-c\Delta K_*$ with $c=m_c j(1)(2l-4)>0$.
+On one clock with common preparation, gain and earlier issues, ask which names still admit the next two joint readings. For a one-step change of raw coordinate $j$ to side $s$, call the numbers gaining and losing this right $P_{js},Q_{js}$. Label the two sets by the **same inputs** before the change. Then $\Delta K_*=P_{js}-Q_{js}$. In the single-pass convention the heat is unchanged and the price change is $-c\Delta K_*$ with $c=m_c j(1)(2l-4)>0$. The two-pass clock doubles the price change and the gain together.
 
 For $a$ independent current copies, $M=n^6$, $h=1/n$, divide by $a\Gamma_h$ and the step $1/M$. Equations (Ск34–35) give the total current contribution
 
@@ -1262,7 +1262,44 @@ $$
  \frac{n^8 |P_{js}-Q_{js}|}{32qD_2(2T)^4}.
 $$
 
-The index runs over every copy, site and independent coordinate. A common change of several copies is a different comparison. Earlier issues, variable heat and any charge for reading a new name enter separately. Matching gains to losses by a rule available before disclosure can explain a small response. Pairing equal totals after reading both lists simply restates it.
+The index runs over every copy, site and independent coordinate. A common change of several copies is a different comparison. Earlier issues, variable heat and any charge for reading a new name enter separately under the [work rule of GOLDEN II.3.APPX8.3.A](#0330a-work-and-information-along-a-history). Pairing equal totals after reading both lists does not explain how a match was available before disclosure.
+
+### How the early receipt fixes the price
+
+Here is the short proof for the literal code in [§7.7с.6](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату). Start with $\xi_0=\sqrt p\,e+p b$, $p+p^2=1$. The old answer on $e$ is already due. The branch $b$ still has to deliver. Write $w$ for its unnormalized output, including every occupied path to the last handover. Put $Z=\|w\|^2$.
+
+In one repetition stop $e$ on receipt and let $b$ finish. An early answer from $b$ is impossible. Its effect therefore vanishes on $b$ and is bounded by the projection onto $e$. Include all refusals and divide by the total mass once. This gives
+
+$$
+ \frac{p}{p+p^2 Z}\le p,\qquad Z\ge1 .
+$$
+
+For each completed name $x$ of conditional mass $\mu_x>0$, write $w_x=\sqrt{\mu_x}f_x$. On a literal transition $i\to y$ let $\nu_i,\nu'_y$ be the old and new masses including the header. The work to deliver the entire address and the two endpoint credits satisfy $p^c\le\nu'_y$, $p^{I_i}\ge\nu_i$, $p^{I'_y}\ge\nu'_y$. Thus
+
+$$
+ p^{c-(I_i+I'_y)/2}\le\sqrt{\nu'_y/\nu_i}.
+$$
+
+The right sides telescope to $\sqrt{\mu_x}$ along the unique positive path. Now $0<f_x\le1$ and $1\le Z=\sum_x\mu_x f_x^2\le1$. All inequalities are equalities on every occupied path, starting at the first birth.
+
+In a second repetition leave no record of the branch en route. Let $\gamma$ be the product of the actual subsequent factors on $e$. The squared weight of the wrong old answer and refusals is at least
+
+$$
+ p^3\left\|w-\gamma\sum_x\sqrt{\mu_x}\,|x\rangle\right\|^2 .
+$$
+
+With no error or refusal we get $\gamma=1$. The work and credit bounds on the distinct time positions of $e$ make each factor at most one, hence one. Passive insertions contribute one. Omitting the early stop would allow a common attenuation of both branches in the late reading.
+
+For an alternative uniquely decodable code the separate path bound can fail. The [same proof, (Ск86я.3–4)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату) uses the coherent test first to force $f_x=\gamma$. The prefix mass bound gives $\sum_x\mu_x\log f_x^2\le0$. Only after establishing constancy is this average equal to $\log Z$. The early test supplies the other inequality.
+
+Both passes cost work. After the second, the exact product returns the borrowed names. The [complete clock calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) preserves the heat trace by conjugation, keeping the archive cut at its actual locations. With prior releases held fixed, one change on one current copy has
+
+$$
+ |\Delta\mathcal B'|=2m_c j(1)(2l-4)|\Delta K_*|,\qquad
+ \Xi'_k=2P_{<k}\Gamma_k .
+$$
+
+Here $P_{<k}$ is the number of old copies. Both the change and the gain have doubled. This is why the same normalized comparison applies. Using a polar normalization in just one of the two experiments would lose the bound on $Z$.
 
 ### 03.27.1 What the price at one starting point measures
 
@@ -1362,7 +1399,7 @@ in a list of length $Lg$. Ranks start at zero. Ask for **one fixed address** $(u
 
 The receiver with only that bit and data common to the two inputs must fail on at least one of them. A reader given the last version as well can invert the change in this example. If $H\le g$, every interior rank in this order succeeds. Hence the two required answers at this address already test $|\Delta K_*|\le16G$. The number of interior marks reached by the suffix is $\max(0,\lceil H/g\rceil-1)$.
 
-The comparison is exact for this schedule. Permitting a different order can move a disagreement away from this address. With unrestricted permutations one must instead use the count over all occupied names in §7.7ж.5. The [integer test](../05_EXPERIMENTS/CausalIntervals/check_price.py) checks both the address and the permutation control. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains when the temporal column at just one point matters. A physical argument must still establish the schedule, the deadline and the actual inputs of the receiver.
+The comparison is exact for this schedule. Permitting a different order can move a disagreement away from this address. With unrestricted permutations one must instead use the count over all occupied names in §7.7ж.5. The [integer test](../05_EXPERIMENTS/CausalIntervals/check_price.py) checks both the address and the permutation control. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains when the temporal column at just one point matters. The [first-return proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы) supplies the schedule, deadline and available inputs for its stated family.
 
 ### 03.27.5 Read the field equations before the return
 

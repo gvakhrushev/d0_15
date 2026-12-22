@@ -2688,6 +2688,10 @@ For the centred difference the symbol is $i\sin(2\pi k_\mu/n)/h$. When $n$ is ev
 
 An interior patch with a collar needs a boundary estimate or controlled smooth interpolants. To transfer the argument to actual records, compute the error in the discrete contracted Bianchi identity from the independent rows before using this norm. A geometrically small distance between records alone gives no bound on that error.
 
+The [two-leg calculation](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) uses centred differences for a different purpose. It estimates derivatives of smooth interpolants with a controlled error. No inverse inequality over arbitrary grid data is used. In particular the pure second difference has symbol $-4\sin^2(\pi k_\mu/n)/h^2$. Squaring the centred first difference instead would lose the alternating mode even on a single axis.
+
+The [accepted proof for one family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) starts with the original signed comparisons. The volume-normalized sum of their bounds tends to zero on smooth probes. This step does not need a discrete Poincaré inequality for centred gradients.
+
 ## Apparatus — sources & open obligations
 
 The GOLDEN references below identify the original formulations. Use the hypotheses in the revised sections and the [current evidence register](../02_REGISTRY/claims.csv) when citing a result.

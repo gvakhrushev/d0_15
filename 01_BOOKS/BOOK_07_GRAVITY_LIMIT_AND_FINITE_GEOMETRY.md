@@ -1,20 +1,20 @@
 # BOOK 07 — Gravity Limit and Finite Geometry
 
-**Which equation fixes the energy?** [The mixed comparisons](#0753-which-equation-is-missing) leave one constant under the local scale and current conditions. [One small interval](#0754-what-one-causal-interval-can-measure) can test it in the limit. **What needs independent review?** Can a receiver recover an old letter when one new letter is missing? How much can a payment at a delayed output change the two matter weights? The [proposed derivation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) uses both answers on the same record, under both signs of every allowed change.
+**What follows on one admitted family?** [Two old answers](#two-old-answers-on-one-clock) lead to the local Einstein equations with two scalar fields. [The reverse direction](#the-two-directions-of-the-limit) lifts every computable regular solution in scope. [One energy comparison](#0753-which-equation-is-missing) detects a false shortcut in which all mixed fluxes and local scale checks agree.
 
 **Standard-language guide.** A record stores information available to a later test. A projection selects degrees of freedom in a specified space. An operator on that space can have a
 spectrum, a heat trace and a first variation. A physical source requires the last of these on the full space of allowed changes. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
 
 ## 07.0 From verification to the field equations
 
-For the full derivation read [§7 of the closure contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений). Its [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) links the calculations. The [assembly](../02_REGISTRY/gr_assembly/VIEW.md) records which applications have been accepted.
+The [full proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) specifies a task with its holders, connections, widths and deadlines. The [reviewed application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) uses that same family throughout. To test a step, use the [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) and [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations). M1 does not select these devices for every observer.
 
-### Two positive results to reuse
+### Two earlier results with specified sources
 
 | Question | What the calculation gives | Boundary |
 |---|---|---|
 | Can all the equations hold on one curved finite example with unequal report costs? | An [interval certificate](../02_REGISTRY/research/sources/d0_original_unpadded42_2026-10-22/RESULT.json) for the original unpadded 0/10 code on a two-cell, three-node collar, with two nonparallel real matter sources. | One finite chart. [Local stability](../02_REGISTRY/research/A4D_ORIGINAL_UNPADDED_0_10_FULL42_SOURCE_ROBUSTNESS_2026_10_22.md) uses a bound on the complete added source in that chart. |
-| Can exact curved examples persist under refinement? | The [nonlinear Brinkmann family](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md) with the configured Golden-`J2` source. All 16 coframe, 24 Lorentz-link and two matter equations hold at free interior sites on every valid mesh. | Recovery for a specified family and action. A physical derivation must still identify the source and establish both directions of the limit. |
+| Can exact curved examples persist under refinement? | The [nonlinear Brinkmann family](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md) with the configured Golden-`J2` source. All 16 coframe, 24 Lorentz-link and two matter equations hold at free interior sites on every valid mesh. | Recovery for a specified family and action. This result by itself leaves the origin of that source unspecified. |
 
 The second example explains why it is worth solving the source problem. Take a local null coordinate $u$ and
 
@@ -33,19 +33,19 @@ $$
 
 Thus one fixed nonlinear metric is sampled exactly, and the matter history converges at order $h^2$. The [smooth extension](../02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md) solves a Dirichlet problem and gives interior estimates. Keep the midpoint, regularity and boundary hypotheses when using it.
 
-### A proposed derivation from two old answers
+### Two old answers on one clock
 
 Start with a ruling on a particular answer. After a loss, the second reader has three signatures, the old question c and one bit b for the answer. It must still be possible to distinguish “the answer was right” from “it was wrong.” Let d and f be the old and current names of the change of order. The unique transmitted bit is $b'=b\oplus[c=d]\oplus[c=f]$. When the names differ, exactly two of the nine questions require correction.
 
 [Comparing the orders](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) gives the determinant of four signed sums. This identity is [proved in Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean). A different claim concerns the physical effect of the corrections. In a single occupied channel only matching addresses can proceed immediately. The correction changes how many records must wait.
-**How to measure the price error.** Let $P$ select the active inputs and let $T$ be the actual transfer. If $PT^\dagger TP\le aP$ for a fixed $a>0$, add the deficits $a-\|Te_i\|^2$ over these inputs. The [sum bounds the archive error](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) for the proposed clock when $za<1$. A [single work bill](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) can bound the same sum. A prior payment fixes $a$ only if it stays fixed across the variations.
+**When can the old holder detect a mistake?** The old answer is due at the first actual return, after $V$. A second application restores the original letters even after a mistake. The [two-exchange argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы) therefore constrains the first passage. The [count at the end of this book](#reading-the-field-test-directly-from-the-record) gives $|\Delta K_*|\le16G$ in both directions.
 
-**Which field pays?** [Equal prices at the centre](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) allow different responses. Even [every completed transfer](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h) can agree. If the two matter fields carry weights $1+\delta$ and $1-\delta$ in place of equal weights, their squared velocities $32/225$ and $18/225$ leave a residual of magnitude $7\delta/75$ in the 00 equation. A [paid change of address](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания) controls this error when the rule for charging a delay can read only a limited part of the earlier record. Reading all the controlling letters restores the discrepancy. [§07.29](#0729-the-seam-in-one-and-four-dimensions) tests recovery from a reduced record.
+**How is the price fixed?** [Equal central prices](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) and even [equal completed transfers](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h) can leave different matter weights. On the admitted clock the [early handover and coherent repetition](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) fix the absolute and relative charges. Both passes cost work. The gain and price differences double together, leaving the same normalized response.
 
-### Which limit the new calculation must recover
+### The two directions of the limit
 
 In [§§7.7е–ж](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77е-цена-в-физических-переменных), the 26 values at each site and 48 on links vary independently. Even the incoming links of a changed site enter the calculation.
-Eliminating 32 internal equations leaves 42. Any other independent input still needs its own equation. With gain $\Gamma_h$ evaluated at the centre, the required estimates include
+First solve the equations for the 24 components of the connection difference and the eight components of the two internal vectors. The remaining 42 still include 24 equations for the common connection. For the normalized comparison below $\Gamma_h$ denotes the gain of the whole comparison, $2P_{<k}\Gamma_k$ on the two-pass clock. The estimates are
 
 $$
 \begin{aligned}\ell_h&=\Gamma_h^{-1}d_{\rm cmp}\mathcal B_h,\qquad A_hR_h=I,\\
@@ -55,7 +55,7 @@ $$
 
 $R_h$ lifts variations. Its norm matters because an error small on one set of probes can become large on the physical ones. On sharp records $d_{\rm cmp}$ uses the two actual price differences for each input on each copy, divided by their signed steps. The gain divides this response. Differentiating the rescaled value $\mathcal B_h/\Gamma_h$ would generally add a term.
 
-For convergent regular centres with vanishing full residual, the conditional limit is
+For the convergent regular centres of the [local contract](../02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md), the first-return bound forces the normalized residual to vanish. The 24 common connection equations determine the torsion-free connection. The result is
 
 $$
 D_\Omega e=0,\quad G_{\mu\nu}=\frac32\sum_{A\in\{0,15\}}
@@ -63,7 +63,7 @@ D_\Omega e=0,\quad G_{\mu\nu}=\frac32\sum_{A\in\{0,15\}}
 \qquad \Box_g\Phi_A=0,\qquad g=e^\top\eta e.
 $$
 
-The proposed recovery encodes each computable regular solution in one growing record, keeping earlier releases readable. The [simultaneous test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) changes all 42 coordinates with a single pair of histories. A vanishing normalized residual in the limit allows nonzero errors at finite mesh size. The factor $3/2$ comes from eliminating the internal variables and is specific to this source. On exact names take the two signed changes before any continuum derivative.
+Conversely, the [lift of a regular solution](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) encodes each computable solution in scope in a growing record. Earlier releases remain readable. The link errors are $O(h)$ and the other errors $O(h^2)$ for the regular rounding. Both eventually fit the first-return budget of order $\sqrt h$. This is recovery in the stated $\kappa$-topology. [Exact zeros at every sufficiently fine mesh](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response) are exhibited for a curved vacuum. The coefficient $3/2$ above is specific to the reduction of this source.
 
 The [original 216-component response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) is tracked separately. A selector introduced for a particular physical model cannot settle that original question.
 
@@ -97,7 +97,7 @@ third must identify which action is realized. The last needs all independent var
 A second direction starts from operators on finite algebras. For example, the Fibonacci
 approximately finite-dimensional algebra has a candidate seminorm $a\mapsto\|[D_N,a]\|$ in a chosen
 representation. `D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001` asks for the hypotheses of a
-quantum metric convergence theorem. The physical source would still have to be identified.
+quantum metric convergence theorem. A spectral comparison by itself leaves the physical source unspecified.
 
 ### Distinguish tolerance from equality
 
@@ -242,7 +242,7 @@ This sign test rules out a direct identification of an ordinary covariance with 
 $C\mapsto B^\top C B$ preserves nonnegativity. Even a convergent sequence of such forms on fixed test vectors remains nonnegative.
 
 Covariances can define spatial lengths after treating the kernel. For spacetime we need extra structure, for example a coframe $e$ and a signed form $\eta$
-giving $g=e^\top\eta e$. Section 07.0 specifies where such data enter the conditional equations. Deriving them from the physical comparison is still required.
+giving $g=e^\top\eta e$. In [the admitted family](#two-old-answers-on-one-clock) the columns are comparisons of origins. [Two-step readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) recover the same signed form.
 
 ## 07.4 Causal section and metrological separation
 
@@ -745,8 +745,8 @@ For example, a stable heat coefficient on a chosen graph can
 still be reported as a spectral calculation when the physical
 source is missing. It cannot settle the second question.
 
-For the present path to GR the relevant geometry already has an exact solution family.
-The first review question in [§07.0](#070-from-verification-to-the-field-equations) is whether another allowed execution could preserve the old verdict while changing the field response.
+For a direct check on the accepted family, compare [the actual two-step displacements](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) with the price.
+The [counterexample with a hidden internal vector](../05_EXPERIMENTS/CausalIntervals/check_delivery.py) shows why the comparison still needs the independent link equations.
 
 ## 07.16 Finding the evidence
 
@@ -1778,10 +1778,10 @@ This gives the Cauchy property and, in a complete space, the same tail bound to 
 
 Convergence of the metric alone leaves the matter source undetermined. Even two correct receipts can coexist with a failed equation. On [one exact record](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md) every continuous path through the discrete names has zero derivative, yet row 66 has response $3/16$. Change one old order, update every occurrence and keep the other controls, past and preparation fixed.
 
-* **Price.** Count the change $\Delta K_*$ in [immediate returns](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии). The turnaround must expose the bit before the inverse pass. For $l>2$ this leaves $b=2l-4$ adjacent pairs of joint contacts. Each contributes $N-K_*$ exits. Entry contributes $N^2-N$ independently of the field. At fixed entrance charge the full price change on one copy is $-m_c j(1)b\Delta K_*$.
+* **Price.** Count the change $\Delta K_*$ in [immediate returns](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии). Per pass, the two entries contribute $2(N^2-N)$ independently of the field. For $l>2$ the $b=2l-4$ adjacent pairs of contacts each contribute $N-K_*$ exits. With both passes paid, the change on one copy is $-2m_c j(1)b\Delta K_*$.
 * **One early bit.** At a mark $u$ on a scale of length $L$ the old reading is $y=(u+m)\bmod L$, with $m=0,1$. Did the reading increase by one without wrapping? For $u<L-1$ the answer is $m$. Submit either last letter after committing the input bit. If both submissions must give that same answer through a single bit, whether it changed is fixed at this mark. At $u=L-1$ both answers are no, so only the last mark of a row can carry a discrepancy.
 
-In [§7.7ж.5](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), take the one group with $c=f=1$ and $d=\pm1$. Its two yes counts differ by $\Delta K_*/16$. There are $G=576qD_2(16T)^3 N_D$ rows for $N_D$ starting sites, $q$ copies and $D_2=3432$ paths. Pair equal answers and place any unmatched answers at distinct last marks. [Lean checks both directions](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2874-L2960). At $h=1/n$, $M=n^6$ the exact test is
+In [§7.7ж.5](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), take the one group with $c=f=1$ and $d=\pm1$. Its two yes counts differ by $\Delta K_*/16$. There are $G=576qD_2(16T)^3 N_D$ rows for $N_D$ starting sites, $q$ copies and $D_2=3432$ paths. Pair equal answers and place any unmatched answers at distinct last marks. [Lean checks both directions](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2874-L3025). At $h=1/n$, $M=n^6$ the exact test is
 
 $$
 |\Delta K_*|\le16G \quad\Longleftrightarrow\quad r=\frac{n^8|\Delta K_*|}{32qD_2(2T)^4}\le73728\,N_D\,n^8/T .
@@ -1790,11 +1790,13 @@ $$
 At fixed entrance charge, $r$ is the absolute price change divided by the gain on one copy, $h^4$ and the step $1/M$. Use $K=h\omega$ on links. With $n=4^j$, $T=n^{12}\sqrt n$ and a fixed interior box, the bound is $O(\sqrt h)$.
 
 * **Recovery.** The 74 densities of a lifted computable regular solution are $O(h)$ or smaller in both directions. Use the literal code with $\gamma=1$. Rounding eventually fits the bound.
-* **Necessity.** Test every free site and link on every copy. For a fixed $a$ use $j(a)$ in place of $j(1)$ in the reference gain. In this test the [total deficit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) must be $o(\Gamma_h^{(a)} h^4/M)$ for the stated bound, uniformly over both signs. Include the heat term, the [old responses](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) and any free payments before solving the 32 internal equations.
+* **Necessity.** At every free site and link keep **both** signs on every copy. When summed against bounded tests with quadrature weight $h^4$ and averaged over copies, the bound tends to zero since $74 N_D h^4=O(1)$. The [review](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) also accounts for heat, old responses and the norm of the right inverse. Only then eliminate 32 of the 74 rows.
 
-[Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4019-L4050) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes. Removing matter while keeping the metric fails rows 1 and 5. The affine counterexample fails row 66. With $T=n^{12}$ the bound would be $9/8$, missing that counterexample. Indices start at zero.
+[Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4087-L4135) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes. Removing matter while keeping the metric fails rows 1 and 5. The affine counterexample fails row 66. With $T=n^{12}$ the bound would be $9/8$, missing that counterexample. Indices start at zero.
 
-**Can the earlier answer still be recovered?** On [one proposed connection](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения), let the two holders exchange one old letter and one new letter if the internal answer is wrong. Leave all names in the count. If AB becomes BA, the new first letter is B. A second valid output BB has the same first letter, yet its input was BB. Withholding just the second letter makes the two previous answers indistinguishable, even if every other output is visible. [Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L3330-L3401) checks the implication for a permutation on the entire record. The [previous delay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5817-L5890) also detects the error on the continued input. This test requires a physical link to the previous record. Giving the reader both letters lets it invert the transfer.
+**Why the first return matters.** In the [exchange test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения), the transformation $AB\mapsto BA$ can hide the old letter when $BB$ stays $BB$. The first holder sees $B$ in both cases. [Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L3393-L3455) checks the implication on a complete permutation, with the diagonal condition. The [previous delay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L6356-L6482) also detects the error on the continued input. In the [admitted connection](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы), the old holder first regains its socket after $V$. Giving it both letters or waiting for $V^2$ removes this test.
+
+**What would change the result?** In another apparatus the [total deficit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) bounds the archive error if $PT^\dagger TP\le aP$ and $za<1$. A [single bill](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) can bound that deficit. The [alternative test using a change of address](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания) relies on limited access to controlling letters. With unrestricted access in that alternative, opposite changes $\pm\delta$ of the two matter weights can leave a $00$ residual of magnitude $7\delta/75$. The early handover in the two-pass proof detects the common charge without this access restriction.
 
 ## 07.53 Which equation is missing?
 
@@ -1964,7 +1966,7 @@ $$
 
 For an independent algebraic check use $L=\sum_{i\prec j}(\Phi_j-\Phi_i)/(N(N-1))$. In the flat ordered pair the three future-directed increments from tip to tip are exchangeable. Permuting the increments preserves their sum, the cone constraints and the integration measure. Their mean is $u/3$ at unit duration. Multiplying by the pair fraction gives $L/\tau=\partial_u\Phi/60+o(1)$ under the corresponding first moment bound. Hence another expression for the same limit is $315d_2/2+90v_1-48600\,|L|^2/\tau^2$.
 
-On the family of §07.53 this test has limit $-7Ce^{2\Sigma}$. A **single shrinking family** at one point with $B\to0$ then fixes $C=0$ throughout the component. A finite sample cannot establish this limit. Without the nine projections a zero of $B$ alone permits cancellation between $S$ and $\lambda$. [The tests](../05_EXPERIMENTS/CausalIntervals/README.md) recover $-105/16$ on the extra expanding solution. Agreement between the calculated and observed geometry would still need an explanation of why the physical price makes this response vanish.
+On the family of §07.53 this test has limit $-7Ce^{2\Sigma}$. A **single shrinking family** at one point with $B\to0$ then fixes $C=0$ throughout the component. A finite sample cannot establish this limit. Without the nine projections a zero of $B$ alone permits cancellation between $S$ and $\lambda$. [The tests](../05_EXPERIMENTS/CausalIntervals/README.md) recover $-105/16$ on the extra expanding solution. In the admitted family, the [first-return test](#reading-the-field-test-directly-from-the-record) makes the normalized response vanish. A measurement on another apparatus tests that conclusion on its own data.
 
 ### Compare a pair count directly to the price
 

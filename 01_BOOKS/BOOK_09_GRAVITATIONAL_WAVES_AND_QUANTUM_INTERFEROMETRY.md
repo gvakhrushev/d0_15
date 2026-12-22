@@ -103,7 +103,7 @@ An observable train needs nonzero reflectivity, a scattering response and separa
 
 The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.json) and [control matrix](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_NEGATIVE_CONTROL_MATRIX.csv) record what was proposed (`D0-HORIZONLESS-ECHO-PASSPORT-001`, `D0-ECHO-NEGATIVE-CONTROL-PROTOCOL-001`). The historical status string predates the present review. Without a numerical window, recovery threshold and statistical decision rule the comparison remains incomplete.
 
-**Back to gravity.** Even a successful wave search would leave the physical source, the independent equations and both limit arguments in [the GR closure contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) to be justified.
+**Back to gravity.** A comparison with detector strain requires propagation, calibration and an observation model. The [local family accepted in A–D](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) supplies a different test here. One can compare measured tidal curvature with the source on the very same history.
 
 ## 09.10 A scalar wave and a change in the metric source
 
