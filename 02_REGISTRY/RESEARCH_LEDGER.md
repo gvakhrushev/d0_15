@@ -15,7 +15,23 @@ bounds the signed changes of the count. The [same-clock price](research/D0_GR_CL
 transfers the bound to 74 responses on a regular local family with two scalar fields.
 Independent review of both physical steps and the limits is pending.
 
+### Stop at the agreed goal
+
+Use the [decision rule](research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+and `python3 -B tools/gr_assembly.py finish`. The current application retains
+`admission` and `work`. A claim about one input moves to review. Only the
+existing pinned assembly decisions can discharge the GR goal. The
+[Lean theorem](gr_assembly/GRFinish.lean) checks the conditional composition
+on one family. The original RAW-216 terminal has its own owner.
+
 ### Decide before calculating
+
+Apply the [M1 argument](research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
+to the proposed law and its alternatives. If the full response changed or
+a residual survived, which required test could a second observer no longer
+repeat? Trace any compulsory choice to the actual operation that needs it.
+The [Russian guide](research/D0_RESEARCH_MAP_RU.md#как-доказывать-необходимость-из-m1)
+works through the distinction between detecting a residual and correcting it.
 
 Run `python3 -B tools/gr_assembly.py firewall` in the checkout under review.
 Follow the first listed premise. When the list is empty,

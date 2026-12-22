@@ -8,6 +8,7 @@ research is searchable evidence, never an automatic scientific status upgrade.
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -17,6 +18,7 @@ import sys
 
 import gr_synthesis
 import gr_firewall
+import gr_finish
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = "02_REGISTRY/gr_assembly"
@@ -134,10 +136,12 @@ def evidence_bytes(root: Path, evidence: dict) -> bytes:
     return data
 
 
-def load(root: Path) -> dict:
+def load(root: Path, *, read=None) -> dict:
     root = root.resolve()
-    contract = json.loads((root / DIRECTORY / "contract.json").read_text(encoding="utf-8"))
-    intake = json.loads((root / DIRECTORY / "applications.json").read_text(encoding="utf-8"))
+    if read is None:
+        read = lambda path: (root / path).read_text(encoding="utf-8")
+    contract = json.loads(read(gr_finish.CONTRACT))
+    intake = json.loads(read(gr_firewall.INTAKE))
     require(contract.get("schema") == "d0-gr-assembly/1", "unsupported assembly schema")
     require(intake.get("schema") == "d0-gr-applications/1", "unsupported applications schema")
     imported = json.loads(evidence_bytes(root, contract["legacy_import"]))
@@ -862,6 +866,28 @@ def retirement_check(model: dict, task_id: str) -> None:
         require(not missing, "Ready submission requires complete reviewable terminal premises: " + ", ".join(sorted(missing)))
 
 
+def repeated_inputs(model: dict, target: str | None = None) -> list[dict]:
+    """Trace the validated method graph only. A direct use may still need its own map."""
+    obligations = model["obligations"]
+
+    @lru_cache(None)
+    def required(name):
+        # One method needs all its inputs. Alternative methods share only the intersection.
+        routes = [set().union(*(required(d) for d in m["requires"]))
+                  for m in obligations[name]["methods"]]
+        return {name} | set.intersection(*routes)
+
+    rows = []
+    for name in ([target] if target else obligations):
+        for method in obligations[name]["methods"]:
+            deps = method["requires"]
+            for dep in deps:
+                via = [other for other in deps if other != dep and dep in required(other)]
+                if via:
+                    rows.append({"target": name, "method": method["id"], "input": dep, "also_required_by": via})
+    return rows
+
+
 def context(model: dict, task_id: str) -> str:
     binding = model["contract"]["task_bindings"].get(task_id)
     if not binding:
@@ -874,6 +900,9 @@ def context(model: dict, task_id: str) -> str:
              f"Consumer: {binding['consumer']}", "Obligations: " + ", ".join(binding["obligations"])]
     for assumption in binding["assumes"]:
         lines.append("Retained assumption: " + assumption)
+    for row in repeated_inputs(model, binding["consumer"]):
+        lines.append(f"Reuse check for {row['target']}/{row['method']}: {row['input']} is also required by "
+                     f"{', '.join(row['also_required_by'])}. Check the same evidence and maps before repeating work.")
     for key in ["carrier", "action", "variations", "source", "normalization", "refinement", "scope"]:
         lines.append(f"{key.capitalize()}: {iface[key]}")
     for extra in binding.get("additional_interfaces", []):
@@ -884,6 +913,9 @@ def context(model: dict, task_id: str) -> str:
     lines.append("Read: " + c["route"] + "; " + DIRECTORY + "/README.md")
     lines.append("Before a new GR calculation, check " + GR_GUIDE)
     lines.append("For #334 run python3 -B tools/gr_assembly.py firewall and identify the changed physical input.")
+    if task_id == gr_firewall.TASK and (model["root"] / gr_firewall.ARGUMENT).is_file():
+        lines.append("One admitted family. Preflight: python3 -B tools/gr_assembly.py finish --target NAME")
+        lines.append("GR frontier: " + json.dumps(finish(model)["frontier"], ensure_ascii=False))
     lines.append("Check intake: python3 tools/gr_assembly.py template " + task_id)
     return "\n".join(lines)
 
@@ -1346,6 +1378,7 @@ def why(model: dict, name: str) -> dict:
     require(name in model["obligations"], f"unknown obligation {name}")
     ob, state = model["obligations"][name], evaluate(model)
     return {"id": name, "statement": ob["statement"], "interface": ob["interface"],
+            "repeated_inputs": repeated_inputs(model, name),
             "discharged": name in state["closed"], "application": state["witnesses"].get(name),
             "methods": [{"id": m["id"], "missing": sorted(set(m["requires"]) - state["closed"])} for m in ob["methods"]],
             "applications": [{"id": a["id"], "review": a["review"]["state"],
@@ -1354,6 +1387,15 @@ def why(model: dict, name: str) -> dict:
             "historical_candidate": "legacy:" + name if "legacy:" + name in model["results"] else None,
             "consumers": sorted(downstream(model, name)),
             "rule": "A candidate or a ready input does not prove this conclusion. Supply a typed, independently accepted application."}
+
+
+def finish(model: dict) -> dict:
+    text = (model["root"] / gr_firewall.ARGUMENT).read_text(encoding="utf-8")
+    rows, proof = gr_firewall.parts(text)
+    view = gr_finish.plan(model, evaluate(model), proof)
+    if rows and not view["stop"]:
+        view["first_author_quote"] = "> " + rows[0][2:]
+    return view
 
 
 def firewall_focus(model: dict) -> dict:
@@ -1365,19 +1407,27 @@ def firewall_focus(model: dict) -> dict:
         view["next_check"] = "Check the #334 task binding in this checkout before using the assembly."
         return view
     slot = why(model, owner["slot"])
+    view["repeated_inputs"] = repeated_inputs(model, owner["consumer"])
     applications = [a for a in slot["applications"] if a["review"] != "rejected"]
     view["assembly"] = {"obligation": slot["id"], "discharged": slot["discharged"],
                         "application": slot["application"], "applications": applications}
+    necessity = (" Drop or weaken one added condition. If the premise fails, which required check can a second "
+                 "observer no longer repeat? Apply M1 to both rules. Check maps before reusing repeated inputs.")
     if view["remaining"]:
-        step = "Test the first listed premise on the same record before refining a component."
+        step = "Test the first listed premise on the same record before refining a component." + necessity
     elif slot["discharged"]:
         step = "Run python3 -B tools/gr_assembly.py why positive_gr to check downstream obligations."
     elif any(a["retained_assumptions"] for a in applications):
         step = ("Test the retained assumptions on the same execution. "
-                "Check its full response and law of motion.")
+                "Check its full response and law of motion." + necessity)
     else:
         step = ("Review the quoted premises against the assembly. "
                 "An empty proof list does not discharge the physical obligation.")
+    view["finish"] = finish(model)
+    if view["finish"]["stop"]:
+        step = "STOP. The declared GR assembly is discharged. Keep stronger questions separate."
+    elif any(r.get("quoted_for_review") for r in view["finish"]["frontier"]):
+        step = "Review the quoted inputs on that same family. Do not submit them twice."
     view["next_check"] = step
     return view
 
@@ -1470,6 +1520,12 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("check")
+    p = sub.add_parser("finish", help="one GR family: exact inputs, admission to work, Lean consumer or stop test")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--target", help="refuse a detour or a repeated submission before starting")
+    mode.add_argument("--require-closed", action="store_true", help="fail unless GR is independently discharged")
+    mode.add_argument("--lean", action="store_true", help="compile and inspect the conditional §7 consumer")
+    p.add_argument("--base", help="with --lean, reject changed disconnected proofs relative to this commit")
     p = sub.add_parser("firewall", help="show proof inputs and assembly review or test a PR 334 change")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--base", help="compare one checkpoint against this commit")
@@ -1495,7 +1551,18 @@ def main(argv=None) -> int:
             print(json.dumps(data, ensure_ascii=False, indent=2) if args.json else gr_synthesis.render(data), end="\n")
             return 0
         model = load(args.repo_root)
-        if args.command == "firewall":
+        if args.command == "finish":
+            if args.base and not args.lean:
+                ap.error("finish --base requires --lean")
+            data = finish(model)
+            if args.target is not None:
+                data["selected"] = gr_finish.preflight(model, data, args.target)
+            if args.require_closed and not data["assembly_complete"]:
+                gr_finish.stop("GR remains open. Current frontier: " +
+                               json.dumps(data["frontier"], ensure_ascii=False))
+            if args.lean:
+                data["lean"] = gr_finish.lean(model["root"], args.base)
+        elif args.command == "firewall":
             if args.line:
                 data = gr_firewall.check_line(model, args.ref)
             elif args.base or args.cached:
@@ -1507,6 +1574,7 @@ def main(argv=None) -> int:
             data = {"valid": True, "obligations": len(model["obligations"]), "results": len(model["results"]),
                     "active_results": len(model["intake"]["results"]),
                     "active_result_limit": model["contract"]["registry_budget"]["max_active_results"],
+                    "repeated_inputs": repeated_inputs(model),
                     "discharged": len(evaluate(model)["closed"]), "scientific_promotion": False}
             line = gr_firewall.ci_check(model)
             if line is not None:
@@ -1554,6 +1622,8 @@ def main(argv=None) -> int:
                                [{"attempt": a["id"], "action": "independent-scoped-review", "scope": a["scope"]}
                                 for a in model["attempts"].values() if a["review"]["state"] == "proposed"],
                     "authority": "Recommendations do not reserve execution or bypass CONTROL, prerequisites or WIP."}
+            if gr_firewall.TASK in model["contract"]["task_bindings"] and (model["root"] / gr_firewall.ARGUMENT).is_file():
+                data["finish"] = finish(model)
         elif args.command == "why":
             data = why(model, args.obligation)
         elif args.command == "search":

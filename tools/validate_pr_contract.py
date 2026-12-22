@@ -20,6 +20,8 @@ import sys
 import tempfile
 from typing import Any
 
+from check_criteria import check_blocks
+
 REPO_SLUG = "gvakhrushev/d0_15"
 TASK_RE = re.compile(r"(?mi)^Task:\s*`?([A-Z0-9][A-Z0-9_-]*)`?\s*$")
 CLASS_RE = re.compile(r"(?mi)^Class:\s*`?(CONTROL|WORKER|EXPENSIVE)`?\s*$")
@@ -122,6 +124,11 @@ def validate_event(event: dict[str, Any], root: pathlib.Path) -> None:
     number = pr.get("number") or event.get("number")
     if not number:
         raise ContractError("pull_request number missing from event")
+
+    try:
+        check_blocks(body, f"PR #{number}")
+    except ValueError as exc:
+        raise ContractError(str(exc)) from exc
 
     if task_id == CONTROL_PLANE:
         if task_class != "CONTROL":

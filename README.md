@@ -10,6 +10,73 @@ physical theory.
  · [Books](#books) · [Results](#find-a-result) · [Checks](#reproduce-a-result)
  · [Working in the repository](AGENTS.md)
 
+## When the GR derivation is finished
+
+The [scope agreed in A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
+requires **one physically justified family**. Keep the complete price, independent
+variations, forward limit and recovery on that family. Universal uniqueness of
+the apparatus and RAW-216 are separate questions.
+
+Run `python3 -B tools/gr_assembly.py finish` before starting. It reads the
+existing assembly and shows which inputs are open and which need review.
+The [Russian decision guide](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+and the [Lean consumer](02_REGISTRY/gr_assembly/GRFinish.lean) distinguish
+the conditional theorem from an accepted physical application.
+`finish --require-closed` fails while the GR assembly is open.
+
+## M1 and independent verification
+
+**Assume the proposed rule fails. Which required check can a second observer
+no longer perform?** Fix the preparation, allowed operations and the evidence
+available to that observer. Say in advance [what would refute the claim](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L287-L301)
+and how to repeat the test without relying on the first observer's verdict.
+
+Suppose a future question requires different answers in two cases. If all
+available evidence is identical, no reader can reliably tell which answer
+to give. That contradiction forces the system to preserve the distinction.
+It leaves open how the system records it.
+
+[M1](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L513-L531) rules out
+dependence on a compulsory external catalogue. Apply it **to the choice of
+rule itself**, including our preferred rule. Can every alternative be shown
+to lose a required distinction or to need an extra choice that the system
+cannot supply? One admissible counterexample defeats necessity. A successful
+replay of a chosen rule establishes only what that rule does.
+
+Use the [proof by contradiction in Book 00](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L438-L460)
+and the [D0 proof method](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification).
+Before calculating, say which step in the full argument each outcome would
+change. If neither would, stop and revisit the missing premise.
+
+### Checking for extra conditions
+
+**What breaks if we drop this condition?** Hold the task and the required
+answer fixed. Try the existing proof with one less condition, then with a
+weaker one. A failed proof step tells us where to look for a counterexample.
+After a successful removal, test the remaining conditions again.
+
+For a finite decision, label each case independently of the proposed test.
+This example checks for the two distinct roots of $t^2-t-1$ in either order.
+`A` checks that the sum is $1$ and `B` that the product is $-1$. A `1`
+means the pair meets the goal or passes the named condition. The last two
+rows show what each condition prevents.
+
+```sh
+python3 -B tools/check_criteria.py <<'CSV'
+case,goal,A,B
+phi-psi,1,1,1
+"(1,-1)",0,0,1
+"(0,1)",0,1,0
+CSV
+```
+
+The [checker](tools/check_criteria.py) reports wrong decisions, then tests
+for dispensable conditions on the supplied rows. To assert an exact,
+irredundant test there, put the CSV in a `d0-criteria` fenced block in the
+existing brief or PR body. Dispatch and CI check that claim. Use ordinary
+`csv` for open experiments. See the [proof and limits](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#checking-for-extra-conditions)
+and [пример на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#как-убрать-лишние-условия).
+
 ## Where the argument stands
 
 **The derivation of general relativity is open.** The [assembly](02_REGISTRY/gr_assembly/VIEW.md)
