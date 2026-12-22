@@ -213,4 +213,108 @@ theorem full_return (s t θ : Bool) (out : Bool → Bool) :
 
 end LateComparison
 
+
+/-! Full occupied packet. At each submission the receiver's record
+must be reversible once that submission is disclosed. The comparison
+itself can use the whole record and has no time or circuit bound. -/
+section WholePacket
+
+open D0GRExecution
+
+variable {X Y : Type*} [DecidableEq X] [Fintype X] [Fintype Y]
+
+private theorem packed_one (A B Z : Finset X) (f g : X → Y)
+    (hf : Function.Injective f) (hg : Function.Injective g)
+    (separate : ∀ x y, x ∉ Z → y ∉ Z → x ∈ A → y ∉ B → f x ≠ g y) :
+    A.card + Fintype.card X ≤ B.card + Fintype.card Y + 2 * Z.card := by
+  classical
+  have dis : Disjoint ((A \ Z).image f) (((Finset.univ \ B) \ Z).image g) := by
+    refine Finset.disjoint_left.mpr ?_
+    intro w hw hv
+    obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hw
+    obtain ⟨y,hy,e⟩ := Finset.mem_image.mp hv
+    obtain ⟨a,z⟩ := Finset.mem_sdiff.mp hx
+    obtain ⟨d,t⟩ := Finset.mem_sdiff.mp hy
+    exact separate x y z t a (Finset.mem_sdiff.mp d).2 e.symm
+  have h := Finset.card_le_univ (((A \ Z).image f) ∪ (((Finset.univ \ B) \ Z).image g))
+  rw [Finset.card_union_of_disjoint dis, Finset.card_image_of_injective _ hf,
+      Finset.card_image_of_injective _ hg] at h
+  have aux (U : Finset X) : U.card ≤ (U \ Z).card + Z.card := by
+    rw [Finset.card_sdiff_add_card]
+    exact Finset.card_le_card Finset.subset_union_left
+  have ha := aux A
+  have hb := aux (Finset.univ \ B)
+  have hu := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ B)
+  rw [Finset.card_univ] at hu
+  omega
+
+/-- A and B are counted on *different* working charts. Z need only
+contain the inputs on which the old question differs from the literal
+old polarity. Only a comparison of two records is required. -/
+theorem whole_packet (A B Z : Finset X) (b m : X → Bool)
+    (old : ∀ x ∉ Z, m x = b x)
+    (f g : X → Y) (back₀ back₁ : Y → X)
+    (restore₀ : Function.LeftInverse back₀ f) (restore₁ : Function.LeftInverse back₁ g)
+    (read : Y → Bool)
+    (show₀ : ∀ x, read (f x) = delivered A x (b x))
+    (show₁ : ∀ x, read (g x) = delivered B x (b x))
+    (judge : Y → Y → Bool)
+    (self : ∀ x, judge (f x) (f x) = false)
+    (other : ∀ x y, m x ≠ m y → judge (f x) (g y) = true) :
+    A.card + Fintype.card X ≤ B.card + Fintype.card Y + 2 * Z.card ∧
+    B.card + Fintype.card X ≤ A.card + Fintype.card Y + 2 * Z.card := by
+  have agree : ∀ x y, x ∉ Z → y ∉ Z → f x = g y → (x ∈ A ↔ y ∈ B) := by
+    intro x y hx hy e
+    have eqm : m x = m y := by
+      by_contra h
+      exact separate_bit judge (self x) (other x y h) e
+    rw [old x hx,old y hy] at eqm
+    have out := congrArg read e
+    rw [show₀,show₁,eqm] at out
+    by_cases ha : x ∈ A <;> by_cases hb : y ∈ B <;>
+      simp [delivered,ha,hb] at out ⊢
+  exact ⟨packed_one A B Z f g restore₀.injective restore₁.injective
+    (fun x y hx hy ha hb e => hb ((agree x y hx hy e).mp ha)),
+    packed_one B A Z g f restore₁.injective restore₀.injective
+    (fun y x hy hx hb ha e => ha ((agree x y hx hy e.symm).mpr hb))⟩
+
+/-- Restore only the original number at the open turn. Both genuine
+answers remain on their physical places. This map also performs the
+reverse operation once the private letter is made available. -/
+def turnWord (C : Finset X) (θ s : Bool) (v : X × Bool × Bool) :
+    X × Bool × Bool :=
+  (v.1, delivered C v.1 v.2.1, v.2.2 ^^ θ ^^ s)
+
+omit [Fintype X] in
+theorem restore_word (C : Finset X) (θ s : Bool) :
+    Function.Involutive (turnWord C θ s) := by
+  rintro ⟨x,b,z⟩
+  by_cases h : x ∈ C <;> cases z <;> cases s <;> cases θ <;>
+    simp [turnWord,delivered,h]
+
+/-- The same decoder works for arbitrary original marks without knowing
+either submission or the actual order. The literal b is used throughout.
+Z here contains all terminal indices before the fourfold replication. -/
+theorem recover_packet (A B Z : Finset X)
+    (counts : A.card ≤ B.card + Z.card ∧ B.card ≤ A.card + Z.card) :
+    ∃ (p q : Equiv.Perm X) (ask : X × Bool × Bool → Bool),
+      ∀ (θ s : Bool) (x : X) (b z : Bool),
+        ask (turnWord (if s then B.image q else A.image p) θ s (x,b,z)) =
+          if x ∈ Z then false else b := by
+  obtain ⟨p,q,ok⟩ := late_recovery A B Z counts
+  refine ⟨p,q,fun v => if v.1 ∈ Z then false else delivered (A.image p) v.1 v.2.1,?_⟩
+  intro θ s x b z
+  by_cases hz : x ∈ Z
+  · simp [turnWord,hz]
+  · have eq := (ok x hz s false b b).mpr rfl
+    simp only [Bool.false_eq_true, if_false] at eq
+    simp only [turnWord,eq]
+    by_cases h : x ∈ A.image p <;> simp [delivered,h,hz]
+
+#print axioms whole_packet
+#print axioms restore_word
+#print axioms recover_packet
+
+end WholePacket
+
 end D0.FirstExposure

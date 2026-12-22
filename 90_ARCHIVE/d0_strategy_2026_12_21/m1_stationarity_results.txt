@@ -63,9 +63,14 @@ two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
 Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
 Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
 Nested: first archive shift and same full price differences -7.4293612e-06 0.0001258850698 0.0001258850698
+Whole packet: open l=3 before and after the two commands, both changes 61465 69659 0.0001258850698 0.0001258850698
+full chronological projection and double-swap defect 460829 0.6180339887498948 0.6180339887498948
+full chronological projection and double-swap defect 460829 0.6180339887498948 0.6180339887498948
+Whole packet: open l=2 including continuation, both changes zero 2319 460829
 Late old bit: all tables and orders, readable on one, two, two plus old parity 512 4 8 32
 Late old bit: exact minima (pairs, chart pairs), raw letters, full lists [(0, 182), (4, 56), (8, 16), (12, 2)] 1024 1073741824
 Late old bit: paired conflicts on two equal-price arrangements [0, 0] [12, 12]
+Whole packet: sharp extra states and conflicts after erasing one letter [(0, 182), (4, 56), (8, 16), (12, 2)] rank visible vs undone 0 8
 Unit torus, 56 internal equations at the centres. Matter coefficient 268435456/1502700975 0.17863531099392546
 One old sign transported 4 4 1 time layers 96
 One old sign transported 4 256 64 time layers 96
@@ -218,3 +223,6 @@ Conditional implication only. GR_closed=false.
 'D0.FirstExposure.late_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.late_xor_example' does not depend on any axioms
 'D0.FirstExposure.full_return' does not depend on any axioms
+'D0.FirstExposure.whole_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.restore_word' depends on axioms: [propext, Quot.sound]
+'D0.FirstExposure.recover_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
