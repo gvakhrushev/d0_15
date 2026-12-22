@@ -11,7 +11,7 @@ eigenvalues. A comparison of two records can still detect a change of orientatio
 3. Vary every independent field with its boundary conditions (§03.8). Test the physical source after transport and refinement in
   [the joint argument, §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
 
-In [the proposed clock](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи), even the branch that has already answered must be paid for at each handoff. Conditioning on the longer branch hides a common surcharge. An absolute charge needs its own evidence. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) tests the effect of an actual change of order.
+In [one proposed clock](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи) a holder has already answered and must still pass on that answer. Conditioning on the other branch hides a common charge. [Two requests by number](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи) determine the later charges under a contraction assumption. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) tests the resulting price.
 
 **Standard-language guide.** A scene is a finite complex, a tick a step of evolution and the archive the complement of the retained space. A projection,
 a partial trace and a measurement give different maps. Specify the map at each
@@ -1144,7 +1144,7 @@ With $\beta>0$, finite self-adjoint $\Delta_N(V)$ and the determinant domain of 
 Here $\beta^{-1}$ multiplies only the heat term. At fixed $\beta,z$ stationarity requires
 $0=-\operatorname{Tr}(e^{-\beta\Delta_N}\delta\Delta_N)/\operatorname{Tr}(e^{-\beta\Delta_N})+\operatorname{Tr}(\Pi_{\rm fb}\delta F_N)$
 on every allowed smooth variation, by cyclicity even for noncommuting changes. For $V_N=\operatorname{rank}P_N$, the step $A_{N+1}-A_N$ is per unit rank only if $V_{N+1}-V_N=1$.
-On discrete names the ordinary derivative can vanish along every continuous path while a [finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). The [first measurement](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) tests a unit increment before the complete reply becomes available. With a one-bit receiver it bounds both signed changes. The payment for passing that bit through the full clock still needs a derivation.
+An ordinary derivative can vanish along every continuous path of exact names while a [finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). The [first reading](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) bounds the change in the count. The [proposed price calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи) retains the first common amplitude $\gamma$. It changes the heat term and one feedback eigenvalue, from $1$ to $p+p^2\gamma^2$.
 
 ## 03.26 Golden tick gate
 
@@ -1243,8 +1243,8 @@ uses the gate, the full action and one retained comparison. Three questions dete
    The operation must carry the old names and address and reconcile both references in both orientations, or give an equivalent complete source.
 2. Does the work and information balance of §03.3.0a
    give the action of §03.25 on the same clock?
-   Include preparation, failures, records, controls and the final comparison.
-   Bound the derivative of the entire remainder.
+   Include preparation, failed requests, controls and the final exchange.
+   Check the response to the first charge even when no receipt can measure it in isolation.
 3. Which variations are independent on that execution?
    Carry the internal equations and boundary data through the physical map.
    Estimate the error after division by the actual nonzero gain in the required norm.

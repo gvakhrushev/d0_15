@@ -1788,9 +1788,9 @@ with the no-hidden-response form
 D0.finite_effect_born_no_hidden_response
 ```
 
-The result fixes probabilities for the given responses. Many detector models could supply the same list.
+The response fixes the probabilities. The converse fails. Multiplying all responses by the same positive number leaves them unchanged. For a [delivery with several possible times](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи), conditioning separately at each time also loses the relative weights of the times.
 
-Coarse-graining is also not a new probability postulate.  If a map `π : I -> K` merges fine outcomes into a coarse outcome `k`, the coarse response is the aggregate
+If `π : I -> K` groups fine outcomes under one label `k`, add their responses before normalizing.
 
 ```math
 r_k^{coarse}=\sum_{i:\,\pi(i)=k}r_i.

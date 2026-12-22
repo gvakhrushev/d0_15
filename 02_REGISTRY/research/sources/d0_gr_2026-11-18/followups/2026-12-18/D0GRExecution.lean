@@ -2949,4 +2949,84 @@ theorem first_reading_iff [Fintype X] (A B Z : Finset X) :
 
 end FirstReading
 
+section PaidCalls
+
+/-- The ordinal after the old prefix lands at the first disclosure on
+the delayed name. The higher ordinal cannot be reached before the deadline.
+There can be arbitrarily many fully open preparation stages. -/
+theorem two_duties (a c m u v n : ℕ)
+    (prior : c ≤ a) (delayed : 0 < a → c < a)
+    (spacing : v ≤ u+m) (missed : n+m < v) :
+    (a = 0 → c+1 = 1) ∧ (0 < a → 0 < c+1 ∧ c+1 ≤ a) ∧
+    n < u := by omega
+
+/-- Normalizers need not be known. One shared outgoing name with
+unmodified positive mass determines their ratio. -/
+theorem one_common_name {mass w z z' : ℝ} (occupied : 0 < mass)
+    (here : w / z = mass) (there : w / z' = mass) : z = z' := by
+  have nz {a : ℝ} (h : w / a = mass) : a ≠ 0 := fun e => by
+    rw [e, div_zero] at h
+    exact occupied.ne h
+  exact mul_left_cancel₀ occupied.ne' (((div_eq_iff (nz here)).mp here).symm.trans
+    ((div_eq_iff (nz there)).mp there))
+
+/-- Three overlaps on one launch. Intermediate readings may have
+different normalizers, and the two appearances of the delayed
+cylinder need not have the same raw weight. -/
+theorem two_paid_calls {μ ν w b v z o r f : ℝ} (delay : 0 < μ) (early : 0 < ν)
+    (next : w/z = μ) (openB : w/o = μ)
+    (openA : b/o = ν) (againA : b/r = ν)
+    (againB : v/r = μ) (last : v/f = μ) :
+    z = o ∧ o = r ∧ r = f ∧ z = f := by
+  have a := one_common_name delay next openB
+  have h := one_common_name early openA againA
+  have g := one_common_name delay againB last
+  exact ⟨a,h,g,a.trans (h.trans g)⟩
+
+/-- A fully paid isometry at the last stage already occupies the
+perpendicular direction. Test real linear combinations of the two
+input columns. No reading of the waiting child is needed. -/
+theorem hidden_child (x y s p d : ℝ)
+    (contractive : ∀ t : ℝ, d + 2*t*(-p*x+s*y) + t^2 ≤ 1+t^2) :
+    s*y = p*x := by
+  by_contra ne
+  have nz : -p*x+s*y ≠ 0 := by intro h; apply ne; linarith
+  have h := contractive ((2-d)/(-p*x+s*y)/2)
+  rw [show 2*((2-d)/(-p*x+s*y)/2) = (2-d)/(-p*x+s*y) by ring,
+    div_mul_cancel₀ _ nz] at h
+  linarith
+
+/-- Equality of the paid prefix and delivery factors forces both
+endpoint credits and the gross code, at *every* intervening address.
+No hypotheses on the unobserved internal stage normalizers. -/
+theorem paid_interval {T X : Type*} [Fintype T] [Fintype X]
+    (μ : X → ℝ) (r s u power : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (start : ∀ t x, μ x ≤ s t x) (finish : ∀ t x, μ x ≤ u t x)
+    (joint : ∀ t x, power t x = r t x ^ 2 / (s t x * u t x))
+    {z f : ℝ} (pos : 0 < z) (tie : z = f)
+    (normalized : ∀ x, μ x * (z * ∏ t, power t x) / f = μ x) :
+    ∀ t x, r t x = μ x ∧ s t x = μ x ∧ u t x = μ x := by
+  subst f
+  have paid (x) : ∏ t, power t x = 1 := by
+    have h := mul_left_cancel₀ (positive x).ne' ((div_eq_iff pos.ne').mp (normalized x))
+    exact mul_left_cancel₀ pos.ne' (h.trans (mul_one _).symm)
+  let R (w : T × Bool) := r w.1
+  let S (w : T × Bool) := if w.2 then s w.1 else u w.1
+  have bill : ∀ w x, R w x = μ x ∧ S w x = μ x := by
+    apply every_occupied_price μ R S positive total
+    · exact fun w x => gross w.1 x
+    · exact fun w => prefixCode w.1
+    · rintro ⟨t,_|_⟩
+      · exact finish t
+      · exact start t
+    · intro x
+      rw [Fintype.prod_prod_type]
+      simpa only [Fintype.prod_bool,R,S,if_true,Bool.false_eq_true,if_false,
+        div_mul_div_comm, ← pow_two, ← joint] using paid x
+  exact fun t x => ⟨(bill (t,true) x).1, (bill (t,true) x).2, (bill (t,false) x).2⟩
+
+end PaidCalls
+
 end D0GRExecution

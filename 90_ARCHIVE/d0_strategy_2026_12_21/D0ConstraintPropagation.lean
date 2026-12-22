@@ -634,6 +634,445 @@ theorem two_receipts {J X Y Z : Type*} [Fintype Y] [Fintype Z]
   exact fun s ↦ (fee s).trans ((fee j).symm.trans hj)
 
 #print axioms two_receipts
+/-- Repeating a reading on a single occupied ray. There may be
+arbitrarily many distinguishable internal paths in each terminal path. -/
+theorem serial_on_ray {I J : Type*} [Fintype I] [Fintype J]
+    (a : I → ℂ) (b : J → ℂ) :
+    (∑ i, ∑ j, ‖b j * a i‖^2) = (∑ i, ‖a i‖^2) * (∑ j, ‖b j‖^2) := by
+  simp only [norm_mul, mul_pow, ← Finset.sum_mul, ← Finset.mul_sum]
+  exact mul_comm _ _
+
+/-- A common receipt is paid only once. Compare the odds on two
+deadlines in each of the three configurations of the two readers.
+The B total can differ between configurations, not within a pair. -/
+theorem paired_odds (leftRatio rightRatio joint a b u v w t s d : ℝ)
+    (ha : 0 < a) (hb : 0 < b) (ht : 0 < t)
+    (hs : 0 < s) (hd : 0 < d)
+    (first : leftRatio * (a / t) = w * u / t)
+    (second : rightRatio * (b / s) = w * v / s)
+    (both : joint * (a*b / d) = w * (u*v) / d) :
+    leftRatio * rightRatio = w * joint := by
+  field_simp at first second both
+  apply mul_right_cancel₀ (show a*b ≠ 0 by positivity)
+  calc
+    _ = (leftRatio*a)*(rightRatio*b) := by ring
+    _ = (w*u)*(w*v) := by rw [first, second]
+    _ = w*(w*u*v) := by ring
+    _ = _ := by rw [← both]; ring
+
+/-- The late reading may also have extra common attenuation h.
+Unchanged odds force both the passage and that extra factor to be one. -/
+theorem receipt_through (w h i j k : ℝ)
+    (hw : w ≤ 1) (hh : h ≤ 1) (hp : 0 < h)
+    (bill : i*j = (w*h)*k) (left : i=1) (right : j=1) (pair : k=1) :
+    w=1 ∧ h=1 := by
+  rw [left,right,pair,one_mul,mul_one] at bill
+  have high := mul_le_mul_of_nonneg_right hw hp.le
+  have h1 : h=1 := by linarith
+  rw [h1,mul_one] at bill
+  exact ⟨bill.symm,h1⟩
+
+/-- If the B total is known only as a sum, one and two readings
+of the same name give a sum of nonnegative discrepancies. -/
+theorem double_check {I : Type*} [Fintype I] (μ w x : I → ℝ)
+    (hm : ∀ i, 0 < μ i) (total : ∑ i, μ i = 1)
+    (hw : ∀ i, 0 ≤ w i) (cost : ∀ i, w i ≤ 1)
+    (test : 1+(∑ i, μ i*w i*x i^2) ≤ 2*(∑ i, μ i*w i*x i)) :
+    ∀ i, w i = 1 := by
+  have ht : (∑ i, μ i * (1-w i+w i*(x i-1)^2)) ≤ 0 := by
+    calc
+      _ = (∑ i, μ i) + (∑ i, μ i*w i*x i^2) - 2*(∑ i, μ i*w i*x i) := by
+        rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+        exact Finset.sum_congr rfl fun i _ ↦ by ring
+      _ ≤ 0 := by rw [total]; linarith
+  have h (i : I) : 0 ≤ 1-w i+w i*(x i-1)^2 :=
+    add_nonneg (sub_nonneg.mpr (cost i)) (mul_nonneg (hw i) (sq_nonneg _))
+  intro i
+  have hi : μ i * (1-w i+w i*(x i-1)^2) ≤ 0 :=
+    le_trans (Finset.single_le_sum (f := fun j ↦ μ j * (1-w j+w j*(x j-1)^2))
+      (fun j _ ↦ mul_nonneg (hm j).le (h j)) (Finset.mem_univ i)) ht
+  have hi' := nonpos_of_mul_nonpos_right hi (hm i)
+  linarith [cost i, mul_nonneg (hw i) (sq_nonneg (x i-1))]
+
+/-- Weighted logarithmic deficit at one open cut. a is the ratio of
+gross code mass to cylinder mass. b and c are the two information ratios.
+No upper bound on individual a and no isometry are used. -/
+theorem open_cut_deficit {I : Type*} [Fintype I] (μ a b c : I → ℝ)
+    (hm : ∀ i, 0 < μ i) (ha : ∀ i, 0 < a i)
+    (hb : ∀ i, 1 ≤ b i) (hc : ∀ i, 1 ≤ c i)
+    (budget : ∑ i, μ i * a i ≤ ∑ i, μ i) :
+    let d := ∑ i, μ i * (Real.log (b i) + Real.log (c i) - 2 * Real.log (a i))
+    0 ≤ d ∧ (d = 0 → ∀ i, a i = 1 ∧ b i = 1 ∧ c i = 1) := by
+  let f (i : I) := μ i * (Real.log (b i) + Real.log (c i) +
+      2 * (a i - 1 - Real.log (a i)))
+  have nonneg (i : I) : 0 ≤ f i := by
+    apply mul_nonneg (hm i).le
+    linarith [Real.log_nonneg (hb i), Real.log_nonneg (hc i),
+      Real.log_le_sub_one_of_pos (ha i)]
+  have bound : ∑ i, f i ≤
+      ∑ i, μ i * (Real.log (b i) + Real.log (c i) - 2 * Real.log (a i)) := by
+    calc
+      _ = (∑ i, μ i * (Real.log (b i) + Real.log (c i) - 2 * Real.log (a i))) +
+          2 * ((∑ i, μ i * a i) - ∑ i, μ i) := by
+        rw [← Finset.sum_sub_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun i _ ↦ by unfold f; ring
+      _ ≤ _ := by linarith
+  refine ⟨(Finset.sum_nonneg fun i _ ↦ nonneg i).trans bound, ?_⟩
+  intro zero i
+  have fi : f i ≤ 0 := (Finset.single_le_sum (f := f) (fun j _ ↦ nonneg j)
+    (Finset.mem_univ i)).trans (bound.trans zero.le)
+  have eq := nonpos_of_mul_nonpos_right fi (hm i)
+  have h₁ := Real.log_nonneg (hb i)
+  have h₂ := Real.log_nonneg (hc i)
+  have h₃ := Real.log_le_sub_one_of_pos (ha i)
+  refine ⟨?_, le_antisymm ?_ (hb i), le_antisymm ?_ (hc i)⟩
+  · by_contra ne
+    linarith [Real.log_lt_sub_one_of_pos (ha i) ne]
+  · by_contra! lt
+    linarith [Real.log_pos lt]
+  · by_contra! lt
+    linarith [Real.log_pos lt]
+
+/-- A positive loss on a fixed prefix cannot be repaired by any continuation.
+The profitable continuation may depend on the requested precision. -/
+theorem extend_deficit {J : Type*} (d : ℝ) (bill : J → ℝ)
+    (hd : 0 ≤ d) (held : ∀ j, d ≤ bill j)
+    (test : ∀ ε : ℝ, 0 < ε → ∃ j, bill j < ε) : d = 0 := by
+  by_contra hn
+  obtain ⟨j, hj⟩ := test d (lt_of_le_of_ne hd (Ne.symm hn))
+  exact (not_lt_of_ge (held j)) hj
+
+/-- A fixed total attenuation on two successive parts of the walk
+does not fix the charged entry in the determinant. -/
+theorem split_entry (z d q : ℝ) (hz : 0 < z) (hz' : z < 1)
+    (hd : 0 < d) (hq : d < q) (h : q < 1) :
+    q * (d/q) = d ∧ 0 < d/q ∧ d/q < 1 ∧
+      -Real.log (1-z*q) < -Real.log (1-z) := by
+  have hp := hd.trans hq
+  refine ⟨mul_div_cancel₀ _ hp.ne', div_pos hd hp, (div_lt_one hp).mpr hq, ?_⟩
+  exact neg_lt_neg (Real.log_lt_log (by linarith) (by nlinarith))
+
+/-- The first output may have unknown relative weight b on the ancestor
+of the tested name. The early reference and its two readouts can also
+have different gain. r is the ratio of late to mixed odds, h and j the
+relative readings at the last and at the first actual handoff. -/
+theorem single_tail (b w a u v t : ℝ)
+    (hb : 0 < b) (hw : 0 < w) (ha : 0 < a)
+    (hu : 0 < u) (hv : 0 < v) (ht : 0 < t) :
+    let r := fun i : ℕ ↦ a * u^i
+    let h := fun i : ℕ ↦ b * w / a * v^i
+    let j := fun i : ℕ ↦ b * t^i
+    (r 1 * h 1 / j 1)^2 / (r 2 * h 2 / j 2) = w := by
+  dsimp
+  field_simp
+
+/-- Contractivity on the whole input, including the isometric
+complement at the actual exchange, forces the two child amplitudes
+to have the same multiplier. -/
+theorem birth_alignment (m c x y : ℝ) (hm : 0 ≤ m) (hc : 0 < c)
+    (test : ∀ t : ℝ, m + 2 * t * (c * (x-y)) + t^2 ≤ 1 + t^2) :
+    x = y ∧ m ≤ 1 := by
+  refine ⟨?_, by simpa using test 0⟩
+  by_contra h
+  have nz := mul_ne_zero hc.ne' (sub_ne_zero.mpr h)
+  have he : 2 * (c * (x-y))⁻¹ * (c * (x-y)) = 2 := by
+    rw [mul_assoc, inv_mul_cancel₀ nz, mul_one]
+  have htest := test (c * (x-y))⁻¹
+  rw [he] at htest
+  linarith
+
+/-- One signed component of the two internal vector squares, after
+adding the symmetric charge. Summing with the metric signs gives
+the same identity for both covectors. -/
+theorem paid_matter_square (x w t : ℝ) (ht : 0 < t) :
+    let κ := 3 / (3 + 2*t)
+    0 < κ ∧ κ < 1 ∧
+    (3/2)*((x+w)^2-w^2)+t*x^2 = (3+2*t)/2*(x+κ*w)^2-3*κ/2*w^2 ∧
+    (3*(x+w)+2*t*x=0 ↔ x = -κ*w) := by
+  have hp : 0 < 3+2*t := by positivity
+  refine ⟨by positivity, (div_lt_one hp).mpr (by linarith), ?_, ?_⟩
+  · dsimp
+    field_simp
+    ring
+  · dsimp
+    rw [neg_mul, eq_neg_iff_add_eq_zero]
+    field_simp
+    constructor <;> intro h <;> linarith
+
+/-- In the early report, A and BA are complete after the first birth.
+The BB mass z is read at the last delivery in both reports. -/
+theorem two_calls (a b c d z : ℝ) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (ha : c ≤ a) (hb : d ≤ b) (hz : 0 < z)
+    (readout : z / (c+d+z) ≤ z / (a+b+z)) :
+    c = a ∧ d = b := by
+  have x := (div_le_div_iff₀ (by linarith : 0 < c+d+z)
+    (by linarith : 0 < a+b+z)).mp readout
+  have y := le_of_mul_le_mul_left x hz
+  constructor <;> linarith
+
+/-- Equality of the total mass on one subtree forces isometry on
+every visited column. Each vertex has exactly one predecessor. -/
+theorem paid_subtree {I : Type*} [Fintype I] (mass normSq : I → ℝ)
+    (pos : ∀ i, 0 < mass i) (contract : ∀ i, normSq i ≤ 1)
+    (held : ∑ i, mass i * normSq i = ∑ i, mass i) :
+    ∀ i, normSq i = 1 := by
+  have zero : ∑ i, mass i * (1 - normSq i) = 0 := by
+    simp only [mul_sub, mul_one, Finset.sum_sub_distrib, held, sub_self]
+  intro i
+  have bound : mass i * (1 - normSq i) ≤ 0 :=
+    (Finset.single_le_sum (f := fun j ↦ mass j * (1 - normSq j))
+      (fun j _ ↦ mul_nonneg (pos j).le (sub_nonneg.mpr (contract j)))
+      (Finset.mem_univ i)).trans zero.le
+  exact le_antisymm (contract i) (sub_nonpos.mp (nonpos_of_mul_nonpos_right bound (pos i)))
+
+#print axioms two_calls
+#print axioms paid_subtree
+#print axioms paid_matter_square
+#print axioms single_tail
+#print axioms birth_alignment
+#print axioms open_cut_deficit
+#print axioms extend_deficit
+#print axioms split_entry
+
+#print axioms serial_on_ray
+#print axioms paired_odds
+#print axioms receipt_through
+#print axioms double_check
+/-- The scale at one handoff is measurable from each complete physical
+replay of the charge calculation. Two preparations can share just one
+such input, with the nominal source ratio included. No equality of raw
+charges on unrelated inputs is stipulated. -/
+def Shared {S X H : Type*} (trace : S → X → H) (s t : S) : Prop :=
+  ∃ i j, trace s i = trace t j
+
+theorem paid_component {S X H : Type*} (trace : S → X → H)
+    (μ : S → X → ℝ) (cost : H → ℝ) (scale : S → ℝ)
+    (hp : ∀ s i, 0 < μ s i) (hz : ∀ s, 0 < scale s)
+    (issue : ∀ s i, μ s i * cost (trace s i) / scale s = μ s i)
+    {s t : S} (join : Relation.ReflTransGen (Shared trace) s t) :
+    scale s = scale t := by
+  have local_eq (v : S) (i : X) : cost (trace v i) = scale v :=
+    mul_left_cancel₀ (hp v i).ne' ((div_eq_iff (hz v).ne').mp (issue v i))
+  induction join with
+  | refl => rfl
+  | @tail a b _ h ih =>
+    obtain ⟨i,j,hij⟩ := h
+    exact ih.trans ((local_eq a i).symm.trans (hij ▸ local_eq b j))
+
+/-- Exact converse for a table on the realized inputs. No claim that an
+arbitrary table is physically required or allowed by M1. -/
+theorem component_table {S X H : Type*} (trace : S → X → H)
+    (scale : S → ℝ)
+    (same : ∀ s t, Relation.ReflTransGen (Shared trace) s t → scale s = scale t) :
+    ∃ cost : H → ℝ, ∀ s i, cost (trace s i) = scale s := by
+  classical
+  let hit (h : H) := ∃ s, ∃ i, trace s i = h
+  refine ⟨fun h => if a : hit h then scale a.choose else 1, ?_⟩
+  intro s i
+  have a : hit (trace s i) := ⟨s, i, rfl⟩
+  dsimp only
+  rw [dif_pos a]
+  obtain ⟨j, hj⟩ := a.choose_spec
+  exact same _ _ (.single ⟨j,i,hj⟩)
+
+/-- The previous clock has N = E^l addresses per list. Even the
+unweighted maximum change of all internal fixed-point counts per
+copy only needs l * E. -/
+theorem tour_bound (E : ℕ) (he : 2 ≤ E) (l : ℕ) : l * E ≤ E^l := by
+  induction l with
+  | zero => simp
+  | succ l ih =>
+    cases l with
+    | zero => simp
+    | succ l =>
+      have h : E ≤ E^(l+1) := by
+        simpa only [pow_one] using Nat.pow_le_pow_right (show 0 < E by omega)
+          (show 1 ≤ l+1 by omega)
+      rw [Nat.succ_mul (l+1),pow_succ]
+      exact (add_le_add ih h).trans (by rw [← mul_two]; gcongr)
+
+/-- One working output can suffice, even if all the other responses
+are arbitrarily weak. -/
+theorem one_paid_slot {I : Type*} [Fintype I] (gain : I → ℝ)
+    (q z : ℝ) (s : I) (hp : 0 < q) (hz : 0 ≤ z)
+    (w : ℝ) (paid : 1 ≤ q*w)
+    (nonneg : ∀ i, 0 ≤ gain i) (archive : z*w ≤ gain s) :
+    z ≤ q * ∑ i, gain i := by
+  calc
+    z ≤ z*(q*w) := by simpa only [mul_one] using mul_le_mul_of_nonneg_left paid hz
+    _ = q*(z*w) := by ring
+    _ ≤ q * ∑ i, gain i := mul_le_mul_of_nonneg_left (archive.trans
+      (Finset.single_le_sum (f := gain) (fun i _ ↦ nonneg i) (Finset.mem_univ s))) hp.le
+
+#print axioms paid_component
+#print axioms component_table
+#print axioms tour_bound
+#print axioms one_paid_slot
+/-- One input subspace for each setting. U contains every part of an
+intervention which can change the receiver itself. All controls carried
+by the input belong to E. Only equality off the intervention is needed. -/
+theorem paid_capacity {E U : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
+    (V W : Submodule ℂ E) (wire : E →ₗ[ℂ] U)
+    (first second : E → ℝ) (a b : ℝ)
+    (old : ∀ x ∈ V, first x = a * ‖x‖^2)
+    (new : ∀ x ∈ W, second x = b * ‖x‖^2)
+    (common : ∀ x, wire x = 0 → first x = second x)
+    (thin : Module.finrank ℂ E + Module.finrank ℂ U <
+        Module.finrank ℂ V + Module.finrank ℂ W) :
+    a = b := by
+  by_contra h
+  have separate : Disjoint (V ⊓ W) (LinearMap.ker wire) := by
+    rw [disjoint_iff, Submodule.eq_bot_iff]
+    intro x hx
+    by_contra hne
+    have eq := common x (LinearMap.mem_ker.mp hx.2)
+    rw [old x hx.1.1, new x hx.1.2] at eq
+    exact h (mul_right_cancel₀ (pow_ne_zero 2 (norm_ne_zero_iff.mpr hne)) eq)
+  have hvw := V.finrank_sup_add_finrank_inf_eq W
+  have hu := (V ⊔ W).finrank_le
+  have hk := Submodule.finrank_add_finrank_le_of_disjoint separate
+  have hw := wire.finrank_range_add_finrank_ker
+  have hr := (LinearMap.range wire).finrank_le
+  omega
+
+/-- A paid square handoff may be assembled from different orders of
+the *same* charged factors. No factor is assumed to be unitary. -/
+theorem paid_volume {ι : Type*} [Fintype ι] [Nonempty ι] [DecidableEq ι]
+    (L R : List (Matrix ι ι ℂ)) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (same : L.Perm R)
+    (first : L.prod.conjTranspose * L.prod = (a : ℂ) • (1 : Matrix ι ι ℂ))
+    (second : R.prod.conjTranspose * R.prod = (b : ℂ) • (1 : Matrix ι ι ℂ)) :
+    a = b := by
+  have det : L.prod.det = R.prod.det := by
+    change Matrix.detMonoidHom L.prod = Matrix.detMonoidHom R.prod
+    rw [map_list_prod, map_list_prod]
+    exact (same.map _).prod_eq
+  have x := congrArg Matrix.det first
+  have y := congrArg Matrix.det second
+  rw [Matrix.det_mul,Matrix.det_conjTranspose,Matrix.det_smul,Matrix.det_one,mul_one,det] at x
+  rw [Matrix.det_mul,Matrix.det_conjTranspose,Matrix.det_smul,Matrix.det_one,mul_one] at y
+  apply (pow_left_inj₀ ha hb (Fintype.card_ne_zero (α := ι))).mp
+  apply Complex.ofReal_injective
+  rw [Complex.ofReal_pow, Complex.ofReal_pow]
+  exact x.symm.trans y
+
+/-- A column of the last handoff, reached from BA, overlaps the first
+detail. Saturation of that entire group forces the first hidden weight,
+without reading a single late leaf separately. The inequality on real
+combinations is the compression of full contractivity to two inputs. -/
+theorem occupied_detail {ι : Type*} [Fintype ι] [Nonempty ι]
+    (w k normSq : ι → ℝ) (d s p x y : ℝ) (hd : 0 ≤ d)
+    (charged : ∀ j, 0 < w j) (overlap : ∀ j, k j ≠ 0)
+    (gram : ∀ j, ∀ t : ℝ, t^2*d + 2*t*(k j*(s*y-p*x)) + normSq j ≤ t^2+1)
+    (paid : ∑ j, w j * (1 - normSq j) ≤ 0) : s*y = p*x := by
+  by_contra h
+  have pos : 0 < ∑ j, w j * (1 - normSq j) := by
+    apply Finset.sum_pos
+    · intro j _
+      apply mul_pos (charged j)
+      let u := k j * (s*y-p*x)
+      have nz : u ≠ 0 := mul_ne_zero (overlap j) (sub_ne_zero.mpr h)
+      have g := gram j u
+      change u^2*d + 2*u*u + normSq j ≤ u^2+1 at g
+      nlinarith [sq_pos_of_ne_zero nz, mul_nonneg (sq_nonneg u) hd]
+    · exact Finset.univ_nonempty
+  exact (not_lt_of_ge paid) pos
+
+/-- Only two ordinary terminal proportions and one stopped binary question.
+The third implication is supplied by occupied_detail, not by a measurement
+on the waiting child. The three observations need only one-sided bounds. -/
+theorem wait_paid {α β δ a b c x y z : ℝ}
+    (hb : 0 < β) (hc : 0 < δ) (total : α+β+δ = 1)
+    (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    (ax : x ≤ a) (by' : y ≤ b) (cz : z ≤ c)
+    (detail : b = y → β*c = δ*b)
+    (ordinaryA : α*(x+y+z) ≤ x) (ordinaryBB : δ*(x+y+z) ≤ z)
+    (stopped : z/(x+y+z) ≤ z/(a+b+z)) :
+    a = x ∧ b = y ∧ c = z ∧ x = α*(x+y+z) ∧
+    y = β*(x+y+z) ∧ z = δ*(x+y+z) := by
+  have ha' := hx.trans_le ax
+  have hb' := hy.trans_le by'
+  have h := (div_le_div_iff₀ (by positivity) (by positivity)).mp stopped
+  have sum := le_of_mul_le_mul_left h hz
+  have aeq : a = x := by linarith
+  have beq : b = y := by linarith
+  have rel : β*c = δ*y := by rw [detail beq, beq]
+  have lower : β*(x+y+z) ≤ y := by
+    apply le_of_mul_le_mul_left _ hc
+    calc
+      δ*(β*(x+y+z)) = β*(δ*(x+y+z)) := by ring
+      _ ≤ β*c := mul_le_mul_of_nonneg_left (ordinaryBB.trans cz) hb.le
+      _ = δ*y := rel
+  have all := congrArg (fun t : ℝ => t*(x+y+z)) total
+  dsimp at all
+  have eqy : y = β*(x+y+z) := by linarith
+  have eqz : z = δ*(x+y+z) := by linarith
+  have eqc : c = z := by
+    apply mul_left_cancel₀ hb.ne'
+    rw [rel,eqy]
+    conv_rhs => rw [eqz]
+    ring
+  exact ⟨aeq, beq, eqc, by linarith, eqy, eqz⟩
+
+/-- Telescoping over a finite set of all occupied parents (including
+the last exchange) detects even one loss at a rejected address. -/
+theorem occupied_columns {ι : Type*} [Fintype ι] (w normSq : ι → ℝ)
+    (pos : ∀ i, 0 < w i) (contract : ∀ i, normSq i ≤ 1)
+    (loss : ∑ i, w i * (1 - normSq i) ≤ 0) :
+    ∀ i, normSq i = 1 := by
+  intro i
+  have bound : w i * (1-normSq i) ≤ ∑ j, w j * (1-normSq j) :=
+    Finset.single_le_sum (f := fun j => w j * (1-normSq j))
+      (fun j _ => mul_nonneg (pos j).le (sub_nonneg.mpr (contract j))) (Finset.mem_univ i)
+  exact le_antisymm (contract i) (by nlinarith [bound.trans loss, pos i])
+
+/-- The early comparison is binary *within B*. Unknown, unequal
+single and repeated responses at the end are grouped before taking the
+two ratios. Each response is expressed in units of the one early BA. -/
+theorem fixed_reception {ι : Type*} [Fintype ι] (w u : ι → ℝ)
+    (pos : ∀ i, 0 < w i) {b : ℝ}
+    (upper : ∑ i, w i ≤ b)
+    (lower : b ≤ 2*(∑ i, w i*u i) - ∑ i, w i*(u i)^2) :
+    (∑ i, w i) = b ∧ ∀ i, u i = 1 := by
+  have eq : ∑ i, w i*(u i-1)^2 =
+      (∑ i, w i) - (2*(∑ i, w i*u i) - ∑ i, w i*(u i)^2) := by
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have pos' : ∀ i, 0 ≤ w i*(u i-1)^2 :=
+    fun i => mul_nonneg (pos i).le (sq_nonneg _)
+  have h := Finset.sum_nonneg (s := Finset.univ) fun i _ => pos' i
+  refine ⟨by linarith, ?_⟩
+  intro i
+  have hi : w i*(u i-1)^2 ≤ ∑ j, w j*(u j-1)^2 :=
+    Finset.single_le_sum (f := fun j => w j*(u j-1)^2)
+      (fun j _ => pos' j) (Finset.mem_univ i)
+  have e : w i*(u i-1)^2 = 0 := by linarith [pos' i]
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp ((mul_eq_zero.mp e).resolve_left (pos i).ne'))
+
+/-- Use first the late BA inequality, then the one shared detail to
+bound the entire hidden BB subtree. Neither branch A nor its fee occurs. -/
+theorem wait_on_B {I J : Type*} [Fintype I] [Fintype J]
+    (a u : I → ℝ) (c v : J → ℝ) (p : ℝ)
+    (ha : ∀ i, 0 < a i) (hc : ∀ j, 0 < c j)
+    (active : ∑ i, a i ≤ 1)
+    (firstDetail : (∑ i, a i) = 1 → ∑ j, c j ≤ p)
+    (BA : 1 ≤ 2*(∑ i, a i*u i) - ∑ i, a i*(u i)^2)
+    (BB : p ≤ 2*(∑ j, c j*v j) - ∑ j, c j*(v j)^2) :
+    (∑ i, a i) = 1 ∧ (∑ j, c j) = p ∧
+    (∀ i, u i = 1) ∧ (∀ j, v j = 1) := by
+  obtain ⟨h,hu⟩ := fixed_reception a u ha active BA
+  obtain ⟨k,hv⟩ := fixed_reception c v hc (firstDetail h) BB
+  exact ⟨h,k,hu,hv⟩
+
+#print axioms fixed_reception
+#print axioms wait_on_B
+#print axioms occupied_detail
+#print axioms wait_paid
+#print axioms occupied_columns
+#print axioms paid_capacity
+#print axioms paid_volume
 #print axioms private_sign
 #print axioms overlap_chain
 #print axioms old_cell

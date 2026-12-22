@@ -33,7 +33,7 @@ F_N >= 0
 R_N = D_N^dagger D_N
 ```
 
-For finite effects with positive total response and recovery of that response, see
+For a contraction $T$ the third identity needs a correction. Subtract $P_N(I-T^\dagger T)P_N$ from its right side after replacing $U_N$ by $T$. This removes loss of norm from the count of [transfers into the archive](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи). Two results for finite effects with positive total response are
 
 ```text
 D0.finite_effect_born_readout_unique

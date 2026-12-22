@@ -492,9 +492,9 @@ result on its own interface when it does not yet transport to
 
 ## Current scientific gate
 
-The proposed application `two-verdicts-to-constitutive` uses the
+The application `two-verdicts-to-constitutive` on [#334](https://github.com/gvakhrushev/d0_15/commit/23886b1b47c1e0538ec447f7ddd5b29169397805) needs both the
 [first reading in §7.7ж.5](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
-on [#334](https://github.com/gvakhrushev/d0_15/commit/0322296df75c39b3622667044f9c62dcd2494076).
+and [the paid transfer in §7.7с.2](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи) on the same record.
 The [review of the affine case](reviews/sharp-receipts-do-not-select-fields.md)
 rules out one argument. A continuous path through exact names can leave
 a response of 3/16. Compare both actual changes of order on each input.
@@ -503,7 +503,7 @@ The application concerns a regular local family with two scalar readings.
 | Try to falsify | What must stay fixed | Where it changes the conclusion |
 |---|---|---|
 | First reading | Send either last letter after fixing the input bit. The receiver must tell if a mark rose by one before the return, with just the output bit. | Only at the last mark is the answer known without the bit. This gives the bound in Ск43ч. Rewriting the input or disclosing the letter in time invalidates the inference. |
-| Full payment | Include completed A, every delayed or failed B and the settings on the same clocks. Read the bit at the turnaround before the inverse acts. | Ск33б gives 2l−4 adjacent contacts. The gain needs l>2. Test the unitary premise before using it or control the actual contraction in Ск80–86. |
+| Full payment | Keep the preparation, gross code, failures, both readers and the final transfer. Can the reader condition on a receipt time or use a separate display? | The scheduled queries use the same name at each overlap. With R fixed, contraction of the entire clock excludes a charge moved through the waiting child. Include the surviving initial factor and every independent reaction in Ск86ж–з. |
 | Physical lift and recovery | Every independent input on every current copy, the collar and earlier releases | After dividing by the actual gain and signed step, the bound vanishes for T=n¹²√n, M=n⁶. Use all 74 rows before solving the 32 internal equations. Regular solutions in scope pass after rounding. |
 
 Run `python3 -B tools/gr_assembly.py firewall` for the ordered inputs and
