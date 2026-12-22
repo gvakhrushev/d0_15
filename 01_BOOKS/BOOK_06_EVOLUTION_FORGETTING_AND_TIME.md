@@ -1729,11 +1729,11 @@ The [full argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-од�
 
 1. Identify what a later observer can vary (§06.6.B). In the [first check](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), the sender commits the bit before the last letter of the request arrives.
   Read the unit increment before the reverse pass. Waiting for the full request lets the receiver reconstruct the answer by a different route.
-2. For each proposed replacement retain the same initial state and
-  task. Count the actual internal and boundary steps. For instance
-  $BD^k C$ uses $k$ internal operations and two couplings. One must price that whole history on the appropriate clock in Book 03.
-3. At refinement, compare the full physical variations including the internal equations and boundary
-  terms. An equality of quadratic forms on a single cyclic projection cannot identify all of these quantities.
+2. [Ask for a receipt by number](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи). Count only the announced birth notices, disclosure and final handover.
+   On the branch that always waits, the first receipt is the disclosure. The second request can then fall due at the handover.
+   The clock still charges every step. For example, $BD^k C$ uses $k$ internal operations and two couplings. Reading all replies only at the end changes this test.
+3. On refinement, include the internal equations, the old handovers and all boundary terms.
+   Equality of quadratic forms on a single cyclic projection cannot identify the full response.
 
 The observer may change which tests are available while the medium continues to evolve. The distinction
 at the end of this book is essential when using either a monotone archive amount or a purified readout.

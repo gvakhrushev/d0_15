@@ -831,9 +831,14 @@ def launch_check(model: dict, task_id: str, prs: list[dict]) -> dict:
             if attempt["question_digest"] == work_digest(model, binding):
                 reasons.append(f"scoped no-go {attempt['id']}: {attempt['scope']}; reopen only when {attempt['reopen_when']}")
             else:
-                reopen = binding.get("reopens", {})
-                if reopen.get("attempt") != attempt["id"] or not isinstance(reopen.get("delta"), str) or not reopen["delta"].strip():
-                    reasons.append(f"changed question overlaps {attempt['id']}; record reopens.attempt and the actual hypothesis/scope delta")
+                # A single question may meet several independently reviewed obstructions.
+                entries = binding.get("reopens", [])
+                if not isinstance(entries, list):
+                    entries = [entries]  # Original single-attempt form.
+                deltas = [row.get("delta") for row in entries
+                          if isinstance(row, dict) and row.get("attempt") == attempt["id"]]
+                if len(deltas) != 1 or not isinstance(deltas[0], str) or not deltas[0].strip():
+                    reasons.append(f"changed question overlaps {attempt['id']}; record one reopens entry with its actual hypothesis/scope delta")
     queue = json.loads((model["root"] / "00_WORK/manifest.json").read_text(encoding="utf-8"))
     tasks = {t["id"]: t for t in queue.get("tasks", [])}
     cls = tasks.get(task_id, {}).get("class")

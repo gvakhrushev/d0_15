@@ -9,11 +9,11 @@ tracks assignments.
 
 **GR is open.** The [assembly](gr_assembly/VIEW.md) accepts the verification
 kernel and general transfer within their stated scope. In [the revision
-of #334](https://github.com/gvakhrushev/d0_15/commit/0322296df75c39b3622667044f9c62dcd2494076)
+of #334](https://github.com/gvakhrushev/d0_15/commit/23886b1b47c1e0538ec447f7ddd5b29169397805)
 the [first reading](research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
-bounds 74 responses in the regular local class with two scalar fields.
-Review of that step is pending. [The price](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с-обязательна-ли-абсолютная-единица-для-уравнений)
-has to cover the full execution with its independent settings.
+bounds the signed changes of the count. The [same-clock price](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи)
+transfers the bound to 74 responses on a regular local family with two scalar fields.
+Independent review of both physical steps and the limits is pending.
 
 ### Decide before calculating
 
@@ -25,8 +25,8 @@ for the exact scope. An empty list or a successful replay cannot grant acceptanc
 
 | Physical question | Decisive test on the same record | What would advance §7 |
 |---|---|---|
-| **Pending review of the first reading** §7.7ж.5 | Fix the preparation, old row and one-bit receiver. Vary the last letter after the sender commits a bit. Can the receiver see a second signal before answering? | A unit increase must be distinguished from no change except at the last mark. Only there can the two submissions change whether the bit was preserved. Reversible pairing gives the converse. Check the timing and port on the actual record. |
-| **Remaining premise. Which response is paid for?** §§7.7а–е, 7.7с | Read the bit before reversing the computation. With the turnaround open, `2l−4` adjacent pairs remain. Can the same early answers, deadlines, occupied addresses, refusals and later checks coexist with another payment? | Derive the full charge on these clocks, including any independent settings. For the equations, prove equivalence of the full first variations after the common map, gain and lift. An absolute price claim still requires calibration. |
+| **First reading** §7.7ж.5 | Fix the bit, then submit either last letter. Can the receiver see a second signal before answering? | Only the last mark has an answer independent of the bit. Check the timing and the converse allocation on the actual record. |
+| **Price of that execution** §7.7с.2 | Is the input to the next holder exactly what the reader saw? Move a charge from the waiting child to its next transfer. | All numbered answers survive. A paid final isometry and a contraction on the same clock detect the move. Verify both assumptions and the initial charge in the full response. |
 
 One integrator keeps the preparation, clock, cut, record, gain and norm common.
 Before splitting work, check the [live owner](https://github.com/gvakhrushev/d0_15/pull/334),
@@ -51,13 +51,14 @@ review. The original raw response problem remains separate.
 
 ### Reuse these counterexamples first
 
-The [#458 archive](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) covers
-[§§1–17](https://github.com/gvakhrushev/d0_15/commit/e3aa450bfa9806d01533e4a3f27aa3b660732eb3). The [#461 archive](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md)
-covers [through §8](https://github.com/gvakhrushev/d0_15/commit/0c15836c158d46c398eb54a52f0b934b3549a8d3). Use the indicated versions of the clocks.
+The [#458 archive](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) includes [§§1–21](https://github.com/gvakhrushev/d0_15/commit/6d0b129335832f0f46dcd3d2a70f1666bbca39d2)
+and [§18a from #469](https://github.com/gvakhrushev/d0_15/commit/ed4eca9f0505aab8ab602335267b241ee40ae642). The [#461 archive](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md)
+runs through [§11](https://github.com/gvakhrushev/d0_15/commit/6428da00435a8e631bdb7316d5ce5820651fa7a4). Use the recorded clocks.
 
-* **Check the handoff.** [#458 §17](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#renewal)
-  compares the next receipt with the one after it. An independent selection
-  between them can conceal a charge on every transfer.
+* **What reaches the receiver?** [#461 §11](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#direct) relates one unnormalized response to the price. Conditional answers can agree at different prices.
+  [#458 §§17–20](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#wait) test the delay within B. Verify [who can set the rate](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#common) and [the weight of old issues](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#exact-gain).
+  [#458 §21](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#nested) uses the output before the last change of basis. Two tests of A and a complete origin check then fix every payment after first disclosure if the reader receives the paid transfer.
+  [#469 §18a](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#matter-bill) gives equal prices on a matter wave with different variations if the two rates can depend on the same settings. The [independent calculation](gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) tests all 148 endpoints.
 * **Read both answers from one trial.** [#458 §14](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#paired-record)
   relates the two-bit joint distribution to the signed change in price.
   Pairing different trials can erase the signal.
@@ -118,7 +119,7 @@ responses and verify the actual right to read each name.
 | What can a payment reveal? | [State change](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md), [order](../90_ARCHIVE/d0_paid_existence_2026_12_21/TRACE_RU.md), [continuations](../90_ARCHIVE/d0_paid_existence_2026_12_21/FUTURES_RU.md), [delayed rechecks](../90_ARCHIVE/d0_paid_existence_2026_12_21/RECHECK_RU.md) and [neutral work](../90_ARCHIVE/d0_paid_existence_2026_12_21/NEUTRAL_RU.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/0c15836c158d46c398eb54a52f0b934b3549a8d3/90_ARCHIVE/d0_paid_existence_2026_12_21)) | Detection, calibration and losing a continuation have distinct hypotheses. Opening the clock can remove sensitivity to work. |
 | Does the price select a continuation? | [Prospective execution](../03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157) and [the field saddle](research/D0_GR_FIELD_SADDLE_RU.md) | Optimality is an input. Minimizing an implementation cost alone leaves field selection open. |
 | Which equations should the response reproduce? | [Nonlinear solution with matter](research/D0_GR_PRIMARY_POSITIVE_CASE.md) and [joint response](research/D0_GR_AFFINE_VACUUM_RU.md) | Keep internal variables until their equations are solved. |
-| What must actually be paid? | [History](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L143-L176) and [full action](research/D0_GR_CLOSURE_CONTRACT_RU.md#L332-L413) | The same preparation, retained state, clock and controls must realize both descriptions. |
+| What must actually be paid? | [Work minus information](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L143-L176) and [the two requests](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи) | Test both sensitivities and the actual input after handover. Account for preparation, retention, failures and settings. |
 | How small must the error be? | [Full estimate and both directions](research/D0_GR_CLOSURE_CONTRACT_RU.md#L515-L528) | Control the residual after gain normalization and the physical lift. |
 | Has a proposed step been tested? | [Indexed results](research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md), [pilot](research/sources/d0_two_agent_pilot_2026-11-13/README.md), [20–22 December tests](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) and [registration and return](../90_ARCHIVE/d0_strategy_2026_12_21/registration/README.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/0975cc1600d0b97f381a269e54d3ece51a4d1975/90_ARCHIVE/d0_strategy_2026_12_21)) | Check the original assumptions, subsequent corrections and acceptance separately. |
 

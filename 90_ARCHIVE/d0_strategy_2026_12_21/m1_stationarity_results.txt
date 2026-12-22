@@ -28,10 +28,44 @@ n   centre    missed   max |d|     L*|bias|    log affinity  L^2 mean bias^2
 1024  removed  [1, 5]  0.1812244791  5.154829627  -13.28613424  0.7181694185
 Dial 0322296df75c39b3622667044f9c62dcd2494076 1ab5c388eeebd1cff19121d6b5cd759ccaa0a22375259896f30c1ea1a5a65b3c
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+Full charged Q8 handoff 65536 fixed names [16, 0] cost changes before restoring ends 21504 17 sharp capacity splits
 One vs two actual receipts 0 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
+One root, repeated terminal reading 0 4096 late stages detected 25 min conditional delay 0.3819660113 shared initial loss invisible
+Two calls 0 BA witnesses 2048 late BB 0.14589803375 one binary late report, fake column contraction rejected
+After the first transfer 0 3 uncalibrated names, all 4097 tails recovered, split B violates contraction, one delayed row
+Paid split 0 input, exit, rank 19 21 4032 one total, three prices, hidden shared intake
+both matter columns, bits, exact endpoints, two controls 9383 1276 148 4 4
+Matter wave, same central bill, changed slopes [66, 67, 70, 71] reduced coefficient 1.469387740803
+Flat 4 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
+Flat 16 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
+Flat 64 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
+Flat 256 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
+Only first delayed row affected 0 4 0.7639320225
 One vs two actual receipts 1 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
+One root, repeated terminal reading 1 4096 late stages detected 25 min conditional delay 0.3819660113 shared initial loss invisible
+Two calls 1 BA witnesses 2048 late BB 0.14589803375 one binary late report, fake column contraction rejected
+After the first transfer 1 3 uncalibrated names, all 4097 tails recovered, split B violates contraction, one delayed row
+Paid split 1 input, exit, rank 19 21 4032 one total, three prices, hidden shared intake
+Only first delayed row affected 1 4 0.7639320225
 Same heat, complete price difference 1.0 0.0001258850698
 Same heat, complete price difference 0.381966011 4.80838038e-05
+Occupied names at every stage, working inputs [17, 20] no loss [12, 13, 14, 15, 18, 21, 22, 23, 24] per match 1.202125449e-05 raw order gap 2.404250898e-05 common toll changes sign beyond heat 0.0853614454
+Actual stages (index, occupied width, change rank) [(16, 4097, 1024), (17, 4097, 1024), (18, 4097, 1024), (19, 4097, 1024), (20, 4097, 1024), (21, 4097, 1024)]
+Dial 23886b1b47c1e0538ec447f7ddd5b29169397805 e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+First BB: ticks, exits, BA columns, detail norm^2, excess, mixed after g fee 34 4097 2048 0.61803398875 0.034441853749 0.061251098068
+B only: two odds, true BB/BA across dates, two unequal sensors, repeat 0.61803398875 0.61803398875 0.2360679775 0.61803398875 2.2360679775
+First BB: ticks, exits, BA columns, detail norm^2, excess, mixed after g fee 34 4097 2048 0.61803398875 0.034441853749 0.061251098068
+B only: two odds, true BB/BA across dates, two unequal sensors, repeat 0.61803398875 0.61803398875 0.2360679775 0.61803398875 2.2360679775
+full chronological projection and double-swap defect 460315 0.6180339887498948 0.6180339887498948
+First BB: ticks, exits, BA columns, detail norm^2, excess, mixed after g fee 28 65537 32768 0.61803398875 0.034441853749 0.061251098068
+B only: two odds, true BB/BA across dates, two unequal sensors, repeat 0.61803398875 0.61803398875 0.2360679775 0.61803398875 2.2360679775
+First BB: same heat and full price difference 0.000125885069792
+Dial 23886b1b47c1e0538ec447f7ddd5b29169397805 e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
+Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
+Nested: first archive shift and same full price differences -7.4293612e-06 0.0001258850698 0.0001258850698
 Unit torus, 56 internal equations at the centres. Matter coefficient 268435456/1502700975 0.17863531099392546
 One old sign transported 4 4 1 time layers 96
 One old sign transported 4 256 64 time layers 96
@@ -129,6 +163,29 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.delayed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.receipt_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.two_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.two_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paid_subtree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paid_matter_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.single_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.birth_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.open_cut_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.extend_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.split_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.serial_on_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paired_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.receipt_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.double_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paid_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.component_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.tour_bound' depends on axioms: [propext, Quot.sound]
+'D0.ConstraintPropagation.one_paid_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.fixed_reception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.wait_on_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.occupied_detail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.wait_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.occupied_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paid_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paid_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.private_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.overlap_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.old_cell' depends on axioms: [propext]
@@ -159,3 +216,7 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.prefix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.linear_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.quadratic_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.unique_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.nested' depends on axioms: [propext]
+'D0.FirstExposure.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.all_after_first' depends on axioms: [propext, Classical.choice, Quot.sound]

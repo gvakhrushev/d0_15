@@ -34,22 +34,22 @@ A receiver with just that bit has to answer before the return. Only at the
 last mark is the answer always no. This bounds the change in the number
 of matching bits. The proposed application awaits independent review.
 
-**What fixes the full cost?** Derive the actual payment for this execution
-including delayed, rejected and returned requests. For the field equations
-a controlled error in the full response after normalization and lift can suffice.
-See the [research ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
-and run `python3 -B tools/gr_assembly.py firewall` for the ordered premises
-and their independent review status.
+**What fixes the full cost?** [Two numbered requests](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи)
+use the same delivered names to compare charges. For a contraction the
+first common charge remains unknown. The calculation retains its effect
+on both terms of the action and bounds it after normalization. See the
+[research ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
+and run `python3 -B tools/gr_assembly.py firewall` for independent review status.
 
 1. **Check the bit.** Two of nine questions require correction when the old
    name changes. [Lean checks the identity](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L1282-L1292).
    Read the bit before reversal. Opening that contact leaves `2l−4` adjacent
    pairs. At `l=2` the price no longer detects the field.
-2. **Check the price.** Compare the entire record with the already completed
-   branch before normalizing. Include the work of every independent setting.
-   [Work and information](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176)
-   must give the [full price](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения)
-   on the same clock.
+2. **Check the price.** Move a charge through a waiting address. All
+   [receipts by number](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5121-L5268) can still agree.
+   [The paid final exchange](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2986-L2997)
+   detects the change if the complete transfer is a contraction.
+   Count every setting and failure in the [full price](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения).
 3. **Check both limits.** [Two marks](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
    bound each of the 74 responses before 32 internal equations are solved.
    Regular solutions in scope pass the test on refinement. A
@@ -62,7 +62,7 @@ optimality is an input. The original [raw response problem](02_REGISTRY/gr_assem
 has its own acceptance conditions. `GR_closed=false`.
 
 [Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
- · [Proposed price and retained premise](02_REGISTRY/gr_assembly/VIEW.md#proposals-awaiting-independent-review)
+ · [Physical assumptions awaiting review](02_REGISTRY/gr_assembly/VIEW.md#proposals-awaiting-independent-review)
  · [Physical binding and field tests](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
  · [Order and field response](90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md)
  · [Six independent residuals](90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#lapse)
