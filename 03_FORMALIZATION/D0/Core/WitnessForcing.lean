@@ -3,33 +3,16 @@ import D0.Tower.NoExtensionBoundary
 import Mathlib.Tactic
 
 /-!
-# D0-GAP-W — witness "+1": the graph-birth base is `V₉ = Ω₈ ⊔ {ω₀}` (conditional capstone)
+# D0-GAP-W. When does the signed octet need one more address?
 
-Backs `historical development memo` (OB-1 of the dissolve-window
-Route-B ledger) and its companion `gap_w_witness_check.py` (10/10 check() PASS).
+There are two different questions. A physical record might store an invariant
+of a circulating orbit without selecting any individual address. If an
+individual address is required, can it be selected uniquely without using
+either a phase of the cycle or a label on interchangeable marks?
 
-**Honest scope (BRIDGE-ASSUMPTIONS-EXPLICIT, NOT a core closure).**
-`|V_base| = |Ω₈| + 1 = 9` is FORCED **only given three named joints** that this memo
-forges from owned parts but which are NOT Lean-owned:
-
-* **W-BRIDGE-1′** — the contract couples the halt quotient with a *stable re-detection
-  class* (`BOOK_01:1166.5`); its realization as ≥ 1 stationary marked base element is
-  narrated ×3 (`:1541`, `:1987-1990`, `:1993`). The halt-proper itself lands at +0
-  (`:846`, `:858` — adverse). Enters as `h_halt : 1 ≤ m`.
-* **W-T1** — the copy-catalogue schema (`≥2` indistinguishable copies ⇒ ⊥M1)
-  instantiated on adjoined marks; now Lean-owned as an `M1Forced` uniqueness theorem under
-  copy-relabelling invariance (`m1_forced_copy_family_has_card_lt_two`).
-* **W-BIT** — `BOOK_01:1539`'s "no further bit" scope-transferred to labels on marks.
-
-The legacy capstone still exposes `h_nocopy : m < 2` for compatibility. The strengthened capstone
-derives that bound from W-T1's semantic hypotheses (M1-forced choice plus relabelling invariance),
-so W-BIT is no longer needed for the copy cap. The remaining independent input is the stable
-re-detection lower bound `h_halt : 1 ≤ m`.
-The one genuinely NEW Lean content is the decidable `no_stationary_in_omega8` (the
-computable half of the 8-kill — full-cycle translation is fixed-point-free on Ω₈).
-
-This module does NOT claim unconditional forcing; it does NOT bridge the halt-proper to
-the vertex (contradicted by `:846`/`:858`); it does NOT close GAP-E. See §VI of the memo.
+Model the address space by `Fin 8 ⊕ Fin m`. The last theorem gives an exact
+answer to the second question. It leaves the physical obligation in the first
+one explicit. The legacy cardinality statements below remain available.
 -/
 
 namespace D0.Core.WitnessForcing
@@ -84,10 +67,8 @@ theorem card_base_forced_conditional (m : ℕ)
     Fintype.card Omega8 + m = 9 := by
   rw [card_omega8]; omega
 
-/-- **Strengthened capstone.** Replaces the numerical copy-cap hypothesis `m < 2` by its semantic
-owner: the mark is M1-forced and its constraint is invariant under all relabellings of
-indistinguishable marks. The only remaining forcing hypothesis is the independent lower bound
-`1 ≤ m` supplied by stable re-detection. -/
+/-- Legacy spelling. A selected element of `Fin m` already implies `1 ≤ m`.
+The next result starts with a choice on the entire address space. -/
 theorem card_base_forced_from_m1_copy_invariance
     (m : ℕ) (h_halt : 1 ≤ m)
     (Forced : Fin m → Prop)
@@ -101,5 +82,33 @@ theorem card_base_forced_from_m1_copy_invariance
 theorem forced_base_is_v9 (m : ℕ) (h1 : 1 ≤ m) (h2 : m < 2) :
     Fintype.card Omega8 + m = Fintype.card V9 := by
   rw [card_base_forced_conditional m h1 h2, card_v9]
+
+/-- An address must be unique under a nonzero phase shift of the octet and
+all permutations of extra marks. It is not assumed to be an extra mark. -/
+def HasInvariantAddress (m : ℕ) : Prop :=
+  ∃ test : Fin 8 ⊕ Fin m → Prop,
+    (∀ x : Fin 8, test (.inl x) → test (.inl (x + 1))) ∧
+    D0.Tower.NoExtensionBoundary.CopyRelabellingInvariant (fun i => test (.inr i)) ∧
+    ∃ a, D0.Foundation.M1Forced test a
+
+/-- Selection is possible exactly for one mark. The rotation rules out the
+octet. Existence in the other summand gives the lower bound and invariance
+under relabelling gives the upper bound. -/
+theorem invariant_address_iff (m : ℕ) : HasInvariantAddress m ↔ m = 1 := by
+  constructor
+  · rintro ⟨test, rotate, relabel, x | i, hx⟩
+    · have heq := hx.unique _ (rotate x hx.forced)
+      exact (no_stationary_in_omega8 1 (by decide) x (Sum.inl.inj heq)).elim
+    · have hi : D0.Foundation.M1Forced (fun j => test (.inr j)) i :=
+        ⟨hx.forced, fun j hj => Sum.inr.inj (hx.unique _ hj)⟩
+      have hlt := copy_kill_m1 m _ relabel ⟨i, hi⟩
+      exact Nat.le_antisymm (Nat.le_of_lt_succ hlt) (Nat.lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)
+  · rintro rfl
+    refine ⟨fun x => x = .inr 0, ?_, ?_, .inr 0, rfl, ?_⟩
+    · intro x h
+      cases h
+    · intro σ i
+      simp [Subsingleton.elim i 0, Subsingleton.elim (σ 0) 0]
+    · exact fun _ h => h
 
 end D0.Core.WitnessForcing

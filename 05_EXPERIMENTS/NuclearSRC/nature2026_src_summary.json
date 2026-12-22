@@ -1,7 +1,14 @@
 {
-  "mode": "synthetic",
-  "status": "PASS_NUCLEAR_SHELL_CONTACT_SRC_SYNTHETIC",
-  "manifest": "05_EXPERIMENTS/NuclearSRC/nature2026_src_manifest.json",
-  "results_csv": "05_EXPERIMENTS/NuclearSRC/nature2026_src_results.csv",
-  "missing": []
+  "mode": "nature2026_source_data",
+  "source_url": "https://www.nature.com/articles/s41586-026-10616-2",
+  "status": "PASS_NUCLEAR_SHELL_CONTACT_SRC_NATURE2026",
+  "observed_integral_fe_gt_ca": true,
+  "observed_bin_mean_fe_gt_ca": true,
+  "d0_order_fe_gt_ca": true,
+  "mass_increment_ca_gt_fe": true,
+  "neutron_excess_increment_ca_gt_fe": true,
+  "source_sha256": {
+    "source_data_fig2": "1cfb9b46c73e479b6e228734cfaffb606fd8c5d706f5bedd7652994a284928ee",
+    "source_data_fig3": "97dbb7206f445f38849fdc46a18e2a0d6d6b504b75dd782a364c959456ca734f"
+  }
 }

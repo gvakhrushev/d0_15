@@ -6,7 +6,7 @@ import Mathlib.Tactic
 
 The ten parallel lanes (A–J) each terminate in one of the eight admissible terminal states. Encoding the
 assignment as a `List (lane × Terminal)` makes "every lane is in a terminal state" a type-level guarantee
-(every entry is a `Terminal` constructor) plus a decidable length check. No lane is an unowned future task.
+(every entry is a `Terminal` constructor) plus a decidable length check. The status applies to a designated reference in each lane.
 This mirrors `closure_frontier.csv`.
 -/
 
@@ -26,9 +26,7 @@ inductive Terminal
 
 open Terminal
 
-/-- Terminal state of each lane (A–J). Lanes A/B/C/D/E/G are present-core maximality NO-GOs (open physics
-reduced to one named primitive each); F is a formalism passport; H carries CERT + empirical passport; I, J
-are certificate/ledger CERTs. -/
+/-- Historical primary status by lane. Other claims in a lane can have different statuses. -/
 def laneTerminal : List (String × Terminal) :=
   [ ("A", noGo),                 -- scene-native refinement underdetermined
     ("B", noGo),                 -- phason physical magnitude underdetermined
@@ -44,8 +42,7 @@ def laneTerminal : List (String × Terminal) :=
 /-- All ten lanes are assigned a terminal state. -/
 theorem all_lanes_terminal : laneTerminal.length = 10 := by decide
 
-/-- No lane is left in a non-terminal (unowned) state: every entry is one of the eight constructors
-(guaranteed by typing) and the lane labels are distinct. -/
+/-- Labels are distinct. -/
 theorem lane_labels_distinct : (laneTerminal.map (·.1)).Nodup := by decide
 
 /-- At least one lane reaches each of the load-bearing terminal kinds used in this program. -/
@@ -55,8 +52,7 @@ theorem terminal_kinds_present :
     (laneTerminal.map (·.2)).contains empiricalPassport = true ∧
     (laneTerminal.map (·.2)).contains certClosed = true := by decide
 
-/-- **D0-TOTAL-CLOSURE-BOUNDARY-001.** Ten lanes, each in exactly one admissible terminal state, with
-distinct labels and the program's terminal kinds all represented. -/
+/-- Length and distinctness. The kind check is separate. -/
 theorem total_closure_boundary :
     laneTerminal.length = 10 ∧ (laneTerminal.map (·.1)).Nodup :=
   ⟨all_lanes_terminal, lane_labels_distinct⟩

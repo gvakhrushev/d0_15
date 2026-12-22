@@ -1,30 +1,47 @@
 #!/usr/bin/env python3
-"""vp_five_primitive_operator_type_firewall - Lane P1: L_archive != QUQ != Feshbach != S_DE; P1-C no common sector.
-"""
-import csv, json, pathlib, re, sys
-if hasattr(sys.stdout,"reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-def books():
-    return "\n".join(p.read_text(encoding="utf-8",errors="replace") for p in (ROOT/"01_BOOKS").rglob("*.md"))
-def lean(p):
-    return (ROOT/"03_FORMALIZATION"/p).read_text(encoding="utf-8")
-NEG=("no ","not ","never ","without ","does not ","is not ","are not ","do not ","cannot ","would ","if ","reject","only if","derived","derive")
-def affirm(prose,phrases):
-    o,low=[],prose.lower()
-    for p in phrases:
-        for m in re.finditer(re.escape(p),low):
-            if not any(n in low[max(0,m.start()-46):m.start()] for n in NEG): o.append(p); break
-    return o
+"""Check operator definitions, explicit prohibitions and a small book phrase list."""
+import csv
+from pathlib import Path
+from claim_phrases import affirmative_hits
 
-def main() -> int:
-    print('STRUCTURE_FIXED_BEFORE_NUMBER: the archive operators are typed distinct; no common sector without a typed intertwiner.')
-    fw={r["operator"]:r for r in list(csv.DictReader((ROOT/"04_CERTIFICATES/data/raw_self_reading_operator_types.csv").open(encoding="utf-8",newline="")))}
-    assert "QUQ" in fw["L_archive"]["may_NOT_be_substituted_for"]
-    print("PASS_FIREWALL  L_archive/QUQ/Feshbach/S_DE typed distinct; P1-C no common sector.")
-    bad=affirm(books(),["l_archive spectrum is the quq spectrum","common sector from matching traces"])
-    assert not bad, f"firewall breach: {bad}"
-    print("FAIL_FIREWALL_BREACH_CAUGHT  L_archive-as-QUQ / trace-coincidence-as-sector is caught.")
-    print('PASS_FIVE_PRIMITIVE_OPERATOR_TYPE_FIREWALL')
-    return 0
+ROOT = Path(__file__).resolve().parents[1]
+FORBIDDEN = ("l_archive spectrum is the quq spectrum", "quq spectrum equals the l_archive",
+             "common sector from matching traces")
+EXCLUDED = {
+    "L_archive": {"QUQ", "S_DE"}, "QUQ": {"L_archive", "S_DE"},
+    "Feshbach": {"QUQ spectrum", "L_archive"}, "S_DE": {"L_archive", "QUQ"},
+}
 
-if __name__ == "__main__": raise SystemExit(main())
+
+def valid(rows):
+    return (len(rows) == len(EXCLUDED) and all(r["definition"].strip() for r in rows)
+            and {r["operator"]: set(map(str.strip, r["may_NOT_be_substituted_for"].split(",")))
+                 for r in rows} == EXCLUDED)
+
+
+def verify():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Keep the four operator definitions distinct.")
+    with (ROOT/"04_CERTIFICATES/data/raw_self_reading_operator_types.csv").open(
+            encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    if not valid(rows):
+        raise ValueError("changed or missing operator restriction")
+    books = list((ROOT / "01_BOOKS").rglob("*.md"))
+    if not books:
+        raise ValueError("no books to scan")
+    for book in books:
+        hits = affirmative_hits(book.read_text(encoding="utf-8"), FORBIDDEN)
+        if hits:
+            raise ValueError(f"{book} operator confusion {hits}")
+    print("PASS_FIREWALL  Checked the specified distinctions and phrases.")
+    if valid([dict(rows[0], may_NOT_be_substituted_for="")] + rows[1:]):
+        raise AssertionError("accepted a dropped restriction")
+    for phrase in FORBIDDEN:
+        if not affirmative_hits("No gaps. " + phrase, FORBIDDEN):
+            raise AssertionError(f"missed {phrase}")
+    print("FAIL_FIREWALL_BREACH_CAUGHT")
+
+
+if __name__ == "__main__":
+    verify()
+    print("PASS_FIVE_PRIMITIVE_OPERATOR_TYPE_FIREWALL")

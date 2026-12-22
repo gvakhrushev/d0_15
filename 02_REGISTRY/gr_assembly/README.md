@@ -12,15 +12,23 @@ For the shared 18 November GR results and the current physical-price question, s
 ## Which physical step is still missing?
 
 Follow [the argument on a single execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
-from the first record through equations Ск16–17. Run these from the repository root.
+from the first record through equations Ск16–17. If the list is empty,
+check the [three quoted assumptions](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
+against the same preparation, the delayed outputs and the lift in Ск41–43.
+The [pending application](VIEW.md#proposals-awaiting-independent-review) names
+the physical question. Use the first two commands to distinguish the submitted
+substitution from the premises accepted in the assembly. Run from the repository root.
 
 ```sh
 python3 -B tools/gr_assembly.py firewall
+python3 -B tools/gr_assembly.py why constitutive
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/joint_argument_replay.json --jobs 3 --replay
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/clock_cut_replay.json --jobs 3 --replay
 ```
 
-The first command reads the ordered assumptions on your checkout. For a claim in
+An empty list from `firewall` means the author proposed an argument for each
+listed assumption. The second command shows the retained physical condition.
+For a claim in
 [#334](https://github.com/gvakhrushev/d0_15/pull/334), compare the actual research head
 with this snapshot before working on a premise. The two replay commands use
 NumPy, SciPy, SymPy and the installed Lean libraries. They test the derivations
@@ -269,9 +277,8 @@ rewritten to keep the short map current.
 
 Read the [shared prospective-minimality focus and closure roadmap](../research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution)
 for the current goals, reusable inputs, structural proof tools and completion
-conditions. The `prospective-native-selection` card makes the central native
-continuation/Info/price gap visible without creating another result, obligation
-or execution. It belongs to existing `constitutive`/`native_sector` owners.
+conditions. Use `puzzle prospective-native-selection` to find the proposed application
+to `constitutive` and the evidence on the same record.
 
 The programme's common foundation is the necessary functional structure of
 verification. GR is its first complete physical specialization. The plan
@@ -448,6 +455,13 @@ remaining capacity. Strengthen an existing node when new evidence supports
 the same scoped result. Increase the limit only through an explicit contract
 change tied to a concrete downstream consumer.
 
+For the two-depth 143484-outcome problem the positive inverse and the
+independent-filter counterexample keep separate entries. Two duplicate
+index records from the [earlier intake](https://github.com/gvakhrushev/d0_15/blob/07f0b842e24f2b754d998f64ef781c137f7948de/02_REGISTRY/gr_assembly/applications.json)
+now sit under their respective owners in `index_history`. Their original IDs,
+hypotheses, interfaces and evidence remain searchable and checked. Only the
+owner is an active result. An old index entry cannot support an application.
+
 The [pilot synthesis snapshot](SYNTHESIS_PILOT_20261129.md) retains the
 byte-identical manually extended synthesis from pilot commit
 `56d097dbae19d5dd9798150f5dd1ba3715dd33f6` (SHA-256
@@ -474,81 +488,39 @@ result on its own interface when it does not yet transport to
 
 ## Current scientific gate
 
-The immediate strategic gate is the native origin of the actual complete
-Cost-Info/continuation law and why continuation is required or favoured. The
-original all327
-conditional-current theorem and prospective Bellman/no-detour proofs are ready
-to reuse; their physical constraint/Info/selection premises remain open. Begin
-with `puzzle prospective-native-selection` and the central roadmap. The source
-and geometric tests below decide compatibility of a specified native law; they
-do not replace the derivation of that law or justify a new fixture campaign.
+The proposed application `two-verdicts-to-constitutive` uses the
+[single record in §7.7](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
+on [#334](https://github.com/gvakhrushev/d0_15/commit/a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd).
+Its scope is a local family with two scalar readings. It takes
+[Book 03 stationarity](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action)
+as the physical law. The comparison requires the earlier verdict to remain
+checkable after losing one signature. For this claim the crucial question is
+whether the actual record and its connections give the parties exactly the
+stated rights of access. Start with identical lists and an input for
+which the old answer changes. The lists then differ at the turnaround.
+Verify a timely delivery before using the inverse. A full release there
+changes the number of adjacent joint contacts in the price. Separately,
+justify the absolute payment of A before using feedback identities that
+require unitarity. Both issues are retained in the proposed application.
 
-The geometric side is no longer the immediate bottleneck: the pinned #334
-`brinkmann-j2-null-family` result has the exact unrestricted 40→3→1 reduction,
-the forced one-step null-link stagger, and a constructed two-tick J2 source
-with arbitrary time-dependent null energy and transverse discrete harmonics.
-That is a mathematical carrier/price family, not proof that the compulsory
-full D0 action selects it. The `lorentz-null-conjugacy-cost-blindness` and
-`full128-opposite-null-two-round-shannon-order-source` results narrow the
-memory question: scalar single-plaquette class Costs erase null amplitude,
-while an oriented retained-history readout can detect order, but literal
-`fullStep` admission and payment remain open. A result-only proof at pinned
-[#334 commit 9eb5e053](https://github.com/gvakhrushev/d0_15/blob/d0db8544f1573a2a7502a1c704e0515a899cc0de/02_REGISTRY/research/A4D_OBSERVER_COMPLETE_CAR16_JULIA_CHOI_STAR_DENSITY_WELD_2026_10_20.md)
-now identifies the literal six-face S_star density pointwise with the
-negative marked-event mixed log jet of a constructed complete observer-covariant
-CAR16/Julia tester; all 36 basis slots replay exactly. This is a top-down
-representation, not a derivation of that tester or its price from compulsory
-full128 D0. The decisive source gate is whether the same fully paid native
-programme selects that jet with its complete return/failure normalization and
-moving-observer variations. The native Golden p amplitude gives identity outcomes (p²,0,p) and the forced log-base conversion uses log(phi); this still does not identify the tester with the original per-label full128 Kraus map. Matching its base weights is not gate admission.
+| Try to falsify | What must stay fixed | Where it changes the conclusion |
+|---|---|---|
+| The count K* of timely joint answers | The two occupied lists, old verdict, questions, available bit, contact and deadlines | Ск18–26 determine the field-dependent part of the determinant |
+| Absolute payment | All first outcomes, including the completed A and every delayed or failed B, on the same clocks | Ск27–34 use the prefix bound and common delivery before normalization |
+| Physical lift and recovery | The same changes of signed readings, all 74 rows, collar and retained earlier issues | Ск35–43 require a nonvanishing gain and bounded right lift in the declared norm |
 
-A second result-only #334 theorem gives an exact 16-site, 64-shared-link Role witness: [the P25 mixed-source boundary](https://github.com/gvakhrushev/d0_15/blob/37263957b5c3ea2477acbac8b86f4b69c87e8e02/02_REGISTRY/research/A4D_P25_NATIVE_COST_FLOOR_PSD_MIXED_PALATINI_VACUUM_NO_GO_2026_10_20.md) has S_star=(1-a)sin(t), hence the Palatini Hessian pair (∂_a²S, ∂_a∂_tS)=(0,-1). For the declared complete scalar Book class with every primitive C_e≥1 saturated at that root and coframe-blind Info/attempt factors, positivity forces ∂_a²S=0 ⇒ ∂_a∂_tS=0, so that class cannot match the geometric source. This is a scoped class NO-GO only: an original coframe-area-dependent Info/preparation/clock/work term or a true internally stationary Schur remains possible but must be derived from native primitives.
+Run `python3 -B tools/gr_assembly.py why constitutive` for the retained premise.
+The full digest is available with `python3 -B tools/gr_assembly.py application-digest two-verdicts-to-constitutive`.
+Neither a replay nor an empty list of ordered assumptions constitutes acceptance.
+The exact Brinkmann case, the full exterior matter sector and RAW-216 retain
+their own hypotheses. There is no claim of exact finite roots on each mesh.
 
-The same #334 now also contains an exact curved fixedRIGHT128 preparation
-block for the original full-Lorentz CAR16 operator, with the complete R
-coframe/link/observer covector
-([proof](https://github.com/gvakhrushev/d0_15/blob/4873b3c245a91bd8c9cb25bceeb82662e9f62944/02_REGISTRY/research/A4D_EXACT_CURVED_NATIVE_DIRAC_FIXED_RIGHT_PREPARATION_AND_SOURCE_2026_10_20.md)).
-This solves the declared fixedRIGHT preparation rows, not the full joint
-H+J+R field equations. The actual remaining rows on that candidate are
-`E_U^(H+J)=0`, `E_e^(H+J)+E_e^R=0` and `E_n^(H+J)+E_n^R=0`; the full clock,
-current, work, complementary operator and physical-selection conditions stay
-open. This input is linked from the generated roots card without adding an
-active result node or implying an accepted application.
-
-The shortest vacuum gate is now sharper than full off-shell price matching:
-after solving the remaining physical preparation, clock, work, oldRIGHT and
-internal-history Euler equations, check on the true zero-density shell that the
-selected source has one value and `DS = Σ w_i df_i` with nonzero site weights.
-In a regular chart, a locally bounded squared-ideal remainder then protects the exact
-nonlinear vacuum stationary set and the raw 16+24 linearized kernel even when
-the Book price has vertical history dependence away from the shell. The
-48-field sourced-root Hessian test remains a separate check for the nonvacuum
-response. Full Golden17 pointer Shannon and allowed Cost≥1 shape terms are
-hostile controls, not substitutes for the selected total action. Only after
-the selected source is shown to be local and linear on the five-point
-Brinkmann stratum should four harmonic profiles identify its stencil. The
-later recovery gate still needs a same-metric null system, full Ward transfer,
-boundary/seam flux balance and refinement. These are decision criteria for the
-existing route, not extra result nodes or permission to start a parallel task.
-
-The four-profile stencil argument remains conditional: only after independently establishing linearity and five-site support do `1`, `x`, `y`, and `x²−y²` fix the central-Laplacian stencil. Once an actual native law and complete price have been specified, the P25 boundary gives a small decisive compatibility check: on its exact common flat root, compute that full H+J+R action Hessian pair `(∂_a²S, ∂_a∂_tS)` for the volume-preserving coframe/link witness, together with all original field, preparation, clock, work, oldRIGHT, observer, and history variations. The geometric target is `(0,−1)`; compare under the already declared native Golden normalization, including the forced log(phi) change of base, with no fitted coupling. The key pattern is a zero coframe diagonal and a nonzero mixed source. If the selected action satisfies the saturated positive Cost and coframe-blind Info hypotheses, the finite cone theorem gives a scoped NO-GO; otherwise the nonzero mixed source must come from a native coframe-area-dependent Info/preparation/work/clock term or a genuine stationary hidden Schur. Compare the complete paid return/failure-normalized source to the CAR16 marked-event identity, including moving-observer derivatives. Keep AB/BA, boost, and direct-versus-sequential composition as controls; do not repeat them as independent mathematical tests. The active #334/#232 response task remains unchanged, and this is not a parallel dispatch. Opposite-branch plaquette Euler equations, same-metric Ward transfer, global boundary balance, and refinement remain open.
-Keep the connection normalization fixed when checking the proposed finite
-Ricci/Weyl matrix. In the pinned #334 plaquette convention,
-`K_link(u,x,y) = ½[H(u+h,x,y)−H(u+h,x−h,y)] = h K_u(u+h,x,y)`, where
-`K_u = (H−H_-)/(2h)` is the connection per unit length. The cubic harmonic
-`W=x³−3xy²` gives the proposed `h²` matrix from differences of `K_link`; taking
-differences of `K_u` directly gives that matrix divided by `h`. The
-common-center trace/tracefree test must therefore use the link-integrated
-variables, include the forced one-step shift in `u`, and retain the transverse
-plaquette staggering.
-
-The pinned local Poisson law also gives a finite-domain balance: the summed
-curvature trace is the boundary flux and equals `2 λ E(u) Area_h(D)` in the
-stated normalization. On a periodic transverse torus the summed Laplacian is
-zero, so a single-valued periodic profile cannot support nonzero mean source
-when `λ ≠ 0`. Global completion therefore needs an actual boundary flux, chart
-seam, or balancing source; the fixed local Dirichlet family alone does not
-supply one.
+For earlier approaches see the [CAR16 event identity](https://github.com/gvakhrushev/d0_15/blob/d0db8544f1573a2a7502a1c704e0515a899cc0de/02_REGISTRY/research/A4D_OBSERVER_COMPLETE_CAR16_JULIA_CHOI_STAR_DENSITY_WELD_2026_10_20.md),
+[P25 mixed-source test](https://github.com/gvakhrushev/d0_15/blob/37263957b5c3ea2477acbac8b86f4b69c87e8e02/02_REGISTRY/research/A4D_P25_NATIVE_COST_FLOOR_PSD_MIXED_PALATINI_VACUUM_NO_GO_2026_10_20.md) and [fixedRIGHT preparation](https://github.com/gvakhrushev/d0_15/blob/4873b3c245a91bd8c9cb25bceeb82662e9f62944/02_REGISTRY/research/A4D_EXACT_CURVED_NATIVE_DIRAC_FIXED_RIGHT_PREPARATION_AND_SOURCE_2026_10_20.md).
+The [earlier argument and its remaining rows](https://github.com/gvakhrushev/d0_15/blob/07f0b842e24f2b754d998f64ef781c137f7948de/02_REGISTRY/gr_assembly/README.md#current-scientific-gate)
+and the [previous synthesis](https://github.com/gvakhrushev/d0_15/blob/07f0b842e24f2b754d998f64ef781c137f7948de/02_REGISTRY/gr_assembly/SYNTHESIS.md)
+retain the original details. See [the working map](SYNTHESIS.md) for the limits
+of each application today.
 
 ## Register or revise an execution
 

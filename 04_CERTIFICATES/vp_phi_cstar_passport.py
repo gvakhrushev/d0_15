@@ -28,6 +28,8 @@ FORBIDDEN = [
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("Run certificate without -O")
     print("=== D0-PHI-CSTAR-PASSPORT-001  operator-algebra passport for the φ-cylinder trace ===")
     print("STRUCTURE_FIXED_BEFORE_NUMBER: the frozen internal object is the CERT-CLOSED cylinder trace "
           "(D0-PHI-CYLINDER-TRACE-UNIQUE-001); the crossed-product unique trace is the external owner")
@@ -44,7 +46,7 @@ def main() -> int:
     me = rows.get("D0-PHI-CSTAR-PASSPORT-001")
     assert me is not None and me["release_status"] == "PASSPORT-CLOSED", "this row must be PASSPORT-CLOSED"
     note = me["notes"]
-    for tok in ("crossed product", "C(X_phi)", "unique-ergodicity", "external"):
+    for tok in ("crossed product", "C(X_phi)", "Fibonacci", "free", "unique-ergodicity", "external"):
         assert tok in note, f"passport note must declare the external-owner token {tok!r}"
     print("PASS_EXTERNAL_OWNER_DECLARED  crossed-product C(X_phi) rtimes Z / unique-ergodicity owner named (external)")
 

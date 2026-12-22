@@ -1,60 +1,34 @@
-import Mathlib.Tactic
-import Mathlib.Combinatorics.Enumerative.Composition
-import Mathlib.Data.Nat.Fib.Basic
+import D0.Core.WitnessForcing
+import D0.Synthesis.ConcretePhysicalDetectorRepresentation
+import D0.Foundation.SceneStepParity
 
 /-!
-# D0-SCENE-TRIPLE-UNIQUE-001 — the scene `(9,11,13)` is the UNIQUE admissible triple (capstone)
+# D0-SCENE-TRIPLE-UNIQUE-001. Two conditional criteria for zone sizes
 
-The corpus forces the scene `K(9,11,13)` across four separate theorems:
-* exactly **3 zones** — `D0.Synthesis.CarrierForcing.admissible_unique` (the complete tripartite pattern is
-  the only admissible block pattern);
-* the zones form a **`+2` ladder** anchored at `D_anchor+D_Σ = 4+5 = 9` —
-  `D0.Synthesis.CarrierForcing.address_ladder` (`9, 9+2=11, 11+2=13`);
-* the **centre** is `L₅ = 11`, and the returns sit at **odd** Lucas levels (the det `T=-1` parity of the
-  toral operator gives one `ℤ₂` sign, so returns are odd-`n`) —
-  `D0.VNext2.SceneCenterSpacetimeConvergence.unique_center_in_window`.
-
-This module supplies the **capstone** those four leave implicit: composing them, `(9,11,13)` is the *unique*
-triple that is a `+2` ladder whose centre is a Lucas number in the admissibility window `[9,13]`. The
-genuinely new content is the **Lucas-window uniqueness**: among *all* Lucas numbers `Lₙ`, only `L₅ = 11`
-lies in `[9,13]` (`L₄=7 < 9`; `L₆=18 > 13`, and `Lₙ` is monotone so every higher return is `> 13`) — so no
-other centre, hence no other triple, is admissible.
-
-Honest scope: this is the *uniqueness composition* of already-proved legs; the admissibility criteria
-themselves (role=orbit ⇒ 3 zones; the `+2` ladder; the odd-return parity) are owned by the cited modules.
+The Lucas argument takes a step-two ladder and the interval as inputs.
+The record argument takes a uniquely selectable address, two distinct
+positive binary ranks over the same base, and a bound by the number of
+primitive profiles in the two-sided observation model. It derives the
+interval. The two criteria need not describe the same physical process.
 -/
 
 namespace D0.VNext2.SceneTripleUnique
 
-/-- The Lucas numbers, `Lₙ = fib(n-1) + fib(n+1)` (so `L₅ = fib₄ + fib₆ = 3 + 8 = 11`). This matches the
-    indexing used in `SceneCenterSpacetimeConvergence`. -/
-def lucas (n : ℕ) : ℕ := Nat.fib (n - 1) + Nat.fib (n + 1)
+/-- L₀ = 2 as in the trace law. The formula using F(n-1) only works for n ≥ 1. -/
+abbrev lucas := D0.Foundation.SceneStepParity.lucas
 
-/-- Small Lucas values, by computation. -/
 theorem lucas_values :
-    lucas 4 = 7 ∧ lucas 5 = 11 ∧ lucas 6 = 18 := by
-  refine ⟨by decide, by decide, by decide⟩
+    lucas 4 = 7 ∧ lucas 5 = 11 ∧ lucas 6 = 18 :=
+  ⟨by decide, D0.Foundation.SceneStepParity.lucas_five, by decide⟩
 
-/-- **Monotone tail**: for `n ≥ 6`, `Lₙ ≥ 18 > 13`. Since `Nat.fib` is monotone and `n-1 ≥ 5`, `n+1 ≥ 7`,
-    we have `Lₙ = fib(n-1)+fib(n+1) ≥ fib 5 + fib 7 = 5 + 13 = 18`. -/
-theorem lucas_ge_of_six_le {n : ℕ} (hn : 6 ≤ n) : 18 ≤ lucas n := by
-  unfold lucas
-  have h1 : Nat.fib 5 ≤ Nat.fib (n - 1) := Nat.fib_mono (by omega)
-  have h2 : Nat.fib 7 ≤ Nat.fib (n + 1) := Nat.fib_mono (by omega)
-  have : Nat.fib 5 = 5 := by decide
-  have : Nat.fib 7 = 13 := by decide
-  omega
+theorem lucas_ge_of_six_le {n : ℕ} (hn : 6 ≤ n) : 18 ≤ lucas n :=
+  (show 18 ≤ lucas 6 by decide).trans
+    (Int.toNat_le_toNat (D0.Dynamics.lucas_mono_from_one (by decide) hn))
 
-/-- **Low tail**: for `n ≤ 4`, `Lₙ ≤ 7 < 9`. `Lₙ = fib(n-1)+fib(n+1) ≤ fib 3 + fib 5 = 2 + 5 = 7`. -/
 theorem lucas_le_of_le_four {n : ℕ} (hn : n ≤ 4) : lucas n ≤ 7 := by
-  unfold lucas
-  have h1 : Nat.fib (n - 1) ≤ Nat.fib 3 := Nat.fib_mono (by omega)
-  have h2 : Nat.fib (n + 1) ≤ Nat.fib 5 := Nat.fib_mono (by omega)
-  have : Nat.fib 3 = 2 := by decide
-  have : Nat.fib 5 = 5 := by decide
-  omega
+  interval_cases n <;> decide
 
-/-- **Lucas-window uniqueness (new).** Among ALL Lucas numbers, only `L₅ = 11` lies in the admissibility
+/-- Among ALL Lucas numbers, only `L₅ = 11` lies in the admissibility
     window `[9,13]`. -/
 theorem unique_lucas_in_window {n : ℕ} (hlo : 9 ≤ lucas n) (hhi : lucas n ≤ 13) : n = 5 := by
   by_contra hne
@@ -67,27 +41,77 @@ theorem unique_lucas_in_window {n : ℕ} (hlo : 9 ≤ lucas n) (hhi : lucas n �
 /-- **The centred triple**: `{L₅−2, L₅, L₅+2} = {9,11,13}`. -/
 theorem centred_triple : (11 - 2, 11, 11 + 2) = (9, 11, 13) := by decide
 
-/-- **CAPSTONE — scene triple uniqueness.** Any triple `(z₀,z₁,z₂)` that is a `+2` ladder
-    (`z₁ = z₀+2`, `z₂ = z₁+2`) whose centre `z₁` is a Lucas number in the window `[9,13]` is *uniquely*
-    `(9,11,13)`. Composes the `+2` ladder (address ladder), the odd-return centre (`L₅=11`), and the
-    Lucas-window uniqueness proved above. -/
+/-- Uniqueness under the specified ladder, Lucas and window hypotheses. -/
 theorem scene_triple_unique
     (z₀ z₁ z₂ n : ℕ)
     (hladder₁ : z₁ = z₀ + 2) (hladder₂ : z₂ = z₁ + 2)
     (hcentre : z₁ = lucas n) (hlo : 9 ≤ z₁) (hhi : z₁ ≤ 13) :
     (z₀, z₁, z₂) = (9, 11, 13) := by
   have hn : n = 5 := unique_lucas_in_window (hcentre ▸ hlo) (hcentre ▸ hhi)
-  have hz1 : z₁ = 11 := by rw [hcentre, hn]; decide
+  have hz1 : z₁ = 11 := by rw [hcentre, hn, lucas_values.2.1]
   subst hz1
   have : z₀ = 9 := by omega
   have : z₂ = 13 := by omega
   subst_vars
   rfl
 
-/-- **Non-vacuity**: the real scene `(9,11,13)` at level `n=5` satisfies every hypothesis of the capstone,
-    so the uniqueness statement is about a genuinely realized triple (not vacuously true). -/
+/-- Compatibility instance of the Lucas criterion at level five. -/
 theorem scene_triple_realized :
     (9, 11, 13) = (9, 11, 13) :=
   scene_triple_unique 9 11 13 5 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+open D0.Core.WitnessForcing
+open D0.Foundation.DetectionCapabilityBoundary
+open D0.Foundation.GeneralComparisonGrammar
+open D0.Foundation.M1ClassAdmissibility
+open D0.Synthesis.ConcretePhysicalDetectorRepresentation
+open D0.Synthesis.TypedDetectorPrimitiveExhaustion
+
+/-- Count distinct primitive capability profiles, not the number of Boolean
+tables that realize a profile. Histories may vary independently on each side. -/
+def RealizedPrimitive (v : GenComparison 3) : Prop :=
+  Primitive v ∧ ∃ cmp : Comparison, M1ClassAdmissible concreteDetectorSystem cmp ∧
+    capabilityVector cmp = v
+
+/-- Every realized primitive profile is history blind. Both surviving
+profiles have concrete representatives. -/
+theorem realized_primitive_card : Nat.card {v // RealizedPrimitive v} = 2 := by
+  have h : RealizedPrimitive = fun v => Primitive v ∧ v 2 = false := by
+    funext v
+    apply propext
+    constructor
+    · rintro ⟨hp, cmp, hc, rfl⟩
+      let p : ConcreteAdmissible := ⟨cmp, (concreteClassM1_iff_historyInvariant cmp).mp hc⟩
+      refine ⟨hp, ?_⟩
+      rcases concrete_primitive_profile_exhaustion p hp with h | h <;>
+        change capabilityVector cmp = _ at h <;> rw [h] <;> decide
+    · rintro ⟨hp, hh⟩
+      refine ⟨hp, ?_⟩
+      rcases primitive_historyBlind_classification v hp hh with rfl | rfl
+      · exact ⟨membershipComparison, (concreteClassM1_iff_historyInvariant _).mpr
+          concrete_controls.1, membership_capability_vector⟩
+      · exact ⟨valueComparison, (concreteClassM1_iff_historyInvariant _).mpr
+          concrete_controls.2.1, value_capability_vector⟩
+  rw [h]
+  exact detectorPrimitiveProfile_card
+
+/-- The two extensions count all binary words on their respective ranks.
+Neither a prescribed base size nor a numerical window is required. The
+separate address, the ranks and the alphabet rule remain model choices. -/
+theorem scene_triple_from_record (m r s : ℕ) (ha : HasInvariantAddress m)
+    (hr : 0 < r) (hrs : r < s) (hs : s ≤ Nat.card {v // RealizedPrimitive v}) :
+    let b := Fintype.card D0.Omega8 + m
+    (b, b + 2 ^ r, b + 2 ^ s) = (9, 11, 13) := by
+  rw [realized_primitive_card] at hs
+  have hm := (invariant_address_iff m).mp ha
+  have hr1 : r = 1 := by omega
+  have hs2 : s = 2 := by omega
+  rw [D0.card_omega8, hm, hr1, hs2]
+  decide
+
+/-- The address and both ranks can be realized at once within this model. -/
+theorem record_criteria_realized :
+    HasInvariantAddress 1 ∧ ∃ r s : ℕ, 0 < r ∧ r < s ∧ s ≤ Nat.card {v // RealizedPrimitive v} :=
+  ⟨(invariant_address_iff 1).mpr rfl, 1, 2, by decide, by decide, realized_primitive_card.ge⟩
 
 end D0.VNext2.SceneTripleUnique

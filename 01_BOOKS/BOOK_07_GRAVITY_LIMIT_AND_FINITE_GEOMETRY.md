@@ -1,2203 +1,1885 @@
 # BOOK 07 — Gravity Limit and Finite Geometry
 
-> **[Standard Physics Isomorphism].** D0's coined terms in this book read, in mainstream physics, as:
->
-> - archive → integrated-out environment / environment bath (open-system trace-out)
-> - forgetting map / coarse-graining → Wilsonian coarse-graining / CPTP decoherence channel
-> - archive pressure → trace anomaly / entropic backreaction
-> - terminal (destructive) readout → projective (von Neumann) / POVM measurement
-> - phason → Goldstone mode of broken translation symmetry
-> - carrier → representation (state) space
-> - readout → measurement outcome (POVM effect)
->
-> Genuinely-D0 (kept, defined in-text against the standard notion): the scene `K(9,11,13)`, the M1 admissibility axiom (no obligatory external catalogue), `δ₀`, `φ`, and *forcing* (= reductio ad absurdum against M1). Full crosswalk: the language-normalization Rosetta (`02_REGISTRY/VOCABULARY.md`).
+**The open question.** Can two internal readers who must preserve the same evidence determine both gravity and matter on one history? A proposed derivation now reaches the field equations for a local class of records. Its physical assumptions and both limiting arguments await independent review. The exact solutions below have their own hypotheses.
 
+**Standard-language guide.** A record stores information available to a later test. A projection selects degrees of freedom in a specified space. An operator on that space can have a
+spectrum, a heat trace and a first variation. A physical source requires the last of these on the full space of allowed changes. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
 
-> Scope: Finite spectral geometry, horizon/seam law, spin-2 carrier, finite gravity limits, and laboratory channel-clearing bridges.
-> Claim discipline: Gravity closure is internal; astrophysical and laboratory analogues remain bridges/passports unless separately certified.
-> External bridges, laboratory analogues, LIGO/GWOSC searches and survey comparisons are not promoted to core closure unless a named theorem/certificate/passport owner is stated.
+## 07.0 From verification to the field equations
 
+For the full derivation read [§7 of the closure contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений). Its [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) links the calculations. The [assembly](../02_REGISTRY/gr_assembly/VIEW.md) records which applications have been accepted.
 
-## 07.0 Active gravity/QG sector law
+### Two positive results to reuse
 
-BOOK_07 synthesizes finite spectral geometry, heat trace, feedback pressure, boundary capacity, rank localization, and UV tail cut.
+| Question | What the calculation gives | Boundary |
+|---|---|---|
+| Can all the equations hold on one curved finite example with unequal report costs? | An [interval certificate](../02_REGISTRY/research/sources/d0_original_unpadded42_2026-10-22/RESULT.json) for the original unpadded 0/10 code on a two-cell, three-node collar, with two nonparallel real matter sources. | One finite chart. [Local stability](../02_REGISTRY/research/A4D_ORIGINAL_UNPADDED_0_10_FULL42_SOURCE_ROBUSTNESS_2026_10_22.md) uses a bound on the complete added source in that chart. |
+| Can exact curved examples persist under refinement? | The [nonlinear Brinkmann family](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md) with the configured Golden-`J2` source. All 16 coframe, 24 Lorentz-link and two matter equations hold at free interior sites on every valid mesh. | Recovery for a specified family and action. A physical derivation must still identify the source and establish both directions of the limit. |
 
-**Horizon Emission Law (closed).**
-A nonzero \( QUP \) transition defines a local measurement seam. A macroscopic horizon is capacity-saturated seam aggregation. Horizon emission is archive-to-retained boundary leakage under capacity saturation. The conjugate archive-to-retained operator \( F_Q^{emit} = Q U^\dagger P U Q \) is positive semidefinite. Greybody candidates are certified at the finite operator level (HORIZON-EMISSION-LAW).
+The second example explains why it is worth solving the source problem. Take a local null coordinate $u$ and
 
-**Measurement-Horizon Equivalence & Unified Horizon Seam.**
-A nonzero \( QUP \) transition defines a local measurement seam. A macroscopic horizon is capacity-saturated seam aggregation.
+$$
+g=2\,du\,dv+H\,du^2-dx^2-dy^2,\qquad
+H=-\lambda|\Psi'(u)|^2(x^2+y^2)+W(u,x,y).
+$$
 
-**Optical Jet Observable Target (open).**
-The conjugate emission law is cert-closed (PSD F_Q^emit = Q U† P U Q verified by the finite certificate with valid P+Q=I, PQ=0, deterministic U, explicit capacity/saturation/axis/transverse masks orthogonal).
+Here $\lambda$ is fixed by the configured source. Take $W$ transverse harmonic of degree two or three, or a sum of such terms with smooth $u$-dependent coefficients. The five-point transverse stencil is exact on polynomials through degree three. It kills $W$ and sends $x^2+y^2$ to four.
 
-Jet collimation is a frozen finite observable inequality after capacity profile and axis/transverse projectors are specified (HORIZON-JET-OBSERVABLE-CERT-SCAFFOLD; toy model J_axis > J_transverse holds in cert).
+The [independent connection equations](../02_REGISTRY/gr_assembly/sources/d0_double_null_quadratic_cartan_2026-10-19/arbitrary_brinkmann_all40.md) fix the displaced readout. Give the matter record the increment $\Psi^h_{j+1}-\Psi^h_j=h\Psi'(u_j+h/2)$. The two sides of the remaining equation then sample the same midpoint,
 
-Horizon emission PSD law is cert-closed.
-Jet observable is finite and frozen by axis/transverse projectors and capacity profile.
-No empirical astrophysical jet fit is claimed.
+$$
+\Delta_h^\perp H_h(u_{j+1})=-4\lambda |D_u^+\Psi_j^h|^2.
+$$
 
-Jet collimation is a finite observable inequality after axial/transverse projectors and saturation profile are frozen (OPTICAL-JET-COLLIMATION-TARGET). Optical jet backreaction is a finite observable on the saturated archive seam after the projectors are frozen. Do not claim empirical astrophysical jets are already fit.
+Thus one fixed nonlinear metric is sampled exactly, and the matter history converges at order $h^2$. The [smooth extension](../02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md) solves a Dirichlet problem and gives interior estimates. Keep the midpoint, regularity and boundary hypotheses when using it.
 
-```text
-\mathsf P_{fb}=\beta^{-1}\partial_V\log Z_N
-\mathsf P_{cap}=\partial_V E_{\partial}
-```
+### A proposed derivation from two old answers
 
-Regimes:
+Start with a ruling on a particular answer. After a loss, the second reader has three signatures, the old question c and one bit b for the answer. It must still be possible to distinguish “the answer was right” from “it was wrong.” Let d and f be the old and current names of the change of order. The unique transmitted bit is $b'=b\oplus[c=d]\oplus[c=f]$. When the names differ, exactly two of the nine questions require correction.
 
-```text
-\mathsf P_{fb}>\mathsf P_{cap} -> expansion/acceleration
-\mathsf P_{fb}=\mathsf P_{cap} -> stationary horizon/boundary
-\mathsf P_{fb}<\mathsf P_{cap} -> contraction/capacity saturation
-```
+[Comparing the orders](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) gives the determinant of four signed sums. This identity is [proved in Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean). A different claim concerns the physical effect of the corrections. In a single occupied channel only matching addresses can proceed immediately. The correction changes how many records must wait.
+[The price calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи) uses a common, already answered branch to check the absolute normalization of [work minus information](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176). On this clock the heat is invariant under the field changes. The feedback determinant counts the affected delays. Averaging the net expenditure of the open paths alone would miss the effect.
 
-UV/QG regime:
+**Test the physical step.** Keep the preparation, the holder of each record and the deadlines fixed. Can another implementation preserve every earlier answer yet change the number of delays, the calibration or an independent variation? A reader already able to consult the lost signature has a different task. [§07.29](#0729-the-seam-in-one-and-four-dimensions) gives a test for recovery from a reduced record.
 
-```text
-|T_M(z(L),F_N(L))| >= delta0^12
-```
+### Which limit the new calculation must recover
 
-means smooth gravity language stops and finite D0 algebra is used. This is the D0 quantum-gravity regime.
+In [§§7.7е–ж](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77е-цена-в-физических-переменных), the 26 values at each site and 48 on links vary independently. Even the incoming links of a changed site enter the calculation.
+Eliminating 32 internal equations leaves 42. Any other independent input still needs its own equation. With gain $\Gamma_h$ evaluated at the centre, the required estimates include
 
-The section order is: archive variation and finite stress; graph Laplacian and heat trace; boundary capacity; finite Lorentz/tick carrier; TT projection; finite wave operator; gauge/trace quotient; higher-curvature finite cut; spectral A2 / Einstein-Hilbert bridge; macro Einstein interface theorem.
+$$
+\begin{aligned}\ell_h&=\Gamma_h^{-1}d\mathcal B_h,\qquad A_hR_h=I,\\
+\|\ell_h-A_h^*\mathscr E_{42,h}\|_{\max,*}&\le Ch+\delta_h,\\
+(1+\|R_h\|)(Ch+\delta_h)&\longrightarrow0 .\end{aligned}
+$$
 
-Finite spin-2 owner:
+$R_h$ lifts variations. Its norm matters because an error small on one set of probes can become large on the physical ones. The gain divides the derivative. Differentiating the rescaled value $\mathcal B_h/\Gamma_h$ would generally add a term.
 
-```text
-D0.Geometry.finite_spin2_tt_carrier_closed
-```
+For convergent regular centres with vanishing full residual, the conditional limit is
 
-This passport remains an observable-transfer boundary. The D0 memory torus is a separate internal shell geometry and does not replace the terminal four-role TT projector. Active contraction and archive expansion are eigen-branches of one toral automorphism; determinant invariant gives exact phase-volume balance.
+$$
+D_\Omega e=0,\quad G_{\mu\nu}=\frac32\sum_{A\in\{0,15\}}
+\big(2\partial_\mu\Phi_A\,\partial_\nu\Phi_A-g_{\mu\nu}|d\Phi_A|_g^2\big),
+\qquad \Box_g\Phi_A=0,\qquad g=e^\top\eta e.
+$$
 
-**[vNext quantum-metric passport pointer].** The frozen Fibonacci AF/GNS tower can be tested against an external quantum-metric formalism (Lip-norm, propinquity, inductive spectral triple) -- `D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001` (PASSPORT-CLOSED). No gravity claim is upgraded; no primitive smooth manifold is asserted in CORE.
+The proposed recovery encodes each computable regular solution in one growing record, keeping earlier releases readable. The [simultaneous test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) changes all 42 coordinates with a single pair of histories. A vanishing normalized residual in the limit allows nonzero errors at finite mesh size. The factor $3/2$ comes from eliminating the internal variables and is specific to this source. [Use one integer inequality](#reading-the-field-test-directly-from-the-record) to check each response on the record.
 
-**[Horizonless echo falsifier].** The frozen causal-compactness ceiling `C_max=3/8` places the reflecting surface at `R=8M/3` (in `(2M,3M)`, nonempty cavity), giving the exact dimensionless mass-invariant echo delay `tau_echo/M = 2/3 + 4 log(3/2) ~ 2.2885` (`D0-ECHO-DELAY-COMPACTNESS-OWNER-001`, Lean `D0.Gravity.HorizonlessEchoDelay`). The GR tortoise coordinate is external formalism. This is a PASSPORT-CLOSED pre-registered falsifier (`D0-HORIZONLESS-ECHO-PASSPORT-001`) -- not a detection, not a fit, not CORE; no gravity claim is upgraded.
+The [original 216-component response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) is tracked separately. A selector introduced for a particular physical model cannot settle that original question.
 
-**[Horizon-hum falsifier].** The frozen horizon information rate `I_f = log phi ~ 0.4812` (dimensionless, `0<I_f<1`, golden identity `2 I_f = log(phi+1)`; `D0-HORIZON-HUM-TRANSFER-OBSERVABLE-OWNER-001`, Lean `D0.Gravity.HorizonHumTransfer`) is the target of a transfer-corrected residual passport (`D0-HORIZON-HUM-EMPIRICAL-PASSPORT-001`) -- not a raw frequency hunt, not a LIGO confirmation, not CORE; no event chooses the target.
-**[Root R3 — multiscale tower no-go].** The average-degree Rayleigh bound `ρ(A) ≥ 2|E|/N = 718/33 > φ³` shows no frozen carrier has Perron growth `φ³` — `D0-SCENE-NATIVE-MULTISCALE-TOWER-NOGO-001` (Lean `D0.Spectral.SceneNativeMultiscaleTower`), missing `PRIM-SCENE-HISTORY-REFINEMENT-RULE`; the refinement underdetermination is cited to `D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`.
-**[Post-core E2 extension].** The min-successor bound `mindeg−1 = 19 > φ³` closes the path-refinement subcase R3 disclaimed, and the all-walks/non-backtracking refinement families still diverge (`15708 ≠ 14990`) — `D0-POSTCORE-HISTORY-REFINEMENT-MAXIMALITY-NOGO-001` (Lean `D0.Extensions.SceneHistoryRefinementExtension`), missing `PRIM-SCENE-HISTORY-REFINEMENT-RULE`.
+### How to use the rest of this book
+
+- §§07.1–07.12 define candidate distances, spectral diagnostics and scale conversions. Read §§07.13–07.17 for their limits.
+- §§07.18–07.34 develop finite variations and weak-field tests. §§07.35–07.41 give a concrete transverse-traceless (TT) sector and conditions for a macroscopic action.
+- The horizon and laboratory sections describe separate observable tests. Book 08 handles cosmological comparisons and Book 09 handles wave searches.
+
+For example, a reflection model at $R/M=8/3$ gives $\tau_{\rm echo}/M=2/3+4\log(3/2)$ using the Schwarzschild tortoise coordinate (`D0-ECHO-DELAY-COMPACTNESS-OWNER-001`, `D0.Gravity.HorizonlessEchoDelay`). The location is assumed. `D0-HORIZONLESS-ECHO-PASSPORT-001` names the target and controls. Book 09 §09.09 lists the missing search inputs.
+
+A different test uses $I_f=\log\varphi$ (`D0-HORIZON-HUM-TRANSFER-OBSERVABLE-OWNER-001`, `D0.Gravity.HorizonHumTransfer`). The algebra gives $0<I_f<1$ and $2I_f=\log(\varphi+1)$. `D0-HORIZON-HUM-EMPIRICAL-PASSPORT-001` requires a transfer-corrected residual. Neither target is a detection.
+
 ## 07.1 Standard reading of finite gravity language
 
-D0 gravitational language is read as finite spectral geometry. `Line covariance` means covariance of a finite line/edge transport structure. `Length-depth` is a spectral-depth/scale-separation invariant. `Archive boundary` means a boundary of the traced-out complement in the finite geometric response system.
+A *line covariance* summarizes variation of a line or edge probe. A *depth* counts applications of a specified refinement. An *archive boundary* depends on the retained subspace and its coupling to the complement. A partial trace additionally requires a subsystem decomposition.
 
-## 07.2 Role of this book
+## 07.2 What a finite graph can determine
 
-BOOK_07 is the finite-geometry book of D0. It follows the detector foundation, mathematical proof spine, action stack, matter selector/readout protocols, verification discipline and runtime/forgetting theory. It therefore does not introduce gravity as a primitive smooth field. It constructs the gravitational shadow of finite readout.
+A proposed path from edge costs to gravity is
 
-The canonical chain is
+$$
+\text{edge costs}\longrightarrow\text{distance}
+\longrightarrow\text{metric tensor}\longrightarrow
+\text{geometric action}\longrightarrow\text{field equations}.
+$$
 
-```math
-\boxed{
-\text{finite line covariance}
-\rightarrow g_{ij}^{D0}
-\rightarrow \text{geometric heat trace}
-\rightarrow D_L
-\rightarrow \ell_P^{D0}
-\rightarrow G_N^{D0}
-\rightarrow \text{Einstein limit}
-}
-```
+The arrows have different hypotheses. The first is a finite computation on a weighted graph. The second needs regularity and a rule extracting a quadratic form. The
+third must identify which action is realized. The last needs all independent variations. Multiplying a distance by a conversion factor cannot supply the missing steps.
 
-### Why a metric at all (the forced first link)
+A second direction starts from operators on finite algebras. For example, the Fibonacci
+approximately finite-dimensional algebra has a candidate seminorm $a\mapsto\|[D_N,a]\|$ in a chosen
+representation. `D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001` asks for the hypotheses of a
+quantum metric convergence theorem. The physical source would still have to be identified.
 
-The first arrow above is not a modeling choice; it is forced. Four forcing
-steps, each a contradiction against M1 (no external catalog), carry "finite
-graph" to "Riemannian metric" before any heat-trace machinery is invoked.
+### Distinguish tolerance from equality
 
-**(F1) Numbers in CORE are κ-equivalence classes, not ℝ.** Two level sequences
-\(a_k,b_k\in\mathbb{Q}(\varphi)\) are *equal* iff \(|a_k-b_k|\le\varphi^{-k}\).
-This is what replaces the real line: the \(\varphi^{-k}\) Cauchy bound is the
-operational tolerance, and a "true point between nodes" that is indistinguishable
-at every level \(k\) would require an external label not derivable from any test
-— an external catalog, M1-forbidden. So the continuum is the limit of refinements,
-not a bag of points [^b07-3].
+At resolution $k$ one may report two numbers as close when $|a_k-b_k|\le\varphi^{-k}$.[^b07-3] This relation
+is reflexive and symmetric. It fails transitivity even on sequences with entries in $\mathbb Q(\varphi)$. Take
 
-**(F2) The interval is a discrete variational object.** On level \(k\) the scene
-is a weighted graph \(G_k\) with edge costs \(J_k(e)\); the squared interval is
-the minimum path-cost, not a postulated bilinear:
+$$
+a_k=0,\qquad b_k=\varphi^{-k},\qquad c_k=2\varphi^{-k}.
+$$
 
-```math
-\mathrm{s}^2_k(u,v) := \min_{\gamma:\,u\to v}\Big(\sum_{e\in\gamma} J_k(e)\Big)^2 .
-```
+The first pair and the second pair meet the bound at every level. The outer pair fails at every level. Quotienting by the bound would therefore make equality depend on the chosen representatives.
 
-This is the bridge from graph to \(ds^2\) [^b07-4].
+For Cauchy sequences, agreement in the limit can instead be expressed by $|a_k-b_k|\to0$. The triangle inequality proves transitivity. A uniform
+error estimate or a rate of convergence carries additional quantitative information. Keep it in the norm in which later comparisons are made.
 
-**(F3) The quadratic form is unique — Finsler/non-symmetric/cubic are
-M1-forbidden.** Why \(g_{\mu\nu}dx^\mu dx^\nu\) and not a Finsler norm \(F(x,dx)\),
-a non-symmetric form, or a higher-order one? A non-symmetric form
-\(g_{\mu\nu}\ne g_{\nu\mu}\) singles out an orientation per pair — a *catalog of
-orientations* the isotropic graph cannot supply. A cubic/higher form needs a
-tensor \(C_{\mu\nu\lambda}\) with new dimensionless coupling constants not
-derivable from the scalar cost \(J\) — a *catalog of tensors*. Both are
-M1-forbidden. The only admissible isotropic large-number limit is the symmetric
-bilinear (Riemannian) form, fixed by a tangent-space inner product alone
-[^b07-5]. [^b07-1].
+### From an edge cost to a distance
 
-**(F4) Curvature without derivatives, against a canonical flat reference.**
-"Flat" = "simplest" = minimal canonical description length. Fixing level \(k\) and
-node count \(m\), let \(\mathcal{U}_{k,m}\) be the connected \(m\)-node neighborhoods
-and \(Inv(U):=|D_{\min}(U)|\) the canonical-code length; then
+On a finite connected undirected graph with positive edge costs $J_k(e)$ define [^b07-4]
+$$
+d_k(u,v)=\min_{\gamma:u\to v}\sum_{e\in\gamma}J_k(e),\qquad
+s_k^2(u,v)=d_k(u,v)^2 .
+$$
 
-```math
-U^{flat}_{k,m} := \arg\min_{U\in\mathcal{U}_{k,m}} Inv(U).
-```
+Removing cycles cannot raise cost. There are finitely many simple paths. Reversal gives symmetry and concatenation gives the triangle inequality for $d_k$. Zero costs can identify distinct vertices and directed costs can break symmetry.
 
-The reference is admissible only if the choice is **κ-stable across refinement**
-\(k\to k+1\): the representatives \(U^{flat}_{k,m}\) must form a Cauchy sequence in
-\(\equiv_\kappa\); otherwise "flattest" depends on level/procedure and becomes an
-external catalog — M1-forbidden [^b07-6]. Existence
-and uniqueness follow because \(\mathcal{U}_{k,m}\) is finite and \(D_{\min}\) is
-canonical (GOLDEN LEM II.4.APPX5.16.3a′). Crucially the flat reference **adds no
-new parameters**: it uses nothing beyond \((V_k,E_k,J_k,Enc,D_{\min})\); replacing
-the selection rule by "any admissible reference" would itself require an external
-catalog of choice ⇒ M1-violation [^b07-7]. Curvature
-is then the **edge-density defect** against this reference,
+### When does a quadratic metric follow?
 
-```math
-K_k(x) := \rho_k(U_k(x)) - \rho^{flat}_{k,m},
-```
+The square of a path metric need not be a quadratic form.[^b07-5] On a square lattice with unit horizontal and vertical steps the path distance from the origin is $|x|+|y|$. For $u=(1,0)$ and $v=(0,1)$ the parallelogram identity would require
 
-with \(\rho\) the edge-per-node density: \(K>0\) is contracted (sphere), \(K<0\) is
-sparse (saddle). Curvature in D0 is a neighbor count, not an abstraction — which is
-exactly what makes finite gravity computable [^b07-8]. [^b07-2].
+$$
+d(0,u+v)^2+d(0,u-v)^2=2d(0,u)^2+2d(0,v)^2 .
+$$
 
-This neighbor-counting \(K_k\) is the seam/trace-heat curvature of the later
-sections viewed at its origin: the heat-trace carrier still *owns* finite gravity
-(§07.5 onward), but \(K_k\) is what the trace is tracing.
+The sides are eight and four. Refining the same grid with scaled costs preserves this discrepancy at the indicated points. No external catalogue is needed to implement that
+graph. A limit with an inner product requires additional structure such as a norm satisfying the parallelogram identity. Obtaining an indefinite spacetime form is a further step.
 
-### Dimension is computed, never tuned
+### How a reference enters a curvature statistic
 
-The effective dimension \(D\) is a κ-stable characteristic *extracted* from the
-corpus's admitted spectral/heat-trace tests, not a dial. Any reading in which
-\(D\) is "chosen so it comes out right" is M1-forbidden: a tuned \(D\) is an
-external catalog of dimension. Throughout this book "\(D\ge 6\)" denotes a
-*computed structural fact* about the scene, never a postulate [^b07-9]. This is the dimension-specific instance of the corpus-wide
-no-retuning discipline.
+For a nonempty finite family $\mathcal U_{k,m}$ of connected neighbourhoods on $m$ vertices, compare the lengths of their canonical descriptions.[^b07-6]
 
-The book separates three things:
+$$
+\mathcal F_{k,m}=\operatorname*{arg\,min}_{U\in\mathcal U_{k,m}}|D_{\min}(U)|.
+$$
 
-1. the internal finite-geometric construction;
-2. the SI/metrological Newton shadow;
-3. the traced-out complement/cosmology boundary cross-reference.
+Finiteness gives at least one minimizer. Two different canonical strings can have the same length. A unique code for each object therefore allows several minimizers. For a reference based on
+this prescription one must show either that the relevant value is the same on all minimizers or
+that an admissible rule breaks ties. Stability under refinement is an additional assertion.[^b07-7]
 
-The finite TT gravity carrier is a symmetric projected sector built from finite
-edge/line probes and is compatible with the finite Hodge complex.
+Given a reference density $\rho^{\rm ref}_{k,m}$, define the edge-density difference [^b07-8]
 
-Horizon capacity saturation and black-hole A/4 are pressure-capacity balance regimes of the same closed vacuum feedback equation of state (\(\mathsf P_{fb}\) vs \(\mathsf P_{cap}\)). The heat-trace carrier still owns finite gravity; feedback pressure supplies the source/regime selector and boundary capacity supplies the horizon condition:
+$$
+K_k(x)=\rho_k(U_k(x))-\rho^{\rm ref}_{k,m},\qquad
+\rho_k(U)=|E(U)|/m.
+$$
 
-```math
-\mathsf P_{fb}>\mathsf P_{cap}\ \text{expansion/acceleration},\qquad
-\mathsf P_{fb}=\mathsf P_{cap}\ \text{horizon balance},\qquad
-\mathsf P_{fb}<\mathsf P_{cap}\ \text{contraction/capacity saturation}.
-```
+It measures the change in mean degree, divided by two. Its relation to heat data is precise at first order for an unweighted simple graph with combinatorial Laplacian $L$,
 
-`D0-LOCAL-PRESSURE-CAPACITY-DYNAMICS-001` upgrades this regime table to the local law
-`Delta theta(x)=kappa(P_fb(x)-P_cap(x))`: balance preserves an existing rate, feedback excess
-accelerates it, capacity excess brakes it, and sufficient excess reverses the next-step rate.
-Unequal local balances give unequal local accelerations, so this statement does not assume a
-homogeneous universe. The paired `D0-PACKING-LIMIT-HOMOGENEITY-NOGO-001` proves that a common
-density ceiling alone cannot make a black-hole interior homogeneous. Only the stronger premise of
-equal saturation at every bulk site would do so; boundary-capacity saturation does not provide it.
+$$
+\operatorname{tr}e^{-uL}
+=m-2|E|u+\tfrac12\left(\sum_i d_i^2+2|E|\right)u^2+O(u^3).
+$$
 
-The physical local reading is now isolated in
-`D0-LOCAL-RAYCHAUDHURI-REPRESENTATION-001`. Its explicit representation maps `kappa P_cap` to
-`theta^2/3 + shearSq + activeMatterFocusing`, maps `kappa P_fb` to
-`vorticitySq + measuredDarkArchiveDrive`, and maps the independently measured local acceleration
-to the internal signed response. Conditional on those three equalities, Lean eliminates both
-internal pressures and derives `acceleration=defocusing-focusing`, including the balance,
-braking, acceleration and reversal regimes. The map is a `PHYSICS_DICTIONARY` assumption, not a
-core identification.
+Indeed $\operatorname{tr}L=\sum_i d_i$ and $\operatorname{tr}L^2$ sums the squares of every matrix entry. The four-vertex path and the three-leaf
+star both have three edges. Their values of $\operatorname{tr}L^2$ are 16 and 18. The linear coefficient agrees and the quadratic coefficient differs.
 
-`D0-NET-RESPONSE-DARK-DECOMPOSITION-NOGO-001` proves why the independent focusing readout is
-mandatory. A single net field is invariant under the functional gauge
-`(dark,focus)->(dark+g,focus+g)`, so no universal reconstruction can recover the dark component
-from local expansion alone. Once focusing is supplied independently, `dark=net+focus` is unique.
+A density defect cannot recover the full heat trace on this class. Calling it curvature in the sense
+of a continuum geometry requires a comparison theorem with a specified scaling, reference and norm.
 
-The boundary-local holographic rank lemma and greybody leakage formulas are
-supporting proof targets, not replacements for the heat-trace gravity carrier.
+### Which dimension is being measured?
 
-Refined CVFT rank localization uses `rank(F)=rank(QUP)` and, when `QUP` factors
-through a declared boundary-channel space, `rank(F)<=dim B_boundary(P,Q)`. This
-supports boundary localization of feedback entropy; it does not replace the
-terminal A/4 capacity witness.
+Define a spectral diagnostic for a nonnegative generator by [^b07-9]
 
-The UV feedback-tail cut uses a = |z| rho(F) < 1 and the Neumann bound. δ_0^{12} is the finite readout noise-floor (Shannon readout noise-floor / finite readout tolerance) for macroscopic extraction, not the analytic convergence radius of the feedback-resolvent series.
+$$
+d_s(u)=-2u\frac{d}{du}\log\operatorname{tr}e^{-uL}.
+$$
 
-|T_M(z(L), F_N(L))| < δ_0^{12} means smooth heat-trace / macroscopic interface valid.
-|T_M(z(L), F_N(L))| >= δ_0^{12} means finite feedback algebra regime (readout tolerance forces the finite description).
+On a fixed finite connected graph it tends to zero at both ends of the positive $u$-axis. An effective dimension in a scaling window needs a specified
+family of operators, a window and a stability estimate. A condition such as $D\ge6$ in a truncation estimate must be checked for the chosen meaning of $D$.
 
-Only the first two are normative BOOK_07 material. Survey-level archive pressure and BAO/S_DE remain BOOK_08 material.
-## 07.3 Gravity as downstream geometry, not a primitive continuum
+**Growth of histories.** For the full adjacency of $K(9,11,13)$ the constant-vector Rayleigh quotient gives $\rho(A)\ge718/33>\varphi^3$. `D0.Spectral.SceneNativeMultiscaleTower`
+proves the numerical comparison (`D0-SCENE-NATIVE-MULTISCALE-TOWER-NOGO-001`). The lower bound need not survive restriction. One induced edge has spectral radius one.
 
-D0 starts from finite registration, not from a differentiable manifold. Geometry becomes available only after the detector has produced a stable line covariance. The metric is therefore a coarse-grained shadow of covariance among finite line probes:
+For all walks and for walks without immediate backtracking each incoming edge has at least 20 and 19 possible
+continuations respectively. Both exceed $\varphi^3$. At depth two their totals already differ, $15708$ versus $14990$
+(`D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`, `D0-POSTCORE-HISTORY-REFINEMENT-MAXIMALITY-NOGO-001`, `D0.Extensions.SceneHistoryRefinementExtension`). A different refinement needs its own analysis (`PRIM-SCENE-HISTORY-REFINEMENT-RULE`).
 
-```math
-g_{ij}^{D0}=\operatorname{Cov}_{K_\varphi}(\ell_i,\ell_j).
-```
+### What a pressure comparison predicts
 
-The bridge to continuum geometry is a functorial/macroscopic shadow:
+Let $V$ be a declared smooth variable. One model uses $\mathsf P_{\rm fb}=\beta^{-1}\partial_V\log Z_N$ and
+$\mathsf P_{\rm cap}=\partial_V E_\partial$. If $V$ is a discrete rank, specify the finite difference instead. These are proposed inputs to the update
 
-```math
-g_{ij}^{D0}\xrightarrow{\mathcal F_{macro}} g_{\mu\nu}.
-```
+$$
+\theta_{\rm next}-\theta=\kappa(\mathsf P_{\rm fb}-\mathsf P_{\rm cap}),\qquad\kappa>0.
+$$
 
-Definition. The finite spectral geometry with its macro Einstein interface (D0: D0 gravity construction as finite-readout spectral geometry) provides the invariant from which the metric description emerges as the stable large-scale language. It is not offered as a replacement for general relativity.
+`D0-LOCAL-PRESSURE-CAPACITY-DYNAMICS-001` proves sign and reversal statements for this rule. Balance preserves the current rate $\theta$. In
+particular $\theta=1$ stays at one. Capacity excess reverses a positive rate in one step only when $\kappa(\mathsf P_{\rm cap}-\mathsf P_{\rm fb})>\theta$.
+
+A common density ceiling also permits different densities at two sites. Saturating it everywhere would imply
+homogeneity. Saturating only a boundary does not imply bulk saturation (`D0-PACKING-LIMIT-HOMOGENEITY-NOGO-001`).
+
+**Local focusing.** `D0-LOCAL-RAYCHAUDHURI-REPRESENTATION-001` assumes three identifications. Map the scaled pressures to
+
+$$
+\kappa\mathsf P_{\rm cap}=\theta^2/3+\mathrm{shear}^2+\mathrm{activeMatter},
+\qquad
+\kappa\mathsf P_{\rm fb}=\mathrm{vorticity}^2+\mathrm{darkDrive},
+$$
+
+and identify the increment with the measured acceleration in these units.
+Substitution gives defocusing minus focusing. The physical dictionary is an input.
+
+One net response $d-f$ is invariant under $(d,f)\mapsto(d+g,f+g)$. It cannot determine the two contributions.
+Given $f$ independently one recovers $d$ by addition (`D0-NET-RESPONSE-DARK-DECOMPOSITION-NOGO-001`).
+
+**Boundary and cutoff.** For complementary orthogonal projections $P,Q$ and a step $U$, write $X=QUP$.
+Then $F=X^\dagger X$ is positive semidefinite with $\ker F=\ker X$. Factoring $X$ through a boundary
+space of dimension $b$ gives $\operatorname{rank}F\le b$. The reverse block satisfies the same
+argument with $X$ replaced by $PUQ$. This does not specify a thermal spectrum or the entropy per channel.
+
+For $a=|z|\rho(F)<1$ the Neumann series for $(I-zF)^{-1}$ converges. For a positive
+semidefinite $F$ of rank $r$ the log determinant tail after order $M\ge0$ obeys
+
+$$
+|T_M|\le r\sum_{j>M}a^j/j\le\frac{r\,a^{M+1}}{(M+1)(1-a)} .
+$$
+
+Comparing the error with a prescribed tolerance such as $\delta_0^{12}$ is different from establishing convergence. If the upper bound is too large,
+the test is inconclusive. A successful scalar bound still leaves the derivatives, constraints and refinement estimates of §07.0 to be justified.
+
+## 07.3 Line covariance and the metric problem
+
+Take real line probes $\ell_i$ on a finite probability space. Their covariance
+
+$$
+C_{ij}=\mathbb E[(\ell_i-\mathbb E\ell_i)(\ell_j-\mathbb E\ell_j)]
+$$
+
+is symmetric and positive semidefinite. Indeed $a^\top C a=\operatorname{Var}(\sum_i a_i\ell_i)\ge0$. It is positive definite exactly when no nonzero linear combination is constant on the support.
+
+This sign test rules out a direct identification of an ordinary covariance with a Lorentzian metric. A real change of variables
+$C\mapsto B^\top C B$ preserves nonnegativity. Even a convergent sequence of such forms on fixed test vectors remains nonnegative.
+
+Covariances can define spatial lengths after treating the kernel. For spacetime we need extra structure, for example a coframe $e$ and a signed form $\eta$
+giving $g=e^\top\eta e$. Section 07.0 specifies where such data enter the conditional equations. Deriving them from the physical comparison is still required.
 
 ## 07.4 Causal section and metrological separation
 
-The internal causal section is already fixed in the foundation:
+The common causal section in Book 06 uses a single positive tick. In normalized units set
 
 ```math
 \ell_0^{D0}=1,\qquad \tau_0^{D0}=1,\qquad c_{D0}=1.
 ```
 
-The normalization `c_{D0}=1` is not a unit convention bolted on after the fact: `C := lim C_k`
-is the in-system limit speed of distinguishability propagation, so the CORE scale is *forced* to
-the choice that makes it unit; any "c in m/s" lives in the BRIDGE export and is not a corpus
-parameter [^b07-10]. This is why the causal section is a section and
-not a tuning knob.
+Equality of the two readings implies the displayed ratio. A maximal
+propagation speed would also require a locality bound on the dynamics,
+saturation by allowed signals and control
+of the ratios under refinement.[^b07-10]
+Choosing units alone cannot establish any of those properties.
 
-### What the causal section is a section *of*: the closed light-cycle
+### A clock made of closed paths
 
-The lightlike scale `c_{D0}=1` is the maximal-speed transition budget, and that budget is exactly
-what a *closed light-cycle* runs on. A closed light-cycle `P` is a path `γ` that is (1) closed
-(`v_end = v_start`), (2) built from maximally-fast (lightlike) transitions, and (3) stable under
-small graph variations — i.e. **topologically protected**. Its period `τ(P)` is the length of the
-cycle in time, counted in `ν* = 1/9` steps [^b07-11]. The causal section
-`ℓ_0^{D0}=τ_0^{D0}=1` is therefore the unit-period section against which every `τ(P)` is read off:
-metrology here is the act of expressing `τ(P)` against this fixed lightlike section.
+Suppose a graph path returns to its starting vertex using steps of maximal
+allowed speed.[^b07-11] For a path $P$ with $m$ equal step durations
+$\Delta t$ the measured period is $\tau(P)=m\Delta t$. In the proposed convention of nine subdivisions per unit interval this gives $m/9$.
 
-A massless line is the degenerate case: it has no internal closed cycle, hence no rest return and
-no period to read against the section — its mass-square vanishes identically. The single-line /
-photon-as-massless-line statement is owned upstream (`m_γ^2 ∝ ‖D_B^γ‖^2 = 0`, BOOK_01 §01.9); this
-section only uses it as the `τ(P)→∞` boundary of the light-cycle picture.
+Three requirements are distinct.
 
-### Mass is not exported as a parameter — it is *found* as a topological defect
+- A closed walk may return to the same vertex with a different register state.
+- Periodicity of the whole record is stable only against perturbations under which the specified return persists.
+- A return need not be primitive. Repeating it $q$ times multiplies the period by $q$.
 
-Mass enters this book only through the causal section's metrology, and the reason it is legitimate
-to treat it as metrology (not as a hidden gravity parameter) is structural: in CORE there is no
-"mass" other than the density of stable closures. We do **not** introduce mass as a charge; we find
-it as a topological effect [^b07-12].
+To count cycles one must specify what returns, the equivalences between walks and the class of perturbations. A line without a rest
+cycle has no assigned period under this definition. Book 01 §01.9 separately discusses the vanishing defect of the chosen photon line.
 
-```math
-\varrho_k(x) := \frac{\sum_{P\in\mathrm{Cycles}(x)} \tau(P)^{-1}}{\mathrm{Vol}(U_k)}.
-```
+### Closure frequency as a candidate matter observable
 
-The forcing is a strict reduction-to-substance under M1: assume a "true mass" `M_true` irreducible
-to cycles and geometry. It would need a coupling coefficient `α` to curve the graph and a separate
-law of inertia — i.e. an **external catalog** of rest masses and charges not derivable from the
-realization structure `Σ`. That catalog is exactly what M1 forbids. The only survivor is to build
-matter from geometry: the unique stable localized structure in a dynamical graph is a
-self-sustaining cycle (a soliton), its energy `E = hν` is proportional to its closure frequency
-`ν ∼ 1/τ`, and its inertia is the topology's resistance to retrajectorying the cycle. "Mass" is the
-self-linking of the causal net; a "particle" is a vortex in the history graph. Smaller cycle ⇒
-higher frequency ⇒ heavier [^b07-13].
+On a neighbourhood $U_k(x)$ of positive volume choose a finite family of cycles with positive periods and define [^b07-12]
 
-Status: CORE-FORCING [^b07-14].
+$$
+\varrho_k(x)=\frac1{\operatorname{Vol}(U_k(x))}
+     \sum_{P\in\operatorname{Cycles}(x)}\frac1{\tau(P)} .
+$$
 
-This is what makes the electron terminal scale below an *honest* metrological bridge and not an
-adjustable gravity dial: the scale it imports is the SI shadow of a closure period `τ(P)`, a counted
-topological invariant, not a free coupling. The q-mass / residual-curvature realization of `τ(P)`
-for concrete states is owned by BOOK_07 §07.12 (matter cross-reference) and the horizon mass-defect
-passport by §07.48; this section cites them rather than re-deriving the defect.
+For the same count and volume, decreasing one period increases the readout.[^b07-13] The units are frequency per volume. Converting into energy density via $h$ or mass density via $h/c^2$ would apply a stated physical dictionary.
 
-### Operational curvature: gravity is neighbor-counting, hence computable
+**Why the counting rule matters.** If one primitive cycle of period $\tau$ is admitted with every positive repetition, the contribution through repetition $m$ is
 
-The same discipline applies to curvature. Curvature in D0 is not an abstraction added on top of the
-section; it is the result of counting neighbors against the flat reference `U^flat` — the
-density-defect `K_k(x) := ρ_k(U_k(x)) − ρ^flat_{k,m}`. Because that defect is a finite count, gravity
-is **computable** [^b07-15]. Coupled with `K ∼ ϱ` (curvature
-proportional to closure density, with `f(0)=0` forced by the vacuum/flat boundary condition), this is
-the CORE statement whose covariant smooth shadow is the Einstein tensor; the numeric coefficient
-`a_unit` is a unit choice fixed only at the BRIDGE step, never a new dimensionless physical constant
-[^b07-16]. BOOK_07 keeps this as the *reason* the dimensionless
-scale-separation invariant exported below is well-defined, not as a re-derivation of the field
-equation (that smooth-limit bridge is owned downstream).
+$$
+\frac1{\tau\operatorname{Vol}(U_k(x))}\sum_{j=1}^m\frac1j .
+$$
+
+This diverges as $m$ grows on a graph of fixed size. Counting only primitive returns, imposing a deadline or weighting
+histories can change the result. These prescriptions need a reason tied to the actual detector and available time.
+
+There is a further distinction between assigning an energy to a return and deriving inertial or gravitational response.[^b07-14]
+A response depends on which variables are varied. For example, at fixed cycle set, varying both the volume $V$ and periods gives
+
+$$
+d\varrho=-\varrho\,dV/V-V^{-1}\sum_P d\tau(P)/\tau(P)^2 .
+$$
+
+A rule for changes of the cycle set is needed at transitions. Section 07.12 compares matter readouts and §07.48 concerns a different, observational mass difference.
+
+### What a neighbour count can test
+
+Section 07.2 defines a computable contrast $K_k$ between two neighbourhoods.[^b07-15] A hypothesis $K_k=f(\varrho_k)$ first needs to show
+that equal $\varrho_k$ gives equal $K_k$ on the relevant class. Even
+imposing $f(0)=0$ allows both $f(x)=a x$ and $f(x)=a x+b x^2$.[^b07-16]
+
+The scalar response also loses tensor information. The [Brinkmann examples](../02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md) have vanishing polynomial scalar curvature
+invariants even when curvature is nonzero. A scalar match could miss the wave entirely. Parallel
+transport or an observable with explicit directions can retain information that scalar contraction removes.
+
+An argument for the field equations must exhibit the physical source and its allowed variations.
+The calibration of a scalar coefficient alone cannot restore the missing tensor components.
 
 ### SI export and the single-section discipline
 
-The SI export of this section uses the terminal matter/readout bridge:
+For the proposed electron calibration, $h$ in this subsection denotes Planck's constant. Book 03 gives
 
 ```math
 \tau_0=\frac{h}{38m_ec^2},\qquad
 \ell_0=c\tau_0=\frac{h}{38m_ec}.
 ```
 
-BOOK_07 uses this only as metrology. It is forbidden to use the electron terminal scale as a hidden
-adjustable gravity parameter — by the topological-defect forcing above, that scale is a counted
-closure period in SI clothing, so promoting it to a free dial would smuggle in exactly the external
-substance catalog M1 forbids. The single-section discipline is
+These equations use the external electron mass and the stipulated count 38. The identity
+$\ell_0/\tau_0=c$ follows immediately. The
+energy unit in the same convention is
 
 ```math
 \Lambda_{act}=\frac{h}{\tau_0}=38m_ec^2,
 ```
 
-with action-scale closure assigned to BOOK_03/04 (`Λ_act=38`) and dimensionless spectral
-scale-separation invariant export assigned here.
+In a different, general interface, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean)
+separates `DimensionlessCoreTraces` from `ExternalSICalibration`.
+Its function `derive_physical_observables` copies
+$H_0,G_N,\Lambda$ from the supplied calibration
+and forms a weighted trace combination. Calling it cannot predict those three constants.
 
-Type safety: `D_L` is the dimensionless finite spectral scale-separation invariant.  The
-Planck length `ell_P` and Newton coefficient `G_N` are SI-calibrated
-single-section shadows obtained only after an `ExternalSICalibration` bridge is
-declared through `derive_physical_observables`; they are not
-`DimensionlessCoreTraces` outputs.
+The numerical proposal in §07.7 does compute a value for $G_N$ from the electron calibration
+and a proposed depth. It must be tested independently of the general interface.
+
 ## 07.5 Finite line covariance and spin-2 carrier
 
-The finite graph/cell support defines covariance of line probes. A spin-2 continuum field appears only after symmetric line-covariance readout stabilizes:
+Let $\Pi_a\partial$ denote a specified finite difference read along line $a$. With a positive definite weight $G^{-1}$ the response
 
-```math
-g_{ab}^{runtime}\sim\langle \Pi_a\partial,\Pi_b\partial\rangle_{G^-1}.
-```
+$$
+C_{ab}=\langle\Pi_a\partial,\Pi_b\partial\rangle_{G^{-1}}
+$$
 
-The spin-2 structure is therefore not postulated as a primitive graviton field in the core. It is the continuum representation of quadratic covariance of finite geometric probes. In the external bridge this is the usual tensorial metric perturbation grammar.
+is a Gram matrix. Its symmetry is useful for constructing perturbations. A transverse-traceless response would need a background pairing, a propagation covector and a map from fluctuations of $C$ to tensors obeying both constraints.
 
-### Why the carrier is a covariance readout and not a background field
+### Three sums that must be distinguished
 
-The reason spin-2 enters as a *readout* of finite covariance rather than as a primitive field propagating on a fixed stage is forced one level up, in the field dynamics of the mechanism. M1 forbids an external catalog, and a fixed Minkowski background *is* such a catalog: it is geometry handed to the theory from outside the refinement that distinguishes itself. So the path integral over fields on a fixed stage cannot be the core object.
+The following constructions can coexist. An equality between them would require maps of states, weights and multiplicities.
 
-**CORE QFT partition sum (no path integral).** The continuum path integral is replaced by a finite diagram sum weighted by the spine constant `phi` [^b07-18]:
+**Diagram sum.** For a finite family of diagrams with dimensionless scores $A(\Gamma)$ take [^b07-18]
 
-```math
-\mathcal{Z}_k:=\sum_{\Gamma}\varphi^{-A(\Gamma)},
-```
+$$
+\mathcal Z_k=\sum_{\Gamma}\varphi^{-A(\Gamma)}.
+$$
 
-where `A(Gamma)` is the area/action of diagram `Gamma` in the graph. This is a distinct object from the feedback partition function `Z_N=Tr exp(-b Delta) det(I-zF)^-1` (the spectral/feedback partition owned by BOOK_05 via the `F_N` operator owned by BOOK_01 §01.0); `Z_k` is the diagram-sum over memory paths, not the spectral trace, and the two must not be collapsed.
+**Spectral expression.** A different object uses $Z_{\rm heat}=\operatorname{Tr}e^{-\beta\Delta}$ and $F=(QUP)^\dagger QUP$. The product $Z_{\rm heat}\det(I-zF)^{-1}$ has a log equal to
+$\log Z_{\rm heat}-\log\det(I-zF)$. In Book 03 §03.25 the factor $\beta^{-1}$ multiplies only $\log Z_{\rm heat}$. To exponentiate that full action one needs $Z_{\rm heat}^{1/\beta}\det(I-zF)^{-1}$.
 
-**Loops are memory cycles.** Feynman loops in D0 are real physical cycles on the graph; "virtual particles" are circulation of information in the finite memory of the system (the internal count `N_int`), not excitations of an external vacuum [^b07-19]. This is what makes the line-covariance readout above an internal quadratic statistic rather than a propagator on a stage.
+An internal loop in a diagram may be mapped to a cycle in a record.[^b07-19] Such a correspondence has to preserve the weight and the work of carrying the record. Equality of a few final responses leaves the cost of performing a comparison undetermined.
 
-**Background independence (the forced step).** Because a fixed Minkowski background is forbidden by M1, the quantum-gravity partition sum ranges over the geometries themselves — the graphs `G` are summed, not assumed [^b07-20]:
+**Geometry sum.** If refinement produces a finite set $\mathfrak G_k$ of weighted graphs, one can also form [^b07-20]
 
-```math
-\mathcal{Z}^{\mathrm{QG}}_k:=\sum_{(G,J)\in\mathfrak{G}_k}\varphi^{-A(G,J)},
-```
+$$
+\mathcal Z_k^{\rm QG}=\sum_{(G,J)\in\mathfrak G_k}\varphi^{-A(G,J)} .
+$$
 
-where `G_k` is the set of level-`k` geometries **generated by the refinement procedure `Sigma`** — a computable set, not an external measure "over all graphs". The theory is therefore background-independent by construction: no stage is supplied, only the refinement that builds the stages. The spin-2 carrier is the coarse-grained quadratic covariance read off *across* this sum over geometries, which is precisely why it cannot be a primitive field living on any one of them.
+Specify the treatment of relabellings before counting. A sum over graphs still depends on the generation rule and action. A derivation of a TT covariance or a gravitational source from this sum remains open.
 
-[^b07-17] — the identification of the finite TT carrier with the coarse limit of `Z^QG_k`'s quadratic covariance is a forcing claim awaiting its verification obligation; the finite carrier closure below is its existing partial anchor.
+### A finite TT mode
 
-### Finite TT carrier closure
+`D0.Geometry.finite_spin2_tt_carrier_closed` returns the symmetry, zero trace and transversality supplied by a `FiniteTTMode`. For the concrete choices and the dimension of the image see §§07.35–07.39.
 
-The finite carrier is explicit at the Lean owner.  A finite TT mode carries a symmetric response matrix, zero trace and a transverse condition.  This does not by itself prove the full smooth graviton QFT.  It closes the finite D0 carrier needed before the Einstein--Hilbert bridge is invoked, and supplies the partial anchor for the PROOF-TARGET above: it exhibits the symmetric, traceless, transverse finite object whose continuum representation is the spin-2 covariance readout.
 ## 07.6 Geometric heat trace and Einstein interface
 
-The geometric operator `K_geometry^phi` carries the finite heat trace. The Einstein interface is the macro limit of the finite trace-heat/stress carrier. The heat expansion takes the form:
+For a fixed finite self-adjoint matrix $\Delta$ the heat trace is entire in $u$ and has value $\dim\Delta$ at $u=0$,
+where the dimension refers to the space on which it acts. This immediately distinguishes it from the next formula.
 
-```math
-\operatorname{Tr}K_{geometry}^\varphi
-\longrightarrow
-\int\sqrt{-g}\,(a_0+a_1R+\cdots).
-```
+For the positive scalar Laplacian on a smooth compact four-dimensional **Riemannian** manifold
+without boundary the [heat kernel expansion, §4.1](https://arxiv.org/pdf/hep-th/0306138#page=35) gives
 
-Equivalently,
+$$
+\operatorname{Tr}e^{-u\Delta_g}\sim(4\pi u)^{-2}
+\int_M \bigl(1+uR/6+O(u^2)\bigr)\,d\operatorname{vol}_g\quad (u\downarrow0).
+$$
 
-```math
-\operatorname{Tr}e^{-u\Delta_g}
-\sim (4\pi u)^{-2}\int d^4x\sqrt{g}\,(a_0+a_1uR+O(u^2)).
-```
+A different bundle, lower-order term or boundary condition can change the coefficients. The finite approximation needs a
+controlled relation between mesh size and heat time. Taking $u\to0$ at one fixed matrix cannot produce the displayed pole.
 
-The macro interface (D0: Einstein-Hilbert shadow) is
+The Lorentzian target, in units $c=1$, contains the term
 
-```math
-S_{EH}=\frac{1}{16\pi G_D}\int d^4x\sqrt{-g}\,R.
-```
+$$
+S_{\rm EH}=\frac1{16\pi G}\int_M R\sqrt{-\det g}\,d^4x .
+$$
 
-The status of this statement is a carrier/bridge theorem: D0 fixes the finite support, heat-trace grammar and coefficient bridge; the continuum Einstein action is the stable large-scale language.
+To infer it from the finite action one must justify the metric signature, coefficient, boundary terms and the limit of variations, including matter and the feedback term. Even a
+converging sequence of scalar action values can have nonconvergent derivatives. For instance $h\sin(x/h)$ tends uniformly to zero while its derivative at zero is one for every $h>0$.
 
-## 07.6a Trace–Heat geometry over the D0 tiling hull
+## 07.6a Heat traces on a tiling hull
 
-Definition. The heat trace is the macro spectral shadow of finite operators over the D0 tiling hull. Curvature is the detector-visible response of this spectral shadow after finite coarse-graining.
+A tiling hull supplies a family of configurations. To define a trace specify the representation, operator and measure, with a normalization such as trace per unit volume if needed. The weight identities of `D0.Claims.KTheoryGapModule` do not construct this operator or a smooth metric.
 
-This is closed by the Lean owner and confirmed by the finite verification certificate.
+For a concrete finite calculation see §07.41. The question for §07.0 is whether the heat derivative there is the one paid for by the physical execution.
 
-## 07.7 Length-depth theorem before Newton
+## 07.7 A depth proposal and its Newton comparison
 
-The main gravity invariant is the dimensionless spectral scale-separation invariant factor:
+Let $V_i$ denote a part size, and use $|\Omega_8|=8$ and $\delta_0=(\sqrt5-2)/2$. The depth proposal is
 
-```math
-D_L=\Omega_8\varphi^{V_9V_{11}}\left(1+\frac{\delta_0}{V_{13}}\right).
-```
+$$
+D_L=|\Omega_8|\varphi^{V_9 V_{11}}\left(1+\frac{\delta_0}{V_{13}}\right)
+    =8\varphi^{99}\left(1+\frac{\delta_0}{13}\right).
+$$
 
-In the active graph values used in the corpus,
+The exponent counts ordered pairs from the specified parts. The
+numerical rule additionally assumes that this count is a number of
+successive scale factors and that the terminal part supplies the
+correction. Choosing and justifying these operations matters (§07.22).
 
-```math
-V_9V_{11}=99,\qquad V_{13}=13,
-```
+On the calibration of §07.4 set
 
-so the commonly used form is
+$$
+\ell_P^{\rm D0}=\ell_0/D_L,\qquad G_N^{\rm D0}=c^3(\ell_P^{\rm D0})^2/\hbar .
+$$
 
-```math
-D_L=\Omega_8\varphi^{99}\left(1+\frac{\delta_0}{13}\right).
-```
+**Numerical check.** Using the [2022 CODATA adjustment](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) for $m_e=9.1093837139\times10^{-31}$ kg and $\hbar=h/(2\pi)$ gives
 
-The Planck length shadow is not an input:
+| Quantity | Result |
+|---|---|
+| $D_L$ | $3.95177101285\times10^{21}$ |
+| $\ell_0$ | $6.38502693521\times10^{-14}$ m |
+| $\ell_P^{\rm D0}$ | $1.61573808666\times10^{-35}$ m |
+| $G_N^{\rm D0}$ | $6.67003130983\times10^{-11}$ m³ kg⁻¹ s⁻² |
+| Reference $G$ | $6.67430(15)\times10^{-11}$ m³ kg⁻¹ s⁻² |
 
-```math
-\ell_P^{D0}=\frac{\ell_0}{D_L}.
-```
+The difference is $-0.063957\%$. It passes the original coarse $0.1\%$ check in
+`vp_single_section_gravity_completion.py`. The difference is also $-28.46$ times the
+quoted standard uncertainty of the reference. This ratio describes the discrepancy. A
+statistical test of a model with uncertain inputs would require its own error budget.
 
-Only after the SI export of `ell0` is attached does the Newton coefficient
-appear as an SI-calibrated single-section shadow:
+The Planck length is calculated from $G$ in the reference system, so comparisons with the length and $G$ reuse
+the same information. The calibration here makes the two proposed outputs algebraically dependent as well.
 
-```math
-G_N^{D0}=\frac{c^3(\ell_P^{D0})^2}{\hbar}.
-```
+**Sensitivity.** Changing the exponent by $m$ multiplies $G_N^{\rm D0}$ by $\varphi^{-2m}$
+at fixed calibration. Rescaling the adopted energy unit by a factor $s$ multiplies it by
+$s^{-2}$. Fitting either after comparison would use the reference as an input. This test leaves
+the source and the equations of §07.0 independent of the numerical agreement criterion.
 
-`D_L` remains the dimensionless core/certificate invariant in this chain.
-`ell_P` and `G_N` are downstream SI representatives and cannot be used to
-repair the core dimensionless spectral scale-separation invariant value.  This ordering is non-negotiable:
+## 07.8 A separate area normalization
 
-```text
-dimensionless spectral scale-separation invariant first; Newton coefficient second.
-```
+A finite probe model introduces the coefficients
 
-A script or derivation that starts from measured `G_N` to repair `D_L` violates the book.
+$$
+\beta_{\rm area}=\frac{3}{640\pi^2|E|\varphi^4},\qquad
+G_{\rm runtime}=\frac1{16\pi\kappa_B\beta_{\rm area}}.
+$$
 
-## 07.8 Runtime gravity coefficient and area normalization
+Here $|E|=359$ and $\kappa_B$ is a normalization in the model. Relating $G_{\rm runtime}$ to the SI
+value in §07.7 would require a rule for lengths, action and the variation with respect to the same metric.
 
-The finite area coefficient retained from the source gravity sector is
+The entropy ansatz
 
-```math
-\beta_{area}=\frac{3}{640\pi^2|E|\varphi^4}.
-```
+$$
+S_{\rm D0}(R)=\tfrac14\beta_{\rm area}R^2
+$$
 
-The ordered finite evolution gravity coefficient (D0: runtime gravity coefficient) is written as
+uses $R$ in the declared units. It gives $dS_{\rm D0}/dR=\beta_{\rm area}R/2$. To obtain
+temperature one also needs an energy. For example, if $E(R)=aR$ and $T=dE/dS$ then
 
-```math
-G_{runtime}=\frac{1}{16\pi\kappa_B\beta_{area}}.
-```
+$$
+T(R)=2a/(\beta_{\rm area}R).
+$$
 
-This is not automatically the SI Newton constant. It is a finite runtime coefficient inside the geometric probe grammar. The SI bridge requires the dimensionless spectral scale-separation invariant and terminal metrology steps above.
+The inverse radius behaviour depends on the energy assumption. If energy were proportional
+to $R^2$ instead, the same entropy formula would give a constant temperature.
 
-The corresponding finite boundary entropy form is
+## 07.9 Boundary, horizon and retained information
 
-```math
-S_{D0}(R)=\frac{\beta_{area}R^2}{4}.
-```
+A finite detector can run out of available channels. Let $\sigma(R)$
+denote fractional occupancy. The limit $\sigma\to1$ by itself imposes no
+cost law. For example, for $0\le\sigma<1$ the costs $\sigma$ and
+$\sigma/(1-\sigma)$ are both increasing. Only the second diverges at saturation.
 
-and the temperature scaling is
+To interpret a boundary as a halt, specify the task that still requires a new channel, the admissible alternative encodings and
+why the actual cost must diverge. To identify a spacetime horizon one must also control causal access to future observations.
 
-```math
-T_{D0}(R)\propto R^{-1}.
-```
+For a retained sector $\mathcal H_R$ and complement $\mathcal H_N$ the block
 
-## 07.9 Boundary, horizon and archive interpretation
+$$
+Y:\mathcal H_R\longrightarrow\mathcal H_N
+$$
 
-At a finite boundary the detector can saturate:
+can move amplitude outside the readout. The full system may still be reversible. As a simple test take a swap between
+two equal spaces. A state supported on the first moves entirely to the second. The next swap restores it exactly.
 
-```math
-\sigma(R)\to1,\qquad \operatorname{Cost}_R(\partial)\to\infty.
-```
+Book 06 distinguishes the medium split from the observer window. Any statement about
+loss must name the allowed later tests and the operations they can actually perform.
 
-The horizon statement is therefore a finite-readout statement before it becomes a spacetime ontology. A boundary map
+## 07.10 A proposed threshold for higher curvature
 
-```math
-Y:\mathcal H_R(R)\to\mathcal H_N(R)
-```
+For $L>0$ compare a squared scale ratio
+with the resolution used in the proposal,
 
-sends inaccessible active boundary information into the traced-out complement/null sector. BOOK_07 uses BOOK_06 forgetting theory here: loss of active readout is not deletion of total mathematical information. The correct statement is
+$$
+\eta_{\rm HC}(L)=\left(\frac{\ell_P^{\rm D0}}{L}\right)^2,
+\qquad \mathcal I_{12}=\delta_0^{12}.
+$$
 
-```math
-\text{loss of active readout}\neq\text{loss of total information}.
-```
+For $\ell_P^{\rm D0},\delta_0>0$ monotonicity gives
 
-The horizon/archive interpretation is allowed only after the finite boundary quotient has been declared.
-
-## 07.10 Higher-curvature finite cut
-
-Near the boundary, higher-curvature terms must be controlled by finite resolution. The hard cut row is retained as
-
-```math
-\eta_{HC}(L)=\left(\frac{\ell_P^{D0}}{L}\right)^2.
-```
-
-with the cut condition
-
-```math
-\mathcal I_{12}=\delta_0^{12},
-```
-
-and
-
-```math
-\eta_{HC}(L)<\mathcal I_{12}
+$$
+\eta_{\rm HC}(L)<\mathcal I_{12}
 \quad\Longleftrightarrow\quad
-L>\frac{\ell_P^{D0}}{\delta_0^6}.
-```
+L>L_{\rm cut}=\ell_P^{\rm D0}/\delta_0^6 .
+$$
 
-The cut rule is not an arbitrary EFT cutoff. It is a finite-detector resolution rule expressed in gravity variables.
+Equality at the boundary fails the strict inequality.
+See §07.19.3 for the values in the units of §07.7.
 
-(The SI-calibrated representative values of `I_{12}`, `L_cut`, and `η_HC(L_cut)`, and the active cut certificate, are owned by §07.19.3; not restated here.)
+Using this criterion for actual suppression requires a relation between
+the operator error and the scale ratio, with coefficients and the
+norm of the physical comparison specified. A large error in a direction
+invisible to the detector can still affect a separate field equation.
 
-### 07.10.1 Why the spatial cone is isotropic: Schur lock on the hull pushforward
+### 07.10.1 Isotropy at second order
 
-The cut above bounds the *magnitude* of the higher-curvature row. A prior question is forced first: why is the residual spatial cone isotropic at all, so that a single scalar `η_HC(L)` (not a direction-dependent tensor) is the right carrier? The answer is not assumed — it is forced by the representation theory of the D0 hull symmetry.
+Let $\mu$ be an invariant probability measure on a configuration space $\mathcal X$. Suppose a group acts orthogonally on
+$\mathbb R^3$ by $R_g$ and a measurable direction map $u:\mathcal X\to S^2$ satisfies $u(gx)=R_g u(x)$.[^b07-23] Define
 
-Three roles must not be conflated [^b07-23]:
+$$
+\Sigma=\int_{\mathcal X}u(x)u(x)^\top\,d\mu(x).
+$$
 
-```text
-Ω8 = ABCD × {+,−}  enforces central symmetry of the acceptance window
-                    (removes the odd dispersion terms);
-hull pushforward    controls the physical spatial cone;
-SI calibration      is bridge-only, never a forcing input.
-```
+Invariance and equivariance give $R_g\Sigma R_g^\top=\Sigma$. Since $R_g$ is orthogonal, each eigenspace of the real
+symmetric $\Sigma$ is invariant. **If the representation is irreducible**, there is only one eigenvalue. Its value follows from
 
-For the physical direction map `u : X → S²`, the hull-pushforward second moment is
+$$
+\operatorname{Tr}\Sigma=\int\|u(x)\|^2\,d\mu(x)=1,
+\qquad \Sigma=I_3/3.
+$$
 
-```math
-\Sigma=\int_{\mathcal X} u\otimes u\,d\mu .
-```
+Neither uniqueness of the measure nor ergodicity is needed for this
+calculation. A sign symmetry can cancel odd moments while leaving
+different variances along the three axes. To apply the result one needs
+the physical directions, invariant law and irreducible action on them.
 
-When the physical momentum carrier is an **irreducible orthogonal representation** of the D0 hull symmetry, Schur's lemma forces `Σ` to commute with every group element, hence
+**A fourth-order test.** Assign mass $1/6$ to each signed coordinate axis. Signed permutations preserve this law, and
+coordinate sign flips and permutations leave no proper nonzero invariant subspace. The second moment is $I_3/3$, yet
 
-```math
-\Sigma=c\,I_3 .
-```
+$$
+\int (v^\top u)^4\,d\mu=\tfrac13\sum_{i=1}^3 v_i^4 .
+$$
 
-The normalization `Tr Σ = 1` (the pushforward of the unique ergodic hull measure on `S²`) then pins the constant:
+This gives $1/3$ on an axis and $1/9$ on the unit diagonal. The quadratic
+conclusion thus leaves orientation dependence at fourth order.
 
-```math
-\Sigma=\tfrac13 I_3 .
-```
+`vp_d0_tiling_hull.py` checks finite windows of one rotation sequence. `vp_gap_labeling_d0_tiling_hull.py` and
+`vp_galois_lorentz_signature.py` address other properties. None establishes the required physical group action.
 
-So isotropy of the residual cone is a *theorem*, not a symmetry ansatz: any anisotropic `Σ` would split the carrier into a proper invariant subspace, contradicting irreducibility. This is exactly what licenses the scalar finite cut `η_HC(L)` above — there is no preferred direction left for a tensor correction to live in.
+### 07.10.2 Which coefficient is bounded?
 
-**[^b07-21]** — the irreducibility of the physical momentum carrier under the hull symmetry, and the uniqueness/ergodicity of the hull measure whose pushforward gives `Tr Σ = 1`, are not yet discharged by a registered `vp_*` cert. (The hull objects `vp_d0_tiling_hull.py`, `vp_gap_labeling_d0_tiling_hull.py`, and the Lorentz-signature cert `vp_galois_lorentz_signature.py` are adjacent but do not yet close *this* Schur-isotropy obligation.)
+For the complete tripartite graph with parts $9,11,13$, there are $33$ vertices and $9\cdot11+9\cdot13+11\cdot13=359$
+edges. Squaring the size of the four-letter alphabet gives $16$. This explains the arithmetic of a proposed ceiling [^b07-24]
 
-### 07.10.2 The higher-curvature coefficient is derived, not fitted
+$$
+|c_4|\ \stackrel{?}{\le}\ \frac{16\cdot359}{33}\delta_0^{12}
+\approx 1.273\times10^{-9}.
+$$
 
-With isotropy forced, the dimensionless higher-curvature finite-cut coefficient is bounded with no external input [^b07-24]:
+To prove the inequality one would have to define the fourth-order term in the action and estimate it. Rescaling such a term changes its coefficient without changing the edge count or alphabet.
 
-```math
-|c_4| \le \frac{5744}{33}\,\delta_0^{12}.
-```
+A different bound is available in `D0-GEOM-HIGHER-CURVATURE-FLOOR-BOUND-001`. If the entries of an
+$N$-dimensional weighted Laplacian are bounded in magnitude by $B/m$ for density floor $m>0$, then
 
-Every factor is structural:
+$$
+\left|\operatorname{Tr} L_\rho^k\right|\le N^{k+1}(B/m)^k.
+$$
 
-```text
-δ0^12  = the same finite-resolution power as the cut I_{12}=δ0^12 (12 = 2×6, the boundary readout depth);
-33     = |V| total scene cardinality (the K(9,11,13) capacity ladder, 9+11+13 = 33);
-5744   = 16 × 359,
-  359  = total edge count of the holographic carrier (the minimal Q8~Ω8 / K(9,11,13) graph),
-  16   = 4² = ABCD², the square of the 4-dimensional terminal quotient ABCD of Ω8.
-```
+`vp_spectral_action_eh_coefficient.py` checks powers three through five on a triangle. The bound
+depends on size, entry scale and floor. Applying it along a refinement requires control of all three.
 
-The `16 = ABCD²` factor rests on the owned reading `ABCD = D2×D2 = 4` (BOOK_01 §01.7 owns the ABCD/Ω8 capacity alphabet, where `|V| = 33` is also fixed). The bound is therefore read off the symplectic structure and edge cardinality of the minimal carrier — `c_4` is a *derived* ceiling, not a tunable EFT Wilson coefficient. This is the higher-curvature analogue of the no-knob discipline the whole book runs on: the cut sets *where* the row dies, this coefficient sets *how large* it may be before it dies, and both are functions of the same finite carrier.
+### 07.10.3 What a projection forgets
 
-**[^b07-22]** — the edge tally `359` of the holographic carrier and the assembly `5744/33` into the `c_4` ceiling are not yet discharged by a registered `vp_*` cert. (`vp_spectral_action_eh_coefficient.py` performs a *separate* trace-power floor check at curvature orders 3/4/5 and does not certify this `δ0^12` coefficient; do not conflate the two.)
+The proposed map $Y$ from twelve dimensions to four has been associated with six binary choices.[^b07-25] These are two different counts.
 
-### 07.10.3 The 12D→4D compactification fold and the 2⁶ = 64 degree-of-freedom difference
+For a surjective linear map $Y:\mathbb R^{12}\to\mathbb R^4$ rank–nullity gives
 
-The finite cut is also a *dimensional* statement: it is the resolution at which the outer scene has already folded down to the observed 4D projection. That fold is carried by the compactification operator `Y` [^b07-25]:
+$$
+\dim\ker Y=12-4=8.
+$$
 
-```math
-Y : 12D \to 4D \;(+\,6\ \text{bit}).
-```
+A fibre over each output is an affine space of that dimension. Its cardinality is
+infinite. Over the binary field the analogous linear map has $2^8$ preimages per output.
 
-The `+6 bit` is **not new physics**. It is the bookkeeping label for the binary cascade
+A count of $2^6=64$ requires six independent binary choices with all patterns
+realized and distinguished.[^b07-26] This could follow from a specified code or a
+quotient of the hidden states. For instance two independent binary constraints
+on eight free bits would leave six. Such constraints would have to be derived.
 
-```math
-2^{6}=64
-```
+Until the encoding, equivalence relation and allowed patterns are specified, the dimension change supplies no multiplier for gravity.
 
-read as the *difference of degrees of freedom* between the outer shell and the observable 4D projection — the information the fold `Y` traces out.
+## 07.11 Finite phase and Newton calibration
 
-The status of `64` is the load-bearing point [^b07-26]. The number `64 = 2⁶` must appear as a **derived difference / convolution** — either as the `2⁶` information cascade, or as "outer shell capacity minus inner address capacity" in the concrete corpus formulas — and **never as a hand-tuned multiplier**. A postulated `64` would be exactly the kind of free knob the anti-numerology firewall (BOOK_00) rejects; the forcing is that it falls out of the fold `Y`, not that it is inserted to make a number work. This is why the `64` lands here, beside the derived `c_4` coefficient: both are quantities the dimension/finite-cut locus is allowed to *carry* only because the carrier *forces* their value.
+Compare the cycle convention of Book 04 §04.6.π with the usual radian angle. In the convention
 
-**Status: forced definition (GOLDEN-owned)** — `Y` and the `2⁶ = 64` dof-difference reading are imported as the GOLDEN forcing for the 12D→4D fold; no D0 cert obligation is created by restating them, but any downstream claim that *uses* a numeric `64` must trace it back to this difference/convolution, not assume it.
+$$
+\pi_0=\tfrac65\varphi^2
+$$
 
-## 07.11 pi0 is phase holonomy, not Newton repair
+the unwrapped phase difference after $N$ cycles is
 
-The finite-cycle phase generator appears in the gravity archive because it participates in holonomy and boundary normalization:
-
-```math
-\pi_0=\frac65\varphi^2.
-```
-
-It is not a license to tune Newton's constant. The allowed use is phase/holonomy accounting, for example
-
-```math
+$$
 \Delta\Phi_N=2N(\pi_0-\pi).
-```
+$$
 
-The forbidden use is
+A readout modulo $2\pi$ would additionally identify phase differences separated by full turns.
+A comparison of holonomies requires the same transport, orientation and angle convention.
 
-```text
-choose a power of pi0/pi after seeing the target value of G_N.
-```
+The depth rule of §07.7 contains no additional phase correction.
+Choosing an exponent of $\pi_0/\pi$ after looking at $G_N$ would change
+the model and use the comparison as calibration. Any new proposal would
+need a reason in the transport law and a fresh independent test.
 
-This guardrail is essential because several corrected gravity bridges are audit trails. The normative path is dimensionless spectral scale-separation invariant before Newton.
+## 07.12 From cycle frequency to a possible matter observable
 
-## 07.12 q-mass, residual curvature and matter cross-reference
+### A density of closures
 
-### Why mass is a closure density, not a substance (forcing)
+On a refinement level $k$, suppose we can identify a finite set of stable cycles of the fastest transitions through
+$x$.[^b07-28] Write $\tau(P)>0$ for a period measured in ticks and let $U_k$ have positive volume.[^b07-29] The proposal is
 
-Before the `q_mass`/`q_res` bookkeeping makes sense, the geometry side has to say what mass *is*. The forced answer is structural, not material: in CORE there is no mass-stuff, only the density of light-like cycles that close.
+$$
+\varrho_k(x)=
+\frac1{\operatorname{Vol}(U_k)}
+\sum_{P\in\operatorname{Cycles}(x)}\frac1{\tau(P)} .
+$$
 
-**[COR 07.12.M] Mass = cycle-closure density [^b07-28]. [^b07-27].** A light-like cycle `P` is a stable closure of the fastest transitions on a refinement level `k` [^b07-29]. Its period `τ(P)` is the cycle length in refinement ticks (DEF II.4.5). The closure density at `x` is the forced observable
+A period-three cycle contributes $1/(3\operatorname{Vol}(U_k))$. The formula depends on whether cyclic shifts, reversed cycles and
+repetitions are counted separately. For example, counting each of three starting points on the same triangle would triple this answer.
 
-```math
-\varrho_k(x):=\frac{\sum_{P\in\mathrm{Cycles}(x)}\tau(P)^{-1}}{\mathrm{Vol}(U_k)}
-```
+This is a rate per volume. A rest frequency on a single cycle, a spectral gap of an operator and a gravitational source have different
+definitions. Their relation would require a choice of units, dynamics and coupling to the metric. In particular the dispersion relation
 
-(DEF II.4.6). The forcing-by-contradiction (DEF-0.2.2) runs: *any* "mass-substance" would require an external catalog of coupling parameters to fix its inertia ⇒ that catalog is exactly what M1 forbids ⇒ no mass-substance survives ⇒ mass in CORE is exhausted by `ρ`. Therefore
+$$
+E^2-|\mathbf p|^2=\omega_0^2
+$$
 
-```math
-\text{mass}\ \leftrightarrow\ \varrho\qquad(\text{closure-density identity, not a metaphor}).
-```
+in natural units uses angular frequency. For a cycle with ordinary frequency $1/\tau$ the corresponding angular
+frequency is $2\pi/\tau$ in the radian convention. One must fix that convention before comparing energies.
 
-"Looped light" is an intuitive image only; it is **not** a separate postulate and adds no parameter. Smaller `τ(P)` (faster closure) means larger mass — the triangular cycle `τ=3` contributing `~1/3` is the minimal worked instance (GOLDEN App. II.4.A).
+The prohibition on an obligatory external catalogue alone cannot establish uniqueness. For instance a count per unit volume with each cycle
+weighted by $\tau^{-2}$ also uses only internal data. The dependence of
+the measured response on period must decide between such observables.
 
-This is the geometry-side root that the matter sector reads downstream: BOOK_04 (THE 04.6.π.D) takes the per-state rest frequency `ω₀:=τ(P)⁻¹` of a single light cycle and reads `E²−p²=ω₀²` off it rather than posting a free mass; the rest-mass-as-spectral-gap packaging (GOLDEN THE II.4.8, BRIDGE-tier) and the `K0` gap labels live there. BOOK_07 does **not** re-derive that spectrum — it only holds the closure-density origin so the gravity equation stays typed and the residual bookkeeping below stays a *cross-reference*, not a knob.
+### A dimensionless factor
 
-### q-mass and residual as cross-reference
+In the boundary calculation of Book 04 use
 
-The q-mass and boundary residual terms are cross-reference material, not independent gravity knobs:
+$$
+q_{\rm mass}=(1+\delta_0^3)^{-1},\qquad q_{\rm exact}=q_{\rm mass}q_{\rm res}.
+$$
 
-```math
-q_{mass}=(1+\delta_0^3)^{-1},
-```
+At fixed $\delta_0$ the first factor is constant. Changing a set of cycles or a volume can change $\varrho_k$ while leaving
+this factor fixed. An identification would have to supply a normalization and explain which quantities are held fixed.
 
-```math
-q_{exact}=q_{mass}q_{res}.
-```
+For an application to §07.0 the needed object is the variation of the
+matter price on the same execution. In particular, if a residual is
+a function of the fields, its derivative also enters the source. The
+scalar discrepancy in a comparison of $G$ gives no such derivative.
 
-Here `q_mass` is the closure-density identity above, re-marked in `δ_0` units; it carries no freedom beyond `ρ`. The interpretation belongs to the matter/EW boundary layer in BOOK_04 and to the residual cut discipline in BOOK_05/07. It is forbidden to use `q_res` as a scalar-curvature fit parameter.
+For the particle models see Book 04. The proposed identifications of mixing, meson and dark-energy
+observables with gap labels remain open. The admissible uses of a finite certificate are summarized in Book 05.
 
-The canonical gravity equation must remain typed:
+## 07.13 Einstein limit
 
-```math
-\text{closed dimensionless spectral scale-separation invariant}\rightarrow \ell_P^{D0}\rightarrow G_N^{D0},
-```
+A model may assign one sign to a time direction and the opposite sign to three spatial directions.
+This specifies a Lorentzian form. The geometric action sought in that interpretation includes
 
-not
+$$
+S_{\rm D0}^{\rm geom}\ \longrightarrow\
+\frac1{16\pi G_N}\int R\sqrt{-\det g}\,d^4x .
+$$
 
-```math
-\text{residual mismatch}\rightarrow \text{new scalar repair}.
-```
+The coefficient depends on units and curvature convention. An action limit also
+requires a measure, the other surviving terms and treatment of the boundary.
 
-The closure-density identity is what makes this typing forced rather than stylistic: there is no mass-substance left over to soak up a "residual mismatch" into a new scalar, so `q_res` can only ever be a closed cross-reference back to `ρ` — never an Einstein-equation source term invented to repair a fit.
-## 07.13 Einstein limit and carrier status
+The conditional result of §07.0 concerns normalized equations and recovery of solutions. Identifying the action itself, including terms with
+vanishing bulk variation, is a different question. Exact solutions in a configured family give useful tests for any proposed physical identification.
 
-The finite support admits a Lorentz/Einstein carrier:
+## 07.14 Cosmology and the archive pressure
 
-```math
-\boxed{(1,3)}.
-```
+Let $\Pi_N$ be the orthogonal projector onto the sector of dimension
+30 in the 33-dimensional model of Book 06. Consider the operator
 
-The continuum carrier statement is
+$$
+\mathsf P_{\rm archive}^{\rm D0}
+=-\frac{\delta_0^8}{30}\Pi_N .
+$$
 
-```math
-S_{D0}^{geom}\longrightarrow\frac{1}{16\pi G_N}\int R\sqrt{-g}\,d^4x.
-```
+Its two eigenvalues are zero on the three-dimensional complement
+and $-\delta_0^8/30$ on the image of the projector. Hence
 
-This is a bridge theorem, not a claim that D0 begins with a smooth pseudo-Riemannian manifold. The manifold language is a stable external completion of finite geometric readout.
+$$
+\operatorname{Tr}\mathsf P_{\rm archive}^{\rm D0}=-\delta_0^8.
+$$
 
-## 07.14 Cosmology and archive pressure cross-reference
+The average over the image is smaller in magnitude by a
+factor of 30. An average over the whole space would instead
+divide the trace by 33. If the operator is used as an
+observable, the choice between total and average matters.
 
-BOOK_07 defines the geometric and boundary conditions that make an archive-pressure interpretation meaningful. It does not perform survey fitting and does not derive BAO parameters.
+The exponent and normalization are part of the definition. To
+identify this with pressure one still needs a relation to work
+under a volume change or the spatial components of the same stress
+tensor. The sign of a trace alone cannot supply that relation.
 
-The archive-pressure operator preserved from the source gravity file is
+Book 08 addresses the transfer to a cosmological prediction, a survey window and external
+comparisons. These use additional assumptions about clocks, the background and the
+measured quantities. Keep the proposed operator fixed when testing its predictions.
+Choosing it from the observed residual would make that observation an input to the model.
 
-```math
-\mathsf P_{archive}^{D0}=-\frac{\delta_0^8}{30}\Pi_N,
-```
+## 07.15 Tests for a gravity derivation
 
-with trace
+Ask the following questions in order.
 
-```math
-\operatorname{Tr}_N\mathsf P_{archive}^{D0}=-\delta_0^8.
-```
+1. **Geometry.** Which operation determines the finite form, its signature and scale?
+  A positive covariance and a signed form have different domains of application.
+2. **Source.** For a fixed preparation and identical allowed future tests, does dropping an old
+  address or changing a reference affect a required answer? If so, which physical operation pays for it?
+3. **Price.** Is all work counted once on the same history? Does
+  the variation include the response of each internal quantity?
+4. **Equations.** Can every independent field change be tested or lifted? Which boundary data are held fixed?
+5. **Refinement.** Do the gain, norms and errors give convergence and recovery
+  for the claimed class? What happens to the finite detector threshold?
+6. **Calibration.** Were the depth, phase, residual and conversion
+  to SI fixed before looking at $G$ or at the survey data?
 
-Its cosmological use is handed to BOOK_08, where the allowed direction is
+The first failed implication sets the scope of the result.
+For example, a stable heat coefficient on a chosen graph can
+still be reported as a spectral calculation when the physical
+source is missing. It cannot settle the second question.
 
-```math
-\text{finite archive/boundary operator}
-\rightarrow
-\text{S_DE / survey transfer comparison protocol}.
-```
+For the present path to GR the relevant geometry already has an exact solution family.
+The first review question in [§07.0](#070-from-verification-to-the-field-equations) is whether another allowed execution could preserve the old verdict while changing the field response.
 
-The forbidden direction is
+## 07.16 Finding the evidence
 
-```math
-\text{survey residual}
-\rightarrow
-\text{invent boundary/archive operator}.
-```
-
-## 07.15 Falsification rules for gravity claims
-
-A gravity claim fails if it does any of the following:
-
-1. starts from a smooth metric as primitive D0 input;
-2. uses measured `G_N` to choose `D_L`;
-3. uses `pi0` as a Newton repair parameter;
-4. uses `q_res`, boundary residual eigenvalue r_∂ or boundary information as hidden scalar fitting;
-5. collapses runtime `G_runtime` into SI `G_N` without dimensionless spectral scale-separation invariant and metrology;
-6. imports cosmological survey residuals into the definition of the gravity operator;
-7. treats terminal boundary quotient into the traced-out sector loss as literal deletion rather than loss of active readout.
-
-The positive gravity chain is
-
-```math
-\text{finite line covariance}
-\rightarrow g_{ij}^{D0}
-\rightarrow \text{heat trace}
-\rightarrow D_L
-\rightarrow \ell_P^{D0}
-\rightarrow G_N^{D0}
-\rightarrow \text{Einstein bridge}.
-```
-
-## 07.16 Claims inherited from the theorem database
-
-**Canonical source: the claim registry** `02_REGISTRY/claims.csv` is the single source of truth for claim IDs and `release_status`. This table is the **BOOK_07 sector view** — the `Book 07 role` column is its only sector-specific content; the statuses mirror the registry and are not edited here independently. The parallel evolution-sector view is §06.17.
-
-| Claim ID | Status | Stage | Claim | BOOK_07 role |
-|---|---|---|---|---|
-| `D0-FOUND-003` | `CORE-FOUNDATION` | Foundation | Minimal continuum-measurement skeleton | reference to Books 01-04; used in gravity bridge |
-| `D0-MATH-001` | `D0-RESOLUTION-EXACT` | Quotient/Resolution | Finite phi-runtime and stop ideal | reference to Books 01-04; used in gravity bridge |
-| `D0-METRO-001` | `CORE-FOUNDATION` | Bridge/Dictionary | Single causal line/tick invariant | reference to Books 01-04; used in gravity bridge |
-| `D0-METRO-002` | `SINGLE-SECTION-OUTPUT` | Single Section | Lambda_act single action section | reference to Books 01-04; used in gravity bridge |
-| `D0-BOUND-001` | `D0-RESOLUTION-EXACT` | Quotient/Resolution | Boundary Residual Eigenvalue r_∂ and boundary curvature residual | reference to Books 01-04; used in gravity bridge |
-| `D0-THERMO-001` | `CORE-MEASUREMENT` | Quadratic Readout | Finite-window entropy from archive forgetting | BOOK_06 runtime reference; boundary thermodynamics use |
-| `D0-CARRIER-002` | `CORE-SUPPORT` | Finite Support | Lorentz and Einstein-Hilbert carrier | BOOK_07 normative |
-| `D0-GRAV-001` | `SINGLE-SECTION-OUTPUT` | Bridge/Dictionary | Length-depth theorem and Planck/Newton shadow | BOOK_07 normative |
-| `D0-GRAV-002` | `SINGLE-SECTION-OUTPUT` | Bridge/Dictionary | Newton coefficient finite-cycle holonomy closure | BOOK_07 normative |
-| `D0-GRAV-003` | `D0-RESOLUTION-EXACT` | Quotient/Resolution | Higher-curvature finite cut rule | BOOK_07 normative |
-| `D0-COSMO-001` | `CORE-MEASUREMENT` | Quadratic Readout | Archive-pressure operator | BOOK_08 cross-reference; gravity boundary only |
-| `D0-COSMO-003` | `ACTIVE-PASSPORT` | External Comparison Protocol | Boundary dark survey-driver kernel | BOOK_08 cross-reference; gravity boundary only |
-| `D0-COSMO-004` | `SINGLE-SECTION-OUTPUT` | Single Section | Cosmological archive-pressure coefficient closure | BOOK_08 cross-reference; gravity boundary only |
-| `D0-COSMO-005` | `EMPIRICAL-PASSPORT` | External Comparison Protocol | S_DE finite-window BAO archive-transfer shape | BOOK_08 cross-reference; gravity boundary only |
-| `D0-PI0-001` | `CORE-FOUNDATION` | Quotient/Resolution | pi0 finite-cycle versus pi continuum generator | BOOK_07 normative |
+Use the [claim registry](../02_REGISTRY/claims.csv) for the current release decisions. Three entries in the earlier gravity table are current identifiers.
 
-## 07.17 Cross-book boundary summary
-
-| Topic | BOOK_07 treatment | Final proof/comparison protocol location |
-|---|---|---|
-| condensed support, `p+p^2`, `delta0`, ABCD | reference only | Books 01--02 |
-| `Lambda_act`, action scale | metrological input discipline | BOOK_03 |
-| electron terminal section, q-mass, EW residual | matter/metrology cross-reference | BOOK_04 |
-| promotion, forbidden shortcuts, cert status | referenced | BOOK_05 |
-| forgetting, entropy, active/archive quotient | boundary use | BOOK_06 |
-| line covariance, heat trace, `D_L`, `G_N`, Einstein limit | normative | BOOK_07 |
-| archive pressure as BAO/S_DE survey transfer | cross-reference | BOOK_08 |
-
-## 07.18 Integrated continuum-division boundary-memory theorem and QG cut rule
-
-Two gravity-side closures are normative here: the continuum-division boundary-memory theorem and the residual quantum-gravity cut rule.
-
-The finite D0 geometry may be projected to a continuum heat-trace expansion only as a forgetting image:
-
-```math
-\operatorname{Tr}e^{-u\Delta_g}
-\sim
-(4\pi u)^{-2}\int\sqrt{-g}
-\left(a_0+a_1uR+a_2u^2\mathcal I_2+\cdots\right).
-```
-
-The Einstein-Hilbert term is the retained large-scale readout.  Higher-curvature terms are governed by the dimensionless suppression
-
-**EH macro-interface closure.**
-Finite A2 variation + finite Bianchi + conserved stress pairing selects the unique Einstein tensor class as the macro response.
-The EH macro-interface is therefore closed up to the standard smooth-limit dictionary: finite A2 variation + Bianchi selects the Einstein tensor class.
-SI G_N remains the single-section metrological shadow.
-
-```math
-\eta_{HC}(L)=\left(\frac{\ell_P^{D0}}{L}\right)^2.
-```
-
-With the scalar stop ideal
-
-```math
-\mathcal I_{12}=\delta_0^{12},
-```
-
-D0 imposes the cut rule
-
-```math
-\eta_{HC}(L)<\mathcal I_{12}
-\quad\Rightarrow\quad
-\text{higher-curvature terms are below classical D0 readout resolution.}
-```
-
-Equivalently,
-
-```math
-L>L_{cut}=\frac{\ell_P^{D0}}{\delta_0^6}
-```
-
-is the Einstein-Hilbert readout domain, while for \(L\le L_{cut}\) the continuum correction language stops and the finite D0 support/readout algebra must be used directly.
-
-This theorem is a domain split, not an added quantum-gravity coupling.  It prevents a residual ``higher-curvature'' phrase from becoming an open-ended parameter reservoir.
-## 07.19 Integrated gravity and finite-cut closure cells
-
-### 07.19.1 Dimensionless spectral scale-separation invariant theorem and Planck/Newton shadow
-
-D0 derives a dimensionless spectral scale-separation invariant map before any Newton coefficient is named:
-
-```math
-D_L=\Omega_8\varphi^{V_9V_{11}}\left(1+{\delta_0\over V_{13}}\right).
-```
-
-The semantic factors are fixed:
-
-```text
-Ω8     = full-cycle multiplicity,
-V9V11  = 99 witness-to-transport heat depth,
-1+δ0/V13 = terminal-shell leakage.
-```
-
-The Planck/Newton quantities are SI-calibrated shadows of the same single
-length section:
-
-```math
-\ell_P=\ell_0/D_L,
-\qquad
-G_N = \frac{c^3 \ell_P^2}{\hbar}.
-```
-
-The certificate records the SI representative values:
-
-```text
-D_L = 3.951771012845559e21,
-ℓ_P^{D0} = 1.6157380866594502e-35 m,
-G_N^{D0} = 6.670031309826955e-11.
-```
-
-**Closure.**  The gravity bridge now has its active proof-cell: dimensionless spectral scale-separation invariant first, typed SI calibration second.  `G_N` and `ell_P` are
-single-section shadows, not independent anchors or core trace outputs.
-
-This proof-cell is backed by the finite certificates.
-
-### 07.19.2 Newton coefficient finite-cycle holonomy
-
-The finite-cycle holonomy row is the same single-section completion read
-through the Einstein/Planck dictionary.  It is not a separate fit to CODATA.
-The gravity completion certificate gives the same `D_L`, `ell_P`, and `G_N`
-after the external SI section is declared, and stress-tests nearby denominators
-to show the chosen terminal leakage is not arbitrary.
-
-**Closure.**  The Newton coefficient row is closed as an SI-calibrated
-finite-cycle holonomy shadow of the dimensionless spectral scale-separation invariant theorem.  Comparison to CODATA
-is a benchmark, not an input.
-
-This row is backed by the finite gravity-completion certificates.
-
-### 07.19.3 Higher-curvature finite cut rule
-
-The higher-curvature language is cut off when the continuum correction falls below D0 readout resolution:
-
-```math
-I_{12}=\delta_0^{12},
-\qquad
-\eta_{HC}(L)=\left({\ell_P\over L}\right)^2.
-```
-
-The transition scale is
-
-```math
-L_{cut}={\ell_P\over\delta_0^6},
-\qquad
-\eta_{HC}(L_{cut})=\delta_0^{12}=I_{12}.
-```
-
-The certificate records
-
-```text
-I12 = 7.31282200941126e-12,
-L_cut = 5.97487000645251e-30 m,
-η_HC(L_cut) = 7.31282200941126e-12.
-```
-
-**Closure.**  Below this cut the active description is finite D0 support/readout algebra, not a new continuum higher-curvature sector.  No new gravitational anchor is introduced.
-
-This cut rule is backed by the finite residual-targets certificate.
-
-## 07.20 Gravity depth uniqueness closure
-
-The gravitational line-depth exponent is not selected by numerical fit.  It is selected by the finite type of the map:
-
-\[
-\text{observed line sector}\times\text{comparison line sector}
-\longrightarrow\text{dimensionless spectral scale-separation invariant covariance}.
-\]
-
-The only admissible bidegree using the finite carrier endpoints is
-
-\[
-D_L=V_9V_{11}=99.
-\]
-
-A sum `V9+V11`, a full carrier count `33`, or a rank/nullity expression changes the type of the map and therefore fails before numerical comparison.  This is the gravity version of stiffness closure: the large exponent is a finite map-degree, not a tuneable coefficient.
-
-## 07.21 Terminal boundary of traced-out complement and the A/4 law
-
-A D0 horizon is typed as a terminal boundary of traced-out complement. At finite stage the boundary is tiled by oriented readout quanta. The terminal four-role quotient `ABCD` groups four oriented boundary roles into one independent archive capacity unit. Therefore, for boundary area `A_{D0}` measured in D0/Planck area quanta,
-
-```math
-S_{D0}^{BH}=A_{D0}/4.
-```
-
-This is the D0 finite-channel version of the Bekenstein-Hawking area law. It does not import string microstates or continuum thermodynamics as primitive objects. Evaporation rates and greybody factors remain downstream external comparison protocols.
-
-The factor `4` is assigned through the ABCD readout alphabet. The two arguments below have different audited scopes; the ABCD role alphabet itself is owned by BOOK_01 §01.7 and is cited, not re-derived.
-
-**[THE 07.21.RT] Discrete Ryu-Takayanagi: boundary cut and four-unit normalization [^b07-32].** For the minimal holographic carrier `K(9,11,13)` (rank 3 / nullity 30, BOOK_01), the proposed horizon "area" is the *edge-cut rank* of the boundary seam: the min-cut separating the retained region `R` from its traced-out complement `R^c`. Identifying boundary entanglement with this cut is a separate physical reading. The forcing for the denominator: resolving one bit of boundary entanglement requires fixing the full symplectic phase, and symplectic phase resolution on `Omega8` consumes the entire four-dimensional terminal quotient `(A,B,C,D)`. So a single resolvable boundary bit costs exactly four geometric edge units, and
-
-```math
-C_{\partial}=A_{D0}/4
-```
-
-is proposed as a finite topological count, subject to the phase-quotient identification. Cert status: the finite network in `vp_finite_mincut_holographic_entropy.py` (owned by §07.40) is a separate four-vertex model, not the scene; its named partition has cut capacity 4 and the entropy normalization is supplied as a definition. With its original source and sink the true max-flow and min-cut are both 0, so the cut of capacity 4 is not their minimum cut. The *identification* of that cut with the full `(A,B,C,D)` symplectic phase quotient is [^b07-30].
-
-**[THE 07.21.4C] Four-Color boundary limit [^b07-33].** The proposed boundary-coloring argument assigns phase identifiers to adjacent cells to avoid aliasing under M1, and compares them with the four terminal detector roles `ABCD`. The proposed M1 rationale treated an alias as ⊥M1. The Four-Color Theorem supplies a sufficiency bound for planar maps. On the scene, three identifiers suffice and a triangle makes three necessary. The stronger claim that the scene independently forces exactly four identifiers is closed by `D0-SCENE-CHROMATIC-THREE-NOGO-001`. Consequently the proposed coloring argument does not independently force the `A/4` law. [^b07-31] No Four-Color-boundary cert exists in `04_CERTIFICATES/`; do NOT cite a `vp_*` token for this claim.
-
-The downstream `S_{D0}^{BH}=A_{D0}/4` witness (boundary cells × ABCD denominator, with negative controls A/2, A/8, volume entropy, singularity-as-deletion all rejected) is owned by §07.50 and cert-backed there (`vp_black_hole_capacity_a4_witness.py`). The independent four-color forcing is excluded by the audited bound above.
-## 07.22 Gravity-depth hostile uniqueness: the exponent 99
-
-The line-depth exponent is the active line-covariance channel count, not a fitted logarithm for Newton's constant.  The active propagation space before terminal readout is
-
-```math
-\mathcal{H}_{line}=\mathcal{H}_9\otimes\mathcal{H}_{11},
-\qquad
-\dim \mathcal{H}_{line}=9\cdot11=99.
-```
-
-Therefore
-
-```math
-D_L\propto \varphi^{99}.
-```
-
-The terminal shell `V13` is excluded from the exponent because it is the boundary/readout shell, not part of active line-covariant propagation.  Negative controls are structural: `98` removes one covariance channel; `100` adds an ambient line state; `117=9×13` incorrectly promotes the terminal shell to propagation duty.  Thus the exponent `99` is locked by active line covariance, not by a posteriori fitting of `G_N`.
-
-## 07.23 Phase-unfolding master chain
-
-**Canonical mechanism: §01.19** (phase-unfolding master chain — the map `U_τ(n)=(n, n mod τ)` turns an ordered finite registration into a branch foliation; residues mod `q` are the coherent branches). Owned there, not re-derived. This section carries the gravity/finite-geometry-sector content: the **M1-forcing** of the two return windows (the part not in §01.19).
-
-The D0 structural return
-
-\[
-q_T=|ABCD|\,|V_{11}|=4\cdot11=44,
-\qquad
-m_T=|ABCD|+\operatorname{rank}(A_K)=4+3=7
-\]
-
-is the first terminal phase-return window.  Its admissible coprime branch count is
-
-\[
-\varphi_E(44)=20=d_{13}.
-\]
-
-Thus the terminal shell degree is the branch count of the first stable phase unfolding.
-
-**Why `20` is M1-forced (totient formulation).** The branch count `\varphi_E(44)=20` is not a tuned integer: it is the Euler totient `|(\mathbb{Z}/44)^\times| = 44(1-\tfrac12)(1-\tfrac1{11}) = 20`, which is also `|\mathrm{Aut}(\mathbb{Z}/44)|`. Any other count `k\neq20` would change the automorphism class of the window, producing a new admissibility class that can only be selected by an *external catalogue* — forbidden by M1. So `20` is forced, not chosen (claim `D0-WINDOW44-TOTIENT-M1-001`, cert `vp_window44_totient_m1.py`; neighbours `\varphi_E(43)=42`, `\varphi_E(45)=24` differ, confirming the window is sharp). This sharpens `D0-WINDOW44-GROUP-SPECTRUM-001`.
-
-The second return is
-
-\[
-q_{EW}=2(|ABCD|+1)(2|V|+|ABCD|+1)=710,
-\qquad
-m_{EW}=(|ABCD|+1)d_{13}+|V_{13}|=113.
-\]
-
-Since \(710/113\) is a near-return for the Euclidean phase circumference, and
-
-\[
-\varphi_E(710)=280=|\Omega_8|\cdot 35,
-\]
-
-the electroweak radial depth is the per-\(\Omega_8\)-sector branch depth:
-
-\[
-D_{EW}=35.
-\]
-
-This section upgrades phase unfolding from an illustration to a structural theorem: later scale depths are repeated applications of the same finite tick \(\to\) phase quotient \(\to\) return modulus \(\to\) residue branch \(\to\) quotient mechanism.
-
-**The electroweak window `(q_EW, m_EW) = (710, 113)` is forced, not fitted.** Both numbers are closed expressions in the named scene invariants with zero free parameters — `710 = 2·D_Σ·(2|V|+D_Σ) = 2·5·71` (with `71 = 2·33+5`) and `113 = (|ABCD|+1)·d₁₃ + |V₁₃| = 5·20+13`. The window is the *ratio* `q/m ≈ τ = 2π` (the phase-circle period), and `710/113` is the **first** continued-fraction convergent of `2π` reaching ratio precision `|q/m − 2π| < 10⁻⁶` (the previous convergent `333/53` is `1.7·10⁻⁴`). By the best-approximation theorem no denominator below `113` can do better, and `113` is the minimal denominator the invariant grammar can write — so the window is the minimal coherent near-return the scene admits. This is forcing-minimality in a structural grammar, not a look-elsewhere count over arbitrary integers (the audit rule, BOOK_05 §05.8.R). Honest scope: the near-return is the ratio measure (`~5.3·10⁻⁷`); the absolute `|q − m·2π| ≈ 6·10⁻⁵` is denominator-scaled and is not the criterion.
-
-## 07.24 Phase-unfolding capacity source for shell depth
-
-The phase-unfolding theorem uses the capacity closure of `ABCD`, `Ω8`, and `V9`. The first stable terminal return modulus is
-
-\[
-q_T=|ABCD|\cdot |V_{11}|=4\cdot 11=44,
-\]
-
-and its admissible branch count is
-
-\[
-\varphi_{Euler}(44)=20.
-\]
-
-This identifies the terminal shell degree `d13` with the admissible branch count of the first terminal phase return. The next return window gives
-
-\[
-\varphi_{Euler}(710)=280=|\Omega_8|\cdot 35,
-\]
-
-so the electroweak radial depth is the per-oriented-terminal branch depth of the second unfolding window.
-
-## 07.25 Hurwitz-rigid phase generator and non-resonant spatial unfolding
-
-**Canonical derivation: §01.21** (Hurwitz-rigid phase generator — `α_D0 = p² = φ⁻²` is the maximally non-resonant rotation; `φ⁻²` irrational rotation ⇒ non-resonant archive smoothing, finite return modulus `q` ⇒ residue branch geometry). Owned there, not re-derived. The gravity/finite-geometry-sector consequence recorded here:
-
-The active owner promotes this from prose to a finite information-quasicrystal
-statement:
-
-```text
-D0.Geometry.HurwitzRigidPhaseGenerator
-D0.Geometry.PhaseReturnBranchCount
-D0.Geometry.PhaseUnfoldingQuasicrystal
-```
-
-The non-periodicity theorem says the `phi^-2` phase does not admit a
-rational translational period.  By the Phase-Unfolding Theorem, visible arms
-appear only when the finite quotient chooses q_T=44 or q_EW=710. Thus D0 geometry
-is neither smooth primitive continuum nor periodic lattice: it is finite,
-ordered, aperiodic and readout-generated.
-
-
-## 07.26 Lorentz and smoothness transition theorem
-
-The Lorentz carrier is induced by the terminal role capacity before any smooth geometry is introduced. The single runtime/normalization role and three comparison roles force signature `(1,3)`. A Lorentz-facing gravity claim must therefore pass through the Clifford carrier
-
-```text
-{γ^μ,γ^ν}=2η^{μν}I,
-η=diag(+1,-1,-1,-1).
-```
-
-Smooth geometry is then a separate bridge. At finite stage `N`, line probes define a covariance matrix `G_N`; together with the finite incidence operator this determines a Laplacian-like operator `Δ_N` and heat trace
-
-```text
-Θ_N(u)=Tr exp(-uΔ_N).
-```
-
-The continuum metric is admissible only if the family is projectively compatible, uniformly non-degenerate on the retained sector, and has a stable four-dimensional Weyl heat-trace asymptotic. Thus D0 does not assume a smooth manifold; it specifies when a smooth manifold is a valid macro-shadow.
-
-**Smooth manifold as a closed passport (`D0-SMOOTH-MANIFOLD-PASSPORT-001`, `PASSPORT-CLOSED`).** The D0-internal object is the finite spectral/metric tower plus the φ semigroup envelope (`D0-IM-003`, `D0-CONNES-DISTANCE-GEODESIC-001`: Connes distance = graph geodesic, `c=1` edge/tick). The smooth compact Riemannian/spin manifold reading is a downstream macro-shadow, active only **conditional** on the external owners `D0-RIEFFEL-GHP-CONTINUUM-OWNER-001` (GHP convergence, `ASSUMP-RIEFFEL-GHP`) and `D0-CONNES-RECONSTRUCTION-OWNER-001` (`ASSUMP-CONNES-RECONSTRUCTION`). It is not a primitive D0 input and not a CORE theorem; the bridge is closed as a passport per `D0-BRIDGE-COMPRESSION-001` (cert `vp_smooth_manifold_passport.py`).
-
-## 07.27 Canonical archive Laplacian and curvature obstruction
-
-The finite archive is equipped with a canonical weighted graph Laplacian $L$ derived from the cyclic phase-distance metric. We prove in Lean that $L$ is symmetric, nonnegative, and has a row-sum zero constant mode. Projective compatibility of the Laplacian under refinement fails due to topological cycle splitting (no-go on projective compatibility), and a curvature obstruction skeleton prevents projection flatness on refined fibers (no-go on curvature flatness). This formalizes the non-triviality of the finite geometry.
-
-## 07.28 Renormalized archive Laplacian / RG geometry
-
-The local phase Laplacian is not required to commute strictly with archive pullback. The finite gravity operator is read through the effective coarse operator
-
-```text
-L_eff(n) = B^T L_{n+1} B,
-```
-
-where `B` is the matrix of the canonical phase coarse-graining projection. The Lean owner defines coarse graining, pullback energy, the operator residual, renormalized compatibility, and the theorem that zero RG residual is equivalent to exact flat compatibility. It also proves that strict pullback compatibility fails for the nearest-neighbor phase Laplacian.
-
-The finite certificate confirms the flow: the projected effective operator has scale `c_n = 1` and zero residual for the canonical phase projection, while the strict pullback commutator is a stable rank-2 seam defect. Thus the curvature statement is RG-geometric: flatness means vanishing residual after the declared coarse-graining, not naive equality of local operators at different resolutions.
-
-## 07.29 Seam curvature and archive action
-
-The internal curvature object is the seam commutator
-
-```text
-C_n = L_{n+1} B_n - B_n L_n.
-```
-
-Lean defines the seam transport operator, the commutator, the curvature density
-
-```text
-rho_n = sum_{i,j} C_n(i,j)^2,
-```
-
-and the finite archive action
-
-```text
-S_N = sum_{n < N} rho_n.
-```
-
-The proved Lean facts are: `rho_n >= 0`, `rho_n = 0` iff operator transport is flat, `S_N >= 0`, and `S_N = 0` iff every included refinement step is flat. The Python seam certificate supplies the exact finite rank/support invariant: rank `2`, four seam entries, HS density `4`. This closes the internal action skeleton as accumulated seam curvature.
-
-**Archive Operator Identity and Continuum Limits Separation (`D0-ARCHIVE-OPERATOR-IDENTITY-AUDIT-001`, `D0-ARCHIVE-TWO-LIMIT-SEPARATION-001`, `D0-ARCHIVE-SEAM-CURVATURE-SCOPE-001`).**
-The geometric sector strictly separates three distinct archive layers:
-1. $X_{\rm record} = \texttt{archiveLightProfinite}$: The informational inverse limit of finite records under integer-mod bonding $\operatorname{Fin}(3^4) \to \operatorname{Fin}(2^4)$. This is a compact totally disconnected Stone/profinite space, NOT a smooth manifold.
-2. $X_{\rm phase}^{(1)} = \texttt{archivePhaseIndex}$: The 1D cyclic phase sector on $C_L$. Its seam commutator invariant $\|C_1\|_{HS}^2 = 4$ is strictly a 1D phase refinement density (`D0-ARCHIVE-SEAM-CANONICITY-001`), because the 4D product graph lift gives $\|C_4\|_{HS}^2 = 16(L+1)^2(L+4) \to \infty$ (`D0-ARCHIVE-SEAM-CURVATURE-SCOPE-001`).
-3. $X_{\rm metric}^{(4)} = \{\texttt{ArchiveRolePhasePoint}_L\}_L$: The coordinate-free 4D metric role-product carrier $(\mathbb Z / L \mathbb Z)^{\rm ABCD}$ of cardinality $(n+2)^4 = \texttt{archiveModes}(n)$ (`D0-ARCHIVE-ROLE-PHASE-PRODUCT-CARRIER-001`). Equipped with the quadratic lattice metric scale $L^2 = d_{\rm edge}^{-2}$ (`D0-ARCHIVE-PHASE-EDGE-METRIC-SCALE-001`), the 4D metric Laplacian $\Delta_L^{(4)}$ (`D0-ARCHIVE-4D-METRIC-LAPLACIAN-001`) converges to the flat Riemannian 4-torus $T^4$ with scalar curvature $R_{\rm flat} = 0$ (`D0-ARCHIVE-4D-CURVATURE-PERTURBATION-BRIDGE-001`). Naive 1D-to-4D Galerkin RG lifting fails due to product Gram trace divergence $81 \ne 16$ (`D0-ARCHIVE-1D-TO-4D-RG-LIFT-NOGO-001`), requiring the common-limit spectral propinquity framework (`D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001`). Furthermore, the algebraic trace-square identity of `SpectralActionLadder` decomposes into diagonal and off-diagonal proxies without deriving divergence-free Einstein dynamics (`D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001`).
-
-## 07.30 Seam-action variation and archive field equation
-
-The seam action carries a finite variational layer.  Varying the coarse
-archive Laplacian inside
-
-```text
-C_n = L_{n+1} B_n - B_n L_n
-```
-
-gives
-
-```text
-dC_n = -B_n dL_n,
-d rho_n = 2 <C_n, dC_n> = <-2 B_n^T C_n, dL_n>.
-```
-
-Lean records this as an algebraic trace-square identity rather than relying on
-an analytic derivative API.  The vacuum equation is stationarity of the seam
-action against all admissible finite Laplacian variations; the sourced equation
-is equality of the curvature-gradient pairing with the traced-out complement stress-source
-pairing.
-
-The row-sum identity for the canonical Laplacian and the lift gives the
-discrete conservation statement
-
-```text
-archiveDivergence(archiveCurvatureGradient_n) = 0.
-```
-
-Consequently any source satisfying the traced-out complement field equation is conserved.
-The finite certificate checks the finite
-quadratic expansion, the gradient/source pairing, the conserved stress
-representative, and negative controls for invalid variations, nonconserved
-sources, and wrong projections.
-
-### Why this variation *is* a field equation: the forced CORE law it shadows
-
-The variational layer above is not a free Lagrangian we chose; it is the
-finite, covariant shadow of the one CORE field law that M1 permits. That law is
-`K(x) ~ ϱ(x)` — curvature-defect proportional to closure-density — and its
-forced shape is owned upstream by §07.4: linearity from additivity of distant
-masses, the vacuum boundary `f(0)=0 ⟹ b=0` because the flat reference `U^flat`
-is the cycle-free minimum, and the coefficient `a_unit` fixed only as a unit
-convention because M1 forbids introducing a *new* dimensionless physical
-constant [^b07-34]. This section does not re-derive
-that uniqueness; it carries its consequence: the seam-action vacuum equation is
-exactly the discrete `K=0 ⟺ ϱ=0` statement (`b=0`, no closures ⇒ flat), and the
-sourced equation is the discrete `K ~ ϱ` pairing written so that energy flux is
-respected. The smooth, tensorial completion — the unique local-energy-conserving
-tensor is `G_{μν}`, giving `G_{μν}+Λ g_{μν}=κ_GR T_{μν}` with `κ_GR=8πG/c⁴` a
-pure BRIDGE unit factor — is the macro-shadow of this same finite equation
-[^b07-35]. Status: CORE-FORCING for the discrete
-law; the smooth-limit covariance is owned by the Einstein-interface sections
-(§07.40, §07.13), which this section cites rather than re-deriving.
-
-The scalar weak-field reduction of this field equation — the graph Poisson
-problem `Lφ=ρ` with neutral-source solvability `Σ_i ρ_i = 0` and uniqueness
-modulo the constant gauge mode — is owned by §07.32; this section supplies the full
-curvature-gradient/stress-source pairing of which that Poisson skeleton is the
-linearized scalar trace.
-
-### The source `ϱ` is a frequency-density, and SR fixes the frequency
-
-The traced-out complement stress-source in the sourced equation is not an
-abstract density; it is the closure-frequency density
-
-```math
-\varrho_k(x) := \frac{\sum_{P\in\mathrm{Cycles}(x)} \tau(P)^{-1}}{\mathrm{Vol}(U_k)}
-```
-
-[^b07-36]. What §07.4 leaves to the dynamical layer — and what
-this field equation needs in order to be Lorentz-honest — is *why* the weight in
-`ϱ` is precisely the inverse period `τ(P)⁻¹` and how it transforms. That is the
-forced special-relativity layer.
-
-A massive state is a stable topological defect, so it carries an internal memory
-cycle `P`. Each lightlike tick `Δ` (unit budget in the `C=1` normalization,
-GOLDEN COR II.4.APPX5.21.C) splits into two orthogonal components: an external
-transport `Δx` (change of address in the active scene) and an internal run `Δs`
-(advance along `P`). External transport moves only the address; the internal run
-moves only the cycle phase; cross terms vanish by definition of the observables
-[^b07-37]. The unit budget is therefore partitioned as
-
-```math
-\|\Delta x\|^2 + \|\Delta s\|^2 = 1,
-```
-
-with `v := ‖Δx‖ ∈ [0,1]` the external velocity in units of `C`, and proper time
-counted by internal runs `Δτ := ‖Δs‖`, `τ := Σ Δτ` [^b07-38]. Solving the budget gives `‖Δs‖ = √(1−v²)`, hence
-
-```math
-\frac{d\tau}{dt}=\sqrt{1-v^2},\qquad
-\gamma:=\frac{dt}{d\tau}=\frac{1}{\sqrt{1-v^2}}.
-```
-
-Time dilation is thus *not* a postulated symmetry but the direct accounting of a
-single causal tick's unit budget split between transport and internal run
-[^b07-39]. The emergent Lorentz factor is a budget
-identity, not an imposed group.
-
-The rest frequency is the closure rate of the internal cycle,
-`ω_0 := τ(P)^{-1}` — exactly the weight appearing in `ϱ`. Defining (CORE, no
-external constants) `E := γ ω_0` and `p := γ ω_0 v` yields the discrete
-dispersion invariant
-
-```math
-E^2 - p^2 = \omega_0^2,
-```
-
-the `C=1` analogue of relativistic energy–momentum, with the SI conversion
-deferred to BRIDGE [^b07-40]. This closes the loop on the
-field equation: the source `ϱ` is a Lorentz-covariant frequency density whose
-rest weight `ω_0 = τ(P)⁻¹` is the same period the causal section of §07.4 reads
-off, and `E²−p²=ω_0²` is the dispersion the traced-out complement stress-source
-must respect frame-to-frame. Status: CORE-FORCING [^b07-41]. The pro-format caveat applies: each
-`(v_k,τ_k,γ_k)` is defined at finite level `k` and the family is
-projectively compatible, so no external limit term `c_n` is introduced
-[^b07-42].
-## 07.31 Admissible variation space and variational stress dual
-
-The variational-dual algebra for the finite archive field equation is closed.  The raw curvature gradient
-
-```text
-G_n = -2 B_n^T C_n
-```
-
-is already row-conserved by the traced-out complement Bianchi identity, but it is not required to be symmetric.  The admissible Laplacian variation object carries the obligations used by the field equation:
-
-```text
-δL = δL^T,
-δL · 1 = 0,
-phase-local support obligation.
-```
-
-The formal result is not a prose identification of `G_n` with stress.  It is the theorem that the variation pairing only sees the symmetric component of any matrix:
-
-```text
-pairing(A, δL) = pairing(symPart(A), δL),
-```
-
-for every admissible variation `δL`.  Equivalently, skew-symmetric parts are in the annihilator of the admissible variation space.  Lean ownership:
-
-```text
-D0.pairing_depends_only_on_symmetric_part
-D0.skew_part_annihilates_admissible_variations
-D0.raw_gradient_equivalent_to_canonical_stress
-D0.canonical_stress_symmetric
-```
-
-The canonical representative is therefore the variational representative
-
-```text
-canonicalStressRepresentative(G_n) = symPart(G_n),
-VariationEquivalent(G_n, canonicalStressRepresentative(G_n)).
-```
-
-This does not by itself close the conservation of the symmetric representative.  The guardrail is
-
-```text
-NO_GO_CANONICAL_STRESS_CONSERVATION_PROJECTION
-```
-
-which states that taking the symmetric part of an arbitrary matrix is not a conservation-preserving operation.  The constrained admissible projection is successfully constructed at its Lean owner using the projection:
-
-```math
-T = S - \frac{1}{N}\left(v\mathbf 1^T + \mathbf 1 v^T\right),
-\qquad
-S=\frac{G+G^T}{2},
-\qquad
-v=S\mathbf 1.
-```
-
-For raw gradients with `G · 1 = 0`, this projection is symmetric, row-conserved, and variation-equivalent to `G_n` for all admissible variations `δL` with `δL · 1 = 0`.
-
-## 07.32 Discrete Poisson / weak-field equation
-
-The finite weak-field skeleton is the graph Poisson problem on the canonical cycle Laplacian:
-
-```math
-L\phi = \rho.
-```
-
-Lean has closed the structural part of this finite equation:
-
-```text
-poisson_requires_neutral_source:
-  ArchivePoissonEquation φ ρ → NeutralSource ρ
-
-poisson_solution_unique_mod_constant:
-  ArchivePoissonEquation φ₁ ρ →
-  ArchivePoissonEquation φ₁ ρ →
-  φ₁ - φ₂ is constant
-```
-
-The reason is the constant zero mode of the canonical Laplacian.  Thus solvability forces
-
-```math
-\sum_i \rho_i = 0,
-```
-
-and uniqueness is only modulo the constant gauge mode.
-
-The finite certificate checks the finite-cycle Laplacian construction, a point-pair neutral source, zero-mean gauge fixing, residual control, positive energy, Green symmetry, uniqueness modulo constants and negative controls.
-
-The non-vacuous scalar reduction is successfully closed at its Lean owner via the theorem:
-
-```text
-scalar_stationarity_implies_archive_poisson:
-  ScalarSectorStationary n φ ρ → ArchivePoissonEquation φ ρ
-```
-
-The predicate `ScalarSectorStationary` is a non-vacuous point-test stationarity condition, completing the weak-field reduction proof.
-
-## 07.33 Final finite-geometry theorem chain
-
-The typed-closure finite-geometry chain is closed as a theorem/cert/no-go
-sequence:
-
-```text
-finite variation
--> canonical stress representative
--> neutral-source Poisson equation
--> scalar/vector/edge stationarity equations
--> heat-trace A2 decomposition
--> finite spectral-action ladder
--> higher-curvature floor-bounded absolute control
--> continuum GR bridge status.
-```
-
-Machine ownership:
-
-| statement | status | owner |
-|---|---|---|
-| first variation of trace-square action | `CORE-CLOSED` | `D0.first_variation_trace_square` |
-| admissible variations see only the symmetric representative | `CORE-CLOSED` | `D0.pairing_depends_only_on_symmetric_part` |
-| canonical stress representative is symmetric and variation-equivalent | `CORE-CLOSED` | `D0.raw_gradient_equivalent_to_canonical_stress`; `D0.canonical_stress_symmetric` |
-| Poisson solvability requires neutral source and is unique modulo constants | `CORE-CLOSED` | `D0.poisson_requires_neutral_source`; `D0.poisson_solution_unique_mod_constant` |
-| scalar stationarity implies archive Poisson | `CORE-CLOSED` | `D0.scalar_stationarity_implies_archive_poisson` |
-| vector and edge equations have closed operator origins | `CORE-CLOSED` | `D0.Bridge.vector_operator_origin_closed`; `D0.Bridge.edge_stiffness_origin_closed` |
-| finite TT representative is symmetric, trace-free and transverse | `CORE-CLOSED` | `D0.Geometry.finite_spin2_tt_carrier_closed` |
-| weak-field gauge/trace quotient yields the TT representative | `CORE-CLOSED` | `D0.Geometry.finite_weak_field_quotient_yields_tt_representative` |
-| conserved stress removes longitudinal and trace directions before spin-2 coupling | `CORE-CLOSED` | `D0.Geometry.finite_conserved_stress_spin2_coupling_closed` |
-| heat trace square decomposes into diagonal term plus EH proxy | `CORE-CLOSED` | `D0.Geometry.HeatTraceA2Decomposition.heat_trace_sq_exact_decomposition` |
-| higher curvature powers have floor-bounded absolute control | `CORE-CLOSED` | `D0.Geometry.HigherCurvatureSuppression.higher_curvature_suppression_by_floor` |
-| continuum Einstein-Hilbert reading | `BRIDGE-CALIBRATION` | finite spectral ladder plus declared smooth/continuum bridge |
-
-Thus the active scalar equation uses a point-test stationarity predicate with
-direct Lean ownership, and the continuum Einstein language remains a bridge
-calibration rather than a core smooth-manifold theorem.  The `a0/a2` trace
-ratio is a dimensionless `CORE-CLOSED` finite spectral shape.  Any `c0/c2` SI
-coefficient ratio belongs to `ExternalSICalibration`; `H0`, `G_N` and `Lambda`
-are not outputs of `DimensionlessCoreTraces`.
-
-### 07.33.1 Forced terminus 1: D0-sphericity (the finite Poincaré no-go)
-
-The chain above closes the *local* finite geometry. Its *global* terminus is a
-finite-resource sphericity theorem: the pro-limit of a constructively regular
-3-geometry is forced to S^3, with no smooth-manifold input.
-
-Objects (CORE-only; no infinite limit admitted as CORE — refinement tower plus
-a κ-convergence criterion only):
-
-- A **D0-3-manifold** `M` is a κ-stable inverse system of finite
-  3-triangulations `M = {(T_k, π_{k→k-1})}`, each `T_k` a finite 3-complex,
-  projections coherent (pro-model of continuum). Manifold equivalence is read
-  as `≡_κ` (κ-equivalence, DEF 21.3.2).
-- `M` is **D0-simply-connected** iff there is `k_0` such that for all `k ≥ k_0`
-  every loop `γ` in the 1-skeleton of `T_k` carries a finite-resource
-  contraction-verification packet `Cert(γ)`, and the contraction is
-  `π`-compatible (κ-stable).
-
-**THE 07.33.1 (D0-sphericity of the projective limit under constructive
-regularity).** Let `M = (T_k, π_{k→k-1})` be a κ-stable inverse system of
-finite simply-connected 3-triangulations satisfying the M1 physical-realizability
-criterion (no non-constructive "thin" defect below the minimal scale). Then
-`lim← M` is pro-homotopy equivalent to S^3; under additional PL-compatibility of
-the bonding maps the limit object is homeomorphic to the sphere.
-Status: **PROOF-TARGET (cert obligation open)** — scoped to the class of
-constructively regularized 3-manifolds, not the full ZFC Poincaré statement.
-
-Forcing (minimality + ⟂, strictly by M1) — [^b07-43]:
-
-1. Fix level `k` and cell count `m`. The class `C_{k,m}` of connected closed
-   3-complexes with `m` cells is **finite**.
-2. By BOOK II there is a canonical "flat reference" `U^flat_{k,m}` as the
-   minimizer of `|D_min(·)|`; its κ-stability is a hard admissibility condition.
-3. For a D0-simply-connected `M` every loop has a verifiable contraction code,
-   so there is **no κ-stable defect memory** — no mandatory loop that cannot be
-   removed without external information.
-4. Suppose `M ≢_κ S^3`. Then a κ-stable invariant-defect `Def(M)` distinguishes
-   it from the sphere on infinitely many levels.
-5. Any such defect must be **either** an irremovable loop/cut (contradicting
-   D0-simple-connectivity) **or** "thin", appearing only on refinement — and
-   then its specification requires an external catalog ("*which* thin defect")
-   forbidden by M1.
-6. Both horns contradict. Hence no defect; `M ≡_κ S^3`. □
-
-Bridge [^b07-44]: the classical Poincaré conjecture is the
-packaging of an inverse-system limit. In D0 "smoothness" is replaced by
-κ-stability, and the statement becomes a strict distinguishability test rather
-than a smooth-topology claim. This terminus is the global companion of the
-local finite-geometry closures above: same M1 "no external catalog" forcing,
-applied to the whole inverse system instead of a single point-test.
-
-### 07.33.2 Forced terminus 2: minimal-plaquette mass-gap (finite spectral floor)
-
-The finite spectral-action ladder and the higher-curvature floor of the table
-above have a gauge-sector companion: on the same finite scenes the gauge
-Hamiltonian's excitation spectrum is forced to have a strictly positive floor.
-
-The **fact** of a finite gauge mass-gap is owned by the feedback sector, derived from the
-F_N feedback-return / commutator obstruction (BOOK_05 `GAUGE-BOUNDARY-LAW`:
-color confinement as the commutator obstruction preventing terminal stable poles
-for non-singlet states, a finite lower-bound target on `F_N`; cf. BOOK_04 CVFT
-gauge-boundary). That ownership is cited and **not** re-derived here. The §26
-*minimal-plaquette* forcing of the same floor extends
-the finite-spectral closure sequence directly and is given below.
-
-Objects (CORE reformulation of Yang–Mills, by distinguishability):
-
-- **Gauge** = local indistinguishability of an outgoing-edge permutation: if a
-  permutation does not change the distinguishing tests, the node carries a local
-  `S_N` symmetry.
-- **Gauge field** = holonomy labelling `q(γ)` on paths, with `q(ℓ) ≠ 1` on
-  closed contours `ℓ` as observable excitation memory.
-- **Energy/mass** = cycle cost `ΔS := S(γ) − S(γ_vac)`; step cost is fixed by the
-  corpus step-weights `W_ext = φ^-1`, `W_int = φ^-2`. Mass is the spectral/
-  frequency reading of the minimal closure statistics (κ-density of closures).
-
-**THE 07.33.2 (excitation-energy lower bound at fixed minimal cycle).** In D0 the
-minimal elementary cycle (plaquette) has nonzero constructive cost
-`ΔS_min > 0`, fixed by the corpus weights `W_ext = φ^-1`, `W_int = φ^-2`. Since
-the UV cutoff forbids the limit `ΔS_min → 0` (that would be an exogenous
-parametrization / hypercomputation), the excitation spectrum of the gauge
-Hamiltonian is bounded below at every level:
-```text
-E_1 − E_0  ≥  c · ΔS_min  > 0.
-```
-Hence the "gapless" continuum limit is a mathematical abstraction not realizable
-in the constructive D0 model.
-Status: **PROOF-TARGET (cert obligation open)** — statement about the
-regularized lattice theory at fixed UV cutoff, not the ZFC-form Clay statement;
-consistent with the existing F_N `GAUGE-BOUNDARY-LAW` lower-bound fact.
-
-Forcing (M1 + minimal loop) — [^b07-45]:
-
-1. An excitation with no loop is indistinguishable from vacuum: with no stable
-   closure `q(ℓ) ≠ 1` anywhere in the history there is no object memory, hence no
-   physically distinguishable excitation (CORE distinguishability criterion).
-2. At any level `k` the graph is finite, so the set of simple cycles is finite ⇒
-   there is a minimal cycle length `L_min(k)` among those giving `q(ℓ) ≠ 1`.
-3. κ-stability forbids "runaway" of the minimal cycle to ever-finer levels
-   without a fixable class: if `L_min(k) → ∞` or `ΔS → 0` only by refinement,
-   then specifying "*which* cycle is the excitation" needs exogenous
-   branch/precision indices ⇒ M1 violation.
-4. Each step cost is corpus-fixed (`W_ext = φ^-1`, `W_int = φ^-2`), so a minimal
-   nonzero cycle cost `ΔS_min` exists and is positive.
-5. Hence a minimal nonzero excitation frequency/mass exists:
-   `m_gap ∼ ΔS_min > 0`. □
-
-Bridge [^b07-46]: the classical "mass gap exists in 4D
-Yang–Mills" is the packaging of a transfer-operator/Hamiltonian spectral gap. In
-D0 the gap is unavoidable because "excitation" = "stable memory cycle" and a
-cycle has a minimal cost with no external tuning. This is the same M1 "no
-external catalog" forcing that closes 07.33.1, now read on the gauge spectrum:
-the minimal-plaquette floor `ΔS_min > 0` is the gauge-sector analogue of the
-higher-curvature floor closed at its Lean owner,
-and it underwrites — rather than competes with — the F_N
-`GAUGE-BOUNDARY-LAW` lower bound.
-
-Both termini share the closure shape of the local table: a finite-resource
-quantity (defect memory; cycle cost) cannot vanish or run away without an
-external catalog M1 forbids, so the limit object is forced (S^3) and the spectrum
-is forced gapped. The continuum GR / Clay readings remain bridge calibrations,
-not core smooth-manifold theorems.
-## 07.34 Cosmology boundary audit
-
-BOOK_07 does not compute Hubble, matter-density, survey-redshift-center or BAO-amplitude values as internal gravity constants. It supplies the finite geometry side of the bridge:
-
-```text
-line covariance
--> archive Laplacian / heat trace
--> finite spectral ladder
--> density-floor higher-curvature absolute bound
--> bridge/comparison protocol handoff to Book 08.
-```
-
-The status boundary is:
-
-| statement | status |
+| Claim | Evidence to read |
 |---|---|
-| finite heat-trace A0/A2 ladder | `CORE-CLOSED` |
-| higher traces have floor-bounded absolute control | `CORE-CLOSED` |
-| smooth Einstein-Hilbert language | `BRIDGE-CALIBRATION` |
-| survey likelihood and cosmological parameter comparison | `EMPIRICAL-PASSPORT` / `EXTERNAL-DATA-REQUIRED` |
+| `D0-METRO-002` | Book 03 and the calibration calculation for one action scale |
+| `D0-GRAV-002` | The numerical comparison at a prescribed depth in §07.7 |
+| `D0-COSMO-003` | The transfer model in Book 08 |
 
-Any text that treats a survey value as a BOOK_07 internal theorem violates the final bridge index.
+The [alias list](../02_REGISTRY/aliases.csv) also preserves the following historical references for searching older texts. They have no independent release status.
 
-
-## 07.35 Finite spin-2 derivation theorem
-
-Spin-2 is not a field tag. Poisson response plus a declared TT mode is not on its
-own a derivation; the finite statement is a quotient chain.  A weak-field metric
-response enters the GR bridge only after the following finite reduction has been
-supplied:
-
-```text
-finite symmetric weak-field mode h
--> finite longitudinal/gauge representative
--> finite scalar trace representative
--> quotient reconstruction certificate
--> conserved-stress annihilation of longitudinal direction
--> conserved-stress annihilation of trace direction
--> transverse-traceless representative h_TT.
-```
-
-The Lean owner supplies an explicit finite reduction object in place of the weak
-reading "there exists a TT-shaped mode".
-The derived owners are:
-
-```text
-D0.Geometry.finite_weak_field_quotient_yields_tt_representative
-D0.Geometry.finite_gauge_trace_quotient_closed
-D0.Geometry.finite_conserved_stress_spin2_coupling_closed
-D0.Geometry.finite_trace_mode_removed_from_spin2_carrier
-```
-
-The transverse-traceless projection is the concrete finite operator `PiTT4` on the finite weak-field quotient (`D0.Geometry.FiniteWeakFieldQuotient`; theorems `PiTT4_idempotent`, `PiTT4_is_tt`, `PiTT4_kills_trace`, `PiTT4_kills_gauge`; cert `vp_finite_spin2_wave_operator_concrete.py`): a Poisson response plus a declared TT mode was not yet a derivation, so the spin-2 carrier is fixed by the idempotent TT projector that annihilates the trace and gauge directions.
-
-Thus the active gravity chain is:
-
-```text
-archive variation
--> symmetric canonical stress representative
--> neutral-source Poisson response
--> finite weak-field gauge/trace quotient
--> conserved-stress elimination of non-TT directions
--> finite TT spin-2 representative
--> spectral A2 / Einstein--Hilbert bridge
--> SI calibration only after the internal dimensionless shape is fixed.
-```
-
-This is a theorem, not an analogy: Poisson response plus a declared TT mode would
-not on its own be a derivation of the spin-2 carrier, so the quotient chain
-forces the step to be a finite object with reconstruction and stress-annihilation
-fields.  Smooth GR remains a bridge reading, but the finite carrier entering that
-bridge is not a label or a primitive graviton import.
-
-### 07.35.1 Rejected readings
-
-The following readings are not valid D0 claims:
-
-```text
-Poisson equation alone => GR.
-A symmetric matrix alone => spin-2 carrier.
-Trace/scalar response can be promoted as the graviton carrier.
-Longitudinal/gauge response can couple to conserved stress as physical spin-2.
-Einstein--Hilbert action is a core smooth-manifold theorem without the spectral bridge.
-```
-
-BOOK_07 therefore has a sharper boundary: the finite theorem closes the D0
-carrier; the continuum Einstein language remains the declared smooth/spectral
-bridge.
-
-## 07.36 Tick-gauge compatibility of the gravity bridge
-
-The gravity bridge has an explicit tick-gauge prerequisite.  The weak-field spin-2 derivation closes the TT carrier; the tick/Lorentz layer closes the causal cone on which that carrier propagates.  The active finite owners are
-
-```text
-D0.Bridge.FiniteCausalTickSection
-D0.Bridge.FiniteLorentzTickGaugeClosure
-```
-
-with closure theorems
-
-```text
-finite_causal_tick_section_cone_speed_eq_one
-finite_lorentz_tick_gauge_cone_speed_closed
-finite_lorentz_tick_gauge_signature_closed
-finite_lorentz_tick_gauge_no_euclidean_export
-finite_lorentz_tick_gauge_no_split_export
-```
-
-Therefore the GR-facing bridge has two separate finite gates:
-
-```text
-finite weak-field quotient -> TT spin-2 representative
-finite tick/Lorentz closure -> one cone invariant and signature (1,3)
-```
-
-Only after both gates are closed may the smooth Einstein--Hilbert/Lorentz bridge be invoked.  A successful SI calibration of `c`, `G_N`, or macroscopic clock synchronization does not define the finite core and cannot alter the D0 cone invariant.
-
-## 07.37 Finite spin-2 dynamics closure
-
-The spin-2 layer closes the finite TT representative and a finite dynamics certificate over it.
-
-The owner is
-
-```text
-D0.Geometry.FiniteSpin2Dynamics
-```
-
-with theorems
-
-```text
-finite_spin2_dynamics_propagates_tt
-finite_spin2_dynamics_ghost_free
-finite_spin2_dynamics_two_polarizations
-finite_spin2_dynamics_closed
-```
-
-The active gravity chain is
-
-```text
-finite weak-field mode
--> gauge/trace quotient
--> TT representative
--> finite TT wave operator
--> propagation equation
--> conserved-stress coupling uniqueness
--> two-polarization readout
--> scalar/vector ghost exclusion
--> spectral A2 / EH bridge.
-```
-
-This does not claim that the smooth Einstein equations have been proved inside finite Lean.  It closes the finite carrier-plus-dynamics object required before the smooth GR bridge may be invoked.
-
-## 07.38 Concrete finite TT wave operator
-
-The TT projector is represented concretely, not by an abstract variable.  The concrete owner is
-
-```text
-D0.Geometry.FiniteSpin2WaveOperator
-```
-
-on the four-role terminal carrier with
-
-```text
-eta = diag(1,-1,-1,-1)
-k = (1,1,0,0)
-u = (1,0,0,0)
-```
-
-and the two explicit transverse polarizations `ePlus4` and `eCross4`.  The projector is
-
-```text
-PiTT4(h) =
-  <ePlus,h>/<ePlus,ePlus> ePlus
-+ <eCross,h>/<eCross,eCross> eCross
-```
-
-with `<A,B> = Tr(A eta B eta)`.  Lean proves that the projector is idempotent and TT, kills the trace and gauge directions, and that the wave operator preserves TT, has nonnegative energy, and couples only to the TT part of the stress.  The finite certificate checks the projector on all ten basis elements of `Sym(4)` and verifies rank 2.
-
-The D0 memory torus is a separate internal shell geometry used by the
-matter/flavour sectors.  It does not replace the terminal four-role TT
-projector, does not derive Einstein equations, and does not assign Newton's
-constant.  Spin-2 closure remains the finite TT projector, `WTT4` and conserved
-stress coupling.
-
-## 07.39 Spin-2 two-polarization arithmetic closure
-
-The finite dynamics certificate is accompanied by an arithmetic readout for
-the 4D Lorentz-facing spin-2 degree count.  The owner is
-
-```text
-D0.Geometry.FiniteSpin2DOF
-```
-
-with theorem owners
-
-```text
-massless_spin2_physical_dof_four_eq_two
-spin2_component_reduction_four_dimensional
-concrete_spin2_dynamics_two_polarizations_closed
-```
-
-The closure is deliberately finite:
-
-```text
-massless spin-2 physical dof in d dimensions = d(d-3)/2
-for d = 4, this is 2
-```
-
-and, equivalently for the finite component bookkeeping,
-
-```text
-10 symmetric rank-2 components - 8 gauge/constraint removals = 2 TT polarizations.
-```
-
-This separates "TT carrier exists" from "the
-Lorentz-facing spin-2 readout has the correct two physical polarizations".  The
-smooth Einstein equation remains a bridge after TT dynamics, tick-gauge closure,
-and spectral A2/EH proxy are all frozen.
-
-## 07.40 Entropic archive to macro Einstein interface
-
-D0 gravity is the finite archive macro-interface.  The continuum Einstein
-equation is not inserted as a primitive.  It is the macro class compatible with
-finite information conservation, symmetric stress readout, second-order finite
-readout, TT spin-2 coupling and higher-curvature suppression.
-
-The final gravity chain is:
-
-```text
-07.1 Archive variation and finite stress
-07.2 Graph Laplacian and heat trace
-07.3 Boundary capacity as finite holographic area
-
-Finite min-cut entropy (terminal-normalized cut capacity / 4) extends the boundary-capacity witness for holographic entanglement.
-07.4 Entropic surface tension
-07.5 Conservation of archive flux
-07.6 Symmetric stress representative
-07.7 Terminal 4-role Lorentz/tick carrier
-07.8 Explicit TT projector Pi_TT
-07.9 Finite wave operator W_TT
-07.10 Gauge/trace ghost annihilation
-07.11 TT stress coupling
-07.12 Higher-curvature finite cut
-07.13 Spectral A2 / Einstein-Hilbert bridge
-07.14 Macro Einstein interface theorem
-```
-
-The finite Lean owner carries the graph Laplacian,
-boundary cut capacity, archive flux conservation and nonnegative entropic
-surface tension.  The macro Lean owner packages a
-finite witness for the traced-out complement conservation theorem, the explicit
-`PiTT4/WTT4` carrier, higher-curvature terms below the finite readout cut, and
-the spectral A2-is-EH-proxy theorem.
-
-The active/archive split is not an extra matter component: active contraction and archive expansion are eigen-branches of one toral automorphism, and the determinant invariant gives exact phase-volume balance before the macro gravity interface is read.
-
-**The `A/4` coefficient: a Four-Color forcing attempt, with the honest gap named.** A proposed route reads the horizon capacity `C_∂ = A/4` off the Four-Color theorem (4 horizon colors = 4 roles). The forcing attempt (claim `D0-FOURCOLOR-HORIZON-CAPACITY-001`, cert `vp_fourcolor_horizon_capacity.py`) checks a separately constructed `K_4` with `\chi(K_4)=4` and the equality `=` between that color count and the 4 `ABCD` roles. The Four-Color theorem caps a planar map at 4. On the scene itself three colors suffice; §07.21.4C records the audited boundary and excludes the independent four-color forcing. But the **"1/4" is not derived**: the chromatic number `4` and the Bekenstein coefficient `1/4` are different objects (4 colors carry `\log_2 4 = 2` bits, neither `1/4` nor the `A/4` coefficient). So `C_∂ = A/4` is **not** declared from chromatics; the coefficient `1/4` stays a named gap whose owner is the Bekenstein/Jacobson thermodynamic route (§07.51.3), not the colouring. The constructed four-color example supplies a control; the scene does not independently fix the role count through chromatics.
-
-## 07.41 Trace-Heat-Capacity Gravity
-
-Trace-Heat-Capacity Gravity refines the finite gravity entry point:
-
-```text
-Toral automorphism
--> Lucas trace levels
--> heat moments of T^2
--> Lefschetz scene counts
--> boundary capacity
--> black-hole capacity saturation
--> finite gravity witness
--> Einstein macro-interface.
-```
-
-The local black-hole reading is local information-capacity saturation, not a
-core singularity.  For a finite graph region `S`, the admissible finite rule is:
-
-```text
-I(S,s) = Tr_S(exp(-s Delta_G))
-C(boundary S) = BoundaryCutWeight(S)/4
-horizon condition: I(S,s)=C(boundary S)
-saturation condition: I(S,s)>=C(boundary S)
-```
-
-When saturation holds, extra local information must be boundary-encoded.  The
-factor `A/4` is read as ABCD boundary capacity: four terminal detector roles
-count boundary distinguishability in quarter-cut units.  The macro Einstein
-interface remains the downstream bridge after this finite heat/capacity witness.
-
-Higher-curvature terms are not forbidden metaphysically. They are below finite
-D0 readout threshold in the macro interface and therefore cannot act as leading
-gravity law.
-
-The compact statement is:
-
-```text
-D0 gravity is the finite archive macro-interface.
-At the finite level: graph Laplacian controls information diffusion; boundary
-cut capacity is holographic area; entropic surface tension is nonnegative;
-archive flux is conserved; stress readout is symmetric; TT projector and W_TT
-give the finite spin-2 carrier.
-At the macro level: any compatible gravity interface must be symmetric,
-divergence-free, second-order under finite readout, and compatible with TT
-stress coupling.
-Therefore the Einstein-Hilbert / Einstein tensor class is the macro-interface (finite A2 variation + Bianchi selects the class; this is closed finite-response status, not bridge calibration).
-```
-
-**[Iter27 — the finite A2 Einstein sector carries TWO exact tensors, joined by one identity (`D0-SPECTRAL-EINSTEIN-001` CORE_BRIDGE_SPLIT + `D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001`; cert `einstein_field_eq_check.py`, exact ℚ, post-skeptic).** The a2 metric response `G_A2 = ∂S_A2/∂h = 4h_ij/(ρ_iρ_j)` is symmetric but NOT archiveDivergence-free: `(div G_A2)_j = 4·deg_M(j)` — on the frozen scene `4·deg(j) = {96,88,80}` — the NO-GO row. The conserved object is `G = 2L` (einsteinResponse, Laplacian-Bianchi) — the LEAN_PROVED row. These are two halves of ONE exact identity: with `M_ij = h_ij/(ρ_iρ_j)`, `D_M` its degree diagonal, `L_M = D_M − M`,
-
-```math
-G_{A2} \;=\; 4D_M \;-\; 4L_M \;=\; 4D_M \;-\; 2\,\mathrm{einsteinResponse}(L_M),
-\qquad \mathrm{div}\,(G_{A2} - 4D_M) \;=\; 0 \ \text{identically},
-```
-
-with `X = 4D_M` the unique diagonal completion — the same Laplacianization move this book already uses for matter conservation (the HODGE-LINKS block below), instantiated at the a2 response. The divergence failure is therefore not a defect of the finite theory: it is the exact statement that the a2 response couples to the frozen vertex-capacity measure. In the conformal variable the coupling law is UNIVERSAL: `div(h⊙G_A2)_j = −2ρ_j ∂S_A2/∂ρ_j` for all (h,ρ); on the scene (Boolean h) it reads `(div G_A2)_j = −2ρ_j ∂S_A2/∂ρ_j`, and globally `⟨h,∂S/∂h⟩ + ⟨ρ,∂S/∂ρ⟩ = 0`. On the scene the source is gravity-natively typed: `(div G_A2)_j = 4·BoundaryCutWeight({j}) = 16·C(∂{j})` with the §07.41 boundary capacity `C = BoundaryCutWeight/4` — a boundary-cut / holographic-area density. **Candidate reading (not a theorem):** this is a sourced divergence law — the finite analogue not of Einstein's `G = κT` (where `div G = 0` identically) but of the Noether statement that response-conservation fails exactly by the coupling to a non-dynamical background. Honest scope: the source is boundary-cut/capacity-typed, NOT "matter/energy density" (matter is edge-stress; the vertex stratum is gravity-typed in THE 02.19B; edge-capacity's force-typing is EM), NOT pressure (`P_fb` typing bar), NOT a Poisson source (non-neutral, `Σ = 8|E| = 2872`, while §07.32 requires neutrality). The EXACT-MISSING of the earlier split — a conserved Ĝ reducing to `G_A2` in a flat/decoupling limit — is CLOSED for ALL correction shapes by the flat-limit separation `||T − G_A2||_max ≥ 32/11` for every archiveDivergence-free `T` on the frozen scene: either the capacity diagonal is accepted as physical (this identity) or the carrier/divergence must change (BRIDGE-B/C, unchanged, jointly open with `D0-HODGE-LINKS-001`). Two true items from the superseded Iter26 block carry over unchanged: for the weighted `a₂` at the Perron measure the conservation holds in the `√ρ`-weighted sense (the conformal Laplacian `W_ρ L W_ρ` annihilates `√ρ`), a genuine but distinct divergence operator; and the scene response spectrum of `G = 2L` is `2·{0,20,22,24,33} = {0,40,44,48,66}`.
-
-**[Iter27-CAP — capacity clause (candidate reading layer; `W2_QUANTITY_IDENT_MEMO.md` CAP clause + registry rows 460-469 and 383).** The A2 divergence source above is one face of a single scene capacity quantity: `(div G_A2)_j = 4·deg(j) = 4·BoundaryCutWeight({j}) = 16·C(∂{j})` is the PER-VERTEX face of `C_total = Σ_v deg(v) = 2|E| = Tr L = #(directed edges) = 718`, whose other computed faces are the R2 forbidden-rescale normalization (`deg_z/C_total = {12/359,11/359,10/359}`, Σ = 1), the R3/REHEATING density `718/33` (mean degree = mean Laplacian eigenvalue), and the E2 backtracking gap (`15708 − 14990 = 718`, bijection (a,b,a) ↔ directed edges) — a five-face roster (handshake / spectral / carrier-dimension / combinatorial / density) of ONE count. REQUIRED clause (carried verbatim from the memo's skeptic): **the identity is structural while the VALUE 718 is scene-specific** — `gap = 2|E|` and `Tr L = Σ deg` hold on any finite graph (checked on 4 unrelated control graphs; the mutation K(9,11,15) moves all faces together), so the scene content is only the identification of the obstruction constants as capacity faces, never the identities themselves.]
-
-**[Iter28 — cross-sector edge invariant (`D0-EDGE-INVARIANT-CROSS-SECTOR-001`, cert `vp_edge_invariant_cross_sector.py`).** The companion cross-SECTOR statement to the capacity roster above: the edge count `359 = e₂(9,11,13) = |E|` (origin owner `D0-SCENE-001`) is the same owned object consumed by five registered chains — the discrete EH action proxy (`D0-SCENE-SPECTRAL-ACTION-001`), the `α_top⁻¹ = 359φ⁻² − φ⁻⁵` numerator (`D0-EDGE-ALPHA-001`), the rank-3 cubic coefficient `λ³ − 359λ − 2574` (`D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`), the Yukawa non-degeneracy face of the same cubic (`D0-YUKAWA-COMMUTANT-SPECTRUM-001`), and the S_DE window product `λ_cλ_r = 359/160` (`D0-SCENE-ACTIVE-EIGENVALUES-001`). Grade is COR in the `D0-XI5-CROSS-SECTOR-001` sense — a correlation of consumers of one invariant, no intertwiner (the ceiling is owned twice: the Bezout certificate `39590739579959` of `D0-SDE-CUBIC-SPECTRAL-DISJOINTNESS-001`, and "no trace/det coincidence is an intertwiner"). The same REQUIRED clause applies verbatim: the identities are structural, the value `359` is scene-specific (mutation `K(9,11,15)` moves every structural face to `399` together; the α face has no rival-scene analogue and is scope-exempt). The consumer list is not claimed exhaustive.]
-
-**[Iter26 — the matter↔TT-gravity shared-carrier linkage is a certified NO-GO, with a positive partial (`D0-HODGE-LINKS-001`, cert `vp_hodge_links_carrier_nogo.py`).** The companion question — whether matter (edge-stress) *and* the TT-graviton polarizations sit on ONE shared finite carrier — resolves as an obstruction, once the positive leg is separated out. **Positive partial** (the Laplacian-Bianchi leg of `D0-SPECTRAL-EINSTEIN-001`, CORE_BRIDGE_SPLIT): matter and the Einstein response *do* share the vertex carrier `ℝ`-`Matrix N N`, since every symmetric edge-stress `E` has a unique archiveDivergence-free completion `M = E − diag(rowsum E)` (its Laplacianization), so matter conservation is exactly discrete transversality. **The obstruction** (exact): the two physical transverse-traceless graviton polarizations are *not* carried by the vertex response. On the `N = 33` vertices the transverse-traceless symmetric space is `527`-dimensional (nonempty), yet `G = 2L` is *100% trace-mode* — it is transverse (row sums `0`) but `Tr(G) = 4|E| = 1436 ≠ 0`, and its TT-projection `G_TT = G − (Tr G/Tr L)·L = 0` *exactly* (because `G = 2L`). So the natural bridge object carries no TT content on the vertex side; the two tangent-indexed polarizations live on the `Fin 4` carrier, and the vertex→tangent map is the external smooth-limit (Connes/Rieffel) bridge, not an internal cochain Hodge map. The `ℝ/ℚ` carrier mismatch the architecture audit flagged is therefore *structural* (a 33-vertex trace response vs a 4-tangent TT sector), not a Lean type nuisance. A control confirms the vanishing is specific to the trace-mode `G`: a generic archiveDivergence-free symmetric matrix (the matter completion `M`) *does* have a nonzero TT part. Honest scope: the smooth-limit tangent bridge is not claimed impossible — it is exactly the external `D0-SMOOTH-MANIFOLD-PASSPORT`.
-
-## 07.49 Critical-collapse discrete self-similar log-time lattice and spacetime-crystal horizon
-
-PRL 2026 (arXiv:2601.14358) constructs closed analytic large-D discretely self-similar solutions of the Einstein–massless-Klein–Gordon critical-collapse system.
-
-D0 reads this as a gravity-side closure of the finite horizon transition: black-hole birth passes through a discrete log-scale discrete self-similar log-time lattice.
-
-The self-similar horizon (SSH) is the null boundary where the echo-lattice vector becomes lightlike. In D0 this is the capacity-null boundary of the terminal horizon readout.
-
-D0 chain (dynamic birth, not static saturation):
-
-```text
-trace-heat gravity
-> capacity density growth
-> critical echo-lattice phase
-> self-similar null horizon
-> terminal boundary of traced-out complement
-> black-hole saturation
-```
-
-Typed owners:
-- `D0.Gravity.CriticalCollapseDSS`
-- `D0.Gravity.EchoCapacityHorizon`
-
-Theorem block:
-- D0-GRAV-DSS-001 Critical Collapse Echo-Lattice Closure
-- D0-GRAV-DSS-002 Self-similar horizon is capacity-null boundary
-- D0-GRAV-DSS-003 Echo admissibility constraint (NLO/convexity/SSH filtering)
-- D0-GRAV-DSS-004 Spacetime Crystal Bridge
-- D0-GRAV-DSS-NOGO-001 Smooth Monotone Collapse Failure
-
-The echo-lattice reading is an *interpretive cross-reference* to the external GR result (arXiv:2601.14358), recorded via a citation manifest -- not a D0 numeric prediction or a data confrontation. The result is CITED, not independently re-derived or hash-pinned.
-
-The external analytic certificate owns the GR construction (closed DSS family + NLO filtering). D0 owns the finite log-time readout / capacity / admissibility interpretation.
-
-Black-hole formation is a critical finite-readout phase transition through a spacetime-crystal echo horizon, not a purely smooth density-threshold singularity (while higher-curvature corrections are finite-cut suppressed).
-
-## 07.50 Finite horizon capacity and A/4 witness
-
-Finite boundary shell ∂R reaches capacity saturation σ(R) = 1.
-Cost of external active extension → ∞.
-Terminal archive quotient Y : H_R > H_N makes active information inaccessible, **not deleted**.
-ABCD terminal alphabet supplies the factor of 4:
-
-N_∂ = A / a_0 ,   S_∂^{D0} = N_∂ / 4 .
-
-This is derived from four terminal readout roles per saturated boundary cell (not imported Bekenstein-Hawking normalization).
-Negative controls (A/2, A/8, volume entropy, singularity-as-deletion) are rejected.
-
-Typed owners:
-- D0.Gravity.FiniteHorizonCapacity
-- D0.Gravity.BlackHoleA4EntropyWitness
-
-The A/4 witness is backed by a finite certificate and an external passport.
-
-Cross-book:
-- BOOK_06: saturation as runtime halt / active-archive quotient.
-- BOOK_05: D0-BH-CAP-NOGO-001 (singularity-as-information-deletion rejected).
-- BOOK_08: PBH formation must combine DSS echo-lattice birth + this finite A/4 capacity witness.
-
-**Finite-rank Page curve and information unitarity (`D0-PAGE-CURVE-FINITE-RANK-OWNER-001`).** The static `A/4` capacity witness extends to a dynamic, continuum-free Page curve. With a finite split `H = H_active ⊕ H_env` (ranks `n_A`, `n_E`, total `D = n_A + n_E`), the active-sector entropy is bounded by the finite-rank Page quantity `S_page = min(n_A, n_E)/D`: it is `0 ≤ S_page ≤ 1`, vanishes for a pure state (`n_E = 0`), and reaches its symmetric maximum `1/2` at the Page turn `n_A = n_E`, rising then falling (Lean `D0.Gravity.PageCurveFiniteRankOwner.page_curve_finite_rank_owner`, cert `vp_page_curve_finite_rank_owner.py`). A global unitary conserves the total rank (`D = n_A + n_E` invariant), so information is transferred, never deleted (`D0-BLACK-HOLE-INFORMATION-UNITARITY-OWNER-001`, `information_unitarity_owner`, cert `vp_black_hole_information_unitarity_owner.py`). The finite radiation channel is the active↔archive Feshbach coupling block `B` (`B ≠ 0`, norm-bounded; `D0-HORIZON-FESHBACH-RADIATION-OWNER-001`, cert `vp_horizon_feshbach_radiation_owner.py`). **Honest residuals:** the analytic von Neumann entropy `S(ρ) = −Tr(ρ log ρ)`, the Hawking emission SPECTRUM / temperature `T = κ/2π` (`ASSUMP-HAWKING-SPECTRUM`), and the island formula stay EXTERNAL (continuum QFT); only the finite-rank bound and the rank-conservation mechanism are owned. No black-hole datum enters; the dimensionful Bekenstein `S = A/4` stays the owner-edge.
-
-**Deep-stitch closure (Iteration 22): the Page turning point peaks at half-rank.** For a finite bipartition of a `D`-dimensional retained space the support rank is `rankSupport(D,a)=min(a,D−a)`, which is maximal at `a=D/2` with value `D/2` — the turning point is exactly where the two boundary blocks have equal rank (`rank P = rank Q`). This deepens the finite-rank Page-curve owner `D0-PAGE-CURVE-FINITE-RANK-OWNER-001`; the analytic von Neumann entropy stays external. Owner: `D0-PAGE-TURNING-POINT-RANK-THEOREM-001` (CERT-CLOSED), Lean `D0.Gravity.PageTurningPointRank`, cert `vp_page_turning_point_rank.py` (controls reject argmax-at-0, value>D/2, asymmetric max).
-## 07.42 Phason/phonon split and dark metric response
-
-The finite quasicrystal operator layer separates active visible strain from
-archive phason strain.  Gravity sees both phonon and phason strain energy; EM
-sees only active visible window; archive phason strain is a dark metric source.
-
-The Lean owner carries:
-
-```text
-archive_phason_strain_is_dark_to_em
-archive_phason_strain_can_source_metric_response
-archive_phason_strain_em_dark_metric_visible
-```
-
-The finite certificate checks PSD archive strain
-energy, zero EM archive coupling, positive heat/metric increment, and a
-nonzero finite phason gradient sourced by a cluster.
-
-## 07.47 Noncommutative solenoid gravity
-
-The finite TT operator W_TT is the two-polarization sector of the D0 solenoid spectral geometry. The smooth Einstein interface is the macro shadow of heat-trace covariance over this noncommutative solenoid approximant.
-
-### Why the solenoid geometry is noncommutative: the address-order forcing [J,Y]
-
-The noncommutativity is not decorative — it is forced at the level of how a finite observer assembles a scene at all. Two operators act on the solenoid address book [^b07-47]:
-
-- **Y (fold / compactify)** — the shell-convolution operator that folds the outer scene into the effective 4D representation, `Y: 12D -> 4D (+6 bit)`; the `+6 bit` is the binary cascade `2^6 = 64` read as the degree-of-freedom difference between shell and observed projection, not new physics [^b07-48]. Y is what fixes the boundary structure.
-- **J (localize)** — pins a defect to an address.
-
-The forcing claim: these do not commute, `[J,Y] != 0`, and the order is a physical selection rather than a bookkeeping convention.
-
-- **Fold-then-localize (Y first, then J):** the defect is pinned *inside an already-given boundary structure*. The observer recovers reproducible "objects" — the localization inherits a context to be reproducible against.
-- **Localize-then-fold (J first, then Y):** the defect is pinned *out of context* of any boundary, and the subsequent fold smears that context-free localization into a noise result.
-
-So one operator order produces records that survive re-distinguishing and the reverse order produces noise. Under M1 (no external catalog to stabilize a context-free localization), only the reproducible order is admissible. Status: FORCED [^b07-49]. This is the book's natural home for the argument: it is the noncommutative-geometry locus where non-commuting structure on the solenoid spectral geometry already lives, and it is distinct from the torus-shell / CKM noncommutativity carried elsewhere (BOOK_01 §1305; BOOK_04 §04.4.4 own those) — here the non-commutation is the compactify-vs-localize order itself.
-
-**Arrow of time as a corollary, not a postulate.** D0 does not insert a time arrow phenomenologically. The only reproducible scene-assembly procedure is the fold-then-localize order; the reverse collapses to noise. The directionality of "assemble an observable scene" is therefore a consequence of M1 acting through `[J,Y] != 0`, not an extra ingredient. Status: FORCED-COROLLARY [^b07-50].
-
-The macro Einstein interface inherits this: W_TT, the two-polarization spin-2 sector, is read off the *folded* boundary structure, so the spin-2 carrier already presupposes the reproducible Y-then-J order. The noncommutative solenoid is the carrier of that order, not a free choice of presentation.
-
-The Lean owners establish that the hull admits a noncommutative solenoid model and that the finite spin-2 operator is the TT sector of the solenoid spectral geometry, compatible with `WTT4`; this is confirmed by the finite verification certificate.
-## 07.48 LIGO BBH mass-defect passport
-
-$$\eta = \frac{M_1 M_2}{(M_1 + M_2)^2}$$
-
-$$\Xi_{D0} = \eta \left[ \frac{3}{8} + \varphi^{-1}(4\eta - 1) + \frac{\chi_{eff}}{8} + \frac{\chi_{eff}^2}{3} \right]$$
-
-$$\frac{\Delta M}{M_{raw}} = 1 - \sqrt{1 - \Xi_{D0}}$$
-
-- **Status**: `EMPIRICAL-PASSPORT`.
-- **Role in the chain**: LIGO compares the frozen horizon-capacity formula. LIGO does not choose the coefficients.
-
-Passport inputs:
-
-```text
-M1, M2, chi_eff
-```
-
-Frozen D0 object:
-
-```text
-eta -> Xi_D0 -> Delta M / M_raw
-```
-
-Forbidden operations:
-
-```text
-retune 3/8;
-retune phi^{-1};
-choose a spin polynomial after seeing the event;
-import a GR fitting coefficient into the D0 core.
-```
-
-Passport output:
-
-```text
-mass-defect fraction compared to the external LIGO event reconstruction.
-```
-
-The current-catalog comparison uses the pinned GWOSC/GWTC JSON table. The frozen D0 mass-defect formula is evaluated on complete BBH rows and compared against the mean-loss baseline; the LIGO passport records the exact events, RMSE, and negative-control numbers.
-
-Events with neutron-star/mass-gap components or negative catalog mass defect are kept in the anomalies manifest, not used to retune the BBH horizon-capacity formula.
-
-The finite D0 horizon-capacity mass-defect operator is the primary domain statement. External numerical comparison remains a passport protocol.
-
-## 07.CVFT.Horizon emission as conjugate archive leakage
-
-At boundary-capacity saturation the emission channel is the conjugate feedback operator
-\[
-F_Q^{emit}(R)=Q_RU_R^\dagger P_RU_RQ_R.
-\]
-For a boundary mode \(\psi_{\ell,\omega}\), the greybody candidate is the finite expectation value
-\[
-\Gamma_\ell(\omega)=
-\langle\psi_{\ell,\omega},F_Q^{emit}(R)\psi_{\ell,\omega}\rangle.
-\]
-Horizon emission is archive-to-retained boundary leakage under capacity saturation. Thermal continuum descriptions are downstream passports of this finite operator law.
-
-**[Iter26 — the gauge-boundary commutator obstruction is now an internally-owned finite theorem (`D0-CVFT-F6`, CORE_BRIDGE_SPLIT, Lean `D0.VNext2.GaugeBoundaryCommutator`, certs `vp_gauge_boundary_commutator_obstruction.py;vp_gauge_boundary_commutator_theorem.py`).** The leakage/mass-gap *language* above rests on an exact operator identity: for any Hermitian generator \(g\) and orthogonal projection \(P\) (with \(Q = I-P\)),
-\[
-\lVert [P,g] \rVert_F^2 \;=\; 2\,\lVert Q g P \rVert_F^2 .
-\]
-Its algebraic core — Lean-verified for *any* \(P\) — is that the commutator carries no diagonal blocks, \([P,g] = PgQ - QgP\), so a **zone-preserving** generator (block-diagonal w.r.t. the retained/archive split, \(PgQ = QgP = 0\)) has \([P,g]=0\) and *zero* leakage, while a generator with even a single unit boundary-crossing (“colored”) coupling has \(\lVert QgP\rVert_F^2 \ge 1\) and hence a **hard quantized floor** \(\lVert [P,g]\rVert_F^2 \ge 2\). On the scene split (retained bulk = zones 1,2 = 20 vertices; archive/boundary = zone 3 = 13; \(V=33\)) this makes the finite Yang–Mills mass-gap-*language* obstruction an exact identity plus a quantized lower bound, not a hand-picked toy. **Status split:** the finite-scene commutator obstruction is now CORE (cert + Lean); the *continuum* Millennium Yang–Mills mass gap stays an external bridge — no continuum QFT is imported.
-
-## 07.43 Measurement-Horizon Equivalence
-
-A finite measurement seam is the support of a nonzero retained-to-archive transition:
-
-\[
-\mathcal S_N=\operatorname{supp}(Q_NU_NP_N).
-\]
-
-If \(Q_NU_NP_N\ne0\), some phase information is inaccessible to the retained sector and has crossed a local archive boundary. A macroscopic black-hole horizon is the capacity-saturated aggregate of such seams:
-
-\[
-\sigma(R)\to1,
-\qquad
-\operatorname{Cost}_R(\partial)\to\infty.
-\]
-
-Information is transferred into the archive complement, not deleted.
-
-## 07.44 Unified Horizon Seam
-
-The global complement \(Q_N=I-P_N\) defines a single archive interface. Local horizons are punctures of that interface:
-
-\[
-\partial(P,Q)=\bigcup_i\partial_i(P,Q).
-\]
-
-Rank localization supplies support; terminal capacity counting supplies the \(A/4\) normalization.
-
-## 07.45 Optical Jet Backreaction
-
-The conjugate archive-to-active emission operator is
-
-\[
-F_Q^{emit}=QU^\dagger PUQ=(PUQ)^\dagger(PUQ).
-\]
-
-At capacity saturation, archive pressure can discharge through this positive operator. With axial projector \(\Pi_{axis}\), the finite jet observable is
-
-\[
-J_{axis}=\operatorname{Tr}(\Pi_{axis}F_Q^{emit}).
-\]
-
-D0 defines relativistic jets internally as optical backreaction of a saturated horizon seam, collimated along the finite causal axis. Archive saturation corresponds to \(\mu\to1\) in informational mechanics.
-
-----
-
-## D0_v16 Dusty-plasma channel-clearing bridge
-
-**Publication note on bridge material.** This section is a laboratory analogue/passport seed. It does not identify the experiment with astrophysical gravity; it records a channel-clearing and active-medium bridge that can be tested independently.
-
-
-Status: `LAB-BRIDGE / TABLETOP-PASSPORT-SEED`.
-
-Electron-beam dusty-plasma experiments provide a macroscopic laboratory bridge for D0 horizon/channel-clearing grammar. In the bridge dictionary, the electron beam is a directed readout puncture, dust grains are archive-capacity sinks, dust-free zones are channel-clearing events, and dust fly-out is a saturated-ejection analogue.
-
-The useful horizon lesson is the sign switch: the periphery of a beam-plasma cloud can attract ordered dust structures, while the core can repel or clear grains. In D0 language this is a seam analogue: peripheral capture and core clearing are distinct finite regimes of the same active/archive interaction.
-
-This paragraph is not a claim that electron-beam dust fly-out is literally an astrophysical black-hole jet. It is a typed bridge: the laboratory system supplies an experimentally accessible force-balance analogue for channel clearing and archive ejection. The core D0 horizon operators remain finite-algebraic objects; external dusty-plasma behavior is used only as a tabletop passport seed.
-## 07.51 Horizonless arrest and the causal compactness ceiling
-
-The horizon-as-seam picture of §07.43–§07.50 is a *static* statement: a black-hole horizon is a capacity-saturated aggregate, `σ(R) → 1`, `Cost → ∞`. §07.49 gave the *birth* of such a horizon by discrete self-similar collapse. What was missing is the **complementary dynamics** — the case where collapse is *arrested* and the seam stays open, never reaching saturation. An external result supplies exactly this counterpart, and reading it through the finite triple yields a sharp, falsifiable compactness ceiling.
-
-### 07.51.1 Arrested collapse forms a horizonless seam (bridge)
-
-The external anchor is the horizonless gravastar of Jampolski–Rezzolla (Phys. Rev. D **113**, L121502, 2026): a de Sitter core halts Oppenheimer–Snyder collapse *before* a horizon forms, leaving a compact object with no event horizon [^b07-51]. In the D0 reading the configuration is three regions — an interior de Sitter core `f_in(r) = 1 − (r/L)²`, a thin matching shell, and an exterior Schwarzschild region `f_out(r) = 1 − 2M/r` — joined by an Israel junction. A positive-energy shell requires `f_in(R) > f_out(R)`, and the object is horizonless on *both* sides precisely when
-
-```math
-2M < R < L,
-```
-
-so the exterior has no Schwarzschild horizon and the interior no de Sitter horizon. The collapse turns around; the measurement seam closes **without** the runaway saturation `σ(R) → 1` that a true horizon demands. This is the formation dynamics the seam picture lacked.
-
-This step is a **bridge**: the general-relativistic arrest and junction construction are owned by the external result; D0 contributes only the finite-seam reading and the compactness at which the seam closes. It is not derived from M1 and is not a core claim.
-
-### 07.51.2 The causal compactness ceiling `C_max = 3/8` (a named-gap lemma)
-
-The compactness at which the seam closes is not free. Treat the photon orbit that just grazes the seam (`χ₂ = θ⋆`), the junction closure relating compactness to the interior opening angle (`2C = sin²χ₂`), and the holonomy/return condition of the seam cycle (`cos θ⋆ = 4C − 1`). Eliminating the two angles gives a single master equation [^b07-52]:
-
-```math
-2C = 1 - (4C-1)^2 \;\Longleftrightarrow\; -2C\,(8C-3) = 0 \;\Longrightarrow\; C \in \{0,\ 3/8\}.
-```
-
-Discarding the trivial root, the maximal causal compactness is `C_max = 3/8 = 0.375`. It sits strictly between the photon sphere `1/3` and the Buchdahl bound `4/9`, and strictly below the black-hole value `1/2` — a specific horizonless prediction, not a tuned number. Structurally it reads as
-
-```math
-C_{\max} = \frac{\mathrm{rank}}{|\Omega_8|} = \frac{3}{8},
-```
-
-with `rank = 3` the spatial-transport rank of the scene adjacency (owned by the signature split) and `|Ω₈| = 2³ = 8` the role-orientation octet.
-
-The algebra of `3/8` is exact. Its *identification* with `rank/|Ω₈|` rests on one postulated bridge — that rank-3 transport is the causal light-cone on the 3-sphere seam — which is **not** forced from M1. Accordingly the result is a **lemma with a single named gap**, not a theorem: the master equation is closed, the structural reading is the open obligation.
-
-### 07.51.3 The causal partition and its identification bridge
-
-The identification of the three rank-3 transport modes with spatial light-cone directions and the Pisot modular flow with a time direction is a named bridge in claim `D0-RANK3-CAUSAL-CONE-FORCING-001` (`CORE_BRIDGE_SPLIT`). Lean `D0.Synthesis.RankCausalConeForcing` and cert `vp_rank3_causal_cone_forcing.py` establish the displayed finite arithmetic on a predefined form. The historical counting argument uses these separate facts:
-
-- The three rank-3 modes are **reversible**: the depressed cubic `λ³ − 359λ − 2574` has discriminant `−4(−359)³ − 27(−2574)² = 6\,185\,264 > 0`, so its three roots are *real* and distinct — the spatial modes carry no arrow.
-- The single Pisot modular flow is **irreversible**: exactly one direction with `|ψ| < 1` (the time arrow; "arrow = Pisot contraction" is already **FORCED**, BOOK_06 §06.30a).
-- A Lorentzian `(3,1)` form has exactly **one** timelike axis and **three** spacelike. These counts match one arrow ↔ one timelike and three reversible ↔ three spacelike directions. The count by itself does not provide an intertwining map from those finite modes to the axes of the form, or exclude a Euclidean `(4,0)` physical realization.
-
-The identification `rank-3 = the three spatial/causal directions of the cone` is a physical bridge. The dimensionless ratio `C_max = rank/|Ω₈| = 3/8` retains its THE classification on the declared finite inputs, separate from its identification with a causal compactness bound. A smooth Lorentzian metric `g_{μν}` and its physical realization require the stated continuum and transport conditions; the cited edge `ASSUMP-CONNES-RECONSTRUCTION` (`D0.Bridge.ConnesReconstructionBridge`) is conditional on its own hypotheses. The predefined signature and null vector do not by themselves select that physical metric or cone speed.
-
-The registry records `D0-RANK3-METRIC-TRANSPORT-001` as `CORE-FORMALIZED`. The named Lean theorem `D0.VNext2.Rank3MetricSignature.signature_one_plus_two_minus` packages positivity, vanishing and nonvanishing of defined integer coefficients; `D0.VNext2.Rank3MetricSignature.equal_zone_discriminant_zero` is a polynomial identity. Neither statement constructs a metric or identifies its null cone with a physical causal cone.
-
-**The spatial transport form and its proposed anisotropy (`D0-RANK3-METRIC-TRANSPORT-001`).** The finite rank-3 transport object is the equitable-quotient matrix of `K(9,11,13)`, `B = [[0,11,13],[9,0,13],[9,11,0]]`, with characteristic polynomial `λ³ − 359λ − 2574` — **both** non-leading coefficients forced scene invariants: `359 = |E|` (the sum of pairwise zone products `n₁n₂+n₁n₃+n₂n₃ = (N²−Σnᵢ²)/2` *is* the edge count) and `2574 = 2·n₁n₂n₃ = 2∏` (the zero-diagonal quotient determinant), so the cubic is exactly `λ³ − |E|·λ − 2∏(zones)` with zero free integers (`D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`, Lean `D0.VNext2.Rank3CubicSymmetricFunctions`, cert `vp_rank3_cubic_symmetric_functions.py`): eigenvalues `≈ {−12.08, −9.76, +21.84}` — a `(1+,2−)` sign pattern. Treating the null set `{x : Q(x)=0}` as a physical light cone additionally requires a defined quadratic form and a physical identification (cert `vp_rank3_metric_transport.py`). Because the zones `9 ≠ 11 ≠ 13` are unequal, the two negative eigenvalues **split** (`−12.08 ≠ −9.76`): the spatial transport metric is **anisotropic at the carrier level**, becoming isotropic only in the equal-zone limit `(n,n,n)` (spectrum `{2n,−n,−n}`). A Planck-level anisotropy is a proposed physical falsifier only after the finite form is connected to a physical metric. The Lean module (`D0.VNext2.Rank3MetricSignature`, rc=0) checks arithmetic used by the signature and anisotropy argument: the symmetric functions `e₁=0, e₃=+2574>0` force the `(1+,2−)` split (a positive product of three reals with zero sum is one-positive-two-negative), and `equal_zone_discriminant_zero` proves — as a polynomial identity in `n` — that the equal-zone discriminant `−4p³−27q²` vanishes identically, the stronger reading “anisotropy ⇔ nonzero discriminant ⇔ unequal zones” is not the statement of the named Lean theorem. Its actual conclusion is the nonzero scene discriminant and an equal-zone zero-discriminant identity. Honest scope: the finite matrix data do **not** fix the overall cone-speed / dimensionful unit (still the `c=1`/Connes question), and they are distinct from the predefined `(3,1)` form above. A physical metric and null cone require the named bridge.
-
-**Connes-distance and the proposed cone-speed unit `c=1=edge/tick` (`D0-CONNES-DISTANCE-GEODESIC-001`).** On the finite scene the Connes spectral distance `d_C(p,q)=sup{|f(p)−f(q)| : ‖[D,f]‖≤1}` **equals the graph geodesic** distance (the admissible `f` are exactly the 1-Lipschitz-per-edge functions; the sup is attained by `f=d_geo(·,p)` and bounded above by telescoping) — so the metric is an *internal* graph quantity, not an external input. And `‖[D,a]‖≤1` means a signal moves at most one edge per tick, so the cone speed is `c=1=edge/tick` — dimensionless, with **no external light-speed constant** (cert `vp_connes_distance_geodesic.py`). Therefore the last residual of §07.51.3 is internalized: the cone-speed unit is structural. `ASSUMP-CONNES-RECONSTRUCTION` is accordingly a **continuum-limit confirmation, not an owner**: the smooth-manifold (Connes 2008) reconstruction *confirms* that the internal geodesic metric converges to a Riemannian `g`, rather than *owning* the cone-speed gap. The single remaining external statement is the finite→smooth continuum limit itself, owned by the specific convergence framework — Rieffel compact quantum metric spaces + Gromov–Hausdorff(–Prokhorov) convergence (`D0-RIEFFEL-GHP-CONTINUUM-OWNER-001`, `ASSUMP-RIEFFEL-GHP`): each finite scene is an internal compact quantum metric space (Connes distance = geodesic), and the refinement sequence converges in quantum Gromov–Hausdorff distance to a smooth Riemannian limit. Connes reconstruction identifies the limit *object* (a commutative spectral triple is a spin manifold); Rieffel/GHP own the *convergence* to it. The named residual is exact: D0 does not prove the refinement sequence is GHP-Cauchy — that is not a finite computation — so the convergence is owned by Rieffel/GHP, not derived inside D0.
-
-The registry records `D0-CONNES-DISTANCE-GEODESIC-001` as `CERT-CLOSED`. Its certificate tests graph distances and sampled Lipschitz functions on a path, a cycle and `K(2,2,3)`; it does not construct a Dirac commutator or prove that its norm equals the edge-Lipschitz seminorm. A Lipschitz bound on a spatial observable alone also does not construct a time-step or a physical signal-speed bound. The finite-to-smooth and physical transfer requirements therefore remain separate from those graph checks.
-
-**Named external owner of the gap.** The classical theorem that *would* close "metric = spectrum" once the causal reading is supplied is the **Connes reconstruction theorem** (A. Connes, *On the spectral characterization of manifolds*, arXiv:0810.2088, 2008): a commutative real spectral triple satisfying the axioms is canonically the spectral triple of a compact oriented Riemannian spin manifold, with the metric recovered by the Connes distance. This is recorded as the forcing-owner edge `D0-CONNES-RECONSTRUCTION-OWNER-001` (assumption `ASSUMP-CONNES-RECONSTRUCTION`, Lean `D0.Bridge.ConnesReconstructionBridge`): naming the owner raises the gap from "asserted" to "owned by a cited classical theorem", without claiming D0 derives metric = spectrum and without closing the rank-3 = cone identification (BOOK_05 §05.8.R).
-
-A complementary owner on the *thermodynamic* side is **Jacobson's derivation** (T. Jacobson, *Thermodynamics of spacetime: the Einstein equation of state*, Phys. Rev. Lett. **75**, 1260, 1995): the Einstein equation follows from the Clausius relation `δQ = T dS` together with the horizon entropy `S = A/4` imposed on every local Rindler horizon — i.e. gravity is an *equation of state*, emergent from the thermodynamics of information crossing causal horizons. In the D0 lens this is exactly "gravity emergent from the thermodynamics of recording": the same `A/4` capacity that bounds the archive (Bekenstein) yields the field equation by Jacobson's argument. This strengthens the Connes "metric = spectrum" owner with a second, thermodynamic external owner; both are cited, neither is re-derived inside D0, and neither closes the rank-3 = cone gap.
-
-**The golden Cauchy bound — honest scope after the quantum-metric audit (`D0-GHP-GOLDEN-CAUCHY-BOUND-001`, `D0-GHP-GOLDEN-CAUCHY-SEQUENCE-001`, `D0-GOLDEN-PSEUDOMETRIC-CAUCHY-OWNER-001`).** The internal theorem is a genuine geometric-series result: if a sequence in an arbitrary `PseudoMetricSpace` has successive distances bounded by `C·δ₀^k`, with `δ₀ = 1/(2φ³) < 1`, then it is Cauchy; in a complete ambient metric space it converges and has the explicit geometric tail bound. This result is fully internal and useful, but it is **not** by itself a theorem about Rieffel compact quantum metric spaces or Latrémolière propinquity.
-
-The former `D0-GROMOV-HAUSDORFF-DEQUARANTINE-001` wording is therefore deprecated.  `D0.Bridge.GromovHausdorff` now explicitly exhibits an ordinary real-valued sequence as a scope witness and names `D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001` as the first missing object: genuine stage algebra/state spaces, an actual Rieffel Lip-norm, a valid tunnel/bridge-derived propinquity, and a D0-specific step estimate in that metric.  Those quantum-metric and smooth-reconstruction legs remain under the existing Rieffel/Connes assumption passports; no generic pseudometric theorem silently discharges them.  The finite-graph geodesic checks remain independent computational anchors within the certificate scope described above.
-## 07.v15 Active standard-language contract
-
-_This section is the active standard-language layer of BOOK_07 and its first-use glossary. Every D0 mnemonic and every compressed metaphor used in this book is a typed abbreviation of the standard object listed below; the only admissible reading direction is the compression rule standard object -> finite D0 operator -> theorem/sector law -> bridge/passport boundary. The corpus-wide crosswalk is the standard-language Rosetta, `02_REGISTRY/VOCABULARY.md`._
-
-_Standard-language reading of the terms this book uses:_
-
-| D0 term | Standard object (standard-language reading) |
+| Earlier topic | Search labels |
 |---|---|
-| shadow (Einstein shadow) | macro interface / smooth-limit reading of a finite object (Einstein-Hilbert macro-interface) |
-| archive (horizon archive, archive Laplacian, archive action, archive field equation) | traced-out complement / environment sector; the horizon variant is the terminal boundary quotient into that sector |
-| capacity (cut capacity, horizon capacity, trace-heat-capacity) | finite boundary-capacity count: the rank/dimension budget of admissible finite levels |
-| ladder (capacity ladder, spectral ladder, heat-trace A0/A2 ladder) | φ-graded discrete filtration: an indexed family of finite levels/scales of one finite operator family; the word names the index family, never an extra dynamical object |
-| surface tension (entropic surface tension) | boundary response coefficient of the finite cut-capacity functional; not a material property |
-| runtime | ordered finite evolution / finite record dynamics (composition of finite tick maps) |
-| terminal (terminal boundary) | absorbing rank-reducing measurement channel and the boundary of its traced-out complement |
-| tick, tick-gauge | discrete evolution endomorphism (time-step operator) and its gauge normalization |
-| lift (row-sum lift) | typed extension of a finite operator along an inclusion of finite carriers; the lifted object is derived, not primitive |
-| bridge (gravity bridge) | typed transfer / calibration map from an internal finite object to an external model object |
-| scene | finite incidence / clique complex K(9,11,13) |
+| Measurement and scales | `D0-FOUND-003`, `D0-MATH-001`, `D0-METRO-001` |
+| Residual, entropy and phase | `D0-BOUND-001`, `D0-THERMO-001`, `D0-PI0-001` |
+| Geometry | `D0-CARRIER-002`, `D0-GRAV-001`, `D0-GRAV-003` |
+| Cosmology | `D0-COSMO-001`, `D0-COSMO-004`, `D0-COSMO-005` |
+
+In particular `D0-RESOLUTION-EXACT` was a label for a kind of calculation. A reader needing a physical
+application should check the hypotheses of the individual result and the application recorded in the assembly.
+
+## 07.17 Where the inputs are defined
+
+| Question | Book |
+|---|---|
+| Which finite scene and which return assumptions? | 01–02 |
+| What are the action scale and price? | 03 |
+| What are the proposed matter observables? | 04 |
+| What conclusion does a check support? | 05 |
+| What remains accessible after an update? | 06 |
+| What geometry and equations follow? | 07 |
+| How is a survey observable constructed? | 08 |
+
+## 07.18 How to test a continuum interpretation
+
+A finite heat trace, covariance or tensor can suggest a continuum
+description. There are two distinct questions about that description.
+
+**Which terms survive?** Suppose an effective action is
+organized by the number of derivatives and a retained
+comparison measures the difference from its leading term. In a fixed norm write the observable variation as
+
+$$
+F_L=F_L^{(2)}+E_L .
+$$
+
+One way to use the threshold in §07.10 would be to establish a bound of the form
+
+$$
+\|E_L\|\le C\left(\ell_P^{\rm D0}/L\right)^2
+$$
+
+in the chosen dimensionless units. Then $L>\sqrt C\,L_{\rm cut}$
+suffices for $\|E_L\|<\mathcal I_{12}$ when $C>0$. The proposed
+threshold itself corresponds to taking $C=1$. A different normalization
+or a factor growing with refinement changes this conclusion.
+
+A small value for one trace gives a bound on only one
+functional. For example a diagonal perturbation with diagonal
+$(1,-1)$ has zero trace and unit operator norm. Trace control
+would need a separate argument to control the full source.
+
+**Which equation remains?** Symmetry and a conservation identity constrain the form of a candidate tensor.
+They leave choices. For a metric connection, adding $\Lambda g$ with constant $\Lambda$ to a symmetric
+divergence-free tensor preserves both properties. Multiplication by a constant also preserves them. A
+zero-background condition, derivative restrictions and a normalization can therefore carry essential information.
+
+The formal result [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean)
+combines properties of a supplied finite witness. Its output field `higherCurvatureCut`
+is set to `M.secondOrder`. The field `ttStressCoupling` is set to `M.finiteCutCompatible`.
+The names in the output record do not provide an estimate on $E_L$ or a physical coupling.
+
+The relevant test for the actual source is the equality of
+covectors on all physical variations after the stated transport. A
+term invisible on one solution can be visible on nearby probes.
+This explains the need for the error and lift estimates in §07.0.
+
+For a model where the error estimate fails, one can still use the finite operator directly.
+Failure of the estimate gives no prediction of a new interaction and no value for its coupling.
+
+## 07.19 Reproducing the scale calculations
+
+### 07.19.1 Separating the inputs
+
+The [numerical calculation](../04_CERTIFICATES/vp_single_section_gravity_completion.py) in §07.7 can be
+reproduced in three steps. Keep the dimensionless
+depth distinct from the dimension of a vector space.
+
+1. Form the exponent $n=9\cdot11$ and set $D_L=8\varphi^n(1+\delta_0/13)$.
+2. Use $\ell_0=h/(38m_ec)$ from the single scale
+  convention in Book 03. Then $\ell_P^{\rm D0}=\ell_0/D_L$.
+3. Use $\hbar=h/(2\pi)$ and compute $G_N^{\rm D0}=c^3(\ell_P^{\rm D0})^2/\hbar$.
+
+Combining the equations gives an independent check of the units,
+
+$$
+G_N^{\rm D0}=\frac{2\pi h c}{38^2m_e^2D_L^2}.
+$$
+
+Here $h$ in the numerator denotes Planck's constant.
+It is unrelated to the refinement spacing in §07.0.
+Since $hc$ has units $\mathrm{kg\,m^3\,s^{-2}}$,
+division by a squared mass gives the required SI unit.
+
+A calculation that starts with the reference value of $G$ can invert the same equations,
+
+$$
+D_{\rm ref}=\frac{\sqrt{2\pi h c/G}}{38 m_e}.
+$$
+
+This is a useful diagnostic of the fractional change
+needed to match the reference. It would be circular
+to use $D_{\rm ref}$ to choose a formula for $D_L$ and
+then claim the original $G$ as an independent check.
+
+The depth proposal and the physical origin of the comparison operation are also
+logically distinct. An exact match to the reference would still leave the
+issue of the field variation in §07.0. Conversely a successful derivation of an
+equation would need a separate calibration to test its dimensional coefficient.
+
+### 07.19.2 Phase sensitivity
+
+For an independently specified change in terminal transmission, replace $13$ in the correction factor by $r>0$. The ratio of the two Newton outputs would then be
+
+$$
+\frac{G(r)}{G(13)}
+=\left(\frac{1+\delta_0/13}{1+\delta_0/r}\right)^2 .
+$$
+
+This expression isolates the proposed terminal correction. It varies even though the number of active
+pairs stays fixed. Comparing nearby denominators cannot establish that only one transport law is possible.
+
+The phase accumulated around a loop (§07.11) is a separate observable. Identifying that phase with a change of the length scale requires a transport equation.
+
+### 07.19.3 Higher-curvature threshold in SI
+
+For $\delta_0=(\sqrt5-2)/2$ and the same electron
+calibration, the proposed criterion of §07.10 gives
+
+| Quantity | Value |
+|---|---|
+| $\mathcal I_{12}$ | $7.31282200941\times10^{-12}$ |
+| $L_{\rm cut}$ | $5.97487000645\times10^{-30}$ m |
+| $\eta_{\rm HC}(L_{\rm cut})$ | $\mathcal I_{12}$ |
+
+For a direct check, change the length by a factor
+of two on either side of the boundary. Then
+
+$$
+\eta_{\rm HC}(L_{\rm cut}/2)=4\mathcal I_{12},\qquad
+\eta_{\rm HC}(2L_{\rm cut})=\mathcal I_{12}/4.
+$$
+
+The script checks both inequalities and the equality to
+numerical tolerance. In a program, compare the lengths directly
+to implement the strict cutoff at the boundary. Two separately
+rounded powers can otherwise disagree about equality.
+
+This calculation uses a proposed length and a definition of resolution.
+There is no independent experimental observation of the transition in this
+calculation. To decide whether a particular higher-order term can be
+ignored one still needs the bound in
+the units of the observable (§07.18).
+
+## 07.20 The line index and the depth
+
+The line model uses two specified sets of labels, $V_9$ and $V_{11}$. A covariance table with one entry for each ordered pair has
+
+$$
+n_{\rm pair}=|V_9\times V_{11}|=99
+$$
+
+positions. A covariance matrix between two vector-valued variables of dimensions nine and eleven
+also has this shape. It can have rank at most nine. Counting positions does not measure its rank.
+
+The same table can be filled by a parallel update or by a sequence of scalar operations. A physical explanation
+for $\varphi^{99}$ must show which operations are successive and which change scale. The table specifies neither.
+
+Use $n_{\rm pair}$ for the count and $D_L$ for the full multiplier in §07.7. They have different numerical values and different roles.
+
+## 07.21 Boundary counts and the proposed area law
+
+Dividing $A_{\rm D0}$ oriented elementary units into independent groups of four gives $A_{\rm D0}/4$ groups. This assumes a partition, a unit of capacity per group
+and divisibility by four. A four-letter alphabet can also encode two binary digits per letter. The alphabet by itself does not specify the entropy of a boundary state.
+
+**Cut proposal.**[^b07-32] Distinguish the capacity of one chosen cut, the minimum capacity
+for given terminals and the entropy of a reduced state. On the four-vertex example in
+`vp_finite_mincut_holographic_entropy.py`, the specified cut has capacity four. For the original
+source and sink the minimum is zero. The graph differs from the scene $K(9,11,13)$. See §07.40.
+
+**Colour proposal.**[^b07-33] The three parts of the scene give a proper colouring
+with three colours. Choosing a vertex from each part gives a triangle, which requires
+three. Hence the exact chromatic number is three (`D0-SCENE-CHROMATIC-THREE-NOGO-001`).
+An upper bound of four for a planar map cannot force a minimum of four on this scene.
+
+**Conditional value.** The calculation in `vp_black_hole_capacity_a4_witness.py` uses the four-role normalization to obtain
+
+$$
+S_{\rm D0}^{\rm BH}=A_{\rm D0}/4 .
+$$
+
+The relation to horizon entropy requires a map from geometric area to independent states, the logarithm convention and a physical
+account of the accessible sector. A comparison with alternative divisors tests the normalization after it has been supplied.
+
+## 07.22 Which choice produces 99?
+
+With $\dim\mathcal H_j=j$ the proposed line space is
+
+$$
+\mathcal H_{\rm line}=\mathcal H_9\otimes\mathcal H_{11}.
+$$
+
+A product basis gives exactly 99 vectors. The same construction for the other pairs gives 117 and 143. The
+certificate `vp_phi99_depth_forcing.py` checks these three products and excludes 98 and 100 within this list.
+
+If the terminal sector is specified to be $V_{13}$ and the other two sectors both enter exactly
+once, the product is unique. The choice of sectors and of a tensor product carries that conclusion.
+
+A further rule is needed to turn a basis size into the exponent of a scale transformation. For example a single application of $\varphi I$
+on this space has operator norm $\varphi$ and determinant $\varphi^{99}$.
+A measured length would have to depend on the appropriate quantity.
+
+## 07.23 Return windows and residue counts
+
+The finite unfolding in Book 01 keeps an ordered registration and a residue class. A change of generator of the
+cyclic group of size $q$ is multiplication by a unit. The number of these changes is Euler's totient $\varphi_E(q)$.
+
+For the terminal convention set
+
+$$
+q_T=4\cdot11=44,\qquad m_T=4+3=7.
+$$
+
+A vertex in the part of size 13 has degree $d_{13}=9+11=20$. The unit count agrees with this degree,
+
+$$
+|(\mathbb Z/44)^\times|
+=44(1-1/2)(1-1/11)=20 .
+$$
+
+This is `D0-WINDOW44-TOTIENT-M1-001`, checked by `vp_window44_totient_m1.py`. For the group decomposition see
+`D0-WINDOW44-GROUP-SPECTRUM-001`. The neighbouring moduli 43 and 45 have 42 and 24 units. The value 20 also occurs for 25.
+
+The choice to read all units is consequential. The square units are an intrinsic
+subset of size five, preserved by every automorphism of the unit group.
+Selecting this subset would also require no external naming catalogue. A task that
+requires *every* change of cyclic generator would distinguish the two rules.
+
+For the electroweak convention define the pair
+
+$$
+q_{\rm EW}=2\cdot5(2\cdot33+5)=710,\qquad
+m_{\rm EW}=5d_{13}+13=113 .
+$$
+
+The ratio is close to a full turn in radians. The two useful error measures differ,
+
+$$
+|710/113-2\pi|\simeq5.34\times10^{-7},\qquad
+|710-113\cdot2\pi|\simeq6.03\times10^{-5}.
+$$
+
+**Least denominator.** A ratio $q/m$ with $m>0$ and error below $10^{-6}$ beats $377/60$, whose error exceeds $10^{-4}$. Any improvement on $377/60$ lies strictly between $333/53$ and $377/60$. Thus $a=53q-333m$ and $b=377m-60q$ are positive integers.
+Since $53\cdot377-60\cdot333=1$, we have $m=60a+53b\ge113$ and $q=377a+333b$. Equality requires $a=b=1$ and gives $q=710$. See the [proof](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean) and the [rational check](../04_CERTIFICATES/vp_ew_window_forcing.py) (`D0-EW-WINDOW-FORCING-001`).
+
+The totient alone cannot choose this numerator. The alternatives $355$ and $568$ also have 280 units ([check](../04_CERTIFICATES/vp_v1143_forced_return_windows_capacity.py)). They omit the orientation factor or use four labels instead of five.
+The physical choice of a phase and tolerance remains open. The irrational rotation in §07.25 uses a different phase.
+
+## 07.24 When a branch count gives a depth
+
+The two moduli give the following counts.
+
+| Window | Factorization | Number of units |
+|---|---|---|
+| $44$ | $2^2\cdot11$ | $20$ |
+| $710$ | $2\cdot5\cdot71$ | $280$ |
+
+If the second set of units splits into eight equal sectors, each sector has $280/8=35$ members. The equal partition
+is additional information. Divisibility supplies a possible
+size but no distinguished partition of physical records.
+
+In particular, if the proposed partition is into cosets, one needs a subgroup of
+order 35 and a reason to use its cosets. Here the group of units is a product of
+cyclic groups of orders four and seventy. Its elements of odd order form just such
+a subgroup. This gives an intrinsic mathematical partition into eight classes.
+
+The unresolved interpretation is why these eight classes correspond to the eight signed roles of the readout, and
+why the count *within* a class measures successive radial
+operations. Book 04 treats the particle readout separately.
+
+## 07.25 Irrational rotation and finite return
+
+In the rotation $x\mapsto x+\alpha\bmod1$ with $\alpha=\varphi^{-2}$, a positive period $m$ would imply
+$m\alpha\in\mathbb Z$. This contradicts irrationality. At finite resolution, near returns are possible.
+
+The residue $n\bmod q$ has a different property. It repeats after $q$ steps for *every* positive
+integer $q$. Observing such repetition after imposing a quotient cannot select 44 or 710.
+
+For the statements involving the rotation, return counts and the combined predicate see the following Lean modules.
+
+- `D0.Geometry.HurwitzRigidPhaseGenerator`
+- `D0.Geometry.PhaseReturnBranchCount`
+- `D0.Geometry.PhaseUnfoldingQuasicrystal`
+
+The finite rotation word used for the tiling test in §07.10.1
+uses the complementary frequency $\varphi^{-1}=1-\alpha$.
+Its prefix checks return windows. A proof about an infinite
+symbolic readout would also have to specify its partition.
 
 
-## Apparatus — sources & open obligations
+## 07.26 Graph distance, signature and the smooth limit
 
-_Traceability for the integrated forcing arguments and the open proof obligations. The body above reads as the monograph; these endnotes carry the GOLDEN/v17 provenance and cert/Lean status so nothing is lost._
+The four matrices in `D0-CARRIER-003` satisfy $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$ with the chosen convention $\eta=\operatorname{diag}(1,-1,-1,-1)$. The role count alone leaves the choice of sign open. The following distance calculation is positive.
 
-[^b07-1]: open obligation — cert obligation open
-[^b07-2]: open obligation — cert obligation open
-[^b07-3]: forcing: GOLDEN DEF II.4.APPX5.14.0; THE II.4.APPX5.14.3
-[^b07-4]: forcing: GOLDEN DEF II.4.APPX5.15
-[^b07-5]: forcing: GOLDEN THE II.4.APPX5.15.0b
-[^b07-6]: forcing: GOLDEN DEF II.4.APPX5.16.3
-[^b07-7]: forcing: GOLDEN LEM II.4.APPX5.16.3b
-[^b07-8]: forcing: GOLDEN DEF II.4.APPX5.16A;
-THE II.4.APPX5.16A.4
-[^b07-9]: forcing: GOLDEN
-CHK 21.K.2; DEF 21.K.1
-[^b07-10]: forcing: GOLDEN COR II.4.APPX5.21.C
-[^b07-11]: forcing: GOLDEN DEF II.4.APPX5.21
-[^b07-12]: forcing: GOLDEN THE II.4.APPX5.22.3
-[^b07-13]: forcing: GOLDEN THE II.4.APPX5.22.3, micro-example II.4.APPX5.21.EX1
-[^b07-14]: forcing: GOLDEN DEF II.4.APPX5.21, THE II.4.APPX5.22.3, COR II.4.APPX5.21.C
-[^b07-15]: forcing: GOLDEN THE II.4.APPX5.16A.4
-[^b07-16]: forcing: GOLDEN THE II.4.APPX5.23.1
-[^b07-17]: open obligation — cert obligation open
-[^b07-18]: forcing: GOLDEN DEF II.3.10
-[^b07-19]: forcing: GOLDEN LEM II.3.12
-[^b07-20]: forcing: GOLDEN DEF II.3.15
-[^b07-21]: open obligation — cert obligation open
-[^b07-22]: open obligation — cert obligation open
-[^b07-23]: forcing: v17 IR-Lorentz Hull-Pushforward Lock, `SCHUR-LOCKED`
-[^b07-24]: forcing: v17 IR-Lorentz Hull-Pushforward Lock
-[^b07-25]: forcing: GOLDEN DEF 75.1, BOOK VI Extensions §75
-[^b07-26]: forcing: GOLDEN LEM 75.2, BOOK VI Extensions §75
-[^b07-27]: open obligation — cert obligation open
-[^b07-28]: forcing: GOLDEN COR II.4.7, BOOK-II-MECHANISM
-[^b07-29]: forcing: GOLDEN DEF II.4.4
-[^b07-30]: open obligation — cert obligation open
-[^b07-31]: open obligation — cert obligation open
-[^b07-32]: forcing: GOLDEN THE 7.6, v17 BOOK_07 §07.8
-[^b07-33]: forcing: GOLDEN THE 07.8B, v17 BOOK_07 §07.8B
-[^b07-34]: forcing: GOLDEN THE II.4.APPX5.23.1
-[^b07-35]: forcing: GOLDEN THE II.4.APPX5.23.B1
-[^b07-36]: definition and its M1 reduction-to-substance forcing owned by §07.4; forcing:
-GOLDEN THE II.4.APPX5.22.3
-[^b07-37]: forcing: GOLDEN DEF II.4.SR.2
-[^b07-38]: forcing: GOLDEN DEF
-II.4.SR.3, DEF II.4.SR.4
-[^b07-39]: forcing: GOLDEN THE II.4.SR.5
-[^b07-40]: forcing: GOLDEN COR II.4.SR.6
-[^b07-41]: forcing: GOLDEN DEF
-II.4.SR.2–4, THE II.4.SR.5, COR II.4.SR.6
-[^b07-42]: forcing: GOLDEN REM II.4.SR.1.PROSYS
-[^b07-43]: forcing: GOLDEN THE 25.1.1
-[^b07-44]: forcing: GOLDEN BRIDGE 25.B
-[^b07-45]: forcing: GOLDEN THE 26.1.1
-[^b07-46]: forcing: GOLDEN BRIDGE 26.B
-[^b07-47]: forcing: GOLDEN THE 77.1, owner of the [J,Y] order argument
-[^b07-48]: forcing: GOLDEN DEF 75.1 / LEM 75.2
-[^b07-49]: forcing: GOLDEN THE 77.1
-[^b07-50]: forcing: GOLDEN COR 77.2; arrow-of-time-from-M1
-[^b07-51]: external anchor / bridge: Jampolski-Rezzolla PRD 113 L121502 (2026) arXiv:2509.15302 (horizonless gravastar, dS-core arrested OS collapse). cert vp_gravastar_os_arrest.py; claim D0-GRAVASTAR-FORMATION-BRIDGE-001 (BRIDGE, ASSUMP-GRAVASTAR-GR-EXTERNAL). GR junction physics owned externally; D0 owns the finite seam reading.
-[^b07-52]: LEM: cert vp_gravastar_compactness.py derives C_max=3/8 from -2C(8C-3)=0 (exact). The former rank-3=causal-cone named gap is closed/re-scoped (Iter-21): the (3,1)+Pisot signature arithmetic is machine-checked CORE (claim D0-RANK3-CAUSAL-CONE-FORCING-001, Lean D0.Synthesis.RankCausalConeForcing), and the rank<->metric-cone identification is a named BRIDGE (CORE_BRIDGE_SPLIT), not over-claimed as M1-forced. Residual cone-speed/smooth metric owned by ASSUMP-CONNES-RECONSTRUCTION; claim D0-COMPACTNESS-LIMIT-001.
+Give each unit edge $(i,j)$ a two-dimensional block with $D$ the endpoint swap and $f$ acting by $\operatorname{diag}(f_i,f_j)$. Taking their direct sums gives
 
-## 07.V16-REMNANT-SEAM-BRIDGE — channel history, not one-block sign
+$$
+\|[D,f]\|=\max_{i\sim j}|f_i-f_j|.
+$$
 
-The 2026 remnant literature is integrated only as a typed gravity bridge. Hawking-like active loss, quiescence and late purification/return may be compared with retained-to-archive loss, capacity saturation and archive-to-retained emission only after a declared observer/medium split history and a Bondi/readout functor.
+Telescoping along a shortest path bounds $|f_p-f_q|$ by the graph distance on this unit ball. The function $f_x=d(p,x)$ attains equality (`D0-CONNES-DISTANCE-GEODESIC-001`). On the path of three vertices, using vertex adjacency for $D$ instead gives norm $\sqrt2$ for $f=(0,1,2)$, versus one with edge blocks. No clock enters this calculation.
 
-The unrestricted global one-tick trace ratio cannot carry this sign:
-[
-\operatorname{Tr}F_N=\operatorname{Tr}F_Q^{\rm emit}
-]
-on one fixed finite split and unitary tick. Phase A and Phase C are therefore not two signs of one closed block.
+`D0-IM-003` supplies a semigroup identity. `D0-SMOOTH-001` assumes compatibility, nondegeneracy, heat convergence, a four-dimensional Weyl law and signature. The [flat heat limit](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling) covers the specified periodic differences. The smooth interpretation in `D0-SMOOTH-MANIFOLD-PASSPORT-001` also needs the following two steps.
 
-The corrected external lifetime bound used by the bridge ledger is
-[
-\tau_C\ge\frac{4}{\alpha}\frac{M_0^4}{\hbar^{3/2}},
-]
-while exponential-area lifetime requires an additional metastability hypothesis. These remain external envelopes until `EXP-D0-V16-SEAM-PURIFICATION-SECTION-MAP` constructs a typed section from D0 internal clocks/capacity to ((M_0,\tau_C)).
+- `D0-RIEFFEL-GHP-CONTINUUM-OWNER-001` requires a specified convergence claim (`ASSUMP-RIEFFEL-GHP`).
+- `D0-CONNES-RECONSTRUCTION-OWNER-001` requires the hypotheses of reconstruction on the limit (`ASSUMP-CONNES-RECONSTRUCTION`).
 
-Finite leftover-horizon and dusty-plasma analogies remain bridge/passport material. No (\Omega_8), apple-torus, LIGO or survey promotion follows.
+`vp_smooth_manifold_passport.py` checks registration and wording under `D0-BRIDGE-COMPRESSION-001`. See §07.52 for the remaining gap.
+
+## 07.27 Three different Laplacians
+
+| Operator | Null mode | Use |
+|---|---|---|
+| Diagonal entries $x.\mathrm{val}$ | First basis vector | `D0-ARCHIVE-LAPLACIAN-001`, lift and positivity checks |
+| Unit cycle $L_N$ for $N\ge3$ | Constant vector | Dirichlet energy and seam calculation |
+| Product of four cycles with each factor scaled by $N^2$ | Constant vector | Approximation on a flat unit torus |
+
+The diagonal operator sends the constant one to the vector of indices. A second distinction concerns distance. At displacement $(1/4,1/4,0,0)$, $\ell^1$ gives $1/2$ while $\ell^2$ gives $\sqrt{1/8}$ (`D0-ARCHIVE-HODGE-DIRAC-EUCLIDEAN-METRIC-MISMATCH-NOGO-001`). For scalar point multiplication, the [finite Hodge/CAR calculation](../02_REGISTRY/research/A4D_NATIVE_HODGE_CONNES_METRIC.md) gives the Euclidean product of circle distances. The distance theorem is analytic. Lean checks the operator identities.
+
+## 07.28 Compatibility of quadratic forms
+
+Let $Bf=(f_0,\ldots,f_{N-1},f_0)$ and use the simple cycle with $N=n+2$. For $N\ge3$ the extra edge has zero difference, so $B^\top L_{N+1}B=L_N$. At $N=2$ the triangle counts the original difference twice and gives $2L_2$. Replacing $L_N$ by $N^2 L_N$ multiplies each factor by $((N+1)/N)^2$ (`D0-ARCHIVE-METRIC-LAPLACIAN-SCALE-OWNER-001`).
+
+`D0-ARCHIVE-LAPLACIAN-RG` proves both energy factors. The lift fails to intertwine the two operators at every level.
+
+## 07.29 The seam in one and four dimensions
+
+For $N\ge3$, the only nonzero rows of $C=L_{N+1}B-BL_N$ return $f_{N-1}-f_0$ and $f_1-f_0$. They are
+independent. Hence $(\operatorname{rank}C,\|C\|_{\rm HS}^2,\langle C,B\rangle)=(2,4,-2)$. At $N=2$ only the middle
+row survives, returning $f_1-f_0$. The triple is $(1,2,1)$. Independent relabellings preserve the norm
+(`D0-ARCHIVE-SEAM-CANONICITY-001`). Starting at $n=0$,
+the first $m+1$ squared norms therefore sum to $2+4m$.
+
+In four dimensions, each term in the commutator replaces one factor of $B^{\otimes4}$ by
+$C$. Write $b=\|B\|_{\rm HS}^2=N+1$. The four squares and twelve ordered cross terms give
+
+$$
+\|C^{(4)}\|_{\rm HS}^2=4\|C\|_{\rm HS}^2 b^3+12\langle C,B\rangle^2 b^2=\begin{cases}324&N=2,\\16(N+1)^2(N+4)&N\ge3.\end{cases}
+$$
+
+Counting the two-vertex edge twice gives 864 instead of 324 (`D0-ARCHIVE-SEAM-CURVATURE-SCOPE-001`). In a pullback the other three factors contribute
+$B^\top B$ each. The diagonal ratios at the all-zero and all-one sites differ by $2^3$, ruling out any common scalar (`D0-ARCHIVE-1D-TO-4D-RG-LIFT-NOGO-001`).
+
+**Which limit?** The flat and product maps from 81 sites to 16 have six and sixteen points above zero. [Book 06 §06.34](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0634-refinement-seam-as-archive-forgetting-boundary) separates their complete address histories (`D0-ARCHIVE-OPERATOR-IDENTITY-AUDIT-001`, `D0-ARCHIVE-TWO-LIMIT-SEPARATION-001`). Even under arbitrary bijections with Hodge sites, a [collapsed fibre](../02_REGISTRY/research/A4D_NATIVE_HODGE_ARCHIVE_METRIC_REFINEMENT.md#4-the-declared-physical-mesh-family-already-witnesses-the-obstruction) excludes uniform $O(1/L)$ distortion of the full point metric on doubling.
+
+**Can the record recover the response?** Fix a nonempty class of admissible inputs at each level. Let $r_n(x)$ be the retained record and $F_n(x)$ the required response in a common metric at that level. A function of $r_n$ alone can approximate $F_n$ uniformly with vanishing error [exactly when](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L231-L251) all pairs having the same record give responses whose separation tends uniformly to zero.
+
+Indeed, an error below $\epsilon/2$ bounds the separation by $\epsilon$ by the triangle inequality. Conversely choose one representative per occupied record and use its response. This proves existence. Physical admission still requires a realizable reader. For §07.0 compare the **full** covectors after transport, with actual gain and the factor $1+\|R_h\|$ in the bound.
+
+A continuous choice of discrete records on a connected field family is constant at each level. Any pointwise limit of functions of those records alone into a Hausdorff space is constant too. This [obstruction](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L203-L226) allows discontinuous quantization or extra real data. Neither is assumed to be available.
+
+For the metric model see `D0-ARCHIVE-ROLE-PHASE-PRODUCT-CARRIER-001`, `D0-ARCHIVE-PHASE-EDGE-METRIC-SCALE-001` and `D0-ARCHIVE-4D-METRIC-LAPLACIAN-001`. The flat target in `D0-ARCHIVE-4D-CURVATURE-PERTURBATION-BRIDGE-001` has zero curvature by convention. `D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001` remains open. `D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001` limits the inference from a trace square to a conserved tensor.
+
+## 07.30 Variation of one seam and of the total action
+
+Fix the lift $B$ and the finer Laplacian. Vary the coarse Laplacian by $\varepsilon D$. For the Frobenius
+pairing $\langle X,Y\rangle=\operatorname{Tr}(X^\top Y)$ the seam changes from $C$ to $C-\varepsilon BD$. Thus
+
+$$
+\begin{aligned}
+\|C-\varepsilon BD\|_{\rm HS}^2
+&=\|C\|_{\rm HS}^2
+  -2\varepsilon\langle C,BD\rangle
+  +\varepsilon^2\|BD\|_{\rm HS}^2,\\
+G&=-2B^\top C .
+\end{aligned}
+$$
+
+The linear term is $\varepsilon\langle G,D\rangle$. This expansion is proved in
+[ArchiveVariation](../03_FORMALIZATION/D0/Geometry/ArchiveVariation.lean). The zero row
+sums of both Laplacians and $B\mathbf1=\mathbf1$ imply $C\mathbf1=0$ and $G\mathbf1=0$.
+
+The distinction between a single step and the whole action matters. In a sum $\sum_n\|C_n\|^2$
+with $C_n=L_{n+1}B_n-B_nL_n$, an interior $L_n$ occurs twice. With all lifts fixed its gradient is
+
+$$
+2C_{n-1}B_{n-1}^\top-2B_n^\top C_n .
+$$
+
+At the endpoints keep only the relevant term and respect the boundary conditions. If a lift also varies, differentiate both
+occurrences of the lift. For an unknown internal variable there must
+either be an equation or an explicit restriction on its variation.
+
+For `D0-ARCHIVE-FIELD-EQ-001` the [single-step derivative](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L39-L59) pairs $G=-2B_n^\top C_n$ with $D$. On
+the full test space of §07.31, stationarity
+means $HSH=0$. A symmetric conserved source
+$T$ solves the variational equation exactly when $T=HSH$. This allows $T\ne G$.
+
+### What would make the source physical?
+
+The proposed scalar law for a curvature defect $K$ and closure density $\varrho$ is $K=a\varrho$.[^b07-34] A
+possible argument assumes that the observable depends only on the density, adds on separated systems and is
+continuous as a function of density. Additivity for nonnegative real arguments then gives linearity, first for
+rationals and then by continuity. This still leaves the
+factor $a$ and the identification of the observables.
+
+The seam is a matrix on a specified refinement. The density
+in §07.12 counts weighted cycles per volume. An equality
+between a matrix variation and a physical stress cannot follow
+by replacing both with a scalar called curvature.[^b07-35]
+
+To test such an equality, construct the source independently of the seam gradient on
+the same preparation. Compute its work against each admissible local perturbation.
+Compare that work with the full derivative, including the other seam if the level is
+internal. Check separately how the common clock and volume enter both expressions.
+
+A source obtained by projecting $G$ will pass the pairing test by construction. It is a good check of the
+projection code. It supplies no evidence that the projected tensor is the one carried by the matter state.
+
+The scalar Poisson problem in §07.32 illustrates what information
+a restricted test family leaves undetermined. A physical
+reduction to that problem would have to specify the scalar variable,
+source, boundary and linearization of the complete action.
+
+### What the proposed clock identity assumes
+
+One interpretation of the cycle weight in §07.12 identifies the inverse
+period with a rest frequency.[^b07-36] To compare clocks, take a unit
+tick in a chosen frame. Suppose the external displacement $\Delta x$ and an
+internal displacement $\Delta s$ satisfy the quadratic budget [^b07-37]
+
+$$
+\|\Delta x\|^2+\|\Delta s\|^2=1 .
+$$
+
+With $v=\|\Delta x\|$ and internal time increment
+$\Delta\tau=\|\Delta s\|$ this gives [^b07-38]
+
+$$
+\Delta\tau=\sqrt{1-v^2},\qquad
+\gamma=\frac{1}{\sqrt{1-v^2}}\quad(0\le v<1).
+$$
+
+At $v=1$ the increment vanishes and this formula gives
+no finite $\gamma$. For a series of unit ticks add the
+increments $\sqrt{1-v_j^2}$. Substitution of an average velocity
+into the square root generally gives a different answer.
+
+The formula uses orthogonality, the quadratic budget and the reading of the internal
+displacement as time.[^b07-39] Keeping the same two labels while imposing an additive budget
+$\|\Delta x\|+\|\Delta s\|=1$ instead gives $1-v$. For instance at $v=3/5$ the two answers are
+$4/5$ and $2/5$. Distinguishing the two clocks
+requires more than the existence of separate labels.
+
+Take a positive rest scale $\omega_0$, with frequency and action units fixed. The assignments
+
+$$
+E=\gamma\omega_0,\qquad \mathbf p=\gamma\omega_0\mathbf v
+$$
+
+give the identity [^b07-40]
+
+$$
+E^2-\|\mathbf p\|^2
+=\gamma^2(1-v^2)\omega_0^2=\omega_0^2.
+$$
+
+A relation among numbers in one frame does not specify how two
+readers transform their observations. A proof of covariance would
+also require a transformation law for the clock, periods, counting
+of cycles and volume element appearing in the density.[^b07-41]
+
+For refinement one must specify how a coarse tick is represented by fine
+ticks.[^b07-42] Even when their total external displacement agrees, a pair of opposite
+motions can have less accumulated internal time than a pair at rest. Applying
+the same rule independently at each resolution does not prove compatibility.
+
+For the field equation the required quantity is the variation of the full price with respect
+to each physical degree of freedom. A dispersion
+identity in one frame leaves that task open.
+
+## 07.31 Which stress is visible to a variation?
+
+Let the perturbation $D$ be symmetric with $D\mathbf1=0$. The skew part of any matrix $G$ has zero pairing
+with $D$. Indeed transposition preserves the Frobenius pairing and changes the sign of a skew matrix. Hence
+
+$$
+\langle G,D\rangle=\langle S,D\rangle,\qquad S=(G+G^\top)/2.
+$$
+
+Two Lean records describe these same tests (`D0-ARCHIVE-VARIATION-DUAL-001`). One stores a proposition `local_support`
+and the other proves a predicate defined as `True`. Neither
+requires edge support. Both discard the skew part.
+
+**Conservation.** Symmetrizing need not preserve zero row sums. For example,
+
+$$
+G=\begin{pmatrix}1&-1\\0&0\end{pmatrix}
+\quad\Longrightarrow\quad
+S\mathbf1=(1/2,-1/2)^\top .
+$$
+
+There is a simple orthogonal projection onto the whole symmetric zero-row-sum space. With $N$ vertices put
+
+$$
+H=I-\frac1N\mathbf1\mathbf1^\top,\qquad T=HSH .
+$$
+
+Then $T=T^\top$ and $T\mathbf1=0$. Since $HDH=D$, cyclicity of the trace gives
+
+$$
+\langle T,D\rangle=\langle S,HDH\rangle=\langle G,D\rangle .
+$$
+
+When $G\mathbf1=0$, the scalar $\mathbf1^\top S\mathbf1$ is
+zero. Writing $v=S\mathbf1$, the same formula reduces to
+
+$$
+T=S-\frac1N(v\mathbf1^\top+\mathbf1v^\top).
+$$
+
+Only this shorter formula uses $G\mathbf1=0$. Uniqueness follows by
+[testing two representatives against their difference](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L61-L98). Its squared norm must vanish. See `D0-ARCHIVE-STRESS-REP-001` and `D0-ARCHIVE-STRESS-CONSERVATION-001`.
+
+**Locality.** Changing conductance on $(i,j)$ gives $E_{ij}=(e_i-e_j)(e_i-e_j)^\top$
+and measures $T_{ii}+T_{jj}-2T_{ij}$. On a four-cycle the conserved difference
+$E_{02}-E_{13}$ pairs to zero on all four edges, yet to $4$ on $E_{02}$. The
+[numerical check](../04_CERTIFICATES/vp_archive_variational_field_equation.py) also tests the full basis.
+
+On the four-role product edge weights parametrize local tests (`D0-ARCHIVE-LOCAL-LAPLACIAN-VARIATION-ISOMORPHISM-001`). For symmetric sources [agreement on those tests amounts to agreement on scaled edge readings](../02_REGISTRY/research/certificates/a4d_native_edge_source.lean#L113-L135). `D0-ARCHIVE-STRESS-EDGE-READOUT-001` gives the scalar identities. On a cycle of length at least three [a multiple of the Laplacian fails](../02_REGISTRY/research/A4D_NATIVE_EDGE_SOURCE_QUOTIENT.md#L168-L198). It gives $(6\alpha,6\alpha)$ on edges $01,12$ against $(6,0)$.
+
+### 07.31a What does the first variation leave free?
+
+Even when the allowed tests fix the first response, they can leave the second response undetermined. In the [finite family](../03_FORMALIZATION/D0/Geometry/A4DConstitutiveKernelClassification.lean) $W_\alpha(t)=I+tH+\alpha t^2H^2$ every symmetric $H$ gives $W_\alpha(0)=I$ and $W_\alpha'(0)=H$. For $\alpha>1/4$ the polynomial $1+x+\alpha x^2$ stays positive. Yet $W_\alpha''(0)=2\alpha H^2$ distinguishes the choices whenever $H\ne0$.
+
+Check the actual transport as well. For $Q(t)=I+tG+t^2K/2$ the [second derivative](../03_FORMALIZATION/D0/Geometry/A4DSecondOrderCartanCongruence.lean) of $Q^{-T}Q^{-1}$ at zero is $2(G^T)^2+2G^TG+2G^2-K^T-K$. [Endpoint changes](../03_FORMALIZATION/D0/Geometry/A4DHorizontalDressingSecondJetFreedom.lean) can preserve composition and reversal while leaving the second derivative of the frame free. Using $K=G^2$ assumes an exponential evolution through this order. A physical application must derive the needed variation or show that the remaining freedom disappears in the complete equations.
+
+## 07.32 The missing mode in the Poisson equation
+
+Let $L$ be the Laplacian of a connected cycle. The equation for a potential $\phi$ and a source $\rho$ is
+
+$$
+L\phi=\rho .
+$$
+
+The constant vector is in the kernel. Conversely, $\phi^\top L\phi$ is the sum of
+squared edge differences, so any null vector is constant by connectivity. Since
+$L$ is symmetric, its image is exactly the zero-sum space. Thus a solution exists
+precisely when $\sum_i\rho_i=0$, and any two solutions differ by a constant.
+
+The Lean statements `poisson_requires_neutral_source` and `poisson_solution_unique_mod_constant` give necessity and uniqueness
+modulo constants (`D0-ARCHIVE-WEAK-FIELD-001`). The latter compares two solutions $\phi_1$ and $\phi_2$ for the **same** source.
+
+**Stationarity.** In [ScalarPoissonReduction](../03_FORMALIZATION/D0/Interface/ScalarPoissonReduction.lean) the test is
+
+$$
+\langle L\phi-\rho,\eta\rangle=0
+\quad\text{for every }\eta\text{ with }\mathbf1^\top\eta=0 .
+$$
+
+Testing with $e_i-e_j$ makes the residual constant. Summing it gives $-\sum_i\rho_i$. Consequently
+`scalar_stationarity_implies_archive_poisson` requires the additional
+hypothesis `NeutralSource ρ` (`D0-ARCHIVE-SCALAR-REDUCTION-001`).
+
+To see the need for this hypothesis take $\rho=e_0$. Solving for the centred source $e_0-\mathbf1/N$
+leaves residual $-\mathbf1/N$ in the original equation. This residual passes every zero-sum test.
+
+For $\rho=e_0-e_j$ fix the gauge $\sum_i\phi_i=0$. The two paths of lengths $j$ and $N-j$ act in parallel, giving
+
+$$
+\phi^\top L\phi=\phi_0-\phi_j=\frac{j(N-j)}{N}.
+$$
+
+`vp_archive_weak_field_poisson.py` checks this value, the gauge, the
+residual and the unbalanced control. Its point pair is supplied directly.
+
+## 07.33 What can be combined?
+
+The finite calculations answer several different questions. The following
+references indicate which statements can
+be used without another identification.
+
+| Input | Consequence | Lean or book reference |
+|---|---|---|
+| Fixed lifts and one varying coarse operator | Exact quadratic expansion | `D0.seam_action_variation_quadratic_expansion`, §07.30 |
+| Symmetric, zero-sum tests | A conserved representative gives the same pairing | §07.31 |
+| Zero-sum source and scalar stationarity | Cycle Poisson equation | §07.32 |
+| Matrix $M$ in the vector model | Nonnegativity of the trace of $M^\top M$ | `D0.Bridge.vector_operator_origin_closed_proof` |
+| Capacity construction in the edge model | Symmetry of the corresponding core matrix | `D0.Bridge.edge_stiffness_origin_closed_proof` |
+| Weak-field quotient and its proofs | Properties of its TT representative | `D0.Geometry.FiniteSpin2`, §07.35 |
+| Symmetric matrix | Diagonal and off-diagonal terms of the trace square | `D0.Geometry.HeatTraceA2Decomposition.heat_trace_sq_exact_decomposition` |
+| Entry bound and positive density floor | Absolute trace bounds | `D0.Geometry.HigherCurvatureSuppression.higher_curvature_suppression_by_floor` |
+
+An application needs a map between the rows. In particular the scalar
+potential, an edge conductance and a
+metric perturbation have different
+domains. Showing that they arise as
+restrictions of one action requires a
+comparison of their variations under
+the same change of physical inputs.
+
+The numerical coefficient of a heat expansion also depends on the
+heat variable and scale. For example, replacing $L$ by $aL$ replaces
+$\Theta(u)$ by $\Theta(au)$. A ratio measured on the spectrum in one
+normalization has to be converted before comparison with another spectrum.
+
+`DimensionlessCoreTraces` and `ExternalSICalibration`
+separate finite ratios such as $a_0/a_2$ for
+$a_2\ne0$ from a calibrated $c_0/c_2$. Giving such a
+ratio does not determine $H_0$, $G_N$ or $\Lambda$.
+
+Two historical proposals below illustrate why compatibility
+across levels matters. Neither a classification of all possible
+spatial topologies nor an independent resolution of a gauge theory
+mass gap is needed to use the exact curved family in §07.0.
+
+### 07.33.1 Does an inverse system have a spherical limit?
+
+**Question.** The proposed D0-3-manifold consists of finite triangulated stages
+$T_k$ with compatible bonding maps. A proposed test of simple connectivity
+asks for certificates contracting every edge loop at sufficiently fine stages,
+compatible with the projections.[^b07-43] What follows about the limit?
+
+First distinguish a three-dimensional complex from a
+closed three-manifold. A complex can have singular
+links. A triangulated three-ball is simply connected
+but has a boundary. For a *closed, connected, simply
+connected three-manifold*, the [Poincaré theorem](https://www.claymath.org/millennium/poincare-conjecture/)
+gives a sphere. An application at each finite stage
+requires the manifold and closedness hypotheses.
+
+Even when every stage is the same triangulated $S^3$, the bonding
+maps matter. Consider two towers with that common stage.
+
+- **Identity maps.** A coherent sequence is constant, with its value
+  freely chosen on $S^3$. The inverse limit is a copy of $S^3$.
+- **Constant maps to a fixed vertex.** Every coordinate of a coherent
+  sequence must be that vertex. The inverse limit is a point.
+
+Both choices of maps are simplicial and have finite descriptions.
+The second example is excluded if the contract requires
+surjections. Its purpose is to identify the role of bonding
+hypotheses. It does not dismiss a stronger contract containing them.
+
+Information in higher-dimensional cycles also need not be visible to a loop test. For
+example, a degree-two self-map of $S^3$ can be made by suspending the degree-two circle map
+twice. The resulting map is onto and its action on top homology is multiplication by two.
+Iterated compositions have degree $2^j$ after
+$j$ steps. No stage has a noncontractible loop.
+
+An argument based only on loops would assign the same reading to that
+tower and the identity tower. The map on top homology records their
+difference. Both bonding rules have short internal descriptions. The
+absence of an external catalogue cannot by itself make them equivalent.
+
+To use a proposed $\kappa$-stability criterion, specify
+what the tests preserve, which bonding maps are allowed
+and the comparison between stages. Prove the asserted
+pro-homotopy equivalence or homeomorphism in the specified
+category.[^b07-44] A sufficient special case for a
+homeomorphism is a tower of spheres whose bonding maps are
+all homeomorphisms. The first coordinate then determines
+a unique coherent lift, continuous in each coordinate.
+
+The proposed conclusion for the wider class remains
+open. It has no role in the physical source equation.
+
+### 07.33.2 Minimal plaquette and the gauge mass gap
+
+**Proof target.** A finite set of positive cycle costs has a
+positive minimum when nonempty. The open step is a lower bound on a
+Hamiltonian spectrum, including a uniform comparison if the scene
+is refined. A positive cost for one plaquette is insufficient.
+
+The proposal uses a symmetry of outgoing labels invisible
+to the local tests. A path has a group-valued transport
+$q(\gamma)$. A loop with $q(\ell)\ne1$ can carry a detectable
+excitation if the chosen tests distinguish that holonomy.
+
+Take positive step weights $W_{\rm ext}=\varphi^{-1}$
+and $W_{\rm int}=\varphi^{-2}$. For a nonempty cycle
+charged additively, with no subtraction, the cost is at
+least the smaller weight. Three further questions arise.
+
+1. Is every physical excitation detected by such a loop?
+  Test-invisible modes require a specified quotient.
+2. Does the comparison with vacuum retain a positive difference?
+  Two distinct cycles of equal cost can have different holonomies.
+3. How does the action difference compare with the excitation energy of the actual Hamiltonian?
+
+For the third step the proposed inequality is
+
+$$
+E_1-E_0\ \ge\ c\,\Delta S_{\min}>0 .
+$$
+
+Here $E_1$ must mean the lowest level above the full ground space. A bound uniform over a sequence of
+systems requires fixed units and a positive lower bound
+on $c\,\Delta S_{\min}$ independent of resolution.
+
+The feedback and commutator calculation in Book 04 and the scope of
+`GAUGE-BOUNDARY-LAW` in Book 05 concern loss, return or exclusion
+of specified poles. Absence of a selected pole does not bound every
+excitation energy. A comparison of the two operators is required.
+
+A finite test of the logical implication is useful.[^b07-45] Keep the step cost fixed and vary the size of
+a simple cycle. Then the smallest nonzero eigenvalue
+can decrease even while the local rule is unchanged.
+
+For the unit cycle Laplacian multiplied by $w=\varphi^{-2}$, Fourier modes give
+
+$$
+\lambda_1(N)=4w\sin^2(\pi/N)>0,\qquad
+\lambda_1(N)\longrightarrow0 .
+$$
+
+This is a test of the inference from positive local cost to a uniform spectral bound. A gauge Hamiltonian could have additional constraints. Deriving and using them is the unresolved step. The [continuum Yang–Mills problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) also requires a construction of the quantum theory.[^b07-46]
+
+## 07.34 What Book 08 can use
+
+The finite trace identities, bounds and controlled examples give checks for candidate cosmological operators. A comparison with data needs a background, a physical redshift law, an observation window, uncertainties and a specified likelihood. A trace or an uncalibrated ratio does not determine a survey amplitude or the present expansion rate.
+
+## 07.35 The transverse-traceless sector
+
+A transverse-traceless (TT) mode is a symmetric perturbation satisfying a specified transversality condition and zero trace in a specified metric. The words *specified* matter here.
+
+[FiniteSpin2](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean) uses a rational symmetric matrix, ordinary diagonal trace and a supplied transversality predicate. The input `FiniteWeakFieldQuotient` contains representatives and proofs of reconstruction and of the two annihilation statements. The following theorems extract these properties.
+
+- `finite_weak_field_quotient_yields_tt_representative`
+- `finite_gauge_trace_quotient_closed`
+- `finite_conserved_stress_spin2_coupling_closed`
+- `finite_trace_mode_removed_from_spin2_carrier`
+
+**An independent trace condition.** For the Lorentzian conventions of §07.38 take $T=\operatorname{diag}(0,0,1,1)$. It satisfies $T\eta k=0$, yet $\operatorname{Tr}(T\eta)=-2$. Transversality alone does not eliminate the trace. A scalar Poisson response gives neither the quotient nor the physical stress map.
+
+## 07.36 What fixes the tick ratio?
+
+[FiniteCausalTickSection](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean) assumes that the line tick and time tick are both equal to one positive section tick. Dividing them gives one, also after a common positive rescaling. This is `finite_causal_tick_section_cone_speed_eq_one`.
+
+`D0.Bridge.FiniteLorentzTickGaugeClosure` combines this equality with `roleSignature = (1,3)`. Its export lemmas distinguish that ordered pair from $(4,0)$ and $(2,2)$. To turn a tick ratio into a signal speed, an evolution must carry a disturbance a specified distance per tick and constrain faster propagation.
+
+## 07.37 What the dynamics theorem takes as input
+
+[FiniteSpin2Dynamics](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean) includes a function from TT modes to TT modes. It also requires proofs of the propagation equation, unique coupling, the two-polarization interpretation and exclusion of scalar and vector ghosts. `finite_spin2_dynamics_closed` collects the four supplied proofs. To apply it one must state those predicates for a physical evolution and discharge them.
+
+An identity map and a zero map both preserve a linear TT subspace. They have quite different predictions for a second observation. The image condition cannot select a propagation equation.
+
+
+## 07.38 The explicit four-role projector
+
+In [FiniteSpin2WaveOperator](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean) use the four-coordinate conventions
+
+$$
+\eta=\operatorname{diag}(1,-1,-1,-1),\qquad k=(1,1,0,0)^\top,\qquad u=(1,0,0,0)^\top .
+$$
+
+The two polarizations vanish outside the last two coordinates. There their matrices are
+
+$$
+e_+=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+e_\times=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+$$
+
+For $\langle A,B\rangle=\operatorname{Tr}(A\eta B\eta)$ the two are orthogonal with squared norm two. Hence
+
+$$
+\Pi h=\tfrac12\langle e_+,h\rangle e_+
+       +\tfrac12\langle e_\times,h\rangle e_\times,\qquad
+W_L(h)=\Pi L(\Pi h).
+$$
+
+`PiTT4` is idempotent and kills the trace direction $\eta$ and the gauge directions $k\xi^\top+\xi k^\top$. Its image is TT. For `WTT4`, vanishing on those inputs also uses $L(0)=0$. Nonnegative energy requires positivity of $L$ on the TT sector. Taking $L=-I$ gives energy $-2$ on $e_+$ while preserving that sector.
+
+The exact test `vp_finite_spin2_wave_operator_concrete.py` checks all ten basis elements of symmetric four-by-four matrices. Its positive energy example uses $L=I$, so $W_I=\Pi$. It tests no spatial or temporal propagation.
+
+## 07.39 Counting polarizations
+
+The explicit projector has rank two and kernel dimension eight (`D0-SPIN2-001`). The two matrices above are linearly independent, and every output is a linear combination of them. The corresponding component arithmetic is $10-8=2$.
+
+`D0.Geometry.FiniteSpin2DOF` evaluates the supplied massless count $d(d-3)/2$ at $d=4$. To interpret the eight removed dimensions as gauge and constraints in a particular dynamics one needs its equations and a proof of independence of the reductions. The four gauge generators and one trace generator alone span at most five dimensions.
+<a name="0740-entropic-archive-to-macro-einstein-interface"></a>
+## 07.40 Capacity, flux and a macroscopic interpretation
+
+[EntropicArchiveInterface](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean) uses symmetric nonnegative edge weights. A region $S$ has cut capacity
+
+$$
+C(\partial S)=\frac14\sum_{i\in S,j\notin S}w_{ij}.
+$$
+
+Nonnegativity and symmetry of the graph Laplacian follow at the indicated scope. Zero net flux at each vertex implies zero total flux. The tension energy result uses the supplied sign hypotheses (`D0-GRAVITY-ENTROPIC-ARCHIVE-001`). The divisor four is in the definition.
+
+In `D0-MINCUT-001` the only positive directed arcs are $0\to2$ and $1\to3$, each of capacity two. The cut from $\{0,1\}$ counts both, while the cut from $\{0,2\}$ to its complement costs zero and separates 0 from 3. The latter realizes the minimum.
+
+`D0-FOURCOLOR-HORIZON-CAPACITY-001` and `vp_fourcolor_horizon_capacity.py` compare $K_4$ with the scene. Four pairwise adjacent vertices require four colours. The scene has a three-colouring (§07.21). These results do not select the entropy normalization.
+
+`D0-GRAVITY-MACRO-EINSTEIN-INTERFACE-001` packages finite hypotheses (§07.18). The missing physical step is to derive the same action and source that enter the independent equations of §07.0.
+
+## 07.41 From heat traces to a finite response
+
+For a graph Laplacian $\Delta$ one possible local statistic is $I(S,u)=\sum_{i\in S}(\exp(-u\Delta))_{ii}$. The comparison $I(S,u)\ge C(\partial S)$ defines a saturation test. At $u=0$ the left side is $|S|$. Choosing the whole graph sets the right side to zero. The test can hold without any obstruction to causal access. It needs a physical choice of region, heat time and capacity units.
+
+### Three tests of a four-dimensional grid
+
+1. **Scaling.** `vp_archive_heat_trace_weyl_dimension.py` gives effective dimensions 4.081, 4.042, 4.018 and 4.010 at sides 48, 64, 96 and 128. Two axes give 2.005 at side 128 (`D0-ARCHIVE-HEATTRACE-001`). [Book 06 derives](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling) the fourth power from the supplied axes and shows why the coefficient $1/(16\pi^2)$ requires refinement before short time. Holding the side fixed gives zero for the same scaled limit.
+2. **Fit.** In `vp_archive_heat_trace_expansion_fit.py` a fit of $u^2\Theta(u)$ to $a_0+a_1u+a_2u^2$ at side 128 gives relative RMSE $0.0009124$ and $a_1\simeq-0.00541$ (`D0-HEAT-TRACE-FIT-001`). Finite spacing and the time window matter even on a flat torus. Compare with the analytic assumptions in §07.6.
+3. **Admissibility.** `D0-SPECTRAL-ACTION-ADMISS-001` assumes the heat trace, signature and cutoff conditions. `vp_spectral_action_expansion_stability.py` checks the finite model. An Einstein term would require control on curved inputs and their variations.
+
+### The edge derivative and the conserved matrix
+
+For symmetric edge data $h_{ij}$ with zero diagonal and positive vertex weights $\rho_i$, define
+
+$$
+S_{A2}=2\sum_{\{i,j\}}\frac{h_{ij}^2}{\rho_i\rho_j},\qquad
+M_{ij}=\frac{h_{ij}}{\rho_i\rho_j},\quad
+D_M=\operatorname{diag}(M\mathbf1),\quad L_M=D_M-M .
+$$
+
+The derivative for each **unordered** edge is $4M_{ij}$. Put these values in both off-diagonal positions of a symmetric matrix $G_{A2}$. Its pairing on unordered edges counts each entry once. The full Frobenius pairing would need a factor $1/2$. With divergence defined by row sums,
+
+$$
+G_{A2}=4D_M-4L_M=4D_M-2\,\mathrm{einsteinResponse}(L_M),
+\qquad \mathrm{einsteinResponse}(L)=2L .
+$$
+
+The latter has zero row sums (`D0-SPECTRAL-EINSTEIN-001`). At unit edge and vertex weights the former has row sums $96,88,80$ on the three parts, totalling $2872$. This equals four times the total degree, so the vector cannot be the neutral scalar source in §07.32. Each entry is $16C(\partial\{j\})$ in the convention of §07.40.
+
+The only diagonal subtraction cancelling those sums is $4D_M$. Even allowing any matrix $T$ with $T\mathbf1=0$ leaves a lower bound. On a degree-24 vertex the row sum of the difference is 96, so
+
+$$
+\|G_{A2}-T\|_{\max}\ge96/33=32/11 .
+$$
+
+This is `D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001` on this scene and with this divergence. For positive weights the more general identity is
+
+$$
+\sum_i h_{ij}(G_{A2})_{ij}=-2\rho_j\,\partial_{\rho_j}S_{A2}.
+$$
+
+It follows by differentiating each incident term. Removing the factor $h_{ij}$ is valid on Boolean edges. The [rational replay](../04_CERTIFICATES/einstein_field_eq_check.py) checks the identities and controls. Changing to a weighted Laplacian $\rho^{-1/2}L\rho^{-1/2}$ changes the null vector to $\sqrt\rho$ and hence the conservation test.
+
+### Why the projection matters for the matter–gravity question
+
+A symmetric matrix $E$ with zero diagonal has a unique diagonal completion with zero row sums, $E-\operatorname{diag}(E\mathbf1)$. The space of symmetric matrices annihilating $\mathbf1$ is the space of symmetric forms on $\mathbf1^\perp$. Removing one trace leaves dimension $32\cdot33/2-1=527$ on the scene.
+
+For $G=2L$, $\operatorname{Tr}G=1436$. Removing trace **along $L$** gives zero by construction. For the Frobenius-orthogonal projection put $H=I-\mathbf1\mathbf1^\top/33$. On the zero-row-sum space $\langle H,T\rangle=\operatorname{Tr}T$. Thus
+
+$$
+G_0=G-\frac{\operatorname{Tr}G}{32}H,\qquad
+\|G_0\|_{\rm HS}^2=4(15708+718)-1436^2/32=2527/2 .
+$$
+
+`vp_hodge_links_carrier_nogo.py` compares the two projections. The [A-GRAV review](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L14) withdrew the projection-independent claim. The representation question in `D0-HODGE-LINKS-001` remains open. In particular a map to the two polarizations of §07.38 needs frame or symmetry data. A nonzero traceless matrix on vertices supplies no such map.
+
+### Where 359 is reused
+
+`D0-SCENE-001` gives $|E|=359$. Both $\operatorname{Tr}L=718$ and the count $15708-14990=718$ of two-step immediate returns use the same directed edges. The mean degree is $718/33$. Individual degree weights normalized by 718 are $12/359,11/359,10/359$, with multiplicities 9, 11 and 13.
+
+`D0-EDGE-INVARIANT-CROSS-SECTOR-001` and `vp_edge_invariant_cross_sector.py` trace several uses of the edge count.
+
+| Calculation | Entry |
+|---|---|
+| Squared off-diagonal entries, once per edge | `D0-SCENE-SPECTRAL-ACTION-001` |
+| $359\varphi^{-2}-\varphi^{-5}$ in the proposed inverse coupling | `D0-EDGE-ALPHA-001` |
+| Cubic $x^3-359x-2574$ and its simple roots | `D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`, `D0-YUKAWA-COMMUTANT-SPECTRUM-001` |
+| Product $359/160$ of the two nonzero normalized quotient eigenvalues | `D0-SCENE-ACTIVE-EIGENVALUES-001` |
+
+The graph identities persist when the last part has 15 vertices and the edge count changes to 399. The coupling proposal is specific to the original scene. Shared input creates a correlation (compare `D0-XI5-CROSS-SECTOR-001`). It does not imply that the two operators describe the same dynamics. The nonzero resultant in `D0-SDE-CUBIC-SPECTRAL-DISJOINTNESS-001` excludes the indicated common root.
+
+## 07.42 A model with an invisible archive coordinate
+
+[ArchivePhasonDarkMatter](../03_FORMALIZATION/D0/Physics/ArchivePhasonDarkMatter.lean) defines the electromagnetic response of the archive coordinate to be zero. Given positive strain energy it constructs a metric response equal to that energy. These are the assumptions behind `archive_phason_strain_em_dark_metric_visible`.
+
+In `vp_archive_phason_dark_matter.py` the values $(0,1/3,4/3,2)$ give differences $(1/3,1,2/3)$ and squared energy $14/9$. Adding this to $5/2$ gives $73/18$, while projection onto the active coordinate leaves its reading unchanged. A physical application requires independent derivations of both couplings and a comparison with other sources.
+
+## 07.43 Where information crosses a measurement boundary
+
+Let $P$ be an orthogonal projection onto the retained subspace of a finite Hilbert space, $Q=I-P$ and $U$ a unitary step. On the input side the support of $QUP$ is $(\ker QUP)^\perp$. It identifies directions that can transfer amplitude out of the retained subspace. For a unit vector $v$ in $P$ the lost squared norm is $\|QUPv\|^2$. A nonzero block need not affect every input or erase any particular message.
+
+Set $A=PUP$. The two positive operators for outward and return transitions are
+
+$$
+F_P=(QUP)^\dagger QUP=P-A^\dagger A,\qquad
+F_Q^{\rm emit}=(PUQ)^\dagger PUQ .
+$$
+
+Their traces agree. Indeed $PUQU^\dagger P=P-AA^\dagger$, so both traces equal $\operatorname{rank}P-\|A\|_F^2$. This rules out a net direction from a single unrestricted trace comparison. Individual states can still give different transfer probabilities.
+
+## 07.44 From a fixed split to a history
+
+To combine local boundaries, first specify the shared space, projections and overlap rules. Counting an overlapping support twice changes the apparent capacity. A choice of local cuts alone gives neither a common observer nor a physical horizon. In the proposed saturation model the occupied fraction approaches one and the cost of extension diverges. Each is a dynamical hypothesis.
+
+A [two-time comparison and its limits](../02_REGISTRY/research/MEMO_D0_V16_SEAM_PURIFICATION_SECTION_MAP.md) illustrate what extra data can change. The selected history gives a normalized difference $1183/5475$ even though each full tick balances. For a remnant of mass $M_0$ and purification time $\tau_C$, the same analysis still needs two functions on the history $x$,
+
+$$
+M_0=(\Lambda_{\rm act}/c^2)\,\mu(x),\qquad
+\tau_C=(h/\Lambda_{\rm act})\,b_{\rm Bondi}(x).
+$$
+
+`EXP-D0-V16-SEAM-PURIFICATION-SECTION-MAP` found that the stated inputs leave both functions undetermined. The external comparison $\tau_C\ge(4/\alpha)M_0^4/\hbar^{3/2}$ in the cited conventions can only be made afterwards. Solving it backwards would put the target into the calibration.
+
+## 07.45 What the emission operator can measure
+
+For a normalized incoming archive mode $\psi_{\ell,\omega}$, a transmission probability is $\langle\psi_{\ell,\omega},F_Q^{\rm emit}\psi_{\ell,\omega}\rangle$. It lies in $[0,1]$ because $PUQ$ is a contraction. For an input projector $\Pi$ within $Q$, $\operatorname{Tr}(\Pi F_Q^{\rm emit})=\|PUQ\Pi\|_F^2$ sums this quantity over an orthonormal basis of that subspace. To measure output along an axis one would instead insert the axis projection on the output side. A jet model still needs an axis, occupations, transport, energy and time calibration.
+
+### Gauge generators at the same boundary
+
+With Hermitian $g$, $[P,g]=PgQ-QgP$. These off-diagonal blocks are orthogonal in the Frobenius inner product and adjoint to each other before the minus sign. Consequently
+
+$$
+\|[P,g]\|_F^2=2\|QgP\|_F^2.
+$$
+
+The algebraic decomposition in `D0.VNext2.GaugeBoundaryCommutator` and the finite checks `vp_gauge_boundary_commutator_obstruction.py` and `vp_gauge_boundary_commutator_theorem.py` support `D0-CVFT-F6`. In a basis adapted to the $20+13$ split, one crossing entry of magnitude at least one gives a lower bound of two. Rescaling $g$ by a small positive real removes any uniform floor without that normalization. The continuum mass gap remains a separate question.
+
+## 07.46 A laboratory comparison
+
+The [dusty-plasma experiment](https://doi.org/10.1063/5.0310772) discussed in Book 06 offers a way to distinguish attraction near the beam periphery from clearing in the core. Testing an analogous rule here requires a map from the local force balance to a specified transition probability. The analogy alone predicts neither a jet nor its power.
+
+## 07.47 Three different order tests
+
+1. In the four-dimensional example of Book 02 §02.9A and Book 06, $[J,Y]e_1=-e_3$. A record that separates the outputs detects the order. Which order preserves a required history depends on the later tests.[^b07-47]
+2. If a fold is instead $Y:V_{12}\to V_4$, the comparison is $J_4Y-YJ_{12}$. Both localizations must be defined. A six-bit address has 64 possibilities, which supplies neither of those maps.[^b07-48] Claims of a unique admissible order or time arrow need independent evidence.[^b07-49][^b07-50]
+3. The cyclic shift and phase in `D0-SOLENOID-001` have a rank-one boundary defect for the specified irrational winding. The numerical comparison in Book 02 §02.36 (`D0-SOLENOID-GRAVITY-001`) finds no eigenvalue one of $D^2$ within $10^{-10}$, whereas the projector of §07.38 fixes a plane. An identification at this scale would need an explicit map carrying the operator and source.
+
+## 07.48 Merger mass loss in a fixed catalog
+
+Write $m=m_1+m_2$, $\eta=m_1m_2/m^2$ and $\chi=\chi_{\rm eff}$. The catalog comparison uses the same source-frame mass units throughout. The estimated loss fraction is $y=1-m_f/m$. The proposed predictor is
+
+$$
+\xi=\eta\left[\frac38+\varphi^{-1}(4\eta-1)+\frac{\chi}{8}+\frac{\chi^2}{3}\right],
+\qquad \widehat y=1-\sqrt{1-\xi},\qquad 0\le\xi<1 .
+$$
+
+The [GWOSC snapshot of 18 December 2026](https://zenodo.org/records/25386521) contains 492 events in `GWTC/GWTC.json`. Require three reported masses, spin and at least one of the search fields `p_astro` and `far`. This leaves 324 records. The existing binary black hole proxy also requires both components at least three solar masses and a nonnegative catalog loss. These last two cuts remove seven and two records respectively.
+
+| Predictor on the same 315 events | Root mean square error in loss fraction |
+|---|---:|
+| Displayed coefficients | 0.007446 |
+| Set the coefficient of $4\eta-1$ to zero | 0.009421 |
+| Constant sample mean | 0.009504 |
+
+The formula beats both controls on the restricted sample. On all 324 complete records it **fails** the domain check for GW190814, GW191219_163120 and GW200210_092254. The [summary](../05_EXPERIMENTS/GWOSC/ligo_current_mass_defect_summary.json) also reports the older convention that filled absent spins with zero and omitted the search-field requirement. None of the coefficients were adjusted here.
+
+`D0-PASSPORT-LIGO-CATALOG-001` remains open for physical validation. The inputs and final mass are related catalog estimates. The comparison ignores their joint uncertainty and provides no independent measurement of emitted energy. See the [data and replay instructions](../05_EXPERIMENTS/GWOSC/README.md).
+
+## 07.49 Critical collapse and discrete self-similarity
+
+The [large-dimensional Einstein–massless-scalar analysis](https://arxiv.org/abs/2601.14358) constructs solutions periodic in logarithmic scale and studies restrictions on the profiles. A recurrence of readouts could be compared with such a period only after identifying a scale coordinate and a map to the readout. A null surface in the solution has no assigned D0 capacity.
+
+`D0-CRITICAL-COLLAPSE-001` checks a citation. [CriticalCollapseDSS](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean) constructs a record with period one and truth-valued fields set to `True`. It imposes no scalar field equation. The historical labels `D0-GRAV-DSS-001`, `D0-GRAV-DSS-002`, `D0-GRAV-DSS-003`, `D0-GRAV-DSS-004` and `D0-GRAV-DSS-NOGO-001` name the recurrence, horizon, filter, periodic interpretation and monotonicity questions. They do not establish a universal birth mechanism for black holes.
+
+## 07.50 Capacity, rank and unitarity
+
+**Boundary normalization.** Give each group of four cells one capacity unit. For $N=A/a_0$ cells, the resulting quantity is $N/4$ (`D0-BH-CAPACITY-A4-001`). At five cells that is $5/4$, whereas there is only one complete group. A four-letter alphabet would also permit $4^N$ independent strings and maximum Shannon entropy $N\log4$. A choice of normalization and an area calibration precede a physical area law.
+
+**Rank.** Let $H=H_A\oplus H_E$, $\dim H=D>0$, $\dim H_A=a$. An off-diagonal map has rank at most
+
+$$
+r(a)=\min(a,D-a)=D/2-|a-D/2|.
+$$
+
+The largest normalized value is $\lfloor D/2\rfloor/D$. For $D=33$ it is $16/33$ at both 16 and 17. This elementary profile is sometimes called a finite Page curve here. [Page's entropy calculation](https://arxiv.org/abs/gr-qc/9305007) uses a tensor product and a distribution of pure states. No subsystem entropy follows from the direct-sum dimensions.
+
+- `D0-PAGE-CURVE-FINITE-RANK-OWNER-001`, `D0.Gravity.PageCurveFiniteRankOwner` and `vp_page_curve_finite_rank_owner.py` give the dimension bounds.
+- `D0-PAGE-TURNING-POINT-RANK-THEOREM-001`, `D0.Gravity.PageTurningPointRank` and `vp_page_turning_point_rank.py` deal with the maximum.
+
+**Reversibility.** The Lean statement `information_unitarity_owner` uses $D=a+e$ as a hypothesis. On a fixed space a permutation, a dilation and a many-to-one projection can all leave the ambient dimension unchanged. Only the first of these three examples preserves inner products (`D0-BLACK-HOLE-INFORMATION-UNITARITY-OWNER-001`, `vp_black_hole_information_unitarity_owner.py`). Loss to an inaccessible sector is compatible with a globally unitary operator when that operator is supplied. The label `D0-BH-CAP-NOGO-001` carries no separate proof.
+
+**Coupling.** In `vp_horizon_feshbach_radiation_owner.py` the example $3\times30$ block has a minor $13/120$ and rank three. The third column and the Frobenius norm bound its squared operator norm between $10/9$ and $5269/3600$. Hence this example cannot serve unchanged as $PUQ$ in §07.45 (`D0-HORIZON-FESHBACH-RADIATION-OWNER-001`). A coupling in a generator and a subblock of a unitary step have different constraints. The physical spectrum still needs `ASSUMP-HAWKING-SPECTRUM`.
+
+## 07.51 Initial compactness and a possible reflector
+
+### 07.51.1 Which radius?
+
+[Jampolski and Rezzolla](https://arxiv.org/abs/2509.15302v2) study a fine-tuned formation model with a de Sitter core. The $3/8$ restriction concerns **initial** stellar compactness (`ASSUMP-GRAVASTAR-GR-EXTERNAL`). At a Schwarzschild horizon $M/(2M)=1/2$ is constant. The ratio $M/R_{\rm initial}$ varies with the initial radius, and so does its reciprocal. These facts are the scope of `D0-COMPACTNESS-DEF-FORCING-001`.
+
+For a static example compare $f_{\rm in}=1-(R/L)^2$ and $f_{\rm out}=1-2M/R$. The adopted shell sign requires $0<f_{\rm out}<f_{\rm in}$. At $M=1$, $R=8/3$, $L=4$ the values are $1/4<5/9$. At $L=3$ both remain positive but their ordering reverses. At $R=3$, $L=4$ the sign requirement holds at a different compactness. These tests in `vp_gravastar_os_arrest.py` (`D0-GRAVASTAR-FORMATION-BRIDGE-001`) leave the collapse history unspecified.
+
+### 07.51.2 Conditional algebra
+
+If $2C=\sin^2\theta$ and $\cos\theta=4C-1$, then
+
+$$
+2C=1-(4C-1)^2,\qquad 2C(8C-3)=0.
+$$
+
+The nonzero root is $3/8$ (`D0-COMPACTNESS-LIMIT-001`, `vp_gravastar_compactness.py` and [CompactnessLimit](../03_FORMALIZATION/D0/Gravity/CompactnessLimit.lean)). The arithmetic $3/2^3=3/8$ supplies neither angle relation. The echo delay in §07.0 and Book 09 assumes a **final** reflecting surface at $R/M=8/3$. That is a separate physical proposal.
+
+### 07.51.3 Which quadratic form?
+
+The quotient on zone constants has $B_{ij}=n_j$ for $i\ne j$ and zero diagonal, where $n=(9,11,13)$. For $W=\operatorname{diag}(n)$, $WB=B^\top W$. Thus $W^{1/2}BW^{-1/2}$ is symmetric with real spectrum. Its characteristic polynomial is
+
+$$
+x^3-\sum_{i<j}n_i n_j\,x-2n_1n_2n_3=x^3-359x-2574 .
+$$
+
+The discriminant is $6\,185\,264$. Each of $-12.0791,-9.7583,21.8374$ lies within $0.00005$ of a root. The [proof](../03_FORMALIZATION/D0/Combinatorics/TripartiteSignatureGeneral.lean) evaluates the determinant and checks a change of sign across each rounding interval. The intervals are disjoint, so they account for the entire cubic (`D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`, `vp_rank3_cubic_symmetric_functions.py`, `D0-RANK3-METRIC-TRANSPORT-001`, `vp_rank3_metric_transport.py`). At equal sizes $n_i=s$ the polynomial factors as $(x-2s)(x+s)^2$. The signs also follow from the quadratic form in Book 06 §06.36.1.
+
+The form $t^2-x^2-y^2-z^2$ instead has four arguments. `D0-RANK3-CAUSAL-CONE-001` and `D0-RANK3-CAUSAL-CONE-FORCING-001` evaluate a specified Minkowski form (`D0.Synthesis.RankCausalConeForcing`, `vp_rank3_causal_cone_forcing.py`). A contracting eigenvalue and three distinct real roots do not identify physical axes, rule out a Euclidean form or set a speed. The edge distance of §07.26 (`vp_connes_distance_geodesic.py`) is also independent of a clock.
+
+## 07.52 Which limit would finish the argument?
+
+For any pseudometric space assume $d(x_k,x_{k+1})\le C\delta_0^k$ with $C\ge0$ and $\delta_0=1/(2\varphi^3)=\varphi-3/2$. Since $1/10<\delta_0<3/25$, the triangle inequality gives, for $m>k$,
+
+$$
+d(x_k,x_m)\le C\delta_0^k\frac{1-\delta_0^{m-k}}{1-\delta_0}
+\le\frac{C\delta_0^k}{1-\delta_0}.
+$$
+
+This gives the Cauchy property and, in a complete space, the same tail bound to the limit (`D0-GHP-GOLDEN-CAUCHY-BOUND-001`, `D0-GHP-GOLDEN-CAUCHY-SEQUENCE-001`, `D0-GOLDEN-PSEUDOMETRIC-CAUCHY-OWNER-001`). `D0-GROMOV-HAUSDORFF-DEQUARANTINE-001` is withdrawn. `D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001` requires actual stage algebras, Lip-norms, admissible comparisons and a distance bound (`ASSUMP-RIEFFEL-GHP`).
+
+**Spectral windows.** Even $D=\mathrm{diag}(-1,1)$ and $D+aI$ have spectra at most $a$ apart for $0<a\le1$, yet clipping to $[-1,1]$ leaves $\{-1,1\}$ and $\{-1+a\}$ at distance $2-a$. The [Lean estimate and counterexample](../03_FORMALIZATION/D0/Continuum/SpectralPropinquityContinuityBridge.lean) explain the extra hypothesis in `D0-SPECTRAL-PROPINQUITY-CONTINUITY-BRIDGE-001`. A bound on the distance between the two nonempty windows by $C$ times the stage distance must itself be proved.
+
+[Connes reconstruction](https://arxiv.org/abs/0810.2088) requires structure on a commutative spectral triple beyond a list of eigenvalues. The [conditional Lean statement](../03_FORMALIZATION/D0/Bridge/ConnesReconstructionBridge.lean) simply joins supplied witnesses (`ASSUMP-CONNES-RECONSTRUCTION`). [Jacobson's thermodynamic argument](https://arxiv.org/abs/gr-qc/9504004) uses the Clausius relation, local causal horizons and a specified entropy density. Counting cells in §07.50 alone supplies none of those conditions.
+
+**Return to §07.0.** For the current route to GR the decisive limit concerns the full equations on admitted histories. A convergent metric can accompany a different matter source. To use the existing solutions, first derive the compulsory comparison on the record, then its full price and the pullback of every independent variation. Check both the limit of admitted solutions and the recovery of the stated continuum solutions.
+
+### Reading the field test directly from the record
+
+Can both verdicts survive while the field equation fails? Use the local class of §07.0. At one current copy change a single old order by either available sign. Keep every other setting and the past fixed, and update **all** uses of that sign. Let $\Delta K_*$ be the change in the number of immediately repeatable complete inputs in [Ск26](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии). This counts names, including mistakes. A sample frequency has different weights.
+
+Put $h=1/n$, $M=n^6$, $T=n^{12}$. Cancel the $q$ identical copies and the $D_2=3432$ paths for each signed pair, giving the integer $d=\Delta K_* /(qD_2)$. First check when a corrected bit arrives. If both lists start equal and the moving bit changes, a contact that admits only equal lists cannot deliver the correction at the turnaround. A later return can undo the change. Count the pairs of consecutive joint contacts in the actual schedule. In (Ск34) all $2l-1$ interior contacts are joint, giving $2l-2$ adjacent pairs. Opening the turnaround splits them into two runs of $l-1$ joint contacts. They contain $2l-4$ adjacent pairs in total. At $l=2$ this leaves zero sensitivity.
+
+For the same transfer and fixed schedule let $b$ be the number of those pairs. Each contributes $N-K_*$ exits. A transition from full to joint access contributes $N^2-N$ independently of the field, and a transition to full access contributes zero. The heat trace remains unchanged. The determinant changes the price by $-m_c j(1)b\Delta K_*$. Require $b>0$ before cancelling it against the same factor in the gain. Divide by the gain with that same factor in [Ск35](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77е-цена-в-физических-переменных), the cell volume $h^4$ and the step magnitude $1/M$. The absolute response density and one possible finite test are
+
+$$
+r=\frac{n^8|d|}{32(2T)^4},\qquad
+r\le\sqrt h\quad\Longleftrightarrow\quad n^{17}d^2\le[32(2T)^4]^2.
+$$
+
+No real eigenvalues or small differences between large prices need be computed. A single changed link uses the original $K=h\omega$ coordinate. Multiplying that response by $h$ too early can hide a discrepancy.
+
+* **Recovery.** For the stated regular solution samples, each of the 74 densities in either direction is $O(h)$, by Ск37–40. Thus every inequality holds eventually. The tolerance $\sqrt h$ is a convenient choice tending to zero more slowly than $h$.
+* **Necessity.** For convergent regular centres, require the inequalities eventually at every free site and link on each compact interior region, for every independent current copy. The dual norm there is bounded by $74$ times the region's grid volume times $\sqrt h$. Copy weights sum to one. Earlier releases contribute the separate tail in [Ск43](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление), which must tend to zero. The full residual therefore vanishes on interior tests. The 32 internal rows and the right lift in §07.0 give the remaining equations. One passing site or one mesh cannot do this.
+
+As a local check, use [the two signed changes](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L1254-L1268) at the [four centres](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L1426-L1456) with $n=64$. Count entries of `issued_source(n, sample, markers)` for which $nr^2>1$. Out of 148, the solution fails zero, the flat and curved stress controls fail four and eighteen, and the unrestricted control fails 118. Both stress controls use the same scalar profiles. These records use the same verification rule. Stationarity is the extra physical law in [§03.25](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action). The integer comparison applies that law under the proposed identification of the price. It does not derive the law from M1.
+
+## Sources for the historical notation
+
+The following labels locate earlier derivations and proposals. The hypotheses in the text control their use.
+
+[^b07-3]: GOLDEN DEF II.4.APPX5.14.0, THE II.4.APPX5.14.3
+
+[^b07-4]: GOLDEN DEF II.4.APPX5.15
+
+[^b07-5]: GOLDEN THE II.4.APPX5.15.0b
+
+[^b07-6]: GOLDEN DEF II.4.APPX5.16.3
+
+[^b07-7]: GOLDEN LEM II.4.APPX5.16.3b
+
+[^b07-8]: GOLDEN DEF II.4.APPX5.16A, THE II.4.APPX5.16A.4
+
+[^b07-9]: GOLDEN CHK 21.K.2, DEF 21.K.1
+
+[^b07-10]: GOLDEN COR II.4.APPX5.21.C
+
+[^b07-11]: GOLDEN DEF II.4.APPX5.21
+
+[^b07-12]: GOLDEN THE II.4.APPX5.22.3
+
+[^b07-13]: GOLDEN THE II.4.APPX5.22.3, micro-example II.4.APPX5.21.EX1
+
+[^b07-14]: GOLDEN DEF II.4.APPX5.21, THE II.4.APPX5.22.3, COR II.4.APPX5.21.C
+
+[^b07-15]: GOLDEN THE II.4.APPX5.16A.4
+
+[^b07-16]: GOLDEN THE II.4.APPX5.23.1
+
+[^b07-18]: GOLDEN DEF II.3.10
+
+[^b07-19]: GOLDEN LEM II.3.12
+
+[^b07-20]: GOLDEN DEF II.3.15
+
+[^b07-23]: v17 IR-Lorentz Hull-Pushforward Lock, `SCHUR-LOCKED`
+
+[^b07-24]: v17 IR-Lorentz Hull-Pushforward Lock
+
+[^b07-25]: GOLDEN DEF 75.1, BOOK VI Extensions §75
+
+[^b07-26]: GOLDEN LEM 75.2, BOOK VI Extensions §75
+
+[^b07-28]: GOLDEN COR II.4.7, BOOK-II-MECHANISM
+
+[^b07-29]: GOLDEN DEF II.4.4
+
+[^b07-32]: GOLDEN THE 7.6, v17 BOOK_07 §07.8
+
+[^b07-33]: GOLDEN THE 07.8B, v17 BOOK_07 §07.8B
+
+[^b07-34]: GOLDEN THE II.4.APPX5.23.1
+
+[^b07-35]: GOLDEN THE II.4.APPX5.23.B1
+
+[^b07-36]: GOLDEN THE II.4.APPX5.22.3. For the conditional definition see §07.4.
+
+[^b07-37]: GOLDEN DEF II.4.SR.2
+
+[^b07-38]: GOLDEN DEF II.4.SR.3, DEF II.4.SR.4
+
+[^b07-39]: GOLDEN THE II.4.SR.5
+
+[^b07-40]: GOLDEN COR II.4.SR.6
+
+[^b07-41]: GOLDEN DEF II.4.SR.2–4, THE II.4.SR.5, COR II.4.SR.6
+
+[^b07-42]: GOLDEN REM II.4.SR.1.PROSYS
+
+[^b07-43]: GOLDEN THE 25.1.1
+
+[^b07-44]: GOLDEN BRIDGE 25.B
+
+[^b07-45]: GOLDEN THE 26.1.1
+
+[^b07-46]: GOLDEN BRIDGE 26.B
+
+[^b07-47]: GOLDEN THE 77.1, the proposed order of J and Y.
+
+[^b07-48]: GOLDEN DEF 75.1 / LEM 75.2
+
+[^b07-49]: GOLDEN THE 77.1
+
+[^b07-50]: GOLDEN COR 77.2, proposed inference about the direction of time.

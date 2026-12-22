@@ -1,34 +1,36 @@
 import D0.TheoremLedger.ClaimMap
 
 /-!
-# Historical release-ledger smoke tests
-
-These declarations check only their explicitly displayed metadata propositions
-(a tuple identity, a nonempty list and `True`). They are not theorem-owner
-binding, proof-closure, bridge-discharge or physical-release certificates.
-`claims.csv` retains independent proof/release axes; actual compilation and
-scientific scope review are separate requirements. Names are preserved for
-registry compatibility.
+These checks read named rows of the generated map. They test metadata only.
+CheckClaimReferences.lean resolves declarations. Applying their statements
+requires the actual hypotheses.
 -/
 
 namespace D0
 
+def hasReleaseRow (id : String) (status : ClaimStatus) : Bool :=
+  claimMap.any (fun row => row.claimId == id && decide (row.status = status))
+
 def releaseHasM1Claims : Prop :=
-  ("D0-FOUND-001", "D0-PHI-HURWITZ-001", "D0-PHASE-UNFOLD-002") =
-  ("D0-FOUND-001", "D0-PHI-HURWITZ-001", "D0-PHASE-UNFOLD-002")
+  ["D0-FOUND-001", "D0-PHI-HURWITZ-001", "D0-PHASE-UNFOLD-002"].all
+    (fun id => hasReleaseRow id .leanCoreProved) = true
 
 theorem release_m1_claims_present : releaseHasM1Claims := by
-  rfl
+  unfold releaseHasM1Claims
+  decide
 
 def LeanCoreReleaseCandidate : Prop :=
-  claimMap ≠ []
+  claimMap ≠ [] ∧ releaseHasM1Claims
 
-theorem lean_core_release_candidate : LeanCoreReleaseCandidate := by
-  exact claimMap_nonempty
+theorem lean_core_release_candidate : LeanCoreReleaseCandidate :=
+  ⟨claimMap_nonempty, release_m1_claims_present⟩
 
-def BridgeAssumptionsExplicit : Prop := True
+def BridgeAssumptionsExplicit : Prop :=
+  ["D0-RG-001", "D0-SMOOTH-001"].all
+    (fun id => hasReleaseRow id .leanBridgeAssumptionsExplicit) = true
 
 theorem lean_bridge_assumptions_explicit : BridgeAssumptionsExplicit := by
-  trivial
+  unfold BridgeAssumptionsExplicit
+  decide
 
 end D0

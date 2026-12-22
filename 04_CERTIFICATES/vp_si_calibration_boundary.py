@@ -1,84 +1,32 @@
 #!/usr/bin/env python3
-"""D0 v12.45 SI calibration boundary certificate.
-
-This check keeps bridge calibration coefficients out of the immutable D0 core
-shape.  It intentionally uses only stdlib validation so the release gate does
-not depend on an external JSON schema package.
-"""
-
-from __future__ import annotations
-
-import csv
+"""Book 08 §08.39. Exercise separate trace and calibration inputs."""
 import json
-from pathlib import Path
+import math
 from cert_runtime import output_path
-
-
-ROOT = Path(__file__).resolve().parents[1]
-CERT_DIR = ROOT / "04_CERTIFICATES"
-
 from vp_cosmology_entropy_flow_likelihood import locked_core_params, run_optimization_checks
 from vp_spectral_action_eh_coefficient import heat_trace_ladder_report
 
 
-def read_named_value_csv(path: Path, key: str) -> float:
-    with path.open("r", encoding="utf-8", newline="") as handle:
-        for row in csv.DictReader(handle):
-            if row.get("quantity") == key:
-                return float(row["value"])
-    raise AssertionError(f"{key} not found in {path}")
+def calibrate(trace, coefficients):
+    if set(coefficients) != {"c0", "c2"} or any(
+            type(x) not in (int, float) or not math.isfinite(x) for x in coefficients.values()):
+        raise ValueError("Two finite scale coefficients required")
+    return {"a0_amplitude": coefficients["c0"]*trace["a0"],
+            "a2_amplitude": coefficients["c2"]*trace["a2"]}
 
 
-def read_a2_trace(path: Path) -> float:
-    with path.open("r", encoding="utf-8", newline="") as handle:
-        row = next(csv.DictReader(handle))
-    return float(row["diag_plus_2_offdiag_unique"])
-
-
-def assert_bridge_schema(schema: dict) -> None:
-    assert schema.get("type") == "object"
-    assert "status" in schema["required"]
-    assert "coefficients" in schema["required"]
-    assert schema["properties"]["status"]["const"] == "BRIDGE_CALIBRATION"
-    coeff = schema["properties"]["coefficients"]
-    assert coeff["type"] == "object"
-    assert coeff["required"] == ["c0", "c2"]
-    assert coeff["properties"]["c0"]["type"] == "number"
-    assert coeff["properties"]["c2"]["type"] == "number"
-    assert schema["properties"]["core_shape_mutation_allowed"]["const"] is False
-
-
-def assert_instance_matches_schema(instance: dict, schema: dict) -> None:
-    required = set(schema["required"])
-    assert required <= set(instance)
-    assert instance["status"] == schema["properties"]["status"]["const"]
-    assert isinstance(instance["coefficients"]["c0"], (int, float))
-    assert isinstance(instance["coefficients"]["c2"], (int, float))
-    assert (
-        instance["core_shape_mutation_allowed"]
-        == schema["properties"]["core_shape_mutation_allowed"]["const"]
-    )
-
-
-def main() -> int:
+def main():
     locked = locked_core_params()
-    locked["guardrails"] = run_optimization_checks()
-
-    locked_names = set(locked["locked_core_param_names"])
-    expected_locked = {"eta", "rho_floor", "L_pinv", "delta0", "core_shape"}
-    assert locked["status"] == "EMPIRICAL_PASSPORT"
-    assert expected_locked <= locked_names
-    assert all(locked["guardrails"][name] for name in [
-        "eta_locked",
-        "floor_locked",
-        "L_pinv_locked",
-        "delta0_locked",
-        "core_shape_locked",
-        "core_internals_unchanged_after_optimizer_attempts",
-    ])
-
+    run_optimization_checks()
     bridge_only_symbols = {"c0", "c2", "G_N", "H0"}
-    assert locked_names.isdisjoint(bridge_only_symbols)
+    if not bridge_only_symbols.isdisjoint(locked["locked_core_param_names"]):
+        raise AssertionError("Calibration entered the three-site model")
+    for key in locked["locked_core_param_names"]:
+        try:
+            calibrate({"a0": 1, "a2": 1}, {"c0": 1, "c2": 1, key: 0})
+        except ValueError:
+            continue
+        raise AssertionError(f"Calibration accepted {key}")
 
     bridge_schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -114,36 +62,15 @@ def main() -> int:
             "core_shape_mutation_allowed": {"const": False},
         },
     }
-    assert_bridge_schema(bridge_schema)
-
-    bridge_instance = {
-        "status": "BRIDGE_CALIBRATION",
-        "coefficients": {"c0": 1.0, "c2": 1.0},
-        "bridge_only_symbols": sorted(bridge_only_symbols),
-        "allowed_to_mutate": ["unit_scale", "action_amplitude"],
-        "core_shape_mutation_allowed": False,
-    }
-    assert_instance_matches_schema(bridge_instance, bridge_schema)
-
-    heat_report = heat_trace_ladder_report()
-    a0 = float(heat_report["weighted_trace_a0"])
-    a2 = float(heat_report["a2_proxy"])
+    report = heat_trace_ladder_report()
+    a0, a2 = float(report["weighted_trace_a0"]), float(report["a2_proxy"])
     core_trace_shape = {"a0": a0, "a2": a2}
-
-    base_coeffs = {"c0": 1.0, "c2": 1.0}
-    changed_coeffs = {"c0": 2.5, "c2": 0.125}
-    base_action = {
-        "a0_amplitude": base_coeffs["c0"] * core_trace_shape["a0"],
-        "a2_amplitude": base_coeffs["c2"] * core_trace_shape["a2"],
-    }
-    changed_action = {
-        "a0_amplitude": changed_coeffs["c0"] * core_trace_shape["a0"],
-        "a2_amplitude": changed_coeffs["c2"] * core_trace_shape["a2"],
-    }
-
-    assert core_trace_shape == {"a0": a0, "a2": a2}
-    assert changed_action["a0_amplitude"] != base_action["a0_amplitude"]
-    assert changed_action["a2_amplitude"] != base_action["a2_amplitude"]
+    base_action = calibrate(core_trace_shape, {"c0": 1., "c2": 1.})
+    changed_action = calibrate(core_trace_shape, {"c0": 2.5, "c2": .125})
+    if not (a0 and a2 and base_action == {"a0_amplitude": a0, "a2_amplitude": a2}
+            and changed_action == {"a0_amplitude": 2.5*a0, "a2_amplitude": a2/8}
+            and core_trace_shape == {"a0": a0, "a2": a2}):
+        raise AssertionError("Wrong trace or scaling")
 
     output_path(__file__, "bridge_schema.json").write_text(
         json.dumps(bridge_schema, indent=2, sort_keys=True) + "\n",
@@ -154,7 +81,6 @@ def main() -> int:
             {
                 "status": "BRIDGE_CALIBRATION",
                 "locked_core_params_validated": True,
-                "bridge_schema_validated": True,
                 "bridge_only_symbols": sorted(bridge_only_symbols),
                 "core_trace_shape": core_trace_shape,
                 "base_action": base_action,

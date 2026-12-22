@@ -1,49 +1,53 @@
 import D0.Core.Delta
-import Mathlib.Tactic
+import D0.Claims.InvariantGenerationBridge
 
 /-!
-# D0-BARYON-ASYMMETRY-DELTA0-001 — three-zone additive CP/asymmetry coordinate `η̄ = 3·δ₀`
+# D0-BARYON-ASYMMETRY-DELTA0-001
 
-The K(9,11,13) scene has three zones `{9, 11, 13}`. Their CP-carrying seams form the directed 3-cycle
-`9 → 11 → 13 → 9`, so there are exactly **three** zone-interfaces — a finite, decidable count fixed by
-the scene, NOT a chosen literal. The internal three-zone CP/asymmetry coordinate adds one seam unit
-`δ₀ = 1/(2φ³)` per interface (equal weights: an unequal weighting would require an external
-zone-weight catalogue, M1-forbidden). Hence
-
-  `η̄ = (interface count)·δ₀ = 3·δ₀`,
-
-with the multiplier `3` forced by `interfaces.card`, proved by `decide`.
-
-SCOPE (honest): this is the D0-INTERNAL coordinate only. Its identification with the observed
-baryon-to-photon ratio is a separate empirical passport (no cosmological datum enters here).
-Cert: `04_CERTIFICATES/vp_baryon_asymmetry_delta0.py`.
+Fix the oriented cycle of three parts and an additive response. The total
+detects the sum of the weights. It determines neither the individual
+weights nor an observed baryon-to-photon ratio.
 -/
 
 namespace D0.Matter
 
 open D0
 
-/-- The three zones of K(9,11,13), as a 3-element index. -/
 abbrev Zone := Fin 3
 
-/-- The directed zone-interfaces forming the 3-cycle `9 → 11 → 13 → 9` (one CP-carrying seam per
-adjacent zone pair). -/
 def baryonInterfaces : Finset (Zone × Zone) := {(0, 1), (1, 2), (2, 0)}
 
-/-- The three-zone 3-cycle has exactly **3** interfaces — forced by the scene, not a literal. -/
 theorem baryon_interface_count_three : baryonInterfaces.card = 3 := by decide
 
-/-- Three-zone additive CP/asymmetry coordinate: one seam unit `δ₀` per forced zone-interface,
-equal-weighted. -/
-noncomputable def baryonCPCoordinate : ℝ := (baryonInterfaces.card : ℝ) * delta0
+/-- Attach the weight at the origin of each edge. -/
+noncomputable def seamSum (w : Zone → ℝ) : ℝ :=
+  ∑ e ∈ baryonInterfaces, w e.1 * delta0
 
-/-- **D0-BARYON-ASYMMETRY-DELTA0-001 (internal coordinate).** `η̄ = 3·δ₀`, the multiplier `3` forced
-by the three-zone interface count (`baryon_interface_count_three`), not a chosen constant. Internal
-CP coordinate only; the observed baryon-to-photon ratio is an empirical passport, not this object. -/
+noncomputable def baryonCPCoordinate : ℝ := seamSum fun _ => 1
+
+theorem seamSum_eq_three_delta0_iff (w : Zone → ℝ) :
+    seamSum w = 3 * delta0 ↔ w 0 + w 1 + w 2 = 3 := by
+  have hd : 0 < delta0 := by rw [delta_phi_cubed]; unfold phi; positivity
+  have he : seamSum w = (w 0 + w 1 + w 2) * delta0 := by
+    unfold seamSum baryonInterfaces
+    rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton]
+    dsimp
+    ring
+  rw [he, mul_left_inj' hd.ne']
+
 theorem baryon_cp_eq_three_delta0 : baryonCPCoordinate = 3 * delta0 := by
-  unfold baryonCPCoordinate
-  rw [baryon_interface_count_three]
-  push_cast
-  ring
+  rw [baryonCPCoordinate, seamSum_eq_three_delta0_iff]
+  norm_num
+
+/-- Normalize the existing part sizes by their mean. No new labels are needed. -/
+noncomputable def sizeWeight (i : Zone) : ℝ :=
+  (D0.Claims.InvariantGenerationBridge.zoneSize i : ℝ) / 11
+
+theorem unequal_weights_same_coordinate :
+    sizeWeight 0 ≠ sizeWeight 2 ∧ seamSum sizeWeight = baryonCPCoordinate := by
+  rw [baryon_cp_eq_three_delta0, seamSum_eq_three_delta0_iff]
+  have hs : D0.Claims.InvariantGenerationBridge.zoneSize 2 = 13 := rfl
+  simp only [sizeWeight, hs]
+  norm_num [D0.Claims.InvariantGenerationBridge.zoneSize]
 
 end D0.Matter

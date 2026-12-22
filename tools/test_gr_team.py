@@ -199,6 +199,24 @@ class LeanReplay(TestCase):
                 self.assertFalse(t.replay(self.row, self.head)["ok"])
                 run.assert_not_called()
 
+    def test_local_heartbeat_limit_is_bounded_and_preserves_source(self):
+        theorem = b"theorem good : True := by trivial\n"
+        for option in (b"set_option maxHeartbeats 0 in", b"set_option maxHeartbeats 1500001 in",
+                       b"set_option maxHeartbeats 900000", b"set_option maxHeartbeats 1 in\n#eval 1",
+                       b"set_option maxHeartbeats 1 in\nset_option warningAsError false in",
+                       b"set_option maxHeartbeats 1 in\nexample : True := by trivial"):
+            with self.subTest(option=option), patch.object(t, "git", return_value=option+b"\n"+theorem), \
+                    patch.object(t.subprocess, "run") as run:
+                self.assertFalse(t.replay(self.row, self.head)["ok"])
+                run.assert_not_called()
+        source = b"import Std\nset_option maxHeartbeats 1500000 in\n"+theorem
+        with patch.object(t, "git", side_effect=[source, "leanprover/lean4:v4.30.0"]), \
+                patch.object(t.subprocess, "run") as run:
+            msg = self.message(5, "'good' does not depend on any axioms")
+            run.return_value = t.subprocess.CompletedProcess([], 0, msg)
+            self.assertEqual(t.replay(self.row, self.head)["axioms"], {"good": []})
+            self.assertEqual(run.call_args.kwargs["input"], source+b"\n#print axioms good\n")
+
     def test_pinned_blob_and_fixed_command(self):
         for header in (b"import Mathlib.Tactic.Ring", b"import Std", b"import Init.Data.Nat.Basic"):
             source = header + b"\ntheorem good : True := by trivial\n"

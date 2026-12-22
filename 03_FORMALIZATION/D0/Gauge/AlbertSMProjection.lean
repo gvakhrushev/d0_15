@@ -5,26 +5,12 @@ import D0.Gauge.SMGaugeDecomposition
 import D0.Gauge.SMCharges
 
 /-!
-# D0.Gauge.AlbertSMProjection
+# Gauge dimensions and charge conventions
 
-Projection of the Albert exceptional Jordan algebra $J_3(\mathbb{O})$ automorphism
-structure onto the Standard Model gauge group $SU(3) \times SU(2) \times U(1)$.
-
-Connecting:
-1. `D0.Algebra.AlbertJordan`: $J_3(\mathbb{O})$ ($\dim = 27$, $\mathrm{Aut} = F_4$, $\dim = 52$),
-   subgroup embedding $Spin(10) \times U(1)$ and Pati-Salam $SU(4) \times SU(2)_L \times SU(2)_R$.
-2. Majorana mass term of the right-handed neutrino dynamically eliminates the $B - L$ generator
-   (`albert_jordan_bl_elimination`), reducing the maximal subgroup to $SU(3) \times SU(2) \times U(1)$.
-3. `D0.Gauge.SMGaugeDecomposition`: Frozen finite gauge factor ledger
-   `[SMGaugeFactor.su3, SMGaugeFactor.su2, SMGaugeFactor.u1]`, Weyl field multiplet list,
-   and exact rational anomaly cancellations.
-
-This module rigorously proves:
-- Lie algebra dimension matching: $\dim(\mathfrak{su}(3)) = 8$, $\dim(\mathfrak{su}(2)) = 3$, $\dim(\mathfrak{u}(1)) = 1$,
-  summing to exactly the Standard Model gauge algebra dimension 12.
-- Lie algebra inclusion in $F_4$: $\dim(\mathfrak{sm}) = 12 \le \dim(F_4) = 52$.
-- The exact matching between the hypercharge projection from the Albert-Majorana mechanism
-  and the frozen D0 Weyl generation ledger `D0.generation`.
+The dimension comparison is necessary for an embedding. It gives no
+subgroup or action on the 27 coordinates. The central phase calculation
+below tests the specified Weyl content. A proposed global action must
+say what it does with this kernel.
 -/
 
 namespace D0.Gauge.AlbertSMProjection
@@ -69,13 +55,8 @@ theorem albert_hypercharge_matches_weyl_generation :
     Yhc 5 = D0.nuRc.hypercharge := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **D0-ALBERT-SM-GAUGE-DIMENSION-ALIGNMENT-001 (Owner)**:
-Truthful dimension alignment owner:
-1. Dimension alignment: the SM Lie algebra dimension 12 is strictly less than dim(F_4) = 52;
-2. Factor matching: the factor ledger consists of exactly 3 factors `[su3, su2, u1]`;
-3. Charge alignment: the hypercharge vector matches the frozen Weyl generation ledger `D0.generation`;
-4. Anomaly cancellation: the resulting multiplet is anomaly-free.
-This formalizes dimension and charge alignment without claiming an explicit Lie group embedding. -/
+/-- D0-ALBERT-SM-GAUGE-DIMENSION-ALIGNMENT-001. The fixed ledger matches
+the six charges and has four vanishing anomaly sums. -/
 theorem albert_sm_gauge_dimension_alignment_owner :
     smGaugeDim = 12 ∧
     smGaugeDim < f4Dim ∧
@@ -109,5 +90,50 @@ theorem albert_sm_gauge_projection_owner :
      D0.su2su2u1Sum = 0 ∧
      D0.su3su3u1Sum = 0) :=
   albert_sm_gauge_dimension_alignment_owner
+
+/-- Integer normalization for the central U(1) character. -/
+def weights : Fin 6 → ℤ := ![1, -4, 2, -3, 6, 0]
+
+theorem weights_eq_six_Y (i : Fin 6) : (weights i : ℚ) = 6 * Yhc i := by
+  fin_cases i <;> norm_num [weights, Yhc, D0.Matter.HyperchargeAnomalyVariety.Y]
+
+section Central
+variable {G : Type} [CommGroup G]
+
+/-- The assumed triplet, antitriplet and doublet actions on the six
+fields, restricted to central phases. The last field is a singlet. -/
+def centralKernel (c w t : G) : Prop :=
+  c ^ 3 = 1 ∧ w ^ 2 = 1 ∧
+  c * w * t ^ (weights 0) = 1 ∧
+  c⁻¹ * t ^ (weights 1) = 1 ∧ c⁻¹ * t ^ (weights 2) = 1 ∧
+  w * t ^ (weights 3) = 1 ∧ t ^ (weights 4) = 1 ∧ t ^ (weights 5) = 1
+
+theorem central_kernel_iff (c w t : G) :
+    centralKernel c w t ↔ c = t ^ 2 ∧ w = t ^ 3 ∧ t ^ 6 = 1 := by
+  change (c ^ 3 = 1 ∧ w ^ 2 = 1 ∧ c * w * t ^ (1 : ℤ) = 1 ∧
+    c⁻¹ * t ^ (-4 : ℤ) = 1 ∧ c⁻¹ * t ^ (2 : ℤ) = 1 ∧ w * t ^ (-3 : ℤ) = 1 ∧
+    t ^ (6 : ℤ) = 1 ∧ t ^ (0 : ℤ) = 1) ↔ _
+  simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, inv_mul_eq_one, mul_inv_eq_one]
+  constructor
+  · rintro ⟨_, _, _, _, hc, hw, h, _⟩
+    exact ⟨hc, hw, h⟩
+  · rintro ⟨rfl,rfl,h⟩
+    refine ⟨?_, ?_, ?_, ?_, rfl, rfl, h, trivial⟩
+    · rw [← pow_mul]
+      exact h
+    · rw [← pow_mul]
+      exact h
+    · rw [← pow_add, ← pow_succ]
+      exact h
+    · symm
+      rw [← mul_eq_one_iff_eq_inv, ← pow_add]
+      exact h
+end Central
+
+/-- A nontrivial sign already acts trivially in the specified weights. -/
+theorem central_sign :
+    centralKernel (1 : ℚˣ) (-1) (-1) ∧ (-1 : ℚˣ) ≠ 1 := by
+  rw [central_kernel_iff]
+  norm_num
 
 end D0.Gauge.AlbertSMProjection

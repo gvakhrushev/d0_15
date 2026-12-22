@@ -1,24 +1,22 @@
 import Mathlib.Tactic
 
 /-!
-# Hist_D0 — the finite/profinite history source category (Section 1.1)
+# Hist_D0 — relation on history records
 
-Objects are finite D0 record states `(S_N, R_N, D_min, Δ, P_N, Q_N, U_N, terminal readout)`, modelled by the
-history depth `N` plus the six structural invariants that every admissible morphism must preserve (canonical
-code, binary distinguishability, history order, terminal readout, retained/archive split, finite response).
-A morphism is an admissible refinement/coarsening: it lowers (or fixes) depth, preserves all invariants, and
-introduces **no** chosen root / path orientation / generation label / spectral window / external coordinate.
+A record contains a depth and two flags. Mor compares the depths and checks
+both flags at both endpoints. The relation is reflexive on admissible records
+and transitive. No history map, readout or preserved invariant is constructed.
 -/
 
 namespace D0.Extensions.HistoryCategory
 
-/-- A finite D0 record state: depth `N`, all six structural invariants present, and a no-chosen-data flag. -/
+/-- A history index and declarations about its invariants and choices. -/
 structure HistObject where
   level : ℕ
   invariants : Bool       -- the six preserved invariants all present
   noChosenData : Bool     -- no root/orientation/label/window/coordinate
 
-/-- The six invariants every morphism must preserve. -/
+/-- Registered number of invariant names. -/
 def invariantCount : ℕ := 6
 theorem six_invariants : invariantCount = 6 := by decide
 

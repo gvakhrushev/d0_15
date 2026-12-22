@@ -1,20 +1,29 @@
 #!/usr/bin/env python3
-"""vp_vnext_af_one_dimensional_reduction_classification - Outcome D. The trace=cyclic line C*1 is the unique trace-canonical line; its reduction of M_5(+)M_3 is su(5)(+)su(3)(+)u(1) = (24,8,1), sum 33. But (24,8,1) from 2 blocks != scene (9,11,13) from 3 parts -> no scene-structure-preserving reduction (Outcome D). Controls reject a chosen basis vector and a partial candidate list treated as exhaustive."""
-import sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+"""Remove one trace line, allowing arbitrary relabelling of the resulting parts."""
+from sympy import Matrix, symbols
 
-def main() -> int:
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: typed structures fixed before dimension numbers; no "
-          "numerical coincidence, no manual Xi/scale, no physical promotion.")
-    assert [5**2 - 1, 3**2 - 1, 1] == [24, 8, 1] and sum([24, 8, 1]) == 33
-    print('PASS_CANONICAL_LINE  trace=cyclic line C*1 canonical; reduction su(5)(+)su(3)(+)u(1) = (24,8,1), sum 33.')
-    assert [24, 8, 1] != [9, 11, 13]
-    print('PASS_OUTCOME_D  (24,8,1) != (9,11,13): no reduction preserves the tripartite scene structure (Outcome D).')
-    assert sum([24, 8, 1]) == 33 and [24, 8, 1] != [9, 11, 13]
-    print('FAIL_CHOSEN_BASIS_REJECTED  dropping a chosen basis vector to force the scene is caught (structure (24,8,1) != (9,11,13)).')
-    assert len([24, 8, 1]) == 3 and len([9, 11, 13]) == 3
-    print('FAIL_PARTIAL_LIST_AS_EXHAUSTIVE_REJECTED  the full invariant-line class is classified (trace line unique), not a partial list.')
-    print('PASS_VNEXT_AF_ONE_DIMENSIONAL_REDUCTION_CLASSIFICATION')
-    return 0
+from scene_history import check
+from vp_vnext_af_scene_anchor_dimension_audit import PARTS, blocks, dimension
 
-if __name__ == "__main__": raise SystemExit(main())
+
+def reduced_parts():
+    a, b = blocks(3)
+    # Each block trace is a nonzero row. On pairs of scalar matrices the
+    # weighted trace is [ax, by], with kernel spanned by (by, -ax).
+    x, y = symbols("x y", positive=True)
+    center = Matrix([[a*x, b*y]])
+    v = Matrix([b*y, -a*x])
+    check(center*v == Matrix([0]) and Matrix.hstack(Matrix([1, 1]), v).det().is_negative,
+          "scalar line must be independent of the removed identity")
+    return a*a-1, b*b-1, 1
+
+
+def main():
+    parts = reduced_parts()
+    check(parts == (24, 8, 1) and sum(parts) == dimension(3)-1 == 33, "trace reduction")
+    check(len(parts) == len(PARTS) == 3 and sorted(parts) != sorted(PARTS), "permuted match")
+    print("PASS_VNEXT_AF_ONE_DIMENSIONAL_REDUCTION_CLASSIFICATION", parts, PARTS)
+
+
+if __name__ == "__main__":
+    main()

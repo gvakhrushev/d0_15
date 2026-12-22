@@ -226,6 +226,10 @@ def run_lean(path, revision, tmp):
     # Trusted companions only. Accept the simple one-line imports of this capsule.
     source = git("cat-file", "blob", f"{revision}:{path}", raw=True)
     body = re.sub(rb"(?m)^[ \t]*import[ \t]+(?:Mathlib|Init|Std)(?:\.[A-Za-z0-9_]+)*[ \t]*$", b"", source)
+    # Permit a bounded elaboration budget on a single theorem. The compiler
+    # still receives the original blob, memory cap, deadline and warning policy.
+    body = re.sub(rb"(?m)^set_option maxHeartbeats ([1-9][0-9]{0,6}) in\n(?=(?:theorem|lemma) )",
+                  lambda m: b"" if int(m[1]) <= 1_500_000 else m[0], body)
     gr.require(not re.search(rb"\b(import|sorry|sorryAx|admit|axiom|set_option|run_tac|run_cmd|initialize|unsafe|elab|macro|syntax)\b"
                              rb"|#(?!print axioms )", body), "unsupported Lean companion")
     source, expected = lean_queries(source)

@@ -7,9 +7,8 @@ import D0.Representation.GoldenOrderInterferometer
 A general pure unit quaternion B=x*i+y*j+z*k obeys B^2=-I. The original
 j-reference word sees only y^2. Three reference words yield responses
 4*p^3*(1-x^2), 4*p^3*(1-y^2), 4*p^3*(1-z^2).
-These statements hold over real coefficients, not only over sampled axes.
-They describe a representation class; no claim that all its members are
-M1-admissible interactions is made. The source Q8 axes are explicit members.
+The calculation holds over real coefficients. The finite table below
+specifies which axes the signed terminal actions actually supply. The source Q8 axes are explicit members.
 -/
 
 namespace D0.Representation.CouplingAxisReadout
@@ -56,13 +55,40 @@ theorem comparison_orthogonal (x y z : ℝ) (h : x^2+y^2+z^2=1) (a : Fin 3) :
   simp only [mul_assoc, hb, mul_one]
   simp only [← mul_assoc, ha, one_mul, hb]
 
-set_option maxHeartbeats 1200000 in
+theorem axis_anticommutator (x y z a b c : ℝ) :
+    axis x y z * axis a b c + axis a b c * axis x y z =
+      (-2 * (x*a+y*b+z*c)) • (1 : M4) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [axis] <;> ring
+
+/-- Squaring an orthogonal matrix with a scalar symmetric part. -/
+private theorem square_symmetric (U : M4) (t : ℝ) (hu : Uᵀ * U = 1)
+    (ht : Uᵀ + U = t • (1 : M4)) :
+    (U*U)ᵀ + U*U = (t^2-2) • (1 : M4) := by
+  calc
+    _ = (Uᵀ+U)*(Uᵀ+U) - (2:ℝ) • (1:M4) := by
+      rw [Matrix.transpose_mul, add_mul, mul_add, mul_add, hu, mul_eq_one_comm.mp hu]
+      module
+    _ = _ := by rw [ht, smul_mul_assoc, mul_smul_comm, one_mul, smul_smul, ← sub_smul, sq]
+
 theorem comparison_symmetric_part (x y z : ℝ) (h : x^2+y^2+z^2=1) (a : Fin 3) :
     (comparison x y z a).transpose + comparison x y z a =
       (4*(coordinate x y z a)^2-2) • (1 : M4) := by
-  fin_cases a <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [comparison, reference, coordinate, axis, Matrix.mul_apply, Fin.sum_univ_succ] <;>
-    nlinarith
+  let U := reference a * axis x y z
+  have hu : Uᵀ * U = 1 := by
+    rw [show U = reference a * axis x y z from rfl, Matrix.transpose_mul, mul_assoc,
+      ← mul_assoc (reference a)ᵀ, reference_orthogonal, one_mul, axis_orthogonal _ _ _ h]
+  have ha : (reference a)ᵀ = -reference a := by fin_cases a <;> exact axis_skew _ _ _
+  have ht : Uᵀ + U = (-2 * coordinate x y z a) • (1 : M4) := by
+    rw [show U = reference a * axis x y z from rfl, Matrix.transpose_mul, axis_skew, ha, neg_mul_neg]
+    fin_cases a
+    · simpa [reference, coordinate] using axis_anticommutator x y z 1 0 0
+    · simpa [reference, coordinate] using axis_anticommutator x y z 0 1 0
+    · simpa [reference, coordinate, Matrix.cons_val_two] using axis_anticommutator x y z 0 0 1
+  rw [show comparison x y z a = U*U by simp only [comparison, U, mul_assoc],
+    square_symmetric _ _ hu ht]
+  congr 2
+  ring
 
 theorem comparison_distance (x y z : ℝ) (h : x^2+y^2+z^2=1) (a : Fin 3) :
     (comparison x y z a - 1).transpose * (comparison x y z a - 1) =
@@ -107,7 +133,7 @@ theorem recover_coordinate_square (p x y z : ℝ) (hp : p ≠ 0) (a : Fin 3) :
     (coordinate x y z a)^2 = 1 - weight p x y z a / (4*p^3) := by
   unfold weight
   field_simp [hp]
-  <;> ring
+  ring
 
 theorem one_reference_ambiguous (p : ℝ) : weight p 1 0 0 1 = weight p 0 0 1 1 := by
   simp [weight, coordinate]
@@ -116,7 +142,7 @@ theorem second_reference_separates (p : ℝ) (hp : p ≠ 0) :
     weight p 1 0 0 0 ≠ weight p 0 0 1 0 := by
   simp [weight, coordinate, hp]
 
-/-- The three weights identify squared components, not their relative signs. -/
+/-- Changing the sign of the entire axis leaves the three weights fixed. -/
 theorem sign_reversal_invisible (p x y z : ℝ) (a : Fin 3) :
     weight p (-x) (-y) (-z) a = weight p x y z a := by
   fin_cases a <;> simp [weight, coordinate]
@@ -141,8 +167,7 @@ theorem zero_i_readout_forces_axis (p x y z : ℝ) (hp : p ≠ 0)
 
 /-! Fixed terminal actions, as opposed to an enlarged unit-quaternion class. -/
 
-/-- Read the imaginary coordinates from the existing representation's identity
-column; do not insert a desired profile as source data. -/
+/-- Read the imaginary coordinates from the existing representation's identity column. -/
 def sourceDirection (g : Fin 8) : Fin 3 → ℚ :=
   ![D0.Representation.OrderMemoryReadout.spin g 1 0,
     D0.Representation.OrderMemoryReadout.spin g 2 0,
@@ -154,40 +179,39 @@ def sourceProfile (g : Fin 8) (a : Fin 3) : ℚ := 1-(sourceDirection g a)^2
 responses. The profile is unique UP TO REFERENCE PERMUTATION in this class. -/
 theorem fixed_terminal_profile : ∀ g : Fin 8, D0.Claims.Q8.mul g g = 1 →
     ∃ a : Fin 3, ∀ b : Fin 3, sourceProfile g b = if b=a then 0 else 1 := by
-  native_decide
+  decide +kernel
 
 theorem all_three_source_axes_exist : ∀ a : Fin 3, ∃ g : Fin 8,
     D0.Claims.Q8.mul g g = 1 ∧
-    ∀ b : Fin 3, sourceProfile g b = if b=a then 0 else 1 := by native_decide
+    ∀ b : Fin 3, sourceProfile g b = if b=a then 0 else 1 := by decide +kernel
 
 theorem quarter_turn_source_is_pure : ∀ g : Fin 8, D0.Claims.Q8.mul g g = 1 →
     D0.Representation.OrderMemoryReadout.spin g =
       D0.Representation.OrderMemoryReadout.left 0
         (sourceDirection g 0) (sourceDirection g 1) (sourceDirection g 2) := by
-  native_decide
+  decide +kernel
 
-/-- A concrete member of the larger representation family is NOT one of the
-fixed terminal actions. It cannot silently be admitted as a rival D0 primitive. -/
+/-- The continuous family contains a member outside the fixed terminal table. -/
 theorem mixed_axis_outside_terminal : ∀ g : Fin 8,
     D0.Representation.OrderMemoryReadout.left 0 (3/5) 0 (4/5) ≠
-      D0.Representation.OrderMemoryReadout.spin g := by native_decide
+      D0.Representation.OrderMemoryReadout.spin g := by decide +kernel
 
 /-- Simultaneous relabelling i↔k, j↦-j. This moves the references too. -/
 def relabel : Fin 8 → Fin 8 := ![0,1,6,7,5,4,2,3]
 def relabelFrame : Matrix (Fin 4) (Fin 4) ℚ :=
   !![1,0,0,0;0,0,0,1;0,0,-1,0;0,1,0,0]
 
-theorem relabel_is_bijective : Function.Bijective relabel := by native_decide
+theorem relabel_is_bijective : Function.Bijective relabel := by decide +kernel
 
 theorem relabel_preserves_source_multiplication : ∀ g h,
     relabel (D0.Claims.Q8.mul g h) = D0.Claims.Q8.mul (relabel g) (relabel h) := by
-  native_decide
+  decide +kernel
 
 theorem relabel_preserves_norm : relabelFrame.transpose * relabelFrame = 1 := by
-  native_decide
+  decide +kernel
 
 theorem relabel_transports_all_source_actions : ∀ g,
     relabelFrame * D0.Representation.OrderMemoryReadout.spin g * relabelFrame.transpose =
-      D0.Representation.OrderMemoryReadout.spin (relabel g) := by native_decide
+      D0.Representation.OrderMemoryReadout.spin (relabel g) := by decide +kernel
 
 end D0.Representation.CouplingAxisReadout

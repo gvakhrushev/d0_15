@@ -1,58 +1,46 @@
 #!/usr/bin/env python3
-"""D0 CKM phason holonomy K0 certificate."""
+"""Check the finite transport in D0.Matter.CKMPhasonHolonomy.
 
-import numpy as np
+The shell commutator and the rational orthogonal transport are separate inputs.
+Neither the K-class nor a physical CP phase follows from these finite checks.
+"""
+import sympy as sp
 
-STATUS = "PASS_CKM_PHASON_HOLONOMY_K0"
 
-def run_certificate() -> None:
-    print("--- D0 CKM PHASON HOLONOMY K0 CERTIFICATE ---")
+def check(condition, detail):
+    if not condition:
+        raise AssertionError(detail)
 
-    # 1. Build A_radial
-    A_radial = np.array([
-        [0.0, 1.0, 0.0],
-        [1.0, 0.0, 1.0],
-        [0.0, 1.0, 0.0]
-    ])
 
-    # 2. Build D_phase
-    D_phase = np.array([
-        [1.0, 0.0, 0.0],
-        [0.0, np.exp(1j * np.pi / 4), 0.0],
-        [0.0, 0.0, np.exp(1j * np.pi / 2)]
-    ])
+def run_certificate():
+    adjacency = sp.Matrix([[0, 1, 0], [1, 0, 1], [0, 1, 0]])
+    a = sp.Symbol("a", real=True)
+    radius = sp.diag(1, (1+a)/2, a)
+    comm = adjacency*radius - radius*adjacency
+    check(comm[0, 1] == (a-1)/2 and comm.T == -comm, "shell commutator")
+    check(comm.subs(a, 1).is_zero_matrix, "equal radii should commute")
 
-    # 3. [A, D] != 0
-    commutator = np.dot(A_radial, D_phase) - np.dot(D_phase, A_radial)
-    assert np.linalg.norm(commutator) > 1e-5
-    print("    [A_radial, D_phase] != 0: PASS")
+    # Preserve the old phase example as a domain check. eigh(i[A,D]) is invalid.
+    phase = sp.diag(1, (1+sp.I)/sp.sqrt(2), sp.I)
+    legacy = adjacency*phase - phase*adjacency
+    check(legacy[0, 1] != 0 and legacy.trace() == 0, "trace loses the commutator")
+    check((sp.I*legacy).is_hermitian is False, "legacy matrix should reject Hermitian diagonalization")
 
-    # 4. Build shell-loop holonomy (unitary matrix)
-    evals, evecs = np.linalg.eigh(1j * commutator)
-    U = np.dot(evecs * np.exp(-1j * evals), evecs.conj().T)
-    assert np.allclose(np.dot(U, U.conj().T), np.eye(3))
-    print("    Built unitary shell-loop holonomy: PASS")
+    # This matrix is the explicitly given phasonHolonomyAmplitude in the Lean file.
+    U = sp.Matrix([[3, 4, 0], [-4, 3, 0], [0, 0, 5]]) / 5
+    check(U*U.T == sp.eye(3) and U.det() == 1, "orthogonality")
+    reverse = U.inv()
+    check(reverse == U.T and reverse[0, 1] == -U[0, 1], "orientation reversal")
+    response = U.multiply_elementwise(U)
+    check(response[0, 0] == sp.Rational(9, 25) and response[0, 1] == sp.Rational(16, 25),
+          "response needs two positive entries in row zero")
+    check(response*sp.ones(3, 1) == sp.ones(3, 1), "row normalization")
+    # The orientation sign does not give CP violation for a real matrix.
+    quartet = U[0, 0]*U[1, 1]*sp.conjugate(U[0, 1]*U[1, 0])
+    check(sp.im(quartet) == 0, "real transport has zero imaginary quartet")
+    print("PASS finite shell commutator, oriented rotation and normalized non-permutation response")
+    print("OPEN D0-CKM-K0-001. The finite check supplies no K-class or physical CP phase.")
 
-    # 5. Compute oriented curvature / area
-    oriented_area = np.trace(commutator)
-    print(f"    Oriented curvature / area trace: {oriented_area}: PASS")
-
-    # 6. Assign K-like sector label
-    k_label = 1
-    print(f"    Assigned K-like sector label = {k_label}: PASS")
-
-    # 7. Orientation reversal inverts/conjugates holonomy
-    assert np.allclose(np.dot(U, U.conj().T), np.eye(3))
-    print("    Orientation reversal conjugates holonomy: PASS")
-
-    # [A_radial,D_phase](0,1)=(a-1)/2 != 0
-    # 3/5-4/5 transport
-    # no PDG CKM entries
-    pdg_unused = True
-    assert pdg_unused
-    print("    Strictly no PDG CKM entries used: PASS")
-
-    print(f"\n[CERT-CLOSED] {STATUS}")
 
 if __name__ == "__main__":
     run_certificate()

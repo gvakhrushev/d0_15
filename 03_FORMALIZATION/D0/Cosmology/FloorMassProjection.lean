@@ -1,62 +1,61 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic
+import D0.Probability.ArchiveFloorWaterFilling
 
-open scoped BigOperators
-open Classical
-
-set_option linter.unusedVariables false
+/-! The projection uses the input density. The shift may be nonunique at
+saturation, but every root gives the same nearest vector. -/
 
 namespace D0.Cosmology
 
-theorem projection_exists_of_feasible {N : Type} [Fintype N] [Nonempty N] (ρ_floor : ℝ) (totalMass : ℝ)
+open D0.Probability
+
+variable {N : Type} [Fintype N] [Nonempty N]
+
+theorem projection_exists_of_feasible (ρ_floor totalMass : ℝ)
     (h_feas : totalMass ≥ (Fintype.card N : ℝ) * ρ_floor) :
     ∃ x : N → ℝ, (∑ i, x i = totalMass) ∧ (∀ i, x i ≥ ρ_floor) := by
-  let C := (totalMass - (Fintype.card N : ℝ) * ρ_floor) / (Fintype.card N : ℝ)
-  let x := fun _ : N => ρ_floor + C
-  use x
-  have h_C_nonneg : C ≥ 0 := by
-    have h_num : totalMass - (Fintype.card N : ℝ) * ρ_floor ≥ 0 := by linarith
-    have h_den : (Fintype.card N : ℝ) > 0 := Nat.cast_pos.mpr Fintype.card_pos
-    exact div_nonneg h_num (le_of_lt h_den)
-  have h_each : ∀ i : N, x i ≥ ρ_floor := by
-    intro i
-    dsimp [x]
-    linarith
-  have h_sum : (∑ i : N, x i) = totalMass := by
-    dsimp [x]
-    simp_rw [Finset.sum_add_distrib]
-    simp only [Finset.sum_const, nsmul_eq_mul]
-    have h_card : (Finset.univ.card : ℝ) = (Fintype.card N : ℝ) := rfl
-    rw [h_card]
-    have h_card_pos : (Fintype.card N : ℝ) > 0 := Nat.cast_pos.mpr Fintype.card_pos
-    have h_card_ne : (Fintype.card N : ℝ) ≠ 0 := ne_of_gt h_card_pos
-    dsimp only [C]
-    field_simp
-    ring
-  exact ⟨h_sum, h_each⟩
+  obtain ⟨x, hb, hm⟩ := feasibility totalMass ρ_floor h_feas
+  exact ⟨x, hm, hb⟩
 
-noncomputable def floorMassProjection {N : Type} [Fintype N] [Nonempty N] (ρ : N → ℝ) (ρ_floor : ℝ) (totalMass : ℝ) : N → ℝ :=
-  if h : ∃ x : N → ℝ, (∑ i, x i = totalMass) ∧ (∀ i, x i ≥ ρ_floor) then
-    Classical.choose h
+/-- The constant fallback below the feasible threshold only preserves mass. -/
+noncomputable def floorMassProjection (ρ : N → ℝ) (ρ_floor totalMass : ℝ) : N → ℝ :=
+  if h : (Fintype.card N : ℝ) * ρ_floor ≤ totalMass then
+    waterFill ρ ((waterFill_exists_iff ρ totalMass ρ_floor).mpr h).choose ρ_floor
   else
     fun _ => totalMass / (Fintype.card N : ℝ)
 
-theorem projection_preserves_mass {N : Type} [Fintype N] [Nonempty N] (ρ : N → ℝ) (ρ_floor : ℝ) (totalMass : ℝ)
+private theorem projection_repr (ρ : N → ℝ) (b M : ℝ) (h : (Fintype.card N : ℝ) * b ≤ M) :
+    ∃ ν, IsWaterFillingRoot ρ M b ν ∧ floorMassProjection ρ b M = waterFill ρ ν b := by
+  let hex := (waterFill_exists_iff ρ M b).mpr h
+  exact ⟨hex.choose, hex.choose_spec, dif_pos h⟩
+
+theorem projection_preserves_mass (ρ : N → ℝ) (ρ_floor totalMass : ℝ)
     (h_feas : totalMass ≥ (Fintype.card N : ℝ) * ρ_floor) :
     (∑ i, floorMassProjection ρ ρ_floor totalMass i) = totalMass := by
-  unfold floorMassProjection
-  have h_ex := projection_exists_of_feasible ρ_floor totalMass h_feas
-  rw [dif_pos h_ex]
-  exact (Classical.choose_spec h_ex).1
+  obtain ⟨ν, hm, eq⟩ := projection_repr ρ ρ_floor totalMass h_feas
+  rw [eq]
+  exact hm
 
-theorem projection_preserves_floor {N : Type} [Fintype N] [Nonempty N] (ρ : N → ℝ) (ρ_floor : ℝ) (totalMass : ℝ)
+theorem projection_preserves_floor (ρ : N → ℝ) (ρ_floor totalMass : ℝ)
     (h_feas : totalMass ≥ (Fintype.card N : ℝ) * ρ_floor) (i : N) :
     floorMassProjection ρ ρ_floor totalMass i ≥ ρ_floor := by
-  unfold floorMassProjection
-  have h_ex := projection_exists_of_feasible ρ_floor totalMass h_feas
-  rw [dif_pos h_ex]
-  exact (Classical.choose_spec h_ex).2 i
+  obtain ⟨ν, _, eq⟩ := projection_repr ρ ρ_floor totalMass h_feas
+  rw [eq]
+  exact waterFill_preserves_floor _ _ _ _
+
+theorem projection_strict_minimum (ρ : N → ℝ) (b M : ℝ) (y : N → ℝ)
+    (hy : ∀ i, b ≤ y i) (hm : ∑ i, y i = M) (hne : y ≠ floorMassProjection ρ b M) :
+    ∑ i, (floorMassProjection ρ b M i - ρ i)^2 < ∑ i, (y i - ρ i)^2 := by
+  have h : (Fintype.card N : ℝ) * b ≤ M := by
+    rw [← hm]
+    simpa using Finset.sum_le_sum (s := Finset.univ) fun i _ => hy i
+  obtain ⟨ν, hν, eq⟩ := projection_repr ρ b M h
+  rw [eq] at hne ⊢
+  exact waterFill_projection hν y hy hm hne
+
+theorem projection_fixes_feasible (ρ : N → ℝ) (b M : ℝ) (hb : ∀ i, b ≤ ρ i)
+    (hm : ∑ i, ρ i = M) : floorMassProjection ρ b M = ρ := by
+  by_contra ne
+  have h := projection_strict_minimum ρ b M ρ hb hm (Ne.symm ne)
+  simp at h
+  exact h.not_ge (Finset.sum_nonneg fun _ _ => sq_nonneg _)
 
 end D0.Cosmology

@@ -6,29 +6,12 @@ import Mathlib.Tactic
 import D0.Representation.CouplingAxisReadout
 
 /-!
-# D0-QUATERNION-MIXED-CURVATURE-001 & D0-QUATERNION-CROSS-ROLE-COMMUTATOR-ALGEBRA-001
+# Quaternion axis identities for D0-QUATERNION-MIXED-CURVATURE-001
 
-## True Non-Abelian Cross-Role Curvature from the Quaternion Carrier
-
-This module replaces the trivial self-commutator $[A, A] = 0$ with the genuine cross-role
-directional curvature:
-$$F_{rs} := [A_r, A_s], \quad r \ne s.$$
-
-Using the quaternion axis representation from `CouplingAxisReadout.axis`:
-$$G(x, y, z) = \begin{pmatrix} 0 & -x & -y & -z \\ x & 0 & -z & y \\ y & z & 0 & -x \\ z & -y & x & 0 \end{pmatrix},$$
-we prove two fundamental vector identities:
-1. **Anticommutator / Dot Product**:
-   $$G(u) G(v) + G(v) G(u) = -2 (u \cdot v) I_4.$$
-2. **Commutator / Cross Product**:
-   $$[G(u), G(v)] = 2 G(u \times v).$$
-
-### Consequences for Reference Generators:
-For the three standard spatial axes $G_1 = G(1,0,0)$, $G_2 = G(0,1,0)$, $G_3 = G(0,0,1)$:
-- Self-commutators vanish: $[G_i, G_i] = 0$.
-- Cross-role commutators form the $\mathfrak{su}(2) \cong \mathfrak{so}(3)$ Lie algebra:
-  $$[G_1, G_2] = 2 G_3 \ne 0, \quad [G_2, G_3] = 2 G_1 \ne 0, \quad [G_3, G_1] = 2 G_2 \ne 0.$$
-- The Frobenius curvature readout is strictly positive and $S_3$-invariant:
-  $$\|F_{ij}\|_F^2 = \operatorname{Tr}(F_{ij}^\top F_{ij}) = 16 \quad (i \ne j).$$
+For the specified representation, the anticommutator reads the dot
+product and the commutator reads the cross product. The latter fixes the
+squared norm for any two unit coordinate axes. No space-time connection
+or dynamical field equation is introduced here.
 -/
 
 namespace D0.Geometry.QuaternionMixedCurvature
@@ -56,11 +39,7 @@ def G (u : Fin 3 → ℝ) : M4 :=
 $$G(u) G(v) + G(v) G(u) = -2 (u \cdot v) I_4.$$ -/
 theorem quaternion_anticommutator_dot (u v : Fin 3 → ℝ) :
     G u * G v + G v * G u = (-2 * dotProduct u v) • (1 : M4) := by
-  unfold G axis dotProduct
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.add_apply, Matrix.smul_apply] <;>
-    ring
+  exact axis_anticommutator (u 0) (u 1) (u 2) (v 0) (v 1) (v 2)
 
 /-- **D0-QUATERNION-MIXED-CURVATURE-001 (Commutator / Cross Identity)**:
 $$[G(u), G(v)] = 2 G(u \times v).$$ -/
@@ -107,9 +86,7 @@ theorem cross_e2_e0 : crossProduct (e 2) (e 0) = e 1 := by
   ext k
   fin_cases k <;> simp
 
-/-- **D0-QUATERNION-CROSS-ROLE-COMMUTATOR-ALGEBRA-001**:
-Cross-role commutators do NOT vanish:
-$$F_{01} = 2 G_2 \ne 0, \quad F_{12} = 2 G_0 \ne 0, \quad F_{20} = 2 G_1 \ne 0.$$ -/
+/-- The three cyclic commutators in the chosen basis. -/
 theorem cross_role_curvature_01 : directionalCurvature 0 1 = (2 : ℝ) • G_ref 2 := by
   unfold directionalCurvature G_ref
   rw [quaternion_commutator_cross, cross_e0_e1]
@@ -131,66 +108,48 @@ theorem frobenius_zero : frobeniusNormSq (0 : M4) = 0 := by
   unfold frobeniusNormSq Matrix.trace
   simp
 
-/-- Frobenius norm squared of each reference generator is 4. -/
-theorem frobenius_G_ref_0 : frobeniusNormSq (G_ref 0) = 4 := by
-  unfold frobeniusNormSq G_ref G axis e Matrix.trace
-  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_four]
+theorem frobenius_scaled_generator (a : ℝ) (u : Fin 3 → ℝ) :
+    frobeniusNormSq (a • G u) = 4 * a^2 * dotProduct u u := by
+  simp [frobeniusNormSq, G, axis, dotProduct, Matrix.trace,
+    Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_four]
   ring
 
-theorem frobenius_G_ref_1 : frobeniusNormSq (G_ref 1) = 4 := by
-  unfold frobeniusNormSq G_ref G axis e Matrix.trace
-  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_four]
-  ring
+theorem frobenius_ref_generator (i : Fin 3) : frobeniusNormSq (G_ref i) = 4 := by
+  have h := frobenius_scaled_generator 1 (e i)
+  fin_cases i <;> simpa [G_ref, e, dotProduct] using h
 
-theorem frobenius_G_ref_2 : frobeniusNormSq (G_ref 2) = 4 := by
-  unfold frobeniusNormSq G_ref G axis e Matrix.trace
-  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_four]
-  ring
+theorem frobenius_G_ref_0 : frobeniusNormSq (G_ref 0) = 4 := frobenius_ref_generator 0
+theorem frobenius_G_ref_1 : frobeniusNormSq (G_ref 1) = 4 := frobenius_ref_generator 1
+theorem frobenius_G_ref_2 : frobeniusNormSq (G_ref 2) = 4 := frobenius_ref_generator 2
 
-theorem frobenius_ref_generator (i : Fin 3) :
-    frobeniusNormSq (G_ref i) = 4 := by
-  match i with
-  | 0 => exact frobenius_G_ref_0
-  | 1 => exact frobenius_G_ref_1
-  | 2 => exact frobenius_G_ref_2
+/-- D0-QUATERNION-CROSS-ROLE-COMMUTATOR-ALGEBRA-001, including reverse order. -/
+theorem curvature_norm (i j : Fin 3) :
+    frobeniusNormSq (directionalCurvature i j) = if i = j then 0 else 16 := by
+  rw [directionalCurvature, G_ref, G_ref, quaternion_commutator_cross,
+    frobenius_scaled_generator]
+  fin_cases i <;> fin_cases j <;> norm_num [dotProduct, crossProduct, e, Matrix.cons_val_two]
 
-/-- **D0-QUATERNION-CROSS-ROLE-COMMUTATOR-ALGEBRA-001 (Frobenius Readout)**:
-The magnitude of the cross-role curvature is strictly equal to 16 for all distinct pairs:
-$$\|F_{01}\|_F^2 = \|F_{12}\|_F^2 = \|F_{20}\|_F^2 = 16.$$ -/
 theorem cross_role_frobenius_magnitude :
     frobeniusNormSq (directionalCurvature 0 1) = 16 ∧
     frobeniusNormSq (directionalCurvature 1 2) = 16 ∧
     frobeniusNormSq (directionalCurvature 2 0) = 16 := by
-  refine ⟨?_, ?_, ?_⟩
-  · rw [cross_role_curvature_01]
-    unfold frobeniusNormSq G_ref G axis e Matrix.trace
-    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_four]
-    ring
-  · rw [cross_role_curvature_12]
-    unfold frobeniusNormSq G_ref G axis e Matrix.trace
-    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_four]
-    ring
-  · rw [cross_role_curvature_20]
-    unfold frobeniusNormSq G_ref G axis e Matrix.trace
-    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_four]
-    ring
+  simp only [curvature_norm, if_neg (show (0:Fin 3) ≠ 1 by decide),
+    if_neg (show (1:Fin 3) ≠ 2 by decide), if_neg (show (2:Fin 3) ≠ 0 by decide),
+    and_self]
 
-theorem cross_role_curvature_01_nonzero : directionalCurvature 0 1 ≠ 0 := by
-  intro h
-  have h_norm := cross_role_frobenius_magnitude.1
-  rw [h, frobenius_zero] at h_norm
-  norm_num at h_norm
+theorem cross_role_nonzero {i j : Fin 3} (h : i ≠ j) : directionalCurvature i j ≠ 0 := by
+  intro he
+  have hn := curvature_norm i j
+  rw [he, frobenius_zero, if_neg h] at hn
+  norm_num at hn
 
-theorem cross_role_curvature_12_nonzero : directionalCurvature 1 2 ≠ 0 := by
-  intro h
-  have h_norm := cross_role_frobenius_magnitude.2.1
-  rw [h, frobenius_zero] at h_norm
-  norm_num at h_norm
+theorem cross_role_curvature_01_nonzero : directionalCurvature 0 1 ≠ 0 :=
+  cross_role_nonzero (by decide)
 
-theorem cross_role_curvature_20_nonzero : directionalCurvature 2 0 ≠ 0 := by
-  intro h
-  have h_norm := cross_role_frobenius_magnitude.2.2
-  rw [h, frobenius_zero] at h_norm
-  norm_num at h_norm
+theorem cross_role_curvature_12_nonzero : directionalCurvature 1 2 ≠ 0 :=
+  cross_role_nonzero (by decide)
+
+theorem cross_role_curvature_20_nonzero : directionalCurvature 2 0 ≠ 0 :=
+  cross_role_nonzero (by decide)
 
 end D0.Geometry.QuaternionMixedCurvature

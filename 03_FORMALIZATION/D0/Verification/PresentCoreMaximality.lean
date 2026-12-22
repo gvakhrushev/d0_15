@@ -6,30 +6,13 @@ import D0.Matter.HiggsCondensationPresentCoreMaximalityNoGo
 import D0.Geometry.ToralSeedMarkovMaximalityNoGo
 import D0.Matter.LeptonFiniteGreenResolventOwner
 
-/-!
-# D0-FINAL-CORE-COMPLETION-001 — present-core maximality capstone
-
-Single machine-checked entry point bundling the Final Core Completion campaign (M1–M6): every targeted
-internal frontier is now **classified** — either closed-negative by a present-core maximality NO-GO, or
-closed-positive by a finite owner. There is no remaining unnamed internal theorem debt on these fronts;
-what is left is external (passports), inventoried in `02_REGISTRY/frontier/external_passports.csv`.
-
-Components (each an independently-proven campaign theorem):
-- **alpha** — every admissible present-core tower is trace-class (Dixmier coeff `0 ≠ μ₂`); critical line
-  needs Perron `φ³` (`rate 3 = 1`), absent from present-core;
-- **CMB** — the smoothed tilt is non-constant across the admissible-smoothing family (`n_s` not forced);
-- **phason** — two admissible magnitude maps differ (`|w_DE|` not forced);
-- **CKM** — two admissible overlap completions differ (`|V₁₂|²` not forced);
-- **Higgs** — every present-core projector commutes with `T` (no condensation); needs a non-commuting `Q₀`;
-- **toral** — distinct-rectangle admissible adjacencies share the golden Perron data (partition not forced);
-- **lepton** — the finite shell-torus Green resolvent exists on a nonempty non-pole domain (POSITIVE owner).
--/
+/-! The seven checks of D0-FINAL-CORE-COMPLETION-001 retain their original
+domains. The polynomial identities for two labelled shifts give no count
+of toral partitions. The lepton example gives an invertible map of order
+dividing twelve. No conjunct quantifies over all physical completions. -/
 
 namespace D0.Verification.PresentCoreMaximality
 
-/-- **D0-FINAL-CORE-COMPLETION-001.** The conjunction of the campaign's seven headline theorems holds
-simultaneously: the six maximality no-gos (alpha, CMB, phason, CKM, Higgs, toral) and the one positive
-owner (lepton Green resolvent). Each conjunct is the proven main theorem of its module. -/
 theorem present_core_maximality_classified :
     (∀ a : ℕ, a ≤ 2 →
         Summable (fun N : ℕ => (D0.Spectral.AlphaPresentCoreMaximalityNoGo.rate a) ^ N))

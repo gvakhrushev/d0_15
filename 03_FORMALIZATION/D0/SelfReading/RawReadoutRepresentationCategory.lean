@@ -3,19 +3,18 @@ import D0.Extensions.ReadoutRepresentationCategory
 import Mathlib.Tactic
 
 /-!
-# D0-RAW-READOUT-CATEGORY-001 — Track I-B (raw ReadoutRep_D0)
+# D0-RAW-READOUT-CATEGORY-001 — a dimension and optional fields
 
-The raw response category on the `ℂ³³` carrier exists (faithful rep, `R = D†D`, retained/archive projectors,
-labels absent), with identity + composition from the typed scaffold. Terminal **R2**: the category exists on
-the raw carrier, but the optional `Γ, J, C` remain DERIVED-absent (not assumed) — exactly the grading freedom
-that the self-reading functor does not fix.
+The selected record declares dimension 33, with no grading, reality structure
+or conditional expectation attached. Its Boolean fields record these choices.
+The statement does not construct a faithful representation or an operator R.
 -/
 
 namespace D0.SelfReading.RawReadoutRepresentationCategory
 
 open D0.SelfReading.RawSceneGraph
 
-/-- The raw response object on the `ℂ³³` carrier: `ρ`, `R`, projectors present; `Γ/J/C` absent; labels absent. -/
+/-- The record under test. -/
 def rawResponse : D0.Extensions.ReadoutRepresentationCategory.ReadoutObject :=
   ⟨33, true, true, true, true, false, false, false, true⟩
 
@@ -27,8 +26,7 @@ theorem raw_response_identity :
     D0.Extensions.ReadoutRepresentationCategory.Hom rawResponse rawResponse :=
   D0.Extensions.ReadoutRepresentationCategory.hom_id rawResponse raw_response_admissible
 
-/-- **Terminal R2.** The raw response category exists on carrier dim 33 (admissible, id+composition); the
-optional `Γ/J/C` stay derived-absent. -/
+/-- The theorem checks the dimension, the five admissibility flags and the grading flag. -/
 theorem raw_readout_terminal_R2 :
     rawResponse.carrierDim = 33 ∧ D0.Extensions.ReadoutRepresentationCategory.admissible rawResponse ∧
       rawResponse.gamma = false :=

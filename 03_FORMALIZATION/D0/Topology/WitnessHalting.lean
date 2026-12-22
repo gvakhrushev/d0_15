@@ -4,24 +4,11 @@ import Mathlib.Tactic
 import D0.Core.FiniteTypes
 
 /-!
-# D0-IM-004 — Möbius witness topological halting (orbit-averaged trace emission)
+# D0-IM-004 — what a uniform cyclic average retains
 
-BOOK_01/06. Python certificate: `04_CERTIFICATES/vp_mobius_witness_topological_halting.py`.
-
-The cert builds the 8 signed roles `Ω₈ = Role × sign` (`|Ω₈| = 8`, extended by the witness to `V₉`),
-the trace-emission operator `F = diag(1,2,…,8)`, and the 8 cyclic-shift permutation matrices `P_k`
-(`P_k[a,b] = 1 ⇔ a = b + k mod 8`). It then forms the **orbit average over the cyclic group**
-`E = (1/8) Σ_k P_k F P_kᵀ` and asserts `P_k E P_kᵀ = E` for every shift (the "topological halting
-quotient": the orbit-averaged emission is a fixed point of the role cycle).
-
-Each conjugation `P_k F P_kᵀ` is `diag` with the entries cyclically permuted, so averaging over all 8
-shifts sends every diagonal slot to the mean `(1+2+…+8)/8 = 36/8 = 9/2`; hence `E = (9/2)·I` — a scalar
-matrix, which is trivially invariant under every shift. This module machine-checks exactly that finite
-ℚ identity (and the `9/2` emission value), grounding the `|Ω₈| = 8` dimension in `D0.Core.FiniteTypes`.
-
-**Scope (honest).** The finite linear-algebra core (the orbit average is the scalar `(9/2)·I`, and is
-shift-invariant) is proved here. The *interpretation* — that this fixed point IS a "topological halting
-quotient" of the Möbius witness dynamics — is the modeling reading and stays in the cert.
+The eight shifts make every diagonal emission scalar. They preserve the
+one-step shift as well. Thus shift invariance alone gives neither a scalar
+output nor a physical halt rule (Book 01 §01.24).
 -/
 
 namespace D0.Topology
@@ -44,23 +31,65 @@ def orbitAverage : Matrix (Fin 8) (Fin 8) ℚ :=
 theorem signed_roles_card : Fintype.card Omega8 = 8 := card_omega8
 
 /-- The total trace emission `1+2+…+8 = 36`. -/
-theorem emission_total : ∑ i : Fin 8, ((i : ℚ) + 1) = 36 := by native_decide
+theorem emission_total : ∑ i : Fin 8, ((i : ℚ) + 1) = 36 := by
+  norm_num [Fin.sum_univ_succ]
 
 /-- The orbit-averaged emission per slot is `36/8 = 9/2`. -/
 theorem orbit_averaged_emission : (∑ i : Fin 8, ((i : ℚ) + 1)) / 8 = 9 / 2 := by
   rw [emission_total]; norm_num
 
-/-- **Orbit average is the scalar `(9/2)·I`.** `E = (1/8) Σ_k P_k F P_kᵀ = (9/2)·1`. -/
+theorem conjugate_shift (M : Matrix (Fin 8) (Fin 8) ℚ) (k i j : Fin 8) :
+    (shiftMat k * M * (shiftMat k)ᵀ) i j = M (i - k) (j - k) := by
+  rw [Matrix.mul_apply, Finset.sum_eq_single (j - k)]
+  · simp only [Matrix.transpose_apply, shiftMat, Matrix.of_apply, sub_add_cancel, if_true, mul_one]
+    rw [Matrix.mul_apply, Finset.sum_eq_single (i - k)]
+    · simp [sub_add_cancel]
+    · intro a _ ha
+      simp [Ne.symm ha, ← sub_eq_iff_eq_add]
+    · simp
+  · intro a _ ha
+    simp [shiftMat, Ne.symm ha, ← sub_eq_iff_eq_add]
+  · simp
+
+theorem diagonal_average (f : Fin 8 → ℚ) :
+    (1 / 8 : ℚ) • (∑ k : Fin 8, shiftMat k * diagonal f * (shiftMat k)ᵀ) =
+      ((∑ i, f i) / 8) • (1 : Matrix (Fin 8) (Fin 8) ℚ) := by
+  ext i j
+  simp only [smul_apply, smul_eq_mul, Matrix.sum_apply, conjugate_shift, diagonal_apply,
+    sub_left_inj, Matrix.one_apply]
+  by_cases h : i = j
+  · subst j
+    simp only [if_true, mul_one]
+    rw [show (∑ k : Fin 8, f (i - k)) = ∑ k, f k from (Equiv.subLeft i).sum_comp f]
+    ring
+  · simp [h]
+
 theorem orbit_average_is_scalar :
-    orbitAverage = (9 / 2 : ℚ) • (1 : Matrix (Fin 8) (Fin 8) ℚ) := by native_decide
+    orbitAverage = (9 / 2 : ℚ) • (1 : Matrix (Fin 8) (Fin 8) ℚ) := by
+  rw [orbitAverage, emissionDiag, diagonal_average, orbit_averaged_emission]
 
-/-- **Shift invariance (topological halting fixed point).** `P_k E P_kᵀ = E` for every shift `k`. -/
 theorem orbit_average_shift_invariant :
-    ∀ k : Fin 8, shiftMat k * orbitAverage * (shiftMat k)ᵀ = orbitAverage := by native_decide
+    ∀ k : Fin 8, shiftMat k * orbitAverage * (shiftMat k)ᵀ = orbitAverage := by
+  intro k
+  ext i j
+  rw [conjugate_shift]
+  simp [orbit_average_is_scalar, Matrix.one_apply]
 
-/-- **D0-IM-004.** The orbit-averaged trace emission over the 8 signed roles is the scalar matrix
-`(9/2)·I` (emission value `36/8 = 9/2`), and it is a fixed point of every cyclic shift — the finite
-linear-algebra core of the Möbius witness topological-halting quotient. -/
+/-- A surviving off-diagonal entry prevents scalarity. -/
+theorem shift_fixed_nonscalar :
+    (∀ k, shiftMat k * shiftMat 1 * (shiftMat k)ᵀ = shiftMat 1) ∧
+    ∀ c : ℚ, shiftMat 1 ≠ c • (1 : Matrix (Fin 8) (Fin 8) ℚ) := by
+  constructor
+  · intro k
+    ext i j
+    rw [conjugate_shift]
+    have h : i - k = j - k + 1 ↔ i = j + 1 := by
+      rw [show j - k + 1 = j + 1 - k by abel, sub_left_inj]
+    simp [shiftMat, h]
+  · intro c heq
+    have h := congrArg (fun M => M 1 0) heq
+    norm_num [shiftMat, Matrix.one_apply] at h
+
 theorem witness_halting_cert :
     Fintype.card Omega8 = 8 ∧
     (∑ i : Fin 8, ((i : ℚ) + 1)) / 8 = 9 / 2 ∧

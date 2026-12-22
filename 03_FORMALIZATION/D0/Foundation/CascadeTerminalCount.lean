@@ -2,62 +2,12 @@ import Mathlib.Tactic
 import D0.Foundation.CascadeFloorShellClosure
 
 /-!
-# The terminal count at proxy grade: two interior layers + forced closure = exactly three
+# D0-CASCADE-TERMINAL-COUNT-001 — the least reflection-closed set
 
-**Target: `D0-CASCADE-INSUFFICIENCY-CHAIN-001`** (umbrella). The cascade's terminal prose
-step is `three insufficiencies = three zones ⇒ carrier K(9,11,13)`. THREE routes to this
-step are RECORDED DEAD and are not re-attacked here — each obituary is named and the present
-route differentiated:
-
-1. `SceneCountRouteNoGo.propositional_route_caps_at_two` /
-   `no_three_pairwise_inequivalent_props`: propositions up to equivalence cap at TWO — the
-   propositional route cannot even state a three-way count. THIS route's count lives on
-   SET CARDINALITY of radii in `ℚ`, not on propositions.
-2. `DiscriminationRetyping.zoneAssignment_is_uninhabitable`: the pair-indexed typing is
-   provably empty. No `ZoneAssignment` occurs here.
-3. `DiscriminationKinds` (`Nonempty (ZoneAssignmentK S) ↔ 3 ≤ S.zoneCount`): the
-   sort-indexed route is CIRCULAR — its hypothesis is its conclusion. THIS route is
-   non-circular by construction: the INPUTS are the two interior radii (the defect layer and
-   the circulation core, §03.23.5's own identification) and the reflection move; the number
-   THREE enters as the proved cardinality of the exhibited-and-proved-least completion —
-   no hypothesis of shape `3 ≤ _` occurs anywhere.
-
-**What is proved (all at the reflection-proxy grade of
-`D0-CASCADE-FLOOR-SHELL-CLOSURE-001`, on the owned shell geometry, every admissible
-parameter):**
-
-* the interior pair has exactly TWO elements (`interior_card_two`);
-* any reflection-closed superset of the interior pair must contain the outer radius
-  (`closed_superset_contains_outer`) — the closure FORCES a third element;
-* the three-shell set is the LEAST reflection-closed superset of the interior pair
-  (`three_shells_least_closed`, with closedness owned at `shells_reflection_closed`);
-* the least completion is EXHIBITED as the triple, PROVED least
-  (`three_shells_least_closed`) and closed (`shells_reflection_closed`, cited), and its
-  cardinality is proved exactly THREE (`closure_card_three`) — `ρ` swaps inner↔outer and
-  fixes the core, so no fourth element is ever generated;
-* the three-element carrier is the OWNED zone-attachment carrier — the carrier count is
-  cited, not re-proved: `D0-TORUS-CORE13-GEOMETRY-001` owns `torus_shell_card_eq_three`,
-  and the zone sizes 9/11/13 ride the owned attachment (`carrier_card_three`).
-
-**Honest scope (pre-registered).**
-1. This carries the COUNT half of the terminal step, at reflection-proxy grade: two interior
-   insufficiency layers + the forced closure = exactly three shells. The zone SIZES
-   {9,11,13} are NOT derived here — the multiplicative-pair owner is
-   `D0-ZONE-COUNT-MULTIPLICATIVE-001`, and the attachment's `zoneSize` is definitional in
-   the owned geometry module; both cited.
-2. The identification "two interior layers = the defect and circulation insufficiencies" is
-   §03.23.5's own prose (FORCED status), carried at prose grade — same grade as the shell
-   floor's fourth link.
-3. The prose phrase "THREE insufficiencies" is not re-interpreted: at proxy grade the
-   arithmetic carried is `2 + 1` — two interior layers plus the one closure-forced layer;
-   whether that matches the prose's own enumeration of insufficiencies stays at prose grade.
-4. THE TYPED SEAM IS NOT DISCHARGED: `SceneCountReduction`'s two interpretation records
-   (`CascadeCountInterpretation`, `NoExtensionCountInterpretation` — the `Fin 3 ↪ zoneCount`
-   maps) remain UNCONSTRUCTED; this count lives on the radius/shell carrier, not on
-   `SceneCandidate.zoneCount`, so `D0-SCENE-COUNT-REDUCTION-001` stays PROOF-TARGET.
-5. The umbrella stays OPEN: the topological/2-cell reading of closure⇒shell and the full
-   chain assembly remain; this module adds the count leg the three dead routes could not
-   reach.
+Two supplied radii generate exactly three under reflection about the
+central radius. A larger invariant set can contain additional radii.
+The sizes on `TorusShell` are a separate table. For an arbitrary scene
+see `SceneCountReduction` and `M1CascadeSceneNoGo`.
 -/
 
 namespace D0.Foundation

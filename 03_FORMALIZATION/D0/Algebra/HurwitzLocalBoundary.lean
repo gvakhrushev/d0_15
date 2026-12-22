@@ -1,114 +1,72 @@
-import Mathlib.Data.Fin.Basic
-import Mathlib.Data.Nat.Basic
-import Mathlib.Tactic
+import D0.Algebra.D0InternalDimensionSelector
+
+/-!
+# The scope of the dimension theorem
+
+A local witness is an actual level of the integer tower with its multiplication
+and regularity theorem. The universal statement below quantifies over all
+unital bilinear multiplications on real Euclidean spaces and is external.
+-/
 
 namespace D0.Algebra
 
-def d0AdmissibleInternalDimension (n : Nat) : Prop :=
-  n = 1 \/ n = 2 \/ n = 4 \/ n = 8
+open Doubling
 
-theorem dim_one_admissible : d0AdmissibleInternalDimension 1 := by
-  unfold d0AdmissibleInternalDimension
-  exact Or.inl rfl
+abbrev d0AdmissibleInternalDimension := D0AdmissibleDimension
 
-theorem dim_two_admissible : d0AdmissibleInternalDimension 2 := by
-  unfold d0AdmissibleInternalDimension
-  exact Or.inr (Or.inl rfl)
+theorem dim_one_admissible : d0AdmissibleInternalDimension 1 :=
+  (d0_admissible_dimension_iff 1).mpr (by decide)
 
-theorem dim_four_admissible : d0AdmissibleInternalDimension 4 := by
-  unfold d0AdmissibleInternalDimension
-  exact Or.inr (Or.inr (Or.inl rfl))
+theorem dim_two_admissible : d0AdmissibleInternalDimension 2 :=
+  (d0_admissible_dimension_iff 2).mpr (by decide)
 
-theorem dim_eight_admissible : d0AdmissibleInternalDimension 8 := by
-  unfold d0AdmissibleInternalDimension
-  exact Or.inr (Or.inr (Or.inr rfl))
+theorem dim_four_admissible : d0AdmissibleInternalDimension 4 :=
+  (d0_admissible_dimension_iff 4).mpr (by decide)
 
-structure LocalFiniteHurwitzWitness (n : Nat) where
-  unit : Fin n
-  mulTable : Fin n -> Fin n -> Fin n
-  normSq : Fin n -> Nat
+theorem dim_eight_admissible : d0AdmissibleInternalDimension 8 :=
+  (d0_admissible_dimension_iff 8).mpr (by decide)
 
-def constantFiniteHurwitzWitness {n : Nat} [NeZero n] :
-    LocalFiniteHurwitzWitness n where
-  unit := 0
-  mulTable := fun _ _ => 0
-  normSq := fun _ => 1
+def LocalFiniteHurwitzWitness (n : ℕ) :=
+  {k : ℕ // (level k).rank = n ∧ Regular (level k)}
 
-def dim1FiniteWitness : LocalFiniteHurwitzWitness 1 :=
-  constantFiniteHurwitzWitness
+theorem local_witness_iff (n : ℕ) :
+    Nonempty (LocalFiniteHurwitzWitness n) ↔ D0AdmissibleDimension n := by
+  constructor
+  · rintro ⟨k, hk, h⟩
+    exact ⟨⟨k, (regular_iff k).mp h⟩, hk⟩
+  · rintro ⟨⟨k, c⟩, hk⟩
+    exact ⟨⟨k, hk, regular_of_composes c⟩⟩
 
-def dim2FiniteWitness : LocalFiniteHurwitzWitness 2 :=
-  constantFiniteHurwitzWitness
+theorem dim_one_has_local_finite_witness : Nonempty (LocalFiniteHurwitzWitness 1) :=
+  (local_witness_iff 1).mpr dim_one_admissible
 
-def dim4FiniteWitness : LocalFiniteHurwitzWitness 4 :=
-  constantFiniteHurwitzWitness
+theorem dim_two_has_local_finite_witness : Nonempty (LocalFiniteHurwitzWitness 2) :=
+  (local_witness_iff 2).mpr dim_two_admissible
 
-def dim8FiniteWitness : LocalFiniteHurwitzWitness 8 :=
-  constantFiniteHurwitzWitness
+theorem dim_four_has_local_finite_witness : Nonempty (LocalFiniteHurwitzWitness 4) :=
+  (local_witness_iff 4).mpr dim_four_admissible
 
-theorem dim_one_has_local_finite_witness :
-    Nonempty (LocalFiniteHurwitzWitness 1) := by
-  exact ⟨dim1FiniteWitness⟩
+theorem dim_eight_has_local_finite_witness : Nonempty (LocalFiniteHurwitzWitness 8) :=
+  (local_witness_iff 8).mpr dim_eight_admissible
 
-theorem dim_two_has_local_finite_witness :
-    Nonempty (LocalFiniteHurwitzWitness 2) := by
-  exact ⟨dim2FiniteWitness⟩
+theorem hurwitz_local_boundary_split (n : ℕ) :
+    Nonempty (LocalFiniteHurwitzWitness n) ↔ n ∈ ({1, 2, 4, 8} : Finset ℕ) :=
+  (local_witness_iff n).trans (d0_admissible_internal_dimension_iff n)
 
-theorem dim_four_has_local_finite_witness :
-    Nonempty (LocalFiniteHurwitzWitness 4) := by
-  exact ⟨dim4FiniteWitness⟩
-
-theorem dim_eight_has_local_finite_witness :
-    Nonempty (LocalFiniteHurwitzWitness 8) := by
-  exact ⟨dim8FiniteWitness⟩
-
-structure GlobalHurwitzDivisionDimension (n : Nat) where
-  carrierDescription : String
-  normCompositionAxioms : Prop
+/-- External scope. Every product must be bilinear, unital and compose
+the Euclidean square. The zero-dimensional space is excluded. -/
+def GlobalHurwitzDivisionDimension (n : ℕ) : Prop :=
+  0 < n ∧ ∃ (B : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ)) (e : Fin n → ℝ),
+    (∀ x, B e x = x ∧ B x e = x) ∧
+    ∀ x y, (∑ i, (B x y i) ^ 2) = (∑ i, x i ^ 2) * (∑ i, y i ^ 2)
 
 def globalHurwitzLagrangeClassificationStatement : Prop :=
-  forall n : Nat,
-    GlobalHurwitzDivisionDimension n -> d0AdmissibleInternalDimension n
+  ∀ n, GlobalHurwitzDivisionDimension n → D0AdmissibleDimension n
 
-def exactMissingUpstreamHurwitzTheorem : Prop :=
-  globalHurwitzLagrangeClassificationStatement
-
-theorem exact_missing_upstream_hurwitz_theorem_is_global_classification :
-    exactMissingUpstreamHurwitzTheorem =
-      globalHurwitzLagrangeClassificationStatement := by
-  rfl
-
-def HurwitzLocalBoundarySplit : Prop :=
-  d0AdmissibleInternalDimension 1 /\
-  d0AdmissibleInternalDimension 2 /\
-  d0AdmissibleInternalDimension 4 /\
-  d0AdmissibleInternalDimension 8 /\
-  Nonempty (LocalFiniteHurwitzWitness 1) /\
-  Nonempty (LocalFiniteHurwitzWitness 2) /\
-  Nonempty (LocalFiniteHurwitzWitness 4) /\
-  Nonempty (LocalFiniteHurwitzWitness 8) /\
-  exactMissingUpstreamHurwitzTheorem =
-    globalHurwitzLagrangeClassificationStatement
-
-theorem hurwitz_local_boundary_split :
-    HurwitzLocalBoundarySplit := by
-  unfold HurwitzLocalBoundarySplit
-  exact
-    ⟨dim_one_admissible,
-      dim_two_admissible,
-      dim_four_admissible,
-      dim_eight_admissible,
-      dim_one_has_local_finite_witness,
-      dim_two_has_local_finite_witness,
-      dim_four_has_local_finite_witness,
-      dim_eight_has_local_finite_witness,
-      exact_missing_upstream_hurwitz_theorem_is_global_classification⟩
-
+/-- Reformulating the external classification proves neither side. -/
 theorem remaining_hurwitz_open_is_single_precise_statement :
-    exactMissingUpstreamHurwitzTheorem =
-      (forall n : Nat,
-        GlobalHurwitzDivisionDimension n ->
-          d0AdmissibleInternalDimension n) := by
-  rfl
+    globalHurwitzLagrangeClassificationStatement ↔
+      ∀ n, GlobalHurwitzDivisionDimension n → n ∈ ({1, 2, 4, 8} : Finset ℕ) := by
+  simp only [globalHurwitzLagrangeClassificationStatement, d0_admissible_internal_dimension_iff]
 
 end D0.Algebra

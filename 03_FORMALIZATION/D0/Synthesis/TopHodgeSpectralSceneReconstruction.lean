@@ -1,5 +1,6 @@
 import D0.Topology.GenericTripartiteTopHodgeSpectrum
 import D0.Synthesis.CarrierTopologicalScenePassport
+import D0.Synthesis.SceneInvariantOverdetermination
 import Mathlib.Tactic
 
 /-!
@@ -38,7 +39,8 @@ hypothesis or externally supplied search bounds.
 
 The control pair `K(2,6,6)` / `K(3,3,8)` has the same `D=72` and the same
 second moment `M₂=1440`, but harmonic multiplicities `25` and `28`.
-Accordingly the harmonic coordinate is genuinely load-bearing.
+Thus dropping H fails in general. At the specific value 50193 the second
+moment alone determines the partition. No spectral value is derived from M1.
 
 Formal scope: the generic Lean theorem reconstructs the three elementary
 symmetric invariants `V,E,T`; the unordered root-multiset conclusion is
@@ -158,6 +160,22 @@ theorem topHodge_spectral_data_recovers_VET (p q r : ℕ) :
     vertexCount_from_topHodgeSecondMoment p q r,
     edgeCount_from_topHodgeData p q r⟩
 
+private theorem sort_three (a b c : ℕ) :
+    ∃ x y z : ℕ, x ≤ y ∧ y ≤ z ∧
+      ((a = x ∧ b = y ∧ c = z) ∨ (a = x ∧ b = z ∧ c = y) ∨
+       (a = y ∧ b = x ∧ c = z) ∨ (a = y ∧ b = z ∧ c = x) ∨
+       (a = z ∧ b = x ∧ c = y) ∨ (a = z ∧ b = y ∧ c = x)) := by
+  have cases : (a ≤ b ∧ b ≤ c) ∨ (a ≤ c ∧ c ≤ b) ∨
+      (b ≤ a ∧ a ≤ c) ∨ (b ≤ c ∧ c ≤ a) ∨
+      (c ≤ a ∧ a ≤ b) ∨ (c ≤ b ∧ b ≤ a) := by omega
+  rcases cases with h | h | h | h | h | h
+  · exact ⟨a,b,c, by omega⟩
+  · exact ⟨a,c,b, by omega⟩
+  · exact ⟨b,a,c, by omega⟩
+  · exact ⟨b,c,a, by omega⟩
+  · exact ⟨c,a,b, by omega⟩
+  · exact ⟨c,b,a, by omega⟩
+
 /-- Arithmetic classification behind the unordered scene theorem: the only
 labelled reduced triples are the six permutations of `(8,10,12)`.  Numeric
 upper bounds are not hypotheses; ordering is used only internally to invoke
@@ -172,61 +190,18 @@ theorem reduced_scene_six_permutations
     (p = 10 ∧ q = 12 ∧ r = 8) ∨
     (p = 12 ∧ q = 8 ∧ r = 10) ∨
     (p = 12 ∧ q = 10 ∧ r = 8) := by
-  have ordered
-      (x y z : ℕ)
-      (hxy : x ≤ y) (hyz : y ≤ z)
-      (hVxyz : vertexCount (x + 1) (y + 1) (z + 1) = 33)
-      (hBxyz : x * y * z = 960) :
-      (x + 1, y + 1, z + 1) = (9, 11, 13) := by
-    apply reconstruct_from_vertices_reduced_product
-    · omega
-    · omega
-    · omega
-    · exact hVxyz
-    · simpa [reducedZoneProduct] using hBxyz
-  rcases le_total p q with hpq | hqp
-  · rcases le_total q r with hqr | hrq
-    · have h := ordered p q r hpq hqr hV hB
-      simp only [Prod.mk.injEq] at h
-      omega
-    · rcases le_total p r with hpr | hrp
-      · have h := ordered p r q hpr hrq
-          (by
-            simpa [vertexCount, add_comm, add_left_comm, add_assoc] using hV)
-          (by
-            simpa [mul_comm, mul_left_comm, mul_assoc] using hB)
-        simp only [Prod.mk.injEq] at h
-        omega
-      · have h := ordered r p q hrp hpq
-          (by
-            simpa [vertexCount, add_comm, add_left_comm, add_assoc] using hV)
-          (by
-            simpa [mul_comm, mul_left_comm, mul_assoc] using hB)
-        simp only [Prod.mk.injEq] at h
-        omega
-  · rcases le_total p r with hpr | hrp
-    · have h := ordered q p r hqp hpr
-        (by
-          simpa [vertexCount, add_comm, add_left_comm, add_assoc] using hV)
-        (by
-          simpa [mul_comm, mul_left_comm, mul_assoc] using hB)
-      simp only [Prod.mk.injEq] at h
-      omega
-    · rcases le_total q r with hqr | hrq
-      · have h := ordered q r p hqr hrp
-          (by
-            simpa [vertexCount, add_comm, add_left_comm, add_assoc] using hV)
-          (by
-            simpa [mul_comm, mul_left_comm, mul_assoc] using hB)
-        simp only [Prod.mk.injEq] at h
-        omega
-      · have h := ordered r q p hrq hqp
-          (by
-            simpa [vertexCount, add_comm, add_left_comm, add_assoc] using hV)
-          (by
-            simpa [mul_comm, mul_left_comm, mul_assoc] using hB)
-        simp only [Prod.mk.injEq] at h
-        omega
+  obtain ⟨x, y, z, hxy, hyz, perm⟩ := sort_three p q r
+  have data : vertexCount (x + 1) (y + 1) (z + 1) = 33 ∧ x * y * z = 960 := by
+    rcases perm with h | h | h | h | h | h <;>
+      rcases h with ⟨rfl, rfl, rfl⟩ <;>
+      simpa only [vertexCount, add_comm, add_left_comm, add_assoc,
+        mul_comm, mul_left_comm, mul_assoc] using And.intro hV hB
+  have he : (x + 1, y + 1, z + 1) = (9, 11, 13) := by
+    exact reconstruct_from_vertices_reduced_product _ _ _
+      (Nat.succ_pos _) (Nat.succ_le_succ hxy) (Nat.succ_le_succ hyz) data.1 data.2
+  simp only [Prod.mk.injEq] at he
+  obtain ⟨hx, hy, hz⟩ : x = 8 ∧ y = 10 ∧ z = 12 := by clear perm; omega
+  rwa [hx, hy, hz] at perm
 
 /-- Unordered arithmetic scene reconstruction. -/
 theorem reduced_scene_unordered
@@ -251,33 +226,94 @@ theorem scene_topHodge_spectral_coordinates :
     topHodgeSecondMoment_formula]
   norm_num
 
-/-- **Scene capstone.** Any canonical complete-tripartite top-Hodge operator
+/-- A unit part would give `bc(b+c) = 3` modulo 7, which is impossible. -/
+private lemma no_unit (b c : ℕ) (h : 1 * b * c * (1 + b + c + 6) = 50193) :
+    False := by
+  have bad : ∀ i j : Fin 7, ¬ (i.val * j.val * (i.val + j.val) ≡ 3 [MOD 7]) := by decide
+  have hb := Nat.mod_modEq b 7
+  have hc := Nat.mod_modEq c 7
+  apply bad ⟨b%7, by omega⟩ ⟨c%7, by omega⟩
+  refine ((hb.mul hc).mul (hb.add hc)).trans ?_
+  rw [show (3 : ℕ) = 50193 % 7 from rfl, ← h, one_mul,
+    show 1 + b + c + 6 = b + c + 7 by omega]
+  exact ((Nat.ModEq.mul_left (b*c) (Nat.left_modEq_add_iff.mpr (dvd_refl 7)))).trans
+    (Nat.mod_modEq _ _).symm
+
+/-- For ordered parts the only possible divisor `V + 6` is 39. Below 39
+AM–GM bounds the product. The next divisor 99 already requires a unit
+or even part. -/
+private theorem ordered_moment (a b c : ℕ) (ha : 0 < a) (hab : a ≤ b) (hbc : b ≤ c)
+    (h : a * b * c * (a + b + c + 6) = 50193) :
+    (a, b, c) = (9, 11, 13) := by
+  set d := a + b + c + 6 with hd
+  have low : 39 ≤ d := by
+    by_contra! small
+    have hsum : b + c ≤ 32 - a := by omega
+    have hmax : a * (32 - a) ^ 2 ≤ 4854 := by
+      have : a ≤ 10 := by omega
+      interval_cases a <;> decide
+    have hp := Nat.mul_le_mul_left a
+      ((four_mul_le_sq_add b c).trans (Nat.pow_le_pow_left hsum 2))
+    have hx : a * b * c ≤ 1213 := by nlinarith only [hmax, hp]
+    have := Nat.mul_le_mul hx (show d ≤ 38 by omega)
+    omega
+  have high : d < 99 := by
+    by_contra! big
+    have small : a * b * c ≤ 507 := by
+      have := Nat.mul_le_mul_left (a*b*c) big
+      omega
+    have ha3 : 3 ≤ a := by
+      have advd : a ∣ 50193 := by
+        rw [← h, mul_assoc, mul_assoc]
+        exact dvd_mul_right _ _
+      by_contra! lt
+      interval_cases a
+      · rw [hd] at h
+        exact no_unit b c h
+      · exact (by decide : ¬ (2 : ℕ) ∣ 50193) advd
+    have hc := Nat.mul_le_mul_right c (Nat.mul_le_mul ha3 (ha3.trans hab))
+    have hb : 19 ≤ b := by omega
+    have := Nat.mul_le_mul (Nat.mul_le_mul ha3 hb) (hb.trans hbc)
+    omega
+  have dvd : d ∣ 50193 := by rw [← h]; exact dvd_mul_left _ _
+  have gap : ∀ n : Fin 99, 39 ≤ n.val → n.val ∣ 50193 → n.val = 39 := by decide
+  have eq : d = 39 := gap ⟨d, high⟩ low dvd
+  rw [eq] at h
+  exact D0.Synthesis.SceneInvariantOverdetermination.vertex_triangle_selective
+    a b c hab hbc (by unfold D0.Synthesis.TransportSpectrumBlindness.V; omega)
+      (by unfold D0.Synthesis.TransportSpectrumBlindness.T; omega)
+
+/-- One scalar suffices at this particular value. The complete tripartite
+model and positive integral part sizes are essential to the inference. -/
+theorem reconstruct_scene_from_second_moment (p q r : ℕ)
+    (hM2 : topHodgeSecondMoment p q r = 50193) :
+    ({p + 1, q + 1, r + 1} : Multiset ℕ) = {9, 11, 13} := by
+  rw [topHodgeSecondMoment_formula] at hM2
+  obtain ⟨x,y,z,hxy,hyz,perm⟩ := sort_three (p + 1) (q + 1) (r + 1)
+  have h : (p+1)*(q+1)*(r+1)*((p+1)+(q+1)+(r+1)+6) = 50193 := by exact_mod_cast hM2
+  have hs : x*y*z*(x+y+z+6) = 50193 := by
+    rcases perm with h' | h' | h' | h' | h' | h' <;>
+      rcases h' with ⟨rfl,rfl,rfl⟩ <;>
+      simpa only [add_comm, add_assoc, add_left_comm, mul_comm, mul_assoc, mul_left_comm] using h
+  have he := ordered_moment x y z (by omega) hxy hyz hs
+  simp only [Prod.mk.injEq] at he
+  rcases perm with h' | h' | h' | h' | h' | h'
+  all_goals
+    obtain ⟨hx,hy,hz⟩ := h'
+    rw [hx, hy, hz, he.1, he.2.1, he.2.2] <;> decide
+
+/-- **Compatibility form.** Any canonical complete-tripartite top-Hodge operator
 with the scene's top-chain dimension, actual harmonic multiplicity and second
 spectral moment has the unordered zone multiset `{9,11,13}`.  There is no
 ordering assumption and no externally supplied search bound. -/
 theorem reconstruct_scene_unordered_from_topHodge_spectral_data
     (p q r : ℕ)
-    (hD : topHodgeTriangleDimension p q r = 1287)
-    (hH : topHodgeHarmonicMultiplicity p q r = 960)
+    (_hD : topHodgeTriangleDimension p q r = 1287)
+    (_hH : topHodgeHarmonicMultiplicity p q r = 960)
     (hM2 : topHodgeSecondMoment p q r = 50193) :
     ({p + 1, q + 1, r + 1} : Multiset ℕ) =
-      ({9, 11, 13} : Multiset ℕ) := by
-  have hT : (p + 1) * (q + 1) * (r + 1) = 1287 := by
-    rw [topHodgeTriangleDimension_formula] at hD
-    exact hD
-  have hB : p * q * r = 960 := by
-    rw [topHodgeHarmonicMultiplicity_formula] at hH
-    exact hH
-  have hMoment := topHodgeSecondMoment_formula p q r
-  rw [hM2, hT] at hMoment
-  have hVQ :
-      (p : ℚ) + 1 + ((q : ℚ) + 1) + ((r : ℚ) + 1) = 33 := by
-    norm_num at hMoment
-    nlinarith
-  have hV : vertexCount (p + 1) (q + 1) (r + 1) = 33 := by
-    simp only [vertexCount]
-    exact_mod_cast hVQ
-  exact reduced_scene_unordered p q r hV hB
+      ({9, 11, 13} : Multiset ℕ) :=
+  reconstruct_scene_from_second_moment p q r hM2
 
 /-- Load-bearing control: equal top-chain dimension and equal second moment do
 not determine the partition without the actual harmonic multiplicity. -/

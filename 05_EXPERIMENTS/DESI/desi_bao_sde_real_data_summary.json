@@ -1,30 +1,40 @@
 {
-  "result": "FAIL_DESI_BAO_SDE_REAL_DATA",
-  "physical_result": "FAIL_DESI_BAO_SDE_REAL_DATA",
-  "dataset": "DESI_DR2_BAO",
-  "manifest_status": "READY",
-  "events_or_bins_used": 3,
-  "frozen_roots": {
-    "lambda_c": 1.4209430584957905,
-    "lambda_r": 1.5790569415042095
+  "scope": "retrospective_shape_only",
+  "dataset": "DESI_DR2_GAUSSIAN_BAO_ALL_GCcomb",
+  "mean_sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+  "covariance_sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+  "parameters": {
+    "omega_m": 0.31559480312316,
+    "xi5": 0.09016994374947422,
+    "theta_origin": 0.0,
+    "roots": [
+      1.4209430584957905,
+      1.5790569415042095
+    ],
+    "control_shift_in_lambda": 0.07905694150420949
   },
-  "no_refit": true,
-  "sample_data": false,
-  "metrics": {
-    "chi2_d0": 463.0035,
-    "chi2_lcdm_baseline": 0.0,
-    "delta_chi2": 463.0035,
-    "rmse_d0": 0.188889,
-    "rmse_lcdm_baseline": 0.0,
-    "n_bins": 3
+  "distance_scale": "one common scale projected out separately for each fixed shape",
+  "scores": {
+    "flat_lcdm": {
+      "chi2": 14.413197418,
+      "dof": 12,
+      "gaussian_tail": 0.2751038889
+    },
+    "sde_conditional": {
+      "chi2": 4.25411208,
+      "dof": 12,
+      "gaussian_tail": 0.9784021333
+    },
+    "control_shift_minus": {
+      "chi2": 9.806711566,
+      "dof": 12,
+      "gaussian_tail": 0.6329132316
+    },
+    "control_shift_plus": {
+      "chi2": 10.560009752,
+      "dof": 12,
+      "gaussian_tail": 0.5669535752
+    }
   },
-  "negative_controls": {
-    "root_refit_attempt": "FORBIDDEN",
-    "shifted_window_control": "FORBIDDEN",
-    "constant_offset_control": "worse than frozen D0",
-    "randomized_root_control": "worse than frozen D0",
-    "lcdm_baseline": "reference"
-  },
-  "skip_reason": null,
-  "timestamp": "2026-06-06T16:56:14.611108+00:00"
+  "delta_chi2_sde_minus_flat": -10.159085338
 }

@@ -16,12 +16,12 @@ This certificate checks:
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 from cert_runtime import output_path
 
 import numpy as np
+from vp_archive_seam_curvature_action import archive_fibers, cycle_laplacian
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -31,21 +31,6 @@ ROOT = Path(__file__).resolve().parents[1]
 NO_GO = output_path(__file__, "NO_GO_ARCHIVE_FRIEDMANN_INSTABILITY.md")
 STATUS = "PASS_ARCHIVE_FRIEDMANN_INSTABILITY"
 TOL = 1.0e-10
-
-
-def archive_fibers(n: int) -> int:
-    return n + 2
-
-
-def cycle_laplacian(size: int) -> np.ndarray:
-    if size < 3:
-        raise ValueError("cycle Laplacian cert expects size >= 3")
-    lap = np.zeros((size, size), dtype=float)
-    for i in range(size):
-        lap[i, i] = 2.0
-        lap[i, (i - 1) % size] = -1.0
-        lap[i, (i + 1) % size] = -1.0
-    return lap
 
 
 def project_mass_and_floor(rho: np.ndarray, mass_0: float, M_bound: float) -> np.ndarray:
@@ -80,7 +65,7 @@ def verify_instability(n: int) -> dict[str, object]:
 
     # 2. Verify mass conservation: M.T @ 1 = 1
     ones = np.ones(size)
-    mass_conserved = bool(np.allclose(M.T @ ones, ones, atol=TOL))
+    mass_conserved = bool(np.allclose(np.dot(M.T, ones), ones, atol=TOL))
 
     # 3. Compute eigenvalues and eigenvectors of L and M
     eigenvalues_L, eigenvectors = np.linalg.eigh(L)
@@ -146,15 +131,17 @@ def verify_instability(n: int) -> dict[str, object]:
 
     for k in range(30):
         linear_trajectory.append(float(rho_linear[underdense_idx]))
-        rho_linear = M @ rho_linear
+        rho_linear = np.dot(M, rho_linear)
 
         clipped_trajectory.append(float(rho_clipped[underdense_idx]))
-        rho_next_val = M @ rho_clipped
+        rho_next_val = np.dot(M, rho_clipped)
         rho_clipped = project_mass_and_floor(rho_next_val, mass_0, M_bound)
 
         # Assert mass conservation and floor preservation AFTER correction
-        assert abs(np.sum(rho_clipped) - mass_0) <= 1.0e-10, f"Mass mismatch at step {k} (after correction)"
-        assert np.all(rho_clipped >= M_bound - TOL), f"Floor violation at step {k} (after correction)"
+        if not (abs(np.sum(rho_clipped) - mass_0) <= 1.0e-10):
+            raise AssertionError(f"Mass mismatch at step {k} (after correction)")
+        if not (np.all(rho_clipped >= M_bound - TOL)):
+            raise AssertionError(f"Floor violation at step {k} (after correction)")
 
         if saturation_idx == -1 and abs(clipped_trajectory[-1] - linear_trajectory[-1]) > 0.01:
             saturation_idx = k
@@ -172,11 +159,12 @@ def verify_instability(n: int) -> dict[str, object]:
 
     # 6.5 Compute archiveVolume and heatTraceProxy and assert proportionality on 2-regular cycle graph
     W = np.diag(1.0 / np.sqrt(rho_clipped))
-    heat_trace_proxy = float(np.trace(W @ L @ W))
+    heat_trace_proxy = float(np.trace(np.dot(np.dot(W, L), W)))
     archive_volume = float(np.mean(1.0 / rho_clipped))
     sum_inv_rho = float(np.sum(1.0 / rho_clipped))
     degree = 2.0
-    assert abs(heat_trace_proxy - degree * sum_inv_rho) <= 1.0e-8, f"Conformal trace volume proxy mismatch: {heat_trace_proxy} vs {degree * sum_inv_rho}"
+    if not (abs(heat_trace_proxy - degree * sum_inv_rho) <= 1.0e-8):
+        raise AssertionError(f"Conformal trace volume proxy mismatch: {heat_trace_proxy} vs {degree * sum_inv_rho}")
 
     # 7. Parameter scan over gamma (c * eta) range
     gamma_grid = np.linspace(0.01, 0.5, 10)
@@ -198,7 +186,7 @@ def verify_instability(n: int) -> dict[str, object]:
     # Control C: No floor runaway simulation
     rho_no_floor = c * np.ones(size) + alpha * v_max
     for _ in range(30):
-        rho_no_floor = M @ rho_no_floor
+        rho_no_floor = np.dot(M, rho_no_floor)
     runaway_detected = bool(rho_no_floor[underdense_idx] < M_bound)
 
     # Control D: wrong sign exp(-ηφ) (mode M = I - gamma * L)

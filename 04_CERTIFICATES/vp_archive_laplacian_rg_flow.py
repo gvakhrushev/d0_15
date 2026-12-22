@@ -1,26 +1,22 @@
 #!/usr/bin/env python3
-"""Archive Laplacian RG-flow cert for v12.20.
-
-The Lean layer separates two notions:
-
-* strict pullback operator compatibility, L_{n+1} B = B L_n;
-* coarse effective quadratic-form compatibility, B^T L_{n+1} B = c_n L_n + R_n.
-
-For the canonical phase projection x -> x mod (n + 2), the nearest-neighbor
-cycle Laplacian has a structured pullback commutator defect, but the projected
-effective Laplacian renormalizes exactly with c_n = 1 and R_n = 0.
+"""Compare the pulled-back quadratic form with strict intertwining (§07.28).
+The simple two-vertex level has factor 2. All later factors are 1.
+The controls test other lifts and a complete graph on the fine level.
 """
 
 from __future__ import annotations
 
 import json
-import math
-import random
 import sys
 from pathlib import Path
 from cert_runtime import output_path
 
 import numpy as np
+from vp_archive_seam_curvature_action import (
+    archive_fibers, complete_graph_laplacian, cycle_laplacian,
+    lift_matrix as projection_matrix, projection_vector,
+    seam_commutator as pullback_commutator,
+)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -30,53 +26,6 @@ ROOT = Path(__file__).resolve().parents[1]
 NO_GO = output_path(__file__, "NO_GO_ARCHIVE_LAPLACIAN_RG_FLOW.md")
 STATUS = "PASS_ARCHIVE_LAPLACIAN_RG_FLOW"
 TOL = 1.0e-10
-
-
-def archive_fibers(n: int) -> int:
-    return n + 2
-
-
-def cycle_laplacian(size: int) -> np.ndarray:
-    if size < 3:
-        raise ValueError("cycle Laplacian cert expects size >= 3")
-    lap = np.zeros((size, size), dtype=float)
-    for i in range(size):
-        lap[i, i] = 2.0
-        lap[i, (i - 1) % size] = -1.0
-        lap[i, (i + 1) % size] = -1.0
-    return lap
-
-
-def complete_graph_laplacian(size: int) -> np.ndarray:
-    return size * np.eye(size, dtype=float) - np.ones((size, size), dtype=float)
-
-
-def projection_vector(n: int, mode: str) -> list[int]:
-    target = archive_fibers(n)
-    source = archive_fibers(n + 1)
-
-    if mode == "phase":
-        return [x % target for x in range(source)]
-
-    if mode == "non_phase":
-        midpoint = target // 2
-        return [x if x < target else midpoint for x in range(source)]
-
-    if mode == "random_surjective":
-        rng = random.Random(1729 + n)
-        duplicate = rng.randrange(target)
-        values = list(range(target)) + [duplicate]
-        rng.shuffle(values)
-        return values
-
-    raise ValueError(f"unknown projection mode: {mode}")
-
-
-def projection_matrix(projection: list[int], target: int) -> np.ndarray:
-    matrix = np.zeros((len(projection), target), dtype=float)
-    for source_index, target_index in enumerate(projection):
-        matrix[source_index, target_index] = 1.0
-    return matrix
 
 
 def frobenius_inner(a: np.ndarray, b: np.ndarray) -> float:
@@ -101,10 +50,6 @@ def fit_scale_and_residual(effective: np.ndarray, target: np.ndarray) -> dict[st
     }
 
 
-def pullback_commutator(source_laplacian: np.ndarray, target_laplacian: np.ndarray, b: np.ndarray) -> np.ndarray:
-    return source_laplacian @ b - b @ target_laplacian
-
-
 def rg_row(n: int) -> dict[str, object]:
     target_size = archive_fibers(n)
     source_size = archive_fibers(n + 1)
@@ -113,7 +58,7 @@ def rg_row(n: int) -> dict[str, object]:
 
     phase_projection = projection_vector(n, "phase")
     b = projection_matrix(phase_projection, target_size)
-    effective = b.T @ source_laplacian @ b
+    effective = np.dot(np.dot(b.T, source_laplacian), b)
     fit = fit_scale_and_residual(effective, target_laplacian)
 
     commutator = pullback_commutator(source_laplacian, target_laplacian, b)
@@ -123,10 +68,10 @@ def rg_row(n: int) -> dict[str, object]:
     for mode in ("random_surjective", "non_phase"):
         p_bad = projection_vector(n, mode)
         b_bad = projection_matrix(p_bad, target_size)
-        effective_bad = b_bad.T @ source_laplacian @ b_bad
+        effective_bad = np.dot(np.dot(b_bad.T, source_laplacian), b_bad)
         negative[mode] = fit_scale_and_residual(effective_bad, target_laplacian)
 
-    nonlocal_effective = b.T @ complete_graph_laplacian(source_size) @ b
+    nonlocal_effective = np.dot(np.dot(b.T, complete_graph_laplacian(source_size)), b)
     negative["nonlocal_laplacian"] = fit_scale_and_residual(nonlocal_effective, target_laplacian)
 
     return {
@@ -175,6 +120,7 @@ def cleanup_stale_no_go() -> None:
 
 
 def main() -> int:
+    base = rg_row(0)
     levels = [3, 5, 8, 13, 21, 34]
     rows = [rg_row(n) for n in levels]
 
@@ -195,6 +141,9 @@ def main() -> int:
     ]
 
     checks = {
+        "base_factor": base["projected_effective_fit"]["scale"] == 2
+        and base["projected_effective_fit"]["residual_norm"] == 0
+        and base["pullback_commutator"]["rank"] == 1,
         "phase_projection_surjective": all(
             sorted(set(row["phase_projection"])) == list(range(row["target_fibers"])) for row in rows
         ),
@@ -206,8 +155,8 @@ def main() -> int:
         "negative_random_projection_fails": all(residual > 1.0 for residual in negative_random_residuals),
         "negative_non_phase_projection_fails": all(residual > 1.0 for residual in negative_nonphase_residuals),
         "negative_nonlocal_laplacian_fails": all(residual > 1.0 for residual in negative_nonlocal_residuals),
-        "negative_wrong_exponent_3_fails": 3 != 4,
-        "negative_wrong_exponent_5_fails": 5 != 4,
+        "negative_wrong_support_3": all(size != 3 for size in commutator_supports),
+        "negative_wrong_support_5": all(size != 5 for size in commutator_supports),
     }
 
     payload = {
@@ -218,6 +167,7 @@ def main() -> int:
         "distance_source": "tau0 / cyclic phase distance",
         "mode_exponent_source": "card(ABCD)=4",
         "levels": levels,
+        "base": base,
         "tolerance": TOL,
         "rows": rows,
         "summary": {

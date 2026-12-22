@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка старого места · D0</title>
+<style>
+:root{--foreground:#182a3a;--background:#fff;--border:#c9d5dd;--muted-foreground:#516478;--viz-series-1:#0c6c66;--viz-series-2:#524b9d}
+*{box-sizing:border-box}
+body{background:#eff4f6;color:var(--foreground);font:16px/1.55 system-ui,sans-serif;margin:0;padding:clamp(8px,4vw,54px)}
+main{max-width:780px;margin:auto;border-radius:18px;background:white;padding:clamp(12px,4vw,34px)}
+h3{font-size:1.48rem;line-height:1.2;margin:0 0 .5em}
+header{color:var(--viz-series-1);font-weight:650;font-size:.85rem;letter-spacing:.05em;margin-bottom:1rem}
+.text-small{font-size:.88rem}.text-muted{color:var(--muted-foreground)}
+.viz-controls,.viz-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.viz-row{justify-content:space-between}.form-label{width:100%}
+button,select{padding:.55em .8em;border:1px solid var(--border);border-radius:8px;color:var(--foreground);background:#fff;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:var(--viz-series-1)}
+button[aria-pressed=true]{background:var(--viz-series-1);color:white}
+select{display:block;width:100%;margin-top:.35em}
+table{border-collapse:collapse;width:100%;font-size:clamp(12px,2.4vw,16px);text-align:left;overflow-wrap:anywhere}
+td,th{padding:.55em .35em;border-bottom:1px solid var(--border)}
+thead{background:#f3f7f9}hr{border:0;border-top:1px solid var(--border);margin:1.3em 0}
+</style>
+</head>
+<body><main>
+<header>D0 · РАБОЧАЯ МОДЕЛЬ</header>
+<div id="d0-old-reference" lang="ru">
+  <h3>Проверка старого места</h3>
+  <div class="text-small text-muted">Два возможных места · исходное имя +1</div>
+  <div class="viz-controls" role="group" aria-label="Где меняется знак">
+    <button class="btn" type="button" data-choice="initial" aria-pressed="false">Без смены</button>
+    <button class="btn" type="button" data-choice="joint" aria-pressed="false">Имя и место</button>
+    <button class="btn" type="button" data-choice="single" aria-pressed="true">Только имя</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="viz-row"><span>Предъявленное имя</span><strong id="d0-ref-name">−1</strong></div>
+    <table class="table table-sm">
+      <thead><tr><th scope="col">Старое место</th><th scope="col">Старый ответ</th><th scope="col">Место при сверке</th><th scope="col">Новый ответ</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">−1</th><td>Нет</td><td id="d0-ref-place1">−1</td><td><strong id="d0-ref-result1">Да</strong></td></tr>
+        <tr><th scope="row">+i</th><td>Нет</td><td id="d0-ref-place2">+i</td><td><strong id="d0-ref-result2">Нет</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="viz-row"><span>Различимых ответов на двух входах</span><strong id="d0-ref-count" class="tabular-nums">2</strong></div>
+    <div class="viz-row"><span>Достаточность старого бита</span><strong id="d0-ref-summary">Нужны другие данные</strong></div>
+  </div>
+</div>
+<script>
+(() => {
+  const host = document.getElementById('d0-old-reference')
+  const buttons = Array.from(host.querySelectorAll('button[data-choice]'))
+  const labels = ['initial', 'joint', 'single']
+  const put = (key, value) => { host.querySelector('#d0-ref-' + key).textContent = value }
+  function render(choice) {
+    const mode = labels.includes(choice) ? choice : 'single'
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === mode)))
+    const target = mode === 'initial' ? '+1' : '−1'
+    const vertices = mode === 'joint' ? ['+1', '−i'] : ['−1', '+i']
+    put('name', target)
+    const answers = vertices.map(place => place === target ? 'Да' : 'Нет')
+    vertices.forEach((place,index) => {
+      put('place' + (index + 1), place)
+      put('result' + (index + 1), answers[index])
+    })
+    const count = new Set(answers).size
+    put('count', String(count))
+    put('summary', count === 1 ? 'Достаточен для этой пары' : 'Нужны другие данные')
+  }
+  buttons.forEach(button => button.addEventListener('click', () => render(button.dataset.choice)))
+  render('single')
+})()
+</script>
+</main></body>
+</html>

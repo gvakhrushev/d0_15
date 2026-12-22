@@ -1,3 +1,4 @@
+import D0.Dynamics.ToralAutomorphism
 import Mathlib.NumberTheory.Real.GoldenRatio
 import Mathlib.Tactic
 
@@ -29,10 +30,7 @@ open Real
 open scoped goldenRatio
 
 /-- Integer Lucas numbers `L₀=2, L₁=1, Lₙ₊₂ = Lₙ₊₁ + Lₙ`. -/
-def lucas : ℕ → ℤ
-  | 0 => 2
-  | 1 => 1
-  | (n + 2) => lucas (n + 1) + lucas n
+abbrev lucas := D0.Dynamics.lucas
 
 theorem lucas_four : lucas 4 = 7 := by decide
 theorem lucas_eleven : lucas 11 = 199 := by decide

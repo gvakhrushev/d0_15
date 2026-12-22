@@ -1,0 +1,32 @@
+Repository gvakhrushev/d0_15
+PR 334 head bf7eaa88ff4b34a5cdc339c833c883bede462043
+Local research only, before = D0-GR-M1-RELABEL, after = this replay
+Python 3.9.6
+NumPy 2.0.2
+SciPy 1.13.1
+SymPy 1.14.0
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+before 5ea15717213a659dd8c891d184d732fc14b5d9404cdc9582991f7c23e746ef8f 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md
+after f532ab3dfdc3f15b6e9d2b7a21ab3b8c448ba884e0ac3fbd0b782d98de31f423 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md
+before a7373f782c0f0ef657df2450c345b87af9ee1ae05dd43a28c3c835f464dc2e4a 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean
+after cf9077478c5ef4d671d8292403deb4385913654e195777f4617d19629410ba01 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean
+before 310f08586b18e97ee6857bb323a20477abd66d9ff729c793a9badbbd6bed7bc2 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py
+after ebbb348ad8e5156393adfa82fb3a155e1f4ac6f07d9e6f2f0ec70a0afb6efa3f 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py
+dependency 980927260c69cc434e3d1828603b9d5ada23200013794a64b9678f5846459cc5 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_affine_source.py
+dependency 4239c6e8ba842071e10ccb7db6d79dba977297c84956156736f13676731dd549 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_boost_source.py
+dependency fcbff08558654ba615b47d883d3cd49c34d77a6bab199b609626d0e6e811df49 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_car_source.py
+dependency b4fee5ccf3a3a84e6eb70c44a9517c9446f469a48d3317e88f076e40331ef8e1 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_car_walks.py
+dependency 096030eb89ce9c250b0b060841b1d2a1e0bf7c4db45955440d93406c9eb31250 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_open_routes.py
+dependency 1e47df040eb7da0b90b43def5070d65c29c7d188befb608e3682f6552cbe7878 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_open_solution.py
+dependency d5c93522de6104e313f59525e880441ee1bd4f14cefe9c9d0e15b097e5e918b5 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_q8_exchange.py
+dependency 4f14fae22b24813ad66f0b3802fe73ae2cfeb1bb08d1f024feb2393f49a1dd1c 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_q8_source.py
+dependency 4e8b02f47fc8c63cb7bd3a7f2b8e1c516ab6107d62941bc6779db682813ebc57 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_ruler_loop.py
+dependency 1e513005d98ee5179f5ee4c70c3b70a3ea39b5d23715bfa01b883b4780d7f3aa 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_vacuum_source.py
+Pinned D0 imports SHA256 in interfaces.log, 19 modules compiled in a separate temporary directory
+check_interfaces.py exit 0, Interfaces.lean, 3 statements on the original definitions
+Two warnings in original imports D0.Matter.FiniteSelector:16 and D0.Foundation.M1Predicate:77. None in the new sources.
+replay.py exit 0, matrix.log
+check_gr_execution.py exit 0, integration.log
+lean --json --stdin -j2 -M4096 -DwarningAsError=true < Checked.lean exit 0, lean.log
+gr_team.lean_audit 400 declarations, lean-audit.txt
+python3 -B tools/gr_assembly.py firewall --cached exit 2, firewall.log, unchanged physical premise

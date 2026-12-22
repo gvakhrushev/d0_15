@@ -36,32 +36,43 @@ def declared_manifest_hash(module_source: bytes) -> str:
     return matches[0].decode("ascii")
 
 
-def apply(root: Path, entrypoint: str) -> Overlay | None:
-    if not (root / MANIFEST).exists():
-        return None
-    raw = read(root, MANIFEST)
-    if digest(raw) != declared_manifest_hash(read(root, MODULE)):
+def manifest(raw, module):
+    if digest(raw) != declared_manifest_hash(module):
         raise ValueError("Historical pilot manifest hash mismatch")
     data = json.loads(raw)
     if data.get("schema") != "d0-pilot-historical-inputs/1" or data.get("scope") != "HISTORICAL_REPLAY_NOT_CURRENT_SOURCE_PROOF":
         raise ValueError("Unexpected historical pilot input manifest")
-    binding = data["entrypoints"].get(entrypoint)
-    if binding is None:
-        return None
-    if digest(read(root, entrypoint)) != binding["checker_sha256"]:
+    return data
+
+
+def verified_sources(entrypoint, binding, load):
+    """Use the same checker and snapshot checks for Git inspection and isolated replay."""
+    if digest(load(entrypoint)) != binding["checker_sha256"]:
         raise ValueError("Historical pilot checker hash mismatch: " + entrypoint)
-    entries = []
-    provenance = []
     targets = set()
     for item in binding["inputs"]:
         target = item["target"]
         if target in targets or target == entrypoint:
             raise ValueError("Duplicate or self-overwriting historical pilot input")
         targets.add(target)
-        historical = read(root, item["snapshot"])
+        historical = load(item["snapshot"])
         blob = hashlib.sha1(b"blob " + str(len(historical)).encode() + b"\0" + historical).hexdigest()
         if digest(historical) != item["sha256"] or blob != item["git_blob"]:
             raise ValueError("Historical pilot snapshot hash mismatch: " + target)
+        yield item, historical
+
+
+def apply(root: Path, entrypoint: str) -> Overlay | None:
+    if not (root / MANIFEST).exists():
+        return None
+    data = manifest(read(root, MANIFEST), read(root, MODULE))
+    binding = data["entrypoints"].get(entrypoint)
+    if binding is None:
+        return None
+    entries = []
+    provenance = []
+    for item, historical in verified_sources(entrypoint, binding, lambda name: read(root, name)):
+        target = item["target"]
         maintained = read(root, target)
         entries.append((root / target, maintained, historical))
         provenance.append({"path": target, "sha256": item["sha256"],
@@ -70,13 +81,4 @@ def apply(root: Path, entrypoint: str) -> Overlay | None:
                            "maintained_sha256": digest(maintained)})
     metadata = {"mode": data["scope"], "entrypoint": entrypoint,
                 "checker_sha256": binding["checker_sha256"], "inputs": provenance}
-    overlay = Overlay(entries, metadata)
-    written = []
-    try:
-        for entry in entries:
-            entry[0].write_bytes(entry[2])
-            written.append(entry)
-    except Exception:
-        Overlay(written, metadata).restore()
-        raise
-    return overlay
+    return Overlay(entries, metadata).install()

@@ -1,35 +1,53 @@
 #!/usr/bin/env python3
-"""vp_postcore_extension_semantic_dependence - the dependence matrix has the 2 real proof-edges (E2->E5, E3->E5), E4 isolated -- not identifier checks."""
-import csv, json, pathlib, re, sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-def regrows():
-    rs = list(csv.reader((ROOT/"02_REGISTRY/claims.csv").open(encoding="utf-8", newline="")))
-    return rs, rs[0]
-def books():
-    return "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in (ROOT/"01_BOOKS").rglob("*.md"))
-NEG = ("no ","not ","never ","without ","does not ","is not ","are not ","do not ","cannot ","would ","if ","reject","only if")
-def affirm(prose, phrases):
-    o, low = [], prose.lower()
-    for p in phrases:
-        for m in re.finditer(re.escape(p), low):
-            if not any(n in low[max(0,m.start()-46):m.start()] for n in NEG): o.append(p); break
-    return o
+"""Verify the recorded relations. Missing edges alone do not prove independence."""
+import csv
+from pathlib import Path
 
-def main() -> int:
-    print('STRUCTURE_FIXED_BEFORE_NUMBER: dependence = real proof-edges (E2->E5, E3->E5, the a=3 exponent leg), NOT identifier distinctness; E4 isolated.')
-    M = list(csv.reader((ROOT/"04_CERTIFICATES/data/post_core_extension_dependence.csv").open(encoding="utf-8", newline="")))
-    hdr = M[0]; body = [r for r in M[1:] if r and r[0].startswith("E")]
-    assert len(body)==5 and all(len(r)==6 for r in body), "matrix not 5x5"
-    ed = [(body[i][0], hdr[j+1]) for i in range(5) for j in range(5) if i!=j and body[i][j+1].strip().lower()=="edge"]
-    assert sorted(ed)==[("E2","E5"),("E3","E5")], f"expected E2->E5,E3->E5, got {ed}"
-    print("PASS_TWO_EDGES  exactly the 2 real proof-edges E2->E5, E3->E5 (a=3 exponent leg).")
-    r4row=body[3]; r4col=[body[i][4] for i in range(5)]
-    assert all(c.strip().lower() in ("self","non-derivation") for c in r4row[1:]) and all(c.strip().lower() in ("self","non-derivation") for c in r4col)
-    print("PASS_E4_ISOLATED  E4 has no proof-edge in or out.")
-    assert body[4][2].strip().lower()!="edge"
-    print("FAIL_SYMMETRIC_OR_IDENTIFIER_REJECTED  a reverse E5->E2 edge / identifier-only claim would be caught.")
-    print('PASS_POSTCORE_EXTENSION_SEMANTIC_DEPENDENCE')
-    return 0
+DATA = Path(__file__).resolve().parent / "data"
+EXTENSIONS = ("E1", "E2", "E3", "E4", "E5")
+INPUTS = ("G", "H", "L", "P1", "P2")
+TO_E5 = {("E2", "E5"), ("E3", "E5")}
+COORDINATE = {("P1", "P2")}
 
-if __name__ == "__main__": raise SystemExit(main())
+
+def validate(table, labels, edges, token):
+    if (len(table) != len(labels)+1 or any(len(r) != len(table) for r in table)
+            or tuple(table[0][1:]) != labels or tuple(r[0] for r in table[1:]) != labels):
+        raise ValueError("incorrect dependency matrix shape or labels")
+    for i, src in enumerate(labels, 1):
+        for j, dst in enumerate(labels, 1):
+            expected = "self" if src == dst else token if (src, dst) in edges else "non-derivation"
+            if table[i][j].strip().lower() != expected:
+                raise ValueError(f"incorrect {src} -> {dst}")
+    return len(edges)
+
+
+def verify(name, labels=EXTENSIONS, edges=TO_E5, token="edge"):
+    with (DATA / (name + ".csv")).open(encoding="utf-8", newline="") as stream:
+        table = list(csv.reader(stream, strict=True))
+    count = validate(table, labels, edges, token)
+    for src, dst in sorted(edges):
+        i, j = labels.index(src)+1, labels.index(dst)+1
+        for r, c, value in ((j,i,token), (i,j,"non-derivation"), (1,2,token)):
+            altered = [row.copy() for row in table]
+            altered[r][c] = value
+            try:
+                validate(altered, labels, edges, token)
+            except ValueError:
+                continue
+            raise AssertionError(f"accepted an incorrect entry at {r}, {c}")
+    print(f"PASS_TABLE  {name} has {count} recorded edges.")
+    print("FAIL_SYMMETRIC_OR_IDENTIFIER_REJECTED")
+    return count
+
+
+def main():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Check all declared edges and their directions.")
+    verify("post_core_extension_dependence")
+    print("PASS_TWO_EDGES  E2 and E3 point to E5.")
+    print("PASS_E4_ISOLATED  No entry to or from E4 in this table.")
+    print("PASS_POSTCORE_EXTENSION_SEMANTIC_DEPENDENCE")
+
+
+if __name__ == "__main__":
+    main()

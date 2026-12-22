@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Archive seam-action variation and field-equation cert for v12.22.
+"""Archive seam variation on the full phase space and on its cycle edges.
 
-The v12.21 seam action uses
+For one fixed lift B_n use
 
     C_n = L_{n+1} B_n - B_n L_n
     rho_n = ||C_n||_HS^2.
@@ -20,13 +20,15 @@ the orthogonal symmetric conserved projection of the raw gradient.
 from __future__ import annotations
 
 import json
-import math
 import random
 import sys
 from pathlib import Path
 from cert_runtime import output_path
 
 import numpy as np
+
+import vp_archive_seam_curvature_action as seam
+from vp_archive_seam_curvature_action import archive_fibers, cycle_laplacian
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -38,45 +40,19 @@ STATUS = "PASS_ARCHIVE_VARIATIONAL_FIELD_EQUATION"
 TOL = 1.0e-10
 
 
-def archive_fibers(n: int) -> int:
-    return n + 2
-
-
-def cycle_laplacian(size: int) -> np.ndarray:
-    if size < 3:
-        raise ValueError("cycle Laplacian cert expects size >= 3")
-    lap = np.zeros((size, size), dtype=float)
-    for i in range(size):
-        lap[i, i] = 2.0
-        lap[i, (i - 1) % size] = -1.0
-        lap[i, (i + 1) % size] = -1.0
-    return lap
-
-
 def projection_vector(n: int, mode: str = "phase") -> list[int]:
-    target = archive_fibers(n)
-    source = archive_fibers(n + 1)
-    if mode == "phase":
-        return [x % target for x in range(source)]
-    if mode == "wrong_projection":
-        return [x if x < target else target // 2 for x in range(source)]
-    raise ValueError(f"unknown projection mode: {mode}")
+    return seam.projection_vector(n, "non_phase" if mode == "wrong_projection" else mode)
 
 
 def lift_matrix(n: int, mode: str = "phase") -> np.ndarray:
-    projection = projection_vector(n, mode)
-    target = archive_fibers(n)
-    lift = np.zeros((len(projection), target), dtype=float)
-    for source_index, target_index in enumerate(projection):
-        lift[source_index, target_index] = 1.0
-    return lift
+    return seam.lift_matrix(projection_vector(n, mode), archive_fibers(n))
 
 
 def seam_commutator(n: int, mode: str = "phase") -> np.ndarray:
-    target_size = archive_fibers(n)
-    source_size = archive_fibers(n + 1)
-    return cycle_laplacian(source_size) @ lift_matrix(n, mode) - lift_matrix(n, mode) @ cycle_laplacian(
-        target_size
+    return seam.seam_commutator(
+        cycle_laplacian(archive_fibers(n + 1)),
+        cycle_laplacian(archive_fibers(n)),
+        lift_matrix(n, mode),
     )
 
 
@@ -112,53 +88,59 @@ def is_phase_local(a: np.ndarray) -> bool:
     return True
 
 
+def full_test(a: np.ndarray) -> bool:
+    return is_symmetric(a) and is_row_sum_zero(a)
+
+
 def is_admissible_variation(a: np.ndarray) -> bool:
-    return is_symmetric(a) and is_row_sum_zero(a) and is_phase_local(a)
+    """The historical numerical convention adds genuine nearest-neighbour support."""
+    return full_test(a) and is_phase_local(a)
+
+
+def edge_test(size: int, i: int, j: int) -> np.ndarray:
+    v = np.zeros(size, dtype=np.int64)
+    v[i] += 1
+    v[j] -= 1
+    return np.outer(v, v)
 
 
 def cycle_edge_variation(size: int, edge_start: int, weight: float = 1.0) -> np.ndarray:
-    edge_end = (edge_start + 1) % size
-    variation = np.zeros((size, size), dtype=float)
-    variation[edge_start, edge_start] += weight
-    variation[edge_end, edge_end] += weight
-    variation[edge_start, edge_end] -= weight
-    variation[edge_end, edge_start] -= weight
-    return variation
+    return weight * edge_test(size, edge_start, (edge_start + 1) % size)
 
 
 def admissible_variations(size: int) -> list[np.ndarray]:
-    variations = [cycle_edge_variation(size, edge) for edge in range(size)]
-    combined = cycle_edge_variation(size, 0, 0.5) + cycle_edge_variation(size, size - 1, -0.25)
-    variations.append(combined)
-    return variations
+    edges = [cycle_edge_variation(size, i) for i in range(size)]
+    return edges + [0.5 * edges[0] - 0.25 * edges[-1]]
 
 
-def nonlocal_edge_variation(size: int) -> np.ndarray:
-    end = size // 2
-    if end in (1, size - 1):
-        end = 2
-    variation = np.zeros((size, size), dtype=float)
-    variation[0, 0] += 1.0
-    variation[end, end] += 1.0
-    variation[0, end] -= 1.0
-    variation[end, 0] -= 1.0
-    return variation
+def pair_matrix(a: np.ndarray) -> np.ndarray:
+    """Every entry pairs with E_ij. Off-diagonals determine a full test."""
+    d = a.diagonal()
+    return d[:, None] + d[None, :] - a - a.T
+
+
+def four_cycle_separates_domains() -> bool:
+    """An integer conserved difference vanishes on every local basis vector."""
+    diff = edge_test(4, 0, 2) - edge_test(4, 1, 3)
+    pair = pair_matrix(diff)
+    return bool(
+        full_test(diff) and not is_admissible_variation(diff)
+        and all(np.sum(diff * edge_test(4, i, (i + 1) % 4)) == 0 for i in range(4))
+        and pair[0, 2] == 4 and pair[1, 3] == -4 and np.sum(diff * diff) == 8
+    )
 
 
 def symmetric_conserved_projection(gradient: np.ndarray) -> np.ndarray:
     """Project a matrix to symmetric row-sum-zero representatives.
 
-    For every row-sum-zero test variation dL, this representative has the same
+    For every symmetric row-sum-zero test variation dL, this representative has the same
     Frobenius pairing as the raw gradient.
     """
 
     size = gradient.shape[0]
-    ones = np.ones(size, dtype=float)
+    center = np.eye(size) - np.ones((size, size))/size
     sym = 0.5 * (gradient + gradient.T)
-    row = sym @ ones
-    lambda_sum = float(np.sum(row)) / (2.0 * size)
-    lam = (row - lambda_sum * ones) / size
-    return sym - np.outer(lam, ones) - np.outer(ones, lam)
+    return center.dot(sym).dot(center)
 
 
 def expansion_holds(commutator: np.ndarray, d_commutator: np.ndarray, eps: float) -> bool:
@@ -176,7 +158,7 @@ def variation_row(n: int) -> dict[str, object]:
     lift = lift_matrix(n)
     commutator = seam_commutator(n)
     density = hs_squared(commutator)
-    gradient = -2.0 * lift.T @ commutator
+    gradient = -2.0 * lift.T.dot(commutator)
     stress = symmetric_conserved_projection(gradient)
 
     variations = admissible_variations(size)
@@ -190,7 +172,7 @@ def variation_row(n: int) -> dict[str, object]:
     admissible_ok = True
     for variation in variations:
         admissible_ok = admissible_ok and is_admissible_variation(variation)
-        d_commutator = -lift @ variation
+        d_commutator = -lift.dot(variation)
         first = 2.0 * matrix_inner(commutator, d_commutator)
         gradient_pairing = matrix_inner(gradient, variation)
         source_pairing = matrix_inner(stress, variation)
@@ -213,6 +195,10 @@ def variation_row(n: int) -> dict[str, object]:
         "stress_representative_rank": int(np.linalg.matrix_rank(stress, tol=TOL)),
         "stress_representative_symmetric": is_symmetric(stress),
         "stress_representative_conserved": is_row_sum_zero(stress),
+        "full_basis_tests": size * (size - 1) // 2,
+        "full_pairings_hold": bool(np.allclose(
+            pair_matrix(gradient), pair_matrix(stress), rtol=0.0, atol=TOL
+        )),
         "admissible_variations_checked": len(variations),
         "variation_first_values": [round(value, 12) for value in first_variations[: size]],
         "source_pairing_values": [round(value, 12) for value in source_pairings[: size]],
@@ -235,7 +221,7 @@ def negative_controls(n: int) -> dict[str, object]:
     non_row_sum_zero[0, 0] = 1.0
     non_row_sum_zero[1, 1] = 1.0
 
-    nonlocal_variation = nonlocal_edge_variation(size)
+    nonlocal_variation = edge_test(size, 0, size // 2)
 
     random_source = np.array(
         [[rng.uniform(-1.0, 1.0) for _ in range(size)] for _ in range(size)],
@@ -244,19 +230,28 @@ def negative_controls(n: int) -> dict[str, object]:
 
     wrong_commutator = seam_commutator(n, mode="wrong_projection")
     expected_density = 4.0
+    lift = lift_matrix(n)
+    gradient = -2*lift.T.dot(seam_commutator(n))
+    perturbation = cycle_edge_variation(size, 0)
+    # Removing the source cannot cancel this nonzero edge derivative.
+    free_derivative = matrix_inner(gradient, perturbation)
+    random_seam = seam_commutator(n, mode="random_lift")
+    shifted = symmetric_conserved_projection(gradient) + np.eye(size)
 
     return {
         "nonsymmetric_variation_rejected": not is_admissible_variation(nonsymmetric),
         "non_row_sum_zero_variation_rejected": not is_admissible_variation(non_row_sum_zero),
-        "nonlocal_variation_rejected": not is_admissible_variation(nonlocal_variation),
+        "nonlocal_variation_rejected": full_test(nonlocal_variation)
+        and not is_admissible_variation(nonlocal_variation),
         "random_source_not_conserved_rejected": not is_row_sum_zero(random_source),
         "wrong_projection_rejected": (
             int(np.linalg.matrix_rank(wrong_commutator, tol=TOL)) != 2
             or abs(hs_squared(wrong_commutator) - expected_density) > TOL
         ),
-        "field_equation_source_removed_fails": True,
-        "nonconserved_source_fails": True,
-        "random_seam_curvature_fails": True,
+        "field_equation_source_removed_fails": abs(free_derivative) > TOL,
+        "nonconserved_source_fails": not is_row_sum_zero(shifted)
+        and abs(matrix_inner(shifted, perturbation) - free_derivative) > TOL,
+        "random_seam_curvature_fails": seam.support_entries(random_seam) != seam.expected_seam_support(n),
     }
 
 
@@ -295,6 +290,8 @@ def main() -> int:
     negatives = {str(n): negative_controls(n) for n in levels}
 
     checks = {
+        "strict_local_kernel": four_cycle_separates_domains(),
+        "full_basis": all(row["full_pairings_hold"] for row in rows),
         "density_matches_seam_curvature": all(abs(row["density"] - 4.0) <= TOL for row in rows),
         "quadratic_expansion_holds": all(bool(row["quadratic_expansion_holds"]) for row in rows),
         "gradient_pairing_holds": all(bool(row["gradient_pairing_holds"]) for row in rows),
@@ -348,7 +345,7 @@ def main() -> int:
         "action_source": "archive_curvature_action",
         "field_equation_source": "seam_action_variation",
         "conservation_source": "archive_bianchi_identity",
-        "matter_source_coupling": "generation_anomaly_preservation / archive_stress_coupling",
+        "matter_source_coupling": "stress constructed from the gradient, independent matter source open",
         "variation": "dC = -B_n dL_n",
         "field_gradient": "G_n = -2 B_n^T C_n",
         "stress_representative": "orthogonal symmetric conserved projection of G_n",

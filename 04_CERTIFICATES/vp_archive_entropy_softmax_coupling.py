@@ -1,260 +1,88 @@
 #!/usr/bin/env python3
-"""Entropy-selected softmax martingale-kernel check for the archive measure."""
+"""Finite quadrature check of the exact cross calculation in Book 06 §06.26."""
 
 from __future__ import annotations
-
-import math
-from pathlib import Path
-from cert_runtime import output_path
 
 import numpy as np
 from numpy.polynomial.hermite import hermgauss
 
+from vp_archive_subgaussian_hst_admissibility import DIM, RADIUS, cross, require
 
-ROOT = Path(__file__).resolve().parents[1]
-NO_GO = output_path(__file__, "NO_GO_ARCHIVE_HST_COUPLING.md")
-DIM = 4
-RADIUS = 0.2
-TOL = 2.0e-9
+TOL = 2e-9
 
 
-def archive_support_from_tower(n: int = 6, radius: float = 0.2) -> tuple[np.ndarray, np.ndarray]:
-    fibers = n + 2
-    dim = fibers // 2
-    points = []
-    for axis in range(dim):
-        v = np.zeros(dim)
-        v[axis] = radius
-        points.append(v.copy())
-        v[axis] = -radius
-        points.append(v.copy())
-    weights = np.full(len(points), 1.0 / len(points))
-    return np.asarray(points), weights
-
-
-def gaussian_quadrature(dim: int = DIM, order: int = 7) -> tuple[np.ndarray, np.ndarray]:
+def gaussian_grid(order: int):
     nodes, weights = hermgauss(order)
-    grids = np.meshgrid(*([nodes] * dim), indexing="ij")
-    wgrids = np.meshgrid(*([weights] * dim), indexing="ij")
-    y = np.stack([grid.ravel() * math.sqrt(2.0) for grid in grids], axis=1)
-    w = (
-        np.prod(np.stack([grid.ravel() for grid in wgrids], axis=1), axis=1)
-        / (math.pi ** (dim / 2.0))
-    )
-    return y, w
+    selectors = np.indices((order,) * DIM).reshape(DIM, -1).T
+    return np.sqrt(2.) * nodes[selectors], (weights[selectors] / np.sqrt(np.pi)).prod(axis=1)
 
 
-def softmax_values(
-    y: np.ndarray, p: np.ndarray, u: np.ndarray, v: np.ndarray
-) -> np.ndarray:
-    logits = u[None, :] + y @ v.T
-    logits = logits - logits.max(axis=1, keepdims=True)
-    exp_logits = np.exp(logits)
-    z = np.sum(p[None, :] * exp_logits, axis=1)
-    return exp_logits / z[:, None]
+def softmax(scores):
+    e = np.exp(scores - scores.max(axis=1, keepdims=True))
+    return e / e.sum(axis=1, keepdims=True)
 
 
-def moment_for_beta(
-    beta: float, points: np.ndarray, p: np.ndarray, y: np.ndarray, w: np.ndarray
-) -> tuple[np.ndarray, np.ndarray]:
-    u = np.zeros(len(points))
-    v = beta * points
-    f = softmax_values(y, p, u, v)
-    moments = (w[:, None, None] * y[:, :, None] * f[:, None, :]).sum(axis=0).T
-    return moments, f
+def feasible(q, x, y, w):
+    return (x.shape == (8, DIM) and q.shape == (len(y), 8) and np.all(q >= 0)
+            and np.max(np.abs(q.sum(axis=1) - 1)) < TOL
+            and np.max(np.abs(8 * (np.einsum("n,ni->i", w, q)) - 1)) < TOL
+            and np.max(np.abs(8 * (np.einsum("ni,n,nk->ik", q, w, y)) - x)) < TOL)
 
 
-def solve_beta(points: np.ndarray, p: np.ndarray, y: np.ndarray, w: np.ndarray) -> float:
-    target = float(np.linalg.norm(points[0]))
-    lo, hi = 0.0, 8.0
-    for _ in range(90):
-        mid = 0.5 * (lo + hi)
-        moments, _f = moment_for_beta(mid, points, p, y, w)
-        value = float(np.linalg.norm(moments[0]))
-        if value < target:
+def curvature(q, y, w):
+    """Hessian of the negative dual on logits modulo a common affine shift."""
+    features = np.column_stack((np.ones(len(y)), y))
+    cov = q[:, :, None] * (np.eye(8)[None, :, :] - q[:, None, :])
+    # Seven independent contrasts remove the five common affine directions.
+    contrast = np.eye(8)[:, :7] - np.ones((8, 7)) / 8
+    cov = np.einsum("ia,nij,jb->nab", contrast, cov, contrast, optimize=False)
+    blocks = np.einsum("n,nij,na,nb->iajb", w, cov, features, features, optimize=False)
+    return np.linalg.eigvalsh(blocks.reshape(35, 35))[0]
+
+
+def check(order: int) -> float:
+    x = cross()
+    y, w = gaussian_grid(order)
+    a = np.einsum("nk,ik->ni", y, x)
+    target = RADIUS**2
+
+    def slope(beta):
+        return np.einsum("n,ni,ni->", w, softmax(beta * a), a)
+
+    lo, hi = 0., 8.
+    require(slope(lo) < target < slope(hi), "unbracketed moment")
+    for _ in range(52):
+        mid = (lo + hi) / 2
+        if slope(mid) < target:
             lo = mid
         else:
             hi = mid
-    return 0.5 * (lo + hi)
+    beta = (lo + hi) / 2
+    q = softmax(beta * a)
+    require(feasible(q, x, y, w), "softmax moments or masses")
+    require(not feasible(softmax(0.9 * beta * a), x, y, w), "wrong temperature")
+    require(not feasible(q, cross(3), y, w), "wrong dimension")
+    require(not feasible(q, cross(radius=1.5), y, w), "incorrect atom radius")
+    shifted = softmax(beta * a + 0.1 + 0.1 * y.sum(axis=1, keepdims=True))
+    require(np.max(np.abs(shifted - q)) < TOL, "gauge changed the kernel")
+    # A distinct feasible competitor on this grid. Its excess information
+    # is exactly the KL divergence in the analytic entropy identity.
+    abs_mean = np.sum(w * np.abs(y[:, 0]))
+    p = (1 + np.einsum("nk,ik->ni", np.sign(y), x) / abs_mean) / 8
+    require(feasible(p, x, y, w) and np.all(p > 0), "competitor")
+    loss = np.einsum("n,ni->", w, p * np.log(p) - q * np.log(q))
+    kl = np.einsum("n,ni->", w, p * (np.log(p) - np.log(q)))
+    require(kl > 1e-5 and abs(loss - kl) < TOL, "strict entropy gap")
+    if order == 7:
+        require(curvature(q, y, w) > 1e-6, "projected curvature")
+    print(f"order={order}, beta={beta:.12g}, moment residual={slope(beta)-target:.2g}, KL={kl:.9g}")
+    return beta
 
 
-def objective(
-    points: np.ndarray,
-    p: np.ndarray,
-    y: np.ndarray,
-    w: np.ndarray,
-    u: np.ndarray,
-    v: np.ndarray,
-) -> float:
-    linear = float(np.sum(p * (u + np.sum(v * points, axis=1))))
-    logits = u[None, :] + y @ v.T
-    max_logits = logits.max(axis=1, keepdims=True)
-    log_z = (
-        max_logits[:, 0]
-        + np.log(np.sum(p[None, :] * np.exp(logits - max_logits), axis=1))
-    )
-    return linear - float(np.sum(w * log_z))
-
-
-def projected_hessian_eigenvalues(
-    points: np.ndarray,
-    p: np.ndarray,
-    y: np.ndarray,
-    w: np.ndarray,
-    u: np.ndarray,
-    v: np.ndarray,
-) -> np.ndarray:
-    atoms, dim = points.shape
-    param_count = atoms * (dim + 1)
-    hessian = np.zeros((param_count, param_count))
-    f = softmax_values(y, p, u, v)
-    q = p[None, :] * f
-    for yy, ww, qq in zip(y, w, q):
-        features = np.zeros((atoms, param_count))
-        for atom in range(atoms):
-            offset = atom * (dim + 1)
-            features[atom, offset] = 1.0
-            features[atom, offset + 1 : offset + 1 + dim] = yy
-        mean = (qq[:, None] * features).sum(axis=0)
-        second = (
-            qq[:, None, None]
-            * np.einsum("ia,ib->iab", features, features, optimize=True)
-        ).sum(axis=0)
-        hessian -= ww * (second - np.outer(mean, mean))
-
-    constraints = np.zeros((dim + 1, param_count))
-    for atom in range(atoms):
-        offset = atom * (dim + 1)
-        constraints[0, offset] = p[atom]
-        for coord in range(dim):
-            constraints[coord + 1, offset + 1 + coord] = p[atom]
-
-    _u, singular_values, vt = np.linalg.svd(constraints)
-    rank = int(np.sum(singular_values > 1.0e-12))
-    basis = vt[rank:].T
-    projected = basis.T @ hessian @ basis
-    return np.linalg.eigvalsh(projected)
-
-
-def check_softmax(require_pass: bool = True) -> tuple[bool, str]:
-    points, p = archive_support_from_tower(n=6)
-    y, w = gaussian_quadrature()
-    beta = solve_beta(points, p, y, w)
-    u = np.zeros(len(points))
-    v = beta * points
-    f = softmax_values(y, p, u, v)
-
-    integral_f = np.sum(w[:, None] * f, axis=0)
-    moments = (w[:, None, None] * y[:, :, None] * f[:, None, :]).sum(axis=0).T
-    weighted_partition = np.sum(p[None, :] * f, axis=1)
-
-    gauge_u = abs(float(np.sum(p * u)))
-    gauge_v = float(np.max(np.abs(np.sum(p[:, None] * v, axis=0))))
-    normalization_residual = max(
-        float(np.max(np.abs(integral_f - 1.0))),
-        float(np.max(np.abs(weighted_partition - 1.0))),
-    )
-    moment_residual = float(np.max(np.abs(moments - points)))
-    kkt_residual = max(normalization_residual, moment_residual, gauge_u, gauge_v)
-
-    eigs = projected_hessian_eigenvalues(points, p, y, w, u, v)
-    hessian_negative = float(eigs[-1]) < -1.0e-6
-
-    base_obj = objective(points, p, y, w, u, v)
-    rng = np.random.default_rng(31415)
-    concavity_ok = True
-    for _ in range(24):
-        du = rng.normal(size=u.shape)
-        dv = rng.normal(size=v.shape)
-        du -= np.sum(p * du)
-        dv -= np.sum(p[:, None] * dv, axis=0)
-        scale = 1.0e-3 / math.sqrt(float(np.sum(du * du) + np.sum(dv * dv)))
-        du *= scale
-        dv *= scale
-        second_diff = (
-            objective(points, p, y, w, u + du, v + dv)
-            + objective(points, p, y, w, u - du, v - dv)
-            - 2.0 * base_obj
-        )
-        concavity_ok = concavity_ok and second_diff < 0.0
-
-    ok = (
-        gauge_u < TOL
-        and gauge_v < TOL
-        and normalization_residual < TOL
-        and moment_residual < TOL
-        and kkt_residual < TOL
-        and hessian_negative
-        and concavity_ok
-    )
-    details = (
-        f"d0_entropy_softmax: ok={ok} beta={beta:.12g} "
-        f"gauge_u={gauge_u:.3e} gauge_v={gauge_v:.3e} "
-        f"normalization={normalization_residual:.3e} "
-        f"moment={moment_residual:.3e} kkt={kkt_residual:.3e} "
-        f"hessian_max={eigs[-1]:.3e} concavity={concavity_ok}"
-    )
-    if require_pass:
-        return ok, details
-    return (not ok), details
-
-
-def negative_without_gauge() -> tuple[bool, str]:
-    points, p = archive_support_from_tower(n=6)
-    y, w = gaussian_quadrature()
-    beta = solve_beta(points, p, y, w)
-    u = np.full(len(points), 0.1)
-    v = beta * points + 0.1
-    gauge_u = abs(float(np.sum(p * u)))
-    gauge_v = float(np.max(np.abs(np.sum(p[:, None] * v, axis=0))))
-    ok = gauge_u < TOL and gauge_v < TOL
-    return (not ok), f"negative_without_gauge: ok={ok} gauge_u={gauge_u:.3e} gauge_v={gauge_v:.3e}"
-
-
-def negative_wrong_dimension() -> tuple[bool, str]:
-    points, _p = archive_support_from_tower(n=4)
-    ok = points.shape[1] == 4
-    return (not ok), f"negative_wrong_dimension: ok={ok} dim={points.shape[1]}"
-
-
-def negative_without_slack() -> tuple[bool, str]:
-    points, p = archive_support_from_tower(n=6, radius=1.5)
-    covariance = (points * p[:, None]).T @ points
-    cov_max = float(np.linalg.eigvalsh(covariance)[-1])
-    ok = cov_max <= 0.25
-    return (not ok), f"negative_without_slack: ok={ok} cov_max={cov_max:.6g}"
-
-
-def fail(lines: list[str]) -> int:
-    NO_GO.write_text(
-        "# NO-GO: Archive entropy softmax coupling failed\n\n"
-        + "\n".join(f"- {line}" for line in lines)
-        + "\n",
-        encoding="utf-8",
-    )
-    print("FAIL_ARCHIVE_ENTROPY_COUPLING")
-    for line in lines:
-        print(line)
-    return 1
-
-
-def main() -> int:
-    checks = [
-        check_softmax(require_pass=True),
-        negative_without_gauge(),
-        negative_wrong_dimension(),
-        negative_without_slack(),
-    ]
-    failed = [details for ok, details in checks if not ok]
-    if failed:
-        return fail(failed)
-    if NO_GO.exists():
-        NO_GO.unlink()
-    for _ok, details in checks:
-        print(details)
+def main() -> None:
+    require(abs(check(7) - check(11)) < 1e-6, "quadrature sensitivity")
     print("PASS_ARCHIVE_ENTROPY_COUPLING")
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

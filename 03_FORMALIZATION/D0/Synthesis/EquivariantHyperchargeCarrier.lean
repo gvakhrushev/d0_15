@@ -2,53 +2,13 @@ import D0.Synthesis.EquivariantSeamNoGo
 import Mathlib.Tactic
 
 /-!
-# Equivariant carrier selection for the hypercharge row: three classes audited, two closed
+# Reading charges directly on vertices or edges
 
-The corpus owns the one-generation hypercharge row via the anomaly route
-(`D0-SM-HYPERCHARGE-ROW-OWNER-001`: "SM is the nondegenerate t=-3a branch at a=1/6 →
-(1/6,-2/3,1/3,-1/2,1)") — **five distinct rationals**. The map that would read this row off the
-scene (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`, PROOF-TARGET) has EXACT-MISSING: "a divergence-free
-EdgeCurrent on K(9,11,13) whose zone-normalized U(1) holonomy trace YIELDS the hypercharge row".
-
-This module proves the **counting-level carrier selection** behind that shape:
-
-* `vertex_carrier_nogo` — an `Aut`-equivariant vertex function is zone-constant
-  (`equivariant_zone_constant`), so its image has at most **3** values: it cannot contain the
-  5-value row. *No equivariant vertex hypercharge exists.*
-* `unoriented_edge_carrier_nogo` — an `Aut`-equivariant **symmetric** edge weight factors through
-  unordered cross-zone pair classes: again at most **3** values on edges: same kill.
-* `oriented_edge_image_card_le_six` — an `Aut`-equivariant **directed** edge function factors
-  through ordered cross-zone pairs: at most **6** values, and the row's 5 values fit — the
-  directed carrier **passes** the gate.
-
-**Audited class scoping (post-skeptic 2026-08-02).** The selection is among the THREE audited
-carrier classes {vertex, symmetric edge, directed edge}: the first two are theorem-closed, the
-third passes. Counting alone does NOT make the directed current unique among all equivariant
-carriers — e.g. ordered cross-zone triangles (6 orderings of the zones, image ≤ 6) and directed
-2-paths (12 classes) also pass the same gate and are not audited here. What distinguishes the
-directed edge current is that it is the PROOF-TARGET's own named EXACT-MISSING object (row
-`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`), and the no-gos close the two coarser carriers below it.
-Equivariance is the same class as `EquivariantSeamNoGo` (same-zone transpositions generate
-`Aut = S₉×S₁₁×S₁₃`); orientation *between* zones is `Aut`-stable, which is why directed
-currents escape.
-
-**Ownership (cite, not re-mint).** The ≤ 6 bound is the operator-level face of the owned
-"6 cross-part" `Aut` pair-orbit count (`D0-RAW-SCENE-GRAPH-001`: "3 diag + 3 same-part +
-6 cross-part"); the vertex leg is the function-level corollary of the owned zone-indicator
-minimality (`D0-P-INVARIANT-MINIMAL-001` / F7: the only `Aut`-invariant covectors are the three
-zone indicators). This module contributes the carrier no-gos as composed statements, not the
-counts.
-
-**Two row conventions.** The 5-field anomaly row `(1/6, −2/3, 1/3, −1/2, 1)`
-(`D0-SM-HYPERCHARGE-ROW-OWNER-001`) has 5 distinct values: gate passes with slack. The 6-field
-left-Weyl convention adds `ν_R = 0` (`RoleHyperchargeReadout.Yrow`, row `D0-…-GRAPH-FLOW` batch):
-6 distinct values (`hypercharge_row_six`) — the gate SATURATES, so under that reading a directed
-equivariant carrier must be *injective* on the six ordered zone classes. Both readings recorded;
-neither is chosen here.
-
-**Scope honesty.** Counting-level only: this does not construct the current and does not claim
-attainment. Candidate consumers (forward-looking, none cite this yet): rows 351/412, the
-representation no-gos (479/487) — same externality pattern as the Dixmier necessity.
+A scalar invariant under within-zone permutations has at most three
+values on vertices or symmetric edges and six on directed edges.
+The five charges are pairwise distinct even up to sign. A readout
+that reverses sign on reversing the edge therefore fails too.
+See `D0.Matter.no_odd_charge_readout` for signed conserved currents.
 -/
 
 namespace D0.Synthesis.EquivariantHyperchargeCarrier
@@ -166,34 +126,12 @@ theorem symmetric_image_subset (F : Fin 33 → Fin 33 → ℚ) (hF : Equivariant
 the directed-carrier gate saturates. -/
 theorem hypercharge_row_six :
     ({1/6, -2/3, 1/3, -1/2, 1, 0} : Finset ℚ).card = 6 := by
-  have m0 : (1/6 : ℚ) ∉ ({-2/3, 1/3, -1/2, 1, 0} : Finset ℚ) := by
-    simp only [Finset.mem_insert, Finset.mem_singleton]; norm_num
-  have m1 : (-2/3 : ℚ) ∉ ({1/3, -1/2, 1, 0} : Finset ℚ) := by
-    simp only [Finset.mem_insert, Finset.mem_singleton]; norm_num
-  have m2 : (1/3 : ℚ) ∉ ({-1/2, 1, 0} : Finset ℚ) := by
-    simp only [Finset.mem_insert, Finset.mem_singleton]; norm_num
-  have m3 : (-1/2 : ℚ) ∉ ({1, 0} : Finset ℚ) := by
-    simp only [Finset.mem_insert, Finset.mem_singleton]; norm_num
-  have m4 : (1 : ℚ) ∉ ({0} : Finset ℚ) := by
-    simp only [Finset.mem_singleton]; norm_num
-  rw [Finset.card_insert_of_notMem m0, Finset.card_insert_of_notMem m1,
-      Finset.card_insert_of_notMem m2, Finset.card_insert_of_notMem m3,
-      Finset.card_insert_of_notMem m4, Finset.card_singleton]
+  decide +kernel
 
 /-- The owned hypercharge row has five distinct values. -/
 theorem hypercharge_row_five :
     ({1/6, -2/3, 1/3, -1/2, 1} : Finset ℚ).card = 5 := by
-  have m1 : (1/6 : ℚ) ∉ ({-2/3, 1/3, -1/2, 1} : Finset ℚ) := by
-    simp only [Finset.mem_insert, Finset.mem_singleton]; norm_num
-  have m2 : (-2/3 : ℚ) ∉ ({1/3, -1/2, 1} : Finset ℚ) := by
-    simp only [Finset.mem_insert, Finset.mem_singleton]; norm_num
-  have m3 : (1/3 : ℚ) ∉ ({-1/2, 1} : Finset ℚ) := by
-    simp only [Finset.mem_insert, Finset.mem_singleton]; norm_num
-  have m4 : (-1/2 : ℚ) ∉ ({1} : Finset ℚ) := by
-    simp only [Finset.mem_singleton]; norm_num
-  rw [Finset.card_insert_of_notMem m1, Finset.card_insert_of_notMem m2,
-      Finset.card_insert_of_notMem m3, Finset.card_insert_of_notMem m4,
-      Finset.card_singleton]
+  decide +kernel
 
 /-- **No-go: no equivariant vertex hypercharge.** The 5-value row cannot land in a ≤3-value
 image. -/
@@ -221,9 +159,26 @@ theorem unoriented_edge_carrier_nogo (F : Fin 33 → Fin 33 → ℚ) (hF : Equiv
   have c3 := Finset.card_insert_le (F 0 9) ({F 0 20, F 9 20} : Finset ℚ)
   omega
 
-/-- **Assembled carrier selection over the audited classes**: vertices and undirected edges are
-closed; the directed edge carrier — the PROOF-TARGET's own EXACT-MISSING object — passes: the
-row's own card (5, by `hypercharge_row_five`) is within the directed bound 6. -/
+/-- An odd readout of a signed current is also odd under reversal.
+Covering the five nonzero charges would therefore need ten values. -/
+theorem reversed_edge_nogo (F : Fin 33 → Fin 33 → ℚ) (hF : Equivariant F)
+    (hrev : ∀ i j, F j i = - F i j) :
+    ¬ (({1/6, -2/3, 1/3, -1/2, 1} : Finset ℚ) ⊆
+        crossPairs.image (fun p => F p.1 p.2)) := by
+  intro h
+  let Y : Finset ℚ := {1/6, -2/3, 1/3, -1/2, 1}
+  have card : (Y ∪ Y.image Neg.neg).card = 10 := by decide +kernel
+  have hrevY : Y ∪ Y.image Neg.neg ⊆ crossPairs.image (fun p => F p.1 p.2) := by
+    refine Finset.union_subset h ?_
+    intro z hz
+    obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hz
+    obtain ⟨⟨i,j⟩, hij, rfl⟩ := Finset.mem_image.mp (h hy)
+    refine Finset.mem_image.mpr ⟨(j,i), Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, hrev i j⟩
+    exact Ne.symm (Finset.mem_filter.mp hij).2
+  have hbound := (Finset.card_le_card hrevY).trans (oriented_edge_image_card_le_six F hF)
+  omega
+
+/-- The directed upper bound by itself leaves room for the five values. -/
 theorem carrier_selection :
     (∀ v, EquivariantVec v →
       ¬ (({1/6, -2/3, 1/3, -1/2, 1} : Finset ℚ) ⊆ Finset.univ.image v)) ∧

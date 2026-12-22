@@ -1,3 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.NumberTheory.Real.GoldenRatio
@@ -379,5 +382,482 @@ theorem reference_response (v u : Matrix ι Unit ℝ)
       tangent, Matrix.mul_one, Matrix.mul_zero, add_zero]
 
 end
+
+section PaidReturn
+
+open Finset
+
+/-- Joint code weight r and information weight s on a full occupied name of
+mass m. The difference is strictly positive unless both calibrations agree. -/
+theorem code_gap (m r s : ℝ) (hm : 0 < m) (hr : 0 < r) (hs : m ≤ s) :
+    0 ≤ r - m - m * Real.log (r/s) ∧
+    (r - m - m * Real.log (r/s) = 0 → r = m ∧ s = m) := by
+  have hp := lt_of_lt_of_le hm hs
+  have h := Real.log_le_sub_one_of_pos (div_pos hr hm)
+  have h₁ : m * Real.log (r/m) ≤ r - m := by
+    have h₂ := mul_le_mul_of_nonneg_left h hm.le
+    rwa [mul_sub, mul_div_cancel₀ _ hm.ne', mul_one] at h₂
+  have h₂ : Real.log (r/s) ≤ Real.log (r/m) := by
+    exact Real.strictMonoOn_log.monotoneOn (div_pos hr hp) (div_pos hr hm)
+      (div_le_div_of_nonneg_left hr.le hm hs)
+  have h₃ := mul_le_mul_of_nonneg_left h₂ hm.le
+  constructor
+  · linarith
+  intro hz
+  have eq : r = m := by
+    by_contra ne
+    have hlt := Real.log_lt_sub_one_of_pos (div_pos hr hm)
+      (mt (div_eq_one_iff_eq hm.ne').mp ne)
+    have h₄ := mul_lt_mul_of_pos_left hlt hm
+    rw [mul_sub, mul_div_cancel₀ _ hm.ne', mul_one] at h₄
+    linarith
+  refine ⟨eq, ?_⟩
+  by_contra ne
+  have lt := lt_of_le_of_ne hs (Ne.symm ne)
+  have h₄ := Real.strictMonoOn_log (div_pos hr hp) (div_pos hr hm)
+    (div_lt_div_of_pos_left hr hm lt)
+  have h₅ := mul_lt_mul_of_pos_left h₄ hm
+  linarith
+
+/-- One total absolute return on each name suffices. Neither pointwise
+calibration nor synchronous intermediate normalization is assumed.
+The indices at each stage have been pulled back along the actual bijections. -/
+theorem every_occupied_price {T X : Type*} [Fintype T] [Fintype X]
+    (μ : X → ℝ) (r s : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (info : ∀ t x, μ x ≤ s t x)
+    (returned : ∀ x, (∏ t, r t x / s t x) = 1) :
+    ∀ t x, r t x = μ x ∧ s t x = μ x := by
+  let d (t : T) (x : X) := r t x - μ x - μ x * Real.log (r t x / s t x)
+  have pos : ∀ t x, 0 ≤ d t x :=
+    fun t x => (code_gap _ _ _ (positive x) (gross t x) (info t x)).1
+  have acc : ∑ t, ∑ x, d t x ≤ 0 := by
+    simp only [d, Finset.sum_sub_distrib]
+    rw [Finset.sum_comm (f := fun t x => μ x * Real.log (r t x / s t x))]
+    have zero : (∑ x, ∑ t, μ x * Real.log (r t x / s t x)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro x _
+      have nz : ∀ t ∈ (univ : Finset T), r t x / s t x ≠ 0 :=
+        fun t _ => (div_pos (gross t x) (lt_of_lt_of_le (positive x) (info t x))).ne'
+      rw [← Finset.mul_sum, ← Real.log_prod nz, returned, Real.log_one, mul_zero]
+    rw [zero, sub_zero, ← Finset.sum_sub_distrib]
+    exact Finset.sum_nonpos (fun t _ => by rw [total]; exact sub_nonpos.mpr (prefixCode t))
+  have curve : ∀ t ∈ univ, 0 ≤ ∑ x, d t x :=
+    fun t _ => Finset.sum_nonneg (fun x _ => pos t x)
+  have h := (Finset.sum_eq_zero_iff_of_nonneg curve).mp
+    (le_antisymm acc (Finset.sum_nonneg curve))
+  intro t x
+  have h' := (Finset.sum_eq_zero_iff_of_nonneg (s := (univ : Finset X))
+    (fun y _ => pos t y)).mp (h t (mem_univ t)) x (mem_univ x)
+  exact (code_gap _ _ _ (positive x) (gross t x) (info t x)).2 h'
+
+end PaidReturn
+
+/-- One permanently answered name pins the absolute scale of a *normalized*
+audit. This uses the raw, joined amplitudes on the very same names. -/
+theorem anchored_audit {T X : Type*} [Fintype T] [Fintype X]
+    (μ : X → ℝ) (r s : T → X → ℝ) (power : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (info : ∀ t x, μ x ≤ s t x) (next : Equiv.Perm T)
+    (joined : ∀ t x, power t x = r t x ^ 2 / (s t x * s (next t) x))
+    (old : X) (timely : ∀ t, power t old = 1)
+    (Z : ℝ) (normalized : ∀ x, μ x * (∏ t, power t x) / Z = μ x) :
+    ∀ t x, r t x = μ x ∧ s t x = μ x := by
+  have Zne : Z ≠ 0 := by
+    intro hz
+    have h := normalized old
+    rw [hz, div_zero] at h
+    exact (positive old).ne h
+  have hz : Z = 1 := by
+    have h := (div_eq_iff Zne).mp (normalized old)
+    simp only [timely, Finset.prod_const_one] at h
+    exact (mul_left_cancel₀ (positive old).ne' h.symm)
+  apply every_occupied_price μ r s positive total gross prefixCode info
+  intro x
+  have h : ∏ t, power t x = 1 := by
+    have eq := normalized x
+    rw [hz, div_one] at eq
+    exact mul_left_cancel₀ (positive x).ne' (by rwa [mul_one])
+  have hp : 0 < ∏ t, r t x / s t x := by
+    exact Finset.prod_pos fun t _ =>
+      div_pos (gross t x) (lt_of_lt_of_le (positive x) (info t x))
+  have sq : (∏ t, r t x / s t x)^2 = 1 := by
+    simp only [joined, Finset.prod_div_distrib, Finset.prod_mul_distrib,
+      Finset.prod_pow, Equiv.prod_comp next (fun t => s t x)] at h
+    rw [Finset.prod_div_distrib, div_pow, pow_two (∏ t, s t x)]
+    exact h
+  nlinarith
+
+/-- The two ends need not have the same width. At a birth, distribute
+each code weight over its descendants in the original conditional measure.
+The observed power here is relative to that conditional measure. -/
+theorem growing_return {T X : Type*} [Fintype T] [Fintype X]
+    (μ : X → ℝ) (r s u power : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (start : ∀ t x, μ x ≤ s t x) (finish : ∀ t x, μ x ≤ u t x)
+    (joint : ∀ t x, power t x = r t x ^ 2 / (s t x * u t x))
+    (old : X) (timely : ∀ t, power t old = 1)
+    (Z : ℝ) (normalized : ∀ x, μ x * (∏ t, power t x) / Z = μ x) :
+    ∀ t x, r t x = μ x ∧ s t x = μ x ∧ u t x = μ x := by
+  let m (t : T) (x : X) := Real.sqrt (s t x * u t x)
+  have square (t x) : m t x * m t x = s t x * u t x :=
+    Real.mul_self_sqrt (mul_nonneg ((positive x).le.trans (start t x))
+      ((positive x).le.trans (finish t x)))
+  have le (t x) : μ x ≤ m t x := by
+    have h := mul_le_mul (start t x) (finish t x)
+      (positive x).le ((positive x).le.trans (start t x))
+    rw [← square] at h
+    have hn : 0 ≤ m t x := Real.sqrt_nonneg _
+    nlinarith
+  have all := anchored_audit μ r m power positive total gross prefixCode le
+    (Equiv.refl T) (fun t x => by rw [joint, Equiv.refl_apply, square])
+    old timely Z normalized
+  intro t x
+  obtain ⟨hr, hm⟩ := all t x
+  have h := square t x
+  rw [hm] at h
+  have h₁ := start t x
+  have h₂ := finish t x
+  have h₃ := positive x
+  refine ⟨hr, le_antisymm ?_ h₁, le_antisymm ?_ h₂⟩
+  · exact le_of_mul_le_mul_right
+      ((mul_le_mul_of_nonneg_left h₂ (h₃.le.trans h₁)).trans_eq h.symm) h₃
+  · exact le_of_mul_le_mul_left
+      ((mul_le_mul_of_nonneg_right h₁ (h₃.le.trans h₂)).trans_eq h.symm) h₃
+
+/-- If each verified input goes wholly to one side of the next comparison,
+the feedback operator is exactly the projector on the denied old inputs.
+There is no isometry or dimension requirement on the hidden columns. -/
+theorem forced_contact {X Y : Type*} [Fintype X] [Fintype Y]
+    (P R : Matrix X X ℝ) (Q : Matrix Y Y ℝ) (U : Matrix Y X ℝ)
+    (measured : (U * P)ᴴ * (U * P) = P)
+    (contact : Q * (U * P) = U * P * R)
+    (earlier : P * R = R) (self : Rᴴ = R) (once : R * R = R) :
+    (Q * (U * P))ᴴ * (Q * (U * P)) = R := by
+  rw [contact, Matrix.conjTranspose_mul, self, Matrix.mul_assoc,
+    ← Matrix.mul_assoc (U * P)ᴴ, measured, earlier, once]
+
+/-- The last issue has no delayed input. Even a different full completion
+with the same delayed-to-delayed transfer has the same output Gram. -/
+theorem delayed_gram {X : Type*} [Fintype X] [DecidableEq X]
+    (P Q U : Matrix X X ℝ) (complete : U * Uᴴ = 1)
+    (pp : P * Pᴴ = P) (qq : Q * Qᴴ = Q) (parts : P + Q = 1) :
+    (Q * U * P) * (Q * U * P)ᴴ =
+      Q - (Q * U * Q) * (Q * U * Q)ᴴ := by
+  have part (A : Matrix X X ℝ) (h : A * Aᴴ = A) :
+      (Q * U * A) * (Q * U * A)ᴴ = Q * U * A * (Q * U)ᴴ := by
+    rw [Matrix.conjTranspose_mul, ← Matrix.mul_assoc,
+      Matrix.mul_assoc (Q * U) A, h]
+  rw [eq_sub_iff_add_eq, part P pp, part Q qq, ← Matrix.add_mul, ← Matrix.mul_add,
+    parts, Matrix.mul_one, Matrix.conjTranspose_mul, ← Matrix.mul_assoc,
+    Matrix.mul_assoc Q U, complete, Matrix.mul_one, qq]
+
+section Complaint
+variable {X : Type} [DecidableEq X]
+
+/-- Both possible assertions use the same old equality socket. No restriction
+to successful predictions, and the old location of the socket is unchanged. -/
+theorem only_correction (old now : Bool) (reply : Bool → Bool)
+    (both : ∀ b, (b = old ↔ reply b = now)) (b : Bool) :
+    reply b = (b ^^ old ^^ now) := by
+  specialize both b
+  revert both
+  generalize reply b = a
+  cases old <;> cases now <;> cases b <;> cases a <;> decide
+
+/-- The premise on each line is the correctness field of VerificationContract.
+It may be used with different lines and different catalogues. -/
+theorem renewed_claim {R : Type} (record : X → R)
+    (left right : R → R → Bool)
+    (L : ∀ x y, left (record x) (record y) = decide (x ≠ y))
+    (R' : ∀ x y, right (record x) (record y) = decide (x ≠ y))
+    (d e : X) (reply : X → Bool → Bool)
+    (same : ∀ c b, b = !(left (record c) (record d)) ↔
+                    reply c b = !(right (record c) (record e))) (c : X) (b : Bool) :
+    reply c b = (b ^^ decide (c = d) ^^ decide (c = e)) := by
+  apply only_correction
+  simpa only [L, R', ne_eq, decide_not, Bool.not_not] using same c
+
+theorem all_old_claims [Fintype X] (d e : X) (b : Bool) :
+    (Finset.univ.filter (fun c : X => (b ^^ decide (c = d) ^^ decide (c = e)) ≠ b)).card =
+      if d = e then 0 else 2 := by
+  by_cases eq : d = e
+  · subst e
+    cases b <;> simp
+  have both :
+      Finset.univ.filter (fun c : X => (b ^^ decide (c = d) ^^ decide (c = e)) ≠ b)
+        = {d, e} := by
+    ext c
+    by_cases h : c = d
+    · subst c
+      cases b <;> simp [eq]
+    by_cases k : c = e
+    · subst c
+      cases b <;> simp [h]
+    cases b <;> simp [h, k]
+  rw [both, if_neg eq]
+  simp [eq]
+
+/-- An occupied extra bit suffices for an AND, without assuming its starting
+value. Apply the first controlled change twice and restore the bit. -/
+theorem borrowed_gate (x y u b : Bool) :
+    (((u ^^ x) ^^ x), (b ^^ ((u ^^ x) && y) ^^ (u && y))) = (u, b ^^ (x && y)) := by
+  cases x <;> cases y <;> cases u <;> cases b <;> decide
+
+/-- The starting value z and the claimed corrections v are both arbitrary.
+The measured changes t are used once. -/
+theorem checked_displacement {J : Type} (v t z : J → Bool) (b old now : Bool) :
+    ((fun j => z j ^^ t j ^^ v j), b ^^ old ^^ now) = (z, b) ↔
+      v = t ∧ old = now := by
+  have bit (a c d : Bool) : (a ^^ c ^^ d) = a ↔ c = d := by
+    cases a <;> cases c <;> cases d <;> decide
+  rw [Prod.mk.injEq, bit]
+  refine and_congr ?_ Iff.rfl
+  constructor
+  · intro h
+    exact funext fun j => ((bit _ _ _).mp (congrFun h j)).symm
+  · rintro rfl
+    exact funext fun j => (bit _ _ _).mpr rfl
+end Complaint
+
+section Circulation
+
+variable {E : Type}
+
+/-- One label arriving from the previous station. -/
+def send (g : ℕ → E → E) (x : E) : ℕ → E
+  | 0 => x
+  | n + 1 => g n (send g x n)
+
+def advance (g : ℕ → E → E) (n : ℕ) (w : Fin (n+1) → E) : Fin (n+1) → E :=
+  Fin.cases (g n (w (Fin.last n))) (fun i => g i.val (w i.castSucc))
+
+theorem whole_round (g : ℕ → E → E) (n : ℕ) (w : Fin (n+1) → E)
+    (h : advance g n w = w) (j : Fin (n+1)) : w j = send g (w 0) j.val := by
+  induction j using Fin.induction with
+  | zero => rfl
+  | succ i ih =>
+    have step := congrFun h i.succ
+    rw [advance, Fin.cases_succ] at step
+    change w i.succ = g i.val (send g (w 0) i.val)
+    exact step.symm.trans (congrArg (g i.val) ih)
+
+def closedCirculation (g : ℕ → E → E) (n : ℕ) :
+    {w : Fin (n+1) → E // advance g n w = w} ≃ {x : E // send g x (n+1) = x} where
+  toFun w := ⟨w.val 0, by
+    have h := congrFun w.property 0
+    rw [advance, Fin.cases_zero, whole_round g n w.val w.property (Fin.last n)] at h
+    exact h⟩
+  invFun x := ⟨fun i => send g x.val i.val, by
+    funext i
+    cases i using Fin.cases with
+    | zero =>
+      rw [advance, Fin.cases_zero]
+      exact x.property
+    | succ j =>
+      rw [advance, Fin.cases_succ]
+      rfl⟩
+  left_inv w := Subtype.ext (funext fun i => (whole_round g n _ w.property i).symm)
+  right_inv x := rfl
+
+/-- Entries into the archive from two consecutive rights to compare
+the complete packet. Every possible receiving-side receipt is represented. -/
+theorem first_exit_count [Fintype E] [DecidableEq E] (g : ℕ → E → E) (n : ℕ) :
+    Fintype.card {p : (Fin (n+1) → E) × (Fin (n+1) → E) //
+      p.1 = p.2 ∧ advance g n p.1 ≠ p.2} +
+    Fintype.card {x : E // send g x (n+1) = x} =
+    Fintype.card E ^ (n+1) := by
+  let X := Fin (n+1) → E
+  let eqv : {p : X × X // p.1 = p.2 ∧ advance g n p.1 ≠ p.2} ≃
+      {w : X // advance g n w ≠ w} :=
+    { toFun := fun p => ⟨p.val.1, fun h => p.property.2 (h.trans p.property.1)⟩
+      invFun := fun w => ⟨(w.val, w.val), rfl, w.property⟩
+      left_inv := fun p => Subtype.ext (Prod.ext rfl p.property.1)
+      right_inv := fun _ => rfl }
+  rw [Fintype.card_congr eqv, ← Fintype.card_congr (closedCirculation g n)]
+  have h := Fintype.card_subtype_compl (fun w : X => advance g n w = w)
+  have le := Fintype.card_subtype_le (fun w : X => advance g n w = w)
+  rw [h, Nat.sub_add_cancel le, Fintype.card_fun, Fintype.card_fin]
+end Circulation
+
+section CountClaims
+open Finset
+
+variable {X H V : Type} [Fintype X] [DecidableEq X]
+    [Fintype H] [DecidableEq H] [Fintype V] [DecidableEq V]
+
+theorem same_old_claims (d e : X) (b : Bool) :
+    (∑ c : X, if (b ^^ decide (c = d) ^^ decide (c = e)) = b then 1 else 0 : ℕ) =
+      Fintype.card X - (if d = e then 0 else 2) := by
+  have t := card_filter_add_card_filter_not (s := (univ : Finset X))
+    (fun c => (b ^^ decide (c = d) ^^ decide (c = e)) = b)
+  rw [sum_boole, Nat.cast_id, ← all_old_claims d e b, ← Finset.card_univ, ← t]
+  exact (Nat.add_sub_cancel _ _).symm
+
+/-- Cardinality on the *whole* set of claimed and measured changes.
+No condition on the assertion returned on a wrong claim is needed. -/
+theorem counted_claims (g : ℕ → (V × V × H × Bool × X) → (V × V × H × Bool × X))
+    (n : ℕ) (τ : V) (d e : H → X)
+    (wrong : ∀ v z h b c, v ≠ τ →
+      (send g (v,z,h,b,c) (n+1)).2.1 ≠ z)
+    (right : ∀ z h b c, send g (τ,z,h,b,c) (n+1) =
+      (τ,z,h,b ^^ decide (c = d h) ^^ decide (c = e h),c)) :
+    Fintype.card {x // send g x (n+1) = x} =
+      Fintype.card V * (∑ h, 2 * (Fintype.card X - if d h = e h then 0 else 2)) := by
+  have a : ∀ v z h b c, (if send g (v,z,h,b,c) (n+1) = (v,z,h,b,c) then 1 else 0 : ℕ) =
+      if v = τ then (if (b ^^ decide (c = d h) ^^ decide (c = e h)) = b then 1 else 0) else 0 := by
+    intro v z h b c
+    by_cases hv : v = τ
+    · subst v
+      simp only [right, Prod.mk.injEq, and_true, true_and, if_true]
+    · have hx : send g (v,z,h,b,c) (n+1) ≠ (v,z,h,b,c) :=
+        fun eq => wrong v z h b c hv (congrArg (fun r => r.2.1) eq)
+      rw [if_neg hv, if_neg hx]
+  rw [Fintype.card_subtype]
+  have hsum := Finset.sum_boole (R := ℕ) (fun x => send g x (n+1) = x) univ
+  rw [Nat.cast_id] at hsum
+  rw [← hsum]
+  simp only [Fintype.sum_prod_type, a]
+  rw [Finset.sum_eq_single τ]
+  · simp only [if_true, same_old_claims, sum_const, card_univ, smul_eq_mul, Fintype.card_bool]
+  · intro v _ ne
+    simp [ne]
+  · simp
+end CountClaims
+
+section LostOrders
+
+/-- Twice the oriented result. Reversing the order of the two surviving
+moves reverses this sign. All four arguments are old signed counts. -/
+def orderDifference (a c d b : Quaternion ℤ) : ℤ :=
+  (star b * (c * star a * d - d * star a * c)).re
+
+def oldRows (a c d b : Quaternion ℤ) : Matrix (Fin 4) (Fin 4) ℤ :=
+  !![a.re, a.imI, a.imJ, a.imK;
+     c.re, c.imI, c.imJ, c.imK;
+     d.re, d.imI, d.imJ, d.imK;
+     b.re, b.imI, b.imJ, b.imK]
+
+set_option maxHeartbeats 1000000 in
+theorem two_old_orders (a c d b : Quaternion ℤ) :
+    orderDifference a c d b = 2 * (oldRows a c d b).det := by
+  rw [det_succ_row_zero, Fin.sum_univ_four]
+  simp only [det_fin_three, submatrix_apply]
+  simp [orderDifference, Quaternion.re_mul, Quaternion.imI_mul,
+    Quaternion.imJ_mul, Quaternion.imK_mul, oldRows, Fin.succAbove]
+  ring
+
+variable {J : Type*}
+
+theorem re_of_old_sum (s : Finset J) (w : J → Quaternion ℤ) :
+    (∑ i ∈ s, w i).re = ∑ i ∈ s, (w i).re := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.sum_empty, Finset.sum_empty]; rfl
+  | insert i s h ih =>
+    rw [Finset.sum_insert h, Finset.sum_insert h, Quaternion.re_add, ih]
+
+/-- No frequencies or equal weights assumed. Each holder can have its
+own address set. Multiplicities are represented by repeated values. -/
+theorem all_issued_orders {I K L : Type*} [Fintype I] [Fintype J] [Fintype K] [Fintype L]
+    (a : I → Quaternion ℤ) (c : J → Quaternion ℤ)
+    (d : K → Quaternion ℤ) (b : L → Quaternion ℤ) :
+    (∑ i, ∑ j, ∑ k, ∑ l, orderDifference (a i) (c j) (d k) (b l)) =
+      2 * (oldRows (∑ i, a i) (∑ j, c j) (∑ k, d k) (∑ l, b l)).det := by
+  have ha (u v w : Quaternion ℤ) :
+      orderDifference (∑ i, a i) u v w = ∑ i, orderDifference (a i) u v w := by
+    simp only [orderDifference, star_sum, Finset.mul_sum, Finset.sum_mul, mul_sub,
+      Quaternion.re_sub, re_of_old_sum, Finset.sum_sub_distrib]
+  have hc (u v w : Quaternion ℤ) :
+      orderDifference u (∑ j, c j) v w = ∑ j, orderDifference u (c j) v w := by
+    simp only [orderDifference, Finset.mul_sum, Finset.sum_mul, mul_sub,
+      Quaternion.re_sub, re_of_old_sum, Finset.sum_sub_distrib]
+  have hd (u v w : Quaternion ℤ) :
+      orderDifference u v (∑ k, d k) w = ∑ k, orderDifference u v (d k) w := by
+    simp only [orderDifference, Finset.mul_sum, Finset.sum_mul, mul_sub,
+      Quaternion.re_sub, re_of_old_sum, Finset.sum_sub_distrib]
+  have hb (u v w : Quaternion ℤ) :
+      orderDifference u v w (∑ l, b l) = ∑ l, orderDifference u v w (b l) := by
+    simp only [orderDifference, star_sum, Finset.sum_mul, re_of_old_sum]
+  rw [← two_old_orders, ha]
+  simp_rw [hc, hd, hb]
+
+local instance : DecidableEq (Quaternion ℤ) := fun x y =>
+  decidable_of_iff (x.re = y.re ∧ x.imI = y.imI ∧ x.imJ = y.imJ ∧ x.imK = y.imK)
+    QuaternionAlgebra.ext_iff.symm
+
+def issuedSign : Fin 8 → Quaternion ℤ :=
+  ![⟨1,0,0,0⟩, ⟨0,0,1,0⟩, ⟨0,0,0,1⟩, ⟨0,1,0,0⟩,
+    ⟨-1,0,0,0⟩, ⟨0,0,-1,0⟩, ⟨0,0,0,-1⟩, ⟨0,-1,0,0⟩]
+
+set_option maxHeartbeats 900000 in
+theorem on_old_pair : ∀ i j : Fin 8,
+    (star (issuedSign i) * issuedSign j).re =
+      (if issuedSign i = issuedSign j then 1 else 0) -
+      (if -issuedSign i = issuedSign j then 1 else 0) := by decide
+
+theorem old_inverse : ∀ i : Fin 8, (star (issuedSign i) * issuedSign i = 1) ∧
+    ∃ j : Fin 8, star (issuedSign i) = issuedSign j := by decide
+
+set_option maxHeartbeats 1500000 in
+theorem old_product : ∀ i j : Fin 8,
+    (∃ k : Fin 8, issuedSign i * issuedSign j = issuedSign k) ∧
+    (issuedSign j * issuedSign i = issuedSign i * issuedSign j ∨
+     issuedSign j * issuedSign i = -(issuedSign i * issuedSign j)) := by decide
+
+theorem actual_pair (i j k : Fin 8) :
+    ∃ r : Fin 8,
+      issuedSign j * star (issuedSign i) * issuedSign k = issuedSign r ∧
+        (issuedSign k * star (issuedSign i) * issuedSign j = issuedSign r ∨
+         issuedSign k * star (issuedSign i) * issuedSign j = -issuedSign r) := by
+  obtain ⟨unit, l, hl⟩ := old_inverse i
+  obtain ⟨x, hx⟩ := (old_product j l).1
+  obtain ⟨y, hy⟩ := (old_product k l).1
+  rw [← hl] at hx hy
+  obtain ⟨r, hr⟩ := (old_product x k).1
+  have perm := (old_product x y).2
+  rw [hx, hy, hr]
+  refine ⟨r, rfl, ?_⟩
+  have h₁ : issuedSign x * issuedSign i = issuedSign j := by
+    rw [← hx, mul_assoc, unit, mul_one]
+  have h₂ : issuedSign y * issuedSign i = issuedSign k := by
+    rw [← hy, mul_assoc, unit, mul_one]
+  rcases perm with p | p
+  · exact Or.inl (by rw [← h₁, ← mul_assoc, p, mul_assoc, h₂, hr])
+  · exact Or.inr (by rw [← h₁, ← mul_assoc, p, neg_mul, mul_assoc, h₂, hr])
+
+def oldMatch (a c d b : Quaternion ℤ) : ℤ :=
+  let u := c * star a * d
+  let v := d * star a * c
+  if u = v then 0 else (if b = u then 1 else 0) - (if -b = u then 1 else 0)
+
+theorem match_is_order (i j k l : Fin 8) :
+    orderDifference (issuedSign i) (issuedSign j) (issuedSign k) (issuedSign l) =
+      2 * oldMatch (issuedSign i) (issuedSign j) (issuedSign k) (issuedSign l) := by
+  obtain ⟨r, first, second⟩ := actual_pair i j k
+  unfold orderDifference oldMatch
+  dsimp only
+  rw [first]
+  by_cases heq : issuedSign r = issuedSign k * star (issuedSign i) * issuedSign j
+  · rw [if_pos heq, heq, sub_self, mul_zero, mul_zero]
+    rfl
+  · have h := second.resolve_left (Ne.symm heq)
+    rw [if_neg heq, h, sub_neg_eq_add, mul_add, Quaternion.re_add, on_old_pair, two_mul]
+
+theorem price_determinant {I J K L : Type*} [Fintype I] [Fintype J] [Fintype K] [Fintype L]
+    (a : I → Fin 8) (c : J → Fin 8) (d : K → Fin 8) (b : L → Fin 8) :
+    (∑ i, ∑ j, ∑ k, ∑ l,
+      oldMatch (issuedSign (a i)) (issuedSign (c j)) (issuedSign (d k)) (issuedSign (b l))) =
+      (oldRows (∑ i, issuedSign (a i)) (∑ j, issuedSign (c j))
+        (∑ k, issuedSign (d k)) (∑ l, issuedSign (b l))).det := by
+  have h := all_issued_orders (fun i => issuedSign (a i)) (fun j => issuedSign (c j))
+    (fun k => issuedSign (d k)) (fun l => issuedSign (b l))
+  simp only [match_is_order, ← Finset.mul_sum] at h
+  exact mul_left_cancel₀ (by decide : (2 : ℤ) ≠ 0) h
+
+end LostOrders
 
 end D0GRExecution

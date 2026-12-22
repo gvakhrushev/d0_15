@@ -2,26 +2,16 @@ import D0.Edge.RamificationFromUeEffCompanion
 import Mathlib.Tactic
 
 /-!
-# D0-LEPTON-GREEN-PUISEUX-OPERATOR-001 — shell-torus Puiseux ramification row (Lean scaffold)
+# D0-LEPTON-GREEN-PUISEUX-OPERATOR-001 — assigned exponents
 
-Python certificates: `04_CERTIFICATES/vp_lepton_green_puiseux_operator.py`,
-`04_CERTIFICATES/vp_lepton_sturmian_puiseux_coefficients.py`, `04_CERTIFICATES/vp_lepton_puiseux_decimal_section.py`.
+For the companion equation `xⁿ = λ` the local degree at zero is `n`.
+An inverse branch has exponent `1/n`. The constant component and the
+assignment of the two blocks to generations are inputs. The theorem
+checks the rational exponents and the cyclic matrix identities.
 
-Front B construction. The charged-lepton hierarchy is carried by a shell-torus companion cover
-`C4 × R3`: the 4-cycle terminal-capacity block `C4` (charpoly `x⁴ − λ`) and the 3-cycle scene-rank
-block `R3` (charpoly `x³ − λ`) from `D0-EDGE-RAMIFICATION-001`. At a branch point `x = λ^{1/n}`, so the
-Puiseux/ramification index of an `n`-cycle companion is `1/n`. Hence the cover yields the exponent row
-`(p_e, p_μ, p_τ) = (0, 1/4, 1/3)`: the electron is **unramified** (regular, index 0), the muon ramifies
-through the 4-cycle (index `1/4`), the tau through the 3-cycle (index `1/3`). This matches the exact
-exponent row already declared THE (`D0-LEPTON-002`).
-
-HONESTY BOUNDARY. What is owned here (OPERATOR-SCAFFOLD-CERTIFIED) is the companion-cover operator and
-that its ramification indices ARE `(0, 1/4, 1/3)`. What stays PROOF-TARGET: (1) the finite Green
-RESOLVENT over the cover (not just the companion blocks); (2) the branch-index UNIQUENESS theorem (that
-no other exponent row is consistent with the K(9,11,13) carrier) — `D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001`;
-(3) the EFT/IR matching functor mapping the row to the 17-digit decimals — `D0-LEPTON-PUISEUX-DECIMAL-SECTION-001`
-(BRIDGE, `ASSUMP-EFT-IR-MATCHING-SCHEME`). The direct raw-graph→decimal route stays NO-GO
-(`D0-BARE-GRAPH-DECIMAL-NOGO-001`); the decimals stay HYP. No PDG mass enters.
+For the finite resolvent see `D0.Matter.LeptonFiniteGreenResolventOwner`
+and `04_CERTIFICATES/vp_lepton_green_puiseux_operator.py`. The physical
+assignment, mass coefficients and matching in Book 04 §04.8 remain open.
 -/
 
 namespace D0.Matter
@@ -38,11 +28,11 @@ structure ShellTorus where
 /-- The lepton shell-torus cover. -/
 def shellTorus : ShellTorus := ⟨4, 3, rfl, rfl⟩
 
-/-- Puiseux/ramification exponent of the electron branch: unramified (regular), index `0`. -/
+/-- Assigned constant component. -/
 def p_e : ℚ := 0
-/-- Puiseux/ramification exponent of the muon branch: 4-cycle, index `1/4`. -/
+/-- Exponent on the assigned fourth-root branch. -/
 def p_mu : ℚ := 1 / 4
-/-- Puiseux/ramification exponent of the tau branch: 3-cycle, index `1/3`. -/
+/-- Exponent on the assigned third-root branch. -/
 def p_tau : ℚ := 1 / 3
 
 /-- **The exponent row is the reciprocal of the companion cycle lengths** (electron unramified):
@@ -55,11 +45,7 @@ theorem puiseux_row_from_cycle_lengths :
 /-- The exact exponent row `(0, 1/4, 1/3)`. -/
 theorem puiseux_exponent_row : p_e = 0 ∧ p_mu = 1 / 4 ∧ p_tau = 1 / 3 := ⟨rfl, rfl, rfl⟩
 
-/-- **D0-LEPTON-GREEN-PUISEUX-OPERATOR-001 (operator scaffold).** The shell-torus companion cover
-`C4 × R3` realizes the lepton ramification — `C4⁴ = λI` (4-cycle ⇒ index `1/4`), `R3³ = λI` (3-cycle ⇒
-index `1/3`), electron unramified (`0`) — so its ramification exponent row is exactly
-`(p_e, p_μ, p_τ) = (0, 1/4, 1/3)`. The finite Green resolvent and branch-index uniqueness stay
-PROOF-TARGET; no PDG mass enters. -/
+/-- Combine the assigned row with the two companion identities. -/
 theorem lepton_green_puiseux_operator_scaffold :
     (shellTorus.c4 = 4 ∧ shellTorus.r3 = 3)
       ∧ (p_e = 0 ∧ p_mu = 1 / (shellTorus.c4 : ℚ) ∧ p_tau = 1 / (shellTorus.r3 : ℚ))

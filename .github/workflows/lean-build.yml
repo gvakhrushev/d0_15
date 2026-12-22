@@ -101,6 +101,11 @@ jobs:
           test: "false"
           lint: "false"
 
+      - name: Resolve the claim map against compiled Lean declarations
+        if: steps.d0-formalization.outputs.changed == 'true'
+        working-directory: 03_FORMALIZATION
+        run: lake env lean tools/CheckClaimReferences.lean
+
       - name: Check weighted CAR structural witness
         if: steps.d0-formalization.outputs.changed == 'true'
         working-directory: 03_FORMALIZATION

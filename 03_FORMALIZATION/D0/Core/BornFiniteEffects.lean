@@ -116,27 +116,29 @@ theorem finite_coarse_born_readout_unique {ι σ κ : Type} [Fintype ι] [Fintyp
   intro k
   exact finite_born_readout_unique_on_finite_outcomes (finiteCoarsePositiveResponse F C) q k
 
-/--
-A candidate nonlinear/power readout is harmless only if it still satisfies the
-same detector recovery rule.  Then it collapses pointwise to the finite Born
-weight; if it differs anywhere, it is not an admissible D0 readout.
--/
-structure FinitePowerReadoutCandidate {ι : Type} [Fintype ι]
-    (r : FinitePositiveResponse ι) where
-  exponent : ℕ
-  probability : ι → ℚ
-  normalized : ∑ i, probability i = 1
-  response_rule : ∀ i, probability i * finiteResponseTotal r = r.response i
+/-- The recovery test applies to any readout. A power label alone has no content. -/
+abbrev FinitePowerReadoutCandidate {ι : Type} [Fintype ι] (r : FinitePositiveResponse ι) :=
+  FiniteBornReadout r
 
-/-- Power/nonlinear readout no-go at fixed finite response. -/
 theorem finite_power_readout_collapses_to_born {ι : Type} [Fintype ι]
     (r : FinitePositiveResponse ι) (q : FinitePowerReadoutCandidate r) :
-    ∀ i, q.probability i = finiteResponseBornWeight r i := by
-  let qBorn : FiniteBornReadout r :=
-    { probability := q.probability
-      normalized := q.normalized
-      response_rule := q.response_rule }
-  exact finite_born_readout_unique_on_finite_outcomes r qBorn
+    ∀ i, q.probability i = finiteResponseBornWeight r i :=
+  finite_born_readout_unique_on_finite_outcomes r q
+
+/-- If two different positive channels are read in their e-th power ratio,
+recovery at the original total requires e = 1. Equal channels do not test e. -/
+theorem finite_power_exponent_eq_one {ι : Type} [Fintype ι] {r : FinitePositiveResponse ι}
+    (q : FinitePowerReadoutCandidate r) (i j : ι) (e : ℕ)
+    (hi : 0 < r.response i) (hj : 0 < r.response j) (hne : r.response i ≠ r.response j)
+    (hpow : q.probability i * r.response j ^ e = q.probability j * r.response i ^ e) :
+    e = 1 := by
+  have h : r.response i * r.response j ^ e = r.response j * r.response i ^ e := by
+    calc
+      _ = (q.probability i * r.response j ^ e) * finiteResponseTotal r := by
+        rw [mul_right_comm, q.response_rule]
+      _ = _ := by rw [hpow, mul_right_comm, q.response_rule]
+  apply (pow_right_inj₀ (div_pos hi hj) (mt (div_eq_one_iff_eq hj.ne').mp hne)).mp
+  rw [div_pow, pow_one, div_eq_div_iff (pow_ne_zero e hj.ne') hj.ne', mul_comm, ← h]
 
 /-- Any alleged power readout that differs from Born fails D0 admissibility. -/
 theorem finite_power_readout_no_alternative {ι : Type} [Fintype ι]

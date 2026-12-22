@@ -1,0 +1,998 @@
+import Mathlib.NumberTheory.Real.GoldenRatio
+import D0.Foundation.EndogenousActionQuantum
+import D0.Foundation.ObservableCompletionCanonicity
+/-! A boundary for the second line, §§60–82. This file uses the existing verification
+and action interfaces. An admissible abstract charge is not a physical admission
+of that charge in Book III. No choice of detectors or dynamics is added to D0.
+-/
+
+namespace D0PaidReturn
+
+open D0.Foundation.VerifiabilityNecessity
+open D0.Foundation.EndogenousActionQuantum
+
+variable {P : VerificationProtocol}
+
+/-- A property of a record, shared by all lines. -/
+def held (P : VerificationProtocol) (r : P.Record → Bool) (x : P.State) : ℝ :=
+  if r (P.record x) then 1 else 0
+
+/-- Ordinary transitions cost three, plus the change of a zero/one reserve. -/
+def pay (P : VerificationProtocol) (r : P.Record → Bool) : ActionProtocol P where
+  action x y := (if x = y then 0 else 3) + held P r y - held P r x
+  action_refl := by intro x; simp
+  action_nontrivial := by
+    intro x y h
+    simp only [if_neg h, held]
+    split_ifs <;> norm_num
+
+/-- The list consists of the intermediate states, so the empty list is one edge. -/
+noncomputable def bill (A : ActionProtocol P) : List P.State → P.State → P.State → ℝ
+  | [], x, y => A.action x y
+  | z :: rest, x, y => A.action x z + bill A rest z y
+
+theorem endpoints (r : P.Record → Bool) (via : List P.State) (x y : P.State) :
+    bill (pay P r) via x y =
+      bill (pay P (fun _ => false)) via x y + held P r y - held P r x := by
+  induction via generalizing x with
+  | nil => simp [bill, pay, held]
+  | cons z rest ih =>
+    rw [bill, bill, ih z]
+    simp only [pay, held, Bool.false_eq_true, if_false]
+    ring
+
+theorem closed_bill (r : P.Record → Bool) (via : List P.State) (x : P.State) :
+    bill (pay P r) via x x = bill (pay P (fun _ => false)) via x x := by
+  rw [endpoints]
+  ring
+
+/-- Even arbitrary detours cannot reduce the direct charge. -/
+theorem no_cheaper_route (r : P.Record → Bool) (via : List P.State) (x y : P.State) :
+    (pay P r).action x y ≤ bill (pay P r) via x y := by
+  induction via generalizing x with
+  | nil => exact le_rfl
+  | cons z rest ih =>
+    rw [bill]
+    refine le_trans ?_ (add_le_add_right (ih z) _)
+    change (pay P r).action x y ≤ (pay P r).action x z + (pay P r).action z y
+    simp only [pay]
+    by_cases hx : x = z
+    · subst z; simp
+    by_cases hy : z = y
+    · subst z; simp
+    simp only [if_neg hx, if_neg hy]
+    split <;> linarith
+
+/-- Restore a tested property, even if the history now has a new receipt
+and the final state is different. -/
+theorem return_with_receipt (r : P.Record → Bool) {x y z : P.State}
+    (hx : r (P.record x) = true) (hy : r (P.record y) = false)
+    (hz : r (P.record z) = true) :
+    (pay P r).action x y = 2 ∧ (pay P r).action y z = 4 ∧
+      (∀ via, 4 ≤ bill (pay P r) via y z) ∧
+      ∀ via, bill (pay P r) via x z = bill (pay P (fun _ => false)) via x z := by
+  have xy : x ≠ y := by intro h; subst y; simp [hx] at hy
+  have yz : y ≠ z := by intro h; subst z; simp [hy] at hz
+  have back : (pay P r).action y z = 4 := by norm_num [pay, held, hy, hz, yz]
+  refine ⟨?_, back, fun via => back ▸ no_cheaper_route r via y z, ?_⟩
+  · norm_num [pay, held, hx, hy, xy]
+  · intro via
+    rw [endpoints]
+    simp [held, hx, hz]
+
+/-- Use the old record itself as the reference. The chosen line and catalogue
+disappear from the answer on every actual record. -/
+def oldMark (P : VerificationProtocol) (l : P.Line) (c : P.Catalogue) (x : P.State) :
+    P.Record → Bool := fun w => !(P.compare l c (P.record x) w)
+
+theorem oldMark_iff (V : VerificationContract P) (l : P.Line) (c : P.Catalogue) (x z : P.State) :
+    oldMark P l c x (P.record z) = true ↔ x = z := by
+  simp [oldMark, V.correct]
+
+/-- The same record and two correct lines. For the price computed using either
+line, all closed bills agree with the flat price. EVERY different destination
+costs two to reach from the old reference, and at least four to return from. -/
+theorem two_lines_with_surcharge (V : VerificationContract P) (x : P.State) :
+    ∃ (l₀ l₁ : P.Line) (c : P.Catalogue) (A : ActionProtocol P),
+      l₀ ≠ l₁ ∧ A = pay P (oldMark P l₀ c x) ∧
+      (∀ l d z, oldMark P l d x (P.record z) = oldMark P l₀ c x (P.record z)) ∧
+      (∀ z w, verificationLineOutcome P l₀ c z w = verificationLineOutcome P l₁ c z w) ∧
+      (∀ via z, bill A via z z = bill (pay P (fun _ => false)) via z z) ∧
+      (∃ y, P.record x ≠ P.record y) ∧
+      ∀ y, x ≠ y → A.action x y = 2 ∧ A.action y x = 4 ∧
+        ∀ via, A.action x y + 2 ≤ bill A via y x := by
+  obtain ⟨l₀, l₁, h⟩ := V.line_nontrivial.exists_pair_ne
+  obtain ⟨c⟩ := V.catalogue_nonempty
+  let r := oldMark P l₀ c x
+  refine ⟨l₀, l₁, c, pay P r, h, rfl, ?_, ?_, closed_bill r, ?_, ?_⟩
+  · intro l d z
+    simp only [oldMark, V.correct]
+  · intro z w
+    rw [verificationLineOutcome_eq V l₀ l₁]
+  · letI := V.state_nontrivial
+    obtain ⟨y, hy⟩ := exists_ne x
+    exact ⟨y, (record_injective V).ne (Ne.symm hy)⟩
+  · intro y xy
+    have fee : (pay P r).action x y = 2 := by
+      norm_num [pay, held, r, oldMark, V.correct, xy]
+    have back : (pay P r).action y x = 4 := by
+      norm_num [pay, held, r, oldMark, V.correct, Ne.symm xy, xy]
+    refine ⟨fee, back, fun via => ?_⟩
+    have route := no_cheaper_route r via y x
+    linarith
+
+/-- The extra observable in §61. The two occurrences of b are the same
+relative gain of the lines. The middle odds must be obtained before the return. -/
+theorem no_surcharge_iff {p c back info b o₀ o₁ o₂ : ℝ}
+    (hp : 0 < p) (hp' : p < 1) (h₀ : 0 < o₀) (h₂ : 0 < o₂)
+    (first : o₁ * p ^ (2 * back - info) = b * o₀ * p ^ (2 * c - info))
+    (last : o₂ * p ^ (2 * c - info) = b * o₁ * p ^ (2 * back - info)) :
+    o₁ ^ 2 ≤ o₀ * o₂ ↔ back ≤ c := by
+  let f := p ^ (2 * c - info)
+  let r := p ^ (2 * back - info)
+  have pf : 0 < f := Real.rpow_pos_of_pos hp _
+  have pr : 0 < r := Real.rpow_pos_of_pos hp _
+  change o₁ * r = b * o₀ * f at first
+  change o₂ * f = b * o₁ * r at last
+  have cross : o₁ ^ 2 * r ^ 2 = o₀ * o₂ * f ^ 2 := by
+    calc
+      _ = (o₁ * r) * (o₁ * r) := by ring
+      _ = (b * o₀ * f) * (o₁ * r) := by rw [first]
+      _ = o₀ * f * (b * o₁ * r) := by ring
+      _ = o₀ * o₂ * f ^ 2 := by rw [← last]; ring
+  rw [← mul_le_mul_iff_left₀ (show 0 < r ^ 2 by positivity), cross,
+      mul_le_mul_iff_right₀ (mul_pos h₀ h₂), sq_le_sq₀ pf.le pr.le]
+  unfold f r
+  rw [(Real.strictAnti_rpow_of_base_lt_one hp hp').le_iff_ge]
+  constructor <;> intro h <;> linarith
+
+/-- One hold per stage. Old and new counts are the sums for the two
+places in the same payment frame. A hold consumes one odd position per G.
+Only the NET purchase has to be nonnegative on these particular cells. -/
+theorem calibrated_without_reverse {ι : Type} [Fintype ι]
+    (m k old new cost : ι → ℤ)
+    (cycle : ∑ t, m t = 0)
+    (holds : ∀ t, old t - new t = k t)
+    (paid : ∀ t, 2 * cost t - old t - new t = k t + 2 * m t)
+    (purchase : ∀ t, old t ≤ cost t) :
+    ∀ t, m t = 0 := by
+  have h : ∀ t ∈ Finset.univ, 0 ≤ m t := by
+    intro t _
+    linarith [holds t, paid t, purchase t]
+  exact fun t => (Finset.sum_eq_zero_iff_of_nonneg h).mp cycle t (Finset.mem_univ t)
+
+/-- At either place, n counts new pairs, h the other work. The payment for
+a nontrivial move is positive even when the work on a G drops by one.
+Keeping the bit with an odd slot consumes that slot without any refund. -/
+theorem separate_purchase (r k m : ℤ) (hr : 0 ≤ r ∧ r ≤ 1)
+    (step : (k = 0 ∧ m = 0) ∨ (1 ≤ k ∧ k ≤ 2 ∧ -1 ≤ m)) :
+    let s := (r + k) % 2
+    let n := (k + s - r) / 2
+    let h := 1 + r + m
+    let c := h + n
+    0 ≤ n ∧ r + 2 * n = k + s ∧ 0 ≤ h ∧ 1 ≤ c ∧
+    2 * c - (1 + r) - (1 + s) = k + 2 * m ∧
+    (r = 1 → k = 1 → n = 0 ∧ c - (1 + r) = m) := by
+  dsimp
+  omega
+
+/-- A changed old record at each of two places. The application must pay
+these actions *in addition* to the new pairs, on this very transition. -/
+theorem two_paid_changes {Q : VerificationProtocol} {ι : Type} [Fintype ι]
+    (A : ActionProtocol P) (B : ActionProtocol Q)
+    (x y : ι → P.State) (u v : ι → Q.State)
+    (m k cost pairs : ι → ℝ)
+    (changedA : ∀ t, P.record (x t) ≠ P.record (y t))
+    (changedB : ∀ t, Q.record (u t) ≠ Q.record (v t))
+    (space : ∀ t, k t ≤ 2 * pairs t)
+    (invoice : ∀ t, pairs t + A.action (x t) (y t) + B.action (u t) (v t) ≤ cost t)
+    (cell : ∀ t, 2 * cost t - 4 = k t + 2 * m t)
+    (cycle : ∑ t, m t = 0) : ∀ t, m t = 0 := by
+  have h : ∀ t ∈ Finset.univ, 0 ≤ m t := by
+    intro t _
+    have a := A.action_nontrivial (x t) (y t) (fun e => changedA t (congrArg P.record e))
+    have b := B.action_nontrivial (u t) (v t) (fun e => changedB t (congrArg Q.record e))
+    linarith [space t, invoice t, cell t]
+  exact fun t => (Finset.sum_eq_zero_iff_of_nonneg h).mp cycle t (Finset.mem_univ t)
+
+/-- Keep the whole prefix while changing the old bit and appending 10. -/
+abbrev Tape := Bool × List Bool
+
+def tapeProtocol : VerificationProtocol where
+  State := Tape
+  Record := Tape
+  Line := Bool
+  Catalogue := PUnit
+  stateDecidableEq := inferInstance
+  record := id
+  compare := fun l _ x y => if l then decide (x ≠ y) else decide (y ≠ x)
+
+theorem joint_charge :
+    VerificationContract tapeProtocol ∧
+    ∀ (b : Bool) (w : List Bool),
+      (canonicalActionProtocol tapeProtocol).action
+        (b, w) (!b, w ++ [true, false]) = 1 := by
+  constructor
+  · refine ⟨⟨⟨(false, []), (true, []), ?_⟩⟩, ⟨⟨false, true, ?_⟩⟩, ⟨PUnit.unit⟩, ?_⟩
+    · intro e; cases e
+    · intro e; cases e
+    · intro l c x y
+      cases l <;> simp [tapeProtocol, ne_comm]
+  · intro b w
+    cases b <;> simp [canonicalActionProtocol, tapeProtocol]
+
+/-- Exact ratio for the first two ticks. The real overlaps z and w of the
+retained records belong to [-1,1]. The total common weight has cancelled.
+An orthogonal tag on the destructive pair (z = 0) adds at least one half. -/
+theorem retained_count_gap {p z w : ℝ} (hp : 0 < p)
+    (hz : z ≤ 1) (hw : w ≤ 1) (live : -1 < w) :
+    let R := (p ^ 3 + 2 * (1 - z)) / (2 * (1 + w))
+    p ^ 3 / 4 + (1 - z) / 2 ≤ R ∧
+      (R = p ^ 3 / 4 ↔ z = 1 ∧ w = 1) := by
+  dsimp
+  have pos : 0 < 2 * (1 + w) := by linarith
+  have base : 0 < p ^ 3 := by positivity
+  have h : p ^ 3 / 4 + (1 - z) / 2 ≤ (p ^ 3 + 2 * (1 - z)) / (2 * (1 + w)) := by
+    rw [le_div_iff₀ pos]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hw) (sub_nonneg.mpr hz),
+               mul_nonneg (sub_nonneg.mpr hw) base.le]
+  refine ⟨h, ?_, ?_⟩
+  · intro e
+    rw [e] at h
+    have one : z = 1 := by linarith
+    rw [eq_div_iff (show (4 : ℝ) ≠ 0 by norm_num), div_mul_eq_mul_div,
+        div_eq_iff pos.ne', one] at e
+    exact ⟨one, by apply (mul_left_cancel₀ base.ne' : ∀ {a b : ℝ}, p ^ 3 * a = p ^ 3 * b → a = b); linarith⟩
+  · rintro ⟨rfl, rfl⟩
+    ring
+
+/-- The two parity vectors have real inner product 1-t. The unchanged
+response has unit total mass and active fraction q. Orthogonal tags give
+total mass M and fraction r. Only the common final normalization is used. -/
+theorem price_tag_invisible_iff {t M q r : ℝ}
+    (ht : 0 ≤ t) (hM : 1 ≤ M) (hr : r < q) :
+    let active := ((1-t)*q + t*M*r)/(1+t*(M-1))
+    (active = q ↔ t = 0) ∧
+      (1 ≤ t*M → (q-r)/2 ≤ q-active) := by
+  dsimp
+  have hp : 0 < 1+t*(M-1) := by
+    linarith [mul_nonneg ht (sub_nonneg.mpr hM)]
+  have gap := sub_pos.mpr hr
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · intro eq
+    rw [div_eq_iff hp.ne'] at eq
+    have h : t * (M * (q-r)) = 0 := by linarith
+    exact (mul_eq_zero.mp h).resolve_right (mul_pos (by linarith) gap).ne'
+  · rintro rfl
+    simp
+  · intro strong
+    rw [le_sub_comm, div_le_iff₀ hp]
+    nlinarith [mul_nonneg (sub_nonneg.mpr strong) gap.le, mul_nonneg ht gap.le]
+
+/-- A net pair refund needs two spare positions beyond the new word.
+Two single remainders cannot fund it, even when pooled. -/
+theorem paid_stock (free k n : ℤ) (room : k ≤ free + 2 * n) :
+    (n < 0 → k + 2 ≤ free) ∧ (free ≤ 2 → 1 ≤ k → 0 ≤ n) := by
+  omega
+
+/-- Two work flips write four positions. At most one old position is free.
+A negative second purchase under a first gross charge of three can only be
+a one-pair refund. Then nothing on the first invoice remains outside purchases. -/
+theorem refund_limit (free n₁ n₂ h₁ : ℤ)
+    (stock : 0 ≤ free ∧ free ≤ 1) (room : 4 ≤ free + 2 * (n₁ + n₂))
+    (invoice : n₁ + h₁ = 3) (work : 0 ≤ h₁) :
+    h₁ - 1 ≤ n₂ ∧ (1 ≤ h₁ → 0 ≤ n₂) ∧
+    (n₂ < 0 → n₁ = 3 ∧ n₂ = -1 ∧ h₁ = 0) := by
+  omega
+
+/-- One input index, four possible outcomes ordered by remaining position.
+The unchanged charges at the other three corners anchor the unit in which
+the last one is read. A common shift m cancels, without assuming it zero. -/
+theorem four_bills (a b c d x input m u v w z : ℤ)
+    (localLengths : u + z = v + w)
+    (p00 : 2*a = u + input + 2 + 2*m) (p01 : 2*b = v + input + 3 + 2*m)
+    (p10 : 2*c = w + input + 3 + 2*m) (p11 : 2*d = z + input + x + 2*m) :
+    let gap := a + d - b - c
+    let raw := (a-input-2) + (d-input-x) - (b-input-3) - (c-input-3)
+    2*gap = x - 4 ∧ raw = -gap ∧
+    (raw = 0 ↔ x = 4) ∧ (raw < 1 ↔ 4 ≤ x) := by
+  dsimp
+  omega
+
+/-- One charged occurrence, including its absence. The datum at the occurrence
+can depend on either local result, but not on both. This is the exact condition
+for every function of that datum to have zero mixed difference. -/
+theorem one_site_iff {α : Type} (a b c d : α) :
+    ((a = b ∧ c = d) ∨ (a = c ∧ b = d)) ↔
+    ∀ q : α → ℝ, q a + q d = q b + q c := by
+  classical
+  constructor
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) q <;> ring
+  · intro h
+    have hit (z : α) := h (fun w => if w = z then 1 else 0)
+    by_cases ab : a = b
+    · left
+      refine ⟨ab, ?_⟩
+      by_contra cd
+      have t := hit d
+      rw [ab] at t
+      simp [cd] at t
+    · right
+      have ac : a = c := by
+        by_contra ac
+        have t := hit a
+        simp [Ne.symm ab, Ne.symm ac] at t
+        split_ifs at t <;> norm_num at t
+      refine ⟨ac, ?_⟩
+      by_contra bd
+      have t := hit d
+      rw [ac] at t
+      simp [bd] at t
+
+/-- Sum over the paid occurrences of a single clock interval, keeping any
+common preparation and any fixed shared tick. No normalization is used. -/
+theorem separate_increments {ι α : Type} [Fintype ι] (q : ι → α → ℝ)
+    (a b c d : ι → α)
+    (locality : ∀ s, (a s = b s ∧ c s = d s) ∨ (a s = c s ∧ b s = d s)) :
+    let C := fun x : ι → α => ∑ s, q s (x s)
+    C c - C a = C d - C b := by
+  dsimp
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro s _
+  linarith [(one_site_iff _ _ _ _).mp (locality s) (q s)]
+
+/-- Project the registered state to the two old bits. A joint edge can charge
+one extra unit if either changes, while the entire old prefix stays recorded. -/
+def anyChange {α : Type} [DecidableEq α] (read : P.Record → α) : ActionProtocol P where
+  action x y := (if x = y then 0 else 3) +
+      (if read (P.record x) = read (P.record y) then 0 else 1)
+  action_refl := by intro x; simp
+  action_nontrivial := by
+    intro x y ne
+    simp only [if_neg ne]
+    split <;> norm_num
+
+theorem anyChange_triangle {α : Type} [DecidableEq α] (read : P.Record → α)
+    (x y z : P.State) :
+    (anyChange (P := P) read).action x z ≤
+      (anyChange (P := P) read).action x y + (anyChange (P := P) read).action y z := by
+  by_cases xy : x = y
+  · subst y; simp [ActionProtocol.action_refl]
+  by_cases yz : y = z
+  · subst z; simp [ActionProtocol.action_refl]
+  simp only [anyChange, if_neg xy, if_neg yz]
+  split_ifs <;> norm_num
+
+/-- When the pair is itself registered, any valid line computes precisely
+this extra bit, without a distinguished catalogue. -/
+theorem anyChange_compare {Q : VerificationProtocol} (V : VerificationContract Q)
+    (read : P.Record → Q.State) (l : Q.Line) (c : Q.Catalogue)
+    {x y : P.State} (changed : x ≠ y) :
+    (anyChange (P := P) read).action x y =
+      3 + if Q.compare l c (Q.record (read (P.record x))) (Q.record (read (P.record y)))
+        then 1 else 0 := by
+  by_cases e : read (P.record x) = read (P.record y) <;>
+    simp [anyChange, changed, V.correct, e]
+
+open D0.Foundation D0.Foundation.ObservableCompletionCanonicity
+
+/-- s and t are marginal probabilities of a one. r is their joint probability.
+Only the mean of actual gross charges under a classical law is used. -/
+def meanBill (s t a b c d r : ℝ) : ℝ :=
+  (1-s-t+r)*a + (t-r)*b + (s-r)*c + r*d
+
+/-- Apply the repository M1 criterion to any nonempty set of joint laws
+at the fixed marginals. A single admissible pairing law is a genuine
+alternative to vanishing mixed differences of the four charges. -/
+theorem pairing_m1 (s t a b c d : ℝ) (allowed : ℝ → Prop) (live : ∃ r, allowed r) :
+    (∃ v, M1Forced (CompletionForcesReadout allowed (meanBill s t a b c d)) v) ↔
+    (∀ r u, allowed r → allowed u → r = u) ∨ c-a = d-b := by
+  rw [observable_canonicity_criterion _ _ live]
+  have change (r u : ℝ) :
+      meanBill s t a b c d r = meanBill s t a b c d u ↔ r = u ∨ c-a = d-b := by
+    rw [← sub_eq_zero, show meanBill s t a b c d r - meanBill s t a b c d u =
+        (u-r)*((c-a)-(d-b)) by unfold meanBill; ring, mul_eq_zero, sub_eq_zero, sub_eq_zero]
+    rw [eq_comm (a := u)]
+  constructor
+  · intro h
+    by_cases e : c-a = d-b
+    · exact Or.inr e
+    exact Or.inl fun r u hr hu => ((change r u).mp (h r u hr hu)).resolve_right e
+  · intro h r u hr hu
+    exact (change r u).mpr (h.imp_left fun unique => unique r u hr hu)
+
+/-- Binary specialization of the squared defect in Book 00, §00.3c. -/
+theorem pairing_defect (s t r : ℝ) :
+    (1-s-t+r-(1-s)*(1-t))^2 + (t-r-(1-s)*t)^2 +
+    (s-r-s*(1-t))^2 + (r-s*t)^2 = 4*(r-s*t)^2 := by ring
+
+/-- At a cut, a is the cost of the incoming edge, j the intermediate Info,
+b the cost to one fixed active successor for each work result. Indices are
+(f,g), with f the medium. Edge lengths add on both steps. The incoming
+ratio and the cancellation ratio acquire the very same exponent change. -/
+theorem cut_ratios (a j b : Bool → Bool → ℤ) (i : ℤ) (out : Bool → ℤ)
+    (first : let k := fun f g => 2*a f g - i - j f g
+             k false false + k true true = k false true + k true false)
+    (next : let k := fun f g => 2*b f g - j f g - out g
+            k false false + k true true = k false true + k true false) :
+    let fee := a false false + a true true - a false true - a true false
+    let raw := fun f g => a f g - i - j f g
+    let before := fun g => raw true g - raw false g
+    let cancel := fun g => (b false g - out g) - (b true g - out g)
+    (cancel true = cancel false ↔ fee = 0) ∧
+    cancel true - cancel false = -fee ∧ before true - before false = -fee ∧
+    before true - cancel true = before false - cancel false := by
+  dsimp at first next ⊢
+  omega
+
+/-- Two consecutive paid segments. The final medium result is fixed.
+The final work record may vary with g. S charges the cut exactly once.
+No absolute calibration of either layer or separated invoice is assumed. -/
+theorem glued_increments (a j b : Bool → Bool → ℤ) (i : ℤ) (out : Bool → ℤ)
+    (first : let k := fun f g => 2*a f g - i - j f g
+             k false false + k true true = k false true + k true false)
+    (next : let k := fun f g => 2*b f g - j f g - out g
+            k false false + k true true = k false true + k true false) :
+    let S := fun f g => a f g + b f g - i - j f g - out g
+    S true false - S false false = S true true - S false true := by
+  have h := (cut_ratios a j b i out first next).2.2.2
+  dsimp at h ⊢
+  linarith
+
+/-- The two outgoing fractions leave exactly five possible exponent triples.
+No search cutoff, no absolute column norm. -/
+private theorem one_column (f : ℤ → ℝ) (lt : StrictAnti f) (pos : ∀ i, 0 < f i)
+    (step : ∀ i, f i = f (i+1) + f (i+2))
+    (u v w : ℤ) (hu : 2 ≤ u) (hv : v ≤ w)
+    (e : 2*f 1 = 2*f u + f v + f w) :
+    (u = 2 ∧ v = 3 ∧ w = 3) ∨ (u = 2 ∧ v = 2 ∧ w = 5) ∨
+    (u = 3 ∧ v = 2 ∧ w = 2) ∨ (u = 3 ∧ v = 1 ∧ w = 4) ∨
+    (u = 5 ∧ v = 0 ∧ w = 6) := by
+  have h0 := pos w
+  have h5 := pos u
+  have h1 := lt.antitone hv
+  have h2 := lt.antitone hu
+  have h3 := lt (show (6 : ℤ) < 7 by decide)
+  have h4 := pos 7
+  have s0 := step (-1)
+  have s1 := step 0
+  have s2 := step 1
+  have s3 := step 2
+  have s4 := step 3
+  have s5 := step 4
+  have s6 := step 5
+  norm_num only at s0 s1 s2 s3 s4 s5 s6
+  have low : 0 ≤ v := by
+    by_contra! h
+    linarith [lt.antitone (show v ≤ -1 by omega)]
+  have high : v ≤ 3 := by
+    by_contra! h
+    linarith [lt.antitone (show 4 ≤ v by omega)]
+  interval_cases v
+  · have lo : 5 ≤ u := by
+      by_contra! h
+      linarith [lt.antitone (show u ≤ 4 by omega)]
+    by_cases a : u = 5
+    · have b : w = 6 := lt.injective (by rw [a] at e; linarith)
+      omega
+    have b : 3 < w := lt.lt_iff_gt.mp (by linarith)
+    by_cases c : u = 6
+    · have d : 4 < w := lt.lt_iff_gt.mp (by rw [c] at e; linarith)
+      have g : w < 5 := lt.lt_iff_gt.mp (by rw [c] at e; linarith)
+      omega
+    have d : w < 4 := lt.lt_iff_gt.mp (by linarith [lt.antitone (show 7 ≤ u by omega)])
+    omega
+  · have b : 1 < w := lt.lt_iff_gt.mp (by linarith)
+    have a : 3 ≤ u := by
+      by_contra! h
+      linarith [lt.antitone (show u ≤ 2 by omega)]
+    have c : u ≤ 4 := by
+      by_contra! h
+      linarith [lt.antitone (show 5 ≤ u by omega), lt.antitone (show 2 ≤ w by omega)]
+    interval_cases u
+    · have d : w = 4 := lt.injective (by linarith)
+      omega
+    have d : 2 < w := lt.lt_iff_gt.mp (by linarith)
+    have g : w < 3 := lt.lt_iff_gt.mp (by linarith)
+    omega
+  · have a : u ≤ 3 := by
+      by_contra! h
+      linarith [lt.antitone (show 4 ≤ u by omega)]
+    interval_cases u
+    · have d : w = 5 := lt.injective (by linarith)
+      omega
+    have d : w = 2 := lt.injective (by linarith)
+    omega
+  · have a : u = 2 := lt.injective (by linarith)
+    have b : w = 3 := lt.injective (by linarith)
+    omega
+
+/-- Each arrow is used once on either side of the product of path moduli.
+Hence the two exponent defects add to zero. -/
+theorem two_columns {p : ℝ} (hp : 0 < p) (gold : p + p^2 = 1)
+    (u v w r s t : ℤ) (hu : 2 ≤ u) (hv : v ≤ w) (hr : 2 ≤ r) (hs : s ≤ t)
+    (left : 2*p = 2*p^u + p^v + p^w) (right : 2*p = 2*p^r + p^s + p^t)
+    (edges : (u + 4 - v - w) + (r + 4 - s - t) = 0) :
+    u = 2 ∧ v = 3 ∧ w = 3 ∧ r = 2 ∧ s = 3 ∧ t = 3 := by
+  let f (i : ℤ) := p^i
+  have lt : StrictAnti f := zpow_right_strictAnti₀ hp (by nlinarith)
+  have step (i : ℤ) : f i = f (i+1) + f (i+2) := by
+    dsimp [f]
+    rw [zpow_add₀ hp.ne', zpow_add₀ hp.ne', ← mul_add, zpow_one, zpow_ofNat, gold, mul_one]
+  have pos (i : ℤ) : 0 < f i := zpow_pos hp i
+  have a := one_column f lt pos step u v w hu hv (by simpa [f] using left)
+  have b := one_column f lt pos step r s t hr hs (by simpa [f] using right)
+  omega
+
+/-- Two single-site readings on a square of powers. Only one strict
+distinction is needed. The time or the mass of the test can be unknown. -/
+theorem two_marginals (f : ℤ → ℝ) (lt : StrictAnti f)
+    (step : ∀ i, f i = f (i+1) + f (i+2))
+    {i j k l : ℤ} (different : j ≠ i)
+    (row : f (i+1) + f (j+1) = f k + f l)
+    (col : f (i+1) + f (k+1) = f j + f l) :
+    j = i+1 ∧ k = i+1 ∧ l = i+2 := by
+  have same : j = k := by
+    rcases lt_trichotomy j k with h | h | h
+    · linarith [lt h, lt (show j+1 < k+1 by omega)]
+    · exact h
+    · linarith [lt h, lt (show k+1 < j+1 by omega)]
+  subst k
+  have pos (x : ℤ) : 0 < f x := by
+    have h := step (x-2)
+    rw [show x-2+2 = x by omega] at h
+    linarith [lt (show x-2 < x-2+1 by omega)]
+  have e : f (i+1) = f (j+2) + f l := by linarith [step j]
+  have a : i+1 < j+2 := lt.lt_iff_gt.mp (by linarith [pos l])
+  have b : i+1 < l := lt.lt_iff_gt.mp (by linarith [pos (j+2)])
+  have c := lt.antitone (show i+3 ≤ j+2 by omega)
+  have d := lt.antitone (show i+2 ≤ l by omega)
+  have h := step (i+1)
+  rw [show i+1+1 = i+2 by omega, show i+1+2 = i+3 by omega] at h
+  have q : i+3 = j+2 := lt.injective (by linarith)
+  have r : i+2 = l := lt.injective (by linarith)
+  omega
+
+/-- A binary continuation has squared gain p^(2*m) on each old address.
+Preserving the two old marginal fractions fixes all four gains up to one scalar. -/
+theorem same_second_charge (f : ℤ → ℝ) (lt : StrictAnti f)
+    (step : ∀ i, f i = f (i+1) + f (i+2)) (i a b c d : ℤ)
+    (row : f (i+2*a+1) + f (i+1+2*b+1) = f (i+1+2*c) + f (i+2+2*d))
+    (col : f (i+2*a+1) + f (i+1+2*c+1) = f (i+1+2*b) + f (i+2+2*d)) :
+    b = a ∧ c = a ∧ d = a := by
+  have h := two_marginals f lt step (i := i+2*a) (j := i+1+2*b)
+    (k := i+1+2*c) (l := i+2+2*d) (by omega) row col
+  omega
+
+/-- Compare the amplitude ratio to p^(3/2)/2. The three smaller moduli
+in units of the largest are p*x, sqrt(p)*y and sqrt(p)*z. -/
+theorem least_return {p x y z : ℝ} (hp : 0 < p) (gold : p+p^2 = 1)
+    (hx : x ≤ 1) (hy : y ≤ 1) (hz : z ≤ 1) :
+    2*(1-p*x) ≥ p^2*(y+z) ∧
+    (2*(1-p*x) ≤ p^2*(y+z) → x = 1 ∧ y = 1 ∧ z = 1) := by
+  have a := mul_nonneg hp.le (sub_nonneg.mpr hx)
+  have b := mul_nonneg (sq_nonneg p) (sub_nonneg.mpr hy)
+  have c := mul_nonneg (sq_nonneg p) (sub_nonneg.mpr hz)
+  constructor
+  · linarith
+  intro e
+  have r : p * (1-x) = 0 := by linarith
+  have s : p^2 * (1-y) = 0 := by linarith
+  have t : p^2 * (1-z) = 0 := by linarith
+  have ne := pow_ne_zero 2 hp.ne'
+  exact ⟨(sub_eq_zero.mp ((mul_eq_zero.mp r).resolve_left hp.ne')).symm,
+    (sub_eq_zero.mp ((mul_eq_zero.mp s).resolve_left ne)).symm,
+    (sub_eq_zero.mp ((mul_eq_zero.mp t).resolve_left ne)).symm⟩
+
+/-- d is half the out-degree. The gap is at least one tenth of a
+unit per displaced integer, even if successive bills compensate. -/
+theorem charge_gap {p d : ℝ} (hp : 0 < p) (gold : p+p^2 = 1)
+    (hd : 1 ≤ d) (hd' : d ≤ 2) (m : ℤ) :
+    |(m : ℝ)| / 10 ≤ (p^2)^m - 1 + (3/8 : ℝ) * (2*d*m) := by
+  have lo : 3/5 < p := by nlinarith
+  have hi : p < 13/20 := by nlinarith
+  rcases le_or_gt 0 m with h | h
+  · lift m to ℕ using h
+    rw [zpow_natCast, Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg _)]
+    have t := one_add_mul_le_pow (show -2 ≤ -p by linarith) m
+    rw [show 1 + -p = p^2 by linarith] at t
+    have u : 0 ≤ (m : ℝ) := by positivity
+    nlinarith [mul_le_mul_of_nonneg_right hd u, mul_le_mul_of_nonneg_right hi.le u]
+  · obtain ⟨n, hn⟩ : ∃ n : ℕ, m = -(n : ℤ) := ⟨(-m).toNat, by omega⟩
+    subst m
+    rw [zpow_neg, zpow_natCast, ← inv_pow, Int.cast_neg, Int.cast_natCast,
+        abs_neg, abs_of_nonneg (Nat.cast_nonneg _)]
+    have inv : (p^2)⁻¹ = 1 + (1+p) := by
+      apply inv_eq_of_mul_eq_one_right
+      nlinarith [congrArg (fun x : ℝ => x*p) gold]
+    rw [inv]
+    have t := one_add_mul_le_pow (show -2 ≤ 1+p by linarith) n
+    have u : 0 ≤ (n : ℝ) := by positivity
+    nlinarith [mul_le_mul_of_nonneg_right hd' u, mul_le_mul_of_nonneg_right lo.le u]
+
+/-- A single raw mass bound with one gross invoice suffices. No common
+scale across inputs, stage radius or individual contraction is assumed. -/
+theorem one_total {ι : Type} [Fintype ι] {p : ℝ} (hp : 0 < p) (gold : p+p^2 = 1)
+    (d : ι → ℝ) (m : ι → ℤ) (arrows : ∀ i, 1 ≤ d i ∧ d i ≤ 2)
+    (gross : ∑ i, 2*d i*(m i : ℝ) ≤ 0)
+    (mass : ∑ i, ((p^2)^(m i) - 1) ≤ 0) :
+    ∀ i, m i = 0 := by
+  have h := Finset.sum_le_sum (s := Finset.univ) fun i _ =>
+    charge_gap hp gold (arrows i).1 (arrows i).2 (m i)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum] at h
+  have pos (i : ι) (_ : i ∈ Finset.univ) : 0 ≤ |(m i : ℝ)| / 10 := by positivity
+  have van : ∑ i, |(m i : ℝ)| / 10 = 0 :=
+    le_antisymm (by linarith) (Finset.sum_nonneg pos)
+  intro i
+  have s := (Finset.sum_eq_zero_iff_of_nonneg pos).mp van i (Finset.mem_univ i)
+  simpa using s
+
+/-- Compare two distinct inverse degrees in the very same degree-zero
+response. Rank one rules out a gain depending on the old input address. -/
+theorem scene_independence {c d x y : ℝ} (cd : c ≠ d) :
+    (1+c*(x-1))*(1+d*(y-1)) = (1+c*(y-1))*(1+d*(x-1)) ↔ x = y := by
+  constructor
+  · intro e
+    have h : (c-d)*(x-y) = 0 := by linarith
+    exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr cd))
+  · rintro rfl
+    ring
+
+/-- A single normalized fraction on the two output sectors of G12.
+c is the sum of the 33 inverse degrees. No unitary expansion of G13. -/
+theorem temporal_fraction {c g : ℝ} (hc : 0 < c) (hs : 0 < 33-2*c) (hg : 0 ≤ g) :
+    c*(1+g)/(33-2*c+c*(1+g)) ≤ 2*c/33 ↔ g ≤ 1 := by
+  have pos : 0 < 33-2*c+c*(1+g) := add_pos hs (by positivity)
+  rw [div_le_div_iff₀ pos (by norm_num : (0 : ℝ) < 33)]
+  rw [← sub_nonneg (a := 1) (b := g), ← mul_nonneg_iff_of_pos_left (mul_pos hc hs)]
+  constructor <;> intro h <;> linarith
+
+/-- Feed the normalized observation back to the integer price bound. -/
+theorem one_scene_reading {ι : Type} [Fintype ι] [Nonempty ι]
+    {p c : ℝ} (hp : 0 < p) (gold : p+p^2 = 1) (hc : 0 < c) (hs : 0 < 33-2*c)
+    (d : ι → ℝ) (m : ι → ℤ) (arrows : ∀ i, 1 ≤ d i ∧ d i ≤ 2)
+    (gross : ∑ i, 2*d i*(m i : ℝ) ≤ 0)
+    (reading : let g := (∑ i, (p^2)^(m i)) / (Fintype.card ι : ℝ)
+               c*(1+g)/(33-2*c+c*(1+g)) ≤ 2*c/33) :
+    ∀ i, m i = 0 := by
+  have n : 0 < (Fintype.card ι : ℝ) := by exact_mod_cast Fintype.card_pos
+  have bound := (temporal_fraction hc hs
+    (show 0 ≤ (∑ i, (p^2)^(m i)) / (Fintype.card ι : ℝ) by positivity)).mp reading
+  rw [div_le_iff₀ n, one_mul] at bound
+  apply one_total hp gold d m arrows gross
+  rw [Finset.sum_sub_distrib, sub_nonpos]
+  simpa using bound
+
+/-- A function of an existing record shifts ANY original bill in the
+range 3..5. It preserves the path comparison even for detours not in the
+clock. No change to the two observers or to the verification predicate. -/
+theorem change_of_bill (A : ActionProtocol P)
+    (bounds : ∀ x y, x ≠ y → 3 ≤ A.action x y ∧ A.action x y ≤ 5)
+    (r : P.Record → ℝ) (range : ∀ x, -1 ≤ r x ∧ r x ≤ 1) :
+    ∃ B : ActionProtocol P,
+      (∀ x y, B.action x y = A.action x y + r (P.record y) - r (P.record x)) ∧
+      (∀ via x y, bill B via x y =
+        bill A via x y + r (P.record y) - r (P.record x)) ∧
+      (∀ via x y, B.action x y ≤ bill B via x y) := by
+  let B : ActionProtocol P :=
+    { action := fun x y => A.action x y + r (P.record y) - r (P.record x)
+      action_refl := by intro x; rw [A.action_refl]; ring
+      action_nontrivial := by
+        intro x y h
+        linarith [(bounds x y h).1, (range (P.record x)).2, (range (P.record y)).1] }
+  have e (x y) : B.action x y = A.action x y + r (P.record y) - r (P.record x) := rfl
+  have upper (x y) : A.action x y ≤ 5 := by
+    by_cases h : x = y
+    · subst y; rw [A.action_refl]; norm_num
+    · exact (bounds x y h).2
+  refine ⟨B, e, ?_, ?_⟩
+  · intro via x y
+    induction via generalizing x with
+    | nil => exact e x y
+    | cons z rest ih => rw [bill, bill, e, ih]; ring
+  · intro via x y
+    induction via generalizing x with
+    | nil => exact le_rfl
+    | cons z rest ih =>
+      rw [bill]
+      refine le_trans ?_ (add_le_add_right (ih z) _)
+      by_cases hx : x = z
+      · subst z; rw [B.action_refl, zero_add]
+      by_cases hy : z = y
+      · subst z; rw [B.action_refl, add_zero]
+      rw [e, e, e]
+      linarith [upper x y, (bounds x z hx).1, (bounds z y hy).1]
+
+/-- The first four trials need only give independent target outputs in
+one invariant block. A fifth with all coordinates nonzero ties the gains. -/
+theorem common_gain {ι V : Type} [Fintype ι] [AddCommGroup V] [Module ℝ V]
+    (U M : V →ₗ[ℝ] V) (x : ι → V) (a b : ι → ℝ) (c : ℝ)
+    (basis : LinearIndependent ℝ (fun i => U (x i))) (live : ∀ i, a i ≠ 0)
+    (rays : ∀ i, M (x i) = b i • U (x i))
+    (last : M (∑ i, a i • x i) = c • U (∑ i, a i • x i)) :
+    ∀ i, b i = c := by
+  rw [Fintype.linearIndependent_iff] at basis
+  have h : ∑ i, (a i * (b i - c)) • U (x i) = 0 := by
+    simp only [map_sum, map_smul, rays, Finset.smul_sum, smul_smul] at last
+    simp_rw [mul_comm c] at last
+    simp only [mul_sub, sub_smul, Finset.sum_sub_distrib, last, sub_self]
+  intro i
+  exact sub_eq_zero.mp ((mul_eq_zero.mp (basis _ h i)).resolve_left (live i))
+
+/-- After both paths at each exit have been identified, normalized
+probabilities at one intermediate stop suffice if its support is full. -/
+theorem full_cut {ι : Type} (d w : ι → ℝ) (s : ℝ)
+    (pos : ∀ j, 0 < d j) (support : ∀ j, w j ≠ 0)
+    (norm : ∀ j, (d j * w j)^2 = s * (w j)^2) :
+    ∀ j k, d j = d k := by
+  have h (j) : (d j)^2 = s := by
+    have e := norm j
+    rw [mul_pow] at e
+    exact mul_right_cancel₀ (pow_ne_zero _ (support j)) e
+  intro j k
+  have e : (d j - d k)*(d j + d k) = 0 := by nlinarith [h j, h k]
+  exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_right (add_pos (pos j) (pos k)).ne')
+
+/-- Both values of every Laurent monomial use the same two integers. -/
+private theorem conjugate_coeffs {q : ℝ} (hq : 0 < q) (unit : q + q⁻¹ = 3) (m : ℤ) :
+    ∃ a b : ℤ, q^m = a + b*q ∧ (q⁻¹)^m = a + b*q⁻¹ := by
+  have prod : q*q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
+  have qa : q^2 = 3*q-1 := by nlinarith
+  have qb : (q⁻¹)^2 = 3*q⁻¹-1 := by nlinarith
+  induction m using Int.induction_on with
+  | zero => exact ⟨1, 0, by simp⟩
+  | succ n ih =>
+    obtain ⟨a,b,ha,hb⟩ := ih
+    refine ⟨-b, a+3*b, ?_, ?_⟩
+    · rw [zpow_add₀ hq.ne', ha, zpow_one]
+      push_cast
+      linear_combination b * qa
+    · rw [zpow_add₀ (inv_pos.mpr hq).ne', hb, zpow_one]
+      push_cast
+      linear_combination b * qb
+  | pred n ih =>
+    obtain ⟨a,b,ha,hb⟩ := ih
+    refine ⟨3*a+b, -a, ?_, ?_⟩
+    · rw [zpow_sub₀ hq.ne', ha, zpow_one, div_eq_mul_inv]
+      push_cast
+      linear_combination a * unit + b * prod
+    · rw [zpow_sub₀ (inv_pos.mpr hq).ne', hb, zpow_one, div_eq_mul_inv, inv_inv]
+      push_cast
+      linear_combination a * unit + b * prod
+
+/-- One exact total fixes every integer offset. No gross invoice, radius
+or bound on the number or size of positive or negative shifts. -/
+theorem exact_mass {ι : Type} [Fintype ι] {p : ℝ} (hp : 0 < p)
+    (gold : p+p^2 = 1) (m : ι → ℤ)
+    (mass : ∑ i, (p^2)^(m i) = (Fintype.card ι : ℝ)) :
+    ∀ i, m i = 0 := by
+  let q := p^2
+  have hq : 0 < q := by dsimp [q]; positivity
+  have small : q < 1 := by dsimp [q]; linarith
+  have ir : Irrational q := by
+    have root : p+1 = Real.goldenRatio := by
+      have eq : (p+1-Real.goldenRatio)*(p+Real.goldenRatio) = 0 := by
+        nlinarith [Real.goldenRatio_sq]
+      exact sub_eq_zero.mp ((mul_eq_zero.mp eq).resolve_right
+        (add_pos hp Real.goldenRatio_pos).ne')
+    rw [show q = 2 - Real.goldenRatio by dsimp [q]; linarith]
+    simpa using Real.goldenRatio_irrational.ratCast_sub 2
+  have unit : q + q⁻¹ = 3 := by
+    have inv : (p^2)⁻¹ = 1 + (1+p) := by
+      apply inv_eq_of_mul_eq_one_right
+      nlinarith [congrArg (fun x : ℝ => x*p) gold]
+    dsimp [q]
+    rw [inv]
+    linarith
+  choose a b ha hb using fun i => conjugate_coeffs hq unit (m i)
+  change ∑ i, q^(m i) = _ at mass
+  have val : ((∑ i, a i : ℤ) : ℝ) + (∑ i, b i : ℤ) * q = Fintype.card ι := by
+    simp_rw [ha] at mass
+    push_cast
+    rw [Finset.sum_mul, ← Finset.sum_add_distrib]
+    exact mass
+  have van : (∑ i, b i : ℤ) = 0 := by
+    by_contra hn
+    apply ir.ne_rational ((Fintype.card ι : ℤ) - ∑ i, a i) (∑ i, b i)
+    rw [eq_div_iff (by exact_mod_cast hn : ((∑ i, b i : ℤ) : ℝ) ≠ 0)]
+    push_cast at val ⊢
+    linarith
+  have dual : ∑ i, (q⁻¹)^(m i) = (Fintype.card ι : ℝ) := by
+    simp_rw [hb]
+    rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Int.cast_sum, ← Int.cast_sum, van]
+    rw [van] at val
+    simpa using val
+  have gap (i : ι) (_ : i ∈ Finset.univ) : 0 ≤ q^(m i) + (q⁻¹)^(m i) - 2 := by
+    rw [inv_zpow]
+    have u := zpow_pos hq (m i)
+    have v := mul_inv_cancel₀ u.ne'
+    apply nonneg_of_mul_nonneg_left _ u
+    nlinarith [sq_nonneg (q^(m i)-1)]
+  have all : ∑ i, (q^(m i) + (q⁻¹)^(m i) - 2) = 0 := by
+    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, mass, dual]
+    simp
+    ring
+  intro i
+  have eq := (Finset.sum_eq_zero_iff_of_nonneg gap).mp all i (Finset.mem_univ i)
+  rw [inv_zpow] at eq
+  have v := mul_inv_cancel₀ (zpow_pos hq (m i)).ne'
+  apply (zpow_right_strictAnti₀ hq small).injective
+  change q^(m i) = q^(0 : ℤ)
+  rw [zpow_zero]
+  have h : (q^(m i)-1)^2 = 0 := by
+    nlinarith [congrArg (fun t : ℝ => q^(m i)*t) eq]
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp h)
+
+/-- Compare the weighted amount in all transported entries against the
+identity part of the SAME clock. The measurement can have an unknown
+positive common factor. The offsets may differ on every single arrow. -/
+theorem one_comparison {ι : Type} [Fintype ι] {p a : ℝ} (hp : 0 < p)
+    (gold : p+p^2 = 1) (ha : 0 < a) (K : ℤ) (k m : ι → ℤ)
+    (obs : ι → ℝ)
+    (paid : ∀ i, obs i = a * p ^ (k i + 2*m i))
+    (reading : ∑ i, p^(K-k i) * obs i = a * p^K * (Fintype.card ι : ℝ)) :
+    ∀ i, m i = 0 := by
+  have term (i) : p^(K-k i)*obs i = a*p^K*(p^2)^(m i) := by
+    rw [paid, ← zpow_ofNat (n := 2) (a := p), ← zpow_mul]
+    calc
+      _ = a * (p^(K-k i) * p^(k i + 2*m i)) := by ring
+      _ = a * p^K * p^((2 : ℤ)*m i) := by
+        rw [← zpow_add₀ hp.ne', show K-k i+(k i+2*m i) = K+2*m i by ring,
+            zpow_add₀ hp.ne', mul_assoc]
+  simp_rw [term] at reading
+  rw [← Finset.mul_sum] at reading
+  exact exact_mass hp gold m (mul_left_cancel₀ (mul_pos ha (zpow_pos hp K)).ne' reading)
+
+/-- The reference can differ across all the reached inputs. Only the
+identity and transport parts at that same input must use the same scale. -/
+theorem local_reference {ι : Type} [Fintype ι] {p : ℝ} (hp : 0 < p)
+    (gold : p+p^2 = 1) (K : ℤ) (k m : ι → ℤ)
+    (ref obs : ι → ℝ) (live : ∀ i, 0 < ref i)
+    (paid : ∀ i, obs i = ref i * p^(k i + 2*m i))
+    (reading : ∑ i, p^(K-k i) * (obs i / ref i) = p^K * (Fintype.card ι : ℝ)) :
+    ∀ i, m i = 0 := by
+  refine one_comparison hp gold (a := 1) one_pos K k m (fun i => obs i / ref i) ?_ ?_
+  · intro i
+    dsimp only
+    rw [paid, mul_div_cancel_left₀ _ (live i).ne', one_mul]
+  · simpa using reading
+
+/-- Only the primitive pair splits one power into two positive powers.
+No bound on the integer prices is assumed. -/
+theorem binary_powers (f : ℤ → ℝ) (lt : StrictAnti f) (pos : ∀ n, 0 < f n)
+    (split : ∀ n, f n = f (n+1) + f (n+2)) (n u v : ℤ)
+    (eq : f u + f v = f n) :
+    (u = n+1 ∧ v = n+2) ∨ (v = n+1 ∧ u = n+2) := by
+  have hu : n < u := lt.lt_iff_gt.mp (by linarith [pos v])
+  have hv : n < v := lt.lt_iff_gt.mp (by linarith [pos u])
+  by_cases a : u = n+1
+  · exact Or.inl ⟨a, lt.injective (by rw [a] at eq; linarith [split n])⟩
+  by_cases b : v = n+1
+  · exact Or.inr ⟨b, lt.injective (by rw [b] at eq; linarith [split n])⟩
+  linarith [split n, lt (show n+1 < n+2 by omega),
+    lt.antitone (show n+2 ≤ u by omega), lt.antitone (show n+2 ≤ v by omega)]
+
+/-- The two even exponents and the two odd exponents are each sorted.
+This bounds the *entire* search for a signed unitary square in §81. -/
+theorem four_powers (f : ℤ → ℝ) (lt : StrictAnti f) (pos : ∀ n, 0 < f n)
+    (split : ∀ n, f n = f (n+1) + f (n+2)) (i j k l : ℤ)
+    (hi : i % 2 = 0) (hj : j % 2 = 0) (hk : k % 2 = 1) (hl : l % 2 = 1)
+    (ij : i ≤ j) (kl : k ≤ l) (eq : f i + f j + f k + f l = f 0) :
+    (i = 2 ∧ j = 4 ∧ k = 3 ∧ l = 3) ∨
+    (i = 4 ∧ j = 4 ∧ k = 1 ∧ l = 5) := by
+  have a : 0 < i := lt.lt_iff_gt.mp (by linarith [pos j, pos k, pos l])
+  have b : 0 < k := lt.lt_iff_gt.mp (by linarith [pos i, pos j, pos l])
+  have s0 : f 0 = f 1 + f 2 := split 0
+  have s1 : f 1 = f 2 + f 3 := split 1
+  have s2 : f 2 = f 3 + f 4 := split 2
+  have s3 : f 3 = f 4 + f 5 := split 3
+  by_cases h : k = 1
+  · subst k
+    have c : 2 < i := lt.lt_iff_gt.mp (by linarith [pos j, pos l])
+    have d : 2 < l := lt.lt_iff_gt.mp (by linarith [pos i, pos j])
+    by_cases e : l = 3
+    · subst l
+      have pair := binary_powers f lt pos split 4 i j (by linarith)
+      omega
+    have bi := lt.antitone (show 4 ≤ i by omega)
+    have bj := lt.antitone (show 4 ≤ j by omega)
+    have bl := lt.antitone (show 5 ≤ l by omega)
+    exact Or.inr ⟨lt.injective (by linarith), lt.injective (by linarith), rfl,
+      lt.injective (by linarith)⟩
+  by_cases e : j = 2
+  · have hi2 : i = 2 := by omega
+    subst i; subst j
+    have pair := binary_powers f lt pos split 3 k l (by linarith)
+    omega
+  have bi := lt.antitone (show 2 ≤ i by omega)
+  have bj := lt.antitone (show 4 ≤ j by omega)
+  have bk := lt.antitone (show 3 ≤ k by omega)
+  have bl := lt.antitone (show 3 ≤ l by omega)
+  exact Or.inl ⟨lt.injective (by linarith), lt.injective (by linarith),
+    lt.injective (by linarith), lt.injective (by linarith)⟩
+
+/-- One retained frequency on a preparation covering all blocks.
+This concerns the current split. A flag from an earlier tick gives no such
+lower bound on the current frequency. -/
+theorem issued_yes {ι : Type} [Fintype ι] {p : ℝ} (gap : p^2 < p)
+    (w hold : ι → ℝ) (live : ∀ i, 0 < w i)
+    (shape : ∀ i, hold i = p ∨ hold i = p^2)
+    (issued : ∑ i, w i * p ≤ ∑ i, w i * hold i) : ∀ i, hold i = p := by
+  intro i
+  rcases shape i with h | h
+  · exact h
+  exfalso
+  apply (not_lt_of_ge issued)
+  refine Finset.sum_lt_sum ?_ ⟨i, Finset.mem_univ i, ?_⟩
+  · intro j _
+    apply mul_le_mul_of_nonneg_left _ (live j).le
+    rcases shape j with e | e
+    · exact e.le
+    · exact e.le.trans gap.le
+  · exact mul_lt_mul_of_pos_left (by rw [h]; exact gap) (live i)
+
+/-- An old affirmative label already conditions the input of the next paid
+tick. Even the original orientation loses p^2 of this mass from the port. -/
+theorem previous_yes_loss {ι : Type} [Fintype ι] {p : ℝ}
+    (gold : p+p^2 = 1) (gap : p^2 < p) (w hold : ι → ℝ)
+    (mass : ∀ i, 0 ≤ w i) (shape : ∀ i, hold i = p ∨ hold i = p^2) :
+    p^2 * ∑ i, w i ≤ ∑ i, w i * (1 - hold i) := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [mul_comm]
+  apply mul_le_mul_of_nonneg_left _ (mass i)
+  rcases shape i with h | h <;> linarith
+
+/-- A score with a positive floor cannot be the indicator of an old
+registered event. The weights are the fine responses on the old "no". -/
+theorem old_no_floor {ι : Type} [Fintype ι] {b : ℝ} (hb : 0 < b)
+    (w score : ι → ℝ) (mass : ∀ i, 0 ≤ w i) (oldNo : 0 < ∑ i, w i)
+    (floor : ∀ i, b ≤ score i) :
+    0 < ∑ i, w i * score i := by
+  refine lt_of_lt_of_le (mul_pos oldNo hb) ?_
+  rw [Finset.sum_mul]
+  exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (floor i) (mass i)
+
+#print axioms previous_yes_loss
+#print axioms old_no_floor
+#print axioms binary_powers
+#print axioms four_powers
+#print axioms issued_yes
+#print axioms local_reference
+#print axioms exact_mass
+#print axioms one_comparison
+#print axioms common_gain
+#print axioms full_cut
+#print axioms scene_independence
+#print axioms temporal_fraction
+#print axioms one_scene_reading
+#print axioms change_of_bill
+#print axioms charge_gap
+#print axioms one_total
+#print axioms two_marginals
+#print axioms same_second_charge
+#print axioms least_return
+#print axioms two_columns
+#print axioms glued_increments
+#print axioms cut_ratios
+#print axioms pairing_m1
+#print axioms pairing_defect
+#print axioms one_site_iff
+#print axioms separate_increments
+#print axioms anyChange_triangle
+#print axioms anyChange_compare
+#print axioms four_bills
+#print axioms paid_stock
+#print axioms refund_limit
+#print axioms price_tag_invisible_iff
+#print axioms retained_count_gap
+#print axioms two_paid_changes
+#print axioms joint_charge
+#print axioms separate_purchase
+#print axioms calibrated_without_reverse
+#print axioms return_with_receipt
+#print axioms two_lines_with_surcharge
+#print axioms no_surcharge_iff
+
+end D0PaidReturn

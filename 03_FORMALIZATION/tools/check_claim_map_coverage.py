@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Check registry metadata without upgrading open bridge obligations to proofs."""
+from __future__ import annotations
+
 from pathlib import Path
 import csv
 import sys

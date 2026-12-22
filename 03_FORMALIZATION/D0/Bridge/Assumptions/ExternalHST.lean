@@ -1,16 +1,21 @@
-namespace D0.Bridge
+import D0.Probability.HSTExternalInterface
 
-namespace BridgeAssumption
+namespace D0
 
-structure ExternalHSTAssumptions where
-  finiteSubgaussianSource : Prop
-  externalTheoremApplies : Prop
-  sourceProof : finiteSubgaussianSource
-  theoremProof : externalTheoremApplies
+/-- ASSUMP-HST-EXTERNAL at the stage actually used by the consumer. -/
+def Bridge.BridgeAssumption.ExternalHSTTheorem (n : ℕ) : Prop :=
+  HSTAdmissibleArchive n → ExistsEntropySelectedArchiveKernel n
 
-end BridgeAssumption
+abbrev ExternalHSTTheorem := Bridge.BridgeAssumption.ExternalHSTTheorem
 
-abbrev ExternalHSTAssumptions :=
-  BridgeAssumption.ExternalHSTAssumptions
+theorem entropy_kernel_exists_if_HST {n : ℕ}
+    (hD0 : HSTAdmissibleArchive n) (hHST : ExternalHSTTheorem n) :
+    ExistsEntropySelectedArchiveKernel n := hHST hD0
 
-end D0.Bridge
+namespace Bridge
+
+abbrev BridgeAssumption.ExternalHSTAssumptions : Prop := ∀ n, ExternalHSTTheorem n
+abbrev ExternalHSTAssumptions := BridgeAssumption.ExternalHSTAssumptions
+
+end Bridge
+end D0

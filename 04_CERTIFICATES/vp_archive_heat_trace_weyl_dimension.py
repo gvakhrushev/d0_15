@@ -18,6 +18,9 @@ from __future__ import annotations
 import json
 import math
 import sys
+
+import numpy as np
+from vp_archive_seam_curvature_action import archive_fibers, cycle_laplacian
 from pathlib import Path
 from cert_runtime import output_path
 
@@ -30,10 +33,6 @@ NO_GO = output_path(__file__, "NO_GO_ARCHIVE_WEYL_DIMENSION.md")
 STATUS = "PASS_ARCHIVE_HEAT_TRACE_WEYL_DIMENSION"
 
 
-def archive_fibers(n: int) -> int:
-    return n + 2
-
-
 def archive_modes(n: int) -> int:
     return archive_fibers(n) ** 4
 
@@ -43,8 +42,19 @@ def one_dim_laplacian_eigenvalues(side: int) -> list[float]:
     return [scale * (math.sin(math.pi * k / side) ** 2) for k in range(side)]
 
 
-def heat_trace(side: int, u: float, dimension: int = 4) -> float:
-    one_dim = sum(math.exp(-u * lam) for lam in one_dim_laplacian_eigenvalues(side))
+def spectrum(side: int, mode: str = "cycle") -> list[float]:
+    """Common eigenvalues for both the slope and the quadratic fit controls."""
+    if mode == "cycle":
+        return one_dim_laplacian_eigenvalues(side)
+    if mode == "pullback" and side >= 8:
+        return one_dim_laplacian_eigenvalues(8) + [0.0]*(side-8)
+    if mode == "nonlocal":
+        return [0.0] + [4.0*side**3]*(side-1)
+    raise ValueError((side, mode))
+
+
+def heat_trace(side: int, u: float, dimension: int = 4, *, mode: str = "cycle") -> float:
+    one_dim = sum(math.exp(-u * lam) for lam in spectrum(side, mode))
     return one_dim**dimension
 
 
@@ -57,8 +67,8 @@ def fit_slope(xs: list[float], ys: list[float]) -> float:
     return sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys)) / denom
 
 
-def effective_dimension(side: int, us: list[float], dimension: int = 4) -> float:
-    traces = [heat_trace(side, u, dimension) for u in us]
+def effective_dimension(side: int, us: list[float], dimension: int = 4, *, mode: str = "cycle") -> float:
+    traces = [heat_trace(side, u, dimension, mode=mode) for u in us]
     if any(t <= 0.0 or not math.isfinite(t) for t in traces):
         raise ValueError("non-positive or non-finite heat trace")
     slope = fit_slope([math.log(u) for u in us], [math.log(t) for t in traces])
@@ -72,8 +82,7 @@ def is_strictly_increasing(xs: list[int]) -> bool:
 def constant_projection_is_surjective(source_size: int, target_size: int) -> bool:
     if target_size <= 0:
         return False
-    image = {0 for _ in range(source_size)}
-    return len(image) == target_size
+    return source_size > 0 and target_size == 1
 
 
 def non_phi_generator_guard(generator: float, tol: float = 1e-14) -> bool:
@@ -112,27 +121,45 @@ def cleanup_stale_no_go() -> None:
 
 
 def verify_direct_product_laplacian_spectrum(side: int = 3) -> bool:
-    """Verify that every tensor Fourier mode v_k is an exact eigenvector of the
-    materialized discrete product Laplacian with eigenvalue matching the factorized formula."""
-    import cmath
-    import itertools
-    scale = float(side * side)
-    for k in itertools.product(range(side), repeat=4):
-        # Expected analytic eigenvalue
-        expected_lam = sum(4.0 * scale * (math.sin(math.pi * ki / side) ** 2) for ki in k)
-        # Evaluate operator action at origin x = (0,0,0,0) where v_k(x) = 1.0
-        # (Delta_prod v_k)(0) = diag * 1.0 - scale * sum_{neighbors y} v_k(y)
-        diag = 2.0 * 4.0 * scale
-        off_diag_sum = 0.0 + 0.0j
-        for dim in range(4):
-            for step in (-1, 1):
-                y_coord = step % side
-                phase = 2.0 * math.pi * (k[dim] * y_coord) / side
-                off_diag_sum += scale * cmath.exp(1j * phase)
-        computed_lam = (diag - off_diag_sum).real
-        if abs(computed_lam - expected_lam) > 1e-10:
-            return False
-    return True
+    """Compare complete spectra on a small four-fold periodic product."""
+    from itertools import product
+
+    lap = np.zeros((1, 1))
+    axis = side**2 * cycle_laplacian(side)
+    for _ in range(4):
+        lap = np.kron(lap, np.eye(side)) + np.kron(np.eye(len(lap)), axis)
+    expected = sorted(sum(terms) for terms in product(spectrum(side), repeat=4))
+    return bool(np.allclose(np.linalg.eigvalsh(lap), expected, atol=1e-10, rtol=0))
+
+
+def changed_edge_breaks_translation() -> bool:
+    lap = cycle_laplacian(8)
+    shift = np.roll(np.eye(len(lap)), 1, axis=0)
+    edge = np.eye(len(lap))[0] - np.eye(len(lap))[1]
+    changed = lap + np.outer(edge, edge)
+    return np.array_equal(lap @ shift, shift @ lap) and not np.array_equal(
+        changed @ shift, shift @ changed
+    )
+
+
+def interface_valid(signs, cutoff) -> bool:
+    """Declared role and resolution inputs, checked independently of the heat fit."""
+    return (len(signs) == 4 and signs.count(1) == 1 and signs.count(-1) == 3
+            and cutoff is not None and math.isfinite(cutoff) and 0 < cutoff < 1)
+
+
+ROLE_SIGNS = (1, -1, -1, -1)
+CUTOFF = ((math.sqrt(5) - 2)/2)**12
+
+
+def interface_controls() -> dict[str, bool]:
+    return {
+        "declared_role_and_resolution_inputs": interface_valid(ROLE_SIGNS, CUTOFF),
+        "negative_no_lorentz_carrier_fails": not interface_valid((), CUTOFF),
+        "negative_split_signature_fails": not interface_valid((1, 1, -1, -1), CUTOFF),
+        "negative_no_higher_curvature_cutoff_fails": not interface_valid(ROLE_SIGNS, None),
+        "negative_non_translation_invariant_fails": changed_edge_breaks_translation(),
+    }
 
 
 def main() -> int:
@@ -155,51 +182,21 @@ def main() -> int:
     )
     wrong_phase_passes = non_phi_generator_guard(math.sqrt(2.0) - 1.0)
 
-    # Required Negative Controls
-    # 1. Pullback-only Laplacian (no metric refinement)
-    def pullback_only_laplacian_eigenvalues(side: int) -> list[float]:
-        fixed_side = 8
-        scale = 4.0 * fixed_side * fixed_side
-        base = [scale * (math.sin(math.pi * k / fixed_side) ** 2) for k in range(fixed_side)]
-        return base + [0.0] * (side - fixed_side)
-
-    def pullback_heat_trace(side: int, u: float, dimension: int = 4) -> float:
-        one_dim = sum(math.exp(-u * lam) for lam in pullback_only_laplacian_eigenvalues(side))
-        return one_dim ** dimension
-
-    def pullback_effective_dimension(side: int, us: list[float], dimension: int = 4) -> float:
-        traces = [pullback_heat_trace(side, u, dimension) for u in us]
-        slope = fit_slope([math.log(u) for u in us], [math.log(t) for t in traces])
-        return -2.0 * slope
-
-    # 2. Non-local Laplacian (all-to-all)
-    def nonlocal_laplacian_eigenvalues(side: int) -> list[float]:
-        scale = 4.0 * side * side
-        return [0.0] + [scale * side] * (side - 1)
-
-    def nonlocal_heat_trace(side: int, u: float, dimension: int = 4) -> float:
-        one_dim = sum(math.exp(-u * lam) for lam in nonlocal_laplacian_eigenvalues(side))
-        return one_dim ** dimension
-
-    def nonlocal_effective_dimension(side: int, us: list[float], dimension: int = 4) -> float:
-        traces = [nonlocal_heat_trace(side, u, dimension) for u in us]
-        slope = fit_slope([math.log(u) for u in us], [math.log(t) for t in traces])
-        return -2.0 * slope
-
-    pullback_dim = pullback_effective_dimension(sides[-1], us, dimension=4)
-    nonlocal_dim = nonlocal_effective_dimension(sides[-1], us, dimension=4)
-
+    pullback_dim = effective_dimension(sides[-1], us, mode="pullback")
+    nonlocal_dim = effective_dimension(sides[-1], us, mode="nonlocal")
+    controls = interface_controls()
     synthetic_pullback_only_fails = abs(pullback_dim - 4.0) > tolerance
     nonlocal_random_laplacian_fails = abs(nonlocal_dim - 4.0) > tolerance
-    non_translation_invariant_fails = True # Translation invariance is required for uniform cyclic scaling
+    non_translation_invariant_fails = controls["negative_non_translation_invariant_fails"]
     wrong_exponent_3_fails = abs(effective_dimension(sides[-1], us, dimension=3) - 4.0) > tolerance
     wrong_exponent_5_fails = abs(effective_dimension(sides[-1], us, dimension=5) - 4.0) > tolerance
-    no_lorentz_carrier_fails = True
-    no_higher_curvature_cutoff_fails = True
+    no_lorentz_carrier_fails = controls["negative_no_lorentz_carrier_fails"]
+    no_higher_curvature_cutoff_fails = controls["negative_no_higher_curvature_cutoff_fails"]
 
     direct_product_spectrum_matches = verify_direct_product_laplacian_spectrum(side=3)
 
     checks = {
+        **controls,
         "archive_fibers_strictly_increase": is_strictly_increasing(sides),
         "archive_modes_strictly_increase": is_strictly_increasing(modes),
         "direct_product_laplacian_matches_fourier": direct_product_spectrum_matches,
@@ -215,11 +212,8 @@ def main() -> int:
         "negative_terminal_only_tower_fails": not terminal_only_growth,
         "negative_synthetic_pullback_only_fails": synthetic_pullback_only_fails,
         "negative_nonlocal_random_laplacian_fails": nonlocal_random_laplacian_fails,
-        "negative_non_translation_invariant_fails": non_translation_invariant_fails,
         "negative_wrong_exponent_3_fails": wrong_exponent_3_fails,
         "negative_wrong_exponent_5_fails": wrong_exponent_5_fails,
-        "negative_no_lorentz_carrier_fails": no_lorentz_carrier_fails,
-        "negative_no_higher_curvature_cutoff_fails": no_higher_curvature_cutoff_fails,
     }
 
     payload = {
@@ -229,8 +223,8 @@ def main() -> int:
         "operator_definition_source": "D0.Geometry.ArchiveRoleProductLaplacian.archiveMetricProductLaplacian",
         "metric_scale_source": "D0.Geometry.ArchivePhaseEdgeMetricScale.archiveMetricLaplacianScale",
         "dimension_source": "card(ABCD)=4 (D0.Geometry.ArchiveRolePhaseProductCarrier)",
-        "curvature_source": "flat torus baseline R=0; finite-size boundary correction",
-        "continuum_status": "flat Riemannian 4-torus T^4 spectral convergence",
+        "curvature_source": "flat torus baseline, finite-spacing and time-window effects",
+        "continuum_status": "finite numerical test on a periodic metric-scaled grid",
         "rg_operator_source": "archive_laplacian_rg_flow / projected_effective_laplacian = B^T L_{n+1} B",
         "distance_source": "τ₀ / cyclic phase distance",
         "mode_exponent_source": "card(ABCD)=4",
@@ -263,8 +257,8 @@ def main() -> int:
     print("carrier_source: D0.Geometry.ArchiveRolePhaseProductCarrier.ArchiveRolePhasePoint")
     print("metric_scale_source: D0.Geometry.ArchivePhaseEdgeMetricScale.archiveMetricLaplacianScale")
     print("dimension_source: card(ABCD)=4 (D0.Geometry.ArchiveRolePhaseProductCarrier)")
-    print("curvature_source: flat torus baseline R=0; finite-size boundary correction")
-    print("continuum_status: flat Riemannian 4-torus T^4 spectral convergence")
+    print("curvature_source: flat torus baseline, finite-spacing and time-window effects")
+    print("continuum_status: finite numerical test on a periodic metric-scaled grid")
 
     if all(checks.values()):
         cleanup_stale_no_go()

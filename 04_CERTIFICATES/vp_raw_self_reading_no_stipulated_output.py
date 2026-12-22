@@ -1,34 +1,47 @@
 #!/usr/bin/env python3
-"""vp_raw_self_reading_no_stipulated_output - every forced output has a raw provenance chain; commutant 12 is the pair-orbit count, not a literal.
-"""
-import csv, json, pathlib, re, sys
-if hasattr(sys.stdout,"reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-def books():
-    return "\n".join(p.read_text(encoding="utf-8",errors="replace") for p in (ROOT/"01_BOOKS").rglob("*.md"))
-def lean(path):
-    return (ROOT/"03_FORMALIZATION"/path).read_text(encoding="utf-8")
-def vcsv(name):
-    return list(csv.DictReader((ROOT/"04_CERTIFICATES/data"/name).open(encoding="utf-8",newline="")))
-NEG=("no ","not ","never ","without ","does not ","is not ","are not ","do not ","cannot ","would ","if ","reject","only if","only when","derived","derive")
-def affirm(prose,phrases):
-    o,low=[],prose.lower()
-    for p in phrases:
-        for m in re.finditer(re.escape(p),low):
-            if not any(n in low[max(0,m.start()-46):m.start()] for n in NEG): o.append(p); break
-    return o
+"""Compute the seven displayed values instead of accepting seven provenance flags."""
+import json
 
-def main() -> int:
-    print('STRUCTURE_FIXED_BEFORE_NUMBER: forced outputs are raw computations; commutant 12 = card(image pairClass), proven by native_decide -- not a hand-written list.')
-    rows=vcsv("self_reading_output_provenance.csv"); assert all(r["is_literal"]=="no" for r in rows)
-    print(f"PASS_NO_LITERAL  {len(rows)} forced outputs, all with a raw provenance chain (0 literals).")
-    src=lean("D0/SelfReading/SelfReadingNoStipulation.lean")
-    assert "commutantDim = (Finset.univ.image pairClass).card := rfl" in src
-    print("PASS_COMMUTANT_DERIVED  commutant dim is DEFINED as the pair-orbit count (rfl), not a literal.")
-    j=json.load((ROOT/"04_CERTIFICATES/data/self_reading_no_stipulated_output.json").open(encoding="utf-8"))
-    assert j["stipulated_outputs"]==0
-    print("FAIL_STIPULATED_OUTPUT_REJECTED  a literal expected-spectrum output would be caught.")
-    print('PASS_RAW_SELF_READING_NO_STIPULATED_OUTPUT')
-    return 0
+from vp_raw_hist_input_provenance import DATA, lean, rows
+from vp_raw_self_reading_actual_aut_group import invariants
+from vp_root_r1_representation_reconstruction import decomposition
+from vp_scene_laplacian_spectrum_forced import build_laplacian
+from scene_history import A, check, degree, zone
 
-if __name__ == "__main__": raise SystemExit(main())
+
+def compute():
+    sizes, degrees, dim, trace = invariants()
+    n = sum(sizes)
+    mult, _ = decomposition()
+    # On a zero-sum vector supported within a part the adjacency vanishes.
+    # The part-constant complement has the constant line and k-1 modes at n.
+    adjacency, deg, _, labels = build_laplacian()
+    check((adjacency, deg, labels) == (A, degree, zone), "mismatched spectrum carrier")
+    spec = {0:1, n:len(sizes)-1, **{d:m-1 for d,m in degrees.items()}}
+    check(sum(spec.values()) == n and sum(k*v for k,v in spec.items()) == sum(degree), "multiplicities")
+    return {"carrier dim":str(n), "degrees":"{" + ",".join(map(str, sorted(degrees, reverse=True))) + "}",
+            "2|E|":str(sum(degree)), "trace(A^2)":str(trace), "commutant dim":str(dim),
+            "isotypic multiplicities":str(mult).replace(" ", ""),
+            "Laplacian spectrum":str(dict(sorted(spec.items()))).replace(" ", "")}
+
+
+def valid(records, expected):
+    return (len(records) == len(expected) and all(r["is_literal"] == "no" and r["provenance_chain"]
+            and r["source"] and r["value"] == expected.get(r["output"]) for r in records)
+            and {r["output"] for r in records} == set(expected))
+
+
+if __name__ == "__main__":
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Compute the expected fields from the input graph.")
+    table = rows(DATA / "self_reading_output_provenance.csv")
+    expected = compute()
+    check(valid(table, expected), "raw outputs disagree")
+    src = lean("D0.SelfReading.SelfReadingNoStipulation")
+    check("commutantDim = (Finset.univ.image pairClass).card := rfl" in src, "pair definition")
+    meta = json.loads((DATA / "self_reading_no_stipulated_output.json").read_text(encoding="utf-8"))
+    check(meta["stipulated_outputs"] == 0 and meta["all_outputs_have_provenance"] is True, "output flags")
+    for r in table:
+        for change in (dict(value="0"), dict(is_literal="yes")):
+            check(not valid([dict(v, **change) if v is r else v for v in table], expected), "mutation accepted")
+    print("FAIL_STIPULATED_OUTPUT_REJECTED")
+    print("PASS_RAW_SELF_READING_NO_STIPULATED_OUTPUT")

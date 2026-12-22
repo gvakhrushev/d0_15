@@ -1,31 +1,54 @@
 #!/usr/bin/env python3
-"""vp_completion_admissibility - D0-COMPLETION-ADMISSIBILITY-001. The strengthened 5-item two-completion
-standard: a witness is VALID iff (1) class, (2) two completions, (3) separating observable, (4) preserves
-owners, (5) exhaustion or universal-property. Items 4 and 5 are NECESSARY. Controls reject a witness missing
-item 4 or item 5.
-"""
-import sys
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
+"""Book 00 §00.16. Test unique decoding on the four admitted E3 alternatives."""
+from itertools import product
+from sympy import Rational, simplify
+
+from golden_arithmetic import powphi
+from vp_logdet_window_scale_owner import LOWER, UPPER
+from vp_phason_thawing import archive
 
 
-def valid(w):
-    return w["cls"] and w["two"] and w["obs"] and w["owners"] and w["item5"]
+def alternatives():
+    roots = ((LOWER, UPPER), (UPPER, LOWER))
+    clocks = (archive(1), powphi(0))
+    if clocks[0] != powphi(-1) or clocks[0] == clocks[1]:
+        raise ValueError("wrong clock pair")
+    out = []
+    for (a, b), t in product(roots, clocks):
+        fixed = simplify(a * b)
+        if fixed != Rational(359, 160):
+            raise ValueError("root product changed")
+        out.append(((fixed, a, t), (simplify(a / b), t)))
+    if len({v for _, v in out}) != 4:
+        raise ValueError("four distinct answers required")
+    return out
 
 
-def main() -> int:
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: validity requires all five items; item 4 (owner preservation) and "
-          "item 5 (exhaustion/universal-property) are necessary before any witness counts as a no-go.")
-    full = {"cls": True, "two": True, "obs": True, "owners": True, "item5": True}
-    assert valid(full)
-    print("PASS_FIVE_ITEMS  a witness with all 5 items is valid.")
-    assert not valid({**full, "owners": False})
-    print("FAIL_ITEM4_MISSING_REJECTED  a witness violating owner-preservation (item 4) is invalid.")
-    assert not valid({**full, "item5": False})
-    print("FAIL_ITEM5_MISSING_REJECTED  a witness with no exhaustion/universal-property (item 5) is invalid.")
-    print("PASS_COMPLETION_ADMISSIBILITY")
-    return 0
+def decode_or_pair(rows, keep):
+    """A decoder on realized records or a pair witnessing its impossibility."""
+    source = {}
+    for row in rows:
+        key, answer = row
+        record = tuple(key[i] for i in keep)
+        if record in source and source[record][1] != answer:
+            return None, (source[record], row)
+        source[record] = row
+    return {r: v for r, (_, v) in source.items()}, None
+
+
+def main():
+    rows = alternatives()
+    for keep in [(0,), (0, 1), (0, 2), (0, 1, 2)]:
+        decoder, pair = decode_or_pair(rows, keep)
+        if len(keep) == 3:
+            if pair is not None or decoder != dict(rows):
+                raise AssertionError("the two missing choices should suffice")
+        else:
+            (r, a), (s, b) = pair
+            if decoder is not None or a == b or any(r[i] != s[i] for i in keep):
+                raise AssertionError("separating pair must agree on the retained record")
+    print("PASS_COMPLETION_ADMISSIBILITY  E3 requires both root assignment and clock")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

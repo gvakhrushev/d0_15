@@ -3,47 +3,15 @@ import Mathlib.Tactic
 import D0.Matter.HyperchargeFlowLattice
 
 /-!
-# D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001 — the SM hypercharge row is NOT forced (Lean)
+# D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001
 
-Python certificate: `04_CERTIFICATES/vp_hypercharge_anomaly_variety.py`.
+For the six fields `(q, uᶜ, dᶜ, ℓ, eᶜ, νᶜ)` the three linear tests leave
+three rational parameters. The cubic factors into three linear forms.
+This describes *all* solutions, including the branch with zero doublet
+charges. Seeing two separate zeros of a cubic would not establish a plane.
 
-Front F7 (NO-GO). Finite object: the one-generation charge `6`-vector in the field order
-`(q_L, u^c, d^c, ℓ_L, e^c, ν^c)` and the Standard-Model anomaly constraints. The claim under
-test is that anomaly-freedom plus the proposed constraints *force* the SM hypercharge row
-`Y = (1/6, −2/3, 1/3, −1/2, 1, 0)`. It does NOT.
-
-What is closed here (all by robust finite tactics over `ℚ`):
-
-* **Linear anomaly system has a 3-dimensional solution space.** The three *linear* anomaly /
-  gauge constraints — gravitational·U(1) (`grav`), SU(2)²·U(1) (`su2`, doublets only) and
-  SU(3)²·U(1) (`su3`, colour triplets only) — are the rows of the `3×6` multiplicity matrix
-
-  ```
-  A = [[6,3,3,2,1,1],   -- grav : Σ mult_i X_i
-       [3,0,0,1,0,0],   -- su2  : doublet count · X (q ×3 colour, ℓ ×1)
-       [2,1,1,0,0,0]]   -- su3  : colour count · X (q ×2 doublet, u^c, d^c)
-  ```
-
-  `A` has rank exactly `3` (an explicit `3×3` minor on columns `{0,1,4}` has determinant `3 ≠ 0`,
-  and `A` has only `3` rows). By rank–nullity the solution space `{X : A·X = 0}` has dimension
-  `6 − 3 = 3`. So the *linear* constraints alone leave a `3`-parameter family.
-
-* **The cubic constraint does not collapse it to a ray.** We exhibit TWO `ℚ`-linearly independent
-  rows that satisfy ALL of `grav = su2 = su3 = 0` AND the cubic `U(1)³` constraint `cubic = 0`:
-  hypercharge `Y` and `B−L = (1/3, −1/3, −1/3, −1, 1, 1)`. Both are anomaly-free; they are not
-  scalar multiples of one another. Hence the joint anomaly-free set contains `span{Y, B−L}`, a
-  `2`-dimensional space — it is NOT a single ray, so anomaly-freedom + the proposed constraints
-  do **not** force the SM row.
-
-HONESTY BOUNDARY.
-* **NO-GO closed here (`D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001`):** anomaly-freedom + the proposed
-  linear/cubic constraints leave a variety of dimension `≥ 2` (`span{Y, B−L}`); the row is not forced.
-* The only thing that removes `B−L` is imposing `Y_{ν^c} = 0` (the SM convention that the right-handed
-  neutrino is hypercharge-neutral). That is an *imposed* convention, not a *derived* consequence of
-  anomaly-freedom — singling out `Y` from `span{Y, B−L}` by assuming `Y_{ν^c} = 0` is question-begging.
-* The minimal denominator `6` of `Y` is a SEPARATE fact owned by
-  `D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001` (integrality route); it is NOT redone here, and it does
-  not single out the row either (`B−L` is anomaly-free with denominator `3`).
+The identification of a branch, the normalization, the particle assignments
+and the absence of other fermions remain additional inputs.
 -/
 
 open Matrix
@@ -165,20 +133,7 @@ theorem Y_BminusL_independent :
   obtain ⟨c, hq, he⟩ := hc
   exact ⟨c, by simpa [Y] using hq, by simpa [Y] using he⟩
 
-/-! ## (c) The joint anomaly-free set contains a 2-dimensional span — the row is not forced. -/
-
-/-- **D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001 (NO-GO).** Anomaly-freedom + the proposed
-constraints do NOT force the SM hypercharge row. Concretely:
-
-* the linear anomaly matrix `A` has rank `3`, so its solution space is `3`-dimensional
-  (`6 − rank A = 3`);
-* hypercharge `Y` AND `B−L` BOTH satisfy every constraint — gravitational, SU(2), SU(3),
-  and the cubic `U(1)³` — and they are `ℚ`-linearly independent;
-* therefore the joint anomaly-free set contains the `2`-dimensional `span{Y, B−L}`: it is NOT
-  a single ray, so the SM row is underdetermined by anomaly-freedom alone.
-
-The only thing removing `B−L` is imposing `Y_{ν^c} = 0` (`Y 5 = 0`, the SM convention) — an input,
-not a derivation. -/
+/-- Independent solutions. The full locus is calculated below. -/
 theorem anomaly_free_contains_two_independent :
     -- the linear system has a 3-dim solution space
     anomalyMat.rank = 3
@@ -194,5 +149,49 @@ theorem anomaly_free_contains_two_independent :
    D0.Matter.HyperchargeFlowLattice.bMinusL_grav_free, bMinusL_su2_free, bMinusL_su3_free,
    D0.Matter.HyperchargeFlowLattice.bMinusL_cubic_free,
    Y_BminusL_independent⟩
+
+/-- Parameters are the first charge and the two singlet splittings. -/
+def sixCharges (a t s : ℚ) : Fin 6 → ℚ
+  | 0 => a
+  | 1 => -a + t
+  | 2 => -a - t
+  | 3 => -3*a
+  | 4 => 3*a + s
+  | 5 => 3*a - s
+
+def AnomalyFree (X : Fin 6 → ℚ) : Prop :=
+  gravSum X = 0 ∧ su2Sum X = 0 ∧ su3Sum X = 0 ∧ cubicSum X = 0
+
+theorem cubic_sixCharges (a t s : ℚ) :
+    cubicSum (sixCharges a t s) = 18 * a * (s-t) * (s+t) := by
+  norm_num [cubicSum, mult, sixCharges]
+  ring
+
+theorem sixCharges_free_iff (a t s : ℚ) :
+    AnomalyFree (sixCharges a t s) ↔ a = 0 ∨ s = t ∨ s = -t := by
+  unfold AnomalyFree
+  rw [cubic_sixCharges]
+  have h0 : gravSum (sixCharges a t s) = 0 := by
+    norm_num [gravSum, mult, sixCharges]
+    ring
+  have h2 : su2Sum (sixCharges a t s) = 0 := by simp [su2Sum, sixCharges]
+  have h3 : su3Sum (sixCharges a t s) = 0 := by simp [su3Sum, sixCharges]; ring
+  simp [h0, h2, h3, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg, or_assoc]
+
+theorem six_field_classification (X : Fin 6 → ℚ) :
+    AnomalyFree X ↔ ∃ a t s : ℚ, X = sixCharges a t s ∧ (a = 0 ∨ s = t ∨ s = -t) := by
+  constructor
+  · intro h
+    obtain ⟨hg, h2, h3, _⟩ := id h
+    let a := X 0
+    let t := X 1 + a
+    let s := X 4 - 3*a
+    have he : X = sixCharges a t s := by
+      norm_num [gravSum, mult, su2Sum, su3Sum] at hg h2 h3
+      funext i
+      fin_cases i <;> norm_num [sixCharges, a, t, s] <;> linarith!
+    exact ⟨a, t, s, he, (sixCharges_free_iff a t s).mp (he ▸ h)⟩
+  · rintro ⟨a,t,s,rfl,h⟩
+    exact (sixCharges_free_iff a t s).mpr h
 
 end D0.Matter.HyperchargeAnomalyVariety

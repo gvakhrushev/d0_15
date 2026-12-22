@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """vp_hbar_symplectic_capacity_status - guard: physical ħ is NOT a closed CORE theorem.
 
-The commutator obstruction [J,Y] != 0 is rigidity-forced (THE). The identification of its symplectic
-capacity with the DIMENSIONFUL physical ħ is a mechanism-limit (MECH-LIMIT): the finite-capacity
-mechanism is identified, but the normalization from the finite capacity class to physical ħ is an open
-bridge owner (D0-HBAR-SYMPLECTIC-CAPACITY-MECH-LIMIT-001). This guard fails if the books re-assert ħ as a
+The four-state witness in JYNoncommutativeOrderObstruction has [J,Y] != 0. Identifying a symplectic
+capacity with dimensionful physical ħ remains a proposal (MECH-LIMIT). The domain, capacity map
+and normalization to physical ħ still need a derivation (D0-HBAR-SYMPLECTIC-CAPACITY-MECH-LIMIT-001). This guard fails if the books re-assert ħ as a
 derived CORE theorem, or use ħ as a core primitive, without a closed finite-capacity-normalization owner.
 """
 import csv
@@ -32,9 +31,8 @@ FORBIDDEN = [
 
 def main() -> int:
     print("=== vp_hbar_symplectic_capacity_status  physical ħ is MECH-LIMIT, not a closed CORE theorem ===")
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: the forced object is the commutator obstruction [J,Y]!=0 (THE); the "
-          "identification with dimensionful physical ħ is a mechanism-limit (capacity mechanism identified, "
-          "normalization to physical ħ open) -- fixed before any number")
+    print("STRUCTURE_FIXED_BEFORE_NUMBER: the specified four-state readout has [J,Y]!=0. "
+          "The capacity interpretation and the normalization to physical ħ remain open.")
 
     prose = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in BOOKS.rglob("*.md"))
 
@@ -51,13 +49,11 @@ def main() -> int:
     # 3. the registry row, if present, must NOT be a CORE status (firewall: ħ never CORE)
     rows = {r["claim_id"]: r for r in csv.DictReader(CSV.open(encoding="utf-8"))}
     r = rows.get(CID)
-    if r is not None:
-        assert r["release_status"] not in ("CORE-FORMALIZED",), f"{CID} must not be CORE (got {r['release_status']})"
-        assert r["release_status"] in ("BRIDGE-ASSUMPTIONS-EXPLICIT", "CORE_BRIDGE_SPLIT", "PROOF-TARGET", "MECH-LIMIT"), \
-            f"{CID} must carry a non-core bridge/proof-target status (got {r['release_status']})"
-        print(f"PASS_REGISTRY_NOT_CORE  {CID} registered at {r['release_status']} (firewall: ħ never CORE)")
-    else:
-        print(f"INFO_NO_REGISTRY_ROW  {CID} not yet registered (book-level status note is the owner)")
+    assert r is not None, f"missing registered status for {CID}"
+    assert r["release_status"] not in ("CORE-FORMALIZED",), f"{CID} must not be CORE (got {r['release_status']})"
+    assert r["release_status"] in ("BRIDGE-ASSUMPTIONS-EXPLICIT", "CORE_BRIDGE_SPLIT", "PROOF-TARGET", "MECH-LIMIT"), \
+        f"{CID} must carry a non-core bridge/proof-target status (got {r['release_status']})"
+    print(f"PASS_REGISTRY_NOT_CORE  {CID} registered at {r['release_status']} (firewall: ħ never CORE)")
 
     # negative control: a planted ħ-CORE over-claim is caught
     planted = "intro: ħ is derived, not postulated, as a closed core theorem."

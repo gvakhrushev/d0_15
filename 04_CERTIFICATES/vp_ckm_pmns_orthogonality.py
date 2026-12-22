@@ -1,21 +1,9 @@
 #!/usr/bin/env python3
-"""D0-CKM-PMNS-COMPLEMENTARITY-001 — V_CKM U_PMNS^T = I is FALSE; reforge to complementarity.
+"""D0-CKM-PMNS-COMPLEMENTARITY-001. Two given real rotations.
 
-Researcher doc 2 (§04.12) claims V_CKM U_PMNS^T = I_3 (quark and lepton mixing as mutual
-inverses). We CHECK it -- and it is FALSE: that would force V_CKM = U_PMNS (CKM = PMNS), but CKM
-has SMALL angles and PMNS has LARGE angles. The error is reforged into the correct, weaker, and
-experimentally real relation: quark-lepton COMPLEMENTARITY, theta_C + theta_12 ~ 45 deg.
-
-WHAT IS PROVED (numeric, able to FAIL):
-  * The strong claim fails: with the Cabibbo angle theta_C ~ 13.04 deg and the solar angle
-    theta_12 ~ 33.6 deg (PMNS), the single-angle product R(theta_C) R(theta_12)^T = R(theta_C -
-    theta_12) is NOT the identity (it is a rotation by theta_C - theta_12 ~ -20.6 deg).
-  * The correct weaker relation: quark-lepton complementarity theta_C + theta_12 ~ 46.6 deg ~ 45
-    deg (off by ~1.6 deg) -- the experimentally observed near-coincidence.
-
-HONESTY BOUNDARY (printed): the orthogonality V_CKM U_PMNS^T = I is rejected (it would make
-CKM=PMNS, false). The salvaged content is the APPROXIMATE complementarity theta_C+theta_12~45deg,
-status HYP (a ~1.6 deg miss, not an exact identity). Idea reforged, overstatement not kept.
+For complex unitary matrices V U^T = I is equivalent to V = conjugate(U).
+The rotations below test the restricted real model. Their sum is a numerical
+observation on the stated input pair.
 """
 from __future__ import annotations
 
@@ -41,10 +29,15 @@ def transpose(X):
 
 
 def main() -> int:
-    print("=== D0-CKM-PMNS-COMPLEMENTARITY-001  V_CKM U_PMNS^T = I is FALSE -> complementarity ===")
+    if not __debug__:
+        raise RuntimeError("Run certificate without -O")
+    # A non-real unitary example separates equality from complex conjugation.
+    U = [[1j, 0], [0, 1]]
+    V = [[x.conjugate() for x in row] for row in U]
+    assert U != V and matmul(V, transpose(U)) == [[1, 0], [0, 1]]
 
-    theta_C = 13.04      # Cabibbo angle (CKM 1-2), PDG
-    theta_12 = 33.6      # solar angle (PMNS 1-2), sin^2=0.307 -> 33.6 deg
+    theta_C = 13.04      # Historical illustrative inputs in degrees
+    theta_12 = 33.6
 
     # ---- strong claim V_CKM U_PMNS^T = I : test the 1-2 sector ---------------------
     prod = matmul(R(theta_C), transpose(R(theta_12)))   # = R(theta_C - theta_12)
@@ -54,7 +47,7 @@ def main() -> int:
     # it is a rotation by theta_C - theta_12
     eff_angle = theta_C - theta_12
     assert abs(prod[0][1] - (-math.sin(math.radians(eff_angle)))) < 1e-9, "product = R(theta_C - theta_12)"
-    print(f"FAIL_V_CKM_U_PMNS_T_IS_NOT_IDENTITY  product = R({eff_angle:.1f} deg), off-diag={offdiag:.3f} (CKM != PMNS)")
+    print(f"PASS_TWO_ROTATIONS_DISTINCT  product = R({eff_angle:.1f} deg), off-diag={offdiag:.3f}")
 
     # ---- correct weaker relation: complementarity theta_C + theta_12 ~ 45 ----------
     compl = theta_C + theta_12
@@ -63,14 +56,14 @@ def main() -> int:
     print(f"PASS_COMPLEMENTARITY_APPROX  theta_C + theta_12 = {compl:.1f} deg ~ 45 deg (miss {miss:.1f} deg)")
 
     # ---- honest controls -----------------------------------------------------------
-    # equality to I would require theta_C = theta_12 (false)
-    assert abs(theta_C - theta_12) > 15.0, "theta_C != theta_12, so V_CKM != U_PMNS, so product != I"
+    # Equality for these rotations would require equal angles modulo 360.
+    assert abs(theta_C - theta_12) > 15.0, "angle difference"
     # complementarity is approximate, not exact -> HYP not THE
     assert miss > 1.0, "complementarity is approximate (~1.6 deg miss), not an exact identity"
     print("FAIL_EXACT_45_NOT_REACHED_COMPLEMENTARITY_IS_HYP_NOT_THE")
     print("PASS_CKM_PMNS_CONTROLS")
 
-    print("HONEST_STRONG_ORTHOGONALITY_REJECTED_REFORGED_TO_APPROX_COMPLEMENTARITY_HYP")
+    assert abs(compl - 46.64) < 1e-10
     print("PASS_CKM_PMNS_ORTHOGONALITY")
     return 0
 

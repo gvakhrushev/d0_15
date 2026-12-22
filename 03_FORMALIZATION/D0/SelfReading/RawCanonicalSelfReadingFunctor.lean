@@ -4,22 +4,18 @@ import D0.Extensions.ExtensionMinimality
 import Mathlib.Tactic
 
 /-!
-# D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001 — Track I-C terminal (S3)
+# D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001 — finite comparisons
 
-From RAW objects: the forced-skeleton outputs are graph invariants of `K(9,11,13)` (commutant 12 = pair-orbit
-count, `2|E| = 718`, `trace(A²) = 718` — all `native_decide` from `RawSceneGraph`, NOT literals). So the unique
-strict-subcategory functor `S₀` is RAW-derived (de-stipulated). But it does NOT extend to a total functor: each
-disputed output remains a two-completion (cite the prior Outcome-D theorem). Terminal **S3** — unique
-strict-subcategory functor; the total functor needs the four absent primitives (`S4`-style named gaps). This
-confirms the prior Outcome D *from the raw side*, removing the stipulation caveat for the forced part.
+The conjunction below uses two graph counts, two different grading counts
+and the size of a declared relation. The label S3 is historical. Functoriality,
+naturality and uniqueness up to equivalence are separate requirements.
 -/
 
 namespace D0.SelfReading.RawCanonicalSelfReadingFunctor
 
 open D0.SelfReading.RawSceneGraph
 
-/-- **Terminal S3.** Forced skeleton = raw graph invariants (commutant 12, `2|E| = 718`); total functor
-obstructed (disputed nc `8 ≠ 12`; exactly 2 extension proof-edges). -/
+/-- Graph counts, grading comparison and recorded edge count. -/
 theorem raw_self_reading_terminal_S3 :
     (commutantDim = 12 ∧ (∑ i : Fin 33, degree i) = 718) ∧
       (D0.Extensions.RepresentationReadoutExtension.ncCount 2 1 ≠

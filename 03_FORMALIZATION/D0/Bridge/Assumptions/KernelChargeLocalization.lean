@@ -1,31 +1,29 @@
+import D0.Spectral.DarkArchiveStructure
+
 /-!
-# ASSUMP-KERNEL-CHARGE-LOCALIZATION — the sterile-state charge-localization bridge
+# ASSUMP-KERNEL-CHARGE-LOCALIZATION
 
-The gauged `U(1)` charge **vanishes on the sterile state** `ν^c` (equivalently `ν_R ∈ ker(A)`, the
-30-dimensional zone-balanced archive kernel of `D0-TRIPARTITE-IMAGE-KERNEL-001` / `KernelZoneSplit`). Under
-the D0 graph→physics map this is the **R2 graph→physics localization**, which is a **MECH-LIMIT, not a forced
-identity** (`D0-GRAPH-SPACE-NO-ISOMETRY-001`). It is therefore carried as an EXPLICIT bridge assumption, never
-promoted to Core.
-
-Used by `D0.Matter.HyperchargeBLDirectionBridge.hypercharge_bl_direction_bridge` to collapse the 2-dimensional
-anomaly-free family `span{Y, B−L}` to the unique hypercharge ray `span{Y}`. **Failure meaning:** if `ν_R` is
-not kernel-localized, `B−L` stays gaugeable and the hypercharge direction is not fixed (the 2-dim freedom of
-`D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001` returns). Structural payoff: this bridge **is** the R2 localization,
-so the hypercharge-direction obligation and the R2 MECH-LIMIT are one obligation, not two.
+A proposed interpretation on K(9,11,13). Supply the six actual state vectors,
+a common charge readout through the three zone sums, and kernel membership for
+the sixth field. Zero at zero is essential. A scalar charge need not separate
+all zone profiles, so a neutral field need not lie in the adjacency kernel.
 -/
 
 namespace D0.Bridge
+open D0.Spectral.DarkArchiveStructure
 
-namespace BridgeAssumption
+structure BridgeAssumption.KernelChargeLocalizationAssumption (X : Fin 6 → ℚ) where
+  state : Fin 6 → Fin 33 → ℚ
+  read : (Fin 3 → ℚ) → ℚ
+  zero : read 0 = 0
+  represents : ∀ i, X i = read (zoneSum (state i))
+  kernel : ∀ u, ∑ w, adj u w * state 5 w = 0
 
-/-- The kernel-charge-localization bridge: a `Prop` carrier (the gauged charge vanishes on `ν^c`). -/
-structure KernelChargeLocalizationAssumption where
-  statement : Prop
-  cited : statement
+abbrev KernelChargeLocalizationAssumption := BridgeAssumption.KernelChargeLocalizationAssumption
 
-end BridgeAssumption
-
-abbrev KernelChargeLocalizationAssumption :=
-  BridgeAssumption.KernelChargeLocalizationAssumption
+theorem neutral_of_kernel_localization {X : Fin 6 → ℚ}
+    (h : KernelChargeLocalizationAssumption X) : X 5 = 0 := by
+  have hb : zoneSum (h.state 5) = 0 := funext ((kernel_iff_balanced _).mp h.kernel)
+  rw [h.represents, hb, h.zero]
 
 end D0.Bridge

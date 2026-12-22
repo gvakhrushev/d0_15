@@ -2,19 +2,11 @@ import Mathlib.Tactic
 import D0.Core.Phi
 
 /-!
-# D0-EW-002 — the Higgs scalar-anchor projector: `dim = 3·13 = 39` and the `δ₀` norm identity
+# Normalizing a constant vector
 
-The Higgs scalar anchor is the image of the projector `Π_H = I` on the `N = rank·V₁₃ = 3·13 = 39`-dim
-scalar-anchor space. The dimensionless norm-defect amplitude is `defect = (δ₀/√39)·𝟙₃₉`, whose Euclidean
-norm is exactly `δ₀`:
-
-* `dim(Im Π_H) = 3·13 = 39` (rank of the transport carrier × terminal shell `V₁₃`);
-* `‖defect‖² = 39·(δ₀/√39)² = δ₀²`, i.e. `‖defect‖ = δ₀` — the `√39` in the per-component amplitude
-  cancels the `√39` from summing `39` equal components, an exact real-algebra identity;
-* `δ₀ = (√5 − 2)/2 = 1/(2φ³) > 0`.
-
-Honest scope (from the cert): this is the dimensionless scalar norm-defect amplitude only; the GeV
-normalization of the Higgs VEV is a runtime metrology bridge, not fixed here.
+Book 04 uses 39 components on its chosen scalar image. The norm identity
+holds in every positive dimension and for arbitrary amplitude. It cannot
+infer the dimension, the projector, or a scale in GeV.
 -/
 
 namespace D0.VNext2.HiggsAnchorProjector
@@ -45,17 +37,18 @@ theorem delta0_pos : (0 : ℝ) < δ₀ := by
     nlinarith [Real.sqrt_nonneg 5, h]
   linarith
 
-/-- **The norm identity**: summing `39` equal components `(δ₀/√39)²` gives `δ₀²`. The `39` cancels the
-    `(√39)²` in the denominator — exact, no numerics. -/
+theorem constant_norm_sq {n : ℕ} (hn : 0 < n) (a : ℝ) :
+    (n : ℝ) * (a / Real.sqrt n)^2 = a^2 := by
+  rw [div_pow, Real.sq_sqrt (by positivity)]
+  field_simp
+
+theorem constant_norm {n : ℕ} (hn : 0 < n) (a : ℝ) :
+    Real.sqrt (∑ _i : Fin n, (a / Real.sqrt n)^2) = |a| := by
+  simp [nsmul_eq_mul, constant_norm_sq hn, Real.sqrt_sq_eq_abs]
+
 theorem defect_norm_sq :
     (39 : ℝ) * (δ₀ / Real.sqrt 39) ^ 2 = δ₀ ^ 2 := by
-  have h39 : (Real.sqrt 39) ^ 2 = 39 := Real.sq_sqrt (by norm_num)
-  have h39ne : Real.sqrt 39 ≠ 0 := by
-    have : (0:ℝ) < Real.sqrt 39 := Real.sqrt_pos.mpr (by norm_num)
-    exact ne_of_gt this
-  field_simp
-  rw [h39]
-  ring
+  simpa using constant_norm_sq (n := 39) (by decide) δ₀
 
 /-- Hence `‖defect‖ = δ₀`: the Euclidean norm of the `39`-component defect vector is exactly `δ₀`. -/
 theorem defect_norm_eq_delta0 :

@@ -7,7 +7,7 @@ import Mathlib.Tactic
 Every two-completion no-go witness is reclassified, under the strengthened standard, as exactly one of four
 strengths. `classify` is a total decidable function of the witness fields:
 - `invalidWitness` — items 1–4 not all met (no well-formed admissible witness, e.g. a completion violates an owner);
-- `witnessOnly` — items 1–4 hold but no item-5 exhaustion/universal-property (two examples differ, nothing more);
+- `witnessOnly` — items 1–4 hold but no item-5 exhaustion/universal-property (one separating pair suffices to refute forcing of that observable);
 - `fullMaximality` — item-5a exhaustion holds for the ENTIRE admissible class;
 - `classScoped` — item 5 holds only on a scoped subclass.
 No status promotion occurs; this is a downgrade-allowed audit.

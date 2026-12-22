@@ -1,0 +1,34 @@
+{
+  "sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c",
+  "galaxies_total": 175,
+  "rows_total": 3391,
+  "signed_at_unit_mass_to_light": {
+    "curves_with_at_least_five_points": 171,
+    "rows": 3375,
+    "negative_gas_rows_used": 361,
+    "negative_total_force_rows": 2,
+    "defined_correlations": 163,
+    "positive_correlations": 66,
+    "median_correlation": -0.3104248127670707,
+    "shape_criterion_met": false,
+    "global_gamma": 0.012511694503294693,
+    "rmse_one_scale": 10698.692066759228,
+    "rmse_zero": 10727.955537181593,
+    "two_percent_criterion_met": false
+  },
+  "archived_unsigned_convention": {
+    "curves_with_at_least_five_points": 171,
+    "rows": 3375,
+    "negative_gas_rows_used": 361,
+    "negative_total_force_rows": 0,
+    "defined_correlations": 163,
+    "positive_correlations": 65,
+    "median_correlation": -0.3104248127670707,
+    "shape_criterion_met": false,
+    "global_gamma": 0.012508492131991936,
+    "rmse_one_scale": 10697.279131982725,
+    "rmse_zero": 10726.53644761805,
+    "two_percent_criterion_met": false
+  },
+  "hull_boundary_test": "no independently specified velocity map"
+}

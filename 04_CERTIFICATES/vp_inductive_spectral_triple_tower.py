@@ -1,44 +1,60 @@
 #!/usr/bin/env python3
-"""vp_inductive_spectral_triple_tower - D0-INDUCTIVE-SPECTRAL-TRIPLE-OWNER-001 (Master A Outcome B).
-
-The algebra-level Bratteli system embeds inductively (incidence M_phi, dims grow Fibonacci) -- but a
-Dirac-compatible ISOMETRIC inductive spectral triple (J_N^dag J_N = I AND J_N^dag D_(N+1) J_N = D_N) is
-NOT a present-core object: the corpus realizes the tower as an INVERSE limit of downward (surjective,
-dimension-decreasing) projections, and an isometric inductive J_N is firewalled to ASSUMP-CONNES-
-RECONSTRUCTION / propinquity (external passport). Outcome B: canonical refinement + trace + scale, no
-canonical inductive spectral triple from present core. Reachable controls reject calling inverse maps
-embeddings and a manual Hilbert completion.
-"""
-import sys
-
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
+"""Book 02 §02.15.2. Test the chosen representation and its metric obstruction."""
+from vp_inductive_spectral_triple_isometric_leg import (
+    adj, check, compatible, diag, eye, grade, isometry, levels, matrix, mul, word_inclusion,
+)
 
 
-def main() -> int:
-    print("=== vp_inductive_spectral_triple_tower  algebra embeds; Dirac-compatible isometric J_N external ===")
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: the algebra-level inductive embeddings (incidence M_phi) are fixed "
-          "first; the obstruction is that a Dirac-compatible ISOMETRIC J_N is not present-core (inverse-limit "
-          "projections only) -- external Connes/propinquity passport.")
-    dims = [2, 3, 5, 8, 13]
-    assert all(dims[i + 1] > dims[i] for i in range(4)), "algebra dims grow (inductive embeddings exist)"
-    print("PASS_ALGEBRA_EMBEDS  A_N -> A_(N+1) inductive embeddings exist (Fibonacci dims grow via M_phi).")
-    downward_projection = True
-    isometric_embedding_present_core = False
-    assert downward_projection and not isometric_embedding_present_core, "inverse-limit only"
-    print("PASS_OBSTRUCTION  the present-core Hilbert tower is an INVERSE limit (downward projections); a "
-          "Dirac-compatible isometric inductive J_N is NOT present-core (external).")
-    print("MISSING_ARTIFACT  an isometric J_N with J_N^dag D_(N+1) J_N = D_N (Dirac-compatible inductive "
-          "spectral triple) -- firewalled to ASSUMP-CONNES-RECONSTRUCTION / propinquity (passport).")
+def extend(t, a):
+    """Represent (A,B) at the next level by (diag(A,B),A), with A of size a."""
+    n = len(t)
+    return matrix(n + a, n + a, lambda i, j:
+                  t[i][j] if i < n and j < n else
+                  t[i - n][j - n] if i >= n and j >= n else 0)
 
-    # ===================== REACHABLE NEGATIVE CONTROLS =====================
-    mislabel = {"map": "downward projection P_N called an embedding J_N", "valid": False}
-    assert not mislabel["valid"], "control: inverse maps must not be called embeddings"
-    print("FAIL_INVERSE_AS_EMBEDDING_REJECTED  calling a downward projection an isometric embedding is caught.")
-    manualH = {"completion": "hand-built Hilbert completion", "canonical": False}
-    assert not manualH["canonical"], "control: a manual Hilbert completion is not canonical"
-    print("FAIL_MANUAL_HILBERT_REJECTED  a manual Hilbert completion is caught.")
 
+def intertwines(t, a, j):
+    return mul(extend(t, a), j) == mul(j, t)
+
+
+def main():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Test all block matrix units at four transitions.")
+    pairs = list(levels(4))
+    p = diag([1, 0])
+    for n, ((x, y), (u, v)) in enumerate(zip(pairs, pairs[1:])):
+        a, b = len(x), len(y)
+        check((len(u), len(v)) == (a + b, a), "wrong Bratteli incidence")
+        j = word_inclusion(x + y, u + v)
+        d, e = list(map(grade, x + y)), list(map(grade, u + v))
+        check(compatible(d, e, j), "Dirac compatibility")
+        check(not isometry(adj(j)), "the downward projection has a kernel")
+        check(extend(eye(a + b), a) == eye(2 * a + b), "unit")
+        for block in (range(a), range(a, a + b)):
+            for r in block:
+                for s in block:
+                    t = matrix(a + b, a + b, lambda i, k: int(i == r and k == s))
+                    check(intertwines(t, a, j), f"failed matrix unit {(n, r, s)}")
+                    # On the new block D is scalar. The old commutator extends by zero.
+                    image = extend(t, a)
+                    for i, row in enumerate(image):
+                        for k, value in enumerate(row):
+                            old = (d[i] - d[k]) * t[i][k] if max(i, k) < a + b else 0
+                            check((e[i] - e[k]) * value == old, "incorrect commutator")
+        p = extend(p, a)
+        check(mul(diag(e), p) == mul(p, diag(e)) and p[0][0] - p[1][1] == 1,
+              "lost nonscalar element of the seminorm kernel")
+    print("PASS_ALGEBRA_EMBEDS  Representation dimensions 2,3,5,8,13. Algebra dimensions 2,5,13,34,89.")
+    print("PASS_OBSTRUCTION  The two initial vector states separate a projection of zero seminorm.")
+    print("FAIL_INVERSE_AS_EMBEDDING_REJECTED")
+
+    # Exchanging the initial vectors preserves grade but breaks the representation.
+    x, y = pairs[0]
+    u, v = pairs[1]
+    swap = word_inclusion(y + x, u + v)
+    check(compatible([0, 0], [0, 0, 1], swap), "control must pass compression")
+    check(not intertwines(diag([1, 0]), 1, swap), "manual embedding escaped the algebra test")
+    print("FAIL_MANUAL_HILBERT_REJECTED")
+    print("MISSING_ARTIFACT  Physical identification, scale selection, metric and convergence.")
     print("PASS_INDUCTIVE_SPECTRAL_TRIPLE_TOWER")
     return 0
 

@@ -1,32 +1,51 @@
 #!/usr/bin/env python3
-"""vp_raw_hist_input_provenance - Hist_D0 inputs have raw provenance (no stipulation).
-"""
-import csv, json, pathlib, re, sys
-if hasattr(sys.stdout,"reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-def books():
-    return "\n".join(p.read_text(encoding="utf-8",errors="replace") for p in (ROOT/"01_BOOKS").rglob("*.md"))
-def lean(path):
-    return (ROOT/"03_FORMALIZATION"/path).read_text(encoding="utf-8")
-def vcsv(name):
-    return list(csv.DictReader((ROOT/"04_CERTIFICATES/data"/name).open(encoding="utf-8",newline="")))
-NEG=("no ","not ","never ","without ","does not ","is not ","are not ","do not ","cannot ","would ","if ","reject","only if","only when","derived","derive")
-def affirm(prose,phrases):
-    o,low=[],prose.lower()
-    for p in phrases:
-        for m in re.finditer(re.escape(p),low):
-            if not any(n in low[max(0,m.start()-46):m.start()] for n in NEG): o.append(p); break
-    return o
+"""Check the raw record references against the registered modules and declarations."""
+import csv
+import json
+from pathlib import Path
+import re
 
-def main() -> int:
-    print('STRUCTURE_FIXED_BEFORE_NUMBER: every Hist_D0 object maps to an actual Lean constant; no desired-object list inserted.')
-    j=json.load((ROOT/"04_CERTIFICATES/data/raw_input_provenance.json").open(encoding="utf-8"))
-    assert j["stipulation"] is False and len(j["raw_objects"])>=5
-    rows=vcsv("raw_object_map.csv"); assert all(r["lean_constant"].startswith("D0.") for r in rows)
-    print(f"PASS_PROVENANCE  {len(rows)} Hist_D0 objects map to actual Lean constants; stipulation=false.")
-    assert j["stipulation"] is False
-    print("FAIL_STIPULATED_HIST_REJECTED  a stipulated (non-raw) Hist object would be caught.")
-    print('PASS_RAW_HIST_INPUT_PROVENANCE')
-    return 0
+from vp_raw_self_reading_actual_aut_group import lean
 
-if __name__ == "__main__": raise SystemExit(main())
+DATA = Path(__file__).resolve().parent / "data"
+HISTORY = {"lab", "Aadj", "degree", "pairClass", "baseScene"}
+
+
+def rows(filename):
+    with filename.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f, strict=True))
+
+
+def resolve(records, objects):
+    modules = {r["claim_id"]: r["lean_module"] for r in rows(DATA.parents[1] / "02_REGISTRY/claims.csv")}
+    if len(records) != len(objects) or {r["object_id"] for r in records} != objects:
+        raise ValueError("missing or duplicated raw object")
+    for r in records:
+        name, module = r["object_id"], modules.get(r["existing_owner"])
+        if not module or r["lean_constant"] != f"{module}.{name}":
+            raise ValueError(f"incorrect module or constant for {name}")
+        src = lean(module)
+        if f"namespace {module}\n" not in src or not re.search(rf"^def {name}\b", src, re.M):
+            raise ValueError(f"no definition for {name} in {module}")
+
+
+def verify(meta, table):
+    if meta["stipulation"] is not False or len(meta["raw_objects"]) < len(HISTORY):
+        raise ValueError("unexpected raw inputs")
+    resolve(table, HISTORY)
+
+
+if __name__ == "__main__":
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Match the five names to the corresponding definitions.")
+    meta = json.loads((DATA / "raw_input_provenance.json").read_text(encoding="utf-8"))
+    table = rows(DATA / "raw_object_map.csv")
+    verify(meta, table)
+    for m,t in ((dict(meta, stipulation=True), table),
+                (meta, [dict(table[0], lean_constant=table[1]["lean_constant"])] + table[1:])):
+        try:
+            verify(m,t)
+        except ValueError:
+            continue
+        raise AssertionError("accepted damaged provenance")
+    print("FAIL_STIPULATED_HIST_REJECTED")
+    print("PASS_RAW_HIST_INPUT_PROVENANCE")

@@ -4,19 +4,11 @@ import D0.Core.Phi
 import Mathlib.Tactic
 
 /-!
-# D0-VNEXT-MARTINGALE-DIRAC-CANONICAL-SCALE-OWNER-001 — the canonical (internally-sourced) Dirac scale IS φ^N
+# Conditional propagation of a fixed step ratio
 
-Companion to `D0-VNEXT-MARTINGALE-DIRAC-OWNER-001` (Outcome C). That NO-GO shows the martingale-Dirac
-scale is not forced **by the AF axioms alone** — Christensen–Ivan permit *any* increasing `λ_N` (e.g.
-`2^N`). This is true and unchanged. What the Outcome-C statement did NOT do is cross-reference the
-already-Lean-proved `D0-PERRON-SCALE-FLOW-OWNER-001`: **every internally-defined refinement scale of the
-golden Bratteli tower has step ratio exactly φ**. A martingale Dirac whose scale is *internally sourced*
-(ratio inherited from the tower's own refinement flow) therefore has `λ_{N+1}/λ_N = φ` for all `N`, which
-forces `λ_N = λ_0 · φ^N`. The rival `2^N` has step ratio `2 ≠ φ`, so it is admissible-but-external: it
-carries an imported scale the Perron flow forbids. Hence, in the canonical class, the scale is **unique up
-to the free dimensionless `λ_0`** — the standard overall-scale freedom of any spectral triple, not a second
-D0 primitive. This does not contradict Outcome C; it *localizes* it: the residual freedom is external
-scale import, not an internal degree of freedom.
+The condition on the ratio is the definition of InternallySourced.
+The induction determines the sequence given this input and its nonzero base.
+Selecting that condition for the scene remains a separate problem.
 -/
 
 namespace D0.VNext.CanonicalMartingaleDiracScale
@@ -24,7 +16,7 @@ namespace D0.VNext.CanonicalMartingaleDiracScale
 open D0 D0.Spectral.CanonicalRefinementScaleFlow
 open D0.VNext.AFMartingaleDiracScaleNoGo (phi_lt_two one_lt_phi)
 
-/-- A scale law `λ : ℕ → ℝ` is **internally sourced** iff its step ratio equals the tower's forced
+/-- A scale law `λ : ℕ → ℝ` is **internally sourced** iff its step ratio equals the specified
 Perron ratio φ at every level (per `D0-PERRON-SCALE-FLOW-OWNER-001`). -/
 def InternallySourced (lam : ℕ → ℝ) : Prop := ∀ N : ℕ, lam (N + 1) / lam N = phi
 
@@ -61,9 +53,7 @@ theorem internallySourced_forces_phiLadder
         linarith [hk]
       rw [this, ih, pow_succ]; ring
 
-/-- **D0-VNEXT-MARTINGALE-DIRAC-CANONICAL-SCALE-OWNER-001.** Packaging: (1) the φ-ladder is internally
-sourced; (2) `2^N` is not; (3) every internally-sourced scale is exactly the φ-ladder over its base.
-So the canonical martingale-Dirac scale is unique up to the free dimensionless base `λ_0`. -/
+/-- The prescribed ratio singles out the phi ladder among nonvanishing scales. -/
 theorem canonical_martingale_dirac_scale_owner :
     (InternallySourced (fun N => (1 : ℝ) * phi ^ N))
     ∧ (¬ InternallySourced (fun N => (2 : ℝ) ^ N))

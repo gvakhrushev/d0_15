@@ -3,58 +3,13 @@ import D0.Dynamics.ToralAutomorphism
 import D0.Synthesis.LefschetzZoneExclusion
 
 /-!
-# The toral composition law for the depth exponent 17 = 5 + 12
+# Toral returns at 5, 12 and 17
 
-**Target context (obligation (i), row `D0-ALPHA-SEAM-FORM-FORCED-001`).** The registered total
-(hypothesis (γ) of `SeamCrossingWeightForced`) is `φ⁻¹⁷ = ξ₅·φ⁻¹²`, graded "owned only as prose".
-Until now the composition's only Lean content was exponent arithmetic (`seventeen_ticks`,
-`pow_add`) and a `native_decide` trace value (`trace_T17`, excluded from the endgame assembly).
-This module upgrades the LEAD — "17 has a toral address" — to a toral composition LAW, with
-clean axioms throughout (no `native_decide`):
-
-1. **Return-defect addresses for BOTH factors.** The real-level defect identity is OWNED:
-   `D0-LUCAS-DEFECT-SIGN-001` (`LucasDefectSign.lucas_defect`, THE) carries
-   `φⁿ − lucasR n = (−1)^{n+1}(φⁿ)⁻¹` with `lucasR n = φⁿ + ψⁿ`. NEW here is the
-   **integer bridge**: `lucas_gold : (lucas n : ℝ) = φⁿ + (1−φ)ⁿ` ties the recursive integer
-   `D0.Dynamics.lucas` to that closed form (LucasDefectSign never identifies `lucasR` with an
-   integer), giving `golden_return_defect : (φ⁻¹)ⁿ = (−1)ⁿ(Lₙ − φⁿ)` over the REGISTRY's own
-   Lucas object, and the numeral instantiations:
-   * `ξ₅ = φ⁻⁵ = φ⁵ − 11` — the seam-factor address (integer level owned at
-     `D0-XI5-TORUS-DEFECT-001`; real level at `D0-LUCAS-DEFECT-SIGN-001`; here the two are
-     joined clean), and
-   * `φ⁻¹² = 322 − φ¹² = L₁₂ − φ¹²` — the numeral-instantiated twelfth-return address for
-     the OPEN transport factor: the same defect shape as the seam factor
-     (`transport_factor_toral_address`; the instantiation and the integer bridge are the new
-     content, not the identity shape).
-2. **The composition as a return law, not exponent arithmetic.** The Lucas composition law
-   `L_{m+n} = L_m·L_n − (−1)ⁿ·L_{m−n}` (`lucas_composition`, proved through the golden closed
-   form, no induction on the identity itself) transports to the toral traces through the owned
-   dictionary `Tr(Tᵏ) = (−1)ᵏLₖ` (`trace_T_pow_clean`): for `n ≤ m`,
-   `Tr(T^{m+n}) = Tr(T^m)·Tr(T^n) − (det T)ⁿ·Tr(T^{m−n})` (`trace_return_composition`).
-   At the depth split `(m,n) = (12,5)`: `Tr(T¹⁷) = Tr(T¹²)·Tr(T⁵) − (det T)⁵·Tr(T⁷)`, i.e.
-   `L₁₇ = L₁₂·L₅ + L₇` (`3571 = 322·11 + 29`): the seventeenth return factors through the
-   fifth and twelfth returns, and the correction `+L₇` is FORCED by the orientation reversal
-   of the odd return (`det T⁵ = −1`, `fifth_return_orientation`). This also re-derives
-   `Tr(T¹⁷) = −3571` cleanly (`trace_T17_clean`), removing the endgame's need for the
-   `ofReduceBool`-carrying `trace_T17`.
-3. **The registered total in toral addresses.** `φ⁻¹⁷ = (φ⁵ − 11)·(322 − φ¹²)`
-   (`registered_total_toral_form`): both factors of (γ)'s form are return defects of the SAME
-   toral automorphism, at the returns 5 and 12, composing to the 17-defect.
-
-**Honest scope (kill-shape guarded).** This module does NOT own (γ). The identification
-"seam depth = contracting-eigenvalue composition at the toral returns 5 and 12" remains the
-open content of `PRIM-SEAM-CROSSING-TICK-IDENTIFICATION`; everything here is unconditional
-mathematics of the toral side only. The return INDEX 12 is not bound to any dim-12 carrier
-(door 1 `dim g_light`, door 2 `|V₁₁|+1`, door 5 commutant — all untouched; binding a return
-index to a carrier dimension via the shared numeral 12 would be exactly the carrier-mismatch
-trap). What changes for the obligation, SCOPED TO THE TORAL (door-2-adjacent) ROUTE: the
-transport factor `φ⁻¹²`, previously located only by the prose word "electroweak", now has an
-owned toral-address FORM, and the composition has an owned toral LAW — on THAT route the
-missing step narrows to identifying the seam transport with the twelfth toral return, a
-sharpened primitive, not a discharged one. Door 1 (`dim g_light`) remains the live rival
-(row `D0-TRANSPORT-FORK-ENDGAME-001` phrasing): a door-1 discharge would own the transport
-factor with no seam-return identification at all — the obligation's missing step over ALL
-routes does not narrow here.
+The two defects are `φ⁻⁵ = φ⁵−11` and `φ⁻¹² = 322−φ¹²`. Their product
+is `φ⁻¹⁷ = φ¹⁷−3571`. The return traces obey a separate composition
+law with the correction `(det T)ⁿ`. At 12 and 5 the correction adds
+`L₇=29` to `L₁₂L₅`. A physical application still needs to identify the
+crossing with a twelfth return. A dimension count supplies no such map.
 -/
 
 namespace D0.Synthesis.ToralCompositionSeventeen
@@ -201,8 +156,6 @@ theorem seventeenth_return_composition :
   norm_num at h
   exact h
 
-/-- Clean re-derivation of the seventeenth trace (replaces the `native_decide` route of
-`TransportForkEndgame.trace_T17` for downstream use): `Tr(T¹⁷) = −L₁₇ = −3571`. -/
 theorem trace_T17_clean : Matrix.trace (T ^ 17) = -3571 := by
   rw [trace_T_pow_clean 17]
   unfold signedLucasTrace

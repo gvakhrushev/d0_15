@@ -37,12 +37,28 @@ def NFermionInt (n : Nat) : Int :=
 def NFermion (n : Nat) : Nat :=
   Int.natAbs (NFermionInt n)
 
+/-- Generic 2×2: `det(A + 1) = det A + tr A + 1`. -/
+theorem toral_det_add_one (A : Matrix (Fin 2) (Fin 2) ℤ) :
+    Matrix.det (A + 1) = Matrix.det A + Matrix.trace A + 1 := by
+  rw [Matrix.det_fin_two, Matrix.det_fin_two, Matrix.trace_fin_two]
+  simp only [Matrix.add_apply, Matrix.one_apply]
+  norm_num
+  ring
+
+/-- Signed anti-periodic determinant for every level. -/
+theorem antiperiodic_formula (n : ℕ) :
+    NFermionInt n = 1 + signedLucasTrace n + (-1) ^ n := by
+  unfold NFermionInt
+  rw [toral_det_add_one, det_T_pow, trace_T_pow_eq_signed_lucas]
+  ring
+
 theorem lefschetz_spectrum_unfolds_scene :
     NFermion 3 = 4 /\
     NFermion 4 = 9 /\
     NFermion 5 = 11 /\
     NFermion 3 + NFermion 4 = 13 /\
     NFermion 6 = 20 := by
-  native_decide
+  simp only [NFermion, antiperiodic_formula]
+  decide
 
 end D0.Dynamics

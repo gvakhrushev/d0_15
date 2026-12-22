@@ -40,6 +40,9 @@ theorem Name.θ₁ : True := by trivial
                 "theorem Name.θ₁ : True := by trivial\nend D0\n",
                 encoding="utf-8",
             )
+            (lean_dir / "Elsewhere.lean").write_text(
+                "theorem missing : True := by trivial\n", encoding="utf-8"
+            )
             registry = root / "02_REGISTRY"
             registry.mkdir()
             with (registry / "claims.csv").open("w", newline="", encoding="utf-8") as out:
@@ -58,8 +61,10 @@ theorem Name.θ₁ : True := by trivial
                     "lean_theorem": "ignored",
                 })
             missing, checked = audit.find_unresolved(root)
-            self.assertEqual(checked, 3)
-            self.assertEqual(missing, {("D0-EXAMPLE-001", "missing")})
+            self.assertEqual(checked, 4)
+            self.assertEqual(missing, {
+                ("D0-EXAMPLE-001", "missing"), ("D0-NO-MODULE-001", "ignored"),
+            })
 
 
 if __name__ == "__main__":

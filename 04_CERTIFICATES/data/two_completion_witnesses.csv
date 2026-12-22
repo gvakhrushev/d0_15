@@ -1,6 +1,6 @@
-frontier,owner,item1_class,item2_two_completions,item3_observable_separates,item4_preserves_owners,item5_kind,classification
-E1,D0-POSTCORE-REPRESENTATION-EXTENSION-NOGO-001,yes,yes (nc 8 vs 12),yes (nc 8 vs 12),yes,exhaustion,CLASS-SCOPED-NOGO
-E2,D0-POSTCORE-HISTORY-REFINEMENT-MAXIMALITY-NOGO-001,yes,yes (15708 vs 14990),yes (15708 vs 14990),yes,none,TWO-COMPLETION-WITNESS-ONLY
-E3,D0-POSTCORE-PHASON-EXTENSION-MAXIMALITY-NOGO-001,yes,yes (w_A vs w_B; phi-1 vs 1),yes (w_A vs w_B; phi-1 vs 1),yes,universal-property,CLASS-SCOPED-NOGO
-E4,D0-POSTCORE-LEPTON-SELECTOR-MAXIMALITY-NOGO-001,yes,yes (2 orbits < 3 gen),yes (2 orbits < 3 gen),yes,none,TWO-COMPLETION-WITNESS-ONLY
-E5,D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001,yes,yes (1/(3logphi) vs mu2),yes (1/(3logphi) vs mu2),yes,none,CLASS-SCOPED-NOGO
+frontier,owner,scope,alternatives,observable,preserved,method,classification
+E1,D0-POSTCORE-REPRESENTATION-EXTENSION-NOGO-001,Diagonal sign involutions in the degree frame,Scalar and mixed sign,12 or 8 even dimensions,Rank three and degree commutation,exhaustion,CLASS-SCOPED-NOGO
+E2,D0-POSTCORE-HISTORY-REFINEMENT-MAXIMALITY-NOGO-001,Length-two histories on directed edges,Allow or forbid immediate returns,15708 or 14990 histories,Same 718 directed edges,two examples,TWO-COMPLETION-WITNESS-ONLY
+E3,D0-POSTCORE-PHASON-EXTENSION-MAXIMALITY-NOGO-001,Two assignments of the two fixed roots and two stated internal clocks,Exchange roles and choose one of two normalizations,Reciprocal ratios and ticks phi-1 or 1,Root product 359/160,exhaustion,CLASS-SCOPED-NOGO
+E4,D0-POSTCORE-LEPTON-SELECTOR-MAXIMALITY-NOGO-001,Labelled seven-point cover,Permutations A and B,Image of index 3,Order 12 and determinant polynomial,two examples,TWO-COMPLETION-WITNESS-ONLY
+E5,D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001,Unit normalization of the weighted critical sequence,One fixed sequence compared to a target,Limit below one versus 12288/5,Unit coefficient and ordinary logarithmic average,limit exclusion,CLASS-SCOPED-NOGO

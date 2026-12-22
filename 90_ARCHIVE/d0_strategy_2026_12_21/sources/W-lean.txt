@@ -1,0 +1,23 @@
+W / D0GRExecution.lean / фрагменты рабочего текста на 21.12.2026
+SHA-256 целого файла при подготовке архива  a3d945294cfbb55125817122e121e0e250c768840d5a718b8031f177dc20d2c6
+
+===== W  L1519–L1537 =====
+theorem tower_no_hidden (I O : ℕ → Type) [∀ n, Fintype (I n)]
+    [∀ n, DecidableEq (I n)] [∀ n, Fintype (O n)]
+    (H : ∀ n, Matrix (O n) (I n) ℝ)
+    (J T : ∀ n, Matrix (I (n+1)) (I n) ℝ)
+    (L : ∀ n, Matrix (O (n+1)) (O n) ℝ)
+    (D : ∀ n, Matrix (I (n+1)) (I (n+1)) ℝ)
+    (R : ∀ n, Matrix (O (n+1)) (O (n+1)) ℝ)
+    (root : H 0 = 0)
+    (full : ∀ n, J n * (J n)ᴴ + T n * (T n)ᴴ = 1)
+    (born : ∀ n, D n * J n = T n)
+    (natural : ∀ n, H (n+1) * J n = L n * H n)
+    (registered : ∀ n, H (n+1) * D n = R n * H (n+1)) :
+    ∀ n, H n = 0 := by
+  intro n
+  induction n with
+  | zero => exact root
+  | succ n ih =>
+    exact retained_column (H (n+1)) (J n) (T n) (D n) (R n)
+      (full n) (born n) (by rw [natural, ih, Matrix.mul_zero]) (registered n)

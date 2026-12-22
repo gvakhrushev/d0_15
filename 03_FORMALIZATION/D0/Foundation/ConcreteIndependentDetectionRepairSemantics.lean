@@ -4,38 +4,14 @@ import D0.Geometry.TorusShellAttachment
 import D0.Synthesis.SceneAnisotropyCapacityWeld
 
 /-!
-# Concrete independent-detection repair semantics and physical scene representation
+# D0-CONCRETE-INDEPENDENT-DETECTION-REPAIR-SEMANTICS-001 — support size
 
-This module removes the last modelling premise left by
-`IndependentDetectionRepairGrammar`: that a repair's observational datum is its order-arity over
-the two independent detector loops.
-
-The concrete D0 comparison carrier is binary, and its catalogue is already two-sided:
-
-`InputSide → Current → Bool`.
-
-Therefore a comparison has a *history-support* consisting of the argument positions (`left`,
-`right`) at which changing history while holding current data fixed can change the result. This is
-an actual extensional predicate on the concrete `Observation` comparison function, not a declared
-kind. The observational arity is the cardinality of that support.
-
-Because `InputSide` has exactly two elements, every concrete comparison has arity `0`, `1`, or `2`.
-All three arities are realised:
-
-* membership comparison — support `∅`, arity `0`;
-* left-history read — support `{left}`, arity `1`;
-* history equality — support `{left,right}`, arity `2`.
-
-Quotienting *all concrete comparisons* by equality of this computed arity gives a quotient
-equivalent to `RepairArity 2`, hence to the structural `RepairObservationQuotient`. This is the
-physical repair-grammar completeness theorem: the former "repair datum = order-arity" premise is
-now a theorem of the concrete two-sided independent-detection model.
-
-The same arity equivalence is then composed with the already-owned radial-order equivalence
-`Shell3 ≃ TorusShell`, yielding a concrete faithful representation of repair classes in the in-repo
-physical shell scene. The mapping is structural: arity `0/1/2` maps to inner/core/outer radial
-position. No zone-size selector is claimed; the existing `TorusShell.zoneSize` labels remain owned
-by their separate frozen attachment.
+Vary one history at fixed current readings. This determines whether
+the comparison uses that side. The equivalence relation here identifies
+comparisons by the number of used sides. For two histories all three
+sizes occur. The two singleton supports are distinct before relabelling
+(`IndependentDetectionSideSymmetryBoundary`). The shell assignment uses
+the supplied order and zone table. See `ConcreteRepairForcingCanonicity`.
 -/
 
 namespace D0.Foundation.ConcreteIndependentDetectionRepairSemantics
@@ -294,7 +270,7 @@ theorem carried_repair_zone_sizes :
     simp [repairClassZoneSize, repairQuotientEquivTorusShell,
       quotientEquivRepairArity, repairQuotientEquivDatumKind,
       repairArityEquivDatumKind, repairArityEquivTorusShell,
-      repairClass, repairClassKind, kindToArity, arityToKind,
+      repairClass, repairClassKind, kindToArity,
       kindOf, discComparison, discOneLoop, discOrderMemory,
       torusShellEquivShell3, TorusShell.ofShell3, TorusShell.zoneSize]
 
