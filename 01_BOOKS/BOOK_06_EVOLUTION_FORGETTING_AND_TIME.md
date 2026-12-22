@@ -216,7 +216,7 @@ A projector gives an orthogonal direct sum
 \mathcal H_{total}=\mathcal H_{active}\oplus\mathcal H_{archive}.
 ```
 
-The active part carries the next readout. The complement can include unresolved address data or phase information. In the [two-list calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии), a common contact admits only matching addresses. Two different addresses must wait for the full release. Changing that deadline changes the physical test, even when the final list stays identical.
+The active part carries the next readout. The complement can include unresolved addresses or phases. In the [two-list calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения), a joint contact accepts matching addresses. If a bit changes, the two holders need separate access at the turnaround to see it before the inverse pass. With $l$ steps each way there are $2l-4$ adjacent pairs of joint contacts. At $l=2$ the final record still returns, yet this part of the response vanishes.
 
 With $K(u)=e^{-uL}$ a projected vector takes the form
 
@@ -1727,13 +1727,13 @@ spacing $\log\varphi$ would require measured values, a fixed extraction procedur
 
 The [full argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) uses results from this book at three distinct points.
 
-1. Specify which later comparisons must still distinguish the order of operations, an old name or a returned record. The separating
-  intervention of §06.6.B identifies a possible test. Whether the physical preparation admits and requires it is the first question.
-2. For each proposed replacement retain the same initial state and
-  task. Count the actual internal and boundary steps. For instance
-  $BD^k C$ uses $k$ internal operations and two couplings. One must price that whole history on the appropriate clock in Book 03.
-3. At refinement, compare the full physical variations including the internal equations and boundary
-  terms. An equality of quadratic forms on a single cyclic projection cannot identify all of these quantities.
+1. Identify what a later observer can vary (§06.6.B). In the [first check](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), the sender commits the bit before the last letter of the request arrives.
+  Read the unit increment before the reverse pass. Waiting for the full request lets the receiver reconstruct the answer by a different route.
+2. [Ask for a receipt by number](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи). Count only the announced birth notices, disclosure and final handover.
+   On the branch that always waits, the first receipt is the disclosure. The second request can then fall due at the handover.
+   The clock still charges every step. For example, $BD^k C$ uses $k$ internal operations and two couplings. Reading all replies only at the end changes this test.
+3. On refinement, include the internal equations, the old handovers and all boundary terms.
+   Equality of quadratic forms on a single cyclic projection cannot identify the full response.
 
 The observer may change which tests are available while the medium continues to evolve. The distinction
 at the end of this book is essential when using either a monotone archive amount or a purified readout.

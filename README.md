@@ -22,41 +22,39 @@ and observations and distinguishes the outcomes. An application must supply
 that interpretation.
 
 An [exact nonlinear solution with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-is available for specified equations. The [new proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
-starts from the duty to keep an earlier verdict verifiable after a loss.
-Its conclusion for two scalar fields is conditional.
+is available for specified equations. The [proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
+starts with a verdict that must stay verifiable after a loss. It recovers
+the local equations with two scalar fields conditional on how that record is read and paid for.
 
-### Two open questions on one record
+### From one early answer to the full cost
 
-**Which full response does D0 force?** Derive the physical access and cost
-of the same execution, or prove equivalence of its normalized first variations.
-**Why does the realized history obey the equations?** Derive which changes
-are admissible and why the full residual vanishes along refinement.
+**What does the first reader see?** Did a mark rise by one without
+wrapping around? The sender commits a bit before the last letter arrives.
+A receiver with just that bit has to answer before the return. Only at the
+last mark is the answer always no. This bounds the change in the number
+of matching bits. The proposed application awaits independent review.
 
-Start with the [research ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
-and `python3 -B tools/gr_assembly.py firewall`. The ledger links the counterexamples
-and the decision to make before repeating a calculation. The command shows
-both the author's remaining premises and the assembly's review of the physical
-law. An empty list of premises can coexist with an open obligation.
+**What fixes the full cost?** [Two numbered requests](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи)
+use the same delivered names to compare charges. For a contraction the
+first common charge remains unknown. The calculation retains its effect
+on both terms of the action and bounds it after normalization. See the
+[research ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
+and run `python3 -B tools/gr_assembly.py firewall` for independent review status.
 
-Use these three checks to test the proposed answer.
-
-1. **Can the verdict survive without the correction?** Keep the same holders,
-   signatures and deadlines. Two of nine questions change when the old name
-   changes. [Lean checks the determinant identity](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L850-L860).
-   At the turnaround, a changed answer makes initially identical lists differ.
-   Can the second holder read the corrected bit before the inverse erases it?
-   [Check the count of adjacent contacts](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
-   for the schedule that delivers the bit in time.
-2. **Can the cost be changed without detection?** Compare every record with
-   the already completed branch, including all delayed and rejected requests.
-   Establish the absolute cost of that branch before using the unitary identity.
-   [Work and information](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176)
-   must induce the [full price](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения)
-   on the same clock.
-3. **Can an independent change cancel the field response?** Check all 74
-   equations before eliminating the 32 internal ones. The [physical lift](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление)
-   must recover every remaining direction as the same record grows.
+1. **Check the bit.** Two of nine questions require correction when the old
+   name changes. [Lean checks the identity](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L1282-L1292).
+   Read the bit before reversal. Opening that contact leaves `2l−4` adjacent
+   pairs. At `l=2` the price no longer detects the field.
+2. **Check the price.** Move a charge through a waiting address. All
+   [receipts by number](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5121-L5268) can still agree.
+   [The paid final exchange](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2986-L2997)
+   detects the change if the complete transfer is a contraction.
+   Count every setting and failure in the [full price](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения).
+3. **Check both limits.** [Two marks](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
+   bound each of the 74 responses before 32 internal equations are solved.
+   Regular solutions in scope pass the test on refinement. A
+   [residual of 3/16](02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md)
+   survives continuous changes of exact names and fails the refined test.
 
 A minimum over ways of implementing a task does not give a minimum over
 physical fields. In [ProspectiveExecution](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157)
@@ -64,7 +62,7 @@ optimality is an input. The original [raw response problem](02_REGISTRY/gr_assem
 has its own acceptance conditions. `GR_closed=false`.
 
 [Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
- · [Proposed price and retained premise](02_REGISTRY/gr_assembly/VIEW.md#proposals-awaiting-independent-review)
+ · [Physical assumptions awaiting review](02_REGISTRY/gr_assembly/VIEW.md#proposals-awaiting-independent-review)
  · [Physical binding and field tests](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
  · [Order and field response](90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md)
  · [Six independent residuals](90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#lapse)

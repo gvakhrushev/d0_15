@@ -11,7 +11,7 @@ eigenvalues. A comparison of two records can still detect a change of orientatio
 3. Vary every independent field with its boundary conditions (§03.8). Test the physical source after transport and refinement in
   [the joint argument, §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
 
-In [one proposed physical realization](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи), a branch already answered is still due at every handoff. It gives an absolute reference. Conditioning on the longer branch alone hides a common surcharge. The proposed application to gravity awaits review.
+In [one proposed clock](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи) a holder has already answered and must still pass on that answer. Conditioning on the other branch hides a common charge. [Two requests by number](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи) determine the later charges under a contraction assumption. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) tests the resulting price.
 
 **Standard-language guide.** A scene is a finite complex, a tick a step of evolution and the archive the complement of the retained space. A projection,
 a partial trace and a measurement give different maps. Specify the map at each
@@ -233,7 +233,7 @@ For a unitary step $U_N$, orthogonal projector $P_N$ and $Q_N=I-P_N$, define $F_
 
 If $|z|\rho(F_N)<1$, expand $S_{\rm fb}=\sum_{m\ge1}z^m\operatorname{Tr}(F_N^m)/m$. Away from this disk the inverse still exists wherever the determinant is nonzero. To recover a history sum, derive the cyclic trace weights and multiplicities. For pressure specify the ensemble and volume variable.
 
-Book 06 §06.8.S (`D0-STATIC-TO-DYNAMICS-OWNER-001`) separates a delay index from elapsed time. For a unitary tick $U$ on a complete record, write $L=Q_N U P_N$. Then $LL^\dagger=Q_N-(Q_N U Q_N)(Q_N U Q_N)^\dagger$. [Lean proof](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L545-L557). The nonzero eigenvalues of $LL^\dagger$ and $F_N=L^\dagger L$ coincide. Thus the delayed transfer fixes the feedback determinant even when the final delivery is not unique. The heat term still needs its own calculation.
+Book 06 §06.8.S (`D0-STATIC-TO-DYNAMICS-OWNER-001`) separates a delay index from elapsed time. For a unitary tick $U$ on a complete record, write $L=Q_N U P_N$. Then $LL^\dagger=Q_N-(Q_N U Q_N)(Q_N U Q_N)^\dagger$. [Lean proof](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L667-L679). The nonzero eigenvalues of $LL^\dagger$ and $F_N=L^\dagger L$ coincide. Thus the delayed transfer fixes the feedback determinant even when the final delivery is not unique. The heat term still needs its own calculation.
 
 **Constrained Hamiltonian comparison.** `D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001` checks dimensions $3+3-3=3$, a mirror involution and $J_{\rm symp}^2=-I$. The auxiliary triple differs from the 30-dimensional archive. An embedding of the actual flow would also have to preserve the constraint.
 
@@ -1143,8 +1143,8 @@ With $\beta>0$, finite self-adjoint $\Delta_N(V)$ and the determinant domain of 
 ```
 Here $\beta^{-1}$ multiplies only the heat term. At fixed $\beta,z$ stationarity requires
 $0=-\operatorname{Tr}(e^{-\beta\Delta_N}\delta\Delta_N)/\operatorname{Tr}(e^{-\beta\Delta_N})+\operatorname{Tr}(\Pi_{\rm fb}\delta F_N)$
-on every allowed variation. Cyclicity gives the first derivative even for noncommuting variations. A rank
-step $V_N=\operatorname{rank}P_N$ uses $A_{N+1}-A_N$ per level, per unit rank only when $V_{N+1}-V_N=1$.
+on every allowed smooth variation, by cyclicity even for noncommuting changes. For $V_N=\operatorname{rank}P_N$, the step $A_{N+1}-A_N$ is per unit rank only if $V_{N+1}-V_N=1$.
+An ordinary derivative can vanish along every continuous path of exact names while a [finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). The [first reading](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) bounds the change in the count. The [proposed price calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи) retains the first common amplitude $\gamma$. It changes the heat term and one feedback eigenvalue, from $1$ to $p+p^2\gamma^2$.
 
 ## 03.26 Golden tick gate
 
@@ -1243,8 +1243,8 @@ uses the gate, the full action and one retained comparison. Three questions dete
    The operation must carry the old names and address and reconcile both references in both orientations, or give an equivalent complete source.
 2. Does the work and information balance of §03.3.0a
    give the action of §03.25 on the same clock?
-   Include preparation, failures, records, controls and the final comparison.
-   Bound the derivative of the entire remainder.
+   Include preparation, failed requests, controls and the final exchange.
+   Check the response to the first charge even when no receipt can measure it in isolation.
 3. Which variations are independent on that execution?
    Carry the internal equations and boundary data through the physical map.
    Estimate the error after division by the actual nonzero gain in the required norm.

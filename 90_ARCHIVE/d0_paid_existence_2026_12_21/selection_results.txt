@@ -1,13 +1,22 @@
-D0 #461. Finite requests and conditional stationarity, independent of a global minimum.
-Source #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd. Prior #461 e515e6bca8e706494f6aa50f19743e6481a69a6b.
+D0 #461. The old signature on one full transfer and the normalization ambiguity.
+Source #334 23886b1b47c1e0538ec447f7ddd5b29169397805. Prior #461 0aaf3f6d447824104e19ce9ac1054f03abccf19c.
+Sections 1-9 use #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd via clock334.py.
+Section 10 was originally tested on 0322296df75c39b3622667044f9c62dcd2494076.
+Sections 10 and 11 replay on the current #334 owner specified above.
+Comparison #458 section 17 e3aa450bfa9806d01533e4a3f27aa3b660732eb3, blob e4f98118a89a4a88e8e48a6f16dde48ad905d571.
+Comparison #458 section 18 6212944a4a6904f8bda7bbaf858f000541338376, blob 766146eafd912637e71af335d8ebd2b77718f25f.
 Git blobs
-  D0_GR_CLOSURE_CONTRACT_RU.md da1dc59d4221552469a2b16d84fcfbc7008c0df6
-  check_gr_execution.py 7c141ee6de3a9291862a58d3b21a8e6425cea981
+  D0_GR_CLOSURE_CONTRACT_RU.md e2ba52a122639c81c304fce630fc096eb77d1dc5
+  check_gr_execution.py 8209e6e0ba0eccfcd62660ee655849473f77fb7c
+  D0GRExecution.lean a7dfd365033868f9e562a47b9aa6ffb25c9a7c37
+  BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md b034cb372a8871087e7a9d7f106811fb6e6ba753
   lean-toolchain af9e5d339aeb37e4e6ba2603fb873e637678e304
   lake-manifest.json 4f78983abd890ef48912c16091957084095ab1d2
+  clock334.py 439d80656b48e428737737cba27b8c72cc5e5437
+  clock_a1242e63.py 7c141ee6de3a9291862a58d3b21a8e6425cea981
   d0_price_relations_check.py 5658abecbdf2ad93083fbba518caf2ee0ade8887
   check_paid_existence.py 361fbaf109fdece8e575e3b8637c3d5e864d38ff
-  check_paid_trace.py a261ece5a3e26ecc83c2dd9209a48e7c838a6d81
+  check_paid_trace.py 4ea505fc5f8402b79668f0a15ffb3d5ede44483a
   check_physical_necessity.py e6dad222d7f18de7b21c3c453bdae20296b6d555
   check_reproduction.py 7e91f732c023a709a6e53d4a62f604d662e934e9
   check_work_order.py 5710c6a883f1942cb41dc5a34f252eaddd286029
@@ -15,11 +24,17 @@ Git blobs
   NECESSITY_RU.md 2c7ddbe596a2259aa10e853856df9f169ccb8d7e
   WORK_ORDER_RU.md 3328f1ab332cab5f33d5fe229c81c34237f03ad0
   CLOSURE_RU.md 83f2753811d73968a3ddf9e1608013c88d700451
-  check_selection.py 42e8778f53ce6e31252c78d7602d5a7bdf3abbdd
-  Selection.lean 0ab54704dba11c2e5807ea32882cac2b5fdcb898
-  SELECTION_RU.md 261dd4690219b8e625716a7f4912c4616b56e13b
+  check_selection.py bd771dc4dd9d882681ebbd39697f1deeef3a8dc3
+  Selection.lean 447936ca482d43acb05410180aa0e5ec2a7cb07b
+  SELECTION_RU.md ae969979fcbe4c9c39d437116d2ec445fd239f29
+  README.md 1cb37fa6eb541632b2a6c3d155bb2f9f6ec4df01
+  Receipt.lean 17dc555bf2bc3ac1f28044cbf04651c371af700a
 
-python3 -B -W error -u 90_ARCHIVE/d0_paid_existence_2026_12_21/check_selection.py
+The system Accelerate build reports a RuntimeWarning in complete_birth.
+Used NumPy 2.0.2 with scipy-openblas and SciPy 1.13.1 as in REPRODUCTION_RU.md.
+Warnings are fatal throughout. From the repository root with that PYTHONPATH
+p=90_ARCHIVE/d0_paid_existence_2026_12_21
+python3 -B -W error -u "$p/check_selection.py"
 Python 3.9.6 NumPy 2.0.2
 Matched open weights, different closed counts: 6320 6328
 Sixth-difference separation: raw radius 128, shift 1024
@@ -27,16 +42,146 @@ Issued mass on nine centres 5/6 distinct alternatives 18
 Conditional survival bound after 128 releases 0.078103575
 Golden prefix tests: 2p > 1 > 2p^2, each signed draw has mass >= 1/(4m).
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+case,goal,shared,one,two,four
+0,1,1,1,1,1
+1/4,0,1,0,0,0
+1/16,0,1,1,0,0
+1/32,0,1,1,1,0
+1/64,0,1,1,1,1
+Two independent runs, 4 of 6 overlapping inputs, n=8, response gap
+flat 1 pairs 57600 shared reconstruction 1
+curved 1 pairs 57600 shared reconstruction 1
+affine 5/9 pairs 57600 shared reconstruction 1
+lapse 7/9 pairs 57600 shared reconstruction 1
+Two extremal orientations, m=floor(sqrt(n)), spread in reference units
+n, m, curved e11, lapse e11, affine y, flat y
+8 2 0.0263151686 2.66666714 4 0
+16 4 0.0134794607 5.33333339 8 0
+32 5 0.00418651791 6.66666667 10 0
+64 8 0.00167658213 10.6666667 16 0
+Affine and flat controls on m=n^2 different y addresses at time zero
+n, m, affine gap, n*gap, flat gap, shared reconstruction
+8 64 0.0703860922 0.5630887374 1 1
+16 256 0.0352446355 0.5639141678 1 1
+32 1024 0.0176287724 0.5641207170 1 1
+64 4096 0.0088151932 0.5641723661 1 1
+Four simultaneous 74-input changes evaluated by the original counter.
 n, d, maximum gain / reference on the curved solution and on the lapse, winning rows
 8 2 0.200940593 1.33333102862 [(5, -1)]
 16 4 0.203526344 2.66666653752 [(5, -1)]
 32 5 0.128080807 3.33333333178 [(5, -1)]
 64 8 0.102790803 5.33333333341 [(5, -1)]
 1184 signed jumps and 4 saddle comparisons on original integer counts.
-Conditional selection law only. GR_closed=false.
+Conditional results. No M1 requirement of anonymous readout. GR_closed=false.
+Saved first receipt vs final reread, late mass, fees detected: 0.14589803375 25 0 minimum ordinal excess 0.0612510980682
+Renewal, turn, states, steps, active starts, stops: 0 61465 26 41242 45337
+Reselection conceals all 26 single fees in both prior tables. Undetected by cut 0 / cut 1 alone: [[0], [1]]
+Last fee: conditional rows unchanged, affected modes, archive change, lower bound 4095 0.049225814205 0.0492257851889
+Same order, full price gap greater than 0.003771239
+Saved first receipt vs final reread, late mass, fees detected: 0.14589803375 25 0 minimum ordinal excess 0.0612510980682
+Renewal, turn, states, steps, active starts, stops: 1 61465 26 41242 45337
+Reselection conceals all 26 single fees in both prior tables. Undetected by cut 0 / cut 1 alone: [[0], [1]]
+Last fee: conditional rows unchanged, affected modes, archive change, lower bound 4095 0.049225814205 0.0492257851889
+Same order, full price gap greater than 0.003771239
+Two paid orders at fixed fee, total price differences: [0.00012589 0.00012589]
+old unit, permutations, feasible chart pairs, signed price 1658880 50 checked
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+one ordered group, n, centre, threshold, maximum, missed rows 64 affine 0.140625 2 [66]
+one ordered group, n, centre, threshold, maximum, missed rows 64 sourced 0.140625 1 []
+one ordered group, n, centre, threshold, maximum, missed rows 64 removed 0.140625 2 [1, 5]
+one ordered group, n, centre, threshold, maximum, missed rows 256 affine 0.0703125 3 [66]
+one ordered group, n, centre, threshold, maximum, missed rows 256 sourced 0.0703125 1 []
+one ordered group, n, centre, threshold, maximum, missed rows 256 removed 0.0703125 3 [1, 5]
+One link component within rounding, all 148 admitted. Old nonzero signed counts / gain: {31: (Fraction(-1, 33554432), Fraction(1, 33554432)), 38: (Fraction(-1, 33554432), Fraction(1, 33554432))}
+Sharp gain test, n, site, row 66 * sqrt(n), threshold * sqrt(n): 64 -2 50529027/67108864 9/8
+Sharp gain test, n, site, row 66 * sqrt(n), threshold * sqrt(n): 64 0 3/4 9/8
+Sharp gain test, n, site, row 66 * sqrt(n), threshold * sqrt(n): 64 2 50135805/67108864 9/8
+Sharp gain test, n, site, row 66 * sqrt(n), threshold * sqrt(n): 256 -8 403441155/536870912 9/8
+Sharp gain test, n, site, row 66 * sqrt(n), threshold * sqrt(n): 256 0 3/4 9/8
+Sharp gain test, n, site, row 66 * sqrt(n), threshold * sqrt(n): 256 8 401868285/536870912 9/8
+Fixed fee per address bit: 16*(5/8)^6 = 15625/16384 < 1
+full chronological projection and double-swap defect 460315 0.6180339887498948 0.6180339887498948
+ordered calls, hidden cross term, archive difference 14 (1, 9) 1 [9, 14] 257 0.034441853748633046 -7.429361162124282e-06
+Full exchange, leaves, raw A ratios (per exchange, shifted BB): 257 0.38196601125 0.38196601125
+B-only excess, A share. Compensator for a fixed raw answer: 0.809016994375 0.14589803375
+ordered calls, hidden cross term, archive difference 28 (3, 19) 12 [23, 28] 65537 0.034441853748633074 -7.429361162714088e-06
+Full exchange, leaves, raw A ratios (per exchange, shifted BB): 65537 0.14589803375 0.38196601125
+B-only excess, A share. Compensator for a fixed raw answer: 0.809016994375 0.38196601125
 
-Lean 4.30.0, existing mathlib build. From 03_FORMALIZATION
+Additional exact checks with the same integer counter and dependencies
+cd "$p"
+python3 -B -W error -u - <<'PY'
+from check_selection import *
+markers=c.literal_retention()
+for n in (8,16,32,64):
+    b=96*n**40
+    v,w=[joint_count(n,'affine',markers,[item]) for item in [(66,-1),(70,1)]]
+    assert v==w+b==b
+    for m in (1,2,4,8,16,32):
+        for z in range(-m,m+1,2):
+            tags=set()
+            for j in range(m+1):
+                x=(2*j-m)*b
+                tag=(x-z*b)//b
+                t=z*b+(tag+1)*b
+                assert x<t<=x+b
+                tags.add(tag)
+            assert len(tags)==m+1
+    print(n,"delta66/b",v//b,"delta70/b",w//b,"equal tagged totals",v==w+b,"correction sizes", [m+1 for m in (1,2,4,8,16,32)])
+PY
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+8 delta66/b 1 delta70/b 0 equal tagged totals True correction sizes [2, 3, 5, 9, 17, 33]
+16 delta66/b 1 delta70/b 0 equal tagged totals True correction sizes [2, 3, 5, 9, 17, 33]
+32 delta66/b 1 delta70/b 0 equal tagged totals True correction sizes [2, 3, 5, 9, 17, 33]
+64 delta66/b 1 delta70/b 0 equal tagged totals True correction sizes [2, 3, 5, 9, 17, 33]
+
+Redundancy control using #463 cbb8eafb9dbe5351b196df8eac965534a7ace9db
+  tools/check_criteria.py 7a5d599f4028e71cb4543ea87c1d630d24c6b583
+For the CSV above, run audit on the header and four rows, then all five.
+The first result detects removable checks. The second finds a false positive.
+{"scope": "supplied cases only", "cases": 4, "rejected_valid": {}, "admitted_invalid": [], "ok": false, "removable_individually": ["shared", "one", "two"], "keep": ["four"], "loss_if_removed": {"four": "1/4"}}
+{"scope": "supplied cases only", "cases": 5, "rejected_valid": {}, "admitted_invalid": ["1/64"], "ok": false}
+
+Apply the same checker to the d0-criteria block in section 10.5.
+case,goal,cut0,cut1
+unit,1,1,1
+fee0,0,1,0
+fee1,0,0,1
+later,0,0,0
+{"scope": "supplied cases only", "cases": 4, "rejected_valid": {}, "admitted_invalid": [], "ok": true, "removable_individually": [], "keep": ["cut0", "cut1"], "loss_if_removed": {"cut1": "fee0", "cut0": "fee1"}}
+
+Apply the same checker to the d0-criteria block in section 11.4.
+case,goal,origin,local,word
+plain,1,1,1,1
+Bonly,0,0,1,1
+paid,0,1,1,0
+compensated,0,1,0,1
+{"admitted_invalid": [], "cases": 4, "keep": ["origin", "local", "word"], "loss_if_removed": {"local": "compensated", "origin": "Bonly", "word": "paid"}, "ok": true, "rejected_valid": {}, "removable_individually": [], "scope": "supplied cases only"}
+
+Lean 4.30.0 arm64, existing Mathlib build 6988106320cbae4bcbd5d142075946f7fe08a7b7.
+Verified that lean-toolchain and lake-manifest.json match this checkout.
+From 03_FORMALIZATION, with the absolute path to the file from this PR
 lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/Selection.lean
+'D0.Selection.retained_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.retained_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.gain_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.old_gain_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.stopped_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.ordinal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.waiting_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.first_return_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.charge_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.joined_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.readout_span' depends on axioms: [propext, Quot.sound]
+'D0.Selection.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.repeated_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.correction_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.window_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.middle_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Selection.changes_bound' depends on axioms: [propext, Quot.sound]
 'D0.Selection.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Selection.two_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -48,10 +193,29 @@ lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/S
 'D0.Selection.no_persistent_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Selection.quiet_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Scope. The owner’s integer experiment is unchanged. The 1184 comparisons
-use its joint mode on a single component at one point in two backgrounds.
-The sample uses the actual 74 input types and both signs. The proof of
-uniform bounds, the full variation and both limits are in SELECTION_RU.md.
-Lean verifies finite and probability inequalities, termination and
-compactness. A physical choice of the successful setting and the cost of
-implementing that choice have not been derived from M1. GR_closed=false.
+Direct use of D0GRExecution.paid_interval. Section 11.6 from the repository root.
+src="$PWD/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18"
+proof="$PWD/90_ARCHIVE/d0_paid_existence_2026_12_21/Receipt.lean"
+out=$(mktemp -d)
+(
+  cd 03_FORMALIZATION || exit 1
+  lake env lean --root="$src" -o "$out/D0GRExecution.olean" "$src/D0GRExecution.lean" || exit 1
+  lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH" && lean -DwarningAsError=true "$2"' sh "$out" "$proof"
+)
+'D0.Receipt.old_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.paid_from_one_old_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.paid_from_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.sign_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.conditional_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.effective_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scope. The unchanged Selection.lean and earlier auxiliary checks retain their
+pinned results. The full Python calculation was rerun with warnings fatal.
+The signed counts use integer arithmetic. The sparse matrices, spectra and
+finite ratios are numerical checks. The 23886b1b Lean owner was compiled
+from source in a temporary directory and imported by Receipt.lean.
+Lean proves the conditional step from the two stated operator identities
+and readings to every gross price and both endpoint credits. Physical
+identification of the raw input, independent admission of early access and
+the two continuum limits are not certified by that step. GR_closed=false.
