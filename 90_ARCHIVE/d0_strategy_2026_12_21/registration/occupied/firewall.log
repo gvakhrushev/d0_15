@@ -1,0 +1,2 @@
+ASSEMBLY_ERROR: firewall STOP: same physical inputs, renamed input or skipped first premise
+exit=2

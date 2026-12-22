@@ -1,0 +1,17 @@
+One-call tests, reversed False literal R lengths [17, 17, 17] gamma -0.3217141630210192 pair -0.016994374947424232
+One-call tests, reversed False literal R lengths [26, 26, 26] gamma -0.042776246712277435 pair -0.01699437494742427
+One-call tests, reversed True literal R lengths [19, 19, 19] gamma -0.3217141630210192 pair -0.01699437494742421
+One-call tests, reversed True literal R lengths [28, 28, 28] gamma -0.04277624671227738 pair -0.0169943749474243
+The two enlarged signs in one work port, at ideal diagonal marking cost (42, 29696, 108800, 123648, 4096)
+Full return, visible late histories unchanged, extra decoded name 0 switch rank 8 unscaled derivative (np.float64(1.362319120141325), np.float64(1.362319120141325))
+Full return, visible late histories unchanged, extra decoded name 3 switch rank 10 unscaled derivative (np.float64(3.8630278554761928), np.float64(-0.08853889376261659))
+Full return, visible late histories unchanged, extra decoded name 1 switch rank 10 unscaled derivative (np.float64(2.4806700649685833), np.float64(0.7134756911834155))
+Golden clock H and two derivatives exact. Checked gains and weight intervals including both minima.
+After the first occupied return, loss > 0.00047 on the pair of traceless sectors. Uniform for n >= 3.
+Golden record and occupied work False False joint ranks (54, 52, 2) contacts 14
+Golden record and occupied work False True joint ranks (62, 58, 4) contacts 14
+Golden record and occupied work True False joint ranks (68, 66, 2) contacts 16
+Golden record and occupied work True True joint ranks (66, 63, 3) contacts 16
+mark weights [[1.0, 1.0], [2.0469143741898352, -0.04691437418983518], [1.553260404720577, 0.4467395952794232]] Einstein 00 residual [0.0, 0.33501259974074726, 0.1770433295105846]
+clock weights [[1.0, 1.0], [-1.0786893258332737, 3.0786893258332735], [-0.8871928381742936, 2.8871928381742937], [1.0354901069342806, 0.9645098930657195]] Einstein 00 residual [0.0, -0.6651805842666476, -0.603901708215774, 0.01135683421896978]
+transmitted weights [[1.0, 1.0], [-1.2116381864083619, 3.211638186408362], [-1.0098575653825004, 3.0098575653825006], [1.0376031623827633, 0.9623968376172367]] Einstein 00 residual [0.0, -0.7077242196506758, -0.6431544209224, 0.012033011962484252]
