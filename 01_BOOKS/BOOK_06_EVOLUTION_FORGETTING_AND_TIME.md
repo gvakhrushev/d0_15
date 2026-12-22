@@ -1958,3 +1958,17 @@ $$
 $$
 
 For $\tau=1/4$, a million points still give a standard deviation near $5.04$. Fixed-order chain statistics with bounded kernels have variance $O(1/N)$ under independent sampling because disjoint tuples are independent. Thus $N\tau^4\to\infty$ suffices in probability for both normalized count errors to vanish under these hypotheses. For the scalar means the common constant cancels and the field range is $O(\tau)$ on a smooth patch. The normalized weights have denominators converging to positive limits. A dependent sequence of D0 records needs its own error bounds and an actual rule for the physical endpoints.
+
+### Sampling two clock readings
+
+The [clock test in §07.55](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0755-two-clock-readings-per-event) needs volume averages of individual events. Suppose $N$ points are sampled independently and uniformly in physical volume. For bounded smooth fields and exact times, $N\tau^4\to\infty$ suffices for convergence in probability. Indeed the dimensionless times $A=a/\tau^2$ and $B=b/\tau^2$ are bounded, their half-sum has mean tending to $1/6$ and the estimated moments fluctuate by $O_P(N^{-1/2})$ before division by $\tau^2$. The same argument permits known bounded weights with nonvanishing mean if they correct the sampling measure.
+
+The constant matters. On a flat diamond with constant fields, differentiating the energy estimate times $\tau^2$ at the flat means gives the centred contribution of one point
+
+$$
+ \psi=-9000(A^2+B^2)-10800AB+6480(A+B)-1080 .
+$$
+
+The [flat integrals](../05_EXPERIMENTS/CausalIntervals/check_clocks.py) give $\langle\psi^2\rangle=712800/7$. The linearized standard deviation of the energy estimate is about $319.1/(\tau^2\sqrt N)$. A single pass saves work. It still takes many points to resolve a small signal.
+
+For a deterministic comparison the errors in dimensionless moments must be $o(\tau^2)$. Uniform absolute errors $o(\tau^4)$ in both squared durations and $o(\tau^2)$ in the fields suffice with the correct measure and sample. A common constant clock factor preserves the zero test. A bias varying with the event need not. [Metric cell volumes and the cone boundary](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#comparing-one-issued-record-with-its-price) give an alternative on a regular grid.
