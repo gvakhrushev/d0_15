@@ -1,4 +1,4 @@
-"""Finite checks for §§29–83, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–84, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3107,6 +3107,7 @@ def paid_orientations(traces, add, mul, scale, zero, one, p):
     # The original first command also sends a positive old A mass to Q.
     assert mul(p, add(one, scale(-1, p))) == powers[6] != zero
     one_late_bit(traces, add, mul, scale, zero, one, powers)
+    exact_alphabet(add, mul, scale, zero, one, a, p, solutions, B)
 
 
 def one_late_bit(traces, add, mul, scale, zero, one, powers):
@@ -3229,6 +3230,40 @@ def reversed_block_price(layers, coef, before):
     print("Block 001: positive feedback increment, original and changed setting differences", feedback, u, v)
 
 
+def exact_alphabet(add, mul, scale, zero, one, a, p, solutions, B):
+    # §84. A *mathematical* postcomposition, not additional paid ticks.
+    # The ordinary second tick and then GX on work give G on both wires.
+    G = [[a, scale(-1, p)], [p, a]]
+    V = [[p, scale(-1, a)], [a, p]]
+    def tensor(A, B):
+        return [[mul(A[i//2][j//2], B[i%2][j%2]) for j in BITS] for i in BITS]
+    def compose(A, B):
+        return [[add(*(mul(A[i][k], B[k][j]) for k in BITS)) for j in BITS] for i in BITS]
+    left = tensor(G, G)
+    right = tensor(V, V)
+    assert [left, right] == [solutions[(r,)*4] for r in (0, 1)]
+    X = [[zero, one], [one, zero]]
+    I = [[one, zero], [zero, one]]
+    assert compose(tensor(I, [r[::-1] for r in G]), B) == left
+    signed_flip = compose(left, right)
+    for i, j in product(BITS, repeat=2):
+        expected = scale((-1)**(i//2+i%2), one) if i ^ j == 3 else zero
+        assert signed_flip[j][i] == expected
+        assert right[j][i] == scale((-1)**(i//2+i%2), left[j ^ 3][i])
+    # Measure only the shift coefficient between the two active columns.
+    # -1 is neither even nor 1 nor 2p-1 in Z[sqrt(p)]/4.
+    def shifted(A):
+        return add(*(mul(A[j][0], A[j ^ 1][1]) for j in BITS))
+    c = add(scale(2, p), scale(-1, one))
+    assert shifted(left) == c and shifted(right) == scale(-1, c)
+    assert shifted(signed_flip) == scale(-1, one)
+    residue = lambda x: tuple(v % 4 for v in x)
+    for bad in (shifted(right), shifted(signed_flip)):
+        assert any(v % 2 for v in bad) and residue(bad) not in (residue(one), residue(c))
+    # Rays of individual columns do not record their relative signs.
+    assert compose(tensor(X, X), left) != right
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -3287,6 +3322,7 @@ if __name__ == "__main__":
     print("Unitary paid blocks: precisely two orientations, coherent return p^6 or zero")
     print("Old event vs fresh completion: same 3p^4, positive false yes on old no")
     print("One final medium bit: 2 P78 < p^7 detects the original orientation on all 76-tick words")
+    print("Exact G X CX: the reversed orientation would implement a deterministic relative minus")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
