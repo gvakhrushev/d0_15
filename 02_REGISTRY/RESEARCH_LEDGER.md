@@ -14,7 +14,28 @@ Transferring this bound to the full price requires the actual payments and the
 allowed changes on the same record. All 74 responses and both limits depend on
 that step. The table distinguishes the two physical questions from their tests.
 
+### Stop at the agreed goal
+
+Use the [decision rule](research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+and `python3 -B tools/gr_assembly.py finish`. The current application retains
+`admission` and `work`. A claim about one input moves to review. Only the
+existing pinned assembly decisions can discharge the GR goal. The
+[Lean theorem](gr_assembly/GRFinish.lean) checks the conditional composition
+on one family. The original RAW-216 terminal has its own owner.
+
+[Accepted GR coverage](gr_assembly/VIEW.md) is generated from the same
+applications. `python3 -B tools/gr_assembly.py progress` shows each witness,
+review decision and evidence hash. The [PR comparison](gr_assembly/README.md#gr-progress)
+counts a shared obligation once. Proposals and exclusions receive no credit.
+
 ### Decide before calculating
+
+Apply the [M1 argument](research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
+to the proposed law and its alternatives. If the full response changed or
+a residual survived, which required test could a second observer no longer
+repeat? Trace any compulsory choice to the actual operation that needs it.
+The [Russian guide](research/D0_RESEARCH_MAP_RU.md#как-доказывать-необходимость-из-m1)
+works through the distinction between detecting a residual and correcting it.
 
 Run `python3 -B tools/gr_assembly.py firewall` in the checkout under review.
 Follow the first listed premise. When the list is empty,
