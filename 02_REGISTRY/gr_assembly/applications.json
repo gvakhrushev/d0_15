@@ -2563,7 +2563,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "309edbdcff9c18623cd051e442b122fa0f4e8625d337a51297dcbb45f5d4b09a",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -2604,7 +2611,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "54e2d9f0b02db6af46c5eb09ca945c35e51626b12baa7490bfea17980fbbd9a0",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -2645,7 +2659,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "b6dacfb3390c56f3c27862885ba956888e7b52ab29b70f64c665442ec242dd75",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -2686,7 +2707,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "453618227d6a36b1641ebf05ccdccd18afbf1462e4fe074f38343c894221ac4d",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -2727,7 +2755,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "5da8b871ecfee9164b8e90052d792fb226d4cd94eb723b26473cc1429afc5f5b",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -2768,7 +2803,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "8f54bb261a7745983aadcd27f7f44f1a42737d1cbb1824b498650bb50443930e",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -2809,7 +2851,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "0d48b4fb3a432943119f83e831d6f7d61fe825ad0eaf375bc5f0c6850f98bdff",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -2850,7 +2899,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "b906125411caad75b560a6bddaa289b49fe0dcde634187ab6f74081b07a0d63b",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -2891,7 +2947,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "936925f6e8ef167c8a60dcbff3817ec5becf15aad4413f4753e31c25b267707c",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -2932,7 +2995,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "704c8c68093a27e6ec3d65948c3b0f53eb44d49853cb2c9ae4db25552d35ce29",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -2981,7 +3051,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "f11ccd64e2a9418f30ec723d29badc0467da091ee90c9290cb0cc753da750b5d",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     },
     {
@@ -3025,7 +3102,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "7b1b022d4388bf8fab8ad281c5b2e68b63bc09e2ee6a56839c2435fbf52b3151",
+        "decision": {
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        }
       }
     }
   ],

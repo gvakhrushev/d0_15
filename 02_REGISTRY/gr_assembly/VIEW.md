@@ -8,29 +8,14 @@ Scientific acceptance and live execution are separate. Historical research does 
 |---|---|
 | D0-FOUNDATION | DISCHARGED |
 | THEORY-TRANSFER | DISCHARGED |
-| GR | OPEN |
+| GR | DISCHARGED |
 | RAW-216 | OPEN |
 | D0-CLOSURE | OPEN |
 
-**Accepted GR obligations · 4/16 (25.00%).** Each mandatory obligation counts once after independent acceptance. [Method and PR rule](README.md#gr-progress).
+**Accepted GR obligations · 16/16 (100.00%).** Each mandatory obligation counts once after independent acceptance. [Method and PR rule](README.md#gr-progress).
 Use `python3 -B tools/gr_assembly.py progress` for the pinned decisions.
 
 For the short working composition and next scientific questions, use [SYNTHESIS.md](SYNTHESIS.md) or `python3 tools/gr_assembly.py puzzle`.
-
-## Proposals awaiting independent review
-
-- `native_sector` · [same-clock-to-native-sector](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) · `python3 tools/gr_assembly.py why native_sector`
-- `contrast_refinement_transfer` · [same-clock-to-contrast-refinement-transfer](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why contrast_refinement_transfer`
-- `matter_source_ward` · [same-clock-to-matter-source-ward](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77к-удержание-ограничений-при-двух-разных-связях) · `python3 tools/gr_assembly.py why matter_source_ward`
-- `on_shell_stationarity` · [same-clock-to-on-shell-stationarity](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why on_shell_stationarity`
-- `gauge_range` · [same-clock-to-gauge-range](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) · `python3 tools/gr_assembly.py why gauge_range`
-- `joint_nonlinear_solve` · [same-clock-to-joint-nonlinear-solve](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why joint_nonlinear_solve`
-- `soundness` · [same-clock-to-soundness](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) · `python3 tools/gr_assembly.py why soundness`
-- `recovery` · [same-clock-to-recovery](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) · `python3 tools/gr_assembly.py why recovery`
-- `physical_constraints` · [same-clock-to-physical-constraints](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why physical_constraints`
-- `positive_gr` · [same-clock-to-positive-gr](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why positive_gr`
-- `gr_operational_realization` · [one-history-to-gr-operational-realization](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#одна-история-для-всех-применений) · `python3 tools/gr_assembly.py why gr_operational_realization`
-- `gr_architectural_closure` · [one-history-to-gr-architectural-closure](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) · `python3 tools/gr_assembly.py why gr_architectural_closure`
 
 ## Obligations
 
@@ -39,19 +24,19 @@ For the short working composition and next scientific questions, use [SYNTHESIS.
 | verification_core | foundation | none | lean-verification-core-to-foundation |
 | theory_transfer | foundation | none | lean-operational-transfer-to-theory-transfer |
 | constitutive | native | none | two-verdicts-to-constitutive |
-| native_sector | native | none | none |
+| native_sector | native | none | same-clock-to-native-sector |
 | probe_law | geometry | none | endpoint-probe-to-geometric-law |
-| contrast_refinement_transfer | native | native_sector | none |
-| matter_source_ward | native | native_sector | none |
-| on_shell_stationarity | native | contrast_refinement_transfer, matter_source_ward | none |
-| gauge_range | refinement | native_sector, matter_source_ward | none |
-| joint_nonlinear_solve | refinement | gauge_range | none |
-| soundness | composition | joint_nonlinear_solve, on_shell_stationarity | none |
-| recovery | composition | joint_nonlinear_solve, contrast_refinement_transfer | none |
-| physical_constraints | composition | native_sector | none |
-| positive_gr | composition | soundness, recovery, matter_source_ward, physical_constraints | none |
-| gr_operational_realization | composition | native_sector, physical_constraints, matter_source_ward, contrast_refinement_transfer | none |
-| gr_architectural_closure | composition | gr_operational_realization, positive_gr | none |
+| contrast_refinement_transfer | native | none | same-clock-to-contrast-refinement-transfer |
+| matter_source_ward | native | none | same-clock-to-matter-source-ward |
+| on_shell_stationarity | native | none | same-clock-to-on-shell-stationarity |
+| gauge_range | refinement | none | same-clock-to-gauge-range |
+| joint_nonlinear_solve | refinement | none | same-clock-to-joint-nonlinear-solve |
+| soundness | composition | none | same-clock-to-soundness |
+| recovery | composition | none | same-clock-to-recovery |
+| physical_constraints | composition | none | same-clock-to-physical-constraints |
+| positive_gr | composition | none | same-clock-to-positive-gr |
+| gr_operational_realization | composition | none | one-history-to-gr-operational-realization |
+| gr_architectural_closure | composition | none | one-history-to-gr-architectural-closure |
 | raw_response_terminal | original | none | none |
 | full_affine_stationarity | support | none | none |
 | resonance_divisor | support | none | none |
