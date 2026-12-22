@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! A boundary for the second line, §§60–81. This file uses the existing verification
+/-! A boundary for the second line, §§60–82. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -912,9 +912,9 @@ theorem four_powers (f : ℤ → ℝ) (lt : StrictAnti f) (pos : ∀ n, 0 < f n)
   exact Or.inl ⟨lt.injective (by linarith), lt.injective (by linarith),
     lt.injective (by linarith), lt.injective (by linarith)⟩
 
-/-- An old affirmative answer must reach the retained port by its deadline.
-False positives are allowed. The test is on one preparation, possibly biased.
-The nonnegative shortfall in each block is fixed by the two signed matrices. -/
+/-- One retained frequency on a preparation covering all blocks.
+This concerns the current split. A flag from an earlier tick gives no such
+lower bound on the current frequency. -/
 theorem issued_yes {ι : Type} [Fintype ι] {p : ℝ} (gap : p^2 < p)
     (w hold : ι → ℝ) (live : ∀ i, 0 < w i)
     (shape : ∀ i, hold i = p ∨ hold i = p^2)
@@ -932,6 +932,30 @@ theorem issued_yes {ι : Type} [Fintype ι] {p : ℝ} (gap : p^2 < p)
     · exact e.le.trans gap.le
   · exact mul_lt_mul_of_pos_left (by rw [h]; exact gap) (live i)
 
+/-- An old affirmative label already conditions the input of the next paid
+tick. Even the original orientation loses p^2 of this mass from the port. -/
+theorem previous_yes_loss {ι : Type} [Fintype ι] {p : ℝ}
+    (gold : p+p^2 = 1) (gap : p^2 < p) (w hold : ι → ℝ)
+    (mass : ∀ i, 0 ≤ w i) (shape : ∀ i, hold i = p ∨ hold i = p^2) :
+    p^2 * ∑ i, w i ≤ ∑ i, w i * (1 - hold i) := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [mul_comm]
+  apply mul_le_mul_of_nonneg_left _ (mass i)
+  rcases shape i with h | h <;> linarith
+
+/-- A score with a positive floor cannot be the indicator of an old
+registered event. The weights are the fine responses on the old "no". -/
+theorem old_no_floor {ι : Type} [Fintype ι] {b : ℝ} (hb : 0 < b)
+    (w score : ι → ℝ) (mass : ∀ i, 0 ≤ w i) (oldNo : 0 < ∑ i, w i)
+    (floor : ∀ i, b ≤ score i) :
+    0 < ∑ i, w i * score i := by
+  refine lt_of_lt_of_le (mul_pos oldNo hb) ?_
+  rw [Finset.sum_mul]
+  exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (floor i) (mass i)
+
+#print axioms previous_yes_loss
+#print axioms old_no_floor
 #print axioms binary_powers
 #print axioms four_powers
 #print axioms issued_yes

@@ -1,4 +1,4 @@
-"""Finite checks for §§29–81, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–82, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3089,6 +3089,23 @@ def paid_orientations(traces, add, mul, scale, zero, one, p):
     assert all(i % 8 == j % 8 == 1 for i, j, _ in defect)
     assert sum(m for _, _, m in defect) == 0
     assert add(*(add(powers[8+4*m], scale(-1, powers[8])) for _, _, m in defect)) == scale(4, powers[8])
+    # §82. The same completed cylinder and a fresh completion have identical
+    # marginals. Condition also on the old flag to see the difference.
+    from fractions import Fraction as Q
+    false_yes = total = zero
+    for n in (1, 2):
+        for prefix in product((1, 2), repeat=n):
+            k = sum(prefix)
+            q = powers[2*(4-k)]
+            prior = scale(Q(1, 2), powers[2*k])
+            tail = [word for word in product((1, 2), repeat=4-k)]
+            weights = [powers[2*sum(word)] for word in tail]
+            assert add(*weights) == one and weights[0] == q
+            total = add(total, mul(prior, q))
+            false_yes = add(false_yes, mul(prior, mul(add(one, scale(-1, q)), q)))
+    assert total == scale(3, powers[8]) and false_yes != zero
+    # The original first command also sends a positive old A mass to Q.
+    assert mul(p, add(one, scale(-1, p))) == powers[6] != zero
 
 
 if __name__ == "__main__":
@@ -3147,6 +3164,7 @@ if __name__ == "__main__":
     print("One comparison on 192 arrows: target 3p^4; alternating, middle, swapped and uniform charges detected")
     print("Reached inputs: one local reference per input, 12 paid arrows; a rescaled reference hides the surcharge")
     print("Unitary paid blocks: precisely two orientations, coherent return p^6 or zero")
+    print("Old event vs fresh completion: same 3p^4, positive false yes on old no")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
