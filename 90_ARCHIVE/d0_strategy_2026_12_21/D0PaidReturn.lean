@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
 /-!
-A boundary for the second line, §§60–77. This file uses the existing verification
+A boundary for the second line, §§60–78. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -704,6 +704,38 @@ theorem change_of_bill (A : ActionProtocol P)
       rw [e, e, e]
       linarith [upper x y, (bounds x z hx).1, (bounds z y hy).1]
 
+/-- The first four trials need only give independent target outputs in
+one invariant block. A fifth with all coordinates nonzero ties the gains. -/
+theorem common_gain {ι V : Type} [Fintype ι] [AddCommGroup V] [Module ℝ V]
+    (U M : V →ₗ[ℝ] V) (x : ι → V) (a b : ι → ℝ) (c : ℝ)
+    (basis : LinearIndependent ℝ (fun i => U (x i))) (live : ∀ i, a i ≠ 0)
+    (rays : ∀ i, M (x i) = b i • U (x i))
+    (last : M (∑ i, a i • x i) = c • U (∑ i, a i • x i)) :
+    ∀ i, b i = c := by
+  rw [Fintype.linearIndependent_iff] at basis
+  have h : ∑ i, (a i * (b i - c)) • U (x i) = 0 := by
+    simp only [map_sum, map_smul, rays, Finset.smul_sum, smul_smul] at last
+    simp_rw [mul_comm c] at last
+    simp only [mul_sub, sub_smul, Finset.sum_sub_distrib, last, sub_self]
+  intro i
+  exact sub_eq_zero.mp ((mul_eq_zero.mp (basis _ h i)).resolve_left (live i))
+
+/-- After both paths at each exit have been identified, normalized
+probabilities at one intermediate stop suffice if its support is full. -/
+theorem full_cut {ι : Type} (d w : ι → ℝ) (s : ℝ)
+    (pos : ∀ j, 0 < d j) (support : ∀ j, w j ≠ 0)
+    (norm : ∀ j, (d j * w j)^2 = s * (w j)^2) :
+    ∀ j k, d j = d k := by
+  have h (j) : (d j)^2 = s := by
+    have e := norm j
+    rw [mul_pow] at e
+    exact mul_right_cancel₀ (pow_ne_zero _ (support j)) e
+  intro j k
+  have e : (d j - d k)*(d j + d k) = 0 := by nlinarith [h j, h k]
+  exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_right (add_pos (pos j) (pos k)).ne')
+
+#print axioms common_gain
+#print axioms full_cut
 #print axioms scene_independence
 #print axioms temporal_fraction
 #print axioms one_scene_reading

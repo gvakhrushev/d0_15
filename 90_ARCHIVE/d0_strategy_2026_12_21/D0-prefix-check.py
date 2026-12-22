@@ -1,4 +1,4 @@
-"""Finite checks for §§29–77, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–78, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2582,7 +2582,7 @@ def source_increments(owner, coef, ring):
 
 
 def return_paths(traces, add, mul, scale, zero, one, p):
-    # Physical medium bits are 0,1. Intermediate f in §73 is their complement.
+    five_returns(traces, add, mul, scale, zero, one, p)
     first, second = traces[:2]
     a = (0, 1, 0, 0)
     power = [one]
@@ -2856,6 +2856,85 @@ def scene_fractions(total, cols, add, mul, scale, one, p):
     assert rise > (Q(336, 10**8) if cols == 1152 else Q(159, 10**8))
 
 
+def five_returns(traces, add, mul, scale, zero, one, p):
+    # One blank input, no intermediate measurement. After the pair the known
+    # suffix is unitary up to common factors. Read probabilities on fresh runs.
+    from itertools import combinations, permutations
+
+    def det(rows):
+        terms = []
+        for s in permutations(range(4)):
+            value = one
+            for row, i in zip(rows, s):
+                value = mul(value, row[i])
+            neg = sum(i > j for i, j in combinations(s, 2))
+            terms.append(scale((-1)**neg, value))
+        return add(*terms)
+
+    cuts = (3, 23, 26, 32) if len(traces) == 36 else (3, 55, 58, 61)
+    assert all(i % 8 == j % 8 for layer in traces[:2] for i, j in layer)
+    a = (0, 1, 0, 0)
+    powers = [one, a, p, mul(p, a), mul(p, p)]
+    starts = []
+    state = [one]+[zero]*31
+    for lap in range(5):
+        starts.append(state)
+        parent = list(range(32))
+        def root(i):
+            while parent[i] != i:
+                i = parent[i]
+            return i
+
+        probes = set()
+        for t, layer in enumerate(traces, 1):
+            rows = [[] for _ in range(32)]
+            mask = 31 if len(layer) == 128 else 16
+            for (i, j), (k, c, x, y) in layer.items():
+                if state[i] == zero:
+                    continue
+                assert 2*c-x-y == k
+                sign = (-1)**bin(i & (i ^ j) & mask).count("1")
+                rows[j].append((i, scale(sign, mul(powers[k], state[i]))))
+            state = [add(*(b for _, b in row)) if row else zero for row in rows]
+            if t == 1 and lap == 3:
+                assert zero not in state
+            if t == 2:
+                live = [j for j, b in enumerate(state) if b != zero]
+                labels = list(range(32))
+            if t <= 2 or t > cuts[-1]:
+                continue
+
+            # A label is the unknown sign relative to the target at cut 2.
+            # Merge only if equality of a measured squared modulus forces it.
+            after = [None]*32
+            for j, row in enumerate(rows):
+                sums = {}
+                for i, x in row:
+                    r = root(labels[i])
+                    sums[r] = add(sums.get(r, zero), x)
+                groups = [r for r in sums if sums[r] != zero]
+                if not groups:
+                    assert state[j] == zero
+                    continue
+                if len(groups) > 1:
+                    assert t in cuts
+                    probes.add((t, j))
+                    for n in range(1, len(groups)):
+                        for subset in combinations(groups, n):
+                            assert add(*(sums[r] for r in subset)) != zero
+                    for r in groups[1:]:
+                        parent[r] = groups[0]
+                after[j] = groups[0]
+            labels = after
+        assert len({root(i) for i in live}) == 1
+        assert 1 <= len(probes) <= 15
+    # Four independent directions and a fifth with no zero coordinates in
+    # that basis fix the common factor. For every other block four suffice.
+    assert all(det([v[::8] for v in group]) != zero for group in combinations(starts, 4))
+    for block in range(1, 8):
+        assert det([v[block::8] for v in starts[1:]]) != zero
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2908,6 +2987,7 @@ if __name__ == "__main__":
     print("Single-site fractions: two old marginals fix the four gains, identical paths can hide a changed cut")
     print("Command scale: alternating bills keep all pairs, old phase odds change by p^4, total mass rises by half")
     print("G12 temporal share: 4789/56628 vs 23945/231301; scene independence detects phase gains only")
+    print("One blank, five laps: all signs tied by the paid suffix; cut 1 of lap 4 covers all 32 addresses")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
