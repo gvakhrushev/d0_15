@@ -11,10 +11,24 @@ import gr_team as t
 class Routes(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.model = t.gr.load(t.ROOT)
+        # Exercise dispatch and failure propagation at the revision where
+        # these helpers really did have an open constitutive obligation.
+        source = t.gr.gr_firewall.GitTree(t.ROOT, "b301c37378e324cb1cb22a3755c82dfe35cd6f3a")
+        cls.model = t.gr.load(t.ROOT, read=source)
+        cls.open_plan = source(t.DEFAULT.relative_to(t.ROOT).as_posix())
 
     def setUp(self):
-        self.plan = json.loads(t.DEFAULT.read_text())
+        self.plan = json.loads(self.open_plan)
+
+    def test_accepted_owner_cannot_be_dispatched_again(self):
+        current = t.gr.load(t.ROOT)
+        self.assertIn("constitutive", t.gr.evaluate(current)["closed"])
+        for name in ("source_replay", "joint_argument_replay", "clock_cut_replay"):
+            plan = json.loads(t.DEFAULT.with_name(name + ".json").read_text())
+            with self.subTest(plan=name):
+                self.assertEqual(plan["owner"], "constitutive")
+                with self.assertRaisesRegex(t.gr.AssemblyError, "open frontier"):
+                    t.prepare(current, plan)
 
     def prepare(self, *rows):
         return t.prepare(self.model, dict(self.plan, helpers=list(rows)))

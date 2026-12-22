@@ -18,13 +18,13 @@ map throughout. No separate progress table is kept.
 
 ```sh
 python3 -B tools/gr_assembly.py finish
-python3 -B tools/gr_assembly.py finish --target work
 python3 -B tools/gr_assembly.py firewall --cached
 python3 -B tools/gr_assembly.py finish --lean --base origin/main
 python3 -B tools/gr_assembly.py finish --require-closed
 ```
 
-1. Pick a key in `derive`. Follow the author's remaining inputs in order.
+1. Stop if `finish` returns `stop: true`. For a derivation, select an open key
+   with `finish --target NAME`. Follow the author's remaining inputs in order.
    Quote the selected key's exact text returned by `--target` in the proof,
    derive it and change the end-to-end replay. Preserve the existing quotation
    for a removed §7 bullet when `first_author_quote` is present. After the last
@@ -121,15 +121,16 @@ from the first record through equations Ск16–17. If the list is empty,
 check the [early answer](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
 and the [payment](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи)
 against the same preparation, delayed outputs and lift in Ск41–43.
-The [pending application](VIEW.md#proposals-awaiting-independent-review) names
-the physical question. Use the first two commands to distinguish the submitted
+The [obligations](VIEW.md#obligations) identify the accepted applications
+and the inputs still needed for each step. Use the first two commands to
+distinguish the submitted
 substitution from the premises accepted in the assembly. Run from the repository root.
 
 ```sh
 python3 -B tools/gr_assembly.py firewall
 python3 -B tools/gr_assembly.py why constitutive
-python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/joint_argument_replay.json --jobs 3 --replay
-python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/clock_cut_replay.json --jobs 3 --replay
+python3 -B tools/gr_assembly.py finish
+python3 -B -W error 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py
 ```
 
 In the default `firewall` output, `remaining` and `first_unresolved` describe
@@ -140,10 +141,10 @@ separately. When the list is empty, use `next_check` and the
 physical substitution. This view reads the checkout and grants no acceptance.
 For a claim in
 [#334](https://github.com/gvakhrushev/d0_15/pull/334), compare the actual research head
-with this snapshot before working on a premise. The two replay commands use
-NumPy, SciPy, SymPy and the installed Lean libraries. They test the derivations
-under their stated assumptions. Independent acceptance of the physical inputs
-is still required.
+with this snapshot before working on a premise. The last command replays the joint calculation
+directly. The numerical checks use NumPy, SciPy and SymPy. For the separate
+Lean check and the independent acceptance rule see
+[One family and the stop rule](#one-family-and-the-stop-rule).
 
 ## Repeated inputs
 
@@ -161,9 +162,15 @@ It changes no proof input, review, launch permission or closure decision.
 
 ## Parallel helpers for one open premise
 
-Run from the repository root. The first command plans. The second replays the
-[seventeen paired arguments and Python checks](examples/source_replay.json) on the
-current commit with up to five workers. Use a new filename for each run.
+The plans below are historical examples for `constitutive` at
+[the pre-review revision](https://github.com/gvakhrushev/d0_15/commit/b301c37378e324cb1cb22a3755c82dfe35cd6f3a).
+After [acceptance](reviews/old-signal-and-paid-returns.md) the dispatcher
+rejects them. Use the [joint calculation above](#which-physical-step-is-still-missing)
+to check this family without opening a new assignment.
+
+On that earlier revision the first command plans. The second replays the
+[seventeen paired arguments and Python checks](examples/source_replay.json)
+with up to five workers. Use a new filename for each run.
 The KW calculation imports NumPy. Check that the interpreter used for replay
 can load it with `python3 -E -B -c 'import numpy'`. A failed prerequisite
 blocks dependent checks and leaves independent calculations running.
@@ -175,7 +182,7 @@ python3 -B tools/gr_team.py --jobs 5 --replay --state /tmp/d0-source-run.json
 
 The lead walks backwards from the existing task's consumer through the assembly.
 It stops at open obligations with at least one method whose inputs are accepted.
-For the current #334 scope that gives `constitutive`. The count of reachable
+For the earlier #334 scope this gave `constitutive`. The count of reachable
 consumers describes graph impact only. It does not measure probability of a proof.
 If the assembly changes, select an open owner again. Never add a graph edge to
 make a helper eligible.
@@ -612,8 +619,19 @@ result on its own interface when it does not yet transport to
 
 ## Current scientific gate
 
-For [#334](https://github.com/gvakhrushev/d0_15/commit/d55d7243cd820e5790cc4cbe482e645586f25ccc) use the two open inputs in
-[`two-verdicts-to-constitutive`](VIEW.md#proposals-awaiting-independent-review).
+The [composition decision](reviews/one-history-gr-composition.md) applies
+the [same execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#одна-история-для-всех-применений)
+to the local regular class in A–D. The exact curved vacuum gives a nonempty
+family. Recovery for each computable regular solution with two scalar fields
+uses the κ limit. The [assembly](VIEW.md#obligations) records the decisions.
+A separate Codex reviewer checked the physical interpretation and analytic limits.
+The Lean consumer remains conditional on `Limits`, `Admission` and `Work`.
+
+The [independent decision](reviews/old-signal-and-paid-returns.md) on
+`two-verdicts-to-constitutive` accepts the two physical inputs from
+[#334](https://github.com/gvakhrushev/d0_15/commit/d55d7243cd820e5790cc4cbe482e645586f25ccc)
+for the [family in §7.7с.6](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале).
+The first receipt tests a common clock charge that the late answer can miss.
 A differentiable test of exact names can [miss a response of 3/16](reviews/sharp-receipts-do-not-select-fields.md).
 Use both signed changes on the same record.
 
@@ -634,11 +652,20 @@ entry for this second exclusion. It preserves the first decision and its
 evidence. Neither review accepts the proposed application.
 
 Run `python3 -B tools/gr_assembly.py firewall` for the ordered inputs and
-`python3 -B tools/gr_assembly.py why constitutive` for the proposed application.
+`python3 -B tools/gr_assembly.py why constitutive` for the accepted application.
 The full digest is available with `python3 -B tools/gr_assembly.py application-digest two-verdicts-to-constitutive`.
-The replay checks the implication. Independent acceptance is pending. The
-exact Brinkmann case, the full exterior matter sector, exact finite roots
-and RAW-216 retain their separate hypotheses.
+See [all obligations](VIEW.md#obligations) for the scope of further decisions.
+The separate Brinkmann instrument, unrestricted exterior matter and RAW-216
+retain their own hypotheses. Exact roots in one vacuum family do not imply
+exact finite recovery for arbitrary matter.
+
+A check on the scope of the metric and matter tests uses the
+[extra cosmology from #473](https://github.com/gvakhrushev/d0_15/blob/fd8c232ab513d4b9170f75f1f1c709732de5c0e1/05_EXPERIMENTS/CausalIntervals/check_price.py#L206-L237).
+The relative current vanishes. At $n=1024$ and $T=n^{12}\sqrt n$, both signed
+responses exceed the bound $9/256$ in absolute value on precisely the clock
+coordinates 0, 5, 10, 15, 64 and 65. These are the four diagonal coframe
+components and both scalar readings. [Reproduction in #474](https://github.com/gvakhrushev/d0_15/pull/474)
+uses the reduced price identity (Ск86я.5).
 
 For earlier approaches see the [CAR16 event identity](https://github.com/gvakhrushev/d0_15/blob/d0db8544f1573a2a7502a1c704e0515a899cc0de/02_REGISTRY/research/A4D_OBSERVER_COMPLETE_CAR16_JULIA_CHOI_STAR_DENSITY_WELD_2026_10_20.md),
 [P25 mixed-source test](https://github.com/gvakhrushev/d0_15/blob/37263957b5c3ea2477acbac8b86f4b69c87e8e02/02_REGISTRY/research/A4D_P25_NATIVE_COST_FLOOR_PSD_MIXED_PALATINI_VACUUM_NO_GO_2026_10_20.md) and [fixedRIGHT preparation](https://github.com/gvakhrushev/d0_15/blob/4873b3c245a91bd8c9cb25bceeb82662e9f62944/02_REGISTRY/research/A4D_EXACT_CURVED_NATIVE_DIRAC_FIXED_RIGHT_PREPARATION_AND_SOURCE_2026_10_20.md).
