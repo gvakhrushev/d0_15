@@ -473,6 +473,49 @@ theorem equality_budget {X V I : Type*} [LinearOrder X] [Fintype I] (s : Finset 
   rw [Fintype.card_fin] at impossible
   exact Nat.not_succ_le_self _ impossible
 
+/-- On a complete balanced table, R records the return and S the unchanged
+polarity. p and q are conditional probabilities of S on R and on its failure. -/
+theorem retained_association (p q : ℝ) :
+    let u := (p+q)/2
+    let gap := (p/2-u/2)^2 + ((1-p)/2-(1-u)/2)^2 +
+      (q/2-u/2)^2 + ((1-q)/2-(1-u)/2)^2
+    let parity := p/2 - (1-p)/2 - q/2 + (1-q)/2
+    parity = p-q ∧ 4*gap = parity^2 := by
+  dsimp
+  constructor <;> ring
+
+/-- On the completed old record, truth under the actual version is
+reconstructible even when the raw sign answered a wrong submission. -/
+theorem recover_actual (S : Bool → Bool) (τ σ : Bool) :
+    (S σ ^^ ((τ ^^ σ) && (S false ^^ S true))) = S τ := by
+  cases τ <;> cases σ <;> cases a : S false <;> cases b : S true <;> rfl
+
+/-- Cauchy-Schwarz before erasing the probe index. In particular angular
+and matter responses of opposite sign cannot cancel in this estimate. -/
+theorem full_association_bound {I : Type*} [Fintype I] (d y : I → ℝ)
+    (D : ℝ) (scaled : ∀ i, (d i)^2 = D^2 * (y i)^2) :
+    (∑ i, |d i|)^2 ≤ (Fintype.card I : ℝ) * (D^2 * ∑ i, (y i)^2) := by
+  have hs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ : I ↦ (1:ℝ)) (fun i ↦ |d i|)
+  simpa [sq_abs,scaled,Finset.mul_sum] using hs
+
+/-- Exact bounds on the overlap of a sign law and its reversal, for an
+even number 2m of independent trials with squared bias x. -/
+theorem finite_overlap (m : ℕ) (x : ℝ) (hx : 0 ≤ x) (hi : x ≤ 1) :
+    1-(m:ℝ)*x ≤ (1-x)^m ∧ (1-x)^m * (1+(m:ℝ)*x) ≤ 1 := by
+  constructor
+  · simpa only [mul_neg, ← sub_eq_add_neg] using
+      (one_add_mul_le_pow (a := -x) (by linarith) m)
+  calc
+    _ ≤ (1-x)^m * (1+x)^m :=
+      mul_le_mul_of_nonneg_left (one_add_mul_le_pow (by linarith) m)
+        (pow_nonneg (by linarith) _)
+    _ = ((1-x)*(1+x))^m := (mul_pow ..).symm
+    _ ≤ 1 := pow_le_one₀ (mul_nonneg (by linarith) (by linarith)) (by nlinarith [sq_nonneg x])
+
+#print axioms retained_association
+#print axioms recover_actual
+#print axioms full_association_bound
+#print axioms finite_overlap
 #print axioms equality_budget
 #print axioms occupied_return
 #print axioms single_challenge

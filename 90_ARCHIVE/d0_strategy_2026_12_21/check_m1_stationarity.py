@@ -1245,6 +1245,117 @@ def comparison_unit(c, markers):
             assert ratio == Q(3,16)*det and wide == 2*sheet
 
 
+def association(c, markers):
+    """Same receipts paired by actual trial vs independent trials, Sk43f-x.
+    Revise only the counter (the ten original imports are byte-identical)."""
+    from collections import Counter
+    from fractions import Fraction as Q
+    from itertools import product
+    from importlib.util import module_from_spec, spec_from_file_location
+
+    rev = "fd133d59d829abef4c693de721bfb53c48016a6e"
+    p = Path(c.__file__).with_name("dial.py")
+    for mod in (p.parent.parent / "2026-12-17").glob("check_*.py"):
+        assert mod.read_bytes() == subprocess.check_output(
+            ["git","show",f"{rev}:{ROOT}/2026-12-17/{mod.name}"],cwd=HERE)
+    p.write_bytes(subprocess.check_output(
+        ["git","show",f"{rev}:{ROOT}/2026-12-18/check_gr_execution.py"],cwd=HERE))
+    digest = sha256(p.read_bytes()).hexdigest()
+    assert digest == "15f4dd3ede4a050c91a8187c21df931b7a3933645698066977f97b935a15b3ed"
+    print("Dial",rev,digest,flush=True)
+    spec = spec_from_file_location("revised_clock",p)
+    dial = module_from_spec(spec)
+    spec.loader.exec_module(dial)
+    assert dial.literal_retention() == markers
+
+    # At fixed f=c=1, rehearse the complete return and the reversible
+    # conversion of the sign for every table on four old numbers.
+    bits=(0,1)
+    tests=0
+    for signs in product(bits,repeat=8):
+        for tau in bits:
+            joint,blind=Counter(),Counter()
+            for rank,b,z,sigma in product(range(4),bits,bits,bits):
+                d = 1 if signs[4*sigma+rank] else -1
+                after = b ^ int(d == 1) ^ 1
+                end = z ^ tau ^ sigma
+                R,S = int(end==z),int(b==after)
+                assert end^sigma^tau==z and after^int(d==1)^1==b
+                assert S == signs[4*sigma+rank]
+                assert (S ^ ((1-R) & (signs[rank]^signs[rank+4]))) == signs[4*tau+rank]
+                joint[R,S]+=1
+                blind[R,after]+=1
+            length=sum(joint.values())
+            assert set(blind.values())=={length//4} and len(blind)==4
+            law={(r,s):Q(joint[r,s],length) for r,s in product(bits,repeat=2)}
+            mu={s:law[0,s]+law[1,s] for s in bits}
+            defect=sum((law[r,s]-mu[s]/2)**2 for r,s in law)
+            delta=Q(sum(signs[:4])-sum(signs[4:]),4)
+            same=sum((2*r-1)*(2*s-1)*law[r,s] for r,s in law)
+            assert same == (-1)**tau*delta and 4*defect==same**2
+            assert sum((2*r-1)*(2*s-1)*mu[s]/2 for r,s in law)==0
+            def agree(joint_law):
+                return sum((2*r-1)*(2*s-1)*(2*u-1)*(2*v-1)*p*q
+                           for (r,s),p in joint_law.items()
+                           for (u,v),q in joint_law.items())
+            assert agree(law) == delta**2
+            assert agree({(r,s):mu[s]/2 for r,s in law}) == 0
+            tests+=1
+    print("All four-place tables, both actual orders, exact masked and unmasked tests",tests)
+
+    # Product affinity between an answer and its reversal. Evaluate the
+    # exponent after integer subtraction, never as 1 - a rounded probability.
+    print("n   centre    missed   max |d|     L*|bias|    log affinity  L^2 mean bias^2")
+    for n in (64,256,1024):
+        m,t=n**6,n**12*math.isqrt(n)
+        nd=(n//16)**4
+        L=16*t
+        G=192*3*L**3*nd             # divide both counts by the common q D2
+        gain=32*(2*t)**4//n**8
+        D=1179648*nd*n**8
+        assert D*gain == 16*G*L
+
+        def affine(x):
+            v=[0]*74
+            for k in (0,5,10,15,64,65):
+                v[k]=m
+            v[64]+=x[0]*n**5//8
+            return tuple(v)
+
+        for label,base in [("affine",affine)]+[
+                (name,dial.material_wave(n,[Q(1,5),-Q(1,7)],(0,0,0),vac))
+                for name,vac in (("two",False),("removed",True))]:
+            counts=dial.issued_differences(n,base,markers,widths=(m,t))
+            assert len(counts)==74 and all(len(x)==2 for x in counts)
+            missed=set()
+            energy=Q(0)
+            signed=[]
+            peak=Q(0)
+            for i,row in enumerate(counts):
+                for side,shift in enumerate(row):
+                    assert isinstance(shift,int) and shift%16==0
+                    d=Q((-1)**side*shift,gain)
+                    tau=1-side
+                    bias=Q(-shift//16,L*G)
+                    assert bias*D==(-1)**tau*d
+                    assert (abs(shift)+16*G-1)//(16*G)==math.ceil(L*abs(bias))
+                    if L*abs(bias)>1:
+                        missed.add(i)
+                    peak=max(peak,abs(bias))
+                    energy+=bias**2
+                    signed.append(bias)
+            assert missed=={"affine":{66},"two":set(),"removed":{1,5}}[label]
+            if label=="affine":
+                assert peak*D==Q(3,16) and L*peak==Q(math.isqrt(n),6)
+                assert L*L*energy/148==Q(n,36*74)
+                assert sum(signed)==0 and energy>0  # erasing the side first loses everything
+            exponent=math.comb(L,2)*math.log1p(-float(peak**2))
+            x=float(Q(math.comb(L,2))*peak**2)
+            assert -1.00000000001*x <= exponent <= -.99999999999*x
+            print("%4d %8s %7s  %.10g  %.10g  %.10g  %.10g" %
+                  (n,label,sorted(missed),peak*D,L*peak,exponent,L*L*energy/148),flush=True)
+
+
 if __name__ == "__main__":
     geometry()
     symbols()
@@ -1256,6 +1367,7 @@ if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         owner = read_owner(Path(tmp))
         markers = owner.literal_retention()
+        association(owner, markers)
         comparison_unit(owner, markers)
         archive_overlap(owner, markers)
         price_from_prefix(owner, markers)
