@@ -284,13 +284,13 @@ def fields():
 
 def revised_clock():
     # The earlier tests still use clock334.c. Check this application on
-    # the actual 0322296d owner, including the full turn and final exchange.
+    # the actual 23886b1b owner, including the full turn and final exchange.
     owner = (Path(__file__).resolve().parents[2] /
              "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/"
              "2026-12-18/check_gr_execution.py")
-    expected = "1ab5c388eeebd1cff19121d6b5cd759ccaa0a22375259896f30c1ea1a5a65b3c"
+    expected = "e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112"
     if sha256(owner.read_bytes()).hexdigest() != expected:
-        raise RuntimeError("Use the #334 owner at 0322296df75c39b3622667044f9c62dcd2494076")
+        raise RuntimeError("Use the #334 owner at 23886b1b47c1e0538ec447f7ddd5b29169397805")
     spec = spec_from_file_location("charged_clock", owner)
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -548,6 +548,123 @@ def retained_gain(v, markers):
     print("Fixed fee per address bit: 16*(5/8)^6 =", 16*u**6, "< 1")
 
 
+def delivered_response(v):
+    """Read the old sign on the input and at full exchanges only.
+
+    Compute each carrier's true open, unnormalized transfer. Its two
+    columns are indexed by the initial signature. R is never a second g.
+    """
+    from scipy import sparse as sp
+
+    p = v.p
+    unit, swap = np.arange(4), np.array([0, 2, 1, 3])
+    base = v.complete_birth([unit, swap], 1, mode="released")
+    extended = v.complete_birth([unit, unit], 0, base,
+                                (11, [unit, swap], 1), "released")
+    initial = np.array([p, p*p])
+    terminal = []
+    for clock, previous in ((base, 0), (extended, base["ticks"])):
+        # Replay the proposed #334 interval calculation before testing
+        # whether a full exchange alone would suffice.
+        v.ordered_calls(clock, previous)
+        S, g = clock["S"], clock["g"]
+        V = sp.block_diag((S, g), format="csr")
+        assert np.all(np.diff(V.indptr)[2:] == 1)
+        assert np.all(V.indices < np.arange(2, V.shape[0]))
+        # Independent reconstruction from the tree, including the old g.
+        multiplicity = np.bincount(V.indices, minlength=V.shape[1])
+        assert set(multiplicity) == {1, 2}
+        degree = multiplicity[V.indices]
+        active = np.r_[clock["P"].diagonal(), np.ones(g.shape[0])]
+        increment = (degree == 2)*(2-active[2:])
+        assert np.allclose(V.data**2, p**increment, atol=2.e-14, rtol=0)
+        nominal = np.r_[1, 2, increment]
+        origin = np.zeros(V.shape[0], dtype=int)
+        origin[1] = 1
+        stage = np.zeros(V.shape[0], dtype=int)
+        for y, x in enumerate(V.indices, start=2):
+            origin[y] = origin[x]
+            nominal[y] += nominal[x]
+            stage[y] = stage[x]+1
+        end = g.shape[0]
+        mu = p**nominal[-end:]
+        assert abs(mu.sum()-1) < 1.e-12 and list(origin[-end:]).count(0) == 1
+        assert stage[-end:].min() == stage.max() == clock["ticks"]
+        assert np.all(np.diff(stage) >= 0)
+        # Propagate columns in chronological order, without observing P/Q.
+        edges = np.r_[0, np.where(np.diff(stage))[0]+1, len(stage)]
+        def issue(data):
+            out = np.eye(2)
+            for a, b, c in zip(edges, edges[1:], edges[2:]):
+                parents = V.indices[b-2:c-2]-a
+                assert parents.min() >= 0 and parents.max() < b-a
+                out = data[b-2:c-2, None]*out[parents]
+            actual = (out**2) @ initial
+            factor = actual.sum()
+            assert np.max(abs(actual/(mu*factor)-1)) < 1.e-11
+            assert np.max(abs(out.T@out-factor*np.eye(2))) < 1.e-11
+            return out, factor
+
+        bare, total = issue(V.data)
+        assert abs(total-1) < 1.e-12
+        # Test both channels and their effects using unequal, unknown
+        # receiver strengths. They act on already occupied terminal axes.
+        sensor = np.array([.73, .41])
+        local = sensor[origin[-end:]]
+        assert np.max(abs(local[:, None]*bare-bare*sensor)) < 1.e-12
+        assert np.max(abs(local[:, None]**2*bare-bare*sensor**2)) < 1.e-12
+        lifted = bare.T @ (local[:, None]**2*bare)
+        assert np.max(abs(lifted-np.diag(sensor**2))) < 1.e-12
+        # One surplus unit on *each* release's final exchange. The raw
+        # archive detector still respects the #334 intertwiners, because
+        # each replacement final column has the same tariff.
+        dates = [clock["ticks"]] + ([previous] if previous else [])
+        extra = np.isin(stage[2:], dates)
+        paid, z = issue(V.data*np.where(extra, p, 1.))
+        R = paid.T @ (local[:, None]**2*paid)
+        assert np.max(abs(R-z*lifted)) < 1.e-12
+        assert abs(R[0, 0]/lifted[0, 0]-p**(2*len(dates))) < 1.e-12
+        # For arbitrary inputs, even with a spectator, conditioning hides
+        # this fee. Testing the raw operator is a different question.
+        psi = np.array([[.1, .4j], [.2-.3j, .7]])
+        def reduced(X):
+            Y = X @ psi
+            B = Y.conj().T @ Y
+            return B/np.trace(B)
+        assert np.max(abs(reduced(paid)-reduced(bare))) < 1.e-12
+        # Remove the full signature test. A alone then passes even if
+        # there is a real excess unit on every B at the last exchange.
+        only_b = V.data.copy()
+        only_b[-end+1:] *= p
+        row = only_b[-end:]**2/g.data**2
+        assert row[0] == 1 and np.max(abs(row[1:]-p**2)) < 1.e-12
+        dist = mu*row
+        assert dist[0]/dist.sum() > p and abs(dist.sum()-p-p**4) < 1.e-12
+        # A local calibration depending on the release can conceal the
+        # fee in a composed readout but fails the separate detector test.
+        wanted = p**6
+        rescaled = wanted/z
+        assert 0 < rescaled < 1 and abs(rescaled*z-wanted) < 1.e-12
+        assert abs(rescaled-wanted) > 1.e-3
+        # Shift an entrance fee through BB, as in the #334 hostile case.
+        # It passes every full-to-full test after the first release.
+        shifted = V.data.copy()
+        shifted[stage[2:] == 1] *= p
+        bb, = np.flatnonzero((stage == 1) & (active == 0))
+        shifted[bb-2] /= p
+        shifted[V.indices == bb] *= p
+        moved, prefix = issue(shifted)
+        assert np.max(abs(moved-p*bare)) < 1.e-12
+        assert abs(prefix-p*p) < 1.e-12
+        terminal.append((z, prefix))
+        print("Full exchange, leaves, raw A ratios (per exchange, shifted BB):",
+              end, "%.12g %.12g" % (z, prefix))
+        print("B-only excess, A share. Compensator for a fixed raw answer:",
+              "%.12g %.12g" % (dist[0]/dist.sum(), rescaled))
+    assert terminal[1][0] < terminal[0][0] < 1
+    assert abs(terminal[1][1]-terminal[0][1]) < 1.e-12
+
+
 def charging():
     v = revised_clock()
     x, y = [renewal_clock(v, t) for t in (0, 1)]
@@ -559,6 +676,7 @@ def charging():
     markers = v.literal_retention()
     v.old_dial(markers)
     retained_gain(v, markers)
+    delivered_response(v)
 
 
 if __name__ == "__main__":
