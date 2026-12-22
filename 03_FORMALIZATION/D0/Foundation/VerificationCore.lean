@@ -527,7 +527,7 @@ theorem one_strategy_iff {H Strategy Signal : Type}
   · rintro ⟨plan,decode,hd⟩
     exact ⟨plan,fun h k eq => (hd h).symm.trans ((congrArg decode eq).trans (hd k))⟩
   · classical
-    rintro ⟨plan,constant⟩
+    rintro ⟨plan,sameAnswer⟩
     refine ⟨plan,fun s => decide (∃ k, seen k plan = s ∧ required k = true),?_⟩
     intro h
     cases value : required h with
@@ -535,6 +535,6 @@ theorem one_strategy_iff {H Strategy Signal : Type}
     | false =>
       apply decide_eq_false
       rintro ⟨k,eq,hk⟩
-      exact Bool.noConfusion (value.symm.trans ((constant h k eq.symm).trans hk))
+      exact Bool.noConfusion (value.symm.trans ((sameAnswer h k eq.symm).trans hk))
 
 end D0.Foundation.VerificationCore
