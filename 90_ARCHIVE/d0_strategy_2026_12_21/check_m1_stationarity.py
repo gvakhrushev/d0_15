@@ -1784,11 +1784,8 @@ def paired_inputs():
           sorted(attained.items()),"rank visible vs undone",0,8,flush=True)
 
 
-def ordered_receipts(clock,p,turn,*,original=False):
-    """One old binary distinction, from a fixed physical date.
-    Keep all refusals and the terminal g, before passive R. The
-    repeated request stops at the last exchange if it comes first.
-    """
+def receipt_paths(clock,p):
+    """One open g, the true predecessors and all occupied inputs."""
     from scipy import sparse
     V = sparse.block_diag((clock["S"],clock["g"]),format="csr")
     n,m = V.shape[1],V.shape[0]
@@ -1816,6 +1813,100 @@ def ordered_receipts(clock,p,turn,*,original=False):
     assert np.array_equal(number[A],dates) and np.max(abs(mu[A]-p))<1.e-11
     assert parent[4]==1 and depth[4]==1 and not active[4]
     layers = np.split(np.arange(m),A[1:])
+
+    def paid_mass(charge):
+        w = np.r_[p,p*p,V.data**2*p**(2*charge[2:])]
+        for y in layers[1:]:
+            w[y] *= w[parent[y]]
+        return w
+
+    return V,parent,active,depth,previous,number,mu,layers,paid_mass
+
+
+def numbered_receipt(paths,p,turn,*,original=False):
+    """Check the preannounced calendar independently of the other probes."""
+    V,parent,active,depth,_,number,mu,layers,paid_mass = paths
+    m,n = V.shape
+    L = len(layers)-1
+    b = next(j for j in range(1,L) if active[layers[j]].all())
+    # §21. Count every birth up to the FIRST disclosure b. The only
+    # subsequent date of this request is the actual g of the last issue.
+    # The b-th ticket therefore comes at b or g (including a shortfall).
+    E,D = layers[b],layers[L]
+    ready = np.zeros(m,dtype=bool)
+    ready[E] = number[E]==b
+    for y in layers[b+1:]:
+        ready[y] = ready[parent[y]]
+    share = p+p**(b+1)  # A and B followed by b-1 letters A
+    assert ready[E].sum()==2 and abs(mu[D[ready[D]]].sum()-share)<1.e-11
+
+    def calendar(fees):
+        w = paid_mass(fees)
+        gains = np.bincount(parent[2:],weights=V.data**2*p**(2*fees[2:]),minlength=n)
+        assert gains.max()<=1+1.e-12
+        a = w[E[ready[E]]].sum()
+        u = w[E].sum()
+        v = w[D].sum()
+        z = w[D[~ready[D]]].sum()
+        assert abs(a/u-share)+abs(1-z/v-share)<1.e-11
+        assert np.max(abs(w[D]/v/mu[D]-1))<1.e-11
+        raw = a/(a+z)
+        # Sum each paid column once, on the open interval ending at g.
+        x = np.arange(E[0],n)
+        loss = np.dot(w[x],1-gains[x])
+        assert abs(loss-(u-v))<2.e-11
+        assert abs((raw-share)*(a+z)-share*(1-share)*loss)<2.e-11
+        return raw
+
+    rates = np.zeros(m,dtype=int)
+    first = rates.copy()
+    first[2:5] = (2,2,1)
+    first[parent==4] = 1
+    last = rates.copy()
+    last[n:] = 1
+    assert abs(calendar(rates)-share)<1.e-11
+    assert abs(calendar(first)-share)<1.e-11
+    assert calendar(last)>share
+    if original:
+        assert (n,b,L,len(D))==(61465,13,26,4097)
+        # (61л) on #334's two unmodified l=3 clocks. D is the identity
+        # at disclosure, the turn and the end. Reprice every open edge.
+        hidden = np.unique(depth[(depth>b)&~active])
+        work = np.union1d(hidden-1,hidden)
+        assert len(hidden)==4 and len(work)==6
+        code = np.arange(64)
+        for order in ([0,1,2,3],[0,2,1,3]):
+            i,j = np.take(order,code//16),code//4%4
+            f = ((i%2==0)&np.isin(j,[1,2])).astype(int)-((i%2==1)&(j==3*(i//2)))
+            change = np.zeros(m,dtype=int)
+            for t in hidden:
+                y = layers[t][1:]
+                change[y] = np.tile(f,64)*(~active[y])
+            fees = 2*np.isin(depth[parent],work)+change-change[parent]
+            assert fees.min()==0 and fees.max()>2
+            # The fee is constant on all children of any one input.
+            # Hence T=U diag(p**fee) with the very same R. The *whole*
+            # operator is contractive by complete_birth's unitarity check.
+            column = np.zeros(n,dtype=int)
+            column[parent[2:]] = fees[2:]
+            assert np.array_equal(column[parent[2:]],fees[2:])
+            q = calendar(fees)
+            assert abs(q-share/(share+(1-share)*p**24))<1.e-11 and q>.99999
+        print("Scheduled ticket: order, b, g, early names, late names, old, paid with excess",
+              turn,b,L,ready[D].sum(),(~ready[D]).sum(),round(share,12),round(q,12),flush=True)
+
+
+def ordered_receipts(clock,p,turn):
+    """One old binary distinction, from a fixed physical date.
+    Keep all refusals and the terminal g, before passive R. The
+    repeated request stops at the last exchange if it comes first.
+    """
+    paths = receipt_paths(clock,p)
+    numbered_receipt(paths,p,turn)
+    V,parent,active,depth,previous,number,mu,layers,paid_mass = paths
+    m,n = V.shape
+    L = len(layers)-1
+    dates,A = np.unique(depth,return_index=True)
     start = np.flatnonzero(active[:n])
     ends = np.flatnonzero(active & (depth>0))
     out = previous[ends]
@@ -1904,9 +1995,7 @@ def ordered_receipts(clock,p,turn,*,original=False):
     b = next(j for j in dates[1:] if active[layers[j]].all())
     assert b<L
     def old_origin(charge):
-        w = np.r_[p,p*p,V.data**2*p**(2*charge[2:])]
-        for y in layers[1:]:
-            w[y] *= w[parent[y]]
+        w = paid_mass(charge)
         E,D = layers[b],layers[L]
         a,g = w[E[0]],w[D[0]]
         r,t = w[E[1:]].sum(),w[D[1:]].sum()
@@ -1948,60 +2037,6 @@ def ordered_receipts(clock,p,turn,*,original=False):
     assert abs(w[lo]/mu[hi]-1)+abs(w[hi]/mu[lo]-1)<1.e-10
     print("One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights",
           turn,int(b),int(L),round(float(bias[0]),10),round(float(w[lo]/mu[lo]),10),flush=True)
-
-    # §21. Count every birth up to the FIRST disclosure b. The only
-    # subsequent date of this request is the actual g of the last issue.
-    # The b-th ticket therefore comes at b or g (including a shortfall).
-    E,D = layers[b],layers[L]
-    ready = np.zeros(m,dtype=bool)
-    ready[E] = number[E]==b
-    for y in layers[b+1:]:
-        ready[y] = ready[parent[y]]
-    share = p+p**(b+1)  # A and B followed by b-1 letters A
-    assert ready[E].sum()==2 and abs(mu[D[ready[D]]].sum()-share)<1.e-11
-
-    def calendar(fees):
-        _,w = old_origin(fees)
-        gains = np.bincount(parent[2:],weights=V.data**2*p**(2*fees[2:]),minlength=n)
-        assert gains.max()<=1+1.e-12
-        a = w[E[ready[E]]].sum()
-        u = w[E].sum()
-        v = w[D].sum()
-        z = w[D[~ready[D]]].sum()
-        assert abs(a/u-share)+abs(1-z/v-share)<1.e-11
-        assert np.max(abs(w[D]/v/mu[D]-1))<1.e-11
-        raw = a/(a+z)
-        # Sum each paid column once, on the open interval ending at g.
-        x = np.arange(A[b],n)
-        loss = np.dot(w[x],1-gains[x])
-        assert abs(loss-(u-v))<2.e-11
-        assert abs((raw-share)*(a+z)-share*(1-share)*loss)<2.e-11
-        return raw
-
-    assert abs(calendar(rates)-share)<1.e-11
-    assert abs(calendar(first)-share)<1.e-11
-    assert calendar(last)>share
-    if original:
-        assert (n,b,L,len(D))==(61465,13,26,4097)
-        # (61л) on #334's two unmodified l=3 clocks. D is the identity
-        # at disclosure, the turn and the end. Reprice every open edge.
-        hidden = np.unique(depth[(depth>b)&~active])
-        work = np.union1d(hidden-1,hidden)
-        assert len(hidden)==4 and len(work)==6
-        code = np.arange(64)
-        for order in ([0,1,2,3],[0,2,1,3]):
-            i,j = np.take(order,code//16),code//4%4
-            f = ((i%2==0)&np.isin(j,[1,2])).astype(int)-((i%2==1)&(j==3*(i//2)))
-            change = np.zeros(m,dtype=int)
-            for t in hidden:
-                y = layers[t][1:]
-                change[y] = np.tile(f,64)*(~active[y])
-            fees = 2*np.isin(depth[parent],work)+change-change[parent]
-            assert fees.min()==0 and fees.max()>2
-            q = calendar(fees)
-            assert abs(q-share/(share+(1-share)*p**24))<1.e-11 and q>.99999
-        print("Scheduled ticket: order, b, g, early names, late names, old, paid with excess",
-              turn,b,L,ready[D].sum(),(~ready[D]).sum(),round(share,12),round(q,12),flush=True)
 
 
 def nested_clock(c, markers):
@@ -2388,7 +2423,7 @@ def nested_clock(c, markers):
         close(total,bill)
         assert u.shape[0]-a.shape[0]==2*d
         if long:
-            ordered_receipts(old,p,turn,original=True)
+            numbered_receipt(receipt_paths(old,p),p,turn,original=True)
             ordered_receipts(added,p,turn)
             return bill,total,heat,old["size"],added["size"]
         new = v.complete_birth([one,one],0,added,(11,[one,swap],1),"released")
