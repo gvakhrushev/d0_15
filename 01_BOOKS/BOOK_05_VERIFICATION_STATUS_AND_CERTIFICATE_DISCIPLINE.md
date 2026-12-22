@@ -1,6 +1,6 @@
 # BOOK 05 — Verification, Proof Ownership, and Certificate Discipline
 
-A reader checking a claim needs the exact statement, its assumptions, the evidence and the next use. The [claim registry](../02_REGISTRY/claims.csv) records release and Lean statuses separately. Read the cited theorem or run the cited program before carrying a result into another book.
+A reader checking a claim needs the exact statement, its assumptions, the evidence and the next use. The [claim registry](../02_REGISTRY/claims.csv) records release and Lean statuses separately. For gravity, [four counterexamples](#0530-four-ways-to-reject-a-gravity-interpretation) show how to test the scope of a claim.
 
 **Standard-language guide.** A carrier is a state space. A selector ranks alternatives. A bridge specifies how to transfer a result between models. A passport specifies an external comparison. The [vocabulary](../02_REGISTRY/VOCABULARY.md) gives the mathematical definitions and the extra hypotheses behind physical interpretations.
 
@@ -462,6 +462,19 @@ Historical labels for scalar projectors, Yukawa transfer, meson transfer and spi
 ## 05.29 Informational mechanics and seam closure classes
 
 For the complementary channel the positive operator $QU^\dagger PUQ=(PUQ)^\dagger(PUQ)$ measures the reverse transfer. The forward and reverse channels, a clock-sector ratio, a continuous interpolation and a macroscopic emission law require separate arguments. Identify the retained and discarded data and derive the dynamics before interpreting either channel as a horizon.
+
+## 05.30 Four ways to reject a gravity interpretation
+
+Use the [unchanged studies and programs](../90_ARCHIVE/d0_closure_2026_12_22/README.md) with the [joint tests](../05_EXPERIMENTS/CausalIntervals/README.md). They read a specific revision of the theory. A successful run checks the stated calculations. Scientific acceptance uses the [assembly](../02_REGISTRY/gr_assembly/VIEW.md).
+
+| Proposed inference | Keep fixed | Decisive control |
+|---|---|---|
+| A final answer was available earlier | Holder and deadline | Release the old mask after the deadline. Late recovery is exact while the early conditional laws coincide. |
+| A count identifies a four-dimensional order | Interior events and strict comparison | Ten equal chains approach the right pair fraction and the wrong triple fraction. Even all counts miss an unknown conformal registration density. |
+| The metric determines the scalar motion | Metric, kinetic tensor and central first derivatives | A circle and a straight trajectory give the same source and different accelerations. |
+| All local checks have fixed the energy | Mixed fluxes, relative scalar balance and every loop-origin density | The expanding solution with $C=15/16$ fails the temporal and both scalar comparisons on both sides. |
+
+For each proposed repair, state the earliest measurement that distinguishes the two cases. Include failures and the full price of any additional reader. Record the raw orientation and normalization before comparing numerical values. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) can now reserve the rest direction for a check when a separate triple statistic supplies the trace. Correlated errors between these measurements still need a joint bound.
 
 ## Historical sources
 

@@ -1,6 +1,6 @@
 # BOOK 09 — Gravitational Waves and Quantum Interferometry
 
-**What reaches a detector?** The finite calculation supplies a projection and two candidate dimensionless numbers. A measured strain needs a source, propagation, detector response and a time calibration. This book follows those distinctions through the available tests.
+**What reaches a detector?** The finite calculation supplies a projection and two candidate dimensionless numbers. A measured strain needs a source, propagation, detector response and a time calibration. The [two scalar waves](#0910-a-scalar-wave-and-a-change-in-the-metric-source) also test which physical coupling can affect the source.
 
 ## 09.00 Three kinds of evidence
 
@@ -104,3 +104,14 @@ An observable train needs nonzero reflectivity, a scattering response and separa
 The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.json) and [control matrix](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_NEGATIVE_CONTROL_MATRIX.csv) record what was proposed (`D0-HORIZONLESS-ECHO-PASSPORT-001`, `D0-ECHO-NEGATIVE-CONTROL-PROTOCOL-001`). The historical status string predates the present review. Without a numerical window, recovery threshold and statistical decision rule the comparison remains incomplete.
 
 **Back to gravity.** Even a successful wave search would leave the physical source, the independent equations and both limit arguments in [the GR closure contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) to be justified.
+
+## 09.10 A scalar wave and a change in the metric source
+
+On the [two-field null solution](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77и-две-волны-материи-и-общая-кривизна) let $\Phi_a=\alpha_a u$ for a null coordinate $u$. Both scalar traces vanish and the source in the $uu$ component is $3(\alpha_0^2+\alpha_{15}^2)$. If the two readings receive weights $1+r$ and $1-r$, the change in the required curvature is
+
+$$
+ 3r(\alpha_0^2-\alpha_{15}^2)=\frac{72}{1225}r
+ \quad\text{for}\quad(\alpha_0,\alpha_{15})=(1/5,-1/7).
+$$
+
+This changes a null component even though the source trace stays zero. A pure metric term $Lg$ has zero trace-free part. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) separates the two errors with a timelike measurement. Equal absolute slopes would hide the weight error. The metric can also carry a free harmonic transverse profile. The local source comparison makes no prediction of measured detector strain without propagation and a calibrated readout.

@@ -4,7 +4,7 @@ Three questions separate a finite calculation from a particle prediction.
 
 1. **What is the state?** Give the space, transition and detector. Explain which records survive.
 2. **What selects the state?** Give the admissible alternatives and a score fixed before comparison. Show why this score applies.
-3. **What is measured?** Supply the map to an observable and the calibration. Distinguish a mass, a decay width and a mixing probability.
+3. **What is measured?** Supply the map to an observable and the calibration. [Two scalar fields](#0425-distinguishing-a-matter-weight-from-a-volume-term) illustrate when a relative weight can be measured.
 
 For example, the two cycles of lengths four and three give two exponents. Assigning them to three particles still needs another datum (§04.8). A degree count alone cannot supply it.
 
@@ -1077,6 +1077,27 @@ F_E=P_EU_E^\dagger Q_EU_EP_E,
 \operatorname{Tr}(F_E)=\frac{359}{\varphi^2}-\varphi^{-5}.
 $$
 This [dilation](../04_CERTIFICATES/vp_edge_alpha_trace_constructive.py) realizes the assigned spectrum. The [zeta identity](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean) counts 358 bulk entries and one corrected entry. The physical origin of the seam remains a separate question. The companion cover of §04.8 also needs an embedding into physical edge dynamics. Its seven coordinates are auxiliary. See `D0-EDGE-ALPHA-001` and `D0-EDGE-002`.
+
+## 04.25 Distinguishing a matter weight from a volume term
+
+The two scalar scales in [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) have fixed independent readings. Consider two explanations of an observed metric error. The [payment ambiguity](../02_REGISTRY/gr_assembly/reviews/same-gain-returns-do-not-fix-source.md) gives opposite changes to their weights at the same total gain. A missing variation of the volume gives an error proportional to the metric. The following test separates them.
+
+Write $J_a=d\Phi_a\otimes d\Phi_a$ and $T_a=3(J_a-\tfrac12\operatorname{tr}_g(J_a)g)$. For this test suppose the measured error relative to equal weights has the form
+
+$$
+ E=L g+r(T_0-T_{15}),\qquad D_J=J_0-J_{15}.
+$$
+
+Here $L$ and $r$ are unknown, and the measured fields keep their original units. Removing one quarter of the trace leaves $S=rU$ with $U=3(D_J-\tfrac14\operatorname{tr}_g(D_J)g)$. On any unit timelike direction $u$ with $U(u,u)\ne0$,
+
+$$
+ r=S(u,u)/U(u,u),\qquad L=\tfrac14\operatorname{tr}_g E+
+                         \tfrac34r\operatorname{tr}_g D_J .
+$$
+
+The [interval moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) give $J_a(u,u)$ and $\operatorname{tr}_gJ_a$ by applying the variance formula to each field separately. Use other directions to test the same two coefficients. An interval with $U(u,u)=0$ cannot identify $r$ this way. Require a measured lower bound on the denominator before using noisy data.
+
+If **all** directions fail, $D_J$ is proportional to $g$. Its rank is at most two, whereas $g$ has rank four. Hence $D_J=0$ and the two gradients agree up to sign, including zero and null gradients. Conversely, this equality makes every value of $r$ invisible in the metric. The [extra expanding branch](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) has this degeneracy, while two unequal null slopes need not. This is an identification test for the stated form of $E$. The scalar equations and the origin of each physical coefficient remain independent checks.
 
 ## Apparatus — sources & open obligations
 

@@ -1,6 +1,6 @@
 # BOOK 08 — Cosmology, Archive, and Observable Transfer
 
-**What is fixed?** The normalized graph Laplacian has an intrinsic two-dimensional invariant sector. The roots used in the proposed $S_{DE}$ window are its eigenvalues. Interpreting the pair as pressure and energy, assigning redshift and predicting a survey statistic each require more information.
+**What is fixed?** The normalized graph Laplacian has an intrinsic two-dimensional invariant sector. The roots used in the proposed $S_{DE}$ window are its eigenvalues. A pressure, redshift or survey prediction needs further data. The [expanding solution with a wrong energy](#0852-the-extra-expanding-solution) tests the field equations before any survey fit.
 
 **Standard-language guide.** A projection separates subspaces. A partial trace discards a tensor factor. A measurement returns a statistic. A phason here starts as a transverse shift of a cut-and-project window. Its dynamics and couplings require a model. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
 
@@ -590,6 +590,40 @@ n_*=\log(1+R_*)/\log\varphi,\qquad \tau_*=n_*h/\Lambda_{\rm act}.
 $$
 
 [Book 07 §07.44](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0744-from-a-fixed-split-to-a-history) explains the missing mass evolution and clock calibration. Choosing $n_*$ from a desired lifetime would fit the answer. `REMNANT-LIFETIME-PASSPORT-TARGET` remains open.
+
+## 08.52 The extra expanding solution
+
+A vanishing contribution at **every** loop origin, vanishing mixed fluxes and a conserved relative scalar current can coexist with the wrong energy. This is a check on the local equations of [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing). It has no fitted dark-energy parameter.
+
+For $t>0$ use spatially flat slices with scale factor $a=t^{3/4}$ and $\Phi_0=\Phi_{15}=-\tfrac12\log t$. Write $H=\dot a/a$. In an orthonormal frame,
+
+$$
+ \begin{aligned}
+ E_{00}&=3H^2-\tfrac32|\dot\Phi|^2=15/(16t^2),\\
+ E_{ii}&=-2\dot H-3H^2-\tfrac32|\dot\Phi|^2=-15/(16t^2),\\
+ b_0&=b_{15}=-5/(8t^2),\qquad e^{2\Sigma}=t^{-2}.
+ \end{aligned}
+$$
+
+Thus $S=0$, $b_-=0$, and $2w=-4\lambda-3b_+=0$. The same factor in the energy and scalar errors gives $C=15/16$. At $t=1$ the initial energy comparison already separates $27/16$ from $12/16$. The [integer comparison](../05_EXPERIMENTS/CausalIntervals/check_price.py) tests both signs of the original coordinates. Its sign convention is that of $W$. At $n=256$ it gives about $-0.937501$ for $e^0{}_0$ and $-1.875000$ for $\ell_0$. The origin density in the [original resolution](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#13-проверка-по-74-показаниям-d0) has magnitude below $9\times10^{-7}$. At the [fixed old address](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) both signs fail. At $n=16,64,256$ the unmatched suffix reaches respectively 3, 6, 13 interior marks for the time column and 6, 13, 26 for the first scalar.
+
+### Controls with identical stress or zero trace
+
+At $a=t^{1/3}$ put $v=\log t$, $c=\sqrt2/3$. Compare the histories $c(1,v)$ and $c(\cos v,\sin v)$. Their values and first derivatives agree at $t=1$. Their kinetic tensors agree for every $t$. Both solve the metric equations. For homogeneous fields $\Box_g=t^{-2}\partial_v^2$ in this background. The straight history solves both wave equations. The circle gives $b=-\Phi/t^2$, with $\Phi\cdot b=-2/9$ at the centre. The common fixed rotation in the price calculation preserves this scalar.
+
+At $a=\sqrt t$ with constant fields, $b=0$ and $w=0$ while $E_{00}=3/(4t^2)$ and $E_{ii}=1/(4t^2)$. Three coordinate normals see no mixed defect. The tilted section in §07.53 detects it. For a spatial test take $e=\operatorname{diag}(1,f,f,1)$ with $\log f=-3(x^2+y^2)/64$ and $\Phi=(x/4,y/4)$. The transverse curvature $-\Delta\log f=3/16$ matches the two spatial gradients. This example detects a wrong sign in the rotation coordinates which purely temporal data can miss.
+
+### Why the relative current matters
+
+If only $S=w=0$ is known, then $d(e^{-2\Sigma}\lambda)=-\tfrac32e^{-2\Sigma}b_-\,dD$. Wherever $dD\ne0$, write $q=e^{-2\Sigma}\lambda=F(D)$ locally. This leaves a function free. For $F(D)=kD$, $k\ne0$, take homogeneous initial data $H=1$, $\Sigma=D=\dot D=0$, $\dot\Sigma=2$. With $u=\dot\Sigma$ and $v=\dot D$ solve
+
+$$
+ \dot H=-3(u^2+v^2)/4,\qquad
+ \dot u=-3Hu-4\lambda/3,\qquad
+ \dot v=-3Hv-2ke^{2\Sigma}/3 .
+$$
+
+Differentiation preserves $3H^2-3(u^2+v^2)/4-\lambda=0$. Hence the initial energy is correct but $\ddot D=-2k/3$ initially. [The analytic check](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py) verifies the constraint. The extra branch, the circle and this example have different causes. A fit to an expansion curve alone cannot decide among the corresponding equations.
 
 ## Sources and scope
 

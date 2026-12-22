@@ -3,7 +3,7 @@
 **What can one infer from a finite cut?** Specify two orthogonal
 complementary projections `P, Q` and a tick `U`. The map `QUP` sends a
 retained input into the complementary subspace. Its squared norm defines
-a positive operator. A spectral bound then controls a loop expansion.
+a positive operator. A spectral bound controls a loop expansion. In the gravity problem, [the difference operator matters](#0242-which-difference-detects-a-missing-mode) for detecting a residual.
 
 **Standard-language guide.** The archive here is the range of `Q`. Tracing
 out an environment, projecting a state and forgetting part of a record
@@ -2668,6 +2668,25 @@ $$
 F_N=(Q_NU_NP_N)^\dagger(Q_NU_NP_N).
 $$
 To use the weight as a probability, specify the remaining outcomes and apply the normalization in §02.22.1.
+
+## 02.42 Which difference detects a missing mode?
+
+The [one-constant estimate](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#what-survives-small-errors) controls the nonconstant part of $q=e^{-2\Sigma}\lambda$ through a derivative. On a periodic $n^4$ grid put $h=1/n$ and use the unitary Fourier transform. Define a positive auxiliary norm by
+
+$$
+ \sigma(k)=4h^{-2}\sum_{\mu=0}^3\sin^2(\pi k_\mu/n),\qquad
+ \|F\|_{-1,h}^2=\sum_{k\ne0}|\widehat F(k)|^2/\sigma(k).
+$$
+
+For the forward difference $D_\mu^+$ the symbol is $(e^{2\pi i k_\mu/n}-1)/h$. The sum of squared moduli is exactly $\sigma(k)$. Parseval therefore gives
+
+$$
+ \|D^+q\|_{-1,h}=\|q-\bar q\|_2 .
+$$
+
+For the centred difference the symbol is $i\sin(2\pi k_\mu/n)/h$. When $n$ is even, all choices with every component either $0$ or $n/2$ vanish. Removing the mean leaves fifteen invisible modes. In particular $(-1)^{j_0+j_1+j_2+j_3}$ has zero mean and unit magnitude at every site. The [periodic calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py) checks this failure at $n=4,8,16$.
+
+An interior patch with a collar needs a boundary estimate or controlled smooth interpolants. To transfer the argument to actual records, compute the error in the discrete contracted Bianchi identity from the independent rows before using this norm. A geometrically small distance between records alone gives no bound on that error.
 
 ## Apparatus — sources & open obligations
 
