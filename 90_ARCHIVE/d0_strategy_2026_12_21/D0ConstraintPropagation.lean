@@ -1,0 +1,167 @@
+import Mathlib.Tactic
+
+/-! The finite-prefix obstruction and the two principal symbols in
+M1_STATIONARITY_RU.md. The existence of physical continuations with the
+required constraints and local response is not asserted here. -/
+
+namespace D0.ConstraintPropagation
+
+/-- No finite reproduction of a nonzero projection if every accessible prefix
+extends to a constraint-preserving datum with a nonzero transverse curvature. -/
+theorem prefix_obstruction {D R : Type*} (x : D) (record : ℕ → D → R) (answer : D → ℝ)
+    (replay : ∀ ε : ℝ, 0 < ε → ∃ n, ∀ y, record n y = record n x →
+        |answer y - answer x| < ε)
+    (access : ∀ n, ∃ y, record n y = record n x ∧ ∃ t : ℝ, t ≠ 0 ∧ t * answer y = 0) :
+    answer x = 0 := by
+  by_contra h
+  obtain ⟨n, hn⟩ := replay _ (abs_pos.mpr h)
+  obtain ⟨y, same, _, ht, hz⟩ := access n
+  have hy := (mul_eq_zero.mp hz).resolve_left ht
+  simpa [hy] using hn y same
+
+/-- If every gradient is killed by the leading divergence, a symmetric
+two-tensor linear in that gradient vanishes. -/
+theorem linear_symbol {I : Type*} (B : I → I → I → ℝ)
+    (sym : ∀ i j k, B i j k = B j i k)
+    (pol : ∀ i j k, B i j k + B i k j = 0) (i j k : I) : B i j k = 0 := by
+  linarith only [sym i j k, sym i k j, sym j k i, pol i j k, pol j i k, pol k i j]
+
+private theorem triangular (a b c x y z : ℝ)
+    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
+    (h₁ : b*x+c*y = 0) (h₂ : a*x+c*z = 0) (h₃ : a*y+b*z = 0) :
+    x = 0 ∧ y = 0 ∧ z = 0 := by
+  have h : 2*a*b*x = 0 := by linear_combination a*h₁ + b*h₂ - c*h₃
+  have hx := (mul_eq_zero.mp h).resolve_left (by exact mul_ne_zero (mul_ne_zero two_ne_zero ha) hb)
+  rw [hx, mul_zero, zero_add] at h₁ h₂
+  exact ⟨hx, (mul_eq_zero.mp h₁).resolve_left hc, (mul_eq_zero.mp h₂).resolve_left hc⟩
+
+abbrev I := Fin 3
+
+private theorem repeats : ∀ i j k l : I, i = j ∨ k = l ∨ i = k ∨ i = l ∨ j = k ∨ j = l := by
+  decide
+
+/-- Polarized quadratic symbol. T is symmetric in both pairs. In a principal
+frame the eigenvalues of the second fundamental form are a,b,c. No sign
+condition, trace-free condition, or assumed pair exchange is used. -/
+theorem quadratic_symbol (T : I → I → I → I → ℝ)
+    (fst : ∀ i j k l, T i j k l = T j i k l)
+    (snd : ∀ i j k l, T i j k l = T i j l k)
+    (div : ∀ i j k l, T i j k l + T i k j l + T i l j k = 0)
+    (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
+    (tr : ∀ k l, a*T 0 0 k l + b*T 1 1 k l + c*T 2 2 k l = 0)
+    (i j k l : I) : T i j k l = 0 := by
+  have thr (p q : I) : T p p p q = 0 := by
+    linarith only [div q p p p, div p p p q, fst p q p p]
+  have swap (p q : I) : T p p q q = T q q p p := by
+    linarith only [div p p q q, div q q p p, snd p q p q, fst p q q p]
+  have h₀ := tr 0 0
+  have h₁ := tr 1 1
+  have h₂ := tr 2 2
+  rw [thr, swap 1 0, swap 2 0, mul_zero, zero_add] at h₀
+  rw [thr, swap 2 1, mul_zero, add_zero] at h₁
+  rw [thr, mul_zero, add_zero] at h₂
+  obtain ⟨h01,h02,h12⟩ := triangular a b c _ _ _ ha hb hc h₀ h₁ h₂
+  have pair (p q : I) : T p p q q = 0 := by
+    fin_cases p <;> fin_cases q <;> first
+      | exact thr _ _
+      | exact h01
+      | exact h02
+      | exact h12
+      | exact (swap _ _).trans h01
+      | exact (swap _ _).trans h02
+      | exact (swap _ _).trans h12
+  have h01' := tr 0 1
+  have h02' := tr 0 2
+  have h12' := tr 1 2
+  rw [thr, snd 1 1, thr, mul_zero, mul_zero, zero_add, zero_add] at h01'
+  rw [thr, snd 2 2, thr, mul_zero, mul_zero, zero_add, add_zero] at h02'
+  rw [thr, snd 2 2, thr, mul_zero, mul_zero, add_zero, add_zero] at h12'
+  have d2 := (mul_eq_zero.mp h01').resolve_left hc
+  have d1 := (mul_eq_zero.mp h02').resolve_left hb
+  have d0 := (mul_eq_zero.mp h12').resolve_left ha
+  have diag (p q r : I) : T p p q r = 0 := by
+    by_cases h : p = q
+    · subst q; exact thr _ _
+    by_cases h' : p = r
+    · subst r; exact (snd _ _ _ _).trans (thr _ _)
+    by_cases h'' : q = r
+    · subst r; exact pair _ _
+    fin_cases p <;> fin_cases q <;> fin_cases r <;> first
+      | contradiction
+      | exact d0
+      | exact d1
+      | exact d2
+      | exact (snd _ _ _ _).trans d0
+      | exact (snd _ _ _ _).trans d1
+      | exact (snd _ _ _ _).trans d2
+  have cross (p q r : I) : T p q p r = 0 := by
+    linarith only [div p p q r, div q p p r, div r p p q, diag p q r,
+      fst p q p r, fst p r p q, fst q r p p]
+  have endpair (p q r : I) : T p q r r = 0 := by
+    linarith only [div p q r r, fst p r q r, snd r p q r, cross r p q]
+  have some_eq := repeats i j k l
+  rcases some_eq with h|h|h|h|h|h
+  · subst j; exact diag _ _ _
+  · subst l; exact endpair _ _ _
+  · subst k; exact cross _ _ _
+  · subst l; exact (snd _ _ _ _).trans (cross _ _ _)
+  · subst k; exact (fst _ _ _ _).trans (cross _ _ _)
+  · subst l; rw [fst, snd]; exact cross _ _ _
+
+/-- The two actual signed counts have opposite, resolved signs when
+    the linear term dominates both the readout resolution and the error. -/
+def resolved (bar plus minus : ℝ) : Prop :=
+  (bar < plus ∧ minus < -bar) ∨ (bar < minus ∧ plus < -bar)
+
+theorem unresolved_bound {bar plus minus u err : ℝ}
+    (p : |plus - u| ≤ err) (m : |minus + u| ≤ err)
+    (h : ¬resolved bar plus minus) : |u| ≤ bar + err := by
+  rw [abs_le] at p m ⊢
+  constructor
+  · by_contra! hn
+    exact h (Or.inr ⟨by linarith, by linarith⟩)
+  · by_contra! hn
+    exact h (Or.inl ⟨by linarith, by linarith⟩)
+
+theorem recovered_control {bar plus minus err : ℝ} (p : |plus| ≤ err)
+    (m : |minus| ≤ err) (small : err ≤ bar) : ¬resolved bar plus minus := by
+  rw [abs_le] at p m
+  rintro (more | less)
+  · exact (not_lt.mpr (p.2.trans small)) more.1
+  · exact (not_lt.mpr (m.2.trans small)) less.1
+
+/-- Pointwise, the frame and the old units mix with the angular rows.
+    All these columns must be tested before solving any internal row.
+    The geometric maps realizing the onto hypotheses are given in §0. -/
+theorem four_comparisons {E A Y U : Type*}
+    (e : E → ℝ) (a : A → ℝ) (y : Y → ℝ) (u : U → ℝ)
+    {P Q R S : Type*}
+    (L : P → A) (X : Q → E) (B : Q → A) (C : R → A) (Y' : R → Y) (F : S → U)
+    (ontoL : Function.Surjective L) (ontoX : Function.Surjective X)
+    (ontoY : Function.Surjective Y') (ontoF : Function.Surjective F)
+    (angular : ∀ p, a (L p) = 0) (spatial : ∀ q, e (X q) + a (B q) = 0)
+    (unit : ∀ s, u (F s) = 0) (origin : ∀ r, y (Y' r) + a (C r) = 0) :
+    (∀ z, a z = 0) ∧ (∀ z, e z = 0) ∧ (∀ z, u z = 0) ∧ (∀ z, y z = 0) := by
+  have ha : ∀ z, a z = 0 := by
+    intro z
+    obtain ⟨p,rfl⟩ := ontoL z
+    exact angular p
+  refine ⟨ha, ?_, ?_, ?_⟩
+  · intro z
+    obtain ⟨q,rfl⟩ := ontoX z
+    simpa [ha] using spatial q
+  · intro z
+    obtain ⟨s,rfl⟩ := ontoF z
+    exact unit s
+  · intro z
+    obtain ⟨r,rfl⟩ := ontoY z
+    simpa [ha] using origin r
+
+#print axioms unresolved_bound
+#print axioms recovered_control
+#print axioms four_comparisons
+#print axioms prefix_obstruction
+#print axioms linear_symbol
+#print axioms quadratic_symbol
+
+end D0.ConstraintPropagation

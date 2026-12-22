@@ -1,0 +1,38 @@
+Bianchi balance, graph at the anchor, six independent lapse defects.
+Two matter directions: free mixed Hessian changes the transverse test by bending
+Degree 1 size 18 det -2
+Degree 2 size 36 det 16*a**2*b**2*c**2
+One initial comparison: C(A,B)-C(B,A) = -3*(A - B)*(u - 1)
+At t=1: identical initial data, scalar prices turn*(7/5,-1/5).
+Source a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd 0c2420394adfbb2503c5ef66b2d5d796d08bc83624493b555b5cf7fdf33d3f23
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+turn n    B_ell0       B_ell15      max_error(nodes links)  max_signed_spread
+-1  8 -1.4084854627  0.1999817150  0.00848546 0.0569929  0.000337511
+-1 16 -1.4021259120  0.2000532766  0.00212591 0.028297  1.43026e-05
+-1 32 -1.4005307419  0.2000143383  0.000530742 0.0141349  8.40687e-07
+-1 64 -1.4001328026  0.2000035248  0.000132803 0.00706519  4.47425e-08
++0  8  0.0008704517  0.0137842775  0.0138263 0.0172594  0.000342212
++0 16  0.0001940358  0.0033814439  0.00338144 0.00870548  1.80399e-05
++0 32  0.0000501522  0.0008393811  0.000840283 0.00435608  1.41824e-06
++0 64  0.0000123972  0.0002097012  0.000209735 0.00217865  5.5762e-08
++1  8  1.4166900061 -0.2091725667  0.0168653 0.0572069  0.000324249
++1 16  1.4041239251 -0.2022413940  0.00413525 0.0283294  1.43026e-05
++1 32  1.4010292559 -0.2005587432  0.00102926 0.0141275  1.31625e-06
++1 64  1.4002568994 -0.2001394308  0.000256956 0.00705893  8.97821e-08
+Scalar unit reference on the curved path 0.4591302159
+n sign    M-L          P-T          R-Y         curve         solution       bar
+ 8 -1 -0.126007466  0.093222813 -0.721923050 -0.461506655 -0.000129499  0.0468750
+ 8 +1  0.126007466 -0.093224082  0.769524068  0.461509705  0.000135962  0.0468750
+16 -1 -0.125007632  0.093758562 -0.748049849 -0.459611627 -0.000032850  0.0468750
+16 +1  0.125007632 -0.093758607  0.751965783  0.459614103  0.000033232  0.0468750
+32 -1 -0.125001907  0.093752860 -0.749798393 -0.459249851 -0.000008240  0.0292969
+32 +1  0.125001907 -0.093752862  0.750216152  0.459256698  0.000008254  0.0292969
+64 -1 -0.125002384  0.093750726 -0.749977051 -0.459160753 -0.000002061  0.0234375
+64 +1  0.125002384 -0.093750726  0.750026763  0.459161018  0.000002061  0.0234375
+Conditional implication only. GR_closed=false.
+'D0.ConstraintPropagation.unresolved_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.recovered_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.four_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.prefix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.linear_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.quadratic_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
