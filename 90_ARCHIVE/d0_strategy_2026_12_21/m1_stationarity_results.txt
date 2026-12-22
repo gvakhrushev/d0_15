@@ -36,6 +36,7 @@ One root, repeated terminal reading 1 4096 late stages detected 25 min condition
 Only first delayed row affected 1 4 0.7639320225
 Same heat, complete price difference 1.0 0.0001258850698
 Same heat, complete price difference 0.381966011 4.80838038e-05
+Occupied names at every stage, working inputs [17, 20] no loss [12, 13, 14, 15, 18, 21, 22, 23, 24] per match 1.202125449e-05 raw order gap 2.404250898e-05 common toll changes sign beyond heat 0.0853614454
 Unit torus, 56 internal equations at the centres. Matter coefficient 268435456/1502700975 0.17863531099392546
 One old sign transported 4 4 1 time layers 96
 One old sign transported 4 256 64 time layers 96
@@ -137,6 +138,10 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.paired_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.receipt_through' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.double_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paid_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.component_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.tour_bound' depends on axioms: [propext, Quot.sound]
+'D0.ConstraintPropagation.one_paid_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.private_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.overlap_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.old_cell' depends on axioms: [propext]

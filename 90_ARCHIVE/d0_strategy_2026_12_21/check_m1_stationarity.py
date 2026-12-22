@@ -1374,6 +1374,34 @@ def receipt_calibration(c, markers):
     u = sp.Rational(19,21)**2
     assert sp.simplify(u*(1-(1-u)/exact**2)-exact**2) > 0
 
+    # One local calculation for each old port, with no common
+    # adjustable charge. A physical replay can change at both ports
+    # between the extremes. Single-port replacements connect them.
+    def component(tags):
+        edges = {}
+        for s, row in enumerate(tags):
+            for port in row:
+                edges.setdefault(port,set()).add(s)
+        seen = {0}
+        while True:
+            reach = {t for s in seen for x in tags[s] for t in edges[x]}
+            if reach==seen:
+                return seen
+            seen = reach
+    pair = [[("A",a),("B",b)] for a,b in [(0,0),(0,1),(1,1)]]
+    assert component(pair)=={0,1,2}
+    separate = [pair[0],pair[2]]
+    assert component(separate)=={0}
+    for hardware in (pair,separate):
+        # All binary cost laws on these four distinct procedures.
+        x = (np.arange(16)[:,None] >> np.arange(4)) & 1
+        admitted = np.ones(len(x),dtype=bool)
+        for (_,a),(_,b) in hardware:
+            admitted &= x[:,a]==x[:,2+b]
+        assert np.count_nonzero(admitted)==(2 if len(hardware)==3 else 4)
+        assert np.all(x[admitted,0]==x[admitted,1])==(len(hardware)==3)
+
+    stage_checks = []
     def check_clock(turn, tail):
         clock = v.complete_birth([unit,unit,tail],turn,mode="locked")
         P, S, g = (clock[k] for k in ("P","S","g"))
@@ -1581,11 +1609,81 @@ def receipt_calibration(c, markers):
         assert np.max(abs((change-sparse.diags(expected)).data),initial=0.)<1.e-12
         print("Only first delayed row affected",turn,int(delay[0]),
               round(p+p**4,12),flush=True)
+        # Compare only actual, occupied edges. The second path follows
+        # the all-A suffix in the B queue (including the invalid format).
+        assert np.all(parent[A[1:]+1]==A[:-1]+1)
+        assert np.all(active[A+1])
+        issued = depth[:n]
+        HS = np.bincount(issued,weights=F.multiply(F).sum(axis=0).A1)
+        W = np.flatnonzero(abs(HS-(60+2*turn))<1.e-8)
+        assert W.size==2 and max(HS[W])<=64
+        lost = np.flatnonzero(HS>1.e-9)
+        empty = np.flatnonzero(HS<1.e-9)
+        assert len(empty)>1 and np.all(active[A[empty+1]])
+        # Recompute the full loss spectrum on the actual contractions.
+        # Heat equality across the two orders uses the common bare clock.
+        bare = sparse.hstack((clock["bare"],clock["R"]@g),format="csr")
+        gauge = clock["gauge"]
+        assert (gauge.T@gauge-sparse.eye(n)).nnz==0
+        def ordered(extra):
+            amp = p**extra
+            field = sparse.diags(amp[issued],format="csr")
+            assert (gauge@field-field@gauge).nnz==0
+            assert (gauge@bare@field-U@field@gauge).nnz==0
+            group = (F@field).tocsr()
+            gram = group@group.T
+            d = gram.diagonal()
+            assert np.max(abs((gram-sparse.diags(d)).data),initial=0.)<1.e-12
+            # Each input has the same attenuation within its actual stage.
+            out = V@field
+            spans = out.multiply(out).sum(axis=0).A1
+            assert np.max(abs(spans/amp[issued]**2-1.))<1.e-12
+            return 33*math.fsum(-np.log1p(-z*d)),d
+        base = np.zeros(L,dtype=int)
+        base[W] = (1,12)
+        charge, d = ordered(base)
+        muted = base.copy()
+        muted[empty] += 1
+        assert np.array_equal(d,ordered(muted)[1])
+        one = base.copy()
+        one[0] += 1
+        altered,d2 = ordered(one)
+        slope = 33*z*HS[0]*(1-p*p)
+        assert slope-1.e-14 < charge-altered < slope/(1-z)+1.e-14
+        assert np.count_nonzero(abs(d-d2)>1.e-10)==1
+        # A common variation on every occupied edge of every stage.
+        gradients = np.empty(L)
+        for i in range(L):
+            dcol = F[:,issued==i]
+            row_cost = dcol.multiply(dcol).sum(axis=1).A1
+            gradients[i] = 33*z*np.sum(row_cost/(1-z*d))
+        assert np.all(gradients>=33*z*HS-1.e-12)
+        assert np.all(gradients<=33*z*HS/(1-z)+1.e-12)
+        assert np.all(gradients[empty]==0)
+        # An extra controlled cost on every path keeps the normalized
+        # responses but breaks the comparison by more than the heat bound.
+        changed, _ = ordered(base+1)
+        assert charge-changed>3/22
+        signal = 33*math.fsum(-np.log1p(-z*p**(2*base[W])))
+        traceA = (mu[A],mu[A+1],active[A],active[A+1],A)
+        stage_checks.append((charge,signal,changed,bare,HS,W,lost,empty,traceA))
         return [33*math.fsum(-np.log1p(-z*r*diag)) for r in (1.,p*p)]
     x, y = (check_clock(t,m) for t,m in enumerate((unit,np.array([0,2,1,3]))))
     for r,lo,hi in zip((1.,p*p),x,y):
         assert abs(hi-lo+4*33*math.log1p(-z*r))<1.e-13
         print("Same heat, complete price difference",round(r,9),round(hi-lo,13),flush=True)
+
+    (x,r,a,U0,H,W,lost,empty,t0),(y,s,b,U1,J,Z,l1,e1,t1) = stage_checks
+    assert x<y and abs(y-x-2*r)<1.e-13
+    assert np.array_equal(W,Z) and s==r and (U0-U1).nnz==0
+    assert np.array_equal(lost,l1) and np.array_equal(empty,e1)
+    assert np.max(abs((J-H)-2*np.isin(np.arange(len(J)),W)))<1.e-10
+    assert all(np.array_equal(u,w) for u,w in zip(t0,t1))
+    assert x-b>3/22 and y-a>3/22
+    print("Occupied names at every stage, working inputs",W.tolist(),
+          "no loss",empty.tolist(),"per match",round(r,14),
+          "raw order gap",round(y-x,14),"common toll changes sign beyond heat",
+          round(x-b-3/22,10),flush=True)
 
 
 def reproduce_bit():

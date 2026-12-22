@@ -698,6 +698,76 @@ theorem double_check {I : Type*} [Fintype I] (μ w x : I → ℝ)
 #print axioms paired_odds
 #print axioms receipt_through
 #print axioms double_check
+/-- The scale at one handoff is measurable from each complete physical
+replay of the charge calculation. Two preparations can share just one
+such input, with the nominal source ratio included. No equality of raw
+charges on unrelated inputs is stipulated. -/
+def Shared {S X H : Type*} (trace : S → X → H) (s t : S) : Prop :=
+  ∃ i j, trace s i = trace t j
+
+theorem paid_component {S X H : Type*} (trace : S → X → H)
+    (μ : S → X → ℝ) (cost : H → ℝ) (scale : S → ℝ)
+    (hp : ∀ s i, 0 < μ s i) (hz : ∀ s, 0 < scale s)
+    (issue : ∀ s i, μ s i * cost (trace s i) / scale s = μ s i)
+    {s t : S} (join : Relation.ReflTransGen (Shared trace) s t) :
+    scale s = scale t := by
+  have local_eq (v : S) (i : X) : cost (trace v i) = scale v :=
+    mul_left_cancel₀ (hp v i).ne' ((div_eq_iff (hz v).ne').mp (issue v i))
+  induction join with
+  | refl => rfl
+  | @tail a b _ h ih =>
+    obtain ⟨i,j,hij⟩ := h
+    exact ih.trans ((local_eq a i).symm.trans (hij ▸ local_eq b j))
+
+/-- Exact converse for a table on the realized inputs. No claim that an
+arbitrary table is physically required or allowed by M1. -/
+theorem component_table {S X H : Type*} (trace : S → X → H)
+    (scale : S → ℝ)
+    (same : ∀ s t, Relation.ReflTransGen (Shared trace) s t → scale s = scale t) :
+    ∃ cost : H → ℝ, ∀ s i, cost (trace s i) = scale s := by
+  classical
+  let hit (h : H) := ∃ s, ∃ i, trace s i = h
+  refine ⟨fun h => if a : hit h then scale a.choose else 1, ?_⟩
+  intro s i
+  have a : hit (trace s i) := ⟨s, i, rfl⟩
+  dsimp only
+  rw [dif_pos a]
+  obtain ⟨j, hj⟩ := a.choose_spec
+  exact same _ _ (.single ⟨j,i,hj⟩)
+
+/-- The previous clock has N = E^l addresses per list. Even the
+unweighted maximum change of all internal fixed-point counts per
+copy only needs l * E. -/
+theorem tour_bound (E : ℕ) (he : 2 ≤ E) (l : ℕ) : l * E ≤ E^l := by
+  induction l with
+  | zero => simp
+  | succ l ih =>
+    cases l with
+    | zero => simp
+    | succ l =>
+      have h : E ≤ E^(l+1) := by
+        simpa only [pow_one] using Nat.pow_le_pow_right (show 0 < E by omega)
+          (show 1 ≤ l+1 by omega)
+      rw [Nat.succ_mul (l+1),pow_succ]
+      exact (add_le_add ih h).trans (by rw [← mul_two]; gcongr)
+
+/-- One working output can suffice, even if all the other responses
+are arbitrarily weak. -/
+theorem one_paid_slot {I : Type*} [Fintype I] (gain : I → ℝ)
+    (q z : ℝ) (s : I) (hp : 0 < q) (hz : 0 ≤ z)
+    (w : ℝ) (paid : 1 ≤ q*w)
+    (nonneg : ∀ i, 0 ≤ gain i) (archive : z*w ≤ gain s) :
+    z ≤ q * ∑ i, gain i := by
+  calc
+    z ≤ z*(q*w) := by simpa only [mul_one] using mul_le_mul_of_nonneg_left paid hz
+    _ = q*(z*w) := by ring
+    _ ≤ q * ∑ i, gain i := mul_le_mul_of_nonneg_left (archive.trans
+      (Finset.single_le_sum (f := gain) (fun i _ ↦ nonneg i) (Finset.mem_univ s))) hp.le
+
+#print axioms paid_component
+#print axioms component_table
+#print axioms tour_bound
+#print axioms one_paid_slot
 #print axioms private_sign
 #print axioms overlap_chain
 #print axioms old_cell
