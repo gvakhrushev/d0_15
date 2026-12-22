@@ -21,6 +21,19 @@ Assembly-Slot: `constitutive`
 
 ## One end-to-end argument on the actual execution
 
+**Correction after the reviewed [§§1–2 counterexample](../../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md), 22 December.**
+The old comparison can leave row 66 equal to 3/16 even though ordinary
+variations of the discrete names vanish. Keep the original action, both
+directions, all 74 rows, both limits and the max dual norm. In
+[§7.7ж.4](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж4-две-отметки-одной-шкалы)
+vary a submitted letter independently on two existing marks of the same
+scale. A missing answer pair bounds the full price in the actual units
+(Ск34–35,42,43х). The converse orders the occupied inputs at fixed
+widths. Check `ordered_iff` and `old_dial` in the same replays below.
+If only a common letter is possible, even the affine counterexample passes
+that test. The physical right to this comparison and the whole charge
+still require independent evidence for `constitutive`. No raw216 change.
+
 **Native realization and final composition, 18 December 2026.**
 At [c729c9df8](https://github.com/gvakhrushev/d0_15/commit/c729c9df84a9987ed86a9385814fedc6b6ba89ed)
 use Books 00 §3e, I §§1–6, III §§3,25,26, VI §§8,40 and Кв14–33.
