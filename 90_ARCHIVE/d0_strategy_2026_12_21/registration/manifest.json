@@ -26,5 +26,11 @@
   "corrections": {
     "base": "a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd",
     "zip_sha256": "22fe2bfecb7ea049b7028a5e3e34c5c5ac238cbda6b201280d253e169a39ccb6"
+  },
+  "immediate": {
+    "base": "a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd",
+    "patch": "RESEARCH.patch",
+    "patch_sha256": "1a2bad9fb8ce324b4693c46d448380eda2d5453c7c773566ba3d8dbbc2febadf",
+    "zip_sha256": "73e029d1bf10deb2ff3cc6cd7dcae48b5df55207bdbf187c0b6f775bc934a675"
   }
 }
