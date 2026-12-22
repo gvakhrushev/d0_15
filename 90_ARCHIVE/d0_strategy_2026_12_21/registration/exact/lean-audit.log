@@ -107,3 +107,24 @@
 'D0GRExecution.one_read_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0GRExecution.old_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0GRExecution.endpoint_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.one_verdict_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.one_verdict_decode' depends on axioms: [propext]
+'D0GRExecution.two_open_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.b_overlap_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.whole_angle_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.three_pass_orbit' depends on axioms: [propext]
+'D0GRExecution.next_contact' does not depend on any axioms
+'D0GRExecution.next_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.occupied_formula_eq' does not depend on any axioms
+'D0GRExecution.compiled_claim' does not depend on any axioms
+'D0GRExecution.after_first_corner' does not depend on any axioms
+'D0GRExecution.first_corner_loss' does not depend on any axioms
+'D0GRExecution.fixed_complements' does not depend on any axioms
+'D0GRExecution.fixed_neutral' does not depend on any axioms
+'D0GRExecution.fixed_absolute_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.two_orders_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.one_gradient_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.wrong_version_shift' does not depend on any axioms
+'D0GRExecution.matched_port' depends on axioms: [propext, Quot.sound]
+'D0GRExecution.history_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.labelled_third_exit' depends on axioms: [propext, Classical.choice, Quot.sound]

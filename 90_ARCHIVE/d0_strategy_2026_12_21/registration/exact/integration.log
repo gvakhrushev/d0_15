@@ -60,12 +60,24 @@ Paid turn mirror counts [144, 160] gain ['9/4', '5/2'] weights ['18/19', '20/19'
 Active cuts, smooth prices and derivatives {'literal': 262144, 'own': 589824, 'shared': 589824, 'opposite': 589824, 'mirror': 589824}
 Two readings, full ranks for repeated and distinct slots 2359296 2457600 shared ruler 15 [36, 40, 36]
 Excess and full determinant, complex cuts, mixed blocks and endpoint 48
+Whole-list verdict, both arms, 256 old names {'service': ('2', '2'), 'absorbed': ('0', '0'), 'neutral': ('19/16', '19/16'), 'direct': ('5/4', '9/8'), 'reverse': ('9/8', '5/4')}
+Whole-list spectrum, rank and turns 8192 48
+Fixed P, fixed W, orders, fibre trials, prepared histories 6 6144 4608 {'plain': ('1', '1'), 'forward': ('3/2', '1/2'), 'backward': ('1/2', '3/2')}
 Exact wave, reference, frame, M bits, R bits, integer digest own 262144 9613 1342 0457231b994e8b873d0b995ff25b0646c4dc15c5e9ae55ab002766d3c332d10d
 Finite field comparisons own literal 1 148 of 148 zero, angles 74 of 74, signed density 0
 Finite field comparisons own own 1 148 of 148 zero, angles 74 of 74, signed density 0
 Finite field comparisons own shared 20/19 144 of 148 zero, angles 72 of 74, signed density -1/76
 Finite field comparisons own opposite 16/17 144 of 148 zero, angles 72 of 74, signed density 1/68
 Finite field comparisons own mirror 18/19 144 of 148 zero, angles 72 of 74, signed density 1/76
+Whole-list field own service 148 74 density 0
+Whole-list field own absorbed 148 74 no division gain zero
+Whole-list field own neutral 148 74 density 0
+Whole-list field own direct 144 72 density -1/76
+Whole-list field own reverse 144 72 density 1/76
+Unsubtracted central faces own 384 one closure count per q D2 57d307eca7d887cc8dfcfcb0e00910593208db91a5b4df8d3317284851ae34b3
+Fixed P field own plain 148 74 density 0
+Fixed P field own forward 144 72 density -1/8
+Fixed P field own backward 144 72 density 1/8
 Joint neighbouring v probes -1 shared price density 0
 Joint neighbouring v probes 1 shared price density -1/38
 Exact wave, reference, frame, M bits, R bits, integer digest shared 262144 9634 1334 22177bd9b44a5460d2b6bc3a17b05beeb3df4648a919d0fbceccbe6d2fd56673
@@ -74,6 +86,30 @@ Finite field comparisons shared own 1 144 of 148 zero, angles 72 of 74, signed d
 Finite field comparisons shared shared 20/19 148 of 148 zero, angles 74 of 74, signed density 0
 Finite field comparisons shared opposite 16/17 144 of 148 zero, angles 72 of 74, signed density 9/340
 Finite field comparisons shared mirror 18/19 144 of 148 zero, angles 72 of 74, signed density 1/40
+Whole-list field shared service 144 72 density 1/80
+Whole-list field shared absorbed 148 74 no division gain zero
+Whole-list field shared neutral 144 72 density 1/80
+Whole-list field shared direct 148 74 density 0
+Whole-list field shared reverse 144 72 density 1/40
+Unsubtracted central faces shared 384 one closure count per q D2 3c78e60d160f59b9af46470fcfded68da13cd3acdb7ba6ca429a54875f6e0fd4
+Fixed P field shared plain 144 72 density 1/80
+Fixed P field shared forward 144 72 density -17/160
+Fixed P field shared backward 144 72 density 21/160
+Exact wave, reference, frame, M bits, R bits, integer digest unit 262144 9641 1342 97c1d42f26dcb3f53d04a52f2cfa94ef1691c3da809dfa13c9e60e08d69f7dee
+Finite field comparisons unit literal 1 144 of 148 zero, angles 72 of 74, signed density 1/12
+Finite field comparisons unit own 1 144 of 148 zero, angles 72 of 74, signed density 1/12
+Finite field comparisons unit shared 20/19 144 of 148 zero, angles 72 of 74, signed density 17/228
+Finite field comparisons unit opposite 16/17 144 of 148 zero, angles 72 of 74, signed density 19/204
+Finite field comparisons unit mirror 18/19 144 of 148 zero, angles 72 of 74, signed density 7/76
+Whole-list field unit service 144 72 density 1/12
+Whole-list field unit absorbed 148 74 no division gain zero
+Whole-list field unit neutral 144 72 density 1/12
+Whole-list field unit direct 144 72 density 17/228
+Whole-list field unit reverse 144 72 density 7/76
+Unsubtracted central faces unit 384 one closure count per q D2 f10f6fd13bc401464457c9d240b4f16b32c8bbe88026531aa0a25000b06eb762
+Fixed P field unit plain 144 72 density 1/12
+Fixed P field unit forward 148 74 density 0
+Fixed P field unit backward 144 72 density 1/6
 moving layers, all site, link and matter equations 74
 profile numerator, dominant and all other coefficients 5598 4920
 moving layer signed comparisons 64 4.601041300375008e-08

@@ -1,4 +1,4 @@
-"""Replay the two price laws on the complete signed stencil."""
+"""Replay the price laws on the complete signed stencil."""
 from pathlib import Path
 import runpy
 
@@ -8,4 +8,6 @@ gains = core["admission_contacts"]()
 core["timed_rotation"](gains)
 core["receipt_slots"](gains)
 core["active_excess"]()
-core["calibrated_wave"](markers,gains)
+whole = core["single_receipt"]()
+fixed = core["fixed_contact"]()
+core["calibrated_wave"](markers,gains,whole,fixed)

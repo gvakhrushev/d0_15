@@ -1960,7 +1960,7 @@ def issued_source(n, sample, markers, together=None):
 
 
 def issued_differences(n, base, markers, together=None, *, widths=None, frame_width=None,
-                       separate=False):
+                       separate=False, absolute_faces=None):
     """Integer differences before division by the gain. The 48 link readings
     are on the four positive outgoing links. Perturb the old bit first.
     The frame can have its own denominator. Its 16 coordinates stay independent.
@@ -2084,6 +2084,8 @@ def issued_differences(n, base, markers, together=None, *, widths=None, frame_wi
                 gain += sign*(b[i] @ column[:, j])
             if not inc:
                 central[key] = gain
+                if absolute_faces is not None:
+                    absolute_faces[key]=gain
             return gain
 
         # Exactly the bases whose two orders can change under this one correction.
@@ -2648,7 +2650,280 @@ def active_excess():
           tested,flush=True)
 
 
-def calibrated_wave(markers, gains):
+def single_receipt():
+    """A single negative answer for an ENTIRE occupied list.
+    The extra partner flips one retained bit. No individual verification
+    is replaced by equality of a coarse record. A unitary list and
+    its inverse carry both true and false claims through the full turn.
+    """
+    from fractions import Fraction as Q
+    # The three old R,T,V controls are freely filled, never set to constants.
+    # These are free factors in the service or restored old word.
+    b,h,k,s,r,zz,t,v = [1<<i for i in range(8)]
+    old = np.arange(256)
+    eye = np.eye(len(old),dtype=np.int64)
+    limits = {}
+    for alpha in (0,1):
+        H,S,R,T,V = [(old&m)!=0 for m in (h,s,r,t,v)]
+        pulsed = H & bool(alpha)
+        choices = {
+            "service":np.ones(len(old),bool),
+            "absorbed":np.zeros(len(old),bool),
+            "neutral":(~S) | ((~R) & (~T) & (~(H&V))),
+            "direct":(~S) | ((~R) & (~T) & (~pulsed)),
+            "reverse":(~S) | ((~R) & (~T) & (pulsed==H)),
+        }
+        for name,free in choices.items():
+            dest = old ^ np.where(free,k,b)
+            need(np.array_equal(dest[dest],old) and np.all(dest!=old),
+                 "one symmetric negative partner at every name")
+            P = eye + eye[dest]
+            need(np.all(P.sum(axis=0)==2) and np.all(P.sum(axis=1)==2),
+                 "same first-open mass conditional on EITHER name")
+            x,y = np.nonzero(P)
+            verdict = (x!=y).astype(int)
+            need(np.array_equal(np.where(verdict,dest[x],x),y) and
+                 np.array_equal(np.where(verdict,dest[y],y),x),
+                 "one truthful global verdict with both decoders")
+            need(np.unique(2*x+verdict).size==len(x) and
+                 np.unique(2*y+verdict).size==len(y),
+                 "no hidden index for the negative reply")
+            need(np.all(((x^y)&zz)==0),"every old version witness preserved")
+            # A second independent occurrence in the same list breaks
+            # the decoder even with exactly the same physical switches.
+            edge = int(dest[0])
+            concat = {(0,edge),(edge,0),(edge,edge)}
+            need(len(concat)==3 and all(u!=(0,0) for u in concat),
+                 "three different passing partners of a single word")
+            gram = P @ P.T
+            need(np.array_equal(gram,2*P),"overlap for a matching of size two")
+            limits[name,alpha] = Q(2*int(free.sum()),len(old))
+            for base,q0,q1,select,wrong in tuples((0,1),repeat=5):
+                gates,change = service_word(alpha,base,q0,q1,select,wrong)
+                full = [g[old%64]+(old//64)*64 for g in gates]
+                n_yes = 0 if wrong else (int(free.sum()) if not change else 0)
+                n_always = 0 if wrong else int((~free).sum())
+                expected = 2*(n_yes+n_always)
+                for route in (full,[np.argsort(g) for g in full[::-1]]):
+                    move = old
+                    for g in route:
+                        move = g[move]
+                    direct = int(np.sum(P*P[move]))
+                    need(direct==int(gram[old,move].sum())==expected,
+                         "complete turn, support shared by adjacent admissions")
+                    need(direct>=int(np.sum(old==move)), "literal returns included")
+                    if not wrong and change:
+                        need(Q(2*len(old)-direct,len(old))==limits[name,alpha],
+                             "measured gain from a real change of b")
+                    if wrong:
+                        need(not direct,"no false acceptance of a wrong version")
+    pairs = {k:tuple(limits[k,a] for a in (0,1)) for k in choices}
+    need(pairs=={"service":(2,2),"absorbed":(0,0),"neutral":(Q(19,16),Q(19,16)),
+                 "direct":(Q(5,4),Q(9,8)),"reverse":(Q(9,8),Q(5,4))},
+         "equal total gain, unequal sources, both endpoints")
+    print("Whole-list verdict, both arms, 256 old names",
+          {k:tuple(map(str,p)) for k,p in pairs.items()},flush=True)
+
+    # Three actual sites, one legal early exception, arbitrary arm
+    # and both values of the old direction marker. There is no freedom
+    # to delete an off-diagonal part of the compressed transition.
+    b,k,arm,mark=1,2,4,8
+    width=16
+    idx=np.arange(width)
+    held=np.arange(width**3,dtype=np.int32)
+    h0,h1,h2=held%width,(held//width)%width,held//width**2
+    theta=z/(1-z)
+    scal=theta/4
+    def f(u):
+        return 2*math.log1p(2*scal*(1+u)+scal**2*(1-u)**2)
+    def df(u):
+        return theta*(1-scal*(1-u))/(1+2*scal*(1+u)+scal**2*(1-u)**2)
+    total=0
+    for tau in (.25,.5,.75):
+        # Pin the two questions before seeing a correction.
+        V=np.zeros((width,width),complex)
+        dV=np.zeros_like(V)
+        for x in idx:
+            angle = -math.acos(math.sqrt(1-tau)) if x&arm else math.acos(math.sqrt(tau))
+            dangle = -1/(4*math.sqrt(tau*(1-tau)))
+            co,si=math.cos(angle/2),math.sin(angle/2)
+            V[x,x],V[x^mark,x]=co,1j*si
+            dV[x,x],dV[x^mark,x]=-si*dangle,1j*co*dangle
+        close(product(V.conj().T,V),np.eye(width),"same occupied tag basis")
+        for a,cp,cm in tuples((0,1),repeat=3):
+            route1=idx^(a*((idx&k)>0)*b)
+            route2=idx
+            route3=route1^(b*np.where((idx&arm)!=0,cm,cp))
+            start=V[np.argsort(route1)]
+            ds=dV[np.argsort(route1)]
+            finish=V.conj().T[:,route3]
+            du=dV.conj().T[:,route3]
+            for bit in (k,b):
+                # For every held list, retain BOTH input and output partners.
+                U=np.empty((held.size,2,2),complex)
+                H=np.empty_like(U)
+                for j,i in tuples((0,1),repeat=2):
+                    x,y=h0^(i*bit),h0^(j*bit)
+                    value,delta = start[h1,x],ds[h1,x]
+                    end,dend = finish[y,h2],du[y,h2]
+                    U[:,j,i] = value*end*(h2==route2[h1])
+                    H[:,j,i] = (value*dend+delta*end)*(h2==route2[h1])
+                gram=U.conj().swapaxes(1,2)@U
+                dgram=H.conj().swapaxes(1,2)@U+U.conj().swapaxes(1,2)@H
+                # Entire compressed operator incl. both off-diagonal entries.
+                ev=np.linalg.eigvalsh(gram)
+                need(np.min(ev)>-1e-12 and np.max(ev)<1+1e-12,"full contraction")
+                saved=np.log1p(theta*ev).sum()
+                deriv=np.trace(np.linalg.solve(np.eye(2)+theta*gram,dgram),
+                               axis1=1,axis2=2).sum().real
+                counts=[8*(1-c if bit==k else 1) for c in (cp,cm)]
+                need(np.count_nonzero(ev>1.e-12)==4*sum(counts),
+                     "active axes include the distinct old correction")
+                close(saved/theta,(counts[0]*f(tau)+counts[1]*f(1-tau))/theta,
+                      "one-bit marked determinant",3.e-11)
+                close(deriv,(counts[0]*df(tau)-counts[1]*df(1-tau))/theta,
+                      "same one-bit angular derivative",3.e-11)
+                # Reversing the physical word transposes all of these blocks.
+                back=U@U.conj().swapaxes(1,2)
+                close(np.linalg.eigvalsh(back),ev,"every reversed singular value")
+                if bit==b and cp+cm>0:
+                    need(np.count_nonzero(U[:,0,1])>0 and np.count_nonzero(U[:,1,0])>0,
+                         "off-diagonal transfers actually occur")
+                total+=1
+    need(total==48,"complete three-site support")
+    print("Whole-list spectrum, rank and turns",2*len(held),total,flush=True)
+    return pairs
+
+
+
+def fixed_contact():
+    """Same question on every pair, same W, same three paid blocks.
+    Only their order changes. The first slot is the one immediately
+    AFTER the first completed Toffoli operation in each order.
+    The old inputs are b, S, a, H, R, V, z (a is the ruler sign).
+    The predicates on c and J are evaluated on fixed fibres here.
+    Their reversible expansions and format checks are in the proof.
+    """
+    from fractions import Fraction as Q
+    old=np.arange(128,dtype=np.int64)
+    b,s,a,h,r,v,z0=[1<<i for i in range(7)]
+    alpha=(old&a)!=0
+    theta=(old&(r|v))!=0
+    partner=old ^ b ^ (s*theta)
+    need(np.array_equal(partner[partner],old) and np.all(old!=partner),
+         "one common involution on the full slot")
+    # The same operator, including its action on discordant pairs.
+    P=(old[:,None]==old[None,:]) | (old[:,None]==partner[None,:])
+    i,j=np.nonzero(P)
+    need(np.array_equal(P,P.T) and np.all(P.sum(axis=0)==2) and
+         np.array_equal(np.where(i==j,i,partner[i]),j) and
+         np.array_equal(np.where(i==j,j,partner[j]),i),
+         "one fixed first admission, both old names on the same single bit")
+    overlap=P.astype(int) @ P.T.astype(int)
+    need(np.array_equal(overlap,2*P),"exact overlap before and after a transfer")
+    def xor(w,cond):
+        return old^(w*np.asarray(cond,dtype=np.int64))
+    def gate_block(k,c,active):
+        tmp=h if k==0 else a
+        bit=((old&tmp)!=0)^(k==2)
+        Z=xor(s, ((old&b)!=0)&bit)
+        F=xor(b, c//4==k//4)
+        G=xor(tmp, c%4==k%4)
+        corner=(Z,F,Z,G,Z,F,Z,G)
+        D=xor(b, ((old&s)!=0)&active)
+        return (*corner,D,*corner,D)
+    def run(word,x):
+        for move in word:
+            x=move[x]
+        return x
+    trials=0
+    weights={}
+    # The three blocks add [c=k]J_k. The residual branch on a
+    # changes b by its genuine active bit; z reacts to a bad version.
+    for c in range(16):
+        for flags in tuples((0,1),repeat=3):
+            blocks=[gate_block(k,c,bool(flags[k])) for k in range(3)]
+            for k,block in enumerate(blocks):
+                need(np.array_equal(run(block,old),xor(b,(c==k)*flags[k])),
+                     "temporary use of b, borrowed sign and S all restored")
+                need(all(np.array_equal(g[g],old) for g in block),
+                     "an inverse on every occupied sign, not a blank scratch bit")
+            for u0,u1,bad in tuples((0,1),repeat=3):
+                rest=np.where(alpha,u1,u0)
+                change=rest ^ (flags[c] if c<3 else 0)
+                expected=old^(b*change)^(z0*bad)
+                suffix=(xor(b,rest),xor(z0,bad))
+                for sigma in permutations(range(3)):
+                    word=tuple(g for k in sigma for g in blocks[k])+suffix
+                    k=sigma[0]
+                    g=word[0]
+                    need(np.array_equal(run(word,old),expected),
+                         "all six orders on the very same full input")
+                    local=word[1:]+word[:1]
+                    shifted=run(local,old)
+                    need(np.array_equal(shifted,g[expected[g]]),
+                         "rotated word at the same paid slot")
+                    need(np.array_equal(run(local[::-1],shifted),old),
+                         "actual inverse on all inputs, including refusals")
+                    label=(((old&h)!=0),alpha,~alpha)[k]
+                    need(np.array_equal(shifted,expected^(s*label*change)),
+                         "the real image of the old b changes b and possibly S")
+                    common=overlap[old,shifted]
+                    first=~P[old,shifted]
+                    need(np.array_equal(common,2*(~first)),
+                         "all signatures at two neighbouring contacts")
+                    for t in (0,1):
+                        arm=alpha==t
+                        m=int(arm.sum())
+                        count=int(common[arm].sum())
+                        if bad:
+                            need(count==0,"false version cannot survive both contacts")
+                        elif not change[arm][0]:
+                            need(count==2*m,"a good unchanged answer gives both signatures")
+                        else:
+                            loss=int(first[arm].sum())
+                            value=Q(2*m-count,m)
+                            need(value==Q(2*loss,m)==weights.setdefault((k,t),value),
+                                 "independent gain from a real correction in each fibre")
+                    trials+=1
+    # Follow actual prepared histories, with both old signs and all
+    # three corrected questions. No flag or timing bit is appended.
+    cases=0
+    for sigma,c in tuples(permutations(range(3)),range(3)):
+        word=tuple(g for k in sigma for g in gate_block(k,c,True))
+        local=word[1:]+word[:1]
+        chain=[old]
+        for g in local[:-1]:
+            chain.append(g[chain[-1]])
+        def move(tape):
+            return [local[i-1][tape[i-1]] for i in range(len(tape))]
+        def accepts(x,y):
+            return P[x[0],y[0]] & np.all(np.array(x[1:])==np.array(y[1:]),axis=0)
+        once=move(chain)
+        twice=move(once)
+        for initial in (old,partner):
+            held=[initial]+chain[1:]
+            first=~accepts(once,held)
+            second=(~first)&(~accepts(twice,held))
+            need(accepts(chain,held).all() and np.all(first^second),
+                 "each real correction reaches exactly one of the two exits")
+            for t in (0,1):
+                arm=alpha==t
+                need(Q(2*int(first[arm].sum()),int(arm.sum()))==weights[sigma[0],t],
+                     "measured first-exit coefficient, no access to the control at P")
+            cases+=len(old)
+    pairs={name:tuple(weights[k,t] for t in (0,1))
+           for k,name in enumerate(("plain","forward","backward"))}
+    need(pairs=={"plain":(1,1),"forward":(Q(3,2),Q(1,2)),"backward":(Q(1,2),Q(3,2))},
+         "one and the same raw amplification as the literal device")
+    need(trials==6144 and cases==4608,"every order, predicate, spare code and old version")
+    print("Fixed P, fixed W, orders, fibre trials, prepared histories",6,trials,cases,
+          {k:tuple(map(str,p)) for k,p in pairs.items()},flush=True)
+    return pairs
+
+
+
+def calibrated_wave(markers, gains, entire, fixed):
     """Exact two-sided finite test of the metric source on a single record.
     The sampling widths are finite witnesses. No near-zero test is used.
     Returning a wrong integer invalidates the identity, including in the
@@ -2733,6 +3008,41 @@ def calibrated_wave(markers, gains):
              "fff1282233b26fa9b86df5a4682f77b8c0dbcfcd88246861103ee0085887b61da71fe1912502da4b477ebfae"
              "c4e979810bd80774f6ab70c1f31c47324edaa9239dcfde79dca29ac1137c465e800000",16),
          "22177bd9b44a5460d2b6bc3a17b05beeb3df4648a919d0fbceccbe6d2fd56673"),
+        ("unit", int(
+             "13a22c9ffcaea12c5840c7a73866ba8970072aa768f7a14956051bd1371b22cd371fc6ab9d9231d063a19735"
+             "a30737a4edd2f5e3e79ea0a96c1ae3984cd7ee95722f2df264e90e450921829912bcfc67be802ef25722611f"
+             "f58c9de527af36a24e3b4306d23e00457676345204cff8b1268384ac8ff09636f1bd77ec21f5c0ad18168e36"
+             "186e4b5612da1bd8f90c8d40905105860f43031534b0426e60b172a905504810997938f908be7f12ec2b14e1"
+             "25bd4818643571665b0e5b6d003872eaf4f3895c2605dbf4474598a6035cde9a00d8d5e8204e8d5c44f6e199"
+             "d04609ab6ef55a9a38a6f1252f94125b271323c61b0a294f98d7e0046ef26d02ede2b386e34bf7ec4d1d536f"
+             "b9d8160ce16739d6caf97938398cbf679f0cb1b590f01269ee235963200feae1283fa73b38ceb93615ff4eb5"
+             "6ae6b273b54269db5ca4a50fdf2bc4f25f5b06bbf26028500f47472b3dce0ae55d6c552a1869845fd82eff95"
+             "7445e84ae309d4d50258ce81057dc2d13094e6b244b8ee29d612381c8f4dacd3e18ef8a225e8a759ca06913a"
+             "535aa355e98c20892c988af093c8f02e04f733e979b4835ee582fa8f7b19981e3c7fe4544c6894da5b57e0aa"
+             "a00c744a24d964b8720aa6b90496bc447c6f0debc7a2182f0b03d77f82f540f066e72d041a2e298427c3b8c9"
+             "d8bc8e3651ff7d251c0c9379579bfdb1de9c51ff9748fb1d3a6013fa5df084cb53bf9d48b131ca32874d541b"
+             "bd9e3a0927ccedea3f6b47da9eda0f6945cee374ef290892d35e2033b2081af402fae79fc61b1aa274d8da4b"
+             "02988bba35175ffe6850e725f426c1105768578477b5691adb05b4eb737a1883fa63e2b04a124c3ef9899597"
+             "ca0773c06f27063928754ee480d2a75c0095678df2676a0ad812ab92bcee991baaa37b91c0a07687a638235c"
+             "f00a1306c297ae7534335e1308f75cc8b629fb00e3bd1056012d6f45be28d05e32fa04985545e68a9be7cc6a"
+             "1134b0ef484f67ddae3cdeee378c442013f171e981f71ddc5cc1592cb964e209e7334d907900116aed3636af"
+             "0bb33838e110c36b5a84a33ae07548a8f307d03cbf928fd2e221d395a25bb636c8771bfea3eb801765f213f4"
+             "b496349ab3915e4bcbcd125f62894ef7c9970a2d181b0c1a315f3f64c6f082c01c98d985966efd1ff8f7fb52"
+             "078c3bf22e48dedb34fe006d37d1a331326c3790bb2462e3d3f66b5e66a0927206efe66d5d82694fd3bb301d"
+             "9b1172c03b7a2e476b0335685e332e76930e6a38fe69e3361370d78c74a40caf3b0d98d2157bdcee3a2a40d7"
+             "f9c681c090a3847a661ee51b97bd6c8abd02f85df41a2830a2c1e795e705281d078688d2f47471d1f2910d62"
+             "ccd68d793c5a993ca17aec2dba7363bb218b3d0666eedaaaa246f9b0353bf84fa39def59a3ae94da48962d97"
+             "0251f78c1e207a8a8220b5f319707c1ee973053c0069dcc60d5f2433ed399d170a820a52b512170b9451132b"
+             "8388f68e1253a296f1c76a703ce29d3a94b448283d43eecb7fc269635c6624d9b0e15110202ce25098a40206"
+             "45801ff9622a4abce59ec5a4bc01c200d70dec707e8958a35d17baf0b7271dbe6b0151df122835d21e95bf6e"
+             "ae54dd6cf1960c027753dd48a0bf0a2b3a2c936b7256bb4748ffc5e4fbebd8c8143221ae234698a5dcba588c"
+             "5ca63582f7faaaab88c23a3bf1a27b00000",16),
+         int(
+             "27ca22afa3eb3175bbd54d844cd774614c4723d3dc5bf3e7752ea45e9422eec1c96cb8b6ef2cd117743daf74"
+             "28f00619fd8adac428e2d04db4406746917a74a60f209a40432e07a8771623d9c5626409d4bdd75f1ce51f04"
+             "c0e06258ccbde91d3c13205f077b8ef6a9c3c00e56d3fef028588b018325d0d5450cc91e3a05a52620f07fd3"
+             "fafc0c18e0640740ff18a4540b918b44c9112cb73eb808d265133b574cc61e298b800000",16),
+         "97c1d42f26dcb3f53d04a52f2cfa94ef1691c3da809dfa13c9e60e08d69f7dee"),
     )
 
     def prepare(m, rho):
@@ -2752,7 +3062,7 @@ def calibrated_wave(markers, gains):
         return vals
 
     for source, m, ratio, fingerprint in witnesses:
-        x = gains[source][0]*2 / sum(gains[source])
+        x = fixed["forward"][0] if source=="unit" else gains[source][0]*2 / sum(gains[source])
         rho = (2-x)/x
         vals = prepare(m, rho)
         signature = ','.join(map(hex, (n,frame,m,ratio,*vals))).encode('ascii')
@@ -2782,9 +3092,11 @@ def calibrated_wave(markers, gains):
             z[65] = m
             return tuple(z)
 
+        faces={}
         def issue(group=None):
             return issued_differences(n, old, markers, group, widths=(m,scale),
-                                      frame_width=frame, separate=True)
+                                      frame_width=frame, separate=True,
+                                      absolute_faces=faces if group is None else None)
 
         rows = issue()
         need(len(rows) == 74 and all(len(pair)==2 for pair in rows), "all signed probes")
@@ -2845,6 +3157,107 @@ def calibrated_wave(markers, gains):
                      "the angular probe rejects an otherwise exact field root")
             print("Finite field comparisons",source,label,str(u),148-len(broken),
                   "of 148 zero, angles",angles,"of 74, signed density",str(euu),flush=True)
+
+        # A single bit for a whole list. The measured coefficients now
+        # have a sixteenth, not a quarter, as the common unit. Test
+        # the actually unnormalised comparisons before dividing by gain.
+        for label, pair in entire.items():
+            total=sum(pair)
+            euu=Q(1,4)-pair[0]/(2*total*x) if total else None
+            sign_hits=angles=0
+            for j,(minus,plus) in enumerate(rows):
+                proj=lambda r:pair[0]*r[0]+pair[1]*r[1]
+                for side,raw in ((-1,minus),(1,plus)):
+                    amount=proj(raw)
+                    sign_hits+=not amount
+                    if total:
+                        need(cost(pair,raw)==side*((j==1)-(j==5))*euu,
+                             "whole-name signed metric equation")
+                    else:
+                        need(not amount,"the field disappears before division by zero")
+                d=proj(plus)-proj(minus)
+                need((16*d/quantum).denominator==1, "one global verdict, new integer step")
+                angles+=not d
+                if total:
+                    pitch=frame if j<16 else m
+                    copies=pitch//frame
+                    value=-d*Q(copies*frame*n*n,unit)/total
+                    need(value==((j==1)-(j==5))*euu,
+                         "one global verdict, actual angular derivative")
+                else:
+                    need(not d,"vanishing raw derivative in every orientation")
+            need((sign_hits,angles)==((148,74) if not euu else (144,72)),
+                 "all exact field records under the stricter rule")
+            print("Whole-list field",source,label,sign_hits,angles,
+                  "density" if total else "no division",str(euu) if total else "gain zero",flush=True)
+        need(sum(entire["neutral"])==sum(entire["direct"])==sum(entire["reverse"]),
+             "a single field unit in all three tests")
+
+
+        # Do not subtract the centre before comparing the three orders.
+        # There are 12 oriented axis pairs, four choices of signs
+        # and four complete starting faces meeting the varied vertex.
+        keys=set()
+        for r0,t0 in scene.old.ordered:
+            for s0,u0,i0,j0 in tuples((-1,1),(-1,1),(0,1),(0,1)):
+                y=move(move((0,)*4,r0,-2*s0*i0),t0,-2*u0*j0)
+                keys.add((y,r0,s0,t0,u0))
+        need(len(keys)==192 and set(faces)=={k+(a0,) for k in keys for a0 in (0,1)},
+             "the complete unvaried support in both rulers")
+        need(all(val==0 for val in faces.values()),
+             "every individual rounded central determinant sum vanishes")
+        L=16*scale
+        # Include both changed and both unchanged missing places.
+        # The common q old repetitions and D2 physical paths may be
+        # restored by multiplication, never by a conditional average.
+        eligible=len(keys)*4*9*(4*L)**4
+        corrected=[]
+        for a0 in (0,1):
+            signed=sum(faces[k+(a0,)] for k in keys)*2*(2*scale//frame)**3
+            corrected.append(len(keys)*(2*488+2*192)*L**4-signed)
+        need(0<corrected[0]==corrected[1]<eligible,"actual equal correction masses")
+        def closures(pair,r0,r1):
+            return 4*eligible-pair[0]*(corrected[0]-r0)-pair[1]*(corrected[1]-r1)
+        at_centre={closures(pair,0,0) for pair in fixed.values()}
+        need(len(at_centre)==1,"same full unvaried double-pass count")
+        J=at_centre.pop()
+        need(J.denominator==1 and J>2*eligible-sum(corrected),
+             "same positive excess at unit gain")
+        print("Unsubtracted central faces",source,len(faces),
+              "one closure count per q D2",sha256(hex(int(J)).encode("ascii")).hexdigest(),
+              flush=True)
+        responses={}
+        for label,pair in fixed.items():
+            need(sum(pair)==2,"fixed absolute gain of the original programme")
+            euu=Q(1,4)-pair[0]/(4*x)
+            signed_hits=angular_hits=0
+            for j,(lo,hi) in enumerate(rows):
+                left,right=closures(pair,*lo),closures(pair,*hi)
+                need(left+right==2*J and 0<min(left,right)<=max(left,right)<=4*eligible,
+                     "same total angular multiplicity at the midpoint")
+                for side,value,raw in ((-1,left,lo),(1,right,hi)):
+                    amount=value-J
+                    need(value.denominator==1 and amount==pair[0]*raw[0]+pair[1]*raw[1],
+                         "integer change at fixed P from the absolute counts")
+                    density=-Q(frame*n*n,unit)*amount
+                    need(density==side*((j==1)-(j==5))*euu,
+                         "every comparison after the paid reordering")
+                    signed_hits+=not amount
+                diff=right-left
+                copies=(frame if j<16 else m)//frame
+                need((2*diff/quantum).denominator==1 and
+                     -Q(copies*frame*n*n,2*unit)*diff==((j==1)-(j==5))*euu,
+                     "each independent angular derivative at the same spectrum")
+                angular_hits+=not diff
+            need((signed_hits,angular_hits)==((148,74) if not euu else (144,72)),
+                 "fixed P, identical absolute price, distinct covectors")
+            responses[label]=euu
+            print("Fixed P field",source,label,signed_hits,angular_hits,"density",str(euu),flush=True)
+        need(len(set(responses.values()))==3 and
+             responses["forward"]-responses["plain"]==-Q(1,8)/x and
+             responses["backward"]-responses["plain"]==Q(1,8)/x,
+             "the joint reordering and field probe separates the sources")
+
 
         if source == "own":
             # A second actual node along v. Common plaquettes must be
@@ -3796,7 +4209,9 @@ def verdict_probes():
     timed_rotation(registered_gains)
     receipt_slots(registered_gains)
     active_excess()
-    calibrated_wave(markers, registered_gains)
+    whole_gains = single_receipt()
+    fixed = fixed_contact()
+    calibrated_wave(markers, registered_gains, whole_gains, fixed)
     wave_variation()
     wave_jets()
     layer_symbol()

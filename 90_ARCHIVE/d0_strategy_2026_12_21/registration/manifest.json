@@ -36,7 +36,7 @@
   "exact": {
     "base": "a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd",
     "patch": "RESEARCH.patch",
-    "patch_sha256": "ef8add9d86d3228fce885b1b76e9466f1eabb62bced2f9546f3829a3bd706c41",
-    "zip_sha256": "2d9e31b997599ed17d5ac3f3d4cb3e8d47191d061280e3c9daaac1bb290abf9c"
+    "patch_sha256": "4525ffa534a7992c830e287c9a74ccffad0312ea0e2bd76aa5c68a319cff6a6f",
+    "zip_sha256": "7289f2599cb961e98e7938021207141780b7e268ca1c44fafab83dc425977f86"
   }
 }

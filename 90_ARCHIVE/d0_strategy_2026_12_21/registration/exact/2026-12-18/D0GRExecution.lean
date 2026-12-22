@@ -2106,4 +2106,292 @@ theorem endpoint_remainder (e f x y c : ℝ)
 
 end PaidWitness
 
+section WholeList
+
+/-- One verdict for a product of two independently occupied
+parts rules out a simultaneous negative option in both. -/
+theorem one_verdict_product {E F : Type*} [DecidableEq E] [DecidableEq F]
+    (u : E → E → Prop) (v : F → F → Prop)
+    (ud : ∀ x, u x x) (vd : ∀ y, v y y)
+    (decode : E × F → Bool → E × F)
+    (ok : ∀ a b : E × F, u a.1 b.1 → v a.2 b.2 →
+      decode a (decide (a ≠ b)) = b) :
+    (∀ x y, u x y → x = y) ∨ (∀ x y, v x y → x = y) := by
+  by_cases hu : ∀ x y, u x y → x = y
+  · exact Or.inl hu
+  push Not at hu
+  obtain ⟨a,b,h,e⟩ := hu
+  right
+  intro x y hxy
+  by_contra d
+  have h₀ := ok (a,x) (b,x) h (vd x)
+  have h₁ := ok (a,x) (a,y) (ud a) hxy
+  have n₀ : (a,x) ≠ (b,x) := fun u => e (congrArg Prod.fst u)
+  have n₁ : (a,x) ≠ (a,y) := fun u => d (congrArg Prod.snd u)
+  rw [decide_eq_true n₀] at h₀
+  rw [decide_eq_true n₁] at h₁
+  exact d (congrArg Prod.snd (h₀.symm.trans h₁))
+
+/-- Conversely a single admitted partner needs only the actual
+distinction bit and the holder's old name, in either direction. -/
+theorem one_verdict_decode {E : Type*} [DecidableEq E] (f : E → E)
+    (inv : Function.Involutive f) (x y : E) (can : y = x ∨ y = f x) :
+    (if decide (x ≠ y) then f x else x) = y ∧
+    (if decide (x ≠ y) then f y else y) = x := by
+  by_cases eq : x = y
+  · subst y
+    simp
+  · have h : y = f x := can.resolve_left (Ne.symm eq)
+    rw [decide_eq_true eq,if_pos rfl,if_pos rfl,h,inv]
+    exact ⟨rfl,rfl⟩
+
+/-- Old name x and full-circuit result W x must be able to use
+the SAME stationary signature. Compute this overlap without requiring
+W x = x. The term W x = f x is indispensable. -/
+theorem two_open_count {E : Type*} [DecidableEq E] [Fintype E]
+    (f W : E → E) (inv : Function.Involutive f)
+    (nf : ∀ x, f x ≠ x)
+    (P : E → E → ℕ)
+    (rows : ∀ x y, P x y = (if x = y then 1 else 0) +
+      (if f x = y then 1 else 0)) :
+    (∑ x, ∑ y, P x y * P (W x) y) =
+    2 * ((∑ x, if W x = x then 1 else 0) +
+         (∑ x, if W x = f x then 1 else 0)) := by
+  have point : ∀ x, (∑ y, P x y * P (W x) y) =
+      2 * ((if W x = x then 1 else 0) + (if W x = f x then 1 else 0)) := by
+    intro x
+    calc
+      _ = P (W x) x + P (W x) (f x) := by
+        simp only [rows x,add_mul,ite_mul,one_mul,zero_mul,Finset.sum_add_distrib]
+        simp
+      _ = _ := by
+        have i₁ : f (W x) = x ↔ W x = f x :=
+          ⟨fun h => (inv (W x)).symm.trans (congrArg f h),
+           fun h => (congrArg f h).trans (inv x)⟩
+        have i₂ : f (W x) = f x ↔ W x = x := inv.injective.eq_iff
+        by_cases h : W x = x
+        · rw [h,rows,rows]
+          simp [nf x,Ne.symm (nf x)]
+        · rw [rows,rows,if_neg h,if_neg (mt i₂.mp h)]
+          simp only [i₁]
+          ring
+  simp_rw [point]
+  rw [← Finset.mul_sum,Finset.sum_add_distrib]
+
+/-- The measured coefficient is exactly twice the fraction of
+partners which do not absorb the b correction. Constant terms in
+the total count still occur, including in the zero-gain case. -/
+theorem b_overlap_source (a c x y u v k j : ℝ) :
+    (2*(a*x+(1-a)*k) - 2*(a*y+(1-a)*k)) +
+    (2*(c*u+(1-c)*j) - 2*(c*v+(1-c)*j)) =
+    2*a*(x-y) + 2*c*(u-v) := by ring
+
+theorem whole_angle_margin (k s m b : ℝ) (hk : 0 < k) (hb : 0 < b)
+    (margin : 192*k*s^2 < 1) (hm : m ≤ 2*b*s^2) : 6*k*m < b/16 := by
+  have u := mul_lt_mul_of_pos_right margin hb
+  have v := mul_le_mul_of_nonneg_left hm hk.le
+  linarith only [u,v]
+
+/-- Three passes address the same stationary name. With one bit
+a length-three orbit segment must repeat at least one value. -/
+theorem three_pass_orbit {E : Type*} [DecidableEq E] (U : E → E)
+    (inj : Function.Injective U) (x y : E) (restore : E → Bool → E)
+    (a : restore y (decide (x ≠ y)) = x)
+    (b : restore y (decide (U x ≠ y)) = U x)
+    (c : restore y (decide (U (U x) ≠ y)) = U (U x)) :
+    U x = x ∨ U (U x) = x := by
+  let d : Bool → E := restore y
+  have two : ∀ i j k : Bool, d j = d i ∨ d k = d i ∨ d k = d j := by
+    intro i j k
+    cases i <;> cases j <;> cases k <;> simp
+  have e := two (decide (x ≠ y)) (decide (U x ≠ y)) (decide (U (U x) ≠ y))
+  unfold d at e
+  rw [a,b,c] at e
+  exact e.elim Or.inl (fun h => h.elim Or.inr (fun t => Or.inl (inj t)))
+
+/-- On a single isolated exceptional site the image of every
+discrepancy is read without ambiguity at its actual successor. -/
+theorem next_contact {E I : Type*} (U : E → E)
+    (slot successor : E → I) (send : I → I) (inj : Function.Injective send)
+    (moves : ∀ x, successor (U x) = send (slot x))
+    (x : E) (first : successor x = successor (U x))
+    (next : successor (U x) = successor (U (U x)))
+    (rest : slot x = slot (U x) → successor x = successor (U x) → U x = x) :
+    U x = x := by
+  simp only [moves] at next
+  exact rest (inj next) first
+
+/-- First and second loss terms on the active subspace sum
+to the loss after two consecutive transfers. The Book price
+uses only the first operator for this edge. -/
+theorem next_loss {I : Type*} [DecidableEq I] [Fintype I]
+    (P T : Matrix I I ℂ) (PT : P*T=T) :
+    (P - Tᴴ*T) + Tᴴ*(P - Tᴴ*T)*T = P - (T*T)ᴴ*(T*T) := by
+  rw [Matrix.conjTranspose_mul,Matrix.mul_assoc Tᴴ (P - Tᴴ*T) T,
+      Matrix.sub_mul,PT,Matrix.mul_sub]
+  simp only [Matrix.mul_assoc]
+  abel
+
+end WholeList
+
+section FixedContact
+
+/-- Explicit equality of two Boolean expressions. Both sides of
+the equality are grouped before the Boolean coercion. -/
+theorem occupied_formula_eq (h k f g t : Bool) :
+    (t ^^ (h && k) ^^ ((h ^^ f) && k) ^^ ((h ^^ f) && (k ^^ g)) ^^
+      (h && (k ^^ g))) = (t ^^ (f && g)) := by
+  cases h <;> cases k <;> cases f <;> cases g <;> cases t <;> decide
+
+/-- An actual claim in the old register. The corner computation
+borrows the old answer and either occupied sign. Even when the
+answer has already changed it restores the scratch register. -/
+theorem compiled_claim (s b l f g j : Bool) :
+    let box := fun (u w : Bool) =>
+      w ^^ (u && l) ^^ ((u ^^ f) && l) ^^ ((u ^^ f) && (l ^^ g)) ^^ (u && (l ^^ g))
+    let t := box b s
+    let b' := b ^^ (t && j)
+    let r := box b' t
+    (r, b' ^^ (r && j)) = (s, b ^^ (f && g && j)) := by
+  dsimp only
+  simp only [occupied_formula_eq]
+  have h := borrowed_gate (f && g) j s b
+  have r : ((s ^^ (f && g)) ^^ (f && g)) = s := congrArg Prod.fst h
+  rw [r] at h
+  rw [r]
+  exact h
+
+/-- A fixed physical port has the same partner for every paid order.
+The bit at the port is preserved, or the observed correction flips
+it together with the borrowed component. -/
+theorem after_first_corner (b s l change : Bool) :
+    (b ^^ change, (s ^^ (b && l)) ^^ ((b ^^ change) && l)) =
+       (b ^^ change, s ^^ (change && l)) := by
+  cases b <;> cases s <;> cases l <;> cases change <;> decide
+
+theorem first_corner_loss (b s l t change : Bool) :
+    let w := (b ^^ change, s ^^ (change && l))
+    (w ≠ (b,s) ∧ w ≠ (!b, s ^^ t)) ↔ (change = true ∧ l ≠ t) := by
+  cases b <;> cases s <;> cases l <;> cases t <;> cases change <;> decide
+
+/-- On a corrected name the two late-order gains add to two
+pointwise. There is no independence assumption on the control t. -/
+theorem fixed_complements (a t : Bool) :
+    (if a = t then 0 else 2 : ℕ) + (if (!a) = t then 0 else 2) = 2 := by
+  cases a <;> cases t <;> decide
+
+/-- In the neutral order a separate old sign runs through both
+values at each fixed control t, including the occupied extreme cases. -/
+theorem fixed_neutral (t : Bool) :
+    (if false = t then 0 else 2 : ℕ) + (if true = t then 0 else 2) = 2 := by
+  exact fixed_complements false t
+
+/-- Mismatched gains are invisible at equal *absolute* correction
+counts. The identical spectra can have different variations. -/
+theorem fixed_absolute_price (c d gain x y : ℝ) :
+    (4*c - gain*(d-x) - (2-gain)*(d-y)) - (4*c - 2*d) =
+      gain*x + (2-gain)*y := by ring
+
+/-- The two derivative tests on the same physical map enforce
+equality of the two components if the gains differ. -/
+theorem two_orders_common (e p q u v : ℝ) (ne : u ≠ v)
+    (one : e = u*p + (2-u)*q) (two : e = v*p + (2-v)*q) :
+    p = q ∧ e = p+q := by
+  have h : (u-v)*(p-q) = 0 := by
+    calc
+      _ = (u*p+(2-u)*q) - (v*p+(2-v)*q) := by ring
+      _ = 0 := by rw [← one,← two,sub_self]
+  have eq := sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr ne))
+  exact ⟨eq, by rw [one,eq]; ring⟩
+
+/-- After the metric trace removes the common scalar, equality of
+outer products gives a single sign, including null covectors. -/
+theorem one_gradient_sign {I : Type*} (p q : I → ℝ)
+    (same : ∀ i j, p i * p j = q i * q j) :
+    p = q ∨ p = -q := by
+  by_cases zero : ∀ i, q i = 0
+  · left
+    funext i
+    have h := same i i
+    rw [zero i,zero_mul] at h
+    rw [zero i]
+    exact (mul_eq_zero.mp h).elim id id
+  push Not at zero
+  obtain ⟨i,hi⟩ := zero
+  have s : (p i-q i)*(p i+q i) = 0 := by
+    calc
+      _ = p i*p i - q i*q i := by ring
+      _ = 0 := sub_eq_zero.mpr (same i i)
+  rcases mul_eq_zero.mp s with pos | neg
+  · left
+    funext j
+    exact mul_left_cancel₀ hi (by rw [← sub_eq_zero.mp pos, same i j, sub_eq_zero.mp pos])
+  · right
+    funext j
+    change p j = -q j
+    have h := same i j
+    rw [eq_neg_of_add_eq_zero_left neg,neg_mul] at h
+    apply mul_left_cancel₀ hi
+    rw [mul_neg,← h,neg_neg]
+
+end FixedContact
+
+
+section CompleteHistory
+
+/-- On wrong versions use one changing z component. It restores
+the intertwining relation even for an unequal timing label. -/
+theorem wrong_version_shift (s z q r : Bool) :
+    ((s ^^ q) ^^ ((!z) && (q ^^ r))) = ((s ^^ (z && (q ^^ r))) ^^ r) := by
+  cases s <;> cases z <;> cases q <;> cases r <;> decide
+
+theorem matched_port {E : Type*} (f : E → E) (k : E ≃ E)
+    (comm : ∀ x, k (f x) = f (k x)) (x y : E) :
+    (y = x ∨ y = f x) ↔ (k y = k x ∨ k y = f (k x)) := by
+  rw [← comm, k.injective.eq_iff, k.injective.eq_iff]
+
+def observedWord {E A O : Type*} (step : A → E → E) (readout : E → O) :
+    List A → E → List O
+  | [], x => [readout x]
+  | a::w, x => readout x :: observedWord step readout w (step a x)
+
+/-- All real-valued statistics of a finite observation history,
+before any normalisation. The alphabet can contain both directions.
+This statement does not identify records named by an extra label. -/
+theorem history_statistics {E A O : Type*} [Fintype E] (k : E ≃ E)
+    (step next : A → E → E) (readout : E → O) (mass : E → ℝ)
+    (moves : ∀ a x, k (step a x) = next a (k x))
+    (port : ∀ x, readout (k x) = readout x)
+    (weight : ∀ x, mass (k x) = mass x)
+    (word : List A) (test : List O → ℝ) :
+    ∑ x, mass x * test (observedWord step readout word x) =
+    ∑ x, mass x * test (observedWord next readout word x) := by
+  have hist : ∀ (w : List A) (x : E),
+      observedWord next readout w (k x) = observedWord step readout w x := by
+    intro w
+    induction w with
+    | nil => intro x; simp only [observedWord,port]
+    | cons a w ih =>
+      intro x
+      simp only [observedWord,port,← moves,ih]
+  rw [← Equiv.sum_comp k (fun x => mass x * test (observedWord next readout word x))]
+  exact Finset.sum_congr rfl (fun x _ => by rw [weight,hist])
+
+/-- Recover a normalised coefficient from the raw masses of two
+successes followed by an exit, in the equal-correction class. -/
+theorem labelled_third_exit (u d : ℝ) (pos : 0 < d) :
+    let h₀ := (2-u)*d
+    let h₁ := u*d
+    0 < h₀+h₁ ∧ 2*h₁/(h₀+h₁) = u ∧ (h₀ = h₁ ↔ u = 1) := by
+  dsimp only
+  have s : (2-u)*d + u*d = 2*d := by ring
+  have hp : 0 < 2*d := by positivity
+  rw [s]
+  refine ⟨hp, (div_eq_iff hp.ne').mpr (by ring), ?_⟩
+  rw [mul_right_cancel_iff_of_pos pos]
+  constructor <;> intro h <;> linarith
+
+end CompleteHistory
+
+
 end D0GRExecution
