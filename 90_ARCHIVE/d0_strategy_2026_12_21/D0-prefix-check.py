@@ -1,4 +1,4 @@
-"""Finite checks for §§29–74, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–75, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2463,11 +2463,11 @@ def compare_pairings(layer, add, mul, scale, zero, one, p):
 
 def next_zero(traces, offsets, add, mul, scale, zero, one, p):
     glued_start(traces[0], traces[1])
-    a = (0, 1, 0, 0)
-    powers = [one]
+    a, powers = (0, 1, 0, 0), [one]
     for _ in range(12):
         powers.append(mul(a, powers[-1]))
     return_paths(traces, add, mul, scale, zero, one, p)
+    local_fractions(traces, add, mul, one, p)
     def active(x, y, r):
         # First cut: f=0 is physical bit 1. Raw ratio p^r, clear denominators.
         u = powers[x+2*max(0, -r)]
@@ -2634,6 +2634,53 @@ def return_paths(traces, add, mul, scale, zero, one, p):
             assert defect == 0
 
 
+def local_fractions(traces, add, mul, one, p):
+    powers = [one]
+    for _ in range(5):
+        powers.append(mul(powers[-1], p))
+
+    def balanced(w):
+        a, b, c, d = w
+        return mul(p, add(a, b)) == add(c, d) and mul(p, add(a, c)) == add(b, d)
+
+    # A tied cross term passes both fractions once the one-bit parity is dropped.
+    assert balanced((one, one, one, powers[3]))
+    assert powers[3] != one
+    first, second = traces[:2]
+    shifts = [1, -1, 0, 0]
+    mid = (0, 8, 16, 24)
+    gauge = dict(zip(mid, shifts))
+    assert sum(gauge.get(j, 0) for i, j in first) == sum(gauge.get(j, 0) for j, k in second) == 0
+    assert all(c+gauge.get(j, 0) > 0 for (i, j), (_, c, _, _) in first.items())
+    assert all(c-gauge.get(j, 0) > 0 for (j, k), (_, c, _, _) in second.items())
+    changed = [first[0, j][0]+2*gauge[j] for j in mid]
+    assert changed[0]+changed[3]-changed[1]-changed[2] == 4
+    assert not balanced([powers[k] for k in changed])
+    for i in range(32):
+        cuts = [i, i ^ 8, i ^ 16, i ^ 24]
+        start, end = [], []
+        for j in cuts:
+            k, c, x, y = first[i, j]
+            outputs = (j ^ 8, j ^ 24)
+            pair = []
+            for h in outputs:
+                l, b, same, z = second[j, h]
+                d = gauge.get(j, 0)
+                assert y == same and 2*((c+d)+(b-d)-y)-x-z == k+l
+                pair.append(powers[l])
+            assert mul(p, pair[0]) == pair[1]
+            start.append(powers[k])
+            end.append(mul(powers[k], add(*pair)))
+        assert start == end == [powers[k] for k in (2, 3, 3, 4)]
+        assert balanced(start) and balanced(end)
+        for j in cuts[:2]:
+            # HH, FF, HF and FH are in the medium, at a fixed work outcome.
+            h = j ^ 8
+            paths = [first[i, m][0]+second[m, n][0]
+                     for m, n in ((j, h), (j ^ 16, h), (j, h ^ 16), (j ^ 16, h ^ 16))]
+            assert [x-paths[0] for x in paths] == [0, 2, 1, 1]
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2683,6 +2730,7 @@ if __name__ == "__main__":
     print("Next medium zero: raw null ratios (1,p) or (1,1), original preparation gives p^6 for both")
     print("Joined Cost-Info before normalization: independent increments on the active return")
     print("Two medium inputs: only defect 0 pairs with its opposite, one active input hides a changed ratio")
+    print("Single-site fractions: two old marginals fix the four gains, identical paths can hide a changed cut")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

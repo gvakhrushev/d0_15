@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
 /-!
-A boundary for the second line, §§60–74. This file uses the existing verification
+A boundary for the second line, §§60–75. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -525,6 +525,69 @@ theorem two_columns {p : ℝ} (hp : 0 < p) (gold : p + p^2 = 1)
   have b := one_column f lt pos step r s t hr hs (by simpa [f] using right)
   omega
 
+/-- Two single-site readings on a square of powers. Only one strict
+distinction is needed. The time or the mass of the test can be unknown. -/
+theorem two_marginals (f : ℤ → ℝ) (lt : StrictAnti f)
+    (step : ∀ i, f i = f (i+1) + f (i+2))
+    {i j k l : ℤ} (different : j ≠ i)
+    (row : f (i+1) + f (j+1) = f k + f l)
+    (col : f (i+1) + f (k+1) = f j + f l) :
+    j = i+1 ∧ k = i+1 ∧ l = i+2 := by
+  have same : j = k := by
+    rcases lt_trichotomy j k with h | h | h
+    · linarith [lt h, lt (show j+1 < k+1 by omega)]
+    · exact h
+    · linarith [lt h, lt (show k+1 < j+1 by omega)]
+  subst k
+  have pos (x : ℤ) : 0 < f x := by
+    have h := step (x-2)
+    rw [show x-2+2 = x by omega] at h
+    linarith [lt (show x-2 < x-2+1 by omega)]
+  have e : f (i+1) = f (j+2) + f l := by linarith [step j]
+  have a : i+1 < j+2 := lt.lt_iff_gt.mp (by linarith [pos l])
+  have b : i+1 < l := lt.lt_iff_gt.mp (by linarith [pos (j+2)])
+  have c := lt.antitone (show i+3 ≤ j+2 by omega)
+  have d := lt.antitone (show i+2 ≤ l by omega)
+  have h := step (i+1)
+  rw [show i+1+1 = i+2 by omega, show i+1+2 = i+3 by omega] at h
+  have q : i+3 = j+2 := lt.injective (by linarith)
+  have r : i+2 = l := lt.injective (by linarith)
+  omega
+
+/-- A binary continuation has squared gain p^(2*m) on each old address.
+Preserving the two old marginal fractions fixes all four gains up to one scalar. -/
+theorem same_second_charge (f : ℤ → ℝ) (lt : StrictAnti f)
+    (step : ∀ i, f i = f (i+1) + f (i+2)) (i a b c d : ℤ)
+    (row : f (i+2*a+1) + f (i+1+2*b+1) = f (i+1+2*c) + f (i+2+2*d))
+    (col : f (i+2*a+1) + f (i+1+2*c+1) = f (i+1+2*b) + f (i+2+2*d)) :
+    b = a ∧ c = a ∧ d = a := by
+  have h := two_marginals f lt step (i := i+2*a) (j := i+1+2*b)
+    (k := i+1+2*c) (l := i+2+2*d) (by omega) row col
+  omega
+
+/-- Compare the amplitude ratio to p^(3/2)/2. The three smaller moduli
+in units of the largest are p*x, sqrt(p)*y and sqrt(p)*z. -/
+theorem least_return {p x y z : ℝ} (hp : 0 < p) (gold : p+p^2 = 1)
+    (hx : x ≤ 1) (hy : y ≤ 1) (hz : z ≤ 1) :
+    2*(1-p*x) ≥ p^2*(y+z) ∧
+    (2*(1-p*x) ≤ p^2*(y+z) → x = 1 ∧ y = 1 ∧ z = 1) := by
+  have a := mul_nonneg hp.le (sub_nonneg.mpr hx)
+  have b := mul_nonneg (sq_nonneg p) (sub_nonneg.mpr hy)
+  have c := mul_nonneg (sq_nonneg p) (sub_nonneg.mpr hz)
+  constructor
+  · linarith
+  intro e
+  have r : p * (1-x) = 0 := by linarith
+  have s : p^2 * (1-y) = 0 := by linarith
+  have t : p^2 * (1-z) = 0 := by linarith
+  have ne := pow_ne_zero 2 hp.ne'
+  exact ⟨(sub_eq_zero.mp ((mul_eq_zero.mp r).resolve_left hp.ne')).symm,
+    (sub_eq_zero.mp ((mul_eq_zero.mp s).resolve_left ne)).symm,
+    (sub_eq_zero.mp ((mul_eq_zero.mp t).resolve_left ne)).symm⟩
+
+#print axioms two_marginals
+#print axioms same_second_charge
+#print axioms least_return
 #print axioms two_columns
 #print axioms glued_increments
 #print axioms cut_ratios
