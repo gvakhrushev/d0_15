@@ -5,6 +5,8 @@ Paid turn shared counts [160, 144] gain ['5/2', '9/4'] weights ['20/19', '18/19'
 Paid turn opposite counts [128, 144] gain ['2', '9/4'] weights ['16/17', '18/17'] Einstein residual -8/425
 Paid turn mirror counts [144, 160] gain ['9/4', '5/2'] weights ['18/19', '20/19'] Einstein residual -8/475
 Active cuts, smooth prices and derivatives {'literal': 262144, 'own': 589824, 'shared': 589824, 'opposite': 589824, 'mirror': 589824}
+Two readings, full ranks for repeated and distinct slots 2359296 2457600 shared ruler 15 [36, 40, 36]
+Excess and full determinant, complex cuts, mixed blocks and endpoint 48
 Exact wave, reference, frame, M bits, R bits, integer digest own 262144 9613 1342 0457231b994e8b873d0b995ff25b0646c4dc15c5e9ae55ab002766d3c332d10d
 Finite field comparisons own literal 1 148 of 148 zero, angles 74 of 74, signed density 0
 Finite field comparisons own own 1 148 of 148 zero, angles 74 of 74, signed density 0

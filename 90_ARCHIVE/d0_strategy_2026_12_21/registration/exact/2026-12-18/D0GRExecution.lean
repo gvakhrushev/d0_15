@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Algebra.Quaternion
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -2017,5 +2018,92 @@ theorem fourfold_angles (k s m b : ℝ) (hk : 0 < k) (hb : 0 < b)
   linarith only [u,v]
 
 end TimedSource
+
+section PaidWitness
+
+/-- A single asymmetric presentation cannot lose its gap through
+the two signed determinants. Each of the latter moves by at most
+one eighth of the number of full addresses. -/
+theorem slot_gap (W g a b u v p q : ℝ) (hw : 0 ≤ W)
+    (h₁ : |u-v| ≤ W/8) (h₂ : |p-q| ≤ W/8) (hq : 7*W ≤ q)
+    (hg : |g| ≤ 3) (ha : |a| ≤ 3) (sep : 1/8 ≤ |a-b|) :
+    W/8 ≤ |(g*u+a*p)-(g*v+b*q)| := by
+  have h₃ := mul_le_mul hg h₁ (abs_nonneg _) (by norm_num)
+  have h₄ := mul_le_mul ha h₂ (abs_nonneg _) (by norm_num)
+  have h₅ := mul_le_mul sep hq (by positivity) (abs_nonneg _)
+  have q0 : 0 ≤ q := by linarith
+  rw [← abs_mul] at h₃ h₄
+  rw [← abs_of_nonneg q0, ← abs_mul] at h₅
+  have hu := (abs_le.mp h₃)
+  have hv := (abs_le.mp h₄)
+  by_cases h : 0 ≤ (a-b)*q
+  · rw [abs_of_nonneg h] at h₅
+    apply le_trans _ (le_abs_self _)
+    linarith only [hu.1,hv.1,h₅]
+  · rw [abs_of_nonpos (le_of_not_ge h)] at h₅
+    apply le_trans _ (neg_le_abs _)
+    linarith only [hu.2,hv.2,h₅]
+
+/-- The squared column mass of the two mobile copies, plus the
+two stationary invalid formats, including the mixed blocks. -/
+theorem four_mark_mass (e m r : ℝ) :
+    2*(e+m) + 2*(e+((1+r)/2)^2*m+((1-r)/2)^2*m)
+      = 4*e + (3+r^2)*m := by ring
+
+/-- Use the curvature estimate along the affine segment of compressed
+matrices. f is the derivative of its log determinant. The contrast r
+may be taken positive by interchange of the two moving summands. -/
+theorem measured_derivative (f h : ℝ → ℝ) (r w a b : ℝ)
+    (hr : 0 < r) (h0 : f 0 = 0) (hc : ContinuousOn f (Set.Icc 0 r))
+    (hf : ∀ t ∈ Set.Ioo 0 r, HasDerivAt f (h t) t)
+    (bound : ∀ t ∈ Set.Ioo 0 r, a*w ≤ h t ∧ h t ≤ b*w) :
+    a*w ≤ f r/r ∧ f r/r ≤ b*w := by
+  obtain ⟨x,hx,eq⟩ := exists_hasDerivAt_eq_slope f h hr hc hf
+  rw [h0,sub_zero,sub_zero] at eq
+  rw [← eq]
+  exact bound x hx
+
+/-- Any finite collection of complex matrix entries over all the
+paid edges can be indexed by I, including multiplicities. -/
+theorem one_read_zero {I : Type*} [Fintype I] (w : I → ℂ)
+    (v a b : ℝ) (ha : 0 < a)
+    (lower : a*(∑ i, ‖w i‖^2) ≤ v) (upper : v ≤ b*(∑ i, ‖w i‖^2)) :
+    v = 0 ↔ ∀ i, w i = 0 := by
+  constructor
+  · intro hv
+    have hn : 0 ≤ ∑ i, ‖w i‖^2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+    have hz : (∑ i, ‖w i‖^2) = 0 := by
+      by_contra h
+      exact (not_lt.mpr (lower.trans hv.le)) (mul_pos ha (lt_of_le_of_ne hn (Ne.symm h)))
+    intro i
+    have hi := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg ‖w j‖)).mp hz
+      i (Finset.mem_univ i)
+    simpa using hi
+  · intro h
+    simp [h] at lower upper
+    exact le_antisymm upper lower
+
+/-- If each successful old name must still be read without ambiguity,
+then the sharp effect on the complete incoming basis is diagonal. -/
+theorem old_columns {I : Type*} [Fintype I] (P : Matrix I I ℂ)
+    (project : Pᴴ * P = P)
+    (read : ∀ i j, i ≠ j → ∑ k, star (P k i)*P k j = 0) :
+    ∀ i j, i ≠ j → P i j = 0 := by
+  intro i j h
+  have eq := congrArg (fun A : Matrix I I ℂ => A i j) project
+  change (Pᴴ * P) i j = P i j at eq
+  rw [← eq, Matrix.mul_apply]
+  exact read i j h
+
+/-- Two finite signs need the actual error at BOTH inputs. -/
+theorem endpoint_remainder (e f x y c : ℝ)
+    (eu : 0 ≤ e) (fu : 0 ≤ f) (e' : e ≤ c*x) (f' : f ≤ c*y) (hc : 0 ≤ c) :
+    |e-f| ≤ c*max x y := by
+  apply abs_le.mpr
+  have a := mul_le_mul_of_nonneg_left (le_max_left x y) hc
+  have b := mul_le_mul_of_nonneg_left (le_max_right x y) hc
+  constructor <;> linarith
+
+end PaidWitness
 
 end D0GRExecution

@@ -6,4 +6,6 @@ core = runpy.run_path(str(Path(__file__).resolve().parent / "2026-12-18/check_gr
 markers = core["literal_retention"]()
 gains = core["admission_contacts"]()
 core["timed_rotation"](gains)
+core["receipt_slots"](gains)
+core["active_excess"]()
 core["calibrated_wave"](markers,gains)
