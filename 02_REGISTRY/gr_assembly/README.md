@@ -26,8 +26,12 @@ python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/joint_argument_repl
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/clock_cut_replay.json --jobs 3 --replay
 ```
 
-An empty list from `firewall` means the author proposed an argument for each
-listed assumption. The second command shows the retained physical condition.
+In the default `firewall` output, `remaining` and `first_unresolved` describe
+the author's proof. `assembly.discharged` and `assembly.applications` come from
+the same data as `why` for the owner's slot. Check each application's scope
+separately. When the list is empty, use `next_check` and the
+[ledger](../RESEARCH_LEDGER.md#current-gravity-closure-map) to test the proposed
+physical substitution. This view reads the checkout and grants no acceptance.
 For a claim in
 [#334](https://github.com/gvakhrushev/d0_15/pull/334), compare the actual research head
 with this snapshot before working on a premise. The two replay commands use

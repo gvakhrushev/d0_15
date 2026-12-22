@@ -20,6 +20,7 @@ import gr_firewall
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = "02_REGISTRY/gr_assembly"
+GR_GUIDE = "02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map"
 INTERFACE_FIELDS = {"carrier", "action", "variations", "source", "normalization", "refinement", "scope"}
 OUTCOMES = {"positive", "negative", "classification"}
 MODES = {"research", "proof", "verification"}
@@ -876,6 +877,8 @@ def context(model: dict, task_id: str) -> str:
         result = model["results"][rid]
         lines.append(f"Reuse {rid}: {result['statement']}")
     lines.append("Read: " + c["route"] + "; " + DIRECTORY + "/README.md")
+    lines.append("Before a new GR calculation, check " + GR_GUIDE)
+    lines.append("For #334 run python3 -B tools/gr_assembly.py firewall and identify the changed physical input.")
     lines.append("Check intake: python3 tools/gr_assembly.py template " + task_id)
     return "\n".join(lines)
 
@@ -1348,6 +1351,32 @@ def why(model: dict, name: str) -> dict:
             "rule": "A candidate or a ready input does not prove this conclusion. Supply a typed, independently accepted application."}
 
 
+def firewall_focus(model: dict) -> dict:
+    """Keep the author's ordered proof inputs separate from accepted applications."""
+    view = gr_firewall.focus(model)
+    view["guide"] = GR_GUIDE
+    owner = model["contract"]["task_bindings"].get(gr_firewall.TASK)
+    if not owner:
+        view["next_check"] = "Check the #334 task binding in this checkout before using the assembly."
+        return view
+    slot = why(model, owner["slot"])
+    applications = [a for a in slot["applications"] if a["review"] != "rejected"]
+    view["assembly"] = {"obligation": slot["id"], "discharged": slot["discharged"],
+                        "application": slot["application"], "applications": applications}
+    if view["remaining"]:
+        step = "Test the first listed premise on the same record before refining a component."
+    elif slot["discharged"]:
+        step = "Run python3 -B tools/gr_assembly.py why positive_gr to check downstream obligations."
+    elif any(a["retained_assumptions"] for a in applications):
+        step = ("Test the retained assumptions on the same execution. "
+                "Check its full response and law of motion.")
+    else:
+        step = ("Review the quoted premises against the assembly. "
+                "An empty proof list does not discharge the physical obligation.")
+    view["next_check"] = step
+    return view
+
+
 def search(model: dict, query: str) -> list[dict]:
     words = query.casefold().split()
     require(bool(words), "search query cannot be empty")
@@ -1436,7 +1465,7 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("check")
-    p = sub.add_parser("firewall", help="show the first unresolved physical premise or test a PR 334 change")
+    p = sub.add_parser("firewall", help="show proof inputs and assembly review or test a PR 334 change")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--base", help="compare one checkpoint against this commit")
     mode.add_argument("--cached", action="store_true", help="test staged changes against HEAD")
@@ -1467,7 +1496,7 @@ def main(argv=None) -> int:
             elif args.base or args.cached:
                 data = gr_firewall.compare(model, args.base or "HEAD", args.ref, cached=args.cached)
             else:
-                data = gr_firewall.focus(model)
+                data = firewall_focus(model)
         elif args.command == "check":
             validate_queue(args.repo_root, model)
             data = {"valid": True, "obligations": len(model["obligations"]), "results": len(model["results"]),

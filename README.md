@@ -24,8 +24,22 @@ that interpretation.
 An [exact nonlinear solution with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
 is available for specified equations. The [new proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
 starts from the duty to keep an earlier verdict verifiable after a loss.
-Its conclusion for two scalar fields is conditional. Two checks of the
-physical execution remain open before the limiting argument can be accepted.
+Its conclusion for two scalar fields is conditional.
+
+### Two open questions on one record
+
+**Which full response does D0 force?** Derive the physical access and cost
+of the same execution, or prove equivalence of its normalized first variations.
+**Why does the realized history obey the equations?** Derive which changes
+are admissible and why the full residual vanishes along refinement.
+
+Start with the [research ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
+and `python3 -B tools/gr_assembly.py firewall`. The ledger links the counterexamples
+and the decision to make before repeating a calculation. The command shows
+both the author's remaining premises and the assembly's review of the physical
+law. An empty list of premises can coexist with an open obligation.
+
+Use these three checks to test the proposed answer.
 
 1. **Can the verdict survive without the correction?** Keep the same holders,
    signatures and deadlines. Two of nine questions change when the old name

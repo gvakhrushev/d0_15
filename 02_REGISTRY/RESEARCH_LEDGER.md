@@ -7,10 +7,69 @@ tracks assignments.
 
 ## Current gravity closure map
 
-**GR is open.** [The proposed application on two retained answers](research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
-covers the three quoted premises for a local class with two scalar fields.
-[Revision a1242e63](https://github.com/gvakhrushev/d0_15/commit/a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd) awaits independent review of physical access, the price on the same record and both limits.
-An empty premise list in `python3 -B tools/gr_assembly.py firewall` records the proposal only.
+**GR is open.** The [assembly](gr_assembly/VIEW.md) accepts the verification
+kernel and general transfer under their stated conditions. The [two-verdict
+argument](research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
+at [a1242e63](https://github.com/gvakhrushev/d0_15/commit/a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd)
+proposes a physical realization for a regular local class with two scalar fields.
+The questions below organize the three existing premises in §7. They add
+no physical assumptions, task slots or acceptance rules.
+
+### Decide before calculating
+
+Run `python3 -B tools/gr_assembly.py firewall` in the checkout under review.
+Follow the first listed premise. If all three have moved into the proof,
+check the retained assumptions under `assembly.applications` and the actual
+decision under `assembly.discharged`. Use `python3 -B tools/gr_assembly.py why constitutive`
+for the exact scope. An empty list or a successful replay cannot grant acceptance.
+
+| Physical question | Decisive test on the same record | What would advance §7 |
+|---|---|---|
+| **1. Which response is forced?** Access and full Cost−Info, §§7.7а–д | Hold the preparation, occupied addresses, rights, deadlines and future tests fixed. Can a different order preserve every required answer yet change the field response? | Derive the access and price including births, work, delays and refusals. For the equations, a common map and a controlled error in the full first variation after gain normalization and lift suffice. An absolute price claim still needs calibration. |
+| **2. Why must the realized history obey the equations?** Variations and motion, §§7.7е–ж | Can a process meet every required check while a normalized independent residual survives? Which existing obligation would it violate? | Derive the admissible variations and the physical reason for vanishing residuals. Account for any mechanism that changes the execution, its independent reactions, boundaries and previous releases. |
+
+One integrator keeps the preparation, clock, cut, record, gain and norm common.
+Before splitting work, check the [live owner](https://github.com/gvakhrushev/d0_15/pull/334),
+[existing tasks](../00_WORK/manifest.json) and [prior evidence](research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md).
+In the existing brief or PR, identify the prior result and revision, the changed
+input, and what each outcome would change in the parent proof. Parallel work can
+try to break a named step on the same inputs. Compare revisions before composing
+results. Different schedules or retained names require an explicit transport.
+
+**Stop** if both outcomes leave the same premise in place and the route unchanged.
+Examples include another tag, rank table, microscopic uniqueness proof, numerical
+root or Lean specialization without a new application. Resume when a changed
+physical input defeats the prior obstruction or when a scoped counterexample
+can rule out the route. Keep an independent replay identified as verification.
+
+**Integrate** by checking all 74 rows before solving the 32 internal equations,
+then the 42 remaining directions and [both limits](research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление).
+Show that admissible histories give the stated equations and that regular
+solutions in scope lift back without losing a field. Hand off the removed
+premise or excluded route, evidence and surviving assumptions for independent
+review. The original raw response problem remains separate.
+
+### Reuse these counterexamples first
+
+These pinned research results constrain particular arguments. Newer branch
+heads may contain corrections.
+
+* [#458, order and field response](https://github.com/gvakhrushev/d0_15/blob/07238a7115dc5baec84e44454e7c14935353addf/90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md#L3-L20).
+  Equal price and spectra on one wave allow residuals 0, −1/8 and +1/8 under the
+  weaker verdict test. Check whether a stronger right to the old name was
+  derived. Requiring stationarity for every order can also [lose solutions](https://github.com/gvakhrushev/d0_15/blob/07238a7115dc5baec84e44454e7c14935353addf/90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/PROOF_RU.md#L1039-L1050)
+  by forcing the two field gradients to agree up to sign.
+* [#461, six spatial equations](https://github.com/gvakhrushev/d0_15/blob/f7fad2cabe9cff19e6a5ad987562629bab90fed8/90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#L151-L207).
+  Preserving the old relations, constraints and integrated action leaves
+  six independent spatial residuals at a point. A proposed law of motion
+  must explain why this example fails a compulsory test.
+* [#461, repeated requests](https://github.com/gvakhrushev/d0_15/blob/f7fad2cabe9cff19e6a5ad987562629bab90fed8/90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#L64-L95).
+  Compulsory service gives a conditional bound at an interior stop. Derive
+  why a request can alter the choice before release and charge that work.
+  Another candidate is local repetition on a second occupied encounter.
+  Test each route separately. Requiring both would strengthen the task.
+
+### Evidence by question
 
 | Question | Evidence to reuse | Boundary |
 |---|---|---|
