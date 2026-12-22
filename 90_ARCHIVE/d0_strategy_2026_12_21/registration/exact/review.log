@@ -1,0 +1,15 @@
+D0GRExecution.lean recognized prior 47 current 130 added 83 missing 0
+check_gr_execution.py recognized prior 152 current 441 added 292 missing 3
+Numbered formulas 72, repeated tags []
+Anchors 30, unresolved set()
+Display formulas 82
+Physical inputs unchanged, GR_closed=false
+ 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md  | 2132 +++++++++++++-
+ .../followups/2026-12-18/D0GRExecution.lean        | 1550 ++++++++++-
+ .../followups/2026-12-18/check_gr_execution.py     | 2915 +++++++++++++++++++-
+ 3 files changed, 6463 insertions(+), 134 deletions(-)
+
+ASSEMBLY_ERROR: firewall STOP: same physical inputs, renamed input or skipped first premise
+exit=2
+
+Patch applies in a temporary index at a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd

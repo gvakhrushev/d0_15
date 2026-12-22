@@ -1,0 +1,64 @@
+D0 #461. Verification, finite price comparisons and the missing selection law.
+Source #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd. Prior #461 9b3979fb545b9c183db25393481688b78d217aad.
+Git blobs
+  D0_GR_CLOSURE_CONTRACT_RU.md da1dc59d4221552469a2b16d84fcfbc7008c0df6
+  check_gr_execution.py 7c141ee6de3a9291862a58d3b21a8e6425cea981
+  check_physical_necessity.py e6dad222d7f18de7b21c3c453bdae20296b6d555
+  PhysicalNecessity.lean 57c861edba13bc885af0b50653f2f08efa22d285
+Python 3.9.6, NumPy 2.0.2, SciPy 1.13.1, SymPy 1.14.0, mpmath 1.3.0
+For the two-site tests the first two numbers are the normalized symmetric
+differences in section 4 at B=2, epsilon=1/8. The last is the absolute
+error of half their difference relative to the analytic mixed term.
+
+python3 -B -W error -u 90_ARCHIVE/d0_paid_existence_2026_12_21/check_physical_necessity.py
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+old receipt, occupied states, partial and full exits 1805 127 {(0, 0): 392, (0, 1): 396, (1, 0): 396, (1, 1): 392}
+two successive issues 460315 32639 100752
+Columns: n, affine B[66] signs, two-site delta / n^41, cube saving, stress B[0] signs, maximum node and link errors
+8 0.1875 0.1875 +/-96 0.1914935410 -0.09372711181640625 -0.09372711181640625 2.2888e-05 0.00097656
+16 0.1875 0.1875 +/-96 0.1899817895 -0.09377074228575566 -0.09374213205558135 2.0742e-05 0.00049019
+32 0.1875 0.1875 +/-96 0.1892318372 -0.09375238049682699 -0.0937530957525623 3.0958e-06 0.00024426
+64 0.1875 0.1875 +/-96 0.1888583371 -0.09375068557005808 -0.09375073027354167 7.3027e-07 0.00012208
+Reference limits: cube 0.188485821211, stress B[0] -3/32
+74 signed rows, 3 centres, 4 meshes, 2 signs, 1776 exact integer comparisons.
+Two-site flat 8 0.01171875 -0.01171875 mixed error 0
+Two-site flat 16 0.01171875 -0.01171875 mixed error 0
+Two-site flat 32 0.01171875 -0.01171875 mixed error 0
+Two-site flat 64 0.01171875 -0.01171875 mixed error 0
+Two-site affine 8 0.01171875 -0.01171875 mixed error 0
+Two-site affine 16 0.01171875 -0.01171875 mixed error 0
+Two-site affine 32 0.01171875 -0.01171875 mixed error 0
+Two-site affine 64 0.01171875 -0.01171875 mixed error 0
+Two-site stress 8 0.01170730591 -0.01173019409 mixed error 0
+Two-site stress 16 0.01171928644 -0.01171821356 mixed error 0
+Two-site stress 32 0.01171872765 -0.01171877235 mixed error 0
+Two-site stress 64 0.01171874913 -0.01171875087 mixed error 0
+Two-site off 8 0.01610713918 -0.0158692763 mixed error 3.382e-05
+Two-site off 16 0.01606030273 -0.01592843308 mixed error 2.766e-05
+Two-site off 32 0.01604318019 -0.01597631602 mixed error 1.2279e-05
+Two-site off 64 0.01603258875 -0.015998911 mixed error 6.2776e-06
+Two-site solution 8 0.00851344252 -0.008528719867 mixed error 0.00035871
+Two-site solution 16 0.008354497796 -0.008356097681 mixed error 0.00019293
+Two-site solution 32 0.008258354871 -0.0082583872 mixed error 9.6003e-05
+Two-site solution 64 0.008210749859 -0.008210750859 mixed error 4.8382e-05
+An admitted query need not be a dynamically selected history. GR_closed=false.
+
+cd 03_FORMALIZATION
+lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/PhysicalNecessity.lean
+Lean 4.30.0 (d024af099ca4bf2c86f649261ebf59565dc8c622)
+'D0.PhysicalNecessity.receipts_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhysicalNecessity.half_up_grid' depends on axioms: [propext, Quot.sound]
+'D0.PhysicalNecessity.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhysicalNecessity.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhysicalNecessity.verified_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhysicalNecessity.discrete_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhysicalNecessity.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhysicalNecessity.two_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhysicalNecessity.no_extremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhysicalNecessity.one_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Finite clock counts use the owner's literal retention, actual_birth and
+issued_source. The Lean statements cover the verification interface, the
+reduced arithmetic, the discrete tangent and signed inequality steps.
+See NECESSITY_RU.md for the analytic proof and its physical hypotheses.
+No independent acceptance or change to the shared substitution. GR_closed=false.

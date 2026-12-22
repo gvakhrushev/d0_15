@@ -1,0 +1,67 @@
+D0 #461. Local transport, golden weights, and future confirmation.
+Source #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd. Prior #461 d1f9f4ec97acf04671cb3cadcb06c02d8021f976.
+Git blobs
+  D0_GR_CLOSURE_CONTRACT_RU.md da1dc59d4221552469a2b16d84fcfbc7008c0df6
+  check_gr_execution.py 7c141ee6de3a9291862a58d3b21a8e6425cea981
+  VerificationCore.lean 01b02ebbe81a62464e81d5c397c101fd60fff4f9
+  FutureExecution.lean c0cbf1d446f428e166ae30f90f9caba1ce60c091
+  lean-toolchain af9e5d339aeb37e4e6ba2603fb873e637678e304
+  lake-manifest.json 4f78983abd890ef48912c16091957084095ab1d2
+  check_paid_trace.py a261ece5a3e26ecc83c2dd9209a48e7c838a6d81
+  check_physical_necessity.py e6dad222d7f18de7b21c3c453bdae20296b6d555
+  check_reproduction.py 7e91f732c023a709a6e53d4a62f604d662e934e9
+  check_work_order.py 5710c6a883f1942cb41dc5a34f252eaddd286029
+  check_representation.py 6c4f711d546ee683e7f0c1c05a3f8b608f6f9787
+  RepresentationStability.lean 42d6969b96a9ef9864a3b725bbbfffcf31ef49bd
+Python 3.9.6, NumPy 2.0.2 scipy-openblas (macosx_11_0_arm64), SciPy 1.13.1,
+SymPy 1.14.0, mpmath 1.3.0. Owner code unchanged.
+python3 -B -W error -u 90_ARCHIVE/d0_paid_existence_2026_12_21/check_representation.py
+16 answer tables, 10 masses, count-changing differences [(-1, 0, 1, 1), (-1, 1, 0, 1), (1, -1, 0, -1), (1, 0, -1, -1)]
+One hidden bit: gap p^3 in the (1,p) basis (-1, 2)
+settings (1, 0, 0, 0) n1 100996 K sum 898 next m 7873
+settings (0, 1, 0, 1) n1 101248 K sum 772 next m 7810
+settings (0, 0, 1, 1) n1 101248 K sum 772 next m 7810
+Old 4, fresh (5,5): 0 1 joint gap with one old flag (1,p) [2, -3]
+One weighted table, 64 distinct inferred future thresholds
+6 omitted fraction of quartets 0.34375 golden probability 4.183272437E-1
+62 omitted fraction of quartets 0.187075856 golden probability 1.590908013E-1
+254 omitted fraction of quartets 0.0257735775 golden probability 3.150201378E-2
+1022 omitted fraction of quartets 3.48296428e-05 golden probability 1.307653530E-4
+4094 omitted fraction of quartets 6.3956887e-16 golden probability 1.828324908E-13
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+8 74 inputs joint / spacing -0.984503792 0.98453104 cube 0.19148254395 quartet m gap per changed volume 0.51062011719
+16 74 inputs joint / spacing -0.99224737 0.992277679 cube 0.18998265266 quartet m gap per changed volume 0.50662040710
+32 74 inputs joint / spacing -0.996110023 0.996100801 cube 0.18923181295 quartet m gap per changed volume 0.50461816788
+64 74 inputs joint / spacing -0.998049496 0.998049247 cube 0.18885833560 quartet m gap per changed volume 0.50362222828
+Cube limits 0.188485821211 0.502628856562
+Full profiles and weighted reports differ. GR_closed=false.
+
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+cd 03_FORMALIZATION
+lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/RepresentationStability.lean
+'D0.RepresentationStability.one_subcount' depends on axioms: [propext]
+'D0.RepresentationStability.distinguish_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.local_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.separating_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.irrational_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.p_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.two_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.one_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.integer_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.paired_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.predictor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.RepresentationStability.predictor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scope. The three two-issue clocks (460315 states) use the occupied maps of
+#334 and the tested independent blocks of #461. Subsequent thresholds use
+the exact formula (4) of WORK_ORDER_RU.md. No third full clock was allocated.
+All 64 intermediate counts are computed from the disjoint measured blocks.
+The fresh readout groups together two old letters. The original histories,
+the price and the independent checks continue to use all of the old names.
+The large-issue field and tail tests use the analytic reduction on integer
+counts. Lean checks the local and finite statements only. GR_closed=false.

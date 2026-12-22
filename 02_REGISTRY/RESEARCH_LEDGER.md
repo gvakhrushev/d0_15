@@ -51,14 +51,20 @@ review. The original raw response problem remains separate.
 
 ### Reuse these counterexamples first
 
-These pinned research results constrain particular arguments. Newer branch
-heads may contain corrections.
+The [#458 archive](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) through §98
+and the [#461 archive](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md)
+through repeated requests are available in this checkout. The pinned links
+below identify the original evidence. Check later corrections before reuse.
 
 * [#458, order and field response](https://github.com/gvakhrushev/d0_15/blob/07238a7115dc5baec84e44454e7c14935353addf/90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md#L3-L20).
   Equal price and spectra on one wave allow residuals 0, −1/8 and +1/8 under the
   weaker verdict test. Check whether a stronger right to the old name was
   derived. Requiring stationarity for every order can also [lose solutions](https://github.com/gvakhrushev/d0_15/blob/07238a7115dc5baec84e44454e7c14935353addf/90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/PROOF_RU.md#L1039-L1050)
   by forcing the two field gradients to agree up to sign.
+* [#461, signed comparisons](../90_ARCHIVE/d0_paid_existence_2026_12_21/NECESSITY_RU.md).
+  Both normalized differences can equal 3/16 on a verifiable record.
+  When invoking stationarity, identify the physical variations that would
+  detect this residual. [Replay the integer checks](../90_ARCHIVE/d0_paid_existence_2026_12_21/necessity_results.txt).
 * [#461, six spatial equations](https://github.com/gvakhrushev/d0_15/blob/f7fad2cabe9cff19e6a5ad987562629bab90fed8/90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#L151-L207).
   Preserving the old relations, constraints and integrated action leaves
   six independent spatial residuals at a point. A proposed law of motion
@@ -69,17 +75,24 @@ heads may contain corrections.
   Another candidate is local repetition on a second occupied encounter.
   Test each route separately. Requiring both would strengthen the task.
 
+For the actual checks, start with the [order replay](../90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/CHECKS_RU.md),
+the [six spatial directions](../90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#replay)
+or the [selection experiment](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#replay).
+The [turnaround conventions](../90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/PROOF_RU.md#L1117)
+use different numbers of paid contacts. Recompute the gain before comparing
+responses and verify the actual right to read each name.
+
 ### Evidence by question
 
 | Question | Evidence to reuse | Boundary |
 |---|---|---|
 | Which records must remain comparable? | [Verification](research/D0_VERIFICATION_CORE_COMPOSITION_2026_10_20.md) and [operational transfer](research/D0_THEORY_TRANSFER_2026_10_20.md) | A physical interpretation must provide the states, admissible actions and tests. |
-| What can a payment reveal? | [State change](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md), [order](../90_ARCHIVE/d0_paid_existence_2026_12_21/TRACE_RU.md), [continuations](../90_ARCHIVE/d0_paid_existence_2026_12_21/FUTURES_RU.md), [delayed rechecks](../90_ARCHIVE/d0_paid_existence_2026_12_21/RECHECK_RU.md) and [neutral work](../90_ARCHIVE/d0_paid_existence_2026_12_21/NEUTRAL_RU.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/9b3979fb545b9c183db25393481688b78d217aad/90_ARCHIVE/d0_paid_existence_2026_12_21)) | Detection, calibration and losing a continuation have distinct hypotheses. Opening the clock can remove sensitivity to work. |
+| What can a payment reveal? | [State change](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md), [order](../90_ARCHIVE/d0_paid_existence_2026_12_21/TRACE_RU.md), [continuations](../90_ARCHIVE/d0_paid_existence_2026_12_21/FUTURES_RU.md), [delayed rechecks](../90_ARCHIVE/d0_paid_existence_2026_12_21/RECHECK_RU.md) and [neutral work](../90_ARCHIVE/d0_paid_existence_2026_12_21/NEUTRAL_RU.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/f7fad2cabe9cff19e6a5ad987562629bab90fed8/90_ARCHIVE/d0_paid_existence_2026_12_21)) | Detection, calibration and losing a continuation have distinct hypotheses. Opening the clock can remove sensitivity to work. |
 | Does the price select a continuation? | [Prospective execution](../03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157) and [the field saddle](research/D0_GR_FIELD_SADDLE_RU.md) | Optimality is an input. Minimizing an implementation cost alone leaves field selection open. |
 | Which equations should the response reproduce? | [Nonlinear solution with matter](research/D0_GR_PRIMARY_POSITIVE_CASE.md) and [joint response](research/D0_GR_AFFINE_VACUUM_RU.md) | Keep internal variables until their equations are solved. |
 | What must actually be paid? | [History](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L143-L176) and [full action](research/D0_GR_CLOSURE_CONTRACT_RU.md#L318-L399) | The same preparation, retained state, clock and controls must realize both descriptions. |
 | How small must the error be? | [Full estimate and both directions](research/D0_GR_CLOSURE_CONTRACT_RU.md#L501-L514) | Control the residual after gain normalization and the physical lift. |
-| Has a proposed step been tested? | [Indexed results](research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md), [pilot](research/sources/d0_two_agent_pilot_2026-11-13/README.md), [20–22 December tests](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) and [registration and return](../90_ARCHIVE/d0_strategy_2026_12_21/registration/README.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/20cb7554ebe1458d789a49c40df16ff2b3979db0/90_ARCHIVE/d0_strategy_2026_12_21)) | Check the original assumptions, subsequent corrections and acceptance separately. |
+| Has a proposed step been tested? | [Indexed results](research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md), [pilot](research/sources/d0_two_agent_pilot_2026-11-13/README.md), [20–22 December tests](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) and [registration and return](../90_ARCHIVE/d0_strategy_2026_12_21/registration/README.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/0721872bbf2e4803abb568e0987388eb13137347/90_ARCHIVE/d0_strategy_2026_12_21)) | Check the original assumptions, subsequent corrections and acceptance separately. |
 
 [Карта доказательства](research/D0_RESEARCH_MAP_RU.md) · [Searchable claims](CLOSURE_CONTRACT.md) · [Earlier research index](research/RESEARCH_INDEX.md)
 

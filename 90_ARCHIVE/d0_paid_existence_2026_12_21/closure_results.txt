@@ -1,0 +1,54 @@
+D0 #461. Origin dependence, compulsory counts and the six spatial equations.
+Source #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd. Prior #461 665c41e30559b8b1225f548daa82461143071edd.
+Git blobs
+  D0_GR_CLOSURE_CONTRACT_RU.md da1dc59d4221552469a2b16d84fcfbc7008c0df6
+  check_gr_execution.py 7c141ee6de3a9291862a58d3b21a8e6425cea981
+  lean-toolchain af9e5d339aeb37e4e6ba2603fb873e637678e304
+  lake-manifest.json 4f78983abd890ef48912c16091957084095ab1d2
+  d0_price_relations_check.py 5658abecbdf2ad93083fbba518caf2ee0ade8887
+  check_paid_existence.py 361fbaf109fdece8e575e3b8637c3d5e864d38ff
+  check_paid_trace.py a261ece5a3e26ecc83c2dd9209a48e7c838a6d81
+  check_physical_necessity.py e6dad222d7f18de7b21c3c453bdae20296b6d555
+  REPRODUCTION_RU.md 96b4992e68f489971ff7e486d735a0ac0e4bcfe0
+  WORK_ORDER_RU.md 3328f1ab332cab5f33d5fe229c81c34237f03ad0
+  REPRESENTATION_RU.md 5ad66575d12bab4b27128aa7cb225dec4eb15d02
+  check_closure.py ce03486a02f68a1249a1f473da95f3ebcd46af0d
+  Closure.lean e765c28567ad1759ee1c727d2caeb6dbb12e0d4a
+  CLOSURE_RU.md 83f2753811d73968a3ddf9e1608013c88d700451
+
+python3 -B -W error -u 90_ARCHIVE/d0_paid_existence_2026_12_21/check_closure.py
+Python 3.9.6 NumPy 2.0.2 SymPy 1.14.0
+observer cap0 d 4 spread 28
+observer cap1 d 2 spread 14
+observer cap2 d 0 spread 0
+observer cap3 d 0 spread 0
+observer cap4 d 0 spread 0
+observer labelled d 0 spread 0
+observer parity d 4 spread 28
+observer gold d 1 spread 7
+observer flag d 0 spread 0
+All assignments of three settings on 1..7 addresses, all predicates checked.
+Symbolic N(t,x,y,z): tetrad, N R/2, 4 normal equations, 6 spatial rows, 4 divergences.
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+n, max node/link errors, least spatial margin, quartet unfloored per-node gap
+8 1.415610313e-07 0 0.1249996498 0.333333392938
+16 3.814697266e-06 7.629161701e-06 0.1249999949 0.333333337059
+32 2.328306437e-10 0 0.1249999999 0.333333333566
+64 1.455191523e-11 0 0.125 0.333333333348
+3552 signed integer comparisons from #334 (6 x 4 x 74 x 2).
+A nonzero spatial residual survives full verification. GR_closed=false.
+
+Lean 4.30.0, existing mathlib build. From 03_FORMALIZATION
+lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/Closure.lean
+'D0.Origin.exact_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Origin.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Origin.arbitrary_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Origin.recover_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scope. The clock and the integer experiment are pinned above. The source
+uses the same occupied signed sites as #334. Core values are dyadic.
+The extra eight calls for e^1_1 recover K differences before division,
+with one address varied at a time. The unfloored number is per node.
+The cube limit and the transfer to a whole sequence are in CLOSURE_RU.md.
+Lean proves the finite classification and the two inverse maps. It does
+not certify the continuum physical interpretation or a stationarity law.

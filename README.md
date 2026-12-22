@@ -66,7 +66,9 @@ has its own acceptance conditions. `GR_closed=false`.
 [Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
  · [Proposed price and retained premise](02_REGISTRY/gr_assembly/VIEW.md#proposals-awaiting-independent-review)
  · [Physical binding and field tests](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
- · [December comparison tests, pending review](90_ARCHIVE/d0_strategy_2026_12_21/README.md)
+ · [Order and field response](90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md)
+ · [Six independent residuals](90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#lapse)
+ · [Conditional motion from repeated requests](90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#stop)
 
 <a name="3-the-10-book-derivation-chain-from-admissibility-to-interferometry"></a>
 ## Books
