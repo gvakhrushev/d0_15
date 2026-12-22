@@ -100,9 +100,11 @@ reads the published `main` snapshot and links related results at one Git revisio
 Start with the [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md).
 It connects M1, the verification kernel, theory transfer, Book 03, the
 [physical application](02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md)
-and the [assembly](02_REGISTRY/gr_assembly/VIEW.md). The physical binding in
+and the [assembly](02_REGISTRY/gr_assembly/VIEW.md). Check the accepted application of
 [condition C](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md#c-что-именно-склеиваем)
-remains open. Keep `GR_closed=false` until the full contract is met.
+on [one family](02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md).
+Use `finish --require-closed` for that scope. Keep `GR_closed=false` for the
+wider programme until its full contract is met.
 
 Use the relevant lookup from the repository root. Replace the example ID or
 phrase. Follow the original evidence and corrections before reusing a result.
@@ -182,9 +184,9 @@ the relevant current route; do not begin every session by auditing the corpus.
 D0's primary object is the verification kernel: distinction, retained record
 and independent comparison without an obligatory external catalogue. The
 programme constructs theory interpretations over that kernel and proves their
-compatible transfer and composition within declared assumptions. General
-relativity is the first full specialization to complete. Its original native
-physical action/source, joint dynamics and refinement obligations remain.
+compatible transfer and composition within declared assumptions. The first
+GR specialization covers one family under A–D. Its [scope and review](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
+separate that result from wider physical interpretations.
 
 Read the [architectural objective](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#architectural-objective)
 before selecting work; the [current GR route](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#current-route-to-general-relativity)

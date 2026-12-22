@@ -5,8 +5,11 @@ Use this directory for derivations, counterexamples and supporting calculations.
 For work on D0 → GR, open the [research map in Russian](D0_RESEARCH_MAP_RU.md)
 and the [evidence index](sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md).
 Search the local notes from the repository root with
-`python3 -B tools/research_find.py IW34`. The [full price and field equations](D0_GR_PHYSICAL_DYNAMICS_RU.md)
-remain a research question in [#334](https://github.com/gvakhrushev/d0_15/pull/334).
+`python3 -B tools/research_find.py IW34`. The [reviewed application](../gr_assembly/reviews/one-history-gr-composition.md)
+covers one family under A–D. [Book 03](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price)
+derives the charge. [Book 07](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit)
+follows it to the local equations and back. [The two studies and their checks](../../90_ARCHIVE/d0_closure_2026_12_22/README.md)
+give independent tests of the energy equation.
 
 The [November index](RESEARCH_INDEX.md) and [review priorities](RESEARCH_PRIORITY_2026_11_26.md)
 record an earlier snapshot. For the latest integrated chain start at
@@ -51,8 +54,9 @@ in [00_WORK](../../00_WORK/README.md).
 ## Published research checkpoints reproduced for main
 
 These replays preserve the source checkers and their declared finite scope.
-The original proof owners remain the pilot and their respective PRs. The
-recorded physical price binding remains open, with `GR_closed=false`.
+The original proof owners remain the pilot and their respective PRs. These
+earlier results alone left the price open. See the [later decision](../gr_assembly/reviews/old-signal-and-paid-returns.md)
+for its scope. The wider flag remains `GR_closed=false`.
 
 | Source and scope | Local executable evidence |
 |---|---|

@@ -8,6 +8,8 @@
 exact source pins in the [assembly](../gr_assembly/README.md#current-scientific-gate).
 
 Start with the [architecture](#architectural-objective) and the [M1 test for necessity](#necessity-from-m1-and-independent-verification).
+For the integrated GR result see [the accepted family](#current-route-to-general-relativity).
+Read the dated sections and their open questions at the revisions they describe.
 
 ## 25 October — ACTUAL original CAR2 source and global-time Book Born memory, not a fitted Einstein action
 
@@ -897,7 +899,20 @@ GR, the open parent or raw216.
 
 ## Current route to general relativity
 
-### Current composition: exact CAR source and the remaining full Book valuation
+The [assembly](../gr_assembly/VIEW.md) accepts one family on the [local scope A–D](A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
+[Book 03](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price)
+derives the price for the two specified questions. [Book 07](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit)
+uses both signs of 74 independent changes and recovers every computable
+regular solution in scope. The [review of the composition](../gr_assembly/reviews/one-history-gr-composition.md)
+binds these steps to one history. Run `python3 -B tools/gr_assembly.py finish --require-closed`
+to verify the stopping condition.
+
+The CAR construction and earlier strategies below retain their own questions.
+They do not add prerequisites to the accepted family. RAW-216 is separate.
+
+<a id="current-composition-exact-car-source-and-the-remaining-full-book-valuation"></a>
+
+### Earlier CAR source and the remaining Book valuation
 
 Consume the [whole-family source synthesis](A4D_CAUSAL_BOOK_SOURCE_TO_EXACT_GR_SYNTHESIS_2026_10_20.md)
 before further native dispatch. The geometric reporting component now has
