@@ -176,6 +176,10 @@ def order_data(n, edges, *, measure_width=False):
               "f2": Q(pairs, norm), "f3": Q(triples, norm*(n-2)),
               "f4": Q(four, norm*(n-2)*(n-3)) if n > 3 else None,
               "width_at_least": lower}
+    if n >= 4:
+        # Divide by duration**2 on a calibrated, shrinking diamond.
+        x, y, z = (1-result["f"+str(k)]/flat_chain(k) for k in (2, 3, 4))
+        result["order_balance"] = 70*x-84*y+33*z
     if measure_width:
         w = width(up)
         if w < lower:

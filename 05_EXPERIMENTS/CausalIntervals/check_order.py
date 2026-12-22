@@ -135,6 +135,7 @@ def sharpness():
     row = report(225, rectangles())
     check((row["width"], row["f2"], row["f3"], row["C4"]) == (25, p, t, 6019),
           "identical pair and triple fractions, different fourth")
+    check(row["order_balance"] == 33*(1-row["f4"]/h) < -20, "order balance")
     prob = flat_cover_bound(225, 25)
     check(prob < Q(315, 10**142) and row["flat_iid_width_tail_upper"] == "2^-463"
           and prob <= Q(1, 2**463), "rounded upper bound")

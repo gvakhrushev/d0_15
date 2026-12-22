@@ -2022,7 +2022,68 @@ $$
 
 These equalities follow by contracting the same symmetric tensor with each velocity. The trace is a tenth scalar datum. With the [original thirteen directions](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), the rest direction and the final three are now independent checks of the fit. Compare the trace and both wave readings across all directions as well. Shared events induce correlations, so these checks need not be statistically independent. If triples are too noisy, the original ten-direction estimate and its three checks remain available.
 
-## 07.55 Two clock readings per event
+## 07.55 Testing the field equations on the same events
+
+Choose the test from the available observations. The field equations in §07.53 refer to one frame, one pair of fields and the same centre. A synthetic interval or a clock computed from a fitted metric can check an identity. A physical test needs its own observations and calibration.
+
+### The event test comes first
+
+The [order test in Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0642-a-test-using-only-the-event-order) checks whether a sampling model is plausible before estimating curvature. It has a further use on a curved background. Set $d_4=(1-705600 f_4)/\tau^2$ with the same proper duration as in §07.54. Substitution of $k=4$ in the [small-diamond expansion](https://arxiv.org/pdf/1212.0631#page=9) gives
+
+$$
+ d_4=(28R+108R_{uu})/1485+o(1),\qquad 70d_2-84d_3+33d_4=o(1).
+$$
+
+The second equation eliminates **both** curvatures. To check it, form the three deficits before division. Their weighted sum must be $o(\tau^2)$ under the sampling assumptions of §07.54. On the 225-event example that sum is $-191180/8251$. A single noisy interval cannot establish the limiting rate.
+
+An [independent integration](../05_EXPERIMENTS/CausalIntervals/check_interval.py) fixes the second event $X$ in a four-chain. The first event lies in its past interval, the last two form an ordered pair in its future interval. The weight is $F_-F_+^2/20$ with $F_+$ the future volume fraction. In a unit flat diamond the cross moments of the earlier and later endpoints of an ordered pair are $-3/140$ for time and $1/105$ for one spatial coordinate. These follow by averaging each coordinate of the earlier point times the corresponding conditional midpoint of the later point. Retaining these terms in the product of four volume densities gives the displayed coefficients for a general quadratic conformal density.
+
+### Ten fitted directions and three independent checks
+
+For the original [ten-direction construction](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), use the rest direction and the nine boosts of §07.54. Keep the last three directions outside the fit. With separately measured geodesic centres use these normalized readings
+
+$$
+ P=315d_2/2,\qquad D=\langle|\Phi-\Phi_c|^2\rangle/\tau^2,\qquad
+ A_a=\langle\Phi_a-\Phi_{a,c}\rangle/\tau^2 .
+$$
+
+Here $D$ denotes the quadratic reading, distinct from the field difference in §07.53. At leading order these are evaluations of symmetric tensors. The flat second moments give $D=J/20-g\operatorname{tr}_gJ/30$ and $A_a=\nabla^2\Phi_a/40-g b_a/60$. Moreover $P=3\operatorname{Ric}+g R$. Write $M$ for the inverse of the ten-row matrix with columns $2u^i u^j$ for $i<j$ and $(u^i)^2$ on the diagonal. Write $e$ for the column of the components of $\eta$ in that order. The trace row is
+
+$$
+ L=e^\top M=(28/3,-8/9,-8/9,-8/9,-8/9,-8/9,-8/9,0,0,0).
+$$
+
+Apply the following matrices to the ten measured values before estimating the error,
+
+$$
+ E=(M/3-5eL/42)P+(-60M+6eL)D,\qquad b_a=-24L A_a
+$$
+
+in the limit. The trace of $P$ is $7R$ and that of $D$ is $-\operatorname{tr}_g J/12$, which proves both coefficients in the metric formula. The following are the absolute row sums of the [composed maps](../05_EXPERIMENTS/CausalIntervals/check_interval.py).
+
+| Entry of $E$ | Error multiplier for $P$ | Error multiplier for $D$ |
+|---|---:|---:|
+| $00$ | $89/63$ | $36$ |
+| $0i$ | $8/45$ | $32$ |
+| $ii$ | $187/189$ | $228$ |
+| $ij$, $0<i<j$ | $188/135$ | $752/3$ |
+
+For independent componentwise error bounds, multiply the two entries by their respective bounds and add. Each row is sharp for that error model by choosing the input signs to match the coefficients. The wave multiplier is $352$. Include sampling and centring errors before applying the table. With coordinate endpoints $\pm T u/2$, the geodesic equation gives the coordinate midpoint shift $T^2\Gamma(u,u)/8+o(T^2)$. Dropping it changes a limiting wave by a finite amount, as in [the straight-field test](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#9-одна-метрика-разные-уравнения).
+
+### Check the same energy with a spatial boundary
+
+Form a small spatial ball by exponentiating the plane orthogonal to $u$ at the event. Let $r$ be the radius of a Euclidean ball of **the same volume**. For the area difference $\delta A$ from that ball, [Jacobson, Eqs. (5)–(7)](https://arxiv.org/pdf/1505.04753#page=2) gives $G_{uu}=-15\delta A/(4\pi r^4)+o(1)$. Consequently
+
+$$
+ \frac{\delta A}{\pi r^4}+21(5d_3-11d_2)=o(1),\qquad
+ E_{uu}=-\frac{15\delta A}{4\pi r^4}-\frac{405v_1+315v_2}{13}+o(1).
+$$
+
+The first identity uses $G_{uu}=315(5d_3-11d_2)/4+o(1)$. The second follows from the two field variances in §07.54. Fix the area unit independently of the metric equation.
+
+For a spatially flat expanding metric with $a(1)=1$ and $H=\dot a(1)$, a radial spacelike geodesic of length $s$ has $t''(0)=-H$ and $a(t)^2 x'=1$. Thus the areal radius $a(t)x=s-H^2s^3/6+O(s^5)$ and integration gives $r=s-H^2s^3/15+O(s^5)$. The equal-volume comparison returns $3H^2$. Using the geodesic radius $s$ directly returns $5H^2$, while an intrinsic ball on the flat constant-time slice gives zero. These are different surfaces and comparisons.
+
+### Two clock readings per event
 
 There is a shorter test when clocks supply more than the order in §07.54. It uses the same physical volume and fields. For each event record the **squared geodesic proper times** $a$ from the past tip and $b$ to the future tip in a common unit. A route with waiting time measures something else.
 
@@ -2177,6 +2238,8 @@ $$
 Thus twenty squared chord times and twenty pairs of field values suffice for the three tests at each radius. With the hypotheses of §07.53 this fixes the same remaining constant. No central field value is needed.
 
 **Why five?** For unrestricted scalar fields, even in flat space a quadratic form can vanish on all sampled rays and have nonzero metric trace unless their outer products span the inverse metric in linear combination. With four rays such a combination of full rank would require an invertible matrix $V$ of tangents and $\eta^{-1}=V\operatorname{diag}(w)V^\top$. Inverting forces the four directions to be mutually orthogonal. Two timelike directions cannot be orthogonal. This lower bound applies to field values confined to the chosen geodesics.
+
+**Noise at a fixed boost.** Suppose every unit future direction satisfies $v^0\le2$, and each directional Hessian has independent absolute error at most $\epsilon$. The five weights give trace error at most $6\epsilon$. No choice of such directions improves this worst case for arbitrary symmetric Hessians. Indeed $H=\operatorname{diag}(1,-5/3,-5/3,-5/3)$ has $H(v,v)=1-2|\mathbf v|^2/3\in[-1,1]$ but metric trace six. The inputs $\pm\epsilon H$ can both yield an all-zero observed list. The bound concerns directional Hessian errors after differentiation. Raw clock and field errors still require the separate estimates above.
 
 **The full tensor.** Add $v_5=(3,2,2,0)$ and $v_6=(3,0,2,2)$. Form the six coordinates $z=v_i\wedge v_j$ in lexicographic order $01,02,03,12,13,23$. Each reading gives $z^\top\mathcal R z=K_{ij}$ for the symmetric curvature matrix on bivectors. Take the twenty pairs except $56$ and append
 

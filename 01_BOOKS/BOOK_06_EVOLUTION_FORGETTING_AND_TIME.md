@@ -1970,7 +1970,7 @@ For $\tau=1/4$, a million points still give a standard deviation near $5.04$. Fi
 
 ### Sampling two clock readings
 
-The [clock test in §07.55](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0755-two-clock-readings-per-event) needs volume averages of individual events. Suppose $N$ points are sampled independently and uniformly in physical volume. For bounded smooth fields and exact times, $N\tau^4\to\infty$ suffices for convergence in probability. Indeed the dimensionless times $A=a/\tau^2$ and $B=b/\tau^2$ are bounded, their half-sum has mean tending to $1/6$ and the estimated moments fluctuate by $O_P(N^{-1/2})$ before division by $\tau^2$. The same argument permits known bounded weights with nonvanishing mean if they correct the sampling measure.
+The [clock test in §07.55](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-clock-readings-per-event) needs volume averages of individual events. Suppose $N$ points are sampled independently and uniformly in physical volume. For bounded smooth fields and exact times, $N\tau^4\to\infty$ suffices for convergence in probability. Indeed the dimensionless times $A=a/\tau^2$ and $B=b/\tau^2$ are bounded, their half-sum has mean tending to $1/6$ and the estimated moments fluctuate by $O_P(N^{-1/2})$ before division by $\tau^2$. The same argument permits known bounded weights with nonvanishing mean if they correct the sampling measure.
 
 The constant matters. On a flat diamond with constant fields, differentiating the energy estimate times $\tau^2$ at the flat means gives the centred contribution of one point
 

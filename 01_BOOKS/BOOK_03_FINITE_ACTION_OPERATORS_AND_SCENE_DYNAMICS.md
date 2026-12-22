@@ -1301,6 +1301,18 @@ $$
 
 Here $P_{<k}$ is the number of old copies. Both the change and the gain have doubled. This is why the same normalized comparison applies. Using a polar normalization in just one of the two experiments would lose the bound on $Z$.
 
+### From a changed address to the first variation
+
+**What would fail without a common price?** Let $P$ labels gain a confirmation and $Q$ lose one at a fixed billing location. A tariff attached to each label lies in $[j_-,j_+]$, with $0\le j_-\le j_+$. Keep this tariff fixed across versions. Common labels cancel. The greatest absolute change allowed by the interval is
+
+$$
+ \tfrac12(j_++j_-)|P-Q|+\tfrac12(j_+-j_-)(P+Q).
+$$
+
+Put one extreme rate on gains and the other on losses, then reverse them. The larger absolute difference gives the formula. If the confirmed sets are nested, $P+Q=|P-Q|$. Only then, for unequal endpoints, is the upper bound $j_+|P-Q|$ attained as the worst case. For example the [four-position comparison](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L6601-L6671) has $(P,Q)=(96,128)$ at the inlet and $(0,32)$ at the prearranged rank. Both differences equal $-32$. Access to the original names can distinguish payments that the ordered comparison cannot.
+
+This example fixes the billing location before either answer. It illustrates the need to specify what the payer sees. The proof below uses the earlier receipt and a coherent repetition on the reviewed clock. In either experiment normalized frequencies alone lose the common factor. The weights $e^{-s},2e^{-s}$ keep the probabilities fixed while the log of their sum has derivative $-1$.
+
 ### 03.27.1 What the price at one starting point measures
 
 [The scale and current calculation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#3-как-меняется-цена-одного-начала) concerns the field term of [the actual loop formula (Ск35)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения). Write $W_h=\sum_x W_x$ before rounding. Each $W_x$ includes the factor $h^2/32$, both sectors and every oriented square starting at $x$. A square that visits $x$ but starts elsewhere belongs to that other point. Keep the price convention $\mathcal B=\mathcal B_0-\Gamma\widehat W_h$ with $\Gamma>0$. A growing clock also has earlier issues, heat and any change in the background or gain.
