@@ -317,4 +317,225 @@ theorem recover_packet (A B Z : Finset X)
 
 end WholePacket
 
+
+/-! One originally distinct pair on a given active stage, then a
+comparison at a requested number of actual receipts. No common
+normalization of the different issuance times is assumed. -/
+section ActualReceipts
+
+/-- The two columns are carried to disjoint sets of names. a, b are
+the old nonzero mixing coefficients. Response normalization on either
+whole ray may be different. Only orthogonality survives. -/
+theorem contrast (a b r s u v : ℝ) (ha : a ≠ 0) (hb : b ≠ 0)
+    (hr : r ≠ 0) (hs : s ≠ 0)
+    (separate : (r*a)*(-s*b)*u + (r*b)*(s*a)*v = 0) : u = v := by
+  have h : r*s*a*b*(u-v) = 0 := by linear_combination -separate
+  exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left
+    (mul_ne_zero (mul_ne_zero (mul_ne_zero hr hs) ha) hb))
+
+variable {X : Type*} [Fintype X]
+
+/-- The new nodes need not arrive at the same date. Z is the cumulative
+power of the always available A. Here C x is its power one tick after
+node x, capped at the terminal date. M is the true next-receipt kernel
+of squared amplitudes, with the last nodes made absorbing. -/
+theorem advance_mass (m n Z C W : X → ℝ) (M : X → X → ℝ)
+    (hm : ∀ x, 0 ≤ m x) (hM : ∀ x y, 0 ≤ M x y)
+    (hz : ∀ x, 0 < Z x) (hc : ∀ x, 0 < C x) (hw : ∀ y, 0 < W y)
+    (push : ∀ y, n y = ∑ x, m x * M x y)
+    (row : ∀ x, 0 < m x → C x ≤ Z x * ∑ y, M x y)
+    (later : ∀ x y, 0 < M x y → W y ≤ C x) :
+    (∑ x, m x / Z x) ≤ ∑ y, n y / W y := by
+  simp_rw [push,Finset.sum_div]
+  rw [Finset.sum_comm (f := fun y x => m x * M x y / W y)]
+  refine Finset.sum_le_sum fun x _ => ?_
+  calc
+    m x / Z x ≤ ∑ y, m x * M x y / C x := by
+      rw [← Finset.sum_div,← Finset.mul_sum]
+      rcases (hm x).eq_or_lt with h|h
+      · simp [← h]
+      apply (div_le_div_iff₀ (hz x) (hc x)).mpr
+      calc
+        m x * C x ≤ m x * (Z x * ∑ y, M x y) :=
+          mul_le_mul_of_nonneg_left (row x h) h.le
+        _ = m x * (∑ y, M x y) * Z x := by ring
+    _ ≤ ∑ y, m x * M x y / W y := by
+      refine Finset.sum_le_sum fun y _ => ?_
+      rcases (hM x y).eq_or_lt with h|h
+      · simp [← h]
+      exact div_le_div_of_nonneg_left (mul_nonneg (hm x) h.le) (hw y) (later x y h)
+
+/-- A single positive delayed history rules out a drop at date r
+if a comparison at receipt r preserves the original distinction. -/
+theorem late_forces_equal (Z : ℕ → ℝ) (anti : Antitone Z) (pos : ∀ r, 0 < Z r)
+    (r : ℕ) (m : X → ℝ) (t : X → ℕ) (nonneg : ∀ x, 0 ≤ m x)
+    (date : ∀ x, r ≤ t x) (delay : ∃ x, r < t x ∧ 0 < m x)
+    (top : (∑ x, m x / Z (t x)) ≤ 1)
+    (answer : Z r ≤ ∑ x, m x) : Z (r+1) = Z r := by
+  by_contra drop
+  have lower := lt_of_le_of_ne (anti (Nat.le_succ r)) drop
+  obtain ⟨v,hv,hm⟩ := delay
+  have h : (∑ x, m x / Z r) < ∑ x, m x / Z (t x) := by
+    refine Finset.sum_lt_sum (fun x _ =>
+      div_le_div_of_nonneg_left (nonneg x) (pos _) (anti (date x))) ?_
+    exact ⟨v,Finset.mem_univ _,div_lt_div_of_pos_left hm (pos _)
+      ((anti (Nat.succ_le_of_lt hv)).trans_lt lower)⟩
+  rw [← Finset.sum_div] at h
+  exact (not_lt_of_ge ((one_le_div (pos r)).mpr answer)) (h.trans_le top)
+
+/-- Unroll by receipt number, not clock date. It is enough to verify
+the earlier binary answer locally at the next receipt and from the
+initial preparation at every requested count. No local per-date
+tariff, interior provenance law, or stage coherence is assumed. -/
+theorem only_first (L : ℕ) (Z : ℕ → ℝ) (anti : Antitone Z) (pos : ∀ r, 0 < Z r)
+    (m : ℕ → X → ℝ) (t : ℕ → X → ℕ) (M : ℕ → X → X → ℝ)
+    (nonneg : ∀ r x, 0 ≤ m r x) (edges : ∀ r x y, 0 ≤ M r x y)
+    (date : ∀ r ≤ L, ∀ x, r ≤ t r x)
+    (finish : ∀ x, t L x = L) (final : ∑ x, m L x = Z L)
+    (push : ∀ r < L, ∀ y, m (r+1) y = ∑ x, m r x * M r x y)
+    (localTest : ∀ r < L, ∀ x, 0 < m r x →
+      Z (min (t r x+1) L) ≤ Z (t r x) * ∑ y, M r x y)
+    (later : ∀ r < L, ∀ x y, 0 < M r x y →
+      min (t r x+1) L ≤ t (r+1) y)
+    (delay : ∀ r, 0 < r → r < L → ∃ x, r < t r x ∧ 0 < m r x)
+    (repeatTest : ∀ r, 0 < r → r < L → Z r ≤ ∑ x, m r x) :
+    ∀ r, 0 < r → r ≤ L → Z r = Z 1 := by
+  let F := fun r => ∑ x, m r x / Z (t r x)
+  have step (r) (h : r < L) : F r ≤ F (r+1) := by
+    exact advance_mass (m r) (m (r+1)) (fun x => Z (t r x))
+      (fun x => Z (min (t r x+1) L)) (fun x => Z (t (r+1) x))
+      (M r) (nonneg r) (edges r) (fun _ => pos _) (fun _ => pos _)
+      (fun _ => pos _) (push r h) (localTest r h)
+      (fun x y e => anti (later r h x y e))
+  have top : ∀ r ≤ L, F r ≤ 1 := by
+    intro r hr
+    induction hr using Nat.decreasingInduction with
+    | self =>
+      dsimp [F]
+      simp_rw [finish]
+      rw [← Finset.sum_div,final,div_self (pos L).ne']
+    | of_succ n hn ih => exact (step n hn).trans ih
+  intro r hr hl
+  induction r with
+  | zero => omega
+  | succ n ih =>
+    by_cases h : n = 0
+    · subst n
+      rfl
+    have p : 0 < n := by omega
+    exact (late_forces_equal Z anti pos n (m n) (t n) (nonneg n)
+      (date n (by omega)) (delay n p hl) (top n (by omega))
+      (repeatTest n p hl)).trans (ih p (by omega))
+
+/-- Calendar cuts need not be sets of nodes at a fixed request
+number. Sum the true incoming and outgoing equations between an open
+calendar cut and the terminal exchange. No dummy moves are charged. -/
+theorem cut_mass (w first last : X → ℝ) (M : X → X → ℝ)
+    (incoming : ∀ y, w y = first y + ∑ x, w x * M x y)
+    (outgoing : ∀ x, w x ≤ last x + w x * ∑ y, M x y) :
+    ∑ x, first x ≤ ∑ x, last x := by
+  have hi := Finset.sum_congr (Eq.refl (Finset.univ : Finset X))
+    (fun y _ => incoming y)
+  have ho := Finset.sum_le_sum (s := Finset.univ) (fun x _ => outgoing x)
+  rw [Finset.sum_add_distrib,Finset.sum_comm] at hi
+  simp_rw [Finset.mul_sum] at ho
+  rw [Finset.sum_add_distrib] at ho
+  linarith
+
+/-- Spread first-cut mass over final descendants. The two totals
+may be unknown. Substitution into the existing full price lemma only
+uses their order, not absolute calibration. -/
+theorem priced_arrivals {T : Type*} [Fintype T]
+    (μ a : X → ℝ) (Z : ℝ) (r s u power : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1) (hz : 0 < Z)
+    (first : ∀ x, 0 < a x) (bound : ∑ x, a x ≤ Z)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (start : ∀ t x, μ x ≤ s t x) (finish : ∀ t x, μ x ≤ u t x)
+    (joint : ∀ t x, power t x = r t x ^ 2 / (s t x * u t x))
+    (last : ∀ x, a x * (∏ t, power t x) = Z * μ x) :
+    ∀ t x, r t x = μ x ∧ s t x = μ x ∧ u t x = μ x := by
+  have hb : ∑ x, a x / Z ≤ 1 := by
+    rw [← Finset.sum_div]
+    exact (div_le_one hz).mpr bound
+  refine (all_after_first μ (fun x => a x / Z) r s u power positive total
+    (fun x => div_pos (first x) hz) hb gross prefixCode start finish joint ?_).2
+  intro x
+  rw [div_mul_eq_mul_div,last,mul_comm Z,mul_div_cancel_right₀ _ hz.ne']
+
+#print axioms cut_mass
+#print axioms priced_arrivals
+#print axioms contrast
+#print axioms advance_mass
+#print axioms late_forces_equal
+#print axioms only_first
+
+end ActualReceipts
+
+/-! Both readings on one retained record. If the earlier report
+reveals the occupied letter, a later phase reading has no contrast,
+including when the procedure and all later data depend on the report. -/
+section PhaseAfterIssue
+
+open D0GRExecution
+
+/-- Index all joint outcomes. In each cell err and ok are the
+diagonal entries in the order "wrong letter, right letter". b is
+the real part of the off-diagonal entry before that reordering.
+The sum over hit is half the plus/minus probability difference. -/
+theorem phase_bound {I : Type*} [Fintype I] (err ok b : I → ℝ) (hit : I → Bool)
+    (e : ℝ) (he : ∀ i, 0 ≤ err i) (ho : ∀ i, 0 ≤ ok i)
+    (pos : ∀ i, b i ^ 2 ≤ err i * ok i) (cancel : ∑ i, b i = 0)
+    (miss : ∑ i, err i = 2 * e) (good : ∑ i, ok i = 2 * (1-e)) :
+    (2 * ∑ i, if hit i then b i else 0) ^ 2 ≤ 4 * e * (1-e) := by
+  let v := fun i => if hit i then b i else -b i
+  have h := Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul (r := v)
+    Finset.univ (fun i _ => he i) (fun i _ => ho i)
+    (fun i _ => by cases h : hit i <;> simpa [v,h] using pos i)
+  have hv : ∑ i, v i = 2 * ∑ i, if hit i then b i else 0 := by
+    calc
+      ∑ i, v i = (2 * ∑ i, if hit i then b i else 0) - ∑ i, b i := by
+        rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+        exact Finset.sum_congr rfl fun i _ => by
+          cases hi : hit i <;> simp [v,hi]
+          ring
+      _ = _ := by rw [cancel,sub_zero]
+  rw [hv,miss,good] at h
+  convert h using 1
+  ring
+
+/-- The same joint effects must give the correct current polarity
+on each of the two basis submissions. No calibration of the later
+question is input, only a nonzero change outside H. -/
+theorem phase_count {X I : Type*} [DecidableEq X] [Fintype I]
+    (A B Z H : Finset X) (b : X → Bool)
+    (u v cross : X → I → ℝ) (issued hit : X → I → Bool)
+    (pos : ∀ x i, cross x i ^ 2 ≤ u x i * v x i)
+    (zero : ∀ x ∉ Z, ∀ i, issued x i ≠ delivered A x (b x) → u x i = 0)
+    (one : ∀ x ∉ Z, ∀ i, issued x i ≠ delivered B x (b x) → v x i = 0)
+    (visible : ∀ x ∉ Z, x ∉ H → (∑ i, if hit x i then cross x i else 0) ≠ 0) :
+    A.card ≤ B.card + Z.card + H.card ∧ B.card ≤ A.card + Z.card + H.card := by
+  have keep : ∀ x ∉ Z ∪ H, x ∈ A ↔ x ∈ B := by
+    intro x hx
+    rw [Finset.mem_union,not_or] at hx
+    have same : delivered A x (b x) = delivered B x (b x) := by
+      by_contra ne
+      apply visible x hx.1 hx.2
+      refine Finset.sum_eq_zero fun i _ => ?_
+      have h := pos x i
+      have hv : cross x i = 0 := by
+        by_cases hi : issued x i = delivered A x (b x)
+        · rw [one x hx.1 i (fun eq => ne (hi.symm.trans eq)), mul_zero] at h
+          nlinarith
+        · rw [zero x hx.1 i hi, zero_mul] at h
+          nlinarith
+      simp [hv]
+    by_cases a : x ∈ A <;> by_cases c : x ∈ B <;> simp [delivered,a,c] at same ⊢
+  have := kept_count_bound A B (Z ∪ H) keep
+  have := Finset.card_union_le Z H
+  omega
+
+#print axioms phase_bound
+#print axioms phase_count
+end PhaseAfterIssue
+
 end D0.FirstExposure
