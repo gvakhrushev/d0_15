@@ -1249,7 +1249,7 @@ uses the gate, the full action and one retained comparison. Three questions dete
    Carry the internal equations and boundary data through the physical map.
    Estimate the error after division by the actual nonzero gain in the required norm.
 
-The finite examples distinguish orders and recover correlations. The physical argument still depends on these three inputs.
+The [proposed answers](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) await review. Conditional on them, [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) tests §03.25 by counting which old replies can still be used in time. All four preparations preserve the verdict. Only one passes every field comparison at the tested centre.
 
 ## Apparatus — sources & open obligations
 

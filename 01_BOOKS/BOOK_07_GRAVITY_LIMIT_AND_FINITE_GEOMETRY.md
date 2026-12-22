@@ -63,7 +63,7 @@ D_\Omega e=0,\quad G_{\mu\nu}=\frac32\sum_{A\in\{0,15\}}
 \qquad \Box_g\Phi_A=0,\qquad g=e^\top\eta e.
 $$
 
-The proposed recovery encodes each computable regular solution in one growing record, keeping earlier releases readable. The [simultaneous test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) changes all 42 coordinates with a single pair of histories. A vanishing normalized residual in the limit allows nonzero errors at finite mesh size. The factor $3/2$ comes from eliminating the internal variables and is specific to this source.
+The proposed recovery encodes each computable regular solution in one growing record, keeping earlier releases readable. The [simultaneous test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) changes all 42 coordinates with a single pair of histories. A vanishing normalized residual in the limit allows nonzero errors at finite mesh size. The factor $3/2$ comes from eliminating the internal variables and is specific to this source. [Use one integer inequality](#reading-the-field-test-directly-from-the-record) to check each response on the record.
 
 The [original 216-component response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) is tracked separately. A selector introduced for a particular physical model cannot settle that original question.
 
@@ -1775,6 +1775,24 @@ This gives the Cauchy property and, in a complete space, the same tail bound to 
 [Connes reconstruction](https://arxiv.org/abs/0810.2088) requires structure on a commutative spectral triple beyond a list of eigenvalues. The [conditional Lean statement](../03_FORMALIZATION/D0/Bridge/ConnesReconstructionBridge.lean) simply joins supplied witnesses (`ASSUMP-CONNES-RECONSTRUCTION`). [Jacobson's thermodynamic argument](https://arxiv.org/abs/gr-qc/9504004) uses the Clausius relation, local causal horizons and a specified entropy density. Counting cells in §07.50 alone supplies none of those conditions.
 
 **Return to §07.0.** For the current route to GR the decisive limit concerns the full equations on admitted histories. A convergent metric can accompany a different matter source. To use the existing solutions, first derive the compulsory comparison on the record, then its full price and the pullback of every independent variation. Check both the limit of admitted solutions and the recovery of the stated continuum solutions.
+
+### Reading the field test directly from the record
+
+Can both verdicts survive while the field equation fails? Use the local class of §07.0. At one current copy change a single old order by either available sign. Keep every other setting and the past fixed, and update **all** uses of that sign. Let $\Delta K_*$ be the change in the number of immediately repeatable complete inputs in [Ск26](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии). This counts names, including mistakes. A sample frequency has different weights.
+
+Put $h=1/n$, $M=n^6$, $T=n^{12}$. Cancel the $q$ identical copies and the $D_2=3432$ paths for each signed pair, giving the integer $d=\Delta K_* /(qD_2)$. The heat trace is unchanged. The determinant changes the price by $-m_c j(1)(2l-2)\Delta K_*$. Divide by the actual gain in [Ск35](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77е-цена-в-физических-переменных), the cell volume $h^4$ and the step magnitude $1/M$. The absolute response density and one possible finite test are
+
+$$
+r=\frac{n^8|d|}{32(2T)^4},\qquad
+r\le\sqrt h\quad\Longleftrightarrow\quad n^{17}d^2\le[32(2T)^4]^2.
+$$
+
+No real eigenvalues or small differences between large prices need be computed. A single changed link uses the original $K=h\omega$ coordinate. Multiplying that response by $h$ too early can hide a discrepancy.
+
+* **Recovery.** For the stated regular solution samples, each of the 74 densities in either direction is $O(h)$, by Ск37–40. Thus every inequality holds eventually. The tolerance $\sqrt h$ is a convenient choice tending to zero more slowly than $h$.
+* **Necessity.** For convergent regular centres, require the inequalities eventually at every free site and link on each compact interior region, for every independent current copy. The dual norm there is bounded by $74$ times the region's grid volume times $\sqrt h$. Copy weights sum to one. Earlier releases contribute the separate tail in [Ск43](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление), which must tend to zero. The full residual therefore vanishes on interior tests. The 32 internal rows and the right lift in §07.0 give the remaining equations. One passing site or one mesh cannot do this.
+
+As a local check, use [the two signed changes](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L1254-L1268) at the [four centres](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L1426-L1456) with $n=64$. Count entries of `issued_source(n, sample, markers)` for which $nr^2>1$. Out of 148, the solution fails zero, the flat and curved stress controls fail four and eighteen, and the unrestricted control fails 118. Both stress controls use the same scalar profiles. These records use the same verification rule. Stationarity is the extra physical law in [§03.25](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action). The integer comparison applies that law under the proposed identification of the price. It does not derive the law from M1.
 
 ## Sources for the historical notation
 
