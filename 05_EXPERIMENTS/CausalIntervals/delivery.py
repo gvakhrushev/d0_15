@@ -38,6 +38,30 @@ def recover_metric(words):
     return g
 
 
+def curve_response(scales, scalar, lambdas):
+    """Three ordered pairs of positive scales. No duration or price.
+
+    Estimate 3 Box(log ell) on a regular rank-one patch with E = lambda*g.
+    Supply scalar curvature at the centre and lambda at each of the three
+    events. The latter readings must resolve their change across the step.
+    """
+    left, centre, right = scales
+    low, mid, high = map(Q, lambdas)
+    if any(len(pair) != 2 or min(pair) <= 0 for pair in (left, centre, right)):
+        raise ValueError("two positive scale readings required")
+
+    def chord(pair):
+        return M([2*(Q(x)-Q(c))/(Q(x)+Q(c)) for x, c in zip(pair, centre)])
+
+    a, b = chord(left), chord(right)
+    d, s = b-a, b+a
+    den = -a.dot(b)
+    if den <= 0:
+        raise ValueError("need two nonzero chords on opposite sides")
+    k = (s-d*(d.dot(s)/d.dot(d)))/den
+    return (Q(scalar)+4*mid)*k-(high-low)*d/d.dot(d)
+
+
 def wave_height(words):
     """Book 09. Three forward deliveries in the quadratic wave chart."""
     q = words[0, 1, 1, 1]

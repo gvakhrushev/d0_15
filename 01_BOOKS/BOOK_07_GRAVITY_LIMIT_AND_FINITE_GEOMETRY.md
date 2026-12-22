@@ -1876,7 +1876,7 @@ At fixed gain the price has the opposite sign. Either one-sided unit change whos
 
 A zero total flux of $\nabla\Sigma$ through **all** sides of a compact subregion of positive volume also fixes $C$. Integrate $b_+=-4Ce^{2\Sigma}/3$ and apply the divergence theorem. A chain of overlapping patches passes a zero calibration along if the same value of $e^{-2\Sigma}\lambda$ can be evaluated on each overlap. Appending a word to a clock does not guarantee either boundary condition.
 
-If the whole metric equation is already known there is a shorter argument. For $E=0$, either $b_-=0$ or $w=0$ suffices. In the first case $b_+d\Sigma=0$. On the open set where $b_+\ne0$, $\Sigma$ would be locally constant, contradicting $b_+=\Box_g\Sigma$. In the second case $b_+=0$ and the same argument applies to $b_-dD=0$. The [circle example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) shows what the metric alone misses.
+If the whole metric equation is already known there is a shorter argument. For $E=0$, either $b_-=0$ or $w=0$ suffices. In the first case $b_+d\Sigma=0$. On the open set where $b_+\ne0$, $\Sigma$ would be locally constant, contradicting $b_+=\Box_g\Sigma$. In the second case $b_+=0$ and the same argument applies to $b_-dD=0$. The [circle example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) shows what the metric alone misses. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve) classifies the possible error and measures it on a regular field curve.
 
 ### What survives small errors
 
@@ -1993,7 +1993,7 @@ The [joint test](../05_EXPERIMENTS/CausalIntervals/check_price.py) compares the 
 
 ### Which readings fail on the same mesh?
 
-At $n=1024$ the bound for [the first return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#reading-the-response-from-the-first-return) is $9/256$. Use both signs of all 74 changes in the [five preparations](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#пять-полей-для-численной-регрессии). The centre has $e=I$. The table records how many interior marks are reached for **each** sign. All other rows are within the bound.
+At $n=1024$ the bound for [the first return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#reading-the-response-from-the-first-return) is $9/256$. Use both signs of all 74 changes in the [five preparations](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#пять-полей-для-численной-регрессии). The four homogeneous centres have $e=I$. The transverse test uses its actual diagonal coframe at $(x,y)=(1/5,-1/7)$. The table records how many interior marks are reached for **each** sign. All other rows are within the bound.
 
 | Preparation | Temporal column | Each spatial diagonal | $\ell_0$ | $\ell_{15}$ |
 |---|---:|---:|---:|---:|

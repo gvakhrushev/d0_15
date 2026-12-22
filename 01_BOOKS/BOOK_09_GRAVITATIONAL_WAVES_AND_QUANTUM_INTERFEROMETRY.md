@@ -116,6 +116,21 @@ $$
 
 This changes a null component even though the source trace stays zero. A pure metric term $Lg$ has zero trace-free part. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) separates the two errors with a timelike measurement. Equal absolute slopes would hide the weight error. The metric can also carry a free harmonic transverse profile. The local source comparison makes no prediction of measured detector strain without propagation and a calibrated readout.
 
+### Identical fields along a clock
+
+A whole worldline of two scalar readings need not decide either wave equation. In the chart of §09.11 choose $t=1+u>0$ and
+
+$$
+ f=\frac{x^2+y^2}{6t^2}+2xy,\qquad
+ \Phi=\frac{\sqrt{2}}3(\cos\log t,\sin\log t).
+$$
+
+The additional connection coefficient for this time-dependent profile is $\Gamma^v_{uu}=\partial_u f$. As $\partial_v f=0$, the only Ricci component is still $\operatorname{Ric}_{uu}=\Delta_{x,y} f=2/(3t^2)=3|\partial_u\Phi|^2$. Both fields solve their waves since $\sqrt{|\det g|}=1$ and $g^{\mu u}\partial_\mu=\partial_v$. This solves $E=0$ with $R=0$.
+
+At $x=y=0$, $v=u/2$ is a unit timelike geodesic parametrized by $u$. The fields on it agree for every proper time with the [expanding circle](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) at $t=1+u$. There $R=2/(3t^2)$ and $b=-\Phi/t^2$. Both clocks see the same [curvature vector of the field curve](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve), $K=-9\Phi/2$. The spacetime scalar curvature distinguishes the two predictions $3b=RK$.
+
+At the sampled sites the [integer calculation](../05_EXPERIMENTS/CausalIntervals/check_fields.py) verifies identical pairs of scales and tests all 74 signed coordinates of the null example. The smooth solution gives a test for measurement. The exact grid theorem for the shifted vacuum below has a different profile.
+
 ## 09.11 Curvature with zero price response
 
 Which wave could a measurement still see if all the field equations hold? In the [shifted vacuum grid](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) use
