@@ -8,7 +8,6 @@ research is searchable evidence, never an automatic scientific status upgrade.
 from __future__ import annotations
 
 import argparse
-from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -19,6 +18,7 @@ import sys
 import gr_synthesis
 import gr_firewall
 import gr_finish
+import gr_progress
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = "02_REGISTRY/gr_assembly"
@@ -110,7 +110,7 @@ def acyclic(edges: dict[str, set[str]], label: str) -> None:
         visit(node)
 
 
-def evidence_bytes(root: Path, evidence: dict) -> bytes:
+def evidence_bytes(root: Path, evidence: dict, tree=None) -> bytes:
     """Verify immutable bytes, without fetching, executing or writing evidence."""
     require(isinstance(evidence, dict), "evidence must be an object")
     ref, sha = evidence.get("ref"), evidence.get("sha256")
@@ -120,7 +120,10 @@ def evidence_bytes(root: Path, evidence: dict) -> bytes:
     if "snapshot" in evidence:
         snapshot = evidence["snapshot"]
         require(snapshot.startswith(DIRECTORY + "/sources/"), "snapshots must live in assembly sources")
-        data = path_in(root, snapshot).read_bytes()
+        snapshot_path = path_in(root, snapshot)
+        if tree is not None:
+            require(snapshot in tree, f"missing pinned snapshot in compared tree: {snapshot}")
+        data = tree.blob(snapshot) if tree is not None else snapshot_path.read_bytes()
     else:
         try:
             data = subprocess.check_output(
@@ -138,14 +141,15 @@ def evidence_bytes(root: Path, evidence: dict) -> bytes:
 
 def load(root: Path, *, read=None) -> dict:
     root = root.resolve()
+    tree = read if isinstance(read, gr_firewall.GitTree) else None
     if read is None:
         read = lambda path: (root / path).read_text(encoding="utf-8")
     contract = json.loads(read(gr_finish.CONTRACT))
     intake = json.loads(read(gr_firewall.INTAKE))
     require(contract.get("schema") == "d0-gr-assembly/1", "unsupported assembly schema")
     require(intake.get("schema") == "d0-gr-applications/1", "unsupported applications schema")
-    imported = json.loads(evidence_bytes(root, contract["legacy_import"]))
-    evidence_bytes(root, contract["route_input"])
+    imported = json.loads(evidence_bytes(root, contract["legacy_import"], tree))
+    evidence_bytes(root, contract["route_input"], tree)
     old_nodes = records(imported.get("nodes"), "historical nodes")
     require(len(old_nodes) == contract["legacy_import"]["node_count"], "historical node count changed")
     old_edges = {n: set(string_list(v.get("depends_on"), n)) for n, v in old_nodes.items()}
@@ -165,7 +169,7 @@ def load(root: Path, *, read=None) -> dict:
             "reported_state": node["status"], "historical": True,
             "owners": node.get("owners", []), "depends_on": node.get("depends_on", []),
         }
-    model = {"root": root, "contract": contract, "intake": intake, "results": results,
+    model = {"root": root, "_tree": tree, "contract": contract, "intake": intake, "results": results,
              "obligations": records(contract.get("obligations"), "obligations"),
              "carrier_distinctions": records(contract.get("carrier_distinctions", []), "carrier_distinctions"),
              "applications": records(intake.get("applications"), "applications"),
@@ -212,7 +216,7 @@ def accepted_review(model: dict, record: dict, expected_digest: str) -> bool:
     require(review["by"] != model["results"][record["result"]].get("owner"),
             "acceptance reviewer must differ from the result owner")
     require(review.get("digest") == expected_digest, f"{record['id']}: stale acceptance digest")
-    raw = evidence_bytes(model["root"], review.get("decision"))
+    raw = evidence_bytes(model["root"], review.get("decision"), model.get("_tree"))
     marker = f"Assembly-Acceptance: {record['id']} {expected_digest}"
     require(marker.encode() in raw, f"{record['id']}: pinned acceptance marker missing")
     return True
@@ -428,6 +432,7 @@ def source_fork_reconciliation_summary(reconciliation: dict, parent: dict,
 
 def validate(model: dict) -> None:
     c, root = model["contract"], model["root"]
+    tree = model.get("_tree")
     try:
         indexed = gr_synthesis.validate_navigation(c, model["intake"])
     except ValueError as exc:
@@ -522,7 +527,7 @@ def validate(model: dict) -> None:
             text_field(value, "hypothesis")
         require(isinstance(result.get("evidence"), list) and bool(result["evidence"]), "result evidence is required")
         for ref in result["evidence"]:
-            evidence_bytes(root, ref)
+            evidence_bytes(root, ref, tree)
 
     # The primary proof must be shared. Each record may have its own later replays.
     for owner in model["intake"]["results"]:
@@ -550,11 +555,13 @@ def validate(model: dict) -> None:
                 f"{aid}: a passport cannot discharge this internal premise")
         require(app.get("method") in {m["id"] for m in target["methods"]}, f"{aid}: unknown proof method")
         text_field(app.get("consumer_location"), f"{aid}.consumer_location", 600)
-        consumer = path_in(root, app["consumer_location"].split("#", 1)[0])
-        if not consumer.is_file():
+        location = app["consumer_location"].split("#", 1)[0]
+        consumer = path_in(root, location)
+        exists = location in tree if tree is not None else consumer.is_file()
+        if not exists:
             ref = app.get("consumer_evidence", {})
             require(ref.get("path") == app["consumer_location"].split("#", 1)[0], f"{aid}: consumer location does not exist")
-            evidence_bytes(root, ref)
+            evidence_bytes(root, ref, tree)
         bindings = app.get("hypothesis_map")
         require(isinstance(bindings, dict) and set(bindings) == set(result["hypotheses"]),
                 f"{aid}: hypothesis map must cover every hypothesis exactly")
@@ -565,7 +572,7 @@ def validate(model: dict) -> None:
                 require(dep in obs, f"{aid}: unknown bound hypothesis")
                 edges[app["obligation"]].add(dep)
             elif "evidence" in binding:
-                evidence_bytes(root, binding["evidence"])
+                evidence_bytes(root, binding["evidence"], tree)
             elif "target_hypothesis" in binding:
                 require(binding["target_hypothesis"] in target.get("hypotheses", {}),
                         f"{aid}: target hypothesis is not part of the exact scoped conclusion")
@@ -581,7 +588,7 @@ def validate(model: dict) -> None:
                     f"{aid}: different interfaces require every transport map")
             for field, value in transport["maps"].items():
                 text_field(value, f"transport.{field}")
-            evidence_bytes(root, transport.get("proof"))
+            evidence_bytes(root, transport.get("proof"), tree)
         accepted = accepted_review(model, app, application_digest(model, app))
         app["_accepted"] = accepted
     for attempt in model["attempts"].values():
@@ -870,13 +877,7 @@ def repeated_inputs(model: dict, target: str | None = None) -> list[dict]:
     """Trace the validated method graph only. A direct use may still need its own map."""
     obligations = model["obligations"]
 
-    @lru_cache(None)
-    def required(name):
-        # One method needs all its inputs. Alternative methods share only the intersection.
-        routes = [set().union(*(required(d) for d in m["requires"]))
-                  for m in obligations[name]["methods"]]
-        return {name} | set.intersection(*routes)
-
+    required = gr_progress.required_inputs(model)
     rows = []
     for name in ([target] if target else obligations):
         for method in obligations[name]["methods"]:
@@ -1290,6 +1291,12 @@ def overview(model: dict) -> str:
              "| Goal | Composition |", "|---|---|"]
     for goal in c["goals"]:
         lines.append(f"| {goal['id']} | {'DISCHARGED' if state['goals'][goal['id']] else 'OPEN'} |")
+    if gr_finish.GOAL in state["goals"]:
+        count = gr_progress.counts(model, state)
+        lines += ["", f"**Accepted GR obligations · {count['accepted']}/{count['required']} ({count['percent']:.2f}%).** "
+                  "Each mandatory obligation counts once after independent acceptance. "
+                  "[Method and PR rule](README.md#gr-progress).",
+                  "Use `python3 -B tools/gr_assembly.py progress` for the pinned decisions."]
     if c.get("synthesis"):
         lines += ["", "For the short working composition and next scientific questions, use [SYNTHESIS.md](SYNTHESIS.md) or `python3 tools/gr_assembly.py puzzle`."]
     pending = [app for app in model["applications"].values() if app["review"]["state"] == "proposed"]
@@ -1392,7 +1399,9 @@ def why(model: dict, name: str) -> dict:
 def finish(model: dict) -> dict:
     text = (model["root"] / gr_firewall.ARGUMENT).read_text(encoding="utf-8")
     rows, proof = gr_firewall.parts(text)
-    view = gr_finish.plan(model, evaluate(model), proof)
+    state = evaluate(model)
+    view = gr_finish.plan(model, state, proof)
+    view["progress"] = gr_progress.counts(model, state)
     if rows and not view["stop"]:
         view["first_author_quote"] = "> " + rows[0][2:]
     return view
@@ -1520,6 +1529,13 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("check")
+    p = sub.add_parser("progress", help="accepted mandatory GR obligations, evidence and change versus Git")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--base", help="compare a base commit with --ref or HEAD")
+    mode.add_argument("--cached", action="store_true", help="compare HEAD with staged changes")
+    mode.add_argument("--ci", action="store_true", help="check the GitHub PR and write a job summary")
+    p.add_argument("--ref", help="candidate commit for --base")
+    p.add_argument("--require-increase", action="store_true", help="require a strict gain and no losses")
     p = sub.add_parser("finish", help="one GR family: exact inputs, admission to work, Lean consumer or stop test")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--target", help="refuse a detour or a repeated submission before starting")
@@ -1546,6 +1562,12 @@ def main(argv=None) -> int:
     p = sub.add_parser("impact"); p.add_argument("--base", required=True); p.add_argument("--ref", default="HEAD")
     args = ap.parse_args(argv)
     try:
+        if args.command == "progress":
+            if args.ref and not args.base:
+                ap.error("progress --ref requires --base")
+            if args.require_increase and not (args.base or args.cached):
+                ap.error("progress --require-increase requires --base or --cached")
+            return gr_progress.run(args)
         if args.command == "puzzle":
             data = gr_synthesis.read(args.repo_root, " ".join(args.query))
             print(json.dumps(data, ensure_ascii=False, indent=2) if args.json else gr_synthesis.render(data), end="\n")

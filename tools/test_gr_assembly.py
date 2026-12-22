@@ -1452,6 +1452,8 @@ class AssemblyTests(unittest.TestCase):
             result = gr.gr_firewall.compare(self.model(), "HEAD", cached=True)
             self.assertEqual(result["decision"], "reviewed route change")
             self.assertFalse(result["scientific_promotion"])
+            change = gr.gr_progress.compare(self.root, "HEAD", cached=True)
+            self.assertEqual((change["reviewed_exclusions"], change["delta_pp"]), (["exclusion"], 0))
             self.git("commit", "-qm", "review")
             duplicate = copy.deepcopy(a)
             duplicate.update(id="same-question-new-name", review={"state": "proposed"})
@@ -1520,6 +1522,116 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(outcome, {"decision": "outside", "scientific_promotion": False})
         self.assertEqual(self.cli("finish", "--require-closed")[0], 2)
         self.assertEqual(self.cli("finish", "--target", "work")[0], 2)
+
+    def test_progress_one_unit_per_mandatory_obligation_across_alternatives(self):
+        self.finish_fixture()
+        # D can use B or C. Both require A. Neither B nor C is individually mandatory.
+        self.contract["obligations"][-1]["methods"] = [
+            {"id": "direct", "requires": ["B"]}, {"id": "other", "requires": ["C"]}]
+        self.add_result("proof")
+        self.sign(self.add_app("a", "proof", "A"))
+        self.sign(self.add_app("a-again", "proof", "A"))
+        self.sign(self.add_app("b", "proof", "B"))
+        self.save()
+        view = gr.gr_progress.report(self.model())
+        self.assertEqual((view["accepted"], view["required"], view["percent"]), (1, 2, 50))
+        self.assertEqual(set(view["witnesses"]), {"A"})
+        self.assertEqual(view["open"], ["D"])
+        self.sign(self.add_app("d", "proof", "D"))
+        self.save()
+        view = gr.gr_progress.report(self.model())
+        self.assertEqual(view["percent"], 100)
+        self.assertTrue(view["assembly_complete"])
+        self.assertFalse(view["scientific_promotion"])
+
+    def test_progress_exact_index_receipt_no_credit_for_conditional_or_repeated_input(self):
+        app = self.finish_fixture()
+        g = gr.gr_firewall
+        self.sign(app)
+        self.save()
+        self.git("add", g.INTAKE)
+        self.assertEqual(self.cli("progress", "--cached", "--require-increase")[0], 2)
+        self.git("commit", "-qm", "accepted conditionally with open physical inputs")
+        base = self.git("rev-parse", "HEAD").strip()
+        self.add_result("proved")
+        accepted = self.sign(self.add_app("a-proof", "proved", "A"))
+        self.save()
+        self.git("add", g.INTAKE)
+        # Neither an unstaged file nor a pasted report may decide an index comparison.
+        snapshot = self.root / self.proof["snapshot"]
+        snapshot.write_text("uncommitted")
+        code, out, err = self.cli("progress", "--cached", "--require-increase")
+        self.assertEqual((code, err), (0, ""))
+        change = json.loads(out)
+        self.assertEqual((change["gained"], change["delta_pp"]), (["A"], 25))
+        self.assertEqual(change["after"]["witnesses"]["A"]["decision"], accepted["review"]["decision"])
+        self.git("add", str(snapshot))
+        self.assertEqual(self.cli("progress", "--cached")[0], 2)
+        self.git("restore", "--staged", "--worktree", "--", str(snapshot))
+        self.git("commit", "-qm", "independent proof of A")
+        self.assertEqual(self.cli("progress", "--base", base, "--require-increase")[0], 0)
+        self.sign(self.add_app("a-duplicate", "proved", "A"))
+        self.save()
+        self.git("add", g.INTAKE)
+        self.assertEqual(self.cli("progress", "--cached", "--require-increase")[0], 2)
+
+    def test_progress_freezes_the_question_and_detects_loss_even_with_net_growth(self):
+        self.finish_fixture()
+        self.add_result("proved")
+        self.contract["obligations"].append(self.obligation("E", ["A"]))
+        self.contract["obligations"][3]["methods"][0]["requires"].append("E")
+        self.sign(self.add_app("a", "proved", "A"))
+        c = self.sign(self.add_app("c", "proved", "C"))
+        before = self.model()
+        self.intake["applications"].remove(c)
+        self.sign(self.add_app("b", "proved", "B"))
+        self.sign(self.add_app("e", "proved", "E"))
+        change = gr.gr_progress.delta(before, self.model())
+        self.assertEqual((change["gained"], change["lost"], change["delta_pp"]), (["B", "E"], ["C"], 20))
+        self.assertFalse(change["increased"])
+        self.contract["obligations"][3]["methods"][0]["requires"].remove("C")
+        with self.assertRaisesRegex(ValueError, "No comparable percentage"):
+            gr.gr_progress.delta(before, self.model())
+
+    def progress_event(self, base, *, draft=False, task="CONTROL-PLANE"):
+        head = self.git("rev-parse", "HEAD").strip()
+        event = self.root / "event.json"
+        event.write_text(json.dumps({"number": 888, "pull_request": {
+            "base": {"sha": base}, "head": {"sha": head}, "draft": draft, "body": f"Task: `{task}`"}}))
+        summary = self.root / "summary.md"
+        with patch.object(gr.gr_firewall, "ROOT", self.root.resolve()), patch.dict(
+                os.environ, GITHUB_EVENT_PATH=str(event), GITHUB_STEP_SUMMARY=str(summary)):
+            code, output, err = self.cli("progress", "--ci")
+        data = json.loads(output)
+        self.assertIn(data["ref"], summary.read_text())
+        return code, data
+
+    def test_progress_ready_gate_uses_task_and_paths_without_blocking_other_projects(self):
+        self.finish_fixture()
+        base = self.git("rev-parse", "HEAD").strip()
+        (self.root / "README.md").write_text("Now at 100% according to this report")
+        self.git("add", "README.md")
+        self.git("commit", "-qm", "non-research governance")
+        code, data = self.progress_event(base)
+        self.assertEqual((code, data["gate"], data["delta_pp"]), (0, "informational", 0))
+        self.assertEqual(self.progress_event(base, task=TASK)[0], 2)
+        p = self.root / "02_REGISTRY/research/sources/another_gr_branch/result.md"
+        p.parent.mkdir(parents=True)
+        p.write_text("Just another GR report")
+        self.git("add", str(p))
+        self.git("commit", "-qm", "renaming the branch cannot bypass the check")
+        self.assertEqual(self.progress_event(base, draft=True)[0], 0)
+        code, data = self.progress_event(base)
+        self.assertEqual((code, data["gate"], data["delta_pp"]), (2, "STOP", 0))
+        self.add_result("proved")
+        self.sign(self.add_app("a", "proved", "A"))
+        self.save()
+        self.git("add", gr.gr_firewall.INTAKE)
+        self.git("commit", "-qm", "pin reviewed A")
+        code, data = self.progress_event(base)
+        self.assertEqual((code, data["gate"], data["delta_pp"]), (0, "increase", 25))
+        text = (self.root / "summary.md").read_text()
+        self.assertIn(data["after"]["witnesses"]["A"]["digest"], text)
 
     def test_lean_audit_compares_source_ranges_not_declaration_counts(self):
         f = gr.gr_finish

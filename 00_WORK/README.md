@@ -46,6 +46,12 @@ Use the same application for a stronger result and send a submitted premise
 to review. A second proof of a settled input needs a changed mathematical
 question or an explicit independent-review assignment.
 
+[GR coverage](../02_REGISTRY/gr_assembly/README.md#gr-progress) comes from
+the accepted obligations of the existing graph. Each PR gets a comparison
+with the checked base. At Ready a GR research PR must gain at least one
+mandatory obligation and lose none. Keep its proof, independent decision
+and final application in the same PR. Other PRs have no growth requirement.
+
 ## Default GR execution: finish the exact positive nonlinear example
 
 Start from the [main-resident positive nonvacuum recovery](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)

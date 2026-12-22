@@ -72,6 +72,45 @@ The checker prints `remaining_inputs` and accepts them only in their original
 order. With `--base` an application cannot restore an input already eliminated.
 Syntactic reachability does not establish the validity of the interpretation.
 
+## GR progress
+
+[VIEW.md](VIEW.md) shows the current share of mandatory GR obligations
+discharged by independently accepted applications. For a fixed goal take
+the union of required steps within a method and the intersection across
+alternative methods. Include the final composition itself. Each distinct
+obligation counts once, including shared prerequisites. The denominator is
+fixed for a comparison. Changing the goal, methods or interfaces invalidates
+the comparison. The numerator uses the existing assembly's accepted
+witnesses with all inputs discharged. A proposed result, retained assumption,
+test count or reviewed exclusion contributes zero.
+
+```sh
+python3 -B tools/gr_assembly.py progress
+python3 -B tools/gr_assembly.py progress --base origin/main --ref HEAD --require-increase
+python3 -B tools/gr_assembly.py progress --cached
+```
+
+The first command lists the open steps and the decision, reviewer and digest
+for each accepted witness. The second compares two Git trees. The third
+compares HEAD and the index. Use the cumulative PR comparison at Ready.
+The decision uses strict set inclusion, so a gain cannot offset a loss.
+A 100% score requires the accepted final GR composition. There is no estimate
+of elapsed effort or automatic change to a public scientific claim.
+
+Every PR gets a GitHub Actions summary with its base, checked tree, change
+in percentage points and newly accepted steps. The GR research gate checks
+both registered tasks and actual changes, including the shared §7 line,
+GR research files, gravity proofs, active GR archives and applications.
+A CONTROL label cannot exempt a research change. Put research in the
+registered paths and declare its owning task. General programme policy,
+CI and unrelated work receive the same summary without a growth condition.
+
+Use a Draft to present the proof and obtain independent review. Pin the
+published proof and review commits in the existing application there.
+Only then mark it Ready. A GR research PR with no new accepted step fails
+at Ready. A lost acceptance fails even in Draft. Reviewed exclusions remain
+visible for the next attempt. The separate scope and Lean checks still apply.
+
 ## Which physical step is still missing?
 
 Follow [the argument on a single execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)

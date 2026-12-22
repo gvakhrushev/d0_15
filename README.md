@@ -24,6 +24,12 @@ and the [Lean consumer](02_REGISTRY/gr_assembly/GRFinish.lean) distinguish
 the conditional theorem from an accepted physical application.
 `finish --require-closed` fails while the GR assembly is open.
 
+The [current percentage](02_REGISTRY/gr_assembly/VIEW.md) counts mandatory GR
+obligations with independently accepted applications. Each PR shows its change.
+A GR research PR needs a strict increase with no losses at Ready. Use
+`python3 -B tools/gr_assembly.py progress --base origin/main --require-increase`
+to [check the same rule](02_REGISTRY/gr_assembly/README.md#gr-progress).
+
 ## M1 and independent verification
 
 **Assume the proposed rule fails. Which required check can a second observer

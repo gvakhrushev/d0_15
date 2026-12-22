@@ -42,6 +42,10 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Compare accepted GR obligations with the actual PR base
+        if: github.event_name == 'pull_request'
+        run: python -B tools/gr_assembly.py progress --ci
+
       - name: Install certificate dependencies
         run: pip install -r requirements.txt
 

@@ -1,0 +1,186 @@
+"""Measure accepted parts of the fixed D0 → GR statement, without a second ledger."""
+from __future__ import annotations
+
+from functools import lru_cache
+import json
+import os
+from pathlib import Path
+import re
+
+import gr_finish as finish
+import gr_firewall as guard
+
+
+def required_inputs(model):
+    """One proof method needs a union. Alternatives require only their intersection."""
+    @lru_cache(None)
+    def required(name):
+        routes = [set().union(*(required(d) for d in m["requires"]))
+                  for m in model["obligations"][name]["methods"]]
+        return {name} | set.intersection(*routes)
+    return required
+
+
+def units(model):
+    required = required_inputs(model)
+    return set().union(*(required(n) for n in finish.target(model)["requires"]))
+
+
+def counts(model, state):
+    needed = units(model)
+    n = len(needed & state["witnesses"].keys())
+    total = len(needed)
+    if (n == total) != state["goals"][finish.GOAL]:
+        finish.stop("full GR coverage and accepted GR goal disagree")
+    return {"accepted": n, "required": total, "percent": round(100 * n / total, 2)}
+
+
+def report(model):
+    # Only actual, independently validated applications. Never submission or simulations.
+    from gr_assembly import evaluate
+    state = evaluate(model)
+    needed = units(model)
+    witnesses = {}
+    for name in sorted(needed & state["witnesses"].keys()):
+        app = model["applications"][state["witnesses"][name]]
+        review = app["review"]
+        witnesses[name] = {"application": app["id"], "result": app["result"],
+                           "reviewer": review["by"], "digest": review["digest"],
+                           "decision": review["decision"]}
+    return {"goal": finish.GOAL, **counts(model, state), "witnesses": witnesses,
+            "open": sorted(needed - witnesses.keys()), "assembly_complete": state["goals"][finish.GOAL],
+            "scientific_promotion": False}
+
+
+def delta(before, after):
+    if finish.locked_scope(before) != finish.locked_scope(after):
+        finish.stop("the GR question, its prerequisites or interfaces changed. No comparable percentage")
+    old, new = report(before), report(after)
+    gained = sorted(new["witnesses"].keys() - old["witnesses"].keys())
+    lost = sorted(old["witnesses"].keys() - new["witnesses"].keys())
+    reviewed = sorted(k for k, a in after["attempts"].items() if a["_accepted"]
+                      and not before["attempts"].get(k, {}).get("_accepted"))
+    # Compare exact sets. Rounding the display must never change a decision.
+    return {"before": old, "after": new, "gained": gained, "lost": lost,
+            "reviewed_exclusions": reviewed,
+            "delta_pp": round(100 * (len(gained) - len(lost)) / old["required"], 2),
+            "increased": bool(gained) and not lost, "scientific_promotion": False}
+
+
+def compare(root, base, ref="HEAD", *, cached=False, task=None):
+    """Read the two recorded Git trees (or the index), never a percentage in a PR."""
+    from gr_assembly import load
+    base = guard.revision(root, base)
+    dest = "" if cached else guard.revision(root, ref)
+    revs = ("--cached", base) if cached else (base, dest)
+    paths = set(guard.git(root, "diff", "--no-renames", "--name-only", "-z", *revs, "--").split("\0")) - {""}
+    old, new = guard.GitTree(root, base), guard.GitTree(root, dest)
+    before = load(root, read=old)
+    after = load(root, read=new)
+    result = delta(before, after)
+    result.update(base=base, ref="index" if cached else dest)
+    result["scope"] = scope(before, after, paths, task, old)
+    return result
+
+
+def research_path(path):
+    if finish.protects(path) or path.startswith((
+            guard.SOURCES, *finish.SATELLITES, "03_FORMALIZATION/D0/Gravity/",
+            "02_REGISTRY/gr_assembly/reviews/", "02_REGISTRY/gr_assembly/sources/")):
+        return True
+    # Include new GR research notes, archives, proof sources and certificates,
+    # even under another branch or an administrative PR title.
+    if path.startswith((guard.RESEARCH, "03_FORMALIZATION/", "04_CERTIFICATES/",
+                        "05_EXPERIMENTS/", "90_ARCHIVE/")):
+        return bool(re.search(r"(?:^|[./_-])(?:gr|a4d|ото)(?:$|[./_-])|einstein|gravity", path, re.I))
+    return False
+
+
+def scope(before, after, paths, task, old):
+    """Classify by work binding and actual changes, independently of CONTROL labels."""
+    for model in (before, after):
+        for name, binding in model["contract"]["task_bindings"].items():
+            if binding["slot"] in {"raw_response_terminal", "global_classification"}:
+                continue
+            if name == task or paths.intersection(binding.get("write_paths", [])):
+                return "GR task"
+    # This programme guide owns policy and other theory interpretations too.
+    if any(research_path(p) for p in paths - {before["contract"]["route"]}):
+        return "GR research"
+    if finish.CONSUMER in paths and finish.CONSUMER in old:
+        return "GR consumer"
+    if guard.INTAKE in paths:
+        def related(model):
+            relevant = finish.ancestors(model)
+            apps = {k: a for k, a in model["applications"].items() if a["obligation"] in relevant}
+            keys = {b["work_key"] for b in model["contract"]["task_bindings"].values()
+                    if b["slot"] in relevant}
+            attempts = {k: a for k, a in model["attempts"].items() if a["work_key"] in keys}
+            results = {a["result"]: model["results"][a["result"]] for a in (*apps.values(), *attempts.values())}
+            return apps, attempts, results
+        if related(before) != related(after):
+            return "GR applications"
+    return "outside"
+
+
+def summary(change):
+    before, after = change["before"], change["after"]
+    def fmt(s):
+        return f'{s["accepted"]}/{s["required"]} ({s["percent"]:.2f}%)'
+    lines = ["## D0 → GR · independently accepted obligations", "",
+             f'**{fmt(before)} → {fmt(after)} · {change["delta_pp"]:+.2f} pp**', "",
+             f'Base `{change["base"]}` · checked `{change["ref"]}`',
+             f'PR #{change["pr"]} · head `{change["head"]}`',
+             "", f'Scope `{change["scope"]}` · gate `{change["gate"]}`', ""]
+    for kind, side in (("gained", after), ("lost", before)):
+        for name in change[kind]:
+            witness = side["witnesses"][name]
+            decision = witness["decision"]
+            link = f'https://github.com/gvakhrushev/d0_15/blob/{decision["ref"]}/{decision["path"]}'
+            lines.append(f'- {kind} `{name}` via [`{witness["application"]}`]({link}) '
+                         f'· digest `{witness["digest"]}`')
+    for name in change["reviewed_exclusions"]:
+        lines.append(f'- Reviewed exclusion `{name}` · no positive credit')
+    if not change["gained"] and not change["lost"]:
+        lines.append("No change in accepted GR obligations.")
+    lines += ["", "Only a strict gain with no losses passes the GR research gate at Ready. "
+              "Other PRs show coverage for information. Time and effort are outside the metric.", ""]
+    return "\n".join(lines)
+
+
+def ci(root):
+    from validate_pr_contract import TASK_RE
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+    pr = event["pull_request"]
+    match = TASK_RE.search(pr.get("body") or "")
+    base, ref = guard.ci_revisions(event)
+    change = compare(root, base, ref, task=match.group(1) if match else None)
+    change.update(pr=event["number"], head=pr["head"]["sha"])
+    if change["lost"]:
+        gate = "STOP"
+    elif change["increased"]:
+        gate = "increase"
+    elif change["scope"] == "outside":
+        gate = "informational"
+    else:
+        gate = "draft" if pr.get("draft") is True else "STOP"
+    change["gate"] = gate
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as out:
+            out.write(summary(change))
+    return change
+
+
+def run(args):
+    from gr_assembly import load
+    if args.ci:
+        result = ci(args.repo_root)
+    elif args.base or args.cached:
+        result = compare(args.repo_root, args.base or "HEAD", args.ref or "HEAD", cached=args.cached)
+    else:
+        result = report(load(args.repo_root))
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    if result.get("gate") == "STOP" or (args.require_increase and not result["increased"]):
+        finish.stop("accepted GR obligations must strictly increase without losses. "
+                    "Keep the proposal in Draft until its application is independently accepted.")
+    return 0

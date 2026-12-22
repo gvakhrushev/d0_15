@@ -24,6 +24,11 @@ existing pinned assembly decisions can discharge the GR goal. The
 [Lean theorem](gr_assembly/GRFinish.lean) checks the conditional composition
 on one family. The original RAW-216 terminal has its own owner.
 
+[Accepted GR coverage](gr_assembly/VIEW.md) is generated from the same
+applications. `python3 -B tools/gr_assembly.py progress` shows each witness,
+review decision and evidence hash. The [PR comparison](gr_assembly/README.md#gr-progress)
+counts a shared obligation once. Proposals and exclusions receive no credit.
+
 ### Decide before calculating
 
 Apply the [M1 argument](research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)

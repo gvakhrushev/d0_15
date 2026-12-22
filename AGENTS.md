@@ -48,6 +48,14 @@ Trace the proof into [sameFamily](02_REGISTRY/gr_assembly/GRFinish.lean).
 Only `finish --require-closed` tests discharge of the declared GR assembly.
 Public status still requires scientific review.
 
+**Measure the actual change.** Before a GR research PR goes to Ready, run
+`python3 -B tools/gr_assembly.py progress --base origin/main --require-increase`.
+Each mandatory obligation counts once after independent acceptance. Record the
+newly discharged IDs and pinned decisions. If the change is zero, keep the PR
+in Draft for review. A scoped exclusion can direct the next attempt within it.
+Other PRs show the change without a growth requirement. See the
+[metric and scope](02_REGISTRY/gr_assembly/README.md#gr-progress).
+
 For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) in [Draft PR #334](https://github.com/gvakhrushev/d0_15/pull/334). Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
 
 **D0 → GR on #334.** Start with `python3 -B tools/gr_assembly.py firewall`

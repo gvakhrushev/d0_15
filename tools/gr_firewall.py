@@ -27,11 +27,15 @@ PROOF = "### Сквозной вывод"
 BRANCH = "exp/a4d-joint-response-continuation-2026-10-16"
 
 
-def git(root, *args):
+def git_bytes(root, *args):
     return subprocess.check_output(
         ["git", "--no-replace-objects", "-C", str(root), *args],
         env=dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1"),
-    ).decode("utf-8")
+    )
+
+
+def git(root, *args):
+    return git_bytes(root, *args).decode("utf-8")
 
 
 def revision(root, name):
@@ -224,6 +228,24 @@ def automatic_main_merge(root, base):
         return False
 
 
+class GitTree:
+    """Read the exact commit or index, including copies of pinned evidence."""
+    def __init__(self, root, rev):
+        self.root, self.rev, self.tree = root, rev, None
+
+    def __contains__(self, path):
+        if self.tree is None:
+            args = ("ls-tree", "-rz", "--name-only", self.rev) if self.rev else ("ls-files", "-z")
+            self.tree = set(git(self.root, *args, "--").split("\0"))
+        return path in self.tree
+
+    def blob(self, path):
+        return git_bytes(self.root, "cat-file", "blob", self.rev + ":" + path) if path in self else b""
+
+    def __call__(self, path):
+        return self.blob(path).decode("utf-8")
+
+
 def compare(model, base, ref=None, *, cached=False, paths=None, historical=False):
     root = model["root"]
     base = revision(root, base)
@@ -236,17 +258,7 @@ def compare(model, base, ref=None, *, cached=False, paths=None, historical=False
         if cached and not paths.intersection((ARGUMENT, RUN, LEAN)) and automatic_main_merge(root, base):
             paths = set()
 
-    def reader(rev):
-        tree = None
-        def read(path):
-            nonlocal tree
-            if tree is None:
-                command = ("ls-tree", "-rz", "--name-only", rev, "--") if rev else ("ls-files", "-z", "--")
-                tree = set(git(root, *command).split("\0"))
-            return git(root, "cat-file", "blob", rev + ":" + path) if path in tree else ""
-        return read
-
-    old, new = reader(base), reader(dest)
+    old, new = GitTree(root, base), GitTree(root, dest)
     import gr_finish
     if (not historical and "contract" in model) or (historical and old(gr_finish.POLICY)):
         strict = historical or (cached and git(root, "branch", "--show-current").strip() == BRANCH)
@@ -261,6 +273,10 @@ def check_line(model, head, main=None):
     """Check each PR checkpoint. A good early delta cannot redeem later detours."""
     root = model["root"]
     head = revision(root, head)
+    if "contract" in model and head != revision(root, "HEAD"):
+        # A remote line can have newer accepted exclusions than our checkout.
+        from gr_assembly import load
+        model = load(root, read=GitTree(root, head))
     lines = git(root, "rev-list", "--first-parent", "--parents", "--reverse",
                 BEFORE + ".." + head).splitlines()
     if not lines or lines[0].split()[1:2] != [BEFORE]:
