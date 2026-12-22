@@ -2810,4 +2810,143 @@ theorem ordered_iff {l g : ℕ} (A B : Finset (Fin l × Fin g)) :
 
 end OrderedReadings
 
+section FirstReading
+
+/-- Whichever label a receiver uses, a bit already distinguishing two
+possibilities cannot also distinguish the two later submissions. -/
+theorem old_bit_frozen (f g read : Bool → Bool)
+    (correct : ∀ m, read (f m) = m ∧ read (g m) = m) :
+    f = g := by
+  have onto : Function.Surjective read := fun m => ⟨f m,(correct m).1⟩
+  have one := (Fintype.bijective_iff_surjective_and_card read).2 ⟨onto,rfl⟩
+  exact funext fun m => one.injective ((correct m).1.trans (correct m).2.symm)
+
+variable {X : Type*} [DecidableEq X]
+
+/-- A is the set of old positions at which the presented bit survives. -/
+def delivered (A : Finset X) (x : X) (b : Bool) : Bool :=
+  if x ∈ A then b else !b
+
+/-- The earlier bit must reach its reader for either submission. Terminal
+places Z still belong to both complete permutations. The reader may have a
+separate decoding for each mark, but does not know the later submission. -/
+def registersBefore (A B Z : Finset X) : Prop :=
+  ∃ (p q : Equiv.Perm X) (write : X → Equiv.Perm Bool) (read : X → Bool → Bool),
+    ∀ x ∉ Z, ∀ m : Bool,
+      read x (delivered (A.image p) x (write x m)) = m ∧
+      read x (delivered (B.image q) x (write x m)) = m
+
+/-- The bound also applies to arbitrary encoders on the full set of
+addresses, including the two polarities and every occupied workspace. -/
+theorem kept_count_bound (A B Z : Finset X)
+    (agreement : ∀ x ∉ Z, x ∈ A ↔ x ∈ B) :
+    A.card ≤ B.card + Z.card ∧ B.card ≤ A.card + Z.card := by
+  constructor
+  · refine le_trans (Finset.card_le_card ?_) (Finset.card_union_le B Z)
+    intro x hx
+    by_cases hz : x ∈ Z
+    · exact Finset.mem_union_right _ hz
+    · exact Finset.mem_union_left _ ((agreement x hz).mp hx)
+  · refine le_trans (Finset.card_le_card ?_) (Finset.card_union_le A Z)
+    intro x hx
+    by_cases hz : x ∈ Z
+    · exact Finset.mem_union_right _ hz
+    · exact Finset.mem_union_left _ ((agreement x hz).mpr hx)
+
+
+/-- Marks are finite positions. The physical hop can wrap. The test of a
+unit increment compares ordinary integer labels, not their residues. -/
+def nextMark (l u : ℕ) (m : Bool) : ℕ :=
+  if m then (if u+1 < l then u+1 else 0) else u
+
+theorem unit_observation_iff (l u : ℕ) (m out : Bool)
+    (claim returned : Prop) (rest : claim ↔ returned) :
+    ((claim ∧ nextMark l u m = u+1) ↔ (returned ∧ u+1 < l ∧ out = true)) ↔
+      (claim → u+1 < l → out = m) := by
+  rw [← rest]
+  by_cases h : u+1 < l <;> cases m <;> cases out <;>
+    simp [nextMark,h]
+
+/-- No choice of an early presentation bit, even a non-injective one,
+can compensate for excess changes on the complete occupied input.
+All other public information at the cut can be included in x. -/
+theorem full_unit_bound [Fintype X] (Z : Finset X)
+    (written : X → Bool → Bool) (late : Bool → X → Bool → Bool)
+    (reader : X → Bool → Bool)
+    (correct : ∀ x ∉ Z, ∀ s m, reader x (late s x m) = m) :
+    let kept := fun s => (Finset.univ : Finset (X × Bool)).filter
+        (fun t => late s t.1 t.2 = written t.1 t.2)
+    (kept false).card ≤ (kept true).card + 2*Z.card ∧
+      (kept true).card ≤ (kept false).card + 2*Z.card := by
+  intro kept
+  let E := Z ×ˢ (Finset.univ : Finset Bool)
+  have size : E.card = 2*Z.card := by simp [E,Nat.mul_comm]
+  rw [← size]
+  apply kept_count_bound
+  rintro ⟨x,m⟩ h
+  have hx : x ∉ Z := by simpa [E] using h
+  have eq := old_bit_frozen (late false x) (late true x) (reader x)
+    (fun i => ⟨correct x hx false i,correct x hx true i⟩)
+  simp [kept,eq]
+
+/-- Exact capacity of the early measurement. In the reverse direction
+each permutation works for both polarities, and decoding is the identity.
+There is no assumption about order or monotonicity of the submitted answers. -/
+theorem first_reading_iff [Fintype X] (A B Z : Finset X) :
+    registersBefore A B Z ↔
+      A.card ≤ B.card + Z.card ∧ B.card ≤ A.card + Z.card := by
+  constructor
+  · rintro ⟨p,q,w,r,h⟩
+    have eq : ∀ x ∉ Z, x ∈ A.image p ↔ x ∈ B.image q := by
+      intro x hx
+      have same := old_bit_frozen
+        (fun m => delivered (A.image p) x (w x m))
+        (fun m => delivered (B.image q) x (w x m)) (r x) (h x hx)
+      have t := congrFun same false
+      by_cases ha : x ∈ A.image p <;> by_cases hb : x ∈ B.image q <;>
+        simp [delivered,ha,hb] at t ⊢
+    have k := kept_count_bound _ _ _ eq
+    rwa [Finset.card_image_of_injective A p.injective,
+         Finset.card_image_of_injective B q.injective] at k
+  rintro ⟨ab,ba⟩
+  obtain ⟨p,hp⟩ := (blind_minimum A B).2
+  dsimp only at hp
+  let H := (A.image p \ B) ∪ (B \ A.image p)
+  have cap : H.card ≤ Z.card := by
+    have h := Finset.card_union_le (A.image p \ B) (B \ A.image p)
+    dsimp only [H]
+    omega
+  obtain ⟨D,dz,dc⟩ := Finset.exists_subset_card_eq cap
+  obtain ⟨r,hr⟩ := (exact_same_ranks H D).2 dc.symm
+  let u := p.trans r
+  have fixed : ∀ x ∉ Z, x ∈ A.image u ↔ x ∈ B.image r := by
+    intro x hx
+    obtain ⟨y,rfl⟩ := r.surjective x
+    have notin : y ∉ H := by
+      intro hit
+      apply hx
+      apply dz
+      rw [← hr]
+      exact Finset.mem_image_of_mem r hit
+    change r y ∈ A.image (p.trans r) ↔ r y ∈ B.image r
+    have image : A.image (p.trans r) = (A.image p).image r := by
+      rw [Finset.image_image]
+      rfl
+    simp only [image,Finset.mem_image,r.injective.eq_iff,exists_eq_right]
+    simp only [H,Finset.mem_union,Finset.mem_sdiff,Finset.mem_image] at notin
+    constructor
+    · intro h
+      by_contra e
+      exact notin (Or.inl ⟨h,e⟩)
+    · intro h
+      by_contra e
+      exact notin (Or.inr ⟨h,e⟩)
+  let flipBit : Equiv.Perm Bool := ⟨Bool.not,Bool.not,by decide,by decide⟩
+  refine ⟨u,r,(fun x => if x ∈ A.image u then Equiv.refl Bool else flipBit),
+    (fun _ => id),?_⟩
+  intro x hx m
+  by_cases h : x ∈ A.image u <;> simp [delivered,← fixed x hx,h,flipBit]
+
+end FirstReading
+
 end D0GRExecution

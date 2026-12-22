@@ -21,6 +21,17 @@ Assembly-Slot: `constitutive`
 
 ## One end-to-end argument on the actual execution
 
+**The first reading, 22 December.** For a sealed older comparison on the
+[unit step](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага),
+the same bit must distinguish both old outcomes before the return. Both
+submissions extend each input. Apply `full_unit_bound` and `first_reading_iff`
+to (Ск43ч). Test `early_measurement` and the two signs of `old_dial` on the
+actual billing convention, all independent rows and both directions of
+refinement. A later reading of the complete submission or the right to
+rewrite the filed bit after the last letter defeats this application.
+Review the physical admission independently. The next ordered input is
+the full charge on this same execution, including all adjustable settings.
+
 **Correction after the reviewed [§§1–2 counterexample](../../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md), 22 December.**
 The old comparison can leave row 66 equal to 3/16 even though ordinary
 variations of the discrete names vanish. Keep the original action, both
@@ -9331,7 +9342,7 @@ old heat-complement application for this new execution, without equating
 it with the different unmodified full128 price.
 
 Equations146-149 retain the true normalized density errors and finite-code
-material secants. With k(q)=j_K(gamma q), a_+,-=k^[1](q_+,q_-)>0,
+material secants. With k(q)=j_K(gamma q), $a_{+,-}=k^{[1]}(q_+,q_-)>0$,
 Gamma_sec=a_+,- a0 tau/Omega, the ACTUAL equal-inventory price secant is
 (Omega/a0)Tr[T(rho_+-rho_-)/(2delta)]. Endpoint trace errors contribute
 (Omega Xi/a0)(eta_++eta_-)/(2|delta|), plus the genuine central remainder,
