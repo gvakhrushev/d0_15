@@ -1,0 +1,1559 @@
+"""Check two independent readings, old units, smooth continuations and full prices on the pinned #334 counters."""
+from hashlib import sha256
+from itertools import combinations_with_replacement
+from pathlib import Path
+import math
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+import numpy as np
+import sympy as sp
+
+if not __debug__:
+    raise SystemExit("Run without -O")
+
+REV = "a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd"
+ROOT = "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups"
+HERE = Path(__file__).resolve().parent
+
+
+def read_owner(dest):
+    # Materialize only the original checker and its ten local imports.
+    names = ["affine_source", "boost_source", "car_source", "car_walks",
+             "open_routes", "open_solution", "q8_exchange", "q8_source",
+             "ruler_loop", "vacuum_source", "gr_execution"]
+    for name in names:
+        rel = "2026-12-%s/check_%s.py" % (18 if name == "gr_execution" else 17, name)
+        p = dest / rel
+        p.parent.mkdir(exist_ok=True)
+        p.write_bytes(subprocess.check_output(["git", "show", f"{REV}:{ROOT}/{rel}"], cwd=HERE))
+    assert sha256(p.read_bytes()).hexdigest() == "0c2420394adfbb2503c5ef66b2d5d796d08bc83624493b555b5cf7fdf33d3f23"
+    sys.path.insert(0, str(p.parent))
+    import check_gr_execution as c
+    assert Path(c.__file__).resolve() == p.resolve()
+    print("Source", REV, sha256(p.read_bytes()).hexdigest())
+    return c
+
+
+def symbols():
+    """Full coefficient maps over Z[a,b,c], without a sample of slopes."""
+    p = sp.Matrix(sp.symbols("x y z"))
+    a, b, c = sp.symbols("a b c")
+    eig = sp.diag(a, b, c)
+    pairs = list(combinations_with_replacement(range(3), 2))
+    for degree in (1, 2):
+        mon = [sp.prod(p[i] for i in u)
+               for u in combinations_with_replacement(range(3), degree)]
+        unknowns = sp.symbols("u:"+str(6*len(mon)))
+        T = sp.zeros(3)
+        L = len(mon)
+        for k, (i,j) in enumerate(pairs):
+            T[i,j] = T[j,i] = sp.Matrix(unknowns[k*L:(k+1)*L]).dot(sp.Matrix(mon))
+        polys = list(T*p)
+        if degree == 2:
+            polys.append(sp.trace(eig*T))
+        rows = [coef for pol in polys for coef in sp.Poly(pol, *p).coeffs()]
+        matrix, zero = sp.linear_eq_to_matrix(rows, unknowns)
+        assert zero.is_zero_matrix and matrix.rows == matrix.cols == len(unknowns)
+        det = sp.factor(matrix.det(method="domain-ge"))
+        assert sp.expand(det**2-(4 if degree == 1 else 256*(a*b*c)**4)) == 0
+        print("Degree", degree, "size", matrix.rows, "det", det)
+    control = (p.dot(p)*sp.eye(3)-p*p.T)
+    assert (control*p).expand() == sp.zeros(3, 1) and control != sp.zeros(3)
+    assert sp.trace(sp.zeros(3)*control) == 0
+    # At singular k=diag(a,b,0), a,b nonzero, B=diag(a,-b,0)
+    # gives a nonzero cross-product symbol with zero k contraction.
+    x, y, z = p
+    cross = sp.Matrix([[0,-z,y],[z,0,-x],[-y,x,0]])
+    singular = cross*sp.diag(a,-b,0)*cross.T
+    assert sp.trace(sp.diag(a,b,0)*singular).expand() == 0
+    assert (singular*p).expand() == sp.zeros(3, 1)
+    assert singular[0,0] == -b*z**2
+
+
+def geometry():
+    # Reconstruct the balance of a general spatial defect. Signature +---,
+    # K = q_dot/(2N). Spatial coordinates are normal only at this event.
+    N = sp.Symbol("N", positive=True)
+    dN = sp.Matrix(sp.symbols("d0:3"))
+    pairs = list(combinations_with_replacement(range(3), 2))
+
+    def symmetric(key):
+        out = sp.zeros(3)
+        for i, j in pairs:
+            out[i,j] = out[j,i] = sp.Symbol(f"{key}{i}{j}")
+        return out
+
+    K, S = symmetric("k"), symmetric("s")
+    g, inv = sp.diag(N**2, -1, -1, -1), sp.diag(N**-2, -1, -1, -1)
+    dg = [sp.diag(2*N*sp.Symbol("Nt"), -2*N*K)]
+    dg.extend(sp.diag(2*N*u, 0, 0, 0) for u in dN)
+    E = sp.diag(0, S)
+    deriv = [sp.diag(0, symmetric(f"p{k}")) for k in range(4)]
+    ids = range(4)
+
+    def gamma(i, j, k):
+        return inv[i,i]*(dg[j][k,i]+dg[k][j,i]-dg[i][j,k])/2
+
+    div = sp.Matrix([sum(inv[i,i]*(deriv[i][i,j]-sum(
+        gamma(r,i,i)*E[r,j]+gamma(r,i,j)*E[i,r] for r in ids)) for i in ids) for j in ids])
+    dS = sp.Matrix([sum(deriv[i][i,j] for i in (1,2,3)) for j in (1,2,3)])
+    want = sp.Matrix([N*sp.trace(K*S), *(-dS-S*dN/N)])
+    assert (div-want).applyfunc(sp.simplify) == sp.zeros(4,1)
+    # A transverse bent graph has K=t*H at its horizontal point.
+    H = symmetric("h")
+    Q = H-sp.trace(H)*sp.eye(3)
+    assert (Q-sp.trace(Q)*sp.eye(3)/2-H).expand() == sp.zeros(3)
+    q = sp.Matrix([Q[i,j] for i,j in pairs])
+    assert sp.factor(q.jacobian([H[i,j] for i,j in pairs]).det()) == -2
+    t = sp.symbols("t")
+    # The Hamiltonian and momentum constraints of a graph at that point.
+    intrinsic = t**2*(sp.trace(H*H)-sp.trace(H)**2)
+    assert sp.expand(intrinsic+sp.trace(t*H)**2-sp.trace(t*H*t*H)) == 0
+    third = {u: sp.Symbol("f"+"".join(map(str,u)))
+             for u in combinations_with_replacement(range(3),3)}
+    def f(i,j,k):
+        return third[tuple(sorted((i,j,k)))]
+    assert all(sum(f(i,i,j)-f(j,i,i) for i in range(3)) == 0 for j in range(3))
+    print("Bianchi balance, graph at the anchor, six independent lapse defects.")
+
+    # A genuine tangential residual when the genericity test is dropped.
+    # The second constraint is preserved wherever this rank-one stress is
+    # divergence free and orthogonal to K. Generic variation removes it.
+    W = sp.Matrix([[1,0],[0,1],[0,0]])
+    pi = sp.Matrix([0,-1])
+    J = sp.Matrix([[0,-1],[1,0]])
+    w = W*J*pi
+    gamma0 = sp.symbols("bending")
+    x, y, z = sp.symbols("x y z")
+    phi = sp.Matrix([x+gamma0*x*z,y])
+    grads = phi.jacobian([x,y,z]).T
+    eta = grads[:,0].cross(grads[:,1])
+    curve = grads*J*pi
+    assert curve.subs({x:0,z:0}) == w
+    assert eta.dot(curve.jacobian([x,y,z])*curve).subs({x:0,z:0}) == gamma0
+    print("Two matter directions: free mixed Hessian changes the transverse test by", gamma0)
+
+
+def weights():
+    E, A, B, u = sp.symbols("E A B u")
+    C = E-sp.Rational(3,2)*(u*A+(2-u)*B)
+    Cswap = C.xreplace({A:B, B:A})
+    assert sp.expand(C-Cswap+3*(u-1)*(A-B)) == 0
+    assert sp.solve(C.subs({A:sp.Rational(1,225), B:sp.Rational(49,225),
+                            E:sp.Rational(1,3)}), u) == [1]
+    print("One initial comparison: C(A,B)-C(B,A) =", sp.factor(C-Cswap))
+
+
+def two_fields():
+    t = sp.Symbol("t", positive=True)
+    v = sp.Matrix([1,7])/15
+    jv = sp.Matrix([-7,1])/15
+    assert v.dot(jv) == 0 and v.dot(v) == jv.dot(jv) == sp.Rational(2,9)
+    for turn in (-1,0,1):
+        s = sp.log(t)
+        phi = v*s if not turn else v*sp.sin(s)+turn*jv*(1-sp.cos(s))
+        vel = phi.diff(t)
+        box = (t*vel).diff(t)/t
+        assert sp.simplify(3*vel.dot(vel)-sp.Rational(2,3)/t**2) == 0
+        assert sp.simplify(vel.dot(box)) == 0
+        assert phi.subs(t,1) == sp.zeros(2,1) and vel.subs(t,1) == v
+        assert -3*box.subs(t,1) == sp.Matrix([7,-1])*turn/5
+    print("At t=1: identical initial data, scalar prices turn*(7/5,-1/5).")
+
+
+def cosmology(c, turn):
+    """Sk40, near t=1. Only the angle of the two scalar velocities changes."""
+    v, jv = np.array([1., 7.])/15, np.array([-7., 1.])/15
+
+    def sample(points):
+        out = np.zeros((len(points), 74))
+        for row, p in zip(out, points):
+            t = 1+p[0]
+            s = math.log(t)
+            assert abs(s) < 1/6
+            scale = t**(1/3)
+            row[:16] = np.diag([1., scale, scale, scale]).ravel()
+            phi, vel = s*v, v/t
+            if turn:
+                phi = v*math.sin(s)+turn*jv*(1-math.cos(s))
+                vel = (v*math.cos(s)+turn*jv*math.sin(s))/t
+            row[64:66] = c.a*np.tanh(phi/4)  # stored ell=exp(Phi) under odds
+            for a in range(2):
+                row[66+4*a] = 4*vel[a]
+                for k in range(1, 4):
+                    row[16+24*a+6*k+k-1] = scale*(1/(3*t)+vel[a])
+        return out
+
+    # B = B0 - Gamma W, while issued_source reports +W.
+    expected = np.zeros(74)
+    expected[64:66] = -3*turn*jv
+    return sample, expected
+
+
+def prices(c, markers):
+    origin = np.zeros((1, 4))
+    central = cosmology(c, 0)[0](origin)
+    print("turn n    B_ell0       B_ell15      max_error(nodes links)  max_signed_spread")
+    for turn in (-1, 0, 1):
+        sample, limit = cosmology(c, turn)
+        assert np.array_equal(sample(origin), central)
+        for n in (8, 16, 32, 64):
+            raw = -c.issued_source(n, sample, markers)
+            assert raw.shape == (74, 2)
+            err = abs(raw-limit[:, None])
+            node, link = err[np.r_[0:16,64:74]].max(), err[16:64].max()
+            spread = abs(raw[:, 1]-raw[:, 0]).max()
+            print("%+2d %2d % .10f % .10f  %.6g %.6g  %.6g" %
+                  (turn, n, raw[64, 0], raw[65, 0], node, link, spread), flush=True)
+            assert node < 1.2/n**2 and link < .5/n and spread < 2/n**4
+            if turn:
+                assert np.all(turn*raw[64] > 1.) and np.all(turn*raw[65] < -.1)
+
+
+
+def count_at_base(c, markers, *, current=False):
+    """At each base use all the owner's thresholded loops, including both
+    sectors. Read the part of K tagged by its starting node, before division."""
+    import types
+    origin = (0,)*4
+    pad = {origin: np.zeros(74, dtype=int)}
+
+    def inner(fn, name):
+        out, = (f for f in fn.co_consts if isinstance(f, types.CodeType) and f.co_name == name)
+        return out
+
+    read = c.issued_differences if current else c.issued_source
+    term = inner(inner(read.__code__, "experiment"), "term")
+
+    def count(n, sample):
+        counts = {}
+
+        def capture(frame, event, value):
+            if event == "return" and frame.f_code is term and value is not None:
+                a = frame.f_locals
+                if a["x"] == origin and a["inc"] == 0:
+                    key = tuple(a[i] for i in ("r","s","t","u","A"))
+                    assert key not in counts and isinstance(value, (int,np.integer))
+                    counts[key] = int(value)
+
+        m, T = n**6, n**12*(math.isqrt(n) if current else 1)
+        opts = {"widths": (m, T)} if current else {}
+        assert sys.getprofile() is None
+        try:
+            sys.setprofile(capture)
+            assert read(n, sample, markers, pad, **opts) == 0
+        finally:
+            sys.setprofile(None)
+        assert len(counts) == 4*3*4*2
+        return 2*(2*T//m)**3*sum(counts.values())
+
+    return count
+
+
+def slab_clock(c, markers):
+    from fractions import Fraction
+    count = count_at_base(c, markers)
+
+    def profile(t):
+        x = max(0., min(1., 2*t-.5))
+        # Integral of x^6 (1-x)^6 divided by Beta(7,7). C^6 at both ends.
+        f = sum(math.comb(13,k)*x**k*(1-x)**(13-k) for k in range(7,14))
+        return f, 2*7*math.comb(13,7)*(x*(1-x))**6
+
+    def column(n, j, step, setting):
+        def sample(points):
+            out = np.zeros((len(points), 74))
+            for row, point in zip(out, points):
+                t = j/n+point[0]
+                f, df = profile(t)
+                row[:16] = np.eye(4).ravel()
+                if setting in ("L", "M"):
+                    # lambda = -basis[3] in the 12-plane. Both groups
+                    # rotate. Omit the 0th link correction only in M.
+                    co, si = math.cos(step*f), math.sin(step*f)
+                    row[5], row[6], row[9], row[10] = co, si, -si, co
+                    row[22], row[23] = si/4, co/4
+                    row[43] = step*df
+                    row[19] = step*df if setting == "L" else 0.
+                    continue
+                if setting in ("curve", "line"):
+                    # Compare a compact change of unit on the turning
+                    # trajectory and on the true two-field solution.
+                    f = profile(2*min(t,1-t))[0]
+                    u, angle = 1+t, math.log1p(t)
+                    scale = u**(1/3)
+                    row[:16] = np.diag([1., scale, scale, scale]).ravel()
+                    v = np.array([1., 7.])/15
+                    jv = np.array([-7., 1.])/15
+                    phi, vel = angle*v, v/u
+                    if setting == "curve":
+                        phi = v*math.sin(angle)+jv*(1-math.cos(angle))
+                        vel = (v*math.cos(angle)+jv*math.sin(angle))/u
+                    phi[0] += step*f
+                    row[64:66] = c.a*np.tanh(phi/4)
+                    for a in range(2):
+                        row[66+4*a] = 4*vel[a]
+                        for k in (1,2,3):
+                            row[16+24*a+6*k+k-1] = scale*(1/(3*u)+vel[a])
+                    continue
+                if setting in ("P", "T"):
+                    if setting == "P":
+                        row[0] += step*df
+                    row[64] = c.a*math.tanh((t+step*f)/16)
+                    boost = .25
+                else:
+                    # Uniform log-slope. The two settings agree on both
+                    # plateaus and differ only in the transition.
+                    row[64] = c.a*math.tanh((t/4+step*f)/4)
+                    boost = step*df if setting == "R" else 0.
+                row[66] = 4*boost
+                for r in (1,2,3):
+                    row[16+6*r+r-1] = boost
+            return out
+
+        return count(n, sample)
+
+    from scipy.integrate import quad
+
+    def test(t):
+        x = math.log1p(t)
+        return profile(2*min(t,1-t))[0]*(math.sin(x)+7*math.cos(x))/(5*(1+t))
+
+    limit = quad(test,0,1,points=[.125,.375,.625,.875])[0]
+    print("Scalar unit reference on the curved path %.10f" % limit)
+    print("n sign    M-L          P-T          R-Y         curve         solution       bar")
+    for n in (8, 16, 32, 64):
+        values = {}
+        for mode in ("P","T","Y","R","M","L","curve","line"):
+            # 1/n^3 amplitude, n^3 identical spatial copies per time layer.
+            for sign in ((-1,0,1) if mode in ("curve","line") else (-1,1)):
+                values[mode,sign] = n**3*sum(column(n,j,sign/n**3,mode) for j in range(n))
+        den = 32*n**2*(2*n**12)**4
+        bar = 96*n**40*n**6*math.isqrt(n)
+        for sign in (-1,1):
+            # In units q_mult D2. Compare integers before any division.
+            assert values["Y",sign] == 0
+            delta = (values["M",sign]-values["L",sign],
+                     values["P",sign]-values["T",sign],
+                     values["R",sign]-values["Y",sign],
+                     values["curve",sign]-values["curve",0],
+                     values["line",sign]-values["line",0])
+            prices = tuple(Fraction(-d*n**3,den) for d in delta)
+            margin = Fraction(bar*n**3,den)
+            assert margin == Fraction(3*math.isqrt(n),16*n)
+            print("%2d %+2d % .9f % .9f % .9f % .9f % .9f % .7f" %
+                  (n,sign,*prices,margin), flush=True)
+            for d, v in zip(delta,(1,-1,1,1)):
+                assert -sign*d*v > bar
+            assert abs(delta[4]) < bar
+            targets = (Fraction(1,8),-Fraction(3,32),Fraction(3,4),limit,0)
+            assert all(abs(x-sign*y) < 1/n for x,y in zip(prices,targets))
+
+
+def prediction_sector():
+    """One connected metric and two units. Test the joint prediction space
+    before assuming the field equations for any other history."""
+    from sympy.polys.matrices import DomainMatrix
+    from itertools import combinations, permutations, product
+
+    ids = range(4)
+    space = range(1,4)
+    pairs = list(combinations(ids,2))
+    eta = sp.diag(1,-1,-1,-1)
+    t, x = sp.symbols('t x', positive=True)
+    phi = sp.Matrix([sp.log(t)/4, x**2/4+(t*t-1)/8])
+    a = -5*sp.log(t)/32+3*(t**4-1)/128+3*t*t*x*x/16
+    A = sp.exp(a)
+    scale = [A,A,sp.sqrt(t),sp.sqrt(t)]
+    g = sp.diag(*(eta[i,i]*scale[i]**2 for i in ids))
+
+    def d(f, i):
+        return sp.diff(f,(t,x)[i]) if i < 2 else sp.S.Zero
+
+    gamma = [[[sp.simplify((d(g[i,j],k)+d(g[i,k],j)-d(g[j,k],i))/(2*g[i,i]))
+               for k in ids] for j in ids] for i in ids]
+
+    # Orthonormal components times A for gradients and A^2 for the rest.
+    # Start at the metric, with no field-equation substitution.
+    def curvature(i,j,k,l):
+        r = d(gamma[i][l][j],k)-d(gamma[i][k][j],l)
+        r += sum(gamma[i][k][m]*gamma[m][l][j]-gamma[i][l][m]*gamma[m][k][j] for m in ids)
+        return sp.simplify(A**2*r*g[i,i]/(scale[i]*scale[j]*scale[k]*scale[l]))
+
+    R = sp.Matrix([[curvature(i,j,k,l) for k,l in pairs] for i,j in pairs])
+    V = sp.Matrix(4,2,lambda i,b: sp.simplify(A*d(phi[b],i)/scale[i]))
+    H = [sp.Matrix(4,4, lambda i,j: sp.simplify(A**2*(d(d(f,j),i)-sum(
+        gamma[m][i][j]*d(f,m) for m in ids))/(scale[i]*scale[j]))) for f in phi]
+
+    def entry(R,i,j,k,l):
+        if i == j or k == l:
+            return 0
+        def base(u,w):
+            return pairs.index((min(u,w),max(u,w))), 1 if u<w else -1
+        f,u = base(i,j)
+        r,v = base(k,l)
+        return R[f,r]*u*v
+
+    def residual(R,V,H):
+        Ric = sp.Matrix(4,4,lambda j,l: sum(eta[i,i]*entry(R,i,j,i,l) for i in ids))
+        T = Ric-3*V*V.T
+        return T, sp.Matrix([(eta*z).trace() for z in H])
+
+    T,Z = residual(R,V,H)
+    assert T.applyfunc(sp.simplify) == sp.zeros(4) and Z.applyfunc(sp.simplify) == sp.zeros(2,1)
+    assert R == R.T and all(z == z.T for z in H)
+    assert V == sp.Matrix([[1/(4*t),t/4],[0,x/2],[0,0],[0,0]])
+    assert sp.simplify((V.T*eta*V)-sp.Matrix(
+        [[1/t**2,1],[1,t*t-4*x*x]])/16) == sp.zeros(2)
+    # Check connection coefficients used to set all 48 original link inputs.
+    for f in phi:
+        for i in ids:
+            co = sp.Matrix(4,4,lambda j,k: sp.simplify(
+                (scale[j]*gamma[j][i][k]-int(j==k)*d(scale[j],i))/scale[k]))
+            col = sp.diag(*scale)[:,i]
+            w = eta*sp.Matrix([d(f,j)/scale[j] for j in ids])
+            co += (col*w.T-w*col.T)*eta
+            assembled = sp.zeros(4)
+            if i < 2:
+                assembled[0,1] = assembled[1,0] = d(a+f,1-i)
+            else:
+                assembled[0,i] = assembled[i,0] = sp.sqrt(t)/A*(1/(2*t)+d(f,0))
+                assembled[i,1] = sp.sqrt(t)/A*d(f,1)
+                assembled[1,i] = -assembled[i,1]
+            assert (co-assembled).applyfunc(sp.simplify) == sp.zeros(4)
+
+    def boost(i,sign):
+        G = sp.eye(4)
+        G[i,i] = G[0,0] = sp.Rational(5,4)
+        G[i,0] = G[0,i] = sign*sp.Rational(3,4)
+        return G
+
+    def rot(i,j):
+        G = sp.eye(4)
+        G[i,i] = G[j,j] = sp.Rational(3,5)
+        G[i,j] = sp.Rational(4,5)
+        G[j,i] = -sp.Rational(4,5)
+        return G
+
+    frames = [sp.eye(4)]+[boost(i,u) for i in space for u in (-1,1)]
+    frames += [boost(i,u)*boost(j,v) for i,j in permutations(space,2)
+               for u,v in product((-1,1),repeat=2)]
+    J = rot(1,2)*rot(2,3)*rot(1,3)
+    frames += [J*f*J for f in frames]
+    assert all(G.T*eta*G == eta and G.det() == 1 and G[0,0]>=1 for G in frames)
+
+    def recorded(R,V,H):
+        """Only the two visible blocks. Deliberately blank all 8 answers."""
+        assert R[0,5]-R[1,4]+R[2,3] == 0
+        R, H = R.copy(), [z.copy() for z in H]
+        R[:3,:3] = sp.ones(3)*sp.nan
+        for z in H:
+            z[0,0] = sp.nan
+        known = [R[i,j] for i in range(3,6) for j in range(i,6)]
+        known += [R[i,j] for i in range(3) for j in range(3,6) if (i,j)!=(2,3)]
+        known += [z[i,j] for z in H for i,j in combinations_with_replacement(ids,2)
+                  if (i,j)!=(0,0)]
+        assert len(known) == 32 and sp.nan not in known
+        return list(V)+known+[u*v for u,v in combinations_with_replacement(list(V),2)]
+
+    def rank(table):
+        return DomainMatrix.from_Matrix(table).rank()
+
+    # A(t,x)>0 depends on the point. Split the span of within-point
+    # differences into scaled and twice-scaled blocks before dropping A.
+    differences = []
+    for t0,x0 in ((1,0),(1,sp.Rational(1,4)),(sp.Rational(5,4),0),(1,sp.Rational(1,2))):
+        subs = {t:t0, x:x0}
+        r,v,z = R.subs(subs), V.subs(subs), [q.subs(subs) for q in H]
+        rows = []
+        for G in frames:
+            B = sp.Matrix([[G[i,k]*G[j,l]-G[j,k]*G[i,l]
+                           for k,l in pairs] for i,j in pairs])
+            rows.append(recorded(B.T*r*B, G.T*v, [G.T*u*G for u in z]))
+        D = sp.Matrix(rows)-sp.ones(len(rows),1)*sp.Matrix([rows[0]])
+        assert rank(D)==rank(D[:,:8])+rank(D[:,8:])
+        differences.extend(D.tolist())
+    D = sp.Matrix(differences)
+    assert D.cols == 76 and rank(D[:,:8]) == 8 and rank(D[:,8:]) == 61 and rank(D)==69
+    # (1, Gram) adds four rows. For t=1 the columns reduce, up to scale,
+    # to exp(3*x^2/8), 1 and x^2. Strict convexity separates three x^2.
+    # At t=5/4 the first two Gram entries no longer coincide.
+    assert 3*sp.Rational(1,16)/8 > 0 and (sp.Rational(5,4))**-2 != 1
+    print("One patch: analytic solution and connection, 4 points,",len(frames),
+          "frames. Within-point span 69, full span 69+4=73 of 77.")
+
+    # Check the four functionals on an arbitrary algebraic curvature,
+    # not just on one solution. The normal-normal block must disappear.
+    free = iter(sp.symbols("r:21"))
+    U = sp.zeros(6)
+    for i,j in combinations_with_replacement(range(6),2):
+        U[i,j] = U[j,i] = next(free)
+    U[2,3] = U[3,2] = U[1,4]-U[0,5]
+    V0 = sp.Matrix(4,2,sp.symbols("v:8"))
+    T0,_ = residual(U,V0,[sp.zeros(4),sp.zeros(4)])
+    C = (T0-eta*(eta*T0).trace()/2)[0,:]
+    S = sp.Matrix(3,3,lambda i,j: sum(entry(U,k,i+1,k,j+1) for k in space))
+    assert sp.expand(C[0]+S.trace()/2+3*sum(b*b for b in V0)/2)==0
+    assert sp.simplify(T0[1:,1:]-U[:3,:3]+S+3*V0[1:,:]*V0[1:,:].T)==sp.zeros(3)
+    assert all(sp.expand(v).free_symbols.isdisjoint(U[:3,:3].free_symbols) for v in C)
+    assert C.jacobian(sorted(U.free_symbols,key=str)).rank() == 4
+
+    # The proper signed permutations average any linear correction
+    # from the three normal-spatial constraints to zero.
+    group = []
+    for p in permutations(range(3)):
+        for sgn in product((-1,1),repeat=3):
+            G = sp.eye(3)[:,p]*sp.diag(*sgn)
+            if G.det()==1:
+                group.append(G)
+    assert len(group)==24 and sum(group,sp.zeros(3))==sp.zeros(3)
+    for i,j in combinations_with_replacement(range(3),2):
+        E = sp.zeros(3)
+        E[i,j] = E[j,i] = 1
+        assert sum((G.T*E*G for G in group),sp.zeros(3))==8*E.trace()*sp.eye(3)
+        assert all(sum((G[k,l]*G.T*E*G for G in group),sp.zeros(3))==sp.zeros(3)
+                   for k,l in product(range(3),repeat=2))
+
+    # Two opposite tilts leave just the trace.
+    z0,z1,z2,z3,b = sp.symbols("z0:4 b")
+    stress = sp.diag(z0,b,b,b)
+    stress[1:,0] = sp.Matrix([z1,z2,z3])
+    stress[0,1:] = stress[1:,0].T
+    eqs = []
+    for u in (-1,1):
+        L = boost(1,u)
+        sr = L.T*stress*L
+        eqs += [sr[1,1]-sr[2,2],sr[1,2],sr[1,3]]
+    assert sp.linsolve(eqs,z0,z1,z2,z3,b)==sp.FiniteSet((-b,0,0,0,b))
+
+    # Independent control for the missing one-number calibration.
+    # Flat spatial sections of exp(2Ht), constant units, torsion free.
+    h0 = sp.symbols("H",positive=True)
+    curvature0 = sp.diag(1,1,1,-1,-1,-1)*h0**2
+    T0,Z0 = residual(curvature0,sp.zeros(4,2),[sp.zeros(4),sp.zeros(4)])
+    C0 = T0[0,0]-(eta*T0).trace()/2
+    assert T0==-3*h0**2*eta and C0==3*h0**2 and Z0==sp.zeros(2,1)
+    assert T0[1:,1:] == sp.eye(3)*C0
+    print("Four initial constraints recovered. After rotations and opposite tilts T=lambda*g.")
+    print("With the initial scalar omitted: lambda=-3H^2, C00=3H^2.")
+
+
+def transverse_test():
+    """Do not read the Q of the calibration. Test what can be inferred for
+    any linear response consistent with the alternative cuts of one event."""
+    from itertools import combinations
+
+    pairs = list(combinations(range(4),2))
+    q = sp.Rational
+    ids = range(4)
+    eta = sp.diag(1,-1,-1,-1)
+    def move(R,G):
+        U = sp.Matrix([[G[i,k]*G[j,l]-G[j,k]*G[i,l] for k,l in pairs] for i,j in pairs])
+        return (U.T*R*U).expand()
+
+    def slot(i,j):
+        return pairs.index(tuple(sorted((i,j)))), 1 if i<j else -1
+
+    def set_pair(R,i,j,k,l,b):
+        m,u = slot(i,j)
+        n,v = slot(k,l)
+        R[m,n] = R[n,m] = u*v*b
+
+    def get_pair(R,i,j,k,l):
+        if i==j or k==l:
+            return 0
+        m,u = slot(i,j)
+        n,v = slot(k,l)
+        return R[m,n]*u*v
+
+    def ric(R):
+        return sp.Matrix(4,4,lambda i,j: sum(eta[k,k]*get_pair(R,k,i,k,j) for k in ids))
+
+    def boost(u):
+        G = sp.eye(4)
+        G[3,3] = G[0,0] = q(5,4)
+        G[0,3] = G[3,0] = u*q(3,4)
+        return G
+
+    def pol(v):
+        return sp.Matrix([[v[0],v[1]],[v[1],-v[0]]])
+
+    def screen(R,k,l):
+        return sp.Matrix(2,2,lambda i,j: get_pair(R,k,i+1,l,j+1))
+
+    def make(A,D,B):
+        R = sp.zeros(6)
+        for i in (1,2):
+            for j in (1,2):
+                set_pair(R,3,i,3,j,pol(A)[i-1,j-1])
+                set_pair(R,0,i,3,j,pol(D)[i-1,j-1])
+                set_pair(R,0,i,0,j,pol(B)[i-1,j-1])
+        assert R[0,5]-R[1,4]+R[2,3]==0
+        return R
+
+    a = sp.Matrix(sp.symbols("a0:2"))
+    d = sp.Matrix(sp.symbols("d0:2"))
+    J = sp.Matrix([[0,-1],[1,0]])
+    # All transverse maps consistent with the two spatial rotations.
+    params = sp.symbols("b:8")
+    Aop, Dop = sp.Matrix(2,2,params[:4]),sp.Matrix(2,2,params[4:])
+    rot = sp.Matrix([[q(3,5),q(4,5)],[-q(4,5),q(3,5)]])
+    spin = (rot.T*pol(a)*rot)[0,:].T.jacobian(a)
+    mirror = sp.diag(1,-1)
+    cond = (list(Aop*spin-spin*Aop)+list(Dop*spin-spin*Dop)+
+            list(Aop*mirror-mirror*Aop)+list(Dop*mirror+mirror*Dop))
+    eq, _ = sp.linear_eq_to_matrix(cond,params)
+    assert eq.rank()==6
+    alpha,beta = sp.symbols("alpha beta",real=True)
+    assert eq*sp.Matrix(list(alpha*sp.eye(2))+list(beta*J))==sp.zeros(16,1)
+    B = alpha*a+beta*J*d
+    R = make(a,d,B)
+    assert ric(R)[0,:]==sp.zeros(1,4)
+    def disagreement(u):
+        tilted = move(R,boost(u))
+        A1,D1,B1 = [screen(tilted,k,l)[0,:].T for k,l in [(3,3),(0,3),(0,0)]]
+        assert make(A1,D1,B1)==tilted
+        return B1-alpha*A1-beta*J*D1
+    odd = ((disagreement(1)-disagreement(-1))/(2*q(5,4)*q(3,4))).expand()
+    assert (odd-(2-2*alpha+beta**2)*d+beta*(1+alpha)*J*a).expand()==sp.zeros(2,1)
+    assert sp.solve([2-2*alpha+beta**2,beta*(1+alpha)],(alpha,beta))==[(1,0)]
+    assert disagreement(1).subs({alpha:1,beta:0}).expand()==sp.zeros(2,1)
+
+    # Plane tensors span both five-dimensional spaces. Read only the
+    # spatial-spatial and the mixed block. No 0i0j entry is an input.
+    one, two, zero = sp.Matrix([1,0]),sp.Matrix([0,1]),sp.zeros(2,1)
+    basis = []
+    for u in (one,two):
+        for R in (make(u,zero,u),make(zero,u,zero)):
+            for shift in range(3):
+                G = sp.eye(4)[:,[0]+[1+(k+shift)%3 for k in range(3)]]
+                E = move(R,G)
+                assert ric(E)==sp.zeros(4)
+                basis.append(list(E[:,3:]))
+    assert sp.Matrix(basis).rank()==10
+
+    # If a flux can be added independently, equivariance forces the
+    # hidden block to be zero on the injected vector. Then tilt it.
+    def mixed(v):
+        R = sp.zeros(6)
+        for i in (1,2,3):
+            for k,l in combinations((1,2,3),2):
+                set_pair(R,0,i,k,l,int(i==k)*v[l-1]-int(i==l)*v[k-1])
+        assert R[0,5]-R[1,4]+R[2,3]==0
+        assert ric(R)[0,1:]==2*v.T
+        return R
+    U = mixed(sp.Matrix([1,0,0]))
+    trial = move(U,boost(1))
+    G = ric(trial)
+    assert G[1,3]==q(3,2) and G[0,0]-(eta*G).trace()/2==0
+    clean = trial-mixed(G[0,1:].T/2)
+    assert sp.Matrix(basis+[list(clean[:,3:])]).rank()==10
+    assert ric(clean)[1,3]==q(3,2)
+    print("Initial slice alone: transverse law B=A. A free flux gives 0 versus 3/2 after a tilt.")
+
+
+def measured_patch(c, markers):
+    """Test every old directional response where the prediction is calibrated."""
+    def prepare(t0, x0):
+        def sample(points):
+            out = np.zeros((len(points), 74))
+            for row, point in zip(out, points):
+                t, x = t0+point[0], x0+point[1]
+                a = -5*math.log(t)/32+3*(t**4-1)/128+3*t*t*x*x/16
+                dt = -5/(32*t)+3*t**3/32+3*t*x*x/8
+                dx = 3*t**2*x/8
+                A, U = math.exp(a), math.sqrt(t)
+                row[:16] = np.diag([A,A,U,U]).ravel()
+                phi = np.array([math.log(t)/4, x*x/4+(t*t-1)/8])
+                row[64:66] = c.a*np.tanh(phi/4)
+                for i,(p,q) in enumerate(((1/(4*t),0), (t/4,x/2))):
+                    row[66+4*i:68+4*i] = 4*p/A,-4*q/A
+                    K = row[16+24*i:40+24*i].reshape(4,6)
+                    K[0,0], K[1,0] = dx+q,dt+p
+                    K[2,1] = K[3,2] = U/A*(1/(2*t)+p)
+                    K[2,3] = K[3,4] = U/A*q
+            return out
+        return sample
+
+    print("Inhomogeneous calibration, worst of four locations, 74 rows and two orientations")
+    print(" n    frame      link       ell       y")
+    for n in (8,16,32,64):
+        worst = np.zeros(4)
+        for t,x in ((1,0),(1,.25),(1.25,0),(1,.5)):
+            answer = abs(c.issued_source(n, prepare(t,x), markers))
+            assert answer.shape == (74,2)
+            worst = np.maximum(worst, [a.max() for a in np.split(answer, [16,64,66])])
+        print("%2d" % n,*(format(z,".8g") for z in worst),flush=True)
+        assert np.all(worst < np.array([5,n,5,5])/n**2)
+
+
+def past_registers():
+    """Past-only stencils. Verify every constant, linear and quadratic
+    coefficient independently of the four control locations."""
+    h = sp.symbols("h")
+    v = sp.Matrix(sp.symbols("v:4"))
+    W = sp.zeros(4)
+    for i,j in combinations_with_replacement(range(4),2):
+        W[i,j]=W[j,i]=sp.Symbol(f"w{i}{j}")
+
+    def read(k, offsets=()):
+        p = sp.Matrix([-k,0,0,0])
+        for i in offsets:
+            p[abs(i)] += 1 if i>0 else -1
+        assert k==0 and not offsets or k*k>sum(i*i for i in p[1:,:])
+        return sp.Symbol("u")+h*v.dot(p)+h*h*p.dot(W*p)/2
+
+    assert sp.expand((3*read(0)-4*read(1)+read(2))/2-h*v[0])==0
+    for i in (1,2,3):
+        def diff(k):
+            return (read(k,[i])-read(k,[-i]))/2
+        assert sp.expand(3*diff(2)-2*diff(3)-h*v[i])==0
+        assert sp.expand(diff(2)-diff(3)-h*h*W[0,i])==0
+        assert sp.expand(read(2,[i])+read(2,[-i])-2*read(2)-h*h*W[i,i])==0
+        for j in range(i+1,4):
+            assert sp.expand(read(2,[i,j])-read(2,[i])-read(2,[j])+read(2)-h*h*W[i,j])==0
+
+    # The omitted entries are already observable on exactly these same
+    # old positions when the inputs to the sums are not withheld.
+    hidden = read(0)-2*read(1)+read(2)
+    assert sp.expand(hidden-h*h*W[0,0])==0
+    entirely_earlier = (read(1)-2*read(2)+(read(3,[1])+read(3,[-1]))/2
+                        -(read(2,[1])+read(2,[-1])-2*read(2))/2)
+    assert sp.expand(entirely_earlier-h*h*W[0,0])==0
+    print("Unmasked inputs to the same stencil recover the omitted 00 term in the strict past.")
+
+    # The two signs may depend on private positions. No operation
+    # after receipt is required to be a polynomial in the initial data.
+    x,y,p,q = sp.symbols("X Y P Q")
+    tab = sp.symbols("a:4")
+    def pair(a,b):
+        return sum(w*(1+s*a)*(1+t*b)/4 for w,(s,t) in zip(
+            tab,((1,1),(1,-1),(-1,1),(-1,-1))))
+    d = sp.Poly(pair(h*x+h*h*p,h*y+h*h*q),h)
+    assert sp.expand(d.nth(1)-(tab[0]+tab[1]-tab[2]-tab[3])*x/4-
+                     (tab[0]-tab[1]+tab[2]-tab[3])*y/4)==0
+    mixed = (tab[0]-tab[1]-tab[2]+tab[3])*x*y/4
+    assert sp.expand(d.nth(2)-d.nth(1).subs({x:p,y:q})-mixed)==0
+    print("Masked stencil: all first and non-normal-normal second terms. Arbitrary pair readout verified.")
+
+
+def before_reply(c, markers):
+    """Test the same-time information available from Sk18-24 on two
+    solutions. Keep all threshold positions and both signs."""
+    from fractions import Fraction
+    import types
+
+    _,i,j,k = c.issued.Q
+    assert c.issued.mul(i,j)==k
+    for s in (-1,1):
+        for u in (-1,1):
+            f = c.lost_place(*c.missing((1,s*i,u*j,1),3))
+            assert f == s*u*k
+            for d in (0,*c.issued.OCTET):
+                b = k==d
+                new, = [w for w in (False,True) if (b==(k==d))==(w==(k==f))]
+                assert new == (s*u==1)
+    print("Two old Q8 signs: ordered product recovered for every old loss.")
+
+    def inner(fn, name):
+        obj, = (f for f in fn.co_consts if isinstance(f, types.CodeType) and f.co_name == name)
+        return obj
+
+    term = inner(inner(c.issued_source.__code__,"experiment"),"term")
+    center = (0,)*4
+    pad = {center:np.zeros(74,dtype=int)}
+
+    def sample(points,turn):
+        result = cosmology(c,0)[0](points)
+        if turn < 0:
+            result[:,64:74] *= -1
+            for row,p in zip(result,points):
+                t = 1+p[0]
+                for a,vel in enumerate((1/(15*t),7/(15*t))):
+                    for d in (1,2,3):
+                        row[16+24*a+6*d+d-1] = t**(1/3)*(1/(3*t)-vel)
+        return result
+
+    def issued(n,turn):
+        columns = {}
+        # Inspect the integer columns before taking the determinant.
+        def capture(frame,event,value):
+            if event == "return" and frame.f_code is term and value is not None:
+                data = frame.f_locals
+                if data["x"] != center or data["inc"] != 0:
+                    return
+                r,s,t,u,A = (data[m] for m in ("r","s","t","u","A"))
+                for i in (r,t):
+                    j, sign = markers[(r,s),(t,u),i]
+                    for d in range(4):
+                        key = r,s,t,u,A,i,d
+                        assert key not in columns
+                        columns[key] = sign*int(data["column"][d,j])
+        assert sys.getprofile() is None
+        try:
+            sys.setprofile(capture)
+            assert c.issued_source(n,lambda p:sample(p,turn),markers,pad)==0
+        finally:
+            sys.setprofile(None)
+        assert len(columns)==4*3*4*2*2*4
+        return columns
+
+    print(" n  max changed fraction  fraction/h^2  slope gap/h  full price max on -")
+    for n in (8,16,32,64):
+        left, right = issued(n,-1),issued(n,1)
+        assert left.keys()==right.keys()
+        gap = Fraction(max(abs(right[t]-left[t]) for t in right),16*n**12)
+        # Sum over 8 slots with 3,4,1 copies respectively. Inputs are
+        # the actual old signed counts for ell_15, not a linear fit to log.
+        def slope(turn):
+            m = n**6
+            r = [round(m*(1-j/n)**(turn*7/15)) for j in (0,1,2)]
+            return Fraction(3*r[0]-4*r[1]+r[2],2*m)
+        delta = slope(1)-slope(-1)
+        raw = abs(c.issued_source(n,lambda p:sample(p,-1),markers))
+        print("%2d %.11f %.8f %.8f %.8g" % (n,gap,n*n*gap,n*delta,raw.max()),flush=True)
+        assert raw.shape==(74,2)
+        assert 0 < n*n*gap < 1
+        assert abs(n*delta-Fraction(14,15)) < Fraction(3,n*n)
+        assert raw.max()<2/n
+
+    # A revealed threshold distinguishes two mixtures even at first
+    # order, although the first two moments are the same.
+    A = (-1,-1,-1,-1,1,1,1,1)
+    B = (-2,0,0,0,0,0,0,2)
+    for r in range(3):
+        assert sum(t**r for t in A)==sum(t**r for t in B)
+    # T/n is integral. At offsets from 0 through T/n-1, counts
+    # are four and one, giving 3h/128 on the joint table.
+    assert sum(t>0 for t in A)-sum(t>0 for t in B)==3
+    print("Exposing the earlier threshold position leaks at least 3h/128.")
+
+
+
+def mixed_symbol(c):
+    """Compute the two-window coefficient on every residual, before any
+    equation for the matter fields. Include the trace and singular cases."""
+    from itertools import product
+    from sympy.polys.matrices import DomainMatrix
+    eta = sp.diag(1,-1,-1,-1)
+    J = [sp.Matrix(b.astype(int)) for b in c.scene.old.bases]
+    assert all(A.T*eta+eta*A==sp.zeros(4) for A in J)
+    ids = range(4)
+    euler = sp.Matrix(sp.symbols("r:74"))
+
+    def coeff(H):
+        return [(b.T*H).trace()/2 for b in J]
+
+    # At the test point the first frame parameter is zero with one
+    # chosen derivative. The other parameter is constant. For arbitrary
+    # e the block T has a right inverse C/3. Here we check e=I.
+    def linear(rows):
+        M = sp.linear_eq_to_matrix(rows, list(euler))[0]
+        return DomainMatrix.from_Matrix(M).rank()
+
+    comm = {}
+    for A,B in product(J,repeat=2):
+        C = B*A-A*B
+        w = coeff(C)
+        assert sum((d*b for d,b in zip(w,J)),sp.zeros(4)) == C
+        if C != sp.zeros(4):
+            comm[tuple(w)] = C
+    assert sp.Matrix(list(comm)).rank()==6
+
+    def T(Q):
+        return sp.Matrix([sum(Q[i][i,j] for i in ids) for j in ids])
+
+    p = sp.Matrix(sp.symbols("p:4"))
+    lift = [sp.eye(4)[:,k]*p.T-(eta*p)*eta[k,:] for k in ids]
+    assert T(lift) == 3*p
+    frames, traces = [], []
+    for a,k in product(range(2),ids):
+        r = 16+24*a+6*k
+        for C in comm.values():
+            z = [C if i==k else sp.zeros(4) for i in ids]
+            raw = euler[r:r+6,:].dot(sp.Matrix(coeff(C)))
+            paired = sp.Rational(4,3)*eta*T(z)
+            frames.append(raw)
+            traces.append(raw+euler[66+4*a:70+4*a,:].dot(paired))
+    assert linear(frames)==48
+    assert linear(frames+traces)==56
+
+    # These next tests are applied only after the 56 rows vanish.
+    # M = e^t E_e, with columns indexed by the derivative of X.
+    M = euler[:16,:].reshape(4,4)
+    I = sp.eye(4)
+    def dual(B):
+        return B.trace()*M-M*B.T
+    def pair(A,B):
+        return (A.T*B).trace()
+    def order(A,B):
+        return pair(dual(B),A)-pair(dual(A),B)
+    metric=[]
+    for i,j in product(ids,repeat=2):
+        B = I[:,i]*I[j,:]
+        val = order(I,B)
+        assert sp.expand(val-(B.trace()*M.trace()-4*pair(M,B)))==0
+        metric.append(val)
+    unit = [-4*euler[j] for j in (64,65)]
+    scale = [pair(M,I)-pair(dual(I),I)]
+    assert sp.expand(scale[0]+2*M.trace())==0
+    before = frames+traces+unit+metric
+    assert linear(before)==73 and linear(before+scale)==74
+    # A cosmological term is invisible to all the other probes.
+    for A in [I, *J, I[:,0]*I[1,:]]:
+        B=I[:,2]*I[1,:]
+        assert order(A,B).subs(dict(zip(euler[:16],list(I))))==0
+
+    # Two different orders of masking are indistinguishable by mixed
+    # measurements of *any* potential with no derivatives in the raw
+    # chart. This ceases to hold under the trace change of variables.
+    y = sp.Matrix(sp.symbols("y:4"))
+    potential = (y.T*eta*y)[0]
+    Hess = sp.hessian(potential,list(y))
+    f = sp.Symbol("f")
+    assert (f*I).T*Hess==Hess*(f*I)
+    d = eta*T([J[0],sp.zeros(4),sp.zeros(4),sp.zeros(4)])
+    assert d.dot(Hess*d)==-2
+    print("Mixed response on one history: 48, +8 for the second origin, +15, +2, +1.")
+    print("Missing scale: metric trace. Missing change of variables: two free origin covectors.")
+
+
+def frame_reciprocity(c, markers):
+    """Window the first or the second of two common changes of frame.
+    Keep the derivative of the actual coframe and both ruler connections."""
+    from fractions import Fraction
+    from functools import lru_cache
+    from itertools import product
+
+    count = count_at_base(c, markers)
+    I = np.eye(4)
+    eta = np.diag([1.,-1.,-1.,-1.])
+    bases = np.asarray(c.scene.old.bases)
+    L, G = bases[1], bases[3]
+    assert np.array_equal(L@G-G@L, bases[0])
+    v = np.array([0.,.25,0.,0.])
+    y = -4*eta@v
+    omega = np.array([np.outer(eta@v,eta@u)-np.outer(u,v) for u in I])
+    assert np.array_equal(np.einsum("iij->j",omega),-3*v)
+    assert np.array_equal(y,4/3*eta@np.einsum("iij->j",omega))
+
+    def trial(n, first, anchor, a, b):
+        @lru_cache(None)
+        def row(k):
+            t = (k % (2*n))/(2*n)
+            f = math.cos(math.tau*t)
+            wave = math.sin(math.tau*t)/math.tau
+            df = -math.tau**2*wave
+            # The changes are LINEAR in the chart except for the
+            # algebraic second terms common to the two mixed differences.
+            A,B = (a*f,b) if first else (a,b*f)
+            M = A*wave*L+B*G
+            dM = A*f*L + (a*df*wave*L if first else b*df*G)
+            D = np.linalg.inv(I-M/2)
+            R = 2*D-I
+            inv = eta@R.T@eta
+            assert np.max(abs(inv@R-I))<2.e-14
+            star = np.zeros_like(omega)
+            star[0] = -D@dM@D@inv
+            current = R@omega@inv
+            current[0] -= A*f*L
+            assert np.max(abs(eta@current+current.transpose(0,2,1)@eta))<2.e-13
+            z = np.zeros(74)
+            z[:16] = R.ravel()
+            for j,conn in enumerate((current,star)):
+                coeff = np.einsum("mij,lij->ml",conn,bases)/2
+                assert np.max(abs(np.einsum("ml,lij->mij",coeff,bases)-conn))<2.e-13
+                z[16+24*j:40+24*j] = coeff.ravel()
+            if anchor:
+                T = np.einsum("ij,ijl,lm->m",inv,current-star,R)
+                z[66:70] = 4/3*R@eta@T
+            else:
+                z[66:70] = R@y
+            return z
+
+        def layer(j):
+            def sample(points):
+                return np.array([row(j*2+round(float(x[0])*2*n)) for x in points])
+            return count(n,sample)
+        return n**3*sum(layer(j) for j in range(n))
+
+    print(" n   window exchange: original y chart, trace chart (0, 1/8)")
+    for n in (8,16,32,64):
+        vals = []
+        # t=h. Multiply by the inverse square of the step. The n^2
+        # cancels the n^2 in the denominator of the original price.
+        den = 4*32*(2*n**12)**4
+        for anchor in (False,True):
+            delta = sum(s*t*q*trial(n,q>0,anchor,s/n,t/n)
+                        for s,t,q in product((-1,1),repeat=3))
+            vals.append(Fraction(-delta,den))
+        print("%2d % .10f  % .10f" % (n,*vals),flush=True)
+        assert abs(vals[0]) < Fraction(1,n*n)
+        assert abs(vals[1]-Fraction(1,8)) < Fraction(1,n*n)
+        assert abs(vals[0]) < Fraction(1,16) < vals[1]
+
+
+def archive_overlap(c, markers):
+    """Actual complete_birth, including paid detail rows. Test projection
+    identities on the full clock, then labeled losses in issued_source."""
+    import types
+    from scipy import sparse, linalg
+    from fractions import Fraction
+
+    def small(matrix):
+        assert np.max(np.abs(matrix), initial=0.) < 1.e-10
+
+    print("Return: Q, sum adjacent overlaps, rank delayed, full delay trace")
+    dets, scores, first = [], [], []
+    for turn in (0, 1):
+        a = c.complete_birth([np.arange(4), np.array([0,1+turn,2-turn,3])], turn)
+        U = sparse.hstack([a["S"], a["R"] @ a["g"]], format="csr")
+        q, = np.nonzero(a["P"].diagonal() == 0)
+        p, = np.nonzero(a["P"].diagonal())
+        A, B, C, D = [U[x,:][:,y] for x,y in ((p,p),(p,q),(q,p),(q,q))]
+        # Root, eight births, five working stages, all retaining the A line.
+        sizes = [1+2**j for j in range(9)]+[257]*5
+        # Pull back the first sharp right to a common answer, including
+        # every erroneous input. Also keep the preimage of a common name.
+        head = sum(sizes[:-5])
+        w = sizes[-1]
+        S0 = U[head+w:head+2*w,head:head+w].toarray()
+        P0 = a["P"].diagonal()[head+w:head+2*w]
+        picked, = np.nonzero(P0)
+        assert len(picked)==17 and picked[0]==0
+        small(S0.T.dot(S0)-np.eye(w))
+        pre = np.argmax(abs(S0[picked]),axis=1)[1:]-1
+        assert np.array_equal(pre%16,np.arange(16))
+        assert sorted(pre//16)==list(range(16))
+        first.append(pre)
+        times = np.repeat(np.arange(len(sizes)), sizes)[q]
+        i,j = D.nonzero()
+        assert np.all(times[i]-times[j] == 1)
+
+        def response(z):
+            z = sparse.diags(z)
+            step = D @ z
+            G = C
+            for _ in range(a["ticks"]):
+                G = C + step @ G
+            small((C+step@G-G).data)
+            S = A+B@z@G
+            small((S.conj().T@S-sparse.eye(len(p))).data)
+            return G, S.toarray()
+
+        G, S = response(np.ones(len(q)))
+        # Each archive address gets its own phase. No such control is
+        # required from the experiment. This is a marking identity.
+        phases = (1j)**((np.arange(len(q))**2+times)%4)
+        _, tagged = response(phases)
+        s, t = linalg.det(S), linalg.det(tagged)
+        small(np.array([abs(s)-1,abs(t)-1,t-s*np.prod(phases)]))
+        dets.append(s)
+        gram = (G@G.T).toarray()
+        overlap = 0.
+        for k in np.unique(times):
+            a0 = np.where(times == k)[0]
+            b0 = np.where(times == k-1)[0]
+            small(gram[np.ix_(a0,a0)]-np.eye(len(a0)))
+            pair = gram[np.ix_(a0,b0)]
+            small(pair-D[a0,:][:,b0].toarray())
+            overlap += np.sum(pair**2)
+        rank = a["ones"]+a["middle"]
+        singular = np.linalg.svd(S-A.toarray(), compute_uv=False)
+        assert np.sum(singular>1.e-9) == rank
+        assert singular[rank-1] >= 1-np.sqrt(1-c.p)-1.e-10
+        small(np.array([np.trace(gram)-len(q),
+                        len(q)-overlap-a["ones"]-a["middle"]*c.p]))
+        scores.append((rank, overlap))
+        print(len(q), "%.9f" % overlap, rank, "%.9f" % np.trace(gram))
+    assert scores[1][0]-scores[0][0] == 4
+    small(np.array([dets[1]-dets[0], scores[1][1]-scores[0][1]+4]))
+    f0,f1 = first
+    loss = int((f0!=f1).sum())
+    assert loss==8 and len(set(f0)|set(f1))==16+loss
+    k0,k1 = (np.sum(f//16==np.arange(16)) for f in first)
+    assert k0-k1==2 and abs(k0-k1)<=loss
+    assert scores[1][0]-scores[0][0]==2*(k0-k1)
+    print("First deadline, B: 16 places, 24 old preimages across the two orders.")
+
+    # XOR a monomial of r inputs into an occupied bit, using the dirty
+    # auxiliary bit twice. Sum the worst-case length of the ANF.
+    length = [1,1,1]
+    for r in range(3,65):
+        length.append(2*length[-1]+2)
+        assert sum(math.comb(r,i)*length[i] for i in range(r+1)) <= 3**r
+    assert 2*c.p**3 < .5
+
+    def inner(f, name):
+        obj, = (g for g in f.co_consts if isinstance(g, types.CodeType) and g.co_name == name)
+        return obj
+
+    term = inner(inner(c.issued_source.__code__,"experiment"),"term")
+    origin = (0,)*4
+    pad = {origin:np.zeros(74,dtype=int)}
+
+    def shear(n, tilted):
+        m, T = n**6, n**12
+        e = np.eye(4)
+        e[1,2] = .5
+        e[0,0] += tilted/n**3
+
+        def sample(points):
+            z = np.zeros((len(points),74))
+            z[:,:16] = e.ravel()
+            return z
+
+        parts = {}
+        def capture(frame,event,value):
+            if frame.f_code is term and event == "return" and value is not None:
+                v = frame.f_locals
+                if v["x"] != origin or v["inc"]:
+                    return
+                r,s,t,u,a0 = (v[key] for key in ("r","s","t","u","A"))
+                assert value == 0
+                for i in (r,t):
+                    j,sgn = markers[(r,s),(t,u),i]
+                    key = r,s,t,u,a0,i
+                    assert key not in parts
+                    x = int(sgn*(v["b"][i] @ v["column"][:,j]))
+                    parts[key] = 2*(2*T//m)**3*x
+
+        assert sys.getprofile() is None
+        try:
+            sys.setprofile(capture)
+            assert c.issued_source(n,sample,markers,pad) == 0
+        finally:
+            sys.setprofile(None)
+        assert len(parts)==192 and sum(parts.values())==0
+        return [parts[1,1,2,1,0,i] for i in (1,2)]
+
+    print(" n   full change   lower bound / (Xi*h^3), retaining two questions")
+    for n in (8,16,32,64):
+        dx = [x-y for x,y in zip(shear(n,1),shear(n,0))]
+        scale = (2*n**12)**4
+        assert dx == [scale//(2*n**3),-scale//(2*n**3)]
+        ratio = Fraction(n**4*sum(map(abs,dx))*n**3,32*n*n*scale)
+        assert ratio == Fraction(n*n,32)
+        print("%2d   0             %d" % (n,ratio))
+
+
+def price_from_prefix(c, markers):
+    """Normalized Sk35 on all marked bases in a periodic unit box.
+    The smooth and old data specify no finite Euler equations."""
+    from fractions import Fraction as Q
+
+    count = count_at_base(c, markers)
+    print("1/H n       H^5 link     H^6 node      H^10 flat     H^11 exact nodes")
+    for m,n in ((2,8),(4,64),(4,128),(4,256)):
+        size = n//m
+        den = 32*n*n*(2*n**12)**4
+        H = Q(1,m)
+        # Old raw K=H*omega has 1/4 of a sign's slack even when the two
+        # continuations have opposite angular changes.
+        delta = H**5/4
+        assert m**6*H*delta == Q(1,4)
+        assert n**6*delta/n == int(n**6*delta/n)
+
+        def price(omega=0, dual=True, y=0, pulse=0, wave=False):
+            def layer(j):
+                def sample(points):
+                    x = np.zeros((len(points),74))
+                    for row,pt in zip(x,points):
+                        i = (2*j+round(2*n*pt[0]))%(2*size)
+                        phase = math.pi*i/size
+                        row[:16] = np.eye(4).ravel()
+                        for a0 in range(2 if dual else 1):
+                            for k in range(3):
+                                row[22+24*a0+7*k] = float(omega)
+                        row[66] = y+float(H**6)*pulse*(1-math.cos(phase))
+                        phi = float(H**6)*math.sin(phase)/(2*math.pi) if wave else 0.
+                        row[64] = c.a*math.tanh(phi/4)
+                        if i==0:
+                            assert row[66]==y and row[64]==0
+                    return x
+                return count(n,sample)
+
+            if pulse or wave:
+                raw = sum(layer(j) for j in range(size))*m*n**3
+            else:
+                raw = layer(0)*n**4
+            return Q(-raw,den)
+
+        c0 = Q(1,4)
+        linear = (price(c0+delta)-price(c0-delta))/(2*delta)
+        angular = (price(delta)+price(-delta)-2*price())/(2*delta**2)
+        base = price(-c0,False,-1)
+        node = (price(-c0,False,-1,.5)-base)/H**6
+        assert price(pulse=-4) == price(wave=True) == price() == 0
+        cross = price(pulse=-4,wave=True)/H**11
+        print("%2d %3d % .10f % .10f  % .10f  % .10f" %
+              (m,n,linear,node,angular,cross),flush=True)
+        assert abs(linear-Q(3,2)) < Q(3,n*n)
+        assert abs(angular-3) < Q(3,n*n)
+        assert abs(node-Q(3,32)) < Q(2,n*n)
+        sinc = math.sin(2*math.pi/size)/(2*math.pi/size)
+        assert abs(float(cross)-1.5*sinc)<8./m**6
+        assert abs(float(cross)-1.5)<11./size**2+8./m**6
+
+
+def comparison_unit(c, markers):
+    """Carry a two-site mixed change from one mesh to the next using the
+    original thresholded signs. All other bases cancel pairwise because y
+    enters only at the base of a loop. The fine sheet includes a spatial
+    margin of one site on the second layer."""
+    from fractions import Fraction as Q
+
+    count = count_at_base(c, markers)
+
+    def increment(n, m, frame, v, mode, slope):
+        shift = 1/m**3
+
+        def value(a,b):
+            def sample(points):
+                u = np.zeros((len(points),74))
+                u[:,:16] = frame.ravel()
+                for row,p in zip(u,points):
+                    inds = tuple(round(2*n*t) for t in p)
+                    if inds == (0,0,0,0):
+                        row[66:70] = a*shift*v
+                    bump = slope*inds[0]/(2*n)
+                    if inds[0] == 2 and (mode or inds[1:] == (0,0,0)):
+                        step = b*shift/(2 if mode == 1 else 1)
+                        bump += step
+                    row[64] = c.a*math.tanh(math.log1p(bump)/4)
+                    assert round(c.scene.old.odds(row[64])*n**6) == (1+bump)*n**6
+                return u
+            return count(n,sample)
+        return value(1,1)-value(1,0)-value(0,1)+value(0,0)
+
+    print("1/H n   slope    old |mixed|    fine |mixed| / (512 n^50 H^9)   no half")
+    for m,n in ((2,8),(4,64),(4,256)):
+        volume = (n//m)**3
+        for tilt,slope in ((False,0),(True,0),(False,.25)):
+            e = np.eye(4)
+            if tilt:
+                e[1,0] = .25
+                e[2,2] = 1.25
+            v = e[:,0]
+            det = Q(5,4) if tilt else Q(1)
+            old = -increment(m,m,e,v,0,slope)
+            sheet = -volume*increment(n,m,e,v,1,slope)
+            wide = -volume*increment(n,m,e,v,2,slope)
+            ratio = Q(sheet*m**9,512*n**50)
+            print("%2d %3d %4.2f %20d    %s    %s" % (m,n,slope,old,ratio,Q(wide,sheet)),flush=True)
+            assert old == det*96*m**41 and sheet == det*Q(96*n**50,m**9)
+            assert ratio == Q(3,16)*det and wide == 2*sheet
+
+
+def revised_clock(c, markers):
+    """Revise only the counter (the ten original imports are byte-identical)."""
+    from importlib.util import module_from_spec, spec_from_file_location
+
+    rev = "fd133d59d829abef4c693de721bfb53c48016a6e"
+    p = Path(c.__file__).with_name("dial.py")
+    for mod in (p.parent.parent / "2026-12-17").glob("check_*.py"):
+        assert mod.read_bytes() == subprocess.check_output(
+            ["git","show",f"{rev}:{ROOT}/2026-12-17/{mod.name}"],cwd=HERE)
+    p.write_bytes(subprocess.check_output(
+        ["git","show",f"{rev}:{ROOT}/2026-12-18/check_gr_execution.py"],cwd=HERE))
+    digest = sha256(p.read_bytes()).hexdigest()
+    assert digest == "15f4dd3ede4a050c91a8187c21df931b7a3933645698066977f97b935a15b3ed"
+    print("Dial",rev,digest,flush=True)
+    spec = spec_from_file_location("revised_clock",p)
+    dial = module_from_spec(spec)
+    spec.loader.exec_module(dial)
+    assert dial.literal_retention() == markers
+    return dial
+
+
+def association(dial, markers):
+    """Same receipts paired by actual trial vs independent trials, Sk43f-x."""
+    from collections import Counter
+    from fractions import Fraction as Q
+    from itertools import product
+
+    # At fixed f=c=1, rehearse the complete return and the reversible
+    # conversion of the sign for every table on four old numbers.
+    bits=(0,1)
+    tests=0
+    for signs in product(bits,repeat=8):
+        for tau in bits:
+            joint,blind=Counter(),Counter()
+            for rank,b,z,sigma in product(range(4),bits,bits,bits):
+                d = 1 if signs[4*sigma+rank] else -1
+                after = b ^ int(d == 1) ^ 1
+                end = z ^ tau ^ sigma
+                R,S = int(end==z),int(b==after)
+                assert end^sigma^tau==z and after^int(d==1)^1==b
+                assert S == signs[4*sigma+rank]
+                assert (S ^ ((1-R) & (signs[rank]^signs[rank+4]))) == signs[4*tau+rank]
+                joint[R,S]+=1
+                blind[R,after]+=1
+            length=sum(joint.values())
+            assert set(blind.values())=={length//4} and len(blind)==4
+            law={(r,s):Q(joint[r,s],length) for r,s in product(bits,repeat=2)}
+            mu={s:law[0,s]+law[1,s] for s in bits}
+            defect=sum((law[r,s]-mu[s]/2)**2 for r,s in law)
+            delta=Q(sum(signs[:4])-sum(signs[4:]),4)
+            same=sum((2*r-1)*(2*s-1)*law[r,s] for r,s in law)
+            assert same == (-1)**tau*delta and 4*defect==same**2
+            assert sum((2*r-1)*(2*s-1)*mu[s]/2 for r,s in law)==0
+            def agree(joint_law):
+                return sum((2*r-1)*(2*s-1)*(2*u-1)*(2*v-1)*p*q
+                           for (r,s),p in joint_law.items()
+                           for (u,v),q in joint_law.items())
+            assert agree(law) == delta**2
+            assert agree({(r,s):mu[s]/2 for r,s in law}) == 0
+            tests+=1
+    print("All four-place tables, both actual orders, exact masked and unmasked tests",tests)
+
+    # Product affinity between an answer and its reversal. Evaluate the
+    # exponent after integer subtraction, never as 1 - a rounded probability.
+    print("n   centre    missed   max |d|     L*|bias|    log affinity  L^2 mean bias^2")
+    for n in (64,256,1024):
+        m,t=n**6,n**12*math.isqrt(n)
+        nd=(n//16)**4
+        L=16*t
+        G=192*3*L**3*nd             # divide both counts by the common q D2
+        gain=32*(2*t)**4//n**8
+        D=1179648*nd*n**8
+        assert D*gain == 16*G*L
+
+        def affine(x):
+            v=[0]*74
+            for k in (0,5,10,15,64,65):
+                v[k]=m
+            v[64]+=x[0]*n**5//8
+            return tuple(v)
+
+        for label,base in [("affine",affine)]+[
+                (name,dial.material_wave(n,[Q(1,5),-Q(1,7)],(0,0,0),vac))
+                for name,vac in (("two",False),("removed",True))]:
+            counts=dial.issued_differences(n,base,markers,widths=(m,t))
+            assert len(counts)==74 and all(len(x)==2 for x in counts)
+            missed=set()
+            energy=Q(0)
+            signed=[]
+            peak=Q(0)
+            for i,row in enumerate(counts):
+                for side,shift in enumerate(row):
+                    assert isinstance(shift,int) and shift%16==0
+                    d=Q((-1)**side*shift,gain)
+                    tau=1-side
+                    bias=Q(-shift//16,L*G)
+                    assert bias*D==(-1)**tau*d
+                    assert (abs(shift)+16*G-1)//(16*G)==math.ceil(L*abs(bias))
+                    if L*abs(bias)>1:
+                        missed.add(i)
+                    peak=max(peak,abs(bias))
+                    energy+=bias**2
+                    signed.append(bias)
+            assert missed=={"affine":{66},"two":set(),"removed":{1,5}}[label]
+            if label=="affine":
+                assert peak*D==Q(3,16) and L*peak==Q(math.isqrt(n),6)
+                assert L*L*energy/148==Q(n,36*74)
+                assert sum(signed)==0 and energy>0  # erasing the side first loses everything
+            exponent=math.comb(L,2)*math.log1p(-float(peak**2))
+            x=float(Q(math.comb(L,2))*peak**2)
+            assert -1.00000000001*x <= exponent <= -.99999999999*x
+            print("%4d %8s %7s  %.10g  %.10g  %.10g  %.10g" %
+                  (n,label,sorted(missed),peak*D,L*peak,exponent,L*L*energy/148),flush=True)
+
+
+def reproduce_bit():
+    """Independent private decisions and a deliberately shared choice."""
+    from fractions import Fraction as Q
+    from itertools import product
+    for r,s in product([Q(j,16) for j in range(17)],repeat=2):
+        same=r*s+(1-r)*(1-s)
+        assert (same>Q(1,2)) == ((2*r-1)*(2*s-1)>0)
+    p=(sp.sqrt(5)-1)/2
+    masses=[p**2,2*p**3,p**4]
+    assert sp.simplify(sum(masses))==1 and all(0<w and w<sp.Rational(1,2) for w in masses)
+    for j,k in product(range(101),repeat=2):
+        if abs(j-k)>=25:
+            continue
+        hits=[m for m in (25,50,75) if (j>=m)!=(k>=m)]
+        assert len(hits)<=1
+    print("Shared thresholds, largest disagreement < 1/2",float(max(masses)))
+    # Smoothing an exterior derivative of a C^6 coframe with C^6 torsion data.
+    assert 6-Q(6,7)==6*Q(6,7)==Q(36,7)
+    assert 7<10<Q(72,7)<12
+
+
+def smooth_saddle(dial, markers):
+    """All old readings coincide. Torsion and Sk40 are imposed on the
+    smooth centres before the new sign rounding, on a unit torus."""
+    from fractions import Fraction as Q
+    from functools import lru_cache
+    from itertools import combinations
+
+    signature, pairs = (1,-1,-1,-1), list(combinations(range(4),2))
+    x = sp.Symbol("x")
+    f = (4*x*(1-x))**8
+    # These exact end jets ensure C^7 and vanishing values/gradients.
+    for j in range(8):
+        assert f.diff(x,j).subs(x,0)==f.diff(x,j).subs(x,1)==0
+    C = Q(3,128)*Q(sp.integrate(sp.diff(f,x)**2,(x,0,1)))
+    print("Unit torus, 56 internal equations at the centres. Matter coefficient", C, float(C))
+    count = count_at_base(dial, markers, current=True)
+
+    # Transport one old y sign over the old four-cell, including the
+    # changing local ruler. Compare actual integers, no division or fit.
+    for b,n in ((4,4),(4,256),(16,65536)):
+        m,t=n**6,n**12*math.isqrt(n)
+        steps=n//b
+        phases=range(steps) if steps<=64 else (0,1,steps//2,steps-1)
+        rows=[]
+        for j in phases:
+            inc=Q(m,b**6)*(1+Q(j,4*n))
+            assert inc.denominator==1
+            def start(x):
+                v=[0]*74
+                for k in (0,5,10,15,64,65):
+                    v[k]=m
+                v[64]+=(2*j+x[0])*n**5//8
+                if x==(0,)*4:
+                    v[66]=inc.numerator
+                return tuple(v)
+            d=count(n,start)
+            assert abs(d)*b**6==96*n**48
+            rows.append(d)
+        assert len(set(rows))==1
+        assert abs(rows[0])*steps**4*b**10==96*n**52
+        print("One old sign transported",b,n,len(rows),"time layers",abs(rows[0])*steps**4*b**10//n**52)
+
+    # Only parallel neighbours transverse to this link can occur in a
+    # single loop. Count both boundary types from one isolated jump, and
+    # every interior type from the constant array. This is one experiment.
+    for b,n in ((4,4),(4,256),(16,16),(16,65536)):
+        m,t=n**6,n**12*math.isqrt(n)
+        flat=tuple(m if r in (0,5,10,15,64,65,66) else 0 for r in range(74))
+        s=n//b
+        delta=[0]*74
+        delta[22]=s**5    # K in direction 1, boost 01, sector 0
+        sole=dial.issued_differences(n,lambda x:flat,markers,
+                                     {(0,1,0,0):delta},widths=(m,t))
+        fill=tuple(v+w for v,w in zip(flat,delta))
+        assert count(n,lambda x:flat)==0
+        interior=count(n,lambda x:fill)
+        full=s**3*(sole+(s-1)*interior)
+        scale=Q(full*b**9,32*n**2*(2*t)**4)
+        assert sole==interior
+        print("One old angular sign",b,n,"excess over 1/4",scale-Q(1,4))
+        assert abs(scale-Q(1,4)) < Q(1,n**2)
+
+    # Shift only the local y. On a non-unit frame the mixed response
+    # reads the cofactor, not the reciprocal scale of that frame alone.
+    for n in (4,16,64):
+        from itertools import combinations
+        m,t=n**6,n**12*math.isqrt(n)
+        init=[0]*74
+        for r in (0,5,10,15,64,65):
+            init[r]=m
+        init[0]=3*m//2
+        init[1]=m//4
+        init[5]=3*m//4
+        init[10]=5*m//4
+        init[66]=m//2
+        adj=sp.Matrix(4,4,[Q(v,m) for v in init[:16]]).adjugate()
+        hits=0
+        peak=Q(0)
+        for r in range(4):
+            for k,(i,j) in enumerate(combinations(range(4),2)):
+                jump=[0]*74
+                jump[16+6*r+k]=1
+                where=tuple(int(a==r) for a in range(4))
+                def change(d=None):
+                    base=tuple(v+(m//4 if d is not None and a==66+d else 0) for a,v in enumerate(init))
+                    return dial.issued_differences(n,lambda x:base,markers,{where:jump},widths=(m,t))
+                normal=change()
+                for d,other,sign in ((i,j,1),(j,i,1 if i==0 else -1)):
+                    raw=Q((change(d)-normal)*n**9,32*n**2*(2*t)**4)
+                    target=sign*Q(adj[r,other])/16
+                    peak=max(peak,abs(raw-target))
+                    assert abs(raw-target)<Q(1,n**2)
+                    hits+=int(target!=0)
+        print("Same clock cofactor",n,hits,float(peak),flush=True)
+
+    def nearest(z):
+        return (2*z.numerator+z.denominator)//(2*z.denominator)
+
+    def price(b,n,i,frame,side):
+        # H=1/b, phase 2*b*x^i. Coordinates of the owner are in half steps.
+        m,T=n**6,n**12*math.isqrt(n)
+        period=n//(2*b)
+        assert n%(2*b)==0
+        flat=tuple(m if r in (0,5,10,15,64,65) else 0 for r in range(74))
+
+        @lru_cache(None)
+        def record(j):
+            s=Q(j,2*period)%1
+            a=4*s*(1-s)
+            lam=1+side*Q(1,16*b**7)*a**8
+            dlog=side*Q(4,b**6)*a**7*(1-2*s)/lam
+            out=list(flat)
+            if frame:
+                for r in range(4):
+                    out[5*r]=nearest(m*lam)
+            else:
+                out[64]=nearest(m*lam)
+                out[66+i]=nearest(m*4*signature[i]*dlog)
+            for r in range(4):
+                if r==i:
+                    continue
+                k=6*r+pairs.index(tuple(sorted((r,i))))
+                coeff=signature[r]*(1 if r<i else -1)*dlog
+                out[16+k]=nearest(n**5*coeff)
+                if frame:
+                    out[40+k]=out[16+k]
+            if s==0:
+                assert (lam,dlog)==(1,0) and tuple(out)==flat
+            return tuple(out)
+
+        assert all(record(j)==flat for j in range(0,2*n+1,n//b))
+        charge=sum(count(n,lambda x:record(2*j+x[i])) for j in range(period))
+        return -Q(charge*(2*b)*n**3*b**12,32*n**2*(2*T)**4)
+
+    print("1/H   n   field     axis    B- / H^12     B+ / H^12      mean / limit")
+    for b,n in ((4,64),(4,256),(4,1024)):
+        assert count(n,lambda x:tuple(n**6 if r in (0,5,10,15,64,65) else 0
+                                      for r in range(74)))==0
+        for frame in (False,True):
+            for i in (0,1):
+                test=[price(b,n,i,frame,side) for side in (-1,1)]
+                target=signature[i]*(-2 if frame else 1)*C
+                ratio=sum(test)/(2*target)
+                print("%2d %4d %8s %4d % .11g % .11g  %.10g" %
+                      (b,n,"frame" if frame else "matter",i,*test,ratio),flush=True)
+                assert all(a*target>0 for a in test)
+                assert abs(ratio-1)<{64:Q(5,6),256:Q(1,15),1024:Q(1,200)}[n]
+
+
+if __name__ == "__main__":
+    reproduce_bit()
+    geometry()
+    symbols()
+    weights()
+    two_fields()
+    prediction_sector()
+    transverse_test()
+    past_registers()
+    with TemporaryDirectory() as tmp:
+        owner = read_owner(Path(tmp))
+        markers = owner.literal_retention()
+        dial = revised_clock(owner, markers)
+        association(dial, markers)
+        smooth_saddle(dial, markers)
+        comparison_unit(owner, markers)
+        archive_overlap(owner, markers)
+        price_from_prefix(owner, markers)
+        mixed_symbol(owner)
+        prices(owner, markers)
+        slab_clock(owner, markers)
+        measured_patch(owner, markers)
+        before_reply(owner, markers)
+        frame_reciprocity(owner, markers)
+    print("Conditional implication only. GR_closed=false.")
