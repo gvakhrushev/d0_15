@@ -5383,6 +5383,51 @@ def whole_receipt(clock,turn):
         return np.max(np.abs(A.data),initial=0.)
     close(err(step@step.T-E),0.,"contraction of the actual fully closed clock")
     close(err(step@frame-frame@plain),0.,"same heat on all clock and scene modes")
+    # Operational interpretation. Independently compile the requested
+    # effect from the unpermuted pair names, without tracing addr through U.
+    alphabet=np.arange(end-1)
+    words=(alphabet[:,None]>>np.arange(10,-1,-2))&3
+    m0,h0,j,_,_,h1=words.T
+    def coded(t):
+        return (t==1)|(t==2)
+    ok=coded(m0)&coded(h0)&coded(h1)
+    invert=(j==2)^bool(turn)
+    second=(m0==1)^invert
+    target=alphabet.copy()
+    target[ok&second]^=3
+    target[ok&~second]^=3*4**4
+    # Order: held e, active A, then ALL complete names, including refusals.
+    command=np.r_[0,1,2+target]
+    native=np.r_[0,1,2+alphabet]
+    def encode(k):
+        base=6+sum(1+2**r for r in range(m+1))+(k-issue)*end
+        return E[:,np.r_[first_wait+k,np.arange(base,base+end)]]
+    def execute(U,X):
+        for _ in range(15):
+            X=U@X
+        return X
+    mapped=encode(issue)
+    for k in [issue,issue+15]:
+        launch_word=encode(k)
+        first_word=execute(step,launch_word)
+        need((first_word-encode(k+15)[:,command]).nnz==0,"one source action to its actual paid word")
+        mapped=execute(step,mapped)
+        expected=command if k==issue else native
+        need((mapped-encode(k+15)[:,expected]).nnz==0,"all old tests commute at the requested occurrence")
+    # Renaming of the two borrowed pairs. Inputs, the program AND the
+    # requested outcome must travel. The unchanged final comparison alone
+    # would miss the substitution of one program for the other.
+    relabel=np.r_[0,1,2+words[:,[0,5,2,3,4,1]]@key]
+    renamed=relabel[command[relabel]]
+    need(np.array_equal(relabel[relabel],native) and
+         np.array_equal(renamed[relabel],relabel[command]),"renaming commutes with the primitive")
+    read=np.r_[-2,-1,h0]
+    moved_read=read[relabel]
+    need(np.array_equal(moved_read[renamed[relabel]],read[command]),"the same holder follows the test")
+    missed=np.count_nonzero(moved_read[command[relabel]]!=read[command])
+    need(missed==2**3*4**3 and np.array_equal(moved_read[command[command[relabel]]],read[command[command]]),
+         "wrong program is exposed at first receipt and invisible at the last")
+    print("first receipt, names, missed with final comparison only",turn,len(native),missed,flush=True)
     def determinant(U):
         outgoing=(E-ports)@U@ports
         gram=outgoing@outgoing.T

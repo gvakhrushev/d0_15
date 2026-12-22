@@ -121,8 +121,8 @@ from the first record through equations Ск16–17. If the list is empty,
 check the [early answer](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
 and the [payment](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи)
 against the same preparation, delayed outputs and lift in Ск41–43.
-The [pending application](VIEW.md#proposals-awaiting-independent-review) names
-the physical question. Use the first two commands to distinguish the submitted
+The [obligations](VIEW.md#obligations) identify the accepted applications
+and the inputs still needed for each step. Use the first two commands to distinguish the submitted
 substitution from the premises accepted in the assembly. Run from the repository root.
 
 ```sh
@@ -612,8 +612,11 @@ result on its own interface when it does not yet transport to
 
 ## Current scientific gate
 
-For [#334](https://github.com/gvakhrushev/d0_15/commit/d55d7243cd820e5790cc4cbe482e645586f25ccc) use the two open inputs in
-[`two-verdicts-to-constitutive`](VIEW.md#proposals-awaiting-independent-review).
+The [independent decision](reviews/old-signal-and-paid-returns.md) on
+`two-verdicts-to-constitutive` accepts the two physical inputs from
+[#334](https://github.com/gvakhrushev/d0_15/commit/d55d7243cd820e5790cc4cbe482e645586f25ccc)
+for the [family in §7.7с.6](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале).
+The first receipt tests a common clock charge that the late answer can miss.
 A differentiable test of exact names can [miss a response of 3/16](reviews/sharp-receipts-do-not-select-fields.md).
 Use both signed changes on the same record.
 
@@ -634,11 +637,12 @@ entry for this second exclusion. It preserves the first decision and its
 evidence. Neither review accepts the proposed application.
 
 Run `python3 -B tools/gr_assembly.py firewall` for the ordered inputs and
-`python3 -B tools/gr_assembly.py why constitutive` for the proposed application.
+`python3 -B tools/gr_assembly.py why constitutive` for the accepted application.
 The full digest is available with `python3 -B tools/gr_assembly.py application-digest two-verdicts-to-constitutive`.
-The replay checks the implication. Independent acceptance is pending. The
-exact Brinkmann case, the full exterior matter sector, exact finite roots
-and RAW-216 retain their separate hypotheses.
+See [all obligations](VIEW.md#obligations) for the scope of further decisions.
+The separate Brinkmann instrument, unrestricted exterior matter and RAW-216
+retain their own hypotheses. Exact roots in one vacuum family do not imply
+exact finite recovery for arbitrary matter.
 
 For earlier approaches see the [CAR16 event identity](https://github.com/gvakhrushev/d0_15/blob/d0db8544f1573a2a7502a1c704e0515a899cc0de/02_REGISTRY/research/A4D_OBSERVER_COMPLETE_CAR16_JULIA_CHOI_STAR_DENSITY_WELD_2026_10_20.md),
 [P25 mixed-source test](https://github.com/gvakhrushev/d0_15/blob/37263957b5c3ea2477acbac8b86f4b69c87e8e02/02_REGISTRY/research/A4D_P25_NATIVE_COST_FLOOR_PSD_MIXED_PALATINI_VACUUM_NO_GO_2026_10_20.md) and [fixedRIGHT preparation](https://github.com/gvakhrushev/d0_15/blob/4873b3c245a91bd8c9cb25bceeb82662e9f62944/02_REGISTRY/research/A4D_EXACT_CURVED_NATIVE_DIRAC_FIXED_RIGHT_PREPARATION_AND_SOURCE_2026_10_20.md).

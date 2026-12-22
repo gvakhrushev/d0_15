@@ -17,6 +17,19 @@ Use `python3 -B tools/gr_assembly.py progress` for the pinned decisions.
 
 For the short working composition and next scientific questions, use [SYNTHESIS.md](SYNTHESIS.md) or `python3 tools/gr_assembly.py puzzle`.
 
+## Proposals awaiting independent review
+
+- `native_sector` · [same-clock-to-native-sector](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) · `python3 tools/gr_assembly.py why native_sector`
+- `contrast_refinement_transfer` · [same-clock-to-contrast-refinement-transfer](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why contrast_refinement_transfer`
+- `matter_source_ward` · [same-clock-to-matter-source-ward](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77к-удержание-ограничений-при-двух-разных-связях) · `python3 tools/gr_assembly.py why matter_source_ward`
+- `on_shell_stationarity` · [same-clock-to-on-shell-stationarity](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why on_shell_stationarity`
+- `gauge_range` · [same-clock-to-gauge-range](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) · `python3 tools/gr_assembly.py why gauge_range`
+- `joint_nonlinear_solve` · [same-clock-to-joint-nonlinear-solve](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why joint_nonlinear_solve`
+- `soundness` · [same-clock-to-soundness](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) · `python3 tools/gr_assembly.py why soundness`
+- `recovery` · [same-clock-to-recovery](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) · `python3 tools/gr_assembly.py why recovery`
+- `physical_constraints` · [same-clock-to-physical-constraints](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why physical_constraints`
+- `positive_gr` · [same-clock-to-positive-gr](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why positive_gr`
+
 ## Obligations
 
 | Obligation | Group | Missing logical inputs | Accepted application |

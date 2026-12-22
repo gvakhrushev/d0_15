@@ -2456,6 +2456,416 @@
           "sha256": "6960ee08834f6835e60799f098ee8ed08ba05ac64ad195312c0c8361bdfa7620"
         }
       }
+    },
+    {
+      "id": "same-clock-to-native-sector",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "native_sector",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Admission. Из сверки a следует (Ск43ц). Обратная конструкция выше совмещает две таблицы до подачи. Их назначения для разных вопросов управляются самим адресом и дают одну программу, включая неверные и пустые имена. Допуск проверяет старые ответы без обращения к уравнениям поля."
+          }
+        },
+        "work": {
+          "obligation": "constitutive"
+        },
+        "law": {
+          "evidence": {
+            "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "0a0ca6632090fa30433c9c55eeda7a83b96c9eac8bb57d0c8f547e79a5b2ca42"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "**Независимые входы.** На выбранном старом имени проверяющий может остановиться после V. На общей подготовке он не измеряет имя по дороге. Это разные повторения на одном соединении. Обязательная копия пути разделила бы общие исходы e и сделала проверку начал невозможной. Номер вопроса, подписанные данные, оба входа, настройки и отказы доступны для повторения. Управляющие значения подставляются на обоих концах по §7.7ж. При тех же исходных данных (Ск86я.3–4) и (Ск28–31) исключают и совместное изменение оплат. Замена концов при неизменных коэффициентах (Ск11) не даёт реакции. Проверка начала, её остановка и обращение V исполнимы и при неверном шаге."
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
+    },
+    {
+      "id": "same-clock-to-contrast-refinement-transfer",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "contrast_refinement_transfer",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Admission. Из сверки a следует (Ск43ц). Обратная конструкция выше совмещает две таблицы до подачи. Их назначения для разных вопросов управляются самим адресом и дают одну программу, включая неверные и пустые имена. Допуск проверяет старые ответы без обращения к уравнениям поля."
+          }
+        },
+        "work": {
+          "obligation": "constitutive"
+        },
+        "law": {
+          "evidence": {
+            "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "0a0ca6632090fa30433c9c55eeda7a83b96c9eac8bb57d0c8f547e79a5b2ca42"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "Именно $-G_\\star/2=+G/2$ сопоставляется с $-1/4$ от [оценки $-2G$ в нормальных координатах](ATORUS_NORMAL_JET_EINSTEIN_BRIDGE.md) в знаке (Ск17). При упаковке недиагональных компонент множитель два применяется один раз.\n\nРазобьём V на конечную сумму проб в малых кубах. В каждом продолжим репер до постоянного на краю единичного тора срезкой разности с его значением в центре. При малом кубе сохраняется невырожденность. Берём (7) контрольной теоремы и её приготовления §3 с $\\|\\log U\\|\\le Rh$ и всеми 24 остатками не больше $M_*h^2$. Перевод периодических данных на полшага оценок не меняет. При $\\epsilon=h^{1/3}$ ошибка $O(h^{2/3})$. Для сходящихся центров добавляется ошибка их гладких коэффициентов. Перенесена наблюдаемая вариация, равенства конечных действий не требуется."
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
+    },
+    {
+      "id": "same-clock-to-matter-source-ward",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "matter_source_ward",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77к-удержание-ограничений-при-двух-разных-связях",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Admission. Из сверки a следует (Ск43ц). Обратная конструкция выше совмещает две таблицы до подачи. Их назначения для разных вопросов управляются самим адресом и дают одну программу, включая неверные и пустые имена. Допуск проверяет старые ответы без обращения к уравнениям поля."
+          }
+        },
+        "work": {
+          "obligation": "constitutive"
+        },
+        "law": {
+          "evidence": {
+            "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "0a0ca6632090fa30433c9c55eeda7a83b96c9eac8bb57d0c8f547e79a5b2ca42"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "**Ограничения и часы.** Тождество §7.7к действует с обеими связями и прежним начальным потоком. Рабочая часть цены и усиление удвоены, поэтому все нормированные строки (Ск53–54) прежние. После исключения внутренних полей остаётся совместное нелинейное тождество $\\nabla^\\mu(G-T^\\Phi)_{\\mu\\nu}=-3\\sum_a(\\Box_g\\Phi_a)\\partial_\\nu\\Phi_a$. Скалярные уравнения проверяются по отдельности. Четыре нормальные свёртки метрических уравнений на пространственноподобном срезе остаются ограничениями. Отсутствие в них вторых чисто нормальных производных следует из старшей части тождества при нормальном ковекторе."
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
+    },
+    {
+      "id": "same-clock-to-on-shell-stationarity",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "on_shell_stationarity",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Admission. Из сверки a следует (Ск43ц). Обратная конструкция выше совмещает две таблицы до подачи. Их назначения для разных вопросов управляются самим адресом и дают одну программу, включая неверные и пустые имена. Допуск проверяет старые ответы без обращения к уравнениям поля."
+          }
+        },
+        "work": {
+          "obligation": "constitutive"
+        },
+        "law": {
+          "evidence": {
+            "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "0a0ca6632090fa30433c9c55eeda7a83b96c9eac8bb57d0c8f547e79a5b2ca42"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "Для $T^\\Phi$ из правой части (Ск17) считаем квадратуру $S_h(V)$ по e и разностям $\\ell_a$, делённым на местную $\\ell_a$. Поднимаем оба индекса, умножаем на $\\det(e)h^4$ и усредняем по копиям. Цена в определение источника не входит. По (Ск39–41) на фиксированном гладком центре\n$$\n b_h(V)=\\tfrac12\\int\\sqrt{|g|}\\,(G-T^\\Phi)^{\\mu\\nu}V_{\\mu\\nu}+O(h).\n$$\nДва минуса возникают из (Ск86я.5) и вариации по нижним компонентам g. В (Ск36) кривизна входит как $+e_a^\\mu e_b^\\nu(F_{\\mu\\nu}\\eta)^{ab}$ с обратным репером. По [сопоставлению знаков](A4D_ORIGINAL_STAR_NULL_CART_SIGN_AND_ALL_ORDER_CQ_RETYPE_2026_10_21.md) в [контрольной пробе (5,8)](A4D_NATIVE_FINITE_PROBE_COMPLETION.md) $G_\\star=-G$. Поэтому\n$$\n \\left| b_h(V)+\\tfrac12 S_h(V)-T_{h,\\epsilon}(V)\\right|\n \\le C_V\\big(h+h/\\epsilon+\\epsilon^2\\big).                        \\tag{Ск86я.6}\n$$"
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
+    },
+    {
+      "id": "same-clock-to-gauge-range",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "gauge_range",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Admission. Из сверки a следует (Ск43ц). Обратная конструкция выше совмещает две таблицы до подачи. Их назначения для разных вопросов управляются самим адресом и дают одну программу, включая неверные и пустые имена. Допуск проверяет старые ответы без обращения к уравнениям поля."
+          }
+        },
+        "work": {
+          "obligation": "constitutive"
+        },
+        "law": {
+          "evidence": {
+            "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "0a0ca6632090fa30433c9c55eeda7a83b96c9eac8bb57d0c8f547e79a5b2ca42"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Work. До (Ск40) берём все 74 вариации (Ск36) с квадратурой и средним по текущим копиям. В норме после (Ск38) проекция берёт подписанные суммы со знаком минус из цены, приращения K делит на h, старые направления переводит в нуль. Правый подъём умножает приращения связи на h и использует доступные знаки с обратной ориентацией. Для любого совместного ковектора $\\lambda$ поэтому $\\|\\lambda\\|\\le\\|R_h\\|\\|A_h^*\\lambda\\|$, а $\\inf_{A_h u=v}\\|u\\|\\le\\|R_h\\|\\|v\\|$. Это оценка на образе всех строк, до факторизации по смене рамки. Ядро проекции источника не объявляется физической калибровкой. По (Ск37–38,41а,43) с $\\|R_h\\|\\le C$ ошибка в двойственной норме после деления на $\\Xi'_k$ ограничена $C(h+h^{-2}(M^{-1}+M/T))$ плюс старый вклад."
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
+    },
+    {
+      "id": "same-clock-to-joint-nonlinear-solve",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "joint_nonlinear_solve",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Admission. Из сверки a следует (Ск43ц). Обратная конструкция выше совмещает две таблицы до подачи. Их назначения для разных вопросов управляются самим адресом и дают одну программу, включая неверные и пустые имена. Допуск проверяет старые ответы без обращения к уравнениям поля."
+          }
+        },
+        "work": {
+          "obligation": "constitutive"
+        },
+        "law": {
+          "evidence": {
+            "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "0a0ca6632090fa30433c9c55eeda7a83b96c9eac8bb57d0c8f547e79a5b2ca42"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "**Непустота на тех же ширинах.** В §7.7з точный конечный нуль был получен при $T=M^2$. Покажем его при $T=sM^2$, $s=\\sqrt n$, $n=4^j\\ge1024$. Берём (Ск44) с $f=4xy$, $|x|,|y|\\le1/64$ вместе с воротником. Поперечные координаты узлов суть центры ячеек $x=(2i+1)/(2n)$, $y=(2j'+1)/(2n)$. Разбиения уточняются вчетверо. Положения связей и воротник смещаем вместе с узлами. След поперечного гессиана нулевой, смешанная производная равна 4. На всех узлах $n^2 f$ нечётно, $n^2a$ имеет чётные компоненты, поперечный сдвиг d равен $\\pm4h^2$ по одной координате и $d_I=0$ в плоскости $uI$. Поэтому сохраняются целочисленность $M W_j,M Yz_j,T Rz_j$ в расчётах (Ск45–46), а также точные сокращения начал, мерок и первых порядков (Ск47). Проверим все изменения в округлениях."
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
+    },
+    {
+      "id": "same-clock-to-soundness",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "soundness",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Admission. Из сверки a следует (Ск43ц). Обратная конструкция выше совмещает две таблицы до подачи. Их назначения для разных вопросов управляются самим адресом и дают одну программу, включая неверные и пустые имена. Допуск проверяет старые ответы без обращения к уравнениям поля."
+          }
+        },
+        "work": {
+          "obligation": "constitutive"
+        },
+        "law": {
+          "evidence": {
+            "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "0a0ca6632090fa30433c9c55eeda7a83b96c9eac8bb57d0c8f547e79a5b2ca42"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Limits. При $n=4^j,M=n^6,T=n^{12}\\sqrt n$ на обеих сторонах всех 26 узловых и 48 связевых проб граница (Ск43ч) для полной цены есть $73728N_D n^8/T=O(\\sqrt h)$. После суммирования с весом $74N_Dh^4=O(1)$ и подъёма источник исчезает на каждой гладкой внутренней пробе. По (Ск39–40) определяются 24 разности связей и восемь сдвигов. На этой секции действует (Ск41). Остаются 24 уравнения общей связи, 16 уравнений репера и две скалярные строки (Ск17). Аффинный контроль §7.7ж.5 сохраняет ненулевую реакцию."
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
+    },
+    {
+      "id": "same-clock-to-recovery",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "recovery",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Admission. Из сверки a следует (Ск43ц). Обратная конструкция выше совмещает две таблицы до подачи. Их назначения для разных вопросов управляются самим адресом и дают одну программу, включая неверные и пустые имена. Допуск проверяет старые ответы без обращения к уравнениям поля."
+          }
+        },
+        "work": {
+          "obligation": "constitutive"
+        },
+        "law": {
+          "evidence": {
+            "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "0a0ca6632090fa30433c9c55eeda7a83b96c9eac8bb57d0c8f547e79a5b2ca42"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "Обратно, подъём и округление каждого вычислимого регулярного решения дают $O(h)$ по K и $O(h^2)$ в остальных строках. При $N_D h^4$ вдали от нуля это укладывается в (Ск43ч) начиная с достаточно мелкой сетки."
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
+    },
+    {
+      "id": "same-clock-to-physical-constraints",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "physical_constraints",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Admission. Из сверки a следует (Ск43ц). Обратная конструкция выше совмещает две таблицы до подачи. Их назначения для разных вопросов управляются самим адресом и дают одну программу, включая неверные и пустые имена. Допуск проверяет старые ответы без обращения к уравнениям поля."
+          }
+        },
+        "work": {
+          "obligation": "constitutive"
+        },
+        "law": {
+          "evidence": {
+            "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "0a0ca6632090fa30433c9c55eeda7a83b96c9eac8bb57d0c8f547e79a5b2ca42"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "При $\\xi^2\\ne0$ ядро метрической части состоит из координатных изменений $\\xi\\otimes r+r\\otimes\\xi$. При $\\xi^2=0$ необходимо и достаточно $w=0$. Карта в w имеет ранг четыре, поскольку обращение следа обратимо и свёртка произвольной симметричной формы с ненулевым вектором сюръективна. После четырёх координатных направлений остаются две тензорные и две скалярные поляризации. В (Ск41) деления на $\\xi^2$ нет. Этот подсчёт не используется как оценка нелинейного обратного оператора.\n\n**Показание часов.** В (Ск21–22) сначала зарегистрировано начальное имя, затем предъявлено доставленное на общем конце, до обратной сверки. Для вопроса о длительности берём столбец сдвига D каждой из двух доставок. Это показание второго начала в единицах первого. У слова ограниченной длины с суммарным шагом $hv$ линейные части равны $1+O(h)$, сдвиги складываются после переноса. Отсюда на обеих мерках\n$$\n D=h e(x)v+O(h^2),\\qquad h^{-2} B(D,D)=g_x(v,v)+O(h).\n$$\nНаправление будущего отмечает прежний положительный временной вход. Вдали от нулевого конуса на временеподобной передаче этой ориентации $\\sqrt{B(D,D)}=h\\sqrt{g_x(v,v)}+O(h^2)$. Это показание в покоящейся рамке смещения, в единице (Ск13б). Когда конечное имя служит начальным следующей передачи, за $O(1/h)$ таких регистраций вдоль отрезка ошибка $O(h)$ по оценке прямоугольных сумм. В (Ск44) ход $+u,+v$ даёт квадрат $2+2f$, а $+u,-v$ даёт $-2+2f$. На границе переносится предел квадратичной формы. Его нулевой конус совпадает с конусом характеристик. Утверждение касается отмеченных событий. Служебный возврат и номер уточнения не калибруют физическую секунду."
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
+    },
+    {
+      "id": "same-clock-to-positive-gr",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "positive_gr",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "* Admission. Из сверки a следует (Ск43ц). Обратная конструкция выше совмещает две таблицы до подачи. Их назначения для разных вопросов управляются самим адресом и дают одну программу, включая неверные и пустые имена. Допуск проверяет старые ответы без обращения к уравнениям поля."
+          }
+        },
+        "work": {
+          "obligation": "constitutive"
+        },
+        "law": {
+          "evidence": {
+            "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "0a0ca6632090fa30433c9c55eeda7a83b96c9eac8bb57d0c8f547e79a5b2ca42"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "3183e70ae44b3585a00d596ddcbc5062f559f2f6",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "6d841e5797b2be121a4f921c7d39f64c8450c9102c897007d6094cac29b12f01",
+            "excerpt": "В детерминанте остаются все рождения (Ск33) с прежними кратностями. На рабочих участках в (Ск86э.3) имеем $K_\\alpha=I$, $J_\\alpha=j(1)$. Каждый V даёт все адреса $\\beta$ ровно один раз, даже при смене предъявителя первой W. Отсюда с 33 копиями, $\\Gamma_r$ из (Ск35) и постоянной частью детерминанта $J'_{0,\\le k}$\n$$\n \\begin{aligned}\n \\mathcal B'_{\\le k}\n &=H'_{\\le k}+J'_{0,\\le k}\n  -2\\sum_{r\\le k}\\Gamma_r\\sum_{\\alpha=1}^{P_{<r}}\\widehat{\\mathcal W}_{r,\\alpha},\n &\\Xi'_k&=2P_{<k}\\Gamma_k>0,\\\\\n |\\Delta\\mathcal B'_{k,\\alpha}|&=2m_c j(1)(2l-4)|\\Delta K_*|,\n &\\frac{|\\Delta\\mathcal B'_{k,\\alpha}|}{2\\Gamma_k h^4/M}\n &=\\frac{|\\Delta\\mathcal B_{k,\\alpha}|}{\\Gamma_k h^4/M}.\n \\end{aligned}                                                    \\tag{Ск86я.5}\n$$\nВо второй строке меняется одно показание на одной текущей копии со всеми употреблениями. При сравнении целых часов делим на $\\Xi'_k$. Удвоение не вносит ни новой единицы, ни тепловой погрешности."
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
     }
   ],
   "attempts": [

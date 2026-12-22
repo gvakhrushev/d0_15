@@ -106,7 +106,7 @@ the local equations with two scalar fields conditional on how that record is rea
 1. **What can the second reader tell?** Did a mark rise by one without
    wrapping around? In [one proposed test](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) a wrong answer
    makes two old records indistinguishable when one new letter is withheld.
-   [The same test in Lean](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L3330-L3401) shows why
+   [The same test in Lean](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2945-L3025) shows why
    every occupied name matters.
 2. **Which field pays?** Move a charge between the two ends of a transfer.
    [Every completed transfer can agree](90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h)
@@ -125,7 +125,7 @@ optimality is an input. The original [raw response problem](02_REGISTRY/gr_assem
 has its own acceptance conditions. `GR_closed=false`.
 
 [Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
- · [Physical assumptions awaiting review](02_REGISTRY/gr_assembly/VIEW.md#proposals-awaiting-independent-review)
+ · [Accepted steps and open obligations](02_REGISTRY/gr_assembly/VIEW.md#obligations)
  · [Physical binding and field tests](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
  · [Order and field response](90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md)
  · [Six independent residuals](90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#lapse)
