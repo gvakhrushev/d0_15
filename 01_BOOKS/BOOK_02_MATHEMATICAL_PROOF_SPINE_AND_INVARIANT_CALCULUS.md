@@ -756,16 +756,16 @@ with response functional
 **Positivity.** The scalar weights are positive. Check separately that `Tr(PG⁺H_k)` is real and nonnegative for the chosen matrices. Positivity of three individual factors alone does not guarantee this.
 
 **Test.** A claimed measurement must be distinguishable at the declared resolution and reproducible in this window.
+<a name="02102-the-continuum-as-a-forced-inverse-limit-φ-ultrametric-uniqueness"></a>
+### 02.10.2 What the inverse limit of the archive represents
 
-### 02.10.2 The continuum as a forced inverse-limit: φ-ultrametric uniqueness
+At level $n$ use $M_n=(n+2)^4$ labels. Project one step by reducing modulo $M_n$. A complete record is a sequence $x_n$ with $0\le x_n<M_n$ and $x_{n+1}\bmod M_n=x_n$. To forget several steps apply **each** reduction in order. For example $81\bmod81\bmod16=0$ while $81\bmod16=1$.
 
-Consider compatible sequences of finite levels `V_k`, with the equivalences at each level preserved by projection.
+**First difference.** Give two distinct sequences distance $\varphi^{-k}$ at their first disagreement $k$, and identical sequences distance zero. Common prefixes give the strong triangle inequality. A Cauchy sequence stabilizes at every level, so the stabilized entries give its unique limit [^b02-21]. Any base greater than one gives the same topology.
 
-**First difference.** Set `d(A,B)=φ^{−k₀}` for the first level `k₀` of disagreement, and zero when all levels agree. Common prefixes give `d(A,C)≤max(d(A,B),d(B,C))`. This is an ultrametric after quotienting by agreement at all levels.
+**Two descriptions.** [The archive homeomorphism](../03_FORMALIZATION/D0/Foundation/ContinuumAsInverseLimit.lean) identifies these threads with the categorical limit `archiveLightProfinite`. The map uses the actual projections. Adjacent compatibility implies compatibility for every composite. The continuous bijection has compact domain and Hausdorff target. Every finite label occurs in a complete thread (`D0-CONTINUUM-INVLIM-001`).
 
-**Limit.** A Cauchy sequence stabilizes at each finite level. The stabilized entries are compatible and define its unique limit in the inverse system [^b02-21]. Any base greater than one gives the same convergence criterion. Uniqueness for a given sequence leaves the choice of sequence open.
-
-**Operational meaning.** A limit used to predict a finite measurement needs a test and an error bound at the relevant scale [^b02-22]. The existence of a mathematical limit by itself gives neither.
+**Operational meaning.** A measurement still needs a test and an error bound [^b02-22]. The [four-coordinate address limit](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0634-refinement-seam-as-archive-forgetting-boundary) has the same level sizes and different histories. See [§07.29](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0729-the-seam-in-one-and-four-dimensions) for the condition on responses when a record loses information.
 
 ### 02.10.3 Runtime as navigation, not search: the global potential complexity cell
 

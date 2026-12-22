@@ -40,7 +40,7 @@ Thus one fixed nonlinear metric is sampled exactly, and the matter history conve
 2. **Whole price.** On those same clocks connect the sum of Cost minus Info in [§03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176) to the heat and feedback action of §03.25. Include the work of producing memory, storage, settings, comparisons and failures. Bound any remainder at the level of the full first variation.
 3. **Equations and limits.** Justify the independent physical changes, every internal equation, the boundaries and a lift to real executions with nonzero gain and uniform error control. Keep the physical norm when comparing sources.
 
-The first item is the next missing implication. To test necessity, keep the initial preparation, task and allowed operations fixed. A cheaper implementation matters only if the future reader still gets all required answers. A minimum over implementations at fixed fields does not imply stationarity with respect to the fields.
+To test the first missing implication, fix the preparation, task and allowed operations. A cheaper implementation matters only if it answers every required future question. Use [§07.29](#0729-the-seam-in-one-and-four-dimensions) to test recovery from a reduced record. A minimum over implementations at fixed fields does not imply stationarity with respect to the fields.
 
 ### How the conditional calculation uses these inputs
 
@@ -1112,15 +1112,15 @@ $$
 Counting the two-vertex edge twice gives 864 instead of 324 (`D0-ARCHIVE-SEAM-CURVATURE-SCOPE-001`). In a pullback the other three factors contribute
 $B^\top B$ each. The diagonal ratios at the all-zero and all-one sites differ by $2^3$, ruling out any common scalar (`D0-ARCHIVE-1D-TO-4D-RG-LIFT-NOGO-001`).
 
-**Which limit?** Of 81 sites, reduction modulo 16 sends six to zero. Reducing four ternary coordinates modulo two sends sixteen. See
-`D0-ARCHIVE-OPERATOR-IDENTITY-AUDIT-001` and `D0-ARCHIVE-TWO-LIMIT-SEPARATION-001`. Even allowing arbitrary bijections with the Hodge sites, the
-[collapsed fibre on doubling](../02_REGISTRY/research/A4D_NATIVE_HODGE_ARCHIVE_METRIC_REFINEMENT.md#4-the-declared-physical-mesh-family-already-witnesses-the-obstruction)
-rules out uniform $O(1/L)$ distortion of the full point metric under archive forgetting. Slower convergence is a separate question.
+**Which limit?** The flat and product maps from 81 sites to 16 have six and sixteen points above zero. [Book 06 §06.34](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0634-refinement-seam-as-archive-forgetting-boundary) separates their complete address histories (`D0-ARCHIVE-OPERATOR-IDENTITY-AUDIT-001`, `D0-ARCHIVE-TWO-LIMIT-SEPARATION-001`). Even under arbitrary bijections with Hodge sites, a [collapsed fibre](../02_REGISTRY/research/A4D_NATIVE_HODGE_ARCHIVE_METRIC_REFINEMENT.md#4-the-declared-physical-mesh-family-already-witnesses-the-obstruction) excludes uniform $O(1/L)$ distortion of the full point metric on doubling.
 
-For the metric model see `D0-ARCHIVE-ROLE-PHASE-PRODUCT-CARRIER-001`, `D0-ARCHIVE-PHASE-EDGE-METRIC-SCALE-001`
-and `D0-ARCHIVE-4D-METRIC-LAPLACIAN-001`. The flat target in `D0-ARCHIVE-4D-CURVATURE-PERTURBATION-BRIDGE-001`
-has zero curvature by convention. `D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001` remains open.
-`D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001` limits the inference from a trace square to a conserved tensor.
+**Can the record recover the response?** Fix a nonempty class of admissible inputs at each level. Let $r_n(x)$ be the retained record and $F_n(x)$ the required response in a common metric at that level. A function of $r_n$ alone can approximate $F_n$ uniformly with vanishing error [exactly when](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L231-L251) all pairs having the same record give responses whose separation tends uniformly to zero.
+
+Indeed, an error below $\epsilon/2$ bounds the separation by $\epsilon$ by the triangle inequality. Conversely choose one representative per occupied record and use its response. This proves existence. Physical admission still requires a realizable reader. For §07.0 compare the **full** covectors after transport, with actual gain and the factor $1+\|R_h\|$ in the bound.
+
+A continuous choice of discrete records on a connected field family is constant at each level. Any pointwise limit of functions of those records alone into a Hausdorff space is constant too. This [obstruction](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L203-L226) allows discontinuous quantization or extra real data. Neither is assumed to be available.
+
+For the metric model see `D0-ARCHIVE-ROLE-PHASE-PRODUCT-CARRIER-001`, `D0-ARCHIVE-PHASE-EDGE-METRIC-SCALE-001` and `D0-ARCHIVE-4D-METRIC-LAPLACIAN-001`. The flat target in `D0-ARCHIVE-4D-CURVATURE-PERTURBATION-BRIDGE-001` has zero curvature by convention. `D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001` remains open. `D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001` limits the inference from a trace square to a conserved tensor.
 
 ## 07.30 Variation of one seam and of the total action
 

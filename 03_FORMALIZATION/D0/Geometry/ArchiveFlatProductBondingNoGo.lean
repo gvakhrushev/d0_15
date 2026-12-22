@@ -1,71 +1,115 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Basic
-import D0.Geometry.ArchiveRefinementTower
 import D0.Geometry.ArchiveLaplacianProperties
-import D0.Geometry.ArchiveRolePhaseProductCarrier
+import D0.Geometry.ArchiveRolePhaseCarrier
+
+/-!
+# D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001
+
+At equal levels both carriers have (n+2)⁴ points. A flat fibre has
+at most six elements, whereas the product over zero has sixteen.
+This survives any relabelling of either level, including the origin.
+-/
 
 namespace D0.Geometry.ArchiveFlatProductBondingNoGo
 
 open D0
-open D0.Geometry.ArchiveRolePhaseProductCarrier
 
-/-!
-# D0.Geometry.ArchiveFlatProductBondingNoGo
-
-Owner: `D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001`.
-
-Structural obstruction proving that the flat integer-mod bonding map
-`archiveProjection 0 : Fin (3^4) → Fin (2^4)` (mapping $x \mapsto x \bmod 16$)
-cannot be isomorphic via stagewise bijections to the natural coordinate-wise product
-bonding map $(\mathrm{Fin}\ 3)^4 \to (\mathrm{Fin}\ 2)^4$.
-
-## Explicit Witness at $n = 0$:
-1. The flat bonding fiber over 0 in `Fin 81 → Fin 16` has size 6:
-   $$\{0, 16, 32, 48, 64, 80\}.$$
-2. The coordinate-wise product bonding fiber over $(0,0,0,0)$ in $(\mathrm{Fin}\ 3)^4 \to (\mathrm{Fin}\ 2)^4$
-   has size $2^4 = 16$:
-   each cyclic coordinate has 2 preimages of 0 (namely 0 and 2 in `Fin 3`).
-3. Since $6 \ne 16$, the two inverse-system bonding structures have strictly different
-   fiber cardinalities and cannot be conjugated by levelwise bijections.
--/
-
-/-- Flat bonding fiber over 0 for $n = 0$: indices in `Fin 81` whose value mod 16 is 0. -/
 def flatZeroFiber : Finset (ArchivePoints 1) :=
-  (Finset.univ : Finset (ArchivePoints 1)).filter (fun x => archiveProjection 0 x = zeroArchivePoint 0)
+  Finset.univ.filter fun x => archiveProjection 0 x = zeroArchivePoint 0
 
-/-- The size of the flat zero-fiber in `Fin 81 → Fin 16` is exactly 6. -/
-theorem card_flat_zero_fiber : flatZeroFiber.card = 6 := by
-  native_decide
+theorem card_flat_zero_fiber : flatZeroFiber.card = 6 := by decide
 
-/-- Coordinate-wise 1D cyclic projection fiber over 0 in `Fin 3 → Fin 2` (values mod 2 = 0). -/
 def cycleZeroFiber1D : Finset (archivePhaseIndex 1) :=
-  (Finset.univ : Finset (Fin 3)).filter (fun x => (x.val % 2) = 0)
+  Finset.univ.filter fun x => (archiveRGPhaseProjection 0 x).val = 0
 
-/-- In 1D `Fin 3 → Fin 2`, the preimages of 0 are 0 and 2 (size 2). -/
-theorem card_cycle_zero_fiber_1D : cycleZeroFiber1D.card = 2 := by
-  native_decide
+theorem card_cycle_zero_fiber_1D : cycleZeroFiber1D.card = 2 := by decide
 
-/-- Fourfold coordinate-wise product fiber cardinality over the zero configuration is $2^4 = 16$. -/
-def productZeroFiberCard : ℕ := 2^4
+/-- In a fixed residue class the integer quotient separates the inputs. -/
+theorem flat_fiber_bound (n : ℕ) (y : ArchivePoints n) :
+    Fintype.card {x // archiveProjection n x = y} ≤ 6 := by
+  let m := (archiveTower n).modes
+  have hm : 0 < m := by
+    change 0 < (n + 2) ^ 4
+    positivity
+  have hu : (archiveTower (n+1)).modes ≤ 6 * m := by
+    change (n + 3) ^ 4 ≤ 6 * (n + 2) ^ 4
+    calc
+      _ ≤ (n + 3) ^ 4 + (5*n^4 + 36*n^3 + 90*n^2 + 84*n + 15) := Nat.le_add_right _ _
+      _ = _ := by ring
+  let index : {x // archiveProjection n x = y} → Fin 6 :=
+    fun x => ⟨x.val.val / m, (Nat.div_lt_iff_lt_mul hm).mpr (x.val.isLt.trans_le hu)⟩
+  have hi : Function.Injective index := by
+    intro a b he
+    have hq : a.val.val / m = b.val.val / m := congrArg Fin.val he
+    have hr : a.val.val % m = b.val.val % m :=
+      congrArg Fin.val (a.property.trans b.property.symm)
+    apply Subtype.ext
+    apply Fin.ext
+    exact (Nat.mod_add_div a.val.val m).symm.trans
+      ((congrArg₂ (· + ·) hr (congrArg (m * ·) hq)).trans (Nat.mod_add_div b.val.val m))
+  simpa using Fintype.card_le_of_injective index hi
 
-theorem product_zero_fiber_card_eq_sixteen : productZeroFiberCard = 16 := by
+def origin (n : ℕ) : ArchiveRolePhasePoint n :=
+  fun _ => ⟨0, by unfold archiveFibers; omega⟩
+
+abbrev ProductZeroFiber (n : ℕ) :=
+  {x // archiveRolePhaseProjection n x = origin n}
+
+/-- Independently choose the old zero or the added point on each role. -/
+def productZeroChoices (n : ℕ) : (Role → Bool) ≃ ProductZeroFiber n where
+  toFun b := ⟨fun r => if b r then ⟨n + 2, by unfold archiveFibers; omega⟩
+      else ⟨0, by unfold archiveFibers; omega⟩, by
+    funext r
+    apply Fin.ext
+    simp [archiveRolePhaseProjection, archiveRGPhaseProjection, archiveFibers, origin]
+    split <;> simp⟩
+  invFun x r := decide ((x.val r).val = n + 2)
+  left_inv b := by
+    funext r
+    cases h : b r <;> simp [h]
+  right_inv x := by
+    apply Subtype.ext
+    funext r
+    apply Fin.ext
+    have hl : (x.val r).val < n + 3 := (x.val r).isLt
+    have hz : (x.val r).val % (n + 2) = 0 := congrArg Fin.val (congrFun x.property r)
+    dsimp
+    split
+    · simp_all
+    · have hlt : (x.val r).val < n + 2 := by simp_all; omega
+      rw [Nat.mod_eq_of_lt hlt] at hz
+      exact hz.symm
+
+theorem product_fiber_count (n : ℕ) : Fintype.card (ProductZeroFiber n) = 16 := by
+  rw [← Fintype.card_congr (productZeroChoices n), Fintype.card_fun, card_role]
   decide
 
-/-- Strict fiber cardinality mismatch: $6 \ne 16$. -/
+def productZeroFiberCard := Fintype.card (ProductZeroFiber 0)
+
+theorem product_zero_fiber_card_eq_sixteen : productZeroFiberCard = 16 :=
+  product_fiber_count 0
+
 theorem flat_ne_product_fiber_card : flatZeroFiber.card ≠ productZeroFiberCard := by
   rw [card_flat_zero_fiber, product_zero_fiber_card_eq_sixteen]
   decide
 
-/-- **D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001 (Owner)**:
-The flat record bonding map `archiveProjection` cannot be identified with or conjugated to
-the canonical 4D role-coordinate product bonding map:
-their fiber cardinalities over the base zero-state strictly disagree ($6 \ne 16$).
-The record inverse-limit object `archiveLightProfinite` and the geometric 4D role-product
-continuum are distinct inverse-limit structures that must not be identified. -/
 theorem archive_flat_product_bonding_nogo_owner :
-    (flatZeroFiber.card = 6) ∧
-    (productZeroFiberCard = 16) ∧
-    (flatZeroFiber.card ≠ productZeroFiberCard) :=
+    flatZeroFiber.card = 6 ∧ productZeroFiberCard = 16 ∧
+    flatZeroFiber.card ≠ productZeroFiberCard :=
   ⟨card_flat_zero_fiber, product_zero_fiber_card_eq_sixteen, flat_ne_product_fiber_card⟩
+
+/-- Even a noninjective coarse relabelling cannot make a fine injection commute. -/
+theorem no_stagewise_injection (n : ℕ)
+    (fine : ArchiveRolePhasePoint (n+1) → ArchivePoints (n+1))
+    (coarse : ArchiveRolePhasePoint n → ArchivePoints n)
+    (hf : Function.Injective fine) :
+    ¬ ∀ x, archiveProjection n (fine x) = coarse (archiveRolePhaseProjection n x) := by
+  intro h
+  let f : ProductZeroFiber n → {x // archiveProjection n x = coarse (origin n)} :=
+    fun x => ⟨fine x.val, by rw [h, x.property]⟩
+  have hi : Function.Injective f :=
+    fun _ _ e => Subtype.ext (hf (congrArg Subtype.val e))
+  have hu := (Fintype.card_le_of_injective f hi).trans (flat_fiber_bound n (coarse (origin n)))
+  rw [product_fiber_count] at hu
+  exact absurd hu (by decide)
 
 end D0.Geometry.ArchiveFlatProductBondingNoGo

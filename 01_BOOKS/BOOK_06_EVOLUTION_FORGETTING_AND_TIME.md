@@ -1157,18 +1157,18 @@ By polarization $B^\top L_{N+1}B=L_N$. This equality compares quadratic forms. T
 
 ## 06.34 Refinement seam as archive forgetting boundary
 
-For $N\ge3$, only rows zero and $N$ of $C_N=L_{N+1}B-BL_N$ survive. They give $x_{N-1}-x_0$ and $x_1-x_0$. For the simple graph at $N=2$, the energy
-doubles and just the middle row survives, giving $x_1-x_0$. See `vp_archive_seam_curvature_action.py` and §07.29. Every constant input is in the kernel.
+**Which projection?** Write $L=n+2$. The flat map reduces modulo $L^4$. Each fibre has at most six points since $(L+1)^4\le6L^4$. Coordinate reduction modulo $L$ on four roles sends all $2^4$ choices of $0,L$ to zero. [No injection](../03_FORMALIZATION/D0/Geometry/ArchiveFlatProductBondingNoGo.lean) of the fine product into the flat level commutes with these projections, even with arbitrary coarse labels (`D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001`).
+
+**Complete histories.** A positive coordinate has only one lift. Each of the four coordinates eventually stays fixed, so there are only countably many compatible addresses. For the flat record start at $n=2$, put $j=(n+2)^2+1$ and keep the label $x$ until $j$. At $j+1$ choose $x$ or $x+(j+2)^4$. Both fit because $(j+3)^4-(j+2)^4\ge(n+2)^4$. Each projects back to $x$. Restart at $n=j+1$. Reading the upper or lower choice recovers every bit. Thus flat histories are [uncountable](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean). The [original proof](../02_REGISTRY/research/A4D_NATIVE_ARCHIVE_RECORD_BRIDGE.md#2-explicit-quotient-and-section-of-the-actual-archive-tower) separates site addresses from fields on sites.
 
 ### What survives repeated refinement?
 
-On a cycle of length $L$, copy the first vertex at the end ($B_0$) and append a zero edge ($B_1$). The oriented difference satisfies $\partial_{L+1} B_0=B_1\partial_L$. At $L=2$ it
-counts both orientations (`D0-ARCHIVE-1D-COCHAIN-REFINEMENT-001`). In a sector $S$ with $k$ occupied roles, use $B_1$ on those roles and $B_0$ on the others. Write the product as $B_S$.
+For $N\ge3$ the only nonzero rows of $C_N=L_{N+1}B-BL_N$ are zero and $N$, giving $x_{N-1}-x_0$ and $x_1-x_0$. At $N=2$ the simple graph energy doubles and only the middle row survives, giving $x_1-x_0$. Constants lie in the kernel (`vp_archive_seam_curvature_action.py` and §07.29).
 
-The differential in §06.spectral includes $L$. Each creation increases $k$ by one. With $c=(L+1)/L$, the identity $(L+1)c^k=Lc^{k+1}$ gives
+On a cycle of length $L$, copy the first vertex at the end ($B_0$) and append a zero edge ($B_1$). The oriented difference satisfies $\partial_{L+1} B_0=B_1\partial_L$. At $L=2$ it counts both orientations (`D0-ARCHIVE-1D-COCHAIN-REFINEMENT-001`). In a sector $S$ with $k$ occupied roles, write $B_S$ for the product of $B_1$ on those roles and $B_0$ elsewhere. The differential in §06.spectral includes $L$. Each creation raises $k$ by one. With $c=(L+1)/L$ the identity $(L+1)c^k=Lc^{k+1}$ gives
 
 $$
-\widehat B_S=c^k B_S,\qquad d_{L+1}\widehat B=\widehat B d_L .
+\widehat B_S=c^k B_S,\qquad d_{L+1}\widehat B=\widehat B d_L.
 $$
 
 [Lean](../03_FORMALIZATION/D0/Geometry/ArchiveCochainRefinement.lean) proves the identity on all sixteen sectors and their compositions (`D0-ARCHIVE-GRADED-REFINEMENT-CHAIN-MAP-001`). Yet a constant unit one-form transported from $L$ to $2L$ has value two on the old edges
