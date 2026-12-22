@@ -1,4 +1,4 @@
-"""Finite checks for §§29–86, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–87, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3109,6 +3109,7 @@ def paid_orientations(traces, add, mul, scale, zero, one, p):
     one_late_bit(traces, add, mul, scale, zero, one, powers)
     exact_alphabet(add, mul, scale, zero, one, a, p, solutions, B)
     scene_old_bits(traces, add, mul, scale, zero, one, a, p)
+    retained_book_event(traces, add, mul, scale, zero, one, p, solutions)
 
 
 def one_late_bit(traces, add, mul, scale, zero, one, powers):
@@ -3342,6 +3343,56 @@ def scene_old_bits(traces, add, mul, scale, zero, one, a, p):
     assert probes(traces[0], "reverse") == (True, True, True)
 
 
+def retained_book_event(traces, add, mul, scale, zero, one, p, solutions):
+    # §87. One fixed wiring of the old five-letter record. The projectors
+    # for BOTH questions commute with the relative change of the paid pair.
+    from fractions import Fraction as Q
+    power = [one]
+    for _ in range(10):
+        power.append(mul(power[-1], p))
+    prior, answer = {}, {}
+    for letters in product("AB", repeat=5):
+        word = "".join(letters)
+        i = int("".join("01"[word[r] == "B"] for r in (0, 3, 2, 4, 1)), 2)
+        prior[i] = power[5+word.count("B")]
+        answer[i] = (word.startswith(("AAAA", "ABA", "BAA", "BB")),
+                     word.startswith(("AAAA", "BAA")))
+    assert len(prior) == 32 and add(*prior.values()) == one
+    assert [add(*(prior[i] for i in prior if answer[i][t])) for t in (0, 1)] == [
+        scale(4, power[4]), scale(2, power[4])]
+    assert add(*(prior[i] for i in prior if i % 8 == 1)) == power[4]
+    assert {answer[i] for i in prior if i % 8 == 1} == {(True, False)}
+    assert all(any(answer[i] != answer[i ^ bit] for i in prior) for bit in (16, 8))
+
+    # A common exact reader for an old partition exists iff two columns
+    # with different answers are orthogonal even across implementations.
+    A, B = (solutions[(r,)*4] for r in (0, 1))
+    for i, j in product(BITS, repeat=2):
+        assert add(*(mul(A[r][i], B[r][j]) for r in BITS)) != zero
+    def blind(label):
+        return {s for s in range(8) if len({label(s+8*i) for i in BITS}) == 1}
+    assert blind(answer.__getitem__) == {1, 3, 4, 6}
+    assert not blind(lambda i: i >> 4)
+
+    target = scale(3, power[4])
+    for reverse in (False, True):
+        weighted = uniform = zero
+        for t, layer in enumerate(traces[:2]):
+            scores = [zero]*32
+            for (i, j), (k, c, x, y) in layer.items():
+                assert i % 8 == j % 8
+                if reverse and t == 0 and i % 8 == 1:
+                    assert answer[i] == answer[j]
+                    c += 3-k
+                h = 2*c-x-y
+                assert 1 <= h <= 4
+                scores[i] = add(scores[i], mul(power[h], power[4-k]))
+            uniform = add(uniform, scale(Q(1, 64), add(*scores)))
+            weighted = add(weighted, scale(Q(1, 2), add(*(mul(prior[i], scores[i]) for i in prior))))
+        assert weighted == (add(target, scale(Q(1, 2), power[8])) if reverse else target)
+        assert uniform == (add(target, scale(Q(1, 16), power[4])) if reverse else target)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -3403,6 +3454,7 @@ if __name__ == "__main__":
     print("Exact G X CX: the reversed orientation would implement a deterministic relative minus")
     print("Old medium bit: common reader error d*p^6/8, tagged readers can agree on every old bit")
     print("G12: old bit in two codes detects raw gain at different degrees, but not a unitary reversal")
+    print("Book I: both recorded answers unchanged, score rises by p^8/2 (source) or p^4/16 (uniform)")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
