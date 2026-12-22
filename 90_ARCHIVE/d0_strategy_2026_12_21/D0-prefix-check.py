@@ -1,4 +1,4 @@
-"""Finite checks for §§29–73, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–80, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2463,11 +2463,11 @@ def compare_pairings(layer, add, mul, scale, zero, one, p):
 
 def next_zero(traces, offsets, add, mul, scale, zero, one, p):
     glued_start(traces[0], traces[1])
-    a = (0, 1, 0, 0)
-    powers = [one]
+    a, powers = (0, 1, 0, 0), [one]
     for _ in range(12):
         powers.append(mul(a, powers[-1]))
-
+    return_paths(traces, add, mul, scale, zero, one, p)
+    local_fractions(traces, add, mul, scale, one, p)
     def active(x, y, r):
         # First cut: f=0 is physical bit 1. Raw ratio p^r, clear denominators.
         u = powers[x+2*max(0, -r)]
@@ -2571,7 +2571,7 @@ def source_increments(owner, coef, ring):
         owner["literal_clock"](coef)
     finally:
         sys.setprofile(previous)
-    assert len(layers) == 72
+    alternating_price(layers, coef)
     add, mul, scale, zero, one, _, p = ring
     for trial in (layers[:36], layers[36:]):
         assert sum(len(t) for t in trial) == 3072
@@ -2579,6 +2579,460 @@ def source_increments(owner, coef, ring):
         four_bills(trial, [0]*36)
         next_zero(trial, [0]*36, add, mul, scale, zero, one, p)
     print("Both #334 clocks: first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
+
+
+def return_paths(traces, add, mul, scale, zero, one, p):
+    five_returns(traces, add, mul, scale, zero, one, p)
+    first, second = traces[:2]
+    a = (0, 1, 0, 0)
+    power = [one]
+    for _ in range(14):
+        power.append(mul(a, power[-1]))
+    assert power[2] == p and add(power[12], scale(4, power[6])) == one
+    choices = {(2, 3, 3), (2, 2, 5), (3, 2, 2), (3, 1, 4), (5, 0, 6)}
+    for u, v, w in choices:
+        assert scale(2, p) == add(scale(2, power[2*u]), power[2*v], power[2*w])
+    assert [(x, y) for x, y in product(choices, repeat=2)
+            if sum(u+4-v-w for u, v, w in (x, y)) == 0] == [((2, 3, 3),)*2]
+
+    def paths(i, mid, out, change):
+        # Sum only AFTER the two invoices have been joined through j.
+        signs, terms, exps = [], [], []
+        for j in (mid, mid+16):
+            k, c, left, cut = first[i, j]
+            l, b, same, right = second[j, out]
+            fee = 1+(j >> 4) if change and out < 16 and not mid & 8 else 0
+            h = 2*(c+b+fee-left-cut-right)+left+right
+            assert cut == same and h == k+l+2*fee and c > 0 and b+fee > 0
+            sign = (-1)**(bin(i & (i ^ j)).count("1")+int(bool(j & 16) and out < 16))
+            signs.append(sign)
+            terms.append(scale(sign, power[h]))
+            exps.append(h)
+        assert (signs[0] == signs[1]) == bool((i ^ out) & 16)
+        return add(*terms), exps
+
+    for work in range(16):
+        for mid in (work, work ^ 8):
+            defect = 0
+            for start in (0, 16):
+                i, out = work+start, (mid ^ 8)+start
+                diag, d = paths(i, mid, out, False)
+                cross, c = paths(i, mid, out ^ 16, False)
+                base = d[start >> 4]
+                u, v, w = sum(d)-2*base+2, min(c)-base+5, max(c)-base+5
+                assert (u, v, w) == (4, 6, 6)  # twice the exponents
+                defect += sum(d)-sum(c)
+                mass = add(mul(diag, diag), mul(cross, cross))
+                assert mass != zero and mul(diag, diag) == mul(power[12], mass)
+                alt, e = paths(i, mid, out, True)
+                other, _ = paths(i, mid, out ^ 16, True)
+                assert alt == diag
+                if start == 0:
+                    assert other == cross and e[1]-e[0] == (2 if mid & 8 else 4)
+                else:
+                    assert scale(1 if mid & 8 else 2, other) == cross
+            assert defect == 0
+
+
+def local_fractions(traces, add, mul, scale, one, p):
+    powers = [one]
+    for _ in range(5):
+        powers.append(mul(powers[-1], p))
+    shifted_clock(traces, add, mul, scale, one, p)
+    def balanced(w):
+        a, b, c, d = w
+        return mul(p, add(a, b)) == add(c, d) and mul(p, add(a, c)) == add(b, d)
+
+    # A tied cross term passes both fractions once the one-bit parity is dropped.
+    assert balanced((one, one, one, powers[3]))
+    assert powers[3] != one
+    first, second = traces[:2]
+    shifts = [1, -1, 0, 0]
+    mid = (0, 8, 16, 24)
+    gauge = dict(zip(mid, shifts))
+    assert sum(gauge.get(j, 0) for i, j in first) == sum(gauge.get(j, 0) for j, k in second) == 0
+    assert all(c+gauge.get(j, 0) > 0 for (i, j), (_, c, _, _) in first.items())
+    assert all(c-gauge.get(j, 0) > 0 for (j, k), (_, c, _, _) in second.items())
+    changed = [first[0, j][0]+2*gauge[j] for j in mid]
+    assert changed[0]+changed[3]-changed[1]-changed[2] == 4
+    assert not balanced([powers[k] for k in changed])
+    for i in range(32):
+        cuts = [i, i ^ 8, i ^ 16, i ^ 24]
+        start, end = [], []
+        for j in cuts:
+            k, c, x, y = first[i, j]
+            outputs = (j ^ 8, j ^ 24)
+            pair = []
+            for h in outputs:
+                l, b, same, z = second[j, h]
+                d = gauge.get(j, 0)
+                assert y == same and 2*((c+d)+(b-d)-y)-x-z == k+l
+                pair.append(powers[l])
+            assert mul(p, pair[0]) == pair[1]
+            start.append(powers[k])
+            end.append(mul(powers[k], add(*pair)))
+        assert start == end == [powers[k] for k in (2, 3, 3, 4)]
+        assert balanced(start) and balanced(end)
+        for j in cuts[:2]:
+            # HH, FF, HF and FH are in the medium, at a fixed work outcome.
+            h = j ^ 8
+            paths = [first[i, m][0]+second[m, n][0]
+                     for m, n in ((j, h), (j ^ 16, h), (j, h ^ 16), (j ^ 16, h ^ 16))]
+            assert [x-paths[0] for x in paths] == [0, 2, 1, 1]
+
+
+def shifted_clock(traces, add, mul, scale, one, p):
+    # A charge on the medium alone. G occupies that same site at every tick.
+    length = len(traces)
+    bills = [0, 0]
+    counts = [0, 0]
+    cols = 32*length
+    total = [scale(0, one)]*2
+    powers = [add(one, p), one]
+    for _ in range(6):
+        powers.append(mul(p, powers[-1]))
+    assert length % 2 == 0
+    for t, layer in enumerate(traces):
+        m = (-1)**t
+        masses = [scale(0, one)]*32
+        degree = Counter()
+        for (i, j), (k, c, x, y) in layer.items():
+            r = (i >> 4) ^ (t % 2)
+            h = 1+((i ^ j) >> 4)
+            s = (r+h) % 2
+            n = (h+s-r)//2
+            H = 1+r+m
+            assert n >= 0 and r+2*n == h+s and H >= 0 and n+H >= 1
+            assert 2*(n+H)-(1+r)-(1+s) == h+2*m
+            assert 3 <= c <= 5 and c+m >= 1 and 2*(c+m)-x-y == k+2*m
+            masses[i] = add(masses[i], powers[k+2*m+1])
+            degree[i] += 1
+            bills[0] += c
+            bills[1] += c+m
+        assert all(degree[i] in (2, 4) for i in range(32))
+        assert all(v == (powers[3] if m > 0 else add(scale(2, one), p)) for v in masses)
+        counts[t % 2] += len(layer)
+        total[t % 2] = add(total[t % 2], *masses)
+        # All paths, including the pair across the seam.
+        assert m + (-1)**((t+1) % length) == 0
+    assert add(*total) == scale(3*cols//2, one)
+    assert total[0] == mul(powers[5], total[1]) and total[0] != total[1]
+    if length == 36:
+        assert bills == [11136, 11136] and counts == [1536, 1536]
+    else:
+        assert length == 76 and bills == [25536, 25664] and counts == [3520, 3392]
+    scene_fractions(total, cols, add, mul, scale, one, p)
+    assert traces[2] == traces[3]
+
+
+def alternating_price(layers, original):
+    # Diagonalize the shift by two stages. Compare full traces by winding
+    # number so the tiny difference of two jobs is never formed as A - A.
+    import math
+    import numpy as np
+    p = (math.sqrt(5.)-1)/2
+    beta, z, L = 2*p*p, 2.**-20, 36
+    assert len(layers) == 2*L
+    size = 32
+    columns = []
+    for trial in (layers[:L], layers[L:]):
+        Y = np.eye(size)
+        for layer in trial:
+            U = np.zeros_like(Y)
+            mask = 31 if len(layer) == 128 else 16
+            for (i, j), (k, c, x, y) in layer.items():
+                sign = (-1)**bin(i & (i ^ j) & mask).count("1")
+                U[j, i] = sign*p**((2*c-x-y)/2)
+            Y = np.einsum("ij,jk->ik", U, Y)
+        np.testing.assert_allclose(np.einsum("ki,kj->ij", Y, Y), np.eye(size), atol=1.e-13, rtol=0)
+        columns.append(Y)
+
+    def spectrum(shift):
+        # Coefficients of f(2+shift-r), with the full 33 spatial modes.
+        m = np.array([9., 11., 13.])
+        c = 1/(35-m)
+        x = np.sqrt(m*c)
+        B = np.outer(x, x)-np.diag(x*x)
+        N = 72
+        val = np.zeros((N+1, 3, 3))
+        val[0] = np.eye(3)
+        total = val.copy()
+        for j in range(1, 2*N+1):
+            nxt = np.einsum("ij,bjk->bik", B-shift*np.diag(c), val)
+            nxt[1:] += c[None, :, None]*val[:-1]
+            val = (beta/j)*nxt
+            total += val
+        coeff = math.exp(-beta)*np.trace(total, axis1=1, axis2=2)
+        rest = (m-1)*np.exp(-beta*(1+shift*c))
+        for n in range(N+1):
+            coeff[n] += rest.sum()
+            rest *= beta*c/(n+1)
+        assert min(coeff) > 0
+        # (d + z + z^-1)^n. Average the two eigenvalues of each cell.
+        d = 2 if shift == 0 else 17/4
+        v = np.zeros(N+1)
+        v[N//2] = 1
+        out = np.zeros_like(v)
+        for q in coeff[::2]:
+            out += q*v
+            v = d*v+np.roll(v, 1)+np.roll(v, -1)
+        return out[N//2:]
+
+    base, alt = spectrum(0), spectrum(0.5)
+    np.testing.assert_allclose(base[:19], original[:37:2], atol=0, rtol=5.e-13)
+    def values(coeff, change):
+        b = z*p*p
+        if change:
+            fb = -16*L/2*math.log1p(-3*b+b*b)
+        else:
+            fb = -16*L*math.log1p(-b)
+        Z = (359+2*coeff[0])*L*size
+        diff = 0.
+        for n in (1, 2):
+            x, y = [(np.trace(M) if n == 1 else np.einsum('ij,ji', M, M)) for M in columns]
+            v = 4*L*coeff[n*L//2]
+            diff += v*(y-x)
+            Z += v*x
+        return math.log(Z)/beta, fb, math.log1p(diff/Z)/beta
+    h, j, v = values(base, False)
+    H, J, V = values(alt, True)
+    assert 0.00155 < h-H < 0.00156 and -0.000105 < j-J < -0.000104
+    assert 0.00145 < h-H+j-J < 0.00146
+    assert 7.615e-97 < v < 7.616e-97 and 7.493e-97 < V < 7.494e-97
+    assert 0.98404 < V/v < 0.98406
+    print("36 clock, standard minus alternating, heat and feedback:", h-H, j-J)
+    print("Two settings, original vs alternating:", v, V, V/v)
+
+
+def scene_fractions(total, cols, add, mul, scale, one, p):
+    from fractions import Fraction as Q
+    part = [b for b, n in enumerate((9, 11, 13)) for _ in range(n)]
+    degree = [sum(x != y for y in part) for x in part]
+    assert sum(degree) == 2*359
+    c = [Q(1, d+2) for d in degree]
+    C = sum(c)
+    spatial = sum(d*k for d, k in zip(degree, c))
+    assert C == Q(4789, 3432) and spatial == 33-2*C
+
+    # Reuse the raw column sums of the two old phase classes. No unitary
+    # simplification of d*d is made. All entries lie in Q[p].
+    even, odd = (scale(Q(2, cols), v) for v in total)
+    zero = scale(0, one)
+    def sub(x, y):
+        return add(x, scale(-1, y))
+
+    def check(x, y, equal):
+        tab = [[add(one, scale(k, sub(g, one))) for g in (x, y)] for k in c]
+        rows = [add(*r) for r in tab]
+        sums = [add(*r) for r in zip(*tab)]
+        Z = add(*rows)
+        time = scale(C, add(one, one, x, y))
+        assert Z == add(scale(2*spatial, one), time)
+        det = sub(mul(tab[0][0], tab[-1][1]), mul(tab[0][1], tab[-1][0]))
+        assert det == scale(c[0]-c[-1], sub(x, y))
+        # Book 00 defect, numerator with common denominator Z^4.
+        joint, mixed, K, defect = zero, zero, zero, zero
+        for r, row in zip(rows, tab):
+            for s, z in zip(sums, row):
+                b, w = mul(r, s), mul(Z, z)
+                joint = add(joint, mul(w, w))
+                mixed = add(mixed, mul(w, b))
+                K = add(K, mul(b, b))
+                defect = add(defect, mul(sub(w, b), sub(w, b)))
+        assert defect == add(joint, scale(-2, mixed), K)
+        assert (defect == zero) == (det == zero) == equal
+        return time, Z
+
+    time, Z = check(one, one, True)
+    assert time == scale(Q(4789, 56628), Z)
+    time, Z = check(even, odd, False)
+    assert time == scale(Q(23945, 231301), Z)
+    assert Q(23945, 231301) > Q(4789, 56628)
+    time, Z = check(mul(p, p), mul(p, p), True)
+    assert time != scale(Q(4789, 56628), Z)
+    # A one-unit offset displacement with non-increased gross cost
+    # is separated from the baseline by the integer bound in §76.
+    rise = C*spatial/(10*cols*33*(33+C/(10*cols)))
+    assert rise > (Q(336, 10**8) if cols == 1152 else Q(159, 10**8))
+
+
+def five_returns(traces, add, mul, scale, zero, one, p):
+    one_comparison(traces, add, mul, scale, zero, one, p)
+    # No intermediate measurement. Read the known suffix on fresh runs.
+    from itertools import combinations, permutations
+
+    def det(rows):
+        terms = []
+        for s in permutations(range(4)):
+            value = one
+            for row, i in zip(rows, s):
+                value = mul(value, row[i])
+            neg = sum(i > j for i, j in combinations(s, 2))
+            terms.append(scale((-1)**neg, value))
+        return add(*terms)
+
+    cuts = (3, 23, 26, 32) if len(traces) == 36 else (3, 55, 58, 61)
+    assert all(i % 8 == j % 8 for layer in traces[:2] for i, j in layer)
+    a = (0, 1, 0, 0)
+    powers = [one, a, p, mul(p, a), mul(p, p)]
+    starts = []
+    state = [one]+[zero]*31
+    for lap in range(5):
+        starts.append(state)
+        parent = list(range(32))
+        def root(i):
+            while parent[i] != i:
+                i = parent[i]
+            return i
+
+        probes = set()
+        for t, layer in enumerate(traces, 1):
+            rows = [[] for _ in range(32)]
+            mask = 31 if len(layer) == 128 else 16
+            for (i, j), (k, c, x, y) in layer.items():
+                if state[i] == zero:
+                    continue
+                assert 2*c-x-y == k
+                sign = (-1)**bin(i & (i ^ j) & mask).count("1")
+                rows[j].append((i, scale(sign, mul(powers[k], state[i]))))
+            state = [add(*(b for _, b in row)) if row else zero for row in rows]
+            if t == 1 and lap == 3:
+                assert zero not in state
+            if t == 2:
+                live = [j for j, b in enumerate(state) if b != zero]
+                labels = list(range(32))
+            if t <= 2 or t > cuts[-1]:
+                continue
+
+            # A label is the unknown sign relative to the target at cut 2.
+            # Merge only if equality of a measured squared modulus forces it.
+            after = [None]*32
+            for j, row in enumerate(rows):
+                sums = {}
+                for i, x in row:
+                    r = root(labels[i])
+                    sums[r] = add(sums.get(r, zero), x)
+                groups = [r for r in sums if sums[r] != zero]
+                if not groups:
+                    assert state[j] == zero
+                    continue
+                if len(groups) > 1:
+                    assert t in cuts
+                    probes.add((t, j))
+                    for n in range(1, len(groups)):
+                        for subset in combinations(groups, n):
+                            assert add(*(sums[r] for r in subset)) != zero
+                    for r in groups[1:]:
+                        parent[r] = groups[0]
+                after[j] = groups[0]
+            labels = after
+        assert len({root(i) for i in live}) == 1
+        assert 1 <= len(probes) <= 15
+    # Four independent directions and a fifth with no zero coordinates in
+    # that basis fix the common factor. For every other block four suffice.
+    assert all(det([v[::8] for v in group]) != zero for group in combinations(starts, 4))
+    for block in range(1, 8):
+        assert det([v[block::8] for v in starts[1:]]) != zero
+
+
+def one_comparison(traces, add, mul, scale, zero, one, p):
+    reached_comparison(traces, add, mul, scale, zero, one, p)
+    from fractions import Fraction as Q
+    powers = {-1: add(one, p), 0: one}
+    for k in range(1, 8):
+        powers[k] = mul(powers[k-1], p)
+    assert add(powers[-1], powers[2]) == scale(2, one)  # parity is essential
+    # Reference events on the old source; no price from a transported edge.
+    def exponent(word):
+        return word.count("A")+2*word.count("B")
+    words = (("AA", "AB", "BA", "BB"), ("A", "B"))
+    for candidates in words:
+        events = [s+"A"*(4-exponent(s)) for s in candidates]
+        assert all(exponent(s) == 4 for s in events)
+        assert len(set(events)) == len(events)
+        assert not any(x != y and x.startswith(y) for x in events for y in events)
+    assert exponent("AB") == exponent("BA") == 3
+    assert sum(map(len, words)) == 6
+    gauges = {0: 1, 8: -1}
+    for mode in ("same", "swap", "alternate", "middle", "extra"):
+        mass = Counter()
+        gross = 0
+        for t, layer in enumerate(traces[:2]):
+            for (i, j), (_, c, left, right) in layer.items():
+                k = 1+((i ^ j) >> 4)
+                if t == 0:
+                    k += 1+int(bool((i ^ j) & 8))
+                word = "B" if (i ^ j) & 16 else "A"
+                if t == 0:
+                    word += "B" if (i ^ j) & 8 else "A"
+                assert word in words[t] and exponent(word) == k == 2*c-left-right
+                m = {"same": 0, "swap": 3-k if t == 0 else 0,
+                     "alternate": 1-2*t, "extra": 1,
+                     "middle": gauges.get(j, 0) if not t else -gauges.get(i, 0)}[mode]
+                assert c+m > 0
+                gross += m
+                mass[k, 2*(c+m)-left-right] += 1
+        assert sum(mass.values()) == 192
+        groups = [add(*(scale(n, powers[h]) for (l, h), n in mass.items() if l == k))
+                  for k in range(1, 5)]
+        observed = add(*(mul(powers[4-k], x) for k, x in enumerate(groups, 1)))
+        target = scale(192, powers[4])
+        assert (observed == target) == (mode == "same")
+        if mode == "swap":
+            assert gross == 0 and add(*groups) == scale(64, one)
+            assert observed == scale(224, powers[4])
+        if mode == "alternate":
+            assert observed == add(target, scale(64, powers[6]))
+        if mode == "middle":
+            assert gross == 0 and observed == add(target, scale(6, powers[4]))
+        if mode == "extra":
+            assert mul(powers[2], target) == observed
+        # Grouping ratios use a single reference; a common attenuation cancels.
+        assert scale(Q(1, 7), observed) == add(*(
+            mul(powers[4-k], scale(Q(1, 7), x)) for k, x in enumerate(groups, 1)))
+
+
+def reached_comparison(traces, add, mul, scale, zero, one, p):
+    from fractions import Fraction as Q
+    powers = {-1: add(one, p), 0: one}
+    for k in range(1, 7):
+        powers[k] = mul(powers[k-1], p)
+    mid = [j for i, j in traces[0] if i == 0]
+    assert set(mid) == {0, 8, 16, 24}
+    inputs = [(0, 0)]+[(1, j) for j in sorted(mid)]
+    for mode in ("same", "alternate", "middle", "uniform", "shared", "outside"):
+        score = zero
+        changed = {(t, i, j) for t, layer in enumerate(traces[:2]) for i, j in layer
+                   if mode == "outside" and t == 0 and i == 1}
+        for idx, (t, i) in enumerate(inputs, 1):
+            # Different positive preparation and detection weights on the five inputs.
+            prior = Q(idx, 31+idx)
+            ref = mul(scale(prior, one), powers[2 if mode == "shared" else 0])
+            subtotal = zero
+            count = 0
+            for (src, j), (_, c, left, right) in traces[t].items():
+                if src != i:
+                    continue
+                h = 1+((i ^ j) >> 4)+(1+int(bool((i ^ j) & 8)) if t == 0 else 0)
+                fee = {"same": 0, "alternate": 1-2*t, "uniform": 1, "shared": 1,
+                       "middle": (1-2*t)*int((j if t == 0 else i) == 8),
+                       "outside": int((t, i, j) in changed)}[mode]
+                raw = scale(prior, powers[2*(c+fee)-left-right])
+                subtotal = add(subtotal, mul(powers[4-h], raw))
+                count += 1
+            assert count == (4 if t == 0 else 2)
+            # p^(-2) = 2+p. Divide by the actual reference of this input.
+            inv = add(scale(2, one), p) if mode == "shared" else one
+            local = mul(subtotal, scale(1/prior, inv))
+            assert mul(ref, local) == subtotal
+            score = add(score, local)
+        target = scale(12, powers[4])
+        assert (score == target) == (mode in ("same", "shared", "outside"))
+        if mode == "alternate":
+            assert score == add(target, scale(4, powers[2]))
+        if mode == "outside":
+            assert len(changed) == 4 and all((t, i) not in inputs for t, i, _ in changed)
+    assert add(powers[2], add(scale(2, one), p)) == scale(3, one)
 
 
 if __name__ == "__main__":
@@ -2629,6 +3083,13 @@ if __name__ == "__main__":
     print("M1: equal local inventories can cost 7 or 8; statistical independence fixes one coupling only")
     print("Next medium zero: raw null ratios (1,p) or (1,1), original preparation gives p^6 for both")
     print("Joined Cost-Info before normalization: independent increments on the active return")
+    print("Two medium inputs: only defect 0 pairs with its opposite, one active input hides a changed ratio")
+    print("Single-site fractions: two old marginals fix the four gains, identical paths can hide a changed cut")
+    print("Command scale: alternating bills keep all pairs, old phase odds change by p^4, total mass rises by half")
+    print("G12 temporal share: 4789/56628 vs 23945/231301; scene independence detects phase gains only")
+    print("One blank, five laps: all signs tied by the paid suffix; cut 1 of lap 4 covers all 32 addresses")
+    print("One comparison on 192 arrows: target 3p^4; alternating, middle, swapped and uniform charges detected")
+    print("Reached inputs: one local reference per input, 12 paid arrows; a rescaled reference hides the surcharge")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
