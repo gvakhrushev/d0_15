@@ -1362,6 +1362,64 @@ def paired_inputs():
         assert min(broken)>=max(0,abs(a0-a1)-4)
         return broken,early_ok,two_ok,phys
 
+    def packet(chart,choice,theta,unassign,split):
+        # A genuine presentation of the working word at the full turn.
+        # If unassign, undo the rank only, with both output signs intact.
+        # Thus the inverse assignment must work for every current Z.
+        prep = dict(zip(raw,raw))
+        gate = dict(zip(raw,raw))
+        if unassign:
+            assert all(choice[s,0,u]==choice[s,1,u] for s,u in product(bit,order))
+        for w,(h,k,b,z,s) in active.items():
+            u = 2*h+k
+            prep[w] = word(choice[s,z,u],b,z,s)
+            gate[w] = word(u,b^1^chart[s][u],z^theta^s,s)
+        back = {v:w for w,v in prep.items()}
+        assert len(back)==E
+        sent,known = {},{}
+        tally = [Counter(),Counter()]
+        faults = [0,0]
+        for w in raw:
+            mid = gate[prep[w]]
+            letter = back[mid] if unassign else mid
+            again = prep[letter] if unassign else letter
+            assert back[gate[again]]==w
+            assert den[w]==den[letter]==den[mid]
+            if w not in active:
+                assert letter==mid==w
+                continue
+            h,k,b,z,s = active[w]
+            u = 2*h+k
+            m = int((u+b)%4-u==1)
+            i,j,B,Z,r = active[letter]
+            assert B==b^1^chart[s][choice[s,z,u]] and Z==z^theta^s and r==s
+            if unassign:
+                assert (i,j)==(h,k)
+            # The extra observation is an actual reading of the withheld
+            # letter on a precomputable subset of the restored addresses.
+            reveal = split and u!=3 and chart[0][choice[0,0,u]]!=chart[1][choice[1,0,u]]
+            assert not split or unassign
+            y = (*letter[:-1],s if reveal else None)
+            assert (s,y) not in sent
+            sent[s,y] = w
+            known.setdefault(y,set()).add(m)
+            tally[s][y] += 1
+            faults[s] += int((B==m)!=(B==b))
+        assert len(sent)==32 and faults==[2,2]
+        excess = len(known)-16
+        signal = sum((tally[0]-tally[1]).values())
+        assert signal==excess==sum((tally[1]-tally[0]).values())
+        conflicts = sum(len(ms)>1 for ms in known.values())
+        a,b = (4*sum(v) for v in chart)
+        assert abs(a-b)<=4+excess+conflicts
+        # Even for inconsistent records the best joint decoder must
+        # be wrong once on each two-point collision.
+        if not conflicts:
+            D = {y:next(iter(ms)) for y,ms in known.items()}
+            agree = [sum(D[y]==y[2]-1 for y in t) for t in tally]
+            assert abs(agree[0]-agree[1])<=signal
+        return excess,conflicts
+
     attained = Counter()
     for c0,c1 in product(product(bit,repeat=4),repeat=2):
         chart = c0,c1
@@ -1379,6 +1437,9 @@ def paired_inputs():
         broken,early,late,_ = audit(chart,choice)
         needed = 4*max(0,abs(a-d)-1)
         assert broken==[needed]*2 and early==late==[not needed]*2
+        for theta in bit:
+            assert packet(chart,choice,theta,True,False)==(0,needed)
+            assert packet(chart,choice,theta,True,True)==(needed,0)
         attained[needed]+=1
     assert sum(attained.values())==256 and max(attained)==12
     print("Late old bit: exact minima (pairs, chart pairs), raw letters, full lists",
@@ -1401,6 +1462,16 @@ def paired_inputs():
         assert (parity(x)==parity(y))==(x[0]==y[0])
     print("Late old bit: paired conflicts on two equal-price arrangements",
           good[0],bad[0],flush=True)
+    # The current rank is available, the old rank becomes readable
+    # after disclosing s. Only ranks 0 and 1 exchange. The last stays.
+    mixed = {(s,z,u):u^(s if u<2 else 0) for s,z,u in product(bit,bit,order)}
+    clash = audit(balanced,mixed)
+    assert clash[0]==[8,8] and clash[3]==bad[3]
+    for theta in bit:
+        assert packet(balanced,mixed,theta,False,False)==(0,0)
+        assert packet(balanced,mixed,theta,True,False)==(0,8)
+    print("Whole packet: sharp extra states and conflicts after erasing one letter",
+          sorted(attained.items()),"rank visible vs undone",0,8,flush=True)
 
 
 def nested_clock(c, markers):
@@ -1484,6 +1555,38 @@ def nested_clock(c, markers):
         close(vals[4],p+p**4)
         close(33*(j(vals)-j(diag)).sum(),33*(j(p+p**4)-j(1)))
         return T,D,33*j(vals).sum(),same_matrix(U0+E)
+
+    def turn_pair(old):
+        # Two fully disclosed paid stages in the actual clock. The
+        # second command undoes the first, before the old reverse pass.
+        n,d = old["size"],old["g"].shape[0]
+        after = {(1805,257):2,(61465,4097):6}[n,d]
+        j = n-after*d
+        assert old["P"].diagonal()[j-d:j].all()
+        I = sp.eye(d,format="csr")
+        x = np.arange(d-1)
+        stride = (d-1)//4
+        h,k = x//stride,(x//(stride//4))%4
+        dest = x+np.where((k==2)&((h==1)|(h==2)),(3-2*h)*stride,0)
+        assert np.array_equal(dest[dest],x) and np.count_nonzero(dest!=x)==2*(stride//4)
+        assert np.array_equal(np.unpackbits(dest.astype(np.uint8)[:,None],axis=1).sum(axis=1),
+                              np.unpackbits(x.astype(np.uint8)[:,None],axis=1).sum(axis=1))
+        V = I[np.r_[0,dest+1]]
+        G = old["gauge"][j-d:j,j-d:j]
+        def two(M,A,B,col):
+            assert M[:j,col:].nnz==M[j:,:col].nnz==0
+            return sp.block_diag((M[:j,:col],A,B,M[j:,col:]),format="csr")
+        R = old["R"]
+        step = dict(old,size=n+2*d,ticks=old["ticks"]+2,
+                    S=two(old["S"],V,V.T,j-d),bare=two(old["bare"],I,I,j-d),
+                    R=sp.vstack((R[:j],sp.csr_matrix((2*d,d)),R[j:]),format="csr"),
+                    P=two(old["P"],I,I,j),gauge=two(old["gauge"],V@G,G,j))
+        full = sp.hstack((step["S"],step["R"]@step["g"]),format="csr")
+        assert err(full@full.T-sp.eye(n+2*d))<1.e-11
+        assert err(V@G-G)>.1
+        if old['rate'] is not None:
+            step['rate'] = np.r_[old['rate'][:j],np.ones(2*d),old['rate'][j:]]
+        return step,j
 
     def check(turn,cmd):
         old = v.complete_birth([one,cmd],turn)
@@ -1642,6 +1745,45 @@ def nested_clock(c, markers):
     close(hi[1]-lo[1],132*j(1))
     print("Nested: first archive shift and same full price differences",
           *(round(float(x),13) for x in (33*(j(p+p**4)-j(1)),hi[0]-lo[0],hi[1]-lo[1])),flush=True)
+
+    def longer(turn,cmd,long):
+        old = (v.complete_birth([one,one,cmd],turn,mode='locked') if long else
+               v.complete_birth([one,cmd],turn,mode='released'))
+        n = old["size"]
+        d = old["g"].shape[0]
+        a,delay,bill,_ = paid(old)
+        added,pos = turn_pair(old)
+        u,new_delay,total,heat = paid(added)
+        # The paid input of the reverse pass now starts at the
+        # restored turn. The earlier copy has a different successor.
+        J = sp.eye(n,format="csr")
+        def append_at(t):
+            return sp.vstack((J[:t],sp.csr_matrix((2*d,n)),J[t:]),format="csr")
+        literal,W = append_at(pos),append_at(pos-d)
+        assert err(new_delay-literal@delay@literal.T)>.1
+        assert err(new_delay-W@delay@W.T)<1.e-12
+        assert err(new_delay-literal@delay@W.T)<1.e-12
+        assert err(W.T@W-J)<1.e-12
+        close(total,bill)
+        assert u.shape[0]-a.shape[0]==2*d
+        if long:
+            return bill,total,heat,old["size"],added["size"]
+        new = v.complete_birth([one,one],0,added,(11,[one,swap],1),"released")
+        _,_,extended,long_heat = paid(new)
+        return (total,extended,heat,long_heat,added["size"],new["size"])
+
+    x,y = longer(0,one,True),longer(1,swap,True)
+    assert x[2:]==y[2:]
+    close(y[0]-x[0],132*j(1))
+    close(y[1]-x[1],132*j(1))
+    print("Whole packet: open l=3 before and after the two commands, both changes",
+          *x[-2:],*(round(float(y[q]-x[q]),13) for q in (0,1)),flush=True)
+    x,y = longer(0,one,False),longer(1,swap,False)
+    assert x[2:]==y[2:]
+    close(y[0]-x[0],0)
+    close(y[1]-x[1],0)
+    print("Whole packet: open l=2 including continuation, both changes zero",
+          *x[-2:],flush=True)
 
 
 def first_wait(c, markers):
