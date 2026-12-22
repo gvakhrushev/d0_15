@@ -118,8 +118,10 @@ python3 -B tools/gr_assembly.py why positive_gr
 python3 -B tools/gr_assembly.py attempts source
 ```
 
-The formula search reads local GR notes. Use `--graph` for conceptual
-presuppositions and `--imports` for Lean files and their importers.
+The text search includes the books, selected source studies, GR notes and
+reviews. Use `§07.53` to find a numbered section, `--claim` to check its
+registered results, `--graph` for conceptual presuppositions and `--imports`
+for Lean files and their importers.
 Module imports alone do not establish use of a theorem.
 Verify theorem hypotheses in the cited source and
 check the assembly for accepted applications. Missing matches establish

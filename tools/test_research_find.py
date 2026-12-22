@@ -79,6 +79,21 @@ class ClaimLocationsTests(unittest.TestCase):
         self.assertEqual(row["reading"]["path"], "01_BOOKS/BOOK_01_A.md#L1")
         self.assertEqual(self.query("another response")["results"][0]["claim_id"], "D0-AA")
 
+    def test_unregistered_book_section_remains_a_text_hit(self):
+        book = self.root / "01_BOOKS/BOOK_01_A.md"
+        book.write_text("## 01.6 New example\n[Check](../04_CERTIFICATES/test.py)\n"
+                        "### 01.6.1 Other\n## 01.6a Next\n", encoding="utf-8")
+        result = self.query("§01.6", "--limit", "1")
+        self.assertEqual((result["results"], result["match_count"]), ([], 0))
+        self.assertEqual(result["research"]["matching_sections"], 1)
+        source, = result["research"]["results"]
+        self.assertEqual(source["links"], ["04_CERTIFICATES/test.py"])
+        self.assertEqual((source["path"], source["line"]), ("01_BOOKS/BOOK_01_A.md", 1))
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            finder.main(["--claim", "§01.6"], self.root)
+        self.assertIn("outside the claim registry", out.getvalue())
+        self.assertIn("04_CERTIFICATES/test.py", out.getvalue())
+
     def test_exact_id_isolated_no_inferred_book_link(self):
         result = self.query("d0-a")
         self.assertEqual(result["match_count"], 1)
@@ -265,6 +280,36 @@ class ResearchFindTests(unittest.TestCase):
     def test_inline_display_opener_stops_before_prose(self):
         self.write(self.proof, "# Work\nPrevious text.\n$$ x = y\n\\tag{AA5} $$\n")
         self.assertEqual(self.rows("AA5")[0]["snippet"], r"x = y \tag{AA5}")
+
+    def test_book_and_contract_headings_precede_mentions_and_sources(self):
+        book = finder.BOOKS / "BOOK_07_Fields.md"
+        self.write(book, "# Fields\nSee §7.7с.6.\n## 07.53. Energy\n" + "\n"*8 +
+                   "[Study](../90_ARCHIVE/d0_closure_2026_12_22/study.md#L2)\n"
+                   "## 07.53a Other\n### 07.53.1 Detail\n## 07.530 Next\n"
+                   "~~~\n## 07.54 Example code\n~~~\n")
+        self.write(finder.STUDIES / "study.md", "## 07.53 Source\n[Text](text.pdf)\n")
+        self.write(finder.STUDIES / "text.pdf", "A link target, never parsed.")
+        self.write(finder.ARGUMENT, "# Proof\n## 7.7с.6. Два обмена\n"
+                   "## 7.7с.60 Other\nSee §07.53.\n")
+        hits = self.rows("§07.53")
+        self.assertEqual(hits, self.rows("07.53"))
+        self.assertEqual(len(hits), 3)
+        self.assertEqual((hits[0]["path"], hits[0]["line"]), (str(book), 3))
+        self.assertEqual(hits[0]["links"], [str(finder.STUDIES / "study.md") + "#L2"])
+        self.assertIn(str(finder.STUDIES / "text.pdf"), hits[1]["links"])
+        self.assertEqual(self.rows("§07.54"), [])
+        self.assertEqual(self.rows("§07.53A")[0]["heading"], "07.53a Other")
+        self.assertEqual(self.rows("§7.7с.6")[0]["path"], str(finder.ARGUMENT))
+        self.assertEqual(self.rows("§7.7с"), [])
+
+    def test_search_includes_only_selected_local_material(self):
+        self.write(finder.STUDIES / "old.md", "# Original\nOld calibration.\n")
+        self.write("90_ARCHIVE/other/unrelated.md", "Old calibration.\n")
+        self.write("02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md", "# Guide\nOld calibration.\n")
+        self.write("02_REGISTRY/gr_assembly/reviews/application.md", "# Review\nOld calibration.\n")
+        self.write("05_EXPERIMENTS/CausalIntervals/README.md", "# Data\nOld calibration.\n")
+        self.assertEqual([r["heading"] for r in self.rows("old calibration")],
+                         ["Guide", "Review", "Data", "Original"])
 
     def test_nested_followup_fences_and_literal_query(self):
         self.write(self.check.parent / "notes/RU.md",

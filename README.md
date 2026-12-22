@@ -168,11 +168,17 @@ python3 -B tools/gr_assembly.py finish --require-closed
 python3 -B tools/gr_assembly.py firewall
 python3 -B tools/research_find.py --claim D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001
 python3 -B tools/research_find.py --claim 'M1 predicate'
+python3 -B tools/research_find.py '§07.53' --limit 1
 python3 -B tools/research_find.py --claim '§07.31a' --limit 20
 python3 -B tools/research_find.py Cost-Info --limit 3
 python3 -B tools/research_find.py --citations Ск16 --limit 3
 python3 -B tools/gr_assembly.py why positive_gr
 ```
+
+Use a section number without a flag to open the text and its sources.
+For example, `§07.53` finds the energy test and `§7.7с.6` finds the two
+exchanges. `--claim` checks the registry first. When a section has no
+registered claim, its text appears separately.
 
 The [registry guide](02_REGISTRY/CLOSURE_CONTRACT.md) explains how to read
 [claims](02_REGISTRY/claims.csv), [assumptions](02_REGISTRY/assumptions.csv)
