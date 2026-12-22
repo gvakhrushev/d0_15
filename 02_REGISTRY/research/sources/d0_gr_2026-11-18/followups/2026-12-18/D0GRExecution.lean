@@ -3408,6 +3408,190 @@ theorem previous_delay (p q a r : ℝ) (pos : 0 < p) (opp : 0 < q)
 
 end PreviousLetter
 
+section FirstDelay
+
+/-- Flip an occupied version and its correction at the turn. The second
+visit is the physical inverse. The actual order t is used twice. -/
+theorem paired_version (z t s b f g : Bool) :
+    (((z ^^ t ^^ s) ^^ true) ^^ t ^^ (!s)) = z ∧
+    (pass_pair ((b ^^ (!f)) ^^ (!g)) (pass_pair b (true, false))).1 =
+      (decide (f = g)) := by
+  constructor
+  · cases z <;> cases t <;> cases s <;> rfl
+  · cases b <;> cases f <;> cases g <;> rfl
+
+/-- The entire delayed output is available. The A that was already active
+at the first birth has one possible delay. A delivered name has the second
+birth detail at that address only when its current first letter is A.
+The other coordinates, including possible other delays, are unrestricted.
+True encodes B, false encodes A. -/
+structure DelayedRecord (X : Type) where
+  rows : ℕ
+  place : Fin rows
+  first : Fin rows → ℝ
+  live : first place ≠ 0
+  support : ∀ j, j ≠ place → first j = 0
+  -- The switch that reaches this particular old holder from B and A.
+  switch : X → Bool
+  last : X → Bool → Bool → Bool → Fin rows → ℝ
+  coeff : X → Bool → Bool → ℝ
+  paid : ∀ x f g, coeff x f g ≠ 0
+  detail : ∀ x f g k, last x f g k place = if k then 0 else coeff x f g
+
+variable {X : Type} [DecidableEq X]
+
+def DelayedRecord.turned (d : DelayedRecord X) (x : X) (f g : Bool) : Fin d.rows → ℝ :=
+  let b := d.switch x
+  let k := (pass_pair ((b ^^ (!f)) ^^ (!g)) (pass_pair b (true,false))).1
+  d.last x f g k
+
+/-- One effect must distinguish the early A from all terminal names
+presenting the old B. It may mix every row. An effect equal to one on a
+vector fixes it, and one equal to zero annihilates it. Only these two
+consequences and symmetry are used. -/
+def DelayedRecord.reads (d : DelayedRecord X) (A B Z : Finset X) : Prop :=
+  ∃ R : (Fin d.rows → ℝ) → (Fin d.rows → ℝ),
+    (∀ u v, (R u) ⬝ᵥ v = u ⬝ᵥ (R v)) ∧ R d.first = d.first ∧
+    ∀ x ∉ Z, R (d.turned x (decide (x ∈ A)) (decide (x ∈ B))) = 0
+
+theorem delayed_repeat_iff (d : DelayedRecord X) (A B Z : Finset X) :
+    d.reads A B Z ↔ ∀ x ∉ Z, x ∈ A ↔ x ∈ B := by
+  constructor
+  · rintro ⟨R,symm,fixed,off⟩ x hx
+    let y := d.turned x (decide (x ∈ A)) (decide (x ∈ B))
+    have disjoint : d.first ⬝ᵥ y = 0 := by
+      have eq := symm d.first y
+      have h : R y = 0 := off x hx
+      rw [fixed,h,dotProduct_zero] at eq
+      exact eq
+    have alone : d.first ⬝ᵥ y = d.first d.place * y d.place := by
+      unfold dotProduct
+      exact Finset.sum_eq_single_of_mem d.place (Finset.mem_univ _)
+        (fun j _ hj => by rw [d.support j hj, zero_mul])
+    have zero := (mul_eq_zero.mp (alone.symm.trans disjoint)).resolve_left d.live
+    unfold y DelayedRecord.turned at zero
+    rw [(paired_version false false false _ _ _).2, d.detail] at zero
+    split at zero
+    · rename_i h
+      simpa using h
+    · exact (d.paid _ _ _ zero).elim
+  · intro h
+    let R := fun (u : Fin d.rows → ℝ) j => if j = d.place then u j else 0
+    refine ⟨R,?_,?_,?_⟩
+    · intro u v
+      apply Finset.sum_congr rfl
+      intro j _
+      by_cases hj : j = d.place <;> simp [R,hj]
+    · funext j
+      by_cases hj : j = d.place
+      · simp [R,hj]
+      · simp [R,hj,d.support j hj]
+    · intro x hx
+      funext j
+      by_cases hj : j = d.place
+      · subst j
+        simp only [R, if_true, DelayedRecord.turned, (paired_version false false false (d.switch x) _ _).2,
+          d.detail]
+        simp [h x hx]
+      · simp [R,hj]
+
+def DelayedRecord.possible (d : DelayedRecord X) (A B Z : Finset X) :=
+  ∃ p q : Equiv.Perm X, d.reads (A.image p) (B.image q) Z
+
+/-- Allow both permutations before deciding whether one receiver works.
+This gives the actual early registration criterion, in both directions. -/
+theorem delayed_first_iff [Fintype X] (d : DelayedRecord X) (A B Z : Finset X) :
+    d.possible A B Z ↔ registersBefore A B Z := by
+  constructor
+  · rintro ⟨p,q,ok⟩
+    have k := kept_count_bound _ _ _ ((delayed_repeat_iff d _ _ _).mp ok)
+    rw [Finset.card_image_of_injective A p.injective,
+        Finset.card_image_of_injective B q.injective] at k
+    exact (first_reading_iff A B Z).mpr k
+  · rintro ⟨p,q,w,r,h⟩
+    refine ⟨p,q,(delayed_repeat_iff d _ _ _).mpr ?_⟩
+    intro x hx
+    have same := old_bit_frozen
+      (fun m => delivered (A.image p) x (w x m))
+      (fun m => delivered (B.image q) x (w x m)) (r x) (h x hx)
+    have t := congrFun same false
+    by_cases ha : x ∈ A.image p <;> by_cases hb : x ∈ B.image q <;>
+      simp [delivered,ha,hb] at t ⊢
+
+end FirstDelay
+
+section OppositeCalls
+
+/-- Only one old name is responsible for a second confirmation.
+It can be inspected with the two deliveries in either order. -/
+theorem one_paid_name {X : Type*} [DecidableEq X] {a b : X} (diff : a ≠ b)
+    (hold : X → X → X) (same : hold a b = hold b a)
+    (issued : hold a b = a ∨ hold a b = b)
+    (fee : X → X → ℝ) (J K : ℝ)
+    (here : fee a b = if hold a b = a then K else J)
+    (there : fee b a = if hold b a = b then K else J) :
+    fee a b + fee b a = J + K := by
+  rw [here, there, ← same]
+  rcases issued with left | right
+  · rw [left, if_pos rfl, if_neg diff, add_comm]
+  · rw [right, if_neg diff.symm, if_pos rfl]
+
+/-- The inverse uses active input p x. Returning to x from a delayed
+column would give a different experiment, with no such equality. -/
+theorem paired_active_charge {X : Type*} [Fintype X] [DecidableEq X]
+    (p : Equiv.Perm X) (fee : X → X → ℝ) (J K : ℝ)
+    (ready : ∀ x, fee x x = 0)
+    (pair : ∀ a b, a ≠ b → fee a b + fee b a = J + K) :
+    (∑ x, fee (p x) x) + (∑ y, fee (p.symm y) y) =
+      ((Finset.univ.filter (fun x => p x ≠ x)).card : ℝ) * (J + K) := by
+  rw [← Equiv.sum_comp p (fun y => fee (p.symm y) y), ← Finset.sum_add_distrib]
+  calc
+    _ = ∑ x, if p x ≠ x then J + K else 0 := by
+      apply Finset.sum_congr rfl
+      intro x _
+      rw [p.symm_apply_apply]
+      by_cases h : p x = x
+      · simp [h, ready]
+      · rw [if_pos h, pair _ _ h]
+    _ = _ := by
+      rw [← Finset.sum_filter]
+      simp [mul_add]
+
+end OppositeCalls
+
+section RepeatWord
+variable {ι X : Type*} [DecidableEq ι]
+
+/-- The two stationary positions are occupied. Reading the second
+only controls a permutation of the first. -/
+def physical_first (i k : ι) (x y : ι → Bool) : ι → Bool :=
+  fun j => (x j ^^ y j) ^^ (if j = i then y k else false)
+
+theorem returned_first (i k : ι) (x y : ι → Bool) :
+    physical_first i k (physical_first i k x y) y = x := by
+  funext j
+  unfold physical_first
+  cases x j <;> cases y j <;> cases y k <;> split <;> rfl
+
+/-- Fixed names have the same two consecutive words by the first
+handover. One free orientation remains. This equality of charges holds
+for every individual old record and every function of the first word. -/
+theorem fixed_charge (i k : ι) (fee : (ι → Bool) → ℝ) (S : Finset X)
+    (word : X → Bool → ι → Bool) (free : ∀ x b, word x b k = b) :
+    (∑ x ∈ S, ∑ b : Bool, fee (physical_first i k (word x b) (word x b))) =
+      (2 * (S.card : ℝ)) * ((fee (fun _ => false) +
+        fee (fun j => if j = i then true else false)) / 2) := by
+  have same (x : X) (b : Bool) :
+      physical_first i k (word x b) (word x b) =
+        fun j => if j = i then b else false := by
+    funext j
+    simp [physical_first, free]
+  simp_rw [same]
+  simp
+  ring
+
+end RepeatWord
+
 /-- Absolute delivery can lose power on each complete path. The
     detector efficiencies are already removed from 'received'.
     No contractivity hypothesis on the whole closed clock. -/

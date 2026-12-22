@@ -20,6 +20,18 @@ def Reading.possible (q : Reading) := registersBefore q.left q.right q.last
 def Reading.bound (q : Reading) :=
   q.left.card ≤ q.right.card + q.last.card ∧ q.right.card ≤ q.left.card + q.last.card
 
+/-- The chosen input at each actual address is either the first bit or the
+whole delayed output. Both forms are measured on the same two sets of names. -/
+def Reading.accepts (q : Reading) : Option (DelayedRecord (Fin q.size)) → Prop
+  | none => q.possible
+  | some d => d.possible q.left q.right q.last
+
+theorem Reading.accepts_iff (q : Reading) (d : Option (DelayedRecord (Fin q.size))) :
+    q.accepts d ↔ q.possible := by
+  cases d with
+  | none => exact Iff.rfl
+  | some d => exact delayed_first_iff d q.left q.right q.last
+
 /-- Norms and independent directions can change with the refinement.
 The physical space includes any extra independent apparatus variations. -/
 structure Stage where
@@ -94,6 +106,58 @@ theorem PaidInterval.bound {stage : Stage} {error : ℝ} (c : PaidInterval stage
     c.occupied c.code c.lowerStart c.lowerFinish c.price (ho ▸ c.posFirst : 0 < c.opened)
     (ho.symm.trans hf) c.normalized
   exact c.estimate paid (hidden_child c.x c.y c.s c.p c.d (c.contraction paid))
+
+/-- Two ways to compute a sum on the occupied inputs of a stage.
+The data in each constructor may depend on the address. Only the two
+orders of an individual receipt share an owner. The second calculation
+charges the full input and subtracts the names that did not move. -/
+inductive Charge : ℝ → ℝ → Prop where
+  | pair {X : Type} [Fintype X] [DecidableEq X]
+      (p : Equiv.Perm X) (hold : X → X → X) (fee : X → X → ℝ) (J K : ℝ)
+      (ready : ∀ x, fee x x = 0)
+      (same : ∀ a b, a ≠ b → hold a b = hold b a)
+      (issued : ∀ a b, a ≠ b → hold a b = a ∨ hold a b = b)
+      (cost : ∀ a b, a ≠ b → fee a b = if hold a b = a then K else J) :
+      Charge ((∑ x, fee (p x) x) + ∑ y, fee (p.symm y) y)
+        (((Finset.univ.filter (fun x => p x ≠ x)).card : ℝ) * (J + K))
+  | word {ι X Y : Type} [Fintype ι] [DecidableEq ι]
+      (i k : ι) (fee : (ι → Bool) → ℝ) (T : Finset Y) (second : Y → ι → Bool)
+      (S : Finset X) (word : X → Bool → ι → Bool) (free : ∀ x b, word x b k = b) :
+      Charge ((∑ y ∈ T, ∑ u : ι → Bool, fee (physical_first i k u (second y))) -
+        ∑ x ∈ S, ∑ b : Bool, fee (physical_first i k (word x b) (word x b)))
+        (T.card * (∑ u : ι → Bool, fee u) -
+          (2 * (S.card : ℝ)) * ((fee (fun _ => false) +
+            fee (fun j => if j = i then true else false)) / 2))
+
+theorem Charge.eq {a b : ℝ} (c : Charge a b) : a = b := by
+  cases c with
+  | pair p hold fee J K ready same issued cost =>
+    exact paired_active_charge p fee J K ready fun a b h =>
+      one_paid_name h hold (same a b h) (issued a b h) fee J K
+        (cost a b h) (cost b a h.symm)
+  | @word ι X Y _ _ i k fee T second S word free =>
+    have total (y : Y) : (∑ u : ι → Bool, fee (physical_first i k u (second y))) =
+        ∑ u : ι → Bool, fee u := by
+      let e : Equiv.Perm (ι → Bool) :=
+        ⟨fun u => physical_first i k u (second y), fun u => physical_first i k u (second y),
+          fun u => returned_first i k u (second y), fun u => returned_first i k u (second y)⟩
+      exact Equiv.sum_comp e fee
+    rw [fixed_charge i k fee S word free]
+    simp_rw [total]
+    simp
+
+/-- Keep every common term, including the first payment. Each additional
+charge multiplies the same physical direction on the two sides. Signed
+directions allow both endpoints of a variation and apparatus reactions. -/
+inductive Stage.Account (s : Stage) : (s.V →L[ℝ] ℝ) → (s.V →L[ℝ] ℝ) → Prop where
+  | common (u : s.V →L[ℝ] ℝ) : s.Account u u
+  | add {u v : s.V →L[ℝ] ℝ} {a b : ℝ} (prev : s.Account u v) (c : Charge a b)
+      (direction : s.V →L[ℝ] ℝ) : s.Account (u + a • direction) (v + b • direction)
+
+theorem Stage.Account.eq {s : Stage} {u v : s.V →L[ℝ] ℝ} (h : s.Account u v) : u = v := by
+  induction h with
+  | common => rfl
+  | add _ c _ ih => rw [ih, c.eq]
 
 structure Family where
   Tape : Type
@@ -205,6 +269,35 @@ theorem sameFamily (limits : F.Limits) (admission : F.Admission) (work : F.Work)
   · rintro ⟨t, _, tends, stat⟩
     exact limits.forward t x tends (F.recoverSource work t stat)
 
+/-- Use the actual receiver on each probe and a priced sum on each stage.
+The analytic estimate is needed on the computed sum, with the original gain.
+The right to make these readings in both directions is still physical input. -/
+theorem fromReceipts (limits : F.Limits)
+    (port : ∀ t n c i sign, Option (DelayedRecord (Fin (F.question t n c i sign).size)))
+    (required : ∀ t, F.issued t →
+      ∀ n c i sign, (F.question t n c i sign).accepts (port t n c i sign))
+    (allowed : ∀ t, F.liftCandidate t →
+      (∀ n c i sign, (F.question t n c i sign).accepts (port t n c i sign)) → F.issued t)
+    (positive : ∀ t n, 0 < (F.stage t n).gain)
+    (right : ∀ t n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (error : F.Tape → ℕ → ℝ)
+    (sum : ∀ t n, (F.stage t n).V →L[ℝ] ℝ)
+    (account : ∀ t n, (F.stage t n).Account (F.stage t n).paid (sum t n))
+    (estimate : ∀ t n, ‖(F.stage t n).gain⁻¹ • sum t n - (F.stage t n).pull‖ ≤ error t n)
+    (decay : ∀ t, Tendsto (fun n => (1 + ‖(F.stage t n).lift‖) * error t n) atTop (𝓝 0)) :
+    F.Conclusion := by
+  apply F.sameFamily limits
+  · exact ⟨fun t ht n c i sign => ((F.question t n c i sign).accepts_iff _).mp
+      (required t ht n c i sign), fun t ht h => allowed t ht fun n c i sign =>
+        ((F.question t n c i sign).accepts_iff _).mpr (h n c i sign)⟩
+  · refine ⟨positive, right, fun t => ?_⟩
+    unfold small
+    refine squeeze_zero (fun _ => by positivity) (fun n => ?_) (decay t)
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    have h := estimate t n
+    rw [← (account t n).eq] at h
+    exact h
+
 /-- The specific §7.7с.2 route to the same conclusion. Supplying a direct
 `Work` proof to `sameFamily` remains sufficient on a different route. -/
 theorem fromPaidCalls (limits : F.Limits) (admission : F.Admission)
@@ -214,11 +307,9 @@ theorem fromPaidCalls (limits : F.Limits) (admission : F.Admission)
     (calls : ∀ t n, PaidInterval (F.stage t n) (error t n))
     (decay : ∀ t, Tendsto (fun n => (1 + ‖(F.stage t n).lift‖) * error t n) atTop (𝓝 0)) :
     F.Conclusion := by
-  apply F.sameFamily limits admission
-  refine ⟨positive, right, fun t => ?_⟩
-  unfold small
-  exact squeeze_zero (fun n => by positivity)
-    (fun n => mul_le_mul_of_nonneg_left (calls t n).bound (by positivity)) (decay t)
+exact F.fromReceipts limits (fun _ _ _ _ _ => none) admission.required admission.allowed
+    positive right error (fun t n => (F.stage t n).paid)
+    (fun _ _ => .common _) (fun t n => (calls t n).bound) decay
 
 end Family
 end D0.GRFinish
