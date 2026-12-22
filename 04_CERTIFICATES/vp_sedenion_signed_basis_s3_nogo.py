@@ -22,8 +22,11 @@ permutation on those blocks.
 Scope is deliberately narrow: this does NOT exclude automorphisms after
 rational/real/complex scalar extension or non-monomial changes of basis.
 """
-from functools import lru_cache
+from __future__ import annotations
+
 from itertools import product
+
+from sedenion import TABLE, check
 
 
 GEN_BITS = (1, 2, 4, 8)
@@ -33,37 +36,6 @@ BLOCKS = (
     frozenset((0, 1, 2, 3, 8, 9, 10, 11)),
     frozenset((0, 1, 2, 3, 12, 13, 14, 15)),
 )
-
-
-@lru_cache(None)
-def basis_mul(level: int, i: int, j: int) -> tuple[int, int]:
-    """Return (sign,k) with e_i*e_j = sign*e_k in CD^level(Z)."""
-    if level == 0:
-        return (1, 0)
-    half = 1 << (level - 1)
-
-    def basis_conj(k: int) -> tuple[int, int]:
-        return (1 if k == 0 else -1, k)
-
-    if i < half and j < half:
-        return basis_mul(level - 1, i, j)
-    if i < half <= j:
-        # (a,0)(0,d) = (0,d*a)
-        s, k = basis_mul(level - 1, j - half, i)
-        return (s, k + half)
-    if j < half <= i:
-        # (0,b)(c,0) = (0,b*conj(c))
-        sc, cj = basis_conj(j)
-        s, k = basis_mul(level - 1, i - half, cj)
-        return (sc * s, k + half)
-
-    # (0,b)(0,d) = (-conj(d)*b,0)
-    sd, dj = basis_conj(j - half)
-    s, k = basis_mul(level - 1, dj, i - half)
-    return (-sd * s, k)
-
-
-TABLE = tuple(tuple(basis_mul(4, i, j) for j in range(16)) for i in range(16))
 
 
 def signed_mul(x: tuple[int, int], y: tuple[int, int]) -> tuple[int, int]:
@@ -164,8 +136,8 @@ def forced_signs(p, generator_signs: tuple[int, int, int, int]) -> dict[int, int
         a = i ^ bit
         source_sign, source_index = TABLE[a][bit]
         target_sign, target_index = TABLE[p(a)][p(bit)]
-        assert source_index == i
-        assert target_index == p(i)
+        check(source_index == i, "generator word source")
+        check(target_index == p(i), "generator word target")
         signs[i] = signs[a] * signs[bit] * target_sign * source_sign
     return signs
 
@@ -195,20 +167,20 @@ def block_permutation(p) -> tuple[int, int, int] | None:
 
 def main() -> int:
     # Structural checksum: the concrete CD table really has XOR index law.
-    assert all(TABLE[i][j][1] == (i ^ j) for i in range(16) for j in range(16))
+    check(all(TABLE[i][j][1] == (i ^ j) for i in range(16) for j in range(16)), "product index law")
     print("PASS_CD_XOR_INDEX_LAW 256/256 basis products")
 
     # Bind this independently generated table to a concrete witness already
     # certified in D0.Algebra.SedenionTower: (e1+e10)(e4-e15)=0.
     zx = tuple(1 if i in (1, 10) else 0 for i in range(16))
     zy = tuple(1 if i == 4 else (-1 if i == 15 else 0) for i in range(16))
-    assert any(zx) and any(zy)
-    assert vector_mul(zx, zy) == (0,) * 16
+    check(any(zx) and any(zy), "degenerate zero-divisor test")
+    check(vector_mul(zx, zy) == (0,) * 16, "specified zero-divisor pair")
     print("PASS_REPOSITORY_ZERO_DIVISOR_WITNESS (e1+e10)(e4-e15)=0")
 
     linear_candidates = list(h_preserving_linear_maps())
-    assert len(linear_candidates) == 576
-    assert all(span_f2((a, b)) == H for a, b, _, _ in linear_candidates)
+    check(len(linear_candidates) == 576, "H-preserving index maps")
+    check(all(span_f2((a, b)) == H for a, b, _, _ in linear_candidates), "H changed")
     print("PASS_H_PRESERVING_GL4_COUNT 576")
 
     automorphisms = []
@@ -220,8 +192,8 @@ def main() -> int:
                 automorphisms.append((images, generator_signs, p, signs))
 
     # 576 underlying linear candidates × 16 possible generator signs = 9216.
-    assert len(linear_candidates) * 16 == 9216
-    assert len(automorphisms) == 384
+    check(len(linear_candidates) * 16 == 9216, "signed candidates")
+    check(len(automorphisms) == 384, "signed automorphisms")
     print("PASS_SIGNED_BASIS_AUTOMORPHISM_COUNT 384/9216")
 
     # Independent completeness audit.  Do NOT assume F_2-linearity here.
@@ -249,19 +221,19 @@ def main() -> int:
                                 )
                                 if generated_images_are_automorphism(img):
                                     direct_keys.add(img)
-    assert direct_candidates == 12672
-    assert len(direct_keys) == 384
+    check(direct_candidates == 12672, "direct candidates")
+    check(len(direct_keys) == 384, "direct automorphisms")
 
     gl_keys = {
         tuple((signs[i], p(i)) for i in range(16))
         for _, _, p, signs in automorphisms
     }
-    assert direct_keys == gl_keys
+    check(direct_keys == gl_keys, "different enumeration results")
     print("PASS_INDEPENDENT_GENERATOR_ENUMERATION 384/12672; exact set agrees")
 
     # All 384 stabilize each of the three octonion-sized carriers individually.
     perms = [block_permutation(p) for _, _, p, _ in automorphisms]
-    assert perms and set(perms) == {(0, 1, 2)}
+    check(perms and set(perms) == {(0, 1, 2)}, "nontrivial block permutation")
     print("PASS_NO_NONTRIVIAL_BLOCK_S3 all 384 induce identity on the three blocks")
 
     # Stronger checksum: 24 underlying index automorphisms, each with all 16
@@ -269,8 +241,8 @@ def main() -> int:
     underlying = {}
     for images, _, _, _ in automorphisms:
         underlying[images] = underlying.get(images, 0) + 1
-    assert len(underlying) == 24
-    assert set(underlying.values()) == {16}
+    check(len(underlying) == 24, "index automorphisms")
+    check(set(underlying.values()) == {16}, "lift multiplicities")
     print("PASS_UNDERLYING_INDEX_AUTOMORPHISMS 24 each with 16 sign lifts")
 
     # Reachable negative control: swapping quotient generators 4<->8 preserves
@@ -279,15 +251,15 @@ def main() -> int:
     # block permutation and rejects it specifically because multiplication fails.
     swap_images = (1, 2, 8, 4)
     p_swap = linear_map(swap_images)
-    assert block_permutation(p_swap) == (1, 0, 2)
+    check(block_permutation(p_swap) == (1, 0, 2), "swap control did not move the blocks")
     swap_lifts = 0
     for generator_signs in product((-1, 1), repeat=4):
         signs = forced_signs(p_swap, generator_signs)
         swap_lifts += int(is_signed_basis_automorphism(p_swap, signs))
-    assert swap_lifts == 0
+    check(swap_lifts == 0, "swap was multiplicative")
     print("SELFTEST_OK_BLOCK_SWAP_REJECTED nontrivial quotient swap has 0/16 multiplicative sign lifts")
 
-    print("HONEST_NOGO signed canonical-basis automorphisms over the integer CD carrier cannot realize the claimed S3 block permutation; scalar extension/non-monomial routes remain open")
+    print("HONEST_NOGO H-preserving signed basis automorphisms fix all three blocks. The Brown action uses a different triple.")
     print("PASS_SEDENION_SIGNED_BASIS_S3_NOGO")
     return 0
 

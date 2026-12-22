@@ -1769,7 +1769,7 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "clifford8_relations;clifford_monomial_tr_id;clifford_monomial_tr_zero;witt_car_aa;witt_car_adag_adag;witt_car_a_adag;sedenion_clifford8_car_generation_core",
       leanStatus := "OPEN", releaseStatus := "PROOF-TARGET", status := ClaimStatus.openObligation },
     { claimId := "D0-CLIFFORD-THREE-INDEPENDENT-FAMILIES-001", moduleName := "D0.Algebra.CliffordThreeFamilies",
-      theoremName := "semi_spinor_total_dim_eq;full_gen_total_dim_eq;vac_proj0_nonzero;clifford_three_independent_families_owner",
+      theoremName := "semi_spinor_total_dim_eq;full_gen_total_dim_eq;vac_proj0_nonzero;collect_injective;cyclic_row;brown_rows;brown_transport;clifford_three_independent_families_owner",
       leanStatus := "OPEN", releaseStatus := "PROOF-TARGET", status := ClaimStatus.openObligation },
     { claimId := "D0-CLIFFORD-SINGLE-GAUGE-SECTOR-001", moduleName := "D0.Algebra.CliffordThreeFamilies",
       theoremName := "clifford_single_gauge_sector_owner",
