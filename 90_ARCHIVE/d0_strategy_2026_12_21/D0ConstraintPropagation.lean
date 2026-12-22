@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 
-/-! The finite-prefix obstruction and the two principal symbols in
+/-! Algebraic and limit steps for independent predictions in
 M1_STATIONARITY_RU.md. The existence of physical continuations with the
 required constraints and local response is not asserted here. -/
 
@@ -157,6 +157,45 @@ theorem four_comparisons {E A Y U : Type*}
     obtain ⟨r,rfl⟩ := ontoY z
     simpa [ha] using origin r
 
+
+open Filter Topology
+
+/-- Limits of actual predictions need only exist on the measured inputs.
+    No boundedness of the fitted linear maps away from those inputs is needed. -/
+theorem replay_from_controls {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (samples : Set V) (p : ℕ → V →ₗ[ℝ] ℝ) (f : V →ₗ[ℝ] ℝ)
+    (cal : ∀ v ∈ samples, Tendsto (fun k => p k v) atTop (𝓝 (f v)))
+    {x : V} (hx : x ∈ Submodule.span ℝ samples) {y : ℝ}
+    (actual : Tendsto (fun k => p k x) atTop (𝓝 y)) : y = f x := by
+  apply tendsto_nhds_unique actual
+  clear actual
+  induction hx using Submodule.span_induction with
+  | mem v h => exact cal v h
+  | zero => simp
+  | add u v _ _ hu hv =>
+    simp only [map_add]
+    exact hu.add hv
+  | smul r u _ hu =>
+    simp only [map_smul, smul_eq_mul]
+    exact hu.const_mul r
+
+/-- Given isotropic spatial stress in the initial frame, the two tilted
+    cuts force absence of flux and a single pure trace residual. -/
+theorem opposite_tilts {c s a b x y z : ℝ}
+    (hc : c ≠ 0) (hs : s ≠ 0) (lor : c^2 - s^2 = 1)
+    (plus : s^2*a + 2*s*c*x + c^2*b = b)
+    (minus : s^2*a - 2*s*c*x + c^2*b = b)
+    (trans_y : s*y = 0) (trans_z : s*z = 0) :
+    a = -b ∧ x = 0 ∧ y = 0 ∧ z = 0 := by
+  have ht : s^2*(a+b) = 0 := by
+    linear_combination (1/2)*plus + (1/2)*minus - b*lor
+  have hu : (4*s*c)*x = 0 := by linear_combination plus - minus
+  have ha := (mul_eq_zero.mp ht).resolve_left (pow_ne_zero _ hs)
+  exact ⟨by linarith, (mul_eq_zero.mp hu).resolve_left (mul_ne_zero (mul_ne_zero (by norm_num) hs) hc),
+    (mul_eq_zero.mp trans_y).resolve_left hs, (mul_eq_zero.mp trans_z).resolve_left hs⟩
+
+#print axioms replay_from_controls
+#print axioms opposite_tilts
 #print axioms unresolved_bound
 #print axioms recovered_control
 #print axioms four_comparisons

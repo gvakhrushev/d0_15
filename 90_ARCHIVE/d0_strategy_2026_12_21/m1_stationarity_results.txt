@@ -4,6 +4,9 @@ Degree 1 size 18 det -2
 Degree 2 size 36 det 16*a**2*b**2*c**2
 One initial comparison: C(A,B)-C(B,A) = -3*(A - B)*(u - 1)
 At t=1: identical initial data, scalar prices turn*(7/5,-1/5).
+One patch: analytic solution and connection, 4 points, 62 frames. Within-point span 69, full span 69+4=73 of 77.
+Four initial constraints recovered. After rotations and opposite tilts T=lambda*g.
+With the initial scalar omitted: lambda=-3H^2, C00=3H^2.
 Source a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd 0c2420394adfbb2503c5ef66b2d5d796d08bc83624493b555b5cf7fdf33d3f23
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
 turn n    B_ell0       B_ell15      max_error(nodes links)  max_signed_spread
@@ -29,7 +32,15 @@ n sign    M-L          P-T          R-Y         curve         solution       bar
 32 +1  0.125001907 -0.093752862  0.750216152  0.459256698  0.000008254  0.0292969
 64 -1 -0.125002384  0.093750726 -0.749977051 -0.459160753 -0.000002061  0.0234375
 64 +1  0.125002384 -0.093750726  0.750026763  0.459161018  0.000002061  0.0234375
+Inhomogeneous calibration, worst of four locations, 74 rows and two orientations
+ n    frame      link       ell       y
+ 8 0.009233082 0.070698439 0.0041728622 0.0011660663
+16 0.0022874499 0.033299278 0.0010177592 0.00029401443
+32 0.00057332822 0.016150406 0.00025300205 7.30796e-05
+64 0.00014347816 0.0079523619 6.3195501e-05 1.8284314e-05
 Conditional implication only. GR_closed=false.
+'D0.ConstraintPropagation.replay_from_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.opposite_tilts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.unresolved_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.recovered_control' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.four_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]

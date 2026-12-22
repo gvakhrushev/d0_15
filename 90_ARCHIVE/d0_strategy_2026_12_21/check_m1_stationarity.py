@@ -1,4 +1,4 @@
-"""Reproduce the constraint propagation and four comparison tests using the untouched #334 price."""
+"""Reproduce the prediction and four comparison tests using the untouched #334 price."""
 from hashlib import sha256
 from itertools import combinations_with_replacement
 from pathlib import Path
@@ -341,14 +341,240 @@ def slab_clock(c, markers):
             assert all(abs(x-sign*y) < 1/n for x,y in zip(prices,targets))
 
 
+def prediction_sector():
+    """One connected metric and two units. Test the joint prediction space
+    before assuming the field equations for any other history."""
+    from sympy.polys.matrices import DomainMatrix
+    from itertools import combinations, permutations, product
+
+    ids = range(4)
+    space = range(1,4)
+    pairs = list(combinations(ids,2))
+    eta = sp.diag(1,-1,-1,-1)
+    t, x = sp.symbols('t x', positive=True)
+    phi = sp.Matrix([sp.log(t)/4, x**2/4+(t*t-1)/8])
+    a = -5*sp.log(t)/32+3*(t**4-1)/128+3*t*t*x*x/16
+    A = sp.exp(a)
+    scale = [A,A,sp.sqrt(t),sp.sqrt(t)]
+    g = sp.diag(*(eta[i,i]*scale[i]**2 for i in ids))
+
+    def d(f, i):
+        return sp.diff(f,(t,x)[i]) if i < 2 else sp.S.Zero
+
+    gamma = [[[sp.simplify((d(g[i,j],k)+d(g[i,k],j)-d(g[j,k],i))/(2*g[i,i]))
+               for k in ids] for j in ids] for i in ids]
+
+    # Orthonormal components times A for gradients and A^2 for the rest.
+    # Start at the metric, with no field-equation substitution.
+    def curvature(i,j,k,l):
+        r = d(gamma[i][l][j],k)-d(gamma[i][k][j],l)
+        r += sum(gamma[i][k][m]*gamma[m][l][j]-gamma[i][l][m]*gamma[m][k][j] for m in ids)
+        return sp.simplify(A**2*r*g[i,i]/(scale[i]*scale[j]*scale[k]*scale[l]))
+
+    R = sp.Matrix([[curvature(i,j,k,l) for k,l in pairs] for i,j in pairs])
+    V = sp.Matrix(4,2,lambda i,b: sp.simplify(A*d(phi[b],i)/scale[i]))
+    H = [sp.Matrix(4,4, lambda i,j: sp.simplify(A**2*(d(d(f,j),i)-sum(
+        gamma[m][i][j]*d(f,m) for m in ids))/(scale[i]*scale[j]))) for f in phi]
+
+    def entry(R,i,j,k,l):
+        if i == j or k == l:
+            return 0
+        def base(u,w):
+            return pairs.index((min(u,w),max(u,w))), 1 if u<w else -1
+        f,u = base(i,j)
+        r,v = base(k,l)
+        return R[f,r]*u*v
+
+    def residual(R,V,H):
+        Ric = sp.Matrix(4,4,lambda j,l: sum(eta[i,i]*entry(R,i,j,i,l) for i in ids))
+        T = Ric-3*V*V.T
+        return T, sp.Matrix([(eta*z).trace() for z in H])
+
+    T,Z = residual(R,V,H)
+    assert T.applyfunc(sp.simplify) == sp.zeros(4) and Z.applyfunc(sp.simplify) == sp.zeros(2,1)
+    assert R == R.T and all(z == z.T for z in H)
+    assert V == sp.Matrix([[1/(4*t),t/4],[0,x/2],[0,0],[0,0]])
+    assert sp.simplify((V.T*eta*V)-sp.Matrix(
+        [[1/t**2,1],[1,t*t-4*x*x]])/16) == sp.zeros(2)
+    # Check connection coefficients used to set all 48 original link inputs.
+    for f in phi:
+        for i in ids:
+            co = sp.Matrix(4,4,lambda j,k: sp.simplify(
+                (scale[j]*gamma[j][i][k]-int(j==k)*d(scale[j],i))/scale[k]))
+            col = sp.diag(*scale)[:,i]
+            w = eta*sp.Matrix([d(f,j)/scale[j] for j in ids])
+            co += (col*w.T-w*col.T)*eta
+            assembled = sp.zeros(4)
+            if i < 2:
+                assembled[0,1] = assembled[1,0] = d(a+f,1-i)
+            else:
+                assembled[0,i] = assembled[i,0] = sp.sqrt(t)/A*(1/(2*t)+d(f,0))
+                assembled[i,1] = sp.sqrt(t)/A*d(f,1)
+                assembled[1,i] = -assembled[i,1]
+            assert (co-assembled).applyfunc(sp.simplify) == sp.zeros(4)
+
+    def boost(i,sign):
+        G = sp.eye(4)
+        G[i,i] = G[0,0] = sp.Rational(5,4)
+        G[i,0] = G[0,i] = sign*sp.Rational(3,4)
+        return G
+
+    def rot(i,j):
+        G = sp.eye(4)
+        G[i,i] = G[j,j] = sp.Rational(3,5)
+        G[i,j] = sp.Rational(4,5)
+        G[j,i] = -sp.Rational(4,5)
+        return G
+
+    frames = [sp.eye(4)]+[boost(i,u) for i in space for u in (-1,1)]
+    frames += [boost(i,u)*boost(j,v) for i,j in permutations(space,2)
+               for u,v in product((-1,1),repeat=2)]
+    J = rot(1,2)*rot(2,3)*rot(1,3)
+    frames += [J*f*J for f in frames]
+    assert all(G.T*eta*G == eta and G.det() == 1 and G[0,0]>=1 for G in frames)
+
+    def recorded(R,V,H):
+        assert R[0,5]-R[1,4]+R[2,3] == 0
+        known = [R[i,j] for i in range(3,6) for j in range(i,6)]
+        known += [R[i,j] for i in range(3) for j in range(3,6) if (i,j)!=(2,3)]
+        known += [z[i,j] for z in H for i,j in combinations_with_replacement(ids,2)
+                  if (i,j)!=(0,0)]
+        assert len(known) == 32
+        missing = [R[i,j] for i in range(3) for j in range(i,3)]+[z[0,0] for z in H]
+        # Actual candidate law, evaluated only on the controls.
+        predicted = [sum(entry(R,k,i,k,j) for k in space)+3*(V[i,:]*V[j,:].T)[0]
+                     for i,j in combinations_with_replacement(space,2)]
+        predicted += [sum(z[i,i] for i in space) for z in H]
+        assert missing == predicted
+        return list(V)+known+[u*v for u,v in combinations_with_replacement(list(V),2)]
+
+    def rank(table):
+        return DomainMatrix.from_Matrix(table).rank()
+
+    # A(t,x)>0 depends on the point. Split the span of within-point
+    # differences into scaled and twice-scaled blocks before dropping A.
+    differences = []
+    for t0,x0 in ((1,0),(1,sp.Rational(1,4)),(sp.Rational(5,4),0),(1,sp.Rational(1,2))):
+        subs = {t:t0, x:x0}
+        r,v,z = R.subs(subs), V.subs(subs), [q.subs(subs) for q in H]
+        rows = []
+        for G in frames:
+            B = sp.Matrix([[G[i,k]*G[j,l]-G[j,k]*G[i,l]
+                           for k,l in pairs] for i,j in pairs])
+            rows.append(recorded(B.T*r*B, G.T*v, [G.T*u*G for u in z]))
+        D = sp.Matrix(rows)-sp.ones(len(rows),1)*sp.Matrix([rows[0]])
+        assert rank(D)==rank(D[:,:8])+rank(D[:,8:])
+        differences.extend(D.tolist())
+    D = sp.Matrix(differences)
+    assert D.cols == 76 and rank(D[:,:8]) == 8 and rank(D[:,8:]) == 61 and rank(D)==69
+    # (1, Gram) adds four rows. For t=1 the columns reduce, up to scale,
+    # to exp(3*x^2/8), 1 and x^2. Strict convexity separates three x^2.
+    # At t=5/4 the first two Gram entries no longer coincide.
+    assert 3*sp.Rational(1,16)/8 > 0 and (sp.Rational(5,4))**-2 != 1
+    print("One patch: analytic solution and connection, 4 points,",len(frames),
+          "frames. Within-point span 69, full span 69+4=73 of 77.")
+
+    # Check the four functionals on an arbitrary algebraic curvature,
+    # not just on one solution. The normal-normal block must disappear.
+    free = iter(sp.symbols("r:21"))
+    U = sp.zeros(6)
+    for i,j in combinations_with_replacement(range(6),2):
+        U[i,j] = U[j,i] = next(free)
+    U[2,3] = U[3,2] = U[1,4]-U[0,5]
+    V0 = sp.Matrix(4,2,sp.symbols("v:8"))
+    T0,_ = residual(U,V0,[sp.zeros(4),sp.zeros(4)])
+    C = (T0-eta*(eta*T0).trace()/2)[0,:]
+    S = sp.Matrix(3,3,lambda i,j: sum(entry(U,k,i+1,k,j+1) for k in space))
+    assert sp.expand(C[0]+S.trace()/2+3*sum(b*b for b in V0)/2)==0
+    assert sp.simplify(T0[1:,1:]-U[:3,:3]+S+3*V0[1:,:]*V0[1:,:].T)==sp.zeros(3)
+    assert all(sp.expand(v).free_symbols.isdisjoint(U[:3,:3].free_symbols) for v in C)
+    assert C.jacobian(sorted(U.free_symbols,key=str)).rank() == 4
+
+    # The proper signed permutations average any linear correction
+    # from the three normal-spatial constraints to zero.
+    group = []
+    for p in permutations(range(3)):
+        for sgn in product((-1,1),repeat=3):
+            G = sp.eye(3)[:,p]*sp.diag(*sgn)
+            if G.det()==1:
+                group.append(G)
+    assert len(group)==24 and sum(group,sp.zeros(3))==sp.zeros(3)
+    for i,j in combinations_with_replacement(range(3),2):
+        E = sp.zeros(3)
+        E[i,j] = E[j,i] = 1
+        assert sum((G.T*E*G for G in group),sp.zeros(3))==8*E.trace()*sp.eye(3)
+        assert all(sum((G[k,l]*G.T*E*G for G in group),sp.zeros(3))==sp.zeros(3)
+                   for k,l in product(range(3),repeat=2))
+
+    # Two opposite tilts leave just the trace.
+    z0,z1,z2,z3,b = sp.symbols("z0:4 b")
+    stress = sp.diag(z0,b,b,b)
+    stress[1:,0] = sp.Matrix([z1,z2,z3])
+    stress[0,1:] = stress[1:,0].T
+    eqs = []
+    for u in (-1,1):
+        L = boost(1,u)
+        sr = L.T*stress*L
+        eqs += [sr[1,1]-sr[2,2],sr[1,2],sr[1,3]]
+    assert sp.linsolve(eqs,z0,z1,z2,z3,b)==sp.FiniteSet((-b,0,0,0,b))
+
+    # Independent control for the missing one-number calibration.
+    # Flat spatial sections of exp(2Ht), constant units, torsion free.
+    h0 = sp.symbols("H",positive=True)
+    curvature0 = sp.diag(1,1,1,-1,-1,-1)*h0**2
+    T0,Z0 = residual(curvature0,sp.zeros(4,2),[sp.zeros(4),sp.zeros(4)])
+    C0 = T0[0,0]-(eta*T0).trace()/2
+    assert T0==-3*h0**2*eta and C0==3*h0**2 and Z0==sp.zeros(2,1)
+    assert T0[1:,1:] == sp.eye(3)*C0
+    print("Four initial constraints recovered. After rotations and opposite tilts T=lambda*g.")
+    print("With the initial scalar omitted: lambda=-3H^2, C00=3H^2.")
+
+
+def measured_patch(c, markers):
+    """Test every old directional response where the prediction is calibrated."""
+    def prepare(t0, x0):
+        def sample(points):
+            out = np.zeros((len(points), 74))
+            for row, point in zip(out, points):
+                t, x = t0+point[0], x0+point[1]
+                a = -5*math.log(t)/32+3*(t**4-1)/128+3*t*t*x*x/16
+                dt = -5/(32*t)+3*t**3/32+3*t*x*x/8
+                dx = 3*t**2*x/8
+                A, U = math.exp(a), math.sqrt(t)
+                row[:16] = np.diag([A,A,U,U]).ravel()
+                phi = np.array([math.log(t)/4, x*x/4+(t*t-1)/8])
+                row[64:66] = c.a*np.tanh(phi/4)
+                for i,(p,q) in enumerate(((1/(4*t),0), (t/4,x/2))):
+                    row[66+4*i:68+4*i] = 4*p/A,-4*q/A
+                    K = row[16+24*i:40+24*i].reshape(4,6)
+                    K[0,0], K[1,0] = dx+q,dt+p
+                    K[2,1] = K[3,2] = U/A*(1/(2*t)+p)
+                    K[2,3] = K[3,4] = U/A*q
+            return out
+        return sample
+
+    print("Inhomogeneous calibration, worst of four locations, 74 rows and two orientations")
+    print(" n    frame      link       ell       y")
+    for n in (8,16,32,64):
+        worst = np.zeros(4)
+        for t,x in ((1,0),(1,.25),(1.25,0),(1,.5)):
+            answer = abs(c.issued_source(n, prepare(t,x), markers))
+            assert answer.shape == (74,2)
+            worst = np.maximum(worst, [a.max() for a in np.split(answer, [16,64,66])])
+        print("%2d" % n,*(format(z,".8g") for z in worst),flush=True)
+        assert np.all(worst < np.array([5,n,5,5])/n**2)
+
+
 if __name__ == "__main__":
     geometry()
     symbols()
     weights()
     two_fields()
+    prediction_sector()
     with TemporaryDirectory() as tmp:
         owner = read_owner(Path(tmp))
         markers = owner.literal_retention()
         prices(owner, markers)
         slab_clock(owner, markers)
+        measured_patch(owner, markers)
     print("Conditional implication only. GR_closed=false.")
