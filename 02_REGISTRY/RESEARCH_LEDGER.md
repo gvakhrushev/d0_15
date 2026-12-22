@@ -51,11 +51,20 @@ review. The original raw response problem remains separate.
 
 ### Reuse these counterexamples first
 
-The [#458 archive](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) and the
-[#461 archive](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md) include
-the results published by the merge of #462. The links to the original
-experiments retain their revisions. Check later corrections before reuse.
+The [#458 archive](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) covers
+[§§1–17](https://github.com/gvakhrushev/d0_15/commit/e3aa450bfa9806d01533e4a3f27aa3b660732eb3). The [#461 archive](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md)
+covers [through §8](https://github.com/gvakhrushev/d0_15/commit/0c15836c158d46c398eb54a52f0b934b3549a8d3). Use the indicated versions of the clocks.
 
+* **Check the handoff.** [#458 §17](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#renewal)
+  compares the next receipt with the one after it. An independent selection
+  between them can conceal a charge on every transfer.
+* **Read both answers from one trial.** [#458 §14](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#paired-record)
+  relates the two-bit joint distribution to the signed change in price.
+  Pairing different trials can erase the signal.
+* **Test the proposed law.** [#458 §§15–16](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#binary)
+  distinguish repeating a preparation from forcing one answer for different
+  roundings. Even after solving 56 internal equations a regular solution
+  has both cheaper and dearer continuations in this test.
 * **Price on return.** In [#458 §10](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#area)
   each address returns with the same total weight. The price still depends
   on how often a direction is delayed twice in succession. Test whether the
