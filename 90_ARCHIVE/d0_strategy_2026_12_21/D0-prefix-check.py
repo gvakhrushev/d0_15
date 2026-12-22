@@ -1,4 +1,4 @@
-"""Finite checks for §§29–93, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–94, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3460,8 +3460,8 @@ def paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, D, compose, id
     amplitude = [one]
     for _ in range(4):
         amplitude.append(mul(amplitude[-1], (0, 1, 0, 0)))
-    for T in (base, variant):
-        word = (T, B, L, B, D, T, D, L)
+    def audit(word, bills, feedback, count):
+        cuts = []
         turn, edges, total = identity, 0, 0
         colours = [bin(i).count("1") % 2 for i in range(32)]
         orig = colours[:]
@@ -3484,16 +3484,23 @@ def paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, D, compose, id
                     edges += 1
                     total += bill
             assert None not in nxt
-            assert total-before == (512, 208, 80, 208, 80, 512, 80, 80)[t]
+            assert total-before == bills[t]
             colours = nxt
             # P is the medium zero subspace. F = P U* Q U P.
-            charge = (p if t in (0, 5) and T == variant else
-                      p2 if t in (0, 1, 3, 5) else one if U == L else zero)
+            cuts.append((turn, colours))
+            charge = feedback[t]
             for i, j in product((0, 1), repeat=2):
                 f = add(*(mul(U[r][i], U[r][j]) for r in (2, 3)))
                 assert f == (charge if i == j else zero)
-        assert colours == orig and (edges, total) == (512, 1760)
+        assert colours == orig and (edges, total) == (count, sum(bills))
         assert turn == identity
+        return cuts
+
+    for T in (base, variant):
+        charge = p if T == variant else p2
+        audit((T, B, L, B, D, T, D, L), (512, 208, 80, 208, 80, 512, 80, 80),
+              (charge, p2, one, p2, zero, charge, zero, one), 512)
+    receipt_check(add, mul, scale, zero, one, p, base, variant, B, D, audit)
 
 
 def old_disagreement(add, mul, scale, zero, one, powers, actual, bare, weight, score, names, nonneg):
@@ -3724,6 +3731,52 @@ def two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, D, S, co
     assert ordinary == p2 and transported == scale(2, powers[4])
 
 
+def receipt_check(add, mul, scale, zero, one, p, base, variant, B, D, audit):
+    # §94. At the fourth cut only work has been undone. After the
+    # diagnostic cut run the transposed half so the clock is closed.
+    a = (0, 1, 0, 0)
+    p2 = mul(p, p)
+    ordinary = scale(4, mul(p, p2))
+    assert ordinary == (-4, 0, 8, 0)
+    for T in (base, variant):
+        changed = int(T == variant)
+        diag, sine = (p, a) if changed else (a, p)
+        A = [[diag, scale(-1, sine)], [sine, diag]]
+        work = [[A[i%2][j%2] if i//2 == j//2 else zero for j in BITS] for i in BITS]
+        half = (T, B, work, D)
+        word = half+tuple([list(r) for r in zip(*U)] for U in reversed(half))
+        charge = p if changed else p2
+        cuts = audit(word, (512, 208, 208, 80, 80, 208, 208, 512),
+                     (charge, p2, zero, zero, zero, zero, p2, charge), 576)
+        desired = one if changed else ordinary
+        for tick in (2, 4):
+            U, colours = cuts[tick-1]
+            for i in range(32):
+                prior = bin(i).count("1") % 2
+                mass = [zero, zero]
+                for j in BITS:
+                    amp = U[j][i//8]
+                    if tick == 4:
+                        assert colours[8*j+i%8] == ((bin(8*j+i%8).count("1") % 2) ^ changed)
+                        if i//8 % 2 != j % 2:
+                            assert amp == zero
+                    if i//16 != j//2:
+                        parity = prior ^ colours[8*j+i%8]
+                        mass[parity] = add(mass[parity], mul(amp, amp))
+                        r, x, t, y = amp
+                        if parity:
+                            assert r == t == 0
+                            assert mul(amp, amp) == (2*x*y-y*y, 0, (x-y)**2+y*y, 0)
+                        else:
+                            assert x == y == 0
+                assert add(*mass) == desired
+                if tick == 2:
+                    assert mass[0] == (p2 if changed else mul(ordinary, p))
+                else:
+                    assert mass[changed] == zero
+                    assert mass[1-changed] == desired
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -3793,6 +3846,7 @@ if __name__ == "__main__":
     print("Same-time orders: 880 each or 1120 expanded, identical heat, exact error p^6 on a reversed block")
     print("Visible selector: exact verdict forces at least 16p^12 old-bit error per reversal without a spare tag")
     print("One empty input: direct loss at least p^14, order gap at least 8p^18, dephased gap zero")
+    print("Old status: odd endpoints cannot certify a certain flip, both retuned work returns cost 2016 over 8 stages")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

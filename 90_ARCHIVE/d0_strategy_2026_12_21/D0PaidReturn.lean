@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82, §§85–86 and §§88–93. This file uses the existing verification
+/-! Results on the second line, §§60–82, §§85–86 and §§88–94. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1286,5 +1286,113 @@ theorem blank_response_descent {p a qp qm c : ℝ}
   exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (mul_ne_zero ha hp.ne'))
 
 #print axioms blank_response_descent
+
+/-- Interior charges and both equal-parity halves can have either sign. -/
+theorem integer_price_power {p : ℝ} (hp : 0 < p) (gold : p+p^2 = 1) (m : ℤ) :
+    ∃ x y : ℤ, p^m = x + y*p := by
+  induction m using Int.induction_on with
+  | zero => exact ⟨1, 0, by simp⟩
+  | succ n ih =>
+    obtain ⟨x,y,e⟩ := ih
+    refine ⟨y, x-y, ?_⟩
+    rw [zpow_add₀ hp.ne', zpow_one, e]
+    push_cast
+    linear_combination y * gold
+  | pred n ih =>
+    obtain ⟨x,y,e⟩ := ih
+    refine ⟨x+y, x, ?_⟩
+    rw [zpow_sub₀ hp.ne', zpow_one, e, div_eq_iff hp.ne']
+    push_cast
+    linear_combination -x * gold
+
+/-- Every accepted cell has odd difference of the two endpoint
+information counts. After adding signed histories within a cell
+the amplitude is sqrt p times (x + y*p). The probability of all the
+cells together can never be one. No upper bound on the charges. -/
+theorem odd_receipt_ne_one {ι : Type} [Fintype ι] {p : ℝ}
+    (hp : 0 < p) (gold : p+p^2 = 1) (x y : ι → ℤ) :
+    ∑ i, p*((x i : ℝ) + y i*p)^2 ≠ 1 := by
+  have ir : Irrational p := by
+    have root : p+1 = Real.goldenRatio := by
+      have eq : (p+1-Real.goldenRatio)*(p+Real.goldenRatio) = 0 := by
+        nlinarith [Real.goldenRatio_sq]
+      exact sub_eq_zero.mp ((mul_eq_zero.mp eq).resolve_right
+        (add_pos hp Real.goldenRatio_pos).ne')
+    rw [show p = Real.goldenRatio - 1 by linarith]
+    simpa using Real.goldenRatio_irrational.sub_ratCast 1
+  let a (i : ι) : ℤ := 2*x i*y i - y i^2
+  let b (i : ι) : ℤ := (x i-y i)^2+y i^2
+  have expand (i : ι) : p*((x i : ℝ)+y i*p)^2 = a i + (b i : ℝ)*p := by
+    dsimp [a,b]
+    push_cast
+    linear_combination (2*x i*y i + (p-1)*(y i:ℝ)^2) * gold
+  have bound : ∑ i, a i ≤ 2 * ∑ i, b i := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum (fun i _ => ?_)
+    dsimp [a,b]
+    linarith [sq_nonneg (x i-2*y i), sq_nonneg (x i-y i)]
+  intro total
+  simp_rw [expand] at total
+  rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Int.cast_sum, ← Int.cast_sum] at total
+  have ne : ∑ i, b i ≠ 0 := by
+    intro h
+    rw [h, mul_zero] at bound
+    rw [h] at total
+    have ha : ((∑ i, a i : ℤ) : ℝ) ≤ 0 := by exact_mod_cast bound
+    rw [Int.cast_zero, zero_mul, add_zero] at total
+    linarith
+  apply ir.ne_rational (1 - ∑ i, a i) (∑ i, b i)
+  rw [eq_div_iff (by exact_mod_cast ne : ((∑ i, b i : ℤ) : ℝ) ≠ 0)]
+  push_cast at total ⊢
+  linarith
+
+#print axioms integer_price_power
+#print axioms odd_receipt_ne_one
+
+/-- A common number of fresh letters at the two ends adds their
+word costs as amplitudes and their B-counts to the address colours.
+Internal visits are charged twice in the doubled exponent. -/
+theorem fresh_receipt_parity (net oldIn oldOut k b c fullIn fullOut : ℤ)
+    (left : fullIn % 2 = (oldIn+b) % 2)
+    (right : fullOut % 2 = (oldOut+c) % 2) :
+    (2*net-fullIn-fullOut + (k+b) + (k+c)) % 2 = (oldOut-oldIn) % 2 := by
+  omega
+
+/-- Path form of the obstruction. A cell is a terminal address.
+The inner sum is coherent, the outer sum retains every accepted
+address. Integer coefficients permit signs, multiplicities and
+padding by zero when the numbers of paths differ. -/
+theorem odd_paid_paths_ne_one {ι κ : Type} [Fintype ι] [Fintype κ]
+    {p a : ℝ} (hp : 0 < p) (gold : p+p^2 = 1) (root : a^2 = p)
+    (sign power : ι → κ → ℤ) :
+    ∑ i, (a * ∑ j, (sign i j : ℝ) * p^(power i j))^2 ≠ 1 := by
+  choose x y rep using fun i j => integer_price_power hp gold (power i j)
+  let X (i : ι) := ∑ j, sign i j * x i j
+  let Y (i : ι) := ∑ j, sign i j * y i j
+  have eq (i : ι) : ∑ j, (sign i j : ℝ) * p^(power i j) =
+      (X i : ℝ) + (Y i : ℝ)*p := by
+    dsimp [X, Y]
+    push_cast
+    rw [Finset.sum_mul, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [rep i j]
+    ring
+  intro total
+  apply odd_receipt_ne_one hp gold X Y
+  rw [← total]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [eq i, mul_pow a, root]
+
+#print axioms fresh_receipt_parity
+#print axioms odd_paid_paths_ne_one
+
+/-- Rebilling an unchanged paid path by integers cannot change the
+difference of the two endpoint colours. The interior cancels. -/
+theorem fixed_path_colour (net net' i j i' j' : ℤ)
+    (same : 2*net-i-j = 2*net'-i'-j') :
+    (j-i) % 2 = (j'-i') % 2 := by
+  omega
+
+#print axioms fixed_path_colour
 
 end D0PaidReturn
