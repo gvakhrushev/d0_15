@@ -1,0 +1,21 @@
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+Paid turn literal counts [64, 64] gain ['1', '1'] weights ['1', '1'] Einstein residual 0
+Paid turn own counts [144, 144] gain ['9/4', '9/4'] weights ['1', '1'] Einstein residual 0
+Paid turn shared counts [160, 144] gain ['5/2', '9/4'] weights ['20/19', '18/19'] Einstein residual 8/475
+Paid turn opposite counts [128, 144] gain ['2', '9/4'] weights ['16/17', '18/17'] Einstein residual -8/425
+Paid turn mirror counts [144, 160] gain ['9/4', '5/2'] weights ['18/19', '20/19'] Einstein residual -8/475
+Active cuts, smooth prices and derivatives {'literal': 262144, 'own': 589824, 'shared': 589824, 'opposite': 589824, 'mirror': 589824}
+Exact wave, reference, frame, M bits, R bits, integer digest own 262144 9613 1342 0457231b994e8b873d0b995ff25b0646c4dc15c5e9ae55ab002766d3c332d10d
+Finite field comparisons own literal 1 148 of 148 zero, angles 74 of 74, signed density 0
+Finite field comparisons own own 1 148 of 148 zero, angles 74 of 74, signed density 0
+Finite field comparisons own shared 20/19 144 of 148 zero, angles 72 of 74, signed density -1/76
+Finite field comparisons own opposite 16/17 144 of 148 zero, angles 72 of 74, signed density 1/68
+Finite field comparisons own mirror 18/19 144 of 148 zero, angles 72 of 74, signed density 1/76
+Joint neighbouring v probes -1 shared price density 0
+Joint neighbouring v probes 1 shared price density -1/38
+Exact wave, reference, frame, M bits, R bits, integer digest shared 262144 9634 1334 22177bd9b44a5460d2b6bc3a17b05beeb3df4648a919d0fbceccbe6d2fd56673
+Finite field comparisons shared literal 1 144 of 148 zero, angles 72 of 74, signed density 1/80
+Finite field comparisons shared own 1 144 of 148 zero, angles 72 of 74, signed density 1/80
+Finite field comparisons shared shared 20/19 148 of 148 zero, angles 74 of 74, signed density 0
+Finite field comparisons shared opposite 16/17 144 of 148 zero, angles 72 of 74, signed density 9/340
+Finite field comparisons shared mirror 18/19 144 of 148 zero, angles 72 of 74, signed density 1/40
