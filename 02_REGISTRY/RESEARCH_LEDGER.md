@@ -50,10 +50,17 @@ review. The original raw response problem remains separate.
 
 ### Reuse these counterexamples first
 
-The [#458 archive](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) includes [§§1–21](https://github.com/gvakhrushev/d0_15/commit/6d0b129335832f0f46dcd3d2a70f1666bbca39d2)
-and [§18a from #469](https://github.com/gvakhrushev/d0_15/commit/ed4eca9f0505aab8ab602335267b241ee40ae642). The [#461 archive](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md)
-runs through [§11](https://github.com/gvakhrushev/d0_15/commit/6428da00435a8e631bdb7316d5ce5820651fa7a4). Use the recorded clocks.
+The [two readings on one returned word](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#birth-return)
+come from [#458 through §27](https://github.com/gvakhrushev/d0_15/commit/2cc4af729c58926f4c74bfbe3587fb5fc619e8d4).
+The [comparison at equal gain](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#no-factor)
+comes from [#469 §18б](https://github.com/gvakhrushev/d0_15/commit/1bfedfac742a7d168f9c4037d332e05dd372c884).
+The [#461 archive](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md) now includes
+[§13](https://github.com/gvakhrushev/d0_15/commit/04dad9c1282da3dc3e9fa22c360de1003763a433).
+Use the same preparation, receipt times and clock as the cited proof.
 
+* **Which inputs are visible?** [#461 §13](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#cones) traces every input to the two readers, including information supplied in advance.
+  [#458 §27](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#birth-return) follows the actual answer back to the birth of the old pair.
+  Even with both readings, the [independent calculation for #469 §18б](gr_assembly/reviews/same-gain-returns-do-not-fix-source.md) finds a persistent difference in four frame equations at equal gain.
 * **What reaches the receiver?** [#461 §11](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#direct) relates one unnormalized response to the price. Conditional answers can agree at different prices.
   [#458 §§17–20](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#wait) test the delay within B. Verify [who can set the rate](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#common) and [the weight of old issues](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#exact-gain).
   [#458 §21](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#nested) uses the output before the last change of basis. Two tests of A and a complete origin check then fix every payment after first disclosure if the reader receives the paid transfer.
