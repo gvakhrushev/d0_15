@@ -1419,6 +1419,48 @@ def price_window(v, markers, P, U, F, depth, mu, active, parent, turn):
     pi = np.searchsorted(first,pi)
     assert np.max(abs(np.bincount(pi,weights=prior)-first_mu))<1.e-12
 
+    # §7.7с.2, with calls at the first birth and at the actual final
+    # delivery only. pi reads the ancestor, not a final bit after g.
+    p = v.p
+    ba = parent[n:][pi==1]
+    assert len(ba)==2048 and len(np.unique(ba))==len(ba)
+    assert np.all(stage[ba]==L-1)
+    mix = U[first[1:],:][:,ba].toarray()
+    assert np.all(np.abs(mix[1])>0)
+    assert np.max(abs(math.sqrt(p)*mix[0]+p*mix[1]))<1.e-14
+    # All three early probabilities and only the late BB probability.
+    def coarse_check(start,last):
+        e = first_mu*start
+        e[2] = last[pi==2].sum()
+        l = np.bincount(pi,weights=last)
+        assert max(l[:2]-e[:2])<1.e-12
+        early,late = e/e.sum(),l/l.sum()
+        assert abs(early[2]-late[2]-(l[2]*(l[:2].sum()-e[:2].sum())/
+                                    (l.sum()*e.sum())))<1.e-12
+        return early, late[2]
+    for r in (.125,.25,.5):
+        early,late = coarse_check(np.ones(3),prior*(1-r))
+        assert abs(late-p**4)<1.e-12
+        assert abs(late-early[2]-(1-p**4)*r*p**4/(1-r*p**4))<1.e-12
+    # Control: unequal first B components, then a loss only on BB.
+    # Every column has norm at most one. BOTH reports agree, but the
+    # complete map fails contractivity against every final BA column.
+    start = np.array([.64,.64,.81])
+    scales = np.ones(n)
+    scales[first[2]] = math.sqrt(start[1]/start[2])
+    fake = (U@sparse.diags(scales)).tolil()
+    for k,row in enumerate(first):
+        col = parent[row]
+        fake[row,col] *= math.sqrt(start[k])
+    fake = fake.tocsr()
+    assert max(fake.multiply(fake).sum(axis=0).A1)<1+1.e-12
+    assert np.min(abs((fake[:,1].T@fake[:,ba]).toarray()))>1.e-10
+    last = prior*start[pi]*np.where(pi==2,scales[first[2]]**2,1.)
+    early,late = coarse_check(start,last)
+    assert np.max(abs(early-first_mu))<1.e-12 and abs(late-p**4)<1.e-12
+    print("Two calls",turn,"BA witnesses",len(ba),"late BB",round(late,12),
+          "one binary late report, fake column contraction rejected",flush=True)
+
     def after_one(start,tail):
         # Independent unknown response at each time, same complete B
         # in the mixed and late readings. Normalise each report once.

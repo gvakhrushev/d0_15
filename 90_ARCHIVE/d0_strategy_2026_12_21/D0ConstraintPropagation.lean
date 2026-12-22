@@ -799,6 +799,34 @@ theorem paid_matter_square (x w t : ℝ) (ht : 0 < t) :
     field_simp
     constructor <;> intro h <;> linarith
 
+/-- In the early report, A and BA are complete after the first birth.
+The BB mass z is read at the last delivery in both reports. -/
+theorem two_calls (a b c d z : ℝ) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (ha : c ≤ a) (hb : d ≤ b) (hz : 0 < z)
+    (readout : z / (c+d+z) ≤ z / (a+b+z)) :
+    c = a ∧ d = b := by
+  have x := (div_le_div_iff₀ (by linarith : 0 < c+d+z)
+    (by linarith : 0 < a+b+z)).mp readout
+  have y := le_of_mul_le_mul_left x hz
+  constructor <;> linarith
+
+/-- Equality of the total mass on one subtree forces isometry on
+every visited column. Each vertex has exactly one predecessor. -/
+theorem paid_subtree {I : Type*} [Fintype I] (mass normSq : I → ℝ)
+    (pos : ∀ i, 0 < mass i) (contract : ∀ i, normSq i ≤ 1)
+    (held : ∑ i, mass i * normSq i = ∑ i, mass i) :
+    ∀ i, normSq i = 1 := by
+  have zero : ∑ i, mass i * (1 - normSq i) = 0 := by
+    simp only [mul_sub, mul_one, Finset.sum_sub_distrib, held, sub_self]
+  intro i
+  have bound : mass i * (1 - normSq i) ≤ 0 :=
+    (Finset.single_le_sum (f := fun j ↦ mass j * (1 - normSq j))
+      (fun j _ ↦ mul_nonneg (pos j).le (sub_nonneg.mpr (contract j)))
+      (Finset.mem_univ i)).trans zero.le
+  exact le_antisymm (contract i) (sub_nonpos.mp (nonpos_of_mul_nonpos_right bound (pos i)))
+
+#print axioms two_calls
+#print axioms paid_subtree
 #print axioms paid_matter_square
 #print axioms single_tail
 #print axioms birth_alignment
