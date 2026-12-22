@@ -1,4 +1,4 @@
-"""Reproduce the constraint propagation test using the untouched #334 price."""
+"""Reproduce the constraint propagation and four comparison tests using the untouched #334 price."""
 from hashlib import sha256
 from itertools import combinations_with_replacement
 from pathlib import Path
@@ -192,8 +192,7 @@ def cosmology(c, turn):
     return sample, expected
 
 
-def prices(c):
-    markers = c.literal_retention()
+def prices(c, markers):
     origin = np.zeros((1, 4))
     central = cosmology(c, 0)[0](origin)
     print("turn n    B_ell0       B_ell15      max_error(nodes links)  max_signed_spread")
@@ -213,11 +212,143 @@ def prices(c):
                 assert np.all(turn*raw[64] > 1.) and np.all(turn*raw[65] < -.1)
 
 
+
+def slab_clock(c, markers):
+    """At each base use all the owner's thresholded loops, including both
+    sectors. Read the part of K tagged by its starting node, before division."""
+    import types
+    from fractions import Fraction
+    origin = (0,)*4
+    pad = {origin: np.zeros(74, dtype=int)}
+
+    def inner(fn, name):
+        out, = (f for f in fn.co_consts if isinstance(f, types.CodeType) and f.co_name == name)
+        return out
+
+    term = inner(inner(c.issued_source.__code__, "experiment"), "term")
+
+    def profile(t):
+        x = max(0., min(1., 2*t-.5))
+        # Integral of x^6 (1-x)^6 divided by Beta(7,7). C^6 at both ends.
+        f = sum(math.comb(13,k)*x**k*(1-x)**(13-k) for k in range(7,14))
+        return f, 2*7*math.comb(13,7)*(x*(1-x))**6
+
+    def column(n, j, step, setting):
+        def sample(points):
+            out = np.zeros((len(points), 74))
+            for row, point in zip(out, points):
+                t = j/n+point[0]
+                f, df = profile(t)
+                row[:16] = np.eye(4).ravel()
+                if setting in ("L", "M"):
+                    # lambda = -basis[3] in the 12-plane. Both groups
+                    # rotate. Omit the 0th link correction only in M.
+                    co, si = math.cos(step*f), math.sin(step*f)
+                    row[5], row[6], row[9], row[10] = co, si, -si, co
+                    row[22], row[23] = si/4, co/4
+                    row[43] = step*df
+                    row[19] = step*df if setting == "L" else 0.
+                    continue
+                if setting in ("curve", "line"):
+                    # Compare a compact change of unit on the turning
+                    # trajectory and on the true two-field solution.
+                    f = profile(2*min(t,1-t))[0]
+                    u, angle = 1+t, math.log1p(t)
+                    scale = u**(1/3)
+                    row[:16] = np.diag([1., scale, scale, scale]).ravel()
+                    v = np.array([1., 7.])/15
+                    jv = np.array([-7., 1.])/15
+                    phi, vel = angle*v, v/u
+                    if setting == "curve":
+                        phi = v*math.sin(angle)+jv*(1-math.cos(angle))
+                        vel = (v*math.cos(angle)+jv*math.sin(angle))/u
+                    phi[0] += step*f
+                    row[64:66] = c.a*np.tanh(phi/4)
+                    for a in range(2):
+                        row[66+4*a] = 4*vel[a]
+                        for k in (1,2,3):
+                            row[16+24*a+6*k+k-1] = scale*(1/(3*u)+vel[a])
+                    continue
+                if setting in ("P", "T"):
+                    if setting == "P":
+                        row[0] += step*df
+                    row[64] = c.a*math.tanh((t+step*f)/16)
+                    boost = .25
+                else:
+                    # Uniform log-slope. The two settings agree on both
+                    # plateaus and differ only in the transition.
+                    row[64] = c.a*math.tanh((t/4+step*f)/4)
+                    boost = step*df if setting == "R" else 0.
+                row[66] = 4*boost
+                for r in (1,2,3):
+                    row[16+6*r+r-1] = boost
+            return out
+
+        counts = {}
+
+        def capture(frame, event, value):
+            if event == "return" and frame.f_code is term and value is not None:
+                a = frame.f_locals
+                if a["x"] == origin and a["inc"] == 0:
+                    key = tuple(a[i] for i in ("r","s","t","u","A"))
+                    assert key not in counts and isinstance(value, (int,np.integer))
+                    counts[key] = int(value)
+
+        assert sys.getprofile() is None
+        try:
+            sys.setprofile(capture)
+            assert c.issued_source(n, sample, markers, pad) == 0
+        finally:
+            sys.setprofile(None)
+        assert len(counts) == 4*3*4*2
+        m, T = n**6, n**12
+        return 2*(2*T//m)**3*sum(counts.values())
+
+    from scipy.integrate import quad
+
+    def test(t):
+        x = math.log1p(t)
+        return profile(2*min(t,1-t))[0]*(math.sin(x)+7*math.cos(x))/(5*(1+t))
+
+    limit = quad(test,0,1,points=[.125,.375,.625,.875])[0]
+    print("Scalar unit reference on the curved path %.10f" % limit)
+    print("n sign    M-L          P-T          R-Y         curve         solution       bar")
+    for n in (8, 16, 32, 64):
+        values = {}
+        for mode in ("P","T","Y","R","M","L","curve","line"):
+            # 1/n^3 amplitude, n^3 identical spatial copies per time layer.
+            for sign in ((-1,0,1) if mode in ("curve","line") else (-1,1)):
+                values[mode,sign] = n**3*sum(column(n,j,sign/n**3,mode) for j in range(n))
+        den = 32*n**2*(2*n**12)**4
+        bar = 96*n**40*n**6*math.isqrt(n)
+        for sign in (-1,1):
+            # In units q_mult D2. Compare integers before any division.
+            assert values["Y",sign] == 0
+            delta = (values["M",sign]-values["L",sign],
+                     values["P",sign]-values["T",sign],
+                     values["R",sign]-values["Y",sign],
+                     values["curve",sign]-values["curve",0],
+                     values["line",sign]-values["line",0])
+            prices = tuple(Fraction(-d*n**3,den) for d in delta)
+            margin = Fraction(bar*n**3,den)
+            assert margin == Fraction(3*math.isqrt(n),16*n)
+            print("%2d %+2d % .9f % .9f % .9f % .9f % .9f % .7f" %
+                  (n,sign,*prices,margin), flush=True)
+            for d, v in zip(delta,(1,-1,1,1)):
+                assert -sign*d*v > bar
+            assert abs(delta[4]) < bar
+            targets = (Fraction(1,8),-Fraction(3,32),Fraction(3,4),limit,0)
+            assert all(abs(x-sign*y) < 1/n for x,y in zip(prices,targets))
+
+
 if __name__ == "__main__":
     geometry()
     symbols()
     weights()
     two_fields()
     with TemporaryDirectory() as tmp:
-        prices(read_owner(Path(tmp)))
+        owner = read_owner(Path(tmp))
+        markers = owner.literal_retention()
+        prices(owner, markers)
+        slab_clock(owner, markers)
     print("Conditional implication only. GR_closed=false.")

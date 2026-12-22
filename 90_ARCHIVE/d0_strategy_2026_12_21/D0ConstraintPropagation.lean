@@ -108,6 +108,58 @@ theorem quadratic_symbol (T : I → I → I → I → ℝ)
   · subst k; exact (fst _ _ _ _).trans (cross _ _ _)
   · subst l; rw [fst, snd]; exact cross _ _ _
 
+/-- The two actual signed counts have opposite, resolved signs when
+    the linear term dominates both the readout resolution and the error. -/
+def resolved (bar plus minus : ℝ) : Prop :=
+  (bar < plus ∧ minus < -bar) ∨ (bar < minus ∧ plus < -bar)
+
+theorem unresolved_bound {bar plus minus u err : ℝ}
+    (p : |plus - u| ≤ err) (m : |minus + u| ≤ err)
+    (h : ¬resolved bar plus minus) : |u| ≤ bar + err := by
+  rw [abs_le] at p m ⊢
+  constructor
+  · by_contra! hn
+    exact h (Or.inr ⟨by linarith, by linarith⟩)
+  · by_contra! hn
+    exact h (Or.inl ⟨by linarith, by linarith⟩)
+
+theorem recovered_control {bar plus minus err : ℝ} (p : |plus| ≤ err)
+    (m : |minus| ≤ err) (small : err ≤ bar) : ¬resolved bar plus minus := by
+  rw [abs_le] at p m
+  rintro (more | less)
+  · exact (not_lt.mpr (p.2.trans small)) more.1
+  · exact (not_lt.mpr (m.2.trans small)) less.1
+
+/-- Pointwise, the frame and the old units mix with the angular rows.
+    All these columns must be tested before solving any internal row.
+    The geometric maps realizing the onto hypotheses are given in §0. -/
+theorem four_comparisons {E A Y U : Type*}
+    (e : E → ℝ) (a : A → ℝ) (y : Y → ℝ) (u : U → ℝ)
+    {P Q R S : Type*}
+    (L : P → A) (X : Q → E) (B : Q → A) (C : R → A) (Y' : R → Y) (F : S → U)
+    (ontoL : Function.Surjective L) (ontoX : Function.Surjective X)
+    (ontoY : Function.Surjective Y') (ontoF : Function.Surjective F)
+    (angular : ∀ p, a (L p) = 0) (spatial : ∀ q, e (X q) + a (B q) = 0)
+    (unit : ∀ s, u (F s) = 0) (origin : ∀ r, y (Y' r) + a (C r) = 0) :
+    (∀ z, a z = 0) ∧ (∀ z, e z = 0) ∧ (∀ z, u z = 0) ∧ (∀ z, y z = 0) := by
+  have ha : ∀ z, a z = 0 := by
+    intro z
+    obtain ⟨p,rfl⟩ := ontoL z
+    exact angular p
+  refine ⟨ha, ?_, ?_, ?_⟩
+  · intro z
+    obtain ⟨q,rfl⟩ := ontoX z
+    simpa [ha] using spatial q
+  · intro z
+    obtain ⟨s,rfl⟩ := ontoF z
+    exact unit s
+  · intro z
+    obtain ⟨r,rfl⟩ := ontoY z
+    simpa [ha] using origin r
+
+#print axioms unresolved_bound
+#print axioms recovered_control
+#print axioms four_comparisons
 #print axioms prefix_obstruction
 #print axioms linear_symbol
 #print axioms quadratic_symbol

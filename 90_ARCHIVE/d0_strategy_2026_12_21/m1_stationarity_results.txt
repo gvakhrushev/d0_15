@@ -19,7 +19,20 @@ turn n    B_ell0       B_ell15      max_error(nodes links)  max_signed_spread
 +1 16  1.4041239251 -0.2022413940  0.00413525 0.0283294  1.43026e-05
 +1 32  1.4010292559 -0.2005587432  0.00102926 0.0141275  1.31625e-06
 +1 64  1.4002568994 -0.2001394308  0.000256956 0.00705893  8.97821e-08
+Scalar unit reference on the curved path 0.4591302159
+n sign    M-L          P-T          R-Y         curve         solution       bar
+ 8 -1 -0.126007466  0.093222813 -0.721923050 -0.461506655 -0.000129499  0.0468750
+ 8 +1  0.126007466 -0.093224082  0.769524068  0.461509705  0.000135962  0.0468750
+16 -1 -0.125007632  0.093758562 -0.748049849 -0.459611627 -0.000032850  0.0468750
+16 +1  0.125007632 -0.093758607  0.751965783  0.459614103  0.000033232  0.0468750
+32 -1 -0.125001907  0.093752860 -0.749798393 -0.459249851 -0.000008240  0.0292969
+32 +1  0.125001907 -0.093752862  0.750216152  0.459256698  0.000008254  0.0292969
+64 -1 -0.125002384  0.093750726 -0.749977051 -0.459160753 -0.000002061  0.0234375
+64 +1  0.125002384 -0.093750726  0.750026763  0.459161018  0.000002061  0.0234375
 Conditional implication only. GR_closed=false.
+'D0.ConstraintPropagation.unresolved_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.recovered_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.four_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.prefix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.linear_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.quadratic_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
