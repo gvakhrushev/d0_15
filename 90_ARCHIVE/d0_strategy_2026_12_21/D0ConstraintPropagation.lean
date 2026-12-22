@@ -634,6 +634,70 @@ theorem two_receipts {J X Y Z : Type*} [Fintype Y] [Fintype Z]
   exact fun s ↦ (fee s).trans ((fee j).symm.trans hj)
 
 #print axioms two_receipts
+/-- Repeating a reading on a single occupied ray. There may be
+arbitrarily many distinguishable internal paths in each terminal path. -/
+theorem serial_on_ray {I J : Type*} [Fintype I] [Fintype J]
+    (a : I → ℂ) (b : J → ℂ) :
+    (∑ i, ∑ j, ‖b j * a i‖^2) = (∑ i, ‖a i‖^2) * (∑ j, ‖b j‖^2) := by
+  simp only [norm_mul, mul_pow, ← Finset.sum_mul, ← Finset.mul_sum]
+  exact mul_comm _ _
+
+/-- A common receipt is paid only once. Compare the odds on two
+deadlines in each of the three configurations of the two readers.
+The B total can differ between configurations, not within a pair. -/
+theorem paired_odds (leftRatio rightRatio joint a b u v w t s d : ℝ)
+    (ha : 0 < a) (hb : 0 < b) (ht : 0 < t)
+    (hs : 0 < s) (hd : 0 < d)
+    (first : leftRatio * (a / t) = w * u / t)
+    (second : rightRatio * (b / s) = w * v / s)
+    (both : joint * (a*b / d) = w * (u*v) / d) :
+    leftRatio * rightRatio = w * joint := by
+  field_simp at first second both
+  apply mul_right_cancel₀ (show a*b ≠ 0 by positivity)
+  calc
+    _ = (leftRatio*a)*(rightRatio*b) := by ring
+    _ = (w*u)*(w*v) := by rw [first, second]
+    _ = w*(w*u*v) := by ring
+    _ = _ := by rw [← both]; ring
+
+/-- The late reading may also have extra common attenuation h.
+Unchanged odds force both the passage and that extra factor to be one. -/
+theorem receipt_through (w h i j k : ℝ)
+    (hw : w ≤ 1) (hh : h ≤ 1) (hp : 0 < h)
+    (bill : i*j = (w*h)*k) (left : i=1) (right : j=1) (pair : k=1) :
+    w=1 ∧ h=1 := by
+  rw [left,right,pair,one_mul,mul_one] at bill
+  have high := mul_le_mul_of_nonneg_right hw hp.le
+  have h1 : h=1 := by linarith
+  rw [h1,mul_one] at bill
+  exact ⟨bill.symm,h1⟩
+
+/-- If the B total is known only as a sum, one and two readings
+of the same name give a sum of nonnegative discrepancies. -/
+theorem double_check {I : Type*} [Fintype I] (μ w x : I → ℝ)
+    (hm : ∀ i, 0 < μ i) (total : ∑ i, μ i = 1)
+    (hw : ∀ i, 0 ≤ w i) (cost : ∀ i, w i ≤ 1)
+    (test : 1+(∑ i, μ i*w i*x i^2) ≤ 2*(∑ i, μ i*w i*x i)) :
+    ∀ i, w i = 1 := by
+  have ht : (∑ i, μ i * (1-w i+w i*(x i-1)^2)) ≤ 0 := by
+    calc
+      _ = (∑ i, μ i) + (∑ i, μ i*w i*x i^2) - 2*(∑ i, μ i*w i*x i) := by
+        rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+        exact Finset.sum_congr rfl fun i _ ↦ by ring
+      _ ≤ 0 := by rw [total]; linarith
+  have h (i : I) : 0 ≤ 1-w i+w i*(x i-1)^2 :=
+    add_nonneg (sub_nonneg.mpr (cost i)) (mul_nonneg (hw i) (sq_nonneg _))
+  intro i
+  have hi : μ i * (1-w i+w i*(x i-1)^2) ≤ 0 :=
+    le_trans (Finset.single_le_sum (f := fun j ↦ μ j * (1-w j+w j*(x j-1)^2))
+      (fun j _ ↦ mul_nonneg (hm j).le (h j)) (Finset.mem_univ i)) ht
+  have hi' := nonpos_of_mul_nonpos_right hi (hm i)
+  linarith [cost i, mul_nonneg (hw i) (sq_nonneg (x i-1))]
+
+#print axioms serial_on_ray
+#print axioms paired_odds
+#print axioms receipt_through
+#print axioms double_check
 #print axioms private_sign
 #print axioms overlap_chain
 #print axioms old_cell

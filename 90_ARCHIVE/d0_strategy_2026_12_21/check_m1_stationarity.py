@@ -1474,6 +1474,87 @@ def receipt_calibration(c, markers):
         print("One vs two actual receipts",turn,n,L,len(starts),len(ends),
               "single excess at each stage seen, intermediate filter hides it",flush=True)
 
+        # Begin only at the actual first A,B. A terminal receipt may be
+        # read once or twice, with no second traversal of the paid word.
+        # Branch A is a single ray. B totals need not factorize.
+        weights = mu[n+1:]/(1-p)
+        assert abs(weights.sum()-1)<1.e-12
+        def odds(Z, a, b, B):
+            def report(A):
+                u = p*np.array(A)
+                vB = (1-p)*np.array(B)
+                return u/(u+vB)
+            early = report(a)
+            late = report(Z*np.array(b))
+            ratios = late/(1-late)*(1-early)/early
+            r, s, j = ratios
+            return r*s/j,early,late
+        for Z in (1.,.85,p*p):
+            a, b = (.53,.92), (.21,.68)
+            reading,_,_ = odds(Z,(*a,math.prod(a)),(*b,math.prod(b)),
+                               (.2,.6,.17))
+            assert abs(reading-Z)<1.e-12
+            # One shared cost on early A masks even the paired reading.
+            reading,E,D = odds(Z,[Z]*3,[1.]*3,[Z]*3)
+            assert abs(reading-1)<1.e-12
+            assert np.max(abs(E-p)+abs(D-p))<1.e-12
+
+        # Unknown reception on each name cannot mask a literal charge
+        # on B when the same reception is repeated on its returned ray.
+        def moments(masses,w,x):
+            s1 = np.sum(masses*w*x)
+            s2 = np.sum(masses*w*x*x)
+            deficit = np.sum(masses*(1-w))
+            assert abs(masses.sum()-1)<1.e-12 and np.min(masses)>0
+            assert 0<np.min(w)<=np.max(w)<=1.
+            assert abs(1-2*s1+s2-deficit-np.sum(masses*w*(x-1)**2))<1.e-12
+            return s1,s2,deficit
+        w = np.full_like(weights,p*p)
+        r1,r2,_ = moments(weights,w,1/w)
+        assert abs(r1-1)<1.e-12 and abs(p/(p+(1-p)*r2)-p*p)<1.e-12
+        zeta = np.arange(weights.size)
+        w = np.where(zeta%3==1,p*p,1.)
+        r1,r2,loss = moments(weights,w,1/w)
+        assert abs(r1-1)<1.e-12 and r2>1+loss>1.
+        moments(weights,w,.3+(zeta%13)/7)
+
+        # m-th actual positive receipt on each path or the last paid
+        # delivery if it never gets that far. Include delayed outcomes.
+        ordinal = np.zeros(m,dtype=int)
+        for y in range(2,m):
+            ordinal[y] = ordinal[parent[y]]+int(active[y])
+        assert np.array_equal(ordinal[A],np.arange(L+1))
+        minimum = 1.
+        for j in range(1,L):
+            terminal = ((ordinal==j)&active) | ((depth==L)&(ordinal<j))
+            assert terminal[A].sum()==1 and terminal[A[j]]
+            terminal[A[j]] = False
+            B = np.flatnonzero(terminal)
+            q = mu[B]/(1-p)
+            assert min(depth[B])>=j
+            # Each full name has exactly one such prefix.
+            hits = terminal.copy().astype(int)
+            for t in range(1,L+1):
+                ids = np.flatnonzero(depth==t)
+                hits[ids] += hits[parent[ids]]
+            assert np.all(hits[n+1:]==1) and hits[n]==0
+            lag = depth[B]>j
+            minimum = min(minimum,q[lag].sum())
+            assert q[lag].sum()>=p*p-1.e-12
+            # Even a perfectly masking first sensitivity cannot hide a
+            # single surplus unit between the j-th and next stages.
+            w = np.where(lag,p*p,1.)
+            r1,r2,loss = moments(q,w,1/w)
+            assert abs(r1-1)<1.e-12 and r2>=1+p-1.e-12
+            assert loss>=p*p*(1-p*p)-1.e-12
+            # A surplus unit only at the entrance is invisible.
+            prefix = np.r_[1.,np.full(L,p*p)]
+            w = prefix[depth[B]]/prefix[j]
+            assert np.all(w==1.)
+        print("One root, repeated terminal reading",turn,len(weights),
+              "late stages detected",L-1,"min conditional delay",round(minimum,10),
+              "shared initial loss invisible",flush=True)
+
         # Restore the passive identification for the price only. Scaling
         # every column leaves the heat conjugacy but changes the source.
         U = sparse.hstack((S,clock["R"]@g),format="csr")
@@ -1483,6 +1564,23 @@ def receipt_calibration(c, markers):
         diag = G.diagonal()
         assert np.max(abs((G-sparse.diags(diag)).data),initial=0.)<1.e-12
         assert np.count_nonzero(diag>1.e-10)==clock["ones"]+clock["middle"]
+        # Arbitrary attenuation of A and a fee on the initial pair
+        # cannot alter the extensive work determinant. The first birth
+        # row sees both the initial B and the last, full exchange.
+        assert np.max(abs(F[:,A[:-1]].data),initial=0.)<1.e-12
+        fees = np.ones(n)
+        fees[A[:-1]] = np.linspace(.1,.9,L)
+        fees[:2] = p
+        paidF = F @ sparse.diags(fees)
+        change = G-paidF@paidF.T
+        delay = np.flatnonzero((depth[:n]==1) & ~active[:n])
+        assert delay.size==1
+        expected = np.zeros(n)
+        expected[delay] = p*p*(1-p*p)
+        assert abs(diag[delay[0]]-1)<1.e-12
+        assert np.max(abs((change-sparse.diags(expected)).data),initial=0.)<1.e-12
+        print("Only first delayed row affected",turn,int(delay[0]),
+              round(p+p**4,12),flush=True)
         return [33*math.fsum(-np.log1p(-z*r*diag)) for r in (1.,p*p)]
     x, y = (check_clock(t,m) for t,m in enumerate((unit,np.array([0,2,1,3]))))
     for r,lo,hi in zip((1.,p*p),x,y):

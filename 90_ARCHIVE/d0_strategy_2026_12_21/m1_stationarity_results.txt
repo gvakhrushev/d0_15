@@ -29,7 +29,11 @@ n   centre    missed   max |d|     L*|bias|    log affinity  L^2 mean bias^2
 Dial 0322296df75c39b3622667044f9c62dcd2494076 1ab5c388eeebd1cff19121d6b5cd759ccaa0a22375259896f30c1ea1a5a65b3c
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
 One vs two actual receipts 0 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
+One root, repeated terminal reading 0 4096 late stages detected 25 min conditional delay 0.3819660113 shared initial loss invisible
+Only first delayed row affected 0 4 0.7639320225
 One vs two actual receipts 1 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
+One root, repeated terminal reading 1 4096 late stages detected 25 min conditional delay 0.3819660113 shared initial loss invisible
+Only first delayed row affected 1 4 0.7639320225
 Same heat, complete price difference 1.0 0.0001258850698
 Same heat, complete price difference 0.381966011 4.80838038e-05
 Unit torus, 56 internal equations at the centres. Matter coefficient 268435456/1502700975 0.17863531099392546
@@ -129,6 +133,10 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.delayed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.receipt_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.two_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.serial_on_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paired_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.receipt_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.double_check' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.private_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.overlap_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.old_cell' depends on axioms: [propext]
