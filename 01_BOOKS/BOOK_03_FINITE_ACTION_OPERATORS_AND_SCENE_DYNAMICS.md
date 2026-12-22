@@ -1251,6 +1251,18 @@ uses the gate, the full action and one retained comparison. Three questions dete
 
 The [proposed answers](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) await review. Conditional on them, [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) tests §03.25 by counting which old replies can still be used in time. All four preparations preserve the verdict. Only one passes every field comparison at the tested centre.
 
+### From a changed address to the first variation
+
+Apply the [action of §03.25](#0325-cvft-master-bootstrap-action) to the full history. In the [working comparison](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5б-когда-цена-меняется-вместе-с-числом-совпадений), hold the billing location, preparation and rate rule fixed on both sides of a probe. If g labels acquire a second confirmation and l lose it, then $\Delta K=g-l$. For a constant charge c per confirmation, $\Delta(\mathcal B-H)=-c(g-l)$. With a rate in $[j_-,j_+]$ the largest possible absolute change of the weighted count is
+$$
+ \tfrac12(j_++j_-)|g-l|+\tfrac12(j_+-j_-)(g+l).
+$$
+Common labels cancel. Assign the larger rate to one difference set and the smaller rate to the other, then reverse them. The maximum gives the formula. Nested sets remove the extra uncertainty at fixed $\Delta K$. A fixed arrangement that produces this nesting is a physical input to the calculation. Pairing addresses after the observed answer gives no such guarantee.
+
+In the illustrative four-place execution, the inlet has 96 gains and 128 losses. At the ranked cut the same change gives 0 gains and 32 losses. The billing rule can inspect the phase at this cut. Access to the original inlet can restore the ambiguity. Keep both signs of each of the 74 raw comparisons on every copy, the old issues and full thermal trace. The projection uses the gain of the actual clock. A bounded positive multiplier of each comparison suffices for the zero test under the norm and lift bounds of (Ск86я.6). The simultaneous probe has its own multiplier.
+
+A normalized distribution cannot fix the thermal derivative. The weights $e^{-s},2e^{-s}$ give fixed probabilities $1/3,2/3$ while $\partial_s\log Z=-1$. On a general common support $\sum_i p_i\partial_s\log p_i=0$ by normalization. Hence one still needs a mechanism for the variation of H to balance the determinant on the admitted history. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-testing-the-field-equations-on-the-same-events) gives independent geometric tests and the assumptions behind a fixed-volume comparison.
+
 ## Apparatus — sources & open obligations
 
 The endnotes identify the historical GOLDEN sources. The hypotheses and limits stated in the text govern their use.

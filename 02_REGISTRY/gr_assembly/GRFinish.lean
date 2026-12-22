@@ -120,7 +120,12 @@ theorem capacity (t : F.Tape) :
     F.tests t Reading.possible ↔ F.tests t Reading.bound := by
   have eq : Reading.possible = Reading.bound := by
     funext q
-    exact propext (first_reading_iff q.left q.right q.last)
+    apply propext
+    constructor
+    · intro real
+      exact contact_bound q.left q.right q.last
+        ((register_contact q.left q.right q.last).mp real)
+    · exact (first_reading_iff q.left q.right q.last).mpr
   rw [eq]
 
 /-- The residual cannot be hidden by a growing inverse. -/

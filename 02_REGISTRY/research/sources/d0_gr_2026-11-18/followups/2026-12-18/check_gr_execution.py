@@ -3015,7 +3015,7 @@ def issued_source(n, sample, markers, together=None):
 
 
 def issued_differences(n, base, markers, together=None, *, widths=None, frame_width=None,
-                       separate=False, jump=1):
+                       separate=False, jump=1, turn_axes=False):
     """Integer differences before division by the gain. The 48 link readings
     are on the four positive outgoing links. Perturb the old bit first.
     The frame can have its own denominator. Its 16 coordinates stay independent.
@@ -3033,6 +3033,7 @@ def issued_differences(n, base, markers, together=None, *, widths=None, frame_wi
     central = {}
 
     wide = int(scale).bit_length() > 1024
+    need(not (wide and turn_axes),"turned probe uses exact integer thresholds")
     bits = int(scale).bit_length()+64
     unit = 1 << bits
 
@@ -3102,7 +3103,8 @@ def issued_differences(n, base, markers, together=None, *, widths=None, frame_wi
             g=half(w1,w2) @ half(w3,w4)
             top=g[:4] @ inlet
             den*=g[4,4]
-            column=(2*scale*top+den)//(2*den)
+            # Conjugate the tie rule as well as the actual signed axes.
+            column=oriented_threshold(scale*top,den,turn_axes)
         need(max(abs(v) for v in column.flat) < 8*scale-int(wide), "threshold reserve")
         return b,column
 
@@ -5060,6 +5062,8 @@ def verdict_probes():
     complementary_questions()
     field_arms(markers)
     stationary_charges()
+    serial_orientations()
+    study_replay(markers)
     whole_turn(markers)
     unscaled_angles(markers)
     memory_gain()
@@ -5814,6 +5818,939 @@ def stationary_charges():
           len(np.unique(fee.sum(axis=(1,2)))),round(diff*delta,10),flush=True)
 
 
+def serial_orientations():
+    """One paid pass and its inverse at each orientation. Compare the
+    coefficient of every physical billing address, before evaluating j.
+    Five places implement two switches, a test and two inverse switches.
+    """
+    E = np.arange(16,dtype=np.int64)
+    ok = np.isin(E & 3,[1,2]) & np.isin(E >> 2,[1,2])
+    length = 5
+    n = len(E)**length
+    # A complete delayed list B is the stationary list. Only A=B can
+    # enter an internal P->Q transition. For the initial P the other
+    # n-1 choices at every B are counted analytically.
+    names = np.arange(n,dtype=np.int64)
+    head = names & 15
+    mult = np.bincount(head)
+    occ = 2*(n-1)*mult + (2*length-4)*mult
+    def flip(i):
+        return E ^ (np.isin((E>>(2*i))&3,[1,2]).astype(np.int64) * (3<<(2*i)))
+    X0,X1 = flip(0),flip(1)
+    turns = [(L,H,H[L]) for L in (E,X0) for H in (E,X1)]
+    for x in E[ok]:
+        need(sorted(int(k[x]) for _,_,k in turns)==list(E[ok]),
+             "fixed word sees every orientation once")
+    totals, exposed, tilted = [], [], []
+    for pairs in ([], [(5,9)], [(6,10)], [(5,9),(6,10)]):
+        G = E.copy()
+        for x,y in pairs:
+            G[x],G[y] = G[y],G[x]
+        paid = np.zeros_like(E)
+        clear = np.zeros_like(E)
+        for L,H,K in turns:
+            step = (L,H,G,H,L)
+            # All stationary lists, including every wrong format.
+            moved = np.zeros_like(names)
+            for i,gate in enumerate(step):
+                moved |= gate[(names>>(4*i))&15] << (4*((i+1)%length))
+            restored = np.zeros_like(names)
+            for i,gate in enumerate(step):
+                restored |= gate[(moved>>(4*((i+1)%length)))&15] << (4*i)
+            need(np.array_equal(restored,names), "literal inverse at all five sites")
+            fixed = np.bincount(head[moved==names],minlength=16)
+            need(np.array_equal(fixed,(K[G[K]]==E).astype(np.int64)),
+                 "one stationary list per fixed head, both directions")
+            bill = occ - (2*length-4)*fixed
+            paid += bill
+            clear += bill[K]
+        expected = len(turns)*occ-(2*length-4)*np.where(ok,ok.sum()-2*len(pairs),len(turns))
+        need(np.array_equal(paid,expected),"every stationary fee coefficient at full price")
+        totals.append(paid)
+        exposed.append(clear)
+        # Two admissible rates of the equal-gain adversary. These
+        # values depend on the first pair and optionally on the turn.
+        tilted.append(int(clear[(E&3)==1].sum()))
+    need(np.array_equal(totals[1],totals[2]) and
+         np.array_equal(totals[0]+totals[3],2*totals[1]),
+         "two scalar contributions have the identical coefficient")
+    need(tilted[1]-tilted[2]==2*(2*length-4)*len(turns) and
+         int(exposed[1][5]-exposed[2][5])==(2*length-4)*len(turns),
+         "a fee with access to the orientation can still split an equal count")
+    print("paid orientations, lists, common response, phase-aware split",
+          len(turns),n,int(totals[1][5]-totals[0][5]),
+          int(exposed[1][5]-exposed[2][5]),flush=True)
+
+
+# Adapted from D0_research_RU §§2–6 and d0_research_checks.py, 22 Dec 2026.
+# Keep the gates, the version test and the two billing cuts on the same words.
+FOUR_ROUTES = ((0,1,2,3),(0,2,1,3))
+
+
+def four_gate(i, word):
+    left, right = word >> 2, word & 3
+    valid = ((left==1)|(left==2)) & ((right==1)|(right==2))
+    mask = 12*valid if i < 2 else 3*(valid & (left==2))
+    return word ^ mask
+
+
+def four_clock(requests, route):
+    moved = np.zeros_like(requests)
+    for i,j in zip(route,route[1:]+route[:1]):
+        moved |= four_gate(i,(requests >> (4*i)) & 15) << (4*j)
+    return moved
+
+
+def holder_checks(requests, clocks):
+    """Queries are fixed before the hidden assignment. Histories differ
+    only in that assignment. A refusal has its own observable outcome."""
+    from fractions import Fraction as Q
+    from math import comb
+    left,right = clocks
+    different = np.flatnonzero(left!=right)
+    n = len(requests)
+    need(len(different)==65280 and Q(2*len(different),n*n)==Q(255,8388608)
+         and Q(len(different),n)==Q(255,256),"controlled and uniform contact")
+    # Fix one physical name at preparation. Both routes get that SAME name.
+    valid = [sum((4*a+b)<<(4*i) for i,(a,b) in enumerate(w))
+             for w in tuples(tuple(tuples((1,2),repeat=2)),repeat=4)]
+    x = min(k for k in valid if left[k]!=right[k])
+    reference = int(left[x])
+    # The saturated threshold is a separate control; the actual input
+    # to the four-place test is the identical pair (x,reference).
+    need(tuple(int(2>=limit) for limit in (1,-1))==(1,1),"saturated count")
+    early = ((x,reference),)*2
+    late = tuple(int(m[x]==reference) for m in clocks)
+    need(early[0]==early[1] and late==(1,0),"first distinction at the addressed contact")
+    # Deterministic decoder iff the required answer is constant on every fibre.
+    def sufficient(signals,wanted):
+        return all(s!=t or a==b for s,a in zip(signals,wanted)
+                   for t,b in zip(signals,wanted))
+    need(not sufficient(early,late) and sufficient(tuple(zip(early,late)),late),
+         "a full future profile cannot answer a local question before its contact")
+    # On the two identical rows every randomized decoder has a common
+    # parameter p. Its worst loss is at least (p+(1-p))/2; 1/2 attains it.
+    separation = Q(abs(late[0]-late[1]),2)
+    midpoint = Q(sum(late),2)
+    need(max(abs(midpoint-v) for v in late)==separation==Q(1,2),
+         "half the separation is attained by the same decoder on both inputs")
+    for m in range(1,5):
+        total = 0
+        for signs in tuples((-1,1),repeat=2*m):
+            gap = sum(signs[:m])-sum(signs[m:])
+            total += (gap>=1)!=(gap>=-1)
+        need(total==comb(2*m,m),"moving the threshold changes the problem")
+    # A one-question budget distinguishes every pair by some test.
+    # The three initial states still cannot be determined by any one test.
+    menu = [(0,0,1),(0,1,0)]
+    need(len(set(zip(*menu)))==3 and all(len(set(row))<3 for row in menu),
+         "pairwise and simultaneous identification have different quantifiers")
+    # Each distribution contains integer multiplicities out of two.
+    # The second input chooses a later response. It may not change the first.
+    def first(r,b,after,leak):
+        return r^b^(after if leak else 0)
+    def table(leak):
+        return {(b,after):Counter((first(r,b,after,leak),r^after)
+                                  for r in (0,1)) for b,after in tuples((0,1),repeat=2)}
+    def prefix(law):
+        return tuple(sum(m for (v,_),m in law.items() if v==out) for out in (0,1))
+    good = table(False)
+    need(all(prefix(row)==(1,1) for row in good.values()) and
+         all((v^r^after)==b for (b,after),row in good.items() for v,r in row),
+         "local mask, exact late readout")
+    # A uniform hidden mask can hide a forbidden dependence in the marginal.
+    need(all(prefix(row)==(1,1) for row in table(True).values()) and
+         all(first(r,b,0,False)==first(r,b,1,False) and
+             first(r,b,0,True)!=first(r,b,1,True) for r,b in good),
+         "inspect actual predecessors as well as marginal laws")
+    bad = {(b,a):Counter({(a,b):2}) for b,a in good}
+    need(all(sum(r.values())==2 for r in bad.values()) and
+         any(prefix(bad[b,0])!=prefix(bad[b,1]) for b in (0,1)),
+         "normalization alone permits dependence on a later input")
+    # Pure classical joint states on two bits have pure marginals.
+    for pair in tuples((0,1),repeat=2):
+        marginal = [sum(int((x,y)==pair) for y in (0,1)) for x in (0,1)]
+        need(sorted(marginal)==[0,1],"classical pure joint has a pure marginal")
+    print("same preparation x, reference, summary and next contact, minimax",
+          x,reference,(int(x==reference),)*2,late,"1/2; different successors",len(different),flush=True)
+
+
+def clock_event_tests():
+    """The same four-site clock unrolled in time. On the valid subspace
+    holding the format fixed, compare packet order, wire dependencies,
+    and the observed end-to-end effect of ONE input toggle, with no reset.
+    A direct effect is not transitively closed without testing composition.
+    """
+    from fractions import Fraction as Q
+    for route in FOUR_ROUTES:
+        for turns in (1,2,4):
+            gates = route*turns
+            end = len(gates)
+            line = [(t,t+1) for t in range(end-2)]
+            need(causal_counts(end-1,line)==(Q(1,2),Q(1,6)),"one carried packet")
+            # Vertices 2*t+bit; bit 0 is the left pair, bit 1 the right.
+            # Derive edges by interventions over all four valid inputs.
+            names = (5,6,9,10)
+            edges,direct = set(),set()
+            for start in range(end):
+                for bit,mask in enumerate((12,3)):
+                    for x in names:
+                        v,w = x,x^mask
+                        for i in range(start,end):
+                            v,w = four_gate(gates[i],v),four_gate(gates[i],w)
+                            for other,m in enumerate((12,3)):
+                                if (v^w)&m:
+                                    pair = (2*start+bit,2*(i+1)+other)
+                                    direct.add(pair)
+                                    if i==start:
+                                        edges.add(pair)
+            # The endpoints (first control, last target) are omitted.
+            # The two wires can interact only in the control -> target direction.
+            reach,_ = causal_reach(2*(end+1),edges)
+            interior = [i for i in range(1,2*end)
+                        if reach[0]>>i&1 and reach[i]>>(2*end+1)&1]
+            index = {v:i for i,v in enumerate(interior)}
+            induced = [(index[i],index[j]) for i,j in edges if i in index and j in index]
+            f = causal_counts(len(index),induced)
+            need(f[0]>Q(1,20) and f[1]>Q(1,2100),"valid two-wire dependency interval")
+            need(all(reach[i]>>j&1 for i,j in direct),"each influence follows a path")
+            need((0,2*end+1) not in direct and reach[0]>>(2*end+1)&1,
+                 "two controlled flips cancel an end-to-end effect")
+            witness = next((i,j,k) for i,j in sorted(direct) for h,k in sorted(direct)
+                           if h==j and (i,k) not in direct)
+            # Renaming is immaterial. Splitting every wire edge can create
+            # new events; restoring the original endpoints recovers the order.
+            size = len(index)
+            need(causal_counts(size,[(size-1-i,size-1-j) for i,j in induced])==f,
+                 "invariance under relabelling")
+            split = [(a,b) for k,(i,j) in enumerate(induced)
+                     for a,b in ((i,size+k),(size+k,j))]
+            raw = causal_counts(size+len(induced),split)
+            projected = [row & ((1<<size)-1)
+                         for row in causal_reach(size+len(induced),split)[0][:size]]
+            need(projected==causal_reach(size,induced)[0],"restriction after splitting")
+            need(raw!=f,"a gate count is not a calibrated volume")
+            print("wire order, route, turns, interior, f2,f3, after split, cancelled",
+                  route,turns,size,tuple(map(str,f)),tuple(map(str,raw)),witness,flush=True)
+
+
+def causal_reach(n, edges):
+    """Strict past and future bit sets on a finite DAG. Only interior events.
+    Input edges can be covers or full strict order. No automatic decision
+    about whether those edges describe physically executable influences.
+    Cost of bit set closure can be quadratic in n; intended for small audits.
+    """
+    from collections import deque
+    if n < 3:
+        raise ValueError("use at least three interior events")
+    adj = [set() for _ in range(n)]
+    indeg = [0]*n
+    for edge in edges:
+        if not isinstance(edge,(list,tuple)) or len(edge)!=2:
+            raise ValueError("an edge has two event indices")
+        i,j = edge
+        if not (type(i) is int and type(j) is int and 0 <= i < n and 0 <= j < n and i != j):
+            raise ValueError("invalid edge")
+        if j not in adj[i]:
+            adj[i].add(j)
+            indeg[j] += 1
+    queue = deque(i for i, d in enumerate(indeg) if not d)
+    topo = []
+    while queue:
+        i = queue.popleft()
+        topo.append(i)
+        for j in adj[i]:
+            indeg[j] -= 1
+            if indeg[j] == 0:
+                queue.append(j)
+    if len(topo) != n:
+        raise ValueError("cyclic order: unroll the clock first")
+    up = [0]*n
+    down = [0]*n
+    for i in reversed(topo):
+        for j in adj[i]:
+            up[i] |= (1 << j) | up[j]
+    for i in topo:
+        for j in adj[i]:
+            down[j] |= (1 << i) | down[i]
+    return up,down
+
+
+def causal_counts(n,edges):
+    from fractions import Fraction as Q
+    up,down = causal_reach(n,edges)
+    count = getattr(int,"bit_count",lambda x:bin(x).count("1"))
+    pairs = sum(map(count,up))
+    triples = sum(count(a)*count(b) for a,b in zip(up,down))
+    return Q(pairs,n*(n-1)), Q(triples,n*(n-1)*(n-2))
+
+
+def interval_reading(sample):
+    """Interior events in one calibrated diamond, two scalar readings each."""
+    from fractions import Fraction as Q
+    if not isinstance(sample,dict) or not all(k in sample for k in ("duration","centre","events","edges")):
+        raise ValueError("each interval needs duration, centre, events and edges")
+    tau = Q(str(sample["duration"]))
+    if tau<=0:
+        raise ValueError("positive proper duration required")
+    rows = sample["events"]
+    if not isinstance(rows,list) or not isinstance(sample["edges"],list):
+        raise ValueError("events and edges must be lists")
+    def fields(x):
+        if not isinstance(x,(list,tuple)) or len(x)!=2:
+            raise ValueError("two field values required")
+        return tuple(Q(str(v)) for v in x)
+    centre = fields(sample["centre"])
+    n = len(rows)
+    f2,f3 = causal_counts(n,sample["edges"])
+    diff = [tuple(x-y for x,y in zip(fields(row),centre)) for row in rows]
+    # Preserve both matter contributions until after the price check.
+    d0,d15 = [sum(x[i]**2 for x in diff)/(n*tau**2) for i in (0,1)]
+    a0,a15 = [sum(x[i] for x in diff)/(n*tau**2) for i in (0,1)]
+    return (f2,f3,Q(315,2)*(1-20*f2)/tau**2,d0+d15,a0,a15,d0,d15)
+
+
+def trace7(q):
+    from fractions import Fraction as Q
+    return Q(28,3)*q[0] - Q(8,9)*sum(q[1:7])
+
+
+def balance(pairs,squared):
+    trace = trace7(squared)
+    return [v-180*w+108*trace for v,w in zip(pairs,squared)]
+
+
+def compare_intervals(samples, directions=False):
+    """Exact geometry and field reconstruction. Local symbols here keep
+    the signature and the integration variable z separate from the D0 clock."""
+    import sympy as sp
+    from itertools import combinations
+    from math import factorial as fact
+    check = need
+    Q, M = sp.Rational, sp.Matrix
+    I = sp.eye(4)
+    g = sp.diag(1, -1, -1, -1)
+    O = sp.zeros(4)
+    t, x, y, z = sp.symbols("t x y z", real=True)
+    X = M([t, x, y, z])
+    e0 = I[:, 0]
+    indices = list(combinations(range(4), 2)) + [(i, i) for i in range(4)]
+
+
+    def B(h):
+        """Rotation-free boost. h is the unit direction times tanh(rapidity/2)."""
+        h = M(h)
+        a = h.dot(h)
+        u = (1+a)/(1-a)
+        v = 2*h/(1-a)
+        L = M([[u, *v]]).col_join(v.row_join(sp.eye(3) + v*v.T/(1+u)))
+        check(L.T*g*L == g, "boost")
+        return L
+
+
+    def boosts():
+        b = [sp.eye(4)]
+        for i in range(3):
+            for s in (1, -1):
+                b.append(B(sp.eye(3)[:, i]*Q(s, 3)))
+        for i, j in combinations(range(3), 2):
+            b.append(B((sp.eye(3)[:, i]+sp.eye(3)[:, j])/4))
+        return b
+
+
+    LSET = boosts()
+    HOLD = [B(v) for v in [(Q(1, 5), Q(-1, 5), Q(1, 5)),
+                             (Q(-1, 6), Q(2, 6), Q(1, 6)),
+                             (Q(2, 7), 0, Q(-1, 7))]]
+
+
+    def contracted(A, u):
+        return u.dot(A*u)
+
+
+    def frame(bs):
+        return M([[(1 if i == j else 2)*L[i, 0]*L[j, 0] for i, j in indices] for L in bs])
+
+
+    T = frame(LSET)
+    invT = T.inv()
+
+
+    def reconstruct(vals):
+        a = invT*M(vals)
+        P = sp.zeros(4)
+        for k, (i, j) in enumerate(indices):
+            P[i, j] = P[j, i] = a[k]
+        return P
+
+
+    def einstein(P):
+        return P/3 - Q(5, 42)*(g*P).trace()*g
+
+
+    def probe_tensors():
+        print("10 directions, rank:", T.rank(), "det:", T.det(),
+              "||T^-1||_inf:", max(sum(abs(v) for v in row) for row in invT.tolist()))
+        check(T.rank()==10 and T.det()==Q(2460375,941192)
+              and max(sum(abs(v) for v in row) for row in invT.tolist())==Q(41,9),
+              "rank and exact inverse norm")
+        for i, j in indices:
+            R = sp.zeros(4)
+            R[i, j] = R[j, i] = 1
+            P = 3*R + (g*R).trace()*g
+            recovered = reconstruct([contracted(P, L[:, 0]) for L in LSET])
+            check(recovered == P and einstein(recovered) == R-(g*R).trace()*g/2, "basis tensor")
+        print("all ten symmetric basis tensors: OK")
+        # Spatial lapse at the origin N=1+H_ij*x^i*x^j/2.
+        for i, j in [(i, j) for i, j in indices if min(i, j) > 0]:
+            A = sp.zeros(3)
+            A[i-1, j-1] = A[j-1, i-1] = Q(1, 8)
+            H = A - sp.eye(3)*A.trace()/2
+            R = sp.diag(H.trace(), -H)
+            G = R-(g*R).trace()*g/2
+            check(G == sp.diag(0, -A), "lapse")
+            vals = [3*contracted(R, L[:, 0]) + (g*R).trace() for L in LSET]
+            check(einstein(reconstruct(vals)) == G, "spatial reconstruction")
+        check(avg(future*past)==Q(1,2100), "flat ordered triple moment")
+        print("six spatial lapse basis defects invisible to G00: recovered from synthetic tensor inputs")
+
+
+    @lru_cache(None)
+    def moment(a, b, c, d):
+        """E[t^a x^b y^c z^d], uniform flat diamond |t|+r<1/2 in 1+3."""
+        if any(n % 2 for n in (a, b, c, d)):
+            return sp.S.Zero
+        m = b+c+d
+        sphere = sp.prod(sp.factorial2(n-1) for n in (b, c, d))/sp.factorial2(m+1)
+        # integrals over time ±, solid angle, r^(m+2)dr. Volume pi/24.
+        return (Q(192, m+3)*sphere*Q(1, 2)**(a+m+4)
+                *Q(fact(a)*fact(m+3), fact(a+m+4)))
+
+
+    def avg(poly):
+        return sum(c*moment(*abc) for abc, c in sp.Poly(poly, t, x, y, z).terms())
+
+
+    CT, CS = moment(2, 0, 0, 0), moment(0, 2, 0, 0)
+    q = e0/2
+    mid = (q+X)/2
+    v = q-X
+    d2 = contracted(g, v)
+    future = d2**2    # volume fraction of I(X,q)
+    past = contracted(g, q+X)**2
+    # Conditional second moment of Y uniform in I(X,q), by a boost.
+    YY = mid*mid.T + (CT+CS)*v*v.T - CS*d2*g
+
+
+    @lru_cache(None)
+    def integrate(d_tuple, h_tuple):
+        """Exact flat and ordered moments for w(T X)=1+T*d.X+T^2 X^t H X.
+        Integrate over pairs X prec Y in the flat unit diamond. The inner
+        interval I(X,q) handles the inequality exactly, no curvature input.
+        """
+        d = M(d_tuple)
+        H = M(4, 4, h_tuple)
+        a, b = d.dot(X), contracted(H, X)
+        c, e = d.dot(mid), (H*YY).trace()
+        # Coefficients odd in T vanish after (X,Y)->(-Y,-X).
+        return avg(b), avg(future*(b+e+a*c)), avg(future*b*e)
+
+
+    def coefficients(L, d, H):
+        return integrate(tuple(L.T*d), tuple(L.T*H*L))
+
+
+    def P_from_pair(coef, size):
+        b, k2, k4 = coef
+        # Compute P=T^(-2)*(315/2)*(1-20*f) with cancellation removed.
+        return Q(315, 2)*(2*b-20*k2+size**2*(b*b-20*k4))/(1+size**2*b)**2
+
+
+    def geometry(d, H):
+        # g_phys = exp(2s)*g, s = log(w)/4. At 0, w=1.
+        ds = d/4
+        dd = (2*H-d*d.T)/4
+        R = -2*dd - (g*dd).trace()*g + 2*(ds*ds.T - contracted(g, ds)*g)
+        return R, R - (g*R).trace()*g/2
+
+
+    def test_metric(name, d, H):
+        R, G = geometry(d, H)
+        P = 3*R + (g*R).trace()*g
+        all_bs = LSET + HOLD
+        coeffs = [coefficients(L, d, H) for L in all_bs]
+        values0 = [P_from_pair(v, 0) for v in coeffs]
+        check(values0 == [contracted(P, L[:, 0]) for L in all_bs], ("analytic limit", name))
+        check(einstein(reconstruct(values0[:10])) == G, ("tensor limit", name))
+        print(name, "G at centre:", G.tolist())
+        print("coordinate duration, max |G_est-G|, max independent direction error")
+        for a in (4, 8, 16, 32, 64):
+            size = Q(1, a)
+            vals = [P_from_pair(v, size) for v in coeffs]
+            Pe = reconstruct(vals[:10])
+            err = max(abs(v) for v in (einstein(Pe)-G))
+            hold = max(abs(contracted(Pe, L[:, 0])-v) for L, v in zip(HOLD, vals[10:]))
+            check((err == hold == 0) if name=="flat" else
+                  (err < size**2 and hold < size**2), ("finite duration control",name,a))
+            print("1/%d %.9g %.9g" % (a, float(err), float(hold)))
+        return G
+
+
+    def flat_variance():
+        check(moment(0, 0, 0, 0) == 1 and avg(future) == Q(1, 20), "flat normalization")
+        z1 = avg(((future+past)/2)**2)-Q(1, 400)
+        z2 = Q(1, 40)-Q(1, 400)
+        print("flat time/spatial moments:", CT, CS, "chi2 =", avg(future))
+        check(z1==Q(1,400) and z2==Q(9,400), "overlapping pairs are correlated")
+        print("iid flat projections zeta1,zeta2:", z1, z2)
+        print("lim N*Var(f) =", 4*z1)
+        for n in (10**4, 10**6, 10**8):
+            var = (4*(n-2)*z1+2*z2)/(n*(n-1))
+            print("N =", n, "SD[direction estimate], T=1/4: %.6f" % float(3150*sp.sqrt(var)*16))
+
+
+    def central_rows(G, seconds, means, values):
+        """Only on the homogeneous histories at the identity coframe.
+        Use the pair and field moments before reading the integer ledger.
+        Each sector carries half the metric part of the central action.
+        """
+        result = {j:[] for j in (*range(16),64,65)}
+        for a,(square,mean,phi) in enumerate(zip(seconds,means,values)):
+            D = reconstruct(square[:10])
+            A = reconstruct(mean[:10])
+            for L,v,w in zip(HOLD,square[10:],mean[10:]):
+                check(contracted(D,L[:,0])==v and contracted(A,L[:,0])==w,
+                      "held-out scalar data before projecting")
+            stress = 60*D-6*(g*D).trace()*g
+            block = G/2-stress
+            check(block==block[0,0]*I,"isotropic central comparison only")
+            for j,entry in enumerate(block*g):
+                result[j].append(entry)
+            box = -24*trace7(mean)
+            for k in range(2):
+                result[64+k].append(sp.simplify(-3*box*sp.exp(-phi)) if k==a else sp.S.Zero)
+        return result
+
+    def scalar_checks(G):
+        """Second-order flat-diamond moment integration with the physical midpoint.
+        Result checked against the covariant wave operator, including mixed terms.
+        """
+        def estimate(d, gradient, ordinary_hess, L):
+            # w=1+d.x+... is volume density. grad log(Omega)=d/4.
+            u = L[:, 0]
+            C = L*sp.diag(CT, CS, CS, CS)*L.T
+            w = d/4
+            raw = (C*ordinary_hess).trace()/2 + gradient.dot(C*d)
+            # Coordinate-symmetric endpoints ±Tu/2 have geodesic midpoint
+            # X_mid=T^2 Gamma(u,u)/8 + o(T^2), not generally zero.
+            correction = gradient.dot(2*u*w.dot(u)-g*w)/8
+            return raw-correction, raw, contracted(C, gradient)
+
+        def wave(d, gr, hess):
+            sample = [estimate(d, gr, hess, L) for L in LSET]
+            out = [-24*(g*reconstruct(col)).trace() for col in list(zip(*sample))[:2]]
+            expected = (g*hess).trace()+gr.dot(g*d)/2
+            check(sp.simplify(out[0]-expected) == 0, "box identity")
+            return out
+
+        # Mixed linear and quadratic data. Test every independent derivative.
+        for i, j in indices:
+            hess = sp.zeros(4)
+            hess[i, j] = hess[j, i] = 1
+            for a,b in tuples(range(4), repeat=2):
+                wave(I[:, a], I[:, b], hess)
+        print("160 mixed gradient/Hessian tests: OK")
+        d = Q(4,3)*e0
+        c = sp.sqrt(2)/3
+        Z = sp.zeros(4, 1)
+        # At t=1 in FLRW, conformal coordinate s: log t=(3/2)log(1+2s/3).
+        targets = {}
+        grad = [Z, c*e0]
+        b2, raw2 = wave(d, grad[1], -Q(2,3)*c*e0*e0.T)
+        for label, hess0, expected in (("line", O, 0), ("circle", -c*e0*e0.T, -Q(2,9))):
+            b1, _ = wave(d, grad[0], hess0)
+            radial = sp.simplify(c*b1)
+            check(radial == expected and b2 == 0, "scalar branches")
+            measurements = [sum(estimate(d, gr, O, L)[2] for gr in grad) for L in LSET]
+            data = [[estimate(d,gr,H,L) for L in LSET+HOLD]
+                    for gr,H in zip(grad,(hess0,-Q(2,3)*c*e0*e0.T))]
+            targets[label] = central_rows(G,[[v[2] for v in row] for row in data],
+                                          [[v[0] for v in row] for row in data],(c,0))
+            D = reconstruct(measurements)
+            J = 20*D - 8*(g*D).trace()*g
+            check(J == Q(2,9)*e0*e0.T, "gradient estimate")
+            rhs = 60*D-6*(g*D).trace()*g
+            check(rhs == I/3, "Einstein source")
+            print(label, "metric source = I/3, radial =", radial, "uncentred Box2 =", raw2)
+        check(sp.simplify(raw2-2*c) == 0, "midpoint negative control")
+        return targets
+
+
+    def direct_tests():
+        base = LSET + HOLD
+        def eval13(A):
+            return [contracted(A,L[:,0]) for L in base]
+        J = M([[2,1,-1,0],[1,1,0,0],[-1,0,1,0],[0,0,0,0]])
+        D = J/20-(g*J).trace()*g/30
+        for i, j in indices:
+            residual = sp.zeros(4)
+            residual[i, j] = residual[j, i] = 1
+            check(trace7(eval13(residual)) == (g*residual).trace(), "trace7")
+            for scale in [0, Q(1,64), 1]:
+                R = 3*J + scale*residual
+                P = 3*R + (g*R).trace()*g
+                b = balance(eval13(P),eval13(D))
+                check(any(b[:10]) == bool(scale), "vanishing balance test")
+                check(b == eval13(scale*(3*residual+(g*residual).trace()*g)), "balance values")
+                check(einstein(reconstruct(b[:10])) == scale*(residual-(g*residual).trace()*g/2),
+                      "balance inversion")
+        print("trace on 7 directions and direct balance on 10 tensor defects x 3 scales: OK")
+
+
+    def dag_tests():
+        from math import comb
+        for n in (3, 10, 50):
+            line = [(i, i+1) for i in range(n-1)]
+            check(causal_counts(n, line+line[:1]) == (Q(1,2), Q(1,6)), "path")
+            check(causal_counts(n, []) == (0, 0), "antichain")
+        try:
+            causal_counts(3, [(0,1),(1,2),(2,0)])
+        except ValueError:
+            pass
+        else:
+            raise ArithmeticError("cycle not rejected")
+        n = 100
+        edges = [(i, i+1) for i in range(10*n) if i % n != n-1]
+        f2, f3 = causal_counts(10*n, edges)
+        for k,f in [(2,f2),(3,f3)]:
+            check(f == Q(10*comb(n,k), fact(k)*comb(10*n,k)), "ten chains")
+        check(abs(f2-Q(1,20))<Q(1,2000) and f3>3*Q(1,2100),
+              "ten chains imitate the pair statistic but fail triples")
+        # count all triples independently on a small nontrivial partial order
+        links = [(0,1),(0,2),(1,3),(2,3),(3,4)]
+        check(causal_counts(5,links) == (Q(9,20),Q(7,60)), "fork and merge")
+        trial = dict(duration="1/2", centre=[0,0], events=[[0,1]]*5, edges=links)
+        check(interval_reading(trial)[3:6] == (4,0,4), "field inputs")
+        print("DAG tests including fork/merge and cycle rejection: OK")
+        print("10 disjoint chains of length 100, f2,f3 =", float(f2),float(f3))
+
+
+    def reconstruct_samples(rows):
+        if not isinstance(rows,list) or len(rows) not in (10,13):
+            raise ValueError("supply the ten basis samples followed by zero or three controls")
+        stats = [interval_reading(row) for row in rows]
+        centre = [Q(str(x)) for x in rows[0]["centre"]]
+        for row,L in zip(rows,LSET+HOLD):
+            if [Q(str(x)) for x in row["centre"]]!=centre:
+                raise ValueError("all intervals must have the same central field readings")
+            if "direction" in row and [Q(str(x)) for x in row["direction"]]!=list(L[:,0]):
+                raise ValueError("the sample direction disagrees with the calibration order")
+        # No information from rows 10..12 is used in fitting any tensor.
+        mats = [reconstruct([s[i] for s in stats[:10]]) for i in range(2,8)]
+        P,D,A0,A15,D0,D15 = mats
+        check(D0+D15==D,"do not discard the individual scalar channels")
+        direct = balance([s[2] for s in stats],[s[3] for s in stats])
+        G = einstein(P)
+        source = 60*D-6*(g*D).trace()*g
+        check(einstein(reconstruct(direct[:10]))==G-source,"direct balance")
+        waves = [-24*(g*A).trace() for A in (A0,A15)]
+        check(waves==[-24*trace7([s[i] for s in stats]) for i in (4,5)],"trace7")
+        control = [max(abs(contracted(A,L[:,0])-row[k+2])
+                       for L,row in zip(HOLD,stats[10:])) for k,A in enumerate(mats)
+                   if len(rows)==13]
+        return stats,direct,G,source,waves,control
+
+    def display_intervals(rows):
+        values,direct,G,source,waves,control = reconstruct_samples(rows)
+        print("DIAGNOSTIC ONLY. Check causal order, density, midpoint and duration independently.")
+        print("direction, N, f2, f3, B/tau^2, reference flat iid sd(P)")
+        for i,(r,s,b) in enumerate(zip(rows,values,direct)):
+            n,tau = len(r["events"]),Q(str(r["duration"]))
+            variance = Q(4*(n-2)+18,400*n*(n-1))
+            print(i,n,str(s[0]),str(s[1]),float(b),float(3150*sp.sqrt(variance)/tau**2))
+        print("max |B/tau^2| (fit)",float(max(map(abs,direct[:10]))))
+        print("G",G.evalf(9).tolist())
+        print("matter",source.evalf(9).tolist())
+        print("E",(G-source).evalf(9).tolist())
+        print("wave residuals",list(map(float,waves)))
+        if control:
+            print("max |B/tau^2| (controls)",float(max(map(abs,direct[10:]))))
+            print("max held-out discrepancies P,D,A0,A15,D0,D15",list(map(float,control)))
+        else:
+            print("No held-out directions supplied.")
+
+    def joint_moments():
+        # Same central metric, scalar functions and two tariffs as the
+        # signed comparison. Curvature comes from the integral over PAIRS.
+        basis = LSET+HOLD
+        ee = e0*e0.T
+        d,H = Q(4,3)*e0,Q(4,9)*ee
+        pairs = [P_from_pair(coefficients(L,d,H),0) for L in basis]
+        def evaluate(A):
+            return [contracted(A,L[:,0]) for L in basis]
+        P = reconstruct(pairs[:10])
+        check(pairs==evaluate(P) and einstein(P)==I/3,"independent geometry")
+        targets = {}
+        for motion in (0,1):
+            parts,averages = [],[]
+            for speed in (-4,3):
+                c = motion*speed*sp.sqrt(2)/15
+                gr,hess = c*e0,-Q(2,3)*c*ee
+                sq,mean = [],[]
+                for L in basis:
+                    C = L*sp.diag(CT,CS,CS,CS)*L.T
+                    u,w = L[:,0],d/4
+                    shift = (2*u*w.dot(u)-g*w)/8
+                    sq.append(contracted(C,gr))
+                    mean.append((C*hess).trace()/2+gr.dot(C*d)-gr.dot(shift))
+                check(evaluate(reconstruct(sq[:10]))==sq and
+                      evaluate(reconstruct(mean[:10]))==mean,"field controls")
+                parts.append(sq)
+                averages.append(mean)
+            check(all(-24*trace7(v)==0 for v in averages),"independent wave equations")
+            label = "two_waves" if motion else "no_gradients"
+            targets[label] = central_rows(einstein(P),parts,averages,
+                                          [motion*j*sp.sqrt(2)/15 for j in (3,4)])
+            delta = sp.Symbol("delta",real=True)
+            for sig in (-1,0,1):
+                D = [(1+sig*delta)*a+(1-sig*delta)*b for a,b in zip(*parts)]
+                residual = [sp.expand(v) for v in balance(pairs,D)]
+                E = einstein(reconstruct(residual[:10])).applyfunc(sp.simplify)
+                expected = (1-motion)*Q(1,3)-motion*sig*delta*Q(7,75)
+                check(E==expected*I and all(sp.simplify(a-b)==0 for a,b in
+                      zip(residual,evaluate(reconstruct(residual[:10])))),
+                      "charged source and independent three-direction test")
+                print("analytic gradients, tilt, E00, waves",motion,sig,E[0,0],0,0)
+        # Densities of a conformal volume and inhomogeneous flat counting
+        # coincide in the same coordinates. The flat metric has G=0.
+        check(geometry(sp.zeros(4,1),O)[1]==O and einstein(P)!=O,
+              "inhomogeneous sampling would fake nonzero curvature")
+        # Fixed-volume ball check is conditional on independently measured area.
+        area = [-4*sp.pi*value/15 for value in evaluate(I/3)]
+        check(reconstruct([-15*v/(4*sp.pi) for v in area[:10]])==I/3,"area normalization")
+
+        return targets
+
+    def stability_checks():
+        # Error per directional reading, after dividing by its own duration.
+        I10 = sp.eye(10)
+        def absolute(row):
+            return sum(abs(v) for v in row)
+        trace = [Q(28,3)]+[Q(-8,9)]*6+[0]*3
+        induced = [sum(g[i,i]*reconstruct(I10[:,j])[i,i] for i in range(4))
+                   for j in range(10)]
+        check(induced==trace and absolute(trace)==Q(44,3),"trace amplification")
+        check(24*absolute(trace)==352 and 180+108*absolute(trace)==1764,
+              "wave and balance error amplification")
+        matrices = [reconstruct(I10[:,k]) for k in range(10)]
+        for i,j in indices:
+            op_g = [einstein(A)[i,j] for A in matrices]
+            op_m = [(60*A-6*(g*A).trace()*g)[i,j] for A in matrices]
+            check(absolute(op_g)<=Q(617,189) and absolute(op_m)<=Q(1084,3),
+                  "entrywise Einstein and matter error bounds")
+        # Each outcome has the same normalized probability at every s.
+        # The unnormalized total still has a nonzero logarithmic derivative.
+        s = sp.Symbol("s", real=True)
+        weights = [sp.exp(-s),2*sp.exp(-s)]
+        total = sum(weights)
+        probs = [w/total for w in weights]
+        check(sum(p*sp.diff(sp.log(p),s) for p in probs)==0 and
+              sp.diff(sp.log(total),s)==-1,"score cannot force stationarity")
+        print("directional error bounds G, matter, wave, balance",Q(617,189),Q(1084,3),352,1764)
+
+    def file_controls():
+        row = dict(duration="1/2",centre=[0,0],events=[[0,1]]*3,edges=[[0,1],[1,2]])
+        no_fit = [row]*10
+        sample = no_fit+[dict(row,duration="1/4")]*3
+        a,b = reconstruct_samples(no_fit),reconstruct_samples(sample)
+        check(a[2:5]==b[2:5] and not a[5] and any(b[5]),"control data excluded from fit")
+        check(a[0][0][0:2]==(Q(1,2),Q(1,6)) and b[0][10][3]==4*a[0][0][3],
+              "normalize by each proper duration before taking traces")
+        for case in (no_fit[:-1],no_fit+[row],no_fit[:-1]+[dict(row,centre=[1,0])],
+                     no_fit[:-1]+[dict(row,direction=[1,0,0,0])],
+                     no_fit[:-1]+[dict(row,duration=0)],no_fit[:-1]+[dict(row,edges=[[0,3]])]):
+            try:
+                reconstruct_samples(case)
+            except ValueError:
+                continue
+            raise ArithmeticError("malformed interval accepted")
+
+    if directions:
+        for i,L in enumerate(LSET+HOLD):
+            print(i,"fit" if i<10 else "test",[str(x) for x in L[:,0]])
+        return
+    if samples is not None:
+        display_intervals(samples)
+        return
+    probe_tensors()
+    flat_variance()
+    test_metric("flat",sp.zeros(4,1),O)
+    G1 = test_metric("FLRW or inhomogeneous sampling",Q(4,3)*e0,Q(4,9)*e0*e0.T)
+    check(G1==I/3,"FLRW")
+    test_metric("quadratic off-diagonal",sp.zeros(4,1),
+                M([[2,1,-1,2],[1,1,1,0],[-1,1,0,-1],[2,0,-1,-1]])/8)
+    targets = scalar_checks(G1)
+    direct_tests()
+    dag_tests()
+    targets.update(joint_moments())
+    stability_checks()
+    file_controls()
+    return targets
+
+
+def ranked_payment(markers, ledger=None):
+    """Compare actual fixed sets on the billing cut. No normalization
+    by successful histories and no assumption of equal prices there."""
+    from fractions import Fraction as Q
+    # Two four-place clocks from the D0 study, with all initial words.
+    # Use their equality verdict as the test bit, not as the field itself.
+    requests = np.arange(16**4, dtype=np.int64)
+    clocks = [four_clock(requests,route) for route in FOUR_ROUTES]
+    holder_checks(requests,clocks)
+    verdict = []
+    for moved in clocks:
+        need(np.array_equal(np.sort(moved),requests),"four-place clock")
+        verdict.append(moved==requests)
+    need([int(s.sum()) for s in verdict]==[16,12],"original retention counts")
+    # Two more declared signatures give a hostile equal-count pair.
+    S = np.array(verdict + [v[requests ^ 1] for v in verdict])
+    order = np.argsort(~S,axis=1,kind="stable")
+    rank = np.argsort(order,axis=1)
+    need(not (S[0] & S[2]).any(), "equal size and no common successful address")
+    # Bit fields, from low to high: request, polarity, z, submitted version.
+    # Four possible settings, all old z, both polarities and all mistakes.
+    size = 1 << 21
+    heads = np.arange(size,dtype=np.int64)
+    y, b = heads & 65535, (heads >> 16) & 1
+    u, m = (heads >> 17) & 3, heads >> 19
+    def pack(v,zz,bb,x):
+        return (v << 19) | (zz << 17) | (bb << 16) | x
+
+    fixed, plain = [], []
+    for tau in range(4):
+        # One complete circuit based at the original physical inlet.
+        mu = m ^ tau
+        placed = rank[m,y]
+        unplaced = order[mu ^ tau,placed]
+        out = pack(mu ^ tau,u ^ mu,b ^ ~S[m,unplaced],unplaced)
+        need(np.array_equal(out,pack(m,u ^ m ^ tau,b ^ ~S[m,y],y)),
+             "every named request, including errors, comes back with the old answer")
+        plain.append(heads[out==heads])
+        # Start at the billing slot instead. Count the whole alphabet here.
+        lam = m ^ tau
+        x = order[lam,y]
+        tour = pack(lam ^ tau,u ^ m,b ^ ~S[lam,x],rank[lam,x])
+        need(np.array_equal(tour[tour],heads), "inverse tour, every billing input")
+        fixed.append(heads[tour==heads])
+        need(np.array_equal(fixed[-1],heads[(m==0)&(y<int(S[tau].sum()))]),
+             "fixed iff discrepancy zero and rank below the true count")
+        need(all(((m ^ tau) ^ other != m).all() for other in range(4) if other!=tau),
+             "different physical settings are detected by the old request")
+    def gain_loss(x,v):
+        return len(np.setdiff1d(v,x)),len(np.setdiff1d(x,v))
+    need(gain_loss(plain[0],plain[1])==(96,128)
+         and gain_loss(fixed[0],fixed[1])==(0,32)
+         and gain_loss(fixed[0],fixed[2])==(0,0),"gained and lost billing labels")
+    # Exhaust both sides and every pair of settings. Checking the
+    # coefficient of every changed label proves the bound for all fees.
+    for f,g in tuples(fixed,repeat=2):
+        plus,minus = gain_loss(f,g)
+        need(plus+minus==abs(len(g)-len(f)), "no opposite changes under one tariff")
+    # Phase and address dependent prices, including a hostile rate at
+    # the raw inlet. Counts are exact before evaluating the logarithms.
+    for stage in range(6):
+        def charge(ids):
+            return np.bincount((ids*11 + stage + (ids >> 17))%3,minlength=3)
+        for f,g in tuples(fixed,repeat=2):
+            delta = charge(g)-charge(f)
+            need(int(abs(delta).sum())==abs(len(g)-len(f)),"phase-wise complete bill")
+    need(len(plain[0])==len(plain[2]) and not np.intersect1d(plain[0],plain[2]).size,
+         "the old slot reopens the equal-count split")
+    print("ranked payment, valid words per setting, old and new gains/losses, equal count",
+          size,gain_loss(plain[0],plain[1]),gain_loss(fixed[0],fixed[1]),
+          gain_loss(fixed[0],fixed[2]),flush=True)
+
+    # The two oppositely signed field contributions have to be combined
+    # BEFORE evaluating the fee. Use the physical 74 rows, not continuum
+    # derivatives. j(p^6) <= mean price <= j(p^2), 1 <= ratio < 7.
+    n = 4096
+    M,T = n**6,math.isqrt(n**25)
+    floor = -math.log1p(-z*p**6)
+    ceiling = -math.log1p(-z*p**2)
+    need(0 < floor < ceiling < 7*floor,"uniform conditioning")
+    from decimal import Decimal as D, localcontext
+    with localcontext() as dc:
+        dc.prec = 96
+        @lru_cache(None)
+        def record(point):
+            t = 1+D(point[0])/(2*n)
+            scalefactor,w = t**(D(1)/3),D(2).sqrt()/15
+            result = [0]*74
+            result[0] = 1
+            result[5] = result[10] = result[15] = scalefactor
+            for field,(r,v) in enumerate(((3,-4),(4,3))):
+                result[64+field] = (w*(r+v*t.ln())).exp()
+                result[66+4*field] = 4*v*w/t
+                for i in (1,2,3):
+                    result[15+24*field+7*i] = scalefactor*(D(1)/3+v*w)/(n*t)
+            return tuple(round(M*x) for x in result)
+        rows = issued_differences(n,record,markers,widths=(M,T),separate=True)
+    need(len(rows)==74 and all(len(row)==2 for row in rows), "all signed rows")
+    scale = Q(n**8,32*(2*T)**4)
+    bound = Q(9,8*math.isqrt(n))
+    # Error from the fee is enclosed for ANY rank table. The complete heat
+    # and old terms are bounded separately in the argument, not measured here.
+    current = [scale*abs(int(u)+int(v)) for row in rows for u,v in row]
+    need(7*max(current)<bound,"a sorted charge cannot split the two waves")
+    for delta in (Q(447,1000),Q(448,1000)):
+        for sign in (1,-1):
+            misses = [i for i,row in enumerate(rows) for u,v in row if
+                      scale*abs(int(u)+int(v)+sign*delta*(int(u)-int(v)))>bound]
+            need(misses==[0,0,5,5,10,10,15,15],"access to the unranked field label")
+    # Freeze the geometry and erase both gradients. Same signed
+    # readouts now reject the geometry, including the 00 equation.
+    with localcontext() as dc:
+        dc.prec = 96
+        @lru_cache(None)
+        def empty(point):
+            t = 1+D(point[0])/(2*n)
+            a = t**(D(1)/3)
+            v = [0]*74
+            v[0] = v[64] = v[65] = 1
+            v[5] = v[10] = v[15] = a
+            for j in (0,1):
+                for i in range(1,4):
+                    v[15+24*j+7*i] = a/(3*n*t)
+            return tuple(round(M*x) for x in v)
+        data = issued_differences(n,empty,markers,widths=(M,T),separate=True)
+    with localcontext() as dc:
+        dc.prec = 96
+        waves = frame_trial(markers,n,record,rows,"two_waves")
+        no_gradients = frame_trial(markers,n,empty,data,"no_gradients")
+    if ledger is not None:
+        keep_signed_rows(ledger,"two_waves",n,rows,waves)
+        keep_signed_rows(ledger,"no_gradients",n,data,no_gradients)
+    missing = [[-side*scale*(int(u)+int(v)) for side,(u,v) in zip((-1,1),line)]
+               for line in data]
+    need(len(missing)==74 and all(len(row)==2 for row in missing) and
+         all(abs(t-Q(1,3)) < Q(1,n*n) for t in missing[0]) and
+         [i for i,row in enumerate(missing) for t in row if abs(t)>bound] ==
+         [0,0,5,5,10,10,15,15],"same metric without the two physical fields")
+    print("no scalar gradients, both 00 signs",*[float(t) for t in missing[0]],flush=True)
+
+    def affine(point):
+        data = [0]*74
+        for i in (0,5,10,15,64,65):
+            data[i] = M
+        data[64] += point[0]*n**5//8
+        return tuple(data)
+    wrong = issued_differences(n,affine,markers,widths=(M,T))
+    need(all(scale*abs(int(x))==Q(3,16)>bound for x in wrong[66]),
+         "the same lower rate preserves an off-shell error on both sides")
+    print("ranked current, n, signs, upper bound, threshold, wrong row 66",
+          n,len(current),float(7*max(current)),float(bound),"3/16",flush=True)
+
+
 def previous_letter(clock,path,past):
     """Append the switches to the actual returned word, before g.
     Resolve the previous delayed rows with the real g, R and P. Here
@@ -5872,9 +6809,79 @@ def previous_letter(clock,path,past):
             decoded=latest[inv].reshape(-1,2)
             conflicts=np.count_nonzero(decoded[:,0]!=decoded[:,1])
             need(conflicts==int(moved.sum()),"exact error floor with one letter withheld")
+            # Wire the remaining letter to the next issue. For each
+            # frozen prefix compute the entire inverse fibre. A pair
+            # of preimages with distinct incoming bits passes the
+            # distinction to the outgoing bit and nowhere else.
+            recover=decoded.reshape(128,256,2)
+            clash=recover[:,:,0]!=recover[:,:,1]
+            if inside and incorrect and claim==0:
+                need(np.all(clash.any(axis=1)),"every old pair can defer its distinction")
+                for group in range(128):
+                    prefix=group
+                    bits=[0,1]
+                    for step in range(19):
+                        chosen=int(np.flatnonzero(clash[prefix])[0])
+                        y=256*prefix+chosen
+                        future=[]
+                        for bit in bits:
+                            slot=int(decoded[y,0]!=bit)
+                            antecedent=int(inv[2*y+slot])
+                            need(antecedent//256==2*prefix+bit and
+                                 out[antecedent]//2==y,"same delivered word, real predecessor")
+                            future.append(slot)
+                        need(future[0]!=future[1],"unsettled bit retains both values")
+                        # The next rule may depend on the frozen word.
+                        prefix=(prefix*31+chosen+step)%128
+                        bits=future
+            elif not inside or not incorrect:
+                need(not clash.any(),"a clean handover stops every divergent pair")
+            else:
+                need(np.array_equal(np.flatnonzero(clash.any(axis=1)), [11//2]),
+                     "an isolated failure need not propagate on every prefix")
             ext=sp.csr_matrix((amplitude,(out,source)),shape=(len(out),old))
+            # Query the original bit at the physical output. Every
+            # finite word has positive weight, including the wrong formats.
+            original = latest[inv]
+            birth = sp.csr_matrix((amplitude,(terminal,source)),shape=ext.shape)
+            need((sp.diags(original)@ext-ext@sp.diags(rows&1)).nnz==0,
+                 "transported query always commutes with actual continuation")
+            delta = sp.diags(original)@birth-birth@sp.diags(rows&1)
+            sq = np.asarray(delta.multiply(delta).sum(axis=0)).ravel()
+            need(np.array_equal(np.flatnonzero(sq),np.flatnonzero(
+                 np.bincount(source,original!=latest,minlength=old))) and
+                 bool(delta.nnz)==bool(conflicts),"passive query detects every changed old bit")
+            need(sq.max() <= (2*p**3)**3,"all three pairs must have valid format")
+            need(np.all(decoded[decoded[:,0]!=decoded[:,1]]==[0,1]),
+                 "an ambiguous word carries the old bit without complementing it")
+            joint = (np.repeat(law,width)*amplitude**2).reshape(-1,2)
+            close(joint.ravel()[inv],joint.ravel(),"inverse preserves the full product law")
+            posterior = joint / joint.sum(axis=1)[:,None]
+            close(posterior,np.array([p,p*p]),"golden weights of both possible lifts")
+            overlap = joint[decoded[:,0]!=decoded[:,1]]
+            close(overlap.min(axis=1).sum(),p*p*overlap.sum(),
+                  "best guessing error on words with both possible origins")
+            # Two actual holders on the last letters of the old lists.
+            # Each receives BOTH outcomes. Pull the late effect through
+            # VJ rather than a transported decoder or the final V inverse.
+            old_delay = (rows^(rows>>4))&1
+            delay = old_delay[source]
+            defect = sp.diags(delay)@ext - ext@sp.diags(old_delay)
+            observed = np.asarray(defect.multiply(defect).sum(axis=0)).ravel()
+            need(np.array_equal(np.flatnonzero(observed),np.flatnonzero(
+                 np.bincount(source,moved,minlength=old))),"joint old relay on actual VJ")
+            late = sp.diags(delay)
+            need((late@birth-birth@sp.diags(old_delay)).nnz==0,"unchanged J misses every error")
+            need(np.array_equal(out[out],terminal),"second V closes all real controls")
+            need(np.array_equal(delay[out]!=delay,moved),"duration distinguishes the changed preparation")
+            need(np.count_nonzero(delay)==len(delay)//2,"isolated prior QUP rank")
+            # One activation at this release and one at the next old
+            # contact. A full release intervenes and prevents cross terms.
+            fresh = (terminal^(terminal>>4))&1
+            need(np.count_nonzero(fresh)==len(fresh)//2,"isolated current QUP rank")
             amp=(held@ext).toarray()
             r=np.bincount(source,amplitude**2*moved,minlength=old)
+            close(observed,r,"separate old inputs give their exact joint exchange masses")
             need(np.all(r<=opp),"only an opposite companion can change the old letter")
             table=np.zeros_like(amp)
             table[rows//2,rows]=prior*(1-r/opp)
@@ -5890,7 +6897,539 @@ def previous_letter(clock,path,past):
     print("previous letter, minimal errors, actual loss on the old delay",losses,flush=True)
 
 
+def oriented_threshold(numerator,denominator,turned):
+    if turned:
+        return -((-2*numerator+denominator)//(2*denominator))
+    return (2*numerator+denominator)//(2*denominator)
+
+
+def move_old_pair(ac, h, m, valid, inside, zbar, claim, actual, keep, version):
+    """Two W and the intervening call, (Ск86ю.1). The reserved rank
+    belongs to the X list. Only the old pair and h can change here.
+    zbar abbreviates a tested parity of the other signatures. Activate
+    the old switch only at their common zero.
+    """
+    def swap(pair, marks):
+        take = valid and inside and zbar == 0 and marks[m]
+        return pair[::-1] if take else pair
+    middle = swap(ac,h)
+    holder = middle[0]
+    returned = zbar ^ actual[holder] ^ claim
+    early = m ^ (1-keep[0])
+    sent = early ^ (1-keep[version])
+    turn = tuple(mark ^ int(valid and not returned and i != sent)
+                 for i,mark in enumerate(h))
+    return swap(middle,turn),turn,holder
+
+
+def old_time(ac, ref):
+    """First return following the full handover. The next cut is full."""
+    return 1 if ac[0] == ref else 2
+
+
+def delay_inputs():
+    """Resolve origin on the old reference at the actual V, before
+    the second V. Count the occupied letters separately at each
+    power of p, to check the aggregate even without rounding.
+    """
+    bit = (0,1)
+    pairs = tuple(tuples(bit,repeat=2))
+    trials = changed = false_inverse = 0
+    for ref,m,actual,zbar,claim,keep,version,valid,inside in tuples(
+            bit,bit,pairs,bit,bit,pairs,bit,bit,bit):
+        settings = m,valid,inside,zbar,claim,actual,keep,version
+        decoded = {1:set(),2:set()}
+        timing = Counter()
+        delivered = []
+        for ac,h in tuples(pairs,pairs):
+            out,marks,beta = move_old_pair(ac,h,*settings)
+            back = move_old_pair(out,marks,*settings)
+            expect = old_time(ac,ref)
+            seen = old_time(out,ref)
+            need(back[:2]==(ac,h),"folded word recovers every occupied pair")
+            need(old_time(back[0],ref)==expect,"late inverse always recovers the old test")
+            need((seen!=expect)==(ac[0]!=out[0]),"actual timing detects changed letter")
+            need(beta==ac[0] or (valid and inside and not zbar and h[m]),
+                 "only first W can change holder")
+            if ac[0]==ac[1]:
+                need(seen==expect,"two old times anchored before any calibration")
+            decoded[seen].add(expect)
+            # On both polarities h has the same weight. The unnormalised
+            # classes of a,c are p^2, p^3 and p^4 up to this common factor.
+            timing[sum(ac),seen] += 1
+            timing[sum(ac),expect] -= 1
+            delivered.append((expect,seen))
+            trials += 1
+            changed += int(seen!=expect)
+            false_inverse += int(seen!=expect and back[:2]==(ac,h))
+        need(not any(timing.values()),"same aggregate delay frequencies miss the error")
+        possible = all(len(v)==1 for v in decoded.values())
+        need(possible==all(i==j for i,j in delivered),"arbitrary two-time decoder")
+        # The claim is now a preparation for a particular holder. Only
+        # the extra letter of that holder is varied after its rank choice.
+        wrong = valid and inside and not zbar and claim in actual and keep[0]!=keep[version]
+        need(possible != bool(wrong),"both last submissions on every actual order")
+    need(changed>0 and changed==false_inverse,"complete undo hides every timing error")
+    print("two return times, occupied inputs, swaps invisible to the final inverse",
+          trials,changed,flush=True)
+
+
+def last_interior(delta, L, g):
+    """Rank matching without enumerating the common block. Work per
+    copy after dividing by q*D2. Delta is k1-k0. Each two polarities
+    give a single rank. All ties in the common block are retained.
+    """
+    need(delta%32==0,"integral paired ranks")
+    diff = -delta//32  # A0-A1 in (Ск43ц)
+    split = g*L-abs(diff)
+    need(split>=0,"two lists fit the occupied X group")
+    rank = g*(L-1)-1
+    if rank < split:
+        options = ((0,0),(1,1))
+    else:
+        options = ((int(diff>0),int(diff<0)),)
+    return options, max(0,rank+1-split)
+
+
+def contact_ranks():
+    """Check the compressed last rank against literal occupied lists."""
+    for L,g in ((2,1),(4,3),(8,5)):
+        size = L*g
+        for a,b in tuples(range(size+1), repeat=2):
+            rank = g*(L-1)-1
+            listing = ([(1,1)]*min(a,b) + [(0,0)]*min(size-a,size-b) +
+                       [(int(a>b),int(a<b))]*abs(a-b))
+            allowed,errors = last_interior(32*(b-a),L,g)
+            need(len(listing)==size and listing[rank] in allowed and
+                 sum(i!=j for i,j in listing[:rank+1])==errors,
+                 "literal ranked placements and all terminal overflows")
+
+
+def contact_spectrum():
+    """Factor the miniature clock into moving and waiting lists.
+    Each V has two sweeps. An isolated active contact sits before the
+    next V. The newest pair also gets its own initial reading.
+    """
+    alphabet, length = 4,4
+    words = tuple(tuples(range(alphabet),repeat=length))
+    N = len(words)
+    names = np.arange(N**2)
+    left,right = names//N,names%N
+    past = 4
+    pending = np.array([(a!=b) for a,b in tuples((0,1),repeat=2)])
+    previous = int(pending.sum())*N**2
+    latest = past*int(np.sum(((left%4)&1) != ((right%4)&1)))
+    need(previous==latest==past*N**2//2,"both isolated QUP ranks")
+    spectrum = []
+    for slot in ((0,1,2,3),(0,2,1,3),(0,2,3,1)):
+        # A step shifts the moving list and applies a permutation to
+        # the last site. K is found from a real traversal of the ring.
+        shift = np.array([words.index(w[1:]+(slot[w[0]],)) for w in words])
+        pi = np.arange(N)
+        for _ in range(length):
+            pi = shift[pi]
+        # A fixed moving LIST for ONE step is constant on propagated
+        # slots. The fourth power returns each slot individually.
+        K = int(np.sum(shift==np.arange(N)))
+        need(K == sum(j==v for j,v in enumerate(slot)) and
+             np.sum(pi==np.arange(N))==K**length, "old fixed names and full turn")
+        costs = []
+        for direction in (shift,np.argsort(shift)):
+            loss = 0
+            x = left
+            active = np.ones(N**2,dtype=bool)
+            for step in range(1,length+1):
+                x = direction[x]
+                available = x==right if step<length else np.ones(N**2,dtype=bool)
+                loss += np.count_nonzero(active & ~available)
+                active = available
+            costs.append(int(loss))
+        need(costs==[N**2-N+(length-2)*(N-K)]*2,"adjacent QUP on both actual sweeps")
+        # Identical boards are used for V and its inverse. Brackets
+        # around the two extra contacts ensure there is no adjacent
+        # cross term with these sweeps or with the newest g.
+        losses = 2*past*sum(costs)+previous+latest
+        spectrum.append((K,losses))
+    scale = 2*past*(2*length-4)
+    need(len({loss+scale*K for K,loss in spectrum})==1,
+         "two full V, plus both isolated contacts")
+    print("active contact clock, K, delayed dimensions, common slope",spectrum,scale,flush=True)
+
+
+def paired_occupied_control():
+    """One complete local alphabet for F and both W, including K.
+    A moving site has nine pairs. AA,BB anywhere selects the identity.
+    The complete four-site shift sweeps every site through F once.
+    The last letter of a different stationary site supplies c.
+    """
+    bit = (0,1)
+    size, length = 4**9,4
+    N = size**length
+    raw = list(tuples(bit,repeat=9))
+    invalid = size-len(raw)
+    U = issued.matrix("XXX")
+    # The correction in each submitted position is determined by
+    # encounters on all 16 old names, independently of that position.
+    actions = [U[0,1],U[0,-1],U[2,1],U[2,-1]]
+    actual = []
+    for order in ((0,1,2,3),(0,2,1,3)):
+        hit = issued.I
+        for j in order:
+            hit = issued.comp(actions[j],hit)
+        signs = set()
+        for start,end in enumerate(hit):
+            r,g0 = issued.NAMES[start]
+            t,g1 = issued.NAMES[end]
+            need(r==t and g1 in (g0,-g0),"actual sign at the 16 old names")
+            signs.add(int(g1!=g0))
+        need(len(signs)==1,"one correction per site")
+        actual.append(signs.pop())
+    need(actual==[0,1],"two physical orders")
+
+    def programme(word,holder,counts):
+        h0,h1,bar,z,first,version,hi,lo,b = word
+        a,ref = holder
+        save = 2*hi+lo < counts[version]
+        return (h0,h1,bar ^ actual[a^ref] ^ first,z ^ actual[a] ^ version,
+                first,version,hi,lo,b ^ int(not save))
+
+    def sweep(old,word,c,counts):
+        def route(ac,y):
+            m = y[8] ^ int(2*y[6]+y[7] >= counts[0])
+            enable = y[2]==0 and 2*y[6]+y[7]<3 and y[m]
+            return ac[::-1] if enable else ac
+        mid = route((old[0],c),word)
+        real = (mid[0],old[1])
+        issued_word = list(programme(word,real,counts))
+        if issued_word[2]==0:
+            issued_word[1-issued_word[8]] ^= 1
+        back = programme(tuple(issued_word),real,counts)
+        new,last = route(mid,back)
+        return (new,old[1]),back,last
+
+    signed = {}
+    for counts in ((4,4),(4,3),(4,2),(2,4),(0,0)):
+        fixed = {}
+        for holder in tuples(bit,repeat=2):
+            action = [programme(y,holder,counts) for y in raw]
+            need(len(set(action))==len(raw),"all valid moving names")
+            # Choose the first slot freely. The remaining slots of a
+            # fixed list are determined by successive local actions.
+            fixed[holder] = invalid+sum(x==y for x,y in zip(raw,action))
+            need(fixed[holder]==invalid+32*counts[holder[0]],
+                 "each kept rank sees both h, both z, both polarities")
+        flips,words,seen = 0,0,set()
+        by_power = Counter()
+        for ref in bit:
+            times = {1:set(),2:set()}
+            for a,word,c in tuples(bit,raw,bit):
+                old = (a,ref)
+                after,y,d = sweep(old,word,c,counts)
+                need(sweep(after,y,d,counts)==(old,word,c),
+                     "each issued word, holder and reference survives the second V")
+                before,now = 1+int(a!=ref),1+int(after[0]!=ref)
+                times[now].add(before)
+                flips += int(now!=before)
+                words += 1
+                need(a+ref+c==after[0]+after[1]+d,"same full code depth")
+                by_power[a+ref+c,before] += 1
+                by_power[a+ref+c,now] -= 1
+                seen.add((after,y,d))
+            gap = abs(fixed[0,ref]-fixed[1,ref])
+            need(all(len(x)==1 for x in times.values())==(gap<=32),
+                 "measurable on this actual pair iff mismatches fit the last rank")
+        need(len(seen)==words and not any(by_power.values()),"all old errors are joint")
+        if counts == (4,3):
+            # Placing the sole mismatch first would falsely reject
+            # this instance, despite its attainable cardinal bound.
+            bad_order = [(1,0),(1,1),(1,1),(1,1)]
+            need(any(x!=y for x,y in bad_order[:-1]) and flips==0,
+                 "the bound certifies existence, not every assignment")
+        need(flips==64*max(0,abs(counts[0]-counts[1])-1),"literal overflow on the four ranks")
+        # Every invalid first word remains in this census. Its answer
+        # and holder are unchanged. Other sites are unconstrained.
+        total = 4*N**2
+        need((words+8*invalid)*(size**(length-1))*(N//2)==total,
+             "full Cartesian completion with one physical c")
+        price = total + 2*sum(2*(N**2-N)+(2*length-4)*(N-k)
+                              for k in fixed.values())
+        signed[counts] = price,flips
+    need(signed[4,2]==signed[2,4] and signed[4,3][0]-signed[4,4][0]==512,
+         "same bill can conceal a different holder, both V priced")
+    print("two actual orders, nine pairs, full names, counts and changes at first slot",
+          4*N**2,[(k,v[1]) for k,v in signed.items()],flush=True)
+
+
+def frame_trial(markers,n,base,rows,label):
+    """Repeat the physical signed probes after an active change of both
+    origins. Reverse the tested sign at the inlet as well as its row.
+    """
+    from fractions import Fraction as Q
+    M,T=n**6,math.isqrt(n**25)
+    reverses=tuple(k<16 or k>=66 for k in range(74))
+    def oriented(point):
+        return tuple(-v if flip else v for v,flip in zip(base(tuple(point)),reverses))
+    turned=issued_differences(n,oriented,markers,widths=(M,T),separate=True,turn_axes=True)
+    for k in range(74):
+        for side in (0,1):
+            need(tuple(turned[k][side^reverses[k]])==tuple(rows[k][side]),
+                 "same full difference for either placement on the exact submitted sign")
+    a,b=(base((j,0,0,0)) for j in (0,2))
+    # Directly read the two changes of origin on one edge, including
+    # the scalar dilation and the connection. No full-rank claim from
+    # the determinant alone.
+    eta = np.eye(4,dtype=object)
+    coeff = base((1,0,0,0))[16:22]
+    omega=sum((int(v)*B for v,B in zip(coeff,np.array(scene.old.bases,dtype=int).astype(object))),
+              start=np.zeros_like(eta))
+    adj,d=adjugate4(tuple((2*M*eta-omega).flat))
+    den=int(a[64]*d)
+    N=int(b[64])*adj@(2*M*eta+omega)
+    adjr,dr=adjugate4(tuple((2*M*eta+omega).flat))
+    denr=int(b[64]*dr)
+    back=int(a[64])*adjr@(2*M*eta-omega)
+    ex,ey=(np.array(v[0:16:4],dtype=object) for v in (a,b))
+    u=den*ex+N@ey
+    v=-denr*ey-back@ex
+    need(np.array_equal(N@back,(den*denr)*eta) and not (N@v+denr*u).any(),
+         "unturned reciprocal affine transport")
+    jump=max(Q(abs(int(x)),M*den) for x in u)
+    need(abs(jump-2)<Q(2,n),"wrong orientation moves every point on this FLRW edge")
+    # No signed assumption about the value at a particular rank is used.
+    # Place the unmatched pairs last as in the given construction.
+    L=16*T
+    cap=16*192*3*L**3*(n//16)**4
+    need(Q(n**8*cap,32*(2*T)**4)==Q(9,8*math.isqrt(n)),"the actual interior capacity")
+    g = cap//32
+    need(cap==32*g,"integer two-polarity group")
+    changed = []
+    diagnostics = {}
+    for i in range(74):
+        for side in (0,1):
+            delta = sum(int(t) for t in rows[i][side])
+            options,spill = last_interior(delta if side else -delta,L,g)
+            seen = set()
+            for keep,version,m,a0 in tuples(options,(0,1),(0,1),(0,1)):
+                # Unchanged first W, c opposite. Version is selected
+                # after b. Both real order settings here share a centre.
+                ac = (a0,1-a0)
+                out,_,_ = move_old_pair(ac,(0,0),m,True,True,0,0,(0,0),keep,version)
+                i0,i1 = ac[0],out[0]
+                gap = ((-1)**i0*denr)*u+(-1)**i1*(N@v)
+                measure = max(Q(abs(int(x)),2*M*den*denr) for x in gap)
+                for ref in (0,1):
+                    need(bool(measure)==(old_time(ac,ref)!=old_time(out,ref)),
+                         "occupied return time versus independent affine control")
+                seen.add(measure)
+            need(seen==({Q(0),jump} if spill else {Q(0)}),"all last interior outcomes")
+            need(32*spill==max(0,abs(delta)-cap),"rank spill versus full signed capacity")
+            sign = 2*side-1
+            if max(seen):
+                changed.append((i,sign))
+            diagnostics[i,sign] = dict(capacity=str(cap),rank_overflow=str(spill),
+                    max_return_over_h=str(max(seen)),turned_count=str(sum(
+                        int(t) for t in turned[i][side^reverses[i]])))
+    bad = {"circle":[64],"line":[],"two_waves":[],"no_gradients":[0,5,10,15]}[label]
+    need(changed==[(i,side) for i in bad for side in (-1,1)],
+         "signed witnesses in the scalar and gravitational probes")
+    print("joint origin",label,n,float(jump) if changed else 0.,changed,flush=True)
+    return diagnostics
+
+
+def scalar_history_probe(markers,n,ledger=None):
+    """Same metric, same 1-jet at t=1, different scalar acceleration.
+    Signed integer changes before solving any of the 32 internal rows.
+    The input is rounded from Decimal values, not inferred from a verdict.
+    """
+    from decimal import Decimal as D, localcontext
+    from fractions import Fraction as Q
+    M, T = n**6, math.isqrt(n**25)
+    def trig(v):
+        # At |v| < 1/10 the neglected Taylor terms are below 10^-99.
+        s, c = v, D(1)
+        sin, cos = s, c
+        for k in range(1,25):
+            c *= -v*v/((2*k-1)*(2*k))
+            s *= -v*v/((2*k)*(2*k+1))
+            sin += s
+            cos += c
+        return sin,cos
+    @lru_cache(None)
+    def record(turn, point):
+        t = 1+D(point[0])/(2*n)
+        a,v,c = t**(D(1)/3),t.ln(),D(2).sqrt()/3
+        need(abs(v)<D("0.1"),"small FLRW stencil")
+        sin,cos = trig(v)
+        entries = [0]*74
+        entries[0] = 1
+        entries[5] = entries[10] = entries[15] = a
+        for field,(value,slope) in enumerate(((cos,-sin),(sin,cos)) if turn else ((1,0),(v,1))):
+            entries[64+field] = (c*value).exp()
+            entries[66+4*field] = 4*c*slope/t
+            for i in (1,2,3):
+                entries[15+24*field+7*i] = a*(D(1)/3+c*slope)/(n*t)
+        return tuple(round(M*x) for x in entries)
+    with localcontext() as ctx:
+        ctx.prec = 96
+        need(record(True,(0,)*4)==record(False,(0,)*4),"same complete centre")
+        for turn in (False,True):
+            rows = issued_differences(n,lambda x:record(turn,tuple(x)),markers,
+                                      widths=(M,T),separate=True)
+            normal = Q(n**8,32*(2*T)**4)
+            raw = [[-side*normal*(int(a)+int(b)) for side,(a,b) in zip((-1,1),pair)]
+                   for pair in rows]
+            label = "circle" if turn else "line"
+            need(len(raw)==74 and all(len(row)==2 for row in raw),"complete signed probe")
+            bound = Q(9,8*math.isqrt(n))
+            expected = D(2).sqrt()*(-D(2).sqrt()/3).exp() if turn else D(0)
+            need(all(abs(D(v.numerator)/D(v.denominator)-expected)<D(1)/(n*n)
+                     for v in raw[64]),"raw ell-0 row and independently measured wave")
+            missed = [i for i,row in enumerate(raw) for v in row if abs(v)>bound]
+            need(missed==([64,64] if turn else []),"metric alone misses a scalar equation")
+            # Bound all individual signs over the allowed price interval,
+            # including internal rows, without cancellation across copies.
+            need(all(7*abs(v)<bound for i,row in enumerate(raw) for v in row
+                     if not (turn and i==64)),"other 73 rows remain within the threshold")
+            need(not turn or all(v>bound for v in raw[64]),"two independent signs survive")
+            # Pair under variation of the two actual links before taking
+            # absolute values. Keep y on the raw record for the full adjoint.
+            for col in (0,1):
+                omega = [(raw[16+j][col]+raw[40+j][col])/n for j in range(24)]
+                internal = [(raw[16+j][col]-raw[40+j][col])/n for j in range(24)]
+                for j in range(24):
+                    need(n*(omega[j]+internal[j])==2*raw[16+j][col] and
+                         n*(omega[j]-internal[j])==2*raw[40+j][col],
+                         "24 common and 24 relative link tests retain all 48 components")
+            print("FLRW signed count, n, branch, ell-0, missed, threshold",n,label,
+                  *[float(v) for v in raw[64]],missed,float(bound),flush=True)
+            contact = frame_trial(markers,n,lambda x:record(turn,tuple(x)),rows,label)
+            if ledger is not None:
+                keep_signed_rows(ledger,label,n,rows,contact)
+
+
+def keep_signed_rows(ledger,label,n,rows,contact):
+    """One exact current copy at the central site. No heat or old tail
+    is folded into the discrete count. Preserve both matter sectors."""
+    from fractions import Fraction as Q
+    scale = Q(n**8,32*(2*math.isqrt(n**25))**4)
+    need(len(rows)==74 and all(len(row)==2 for row in rows),"two signs per physical row")
+    for i,row in enumerate(rows):
+        kind = "frame" if i<16 else "link" if i<64 else "ell" if i<66 else "y"
+        for side,(a,b) in zip((-1,1),row):
+            a,b = int(a),int(b)
+            ledger.append(dict(case=label,n=n,site=[0]*4,row=i,kind=kind,side=side,
+                               count0=str(a),count15=str(b),count=str(a+b),
+                               signed=str(-side*scale*(a+b)),absolute=str(scale*abs(a+b)),
+                               **contact[i,side]))
+
+
+def compare_central_rows(rows, targets):
+    """Bound the discrepancy at BOTH ends of each raw comparison.
+    The analytic targets come from moments, not from fitted prices.
+    This tests finite samples; the limit uses (Ск38–43).
+    """
+    from fractions import Fraction as Q
+    from math import factorial, isqrt
+    import sympy as sp
+
+    # The only irrational target is sqrt(2)*exp(-sqrt(2)/3).
+    # Enclose it with rational endpoints and alternating Taylor sums.
+    base = 10**20
+    root = isqrt(2*base*base)
+    lo,hi = Q(root,base),Q(root+1,base)
+    def series(x,k):
+        return sum((-x/3)**i/factorial(i) for i in range(k+1))
+    lower,upper = lo*series(hi,19),hi*series(lo,20)
+    need(lo*lo<2<hi*hi and 0<upper-lower<Q(1,10**18),"irrational envelope")
+    def interval(x):
+        if x.is_Rational:
+            r = Q(int(x.p),int(x.q))
+            return r,r
+        need(x==sp.sqrt(2)*sp.exp(-sp.sqrt(2)/3),"known nonrational wave term")
+        return lower,upper
+
+    worst = {}
+    verified = set()
+    for r in rows:
+        case,n,j,side = (r[key] for key in ("case","n","row","side"))
+        if j not in targets[case]:
+            continue
+        x,y = (Q(-side*int(r[key]),512*n**42) for key in ("count0","count15"))
+        need(x+y==Q(r["signed"]),"signed total must agree with the retained sector counts")
+        bounds = [interval(v) for v in targets[case][j]]
+        # Sum the two moduli BEFORE testing any shared combination.
+        error = sum(max(abs(v-a),abs(v-b)) for v,(a,b) in zip((x,y),bounds))
+        need(error*n**2<1,"pair moments versus each raw coframe and scalar sector")
+        r["analytic_intervals"] = [[str(a),str(b)] for a,b in bounds]
+        r["error_bound"] = str(error)
+        key = case,n
+        worst[key] = max(worst.get(key,0),n**2*error)
+        verified.add((key,j,side))
+    need(len(worst)==8 and len(verified)==8*18*2,"both signs, 16 frame and two scalar rows")
+    print("pair moments against signed counts, comparisons, max scaled error bound",
+          len(verified),float(max(worst.values())),flush=True)
+
+
+def study_replay(markers, ledger=None):
+    """The integrated study also runs in the full end-to-end replay."""
+    for q in range(-11,12):
+        need(oriented_threshold(q,2,False)==-oriented_threshold(-q,2,True),
+             "mirrored half-integer ties")
+    need(oriented_threshold(1,2,False)!=-oriented_threshold(-1,2,False),
+         "ordinary rounding would break the two orientations")
+    delay_inputs()
+    contact_ranks()
+    paired_occupied_control()
+    contact_spectrum()
+    clock_event_tests()
+    targets = compare_intervals(None)
+    if ledger is None:
+        ledger = []
+    ranked_payment(markers,ledger)
+    for n in (256,1024,4096):
+        scalar_history_probe(markers,n,ledger)
+    compare_central_rows(ledger,targets)
+
+
+def study_options(argv):
+    import argparse
+    import json
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--directions",action="store_true",help="ten basis directions, three checks")
+    mode.add_argument("--input",metavar="FILE",help="read a JSON object with 10 or 13 samples")
+    mode.add_argument("--study",action="store_true",help="run the 22 December tests only")
+    parser.add_argument("--rows",metavar="FILE",help="save raw signed comparisons from --study")
+    opts = parser.parse_args(argv)
+    if opts.rows and not opts.study:
+        parser.error("--rows requires --study")
+    if opts.directions:
+        compare_intervals(None,True)
+    elif opts.input:
+        try:
+            doc = json.loads(Path(opts.input).read_text(encoding="utf-8"),parse_float=str)
+            if not isinstance(doc,dict) or not isinstance(doc.get("samples"),list):
+                raise ValueError("expected an object with a samples array")
+            compare_intervals(doc["samples"])
+        except (ValueError,TypeError,ZeroDivisionError,OSError) as error:
+            parser.error(str(error))
+    else:
+        ledger = [] if opts.rows else None
+        study_replay(literal_retention(),ledger)
+        if ledger is not None:
+            keys = {(r["case"],r["n"],r["row"],r["side"]) for r in ledger}
+            need(len(keys)==len(ledger)==8*148,"complete signed tables")
+            output = {"scope":"central count per copy, before heat, historical tail and elimination",
+                      "normalization":"-side*n^8/[32*(2*T)^4], T=n^12*sqrt(n)", "rows":ledger}
+            with Path(opts.rows).open("x",encoding="utf-8") as dest:
+                json.dump(output,dest,indent=2)
+                dest.write("\n")
+
+
 def main():
+    if len(sys.argv)>1:
+        study_options(sys.argv[1:])
+        return
     paid()
     coef = book_clock()
     weights = scaled_weights(scene.HORIZON, p, scene.c0)

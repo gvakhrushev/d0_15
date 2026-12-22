@@ -333,7 +333,7 @@ A continuous map need not be an available physical operation. The model restrict
 
 Require finite factorization, φ self-return, quadratic response, a single scale section, stationarity, an archive/active split and a way to test the prediction. To obtain a subfunctor, check stability under the specified changes of test space.
 
-These are restrictions of the model. A claim of physical necessity requires a separate argument for each restriction.
+These are restrictions of the model. A claim of physical necessity requires a separate argument for each restriction. In particular, [a decision by a deadline](#a-decision-by-a-deadline) requires a strategy that the holder can execute with the information already available.
 
 ## 00.4a D0 vacuum as condensed φ-quasicrystalline tiling hull
 
@@ -788,3 +788,24 @@ F_N=(Q_NU_NP_N)^\dagger(Q_NU_NP_N).
 $$
 
 This identity quantifies leakage into the complement. A recorded event needs a readable trace, and a later test may require additional memory. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) develops the finite representation. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) considers what survives repeated steps.
+
+### A decision by a deadline
+
+For a fixed holder i, deadline t and preparation h, let $L_{i,t}(o\mid h,\pi)$ be the law of the transcript available under an allowed strategy $\pi$. A strategy can select its next input using previous answers. Include a refusal or a missing operation only when the holder can detect it at that stage. Keep the address, permission, clock and source of the input with the transcript.
+
+There are three distinct comparisons.
+
+1. The [verification kernel](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean) identifies histories with equal answers to all admitted future tests. An available strategy whose result factors through that profile preserves this equality (`represented_deadline_eq`).
+2. At the deadline, two histories are indistinguishable to this holder if the laws agree for every allowed strategy. For a deterministic finite schedule, compare the current observations and the classes of their successors under each permitted input, working backwards from the deadline.
+3. For a single deterministic experiment with reported signal $s_\pi$, a Boolean answer b can be recovered for all histories precisely when
+$$
+ \exists\pi\ \forall h,k,\qquad
+ s_\pi(h)=s_\pi(k)\ \Longrightarrow\ b(h)=b(k).
+$$
+The theorem `one_strategy_iff` constructs the logical decoder by setting it to true on signals occurring with a true answer. This construction leaves its implementation, duration and cost open. With only one question allowed, the two tests $(0,0,1)$ and $(0,1,0)$ separate every pair among three histories. Neither test identifies all three on a single run. Even the Boolean answer $(1,0,0)$ is impossible for either single test. For the first test histories 1 and 2 collide, for the second histories 1 and 3 collide. For random signals, equality of laws and the possibility of decoding one actual observation are separate questions. Exact decoding requires disjoint supports for opposing answers in the finite case.
+
+For finite channels write C for the required law and Q for the available one. A common randomized decoder D has the worst-case error
+$$
+ \delta(Q,C)=\min_{D\,\mathrm{stochastic}}\max_h\frac12\sum_o |C(o\mid h)-(QD)(o\mid h)|.
+$$
+If two Q rows are identical and their C rows are opposite bits, the triangle inequality gives $\delta\ge 1/2$. On this pair a fair guess attains the bound. Appending the same preparation to both reports leaves the bound intact. A later receipt can change it. The [four-place comparison](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#проверка-в-срок) gives the exact earlier input and the first distinguishing receipt. The [sources on memory, channels and decisions](../02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#источники-по-задачам) explain which results are statistical.

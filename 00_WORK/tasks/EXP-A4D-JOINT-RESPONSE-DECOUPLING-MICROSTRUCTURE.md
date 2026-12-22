@@ -13,6 +13,27 @@ Assembly: `EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE`
 Assembly-Carrier: `native-programme-v1`
 Assembly-Slot: `constitutive`
 
+**The actual old contact on #334.** Test the registered `admission` input.
+Expose the first return of the same two old positions between V and its
+inverse. The old time is measured on the incoming history before the final
+letter is selected. If a decode works on both durations despite a changed
+letter, this use of §7.7с.5 fails. A conflict on one old preparation when
+both timings had already been calibrated instead gives the signed bound.
+Keep the entire alphabet and the two directions in the bill. Check the
+full clock, both field signs, internal rows, lift, and recovery in §7.7с.5в
+and the existing replay. The application and actual tariff require review.
+
+**Integration of the 22 December study on [#334](https://github.com/gvakhrushev/d0_15/pull/334).** In the same verification kernel,
+Book 03 price and Book 07 limit, test one holder's actual strategy by the
+deadline and keep the earliest distinguishing event. A pair that agrees
+on that strategy but requires different answers excludes its use in §7.7ж.5.
+Check the fixed billing location in §7.7с.5б, all signed rows before eliminating
+the internal variables, and whether the same order and volume data support
+an independent scalar and tensor check of (Ск17). A chain or an uncalibrated
+density cannot supply that geometric comparison. Edit the existing proof,
+replay, VerificationCore, book sections and research map. Keep the original
+carrier, norm, full heat, actual gain and both limits. No task state changes.
+
 > **Integration boundary, 29 November 2026.** The chronological research
 > notes below preserve their original derivations and claims at their stated
 > scopes. They do not change this task's registered state or establish

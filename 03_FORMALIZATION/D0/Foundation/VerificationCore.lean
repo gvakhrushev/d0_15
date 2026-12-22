@@ -496,4 +496,45 @@ theorem coded_verification_core (W : SigmaWitness E) :
     W.query_computable⟩
 
 end SigmaWitness
+
+/-- A holder and deadline fix a family of allowed strategies. A strategy
+may branch on earlier observations. Its output includes only the transcript
+available by the deadline, with a refusal exactly when it is observable.
+The range of the family is supplied by the execution, not by this lemma. -/
+def deadlineView {Strategy Signal : Type}
+    (read : Strategy → (List F.Action → F.Test → F.Outcome) → Signal)
+    (s : F.State) (plan : Strategy) : Signal :=
+  read plan (F.profile s)
+
+theorem represented_deadline_eq {Strategy Signal : Type}
+    (E : TheoryVerification F.futureEmpiricalTheory)
+    (read : Strategy → (List F.Action → F.Test → F.Outcome) → Signal)
+    {s t : F.State} (same : representedState E s = representedState E t) :
+    deadlineView (F := F) read s = deadlineView (F := F) read t := by
+  funext plan
+  unfold deadlineView
+  rw [(representedState_eq_iff E s t).mp same]
+
+/-- One actual strategy must suffice for all initial histories. A different
+strategy for each pair only separates their full profiles. This is a logical
+decoder on the image. Execution time and paid access need separate evidence. -/
+theorem one_strategy_iff {H Strategy Signal : Type}
+    (seen : H → Strategy → Signal) (required : H → Bool) :
+    (∃ plan : Strategy, ∃ decode : Signal → Bool,
+       ∀ h, decode (seen h plan) = required h) ↔
+    ∃ plan : Strategy, ∀ h k, seen h plan = seen k plan → required h = required k := by
+  constructor
+  · rintro ⟨plan,decode,hd⟩
+    exact ⟨plan,fun h k eq => (hd h).symm.trans ((congrArg decode eq).trans (hd k))⟩
+  · classical
+    rintro ⟨plan,constant⟩
+    refine ⟨plan,fun s => decide (∃ k, seen k plan = s ∧ required k = true),?_⟩
+    intro h
+    cases value : required h with
+    | true => exact decide_eq_true ⟨h,rfl,value⟩
+    | false =>
+      apply decide_eq_false
+      rintro ⟨k,eq,hk⟩
+      exact Bool.noConfusion (value.symm.trans ((constant h k eq.symm).trans hk))
+
 end D0.Foundation.VerificationCore

@@ -365,7 +365,7 @@ whose sections are exactly those satisfying the following descent obligations:
 5. **halt quotient:** the comparison has a terminal finite quotient, rather than an infinite request for metadata;
 6. **single section:** dimensionful external representatives factor through the declared D0 section, not through a hidden second scale.
 
-When applying this definition, check that changes of the test object preserve the conditions. An arbitrary continuous map need not be an admitted measurement.
+When applying this definition, check that changes of the test object preserve the conditions. An arbitrary continuous map need not be an admitted measurement. In [the two receipt projections](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5б-когда-цена-меняется-вместе-с-числом-совпадений), truncating a new record and taking the old question through a physical step give different tests. Check both the retained answer and its admissible readout at the claimed time.
 
 ## 01.4a Condensed φ-quasicrystalline support
 

@@ -2,9 +2,11 @@
 
 **Сначала [установите, какой шаг ещё открыт](#когда-вывод-ото-закончен).** Один из вопросов для независимой проверки касается старого вердикта. На [той же занятой записи](D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) можно ли оставить прежний вердикт проверяемым к тому же сроку и изменить число задержанных ответов (Ск26)? Вычисление по заново открытой утраченной подписи меняет доступ. Контрпример должен сохранить исходное право на ответ и прежний момент его проверки.
 
-[Десять книг в одном аргументе](../frontier/D0_RESEARCH_MONOGRAPH.md) · [§7. Сквозной аргумент](D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) · [Результаты и поправки №334](sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) · [Сборка](../gr_assembly/VIEW.md) · [Поиск](#как-найти-предыдущее-доказательство)
+[Десять книг в одном аргументе](../frontier/D0_RESEARCH_MONOGRAPH.md) · [§7. Сквозной аргумент](D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) · [Результаты и поправки №334](sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) · [Сборка](../gr_assembly/VIEW.md) · [Поиск](#как-найти-предыдущее-доказательство) · [Все разделы обзора](#где-использован-обзор-d0-и-вывод-ото) · [26 источников](#источники-по-задачам)
 
 **`GR_closed=false`.** В сборке приняты ядро проверки и общий перенос. Существуют нелинейные решения с материей для указанного источника. Физическое отождествление источника, допуск вариаций и оба предельных перехода для исходного процесса остаются открыты. Задача `RAW-216` учитывается отдельно.
+
+[Проверяемое время старого контакта](D0_GR_CLOSURE_CONTRACT_RU.md#77с5в-один-старый-ответ-на-действующем-стыке) позволяет различить возврат в момент действительного вызова и ответ после обращения записи. Достаточно одной ошибки. При двух W в малом опыте срок изменился на 256 из 32 768 входов. Суммарная частота в этом испытании одинакова до и после. В [итоговой теореме](../gr_assembly/GRFinish.lean) проверены следствия для всех копий и знаков при предоставленных физических и предельных входах.
 
 ## Когда вывод ОТО закончен
 
@@ -321,3 +323,96 @@ python3 -B tools/gr_assembly.py why positive_gr
 [Прежняя подробная карта проверок](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/research/D0_RESEARCH_MAP_RU.md) сохраняет разбор отдельных часов, произвольных поворотов, тепла и альтернативных задач.
 
 </details>
+
+## Где использован обзор «D0 и вывод ОТО»
+
+В обзоре 15 разделов. В таблице разделы связаны с местами, где данные входят в доказательство или позволяют его опровергнуть. Для вывода (Ск17) нужен один и тот же носитель от первого контакта до проверки полей.
+
+| Разделы обзора | Где применены | Что проверять |
+|---|---|---|
+| 1, 14. План проверки | [Общий аргумент](D0_GR_CLOSURE_CONTRACT_RU.md#77х-что-различают-часы-плата-и-геометрия-одной-истории) | Зафиксировать до испытания держателя, срок, операции, расходы и центр. Выбор допустимой истории остаётся физическим вопросом. |
+| 2. Держатель и срок | [Книга 00](../../01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#a-decision-by-a-deadline), [ядро Lean](../../03_FORMALIZATION/D0/Foundation/VerificationCore.lean) | `one_strategy_iff` требует одной стратегии для всех историй. `represented_deadline_eq` применима после предъявления карты из профиля будущего. |
+| 3. Сокращение данных | [Две расстановки на одном входе](D0_GR_CLOSURE_CONTRACT_RU.md#проверка-в-срок) | `holder_checks` сравнивает статистический и управляемый доступ. При общем сигнале и противоположных битах лучшая ошибка равна $1/2$. |
+| 4. Стадии и вмешательство | [Измерения Книги I](../../01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0141-the-d0-condensed-site-and-admissible-subfunctor), [перенос вопроса](D0_GR_CLOSURE_CONTRACT_RU.md#77с5б-когда-цена-меняется-вместе-с-числом-совпадений) | Проверить общий префикс и причинных предшественников с учётом общей маски. |
+| 5. Права продолжения | [Книга III](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#from-a-changed-address-to-the-first-variation), [полная цена](D0_GR_CLOSURE_CONTRACT_RU.md#от-прав-продолжения-к-цене) | `ranked_payment` отслеживает адреса до и после укладки при одном начислении. Учитываются два знака, старая работа, усиление и тепло. |
+| 6. События | [Обе схемы связей на часах](D0_GR_CLOSURE_CONTRACT_RU.md#какие-события-допускают-проверку-геометрии) | `clock_event_tests` различает пакет, путь влияния и действие одного переключения. Продление узкого графа сохраняет препятствие. |
+| 7–8. Геометрия и два поля | [Книга VII, §07.53](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-testing-the-field-equations-on-the-same-events) | `compare_intervals` получает тензоры из частот пар и вторых моментов, две волны из первых моментов относительно середины. |
+| 9. Общая метрика | [Две истории](D0_GR_CLOSURE_CONTRACT_RU.md#две-истории-на-одном-репере) | `scalar_history_probe` меняет целые входы 74 строк. В центре прямая и окружность совпадают по первой производной, на окружности обе секущие строки 64 ненулевые. |
+| 10–11. Направления и мера | [Реконструкция](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#ten-fitted-directions-and-three-independent-checks), [счёт и дисперсия](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#what-calibrates-the-event-density) | Три направления отложены. Изменение плотности может имитировать кривизну. Проверять $f_3$, смещение центра и ковариации на своей выборке. |
+| 12. Равновесие | [Изменение полной работы](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#from-a-changed-address-to-the-first-variation), [независимая площадь](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#what-calibrates-the-event-density) | При фиксированном объёме требуется собственное измерение границы. Нормировка условного закона не фиксирует производную статистической суммы. |
+| 13. Прямой остаток | [Сопоставление с (Ск17)](D0_GR_CLOSURE_CONTRACT_RU.md#независимое-сопоставление-с-полевой-невязкой) | `balance` и `trace7` проверяют десять компонент и обе волны, сохраняя вклады материи по отдельности. `compare_central_rows` связывает их с 288 знаковыми сравнениями до сложения. |
+| 15. Повторение | [Команды и формат](D0_GR_CLOSURE_CONTRACT_RU.md#78-воспроизведение), [общая программа](sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py) | `--study --rows` сохраняет точные разности. `--directions` печатает направления. `--input` читает подготовленные интервалы. |
+
+## Источники по задачам
+
+Сохранена нумерация 26 работ из предоставленного обзора. Это путеводитель по внешним результатам и ограничениям их применения. Проверенные здесь расчёты указаны в таблице. Ссылки обзора на исходные разделы D0 относятся к [редакции abedaddb](https://github.com/gvakhrushev/d0_15/tree/abedaddba8287407b903899ada0dd12417066381). Совмещение выполнено с [редакцией d55d7243](https://github.com/gvakhrushev/d0_15/tree/d55d7243cd820e5790cc4cbe482e645586f25ccc) линии №334.
+
+### Память и доступное решение
+
+Одинаковое распределение пассивных наблюдений допускает разные реакции на общий вход. Для случайной истории надо указать закон подготовки и стратегию ввода. Для выпуска конечной длины включаем в состояние стадию и наблюдаемые права. Сжать полный канал C до Q без потерь во всех задачах решения можно, если в дополнение к сжатию есть общий стохастический декодер $C=QD$. Время и стоимость его исполнения в это равенство не входят. Для оценки ошибки минимизируют верхнюю границу расстояния по всем строкам одновременно, заменив каждый модуль двумя линейными неравенствами.
+
+1. A. Nerode · 1958. [Linear Automaton Transformations](https://doi.org/10.1090/S0002-9939-1958-0135681-9). Исторический источник. Для формы теоремы ниже использован также конспект [2].
+2. L. Trevisan · Stanford CS103 · 2014. [Notes on the Myhill–Nerode Theorem](https://cs.stanford.edu/people/trevisan/cs103-14/lecture15.pdf). §1. Различающее продолжение и нижняя граница памяти.
+3. E. F. Moore · Automata Studies · 1956. [Gedanken-Experiments on Sequential Machines](https://www.cs.cmu.edu/~cdm/resources/Moore1956-gedanken-experiments.pdf). Теорема 1. Различимость каждой пары и идентификация одним опытом.
+4. C. R. Shalizi, J. P. Crutchfield · 2001. [Computational Mechanics: Pattern and Prediction, Structure and Simplicity](https://arxiv.org/abs/cond-mat/9907176). Минимальная память для предсказания при заданном процессе.
+5. N. Barnett, J. P. Crutchfield · 2015. [Computational Mechanics of Input-Output Processes](https://arxiv.org/abs/1412.2690). §IX, теорема 1. Учитывать входные воздействия и историю ответов.
+6. Y. Moses · 2016. [Relating Knowledge and Coordinated Action](https://arxiv.org/abs/1606.07525). Теорема 3.1. Знание необходимого условия для действия агента.
+7. J. Rauh и соавт. · 2017. [Coarse-graining and the Blackwell order](https://arxiv.org/abs/1701.07602). Теорема 1. Сравнение информативности двух каналов с общим входом.
+
+### Причинный порядок операций
+
+В квантовой записи последовательной сети с ненормированными операторами Чоя $W_j\ge0$ проверяется $\operatorname{Tr}_{Y_j}W_j=I_{X_j}\otimes W_{j-1}$, $W_0=1$. Это сравнение для указанной модели. В классической проверке §7.7х достаточно рассмотреть распределения префиксов и доступ к общей маске. Чистое совместное классическое состояние имеет чистые маргинальные состояния. Обратимая классическая запись сама по себе не даёт очистки произвольной смеси.
+
+8. G. Chiribella, G. M. D’Ariano, P. Perinotti · 2011. [Informational derivation of quantum theory](https://arxiv.org/abs/1011.6451). Аксиомы 1–5 и постулат 1. Очистка отдельно от различимости.
+9. G. Chiribella, G. M. D’Ariano, P. Perinotti · 2009. [Theoretical framework for quantum networks](https://arxiv.org/abs/0904.4483). Теорема 3, (25). Условия нормировки последовательных каналов.
+10. R. Lorenz, J. Barrett · 2021. [Causal and compositional structure of unitary transformations](https://arxiv.org/abs/2001.07774). Возможное влияние между подсистемами и схема соединений.
+
+### Выбор событий и малые интервалы
+
+В §07.53 используется отношение средних чисел цепей из [13, формула (53)](https://arxiv.org/pdf/1212.0631#page=13). В D0 отдельно проверяются закон выборки, переход к условной доле при данном N и соглашение о знаке кривизны. Зависимость от направления измеряется вместе с контролем длительности. Отрицательные проверки по тройкам применяются до тензорной интерпретации.
+
+11. S. Surya · Living Reviews in Relativity · 2019. [The causal set approach to quantum gravity](https://arxiv.org/abs/1903.11544). Причинный порядок, локальная конечность и приближение многообразием.
+12. G. W. Gibbons, S. N. Solodukhin · 2007. [The Geometry of Small Causal Diamonds](https://arxiv.org/abs/hep-th/0703098). §7. Направленная зависимость малых причинных интервалов.
+13. M. Roy, D. Sinha, S. Surya · 2013. [The Discrete Geometry of a Small Causal Diamond](https://arxiv.org/abs/1212.0631). Формулы (9), (31), (32), (53). Счёт цепей и доля упорядоченных пар.
+14. J. Kambor, Nomaan X · препринт 2020. [Manifold Properties from Causal Sets using Chains](https://arxiv.org/abs/2007.03835). Численные опыты в двух и трёх измерениях и отрицательные контроли.
+
+### Предел, независимая мера и симметрии
+
+Скалярная кривизна, действие с границей и полный тензор имеют разные требования к данным. Репер, порядок, единица объёма и перенос дискретных связей требуют самостоятельной реализации. Для [18] в обзоре использована только аннотация. Реконструкция с заданной плотностью не выводит плотность D0. Тождества для дискретной геометрии нельзя переносить на конкретные вариации без соответствия между носителями.
+
+15. D. M. T. Benincasa, F. Dowker · 2010. [The Scalar Curvature of a Causal Set](https://arxiv.org/abs/1001.2725). Нелокальный запаздывающий оператор и член кривизны.
+16. L. Machet, J. Wang · 2021. [On the continuum limit of Benincasa–Dowker–Glaser causal set action](https://arxiv.org/abs/2007.13192). Малый причинный интервал, предел действия и вклад стыка границ.
+17. L. Bombelli, J. Henson, R. D. Sorkin · 2009. [Discreteness without symmetry breaking: a theorem](https://arxiv.org/abs/gr-qc/0605006). Ограничение на ковариантный выбор направления из пуассоновского набора.
+18. N. Madsen · препринт 2026. [Reconstruction of the Riemann tensor from causal order and element counts](https://arxiv.org/abs/2610.36695). Только аннотация. Смежная реконструкция при заданной плотности и размерности.
+19. B. Bahr, B. Dittrich · 2009. [(Broken) Gauge Symmetries and Constraints in Regge Calculus](https://arxiv.org/abs/0905.1670). Осторожность при переносе непрерывных симметрий на конечную сетку.
+20. H. W. Hamber, G. Kagel · 2004. [Exact Bianchi Identity in Regge Gravity](https://arxiv.org/abs/gr-qc/0107031). Полезный образец контроля произведений конечных переносов.
+
+### Цена и условие равновесия
+
+В [21] нужны энтропия площади, поток и равновесие на локальных горизонтах. Световые проекции не чувствуют слагаемого, пропорционального метрике. При сохранении источника тождество Бианки оставляет космологическую постоянную. В [22] сравниваются первые вариации около локального вакуума при фиксированном объёме. Нужны закон энтропии и условия на материю. Поправки [23–25] зависят от рассматриваемой теории. Вариации между решениями [26] не устанавливают допустимость произвольного независимого изменения сырого входа D0. Это различие существенно для (Ск38–43).
+
+21. T. Jacobson · 1995. [Thermodynamics of Spacetime: The Einstein Equation of State](https://arxiv.org/abs/gr-qc/9504004). Локальные горизонты, равновесие, закон Клаузиуса и космологическая константа.
+22. T. Jacobson · 2016. [Entanglement Equilibrium and the Einstein Equation](https://arxiv.org/abs/1505.04753). Формулы (5)–(7). Дефицит площади при фиксированном объёме.
+23. C. Eling, R. Guedens, T. Jacobson · 2006. [Non-equilibrium Thermodynamics of Spacetime](https://arxiv.org/abs/gr-qc/0602001). Поправка к энтропии и дополнительное производство энтропии.
+24. H. Casini, D. A. Galante, R. C. Myers · 2016. [Comments on Jacobson’s “Entanglement equilibrium and the Einstein equation”](https://arxiv.org/abs/1601.00528). Ограничения аргумента для операторов малой конформной размерности.
+25. A. J. Speranza · 2016. [Entanglement entropy of excited states in conformal perturbation theory and the Einstein equation](https://arxiv.org/abs/1602.01380). Проверка дополнительных степеней радиуса малого шара.
+26. T. Jacobson, M. R. Visser · 2019. [Gravitational Thermodynamics of Causal Diamonds in (A)dS](https://arxiv.org/abs/1812.01596). Вариации соседних решений, роль площади, объёма и гамильтониана.
+
+### Исходные места D0 по ссылкам обзора
+
+Прямые ссылки сохраняют нумерацию строк до переноса в текущую редакцию. Для запуска используйте команды §7.8 выше.
+
+- **Срез и правила чтения** — [Срез abedadd](https://github.com/gvakhrushev/d0_15/tree/abedaddba8287407b903899ada0dd12417066381) · [Реестр](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map) · [Допустимость](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md?plain=1#L326-L336) · [Ядро проверки](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/03_FORMALIZATION/D0/Foundation/VerificationCore.lean#L172-L240) · [Условия чтения](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md?plain=1#L334-L368)
+- **Контакты и подтверждения** — [Сроки](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md?plain=1#L521-L548) · [Граница отбора](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md?plain=1#L381-L426) · [Проверка эталонов](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md?plain=1#L254-L317) · [Версии](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md?plain=1#L642-L676) · [Ск25–26](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md?plain=1#L678-L699)
+- **Работа и вариации** — [Полная цена](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md?plain=1#L1137-L1148) · [Ск35–38](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md?plain=1#L840-L892) · [Ск40–43](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md?plain=1#L922-L1003) · [Число подтверждений](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/90_ARCHIVE/d0_paid_existence_2026_12_21/WORK_ORDER_RU.md?plain=1#L17-L46)
+- **Полевая проверка** — [Книга 07](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md) · [Ск17](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md?plain=1#L501-L513) · [Пример с шестью строками](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md?plain=1#L151-L225) · [Аффинный центр](https://github.com/gvakhrushev/d0_15/blob/abedaddba8287407b903899ada0dd12417066381/90_ARCHIVE/d0_paid_existence_2026_12_21/NECESSITY_RU.md?plain=1#L47-L72)
+
+### Версии входных материалов
+
+| Материал | SHA-256 |
+|---|---|
+| `D0_research_RU.md` | `78a0a8df2290ec1294f59d716984b9956cce51b97da835aef4c703da6cb7617b` |
+| `D0_research_RU.pdf` | `1d15e67ec434b22a04477f1a56d8d35b89011bc057cd03b395a501de7f33a57d` |
+| `d0_research_checks.py` | `9cce4544987dc3806a00e4404eb98a248d7c0fba2d8c9a60cf3dd4b29df5c172` |
+
+При запуске общего расчёта исходные три файла и сеть не требуются.

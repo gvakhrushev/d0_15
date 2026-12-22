@@ -3408,6 +3408,102 @@ theorem previous_delay (p q a r : ℝ) (pos : 0 < p) (opp : 0 < q)
 
 end PreviousLetter
 
+section JointOrigin
+
+/-- The two W calls act on a,c. 'sent' belongs to the holder
+after the first W. The other controls can disable the swap. -/
+def secondOrigin (a c m sent enter issued : Bool) (h : Bool → Bool) : Bool :=
+  (pass_pair (enter && marked h sent issued m)
+    (pass_pair (enter && h m) (a,c))).1
+
+/-- An active joint contact between two full openings, seen through
+one of the old questions. A delay is a result. Its two possible times
+are encoded by a bit. The decoder may depend on the old reference,
+and its label convention is not prescribed. -/
+def delayAnswer (r m sent : Bool) : Prop :=
+  ∃ read : Bool → Bool, ∀ a c enter issued (h : Bool → Bool),
+    read (r ^^ secondOrigin a c m sent enter issued h) = (r ^^ a)
+
+/-- On a=c there is no loss for any controller or order, so a
+decoder is already calibrated on both times. For necessity we only
+use one actual physical holder, with both h initially clear. -/
+theorem delay_answer_iff (r m sent : Bool) :
+    delayAnswer r m sent ↔ sent = m := by
+  constructor
+  · rintro ⟨read,correct⟩
+    have keep (a : Bool) : read (r ^^ a) = (r ^^ a) := by
+      have h := correct a a true true (fun _ => false)
+      unfold secondOrigin at h
+      rw [paired_switch] at h
+      simpa [pass_pair] using h
+    have test := correct false true true true (fun _ => false)
+    rw [keep] at test
+    unfold secondOrigin at test
+    rw [paired_switch] at test
+    cases m <;> cases sent <;> cases r <;> first | rfl | contradiction
+  · rintro rfl
+    refine ⟨id,?_⟩
+    intro a c enter issued h
+    unfold secondOrigin
+    rw [paired_switch]
+    simp [pass_pair]
+
+/-- A wrong issue always has an actual complementary input.
+No assumption of pre-cleared memory is made about any verifier. -/
+theorem joint_origin (m sent : Bool) :
+    (∀ r, delayAnswer r m sent) ↔ sent = m :=
+  ⟨fun h => (delay_answer_iff false m sent).mp (h false),
+   fun e r => (delay_answer_iff r m sent).mpr e⟩
+
+variable {X : Type*} [DecidableEq X]
+
+/-- The old two letters are tested after V and before the next
+complete delivery. A single earlier encoder covers both lists.
+Nothing is required of positions in Z. -/
+def contactReading (A B Z : Finset X) : Prop :=
+  ∃ (p q : Equiv.Perm X) (write : X → Equiv.Perm Bool),
+    ∀ x ∉ Z, ∀ (s m r : Bool),
+      delayAnswer r m (delivered (if s then B.image q else A.image p) x (write x m))
+
+theorem register_contact (A B Z : Finset X) :
+    registersBefore A B Z ↔ contactReading A B Z := by
+  constructor
+  · rintro ⟨p,q,w,r,agree⟩
+    have onto (x) (hx : x ∉ Z) : Function.Surjective (r x) :=
+      fun m => ⟨_, (agree x hx m).1⟩
+    let f (x) : Equiv.Perm Bool := if hx : x ∉ Z then
+      Equiv.ofBijective (r x) ((Fintype.bijective_iff_surjective_and_card _).2
+        ⟨onto x hx,rfl⟩) else Equiv.refl _
+    refine ⟨p,q,fun x => (f x).trans (w x),?_⟩
+    intro x hx s m
+    apply (joint_origin m _).mpr
+    have rf (v) : f x v = r x v := by simp [f,hx]
+    apply (f x).injective
+    rw [rf, Equiv.trans_apply]
+    cases s
+    · exact (agree x hx (f x m)).1
+    · exact (agree x hx (f x m)).2
+  · rintro ⟨p,q,w,h⟩
+    refine ⟨p,q,w,fun _ => id,fun x hx m => ?_⟩
+    exact ⟨(joint_origin m _).mp (h x hx false m), (joint_origin m _).mp (h x hx true m)⟩
+
+/-- One actual complementary input for each issue suffices for the
+upper bound. Correctness of a late inverse would give no such step. -/
+theorem contact_bound (A B Z : Finset X) (possible : contactReading A B Z) :
+    A.card ≤ B.card + Z.card ∧ B.card ≤ A.card + Z.card := by
+  obtain ⟨p,q,w,h⟩ := possible
+  have eq : ∀ x ∉ Z, x ∈ A.image p ↔ x ∈ B.image q := by
+    intro x hx
+    have e := ((joint_origin false _).mp (h x hx false false)).trans
+      ((joint_origin false _).mp (h x hx true false)).symm
+    by_cases a : x ∈ A.image p <;> by_cases b : x ∈ B.image q <;>
+      simp [delivered,a,b] at e ⊢
+  have k := kept_count_bound _ _ _ eq
+  rwa [Finset.card_image_of_injective A p.injective,
+       Finset.card_image_of_injective B q.injective] at k
+
+end JointOrigin
+
 /-- Absolute delivery can lose power on each complete path. The
     detector efficiencies are already removed from 'received'.
     No contractivity hypothesis on the whole closed clock. -/
