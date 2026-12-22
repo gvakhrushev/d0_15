@@ -1362,6 +1362,222 @@ def association(dial, markers):
                   (n,label,sorted(missed),peak*D,L*peak,exponent,L*L*energy/148),flush=True)
 
 
+def price_window(v, markers, P, U, F, depth, mu, active, parent, turn):
+    """Raw charge test on the two real orders. No synthetic closing edge."""
+    from fractions import Fraction as Q
+    from scipy import sparse
+    n = U.shape[0]
+    z = v.z
+    theta = z/(1-z)
+    j = -math.log1p(-z)
+    L = int(depth[-1])
+    stage = depth[:n]
+    # All end names are retained, including A and all failures.
+    prior = mu[n:]
+    assert abs(prior.sum()-1)<1.e-12 and len(prior)==4097
+    assert abs(prior[0]-v.p)<1.e-12
+    u = (5+np.arange(len(prior))%17)/24
+    a = .37
+    def defect(cost, shared=False):
+        # The joint receiver charges the history once, its terminal effect twice.
+        vals = []
+        for r in (1, 2):
+            late = prior*cost*u**r
+            early = late.copy()
+            early[0] = prior[0]*a**r*(cost[0] if shared else 1.)
+            late /= late.sum()
+            early /= early.sum()
+            def odds(x):
+                return x[0]/x[1:].sum()
+            vals.append((odds(late)/odds(early),late/late[0]*prior[0]/prior))
+        x, y = vals
+        measured = -(2*math.log(x[0])-math.log(y[0]))-np.dot(
+            prior,2*np.log(x[1])-np.log(y[1]))
+        if not shared:
+            assert abs(measured+np.dot(prior,np.log(cost)))<2.e-12
+        return measured
+
+    # Tilt all gross codes on a full output. One cell gains mass,
+    # while the sum of gross masses is still exactly one.
+    tilt = np.ones(len(prior))
+    tilt[1] = 2
+    tilt /= np.dot(prior,tilt)
+    assert tilt[1]>1 and defect(tilt**2)>0
+    for t in (1,2,4,8):
+        # Attaching any number of lossless refinements preserves the defect.
+        assert abs(defect(np.full(len(prior),.8**t))+t*math.log(.8))<2.e-12
+    assert abs(defect(np.full(len(prior),.8),shared=True))<2.e-12
+    # Start only after the actual first transfer. Retain its three raw
+    # weights separately, including the delayed BB. No shared scale.
+    first = np.flatnonzero(depth==1)
+    assert len(first)==3 and np.array_equal(active[first],[True,True,False])
+    first_mu = mu[first]
+    assert np.allclose(first_mu,v.p**np.array([1,3,4]))
+    pi = np.arange(n,len(mu))
+    for _ in range(L-1):
+        pi = parent[pi]
+    pi = np.searchsorted(first,pi)
+    assert np.max(abs(np.bincount(pi,weights=prior)-first_mu))<1.e-12
+
+    def after_one(start,tail):
+        # Independent unknown response at each time, same complete B
+        # in the mixed and late readings. Normalise each report once.
+        def report(x):
+            return x/x.sum()
+        def odds(x):
+            return x[0]/x[1:].sum()
+        def ratio(x,m):
+            return x/x[0]*m[0]/m
+        terms = []
+        for r in (1,2):
+            J = report(first_mu*start*np.array([.5,.4,.9])**r)
+            late = prior*start[pi]*tail*u**r
+            mixed = late.copy()
+            mixed[0] = prior[0]*start[0]*a**r
+            Lr,Er = report(late),report(mixed)
+            terms.append((odds(Lr)/odds(Er))*ratio(Lr,prior)/ratio(J,first_mu)[pi])
+        recovered = terms[0]**2/terms[1]
+        assert np.max(abs(recovered-tail))<2.e-12
+        return -np.dot(prior,np.log(recovered))
+
+    for start in (np.array([.81,.64,.36]),np.array([.49,.16,.81]),
+                  np.array([.49,.64,.64])):
+        assert abs(after_one(start,np.ones(len(prior))))<2.e-12
+        assert abs(after_one(start,tilt**2)-defect(tilt**2))<2.e-12
+        paid = U.tolil()
+        for col in (0,1):
+            for row in U[:,col].nonzero()[0]:
+                paid[row,col] *= math.sqrt(start[np.searchsorted(first,row)])
+        paid = paid.tocsr()
+        # The complement is supplied by the real last exchange. An
+        # unequal split on B creates an off-diagonal Gram block against
+        # those isometric columns, so that the full T cannot be contractive.
+        gram_error = (paid.T@paid-sparse.eye(n)).tocsr()
+        assert np.max(abs(gram_error[2:,2:].data),initial=0.)<1.e-12
+        cross = float(np.sum(gram_error[2:,1].data**2))
+        expected = v.p**3*(math.sqrt(start[1])-math.sqrt(start[2]))**2
+        assert abs(cross-expected)<1.e-12
+        assert (cross>1.e-10)==(start[1]!=start[2])
+        f = (sparse.eye(n)-P)@paid@P
+        jump = np.zeros(n)
+        jump[first[-1]] = v.p**2*(start[-1]-1)
+        assert np.max(abs((f@f.T-F@F.T-sparse.diags(jump)).data),initial=0.)<1.e-12
+    assert z*(1+math.sqrt(3*v.p**-6))**2<1
+    print("After the first transfer",turn,"3 uncalibrated names, all",
+          len(prior),"tails recovered, split B violates contraction, one delayed row",flush=True)
+    # Find the two full -> joint contacts from the actual P and Q,
+    # and the following full release, before g.
+    full = [bool(np.all(active[depth==k])) for k in range(L+1)]
+    width = len(prior)
+    entries = [k for k in range(L-1) if full[k] and not full[k+1]
+               and np.sum(stage==k)==width]
+    assert len(entries)==2
+    e = entries[-1]
+    out = next(k for k in range(e+1,L-1) if full[k+1])
+    assert not full[out]
+    def gram(rate):
+        return (F@sparse.diags(rate)@F.T).tocsr()
+    def diag(a):
+        err = a-sparse.diags(a.diagonal())
+        assert np.max(np.abs(err.data),initial=0.)<1.e-12
+        return a.diagonal()
+    base = diag(gram(np.ones(n)))
+    mass = diag(gram((stage==e).astype(float)))
+    assert np.count_nonzero(mass)==4096-64
+    assert np.allclose(mass[mass>0],1) and np.max(abs(diag(gram(
+        (stage==out).astype(float)))))==0
+    for r in (.125,.25,.5):
+        g = np.ones(L)
+        g[e],g[out] = 1-r,.5/(1-r)
+        assert abs(np.prod(g)-.5)<1.e-15 and np.max(g)<=1
+        assert abs(defect(np.full(len(prior),np.prod(g)))-math.log(2))<2.e-12
+        paid = U@sparse.diags(np.sqrt(g[stage]))
+        assert np.max(abs((paid.T@paid-sparse.diags(g[stage])).data),initial=0.)<1.e-12
+        measured = (sparse.eye(n)-P)@paid@P
+        new = diag(measured@measured.T)
+        assert np.allclose(new,base-r*mass,rtol=0,atol=1.e-12)
+        diff = 33*math.fsum(np.log1p(-z*new)-np.log1p(-z*base))
+        assert abs(diff-33*4032*math.log1p(theta*r))<1.e-14
+    print("Paid split",turn,"input, exit, rank",e,out,4032,
+          "one total, three prices, hidden shared intake",flush=True)
+    if turn:
+        return
+    # Signed price density on a regular solution. Use the same raw
+    # integer calculation as the unit-step test, not a numerical derivative.
+    lam = theta/(32*j)
+    # Read the actual old 74-vector generated by #334. Give its function
+    # a private globals dictionary so that no other test sees a new issuer.
+    from types import FunctionType
+    calls = []
+    def record_issued(n, base, *args, **kwargs):
+        rows = v.issued_differences(n,base,*args,**kwargs)
+        if not calls:
+            calls.append((base((0,)*4),kwargs["widths"][0],kwargs["frame_width"],rows))
+        return rows
+    source = v.exact_matter_counts
+    FunctionType(source.__code__,dict(source.__globals__,issued_differences=record_issued))(markers)
+    word,m,a,rows = calls[0]
+    assert rows==[[0,0]]*74 and len(word)==74
+    assert sp.Matrix(4,4,word[:16]).det()==a**4
+    assert word[66]==word[67]>0 and word[70]==word[71]>0
+    def square(y):
+        return sum(sign*y[i]**2 for i,sign in enumerate((1,-1,-1,-1)*2))
+    assert square(word[66:])==0
+    hits = []
+    for i in range(74):
+        for delta in (-1,1):
+            probe = list(word)
+            probe[i] += delta
+            slope = Q(square(probe[66:]),16*m*delta) if i>=66 else Q(0)
+            if i>=66:
+                sign = 1 if (i-66)%4==0 else -1
+                assert slope == sign*Q(2*word[i]+delta,16*m)
+            if abs(slope)>Q(1,32):
+                hits.append(i)
+    assert hits==[66,66,67,67,70,70,71,71]
+    t,x,w = sp.symbols("t x w",positive=True)
+    kappa = 3/(3+2*t)
+    cost = sp.Rational(3,2)*((x+w)**2-w**2)+t*x**2
+    assert sp.cancel(cost-(3+2*t)/2*(x+kappa*w)**2+3*kappa*w**2/2)==0
+    assert sp.cancel(sp.diff(cost,x).subs(x,-kappa*w))==0
+    print("Matter wave, same central bill, changed slopes",sorted(set(hits)),
+          "reduced coefficient",round(4.5/(3+2*lam),12),flush=True)
+    for b in (4,16,64,256):
+        M, T = b**6, b**12*math.isqrt(b)
+        flat = tuple(M if r in (0,5,10,15,64,65) else 0 for r in range(74))
+        rows = v.issued_differences(b,lambda _:flat,markers,widths=(M,T))
+        assert len(rows)==74
+        gain = Q(32*(2*T)**4,b**8)
+        mx = max(abs(Q(x)/gain) for pair in rows for x in pair)
+        assert mx==0
+        # Reduced demonstration of the analytic contrast. eta is
+        # an upper scale, not a count of the enormous compiled machine.
+        eta = b**(-12)
+        def observables(word):
+            det = int(sp.Matrix(4,4,word[:16]).det())
+            residue = word[0]%4
+            return (1+Q(det-M**4,M**4*b**4),Q(1+(0,1,0,-1)[residue],M*b**4))
+        original = observables(flat)
+        hits = [0,0]
+        for i,row in enumerate(rows):
+            for sign,x in zip((-1,1),row):
+                raw = float(Q(x)/gain)*sign
+                word = list(flat)
+                word[i] += sign
+                diff = [v1-v0 for v1,v0 in zip(observables(word),original)]
+                for k in (0,1):
+                    v0, dv = original[k], float(diff[k])
+                    assert M*b**4*diff[k] == sign*int(i in (0,5,10,15) if k==0 else i==0)
+                    u0 = theta*eta*v0
+                    shift = math.log1p(theta*eta*dv/(1+u0))*b**10/(32*j*eta*sign)
+                    assert abs(shift-lam*bool(dv))<1.e-10
+                    assert abs(raw+shift-lam*bool(dv))<=float(mx)+1.e-10
+                    hits[k] += int(abs(shift)>.5*lam)
+        assert hits==[8,2]
+        print("Flat",b,"148 original signs, max",float(mx),
+              "volume and mod4 shifts",*hits,"coefficient",round(lam,12),flush=True)
+
+
 def receipt_calibration(c, markers):
     """The active receiver of #334 at the revised unit-step argument."""
     from scipy import sparse
@@ -1588,6 +1804,7 @@ def receipt_calibration(c, markers):
         U = sparse.hstack((S,clock["R"]@g),format="csr")
         Q = sparse.eye(n,format="csr")-P
         F = Q@U@P
+        price_window(v, markers, P, U, F, depth, mu, active, parent, turn)
         G = F@F.T
         diag = G.diagonal()
         assert np.max(abs((G-sparse.diags(diag)).data),initial=0.)<1.e-12
