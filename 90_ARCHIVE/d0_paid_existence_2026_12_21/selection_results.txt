@@ -1,14 +1,17 @@
-D0 #461. The old signature on one full transfer and the normalization ambiguity.
-Source #334 23886b1b47c1e0538ec447f7ddd5b29169397805. Prior #461 0aaf3f6d447824104e19ce9ac1054f03abccf19c.
+D0 #461. Two independently chosen receipt times and the common paid transfer.
+Source #334 23886b1b47c1e0538ec447f7ddd5b29169397805. Prior #461 6428da00435a8e631bdb7316d5ce5820651fa7a4.
 Sections 1-9 use #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd via clock334.py.
 Section 10 was originally tested on 0322296df75c39b3622667044f9c62dcd2494076.
-Sections 10 and 11 replay on the current #334 owner specified above.
+Sections 10 through 12 replay on the current #334 owner specified above.
+Comparison #458 sections 18 and 26 58fa19042b2150c7764e4b40496887355ac66244, blob 08673ed7b0582d3240a779fe7430ab53a6df8e85.
 Comparison #458 section 17 e3aa450bfa9806d01533e4a3f27aa3b660732eb3, blob e4f98118a89a4a88e8e48a6f16dde48ad905d571.
 Comparison #458 section 18 6212944a4a6904f8bda7bbaf858f000541338376, blob 766146eafd912637e71af335d8ebd2b77718f25f.
 Git blobs
   D0_GR_CLOSURE_CONTRACT_RU.md e2ba52a122639c81c304fce630fc096eb77d1dc5
   check_gr_execution.py 8209e6e0ba0eccfcd62660ee655849473f77fb7c
   D0GRExecution.lean a7dfd365033868f9e562a47b9aa6ffb25c9a7c37
+  VerifiabilityNecessity.lean f0dbfcf6e99a24346fa1d9407b4ed49cc784a2e1
+  BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md af33fcbdea0d9c85acbc988aaeae050235858f6c
   BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md b034cb372a8871087e7a9d7f106811fb6e6ba753
   lean-toolchain af9e5d339aeb37e4e6ba2603fb873e637678e304
   lake-manifest.json 4f78983abd890ef48912c16091957084095ab1d2
@@ -24,11 +27,11 @@ Git blobs
   NECESSITY_RU.md 2c7ddbe596a2259aa10e853856df9f169ccb8d7e
   WORK_ORDER_RU.md 3328f1ab332cab5f33d5fe229c81c34237f03ad0
   CLOSURE_RU.md 83f2753811d73968a3ddf9e1608013c88d700451
-  check_selection.py bd771dc4dd9d882681ebbd39697f1deeef3a8dc3
+  check_selection.py c0f8a22958cdf6771a3eaff5392750889ac105b6
   Selection.lean 447936ca482d43acb05410180aa0e5ec2a7cb07b
-  SELECTION_RU.md ae969979fcbe4c9c39d437116d2ec445fd239f29
-  README.md 1cb37fa6eb541632b2a6c3d155bb2f9f6ec4df01
-  Receipt.lean 17dc555bf2bc3ac1f28044cbf04651c371af700a
+  SELECTION_RU.md 63456f98d77fe8e52d74c4eafc97061d65756abf
+  README.md 1022183faa7feca6f1c770c0b7db398c38242cf6
+  Receipt.lean a939babcc5bc76361cb35a3cbe1068f272440493
 
 The system Accelerate build reports a RuntimeWarning in complete_birth.
 Used NumPy 2.0.2 with scipy-openblas and SciPy 1.13.1 as in REPRODUCTION_RU.md.
@@ -102,11 +105,14 @@ Sharp gain test, n, site, row 66 * sqrt(n), threshold * sqrt(n): 256 8 401868285
 Fixed fee per address bit: 16*(5/8)^6 = 15625/16384 < 1
 full chronological projection and double-swap defect 460315 0.6180339887498948 0.6180339887498948
 ordered calls, hidden cross term, archive difference 14 (1, 9) 1 [9, 14] 257 0.034441853748633046 -7.429361162124282e-06
+Paired odds from root, leaves, plain, each g, shifted BB: 257 1 0.38196601125 0.38196601125
 Full exchange, leaves, raw A ratios (per exchange, shifted BB): 257 0.38196601125 0.38196601125
 B-only excess, A share. Compensator for a fixed raw answer: 0.809016994375 0.14589803375
 ordered calls, hidden cross term, archive difference 28 (3, 19) 12 [23, 28] 65537 0.034441853748633074 -7.429361162714088e-06
+Paired odds from root, leaves, plain, each g, shifted BB: 65537 1 0.14589803375 0.38196601125
 Full exchange, leaves, raw A ratios (per exchange, shifted BB): 65537 0.14589803375 0.38196601125
 B-only excess, A share. Compensator for a fixed raw answer: 0.809016994375 0.38196601125
+Private switches, any omitted cell, shared vs delayed: 1/4 1
 
 Additional exact checks with the same integer counter and dependencies
 cd "$p"
@@ -158,6 +164,14 @@ paid,0,1,1,0
 compensated,0,1,0,1
 {"admitted_invalid": [], "cases": 4, "keep": ["origin", "local", "word"], "loss_if_removed": {"local": "compensated", "origin": "Bonly", "word": "paid"}, "ok": true, "rejected_valid": {}, "removable_individually": [], "scope": "supplied cases only"}
 
+Apply the same checker to the d0-criteria block in section 12.3.
+case,goal,origin,pair,balance
+plain,1,1,1,1
+Bonly,0,0,1,1
+delayed,0,1,0,1
+biased,0,1,1,0
+{"admitted_invalid": [], "cases": 4, "keep": ["origin", "pair", "balance"], "loss_if_removed": {"balance": "biased", "origin": "Bonly", "pair": "delayed"}, "ok": true, "rejected_valid": {}, "removable_individually": [], "scope": "supplied cases only"}
+
 Lean 4.30.0 arm64, existing Mathlib build 6988106320cbae4bcbd5d142075946f7fe08a7b7.
 Verified that lean-toolchain and lake-manifest.json match this checkout.
 From 03_FORMALIZATION, with the absolute path to the file from this PR
@@ -193,15 +207,20 @@ lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/S
 'D0.Selection.no_persistent_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Selection.quiet_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Direct use of D0GRExecution.paid_interval. Section 11.6 from the repository root.
+Use of verification_lines_agree and D0GRExecution.paid_interval. Section 11.6 from the repository root.
 src="$PWD/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18"
 proof="$PWD/90_ARCHIVE/d0_paid_existence_2026_12_21/Receipt.lean"
 out=$(mktemp -d)
 (
+  python3 -B tools/lean_task_build.py narrow D0.Foundation.VerifiabilityNecessity || exit 1
   cd 03_FORMALIZATION || exit 1
   lake env lean --root="$src" -o "$out/D0GRExecution.olean" "$src/D0GRExecution.lean" || exit 1
   lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH" && lean -DwarningAsError=true "$2"' sh "$out" "$proof"
 )
+'D0.Receipt.preserved_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.shared_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.realize_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Receipt.paid_from_two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Receipt.old_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Receipt.paid_from_one_old_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Receipt.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -212,10 +231,12 @@ out=$(mktemp -d)
 
 Scope. The unchanged Selection.lean and earlier auxiliary checks retain their
 pinned results. The full Python calculation was rerun with warnings fatal.
-The signed counts use integer arithmetic. The sparse matrices, spectra and
-finite ratios are numerical checks. The 23886b1b Lean owner was compiled
-from source in a temporary directory and imported by Receipt.lean.
-Lean proves the conditional step from the two stated operator identities
-and readings to every gross price and both endpoint credits. Physical
-identification of the raw input, independent admission of early access and
-the two continuum limits are not certified by that step. GR_closed=false.
+The signed counts and missing-cell examples are exact. The sparse matrices,
+spectra and paired odds on the clock are numerical checks. The #334 Lean
+owner was compiled in a temporary directory. The verification kernel
+narrow build succeeded with existing dependency warnings. The archived
+Receipt.lean was checked with warnings fatal against both imports.
+Section 12 derives the prices conditional on a common ledger, the physical
+connection of both readers and full origin. Lean does not establish
+physical access, causal autonomy, a choice between the two ways of
+receiving the answers, or either continuum limit. GR_closed=false.

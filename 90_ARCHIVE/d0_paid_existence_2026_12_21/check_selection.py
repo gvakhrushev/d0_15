@@ -656,6 +656,28 @@ def delivered_response(v):
         moved, prefix = issue(shifted)
         assert np.max(abs(moved-p*bare)) < 1.e-12
         assert abs(prefix-p*p) < 1.e-12
+        # Use the actual paid path to A and all terminal B rows. The first
+        # column is the initial sign, not a new trial at the first g.
+        assert np.array_equal(np.flatnonzero(origin[-end:] == 0), [0])
+        paths = np.flatnonzero(origin == 0)
+        assert np.array_equal(stage[paths], np.arange(clock["ticks"]+1))
+        assert np.array_equal(V.indices[paths[1:]-2], paths[:-1])
+        factors = []
+        for word, data in ((bare, V.data), (paid, V.data*np.where(extra, p, 1.)),
+                           (moved, shifted)):
+            record = (word**2) @ initial
+            a_path = np.r_[1., np.cumprod(data[paths[1:]-2]**2)]
+            assert abs(p*a_path[-1] - record[0]) < 1.e-12
+            factors.append(two_readers(p, a_path, record))
+        assert np.allclose(factors, [1, z, prefix], atol=1.e-12, rtol=0)
+        print("Paired odds from root, leaves, plain, each g, shifted BB:",
+              end, "%.12g %.12g %.12g" % tuple(factors))
+        if previous:
+            # Moving BOTH early deadlines to the previous g loses an
+            # entrance fee. A fee at the last g remains visible.
+            old = terminal[-1]
+            assert abs(factors[1]/old[0]-p*p) < 1.e-12
+            assert abs(factors[2]/old[1]-1) < 1.e-12
         terminal.append((z, prefix))
         print("Full exchange, leaves, raw A ratios (per exchange, shifted BB):",
               end, "%.12g %.12g" % (z, prefix))
@@ -663,6 +685,72 @@ def delivered_response(v):
               "%.12g %.12g" % (dist[0]/dist.sum(), rescaled))
     assert terminal[1][0] < terminal[0][0] < 1
     assert abs(terminal[1][1]-terminal[0][1]) < 1.e-12
+
+
+def cross_ratio(odds_table):
+    return odds_table[0, 1]*odds_table[1, 0]/(odds_table[0, 0]*odds_table[1, 1])
+
+
+def two_readers(p, a_path, record):
+    """Each pair of deadlines has its own normalization. Include all B.
+
+    This models two possible connection schemes. The sparse word itself
+    does not specify which one a physical reader receives.
+    """
+    # Unequal local efficiencies. The B operation is blind to the two
+    # switches on A. Even its response to individual names can vary.
+    left, right = (.73, .47), (.41, .37)
+    b = record[1:] @ np.where(np.arange(len(record)-1) % 2, .62, .53)
+    def read(through_end, L, R):
+        odds_table = {}
+        for i, j in product(range(2), repeat=2):
+            deadline = -1 if through_end or i or j else 0
+            a = p*a_path[deadline]*L[i]*R[j]
+            pa, pb = a/(a+b), b/(a+b)
+            assert pa > 0 and pb > 0 and abs(pa+pb-1) < 1.e-14
+            odds_table[i, j] = pa/pb
+        return odds_table
+    shared = cross_ratio(read(False, left, right))
+    assert abs(shared-a_path[-1]) < 1.e-12
+    assert abs(cross_ratio(read(True, left, right))-1) < 1.e-12
+    # Distinct sensitivities, constant within a reader. When both
+    # answers are collected only at g, neither intervention signals.
+    for late in (False, True):
+        O = read(late, (.73, .73), (.41, .41))
+        stable = all(abs(O[i, 0]-O[i, 1]) < 1.e-12 for i in range(2))
+        assert stable == (late or abs(a_path[-1]-1) < 1.e-12)
+    return shared
+
+
+def private_switches():
+    # No reader needs the other's record. Intervening on one encoding
+    # or disabling one reader does not change the other verdict.
+    def lines(x, y, i, j):
+        l = None if i is None else ((x ^ i) != (y ^ i))
+        r = None if j is None else (((x+j) % 2 + (y+j) % 2) == 1)
+        return l, r
+    for x, y, i, j in product(range(2), repeat=4):
+        q = (x != y)
+        assert lines(x, y, i, j) == (q, q)
+        assert lines(x, y, i, None) == (q, None)
+        assert lines(x, y, None, j) == (None, q)
+    # Every choice of three readings is compatible with both scales.
+    keys = list(product(range(2), repeat=2))
+    fixed = dict(zip(keys, [F(2, 3), F(3, 4), F(4, 5), F(9, 10)]))
+    for omit, z in product(keys, (F(1), F(1, 4))):
+        O = dict(fixed)
+        ratio = cross_ratio(O)
+        O[omit] *= z/ratio if sum(omit) == 1 else ratio/z
+        L, R = (O[0, 0], O[1, 0]/z), (1, O[0, 1]/(z*O[0, 0]))
+        assert all(O[i, j] == L[i]*R[j]*(z if i or j else 1) for i, j in keys)
+        assert all(O[k] == fixed[k] for k in keys if k != omit)
+    # Simple falsification at a non-unit scale. A single joint change
+    # to the early/early record can hide the entire loss.
+    O = dict(zip(keys, [F(4), F(1), F(1), F(1)]))
+    assert cross_ratio(O) == F(1, 4)
+    O[0, 0] *= F(1, 4)
+    assert cross_ratio(O) == 1 and len(set(O.values())) == 1
+    print("Private switches, any omitted cell, shared vs delayed:", F(1, 4), 1)
 
 
 def charging():
@@ -677,6 +765,7 @@ def charging():
     v.old_dial(markers)
     retained_gain(v, markers)
     delivered_response(v)
+    private_switches()
 
 
 if __name__ == "__main__":
