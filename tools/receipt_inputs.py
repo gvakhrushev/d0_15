@@ -8,6 +8,7 @@ Lean builds and the registered Python checks never use these replacements.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -94,6 +95,9 @@ RECEIPTS = {
         "03_FORMALIZATION/D0/Bridge/TomitaTakesakiBridge.lean",
         "03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean",
     ),
+    "a4d_native_partition_corrected_branch_info_certificate": (
+        "03_FORMALIZATION/D0/Core/BornFiniteEffects.lean",
+    ),
     "a4d_native_positive_heat_radial_balance_results": (
         "03_FORMALIZATION/D0/Core/BornFinite.lean",
         "03_FORMALIZATION/D0/Core/BornFiniteEffects.lean",
@@ -137,18 +141,20 @@ def bindings():
         checker = DIR + stem.rsplit("_", 1)[0] + "_check.py"
         receipt = DIR + stem + ".json"
         result.setdefault(checker, {})[receipt] = targets
-    # Each of these two programs also checks every pin in the immediately
-    # preceding certificate. Copy the additional targets exactly once.
-    for child, parent in [
-        ("jones_record_transport", "fibonacci_record_activation"),
-        ("full_preparation_fiber", "jones_record_transport"),
-    ]:
-        node = DIR + "a4d_native_" + child
-        parent_stem = "a4d_native_" + parent + "_certificate"
-        targets = RECEIPTS[node.removeprefix(DIR) + "_certificate"]
-        result[node + "_check.py"][DIR + parent_stem + ".json"] = tuple(
-            path for path in RECEIPTS[parent_stem] if path not in targets
-        )
+    # A reader can check another program's pins without recording them
+    # again in its own receipt. The Jones tail checks both parents.
+    for child, parents in {
+        "jones_record_transport": ("fibonacci_record_activation",),
+        "full_preparation_fiber": ("jones_record_transport",),
+        "activation_jones_tail": ("fibonacci_record_activation", "jones_record_transport"),
+    }.items():
+        checker = DIR + "a4d_native_" + child + "_check.py"
+        bindings = result.setdefault(checker, {})
+        seen = set().union(*bindings.values())
+        for parent in parents:
+            stem = "a4d_native_" + parent + "_certificate"
+            bindings[DIR + stem + ".json"] = tuple(p for p in RECEIPTS[stem] if p not in seen)
+            seen.update(RECEIPTS[stem])
     return result
 
 
@@ -179,6 +185,13 @@ def verified_sources(entrypoint, current, original):
             if not target.startswith(("03_FORMALIZATION/D0/", "04_CERTIFICATES/")):
                 raise ValueError("Unexpected receipt target: " + target)
             source = original(target)
+            if path == DIR + "a4d_native_partition_corrected_branch_info_certificate.json":
+                # This original reader calls git hash-object, not sha256.
+                blob = hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest()
+                if fields["source_blobs"].get(target) != blob:
+                    raise ValueError("Missing matching Git blob pin in " + path + ": " + target)
+                yield path, receipt, target, source
+                continue
             expected = digest(source)
             pins = [group[target] for group in fields.values()
                     if isinstance(group, dict) and target in group]

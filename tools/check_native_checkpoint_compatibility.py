@@ -18,14 +18,15 @@ STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def receipt_proofs() -> list[str]:
-    """Old readers name three Python-only results. Include two direct users
+    """Old readers name four Python-only results. Include two direct users
     of the changed definitions and the local import needed by radial balance.
     A missing Lean file for any other reader is a failure.
     """
     import receipt_inputs
 
     scripts = {Path(p).name.removesuffix("_check.py") for p in receipt_inputs.ENTRYPOINTS}
-    scripts -= {"a4d_finite_probe_golden_detector", "a4d_native_golden_hodge_state_separation",
+    scripts -= {"a4d_native_activation_jones_tail", "a4d_finite_probe_golden_detector",
+                "a4d_native_golden_hodge_state_separation",
                 "a4d_native_scene_af_metric_refinement"}
     scripts.update({"a4d_native_engine_correlated_current_extension",
                     "a4d_native_cost_info_boundary", "a4d_native_weighted_dirac_boundary"})

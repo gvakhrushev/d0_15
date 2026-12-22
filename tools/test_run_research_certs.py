@@ -45,6 +45,32 @@ class ExecutionProfileTest(unittest.TestCase):
                 self.assertLessEqual(set(receipts.RECEIPTS["a4d_native_" + stem + "_certificate"]),
                                      targets, checker)
 
+    def test_tail_reads_both_parents_without_duplicating_their_inputs(self):
+        r = runner.receipt_inputs
+        prefix = r.DIR + "a4d_native_"
+        key = prefix + "activation_jones_tail_check.py"
+        parents = ("fibonacci_record_activation", "jones_record_transport")
+        self.assertEqual(set(r.ENTRYPOINTS[key]),
+                         {prefix + p + "_certificate.json" for p in parents})
+        self.assertEqual(set().union(*r.ENTRYPOINTS[key].values()), set().union(
+            *(r.RECEIPTS["a4d_native_" + p + "_certificate"] for p in parents)))
+
+    def test_partition_receipt_checks_the_exact_original_git_blob(self):
+        r = runner.receipt_inputs
+        root = Path(__file__).resolve().parents[1]
+        name = r.DIR + "a4d_native_partition_corrected_branch_info"
+        cert = name + "_check.py"
+        receipt = name + "_certificate.json"
+        path = "03_FORMALIZATION/D0/Core/BornFiniteEffects.lean"
+        original = lambda p: r.archived(root, p)
+        expected = original(path)
+        self.assertEqual(list(r.verified_sources(cert, original, original)),
+                         [(receipt, original(receipt), path, expected)])
+        def altered(p):
+            return expected + b"\n" if p == path else original(p)
+        with self.assertRaisesRegex(ValueError, "Git blob pin"):
+            list(r.verified_sources(cert, original, altered))
+
     def test_scene_heat_and_phase_use_the_live_composition_interface(self):
         # The historical receipt also pins a particular Book 02 and Python blob.
         # Test the maintained entry points separately without any overlay.
