@@ -39,6 +39,20 @@ NumPy, SciPy, SymPy and the installed Lean libraries. They test the derivations
 under their stated assumptions. Independent acceptance of the physical inputs
 is still required.
 
+## Repeated inputs
+
+`python3 -B tools/gr_assembly.py check` shows `repeated_inputs` across the
+declared methods. `why positive_gr` shows that target only. Dispatch and the
+default `firewall` show the check for the task's consumer.
+
+For one method, a listed input is also required through a sibling if
+**every** registered route through that sibling requires it. The check
+takes unions within each method and intersections across alternatives.
+For example, `positive_gr` uses `matter_source_ward` directly and through
+`soundness` and `recovery`. Check the shared proof once and verify the maps
+at each use. This calculation covers declared `requires` edges only.
+It changes no proof input, review, launch permission or closure decision.
+
 ## Parallel helpers for one open premise
 
 Run from the repository root. The first command plans. The second replays the

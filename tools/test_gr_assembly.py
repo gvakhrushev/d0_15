@@ -157,6 +157,28 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(gr.evaluate(model)["closed"], set())
         self.assertFalse(gr.evaluate(model)["goals"]["GR"])
 
+    def test_reuse_check_follows_every_route_without_changing_acceptance(self):
+        self.contract["obligations"][3]["methods"][0]["requires"].append("A")
+        model = self.model()
+        before = copy.deepcopy(model["obligations"])
+        rows = [{"target": "D", "method": "direct", "input": "A", "also_required_by": ["B", "C"]}]
+        self.assertEqual(gr.why(model, "D")["repeated_inputs"], rows)
+        self.assertEqual(self.focus()["repeated_inputs"], rows)
+        self.assertIn("A is also required by B, C", gr.context(model, TASK))
+        code, output, err = self.cli("check")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(json.loads(output)["repeated_inputs"], rows)
+        self.assertEqual(before, model["obligations"])
+        self.assertEqual(gr.evaluate(model)["closed"], set())
+
+    def test_optional_route_is_not_a_guaranteed_input(self):
+        self.contract["obligations"][3]["methods"][0]["requires"].append("A")
+        for idx in [1, 2]:
+            self.contract["obligations"][idx]["methods"].append({"id": "alternative", "requires": []})
+        self.assertEqual(gr.repeated_inputs(self.model()), [])
+        self.contract["obligations"][1]["methods"][1]["requires"] = ["A"]
+        self.assertEqual(gr.repeated_inputs(self.model())[0]["also_required_by"], ["B"])
+
     def test_utf8_contract_digests_and_render_ignore_system_encoding(self):
         self.contract["interfaces"]["native"]["normalization"] = "The owner\u2019s fixed norm."
         self.contract["obligations"][0]["statement"] = "Preserve the owner\u2019s conclusion."

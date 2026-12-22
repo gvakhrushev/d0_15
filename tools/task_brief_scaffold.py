@@ -77,10 +77,11 @@ realization or final composition.
 - Write paths: disjoint artifact paths owned by this execution.
 - Decisive check: smallest proof/calculation and relevant negative control.
   Prefer a structural inequality, invariant or classification before a census.
-  For necessity, negate the claim on the same inputs. Which required test
-  could a second observer no longer repeat? Trace any compulsory external
-  choice in both the proposed rule and its alternatives. State how each
-  outcome changes the parent argument. Stop if neither does.
+  For necessity, drop or weaken each added condition on the same inputs.
+  Which required test could a second observer no longer repeat? Give the
+  counterexample or reuse the weaker result. Leave undecided cases open.
+  Test the choice of rule on both sides and stop if neither outcome would
+  change the parent argument. For finite cases use [the criteria check](../../README.md#checking-for-extra-conditions).
 - For gravity work: register this Assembly binding in gr_assembly/contract.json;
   distinguish start prerequisites from retained proof assumptions, and reuse
   `python tools/gr_assembly.py template {args.id}` for the result application.

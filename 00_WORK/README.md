@@ -113,7 +113,7 @@ This is composition data, not a second queue or claim-status registry:
 | Common objects | Carrier, full action, norm, source/comparator and refinement maps used by the consumer |
 | Consumer | Exact parent premise and substitution location; the premise removed, or the missing application/transport for a supporting result |
 | Write surface | Disjoint paths and one branch/worktree owner |
-| Decisive check | Structural inequality, invariant, variational identity or other smallest proof/check that decides the missing step; negative control where relevant |
+| Decisive check | Smallest structural proof or test that decides the step, with a negative control where relevant. What fails when a proposed condition is weakened or removed? |
 | Assembly | One `Assembly: TASK-ID` line, a registered interface/work key and separate start/completion premises |
 
 Use the phases **verification kernel → interpretation and generic transfer →
@@ -216,7 +216,9 @@ actually revised, not a bulk cosmetic migration.
    type → representation/Hom-space → symmetry → moduli → flat limit → variation
    → constraint quotient → exact finite spectrum → physical interpretation.
    Stop a candidate at its first failure. Do not replay already owned gates.
-3. Test the changed argument with the smallest decisive check. A finite exact
+3. Test the changed argument with the smallest decisive check. Apply the
+   [removal test](../README.md#checking-for-extra-conditions) before adding
+   conditions and again on the reduced set. A finite exact
    calculation gets a certificate when it bears on the conclusion. An analytic
    proof is not replaced by collecting more numerical ranks. Lean follows
    **classify once, specialize late**, after the mathematical interface stabilizes.
@@ -247,6 +249,14 @@ Compare actions only when action equality is necessary; equality of physical
 operators or a controlled response remainder may suffice. Do not identify
 geometric and full matter responses, fit a source to the output, change a norm,
 or assume the desired Einstein equation in admission conditions.
+
+The optional `d0-criteria` block in an existing brief asserts an exact,
+irredundant conjunction on its rows. The dispatcher, lifecycle commands
+`start`, `resume` and `retire`, and `validate_agent_protocol.py` check the
+brief. Dispatch and `validate_pr_contract.py` also check blocks in the PR
+body. Keep any evidence needed after retirement in the proof or PR.
+For exploratory tables use plain CSV and `python3 -B tools/check_criteria.py cases.csv`.
+A mismatch or removable column exits 1. Malformed or one-sided data exit 2.
 
 ## Validation budget
 

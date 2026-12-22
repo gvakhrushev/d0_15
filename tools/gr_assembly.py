@@ -8,6 +8,7 @@ research is searchable evidence, never an automatic scientific status upgrade.
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -857,6 +858,28 @@ def retirement_check(model: dict, task_id: str) -> None:
         require(not missing, "Ready submission requires complete reviewable terminal premises: " + ", ".join(sorted(missing)))
 
 
+def repeated_inputs(model: dict, target: str | None = None) -> list[dict]:
+    """Trace the validated method graph only. A direct use may still need its own map."""
+    obligations = model["obligations"]
+
+    @lru_cache(None)
+    def required(name):
+        # One method needs all its inputs. Alternative methods share only the intersection.
+        routes = [set().union(*(required(d) for d in m["requires"]))
+                  for m in obligations[name]["methods"]]
+        return {name} | set.intersection(*routes)
+
+    rows = []
+    for name in ([target] if target else obligations):
+        for method in obligations[name]["methods"]:
+            deps = method["requires"]
+            for dep in deps:
+                via = [other for other in deps if other != dep and dep in required(other)]
+                if via:
+                    rows.append({"target": name, "method": method["id"], "input": dep, "also_required_by": via})
+    return rows
+
+
 def context(model: dict, task_id: str) -> str:
     binding = model["contract"]["task_bindings"].get(task_id)
     if not binding:
@@ -869,6 +892,9 @@ def context(model: dict, task_id: str) -> str:
              f"Consumer: {binding['consumer']}", "Obligations: " + ", ".join(binding["obligations"])]
     for assumption in binding["assumes"]:
         lines.append("Retained assumption: " + assumption)
+    for row in repeated_inputs(model, binding["consumer"]):
+        lines.append(f"Reuse check for {row['target']}/{row['method']}: {row['input']} is also required by "
+                     f"{', '.join(row['also_required_by'])}. Check the same evidence and maps before repeating work.")
     for key in ["carrier", "action", "variations", "source", "normalization", "refinement", "scope"]:
         lines.append(f"{key.capitalize()}: {iface[key]}")
     for extra in binding.get("additional_interfaces", []):
@@ -1341,6 +1367,7 @@ def why(model: dict, name: str) -> dict:
     require(name in model["obligations"], f"unknown obligation {name}")
     ob, state = model["obligations"][name], evaluate(model)
     return {"id": name, "statement": ob["statement"], "interface": ob["interface"],
+            "repeated_inputs": repeated_inputs(model, name),
             "discharged": name in state["closed"], "application": state["witnesses"].get(name),
             "methods": [{"id": m["id"], "missing": sorted(set(m["requires"]) - state["closed"])} for m in ob["methods"]],
             "applications": [{"id": a["id"], "review": a["review"]["state"],
@@ -1360,11 +1387,12 @@ def firewall_focus(model: dict) -> dict:
         view["next_check"] = "Check the #334 task binding in this checkout before using the assembly."
         return view
     slot = why(model, owner["slot"])
+    view["repeated_inputs"] = repeated_inputs(model, owner["consumer"])
     applications = [a for a in slot["applications"] if a["review"] != "rejected"]
     view["assembly"] = {"obligation": slot["id"], "discharged": slot["discharged"],
                         "application": slot["application"], "applications": applications}
-    necessity = (" If the premise fails, which required check can a second observer no longer repeat? "
-                 "Apply M1 to the choice of rule on both sides.")
+    necessity = (" Drop or weaken one added condition. If the premise fails, which required check can a second "
+                 "observer no longer repeat? Apply M1 to both rules. Check maps before reusing repeated inputs.")
     if view["remaining"]:
         step = "Test the first listed premise on the same record before refining a component." + necessity
     elif slot["discharged"]:
@@ -1504,6 +1532,7 @@ def main(argv=None) -> int:
             data = {"valid": True, "obligations": len(model["obligations"]), "results": len(model["results"]),
                     "active_results": len(model["intake"]["results"]),
                     "active_result_limit": model["contract"]["registry_budget"]["max_active_results"],
+                    "repeated_inputs": repeated_inputs(model),
                     "discharged": len(evaluate(model)["closed"]), "scientific_promotion": False}
             line = gr_firewall.ci_check(model)
             if line is not None:

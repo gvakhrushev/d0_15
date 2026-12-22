@@ -25,6 +25,16 @@ before searching for candidates. In the existing proof or brief, answer these qu
    incomplete, name the gap. Stop local work when neither outcome changes
    the parent argument. Reopen it only with a changed input.
 
+**Check for extra conditions before adding a premise and again at handoff.**
+Freeze the original question and required observations. Drop or weaken one
+proposed condition at a time. Carry a successful simplification through the
+parent proof and repeat. To keep a condition as necessary, give an admissible
+failure with the other conditions intact. A broken proof technique leaves
+necessity open. A sufficient route may still use a stronger hypothesis.
+Use [the finite check](README.md#checking-for-extra-conditions) when cases
+are available. For `repeated_inputs` inspect whether the same proof and maps
+can be reused. Keep all independent equations and physical obligations.
+
 ## D0 → GR
 
 For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) in [Draft PR #334](https://github.com/gvakhrushev/d0_15/pull/334). Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.

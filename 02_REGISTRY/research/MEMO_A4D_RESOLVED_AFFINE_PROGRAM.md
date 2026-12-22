@@ -586,6 +586,48 @@ that blocks the change, the rule that sets its frequency and any proposed
 rule that compels correction. Measuring a residual alone establishes none
 of these choices.
 
+### Checking for extra conditions
+
+Start from the weakest result the parent consumes. For example, an equality
+of full physical responses may suffice when equality of microscopic actions
+is harder to obtain. Freeze the parent conclusion, preparation, admissible
+operations, observable rights and accuracy. Keep the independent equations,
+gain and limits. Only vary conditions added by the proposed solution.
+
+For each added condition, ask what still follows without it.
+
+* If the remaining hypotheses imply it, derive it once. If the parent result
+  holds without it or with a weaker condition, substitute the simpler proof.
+  Repeat on the reduced set. Two separate removals may be incompatible.
+* If an admissible case meets all other hypotheses and defeats the conclusion,
+  it witnesses the loss for this set. Try a weaker condition that excludes the
+  same case and recheck the full conclusion. A sufficient condition that
+  rejects a valid solution cannot be necessary for every solution.
+* If only the chosen proof breaks, keep that route conditional. Identify the
+  exact broken step. An unsuccessful search does not establish necessity.
+
+**Example.** For an unordered pair $x,y$ of the two distinct real roots of
+$t^2-t-1$, consider $A:x+y=1$, $B:xy=-1$, $C:x^2=x+1$, $D:y^2=y+1$.
+From $A,B$ we get $(t-x)(t-y)=t^2-t-1$, hence both $C,D$. Removing $A$
+from the reduced pair admits $(1,-1)$. Removing $B$ admits $(0,1)$.
+Both are counterexamples. There are other reductions, since $A,C$ give
+$xy=x(1-x)=-1$. To specify which root comes first requires an ordering.
+
+The [finite check](../../README.md#checking-for-extra-conditions) tests
+whether the conjunction agrees with an independently supplied goal on
+**every supplied case**. Resolve wrong decisions first. For an exact match
+the checker tries deleting columns from right to left and retests after
+each removal. `removable_individually` refers to the original set. `keep` is
+one inclusion-minimal subset and `loss_if_removed` gives a negative case
+for every retained column relative to that subset. Other orders can give
+different sizes. Generalization needs a coverage proof or an argument such
+as the factorization above. A merely sufficient proof has no obligation to
+characterize all solutions.
+
+The assembly separately flags [repeated inputs](../gr_assembly/README.md#repeated-inputs).
+It can detect shared prerequisites before work starts. Whether the same
+physical evidence serves both uses still requires review.
+
 ### Reuse before new derivation
 
 The original [all327 conditional-current theorem](https://github.com/gvakhrushev/d0_15/blob/bf82fb54c63bbe95aee5e459a30f17a27f576519/02_REGISTRY/research/A4D_GLOBAL_327_BOOK_FISHER_CAR16_MAGNETIC_WICK_AND_DARK_REVIVAL_2026_10_20.md)

@@ -10,6 +10,8 @@ import re
 import subprocess
 import sys
 
+from check_criteria import check_blocks
+
 REPO = "gvakhrushev/d0_15"
 M1_METHOD = ("02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md"
              "#necessity-from-m1-and-independent-verification")
@@ -211,6 +213,8 @@ def print_programme_focus() -> None:
     print("For necessity, assume the claim is false on the same inputs. "
           "Which required check could a second observer no longer repeat? "
           "Trace any compulsory external choice in our rule and every alternative.")
+    print("Drop or weaken each added condition against the same goal. "
+          "For finite cases run python3 -B tools/check_criteria.py on case,goal,... CSV.")
     print("Read: AGENTS.md; 00_WORK/README.md; "
           "02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md"
           "#prospective-minimality-and-physical-execution")
@@ -258,6 +262,8 @@ def main(argv: list[str] | None = None) -> int:
             if pr:
                 pr = refresh_merge_state(root, pr)
                 print(f"Repository: {REPO}\nTask: {args.task_id}")
+                check_blocks(brief, "local brief")
+                check_blocks(pr.get("body") or "", f"PR #{pr['number']}")
                 print_execution(pr, matched_by)
                 print_programme_focus()
                 if assembly:
@@ -273,6 +279,7 @@ def main(argv: list[str] | None = None) -> int:
 
         branch = field(brief, "Branch")
         artifact = field(brief, "Primary artifact")
+        check_blocks(brief, task["brief"])
         print(f"Repository: {REPO}\nTask: {args.task_id}")
         print(f"Class: {task['class']}; Queue state: {task['state']}")
         print(f"Base: {field(brief, 'Base')}")

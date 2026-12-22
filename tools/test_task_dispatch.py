@@ -13,6 +13,7 @@ import unittest
 from unittest.mock import patch
 
 import task_dispatch as dispatch
+from test_check_criteria import CriteriaTests
 
 TASK = "EXP-TEST-001"
 BRANCH = "exp/test-001"
@@ -77,6 +78,7 @@ class DispatchTests(unittest.TestCase):
                 self.assertIn("second observer", out)
                 self.assertIn("our rule and every alternative", out)
                 self.assertIn("Stop if neither outcome", out)
+                self.assertIn("tools/check_criteria.py", out)
                 self.assertEqual(out.count("#prospective-minimality-and-physical-execution"), 1)
                 self.assertIn("Reuse pinned proof owners", out)
                 self.assertIn("exact missing parent substitution", out)
@@ -108,6 +110,24 @@ class DispatchTests(unittest.TestCase):
                 validate_agent_protocol.validate_brief({"id": tid, "class": cls}, brief)
                 self.assertIn(f"](../../{dispatch.M1_METHOD})", brief)
                 self.assertIn("second observer", brief)
+                with self.assertRaisesRegex(validate_agent_protocol.ProtocolError, "removable_individually"):
+                    validate_agent_protocol.validate_brief(
+                        {"id": tid, "class": cls}, brief + "\n```d0-criteria\ncase,goal,x,y\np,1,1,1\nn,0,0,0\n```")
+
+    def test_bad_criteria_do_not_authorize_launch_or_resume(self):
+        block = "\n```d0-criteria\ncase,goal,x,y\np,1,1,1\nn,0,0,0\n```"
+        existing = pr()
+        existing["body"] += block
+        code, out, err, _ = self.run_dispatch([[existing]])
+        self.assertEqual(code, 2)
+        self.assertIn("removable_individually", err)
+        self.assertNotIn("Resume this PR", out)
+        with (self.root / f"00_WORK/tasks/{TASK}.md").open("a") as f:
+            f.write(block)
+        code, out, err, _ = self.run_dispatch()
+        self.assertEqual(code, 2)
+        self.assertIn("removable_individually", err)
+        self.assertNotIn("open the Draft PR", out)
 
     def test_dirty_or_behind_pr_is_reconciled_before_resume(self):
         for state in ("dirty", "behind"):

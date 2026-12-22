@@ -34,6 +34,35 @@ and the [D0 proof method](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.
 Before calculating, say which step in the full argument each outcome would
 change. If neither would, stop and revisit the missing premise.
 
+### Checking for extra conditions
+
+**What breaks if we drop this condition?** Hold the task and the required
+answer fixed. Try the existing proof with one less condition, then with a
+weaker one. A failed proof step tells us where to look for a counterexample.
+After a successful removal, test the remaining conditions again.
+
+For a finite decision, label each case independently of the proposed test.
+This example checks for the two distinct roots of $t^2-t-1$ in either order.
+`A` checks that the sum is $1$ and `B` that the product is $-1$. A `1`
+means the pair meets the goal or passes the named condition. The last two
+rows show what each condition prevents.
+
+```sh
+python3 -B tools/check_criteria.py <<'CSV'
+case,goal,A,B
+phi-psi,1,1,1
+"(1,-1)",0,0,1
+"(0,1)",0,1,0
+CSV
+```
+
+The [checker](tools/check_criteria.py) reports wrong decisions, then tests
+for dispensable conditions on the supplied rows. To assert an exact,
+irredundant test there, put the CSV in a `d0-criteria` fenced block in the
+existing brief or PR body. Dispatch and CI check that claim. Use ordinary
+`csv` for open experiments. See the [proof and limits](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#checking-for-extra-conditions)
+and [пример на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#как-убрать-лишние-условия).
+
 ## Where the argument stands
 
 **The derivation of general relativity is open.** The [assembly](02_REGISTRY/gr_assembly/VIEW.md)
