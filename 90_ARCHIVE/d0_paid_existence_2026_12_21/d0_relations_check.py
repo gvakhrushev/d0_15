@@ -2,21 +2,13 @@
 No edits to the checkout. Numeric derivatives are of the calibrated finite clock
 with the same 72-degree heat expansion as the source program, not a new clock law.
 """
-import sys
 import math
-import hashlib
-from pathlib import Path
 from fractions import Fraction as F
 import numpy as np
 import sympy as s
 from scipy.linalg import block_diag
 
-owner = Path("02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py").resolve()
-data=owner.read_bytes()
-if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != "7c141ee6de3a9291862a58d3b21a8e6425cea981":
-    raise SystemExit("Unexpected version of the source calculation")
-sys.path.insert(0,str(owner.parent))
-import check_gr_execution as c
+from clock334 import c
 if not __debug__:
     raise SystemExit("Assertions required")
 

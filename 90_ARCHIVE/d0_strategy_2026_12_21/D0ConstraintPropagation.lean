@@ -332,6 +332,320 @@ theorem return_kernel {P Q : Type*} [NormedAddCommGroup P] [NormedAddCommGroup Q
   apply norm_eq_zero.mp
   nlinarith
 
+/-- A full current memory and an exact old-name recovery leave no
+room for a random change of the delivered permutation. The relation
+can include any stochastic branches of nonzero weight. -/
+theorem occupied_return {X : Type*} [Finite X] (path : X → X → Prop)
+    (total : ∀ x, ∃ y, path x y)
+    (old : ∀ x x' y, path x y → path x' y → x = x') :
+    ∃ f : X → X, Function.Bijective f ∧ ∀ x y, path x y ↔ f x = y := by
+  choose f hf using total
+  have hinj : Function.Injective f := by
+    intro x z eq
+    apply old x z (f z) _ (hf z)
+    rw [← eq]
+    exact hf x
+  have onto := Finite.surjective_of_injective hinj
+  refine ⟨f, ⟨hinj, onto⟩, fun x y ↦ ⟨fun h ↦ ?_, fun eq ↦ eq ▸ hf x⟩⟩
+  obtain ⟨z, rfl⟩ := onto y
+  exact congrArg f (old x z (f z) h (hf z))
+
+/-- Compare a proposed setting on one slice, with one distinguishing
+input at a private slot of each uncertain bit. -/
+theorem single_challenge {I X : Type*} (gate : I → Bool → X → X)
+    (bit : ∀ i, ∃ x, gate i false x ≠ gate i true x) :
+    ∃ x : I → X, ∀ a b : I → Bool,
+      (∀ i, gate i (a i) (x i) = gate i (b i) (x i)) ↔ a = b := by
+  choose x hx using bit
+  refine ⟨x, fun a b ↦ ⟨fun h ↦ ?_, by rintro rfl i; rfl⟩⟩
+  funext i
+  specialize h i
+  cases e : a i <;> cases d : b i <;> rw [e,d] at h
+  · exact (hx i h).elim
+  · exact (hx i h.symm).elim
+
+/-- r is the price diameter after division by the actual gain. A set
+of signed comparisons, each with an accessible witness, separates
+the first variations. The converse uses a bound on *all* completions. -/
+theorem old_precision_iff {I : Type*} (h r : ℕ → ℝ) (E : I → ℝ)
+    (pos : ∀ n, 0 < h n) (small : Tendsto h atTop (𝓝 0))
+    (hit : ∀ i, ∃ p : ℕ → ℝ, Tendsto p atTop (𝓝 (E i)) ∧
+      ∀ᶠ n in atTop, |p n| * h n ^ 6 ≤ r n)
+    (quiet : (∀ i, E i = 0) → ∃ C : ℝ, ∀ᶠ n in atTop, r n ≤ C * h n ^ 10) :
+    (∀ᶠ n in atTop, r n ≤ h n ^ 7) ↔ ∀ i, E i = 0 := by
+  constructor
+  · intro almost i
+    obtain ⟨p, hp, bound⟩ := hit i
+    apply abs_nonpos_iff.mp
+    apply le_of_tendsto_of_tendsto hp.abs small
+    filter_upwards [almost,bound] with n a b
+    have t := pos n
+    apply le_of_mul_le_mul_right _ (pow_pos t 6)
+    rw [← pow_succ']
+    exact b.trans a
+  · intro zero
+    obtain ⟨C,bound⟩ := quiet zero
+    have lim : Tendsto (fun n ↦ C * h n ^ 3) atTop (𝓝 0) := by
+      simpa using (small.pow 3).const_mul C
+    filter_upwards [bound,lim.eventually (gt_mem_nhds (show (0:ℝ) < 1 by norm_num))] with n b a
+    have t := pos n
+    apply b.trans
+    calc
+      _ = C * h n ^ 3 * h n ^ 7 := by ring
+      _ ≤ 1 * h n ^ 7 := mul_le_mul_of_nonneg_right (le_of_lt a) (by positivity)
+      _ = h n ^ 7 := one_mul _
+
+/-- Among r² inputs any private label has r equal values or r different values. -/
+private theorem thin_one {X V : Type*} (f : X → V) (s : Finset X) (r : ℕ)
+    (hr : 0 < r) (hs : r^2 ≤ s.card) :
+    ∃ t : Finset X, t ⊆ s ∧ r ≤ t.card ∧
+      ((∀ x ∈ t, ∀ y ∈ t, f x = f y) ∨ Set.InjOn f ↑t) := by
+  classical
+  by_cases big : ∃ b, r ≤ (s.filter (fun x ↦ f x = b)).card
+  · obtain ⟨b,hb⟩ := big
+    refine ⟨_, Finset.filter_subset _ _, hb, Or.inl ?_⟩
+    exact fun _ hx _ hy ↦ (Finset.mem_filter.mp hx).2.trans (Finset.mem_filter.mp hy).2.symm
+  have cnt := Finset.card_le_mul_card_image (f := f) s r
+    (fun b _ ↦ le_of_not_ge (fun h ↦ big ⟨b,h⟩))
+  obtain ⟨t,ht,inj,im⟩ := Finset.exists_subset_injOn_image_eq_of_surjOn
+    (s : Set X) (s.image f) (f := f) (by rw [Finset.coe_image]; exact Set.surjOn_image _ _)
+  refine ⟨t,ht,?_,Or.inr inj⟩
+  rw [← Finset.card_image_of_injOn inj, im]
+  exact le_of_mul_le_mul_left (by rw [← sq]; exact hs.trans cnt) hr
+
+private theorem thin_all {X V I : Type*} (f : I → X → V) (a : Finset I)
+    (r : ℕ) (hr : 0 < r) (s : Finset X) (hs : r^(2^a.card) ≤ s.card) :
+    ∃ t : Finset X, t ⊆ s ∧ r ≤ t.card ∧ ∀ i ∈ a,
+      (∀ x ∈ t, ∀ y ∈ t, f i x = f i y) ∨ Set.InjOn (f i) ↑t := by
+  classical
+  induction a using Finset.induction_on generalizing s with
+  | empty => exact ⟨s,Finset.Subset.refl _,by simpa using hs,by simp⟩
+  | @insert i a hi ih =>
+    rw [Finset.card_insert_of_notMem hi, pow_succ, pow_mul] at hs
+    obtain ⟨u,hu,nu,prop⟩ := thin_one (f i) s _ (by positivity) hs
+    obtain ⟨t,ht,nt,all⟩ := ih u nu
+    refine ⟨t,ht.trans hu,nt,?_⟩
+    intro j hj
+    rcases Finset.mem_insert.mp hj with rfl | h
+    · exact prop.imp (fun z x hx y hy ↦ z x (ht hx) y (ht hy)) (fun z ↦ z.mono ht)
+    · exact all j h
+
+/-- If a receiver can compute strict order on s from a fixed finite family
+of equality tests, its size is bounded independently of the label alphabet.
+A binary decision tree can list all of its potential tests. -/
+theorem equality_budget {X V I : Type*} [LinearOrder X] [Fintype I] (s : Finset X)
+    (f g : I → X → V)
+    (read : ∀ x ∈ s, ∀ y ∈ s, ∀ z ∈ s,
+      (∀ i, f i x = g i z ↔ f i y = g i z) → (z < x ↔ z < y)) :
+    s.card < (2*(Fintype.card I + 1))^(2^Fintype.card I) := by
+  classical
+  by_contra! h
+  let d := Fintype.card I
+  obtain ⟨t,ht,nt,all⟩ := thin_all f Finset.univ (2*(d+1)) (by omega) s
+    (by simpa [d] using h)
+  let e := t.orderEmbOfFin (k := t.card) rfl
+  have mem (i : Fin t.card) : e i ∈ s := ht (t.orderEmbOfFin_mem rfl i)
+  let z : Fin t.card := ⟨d,by omega⟩
+  let lo (i : Fin (d+1)) : Fin t.card := ⟨i.val,by omega⟩
+  let hi (i : Fin (d+1)) : Fin t.card := ⟨d+1+i.val,by omega⟩
+  have split (i : Fin (d+1)) : ∃ j, Set.InjOn (f j) ↑t ∧
+      ∃ p, (p = lo i ∨ p = hi i) ∧ f j (e p) = g j (e z) := by
+    by_contra! no
+    have same : ∀ j, f j (e (lo i)) = g j (e z) ↔ f j (e (hi i)) = g j (e z) := by
+      intro j
+      rcases all j (Finset.mem_univ _) with c | inj
+      · rw [c _ (t.orderEmbOfFin_mem rfl _) _ (t.orderEmbOfFin_mem rfl (hi i))]
+      · exact iff_of_false (no j inj _ (Or.inl rfl)) (no j inj _ (Or.inr rfl))
+    have ord := read _ (mem (lo i)) _ (mem (hi i)) _ (mem z) same
+    simp only [OrderEmbedding.lt_iff_lt, Fin.lt_def, z, hi, lo] at ord
+    omega
+  choose j inj p side eq using split
+  have one : Function.Injective j := by
+    intro i k ik
+    have same := eq k
+    rw [← ik] at same
+    have link : p i = p k := e.injective (inj i (t.orderEmbOfFin_mem rfl _)
+      (t.orderEmbOfFin_mem rfl _) ((eq i).trans same.symm))
+    have v := congrArg Fin.val link
+    rcases side i with a | a <;> rcases side k with b | b <;>
+      rw [a,b] at v <;> simp only [lo,hi] at v <;> omega
+  have impossible := Fintype.card_le_of_injective j one
+  rw [Fintype.card_fin] at impossible
+  exact Nat.not_succ_le_self _ impossible
+
+/-- On a complete balanced table, R records the return and S the unchanged
+polarity. p and q are conditional probabilities of S on R and on its failure. -/
+theorem retained_association (p q : ℝ) :
+    let u := (p+q)/2
+    let gap := (p/2-u/2)^2 + ((1-p)/2-(1-u)/2)^2 +
+      (q/2-u/2)^2 + ((1-q)/2-(1-u)/2)^2
+    let parity := p/2 - (1-p)/2 - q/2 + (1-q)/2
+    parity = p-q ∧ 4*gap = parity^2 := by
+  dsimp
+  constructor <;> ring
+
+/-- On the completed old record, truth under the actual version is
+reconstructible even when the raw sign answered a wrong submission. -/
+theorem recover_actual (S : Bool → Bool) (τ σ : Bool) :
+    (S σ ^^ ((τ ^^ σ) && (S false ^^ S true))) = S τ := by
+  cases τ <;> cases σ <;> cases a : S false <;> cases b : S true <;> rfl
+
+/-- Cauchy-Schwarz before erasing the probe index. In particular angular
+and matter responses of opposite sign cannot cancel in this estimate. -/
+theorem full_association_bound {I : Type*} [Fintype I] (d y : I → ℝ)
+    (D : ℝ) (scaled : ∀ i, (d i)^2 = D^2 * (y i)^2) :
+    (∑ i, |d i|)^2 ≤ (Fintype.card I : ℝ) * (D^2 * ∑ i, (y i)^2) := by
+  have hs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ : I ↦ (1:ℝ)) (fun i ↦ |d i|)
+  simpa [sq_abs,scaled,Finset.mul_sum] using hs
+
+/-- Exact bounds on the overlap of a sign law and its reversal, for an
+even number 2m of independent trials with squared bias x. -/
+theorem finite_overlap (m : ℕ) (x : ℝ) (hx : 0 ≤ x) (hi : x ≤ 1) :
+    1-(m:ℝ)*x ≤ (1-x)^m ∧ (1-x)^m * (1+(m:ℝ)*x) ≤ 1 := by
+  constructor
+  · simpa only [mul_neg, ← sub_eq_add_neg] using
+      (one_add_mul_le_pow (a := -x) (by linarith) m)
+  calc
+    _ ≤ (1-x)^m * (1+x)^m :=
+      mul_le_mul_of_nonneg_left (one_add_mul_le_pow (by linarith) m)
+        (pow_nonneg (by linarith) _)
+    _ = ((1-x)*(1+x))^m := (mul_pow ..).symm
+    _ ≤ 1 := pow_le_one₀ (mul_nonneg (by linarith) (by linarith)) (by nlinarith [sq_nonneg x])
+
+/-- With private draws the sign of the agreement advantage is the sign
+of the product of the two biases. No uniform lower bound is needed. -/
+theorem private_sign (p q : ℝ) :
+    1/2 < p*q+(1-p)*(1-q) ↔ 0 < (2*p-1)*(2*q-1) := by
+  constructor <;> intro h <;> linarith
+
+/-- If two separately produced bits agree more often than chance on
+each pair of consecutive encodings of the same centre, no such test
+can distinguish the endpoints with opposite majorities. -/
+theorem overlap_chain (p q : ℕ → ℝ) (N : ℕ)
+    (initial : 1/2 < p 0)
+    (same : ∀ j, j < N → 1/2 < p j * q j + (1-p j)*(1-q j))
+    (step : ∀ j, j < N → 1/2 < p (j+1)*q j + (1-p (j+1))*(1-q j)) :
+    1/2 < p N := by
+  have forward (a b : ℝ) (h : 1/2 < a) (h' : 0 < (2*a-1)*(2*b-1)) :
+      1/2 < b := by
+    by_contra! he
+    exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos
+      (show 0 ≤ 2*a-1 by linarith) (show 2*b-1 ≤ 0 by linarith))) h'
+  suffices aux : ∀ j, j ≤ N → 1/2 < p j from aux N le_rfl
+  intro j hj
+  induction j with
+  | zero => exact initial
+  | succ j ih =>
+    have a := forward (p j) (q j) (ih (by omega)) ((private_sign ..).mp (same j hj))
+    exact forward (q j) (p (j+1)) a (by
+      rw [mul_comm]
+      exact (private_sign ..).mp (step j hj))
+
+/-- Adding the measured drops on s^4 fine sites gives the transported
+price of one old sign in the affine control. -/
+theorem old_cell (b s : ℕ) (layer : ℕ)
+    (h : layer * b^6 = 96*(b*s)^48) :
+    (layer * s^4)*b^10 = 96*(b*s)^52 := by
+  calc
+    _ = (layer*b^6)*(b*s)^4 := by ring
+    _ = _ := by rw [h]; ring
+
+/-- A signed quadratic sector survives opposite perturbations even when
+each issued price has an independent bounded error. -/
+theorem paid_saddle (B a q r lo hi : ℝ)
+    (neg : q + r < 0)
+    (l : lo ≤ B-a+q+r) (h : hi ≤ B+a+q+r) :
+    lo < B ∨ hi < B := by
+  by_contra! hf
+  linarith
+
+/-- Any positive, already registered prior cancels. Its numerical value
+and the total of the detector need not coincide between the two trials. -/
+theorem preserve_origins (r d z : ℝ) (hr : 0 < r) (hz : 0 < z)
+    (same : r*d/z = r) : d = z := by
+  exact mul_left_cancel₀ hr.ne' ((div_eq_iff hz.ne').mp same)
+
+/-- Two readings with the same terminal response and with no intermediate
+filter give the raw mass of the *first* interval. Only reached successors
+need to be available as starting names for the single reading. -/
+theorem next_weight {X Y : Type*} [Fintype X] [Fintype Y]
+    (k : X → ℝ) (l : X → Y → ℝ) (b : Y → ℝ) (r : X → ℝ)
+    (c d : ℝ) (hc : 0 < c) (hd : 0 < d)
+    (hr : ∀ x, k x ≠ 0 → 0 < r x)
+    (one : ∀ x, k x ≠ 0 → r x * (∑ y, l x y * b y) / c = r x)
+    (u : ℝ) (hu : 0 < u)
+    (two : u * (∑ x, k x * (∑ y, l x y * b y)) / d = u) :
+    ∑ x, k x = d / c := by
+  apply (eq_div_iff hc.ne').mpr
+  rw [Finset.sum_mul, ← preserve_origins _ _ _ hu hd two]
+  refine Finset.sum_congr rfl fun x _ ↦ ?_
+  by_cases h : k x = 0
+  · simp [h]
+  rw [preserve_origins _ _ _ (hr x h) hc (one x h)]
+
+/-- A positive fraction q waits one more step. Apply the same row
+identity to the first two A starts and to B at the root. -/
+theorem delayed_unit (q a g w : ℝ) (hq : 0 < q) (ha : 0 < a)
+    (h : g ≤ 1) (old : w = a)
+    (wait : w ≤ a*((1-q)+q*g)) : g = 1 := by
+  have top : 1 ≤ (1-q)+q*g := by
+    apply le_of_mul_le_mul_left _ ha
+    simpa [old] using wait
+  exact le_antisymm h (le_of_mul_le_mul_left (by linarith : q*1 ≤ q*g) hq)
+
+/-- Pairwise distortion at most 1/u in the ratios of the two readings.
+The estimate is independent of the length and number of labels. -/
+theorem receipt_precision (q a g w u s : ℝ)
+    (hq : 0 < q) (ha : 0 < a) (hu : 0 ≤ u)
+    (old : u*a ≤ w) (other : u*g ≤ s)
+    (wait : w ≤ a*((1-q)+q*g)) :
+    u*(1-(1-u)/q) ≤ s := by
+  apply le_trans _ other
+  apply mul_le_mul_of_nonneg_left _ hu
+  rw [sub_le_comm, le_div_iff₀ hq]
+  have t : u ≤ (1-q)+q*g := by
+    apply le_of_mul_le_mul_left _ ha
+    rw [mul_comm a u]
+    exact old.trans wait
+  linarith
+
+#print axioms preserve_origins
+#print axioms next_weight
+#print axioms delayed_unit
+#print axioms receipt_precision
+/-- The same answer on every tested old origin once and twice forces
+all sampled A fees to be nominal, with an unknown final response b. -/
+theorem two_receipts {J X Y Z : Type*} [Fintype Y] [Fintype Z]
+    (k : X → Y → ℝ) (l : Y → Z → ℝ) (b : Z → ℝ)
+    (r : Y → ℝ) (u : X → ℝ) (c d : ℝ) (hc : 0 < c) (hd : 0 < d)
+    (hr : ∀ y, 0 < r y) (hu : ∀ x, 0 < u x)
+    (one : ∀ y, r y * (∑ z, l y z * b z) / c = r y)
+    (two : ∀ x, u x * (∑ y, k x y * (∑ z, l y z * b z)) / d = u x)
+    (A : J → X) (B : X) (g : J → ℝ) (i j : J)
+    (instant : ∀ s, ∑ y, k (A s) y = g s)
+    (q : ℝ) (hq : 0 < q) (bound : g j ≤ 1)
+    (wait : ∑ y, k B y ≤ g i * ((1-q)+q*g j)) : ∀ s, g s = 1 := by
+  have mass (x : X) : ∑ y, k x y = d/c :=
+    next_weight (k x) l b r c d hc hd (fun y _ ↦ hr y)
+      (fun y _ ↦ one y) _ (hu x) (two x)
+  have fee (s : J) : g s = d/c := (instant s).symm.trans (mass (A s))
+  rw [fee i] at wait
+  have hj := delayed_unit _ _ _ _ hq (div_pos hd hc) bound (mass B) wait
+  exact fun s ↦ (fee s).trans ((fee j).symm.trans hj)
+
+#print axioms two_receipts
+#print axioms private_sign
+#print axioms overlap_chain
+#print axioms old_cell
+#print axioms paid_saddle
+#print axioms retained_association
+#print axioms recover_actual
+#print axioms full_association_bound
+#print axioms finite_overlap
+#print axioms equality_budget
+#print axioms occupied_return
+#print axioms single_challenge
+#print axioms old_precision_iff
 #print axioms archive_gram
 #print axioms test_overlap
 #print axioms return_kernel

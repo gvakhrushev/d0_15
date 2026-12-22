@@ -26,7 +26,7 @@
 
 [Доказательство Lean](PaidExistence.lean) · [Расчёт](check_paid_existence.py) · [Протокол проверки](results.txt) · [Как повторить](#replay) · [Предыдущие исследования](#history)
 
-Материал к [№334](https://github.com/gvakhrushev/d0_15/pull/334), 21 декабря 2026 года. Основа — bf7eaa88 и [§§56–62 продолжения №458](https://github.com/gvakhrushev/d0_15/blob/8b56882235aff8c7baafbb7abbeee958ca28c4f7/90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1321-L1573) на 8b568822. Это приложение для проверки, без исключения предпосылок из [§7](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L55-L69). **GR_closed=false.**
+Материал к [№334](https://github.com/gvakhrushev/d0_15/pull/334), 21 декабря 2026 года. Основа — bf7eaa88 и [§§56–62 продолжения №458](https://github.com/gvakhrushev/d0_15/blob/8b56882235aff8c7baafbb7abbeee958ca28c4f7/90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1321-L1573) на 8b568822. Это приложение для проверки, без исключения предпосылок из [§7](https://github.com/gvakhrushev/d0_15/blob/a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L55-L69). **GR_closed=false.**
 
 ## 1. Доказательство от противного
 
@@ -156,7 +156,7 @@ $$
 
 В [численном контроле](check_paid_existence.py) взяты три стадии с 12 временными координатами, 33 пространственными вершинами и 425 модами на каждую временную координату. Для $\dot g=(1,0,0)$ прямые производные дают $dH\simeq-0.00108975$, $dJ\simeq7.2854\cdot10^{-7}$. Для $(1,-1,0)$ обе равны нулю с точностью округления. Отдельно проверена неравномерная проба с ненулевым средним. Это проверка скалярного вклада в обе части цены.
 
-**Подстановка в [Ск14–17](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L450-L514).** При верхней границе $\epsilon_h$ на ошибку $\dot M_A$ по единичным физическим пробам в согласованной норме дополнительная ошибка нормированной формы не превосходит
+**Подстановка в [Ск14–17](https://github.com/gvakhrushev/d0_15/blob/a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L450-L514).** При верхней границе $\epsilon_h$ на ошибку $\dot M_A$ по единичным физическим пробам в согласованной норме дополнительная ошибка нормированной формы не превосходит
 $$
 \delta_h^{\rm scale}\le
 \frac{|K_H+K_J|}{\Gamma_h}\frac{(A+1)^2}{A}\epsilon_h,
@@ -204,4 +204,4 @@ python3 -B -W error "$p/d0_transfer_test.py" --fields
 | Скрытая цена, 74 такта и сравнение двух копий | [Разбор](D0_hidden_price_GR_RU.md) · [код](d0_price_relations_check.py) · [результаты](d0_price_relations_results.txt) |
 | Оценка нулевых мод при конечном сроке | [Самостоятельная HTML-иллюстрация](d0-zero-modes.html), открывается локально после сохранения |
 
-Для проверки прежних трёх численных работ использован исходный [check_gr_execution.py](https://github.com/gvakhrushev/d0_15/blob/bf7eaa88ff4b34a5cdc339c833c883bede462043/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py) с Git-идентификатором 4eb786f5523d33964099763f8dac1ef77fd9862a там, где он импортируется. Для повторения на a1242e63 загрузчики обновлены, см. [новый протокол](neutral_results.txt). Интерактивная иллюстрация перенесена в автономный HTML без подключения к сервисам. Дубликаты в ZIP и локальные настройки не включены.
+Для проверки прежних трёх численных работ использован исходный [check_gr_execution.py](https://github.com/gvakhrushev/d0_15/blob/bf7eaa88ff4b34a5cdc339c833c883bede462043/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py) с Git-идентификатором 4eb786f5523d33964099763f8dac1ef77fd9862a там, где он импортируется. [Повтор на a1242e63](neutral_results.txt) использует [сохранённый файл](clock_a1242e63.py) с Git-идентификатором `7c141ee6de3a9291862a58d3b21a8e6425cea981`. [При загрузке](clock334.py) сверяются этот идентификатор и SHA-256. Обновление текущего расчёта в №334 не меняет вход этого опыта. Интерактивная иллюстрация перенесена в автономный HTML без подключения к сервисам. Дубликаты в ZIP и локальные настройки не включены.

@@ -16,7 +16,7 @@ excludes a compulsory outside list of answers. [Vocabulary](../02_REGISTRY/VOCAB
 | What does the verification contract imply? | [The protocol and its counterexamples](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) |
 | What makes a solution unique? | [Proof by contradiction](#method-forcing-by-contradiction-not-enumeration) and §00.8 |
 | Where does a physical model enter? | [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) builds one support. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) assigns dynamics. |
-| What is still needed for gravity? | [One execution from record to equations](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) |
+| What is still needed for gravity? | Derive the [full cost](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи) on the same record. Check whether the proposed [first check](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) applies before the return. |
 
 ## 00.16 Active entry contract
 

@@ -8,25 +8,25 @@ tracks assignments.
 ## Current gravity closure map
 
 **GR is open.** The [assembly](gr_assembly/VIEW.md) accepts the verification
-kernel and general transfer under their stated conditions. The [two-verdict
-argument](research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
-at [a1242e63](https://github.com/gvakhrushev/d0_15/commit/a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd)
-proposes a physical realization for a regular local class with two scalar fields.
-The questions below organize the three existing premises in §7. They add
-no physical assumptions, task slots or acceptance rules.
+kernel and general transfer within their stated scope. In [the revision
+of #334](https://github.com/gvakhrushev/d0_15/commit/0322296df75c39b3622667044f9c62dcd2494076)
+the [first reading](research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
+bounds 74 responses in the regular local class with two scalar fields.
+Review of that step is pending. [The price](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с-обязательна-ли-абсолютная-единица-для-уравнений)
+has to cover the full execution with its independent settings.
 
 ### Decide before calculating
 
 Run `python3 -B tools/gr_assembly.py firewall` in the checkout under review.
-Follow the first listed premise. If all three have moved into the proof,
+Follow the first listed premise. When the list is empty,
 check the retained assumptions under `assembly.applications` and the actual
 decision under `assembly.discharged`. Use `python3 -B tools/gr_assembly.py why constitutive`
 for the exact scope. An empty list or a successful replay cannot grant acceptance.
 
 | Physical question | Decisive test on the same record | What would advance §7 |
 |---|---|---|
-| **1. Which response is forced?** Access and full Cost−Info, §§7.7а–д | Hold the preparation, occupied addresses, rights, deadlines and future tests fixed. Can a different order preserve every required answer yet change the field response? | Derive the access and price including births, work, delays and refusals. For the equations, a common map and a controlled error in the full first variation after gain normalization and lift suffice. An absolute price claim still needs calibration. |
-| **2. Why must the realized history obey the equations?** Variations and motion, §§7.7е–ж | Can a process meet every required check while a normalized independent residual survives? Which existing obligation would it violate? | Derive the admissible variations and the physical reason for vanishing residuals. Account for any mechanism that changes the execution, its independent reactions, boundaries and previous releases. |
+| **Pending review of the first reading** §7.7ж.5 | Fix the preparation, old row and one-bit receiver. Vary the last letter after the sender commits a bit. Can the receiver see a second signal before answering? | A unit increase must be distinguished from no change except at the last mark. Only there can the two submissions change whether the bit was preserved. Reversible pairing gives the converse. Check the timing and port on the actual record. |
+| **Remaining premise. Which response is paid for?** §§7.7а–е, 7.7с | Read the bit before reversing the computation. With the turnaround open, `2l−4` adjacent pairs remain. Can the same early answers, deadlines, occupied addresses, refusals and later checks coexist with another payment? | Derive the full charge on these clocks, including any independent settings. For the equations, prove equivalence of the full first variations after the common map, gain and lift. An absolute price claim still requires calibration. |
 
 One integrator keeps the preparation, clock, cut, record, gain and norm common.
 Before splitting work, check the [live owner](https://github.com/gvakhrushev/d0_15/pull/334),
@@ -51,11 +51,20 @@ review. The original raw response problem remains separate.
 
 ### Reuse these counterexamples first
 
-The [#458 archive](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) and the
-[#461 archive](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md) include
-the results published by the merge of #462. The links to the original
-experiments retain their revisions. Check later corrections before reuse.
+The [#458 archive](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) covers
+[§§1–17](https://github.com/gvakhrushev/d0_15/commit/e3aa450bfa9806d01533e4a3f27aa3b660732eb3). The [#461 archive](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md)
+covers [through §8](https://github.com/gvakhrushev/d0_15/commit/0c15836c158d46c398eb54a52f0b934b3549a8d3). Use the indicated versions of the clocks.
 
+* **Check the handoff.** [#458 §17](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#renewal)
+  compares the next receipt with the one after it. An independent selection
+  between them can conceal a charge on every transfer.
+* **Read both answers from one trial.** [#458 §14](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#paired-record)
+  relates the two-bit joint distribution to the signed change in price.
+  Pairing different trials can erase the signal.
+* **Test the proposed law.** [#458 §§15–16](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#binary)
+  distinguish repeating a preparation from forcing one answer for different
+  roundings. Even after solving 56 internal equations a regular solution
+  has both cheaper and dearer continuations in this test.
 * **Price on return.** In [#458 §10](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#area)
   each address returns with the same total weight. The price still depends
   on how often a direction is delayed twice in succession. Test whether the
@@ -109,8 +118,8 @@ responses and verify the actual right to read each name.
 | What can a payment reveal? | [State change](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md), [order](../90_ARCHIVE/d0_paid_existence_2026_12_21/TRACE_RU.md), [continuations](../90_ARCHIVE/d0_paid_existence_2026_12_21/FUTURES_RU.md), [delayed rechecks](../90_ARCHIVE/d0_paid_existence_2026_12_21/RECHECK_RU.md) and [neutral work](../90_ARCHIVE/d0_paid_existence_2026_12_21/NEUTRAL_RU.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/0c15836c158d46c398eb54a52f0b934b3549a8d3/90_ARCHIVE/d0_paid_existence_2026_12_21)) | Detection, calibration and losing a continuation have distinct hypotheses. Opening the clock can remove sensitivity to work. |
 | Does the price select a continuation? | [Prospective execution](../03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157) and [the field saddle](research/D0_GR_FIELD_SADDLE_RU.md) | Optimality is an input. Minimizing an implementation cost alone leaves field selection open. |
 | Which equations should the response reproduce? | [Nonlinear solution with matter](research/D0_GR_PRIMARY_POSITIVE_CASE.md) and [joint response](research/D0_GR_AFFINE_VACUUM_RU.md) | Keep internal variables until their equations are solved. |
-| What must actually be paid? | [History](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L143-L176) and [full action](research/D0_GR_CLOSURE_CONTRACT_RU.md#L318-L399) | The same preparation, retained state, clock and controls must realize both descriptions. |
-| How small must the error be? | [Full estimate and both directions](research/D0_GR_CLOSURE_CONTRACT_RU.md#L501-L514) | Control the residual after gain normalization and the physical lift. |
+| What must actually be paid? | [History](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L143-L176) and [full action](research/D0_GR_CLOSURE_CONTRACT_RU.md#L332-L413) | The same preparation, retained state, clock and controls must realize both descriptions. |
+| How small must the error be? | [Full estimate and both directions](research/D0_GR_CLOSURE_CONTRACT_RU.md#L515-L528) | Control the residual after gain normalization and the physical lift. |
 | Has a proposed step been tested? | [Indexed results](research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md), [pilot](research/sources/d0_two_agent_pilot_2026-11-13/README.md), [20–22 December tests](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) and [registration and return](../90_ARCHIVE/d0_strategy_2026_12_21/registration/README.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/0975cc1600d0b97f381a269e54d3ece51a4d1975/90_ARCHIVE/d0_strategy_2026_12_21)) | Check the original assumptions, subsequent corrections and acceptance separately. |
 
 [Карта доказательства](research/D0_RESEARCH_MAP_RU.md) · [Searchable claims](CLOSURE_CONTRACT.md) · [Earlier research index](research/RESEARCH_INDEX.md)
