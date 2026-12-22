@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
 /-!
-A boundary for the second line, §§60–76. This file uses the existing verification
+A boundary for the second line, §§60–77. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -628,6 +628,86 @@ theorem one_total {ι : Type} [Fintype ι] {p : ℝ} (hp : 0 < p) (gold : p+p^2 
   have s := (Finset.sum_eq_zero_iff_of_nonneg pos).mp van i (Finset.mem_univ i)
   simpa using s
 
+/-- Compare two distinct inverse degrees in the very same degree-zero
+response. Rank one rules out a gain depending on the old input address. -/
+theorem scene_independence {c d x y : ℝ} (cd : c ≠ d) :
+    (1+c*(x-1))*(1+d*(y-1)) = (1+c*(y-1))*(1+d*(x-1)) ↔ x = y := by
+  constructor
+  · intro e
+    have h : (c-d)*(x-y) = 0 := by linarith
+    exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr cd))
+  · rintro rfl
+    ring
+
+/-- A single normalized fraction on the two output sectors of G12.
+c is the sum of the 33 inverse degrees. No unitary expansion of G13. -/
+theorem temporal_fraction {c g : ℝ} (hc : 0 < c) (hs : 0 < 33-2*c) (hg : 0 ≤ g) :
+    c*(1+g)/(33-2*c+c*(1+g)) ≤ 2*c/33 ↔ g ≤ 1 := by
+  have pos : 0 < 33-2*c+c*(1+g) := add_pos hs (by positivity)
+  rw [div_le_div_iff₀ pos (by norm_num : (0 : ℝ) < 33)]
+  rw [← sub_nonneg (a := 1) (b := g), ← mul_nonneg_iff_of_pos_left (mul_pos hc hs)]
+  constructor <;> intro h <;> linarith
+
+/-- Feed the normalized observation back to the integer price bound. -/
+theorem one_scene_reading {ι : Type} [Fintype ι] [Nonempty ι]
+    {p c : ℝ} (hp : 0 < p) (gold : p+p^2 = 1) (hc : 0 < c) (hs : 0 < 33-2*c)
+    (d : ι → ℝ) (m : ι → ℤ) (arrows : ∀ i, 1 ≤ d i ∧ d i ≤ 2)
+    (gross : ∑ i, 2*d i*(m i : ℝ) ≤ 0)
+    (reading : let g := (∑ i, (p^2)^(m i)) / (Fintype.card ι : ℝ)
+               c*(1+g)/(33-2*c+c*(1+g)) ≤ 2*c/33) :
+    ∀ i, m i = 0 := by
+  have n : 0 < (Fintype.card ι : ℝ) := by exact_mod_cast Fintype.card_pos
+  have bound := (temporal_fraction hc hs
+    (show 0 ≤ (∑ i, (p^2)^(m i)) / (Fintype.card ι : ℝ) by positivity)).mp reading
+  rw [div_le_iff₀ n, one_mul] at bound
+  apply one_total hp gold d m arrows gross
+  rw [Finset.sum_sub_distrib, sub_nonpos]
+  simpa using bound
+
+/-- A function of an existing record shifts ANY original bill in the
+range 3..5. It preserves the path comparison even for detours not in the
+clock. No change to the two observers or to the verification predicate. -/
+theorem change_of_bill (A : ActionProtocol P)
+    (bounds : ∀ x y, x ≠ y → 3 ≤ A.action x y ∧ A.action x y ≤ 5)
+    (r : P.Record → ℝ) (range : ∀ x, -1 ≤ r x ∧ r x ≤ 1) :
+    ∃ B : ActionProtocol P,
+      (∀ x y, B.action x y = A.action x y + r (P.record y) - r (P.record x)) ∧
+      (∀ via x y, bill B via x y =
+        bill A via x y + r (P.record y) - r (P.record x)) ∧
+      (∀ via x y, B.action x y ≤ bill B via x y) := by
+  let B : ActionProtocol P :=
+    { action := fun x y => A.action x y + r (P.record y) - r (P.record x)
+      action_refl := by intro x; rw [A.action_refl]; ring
+      action_nontrivial := by
+        intro x y h
+        linarith [(bounds x y h).1, (range (P.record x)).2, (range (P.record y)).1] }
+  have e (x y) : B.action x y = A.action x y + r (P.record y) - r (P.record x) := rfl
+  have upper (x y) : A.action x y ≤ 5 := by
+    by_cases h : x = y
+    · subst y; rw [A.action_refl]; norm_num
+    · exact (bounds x y h).2
+  refine ⟨B, e, ?_, ?_⟩
+  · intro via x y
+    induction via generalizing x with
+    | nil => exact e x y
+    | cons z rest ih => rw [bill, bill, e, ih]; ring
+  · intro via x y
+    induction via generalizing x with
+    | nil => exact le_rfl
+    | cons z rest ih =>
+      rw [bill]
+      refine le_trans ?_ (add_le_add_right (ih z) _)
+      by_cases hx : x = z
+      · subst z; rw [B.action_refl, zero_add]
+      by_cases hy : z = y
+      · subst z; rw [B.action_refl, add_zero]
+      rw [e, e, e]
+      linarith [upper x y, (bounds x z hx).1, (bounds z y hy).1]
+
+#print axioms scene_independence
+#print axioms temporal_fraction
+#print axioms one_scene_reading
+#print axioms change_of_bill
 #print axioms charge_gap
 #print axioms one_total
 #print axioms two_marginals

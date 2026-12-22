@@ -1,4 +1,4 @@
-"""Finite checks for §§29–76, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–77, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2704,7 +2704,7 @@ def shifted_clock(traces, add, mul, scale, one, p):
             H = 1+r+m
             assert n >= 0 and r+2*n == h+s and H >= 0 and n+H >= 1
             assert 2*(n+H)-(1+r)-(1+s) == h+2*m
-            assert c+m >= 1 and 2*(c+m)-x-y == k+2*m
+            assert 3 <= c <= 5 and c+m >= 1 and 2*(c+m)-x-y == k+2*m
             masses[i] = add(masses[i], powers[k+2*m+1])
             degree[i] += 1
             bills[0] += c
@@ -2721,7 +2721,7 @@ def shifted_clock(traces, add, mul, scale, one, p):
         assert bills == [11136, 11136] and counts == [1536, 1536]
     else:
         assert length == 76 and bills == [25536, 25664] and counts == [3520, 3392]
-    # The old command can have exactly the same local table at opposite parities.
+    scene_fractions(total, cols, add, mul, scale, one, p)
     assert traces[2] == traces[3]
 
 
@@ -2804,6 +2804,58 @@ def alternating_price(layers, original):
     print("Two settings, original vs alternating:", v, V, V/v)
 
 
+def scene_fractions(total, cols, add, mul, scale, one, p):
+    from fractions import Fraction as Q
+    part = [b for b, n in enumerate((9, 11, 13)) for _ in range(n)]
+    degree = [sum(x != y for y in part) for x in part]
+    assert sum(degree) == 2*359
+    c = [Q(1, d+2) for d in degree]
+    C = sum(c)
+    spatial = sum(d*k for d, k in zip(degree, c))
+    assert C == Q(4789, 3432) and spatial == 33-2*C
+
+    # Reuse the raw column sums of the two old phase classes. No unitary
+    # simplification of d*d is made. All entries lie in Q[p].
+    even, odd = (scale(Q(2, cols), v) for v in total)
+    zero = scale(0, one)
+    def sub(x, y):
+        return add(x, scale(-1, y))
+
+    def check(x, y, equal):
+        tab = [[add(one, scale(k, sub(g, one))) for g in (x, y)] for k in c]
+        rows = [add(*r) for r in tab]
+        sums = [add(*r) for r in zip(*tab)]
+        Z = add(*rows)
+        time = scale(C, add(one, one, x, y))
+        assert Z == add(scale(2*spatial, one), time)
+        det = sub(mul(tab[0][0], tab[-1][1]), mul(tab[0][1], tab[-1][0]))
+        assert det == scale(c[0]-c[-1], sub(x, y))
+        # Book 00 defect, numerator with common denominator Z^4.
+        joint, mixed, K, defect = zero, zero, zero, zero
+        for r, row in zip(rows, tab):
+            for s, z in zip(sums, row):
+                b, w = mul(r, s), mul(Z, z)
+                joint = add(joint, mul(w, w))
+                mixed = add(mixed, mul(w, b))
+                K = add(K, mul(b, b))
+                defect = add(defect, mul(sub(w, b), sub(w, b)))
+        assert defect == add(joint, scale(-2, mixed), K)
+        assert (defect == zero) == (det == zero) == equal
+        return time, Z
+
+    time, Z = check(one, one, True)
+    assert time == scale(Q(4789, 56628), Z)
+    time, Z = check(even, odd, False)
+    assert time == scale(Q(23945, 231301), Z)
+    assert Q(23945, 231301) > Q(4789, 56628)
+    time, Z = check(mul(p, p), mul(p, p), True)
+    assert time != scale(Q(4789, 56628), Z)
+    # A one-unit offset displacement with non-increased gross cost
+    # is separated from the baseline by the integer bound in §76.
+    rise = C*spatial/(10*cols*33*(33+C/(10*cols)))
+    assert rise > (Q(336, 10**8) if cols == 1152 else Q(159, 10**8))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2855,6 +2907,7 @@ if __name__ == "__main__":
     print("Two medium inputs: only defect 0 pairs with its opposite, one active input hides a changed ratio")
     print("Single-site fractions: two old marginals fix the four gains, identical paths can hide a changed cut")
     print("Command scale: alternating bills keep all pairs, old phase odds change by p^4, total mass rises by half")
+    print("G12 temporal share: 4789/56628 vs 23945/231301; scene independence detects phase gains only")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
