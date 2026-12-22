@@ -21,6 +21,20 @@ Assembly-Slot: `constitutive`
 
 ## One end-to-end argument on the actual execution
 
+**Payment at successive receipts, 22 December.** Review the
+[proposed binding](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи)
+on the same execution as the first reading. Check that an ordinal claim reaches the
+actual holder before any independent normalization. Test it against the two
+[receiver configurations in #458 §18](https://github.com/gvakhrushev/d0_15/blob/6212944a4a6904f8bda7bbaf858f000541338376/90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#receipt).
+The shared occupied names in `two_paid_calls` and `paid_interval` give the whole
+working payment. In `ordered_calls` a charge moved through a waiting child
+passes every ordinal test and fails contractivity with the full exchange.
+Include the remaining first factor in both terms of the action and all
+independent probes. Apply [#461 (16)](https://github.com/gvakhrushev/d0_15/blob/0aaf3f6d447824104e19ce9ac1054f03abccf19c/90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#gain)
+to the working term. Include the first reaction separately in (Ск86з).
+The ordered list is exhausted. The application still needs independent
+acceptance. The original RAW-216 task is unchanged. `GR_closed=false`.
+
 **The first reading, 22 December.** For a sealed older comparison on the
 [unit step](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага),
 the same bit must distinguish both old outcomes before the return. Both
@@ -29,8 +43,8 @@ to (Ск43ч). Test `early_measurement` and the two signs of `old_dial` on the
 actual billing convention, all independent rows and both directions of
 refinement. A later reading of the complete submission or the right to
 rewrite the filed bit after the last letter defeats this application.
-Review the physical admission independently. The next ordered input is
-the full charge on this same execution, including all adjustable settings.
+Review the physical admission independently. For the full charge on this same
+execution, see the proposal above, including all adjustable settings.
 
 **Correction after the reviewed [§§1–2 counterexample](../../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md), 22 December.**
 The old comparison can leave row 66 equal to 3/16 even though ordinary
