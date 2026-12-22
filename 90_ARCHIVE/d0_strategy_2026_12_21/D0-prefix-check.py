@@ -1,4 +1,4 @@
-"""Finite checks for §§29–96, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–97, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2542,7 +2542,7 @@ def glued_start(first, second):
     assert raw == (1, 0, 0, -1) and raw[2]-raw[0] == raw[3]-raw[1]
 
 
-def source_increments(owner, coef, ring):
+def source_increments(owner, coef, ring):  # Read only the original paid_step checks.
     import math
     import sys
     layers = []
@@ -2578,7 +2578,7 @@ def source_increments(owner, coef, ring):
         next_zero(trial, [0]*36, add, mul, scale, zero, one, p)
         later_actual(trial, *ring)
         same_letter(trial, u, *ring)
-    print("Both #334 clocks: old-letter test on either tape; first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
+    print("Both #334 clocks: both tapes agree only for tape-independent prices; first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
 
 
 def return_paths(traces, add, mul, scale, zero, one, p):
@@ -3956,6 +3956,7 @@ def same_letter(traces, u, add, mul, scale, zero, one, a, p):
     gap = times(powers[12],c,c)
     assert gap != zero
     blank = [p,powers[3],powers[3],powers[4]]
+    records = {}
     for d in (0,1):
         cols = [turn(4*d+r, False) for r in BITS]
         diff = [[minus(x,y) for x,y in zip(turn(4*d+r,True),cols[r])] for r in BITS]
@@ -3979,6 +3980,64 @@ def same_letter(traces, u, add, mul, scale, zero, one, a, p):
             # even at the unmodified price.
             bad = [x for j,x in enumerate(start) if (j&4) == 4*d and not (j&bit)]
             assert ip(bad,bad) == times(scale(4,powers[6]),s,s,s,s) != zero
+
+        # §97. If the physical tapes agree for both old letters, their
+        # fresh bits cannot steer the orientation of the first gate.
+        for mask in range(16):
+            changed = [b if mask >> i & 1 else zero for i,b in enumerate(blank)]
+            whole = [add(x,y) for x,y in zip(start,sumcols(diff,changed))]
+            assert ip(whole,whole) == one
+            disagree = [x for j,x in enumerate(whole) if j%4 in (1,2)]
+            assert (ip(disagree,disagree) == zero) == (mask in (0,15))
+            if mask in (0,15):
+                assert all(x == zero or j%4 == (0 if j&8 else 3)
+                           for j,x in enumerate(whole))
+                records[d,mask//15] = whole
+
+    def branch(d, rev, work):
+        return [x for j,x in enumerate(records[d,rev]) if ((j>>3)&1) == work]
+    def rot(n):
+        x,y = one,zero
+        for _ in range(n):
+            x,y = minus(mul(a,x),mul(p,y)),add(mul(p,x),mul(a,y))
+        return x,y
+    def norm(z):
+        i,j,k,l = z
+        assert j == l == 0
+        return i*(i-k)-k*k
+    # Columns in the old frame. The initial letter is unknown to the
+    # reader. Access to all remaining output registers is allowed.
+    t = powers[6]
+    b = scale(2,powers[3])
+    h,k = rot(34)
+    medium = [rot(36), (scale(-1,k),h)]
+    tables = [[(c,scale(-1,mul(t,s))), (zero,mul(b,s))],
+              [(mul(b,c),zero), (mul(t,c),s)]]
+    for w in (0,1):
+        for d in (0,1):
+            mixed = ip(branch(d,0,w),branch(1-d,1,w))
+            assert mixed in (times(b,b,t,c,s),scale(-1,times(b,b,t,c,s))) and mixed != zero
+        for rev in (0,1):
+            x,y = tables[rev][w]
+            assert ip(branch(0,rev,w),branch(1,rev,w)) == zero
+            for d in (0,1):
+                vec = records[d,rev]
+                col = (scale(-1,y),x) if d else (x,y)
+                for m in (0,1):
+                    j = 16*m+8*w+(0 if w else 3)
+                    data = vec[j],vec[j+4]
+                    back = ip(data,(c,s)),ip(data,(scale(-1,s),c))
+                    assert back == tuple(mul(z,medium[rev][m]) for z in col)
+            weight = add(mul(x,x),mul(y,y))
+            assert ip(branch(0,rev,w),branch(0,rev,w)) == weight != zero
+            if rev != w:
+                # A single old-basis question, possibly with the labels exchanged.
+                assert (x == zero) == bool(w) and (y == zero) != bool(w)
+                continue
+            # A normalized perfect binary effect would invert this integer.
+            assert norm(weight) == ((-31,289),(-16511,5249))[u-1][w]
+            if u == w == 1:
+                assert weight == scale(17,powers[12]) and mul(x,x) == powers[24]
 
 
 if __name__ == "__main__":

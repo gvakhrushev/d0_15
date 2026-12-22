@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82, §§85–86 and §§88–96. This file uses the existing verification
+/-! Results on the second line, §§60–82, §§85–86 and §§88–97. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1495,5 +1495,101 @@ theorem one_tape_zero {ι : Type} [Fintype ι] {a p c : ℝ}
 #print axioms two_return_ports
 #print axioms one_tape_error
 #print axioms one_tape_zero
+
+/-- A finite signed reader has entries in Z[a], a²=p.
+Coefficients of even powers lie in the following subring. -/
+private def inPair (p x : ℝ) : Prop := ∃ i j : ℤ, x = i + j*p
+
+private theorem inPair_sub {p x y : ℝ} (hx : inPair p x) (hy : inPair p y) :
+    inPair p (x-y) := by
+  obtain ⟨i,j,rfl⟩ := hx
+  obtain ⟨k,l,rfl⟩ := hy
+  exact ⟨i-k,j-l,by push_cast; ring⟩
+
+private theorem inPair_mul {p x y : ℝ} (gold : p+p^2=1)
+    (hx : inPair p x) (hy : inPair p y) : inPair p (x*y) := by
+  obtain ⟨i,j,rfl⟩ := hx
+  obtain ⟨k,l,rfl⟩ := hy
+  refine ⟨i*k+j*l,i*l+j*k-j*l,?_⟩
+  push_cast
+  linear_combination j*l*gold
+
+/-- If a quadratic integer is invertible even after adjoining a,
+its norm over the integers must divide one. -/
+theorem price_unit {p a : ℝ} (gold : p+p^2=1) (irr : Irrational p) (root : a^2=p)
+    (u v b d e f : ℤ)
+    (inv : ((u : ℝ)+v*p) * ((b : ℝ)+d*p + a*((e : ℝ)+f*p)) = 1) :
+    u*(u-v)-v^2 ∣ (1 : ℤ) := by
+  let t := (u : ℝ) + v*p
+  let x := (b : ℝ) + d*p
+  let y := (e : ℝ) + f*p
+  have ht : inPair p t := ⟨u,v,rfl⟩
+  have hx : inPair p x := ⟨b,d,rfl⟩
+  have hy : inPair p y := ⟨e,f,rfl⟩
+  have htwo : inPair p 2 := ⟨2,0,by norm_num⟩
+  have hbase : inPair p p := ⟨0,1,by norm_num⟩
+  have pair := inPair_sub (inPair_mul gold htwo hx) (inPair_mul gold ht
+    (inPair_sub (inPair_mul gold hx hx)
+      (inPair_mul gold hbase (inPair_mul gold hy hy))))
+  obtain ⟨i,j,ij⟩ := pair
+  have iden : t * ((i : ℝ)+j*p) = 1 := by
+    rw [← ij]
+    change t * (x+a*y) = 1 at inv
+    linear_combination (1-t*(x-a*y))*inv - t^2*y^2*root
+  let A := u*i+v*j
+  let B := u*j+v*i-v*j
+  have eq : (A : ℝ) + B*p = 1 := by
+    unfold A B
+    push_cast
+    unfold t at iden
+    linear_combination iden - v*j*gold
+  have bz : B = 0 := by
+    by_contra ne
+    apply irr.ne_rational (1-A) B
+    rw [eq_div_iff (by exact_mod_cast ne : (B : ℝ) ≠ 0)]
+    push_cast
+    linarith
+  rw [bz,Int.cast_zero,zero_mul,add_zero] at eq
+  have ao : A = 1 := by exact_mod_cast eq
+  refine ⟨i*(i-j)-j^2, ?_⟩
+  calc
+    (1:ℤ) = A*(A-B)-B^2 := by rw [ao,bz]; norm_num
+    _ = _ := by unfold A B; ring
+
+/-- A reader which fixes the first column and kills the second
+forces an inverse to the *unconditional* branch weight. Its basis,
+implementation and price are free to depend on the current device. -/
+theorem old_bit_inverse {p x y r s b : ℝ}
+    (unit : x^2+y^2=1) (undo : p^6*b=1)
+    (yes : r*(p^3*x)+s*y = p^3*x) (no : -r*y+s*(p^3*x) = 0) :
+    ((p^3*x)^2+y^2)*(1+(b-1)*r) = 1 := by
+  linear_combination (b-1)*(p^3*x)*yes - (b-1)*y*no + x^2*undo + unit
+
+/-- After the trigger, even a new reader with all four coefficients
+free cannot make a nonunit weight exactly readable. -/
+theorem no_exact_old_reader {p a x y r s : ℝ}
+    (gold : p+p^2=1) (irr : Irrational p) (root : a^2=p)
+    (unit : x^2+y^2=1) (u v : ℤ)
+    (weight : (p^3*x)^2+y^2 = (u : ℝ)+v*p)
+    (bad : ¬ u*(u-v)-v^2 ∣ (1 : ℤ))
+    (paid : ∃ b d e f : ℤ, r = (b : ℝ)+d*p+a*((e : ℝ)+f*p))
+    (yes : r*(p^3*x)+s*y = p^3*x) (no : -r*y+s*(p^3*x) = 0) : False := by
+  have undo : p^6*(13+8*p) = 1 := by
+    have eq : (1+p)^6 = 13+8*p := by
+      linear_combination (p^4+5*p^3+11*p^2+14*p+12)*gold
+    rw [← eq, ← mul_pow, show p*(1+p)=1 by linarith, one_pow]
+  have inv := old_bit_inverse unit undo yes no
+  obtain ⟨b,d,e,f,pr⟩ := paid
+  apply bad
+  apply price_unit gold irr root u v (1+12*b+8*d) (8*b+4*d) (12*e+8*f) (8*e+4*f)
+  rw [← weight, ← inv]
+  congr 1
+  rw [pr]
+  push_cast
+  linear_combination -8*(d+a*f)*gold
+
+#print axioms no_exact_old_reader
+#print axioms price_unit
+#print axioms old_bit_inverse
 
 end D0PaidReturn
