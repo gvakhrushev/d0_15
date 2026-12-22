@@ -1,0 +1,149 @@
+literal G X CX clock, length, edges, gross (36, 3072, 11136) price change 7.615033903565285e-97
+independent archive / field 0.5 full price derivative 2.9878086357412866e-45
+all stages, relative, archive only, same heat units -16.117782070519578 1.2601299440814924e-14 1.3116326850218798
+calibrated clock 1152 time coordinates 489600 modes full Z 449479.500249345 a_L 6.228027137887033e-42
+signed links 71240 starts 1089 horizon 10 slope 0.0010352066717139534 test dimensions [4, 7, 8, 8]
+one answer 2178 entries 12 bits, overlap 0.00017307027171223948
+calibrated heat gain, block model 4.763254508214261e-56 sign 1.0
+off 128 0.02304006085 0.4105424076
+off 256 0.005769809345 0.2056518069
+off 512 0.001443065983 0.1028743849
+one answer 2178 entries 12 bits, overlap 0.00017307027171223948
+calibrated heat gain, block model 4.763254508214261e-56 sign 1.0
+solution 128 0.04724857893 0.4295643441
+solution 256 0.01185857223 0.2156877884
+solution 512 0.002967548111 0.1079564311
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+two commanded orders, counts of local gates, fixed inputs [2760, 2760] [16320, 16256]
+protected tag, raw inputs, gates, toggles 65536 52 64
+coherent seam, error and fraction of source 0.0 1.0
+coherent seam, error and fraction of source 0.125 0.5624999999999647
+coherent seam, error and fraction of source 0.25 0.24999999999997424
+coherent seam, error and fraction of source 0.5 0.0
+coherent seam, error and fraction of source 0.875 0.5624999999999647
+coherent seam, error and fraction of source 1.0 1.0
+two arms, actual full pairs and active pairs, two passes 24137569 4096
+protected labels n, bits, integer gain step before copies 8 68 989206650952674705408
+protected labels n, bits, integer gain step before copies 16 85 259314588307337957974474752
+protected labels n, bits, integer gain step before copies 32 102 67977763437238801655260709388288
+complementary differential on the affine record, row 66 3/16
+unscaled angles, n, repeats, responding rows, inverse scale, weak speed^2 8 8 74 188743680.0 0.0009763240814208984
+unscaled angles, n, repeats, responding rows, inverse scale, weak speed^2 16 16 74 23756537856.0 6.1034224927425385e-05
+unscaled angles, n, repeats, responding rows, inverse scale, weak speed^2 32 32 74 3015067041792.0 3.814693627646193e-06
+common occupied operation, memory, old contrast, relative gain literal 2 1.0 1.0 1.0
+common occupied operation, memory, old contrast, relative gain real-balanced 2 0.0 0.0 0.0
+common occupied operation, memory, old contrast, relative gain memory 2 0.3536376642147155 0.35363766421471543 0.5550637371136149
+common occupied operation, memory, old contrast, relative gain memory 3 0.6454145970351498 0.6454145970351499 0.22641878979222566
+common occupied operation, memory, old contrast, relative gain coded 2 0.0 1.0 1.0
+first paid use, incomplete, hidden, price difference 5.995204332975845e-15 0.6000000000000052 1.3399723865285815 -7.926936322873363e-07
+single passage vs reissued inputs 1.1011138006614654 1.8000000000000034 1.3378073097226832 1.3399723865285815
+full chronological projection and double-swap defect 460315 0.6180339887498948 0.6180339887498948
+old receipt, occupied states, partial and full exits 1805 127 {'ordinary': {(0, 0): 392, (0, 1): 396, (1, 0): 396, (1, 1): 392}, 'unknown': {(0, 0): 392, (0, 1): 396, (1, 0): 396, (1, 1): 392}, 'timed': {(0, 0): 394, (0, 1): 394, (1, 0): 394, (1, 1): 394}}
+two successive issues ordinary 460315 32639 100752
+two successive issues unknown 460315 32639 100752
+two successive issues timed 460315 32639 101258
+untested renewal {(0, 0): 164312, (0, 1): 164340, (1, 0): 164340, (1, 1): 164312}
+every answer on the open turn, fixed matching, timed control {(0, 0): 164336, (0, 1): 164344, (1, 0): 164344, (1, 1): 164336} {(0, 0): 164336, (0, 1): 164344, (1, 0): 164344, (1, 1): 164336} {(0, 0): 164340, (0, 1): 164340, (1, 0): 164340, (1, 1): 164340}
+exact wave, node, defect, number of nonzero signed differences 64 0 0 0 0
+exact wave, node, defect, number of nonzero signed differences 64 2 -3 0 0
+exact wave, node, defect, number of nonzero signed differences 128 -3 5 0 0
+exact wave, node, defect, number of nonzero signed differences 256 9 -11 0 0
+exact wave, node, defect, number of nonzero signed differences 64 2 -3 1 4
+independent v moves, changed trace, nonzero endpoints 0 0 0
+independent v moves, changed trace, nonzero endpoints 1 4 2
+both matter columns, bits, exact endpoints, two controls 9383 1276 148 4 4
+Paid turn literal counts [64, 64] gain ['1', '1'] weights ['1', '1'] Einstein residual 0
+Paid turn own counts [144, 144] gain ['9/4', '9/4'] weights ['1', '1'] Einstein residual 0
+Paid turn shared counts [160, 144] gain ['5/2', '9/4'] weights ['20/19', '18/19'] Einstein residual 8/475
+Paid turn opposite counts [128, 144] gain ['2', '9/4'] weights ['16/17', '18/17'] Einstein residual -8/425
+Paid turn mirror counts [144, 160] gain ['9/4', '5/2'] weights ['18/19', '20/19'] Einstein residual -8/475
+Active cuts, smooth prices and derivatives {'literal': 262144, 'own': 589824, 'shared': 589824, 'opposite': 589824, 'mirror': 589824}
+Two readings, full ranks for repeated and distinct slots 2359296 2457600 shared ruler 15 [36, 40, 36]
+Excess and full determinant, complex cuts, mixed blocks and endpoint 48
+Whole-list verdict, both arms, 256 old names {'service': ('2', '2'), 'absorbed': ('0', '0'), 'neutral': ('19/16', '19/16'), 'direct': ('5/4', '9/8'), 'reverse': ('9/8', '5/4')}
+Whole-list spectrum, rank and turns 8192 48
+Fixed P, fixed W, orders, fibre trials, prepared histories 6 6144 4608 {'plain': ('1', '1'), 'forward': ('3/2', '1/2'), 'backward': ('1/2', '3/2')}
+Exact wave, reference, frame, M bits, R bits, integer digest own 262144 9613 1342 0457231b994e8b873d0b995ff25b0646c4dc15c5e9ae55ab002766d3c332d10d
+Finite field comparisons own literal 1 148 of 148 zero, angles 74 of 74, signed density 0
+Finite field comparisons own own 1 148 of 148 zero, angles 74 of 74, signed density 0
+Finite field comparisons own shared 20/19 144 of 148 zero, angles 72 of 74, signed density -1/76
+Finite field comparisons own opposite 16/17 144 of 148 zero, angles 72 of 74, signed density 1/68
+Finite field comparisons own mirror 18/19 144 of 148 zero, angles 72 of 74, signed density 1/76
+Whole-list field own service 148 74 density 0
+Whole-list field own absorbed 148 74 no division gain zero
+Whole-list field own neutral 148 74 density 0
+Whole-list field own direct 144 72 density -1/76
+Whole-list field own reverse 144 72 density 1/76
+Unsubtracted central faces own 384 one closure count per q D2 57d307eca7d887cc8dfcfcb0e00910593208db91a5b4df8d3317284851ae34b3
+Fixed P field own plain 148 74 density 0
+Fixed P field own forward 144 72 density -1/8
+Fixed P field own backward 144 72 density 1/8
+Joint neighbouring v probes -1 shared price density 0
+Joint neighbouring v probes 1 shared price density -1/38
+Exact wave, reference, frame, M bits, R bits, integer digest shared 262144 9634 1334 22177bd9b44a5460d2b6bc3a17b05beeb3df4648a919d0fbceccbe6d2fd56673
+Finite field comparisons shared literal 1 144 of 148 zero, angles 72 of 74, signed density 1/80
+Finite field comparisons shared own 1 144 of 148 zero, angles 72 of 74, signed density 1/80
+Finite field comparisons shared shared 20/19 148 of 148 zero, angles 74 of 74, signed density 0
+Finite field comparisons shared opposite 16/17 144 of 148 zero, angles 72 of 74, signed density 9/340
+Finite field comparisons shared mirror 18/19 144 of 148 zero, angles 72 of 74, signed density 1/40
+Whole-list field shared service 144 72 density 1/80
+Whole-list field shared absorbed 148 74 no division gain zero
+Whole-list field shared neutral 144 72 density 1/80
+Whole-list field shared direct 148 74 density 0
+Whole-list field shared reverse 144 72 density 1/40
+Unsubtracted central faces shared 384 one closure count per q D2 3c78e60d160f59b9af46470fcfded68da13cd3acdb7ba6ca429a54875f6e0fd4
+Fixed P field shared plain 144 72 density 1/80
+Fixed P field shared forward 144 72 density -17/160
+Fixed P field shared backward 144 72 density 21/160
+Exact wave, reference, frame, M bits, R bits, integer digest unit 262144 9641 1342 97c1d42f26dcb3f53d04a52f2cfa94ef1691c3da809dfa13c9e60e08d69f7dee
+Finite field comparisons unit literal 1 144 of 148 zero, angles 72 of 74, signed density 1/12
+Finite field comparisons unit own 1 144 of 148 zero, angles 72 of 74, signed density 1/12
+Finite field comparisons unit shared 20/19 144 of 148 zero, angles 72 of 74, signed density 17/228
+Finite field comparisons unit opposite 16/17 144 of 148 zero, angles 72 of 74, signed density 19/204
+Finite field comparisons unit mirror 18/19 144 of 148 zero, angles 72 of 74, signed density 7/76
+Whole-list field unit service 144 72 density 1/12
+Whole-list field unit absorbed 148 74 no division gain zero
+Whole-list field unit neutral 144 72 density 1/12
+Whole-list field unit direct 144 72 density 17/228
+Whole-list field unit reverse 144 72 density 7/76
+Unsubtracted central faces unit 384 one closure count per q D2 f10f6fd13bc401464457c9d240b4f16b32c8bbe88026531aa0a25000b06eb762
+Fixed P field unit plain 144 72 density 1/12
+Fixed P field unit forward 148 74 density 0
+Fixed P field unit backward 144 72 density 1/6
+moving layers, all site, link and matter equations 74
+profile numerator, dominant and all other coefficients 5598 4920
+moving layer signed comparisons 64 4.601041300375008e-08
+moving layer signed comparisons 128 3.607752037931852e-09
+odd layers, unrounded defect, curvature error [(4.440892098500626e-16, 0.020908128050603894), (4.440892098500626e-16, 0.005655768441664259), (5.551115123125783e-16, 0.0014794466082569263), (5.551115123125783e-16, 0.00037817377516074016)]
+two scalar waves, maximum with and without matter 16 4.768034159496892e-06 0.18118286402891526
+two scalar waves, maximum with and without matter 32 4.172325134277344e-07 0.18121337894875297
+two scalar waves, maximum with and without matter 64 6.178699366883925e-08 0.18122175335950758
+two scalar waves, maximum with and without matter 128 1.1641532182693481e-09 0.18122380413116068
+third, level change, alternating third and level change 16 0.0087890625 0.019049882888793945 32.0 1.0
+third, level change, alternating third and level change 32 0.00811767578125 0.0190582275390625 64.0 1.0
+third, level change, alternating third and level change 64 0.008060455322265625 0.019060577265918255 128.0 1.0
+third, level change, alternating third and level change 128 0.008031845092773438 0.019061064696870744 256.0 1.0
+sharp rate, n and raw residual times cube root of n 64 0.47058820724487305
+sharp rate, n and raw residual times cube root of n 512 0.4923076923005283
+sharp rate, n and raw residual times cube root of n 4096 0.49805447470816944
+sharp rate, n and raw residual times cube root of n 32768 0.4995121951219512
+two time links, actual and single transport 16 2.724817063710601e-05 0.016434654956482334
+two time links, actual and single transport 32 8.261749414018727e-07 0.016461578574045496
+two time links, actual and single transport 64 4.775067943610444e-08 0.016482200194045397
+signed submissions 16777216 {-1: 31988960, 0: 12582912, 1: 31974176} 7392
+joint lift 16 0.001782064532531602 2.7080234391430396 2.709607454247619 0.001584015104579617 0.009297769787910866
+joint lift 32 0.00047955563412294816 2.7100777370624187 2.709607454247619 0.0004702828147995497 0.0026073332931680934
+joint lift 64 0.00012048500608308199 2.7094637475108208 2.709607454247619 0.00014370673679842128 0.0009452072242830539
+joint lift 128 3.0075620113569068e-05 2.7095576019989016 2.709607454247619 4.985224871756344e-05 0.00020250783058146829
+issued off 16 0.0015755281109493253 0.03701481851569516 1.712087482924618e-05
+issued off 32 0.0003837365985857538 0.018471387279150153 9.196673922406973e-07
+issued off 64 9.455155013557746e-05 0.009232989704560657 3.9152073139092636e-08
+issued flat 16 0.004981447718212818 0.08149587508562894 2.4708574276948933e-05
+issued flat 32 0.0012118885749944084 0.04104363835466246 6.269359637545158e-07
+issued flat 64 0.0003022959812967194 0.02062163718598098 4.872600215433294e-08
+issued curved 16 0.005712403484813088 0.10759497241823691 2.0654039887810227e-05
+issued curved 32 0.0014098364807325924 0.05394385867683686 1.079880521587251e-06
+issued curved 64 0.0003523431722988706 0.027021458516763207 9.424772437482964e-08
+issued solution 16 0.008278675207014152 0.06919976184741886 2.828975944157343e-05
+issued solution 32 0.002018425499415968 0.034679474174860864 9.319550551479358e-07
+issued solution 64 0.0005034745495126171 0.017380669229603102 1.1743192257890583e-07

@@ -1,4 +1,4 @@
-"""Finite checks for §§29–84, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–98, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2542,9 +2542,7 @@ def glued_start(first, second):
     assert raw == (1, 0, 0, -1) and raw[2]-raw[0] == raw[3]-raw[1]
 
 
-def source_increments(owner, coef, ring):
-    # Observe the tables passed through the unmodified #334 literal_clock.
-    # Read only at its paid_step check; no substitution of operators or costs.
+def source_increments(owner, coef, ring):  # Read only the original paid_step checks.
     import math
     import sys
     layers = []
@@ -2573,12 +2571,14 @@ def source_increments(owner, coef, ring):
         sys.setprofile(previous)
     alternating_price(layers, coef)
     add, mul, scale, zero, one, _, p = ring
-    for trial in (layers[:36], layers[36:]):
+    for u, trial in enumerate((layers[:36], layers[36:]),1):
         assert sum(len(t) for t in trial) == 3072
         assert sum(bill for t in trial for _, bill, _, _ in t.values()) == 11136
         four_bills(trial, [0]*36)
         next_zero(trial, [0]*36, add, mul, scale, zero, one, p)
-    print("Both #334 clocks: first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
+        later_actual(trial, *ring)
+        same_letter(trial, u, *ring)
+    print("Both #334 clocks: joint alarm zero or at least p^14; first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
 
 
 def return_paths(traces, add, mul, scale, zero, one, p):
@@ -3108,6 +3108,8 @@ def paid_orientations(traces, add, mul, scale, zero, one, p):
     assert mul(p, add(one, scale(-1, p))) == powers[6] != zero
     one_late_bit(traces, add, mul, scale, zero, one, powers)
     exact_alphabet(add, mul, scale, zero, one, a, p, solutions, B)
+    scene_old_bits(traces, add, mul, scale, zero, one, a, p)
+    retained_book_event(traces, add, mul, scale, zero, one, p, solutions)
 
 
 def one_late_bit(traces, add, mul, scale, zero, one, powers):
@@ -3262,6 +3264,822 @@ def exact_alphabet(add, mul, scale, zero, one, a, p, solutions, B):
         assert any(v % 2 for v in bad) and residue(bad) not in (residue(one), residue(c))
     # Rays of individual columns do not record their relative signs.
     assert compose(tensor(X, X), left) != right
+    old_mean(add, mul, scale, zero, one, p, left, right, B, X, I, tensor, compose)
+    # §85. The old medium is read after the command. A fixed reader
+    # separates G|0>,G|1>, but G|1> overlaps V|0>. No frequency comparison.
+    def cross(A, i, C, j):
+        return add(*(mul(r[i], s[j]) for r, s in zip(A, C)))
+
+    p2 = mul(p, p)
+    p4 = mul(p2, p2)
+    p6 = mul(p4, p2)
+    assert mul(c, c) == p6
+    for A in (G, V):
+        assert cross(A, 0, A, 1) == zero     # with a visible stage tag
+        for i in (0, 1):
+            wrong = cross(G, 1-i, A, i)
+            assert mul(wrong, wrong) == (zero if A == G else p6)
+    # Even on the full pair at fixed spectator values, there is a common
+    # work component. Inputs 00 on the first tick, 10 on the second.
+    overlap = cross(right, 0, B, 2)
+    assert overlap == mul(a, c)
+    assert cross(left, 0, B, 2) == zero
+    from fractions import Fraction as Q
+    for d in range(9):
+        excess = scale(Q(d, 16), p4)
+        loss = scale(Q(d, 8), p6)
+        assert scale(2, mul(p2, excess)) == loss
+        assert (loss == zero) == (d == 0)
+
+
+def scene_old_bits(traces, add, mul, scale, zero, one, a, p):
+    # §86. Form G12 on the actual scene, without substituting T^*T = I.
+    # For different addresses the two spatial vertex factors never share
+    # an edge-address. Equal vertices use the degree and the temporal leg.
+    from fractions import Fraction as Q
+    from itertools import combinations
+    zones = [j for j, n in enumerate((9, 11, 13)) for _ in range(n)]
+    edges = [(i, j) for i, j in combinations(range(33), 2) if zones[i] != zones[j]]
+    c, d = [Q(1, 2+sum(i in e for e in edges)) for i in (0, 32)]
+    assert len(edges) == 359 and (c, d) == (Q(1, 26), Q(1, 22))
+    powers = [one]
+    for _ in range(8):
+        powers.append(mul(powers[-1], a))
+    inv = mul(a, add(one, p))
+    assert mul(inv, a) == one
+
+    def minus(x, y):
+        return add(x, scale(-1, y))
+
+    def probes(layer, mode):
+        mask = 31 if len(layer) == 128 else 16
+        U = [{} for _ in range(32)]
+        for (i, j), (k, bill, x, y) in layer.items():
+            extra = {"same": 0, "common": 1, "rebate": -1, "one": int(i == 1),
+                     "cross": int(i == 1 and j == 1), "reverse": 3-k if i % 8 == 1 else 0}[mode]
+            h = 2*(bill+extra)-x-y
+            assert -1 <= h <= 8
+            U[i][j] = scale((-1)**bin(i & (i ^ j) & mask).count("1"), powers[h] if h >= 0 else inv)
+
+        def dot(x, y):
+            return add(zero, *(mul(x[j], y[j]) for j in x.keys() & y.keys()))
+
+        def norm(i, r):
+            return add(scale(1-r, one), scale(r, dot(U[i], U[i])))
+
+        def mixed(m, n, b):
+            return add(mul(mul(a, p), minus(n, m)), mul(minus(p, powers[4]), b))
+
+        plain = all(dot(x, y) == zero for x, y in combinations(U, 2))
+        spins = all(mixed(norm(0, c), norm(i, c), scale(c, dot(U[0], U[i]))) == zero
+                    for i in range(1, 32))
+        moved = mixed(norm(0, d), norm(8, c), zero) == zero
+        return plain, spins, moved
+
+    for layer in traces[:2]:
+        assert probes(layer, "same") == (True, True, True)
+        assert probes(layer, "common") == probes(layer, "rebate") == (True, True, False)
+        assert probes(layer, "one") == (True, False, True)
+    assert not probes(traces[0], "cross")[0]
+    assert probes(traces[0], "reverse") == (True, True, True)
+
+
+def retained_book_event(traces, add, mul, scale, zero, one, p, solutions):
+    # §87. One fixed wiring of the old five-letter record. The projectors
+    # for BOTH questions commute with the relative change of the paid pair.
+    from fractions import Fraction as Q
+    power = [one]
+    for _ in range(10):
+        power.append(mul(power[-1], p))
+    prior, answer = {}, {}
+    for letters in product("AB", repeat=5):
+        word = "".join(letters)
+        i = int("".join("01"[word[r] == "B"] for r in (0, 3, 2, 4, 1)), 2)
+        prior[i] = power[5+word.count("B")]
+        answer[i] = (word.startswith(("AAAA", "ABA", "BAA", "BB")),
+                     word.startswith(("AAAA", "BAA")))
+    assert len(prior) == 32 and add(*prior.values()) == one
+    assert [add(*(prior[i] for i in prior if answer[i][t])) for t in (0, 1)] == [
+        scale(4, power[4]), scale(2, power[4])]
+    assert add(*(prior[i] for i in prior if i % 8 == 1)) == power[4]
+    assert {answer[i] for i in prior if i % 8 == 1} == {(True, False)}
+    assert all(any(answer[i] != answer[i ^ bit] for i in prior) for bit in (16, 8))
+
+    # A common exact reader for an old partition exists iff two columns
+    # with different answers are orthogonal even across implementations.
+    A, B = (solutions[(r,)*4] for r in (0, 1))
+    for i, j in product(BITS, repeat=2):
+        assert add(*(mul(A[r][i], B[r][j]) for r in BITS)) != zero
+    def blind(label):
+        return {s for s in range(8) if len({label(s+8*i) for i in BITS}) == 1}
+    assert blind(answer.__getitem__) == {1, 3, 4, 6}
+    assert not blind(lambda i: i >> 4)
+
+    target = scale(3, power[4])
+    for reverse in (False, True):
+        weighted = uniform = zero
+        for t, layer in enumerate(traces[:2]):
+            scores = [zero]*32
+            for (i, j), (k, c, x, y) in layer.items():
+                assert i % 8 == j % 8
+                if reverse and t == 0 and i % 8 == 1:
+                    assert answer[i] == answer[j]
+                    c += 3-k
+                h = 2*c-x-y
+                assert 1 <= h <= 4
+                scores[i] = add(scores[i], mul(power[h], power[4-k]))
+            uniform = add(uniform, scale(Q(1, 64), add(*scores)))
+            weighted = add(weighted, scale(Q(1, 2), add(*(mul(prior[i], scores[i]) for i in prior))))
+        assert weighted == (add(target, scale(Q(1, 2), power[8])) if reverse else target)
+        assert uniform == (add(target, scale(Q(1, 16), power[4])) if reverse else target)
+
+
+def old_mean(add, mul, scale, zero, one, p, base, variant, B, X, I, tensor, compose):
+    # §88. No inverse of the unknown first tick. Build both reference
+    # reversals from the SECOND tick and bit permutations, then read once.
+    from functools import reduce
+    L, R = tensor(X, I), tensor(I, X)
+    S = [[one if i == j//2+2*(j % 2) else zero for j in BITS] for i in BITS]
+    reader = reduce(compose, (L, B, S, B, S, R, L, B, L))
+    actual = [compose(reader, compose(B, A)) for A in (base, variant)]
+    assert actual[0] == tensor(I, I)
+    powers = [one]
+    for _ in range(22):
+        powers.append(mul(powers[-1], p))
+    r = add(scale(2, powers[2]), powers[9])
+    assert r == add(scale(32, p), scale(-19, one))
+    def weight(bits):
+        return powers[len(bits)+bits.count("B")]
+    def score(w):
+        return int(w.startswith(("AAAA", "ABA", "BAA", "BB")))+int(w.startswith(("AAAA", "BAA")))
+    names = ("AA", "AB", "BA", "BB")
+    start, shifts = zero, []
+    for s, bits in enumerate(product("AB", repeat=3)):
+        suffix = "".join(bits)
+        f = [score(w+suffix) for w in names]
+        def mean(U, prior):
+            return add(*(scale(f[j], mul(prior[i], mul(U[j][i], U[j][i])))
+                         for i, j in product(BITS, repeat=2)))
+        assert mean(actual[0], [one]*4) == mean(actual[1], [one]*4)
+        m, n = (mean(U, list(map(weight, names))) for U in actual)
+        start = add(start, mul(weight(suffix), m))
+        factor = (scale(-1, one) if s < 2 else
+                  add(scale(3, one), scale(-2, r)) if s < 4 else r)
+        change = add(n, scale(-1, m))
+        assert change == mul(powers[9], factor)
+        shifts.append(mul(weight(suffix), change))
+    assert start == scale(6, powers[4])
+
+    # Independent exact margin for the 8 possible locations of a reversal.
+    # Sign of x+y*p via p=(sqrt(5)-1)/2 with integer comparisons only.
+    def nonneg(z):
+        x, u, y, v = z
+        assert u == v == 0
+        t = 2*x-y
+        return (t >= 0 or 5*y*y >= t*t) if y >= 0 else (t >= 0 and t*t >= 5*y*y)
+    tight = False
+    for mask in range(1, 256):
+        gap = add(*(z for i, z in enumerate(shifts) if mask & (1 << i)))
+        if not nonneg(gap):
+            gap = scale(-1, gap)
+        assert nonneg(add(gap, scale(-1, powers[22])))
+        tight |= gap == powers[22]
+    assert tight
+    old_bits = reduce(compose, (S, L, B, L, S, B, variant))
+    Z = [[one, zero], [zero, scale(-1, one)]]
+    assert old_bits == tensor(Z, Z)
+    paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, R, compose, actual[0])
+    old_disagreement(add, mul, scale, zero, one, powers, actual, compose(B, base), weight, score, names, nonneg)
+    two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, R, S, compose, actual[0], score)
+
+
+def paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, D, compose, identity):
+    # §88. Allow a second invocation of the tested tick. Include every
+    # permutation in the clock and in the integer endpoint accounting.
+    p2 = mul(p, p)
+    amplitude = [one]
+    for _ in range(4):
+        amplitude.append(mul(amplitude[-1], (0, 1, 0, 0)))
+    def audit(word, bills, feedback, count):
+        cuts = []
+        turn, edges, total = identity, 0, 0
+        colours = [bin(i).count("1") % 2 for i in range(32)]
+        orig = colours[:]
+        for t, U in enumerate(word):
+            turn = compose(U, turn)
+            before = total
+            nxt = [None]*32
+            for i in range(32):
+                for out in BITS:
+                    entry = U[out][i//8]
+                    if entry == zero:
+                        continue
+                    j = 8*out + i % 8
+                    h = next(k for k, x in enumerate(amplitude) if entry in (x, scale(-1, x)))
+                    colour = (colours[i]+h) % 2
+                    assert nxt[j] in (None, colour)
+                    nxt[j] = colour
+                    bill = (4+h+colours[i]+colour)//2
+                    assert 2*bill-(2+colours[i])-(2+colour) == h and 2 <= bill <= 5
+                    edges += 1
+                    total += bill
+            assert None not in nxt
+            assert total-before == bills[t]
+            colours = nxt
+            # P is the medium zero subspace. F = P U* Q U P.
+            cuts.append((turn, colours))
+            charge = feedback[t]
+            for i, j in product((0, 1), repeat=2):
+                f = add(*(mul(U[r][i], U[r][j]) for r in (2, 3)))
+                assert f == (charge if i == j else zero)
+        assert colours == orig and (edges, total) == (count, sum(bills))
+        assert turn == identity
+        return cuts
+
+    for T in (base, variant):
+        charge = p if T == variant else p2
+        audit((T, B, L, B, D, T, D, L), (512, 208, 80, 208, 80, 512, 80, 80),
+              (charge, p2, one, p2, zero, charge, zero, one), 512)
+    receipt_check(add, mul, scale, zero, one, p, base, variant, B, D, audit)
+
+
+def old_disagreement(add, mul, scale, zero, one, powers, actual, bare, weight, score, names, nonneg):
+    # §89. Test just the inequality of the two original flags. Columns
+    # in 'actual' are written in the fixed reference basis of §88.
+    p, x = powers[1], powers[2]
+    y = add(x, powers[9])
+    minimum = mul(powers[15], add(x, y))
+    assert nonneg(add(scale(2, minimum), scale(-45, powers[22])))
+    assert nonneg(add(scale(46, powers[22]), scale(-2, minimum)))
+    total = zero
+    for bits in product("AB", repeat=3):
+        suffix = "".join(bits)
+        differs = [score(w+suffix) == 1 for w in names]
+        assert differs == [w[1] == "B" and (w[0] == "B" or bits[0] == "A") for w in names]
+
+        def probability(U, i):
+            return add(*(mul(U[j][i], U[j][i]) for j in BITS if differs[j]))
+
+        def rate(U):
+            return add(*(mul(weight(w), probability(U, i)) for i, w in enumerate(names)))
+
+        first, second = map(rate, actual)
+        assert first == (x if bits[0] == "A" else mul(x, x))
+        assert second == (y if bits[0] == "A" else mul(y, y))
+        assert second == add(first, mul(powers[9], one if bits[0] == "A" else add(x, y)))
+        gap = mul(weight(suffix), add(second, scale(-1, first)))
+        assert nonneg(add(gap, scale(-1, minimum)))
+        assert (gap == minimum) == (suffix == "BBB")
+        total = add(total, mul(weight(suffix), first))
+        # Bare output bits fail even on the standard word from AAAAA.
+        if suffix == "AAA":
+            assert not differs[0] and probability(bare, 0) == p
+    assert total == scale(2, powers[4])
+
+    # §90. Leave the tariff fixed. Present BA via the reference or BB
+    # via the actual device. "actual" is U_ref^* U_test from §88.
+    floor = scale(4, powers[9])
+    assert floor == mul(powers[6], add(one, scale(-1, powers[6]))) != zero
+    for changed, overlap in enumerate(actual):
+        # The repeat-call decoder on the reference word has relative
+        # matrix U_test^* U_ref, the transpose of overlap.
+        assert mul(overlap[2][3], overlap[2][3]) == (floor if changed else zero)
+        for bits in product("AB", repeat=3):
+            answers = [score(w+"".join(bits)) == 1 for w in names]
+            assert not answers[2] and answers[3]
+            error = add(*(mul(overlap[2][j], overlap[2][j]) for j in BITS if answers[j]))
+            assert error == ((powers[6] if bits[0] == "A" else floor) if changed else zero)
+            # Route tags: identical, golden overlap, orthogonal.
+            for tag in (one, p, zero):
+                cross = mul(tag, overlap[2][3])
+                assert (cross == zero) == (not changed or tag == zero)
+                if changed:
+                    assert mul(cross, cross) == mul(mul(tag, tag), floor)
+
+
+def two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, D, S, compose, identity, score):
+    # §91. T, B occur exactly once on either route. K flips both bits.
+    # Check both the four controlled stages and the expanded X/CX bill.
+    K = compose(L, D)
+    def perm(f):
+        return [[one if i == f(j) else zero for j in BITS] for i in BITS]
+    C = perm(lambda j: j ^ (j >> 1))
+    E = perm(lambda j: j ^ (2*(j % 2)))
+    assert compose(C, compose(E, C)) == S
+    p, p2, e = powers[1], powers[2], powers[6]
+    a = (0, 1, 0, 0)
+    amps = [one, a, p, mul(p, a), p2]
+    def inner(U, i, V, j, rows=BITS):
+        return add(*(mul(U[r][i], V[r][j]) for r in rows))
+    def dot(row, col):
+        assert len(row) == len(col) == 4
+        return add(*(mul(i, j) for i, j in zip(row, col)))
+    def build(word):
+        turn = identity
+        for U in word:
+            turn = compose(U, turn)
+            # F on the actual old medium-zero input, with work unresolved.
+            assert inner(U, 0, U, 1, (2, 3)) == zero
+            if U in (S, C, E, L, D, K):
+                continue
+            for j in (0, 1):
+                assert inner(U, j, U, j, (2, 3)) == (p if U == variant else p2)
+        # Check each parity of the three low bits plus the program bit.
+        for parity in (0, 1):
+            start = [parity, 1-parity, 1-parity, parity]
+            colour, edges, gross = start, 0, 0
+            for U in word:
+                after = [None]*4
+                for i, j in product(BITS, repeat=2):
+                    x = U[j][i]
+                    if x == zero:
+                        continue
+                    h = next(k for k, b in enumerate(amps) if x in (b, scale(-1, b)))
+                    target = (colour[i]+h) % 2
+                    assert after[j] in (None, target)
+                    after[j] = target
+                    price = (4+colour[i]+target+h)//2
+                    assert 2*price-4-colour[i]-target == h
+                    edges += 1
+                    gross += price
+                colour = after
+            assert start == colour
+            assert (8*edges, 8*gross) == ((256, 880) if len(word) == 4 else (352, 1120))
+        # The four eigenvalues of the turn are independent of the tariff.
+        Q = identity
+        for n in range(1, 5):
+            Q = compose(Q, turn)
+            assert add(*(Q[i][i] for i in BITS)) == (zero if n < 4 else scale(4, one))
+        assert Q == identity
+        return turn
+
+    for T in (base, variant):
+        turns = []
+        for first, last in ((T, B), (B, T)):
+            U = build((S, first, K, last))
+            assert build((C, E, C, first, L, D, last)) == U
+            turns.append(U)
+        U, V = turns
+        assert (U == V) == (T == base)
+        cross = inner(U, 2, V, 3)
+        assert mul(cross, cross) == (zero if T == base else scale(16, powers[9]))
+        # BA and BB give opposite old verdicts on every suffix.
+        # Check the entire averaged density, not only the diagonal.
+        loss = zero if T == base else e
+        ok = add(one, scale(-1, loss))
+        for i in (2, 3):
+            for j, k in product(BITS, repeat=2):
+                mass = add(mul(U[j][i], U[k][i]), mul(V[j][i], V[k][i]))
+                prior = ok if j//2 != i % 2 else loss
+                work = mul(T[j % 2][1], T[k % 2][1])
+                # The spectator work vector is A|B>; cancel the
+                # squared first-wire hold amplitude of T = A ⊗ A.
+                hold = p if T == base else p2
+                assert mul(hold, mass) == (scale(2, mul(prior, work)) if j//2 == k//2 else zero)
+                if j == k and j//2 == i % 2:
+                    assert mul(U[j][i], U[j][i]) == mul(V[j][i], V[j][i])
+
+        # §92. The selector is visible. Encode an old bit on that
+        # wire alone, keeping the complete BA payload of the + run.
+        # The three presentations x, g0, g1 have NO extra mode tag.
+        u, v = [U[i][2] for i in BITS], [V[i][3] for i in BITS]
+        blank = [zero]*4
+        x, y, w = (u, blank), (blank, v), (blank, u)
+        g0 = ([mul(a, t) for t in u], [mul(p, t) for t in u])
+        g1 = ([scale(-1, mul(p, t)) for t in u], [mul(a, t) for t in u])
+        def unpack(state, frames=(U, V)):
+            assert len(frames) == len(state) == 2
+            return [[dot(col, arm) for col in zip(*frame)]
+                    for frame, arm in zip(frames, state)]
+        def read_bit(state):
+            left, right = state
+            return ([add(mul(a, i), mul(p, j)) for i, j in zip(left, right)],
+                    [add(mul(a, j), scale(-1, mul(p, i))) for i, j in zip(left, right)])
+        assert read_bit(g0) == x and read_bit(g1) == w
+        ba, bb = identity[2], identity[3]
+        assert unpack(x) == [ba, blank] and unpack(y) == [blank, bb]
+        # The exact controlled inverse is correct on all four old
+        # inputs. Project onto BB. Both probes now point along y
+        # after re-encoding, with equal weighted mass on this cell.
+        for i in (2, 3):
+            for j, turn in enumerate(turns):
+                state = [blank, blank]
+                state[j] = [turn[k][i] for k in BITS]
+                decoded = unpack(state)
+                assert decoded[j] == identity[i] and decoded[1-j] == blank
+        assert unpack(w)[1][3] == cross
+        for bit, state, coefficient, weight in ((0, g0, p, p), (1, g1, a, p2)):
+            decoded = unpack(state)
+            yes = decoded[1][3]
+            assert decoded[0][3] == zero and yes == mul(coefficient, cross)
+            assert mul(weight, mul(yes, yes)) == (zero if T == base else scale(16, powers[12]))
+            # Negative control. With a surviving independent copy of
+            # the original schedule, use that copy for the inverse.
+            # Then f and the old bit are jointly readable even for V.
+            restored = unpack(state, (U, U))
+            assert read_bit(restored)[bit] == ba and read_bit(restored)[1-bit] == blank
+        assert unpack(x, (U, U)) == [ba, blank] and unpack(y, (V, V)) == [blank, bb]
+
+    # §93. Test the exact old effects on the empty vector supplied
+    # directly at the reader. Test a dephased mixture as a control.
+    omega = [p, mul(a, p), mul(a, p), p2]
+    assert dot(omega, omega) == one
+    def read(frame, flags):
+        # A blank entering the WORD reaches the reader in a different
+        # frame. Decoding that transported blank always returns omega.
+        carried = [dot(row, omega) for row in frame]
+        assert [dot(col, carried) for col in zip(*frame)] == omega
+        on_blank = on_mixture = zero
+        for col, wanted in zip(zip(*frame), flags):
+            if wanted:
+                amp = dot(omega, col)
+                on_blank = add(on_blank, mul(amp, amp))
+                on_mixture = add(on_mixture, *(mul(mul(z, z), mul(t, t))
+                                               for z, t in zip(omega, col)))
+        return on_blank, on_mixture
+    # A valid single B tick has no old first-wire B event on its
+    # empty input to the decoder. Universal positivity would fail.
+    assert read(B, (0, 0, 1, 1))[0] == zero
+    total = ordinary = transported = zero
+    for suffix in product("AB", repeat=3):
+        s = "".join(suffix)
+        flags = [score(name+s) == 1 for name in ("AA", "AB", "BA", "BB")]
+        mu = powers[3+s.count("B")]
+        old = add(*(mul(z, z) for z, take in zip(omega, flags) if take))
+        transported = add(transported, mul(mu, old))
+        for first in (base, variant):
+            direct = compose(B, first)
+            old_work, _ = read(direct, (0, 1, 0, 1))
+            assert old_work == (e if first == base else zero)
+            q, _ = read(direct, flags)
+            assert q == (zero if first == variant else (e if s[0] == "A" else powers[8]))
+            plus = compose(B, compose(K, compose(first, S)))
+            minus = compose(first, compose(K, compose(B, S)))
+            qp, mp = read(plus, flags)
+            qm, mm = read(minus, flags)
+            assert mp == mm
+            gap = add(qm, scale(-1, qp))
+            if first == base:
+                total = add(total, mul(mu, q))
+                ordinary = add(ordinary, mul(mu, qp))
+                assert gap == zero
+                assert (mul(mu, q) == powers[14]) == (s == "BBB")
+            else:
+                assert gap == scale(8, e if s[0] == "A" else powers[12])
+                assert (mul(mu, gap) == scale(8, powers[18])) == (s == "BBB")
+    assert total == scale(2, powers[8])
+    assert ordinary == p2 and transported == scale(2, powers[4])
+
+
+def receipt_check(add, mul, scale, zero, one, p, base, variant, B, D, audit):
+    # §94. At the fourth cut only work has been undone. After the
+    # diagnostic cut run the transposed half so the clock is closed.
+    a = (0, 1, 0, 0)
+    p2 = mul(p, p)
+    ordinary = scale(4, mul(p, p2))
+    assert ordinary == (-4, 0, 8, 0)
+    for T in (base, variant):
+        changed = int(T == variant)
+        diag, sine = (p, a) if changed else (a, p)
+        A = [[diag, scale(-1, sine)], [sine, diag]]
+        work = [[A[i%2][j%2] if i//2 == j//2 else zero for j in BITS] for i in BITS]
+        half = (T, B, work, D)
+        word = half+tuple([list(r) for r in zip(*U)] for U in reversed(half))
+        charge = p if changed else p2
+        cuts = audit(word, (512, 208, 208, 80, 80, 208, 208, 512),
+                     (charge, p2, zero, zero, zero, zero, p2, charge), 576)
+        desired = one if changed else ordinary
+        for tick in (2, 4):
+            U, colours = cuts[tick-1]
+            for i in range(32):
+                prior = bin(i).count("1") % 2
+                mass = [zero, zero]
+                for j in BITS:
+                    amp = U[j][i//8]
+                    if tick == 4:
+                        assert colours[8*j+i%8] == ((bin(8*j+i%8).count("1") % 2) ^ changed)
+                        if i//8 % 2 != j % 2:
+                            assert amp == zero
+                    if i//16 != j//2:
+                        parity = prior ^ colours[8*j+i%8]
+                        mass[parity] = add(mass[parity], mul(amp, amp))
+                        r, x, t, y = amp
+                        if parity:
+                            assert r == t == 0
+                            assert mul(amp, amp) == (2*x*y-y*y, 0, (x-y)**2+y*y, 0)
+                        else:
+                            assert x == y == 0
+                assert add(*mass) == desired
+                if tick == 2:
+                    assert mass[0] == (p2 if changed else mul(ordinary, p))
+                else:
+                    assert mass[changed] == zero
+                    assert mass[1-changed] == desired
+
+        kept_copies(add, mul, scale, zero, one, p, T, B, D, changed)
+
+
+def kept_copies(add, mul, scale, zero, one, p, T, B, D, changed):
+    # §95. Store the status in two real cells by the forward Sk10
+    # commands. Undo BT by the SAME retuned word of §88, leaving the
+    # cells alone. Four active bits (m,w,r1,r2) and three spectators.
+    Z = scale(-1, p)
+    a = (0, 1, 0, 0)
+    g = [[a, Z], [p, a]]
+    axes = range(16)
+    def pair(U):
+        return [[U[i//4][j//4] if i%4 == j%4 else zero for j in axes] for i in axes]
+    def perm(f):
+        return [[one if i == f(j) else zero for j in axes] for i in axes]
+    def writer(b):
+        X = perm(lambda j: j ^ b)
+        G = [[g[int(bool(i&b))][int(bool(j&b))] if i^j in (0,b) else zero
+              for j in axes] for i in axes]
+        return [X, G, X, perm(lambda j: j ^ (b if j//8 else 0))]
+    def apply(U, x):
+        out = [zero]*16
+        for j, coeff in enumerate(x):
+            if coeff != zero:
+                for i in axes:
+                    if U[i][j] != zero:
+                        out[i] = add(out[i], mul(U[i][j], coeff))
+        return out
+    def columns(word):
+        basis = [[one if i == j else zero for i in axes] for j in axes]
+        for U in word:
+            basis = [apply(U,col) for col in basis]
+        return basis
+    L = perm(lambda j: j ^ 8)
+    cold = [p, mul(a,p), mul(a,p), mul(p,p)]
+    assert add(*(mul(t, t) for t in cold)) == one
+    before = [pair(T), pair(B)]
+    write = writer(2) + writer(1)
+    after = [L, pair(B), pair(D), pair(T), pair(D), L]
+    word = before + write + after
+    # An exact conjugacy of complete turns gives identical heat
+    # spectra, including inputs on which neither cell was blank.
+    assert columns(after) == [list(r) for r in zip(*columns(before))]
+    assert columns(before + after) == columns([])
+    assert columns(word + before) == columns(before + write)
+
+    amounts = [one, a, p, mul(a,p), mul(p,p)]
+    target = p if changed else amounts[4]
+    for parity in (0, 1):
+        orig = [(bin(i).count("1")+parity)%2 for i in axes]
+        colour = orig[:]
+        edges = gross = 0
+        for t, U in enumerate(word):
+            nxt = [None]*16
+            for i, j in product(axes, repeat=2):
+                x = U[j][i]
+                if x == zero:
+                    continue
+                h = next(k for k, z in enumerate(amounts) if x in (z, scale(-1,z)))
+                c = (colour[i]+h)%2
+                assert nxt[j] in (None, c)
+                nxt[j] = c
+                bill = (4+colour[i]+c+h)//2
+                assert 2*bill-4-colour[i]-c == h and 2 <= bill <= 5
+                edges += 1
+                gross += bill
+            assert None not in nxt
+            colour = nxt
+            if t+1 in (10,16):
+                assert colour == orig
+            if not parity:
+                # P U* Q U P on every input with medium 0.
+                val = (target if t in (0,13) else amounts[4] if t in (1,11)
+                       else one if t in (10,15) else zero)
+                for i,j in product(range(8), repeat=2):
+                    assert add(*(mul(U[r][i],U[r][j]) for r in range(8,16))) == (
+                        val if i == j else zero)
+        assert (8*edges,8*gross) == (3328,10624)
+
+    q = one if changed else scale(4,mul(p,mul(p,p)))
+    for start in BITS:
+        m, w = divmod(start,2)
+        state = [cold[i%4] if i//4 == start else zero for i in axes]
+        for tick,U in enumerate(word,1):
+            state = apply(U,state)
+            if tick < 10:
+                continue
+            assert add(*(mul(t,t) for t in state)) == one
+            yes = [zero,zero]
+            for j,x in enumerate(state):
+                if x == zero:
+                    continue
+                now, work, bit = j//8, (j//4)%2, j%2
+                assert j%4 == 3*bit
+                if tick == 10:
+                    assert bit == now
+                if tick == 16:
+                    assert work == w
+                    if changed:
+                        assert now == m and bit != m
+                if bit != m:
+                    c = (bin(j).count("1")%2) ^ m ^ w
+                    yes[c] = add(yes[c],mul(x,x))
+            assert add(*yes) == q
+            if tick == 10:
+                assert yes[0] == (mul(p,p) if changed else mul(q,p))
+            if tick == 16:
+                assert yes[0] == mul(q,q)
+                assert yes[1] == mul(q,add(one,scale(-1,q)))
+
+
+def later_actual(traces, add, mul, scale, zero, one, a, p):
+    # §95. Recover all four signed 16x16 blocks on the 34 actual
+    # suffix layers of either 36-tick schedule. They are g_ij W_t.
+    assert len(traces) == 36
+    g = [[a, scale(-1,p)], [p,a]]
+    powers = [one, a, p, mul(a,p), mul(p,p)]
+    x,y = one,zero
+    for layer in traces[2:]:
+        mask = 31 if len(layer) == 128 else 16
+        entry = {}
+        for (i,j),(k,c,left,right) in layer.items():
+            assert 2*c-left-right == k
+            sign = (-1)**bin(i & (i^j) & mask).count("1")
+            entry[i,j] = scale(sign,powers[k])
+        for i,j in product(range(16), repeat=2):
+            u = entry.get((i,j),zero)
+            for k,l in product((0,1),repeat=2):
+                assert mul(a,entry.get((i+16*k,j+16*l),zero)) == mul(u,g[l][k])
+        x,y = add(mul(a,x),scale(-1,mul(p,y))),add(mul(p,x),mul(a,y))
+        assert x != zero and y != zero and add(mul(x,x),mul(y,y)) == one
+    for tick,bit in ((28,2),(34,1)):
+        support = set(traces[tick])
+        assert support == {(i, (i ^ (bit if i & 8 else 0)) ^ z)
+                           for i in range(32) for z in (0,16)}
+
+
+def same_letter(traces, u, add, mul, scale, zero, one, a, p):
+    # §96. Original 36 commands. No intermediate measurement. Only
+    # the paid exponents of the FIRST layer can be reversed.
+    def minus(x,y):
+        return add(x, scale(-1,y))
+    def times(*factors):
+        x = one
+        for y in factors:
+            x = mul(x,y)
+        return x
+    def turn(j, reversed_first):
+        vec = [one if i == j else zero for i in range(32)]
+        for t,layer in enumerate(traces):
+            nxt = [zero]*32
+            mask = 31 if len(layer) == 128 else 16
+            for (i,r),(k,bill,left,right) in layer.items():
+                if vec[i] == zero:
+                    continue
+                if not t and reversed_first:
+                    assert (i&7) == (j&7)
+                    bill += 3-k
+                h = 2*bill-left-right
+                assert h == (6-k if not t and reversed_first else k)
+                sign = (-1)**bin(i & (i^r) & mask).count("1")
+                nxt[r] = add(nxt[r], scale(sign, mul(powers[h], vec[i])))
+            vec = nxt
+        return vec
+    def ip(x,y):
+        assert len(x) == len(y)
+        return add(*(mul(t,b) for t,b in zip(x,y)))
+    def sumcols(vecs, weights):
+        return [ip(x,weights) for x in zip(*vecs)]
+    powers = [one]
+    for _ in range(24):
+        powers.append(mul(a,powers[-1]))
+    assert len(traces) == 36 and u in (1,2)
+    c,s = one,zero
+    for _ in range(2*u):
+        c,s = minus(mul(a,c),mul(p,s)),add(mul(p,c),mul(a,s))
+    assert c == (powers[6] if u == 1 else minus(scale(2,powers[12]),one))
+    gap = times(powers[12],c,c)
+    assert gap != zero
+    blank = [p,powers[3],powers[3],powers[4]]
+    records = {}
+    for d in (0,1):
+        cols = [turn(4*d+r, False) for r in BITS]
+        diff = [[minus(x,y) for x,y in zip(turn(4*d+r,True),cols[r])] for r in BITS]
+        start = sumcols(cols,blank)
+        assert ip(start,start) == one
+        for bit in (1,2):
+            # Read zero on one physical tape, ignore the medium,
+            # work port and the second tape. The old letter is tested
+            # in its actual transported basis K|d>, K=G^(2u).
+            def same(vec):
+                test = (scale(-1,s),c) if d else (c,s)
+                return [ip((vec[j],vec[j+4]),test)
+                        for j in range(32) if not (j & (4|bit))]
+            assert all(x == zero for x in same(start))
+            delta = [same(col) for col in diff]
+            # Orthogonal errors of equal norm prove the formula for
+            # EVERY subset, including coherent sums on fresh tapes.
+            for i,j in product(BITS,repeat=2):
+                assert ip(delta[i],delta[j]) == (gap if i == j else zero)
+            # Just reading the untransported bit gives false alarms
+            # even at the unmodified price.
+            bad = [x for j,x in enumerate(start) if (j&4) == 4*d and not (j&bit)]
+            assert ip(bad,bad) == times(scale(4,powers[6]),s,s,s,s) != zero
+
+        # §97. If the physical tapes agree for both old letters, their
+        # fresh bits cannot steer the orientation of the first gate.
+        for mask in range(16):
+            changed = [b if mask >> i & 1 else zero for i,b in enumerate(blank)]
+            whole = [add(x,y) for x,y in zip(start,sumcols(diff,changed))]
+            assert ip(whole,whole) == one
+            disagree = [x for j,x in enumerate(whole) if j%4 in (1,2)]
+            assert (ip(disagree,disagree) == zero) == (mask in (0,15))
+            if mask in (0,15):
+                assert all(x == zero or j%4 == (0 if j&8 else 3)
+                           for j,x in enumerate(whole))
+                records[d,mask//15] = whole
+            joint_alarm(d, mask, whole, changed, c, s, powers, add, mul, scale, ip)
+
+    def branch(d, rev, work):
+        return [x for j,x in enumerate(records[d,rev]) if ((j>>3)&1) == work]
+    def rot(n):
+        x,y = one,zero
+        for _ in range(n):
+            x,y = minus(mul(a,x),mul(p,y)),add(mul(p,x),mul(a,y))
+        return x,y
+    def norm(z):
+        i,j,k,l = z
+        assert j == l == 0
+        return i*(i-k)-k*k
+    # Columns in the old frame. The initial letter is unknown to the
+    # reader. Access to all remaining output registers is allowed.
+    t = powers[6]
+    b = scale(2,powers[3])
+    h,k = rot(34)
+    medium = [rot(36), (scale(-1,k),h)]
+    tables = [[(c,scale(-1,mul(t,s))), (zero,mul(b,s))],
+              [(mul(b,c),zero), (mul(t,c),s)]]
+    for w in (0,1):
+        for d in (0,1):
+            mixed = ip(branch(d,0,w),branch(1-d,1,w))
+            assert mixed in (times(b,b,t,c,s),scale(-1,times(b,b,t,c,s))) and mixed != zero
+        for rev in (0,1):
+            x,y = tables[rev][w]
+            assert ip(branch(0,rev,w),branch(1,rev,w)) == zero
+            for d in (0,1):
+                vec = records[d,rev]
+                col = (scale(-1,y),x) if d else (x,y)
+                for m in (0,1):
+                    j = 16*m+8*w+(0 if w else 3)
+                    data = vec[j],vec[j+4]
+                    back = ip(data,(c,s)),ip(data,(scale(-1,s),c))
+                    assert back == tuple(mul(z,medium[rev][m]) for z in col)
+            weight = add(mul(x,x),mul(y,y))
+            assert ip(branch(0,rev,w),branch(0,rev,w)) == weight != zero
+            if rev != w:
+                # A single old-basis question, possibly with the labels exchanged.
+                assert (x == zero) == bool(w) and (y == zero) != bool(w)
+                continue
+            # A normalized perfect binary effect would invert this integer.
+            assert norm(weight) == ((-31,289),(-16511,5249))[u-1][w]
+            if u == w == 1:
+                assert weight == scale(17,powers[12]) and mul(x,x) == powers[24]
+
+
+def joint_alarm(d, mask, state, part, c, s, powers, add, mul, scale, ip):
+    # §98. Both complaints are orthogonal events on the SAME
+    # output. The transported question is used only on tapes 00.
+    from fractions import Fraction
+    def ge(x,y):
+        i,j,k,l = add(x,scale(-1,y))
+        assert j == l == 0
+        if k == 0:
+            return i >= 0
+        q = Fraction(-i,k)
+        return (q < 0 or q*q+q < 1) == (k > 0)
+    def square(x):
+        return mul(x,x)
+    def powp(k):
+        return powers[2*k]
+    p = powp(1)
+    test = (scale(-1,s),c) if d else (c,s)
+    off = [x for j,x in enumerate(state) if j%4 in (1,2)]
+    both = [ip((state[j],state[j+4]),test) for j in range(0,32,8)]
+    alarm = add(ip(off,off),ip(both,both))
+    e = [(mask >> i)&1 for i in BITS]
+    def imbalance(i,j):
+        return add(scale(e[i]-e[0],p),scale(e[3]-e[j],powp(2)))
+    z = mul(powp(3),add(square(imbalance(1,2)),square(imbalance(2,1))))
+    mass = ip(part,part)
+    assert ge(mass,z)
+    assert ip(off,off) == scale(2,mul(powp(6),z))
+    assert ip(both,both) == mul(mul(powp(6),square(c)),add(mass,scale(-1,z)))
+    assert (alarm == (0,0,0,0)) == (mask == 0)
+    if mask not in (0,15):
+        assert ge(z,scale(2,powp(9))) and ge(mass,powp(4))
+    if mask:
+        assert ge(alarm,powp(12))
+        assert (alarm == powp(12)) == (mask == 15 and c == powp(3))
+        contribution = mul(powp(d+1),alarm)
+        floor = mul(powp(8),powp(8))
+        minimum = mul(powp(2),powp(12))
+        assert ge(contribution,minimum) and not ge(scale(2,floor),minimum)
+        assert (contribution == minimum) == (d == 1 and mask == 15 and c == powp(3))
 
 
 if __name__ == "__main__":
@@ -3323,6 +4141,18 @@ if __name__ == "__main__":
     print("Old event vs fresh completion: same 3p^4, positive false yes on old no")
     print("One final medium bit: 2 P78 < p^7 detects the original orientation on all 76-tick words")
     print("Exact G X CX: the reversed orientation would implement a deterministic relative minus")
+    print("Old medium bit: common reader error d*p^6/8, tagged readers can agree on every old bit")
+    print("G12: old bit in two codes detects raw gain at different degrees, but not a unitary reversal")
+    print("Book I: both recorded answers unchanged, score rises by p^8/2 (source) or p^4/16 (uniform)")
+    print("Natural order: one old mean after a forward check from tick two, exact margin p^22/2")
+    print("Repeated tested tick: coherent identity, 8 layers, 512 edges, gross 1760, feedback changes twice")
+    print("One calibrated comparison: old disagreement 2p^4, least increase p^15*(2p^2+p^9) at BBB")
+    print("Same current tariff: BA vs BB error at least 4p^9 times squared tag overlap on a reversal")
+    print("Same-time orders: 880 each or 1120 expanded, identical heat, exact error p^6 on a reversed block")
+    print("Visible selector: exact verdict forces at least 16p^12 old-bit error per reversal without a spare tag")
+    print("One empty input: direct loss at least p^14, order gap at least 8p^18, dephased gap zero")
+    print("Old status: odd endpoints cannot certify a certain flip, both retuned work returns cost 2016 over 8 stages")
+    print("Delayed read: two kept copies, 3328 arrows, bill 10624 and identical heat over 16 ticks")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

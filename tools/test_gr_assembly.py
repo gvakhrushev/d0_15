@@ -327,6 +327,53 @@ class AssemblyTests(unittest.TestCase):
         with self.assertRaisesRegex(gr.AssemblyError, "every hypothesis"):
             self.model()
 
+    def focus(self, rows=()):
+        from test_gr_firewall import theorem
+        path = self.root / gr.gr_firewall.ARGUMENT
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(theorem(rows, "> Original premise\nProposed argument"), encoding="utf-8")
+        with patch.object(gr.gr_firewall, "TASK", TASK):
+            return gr.firewall_focus(self.model())
+
+    def test_empty_proof_list_keeps_live_physical_assumptions(self):
+        self.add_result(hypotheses={"h1": "Early access"})
+        app = self.add_app(bindings={"h1": {"assumption": "Early access"}})
+        for state in ("proposed", "accepted"):
+            if state == "accepted":
+                self.sign(app)
+            view = self.focus()
+            self.assertIsNone(view["first_unresolved"])
+            self.assertEqual(view["remaining"], [])
+            self.assertFalse(view["scientific_promotion"])
+            self.assertFalse(view["assembly"]["discharged"])
+            self.assertEqual(view["assembly"]["applications"], [
+                {"id": "app", "review": state, "retained_assumptions": ["Early access"]}])
+            self.assertIn("retained assumptions", view["next_check"])
+
+    def test_focus_with_no_owner_does_not_invent_an_application(self):
+        with patch.dict(self.contract, task_bindings={}):
+            view = self.focus()
+        self.assertNotIn("assembly", view)
+        self.assertIn("task binding", view["next_check"])
+        self.assertFalse(view["scientific_promotion"])
+
+    def test_focus_respects_order_and_separates_review_from_discharge(self):
+        self.add_result()
+        app = self.add_app()
+        view = self.focus(["First", "Second"])
+        self.assertEqual(view["first_unresolved"], "- First")
+        self.assertIn("first listed premise", view["next_check"])
+        self.assertIn("quoted premises", self.focus()["next_check"])
+        app["review"]["state"] = "rejected"
+        self.assertEqual(self.focus()["assembly"]["applications"], [])
+        app["review"]["state"] = "proposed"
+        self.sign(app)
+        view = self.focus()
+        self.assertTrue(view["assembly"]["discharged"])
+        self.assertEqual(view["assembly"]["application"], "app")
+        self.assertIn("positive_gr", view["next_check"])
+        self.assertFalse(view["scientific_promotion"])
+
     def test_retained_assumption_prevents_closure_even_after_review(self):
         self.add_result(hypotheses={"h1": "Admission remains open"})
         app = self.add_app(bindings={"h1": {"assumption": "Admission remains open"}})
@@ -1199,6 +1246,9 @@ class AssemblyTests(unittest.TestCase):
         context = gr.context(self.model(), TASK)
         self.assertIn("Check intake: python3 tools/gr_assembly.py template", context)
         self.assertNotIn("Check intake: python tools/", context)
+        self.assertIn(gr.GR_GUIDE, context)
+        self.assertIn("python3 -B tools/gr_assembly.py firewall", context)
+        self.assertEqual(gr.context(self.model(), "unrelated"), "")
 
     def test_query_commands_leave_all_source_bytes_unchanged(self):
         self.save()

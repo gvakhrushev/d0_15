@@ -11,12 +11,17 @@ For the shared D0 → GR results, start with the [current evidence index](02_REG
 
 **D0 → GR on #334.** Start with `python3 -B tools/gr_assembly.py firewall`
 and [the full argument](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
-Take the first unresolved physical premise. Work forward from the books and
-M1 on the actual retained record. Try to falsify necessity with the same
+Use the [two physical questions and stop rule](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map).
+Take the first listed premise. If `remaining` is empty, read `assembly.discharged`,
+the applications' retained assumptions and `next_check`. Check the current
+research head against the pinned evidence before treating a gap as new.
+In the existing brief or PR, name the changed input and which outcome would
+alter the full response or the law of motion. If neither outcome changes the
+parent argument, stop that calculation. Work forward from the books and M1
+on the actual retained record. Try to falsify necessity with the same
 preparation and allowed operations. Carry the result through the existing
 calculation of the full price, all independent equations and both limits
-before refining any component. Stop a calculation that cannot change this
-argument. A new example, rank table, extra local theorem or repeated check
+before refining any component. A new example, rank table, extra local theorem or repeated check
 does not justify a research checkpoint.
 
 Edit the same proof and replay. For a substitution, move the exact first
