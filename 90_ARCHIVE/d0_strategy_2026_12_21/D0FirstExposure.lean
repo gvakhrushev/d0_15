@@ -97,6 +97,135 @@ theorem all_after_first {T X : Type*} [Fintype T] [Fintype X]
   exact ⟨fun x => (h none x).1, fun t x =>
     ⟨(h (some (t,true)) x).1, (h (some (t,true)) x).2, (h (some (t,false)) x).2⟩⟩
 
+/-- One simultaneous, open delivery. z is the sum of the gross code
+weights at a stage, a is the actual excess factor of its A leaf.
+Only ONE product budget is used. In particular z t ≤ a t is not assumed
+on any prescribed stage, and no norm on hidden columns is assumed. -/
+theorem one_full_delivery {T X : Type*} [Fintype T] [Fintype X]
+    (μ : X → ℝ) (r s u : T → X → ℝ) (a z : T → ℝ) (A : X)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (gross : ∀ t x, 0 < r t x) (paid : ∀ t, 0 < a t)
+    (mass : ∀ t, ∑ x, r t x = z t)
+    (leaf : ∀ t, r t A = a t * μ A)
+    (start : ∀ t x, μ x ≤ s t x) (finish : ∀ t x, μ x ≤ u t x)
+    (last : ∀ x, (∏ t, (r t x / a t) ^ 2 / (s t x * u t x)) = 1)
+    (budget : (∏ t, z t) ≤ ∏ t, a t) :
+    ∀ t x, r t x = a t * μ x ∧ s t x = μ x ∧ u t x = μ x := by
+  have pos : ∀ t, 0 < z t := by
+    intro t
+    rw [← mass]
+    exact Finset.sum_pos (fun i _ => gross t i) ⟨A, Finset.mem_univ _⟩
+  let b := ∏ t, z t / a t
+  have bp : 0 < b := Finset.prod_pos fun t _ => div_pos (pos t) (paid t)
+  have bound : b ≤ 1 := by
+    unfold b
+    rw [Finset.prod_div_distrib]
+    exact (div_le_one (Finset.prod_pos fun t _ => paid t)).mpr budget
+  let R t x := r t x / z t
+  let B t x := (R t x)^2 / (s t x * u t x)
+  have hB : ∀ x, b^2 * (∏ t, B t x) = 1 := by
+    intro x
+    unfold b
+    rw [← Finset.prod_pow, ← Finset.prod_mul_distrib, ← last x]
+    apply Finset.prod_congr rfl
+    intro t _
+    unfold B R
+    have hz := (pos t).ne'
+    rw [← mul_div_assoc, ← mul_pow, mul_comm (z t / a t), div_mul_div_cancel₀ hz]
+  have data := all_after_first μ (fun x => μ x*b^2) R s u B positive total
+    (fun x => mul_pos (positive x) (sq_pos_of_pos bp))
+    (by rw [← Finset.sum_mul, total, one_mul]; nlinarith)
+    (fun t x => div_pos (gross t x) (pos t))
+    (by
+      intro t
+      unfold R
+      rw [← Finset.sum_div, mass, div_self (pos t).ne'])
+    start finish (fun _ _ => rfl)
+    (by intro x; rw [mul_assoc, hB, mul_one])
+  have forced (t : T) (x : X) : r t x = μ x * z t :=
+    (div_eq_iff (pos t).ne').mp (data.2 t x).1
+  intro t x
+  have ht : z t = a t := by
+    apply mul_left_cancel₀ (positive A).ne'
+    rw [← forced, leaf, mul_comm]
+  exact ⟨by rw [forced, ht, mul_comm], (data.2 t x).2⟩
+
+#print axioms one_full_delivery
+
+/-- For one accurate full receipt, v is the actual first power divided
+by the final power, spread over descendants in the original proportions.
+Its sum can never be less than one. Equality detects both the first
+distribution and every later gross charge and credit, including delays. -/
+theorem exposure_excess {T X : Type*} [Fintype T] [Fintype X]
+    (μ v : X → ℝ) (r s u power : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (first : ∀ x, 0 < v x)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (start : ∀ t x, μ x ≤ s t x) (finish : ∀ t x, μ x ≤ u t x)
+    (joint : ∀ t x, power t x = r t x ^ 2 / (s t x * u t x))
+    (last : ∀ x, v x * (∏ t, power t x) = μ x) :
+    1 ≤ ∑ x, v x ∧
+    ((∑ x, v x) = 1 ↔
+      (∀ x, v x = μ x) ∧ ∀ t x, r t x = μ x ∧ s t x = μ x ∧ u t x = μ x) := by
+  have forced := fun (h : ∑ x, v x ≤ 1) =>
+    all_after_first μ v r s u power positive total first h gross prefixCode
+      start finish joint last
+  have sum_eq (h : ∀ x, v x = μ x) : (∑ x, v x) = 1 := by
+    rw [funext h, total]
+  constructor
+  · by_contra! lt
+    exact lt.ne (sum_eq (forced lt.le).1)
+  · exact ⟨fun h => forced h.le, fun h => sum_eq h.1⟩
+
+#print axioms exposure_excess
+
+
+/-- A single bit, late rather than prompt, bounds the combined early
+power. The A subtree cannot gain at a later step, by its own gross code.
+The first BB need only be no heavier than p times the first BA.
+No operator contraction is used. -/
+theorem first_delay_bound {p Z a b h : ℝ}
+    (hp : 0 < p) (gold : p+p^2 = 1)
+    (A : p*Z ≤ a)
+    (late : p^4 * (a+b+p^4*Z) ≤ p^4*Z)
+    (child : h ≤ p*b) :
+    a+b+h ≤ Z := by
+  have pt : p+p^3+p^4 = 1 := by linear_combination (p^2+1)*gold
+  have both : a+b+p^4*Z ≤ Z := le_of_mul_le_mul_left late (by positivity)
+  have short : b ≤ p^3*Z := by linarith [congrArg (· * Z) pt]
+  have long : h ≤ p^4*Z := by
+    exact child.trans (by simpa [← mul_assoc, ← pow_succ'] using
+      mul_le_mul_of_nonneg_left short hp.le)
+  linarith
+
+/-- The one-time full output and the late bit are on the same word.
+The first row is the old received mass in units of Z, including BB.
+Without a hidden-column norm bound they already force every later row. -/
+theorem from_first_delay {T X : Type*} [Fintype T] [Fintype X]
+    (μ v : X → ℝ) (r s u power : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (first : ∀ x, 0 < v x)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (start : ∀ t x, μ x ≤ s t x) (finish : ∀ t x, μ x ≤ u t x)
+    (joint : ∀ t x, power t x = r t x ^ 2 / (s t x * u t x))
+    (last : ∀ x, v x * (∏ t, power t x) = μ x)
+    {p Z a b h : ℝ} (hp : 0 < p) (gold : p+p^2 = 1) (hz : 0 < Z)
+    (ledger : (∑ x, v x) * Z = a+b+h)
+    (A : p*Z ≤ a)
+    (late : p^4 * (a+b+p^4*Z) ≤ p^4*Z)
+    (child : h ≤ p*b) :
+    (∀ x, v x = μ x) ∧ ∀ t x, r t x = μ x ∧ s t x = μ x ∧ u t x = μ x := by
+  have bill : ∑ x, v x ≤ 1 := by
+    apply le_of_mul_le_mul_right _ hz
+    rw [ledger, one_mul]
+    exact first_delay_bound hp gold A late child
+  have result := exposure_excess μ v r s u power positive total first gross prefixCode
+    start finish joint last
+  exact result.2.mp (le_antisymm bill result.1)
+
+#print axioms first_delay_bound
+#print axioms from_first_delay
+
 #print axioms unique_forward
 #print axioms nested
 #print axioms total_bound

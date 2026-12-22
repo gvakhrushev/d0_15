@@ -825,6 +825,62 @@ theorem paid_subtree {I : Type*} [Fintype I] (mass normSq : I → ℝ)
       (Finset.mem_univ i)).trans zero.le
   exact le_antisymm (contract i) (sub_nonpos.mp (nonpos_of_mul_nonpos_right bound (pos i)))
 
+/-- Coefficients of ALL delayed returns agree, even on coherent inputs in P.
+The intertwiner can change the metric on Q. It need not be a unitary. -/
+theorem identical_returns {R : Type*} [Monoid R] (P Q S T D : R)
+    (flow : S * D = D * T) (active : D * P = P) (read : P * D = P)
+    (waits : Q * D = D * Q) (n : ℕ) :
+    P * S * (Q * S)^n * P = P * T * (Q * T)^n * P := by
+  have move : (Q * S)^n * D = D * (Q * T)^n := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      calc
+        (Q * S)^(n+1) * D = Q * S * ((Q * S)^n * D) := by rw [pow_succ', mul_assoc]
+        _ = Q * S * (D * (Q * T)^n) := by rw [ih]
+        _ = D * (Q * T)^(n+1) := by
+          rw [← mul_assoc, mul_assoc Q S D, flow, ← mul_assoc Q D T,
+            waits, mul_assoc D Q T, mul_assoc D, ← pow_succ']
+  calc
+    _ = P * S * (Q * S)^n * (D * P) := by rw [active]
+    _ = P * S * ((Q * S)^n * D) * P := by simp only [mul_assoc]
+    _ = P * S * (D * (Q * T)^n) * P := by rw [move]
+    _ = _ := by rw [← mul_assoc, mul_assoc P S D, flow, ← mul_assoc P D T, read]
+
+/-- A parent label and its immediate answer are checked at the same time.
+The two equations after transfer include both success and delay. -/
+theorem active_delay_price (p m A x g hit miss r : ℝ)
+    (hp : 0 < p) (hx : 0 < x) (before : p*x = m*A)
+    (parent : p*(x*(hit+miss)) = m*(A*g))
+    (received : p*(x*hit) = m*(A*g)*r) :
+    miss = g*(1-r) := by
+  apply mul_left_cancel₀ (mul_pos hp hx).ne'
+  linear_combination parent - received - g*(1-r)*before
+
+/-- The collision term must also balance, since equal lists are active. -/
+theorem hidden_masses (p h : ℝ) (gold : p+p^2=1) :
+    (p^5+p^8) - h*(p^10+p^16) =
+    p^2 * ((2*p^5+2*p^6) - h*(2*p^10+2*p^12)) := by
+  linear_combination (-p^6-p^5-h*(p^14-p^13-p^11-p^10))*gold
+
+/-- Weighted separation of the two connection sectors. The variables
+a,b,c are the pairings on each connection and their cross pairing. -/
+theorem split_weighted_connection (a b c r s : ℝ) (norm : r+s=2) :
+    (r*a+s*b)/2 = (r^2*a+2*r*s*c+s^2*b)/4 + r*s*(a-2*c+b)/4 := by
+  linear_combination -(r*a+s*b)/4*norm
+
+/-- A solution of the equal-weight problem with two nonzero time slopes
+is rejected at the same retained field values unless the weights agree. -/
+theorem retained_line_iff (r s : ℝ) (norm : r+s=2) :
+    (1/3 : ℝ) = 3/2*(r*(32/225)+s*(18/225)) ↔ r=s := by
+  constructor <;> intro h <;> linarith
+
+#print axioms identical_returns
+#print axioms active_delay_price
+#print axioms hidden_masses
+#print axioms split_weighted_connection
+#print axioms retained_line_iff
+
 #print axioms two_calls
 #print axioms paid_subtree
 #print axioms paid_matter_square
