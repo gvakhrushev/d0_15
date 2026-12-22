@@ -507,31 +507,25 @@ result on its own interface when it does not yet transport to
 ## Current scientific gate
 
 The proposed application `two-verdicts-to-constitutive` uses the
-[single record in §7.7](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
-on [#334](https://github.com/gvakhrushev/d0_15/commit/a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd).
-Its scope is a local family with two scalar readings. It takes
-[Book 03 stationarity](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action)
-as the physical law. The comparison requires the earlier verdict to remain
-checkable after losing one signature. For this claim the crucial question is
-whether the actual record and its connections give the parties exactly the
-stated rights of access. Start with identical lists and an input for
-which the old answer changes. The lists then differ at the turnaround.
-Verify a timely delivery before using the inverse. A full release there
-changes the number of adjacent joint contacts in the price. Separately,
-justify the absolute payment of A before using feedback identities that
-require unitarity. Both issues are retained in the proposed application.
+[first reading in §7.7ж.5](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
+on [#334](https://github.com/gvakhrushev/d0_15/commit/0322296df75c39b3622667044f9c62dcd2494076).
+The [review of the affine case](reviews/sharp-receipts-do-not-select-fields.md)
+rules out one argument. A continuous path through exact names can leave
+a response of 3/16. Compare both actual changes of order on each input.
+The application concerns a regular local family with two scalar readings.
 
 | Try to falsify | What must stay fixed | Where it changes the conclusion |
 |---|---|---|
-| The count K* of timely joint answers | The two occupied lists, old verdict, questions, available bit, contact and deadlines | Ск18–26 determine the field-dependent part of the determinant |
-| Absolute payment | All first outcomes, including the completed A and every delayed or failed B, on the same clocks | Ск27–34 use the prefix bound and common delivery before normalization |
-| Physical lift and recovery | The same changes of signed readings, all 74 rows, collar and retained earlier issues | Ск35–43 require a nonvanishing gain and bounded right lift in the declared norm |
+| First reading | Send either last letter after fixing the input bit. The receiver must tell if a mark rose by one before the return, with just the output bit. | Only at the last mark is the answer known without the bit. This gives the bound in Ск43ч. Rewriting the input or disclosing the letter in time invalidates the inference. |
+| Full payment | Include completed A, every delayed or failed B and the settings on the same clocks. Read the bit at the turnaround before the inverse acts. | Ск33б gives 2l−4 adjacent contacts. The gain needs l>2. Test the unitary premise before using it or control the actual contraction in Ск80–86. |
+| Physical lift and recovery | Every independent input on every current copy, the collar and earlier releases | After dividing by the actual gain and signed step, the bound vanishes for T=n¹²√n, M=n⁶. Use all 74 rows before solving the 32 internal equations. Regular solutions in scope pass after rounding. |
 
-Run `python3 -B tools/gr_assembly.py why constitutive` for the retained premise.
+Run `python3 -B tools/gr_assembly.py firewall` for the ordered inputs and
+`python3 -B tools/gr_assembly.py why constitutive` for the proposed application.
 The full digest is available with `python3 -B tools/gr_assembly.py application-digest two-verdicts-to-constitutive`.
-Neither a replay nor an empty list of ordered assumptions constitutes acceptance.
-The exact Brinkmann case, the full exterior matter sector and RAW-216 retain
-their own hypotheses. There is no claim of exact finite roots on each mesh.
+The replay checks the implication. Independent acceptance is pending. The
+exact Brinkmann case, the full exterior matter sector, exact finite roots
+and RAW-216 retain their separate hypotheses.
 
 For earlier approaches see the [CAR16 event identity](https://github.com/gvakhrushev/d0_15/blob/d0db8544f1573a2a7502a1c704e0515a899cc0de/02_REGISTRY/research/A4D_OBSERVER_COMPLETE_CAR16_JULIA_CHOI_STAR_DENSITY_WELD_2026_10_20.md),
 [P25 mixed-source test](https://github.com/gvakhrushev/d0_15/blob/37263957b5c3ea2477acbac8b86f4b69c87e8e02/02_REGISTRY/research/A4D_P25_NATIVE_COST_FLOOR_PSD_MIXED_PALATINI_VACUUM_NO_GO_2026_10_20.md) and [fixedRIGHT preparation](https://github.com/gvakhrushev/d0_15/blob/4873b3c245a91bd8c9cb25bceeb82662e9f62944/02_REGISTRY/research/A4D_EXACT_CURVED_NATIVE_DIRAC_FIXED_RIGHT_PREPARATION_AND_SOURCE_2026_10_20.md).

@@ -17,8 +17,8 @@ For the short working composition and next scientific questions, use [SYNTHESIS.
 ## Proposals awaiting independent review
 
 - `constitutive` · [two-verdicts-to-constitutive](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения) · `python3 tools/gr_assembly.py why constitutive`
-  - Обосновать на одной записи права ранней проверки и доставку до обратного хода. При A=B и изменении бита после l шагов списки не совпадают. Проверить действительный стык и ненулевое усиление по числу соседних совместных проверок.
-  - Установить абсолютную оплату завершённой ветви A на тех же часах до применения тождества §02.0, предполагающего изометрию. Проверить (Ск28–31) на всей выдаче с отказами и задержками.
+  - Проверить применение §7.7ж.5 к одной реальной записи. Удостоверить момент фиксации входного разряда, единственный ранний выход, доступность обеих подач, старых отметок и обратного переноса. Если приёмник до ответа видит последнюю букву, ограничение может исчезнуть.
+  - Установить полную оплату на тех же часах. Для унитарного такта проверить одно из оснований (Ск29а), (Ск29б), (Ск82). Для сжатия проверить (Ск80–86) с действительными расходами. Включить все независимые настройки и реакции.
 
 ## Obligations
 
@@ -117,7 +117,7 @@ flowchart TD
     o21 --> g4
 ```
 
-The historical catalogue preserves 44 IDs. The combined index contains 37 scoped negative results.
+The historical catalogue preserves 44 IDs. The combined index contains 38 scoped negative results.
 Use `search` for their exact scope and owners. No historical result is accepted automatically.
 
 ## Agent entry

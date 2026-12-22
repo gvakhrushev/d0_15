@@ -5,8 +5,6 @@ readout to the unmodified 74-row calculation in #334.  The comparison of
 two classical old names is conditional, not a replacement of a pure input.
 """
 from fractions import Fraction
-from pathlib import Path
-import hashlib
 import math
 import sys
 
@@ -17,13 +15,7 @@ import d0_price_relations_check as exact
 
 if not __debug__:
     raise SystemExit("Run without -O")
-root = Path(__file__).resolve().parents[2]
-source = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py"
-data = source.read_bytes()
-if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != "7c141ee6de3a9291862a58d3b21a8e6425cea981":
-    raise RuntimeError("Unexpected revision of #334 check_gr_execution.py")
-sys.path.insert(0, str(source.parent))
-import check_gr_execution as c
+from clock334 import c
 
 mm, p, step = c.product, c.p, 1.e-20
 E, Z, A, P = exact.E, exact.Z, exact.A, exact.P

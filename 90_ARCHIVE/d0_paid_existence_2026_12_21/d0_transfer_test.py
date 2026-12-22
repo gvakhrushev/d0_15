@@ -1,26 +1,18 @@
 """Discussion check for D0 §7, with no change to the repository.
 
-Run from a d0_15 checkout of 272e1f98bd60535fbf66b3cd06dc951111e3432e
+Run from d0_15 with the frozen a1242e63 clock
 with Python, NumPy, SciPy and mpmath. This is a diagnostic on the calibrated
 18-stage model. Add --fields to check the 74 rows on all three meshes.
 This is not an implementation of an extra physical experiment.
 The dotted variables are derivatives with respect to a real parameter.
 """
-from pathlib import Path
-import hashlib
 import math
 import sys
 
 import numpy as np
 from scipy.linalg import block_diag
 
-script = Path("02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/"
-              "2026-12-18/check_gr_execution.py").resolve()
-data = script.read_bytes()
-if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != "7c141ee6de3a9291862a58d3b21a8e6425cea981":
-    raise RuntimeError("Unexpected version of check_gr_execution.py")
-sys.path.insert(0, str(script.parent))
-import check_gr_execution as c
+from clock334 import c
 
 p, L, theta, beta = c.p, c.PERIOD, c.ALPHA, c.BETA
 q = c.anchor
