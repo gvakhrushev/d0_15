@@ -19,9 +19,7 @@ For the short working composition and next scientific questions, use [SYNTHESIS.
 
 ## Proposals awaiting independent review
 
-- `constitutive` · [two-verdicts-to-constitutive](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) · `python3 tools/gr_assembly.py why constitutive`
-  - §7.7с.5. Установить на одном исполнении право на обе подачи и обмены W при полярности, заданной до последней буквы, а также обязанность сверить прежнюю букву без c либо продолжить старое измерение на VJg. Проверить все занятые входы и отказы. Обращение всей записи или сверка только на Jg пропускают ошибку.
-  - §§7.7г, 7.7с.4–5. Вывести оплату и сжатие с тем же R на обоих концах всех независимых проб. Для двух добавочных подтверждений проверить, какие старые буквы доступны при начислении, включая переданные заранее сведения. Учесть первую плату и все реакции. Даже одинаковые завершённые передачи и усиление не определяют источник.
+- `constitutive` · [two-verdicts-to-constitutive](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) · `python3 tools/gr_assembly.py why constitutive`
 
 ## Obligations
 
