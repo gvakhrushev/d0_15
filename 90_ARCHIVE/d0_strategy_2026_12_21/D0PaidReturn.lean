@@ -1,7 +1,7 @@
+import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-!
-A boundary for the second line, §§60–78. This file uses the existing verification
+/-! A boundary for the second line, §§60–79. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -734,6 +734,118 @@ theorem full_cut {ι : Type} (d w : ι → ℝ) (s : ℝ)
   have e : (d j - d k)*(d j + d k) = 0 := by nlinarith [h j, h k]
   exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_right (add_pos (pos j) (pos k)).ne')
 
+/-- Both values of every Laurent monomial use the same two integers. -/
+private theorem conjugate_coeffs {q : ℝ} (hq : 0 < q) (unit : q + q⁻¹ = 3) (m : ℤ) :
+    ∃ a b : ℤ, q^m = a + b*q ∧ (q⁻¹)^m = a + b*q⁻¹ := by
+  have prod : q*q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
+  have qa : q^2 = 3*q-1 := by nlinarith
+  have qb : (q⁻¹)^2 = 3*q⁻¹-1 := by nlinarith
+  induction m using Int.induction_on with
+  | zero => exact ⟨1, 0, by simp⟩
+  | succ n ih =>
+    obtain ⟨a,b,ha,hb⟩ := ih
+    refine ⟨-b, a+3*b, ?_, ?_⟩
+    · rw [zpow_add₀ hq.ne', ha, zpow_one]
+      push_cast
+      linear_combination b * qa
+    · rw [zpow_add₀ (inv_pos.mpr hq).ne', hb, zpow_one]
+      push_cast
+      linear_combination b * qb
+  | pred n ih =>
+    obtain ⟨a,b,ha,hb⟩ := ih
+    refine ⟨3*a+b, -a, ?_, ?_⟩
+    · rw [zpow_sub₀ hq.ne', ha, zpow_one, div_eq_mul_inv]
+      push_cast
+      linear_combination a * unit + b * prod
+    · rw [zpow_sub₀ (inv_pos.mpr hq).ne', hb, zpow_one, div_eq_mul_inv, inv_inv]
+      push_cast
+      linear_combination a * unit + b * prod
+
+/-- One exact total fixes every integer offset. No gross invoice, radius
+or bound on the number or size of positive or negative shifts. -/
+theorem exact_mass {ι : Type} [Fintype ι] {p : ℝ} (hp : 0 < p)
+    (gold : p+p^2 = 1) (m : ι → ℤ)
+    (mass : ∑ i, (p^2)^(m i) = (Fintype.card ι : ℝ)) :
+    ∀ i, m i = 0 := by
+  let q := p^2
+  have hq : 0 < q := by dsimp [q]; positivity
+  have small : q < 1 := by dsimp [q]; linarith
+  have ir : Irrational q := by
+    have root : p+1 = Real.goldenRatio := by
+      have eq : (p+1-Real.goldenRatio)*(p+Real.goldenRatio) = 0 := by
+        nlinarith [Real.goldenRatio_sq]
+      exact sub_eq_zero.mp ((mul_eq_zero.mp eq).resolve_right
+        (add_pos hp Real.goldenRatio_pos).ne')
+    rw [show q = 2 - Real.goldenRatio by dsimp [q]; linarith]
+    simpa using Real.goldenRatio_irrational.ratCast_sub 2
+  have unit : q + q⁻¹ = 3 := by
+    have inv : (p^2)⁻¹ = 1 + (1+p) := by
+      apply inv_eq_of_mul_eq_one_right
+      nlinarith [congrArg (fun x : ℝ => x*p) gold]
+    dsimp [q]
+    rw [inv]
+    linarith
+  choose a b ha hb using fun i => conjugate_coeffs hq unit (m i)
+  change ∑ i, q^(m i) = _ at mass
+  have val : ((∑ i, a i : ℤ) : ℝ) + (∑ i, b i : ℤ) * q = Fintype.card ι := by
+    simp_rw [ha] at mass
+    push_cast
+    rw [Finset.sum_mul, ← Finset.sum_add_distrib]
+    exact mass
+  have van : (∑ i, b i : ℤ) = 0 := by
+    by_contra hn
+    apply ir.ne_rational ((Fintype.card ι : ℤ) - ∑ i, a i) (∑ i, b i)
+    rw [eq_div_iff (by exact_mod_cast hn : ((∑ i, b i : ℤ) : ℝ) ≠ 0)]
+    push_cast at val ⊢
+    linarith
+  have dual : ∑ i, (q⁻¹)^(m i) = (Fintype.card ι : ℝ) := by
+    simp_rw [hb]
+    rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Int.cast_sum, ← Int.cast_sum, van]
+    rw [van] at val
+    simpa using val
+  have gap (i : ι) (_ : i ∈ Finset.univ) : 0 ≤ q^(m i) + (q⁻¹)^(m i) - 2 := by
+    rw [inv_zpow]
+    have u := zpow_pos hq (m i)
+    have v := mul_inv_cancel₀ u.ne'
+    apply nonneg_of_mul_nonneg_left _ u
+    nlinarith [sq_nonneg (q^(m i)-1)]
+  have all : ∑ i, (q^(m i) + (q⁻¹)^(m i) - 2) = 0 := by
+    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, mass, dual]
+    simp
+    ring
+  intro i
+  have eq := (Finset.sum_eq_zero_iff_of_nonneg gap).mp all i (Finset.mem_univ i)
+  rw [inv_zpow] at eq
+  have v := mul_inv_cancel₀ (zpow_pos hq (m i)).ne'
+  apply (zpow_right_strictAnti₀ hq small).injective
+  change q^(m i) = q^(0 : ℤ)
+  rw [zpow_zero]
+  have h : (q^(m i)-1)^2 = 0 := by
+    nlinarith [congrArg (fun t : ℝ => q^(m i)*t) eq]
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp h)
+
+/-- Compare the weighted amount in all transported entries against the
+identity part of the SAME clock. The measurement can have an unknown
+positive common factor. The offsets may differ on every single arrow. -/
+theorem one_comparison {ι : Type} [Fintype ι] {p a : ℝ} (hp : 0 < p)
+    (gold : p+p^2 = 1) (ha : 0 < a) (K : ℤ) (k m : ι → ℤ)
+    (obs : ι → ℝ)
+    (paid : ∀ i, obs i = a * p ^ (k i + 2*m i))
+    (reading : ∑ i, p^(K-k i) * obs i = a * p^K * (Fintype.card ι : ℝ)) :
+    ∀ i, m i = 0 := by
+  have term (i) : p^(K-k i)*obs i = a*p^K*(p^2)^(m i) := by
+    rw [paid, ← zpow_ofNat (n := 2) (a := p), ← zpow_mul]
+    calc
+      _ = a * (p^(K-k i) * p^(k i + 2*m i)) := by ring
+      _ = a * p^K * p^((2 : ℤ)*m i) := by
+        rw [← zpow_add₀ hp.ne', show K-k i+(k i+2*m i) = K+2*m i by ring,
+            zpow_add₀ hp.ne', mul_assoc]
+  simp_rw [term] at reading
+  rw [← Finset.mul_sum] at reading
+  exact exact_mass hp gold m (mul_left_cancel₀ (mul_pos ha (zpow_pos hp K)).ne' reading)
+
+#print axioms exact_mass
+#print axioms one_comparison
 #print axioms common_gain
 #print axioms full_cut
 #print axioms scene_independence

@@ -1,4 +1,4 @@
-"""Finite checks for §§29–78, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–79, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2857,8 +2857,8 @@ def scene_fractions(total, cols, add, mul, scale, one, p):
 
 
 def five_returns(traces, add, mul, scale, zero, one, p):
-    # One blank input, no intermediate measurement. After the pair the known
-    # suffix is unitary up to common factors. Read probabilities on fresh runs.
+    one_comparison(traces, add, mul, scale, zero, one, p)
+    # No intermediate measurement. Read the known suffix on fresh runs.
     from itertools import combinations, permutations
 
     def det(rows):
@@ -2935,6 +2935,63 @@ def five_returns(traces, add, mul, scale, zero, one, p):
         assert det([v[block::8] for v in starts[1:]]) != zero
 
 
+def one_comparison(traces, add, mul, scale, zero, one, p):
+    # k comes solely from changes of the two bits, not from the paid table.
+    from fractions import Fraction as Q
+    powers = {-1: add(one, p), 0: one}
+    for k in range(1, 8):
+        powers[k] = mul(powers[k-1], p)
+    assert add(powers[-1], powers[2]) == scale(2, one)  # parity is essential
+    # Reference events on the old source; no price from a transported edge.
+    def exponent(word):
+        return word.count("A")+2*word.count("B")
+    words = (("AA", "AB", "BA", "BB"), ("A", "B"))
+    for candidates in words:
+        events = [s+"A"*(4-exponent(s)) for s in candidates]
+        assert all(exponent(s) == 4 for s in events)
+        assert len(set(events)) == len(events)
+        assert not any(x != y and x.startswith(y) for x in events for y in events)
+    assert exponent("AB") == exponent("BA") == 3
+    assert sum(map(len, words)) == 6
+    gauges = {0: 1, 8: -1}
+    for mode in ("same", "swap", "alternate", "middle", "extra"):
+        mass = Counter()
+        gross = 0
+        for t, layer in enumerate(traces[:2]):
+            for (i, j), (_, c, left, right) in layer.items():
+                k = 1+((i ^ j) >> 4)
+                if t == 0:
+                    k += 1+int(bool((i ^ j) & 8))
+                word = "B" if (i ^ j) & 16 else "A"
+                if t == 0:
+                    word += "B" if (i ^ j) & 8 else "A"
+                assert word in words[t] and exponent(word) == k == 2*c-left-right
+                m = {"same": 0, "swap": 3-k if t == 0 else 0,
+                     "alternate": 1-2*t, "extra": 1,
+                     "middle": gauges.get(j, 0) if not t else -gauges.get(i, 0)}[mode]
+                assert c+m > 0
+                gross += m
+                mass[k, 2*(c+m)-left-right] += 1
+        assert sum(mass.values()) == 192
+        groups = [add(*(scale(n, powers[h]) for (l, h), n in mass.items() if l == k))
+                  for k in range(1, 5)]
+        observed = add(*(mul(powers[4-k], x) for k, x in enumerate(groups, 1)))
+        target = scale(192, powers[4])
+        assert (observed == target) == (mode == "same")
+        if mode == "swap":
+            assert gross == 0 and add(*groups) == scale(64, one)
+            assert observed == scale(224, powers[4])
+        if mode == "alternate":
+            assert observed == add(target, scale(64, powers[6]))
+        if mode == "middle":
+            assert gross == 0 and observed == add(target, scale(6, powers[4]))
+        if mode == "extra":
+            assert mul(powers[2], target) == observed
+        # Grouping ratios use a single reference; a common attenuation cancels.
+        assert scale(Q(1, 7), observed) == add(*(
+            mul(powers[4-k], scale(Q(1, 7), x)) for k, x in enumerate(groups, 1)))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2988,6 +3045,7 @@ if __name__ == "__main__":
     print("Command scale: alternating bills keep all pairs, old phase odds change by p^4, total mass rises by half")
     print("G12 temporal share: 4789/56628 vs 23945/231301; scene independence detects phase gains only")
     print("One blank, five laps: all signs tied by the paid suffix; cut 1 of lap 4 covers all 32 addresses")
+    print("One comparison on 192 arrows: target 3p^4; alternating, middle, swapped and uniform charges detected")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
