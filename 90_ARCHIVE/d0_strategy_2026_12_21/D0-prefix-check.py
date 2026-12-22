@@ -1,4 +1,4 @@
-"""Finite checks for §§29–95, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–96, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2543,7 +2543,6 @@ def glued_start(first, second):
 
 
 def source_increments(owner, coef, ring):
-    # Read only paid_step in the unchanged #334 literal_clock.
     import math
     import sys
     layers = []
@@ -2572,13 +2571,14 @@ def source_increments(owner, coef, ring):
         sys.setprofile(previous)
     alternating_price(layers, coef)
     add, mul, scale, zero, one, _, p = ring
-    for trial in (layers[:36], layers[36:]):
+    for u, trial in enumerate((layers[:36], layers[36:]),1):
         assert sum(len(t) for t in trial) == 3072
         assert sum(bill for t in trial for _, bill, _, _ in t.values()) == 11136
         four_bills(trial, [0]*36)
         next_zero(trial, [0]*36, add, mul, scale, zero, one, p)
         later_actual(trial, *ring)
-    print("Both #334 clocks: first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
+        same_letter(trial, u, *ring)
+    print("Both #334 clocks: old-letter test on either tape; first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
 
 
 def return_paths(traces, add, mul, scale, zero, one, p):
@@ -3911,6 +3911,74 @@ def later_actual(traces, add, mul, scale, zero, one, a, p):
         support = set(traces[tick])
         assert support == {(i, (i ^ (bit if i & 8 else 0)) ^ z)
                            for i in range(32) for z in (0,16)}
+
+
+def same_letter(traces, u, add, mul, scale, zero, one, a, p):
+    # §96. Original 36 commands. No intermediate measurement. Only
+    # the paid exponents of the FIRST layer can be reversed.
+    def minus(x,y):
+        return add(x, scale(-1,y))
+    def times(*factors):
+        x = one
+        for y in factors:
+            x = mul(x,y)
+        return x
+    def turn(j, reversed_first):
+        vec = [one if i == j else zero for i in range(32)]
+        for t,layer in enumerate(traces):
+            nxt = [zero]*32
+            mask = 31 if len(layer) == 128 else 16
+            for (i,r),(k,bill,left,right) in layer.items():
+                if vec[i] == zero:
+                    continue
+                if not t and reversed_first:
+                    assert (i&7) == (j&7)
+                    bill += 3-k
+                h = 2*bill-left-right
+                assert h == (6-k if not t and reversed_first else k)
+                sign = (-1)**bin(i & (i^r) & mask).count("1")
+                nxt[r] = add(nxt[r], scale(sign, mul(powers[h], vec[i])))
+            vec = nxt
+        return vec
+    def ip(x,y):
+        assert len(x) == len(y)
+        return add(*(mul(t,b) for t,b in zip(x,y)))
+    def sumcols(vecs, weights):
+        return [ip(x,weights) for x in zip(*vecs)]
+    powers = [one]
+    for _ in range(24):
+        powers.append(mul(a,powers[-1]))
+    assert len(traces) == 36 and u in (1,2)
+    c,s = one,zero
+    for _ in range(2*u):
+        c,s = minus(mul(a,c),mul(p,s)),add(mul(p,c),mul(a,s))
+    assert c == (powers[6] if u == 1 else minus(scale(2,powers[12]),one))
+    gap = times(powers[12],c,c)
+    assert gap != zero
+    blank = [p,powers[3],powers[3],powers[4]]
+    for d in (0,1):
+        cols = [turn(4*d+r, False) for r in BITS]
+        diff = [[minus(x,y) for x,y in zip(turn(4*d+r,True),cols[r])] for r in BITS]
+        start = sumcols(cols,blank)
+        assert ip(start,start) == one
+        for bit in (1,2):
+            # Read zero on one physical tape, ignore the medium,
+            # work port and the second tape. The old letter is tested
+            # in its actual transported basis K|d>, K=G^(2u).
+            def same(vec):
+                test = (scale(-1,s),c) if d else (c,s)
+                return [ip((vec[j],vec[j+4]),test)
+                        for j in range(32) if not (j & (4|bit))]
+            assert all(x == zero for x in same(start))
+            delta = [same(col) for col in diff]
+            # Orthogonal errors of equal norm prove the formula for
+            # EVERY subset, including coherent sums on fresh tapes.
+            for i,j in product(BITS,repeat=2):
+                assert ip(delta[i],delta[j]) == (gap if i == j else zero)
+            # Just reading the untransported bit gives false alarms
+            # even at the unmodified price.
+            bad = [x for j,x in enumerate(start) if (j&4) == 4*d and not (j&bit)]
+            assert ip(bad,bad) == times(scale(4,powers[6]),s,s,s,s) != zero
 
 
 if __name__ == "__main__":

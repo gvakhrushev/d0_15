@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82, §§85–86 and §§88–95. This file uses the existing verification
+/-! Results on the second line, §§60–82, §§85–86 and §§88–96. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1442,5 +1442,58 @@ theorem first_A_tail {p : ℝ} (gold : p+p^2 = 1) (n : ℕ) :
 #print axioms finite_receipt_bound
 #print axioms later_odd_receipt
 #print axioms first_A_tail
+
+/-- A common old end of the two orders needs no relative phase
+calibration between different tariffs. The two return amplitudes
+are the same diagonal entry before the reversal of the old frame. -/
+theorem old_order_diagonal {ι : Type} [Fintype ι] (K : ι → ι → ℝ) (x : ι → ℝ) :
+    (∑ i, ∑ j, x i * K i j * x j) = ∑ i, ∑ j, x i * K j i * x j := by
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+/-- At a common old letter the two port amplitudes are (1,0) or
+(2ap,p³), up to the common diagonal entry. The same two numbers
+are the medium components with the original price. -/
+theorem two_return_ports {a p : ℝ} (gold : p+p^2 = 1) (root : a^2 = p) :
+    a*a+p*p = 1 ∧ a*p-p*a = 0 ∧ a*p+p*a = 2*a*p ∧
+    a*a-p*p = p^3 ∧ (2*a*p)^2 + (p^3)^2 = 1 := by
+  have gap : a*a-p*p = p^3 := by
+    linear_combination root - p*gold
+  have total : a*a+p*p = 1 := by nlinarith
+  refine ⟨total, by ring, by ring, gap, ?_⟩
+  rw [← gap]
+  linear_combination (a*a+p*p+1)*total
+
+/-- The two ports write opposite bits. For the changed part (x,y)
+on the chosen tape the two readings are complementary projections.
+The unchanged blank drops out. Other registers can be arbitrary. -/
+theorem one_tape_error {a p : ℝ} (gold : p+p^2 = 1) (root : a^2 = p)
+    (c x y r : ℝ) :
+    (c*(-p*(a*r-x)+a*(p*r-y))*p^3)^2 +
+      (c*(a*x+p*y)*p^3)^2 = p^6*c^2*(x^2+y^2) := by
+  have unit : a^2+p^2=1 := by linarith
+  linear_combination p^6*c^2*(x^2+y^2)*unit
+
+/-- Aggregate incoherently over the retained old letters and the
+unread levels. No assumption on the colour at any issue time. -/
+theorem one_tape_zero {ι : Type} [Fintype ι] {a p c : ℝ}
+    (hp : 0 < p) (hc : c ≠ 0) (gold : p+p^2 = 1) (root : a^2 = p)
+    (x y r : ι → ℝ)
+    (noFalse : (∑ i, ((c*(-p*(a*r i-x i)+a*(p*r i-y i))*p^3)^2 +
+      (c*(a*x i+p*y i)*p^3)^2)) = 0) :
+    ∀ i, x i = 0 ∧ y i = 0 := by
+  simp_rw [one_tape_error gold root] at noFalse
+  rw [← Finset.mul_sum] at noFalse
+  have h := (mul_eq_zero.mp noFalse).resolve_left (by positivity)
+  intro i
+  have le := Finset.single_le_sum
+    (f := fun j => x j ^ 2 + y j ^ 2) (fun _ _ => by positivity) (Finset.mem_univ i)
+  rw [h] at le
+  constructor <;> nlinarith [sq_nonneg (x i), sq_nonneg (y i)]
+
+#print axioms old_order_diagonal
+#print axioms two_return_ports
+#print axioms one_tape_error
+#print axioms one_tape_zero
 
 end D0PaidReturn
