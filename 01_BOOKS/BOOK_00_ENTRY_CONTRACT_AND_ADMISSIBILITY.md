@@ -16,7 +16,7 @@ excludes a compulsory outside list of answers. [Vocabulary](../02_REGISTRY/VOCAB
 | What does the verification contract imply? | [The protocol and its counterexamples](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) |
 | What makes a solution unique? | [Proof by contradiction](#method-forcing-by-contradiction-not-enumeration) and §00.8 |
 | Where does a physical model enter? | [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) builds one support. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) assigns dynamics. |
-| What needs checking for gravity? | Can a second observer [recover an earlier letter](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) while the same execution preserves the [weight of accepted requests](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) under all the required variations? |
+| What needs checking for gravity? | [Which measurement fixes the last constant?](#0018-a-worked-test-of-the-gravity-claim) Can a second observer [recover an earlier letter](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) while the same execution preserves the [weight of accepted requests](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) under all the required variations? |
 
 ## 00.16 Active entry contract
 
@@ -333,7 +333,7 @@ A continuous map need not be an available physical operation. The model restrict
 
 Require finite factorization, φ self-return, quadratic response, a single scale section, stationarity, an archive/active split and a way to test the prediction. To obtain a subfunctor, check stability under the specified changes of test space.
 
-These are restrictions of the model. A claim of physical necessity requires a separate argument for each restriction. In particular, [a decision by a deadline](#a-decision-by-a-deadline) requires a strategy that the holder can execute with the information already available.
+These are restrictions of the model. A claim of physical necessity requires a separate argument for each restriction.
 
 ## 00.4a D0 vacuum as condensed φ-quasicrystalline tiling hull
 
@@ -789,23 +789,18 @@ $$
 
 This identity quantifies leakage into the complement. A recorded event needs a readable trace, and a later test may require additional memory. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) develops the finite representation. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) considers what survives repeated steps.
 
-### A decision by a deadline
+## 00.18 A worked test of the gravity claim
 
-For a fixed holder i, deadline t and preparation h, let $L_{i,t}(o\mid h,\pi)$ be the law of the transcript available under an allowed strategy $\pi$. A strategy can select its next input using previous answers. Include a refusal or a missing operation only when the holder can detect it at that stage. Keep the address, permission, clock and source of the input with the transcript.
+Suppose a proposed history passes every comparison of mixed fluxes, every local scale test and the relative scalar equation. Is that enough to derive gravity with the two specified scalar fields? **No.** There is a smooth expanding history with exactly those properties. At unit time its energy error is $15/16$. Its two scalar errors are both $-5/8$.
 
-There are three distinct comparisons.
+There is a precise repair on smooth connected regions, once the independent link and internal equations hold. The [calculation in Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) leaves one constant. One absolute energy comparison fixes it. This example shows why the allowed operations have to be specified before concluding that a solution passes.
 
-1. The [verification kernel](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean) identifies histories with equal answers to all admitted future tests. An available strategy whose result factors through that profile preserves this equality (`represented_deadline_eq`).
-2. At the deadline, two histories are indistinguishable to this holder if the laws agree for every allowed strategy. For a deterministic finite schedule, compare the current observations and the classes of their successors under each permitted input, working backwards from the deadline.
-3. For a single deterministic experiment with reported signal $s_\pi$, a Boolean answer b can be recovered for all histories precisely when
-$$
- \exists\pi\ \forall h,k,\qquad
- s_\pi(h)=s_\pi(k)\ \Longrightarrow\ b(h)=b(k).
-$$
-The theorem `one_strategy_iff` constructs the logical decoder by setting it to true on signals occurring with a true answer. This construction leaves its implementation, duration and cost open. With only one question allowed, the two tests $(0,0,1)$ and $(0,1,0)$ separate every pair among three histories. Neither test identifies all three on a single run. Even the Boolean answer $(1,0,0)$ is impossible for either single test. For the first test histories 1 and 2 collide, for the second histories 1 and 3 collide. For random signals, equality of laws and the possibility of decoding one actual observation are separate questions. Exact decoding requires disjoint supports for opposing answers in the finite case.
+| Step | What would decide the issue? |
+|---|---|
+| Identify the operation | [Which holder can distinguish the histories before the deadline?](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) A final answer can arrive too late. |
+| Compare full prices | [Change the scales on the issued data](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03273-use-the-issued-centre-unchanged) and keep both sides of every independent field variation. |
+| Identify the events | [Exclude packet order and uncontrolled registration density](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) before interpreting a graph as a spacetime sample. |
+| Check the result | [A small causal interval](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) gives a second way to read the energy error, subject to explicit sampling assumptions. |
+| Try to refute it | [Change the relative payment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term), [bend a scalar trajectory](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) and [test a null source](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source). |
 
-For finite channels write C for the required law and Q for the available one. A common randomized decoder D has the worst-case error
-$$
- \delta(Q,C)=\min_{D\,\mathrm{stochastic}}\max_h\frac12\sum_o |C(o\mid h)-(QD)(o\mid h)|.
-$$
-If two Q rows are identical and their C rows are opposite bits, the triangle inequality gives $\delta\ge 1/2$. On this pair a fair guess attains the bound. Appending the same preparation to both reports leaves the bound intact. A later receipt can change it. The [four-place comparison](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#проверка-в-срок) gives the exact earlier input and the first distinguishing receipt. The [sources on memory, channels and decisions](../02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#источники-по-задачам) explain which results are statistical.
+[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. To claim a physical derivation one still needs an actual execution with these comparisons, its work and information balance, and both directions of the limit. A local test on fields chosen by the analyst cannot establish that such an execution occurs.

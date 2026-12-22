@@ -4,7 +4,7 @@ A record may change while the action stays fixed. For example, rotate the retain
 $p=\varphi^{-1}$. If the rank stays fixed, the determinant sees exactly the same
 eigenvalues. A comparison of two records can still detect a change of orientation.
 
-**Which operation makes the distinction cost work?** This is the question connecting the finite model to gravity. The argument uses three steps.
+**Which operation makes the distinction cost work?** This is the question connecting the finite model to gravity. The following three steps lead to [two local identities and an absolute comparison](#03271-what-the-price-at-one-starting-point-measures).
 
 1. Specify the future comparison and the physical operations on one retained record (§§03.1.3, 03.26).
 2. Account for information and work on the whole history (§03.3.0a). Derive the complete action on the same clock (§03.25).
@@ -1251,17 +1251,118 @@ uses the gate, the full action and one retained comparison. Three questions dete
 
 The [proposed answers](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) await review. Conditional on them, [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) tests §03.25 by counting which old replies can still be used in time. All four preparations preserve the verdict. Only one passes every field comparison at the tested centre.
 
-### From a changed address to the first variation
+### From changed answers to the norm of the price
 
-Apply the [action of §03.25](#0325-cvft-master-bootstrap-action) to the full history. In the [working comparison](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5б-когда-цена-меняется-вместе-с-числом-совпадений), hold the billing location, preparation and rate rule fixed on both sides of a probe. If g labels acquire a second confirmation and l lose it, then $\Delta K=g-l$. For a constant charge c per confirmation, $\Delta(\mathcal B-H)=-c(g-l)$. With a rate in $[j_-,j_+]$ the largest possible absolute change of the weighted count is
+On one clock with common preparation, gain and earlier issues, ask which names still admit the next two joint readings. For a one-step change of raw coordinate $j$ to side $s$, call the numbers gaining and losing this right $P_{js},Q_{js}$. Label the two sets by the **same inputs** before the change. Then $\Delta K_*=P_{js}-Q_{js}$ by subtraction of indicator functions. In [the source calculation](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#5-от-адресов-к-вариации-без-нового-бита) the heat is unchanged and the price change is $-c\Delta K_*$ with $c=m_c j(1)(2l-4)>0$.
+
+For $a$ independent current copies, $M=n^6$, $h=1/n$, divide by $a\Gamma_h$ and the step $1/M$. Equations (Ск34–35) give the total current contribution
+
 $$
- \tfrac12(j_++j_-)|g-l|+\tfrac12(j_+-j_-)(g+l).
+ J_{\rm now}=\frac{h^4}{a}\sum_j\max_{s=\pm1}
+ \frac{n^8 |P_{js}-Q_{js}|}{32qD_2(2T)^4}.
 $$
-Common labels cancel. Assign the larger rate to one difference set and the smaller rate to the other, then reverse them. The maximum gives the formula. Nested sets remove the extra uncertainty at fixed $\Delta K$. A fixed arrangement that produces this nesting is a physical input to the calculation. Pairing addresses after the observed answer gives no such guarantee.
 
-In the illustrative four-place execution, the inlet has 96 gains and 128 losses. At the ranked cut the same change gives 0 gains and 32 losses. The billing rule can inspect the phase at this cut. Access to the original inlet can restore the ambiguity. Keep both signs of each of the 74 raw comparisons on every copy, the old issues and full thermal trace. The projection uses the gain of the actual clock. A bounded positive multiplier of each comparison suffices for the zero test under the norm and lift bounds of (Ск86я.6). The simultaneous probe has its own multiplier.
+The index runs over every copy, site and independent coordinate. A common change of several copies is a different comparison. Earlier issues, variable heat and any charge for reading a new name enter separately. Matching gains to losses by a rule available before disclosure can explain a small response. Pairing equal totals after reading both lists simply restates it.
 
-A normalized distribution cannot fix the thermal derivative. The weights $e^{-s},2e^{-s}$ give fixed probabilities $1/3,2/3$ while $\partial_s\log Z=-1$. On a general common support $\sum_i p_i\partial_s\log p_i=0$ by normalization. Hence one still needs a mechanism for the variation of H to balance the determinant on the admitted history. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-testing-the-field-equations-on-the-same-events) gives independent geometric tests and the assumptions behind a fixed-volume comparison.
+### 03.27.1 What the price at one starting point measures
+
+[The scale and current calculation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#3-как-меняется-цена-одного-начала) concerns the field term of [the actual loop formula (Ск35)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения). Write $W_h=\sum_x W_x$ before rounding. Each $W_x$ includes the factor $h^2/32$, both sectors and every oriented square starting at $x$. A square that visits $x$ but starts elsewhere belongs to that other point. Keep the price convention $\mathcal B=\mathcal B_0-\Gamma\widehat W_h$ with $\Gamma>0$. A growing clock also has earlier issues, heat and any change in the background or gain.
+
+Fix the independent links $K$. At each interior node take $c_x>0$, with $c=1$ on the collar. Act on the coframe, both scales and both internal vectors by
+
+$$
+e_x\mapsto c_x e_x,\qquad
+\ell_{ax}\mapsto \ell_{ax}/c_x,\qquad
+y_{ax}\mapsto y_{ax}/c_x,\qquad a=0,15 .
+$$
+
+On the edge from $x$ to $z$ the linear block $(\ell_{az}/\ell_{ax})R_{xz}$ gains $c_x/c_z$. The translated column gains $c_x$. With $A_x=\operatorname{diag}(c_x I_4,1)$ the edge becomes $A_x G_{xz} A_z^{-1}$. The loop based at $x$ is conjugated by $A_x$ and the input $Z_x=(\eta\,\vert\,y_{ax})^\mathsf{T}e_x^{-\mathsf T}$ becomes $c_x^{-2} A_x Z_x$. The four upper rows of the output therefore scale by $1/c_x$. The cofactor in the determinant derivative scales by $c_x^3$. This proves two local identities,
+
+$$
+ W_x'=c_x^2 W_x,\qquad
+ e_x:\partial_{e_x}W_h-
+ \sum_a(y_{ax}\cdot\partial_{y_{ax}}W_h+
+                 \ell_{ax}\partial_{\ell_{ax}}W_h)=2W_x .
+$$
+
+Here the colon contracts all matrix entries. The derivative acts on the **whole** sum. A change of units that preserved the readout would also preserve every signed threshold. On the flat input $e=I$, $K=y=0$, $\ell=1$, choosing $c_x=2$ changes $V_{00}$ at this start from $1$ to $1/2$. The threshold $3/4$ distinguishes them.
+
+### 03.27.2 The relative scalar current
+
+For one sector let $x=x_0,\ldots,x_4=x$ be a square, $P_i$ the product of the first $i$ rotations and $(r_i,s_i)$ its directed steps. Multiplication of the affine blocks gives the translation
+
+$$
+ \frac h2\sum_{i=0}^3 s_i
+ \left[\frac{\ell_{x_i}}{\ell_x}P_i e_{r_i}(x_i)+
+       \frac{\ell_{x_{i+1}}}{\ell_x}P_{i+1} e_{r_i}(x_{i+1})\right].
+$$
+
+The linear block is independent of the scales. Hold $e,K,y$ fixed. Linearity in this translation gives
+
+$$
+ W^{(a)}=L+\sum_{x,z}F_{xz},\qquad
+ F_{xz}=A_{xz}\ell_z/\ell_x,\qquad
+ I_x^{(a)}=\partial_{\log\ell_x}W^{(a)}=\sum_z(F_{zx}-F_{xz}).
+$$
+
+These coefficients can have either sign. Summing over all nodes including the boundary gives zero even away from a solution. A cut is more informative. For an indicator $\chi$ and $m>0$, $m\ne1$,
+
+$$
+ \frac{W^{(a)}(\ell m^\chi)-W^{(a)}(\ell m^{-\chi})}{m-m^{-1}}
+    =\sum_x\chi_x I_x^{(a)} .
+$$
+
+Indeed every exponent is $\chi_z-\chi_x\in\{-1,0,1\}$. Multiply the two scales in opposite directions for the relative current. After the internal equations of (Ск40), its continuum density is $\det(e)e^{-1}(y_0-y_{15})/4$. To identify a conserved charge of physical messages one still needs the same value for indistinguishable inputs at the deadline and exact inflow minus outflow including memory and refusals. A flux approximation on a mesh of size $h$ suffices for weak balance if $h$ times the sum of absolute errors of the integrated face fluxes vanishes. Each shared face then carries the difference of adjacent test values, bounded by $Ch$. A global telescoping sum supplies no such local balance.
+
+There is a direct way to test [the message interpretation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#16-как-искать-ток-среди-старых-адресов). Group messages by the answers available in time. Let $B$ count output minus input of each type for every legal local move, including stored states. Let $A$ count the signed crossings of each test face by each type. Stack the preparations and both signs using **one** charge vector $z$ and one calibration. Write $F$ for the proposed fluxes. Then
+
+$$
+ \exists z:\ Bz=0,\ Az=F
+ \quad\Longleftrightarrow\quad
+ u^\mathsf T F=0\quad\text{whenever }A^\mathsf T u=B^\mathsf T v .
+$$
+
+Indeed the right side tests exactly the orthogonal complement of $A(\ker B)$. Any nonzero $u$ in such a pair gives $\|Az-F\|_1\ge|u^\mathsf T F|/\|u\|_\infty$ for every conserved assignment. For instance, exchanging the two scalar fields reverses the proposed flux. Identical visible counts in the two preparations, even modulo a combination of move balances, rule it out whenever it is nonzero. The test is specific to the proposed memory and faces.
+
+### 03.27.3 Use the issued centre unchanged
+
+Use $h=1/n$, $M=n^6$, $T\ge n^{12}$ and a regular compact set with a strict margin. Threshold rounding changes a component by at most $1/(2T)$. A bounded number of loops touch a given node. The error in the density $W_x/h^4$ is $O(h^{-2}/T)$. For a unit numerator change the two one-sided densities differ from the smooth derivative on the same data by $O(h^{-2}(M/T+1/M))=O(h^4)$.
+
+The [aligned test](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#15-как-испытать-масштаб-без-дробных-знаков) uses numerators divisible by $n(n+1)$. There is also a test on an **already issued centre**. Take $m=1+h$ and change only the two proposed endpoints. Round each modified input to the nearest available numerator at denominator $M$. In the scale test at $x$ set $c_x=m,m^{-1}$ respectively. For the current test use opposite factors on the two scales at $x$. Then
+
+$$
+\begin{aligned}
+ \frac{\Delta_{\rm scale}\widehat W_h}{h^4(m^2-m^{-2})}
+      &=W_x/h^4+O(h^3),\\
+ \frac{\Delta_{\rm relative}\widehat W_h}{h^4(m-m^{-1})}
+      &=(I_x^{(0)}-I_x^{(15)})/h^4+O(h^3).
+\end{aligned}
+$$
+
+Each difference is the first setting minus the reciprocal setting. On the compact set a changed smooth loop costs at most $C h^2/M$ in rounding its inputs and $C h^2/T$ in rounding its output. Division by a quantity of order $h^5$ proves both estimates. Aligned inputs remove the first error and leave $O(h^9)$. The [joint replay](../05_EXPERIMENTS/CausalIntervals/check_price.py) uses the unaltered centre. It tests the proposed settings. The right to change several counters together, their actual common gain and the responses of all independent clock variables still require physical evidence.
+
+[Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) retains the divergence in this density. Dropping it before the local comparison would incorrectly eliminate a whole family of solutions.
+
+### 03.27.4 Which old address would fail first?
+
+Fix the [paired order of §7.7ж.5](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) **before** the last letter is supplied. In the group $c=f=1$ keep all the other letters correct. The receiver must decide whether the integer reading went up by one before the return. With a start $u$, choose the old pair AB or BA, encoded by $m=0,1$. The second reading is $(u+m)\bmod L$. Only $u=L-1$ gives the same answer for both choices.
+
+Let $L=16T$, $G=576qD_2 L^3N_D$, $g=G/2$ with the multiplicities of (Ск43х). In each polarity let $A_s$ count the signatures that keep the old answer under version $s=0,1$. Pair equal responses first. The unmatched pairs occupy a suffix of length
+
+$$
+ H=|A_0-A_1|=|\Delta K_*|/32
+$$
+
+in a list of length $Lg$. Ranks start at zero. Ask for **one fixed address** $(u,r)=(L-2,g-1)$, with rank $(L-1)g-1$. It is in the suffix exactly when $H>g$. This is the last place where addition of one still means an increase. Write $S_s$ for the two bits saying whether this place keeps the old answer. Before disclosure store $b=m\oplus(1-S_0)$. The receiver gets $b'=m\oplus S_0\oplus S_s$. If $H>g$, then
+
+| Old pair | Last version | Required answer | Early bit |
+|---|---:|---:|---:|
+| AB | 1 | 0 | 1 |
+| BA | 0 | 1 | 1 |
+
+The receiver with only that bit and data common to the two inputs must fail on at least one of them. A reader given the last version as well can invert the change in this example. If $H\le g$, every interior rank in this order succeeds. Hence the two required answers at this address already test $|\Delta K_*|\le16G$. The number of interior marks reached by the suffix is $\max(0,\lceil H/g\rceil-1)$.
+
+The comparison is exact for this schedule. Permitting a different order can move a disagreement away from this address. With unrestricted permutations one must instead use the count over all occupied names in §7.7ж.5. The [integer test](../05_EXPERIMENTS/CausalIntervals/check_price.py) checks both the address and the permutation control. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains when the temporal column at just one point matters. A physical argument must still establish the schedule, the deadline and the actual inputs of the receiver.
 
 ## Apparatus — sources & open obligations
 

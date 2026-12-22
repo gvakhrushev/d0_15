@@ -2,7 +2,7 @@
 
 How much of the past must survive for the next comparison? The answer depends on the
 tests allowed between two observations. We will see two procedures with the same
-final channel that can be distinguished by a single intermediate operation (§06.6.B). This distinction matters when Book 03 assigns a price to retaining a history.
+final channel that can be distinguished by a single intermediate operation (§06.6.B). It matters for the price of a history in Book 03 and for [selecting causal events](#0641-which-clock-events-can-count-as-points).
 
 **Standard-language guide.** A state space carries the data. An effect assigns an outcome probability to each state. A
 record stores an outcome. A channel describes a change of state. A conditional update specifies which outcome occurred.
@@ -1928,3 +1928,33 @@ $$
 Only the zero term survives in the last sum. For fixed $L$ the finite trace tends to $L^4$ and $u^2\Theta_L(u)\to0$. The two iterated limits differ (`D0-ARCHIVE-PRODUCT-SPECTRUM-CONVERGENCE-001`).
 
 Assigning eigenvalues by list position gives $K+1$ values at or below each integer $0\le K<L^4$ (`D0-ARCHIVE-ENUMERATION-SPECTRUM-WEYL4-NOGO-001`). It cannot replace the oriented difference. The flat heat limit establishes no curved response, signature or compatibility of the transported record with the sampled modes. See [Book 07 §07.41](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0741-from-heat-traces-to-a-finite-response).
+
+## 06.41 Which clock events can count as points?
+
+A clock step, a record entry and an event capable of affecting another event have different tests. The [event study, §§4–7](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#6-как-выбрать-события-d0) gives a way to reject a proposed identification before inferring a metric.
+
+1. Unroll the clock in time. Give the forward and return uses of a gate separate labels. Track each whole packet to its next use.
+2. Within each operation, change one allowed input while holding the other inputs fixed. Record which outputs can change. A path through this graph can disappear under composition. For instance, two controlled flips with the same control bit cancel.
+3. For a physical influence claim, exhibit compatible interventions within one execution, including the time and holder of each reading. Retain the order induced by these influences. Contracting a bookkeeping refinement must preserve this interpretation.
+
+For two comparable endpoints use only the interior events. Count strict pairs and three-element chains once in chronological order. Divide by $N(N-1)$ and $N(N-1)(N-2)$ respectively. For a packet with a unique successor all events in the interval lie on one path, even if some moments are hidden. Every two are comparable. Ten disjoint chains with common exterior endpoints expose a different failure.
+
+| Candidate interior | Pair fraction | Triple fraction |
+|---|---:|---:|
+| One chain with at least three events | $1/2$ | $1/6$ |
+| Ten equal chains as their length grows | $1/20$ | $1/600$ |
+| Uniform flat four-dimensional diamond in expectation | $1/20$ | $1/2100$ |
+
+For length $m$ per chain the counts are $10\binom m2$ and $10\binom m3$. A match of the pairs alone would accept the wrong order. These exclusions apply only to the indicated choices of event.
+
+**The measure must come from an independent registration rule.** On one coordinate region $\Omega^2\eta$ at constant intensity $\rho$ per physical volume and $\eta$ at intensity $\rho\Omega^4$ produce the same Poisson law in coordinates. Conformal rescaling preserves causal order. No count of chains can distinguish the resulting data. Separate the number of names, their Golden mass and the calibrated volume. Changing an encoding must not create new physical volume without a measured reason.
+
+**Sampling error.** For independent volume-uniform points in a flat diamond the pair kernel is half the indicator of comparability. Its variance is $9/400$ and the variance of its conditional mean given one point is $1/400$ by the two subinterval volumes in [§07.54](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure). Counting pairs that share one point gives
+
+$$
+ \operatorname{Var}(f_2)=\frac{4(N-2)+18}{400N(N-1)},\qquad
+ \operatorname{sd}\!\left(\frac{315(1-20f_2)}{2\tau^2}\right)
+ \sim \frac{315}{\tau^2\sqrt N}.
+$$
+
+For $\tau=1/4$, a million points still give a standard deviation near $5.04$. Fixed-order chain statistics with bounded kernels have variance $O(1/N)$ under independent sampling because disjoint tuples are independent. Thus $N\tau^4\to\infty$ suffices in probability for both normalized count errors to vanish under these hypotheses. For the scalar means the common constant cancels and the field range is $O(\tau)$ on a smooth patch. The normalized weights have denominators converging to positive limits. A dependent sequence of D0 records needs its own error bounds and an actual rule for the physical endpoints.
