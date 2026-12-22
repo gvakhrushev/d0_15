@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 
-/-! The finite-prefix obstruction and the two principal symbols in
+/-! Algebraic and limit steps for independent predictions in
 M1_STATIONARITY_RU.md. The existence of physical continuations with the
 required constraints and local response is not asserted here. -/
 
@@ -157,6 +157,193 @@ theorem four_comparisons {E A Y U : Type*}
     obtain ⟨r,rfl⟩ := ontoY z
     simpa [ha] using origin r
 
+
+open Filter Topology
+
+/-- Limits of actual predictions need only exist on the measured inputs.
+    No boundedness of the fitted linear maps away from those inputs is needed. -/
+theorem replay_from_controls {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (samples : Set V) (p : ℕ → V →ₗ[ℝ] ℝ) (f : V →ₗ[ℝ] ℝ)
+    (cal : ∀ v ∈ samples, Tendsto (fun k => p k v) atTop (𝓝 (f v)))
+    {x : V} (hx : x ∈ Submodule.span ℝ samples) {y : ℝ}
+    (actual : Tendsto (fun k => p k x) atTop (𝓝 y)) : y = f x := by
+  apply tendsto_nhds_unique actual
+  clear actual
+  induction hx using Submodule.span_induction with
+  | mem v h => exact cal v h
+  | zero => simp
+  | add u v _ _ hu hv =>
+    simp only [map_add]
+    exact hu.add hv
+  | smul r u _ hu =>
+    simp only [map_smul, smul_eq_mul]
+    exact hu.const_mul r
+
+/-- Given isotropic spatial stress in the initial frame, the two tilted
+    cuts force absence of flux and a single pure trace residual. -/
+theorem opposite_tilts {c s a b x y z : ℝ}
+    (hc : c ≠ 0) (hs : s ≠ 0) (lor : c^2 - s^2 = 1)
+    (plus : s^2*a + 2*s*c*x + c^2*b = b)
+    (minus : s^2*a - 2*s*c*x + c^2*b = b)
+    (trans_y : s*y = 0) (trans_z : s*z = 0) :
+    a = -b ∧ x = 0 ∧ y = 0 ∧ z = 0 := by
+  have ht : s^2*(a+b) = 0 := by
+    linear_combination (1/2)*plus + (1/2)*minus - b*lor
+  have hu : (4*s*c)*x = 0 := by linear_combination plus - minus
+  have ha := (mul_eq_zero.mp ht).resolve_left (pow_ne_zero _ hs)
+  exact ⟨by linarith, (mul_eq_zero.mp hu).resolve_left (mul_ne_zero (mul_ne_zero (by norm_num) hs) hc),
+    (mul_eq_zero.mp trans_y).resolve_left hs, (mul_eq_zero.mp trans_z).resolve_left hs⟩
+
+
+/-- The two polarizations are tested separately; the odd-in-tilt parts
+    exclude every real transverse response except the usual one. -/
+theorem transverse_prediction {a b : ℝ}
+    (h₁ : 2 - 2*a + b^2 = 0) (h₂ : b*(1+a) = 0) : a = 1 ∧ b = 0 := by
+  have ha : 1 ≤ a := by nlinarith [sq_nonneg b]
+  have hb := (mul_eq_zero.mp h₂).resolve_right (by linarith)
+  rw [hb] at h₁
+  exact ⟨by linarith, hb⟩
+
+/-- With complete calibration of the kernel, a single extra vector in the
+    image admits a lift with arbitrary prescribed representative. -/
+theorem retained_representative {V W : Type*}
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    (C : V →ₗ[ℝ] W) (U : Submodule ℝ V) (controls : LinearMap.ker C ≤ U)
+    {x y : V} (hx : x ∈ U) (same : C y = C x) : y ∈ U := by
+  have h : y - x ∈ LinearMap.ker C := by
+    rw [LinearMap.mem_ker, map_sub, same, sub_self]
+  simpa using U.add_mem (controls h) hx
+
+
+/-- Any bounded decision made from a single pair has just these four
+    entries. Their values may depend on the device and on the resolution. -/
+theorem pair_readout (a b c d x y : ℝ) :
+    (a*(1+x)*(1+y) + b*(1+x)*(1-y) + c*(1-x)*(1+y) + d*(1-x)*(1-y))/4 =
+    ((a+b+c+d) + (a+b-c-d)*x + (a-b+c-d)*y + (a-b-c+d)*x*y)/4 := by
+  ring
+
+/-- Cancellation of the unknown normal acceleration in the earlier
+    readout with multiplicities 3, 4 and 1. -/
+theorem old_slope (p v w h : ℝ) :
+    (3*p - 4*(p-h*v+h^2*w/2) + (p-2*h*v+2*h^2*w))/2 = h*v := by
+  ring
+
+
+/-- The weighted difference between tagging the first and the second
+    insertion depends precisely on the two marginal sums. The two
+    insertions need not have the same physical address. -/
+theorem cut_balance {A : Type*} [Fintype A] (p : A → A → ℝ) :
+    (∀ f : A → ℝ, ∑ i, ∑ j, (f i - f j)*p i j = 0) ↔
+      ∀ i, ∑ j, p i j = ∑ j, p j i := by
+  have rew (f : A → ℝ) :
+      ∑ i, ∑ j, (f i - f j)*p i j =
+      ∑ i, f i * (∑ j, p i j - ∑ j, p j i) := by
+    simp only [sub_mul, Finset.sum_sub_distrib]
+    rw [Finset.sum_comm (f := fun i j => f j * p i j)]
+    simp only [mul_sub, Finset.mul_sum, Finset.sum_sub_distrib]
+  constructor
+  · intro h i
+    classical
+    specialize h (fun k => if k = i then 1 else 0)
+    rw [rew] at h
+    simpa [ite_mul, sub_eq_zero] using h
+  · intro h f
+    rw [rew]
+    simp [h]
+
+/-- The two tests need only vanish on the commutator generators.
+    No rank condition on a matter background or its gradient appears. -/
+theorem mixed_frames {V Y : Type*} [AddCommGroup V] [Module ℝ V]
+    [AddCommGroup Y] [Module ℝ Y] (c : Set V)
+    (gen : Submodule.span ℝ c = ⊤) (p : V →ₗ[ℝ] Y)
+    (onto : Function.Surjective p)
+    (a : V →ₗ[ℝ] ℝ) (b : Y →ₗ[ℝ] ℝ)
+    (raw : ∀ v ∈ c, a v = 0)
+    (paired : ∀ v ∈ c, a v + b (p v) = 0) :
+    a = 0 ∧ b = 0 := by
+  have kill (l : V →ₗ[ℝ] ℝ) (h : ∀ v ∈ c, l v = 0) (v : V) : l v = 0 := by
+    have le : Submodule.span ℝ c ≤ LinearMap.ker l :=
+      Submodule.span_le.mpr (fun x hx => LinearMap.mem_ker.mpr (h x hx))
+    rw [gen] at le
+    exact LinearMap.mem_ker.mp (le (show v ∈ (⊤ : Submodule ℝ V) from trivial))
+  constructor
+  · exact LinearMap.ext (kill a raw)
+  · apply LinearMap.ext
+    intro y
+    obtain ⟨v,rfl⟩ := onto y
+    apply kill (b.comp p) _ v
+    intro x hx
+    simpa [raw x hx] using paired x hx
+
+/-- The coordinate tests isolate the trace. A change of the common
+    scale tests that last coefficient; the unit translations test both
+    scalar density components. -/
+theorem mixed_coordinates {V : Type*} [One V] (m tr : V → ℝ)
+    (u : Fin 2 → ℝ)
+    (place : ∀ B, tr B*m 1 - 4*m B = 0)
+    (unit : ∀ a, -4*u a = 0) (scale : m 1 - 3*m 1 = 0) :
+    (∀ B, m B = 0) ∧ (∀ a, u a = 0) := by
+  have h : m 1 = 0 := by linarith
+  constructor
+  · intro B
+    specialize place B
+    rw [h] at place
+    linarith
+  · intro a
+    linarith [unit a]
+
+/-- The archive part of the return Gram reduces to two resolvents.
+H and K are the left and right inverses of the indicated factors. -/
+theorem archive_gram {R : Type*} [Ring R] (D E H K F : R)
+    (left : H * (1 - D) = 1) (right : (1 - E) * K = 1)
+    (row : F = 1 - D * E) :
+    H * F * K = H + K - 1 := by
+  calc
+    _ = H * ((1 - D) + (1 - E) - (1 - D) * (1 - E)) * K := by
+      rw [row]
+      noncomm_ring
+    _ = H * (1 - D) * K + H * ((1 - E) * K) - H * (1 - D) * ((1 - E) * K) := by
+      noncomm_ring
+    _ = _ := by rw [left, right, one_mul, mul_one, mul_one, add_comm K H]
+
+/-- Work with operators extended by zero on the complementary sectors.
+L = X'X is a projection, tr(L M) measures overlap via the off-diagonal Gram. -/
+theorem test_overlap {R : Type*} [Ring R] (X X' Y Y' L M : R) (tr : R → ℝ)
+    (cycle : ∀ a b, tr (a*b) = tr (b*a))
+    (atX : X * X' * X = X) (hx : L = X' * X) (hy : M = Y' * Y) :
+    L * L = L ∧ tr (L*M) = tr ((X*Y')*(Y*X')) := by
+  subst L M
+  constructor
+  · rw [show X' * X * (X' * X) = X' * (X * X' * X) by noncomm_ring, atX]
+  · rw [mul_assoc X' X, cycle X']
+    congr 1
+    noncomm_ring
+
+/-- Even if delayed amplitudes interfere, they cannot all cancel on a
+given input unless the immediate column already has full norm. -/
+theorem return_kernel {P Q : Type*} [NormedAddCommGroup P] [NormedAddCommGroup Q]
+    (A S : P → P) (C : P → Q) (x : P)
+    (col : ‖A x‖ ^ 2 + ‖C x‖ ^ 2 = ‖x‖ ^ 2)
+    (full : ‖S x‖ = ‖x‖) (direct : C x = 0 → S x = A x) :
+    S x - A x = 0 ↔ C x = 0 := by
+  rw [sub_eq_zero]
+  refine ⟨fun h ↦ ?_, direct⟩
+  rw [← h, full] at col
+  apply norm_eq_zero.mp
+  nlinarith
+
+#print axioms archive_gram
+#print axioms test_overlap
+#print axioms return_kernel
+#print axioms cut_balance
+#print axioms mixed_frames
+#print axioms mixed_coordinates
+#print axioms pair_readout
+#print axioms old_slope
+#print axioms transverse_prediction
+#print axioms retained_representative
+#print axioms replay_from_controls
+#print axioms opposite_tilts
 #print axioms unresolved_bound
 #print axioms recovered_control
 #print axioms four_comparisons
