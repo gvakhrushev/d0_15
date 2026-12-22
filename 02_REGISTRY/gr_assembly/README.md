@@ -9,6 +9,61 @@ existing authorities. No graph label by itself promotes a scientific claim.
 
 For the shared 18 November GR results and the current physical-price question, see the [evidence register](../research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md). The [22 October research notes](#research-notes-from-22-october) are retained below.
 
+## One family and the stop rule
+
+[Scope A–D](../research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md) fixes
+the question. The [Russian guide](../research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+states the finish criteria. Use the same application and its existing hypothesis
+map throughout. No separate progress table is kept.
+
+```sh
+python3 -B tools/gr_assembly.py finish
+python3 -B tools/gr_assembly.py finish --target work
+python3 -B tools/gr_assembly.py firewall --cached
+python3 -B tools/gr_assembly.py finish --lean --base origin/main
+python3 -B tools/gr_assembly.py finish --require-closed
+```
+
+1. Pick a key in `derive`. Follow the author's remaining inputs in order.
+   Quote the selected key's exact text returned by `--target` in the proof,
+   derive it and change the end-to-end replay. Preserve the existing quotation
+   for a removed §7 bullet when `first_author_quote` is present. After the last
+   bullet, a new retained quote and derivation can still go to review.
+2. A quote is a **request for review**. Do not quote it twice. In the existing
+   hypothesis map bind the claim to published evidence with an excerpt containing
+   the quote and derivation. A proposal retains its hypotheses until this step.
+   For a reviewed change of route use an independently pinned exclusion for the
+   same work and carrier. Keep the remaining physical inputs. A repeated negative
+   question or a new label for the same result earns no step.
+3. The Git comparison preserves the declared GR goal, methods and interfaces.
+   It covers §7, its followups, D0_GR research notes and the active archives
+   `d0_strategy_2026_12_21` and `d0_paid_existence_2026_12_21`. CI compares the
+   PR merge tree to the base on every branch. The original #334 history also
+   retains its per-commit check. Standalone work elsewhere keeps its own scope.
+4. Once a step is accepted, use the next open consumer of that result. Stop when
+   the existing assembly discharges GR. A reviewer must check physical necessity,
+   exact units, the whole variational domain and the same carrier or proved
+   transport. A successful command cannot sign the decision or change a claim.
+
+[GRFinish.lean](GRFinish.lean) is a conditional consumer of the existing
+`D0GRExecution.first_reading_iff`. It proves the count equivalence on all copies
+and signs, transfers vanishing residuals through a right inverse and proves
+both implications and existence of a curved history from `Limits`, `Admission`
+and `Work`. Copies are nonempty. An off-shell limit supplied by `Limits`
+provably has a nonvanishing weighted residual. On this route, the error
+after division by the actual positive gain
+is weighted by `1 + ‖lift‖`. The concrete fields, norm, projection, reading
+obligation and analytic estimates require physical and mathematical review.
+
+[The Lean check](../../tools/CheckGRFinish.lean) traverses elaborated proof
+dependencies. New disconnected consumer lemmas and changed disconnected §7
+proofs fail. Older unused lemmas are left in place. A stronger application may
+define `D0.GRFinish.selected : Family` and prove `D0.GRFinish.realization` with
+the same conclusion for that family, removing at least one physical premise.
+The checker prints `remaining_inputs` and accepts them only in their original
+order. With `--base` an application cannot restore an input already eliminated.
+Syntactic reachability does not establish the validity of the interpretation.
+
 ## Which physical step is still missing?
 
 Follow [the argument on a single execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)

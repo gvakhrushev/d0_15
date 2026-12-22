@@ -40,6 +40,12 @@ anchor, continuation partition weights and source residuals. The global
 result-family map supplies the parent substitution for bounded work;
 this instruction creates no additional queue or scientific owner.
 
+For the active §7 line, [one admitted family is the target](../02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен).
+Run `python3 -B tools/gr_assembly.py finish` before opening more work.
+Use the same application for a stronger result and send a submitted premise
+to review. A second proof of a settled input needs a changed mathematical
+question or an explicit independent-review assignment.
+
 ## Default GR execution: finish the exact positive nonlinear example
 
 Start from the [main-resident positive nonvacuum recovery](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)

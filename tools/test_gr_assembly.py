@@ -1286,6 +1286,197 @@ class AssemblyTests(unittest.TestCase):
         after = {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
 
+    def finish_fixture(self):
+        from test_gr_firewall import PROTOTYPE
+        from gr_finish import APPLICATION
+        self.add_result(hypotheses={"admission": "Access to the record", "work": "Full physical cost"})
+        app = self.add_app(APPLICATION, bindings={"admission": {"assumption": "Access"},
+                                                 "work": {"assumption": "Cost"}})
+        self.focus()
+        for name in (gr.gr_firewall.RUN, gr.gr_firewall.LEAN):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(PROTOTYPE[name], encoding="utf-8")
+        self.git("init", "-qb", "main")
+        self.git("config", "user.name", "Fixture")
+        self.git("config", "user.email", "fixture@example.invalid")
+        self.git("config", "commit.gpgsign", "false")
+        self.git("add", ".")
+        self.git("commit", "-qm", "one pending application")
+        return app
+
+    def add_proof(self, text, value=1):
+        g = gr.gr_firewall
+        with (self.root / g.ARGUMENT).open("a", encoding="utf-8") as out:
+            out.write("\n" + text + "\n")
+        run = self.root / g.RUN
+        run.write_text(run.read_text().replace("value > 0", f"value > {value}"), encoding="utf-8")
+        self.git("add", g.ARGUMENT, g.RUN)
+
+    def test_finish_is_the_existing_goal_and_independent_acceptance_only(self):
+        self.finish_fixture()
+        self.assertEqual(self.cli("finish", "--require-closed")[0], 2)
+        self.assertEqual(self.cli("finish", "--target", "work")[0], 0)
+        for name in ("all_devices", "raw_response_terminal", "D", "a_lemma"):
+            with self.subTest(name=name):
+                self.assertEqual(self.cli("finish", "--target", name)[0], 2)
+        self.add_result("proved")
+        for name in "ABCD":
+            self.sign(self.add_app("done-" + name, result="proved", target=name))
+        self.save()
+        code, result, _ = self.cli("finish", "--require-closed")
+        self.assertEqual(code, 0)
+        self.assertTrue(json.loads(result)["stop"])
+        self.assertFalse(json.loads(result)["scientific_promotion"])
+        self.assertEqual(self.cli("finish", "--target", "work")[0], 2)
+
+    def test_stop_after_submission_is_per_input_and_uses_the_index(self):
+        g = gr.gr_firewall
+        self.finish_fixture()
+        self.add_proof("> Cost\nDerivation in the same norm, in both directions.")
+        result = g.compare(self.model(), "HEAD", cached=True)
+        self.assertEqual(result["inputs"], ["work"])
+        self.assertFalse(result["scientific_promotion"])
+        self.git("commit", "-qm", "claim cost for review")
+        self.assertEqual(self.cli("finish", "--target", "work")[0], 2)
+        self.assertEqual(self.cli("finish", "--target", "admission")[0], 0)
+        self.assertEqual(self.cli("finish", "--require-closed")[0], 2)
+        self.add_proof("> Cost\nAnother local result.")
+        # An unstaged promise does not redeem the staged checkpoint.
+        with (self.root / g.ARGUMENT).open("a", encoding="utf-8") as out:
+            out.write("> Access\n")
+        with self.assertRaisesRegex(ValueError, "no physical input"):
+            g.compare(self.model(), "HEAD", cached=True)
+
+    def test_finish_pinned_substitution_then_review_unlocks_only_next_targets(self):
+        g = gr.gr_firewall
+        app = self.finish_fixture()
+        self.focus(["Price on this clock"])
+        self.git("add", g.ARGUMENT)
+        self.git("commit", "-qm", "current ordered author input")
+        view = gr.finish(self.model())
+        self.assertEqual(view["first_author_quote"], "> Price on this clock")
+        path = self.root / g.ARGUMENT
+        path.write_text(path.read_text().replace("- Price on this clock", ""))
+        self.add_proof("> Price on this clock\n> Access\n> Cost")
+        with self.assertRaisesRegex(ValueError, "quotation alone"):
+            g.compare(self.model(), "HEAD", cached=True)
+        self.add_proof("The actual comparison and its norm go here.")
+        self.assertEqual(g.compare(self.model(), "HEAD", cached=True)["inputs"], ["admission", "work"])
+        self.git("commit", "-qm", "submit both inputs")
+        self.assertEqual(gr.finish(self.model())["frontier"][0]["next"], "review")
+        ref = self.git("rev-parse", "HEAD").strip()
+        evidence = {"ref": ref, "path": g.ARGUMENT, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    "excerpt": "> Access\n> Cost\n\nThe actual comparison and its norm go here."}
+        for k in ("admission", "work"):
+            app["hypothesis_map"][k] = {"evidence": evidence}
+        self.save()
+        self.git("add", g.INTAKE)
+        self.assertEqual(g.compare(self.model(), "HEAD", cached=True)["decision"], "proposed substitution")
+        self.assertEqual(self.cli("finish", "--require-closed")[0], 2)
+        self.git("commit", "-qm", "pin the exact proof")
+        self.sign(app)
+        self.save()
+        self.git("add", g.INTAKE)
+        self.assertEqual(g.compare(self.model(), "HEAD", cached=True)["decision"], "accepted application")
+        self.assertEqual({r["target"] for r in gr.finish(self.model())["frontier"]}, {"B", "C"})
+        self.assertEqual(self.cli("finish", "--target", "D")[0], 2)
+
+    def test_reject_quote_only_and_scope_creep(self):
+        g = gr.gr_firewall
+        self.finish_fixture()
+        self.add_proof("> Access")
+        with self.assertRaisesRegex(ValueError, "quotation alone"):
+            g.compare(self.model(), "HEAD", cached=True)
+        self.contract["obligations"][-1]["statement"] = "Every device and all continuations"
+        self.save()
+        self.git("add", gr.gr_finish.CONTRACT)
+        with self.assertRaisesRegex(ValueError, "GR target"):
+            g.compare(self.model(), "HEAD", cached=True)
+
+    def test_unchanged_proof_hidden_replacement_and_assumption_inflation_fail(self):
+        app = self.finish_fixture()
+        for key, binding in [("work", {"obligation": "B"}), ("work", {"evidence": self.proof}),
+                             ("work", {"assumption": "new name for cost"}),
+                             ("extra", {"assumption": "uniqueness of all apparatus"})]:
+            with self.subTest(key=key, binding=binding):
+                candidate = copy.deepcopy(self.intake)
+                candidate["applications"][0]["hypothesis_map"][key] = binding
+                if key == "extra":
+                    candidate["results"][0]["hypotheses"][key] = "unneeded extra condition"
+                (self.directory / "applications.json").write_text(json.dumps(candidate))
+                self.git("add", gr.gr_firewall.INTAKE)
+                with self.assertRaises(ValueError):
+                    gr.gr_firewall.compare(self.model(), "HEAD", cached=True)
+        self.assertEqual(app["hypothesis_map"]["work"], {"assumption": "Cost"})
+
+    def test_independent_negative_changes_route_once_and_never_promotes(self):
+        self.finish_fixture()
+        model = self.model()
+        b = self.contract["task_bindings"][TASK]
+        self.add_result("exclusion", outcome="negative")
+        a = {"id": "exclusion", "result": "exclusion", "interface": "native",
+             "work_key": b["work_key"], "scope": "only this input", "reopen_when": "new input",
+             "question_digest": gr.work_digest(model, b),
+             "question": {k: b[k] for k in ("statement", "assumes")}, "review": {"state": "proposed"}}
+        self.intake["attempts"].append(a)
+        self.sign_attempt(a)
+        self.save()
+        self.git("add", gr.gr_firewall.INTAKE)
+        with patch.object(gr.gr_firewall, "TASK", TASK):
+            result = gr.gr_firewall.compare(self.model(), "HEAD", cached=True)
+            self.assertEqual(result["decision"], "reviewed route change")
+            self.assertFalse(result["scientific_promotion"])
+            self.git("commit", "-qm", "review")
+            duplicate = copy.deepcopy(a)
+            duplicate.update(id="same-question-new-name", review={"state": "proposed"})
+            self.intake["attempts"].append(duplicate)
+            self.sign_attempt(duplicate)
+            self.save()
+            self.git("add", gr.gr_firewall.INTAKE)
+            with self.assertRaisesRegex(ValueError, "no physical input"):
+                gr.gr_firewall.compare(self.model(), "HEAD", cached=True)
+
+    def test_archive_pr_has_no_number_or_branch_escape(self):
+        g = gr.gr_firewall
+        self.finish_fixture()
+        base = self.git("rev-parse", "HEAD").strip()
+        p = self.root / gr.gr_finish.SATELLITES[0] / "local.lean"
+        p.parent.mkdir(parents=True)
+        p.write_text("theorem standalone : True := by trivial")
+        self.git("add", ".")
+        self.git("commit", "-qm", "new detached lemma")
+        head = self.git("rev-parse", "HEAD").strip()
+        event = self.root / "event.json"
+        event.write_text(json.dumps({"number": 888, "pull_request": {
+            "base": {"sha": base}, "head": {"sha": head}}}))
+        with patch.object(g, "ROOT", self.root.resolve()), patch.dict(
+                os.environ, GITHUB_HEAD_REF="other-branch", GITHUB_EVENT_PATH=str(event)):
+            with self.assertRaisesRegex(ValueError, "no physical input"):
+                g.ci_check(self.model())
+
+    def test_reviewer_can_reject_without_claiming_progress(self):
+        app = self.finish_fixture()
+        app["review"] = {"state": "rejected"}
+        self.save()
+        self.git("add", gr.gr_firewall.INTAKE)
+        outcome = gr.gr_firewall.compare(self.model(), "HEAD", cached=True)
+        self.assertEqual(outcome, {"decision": "outside", "scientific_promotion": False})
+        self.assertEqual(self.cli("finish", "--require-closed")[0], 2)
+        self.assertEqual(self.cli("finish", "--target", "work")[0], 2)
+
+    def test_lean_audit_compares_source_ranges_not_declaration_counts(self):
+        f = gr.gr_finish
+        log = "GR_PRIOR old 1 3\nGR_USED " + f.ROOT_THEOREM + "\nGR_CHECKED " + f.ROOT_THEOREM
+        self.assertFalse(f.parse_audit(log, [(4, 7)])["scientific_promotion"])
+        self.assertEqual(f.parse_audit(log, [])["remaining_inputs"], ["Limits", "Admission", "Work"])
+        applied = "GR_REMAINS #[D0.GRFinish.Family.Limits, D0.GRFinish.Family.Work]\n" + log
+        self.assertEqual(f.parse_audit(applied, [])["remaining_inputs"], ["Limits", "Work"])
+        with self.assertRaisesRegex(ValueError, "outside the consumer"):
+            f.parse_audit(log, f.changed_ranges("a\nb\nc", "a\nb2\nc"))
+        with self.assertRaisesRegex(ValueError, "not checked"):
+            f.parse_audit("GR_USED another", [])
+
     def test_path_traversal_is_rejected(self):
         self.proof["snapshot"] = gr.DIRECTORY + "/sources/../../../outside.md"
         self.add_result()

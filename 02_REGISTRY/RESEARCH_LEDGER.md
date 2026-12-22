@@ -15,6 +15,15 @@ bounds 74 responses in the regular local class with two scalar fields.
 Review of that step is pending. [The price](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с-обязательна-ли-абсолютная-единица-для-уравнений)
 has to cover the full execution with its independent settings.
 
+### Stop at the agreed goal
+
+Use the [decision rule](research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+and `python3 -B tools/gr_assembly.py finish`. The current application retains
+`admission` and `work`. A claim about one input moves to review. Only the
+existing pinned assembly decisions can discharge the GR goal. The
+[Lean theorem](gr_assembly/GRFinish.lean) checks the conditional composition
+on one family. The original RAW-216 terminal has its own owner.
+
 ### Decide before calculating
 
 Apply the [M1 argument](research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)

@@ -37,6 +37,17 @@ can be reused. Keep all independent equations and physical obligations.
 
 ## D0 → GR
 
+**Finish one family.** Read the [decision rule](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+and [A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
+Run `python3 -B tools/gr_assembly.py finish` and preflight a proposed physical
+substitution with `finish --target NAME` before calculating. Use the existing
+application. A pending substitution goes to independent review once. A closed
+target ends this work. Keep RAW-216 and universal microscopic uniqueness separate.
+For Lean changes run `python3 -B tools/gr_assembly.py finish --lean --base BASE`.
+Trace the proof into [sameFamily](02_REGISTRY/gr_assembly/GRFinish.lean).
+Only `finish --require-closed` tests discharge of the declared GR assembly.
+Public status still requires scientific review.
+
 For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) in [Draft PR #334](https://github.com/gvakhrushev/d0_15/pull/334). Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
 
 **D0 → GR on #334.** Start with `python3 -B tools/gr_assembly.py firewall`
@@ -63,7 +74,11 @@ route uses the existing assembly evidence. Run
 The PR guard checks each checkpoint. Its result is a proposed change only.
 A reviewer must check that the proof does not assume the conclusion under
 another name and that the physical inputs and gain still match.
-This scope is specific to the shared #334 line.
+Use the exact retained quote returned by `finish --target NAME`. Keep the
+first authored quote too while it is present in §7.
+The [checkpoint rule](02_REGISTRY/gr_assembly/README.md#one-family-and-the-stop-rule)
+applies to the shared #334 proof and its two active research archives on any PR.
+Separate pilots and release tasks retain their own contracts.
 
 **Parallel D0 → GR pilot.** Before claiming a Directed or Open investigation, read the
 [shared assignments and results](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
