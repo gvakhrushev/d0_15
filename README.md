@@ -22,41 +22,39 @@ and observations and distinguishes the outcomes. An application must supply
 that interpretation.
 
 An [exact nonlinear solution with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-is available for specified equations. The [new proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
-starts from the duty to keep an earlier verdict verifiable after a loss.
-Its conclusion for two scalar fields is conditional.
+is available for specified equations. The [proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж4-две-отметки-одной-шкалы)
+starts with a verdict that must stay verifiable after a loss. It recovers
+the local equations with two scalar fields under two physical conditions.
 
 ### Two open questions on one record
 
-**Which full response does D0 force?** Derive the physical access and cost
-of the same execution, or prove equivalence of its normalized first variations.
-**Why does the realized history obey the equations?** Derive which changes
-are admissible and why the full residual vanishes along refinement.
+**Do two independent checks measure one quantity?** Ask the two readers
+whether a sign stayed the same at two different marks on a scale. Change
+the last letter of each request independently. A common threshold would
+exclude at least one answer pair. The full record tells the requests apart.
+What would prevent both readers from being right about different quantities?
 
-Start with the [research ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
-and `python3 -B tools/gr_assembly.py firewall`. The ledger links the counterexamples
-and the decision to make before repeating a calculation. The command shows
-both the author's remaining premises and the assembly's review of the physical
-law. An empty list of premises can coexist with an open obligation.
+**What fixes the full cost?** Derive the actual payment for this execution
+including delayed, rejected and returned requests. For the field equations
+a controlled error in the full response after normalization and lift can suffice.
+See the [research ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
+and run `python3 -B tools/gr_assembly.py firewall` for the ordered premises
+and their independent review status.
 
-Use these three checks to test the proposed answer.
-
-1. **Can the verdict survive without the correction?** Keep the same holders,
-   signatures and deadlines. Two of nine questions change when the old name
-   changes. [Lean checks the determinant identity](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L850-L860).
-   At the turnaround, a changed answer makes initially identical lists differ.
-   Can the second holder read the corrected bit before the inverse erases it?
-   [Check the count of adjacent contacts](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
-   for the schedule that delivers the bit in time.
-2. **Can the cost be changed without detection?** Compare every record with
-   the already completed branch, including all delayed and rejected requests.
-   Establish the absolute cost of that branch before using the unitary identity.
+1. **Check the bit.** Two of nine questions require correction when the old
+   name changes. [Lean checks the identity](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L1282-L1292).
+   Read the bit before reversal. Opening that contact leaves `2l−4` adjacent
+   pairs. At `l=2` the price no longer detects the field.
+2. **Check the price.** Compare the entire record with the already completed
+   branch before normalizing. Include the work of every independent setting.
    [Work and information](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176)
-   must induce the [full price](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения)
+   must give the [full price](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения)
    on the same clock.
-3. **Can an independent change cancel the field response?** Check all 74
-   equations before eliminating the 32 internal ones. The [physical lift](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление)
-   must recover every remaining direction as the same record grows.
+3. **Check both limits.** [Two marks](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
+   bound each of the 74 responses before 32 internal equations are solved.
+   Regular solutions in scope pass the test on refinement. A
+   [residual of 3/16](02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md)
+   survives continuous changes of exact names and fails the refined test.
 
 A minimum over ways of implementing a task does not give a minimum over
 physical fields. In [ProspectiveExecution](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157)

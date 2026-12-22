@@ -36,24 +36,24 @@
 
 `prospective-native-selection` → `constitutive`, `native_sector`, `gr_operational_realization`
 
-В §7.7а–ж два держателя должны сохранить вердикт после утраты одной подписи. Пока общее свидетельство ещё можно оспорить, остановка оставляет допустимый вопрос без ответа. Сверка полной записи с исходом A нужна и для калибровки. Нормировка только по очереди B скрывает общий множитель. Это локальная заявка на проверку. В ProspectiveExecution.optimal оптимальность по-прежнему задаётся на входе.
+У двух держателей одна запись и обязательство сохранить прежний вердикт после потери подписи. Открытый разворот даёт время прочесть исправление. При l=2 чувствительность к полю исчезает. Для l>2 в (Ск43ф–х) достаточно исключить одну пару ответов на любых двух разных отметках при независимой подаче последних букв. Полная запись различает эти буквы, поэтому из проверяемости самой по себе это требование пока не выведено.
 
 **Что проверить дальше**
 
-Оставить прежние адреса, сроки, множество вопросов и доступные команды. Попытаться передать все ответы иначе и изменить число своевременных совпадений (Ск26) либо цену (Ск31). Изменение, для которого нужен второй канал или потеря старой подписи, относится к другой подготовке. Выполнить `python3 -B tools/gr_assembly.py why constitutive`.
+При одной подготовке найти обязательную проверку, которую нельзя исполнить, если возможны все четыре пары. Сохранить доступ к той же истории и обеим подачам. Отдельно проверить оплату всего возврата с настройками и отказами. Выполнить `python3 -B tools/gr_assembly.py why constitutive`.
 
 <details><summary>Результаты, условия и исходные материалы</summary>
 
-- [two-verdicts-same-clock-price](https://github.com/gvakhrushev/d0_15/blob/07f0b842e24f2b754d998f64ef781c137f7948de/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md) `native-programme-v1` · `family` — В локальной κ-задаче §7.7а–ж у двух держателей есть прежний проверенный ответ и один бит для его сохранения после потери. Предложено вывести поправку (Ск18), число совместных выдач K* (Ск26) и абсолютную оплату (Ск31) на одних часах. В (Ск34–35) полная цена §03.25 отличается от постоянной на −Γ_h Ŵ_h, где Γ_h>0. Необходимая для применения физическая допустимость проверяется отдельно. После 32 внутренних уравнений заявлен переход к 42 строкам с двумя скалярными полями в регулярном пределе. Здесь предлагается только шаг к полному закону цены.
+- [two-verdicts-same-clock-price](https://github.com/gvakhrushev/d0_15/blob/fd133d59d829abef4c693de721bfb53c48016a6e/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md) `native-programme-v1` · `family` — Для локальной задачи §7.7 сохранение старого вердикта даёт поправку (Ск18) и счёт K* (Ск26). Открытый разворот оставляет 2l−4 соседних контактов. При полной оплате на тех же часах цена меняется на −Γₕ ΔŴₕ. Отдельный тест (Ск43ф–х) связывает эту разность с двумя отметками. Если хотя бы одна пара ответов исключена при независимых подачах, то |ΔK*| ≤ 16G. Обратная укладка достигает границы. При указанном уточнении условие на всех пробах даёт 74 предельных уравнения, а после исключения внутренних переменных остаются 42. Каждое регулярное решение в заявленном классе можно поднять. Физическая обязательность теста и оплата остаются открыты.
 
 ### Материалы
 
-- [§7.7а–ж. Сравнение, цена, все вариации и оба направления предела](https://github.com/gvakhrushev/d0_15/blob/07f0b842e24f2b754d998f64ef781c137f7948de/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
-- [Проверка Lean для исправления ответа, цены и внутреннего контакта](https://github.com/gvakhrushev/d0_15/blob/07f0b842e24f2b754d998f64ef781c137f7948de/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean)
-- [Воспроизведение на фактических часах и независимых вариациях](https://github.com/gvakhrushev/d0_15/blob/07f0b842e24f2b754d998f64ef781c137f7948de/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py)
-- [Допуск, цена и реакции в условиях A–D](https://github.com/gvakhrushev/d0_15/blob/07f0b842e24f2b754d998f64ef781c137f7948de/02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
+- [§7.7ж.4. Две отметки, полный отклик и оба направления предела](https://github.com/gvakhrushev/d0_15/blob/fd133d59d829abef4c693de721bfb53c48016a6e/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
+- [Lean для поправки, оплаты, границы на число ответов и обратной укладки](https://github.com/gvakhrushev/d0_15/blob/fd133d59d829abef4c693de721bfb53c48016a6e/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean)
+- [Обе подачи на 74 строках, обратное построение и контроль 3/16](https://github.com/gvakhrushev/d0_15/blob/fd133d59d829abef4c693de721bfb53c48016a6e/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py)
+- [Допуск, цена и реакции в условиях A–D](https://github.com/gvakhrushev/d0_15/blob/fd133d59d829abef4c693de721bfb53c48016a6e/02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
 - [Почему выводы о продолжении используют заданную оптимальность](https://github.com/gvakhrushev/d0_15/blob/9dabfa0f3782d51496d26784415d7896b8a7652a/03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean)
-- [Исходная цена Cost−Info, веса историй и оператор](https://github.com/gvakhrushev/d0_15/blob/5d23e90af703efee7f0deb24517d3ead4780fdfc/01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md)
+- [Исходная цена Cost−Info, веса историй и оператор](https://github.com/gvakhrushev/d0_15/blob/fd133d59d829abef4c693de721bfb53c48016a6e/01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md)
 - [Все 327 циклов при заданном стационарном токе](https://github.com/gvakhrushev/d0_15/blob/bf82fb54c63bbe95aee5e459a30f17a27f576519/02_REGISTRY/research/A4D_GLOBAL_327_BOOK_FISHER_CAR16_MAGNETIC_WICK_AND_DARK_REVIVAL_2026_10_20.md)
 - [Передача знака Q8 и открытая оплата прежнего канала](https://github.com/gvakhrushev/d0_15/blob/fb5d6a57948d3469a4839be27ec45a7d763985ce/02_REGISTRY/research/A4D_LITERAL_GOLDEN_M1_FUTURE_MDL_Q8_ORDER_PORT_TYPED_BRIDGE_2026_10_20.md)
 - [Условная эквивалентность по наблюдаемому отклику](https://github.com/gvakhrushev/d0_15/blob/73bcbe9e9c826cf9e6868c04071e9d23f9cb0049/02_REGISTRY/research/A4D_BOOK_CAR_HOLST_WEYL_BRANSDICKE_EINSTEIN_UNIVERSALITY_2026_10_20.md)

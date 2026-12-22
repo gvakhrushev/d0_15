@@ -216,7 +216,7 @@ A projector gives an orthogonal direct sum
 \mathcal H_{total}=\mathcal H_{active}\oplus\mathcal H_{archive}.
 ```
 
-The active part carries the next readout. The complement can include unresolved address data or phase information. In the [two-list calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии), a common contact admits only matching addresses. Two different addresses must wait for the full release. Changing that deadline changes the physical test, even when the final list stays identical.
+The active part carries the next readout. The complement can include unresolved addresses or phases. In the [two-list calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения), a joint contact accepts matching addresses. If a bit changes, the two holders need separate access at the turnaround to see it before the inverse pass. With $l$ steps each way there are $2l-4$ adjacent pairs of joint contacts. At $l=2$ the final record still returns, yet this part of the response vanishes.
 
 With $K(u)=e^{-uL}$ a projected vector takes the form
 
@@ -1727,8 +1727,8 @@ spacing $\log\varphi$ would require measured values, a fixed extraction procedur
 
 The [full argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) uses results from this book at three distinct points.
 
-1. Specify which later comparisons must still distinguish the order of operations, an old name or a returned record. The separating
-  intervention of §06.6.B identifies a possible test. Whether the physical preparation admits and requires it is the first question.
+1. Identify what a later observer can vary (§06.6.B). In [the test with two marks](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж4-две-отметки-одной-шкалы),
+  sharing the final letter between the two trials removes the power to reject a false history. Independent trials must also refer to one quantity.
 2. For each proposed replacement retain the same initial state and
   task. Count the actual internal and boundary steps. For instance
   $BD^k C$ uses $k$ internal operations and two couplings. One must price that whole history on the appropriate clock in Book 03.

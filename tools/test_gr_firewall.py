@@ -122,7 +122,28 @@ class FirewallTests(unittest.TestCase):
                 write({guard.RESEARCH + "other.md": "other owner"})
                 git("commit", "-qm", "unrelated upstream change")
                 git("checkout", "-q", "topic")
-                git("merge", "--no-ff", "-qm", "bring in main", "main")
+                # This is an automatic merge of reviewed main. The pre-commit
+                # check and the subsequent full-line review must agree.
+                git("merge", "--no-ff", "--no-commit", "-q", "main")
+                self.assertEqual(guard.compare(model, "HEAD", cached=True)["decision"], "outside")
+                with self.assertRaisesRegex(ValueError, "isolated"):
+                    # No trusted main ancestor.
+                    with patch.object(guard, "main_ref", return_value="HEAD"):
+                        guard.compare(model, "HEAD", cached=True)
+                write({guard.RESEARCH + "other.md": "manual change to upstream research"})
+                with self.assertRaisesRegex(ValueError, "isolated"):
+                    guard.compare(model, "HEAD", cached=True)
+                git("restore", "--staged", "--worktree", "--source=main", "--", guard.RESEARCH + "other.md")
+                write({guard.RUN: PROTOTYPE[guard.RUN] + "# manual change\n"})
+                with self.assertRaisesRegex(ValueError, "isolated"):
+                    guard.compare(model, "HEAD", cached=True)
+                # Even the result of an automatic merge cannot import a
+                # changed replay without changing the integrated proof.
+                with patch.object(guard, "automatic_main_merge", return_value=True):
+                    with self.assertRaisesRegex(ValueError, "isolated"):
+                        guard.compare(model, "HEAD", cached=True)
+                git("restore", "--staged", "--worktree", "--source=HEAD", "--", guard.RUN)
+                git("commit", "-qm", "bring in main")
                 write(NEXT)
                 self.assertEqual(guard.compare(model, "HEAD", cached=True)["remaining"], ["- B", "- C"])
                 git("commit", "-qm", "substitution")

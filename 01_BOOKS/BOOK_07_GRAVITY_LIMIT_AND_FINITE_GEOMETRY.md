@@ -1,6 +1,6 @@
 # BOOK 07 — Gravity Limit and Finite Geometry
 
-**The open question.** Can two internal readers who must preserve the same evidence determine both gravity and matter on one history? A proposed derivation now reaches the field equations for a local class of records. Its physical assumptions and both limiting arguments await independent review. The exact solutions below have their own hypotheses.
+**The open question.** Do two independent checks still measure one quantity when a letter of the submitted order changes? On the proposed clock, a positive answer and a complete account of the cost would give the field equations for a local regular class. The physical hypotheses and both limiting arguments await independent review.
 
 **Standard-language guide.** A record stores information available to a later test. A projection selects degrees of freedom in a specified space. An operator on that space can have a
 spectrum, a heat trace and a first variation. A physical source requires the last of these on the full space of allowed changes. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
@@ -40,7 +40,7 @@ Start with a ruling on a particular answer. After a loss, the second reader has 
 [Comparing the orders](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) gives the determinant of four signed sums. This identity is [proved in Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean). A different claim concerns the physical effect of the corrections. In a single occupied channel only matching addresses can proceed immediately. The correction changes how many records must wait.
 [The price calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи) uses a common, already answered branch to check the absolute normalization of [work minus information](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176). On this clock the heat is invariant under the field changes. The feedback determinant counts the affected delays. Averaging the net expenditure of the open paths alone would miss the effect.
 
-**Test the physical step.** Keep the preparation, the holder of each record and the deadlines fixed. Can another implementation preserve every earlier answer yet change the number of delays, the calibration or an independent variation? A reader already able to consult the lost signature has a different task. [§07.29](#0729-the-seam-in-one-and-four-dimensions) gives a test for recovery from a reduced record.
+**How to challenge this step.** Keep the preparation, both holders and their rights of access fixed. Can a change of implementation preserve the required answers but alter the price or one of its independent variations? The [two-mark test](#reading-the-field-test-directly-from-the-record) shows what has to hold in a finite comparison. [§07.29](#0729-the-seam-in-one-and-four-dimensions) tests recovery from a reduced record.
 
 ### Which limit the new calculation must recover
 
@@ -48,12 +48,12 @@ In [§§7.7е–ж](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77е-ц
 Eliminating 32 internal equations leaves 42. Any other independent input still needs its own equation. With gain $\Gamma_h$ evaluated at the centre, the required estimates include
 
 $$
-\begin{aligned}\ell_h&=\Gamma_h^{-1}d\mathcal B_h,\qquad A_hR_h=I,\\
+\begin{aligned}\ell_h&=\Gamma_h^{-1}d_{\rm cmp}\mathcal B_h,\qquad A_hR_h=I,\\
 \|\ell_h-A_h^*\mathscr E_{42,h}\|_{\max,*}&\le Ch+\delta_h,\\
 (1+\|R_h\|)(Ch+\delta_h)&\longrightarrow0 .\end{aligned}
 $$
 
-$R_h$ lifts variations. Its norm matters because an error small on one set of probes can become large on the physical ones. The gain divides the derivative. Differentiating the rescaled value $\mathcal B_h/\Gamma_h$ would generally add a term.
+$R_h$ lifts variations. Its norm matters because an error small on one set of probes can become large on the physical ones. On sharp records $d_{\rm cmp}$ uses the two actual price differences for each input on each copy, divided by their signed steps. The gain divides this response. Differentiating the rescaled value $\mathcal B_h/\Gamma_h$ would generally add a term.
 
 For convergent regular centres with vanishing full residual, the conditional limit is
 
@@ -63,7 +63,7 @@ D_\Omega e=0,\quad G_{\mu\nu}=\frac32\sum_{A\in\{0,15\}}
 \qquad \Box_g\Phi_A=0,\qquad g=e^\top\eta e.
 $$
 
-The proposed recovery encodes each computable regular solution in one growing record, keeping earlier releases readable. The [simultaneous test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) changes all 42 coordinates with a single pair of histories. A vanishing normalized residual in the limit allows nonzero errors at finite mesh size. The factor $3/2$ comes from eliminating the internal variables and is specific to this source. [Use one integer inequality](#reading-the-field-test-directly-from-the-record) to check each response on the record.
+The proposed recovery encodes each computable regular solution in one growing record, keeping earlier releases readable. The [simultaneous test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) changes all 42 coordinates with a single pair of histories. A vanishing normalized residual in the limit allows nonzero errors at finite mesh size. The factor $3/2$ comes from eliminating the internal variables and is specific to this source. On exact names take the two signed changes before any continuum derivative.
 
 The [original 216-component response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) is tracked separately. A selector introduced for a particular physical model cannot settle that original question.
 
@@ -1774,27 +1774,27 @@ This gives the Cauchy property and, in a complete space, the same tail bound to 
 
 [Connes reconstruction](https://arxiv.org/abs/0810.2088) requires structure on a commutative spectral triple beyond a list of eigenvalues. The [conditional Lean statement](../03_FORMALIZATION/D0/Bridge/ConnesReconstructionBridge.lean) simply joins supplied witnesses (`ASSUMP-CONNES-RECONSTRUCTION`). [Jacobson's thermodynamic argument](https://arxiv.org/abs/gr-qc/9504004) uses the Clausius relation, local causal horizons and a specified entropy density. Counting cells in §07.50 alone supplies none of those conditions.
 
-**Return to §07.0.** For the current route to GR the decisive limit concerns the full equations on admitted histories. A convergent metric can accompany a different matter source. To use the existing solutions, first derive the compulsory comparison on the record, then its full price and the pullback of every independent variation. Check both the limit of admitted solutions and the recovery of the stated continuum solutions.
-
 ### Reading the field test directly from the record
 
-Can both verdicts survive while the field equation fails? Use the local class of §07.0. At one current copy change a single old order by either available sign. Keep every other setting and the past fixed, and update **all** uses of that sign. Let $\Delta K_*$ be the change in the number of immediately repeatable complete inputs in [Ск26](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии). This counts names, including mistakes. A sample frequency has different weights.
+Convergence of the metric alone leaves the matter source undetermined. Even two correct receipts can coexist with a failed equation. On [one exact record](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md) every continuous path through the discrete names has zero derivative, yet row 66 has response $3/16$. Change one old order, update every occurrence and keep the other controls, past and preparation fixed.
 
-Put $h=1/n$, $M=n^6$, $T=n^{12}$. Cancel the $q$ identical copies and the $D_2=3432$ paths for each signed pair, giving the integer $d=\Delta K_* /(qD_2)$. First check when a corrected bit arrives. If both lists start equal and the moving bit changes, a contact that admits only equal lists cannot deliver the correction at the turnaround. A later return can undo the change. Count the pairs of consecutive joint contacts in the actual schedule. In (Ск34) all $2l-1$ interior contacts are joint, giving $2l-2$ adjacent pairs. Opening the turnaround splits them into two runs of $l-1$ joint contacts. They contain $2l-4$ adjacent pairs in total. At $l=2$ this leaves zero sensitivity.
+* **Price.** Let $\Delta K_*$ count the change in immediate returns in [Ск26](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии). The turnaround must expose the changed bit before the inverse pass. Opening it leaves two runs of $l-1$ joint contacts, hence $b=2l-4$ adjacent pairs. Require $l>2$. Each pair contributes $N-K_*$ exits. Entry into a joint contact contributes $N^2-N$ independently of the field. With fixed heat, one copy changes the price by $-m_c j(1)b\Delta K_*$.
+* **Two marks.** Hold all but the last letter of the submitted order fixed. Ask whether the bit kept its sign at each of two different marks on the same scale. Vary the two letters independently. If each mark can give both answers, all four pairs occur. A single ordered reading rules out at least one pair. At most one mark in a row can therefore be undecided.
 
-For the same transfer and fixed schedule let $b$ be the number of those pairs. Each contributes $N-K_*$ exits. A transition from full to joint access contributes $N^2-N$ independently of the field, and a transition to full access contributes zero. The heat trace remains unchanged. The determinant changes the price by $-m_c j(1)b\Delta K_*$. Require $b>0$ before cancelling it against the same factor in the gain. Divide by the gain with that same factor in [Ск35](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77е-цена-в-физических-переменных), the cell volume $h^4$ and the step magnitude $1/M$. The absolute response density and one possible finite test are
+In [§7.7ж.4](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж4-две-отметки-одной-шкалы), take the one group with $c=f=1$ and $d=\pm1$. Its two yes counts differ by $\Delta K_*/16$. There are $G=576qD_2(16T)^3 N_D$ rows for $N_D$ starting sites, $q$ copies and $D_2=3432$ paths. Spread the changed answers one per row by filling each mark across rows before the next. [Lean checks both directions](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2743-L2809). At $h=1/n$, $M=n^6$ the exact test is
 
 $$
-r=\frac{n^8|d|}{32(2T)^4},\qquad
-r\le\sqrt h\quad\Longleftrightarrow\quad n^{17}d^2\le[32(2T)^4]^2.
+|\Delta K_*|\le16G \quad\Longleftrightarrow\quad r=\frac{n^8|\Delta K_*|}{32qD_2(2T)^4}\le73728\,N_D\,n^8/T .
 $$
 
-No real eigenvalues or small differences between large prices need be computed. A single changed link uses the original $K=h\omega$ coordinate. Multiplying that response by $h$ too early can hide a discrepancy.
+Here $r$ is the absolute price change on one copy divided by its gain, $h^4$ and the step $1/M$. Use $K=h\omega$ on links. For $n=4^j$, $T=n^{12}\sqrt n$ and a fixed interior box, the bound is of order $\sqrt h$.
 
-* **Recovery.** For the stated regular solution samples, each of the 74 densities in either direction is $O(h)$, by Ск37–40. Thus every inequality holds eventually. The tolerance $\sqrt h$ is a convenient choice tending to zero more slowly than $h$.
-* **Necessity.** For convergent regular centres, require the inequalities eventually at every free site and link on each compact interior region, for every independent current copy. The dual norm there is bounded by $74$ times the region's grid volume times $\sqrt h$. Copy weights sum to one. Earlier releases contribute the separate tail in [Ск43](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление), which must tend to zero. The full residual therefore vanishes on interior tests. The 32 internal rows and the right lift in §07.0 give the remaining equations. One passing site or one mesh cannot do this.
+* **Recovery.** The 74 densities of a lifted regular solution are $O(h)$ or smaller in both directions. Ordinary rounding suffices eventually.
+* **Necessity.** Apply the test at each free site and link on every current copy. The dual norm on a compact interior region is bounded by 74 times its grid volume times the bound above. The copy weights sum to one. Add the vanishing [earlier contribution](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) before eliminating the 32 internal directions.
 
-As a local check, use [the two signed changes](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L1254-L1268) at the [four centres](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L1426-L1456) with $n=64$. Count entries of `issued_source(n, sample, markers)` for which $nr^2>1$. Out of 148, the solution fails zero, the flat and curved stress controls fail four and eighteen, and the unrestricted control fails 118. Both stress controls use the same scalar profiles. These records use the same verification rule. Stationarity is the extra physical law in [§03.25](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action). The integer comparison applies that law under the proposed identification of the price. It does not derive the law from M1.
+[Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4017-L4048) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes. Removing matter while keeping the metric fails rows 1 and 5. The affine counterexample fails row 66. With $T=n^{12}$ the bound would be $9/8$, missing that counterexample. Indices start at zero.
+
+**What would invalidate the inference?** A single shared letter permits at most two answer pairs whatever the field. Independent letters may describe two different quantities. Showing that both trials must still measure one quantity, or that a pair must be excluded on other physical grounds, remains open.
 
 ## Sources for the historical notation
 

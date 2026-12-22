@@ -567,16 +567,22 @@ def two_tapes():
     print("Two tapes: old output fixed, hidden trace -w, positive gain for every integral seam")
 
 
+def original_clock():
+    """Use precisely the clock that generated the archived comparisons."""
+    from pathlib import Path
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "d0_paid_existence_2026_12_21"))
+    from clock334 import c
+    return vars(c)
+
+
 def clock_comparison(ring):
     """Optional comparison with the original full heat coefficients in #334."""
     import math
-    from pathlib import Path
-    from runpy import run_path
     import numpy as np
 
-    root = Path(__file__).resolve().parents[2]
-    src = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups"
-    t = run_path(str(src / "2026-12-18/check_gr_execution.py"))
+    t = original_clock()
     dot = t["product"]  # explicit contractions on Apple Accelerate
     coef, _, _ = t["thermal_coefficients"]()
     p, a, beta, theta = (t[x] for x in ("p", "a", "BETA", "ALPHA"))
@@ -790,14 +796,10 @@ def occupied_writer():
 
 def clock_writer_comparison():
     """Check both equal-length middle words against the old 33-mode heat code."""
-    from pathlib import Path
-    from runpy import run_path
     import math
     import numpy as np
 
-    root = Path(__file__).resolve().parents[2]
-    src = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups"
-    t = run_path(str(src / "2026-12-18/check_gr_execution.py"))
+    t = original_clock()
     dot, p, a, beta, theta = (t[k] for k in ("product", "p", "a", "BETA", "ALPHA"))
     coef, _, _ = t["thermal_coefficients"]()
     eps, L = 1.e-20, 44
@@ -1452,13 +1454,9 @@ def delay_response(add, mul, scale, zero, one, a, p):
 
 def second_lap_check():
     """Compare the second trace and its derivative with the actual Sk10 matrices."""
-    from pathlib import Path
-    from runpy import run_path
     import numpy as np
 
-    root = Path(__file__).resolve().parents[2]
-    src = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups"
-    t = run_path(str(src / "2026-12-18/check_gr_execution.py"))
+    t = original_clock()
     p, dot = t["p"], t["product"]
     eps = 1.e-20
     center = p*p+p**4

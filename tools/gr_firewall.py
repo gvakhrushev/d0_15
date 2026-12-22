@@ -182,6 +182,34 @@ def reviewed_changes(model, before, after):
     return out
 
 
+def main_ref(root):
+    return next((ref for ref in ("refs/remotes/origin/main", "refs/heads/main")
+                 if not subprocess.run(["git", "-C", str(root), "show-ref", "--verify", "--quiet", ref],
+                                       check=False).returncode), None)
+
+
+def in_main(root, rev, main):
+    return main and not subprocess.run(
+        ["git", "--no-replace-objects", "-C", str(root), "merge-base", "--is-ancestor", rev, main],
+        check=False).returncode
+
+
+def automatic_main_merge(root, base):
+    """A staged merge has no parents yet. Trust only Git's exact conflict-free result."""
+    pending = root / git(root, "rev-parse", "--git-path", "MERGE_HEAD").strip()
+    if not pending.is_file() or base != revision(root, "HEAD"):
+        return False
+    sides = pending.read_text(encoding="ascii").splitlines()
+    if len(sides) != 1 or not in_main(root, sides[0], main_ref(root)):
+        return False
+    try:
+        tree = git(root, "merge-tree", "--write-tree", base, sides[0]).strip()
+        return tree == git(root, "write-tree").strip()
+    except subprocess.CalledProcessError:
+        # Conflict or older Git. Keep the full check.
+        return False
+
+
 def compare(model, base, ref=None, *, cached=False, paths=None):
     root = model["root"]
     base = revision(root, base)
@@ -189,6 +217,10 @@ def compare(model, base, ref=None, *, cached=False, paths=None):
     if paths is None:
         revs = ("--cached", base) if cached else (base, dest)
         paths = set(git(root, "diff", "--no-renames", "--name-only", "-z", *revs, "--").split("\0")) - {""}
+        # Already reviewed on main. As in check_line, always inspect the
+        # complete argument and both replays, even on a clean merge.
+        if cached and not paths.intersection((ARGUMENT, RUN, LEAN)) and automatic_main_merge(root, base):
+            paths = set()
 
     def reader(rev):
         tree = None
@@ -216,16 +248,10 @@ def check_line(model, head, main=None):
     if not lines or lines[0].split()[1:2] != [BEFORE]:
         raise ValueError("firewall STOP: cannot trace PR 334 to its pre-prototype parent")
     last = None
-    if not main:
-        main = next((ref for ref in ("refs/remotes/origin/main", "refs/heads/main")
-                     if not subprocess.run(["git", "-C", str(root), "show-ref", "--verify", "--quiet", ref],
-                                           check=False).returncode), None)
+    main = main or main_ref(root)
     for line in lines:
         child, parent, *merges = line.split()
-        if merges and main and all(
-            not subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", rev, main],
-                               check=False).returncode for rev in merges
-        ):
+        if merges and all(in_main(root, rev, main) for rev in merges):
             # Main is separately reviewed. Include conflict resolutions and actual MVP changes.
             names = git(root, "diff-tree", "--cc", "--no-commit-id", "-r",
                         "--name-only", "-z", child)
