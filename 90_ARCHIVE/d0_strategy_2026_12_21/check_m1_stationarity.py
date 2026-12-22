@@ -1,4 +1,4 @@
-"""Check archive overlaps, prediction, mixed responses and four comparisons using the untouched #334 price."""
+"""Check two independent readings, old units, smooth continuations and full prices on the pinned #334 counters."""
 from hashlib import sha256
 from itertools import combinations_with_replacement
 from pathlib import Path
@@ -213,7 +213,7 @@ def prices(c, markers):
 
 
 
-def count_at_base(c, markers):
+def count_at_base(c, markers, *, current=False):
     """At each base use all the owner's thresholded loops, including both
     sectors. Read the part of K tagged by its starting node, before division."""
     import types
@@ -224,7 +224,8 @@ def count_at_base(c, markers):
         out, = (f for f in fn.co_consts if isinstance(f, types.CodeType) and f.co_name == name)
         return out
 
-    term = inner(inner(c.issued_source.__code__, "experiment"), "term")
+    read = c.issued_differences if current else c.issued_source
+    term = inner(inner(read.__code__, "experiment"), "term")
 
     def count(n, sample):
         counts = {}
@@ -237,14 +238,15 @@ def count_at_base(c, markers):
                     assert key not in counts and isinstance(value, (int,np.integer))
                     counts[key] = int(value)
 
+        m, T = n**6, n**12*(math.isqrt(n) if current else 1)
+        opts = {"widths": (m, T)} if current else {}
         assert sys.getprofile() is None
         try:
             sys.setprofile(capture)
-            assert c.issued_source(n, sample, markers, pad) == 0
+            assert read(n, sample, markers, pad, **opts) == 0
         finally:
             sys.setprofile(None)
         assert len(counts) == 4*3*4*2
-        m, T = n**6, n**12
         return 2*(2*T//m)**3*sum(counts.values())
 
     return count
@@ -1245,12 +1247,8 @@ def comparison_unit(c, markers):
             assert ratio == Q(3,16)*det and wide == 2*sheet
 
 
-def association(c, markers):
-    """Same receipts paired by actual trial vs independent trials, Sk43f-x.
-    Revise only the counter (the ten original imports are byte-identical)."""
-    from collections import Counter
-    from fractions import Fraction as Q
-    from itertools import product
+def revised_clock(c, markers):
+    """Revise only the counter (the ten original imports are byte-identical)."""
     from importlib.util import module_from_spec, spec_from_file_location
 
     rev = "fd133d59d829abef4c693de721bfb53c48016a6e"
@@ -1267,6 +1265,14 @@ def association(c, markers):
     dial = module_from_spec(spec)
     spec.loader.exec_module(dial)
     assert dial.literal_retention() == markers
+    return dial
+
+
+def association(dial, markers):
+    """Same receipts paired by actual trial vs independent trials, Sk43f-x."""
+    from collections import Counter
+    from fractions import Fraction as Q
+    from itertools import product
 
     # At fixed f=c=1, rehearse the complete return and the reversible
     # conversion of the sign for every table on four old numbers.
@@ -1356,7 +1362,178 @@ def association(c, markers):
                   (n,label,sorted(missed),peak*D,L*peak,exponent,L*L*energy/148),flush=True)
 
 
+def reproduce_bit():
+    """Independent private decisions and a deliberately shared choice."""
+    from fractions import Fraction as Q
+    from itertools import product
+    for r,s in product([Q(j,16) for j in range(17)],repeat=2):
+        same=r*s+(1-r)*(1-s)
+        assert (same>Q(1,2)) == ((2*r-1)*(2*s-1)>0)
+    p=(sp.sqrt(5)-1)/2
+    masses=[p**2,2*p**3,p**4]
+    assert sp.simplify(sum(masses))==1 and all(0<w and w<sp.Rational(1,2) for w in masses)
+    for j,k in product(range(101),repeat=2):
+        if abs(j-k)>=25:
+            continue
+        hits=[m for m in (25,50,75) if (j>=m)!=(k>=m)]
+        assert len(hits)<=1
+    print("Shared thresholds, largest disagreement < 1/2",float(max(masses)))
+    # Smoothing an exterior derivative of a C^6 coframe with C^6 torsion data.
+    assert 6-Q(6,7)==6*Q(6,7)==Q(36,7)
+    assert 7<10<Q(72,7)<12
+
+
+def smooth_saddle(dial, markers):
+    """All old readings coincide. Torsion and Sk40 are imposed on the
+    smooth centres before the new sign rounding, on a unit torus."""
+    from fractions import Fraction as Q
+    from functools import lru_cache
+    from itertools import combinations
+
+    signature, pairs = (1,-1,-1,-1), list(combinations(range(4),2))
+    x = sp.Symbol("x")
+    f = (4*x*(1-x))**8
+    # These exact end jets ensure C^7 and vanishing values/gradients.
+    for j in range(8):
+        assert f.diff(x,j).subs(x,0)==f.diff(x,j).subs(x,1)==0
+    C = Q(3,128)*Q(sp.integrate(sp.diff(f,x)**2,(x,0,1)))
+    print("Unit torus, 56 internal equations at the centres. Matter coefficient", C, float(C))
+    count = count_at_base(dial, markers, current=True)
+
+    # Transport one old y sign over the old four-cell, including the
+    # changing local ruler. Compare actual integers, no division or fit.
+    for b,n in ((4,4),(4,256),(16,65536)):
+        m,t=n**6,n**12*math.isqrt(n)
+        steps=n//b
+        phases=range(steps) if steps<=64 else (0,1,steps//2,steps-1)
+        rows=[]
+        for j in phases:
+            inc=Q(m,b**6)*(1+Q(j,4*n))
+            assert inc.denominator==1
+            def start(x):
+                v=[0]*74
+                for k in (0,5,10,15,64,65):
+                    v[k]=m
+                v[64]+=(2*j+x[0])*n**5//8
+                if x==(0,)*4:
+                    v[66]=inc.numerator
+                return tuple(v)
+            d=count(n,start)
+            assert abs(d)*b**6==96*n**48
+            rows.append(d)
+        assert len(set(rows))==1
+        assert abs(rows[0])*steps**4*b**10==96*n**52
+        print("One old sign transported",b,n,len(rows),"time layers",abs(rows[0])*steps**4*b**10//n**52)
+
+    # Only parallel neighbours transverse to this link can occur in a
+    # single loop. Count both boundary types from one isolated jump, and
+    # every interior type from the constant array. This is one experiment.
+    for b,n in ((4,4),(4,256),(16,16),(16,65536)):
+        m,t=n**6,n**12*math.isqrt(n)
+        flat=tuple(m if r in (0,5,10,15,64,65,66) else 0 for r in range(74))
+        s=n//b
+        delta=[0]*74
+        delta[22]=s**5    # K in direction 1, boost 01, sector 0
+        sole=dial.issued_differences(n,lambda x:flat,markers,
+                                     {(0,1,0,0):delta},widths=(m,t))
+        fill=tuple(v+w for v,w in zip(flat,delta))
+        assert count(n,lambda x:flat)==0
+        interior=count(n,lambda x:fill)
+        full=s**3*(sole+(s-1)*interior)
+        scale=Q(full*b**9,32*n**2*(2*t)**4)
+        assert sole==interior
+        print("One old angular sign",b,n,"excess over 1/4",scale-Q(1,4))
+        assert abs(scale-Q(1,4)) < Q(1,n**2)
+
+    # Shift only the local y. On a non-unit frame the mixed response
+    # reads the cofactor, not the reciprocal scale of that frame alone.
+    for n in (4,16,64):
+        from itertools import combinations
+        m,t=n**6,n**12*math.isqrt(n)
+        init=[0]*74
+        for r in (0,5,10,15,64,65):
+            init[r]=m
+        init[0]=3*m//2
+        init[1]=m//4
+        init[5]=3*m//4
+        init[10]=5*m//4
+        init[66]=m//2
+        adj=sp.Matrix(4,4,[Q(v,m) for v in init[:16]]).adjugate()
+        hits=0
+        peak=Q(0)
+        for r in range(4):
+            for k,(i,j) in enumerate(combinations(range(4),2)):
+                jump=[0]*74
+                jump[16+6*r+k]=1
+                where=tuple(int(a==r) for a in range(4))
+                def change(d=None):
+                    base=tuple(v+(m//4 if d is not None and a==66+d else 0) for a,v in enumerate(init))
+                    return dial.issued_differences(n,lambda x:base,markers,{where:jump},widths=(m,t))
+                normal=change()
+                for d,other,sign in ((i,j,1),(j,i,1 if i==0 else -1)):
+                    raw=Q((change(d)-normal)*n**9,32*n**2*(2*t)**4)
+                    target=sign*Q(adj[r,other])/16
+                    peak=max(peak,abs(raw-target))
+                    assert abs(raw-target)<Q(1,n**2)
+                    hits+=int(target!=0)
+        print("Same clock cofactor",n,hits,float(peak),flush=True)
+
+    def nearest(z):
+        return (2*z.numerator+z.denominator)//(2*z.denominator)
+
+    def price(b,n,i,frame,side):
+        # H=1/b, phase 2*b*x^i. Coordinates of the owner are in half steps.
+        m,T=n**6,n**12*math.isqrt(n)
+        period=n//(2*b)
+        assert n%(2*b)==0
+        flat=tuple(m if r in (0,5,10,15,64,65) else 0 for r in range(74))
+
+        @lru_cache(None)
+        def record(j):
+            s=Q(j,2*period)%1
+            a=4*s*(1-s)
+            lam=1+side*Q(1,16*b**7)*a**8
+            dlog=side*Q(4,b**6)*a**7*(1-2*s)/lam
+            out=list(flat)
+            if frame:
+                for r in range(4):
+                    out[5*r]=nearest(m*lam)
+            else:
+                out[64]=nearest(m*lam)
+                out[66+i]=nearest(m*4*signature[i]*dlog)
+            for r in range(4):
+                if r==i:
+                    continue
+                k=6*r+pairs.index(tuple(sorted((r,i))))
+                coeff=signature[r]*(1 if r<i else -1)*dlog
+                out[16+k]=nearest(n**5*coeff)
+                if frame:
+                    out[40+k]=out[16+k]
+            if s==0:
+                assert (lam,dlog)==(1,0) and tuple(out)==flat
+            return tuple(out)
+
+        assert all(record(j)==flat for j in range(0,2*n+1,n//b))
+        charge=sum(count(n,lambda x:record(2*j+x[i])) for j in range(period))
+        return -Q(charge*(2*b)*n**3*b**12,32*n**2*(2*T)**4)
+
+    print("1/H   n   field     axis    B- / H^12     B+ / H^12      mean / limit")
+    for b,n in ((4,64),(4,256),(4,1024)):
+        assert count(n,lambda x:tuple(n**6 if r in (0,5,10,15,64,65) else 0
+                                      for r in range(74)))==0
+        for frame in (False,True):
+            for i in (0,1):
+                test=[price(b,n,i,frame,side) for side in (-1,1)]
+                target=signature[i]*(-2 if frame else 1)*C
+                ratio=sum(test)/(2*target)
+                print("%2d %4d %8s %4d % .11g % .11g  %.10g" %
+                      (b,n,"frame" if frame else "matter",i,*test,ratio),flush=True)
+                assert all(a*target>0 for a in test)
+                assert abs(ratio-1)<{64:Q(5,6),256:Q(1,15),1024:Q(1,200)}[n]
+
+
 if __name__ == "__main__":
+    reproduce_bit()
     geometry()
     symbols()
     weights()
@@ -1367,7 +1544,9 @@ if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         owner = read_owner(Path(tmp))
         markers = owner.literal_retention()
-        association(owner, markers)
+        dial = revised_clock(owner, markers)
+        association(dial, markers)
+        smooth_saddle(dial, markers)
         comparison_unit(owner, markers)
         archive_overlap(owner, markers)
         price_from_prefix(owner, markers)

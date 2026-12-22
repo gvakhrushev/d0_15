@@ -512,6 +512,57 @@ theorem finite_overlap (m : ℕ) (x : ℝ) (hx : 0 ≤ x) (hi : x ≤ 1) :
     _ = ((1-x)*(1+x))^m := (mul_pow ..).symm
     _ ≤ 1 := pow_le_one₀ (mul_nonneg (by linarith) (by linarith)) (by nlinarith [sq_nonneg x])
 
+/-- With private draws the sign of the agreement advantage is the sign
+of the product of the two biases. No uniform lower bound is needed. -/
+theorem private_sign (p q : ℝ) :
+    1/2 < p*q+(1-p)*(1-q) ↔ 0 < (2*p-1)*(2*q-1) := by
+  constructor <;> intro h <;> linarith
+
+/-- If two separately produced bits agree more often than chance on
+each pair of consecutive encodings of the same centre, no such test
+can distinguish the endpoints with opposite majorities. -/
+theorem overlap_chain (p q : ℕ → ℝ) (N : ℕ)
+    (initial : 1/2 < p 0)
+    (same : ∀ j, j < N → 1/2 < p j * q j + (1-p j)*(1-q j))
+    (step : ∀ j, j < N → 1/2 < p (j+1)*q j + (1-p (j+1))*(1-q j)) :
+    1/2 < p N := by
+  have forward (a b : ℝ) (h : 1/2 < a) (h' : 0 < (2*a-1)*(2*b-1)) :
+      1/2 < b := by
+    by_contra! he
+    exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos
+      (show 0 ≤ 2*a-1 by linarith) (show 2*b-1 ≤ 0 by linarith))) h'
+  suffices aux : ∀ j, j ≤ N → 1/2 < p j from aux N le_rfl
+  intro j hj
+  induction j with
+  | zero => exact initial
+  | succ j ih =>
+    have a := forward (p j) (q j) (ih (by omega)) ((private_sign ..).mp (same j hj))
+    exact forward (q j) (p (j+1)) a (by
+      rw [mul_comm]
+      exact (private_sign ..).mp (step j hj))
+
+/-- Adding the measured drops on s^4 fine sites gives the transported
+price of one old sign in the affine control. -/
+theorem old_cell (b s : ℕ) (layer : ℕ)
+    (h : layer * b^6 = 96*(b*s)^48) :
+    (layer * s^4)*b^10 = 96*(b*s)^52 := by
+  calc
+    _ = (layer*b^6)*(b*s)^4 := by ring
+    _ = _ := by rw [h]; ring
+
+/-- A signed quadratic sector survives opposite perturbations even when
+each issued price has an independent bounded error. -/
+theorem paid_saddle (B a q r lo hi : ℝ)
+    (neg : q + r < 0)
+    (l : lo ≤ B-a+q+r) (h : hi ≤ B+a+q+r) :
+    lo < B ∨ hi < B := by
+  by_contra! hf
+  linarith
+
+#print axioms private_sign
+#print axioms overlap_chain
+#print axioms old_cell
+#print axioms paid_saddle
 #print axioms retained_association
 #print axioms recover_actual
 #print axioms full_association_bound
