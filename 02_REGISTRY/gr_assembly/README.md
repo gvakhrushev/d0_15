@@ -9,12 +9,118 @@ existing authorities. No graph label by itself promotes a scientific claim.
 
 For the shared 18 November GR results and the current physical-price question, see the [evidence register](../research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md). The [22 October research notes](#research-notes-from-22-october) are retained below.
 
+## One family and the stop rule
+
+[Scope A–D](../research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md) fixes
+the question. The [Russian guide](../research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+states the finish criteria. Use the same application and its existing hypothesis
+map throughout. No separate progress table is kept.
+
+```sh
+python3 -B tools/gr_assembly.py finish
+python3 -B tools/gr_assembly.py finish --target work
+python3 -B tools/gr_assembly.py firewall --cached
+python3 -B tools/gr_assembly.py finish --lean --base origin/main
+python3 -B tools/gr_assembly.py finish --require-closed
+```
+
+1. Pick a key in `derive`. Follow the author's remaining inputs in order.
+   Quote the selected key's exact text returned by `--target` in the proof,
+   derive it and change the end-to-end replay. Preserve the existing quotation
+   for a removed §7 bullet when `first_author_quote` is present. After the last
+   bullet, a new retained quote and derivation can still go to review.
+2. A quote is a **request for review**. Do not quote it twice. In the existing
+   hypothesis map bind the claim to published evidence with an excerpt containing
+   the quote and derivation. A proposal retains its hypotheses until this step.
+   For a reviewed change of route use an independently pinned exclusion for the
+   same work and carrier. Keep the remaining physical inputs. A repeated negative
+   question or a new label for the same result earns no step.
+3. The Git comparison preserves the declared GR goal, methods and interfaces.
+   It covers §7, its followups, D0_GR research notes and the active archives
+   `d0_strategy_2026_12_21` and `d0_paid_existence_2026_12_21`. CI compares the
+   PR merge tree to the base on every branch. The original #334 history also
+   retains its per-commit check. Standalone work elsewhere keeps its own scope.
+4. Once a step is accepted, use the next open consumer of that result. Stop when
+   the existing assembly discharges GR. A reviewer must check physical necessity,
+   exact units, the whole variational domain and the same carrier or proved
+   transport. A successful command cannot sign the decision or change a claim.
+
+[GRFinish.lean](GRFinish.lean) is a conditional consumer of the existing
+`D0GRExecution.first_reading_iff`. It proves the count equivalence on all copies
+and signs, transfers vanishing residuals through a right inverse and proves
+both implications and existence of a curved history from `Limits`, `Admission`
+and `Work`. Copies are nonempty. An off-shell limit supplied by `Limits`
+provably has a nonvanishing weighted residual. On this route, the error
+after division by the actual positive gain
+is weighted by `1 + ‖lift‖`. The concrete fields, norm, projection, reading
+obligation and analytic estimates require physical and mathematical review.
+
+For the [paid interval in §7.7с.2](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи),
+`Family.fromPaidCalls` applies that same theorem. The three overlaps give a
+common normalization. `paid_interval` then fixes the charges from disclosure
+to delivery. `hidden_child` uses the full contraction on both columns.
+`PaidInterval.estimate` still needs the actual analytic estimate on that stage,
+including the first charge. Its weighted decay is an explicit hypothesis.
+A direct proof of `Work` remains sufficient.
+
+[The Lean check](../../tools/CheckGRFinish.lean) traverses elaborated proof
+dependencies. New disconnected consumer lemmas and changed disconnected §7
+proofs fail. Older unused lemmas are left in place. A stronger application may
+define `D0.GRFinish.selected : Family` and prove `D0.GRFinish.realization` with
+the same conclusion for that family, removing at least one physical premise.
+The checker prints `remaining_inputs` and accepts them only in their original
+order. With `--base` an application cannot restore an input already eliminated.
+Syntactic reachability does not establish the validity of the interpretation.
+
+## GR progress
+
+[VIEW.md](VIEW.md) shows the current share of mandatory GR obligations
+discharged by independently accepted applications. For a fixed goal take
+the union of required steps within a method and the intersection across
+alternative methods. Include the final composition itself. Each distinct
+obligation counts once, including shared prerequisites. The denominator is
+fixed for a comparison. Changing the goal, methods or interfaces invalidates
+the comparison. The numerator uses the existing assembly's accepted
+witnesses with all inputs discharged. A proposed result, retained assumption,
+test count or reviewed exclusion contributes zero.
+
+```sh
+python3 -B tools/gr_assembly.py progress
+python3 -B tools/gr_assembly.py progress --base origin/main --ref HEAD --require-increase
+python3 -B tools/gr_assembly.py progress --cached
+```
+
+The first command lists the open steps and the decision, reviewer and digest
+for each accepted witness. The second compares two Git trees. The third
+compares HEAD and the index. Use the cumulative PR comparison at Ready.
+The decision uses strict set inclusion, so a gain cannot offset a loss.
+A 100% score requires the accepted final GR composition. There is no estimate
+of elapsed effort or automatic change to a public scientific claim.
+
+Every PR gets a GitHub Actions summary with its base, checked tree, change
+in percentage points and newly accepted steps. The GR research gate checks
+both registered tasks and actual changes, including the shared §7 line,
+GR research files, gravity and A4D proofs, active GR archives and applications.
+It includes the pilot's `direct/` and `open/` results and research source
+directories cited by the assembly, even for a new file with a neutral name.
+The pilot's administrative tools and general books stay outside this rule.
+A CONTROL label cannot exempt a research change. Put research in the
+registered paths and declare its owning task. General programme policy,
+CI and unrelated work receive the same summary without a growth condition.
+
+Use a Draft to present the proof and obtain independent review. Pin the
+published proof and review commits in the existing application there.
+Only then mark it Ready. A GR research PR with no new accepted step fails
+at Ready. A lost acceptance fails even in Draft. Reviewed exclusions remain
+visible for the next attempt. The separate scope and Lean checks still apply.
+
 ## Which physical step is still missing?
 
 Follow [the argument on a single execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
 from the first record through equations Ск16–17. If the list is empty,
-check the [three quoted assumptions](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
-against the same preparation, the delayed outputs and the lift in Ск41–43.
+check the [early answer](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
+and the [payment](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи)
+against the same preparation, delayed outputs and lift in Ск41–43.
 The [pending application](VIEW.md#proposals-awaiting-independent-review) names
 the physical question. Use the first two commands to distinguish the submitted
 substitution from the premises accepted in the assembly. Run from the repository root.
@@ -38,6 +144,20 @@ with this snapshot before working on a premise. The two replay commands use
 NumPy, SciPy, SymPy and the installed Lean libraries. They test the derivations
 under their stated assumptions. Independent acceptance of the physical inputs
 is still required.
+
+## Repeated inputs
+
+`python3 -B tools/gr_assembly.py check` shows `repeated_inputs` across the
+declared methods. `why positive_gr` shows that target only. Dispatch and the
+default `firewall` show the check for the task's consumer.
+
+For one method, a listed input is also required through a sibling if
+**every** registered route through that sibling requires it. The check
+takes unions within each method and intersections across alternatives.
+For example, `positive_gr` uses `matter_source_ward` directly and through
+`soundness` and `recovery`. Check the shared proof once and verify the maps
+at each use. This calculation covers declared `requires` edges only.
+It changes no proof input, review, launch permission or closure decision.
 
 ## Parallel helpers for one open premise
 
@@ -492,19 +612,26 @@ result on its own interface when it does not yet transport to
 
 ## Current scientific gate
 
-The application `two-verdicts-to-constitutive` on [#334](https://github.com/gvakhrushev/d0_15/commit/23886b1b47c1e0538ec447f7ddd5b29169397805) needs both the
-[first reading in §7.7ж.5](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
-and [the paid transfer in §7.7с.2](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи) on the same record.
-The [review of the affine case](reviews/sharp-receipts-do-not-select-fields.md)
-rules out one argument. A continuous path through exact names can leave
-a response of 3/16. Compare both actual changes of order on each input.
-The application concerns a regular local family with two scalar readings.
+For [#334](https://github.com/gvakhrushev/d0_15/commit/d55d7243cd820e5790cc4cbe482e645586f25ccc) use the two open inputs in
+[`two-verdicts-to-constitutive`](VIEW.md#proposals-awaiting-independent-review).
+A differentiable test of exact names can [miss a response of 3/16](reviews/sharp-receipts-do-not-select-fields.md).
+Use both signed changes on the same record.
 
-| Try to falsify | What must stay fixed | Where it changes the conclusion |
-|---|---|---|
-| First reading | Send either last letter after fixing the input bit. The receiver must tell if a mark rose by one before the return, with just the output bit. | Only at the last mark is the answer known without the bit. This gives the bound in Ск43ч. Rewriting the input or disclosing the letter in time invalidates the inference. |
-| Full payment | Keep the preparation, gross code, failures, both readers and the final transfer. Can the reader condition on a receipt time or use a separate display? | The scheduled queries use the same name at each overlap. With R fixed, contraction of the entire clock excludes a charge moved through the waiting child. Include the surviving initial factor and every independent reaction in Ск86ж–з. |
-| Physical lift and recovery | Every independent input on every current copy, the collar and earlier releases | After dividing by the actual gain and signed step, the bound vanishes for T=n¹²√n, M=n⁶. Use all 74 rows before solving the 32 internal equations. Regular solutions in scope pass after rounding. |
+| What must be established | Decisive comparison |
+|---|---|
+| [Admission](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) | Withhold one new letter. Can the receiver still verify the old one? Follow the original input through VJg. A fresh preparation at Jg can conceal an incorrect reply. |
+| [Work](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания) | Move a payment between the ends of a contact. What could the payer read before it was due? Include information received earlier, failures and both ends of every trial. |
+
+With both inputs, check the actual gain and the error in the full dual norm.
+Keep 74 rows until the 32 internal equations have been solved. Check recovery
+on the declared regular class with both scalar readings.
+
+[Equal price on a wave](reviews/central-bill-does-not-fix-matter-response.md) and
+[equal gain on all returns](reviews/same-gain-returns-do-not-fix-source.md)
+test different premises of `constitutive`. The latter permits a local fee
+with no field input. The change from 54 to 55 active results reserves one
+entry for this second exclusion. It preserves the first decision and its
+evidence. Neither review accepts the proposed application.
 
 Run `python3 -B tools/gr_assembly.py firewall` for the ordered inputs and
 `python3 -B tools/gr_assembly.py why constitutive` for the proposed application.

@@ -19,7 +19,8 @@ tracks source reconstruction on a shared history, clock and preparation effects,
 and independent tests of equation equivalence. Its linked index records the
 evidence, unresolved premises and a reproducible check for each direction.
 
-Every handoff carries the [shared prospective-minimality focus and closure roadmap](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution).
+Every handoff carries the [M1 proof method](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
+and the [shared prospective-minimality focus and closure roadmap](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution).
 The native front derives the complete Cost-Info/continuation law and why
 continuation is required or favoured; the existing `optimal` premise and
 conditional current/entropy assumptions must remain visible until discharged. Reuse the
@@ -38,6 +39,18 @@ inputs. Keep its actual sensitivity, absolute Book
 anchor, continuation partition weights and source residuals. The global
 result-family map supplies the parent substitution for bounded work;
 this instruction creates no additional queue or scientific owner.
+
+For the active §7 line, [one admitted family is the target](../02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен).
+Run `python3 -B tools/gr_assembly.py finish` before opening more work.
+Use the same application for a stronger result and send a submitted premise
+to review. A second proof of a settled input needs a changed mathematical
+question or an explicit independent-review assignment.
+
+[GR coverage](../02_REGISTRY/gr_assembly/README.md#gr-progress) comes from
+the accepted obligations of the existing graph. Each PR gets a comparison
+with the checked base. At Ready a GR research PR must gain at least one
+mandatory obligation and lose none. Keep its proof, independent decision
+and final application in the same PR. Other PRs have no growth requirement.
 
 ## Default GR execution: finish the exact positive nonlinear example
 
@@ -112,7 +125,7 @@ This is composition data, not a second queue or claim-status registry:
 | Common objects | Carrier, full action, norm, source/comparator and refinement maps used by the consumer |
 | Consumer | Exact parent premise and substitution location; the premise removed, or the missing application/transport for a supporting result |
 | Write surface | Disjoint paths and one branch/worktree owner |
-| Decisive check | Structural inequality, invariant, variational identity or other smallest proof/check that decides the missing step; negative control where relevant |
+| Decisive check | Smallest structural proof or test that decides the step, with a negative control where relevant. What fails when a proposed condition is weakened or removed? |
 | Assembly | One `Assembly: TASK-ID` line, a registered interface/work key and separate start/completion premises |
 
 Use the phases **verification kernel → interpretation and generic transfer →
@@ -206,13 +219,18 @@ actually revised, not a bulk cosmetic migration.
 
 1. Synthesize the existing proof of the parent statement, retaining every open
    assumption. Identify the next missing premise or application and its phase;
-   write the derivation in its primary artifact. Use representation theory and
-   classification before candidate searches.
+   write the derivation in its primary artifact. For necessity, negate the
+   premise on the same inputs. Name the check another observer can repeat
+   and trace any external choice in both the alternative and the proposed
+   rule. Stop if neither outcome would change the parent proof or its route.
+   Use representation theory and classification before candidate searches.
 2. Apply KILL-FIRST only to unresolved gates:
    type → representation/Hom-space → symmetry → moduli → flat limit → variation
    → constraint quotient → exact finite spectrum → physical interpretation.
    Stop a candidate at its first failure. Do not replay already owned gates.
-3. Test the changed argument with the smallest decisive check. A finite exact
+3. Test the changed argument with the smallest decisive check. Apply the
+   [removal test](../README.md#checking-for-extra-conditions) before adding
+   conditions and again on the reduced set. A finite exact
    calculation gets a certificate when it bears on the conclusion. An analytic
    proof is not replaced by collecting more numerical ranks. Lean follows
    **classify once, specialize late**, after the mathematical interface stabilizes.
@@ -243,6 +261,14 @@ Compare actions only when action equality is necessary; equality of physical
 operators or a controlled response remainder may suffice. Do not identify
 geometric and full matter responses, fit a source to the output, change a norm,
 or assume the desired Einstein equation in admission conditions.
+
+The optional `d0-criteria` block in an existing brief asserts an exact,
+irredundant conjunction on its rows. The dispatcher, lifecycle commands
+`start`, `resume` and `retire`, and `validate_agent_protocol.py` check the
+brief. Dispatch and `validate_pr_contract.py` also check blocks in the PR
+body. Keep any evidence needed after retirement in the proof or PR.
+For exploratory tables use plain CSV and `python3 -B tools/check_criteria.py cases.csv`.
+A mismatch or removable column exits 1. Malformed or one-sided data exit 2.
 
 ## Validation budget
 

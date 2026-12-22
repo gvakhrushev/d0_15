@@ -42,6 +42,10 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Compare accepted GR obligations with the actual PR base
+        if: github.event_name == 'pull_request'
+        run: python -B tools/gr_assembly.py progress --ci
+
       - name: Install certificate dependencies
         run: pip install -r requirements.txt
 
@@ -83,6 +87,41 @@ jobs:
           python tools/test_gr_assembly.py
           python tools/gr_assembly.py check
           python tools/gr_assembly.py render --check
+
+      - name: Select the GR consumer when its proof or checker changes
+        id: gr_finish
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            BASE=$(PYTHONPATH=tools python -B -c 'import gr_firewall as g; print(g.ci_revisions()[0])')
+          fi
+          if [[ -z "$BASE" || "$BASE" == 0000000000000000000000000000000000000000 ]]; then
+            BASE=HEAD
+            echo "selected=true" >> "$GITHUB_OUTPUT"
+          elif ! git diff --quiet "$BASE" HEAD -- tools/gr_finish.py tools/CheckGRFinish.lean \
+              02_REGISTRY/gr_assembly/GRFinish.lean 03_FORMALIZATION/lean-toolchain \
+              03_FORMALIZATION/lake-manifest.json \
+              02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean; then
+            echo "selected=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare the narrow GR proof
+        if: steps.gr_finish.outputs.selected == 'true'
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: "03_FORMALIZATION"
+          build-args: "Mathlib.Algebra.Group.Defs"
+          use-mathlib-cache: "true"
+          use-github-cache: "true"
+          test: "false"
+          lint: "false"
+
+      - name: Check both directions on a single GR family
+        if: steps.gr_finish.outputs.selected == 'true'
+        run: python -B tools/gr_assembly.py finish --lean --base "${{ steps.gr_finish.outputs.base }}"
 
       - name: Python syntax
         run: python -m compileall -q tools 04_CERTIFICATES

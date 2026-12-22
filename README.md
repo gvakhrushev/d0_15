@@ -10,6 +10,79 @@ physical theory.
  · [Books](#books) · [Results](#find-a-result) · [Checks](#reproduce-a-result)
  · [Working in the repository](AGENTS.md)
 
+## When the GR derivation is finished
+
+The [scope agreed in A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
+requires **one physically justified family**. Keep the complete price, independent
+variations, forward limit and recovery on that family. Universal uniqueness of
+the apparatus and RAW-216 are separate questions.
+
+Run `python3 -B tools/gr_assembly.py finish` before starting. It reads the
+existing assembly and shows which inputs are open and which need review.
+The [Russian decision guide](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+and the [Lean consumer](02_REGISTRY/gr_assembly/GRFinish.lean) distinguish
+the conditional theorem from an accepted physical application.
+`finish --require-closed` fails while the GR assembly is open.
+
+The [current percentage](02_REGISTRY/gr_assembly/VIEW.md) counts mandatory GR
+obligations with independently accepted applications. Each PR shows its change.
+A GR research PR needs a strict increase with no losses at Ready. Use
+`python3 -B tools/gr_assembly.py progress --base origin/main --require-increase`
+to [check the same rule](02_REGISTRY/gr_assembly/README.md#gr-progress).
+
+## M1 and independent verification
+
+**Assume the proposed rule fails. Which required check can a second observer
+no longer perform?** Fix the preparation, allowed operations and the evidence
+available to that observer. Say in advance [what would refute the claim](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L287-L301)
+and how to repeat the test without relying on the first observer's verdict.
+
+Suppose a future question requires different answers in two cases. If all
+available evidence is identical, no reader can reliably tell which answer
+to give. That contradiction forces the system to preserve the distinction.
+It leaves open how the system records it.
+
+[M1](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L513-L531) rules out
+dependence on a compulsory external catalogue. Apply it **to the choice of
+rule itself**, including our preferred rule. Can every alternative be shown
+to lose a required distinction or to need an extra choice that the system
+cannot supply? One admissible counterexample defeats necessity. A successful
+replay of a chosen rule establishes only what that rule does.
+
+Use the [proof by contradiction in Book 00](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L438-L460)
+and the [D0 proof method](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification).
+Before calculating, say which step in the full argument each outcome would
+change. If neither would, stop and revisit the missing premise.
+
+### Checking for extra conditions
+
+**What breaks if we drop this condition?** Hold the task and the required
+answer fixed. Try the existing proof with one less condition, then with a
+weaker one. A failed proof step tells us where to look for a counterexample.
+After a successful removal, test the remaining conditions again.
+
+For a finite decision, label each case independently of the proposed test.
+This example checks for the two distinct roots of $t^2-t-1$ in either order.
+`A` checks that the sum is $1$ and `B` that the product is $-1$. A `1`
+means the pair meets the goal or passes the named condition. The last two
+rows show what each condition prevents.
+
+```sh
+python3 -B tools/check_criteria.py <<'CSV'
+case,goal,A,B
+phi-psi,1,1,1
+"(1,-1)",0,0,1
+"(0,1)",0,1,0
+CSV
+```
+
+The [checker](tools/check_criteria.py) reports wrong decisions, then tests
+for dispensable conditions on the supplied rows. To assert an exact,
+irredundant test there, put the CSV in a `d0-criteria` fenced block in the
+existing brief or PR body. Dispatch and CI check that claim. Use ordinary
+`csv` for open experiments. See the [proof and limits](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#checking-for-extra-conditions)
+and [пример на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#как-убрать-лишние-условия).
+
 ## Where the argument stands
 
 **The derivation of general relativity is open.** The [assembly](02_REGISTRY/gr_assembly/VIEW.md)
@@ -26,35 +99,25 @@ is available for specified equations. The [proposed derivation on one record](02
 starts with a verdict that must stay verifiable after a loss. It recovers
 the local equations with two scalar fields conditional on how that record is read and paid for.
 
-### From one early answer to the full cost
+<a id="from-one-early-answer-to-the-full-cost"></a>
 
-**What does the first reader see?** Did a mark rise by one without
-wrapping around? The sender commits a bit before the last letter arrives.
-A receiver with just that bit has to answer before the return. Only at the
-last mark is the answer always no. This bounds the change in the number
-of matching bits. The proposed application awaits independent review.
+### One record, two tests
 
-**What fixes the full cost?** [Two numbered requests](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи)
-use the same delivered names to compare charges. For a contraction the
-first common charge remains unknown. The calculation retains its effect
-on both terms of the action and bounds it after normalization. See the
-[research ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
-and run `python3 -B tools/gr_assembly.py firewall` for independent review status.
+1. **What can the second reader tell?** Did a mark rise by one without
+   wrapping around? In [one proposed test](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) a wrong answer
+   makes two old records indistinguishable when one new letter is withheld.
+   [The same test in Lean](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L3330-L3401) shows why
+   every occupied name matters.
+2. **Which field pays?** Move a charge between the two ends of a transfer.
+   [Every completed transfer can agree](90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h)
+   while the two fields acquire different weights. On the same clock, test
+   [the weight of active requests](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) or establish
+   [which letters the charging rule can read](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания).
 
-1. **Check the bit.** Two of nine questions require correction when the old
-   name changes. [Lean checks the identity](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L1282-L1292).
-   Read the bit before reversal. Opening that contact leaves `2l−4` adjacent
-   pairs. At `l=2` the price no longer detects the field.
-2. **Check the price.** Move a charge through a waiting address. All
-   [receipts by number](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5121-L5268) can still agree.
-   [The paid final exchange](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2986-L2997)
-   detects the change if the complete transfer is a contraction.
-   Count every setting and failure in the [full price](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения).
-3. **Check both limits.** [Two marks](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
-   bound each of the 74 responses before 32 internal equations are solved.
-   Regular solutions in scope pass the test on refinement. A
-   [residual of 3/16](02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md)
-   survives continuous changes of exact names and fails the refined test.
+[Book 07](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
+takes both tests through the 74 responses, the 32 internal equations and
+the two directions of the limit. The [ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
+links each open physical step to a test that could disprove it.
 
 A minimum over ways of implementing a task does not give a minimum over
 physical fields. In [ProspectiveExecution](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157)

@@ -12,13 +12,16 @@ Scientific acceptance and live execution are separate. Historical research does 
 | RAW-216 | OPEN |
 | D0-CLOSURE | OPEN |
 
+**Accepted GR obligations · 3/16 (18.75%).** Each mandatory obligation counts once after independent acceptance. [Method and PR rule](README.md#gr-progress).
+Use `python3 -B tools/gr_assembly.py progress` for the pinned decisions.
+
 For the short working composition and next scientific questions, use [SYNTHESIS.md](SYNTHESIS.md) or `python3 tools/gr_assembly.py puzzle`.
 
 ## Proposals awaiting independent review
 
-- `constitutive` · [two-verdicts-to-constitutive](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи) · `python3 tools/gr_assembly.py why constitutive`
-  - §7.7ж.5. Проверить на одной записи момент фиксации бита, две независимые подачи, единственный ранний выход и обратную укладку. Если перед ответом видна последняя буква, граница 16G теряет основание.
-  - §7.7с.2. Проверить, действительно ли вход в (Ск86в) передан без нового отбора и часы с тем же R допускают сжатие. Включить первую плату, все отказы и независимые реакции. При чтении одних поздних стенограмм сравнение разных сроков не обосновано.
+- `constitutive` · [two-verdicts-to-constitutive](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) · `python3 tools/gr_assembly.py why constitutive`
+  - §7.7с.5. Установить на одном исполнении право на обе подачи и обмены W при полярности, заданной до последней буквы, а также обязанность сверить прежнюю букву без c либо продолжить старое измерение на VJg. Проверить все занятые входы и отказы. Обращение всей записи или сверка только на Jg пропускают ошибку.
+  - §§7.7г, 7.7с.4–5. Вывести оплату и сжатие с тем же R на обоих концах всех независимых проб. Для двух добавочных подтверждений проверить, какие старые буквы доступны при начислении, включая переданные заранее сведения. Учесть первую плату и все реакции. Даже одинаковые завершённые передачи и усиление не определяют источник.
 
 ## Obligations
 
