@@ -1,4 +1,4 @@
-"""Finite checks for §§29–85, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–86, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3108,6 +3108,7 @@ def paid_orientations(traces, add, mul, scale, zero, one, p):
     assert mul(p, add(one, scale(-1, p))) == powers[6] != zero
     one_late_bit(traces, add, mul, scale, zero, one, powers)
     exact_alphabet(add, mul, scale, zero, one, a, p, solutions, B)
+    scene_old_bits(traces, add, mul, scale, zero, one, a, p)
 
 
 def one_late_bit(traces, add, mul, scale, zero, one, powers):
@@ -3289,6 +3290,58 @@ def exact_alphabet(add, mul, scale, zero, one, a, p, solutions, B):
         assert (loss == zero) == (d == 0)
 
 
+def scene_old_bits(traces, add, mul, scale, zero, one, a, p):
+    # §86. Form G12 on the actual scene, without substituting T^*T = I.
+    # For different addresses the two spatial vertex factors never share
+    # an edge-address. Equal vertices use the degree and the temporal leg.
+    from fractions import Fraction as Q
+    from itertools import combinations
+    zones = [j for j, n in enumerate((9, 11, 13)) for _ in range(n)]
+    edges = [(i, j) for i, j in combinations(range(33), 2) if zones[i] != zones[j]]
+    c, d = [Q(1, 2+sum(i in e for e in edges)) for i in (0, 32)]
+    assert len(edges) == 359 and (c, d) == (Q(1, 26), Q(1, 22))
+    powers = [one]
+    for _ in range(8):
+        powers.append(mul(powers[-1], a))
+    inv = mul(a, add(one, p))
+    assert mul(inv, a) == one
+
+    def minus(x, y):
+        return add(x, scale(-1, y))
+
+    def probes(layer, mode):
+        mask = 31 if len(layer) == 128 else 16
+        U = [{} for _ in range(32)]
+        for (i, j), (k, bill, x, y) in layer.items():
+            extra = {"same": 0, "common": 1, "rebate": -1, "one": int(i == 1),
+                     "cross": int(i == 1 and j == 1), "reverse": 3-k if i % 8 == 1 else 0}[mode]
+            h = 2*(bill+extra)-x-y
+            assert -1 <= h <= 8
+            U[i][j] = scale((-1)**bin(i & (i ^ j) & mask).count("1"), powers[h] if h >= 0 else inv)
+
+        def dot(x, y):
+            return add(zero, *(mul(x[j], y[j]) for j in x.keys() & y.keys()))
+
+        def norm(i, r):
+            return add(scale(1-r, one), scale(r, dot(U[i], U[i])))
+
+        def mixed(m, n, b):
+            return add(mul(mul(a, p), minus(n, m)), mul(minus(p, powers[4]), b))
+
+        plain = all(dot(x, y) == zero for x, y in combinations(U, 2))
+        spins = all(mixed(norm(0, c), norm(i, c), scale(c, dot(U[0], U[i]))) == zero
+                    for i in range(1, 32))
+        moved = mixed(norm(0, d), norm(8, c), zero) == zero
+        return plain, spins, moved
+
+    for layer in traces[:2]:
+        assert probes(layer, "same") == (True, True, True)
+        assert probes(layer, "common") == probes(layer, "rebate") == (True, True, False)
+        assert probes(layer, "one") == (True, False, True)
+    assert not probes(traces[0], "cross")[0]
+    assert probes(traces[0], "reverse") == (True, True, True)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -3349,6 +3402,7 @@ if __name__ == "__main__":
     print("One final medium bit: 2 P78 < p^7 detects the original orientation on all 76-tick words")
     print("Exact G X CX: the reversed orientation would implement a deterministic relative minus")
     print("Old medium bit: common reader error d*p^6/8, tagged readers can agree on every old bit")
+    print("G12: old bit in two codes detects raw gain at different degrees, but not a unitary reversal")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

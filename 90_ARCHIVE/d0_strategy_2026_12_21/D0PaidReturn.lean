@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82 and §85. This file uses the existing verification
+/-! Results on the second line, §§60–82 and §§85–86. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -981,6 +981,45 @@ theorem reader_excess {p d : ℝ} (hp : 0 < p) :
   field_simp
   ring
 
+/-- Unnormalised inner product of the two rotated outputs of a real test.
+D is any Gram entry. A single old comparison forces D = 0 before rotation. -/
+theorem rotated_test {a b M N D : ℝ} (orth : D = 0) (ab : a*b ≠ 0)
+    (test : -a*b*M + (a*a-b*b)*D + b*a*N = 0) : M = N := by
+  have h : a*b*(N-M) = 0 := by
+    rw [orth] at test
+    linarith
+  exact (sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left ab)).symm
+
+/-- The inner products of opposite code words on G12, before any column
+normalisation. Change the scene vertex of just one address in one pair.
+No known reference turn, common clock gain or stability radius is used. -/
+theorem scene_isometry {ι : Type} [DecidableEq ι] (o j : ι)
+    (K : ι → ι → ℝ) {c d a b : ℝ} (hc : c ≠ 0) (different : c ≠ d)
+    (ab : a*b ≠ 0)
+    (plain : ∀ i k, i ≠ k → c*K i k = 0)
+    (rot : ∀ i, i ≠ o →
+      -a*b*(1+c*(K o o-1)) + (a*a-b*b)*(c*K o i) + b*a*(1+c*(K i i-1)) = 0)
+    (move : -a*b*(1+d*(K o o-1)) + b*a*(1+c*(K j j-1)) = 0) :
+    ∀ i k, K i k = if i = k then 1 else 0 := by
+  have diag (i : ι) : K o o = K i i := by
+    by_cases h : i = o
+    · subst i; rfl
+    have e := rotated_test (plain o i (Ne.symm h)) ab (rot i h)
+    have v := mul_left_cancel₀ hc (add_left_cancel e)
+    linarith
+  rw [← diag j] at move
+  have base : K o o = 1 := by
+    have e : a*b*((c-d)*(K o o-1)) = 0 := by linarith
+    have v := (mul_eq_zero.mp e).resolve_left ab
+    exact sub_eq_zero.mp ((mul_eq_zero.mp v).resolve_left (sub_ne_zero.mpr different))
+  intro i k
+  by_cases h : i = k
+  · rw [if_pos h, h, ← diag k, base]
+  · rw [if_neg h]
+    exact (mul_eq_zero.mp (plain i k h)).resolve_left hc
+
+#print axioms rotated_test
+#print axioms scene_isometry
 #print axioms old_port_loss
 #print axioms reader_excess
 #print axioms previous_yes_loss
