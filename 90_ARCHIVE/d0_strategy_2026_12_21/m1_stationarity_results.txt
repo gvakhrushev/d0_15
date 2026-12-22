@@ -17,14 +17,23 @@ Dial fd133d59d829abef4c693de721bfb53c48016a6e 15f4dd3ede4a050c91a8187c21df931b7a
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
 All four-place tables, both actual orders, exact masked and unmasked tests 512
 n   centre    missed   max |d|     L*|bias|    log affinity  L^2 mean bias^2
+Late old bit: min extra pairs in units of G 64 affine 1/3
   64   affine    [66]  0.1875  1.333333333  -0.8888888889  0.02402402402
+Late old bit: min extra pairs in units of G 64 two 0
   64      two      []  2.468004823e-08  1.755025652e-07  -1.540057519e-14  1.071991301e-15
+Late old bit: min extra pairs in units of G 64 removed 46804835605649699/162129586585337856
   64  removed  [1, 5]  0.1812217236  1.288687812  -0.8303581383  0.04488422369
+Late old bit: min extra pairs in units of G 256 affine 5/3
  256   affine    [66]  0.1875  2.666666667  -3.555555556  0.0960960961
+Late old bit: min extra pairs in units of G 256 two 0
  256      two      []  1.805350299e-10  2.567609315e-09  -3.296308797e-18  1.965890086e-19
+Late old bit: min extra pairs in units of G 256 removed 22347360124671164865787/14167099448608935641088
  256  removed  [1, 5]  0.1812243182  2.577412526  -3.321527664  0.1795420359
+Late old bit: min extra pairs in units of G 1024 affine 13/3
 1024   affine    [66]  0.1875  5.333333333  -14.22222222  0.3843843844
+Late old bit: min extra pairs in units of G 1024 two 0
 1024      two      []  3.304023721e-13  9.398111918e-12  -4.416225381e-23  3.006860281e-24
+Late old bit: min extra pairs in units of G 1024 removed 61721159423239103643798613907/14855280471424563298789490688
 1024  removed  [1, 5]  0.1812244791  5.154829627  -13.28613424  0.7181694185
 Dial 0322296df75c39b3622667044f9c62dcd2494076 1ab5c388eeebd1cff19121d6b5cd759ccaa0a22375259896f30c1ea1a5a65b3c
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
@@ -54,6 +63,9 @@ two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
 Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
 Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
 Nested: first archive shift and same full price differences -7.4293612e-06 0.0001258850698 0.0001258850698
+Late old bit: all tables and orders, readable on one, two, two plus old parity 512 4 8 32
+Late old bit: exact minima (pairs, chart pairs), raw letters, full lists [(0, 182), (4, 56), (8, 16), (12, 2)] 1024 1073741824
+Late old bit: paired conflicts on two equal-price arrangements [0, 0] [12, 12]
 Unit torus, 56 internal equations at the centres. Matter coefficient 268435456/1502700975 0.17863531099392546
 One old sign transported 4 4 1 time layers 96
 One old sign transported 4 256 64 time layers 96
@@ -200,3 +212,9 @@ Conditional implication only. GR_closed=false.
 'D0.FirstExposure.nested' depends on axioms: [propext]
 'D0.FirstExposure.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.all_after_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.separate_bit' does not depend on any axioms
+'D0.FirstExposure.paired_slots' does not depend on any axioms
+'D0.FirstExposure.late_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.late_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.late_xor_example' does not depend on any axioms
+'D0.FirstExposure.full_return' does not depend on any axioms
