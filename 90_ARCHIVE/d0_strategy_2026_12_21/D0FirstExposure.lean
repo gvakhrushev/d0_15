@@ -3,7 +3,7 @@ import Mathlib.Tactic.Abel
 
 /-!
 First exposure on a retained clock. The medium P, the observer K and
-the physical input of the detector are separate. The last theorem uses
+the physical input of the detector are separate. The price bounds use
 the original price lemma from the pinned clock, with no replacement
 of the paid action by the observer's response.
 -/
@@ -691,5 +691,171 @@ theorem common_arm_error {p d₀ d₁ u₀ v₀ u₁ v₁ e₀ e₁ : ℝ}
 #print axioms phase_bound
 #print axioms phase_count
 end PhaseAfterIssue
+
+section OlderReadings
+
+open D0GRExecution
+
+/-- A,B are the two old origins. The first appointment, the last
+appointment and the mixed appointment have the very same A or B
+components at coinciding inputs. No nominal proportion is assumed. -/
+theorem one_origin {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hd : 0 < d)
+    (first : a / b ≥ a / d) (last : c / d ≥ a / d) :
+    a+b ≤ c+d := by
+  have h₁ : b ≤ d := by
+    exact le_of_mul_le_mul_left ((div_le_div_iff₀ hd hb).mp first) ha
+  exact add_le_add ((div_le_div_iff_of_pos_right hd).mp last) h₁
+
+/-- Literal, cell-by-cell gross lower bound. There is no prior
+hypothesis on the distribution of the individual final names. -/
+theorem one_origin_price {X T : Type*} [Fintype T] [Fintype X]
+    (μ a : X → ℝ) (r s u power : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1) (early : ∀ x, 0 < a x)
+    (gross : ∀ t x, 0 < r t x) (cells : ∀ t x, r t x ≤ μ x)
+    (start : ∀ t x, μ x ≤ s t x) (finish : ∀ t x, μ x ≤ u t x)
+    (joint : ∀ t x, power t x = r t x ^ 2 / (s t x * u t x))
+    (bound : ∑ x, a x ≤ ∑ x, a x * ∏ t, power t x) :
+    ∀ t x, r t x = μ x ∧ s t x = μ x ∧ u t x = μ x := by
+  have le (x) : a x * (∏ t, power t x) ≤ a x := by
+    apply mul_le_of_le_one_right (early x).le
+    apply Finset.prod_le_one
+    · intro t _
+      rw [joint]
+      exact div_nonneg (sq_nonneg _) (mul_nonneg
+        ((positive x).le.trans (start t x)) ((positive x).le.trans (finish t x)))
+    · intro t _
+      rw [joint, div_le_one (mul_pos ((positive x).trans_le (start t x))
+        ((positive x).trans_le (finish t x))), sq]
+      exact mul_le_mul ((cells t x).trans (start t x)) ((cells t x).trans (finish t x))
+        (gross t x).le ((positive x).le.trans (start t x))
+  have eq := (Finset.sum_eq_sum_iff_of_le (s := Finset.univ)
+    (fun x _ => le x)).mp (le_antisymm (Finset.sum_le_sum (fun x _ => le x)) bound)
+  refine paid_interval μ r s u power positive total gross
+    (fun t => (Finset.sum_le_sum (fun x _ => cells t x)).trans total.le)
+    start finish joint one_pos rfl ?_
+  intro x
+  have h : ∏ t, power t x = 1 := by
+    apply mul_left_cancel₀ (early x).ne'
+    rw [mul_one]
+    exact eq x (Finset.mem_univ x)
+  simp [h]
+
+/-- After raw agreement, purify all remaining history into W. In the
+two registers only diagonal words survive. The squared disagreement
+of the second comparison is a sum of differences of the vectors
+attached to these words. No determination of the environment needed. -/
+theorem no_label {X W : Type*} [Fintype X] [Fintype W]
+    (h : X → X → ℝ) (v : X → W → ℝ) (nz : ∀ i j, h i j ≠ 0)
+    (pass : ∑ i, ∑ j, ∑ w, (h i j * (v i w - v j w)) ^ 2 = 0) :
+    ∀ i j, v i = v j := by
+  have row := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun i _ => Finset.sum_nonneg
+      (fun j _ => Finset.sum_nonneg (fun w _ => sq_nonneg
+        (h i j * (v i w - v j w)))))).mp pass
+  intro i j
+  funext w
+  have cell := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun j _ => Finset.sum_nonneg (fun w _ => sq_nonneg
+      (h i j * (v i w - v j w))))).mp (row i (Finset.mem_univ i)) j (Finset.mem_univ j)
+  have entry := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun w _ => sq_nonneg (h i j * (v i w - v j w)))).mp cell w (Finset.mem_univ w)
+  exact sub_eq_zero.mp ((mul_eq_zero.mp (sq_eq_zero_iff.mp entry)).resolve_left (nz i j))
+
+/-- Real part of the issued effect in order AA, AB, BA, BB. Truth
+on AB and BA kills all off-diagonals meeting those two positions.
+The unknown AA--BB block may still mix. -/
+def oldForm (d q r f z : ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  d*x 0*y 0 + q*x 1*y 1 + r*x 2*y 2 + f*x 3*y 3 + z*(x 0*y 3+x 3*y 0)
+
+/-- Reveal either one old answer *after* issue. Taking the two
+partial traces eliminates even the unknown response on AA and BB. -/
+theorem opened_trace (a b d q r f z : ℝ) (norm : a^2+b^2=1) :
+    let u : Fin 4 → ℝ := ![a^2,a*b,a*b,b^2]
+    let v : Fin 4 → ℝ := ![-a*b,a^2,-b^2,a*b]
+    let w : Fin 4 → ℝ := ![-a*b,-b^2,a^2,a*b]
+    let t : Fin 4 → ℝ := ![b^2,-a*b,-a*b,a^2]
+    let h := oldForm d q r f z
+    h u w + h v t - h u v - h w t = 2*a*b*(r-q) := by
+  dsimp [oldForm]
+  linear_combination 2*a*b*(r-q)*norm
+
+/-- The hypotheses on each joint test follow from phase_bound,
+with "hit" the already issued report. No phase measurement is used. -/
+theorem opening_error {a b q r j k l m e₀ e₁ e₂ e₃ : ℝ}
+    (overlap : j+k-l-m = 2*a*b*(r-q))
+    (u : j^2 ≤ e₀) (v : k^2 ≤ e₁) (w : l^2 ≤ e₂) (t : m^2 ≤ e₃) :
+    (a*b)^2*(r-q)^2 ≤ e₀+e₁+e₂+e₃ := by
+  have eq : (j+k-l-m)^2 = 4*(a*b)^2*(r-q)^2 := by rw [overlap]; ring
+  linarith [sq_nonneg (j-k), sq_nonneg (l-m), sq_nonneg (j+k+l+m)]
+
+/-- Convert the summed error of the four ordinary comparisons to
+the very same counting bound used for the field equations. -/
+theorem opening_count {X : Type*} [DecidableEq X] [Fintype X]
+    (A B Z : Finset X) (b : X → Bool) (E : X → ℝ) (c : ℝ)
+    (hc : 0 < c) (he : ∀ x, 0 ≤ E x)
+    (bad : ∀ x ∉ Z, delivered A x (b x) ≠ delivered B x (b x) → c ≤ E x) :
+    c * (A.card : ℝ) ≤ c * (B.card + (Z.card : ℝ)) + ∑ x, E x ∧
+    c * (B.card : ℝ) ≤ c * (A.card + (Z.card : ℝ)) + ∑ x, E x := by
+  let H := Finset.univ.filter (fun x => c ≤ E x)
+  have keep : ∀ x ∉ Z ∪ H, x ∈ A ↔ x ∈ B := by
+    intro x hx
+    rw [Finset.mem_union,not_or] at hx
+    have same : delivered A x (b x) = delivered B x (b x) := by
+      by_contra diff
+      exact hx.2 (Finset.mem_filter.mpr ⟨Finset.mem_univ x, bad x hx.1 diff⟩)
+    by_cases a : x ∈ A <;> by_cases y : x ∈ B <;> simp [delivered,a,y] at same ⊢
+  have fee : c * (H.card : ℝ) ≤ ∑ x, E x := by
+    calc
+      c * (H.card : ℝ) = ∑ _x ∈ H, c := by simp [mul_comm]
+      _ ≤ ∑ x ∈ H, E x := Finset.sum_le_sum (fun _ h => (Finset.mem_filter.mp h).2)
+      _ ≤ ∑ x, E x := Finset.sum_le_sum_of_subset_of_nonneg
+        (Finset.subset_univ H) (fun x _ _ => he x)
+  have h := kept_count_bound A B (Z ∪ H) keep
+  have := Finset.card_union_le Z H
+  have h₁ : (A.card : ℝ) ≤ B.card + (Z.card : ℝ) + H.card := by
+    exact_mod_cast (show A.card ≤ B.card + Z.card + H.card by omega)
+  have h₂ : (B.card : ℝ) ≤ A.card + (Z.card : ℝ) + H.card := by
+    exact_mod_cast (show B.card ≤ A.card + Z.card + H.card by omega)
+  constructor
+  · linarith [mul_le_mul_of_nonneg_left h₁ hc.le]
+  · linarith [mul_le_mul_of_nonneg_left h₂ hc.le]
+
+/-- The first A fraction fixes both charges on the unresolved B arm.
+After multiplying the mass equation by p^4 its first exponent is
+odd, the second and the total are even. The root and the joined
+endpoint use their actual information credits. -/
+theorem one_origin_first {p : ℝ} (hp : 0 < p) (gold : p+p^2=1)
+    (A BA BB : ℕ)
+    (measured : p^(2*BA+1) + p^(2*BB) = p^(2*A+4)) :
+    BA = A+2 ∧ BB = A+3 := by
+  have one : p < 1 := by nlinarith
+  have strict := pow_right_strictAnti₀ hp one
+  have i : 2*A+4 < 2*BA+1 :=
+    (pow_lt_pow_iff_right_of_lt_one₀ hp one).mp (by
+      rw [← measured]
+      exact lt_add_of_pos_right _ (by positivity))
+  have j : 2*A+4 < 2*BB :=
+    (pow_lt_pow_iff_right_of_lt_one₀ hp one).mp (by
+      rw [← measured]
+      exact lt_add_of_pos_left _ (by positivity))
+  have split : p^(2*A+4+1) + p^(2*A+4+2) = p^(2*A+4) := by
+    rw [pow_add _ (2*A+4) 1,pow_add _ (2*A+4) 2,pow_one,← mul_add,gold,mul_one]
+  have a : p^(2*BA+1) ≤ p^(2*A+4+1) := strict.antitone (by omega)
+  have b : p^(2*BB) ≤ p^(2*A+4+2) := strict.antitone (by omega)
+  have ea : 2*BA+1 = 2*A+4+1 := strict.injective (by linarith)
+  have eb : 2*BB = 2*A+4+2 := strict.injective (by linarith)
+  omega
+
+#print axioms one_origin_first
+
+
+#print axioms one_origin
+#print axioms one_origin_price
+#print axioms no_label
+#print axioms opened_trace
+#print axioms opening_error
+#print axioms opening_count
+
+end OlderReadings
 
 end D0.FirstExposure

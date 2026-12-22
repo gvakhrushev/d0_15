@@ -133,18 +133,29 @@ B origin, chronological vs embedded old g 256 squared overlaps 0.0 0.01315561749
 Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
 Nested: first archive shift and same full price differences -7.4293612e-06 0.0001258850698 0.0001258850698
 Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 28 49436 0.1458980338 0.4350326245 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 0 28 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 13 28 2.6180339887 2.6180339887
 Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 28 49436 0.1458980338 0.4350326245 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 1 28 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 13 28 2.6180339887 2.6180339887
 Whole packet: open l=3 before and after the two commands, both changes 61465 69659 0.0001258850698 0.0001258850698
 full chronological projection and double-swap defect 460829 0.6180339887498948 0.6180339887498948
 Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 30 271934 0.1458980338 0.4367262884 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 0 30 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 9 30 2.6180339887 2.6180339887
 full chronological projection and double-swap defect 460829 0.6180339887498948 0.6180339887498948
 Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 30 271934 0.1458980338 0.4367262884 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 1 30 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 9 30 2.6180339887 2.6180339887
 Whole packet: open l=2 including continuation, both changes zero 2319 460829
 Late old bit: all tables and orders, readable on one, two, two plus old parity 512 4 8 32
 Common A vs both reports: proved lower bound, absent A report 0.095491502813 0.38196601125
+Two prior readings: complementary mass, dephased error, joint lower bound 0.222912360003 0.498447189992 0.013155617496
+Golden charges and the earliest A test with either old opening 13 [364, 0, 0]
 Same 60 births, 512 assignments, passive first mark, joint passes [364, 0, 0]
 Late old bit: exact minima (pairs, chart pairs), raw letters, full lists [(0, 182), (4, 56), (8, 16), (12, 2)] 1024 1073741824
 Phase on held and moving pairs: copied and independent, full return tag, erased in XOR 0.052622469986 0.012422480061 0 [12, 12]
+Old equality: four modes, opening chosen after issue, sum error, two-copy disagreement 0.2360679775 0.472198577482 0.249223594996
 Late old bit: paired conflicts on two equal-price arrangements [0, 0] [12, 12]
 First tag and occupied packet: passive eta 0; old z eta 16 of 16
 Joint origin and old verdict: placements 2064 distinct counts [16, 20, 24, 28, 32]
@@ -334,3 +345,10 @@ Conditional implication only. GR_closed=false.
 'D0.FirstExposure.common_arm_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.phase_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.one_origin_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.one_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.one_origin_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.no_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.opened_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.opening_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.opening_count' depends on axioms: [propext, Classical.choice, Quot.sound]
