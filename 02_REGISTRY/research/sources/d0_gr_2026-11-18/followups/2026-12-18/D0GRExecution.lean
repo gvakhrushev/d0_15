@@ -3424,6 +3424,41 @@ def delayAnswer (r m sent : Bool) : Prop :=
   ∃ read : Bool → Bool, ∀ a c enter issued (h : Bool → Bool),
     read (r ^^ secondOrigin a c m sent enter issued h) = (r ^^ a)
 
+/-- One physical opposite pair versus one diagonal input. The holder,
+issued bit, validity flags and occupied marks on the diagonal input are
+arbitrary. A side record can repair this pair precisely when it separates
+the two histories. No agreement between their controllers is needed. -/
+theorem contact_pair_iff {Y : Type*} (x y : Y) (r a m sent m' sent' enter issued : Bool)
+    (h : Bool → Bool) :
+    (∃ read : Bool → Y → Bool,
+      read (r ^^ secondOrigin a (!a) m sent true true (fun _ => false)) x = (r ^^ a) ∧
+      read (r ^^ secondOrigin (!a) (!a) m' sent' enter issued h) y = (r ^^ !a)) ↔
+      sent = m ∨ x ≠ y := by
+  classical
+  have diag : secondOrigin (!a) (!a) m' sent' enter issued h = !a := by
+    unfold secondOrigin
+    rw [paired_switch]
+    simp [pass_pair]
+  rw [diag]
+  unfold secondOrigin
+  rw [paired_switch]
+  constructor
+  · rintro ⟨read,probe,twin⟩
+    by_cases ne : x = y
+    · subst y
+      left
+      by_contra wrong
+      have swap : (pass_pair (true && true && (m != sent)) (a,!a)).1 = !a := by
+        simp [pass_pair, Ne.symm wrong]
+      rw [swap, twin] at probe
+      cases r <;> cases a <;> contradiction
+    · exact Or.inr ne
+  · rintro (rfl | ne)
+    · exact ⟨fun time _ => time, by simp [pass_pair], rfl⟩
+    · refine ⟨fun _ z => if z = x then (r ^^ a) else (r ^^ !a), ?_, ?_⟩
+      · simp
+      · simp [Ne.symm ne]
+
 /-- On a=c there is no loss for any controller or order, so a
 decoder is already calibrated on both times. For necessity we only
 use one actual physical holder, with both h initially clear. -/
@@ -3431,16 +3466,11 @@ theorem delay_answer_iff (r m sent : Bool) :
     delayAnswer r m sent ↔ sent = m := by
   constructor
   · rintro ⟨read,correct⟩
-    have keep (a : Bool) : read (r ^^ a) = (r ^^ a) := by
-      have h := correct a a true true (fun _ => false)
-      unfold secondOrigin at h
-      rw [paired_switch] at h
-      simpa [pass_pair] using h
-    have test := correct false true true true (fun _ => false)
-    rw [keep] at test
-    unfold secondOrigin at test
-    rw [paired_switch] at test
-    cases m <;> cases sent <;> cases r <;> first | rfl | contradiction
+    have pair := (contact_pair_iff () () r false m sent m sent true true
+      (fun _ => false)).mp ⟨fun time _ => read time,
+        correct false true true true (fun _ => false),
+        correct true true true true (fun _ => false)⟩
+    exact pair.resolve_right (fun ne => ne rfl)
   · rintro rfl
     refine ⟨id,?_⟩
     intro a c enter issued h
