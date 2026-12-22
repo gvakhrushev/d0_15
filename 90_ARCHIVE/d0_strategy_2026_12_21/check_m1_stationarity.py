@@ -678,6 +678,140 @@ def measured_patch(c, markers):
         assert np.all(worst < np.array([5,n,5,5])/n**2)
 
 
+def past_registers():
+    """Past-only stencils. Verify every constant, linear and quadratic
+    coefficient independently of the four control locations."""
+    h = sp.symbols("h")
+    v = sp.Matrix(sp.symbols("v:4"))
+    W = sp.zeros(4)
+    for i,j in combinations_with_replacement(range(4),2):
+        W[i,j]=W[j,i]=sp.Symbol(f"w{i}{j}")
+
+    def read(k, offsets=()):
+        p = sp.Matrix([-k,0,0,0])
+        for i in offsets:
+            p[abs(i)] += 1 if i>0 else -1
+        assert k==0 and not offsets or k*k>sum(i*i for i in p[1:,:])
+        return sp.Symbol("u")+h*v.dot(p)+h*h*p.dot(W*p)/2
+
+    assert sp.expand((3*read(0)-4*read(1)+read(2))/2-h*v[0])==0
+    for i in (1,2,3):
+        def diff(k):
+            return (read(k,[i])-read(k,[-i]))/2
+        assert sp.expand(3*diff(2)-2*diff(3)-h*v[i])==0
+        assert sp.expand(diff(2)-diff(3)-h*h*W[0,i])==0
+        assert sp.expand(read(2,[i])+read(2,[-i])-2*read(2)-h*h*W[i,i])==0
+        for j in range(i+1,4):
+            assert sp.expand(read(2,[i,j])-read(2,[i])-read(2,[j])+read(2)-h*h*W[i,j])==0
+
+    # The two signs may depend on private positions. No operation
+    # after receipt is required to be a polynomial in the initial data.
+    x,y,p,q = sp.symbols("X Y P Q")
+    tab = sp.symbols("a:4")
+    def pair(a,b):
+        return sum(w*(1+s*a)*(1+t*b)/4 for w,(s,t) in zip(
+            tab,((1,1),(1,-1),(-1,1),(-1,-1))))
+    d = sp.Poly(pair(h*x+h*h*p,h*y+h*h*q),h)
+    assert sp.expand(d.nth(1)-(tab[0]+tab[1]-tab[2]-tab[3])*x/4-
+                     (tab[0]-tab[1]+tab[2]-tab[3])*y/4)==0
+    mixed = (tab[0]-tab[1]-tab[2]+tab[3])*x*y/4
+    assert sp.expand(d.nth(2)-d.nth(1).subs({x:p,y:q})-mixed)==0
+    print("Past stencil: all first and non-normal-normal second terms. Arbitrary pair readout verified.")
+
+
+def before_reply(c, markers):
+    """Test the same-time information available from Sk18-24 on two
+    solutions. Keep all threshold positions and both signs."""
+    from fractions import Fraction
+    import types
+
+    _,i,j,k = c.issued.Q
+    assert c.issued.mul(i,j)==k
+    for s in (-1,1):
+        for u in (-1,1):
+            f = c.lost_place(*c.missing((1,s*i,u*j,1),3))
+            assert f == s*u*k
+            for d in (0,*c.issued.OCTET):
+                b = k==d
+                new, = [w for w in (False,True) if (b==(k==d))==(w==(k==f))]
+                assert new == (s*u==1)
+    print("Two old Q8 signs: ordered product recovered for every old loss.")
+
+    def inner(fn, name):
+        obj, = (f for f in fn.co_consts if isinstance(f, types.CodeType) and f.co_name == name)
+        return obj
+
+    term = inner(inner(c.issued_source.__code__,"experiment"),"term")
+    center = (0,)*4
+    pad = {center:np.zeros(74,dtype=int)}
+
+    def sample(points,turn):
+        result = cosmology(c,0)[0](points)
+        if turn < 0:
+            result[:,64:74] *= -1
+            for row,p in zip(result,points):
+                t = 1+p[0]
+                for a,vel in enumerate((1/(15*t),7/(15*t))):
+                    for d in (1,2,3):
+                        row[16+24*a+6*d+d-1] = t**(1/3)*(1/(3*t)-vel)
+        return result
+
+    def issued(n,turn):
+        columns = {}
+        # Inspect the integer columns before taking the determinant.
+        def capture(frame,event,value):
+            if event == "return" and frame.f_code is term and value is not None:
+                data = frame.f_locals
+                if data["x"] != center or data["inc"] != 0:
+                    return
+                r,s,t,u,A = (data[m] for m in ("r","s","t","u","A"))
+                for i in (r,t):
+                    j, sign = markers[(r,s),(t,u),i]
+                    for d in range(4):
+                        key = r,s,t,u,A,i,d
+                        assert key not in columns
+                        columns[key] = sign*int(data["column"][d,j])
+        assert sys.getprofile() is None
+        try:
+            sys.setprofile(capture)
+            assert c.issued_source(n,lambda p:sample(p,turn),markers,pad)==0
+        finally:
+            sys.setprofile(None)
+        assert len(columns)==4*3*4*2*2*4
+        return columns
+
+    print(" n  max changed fraction  fraction/h^2  slope gap/h  full price max on -")
+    for n in (8,16,32,64):
+        left, right = issued(n,-1),issued(n,1)
+        assert left.keys()==right.keys()
+        gap = Fraction(max(abs(right[t]-left[t]) for t in right),16*n**12)
+        # Sum over 8 slots with 3,4,1 copies respectively. Inputs are
+        # the actual old signed counts for ell_15, not a linear fit to log.
+        def slope(turn):
+            m = n**6
+            r = [round(m*(1-j/n)**(turn*7/15)) for j in (0,1,2)]
+            return Fraction(3*r[0]-4*r[1]+r[2],2*m)
+        delta = slope(1)-slope(-1)
+        raw = abs(c.issued_source(n,lambda p:sample(p,-1),markers))
+        print("%2d %.11f %.8f %.8f %.8g" % (n,gap,n*n*gap,n*delta,raw.max()),flush=True)
+        assert raw.shape==(74,2)
+        assert 0 < n*n*gap < 1
+        assert abs(n*delta-Fraction(14,15)) < Fraction(3,n*n)
+        assert raw.max()<2/n
+
+    # A revealed threshold distinguishes two mixtures even at first
+    # order, although the first two moments are the same.
+    A = (-1,-1,-1,-1,1,1,1,1)
+    B = (-2,0,0,0,0,0,0,2)
+    for r in range(3):
+        assert sum(t**r for t in A)==sum(t**r for t in B)
+    # T/n is integral. At offsets from 0 through T/n-1, counts
+    # are four and one, giving 3h/128 on the joint table.
+    assert sum(t>0 for t in A)-sum(t>0 for t in B)==3
+    print("Exposing the earlier threshold position leaks at least 3h/128.")
+
+
+
 if __name__ == "__main__":
     geometry()
     symbols()
@@ -685,10 +819,12 @@ if __name__ == "__main__":
     two_fields()
     prediction_sector()
     transverse_test()
+    past_registers()
     with TemporaryDirectory() as tmp:
         owner = read_owner(Path(tmp))
         markers = owner.literal_retention()
         prices(owner, markers)
         slab_clock(owner, markers)
         measured_patch(owner, markers)
+        before_reply(owner, markers)
     print("Conditional implication only. GR_closed=false.")

@@ -8,6 +8,7 @@ One patch: analytic solution and connection, 4 points, 62 frames. Within-point s
 Four initial constraints recovered. After rotations and opposite tilts T=lambda*g.
 With the initial scalar omitted: lambda=-3H^2, C00=3H^2.
 Initial slice alone: transverse law B=A. A free flux gives 0 versus 3/2 after a tilt.
+Past stencil: all first and non-normal-normal second terms. Arbitrary pair readout verified.
 Source a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd 0c2420394adfbb2503c5ef66b2d5d796d08bc83624493b555b5cf7fdf33d3f23
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
 turn n    B_ell0       B_ell15      max_error(nodes links)  max_signed_spread
@@ -39,7 +40,16 @@ Inhomogeneous calibration, worst of four locations, 74 rows and two orientations
 16 0.0022874499 0.033299278 0.0010177592 0.00029401443
 32 0.00057332822 0.016150406 0.00025300205 7.30796e-05
 64 0.00014347816 0.0079523619 6.3195501e-05 1.8284314e-05
+Two old Q8 signs: ordered product recovered for every old loss.
+ n  max changed fraction  fraction/h^2  slope gap/h  full price max on -
+ 8 0.00073729309 0.04718676 0.91812134 0.001772055
+16 0.00016704882 0.04276450 0.93016100 0.00076849116
+32 0.00003981158 0.04076706 0.93260400 0.00037304002
+64 0.00000972019 0.03981390 0.93315817 0.00018605091
+Exposing the earlier threshold position leaks at least 3h/128.
 Conditional implication only. GR_closed=false.
+'D0.ConstraintPropagation.pair_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.old_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.transverse_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.retained_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.replay_from_controls' depends on axioms: [propext, Classical.choice, Quot.sound]

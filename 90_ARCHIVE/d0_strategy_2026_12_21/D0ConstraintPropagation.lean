@@ -214,6 +214,22 @@ theorem retained_representative {V W : Type*}
     rw [LinearMap.mem_ker, map_sub, same, sub_self]
   simpa using U.add_mem (controls h) hx
 
+
+/-- Any bounded decision made from a single pair has just these four
+    entries. Their values may depend on the device and on the resolution. -/
+theorem pair_readout (a b c d x y : ℝ) :
+    (a*(1+x)*(1+y) + b*(1+x)*(1-y) + c*(1-x)*(1+y) + d*(1-x)*(1-y))/4 =
+    ((a+b+c+d) + (a+b-c-d)*x + (a-b+c-d)*y + (a-b-c+d)*x*y)/4 := by
+  ring
+
+/-- Cancellation of the unknown normal acceleration in the earlier
+    readout with multiplicities 3, 4 and 1. -/
+theorem old_slope (p v w h : ℝ) :
+    (3*p - 4*(p-h*v+h^2*w/2) + (p-2*h*v+2*h^2*w))/2 = h*v := by
+  ring
+
+#print axioms pair_readout
+#print axioms old_slope
 #print axioms transverse_prediction
 #print axioms retained_representative
 #print axioms replay_from_controls
