@@ -2109,6 +2109,78 @@ For example $\rho=h^{1/4}$ suffices. This reasoning uses no field equation. On t
 
 In [the joint calculation](../05_EXPERIMENTS/CausalIntervals/check_clocks.py) the homogeneous profiles allow radial integration. One route reads interpolated columns and fields on the issued grid. In this test the values are rounded to $h^6$, so even a centred difference over one mesh step suffices. The other solves the geodesic boundary problem in conformal time. At $\rho=1/256$ on the extra branch, the two energy readings are $0.93750259$ and $0.93750161$. The signed temporal price gives $0.93750000$ after changing sign. Omitting the bending term gives $-2.64844$. Dropping the metric volume in the proper time chart gives $-17.62502$. The [code and data format](../05_EXPERIMENTS/CausalIntervals/README.md) distinguish the two clock readings from the order measurement.
 
+## 07.56 Five geodesics for energy, seven for curvature
+
+For the issued record use [the two legs already present in each square](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). Here is a different experiment for an observer with access to elapsed times. It dispenses with event counting and volume calibration. It requires control of **which geodesics** the clocks follow.
+
+In a convex normal neighbourhood of a point $o$, take a rest frame for $g_o=\eta$ and the future unit tangents
+
+$$
+ v_0=(1,0,0,0),\qquad v_1,\ldots,v_4=(2,x,y,xy),\quad x,y\in\{1,-1\}.
+$$
+
+Use the order $(+,+),(+,-),(-,+),(-,-)$. For $i<j$ let $D_{ij}(t)$ be the **squared** proper time on the geodesic from $\exp_o(-t v_i)$ to $\exp_o(t v_j)$. The path through $o$ would take exactly $2t$ and lose the signal. Use the same rays at $t=r$ and $t=r/2$. For context see [Brewin, §9](https://arxiv.org/pdf/0903.2087#page=11) for the length expansion and [Puetzfeld, Obukhov and Lämmerzahl](https://arxiv.org/pdf/1805.10673) for a clock experiment using a reference frame.
+
+**Cancel the relative velocity.** In the convention of §07.55 put $K_{ij}=R(v_i,v_j,v_i,v_j)$. In normal coordinates the straight segment has displacement $t(v_i+v_j)$. The quadratic metric correction along it is constant after contraction, by antisymmetry. Bending first changes its energy at order $t^6$ since the displacement of the curve is $O(t^3)$ and the flat segment is stationary. Thus
+
+$$
+ \begin{aligned}
+ D_{ij}(t)&=2t^2(1+g(v_i,v_j))-\tfrac13 t^4 K_{ij}+O(t^5),\\
+ K_{ij}&=\frac{4}{r^4}\big[4D_{ij}(r/2)-D_{ij}(r)\big]+O(r),\\
+ g(v_i,v_j)&=\frac{16D_{ij}(r/2)-D_{ij}(r)}{6r^2}-1+O(r^3).
+ \end{aligned}
+$$
+
+The third line checks the directions. In a smooth metric averaging the two assignments of the past and future rays cancels the fifth-order term by reflection. Each squared time needs absolute error $o(r^4)$ for the curvature limit. [A coherent error can escape both controls](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#when-no-volume-sample-is-available).
+
+**Contract before solving for components.** With $w_0=5$ and $w_i=-1/4$ for $1\le i\le4$,
+
+$$
+ \sum_{i=0}^4 w_i v_i v_i^\top=\eta^{-1}.
+$$
+
+The four sign vectors sum to zero and their outer products sum to $4I_3$. Consequently $U=\operatorname{Ric}(v_0,v_0)=\sum_{j=1}^4 w_jK_{0j}$ and $R=2\sum_{i<j\le4} w_iw_j K_{ij}$. For the two-component field $F_i(t)=\Phi(\exp_o(t v_i))$ use
+
+$$
+ q_i=\frac{F_i(r)-F_i(-r)}{2r},\qquad
+ H_i=\frac{4[F_i(r)+F_i(-r)-F_i(r/2)-F_i(-r/2)]}{3r^2}.
+$$
+
+Then $q_i\to d\Phi(v_i)$ and $H_i\to\nabla^2\Phi(v_i,v_i)$ by Taylor expansion. Field errors $o(r^2)$ suffice. Let $j=\sum_{i=0}^4 w_i |q_i|^2$. With $U,R$ estimated from the chord data,
+
+$$
+ \begin{aligned}
+ E_{00}&=U-R/2-3(|q_0|^2-j/2)+o(1),\\
+ \lambda&=(3j-R)/4+o(1),\qquad
+ \Box_g\Phi=\sum_{i=0}^4 w_iH_i+o(1).
+ \end{aligned}
+$$
+
+Thus twenty squared chord times and twenty pairs of field values suffice for the three tests at each radius. With the hypotheses of §07.53 this fixes the same remaining constant. No central field value is needed.
+
+**Why five?** For unrestricted scalar fields, even in flat space a quadratic form can vanish on all sampled rays and have nonzero metric trace unless their outer products span the inverse metric in linear combination. With four rays such a combination of full rank would require an invertible matrix $V$ of tangents and $\eta^{-1}=V\operatorname{diag}(w)V^\top$. Inverting forces the four directions to be mutually orthogonal. Two timelike directions cannot be orthogonal. This lower bound applies to field values confined to the chosen geodesics.
+
+**The full tensor.** Add $v_5=(3,2,2,0)$ and $v_6=(3,0,2,2)$. Form the six coordinates $z=v_i\wedge v_j$ in lexicographic order $01,02,03,12,13,23$. Each reading gives $z^\top\mathcal R z=K_{ij}$ for the symmetric curvature matrix on bivectors. Take the twenty pairs except $56$ and append
+
+$$
+ R_{0123}-R_{0213}+R_{0312}=0 .
+$$
+
+On the lexicographic upper triangle use $z_a^2$ on the diagonal and $2z_a z_b$ off it. The [exact determinant](../05_EXPERIMENTS/CausalIntervals/check_geodesics.py) has magnitude $2^{54}3^5 11^3$. The omitted chord now tests the result. Six rays give at most fifteen such sectional coefficients for twenty independent components. Seven are minimal for this recovery from the leading pair coefficients.
+
+Contract $\mathcal R$ for Ricci. Each field differential is the limit of $\sum_{i=0}^4 w_i(\eta v_i) q_i^\top$ in columns. This gives all of $E$ and retains the curvature invisible to it. See [the wave with vanishing price response](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response).
+
+### Predicting the times from a grid
+
+For a mathematical comparison one can also compute these times on the issued metric. At the centre $c$ take the coordinate velocity $v=e(c)^{-1}v_i$. Write $A=\Gamma_c(v,v)$. Differentiating the geodesic equation gives the endpoint to cubic order,
+
+$$
+ c+tv-t^2 A/2+\tfrac{t^3}{6}
+ \big[2\Gamma_c(v,A)-(\partial_v\Gamma)_c(v,v)\big]+O(t^4).
+$$
+
+For a $C^4$ lift with uniform error $O(h)$ take centred differences at spacing $r$ to compute $\Gamma,\partial\Gamma$. For $h=o(r^3)$ their errors are $O(r^2+h/r)$ and $O(r^2+h/r^2)$. Hence the endpoint error is $O(r^4+rh)$. Using [the segment formula](#comparing-one-issued-record-with-its-price) gives error $O(r^5+hr^2)$ in the squared time. Thus $r=h^{1/4}$ suffices. The [replay](../05_EXPERIMENTS/CausalIntervals/README.md#пять-или-семь-геодезических) uses the issued integers and compares each sign before any averaging of the price. Times predicted this way test the computation. A physical comparison needs independently observed times.
+
 ## Sources for the historical notation
 
 The following labels locate earlier derivations and proposals. The hypotheses in the text control their use.

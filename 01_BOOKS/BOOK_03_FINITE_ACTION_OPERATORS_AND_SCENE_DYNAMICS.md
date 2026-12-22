@@ -1364,6 +1364,70 @@ The receiver with only that bit and data common to the two inputs must fail on a
 
 The comparison is exact for this schedule. Permitting a different order can move a disagreement away from this address. With unrestricted permutations one must instead use the count over all occupied names in §7.7ж.5. The [integer test](../05_EXPERIMENTS/CausalIntervals/check_price.py) checks both the address and the permutation control. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains when the temporal column at just one point matters. A physical argument must still establish the schedule, the deadline and the actual inputs of the receiver.
 
+### 03.27.5 Read the field equations before the return
+
+There are two ways to check a component of the price on an issued grid. One changes its address and evaluates both signs as above. The other uses the **unchanged** displacements already present halfway through the squares of [(Ск21–22)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77б-что-именно-записано-у-четырёх-предъявителей). It needs neither a sampling law for the events nor a fit of the price.
+
+**Which numbers to retain.** Work first with one mark $a$. Take axes $i<j$. From the same start follow $d$ along $i$ and then $ds$ along $j$, where $s,d\in\{-1,1\}$. For the translation column $D$ of that delivery read
+
+$$
+ q_{ij,s,d}=h^{-2}D^\top\eta D,\qquad
+ p_{ij}^s=(q_{ij,s,1}+q_{ij,s,-1})/2 .
+$$
+
+The sign matters. A zero reading on a null direction is useful. The return could erase it. The tests on the two marks are separate.
+
+For a regular lift, the two linear blocks are $I+O(h)$. The first shift plus the transported second shift gives $D=dh(e_i+s e_j)+O(h^2)$, with $e_i$ the column at the start. Hence $p_{ij}^s=g_{ii}+g_{jj}+2s g_{ij}+O(h)$. Keep the six plus readings and the four minus readings on $01,02,12,03$. Put $b_{ij}=(p^+_{ij}+p^-_{ij})/2$ on those four pairs. Then
+
+$$
+ \begin{aligned}
+ \widehat g_{00}&=(b_{01}+b_{02}-b_{12})/2,&
+ \widehat g_{ii}&=b_{0i}-\widehat g_{00}\quad(i>0),\\
+ \widehat g_{ij}&=(p^+_{ij}-\widehat g_{ii}-\widehat g_{jj})/2\quad(i<j).
+ \end{aligned}
+$$
+
+This is an inverse on **all** symmetric matrices. Fewer than ten scalar linear measurements leave a kernel even near a Lorentz metric, since its signature is open. Each of these ten uses the two reflected words for accuracy.
+
+**Take derivatives on the same record.** Retain these readings and the two positive $\ell_a$ at the centre, the eight axial neighbours and the 24 corners in coordinate planes. These are the 33 possible starts in the full node stencil of [(Ск91)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77т-местная-сверка-после-полного-оборота). A difference routine can skip terms at a start when they cancel. Read the two legs of the indicated words there, including the ones the routine skips. The number of starts is unrelated to the multiplicity in the heat trace.
+
+Use centred first and second differences with spacing $\rho$. For a mixed derivative use the four corner signs $+,-,-,+$ divided by $4\rho^2$. Construct the Levi-Civita connection and curvature by substituting these derivatives in the coordinate formulas. For example, with $\Gamma_{abc}=g_{ad}\Gamma^d{}_{bc}$,
+
+$$
+ \begin{aligned}
+ R_{abcd}&=\tfrac12(g_{ad,bc}+g_{bc,ad}-g_{ac,bd}-g_{bd,ac})\\
+ &\quad+\Gamma_{mad}\Gamma^m{}_{bc}-\Gamma_{mac}\Gamma^m{}_{bd},\\
+ \nabla^2\Phi_a&=\ell_a^{-1}\nabla^2\ell_a-d\Phi_a\otimes d\Phi_a,
+ \qquad d\Phi_a=\ell_a^{-1}d\ell_a .
+ \end{aligned}
+$$
+
+This gives the full curvature, $J=\sum_a d\Phi_a\otimes d\Phi_a$, the ten components of $E=G-3(J-\tfrac12g\,\operatorname{tr}_g J)$ and both waves $b_a=\Box_g\Phi_a$ by rational operations. Here $G$ is the Einstein tensor. The construction uses no field equation.
+
+**When adjacent starts suffice.** Suppose $e,\ell$ are $C^4$, uniformly regular, and the positive link variable is $hA$ at the edge midpoint for a $C^3$ field $A$. Allow uniform $O(h^4)$ errors in these issued variables and the normalized squared readings. This includes rounding at $h^6$. In the smooth formula, reversing both steps replaces $h$ by $-h$ in $D/h$ up to the overall direction sign. Indeed the sample points reverse and the signed Cayley arguments reverse with them. The average cancels both odd orders. Taylor expansion gives
+
+$$
+ \widehat g(x)=g(x)+h^2 P(x)+O(h^4),\qquad P\in C^2 .
+$$
+
+The denominators of the two linear maps stay away from zero. The same expansion holds if the link has an additional smooth cubic term in $h$ at the midpoint. At $\rho=h$, two differences of $h^2P$ are $O(h^2)$ after division by the squared spacing. The arbitrary remainder contributes at most $O(h^2)$ too. Thus the curvature and both matter equations have error $O(h^2)$ on this lift. This is a consistency result, without an assumption of stationarity.
+
+**When to separate the starts.** If only uniform errors $\epsilon_h\to0$ in the metric and scales are known, sample the same 33 positions with an integer stride such that $\rho\to0$ and $\epsilon_h/\rho^2\to0$. The two-leg words themselves still use step $h$. For $C^4$ limits the error is $O(\rho^2+\epsilon_h/\rho^2)$, by the same difference formulas and continuity of inversion away from degeneracy. With $C^2$ limits the truncation term is $o(1)$. Without a rate take the grid limit at fixed spacing first.
+
+For a sharp test, start flat and change just $\ell_0(0)$ from $1$ to $1+h^2$. Its centred gradient is zero. The four diagonal second differences are $-2h^2/\rho^2$. The recovered inverse metric tends to $\eta$, so the wave tends to $4$ at $\rho=h$ and to zero at $\rho=\sqrt h$. Uniform convergence alone cannot justify the adjacent formula.
+
+**Where the comparison stops.** On the stationary internal section the predicted densities for $W$ are, in matrix notation,
+
+$$
+ -|\det e|\,E_{\rm frame}\eta e^{-\top},\qquad
+ 3|\det e|\,b_a/\ell_a,\qquad
+ E_{\rm frame}=e^{-\top}E e^{-1}.
+$$
+
+The first formula follows by varying $g=e^\top\eta e$. The coframe at the centre translates a tensor into the sixteen price coordinates. It enters after reconstruction. [The replay](../05_EXPERIMENTS/CausalIntervals/check_delivery.py) compares all 18 predictions with both signs, keeping the 56 internal responses separate.
+
+In fact $y_a$ occurs at the inlet and is absent from both leg maps. On the flat patch with $K=0$, $\ell=1$, replacing the first internal vector $0$ by $(1,0,0,0)$ throughout the patch preserves **every** reading above. The integer replay changes exactly three link rows, numbered 22, 29 and 36 from zero. Both signed readings of row 22 are $n/4$ at the tested widths. The 56 equations are essential to the use of this independent calculation. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains which component to check after reduction.
+
 ## Apparatus — sources & open obligations
 
 The endnotes identify the historical GOLDEN sources. The hypotheses and limits stated in the text govern their use.
