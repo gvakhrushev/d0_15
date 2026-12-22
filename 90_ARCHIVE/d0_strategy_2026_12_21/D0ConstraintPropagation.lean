@@ -292,6 +292,49 @@ theorem mixed_coordinates {V : Type*} [One V] (m tr : V → ℝ)
   · intro a
     linarith [unit a]
 
+/-- The archive part of the return Gram reduces to two resolvents.
+H and K are the left and right inverses of the indicated factors. -/
+theorem archive_gram {R : Type*} [Ring R] (D E H K F : R)
+    (left : H * (1 - D) = 1) (right : (1 - E) * K = 1)
+    (row : F = 1 - D * E) :
+    H * F * K = H + K - 1 := by
+  calc
+    _ = H * ((1 - D) + (1 - E) - (1 - D) * (1 - E)) * K := by
+      rw [row]
+      noncomm_ring
+    _ = H * (1 - D) * K + H * ((1 - E) * K) - H * (1 - D) * ((1 - E) * K) := by
+      noncomm_ring
+    _ = _ := by rw [left, right, one_mul, mul_one, mul_one, add_comm K H]
+
+/-- Work with operators extended by zero on the complementary sectors.
+L = X'X is a projection, tr(L M) measures overlap via the off-diagonal Gram. -/
+theorem test_overlap {R : Type*} [Ring R] (X X' Y Y' L M : R) (tr : R → ℝ)
+    (cycle : ∀ a b, tr (a*b) = tr (b*a))
+    (atX : X * X' * X = X) (hx : L = X' * X) (hy : M = Y' * Y) :
+    L * L = L ∧ tr (L*M) = tr ((X*Y')*(Y*X')) := by
+  subst L M
+  constructor
+  · rw [show X' * X * (X' * X) = X' * (X * X' * X) by noncomm_ring, atX]
+  · rw [mul_assoc X' X, cycle X']
+    congr 1
+    noncomm_ring
+
+/-- Even if delayed amplitudes interfere, they cannot all cancel on a
+given input unless the immediate column already has full norm. -/
+theorem return_kernel {P Q : Type*} [NormedAddCommGroup P] [NormedAddCommGroup Q]
+    (A S : P → P) (C : P → Q) (x : P)
+    (col : ‖A x‖ ^ 2 + ‖C x‖ ^ 2 = ‖x‖ ^ 2)
+    (full : ‖S x‖ = ‖x‖) (direct : C x = 0 → S x = A x) :
+    S x - A x = 0 ↔ C x = 0 := by
+  rw [sub_eq_zero]
+  refine ⟨fun h ↦ ?_, direct⟩
+  rw [← h, full] at col
+  apply norm_eq_zero.mp
+  nlinarith
+
+#print axioms archive_gram
+#print axioms test_overlap
+#print axioms return_kernel
 #print axioms cut_balance
 #print axioms mixed_frames
 #print axioms mixed_coordinates

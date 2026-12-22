@@ -1,4 +1,4 @@
-"""Check prediction, mixed responses and four comparisons using the untouched #334 price."""
+"""Check archive overlaps, prediction, mixed responses and four comparisons using the untouched #334 price."""
 from hashlib import sha256
 from itertools import combinations_with_replacement
 from pathlib import Path
@@ -984,6 +984,122 @@ def frame_reciprocity(c, markers):
         assert abs(vals[0]) < Fraction(1,16) < vals[1]
 
 
+def archive_overlap(c, markers):
+    """Actual complete_birth, including paid detail rows. Test projection
+    identities on the full clock, then labeled losses in issued_source."""
+    import types
+    from scipy import sparse, linalg
+    from fractions import Fraction
+
+    def small(matrix):
+        assert np.max(np.abs(matrix), initial=0.) < 1.e-10
+
+    print("Return: Q, sum adjacent overlaps, rank delayed, full delay trace")
+    dets, scores = [], []
+    for turn in (0, 1):
+        a = c.complete_birth([np.arange(4), np.array([0,1+turn,2-turn,3])], turn)
+        U = sparse.hstack([a["S"], a["R"] @ a["g"]], format="csr")
+        q, = np.nonzero(a["P"].diagonal() == 0)
+        p, = np.nonzero(a["P"].diagonal())
+        A, B, C, D = [U[x,:][:,y] for x,y in ((p,p),(p,q),(q,p),(q,q))]
+        # Root, eight births, five working stages, all retaining the A line.
+        sizes = [1+2**j for j in range(9)]+[257]*5
+        times = np.repeat(np.arange(len(sizes)), sizes)[q]
+        i,j = D.nonzero()
+        assert np.all(times[i]-times[j] == 1)
+
+        def response(z):
+            z = sparse.diags(z)
+            step = D @ z
+            G = C
+            for _ in range(a["ticks"]):
+                G = C + step @ G
+            small((C+step@G-G).data)
+            S = A+B@z@G
+            small((S.conj().T@S-sparse.eye(len(p))).data)
+            return G, S.toarray()
+
+        G, S = response(np.ones(len(q)))
+        # Each archive address gets its own phase. No such control is
+        # required from the experiment. This is a marking identity.
+        phases = (1j)**((np.arange(len(q))**2+times)%4)
+        _, tagged = response(phases)
+        s, t = linalg.det(S), linalg.det(tagged)
+        small(np.array([abs(s)-1,abs(t)-1,t-s*np.prod(phases)]))
+        dets.append(s)
+        gram = (G@G.T).toarray()
+        overlap = 0.
+        for k in np.unique(times):
+            a0 = np.where(times == k)[0]
+            b0 = np.where(times == k-1)[0]
+            small(gram[np.ix_(a0,a0)]-np.eye(len(a0)))
+            pair = gram[np.ix_(a0,b0)]
+            small(pair-D[a0,:][:,b0].toarray())
+            overlap += np.sum(pair**2)
+        rank = a["ones"]+a["middle"]
+        singular = np.linalg.svd(S-A.toarray(), compute_uv=False)
+        assert np.sum(singular>1.e-9) == rank
+        assert singular[rank-1] >= 1-np.sqrt(1-c.p)-1.e-10
+        small(np.array([np.trace(gram)-len(q),
+                        len(q)-overlap-a["ones"]-a["middle"]*c.p]))
+        scores.append((rank, overlap))
+        print(len(q), "%.9f" % overlap, rank, "%.9f" % np.trace(gram))
+    assert scores[1][0]-scores[0][0] == 4
+    small(np.array([dets[1]-dets[0], scores[1][1]-scores[0][1]+4]))
+
+    def inner(f, name):
+        obj, = (g for g in f.co_consts if isinstance(g, types.CodeType) and g.co_name == name)
+        return obj
+
+    term = inner(inner(c.issued_source.__code__,"experiment"),"term")
+    origin = (0,)*4
+    pad = {origin:np.zeros(74,dtype=int)}
+
+    def shear(n, tilted):
+        m, T = n**6, n**12
+        e = np.eye(4)
+        e[1,2] = .5
+        e[0,0] += tilted/n**3
+
+        def sample(points):
+            z = np.zeros((len(points),74))
+            z[:,:16] = e.ravel()
+            return z
+
+        parts = {}
+        def capture(frame,event,value):
+            if frame.f_code is term and event == "return" and value is not None:
+                v = frame.f_locals
+                if v["x"] != origin or v["inc"]:
+                    return
+                r,s,t,u,a0 = (v[key] for key in ("r","s","t","u","A"))
+                assert value == 0
+                for i in (r,t):
+                    j,sgn = markers[(r,s),(t,u),i]
+                    key = r,s,t,u,a0,i
+                    assert key not in parts
+                    x = int(sgn*(v["b"][i] @ v["column"][:,j]))
+                    parts[key] = 2*(2*T//m)**3*x
+
+        assert sys.getprofile() is None
+        try:
+            sys.setprofile(capture)
+            assert c.issued_source(n,sample,markers,pad) == 0
+        finally:
+            sys.setprofile(None)
+        assert len(parts)==192 and sum(parts.values())==0
+        return [parts[1,1,2,1,0,i] for i in (1,2)]
+
+    print(" n   full change   lower bound / (Xi*h^3), retaining two questions")
+    for n in (8,16,32,64):
+        dx = [x-y for x,y in zip(shear(n,1),shear(n,0))]
+        scale = (2*n**12)**4
+        assert dx == [scale//(2*n**3),-scale//(2*n**3)]
+        ratio = Fraction(n**4*sum(map(abs,dx))*n**3,32*n*n*scale)
+        assert ratio == Fraction(n*n,32)
+        print("%2d   0             %d" % (n,ratio))
+
+
 if __name__ == "__main__":
     geometry()
     symbols()
@@ -995,6 +1111,7 @@ if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         owner = read_owner(Path(tmp))
         markers = owner.literal_retention()
+        archive_overlap(owner, markers)
         mixed_symbol(owner)
         prices(owner, markers)
         slab_clock(owner, markers)
