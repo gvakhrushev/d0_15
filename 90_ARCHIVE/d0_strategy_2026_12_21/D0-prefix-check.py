@@ -1,4 +1,4 @@
-"""Finite checks for §§29–91, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–92, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3629,6 +3629,50 @@ def two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, D, S, co
                 if j == k and j//2 == i % 2:
                     assert mul(U[j][i], U[j][i]) == mul(V[j][i], V[j][i])
 
+        # §92. The selector is visible. Encode an old bit on that
+        # wire alone, keeping the complete BA payload of the + run.
+        # The three presentations x, g0, g1 have NO extra mode tag.
+        u, v = [U[i][2] for i in BITS], [V[i][3] for i in BITS]
+        blank = [zero]*4
+        x, y, w = (u, blank), (blank, v), (blank, u)
+        g0 = ([mul(a, t) for t in u], [mul(p, t) for t in u])
+        g1 = ([scale(-1, mul(p, t)) for t in u], [mul(a, t) for t in u])
+        def dot(row, col):
+            assert len(row) == len(col) == 4
+            return add(*(mul(i, j) for i, j in zip(row, col)))
+        def unpack(state, frames=(U, V)):
+            assert len(frames) == len(state) == 2
+            return [[dot(col, arm) for col in zip(*frame)]
+                    for frame, arm in zip(frames, state)]
+        def read_bit(state):
+            left, right = state
+            return ([add(mul(a, i), mul(p, j)) for i, j in zip(left, right)],
+                    [add(mul(a, j), scale(-1, mul(p, i))) for i, j in zip(left, right)])
+        assert read_bit(g0) == x and read_bit(g1) == w
+        ba, bb = identity[2], identity[3]
+        assert unpack(x) == [ba, blank] and unpack(y) == [blank, bb]
+        # The exact controlled inverse is correct on all four old
+        # inputs. Project onto BB. Both probes now point along y
+        # after re-encoding, with equal weighted mass on this cell.
+        for i in (2, 3):
+            for j, turn in enumerate(turns):
+                state = [blank, blank]
+                state[j] = [turn[k][i] for k in BITS]
+                decoded = unpack(state)
+                assert decoded[j] == identity[i] and decoded[1-j] == blank
+        assert unpack(w)[1][3] == cross
+        for bit, state, coefficient, weight in ((0, g0, p, p), (1, g1, a, p2)):
+            decoded = unpack(state)
+            yes = decoded[1][3]
+            assert decoded[0][3] == zero and yes == mul(coefficient, cross)
+            assert mul(weight, mul(yes, yes)) == (zero if T == base else scale(16, powers[12]))
+            # Negative control. With a surviving independent copy of
+            # the original schedule, use that copy for the inverse.
+            # Then f and the old bit are jointly readable even for V.
+            restored = unpack(state, (U, U))
+            assert read_bit(restored)[bit] == ba and read_bit(restored)[1-bit] == blank
+        assert unpack(x, (U, U)) == [ba, blank] and unpack(y, (V, V)) == [blank, bb]
+
 
 if __name__ == "__main__":
     if not __debug__:
@@ -3697,6 +3741,7 @@ if __name__ == "__main__":
     print("One calibrated comparison: old disagreement 2p^4, least increase p^15*(2p^2+p^9) at BBB")
     print("Same current tariff: BA vs BB error at least 4p^9 times squared tag overlap on a reversal")
     print("Same-time orders: 880 each or 1120 expanded, identical heat, exact error p^6 on a reversed block")
+    print("Visible selector: exact verdict forces at least 16p^12 old-bit error per reversal without a spare tag")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

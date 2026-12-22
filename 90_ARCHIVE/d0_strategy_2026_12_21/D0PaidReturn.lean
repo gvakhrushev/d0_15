@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82, §§85–86 and §§88–91. This file uses the existing verification
+/-! Results on the second line, §§60–82, §§85–86 and §§88–92. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1184,5 +1184,49 @@ theorem order_error {p : ℝ} (hp : 0 < p) (gold : p+p^2 = 1)
     _ = _ := by linear_combination (b-a) * p^6 * gold
 
 #print axioms order_error
+
+/-- A nonnegative quadratic response which vanishes on x has no
+cross term between x and w. It is enough to vary the x coefficient. -/
+theorem no_cross_when_silent {b c : ℝ}
+    (pos : ∀ s : ℝ, 0 ≤ 2*s*b + c) : b = 0 := by
+  by_contra hn
+  have ei := mul_inv_cancel₀ hn
+  have bad := pos (-(c+1)*b⁻¹)
+  have hc := pos 0
+  nlinarith [congrArg (fun x : ℝ => (c+1)*x) ei]
+
+/-- At one current price, the verdict is exact on x (no) and y (yes).
+The two joint cells mean "yes and the old bit is reported as 0 or 1".
+The old bit was encoded as a*x+p*w or -p*x+a*w. Only the responses
+on the two planes x,w and w,y enter. Further errors can only add. -/
+theorem retained_bit_error {a p r u v b c d e f err : ℝ}
+    (hp : 0 < p) (root : a^2 = p)
+    (j0 : ∀ s t : ℝ, 0 ≤ u*s^2 + 2*s*t*b + c*t^2)
+    (j1 : ∀ s t : ℝ, 0 ≤ v*s^2 + 2*s*t*d + e*t^2)
+    (no : u + v = 0)
+    (yes : ∀ t : ℝ, 0 ≤ (c+e) + 2*t*f + t^2 ∧
+           (c+e) + 2*t*f + t^2 ≤ 1 + 2*t*(4*a*p^4*r) + t^2)
+    (both : p*(v*a^2 + 2*a*p*d + e*p^2) +
+            p^2*(u*(-p)^2 + 2*(-p)*a*b + c*a^2) ≤ err) :
+    16*p^12*r^2 ≤ err := by
+  have hu : u = 0 := by nlinarith [j0 1 0, j1 1 0]
+  have hv : v = 0 := by linarith
+  have hb : b = 0 := no_cross_when_silent (c := c) (by
+    intro s
+    simpa [hu] using j0 s 1)
+  have hd : d = 0 := no_cross_when_silent (c := e) (by
+    intro s
+    simpa [hv] using j1 s 1)
+  calc
+    _ = p^3 * (4*a*p^4*r)^2 := by
+      rw [show (4*a*p^4*r)^2 = 16*a^2*p^8*r^2 by ring, root]
+      ring
+    _ ≤ p^3 * (c+e) := mul_le_mul_of_nonneg_left (certain_yes_floor yes) (by positivity)
+    _ ≤ err := by
+      rw [hu,hv,hb,hd,root] at both
+      linarith
+
+#print axioms no_cross_when_silent
+#print axioms retained_bit_error
 
 end D0PaidReturn
