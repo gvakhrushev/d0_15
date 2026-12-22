@@ -288,27 +288,37 @@ def check_line(model, head, main=None):
     return dict(last, head=head)
 
 
+def ci_revisions(event=None):
+    """Use the actual merge parents for both the assembly and the narrow Lean run."""
+    if event is None:
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+    pr = event["pull_request"]
+    base, head = pr["base"]["sha"], pr["head"]["sha"]
+    parents = git(ROOT, "rev-list", "-1", "--parents", "HEAD").split()
+    if len(parents) == 3 and parents[2] == head:
+        # An open PR can retain an older base SHA across a concurrent main merge.
+        # Trust a newer base only on GitHub's exact PR merge ref with that head.
+        merge_ref = f"refs/pull/{event.get('number')}/merge"
+        synthetic = os.getenv("GITHUB_SHA") == parents[0] and os.getenv("GITHUB_REF") == merge_ref
+        if parents[1] == base or synthetic:
+            if parents[1] != base and not in_main(ROOT, base, parents[1]):
+                raise ValueError("firewall STOP: PR merge base diverged from the event base")
+            return parents[1], parents[0]
+    return git(ROOT, "merge-base", base, head).strip(), head
+
+
 def ci_check(model):
-    # The PR checkout can be GitHub's synthetic merge. Review the actual PR head.
     if (model["root"].resolve() != ROOT or not os.getenv("GITHUB_HEAD_REF")
             or not os.getenv("GITHUB_EVENT_PATH")):
         return None
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-    pr = event["pull_request"]
-    base, head = pr["base"]["sha"], pr["head"]["sha"]
+    base, checked = ci_revisions(event)
     line = None
     if event.get("number") == 334 and os.getenv("GITHUB_HEAD_REF") == BRANCH:
-        line = check_line(model, head, base)
+        line = check_line(model, event["pull_request"]["head"]["sha"], base)
     if "contract" not in model:
         return line
-    # GitHub normally checks out the merge. Compare it to its actual first
-    # parent. Checking out the PR head directly needs a common ancestor.
-    parents = git(ROOT, "rev-list", "-1", "--parents", "HEAD").split()
-    if parents[1:] == [base, head]:
-        delta = compare(model, base, parents[0])
-    else:
-        common = git(ROOT, "merge-base", base, head).strip()
-        delta = compare(model, common, head)
+    delta = compare(model, base, checked)
     return line if delta["decision"] == "outside" else delta
 
 

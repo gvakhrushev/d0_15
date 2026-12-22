@@ -1480,6 +1480,37 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "no physical input"):
                 g.ci_check(self.model())
 
+    def test_concurrent_main_merge_uses_actual_parents_and_only_the_pr_delta(self):
+        self.finish_fixture()
+        g = gr.gr_firewall
+        old = self.git("rev-parse", "HEAD").strip()
+        self.git("checkout", "-qb", "topic")
+        (self.root / "README.md").write_text("Control update.")
+        self.git("add", "README.md")
+        self.git("commit", "-qm", "proposal")
+        head = self.git("rev-parse", "HEAD").strip()
+        self.git("checkout", "-q", "main")
+        path = self.root / gr.gr_finish.SATELLITES[0] / "past.lean"
+        path.parent.mkdir(parents=True)
+        path.write_text("theorem old : True := by trivial")
+        self.git("add", ".")
+        self.git("commit", "-qm", "independently integrated work")
+        main = self.git("rev-parse", "HEAD").strip()
+        self.git("merge", "--no-ff", "-qm", "GitHub merge", "topic")
+        merge = self.git("rev-parse", "HEAD").strip()
+        event = {"number": 888, "pull_request": {"head": {"sha": head}, "base": {"sha": old}}}
+        with patch.object(g, "ROOT", self.root.resolve()), patch.dict(
+                os.environ, GITHUB_SHA=merge, GITHUB_REF="refs/pull/888/merge"):
+            self.assertEqual(g.ci_revisions(event), (main, merge))
+            self.assertEqual(g.compare(self.model(), *g.ci_revisions(event))["decision"], "outside")
+            with self.assertRaisesRegex(ValueError, "no physical input"):
+                g.compare(self.model(), old, merge)
+            with patch.dict(os.environ, GITHUB_REF="refs/pull/999/merge"):
+                self.assertEqual(g.ci_revisions(event), (old, head))
+            event["pull_request"]["base"]["sha"] = head
+            with self.assertRaisesRegex(ValueError, "diverged"):
+                g.ci_revisions(event)
+
     def test_reviewer_can_reject_without_claiming_progress(self):
         app = self.finish_fixture()
         app["review"] = {"state": "rejected"}
