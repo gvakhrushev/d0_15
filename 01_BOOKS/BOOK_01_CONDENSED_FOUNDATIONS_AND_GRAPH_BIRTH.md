@@ -1719,7 +1719,7 @@ P_{N+1,N}D_{N+1}=D_NP_{N+1,N},
 P_{N+1,N}R_{N+1}=R_NP_{N+1,N}.
 $$
 
-Verify both commutation relations. An intertwiner for detector amplitudes need not intertwine their adjoints. For instance, projection onto the first coordinate intertwines a lower triangular matrix with its first diagonal entry but can fail for the transposed matrix.
+Check both relations. Projection onto the first coordinate of a lower triangular matrix can preserve the amplitude and lose part of its squared norm. Conversely, with an isometric inclusion $W$ and projection $W^\dagger$, write $D=D_N$ and $D'=D_{N+1}$. The two relations give $D'W=WD$. The projection of $D'W$ onto the old space is $WD$ and the norms agree on every input. [One delayed output](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) detects a changed old letter on a proposed clock. See the [test on a continued record](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-проверить-совместимость-при-продлении).
 
 ## 01.16 Condensed finite stages and response-order comparison
 

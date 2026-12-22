@@ -419,6 +419,38 @@ theorem code_gap (m r s : ℝ) (hm : 0 < m) (hr : 0 < r) (hs : m ≤ s) :
   have h₅ := mul_lt_mul_of_pos_left h₄ hm
   linarith
 
+/-- One mean log bound suffices on all occupied names. -/
+theorem price_of_log_bound {T X : Type*} [Fintype T] [Fintype X]
+    (μ : X → ℝ) (r s : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (info : ∀ t x, μ x ≤ s t x)
+    (bound : 0 ≤ ∑ x, μ x * Real.log (∏ t, r t x / s t x)) :
+    ∀ t x, r t x = μ x ∧ s t x = μ x := by
+  let d (t : T) (x : X) := r t x - μ x - μ x * Real.log (r t x / s t x)
+  have pos : ∀ t x, 0 ≤ d t x :=
+    fun t x => (code_gap _ _ _ (positive x) (gross t x) (info t x)).1
+  have acc : ∑ t, ∑ x, d t x ≤ 0 := by
+    simp only [d, Finset.sum_sub_distrib]
+    rw [Finset.sum_comm (f := fun t x => μ x * Real.log (r t x / s t x))]
+    have good : 0 ≤ ∑ x, ∑ t, μ x * Real.log (r t x / s t x) := by
+      refine bound.trans_eq (Finset.sum_congr rfl ?_)
+      intro x _
+      have nz : ∀ t ∈ (univ : Finset T), r t x / s t x ≠ 0 :=
+        fun t _ => (div_pos (gross t x) (lt_of_lt_of_le (positive x) (info t x))).ne'
+      rw [← Finset.mul_sum, ← Real.log_prod nz]
+    rw [← Finset.sum_sub_distrib]
+    exact sub_nonpos.mpr ((Finset.sum_nonpos
+      (fun t _ => by rw [total]; exact sub_nonpos.mpr (prefixCode t))).trans good)
+  have curve : ∀ t ∈ univ, 0 ≤ ∑ x, d t x :=
+    fun t _ => Finset.sum_nonneg (fun x _ => pos t x)
+  have h := (Finset.sum_eq_zero_iff_of_nonneg curve).mp
+    (le_antisymm acc (Finset.sum_nonneg curve))
+  intro t x
+  have h' := (Finset.sum_eq_zero_iff_of_nonneg (s := (univ : Finset X))
+    (fun y _ => pos t y)).mp (h t (mem_univ t)) x (mem_univ x)
+  exact (code_gap _ _ _ (positive x) (gross t x) (info t x)).2 h'
+
 /-- One total absolute return on each name suffices. Neither pointwise
 calibration nor synchronous intermediate normalization is assumed.
 The indices at each stage have been pulled back along the actual bijections. -/
@@ -429,28 +461,8 @@ theorem every_occupied_price {T X : Type*} [Fintype T] [Fintype X]
     (info : ∀ t x, μ x ≤ s t x)
     (returned : ∀ x, (∏ t, r t x / s t x) = 1) :
     ∀ t x, r t x = μ x ∧ s t x = μ x := by
-  let d (t : T) (x : X) := r t x - μ x - μ x * Real.log (r t x / s t x)
-  have pos : ∀ t x, 0 ≤ d t x :=
-    fun t x => (code_gap _ _ _ (positive x) (gross t x) (info t x)).1
-  have acc : ∑ t, ∑ x, d t x ≤ 0 := by
-    simp only [d, Finset.sum_sub_distrib]
-    rw [Finset.sum_comm (f := fun t x => μ x * Real.log (r t x / s t x))]
-    have zero : (∑ x, ∑ t, μ x * Real.log (r t x / s t x)) = 0 := by
-      apply Finset.sum_eq_zero
-      intro x _
-      have nz : ∀ t ∈ (univ : Finset T), r t x / s t x ≠ 0 :=
-        fun t _ => (div_pos (gross t x) (lt_of_lt_of_le (positive x) (info t x))).ne'
-      rw [← Finset.mul_sum, ← Real.log_prod nz, returned, Real.log_one, mul_zero]
-    rw [zero, sub_zero, ← Finset.sum_sub_distrib]
-    exact Finset.sum_nonpos (fun t _ => by rw [total]; exact sub_nonpos.mpr (prefixCode t))
-  have curve : ∀ t ∈ univ, 0 ≤ ∑ x, d t x :=
-    fun t _ => Finset.sum_nonneg (fun x _ => pos t x)
-  have h := (Finset.sum_eq_zero_iff_of_nonneg curve).mp
-    (le_antisymm acc (Finset.sum_nonneg curve))
-  intro t x
-  have h' := (Finset.sum_eq_zero_iff_of_nonneg (s := (univ : Finset X))
-    (fun y _ => pos t y)).mp (h t (mem_univ t)) x (mem_univ x)
-  exact (code_gap _ _ _ (positive x) (gross t x) (info t x)).2 h'
+  apply price_of_log_bound μ r s positive total gross prefixCode info
+  simp [returned]
 
 end PaidReturn
 
@@ -2996,6 +3008,466 @@ theorem hidden_child (x y s p d : ℝ)
     div_mul_cancel₀ _ nz] at h
   linarith
 
+open scoped ComplexOrder
+
+/-- A is the paid map on the active inputs. B and C are the active
+and waiting columns of the reference clock. The waiting inputs of the
+paid map are not used. Orthogonality to C follows by predecessor and
+by the passive identification on the last exchange. -/
+theorem active_range {X 𝕜 : Type*} [Fintype X] [DecidableEq X] [RCLike 𝕜]
+    (A B C : Matrix X X 𝕜)
+    (full : B * Bᴴ + C * Cᴴ = 1) (orth : Cᴴ * B = 0)
+    (names : Cᴴ * A = 0) (passive : (1 - Aᴴ * A).PosSemidef) :
+    (B * Bᴴ - A * Aᴴ).PosSemidef := by
+  have psd : (1 - A * Aᴴ).PosSemidef := by
+    have h := (Matrix.posSemidef_self_mul_conjTranspose (1 - A * Aᴴ)).add
+      (passive.mul_mul_conjTranspose_same A)
+    simpa only [Matrix.conjTranspose_sub, Matrix.conjTranspose_one,
+      Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
+      Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one,
+      Matrix.mul_assoc, sub_add_cancel] using h
+  let K := B * Bᴴ
+  have fix (V : Matrix X X 𝕜) (hv : Cᴴ * V = 0) : K * V = V := by
+    calc
+      _ = (B * Bᴴ + C * Cᴴ) * V := by
+        rw [Matrix.add_mul, Matrix.mul_assoc C, hv, Matrix.mul_zero, add_zero]
+      _ = V := by rw [full, Matrix.one_mul]
+  have hK : Kᴴ = K := by simp [K]
+  have h : K * K = B * Bᴴ := by
+    rw [show K * K = K * (B * Bᴴ) from rfl, ← Matrix.mul_assoc, fix B orth]
+  have ha : Aᴴ * K = Aᴴ := by
+    simpa only [Matrix.conjTranspose_mul, hK] using
+      congrArg Matrix.conjTranspose (fix A names)
+  have hh := psd.mul_mul_conjTranspose_same K
+  rw [hK, Matrix.mul_sub, Matrix.mul_one, Matrix.sub_mul, h,
+      ← Matrix.mul_assoc K, fix A names, Matrix.mul_assoc A, ha] at hh
+  exact hh
+
+/-- The measured feedback loss is bounded by the total lost
+    probability on active inputs, without a width factor. -/
+theorem active_deficit {X : Type*} [Fintype X] [DecidableEq X]
+    (A B Q : Matrix X X ℝ)
+    (leak : (B * Bᴴ - A * Aᴴ).PosSemidef)
+    (sharp : Qᴴ = Q) (once : Q * Q = Q) :
+    let E := Q * B * (Q * B)ᴴ - Q * A * (Q * A)ᴴ
+    E.PosSemidef ∧ trace E ≤ trace (Bᴴ * B) - trace (Aᴴ * A) := by
+  have id : Q * B * (Q * B)ᴴ - Q * A * (Q * A)ᴴ =
+      Q * (B * Bᴴ - A * Aᴴ) * Qᴴ := by
+    simp only [Matrix.conjTranspose_mul, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc]
+  dsimp only
+  rw [id]
+  refine ⟨leak.mul_mul_conjTranspose_same Q,?_⟩
+  have pq : 0 ≤ 1 - Q := by
+    have nn := (Matrix.posSemidef_self_mul_conjTranspose (1 - Q)).nonneg
+    rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, sharp, Matrix.sub_mul,
+         Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one, once, sub_self, sub_zero] at nn
+    exact nn
+  have n := first_product_nonneg pq leak.nonneg
+  rw [Matrix.sub_mul, Matrix.one_mul, trace_sub, trace_sub, trace_mul_comm B,
+    trace_mul_comm A] at n
+  rw [trace_mul_comm _ Qᴴ, sharp, ← Matrix.mul_assoc, once]
+  exact sub_nonneg.mp n
+
+/-- A single registration of all active inputs. If no old name is
+    filtered, the unknown power is common, including the first payment. -/
+theorem unchanged_entries {X : Type*} (prior power : X → ℝ)
+    (b : ℝ) (pos : ∀ i, 0 < prior i) (live : 0 < b)
+    (same : ∀ i, prior i * power i / b = prior i) :
+    ∀ i, power i = b :=
+  fun i => mul_left_cancel₀ (pos i).ne' ((div_eq_iff live.ne').mp (same i))
+
+/-- Exact delivery can have an unknown overall multiplier. After division
+    by its square root the active columns span the entire reference range. -/
+theorem full_active_range {X : Type*} [Fintype X] [DecidableEq X]
+    (A B C P : Matrix X X ℝ)
+    (full : B * Bᴴ + C * Cᴴ = 1) (orth : Cᴴ * B = 0)
+    (names : Cᴴ * A = 0) (old : Bᴴ * B = P) (actual : Aᴴ * A = P)
+    (bound : P ≤ 1) : A * Aᴴ = B * Bᴴ := by
+  have h := active_range A B C full orth names
+    (Matrix.nonneg_iff_posSemidef.mp (sub_nonneg.mpr (actual.le.trans bound)))
+  have v := h.trace_eq_zero_iff.mp (by
+    rw [trace_sub, trace_mul_comm B, trace_mul_comm A, old, actual, sub_self])
+  exact (sub_eq_zero.mp v).symm
+
+/-- D is the marked delay, H the probability of reaching its
+    coarser block. The probability of H may change. One additional
+    filling off the common ratio supplies an event with a nonzero
+    cross term, without a second phase preparation. -/
+theorem retained_pair {I : Type*} [Fintype I] (D H : I → Bool)
+    (u v cross : I → ℝ) (a b r : ℝ)
+    (left : (∑ i, if D i then u i else 0) = r * ∑ i, if H i then u i else 0)
+    (right : (∑ i, if D i then v i else 0) = r * ∑ i, if H i then v i else 0)
+    (joint : (∑ i, if D i then a*u i + b*v i + cross i else 0) ≠
+      r * ∑ i, if H i then a*u i + b*v i + cross i else 0) :
+    (∑ i, if D i then cross i else 0) ≠ 0 ∨
+      (∑ i, if H i then cross i else 0) ≠ 0 := by
+  have split (f : I → Bool) :
+      (∑ i, if f i then a*u i + b*v i + cross i else 0) =
+      a*(∑ i, if f i then u i else 0) + b*(∑ i, if f i then v i else 0) +
+        ∑ i, if f i then cross i else 0 := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by cases f i <;> simp
+  by_cases h : (∑ i, if D i then cross i else 0) = 0
+  · refine Or.inr fun z => joint ?_
+    rw [split D, split H, left, right, h, z]
+    ring
+  · exact Or.inl h
+
+/-- A single upper bound for raw input power and the total
+    joined bill suffice. a is the weighted reference power on one
+    arrow, e its excess exponent. No per-column bound is used. -/
+theorem aggregate_power {E : Type*} [Fintype E] (a e b : E → ℝ) (k : ℝ)
+    (pos : ∀ i, 0 < a i) (hb : ∀ i, 0 < b i) (hk : 0 < k)
+    (charge : ∀ i, Real.log (b i / a i) = -k * e i)
+    (noGain : ∑ i, b i ≤ ∑ i, a i)
+    (budget : ∑ i, a i * e i ≤ 0) :
+    ∀ i, b i = a i ∧ e i = 0 := by
+  let gap (i : E) := b i - a i - a i * Real.log (b i / a i)
+  have nn (i : E) (_ : i ∈ Finset.univ) : 0 ≤ gap i :=
+    (code_gap _ _ _ (pos i) (hb i) le_rfl).1
+  have h : ∑ i, a i * Real.log (b i / a i) = -k * ∑ i, a i * e i := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by rw [charge, mul_left_comm]
+  have hz : ∑ i, gap i = 0 := by
+    refine le_antisymm ?_ (Finset.sum_nonneg nn)
+    simp only [gap, Finset.sum_sub_distrib, h]
+    exact sub_nonpos.mpr ((sub_nonpos.mpr noGain).trans
+      (mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.mpr hk.le) budget))
+  intro i
+  have zero := (Finset.sum_eq_zero_iff_of_nonneg nn).mp hz i (Finset.mem_univ _)
+  have eq := ((code_gap _ _ _ (pos i) (hb i) le_rfl).2 zero).1
+  have he := charge i
+  rw [eq, div_self (pos i).ne', Real.log_one] at he
+  exact ⟨eq,(mul_eq_zero.mp he.symm).resolve_left (neg_ne_zero.mpr hk.ne')⟩
+
+/-- Rows index input columns and delayed birth outputs. K is their
+reference power on each arrow, w the weight of the reading. -/
+theorem power_account {E I : Type*} [Fintype E] [Fintype I]
+    (w : I → ℝ) (K : I → E → ℝ) (x : E → ℝ)
+    (arrow : ∀ e, ∑ i, w i * K i e = 1) :
+    (∑ i, w i * ∑ e, K i e * (1 - x e)) = ∑ e, (1 - x e) := by
+  simp only [Finset.mul_sum, ← mul_assoc]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun e _ => by rw [← Finset.sum_mul, arrow, one_mul]
+
+/-- A bound on one total work bill. No assumption on how work is
+apportioned between the two children of any input. -/
+theorem one_total {E I : Type*} [Fintype E] [Fintype I]
+    (w : I → ℝ) (K : I → E → ℝ) (x e : E → ℝ)
+    (arrow : ∀ a, ∑ i, w i * K i a = 1)
+    (hx : ∀ a, 0 < x a) {k : ℝ} (hk : 0 < k)
+    (charge : ∀ a, Real.log (x a) = -k * e a)
+    (noGain : 0 ≤ ∑ i, w i * ∑ a, K i a * (1 - x a))
+    (budget : ∑ a, e a ≤ 0) :
+    ∀ a, x a = 1 ∧ e a = 0 := by
+  rw [power_account w K x arrow, Finset.sum_sub_distrib] at noGain
+  exact aggregate_power (fun _ => 1) e x k (fun _ => one_pos) hx hk
+    (by simpa only [div_one] using charge)
+    (sub_nonneg.mp noGain) (by simpa only [one_mul] using budget)
+
+/-- In particular, actual passivity bounds the sum of all column
+losses. The second half of this estimate is the strict log bound. -/
+theorem one_total_bound {E I : Type*} [Fintype E] [Fintype I]
+    (w : I → ℝ) (K : I → E → ℝ) (x e : E → ℝ)
+    (arrow : ∀ a, ∑ i, w i * K i a = 1)
+    (hx : ∀ a, 0 < x a) {k : ℝ}
+    (charge : ∀ a, Real.log (x a) = -k * e a)
+    (loss : ∀ i, 0 ≤ ∑ a, K i a * (1 - x a))
+    {b : ℝ} (floor : ∀ i, b ≤ w i) :
+    b * (∑ i, ∑ a, K i a * (1 - x a)) ≤ k * ∑ a, e a := by
+  refine le_trans ?_ (b := ∑ i, w i * ∑ a, K i a * (1 - x a)) ?_
+  · rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (floor i) (loss i)
+  rw [power_account w K x arrow, Finset.mul_sum]
+  refine Finset.sum_le_sum fun a _ => ?_
+  linarith only [charge a, Real.log_le_sub_one_of_pos (hx a)]
+
+/-- Testing the two old readings on old inputs already suffices.
+The difference lies in the new detail space and has zero Gram matrix. -/
+theorem old_input_no_detail {X Y 𝕜 : Type*} [Fintype X] [Fintype Y]
+    [DecidableEq X] [RCLike 𝕜] [PartialOrder 𝕜] [StarOrderedRing 𝕜]
+    (L : Matrix X X 𝕜) (D : Matrix Y Y 𝕜) (W : Matrix Y X 𝕜)
+    (iso : Wᴴ * W = 1) (old : Wᴴ * (D * W) = L)
+    (weight : Wᴴ * ((Dᴴ * D) * W) = Lᴴ * L) : D * W = W * L := by
+  have proj : Wᴴ * (D * W - W * L) = 0 := by
+    rw [Matrix.mul_sub, old, ← Matrix.mul_assoc, iso, Matrix.one_mul, sub_self]
+  apply sub_eq_zero.mp
+  apply Matrix.conjTranspose_mul_self_eq_zero.mp
+  have cross := congrArg Matrix.conjTranspose proj
+  simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
+    Matrix.conjTranspose_zero] at cross
+  rw [Matrix.mul_sub, ← Matrix.mul_assoc _ W, cross, Matrix.zero_mul, sub_zero,
+    Matrix.conjTranspose_sub, Matrix.sub_mul, Matrix.conjTranspose_mul,
+    Matrix.conjTranspose_mul, Matrix.mul_assoc Lᴴ, old, Matrix.mul_assoc, ← Matrix.mul_assoc Dᴴ,
+    weight, sub_self]
+
+/-- The same final sensor accepts three starts. The first uses
+    the two roots, the second uses the last full handover, and
+    the third uses A at that handover and B at its root.
+    All normalizers and all final efficiencies are unknown. -/
+theorem paid_power {b h R c d f w : ℝ} (hb : 0 < b) (hh : 0 < h)
+    (hr : 0 < R) (hc : 0 < c) (hd : 0 < d) (hf : 0 < f)
+    {q qA rA rB L LB : ℝ}
+    (late : q = h/c) (lateA : qA = b/c)
+    (mixA : rA = b/d) (mixB : rB = R/d)
+    (whole : L = w*h/f) (wholeB : LB = R/f) :
+    L * qA * rB / (q * LB * rA) = w := by
+  rw [late, lateA, mixA, mixB, whole, wholeB]
+  field_simp
+
+section UniformCharge
+variable {I X : Type*} [Fintype I] [AddCommGroup X]
+
+/-- The old address u indexes copies already in the trace. Its first
+word gives the translation and the others act on occupied signs t. -/
+def old_read (t : I → Bool) (u : X × (I → X)) : X :=
+  u.1 + ∑ i, if t i then u.2 i else 0
+
+/-- For different fillings of the working signs, a shift of the earlier
+record translates the first reading freely while fixing the second. -/
+theorem old_pair_shift {t s : I → Bool} (different : t ≠ s) (d : X) :
+    ∃ v : X × (I → X), ∀ u, old_read t (u+v) = old_read t u + d ∧
+                                old_read s (u+v) = old_read s u := by
+  classical
+  obtain ⟨i, ne⟩ : ∃ i, t i ≠ s i := Function.ne_iff.mp different
+  have add (q : I → Bool) (z b : X) (u : X × (I → X)) :
+      old_read q (u+(b, fun j => if j=i then z else 0)) =
+        old_read q u + (b + if q i then z else 0) := by
+    simp only [old_read, Prod.fst_add, Prod.snd_add, Pi.add_apply]
+    have sep (j : I) :
+        (if q j then u.2 j + (if j=i then z else 0) else 0) =
+          (if q j then u.2 j else 0) + (if j=i then (if q i then z else 0) else 0) := by
+      by_cases a : j = i <;> by_cases r : q j <;> simp_all
+    simp only [sep, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    abel
+  by_cases h : t i
+  · have h' : s i = false := by simpa [h] using ne
+    exact ⟨(0,fun j => if j=i then d else 0),fun u => by simp [add, h, h']⟩
+  · have h' : s i = true := by simpa [h] using ne
+    exact ⟨(d,fun j => if j=i then -d else 0),fun u => by simp [add, h, h']⟩
+
+variable [Fintype X]
+
+variable {A J : Type*} [Fintype A] [Fintype J]
+
+/-- A term represents one leaf of one reading, centred in its current
+address. For two leaves it suffices to change the old assignment while
+keeping just these two terms, even if other readings change. -/
+theorem old_pair_cross (U : A → X × (I → X)) (F : J → A → (I → Bool) → X → ℝ)
+    (centred : ∀ i a t, ∑ y, F i a t y = 0)
+    (shift : ∀ i j v, ∃ e : A ≃ A, ∀ a, U (e a) = U a + v ∧
+        F i (e a) = F i a ∧ F j (e a) = F j a)
+    (x : X) {t s : I → Bool} (different : t ≠ s) :
+    ∑ a, (∑ i, F i a t (x + old_read t (U a))) *
+        (∑ j, F j a s (x + old_read s (U a))) = 0 := by
+  classical
+  simp only [Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_eq_zero fun j _ => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  have eq (d : X) :
+      (∑ a, F i a t (x + old_read t (U a) + d) * F j a s (x + old_read s (U a))) =
+      ∑ a, F i a t (x + old_read t (U a)) * F j a s (x + old_read s (U a)) := by
+    obtain ⟨v, hv⟩ := old_pair_shift different d
+    obtain ⟨e, he⟩ := shift i j v
+    apply Fintype.sum_equiv e
+    intro a
+    rcases he a with ⟨hu, hi, hj⟩
+    simp only [hu, hi, hj, (hv (U a)).1, (hv (U a)).2, add_assoc]
+  have hz : (∑ d : X, ∑ a, F i a t (x + old_read t (U a) + d) *
+      F j a s (x + old_read s (U a))) = 0 := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_eq_zero fun a _ => ?_
+    have h : (∑ d, F i a t (x + old_read t (U a) + d)) = ∑ d, F i a t d :=
+      Fintype.sum_equiv (Equiv.addLeft _) _ _ (fun _ => rfl)
+    rw [← Finset.sum_mul, h, centred, zero_mul]
+  simpa [eq, nsmul_eq_mul, Fintype.card_ne_zero] using hz
+
+variable [DecidableEq I]
+
+/-- The sum over *all* earlier names controls the sum of the absolute
+errors. The working set can be chosen separately on every earlier name. -/
+theorem full_charge_bound (U : A → X × (I → X)) (F : J → A → (I → Bool) → X → ℝ)
+    (centred : ∀ i a t, ∑ y, F i a t y = 0)
+    (shift : ∀ i j v, ∃ e : A ≃ A, ∀ a, U (e a) = U a + v ∧
+        F i (e a) = F i a ∧ F j (e a) = F j a)
+    (C : ℝ) (nonneg : 0 ≤ C) (spread : ∀ a t y, |∑ i, F i a t y| ≤ C) (x : X) :
+    ∑ a, |∑ t, ∑ i, F i a t (x + old_read t (U a))| ≤
+      Fintype.card A * Real.sqrt (Fintype.card (I → Bool)) * C := by
+  classical
+  let f := fun (t : I → Bool) (a : A) => ∑ i, F i a t (x + old_read t (U a))
+  let g := fun u => ∑ t, f t u
+  have exact_sum : ∑ u, g u ^ 2 = ∑ t, ∑ u, f t u ^ 2 := by
+    simp only [g, sq, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    rw [Finset.sum_comm, Finset.sum_eq_single t]
+    · exact fun s _ ne => old_pair_cross U F centred shift x ne
+    · simp
+  have bound : ∑ u, g u ^ 2 ≤ (Fintype.card (I → Bool) : ℝ) *
+      (Fintype.card A * C ^ 2) := by
+    rw [exact_sum]
+    calc
+      _ ≤ ∑ _ : I → Bool, ∑ _ : A, C ^ 2 := by
+        refine Finset.sum_le_sum fun t _ => Finset.sum_le_sum fun u _ => ?_
+        rw [← sq_abs]
+        exact pow_le_pow_left₀ (abs_nonneg _) (spread u t _) _
+      _ = _ := by simp [nsmul_eq_mul]
+  have cs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun u => |g u|) (fun _ => (1:ℝ))
+  simp only [mul_one, sq_abs, one_pow, Finset.sum_const, Finset.card_univ,
+    nsmul_eq_mul] at cs
+  refine (sq_le_sq₀ (by positivity) (by positivity)).mp ?_
+  refine cs.trans ((mul_le_mul_of_nonneg_right bound (by positivity)).trans_eq ?_)
+  rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity)]
+  ring
+
+end UniformCharge
+
+section PreviousLetter
+variable {Y : Type*}
+
+/-- After the final handover only c is missing. A changed old letter
+has a rival with exactly the same visible answer and an equal pair.
+The rival need not have the same new inputs. -/
+theorem omitted_letter_iff (P : Equiv.Perm ((Bool × Y) × Bool))
+    (diagonal : ∀ v, (P v).1.1 = (P v).2 → (P v).1.1 = v.1.1) :
+    (∃ read : Bool × Y → Bool, ∀ v, read (P v).1 = v.1.1) ↔
+    ∀ v, (P v).1.1 = v.1.1 := by
+  refine ⟨?_,fun h => ⟨Prod.fst,h⟩⟩
+  rintro ⟨read,h⟩ v
+  let w := P.symm ((P v).1,(P v).1.1)
+  have out : P w = ((P v).1,(P v).1.1) := P.apply_symm_apply _
+  have fixed := diagonal w (by rw [out])
+  have same : v.1.1 = w.1.1 := by rw [← h v, ← h w, out]
+  exact (congrArg (fun r => r.1.1) out).symm.trans (fixed.trans same.symm)
+
+/-- Two already occupied marks. At the turn flip the one opposite
+the issued bit. Neither original orientation needs to be known. -/
+def marked (h : Bool → Bool) (b issued : Bool) : Bool → Bool :=
+  fun i => if issued && (i != b) then !(h i) else h i
+
+def pass_pair (k : Bool) (x : Bool × Bool) := if k then x.swap else x
+
+theorem paired_switch (a c m b enter issued : Bool) (h : Bool → Bool) :
+    pass_pair (enter && marked h b issued m)
+      (pass_pair (enter && h m) (a,c)) =
+    pass_pair (enter && issued && (m != b)) (a,c) := by
+  cases enter <;> cases issued <;> cases m <;> cases b <;>
+    simp [marked, pass_pair] <;> split <;> simp_all
+
+/-- Supply the two actual submissions, once for every interior rank
+and initial sign. The other submitted signs have already been tested
+by comparing their old and returned z against the same zero word. -/
+theorem loss_to_full_unit {X : Type*} [Fintype X] (Z : Finset X)
+    (written : X → Bool → Bool) (late : Bool → X → Bool → Bool)
+    (P : Equiv.Perm ((Bool × Y) × Bool))
+    (diagonal : ∀ v, (P v).1.1 = (P v).2 → (P v).1.1 = v.1.1)
+    (access : ∀ x ∉ Z, ∀ s m, ∃ v : (Bool × Y) × Bool, ∃ h : Bool → Bool,
+      v.1.1 ≠ v.2 ∧ (P v).1.1 = (pass_pair (true && marked h (late s x m) true m)
+        (pass_pair (true && h m) (v.1.1,v.2))).1)
+    (read : Bool × Y → Bool) (correct : ∀ v, read (P v).1 = v.1.1) :
+    let kept := fun s => (Finset.univ : Finset (X × Bool)).filter
+        (fun t => late s t.1 t.2 = written t.1 t.2)
+    (kept false).card ≤ (kept true).card + 2*Z.card ∧
+      (kept true).card ≤ (kept false).card + 2*Z.card := by
+  classical
+  apply full_unit_bound Z written late (fun _ b => b)
+  intro x hx s m
+  obtain ⟨v,h,ne,at_v⟩ := access x hx s m
+  have same := (omitted_letter_iff P diagonal).mp ⟨read,correct⟩ v
+  rw [at_v, paired_switch] at same
+  by_contra diff
+  exact ne (by simpa [pass_pair,diff,Ne.symm diff] using same.symm)
+
+/-- q is the mass of the opposite letter. All later amplitudes use
+the same unmeasured product of new letters at the last handover. -/
+theorem previous_delay (p q a r : ℝ) (pos : 0 < p) (opp : 0 < q)
+    (range : 0 ≤ r) (cap : r ≤ q) (before : a^2 = p*q) :
+    let loss := a^2-(a*(1-r/q))^2
+    loss = p*r*(2-r/q) ∧ p*r ≤ loss ∧ (loss = 0 ↔ r = 0) := by
+  intro loss
+  have exact_loss : loss = p*r*(2-r/q) := by
+    dsimp [loss]
+    rw [mul_pow, before]
+    field_simp
+    ring
+  have small : r/q ≤ 1 := (div_le_one opp).mpr cap
+  have low : p*r ≤ loss := by
+    rw [exact_loss]
+    exact le_mul_of_one_le_right (by positivity) (by linarith)
+  exact ⟨exact_loss,low,by
+    constructor
+    · intro z
+      by_contra ne
+      have : 0 < p*r := mul_pos pos (lt_of_le_of_ne range (Ne.symm ne))
+      linarith
+    · intro z
+      rw [exact_loss,z]
+      ring⟩
+
+end PreviousLetter
+
+/-- Absolute delivery can lose power on each complete path. The
+    detector efficiencies are already removed from 'received'.
+    No contractivity hypothesis on the whole closed clock. -/
+theorem passive_bill {T X : Type*} [Fintype T] [Fintype X]
+    (μ : X → ℝ) (r s u power : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (start : ∀ t x, μ x ≤ s t x) (finish : ∀ t x, μ x ≤ u t x)
+    (joint : ∀ t x, power t x = r t x ^ 2 / (s t x * u t x))
+    (received : X → ℝ) (pos : ∀ x, 0 < received x)
+    (passive : ∀ x, received x ≤ ∏ t, power t x)
+    (observed : 0 ≤ ∑ x, μ x * Real.log (received x)) :
+    ∀ t x, r t x = μ x ∧ s t x = μ x ∧ u t x = μ x := by
+  let R (w : T × Bool) := r w.1
+  let S (w : T × Bool) := if w.2 then s w.1 else u w.1
+  have bill : ∀ w x, R w x = μ x ∧ S w x = μ x := by
+    apply price_of_log_bound μ R S positive total
+    · exact fun w x => gross w.1 x
+    · exact fun w => prefixCode w.1
+    · rintro ⟨t,_|_⟩
+      · exact finish t
+      · exact start t
+    · refine observed.trans (Finset.sum_le_sum fun x _ => ?_)
+      rw [Fintype.prod_prod_type]
+      simp only [Fintype.prod_bool, R, S, if_true, Bool.false_eq_true, if_false,
+        div_mul_div_comm, ← pow_two, ← joint]
+      exact mul_le_mul_of_nonneg_left
+        (Real.log_le_log (pos x) (passive x)) (positive x).le
+  exact fun t x => ⟨(bill (t,true) x).1, (bill (t,true) x).2, (bill (t,false) x).2⟩
+
+/-- Equality at the receiver is tested on matched offers. The common
+    outgoing law can be arbitrarily biased. Only A versus B is needed
+    for the mixed start. A retained refusal counts just like any answer. -/
+theorem price_from_same_receiver {T X : Type*} [Fintype T] [Fintype X]
+    (μ : X → ℝ) (r s u power : T → X → ℝ)
+    (positive : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (gross : ∀ t x, 0 < r t x) (prefixCode : ∀ t, ∑ x, r t x ≤ 1)
+    (start : ∀ t x, μ x ≤ s t x) (finish : ∀ t x, μ x ≤ u t x)
+    (joint : ∀ t x, power t x = r t x ^ 2 / (s t x * u t x))
+    (A : X) (w h q L : X → ℝ) (R c d f rA rB LB : ℝ)
+    (visible : ∀ x, 0 < h x) (present : 0 < R)
+    (hc : 0 < c) (hd : 0 < d) (hf : 0 < f)
+    (late : ∀ x, q x = h x/c)
+    (mixA : rA = h A/d) (mixB : rB = R/d)
+    (whole : ∀ x, L x = w x*h x/f) (wholeB : LB = R/f)
+    (same : ∀ x, L x = q x) (sameA : rA = q A) (sameB : rB = LB)
+    (passive : ∀ x, w x ≤ ∏ t, power t x) :
+    ∀ t x, r t x = μ x ∧ s t x = μ x ∧ u t x = μ x := by
+  have unit (x) : w x = 1 := by
+    rw [← paid_power (visible A) (visible x) present hc hd hf
+      (late x) (late A) mixA mixB (whole x) wholeB, same, sameA, sameB]
+    rw [late, late, wholeB]
+    have ha := visible A
+    have hx := visible x
+    field_simp
+  apply passive_bill μ r s u power positive total gross prefixCode start finish joint w
+  · exact fun x => zero_lt_one.trans_eq (unit x).symm
+  · exact passive
+  · simp [unit]
+
 /-- Equality of the paid prefix and delivery factors forces both
 endpoint credits and the gross code, at *every* intervening address.
 No hypotheses on the unobserved internal stage normalizers. -/
@@ -3012,20 +3484,10 @@ theorem paid_interval {T X : Type*} [Fintype T] [Fintype X]
   have paid (x) : ∏ t, power t x = 1 := by
     have h := mul_left_cancel₀ (positive x).ne' ((div_eq_iff pos.ne').mp (normalized x))
     exact mul_left_cancel₀ pos.ne' (h.trans (mul_one _).symm)
-  let R (w : T × Bool) := r w.1
-  let S (w : T × Bool) := if w.2 then s w.1 else u w.1
-  have bill : ∀ w x, R w x = μ x ∧ S w x = μ x := by
-    apply every_occupied_price μ R S positive total
-    · exact fun w x => gross w.1 x
-    · exact fun w => prefixCode w.1
-    · rintro ⟨t,_|_⟩
-      · exact finish t
-      · exact start t
-    · intro x
-      rw [Fintype.prod_prod_type]
-      simpa only [Fintype.prod_bool,R,S,if_true,Bool.false_eq_true,if_false,
-        div_mul_div_comm, ← pow_two, ← joint] using paid x
-  exact fun t x => ⟨(bill (t,true) x).1, (bill (t,true) x).2, (bill (t,false) x).2⟩
+  apply passive_bill μ r s u power positive total gross prefixCode start finish joint
+    (fun _ => 1) (fun _ => zero_lt_one)
+  · exact fun x => (paid x).symm.le
+  · simp
 
 end PaidCalls
 

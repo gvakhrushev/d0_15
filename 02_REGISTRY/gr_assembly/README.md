@@ -492,19 +492,26 @@ result on its own interface when it does not yet transport to
 
 ## Current scientific gate
 
-The application `two-verdicts-to-constitutive` on [#334](https://github.com/gvakhrushev/d0_15/commit/23886b1b47c1e0538ec447f7ddd5b29169397805) needs both the
-[first reading in §7.7ж.5](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
-and [the paid transfer in §7.7с.2](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи) on the same record.
-The [review of the affine case](reviews/sharp-receipts-do-not-select-fields.md)
-rules out one argument. A continuous path through exact names can leave
-a response of 3/16. Compare both actual changes of order on each input.
-The application concerns a regular local family with two scalar readings.
+For [#334](https://github.com/gvakhrushev/d0_15/commit/d55d7243cd820e5790cc4cbe482e645586f25ccc) use the two open inputs in
+[`two-verdicts-to-constitutive`](VIEW.md#proposals-awaiting-independent-review).
+A differentiable test of exact names can [miss a response of 3/16](reviews/sharp-receipts-do-not-select-fields.md).
+Use both signed changes on the same record.
 
-| Try to falsify | What must stay fixed | Where it changes the conclusion |
-|---|---|---|
-| First reading | Send either last letter after fixing the input bit. The receiver must tell if a mark rose by one before the return, with just the output bit. | Only at the last mark is the answer known without the bit. This gives the bound in Ск43ч. Rewriting the input or disclosing the letter in time invalidates the inference. |
-| Full payment | Keep the preparation, gross code, failures, both readers and the final transfer. Can the reader condition on a receipt time or use a separate display? | The scheduled queries use the same name at each overlap. With R fixed, contraction of the entire clock excludes a charge moved through the waiting child. Include the surviving initial factor and every independent reaction in Ск86ж–з. |
-| Physical lift and recovery | Every independent input on every current copy, the collar and earlier releases | After dividing by the actual gain and signed step, the bound vanishes for T=n¹²√n, M=n⁶. Use all 74 rows before solving the 32 internal equations. Regular solutions in scope pass after rounding. |
+| What must be established | Decisive comparison |
+|---|---|
+| [Admission](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) | Withhold one new letter. Can the receiver still verify the old one? Follow the original input through VJg. A fresh preparation at Jg can conceal an incorrect reply. |
+| [Work](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания) | Move a payment between the ends of a contact. What could the payer read before it was due? Include information received earlier, failures and both ends of every trial. |
+
+With both inputs, check the actual gain and the error in the full dual norm.
+Keep 74 rows until the 32 internal equations have been solved. Check recovery
+on the declared regular class with both scalar readings.
+
+[Equal price on a wave](reviews/central-bill-does-not-fix-matter-response.md) and
+[equal gain on all returns](reviews/same-gain-returns-do-not-fix-source.md)
+test different premises of `constitutive`. The latter permits a local fee
+with no field input. The change from 54 to 55 active results reserves one
+entry for this second exclusion. It preserves the first decision and its
+evidence. Neither review accepts the proposed application.
 
 Run `python3 -B tools/gr_assembly.py firewall` for the ordered inputs and
 `python3 -B tools/gr_assembly.py why constitutive` for the proposed application.

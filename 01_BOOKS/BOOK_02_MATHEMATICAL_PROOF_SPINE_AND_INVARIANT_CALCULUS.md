@@ -33,7 +33,7 @@ F_N >= 0
 R_N = D_N^dagger D_N
 ```
 
-For a contraction $T$ the third identity needs a correction. Subtract $P_N(I-T^\dagger T)P_N$ from its right side after replacing $U_N$ by $T$. This removes loss of norm from the count of [transfers into the archive](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи). Two results for finite effects with positive total response are
+For any $T$ subtract $P_N(I-T^\dagger T)P_N$ from the right-hand side of the third identity after replacing $U_N$ by $T$. A contraction can lose norm without sending that loss to the archive. The two products $L^\dagger L$ and $LL^\dagger$ for $L=Q_NTP_N$ have the same nonzero spectrum. The [price estimate](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) uses the latter on the output space. Two results for finite effects with positive total response are
 
 ```text
 D0.finite_effect_born_readout_unique

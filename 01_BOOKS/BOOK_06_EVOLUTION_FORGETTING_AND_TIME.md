@@ -1729,9 +1729,9 @@ The [full argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-од�
 
 1. Identify what a later observer can vary (§06.6.B). In the [first check](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), the sender commits the bit before the last letter of the request arrives.
   Read the unit increment before the reverse pass. Waiting for the full request lets the receiver reconstruct the answer by a different route.
-2. [Ask for a receipt by number](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи). Count only the announced birth notices, disclosure and final handover.
-   On the branch that always waits, the first receipt is the disclosure. The second request can then fall due at the handover.
-   The clock still charges every step. For example, $BD^k C$ uses $k$ internal operations and two couplings. Reading all replies only at the end changes this test.
+2. Identify the physical input **before** conditioning. A contraction on the entire space bounds the squared norm of each input column and each output row.
+   A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) between two children decreases the column norm while overloading the row due to wait.
+   [Two observers](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#switches) can choose when to collect a receipt. Counting the pair when both have received it differs from recounting it after the last handover. The [limit on causal influence](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#cones) concerns the number of sites a change can reach. It does not determine their prices.
 3. On refinement, include the internal equations, the old handovers and all boundary terms.
    Equality of quadratic forms on a single cyclic projection cannot identify the full response.
 

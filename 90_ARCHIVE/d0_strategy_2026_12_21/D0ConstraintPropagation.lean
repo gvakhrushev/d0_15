@@ -1,3 +1,4 @@
+import D0.Foundation.EmpiricalTheoryFactorization
 import Mathlib.Tactic
 
 /-! Algebraic and limit steps for independent predictions in
@@ -825,6 +826,182 @@ theorem paid_subtree {I : Type*} [Fintype I] (mass normSq : I → ℝ)
       (Finset.mem_univ i)).trans zero.le
   exact le_antisymm (contract i) (sub_nonpos.mp (nonpos_of_mul_nonpos_right bound (pos i)))
 
+/-- Coefficients of ALL delayed returns agree, even on coherent inputs in P.
+The intertwiner can change the metric on Q. It need not be a unitary. -/
+theorem identical_returns {R : Type*} [Monoid R] (P Q S T D : R)
+    (flow : S * D = D * T) (active : D * P = P) (read : P * D = P)
+    (waits : Q * D = D * Q) (n : ℕ) :
+    P * S * (Q * S)^n * P = P * T * (Q * T)^n * P := by
+  have move : (Q * S)^n * D = D * (Q * T)^n := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      calc
+        (Q * S)^(n+1) * D = Q * S * ((Q * S)^n * D) := by rw [pow_succ', mul_assoc]
+        _ = Q * S * (D * (Q * T)^n) := by rw [ih]
+        _ = D * (Q * T)^(n+1) := by
+          rw [← mul_assoc, mul_assoc Q S D, flow, ← mul_assoc Q D T,
+            waits, mul_assoc D Q T, mul_assoc D, ← pow_succ']
+  calc
+    _ = P * S * (Q * S)^n * (D * P) := by rw [active]
+    _ = P * S * ((Q * S)^n * D) * P := by simp only [mul_assoc]
+    _ = P * S * (D * (Q * T)^n) * P := by rw [move]
+    _ = _ := by rw [← mul_assoc, mul_assoc P S D, flow, ← mul_assoc P D T, read]
+
+/-- A parent label and its immediate answer are checked at the same time.
+The two equations after transfer include both success and delay. -/
+theorem active_delay_price (p m A x g hit miss r : ℝ)
+    (hp : 0 < p) (hx : 0 < x) (before : p*x = m*A)
+    (parent : p*(x*(hit+miss)) = m*(A*g))
+    (received : p*(x*hit) = m*(A*g)*r) :
+    miss = g*(1-r) := by
+  apply mul_left_cancel₀ (mul_pos hp hx).ne'
+  linear_combination parent - received - g*(1-r)*before
+
+/-- The collision term must also balance, since equal lists are active. -/
+theorem hidden_masses (p h : ℝ) (gold : p+p^2=1) :
+    (p^5+p^8) - h*(p^10+p^16) =
+    p^2 * ((2*p^5+2*p^6) - h*(2*p^10+2*p^12)) := by
+  linear_combination (-p^6-p^5-h*(p^14-p^13-p^11-p^10))*gold
+
+/-- Weighted separation of the two connection sectors. The variables
+a,b,c are the pairings on each connection and their cross pairing. -/
+theorem split_weighted_connection (a b c r s : ℝ) (norm : r+s=2) :
+    (r*a+s*b)/2 = (r^2*a+2*r*s*c+s^2*b)/4 + r*s*(a-2*c+b)/4 := by
+  linear_combination -(r*a+s*b)/4*norm
+
+/-- A solution of the equal-weight problem with two nonzero time slopes
+is rejected at the same retained field values unless the weights agree. -/
+theorem retained_line_iff (r s : ℝ) (norm : r+s=2) :
+    (1/3 : ℝ) = 3/2*(r*(32/225)+s*(18/225)) ↔ r=s := by
+  constructor <;> intro h <;> linarith
+
+/-- One fixed sequence of results of a possibly adaptive instrument.
+Each intervention, as well as each command, has a paid realization
+at either end of the comparison. No commutation with B is assumed.
+All factors can be blocks on a direct sum, also with an observer. -/
+theorem priced_instruments {R : Type*} [Monoid R]
+    (B M U K K₂ raw seen : ℕ → R)
+    (start : B 0 * raw 0 = seen 0)
+    (paid : ∀ t, B (t+1) * M t = U t * B t)
+    (same : ∀ t, B t * K t = K₂ t * B t)
+    (step : ∀ t, raw (t+1) = M t * (K t * raw t))
+    (read : ∀ t, seen (t+1) = U t * (K₂ t * seen t))
+    (n : ℕ) : B n * raw n = seen n := by
+  induction n with
+  | zero => exact start
+  | succ t ih =>
+    rw [step, read, ← mul_assoc, paid, mul_assoc, ← mul_assoc (B t),
+      same, mul_assoc, ih]
+
+#print axioms priced_instruments
+
+/-- One fixed sequence of results of a possibly adaptive instrument.
+M is paid; U transports the same origins in unit operational norm.
+B is the square root of the remaining Gram matrix on the current cut.
+All factors can be blocks on a direct sum, also with an observer. -/
+theorem chronological_instrument {R : Type*} [Monoid R]
+    (B M U K raw seen : ℕ → R)
+    (start : B 0 * raw 0 = seen 0)
+    (paid : ∀ t, B (t+1) * M t = U t * B t)
+    (same : ∀ t, B t * K t = K t * B t)
+    (step : ∀ t, raw (t+1) = M t * (K t * raw t))
+    (read : ∀ t, seen (t+1) = U t * (K t * seen t))
+    (n : ℕ) : B n * raw n = seen n :=
+  priced_instruments B M U K K raw seen start paid same step read n
+
+/-- A return through the very same two ports that is physically
+adjoint in BOTH realizations pins their relative endpoint charges.
+The second equation follows from the reverse transition after
+complex conjugation. No such statement holds for a mere undoing on
+names, or if the return uses two different physical ports. -/
+theorem paid_adjoint_anchor {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
+    {a b : ℂ} (nz : a ≠ 0)
+    (outward : (x : ℂ) * b = (y : ℂ) * a)
+    (back : (y : ℂ) * b = (x : ℂ) * a) : x = y := by
+  have eq : (x : ℂ)^2 * a = (y : ℂ)^2 * a := by
+    rw [sq, sq, mul_assoc, mul_assoc, ← back, ← outward]
+    ring
+  have sqeq := mul_right_cancel₀ nz eq
+  have real : x^2 = y^2 := by exact_mod_cast sqeq
+  nlinarith
+
+#print axioms paid_adjoint_anchor
+
+/-- A true report of equality on ONE occupied binary register must
+place the two equal inputs in the same output sector. The two other
+inputs are already used by inequality. The paid suffix on a single
+register has weights 1 and t. After a common-scale unitary operation,
+old-origin calibration preserves the mean on the equal pair. Its
+only possible values are 1+t and t+t^2. -/
+theorem stored_pair_forces_scale {t : ℝ} (ht : 0 < t)
+    (one_slot : 1 + t^2 = 1 + t ∨ 1 + t^2 = t + t^2) :
+    t = 1 := by
+  rcases one_slot with h | h
+  · apply mul_left_cancel₀ ht.ne'
+    nlinarith
+  · linarith
+
+#print axioms chronological_instrument
+#print axioms stored_pair_forces_scale
+
+
+/-- Count the same delay before and after the waiting arm continues.
+s is the prompt mass, h the first waiting mass and q*Z its late mass.
+One-sided tests at the two entrances suffice for exposure_excess. -/
+theorem two_delay_readings {s h q Z u r : ℝ} (hs : 0 < s)
+    (hh : 0 < h) (hq : 0 < q) (hZ : 0 < Z)
+    (now : u*(s+h) = h) (later : r*(s+q*Z) = q*Z)
+    (first : u ≤ q) (last : q ≤ r) :
+    s+h ≤ Z := by
+  have h₁ := mul_le_mul_of_nonneg_right first (show 0 ≤ s+h by positivity)
+  have h₂ := mul_le_mul_of_nonneg_right last (show 0 ≤ s+q*Z by positivity)
+  have both : s + q*Z ≤ Z := le_of_mul_le_mul_left (h₂.trans_eq later) hq
+  have lt : 0 < 1-q := by
+    apply pos_of_mul_pos_left (b := Z) _ hZ.le
+    nlinarith
+  apply le_of_mul_le_mul_left _ lt
+  linarith
+
+#print axioms two_delay_readings
+
+
+/-- Normalize the two observations of A by its common nominal mass.
+Before the cut the other relative weights are v, after it 1/v.
+Only the sum of the two inverse A frequencies is needed. -/
+theorem two_sided_cut {X : Type*} [Fintype X] (μ v : X → ℝ)
+    (pos : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (good : ∀ x, 0 < v x)
+    (read : (∑ x, μ x * v x) + (∑ x, μ x / v x) ≤ 2) :
+    ∀ x, v x = 1 := by
+  let loss := fun x => μ x * (v x - 1)^2 / v x
+  have nn : ∀ x, 0 ≤ loss x := fun x =>
+    div_nonneg (mul_nonneg (pos x).le (sq_nonneg _)) (good x).le
+  have small : ∑ x, loss x ≤ 0 := by
+    have identity : ∀ x, loss x = μ x * v x + μ x / v x - 2 * μ x := by
+      intro x
+      dsimp [loss]
+      field_simp [(good x).ne']
+      ring
+    simp_rw [identity]
+    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, total]
+    linarith
+  intro x
+  by_contra bad
+  have more : 0 < loss x :=
+    div_pos (mul_pos (pos x) (sq_pos_of_ne_zero (sub_ne_zero.mpr bad))) (good x)
+  exact more.not_ge ((Finset.single_le_sum (f := loss)
+    (fun i _ => nn i) (Finset.mem_univ x)).trans small)
+
+#print axioms two_sided_cut
+
+
+#print axioms identical_returns
+#print axioms active_delay_price
+#print axioms hidden_masses
+#print axioms split_weighted_connection
+#print axioms retained_line_iff
+
 #print axioms two_calls
 #print axioms paid_subtree
 #print axioms paid_matter_square
@@ -1104,4 +1281,77 @@ theorem wait_on_B {I J : Type*} [Fintype I] [Fintype J]
 #print axioms linear_symbol
 #print axioms quadratic_symbol
 
+open D0.Foundation.EmpiricalTheoryFactorization
+
+/-- All completed outputs of finite branches. Operators are listed in
+product order. A test may include a whole adaptive continuation and a
+resolved outcome. The Boolean selects the candidate implementation,
+not a catalogue value. -/
+def paidWords {R C T : Type} [Monoid R] (P : R)
+    (word : Bool → C → T → List R) : EmpiricalTheory where
+  State := Bool
+  Catalogue := C
+  Test := T
+  Outcome := R
+  observe u c t := P * (word u c t).prod * P
+
+/-- Every priced test uses the same two endpoints as the commands.
+An overlap at accessible ports pins D there. All allowed lengths of
+tests and future branches can occur in T, including the empty list. -/
+theorem priced_class {R C T : Type} [Monoid R] (P : R)
+    (word : Bool → C → T → List R)
+    (cover : ∀ c t, ∃ D, P * D = P ∧ D * P = P ∧
+      List.Forall₂ (fun x y => D * x = y * D) (word false c t) (word true c t)) :
+    empiricalClass (paidWords P word) false = empiricalClass (paidWords P word) true := by
+  apply evaluate_injective
+  funext c t
+  change P * (word false c t).prod * P = P * (word true c t).prod * P
+  obtain ⟨D, left, right, hw⟩ := cover c t
+  have move {u v : List R} (h : List.Forall₂ (fun x y => D*x=y*D) u v) :
+      D * u.prod = v.prod * D := by
+    induction h with
+    | nil => simp
+    | cons a _ ih => rw [List.prod_cons, List.prod_cons, ← mul_assoc, a,
+        mul_assoc, ih, ← mul_assoc]
+  calc
+    _ = P * (D * (word false c t).prod) * P := by rw [← mul_assoc P D, left]
+    _ = _ := by rw [move hw, mul_assoc P _ P, mul_assoc _ D P, right, mul_assoc]
+
+/-- Both field readings and the gain can be given to the estimator.
+The estimator must still make an error at least 7δ/75 on one of the
+two residuals on this retained line. No finite test budget is assumed. -/
+theorem same_gain_obstruction {R C T : Type} [Monoid R] (P : R)
+    (word : Bool → C → T → List R)
+    (cover : ∀ c t, ∃ D, P * D = P ∧ D * P = P ∧
+      List.Forall₂ (fun x y => D * x = y * D) (word false c t) (word true c t))
+    (J K : ℝ) (low : 0 < K) (high : K < J)
+    (estimate : EmpiricalState (paidWords P word) → ℝ → ℝ) :
+    let h := (J + K) / 2
+    let r := fun x y : ℝ => 1/3 - 3/2 * (x/h*(32/225) + y/h*(18/225))
+    let e := fun b => estimate (empiricalClass (paidWords P word) b) h
+    let gap := 7/75 * ((J-K)/(J+K))
+    0 < gap ∧ r h h = 0 ∧ r J K = -gap ∧ r K J = gap ∧
+      (gap ≤ |e false - r J K| ∨ gap ≤ |e true - r K J|) := by
+  have pos : 0 < J+K := by linarith
+  have ne := pos.ne'
+  have gap : 0 < (7:ℝ)/75*((J-K)/(J+K)) :=
+    mul_pos (by norm_num) (div_pos (by linarith) pos)
+  dsimp only
+  have h0 : 1/3-3/2*((J+K)/2/((J+K)/2)*(32/225)+(J+K)/2/((J+K)/2)*(18/225))=0 := by
+    field_simp
+    ring
+  have hm : 1/3-3/2*(J/((J+K)/2)*(32/225)+K/((J+K)/2)*(18/225))=
+      -(7/75*((J-K)/(J+K))) := by field_simp; ring
+  have hp : 1/3-3/2*(K/((J+K)/2)*(32/225)+J/((J+K)/2)*(18/225))=
+      7/75*((J-K)/(J+K)) := by field_simp; ring
+  refine ⟨gap,h0,hm,hp,?_⟩
+  rw [hm, hp, priced_class P word cover]
+  rcases le_total 0 (estimate (empiricalClass (paidWords P word) true) ((J+K)/2)) with a|a
+  · left
+    exact le_trans (by linarith) (le_abs_self _)
+  · right
+    exact le_trans (by linarith) (neg_le_abs _)
+
+#print axioms priced_class
+#print axioms same_gain_obstruction
 end D0.ConstraintPropagation

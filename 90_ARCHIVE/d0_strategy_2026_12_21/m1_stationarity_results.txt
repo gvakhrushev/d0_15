@@ -17,20 +17,43 @@ Dial fd133d59d829abef4c693de721bfb53c48016a6e 15f4dd3ede4a050c91a8187c21df931b7a
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
 All four-place tables, both actual orders, exact masked and unmasked tests 512
 n   centre    missed   max |d|     L*|bias|    log affinity  L^2 mean bias^2
+Late old bit: min extra pairs in units of G 64 affine 1/3
   64   affine    [66]  0.1875  1.333333333  -0.8888888889  0.02402402402
+Late old bit: min extra pairs in units of G 64 two 0
   64      two      []  2.468004823e-08  1.755025652e-07  -1.540057519e-14  1.071991301e-15
+Late old bit: min extra pairs in units of G 64 removed 46804835605649699/162129586585337856
   64  removed  [1, 5]  0.1812217236  1.288687812  -0.8303581383  0.04488422369
+Late old bit: min extra pairs in units of G 256 affine 5/3
  256   affine    [66]  0.1875  2.666666667  -3.555555556  0.0960960961
+Late old bit: min extra pairs in units of G 256 two 0
  256      two      []  1.805350299e-10  2.567609315e-09  -3.296308797e-18  1.965890086e-19
+Late old bit: min extra pairs in units of G 256 removed 22347360124671164865787/14167099448608935641088
  256  removed  [1, 5]  0.1812243182  2.577412526  -3.321527664  0.1795420359
+Late old bit: min extra pairs in units of G 1024 affine 13/3
 1024   affine    [66]  0.1875  5.333333333  -14.22222222  0.3843843844
+Late old bit: min extra pairs in units of G 1024 two 0
 1024      two      []  3.304023721e-13  9.398111918e-12  -4.416225381e-23  3.006860281e-24
+Late old bit: min extra pairs in units of G 1024 removed 61721159423239103643798613907/14855280471424563298789490688
 1024  removed  [1, 5]  0.1812244791  5.154829627  -13.28613424  0.7181694185
+Two BA/BB registers, local answer: layouts, constant and adjusted charges [(8, 8, 8), (8, 0, 8)]
 Dial 0322296df75c39b3622667044f9c62dcd2494076 1ab5c388eeebd1cff19121d6b5cd759ccaa0a22375259896f30c1ea1a5a65b3c
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+Two local endpoints, 65536 pairs; two orders, both passes [16, -32, 32, -32, 16] C 3.80627610198e-09, C/j(p^8) 0.1875000203
+Same raw marginals, 1099511627776 choices, two orders, both passes [129024, -903168, 2258432, -2323456, 839168] C'/j(p^8) 1.20079578786e-08
 Full charged Q8 handoff 65536 fixed names [16, 0] cost changes before restoring ends 21504 17 sharp capacity splits
+Dial 23886b1b47c1e0538ec447f7ddd5b29169397805 e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+Same P,S,g,R at 0322296 and 23886b1 0
 One vs two actual receipts 0 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
 One root, repeated terminal reading 0 4096 late stages detected 25 min conditional delay 0.3819660113 shared initial loss invisible
+Causal receipt 0 fees [3, 5, 6] g extra 0 D* 2.220446049e-16, squared overlap 6.186979793e-34
+Two P returns 0 g extra 0 4096 late origins cross ratio 0.3819660113, D* 0
+Same adaptive instrument, paid suffix vs raw delay at first clock 0.14589803375 0.309016994375
+Causal receipt 0 fees [3, 5, 5] g extra 0 D* 0.2360679775, squared overlap 0.0131556175
+Two P returns 0 g extra 0 4096 late origins cross ratio 1, D* 0.2360679775
+Causal receipt 0 fees [3, 5, 6] g extra 1 D* 1.618033989, squared overlap 1.866850966e-34
+Two P returns 0 g extra 1 4096 late origins cross ratio 0.3819660113, D* 1.618033989
+First BB tariff 0 late bit at 6 vs 5 and 5 vs 5 0.1458980338 extra at g 0.0612510981
 Two calls 0 BA witnesses 2048 late BB 0.14589803375 one binary late report, fake column contraction rejected
 After the first transfer 0 3 uncalibrated names, all 4097 tails recovered, split B violates contraction, one delayed row
 Paid split 0 input, exit, rank 19 21 4032 one total, three prices, hidden shared intake
@@ -40,12 +63,33 @@ Flat 4 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.0312
 Flat 16 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
 Flat 64 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
 Flat 256 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
+Paid probes on one clock 0 0 16 raw fixed-port gap 0.00861042191, determinant shift 0.000903638588445, origin ratios 1 vs 9.64487567843e-06
+Mirror payments 0 0 two A defect 0.150723304, delta J 0.00704350741729, FLRW gap 0.0186666708223
+Hidden toll 0 0 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07236780706, delta J 0.00178674294065
+Paid probes on one clock 0 1 16 raw fixed-port gap 0.00861042191, determinant shift 0.000903638588445, origin ratios 1 vs 9.64487567843e-06
+Mirror payments 0 1 two A defect 0.150723304, delta J 0.00704350741729, FLRW gap -0.0186666708223
+Hidden toll 0 1 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07236780706, delta J 0.00178674294065
 Only first delayed row affected 0 4 0.7639320225
+Same P,S,g,R at 0322296 and 23886b1 1
 One vs two actual receipts 1 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
 One root, repeated terminal reading 1 4096 late stages detected 25 min conditional delay 0.3819660113 shared initial loss invisible
+Causal receipt 1 fees [3, 5, 6] g extra 0 D* 2.220446049e-16, squared overlap 6.186979793e-34
+Two P returns 1 g extra 0 4096 late origins cross ratio 0.3819660113, D* 0
+Same adaptive instrument, paid suffix vs raw delay at first clock 0.14589803375 0.309016994375
+Causal receipt 1 fees [3, 5, 5] g extra 0 D* 0.2360679775, squared overlap 0.0131556175
+Two P returns 1 g extra 0 4096 late origins cross ratio 1, D* 0.2360679775
+Causal receipt 1 fees [3, 5, 6] g extra 1 D* 1.618033989, squared overlap 1.866850966e-34
+Two P returns 1 g extra 1 4096 late origins cross ratio 0.3819660113, D* 1.618033989
+First BB tariff 1 late bit at 6 vs 5 and 5 vs 5 0.1458980338 extra at g 0.0612510981
 Two calls 1 BA witnesses 2048 late BB 0.14589803375 one binary late report, fake column contraction rejected
 After the first transfer 1 3 uncalibrated names, all 4097 tails recovered, split B violates contraction, one delayed row
 Paid split 1 input, exit, rank 19 21 4032 one total, three prices, hidden shared intake
+Paid probes on one clock 1 0 16 raw fixed-port gap 0.00861042191, determinant shift 0.000897963065774, origin ratios 1 vs 9.64487567843e-06
+Mirror payments 1 0 two A defect 0.150723304, delta J 0.00704809901274, FLRW gap 0.0186666708223
+Hidden toll 1 0 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07240125196, delta J 0.00178106741798
+Paid probes on one clock 1 1 16 raw fixed-port gap 0.00861042191, determinant shift 0.000897963065774, origin ratios 1 vs 9.64487567843e-06
+Mirror payments 1 1 two A defect 0.150723304, delta J 0.00704809901274, FLRW gap -0.0186666708223
+Hidden toll 1 1 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07240125196, delta J 0.00178106741798
 Only first delayed row affected 1 4 0.7639320225
 Same heat, complete price difference 1.0 0.0001258850698
 Same heat, complete price difference 0.381966011 4.80838038e-05
@@ -53,6 +97,30 @@ Occupied names at every stage, working inputs [17, 20] no loss [12, 13, 14, 15, 
 Actual stages (index, occupied width, change rank) [(16, 4097, 1024), (17, 4097, 1024), (18, 4097, 1024), (19, 4097, 1024), (20, 4097, 1024), (21, 4097, 1024)]
 Dial 23886b1b47c1e0538ec447f7ddd5b29169397805 e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+Signed profile 64 null early bound 9/64 rejected rows [0, 3, 12, 15] price symmetric 0.1875
+Signed profile 64 circle early bound 9/64 rejected rows [64, 65] W radial -0.6668028076
+Signed profile 64 line early bound 9/64 rejected rows [] W radial -3.563053213e-05
+  same early answers, weighted W -1 over threshold []
+  same early answers, weighted W 1 over threshold []
+Signed profile 256 null early bound 9/128 rejected rows [0, 3, 12, 15] price symmetric 0.1875
+Signed profile 256 circle early bound 9/128 rejected rows [64, 65] W radial -0.6666751735
+Signed profile 256 line early bound 9/128 rejected rows [] W radial -2.226129636e-06
+  same early answers, weighted W -1 over threshold []
+  same early answers, weighted W 1 over threshold []
+Signed profile 1024 null early bound 9/256 rejected rows [0, 3, 12, 15] price symmetric 0.1875
+Signed profile 1024 circle early bound 9/256 rejected rows [64, 65] W radial -0.6666671983
+Signed profile 1024 line early bound 9/256 rejected rows [] W radial -1.391303037e-07
+  same early answers, weighted W -1 over threshold [0, 0, 5, 5, 10, 10, 15, 15]
+  same early answers, weighted W 1 over threshold [0, 0, 5, 5, 10, 10, 15, 15]
+Signed profile 4096 null early bound 9/512 rejected rows [0, 3, 12, 15] price symmetric 0.1875
+Signed profile 4096 circle early bound 9/512 rejected rows [64, 65] W radial -0.6666666999
+Signed profile 4096 line early bound 9/512 rejected rows [] W radial -8.695633772e-09
+  same early answers, weighted W -1 over threshold [0, 0, 5, 5, 10, 10, 15, 15]
+  same early answers, weighted W 1 over threshold [0, 0, 5, 5, 10, 10, 15, 15]
+Flat address 64 148 zero signs, both boosts, counts [8, 8, 0, 0, -8, -8] two layers survive
+Flat address 256 148 zero signs, both boosts, counts [8, 8, 0, 0, -8, -8] two layers survive
+Flat address 1024 148 zero signs, both boosts, counts [8, 8, 0, 0, -8, -8] two layers survive
+Flat address 4096 148 zero signs, both boosts, counts [8, 8, 0, 0, -8, -8] two layers survive
 First BB: ticks, exits, BA columns, detail norm^2, excess, mixed after g fee 34 4097 2048 0.61803398875 0.034441853749 0.061251098068
 B only: two odds, true BB/BA across dates, two unequal sensors, repeat 0.61803398875 0.61803398875 0.2360679775 0.61803398875 2.2360679775
 First BB: ticks, exits, BA columns, detail norm^2, excess, mixed after g fee 34 4097 2048 0.61803398875 0.034441853749 0.061251098068
@@ -63,9 +131,59 @@ B only: two odds, true BB/BA across dates, two unequal sensors, repeat 0.6180339
 First BB: same heat and full price difference 0.000125885069792
 Dial 23886b1b47c1e0538ec447f7ddd5b29169397805 e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+B origin, chronological vs embedded old g 256 squared overlaps 0.0 0.013155617496
 Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
+B origin, chronological vs embedded old g 256 squared overlaps 0.0 0.013155617496
 Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
 Nested: first archive shift and same full price differences -7.4293612e-06 0.0001258850698 0.0001258850698
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 27 45339 0.1458980338 0.4350326245 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 0 27 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 13 27 2.6180339887 2.6180339887
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 27 45339 0.1458980338 0.4350326245 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 1 27 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 13 27 2.6180339887 2.6180339887
+Persistent report: l, sizes with one stamp per release, price differences 3 65562 0.0001258850698
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 15 1327 0.1458980338 0.4235369488 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 0 15 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 9 15 2.6180339887 2.6180339887
+full chronological projection and double-swap defect 460572 0.6180339887498948 0.6180339887498948
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 15 1327 0.1458980338 0.4235369488 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 1 15 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 9 15 2.6180339887 2.6180339887
+full chronological projection and double-swap defect 460572 0.6180339887498948 0.6180339887498948
+Persistent report: l, sizes with one stamp per release, price differences 2 2062 526109 0.0 0.0
+Scheduled ticket: order, b, g, early names, late names, old, paid with excess 0 13 26 2 4095 0.61922023004 0.99999406907
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 28 49436 0.1458980338 0.4350326245 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 0 28 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 13 28 2.6180339887 2.6180339887
+Scheduled ticket: order, b, g, early names, late names, old, paid with excess 1 13 26 2 4095 0.61922023004 0.99999406907
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 28 49436 0.1458980338 0.4350326245 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 1 28 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 13 28 2.6180339887 2.6180339887
+Whole packet: open l=3 before and after the two commands, both changes 61465 69659 0.0001258850698 0.0001258850698
+full chronological projection and double-swap defect 460829 0.6180339887498948 0.6180339887498948
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 30 271934 0.1458980338 0.4367262884 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 0 30 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 9 30 2.6180339887 2.6180339887
+full chronological projection and double-swap defect 460829 0.6180339887498948 0.6180339887498948
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 30 271934 0.1458980338 0.4367262884 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 1 30 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 9 30 2.6180339887 2.6180339887
+Whole packet: open l=2 including continuation, both changes zero 2319 460829
+Late old bit: all tables and orders, readable on one, two, two plus old parity 512 4 8 32
+Common A vs both reports: proved lower bound, absent A report 0.095491502813 0.38196601125
+Two prior readings: complementary mass, dephased error, joint lower bound 0.222912360003 0.498447189992 0.013155617496
+One parent: basis and inverse test, universal floor, literal error, reset on one name 0.020251430827 0.360679774998 0.7639320225
+Golden charges and the earliest A test with either old opening 13 [364, 0, 0]
+Same 60 births, 512 assignments, passive first mark, joint passes [364, 0, 0]
+Stored polarity: chart pairs, settings per word, common b-mark and rejected z-mark 256 4096
+Late old bit: exact minima (pairs, chart pairs), raw letters, full lists [(0, 182), (4, 56), (8, 16), (12, 2)] 1024 1073741824
+Phase on held and moving pairs: copied and independent, full return tag, erased in XOR 0.052622469986 0.012422480061 0 [12, 12]
+Old equality: four modes, opening chosen after issue, sum error, two-copy disagreement 0.2360679775 0.472198577482 0.249223594996
+Late old bit: paired conflicts on two equal-price arrangements [0, 0] [12, 12]
+First tag and occupied packet: passive eta 0; old z eta 16 of 16
+Joint origin and old verdict: placements 2064 distinct counts [16, 20, 24, 28, 32]
+Whole packet: sharp extra states and conflicts after erasing one letter [(0, 182), (4, 56), (8, 16), (12, 2)] rank visible vs undone 0 8
 Unit torus, 56 internal equations at the centres. Matter coefficient 268435456/1502700975 0.17863531099392546
 One old sign transported 4 4 1 time layers 96
 One old sign transported 4 256 64 time layers 96
@@ -163,6 +281,17 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.delayed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.receipt_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.two_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.priced_instruments' does not depend on any axioms
+'D0.ConstraintPropagation.paid_adjoint_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.chronological_instrument' does not depend on any axioms
+'D0.ConstraintPropagation.stored_pair_forces_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.two_delay_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.two_sided_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.identical_returns' depends on axioms: [propext]
+'D0.ConstraintPropagation.active_delay_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.hidden_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.split_weighted_connection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.retained_line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.two_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.paid_subtree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.paid_matter_square' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -216,7 +345,42 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.prefix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.linear_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.quadratic_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.priced_class' depends on axioms: [propext, Quot.sound]
+'D0.ConstraintPropagation.same_gain_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.one_full_delivery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.exposure_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.first_delay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.from_first_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.unique_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.nested' depends on axioms: [propext]
 'D0.FirstExposure.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.all_after_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.separate_bit' does not depend on any axioms
+'D0.FirstExposure.paired_slots' does not depend on any axioms
+'D0.FirstExposure.late_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.late_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.late_xor_example' does not depend on any axioms
+'D0.FirstExposure.full_return' does not depend on any axioms
+'D0.FirstExposure.whole_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.restore_word' depends on axioms: [propext, Quot.sound]
+'D0.FirstExposure.recover_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.cut_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.priced_arrivals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.advance_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.late_forces_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.only_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.common_arm_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.phase_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.one_origin_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.one_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.one_origin_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.no_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.opened_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.opening_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.opening_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.parent_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.parent_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.output_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.output_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
