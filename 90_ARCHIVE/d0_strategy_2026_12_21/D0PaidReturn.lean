@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82 and §§85–86 and §§88–89. This file uses the existing verification
+/-! Results on the second line, §§60–82, §§85–86 and §§88–90. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1128,5 +1128,41 @@ theorem old_disagreement {ι : Type} [Fintype ι] {p : ℝ}
 #print axioms return_with_receipt
 #print axioms two_lines_with_surcharge
 #print axioms no_surcharge_iff
+
+/-- A fixed detector accepts v with certainty. On u + t v, positivity
+and the identity bound force acceptance on u >= |<u,v>|^2 after
+alignment of the phase. No hypotheses on how the detector is built. -/
+theorem certain_yes_floor {q b w : ℝ}
+    (effect : ∀ t : ℝ, 0 ≤ q + 2*t*b + t^2 ∧
+        q + 2*t*b + t^2 ≤ 1 + 2*t*w + t^2) :
+    w^2 ≤ q := by
+  have h : b = w := by
+    by_contra ne
+    have hi := mul_inv_cancel₀ (sub_ne_zero.mpr ne)
+    have lower := (effect 0).1
+    have upper := (effect (b-w)⁻¹).2
+    nlinarith
+  rw [← h]
+  nlinarith [(effect (-b)).1]
+
+/-- On a reversed block compare reference BA with actual BB.
+The same effect can depend on the current tariff. Only the two
+presentations at that tariff must share it. -/
+theorem crossed_calibration {a p r q b : ℝ} (root : a^2 = p)
+    (effect : ∀ t : ℝ, 0 ≤ q + 2*t*b + t^2 ∧
+        q + 2*t*b + t^2 ≤ 1 + 2*t*(2*a*p*p^3*r) + t^2) :
+    4*p^9*r^2 ≤ q := by
+  calc
+    _ = (2*a*p*p^3*r)^2 := by rw [show (2*a*p*p^3*r)^2 = 4*a^2*p^8*r^2 by ring, root]; ring
+    _ ≤ _ := certain_yes_floor effect
+
+theorem exact_crossed_needs_orthogonal_tag {p r : ℝ} (hp : 0 < p)
+    (floor : 4*p^9*r^2 ≤ 0) : r = 0 := by
+  by_contra hn
+  exact (not_lt_of_ge floor) (by positivity)
+
+#print axioms certain_yes_floor
+#print axioms crossed_calibration
+#print axioms exact_crossed_needs_orthogonal_tag
 
 end D0PaidReturn

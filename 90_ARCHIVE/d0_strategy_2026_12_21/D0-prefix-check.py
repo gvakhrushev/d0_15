@@ -1,4 +1,4 @@
-"""Finite checks for §§29–89, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–90, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3528,6 +3528,26 @@ def old_disagreement(add, mul, scale, zero, one, powers, actual, bare, weight, s
             assert not differs[0] and probability(bare, 0) == p
     assert total == scale(2, powers[4])
 
+    # §90. Leave the tariff fixed. Present BA via the reference or BB
+    # via the actual device. "actual" is U_ref^* U_test from §88.
+    floor = scale(4, powers[9])
+    assert floor == mul(powers[6], add(one, scale(-1, powers[6]))) != zero
+    for changed, overlap in enumerate(actual):
+        # The repeat-call decoder on the reference word has relative
+        # matrix U_test^* U_ref, the transpose of overlap.
+        assert mul(overlap[2][3], overlap[2][3]) == (floor if changed else zero)
+        for bits in product("AB", repeat=3):
+            answers = [score(w+"".join(bits)) == 1 for w in names]
+            assert not answers[2] and answers[3]
+            error = add(*(mul(overlap[2][j], overlap[2][j]) for j in BITS if answers[j]))
+            assert error == ((powers[6] if bits[0] == "A" else floor) if changed else zero)
+            # Route tags: identical, golden overlap, orthogonal.
+            for tag in (one, p, zero):
+                cross = mul(tag, overlap[2][3])
+                assert (cross == zero) == (not changed or tag == zero)
+                if changed:
+                    assert mul(cross, cross) == mul(mul(tag, tag), floor)
+
 
 if __name__ == "__main__":
     if not __debug__:
@@ -3594,6 +3614,7 @@ if __name__ == "__main__":
     print("Natural order: one old mean after a forward check from tick two, exact margin p^22/2")
     print("Repeated tested tick: coherent identity, 8 layers, 512 edges, gross 1760, feedback changes twice")
     print("One calibrated comparison: old disagreement 2p^4, least increase p^15*(2p^2+p^9) at BBB")
+    print("Same current tariff: BA vs BB error at least 4p^9 times squared tag overlap on a reversal")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
