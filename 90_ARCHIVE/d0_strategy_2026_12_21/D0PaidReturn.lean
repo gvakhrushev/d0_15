@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! A boundary for the second line, §§60–82. This file uses the existing verification
+/-! Results on the second line, §§60–82, §§85–86 and §§88–98. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -954,6 +954,140 @@ theorem old_no_floor {ι : Type} [Fintype ι] {b : ℝ} (hb : 0 < b)
   rw [Finset.sum_mul]
   exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (floor i) (mass i)
 
+/-- Two encodings of the old bit on a single real two-dimensional register.
+A fixed symmetric effect killing the encoded one and fixing the encoded
+zero is the projector onto the latter. Compute the loss on the swapped ray. -/
+theorem old_port_loss {a p x y z : ℝ} (ha : a^2 = p) (gold : p+p^2 = 1)
+    (zero₁ : x*a+y*p = a) (zero₂ : y*a+z*p = p)
+    (one₁ : x*(-p)+y*a = 0) (one₂ : y*(-p)+z*a = 0) :
+    1 - (p*(x*p+y*a) + a*(y*p+z*a)) = p^6 := by
+  have unit : a^2+p^2=1 := by linarith
+  have hx : x = a^2 := by
+    linear_combination a*zero₁ - p*one₁ - x*unit
+  have hy : y = a*p := by
+    linear_combination p*zero₁ + a*one₁ - y*unit
+  have hz : z = p^2 := by
+    linear_combination p*zero₂ + a*one₂ - z*unit
+  rw [hx,hy,hz]
+  have g : p-p^2=p^3 := by linear_combination -p*gold
+  rw [show (6 : ℕ) = 3*2 from rfl, pow_mul, ← g]
+  linear_combination -(1+p^2+a^2)*unit + (a^2+p-2*p^2)*ha
+
+/-- The work and the phase labels are inaccessible. For uniform old blocks,
+the excess over the source comparison is precisely the read error divided
+by 2p^2. Uses only the number d of reversed blocks, not their locations. -/
+theorem reader_excess {p d : ℝ} (hp : 0 < p) :
+    (3+d/16)*p^4 - 3*p^4 = (d/8*p^6)/(2*p^2) := by
+  field_simp
+  ring
+
+/-- Unnormalised inner product of the two rotated outputs of a real test.
+D is any Gram entry. A single old comparison forces D = 0 before rotation. -/
+theorem rotated_test {a b M N D : ℝ} (orth : D = 0) (ab : a*b ≠ 0)
+    (test : -a*b*M + (a*a-b*b)*D + b*a*N = 0) : M = N := by
+  have h : a*b*(N-M) = 0 := by
+    rw [orth] at test
+    linarith
+  exact (sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left ab)).symm
+
+/-- The inner products of opposite code words on G12, before any column
+normalisation. Change the scene vertex of just one address in one pair.
+No known reference turn, common clock gain or stability radius is used. -/
+theorem scene_isometry {ι : Type} [DecidableEq ι] (o j : ι)
+    (K : ι → ι → ℝ) {c d a b : ℝ} (hc : c ≠ 0) (different : c ≠ d)
+    (ab : a*b ≠ 0)
+    (plain : ∀ i k, i ≠ k → c*K i k = 0)
+    (rot : ∀ i, i ≠ o →
+      -a*b*(1+c*(K o o-1)) + (a*a-b*b)*(c*K o i) + b*a*(1+c*(K i i-1)) = 0)
+    (move : -a*b*(1+d*(K o o-1)) + b*a*(1+c*(K j j-1)) = 0) :
+    ∀ i k, K i k = if i = k then 1 else 0 := by
+  have diag (i : ι) : K o o = K i i := by
+    by_cases h : i = o
+    · subst i; rfl
+    have e := rotated_test (plain o i (Ne.symm h)) ab (rot i h)
+    have v := mul_left_cancel₀ hc (add_left_cancel e)
+    linarith
+  rw [← diag j] at move
+  have base : K o o = 1 := by
+    have e : a*b*((c-d)*(K o o-1)) = 0 := by linarith
+    have v := (mul_eq_zero.mp e).resolve_left ab
+    exact sub_eq_zero.mp ((mul_eq_zero.mp v).resolve_left (sub_ne_zero.mpr different))
+  intro i k
+  by_cases h : i = k
+  · rw [if_pos h, h, ← diag k, base]
+  · rw [if_neg h]
+    exact (mul_eq_zero.mp (plain i k h)).resolve_left hc
+
+/-- The same two old events read once, in the original prefix order.
+The six positive deviations cannot cancel a loss from AA*. The unknown
+integer coefficients u,v encode the remaining suffix mass minus twice AB*. -/
+theorem prefix_no_cancel {p : ℝ} (irr : Irrational p) (gold : p+p^2 = 1)
+    (a b c d u v : ℤ) (ha : 0 ≤ a ∧ a ≤ 1) (hb : 0 ≤ b ∧ b ≤ 1)
+    (hc : 0 ≤ c ∧ c ≤ 1) (hd : 0 ≤ d ∧ d ≤ 1)
+    (balance : (a:ℝ) + b*p - 3*(c*p+d*p^2) = (32*p-19)*(u+v*p)) :
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 ∧ u = 0 ∧ v = 0 := by
+  let x : ℤ := a-3*d+19*u-32*v
+  let y : ℤ := b-3*c+3*d-32*u+51*v
+  have eq : (x:ℝ) + y*p = 0 := by
+    dsimp [x,y]
+    push_cast
+    linear_combination balance + (3*(d:ℝ)+32*v) * gold
+  have hz : y = 0 := by
+    by_contra hn
+    apply irr.ne_rational (-x) y
+    rw [eq_div_iff (by exact_mod_cast hn : (y:ℝ) ≠ 0)]
+    push_cast
+    linarith
+  rw [hz, Int.cast_zero, zero_mul, add_zero] at eq
+  have hx : x = 0 := by exact_mod_cast eq
+  dsimp [x,y] at hx hz
+  have res : 32*a+19*b = 57*c+39*d+55*v := by linarith
+  have digit (i : ℤ) (hi : 0 ≤ i ∧ i ≤ 1) : i = 0 ∨ i = 1 := by omega
+  rcases digit a ha with rfl | rfl <;> rcases digit b hb with rfl | rfl <;>
+    rcases digit c hc with rfl | rfl <;> rcases digit d hd with rfl | rfl <;> omega
+
+/-- On the calibration basis the binary result is certain. Bounds on
+each two-dimensional plane already leave no off-diagonal response. -/
+theorem fixed_bit_reader {ι : Type} [DecidableEq ι] (E : ι → ι → ℝ)
+    (known : ∀ i, E i i = 0 ∨ E i i = 1)
+    (effect : ∀ i j, i ≠ j → ∀ t : ℝ,
+      0 ≤ E i i + 2*t*E i j + t^2*E j j ∧
+      E i i + 2*t*E i j + t^2*E j j ≤ 1+t^2) :
+    ∀ i j, E i j = if i = j then E i i else 0 := by
+  intro i j
+  by_cases h : i = j
+  · subst j; simp
+  rw [if_neg h]
+  rcases known i with u | u
+  · have q := (effect i j h (-(E i j))).1
+    rcases known j with w | w <;> rw [u,w] at q <;> nlinarith [sq_nonneg (E i j)]
+  · have q := (effect i j h (E i j)).2
+    rcases known j with w | w <;> rw [u,w] at q <;> nlinarith [sq_nonneg (E i j)]
+
+/-- The disagreement of the two old flags is a positive power of the
+local B frequency. A single aggregate upper bound detects every rise. -/
+theorem old_disagreement {ι : Type} [Fintype ι] {p : ℝ}
+    (w x : ι → ℝ) (n : ι → ℕ) (live : ∀ i, 0 < w i)
+    (pos : ∀ i, n i ≠ 0) (lower : ∀ i, p^2 ≤ x i)
+    (old : ∑ i, w i * (p^2)^(n i) = 2*p^4)
+    (read : ∑ i, w i * (x i)^(n i) ≤ 2*p^4) :
+    ∀ i, x i = p^2 := by
+  intro i
+  by_contra h
+  apply (not_lt_of_ge (read.trans old.ge))
+  refine Finset.sum_lt_sum ?_ ⟨i, Finset.mem_univ i, ?_⟩
+  · intro j _
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (sq_nonneg p) (lower j) _) (live j).le
+  · exact mul_lt_mul_of_pos_left
+      (pow_lt_pow_left₀ (lt_of_le_of_ne (lower i) (Ne.symm h)) (sq_nonneg p) (pos i)) (live i)
+
+#print axioms fixed_bit_reader
+#print axioms old_disagreement
+#print axioms prefix_no_cancel
+#print axioms rotated_test
+#print axioms scene_isometry
+#print axioms old_port_loss
+#print axioms reader_excess
 #print axioms previous_yes_loss
 #print axioms old_no_floor
 #print axioms binary_powers
@@ -994,5 +1128,548 @@ theorem old_no_floor {ι : Type} [Fintype ι] {b : ℝ} (hb : 0 < b)
 #print axioms return_with_receipt
 #print axioms two_lines_with_surcharge
 #print axioms no_surcharge_iff
+
+/-- A fixed detector accepts v with certainty. On u + t v, positivity
+and the identity bound force acceptance on u >= |<u,v>|^2 after
+alignment of the phase. No hypotheses on how the detector is built. -/
+theorem certain_yes_floor {q b w : ℝ}
+    (effect : ∀ t : ℝ, 0 ≤ q + 2*t*b + t^2 ∧
+        q + 2*t*b + t^2 ≤ 1 + 2*t*w + t^2) :
+    w^2 ≤ q := by
+  have h : b = w := by
+    by_contra ne
+    have hi := mul_inv_cancel₀ (sub_ne_zero.mpr ne)
+    have lower := (effect 0).1
+    have upper := (effect (b-w)⁻¹).2
+    nlinarith
+  rw [← h]
+  nlinarith [(effect (-b)).1]
+
+/-- On a reversed block compare reference BA with actual BB.
+The same effect can depend on the current tariff. Only the two
+presentations at that tariff must share it. -/
+theorem crossed_calibration {a p r q b : ℝ} (root : a^2 = p)
+    (effect : ∀ t : ℝ, 0 ≤ q + 2*t*b + t^2 ∧
+        q + 2*t*b + t^2 ≤ 1 + 2*t*(2*a*p*p^3*r) + t^2) :
+    4*p^9*r^2 ≤ q := by
+  calc
+    _ = (2*a*p*p^3*r)^2 := by rw [show (2*a*p*p^3*r)^2 = 4*a^2*p^8*r^2 by ring, root]; ring
+    _ ≤ _ := certain_yes_floor effect
+
+theorem exact_crossed_needs_orthogonal_tag {p r : ℝ} (hp : 0 < p)
+    (floor : 4*p^9*r^2 ≤ 0) : r = 0 := by
+  by_contra hn
+  exact (not_lt_of_ge floor) (by positivity)
+
+#print axioms certain_yes_floor
+#print axioms crossed_calibration
+#print axioms exact_crossed_needs_orthogonal_tag
+
+/-- Average the errors in the two orders as a mathematical test. The
+letters retain their actual conditional Book I weights p and p^2.
+Here a and b are the responses on the two fixed output directions. -/
+theorem order_error {p : ℝ} (hp : 0 < p) (gold : p+p^2 = 1)
+    {a b : ℝ} (ha : a ≤ 1) (hb : 0 ≤ b) :
+    p^6 ≤ p*(a*p^6 + b*(1-p^6)) +
+           p^2*((1-a)*(1-p^6) + (1-b)*p^6) := by
+  have small : p ≤ 1 := by nlinarith
+  have h1 : p^6 ≤ p := by simpa using
+    (pow_le_pow_of_le_one hp.le small (show (1:ℕ) ≤ 6 by decide))
+  have h2 : p^6 ≤ p^2 :=
+    pow_le_pow_of_le_one hp.le small (show (2:ℕ) ≤ 6 by decide)
+  have step := add_nonneg (mul_nonneg (sub_nonneg.mpr h2) (sub_nonneg.mpr ha))
+    (mul_nonneg (sub_nonneg.mpr h1) hb)
+  calc
+    _ ≤ p^6 + ((p^2-p^6)*(1-a) + (p-p^6)*b) := le_add_of_nonneg_right step
+    _ = _ := by linear_combination (b-a) * p^6 * gold
+
+#print axioms order_error
+
+/-- A nonnegative quadratic response which vanishes on x has no
+cross term between x and w. It is enough to vary the x coefficient. -/
+theorem no_cross_when_silent {b c : ℝ}
+    (pos : ∀ s : ℝ, 0 ≤ 2*s*b + c) : b = 0 := by
+  by_contra hn
+  have ei := mul_inv_cancel₀ hn
+  have bad := pos (-(c+1)*b⁻¹)
+  have hc := pos 0
+  nlinarith [congrArg (fun x : ℝ => (c+1)*x) ei]
+
+/-- At one current price, the verdict is exact on x (no) and y (yes).
+The two joint cells mean "yes and the old bit is reported as 0 or 1".
+The old bit was encoded as a*x+p*w or -p*x+a*w. Only the responses
+on the two planes x,w and w,y enter. Further errors can only add. -/
+theorem retained_bit_error {a p r u v b c d e f err : ℝ}
+    (hp : 0 < p) (root : a^2 = p)
+    (j0 : ∀ s t : ℝ, 0 ≤ u*s^2 + 2*s*t*b + c*t^2)
+    (j1 : ∀ s t : ℝ, 0 ≤ v*s^2 + 2*s*t*d + e*t^2)
+    (no : u + v = 0)
+    (yes : ∀ t : ℝ, 0 ≤ (c+e) + 2*t*f + t^2 ∧
+           (c+e) + 2*t*f + t^2 ≤ 1 + 2*t*(4*a*p^4*r) + t^2)
+    (both : p*(v*a^2 + 2*a*p*d + e*p^2) +
+            p^2*(u*(-p)^2 + 2*(-p)*a*b + c*a^2) ≤ err) :
+    16*p^12*r^2 ≤ err := by
+  have hu : u = 0 := by nlinarith [j0 1 0, j1 1 0]
+  have hv : v = 0 := by linarith
+  have hb : b = 0 := no_cross_when_silent (c := c) (by
+    intro s
+    simpa [hu] using j0 s 1)
+  have hd : d = 0 := no_cross_when_silent (c := e) (by
+    intro s
+    simpa [hv] using j1 s 1)
+  calc
+    _ = p^3 * (4*a*p^4*r)^2 := by
+      rw [show (4*a*p^4*r)^2 = 16*a^2*p^8*r^2 by ring, root]
+      ring
+    _ ≤ p^3 * (c+e) := mul_le_mul_of_nonneg_left (certain_yes_floor yes) (by positivity)
+    _ ≤ err := by
+      rw [hu,hv,hb,hd,root] at both
+      linarith
+
+#print axioms no_cross_when_silent
+#print axioms retained_bit_error
+
+/-- On an empty pair at the reader, the work factor of (B T)* has
+second components a²-p² for G and zero for V. The first wire has
+squared second component p² or p. Only the old question is used. -/
+theorem empty_pair {p a : ℝ} (gold : p+p^2 = 1) (root : a^2 = p) :
+    (a*a-p*p)^2 = p^6 ∧ (-a*p+p*a)^2 = 0 ∧
+    (p+p^2*p^2)*p^6 = 2*p^8 := by
+  have h : a*a-p*p = p^3 := by linear_combination root - p*gold
+  rw [h]
+  refine ⟨by ring, by ring, ?_⟩
+  linear_combination p^6*(p-1)^2*gold + p^6*(p-1)*gold
+
+/-- For equal-time orders, test the *same* old empty vector on
+the output side. The remaining work factor is either one or p^6. -/
+theorem empty_orders {p a : ℝ} (gold : p+p^2 = 1) (root : a^2 = p) :
+    (2*p*a*a + p^3*p)^2 - (2*p*a*a - p^3*p)^2 = 8*p^6 ∧
+    (-a*a+p*p)^2 = p^6 := by
+  constructor
+  · linear_combination 8*p^5*root
+  · rw [show -a*a+p*p = -(a*a-p*p) by ring, neg_sq]
+    exact (empty_pair gold root).1
+
+/-- A single missing suffix incurs its whole loss. This applies
+to a zero signal as well as to a strict resolution threshold. -/
+theorem one_blank_excludes_changes {ι : Type} [Fintype ι]
+    (changed : ι → Prop) [DecidablePred changed]
+    (loss : ι → ℝ) (bound : ℝ) (pos : 0 < bound)
+    (lower : ∀ i, bound ≤ loss i)
+    (gap : (∑ i, if changed i then loss i else 0) < bound) :
+    ∀ i, ¬ changed i := by
+  intro i hi
+  have nonneg (j : ι) (_ : j ∈ Finset.univ) :
+      0 ≤ if changed j then loss j else 0 := by
+    split
+    · exact pos.le.trans (lower j)
+    · exact le_rfl
+  have h := Finset.single_le_sum nonneg (Finset.mem_univ i)
+  rw [if_pos hi] at h
+  exact (not_lt_of_ge ((lower i).trans h)) gap
+
+#print axioms empty_pair
+#print axioms empty_orders
+#print axioms one_blank_excludes_changes
+
+/-- Only one entry of the response descent is used. The fresh
+selector is (a,p). Its perpendicular (-p,a) projects to zero.
+Each sector can have its own exact reader at the current tariff. -/
+theorem blank_response_descent {p a qp qm c : ℝ}
+    (hp : 0 < p) (root : a^2 = p)
+    (entry : a*qp*(-p) + p*qm*a = c*(a*(-p) + p*a)) : qm = qp := by
+  have ha : a ≠ 0 := by
+    intro z
+    rw [z] at root
+    nlinarith
+  have h : (a*p)*(qm-qp) = 0 := by linear_combination entry
+  exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (mul_ne_zero ha hp.ne'))
+
+#print axioms blank_response_descent
+
+/-- Interior charges and both equal-parity halves can have either sign. -/
+theorem integer_price_power {p : ℝ} (hp : 0 < p) (gold : p+p^2 = 1) (m : ℤ) :
+    ∃ x y : ℤ, p^m = x + y*p := by
+  induction m using Int.induction_on with
+  | zero => exact ⟨1, 0, by simp⟩
+  | succ n ih =>
+    obtain ⟨x,y,e⟩ := ih
+    refine ⟨y, x-y, ?_⟩
+    rw [zpow_add₀ hp.ne', zpow_one, e]
+    push_cast
+    linear_combination y * gold
+  | pred n ih =>
+    obtain ⟨x,y,e⟩ := ih
+    refine ⟨x+y, x, ?_⟩
+    rw [zpow_sub₀ hp.ne', zpow_one, e, div_eq_iff hp.ne']
+    push_cast
+    linear_combination -x * gold
+
+/-- Every accepted cell has odd difference of the two endpoint
+information counts. After adding signed histories within a cell
+the amplitude is sqrt p times (x + y*p). The probability of all the
+cells together can never be one. No upper bound on the charges. -/
+theorem odd_receipt_ne_one {ι : Type} [Fintype ι] {p : ℝ}
+    (hp : 0 < p) (gold : p+p^2 = 1) (x y : ι → ℤ) :
+    ∑ i, p*((x i : ℝ) + y i*p)^2 ≠ 1 := by
+  have ir : Irrational p := by
+    have root : p+1 = Real.goldenRatio := by
+      have eq : (p+1-Real.goldenRatio)*(p+Real.goldenRatio) = 0 := by
+        nlinarith [Real.goldenRatio_sq]
+      exact sub_eq_zero.mp ((mul_eq_zero.mp eq).resolve_right
+        (add_pos hp Real.goldenRatio_pos).ne')
+    rw [show p = Real.goldenRatio - 1 by linarith]
+    simpa using Real.goldenRatio_irrational.sub_ratCast 1
+  let a (i : ι) : ℤ := 2*x i*y i - y i^2
+  let b (i : ι) : ℤ := (x i-y i)^2+y i^2
+  have expand (i : ι) : p*((x i : ℝ)+y i*p)^2 = a i + (b i : ℝ)*p := by
+    dsimp [a,b]
+    push_cast
+    linear_combination (2*x i*y i + (p-1)*(y i:ℝ)^2) * gold
+  have bound : ∑ i, a i ≤ 2 * ∑ i, b i := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum (fun i _ => ?_)
+    dsimp [a,b]
+    linarith [sq_nonneg (x i-2*y i), sq_nonneg (x i-y i)]
+  intro total
+  simp_rw [expand] at total
+  rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Int.cast_sum, ← Int.cast_sum] at total
+  have ne : ∑ i, b i ≠ 0 := by
+    intro h
+    rw [h, mul_zero] at bound
+    rw [h] at total
+    have ha : ((∑ i, a i : ℤ) : ℝ) ≤ 0 := by exact_mod_cast bound
+    rw [Int.cast_zero, zero_mul, add_zero] at total
+    linarith
+  apply ir.ne_rational (1 - ∑ i, a i) (∑ i, b i)
+  rw [eq_div_iff (by exact_mod_cast ne : ((∑ i, b i : ℤ) : ℝ) ≠ 0)]
+  push_cast at total ⊢
+  linarith
+
+#print axioms integer_price_power
+#print axioms odd_receipt_ne_one
+
+/-- A common number of fresh letters at the two ends adds their
+word costs as amplitudes and their B-counts to the address colours.
+Internal visits are charged twice in the doubled exponent. -/
+theorem fresh_receipt_parity (net oldIn oldOut k b c fullIn fullOut : ℤ)
+    (left : fullIn % 2 = (oldIn+b) % 2)
+    (right : fullOut % 2 = (oldOut+c) % 2) :
+    (2*net-fullIn-fullOut + (k+b) + (k+c)) % 2 = (oldOut-oldIn) % 2 := by
+  omega
+
+/-- Path form of the obstruction. A cell is a terminal address.
+The inner sum is coherent, the outer sum retains every accepted
+address. Integer coefficients permit signs, multiplicities and
+padding by zero when the numbers of paths differ. -/
+theorem odd_paid_paths_ne_one {ι κ : Type} [Fintype ι] [Fintype κ]
+    {p a : ℝ} (hp : 0 < p) (gold : p+p^2 = 1) (root : a^2 = p)
+    (sign power : ι → κ → ℤ) :
+    ∑ i, (a * ∑ j, (sign i j : ℝ) * p^(power i j))^2 ≠ 1 := by
+  choose x y rep using fun i j => integer_price_power hp gold (power i j)
+  let X (i : ι) := ∑ j, sign i j * x i j
+  let Y (i : ι) := ∑ j, sign i j * y i j
+  have eq (i : ι) : ∑ j, (sign i j : ℝ) * p^(power i j) =
+      (X i : ℝ) + (Y i : ℝ)*p := by
+    dsimp [X, Y]
+    push_cast
+    rw [Finset.sum_mul, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [rep i j]
+    ring
+  intro total
+  apply odd_receipt_ne_one hp gold X Y
+  rw [← total]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [eq i, mul_pow a, root]
+
+#print axioms fresh_receipt_parity
+#print axioms odd_paid_paths_ne_one
+
+/-- Rebilling an unchanged paid path by integers cannot change the
+difference of the two endpoint colours. The interior cancels. -/
+theorem fixed_path_colour (net net' i j i' j' : ℤ)
+    (same : 2*net-i-j = 2*net'-i'-j') :
+    (j-i) % 2 = (j'-i') % 2 := by
+  omega
+
+#print axioms fixed_path_colour
+
+/-- A registered first completion can occur at a different time on
+each continuation. The continuations include zero-mass limit points.
+The open sets concern the actual jointly recorded events. -/
+theorem finite_receipt_bound {X : Type} [TopologicalSpace X] {S : Set X}
+    (compact : IsCompact S) (seen : ℕ → Set X)
+    (finiteWitness : ∀ n, IsOpen (seen n))
+    (eventual : ∀ x ∈ S, ∃ n, x ∈ seen n) :
+    ∃ N : ℕ, ∀ x ∈ S, ∃ n ≤ N, x ∈ seen n := by
+  obtain ⟨t, cover⟩ := compact.elim_finite_subcover seen finiteWitness
+    (fun x hx => Set.mem_iUnion.mpr (eventual x hx))
+  refine ⟨t.sup id, fun x hx => ?_⟩
+  obtain ⟨n, hn⟩ := Set.mem_iUnion.mp (cover hx)
+  obtain ⟨ht, h⟩ := Set.mem_iUnion.mp hn
+  exact ⟨n, Finset.le_sup (f := id) ht, h⟩
+
+/-- For each finite horizon N, collect the disjoint FIRST paid
+confirmations through N. All accepted addresses have odd endpoint
+difference. Once the cover is complete their mass must equal the
+original probability q, without conditioning on a selected time. -/
+theorem later_odd_receipt {X : Type} [TopologicalSpace X] {S : Set X}
+    (compact : IsCompact S) (seen : ℕ → Set X)
+    (finiteWitness : ∀ n, IsOpen (seen n))
+    (eventual : ∀ x ∈ S, ∃ n, x ∈ seen n)
+    {p a q : ℝ} (hp : 0 < p) (gold : p+p^2 = 1) (root : a^2 = p)
+    (cells paths : ℕ → ℕ)
+    (sign power : ∀ n, Fin (cells n) → Fin (paths n) → ℤ)
+    (kept : ∀ N, (∀ x ∈ S, ∃ n ≤ N, x ∈ seen n) →
+        (∑ i, (a * ∑ j, (sign N i j : ℝ)*p^(power N i j))^2) = q) :
+    q ≠ 1 := by
+  obtain ⟨N, h⟩ := finite_receipt_bound compact seen finiteWitness eventual
+  rw [← kept N h]
+  exact odd_paid_paths_ne_one hp gold root (sign N) (power N)
+
+/-- Stopping at the first A instead leaves B^n after n attempts.
+Every finite successful leaf has odd exponent, yet the limiting
+mass is one. Thus almost sure availability would be too weak. -/
+theorem first_A_tail {p : ℝ} (gold : p+p^2 = 1) (n : ℕ) :
+    (∑ k ∈ Finset.range n, p^(2*k+1)) + p^(2*n) = 1 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, Nat.mul_succ, pow_add p (2*n) 2, pow_succ]
+    linear_combination ih + p^(2*n) * gold
+
+#print axioms finite_receipt_bound
+#print axioms later_odd_receipt
+#print axioms first_A_tail
+
+/-- A common old end of the two orders needs no relative phase
+calibration between different tariffs. The two return amplitudes
+are the same diagonal entry before the reversal of the old frame. -/
+theorem old_order_diagonal {ι : Type} [Fintype ι] (K : ι → ι → ℝ) (x : ι → ℝ) :
+    (∑ i, ∑ j, x i * K i j * x j) = ∑ i, ∑ j, x i * K j i * x j := by
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+/-- At a common old letter the two port amplitudes are (1,0) or
+(2ap,p³), up to the common diagonal entry. The same two numbers
+are the medium components with the original price. -/
+theorem two_return_ports {a p : ℝ} (gold : p+p^2 = 1) (root : a^2 = p) :
+    a*a+p*p = 1 ∧ a*p-p*a = 0 ∧ a*p+p*a = 2*a*p ∧
+    a*a-p*p = p^3 ∧ (2*a*p)^2 + (p^3)^2 = 1 := by
+  have gap : a*a-p*p = p^3 := by
+    linear_combination root - p*gold
+  have total : a*a+p*p = 1 := by nlinarith
+  refine ⟨total, by ring, by ring, gap, ?_⟩
+  rw [← gap]
+  linear_combination (a*a+p*p+1)*total
+
+/-- The two ports write opposite bits. For the changed part (x,y)
+on the chosen tape the two readings are complementary projections.
+The unchanged blank drops out. Other registers can be arbitrary. -/
+theorem one_tape_error {a p : ℝ} (gold : p+p^2 = 1) (root : a^2 = p)
+    (c x y r : ℝ) :
+    (c*(-p*(a*r-x)+a*(p*r-y))*p^3)^2 +
+      (c*(a*x+p*y)*p^3)^2 = p^6*c^2*(x^2+y^2) := by
+  have unit : a^2+p^2=1 := by linarith
+  linear_combination p^6*c^2*(x^2+y^2)*unit
+
+/-- Aggregate incoherently over the retained old letters and the
+unread levels. No assumption on the colour at any issue time. -/
+theorem one_tape_zero {ι : Type} [Fintype ι] {a p c : ℝ}
+    (hp : 0 < p) (hc : c ≠ 0) (gold : p+p^2 = 1) (root : a^2 = p)
+    (x y r : ι → ℝ)
+    (noFalse : (∑ i, ((c*(-p*(a*r i-x i)+a*(p*r i-y i))*p^3)^2 +
+      (c*(a*x i+p*y i)*p^3)^2)) = 0) :
+    ∀ i, x i = 0 ∧ y i = 0 := by
+  simp_rw [one_tape_error gold root] at noFalse
+  rw [← Finset.mul_sum] at noFalse
+  have h := (mul_eq_zero.mp noFalse).resolve_left (by positivity)
+  intro i
+  have le := Finset.single_le_sum
+    (f := fun j => x j ^ 2 + y j ^ 2) (fun _ _ => by positivity) (Finset.mem_univ i)
+  rw [h] at le
+  constructor <;> nlinarith [sq_nonneg (x i), sq_nonneg (y i)]
+
+#print axioms old_order_diagonal
+#print axioms two_return_ports
+#print axioms one_tape_error
+#print axioms one_tape_zero
+
+/-- A finite signed reader has entries in Z[a], a²=p.
+Coefficients of even powers lie in the following subring. -/
+private def inPair (p x : ℝ) : Prop := ∃ i j : ℤ, x = i + j*p
+
+private theorem inPair_sub {p x y : ℝ} (hx : inPair p x) (hy : inPair p y) :
+    inPair p (x-y) := by
+  obtain ⟨i,j,rfl⟩ := hx
+  obtain ⟨k,l,rfl⟩ := hy
+  exact ⟨i-k,j-l,by push_cast; ring⟩
+
+private theorem inPair_mul {p x y : ℝ} (gold : p+p^2=1)
+    (hx : inPair p x) (hy : inPair p y) : inPair p (x*y) := by
+  obtain ⟨i,j,rfl⟩ := hx
+  obtain ⟨k,l,rfl⟩ := hy
+  refine ⟨i*k+j*l,i*l+j*k-j*l,?_⟩
+  push_cast
+  linear_combination j*l*gold
+
+/-- If a quadratic integer is invertible even after adjoining a,
+its norm over the integers must divide one. -/
+theorem price_unit {p a : ℝ} (gold : p+p^2=1) (irr : Irrational p) (root : a^2=p)
+    (u v b d e f : ℤ)
+    (inv : ((u : ℝ)+v*p) * ((b : ℝ)+d*p + a*((e : ℝ)+f*p)) = 1) :
+    u*(u-v)-v^2 ∣ (1 : ℤ) := by
+  let t := (u : ℝ) + v*p
+  let x := (b : ℝ) + d*p
+  let y := (e : ℝ) + f*p
+  have ht : inPair p t := ⟨u,v,rfl⟩
+  have hx : inPair p x := ⟨b,d,rfl⟩
+  have hy : inPair p y := ⟨e,f,rfl⟩
+  have htwo : inPair p 2 := ⟨2,0,by norm_num⟩
+  have hbase : inPair p p := ⟨0,1,by norm_num⟩
+  have pair := inPair_sub (inPair_mul gold htwo hx) (inPair_mul gold ht
+    (inPair_sub (inPair_mul gold hx hx)
+      (inPair_mul gold hbase (inPair_mul gold hy hy))))
+  obtain ⟨i,j,ij⟩ := pair
+  have iden : t * ((i : ℝ)+j*p) = 1 := by
+    rw [← ij]
+    change t * (x+a*y) = 1 at inv
+    linear_combination (1-t*(x-a*y))*inv - t^2*y^2*root
+  let A := u*i+v*j
+  let B := u*j+v*i-v*j
+  have eq : (A : ℝ) + B*p = 1 := by
+    unfold A B
+    push_cast
+    unfold t at iden
+    linear_combination iden - v*j*gold
+  have bz : B = 0 := by
+    by_contra ne
+    apply irr.ne_rational (1-A) B
+    rw [eq_div_iff (by exact_mod_cast ne : (B : ℝ) ≠ 0)]
+    push_cast
+    linarith
+  rw [bz,Int.cast_zero,zero_mul,add_zero] at eq
+  have ao : A = 1 := by exact_mod_cast eq
+  refine ⟨i*(i-j)-j^2, ?_⟩
+  calc
+    (1:ℤ) = A*(A-B)-B^2 := by rw [ao,bz]; norm_num
+    _ = _ := by unfold A B; ring
+
+/-- A reader which fixes the first column and kills the second
+forces an inverse to the *unconditional* branch weight. Its basis,
+implementation and price are free to depend on the current device. -/
+theorem old_bit_inverse {p x y r s b : ℝ}
+    (unit : x^2+y^2=1) (undo : p^6*b=1)
+    (yes : r*(p^3*x)+s*y = p^3*x) (no : -r*y+s*(p^3*x) = 0) :
+    ((p^3*x)^2+y^2)*(1+(b-1)*r) = 1 := by
+  linear_combination (b-1)*(p^3*x)*yes - (b-1)*y*no + x^2*undo + unit
+
+/-- After the trigger, even a new reader with all four coefficients
+free cannot make a nonunit weight exactly readable. -/
+theorem no_exact_old_reader {p a x y r s : ℝ}
+    (gold : p+p^2=1) (irr : Irrational p) (root : a^2=p)
+    (unit : x^2+y^2=1) (u v : ℤ)
+    (weight : (p^3*x)^2+y^2 = (u : ℝ)+v*p)
+    (bad : ¬ u*(u-v)-v^2 ∣ (1 : ℤ))
+    (paid : ∃ b d e f : ℤ, r = (b : ℝ)+d*p+a*((e : ℝ)+f*p))
+    (yes : r*(p^3*x)+s*y = p^3*x) (no : -r*y+s*(p^3*x) = 0) : False := by
+  have undo : p^6*(13+8*p) = 1 := by
+    have eq : (1+p)^6 = 13+8*p := by
+      linear_combination (p^4+5*p^3+11*p^2+14*p+12)*gold
+    rw [← eq, ← mul_pow, show p*(1+p)=1 by linarith, one_pow]
+  have inv := old_bit_inverse unit undo yes no
+  obtain ⟨b,d,e,f,pr⟩ := paid
+  apply bad
+  apply price_unit gold irr root u v (1+12*b+8*d) (8*b+4*d) (12*e+8*f) (8*e+4*f)
+  rw [← weight, ← inv]
+  congr 1
+  rw [pr]
+  push_cast
+  linear_combination -8*(d+a*f)*gold
+
+#print axioms no_exact_old_reader
+#print axioms price_unit
+#print axioms old_bit_inverse
+
+/-- Cutoff for a changed old letter. m is the changed mass in its
+four tape cells. z is the mass in the two off-diagonal cells after
+the inverse preparation. c2 is the squared diagonal of K. -/
+theorem joint_alarm_lower {p m z c2 : ℝ}
+    (hp : 0 < p) (gold : p+p^2=1) (hg : p^6 ≤ c2) (hz : z ≤ m)
+    (changed : (m = 1 ∧ z = 0) ∨ (p^4 ≤ m ∧ 2*p^9 ≤ z)) :
+    p^12 ≤ p^6 * (2*z + c2*(m-z)) := by
+  have half : 1/2 < p := by nlinarith
+  have small : 2*p^2 < 1 := by linarith
+  have unit : p^6 + 4*p^3 = 1 := by
+    linear_combination (p^4-p^3+2*p^2+p+1)*gold
+  have non : 0 < 2-p^6 := by linarith [pow_pos hp 3]
+  have cmp : p^6*(m-z) ≤ c2*(m-z) :=
+    mul_le_mul_of_nonneg_right hg (sub_nonneg.mpr hz)
+  rw [show p^12 = p^6*p^6 by ring]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  rcases changed with ⟨rfl,rfl⟩ | ⟨hm,hd⟩
+  · linarith
+  have hlow : 1 < p^4+2*(2-p^6)*p^3 := by
+    have h3 : 0 < 1-2*p^3 := by linarith [pow_pos hp 6]
+    linarith [mul_pos (pow_pos hp 4) (sub_pos.mpr small), mul_pos (pow_pos hp 6) h3]
+  calc
+    p^6 ≤ p^6*(p^4+2*(2-p^6)*p^3) := le_mul_of_one_le_right (by positivity) hlow.le
+    _ = p^6*p^4 + (2-p^6)*(2*p^9) := by ring
+    _ ≤ p^6*m + (2-p^6)*z := add_le_add
+      (mul_le_mul_of_nonneg_left hm (by positivity)) (mul_le_mul_of_nonneg_left hd non.le)
+    _ ≤ 2*z + c2*(m-z) := by linarith
+
+/-- The readout error is an explicit extra assumption. -/
+theorem joint_alarm_cut {p q estimate : ℝ}
+    (hp : 0 < p) (gold : p+p^2=1)
+    (alt : q = 0 ∨ p^14 ≤ q) (err : |estimate-q| ≤ p^16) :
+    estimate < p^14/2 ↔ q=0 := by
+  have half : 1/2 < p := by nlinarith
+  have margin : 2*p^16 < p^14 := by
+    linarith [mul_pos (pow_pos hp 14) (show 0 < 1-2*p^2 by linarith)]
+  obtain ⟨lo,hi⟩ := abs_le.mp err
+  constructor
+  · intro small
+    exact alt.resolve_right (by linarith)
+  · intro h
+    linarith
+
+#print axioms joint_alarm_lower
+#print axioms joint_alarm_cut
+
+/-- §95, converse obstruction. An all-even finite receipt cannot
+carry the ordinary probability 4p³, even with a retuned reader.
+The constant coefficient of each squared amplitude is nonnegative. -/
+theorem even_receipt_ne_change {ι : Type} [Fintype ι] {p : ℝ}
+    (gold : p+p^2=1) (irr : Irrational p) (x y : ι → ℤ) :
+    ∑ i, ((x i : ℝ) + y i*p)^2 ≠ 4*p^3 := by
+  let A (i : ι) : ℤ := x i ^ 2 + y i ^ 2
+  let B (i : ι) : ℤ := 2*x i*y i - y i ^ 2
+  have step (i : ι) :
+      ((x i : ℝ)+y i*p)^2 = (A i : ℝ) + B i*p := by
+    unfold A B
+    push_cast
+    linear_combination (y i : ℝ)^2*gold
+  have q : 4*p^3 = -4+8*p := by
+    linear_combination 4*(p-1)*gold
+  have pos : 0 ≤ ((∑ i, A i : ℤ) : ℝ) := by
+    rw [Int.cast_sum]
+    refine Finset.sum_nonneg fun i _ => ?_
+    unfold A
+    push_cast
+    positivity
+  intro eq
+  simp_rw [step] at eq
+  rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Int.cast_sum, ← Int.cast_sum, q] at eq
+  have ne : (8 : ℝ) - ((∑ i, B i : ℤ) : ℝ) ≠ 0 := by
+    intro h
+    linarith [congrArg (fun z : ℝ => z*p) h]
+  apply irr.ne_rational (4 + ∑ i, A i) (8 - ∑ i, B i)
+  rw [eq_div_iff (by push_cast at ne ⊢; exact ne)]
+  push_cast at eq ⊢
+  linarith
+
+#print axioms even_receipt_ne_change
 
 end D0PaidReturn

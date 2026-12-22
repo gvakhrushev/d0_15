@@ -1,0 +1,57 @@
+D0 #461. Finite requests and conditional stationarity, independent of a global minimum.
+Source #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd. Prior #461 e515e6bca8e706494f6aa50f19743e6481a69a6b.
+Git blobs
+  D0_GR_CLOSURE_CONTRACT_RU.md da1dc59d4221552469a2b16d84fcfbc7008c0df6
+  check_gr_execution.py 7c141ee6de3a9291862a58d3b21a8e6425cea981
+  lean-toolchain af9e5d339aeb37e4e6ba2603fb873e637678e304
+  lake-manifest.json 4f78983abd890ef48912c16091957084095ab1d2
+  d0_price_relations_check.py 5658abecbdf2ad93083fbba518caf2ee0ade8887
+  check_paid_existence.py 361fbaf109fdece8e575e3b8637c3d5e864d38ff
+  check_paid_trace.py a261ece5a3e26ecc83c2dd9209a48e7c838a6d81
+  check_physical_necessity.py e6dad222d7f18de7b21c3c453bdae20296b6d555
+  check_reproduction.py 7e91f732c023a709a6e53d4a62f604d662e934e9
+  check_work_order.py 5710c6a883f1942cb41dc5a34f252eaddd286029
+  check_closure.py ce03486a02f68a1249a1f473da95f3ebcd46af0d
+  NECESSITY_RU.md 2c7ddbe596a2259aa10e853856df9f169ccb8d7e
+  WORK_ORDER_RU.md 3328f1ab332cab5f33d5fe229c81c34237f03ad0
+  CLOSURE_RU.md 83f2753811d73968a3ddf9e1608013c88d700451
+  check_selection.py 42e8778f53ce6e31252c78d7602d5a7bdf3abbdd
+  Selection.lean 0ab54704dba11c2e5807ea32882cac2b5fdcb898
+  SELECTION_RU.md 261dd4690219b8e625716a7f4912c4616b56e13b
+
+python3 -B -W error -u 90_ARCHIVE/d0_paid_existence_2026_12_21/check_selection.py
+Python 3.9.6 NumPy 2.0.2
+Matched open weights, different closed counts: 6320 6328
+Sixth-difference separation: raw radius 128, shift 1024
+Issued mass on nine centres 5/6 distinct alternatives 18
+Conditional survival bound after 128 releases 0.078103575
+Golden prefix tests: 2p > 1 > 2p^2, each signed draw has mass >= 1/(4m).
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+n, d, maximum gain / reference on the curved solution and on the lapse, winning rows
+8 2 0.200940593 1.33333102862 [(5, -1)]
+16 4 0.203526344 2.66666653752 [(5, -1)]
+32 5 0.128080807 3.33333333178 [(5, -1)]
+64 8 0.102790803 5.33333333341 [(5, -1)]
+1184 signed jumps and 4 saddle comparisons on original integer counts.
+Conditional selection law only. GR_closed=false.
+
+Lean 4.30.0, existing mathlib build. From 03_FORMALIZATION
+lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/Selection.lean
+'D0.Selection.changes_bound' depends on axioms: [propext, Quot.sound]
+'D0.Selection.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.two_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.common_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.beats_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.no_persistent_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.quiet_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scope. The owner’s integer experiment is unchanged. The 1184 comparisons
+use its joint mode on a single component at one point in two backgrounds.
+The sample uses the actual 74 input types and both signs. The proof of
+uniform bounds, the full variation and both limits are in SELECTION_RU.md.
+Lean verifies finite and probability inequalities, termination and
+compactness. A physical choice of the successful setting and the cost of
+implementing that choice have not been derived from M1. GR_closed=false.

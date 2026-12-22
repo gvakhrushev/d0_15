@@ -1,0 +1,13 @@
+All occupied masks (S and S',H,b), unequal normalized source 1024 320
+Slot assignments, strictly excluded, least certified separation, literal 9216 1280 11/64 1
+First and next actual losses 0 1 512 8 8 504 0
+First and next actual losses 0 2 512 8 8 504 0
+First and next actual losses 1 1 512 8 0 504 8
+First and next actual losses 1 2 512 0 0 512 0
+Old word, first loss, second loss, retained 20480 4096 8192
+Observed first and second service 256 0 256 0 weight 1
+Observed first and second absorbed 0 256 0 256 weight undefined
+Observed first and second neutral 152 104 152 104 weight 1
+Observed first and second direct 160 96 144 112 weight 20/19
+Observed first and second reverse 144 112 160 96 weight 18/19
+All-word conjugacy, slot names, gates, orders, labelled P P Q 4096 57 6 {0: (128, 128), 1: (64, 192), 2: (192, 64)}
