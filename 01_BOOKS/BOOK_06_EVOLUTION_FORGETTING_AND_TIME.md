@@ -1229,7 +1229,7 @@ If one evolution step only connects vertices at graph distance at most one, an i
 This support condition has to be checked on the step operator. A power series in that operator may connect distant vertices in a single evaluation.
 
 **Units.** Under the common tick convention $\ell_0=\tau_0>0$, the internal ratio $c_{\rm D0}=\ell_0/\tau_0$ equals one. The theorem
-`internal_cone_speed_eq_one` uses that equality as a field of its input. The SI value $299\,792\,458\ \mathrm{m/s}$ is a metrological definition (Book 03).
+`internal_cone_speed_eq_one` takes that equality as input. Rescaling the tick in an archive response preserves all raw exponentials precisely when the response operator rescales with it ([`raw_tick_response_iff`](../03_FORMALIZATION/D0/Geometry/ArchiveTickGaugeFixing.lean)). Book 08 §08.37 describes the additional ambiguity after normalization. The SI value $299\,792\,458\ \mathrm{m/s}$ is a metrological definition (Book 03).
 
 **Connectivity.** For the combinatorial Laplacian of $K(9,11,13)$, vectors supported in one part with zero sum have eigenvalue $33-n_i$ for part size $n_i$. These give eigenvalues $24,22,20$ with
 multiplicities $8,10,12$. On vectors constant on each part there is one global constant and a two-dimensional total-zero space of eigenvalue $33$. The 33 dimensions are exhausted. The gap is therefore $20$.

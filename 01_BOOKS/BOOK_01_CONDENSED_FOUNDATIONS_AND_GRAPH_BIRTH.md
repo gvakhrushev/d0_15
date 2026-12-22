@@ -2581,41 +2581,41 @@ $$\eta = \operatorname{diag}(+1,-1,-1,-1).$$
 - Check `{γ^μ,γ^ν}=2η^{μν}I` on the proposed Clifford representation and identify the actual metric and clock before a Lorentzian application.
 
 ### Projective closure of the two-branch defect plane
-The active branch, return branch, and their distinguishability gap form the three nonzero rays of the two-dimensional branch-defect plane over $\mathbb{F}_2$.
-- **Lean Owner**: `D0.Spectrum.BranchDefectProjectiveGeneration` (`BranchDefectProjectiveGeneration`).
-- **Guardrail**: This is the algebraic origin of the core generation index; it is not a graph-spectrum claim and not a mass formula.
+Over $\mathbb F_2$ a projective line contains exactly the three nonzero vectors of the two-branch plane. The
+[defect action](../03_FORMALIZATION/D0/Spectrum/BranchDefectProjectiveGeneration.lean) cycles through
+the two branches and their sum. Identifying the rays with physical generations needs a separate map.
 
 ### Topological tick-gauge and archive floor projection
-The archive tick parameter is fixed as a topological gauge convention: $\eta = 1$.
-- **Lean Owners**: `D0.Geometry.ArchiveTickGaugeFixing` (`eta_absorbs_into_response`), `D0.Probability.ArchiveFloorWaterFilling` (`waterFill_preserves_floor`, `waterFill_mass_if_root`), `D0.Cosmology.ArchiveHomogeneousState` (`canonical_archive_density_is_uniform`).
-- **Guardrail**: Changing $\eta$ is not a physical readout. Ad hoc localization coefficients do not define the D0 core density and cannot mutate the topological tick-gauge.
+Absorbing a positive tick $\eta$ into $G$ preserves every exponential exactly when the new response is $\eta G$ ([raw response](../03_FORMALIZATION/D0/Geometry/ArchiveTickGaugeFixing.lean)). A normalized update also
+loses a common score offset. Book 08 §08.37 gives the precise equivalence and the fixed-mass projection. A
+mass-preserving map that preserves homogeneity fixes each initially homogeneous state on a finite nonempty carrier.
 
 ### Born readout as finite effect-frame theorem
-A finite detector supplies effects, a detector state, raw responses, coarse-grained responses, and product responses before probability is reported.
-- **Lean Owner**: `D0.Core.BornFiniteEffects` (`finite_effect_born_readout_unique`, `finite_coarse_born_readout_unique`, `finite_tensor_born_readout_unique`, `finite_power_readout_no_alternative`).
-- **Guardrail**: Probability is not a free normalization convention or a downstream passport weight. Under fixed finite response, every admissible readout collapses to the same Born weight.
+For nonnegative rational responses with total $R>0$, the recovery requirement $p_i R=r_i$ fixes every weight.
+[Finite effects, coarse bins and tensor products](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean)
+use that same condition. Normalized weights alone lose $R$.
 
-### Born 4.0 composition to norm-square
-The phase-blind quadratic response of a finite phase-quadrature atom.
-- **Lean Owner**: `D0.Core.BornQuadraticOrigin` (`phase_blind_quadratic_response_is_norm_sq_scaled`, `unit_phase_blind_quadratic_response_is_norm_sq`).
-- **Certificate**: `04_CERTIFICATES/vp_born_quadratic_origin.py` (`PASS_BORN_QUADRATIC_ORIGIN`).
-- **Guardrail**: Parallelogram quadratic response and quarter-turn phase blindness select the unit norm-square response before Born normalization.
+### Which response is quadratic?
+[The finite calculation](../03_FORMALIZATION/D0/Core/BornQuadraticOrigin.lean) begins with a
+rational quadratic form. It satisfies the parallelogram law. Quarter-turn invariance removes the
+mixed term and equates the diagonal coefficients. Unit calibration gives $x^2+y^2$
+(§01.6.1b and `vp_born_quadratic_origin.py`). The detector model must still justify the quadratic form.
 
-### Torus shell overlap response (Torus Shell Overlap And Born Readout)
-The generation/flavour overlap is a finite phase-blind quadratic response: $O_{ij} = |\langle\text{phase}_i | \text{mixed}_j\rangle|^2$.
-- **Lean Owner**: `D0.Matter.GenerationOverlapResponseOrigin` (`torus_shell_noncommutativity_forces_nonpermutation_overlap_source`).
-- **Guardrail**: The torus supplies the finite shell carrier and noncommuting selector source; Born readout supplies the normalized quadratic response.
+### Torus shell overlap
+[Noncommutation](../03_FORMALIZATION/D0/Matter/GenerationOverlapResponseOrigin.lean) concerns radial adjacency and the specified phase drift. To evaluate
+$O_{ij}=|\langle u_i,v_j\rangle|^2$ we also need normalized bases and a quadratic
+readout. Noncommutation alone gives no matrix of measured flavour weights.
 
 ### Fixed detector time ladder
-The detector is fixed; the division ladder evolves by $T^n$:
-$$\psi_n = T^n \psi_0,\qquad R_n = D^\dagger D(\psi_n),\qquad D_{n+1} = D_n = D.$$
-[FixedDetectorTimeLadder](../03_FORMALIZATION/D0/Core/FixedDetectorTimeLadder.lean) uses a fixed detector. Its quadratic response at step `n` is `⟨ψ_n,D†Dψ_n⟩`.
+[The integer model](../03_FORMALIZATION/D0/Core/FixedDetectorTimeLadder.lean) applies the same weights at every step.
+$$\psi_n=T^n\psi_0,\qquad R_n=\sum_i w_i\psi_n(i)^2.$$
+Equal evolved states give equal readings. A negative weight prevents a general interpretation as a squared norm.
 
 ### Cut-and-project quasicrystal operator origin
-Aperiodic geometry generated by $\varphi^{-2}$ irrational phase return:
-- **Lean Owner**: `D0.Physics.QuasicrystalPhenomenology` (`quasicrystal_phenomenology_operator_origin`, `D0PhiCutProject`, cut-and-project quasicrystal geometry).
-- **Certificate**: `04_CERTIFICATES/vp_quasicrystal_phenomenology_operator_origin.py` (`PASS_QUASICRYSTAL_PHENOMENOLOGY_OPERATOR_ORIGIN`).
-- **Guardrail**: Generational inflation, archive phason strain, chiral window offset, phason-flip drag, and fractional charge weights are read from a common cut-and-project vacuum support.
+The irrational rotation supplies aperiodic geometry.
+[The finite applications](../03_FORMALIZATION/D0/Physics/QuasicrystalPhenomenology.lean) specify separate windows, flips and sector weights
+(`vp_quasicrystal_phenomenology_operator_origin.py`). For instance, `NonzeroAcceleration` already
+supplies a flip time. The positive count after it does not derive a flip from measured acceleration.
 
 ## 01.24 Mobius-Witness topological halting
 

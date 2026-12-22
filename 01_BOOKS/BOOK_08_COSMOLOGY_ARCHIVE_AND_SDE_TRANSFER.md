@@ -299,14 +299,14 @@ On a connected finite cycle $\ker L$ consists of constants. The equation $Lu=f$ 
 
 | Result | Hypotheses and conclusion |
 |---|---|
-| [Homogeneous fixed point](../03_FORMALIZATION/D0/Cosmology/EntropyArchiveFlow.lean) | A map on a finite nonempty set preserving homogeneity and total mass fixes every homogeneous state. |
+| [Homogeneous fixed point](../03_FORMALIZATION/D0/Cosmology/ArchiveHomogeneousState.lean) | A map preserving mass and homogeneity on a finite nonempty carrier fixes every homogeneous input. It need not homogenize other inputs. |
 | [Zero-mean mode](../03_FORMALIZATION/D0/Cosmology/ZeroMeanModes.lean) | A nonzero real vector with zero sum has a negative component. Its time dependence is unspecified. |
 | [Transient acceleration](../03_FORMALIZATION/D0/Cosmology/TransientAcceleration.lean) | For $c>0$, $v<0$, $\lambda>1$ and three positive denominators, the second difference of $1/(c+v\lambda^j)$ at $j=-1,0,1$ is positive. |
-| [Softmax flow](../03_FORMALIZATION/D0/Cosmology/ConcreteEntropyArchiveFlow.lean) | For positive density, the normalized weights $\rho_i\exp[\eta(G(\rho-\bar\rho))_i]$ preserve total mass after rescaling. A homogeneous fixed point uses $G(0)=0$. |
-| [Density floor](../03_FORMALIZATION/D0/Cosmology/FloorMassProjection.lean) | For mass at least $N\rho_{\min}$ a feasible vector exists. Classical choice selects one. The declaration proves feasibility and mass, without a nearest-point or uniqueness theorem. |
+| [Normalized update](../03_FORMALIZATION/D0/Cosmology/ConcreteEntropyArchiveFlow.lean) | For fixed $\rho_i>0$, normalize $\rho_i e^{s_i}$ back to total mass, with $s_i=\eta G(\rho-\bar\rho)_i$. Two outputs coincide iff their scores differ by one common constant. Keeping $Z=\sum_i \rho_i e^{s_i}$ too fixes every score. A homogeneous input is fixed if $G(0)=0$. |
+| [Nearest density](../03_FORMALIZATION/D0/Cosmology/FloorMassProjection.lean) | On $N>0$ sites the [mass equation](../03_FORMALIZATION/D0/Probability/ArchiveFloorWaterFilling.lean) $\sum_i\max(\rho_i-\nu,b)=M$ has a solution iff $M\ge Nb$. The vector is the unique least-squares projection, including at $M=Nb$ where the shift can vary. Every feasible input is fixed. |
 | [Spectral moments](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean) | For positive $\rho$ the first trace is $\sum_i L_{ii}/\rho_i$. For symmetric $L$ the second splits into a diagonal term and twice an off-diagonal action proxy. With a positive floor and entries bounded by $B$ in magnitude the $k$th trace is bounded in magnitude by $N^{k+1}(B/\rho_{\min})^k$ for $k\ge3$. |
 
-These are separate propositions. Neither the geometric time profile nor a uniform estimate as $N$ grows follows from the existence of a negative component.
+The update and the projection have different inputs. The former assumes an exponential law. The latter assumes squared distance. Neither supplies a geometric time profile or a uniform limit as $N$ grows.
 
 ## 08.38 What the executable examples test
 
