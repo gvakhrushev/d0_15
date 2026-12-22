@@ -1,4 +1,4 @@
-"""Finite checks for §§29–75, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–76, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2467,7 +2467,7 @@ def next_zero(traces, offsets, add, mul, scale, zero, one, p):
     for _ in range(12):
         powers.append(mul(a, powers[-1]))
     return_paths(traces, add, mul, scale, zero, one, p)
-    local_fractions(traces, add, mul, one, p)
+    local_fractions(traces, add, mul, scale, one, p)
     def active(x, y, r):
         # First cut: f=0 is physical bit 1. Raw ratio p^r, clear denominators.
         u = powers[x+2*max(0, -r)]
@@ -2571,7 +2571,7 @@ def source_increments(owner, coef, ring):
         owner["literal_clock"](coef)
     finally:
         sys.setprofile(previous)
-    assert len(layers) == 72
+    alternating_price(layers, coef)
     add, mul, scale, zero, one, _, p = ring
     for trial in (layers[:36], layers[36:]):
         assert sum(len(t) for t in trial) == 3072
@@ -2634,11 +2634,11 @@ def return_paths(traces, add, mul, scale, zero, one, p):
             assert defect == 0
 
 
-def local_fractions(traces, add, mul, one, p):
+def local_fractions(traces, add, mul, scale, one, p):
     powers = [one]
     for _ in range(5):
         powers.append(mul(powers[-1], p))
-
+    shifted_clock(traces, add, mul, scale, one, p)
     def balanced(w):
         a, b, c, d = w
         return mul(p, add(a, b)) == add(c, d) and mul(p, add(a, c)) == add(b, d)
@@ -2679,6 +2679,129 @@ def local_fractions(traces, add, mul, one, p):
             paths = [first[i, m][0]+second[m, n][0]
                      for m, n in ((j, h), (j ^ 16, h), (j, h ^ 16), (j ^ 16, h ^ 16))]
             assert [x-paths[0] for x in paths] == [0, 2, 1, 1]
+
+
+def shifted_clock(traces, add, mul, scale, one, p):
+    # A charge on the medium alone. G occupies that same site at every tick.
+    length = len(traces)
+    bills = [0, 0]
+    counts = [0, 0]
+    cols = 32*length
+    total = [scale(0, one)]*2
+    powers = [add(one, p), one]
+    for _ in range(6):
+        powers.append(mul(p, powers[-1]))
+    assert length % 2 == 0
+    for t, layer in enumerate(traces):
+        m = (-1)**t
+        masses = [scale(0, one)]*32
+        degree = Counter()
+        for (i, j), (k, c, x, y) in layer.items():
+            r = (i >> 4) ^ (t % 2)
+            h = 1+((i ^ j) >> 4)
+            s = (r+h) % 2
+            n = (h+s-r)//2
+            H = 1+r+m
+            assert n >= 0 and r+2*n == h+s and H >= 0 and n+H >= 1
+            assert 2*(n+H)-(1+r)-(1+s) == h+2*m
+            assert c+m >= 1 and 2*(c+m)-x-y == k+2*m
+            masses[i] = add(masses[i], powers[k+2*m+1])
+            degree[i] += 1
+            bills[0] += c
+            bills[1] += c+m
+        assert all(degree[i] in (2, 4) for i in range(32))
+        assert all(v == (powers[3] if m > 0 else add(scale(2, one), p)) for v in masses)
+        counts[t % 2] += len(layer)
+        total[t % 2] = add(total[t % 2], *masses)
+        # All paths, including the pair across the seam.
+        assert m + (-1)**((t+1) % length) == 0
+    assert add(*total) == scale(3*cols//2, one)
+    assert total[0] == mul(powers[5], total[1]) and total[0] != total[1]
+    if length == 36:
+        assert bills == [11136, 11136] and counts == [1536, 1536]
+    else:
+        assert length == 76 and bills == [25536, 25664] and counts == [3520, 3392]
+    # The old command can have exactly the same local table at opposite parities.
+    assert traces[2] == traces[3]
+
+
+def alternating_price(layers, original):
+    # Diagonalize the shift by two stages. Compare full traces by winding
+    # number so the tiny difference of two jobs is never formed as A - A.
+    import math
+    import numpy as np
+    p = (math.sqrt(5.)-1)/2
+    beta, z, L = 2*p*p, 2.**-20, 36
+    assert len(layers) == 2*L
+    size = 32
+    columns = []
+    for trial in (layers[:L], layers[L:]):
+        Y = np.eye(size)
+        for layer in trial:
+            U = np.zeros_like(Y)
+            mask = 31 if len(layer) == 128 else 16
+            for (i, j), (k, c, x, y) in layer.items():
+                sign = (-1)**bin(i & (i ^ j) & mask).count("1")
+                U[j, i] = sign*p**((2*c-x-y)/2)
+            Y = np.einsum("ij,jk->ik", U, Y)
+        np.testing.assert_allclose(np.einsum("ki,kj->ij", Y, Y), np.eye(size), atol=1.e-13, rtol=0)
+        columns.append(Y)
+
+    def spectrum(shift):
+        # Coefficients of f(2+shift-r), with the full 33 spatial modes.
+        m = np.array([9., 11., 13.])
+        c = 1/(35-m)
+        x = np.sqrt(m*c)
+        B = np.outer(x, x)-np.diag(x*x)
+        N = 72
+        val = np.zeros((N+1, 3, 3))
+        val[0] = np.eye(3)
+        total = val.copy()
+        for j in range(1, 2*N+1):
+            nxt = np.einsum("ij,bjk->bik", B-shift*np.diag(c), val)
+            nxt[1:] += c[None, :, None]*val[:-1]
+            val = (beta/j)*nxt
+            total += val
+        coeff = math.exp(-beta)*np.trace(total, axis1=1, axis2=2)
+        rest = (m-1)*np.exp(-beta*(1+shift*c))
+        for n in range(N+1):
+            coeff[n] += rest.sum()
+            rest *= beta*c/(n+1)
+        assert min(coeff) > 0
+        # (d + z + z^-1)^n. Average the two eigenvalues of each cell.
+        d = 2 if shift == 0 else 17/4
+        v = np.zeros(N+1)
+        v[N//2] = 1
+        out = np.zeros_like(v)
+        for q in coeff[::2]:
+            out += q*v
+            v = d*v+np.roll(v, 1)+np.roll(v, -1)
+        return out[N//2:]
+
+    base, alt = spectrum(0), spectrum(0.5)
+    np.testing.assert_allclose(base[:19], original[:37:2], atol=0, rtol=5.e-13)
+    def values(coeff, change):
+        b = z*p*p
+        if change:
+            fb = -16*L/2*math.log1p(-3*b+b*b)
+        else:
+            fb = -16*L*math.log1p(-b)
+        Z = (359+2*coeff[0])*L*size
+        diff = 0.
+        for n in (1, 2):
+            x, y = [(np.trace(M) if n == 1 else np.einsum('ij,ji', M, M)) for M in columns]
+            v = 4*L*coeff[n*L//2]
+            diff += v*(y-x)
+            Z += v*x
+        return math.log(Z)/beta, fb, math.log1p(diff/Z)/beta
+    h, j, v = values(base, False)
+    H, J, V = values(alt, True)
+    assert 0.00155 < h-H < 0.00156 and -0.000105 < j-J < -0.000104
+    assert 0.00145 < h-H+j-J < 0.00146
+    assert 7.615e-97 < v < 7.616e-97 and 7.493e-97 < V < 7.494e-97
+    assert 0.98404 < V/v < 0.98406
+    print("36 clock, standard minus alternating, heat and feedback:", h-H, j-J)
+    print("Two settings, original vs alternating:", v, V, V/v)
 
 
 if __name__ == "__main__":
@@ -2731,6 +2854,7 @@ if __name__ == "__main__":
     print("Joined Cost-Info before normalization: independent increments on the active return")
     print("Two medium inputs: only defect 0 pairs with its opposite, one active input hides a changed ratio")
     print("Single-site fractions: two old marginals fix the four gains, identical paths can hide a changed cut")
+    print("Command scale: alternating bills keep all pairs, old phase odds change by p^4, total mass rises by half")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
 /-!
-A boundary for the second line, §§60–75. This file uses the existing verification
+A boundary for the second line, §§60–76. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -585,6 +585,51 @@ theorem least_return {p x y z : ℝ} (hp : 0 < p) (gold : p+p^2 = 1)
     (sub_eq_zero.mp ((mul_eq_zero.mp s).resolve_left ne)).symm,
     (sub_eq_zero.mp ((mul_eq_zero.mp t).resolve_left ne)).symm⟩
 
+/-- d is half the out-degree. The gap is at least one tenth of a
+unit per displaced integer, even if successive bills compensate. -/
+theorem charge_gap {p d : ℝ} (hp : 0 < p) (gold : p+p^2 = 1)
+    (hd : 1 ≤ d) (hd' : d ≤ 2) (m : ℤ) :
+    |(m : ℝ)| / 10 ≤ (p^2)^m - 1 + (3/8 : ℝ) * (2*d*m) := by
+  have lo : 3/5 < p := by nlinarith
+  have hi : p < 13/20 := by nlinarith
+  rcases le_or_gt 0 m with h | h
+  · lift m to ℕ using h
+    rw [zpow_natCast, Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg _)]
+    have t := one_add_mul_le_pow (show -2 ≤ -p by linarith) m
+    rw [show 1 + -p = p^2 by linarith] at t
+    have u : 0 ≤ (m : ℝ) := by positivity
+    nlinarith [mul_le_mul_of_nonneg_right hd u, mul_le_mul_of_nonneg_right hi.le u]
+  · obtain ⟨n, hn⟩ : ∃ n : ℕ, m = -(n : ℤ) := ⟨(-m).toNat, by omega⟩
+    subst m
+    rw [zpow_neg, zpow_natCast, ← inv_pow, Int.cast_neg, Int.cast_natCast,
+        abs_neg, abs_of_nonneg (Nat.cast_nonneg _)]
+    have inv : (p^2)⁻¹ = 1 + (1+p) := by
+      apply inv_eq_of_mul_eq_one_right
+      nlinarith [congrArg (fun x : ℝ => x*p) gold]
+    rw [inv]
+    have t := one_add_mul_le_pow (show -2 ≤ 1+p by linarith) n
+    have u : 0 ≤ (n : ℝ) := by positivity
+    nlinarith [mul_le_mul_of_nonneg_right hd' u, mul_le_mul_of_nonneg_right lo.le u]
+
+/-- A single raw mass bound with one gross invoice suffices. No common
+scale across inputs, stage radius or individual contraction is assumed. -/
+theorem one_total {ι : Type} [Fintype ι] {p : ℝ} (hp : 0 < p) (gold : p+p^2 = 1)
+    (d : ι → ℝ) (m : ι → ℤ) (arrows : ∀ i, 1 ≤ d i ∧ d i ≤ 2)
+    (gross : ∑ i, 2*d i*(m i : ℝ) ≤ 0)
+    (mass : ∑ i, ((p^2)^(m i) - 1) ≤ 0) :
+    ∀ i, m i = 0 := by
+  have h := Finset.sum_le_sum (s := Finset.univ) fun i _ =>
+    charge_gap hp gold (arrows i).1 (arrows i).2 (m i)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum] at h
+  have pos (i : ι) (_ : i ∈ Finset.univ) : 0 ≤ |(m i : ℝ)| / 10 := by positivity
+  have van : ∑ i, |(m i : ℝ)| / 10 = 0 :=
+    le_antisymm (by linarith) (Finset.sum_nonneg pos)
+  intro i
+  have s := (Finset.sum_eq_zero_iff_of_nonneg pos).mp van i (Finset.mem_univ i)
+  simpa using s
+
+#print axioms charge_gap
+#print axioms one_total
 #print axioms two_marginals
 #print axioms same_second_charge
 #print axioms least_return
