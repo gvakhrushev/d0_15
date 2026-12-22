@@ -75,8 +75,14 @@ Receipt order: turn, ticks, active starts, min late mass, last and ordinal confl
 One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 9 15 2.6180339887 2.6180339887
 full chronological projection and double-swap defect 460572 0.6180339887498948 0.6180339887498948
 Persistent report: l, sizes with one stamp per release, price differences 2 2062 526109 0.0 0.0
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 26 41242 0.1458980338 0.4350326245 0.4370160244
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 13 26 2.6180339887 2.6180339887
+Scheduled ticket: order, b, g, early names, late names, old, paid with excess 0 13 26 2 4095 0.61922023004 0.99999406907
 Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 28 49436 0.1458980338 0.4350326245 0.4370160244
 One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 13 28 2.6180339887 2.6180339887
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 26 41242 0.1458980338 0.4350326245 0.4370160244
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 13 26 2.6180339887 2.6180339887
+Scheduled ticket: order, b, g, early names, late names, old, paid with excess 1 13 26 2 4095 0.61922023004 0.99999406907
 Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 28 49436 0.1458980338 0.4350326245 0.4370160244
 One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 13 28 2.6180339887 2.6180339887
 Whole packet: open l=3 before and after the two commands, both changes 61465 69659 0.0001258850698 0.0001258850698
