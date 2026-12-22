@@ -332,6 +332,72 @@ theorem return_kernel {P Q : Type*} [NormedAddCommGroup P] [NormedAddCommGroup Q
   apply norm_eq_zero.mp
   nlinarith
 
+/-- A full current memory and an exact old-name recovery leave no
+room for a random change of the delivered permutation. The relation
+can include any stochastic branches of nonzero weight. -/
+theorem occupied_return {X : Type*} [Finite X] (path : X → X → Prop)
+    (total : ∀ x, ∃ y, path x y)
+    (old : ∀ x x' y, path x y → path x' y → x = x') :
+    ∃ f : X → X, Function.Bijective f ∧ ∀ x y, path x y ↔ f x = y := by
+  choose f hf using total
+  have hinj : Function.Injective f := by
+    intro x z eq
+    apply old x z (f z) _ (hf z)
+    rw [← eq]
+    exact hf x
+  have onto := Finite.surjective_of_injective hinj
+  refine ⟨f, ⟨hinj, onto⟩, fun x y ↦ ⟨fun h ↦ ?_, fun eq ↦ eq ▸ hf x⟩⟩
+  obtain ⟨z, rfl⟩ := onto y
+  exact congrArg f (old x z (f z) h (hf z))
+
+/-- Compare a proposed setting on one slice, with one distinguishing
+input at a private slot of each uncertain bit. -/
+theorem single_challenge {I X : Type*} (gate : I → Bool → X → X)
+    (bit : ∀ i, ∃ x, gate i false x ≠ gate i true x) :
+    ∃ x : I → X, ∀ a b : I → Bool,
+      (∀ i, gate i (a i) (x i) = gate i (b i) (x i)) ↔ a = b := by
+  choose x hx using bit
+  refine ⟨x, fun a b ↦ ⟨fun h ↦ ?_, by rintro rfl i; rfl⟩⟩
+  funext i
+  specialize h i
+  cases e : a i <;> cases d : b i <;> rw [e,d] at h
+  · exact (hx i h).elim
+  · exact (hx i h.symm).elim
+
+/-- r is the price diameter after division by the actual gain. A set
+of signed comparisons, each with an accessible witness, separates
+the first variations. The converse uses a bound on *all* completions. -/
+theorem old_precision_iff {I : Type*} (h r : ℕ → ℝ) (E : I → ℝ)
+    (pos : ∀ n, 0 < h n) (small : Tendsto h atTop (𝓝 0))
+    (hit : ∀ i, ∃ p : ℕ → ℝ, Tendsto p atTop (𝓝 (E i)) ∧
+      ∀ᶠ n in atTop, |p n| * h n ^ 6 ≤ r n)
+    (quiet : (∀ i, E i = 0) → ∃ C : ℝ, ∀ᶠ n in atTop, r n ≤ C * h n ^ 10) :
+    (∀ᶠ n in atTop, r n ≤ h n ^ 7) ↔ ∀ i, E i = 0 := by
+  constructor
+  · intro almost i
+    obtain ⟨p, hp, bound⟩ := hit i
+    apply abs_nonpos_iff.mp
+    apply le_of_tendsto_of_tendsto hp.abs small
+    filter_upwards [almost,bound] with n a b
+    have t := pos n
+    apply le_of_mul_le_mul_right _ (pow_pos t 6)
+    rw [← pow_succ']
+    exact b.trans a
+  · intro zero
+    obtain ⟨C,bound⟩ := quiet zero
+    have lim : Tendsto (fun n ↦ C * h n ^ 3) atTop (𝓝 0) := by
+      simpa using (small.pow 3).const_mul C
+    filter_upwards [bound,lim.eventually (gt_mem_nhds (show (0:ℝ) < 1 by norm_num))] with n b a
+    have t := pos n
+    apply b.trans
+    calc
+      _ = C * h n ^ 3 * h n ^ 7 := by ring
+      _ ≤ 1 * h n ^ 7 := mul_le_mul_of_nonneg_right (le_of_lt a) (by positivity)
+      _ = h n ^ 7 := one_mul _
+
+#print axioms occupied_return
+#print axioms single_challenge
+#print axioms old_precision_iff
 #print axioms archive_gram
 #print axioms test_overlap
 #print axioms return_kernel

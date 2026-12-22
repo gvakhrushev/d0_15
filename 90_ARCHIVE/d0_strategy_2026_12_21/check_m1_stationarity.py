@@ -713,6 +713,15 @@ def past_registers():
         for j in range(i+1,4):
             assert sp.expand(read(2,[i,j])-read(2,[i])-read(2,[j])+read(2)-h*h*W[i,j])==0
 
+    # The omitted entries are already observable on exactly these same
+    # old positions when the inputs to the sums are not withheld.
+    hidden = read(0)-2*read(1)+read(2)
+    assert sp.expand(hidden-h*h*W[0,0])==0
+    entirely_earlier = (read(1)-2*read(2)+(read(3,[1])+read(3,[-1]))/2
+                        -(read(2,[1])+read(2,[-1])-2*read(2))/2)
+    assert sp.expand(entirely_earlier-h*h*W[0,0])==0
+    print("Unmasked inputs to the same stencil recover the omitted 00 term in the strict past.")
+
     # The two signs may depend on private positions. No operation
     # after receipt is required to be a polynomial in the initial data.
     x,y,p,q = sp.symbols("X Y P Q")
@@ -725,7 +734,7 @@ def past_registers():
                      (tab[0]-tab[1]+tab[2]-tab[3])*y/4)==0
     mixed = (tab[0]-tab[1]-tab[2]+tab[3])*x*y/4
     assert sp.expand(d.nth(2)-d.nth(1).subs({x:p,y:q})-mixed)==0
-    print("Past stencil: all first and non-normal-normal second terms. Arbitrary pair readout verified.")
+    print("Masked stencil: all first and non-normal-normal second terms. Arbitrary pair readout verified.")
 
 
 def before_reply(c, markers):
@@ -995,7 +1004,7 @@ def archive_overlap(c, markers):
         assert np.max(np.abs(matrix), initial=0.) < 1.e-10
 
     print("Return: Q, sum adjacent overlaps, rank delayed, full delay trace")
-    dets, scores = [], []
+    dets, scores, first = [], [], []
     for turn in (0, 1):
         a = c.complete_birth([np.arange(4), np.array([0,1+turn,2-turn,3])], turn)
         U = sparse.hstack([a["S"], a["R"] @ a["g"]], format="csr")
@@ -1004,6 +1013,19 @@ def archive_overlap(c, markers):
         A, B, C, D = [U[x,:][:,y] for x,y in ((p,p),(p,q),(q,p),(q,q))]
         # Root, eight births, five working stages, all retaining the A line.
         sizes = [1+2**j for j in range(9)]+[257]*5
+        # Pull back the first sharp right to a common answer, including
+        # every erroneous input. Also keep the preimage of a common name.
+        head = sum(sizes[:-5])
+        w = sizes[-1]
+        S0 = U[head+w:head+2*w,head:head+w].toarray()
+        P0 = a["P"].diagonal()[head+w:head+2*w]
+        picked, = np.nonzero(P0)
+        assert len(picked)==17 and picked[0]==0
+        small(S0.T.dot(S0)-np.eye(w))
+        pre = np.argmax(abs(S0[picked]),axis=1)[1:]-1
+        assert np.array_equal(pre%16,np.arange(16))
+        assert sorted(pre//16)==list(range(16))
+        first.append(pre)
         times = np.repeat(np.arange(len(sizes)), sizes)[q]
         i,j = D.nonzero()
         assert np.all(times[i]-times[j] == 1)
@@ -1046,6 +1068,21 @@ def archive_overlap(c, markers):
         print(len(q), "%.9f" % overlap, rank, "%.9f" % np.trace(gram))
     assert scores[1][0]-scores[0][0] == 4
     small(np.array([dets[1]-dets[0], scores[1][1]-scores[0][1]+4]))
+    f0,f1 = first
+    loss = int((f0!=f1).sum())
+    assert loss==8 and len(set(f0)|set(f1))==16+loss
+    k0,k1 = (np.sum(f//16==np.arange(16)) for f in first)
+    assert k0-k1==2 and abs(k0-k1)<=loss
+    assert scores[1][0]-scores[0][0]==2*(k0-k1)
+    print("First deadline, B: 16 places, 24 old preimages across the two orders.")
+
+    # XOR a monomial of r inputs into an occupied bit, using the dirty
+    # auxiliary bit twice. Sum the worst-case length of the ANF.
+    length = [1,1,1]
+    for r in range(3,65):
+        length.append(2*length[-1]+2)
+        assert sum(math.comb(r,i)*length[i] for i in range(r+1)) <= 3**r
+    assert 2*c.p**3 < .5
 
     def inner(f, name):
         obj, = (g for g in f.co_consts if isinstance(g, types.CodeType) and g.co_name == name)
@@ -1100,6 +1137,65 @@ def archive_overlap(c, markers):
         print("%2d   0             %d" % (n,ratio))
 
 
+def price_from_prefix(c, markers):
+    """Normalized Sk35 on all marked bases in a periodic unit box.
+    The smooth and old data specify no finite Euler equations."""
+    from fractions import Fraction as Q
+
+    count = count_at_base(c, markers)
+    print("1/H n       H^5 link     H^6 node      H^10 flat     H^11 exact nodes")
+    for m,n in ((2,8),(4,64),(4,128),(4,256)):
+        size = n//m
+        den = 32*n*n*(2*n**12)**4
+        H = Q(1,m)
+        # Old raw K=H*omega has 1/4 of a sign's slack even when the two
+        # continuations have opposite angular changes.
+        delta = H**5/4
+        assert m**6*H*delta == Q(1,4)
+        assert n**6*delta/n == int(n**6*delta/n)
+
+        def price(omega=0, dual=True, y=0, pulse=0, wave=False):
+            def layer(j):
+                def sample(points):
+                    x = np.zeros((len(points),74))
+                    for row,pt in zip(x,points):
+                        i = (2*j+round(2*n*pt[0]))%(2*size)
+                        phase = math.pi*i/size
+                        row[:16] = np.eye(4).ravel()
+                        for a0 in range(2 if dual else 1):
+                            for k in range(3):
+                                row[22+24*a0+7*k] = float(omega)
+                        row[66] = y+float(H**6)*pulse*(1-math.cos(phase))
+                        phi = float(H**6)*math.sin(phase)/(2*math.pi) if wave else 0.
+                        row[64] = c.a*math.tanh(phi/4)
+                        if i==0:
+                            assert row[66]==y and row[64]==0
+                    return x
+                return count(n,sample)
+
+            if pulse or wave:
+                raw = sum(layer(j) for j in range(size))*m*n**3
+            else:
+                raw = layer(0)*n**4
+            return Q(-raw,den)
+
+        c0 = Q(1,4)
+        linear = (price(c0+delta)-price(c0-delta))/(2*delta)
+        angular = (price(delta)+price(-delta)-2*price())/(2*delta**2)
+        base = price(-c0,False,-1)
+        node = (price(-c0,False,-1,.5)-base)/H**6
+        assert price(pulse=-4) == price(wave=True) == price() == 0
+        cross = price(pulse=-4,wave=True)/H**11
+        print("%2d %3d % .10f % .10f  % .10f  % .10f" %
+              (m,n,linear,node,angular,cross),flush=True)
+        assert abs(linear-Q(3,2)) < Q(3,n*n)
+        assert abs(angular-3) < Q(3,n*n)
+        assert abs(node-Q(3,32)) < Q(2,n*n)
+        sinc = math.sin(2*math.pi/size)/(2*math.pi/size)
+        assert abs(float(cross)-1.5*sinc)<8./m**6
+        assert abs(float(cross)-1.5)<11./size**2+8./m**6
+
+
 if __name__ == "__main__":
     geometry()
     symbols()
@@ -1112,6 +1208,7 @@ if __name__ == "__main__":
         owner = read_owner(Path(tmp))
         markers = owner.literal_retention()
         archive_overlap(owner, markers)
+        price_from_prefix(owner, markers)
         mixed_symbol(owner)
         prices(owner, markers)
         slab_clock(owner, markers)
