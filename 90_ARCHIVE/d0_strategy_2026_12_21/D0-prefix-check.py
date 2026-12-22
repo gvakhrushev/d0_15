@@ -1,4 +1,4 @@
-"""Finite checks for §§29–73, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–74, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2467,7 +2467,7 @@ def next_zero(traces, offsets, add, mul, scale, zero, one, p):
     powers = [one]
     for _ in range(12):
         powers.append(mul(a, powers[-1]))
-
+    return_paths(traces, add, mul, scale, zero, one, p)
     def active(x, y, r):
         # First cut: f=0 is physical bit 1. Raw ratio p^r, clear denominators.
         u = powers[x+2*max(0, -r)]
@@ -2581,6 +2581,59 @@ def source_increments(owner, coef, ring):
     print("Both #334 clocks: first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
 
 
+def return_paths(traces, add, mul, scale, zero, one, p):
+    # Physical medium bits are 0,1. Intermediate f in §73 is their complement.
+    first, second = traces[:2]
+    a = (0, 1, 0, 0)
+    power = [one]
+    for _ in range(14):
+        power.append(mul(a, power[-1]))
+    assert power[2] == p and add(power[12], scale(4, power[6])) == one
+    choices = {(2, 3, 3), (2, 2, 5), (3, 2, 2), (3, 1, 4), (5, 0, 6)}
+    for u, v, w in choices:
+        assert scale(2, p) == add(scale(2, power[2*u]), power[2*v], power[2*w])
+    assert [(x, y) for x, y in product(choices, repeat=2)
+            if sum(u+4-v-w for u, v, w in (x, y)) == 0] == [((2, 3, 3),)*2]
+
+    def paths(i, mid, out, change):
+        # Sum only AFTER the two invoices have been joined through j.
+        signs, terms, exps = [], [], []
+        for j in (mid, mid+16):
+            k, c, left, cut = first[i, j]
+            l, b, same, right = second[j, out]
+            fee = 1+(j >> 4) if change and out < 16 and not mid & 8 else 0
+            h = 2*(c+b+fee-left-cut-right)+left+right
+            assert cut == same and h == k+l+2*fee and c > 0 and b+fee > 0
+            sign = (-1)**(bin(i & (i ^ j)).count("1")+int(bool(j & 16) and out < 16))
+            signs.append(sign)
+            terms.append(scale(sign, power[h]))
+            exps.append(h)
+        assert (signs[0] == signs[1]) == bool((i ^ out) & 16)
+        return add(*terms), exps
+
+    for work in range(16):
+        for mid in (work, work ^ 8):
+            defect = 0
+            for start in (0, 16):
+                i, out = work+start, (mid ^ 8)+start
+                diag, d = paths(i, mid, out, False)
+                cross, c = paths(i, mid, out ^ 16, False)
+                base = d[start >> 4]
+                u, v, w = sum(d)-2*base+2, min(c)-base+5, max(c)-base+5
+                assert (u, v, w) == (4, 6, 6)  # twice the exponents
+                defect += sum(d)-sum(c)
+                mass = add(mul(diag, diag), mul(cross, cross))
+                assert mass != zero and mul(diag, diag) == mul(power[12], mass)
+                alt, e = paths(i, mid, out, True)
+                other, _ = paths(i, mid, out ^ 16, True)
+                assert alt == diag
+                if start == 0:
+                    assert other == cross and e[1]-e[0] == (2 if mid & 8 else 4)
+                else:
+                    assert scale(1 if mid & 8 else 2, other) == cross
+            assert defect == 0
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -2629,6 +2682,7 @@ if __name__ == "__main__":
     print("M1: equal local inventories can cost 7 or 8; statistical independence fixes one coupling only")
     print("Next medium zero: raw null ratios (1,p) or (1,1), original preparation gives p^6 for both")
     print("Joined Cost-Info before normalization: independent increments on the active return")
+    print("Two medium inputs: only defect 0 pairs with its opposite, one active input hides a changed ratio")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

@@ -1,7 +1,7 @@
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
 /-!
-A boundary for the second line, §§60–73. This file uses the existing verification
+A boundary for the second line, §§60–74. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -440,6 +440,92 @@ theorem glued_increments (a j b : Bool → Bool → ℤ) (i : ℤ) (out : Bool �
   dsimp at h ⊢
   linarith
 
+/-- The two outgoing fractions leave exactly five possible exponent triples.
+No search cutoff, no absolute column norm. -/
+private theorem one_column (f : ℤ → ℝ) (lt : StrictAnti f) (pos : ∀ i, 0 < f i)
+    (step : ∀ i, f i = f (i+1) + f (i+2))
+    (u v w : ℤ) (hu : 2 ≤ u) (hv : v ≤ w)
+    (e : 2*f 1 = 2*f u + f v + f w) :
+    (u = 2 ∧ v = 3 ∧ w = 3) ∨ (u = 2 ∧ v = 2 ∧ w = 5) ∨
+    (u = 3 ∧ v = 2 ∧ w = 2) ∨ (u = 3 ∧ v = 1 ∧ w = 4) ∨
+    (u = 5 ∧ v = 0 ∧ w = 6) := by
+  have h0 := pos w
+  have h5 := pos u
+  have h1 := lt.antitone hv
+  have h2 := lt.antitone hu
+  have h3 := lt (show (6 : ℤ) < 7 by decide)
+  have h4 := pos 7
+  have s0 := step (-1)
+  have s1 := step 0
+  have s2 := step 1
+  have s3 := step 2
+  have s4 := step 3
+  have s5 := step 4
+  have s6 := step 5
+  norm_num only at s0 s1 s2 s3 s4 s5 s6
+  have low : 0 ≤ v := by
+    by_contra! h
+    linarith [lt.antitone (show v ≤ -1 by omega)]
+  have high : v ≤ 3 := by
+    by_contra! h
+    linarith [lt.antitone (show 4 ≤ v by omega)]
+  interval_cases v
+  · have lo : 5 ≤ u := by
+      by_contra! h
+      linarith [lt.antitone (show u ≤ 4 by omega)]
+    by_cases a : u = 5
+    · have b : w = 6 := lt.injective (by rw [a] at e; linarith)
+      omega
+    have b : 3 < w := lt.lt_iff_gt.mp (by linarith)
+    by_cases c : u = 6
+    · have d : 4 < w := lt.lt_iff_gt.mp (by rw [c] at e; linarith)
+      have g : w < 5 := lt.lt_iff_gt.mp (by rw [c] at e; linarith)
+      omega
+    have d : w < 4 := lt.lt_iff_gt.mp (by linarith [lt.antitone (show 7 ≤ u by omega)])
+    omega
+  · have b : 1 < w := lt.lt_iff_gt.mp (by linarith)
+    have a : 3 ≤ u := by
+      by_contra! h
+      linarith [lt.antitone (show u ≤ 2 by omega)]
+    have c : u ≤ 4 := by
+      by_contra! h
+      linarith [lt.antitone (show 5 ≤ u by omega), lt.antitone (show 2 ≤ w by omega)]
+    interval_cases u
+    · have d : w = 4 := lt.injective (by linarith)
+      omega
+    have d : 2 < w := lt.lt_iff_gt.mp (by linarith)
+    have g : w < 3 := lt.lt_iff_gt.mp (by linarith)
+    omega
+  · have a : u ≤ 3 := by
+      by_contra! h
+      linarith [lt.antitone (show 4 ≤ u by omega)]
+    interval_cases u
+    · have d : w = 5 := lt.injective (by linarith)
+      omega
+    have d : w = 2 := lt.injective (by linarith)
+    omega
+  · have a : u = 2 := lt.injective (by linarith)
+    have b : w = 3 := lt.injective (by linarith)
+    omega
+
+/-- Each arrow is used once on either side of the product of path moduli.
+Hence the two exponent defects add to zero. -/
+theorem two_columns {p : ℝ} (hp : 0 < p) (gold : p + p^2 = 1)
+    (u v w r s t : ℤ) (hu : 2 ≤ u) (hv : v ≤ w) (hr : 2 ≤ r) (hs : s ≤ t)
+    (left : 2*p = 2*p^u + p^v + p^w) (right : 2*p = 2*p^r + p^s + p^t)
+    (edges : (u + 4 - v - w) + (r + 4 - s - t) = 0) :
+    u = 2 ∧ v = 3 ∧ w = 3 ∧ r = 2 ∧ s = 3 ∧ t = 3 := by
+  let f (i : ℤ) := p^i
+  have lt : StrictAnti f := zpow_right_strictAnti₀ hp (by nlinarith)
+  have step (i : ℤ) : f i = f (i+1) + f (i+2) := by
+    dsimp [f]
+    rw [zpow_add₀ hp.ne', zpow_add₀ hp.ne', ← mul_add, zpow_one, zpow_ofNat, gold, mul_one]
+  have pos (i : ℤ) : 0 < f i := zpow_pos hp i
+  have a := one_column f lt pos step u v w hu hv (by simpa [f] using left)
+  have b := one_column f lt pos step r s t hr hs (by simpa [f] using right)
+  omega
+
+#print axioms two_columns
 #print axioms glued_increments
 #print axioms cut_ratios
 #print axioms pairing_m1
