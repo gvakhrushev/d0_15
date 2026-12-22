@@ -63,6 +63,18 @@ two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
 Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
 Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
 Nested: first archive shift and same full price differences -7.4293612e-06 0.0001258850698 0.0001258850698
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 27 45339 0.1458980338 0.4350326245 0.4370160244
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 13 27 2.6180339887 2.6180339887
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 27 45339 0.1458980338 0.4350326245 0.4370160244
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 13 27 2.6180339887 2.6180339887
+Persistent report: l, sizes with one stamp per release, price differences 3 65562 0.0001258850698
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 15 1327 0.1458980338 0.4235369488 0.4370160244
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 9 15 2.6180339887 2.6180339887
+full chronological projection and double-swap defect 460572 0.6180339887498948 0.6180339887498948
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 15 1327 0.1458980338 0.4235369488 0.4370160244
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 9 15 2.6180339887 2.6180339887
+full chronological projection and double-swap defect 460572 0.6180339887498948 0.6180339887498948
+Persistent report: l, sizes with one stamp per release, price differences 2 2062 526109 0.0 0.0
 Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 28 49436 0.1458980338 0.4350326245 0.4370160244
 One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 13 28 2.6180339887 2.6180339887
 Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 28 49436 0.1458980338 0.4350326245 0.4370160244
@@ -77,6 +89,8 @@ One old origin: turn, full stages, unknown common odds, hidden exchange of two B
 Whole packet: open l=2 including continuation, both changes zero 2319 460829
 Late old bit: all tables and orders, readable on one, two, two plus old parity 512 4 8 32
 Two prior readings: complementary mass, dephased error, joint lower bound 0.222912360003 0.498447189992 0.013155617496
+One parent: basis and inverse test, universal floor, literal error, reset on one name 0.020251430827 0.360679774998 0.7639320225
+Stored polarity: chart pairs, settings per word, common b-mark and rejected z-mark 256 4096
 Late old bit: exact minima (pairs, chart pairs), raw letters, full lists [(0, 182), (4, 56), (8, 16), (12, 2)] 1024 1073741824
 Phase on held and moving pairs: copied and independent, full return tag, erased in XOR 0.052622469986 0.012422480061 0 [12, 12]
 Old equality: four modes, opening chosen after issue, sum error, two-copy disagreement 0.2360679775 0.472198577482 0.249223594996
@@ -251,3 +265,7 @@ Conditional implication only. GR_closed=false.
 'D0.FirstExposure.opened_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.opening_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.opening_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.parent_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.parent_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.output_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.output_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

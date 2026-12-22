@@ -675,4 +675,114 @@ theorem opening_count {X : Type*} [DecidableEq X] [Fintype X]
 
 end OlderReadings
 
+section BirthReturn
+open scoped InnerProductSpace
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- x is the returned raw control. y is the return from the two
+births. The accepted effect P checks the retained name together
+with the public answer. z is the component of y at the old port. -/
+theorem parent_overlap (P : H →ₗ[ℝ] H) (x y z : H)
+    (sym : ∀ a b, ⟪P a,b⟫_ℝ = ⟪a,P b⟫_ℝ) (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
+    ⟪x,y⟫_ℝ ≤ ‖P z‖ + ‖P (y-z)‖ + ‖x-P x‖ := by
+  have f := real_inner_le_norm (x-P x) y
+  rw [inner_sub_left,sym,hy,mul_one] at f
+  have g := real_inner_le_norm x (P y)
+  rw [hx,one_mul] at g
+  have t := norm_add_le (P z) (P (y-z))
+  have eq : z+(y-z) = y := by abel
+  rw [← map_add,eq] at t
+  linarith
+
+/-- Both controls have overlap t with the same two-birth output y.
+On its old-port component z the two joint tests can accept total
+power at most t^2, because their report sectors are disjoint.
+Allow arbitrary errors, including failure to restore a basis name. -/
+theorem parent_floor (P Q : H →ₗ[ℝ] H) (x w y z : H) (t : ℝ)
+    (p : ∀ a b, ⟪P a,b⟫_ℝ = ⟪a,P b⟫_ℝ) (q : ∀ a b, ⟪Q a,b⟫_ℝ = ⟪a,Q b⟫_ℝ)
+    (hx : ‖x‖ = 1) (hw : ‖w‖ = 1) (hy : ‖y‖ = 1)
+    (ht : 0 ≤ t) (a : ⟪x,y⟫_ℝ = t) (b : ⟪w,y⟫_ℝ = t)
+    (ports : ‖P z‖^2 + ‖Q z‖^2 ≤ t^2)
+    (rest : ‖P (y-z)‖^2 + ‖Q (y-z)‖^2 ≤ ‖y-z‖^2) :
+    (2-Real.sqrt 2)^2*t^2/4 ≤ ‖y-z‖^2 + ‖x-P x‖^2 + ‖w-Q w‖^2 := by
+  have p₀ := parent_overlap P x y z p hx hy
+  have p₁ := parent_overlap Q w y z q hw hy
+  rw [a] at p₀
+  rw [b] at p₁
+  have rt : (Real.sqrt 2)^2 = 2 := Real.sq_sqrt (by norm_num)
+  have s : ‖P z‖ + ‖Q z‖ ≤ Real.sqrt 2*t := by
+    have step : (‖P z‖ + ‖Q z‖)^2 ≤ (Real.sqrt 2*t)^2 := by
+      rw [mul_pow,rt]
+      nlinarith [sq_nonneg (‖P z‖ - ‖Q z‖)]
+    exact le_of_sq_le_sq step (by positivity)
+  let r := ‖P (y-z)‖
+  let u := ‖Q (y-z)‖
+  let v := ‖x-P x‖
+  let d := ‖w-Q w‖
+  have lo : 0 ≤ (2-Real.sqrt 2)*t := by
+    exact mul_nonneg (by nlinarith [Real.sqrt_nonneg 2]) ht
+  have gap : (2-Real.sqrt 2)*t ≤ r+u+v+d := by
+    unfold r u v d
+    linarith
+  have sq := pow_le_pow_left₀ lo gap 2
+  rw [mul_pow] at sq
+  have four : (r+u+v+d)^2 ≤ 4*(r^2+u^2+v^2+d^2) := by
+    linarith [sq_nonneg (r-u),sq_nonneg (v-d),sq_nonneg (r+u-v-d)]
+  change r^2+u^2 ≤ _ at rest
+  change _ ≤ ‖y-z‖^2+v^2+d^2
+  linarith
+
+#print axioms parent_overlap
+#print axioms parent_floor
+end BirthReturn
+
+
+section OneOutput
+
+/-- In each sector of the public record one of the two raw names
+would refute it. a is that coordinate, b the normalized remainder
+of the birth direction, d the power outside their plane. -/
+theorem output_sector (α β t c k a b d : ℝ)
+    (hb : 0 < β) (ha : k < α) (hk : k ≤ β)
+    (norm : t^2+c^2 = 1) (root : k*(α+β-k)=α*β*t^2)
+    (hd : 0 ≤ d) :
+    k*(a^2+b^2+d) ≤ α*a^2+β*((c*a-t*b)^2+d) := by
+  let m := α+β*c^2-k
+  have hm : 0 < m := by
+    unfold m
+    linarith [mul_nonneg hb.le (sq_nonneg c)]
+  have det : m*(β*t^2-k)=(β*c*t)^2 := by
+    unfold m
+    linear_combination -root - β*k*norm
+  have sq : m*(α*a^2+β*(c*a-t*b)^2-k*(a^2+b^2)) =
+      (m*a-β*c*t*b)^2 := by
+    unfold m at det ⊢
+    linear_combination b^2*det
+  have pos : 0 ≤ α*a^2+β*(c*a-t*b)^2-k*(a^2+b^2) := by
+    apply nonneg_of_mul_nonneg_right _ hm
+    rw [sq]
+    exact sq_nonneg _
+  linarith [mul_le_mul_of_nonneg_right hk hd]
+
+/-- Sum over every hidden coordinate and every already delivered
+answer, allowing arbitrary purifications. No comparison of the
+operation on different input preparations is needed. -/
+theorem output_floor {ι : Type*} [Fintype ι] (α β t c k f e : ℝ)
+    (hb : 0 < β) (ha : k < α) (hk : k ≤ β)
+    (norm : t^2+c^2 = 1) (root : k*(α+β-k)=α*β*t^2)
+    (a b d : ι → ℝ) (hd : ∀ i, 0 ≤ d i)
+    (mass : ∑ i, (a i^2+b i^2+d i) = 1)
+    (raw : ∑ i, a i^2 ≤ f) (back : ∑ i, ((c*a i-t*b i)^2+d i) ≤ e)
+    (hp : 0 < α) : k ≤ α*f+β*e := by
+  have total := Finset.sum_le_sum (s := Finset.univ)
+    (fun i _ => output_sector α β t c k (a i) (b i) (d i) hb ha hk norm root (hd i))
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+    ← Finset.mul_sum, mass, mul_one] at total
+  exact total.trans (add_le_add (mul_le_mul_of_nonneg_left raw hp.le)
+    (mul_le_mul_of_nonneg_left back hb.le))
+
+#print axioms output_sector
+#print axioms output_floor
+end OneOutput
+
 end D0.FirstExposure
