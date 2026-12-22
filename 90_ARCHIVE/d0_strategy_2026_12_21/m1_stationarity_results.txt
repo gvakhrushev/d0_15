@@ -49,6 +49,11 @@ full chronological projection and double-swap defect 460315 0.6180339887498948 0
 First BB: ticks, exits, BA columns, detail norm^2, excess, mixed after g fee 28 65537 32768 0.61803398875 0.034441853749 0.061251098068
 B only: two odds, true BB/BA across dates, two unequal sensors, repeat 0.61803398875 0.61803398875 0.2360679775 0.61803398875 2.2360679775
 First BB: same heat and full price difference 0.000125885069792
+Dial 23886b1b47c1e0538ec447f7ddd5b29169397805 e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
+Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
+Nested: first archive shift and same full price differences -7.4293612e-06 0.0001258850698 0.0001258850698
 Unit torus, 56 internal equations at the centres. Matter coefficient 268435456/1502700975 0.17863531099392546
 One old sign transported 4 4 1 time layers 96
 One old sign transported 4 256 64 time layers 96
@@ -191,3 +196,7 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.prefix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.linear_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.quadratic_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.unique_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.nested' depends on axioms: [propext]
+'D0.FirstExposure.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.all_after_first' depends on axioms: [propext, Classical.choice, Quot.sound]
