@@ -1,4 +1,4 @@
-"""Finite checks for §§29–94, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–95, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2543,8 +2543,7 @@ def glued_start(first, second):
 
 
 def source_increments(owner, coef, ring):
-    # Observe the tables passed through the unmodified #334 literal_clock.
-    # Read only at its paid_step check; no substitution of operators or costs.
+    # Read only paid_step in the unchanged #334 literal_clock.
     import math
     import sys
     layers = []
@@ -2578,6 +2577,7 @@ def source_increments(owner, coef, ring):
         assert sum(bill for t in trial for _, bill, _, _ in t.values()) == 11136
         four_bills(trial, [0]*36)
         next_zero(trial, [0]*36, add, mul, scale, zero, one, p)
+        later_actual(trial, *ring)
     print("Both #334 clocks: first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
 
 
@@ -3776,6 +3776,142 @@ def receipt_check(add, mul, scale, zero, one, p, base, variant, B, D, audit):
                     assert mass[changed] == zero
                     assert mass[1-changed] == desired
 
+        kept_copies(add, mul, scale, zero, one, p, T, B, D, changed)
+
+
+def kept_copies(add, mul, scale, zero, one, p, T, B, D, changed):
+    # §95. Store the status in two real cells by the forward Sk10
+    # commands. Undo BT by the SAME retuned word of §88, leaving the
+    # cells alone. Four active bits (m,w,r1,r2) and three spectators.
+    Z = scale(-1, p)
+    a = (0, 1, 0, 0)
+    g = [[a, Z], [p, a]]
+    axes = range(16)
+    def pair(U):
+        return [[U[i//4][j//4] if i%4 == j%4 else zero for j in axes] for i in axes]
+    def perm(f):
+        return [[one if i == f(j) else zero for j in axes] for i in axes]
+    def writer(b):
+        X = perm(lambda j: j ^ b)
+        G = [[g[int(bool(i&b))][int(bool(j&b))] if i^j in (0,b) else zero
+              for j in axes] for i in axes]
+        return [X, G, X, perm(lambda j: j ^ (b if j//8 else 0))]
+    def apply(U, x):
+        out = [zero]*16
+        for j, coeff in enumerate(x):
+            if coeff != zero:
+                for i in axes:
+                    if U[i][j] != zero:
+                        out[i] = add(out[i], mul(U[i][j], coeff))
+        return out
+    def columns(word):
+        basis = [[one if i == j else zero for i in axes] for j in axes]
+        for U in word:
+            basis = [apply(U,col) for col in basis]
+        return basis
+    L = perm(lambda j: j ^ 8)
+    cold = [p, mul(a,p), mul(a,p), mul(p,p)]
+    assert add(*(mul(t, t) for t in cold)) == one
+    before = [pair(T), pair(B)]
+    write = writer(2) + writer(1)
+    after = [L, pair(B), pair(D), pair(T), pair(D), L]
+    word = before + write + after
+    # An exact conjugacy of complete turns gives identical heat
+    # spectra, including inputs on which neither cell was blank.
+    assert columns(after) == [list(r) for r in zip(*columns(before))]
+    assert columns(before + after) == columns([])
+    assert columns(word + before) == columns(before + write)
+
+    amounts = [one, a, p, mul(a,p), mul(p,p)]
+    target = p if changed else amounts[4]
+    for parity in (0, 1):
+        orig = [(bin(i).count("1")+parity)%2 for i in axes]
+        colour = orig[:]
+        edges = gross = 0
+        for t, U in enumerate(word):
+            nxt = [None]*16
+            for i, j in product(axes, repeat=2):
+                x = U[j][i]
+                if x == zero:
+                    continue
+                h = next(k for k, z in enumerate(amounts) if x in (z, scale(-1,z)))
+                c = (colour[i]+h)%2
+                assert nxt[j] in (None, c)
+                nxt[j] = c
+                bill = (4+colour[i]+c+h)//2
+                assert 2*bill-4-colour[i]-c == h and 2 <= bill <= 5
+                edges += 1
+                gross += bill
+            assert None not in nxt
+            colour = nxt
+            if t+1 in (10,16):
+                assert colour == orig
+            if not parity:
+                # P U* Q U P on every input with medium 0.
+                val = (target if t in (0,13) else amounts[4] if t in (1,11)
+                       else one if t in (10,15) else zero)
+                for i,j in product(range(8), repeat=2):
+                    assert add(*(mul(U[r][i],U[r][j]) for r in range(8,16))) == (
+                        val if i == j else zero)
+        assert (8*edges,8*gross) == (3328,10624)
+
+    q = one if changed else scale(4,mul(p,mul(p,p)))
+    for start in BITS:
+        m, w = divmod(start,2)
+        state = [cold[i%4] if i//4 == start else zero for i in axes]
+        for tick,U in enumerate(word,1):
+            state = apply(U,state)
+            if tick < 10:
+                continue
+            assert add(*(mul(t,t) for t in state)) == one
+            yes = [zero,zero]
+            for j,x in enumerate(state):
+                if x == zero:
+                    continue
+                now, work, bit = j//8, (j//4)%2, j%2
+                assert j%4 == 3*bit
+                if tick == 10:
+                    assert bit == now
+                if tick == 16:
+                    assert work == w
+                    if changed:
+                        assert now == m and bit != m
+                if bit != m:
+                    c = (bin(j).count("1")%2) ^ m ^ w
+                    yes[c] = add(yes[c],mul(x,x))
+            assert add(*yes) == q
+            if tick == 10:
+                assert yes[0] == (mul(p,p) if changed else mul(q,p))
+            if tick == 16:
+                assert yes[0] == mul(q,q)
+                assert yes[1] == mul(q,add(one,scale(-1,q)))
+
+
+def later_actual(traces, add, mul, scale, zero, one, a, p):
+    # §95. Recover all four signed 16x16 blocks on the 34 actual
+    # suffix layers of either 36-tick schedule. They are g_ij W_t.
+    assert len(traces) == 36
+    g = [[a, scale(-1,p)], [p,a]]
+    powers = [one, a, p, mul(a,p), mul(p,p)]
+    x,y = one,zero
+    for layer in traces[2:]:
+        mask = 31 if len(layer) == 128 else 16
+        entry = {}
+        for (i,j),(k,c,left,right) in layer.items():
+            assert 2*c-left-right == k
+            sign = (-1)**bin(i & (i^j) & mask).count("1")
+            entry[i,j] = scale(sign,powers[k])
+        for i,j in product(range(16), repeat=2):
+            u = entry.get((i,j),zero)
+            for k,l in product((0,1),repeat=2):
+                assert mul(a,entry.get((i+16*k,j+16*l),zero)) == mul(u,g[l][k])
+        x,y = add(mul(a,x),scale(-1,mul(p,y))),add(mul(p,x),mul(a,y))
+        assert x != zero and y != zero and add(mul(x,x),mul(y,y)) == one
+    for tick,bit in ((28,2),(34,1)):
+        support = set(traces[tick])
+        assert support == {(i, (i ^ (bit if i & 8 else 0)) ^ z)
+                           for i in range(32) for z in (0,16)}
+
 
 if __name__ == "__main__":
     if not __debug__:
@@ -3847,6 +3983,7 @@ if __name__ == "__main__":
     print("Visible selector: exact verdict forces at least 16p^12 old-bit error per reversal without a spare tag")
     print("One empty input: direct loss at least p^14, order gap at least 8p^18, dephased gap zero")
     print("Old status: odd endpoints cannot certify a certain flip, both retuned work returns cost 2016 over 8 stages")
+    print("Delayed read: two kept copies, 3328 arrows, bill 10624 and identical heat over 16 ticks")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

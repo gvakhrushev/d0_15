@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82, §§85–86 and §§88–94. This file uses the existing verification
+/-! Results on the second line, §§60–82, §§85–86 and §§88–95. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1394,5 +1394,53 @@ theorem fixed_path_colour (net net' i j i' j' : ℤ)
   omega
 
 #print axioms fixed_path_colour
+
+/-- A registered first completion can occur at a different time on
+each continuation. The continuations include zero-mass limit points.
+The open sets concern the actual jointly recorded events. -/
+theorem finite_receipt_bound {X : Type} [TopologicalSpace X] {S : Set X}
+    (compact : IsCompact S) (seen : ℕ → Set X)
+    (finiteWitness : ∀ n, IsOpen (seen n))
+    (eventual : ∀ x ∈ S, ∃ n, x ∈ seen n) :
+    ∃ N : ℕ, ∀ x ∈ S, ∃ n ≤ N, x ∈ seen n := by
+  obtain ⟨t, cover⟩ := compact.elim_finite_subcover seen finiteWitness
+    (fun x hx => Set.mem_iUnion.mpr (eventual x hx))
+  refine ⟨t.sup id, fun x hx => ?_⟩
+  obtain ⟨n, hn⟩ := Set.mem_iUnion.mp (cover hx)
+  obtain ⟨ht, h⟩ := Set.mem_iUnion.mp hn
+  exact ⟨n, Finset.le_sup (f := id) ht, h⟩
+
+/-- For each finite horizon N, collect the disjoint FIRST paid
+confirmations through N. All accepted addresses have odd endpoint
+difference. Once the cover is complete their mass must equal the
+original probability q, without conditioning on a selected time. -/
+theorem later_odd_receipt {X : Type} [TopologicalSpace X] {S : Set X}
+    (compact : IsCompact S) (seen : ℕ → Set X)
+    (finiteWitness : ∀ n, IsOpen (seen n))
+    (eventual : ∀ x ∈ S, ∃ n, x ∈ seen n)
+    {p a q : ℝ} (hp : 0 < p) (gold : p+p^2 = 1) (root : a^2 = p)
+    (cells paths : ℕ → ℕ)
+    (sign power : ∀ n, Fin (cells n) → Fin (paths n) → ℤ)
+    (kept : ∀ N, (∀ x ∈ S, ∃ n ≤ N, x ∈ seen n) →
+        (∑ i, (a * ∑ j, (sign N i j : ℝ)*p^(power N i j))^2) = q) :
+    q ≠ 1 := by
+  obtain ⟨N, h⟩ := finite_receipt_bound compact seen finiteWitness eventual
+  rw [← kept N h]
+  exact odd_paid_paths_ne_one hp gold root (sign N) (power N)
+
+/-- Stopping at the first A instead leaves B^n after n attempts.
+Every finite successful leaf has odd exponent, yet the limiting
+mass is one. Thus almost sure availability would be too weak. -/
+theorem first_A_tail {p : ℝ} (gold : p+p^2 = 1) (n : ℕ) :
+    (∑ k ∈ Finset.range n, p^(2*k+1)) + p^(2*n) = 1 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, Nat.mul_succ, pow_add p (2*n) 2, pow_succ]
+    linear_combination ih + p^(2*n) * gold
+
+#print axioms finite_receipt_bound
+#print axioms later_odd_receipt
+#print axioms first_A_tail
 
 end D0PaidReturn
