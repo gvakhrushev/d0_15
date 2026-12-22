@@ -20,7 +20,7 @@ if not __debug__:
 root = Path(__file__).resolve().parents[2]
 source = root / "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py"
 data = source.read_bytes()
-if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != "4eb786f5523d33964099763f8dac1ef77fd9862a":
+if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != "7c141ee6de3a9291862a58d3b21a8e6425cea981":
     raise RuntimeError("Unexpected revision of #334 check_gr_execution.py")
 sys.path.insert(0, str(source.parent))
 import check_gr_execution as c

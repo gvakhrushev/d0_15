@@ -13,7 +13,7 @@ from scipy.linalg import block_diag
 
 owner = Path("02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py").resolve()
 data=owner.read_bytes()
-if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != "4eb786f5523d33964099763f8dac1ef77fd9862a":
+if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != "7c141ee6de3a9291862a58d3b21a8e6425cea981":
     raise SystemExit("Unexpected version of the source calculation")
 sys.path.insert(0,str(owner.parent))
 import check_gr_execution as c
