@@ -1625,6 +1625,55 @@ class AssemblyTests(unittest.TestCase):
                   p.SOURCES + "d0_cmb_heat_window_2026_11_26/check.py"}
         self.assertEqual(p.scope(model, model, others, None, {}), "outside")
 
+    def test_progress_follows_gr_dependency_in_a_mixed_book_pr_and_its_removal(self):
+        self.finish_fixture()
+        base = self.git("rev-parse", "HEAD").strip()
+        book = self.root / "01_BOOKS/BOOK_07_GRAVITY.md"
+        book.parent.mkdir(exist_ok=True)
+        book.write_text("See D0_GR_CLOSURE_CONTRACT_RU.md")
+        interval = self.root / "05_EXPERIMENTS/CausalIntervals"
+        interval.mkdir(parents=True)
+        driver = interval / "check_price.py"
+        driver.write_text("from fractions import Fraction")
+        self.git("add", ".")
+        self.git("commit", "-qm", "book and unrelated experiment")
+        self.assertEqual(self.progress_event(base)[1]["gate"], "informational")
+        driver.write_text("import check_gr_execution as clock")
+        self.git("add", "05_EXPERIMENTS")
+        pending = gr.gr_progress.compare(self.root, base, cached=True)
+        self.assertEqual(pending["dependency"]["reference"], "check_gr_execution")
+        self.git("commit", "-qm", "apply the clock to the experiment")
+        linked = self.git("rev-parse", "HEAD").strip()
+        driver.write_text("uncommitted edit")
+        code, data = self.progress_event(base)
+        self.assertEqual((code, data["scope"], data["delta_pp"]), (2, "GR dependency", 0))
+        self.assertIn("05_EXPERIMENTS/CausalIntervals/check_price.py", (self.root / "summary.md").read_text())
+        self.assertEqual(self.progress_event(base, draft=True)[1]["gate"], "draft")
+        self.git("rm", "-qf", "05_EXPERIMENTS/CausalIntervals/check_price.py")
+        self.git("commit", "-qm", "remove the only visible dependency")
+        code, data = self.progress_event(linked)
+        self.assertEqual((code, data["dependency"]["side"]), (2, "before"))
+
+    def test_progress_reads_the_experiments_own_guide_only(self):
+        self.finish_fixture()
+        package = self.root / "90_ARCHIVE/neutral"
+        package.mkdir(parents=True)
+        (package / "README.md").write_text("[§7](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)")
+        self.git("add", "90_ARCHIVE")
+        self.git("commit", "-qm", "record the source of the archived calculation")
+        base = self.git("rev-parse", "HEAD").strip()
+        other = self.root / "90_ARCHIVE/neutral_other"
+        other.mkdir()
+        (other / "calc.py").write_text("x = 1")
+        self.git("add", "90_ARCHIVE")
+        self.git("commit", "-qm", "unrelated helper")
+        self.assertEqual(self.progress_event(base)[1]["gate"], "informational")
+        (package / "calc.py").write_text("x = 1")
+        self.git("add", "90_ARCHIVE")
+        self.git("commit", "-qm", "new helper for the existing proof")
+        code, data = self.progress_event(base)
+        self.assertEqual((code, data["dependency"]["source"]), (2, "90_ARCHIVE/neutral/README.md"))
+
     def test_progress_ready_gate_uses_task_and_paths_without_blocking_other_projects(self):
         self.finish_fixture()
         base = self.git("rev-parse", "HEAD").strip()
@@ -1651,6 +1700,7 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual((code, data["gate"], data["delta_pp"]), (0, "increase", 25))
         text = (self.root / "summary.md").read_text()
         self.assertIn(data["after"]["witnesses"]["A"]["digest"], text)
+        self.assertIn(data["after"]["witnesses"]["A"]["reviewer"], text)
 
     def test_lean_audit_compares_source_ranges_not_declaration_counts(self):
         f = gr.gr_finish
