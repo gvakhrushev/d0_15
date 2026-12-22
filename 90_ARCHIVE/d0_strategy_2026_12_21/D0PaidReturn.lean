@@ -1638,4 +1638,38 @@ theorem joint_alarm_cut {p q estimate : ℝ}
 #print axioms joint_alarm_lower
 #print axioms joint_alarm_cut
 
+/-- §95, converse obstruction. An all-even finite receipt cannot
+carry the ordinary probability 4p³, even with a retuned reader.
+The constant coefficient of each squared amplitude is nonnegative. -/
+theorem even_receipt_ne_change {ι : Type} [Fintype ι] {p : ℝ}
+    (gold : p+p^2=1) (irr : Irrational p) (x y : ι → ℤ) :
+    ∑ i, ((x i : ℝ) + y i*p)^2 ≠ 4*p^3 := by
+  let A (i : ι) : ℤ := x i ^ 2 + y i ^ 2
+  let B (i : ι) : ℤ := 2*x i*y i - y i ^ 2
+  have step (i : ι) :
+      ((x i : ℝ)+y i*p)^2 = (A i : ℝ) + B i*p := by
+    unfold A B
+    push_cast
+    linear_combination (y i : ℝ)^2*gold
+  have q : 4*p^3 = -4+8*p := by
+    linear_combination 4*(p-1)*gold
+  have pos : 0 ≤ ((∑ i, A i : ℤ) : ℝ) := by
+    rw [Int.cast_sum]
+    refine Finset.sum_nonneg fun i _ => ?_
+    unfold A
+    push_cast
+    positivity
+  intro eq
+  simp_rw [step] at eq
+  rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Int.cast_sum, ← Int.cast_sum, q] at eq
+  have ne : (8 : ℝ) - ((∑ i, B i : ℤ) : ℝ) ≠ 0 := by
+    intro h
+    linarith [congrArg (fun z : ℝ => z*p) h]
+  apply irr.ne_rational (4 + ∑ i, A i) (8 - ∑ i, B i)
+  rw [eq_div_iff (by push_cast at ne ⊢; exact ne)]
+  push_cast at eq ⊢
+  linarith
+
+#print axioms even_receipt_ne_change
+
 end D0PaidReturn
