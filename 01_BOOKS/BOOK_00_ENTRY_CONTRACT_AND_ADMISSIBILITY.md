@@ -16,7 +16,7 @@ excludes a compulsory outside list of answers. [Vocabulary](../02_REGISTRY/VOCAB
 | What does the verification contract imply? | [The protocol and its counterexamples](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) |
 | What makes a solution unique? | [Proof by contradiction](#method-forcing-by-contradiction-not-enumeration) and §00.8 |
 | Where does a physical model enter? | [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) builds one support. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) assigns dynamics. |
-| What needs checking for gravity? | Can the receiver [read the bit in time](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) while the same record supplies [the paid input](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи) at every required handoff? |
+| What needs checking for gravity? | Can a second observer [recover an earlier letter](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) while the same execution preserves the [weight of accepted requests](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) under all the required variations? |
 
 ## 00.16 Active entry contract
 

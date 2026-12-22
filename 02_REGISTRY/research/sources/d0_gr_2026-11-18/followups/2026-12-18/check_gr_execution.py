@@ -5002,6 +5002,8 @@ def one_pending_order(markers):
          "two adjacent checks, two actual exchanges, no averaging")
     print("one real order per issue, states and paid exits",
           cases[0]["size"],*[r["ones"] for r in cases],flush=True)
+    bills=[ordered_calls(c) for c in cases]
+    close(bills[1]-bills[0],-132*math.log1p(-z),"same two contacts and corrected gain")
     retention_game()
     correction_words()
     ordered_pair()
@@ -5057,6 +5059,7 @@ def verdict_probes():
     coherent_seam()
     complementary_questions()
     field_arms(markers)
+    stationary_charges()
     whole_turn(markers)
     unscaled_angles(markers)
     memory_gain()
@@ -5149,6 +5152,10 @@ def ordered_calls(clock, past=0):
     close(mass.sum(),1.,"all signatures, successful or not")
     close(power[L]/mass,1.,"price against the old names, including refusals")
     need(np.all(event[:,0]) and np.all(event[past]),"old name and complete handover")
+    counted_power(clock,path,event)
+    if past:
+        paid_starts(path,event,incoming,mass,past)
+    paid_starts(path,event,incoming,mass,L-1)
     count=np.cumsum(event,axis=0)-1
     # First full disclosure, not the birth of the last bit.
     b=past+1+int(np.argmax(event[past+1:].all(axis=1)))
@@ -5246,6 +5253,10 @@ def ordered_calls(clock, past=0):
     d=Q@T@P
     u=Q@U@P
     actual,ideal=d@d.T,u@u.T
+    active_feedback(clock,U,Q,ideal,path,event,early,late)
+    paid_pair(clock,path,past)
+    if past:
+        previous_letter(clock,path,past)
     gap=actual-ideal
     delta=sp.csr_matrix(([p**4-p**2],([late],[late])),shape=gap.shape)
     close(err(gap-delta),0.,"one retained spectral change, even on continuation")
@@ -5266,6 +5277,618 @@ def ordered_calls(clock, past=0):
     print("ordered calls, hidden cross term, archive difference",
           L,(j,second),r,tests[1::2],end,np.sum(defect.data**2),J)
     return paid
+
+
+def counted_power(clock,path,event):
+    """Weights use birth deadlines only. The final passive change of
+    basis is part of the raw norm, never a second billed exchange.
+    """
+    S,g,P,R=(clock[key] for key in ("S","g","P","R"))
+    degree = np.r_[np.bincount(S.indices,minlength=S.shape[1]),np.ones(g.shape[1],int)]
+    sender = np.r_[S.indices,S.shape[1]+g.indices]
+    birth = degree[sender]==2
+    now = np.r_[P.diagonal()[2:],np.ones(g.shape[0])].astype(bool)
+    wait = birth&~now
+    need(np.all((degree==1)|(degree==2)) and wait.sum()*2==birth.sum(),
+         "all columns, delayed birth only on a second child")
+    # Lengths of the actual occupied names, including earlier releases.
+    step = birth.astype(int)+wait
+    length = np.zeros(len(step)+2,dtype=np.int64)
+    length[:2] = [1,2]
+    for x,y in zip(path,path[1:]):
+        length[y] = length[x]+step[y-2]
+    need(np.all(length[2:]==length[sender]+step) and
+         np.all(~wait[path[1:]-2]|~event[1:]),"one filled address per arrow")
+    # Independent capacity calculation. Each old B word branches once
+    # at a birth. Later occurrences of the same name are due in full.
+    total = deferred = m = 0
+    for layer in path[1:]:
+        width = len(np.unique(layer))-1
+        need(width in (2**m,2**(m+1)),"no unaccounted release")
+        if width==2**(m+1):
+            deferred += 2**m*4 + (3*m*2**m)//2
+            m += 1
+        total += 1+2*width+(3*m*width)//2
+    need(total==length[2:].sum() and deferred==length[2:][wait].sum(),
+         "occupied resolution slots by phase and by arrow")
+    # The last handover is charged once, including its full passive
+    # decomposition. D counts only outputs born into a delay.
+    n = S.shape[1]
+    closure = (R@g).tocsr()
+    last = np.bincount(closure.indices,weights=closure.data**2,minlength=g.shape[1])
+    raw = np.r_[S.data**2,last[g.indices]]
+    close(last,1.,"all exchange columns included")
+    close(raw,np.where(wait,p*p,np.where(birth,p,1.)),"actual reference power")
+    for inputs in (np.ones(len(degree),bool),P.diagonal().astype(bool)):
+        use = inputs[sender]
+        drows = 2+np.flatnonzero(wait&use)
+        marked = closure[drows,:]
+        share = np.bincount(marked.indices,weights=marked.data**2,minlength=g.shape[1])
+        close(np.asarray(marked.multiply(marked).sum(axis=1)).ravel(),p,
+              "one detail per delayed birth, also after extension")
+        w = np.where(degree==2,1/p,1.)
+        w[n:] -= share
+        need(w.min()>=p**2-1.e-12 and np.all(inputs[n:]),"lower bound on every input")
+        extra = np.where(wait&use,raw,0.)
+        extra[len(S.data):] = share[g.indices]
+        close((raw*w[sender]+extra)[use],1.,"one unit on each distinct paid arrow")
+        # An independently chosen loss on each actual input, not a
+        # time-dependent change common to all the active addresses.
+        price = (np.arange(len(w))%17)/32.
+        loss = -np.expm1(price*math.log(p))
+        row_loss = p*p*loss[sender[drows-2]]+marked.multiply(marked)@loss[n:]
+        col_loss = np.sum(w[inputs]*loss[inputs])
+        both = col_loss+np.sum(row_loss)
+        close(both/use.sum(),np.mean(loss[sender[use]]),"raw row and column totals")
+        need(p*p*loss[inputs].sum()<=both<=-math.log(p)*price[sender[use]].sum(),
+             "one ledger controls the unscaled total deficit")
+    # Two unequal exchanged words. Same actual total and code sum.
+    j,k = len(S.data)+1,len(S.data)+2
+    m = length[k+2]-length[j+2]
+    need(m==1 and not wait[j] and not wait[k],"two complete exchanged words")
+    close(p**length[k+2]+p**length[j+2],p**(length[k+2]-m)+p**(length[j+2]+m),
+          "permutation of two paid lengths preserves the code sum")
+    gain = p**(2*m)+p**(-2*m)-2
+    close(gain,1.,"the weighted reading detects this permutation")
+    # Moving a quarter unit from BB to BA decreases the input norm
+    # but the BB row exceeds its raw power limit. Use the true R row.
+    low,high = np.flatnonzero(sender==1)
+    need(not wait[low] and wait[high],"same B input, distinct release times")
+    u = .25
+    deficit = p*p**(2*u)+p*p*p**(-2*u)-1
+    spill = p*p*p**(-2*u)+np.sum(closure[2+high,:].data**2)-1
+    close(deficit/p+spill,p**(2*u)+p**(-2*u)-2,"unequal terms on one parent")
+    need(p+p**(3+u)+p**(4-u)<1 and deficit<0<spill and deficit/p+spill>0,
+         "a total payment and all column bounds can miss a delayed overflow")
+    print("one ledger, inputs, delayed births, slots, column and row changes",
+          len(degree),wait.sum(),total,round(deficit,10),round(spill,10),flush=True)
+
+
+def paid_starts(path, event, incoming, mass, end):
+    """One last receiver, three ways of asking for an old origin.
+    Each history has exactly one starting address in each test.
+    'end' and 'last' are open occupied stages, before passive folding.
+    """
+    last = len(path)-1
+    need(0 < end < last and event[0].all() and event[end].all() and event[last].all(),
+         "complete questions use only existing occupied P")
+    _,first,origin = np.unique(path[end],return_index=True,return_inverse=True)
+    μ = np.bincount(origin,weights=mass)
+    close(μ[0],p,"same early A")
+    need(np.all((origin==0)==(path[0]==0)),"the same A, all refusals in B")
+    base = incoming[path[1:end+1,first]]**2
+    future = np.prod(incoming[path[end+1:]]**2,axis=0)
+    close(np.bincount(origin,weights=future),1.,"all descendants of each address")
+    full = event[:end+1].all(axis=1)
+    i = int(np.flatnonzero(full[:-1]&~full[1:])[-1])
+    j = i+int(np.flatnonzero(full[i+1:])[0])
+    need(i>0 and i<j<end,"entry to the joint test and next full release")
+
+    def share(x):
+        return x/x.sum()
+
+    def read(whole,late,mixed,u,t):
+        # No pre-normalization counts or detector responses enter here.
+        q,r,ell,ellB = late/u,mixed/t,whole/μ,whole[1:].sum()/p**2
+        return ell*q[0]*r[1]/(q*ellB*r[0])
+
+    def receive(w,sensor,u,t):
+        h = np.bincount(origin,weights=future*sensor)
+        need(np.all(h>0) and np.max(sensor)<=1.,"visible even on failures")
+        whole = w*h
+        late = u*h
+        mixed = t*np.array([h[0],whole[1:].sum()/p**2])
+        return share(whole),share(late),share(mixed)
+
+    def trial(kind,fee=0.):
+        charged = base.copy()
+        if kind=="first":
+            charged[0] *= .75
+        elif kind=="tick":
+            charged *= .75
+        elif kind=="split":
+            charged[i] *= 1-fee
+            charged[j] *= .5/(1-fee)
+        elif kind=="hidden":
+            # The fee is different even on two children of one birth.
+            charged[0,1:] *= np.where(event[1,first[1:]],.25,.875)
+        w = np.r_[p,np.full(len(μ)-1,p**2)]*np.prod(charged,axis=0)
+        u = share(1.+np.arange(len(μ))%7)
+        t = np.array([.4,.6])
+        sensor = .19+.67*((np.arange(len(mass))*13)%19)/19
+        estimates = receive(w,sensor,u,t)
+        recovered = read(*estimates,u,t)
+        close(recovered/(w/μ),1.,"arbitrary final efficiencies and actual input fractions")
+        gap = -np.sum(μ*np.log(recovered))
+        close(gap,-np.sum(μ*np.sum(np.log(charged/base),axis=0)),
+              "full mean loss, including the initial payment")
+        # Match the offers, not the registered responses. A biased
+        # receiver can still have the very same law on the three tests.
+        old = np.array([p,p**2])
+        N,Q,M = receive(w,sensor,μ,old)
+        direct = (N/Q)*(Q[0]/M[0])*(M[1]/N[1:].sum())
+        close(direct/recovered,1.,"same powers from two sets of registered openings")
+        δ = max(np.sum(np.abs(N-Q))/2,abs(M[0]-N[0]),abs(M[0]-Q[0]))
+        floor = min(np.min(N),np.min(Q),np.min(M),N[1:].sum())
+        need(gap*floor <= 3*δ+1.e-13,"nonzero excess needs a visible timing signal")
+        if kind=="unit":
+            need(δ<1.e-11 and np.ptp(Q/μ)>.01,
+                 "no signal even though signatures are detected unequally")
+        if kind=="split":
+            close(N/Q,1.,"two ordinary starts cannot see the fee")
+            need(δ>.01,"a mixed opening detects the fee even with detector bias")
+        whole,late,mixed = receive(w,np.ones_like(mass),μ,old)
+        close(late/μ,1.,"all late starts preserved")
+        if kind=="hidden":
+            need(np.ptp(whole/μ)>.4 and gap>0.,"earlier child in Q was not discarded")
+        else:
+            close(whole/μ,1.,"a complete normalized readout can hide the loss")
+            close((mixed[1]/p**2)/(mixed[0]/p),np.exp(-gap),"old odds expose common loss")
+        if kind=="split":
+            close(gap,math.log(2.),"the same final power for distinct fees")
+        elif kind=="unit":
+            close(gap,0.,"the reference input passes with unequal detection")
+        elif kind=="tick":
+            close(gap,-end*math.log(.75),"normalization at each tick requires gain")
+            need(np.all(w<μ),"normalization of each step would violate passive delivery")
+        elif kind=="first":
+            close(gap,-math.log(.75),"even a single common first fee changes the odds")
+            # A replay from the root, or quoting a tally instead of the
+            # actual mixed input, masks this fee. All three tests pass.
+            root = share(old*np.array([.75,1.]))
+            replay = receive(w,np.ones_like(mass),μ,root)
+            close(replay[2],old,"replayed A includes the fee at the first step")
+            close(read(*replay,μ,old),1.,"false calibration by a retrospective tally")
+            close(read(*replay,μ,root),.75,"registered inputs detect the first fee")
+        return gap
+
+    trial("unit")
+    for fee in (.125,.25,.5):
+        split = trial("split",fee)
+    print("paid starts, stages, names, contacts, log losses first, all, hidden, split",
+          end,last,len(μ),i,j,*(round(x,10) for x in
+          (trial("first"),trial("tick"),trial("hidden"),split)),flush=True)
+
+
+def active_feedback(clock,U,Q,ideal,path,event,early,late):
+    """Only active inputs are constrained. Include tilted bases and
+    nonuniform rates on the exchange, even on a continued clock.
+    """
+    import scipy.sparse as sp
+    S,g,P=(clock[key] for key in ("S","g","P"))
+    active=P.diagonal().astype(bool)
+    n=S.shape[1]
+    want=ideal.diagonal()
+    need(np.all(active[n:]),"only active inputs to the closing exchange")
+    def check_zero(A,label):
+        close(np.max(abs(A.data),initial=0.),0.,label)
+    def norm(A):
+        return np.sum(A.data**2)
+    def gram(A):
+        return A@A.T
+    # An active open parent owns all its output rows. An old waiting
+    # column sees none of them, nor any column of the closing exchange.
+    hidden=S[:,~active[:n]]
+    check_zero(hidden.T@S[:,active[:n]],"disjoint predecessor lists")
+    check_zero(hidden.T@U[:,n:],"fixed passive complement")
+    # No common price on the final input. Charge one extra unit on
+    # just one full word. The delayed Gram is no longer diagonal.
+    v=U[:,-1]
+    u=Q@v
+    loss=1-p**2
+    d=loss*norm(u)
+    close(norm(v),1.,"one full old word including every birth")
+    support=u.nonzero()[0]
+    need(len(support)>1 and 0<d<=loss,"several coupled output rows")
+    a=u[support,:].toarray().ravel()
+    diag=want[support]
+    F=np.diag(diag)-loss*np.outer(a,a)
+    need(np.max(abs(F-np.diag(F.diagonal())))>1.e-3,
+         "the correction is not a scalar on phases")
+    sign,logdet=np.linalg.slogdet(np.eye(len(F))-z*F)
+    shift=logdet-np.log1p(-z*diag).sum()
+    close(shift,math.log1p(z*loss*np.sum(a*a/(1-z*diag))),"all changed eigenvalues")
+    need(sign>0 and z*d-1.e-13<=shift<=z*d/(1-z)+1.e-13,"both trace bounds")
+    # Moving a uniform fee between entry and exit of a joint display
+    # changes the bound sharply. Use the real, final pair of contacts.
+    full=event.all(axis=1)
+    i=int(np.flatnonzero(full[:-1]&~full[1:])[-1])
+    j=i+int(np.flatnonzero(full[i+1:])[0])
+    ii,jj=path[i],path[j]
+    need(len(np.unique(ii))==len(ii) and len(np.unique(jj))==len(jj)
+         and np.all(active[ii]),"working entry and exit, no repeated addresses")
+    Li=Q@U[:,ii]
+    Lj=Q@U[:,jj[active[jj]]]
+    R=np.count_nonzero(~event[i+1])
+    close(norm(Li),R,"all entry losses")
+    check_zero(Lj,"no loss on a return to full disclosure")
+    need(R>0 and np.allclose(want[Li.nonzero()[0]],1.),"unit loss subspace")
+    close(gram(Li).diagonal()[Li.nonzero()[0]],1.,"unit entry rows")
+    # A common *unknown* first power multiplies the whole active
+    # ensemble. Every waiting column may be billed differently.
+    alpha=.75
+    idx=np.flatnonzero(active)
+    pi=1+idx%7
+    pi=pi/pi.sum()
+    gain=np.where(active,alpha,np.where(np.arange(len(active))%2,p**2,p**4))
+    prior=gain[idx]*pi
+    close(prior/prior.sum(),pi,"no information about the active start")
+    # The row projection has the same power after scaling, irrespective
+    # of the unobserved waiting-to-waiting prices.
+    G=Q@(U@sp.diags(np.sqrt(gain),format="csr"))@P
+    check_zero(gram(G)-alpha*ideal,"one reference power on the whole active image")
+    # Preserve every column norm while replacing an occupied sender by
+    # a waiting sender. Orthogonality to the old waiting inputs is lost.
+    k=ii[np.flatnonzero(~event[i+1])[0]]
+    l=jj[np.flatnonzero(~active[jj])[0]]
+    need(active[k] and not active[l],"a current caller and a waiting name")
+    close(norm(Q@U[:,k])-norm(Q@U[:,l]),1.,"a lost unit with no total power loss")
+    close(norm(hidden.T@U[:,l]),1.,"spare input violates the address test")
+    for xi in (0.,.125,.25):
+        other=1-.75/(1-xi)
+        close((1-xi)*(1-other),.75,"same bill along each retained path")
+        net=xi*norm(Li)+other*norm(Lj)
+        price=33*R*math.log1p(z*xi/(1-z))
+        close(net,xi*R,"observable deficit")
+        need(33*z*net<=price<=33*z*net/(1-z),"sharp scale of the common bill")
+    # A false positive if only individual column norms are measured.
+    # Swap the powers of BA and BB on the active root. The Kraft
+    # bound and every squared column norm survive. The passive
+    # complement has a nonzero overlap with this new column.
+    v=sp.csr_matrix(([p,math.sqrt(p)],([early,late],[0,0])),shape=(len(active),1))
+    close(norm(v),1.,"same total power at the first birth")
+    cross=norm(U[:,n:].T@v)
+    close(cross,(p-p*p)**2,"the old complementary input catches the tilt")
+    need(p+2*p**3.5<1 and want[late]+p-p**2>1.2,
+         "an allowed code and a spurious gain on the first waiting row")
+    # Trace norm sees the two singular shifts even though the signed
+    # trace loss is zero. On the output just the first delayed row moves.
+    drift=p-p*p
+    eps=np.sum(np.abs(np.linalg.eigvalsh([[0.,drift],[drift,0.]])))
+    close(eps,2*math.sqrt(cross),"absolute deviation of the active Gram matrix")
+    exact=math.log1p(-z)-math.log1p(-z*(1+drift))
+    need(0<exact<=z*eps/(1-z*(1+drift)),"price bound when there is gain")
+    # With a real contraction the same tilt is possible. Attenuate
+    # this input and the terminal family by p. Their two range
+    # projections add to at most 2 p^2 I. All others are orthogonal.
+    need(2*p**2<1,"full tilted contraction")
+    closing=U[:,n:]
+    Qg=Q@closing
+    tilt=p*p*norm(Q@v)
+    tilt_loss=loss*norm(Qg)+p*p-tilt
+    tilt_total=loss*(g.shape[1]+1)
+    need(0<tilt_loss<tilt_total,"bound for a nonparallel first pair")
+    print("active inputs, entry, one ending, tilted loss, forbidden overlap",
+          active.sum(),R,round(d,10),round(tilt_loss,10),round(cross,10),flush=True)
+
+
+def paid_pair(clock,path,past):
+    """Ask only about the two existing delayed outputs after the exchange.
+    The denominator is a coarser reading of the very same output.
+    """
+    g,R,P=(clock[key] for key in ("g","R","P"))
+    held=(R@g).tocsr()
+    # Locate the latest letters by the actual growth of the open alphabet.
+    width=(len(np.unique(layer))-1 for layer in path[past:-1])
+    birth=past+1+np.flatnonzero(np.diff(list(width)))
+    need(len(birth)%4==0 and len(birth)>=4,"one moving and one retained list")
+    names=np.arange(g.shape[0]-1)
+    first=[np.flatnonzero(((names>>s)&3)==1) for s in range(0,len(birth)//2,2)]
+    def entries(x,y):
+        return np.array([np.asarray(t.sum(axis=0)).ravel()
+                         for t in (x.multiply(x),x.multiply(y),y.multiply(y))])
+    count=0
+    for a,ab in enumerate(first):
+        s=2*a
+        ba=ab+(1<<s)
+        # Take the incoming columns, including the physical handover.
+        # The swapped output contains the selected pair in its second list.
+        cols=g.indices[1+ab],g.indices[1+ba]
+        need(np.all(cols[1]-cols[0]==1<<(s+len(birth)//2)),
+             "the unexchanged word would test the wrong holder")
+        i,j=birth[-s-2],birth[-s-1]
+        need(j==i+1,"adjacent issued pair")
+        lo,hi=path[i].min(),path[j].max()+1
+        x,y=(held[:hi,c] for c in cols)
+        H=entries(x,y)
+        wait=np.flatnonzero(P.diagonal()[lo:hi]==0)+lo
+        D=entries(x[wait],y[wait])
+        tail=sum(((ab>>k)&1 for k in range(s)),np.full_like(ab,s))
+        scale=p**tail
+        close(H/scale,[ [1.],[0.],[1.] ],"occurrence through both issued positions")
+        close(D/scale,[[p-p**4],[-p**4],[p-p**4]],"same two birth delays")
+        # One positive filling, no phase choice. A previous disclosure
+        # of the answer on either side kills exactly the cross term.
+        ratio=(D[0]+2*D[1]+D[2])/(H[0]+2*H[1]+H[2])
+        tagged=(D[0]+D[2])/(H[0]+H[2])
+        close(tagged-ratio,p**4,"loss of the old question on issuing the choice")
+        close((D[0]+p*D[1]*2+p*p*D[2])/(H[0]+p*p*H[2]),
+              tagged-2*p**5/(1+p*p),"unequal real amplitudes")
+        count+=len(ab)
+    print("pairs at the paid exchange, marked and coherent",
+          count,round(tagged[0],10),round(ratio[0],10),flush=True)
+    # Put the chosen pair last in the list received after g. Every
+    # earlier prefix is allowed. There is no rare suffix to select.
+    import scipy.sparse as sp
+    i,j = birth[-2:]
+    lo,hi = path[i].min(),path[j].max()+1
+    wait = np.flatnonzero(P.diagonal()[lo:hi]==0)+lo
+    last = held[wait,:][:,g.indices[1:]]
+    v = np.array([p,p*math.sqrt(p),p*math.sqrt(p),p*p])
+    eye = np.eye(4)
+    Qpair = p*(eye-np.outer(v,v))
+    blocks = len(names)//4
+    resid = last.T@last-sp.kron(sp.eye(blocks),Qpair,format="csr")
+    close(np.max(np.abs(resid.data),initial=0.),0.,"last two delays on all four letters")
+    # Work with one already occupied bit in the preceding pair. After
+    # the actual emission compare its value to the returned word OR
+    # use the delayed rows. Include the two invalid formats.
+    stored = last[:,4:12]
+    close((stored.T@stored).toarray(),np.kron(np.eye(2),Qpair),
+          "the old register separates the two sectors of the answer")
+    gap = p*p*(1-math.sqrt(1-p**3))
+    for b in (1,2):
+        # b is the letter (AB or BA) conflicting with the stored bit.
+        nonconflict = np.delete(eye,b,axis=0)
+        close(np.linalg.eigvalsh(product(nonconflict,Qpair,nonconflict.T))[0],p**4,
+              "minimum delay at zero literal error")
+        operator = p*p*np.outer(eye[b],eye[b])+p*Qpair
+        close(np.linalg.eigvalsh(operator)[0],gap,"minimum randomized failure")
+    for mask in range(16):
+        bit = (mask>>np.arange(4))&1
+        signal = np.zeros(8)
+        signal[np.arange(4)+4*bit] = v
+        delivered = stored@signal
+        prob = np.sum(delivered*delivered)
+        q = np.sum(v*v*bit)
+        close(prob,2*p*q*(1-q),"the recorded answer is retained, including AA and BB")
+        if bit[1]!=bit[2]:
+            need(prob>p**4 and p*prob>gap,"one trial distinguishes unequal answers")
+        if np.all(bit==bit[0]):
+            close(prob,0.,"a correct constant answer has no last delay")
+    print("full four-letter blocks, sharp delay and randomized floor",
+          blocks,round(p**4,10),round(gap,10),flush=True)
+    if past:
+        # Feed all old exchanged names through the genuine old inclusion.
+        # A nonconstant price with the old conditional mean first shows
+        # up in the previously empty waiting details of the new suffix.
+        bits=len(birth)
+        width=2**bits
+        owners=len(names)//width
+        freq=np.array([p**(bits+bin(x).count('1')) for x in range(width)])
+        close(freq.sum(),1.,"every new continuation")
+        def send(weight):
+            V=sp.kron(sp.eye(owners,format="csr"),(np.sqrt(freq)*weight)[:,None],
+                      format="csr")
+            return held[:,g.indices[1:]]@V
+        shift=np.where(np.arange(width)<width//2,p**2,-p)*.25
+        close(np.sum(freq*shift),0.,"preserve the old mean")
+        base=send(.75)
+        changed=send(.75+shift)
+        cut=path[birth[0]].min()
+        q=np.flatnonzero(P.diagonal()==0)
+        prev=q[q<cut]
+        fresh=q[q>=cut]
+        def squares(X):
+            return np.asarray(X.multiply(X).sum(axis=0)).ravel()
+        close(squares(base[fresh]),0.,"one value throughout the new issue")
+        close(squares(base[prev]-changed[prev]),0.,"mean alone passes on the old input")
+        close(squares(changed[fresh]),p*np.sum(freq*shift**2),"new delayed power")
+        close(squares(changed[fresh]),p**4/16,"cost of the invisible old mean")
+        need(np.all(squares(base[prev])>0),"every old B name leaves a measured delay")
+        print("old B inputs, extensions, added delayed power",
+              owners,width,round(p**4/16,10),flush=True)
+
+
+def stationary_charges():
+    """Paid assignment of a stationary place. Count axes, including
+    both erroneous pairs. Test (61л) independently of field selection.
+    """
+    X=np.arange(8,dtype=np.int64)
+    old=np.arange(4096,dtype=np.int64)
+    col=(old[:,None] >> (3*np.arange(4))) & 7
+    signs=(X[:,None] >> np.arange(3)) & 1
+    move=col[:,0,None] ^ np.bitwise_xor.reduce(
+        col[:,None,1:]*signs[None,:,:],axis=2)
+    for t in X:
+        for s in X[:t]:
+            pairs=8*move[:,t]+move[:,s]
+            need(np.all(np.bincount(pairs,minlength=64)==64),
+                 "each pair of different fillings, all old unit axes")
+    # The twelve commands on whole letters, including AA and BB.
+    words=np.arange(4**6,dtype=np.int64)
+    digit=(words[:,None] >> (2*np.arange(6))) & 3
+    valid=(digit==1)|(digit==2)
+    valid_x=valid[:,:3]@(1 << np.arange(3))
+    target=(digit[:,3:]==2)@(1 << np.arange(3))
+    bitmask=signs@(3 << (2*np.arange(3)))
+    pick=words[valid.all(axis=1)]
+    def ordinal(y):
+        return np.sum((1+((y[...,None] >> np.arange(3)) & 1))
+                      << (2*np.arange(3)),axis=-1)
+    literal=ordinal(X[:,None])+64*ordinal(X[None,:])
+    need(np.array_equal(np.sort(literal.ravel()),pick),"all valid starts once")
+    physical=X[None,:,None]^move[:,None,:]
+    cost=((digit>>1)+(digit&1)).sum(axis=1)+12
+    for invert in (False,True,None):
+        first,second=digit[:,0],digit[:,1]
+        rev=second==2 if invert is None else invert
+        r=np.where(rev,((first&1)<<1)+(first>>1),first)
+        pos=(r%2==0)&valid[:,1]
+        neg=(r%2==1)&(second==3*(r//2))
+        for prob in (p,p*p):
+            mass=prob**cost
+            close(mass[neg].sum(),p*p*mass[pos].sum(),
+                  "hidden mass includes all incorrect formats")
+    for i in range(0,len(old),64):
+        rows=slice(i,i+64)
+        coded=np.broadcast_to(words,(64,len(words))).copy()
+        for k in range(12):
+            gate=((old[rows]>>k)&1)[:,None]*valid[:,k%3]
+            if k>=3:
+                gate*=digit[:,2+k//3]==2
+            coded^=gate*(3 << (2*(k%3)))
+        undo=bitmask[move[rows][:,target]&valid_x]
+        need(np.all((coded^undo)==words) and np.all(cost[coded]==cost),
+             "full length-preserving inverse, all formats and orientations")
+        need(np.all(coded[:,literal]==ordinal(physical[rows])+64*ordinal(X)),
+             "literal assignment before the full turn")
+    # Hold one stationary place fixed. Test both readings and the
+    # mixed reading of #469 on it, then a rule using all six signs.
+    for side in (1,-1,0,2):
+        first=literal & 3
+        second=(literal>>2) & 3
+        reverse=True if side==-1 else ((second==2) if side==0 else False)
+        fee=np.where(reverse,first==1,first==2).astype(np.int64)
+        if side==2:
+            fee=((1+X[:,None]**2+X[:,None]*X+3*X) % 5)//2-1
+        # Test each coefficient of j(p^2), j(p^4), j(p^6) as an integer.
+        for value in (-1,0,1):
+            hit=(fee==value).astype(np.int64)
+            err=8*hit[physical,X]-hit.sum(axis=0)
+            cov=err.transpose(1,2,0)@err.transpose(1,0,2)
+            need(np.all(cov[:,~np.eye(8,dtype=bool)]==0),
+                 "no cross terms on any logical address")
+            count=err.sum(axis=2)
+            need(np.all(count.sum(axis=0)==0) and
+                 np.all(np.abs(count).sum(axis=0)**2 <= len(old)**2*8*64),
+                 "absolute deviations before choosing the field")
+        if side==2:
+            continue
+        tally=fee[physical,X].sum(axis=2)
+        need(np.all(tally.sum(axis=0)==4*len(old)),"the same total for each ruler")
+        bad=np.count_nonzero(tally!=4,axis=0)
+        need(np.all(bad==512),"unbalanced individual copies must not be discarded")
+        # Access to the full old word recovers the unassigned meter.
+        read=fee[physical^move[:,None,:],X].sum(axis=2)
+        need(np.all(read+read[:,X^2]==8*(1+side*(2*(X&1)-1))),
+             "same disclosed answers but original relative prices")
+    print("stationary charge, all physical assignments, atypical copies per ruler",
+          len(words)*len(old),int(bad[0]),flush=True)
+
+    # Coefficients now use triples. A tariff sees one old letter,
+    # addressed by the whole current place. Do not freeze its mean.
+    bits=(np.arange(64)[:,None]>>np.arange(6))&1
+    shifts=np.bitwise_xor.reduce(bits.reshape(64,2,3),axis=2)
+    applied=shifts[:,0,None]^(shifts[:,1,None]*np.arange(2))
+    for i in range(6):
+        for j in range(6):
+            pair=2*bits[:,i]+bits[:,j]
+            for k in np.unique(pair):
+                unit=np.bincount((shifts[:,0]+2*shifts[:,1])[pair==k],minlength=4)
+                need(unit.min()==unit.max(),"two leaves still allow every assignment")
+    fee=bits[:,[[0,5],[2,3]]]
+    need(len(np.unique(fee.sum(axis=(1,2))))==5,"different gains on old copies")
+    for x in range(2):
+        bill=fee[np.arange(64)[:,None],x^applied,np.arange(2)]
+        err=2*bill-fee.sum(axis=1)
+        need(err[:,0]@err[:,1]==0 and np.abs(err.sum(axis=1)).sum()**2<=64**2*8,
+             "one old sign per reading, changing with the current pair")
+    # A measurement with the entire old name can undo the assignment.
+    J,K=[-math.log1p(-z*p**e) for e in (4,6)]
+    delta=(J-K)/(J+K)
+    diff=1.5*(32-18)/225
+    close(diff,7/75,"two independently measured velocities")
+    need(.447<delta<.448 and K>0,"same positive gain at both orientations")
+    print("one old reading, gains, recovered 00 defect with unrestricted access",
+          len(np.unique(fee.sum(axis=(1,2)))),round(diff*delta,10),flush=True)
+
+
+def previous_letter(clock,path,past):
+    """Append the switches to the actual returned word, before g.
+    Resolve the previous delayed rows with the real g, R and P. Here
+    the eight fresh letters represent h0, h1, z, a choice and c.
+    """
+    import scipy.sparse as sp
+    g,R,P=(clock[key] for key in ("g","R","P"))
+    dims=[len(np.unique(row))-1 for row in path[:past]]
+    before=1+np.flatnonzero(np.diff(dims))[-1]
+    old=dims[-1]
+    width=(g.shape[0]-1)//old
+    need((old,width)==(256,256),"one previous and one fresh issue")
+    waiting=path[before].min()+2+2*np.arange(old//2)
+    need(np.all(P.diagonal()[waiting]==0),"previous last birth, B output")
+    held=(R@g).tocsr()[waiting,1:]
+    seq=np.arange(width)
+    law=p**(8+np.array([bin(i).count('1') for i in seq]))
+    terminal=np.arange(old*width)
+    source=terminal//width
+    latest=source&1
+    amplitude=np.sqrt(law[terminal%width])
+    opp=np.where(np.arange(old)&1,p,p*p)
+    prior=np.where(np.arange(old)&1,p,-p*math.sqrt(p))
+    def switch(v,m,inside):
+        mark=((v>>(6-2*m))&3)==2
+        armed=inside & good & (start==1) & mark
+        differ=((v^(v>>8))&1)!=0
+        return v ^ ((armed & differ)*257)
+    start=(terminal>>2)&3
+    good=np.logical_and.reduce([np.isin((terminal>>k)&3,[1,2]) for k in (2,4,6)])
+    choice=(terminal>>1)&1
+    rows=np.arange(old)
+    losses=[]
+    for m in (0,1):
+        for inside,incorrect,claim in ((True,False,1),(False,True,1),
+                                       (True,True,1),(True,True,0)):
+            mid=switch(terminal,m,inside)
+            # The actual order belongs to the holder *after* the first
+            # switch. Address 11 took the other order on this issue.
+            changed=(mid//width==11)
+            turned=start ^ (3*(good & (changed!=claim)))
+            b=m^(choice*incorrect)
+            record=mid ^ ((good & (turned==1))*(3 << (4+2*b)))
+            out=switch(record,m,inside)
+            need(np.array_equal(np.sort(out),terminal),"all occupied words, no reset")
+            moved=((out>>8)&1)!=latest
+            need(np.all(moved==(good & inside & (start==1) & (changed==claim) &
+                              (b!=m) & ((terminal&1)!=latest))),"both controls on z")
+            need(np.array_equal(out//512,terminal//512),"older prefixes fixed")
+            need(np.array_equal(((out>>8)^out)&1,(latest^terminal)&1),
+                 "a diagonal input stays on the same diagonal")
+            # On a complete name the inverse always works. Delete c
+            # alone and calculate the minimum number of false answers.
+            inv=np.argsort(out)
+            need(np.array_equal(latest[inv][out],latest),"full inverse")
+            decoded=latest[inv].reshape(-1,2)
+            conflicts=np.count_nonzero(decoded[:,0]!=decoded[:,1])
+            need(conflicts==int(moved.sum()),"exact error floor with one letter withheld")
+            ext=sp.csr_matrix((amplitude,(out,source)),shape=(len(out),old))
+            amp=(held@ext).toarray()
+            r=np.bincount(source,amplitude**2*moved,minlength=old)
+            need(np.all(r<=opp),"only an opposite companion can change the old letter")
+            table=np.zeros_like(amp)
+            table[rows//2,rows]=prior*(1-r/opp)
+            close(amp,table,"all 128 previous delays for every old name")
+            loss=prior**2-np.sum(amp**2,axis=0)
+            close(loss,p*r*(2-r/opp),"previous delay power on the same words")
+            # A single coherent product of all births never detects it.
+            close(ext@np.sqrt(law),np.sqrt(np.repeat(law,width))*amplitude,
+                  "unlabelled product remains unchanged even on a failed vote")
+            need(bool(conflicts)==bool(inside and incorrect) and
+                 bool(np.max(loss)>1.e-8)==bool(conflicts),"last mark and both orders")
+            losses.append((conflicts,round(max(0.,float(loss.sum()/old)),12)))
+    print("previous letter, minimal errors, actual loss on the old delay",losses,flush=True)
+
 
 def main():
     paid()

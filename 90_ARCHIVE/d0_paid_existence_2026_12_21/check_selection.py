@@ -656,6 +656,28 @@ def delivered_response(v):
         moved, prefix = issue(shifted)
         assert np.max(abs(moved-p*bare)) < 1.e-12
         assert abs(prefix-p*p) < 1.e-12
+        # Use the actual paid path to A and all terminal B rows. The first
+        # column is the initial sign, not a new trial at the first g.
+        assert np.array_equal(np.flatnonzero(origin[-end:] == 0), [0])
+        paths = np.flatnonzero(origin == 0)
+        assert np.array_equal(stage[paths], np.arange(clock["ticks"]+1))
+        assert np.array_equal(V.indices[paths[1:]-2], paths[:-1])
+        factors = []
+        for word, data in ((bare, V.data), (paid, V.data*np.where(extra, p, 1.)),
+                           (moved, shifted)):
+            record = (word**2) @ initial
+            a_path = np.r_[1., np.cumprod(data[paths[1:]-2]**2)]
+            assert abs(p*a_path[-1] - record[0]) < 1.e-12
+            factors.append(two_readers(p, a_path, record))
+        assert np.allclose(factors, [1, z, prefix], atol=1.e-12, rtol=0)
+        print("Paired odds from root, leaves, plain, each g, shifted BB:",
+              end, "%.12g %.12g %.12g" % tuple(factors))
+        if previous:
+            # Moving BOTH early deadlines to the previous g loses an
+            # entrance fee. A fee at the last g remains visible.
+            old = terminal[-1]
+            assert abs(factors[1]/old[0]-p*p) < 1.e-12
+            assert abs(factors[2]/old[1]-1) < 1.e-12
         terminal.append((z, prefix))
         print("Full exchange, leaves, raw A ratios (per exchange, shifted BB):",
               end, "%.12g %.12g" % (z, prefix))
@@ -663,6 +685,72 @@ def delivered_response(v):
               "%.12g %.12g" % (dist[0]/dist.sum(), rescaled))
     assert terminal[1][0] < terminal[0][0] < 1
     assert abs(terminal[1][1]-terminal[0][1]) < 1.e-12
+
+
+def cross_ratio(odds_table):
+    return odds_table[0, 1]*odds_table[1, 0]/(odds_table[0, 0]*odds_table[1, 1])
+
+
+def two_readers(p, a_path, record):
+    """Each pair of deadlines has its own normalization. Include all B.
+
+    This models two possible connection schemes. The sparse word itself
+    does not specify which one a physical reader receives.
+    """
+    # Unequal local efficiencies. The B operation is blind to the two
+    # switches on A. Even its response to individual names can vary.
+    left, right = (.73, .47), (.41, .37)
+    b = record[1:] @ np.where(np.arange(len(record)-1) % 2, .62, .53)
+    def read(through_end, L, R):
+        odds_table = {}
+        for i, j in product(range(2), repeat=2):
+            deadline = -1 if through_end or i or j else 0
+            a = p*a_path[deadline]*L[i]*R[j]
+            pa, pb = a/(a+b), b/(a+b)
+            assert pa > 0 and pb > 0 and abs(pa+pb-1) < 1.e-14
+            odds_table[i, j] = pa/pb
+        return odds_table
+    shared = cross_ratio(read(False, left, right))
+    assert abs(shared-a_path[-1]) < 1.e-12
+    assert abs(cross_ratio(read(True, left, right))-1) < 1.e-12
+    # Distinct sensitivities, constant within a reader. When both
+    # answers are collected only at g, neither intervention signals.
+    for late in (False, True):
+        O = read(late, (.73, .73), (.41, .41))
+        stable = all(abs(O[i, 0]-O[i, 1]) < 1.e-12 for i in range(2))
+        assert stable == (late or abs(a_path[-1]-1) < 1.e-12)
+    return shared
+
+
+def private_switches():
+    # No reader needs the other's record. Intervening on one encoding
+    # or disabling one reader does not change the other verdict.
+    def lines(x, y, i, j):
+        l = None if i is None else ((x ^ i) != (y ^ i))
+        r = None if j is None else (((x+j) % 2 + (y+j) % 2) == 1)
+        return l, r
+    for x, y, i, j in product(range(2), repeat=4):
+        q = (x != y)
+        assert lines(x, y, i, j) == (q, q)
+        assert lines(x, y, i, None) == (q, None)
+        assert lines(x, y, None, j) == (None, q)
+    # Every choice of three readings is compatible with both scales.
+    keys = list(product(range(2), repeat=2))
+    fixed = dict(zip(keys, [F(2, 3), F(3, 4), F(4, 5), F(9, 10)]))
+    for omit, z in product(keys, (F(1), F(1, 4))):
+        O = dict(fixed)
+        ratio = cross_ratio(O)
+        O[omit] *= z/ratio if sum(omit) == 1 else ratio/z
+        L, R = (O[0, 0], O[1, 0]/z), (1, O[0, 1]/(z*O[0, 0]))
+        assert all(O[i, j] == L[i]*R[j]*(z if i or j else 1) for i, j in keys)
+        assert all(O[k] == fixed[k] for k in keys if k != omit)
+    # Simple falsification at a non-unit scale. A single joint change
+    # to the early/early record can hide the entire loss.
+    O = dict(zip(keys, [F(4), F(1), F(1), F(1)]))
+    assert cross_ratio(O) == F(1, 4)
+    O[0, 0] *= F(1, 4)
+    assert cross_ratio(O) == 1 and len(set(O.values())) == 1
+    print("Private switches, any omitted cell, shared vs delayed:", F(1, 4), 1)
 
 
 def charging():
@@ -677,6 +765,88 @@ def charging():
     v.old_dial(markers)
     retained_gain(v, markers)
     delivered_response(v)
+    private_switches()
+    causal_receipts(v, markers)
+
+
+def causal_receipts(v, markers):
+    """Use the full-turn counter, with its T=n**12, not the early rate.
+
+    Test the graph of nearest-neighbour relays in #334. This graph need
+    not be the physical dependency graph of the program deciding the
+    matches. In particular a copy of the sign at each start changes it.
+    """
+    def ball(r):
+        # Exact count on the unrestricted 4D integer grid. An upper
+        # bound when the window clips the causal future of one site.
+        return sum(2**k * comb(4, k)*comb(r, k) for k in range(5))
+
+    seed = (0,)*4
+    reach = {seed}
+    for r in range(6):
+        assert len(reach) == ball(r)
+        reach |= {tuple(x[j]+s*(j == k) for j in range(4))
+                  for x in reach for k in range(4) for s in (-1, 1)}
+
+    # Relay across a cut: L_j is paired to R_{j+1}. One initially
+    # extra L and one unused L at the far end. Their sites differ.
+    for length in range(1, 9):
+        L = set(range(length+1))
+        R = set(range(1, length+1))
+        matched = {(x, x+1) for x in range(length)}
+        U = L - {x for x, _ in matched}
+        W = R - {x for _, x in matched}
+        assert U == {length} and W == set()
+        assert len(L)-len(R) == len(U)-len(W)
+        # Same local update on both sides, the sign arriving from 0.
+        for sources in ({0}, L):
+            cone = sources.copy()
+            for tick in range(length+1):
+                same_outside = (U-cone == W-cone)
+                assert same_outside == (sources == L or tick >= length)
+                if same_outside:
+                    assert len(L)-len(R) == len(U & cone)-len(W & cone)
+                cone |= {x+1 for x in cone if x < length}
+
+    print("Full turn: n, row, residual, minimum affected starts,"
+          " minimum grid radius, last relay distance")
+    for n in (32, 64, 128, 256):
+        def affine(x):
+            values = [0]*74
+            for j in (0, 5, 10, 15, 64, 65):
+                values[j] = n**6
+            values[64] += x[0]*n**5//8
+            return tuple(values)
+        signed = v.issued_differences(n, affine, markers)
+        peak, area, missing = v.local_box(n, signed)
+        assert len(signed) == 74 and peak == F(3, 16) and missing == [66]
+        T = n**12
+        cap = 96*192*(16*T)**3
+        unit = 128*(2*T)**4//n**8
+        for j, (minus, plus) in enumerate(signed):
+            delta = 2*(minus-plus)
+            assert F(delta, unit) == (F(3, 16) if j == 66 else 0)
+        demand = 2*(signed[66][0]-signed[66][1])
+        required = (demand+cap-1)//cap
+        assert required == area[66] == (n**4+196607)//196608
+        r = 0
+        while cap*ball(r) < demand:
+            r += 1
+        assert cap*ball(r-1) < demand <= cap*ball(r)
+        # Replay the actual one-step exchanges. At the sinks their
+        # unused unmatched counterparts still depend on the sign.
+        v.relayed_transfers(n, demand)
+        left, sinks = demand, {}
+        for pos in product(range(n//8), repeat=4):
+            if pos != seed:
+                sinks[pos] = min(cap, left)
+                left -= sinks[pos]
+                if left == 0:
+                    break
+        assert len(sinks) == required and sum(sinks.values()) == demand
+        far = max(map(sum, sinks))
+        assert far >= r and sum(v for x, v in sinks.items() if sum(x) < far) < demand
+        print(n, 66, peak, required, r, far)
 
 
 if __name__ == "__main__":
