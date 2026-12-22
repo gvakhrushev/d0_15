@@ -1,4 +1,4 @@
-"""Finite checks for §§29–87, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–88, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3264,6 +3264,7 @@ def exact_alphabet(add, mul, scale, zero, one, a, p, solutions, B):
         assert any(v % 2 for v in bad) and residue(bad) not in (residue(one), residue(c))
     # Rays of individual columns do not record their relative signs.
     assert compose(tensor(X, X), left) != right
+    old_mean(add, mul, scale, zero, one, p, left, right, B, X, I, tensor, compose)
     # §85. The old medium is read after the command. A fixed reader
     # separates G|0>,G|1>, but G|1> overlaps V|0>. No frequency comparison.
     def cross(A, i, C, j):
@@ -3393,6 +3394,59 @@ def retained_book_event(traces, add, mul, scale, zero, one, p, solutions):
         assert uniform == (add(target, scale(Q(1, 16), power[4])) if reverse else target)
 
 
+def old_mean(add, mul, scale, zero, one, p, base, variant, B, X, I, tensor, compose):
+    # §88. No inverse of the unknown first tick. Build both reference
+    # reversals from the SECOND tick and bit permutations, then read once.
+    from functools import reduce
+    L, R = tensor(X, I), tensor(I, X)
+    S = [[one if i == j//2+2*(j % 2) else zero for j in BITS] for i in BITS]
+    reader = reduce(compose, (L, B, S, B, S, R, L, B, L))
+    actual = [compose(reader, compose(B, A)) for A in (base, variant)]
+    assert actual[0] == tensor(I, I)
+    powers = [one]
+    for _ in range(22):
+        powers.append(mul(powers[-1], p))
+    r = add(scale(2, powers[2]), powers[9])
+    assert r == add(scale(32, p), scale(-19, one))
+    def weight(bits):
+        return powers[len(bits)+bits.count("B")]
+    def score(w):
+        return int(w.startswith(("AAAA", "ABA", "BAA", "BB")))+int(w.startswith(("AAAA", "BAA")))
+    names = ("AA", "AB", "BA", "BB")
+    start, shifts = zero, []
+    for s, bits in enumerate(product("AB", repeat=3)):
+        suffix = "".join(bits)
+        f = [score(w+suffix) for w in names]
+        def mean(U, prior):
+            return add(*(scale(f[j], mul(prior[i], mul(U[j][i], U[j][i])))
+                         for i, j in product(BITS, repeat=2)))
+        assert mean(actual[0], [one]*4) == mean(actual[1], [one]*4)
+        m, n = (mean(U, list(map(weight, names))) for U in actual)
+        start = add(start, mul(weight(suffix), m))
+        factor = (scale(-1, one) if s < 2 else
+                  add(scale(3, one), scale(-2, r)) if s < 4 else r)
+        change = add(n, scale(-1, m))
+        assert change == mul(powers[9], factor)
+        shifts.append(mul(weight(suffix), change))
+    assert start == scale(6, powers[4])
+
+    # Independent exact margin for the 8 possible locations of a reversal.
+    # Sign of x+y*p via p=(sqrt(5)-1)/2 with integer comparisons only.
+    def nonneg(z):
+        x, u, y, v = z
+        assert u == v == 0
+        t = 2*x-y
+        return (t >= 0 or 5*y*y >= t*t) if y >= 0 else (t >= 0 and t*t >= 5*y*y)
+    tight = False
+    for mask in range(1, 256):
+        gap = add(*(z for i, z in enumerate(shifts) if mask & (1 << i)))
+        if not nonneg(gap):
+            gap = scale(-1, gap)
+        assert nonneg(add(gap, scale(-1, powers[22])))
+        tight |= gap == powers[22]
+    assert tight
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -3455,6 +3509,7 @@ if __name__ == "__main__":
     print("Old medium bit: common reader error d*p^6/8, tagged readers can agree on every old bit")
     print("G12: old bit in two codes detects raw gain at different degrees, but not a unitary reversal")
     print("Book I: both recorded answers unchanged, score rises by p^8/2 (source) or p^4/16 (uniform)")
+    print("Natural order: one old mean after a forward check from tick two, exact margin p^22/2")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

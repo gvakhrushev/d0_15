@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82 and §§85–86. This file uses the existing verification
+/-! Results on the second line, §§60–82 and §§85–86 and §88. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1018,6 +1018,35 @@ theorem scene_isometry {ι : Type} [DecidableEq ι] (o j : ι)
   · rw [if_neg h]
     exact (mul_eq_zero.mp (plain i k h)).resolve_left hc
 
+/-- The same two old events read once, in the original prefix order.
+The six positive deviations cannot cancel a loss from AA*. The unknown
+integer coefficients u,v encode the remaining suffix mass minus twice AB*. -/
+theorem prefix_no_cancel {p : ℝ} (irr : Irrational p) (gold : p+p^2 = 1)
+    (a b c d u v : ℤ) (ha : 0 ≤ a ∧ a ≤ 1) (hb : 0 ≤ b ∧ b ≤ 1)
+    (hc : 0 ≤ c ∧ c ≤ 1) (hd : 0 ≤ d ∧ d ≤ 1)
+    (balance : (a:ℝ) + b*p - 3*(c*p+d*p^2) = (32*p-19)*(u+v*p)) :
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 ∧ u = 0 ∧ v = 0 := by
+  let x : ℤ := a-3*d+19*u-32*v
+  let y : ℤ := b-3*c+3*d-32*u+51*v
+  have eq : (x:ℝ) + y*p = 0 := by
+    dsimp [x,y]
+    push_cast
+    linear_combination balance + (3*(d:ℝ)+32*v) * gold
+  have hz : y = 0 := by
+    by_contra hn
+    apply irr.ne_rational (-x) y
+    rw [eq_div_iff (by exact_mod_cast hn : (y:ℝ) ≠ 0)]
+    push_cast
+    linarith
+  rw [hz, Int.cast_zero, zero_mul, add_zero] at eq
+  have hx : x = 0 := by exact_mod_cast eq
+  dsimp [x,y] at hx hz
+  have res : 32*a+19*b = 57*c+39*d+55*v := by linarith
+  have digit (i : ℤ) (hi : 0 ≤ i ∧ i ≤ 1) : i = 0 ∨ i = 1 := by omega
+  rcases digit a ha with rfl | rfl <;> rcases digit b hb with rfl | rfl <;>
+    rcases digit c hc with rfl | rfl <;> rcases digit d hd with rfl | rfl <;> omega
+
+#print axioms prefix_no_cancel
 #print axioms rotated_test
 #print axioms scene_isometry
 #print axioms old_port_loss
