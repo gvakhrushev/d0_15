@@ -1247,6 +1247,162 @@ def comparison_unit(c, markers):
             assert ratio == Q(3,16)*det and wide == 2*sheet
 
 
+def paired_inputs():
+    """Late verification of the old bit on two delivered positions.
+    First allow arbitrary truth tables. Then use only reversible
+    corrections and permutations on the full occupied alphabet."""
+    from itertools import product
+    from collections import Counter
+
+    bit = (0,1)
+    names = tuple(product(bit,repeat=3))
+
+    def recovers(pairs):
+        outputs = {}
+        for key,y in pairs:
+            if key in outputs and outputs[key]!=y:
+                return False
+            outputs[key] = y
+        return True
+
+    counts = Counter()
+    for table in product(bit,repeat=8):
+        for theta in bit:
+            answers = dict(zip(names,table))
+            def row(b,z,s):
+                return b^1^answers[b,z,s],z^theta^s
+            broken = 0
+            for b,z in product(bit,repeat=2):
+                x,y = (b,z,0),(1-b,1-z,1)
+                assert row(*x)[1]==row(*y)[1]
+                assert (answers[x]!=answers[y])==(row(*x)==row(*y))
+                broken += row(*x)==row(*y)
+            # With the old relative bit known there are just two
+            # candidate inputs for each delivered calibration and parity.
+            pair = recovers(((row(b,z,s),b^z),b) for b,z,s in names)
+            assert pair==(broken==0)
+            imbalance = sum((1-2*s)*answers[b,z,s] for b,z,s in names)
+            assert abs(imbalance)<=broken
+            bare = recovers((row(b,z,s),b) for b,z,s in names)
+            alone = recovers((row(b,z,s)[0],b) for b,z,s in names)
+            assert not alone or bare
+            assert not bare or pair
+            counts.update({"relative":int(pair),"two":int(bare),"one":int(alone)})
+    assert counts=={"relative":32,"two":8,"one":4}
+    print("Late old bit: all tables and orders, readable on one, two, two plus old parity",
+          512,counts["one"],counts["two"],counts["relative"],flush=True)
+
+    # Four marks, last has no successor. An actual letter contains
+    # the two binary digits of the mark, b, z, and the submission.
+    # All five are occupied pairs. Retain every AA and BB refusal.
+    raw = tuple(product(range(4),repeat=5))
+    active = {w:tuple(v-1 for v in w) for w in raw if all(v in (1,2) for v in w)}
+    order = tuple(range(4))
+    def word(u,b,z,s):
+        return (1+u//2,1+u%2,1+b,1+z,1+s)
+    assert len(raw)==1024 and len(active)==32
+    assert set(active)=={word(u,b,z,s) for u in order for b,z,s in names}
+    den = {w:sum(2+(a>>1)+(a&1) for a in w) for w in raw}
+    E,l = len(raw),3
+    N = E**l
+
+    def audit(chart,choice):
+        # u may be readdressed after s. No rewriting b or initial z.
+        prep = dict(zip(raw,raw))
+        for w,(h,k,b,z,s) in active.items():
+            u = 2*h+k
+            prep[w] = word(choice[s,z,u],b,z,s)
+        inverse = {w:a for a,w in prep.items()}
+        assert len(inverse)==E and all(den[prep[w]]==den[w] for w in raw)
+        broken,early_ok,two_ok,phys = [],[],[],[]
+        for theta in bit:
+            actual = dict(zip(raw,raw))
+            for w,(h,k,b,z,s) in active.items():
+                r = 2*h+k
+                actual[w] = word(r,b^1^chart[s][r],z^s^theta,s)
+            assert all(actual[actual[w]]==w and den[actual[w]]==den[w] and
+                       inverse[actual[actual[prep[w]]]]==w for w in raw)
+            K = sum(actual[w]==w for w in raw)
+            # For the three-place cyclic step with gates id,id,actual,
+            # a fixed list is exactly (w,w,w) with actual(w)=w.
+            assert K==E-32+4*sum(chart[theta])
+            # All birth and handoff modes in Sk34. The heat is common
+            # because prep is uncomputed after the reverse pass.
+            phys.append((N*N//2-1,N*N//2+2*(N*N-N)+(2*l-4)*(N-K)))
+            def read(u,b,z,s):
+                return actual[prep[word(u,b,z,s)]][2:4]
+            faults = 0
+            no_late = []
+            with_late = []
+            for u in order[:-1]:
+                for b,z in product(bit,repeat=2):
+                    p,q = read(u,b,z,0),read(u,1-b,1-z,1)
+                    assert p[1]==q[1]
+                    faults += p==q
+                for b,z,s in names:
+                    o,t = read(u,b,z,s)
+                    R = int(t==1+z)
+                    assert R==int(s==theta)
+                    no_late.append(((u,o),b))
+                    with_late.append(((u,o,t),b))
+                    # The independent line may use either submission.
+                    # True local old/new returns supply the relative
+                    # letter, even with no knowledge of the actual order.
+                    for other in bit:
+                        _,v = read(u,b,z,other)
+                        R2 = int(v==1+z)
+                        assert (other^R^R2)==s
+                        assert (o-1)^1^chart[other^R^R2][choice[other^R^R2,z,u]]==b
+            broken.append(faults)
+            early_ok.append(recovers(no_late))
+            two_ok.append(recovers(with_late))
+        assert phys[0][0]==phys[1][0]
+        a0,a1 = (4*sum(v) for v in chart)
+        assert phys[1][1]-phys[0][1]==(2*l-4)*(a0-a1)
+        assert min(broken)>=max(0,abs(a0-a1)-4)
+        return broken,early_ok,two_ok,phys
+
+    attained = Counter()
+    for c0,c1 in product(product(bit,repeat=4),repeat=2):
+        chart = c0,c1
+        a,d = sum(c0),sum(c1)
+        common = min(a,d,3)
+        choice = {}
+        for s,num in enumerate((a,d)):
+            target = tuple(int(u<max(common,num-1)) for u in order[:-1])+(int(num>common),)
+            assert sum(target)==num
+            for old,new in zip(sorted(order,key=target.__getitem__),
+                               sorted(order,key=chart[s].__getitem__)):
+                assert target[old]==chart[s][new]
+                for z in bit:
+                    choice[s,z,old] = new
+        broken,early,late,_ = audit(chart,choice)
+        needed = 4*max(0,abs(a-d)-1)
+        assert broken==[needed]*2 and early==late==[not needed]*2
+        attained[needed]+=1
+    assert sum(attained.values())==256 and max(attained)==12
+    print("Late old bit: exact minima (pairs, chart pairs), raw letters, full lists",
+          sorted(attained.items()),E,N,flush=True)
+    balanced = ((1,0,1,0),)*2
+    shifted = {(s,z,u):u^z^s for s,z,u in product(bit,bit,order)}
+    failed = {(s,z,u):u^s for s,z,u in product(bit,bit,order)}
+    good = audit(balanced,shifted)
+    bad = audit(balanced,failed)
+    assert good[:3]==([0,0],[False,False],[True,True])
+    assert bad[:3]==([12,12],[False,False],[False,False])
+    assert good[3]==bad[3] and good[3][0]==good[3][1]
+    # Equality across two preparations, independently occupied in z
+    # and sigma, needs no information about the correct theta.
+    for u,theta,x,y in product(order[:-1],bit,names,names):
+        def parity(row):
+            b,z,s = row
+            rank = shifted[s,z,u]
+            return (b^1^balanced[s][rank])^(z^theta^s)
+        assert (parity(x)==parity(y))==(x[0]==y[0])
+    print("Late old bit: paired conflicts on two equal-price arrangements",
+          good[0],bad[0],flush=True)
+
+
 def nested_clock(c, markers):
     """First receipts in P, then selected old receipts in Pi <= P.
     The old paid exchange is read at the very next occupied root.
@@ -1849,6 +2005,7 @@ def association(dial, markers):
             missed=set()
             energy=Q(0)
             signed=[]
+            extra=0
             peak=Q(0)
             for i,row in enumerate(counts):
                 for side,shift in enumerate(row):
@@ -1858,6 +2015,7 @@ def association(dial, markers):
                     bias=Q(-shift//16,L*G)
                     assert bias*D==(-1)**tau*d
                     assert (abs(shift)+16*G-1)//(16*G)==math.ceil(L*abs(bias))
+                    extra = max(extra,max(0,abs(shift)//16-G))
                     if L*abs(bias)>1:
                         missed.add(i)
                     peak=max(peak,abs(bias))
@@ -1868,6 +2026,10 @@ def association(dial, markers):
                 assert peak*D==Q(3,16) and L*peak==Q(math.isqrt(n),6)
                 assert L*L*energy/148==Q(n,36*74)
                 assert sum(signed)==0 and energy>0  # erasing the side first loses everything
+                assert Q(extra,G)==Q(math.isqrt(n),6)-1
+            assert Q(extra,G)==max(0,L*peak-1)
+            assert (extra==0)==(label=="two")
+            print("Late old bit: min extra pairs in units of G",n,label,Q(extra,G))
             exponent=math.comb(L,2)*math.log1p(-float(peak**2))
             x=float(Q(math.comb(L,2))*peak**2)
             assert -1.00000000001*x <= exponent <= -.99999999999*x
@@ -2676,6 +2838,7 @@ if __name__ == "__main__":
         receipt_calibration(owner, markers)
         first_wait(owner, markers)
         nested_clock(owner, markers)
+        paired_inputs()
         smooth_saddle(dial, markers)
         comparison_unit(owner, markers)
         archive_overlap(owner, markers)
