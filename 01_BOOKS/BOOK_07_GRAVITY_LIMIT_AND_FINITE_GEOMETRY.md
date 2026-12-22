@@ -1,6 +1,6 @@
 # BOOK 07 — Gravity Limit and Finite Geometry
 
-**What needs independent review?** Can a receiver recover an old letter when one new letter is missing? How much can a payment at a delayed output change the two matter weights? The [proposed derivation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) uses both answers on the same record, under both signs of every allowed change.
+**Which equation fixes the energy?** [The mixed comparisons](#0753-which-equation-is-missing) leave one constant under the local scale and current conditions. [One small interval](#0754-what-one-causal-interval-can-measure) can test it in the limit. **What needs independent review?** Can a receiver recover an old letter when one new letter is missing? How much can a payment at a delayed output change the two matter weights? The [proposed derivation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) uses both answers on the same record, under both signs of every allowed change.
 
 **Standard-language guide.** A record stores information available to a later test. A projection selects degrees of freedom in a specified space. An operator on that space can have a
 spectrum, a heat trace and a first variation. A physical source requires the last of these on the full space of allowed changes. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
@@ -1795,6 +1795,214 @@ At fixed entrance charge, $r$ is the absolute price change divided by the gain o
 [Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4019-L4050) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes. Removing matter while keeping the metric fails rows 1 and 5. The affine counterexample fails row 66. With $T=n^{12}$ the bound would be $9/8$, missing that counterexample. Indices start at zero.
 
 **Can the earlier answer still be recovered?** On [one proposed connection](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения), let the two holders exchange one old letter and one new letter if the internal answer is wrong. Leave all names in the count. If AB becomes BA, the new first letter is B. A second valid output BB has the same first letter, yet its input was BB. Withholding just the second letter makes the two previous answers indistinguishable, even if every other output is visible. [Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L3330-L3401) checks the implication for a permutation on the entire record. The [previous delay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5817-L5890) also detects the error on the continued input. This test requires a physical link to the previous record. Giving the reader both letters lets it invert the transfer.
+
+## 07.53 Which equation is missing?
+
+**A conditional reduction.** The [closure study, §§3–12](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#7-остаётся-одна-константа) identifies a precise way in which local field tests can miss a solution of the wrong equations. The missing number can be checked at one point of a smooth connected region. [§07.54](#0754-what-one-causal-interval-can-measure) gives a second way to measure it. Neither calculation makes a probe compulsory.
+
+Use signature $(+---)$, $\det e>0$, $g=e^\mathsf T\eta e$ and a connected smooth patch. Keep **all 74** independent coordinates through the variation. Solve the 24 equations for the difference of the two connections and eight for $y_a$. Use the 24 common connection equations to obtain Levi-Civita transport. Only then pass from the 16 coframe components to a symmetric metric response, with the six frame rotations accounted for. Set
+
+$$
+\begin{aligned}
+ \Phi_a&=\log\ell_a,\quad a=0,15,\qquad
+ \Sigma=\Phi_0+\Phi_{15},\quad D=\Phi_0-\Phi_{15},\\
+ b_a&=\Box_g\Phi_a,\qquad b_\pm=b_0\pm b_{15},\qquad
+ J=\sum_a d\Phi_a\otimes d\Phi_a,\\
+ E&=G-3(J-\tfrac12g\,\operatorname{tr}_gJ),\qquad
+ \lambda=\tfrac14\operatorname{tr}_g E,\qquad S=E-\lambda g .
+\end{aligned}
+$$
+
+The target is $E=0$ and both $b_a=0$. For compactly supported variations the sign of $W$ in [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03271-what-the-price-at-one-starting-point-measures) gives
+
+$$
+ \delta W=\int\det(e)\big[-\tfrac12 E^{\mu\nu}\delta g_{\mu\nu}
+                              +3\sum_a b_a\delta\Phi_a\big]\,d^4x.
+$$
+
+Take the regular limits of (Ск35–40) at the same points. The local scale identity and the relative current give
+
+$$
+ w=\lim\frac{W_x}{h^4\det e_x},\qquad
+ -2w=R_*=\operatorname{tr}_g E+3b_+,\qquad
+ b_-=\lim\frac{I_x^{(0)}-I_x^{(15)}}{3h^4\det e_x}.
+$$
+
+The term $-3\Box_g\Sigma/2$ survives in $w$ even when a boundary integral drops out of the variation. Group by the actual start of the square. A subdevice cut out of the clock can have a different background and charge.
+
+### Nine mixed readings
+
+In an orthonormal frame $(u_0,u_1,u_2,u_3)$ take $E_{0i}$ and $E_{ij}$ for $i=1,2,3$ and $1\le i<j\le3$, respectively, giving six components in all. The normal $v=u_0+u_1+u_2+u_3$ has squared norm $-2$. It is orthogonal to each $z_i=u_0+u_i$. Subtract the known off-diagonal terms from $E(v,z_i)$ to obtain $d_i=E_{00}+E_{ii}$. Multiply the reading by $\sqrt2$ if a unit normal was used. Then
+
+$$
+ S_{00}=\tfrac14\sum_i d_i,\qquad
+ S_{ii}=d_i-S_{00},\qquad S_{ij}=E_{ij}\quad(i\ne j).
+$$
+
+The four sections give rank nine. Adding the trace gives determinant of absolute value four. For a realizable timelike section with unit spacelike normal $n$, tangent $z$ and $K(U,V)=g(\nabla_U n,V)$, contracted Codazzi gives $\mathrm{Ric}(n,z)=(\operatorname{div}K-d\,\operatorname{tr}K)(z)$. Subtract $3J(n,z)$ to obtain the mixed reading. All sections must use the same point and fields.
+
+### One number on each connected component
+
+Contracted Bianchi and symmetry of each scalar Hessian imply
+
+$$
+ \nabla^\mu E_{\mu\nu}=-3\sum_a b_a\partial_\nu\Phi_a,\qquad
+ d(e^{-2\Sigma}\lambda)=-e^{-2\Sigma}
+       \left(\operatorname{div}_g S+\tfrac12 R_*\,d\Sigma+
+                         \tfrac32 b_-\,dD\right).
+$$
+
+The second identity follows by writing $3b_+=R_*-4\lambda$. Consequently
+
+$$
+ S=0,\quad w=0,\quad b_-=0
+ \quad\Longleftrightarrow\quad
+ E=C e^{2\Sigma}g,\qquad b_0=b_{15}=-\tfrac23 C e^{2\Sigma}
+$$
+
+for a constant $C$ on the component. The forward implication uses connectedness. Substitution proves the converse. No division by a field gradient occurs.
+
+The missing direction changes $\mu=\det(e)e^{2\Sigma}=\sqrt{\det(\ell_0 e)\det(\ell_{15} e)}$. Nine trace-free metric variations, opposite scalar shifts and the common scaling of §03.27.1 span the 11 directions preserving this density among the 12 field coordinates. On this family $\delta W=-C\,\delta\int\mu\,d^4x$. Counting the same number of words, or conserving their Golden mass, does not establish conservation of $\mu$.
+
+**A decisive test.** At any one interior point take a unit timelike $u$. An independent reading $E(u,u)=0$ sets $C=0$. On an initial spacelike slice this can be evaluated using [the Gauss constraint](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#9-откуда-получить-последнее-число) before any future acceleration is known. Equivalently use one scalar counter on the same record. Its limiting signed density for $W$ is
+
+$$
+ \frac{3\det(e)}{\ell_0} b_0=-\frac{2\det(e)}{\ell_0}C e^{2\Sigma}.
+$$
+
+At fixed gain the price has the opposite sign. Either one-sided unit change whose normalized response tends to zero suffices here. This is where an actual right to a single interior comparison would matter **after** the other conditions have been established. [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) exhibits $C=15/16$ and a failure of a single calibration when the relative equation is dropped.
+
+A zero total flux of $\nabla\Sigma$ through **all** sides of a compact subregion of positive volume also fixes $C$. Integrate $b_+=-4Ce^{2\Sigma}/3$ and apply the divergence theorem. A chain of overlapping patches passes a zero calibration along if the same value of $e^{-2\Sigma}\lambda$ can be evaluated on each overlap. Appending a word to a clock does not guarantee either boundary condition.
+
+If the whole metric equation is already known there is a shorter argument. For $E=0$, either $b_-=0$ or $w=0$ suffices. In the first case $b_+d\Sigma=0$. On the open set where $b_+\ne0$, $\Sigma$ would be locally constant, contradicting $b_+=\Box_g\Sigma$. In the second case $b_+=0$ and the same argument applies to $b_-dD=0$. The [circle example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) shows what the metric alone misses.
+
+### What survives small errors
+
+Let $U$ be a fixed coordinate cube, with uniform bounds on $g,g^{-1},\Phi_a$ and their first derivatives. Use positive component $L^2(d^4x)$ norms. Choose bounded unit timelike $u$ and fixed $\rho\ge0$ of integral one in $L^2(U)$. With $A=\int\rho E(u,u)$,
+
+$$
+ \|E\|_2+\|b_0\|_2+\|b_{15}\|_2
+ \le C_U\big(\|S\|_2+\|R_*\|_2+\|b_-\|_2+|A|\big).
+$$
+
+Indeed the identity for $q=e^{-2\Sigma}\lambda$ bounds $\|dq\|_{H^{-1}}$ by the first three errors, moving the derivative of $S$ onto the test function. For $f=q-\bar q$, take $V\in H^1_0$ with $\operatorname{div}V=f$ and $\|V\|_{H^1}\le C\|f\|_2$ by [Durán, Theorem 3.2](https://arxiv.org/pdf/1103.3718). Then $\|f\|_2^2=-\langle dq,V\rangle$. The coefficient of $\bar q$ in $A$ is $\int\rho e^{2\Sigma}$, bounded away from zero. This controls the mean, then $\lambda$ and both scalar errors. A single point cannot replace the fixed average in this norm.
+
+The estimate concerns smooth interpolants. Weak convergence of derivatives alone can leave an additional stress. For example $k^{-1}\sin(kx)$ vanishes uniformly while the square of its derivative has weak limit $1/2$. Control the quadratic terms of both the fields and the connection. [Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0242-which-difference-detects-a-missing-mode) explains the lattice obstruction. For the [original clock](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) one must still bound the gain, the full lift, every earlier issue and all independent responses. In particular, varying $K=h\omega$ costs a factor $1/h$ relative to a variation in $\omega$. The continuum reduction cannot supply this rate.
+
+## 07.54 What one causal interval can measure
+
+The [first study, §§6–13](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#6-как-выбрать-события-d0) reconstructs the metric response from ten directions and uses three more to test it. Combining its pair statistic with triples gives another option. Within **one** small interval we can test the timelike component $E(u,u)$, the trace, and both scalar equations. This directly measures the missing number in §07.53 under the hypotheses there. The reduction below uses no field value at the centre or at either tip.
+
+### What a sample must represent
+
+Take a convex normal neighbourhood of a common physical centre. The tips lie on a timelike geodesic at proper times $\pm\tau/2$, with unit tangent $u$ at the centre. Use only the $N$ interior events with equal sampling weights for physical volume. For each event $i$ let $p_i,q_i$ count all strict predecessors and successors. Then
+
+$$
+ C_2=\sum_i p_i=\sum_i q_i,\quad C_3=\sum_i p_iq_i,\quad
+ f_k=C_k/(N)_k,\qquad (N)_k=N(N-1)\cdots(N-k+1).
+$$
+
+Use the [order and measure tests in Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) first. In particular, the order of whole packets in a single path fails the flat test. The three-chain measurement requires at least one triple.
+
+For volume sampling the flat fractions are $1/20$ and $1/2100$. Apply [Roy, Sinha and Surya, equations (9), (31)–(32), (53)](https://arxiv.org/pdf/1212.0631) to the expected counts. Divide the $k$-chain expression by the $k$th power of the volume factor. In dimension four their coefficients are $\alpha_k=-4k/[12(4k+2)(4k+6)]$ and $\beta_k=4k/[12(4k+6)]$. Subtract $k$ times the first-order volume coefficients and reverse the scalar curvature sign for $(+---)$. For independent uniform points conditioned on $N$ the same ratio is the probability that a specified ordered tuple forms the chain. This gives the leading equations
+
+$$
+\begin{aligned}
+ d_2&=(1-20f_2)/\tau^2=(2R+6R_{uu})/315+o(1),\\
+ d_3&=(1-2100f_3)/\tau^2=(4R+14R_{uu})/315+o(1),\\
+ R&=(2205d_2-945d_3)/2+o(1),\qquad
+ R_{uu}=-315d_2+315d_3/2+o(1).
+\end{aligned}
+$$
+
+The observed fractions must differ from their volume values by $o(\tau^2)$. A formula for the mean alone supplies no such guarantee. The large coefficients in the inverse matter for errors.
+
+### Three averages of the same two fields
+
+Write $\Phi=(\Phi_0,\Phi_{15})$. Normalize each of the following weights by its own sum. Call the resulting two-component means $m_j$ and the mean squared deviations from these means $v_j\tau^2$. The square sums both field components. The last two columns are moments of unit-duration flat normal coordinates in the rest frame of $u$.
+
+| Index | Event weight | Interpretation | Time square $a_j$ | One spatial square $c_j$ |
+|---|---|---|---:|---:|
+| 1 | $1$ | Event | $1/60$ | $1/30$ |
+| 2 | $p_i+q_i$ | Uniform choice of an endpoint of a strict pair | $17/420$ | $2/105$ |
+| 3 | $p_iq_i$ | Middle of a strict triple | $1/84$ | $1/63$ |
+
+For the table, put $X=(t,\mathbf x)$, $r=\|\mathbf x\|<1/2-|t|$ and $F_\pm=((1/2\mp t)^2-r^2)^2$. These are the volume fractions of the two subintervals at $X$. Average against $1,(F_++F_-)/2,F_+F_-$ with the flat volume element. Their normalizers are $1,1/20,1/2100$. For each moment integrate $t^2$ or $r^2/3$ with radial element $4\pi r^2\,dr\,dt$ and divide by the weighted volume. [The exact calculation](../05_EXPERIMENTS/CausalIntervals/check_interval.py) also tests the signs on nonconstant volume densities.
+
+In scaled normal coordinates assume the three sampling laws have first moments $o(\tau)$ and second moments equal to the table up to $o(1)$, with mixed entries $o(1)$. For a smooth small physical diamond, the metric in those coordinates differs from its central value by $O(\tau^2)$. The volume factors differ by that order and the coordinate light speeds lie between $1-C\tau^2$ and $1+C\tau^2$. The two flat cones bound the local future sets by integration along a causal curve and by the straight segment in the narrower cone. The volume of the difference on a bounded scaled box is $O(\tau^2)$. Apply the same estimate to each of the finitely many relations in a pair or triple. Thus the integrals differ from the symmetric flat ones by $O(\tau^2)$ for bounded integrands. A dependent record has to meet the moment and count bounds separately.
+
+Let $H_a=\nabla^2\Phi_a$. Taylor expansion at the physical centre $o$ gives
+
+$$
+ \begin{aligned}
+ (m_j)_a &=\Phi_a(o)+\tfrac12\tau^2
+      [(a_j+c_j)H_a(u,u)-c_j b_a]+o(\tau^2),\\
+ v_j &=(a_j+c_j)J(u,u)-c_j\operatorname{tr}_gJ+o(1).
+ \end{aligned}
+$$
+
+The variance uses its own mean since the squared mean displacement is $O(\tau^4)$. Eliminate the unknown centre and the longitudinal Hessian in the first line. Solve the second line using $j=1,2$. This yields
+
+$$
+ \begin{aligned}
+ (b_0,b_{15})&=\frac{-1050m_1+735m_2+315m_3}{8\tau^2}+o(1),\\
+ J_{uu}&=(-240v_1+420v_2)/13+o(1),\\
+ \operatorname{tr}_g J&=(-750v_1+630v_2)/13+o(1).
+ \end{aligned}
+$$
+
+A constant shift of either field cancels exactly. The interval itself must still have the stated geometric meaning. Using the field at a coordinate midpoint in the earlier mean-minus-centre test can give a spurious $2\sqrt2/3$ on the [straight history](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#9-одна-метрика-разные-уравнения).
+
+### One absolute comparison
+
+Now form $\lambda=(-R+3\operatorname{tr}_gJ)/4$ and $E_{uu}=R_{uu}-R/2-3(J_{uu}-\operatorname{tr}_g J/2)$. An alternative uses pairs alone,
+
+$$
+ B=\tfrac{315}2 d_2+(4410v_1-5670v_2)/13
+     =3S(u,u)-7\lambda+o(1).
+$$
+
+For an independent algebraic check use $L=\sum_{i\prec j}(\Phi_j-\Phi_i)/(N(N-1))$. In the flat ordered pair the three future-directed increments from tip to tip are exchangeable. Permuting the increments preserves their sum, the cone constraints and the integration measure. Their mean is $u/3$ at unit duration. Multiplying by the pair fraction gives $L/\tau=\partial_u\Phi/60+o(1)$ under the corresponding first moment bound. Hence another expression for the same limit is $315d_2/2+90v_1-48600\,|L|^2/\tau^2$.
+
+On the family of §07.53 this test has limit $-7Ce^{2\Sigma}$. A **single shrinking family** at one point with $B\to0$ then fixes $C=0$ throughout the component. A finite sample cannot establish this limit. Without the nine projections a zero of $B$ alone permits cancellation between $S$ and $\lambda$. [The tests](../05_EXPERIMENTS/CausalIntervals/README.md) recover $-105/16$ on the extra expanding solution. Agreement between the calculated and observed geometry would still need an explanation of why the physical price makes this response vanish.
+
+### Compare a pair count directly to the price
+
+Use the rest frame at one point, in coordinates with $e=I$ there. Let $d$ be the signed limiting density of the $e^0{}_0$ variation of $W$, before the sign reversal in the bill. Then $d=-E_{00}$. Let $I$ be the limit of $(I^{(0)}_x-I^{(15)}_x)/h^4$. Combining the **pair** expression for $B$ with [the independent clock readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03273-use-the-issued-centre-unchanged) gives
+
+$$
+ \begin{aligned}
+ S_{00}&=(B-7d)/10,\qquad \lambda=(-B-3d)/10,\\
+ b_0&=(-2w-4\lambda+I)/6,\qquad
+ b_{15}=(-2w-4\lambda-I)/6 .
+ \end{aligned}
+$$
+
+Indeed $B=3E_{00}-10\lambda$ and $I=3b_-$. Neither the triple count nor either individual scalar variation enters these formulas. They can therefore be used as checks. On the reduced family of §07.53 the three determinations must satisfy
+
+$$
+ B=7d=\tfrac72\ell_0\,\partial_{\ell_0}W\big|_{\rm density}
+   =-7C e^{2\Sigma}.
+$$
+
+For $C\ne0$, $|d|$ stays separated from zero. With $n=4^j$, $T=n^{12}\sqrt n$ and $N_D=(n/16)^4$ the [old address](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) tolerates only $9/(8\sqrt n)$. Thus if both old readings must succeed at the **same** physical point along this sequence, even for one chosen side of the temporal comparison, $C=0$. This last step uses the stated order, a regular lift, the same gain on both settings and negligible other price changes at the normalized scale. It presupposes all three reduced conditions throughout the component. If $S$ is unknown this single address cannot replace the other field equations.
+
+The [joint test](../05_EXPERIMENTS/CausalIntervals/check_price.py) compares the two procedures on four smooth backgrounds with matching derivatives through order two. To use the result on an actual record, the event distribution and the price must refer to that same record with an independently fixed clock and scale.
+
+### Nine directions and four checks
+
+With a common frame use the six boosts $(5/4,\pm 3\mathbf e_i/4)$ and the three $(9/7,4(\mathbf e_i+\mathbf e_j)/7)$ for $1\le i<j\le3$. Write $d_{\pm i},d_{ij}$ for their $E_{uu}$ estimates and take one independent trace $4\lambda$ from the first boost using triples. In the limit,
+
+$$
+ \begin{aligned}
+ E_{00}&=(36\lambda+8\sum_i(d_{+i}+d_{-i}))/84,\\
+ E_{0i}&=4(d_{+i}-d_{-i})/15,\qquad
+ E_{ii}=(8(d_{+i}+d_{-i})-25E_{00})/9,\\
+ 32E_{ij}&=49d_{ij}-81E_{00}-72(E_{0i}+E_{0j})-16(E_{ii}+E_{jj}).
+ \end{aligned}
+$$
+
+These equalities follow by contracting the same symmetric tensor with each velocity. The trace is a tenth scalar datum. With the [original thirteen directions](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), the rest direction and the final three are now independent checks of the fit. Compare the trace and both wave readings across all directions as well. Shared events induce correlations, so these checks need not be statistically independent. If triples are too noisy, the original ten-direction estimate and its three checks remain available.
 
 ## Sources for the historical notation
 

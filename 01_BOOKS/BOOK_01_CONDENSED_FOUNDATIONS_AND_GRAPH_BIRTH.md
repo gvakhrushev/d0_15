@@ -5,7 +5,7 @@ answers and the order in which records are made. Then choose the finite comparis
 
 Three results do different work here.
 
-1. Correct comparison requires distinguishable records (§01.1). The verification contract permits several encodings.
+1. Correct comparison requires distinguishable records (§01.1). [What can the reader actually distinguish by the deadline?](#0125-who-can-distinguish-two-histories-in-time)
 2. A binary tower with specified direct and return weights has a unique positive
   normalized root (§01.6). This calculation uses the composition and stopping rules.
 3. The number of zones depends on how comparisons are identified. Determining their sizes requires further data (§01.8 and §01.22a).
@@ -2640,6 +2640,36 @@ $$
 Conjugation permutes the summands, so the average commutes with the action. For the eight cyclic shifts, every diagonal input gives the mean times $I$, for example $(9/2)I$ for entries $1,\ldots,8$ (`D0-IM-004`). The one-step shift itself survives unchanged and is nonscalar. A visit to each label alone does not imply equal weights.
 
 For a physical return, [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) needs the actual step and the active projection on the same history. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) explains what information can survive the projection.
+
+## 01.25 Who can distinguish two histories in time?
+
+The [finite comparison contract](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean) tells us to retain histories separated by a required future answer. For an action due now, specify the holder $i$, deadline $t$, permitted adaptive strategies $\pi$ and transcript $o$. A readable refusal counts. Unavailability is a datum only if the holder can observe it. Write
+
+$$
+ h\sim_{i,t}h' \quad\Longleftrightarrow\quad
+ \Pr(o\mid h,\pi)=\Pr(o\mid h',\pi)\quad\text{for every permitted }\pi,o .
+$$
+
+Compute a deterministic finite table backwards from the deadline. At each step compare the immediate outputs and the successor classes for every available input. Preserve the time and recipient of each output. For stochastic histories compare laws of visible transcripts. A partition of hidden states that preserves all transition probabilities can be finer than this test.
+
+There are three levels of information. The researcher can know the full profile of future answers. A holder has its local data at the deadline. One actual run supplies one transcript. For example, one query can ask either coordinate of an unknown two-bit word. Each pair of words is separated by some query. No single such query identifies all four words. With a uniform stored bit $r$, an early answer $r\oplus b$ has the same law for both values of $b$. Releasing $r$ later restores $b$ exactly. The first test that separates the histories is the joint reading after that release.
+
+### The cost of replacing an experiment
+
+Let $C$ give the required answer law and $Q$ a proposed substitute. A common stochastic matrix $D$ can process the available output without seeing the hidden history. The finite [Blackwell comparison](https://arxiv.org/pdf/1701.07602) motivates the error
+
+$$
+ \min_D\max_h \tfrac12\sum_o|C(o\mid h)-(QD)(o\mid h)|.
+$$
+
+For the [two reference assignments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#3-что-теряется-при-подсчёте) both answers to the aggregate threshold are one. A named contact answers zero and one. Any processor of the constant output gives a common success probability $q$. The minimum of $\max(q,1-q)$ is $1/2$. Any extra preparation whose law is the same in both cases leaves the bound intact if its joint law with the available signal is also the same.
+
+There is a simple test even when the processor may drop outcomes. Suppose the two columns of a response table correspond to two prior histories. All entries are positive. Divide each first-column entry by its second-column entry. Applying any common nonnegative matrix to the rows gives weighted averages of the old ratios on each nonzero output row. Thus the largest ratio divided by the smallest cannot increase. Changing the units of either column or either row cancels from this quotient. If a purported continuation strictly reduces it, no common processing can reproduce the old table up to these unit changes. Conditioning the processing on the hidden history changes the experiment.
+
+For a staged protocol, marginalize all future outputs before checking a prefix. Later choices cannot change the law already received. In addition, the local action must be a function of the actual predecessors available to its holder. A perfectly reversible global permutation may fail this second test. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) applies the distinction to causal order.
+
+The input distribution matters even for a deterministic clock. In the [four-position calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py), two permutations $P,R$ of 65,536 words disagree on 65,280 successors. The answers $[y=Px]$ and $[y=Rx]$ differ on two values of $y$ for each such $x$. The fraction is $255/8388608$ on independent uniform pairs but $255/256$ on uniform pairs $(x,Px)$. A small error measured on independent inputs may thus miss most errors on actual continuations.
+
 ## Apparatus — sources & open obligations
 
 These notes preserve the source numbering of the earlier arguments. Use the hypotheses in the text and [current registry](../02_REGISTRY/claims.csv) when applying them.
