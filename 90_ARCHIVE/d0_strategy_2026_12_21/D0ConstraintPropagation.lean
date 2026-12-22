@@ -194,6 +194,28 @@ theorem opposite_tilts {c s a b x y z : ℝ}
   exact ⟨by linarith, (mul_eq_zero.mp hu).resolve_left (mul_ne_zero (mul_ne_zero (by norm_num) hs) hc),
     (mul_eq_zero.mp trans_y).resolve_left hs, (mul_eq_zero.mp trans_z).resolve_left hs⟩
 
+
+/-- The two polarizations are tested separately; the odd-in-tilt parts
+    exclude every real transverse response except the usual one. -/
+theorem transverse_prediction {a b : ℝ}
+    (h₁ : 2 - 2*a + b^2 = 0) (h₂ : b*(1+a) = 0) : a = 1 ∧ b = 0 := by
+  have ha : 1 ≤ a := by nlinarith [sq_nonneg b]
+  have hb := (mul_eq_zero.mp h₂).resolve_right (by linarith)
+  rw [hb] at h₁
+  exact ⟨by linarith, hb⟩
+
+/-- With complete calibration of the kernel, a single extra vector in the
+    image admits a lift with arbitrary prescribed representative. -/
+theorem retained_representative {V W : Type*}
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    (C : V →ₗ[ℝ] W) (U : Submodule ℝ V) (controls : LinearMap.ker C ≤ U)
+    {x y : V} (hx : x ∈ U) (same : C y = C x) : y ∈ U := by
+  have h : y - x ∈ LinearMap.ker C := by
+    rw [LinearMap.mem_ker, map_sub, same, sub_self]
+  simpa using U.add_mem (controls h) hx
+
+#print axioms transverse_prediction
+#print axioms retained_representative
 #print axioms replay_from_controls
 #print axioms opposite_tilts
 #print axioms unresolved_bound

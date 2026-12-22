@@ -434,18 +434,17 @@ def prediction_sector():
     assert all(G.T*eta*G == eta and G.det() == 1 and G[0,0]>=1 for G in frames)
 
     def recorded(R,V,H):
+        """Only the two visible blocks. Deliberately blank all 8 answers."""
         assert R[0,5]-R[1,4]+R[2,3] == 0
+        R, H = R.copy(), [z.copy() for z in H]
+        R[:3,:3] = sp.ones(3)*sp.nan
+        for z in H:
+            z[0,0] = sp.nan
         known = [R[i,j] for i in range(3,6) for j in range(i,6)]
         known += [R[i,j] for i in range(3) for j in range(3,6) if (i,j)!=(2,3)]
         known += [z[i,j] for z in H for i,j in combinations_with_replacement(ids,2)
                   if (i,j)!=(0,0)]
-        assert len(known) == 32
-        missing = [R[i,j] for i in range(3) for j in range(i,3)]+[z[0,0] for z in H]
-        # Actual candidate law, evaluated only on the controls.
-        predicted = [sum(entry(R,k,i,k,j) for k in space)+3*(V[i,:]*V[j,:].T)[0]
-                     for i,j in combinations_with_replacement(space,2)]
-        predicted += [sum(z[i,i] for i in space) for z in H]
-        assert missing == predicted
+        assert len(known) == 32 and sp.nan not in known
         return list(V)+known+[u*v for u,v in combinations_with_replacement(list(V),2)]
 
     def rank(table):
@@ -530,6 +529,120 @@ def prediction_sector():
     print("With the initial scalar omitted: lambda=-3H^2, C00=3H^2.")
 
 
+def transverse_test():
+    """Do not read the Q of the calibration. Test what can be inferred for
+    any linear response consistent with the alternative cuts of one event."""
+    from itertools import combinations
+
+    pairs = list(combinations(range(4),2))
+    q = sp.Rational
+    ids = range(4)
+    eta = sp.diag(1,-1,-1,-1)
+    def move(R,G):
+        U = sp.Matrix([[G[i,k]*G[j,l]-G[j,k]*G[i,l] for k,l in pairs] for i,j in pairs])
+        return (U.T*R*U).expand()
+
+    def slot(i,j):
+        return pairs.index(tuple(sorted((i,j)))), 1 if i<j else -1
+
+    def set_pair(R,i,j,k,l,b):
+        m,u = slot(i,j)
+        n,v = slot(k,l)
+        R[m,n] = R[n,m] = u*v*b
+
+    def get_pair(R,i,j,k,l):
+        if i==j or k==l:
+            return 0
+        m,u = slot(i,j)
+        n,v = slot(k,l)
+        return R[m,n]*u*v
+
+    def ric(R):
+        return sp.Matrix(4,4,lambda i,j: sum(eta[k,k]*get_pair(R,k,i,k,j) for k in ids))
+
+    def boost(u):
+        G = sp.eye(4)
+        G[3,3] = G[0,0] = q(5,4)
+        G[0,3] = G[3,0] = u*q(3,4)
+        return G
+
+    def pol(v):
+        return sp.Matrix([[v[0],v[1]],[v[1],-v[0]]])
+
+    def screen(R,k,l):
+        return sp.Matrix(2,2,lambda i,j: get_pair(R,k,i+1,l,j+1))
+
+    def make(A,D,B):
+        R = sp.zeros(6)
+        for i in (1,2):
+            for j in (1,2):
+                set_pair(R,3,i,3,j,pol(A)[i-1,j-1])
+                set_pair(R,0,i,3,j,pol(D)[i-1,j-1])
+                set_pair(R,0,i,0,j,pol(B)[i-1,j-1])
+        assert R[0,5]-R[1,4]+R[2,3]==0
+        return R
+
+    a = sp.Matrix(sp.symbols("a0:2"))
+    d = sp.Matrix(sp.symbols("d0:2"))
+    J = sp.Matrix([[0,-1],[1,0]])
+    # All transverse maps consistent with the two spatial rotations.
+    params = sp.symbols("b:8")
+    Aop, Dop = sp.Matrix(2,2,params[:4]),sp.Matrix(2,2,params[4:])
+    rot = sp.Matrix([[q(3,5),q(4,5)],[-q(4,5),q(3,5)]])
+    spin = (rot.T*pol(a)*rot)[0,:].T.jacobian(a)
+    mirror = sp.diag(1,-1)
+    cond = (list(Aop*spin-spin*Aop)+list(Dop*spin-spin*Dop)+
+            list(Aop*mirror-mirror*Aop)+list(Dop*mirror+mirror*Dop))
+    eq, _ = sp.linear_eq_to_matrix(cond,params)
+    assert eq.rank()==6
+    alpha,beta = sp.symbols("alpha beta",real=True)
+    assert eq*sp.Matrix(list(alpha*sp.eye(2))+list(beta*J))==sp.zeros(16,1)
+    B = alpha*a+beta*J*d
+    R = make(a,d,B)
+    assert ric(R)[0,:]==sp.zeros(1,4)
+    def disagreement(u):
+        tilted = move(R,boost(u))
+        A1,D1,B1 = [screen(tilted,k,l)[0,:].T for k,l in [(3,3),(0,3),(0,0)]]
+        assert make(A1,D1,B1)==tilted
+        return B1-alpha*A1-beta*J*D1
+    odd = ((disagreement(1)-disagreement(-1))/(2*q(5,4)*q(3,4))).expand()
+    assert (odd-(2-2*alpha+beta**2)*d+beta*(1+alpha)*J*a).expand()==sp.zeros(2,1)
+    assert sp.solve([2-2*alpha+beta**2,beta*(1+alpha)],(alpha,beta))==[(1,0)]
+    assert disagreement(1).subs({alpha:1,beta:0}).expand()==sp.zeros(2,1)
+
+    # Plane tensors span both five-dimensional spaces. Read only the
+    # spatial-spatial and the mixed block. No 0i0j entry is an input.
+    one, two, zero = sp.Matrix([1,0]),sp.Matrix([0,1]),sp.zeros(2,1)
+    basis = []
+    for u in (one,two):
+        for R in (make(u,zero,u),make(zero,u,zero)):
+            for shift in range(3):
+                G = sp.eye(4)[:,[0]+[1+(k+shift)%3 for k in range(3)]]
+                E = move(R,G)
+                assert ric(E)==sp.zeros(4)
+                basis.append(list(E[:,3:]))
+    assert sp.Matrix(basis).rank()==10
+
+    # If a flux can be added independently, equivariance forces the
+    # hidden block to be zero on the injected vector. Then tilt it.
+    def mixed(v):
+        R = sp.zeros(6)
+        for i in (1,2,3):
+            for k,l in combinations((1,2,3),2):
+                set_pair(R,0,i,k,l,int(i==k)*v[l-1]-int(i==l)*v[k-1])
+        assert R[0,5]-R[1,4]+R[2,3]==0
+        assert ric(R)[0,1:]==2*v.T
+        return R
+    U = mixed(sp.Matrix([1,0,0]))
+    trial = move(U,boost(1))
+    G = ric(trial)
+    assert G[1,3]==q(3,2) and G[0,0]-(eta*G).trace()/2==0
+    clean = trial-mixed(G[0,1:].T/2)
+    assert sp.Matrix(basis+[list(clean[:,3:])]).rank()==10
+    assert ric(clean)[1,3]==q(3,2)
+    print("Initial slice alone: transverse law B=A. A free flux gives 0 versus 3/2 after a tilt.")
+
+
 def measured_patch(c, markers):
     """Test every old directional response where the prediction is calibrated."""
     def prepare(t0, x0):
@@ -571,6 +684,7 @@ if __name__ == "__main__":
     weights()
     two_fields()
     prediction_sector()
+    transverse_test()
     with TemporaryDirectory() as tmp:
         owner = read_owner(Path(tmp))
         markers = owner.literal_retention()
