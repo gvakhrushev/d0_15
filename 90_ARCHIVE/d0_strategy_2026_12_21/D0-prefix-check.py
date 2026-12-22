@@ -3449,7 +3449,7 @@ def old_mean(add, mul, scale, zero, one, p, base, variant, B, X, I, tensor, comp
     Z = [[one, zero], [zero, scale(-1, one)]]
     assert old_bits == tensor(Z, Z)
     paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, R, compose, actual[0])
-    old_disagreement(add, mul, scale, zero, one, powers, actual, compose(B, base), weight, score, names)
+    old_disagreement(add, mul, scale, zero, one, powers, actual, compose(B, base), weight, score, names, nonneg)
 
 
 def paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, D, compose, identity):
@@ -3495,11 +3495,14 @@ def paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, D, compose, id
         assert turn == identity
 
 
-def old_disagreement(add, mul, scale, zero, one, powers, actual, bare, weight, score, names):
+def old_disagreement(add, mul, scale, zero, one, powers, actual, bare, weight, score, names, nonneg):
     # §89. Test just the inequality of the two original flags. Columns
     # in 'actual' are written in the fixed reference basis of §88.
     p, x = powers[1], powers[2]
     y = add(x, powers[9])
+    minimum = mul(powers[15], add(x, y))
+    assert nonneg(add(scale(2, minimum), scale(-45, powers[22])))
+    assert nonneg(add(scale(46, powers[22]), scale(-2, minimum)))
     total = zero
     for bits in product("AB", repeat=3):
         suffix = "".join(bits)
@@ -3516,6 +3519,9 @@ def old_disagreement(add, mul, scale, zero, one, powers, actual, bare, weight, s
         assert first == (x if bits[0] == "A" else mul(x, x))
         assert second == (y if bits[0] == "A" else mul(y, y))
         assert second == add(first, mul(powers[9], one if bits[0] == "A" else add(x, y)))
+        gap = mul(weight(suffix), add(second, scale(-1, first)))
+        assert nonneg(add(gap, scale(-1, minimum)))
+        assert (gap == minimum) == (suffix == "BBB")
         total = add(total, mul(weight(suffix), first))
         # Bare output bits fail even on the standard word from AAAAA.
         if suffix == "AAA":
@@ -3587,7 +3593,7 @@ if __name__ == "__main__":
     print("Book I: both recorded answers unchanged, score rises by p^8/2 (source) or p^4/16 (uniform)")
     print("Natural order: one old mean after a forward check from tick two, exact margin p^22/2")
     print("Repeated tested tick: coherent identity, 8 layers, 512 edges, gross 1760, feedback changes twice")
-    print("One calibrated comparison: old disagreement 2p^4, every changed block raises it")
+    print("One calibrated comparison: old disagreement 2p^4, least increase p^15*(2p^2+p^9) at BBB")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
