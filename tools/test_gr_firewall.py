@@ -153,7 +153,8 @@ class FirewallTests(unittest.TestCase):
                     "head": {"sha": head}, "base": {"sha": git("rev-parse", "main")}}}))
                 with patch.dict(os.environ, GITHUB_HEAD_REF=guard.BRANCH, GITHUB_EVENT_PATH=str(event)):
                     self.assertEqual(guard.ci_check(model)["head"], head)
-                with patch.dict(os.environ, GITHUB_HEAD_REF="outside"):
+                # Keep both cases on the synthetic repository's own commits.
+                with patch.dict(os.environ, GITHUB_HEAD_REF="outside", GITHUB_EVENT_PATH=str(event)):
                     self.assertIsNone(guard.ci_check(model))
                 # A later removal of a local note or a good combined diff cannot mask a detour.
                 extra = guard.RESEARCH + "detour.md"

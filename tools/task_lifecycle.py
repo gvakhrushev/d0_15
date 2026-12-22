@@ -16,6 +16,7 @@ import json
 import pathlib
 import sys
 
+from check_criteria import check_blocks
 from render_work_status import generate_views
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -57,6 +58,14 @@ def transition(task_id: str, action: str) -> None:
         raise LifecycleError(
             f"{task_id} is class {cls}; this helper only manages executable WORKER/EXPENSIVE tasks"
         )
+
+    if action in {"start", "resume", "retire"} and task.get("brief"):
+        path = ROOT / task["brief"]
+        if path.is_file():
+            try:
+                check_blocks(path.read_text(encoding="utf-8"), task["brief"])
+            except ValueError as exc:
+                raise LifecycleError(str(exc)) from exc
 
     if action == "start":
         if state != "PLANNED":

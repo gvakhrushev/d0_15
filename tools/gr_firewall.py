@@ -27,11 +27,15 @@ PROOF = "### Сквозной вывод"
 BRANCH = "exp/a4d-joint-response-continuation-2026-10-16"
 
 
-def git(root, *args):
+def git_bytes(root, *args):
     return subprocess.check_output(
         ["git", "--no-replace-objects", "-C", str(root), *args],
         env=dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1"),
-    ).decode("utf-8")
+    )
+
+
+def git(root, *args):
+    return git_bytes(root, *args).decode("utf-8")
 
 
 def revision(root, name):
@@ -116,10 +120,17 @@ def changed_check(before, after, path):
     if not after.strip():
         return False
     checks = python_checks if path == RUN else lean_checks
+    if Path(path).name == "GRFinish.lean":
+        # A direct application need not use tactic syntax. The pinned Lean
+        # consumer verifies its actual type and elaborated dependencies.
+        def checks(text):
+            code = re.sub(r"--[^\n]*|/-[\s\S]*?-/", "", text)
+            return {re.sub(r"\s+", " ", statement).strip() for statement in
+                    re.findall(r"(?ms)^\s*(?:theorem|lemma)\s+[^\s:({]+\s*(.+?)\s*:=", code)}
     return bool(checks(after) - checks(before))
 
 
-def assess(paths, old, new, *, initial=False, reviewed=()):
+def assess(paths, old, new, *, initial=False, reviewed=(), proposed=False, typed_replay=False):
     """old/new are Git blob readers. Check a single research delta, never a PASS count."""
     touched = science(paths)
     if not touched:
@@ -141,6 +152,10 @@ def assess(paths, old, new, *, initial=False, reviewed=()):
         if reviewed:
             decision = "reviewed route change"
             result["evidence"] = sorted(reviewed)
+        elif proposed and not previous and not current:
+            # After the Markdown list empties, the assembly can still retain
+            # physical hypotheses. The caller checked their identity and delta.
+            decision = "proposed substitution"
         else:
             removed = len(previous) - len(current)
             if removed <= 0 or previous[removed:] != current:
@@ -156,14 +171,17 @@ def assess(paths, old, new, *, initial=False, reviewed=()):
         raise ValueError("firewall STOP: detached research additions: " + ", ".join(additions))
     if (RUN in touched and not python_checks(new(RUN))) or (LEAN in touched and not lean_checks(new(LEAN))):
         raise ValueError("firewall STOP: lost end-to-end replay")
-    if not any(path in touched and changed_check(old(path), new(path), path) for path in (RUN, LEAN)):
+    if not typed_replay and not any(path in touched and changed_check(old(path), new(path), path)
+                                    for path in (RUN, LEAN)):
         raise ValueError("firewall STOP: unchanged end-to-end check")
     return dict(result, decision=decision)
 
 
 def reviewed_changes(model, before, after):
     """Use only independently pinned receipts already validated by gr_assembly."""
-    owner = model["contract"]["task_bindings"][TASK]
+    owner = model["contract"]["task_bindings"].get(TASK)
+    if not owner:
+        return []
     out = []
     for table in ("applications", "attempts"):
         prior = {x["id"]: x for x in before[table]}
@@ -210,7 +228,25 @@ def automatic_main_merge(root, base):
         return False
 
 
-def compare(model, base, ref=None, *, cached=False, paths=None):
+class GitTree:
+    """Read the exact commit or index, including copies of pinned evidence."""
+    def __init__(self, root, rev):
+        self.root, self.rev, self.tree = root, rev, None
+
+    def __contains__(self, path):
+        if self.tree is None:
+            args = ("ls-tree", "-rz", "--name-only", self.rev) if self.rev else ("ls-files", "-z")
+            self.tree = set(git(self.root, *args, "--").split("\0"))
+        return path in self.tree
+
+    def blob(self, path):
+        return git_bytes(self.root, "cat-file", "blob", self.rev + ":" + path) if path in self else b""
+
+    def __call__(self, path):
+        return self.blob(path).decode("utf-8")
+
+
+def compare(model, base, ref=None, *, cached=False, paths=None, historical=False):
     root = model["root"]
     base = revision(root, base)
     dest = "" if cached else revision(root, ref or "HEAD")
@@ -222,17 +258,11 @@ def compare(model, base, ref=None, *, cached=False, paths=None):
         if cached and not paths.intersection((ARGUMENT, RUN, LEAN)) and automatic_main_merge(root, base):
             paths = set()
 
-    def reader(rev):
-        tree = None
-        def read(path):
-            nonlocal tree
-            if tree is None:
-                command = ("ls-tree", "-rz", "--name-only", rev, "--") if rev else ("ls-files", "-z", "--")
-                tree = set(git(root, *command).split("\0"))
-            return git(root, "cat-file", "blob", rev + ":" + path) if path in tree else ""
-        return read
-
-    old, new = reader(base), reader(dest)
+    old, new = GitTree(root, base), GitTree(root, dest)
+    import gr_finish
+    if (not historical and "contract" in model) or (historical and old(gr_finish.POLICY)):
+        strict = historical or (cached and git(root, "branch", "--show-current").strip() == BRANCH)
+        return gr_finish.checkpoint(root, paths, old, new, strict=strict)
     reviewed = ()
     if INTAKE in paths and ARGUMENT in paths and base != BEFORE:
         reviewed = reviewed_changes(model, json.loads(old(INTAKE)), json.loads(new(INTAKE)))
@@ -243,6 +273,10 @@ def check_line(model, head, main=None):
     """Check each PR checkpoint. A good early delta cannot redeem later detours."""
     root = model["root"]
     head = revision(root, head)
+    if "contract" in model and head != revision(root, "HEAD"):
+        # A remote line can have newer accepted exclusions than our checkout.
+        from gr_assembly import load
+        model = load(root, read=GitTree(root, head))
     lines = git(root, "rev-list", "--first-parent", "--parents", "--reverse",
                 BEFORE + ".." + head).splitlines()
     if not lines or lines[0].split()[1:2] != [BEFORE]:
@@ -259,7 +293,7 @@ def check_line(model, head, main=None):
             paths = set((names + protected).split("\0")) - {""}
         else:
             paths = None
-        delta = compare(model, parent, child, paths=paths)
+        delta = compare(model, parent, child, paths=paths, historical=True)
         if delta["decision"] != "outside":
             last = delta
     if not last:
@@ -270,15 +304,38 @@ def check_line(model, head, main=None):
     return dict(last, head=head)
 
 
+def ci_revisions(event=None):
+    """Use the actual merge parents for both the assembly and the narrow Lean run."""
+    if event is None:
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+    pr = event["pull_request"]
+    base, head = pr["base"]["sha"], pr["head"]["sha"]
+    parents = git(ROOT, "rev-list", "-1", "--parents", "HEAD").split()
+    if len(parents) == 3 and parents[2] == head:
+        # An open PR can retain an older base SHA across a concurrent main merge.
+        # Trust a newer base only on GitHub's exact PR merge ref with that head.
+        merge_ref = f"refs/pull/{event.get('number')}/merge"
+        synthetic = os.getenv("GITHUB_SHA") == parents[0] and os.getenv("GITHUB_REF") == merge_ref
+        if parents[1] == base or synthetic:
+            if parents[1] != base and not in_main(ROOT, base, parents[1]):
+                raise ValueError("firewall STOP: PR merge base diverged from the event base")
+            return parents[1], parents[0]
+    return git(ROOT, "merge-base", base, head).strip(), head
+
+
 def ci_check(model):
-    # The PR checkout can be GitHub's synthetic merge. Review the actual PR head.
-    if model["root"].resolve() != ROOT or os.getenv("GITHUB_HEAD_REF") != BRANCH:
+    if (model["root"].resolve() != ROOT or not os.getenv("GITHUB_HEAD_REF")
+            or not os.getenv("GITHUB_EVENT_PATH")):
         return None
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-    if event.get("number") != 334:
-        return None
-    pr = event["pull_request"]
-    return check_line(model, pr["head"]["sha"], pr["base"]["sha"])
+    base, checked = ci_revisions(event)
+    line = None
+    if event.get("number") == 334 and os.getenv("GITHUB_HEAD_REF") == BRANCH:
+        line = check_line(model, event["pull_request"]["head"]["sha"], base)
+    if "contract" not in model:
+        return line
+    delta = compare(model, base, checked)
+    return line if delta["decision"] == "outside" else delta
 
 
 def focus(model):

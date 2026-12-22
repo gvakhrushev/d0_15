@@ -9,6 +9,8 @@ import re
 import sys
 import tempfile
 
+from check_criteria import check_blocks
+
 REPO = "gvakhrushev/d0_15"
 EXEC_CLASSES = {"WORKER": "wrk/", "EXPENSIVE": "exp/"}
 
@@ -77,6 +79,10 @@ def validate_brief(task: dict, text: str) -> None:
     section_body(text, "Why delegated")
     section_body(text, "GitHub execution contract")
     section_body(text, "Chat handoff")
+    try:
+        check_blocks(text, tid)
+    except ValueError as exc:
+        raise ProtocolError(str(exc)) from exc
 
 
 def validate(root: pathlib.Path) -> None:

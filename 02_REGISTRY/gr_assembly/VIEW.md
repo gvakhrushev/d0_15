@@ -12,6 +12,9 @@ Scientific acceptance and live execution are separate. Historical research does 
 | RAW-216 | OPEN |
 | D0-CLOSURE | OPEN |
 
+**Accepted GR obligations · 3/16 (18.75%).** Each mandatory obligation counts once after independent acceptance. [Method and PR rule](README.md#gr-progress).
+Use `python3 -B tools/gr_assembly.py progress` for the pinned decisions.
+
 For the short working composition and next scientific questions, use [SYNTHESIS.md](SYNTHESIS.md) or `python3 tools/gr_assembly.py puzzle`.
 
 ## Proposals awaiting independent review
