@@ -24,15 +24,19 @@ that interpretation.
 An [exact nonlinear solution with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
 is available for specified equations. The [new proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
 starts from the duty to keep an earlier verdict verifiable after a loss.
-It reaches the Einstein equations with two scalar fields on a local class.
-The physical application and the limiting argument await independent review.
+Its conclusion for two scalar fields is conditional. Two checks of the
+physical execution remain open before the limiting argument can be accepted.
 
 1. **Can the verdict survive without the correction?** Keep the same holders,
    signatures and deadlines. Two of nine questions change when the old name
    changes. [Lean checks the determinant identity](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L850-L860).
-   The next inference concerns which records can continue immediately.
+   At the turnaround, a changed answer makes initially identical lists differ.
+   Can the second holder read the corrected bit before the inverse erases it?
+   [Check the count of adjacent contacts](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
+   for the schedule that delivers the bit in time.
 2. **Can the cost be changed without detection?** Compare every record with
    the already completed branch, including all delayed and rejected requests.
+   Establish the absolute cost of that branch before using the unitary identity.
    [Work and information](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176)
    must induce the [full price](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения)
    on the same clock.
