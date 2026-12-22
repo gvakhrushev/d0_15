@@ -45,6 +45,24 @@ class ExecutionProfileTest(unittest.TestCase):
                 self.assertLessEqual(set(receipts.RECEIPTS["a4d_native_" + stem + "_certificate"]),
                                      targets, checker)
 
+    def test_scene_heat_and_phase_use_the_live_composition_interface(self):
+        # The historical receipt also pins a particular Book 02 and Python blob.
+        # Test the maintained entry points separately without any overlay.
+        root = Path(__file__).resolve().parents[1]
+        cert = runner.CERT_DIR + "/a4d_native_scene_af_metric_refinement_check.py"
+        self.assertIn(cert, runner.receipt_inputs.ENTRYPOINTS)
+        receipt = cert.removesuffix("_check.py") + "_certificate.json"
+        self.assertEqual(json.loads((root / receipt).read_text())["new_Lean_propositions"], 0)
+        import check_native_checkpoint_compatibility as current
+        self.assertNotIn(cert.removesuffix("_check.py") + ".lean", current.receipt_proofs())
+        for mode, label in (("--heat-only", "PASS_AF_HEAT_CONTROLS 121"),
+                            ("--phase-only", "PASS_AF_PHASE_CONTROLS 136")):
+            with self.subTest(mode=mode):
+                result = subprocess.run([sys.executable, "-I", "-B", cert, mode], cwd=root,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(label, result.stdout)
+
     def test_native_axioms_are_scoped_to_their_original_proofs(self):
         import check_native_checkpoint_compatibility as current
         original = current.historical.CERT + "a4d_native_af_hodge_expansion_boundary.lean"

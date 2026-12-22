@@ -107,6 +107,9 @@ RECEIPTS = {
         "03_FORMALIZATION/D0/Spectral/DarkArchiveStructure.lean",
         "03_FORMALIZATION/D0/VNext2/SceneNativeRefinementClassification.lean",
     ),
+    "a4d_native_scene_af_metric_refinement_certificate": (
+        "04_CERTIFICATES/vp_compositional_closure_spectral_limit.py",
+    ),
     "a4d_native_scene_payload_action_results": (
         "03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean",
         "03_FORMALIZATION/D0/SelfReading/RawSceneGraph.lean",

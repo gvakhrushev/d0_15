@@ -11,9 +11,13 @@ from functools import lru_cache
 from itertools import combinations, product
 from math import comb, factorial, prod
 
-from comparison_statistics import require
-
 ZONES = (9, 11, 13)
+
+
+# The scene metric checker also loads this file directly by path.
+def require(condition, reason):
+    if not condition:
+        raise ArithmeticError(reason)
 
 
 @lru_cache(None)
@@ -42,18 +46,31 @@ def characters(cycles):
     return [1] + w + symmetric + exterior + [a*b for a, b in combinations(w, 2)]
 
 
+def compute_fixed_counts(zones=ZONES):
+    """Count permutations by total fixed points, also for the AF heat calculation."""
+    zones = tuple(zones)
+    counts = {0: 1}
+    for n in zones:
+        extended = Counter()
+        for (f, _), multiplicity in cycle_counts(n).items():
+            for k, count in counts.items():
+                extended[f + k] += multiplicity * count
+        counts = extended
+    order = prod(map(factorial, zones))
+    require(sum(counts.values()) == order, "group order")
+    return counts, order
+
+
 def commutant():
-    order = prod(map(factorial, ZONES))
+    counts, order = compute_fixed_counts()
     dims = characters([(n, 0) for n in ZONES])
     require(min(dims) > 0, "virtual character sign")
     gram = [[0]*len(dims) for _ in dims]
     coeff = [0]*len(dims)
-    counts = Counter()
     for entry in product(*(cycle_counts(n).items() for n in ZONES)):
         cycles, weights = zip(*entry)
         count = prod(weights)
         f = sum(k for k, _ in cycles)
-        counts[f] += count
         values = characters(cycles)
         for i, x in enumerate(values):
             coeff[i] += count*x*f**2
@@ -65,25 +82,27 @@ def commutant():
     blocks = [12] + [7]*3 + [1]*6 + [2]*3
     require(coeff == [order*b for b in blocks], "wrong multiplicities")
     require(sum(a*b for a, b in zip(dims, blocks)) == 33**2, "missing constituents")
-    require(sum(counts.values()) == order, "group order")
     return counts, order, sum(b*b for b in blocks)
 
 
-def orbit_count(m, counts, order):
-    q, r = divmod(sum(c*f**m for f, c in counts.items()), order)
+def orbit_count(m, fixed_counts, group_order):
+    q, r = divmod(sum(c*f**m for f, c in fixed_counts.items()), group_order)
     require(not r, "nonintegral Burnside average")
     return q
 
 
-def labelled_partitions(m):
-    # Each block takes a zone colour. The number of blocks of colour i
-    # is bounded by the size of that zone.
-    s = [[0]*(m+1) for _ in range(m+1)]
+def stirling_table(max_m=20):
+    s = [[0]*(max_m+1) for _ in range(max_m+1)]
     s[0][0] = 1
-    for n in range(1, m+1):
+    for n in range(1, max_m+1):
         for k in range(1, n+1):
             s[n][k] = s[n-1][k-1] + k*s[n-1][k]
-    return sum(comb(m, i)*comb(m-i, j)*prod(sum(s[u][:z+1])
+    return s
+
+
+def orbit_count_by_partitions(m, stirling):
+    # Each block has a zone colour and each colour has bounded capacity.
+    return sum(comb(m, i)*comb(m-i, j)*prod(sum(stirling[u][:z+1])
                for u, z in zip((i, j, m-i-j), ZONES))
                for i in range(m+1) for j in range(m-i+1))
 
@@ -94,8 +113,9 @@ def main():
     def orbits(m):
         return orbit_count(m, counts, order)
 
+    stirling = stirling_table()
     for m in range(21):
-        require(orbits(m) == labelled_partitions(m), ("partition count", m))
+        require(orbits(m) == orbit_count_by_partitions(m, stirling), ("partition count", m))
     require(orbits(4) == dimension == 309 > orbits(2)**2 == 144, "commutant")
     require((counts[33], counts[32], counts[31], counts[30]) == (1, 0, 169, 1070),
             "top fixed-point counts")
