@@ -32,6 +32,8 @@ One vs two actual receipts 0 61465 26 41243 45337 single excess at each stage se
 One root, repeated terminal reading 0 4096 late stages detected 25 min conditional delay 0.3819660113 shared initial loss invisible
 After the first transfer 0 3 uncalibrated names, all 4097 tails recovered, split B violates contraction, one delayed row
 Paid split 0 input, exit, rank 19 21 4032 one total, three prices, hidden shared intake
+both matter columns, bits, exact endpoints, two controls 9383 1276 148 4 4
+Matter wave, same central bill, changed slopes [66, 67, 70, 71] reduced coefficient 1.469387740803
 Flat 4 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
 Flat 16 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
 Flat 64 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
@@ -141,6 +143,7 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.delayed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.receipt_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.two_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paid_matter_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.single_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.birth_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.open_cut_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]

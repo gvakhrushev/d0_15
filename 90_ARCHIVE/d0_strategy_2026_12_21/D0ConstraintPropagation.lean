@@ -781,6 +781,25 @@ theorem birth_alignment (m c x y : ℝ) (hm : 0 ≤ m) (hc : 0 < c)
   rw [he] at htest
   linarith
 
+/-- One signed component of the two internal vector squares, after
+adding the symmetric charge. Summing with the metric signs gives
+the same identity for both covectors. -/
+theorem paid_matter_square (x w t : ℝ) (ht : 0 < t) :
+    let κ := 3 / (3 + 2*t)
+    0 < κ ∧ κ < 1 ∧
+    (3/2)*((x+w)^2-w^2)+t*x^2 = (3+2*t)/2*(x+κ*w)^2-3*κ/2*w^2 ∧
+    (3*(x+w)+2*t*x=0 ↔ x = -κ*w) := by
+  have hp : 0 < 3+2*t := by positivity
+  refine ⟨by positivity, (div_lt_one hp).mpr (by linarith), ?_, ?_⟩
+  · dsimp
+    field_simp
+    ring
+  · dsimp
+    rw [neg_mul, eq_neg_iff_add_eq_zero]
+    field_simp
+    constructor <;> intro h <;> linarith
+
+#print axioms paid_matter_square
 #print axioms single_tail
 #print axioms birth_alignment
 #print axioms open_cut_deficit
