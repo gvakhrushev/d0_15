@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82 and §§85–86 and §88. This file uses the existing verification
+/-! Results on the second line, §§60–82 and §§85–86 and §§88–89. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1046,6 +1046,43 @@ theorem prefix_no_cancel {p : ℝ} (irr : Irrational p) (gold : p+p^2 = 1)
   rcases digit a ha with rfl | rfl <;> rcases digit b hb with rfl | rfl <;>
     rcases digit c hc with rfl | rfl <;> rcases digit d hd with rfl | rfl <;> omega
 
+/-- On the calibration basis the binary result is certain. Bounds on
+each two-dimensional plane already leave no off-diagonal response. -/
+theorem fixed_bit_reader {ι : Type} [DecidableEq ι] (E : ι → ι → ℝ)
+    (known : ∀ i, E i i = 0 ∨ E i i = 1)
+    (effect : ∀ i j, i ≠ j → ∀ t : ℝ,
+      0 ≤ E i i + 2*t*E i j + t^2*E j j ∧
+      E i i + 2*t*E i j + t^2*E j j ≤ 1+t^2) :
+    ∀ i j, E i j = if i = j then E i i else 0 := by
+  intro i j
+  by_cases h : i = j
+  · subst j; simp
+  rw [if_neg h]
+  rcases known i with u | u
+  · have q := (effect i j h (-(E i j))).1
+    rcases known j with w | w <;> rw [u,w] at q <;> nlinarith [sq_nonneg (E i j)]
+  · have q := (effect i j h (E i j)).2
+    rcases known j with w | w <;> rw [u,w] at q <;> nlinarith [sq_nonneg (E i j)]
+
+/-- The disagreement of the two old flags is a positive power of the
+local B frequency. A single aggregate upper bound detects every rise. -/
+theorem old_disagreement {ι : Type} [Fintype ι] {p : ℝ}
+    (w x : ι → ℝ) (n : ι → ℕ) (live : ∀ i, 0 < w i)
+    (pos : ∀ i, n i ≠ 0) (lower : ∀ i, p^2 ≤ x i)
+    (old : ∑ i, w i * (p^2)^(n i) = 2*p^4)
+    (read : ∑ i, w i * (x i)^(n i) ≤ 2*p^4) :
+    ∀ i, x i = p^2 := by
+  intro i
+  by_contra h
+  apply (not_lt_of_ge (read.trans old.ge))
+  refine Finset.sum_lt_sum ?_ ⟨i, Finset.mem_univ i, ?_⟩
+  · intro j _
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (sq_nonneg p) (lower j) _) (live j).le
+  · exact mul_lt_mul_of_pos_left
+      (pow_lt_pow_left₀ (lt_of_le_of_ne (lower i) (Ne.symm h)) (sq_nonneg p) (pos i)) (live i)
+
+#print axioms fixed_bit_reader
+#print axioms old_disagreement
 #print axioms prefix_no_cancel
 #print axioms rotated_test
 #print axioms scene_isometry

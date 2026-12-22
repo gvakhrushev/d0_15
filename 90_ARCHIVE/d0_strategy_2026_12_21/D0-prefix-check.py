@@ -1,4 +1,4 @@
-"""Finite checks for §§29–88, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–89, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3449,6 +3449,7 @@ def old_mean(add, mul, scale, zero, one, p, base, variant, B, X, I, tensor, comp
     Z = [[one, zero], [zero, scale(-1, one)]]
     assert old_bits == tensor(Z, Z)
     paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, R, compose, actual[0])
+    old_disagreement(add, mul, scale, zero, one, powers, actual, compose(B, base), weight, score, names)
 
 
 def paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, D, compose, identity):
@@ -3492,6 +3493,34 @@ def paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, D, compose, id
                 assert f == (charge if i == j else zero)
         assert colours == orig and (edges, total) == (512, 1760)
         assert turn == identity
+
+
+def old_disagreement(add, mul, scale, zero, one, powers, actual, bare, weight, score, names):
+    # §89. Test just the inequality of the two original flags. Columns
+    # in 'actual' are written in the fixed reference basis of §88.
+    p, x = powers[1], powers[2]
+    y = add(x, powers[9])
+    total = zero
+    for bits in product("AB", repeat=3):
+        suffix = "".join(bits)
+        differs = [score(w+suffix) == 1 for w in names]
+        assert differs == [w[1] == "B" and (w[0] == "B" or bits[0] == "A") for w in names]
+
+        def probability(U, i):
+            return add(*(mul(U[j][i], U[j][i]) for j in BITS if differs[j]))
+
+        def rate(U):
+            return add(*(mul(weight(w), probability(U, i)) for i, w in enumerate(names)))
+
+        first, second = map(rate, actual)
+        assert first == (x if bits[0] == "A" else mul(x, x))
+        assert second == (y if bits[0] == "A" else mul(y, y))
+        assert second == add(first, mul(powers[9], one if bits[0] == "A" else add(x, y)))
+        total = add(total, mul(weight(suffix), first))
+        # Bare output bits fail even on the standard word from AAAAA.
+        if suffix == "AAA":
+            assert not differs[0] and probability(bare, 0) == p
+    assert total == scale(2, powers[4])
 
 
 if __name__ == "__main__":
@@ -3558,6 +3587,7 @@ if __name__ == "__main__":
     print("Book I: both recorded answers unchanged, score rises by p^8/2 (source) or p^4/16 (uniform)")
     print("Natural order: one old mean after a forward check from tick two, exact margin p^22/2")
     print("Repeated tested tick: coherent identity, 8 layers, 512 edges, gross 1760, feedback changes twice")
+    print("One calibrated comparison: old disagreement 2p^4, every changed block raises it")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
