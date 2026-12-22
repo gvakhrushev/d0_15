@@ -12,6 +12,16 @@ Unmasked inputs to the same stencil recover the omitted 00 term in the strict pa
 Masked stencil: all first and non-normal-normal second terms. Arbitrary pair readout verified.
 Source a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd 0c2420394adfbb2503c5ef66b2d5d796d08bc83624493b555b5cf7fdf33d3f23
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+1/H n   slope    old |mixed|    fine |mixed| / (512 n^50 H^9)   no half
+ 2   8 0.00      211106232532992    3/16    2
+ 2   8 0.00      263882790666240    15/64    2
+ 2   8 0.25      211106232532992    3/16    2
+ 4  64 0.00 464227514732017603087171584    3/16    2
+ 4  64 0.00 580284393415022003858964480    15/64    2
+ 4  64 0.25 464227514732017603087171584    3/16    2
+ 4 256 0.00 464227514732017603087171584    3/16    2
+ 4 256 0.00 580284393415022003858964480    15/64    2
+ 4 256 0.25 464227514732017603087171584    3/16    2
 Return: Q, sum adjacent overlaps, rank delayed, full delay trace
 975 504.509683429 519 975.000000000
 975 500.509683429 523 975.000000000
@@ -70,6 +80,7 @@ Exposing the earlier threshold position leaks at least 3h/128.
 32  0.0000019170   0.1249787324
 64  0.0000004845   0.1249946815
 Conditional implication only. GR_closed=false.
+'D0.ConstraintPropagation.equality_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.occupied_return' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.single_challenge' depends on axioms: [Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.old_precision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

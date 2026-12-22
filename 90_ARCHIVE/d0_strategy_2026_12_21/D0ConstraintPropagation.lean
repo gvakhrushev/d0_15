@@ -395,6 +395,85 @@ theorem old_precision_iff {I : Type*} (h r : ℕ → ℝ) (E : I → ℝ)
       _ ≤ 1 * h n ^ 7 := mul_le_mul_of_nonneg_right (le_of_lt a) (by positivity)
       _ = h n ^ 7 := one_mul _
 
+/-- Among r² inputs any private label has r equal values or r different values. -/
+private theorem thin_one {X V : Type*} (f : X → V) (s : Finset X) (r : ℕ)
+    (hr : 0 < r) (hs : r^2 ≤ s.card) :
+    ∃ t : Finset X, t ⊆ s ∧ r ≤ t.card ∧
+      ((∀ x ∈ t, ∀ y ∈ t, f x = f y) ∨ Set.InjOn f ↑t) := by
+  classical
+  by_cases big : ∃ b, r ≤ (s.filter (fun x ↦ f x = b)).card
+  · obtain ⟨b,hb⟩ := big
+    refine ⟨_, Finset.filter_subset _ _, hb, Or.inl ?_⟩
+    exact fun _ hx _ hy ↦ (Finset.mem_filter.mp hx).2.trans (Finset.mem_filter.mp hy).2.symm
+  have cnt := Finset.card_le_mul_card_image (f := f) s r
+    (fun b _ ↦ le_of_not_ge (fun h ↦ big ⟨b,h⟩))
+  obtain ⟨t,ht,inj,im⟩ := Finset.exists_subset_injOn_image_eq_of_surjOn
+    (s : Set X) (s.image f) (f := f) (by rw [Finset.coe_image]; exact Set.surjOn_image _ _)
+  refine ⟨t,ht,?_,Or.inr inj⟩
+  rw [← Finset.card_image_of_injOn inj, im]
+  exact le_of_mul_le_mul_left (by rw [← sq]; exact hs.trans cnt) hr
+
+private theorem thin_all {X V I : Type*} (f : I → X → V) (a : Finset I)
+    (r : ℕ) (hr : 0 < r) (s : Finset X) (hs : r^(2^a.card) ≤ s.card) :
+    ∃ t : Finset X, t ⊆ s ∧ r ≤ t.card ∧ ∀ i ∈ a,
+      (∀ x ∈ t, ∀ y ∈ t, f i x = f i y) ∨ Set.InjOn (f i) ↑t := by
+  classical
+  induction a using Finset.induction_on generalizing s with
+  | empty => exact ⟨s,Finset.Subset.refl _,by simpa using hs,by simp⟩
+  | @insert i a hi ih =>
+    rw [Finset.card_insert_of_notMem hi, pow_succ, pow_mul] at hs
+    obtain ⟨u,hu,nu,prop⟩ := thin_one (f i) s _ (by positivity) hs
+    obtain ⟨t,ht,nt,all⟩ := ih u nu
+    refine ⟨t,ht.trans hu,nt,?_⟩
+    intro j hj
+    rcases Finset.mem_insert.mp hj with rfl | h
+    · exact prop.imp (fun z x hx y hy ↦ z x (ht hx) y (ht hy)) (fun z ↦ z.mono ht)
+    · exact all j h
+
+/-- If a receiver can compute strict order on s from a fixed finite family
+of equality tests, its size is bounded independently of the label alphabet.
+A binary decision tree can list all of its potential tests. -/
+theorem equality_budget {X V I : Type*} [LinearOrder X] [Fintype I] (s : Finset X)
+    (f g : I → X → V)
+    (read : ∀ x ∈ s, ∀ y ∈ s, ∀ z ∈ s,
+      (∀ i, f i x = g i z ↔ f i y = g i z) → (z < x ↔ z < y)) :
+    s.card < (2*(Fintype.card I + 1))^(2^Fintype.card I) := by
+  classical
+  by_contra! h
+  let d := Fintype.card I
+  obtain ⟨t,ht,nt,all⟩ := thin_all f Finset.univ (2*(d+1)) (by omega) s
+    (by simpa [d] using h)
+  let e := t.orderEmbOfFin (k := t.card) rfl
+  have mem (i : Fin t.card) : e i ∈ s := ht (t.orderEmbOfFin_mem rfl i)
+  let z : Fin t.card := ⟨d,by omega⟩
+  let lo (i : Fin (d+1)) : Fin t.card := ⟨i.val,by omega⟩
+  let hi (i : Fin (d+1)) : Fin t.card := ⟨d+1+i.val,by omega⟩
+  have split (i : Fin (d+1)) : ∃ j, Set.InjOn (f j) ↑t ∧
+      ∃ p, (p = lo i ∨ p = hi i) ∧ f j (e p) = g j (e z) := by
+    by_contra! no
+    have same : ∀ j, f j (e (lo i)) = g j (e z) ↔ f j (e (hi i)) = g j (e z) := by
+      intro j
+      rcases all j (Finset.mem_univ _) with c | inj
+      · rw [c _ (t.orderEmbOfFin_mem rfl _) _ (t.orderEmbOfFin_mem rfl (hi i))]
+      · exact iff_of_false (no j inj _ (Or.inl rfl)) (no j inj _ (Or.inr rfl))
+    have ord := read _ (mem (lo i)) _ (mem (hi i)) _ (mem z) same
+    simp only [OrderEmbedding.lt_iff_lt, Fin.lt_def, z, hi, lo] at ord
+    omega
+  choose j inj p side eq using split
+  have one : Function.Injective j := by
+    intro i k ik
+    have same := eq k
+    rw [← ik] at same
+    have link : p i = p k := e.injective (inj i (t.orderEmbOfFin_mem rfl _)
+      (t.orderEmbOfFin_mem rfl _) ((eq i).trans same.symm))
+    have v := congrArg Fin.val link
+    rcases side i with a | a <;> rcases side k with b | b <;>
+      rw [a,b] at v <;> simp only [lo,hi] at v <;> omega
+  have impossible := Fintype.card_le_of_injective j one
+  rw [Fintype.card_fin] at impossible
+  exact Nat.not_succ_le_self _ impossible
+
+#print axioms equality_budget
 #print axioms occupied_return
 #print axioms single_challenge
 #print axioms old_precision_iff

@@ -1196,6 +1196,55 @@ def price_from_prefix(c, markers):
         assert abs(float(cross)-1.5)<11./size**2+8./m**6
 
 
+def comparison_unit(c, markers):
+    """Carry a two-site mixed change from one mesh to the next using the
+    original thresholded signs. All other bases cancel pairwise because y
+    enters only at the base of a loop. The fine sheet includes a spatial
+    margin of one site on the second layer."""
+    from fractions import Fraction as Q
+
+    count = count_at_base(c, markers)
+
+    def increment(n, m, frame, v, mode, slope):
+        shift = 1/m**3
+
+        def value(a,b):
+            def sample(points):
+                u = np.zeros((len(points),74))
+                u[:,:16] = frame.ravel()
+                for row,p in zip(u,points):
+                    inds = tuple(round(2*n*t) for t in p)
+                    if inds == (0,0,0,0):
+                        row[66:70] = a*shift*v
+                    bump = slope*inds[0]/(2*n)
+                    if inds[0] == 2 and (mode or inds[1:] == (0,0,0)):
+                        step = b*shift/(2 if mode == 1 else 1)
+                        bump += step
+                    row[64] = c.a*math.tanh(math.log1p(bump)/4)
+                    assert round(c.scene.old.odds(row[64])*n**6) == (1+bump)*n**6
+                return u
+            return count(n,sample)
+        return value(1,1)-value(1,0)-value(0,1)+value(0,0)
+
+    print("1/H n   slope    old |mixed|    fine |mixed| / (512 n^50 H^9)   no half")
+    for m,n in ((2,8),(4,64),(4,256)):
+        volume = (n//m)**3
+        for tilt,slope in ((False,0),(True,0),(False,.25)):
+            e = np.eye(4)
+            if tilt:
+                e[1,0] = .25
+                e[2,2] = 1.25
+            v = e[:,0]
+            det = Q(5,4) if tilt else Q(1)
+            old = -increment(m,m,e,v,0,slope)
+            sheet = -volume*increment(n,m,e,v,1,slope)
+            wide = -volume*increment(n,m,e,v,2,slope)
+            ratio = Q(sheet*m**9,512*n**50)
+            print("%2d %3d %4.2f %20d    %s    %s" % (m,n,slope,old,ratio,Q(wide,sheet)),flush=True)
+            assert old == det*96*m**41 and sheet == det*Q(96*n**50,m**9)
+            assert ratio == Q(3,16)*det and wide == 2*sheet
+
+
 if __name__ == "__main__":
     geometry()
     symbols()
@@ -1207,6 +1256,7 @@ if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         owner = read_owner(Path(tmp))
         markers = owner.literal_retention()
+        comparison_unit(owner, markers)
         archive_overlap(owner, markers)
         price_from_prefix(owner, markers)
         mixed_symbol(owner)
