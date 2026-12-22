@@ -86,21 +86,21 @@ theorem forced_source_iff (F : Faithful S T) {a : S.Sent}
 
 /-- For experiments the corresponding coverage concerns readouts.
 Representatives need not match. An admitted implementation rules out vacuity. -/
-theorem transfer_readout_iff {C D A B : Type} {accept : C → Prop} {admit : D → Prop}
+theorem transfer_readout_iff {C D A B : Type} {accept : C → Prop} {targetAccept : D → Prop}
     {read : C → A} {see : D → B} (translate : A → B)
-    (c : C) (hc : accept c) (d : D) (hd : admit d)
+    (c : C) (hc : accept c) (d : D) (hd : targetAccept d)
     {a : A} (ha : M1Forced (CompletionForcesReadout accept read) a) :
-    M1Forced (CompletionForcesReadout admit see) (translate a) ↔
-      ∀ y, admit y → ∃ x, accept x ∧ translate (read x) = see y := by
+    M1Forced (CompletionForcesReadout targetAccept see) (translate a) ↔
+      ∀ y, targetAccept y → ∃ x, accept x ∧ translate (read x) = see y := by
   constructor
   · intro h y hy
     exact ⟨c,hc,by rw [ha.forced c hc, h.forced y hy]⟩
   · intro cover
-    have fixed (y) (hy : admit y) : see y = translate a := by
+    have fixed (y) (hy : targetAccept y) : see y = translate a := by
       obtain ⟨x,hx,he⟩ := cover y hy
       rw [← he, ha.forced x hx]
     rw [← fixed d hd]
-    exact constant_readout_m1_forced admit see d hd
+    exact constant_readout_m1_forced targetAccept see d hd
       (fun y hy => (fixed y hy).trans (fixed d hd).symm)
 
 def G₁ : DescSystem := ⟨Fin 4, fun s => s.val < 2⟩
