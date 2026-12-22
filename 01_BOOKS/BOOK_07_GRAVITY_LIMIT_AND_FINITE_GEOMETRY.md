@@ -1,20 +1,20 @@
 # BOOK 07 — Gravity Limit and Finite Geometry
 
-**Which equation fixes the energy?** [The mixed comparisons](#0753-which-equation-is-missing) leave one constant under the local scale and current conditions. [One small interval](#0754-what-one-causal-interval-can-measure) can test it in the limit. **What needs independent review?** Can a receiver recover an old letter when one new letter is missing? How much can a payment at a delayed output change the two matter weights? The [proposed derivation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) uses both answers on the same record, under both signs of every allowed change.
+**What follows on one admitted family?** [Two old answers](#two-old-answers-on-one-clock) lead to the local Einstein equations with two scalar fields. [The reverse direction](#the-two-directions-of-the-limit) lifts every computable regular solution in scope. [One energy comparison](#0753-which-equation-is-missing) detects a false shortcut in which all mixed fluxes and local scale checks agree.
 
 **Standard-language guide.** A record stores information available to a later test. A projection selects degrees of freedom in a specified space. An operator on that space can have a
 spectrum, a heat trace and a first variation. A physical source requires the last of these on the full space of allowed changes. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
 
 ## 07.0 From verification to the field equations
 
-For the full derivation read [§7 of the closure contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений). Its [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) links the calculations. The [assembly](../02_REGISTRY/gr_assembly/VIEW.md) records which applications have been accepted.
+The [full proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) specifies a task with its holders, connections, widths and deadlines. The [reviewed application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) uses that same family throughout. To test a step, use the [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) and [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations). M1 does not select these devices for every observer.
 
-### Two positive results to reuse
+### Two earlier results with specified sources
 
 | Question | What the calculation gives | Boundary |
 |---|---|---|
 | Can all the equations hold on one curved finite example with unequal report costs? | An [interval certificate](../02_REGISTRY/research/sources/d0_original_unpadded42_2026-10-22/RESULT.json) for the original unpadded 0/10 code on a two-cell, three-node collar, with two nonparallel real matter sources. | One finite chart. [Local stability](../02_REGISTRY/research/A4D_ORIGINAL_UNPADDED_0_10_FULL42_SOURCE_ROBUSTNESS_2026_10_22.md) uses a bound on the complete added source in that chart. |
-| Can exact curved examples persist under refinement? | The [nonlinear Brinkmann family](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md) with the configured Golden-`J2` source. All 16 coframe, 24 Lorentz-link and two matter equations hold at free interior sites on every valid mesh. | Recovery for a specified family and action. A physical derivation must still identify the source and establish both directions of the limit. |
+| Can exact curved examples persist under refinement? | The [nonlinear Brinkmann family](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md) with the configured Golden-`J2` source. All 16 coframe, 24 Lorentz-link and two matter equations hold at free interior sites on every valid mesh. | Recovery for a specified family and action. This result by itself leaves the origin of that source unspecified. |
 
 The second example explains why it is worth solving the source problem. Take a local null coordinate $u$ and
 
@@ -33,19 +33,19 @@ $$
 
 Thus one fixed nonlinear metric is sampled exactly, and the matter history converges at order $h^2$. The [smooth extension](../02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md) solves a Dirichlet problem and gives interior estimates. Keep the midpoint, regularity and boundary hypotheses when using it.
 
-### A proposed derivation from two old answers
+### Two old answers on one clock
 
 Start with a ruling on a particular answer. After a loss, the second reader has three signatures, the old question c and one bit b for the answer. It must still be possible to distinguish “the answer was right” from “it was wrong.” Let d and f be the old and current names of the change of order. The unique transmitted bit is $b'=b\oplus[c=d]\oplus[c=f]$. When the names differ, exactly two of the nine questions require correction.
 
 [Comparing the orders](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) gives the determinant of four signed sums. This identity is [proved in Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean). A different claim concerns the physical effect of the corrections. In a single occupied channel only matching addresses can proceed immediately. The correction changes how many records must wait.
-**How to measure the price error.** Let $P$ select the active inputs and let $T$ be the actual transfer. If $PT^\dagger TP\le aP$ for a fixed $a>0$, add the deficits $a-\|Te_i\|^2$ over these inputs. The [sum bounds the archive error](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) for the proposed clock when $za<1$. A [single work bill](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) can bound the same sum. A prior payment fixes $a$ only if it stays fixed across the variations.
+**When can the old holder detect a mistake?** The old answer is due at the first actual return, after $V$. A second application restores the original letters even after a mistake. The [two-exchange argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы) therefore constrains the first passage. The [count at the end of this book](#reading-the-field-test-directly-from-the-record) gives $|\Delta K_*|\le16G$ in both directions.
 
-**Which field pays?** [Equal prices at the centre](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) allow different responses. Even [every completed transfer](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h) can agree. If the two matter fields carry weights $1+\delta$ and $1-\delta$ in place of equal weights, their squared velocities $32/225$ and $18/225$ leave a residual of magnitude $7\delta/75$ in the 00 equation. A [paid change of address](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания) controls this error when the rule for charging a delay can read only a limited part of the earlier record. Reading all the controlling letters restores the discrepancy. [§07.29](#0729-the-seam-in-one-and-four-dimensions) tests recovery from a reduced record.
+**How is the price fixed?** [Equal central prices](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) and even [equal completed transfers](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h) can leave different matter weights. On the admitted clock the [early handover and coherent repetition](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) fix the absolute and relative charges. Both passes cost work. The gain and price differences double together, leaving the same normalized response.
 
-### Which limit the new calculation must recover
+### The two directions of the limit
 
 In [§§7.7е–ж](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77е-цена-в-физических-переменных), the 26 values at each site and 48 on links vary independently. Even the incoming links of a changed site enter the calculation.
-Eliminating 32 internal equations leaves 42. Any other independent input still needs its own equation. With gain $\Gamma_h$ evaluated at the centre, the required estimates include
+First solve the equations for the 24 components of the connection difference and the eight components of the two internal vectors. The remaining 42 still include 24 equations for the common connection. For the normalized comparison below $\Gamma_h$ denotes the gain of the whole comparison, $2P_{<k}\Gamma_k$ on the two-pass clock. The estimates are
 
 $$
 \begin{aligned}\ell_h&=\Gamma_h^{-1}d_{\rm cmp}\mathcal B_h,\qquad A_hR_h=I,\\
@@ -55,7 +55,7 @@ $$
 
 $R_h$ lifts variations. Its norm matters because an error small on one set of probes can become large on the physical ones. On sharp records $d_{\rm cmp}$ uses the two actual price differences for each input on each copy, divided by their signed steps. The gain divides this response. Differentiating the rescaled value $\mathcal B_h/\Gamma_h$ would generally add a term.
 
-For convergent regular centres with vanishing full residual, the conditional limit is
+For the convergent regular centres of the [local contract](../02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md), the first-return bound forces the normalized residual to vanish. The 24 common connection equations determine the torsion-free connection. The result is
 
 $$
 D_\Omega e=0,\quad G_{\mu\nu}=\frac32\sum_{A\in\{0,15\}}
@@ -63,7 +63,7 @@ D_\Omega e=0,\quad G_{\mu\nu}=\frac32\sum_{A\in\{0,15\}}
 \qquad \Box_g\Phi_A=0,\qquad g=e^\top\eta e.
 $$
 
-The proposed recovery encodes each computable regular solution in one growing record, keeping earlier releases readable. The [simultaneous test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) changes all 42 coordinates with a single pair of histories. A vanishing normalized residual in the limit allows nonzero errors at finite mesh size. The factor $3/2$ comes from eliminating the internal variables and is specific to this source. On exact names take the two signed changes before any continuum derivative.
+Conversely, the [lift of a regular solution](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) encodes each computable solution in scope in a growing record. Earlier releases remain readable. The link errors are $O(h)$ and the other errors $O(h^2)$ for the regular rounding. Both eventually fit the first-return budget of order $\sqrt h$. This is recovery in the stated $\kappa$-topology. [Exact zeros at every sufficiently fine mesh](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response) are exhibited for a curved vacuum. The coefficient $3/2$ above is specific to the reduction of this source.
 
 The [original 216-component response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) is tracked separately. A selector introduced for a particular physical model cannot settle that original question.
 
@@ -97,7 +97,7 @@ third must identify which action is realized. The last needs all independent var
 A second direction starts from operators on finite algebras. For example, the Fibonacci
 approximately finite-dimensional algebra has a candidate seminorm $a\mapsto\|[D_N,a]\|$ in a chosen
 representation. `D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001` asks for the hypotheses of a
-quantum metric convergence theorem. The physical source would still have to be identified.
+quantum metric convergence theorem. A spectral comparison by itself leaves the physical source unspecified.
 
 ### Distinguish tolerance from equality
 
@@ -242,7 +242,7 @@ This sign test rules out a direct identification of an ordinary covariance with 
 $C\mapsto B^\top C B$ preserves nonnegativity. Even a convergent sequence of such forms on fixed test vectors remains nonnegative.
 
 Covariances can define spatial lengths after treating the kernel. For spacetime we need extra structure, for example a coframe $e$ and a signed form $\eta$
-giving $g=e^\top\eta e$. Section 07.0 specifies where such data enter the conditional equations. Deriving them from the physical comparison is still required.
+giving $g=e^\top\eta e$. In [the admitted family](#two-old-answers-on-one-clock) the columns are comparisons of origins. [Two-step readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) recover the same signed form.
 
 ## 07.4 Causal section and metrological separation
 
@@ -745,8 +745,8 @@ For example, a stable heat coefficient on a chosen graph can
 still be reported as a spectral calculation when the physical
 source is missing. It cannot settle the second question.
 
-For the present path to GR the relevant geometry already has an exact solution family.
-The first review question in [§07.0](#070-from-verification-to-the-field-equations) is whether another allowed execution could preserve the old verdict while changing the field response.
+For a direct check on the accepted family, compare [the actual two-step displacements](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) with the price.
+The counterexample with a hidden internal vector shows why the comparison still needs the independent link equations.
 
 ## 07.16 Finding the evidence
 
@@ -1778,10 +1778,10 @@ This gives the Cauchy property and, in a complete space, the same tail bound to 
 
 Convergence of the metric alone leaves the matter source undetermined. Even two correct receipts can coexist with a failed equation. On [one exact record](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md) every continuous path through the discrete names has zero derivative, yet row 66 has response $3/16$. Change one old order, update every occurrence and keep the other controls, past and preparation fixed.
 
-* **Price.** Count the change $\Delta K_*$ in [immediate returns](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии). The turnaround must expose the bit before the inverse pass. For $l>2$ this leaves $b=2l-4$ adjacent pairs of joint contacts. Each contributes $N-K_*$ exits. Entry contributes $N^2-N$ independently of the field. At fixed entrance charge the full price change on one copy is $-m_c j(1)b\Delta K_*$.
+* **Price.** Count the change $\Delta K_*$ in [immediate returns](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии). Per pass, the two entries contribute $2(N^2-N)$ independently of the field. For $l>2$ the $b=2l-4$ adjacent pairs of contacts each contribute $N-K_*$ exits. With both passes paid, the change on one copy is $-2m_c j(1)b\Delta K_*$.
 * **One early bit.** At a mark $u$ on a scale of length $L$ the old reading is $y=(u+m)\bmod L$, with $m=0,1$. Did the reading increase by one without wrapping? For $u<L-1$ the answer is $m$. Submit either last letter after committing the input bit. If both submissions must give that same answer through a single bit, whether it changed is fixed at this mark. At $u=L-1$ both answers are no, so only the last mark of a row can carry a discrepancy.
 
-In [§7.7ж.5](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), take the one group with $c=f=1$ and $d=\pm1$. Its two yes counts differ by $\Delta K_*/16$. There are $G=576qD_2(16T)^3 N_D$ rows for $N_D$ starting sites, $q$ copies and $D_2=3432$ paths. Pair equal answers and place any unmatched answers at distinct last marks. [Lean checks both directions](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2874-L2960). At $h=1/n$, $M=n^6$ the exact test is
+In [§7.7ж.5](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), take the one group with $c=f=1$ and $d=\pm1$. Its two yes counts differ by $\Delta K_*/16$. There are $G=576qD_2(16T)^3 N_D$ rows for $N_D$ starting sites, $q$ copies and $D_2=3432$ paths. Pair equal answers and place any unmatched answers at distinct last marks. [Lean checks both directions](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2874-L3025). At $h=1/n$, $M=n^6$ the exact test is
 
 $$
 |\Delta K_*|\le16G \quad\Longleftrightarrow\quad r=\frac{n^8|\Delta K_*|}{32qD_2(2T)^4}\le73728\,N_D\,n^8/T .
@@ -1790,11 +1790,13 @@ $$
 At fixed entrance charge, $r$ is the absolute price change divided by the gain on one copy, $h^4$ and the step $1/M$. Use $K=h\omega$ on links. With $n=4^j$, $T=n^{12}\sqrt n$ and a fixed interior box, the bound is $O(\sqrt h)$.
 
 * **Recovery.** The 74 densities of a lifted computable regular solution are $O(h)$ or smaller in both directions. Use the literal code with $\gamma=1$. Rounding eventually fits the bound.
-* **Necessity.** Test every free site and link on every copy. For a fixed $a$ use $j(a)$ in place of $j(1)$ in the reference gain. In this test the [total deficit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) must be $o(\Gamma_h^{(a)} h^4/M)$ for the stated bound, uniformly over both signs. Include the heat term, the [old responses](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) and any free payments before solving the 32 internal equations.
+* **Necessity.** At every free site and link keep **both** signs on every copy. When summed against bounded tests with quadrature weight $h^4$ and averaged over copies, the bound tends to zero since $74 N_D h^4=O(1)$. The [review](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) also accounts for heat, old responses and the norm of the right inverse. Only then eliminate 32 of the 74 rows.
 
-[Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4019-L4050) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes. Removing matter while keeping the metric fails rows 1 and 5. The affine counterexample fails row 66. With $T=n^{12}$ the bound would be $9/8$, missing that counterexample. Indices start at zero.
+[Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4087-L4135) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes. Removing matter while keeping the metric fails rows 1 and 5. The affine counterexample fails row 66. With $T=n^{12}$ the bound would be $9/8$, missing that counterexample. Indices start at zero.
 
-**Can the earlier answer still be recovered?** On [one proposed connection](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения), let the two holders exchange one old letter and one new letter if the internal answer is wrong. Leave all names in the count. If AB becomes BA, the new first letter is B. A second valid output BB has the same first letter, yet its input was BB. Withholding just the second letter makes the two previous answers indistinguishable, even if every other output is visible. [Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L3330-L3401) checks the implication for a permutation on the entire record. The [previous delay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5817-L5890) also detects the error on the continued input. This test requires a physical link to the previous record. Giving the reader both letters lets it invert the transfer.
+**Why the first return matters.** In the [exchange test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения), the transformation $AB\mapsto BA$ can hide the old letter when $BB$ stays $BB$. The first holder sees $B$ in both cases. [Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L3393-L3455) checks the implication on a complete permutation, with the diagonal condition. The [previous delay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L6356-L6482) also detects the error on the continued input. In the [admitted connection](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы), the old holder first regains its socket after $V$. Giving it both letters or waiting for $V^2$ removes this test.
+
+**What would change the result?** In another apparatus the [total deficit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) bounds the archive error if $PT^\dagger TP\le aP$ and $za<1$. A [single bill](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) can bound that deficit. The [alternative test using a change of address](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания) relies on limited access to controlling letters. With unrestricted access in that alternative, opposite changes $\pm\delta$ of the two matter weights can leave a $00$ residual of magnitude $7\delta/75$. The early handover in the two-pass proof detects the common charge without this access restriction.
 
 ## 07.53 Which equation is missing?
 
@@ -1874,7 +1876,7 @@ At fixed gain the price has the opposite sign. Either one-sided unit change whos
 
 A zero total flux of $\nabla\Sigma$ through **all** sides of a compact subregion of positive volume also fixes $C$. Integrate $b_+=-4Ce^{2\Sigma}/3$ and apply the divergence theorem. A chain of overlapping patches passes a zero calibration along if the same value of $e^{-2\Sigma}\lambda$ can be evaluated on each overlap. Appending a word to a clock does not guarantee either boundary condition.
 
-If the whole metric equation is already known there is a shorter argument. For $E=0$, either $b_-=0$ or $w=0$ suffices. In the first case $b_+d\Sigma=0$. On the open set where $b_+\ne0$, $\Sigma$ would be locally constant, contradicting $b_+=\Box_g\Sigma$. In the second case $b_+=0$ and the same argument applies to $b_-dD=0$. The [circle example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) shows what the metric alone misses.
+If the whole metric equation is already known there is a shorter argument. For $E=0$, either $b_-=0$ or $w=0$ suffices. In the first case $b_+d\Sigma=0$. On the open set where $b_+\ne0$, $\Sigma$ would be locally constant, contradicting $b_+=\Box_g\Sigma$. In the second case $b_+=0$ and the same argument applies to $b_-dD=0$. The [circle example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) shows what the metric alone misses. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve) classifies the possible error and measures it on a regular field curve.
 
 ### What survives small errors
 
@@ -1902,7 +1904,7 @@ $$
  f_k=C_k/(N)_k,\qquad (N)_k=N(N-1)\cdots(N-k+1).
 $$
 
-Use the [order and measure tests in Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) first. In particular, the order of whole packets in a single path fails the flat test. The three-chain measurement requires at least one triple.
+Use the [order and measure tests in Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) first. In particular, the order of whole packets in a single path fails the flat test. The three-chain measurement requires at least one triple. In [one order on 225 vertices](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0642-a-test-using-only-the-event-order) both flat means hold exactly even though the width is only 25. Count the four-chains before interpreting either of the Ricci estimates.
 
 For volume sampling the flat fractions are $1/20$ and $1/2100$. Apply [Roy, Sinha and Surya, equations (9), (31)–(32), (53)](https://arxiv.org/pdf/1212.0631) to the expected counts. Divide the $k$-chain expression by the $k$th power of the volume factor. In dimension four their coefficients are $\alpha_k=-4k/[12(4k+2)(4k+6)]$ and $\beta_k=4k/[12(4k+6)]$. Subtract $k$ times the first-order volume coefficients and reverse the scalar curvature sign for $(+---)$. For independent uniform points conditioned on $N$ the same ratio is the probability that a specified ordered tuple forms the chain. This gives the leading equations
 
@@ -1964,7 +1966,7 @@ $$
 
 For an independent algebraic check use $L=\sum_{i\prec j}(\Phi_j-\Phi_i)/(N(N-1))$. In the flat ordered pair the three future-directed increments from tip to tip are exchangeable. Permuting the increments preserves their sum, the cone constraints and the integration measure. Their mean is $u/3$ at unit duration. Multiplying by the pair fraction gives $L/\tau=\partial_u\Phi/60+o(1)$ under the corresponding first moment bound. Hence another expression for the same limit is $315d_2/2+90v_1-48600\,|L|^2/\tau^2$.
 
-On the family of §07.53 this test has limit $-7Ce^{2\Sigma}$. A **single shrinking family** at one point with $B\to0$ then fixes $C=0$ throughout the component. A finite sample cannot establish this limit. Without the nine projections a zero of $B$ alone permits cancellation between $S$ and $\lambda$. [The tests](../05_EXPERIMENTS/CausalIntervals/README.md) recover $-105/16$ on the extra expanding solution. Agreement between the calculated and observed geometry would still need an explanation of why the physical price makes this response vanish.
+On the family of §07.53 this test has limit $-7Ce^{2\Sigma}$. A **single shrinking family** at one point with $B\to0$ then fixes $C=0$ throughout the component. A finite sample cannot establish this limit. Without the nine projections a zero of $B$ alone permits cancellation between $S$ and $\lambda$. [The tests](../05_EXPERIMENTS/CausalIntervals/README.md) recover $-105/16$ on the extra expanding solution. In the admitted family, the [first-return test](#reading-the-field-test-directly-from-the-record) makes the normalized response vanish. A measurement on another apparatus tests that conclusion on its own data.
 
 ### Compare a pair count directly to the price
 
@@ -1989,6 +1991,22 @@ For $C\ne0$, $|d|$ stays separated from zero. With $n=4^j$, $T=n^{12}\sqrt n$ an
 
 The [joint test](../05_EXPERIMENTS/CausalIntervals/check_price.py) compares the two procedures on four smooth backgrounds with matching derivatives through order two. To use the result on an actual record, the event distribution and the price must refer to that same record with an independently fixed clock and scale.
 
+### Which readings fail on the same mesh?
+
+At $n=1024$ the bound for [the first return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#reading-the-response-from-the-first-return) is $9/256$. Use both signs of all 74 changes in the [five preparations](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#пять-полей-для-численной-регрессии). The four homogeneous centres have $e=I$. The transverse test uses its actual diagonal coframe at $(x,y)=(1/5,-1/7)$. The table records how many interior marks are reached for **each** sign. All other rows are within the bound.
+
+| Preparation | Temporal column | Each spatial diagonal | $\ell_0$ | $\ell_{15}$ |
+|---|---:|---:|---:|---:|
+| Straight field trajectory | 0 | 0 | 0 | 0 |
+| Two transverse gradients | 0 | 0 | 0 | 0 |
+| Circular field trajectory | 0 | 0 | 18 | 22 |
+| $a=\sqrt t$ without fields | 21 | 7 | 0 | 0 |
+| $a=t^{3/4}$ with $C=15/16$ | 26 | 26 | 53 | 53 |
+
+For the last row the temporal magnitude is between $26\cdot9/256$ and $27\cdot9/256$. Each scalar magnitude is between $53\cdot9/256$ and $54\cdot9/256$. These intervals come from the returned letters alone on the specified inputs. The two independent integer calculations agree, including the signs obtained using the earlier polarity. Both signs of six coordinates fail even though the relative current vanishes and the scale response has magnitude below $6\cdot10^{-8}$.
+
+The first two rows give bounds at this mesh. Exact zeros cannot be inferred from an unchanged letter. The circular trajectory shows why testing only the metric would miss a failed field equation. The fourth row shows why testing only the two fields would miss a metric error.
+
 ### Nine directions and four checks
 
 With a common frame use the six boosts $(5/4,\pm 3\mathbf e_i/4)$ and the three $(9/7,4(\mathbf e_i+\mathbf e_j)/7)$ for $1\le i<j\le3$. Write $d_{\pm i},d_{ij}$ for their $E_{uu}$ estimates and take one independent trace $4\lambda$ from the first boost using triples. In the limit,
@@ -2003,6 +2021,246 @@ $$
 $$
 
 These equalities follow by contracting the same symmetric tensor with each velocity. The trace is a tenth scalar datum. With the [original thirteen directions](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), the rest direction and the final three are now independent checks of the fit. Compare the trace and both wave readings across all directions as well. Shared events induce correlations, so these checks need not be statistically independent. If triples are too noisy, the original ten-direction estimate and its three checks remain available.
+
+## 07.55 Testing the field equations on the same events
+
+Choose the test from the available observations. The field equations in §07.53 refer to one frame, one pair of fields and the same centre. A synthetic interval or a clock computed from a fitted metric can check an identity. A physical test needs its own observations and calibration.
+
+### The event test comes first
+
+The [order test in Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0642-a-test-using-only-the-event-order) checks whether a sampling model is plausible before estimating curvature. It has a further use on a curved background. Set $d_4=(1-705600 f_4)/\tau^2$ with the same proper duration as in §07.54. Substitution of $k=4$ in the [small-diamond expansion](https://arxiv.org/pdf/1212.0631#page=9) gives
+
+$$
+ d_4=(28R+108R_{uu})/1485+o(1),\qquad 70d_2-84d_3+33d_4=o(1).
+$$
+
+The second equation eliminates **both** curvatures. To check it, form the three deficits before division. Their weighted sum must be $o(\tau^2)$ under the sampling assumptions of §07.54. On the 225-event example that sum is $-191180/8251$. A single noisy interval cannot establish the limiting rate.
+
+An independent integration fixes the second event $X$ in a four-chain. The first event lies in its past interval, the last two form an ordered pair in its future interval. The weight is $F_-F_+^2/20$ with $F_+$ the future volume fraction. In a unit flat diamond the cross moments of the earlier and later endpoints of an ordered pair are $-3/140$ for time and $1/105$ for one spatial coordinate. These follow by averaging each coordinate of the earlier point times the corresponding conditional midpoint of the later point. Retaining these terms in the product of four volume densities gives the displayed coefficients for a general quadratic conformal density.
+
+### Ten fitted directions and three independent checks
+
+For the original [ten-direction construction](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), use the rest direction and the nine boosts of §07.54. Keep the last three directions outside the fit. With separately measured geodesic centres use these normalized readings
+
+$$
+ P=315d_2/2,\qquad D=\langle|\Phi-\Phi_c|^2\rangle/\tau^2,\qquad
+ A_a=\langle\Phi_a-\Phi_{a,c}\rangle/\tau^2 .
+$$
+
+Here $D$ denotes the quadratic reading, distinct from the field difference in §07.53. At leading order these are evaluations of symmetric tensors. The flat second moments give $D=J/20-g\operatorname{tr}_gJ/30$ and $A_a=\nabla^2\Phi_a/40-g b_a/60$. Moreover $P=3\operatorname{Ric}+g R$. Write $M$ for the inverse of the ten-row matrix with columns $2u^i u^j$ for $i<j$ and $(u^i)^2$ on the diagonal. Write $e$ for the column of the components of $\eta$ in that order. The trace row is
+
+$$
+ L=e^\top M=(28/3,-8/9,-8/9,-8/9,-8/9,-8/9,-8/9,0,0,0).
+$$
+
+Apply the following matrices to the ten measured values before estimating the error,
+
+$$
+ E=(M/3-5eL/42)P+(-60M+6eL)D,\qquad b_a=-24L A_a
+$$
+
+in the limit. The trace of $P$ is $7R$ and that of $D$ is $-\operatorname{tr}_g J/12$, which proves both coefficients in the metric formula. The following are the absolute row sums of the composed maps.
+
+| Entry of $E$ | Error multiplier for $P$ | Error multiplier for $D$ |
+|---|---:|---:|
+| $00$ | $89/63$ | $36$ |
+| $0i$ | $8/45$ | $32$ |
+| $ii$ | $187/189$ | $228$ |
+| $ij$, $0<i<j$ | $188/135$ | $752/3$ |
+
+For independent componentwise error bounds, multiply the two entries by their respective bounds and add. Each row is sharp for that error model by choosing the input signs to match the coefficients. The wave multiplier is $352$. Include sampling and centring errors before applying the table. With coordinate endpoints $\pm T u/2$, the geodesic equation gives the coordinate midpoint shift $T^2\Gamma(u,u)/8+o(T^2)$. Dropping it changes a limiting wave by a finite amount, as in [the straight-field test](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#9-одна-метрика-разные-уравнения).
+
+### Check the same energy with a spatial boundary
+
+Form a small spatial ball by exponentiating the plane orthogonal to $u$ at the event. Let $r$ be the radius of a Euclidean ball of **the same volume**. For the area difference $\delta A$ from that ball, [Jacobson, Eqs. (5)–(7)](https://arxiv.org/pdf/1505.04753#page=2) gives $G_{uu}=-15\delta A/(4\pi r^4)+o(1)$. Consequently
+
+$$
+ \frac{\delta A}{\pi r^4}+21(5d_3-11d_2)=o(1),\qquad
+ E_{uu}=-\frac{15\delta A}{4\pi r^4}-\frac{405v_1+315v_2}{13}+o(1).
+$$
+
+The first identity uses $G_{uu}=315(5d_3-11d_2)/4+o(1)$. The second follows from the two field variances in §07.54. Fix the area unit independently of the metric equation.
+
+For a spatially flat expanding metric with $a(1)=1$ and $H=\dot a(1)$, a radial spacelike geodesic of length $s$ has $t''(0)=-H$ and $a(t)^2 x'=1$. Thus the areal radius $a(t)x=s-H^2s^3/6+O(s^5)$ and integration gives $r=s-H^2s^3/15+O(s^5)$. The equal-volume comparison returns $3H^2$. Using the geodesic radius $s$ directly returns $5H^2$, while an intrinsic ball on the flat constant-time slice gives zero. These are different surfaces and comparisons.
+
+### Two clock readings per event
+
+There is a shorter test when clocks supply more than the order in §07.54. It uses the same physical volume and fields. For each event record the **squared geodesic proper times** $a$ from the past tip and $b$ to the future tip in a common unit. A route with waiting time measures something else.
+
+Take a volume average $\langle\cdot\rangle$ in the diamond. For calibrated cells use their positive volumes. Set
+
+$$
+ \begin{aligned}
+ s&=(a+b)/2,& \mu&=\langle s\rangle,& L^2&=6\mu,\\
+ x&=1-\frac{5\langle a^2+b^2\rangle}{18\mu^2},&
+ y&=\frac{5\langle ab\rangle}{3\mu^2}-1 .
+ \end{aligned}
+$$
+
+Use weights $1$ and $s$ in turn. Let $m_0,m_1$ be the two vector means of $\Phi$ and $V_0,V_1$ the corresponding mean squared deviations, summed over both fields. Divide each weighted sum by its own mass. Keep the variances in their original units.
+
+**One pass suffices.** For duration $\tau\to0$ and a smooth common centre,
+
+$$
+ \begin{aligned}
+ E(u,u)&=\frac{60}{L^2}(15x-3y-V_1)+o(1),\\
+ \lambda&=\frac{90}{L^2}(3x-2y+V_1-V_0)+o(1),\\
+ (\Box_g\Phi_0,\Box_g\Phi_{15})&=\frac{240}{L^2}(m_1-m_0)+o(1).
+ \end{aligned}
+$$
+
+These formulas do not use the event graph, the field at the centre or an independently supplied tip separation. On the reduced family of §07.53, $60(15x-3y-V_1)/L^2$ tends to $C e^{2\Sigma}$. Its negative is the limiting temporal density $d$ in §07.54. The zero test concerns this **ratio**. The numerator alone tends to zero even on the extra branch. A fixed common change of squared time unit rescales the three estimates together. Different units on the two arms spoil the test.
+
+### Where the constants come from
+
+Use the same $(+---)$ convention as in §07.54. Work in normal coordinates at the past tip, rescaled by $\tau$. The future tip is $(1,0)$ and $X=(t,\mathbf z)$, $r=|\mathbf z|$. Put $A=t^2-r^2$, $B=(1-t)^2-r^2$ and $U=\operatorname{Ric}(u,u)$. For orientation see the [small diamond expansion](https://arxiv.org/pdf/hep-th/0703098#page=3) and [the coordinate expansion of the world function, §III](https://arxiv.org/pdf/1204.0794#page=7). The following moments weight individual events.
+
+With the curvature at the past tip we have
+
+$$
+ \begin{aligned}
+ a/\tau^2&=A,&
+ b/\tau^2&=B-\tfrac{\tau^2}{3}R_{i0j0}z^iz^j+O(\tau^3),\\
+ dV/\tau^4&=\left(1-\tfrac{\tau^2}{6}\operatorname{Ric}(X,X)+O(\tau^3)\right)d^4X .
+ \end{aligned}
+$$
+
+The radial geodesic from the past tip is straight. For the other segment insert the normal metric expansion on the straight line to the future tip. The quadratic curvature term is constant there by antisymmetry. Deflecting the segment by $O(\tau^2)$ in the rescaled coordinates changes its energy only at higher order. In an angular average $R_{i0j0}z^iz^j$ gives $-Ur^2/3$.
+
+For a flat average $[\,\cdot\,]$ over $r<\min(t,1-t)$ use $96r^2\,dr\,dt$. In the table $T=[ft^2]/[f]$, $D=[fr^2]/(3[f])$. The last column is the additional coefficient of $U\tau^2$ in the integral divided by $[f]$.
+
+| Flat weight $f$ | $[f]$ | $T$ | $D$ | Boundary or clock |
+|---|---:|---:|---:|---:|
+| $1$ | $1$ | $4/15$ | $1/30$ | $1/12$ |
+| $A$ | $1/6$ | $3/8$ | $1/40$ | $1/10$ |
+| $A^2$ | $1/20$ | $16/35$ | $2/105$ | $1/9$ |
+| $AB$ | $1/60$ | $37/140$ | $3/140$ | $1/12$ |
+
+For $f=A^k$, the future cone moves radially by $\tau^2 U(1-t)/18$ on average. Its contribution is
+
+$$
+ \frac{16}{3[f]}\int_{1/2}^{1}(1-t)^3(2t-1)^k\,dt .
+$$
+
+Moving the intersection of the two cones gives no first variation because the two radii agree there. For $AB$ the integrand vanishes on the cone. The change inside gives $[Ar^2]/(9[AB])$ instead. The volume element adds $(DR-(T+D)U)/6$ in each row. Divide by the volume, subtracting $R/180+U/30$ from the relative coefficient. Reversing the two tips gives the same second-order coefficients. Transporting the curvature to the centre costs $O(\tau^3)$ in these equations.
+
+$$
+ \begin{aligned}
+ 6\mu/\tau^2 &=1-\tau^2 R/720+O(\tau^3),\\
+ 10\langle a^2+b^2\rangle/\tau^4 &=1-\tau^2(R/420+U/630)+O(\tau^3),\\
+ 60\langle ab\rangle/\tau^4 &=1+\tau^2(-R/504+U/420)+O(\tau^3).
+ \end{aligned}
+$$
+
+Thus $2520x/L^2\to4U-R$ and $1260y/L^2\to R+3U$. At the midpoint, the flat time and single spatial second moments are $(1/60,1/30)$ for the ordinary average and $(1/40,1/40)$ for the $s$ average. In midpoint normal coordinates the metric, cone and dimensionless weights first change at order $\tau^2$. Normalization cancels the constant field and reflection kills the flat linear term. Subtracting the two Taylor means leaves $\tau^2\Box_g\Phi/240+O(\tau^3)$. For $J=\sum_a d\Phi_a\otimes d\Phi_a$,
+
+$$
+ L^2J_{uu}=80V_1-60V_0+O(\tau^3),\qquad
+ L^2\operatorname{tr}_g J=120(V_1-V_0)+O(\tau^3).
+$$
+
+In particular the matter energy uses only $V_1$. Substitution into $E=G-3(J-g\,\operatorname{tr}_gJ/2)$ proves all three formulas. The nine directions of §07.54 still recover the tensor.
+
+### Comparing one issued record with its price
+
+If the actual durations are unavailable, the regular lift itself gives a **geometric prediction**. This comparison checks whether the price and the indicated metric give the same source. It cannot establish how physical influences travel between events.
+
+Use the four [issued columns and both scales](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77б-что-именно-записано-у-четырёх-предъявителей) on the same mesh as the price. Form $g_h=e_h^t\eta e_h$, $\Phi_{a,h}=\log\ell_{a,h}$ and give each cell weight $h^4|\det e_h|$. Equivalently, if the four displacements of (Ск21) are available, division by $h$ gives the columns up to $O(h)$ since the bounded linear transports differ from identity by $O(h)$. Do not assign one cell to every encoding of a name.
+
+Suppose the fields converge uniformly to a regular $C^3$ centre with error $O(h)$ on a fixed interior patch. Around the price reading $c$ choose tips $c\pm\rho u/2$ in a time-oriented chart with timelike time covector. Here $u$ is unit timelike at $c$. The geodesic midpoint differs from $c$ by $O(\rho^2)$ and $\tau/\rho\to1$. For a segment from $z$ to $z+d$ let $m=z+d/2$ and $A=\Gamma_c(d,d)$, with the Levi-Civita coefficients of the smooth metric. For $|d|=O(\rho)$ use the signed squared interval
+
+$$
+ \mathcal S(z,z+d)=
+  \tfrac16(g_z+4g_m+g_{z+d})(d,d)-\tfrac1{12}g_c(A,A).
+$$
+
+To see the correction, parametrize the straight segment by $m+td$, $|t|\le1/2$. Simpson integration of its metric energy has error $O(\rho^5)$. The geodesic equation with fixed endpoints adds $\delta(t)=A(1/4-t^2)/2+O(\rho^3)$ in $C^1$. Integrating by parts, the first change in energy is $-2\int g_c(A,\delta)=-g_c(A,A)/6+O(\rho^5)$. The velocity square adds $g_c(A,A)/12+O(\rho^5)$. The sum gives the stated formula even close to a null direction.
+
+Take the nearest available metric values and estimate the first derivatives at $c$ by centred differences over distance $\rho$. The error in $\Gamma_c$ is $O(\rho^2+h/\rho)$. The resulting squared intervals have absolute errors $O(\rho^5+h\rho^2)$. In a box containing the diamond, keep the cells between the tip times with both squared intervals positive.
+
+After rescaling by $\rho$ the uncertain part of a cone has relative volume $O(\rho^3+h)$. Indeed at fixed time the squared interval has radial derivative of order $r$ near the cone, while the volume factor is $r^2$. Equivalently one can integrate a strip of width $O(\rho^3+h)$ in $r^2$ in normal coordinates at its tip. Grid cells straddling the boundary contribute $O(h/\rho)$ more. The same bound controls ordinary quadrature of the smooth scaled moments. Their limiting denominators are nonzero. After division by $L^2$ the total error in the three estimates is
+
+$$
+                  O(\rho+h/\rho^3).
+$$
+
+For example $\rho=h^{1/4}$ suffices. This reasoning uses no field equation. On the regular stationary internal section, [§03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) independently gives the signed temporal density $-E(u,u)$ in the aligned frame and the scalar densities $3\Box_g\Phi_a/\ell_a$ per unit volume. Compare each sign before averaging and include the measured gain. On the extra branch the clock estimate stays away from zero while the old tolerance $9/(8\sqrt n)$ vanishes. An error tending to zero suffices to exclude any fixed nonzero limit. Certifying acceptance at a particular finite resolution would need a quantitative error smaller than the available margin.
+
+In the joint calculation the homogeneous profiles allow radial integration. One route reads interpolated columns and fields on the issued grid. In this test the values are rounded to $h^6$, so even a centred difference over one mesh step suffices. The other solves the geodesic boundary problem in conformal time. At $\rho=1/256$ on the extra branch, the two energy readings are $0.93750259$ and $0.93750161$. The signed temporal price gives $0.93750000$ after changing sign. Omitting the bending term gives $-2.64844$. Dropping the metric volume in the proper time chart gives $-17.62502$. The code and data format distinguish the two clock readings from the order measurement.
+
+## 07.56 Five geodesics for energy, seven for curvature
+
+For the issued record use [the two legs already present in each square](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). Here is a different experiment for an observer with access to elapsed times. It dispenses with event counting and volume calibration. It requires control of **which geodesics** the clocks follow.
+
+In a convex normal neighbourhood of a point $o$, take a rest frame for $g_o=\eta$ and the future unit tangents
+
+$$
+ v_0=(1,0,0,0),\qquad v_1,\ldots,v_4=(2,x,y,xy),\quad x,y\in\{1,-1\}.
+$$
+
+Use the order $(+,+),(+,-),(-,+),(-,-)$. For $i<j$ let $D_{ij}(t)$ be the **squared** proper time on the geodesic from $\exp_o(-t v_i)$ to $\exp_o(t v_j)$. The path through $o$ would take exactly $2t$ and lose the signal. Use the same rays at $t=r$ and $t=r/2$. For context see [Brewin, §9](https://arxiv.org/pdf/0903.2087#page=11) for the length expansion and [Puetzfeld, Obukhov and Lämmerzahl](https://arxiv.org/pdf/1805.10673) for a clock experiment using a reference frame.
+
+**Cancel the relative velocity.** In the convention of §07.55 put $K_{ij}=R(v_i,v_j,v_i,v_j)$. In normal coordinates the straight segment has displacement $t(v_i+v_j)$. The quadratic metric correction along it is constant after contraction, by antisymmetry. Bending first changes its energy at order $t^6$ since the displacement of the curve is $O(t^3)$ and the flat segment is stationary. Thus
+
+$$
+ \begin{aligned}
+ D_{ij}(t)&=2t^2(1+g(v_i,v_j))-\tfrac13 t^4 K_{ij}+O(t^5),\\
+ K_{ij}&=\frac{4}{r^4}\big[4D_{ij}(r/2)-D_{ij}(r)\big]+O(r),\\
+ g(v_i,v_j)&=\frac{16D_{ij}(r/2)-D_{ij}(r)}{6r^2}-1+O(r^3).
+ \end{aligned}
+$$
+
+The third line checks the directions. In a smooth metric averaging the two assignments of the past and future rays cancels the fifth-order term by reflection. Each squared time needs absolute error $o(r^4)$ for the curvature limit. [A coherent error can escape both controls](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#when-no-volume-sample-is-available).
+
+**Contract before solving for components.** With $w_0=5$ and $w_i=-1/4$ for $1\le i\le4$,
+
+$$
+ \sum_{i=0}^4 w_i v_i v_i^\top=\eta^{-1}.
+$$
+
+The four sign vectors sum to zero and their outer products sum to $4I_3$. Consequently $U=\operatorname{Ric}(v_0,v_0)=\sum_{j=1}^4 w_jK_{0j}$ and $R=2\sum_{i<j\le4} w_iw_j K_{ij}$. For the two-component field $F_i(t)=\Phi(\exp_o(t v_i))$ use
+
+$$
+ q_i=\frac{F_i(r)-F_i(-r)}{2r},\qquad
+ H_i=\frac{4[F_i(r)+F_i(-r)-F_i(r/2)-F_i(-r/2)]}{3r^2}.
+$$
+
+Then $q_i\to d\Phi(v_i)$ and $H_i\to\nabla^2\Phi(v_i,v_i)$ by Taylor expansion. Field errors $o(r^2)$ suffice. Let $j=\sum_{i=0}^4 w_i |q_i|^2$. With $U,R$ estimated from the chord data,
+
+$$
+ \begin{aligned}
+ E_{00}&=U-R/2-3(|q_0|^2-j/2)+o(1),\\
+ \lambda&=(3j-R)/4+o(1),\qquad
+ \Box_g\Phi=\sum_{i=0}^4 w_iH_i+o(1).
+ \end{aligned}
+$$
+
+Thus twenty squared chord times and twenty pairs of field values suffice for the three tests at each radius. With the hypotheses of §07.53 this fixes the same remaining constant. No central field value is needed.
+
+**Why five?** For unrestricted scalar fields, even in flat space a quadratic form can vanish on all sampled rays and have nonzero metric trace unless their outer products span the inverse metric in linear combination. With four rays such a combination of full rank would require an invertible matrix $V$ of tangents and $\eta^{-1}=V\operatorname{diag}(w)V^\top$. Inverting forces the four directions to be mutually orthogonal. Two timelike directions cannot be orthogonal. This lower bound applies to field values confined to the chosen geodesics.
+
+**Noise at a fixed boost.** Suppose every unit future direction satisfies $v^0\le2$, and each directional Hessian has independent absolute error at most $\epsilon$. The five weights give trace error at most $6\epsilon$. No choice of such directions improves this worst case for arbitrary symmetric Hessians. Indeed $H=\operatorname{diag}(1,-5/3,-5/3,-5/3)$ has $H(v,v)=1-2|\mathbf v|^2/3\in[-1,1]$ but metric trace six. The inputs $\pm\epsilon H$ can both yield an all-zero observed list. The bound concerns directional Hessian errors after differentiation. Raw clock and field errors still require the separate estimates above.
+
+**The full tensor.** Add $v_5=(3,2,2,0)$ and $v_6=(3,0,2,2)$. Form the six coordinates $z=v_i\wedge v_j$ in lexicographic order $01,02,03,12,13,23$. Each reading gives $z^\top\mathcal R z=K_{ij}$ for the symmetric curvature matrix on bivectors. Take the twenty pairs except $56$ and append
+
+$$
+ R_{0123}-R_{0213}+R_{0312}=0 .
+$$
+
+On the lexicographic upper triangle use $z_a^2$ on the diagonal and $2z_a z_b$ off it. The exact determinant has magnitude $2^{54}3^5 11^3$. The omitted chord now tests the result. Six rays give at most fifteen such sectional coefficients for twenty independent components. Seven are minimal for this recovery from the leading pair coefficients.
+
+Contract $\mathcal R$ for Ricci. Each field differential is the limit of $\sum_{i=0}^4 w_i(\eta v_i) q_i^\top$ in columns. This gives all of $E$ and retains the curvature invisible to it. See [the wave with vanishing price response](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response).
+
+### Predicting the times from a grid
+
+For a mathematical comparison one can also compute these times on the issued metric. At the centre $c$ take the coordinate velocity $v=e(c)^{-1}v_i$. Write $A=\Gamma_c(v,v)$. Differentiating the geodesic equation gives the endpoint to cubic order,
+
+$$
+ c+tv-t^2 A/2+\tfrac{t^3}{6}
+ \big[2\Gamma_c(v,A)-(\partial_v\Gamma)_c(v,v)\big]+O(t^4).
+$$
+
+For a $C^4$ lift with uniform error $O(h)$ take centred differences at spacing $r$ to compute $\Gamma,\partial\Gamma$. For $h=o(r^3)$ their errors are $O(r^2+h/r)$ and $O(r^2+h/r^2)$. Hence the endpoint error is $O(r^4+rh)$. Using [the segment formula](#comparing-one-issued-record-with-its-price) gives error $O(r^5+hr^2)$ in the squared time. Thus $r=h^{1/4}$ suffices. The replay uses the issued integers and compares each sign before any averaging of the price. Times predicted this way test the computation. A physical comparison needs independently observed times.
 
 ## Sources for the historical notation
 

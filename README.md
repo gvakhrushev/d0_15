@@ -12,17 +12,21 @@ physical theory.
 
 ## When the GR derivation is finished
 
-The [scope agreed in A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
-requires **one physically justified family**. Keep the complete price, independent
-variations, forward limit and recovery on that family. Universal uniqueness of
-the apparatus and RAW-216 are separate questions.
+**Для одной семьи получены локальные уравнения Эйнштейна с двумя скалярными полями.**
+[Краткий вывод на русском](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md#4-как-получить-уравнения-эйнштейна-на-одной-семье-записей)
+ведёт от прежнего ответа к полной цене и обоим пределам.
+[Две исходные работы](90_ARCHIVE/d0_closure_2026_12_22/README.md)
+и [проверки по данным](05_EXPERIMENTS/CausalIntervals/README.md) показывают,
+как обнаружить лишнее решение, которое пропускает сокращённая система.
 
-Run `python3 -B tools/gr_assembly.py finish` before starting. It reads the
-existing assembly and shows which inputs are open and which need review.
-The [Russian decision guide](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
-and the [Lean consumer](02_REGISTRY/gr_assembly/GRFinish.lean) distinguish
-the conditional theorem from an accepted physical application.
-`finish --require-closed` fails while the GR assembly is open.
+The [assembly](02_REGISTRY/gr_assembly/VIEW.md) accepts **one admitted family**
+under [A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
+All 16 obligations have pinned decisions. Run
+`python3 -B tools/gr_assembly.py finish --require-closed` to check the scope
+and the stop rule. The [reviews](02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md)
+apply to the same preparation, records and clock. They are internal AI reviews
+under a shared Git account. The [Lean theorem](02_REGISTRY/gr_assembly/GRFinish.lean)
+checks the implication from the physical and analytic assumptions.
 
 The [current percentage](02_REGISTRY/gr_assembly/VIEW.md) counts mandatory GR
 obligations with independently accepted applications. Each PR shows its change.
@@ -85,8 +89,8 @@ and [пример на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.m
 
 ## Where the argument stands
 
-**The derivation of general relativity is open.** The [assembly](02_REGISTRY/gr_assembly/VIEW.md)
-records two results under their stated hypotheses. The
+The [Russian decision guide](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+separates the scope of each result. The
 [verification kernel](03_FORMALIZATION/D0/Foundation/VerificationCore.lean)
 identifies distinctions that an admissible future test can recover. A
 [transfer theorem](03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L32-L47)
@@ -94,35 +98,42 @@ transports finite procedures when a concrete interpretation preserves steps
 and observations and distinguishes the outcomes. An application must supply
 that interpretation.
 
-An [exact nonlinear solution with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-is available for specified equations. The [proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
-starts with a verdict that must stay verifiable after a loss. It recovers
-the local equations with two scalar fields conditional on how that record is read and paid for.
+The [nonlinear example with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
+solves specified equations. The [one-family derivation](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
+starts earlier. An old answer must remain verifiable when the address first
+returns. The receiver can also repeat the old test of its preparation.
+The holders, deadlines, permitted gates, history weights and
+[Book 03 action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action)
+specify this family. M1 alone leaves those choices open.
 
 <a id="from-one-early-answer-to-the-full-cost"></a>
 
 ### One record, two tests
 
-1. **What can the second reader tell?** Did a mark rise by one without
-   wrapping around? In [one proposed test](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) a wrong answer
-   makes two old records indistinguishable when one new letter is withheld.
-   [The same test in Lean](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2945-L3025) shows why
-   every occupied name matters.
-2. **Which field pays?** Move a charge between the two ends of a transfer.
-   [Every completed transfer can agree](90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h)
-   while the two fields acquire different weights. On the same clock, test
-   [the weight of active requests](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) or establish
-   [which letters the charging rule can read](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания).
+1. **When can the receiver distinguish the inputs?** At the first return
+   one letter is still out of reach. A wrong answer inside the scale
+   [can make two different old inputs indistinguishable](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2945-L3025).
+   The second return restores both inputs and can hide the mistake.
+2. **What did the same execution cost?** Two prices can give the same
+   [late answer](90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h).
+   In [Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price)
+   an early receipt bounds the absolute charge. A coherent repetition tests
+   the relative weights. Both use the same work law.
 
-[Book 07](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
-takes both tests through the 74 responses, the 32 internal equations and
-the two directions of the limit. The [ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
-links each open physical step to a test that could disprove it.
+[Book 07](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit)
+keeps both signs of 74 independent changes. Solving 32 internal equations
+leaves 42 equations for the common connection, coframe and two scalar fields.
+Every admitted regular sequence with a limit in scope gives the local equations.
+Every computable regular solution in scope has a recovery sequence. A
+[curved vacuum](01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response)
+also has exact finite solutions.
 
-A minimum over ways of implementing a task does not give a minimum over
-physical fields. In [ProspectiveExecution](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157)
-optimality is an input. The original [raw response problem](02_REGISTRY/gr_assembly/VIEW.md)
-has its own acceptance conditions. `GR_closed=false`.
+The [ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
+lists counterexamples to weaker tests. The argument does not establish
+universal uniqueness of this apparatus, a global solution or the original
+[RAW-216 result](02_REGISTRY/gr_assembly/VIEW.md). In
+[ProspectiveExecution](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157)
+optimality remains an input. The general flag stays `GR_closed=false`.
 
 [Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
  · [Accepted steps and open obligations](02_REGISTRY/gr_assembly/VIEW.md#obligations)
@@ -134,7 +145,7 @@ has its own acceptance conditions. `GR_closed=false`.
 <a name="3-the-10-book-derivation-chain-from-admissibility-to-interferometry"></a>
 ## Books
 
-For the shortest route to the open physical step, read **00 → 01 → 02 → 03 → 07**.
+For the shortest route to the local equations, read **00 → 01 → 02 → 03 → 07**.
 Use 06 when the clock or memory changes. The final two books separate models
 from observational tests.
 
@@ -156,14 +167,21 @@ from observational tests.
 From the repository root, use one of these independent lookups.
 
 ```sh
+python3 -B tools/gr_assembly.py finish --require-closed
 python3 -B tools/gr_assembly.py firewall
 python3 -B tools/research_find.py --claim D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001
 python3 -B tools/research_find.py --claim 'M1 predicate'
+python3 -B tools/research_find.py '§07.53' --limit 1
 python3 -B tools/research_find.py --claim '§07.31a' --limit 20
 python3 -B tools/research_find.py Cost-Info --limit 3
 python3 -B tools/research_find.py --citations Ск16 --limit 3
 python3 -B tools/gr_assembly.py why positive_gr
 ```
+
+Use a section number without a flag to open the text and its sources.
+For example, `§07.53` finds the energy test and `§7.7с.6` finds the two
+exchanges. `--claim` checks the registry first. When a section has no
+registered claim, its text appears separately.
 
 The [registry guide](02_REGISTRY/CLOSURE_CONTRACT.md) explains how to read
 [claims](02_REGISTRY/claims.csv), [assumptions](02_REGISTRY/assumptions.csv)
@@ -199,7 +217,16 @@ to update the affected indexes, Lean views and work summary. Review the diff.
 [How to read a claim](02_REGISTRY/CLOSURE_CONTRACT.md) explains the source fields.
 A compiled reference check follows the Lean build.
 
-For example, [Book 06](01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral-which-site-weights-preserve-the-differential)
+To check a missing energy term, [compare the readings](05_EXPERIMENTS/CausalIntervals/README.md)
+against the [field equations](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing).
+The reduced tests miss an energy error of 15/16 at the reference time.
+
+```sh
+python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_interval.py
+python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py
+```
+
+[Book 06](01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral-which-site-weights-preserve-the-differential)
 uses a scalar point probe to detect the failure of nilpotency for every
 strictly positive nonconstant site weight in the forward operator.
 Reproduce the finite control and build its general theorem with

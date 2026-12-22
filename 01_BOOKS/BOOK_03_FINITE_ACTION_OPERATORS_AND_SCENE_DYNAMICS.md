@@ -11,7 +11,7 @@ eigenvalues. A comparison of two records can still detect a change of orientatio
 3. Vary every independent field with its boundary conditions (§03.8). Test the physical source after transport and refinement in
   [the joint argument, §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
 
-In [one proposed clock](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77г-цена-на-растущей-записи), a holder who already knows the answer must pass it on. Count that work even when a request ends early. [One total work bill](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) and a bound on the response before normalization can determine every payment. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) explains how much accuracy the field equations require.
+On the [clock with two returns](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале), a holder who already knows the answer must pass it on. An [early receipt](#how-the-early-receipt-fixes-the-price) fixes a scale that could disappear from the final reading. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) explains how much accuracy the equations require.
 
 **Standard-language guide.** A scene is a finite complex, a tick a step of evolution and the archive the complement of the retained space. A projection,
 a partial trace and a measurement give different maps. Specify the map at each
@@ -1236,24 +1236,24 @@ The calculation assumes those resources and access to the joint test.
 
 ## 03.27 Applying the action to gravity
 
-The [joint derivation in §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
-uses the gate, the full action and one retained comparison. Three questions determine whether that calculation applies to a physical execution.
+The [application to one family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) uses two previous questions. A holder must recover an earlier letter on the first return of its address. The next holder must also be able to repeat the old answer about the preparation. These requirements are set before choosing fields.
 
-1. Which required future answer forces an actual comparison of order?
-   The operation must carry the old names and address and reconcile both references in both orientations, or give an equivalent complete source.
-2. Does the work and information balance of §03.3.0a
-   give the action of §03.25 on the same clock?
-   Include preparation, failed requests, controls and the final exchange.
-   Check the response to the first charge even when no receipt can measure it in isolation.
-3. Which variations are independent on that execution?
-   Carry the internal equations and boundary data through the physical map.
-   Estimate the error after division by the actual nonzero gain in the required norm.
+**First return.** Let $W$ be the exchange of the old and new letters, $F$ the forward computation and $C_*$ the controlled involution. The first return uses $V=WF^{-1}C_*FW$. Here $W$ names an exchange, distinct from the field functional $W_h$ below.
+A second pass gives $V^2=I$ even on an erroneous input. The old holder can ask for its letter after the first pass, before seeing the last new one. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) explains the information loss and [§03.27.4](#03274-which-old-address-would-fail-first) gives an address that detects it.
 
-The [proposed answers](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить) await review. Conditional on them, [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) tests §03.25 by counting which old replies can still be used in time. All four preparations preserve the verdict. Only one passes every field comparison at the tested centre.
+**Price.** A comparison after both passages can miss a common charge. Keep the earlier handover available on a separate repetition, with identical preparation, prices and connections. Its probability bounds the absolute scale. A coherent repetition tests the individual paths. [The calculation below](#how-the-early-receipt-fixes-the-price) gives unit transmission relative to the prescribed name weights at both ends of each variation.
+
+**Variations.** At each free site keep 16 coframe entries, two scale readings and eight internal readings. Two connections have six coordinates each on each of four outgoing links. This gives $26+48=74$. Both signs matter before any elimination. A controlled address is recomputed at both endpoints of a comparison. A genuinely free input needs its own equation.
+
+The [review of the price](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md) uses both questions on that connection. The [review of the whole family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) carries the result through both limits. The conclusion concerns the declared access, common clock and work law. M1 alone leaves the choice of apparatus open.
+
+A direct check on the record is possible before closing the square. [§03.27.5](#03275-read-the-field-equations-before-the-return) recovers the metric from the first two legs. It also gives two records with identical geometry and different link responses.
+
+The [four homogeneous preparations](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) illustrate why a correct final verdict alone says too little.
 
 ### From changed answers to the norm of the price
 
-On one clock with common preparation, gain and earlier issues, ask which names still admit the next two joint readings. For a one-step change of raw coordinate $j$ to side $s$, call the numbers gaining and losing this right $P_{js},Q_{js}$. Label the two sets by the **same inputs** before the change. Then $\Delta K_*=P_{js}-Q_{js}$ by subtraction of indicator functions. In [the source calculation](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#5-от-адресов-к-вариации-без-нового-бита) the heat is unchanged and the price change is $-c\Delta K_*$ with $c=m_c j(1)(2l-4)>0$.
+On one clock with common preparation, gain and earlier issues, ask which names still admit the next two joint readings. For a one-step change of raw coordinate $j$ to side $s$, call the numbers gaining and losing this right $P_{js},Q_{js}$. Label the two sets by the **same inputs** before the change. Then $\Delta K_*=P_{js}-Q_{js}$. In the single-pass convention the heat is unchanged and the price change is $-c\Delta K_*$ with $c=m_c j(1)(2l-4)>0$. The two-pass clock doubles the price change and the gain together.
 
 For $a$ independent current copies, $M=n^6$, $h=1/n$, divide by $a\Gamma_h$ and the step $1/M$. Equations (Ск34–35) give the total current contribution
 
@@ -1262,7 +1262,107 @@ $$
  \frac{n^8 |P_{js}-Q_{js}|}{32qD_2(2T)^4}.
 $$
 
-The index runs over every copy, site and independent coordinate. A common change of several copies is a different comparison. Earlier issues, variable heat and any charge for reading a new name enter separately. Matching gains to losses by a rule available before disclosure can explain a small response. Pairing equal totals after reading both lists simply restates it.
+The index runs over every copy, site and independent coordinate. A common change of several copies is a different comparison. Earlier issues, variable heat and any charge for reading a new name enter separately under the [work rule of GOLDEN II.3.APPX8.3.A](#0330a-work-and-information-along-a-history). Pairing equal totals after reading both lists does not explain how a match was available before disclosure.
+
+### How the early receipt fixes the price
+
+Here is the short proof for the literal code in [§7.7с.6](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату). Start with $\xi_0=\sqrt p\,e+p b$, $p+p^2=1$. The old answer on $e$ is already due. The branch $b$ still has to deliver. Write $w$ for its unnormalized output, including every occupied path to the last handover. Put $Z=\|w\|^2$.
+
+In one repetition stop $e$ on receipt and let $b$ finish. An early answer from $b$ is impossible. Its effect therefore vanishes on $b$ and is bounded by the projection onto $e$. Include all refusals and divide by the total mass once. This gives
+
+$$
+ \frac{p}{p+p^2 Z}\le p,\qquad Z\ge1 .
+$$
+
+For each completed name $x$ of conditional mass $\mu_x>0$, write $w_x=\sqrt{\mu_x}f_x$. On a literal transition $i\to y$ let $\nu_i,\nu'_y$ be the old and new masses including the header. The work to deliver the entire address and the two endpoint credits satisfy $p^c\le\nu'_y$, $p^{I_i}\ge\nu_i$, $p^{I'_y}\ge\nu'_y$. Thus
+
+$$
+ p^{c-(I_i+I'_y)/2}\le\sqrt{\nu'_y/\nu_i}.
+$$
+
+The right sides telescope to $\sqrt{\mu_x}$ along the unique positive path. Now $0<f_x\le1$ and $1\le Z=\sum_x\mu_x f_x^2\le1$. All inequalities are equalities on every occupied path, starting at the first birth.
+
+In a second repetition leave no record of the branch en route. Let $\gamma$ be the product of the actual subsequent factors on $e$. The squared weight of the wrong old answer and refusals is at least
+
+$$
+ p^3\left\|w-\gamma\sum_x\sqrt{\mu_x}\,|x\rangle\right\|^2 .
+$$
+
+With no error or refusal we get $\gamma=1$. The work and credit bounds on the distinct time positions of $e$ make each factor at most one, hence one. Passive insertions contribute one. Omitting the early stop would allow a common attenuation of both branches in the late reading.
+
+For an alternative uniquely decodable code the separate path bound can fail. The [same proof, (Ск86я.3–4)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату) uses the coherent test first to force $f_x=\gamma$. The prefix mass bound gives $\sum_x\mu_x\log f_x^2\le0$. Only after establishing constancy is this average equal to $\log Z$. The early test supplies the other inequality.
+
+Both passes cost work. After the second, the exact product returns the borrowed names. The [complete clock calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) preserves the heat trace by conjugation, keeping the archive cut at its actual locations. With prior releases held fixed, one change on one current copy has
+
+$$
+ |\Delta\mathcal B'|=2m_c j(1)(2l-4)|\Delta K_*|,\qquad
+ \Xi'_k=2P_{<k}\Gamma_k .
+$$
+
+Here $P_{<k}$ is the number of old copies. Both the change and the gain have doubled. This is why the same normalized comparison applies. Using a polar normalization in just one of the two experiments would lose the bound on $Z$.
+
+#### How precisely must the two probabilities be known?
+
+Consider the same two readings with a finite error allowance. Keep the prescribed projection onto the old input, the same positive path weights in both repetitions, and all refusals. An arbitrary decoder or a second normalization would change the experiment. This is a test of the calibration. The reviewed proof above uses exact answers.
+
+Give the list $F=(\gamma,(f_x)_x)$ the probabilities $\pi=(p,(p^2\mu_x)_x)$. Let $P$ be the early fraction at the stop and $\rho$ the total probability of a wrong answer **or refusal** on coherent input 0. The two quantities are
+
+$$
+ P=\frac{1}{1+pZ},\qquad
+ \rho=1-\frac{(\mathbb E_\pi F)^2}{\mathbb E_\pi F^2}
+      =\frac{\operatorname{Var}_\pi F}{\mathbb E_\pi F^2}.
+$$
+
+Indeed the correct amplitude is $p\gamma+p^2\sum_x\mu_x f_x$. Every component orthogonal to the old input counts against it. The second reading measures relative spread. Scaling the entire list leaves it unchanged.
+
+**A sharp finite test.** Suppose in addition that each $F_i^2$ is an integer power of $p$. Integral charges and credits with the word masses of (Ск27) suffice. Set $a=\min_i\pi_i=p^2\min_x\mu_x$. Then every factor is one if
+
+$$
+ \rho < \frac{a(1-a)(1-\sqrt p)^2}{1-a+ap},
+ \qquad P<\frac{1}{1+p^2}.
+$$
+
+To prove this, divide a nonconstant list by its maximum. Entries below one have total mass $u\in[a,1-a]$ and mean $m\le\sqrt p$ within that group. Replacing them by $m$ preserves the mean and decreases the second moment or leaves it fixed. Thus
+
+$$
+ \rho\ \ge\ \frac{u(1-u)(1-m)^2}{1-u+um^2}
+ \ \ge\ \frac{a(1-a)(1-\sqrt p)^2}{1-a+ap}.
+$$
+
+The last bound uses $u(1-u)\ge a(1-a)$ and $1-u+um^2\le1-a+ap$. The first strict test therefore forces a common factor. The logarithmic bound above gives $Z=\gamma^2\le1$. The second test gives $Z>p$, so $Z=1$. All the transition equalities and the normalized price comparison above follow under the same work assumptions at **both** settings.
+
+Both thresholds are attained in the weight model. Put $\sqrt p$ at one least probable entry and one elsewhere, or put $\sqrt p$ everywhere. For a conditional word of length $j$ the least mass is $a=p^{2j+2}$. At $j=4$ the first threshold is about $0.000370$, at $j=16$ about $3.59\cdot10^{-9}$. A trial with no observed errors gives no deterministic upper bound on their probability.
+
+**A fixed statistical test.** On one preselected setting use independent repetitions of each experiment with unchanged probabilities. Accept the calibration only if both of the following happen.
+
+* At most 172 of 256 stopped trials give an early receipt. For $P\ge1/(1+p^2)$ the chance of this event is at most $0.03915$ by the binomial sum. The largest value occurs at the boundary because increasing $P$ can only add early receipts for the same uniform draws.
+* No errors or refusals occur in $N$ coherent trials. For $\rho$ at least the threshold $g$ above, the chance is at most $(1-g)^N$. The least $N$ for which this is at most $0.05$ is $8{,}097$ at $j=4$ and $835{,}352{,}687$ at $j=16$.
+
+If any factor differs from one in the specified grid model, at least one bound applies. Passing **both** is contained in passing that particular test. Hence the false acceptance probability is at most $0.05$ for this protocol. This is a sampling claim for a fixed setting. It supplies neither exact calibration nor uniform control over refinement. Repeating a single dependent record does not justify the binomial model.
+
+**Can an adaptive choice save most of the trials?** Suppose each trial reports just the early bit or the coherent success bit. Allow at most $M$ independent trials, with either question chosen from the previous answers. Require at least $95\%$ acceptance of the all-one list and at most $5\%$ acceptance of every other grid list. For the single rare change above the two probabilities are $p'=p/(1-a(1-p))$ and $g$. Set $x=(p'-p)^2/[p(1-p)]$. Then its probability of acceptance is at least
+
+$$
+ (1-g)^M\left(0.95-\sqrt{0.95\cdot0.05\,((1+x)^M-1)}\right).
+$$
+
+Prepare two independent streams of $M$ possible answers. With probability $(1-g)^M$ the entire coherent stream consists of successes. On this event the decision depends only on the early stream and any independent randomization. Under the all-one list its acceptance indicator has mean at least $0.95$ and variance at most $0.95\cdot0.05$. Changing the early probability from $p$ to $p'$ multiplies the probability of each stream by a likelihood ratio $L$. For one draw its second moment is $p'^2/p+(1-p')^2/(1-p)=1+x$. Thus $\operatorname{Var} L=(1+x)^M-1$. Bounding the covariance with the indicator by Cauchy–Schwarz proves the estimate.
+
+At $j=16$ the lower bound still exceeds $0.05$ at $M=820{,}979{,}828$. The fixed rule above uses $835{,}352{,}943$ trials in all and accepts the all-one list with probability above $0.96$. The gap is under $2\%$. This comparison concerns a model allowing the rare change. Reading a chosen address directly or measuring more than the two bits is a different experiment.
+
+**Why the qualifications matter.** With continuous charges, a common factor just below one passes both finite tests. Even on the grid, changing only the rarest $f_x$ to $p^k$ makes $\rho\le a$ and $0\le P-p\le pa/(1-a)$ for every $k\ge0$. The mean extra charge on that branch of the code is $k\mu_x$ in work units. As $j$ grows this can diverge while both errors vanish. Neither an unqualified fixed tolerance nor mere convergence of the two probabilities justifies the price identity.
+
+### From a changed address to the first variation
+
+**What would fail without a common price?** Let $P$ labels gain a confirmation and $Q$ lose one at a fixed billing location. A tariff attached to each label lies in $[j_-,j_+]$, with $0\le j_-\le j_+$. Keep this tariff fixed across versions. Common labels cancel. The greatest absolute change allowed by the interval is
+
+$$
+ \tfrac12(j_++j_-)|P-Q|+\tfrac12(j_+-j_-)(P+Q).
+$$
+
+Put one extreme rate on gains and the other on losses, then reverse them. The larger absolute difference gives the formula. If the confirmed sets are nested, $P+Q=|P-Q|$. Only then, for unequal endpoints, is the upper bound $j_+|P-Q|$ attained as the worst case. For example the [four-position comparison](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L6601-L6671) has $(P,Q)=(96,128)$ at the inlet and $(0,32)$ at the prearranged rank. Both differences equal $-32$. Access to the original names can distinguish payments that the ordered comparison cannot.
+
+This example fixes the billing location before either answer. It illustrates the need to specify what the payer sees. The proof above uses the early receipt and a coherent repetition on the reviewed clock. If both outcomes are charged before the comparison, a common factor disappears on normalization. The weights $e^{-s},2e^{-s}$ keep the probabilities fixed while the log of their sum has derivative $-1$.
 
 ### 03.27.1 What the price at one starting point measures
 
@@ -1362,7 +1462,110 @@ in a list of length $Lg$. Ranks start at zero. Ask for **one fixed address** $(u
 
 The receiver with only that bit and data common to the two inputs must fail on at least one of them. A reader given the last version as well can invert the change in this example. If $H\le g$, every interior rank in this order succeeds. Hence the two required answers at this address already test $|\Delta K_*|\le16G$. The number of interior marks reached by the suffix is $\max(0,\lceil H/g\rceil-1)$.
 
-The comparison is exact for this schedule. Permitting a different order can move a disagreement away from this address. With unrestricted permutations one must instead use the count over all occupied names in §7.7ж.5. The [integer test](../05_EXPERIMENTS/CausalIntervals/check_price.py) checks both the address and the permutation control. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains when the temporal column at just one point matters. A physical argument must still establish the schedule, the deadline and the actual inputs of the receiver.
+The comparison is exact for this schedule. Permitting a different order can move a disagreement away from this address. With unrestricted permutations one must instead use the count over all occupied names in §7.7ж.5. The [integer test](../05_EXPERIMENTS/CausalIntervals/check_price.py) checks both the address and the permutation control. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains when the temporal column at just one point matters. The [first-return proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы) supplies the schedule, deadline and available inputs for its stated family.
+
+#### Reading the response from the first return
+
+How much more can be recovered from the answers? Hold the question, copy, widths and gain fixed. Orient the two versions so that $Y^1-Y^0$ is the **positive** unit change even when comparing to the lower neighbour. Let $x$ be the signed density for $\widehat{\mathcal W}_h$, with the opposite sign to the price. In one polarity [(Ск43в, х, ч)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) give
+
+$$
+ \begin{aligned}
+ \Delta_n &=73728\,N_D n^8/T,\qquad
+ x=\Delta_n\frac{A_1-A_0}{g},\\
+ N_D&=(n/16)^4,\quad T=n^{12}\sqrt n
+       \quad\Longrightarrow\quad \Delta_n=\frac{9}{8\sqrt n}.
+ \end{aligned}
+$$
+
+On a later issue, use the [two exchanges](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) with both switches initially AB, a correct format, the other old bits correct, and $c\ne a$. Choose version 1. The first exchange leaves the address fixed. At the turn switch $1-B$ changes, with $B=m\oplus S_0\oplus S_1$. The return exchange moves the old letter $a$ exactly when that switch is $m$. Thus for an interior rank $i$,
+
+$$
+ \chi_i=[a'\ne a]=[S_0\ne S_1],\qquad
+ S_1-S_0=\chi_i(2[b\ne m]-1).
+$$
+
+The failed letter supplies the magnitude of a mismatch. Its sign uses the **earlier** polarity $b$. Exchanging the two lists preserves every $\chi_i$ and reverses the sign. Watching only the second return loses even the failures.
+
+**Paired order.** Count backwards from the end of the interior with $p=1,2,\ldots,(L-1)g$. Rank $i=(L-1)g-p$ changes exactly when $p\le H-g$. Let $J$ count the affected interior marks. A query at the last rank of the $k$th such block from the end asks whether $H>kg$.
+
+* One negative answer at $k=1$ bounds $|x|$ by $\Delta_n$. Every gap up to one block gives the same unchanged letters there and throughout the interior.
+* Otherwise double $k$ until the answer changes, using $L$ as a known upper bound. Bisect to find $J$. Then $J\Delta_n<|x|\le(J+1)\Delta_n$. One more bisection inside the boundary mark finds the exact number $F$ of changed interior ranks. Since $H=F+g$, a single recorded comparison $[b\ne m]$ at any changed rank now gives $x$ exactly.
+
+**Any pairing.** Sum $S_1-S_0$ over the interior instead. At most $g$ terms of absolute value at most one remain hidden. Multiplying the sum by $\Delta_n/g$ therefore recovers $x$ to within $\Delta_n$. If even one interior rank goes untested, it and the last $g$ ranks can carry $g+1$ discrepancies of one sign, with all other pairs equal. This sharp lower bound concerns unrestricted binary tables. The fast search uses the paired order.
+
+These estimates apply separately to every sign, site, coordinate and copy. Replace each density in $J_{\rm now}$ by an estimate with error at most $\Delta_n$. For $N$ free sites per copy, taking the maximum over the signs and summing gives
+
+$$
+ |\widehat J_{\rm now}-J_{\rm now}|\le 74Nh^4\Delta_n .
+$$
+
+This tends to zero on a fixed window with $Nh^4$ bounded. The same bound controls the current covector error when the signs are available. A further lift needs the bound multiplied by its norm to vanish. Previous issues and changes of work still need their own controls.
+
+Run the inverse check. This is a diagnostic on reproducible ranked replies, including failed trials. It assumes access to the indicated preparations. It gives the early holder no extra wire. Counting retrospective queries says nothing about the physical cost of adding a new measurement.
+
+### 03.27.5 Read the field equations before the return
+
+There are two ways to check a component of the price on an issued grid. One changes its address and evaluates both signs as above. The other uses the **unchanged** displacements already present halfway through the squares of [(Ск21–22)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77б-что-именно-записано-у-четырёх-предъявителей). It needs neither a sampling law for the events nor a fit of the price.
+
+**Which numbers to retain.** Work first with one mark $a$. Take axes $i<j$. From the same start follow $d$ along $i$ and then $ds$ along $j$, where $s,d\in\{-1,1\}$. For the translation column $D$ of that delivery read
+
+$$
+ q_{ij,s,d}=h^{-2}D^\top\eta D,\qquad
+ p_{ij}^s=(q_{ij,s,1}+q_{ij,s,-1})/2 .
+$$
+
+The sign matters. A zero reading on a null direction is useful. The return could erase it. The tests on the two marks are separate.
+
+For a regular lift, the two linear blocks are $I+O(h)$. The first shift plus the transported second shift gives $D=dh(e_i+s e_j)+O(h^2)$, with $e_i$ the column at the start. Hence $p_{ij}^s=g_{ii}+g_{jj}+2s g_{ij}+O(h)$. Keep the six plus readings and the four minus readings on $01,02,12,03$. Put $b_{ij}=(p^+_{ij}+p^-_{ij})/2$ on those four pairs. Then
+
+$$
+ \begin{aligned}
+ \widehat g_{00}&=(b_{01}+b_{02}-b_{12})/2,&
+ \widehat g_{ii}&=b_{0i}-\widehat g_{00}\quad(i>0),\\
+ \widehat g_{ij}&=(p^+_{ij}-\widehat g_{ii}-\widehat g_{jj})/2\quad(i<j).
+ \end{aligned}
+$$
+
+This is an inverse on **all** symmetric matrices. Fewer than ten scalar linear measurements leave a kernel even near a Lorentz metric, since its signature is open. Each of these ten uses the two reflected words for accuracy.
+
+**Take derivatives on the same record.** Retain these readings and the two positive $\ell_a$ at the centre, the eight axial neighbours and the 24 corners in coordinate planes. These are the 33 possible starts in the full node stencil of [(Ск91)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77т-местная-сверка-после-полного-оборота). A difference routine can skip terms at a start when they cancel. Read the two legs of the indicated words there, including the ones the routine skips. The number of starts is unrelated to the multiplicity in the heat trace.
+
+Use centred first and second differences with spacing $\rho$. For a mixed derivative use the four corner signs $+,-,-,+$ divided by $4\rho^2$. Construct the Levi-Civita connection and curvature by substituting these derivatives in the coordinate formulas. For example, with $\Gamma_{abc}=g_{ad}\Gamma^d{}_{bc}$,
+
+$$
+ \begin{aligned}
+ R_{abcd}&=\tfrac12(g_{ad,bc}+g_{bc,ad}-g_{ac,bd}-g_{bd,ac})\\
+ &\quad+\Gamma_{mad}\Gamma^m{}_{bc}-\Gamma_{mac}\Gamma^m{}_{bd},\\
+ \nabla^2\Phi_a&=\ell_a^{-1}\nabla^2\ell_a-d\Phi_a\otimes d\Phi_a,
+ \qquad d\Phi_a=\ell_a^{-1}d\ell_a .
+ \end{aligned}
+$$
+
+This gives the full curvature, $J=\sum_a d\Phi_a\otimes d\Phi_a$, the ten components of $E=G-3(J-\tfrac12g\,\operatorname{tr}_g J)$ and both waves $b_a=\Box_g\Phi_a$ by rational operations. Here $G$ is the Einstein tensor. The construction uses no field equation.
+
+**When adjacent starts suffice.** Suppose $e,\ell$ are $C^4$, uniformly regular, and the positive link variable is $hA$ at the edge midpoint for a $C^3$ field $A$. Allow uniform $O(h^4)$ errors in these issued variables and the normalized squared readings. This includes rounding at $h^6$. In the smooth formula, reversing both steps replaces $h$ by $-h$ in $D/h$ up to the overall direction sign. Indeed the sample points reverse and the signed Cayley arguments reverse with them. The average cancels both odd orders. Taylor expansion gives
+
+$$
+ \widehat g(x)=g(x)+h^2 P(x)+O(h^4),\qquad P\in C^2 .
+$$
+
+The denominators of the two linear maps stay away from zero. The same expansion holds if the link has an additional smooth cubic term in $h$ at the midpoint. At $\rho=h$, two differences of $h^2P$ are $O(h^2)$ after division by the squared spacing. The arbitrary remainder contributes at most $O(h^2)$ too. Thus the curvature and both matter equations have error $O(h^2)$ on this lift. This is a consistency result, without an assumption of stationarity.
+
+**When to separate the starts.** If only uniform errors $\epsilon_h\to0$ in the metric and scales are known, sample the same 33 positions with an integer stride such that $\rho\to0$ and $\epsilon_h/\rho^2\to0$. The two-leg words themselves still use step $h$. For $C^4$ limits the error is $O(\rho^2+\epsilon_h/\rho^2)$, by the same difference formulas and continuity of inversion away from degeneracy. With $C^2$ limits the truncation term is $o(1)$. Without a rate take the grid limit at fixed spacing first.
+
+For a sharp test, start flat and change just $\ell_0(0)$ from $1$ to $1+h^2$. Its centred gradient is zero. The four diagonal second differences are $-2h^2/\rho^2$. The recovered inverse metric tends to $\eta$, so the wave tends to $4$ at $\rho=h$ and to zero at $\rho=\sqrt h$. Uniform convergence alone cannot justify the adjacent formula.
+
+**Where the comparison stops.** On the stationary internal section the predicted densities for $W$ are, in matrix notation,
+
+$$
+ -|\det e|\,E_{\rm frame}\eta e^{-\top},\qquad
+ 3|\det e|\,b_a/\ell_a,\qquad
+ E_{\rm frame}=e^{-\top}E e^{-1}.
+$$
+
+The first formula follows by varying $g=e^\top\eta e$. The coframe at the centre translates a tensor into the sixteen price coordinates. It enters after reconstruction. The replay compares all 18 predictions with both signs, keeping the 56 internal responses separate.
+
+In fact $y_a$ occurs at the inlet and is absent from both leg maps. On the flat patch with $K=0$, $\ell=1$, replacing the first internal vector $0$ by $(1,0,0,0)$ throughout the patch preserves **every** reading above. The integer replay changes exactly three link rows, numbered 22, 29 and 36 from zero. Both signed readings of row 22 are $n/4$ at the tested widths. The 56 equations are essential to the use of this independent calculation. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains which component to check after reduction.
 
 ## Apparatus — sources & open obligations
 

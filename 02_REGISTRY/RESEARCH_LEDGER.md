@@ -7,26 +7,30 @@ tracks assignments.
 
 ## Current gravity closure map
 
-**GR is open.** The [assembly](gr_assembly/VIEW.md) accepts the verification
-kernel and general transfer in their stated scope. In [the proposed application](https://github.com/gvakhrushev/d0_15/commit/d55d7243cd820e5790cc4cbe482e645586f25ccc)
-the [first reading](research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) bounds the change in the count.
-Transferring this bound to the full price requires the actual payments and the
-allowed changes on the same record. All 74 responses and both limits depend on
-that step. The table distinguishes the two physical questions from their tests.
+**The assembly accepts one family.** For the two old answers on a common
+clock, all 16 obligations of [the local contract A–D](research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
+are discharged. The direct limit gives the Einstein equations with two scalar
+fields. Every computable regular solution in scope has a recovery sequence.
+The [proof in Book 07](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-old-answers-on-one-clock)
+connects the field equations to the paid record. The table below identifies
+the two physical tests and the decisions that use them.
 
 ### Stop at the agreed goal
 
-Use the [decision rule](research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
-and `python3 -B tools/gr_assembly.py finish`. The current application retains
-`admission` and `work`. A claim about one input moves to review. Only the
-existing pinned assembly decisions can discharge the GR goal. The
-[Lean theorem](gr_assembly/GRFinish.lean) checks the conditional composition
-on one family. The original RAW-216 terminal has its own owner.
+Run `python3 -B tools/gr_assembly.py finish --require-closed`. Under the
+[decision rule](research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен),
+`stop=true` ends this derivation for **one admitted family**. Run
+`python3 -B tools/gr_assembly.py progress` to inspect the [applications](gr_assembly/VIEW.md),
+evidence hashes and review decisions. The [PR comparison](gr_assembly/README.md#gr-progress)
+counts each obligation once.
 
-[Accepted GR coverage](gr_assembly/VIEW.md) is generated from the same
-applications. `python3 -B tools/gr_assembly.py progress` shows each witness,
-review decision and evidence hash. The [PR comparison](gr_assembly/README.md#gr-progress)
-counts a shared obligation once. Proposals and exclusions receive no credit.
+The [price review](gr_assembly/reviews/old-signal-and-paid-returns.md) and
+[composition review](gr_assembly/reviews/one-history-gr-composition.md)
+are separate Codex assessments under the same Git account. The
+[Lean theorem](gr_assembly/GRFinish.lean) composes conditional inputs.
+This result leaves the general `GR_closed=false` flag and public claims
+unchanged. M1 alone does not select this apparatus. Other matter,
+global continuation and the original RAW-216 question remain separate.
 
 ### Decide before calculating
 
@@ -37,37 +41,29 @@ repeat? Trace any compulsory choice to the actual operation that needs it.
 The [Russian guide](research/D0_RESEARCH_MAP_RU.md#как-доказывать-необходимость-из-m1)
 works through the distinction between detecting a residual and correcting it.
 
-Run `python3 -B tools/gr_assembly.py firewall` in the checkout under review.
-Follow the first listed premise. When the list is empty,
-check the retained assumptions under `assembly.applications` and the actual
-decision under `assembly.discharged`. Use `python3 -B tools/gr_assembly.py why constitutive`
-for the exact scope. An empty list or a successful replay cannot grant acceptance.
-
-| Physical question | Decisive test on the same record | What would advance §7 |
+| Physical question | Test on the same record | Consequence |
 |---|---|---|
-| **First reading** | Withhold one new letter at delivery. [Can the previous answer still be checked?](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) | Establish the old input on its actual continuation. A fresh replay can miss a changed letter. The [two latest delays](research/D0_GR_CLOSURE_CONTRACT_RU.md#две-задержки-после-выдачи-полярности) give a separate test. |
-| **Price of that execution** | [Matching the central price](gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) can miss a response. [Matching every completed transfer](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#no-factor) can miss the relative weight of matter. | Check the [sum of losses on active inputs](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) at both ends of each variation. For two extra confirmations check [access to the earlier signs](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания) during payment. |
+| Who can read the old answer? | At the [first return](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) one new letter is still out of reach. At the second return even an incorrect input has been restored. | The first deadline confines mismatches to the ends of the scales. The [pairing of the ranks](gr_assembly/reviews/old-signal-and-paid-returns.md#почему-действует-ограничение-на-поле) also gives the converse. |
+| Which price is paid? | Keep [early delivery and coherent comparison](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) on distinct repetitions at the same settings. A common loss escapes the late test alone. | The work and information bounds fix the charge. Both the price change and the gain double when the second pass is included. |
 
-One integrator keeps the preparation, clock, cut, record, gain and norm common.
-Before splitting work, check the [live owner](https://github.com/gvakhrushev/d0_15/pull/334),
-[existing tasks](../00_WORK/manifest.json) and [prior evidence](research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md).
-In the existing brief or PR, identify the prior result and revision, the changed
-input, and what each outcome would change in the parent proof. Parallel work can
-try to break a named step on the same inputs. Compare revisions before composing
-results. Different schedules or retained names require an explicit transport.
+Check [both signs of all 74 responses](research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода)
+before eliminating 32 internal variables. Of the remaining 42 equations, 24 fix
+the common connection. [Both directions](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit)
+use the same preparation, cut, gain, physical norm and reading rights.
+An [exact curved vacuum](../01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response)
+witnesses nonemptiness. Recovery for general regular solutions uses a tolerance.
 
-**Stop** if both outcomes leave the same premise in place and the route unchanged.
-Examples include another tag, rank table, microscopic uniqueness proof, numerical
-root or Lean specialization without a new application. Resume when a changed
-physical input defeats the prior obstruction or when a scoped counterexample
-can rule out the route. Keep an independent replay identified as verification.
+For a challenge or extension, first check [the research line](https://github.com/gvakhrushev/d0_15/pull/334),
+[existing tasks](../00_WORK/manifest.json) and [indexed results](research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md).
+Identify the assumption that would change. A proposed alternative must preserve
+the required readings on the same preparation, including all erroneous inputs.
+Changing rights or schedules requires a new argument. A replay can verify an
+existing calculation. An unchanged example cannot enlarge the conclusion.
 
-**Integrate** by checking all 74 rows before solving the 32 internal equations,
-then the 42 remaining directions and [both limits](research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление).
-Show that admissible histories give the stated equations and that regular
-solutions in scope lift back without losing a field. Hand off the removed
-premise or excluded route, evidence and surviving assumptions for independent
-review. The original raw response problem remains separate.
+The counterexamples below explain why the weaker tests failed. Each keeps
+its original hypotheses. In particular, matching a [central price](gr_assembly/reviews/central-bill-does-not-fix-matter-response.md)
+or [completed transfers](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#no-factor)
+can miss a change in a matter response.
 
 ### Reuse these counterexamples first
 
@@ -89,7 +85,7 @@ Use the same preparation, receipt times and clock as the cited proof.
 * **Read both answers from one trial.** [#458 §14](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#paired-record)
   relates the two-bit joint distribution to the signed change in price.
   Pairing different trials can erase the signal.
-* **Test the proposed law.** [#458 §§15–16](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#binary)
+* **Strict path minimization.** [#458 §§15–16](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#binary)
   distinguish repeating a preparation from forcing one answer for different
   roundings. Even after solving 56 internal equations a regular solution
   has both cheaper and dearer continuations in this test.
@@ -100,9 +96,8 @@ Use the same preparation, receipt times and clock as the cited proof.
 * **All 74 equations.** [#458 §9](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#mixed)
   compares two ways to restrict a mixed response to one region. In the regular
   class of #334, equality **in the limit** for the stated tests, including
-  the scale test, is equivalent to all 74 equations. Explain why the physical
-  comparison forces that equality. Exchanging the order of the probes alone
-  gives no such test.
+  the scale test, is equivalent to all 74 equations. Exchanging the order
+  of the probes alone gives no such test.
 * **One limiting answer.** [#461 §8](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#finite)
   assumes a monotone test of the count. For `m` independently varied readings,
   the preparation message can take only `o(m)` distinct values. The [affine
@@ -144,11 +139,13 @@ responses and verify the actual right to read each name.
 |---|---|---|
 | Which records must remain comparable? | [Verification](research/D0_VERIFICATION_CORE_COMPOSITION_2026_10_20.md) and [operational transfer](research/D0_THEORY_TRANSFER_2026_10_20.md) | A physical interpretation must provide the states, admissible actions and tests. |
 | What can a payment reveal? | [State change](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md), [order](../90_ARCHIVE/d0_paid_existence_2026_12_21/TRACE_RU.md), [continuations](../90_ARCHIVE/d0_paid_existence_2026_12_21/FUTURES_RU.md), [delayed rechecks](../90_ARCHIVE/d0_paid_existence_2026_12_21/RECHECK_RU.md) and [neutral work](../90_ARCHIVE/d0_paid_existence_2026_12_21/NEUTRAL_RU.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/0c15836c158d46c398eb54a52f0b934b3549a8d3/90_ARCHIVE/d0_paid_existence_2026_12_21)) | Detection, calibration and losing a continuation have distinct hypotheses. Opening the clock can remove sensitivity to work. |
+| How accurately must payments be measured? | [Two probability thresholds](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-precisely-must-the-two-probabilities-be-known) and [access to a chosen address](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#reading-the-response-from-the-first-return) | The sample bound uses two binary reports, independent repetitions and a discrete scale for squared weights. Direct address queries require different permissions. |
 | Does the price select a continuation? | [Prospective execution](../03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157) and [the field saddle](research/D0_GR_FIELD_SADDLE_RU.md) | Optimality is an input. Minimizing an implementation cost alone leaves field selection open. |
 | Which equations should the response reproduce? | [Nonlinear solution with matter](research/D0_GR_PRIMARY_POSITIVE_CASE.md) and [joint response](research/D0_GR_AFFINE_VACUUM_RU.md) | Keep internal variables until their equations are solved. |
 | Which check fixes the remaining energy? | [One constant on a smooth component](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing), [the old address](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) and [both signs of all 74 rows](../05_EXPERIMENTS/CausalIntervals/check_price.py) | Requires the other local equations, a fixed reading order and the physical price. The extra expanding solution passes the reduced checks. |
-| Can the event order test the same prediction? | [Pair, triple and field measurements](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure), [replay](../05_EXPERIMENTS/CausalIntervals/README.md) and [source studies](../90_ARCHIVE/d0_closure_2026_12_22/README.md) | Requires calibrated sampling, a clock and two field readings. A packet path fails. Mixtures of clock events can imitate a pair count. |
+| Which data can test the source? | [Two-leg readings](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return), [width](../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0642-a-test-using-only-the-event-order), [order](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure), [clock moments](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-clock-readings-per-event), [geodesics](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature), replay and [source studies](../90_ARCHIVE/d0_closure_2026_12_22/README.md) | On the issued record keep the 56 internal equations. Order and moments need physical volume. Calibrated geodesics avoid sampling. |
 | Can the relative matter weight be identified? | [Two field variances](../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) and [unequal null slopes](../01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source) | An opposite shift of the two weights is invisible when their gradients agree up to sign. Test the model and other directions before inferring a weight. |
+| When does the metric miss a scalar equation? | [Rank and curvature of the field curve](../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve), [identical proper-time histories](../01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#identical-fields-along-a-clock) and integer comparison | For $E=0$ on a regular rank-one patch, $3\Box_g\Phi=RK$. The scale readings determine the bending in the limit. The spacetime scalar curvature requires additional data. |
 | What must actually be paid? | [Work minus information](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L143-L176), [one total bill](research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) and [one event in three requests](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#sufficiency) | Include preparation, retention, refusals, settings and every independent charge. |
 | How small must the error be? | [Full estimate and both directions](research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) | Control the residual after gain normalization and the physical lift. |
 | Has a proposed step been tested? | [Indexed results](research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md), [pilot](research/sources/d0_two_agent_pilot_2026-11-13/README.md), [20–22 December tests](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) and [registration and return](../90_ARCHIVE/d0_strategy_2026_12_21/registration/README.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/0975cc1600d0b97f381a269e54d3ece51a4d1975/90_ARCHIVE/d0_strategy_2026_12_21)) | Check the original assumptions, subsequent corrections and acceptance separately. |

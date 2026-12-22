@@ -7,7 +7,9 @@ owns the argument. [VIEW.md](VIEW.md) is a generated composition overview.
 Claims, proof owners, the work queue and live GitHub execution keep their
 existing authorities. No graph label by itself promotes a scientific claim.
 
-For the shared 18 November GR results and the current physical-price question, see the [evidence register](../research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md). The [22 October research notes](#research-notes-from-22-october) are retained below.
+For the [current scientific gate](#current-scientific-gate) use the decisions on the same family.
+The [evidence register](../research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) traces the earlier
+questions and calculations. The [22 October notes](#research-notes-from-22-october) retain their dated scope.
 
 ## One family and the stop rule
 
@@ -114,17 +116,17 @@ Only then mark it Ready. A GR research PR with no new accepted step fails
 at Ready. A lost acceptance fails even in Draft. Reviewed exclusions remain
 visible for the next attempt. The separate scope and Lean checks still apply.
 
-## Which physical step is still missing?
+<a id="which-physical-step-is-still-missing"></a>
 
-Follow [the argument on a single execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
-from the first record through equations Ск16–17. If the list is empty,
-check the [early answer](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
-and the [payment](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи)
-against the same preparation, delayed outputs and lift in Ск41–43.
-The [obligations](VIEW.md#obligations) identify the accepted applications
-and the inputs still needed for each step. Use the first two commands to
-distinguish the submitted
-substitution from the premises accepted in the assembly. Run from the repository root.
+## Check the physical application
+
+Follow [one execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
+from the first receipt to the full price. The [decision for the two questions](reviews/old-signal-and-paid-returns.md)
+identifies the old input and the gain. The [composition decision](reviews/one-history-gr-composition.md)
+uses the same records and physical lift through the forward and reverse limits.
+[Book 07](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit)
+summarizes the estimates. Compare the proposal with the [accepted applications](VIEW.md#obligations).
+Run the following commands from the repository root.
 
 ```sh
 python3 -B tools/gr_assembly.py firewall
