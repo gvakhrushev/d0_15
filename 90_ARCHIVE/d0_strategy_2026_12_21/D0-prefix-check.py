@@ -1,4 +1,4 @@
-"""Finite checks for §§29–90, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–91, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3450,6 +3450,7 @@ def old_mean(add, mul, scale, zero, one, p, base, variant, B, X, I, tensor, comp
     assert old_bits == tensor(Z, Z)
     paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, R, compose, actual[0])
     old_disagreement(add, mul, scale, zero, one, powers, actual, compose(B, base), weight, score, names, nonneg)
+    two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, R, S, compose, actual[0])
 
 
 def paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, D, compose, identity):
@@ -3549,6 +3550,86 @@ def old_disagreement(add, mul, scale, zero, one, powers, actual, bare, weight, s
                     assert mul(cross, cross) == mul(mul(tag, tag), floor)
 
 
+def two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, D, S, compose, identity):
+    # §91. T, B occur exactly once on either route. K flips both bits.
+    # Check both the four controlled stages and the expanded X/CX bill.
+    K = compose(L, D)
+    def perm(f):
+        return [[one if i == f(j) else zero for j in BITS] for i in BITS]
+    C = perm(lambda j: j ^ (j >> 1))
+    E = perm(lambda j: j ^ (2*(j % 2)))
+    assert compose(C, compose(E, C)) == S
+    p, p2, e = powers[1], powers[2], powers[6]
+    a = (0, 1, 0, 0)
+    amps = [one, a, p, mul(p, a), p2]
+    def inner(U, i, V, j, rows=BITS):
+        return add(*(mul(U[r][i], V[r][j]) for r in rows))
+    def build(word):
+        turn = identity
+        for U in word:
+            turn = compose(U, turn)
+            # F on the actual old medium-zero input, with work unresolved.
+            assert inner(U, 0, U, 1, (2, 3)) == zero
+            if U in (S, C, E, L, D, K):
+                continue
+            for j in (0, 1):
+                assert inner(U, j, U, j, (2, 3)) == (p if U == variant else p2)
+        # Check each parity of the three low bits plus the program bit.
+        for parity in (0, 1):
+            start = [parity, 1-parity, 1-parity, parity]
+            colour, edges, gross = start, 0, 0
+            for U in word:
+                after = [None]*4
+                for i, j in product(BITS, repeat=2):
+                    x = U[j][i]
+                    if x == zero:
+                        continue
+                    h = next(k for k, b in enumerate(amps) if x in (b, scale(-1, b)))
+                    target = (colour[i]+h) % 2
+                    assert after[j] in (None, target)
+                    after[j] = target
+                    price = (4+colour[i]+target+h)//2
+                    assert 2*price-4-colour[i]-target == h
+                    edges += 1
+                    gross += price
+                colour = after
+            assert start == colour
+            assert (8*edges, 8*gross) == ((256, 880) if len(word) == 4 else (352, 1120))
+        # The four eigenvalues of the turn are independent of the tariff.
+        Q = identity
+        for n in range(1, 5):
+            Q = compose(Q, turn)
+            assert add(*(Q[i][i] for i in BITS)) == (zero if n < 4 else scale(4, one))
+        assert Q == identity
+        return turn
+
+    for T in (base, variant):
+        turns = []
+        for first, last in ((T, B), (B, T)):
+            U = build((S, first, K, last))
+            assert build((C, E, C, first, L, D, last)) == U
+            turns.append(U)
+        U, V = turns
+        assert (U == V) == (T == base)
+        cross = inner(U, 2, V, 3)
+        assert mul(cross, cross) == (zero if T == base else scale(16, powers[9]))
+        # BA and BB give opposite old verdicts on every suffix.
+        # Check the entire averaged density, not only the diagonal.
+        loss = zero if T == base else e
+        ok = add(one, scale(-1, loss))
+        for i in (2, 3):
+            for j, k in product(BITS, repeat=2):
+                mass = add(mul(U[j][i], U[k][i]), mul(V[j][i], V[k][i]))
+                prior = ok if j//2 != i % 2 else loss
+                work = mul(T[j % 2][1], T[k % 2][1])
+                # The spectator work vector is A|B>; cancel the
+                # squared first-wire hold amplitude of T = A ⊗ A.
+                hold = p if T == base else p2
+                assert mul(hold, mass) == (scale(2, mul(prior, work)) if j//2 == k//2 else zero)
+                if j == k and j//2 == i % 2:
+                    assert mul(U[j][i], U[j][i]) == mul(V[j][i], V[j][i])
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -3615,6 +3696,7 @@ if __name__ == "__main__":
     print("Repeated tested tick: coherent identity, 8 layers, 512 edges, gross 1760, feedback changes twice")
     print("One calibrated comparison: old disagreement 2p^4, least increase p^15*(2p^2+p^9) at BBB")
     print("Same current tariff: BA vs BB error at least 4p^9 times squared tag overlap on a reversal")
+    print("Same-time orders: 880 each or 1120 expanded, identical heat, exact error p^6 on a reversed block")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82, §§85–86 and §§88–90. This file uses the existing verification
+/-! Results on the second line, §§60–82, §§85–86 and §§88–91. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1164,5 +1164,25 @@ theorem exact_crossed_needs_orthogonal_tag {p r : ℝ} (hp : 0 < p)
 #print axioms certain_yes_floor
 #print axioms crossed_calibration
 #print axioms exact_crossed_needs_orthogonal_tag
+
+/-- Average the errors in the two orders as a mathematical test. The
+letters retain their actual conditional Book I weights p and p^2.
+Here a and b are the responses on the two fixed output directions. -/
+theorem order_error {p : ℝ} (hp : 0 < p) (gold : p+p^2 = 1)
+    {a b : ℝ} (ha : a ≤ 1) (hb : 0 ≤ b) :
+    p^6 ≤ p*(a*p^6 + b*(1-p^6)) +
+           p^2*((1-a)*(1-p^6) + (1-b)*p^6) := by
+  have small : p ≤ 1 := by nlinarith
+  have h1 : p^6 ≤ p := by simpa using
+    (pow_le_pow_of_le_one hp.le small (show (1:ℕ) ≤ 6 by decide))
+  have h2 : p^6 ≤ p^2 :=
+    pow_le_pow_of_le_one hp.le small (show (2:ℕ) ≤ 6 by decide)
+  have step := add_nonneg (mul_nonneg (sub_nonneg.mpr h2) (sub_nonneg.mpr ha))
+    (mul_nonneg (sub_nonneg.mpr h1) hb)
+  calc
+    _ ≤ p^6 + ((p^2-p^6)*(1-a) + (p-p^6)*b) := le_add_of_nonneg_right step
+    _ = _ := by linear_combination (b-a) * p^6 * gold
+
+#print axioms order_error
 
 end D0PaidReturn
