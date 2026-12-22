@@ -352,6 +352,148 @@ theorem middle_square (j : ℕ) :
       _ ≤ 16 * ((j : ℝ)+1)^2 * (4^j : ℝ)^2 := by gcongr
       _ = _ := by ring
 
+section FirstReturn
+
+-- Keep the same positive early receipt. On the later arm any individual
+-- transmission bounds the whole product of contractions from above.
+theorem stopped_release {e old new g : ℝ} (he : 0 < e) (ho : 0 < old)
+    (hn : 0 ≤ new) (unit : g ≤ 1) (step : new ≤ old*g)
+    (same : old/(e+old) ≤ new/(e+new)) : g = 1 := by
+  have c := (div_le_div_iff₀ (by positivity : 0 < e+old)
+    (by positivity : 0 < e+new)).mp same
+  have h : old ≤ new := (mul_le_mul_iff_right₀ he).mp (by linarith)
+  exact le_antisymm unit ((mul_le_mul_iff_right₀ ho).mp
+    (show old*1 ≤ old*g by simpa using h.trans step))
+
+-- The s-th A receipt is immediate. A fraction q of B starts must
+-- traverse at least one further transition of power g.
+theorem ordinal_bound {p q u g answer : ℝ} (parts : p+q = 1)
+    (hq : 0 ≤ q) (ha : 0 ≤ answer) (wait : u ≤ 1-q*(1-g))
+    (law : answer*(p+q*u) = p) :
+    answer*q^2*(1-g) ≤ answer-p := by
+  have step := mul_le_mul_of_nonneg_left wait (mul_nonneg ha hq)
+  linarith only [step, law, congrArg (answer * ·) parts]
+
+-- Common normalization cancels in the odds of one active and one
+-- pending name at the very same physical step. No absolute power meter.
+theorem waiting_odds {a q g r : ℝ} (ha : 0 < a) (hq : 0 < q) (hg : 0 < g)
+    (odds : (a*g*r)*q = (q*g)*a) : r = 1 := by
+  apply mul_left_cancel₀ (show a*q*g ≠ 0 by positivity)
+  linarith
+
+-- The substantial freedom in each of the two tables is a single
+-- unknown scalar. At two successive births only, check active vs pending.
+-- q is the fraction of B starts requiring at least one extra step.
+theorem first_return_charge {I : Type} (i₀ i₁ : I) (g r : I → ℝ)
+    (gain : ∀ i, 0 < g i ∧ g i ≤ 1) (retain : ∀ i, r i ≤ 1)
+    (a q : ℝ) (delay : 0 < q)
+    (old : ∀ i, g i * r i = a)
+    (early : r i₀ = 1) (next : r i₁ = 1)
+    (late : a ≤ g i₀ * (1 - q + q * g i₁)) :
+    a = 1 ∧ ∀ i, g i = 1 ∧ r i = 1 := by
+  have e₀ : g i₀ = a := by simpa [early] using old i₀
+  have e₁ : g i₁ = a := by simpa [next] using old i₁
+  have h : g i₀ ≤ g i₀ * (1 - q + q * g i₁) := e₀.le.trans late
+  have h' := (mul_le_mul_iff_right₀ (gain i₀).1).mp
+    (show g i₀ * 1 ≤ g i₀ * (1 - q + q * g i₁) by simpa using h)
+  have ge : 1 ≤ g i₁ := (mul_le_mul_iff_right₀ delay).mp (by linarith)
+  have one : a = 1 := e₁.symm.trans (le_antisymm (gain i₁).2 ge)
+  refine ⟨one, fun i => ?_⟩
+  have eq := (old i).trans one
+  have gi : g i = 1 := le_antisymm (gain i).2 (by
+    nlinarith [mul_le_mul_of_nonneg_left (retain i) (gain i).1.le])
+  exact ⟨gi, by simpa [gi] using eq⟩
+
+-- A one-sided quantitative audit. Relative conditional acceptance
+-- at the two fixed cuts is sufficient even when their sensitivities differ.
+theorem charge_floor {a q g₀ g₁ r₀ r₁ t : ℝ}
+    (hg : 0 < g₀) (hq : 0 < q) (hu : 0 ≤ r₁)
+    (first : g₀*r₀ = a) (second : g₁*r₁ = a)
+    (late : a ≤ g₀ * (1 - q + q*g₁)) (other : a ≤ t) :
+    r₁ * (1 - (1-r₀)/q) ≤ t := by
+  have x := (mul_le_mul_iff_right₀ hg).mp (first.le.trans late)
+  have y : 1 - (1-r₀)/q ≤ g₁ := by
+    rw [sub_le_comm, le_div_iff₀ hq]
+    linarith
+  calc
+    _ ≤ r₁*g₁ := mul_le_mul_of_nonneg_left y hu
+    _ = a := (mul_comm _ _).trans second
+    _ ≤ t := other
+
+-- If the final detector itself is uncalibrated, divide out its short
+-- experiment. The intermediate receiver is still allowed to filter.
+theorem joined_mass {Y : Type} (s : Finset Y) (k r endMass : Y → ℝ)
+    {c d : ℝ} (hc : 0 < c) (short : ∀ y ∈ s, endMass y = c)
+    (long : ∑ y ∈ s, k y * r y * endMass y = d) :
+    ∑ y ∈ s, k y * r y = d / c := by
+  rw [eq_div_iff hc.ne', sum_mul, ← long]
+  exact sum_congr rfl (fun y hy => by rw [short y hy])
+
+end FirstReturn
+
+section Retained
+open Filter Topology
+
+-- The outer norm sums the independently accessible blocks. A is the
+-- actual gain of a release, and d its own normalized dual norm.
+noncomputable def retained (A d : ℕ → ℝ) (k : ℕ) : ℝ :=
+  (∑ r ∈ range (k+1), A r * d r) / A k
+
+theorem retained_nonneg {A d : ℕ → ℝ} (ha : ∀ r, 0 < A r)
+    (hd : ∀ r, 0 ≤ d r) (k : ℕ) : 0 ≤ retained A d k :=
+  div_nonneg (sum_nonneg fun r _ => mul_nonneg (ha r).le (hd r)) (ha k).le
+
+theorem retained_compare {A d e : ℕ → ℝ} {C : ℝ}
+    (ha : ∀ r, 0 < A r) (bound : ∀ r, d r ≤ C * e r) (k : ℕ) :
+    retained A d k ≤ C * retained A e k := by
+  unfold retained
+  rw [← mul_div_assoc, mul_sum]
+  apply div_le_div_of_nonneg_right _ (ha k).le
+  apply sum_le_sum
+  intro r _
+  rw [mul_left_comm C]
+  exact mul_le_mul_of_nonneg_left (bound r) (ha r).le
+
+-- No regularity, growth or monotonicity of the actual gains is used.
+-- Instantiate f with sqrt(h), X with the admissible histories. The
+-- lower estimate comes from a single actual history (not a supremum).
+theorem gain_criterion {X : Type} (A f : ℕ → ℝ) (d : X → ℕ → ℝ)
+    (ha : ∀ r, 0 < A r) (hf : ∀ r, 0 ≤ f r) (hd : ∀ x r, 0 ≤ d x r)
+    (upper : ∀ x, ∃ C : ℝ, ∀ r, d x r ≤ C * f r)
+    (witness : ∃ x, ∃ D : ℝ, ∀ r, f r ≤ D * d x r) :
+    (∀ x, Tendsto (retained A (d x)) atTop (𝓝 0)) ↔
+      Tendsto (retained A f) atTop (𝓝 0) := by
+  constructor
+  · intro h
+    obtain ⟨x, D, hb⟩ := witness
+    have t := (h x).const_mul D
+    rw [mul_zero] at t
+    exact squeeze_zero (retained_nonneg ha hf) (retained_compare ha hb) t
+  · intro h x
+    obtain ⟨C, hb⟩ := upper x
+    have t := h.const_mul C
+    rw [mul_zero] at t
+    exact squeeze_zero (retained_nonneg ha (hd x)) (retained_compare ha hb) t
+
+theorem old_gain_floor {A d : ℕ → ℝ} (ha : ∀ r, 0 < A r)
+    (hd : ∀ r, 0 ≤ d r) {i k : ℕ} (hik : i ≤ k) :
+    A i * d i / A k ≤ retained A d k := by
+  apply div_le_div_of_nonneg_right _ (ha k).le
+  exact single_le_sum (f := fun r => A r * d r)
+    (fun r _ => mul_nonneg (ha r).le (hd r)) (mem_range.mpr (Nat.lt_succ_of_le hik))
+
+end Retained
+
+#print axioms retained_nonneg
+#print axioms retained_compare
+#print axioms gain_criterion
+#print axioms old_gain_floor
+#print axioms stopped_release
+#print axioms ordinal_bound
+#print axioms waiting_odds
+#print axioms first_return_charge
+#print axioms charge_floor
+#print axioms joined_mass
 #print axioms fresh
 #print axioms survives
 #print axioms readout_span
