@@ -2683,7 +2683,127 @@ def association(dial, markers):
                   (n,label,sorted(missed),peak*D,L*peak,exponent,L*L*energy/148),flush=True)
 
 
-def causal_exposure(p, depth, mu, parent, fees):
+def instrument_on_word(V,active,blocks,H,fees,p,Z):
+    """The observer keeps a qubit. Count every first report, even waiting.
+    After it, change a later test according to that report. Use the
+    actual signed open rows twice: paid as-is, and in operational norm.
+    """
+    assert np.diff(V.indptr)[2:].min()==np.diff(V.indptr)[2:].max()==1
+    assert max(abs(H[:2]-Z))<1.e-12
+    # The same preparation on the two branches; the reference is
+    # entangled with the origin. No charge for an extra command is
+    # inferred here: these are effects on a given paid response.
+    initial = np.diag([math.sqrt(p),1j*p])@np.array([[1,1j],[1j,1]])/math.sqrt(2)
+    assert np.max(abs(initial@initial.conj().T-np.diag([p,p*p])))<1.e-13
+    assert abs(np.linalg.norm(initial)-1)<1.e-12
+    # A measured subspace can have more than one supported answer.
+    # The control on the reference is coherent inside such a subspace.
+    paths = [((),initial,initial)]
+    prior = 0
+    early = None
+    for t,block in enumerate(blocks,1):
+        assert block[-1]-block[0]+1==len(block)
+        local = V.indices[block-2]-prior
+        paid = V.data[block-2]*p**fees[block]
+        canonical = paid*np.sqrt(H[block]/H[V.indices[block-2]])
+        assert max(abs(canonical-V.data[block-2]))<2.e-12
+        h = np.sqrt(H[block]/Z)
+        next_paths = []
+        for report,raw,op in paths:
+            m = paid[:,None]*raw[local]
+            u = canonical[:,None]*op[local]
+            assert np.max(abs(m*h[:,None]-u))<2.e-12
+            assert abs(np.sum(abs(u)**2)-np.sum(abs(op)**2))<1.e-11
+            if t==1:
+                assert np.array_equal(active[block],[True,True,False])
+                prompt = active[block]
+                # Compare the calendar answer with a direct prefix
+                # normalization of exactly these columns.
+                early = np.sum(abs(m[~prompt])**2)/np.sum(abs(m)**2)
+                assert abs(np.sum(abs(u[~prompt])**2)-p**4)<1.e-12
+                for late in (0,1):
+                    mask = (prompt!=late)[:,None]
+                    next_paths.append(((late,),m*mask,u*mask))
+            elif t==len(blocks)-2:
+                # Later choice conditional on the actual old report.
+                # Two complex diagonal blocks, both outcomes retained.
+                tag = np.where(active[block],1.0,0.0)[:,None]
+                b = p*(tag if report[0] else 1-tag)
+                for result,k in enumerate((np.sqrt(b),1j*np.sqrt(1-b))):
+                    next_paths.append((report+(result,),m*k,u*k))
+            elif t==len(blocks)-1:
+                # Analyze the independent reference in one of two
+                # bases. The second one tests a cross term.
+                W = np.array([[1,1j],[1j,1]])/math.sqrt(2) if report[1] else np.eye(2)
+                for i in range(2):
+                    def measured(v):
+                        return v[:,:1]*W[0,i]+v[:,1:]*W[1,i]
+                    next_paths.append((report+(i,),measured(m),measured(u)))
+            else:
+                next_paths.append((report,m,u))
+        prior = block[0]
+        paths = next_paths
+        assert abs(sum(np.sum(abs(u)**2) for _,_,u in paths)-1)<1.e-11
+    assert len(paths)==8
+    for _,m,u in paths:
+        assert np.max(abs(m/math.sqrt(Z)-u))<2.e-11
+    mass = sum(np.sum(abs(m)**2) for (i,_,_),m,_ in paths if i)
+    assert abs(mass/Z-p**4)<1.e-11
+    return early
+
+
+def local_pair_reply(p):
+    """A joint equality effect and a locally stored verdict on BA,BB.
+    Test actual origin probabilities, retaining all four pair labels.
+    The general unitary case is proved by the two extremal eigenspaces.
+    """
+    from itertools import permutations
+    # Weight of BB relative to BA in the paid suffix of (3,5,5).
+    n = np.array([0,1,1,2])
+    target = np.array([p*p,p**3,p**3,p**4])
+    assert abs(sum(target)-1)<1.e-13
+    equal = np.array([1,0,0,1])
+    passed = []
+    for q in (1.,p*p):
+        S = q**n
+        initial = target/S
+        # The joint test writes nothing into either name and can be
+        # read again from both. Its two Kraus blocks are complementary.
+        assert np.max(abs(sum(initial*r*S for r in (equal,1-equal))-target))<1.e-13
+        total,good,fixed,undo,reverse = 0,0,0,0,0
+        for y in permutations(range(4)):
+            out = np.array(y)
+            # Either output on the first slot is accepted for equality.
+            if not (np.array_equal(out//2,equal) or np.array_equal(out//2,1-equal)):
+                continue
+            total += 1
+            # A shared charge drops out; the supplied old pair must
+            # still have its original law when the answer is read.
+            weights = initial*S[out]
+            good += int(max(abs(weights/weights.sum()-target))<1.e-12)
+            # If charges can depend on both ends, the same old law is
+            # possible even with this stored answer. The difference
+            # n(in)-n(out) is an integer. Bound the total below by 0.
+            drop = n-n[out]
+            powers = 2+drop if q<1 else np.full(4,2)
+            assert min(powers)>=0
+            compensated = weights*p**(2*powers)
+            fixed += int(max(abs(compensated/compensated.sum()-target))<1.e-12)
+            # Ordinary undo versus reciprocal payment. In the
+            # second, return through the same amplitudes transposed.
+            back = 4-powers
+            assert min(back)>=0
+            undo += int(max(abs(compensated*p**(2*back)*S/S[out]/p**8-target))<1.e-12)
+            returned = initial*p**(4*powers)*S
+            reverse += int(max(abs(returned/returned.sum()-target))<1.e-12)
+        assert undo==8 and reverse==good
+        passed.append((total,good,fixed))
+    assert passed==[(8,8,8),(8,0,8)]
+    print("Two BA/BB registers, local answer: layouts, constant and adjusted charges",passed,flush=True)
+
+
+
+def causal_exposure(p, depth, mu, parent, fees, V, active):
     """One raw, positive open history through the last g. Charge each
     edge once, including the attempted transfer to the waiting child.
     Recover all pre-g probabilities from the paid suffix independently.
@@ -2723,10 +2843,39 @@ def causal_exposure(p, depth, mu, parent, fees):
     assert gap>=-2.e-12
     assert (gap<2.e-12)==(np.max(abs(H[edges]-1))<2.e-12)
     assert (gap<2.e-12)==(r>=p**4-2.e-12 and h<=p*b+2.e-12)
+    instant = instrument_on_word(V,active,blocks,H,fees,p,Z)
+    assert abs(instant-h/(a+b+h))<2.e-12
+    if H[blocks[0]][2]<H[blocks[0]][1]-1.e-10:
+        assert abs(instant-p**2/(1+p**3))<2.e-12
+        print("Same adaptive instrument, paid suffix vs raw delay at first clock",
+              round(p**4,12),round(instant,12),flush=True)
+    else:
+        assert abs(instant-p**4)<2.e-12
+    # Read only A at each calendar cut, once from each side. On
+    # the right the original law of the occupied register, not the
+    # biased raw prefix, is used. The terminal exchange is in H.
+    loss = []
+    for block in blocks:
+        mass = mu[block]
+        before = raw[block]/mass
+        after = H[block]
+        ratio = before/before[0]
+        assert max(abs(ratio*after/after[0]-1))<2.e-12
+        left = raw[block[0]]/raw[block].sum()
+        right = mass[0]*after[0]/np.sum(mass*after)
+        defect = np.dot(mass,(ratio-1)**2/ratio)
+        assert abs(p/left+p/right-2-defect)<3.e-12
+        assert (defect<1.e-12)==(max(abs(ratio-1))<1.e-11)
+        assert left*right<p*p+2.e-12
+        loss.append(defect)
+    assert abs(gap+1-p**4*(1-r)/(r*(1-instant)))<3.e-12
+    assert (gap<2.e-12)==(instant<=p**4+1.e-12 and r>=p**4-1.e-12)
+    assert (max(loss)<1.e-12)==all(max(abs(fees[b]-fees[b[0]]))==0 for b in blocks)
+
     return H,gap,r
 
 
-def hidden_bill(v, P, U, depth, mu, active, parent, turn):
+def hidden_bill(v, V, P, U, depth, mu, active, parent, turn):
     """Compare the entire series of P returns, then the actual Q determinant.
     On this small clock a letter of E is one pair, so take two positions
     of the *unchanged* list. The sector calculation below uses the two
@@ -2824,7 +2973,7 @@ def hidden_bill(v, P, U, depth, mu, active, parent, turn):
         accumulated = total[depth]+f
         assert np.array_equal(accumulated[2:]-accumulated[parent[2:]], prices[parent[2:]])
         assert np.array_equal(accumulated[active], total[depth[active]])
-        H,gap,ratio_late = causal_exposure(p,depth,mu,parent,np.r_[0,0,prices[parent[2:]]])
+        H,gap,ratio_late = causal_exposure(p,depth,mu,parent,np.r_[0,0,prices[parent[2:]]],V,active)
         assert np.max(abs(H*p**(2*f)/p**(2*(total[-1]-total[depth]))-1))<2.e-12
         assert gap>0 and ratio_late<p**4
         capacity = closed_code(prices,accumulated,False)
@@ -2842,6 +2991,43 @@ def hidden_bill(v, P, U, depth, mu, active, parent, turn):
         d = j(p**(2*(2+tariff)))-j(p**4)
         predicted = 33*(2*63*d.sum()+2*(d.sum()-d[fix].sum()))
         assert abs(J-J0-predicted)<2.e-13
+        # Now require the BACKWARD step to be the actual adjoint
+        # of the paid forward step. This reverses the sign of f on
+        # the second pass. It no longer preserves the total Q mass
+        # at both dates, although the full chronological law agrees.
+        both = f.copy()
+        both[depth>19] *= -1
+        D = p**both
+        dual = diag(D[:n])@T0@diag(1/D[:n])
+        dual_prices = np.full(n, -1)
+        dual_prices[c] = base[c]+both[r]-both[c]
+        assert np.all(dual_prices>=0)
+        assert norm(dual-U@diag(p**dual_prices))<2.e-12
+        before = np.bincount(depth,weights=mu*D**2)
+        defects = []
+        for i in range(3):
+            a,b = 16+i,21-i
+            fw = dual[first[a+1]:first[a+2],first[a]:first[a+1]]
+            bw = dual[first[b+1]:first[b+2],first[b]:first[b+1]]
+            assert norm(fw.T-bw)<2.e-12
+            assert before[a]*before[b+1]>=1-2.e-12
+            mm = depth==a
+            defect = np.sum(mu[mm]*(D[mm]-1/D[mm])**2)
+            assert abs(before[a]+before[b+1]-2-defect)<2.e-12
+            defects.append(defect)
+        assert abs(defects[0])<1.e-12 and min(defects[1:])>1.e-3
+        causal_exposure(p,depth,mu,parent,np.r_[0,0,dual_prices[parent[2:]]],V,active)
+        half = (j(p**(4+2*tariff))+j(p**(4-2*tariff)))/2-j(p**4)
+        predicted2 = 33*(2*63*half.sum()+2*(half.sum()-half[fix].sum()))
+        observed2 = feedback(dual)-J0
+        assert abs(observed2-predicted2)<3.e-13 and observed2>0
+        # Same two measured fields as in the linear FLRW solution.
+        w0,w1 = j(p**4),(j(p**6)+j(p**2))/2
+        delta = (w1-w0)/(w0+w1)
+        assert delta>0 and abs(1/3-1.5*((1-delta)*32+(1+delta)*18)/225-7*delta/75)<1.e-14
+        print("Mirror payments",turn,int(swap),"two A defect %.9f, delta J %.12g, FLRW gap %.12g" %
+              (defects[1],observed2,(-1)**int(swap)*7*delta/75),flush=True)
+
         # A single-time parent check already sees the difference.
         dispatched = active[:n] & (depth[:n]==work[0]-1)
         ratio = prices[dispatched]-base[dispatched]
@@ -2996,7 +3182,7 @@ def signed_profiles(v, markers):
                 print("  same early answers, weighted W",sign,"over threshold",rejected,flush=True)
 
 
-def price_window(v, markers, P, U, F, depth, mu, active, parent, turn):
+def price_window(v, V, markers, P, U, F, depth, mu, active, parent, turn):
     """Raw charge test on the two real orders. No synthetic closing edge."""
     from fractions import Fraction as Q
     from scipy import sparse
@@ -3090,7 +3276,7 @@ def price_window(v, markers, P, U, F, depth, mu, active, parent, turn):
         debit[first] = extra
         debit[np.flatnonzero(parent[2:]==first[2])+2] = waiting
         debit[n:] = at_g
-        H,gap,r = causal_exposure(p,depth,mu,parent,debit)
+        H,gap,r = causal_exposure(p,depth,mu,parent,debit,V,active)
         assert abs(report-r)<1.e-12
         assert np.max(abs(H[first]-p**(2*np.array([at_g,at_g,at_g+waiting]))))<1.e-12
         # Only the ordinary root B versus each actual last input B.
@@ -3352,6 +3538,7 @@ def price_window(v, markers, P, U, F, depth, mu, active, parent, turn):
 
 def receipt_calibration(c, markers):
     """The active receiver of #334 at the revised unit-step argument."""
+    local_pair_reply((math.sqrt(5)-1)/2)
     from scipy import sparse
 
     v = revised_clock(c, markers, "0322296df75c39b3622667044f9c62dcd2494076",
@@ -3392,8 +3579,17 @@ def receipt_calibration(c, markers):
     occupied_handoff(v)
     port_checks = []
     stage_checks = []
+    retained = revised_clock(c,markers,"23886b1b47c1e0538ec447f7ddd5b29169397805",
+            "e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112")
+    assert retained.p==v.p and retained.z==v.z
+
     def check_clock(turn, tail):
         clock = v.complete_birth([unit,unit,tail],turn,mode="locked")
+        current = retained.complete_birth([unit,unit,tail],turn,mode="locked")
+        for key in ("P","S","g","R"):
+            assert (current[key]-clock[key]).nnz==0
+        assert all(current[key]==clock[key] for key in ("ticks","size"))
+        print("Same P,S,g,R at 0322296 and 23886b1",turn,flush=True)
         P, S, g = (clock[k] for k in ("P","S","g"))
         L, n = clock["ticks"], clock["size"]
         # Use the actual exchange, not the passive coordinate change R.
@@ -3578,8 +3774,8 @@ def receipt_calibration(c, markers):
         U = sparse.hstack((S,clock["R"]@g),format="csr")
         Q = sparse.eye(n,format="csr")-P
         F = Q@U@P
-        price_window(v, markers, P, U, F, depth, mu, active, parent, turn)
-        hidden_bill(v, P, U, depth, mu, active, parent, turn)
+        price_window(v, V, markers, P, U, F, depth, mu, active, parent, turn)
+        hidden_bill(v, V, P, U, depth, mu, active, parent, turn)
         G = F@F.T
         diag = G.diagonal()
         assert np.max(abs((G-sparse.diags(diag)).data),initial=0.)<1.e-12

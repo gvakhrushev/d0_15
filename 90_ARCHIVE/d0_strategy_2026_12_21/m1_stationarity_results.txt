@@ -35,15 +35,20 @@ Late old bit: min extra pairs in units of G 1024 two 0
 1024      two      []  3.304023721e-13  9.398111918e-12  -4.416225381e-23  3.006860281e-24
 Late old bit: min extra pairs in units of G 1024 removed 61721159423239103643798613907/14855280471424563298789490688
 1024  removed  [1, 5]  0.1812244791  5.154829627  -13.28613424  0.7181694185
+Two BA/BB registers, local answer: layouts, constant and adjusted charges [(8, 8, 8), (8, 0, 8)]
 Dial 0322296df75c39b3622667044f9c62dcd2494076 1ab5c388eeebd1cff19121d6b5cd759ccaa0a22375259896f30c1ea1a5a65b3c
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
 Two local endpoints, 65536 pairs; two orders, both passes [16, -32, 32, -32, 16] C 3.80627610198e-09, C/j(p^8) 0.1875000203
 Same raw marginals, 1099511627776 choices, two orders, both passes [129024, -903168, 2258432, -2323456, 839168] C'/j(p^8) 1.20079578786e-08
 Full charged Q8 handoff 65536 fixed names [16, 0] cost changes before restoring ends 21504 17 sharp capacity splits
+Dial 23886b1b47c1e0538ec447f7ddd5b29169397805 e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+Same P,S,g,R at 0322296 and 23886b1 0
 One vs two actual receipts 0 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
 One root, repeated terminal reading 0 4096 late stages detected 25 min conditional delay 0.3819660113 shared initial loss invisible
 Causal receipt 0 fees [3, 5, 6] g extra 0 D* 2.220446049e-16, squared overlap 6.186979793e-34
 Two P returns 0 g extra 0 4096 late origins cross ratio 0.3819660113, D* 0
+Same adaptive instrument, paid suffix vs raw delay at first clock 0.14589803375 0.309016994375
 Causal receipt 0 fees [3, 5, 5] g extra 0 D* 0.2360679775, squared overlap 0.0131556175
 Two P returns 0 g extra 0 4096 late origins cross ratio 1, D* 0.2360679775
 Causal receipt 0 fees [3, 5, 6] g extra 1 D* 1.618033989, squared overlap 1.866850966e-34
@@ -58,13 +63,17 @@ Flat 4 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.0312
 Flat 16 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
 Flat 64 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
 Flat 256 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
+Mirror payments 0 0 two A defect 0.150723304, delta J 0.00704350741729, FLRW gap 0.0186666708223
 Hidden toll 0 0 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07236780706, delta J 0.00178674294065
+Mirror payments 0 1 two A defect 0.150723304, delta J 0.00704350741729, FLRW gap -0.0186666708223
 Hidden toll 0 1 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07236780706, delta J 0.00178674294065
 Only first delayed row affected 0 4 0.7639320225
+Same P,S,g,R at 0322296 and 23886b1 1
 One vs two actual receipts 1 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
 One root, repeated terminal reading 1 4096 late stages detected 25 min conditional delay 0.3819660113 shared initial loss invisible
 Causal receipt 1 fees [3, 5, 6] g extra 0 D* 2.220446049e-16, squared overlap 6.186979793e-34
 Two P returns 1 g extra 0 4096 late origins cross ratio 0.3819660113, D* 0
+Same adaptive instrument, paid suffix vs raw delay at first clock 0.14589803375 0.309016994375
 Causal receipt 1 fees [3, 5, 5] g extra 0 D* 0.2360679775, squared overlap 0.0131556175
 Two P returns 1 g extra 0 4096 late origins cross ratio 1, D* 0.2360679775
 Causal receipt 1 fees [3, 5, 6] g extra 1 D* 1.618033989, squared overlap 1.866850966e-34
@@ -73,7 +82,9 @@ First BB tariff 1 late bit at 6 vs 5 and 5 vs 5 0.1458980338 extra at g 0.061251
 Two calls 1 BA witnesses 2048 late BB 0.14589803375 one binary late report, fake column contraction rejected
 After the first transfer 1 3 uncalibrated names, all 4097 tails recovered, split B violates contraction, one delayed row
 Paid split 1 input, exit, rank 19 21 4032 one total, three prices, hidden shared intake
+Mirror payments 1 0 two A defect 0.150723304, delta J 0.00704809901274, FLRW gap 0.0186666708223
 Hidden toll 1 0 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07240125196, delta J 0.00178106741798
+Mirror payments 1 1 two A defect 0.150723304, delta J 0.00704809901274, FLRW gap -0.0186666708223
 Hidden toll 1 1 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07240125196, delta J 0.00178106741798
 Only first delayed row affected 1 4 0.7639320225
 Same heat, complete price difference 1.0 0.0001258850698
@@ -235,6 +246,10 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.delayed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.receipt_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.two_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.chronological_instrument' does not depend on any axioms
+'D0.ConstraintPropagation.stored_pair_forces_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.two_delay_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.two_sided_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.identical_returns' depends on axioms: [propext]
 'D0.ConstraintPropagation.active_delay_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.hidden_masses' depends on axioms: [propext, Classical.choice, Quot.sound]

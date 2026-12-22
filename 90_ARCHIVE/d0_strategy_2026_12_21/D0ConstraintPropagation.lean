@@ -875,6 +875,92 @@ theorem retained_line_iff (r s : ℝ) (norm : r+s=2) :
     (1/3 : ℝ) = 3/2*(r*(32/225)+s*(18/225)) ↔ r=s := by
   constructor <;> intro h <;> linarith
 
+/-- One fixed sequence of results of a possibly adaptive instrument.
+M is paid; U transports the same origins in unit operational norm.
+B is the square root of the remaining Gram matrix on the current cut.
+All factors can be blocks on a direct sum, also with an observer. -/
+theorem chronological_instrument {R : Type*} [Monoid R]
+    (B M U K raw seen : ℕ → R)
+    (start : B 0 * raw 0 = seen 0)
+    (paid : ∀ t, B (t+1) * M t = U t * B t)
+    (same : ∀ t, B t * K t = K t * B t)
+    (step : ∀ t, raw (t+1) = M t * (K t * raw t))
+    (read : ∀ t, seen (t+1) = U t * (K t * seen t))
+    (n : ℕ) : B n * raw n = seen n := by
+  induction n with
+  | zero => exact start
+  | succ t ih =>
+    rw [step, read, ← mul_assoc, paid, mul_assoc, ← mul_assoc (B t),
+      same, mul_assoc, ih]
+
+/-- A true report of equality on ONE occupied binary register must
+place the two equal inputs in the same output sector. The two other
+inputs are already used by inequality. The paid suffix on a single
+register has weights 1 and t. After a common-scale unitary operation,
+old-origin calibration preserves the mean on the equal pair. Its
+only possible values are 1+t and t+t^2. -/
+theorem stored_pair_forces_scale {t : ℝ} (ht : 0 < t)
+    (one_slot : 1 + t^2 = 1 + t ∨ 1 + t^2 = t + t^2) :
+    t = 1 := by
+  rcases one_slot with h | h
+  · apply mul_left_cancel₀ ht.ne'
+    nlinarith
+  · linarith
+
+#print axioms chronological_instrument
+#print axioms stored_pair_forces_scale
+
+
+/-- Count the same delay before and after the waiting arm continues.
+s is the prompt mass, h the first waiting mass and q*Z its late mass.
+One-sided tests at the two entrances suffice for exposure_excess. -/
+theorem two_delay_readings {s h q Z u r : ℝ} (hs : 0 < s)
+    (hh : 0 < h) (hq : 0 < q) (hZ : 0 < Z)
+    (now : u*(s+h) = h) (later : r*(s+q*Z) = q*Z)
+    (first : u ≤ q) (last : q ≤ r) :
+    s+h ≤ Z := by
+  have h₁ := mul_le_mul_of_nonneg_right first (show 0 ≤ s+h by positivity)
+  have h₂ := mul_le_mul_of_nonneg_right last (show 0 ≤ s+q*Z by positivity)
+  have both : s + q*Z ≤ Z := le_of_mul_le_mul_left (h₂.trans_eq later) hq
+  have lt : 0 < 1-q := by
+    apply pos_of_mul_pos_left (b := Z) _ hZ.le
+    nlinarith
+  apply le_of_mul_le_mul_left _ lt
+  linarith
+
+#print axioms two_delay_readings
+
+
+/-- Normalize the two observations of A by its common nominal mass.
+Before the cut the other relative weights are v, after it 1/v.
+Only the sum of the two inverse A frequencies is needed. -/
+theorem two_sided_cut {X : Type*} [Fintype X] (μ v : X → ℝ)
+    (pos : ∀ x, 0 < μ x) (total : ∑ x, μ x = 1)
+    (good : ∀ x, 0 < v x)
+    (read : (∑ x, μ x * v x) + (∑ x, μ x / v x) ≤ 2) :
+    ∀ x, v x = 1 := by
+  let loss := fun x => μ x * (v x - 1)^2 / v x
+  have nn : ∀ x, 0 ≤ loss x := fun x =>
+    div_nonneg (mul_nonneg (pos x).le (sq_nonneg _)) (good x).le
+  have small : ∑ x, loss x ≤ 0 := by
+    have identity : ∀ x, loss x = μ x * v x + μ x / v x - 2 * μ x := by
+      intro x
+      dsimp [loss]
+      field_simp [(good x).ne']
+      ring
+    simp_rw [identity]
+    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, total]
+    linarith
+  intro x
+  by_contra bad
+  have more : 0 < loss x :=
+    div_pos (mul_pos (pos x) (sq_pos_of_ne_zero (sub_ne_zero.mpr bad))) (good x)
+  exact more.not_ge ((Finset.single_le_sum (f := loss)
+    (fun i _ => nn i) (Finset.mem_univ x)).trans small)
+
+#print axioms two_sided_cut
+
+
 #print axioms identical_returns
 #print axioms active_delay_price
 #print axioms hidden_masses
