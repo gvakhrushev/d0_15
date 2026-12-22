@@ -34,6 +34,14 @@ python3 -B tools/research_find.py --claim D0-ARCHIVE-CAR-RELATIONS-001
 входит в этот запуск. Она сверяет полные определители и коэффициенты на
 типах рёбер. [Общая формула](../03_FORMALIZATION/D0/Integration/V15/Feshbach.lean)
 доказана в Lean для произвольного веса возврата.
+
+В чистой копии перед полным прогоном загрузите две [таблицы DESI DR2](../05_EXPERIMENTS/DESI/phi_step_h_desi_dr2_manifest.json). Они обязательны для [совместной проверки дрейфа и расширения](../05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/d0_rdec_01_manifest.json). Первая команда проверяет обе суммы SHA-256 и воспроизводит сохранённый результат. При повторном запуске она читает проверенные файлы из локального кэша. Эти же команды выполняет CI.
+
+```sh
+python3 -B 04_CERTIFICATES/vp_phi_step_h_desi_dr2.py --fetch --check
+python3 -B tools/run_registered_certs.py --workers 6 --timeout 90
+```
+
 [Программа запуска](../tools/run_registered_certs.py)
 различает следующие исходы.
 

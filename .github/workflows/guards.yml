@@ -142,6 +142,61 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python tools/ci_replay_reuse.py --event-path "$GITHUB_EVENT_PATH" --repository "$GITHUB_REPOSITORY" --output "$GITHUB_OUTPUT"
 
+      - name: Determine expensive certificate scope
+        id: cert_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == "pull_request" && "${{ github.event.pull_request.draft }}" == "true" ]]; then
+            echo "needs_certs=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "${{ steps.replay_reuse.outputs.reuse }}" == "true" ]]; then
+            echo "needs_certs=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "needs_certs=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            echo "needs_certs=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if git diff --quiet "$BASE" "$GITHUB_SHA" -- \
+              04_CERTIFICATES 01_BOOKS 05_EXPERIMENTS \
+              02_REGISTRY/claims.csv 02_REGISTRY/assumptions.csv 02_REGISTRY/aliases.csv \
+              requirements.txt tools/run_registered_certs.py tools/test_cert_artifact_freshness.py; then
+            echo "needs_certs=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_certs=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # D0-RDEC-01 requires the two DR2 tables even on a fresh runner.
+      # The existing reader verifies both hashes before exposing the files.
+      - name: Verify the DESI DR2 inputs for the coupled redshift test
+        if: steps.cert_scope.outputs.needs_certs == 'true'
+        run: python -B 04_CERTIFICATES/vp_phi_step_h_desi_dr2.py --fetch --check
+
+      - name: Certificate artifact freshness and semantic mutations
+        run: python tools/test_cert_artifact_freshness.py
+
+      - name: Registered certificates
+        if: steps.cert_scope.outputs.needs_certs == 'true'
+        run: python tools/run_registered_certs.py --workers 6 --timeout 90
+
+      - name: Certificates do not mutate release tree
+        if: steps.cert_scope.outputs.needs_certs == 'true'
+        run: git diff --exit-code
+
       - name: Determine whether research replay needs Lean
         id: research_lean_scope
         if: (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.replay_reuse.outputs.reuse != 'true'
@@ -228,49 +283,3 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
-
-      - name: Certificate artifact freshness and semantic mutations
-        run: python tools/test_cert_artifact_freshness.py
-
-      - name: Determine expensive certificate scope
-        id: cert_scope
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ "${{ github.event_name }}" == "pull_request" && "${{ github.event.pull_request.draft }}" == "true" ]]; then
-            echo "needs_certs=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [[ "${{ steps.replay_reuse.outputs.reuse }}" == "true" ]]; then
-            echo "needs_certs=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            echo "needs_certs=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            BASE="${{ github.event.pull_request.base.sha }}"
-          else
-            BASE="${{ github.event.before }}"
-          fi
-
-          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
-            echo "needs_certs=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          if git diff --quiet "$BASE" "${{ github.sha }}" --               04_CERTIFICATES               01_BOOKS               02_REGISTRY/claims.csv               02_REGISTRY/assumptions.csv               02_REGISTRY/aliases.csv               requirements.txt               tools/run_registered_certs.py               tools/test_cert_artifact_freshness.py; then
-            echo "needs_certs=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "needs_certs=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Registered certificates
-        if: steps.cert_scope.outputs.needs_certs == 'true'
-        run: python tools/run_registered_certs.py --workers 6 --timeout 90
-
-      - name: Certificates do not mutate release tree
-        if: steps.cert_scope.outputs.needs_certs == 'true'
-        run: git diff --exit-code
