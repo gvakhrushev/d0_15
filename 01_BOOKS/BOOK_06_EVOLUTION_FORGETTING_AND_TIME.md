@@ -1947,6 +1947,15 @@ For two comparable endpoints use only the interior events. Count strict pairs an
 
 For length $m$ per chain the counts are $10\binom m2$ and $10\binom m3$. A match of the pairs alone would accept the wrong order. These exclusions apply only to the indicated choices of event.
 
+**Two wires on the four-position clock.** Restrict the [two permutations](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py#L193-L224) to packets with each pair AB or BA. Gates 0 and 1 invert the control. Gates 2 and 3 conditionally invert the target. Starting with the control at site 0, end with the target one turn later. Form the interval by individual gate dependence. Both wires carry their own differences. Each conditional gate also passes a control difference to the target. The two additions cancel in the final bit, even though there is a path.
+
+| Order around the clock | Interior vertices | $f_2,f_3$ | After inserting a vertex on each interior edge |
+|---|---:|---|---|
+| 0, 1, 2, 3 | 4 | $5/12,1/12$ | $17/42,19/210$ |
+| 0, 2, 1, 3 | 5 | $3/10,1/30$ | $5/18,5/126$ |
+
+Restriction to the old vertices restores exactly the original order. The [two-wire test](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5978-L6035) has width two for any positive number of turns. Even counting only chains on each wire gives limiting lower bounds $1/4,1/24$. This rules out using those coordinates directly as a volume sample. [The next test](#0642-a-test-using-only-the-event-order) also handles interacting chains.
+
 **The measure must come from an independent registration rule.** On one coordinate region $\Omega^2\eta$ at constant intensity $\rho$ per physical volume and $\eta$ at intensity $\rho\Omega^4$ produce the same Poisson law in coordinates. Conformal rescaling preserves causal order. No count of chains can distinguish the resulting data. Separate the number of names, their Golden mass and the calibrated volume. Changing an encoding must not create new physical volume without a measured reason.
 
 **Sampling error.** For independent volume-uniform points in a flat diamond the pair kernel is half the indicator of comparability. Its variance is $9/400$ and the variance of its conditional mean given one point is $1/400$ by the two subinterval volumes in [§07.54](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure). Counting pairs that share one point gives
@@ -1980,3 +1989,61 @@ For a deterministic comparison the errors in dimensionless moments must be $o(\t
 There is a sharper limitation even with fixed directions. In flat space let $g_{ij}=g(v_i,v_j)$. Add $c\,t^4(g_{ij}^2-1)/3$ to every squared chord time at $t=r$ and $t=r/2$. The estimate of every scalar product is unchanged. The inferred sectional data become $c(1-g_{ij}^2)$, precisely those of $R_{abcd}=c(g_{ac}g_{bd}-g_{ad}g_{bc})$. The Bianchi identity and the unused chord still agree. Constant fields now give the false result $E=-3cg$. Even the same-ray times are unaltered.
 
 The [exact control](../05_EXPERIMENTS/CausalIntervals/check_geodesics.py) uses $c=1$. It explains the fourth-order accuracy requirement on the squared times. A common change of unit acts on the radii as well. It cannot turn zero curvature into this signal.
+
+## 06.42 A test using only the event order
+
+**Pairs and triples can both be right on the wrong order.** Here is a finite example. Take 25 chains of nine vertices each. Choose 202 different ordered pairs of chains. Add one arrow per pair, from the last of the bottom $a$ vertices of the first chain to the first of the top $b$ vertices of the second. Use $(a,b)=(2,4)$ on 200 pairs, $(4,4)$ on one and $(2,2)$ on one. Take the transitive closure.
+
+The central vertices form an antichain of size 25. No chain can cross twice. Each added arrow contributes $ab$ pairs and $ab(a+b-2)/2$ triples. If $C_k$ counts strict chains in increasing order and $f_k=C_k/(N)_k$ uses the falling factorial, the [225 events](../05_EXPERIMENTS/CausalIntervals/check_order.py) give
+
+$$
+ C_2=2520,\quad C_3=5352,\quad C_4=6019,\qquad
+ f_2=1/20,\quad f_3=1/2100,\quad f_4=6019/2495102400 .
+$$
+
+Count $C_4=\sum_{i<j}p_i q_j$ by its middle pair, using strict past and future sizes. The reference mean is $1/705600$. Substituting the first two fractions alone into §07.54 would return zero Ricci readings.
+
+### What a narrow order rules out
+
+The width is the maximum size of an antichain. It equals the least number of chains partitioning the events by [Dilworth's theorem](https://www.appliedcombinatorics.org/book/s_posets_dilworth.html). If width is at most $w\le N$, use $w$ chains, allowing empty parts. For $N=wq+s$, $0\le s<w$, define
+
+$$
+ M_k=(w-s)\binom qk+s\binom{q+1}k,\qquad W=w(w-1).
+$$
+
+This is the minimum from within-chain counts, by balancing lengths. The measured pair count makes the bound stronger. For $k\ge3$ and integer $0\le r\le(q-1)/2$,
+
+$$
+ C_k\ge M_k+W(k-1)\binom{r+1}k+
+ \binom r{k-2}\left(C_2-M_2-W\binom{r+1}2\right).
+$$
+
+**Proof.** For a cross pair $x<y$, let $i$ count predecessors of $x$ in its own chain and $j$ successors of $y$ in its chain. Extending on these two sides gives $\binom{i+j}{k-2}$ chains with exactly one crossing. Each has a unique crossing pair. Charge $\beta=\binom r{k-2}$ per cross pair. For each ordered pair of chains, at most $d+1$ pairs have $i+j=d$. The entire possible shortfall below this charge is at most
+
+$$
+ \sum_{d<r}(d+1)\left(\beta-\binom d{k-2}\right)
+ =\beta\binom{r+1}2-(k-1)\binom{r+1}k.
+$$
+
+It remains to balance $F(x)=\binom xk-\beta\binom x2$ on the lengths. The line through $F(q),F(q+1)$ lies below $F$ at every nonnegative integer. Indeed the second differences for the first binomial are $\binom j{k-2}$. To the right of $q+1$ these are at least $\beta$. For $x<q$, the excess of the first binomial over its line, divided by $\binom{q+1-x}2$, is the weighted mean of $\binom j{k-2}$ on $x\le j<q$ with weights $j+1-x$. The minimum occurs at $x=0$, since increasing $x$ shifts relative weight to the right. This minimum is $(2/k)\binom{q-1}{k-2}\ge\beta$ by the bound on $r$. The same quotient for $\binom x2$ is one. Summing the supporting line proves the inequality.
+
+### The sharp threshold for pairs and triples
+
+Suppose $N$ grows and $f_2\to1/20$. Put $w=24$, $r=\lfloor N/100\rfloor$ and $k=3$. The bound gives $\liminf f_3\ge26407/54000000>1/2100$. Hence at least **25 chains** are needed for both limits. If $f_4\to1/705600$ as well, using $w=35$, $r=\lfloor3N/400\rfloor$ and $k=4$ requires at least 36 chains.
+
+To attain the first threshold, put equal meshes on 25 chains of length $1/25$ in units of total mass. Join two different chains in the stated order when the distances $x$ from the bottom of the first and $y$ from the top of the second obey $x/a+y/b<1$. Use $(a,b)=(1/100,1/100)$ on 100 ordered pairs and $(7/500,1/140)$ on the other 500. Both distances are less than half a chain, so no two crossings compose. Each triangle adds area $ab/2$ to $f_2$ and integral $ab(a+b)/6$ of $x+y$ to $f_3$ in the limit. Adding the within-chain terms $1/50$ and $1/3750$ gives exactly $1/20$ and $1/2100$. Even the within-chain fourth fraction tends to $1/375000$, above the reference.
+
+### How unlikely is a small width?
+
+Fix the interval and condition on $N$ independent volume-uniform points in a flat four-dimensional diamond. For $k\le N$ the [flat chain integral, Eq. (9)](https://arxiv.org/pdf/1212.0631#page=5) gives $\chi_k=\mathbb E f_k=6\cdot12^{k-1}/[k(2k-1)!(2k+1)!]$. An unordered group of $k$ labels is a chain with probability $k!\chi_k$. Disjoint groups are independent. Counting partitions into $w$ nonempty chains therefore gives
+
+$$
+ \Pr(\mathrm{width}\le w\mid N)
+ \le\frac{N!}{w!}\binom{N-1}{w-1}\chi_q^{w-s}\chi_{q+1}^s .
+$$
+
+Indeed one can split a smaller cover to size $w$. For each ordered composition of $N$ the expected number of labelled partitions is $N!\prod_i\chi_{n_i}$. The ratios $\chi_{k+1}/\chi_k$ decrease, so balancing maximizes the product. Divide by $w!$ and bound the probability of at least one partition by its expected count.
+
+For $N=225$ and $w=25$ this is below $3.15\cdot10^{-140}$. The bound is for a fixed sampling model and a fixed test. Selection after searching intervals, correlations or a different measure require their own analysis. The [order command](../05_EXPERIMENTS/CausalIntervals/README.md#проверить-только-порядок) needs no clock to falsify this specific sampling model. A compatible order alone supplies neither volume nor a dynamical law.
+
+For example, pass `{"N":5,"edges":[[0,1],[0,2],[1,3],[2,3],[3,4]]}` as the contents of `order.json` to `interval.py --order order.json`. The two chains `(0,1,3,4)` and `(2)` cover all events. The incomparable pair `(1,2)` proves that one chain cannot suffice.

@@ -1904,7 +1904,7 @@ $$
  f_k=C_k/(N)_k,\qquad (N)_k=N(N-1)\cdots(N-k+1).
 $$
 
-Use the [order and measure tests in Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) first. In particular, the order of whole packets in a single path fails the flat test. The three-chain measurement requires at least one triple.
+Use the [order and measure tests in Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) first. In particular, the order of whole packets in a single path fails the flat test. The three-chain measurement requires at least one triple. In [one order on 225 vertices](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0642-a-test-using-only-the-event-order) both flat means hold exactly even though the width is only 25. Count the four-chains before interpreting either of the Ricci estimates.
 
 For volume sampling the flat fractions are $1/20$ and $1/2100$. Apply [Roy, Sinha and Surya, equations (9), (31)–(32), (53)](https://arxiv.org/pdf/1212.0631) to the expected counts. Divide the $k$-chain expression by the $k$th power of the volume factor. In dimension four their coefficients are $\alpha_k=-4k/[12(4k+2)(4k+6)]$ and $\beta_k=4k/[12(4k+6)]$. Subtract $k$ times the first-order volume coefficients and reverse the scalar curvature sign for $(+---)$. For independent uniform points conditioned on $N$ the same ratio is the probability that a specified ordered tuple forms the chain. This gives the leading equations
 

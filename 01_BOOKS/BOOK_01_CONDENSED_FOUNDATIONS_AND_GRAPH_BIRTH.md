@@ -2676,7 +2676,7 @@ There is a simple test even when the processor may drop outcomes. Suppose the tw
 
 For a staged protocol, marginalize all future outputs before checking a prefix. Later choices cannot change the law already received. In addition, the local action must be a function of the actual predecessors available to its holder. A perfectly reversible global permutation may fail this second test. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) applies the distinction to causal order.
 
-The input distribution matters even for a deterministic clock. In the [four-position calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py), two permutations $P,R$ of 65,536 words disagree on 65,280 successors. The answers $[y=Px]$ and $[y=Rx]$ differ on two values of $y$ for each such $x$. The fraction is $255/8388608$ on independent uniform pairs but $255/256$ on uniform pairs $(x,Px)$. A small error measured on independent inputs may thus miss most errors on actual continuations.
+The input distribution matters even for a deterministic clock. In the [four-position calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py), two permutations $P,R$ of 65,536 words disagree on 65,280 successors. The answers $[y=Px]$ and $[y=Rx]$ differ on two values of $y$ for each such $x$. The fraction is $255/8388608$ on independent uniform pairs but $255/256$ on uniform pairs $(x,Px)$. A small error measured on independent inputs may thus miss most errors on actual continuations. See the [order of events in the same two routes](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points).
 
 ## Apparatus — sources & open obligations
 

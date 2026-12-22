@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """One-interval diagnostics for Book 07. Exact rational arithmetic.
 
-The input is the interior of an already selected physical diamond. A DAG
+Use --order to test a proposed interior before supplying any clock or fields.
+For the other modes select a physical diamond first. A DAG
 alone cannot establish its dimension, sampling measure, orientation or time.
 Use the event order, squared distances from both tips, or both. The input
 can include centre and direction metadata for 1, 9, 10 or 13 samples. See
@@ -12,13 +13,14 @@ import argparse
 from collections import deque
 from fractions import Fraction as Q
 from itertools import combinations
+from math import comb, factorial, isqrt
 import json
 from pathlib import Path
 
 
-def degrees(n, edges):
+def reach(n, edges):
     """Strict predecessors and successors. Transitive edges count only once."""
-    if n < 3:
+    if type(n) is not int or n < 3:
         raise ValueError("expected at least three interior events")
     graph = [set() for _ in range(n)]
     pending = [0] * n
@@ -46,7 +48,141 @@ def degrees(n, edges):
     for i in reversed(order):
         for j in graph[i]:
             up[i] |= (1 << j) | up[j]
+    return down, up
+
+
+def degrees(n, edges):
+    """Number of strict predecessors and successors of each interior event."""
+    down, up = reach(n, edges)
     return [(x.bit_count(), y.bit_count()) for x, y in zip(down, up)]
+
+
+def chain_floor(n, width, pairs, k):
+    """Book 06. Lower bound on the number of k-chains for width <= width."""
+    q, s = divmod(n, width)
+
+    def balanced(j):
+        return (width-s)*comb(q, j)+s*comb(q+1, j)
+
+    if k == 2 or width == 1:
+        return balanced(k)
+    cross = max(0, pairs-balanced(2))
+    ways = width*(width-1)
+    # First fill ranks a+b < r. Cap r for the balanced-partition bound.
+    r = min((q-1)//2, (isqrt(1+8*cross//ways)-1)//2)
+    rest = cross-ways*comb(r+1, 2)
+    return balanced(k)+ways*(k-1)*comb(r+1, k)+rest*comb(r, k-2)
+
+
+def width(up):
+    """Minimum chain cover by matching two copies of the strict order.
+
+    Each matched arc puts a successor on the same chain. Certify optimality
+    using an antichain found by alternating paths from unmatched left vertices.
+    """
+    n = len(up)
+    after, before = [-1]*n, [-1]*n
+    free = (1 << n)-1
+
+    def augment(start):
+        parent = {}
+        queue = deque([start])
+        seen = 0
+        while queue:
+            i = queue.popleft()
+            available = up[i] & free
+            if available:
+                last = j = (available & -available).bit_length()-1
+                parent[j] = i
+                while j >= 0:
+                    i = parent[j]
+                    old = after[i]
+                    after[i], before[j] = j, i
+                    j = old
+                return 1 << last
+            rest = up[i] & ~seen
+            seen |= rest
+            while rest:
+                bit = rest & -rest
+                j = bit.bit_length()-1
+                parent[j] = i
+                queue.append(before[j])
+                rest ^= bit
+        return 0
+
+    for i in range(n):
+        free ^= augment(i)
+    queue = deque(i for i, j in enumerate(after) if j < 0)
+    left, right = sum(1 << i for i in queue), 0
+    while queue:
+        rest = up[queue.popleft()] & ~right
+        right |= rest
+        while rest:
+            bit = rest & -rest
+            i = before[bit.bit_length()-1]
+            if i < 0:
+                raise ArithmeticError("unmatched end of an alternating path")
+            left |= 1 << i
+            queue.append(i)
+            rest ^= bit
+    witness = left & ~right
+    if (witness.bit_count() != free.bit_count()
+            or any(row & witness for i, row in enumerate(up) if witness >> i & 1)
+            or any(j >= 0 and (before[j] != i or not up[i] >> j & 1)
+                   for i, j in enumerate(after))):
+        raise ArithmeticError("chain cover and antichain disagree")
+    return witness.bit_count()
+
+
+def flat_chain(k):
+    """Expected C_k/(N)_k at fixed N in a uniform flat 4D diamond."""
+    return Q(6*12**(k-1), k*factorial(2*k-1)*factorial(2*k+1))
+
+
+def flat_cover_bound(n, w):
+    """Upper bound on P(width <= w), conditional on N=n. Book 06.41."""
+    if not 1 <= w <= n:
+        raise ValueError("width must be between 1 and N")
+    q, s = divmod(n, w)
+    factor = Q(factorial(n)*comb(n-1, w-1), factorial(w))
+    return min(Q(1), factor*flat_chain(q)**(w-s)*flat_chain(q+1)**s)
+
+
+def probability_text(p):
+    # Round up with integers. Never round a small positive probability to 0.
+    e = max(0, p.denominator.bit_length()-p.numerator.bit_length())
+    if p.numerator << e > p.denominator:
+        e -= 1
+    return "1" if e == 0 else f"2^-{e}"
+
+
+def order_data(n, edges, *, measure_width=False):
+    """Summarize the order before using field values, a duration or a volume."""
+    down, up = reach(n, edges)
+    deg = [(x.bit_count(), y.bit_count()) for x, y in zip(down, up)]
+    pairs = sum(a for a, _ in deg)
+    triples = sum(a*b for a, b in deg)
+    # For each middle pair x < y there are past(x)*future(y) four-chains.
+    # Bit sets let us sum past(x) over all x < y without listing the pairs.
+    four = 0
+    for k in range(n.bit_length()):
+        mask = sum(1 << i for i, (p, _) in enumerate(deg) if (p >> k) & 1)
+        four += sum((past & mask).bit_count()*q for past, (_, q) in zip(down, deg)) << k
+    counts = pairs, triples, four
+    lower = next(w for w in range(1, n+1) if all(
+        c >= chain_floor(n, w, pairs, k) for k, c in enumerate(counts, 2)))
+    norm = n*(n-1)
+    result = {"N": n, "C2": pairs, "C3": triples, "C4": four,
+              "f2": Q(pairs, norm), "f3": Q(triples, norm*(n-2)),
+              "f4": Q(four, norm*(n-2)*(n-3)) if n > 3 else None,
+              "width_at_least": lower}
+    if measure_width:
+        w = width(up)
+        if w < lower:
+            raise ArithmeticError("inconsistent chain counts")
+        result["width"] = w
+        result["flat_iid_width_tail_upper"] = probability_text(flat_cover_bound(n, w))
+    return deg, result
 
 
 def kinetic(v1, v2):
@@ -86,9 +222,8 @@ def read(sample):
         raise ValueError("expected pairs [Phi_0,Phi_15]")
     fields = [tuple(Q(str(x)) for x in v) for v in events]
     n = len(fields)
-    deg = degrees(n, sample["edges"])
-    pairs = sum(a for a, _ in deg)
-    triples = sum(a*b for a, b in deg)
+    deg, order = order_data(n, sample["edges"])
+    pairs, triples = order["C2"], order["C3"]
     if not triples:
         raise ValueError("no strict triple, the middle measurement is undefined")
     w = ([1]*n, [a+b for a, b in deg], [a*b for a, b in deg])
@@ -107,10 +242,10 @@ def read(sample):
     per_field = [kinetic(*v) for v in zip(*variances)]
     total = n*(n-1)
     drift = [mean(c, [a-b for a, b in deg], total) for c in columns]
-    f2, f3 = Q(pairs, total), Q(triples, total*(n-2))
+    f2, f3 = order["f2"], order["f3"]
     result = infer((1-20*f2)/tau2, (1-2100*f3)/tau2, *map(sum, variances),
                    [[v/tau2 for v in row] for row in means], sum(x*x for x in drift)/tau2)
-    return {"N": n, "C2": pairs, "C3": triples, "f2": f2, "f3": f3, **result,
+    return {**order, **result,
             "J_per_field": per_field, **contrast(*per_field)}
 
 
@@ -263,11 +398,15 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--directions", action="store_true")
     group.add_argument("--input", type=Path)
+    group.add_argument("--order", type=Path, help="order only, JSON with N and edges")
     args = parser.parse_args()
     try:
         if args.directions:
             d = directions()
             answer = {"fit": d[1:10], "original_order": d, "holdout_indices": [0, 10, 11, 12]}
+        elif args.order:
+            sample = json.loads(args.order.read_text(encoding="utf-8"))
+            _, answer = order_data(sample["N"], sample["edges"], measure_width=True)
         else:
             answer = audit(json.loads(args.input.read_text(encoding="utf-8"), parse_float=str)["samples"])
     except (ValueError, TypeError, KeyError, OSError, ZeroDivisionError) as exc:
