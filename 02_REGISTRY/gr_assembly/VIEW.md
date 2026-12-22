@@ -29,6 +29,8 @@ For the short working composition and next scientific questions, use [SYNTHESIS.
 - `recovery` · [same-clock-to-recovery](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) · `python3 tools/gr_assembly.py why recovery`
 - `physical_constraints` · [same-clock-to-physical-constraints](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why physical_constraints`
 - `positive_gr` · [same-clock-to-positive-gr](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why positive_gr`
+- `gr_operational_realization` · [one-history-to-gr-operational-realization](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#одна-история-для-всех-применений) · `python3 tools/gr_assembly.py why gr_operational_realization`
+- `gr_architectural_closure` · [one-history-to-gr-architectural-closure](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) · `python3 tools/gr_assembly.py why gr_architectural_closure`
 
 ## Obligations
 
