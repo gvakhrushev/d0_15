@@ -46,6 +46,7 @@ optimality is an input. The original [raw response problem](02_REGISTRY/gr_assem
 has its own acceptance conditions. `GR_closed=false`.
 
 [Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
+ · [Proposed price and retained premise](02_REGISTRY/gr_assembly/VIEW.md#proposals-awaiting-independent-review)
  · [Physical binding and field tests](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
  · [December comparison tests, pending review](90_ARCHIVE/d0_strategy_2026_12_21/README.md)
 

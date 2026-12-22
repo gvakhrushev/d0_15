@@ -424,7 +424,7 @@ def source_fork_reconciliation_summary(reconciliation: dict, parent: dict,
 def validate(model: dict) -> None:
     c, root = model["contract"], model["root"]
     try:
-        gr_synthesis.validate_navigation(c, model["intake"])
+        indexed = gr_synthesis.validate_navigation(c, model["intake"])
     except ValueError as exc:
         raise AssemblyError(str(exc)) from exc
     interfaces, obs = c.get("interfaces"), model["obligations"]
@@ -500,9 +500,9 @@ def validate(model: dict) -> None:
             require(rid in model["results"], f"{tid}: unknown reusable result {rid}")
         for path in string_list(binding.get("write_paths"), f"{tid}.write_paths"):
             path_in(root, path)
-    for result in model["results"].values():
-        if result.get("historical"):
-            continue
+    for result in indexed.values():
+        require(ID.fullmatch(result["id"]), "invalid result id")
+        require(not result.get("historical"), "historical results must come from the pinned import")
         text_field(result.get("statement"), f"{result['id']}.statement")
         text_field(result.get("owner"), f"{result['id']}.owner", 150)
         require(result.get("interface") in interfaces, f"{result['id']}: unknown interface")
@@ -518,6 +518,13 @@ def validate(model: dict) -> None:
         require(isinstance(result.get("evidence"), list) and bool(result["evidence"]), "result evidence is required")
         for ref in result["evidence"]:
             evidence_bytes(root, ref)
+
+    # The primary proof must be shared. Each record may have its own later replays.
+    for owner in model["intake"]["results"]:
+        proof = owner["evidence"][0]
+        for entry in owner.get("index_history", []):
+            require(any((e["path"], e["sha256"]) == (proof["path"], proof["sha256"])
+                        for e in entry["evidence"]), f"{entry['id']}: missing shared proof in index history")
     _validate_source_fork_reconciliations(model)
     for app in model["applications"].values():
         aid = app["id"]
@@ -1245,14 +1252,27 @@ def overview(model: dict) -> str:
         lines.append(f"| {goal['id']} | {'DISCHARGED' if state['goals'][goal['id']] else 'OPEN'} |")
     if c.get("synthesis"):
         lines += ["", "For the short working composition and next scientific questions, use [SYNTHESIS.md](SYNTHESIS.md) or `python3 tools/gr_assembly.py puzzle`."]
-    lines += ["", "| Obligation | Group | Missing logical inputs | Accepted application |", "|---|---|---|---|"]
+    pending = [app for app in model["applications"].values() if app["review"]["state"] == "proposed"]
+    if pending:
+        lines += ["", "## Proposals awaiting independent review", ""]
+        for app in pending:
+            target = app["obligation"]
+            location = app["consumer_location"]
+            lines.append(f"- `{target}` · [{app['id']}](../../{location}) · "
+                         f"`python3 tools/gr_assembly.py why {target}`")
+            for binding in app["hypothesis_map"].values():
+                if "assumption" in binding:
+                    lines.append("  - " + binding["assumption"])
+    lines += ["", "## Obligations", "",
+              "| Obligation | Group | Missing logical inputs | Accepted application |", "|---|---|---|---|"]
     for name, ob in model["obligations"].items():
-        missing = [", ".join(d for d in m["requires"] if d not in state["closed"]) or "none; conclusion still needs accepted evidence" for m in ob["methods"]]
-        lines.append(f"| {name} | {ob['group']} | {' OR '.join(missing)} | {state['witnesses'].get(name, 'none')} |")
+        missing = [", ".join(d for d in m["requires"] if d not in state["closed"]) for m in ob["methods"]]
+        inputs = "none" if "" in missing else " OR ".join(missing)
+        lines.append(f"| {name} | {ob['group']} | {inputs} | {state['witnesses'].get(name, 'none')} |")
     negatives = sum(r["outcome"] == "negative" for r in model["results"].values())
-    lines += ["", "## Declared dependency DAG", "", "Incoming inputs of a method are AND; different methods are alternatives.",
-              "The diagram is a proof plan, not evidence that any transition is closed.", "", "```mermaid", diagram(model), "```",
-              "", f"Historical catalogue: {c['legacy_import']['node_count']} preserved IDs; {negatives} indexed scoped negative results including typed input.",
+    lines += ["", "## Declared dependency DAG", "", "Each method needs all of its inputs. Alternative methods can satisfy the same obligation.",
+              "The diagram shows dependencies. The table lists accepted applications.", "", "```mermaid", diagram(model), "```",
+              "", f"The historical catalogue preserves {c['legacy_import']['node_count']} IDs. The combined index contains {negatives} scoped negative results.",
               "Use `search` for their exact scope and owners. No historical result is accepted automatically.", "",
               "## Agent entry", "", "```bash", "python3 tools/gr_assembly.py next", "python3 tools/task_dispatch.py TASK-ID",
               "python3 tools/gr_assembly.py why OBLIGATION", "python3 tools/gr_assembly.py search QUERY", "```", "",
@@ -1332,12 +1352,13 @@ def search(model: dict, query: str) -> list[dict]:
     words = query.casefold().split()
     require(bool(words), "search query cannot be empty")
     found = []
-    for name, aliases in gr_synthesis.result_groups(model["results"]).items():
-        result = model["results"][name]
-        evidence_paths = set().union(*(result_evidence_paths(model["results"][alias]) for alias in aliases))
+    results = gr_synthesis.with_index_history(model["results"])
+    for name, aliases in gr_synthesis.result_groups(results).items():
+        result = results[name]
+        evidence_paths = set().union(*(result_evidence_paths(results[alias]) for alias in aliases))
         fields = []
         for alias in aliases:
-            indexed = model["results"][alias]
+            indexed = results[alias]
             fields += [alias, indexed["statement"], indexed.get("owner", ""),
                        *indexed.get("owners", []), *indexed.get("hypotheses", {}).values()]
         fields += sorted(evidence_paths)
@@ -1349,7 +1370,7 @@ def search(model: dict, query: str) -> list[dict]:
             item["evidence_paths"] = sorted(evidence_paths)
             if len(aliases) > 1:
                 item["also_indexed_as"] = [alias for alias in aliases if alias != name]
-                item["indexed_interfaces"] = sorted({model["results"][alias]["interface"] for alias in aliases})
+                item["indexed_interfaces"] = sorted({results[alias]["interface"] for alias in aliases})
             found.append(item)
     return found[:20]
 

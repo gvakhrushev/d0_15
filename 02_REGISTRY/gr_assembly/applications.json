@@ -1018,7 +1018,46 @@
           "sha256": "0a8e3046511c776fd203ddfc77d4bbe0b84f7a8e4de1de04269980d1e338f2d9"
         }
       ],
-      "reported_state": "The analytic inverse and its common-verifier hypothesis are pinned to prior #334 commit 518ee207d790fdf9c13692a784ba3255625fd001. The checker replay passes; actual physical common-filter selection, complete H+J+R admission, and GR remain open."
+      "reported_state": "The analytic inverse and its common-verifier hypothesis are pinned to prior #334 commit 518ee207d790fdf9c13692a784ba3255625fd001. The checker replay passes; actual physical common-filter selection, complete H+J+R admission, and GR remain open.",
+      "index_history": [
+        {
+          "id": "complete-stage-resolved-book-source-inverse-143484",
+          "owner": "Existing scientific owner #334; checker replayed independently in current task",
+          "statement": "In the declared two-stage original-scene model with one shared unknown path filter, the complete 143484-outcome record self-calibrates both moving depth acceptances and the filter, then reconstructs the full scalar Perron Book action and its source jets modulo 32 endpoint gauges.",
+          "interface": "stage-resolved-book-common-filter-source-v1",
+          "outcome": "positive",
+          "kind": "analytic",
+          "scope_level": "family",
+          "hypotheses": {
+            "two_stage_model": "The 8440 original two-/three-step return words, 17 Golden/Bell outputs per accepted word and four early/late depth-rejection labels follow the exact probability law in the pinned owner.",
+            "shared_filter": "The unknown path-verification filter kappa is the same function at depths 2 and 3; beta2 and beta3 may vary independently and move with fields.",
+            "complete_record": "Every accepted history and each early/late rejection stage is retained; no event is discarded.",
+            "physical_boundary": "The checker and owner do not show that native D0 admits or pays this law, selects a common filter, or identifies it with compulsory full H+J+R."
+          },
+          "evidence": [
+            {
+              "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
+              "path": "02_REGISTRY/research/A4D_COMPLETE_STAGED_143484_BOOK_CLOCK_ABSOLUTE_SOURCE_SELF_CALIBRATION_2026_10_20.md",
+              "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/owner.md",
+              "sha256": "73e4ce4a68649840544cda3d125c1c50d9c782d50cf86f4731a471e242892bef"
+            },
+            {
+              "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
+              "path": "02_REGISTRY/research/sources/d0_native_two_three_clock_2026-10-20/check_complete_143484_stage_clock_cost_selector.mjs",
+              "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/check_complete_143484_stage_clock_cost_selector.mjs",
+              "sha256": "0a8e3046511c776fd203ddfc77d4bbe0b84f7a8e4de1de04269980d1e338f2d9"
+            },
+            {
+              "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
+              "path": "02_REGISTRY/research/sources/d0_native_two_three_clock_2026-10-20/replay_output.txt",
+              "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/replay_output.txt",
+              "sha256": "219efdeda0310cfa63d8e1f36f35fbe661fe61c2c59fbda017c77a90aee0ca4f"
+            }
+          ],
+          "reported_state": "The #334 owner gives the analytic inverse and its hypotheses. The self-contained checker was replayed with Node v24.19.0: all printed controls pass, including full 143484-event normalization, 718-edge reconstruction, all 1287 triangle products and absolute Perron recovery. Its output explicitly records actual_full_G0_HJR_admission=false and GR_closed=false. Result-only; no positive-GR application.",
+          "navigation_alias_of": "original-stage-resolved-book-selector-143484"
+        }
+      ]
     },
     {
       "id": "original-stage-depth-specific-verifier-source-nonidentifiability",
@@ -1047,7 +1086,46 @@
           "sha256": "0a8e3046511c776fd203ddfc77d4bbe0b84f7a8e4de1de04269980d1e338f2d9"
         }
       ],
-      "reported_state": "The source document proves the scaling invariance analytically on the declared positive chart; the companion checker includes a finite hostile control. This pins the exact remaining scalar selector input: the physical verifier must be common across depths or independently calibrated."
+      "reported_state": "The source document proves the scaling invariance analytically on the declared positive chart; the companion checker includes a finite hostile control. This pins the exact remaining scalar selector input: the physical verifier must be common across depths or independently calibrated.",
+      "index_history": [
+        {
+          "id": "depth-specific-filter-book-source-nonidentifiability",
+          "owner": "Existing scientific owner #334; hostile control replayed independently in current task",
+          "statement": "If the two depths have independent unknown filters, K->cK and kappa_n->kappa_n c^-n leave all 143484 accepted and early/late stage probabilities unchanged while shifting the absolute scalar Book action; a complete staged record alone is therefore insufficient without a common-filter or independent calibration premise.",
+          "interface": "stage-resolved-book-depth-filter-countermodel-v1",
+          "outcome": "negative",
+          "kind": "analytic",
+          "scope_level": "family",
+          "hypotheses": {
+            "complete_record": "All 143484 accepted and early/late stage probabilities are observed, including all original based histories and Golden/Bell labels.",
+            "independent_filters": "The allowed model includes separate positive moving verification filters kappa2 and kappa3.",
+            "rescaling": "A common positive edge-weight scaling c is compensated by kappa_n->kappa_n c^-n while beta_n is unchanged.",
+            "physical_boundary": "This counterfamily diagnoses what must be selected or calibrated in the mathematical program; it is not a no-go for native D0."
+          },
+          "evidence": [
+            {
+              "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
+              "path": "02_REGISTRY/research/A4D_COMPLETE_STAGED_143484_BOOK_CLOCK_ABSOLUTE_SOURCE_SELF_CALIBRATION_2026_10_20.md",
+              "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/owner.md",
+              "sha256": "73e4ce4a68649840544cda3d125c1c50d9c782d50cf86f4731a471e242892bef"
+            },
+            {
+              "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
+              "path": "02_REGISTRY/research/sources/d0_native_two_three_clock_2026-10-20/check_complete_143484_stage_clock_cost_selector.mjs",
+              "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/check_complete_143484_stage_clock_cost_selector.mjs",
+              "sha256": "0a8e3046511c776fd203ddfc77d4bbe0b84f7a8e4de1de04269980d1e338f2d9"
+            },
+            {
+              "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
+              "path": "02_REGISTRY/research/sources/d0_native_two_three_clock_2026-10-20/replay_output.txt",
+              "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/replay_output.txt",
+              "sha256": "219efdeda0310cfa63d8e1f36f35fbe661fe61c2c59fbda017c77a90aee0ca4f"
+            }
+          ],
+          "reported_state": "The exact scaling symmetry is derived in the #334 owner; the pinned checker reproduces the hidden-source control with all stage-labelled outcomes retained. This is a scoped failure of unconditional scalar Book identifiability, not a physical D0 or GR no-go.",
+          "navigation_alias_of": "original-stage-depth-specific-verifier-source-nonidentifiability"
+        }
+      ]
     },
     {
       "id": "original-staged-234-book-lorentz-source-4525440",
@@ -1592,80 +1670,6 @@
       "reported_state": "Replayed in the current task from #380 head 3ffff0fb76aa86132139c647c883baf240afe3a1 and the quartic vector at the #334/#380 common base. Exact rational checks confirm stored-vector support and literal sigma4/chi4 mismatch. The output is pinned in replay_outputs.txt. Result-only; no gauge-aware finite range, physical admission or GR closure is inferred."
     },
     {
-      "id": "complete-stage-resolved-book-source-inverse-143484",
-      "owner": "Existing scientific owner #334; checker replayed independently in current task",
-      "statement": "In the declared two-stage original-scene model with one shared unknown path filter, the complete 143484-outcome record self-calibrates both moving depth acceptances and the filter, then reconstructs the full scalar Perron Book action and its source jets modulo 32 endpoint gauges.",
-      "interface": "stage-resolved-book-common-filter-source-v1",
-      "outcome": "positive",
-      "kind": "analytic",
-      "scope_level": "family",
-      "hypotheses": {
-        "two_stage_model": "The 8440 original two-/three-step return words, 17 Golden/Bell outputs per accepted word and four early/late depth-rejection labels follow the exact probability law in the pinned owner.",
-        "shared_filter": "The unknown path-verification filter kappa is the same function at depths 2 and 3; beta2 and beta3 may vary independently and move with fields.",
-        "complete_record": "Every accepted history and each early/late rejection stage is retained; no event is discarded.",
-        "physical_boundary": "The checker and owner do not show that native D0 admits or pays this law, selects a common filter, or identifies it with compulsory full H+J+R."
-      },
-      "evidence": [
-        {
-          "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
-          "path": "02_REGISTRY/research/A4D_COMPLETE_STAGED_143484_BOOK_CLOCK_ABSOLUTE_SOURCE_SELF_CALIBRATION_2026_10_20.md",
-          "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/owner.md",
-          "sha256": "73e4ce4a68649840544cda3d125c1c50d9c782d50cf86f4731a471e242892bef"
-        },
-        {
-          "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
-          "path": "02_REGISTRY/research/sources/d0_native_two_three_clock_2026-10-20/check_complete_143484_stage_clock_cost_selector.mjs",
-          "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/check_complete_143484_stage_clock_cost_selector.mjs",
-          "sha256": "0a8e3046511c776fd203ddfc77d4bbe0b84f7a8e4de1de04269980d1e338f2d9"
-        },
-        {
-          "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
-          "path": "02_REGISTRY/research/sources/d0_native_two_three_clock_2026-10-20/replay_output.txt",
-          "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/replay_output.txt",
-          "sha256": "219efdeda0310cfa63d8e1f36f35fbe661fe61c2c59fbda017c77a90aee0ca4f"
-        }
-      ],
-      "reported_state": "The #334 owner gives the analytic inverse and its hypotheses. The self-contained checker was replayed with Node v24.19.0: all printed controls pass, including full 143484-event normalization, 718-edge reconstruction, all 1287 triangle products and absolute Perron recovery. Its output explicitly records actual_full_G0_HJR_admission=false and GR_closed=false. Result-only; no positive-GR application.",
-      "navigation_alias_of": "original-stage-resolved-book-selector-143484"
-    },
-    {
-      "id": "depth-specific-filter-book-source-nonidentifiability",
-      "owner": "Existing scientific owner #334; hostile control replayed independently in current task",
-      "statement": "If the two depths have independent unknown filters, K->cK and kappa_n->kappa_n c^-n leave all 143484 accepted and early/late stage probabilities unchanged while shifting the absolute scalar Book action; a complete staged record alone is therefore insufficient without a common-filter or independent calibration premise.",
-      "interface": "stage-resolved-book-depth-filter-countermodel-v1",
-      "outcome": "negative",
-      "kind": "analytic",
-      "scope_level": "family",
-      "hypotheses": {
-        "complete_record": "All 143484 accepted and early/late stage probabilities are observed, including all original based histories and Golden/Bell labels.",
-        "independent_filters": "The allowed model includes separate positive moving verification filters kappa2 and kappa3.",
-        "rescaling": "A common positive edge-weight scaling c is compensated by kappa_n->kappa_n c^-n while beta_n is unchanged.",
-        "physical_boundary": "This counterfamily diagnoses what must be selected or calibrated in the mathematical program; it is not a no-go for native D0."
-      },
-      "evidence": [
-        {
-          "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
-          "path": "02_REGISTRY/research/A4D_COMPLETE_STAGED_143484_BOOK_CLOCK_ABSOLUTE_SOURCE_SELF_CALIBRATION_2026_10_20.md",
-          "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/owner.md",
-          "sha256": "73e4ce4a68649840544cda3d125c1c50d9c782d50cf86f4731a471e242892bef"
-        },
-        {
-          "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
-          "path": "02_REGISTRY/research/sources/d0_native_two_three_clock_2026-10-20/check_complete_143484_stage_clock_cost_selector.mjs",
-          "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/check_complete_143484_stage_clock_cost_selector.mjs",
-          "sha256": "0a8e3046511c776fd203ddfc77d4bbe0b84f7a8e4de1de04269980d1e338f2d9"
-        },
-        {
-          "ref": "0e1849bd7bf6a87e9731801206fd5ccd1041bb63",
-          "path": "02_REGISTRY/research/sources/d0_native_two_three_clock_2026-10-20/replay_output.txt",
-          "snapshot": "02_REGISTRY/gr_assembly/sources/d0_native_two_three_clock_2026-10-20/replay_output.txt",
-          "sha256": "219efdeda0310cfa63d8e1f36f35fbe661fe61c2c59fbda017c77a90aee0ca4f"
-        }
-      ],
-      "reported_state": "The exact scaling symmetry is derived in the #334 owner; the pinned checker reproduces the hidden-source control with all stage-labelled outcomes retained. This is a scoped failure of unconditional scalar Book identifiability, not a physical D0 or GR no-go.",
-      "navigation_alias_of": "original-stage-depth-specific-verifier-source-nonidentifiability"
-    },
-    {
       "id": "double-null-degree5-selected-rref-ward-obstruction",
       "owner": "exact fifth-order Ward replay of the registered selected branch in #379",
       "statement": "For the selected H=a*x, J=b*y, h=1 RREF representative satisfying the 13 registered lower-order amplitude checks, the exact fifth-order coframe-gradient Ward source is nonzero in [a^3*b^2] and [a^2*b^3]; therefore no fifth-amplitude correction extends this representative.",
@@ -2079,6 +2083,65 @@
         }
       ],
       "reported_state": "Lean generic family theorem with explicit representation/regime scope; physical realization remains a separate obligation."
+    },
+    {
+      "id": "two-verdicts-same-clock-price",
+      "owner": "D0 #334, author of the two-verdict argument at a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd",
+      "statement": "В локальной κ-задаче §7.7а–ж у двух держателей есть прежний проверенный ответ и один бит для его сохранения после потери. Предложено вывести поправку (Ск18), число совместных выдач K* (Ск26) и абсолютную оплату (Ск31) на одних часах. В (Ск34–35) полная цена §03.25 отличается от постоянной на −Γ_h Ŵ_h, где Γ_h>0. Необходимая для применения физическая допустимость проверяется отдельно. После 32 внутренних уравнений заявлен переход к 42 строкам с двумя скалярными полями в регулярном пределе. Здесь предлагается только шаг к полному закону цены.",
+      "interface": "native-programme-v1",
+      "outcome": "positive",
+      "kind": "analytic",
+      "scope_level": "family",
+      "hypotheses": {
+        "record": "Книги 00–01. На одном проверенном носителе разные ответы на допустимое будущее сравнение требуют различимой записи. Допуск конкретной пробы во время передачи проверяется отдельно.",
+        "admission": "§7.7а–в. До срока доступны нынешняя пара, вопрос и одна полярность. Один общий контакт на стыке. Все исходные имена, сроки и отказы доступны при поздней сверке. Нет дополнительного канала или внешнего задания ответа.",
+        "work": "§7.7г. Цилиндры A и B принадлежат одной выдаче. Код различает все адреса на каждом стыке. Обязательное продолжение A и общая мера после передачи проверяют абсолютный вес. Нужны оба неравенства (Ск28).",
+        "law": "Книга 03, §§03.3.0–03.3.2 и 03.25. Используется исходная стационарность H+J. Она не выводится из M1. Оптимальность ProspectiveExecution не используется.",
+        "full_price": "§7.7д–ж. Общие часы с растущей записью, включая обратную выдачу и все внутренние столбцы. При сравнении старые адреса и сроки сохраняются. Величины q, D₂, T, l и усиление определяются до выбора решения."
+      },
+      "evidence": [
+        {
+          "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+          "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+          "sha256": "ab42e163c51bf904766c1cac8aa6ab13d2f36a54e9cb51ed8db46a42532a34f9"
+        },
+        {
+          "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+          "path": "02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md",
+          "sha256": "282a24a3afe8941da2e2237265b4e2da0662622e60964931225f6ece355e66e1"
+        },
+        {
+          "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+          "path": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean",
+          "sha256": "66258720f4fa95a29d03385bc21860b9e0b43b15fa8982ff2ca57cd9b07625c1"
+        },
+        {
+          "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+          "path": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py",
+          "sha256": "0c2420394adfbb2503c5ef66b2d5d796d08bc83624493b555b5cf7fdf33d3f23"
+        },
+        {
+          "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+          "path": "01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md",
+          "sha256": "50433f70630758f90c53d56e14dc0983020420ecb7db208afa87e2a65a9447a2"
+        },
+        {
+          "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+          "path": "01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md",
+          "sha256": "4ff3bb9c181054bb9b413120b13104ad22a19951acd1825e566f937fe949f229"
+        },
+        {
+          "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+          "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+          "sha256": "43615ee9eaf3a9a2bbcdb789c7e9a963a313a51b43fd56d3afd1aef3041d918d"
+        },
+        {
+          "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+          "path": "02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md",
+          "sha256": "57b56fdcf04498c9fa4940e3e5a846576b47bad4309badc0537ea780a79db469"
+        }
+      ],
+      "reported_state": "Предложение #334 на независимую проверку. Применение к constitutive открыто. Отдельного принятия геометрии, κ-предела, полного внешнего сектора материи или RAW-216 нет. GR_closed=false."
     }
   ],
   "applications": [
@@ -2220,6 +2283,45 @@
           "path": "02_REGISTRY/gr_assembly/reviews/lean-operational-transfer-to-theory-transfer.md",
           "sha256": "2b5ee6947b223eda12fbaa1ebd10328ce68429ea4b055e5a4ca9346ff97ca250"
         }
+      }
+    },
+    {
+      "id": "two-verdicts-to-constitutive",
+      "result": "two-verdicts-same-clock-price",
+      "obligation": "constitutive",
+      "method": "direct",
+      "consumer_location": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения",
+      "hypothesis_map": {
+        "record": {
+          "obligation": "verification_core"
+        },
+        "admission": {
+          "assumption": "Требуется независимо обосновать физический допуск и необходимость ранних вопросов и сроков §7.7а–в на одной записи D0. Проверить, может ли иная допустимая работа при тех же правах изменить K* или абсолютную оплату."
+        },
+        "work": {
+          "evidence": {
+            "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "ab42e163c51bf904766c1cac8aa6ab13d2f36a54e9cb51ed8db46a42532a34f9"
+          }
+        },
+        "law": {
+          "evidence": {
+            "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+            "path": "01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md",
+            "sha256": "43615ee9eaf3a9a2bbcdb789c7e9a963a313a51b43fd56d3afd1aef3041d918d"
+          }
+        },
+        "full_price": {
+          "evidence": {
+            "ref": "07f0b842e24f2b754d998f64ef781c137f7948de",
+            "path": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+            "sha256": "ab42e163c51bf904766c1cac8aa6ab13d2f36a54e9cb51ed8db46a42532a34f9"
+          }
+        }
+      },
+      "review": {
+        "state": "proposed"
       }
     }
   ],
