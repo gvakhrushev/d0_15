@@ -2447,7 +2447,14 @@
         }
       },
       "review": {
-        "state": "proposed"
+        "state": "accepted",
+        "by": "Независимый ИИ-рецензент Codex, общий аккаунт с автором",
+        "digest": "65e8ad387aa2029853a5bb3c87fd009408d2c1cc08d401c68570dea927abb7e4",
+        "decision": {
+          "ref": "83d2a95c2f4b7c01b0b9ad58c3922281192a2d75",
+          "path": "02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md",
+          "sha256": "6960ee08834f6835e60799f098ee8ed08ba05ac64ad195312c0c8361bdfa7620"
+        }
       }
     }
   ],

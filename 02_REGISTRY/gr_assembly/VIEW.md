@@ -12,14 +12,10 @@ Scientific acceptance and live execution are separate. Historical research does 
 | RAW-216 | OPEN |
 | D0-CLOSURE | OPEN |
 
-**Accepted GR obligations · 3/16 (18.75%).** Each mandatory obligation counts once after independent acceptance. [Method and PR rule](README.md#gr-progress).
+**Accepted GR obligations · 4/16 (25.00%).** Each mandatory obligation counts once after independent acceptance. [Method and PR rule](README.md#gr-progress).
 Use `python3 -B tools/gr_assembly.py progress` for the pinned decisions.
 
 For the short working composition and next scientific questions, use [SYNTHESIS.md](SYNTHESIS.md) or `python3 tools/gr_assembly.py puzzle`.
-
-## Proposals awaiting independent review
-
-- `constitutive` · [two-verdicts-to-constitutive](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) · `python3 tools/gr_assembly.py why constitutive`
 
 ## Obligations
 
@@ -27,11 +23,11 @@ For the short working composition and next scientific questions, use [SYNTHESIS.
 |---|---|---|---|
 | verification_core | foundation | none | lean-verification-core-to-foundation |
 | theory_transfer | foundation | none | lean-operational-transfer-to-theory-transfer |
-| constitutive | native | none | none |
-| native_sector | native | constitutive | none |
+| constitutive | native | none | two-verdicts-to-constitutive |
+| native_sector | native | none | none |
 | probe_law | geometry | none | endpoint-probe-to-geometric-law |
 | contrast_refinement_transfer | native | native_sector | none |
-| matter_source_ward | native | native_sector, constitutive | none |
+| matter_source_ward | native | native_sector | none |
 | on_shell_stationarity | native | contrast_refinement_transfer, matter_source_ward | none |
 | gauge_range | refinement | native_sector, matter_source_ward | none |
 | joint_nonlinear_solve | refinement | gauge_range | none |
