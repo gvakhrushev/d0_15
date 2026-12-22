@@ -3,33 +3,15 @@ import Mathlib.Tactic
 import D0.Matter.HyperchargeBLDirectionBridge
 
 /-!
-# D0.Algebra.AlbertJordan
+# The charge of a Majorana pair
 
-Jordan algebraic structure of the Albert algebra $J_3(\mathbb{O})$ and dynamic elimination
-of the $B - L$ generator via Majorana coupling.
+Book 04 §04.8 fixes the Y, B−L branch of the six-field locus. On this
+branch an uncompensated neutral pair removes B−L. A scalar can carry the
+opposite charge. The theorem `normalized_neutral_iff` starts from the
+whole locus and makes the normalization and label order explicit.
 
-In `D0.Matter.HyperchargeAnomalyVariety` (NO-GO) and `D0.Matter.HyperchargeBLDirectionBridge`,
-it is shown that the anomaly cancellation conditions leave a 2-dimensional solution variety
-$$\operatorname{span}\{Y_{\mathrm{SM}}, B - L\}$$
-and that setting $Y_{\nu^c} = 0$ removes the $B - L$ direction, but previously did so as an
-external bridge assumption (`Ξ_Y`).
-
-Following the Jordan-algebraic framework of Boyle, Farnsworth (arXiv:1910.11888) and Dubois-Violette, Todorov:
-1. The exceptional Jordan algebra (Albert algebra) $J_3(\mathbb{O})$ consists of $3 \times 3$
-   hermitian matrices over octonions $\mathbb{O}$.
-2. Its automorphism group is the exceptional Lie group $F_4$, whose complexification embeds into $E_6$.
-3. The Pati-Salam subgroup $SU(4) \times SU(2)_L \times SU(2)_R$ and $Spin(10)$ embed into the automorphism structure.
-4. The right-handed neutrino $\nu^c$ transforms as a singlet under the SM gauge group, but carries $B - L = 1$.
-5. A gauge-invariant Majorana mass term $\overline{(\nu^c)^c} \nu^c$ carries charge $2 \times q(\nu^c)$.
-   For the vacuum expectation value of the singlet scalar to preserve gauge invariance, the gauged charge
-   of the transition must vanish: $2 \cdot q(\nu^c) = 0 \implies q(\nu^c) = 0$.
-6. This dynamically eliminates $B - L$ from the gaugeable directions: the only unbroken gauge generator
-   is the Standard Model hypercharge $Y_{\mathrm{SM}}$.
-
-This module formalizes:
-- The Jordan algebraic dimension and symmetry structure ($F_4$ aut, $J_3(\mathbb{O})$ dimension 27).
-- The gauge charge conservation of the Majorana singlet bilinear.
-- The algebraic forcing theorem showing that non-zero Majorana coupling strictly eliminates $B - L$.
+The dimensions below are reference values. There is no group embedding,
+octonion calculation or dynamical derivation of a Majorana mass here.
 -/
 
 namespace D0.Algebra.AlbertJordan
@@ -110,13 +92,8 @@ theorem majorana_singlet_forces_sm_hypercharge (a b : ℚ)
   funext i
   simp [combo]
 
-/-- **D0-ALBERT-JORDAN-BL-ELIMINATION-001 (Conditional Formalism).**
-The Albert-Jordan / Majorana structure provides a conditional charge algebra
-that selects the Standard Model hypercharge ray from the anomaly variety
-when the scalar compensator charge is constrained to zero:
-1. $Y$ is anomaly-free and preserves Majorana neutrality;
-2. $B - L$ violates uncompensated Majorana neutrality;
-3. Neutrality of the uncompensated Majorana mass operator strictly forces $b = 0$. -/
+/-- D0-ALBERT-JORDAN-BL-ELIMINATION-001 on the specified Y, B−L branch.
+The condition also admits the zero charge. -/
 theorem albert_jordan_bl_elimination :
     MajoranaGaugeInvariant Yhc ∧
     ¬ MajoranaGaugeInvariant bMinusL ∧
@@ -137,5 +114,26 @@ theorem majorana_bl_scalar_compensation_nogo_owner :
     (∃ b qφ : ℚ, b ≠ 0 ∧ MajoranaWithScalarInvariant b qφ) ∧
     (∀ b : ℚ, ∃ qφ : ℚ, MajoranaWithScalarInvariant b qφ) :=
   ⟨majorana_with_scalar_does_not_force_b_zero, compensator_exists⟩
+
+open D0.Matter.HyperchargeAnomalyVariety
+
+/-- Solve on the entire six-field locus. Positron normalization removes
+the zero-doublet branch once the neutral bilinear has fixed the last
+coordinate. Only the singlet order remains to be specified. -/
+theorem normalized_neutral_iff (X : Fin 6 → ℚ) :
+    AnomalyFree X ∧ MajoranaGaugeInvariant X ∧ X 4 = 1 ∧ X 1 < X 2 ↔ X = Yhc := by
+  constructor
+  · rintro ⟨h, hn, he, hu⟩
+    obtain ⟨a,t,s,rfl,hc⟩ := (six_field_classification X).mp h
+    norm_num [MajoranaGaugeInvariant, majoranaBilinearCharge, sixCharges] at hn he hu
+    have ha : a = 1/6 := by linarith
+    have hs : s = 1/2 := by linarith
+    have ht : t = -(1/2) := by rcases hc with h0|h0|h0 <;> linarith
+    subst a s t
+    funext i
+    fin_cases i <;> norm_num [sixCharges, Yhc, Y]
+  · rintro rfl
+    refine ⟨Y_anomaly_free, ?_, ?_, ?_⟩ <;>
+      norm_num [MajoranaGaugeInvariant, majoranaBilinearCharge, Yhc, Y]
 
 end D0.Algebra.AlbertJordan

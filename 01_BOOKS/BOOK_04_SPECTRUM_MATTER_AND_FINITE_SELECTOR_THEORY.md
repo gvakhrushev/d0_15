@@ -512,11 +512,11 @@ For the transfer matrix of §04.0 the signed trace is $(-1)^n L_n$ [^b04-88]. In
 
 <a name="majorana-albert-charge"></a>
 
-**[THE 04.8.JORDAN.BL] Albert Jordan algebra and Majorana $B - L$ elimination (`D0-ALBERT-JORDAN-BL-ELIMINATION-001`).**
-In `D0.Algebra.AlbertJordan`, neutrality of the uncompensated Majorana bilinear restricts the 2-dimensional anomaly variety $\operatorname{span}\{Y, B - L\}$ to the Standard Model hypercharge ray $\operatorname{span}\{Y\}$:
-1. The exceptional Jordan algebra $J_3(\mathbb{O})$ (dimension 27) and the $F_4 / E_6$ symmetry labels describe the Albert-algebra interpretation. In the Lean charge model, the right-handed neutrino Majorana mass term $\overline{(\nu^c)^c} \nu^c$ carries gauge charge $2b$ under general generator $aY + b(B - L)$.
-2. Gauge invariance of the uncompensated bilinear gives $2b = 0 \implies b = 0$.
-3. In that charge model, the elimination of $B - L$ gives $Y_{\nu^c} = 0$.
+**04.8.JORDAN.BL. Which charge does a Majorana pair remove?** (`D0-ALBERT-JORDAN-BL-ELIMINATION-001`)
+
+In `D0.Algebra.AlbertJordan` the pair has charge $2X_{\nu^c}$. On the branch $X=uY+b(B-L)$ this equals $2b$. Neutrality of the pair forces $b=0$. This branch is one of [three solution planes](#five-fields-and-six-fields-give-different-problems).
+
+To start on the full locus, use `normalized_neutral_iff`. Among anomaly-free rows the conditions $2X_{\nu^c}=0$, $X_{e^c}=1$ and $X_{u^c}<X_{d^c}$ together are equivalent to $X=Y$. The first two fix $a=1/6$ and $s=1/2$ in §04.11. The order fixes $t=-1/2$. All three conditions are inputs.
 
 The charged-scalar control `D0-MAJORANA-BL-SCALAR-COMPENSATION-NOGO-001` permits `2b + qφ = 0` through `qφ = -2b`. The charge theorem takes uncompensated neutrality as a premise. The [frozen-scene calculation in §04.11](#majorana-frozen-scene) tests whether the fixed carrier supplies that premise.
 
@@ -669,12 +669,12 @@ The three zone lines do not come with an assignment to the two window classes or
 
 $$Y=(1/6,-2/3,1/3,-1/2,1,0),\qquad m=(6,3,3,2,1,1).$$
 
+**Global group.** For the fixed triplet, antitriplet and doublet assignments take central phases $(c,w,z)$ with $c^3=w^2=1$ and abelian weights $6Y$. The phases on the six fields are $(cwz,c^{-1}z^{-4},c^{-1}z^2,wz^{-3},z^6,1)$. They are all trivial exactly when $(c,w)=(z^2,z^3)$ and $z^6=1$ (`D0.Gauge.AlbertSMProjection.central_kernel_iff`). Even $(1,-1,-1)$ acts trivially. The comparison $12<52$ supplies no embedding into $F_4$. A proposed action on the 27 Albert coordinates must specify its own kernel.
+
 For a proposed row $X$, the three linear tests and the cubic test are
 
 $$
-AX=0,\qquad
-A=\begin{pmatrix}6&3&3&2&1&1\\3&0&0&1&0&0\\2&1&1&0&0&0\end{pmatrix},
-\qquad C(X)=\sum_i m_i X_i^3=0.
+AX=0,\qquad A=\begin{pmatrix}6&3&3&2&1&1\\3&0&0&1&0&0\\2&1&1&0&0&0\end{pmatrix},\qquad C(X)=\sum_i m_i X_i^3=0.
 $$
 
 Direct substitution verifies $Y$ (`D0-GAUGE-MATTER-002`, `D0.Gauge.AnomalySums`, `D0-SM-ANOMALY-CANCELLATION-OWNER-001`, `D0.Matter.sm_anomaly_cancellation_owner`, `vp_sm_anomaly_cancellation_owner.py`). The frozen-ledger theorems require this assignment to remain fixed through an EFT comparison. They leave its origin from lower-level matter operators and the physical running of couplings open.
@@ -685,7 +685,7 @@ Direct substitution verifies $Y$ (`D0-GAUGE-MATTER-002`, `D0.Gauge.AnomalySums`,
 
 $$C=-18a(t-3a)(t+3a).$$
 
-Exclude $a=0$, set $6a=1$ and assign the up label by $t=-3a$. The opposite sign exchanges the two quark singlets. See `D0-SM-HYPERCHARGE-ROW-OWNER-001`, `D0.Matter.SMHyperchargeRowOwner` and `vp_sm_hypercharge_row_owner.py`.
+Setting $6a=1$ excludes the degenerate branch. The convention $Y_{u^c}<Y_{d^c}$ selects $t=-3a$. The opposite sign exchanges the two quark singlets. See `D0-SM-HYPERCHARGE-ROW-OWNER-001`, `D0.Matter.SMHyperchargeRowOwner` and `vp_sm_hypercharge_row_owner.py`.
 
 **Six fields.** The minor on columns $0,1,4$ has determinant 3. Solve the linear equations with $a=X_0$, $t=X_1+a$, $s=X_4-3a$. Substitution gives
 
@@ -701,9 +701,9 @@ All rational solutions lie on the three planes $a=0$, $s=t$ or $s=-t$, and every
 
 On $K(9,11,13)$ a spanning tree gives incidence rank 32 and cycle rank $359-32=327$. `D0.Matter.HyperchargeFlowLattice` checks the counts. The [incidence certificate](../04_CERTIFICATES/vp_hypercharge_graph_flow_owner.py) exhibits a unit minor and two maps of the same triangle current to $Y$ and $B-L$ (`D0-HYPERCHARGE-FLOW-LATTICE-001`). Selecting the physical map remains open (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`).
 
-The [zone test](../04_CERTIFICATES/vp_hypercharge_flow_weyl_nogo.py) excludes several direct identifications.
+The [zone test](../04_CERTIFICATES/vp_hypercharge_flow_weyl_nogo.py) and [current calculation](../03_FORMALIZATION/D0/Matter/HyperchargeGraphFlowOwner.lean) distinguish a general flow from one fixed by all within-zone permutations.
 
-- The active three-space cannot contain four independent Cartan directions. A single invariant scalar on vertices can take at most three values, while $Y$ has six.
+- Vertices and symmetric edges each give at most three invariant scalar values. Directed edges give at most six. Under sign reversal five distinct nonzero charges would require ten values, since none is the negative of another. Thus no odd scalar readout works on an invariant signed current (`D0-EQUIVARIANT-HYPERCHARGE-CARRIER-001`). Conservation leaves precisely the cyclic edge weights $(13t,9t,11t)$ in zone order $9\to11\to13\to9$. The active three-space also lacks room for four independent Cartan directions.
 - Distinct zone sizes make the induced action of graph automorphisms on the zone lines trivial. For equal sizes $11,11,11$ all six zone permutations act and the quotient has spectrum $22,-11,-11$.
 - On orthonormal zone indicators the symmetric adjacency has entries $\sqrt{n_i n_j}$ off the diagonal. Its orthogonal eigenlines do not give a pair of simple $A_2$ roots at $120^\circ$. The irreducible cubic $x^3-359x-2574$ has nonsquare discriminant $6\,185\,264$. Its Galois action on roots supplies no graph symmetry exchanging distinct eigenspaces while commuting with adjacency.
 
@@ -887,11 +887,11 @@ The identity $P(2)-P(u)=(u-2)^2/12$ puts the maximum at two. The increments $1/4
 
 ### 04.16.7 Yukawa overlap and scalar-sector boundary
 
-**Overlap.** The [three-shell matrix](../03_FORMALIZATION/D0/Matter/YukawaShellOverlapMatrix.lean) of `D0-YUKAWA-SHELL-OVERLAP-MATRIX-001` is
+**Overlap.** The [three-shell matrix](../03_FORMALIZATION/D0/Matter/YukawaShellOverlapMatrix.lean) of `D0-YUKAWA-SHELL-OVERLAP-MATRIX-001` is $M=\left(\begin{smallmatrix}0&1&0\\1&0&1\\0&1&0\end{smallmatrix}\right)$. `D0.Matter.yukawa_shell_overlap_scaffold` checks symmetry and a nonzero adjacent entry. Equal outer rows and a leading minor of $-1$ give **rank two** (`D0.Matter.yukawa_shell_rank`).
 
-$$M=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}.$$
+The diagonal trace form $\sum_i a_i b_i c_i$ is symmetric and nondegenerate on real triples (`D0-ALBERT-TRILINEAR-INVARIANT-001`). With diagonal frame projectors $E_i$, the [real matrix calculation](../03_FORMALIZATION/D0/Matter/AlbertYukawaIntertwiner.lean) gives $\operatorname{Tr}(E_i M E_j)=0$ and $\operatorname{Tr}(E_i M E_j M)=M_{ij} M_{ji}=M_{ij}$ (`D0-ALBERT-TO-YUKAWA-INTERTWINER-001`). The last equality uses symmetric binary entries. In general this product loses the sign of a real symmetric coupling.
 
-`D0.Matter.yukawa_shell_overlap_scaffold` verifies symmetry and a nonzero adjacent entry. Its first and third rows agree and its leading two-by-two minor is $-1$. The dimension is three and the **matrix rank is two** (`D0.Matter.yukawa_shell_rank`). The polynomial $x(x^2-2)$ gives eigenvalues $0,\pm\sqrt2$ (`vp_yukawa_shell_overlap_matrix.py`). Acting on a separate shell factor ensures commutation with the scalar projector. The singular values of this matrix alone cannot give three distinct positive masses (`D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001`).
+The polynomial $x(x^2-2)$ gives eigenvalues $0,\pm\sqrt2$ (`vp_yukawa_shell_overlap_matrix.py`). Acting on a separate shell factor ensures commutation with the scalar projector. The singular values alone cannot give three distinct positive masses (`D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001`).
 
 **Stationarity.** For real $1-zf(\theta)>0$ and fixed $z\ne0$,
 
