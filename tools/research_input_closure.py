@@ -2,13 +2,15 @@
 """Read-only changed-input closure for research certificates.
 
 Selection is not execution. A skipped scientific step is not a replay.
-The existing runner is not modified; certificate_paths is the one-line hook
-a later owner can call. Historical receipt paths are never opened for write.
+The runner uses certificate_paths to select consumers. Historical receipts
+are never opened for writing.
 """
 from __future__ import annotations
 
 import argparse
 import ast
+from contextlib import contextmanager
+from functools import lru_cache
 import hashlib
 import json
 import os
@@ -31,7 +33,7 @@ LIST_KINDS = {
     "PINNED_PATHS": "pin",
 }
 PIN_MAPS = {"PINNED_SHA256", "INPUT_SHA256", "PINNED_COMMITS"}
-PATH_SUFFIXES = (".py", ".json", ".md", ".txt", ".csv")
+PATH_SUFFIXES = (".py", ".json", ".md", ".txt", ".csv", ".lean")
 SHA256_RE = re.compile(r"[0-9a-fA-F]{64}\Z")
 COMMIT_RE = re.compile(r"[0-9a-fA-F]{40}\Z")
 REQUIREMENT_NAME = re.compile(r"^[A-Za-z0-9_.-]+")
@@ -70,6 +72,38 @@ def blob(repo: Path, commit: str, path: str) -> bytes | None:
     if not path or path.startswith("/") or ".." in PurePosixPath(path).parts:
         return None
     return git_optional(repo, "show", f"{commit}:{path}")
+
+
+@contextmanager
+def snapshot_reader(repo: Path):
+    """Use one read-only Git process per selection. Cache only immutable revision/path pairs."""
+    with subprocess.Popen(["git", "-C", str(repo), "cat-file", "--batch"],
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as reader:
+        @lru_cache(None)
+        def load(revision, path):
+            if not path or "\0" in path or path.startswith("/") or ".." in PurePosixPath(path).parts:
+                return None
+            if not COMMIT_RE.fullmatch(revision) or "\n" in path or "\r" in path:
+                return blob(repo, revision, path)
+            request = os.fsencode(f"{revision}:{path}")
+            reader.stdin.write(request + b"\n")
+            reader.stdin.flush()
+            header = reader.stdout.readline()
+            if header == request + b" missing\n":
+                return None
+            fields = header.split()
+            if len(fields) != 3 or not fields[2].isdigit():
+                raise ValueError(f"Unexpected Git response for {revision}:{path}")
+            size = int(fields[2])
+            value = reader.stdout.read(size)
+            if len(value) != size or reader.stdout.read(1) != b"\n":
+                raise ValueError(f"Incomplete Git object for {revision}:{path}")
+            return value if fields[1] == b"blob" else None
+
+        try:
+            yield load
+        finally:
+            load.cache_clear()
 
 
 def sha256_hex(data: bytes) -> str:
@@ -207,10 +241,8 @@ def eval_expr(node: ast.AST, consts: dict, file_path: str):
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
         left = eval_expr(node.left, consts, file_path)
         right = eval_expr(node.right, consts, file_path)
-        # compile("owner.py" + ":label") names the same pinned file.
-        if (left and right and left[0] in {"path", "string"} and right[0] == "string"
-                and (right[1].startswith(":") or not looks_like_path(right[1]))):
-            return left
+        if left and right and left[0] == right[0] == "string":
+            return ("string", left[1] + right[1])
         return None
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
         left = eval_expr(node.left, consts, file_path)
@@ -759,8 +791,13 @@ def record_loaded(value, mode: str, file_path: str, tree: set[str], external: se
         else:
             unknowns.append({"reason": "dynamic-import", "detail": value[1], "candidates": candidates})
         return
-    if mode == "filename" and value and value[0] == "string" and not looks_like_path(value[1]):
-        return
+    if mode == "filename" and value and value[0] == "string":
+        # A compile diagnostic label may follow the real path. A file read
+        # containing the same colon still refers to the literal filename.
+        path, _, _ = value[1].partition(":")
+        if not looks_like_path(path):
+            return
+        value = ("string", path)
     # A constant cwd/temp basename is not a tracked repository input.
     if (value is not None and value[0] in {"path", "string"} and "/" not in value[1]
             and value[1] not in tree and path_from_value(value, file_path, tree, False) is None):
@@ -802,6 +839,7 @@ def extract(source: str, file_path: str, tree: set[str], external: set[str]) -> 
             if items is None:
                 unknowns.append({"reason": "unresolved-pin", "detail": target, "candidates": []})
             else:
+                roots = loop_directories(module, target, consts, file_path)
                 for key, item_value in items:
                     sha, commit = pin_fields(item_value)
                     # A slash-free filename is joined with the directory used by
@@ -810,6 +848,13 @@ def extract(source: str, file_path: str, tree: set[str], external: set[str]) -> 
                         basenames.append((key[1], sha, commit))
                         continue
                     path = path_from_value(key, file_path, tree, allow_missing=True)
+                    if path and key[0] == "string" and "/" in path:
+                        # INPUTS may use keys such as src/a.py under SOURCE / key.
+                        if len(roots) == 1:
+                            path = join_path(next(iter(roots)), path)
+                        elif len(roots) > 1:
+                            unknowns.append({"reason": "unresolved-pin", "detail": target,
+                                             "candidates": sorted(roots)})
                     if path:
                         kind = "pin" if target not in LIST_KINDS else LIST_KINDS[target]
                         add_record(records, unknowns, path, kind, sha, commit)
@@ -1061,7 +1106,7 @@ def certificate_paths_at(tree: set[str]) -> list[str]:
     return sorted(path for path in tree if path.startswith(prefix) and path.endswith(".py"))
 
 
-def build_index(repo: Path, commit: str) -> dict:
+def build_index(repo: Path, commit: str, load_blob=None) -> dict:
     """Read blobs at commit. Does not touch the worktree or any receipt."""
     commit = resolve_commit(repo, commit)
     tree = tree_paths(repo, commit)
@@ -1075,7 +1120,7 @@ def build_index(repo: Path, commit: str) -> dict:
         if path in seen:
             continue
         seen.add(path)
-        raw = blob(repo, commit, path)
+        raw = load_blob(commit, path) if load_blob else blob(repo, commit, path)
         if raw is None or not path.endswith(".py"):
             extracted[path] = {"inputs": [], "unknown": []}
             continue
@@ -1164,36 +1209,67 @@ def provenance_status(repo: Path, commit: str, item: dict, load_blob=None) -> di
     }
 
 
+def historical_paths(cert, inputs, pilot_binding, tree, commit, load_blob):
+    """Resolve declared historical inputs without installing any overlay."""
+    import pilot_historical_inputs as pilot
+    import receipt_inputs as receipts
+
+    def get(path, revision=commit):
+        data = load_blob(revision, path)
+        if data is None:
+            raise ValueError(f"Missing historical input {revision}:{path}")
+        return data
+
+    def original(path):
+        return get(path, receipts.REVISION)
+
+    targets = {}
+    if pilot_binding is not None:
+        for item, _ in pilot.verified_sources(cert, pilot_binding, get):
+            targets[item["target"]] = (commit, item["snapshot"])
+    packet = {}
+    if receipts.MODULE in tree:
+        if cert in receipts.ENTRYPOINTS:
+            for _, _, target, _ in receipts.verified_sources(cert, get, original):
+                if target in targets:
+                    raise ValueError("Overlapping historical sources: " + target)
+                targets[target] = (receipts.REVISION, target)
+        packet = receipts.packet_sources(cert, get, original)
+
+    result = {}
+    for item in inputs:
+        path, owner = item["path"], item["declared_by"]
+        if path in targets:
+            result[owner, path] = targets[path]
+        elif item["pin_sha256"] and owner in packet and path in packet[owner]:
+            result[owner, path] = (commit, packet[owner][path])
+    return result
+
+
 def select(repo: Path, commit: str, base: str | None) -> dict:
     """Conservative consumer selection. Does not execute certificates."""
+    with snapshot_reader(repo) as load_blob:
+        return _select(repo, commit, base, load_blob)
+
+
+def _select(repo: Path, commit: str, base: str | None, load_blob) -> dict:
     import native_checkpoint_inputs as historical
     import pilot_historical_inputs as pilot
     import receipt_inputs
     repo = Path(repo)
     commit = resolve_commit(repo, commit)
     base_commit = resolve_commit(repo, base) if base is not None else None
-    index = build_index(repo, commit)
+    index = build_index(repo, commit, load_blob)
     changed = changed_paths(repo, base_commit, commit) if base_commit is not None else []
     changed_set = set(changed)
     tree = tree_paths(repo, commit)
     selected = []
     provenance = []
-    # Git objects at resolved commit hashes are immutable. A per-selection
-    # cache avoids repeatedly spawning git for shared transitive inputs;
-    # unlike a process-wide cache it cannot go stale across ref updates.
-    blob_cache = {}
-    def load_blob(revision, path):
-        key = (revision, path)
-        if key not in blob_cache:
-            blob_cache[key] = blob(repo, revision, path)
-        return blob_cache[key]
     manifest_raw = load_blob(commit, pilot.MANIFEST)
     pilot_entries = {}
     if manifest_raw is not None:
         pilot_module = load_blob(commit, pilot.MODULE)
-        if pilot_module is None or sha256_hex(manifest_raw) != pilot.declared_manifest_hash(pilot_module):
-            raise ValueError("Historical pilot manifest hash mismatch")
-        pilot_entries = json.loads(manifest_raw)["entrypoints"]
+        pilot_entries = pilot.manifest(manifest_raw, pilot_module or b"")["entrypoints"]
     for cert in index["certificates"]:
         info = index["by_certificate"][cert]
         reasons = []
@@ -1238,8 +1314,16 @@ def select(repo: Path, commit: str, base: str | None) -> dict:
         if unknown_hit and "unknown-dependency" not in reasons:
             reasons.append("unknown-dependency")
         rows = []
+        sources = historical_paths(cert, inputs, pilot_entries.get(cert), tree, commit, load_blob)
         for item in inputs:
             row = provenance_status(repo, commit, item, load_blob)
+            source = sources.get((item["declared_by"], item["path"]))
+            if source and row["status"] != "deleted-input":
+                revision, path = source
+                effective = provenance_status(repo, revision, dict(item, path=path), load_blob)
+                row.update(maintained_status=row["status"], read_revision=revision, read_path=path,
+                           read_sha256=effective["actual_sha256"],
+                           status="historical-match" if effective["status"] == "match" else effective["status"])
             row["certificate"] = cert
             rows.append(row)
             if row["status"] == "deleted-input" and "deleted-input" not in reasons:
@@ -1277,7 +1361,7 @@ def select(repo: Path, commit: str, base: str | None) -> dict:
 
 
 def certificate_paths(repo: Path, commit: str, base: str | None) -> list[str]:
-    """Sorted selected entrypoints. This is the unapplied runner hook."""
+    """Sorted entry points to run from the resolved snapshot."""
     return [item["certificate"] for item in select(repo, commit, base)["selected"]]
 
 

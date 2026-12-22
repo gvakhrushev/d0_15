@@ -159,39 +159,101 @@ def archived(root: Path, path: str) -> bytes:
     return subprocess.check_output(["git", "-C", str(root), "cat-file", "blob", REVISION + ":" + path])
 
 
-def checked(root: Path, path: str) -> bytes:
-    data = read(root, path)
-    if data != archived(root, path):
+def unchanged(path, data, original):
+    if data is None or data != original:
         raise ValueError("Review changed historical checker or receipt: " + path)
     return data
 
 
-def apply(root: Path, entrypoint: str) -> Overlay | None:
-    if entrypoint not in ENTRYPOINTS or not (root / MODULE).exists():
-        return None
-    checker = checked(root, entrypoint)
-    entries = []
-    sources = []
+def checked(root: Path, path: str) -> bytes:
+    return unchanged(path, read(root, path), archived(root, path))
+
+
+def verified_sources(entrypoint, current, original):
+    """Check the immutable entry point, its receipts and all source hashes before use."""
+    unchanged(entrypoint, current(entrypoint), original(entrypoint))
     for path, targets in ENTRYPOINTS[entrypoint].items():
-        receipt = checked(root, path)
+        receipt = unchanged(path, current(path), original(path))
         fields = json.loads(receipt)
         for target in targets:
             if not target.startswith(("03_FORMALIZATION/D0/", "04_CERTIFICATES/")):
                 raise ValueError("Unexpected receipt target: " + target)
-            source = archived(root, target)
+            source = original(target)
             expected = digest(source)
             pins = [group[target] for group in fields.values()
                     if isinstance(group, dict) and target in group]
             if not any(pin == expected or isinstance(pin, dict) and pin.get("sha256") == expected
                        for pin in pins):
                 raise ValueError("Missing matching SHA-256 pin in " + path + ": " + target)
-            maintained = read(root, target)
-            entries.append((root / target, maintained, source))
-            sources.append({"path": target, "maintained_sha256": digest(maintained),
-                            "historical_sha256": expected, "receipt": path,
-                            "receipt_sha256": digest(receipt)})
+            yield path, receipt, target, source
+
+
+def apply(root: Path, entrypoint: str) -> Overlay | None:
+    if entrypoint not in ENTRYPOINTS or not (root / MODULE).exists():
+        return None
+    entries = []
+    sources = []
+    checker = read(root, entrypoint)
+
+    def current(path):
+        return checker if path == entrypoint else read(root, path)
+
+    for path, receipt, target, source in verified_sources(entrypoint, current, lambda p: archived(root, p)):
+        maintained = read(root, target)
+        entries.append((root / target, maintained, source))
+        sources.append({"path": target, "maintained_sha256": digest(maintained),
+                        "historical_sha256": digest(source), "receipt": path,
+                        "receipt_sha256": digest(receipt)})
     return Overlay(entries, {
         "mode": "HISTORICAL_RECEIPT_INPUTS_NOT_CURRENT_SOURCE_PROOF",
         "source_commit": REVISION, "entrypoint": entrypoint,
         "checker_sha256": digest(checker), "inputs": sources,
     }).install()
+
+
+# These original programs pass a mirrored input root to their own readers.
+# No file is replaced here. The caller and its source manifest must still be
+# the reviewed versions. A digest match elsewhere in the tree is insufficient.
+CLOCK = ("minimality_closure", "INPUT_SNAPSHOTS.json",
+         ("geometry/check_source_moment_collapse.py", "book_price/check_coherent_return_pressure.py"))
+PACKETS = {
+    "clock_price_source": CLOCK,
+    "complete_price_selection": CLOCK,  # Transitive pins on the earlier packet.
+    "gr_completion_synthesis": ("gr_completion_synthesis", "INPUT_SNAPSHOTS.json",
+                                ("book_source/check_book_source_binding.py", "execution/check_return_cost_and_stopping.py")),
+    "joint_field_minimum": ("joint_field_minimum", "SOURCE_INPUTS.json", ("check_prospective_field_bridge.py",)),
+}
+
+
+def packet_sources(entrypoint, current, original):
+    """Resolve pins of the specific frozen readers invoked with a snapshot root."""
+    prefix = DIR + "a4d_native_"
+    key = entrypoint.removeprefix(prefix).removesuffix("_check.py")
+    if key not in PACKETS or entrypoint != prefix + key + "_check.py":
+        return {}
+    packet, manifest, readers = PACKETS[key]
+    root = "02_REGISTRY/research/sources/d0_native_" + packet + "_2026-10-20/"
+
+    def frozen(path):
+        return unchanged(path, current(path), original(path))
+
+    frozen(entrypoint)
+    if key == "complete_price_selection":
+        # This certificate also pins the earlier clock packet.
+        frozen(DIR + "a4d_native_clock_price_source_check.py")
+    if key == "joint_field_minimum":
+        frozen(root + "replay_packet.py")
+        frozen(root + "SHA256SUMS.json")
+    data = json.loads(frozen(root + manifest))
+    paths = {}
+    for row in data.get("inputs", data.get("files")):
+        source = row.get("original_path") or row.get("source_path") or row["path"]
+        path = row.get("snapshot_path") or row["snapshot"]
+        if path.startswith("inputs/"):
+            path = root + path
+        if not path.startswith(root + "inputs/") or source in paths or digest(current(path)) != row["sha256"]:
+            raise ValueError("Invalid historical packet mapping: " + path)
+        paths[source] = path
+    for reader in readers:
+        frozen(root + reader)
+    return {root + reader: paths for reader in readers}
