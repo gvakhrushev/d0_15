@@ -1,4 +1,4 @@
-"""Finite checks for §§29–97, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–98, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2578,7 +2578,7 @@ def source_increments(owner, coef, ring):  # Read only the original paid_step ch
         next_zero(trial, [0]*36, add, mul, scale, zero, one, p)
         later_actual(trial, *ring)
         same_letter(trial, u, *ring)
-    print("Both #334 clocks: both tapes agree only for tape-independent prices; first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
+    print("Both #334 clocks: joint alarm zero or at least p^14; first bills 4,4,4,3; unnormalized joined scores 1,0,0,-1")
 
 
 def return_paths(traces, add, mul, scale, zero, one, p):
@@ -3993,6 +3993,7 @@ def same_letter(traces, u, add, mul, scale, zero, one, a, p):
                 assert all(x == zero or j%4 == (0 if j&8 else 3)
                            for j,x in enumerate(whole))
                 records[d,mask//15] = whole
+            joint_alarm(d, mask, whole, changed, c, s, powers, add, mul, scale, ip)
 
     def branch(d, rev, work):
         return [x for j,x in enumerate(records[d,rev]) if ((j>>3)&1) == work]
@@ -4038,6 +4039,47 @@ def same_letter(traces, u, add, mul, scale, zero, one, a, p):
             assert norm(weight) == ((-31,289),(-16511,5249))[u-1][w]
             if u == w == 1:
                 assert weight == scale(17,powers[12]) and mul(x,x) == powers[24]
+
+
+def joint_alarm(d, mask, state, part, c, s, powers, add, mul, scale, ip):
+    # §98. Both complaints are orthogonal events on the SAME
+    # output. The transported question is used only on tapes 00.
+    from fractions import Fraction
+    def ge(x,y):
+        i,j,k,l = add(x,scale(-1,y))
+        assert j == l == 0
+        if k == 0:
+            return i >= 0
+        q = Fraction(-i,k)
+        return (q < 0 or q*q+q < 1) == (k > 0)
+    def square(x):
+        return mul(x,x)
+    def powp(k):
+        return powers[2*k]
+    p = powp(1)
+    test = (scale(-1,s),c) if d else (c,s)
+    off = [x for j,x in enumerate(state) if j%4 in (1,2)]
+    both = [ip((state[j],state[j+4]),test) for j in range(0,32,8)]
+    alarm = add(ip(off,off),ip(both,both))
+    e = [(mask >> i)&1 for i in BITS]
+    def imbalance(i,j):
+        return add(scale(e[i]-e[0],p),scale(e[3]-e[j],powp(2)))
+    z = mul(powp(3),add(square(imbalance(1,2)),square(imbalance(2,1))))
+    mass = ip(part,part)
+    assert ge(mass,z)
+    assert ip(off,off) == scale(2,mul(powp(6),z))
+    assert ip(both,both) == mul(mul(powp(6),square(c)),add(mass,scale(-1,z)))
+    assert (alarm == (0,0,0,0)) == (mask == 0)
+    if mask not in (0,15):
+        assert ge(z,scale(2,powp(9))) and ge(mass,powp(4))
+    if mask:
+        assert ge(alarm,powp(12))
+        assert (alarm == powp(12)) == (mask == 15 and c == powp(3))
+        contribution = mul(powp(d+1),alarm)
+        floor = mul(powp(8),powp(8))
+        minimum = mul(powp(2),powp(12))
+        assert ge(contribution,minimum) and not ge(scale(2,floor),minimum)
+        assert (contribution == minimum) == (d == 1 and mask == 15 and c == powp(3))
 
 
 if __name__ == "__main__":

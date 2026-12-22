@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82, §§85–86 and §§88–97. This file uses the existing verification
+/-! Results on the second line, §§60–82, §§85–86 and §§88–98. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1591,5 +1591,51 @@ theorem no_exact_old_reader {p a x y r s : ℝ}
 #print axioms no_exact_old_reader
 #print axioms price_unit
 #print axioms old_bit_inverse
+
+/-- Cutoff for a changed old letter. m is the changed mass in its
+four tape cells. z is the mass in the two off-diagonal cells after
+the inverse preparation. c2 is the squared diagonal of K. -/
+theorem joint_alarm_lower {p m z c2 : ℝ}
+    (hp : 0 < p) (gold : p+p^2=1) (hg : p^6 ≤ c2) (hz : z ≤ m)
+    (changed : (m = 1 ∧ z = 0) ∨ (p^4 ≤ m ∧ 2*p^9 ≤ z)) :
+    p^12 ≤ p^6 * (2*z + c2*(m-z)) := by
+  have half : 1/2 < p := by nlinarith
+  have small : 2*p^2 < 1 := by linarith
+  have unit : p^6 + 4*p^3 = 1 := by
+    linear_combination (p^4-p^3+2*p^2+p+1)*gold
+  have non : 0 < 2-p^6 := by linarith [pow_pos hp 3]
+  have cmp : p^6*(m-z) ≤ c2*(m-z) :=
+    mul_le_mul_of_nonneg_right hg (sub_nonneg.mpr hz)
+  rw [show p^12 = p^6*p^6 by ring]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  rcases changed with ⟨rfl,rfl⟩ | ⟨hm,hd⟩
+  · linarith
+  have hlow : 1 < p^4+2*(2-p^6)*p^3 := by
+    have h3 : 0 < 1-2*p^3 := by linarith [pow_pos hp 6]
+    linarith [mul_pos (pow_pos hp 4) (sub_pos.mpr small), mul_pos (pow_pos hp 6) h3]
+  calc
+    p^6 ≤ p^6*(p^4+2*(2-p^6)*p^3) := le_mul_of_one_le_right (by positivity) hlow.le
+    _ = p^6*p^4 + (2-p^6)*(2*p^9) := by ring
+    _ ≤ p^6*m + (2-p^6)*z := add_le_add
+      (mul_le_mul_of_nonneg_left hm (by positivity)) (mul_le_mul_of_nonneg_left hd non.le)
+    _ ≤ 2*z + c2*(m-z) := by linarith
+
+/-- The readout error is an explicit extra assumption. -/
+theorem joint_alarm_cut {p q estimate : ℝ}
+    (hp : 0 < p) (gold : p+p^2=1)
+    (alt : q = 0 ∨ p^14 ≤ q) (err : |estimate-q| ≤ p^16) :
+    estimate < p^14/2 ↔ q=0 := by
+  have half : 1/2 < p := by nlinarith
+  have margin : 2*p^16 < p^14 := by
+    linarith [mul_pos (pow_pos hp 14) (show 0 < 1-2*p^2 by linarith)]
+  obtain ⟨lo,hi⟩ := abs_le.mp err
+  constructor
+  · intro small
+    exact alt.resolve_right (by linarith)
+  · intro h
+    linarith
+
+#print axioms joint_alarm_lower
+#print axioms joint_alarm_cut
 
 end D0PaidReturn
