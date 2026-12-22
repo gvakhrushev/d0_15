@@ -7,7 +7,7 @@ D0-CKM-CLASS5-SELECTOR-OWNER-001,,frozen,CERT-CLOSED,D0.Matter.CKMClass5Selector
 D0-CLASS5-ALIASING-001,,frozen,CORE-FORMALIZED,D0.Claims.Class5Aliasing,vp_class5_aliasing_cabibbo.py,,class-5 aliasing exclusion,,False
 D0-LEPTON-RIEMANN-HURWITZ-BRANCH-INDEX-001,,frozen,CERT-CLOSED,D0.Matter.LeptonRiemannHurwitzBranchIndex,vp_lepton_riemann_hurwitz_branch_index.py,,C4xR3 cover; branch index 1/n; genus-0 identity,,False
 D0-LEPTON-PUISEUX-UNIQUENESS-OBSTRUCTION-001,,frozen,NO-GO,D0.Matter.LeptonPuiseuxUniquenessObstruction,vp_lepton_puiseux_uniqueness_obstruction.py,,two 4x4 companions share x^4-lam,,False
-D0-HIGGS-LOGDET-STATIONARY-POTENTIAL-001,,frozen,CERT-CLOSED,D0.Matter.HiggsLogdetStationary,vp_higgs_logdet_stationary.py,,scalar-sector log-det first variation + stationarity,,False
+D0-HIGGS-LOGDET-STATIONARY-POTENTIAL-001,,frozen,CERT-CLOSED,D0.Matter.HiggsLogdetStationary;D0.Matter.Book04OperatorBoundary,vp_higgs_logdet_stationary.py,,scalar-sector log-det first variation + stationarity,,False
 ,D0-DSIGMA-ROLE-CYCLE-CARRIER-001,A,PROOF-TARGET,,,D0-HYPERCHARGE-FLOW-LATTICE-001,Five roles and the 327-dimensional cycle lattice.,Identify the physical structure that could pick a role carrier beyond D0-DSIGMA-ROLE-CYCLE-CARRIER-CANONICAL-NOGO-001.,True
 ,D0-GAUGE-MATTER-ROLE-FUNCTOR-001,A,PROOF-TARGET,,,D0-DSIGMA-ROLE-CYCLE-CARRIER-001,role-cycle carrier,functor on the role carrier; depends on the carrier owner,True
 ,D0-HYPERCHARGE-FLOW-TO-WEYL-MAP-001,B,PROOF-TARGET,,,D0-DSIGMA-ROLE-CYCLE-CARRIER-001,ker(B) 327-dim flow lattice,Construct the graph flow to charge map. The conditional anomaly row uses additional conventions.,True

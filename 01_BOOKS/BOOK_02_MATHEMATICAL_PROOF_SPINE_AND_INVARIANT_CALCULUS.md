@@ -2731,7 +2731,7 @@ The GOLDEN references below identify the original formulations. Use the hypothes
 [^b02-56]: forcing: GOLDEN DEF 30.0.2, DEF 30.0.3
 [^b02-57]: forcing: GOLDEN THE 30.1.1
 [^b02-58]: forcing: GOLDEN BRIDGE 30.B
-[^b02-59]: GOLDEN `D0-ZETA8-REGISTRY-001`, `same_Z2_incarnation` and THE 3.11.B. The finite arithmetic appears in `vp_z2_spinor_cover.py` and `D0.Synthesis.Z2SpinorCover.z2_spinor_cover` (`D0-Z2-SPINOR-COVER-001`).
+[^b02-59]: GOLDEN `D0-ZETA8-REGISTRY-001` and THE 3.11.B motivate the comparison of two $\mathbb Z_2$ actions. The current finite calculation is in `vp_z2_spinor_cover.py` and `D0.Synthesis.Z2SpinorCover.z2_spinor_cover` (`D0-Z2-SPINOR-COVER-001`).
 [^b02-60]: forcing: GOLDEN THE 3.11.B
 
 ## 02.V16-CHANNEL-BALANCE — fixed-tick finite budget

@@ -1221,8 +1221,8 @@ $$
 **Forgetting.** Suppose $g_k=\pi(g_{k+1})+r_k$. For the identity on coupling values and the affine samples of §06.31, $r_k=-c$ and the slope is $r_k/\log\varphi$. `vp_rg_forgetting.py`
 tests both signs and an example exceeding the proposed bound $(\sqrt5-2)/2$. The branching identity $p+p^2=1$ holds in all of them, so it supplies no universal bound on $r_k$.
 
-**Physical use.** A scattering interpretation still needs states, a generator, observables, an actual scattering map and a controlled limit. `D0.Bridge.ColliderRuntimeTypedBridge` describes a possible
-interface. For gravity, the immediate question is which order and return data a later comparison must be able to read on the physical execution. Book 03 §03.27 gives the price question once that is known.
+**Physical use.** A scattering interpretation needs specified states and observables, an evolution law, a scattering map and a controlled limit. For
+gravity, first identify which order and return data later tests must recover on the physical execution. Book 03 §03.27 then asks what that execution costs.
 ## 06.35 Internal cone speed and the role of time
 
 If one evolution step only connects vertices at graph distance at most one, an induction gives propagation by at most $k$ layers in $k$ steps.

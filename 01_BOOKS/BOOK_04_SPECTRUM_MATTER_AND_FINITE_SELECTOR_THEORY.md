@@ -120,7 +120,7 @@ The [mean traces](../03_FORMALIZATION/D0/Representation/TypedRepresentationFunct
 
 Which probes can see a proposed neutral phason? On the 33-site scene, let $v$ be a rational profile in the adjacency kernel. Its sum in each zone vanishes. A linear reading $\sum_i c_i v_i$ vanishes for every such $v$ exactly when the coefficients $c_i$ are constant in each zone. Sufficiency follows by summing per zone. For necessity, use $v=e_i-e_j$ inside one zone. Its reading is $c_i-c_j$ ([proof](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean)).
 
-[Book04OperatorBoundary](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean) identifies missing inputs in three comparisons. The nucleon line alone does not give a full baryon multiplet. A lower Hodge dimension of 400 does not determine a pion mass. A Yukawa calculation needs a scalar projection. Later sections examine what the proposed 40/56 carrier, meson transfer and scalar construction supply.
+[Book04OperatorBoundary](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean) separates three questions. Which multiplet contains the nucleon line? Can a generation-blind Hodge term with tension seed 400 distinguish meson channels? Which scalar projector preserves the Yukawa leg?
 
 ## 04.1 Role of the matter book
 
@@ -439,7 +439,7 @@ The decay estimate [^b04-64] uses the separate count of §04.1.START. If $\#\Ome
 
 **Antimatter.** The scarcity argument [^b04-72] assigns an erasure cost to NOT. A bit flip is bijective, so logical erasure cannot justify this cost. [A physical implementation](https://arxiv.org/abs/2302.11908) can dissipate work, which depends on the protocol. One would need the production dynamics and both complete costs.
 
-**Scalar mass.** A square face has diagonal-to-edge ratio $\sqrt2$ [^b04-73]. Assigning this to $m_H/m_Z$ requires a physical map and an independent correction law (§04.16).
+**Scalar mass.** A square face has diagonal-to-edge ratio $\sqrt2$ [^b04-73]. The [frozen assignment](../04_CERTIFICATES/vp_higgs_cube_forcing.py) gives $\sqrt2\,m_Z=128.95874$ GeV for $m_Z=91.1876$ GeV. The comparison value 125.25 GeV is 2.876% lower. Neither the particle assignment nor a running correction follows from the square.
 
 **Time.** For fixed positive semidefinite $L$, $\partial_t\operatorname{Tr}e^{-tL}=-\operatorname{Tr}(Le^{-tL})\le0$. A varying generator or a reversible evolution with memory needs a new argument. Losing a local label can preserve the distinction in correlations [^b04-74].
 
@@ -819,37 +819,37 @@ Adding spin and choosing separate or simultaneous symmetry gives the two project
 
 ## 04.15 Mesons and the chiral transfer
 
-The wall model of §04.4.2 uses a generation-blind lower Hodge value of 400. For the proposed transfer, put all four terms on $\mathrm{Fin}\ E\times\mathrm{Fin}\ Gen$ before adding them.
+The tension seed 400 in §04.4.2 enters on edges. To compare generations at a fixed edge, work on $E\times G$ and write
+
 $$
-\mathcal{C}_{\chi FV}^{D0}
-=
-\Pi_M
-\Bigl(
-\operatorname{liftEdge}(L_M)
-+
-\operatorname{liftEdge}(\Gamma_\chi^\dagger\Gamma_\chi)
-+
-\operatorname{liftGen}(F_{fl}^\dagger F_{fl})
-+
-\operatorname{liftEdge}(V_{sp}^\dagger V_{sp})
-\Bigr)
-\Pi_M
+T=\Pi\left[(L+C^\top C+V^\top V)\otimes I_G
++I_E\otimes F^\top F\right]\Pi .
 $$
 
-Here $\operatorname{liftEdge}(A)=A\otimes I_{\rm Gen}$ and $\operatorname{liftGen}(B)=I_E\otimes B$. Each defect square is positive semidefinite. If $L_M$ is positive semidefinite and $\Pi_M$ an orthogonal projector, the compression is positive semidefinite too. `D0.Matter.MesonDefectTransferOrigin` verifies idempotence of the finite mask, the form of the lifted sum and nonnegative column responses. The proposed $K_0$ labels are open (`D0-MESON-K0-001`). A support value of 400 alone gives no pion, kaon or rho mass.
+Here $C$ and $V$ are the chiral and spin defects on **edges**. Only the
+flavour defect $F$ acts on generations. For rational matrices, $L\succeq0$
+and any Boolean support projector $\Pi$, [`meson_transfer_psd`](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean) proves $T\succeq0$.
+
+For an edge-only mask, two diagonal responses differ at a common edge **iff** some edge survives and two diagonal entries of
+$F^\top F$ differ (`meson_separation_iff`). An edge lift alone fails this test. A generation-dependent mask can itself split responses.
+
+The [finite check](../04_CERTIFICATES/vp_meson_defect_transfer_algebra.py) uses four edges and
+three generations so swapping factors is detectable. The three retained edges give rank nine
+in this example. The test supplies neither a spectral identification nor a physical transfer
+window. The $K_0$ labels (`D0-MESON-K0-001`) and the pion, kaon and rho masses remain open.
 
 ### 04.15.1 Higgs scalar projector closure
 
-On the supplied doublet $\mathcal H_\phi\simeq\mathbb C^2$, commuting with `FrozenSU2_Z` makes a matrix diagonal and commuting with `FrozenSU2_X` makes its two diagonal entries equal. Idempotence then gives $P=0$ or $P=I_2$. Requiring a nonzero sector picks the latter. The proof assumes one copy of the doublet. Multiplicities would admit additional commuting projectors.
+Commutation with the frozen $Z$ and $X$ first eliminates the off-diagonal blocks, then equates the two diagonal blocks. For one doublet a nonzero idempotent is therefore $I_2$. With multiplicity the full commutant is $\operatorname{diag}(A,A)$ for arbitrary $A$ (`doublet_commutant`). Normalizing a constant vector also leaves the multiplicity free. For every $n>0$, entries $a/\sqrt n$ give norm $|a|$ ([`constant_norm`](../03_FORMALIZATION/D0/VNext2/HiggsAnchorProjector.lean)). The choices $n=39$ and $a=(\sqrt5-2)/2$ supply no GeV conversion. The square-face comparison is in §04.6.M1.
 
 ### 04.CVFT.Higgs-Yukawa section transfer
 
-For $Y:\mathcal H_R\to\mathcal H_L\otimes\mathcal H_\phi$ consider
+For $Y:\mathcal H_R\to\mathcal H_L\otimes\mathcal H_\phi$, the block $\left(\begin{smallmatrix}0&Y^\dagger\\Y&0\end{smallmatrix}\right)$ is Hermitian. Scalar support separately requires $(I_L\otimes P_\phi)Y=Y$.
 
-$$ (I_L\otimes P_\phi)Y=Y,\qquad
-\mathcal Y=\begin{pmatrix}0&Y^\dagger\\Y&0\end{pmatrix}. $$
+For $Y=(1,1/2)^\top$, $\operatorname{diag}(1,0)$ fails, yet the rank-one projector $YY^\top/(Y^\top Y)$ fixes $Y$. Neither projector commutes with
+both frozen generators. [`HiggsYukawaBlock.lean`](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean) separates support from gauge compatibility.
 
-The first condition restricts the image. The displayed block is Hermitian for every $Y$. [`HiggsYukawaBlock.lean`](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean) checks both properties for $Y=(1,1/2)^T$, $P_\phi=I_2$ and rejects $\operatorname{diag}(1,0)$ for this $Y$. The comparison uses $\Lambda_{\rm act}=38m_ec^2$ as in Book 03.
+In the rational linear section $aY+bZ$, independence of $b$ for all $a,b$ is equivalent to $Z=0$. This test leaves the choice of $Y$ and the transfer convention open. We use $\Lambda_{\rm act}=38m_ec^2$ as in Book 03.
 
 ## 04.16 What determines a Yukawa hierarchy?
 
@@ -893,13 +893,13 @@ The diagonal trace form $\sum_i a_i b_i c_i$ is symmetric and nondegenerate on r
 
 The polynomial $x(x^2-2)$ gives eigenvalues $0,\pm\sqrt2$ (`vp_yukawa_shell_overlap_matrix.py`). Acting on a separate shell factor ensures commutation with the scalar projector. The singular values alone cannot give three distinct positive masses (`D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001`).
 
-**Stationarity.** For real $1-zf(\theta)>0$ and fixed $z\ne0$,
+**Stationarity.** Let $f$ be differentiable, $1-zf>0$ and $z\ne0$. [`scalarFeedback_deriv`](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean) gives the derivative and `D0.Matter.higgs_logdet_scalar_sector_stationary` the zero test.
 
-$$ S_{\rm fb}=-2\log(1-zf),\qquad
-S_{\rm fb}'=\frac{2zf'}{1-zf},\qquad
-S_{\rm fb}'=0\ \Longleftrightarrow\ f'=0.$$
+$$ S=-2\log(1-zf),\qquad S'=\frac{2zf'}{1-zf},\qquad S'=0\iff f'=0.$$
 
-`D0.Matter.higgs_logdet_scalar_sector_stationary` checks the scalar algebra given the derivative relation. `vp_higgs_logdet_stationary.py` differentiates a concrete matrix log determinant and the profile $f(\theta)=\theta/(1+\theta^2)$, which has critical points at $\pm1$. For the separate test $f(\theta)=\theta$, the quadratic and sixth-order coefficients are $z^2$ and $z^6/3$. Thus a quartic double well is no identity of the construction. The sign and a physical condensate depend on the profile.
+For $f=a\theta+b\theta^2$ the quadratic coefficient of $S$ is $z^2a^2+2zb$. More generally, **any** real potential $U$ has a unique unrestricted profile $f=(1-\exp(-U/2))/z$ (`scalarFeedback_profile`).
+
+At $z=1/3$, both $U=\theta^2$ and $U=(\theta^2-v^2)^2$ are stationary at zero with opposite curvatures for $v>0$ (`vp_higgs_logdet_stationary.py`). To predict symmetry breaking we must derive a restricted physical profile and its stable minima independently of the desired potential.
 
 **Orbit.** For $T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$, $T^2$ has determinant one and trace three. Its larger eigenvalue exceeds one, so $T$ has infinite integral order. Modulo 44 the order is 30 (`D0-HIGGS-RETURN-QUOTIENT-ACTION-OWNER-001`). Thus $T^{44}\ne I$. Comparing entries shows $TQ=QT$ exactly for $Q=aI+bT$. Since $T^2=I-T$, this includes every polynomial in $T$.
 Of these $44^2$ matrices, [eight are idempotent](../04_CERTIFICATES/vp_higgs_condensation_present_core_maximality_nogo.py). Each is fixed under $Q_n=T^nQ_0T^{-n}$ (`D0-HIGGS-PHASON-ORBIT-TRIVIAL-NOGO-001`). The chosen $\operatorname{diag}(1,0)$ has 30 distinct conjugates. `D0.Matter.HiggsCondensationPresentCoreMaximalityNoGo` (`D0-HIGGS-CONDENSATION-PRESENT-CORE-MAXIMALITY-NOGO-001`) excludes the polynomial route.
@@ -988,11 +988,11 @@ The table in §04.20 separates internal derivations from external comparisons. P
 |---|---|
 | `ChargedLeptonMassTransfer` | Transfer constrained to the coefficient record in §04.8 |
 | `FrozenCKMMatrixTransfer` | A matrix fixed by the selected ordered bases |
-| `HiggsYukawaCorePromotion` | A promotion record requiring `HiggsScalarProjectorCertificate` |
+| `HiggsYukawaProjectorBridge` | `higgs_section_iff` reduces this linear test to $P=I_2$, zero extra coefficient and a supplied transfer convention. |
 
 ## 04.24 How to apply the selection proofs
 
-`StrictSelectorCertificate` and `book04_selector_claim_no_free_alternative` give uniqueness for a supplied minimizer. In `CKMExactMatrixCertificate`, `concrete_ckm_matrix_entries_closed` and `frozen_ckm_exact_matrix_closed` put the ones at $(0,2),(1,0),(2,1)$ and all other entries at zero. The results of `HiggsScalarProjectorConstructive` and `D0.Gauge.SMScalarActionCompletion` apply to the doublet and frozen base only. Sections 04.8, 04.10 and 04.16 state the required physical identifications.
+`StrictSelectorCertificate` and `book04_selector_claim_no_free_alternative` give uniqueness for a supplied minimizer. In `CKMExactMatrixCertificate`, `concrete_ckm_matrix_entries_closed` and `frozen_ckm_exact_matrix_closed` put the ones at $(0,2),(1,0),(2,1)$ and all other entries at zero. `HiggsScalarProjectorConstructive` handles a single doublet and `D0.Claims.doublet_commutant` handles multiplicities. Sections 04.8, 04.10 and 04.16 give the remaining physical inputs.
 
 ## 04.T Torus/Core13 Matter Integration Boundary
 

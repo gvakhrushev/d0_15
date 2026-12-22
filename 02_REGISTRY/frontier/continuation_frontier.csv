@@ -21,7 +21,7 @@ D0-PHASON-ARCHIVE-CAPACITY-REDSHIFT-001,,C4-phason,CERT-CLOSED,D0.Cosmology.Phas
 D0-PHASON-WZ-CPL-PASSPORT-001,,C4-phason,PASSPORT-CLOSED,,vp_phason_wz_cpl_passport.py,,,,False
 D0-ADLER-WEISS-PARTITION-OWNER-001,,C5-toral,BRIDGE-ASSUMPTIONS-EXPLICIT,D0.Bridge.AdlerWeissBridge,vp_fibonacci_if_bratteli.py,,,,False
 D0-WILLIAMS-SHIFT-EQUIVALENCE-OWNER-001,,C5-toral,CERT-CLOSED,D0.Dynamics.ToralShiftEquivalence,vp_toral_shift_equivalence.py,,,,False
-D0-HIGGS-LOGDET-STATIONARY-POTENTIAL-001,,C6-higgs,CERT-CLOSED,D0.Matter.HiggsLogdetStationary,vp_higgs_logdet_stationary.py,,,,False
+D0-HIGGS-LOGDET-STATIONARY-POTENTIAL-001,,C6-higgs,CERT-CLOSED,D0.Matter.HiggsLogdetStationary;D0.Matter.Book04OperatorBoundary,vp_higgs_logdet_stationary.py,,,,False
 D0-HIGGS-SCALAR-PROJECTOR-CONSTRUCTIVE-001,,C6-higgs,CORE-FORMALIZED,D0.Matter.HiggsScalarProjectorConstructive,vp_higgs_scalar_projector_constructive.py,,,,False
 D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001,,C7-hypercharge,NO-GO,D0.Matter.HyperchargeAnomalyVariety,vp_hypercharge_anomaly_variety.py,,,,False
 D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001,,C7-hypercharge,CERT-CLOSED,D0.Matter.HyperchargeMinimalDenominator,vp_sm_hypercharge_minimal_denominator.py,,,,False
