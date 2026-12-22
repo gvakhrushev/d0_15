@@ -2928,6 +2928,8 @@ def actual_birth():
     need((grown["ones"],grown["middle"])==(608*257,127*257),"complete released stack")
     early_receipt(clock)
     early_receipt(grown)
+    ordered_calls(clock)
+    ordered_calls(grown,clock["ticks"])
     del grown
     modes = ("ordinary", "unknown", "timed")
     def same_work(c, base):
@@ -4981,6 +4983,10 @@ def initial_checks():
            for turn,tail in enumerate((unit,np.array([0,2,1,3])))]
     need(cases[1]["ones"]-cases[0]["ones"]==4 and cases[1]["size"]==cases[0]["size"],
          "open prediction with the same gain and both reactions")
+    payments=[ordered_calls(clock) for clock in cases]
+    need(all((cases[0][key]-cases[1][key]).nnz==0 for key in ("R","g","bare")),
+         "identical full heat after conjugation with the entrance charge")
+    close(payments[1]-payments[0],-132*math.log1p(-z),"working gain despite unknown entry")
     print("two old incoming orders, states, full exits",
           cases[0]["size"],*[r["ones"] for r in cases],flush=True)
 
@@ -5111,6 +5117,155 @@ def verdict_probes():
         ratio = np.array(errors_by_size[:-1])/np.array(errors_by_size[1:])
         need(np.all(ratio > (3.4, 1.75)) and np.all(ratio < (4.6, 2.3)), "unrestricted 74")
 
+
+def ordered_calls(clock, past=0):
+    """Two preselected receipt numbers, including the failed requests.
+    Only address and availability are read. Never feed a passive row back
+    into the open programme, or condition on a given time of arrival.
+    """
+    import scipy.sparse as sp
+    S,g,P=clock["S"],clock["g"],clock["P"]
+    L,end=clock["ticks"],g.shape[0]
+    need(np.all(np.diff(S.indptr)[2:]==1) and S.indptr[2]==0 and
+         np.all(np.diff(g.indptr)==1),"single predecessor before passive identification")
+    # Lift each open terminal occurrence to its path. Stage zero consists
+    # of the two already held names. The final exchange is a real payment.
+    leaves=np.arange(end)
+    path=np.empty((L+1,end),dtype=np.int32)
+    path[L]=S.shape[0]+leaves
+    path[L-1]=S.shape[1]+g.indices
+    for i in range(L-1,0,-1):
+        path[i-1]=S.indices[path[i]-2]
+    need(path[0,0]==0 and np.all(path[0,1:]==1),"correct old signer")
+    incoming=np.r_[math.sqrt(p),p,S.data,g.data]
+    power=np.cumprod(incoming[path]**2,axis=0)
+    event=np.r_[P.diagonal(),np.ones(end)][path].astype(bool)
+    # Derive the reference shares from the labels alone. A two-child
+    # column is a birth. Only its first child reports at this stage.
+    degree=np.bincount(S.indices,minlength=S.shape[1])
+    born=degree[path[:L-1]]==2
+    exponents=1+path[0]+np.sum(born*(1+(~event[1:L])),axis=0)
+    mass=p**exponents
+    close(mass.sum(),1.,"all signatures, successful or not")
+    close(power[L]/mass,1.,"price against the old names, including refusals")
+    need(np.all(event[:,0]) and np.all(event[past]),"old name and complete handover")
+    count=np.cumsum(event,axis=0)-1
+    # First full disclosure, not the birth of the last bit.
+    b=past+1+int(np.argmax(event[past+1:].all(axis=1)))
+    m=b-past-1
+    x=int(np.flatnonzero((count[b-1]==count[past]) & ~event[1])[0])
+    r=int(count[past,x])+1
+    def stop(j,deadline=L):
+        return np.where(count[deadline]>=j,np.argmax(count>=j,axis=0),deadline)
+    first_stop=stop(r,b)
+    need(x>0 and (r<=past if past else r==1) and first_stop[0]==r and first_stop[x]==b,
+         "first overlap at disclosure")
+    # Longer preparations have their own full handovers. Do not drop
+    # any of their fees, or rely on a width bound for the whole circuit.
+    tests=[first_stop,b]
+    u=b
+    while u<L:
+        v=int(np.flatnonzero(event[:u+m+1].all(axis=1))[-1])
+        need(v>u,"distance between full handovers")
+        request=stop(u,v)
+        need(request[0]==u and request[x]==v and count[v-1,x]<u,
+             "same exposed columns on the two actual handovers")
+        tests.extend((request,v))
+        u=v
+    # These are *occupied* coincidences, including every refusal at g.
+    # Two unequal address-dependent terminal efficiencies and their
+    # serial use recover the normalized raw shares on each cut.
+    # Resolve the circularity about the intervening working P. An
+    # issuer may ask specifically about the birth notices, disclosure and
+    # final handover. Identify these by the stages of the word alone.
+    # The two calls below do not query any internal comparison.
+    dates=np.flatnonzero(born.any(axis=1))+1
+    openings=dates[np.r_[np.diff(dates)>1,True]]+1
+    starts=dates[np.r_[True,np.diff(dates)>1]]-1
+    schedule=np.sort(np.r_[dates,openings,starts[1:],L])
+    need(openings[-1]==b and starts[-1]==past and np.all(event[openings]),
+         "actual scheduled disclosure after every birth interval")
+    issue=event[schedule]
+    rc=np.cumsum(issue,axis=0)
+    j=2*len(openings)-1
+    first=np.argmax(rc>=j,axis=0)
+    second=len(schedule)-1
+    early_notice=schedule[first]
+    latest=np.where(rc[-1]>=second,schedule[np.argmax(rc>=second,axis=0)],L)
+    # No births on this delayed lineage reach P. All earlier g's and
+    # their disclosure stages are included once.
+    witness=int(np.flatnonzero(~event[dates].any(axis=0))[0])
+    need(early_notice[0]==schedule[j-1] and early_notice[witness]==b and
+         latest[0]==b and latest[witness]==L and (past==0 or schedule[j-1]<=past),
+         "two fixed ordinals suffice without knowing the inner contacts")
+    for t in tests+[early_notice,latest]:
+        labels,first,inv=np.unique(path[t,leaves],return_index=True,return_inverse=True)
+        inv=inv.reshape(-1)
+        w=np.bincount(inv,weights=mass)
+        received=power[t,leaves][first]
+        close(received/w,1.,"actual first exposure equals the whole cylinder",1.e-9)
+        def readout(rate):
+            u=received*rate
+            return u/u.sum()
+        f=(2+labels%5)/7
+        h=(3+labels%7)/11
+        combined=readout(f)*readout(h)/readout(f*h)
+        close(combined/combined.sum()/w,1.,"recover all raw shares",1.e-9)
+    # Move an excess first charge from B's waiting child to its next
+    # payment. Every ordinal reading, including all failures, is unchanged.
+    # A full paid exchange makes the moved charge impossible for a contraction.
+    early=int(path[1,np.flatnonzero(event[1,1:])[0]+1])
+    late=int(path[1,x])
+    need({early,late}=={3,4} and not event[1,x],"the first unpaid wait")
+    close(incoming[[early,late]],[math.sqrt(p),p],"two birth entries")
+    q=np.ones(S.shape[0])
+    q[:2]=p
+    U=sp.hstack([S,clock["R"]@g],format="csr")
+    T=U@sp.diags(q,format="csr")
+    moved=T.tocsc(copy=True)
+    root=slice(moved.indptr[1],moved.indptr[2])
+    moved.data[root][moved.indices[root]==late]=U[late,1]
+    moved.data[moved.indptr[late]:moved.indptr[late+1]]*=p
+    def err(x):
+        return np.max(np.abs(x.data),initial=0.)
+    base=U[:,:2]
+    close(err(T@T.T-sp.eye(T.shape[0])+(1-p*p)*(base@base.T)),0.,
+          "contraction, with loss only on the first two columns")
+    defect=moved[:,S.shape[1]:].T@moved[:,1]
+    need(abs(np.sum(defect.data**2)-p**3*(1-p)**2)<1.e-10,
+         "an isometric terminal subspace forbids the hidden shift")
+    close(np.sum(moved[:,1].data**2),p**3+p**2,"the single column alone would pass")
+    # The shift cancels on every leaf, since no receipt is issued at late.
+    by_row=moved[:,:S.shape[1]].tocsr()
+    shifted=np.cumprod(np.r_[math.sqrt(p),p,by_row.data,g.data][path]**2,axis=0)
+    for t in [early_notice,latest]+[stop(i) for i in range(1,L+1)]:
+        close(shifted[t,leaves]/power[t,leaves],p*p,"common fee, two different placements")
+    # Keep the unknown entrance debit in both operators. On a longer
+    # record it stays at the original two columns and changes one archive row.
+    Q=sp.eye(T.shape[0],format="csr")-P
+    d=Q@T@P
+    u=Q@U@P
+    actual,ideal=d@d.T,u@u.T
+    gap=actual-ideal
+    delta=sp.csr_matrix(([p**4-p**2],([late],[late])),shape=gap.shape)
+    close(err(gap-delta),0.,"one retained spectral change, even on continuation")
+    close(ideal[late,late],1.,"last exchange supplies the missing part")
+    def feedback(A):
+        vals=A.diagonal()
+        close(err(A-sp.diags(vals)),0.,"orthogonal occupied outputs")
+        return -33*np.log1p(-z*vals).sum()
+    paid=feedback(actual)
+    J=paid-feedback(ideal)
+    close(J,33*(math.log1p(-z)-math.log1p(-z*(p+p**4))),"full paid correction")
+    G=clock["gauge"]
+    # Form by known column norms to avoid the dense terminal product.
+    flat=sp.hstack([clock["bare"],clock["R"]@g],format="csr")@sp.diags(q)
+    gram=sp.diags(q*q)
+    V=gram-T-T.T
+    close(err(V@G-G@(gram-flat-flat.T)),0.,"charged temporal Hodge block")
+    print("ordered calls, hidden cross term, archive difference",
+          L,(j,second),r,tests[1::2],end,np.sum(defect.data**2),J)
+    return paid
 
 def main():
     paid()

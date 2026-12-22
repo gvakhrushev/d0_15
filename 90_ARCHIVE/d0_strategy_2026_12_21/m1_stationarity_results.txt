@@ -28,6 +28,7 @@ n   centre    missed   max |d|     L*|bias|    log affinity  L^2 mean bias^2
 1024  removed  [1, 5]  0.1812244791  5.154829627  -13.28613424  0.7181694185
 Dial 0322296df75c39b3622667044f9c62dcd2494076 1ab5c388eeebd1cff19121d6b5cd759ccaa0a22375259896f30c1ea1a5a65b3c
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+Full charged Q8 handoff 65536 fixed names [16, 0] cost changes before restoring ends 21504 17 sharp capacity splits
 One vs two actual receipts 0 61465 26 41243 45337 single excess at each stage seen, intermediate filter hides it
 One root, repeated terminal reading 0 4096 late stages detected 25 min conditional delay 0.3819660113 shared initial loss invisible
 Two calls 0 BA witnesses 2048 late BB 0.14589803375 one binary late report, fake column contraction rejected
@@ -49,6 +50,17 @@ Only first delayed row affected 1 4 0.7639320225
 Same heat, complete price difference 1.0 0.0001258850698
 Same heat, complete price difference 0.381966011 4.80838038e-05
 Occupied names at every stage, working inputs [17, 20] no loss [12, 13, 14, 15, 18, 21, 22, 23, 24] per match 1.202125449e-05 raw order gap 2.404250898e-05 common toll changes sign beyond heat 0.0853614454
+Actual stages (index, occupied width, change rank) [(16, 4097, 1024), (17, 4097, 1024), (18, 4097, 1024), (19, 4097, 1024), (20, 4097, 1024), (21, 4097, 1024)]
+Dial 23886b1b47c1e0538ec447f7ddd5b29169397805 e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+First BB: ticks, exits, BA columns, detail norm^2, excess, mixed after g fee 34 4097 2048 0.61803398875 0.034441853749 0.061251098068
+B only: two odds, true BB/BA across dates, two unequal sensors, repeat 0.61803398875 0.61803398875 0.2360679775 0.61803398875 2.2360679775
+First BB: ticks, exits, BA columns, detail norm^2, excess, mixed after g fee 34 4097 2048 0.61803398875 0.034441853749 0.061251098068
+B only: two odds, true BB/BA across dates, two unequal sensors, repeat 0.61803398875 0.61803398875 0.2360679775 0.61803398875 2.2360679775
+full chronological projection and double-swap defect 460315 0.6180339887498948 0.6180339887498948
+First BB: ticks, exits, BA columns, detail norm^2, excess, mixed after g fee 28 65537 32768 0.61803398875 0.034441853749 0.061251098068
+B only: two odds, true BB/BA across dates, two unequal sensors, repeat 0.61803398875 0.61803398875 0.2360679775 0.61803398875 2.2360679775
+First BB: same heat and full price difference 0.000125885069792
 Unit torus, 56 internal equations at the centres. Matter coefficient 268435456/1502700975 0.17863531099392546
 One old sign transported 4 4 1 time layers 96
 One old sign transported 4 256 64 time layers 96
@@ -162,6 +174,13 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.component_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.tour_bound' depends on axioms: [propext, Quot.sound]
 'D0.ConstraintPropagation.one_paid_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.fixed_reception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.wait_on_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.occupied_detail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.wait_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.occupied_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paid_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.paid_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.private_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.overlap_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.old_cell' depends on axioms: [propext]
