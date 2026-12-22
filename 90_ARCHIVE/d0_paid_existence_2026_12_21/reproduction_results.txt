@@ -1,0 +1,55 @@
+D0 #461. Reproduction, deadlines and the resolution of continuation tests.
+Source #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd. Prior #461 dfce5d916ac326e388fc8810dfb0507cb23a8df3.
+Git blobs
+  D0_GR_CLOSURE_CONTRACT_RU.md da1dc59d4221552469a2b16d84fcfbc7008c0df6
+  check_gr_execution.py 7c141ee6de3a9291862a58d3b21a8e6425cea981
+  check_paid_trace.py a261ece5a3e26ecc83c2dd9209a48e7c838a6d81
+  check_physical_necessity.py e6dad222d7f18de7b21c3c453bdae20296b6d555
+  check_reproduction.py 7e91f732c023a709a6e53d4a62f604d662e934e9
+  Reproduction.lean e2e7aaaaeaec80dc971b3909f69271756ba90599
+Python 3.9.6, NumPy 2.0.2 scipy-openblas (macosx_11_0_arm64), SciPy 1.13.1,
+SymPy 1.14.0, mpmath 1.3.0. No changes to the source checker.
+The local Accelerate build raised a matmul RuntimeWarning at input size 4097.
+The complete run below used the same NumPy release on OpenBLAS, with warnings fatal.
+python3 -B -W error -u 90_ARCHIVE/d0_paid_existence_2026_12_21/check_reproduction.py
+D 1805 old 1 slot 0 n1 396 392 lost [8, 12, 8] first rejected pair (1, 8)
+D 460315 old 256 slot 11 n1 101768 101764 lost [8, 12, 8] first rejected pair (1, 8)
+Crossed old choices and new slot 11, n1 ((101764, 101768), (101768, 101772))
+D 36883 old 1 slot 0 n1 6328 6320 lost [32, 48, 56, 48, 32] first rejected pair (1, 32)
+Upper bound on width / (u P), 5 growing prefixes < 1/31
+Unit-price test separates all strict integer savings at caps 0..15
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+n, central row 66 (both signs), one-step saving, pair separation, maximum node and link changes over both presentations
+8 0.1875 0.1875 0.19148254395 0.38296508789 7.1526e-07 0
+Extra affordable one-address changes per old changed sign, exact first-stage ratio 1.02124023438
+16 0.1875 0.1875 0.18998265266 0.37996530533 1.1176e-08 0
+Extra affordable one-address changes per old changed sign, exact first-stage ratio 1.01324081421
+32 0.1875 0.1875 0.18923181295 0.37846362591 1.7462e-10 0
+Extra affordable one-address changes per old changed sign, exact first-stage ratio 1.00923633575
+64 0.1875 0.1875 0.18885833560 0.37771667121 2.7285e-12 0
+Extra affordable one-address changes per old changed sign, exact first-stage ratio 1.00724445656
+One-step limit 0.188485821211. Denominator Xi/M.
+Conditional price resolution. No physical budget assumed. GR_closed=false.
+
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+cd 03_FORMALIZATION
+lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/Reproduction.lean
+'D0.Reproduction.affordable_rungs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Reproduction.one_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Reproduction.new_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Reproduction.equal_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Reproduction.lost_rights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Reproduction.same_graph' depends on axioms: [Quot.sound]
+'D0.Reproduction.all_deadlines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Reproduction.coarse_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Reproduction.width_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Reproduction.price_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Reproduction.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Reproduction.accumulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scope. Finite contact sets and counts use the occupied operators.
+The field check uses signed integer responses and the exact reduced cube sum.
+The threshold arithmetic is conditional. The toy caps and multipliers 1, 256,
+256^5 test integer rounding. They do not identify an actual resource.
+Lean covers the finite inequalities, not the analytical limits or physical admission.
+GR_closed=false.
