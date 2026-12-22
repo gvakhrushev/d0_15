@@ -1,5 +1,5 @@
-D0 #461. Finite requests and conditional stationarity, independent of a global minimum.
-Source #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd. Prior #461 e515e6bca8e706494f6aa50f19743e6481a69a6b.
+D0 #461. One limiting bit, corrections and full stationarity.
+Source #334 a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd. Prior #461 f7fad2cabe9cff19e6a5ad987562629bab90fed8.
 Git blobs
   D0_GR_CLOSURE_CONTRACT_RU.md da1dc59d4221552469a2b16d84fcfbc7008c0df6
   check_gr_execution.py 7c141ee6de3a9291862a58d3b21a8e6425cea981
@@ -15,11 +15,15 @@ Git blobs
   NECESSITY_RU.md 2c7ddbe596a2259aa10e853856df9f169ccb8d7e
   WORK_ORDER_RU.md 3328f1ab332cab5f33d5fe229c81c34237f03ad0
   CLOSURE_RU.md 83f2753811d73968a3ddf9e1608013c88d700451
-  check_selection.py 42e8778f53ce6e31252c78d7602d5a7bdf3abbdd
-  Selection.lean 0ab54704dba11c2e5807ea32882cac2b5fdcb898
-  SELECTION_RU.md 261dd4690219b8e625716a7f4912c4616b56e13b
+  check_selection.py 9c6a149b377355a078fbc04581f79781860b173c
+  Selection.lean 235865653557e1590106bd188dda9b3238de3db4
+  SELECTION_RU.md 946f825c74dfe882dda2a5fe8603a97f6938cccc
 
-python3 -B -W error -u 90_ARCHIVE/d0_paid_existence_2026_12_21/check_selection.py
+The system Accelerate build reports a RuntimeWarning in complete_birth.
+Used NumPy 2.0.2 with scipy-openblas and SciPy 1.13.1 as in REPRODUCTION_RU.md.
+Warnings are fatal throughout. From the repository root with that PYTHONPATH
+p=90_ARCHIVE/d0_paid_existence_2026_12_21
+python3 -B -W error -u "$p/check_selection.py"
 Python 3.9.6 NumPy 2.0.2
 Matched open weights, different closed counts: 6320 6328
 Sixth-difference separation: raw radius 128, shift 1024
@@ -27,16 +31,86 @@ Issued mass on nine centres 5/6 distinct alternatives 18
 Conditional survival bound after 128 releases 0.078103575
 Golden prefix tests: 2p > 1 > 2p^2, each signed draw has mass >= 1/(4m).
 two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+case,goal,shared,one,two,four
+0,1,1,1,1,1
+1/4,0,1,0,0,0
+1/16,0,1,1,0,0
+1/32,0,1,1,1,0
+1/64,0,1,1,1,1
+Two independent runs, 4 of 6 overlapping inputs, n=8, response gap
+flat 1 pairs 57600 shared reconstruction 1
+curved 1 pairs 57600 shared reconstruction 1
+affine 5/9 pairs 57600 shared reconstruction 1
+lapse 7/9 pairs 57600 shared reconstruction 1
+Two extremal orientations, m=floor(sqrt(n)), spread in reference units
+n, m, curved e11, lapse e11, affine y, flat y
+8 2 0.0263151686 2.66666714 4 0
+16 4 0.0134794607 5.33333339 8 0
+32 5 0.00418651791 6.66666667 10 0
+64 8 0.00167658213 10.6666667 16 0
+Affine and flat controls on m=n^2 different y addresses at time zero
+n, m, affine gap, n*gap, flat gap, shared reconstruction
+8 64 0.0703860922 0.5630887374 1 1
+16 256 0.0352446355 0.5639141678 1 1
+32 1024 0.0176287724 0.5641207170 1 1
+64 4096 0.0088151932 0.5641723661 1 1
+Four simultaneous 74-input changes evaluated by the original counter.
 n, d, maximum gain / reference on the curved solution and on the lapse, winning rows
 8 2 0.200940593 1.33333102862 [(5, -1)]
 16 4 0.203526344 2.66666653752 [(5, -1)]
 32 5 0.128080807 3.33333333178 [(5, -1)]
 64 8 0.102790803 5.33333333341 [(5, -1)]
 1184 signed jumps and 4 saddle comparisons on original integer counts.
-Conditional selection law only. GR_closed=false.
+Conditional results. No M1 requirement of anonymous readout. GR_closed=false.
 
-Lean 4.30.0, existing mathlib build. From 03_FORMALIZATION
+Additional exact checks with the same integer counter and dependencies
+cd "$p"
+python3 -B -W error -u - <<'PY'
+from check_selection import *
+markers=c.literal_retention()
+for n in (8,16,32,64):
+    b=96*n**40
+    v,w=[joint_count(n,'affine',markers,[item]) for item in [(66,-1),(70,1)]]
+    assert v==w+b==b
+    for m in (1,2,4,8,16,32):
+        for z in range(-m,m+1,2):
+            tags=set()
+            for j in range(m+1):
+                x=(2*j-m)*b
+                tag=(x-z*b)//b
+                t=z*b+(tag+1)*b
+                assert x<t<=x+b
+                tags.add(tag)
+            assert len(tags)==m+1
+    print(n,"delta66/b",v//b,"delta70/b",w//b,"equal tagged totals",v==w+b,"correction sizes", [m+1 for m in (1,2,4,8,16,32)])
+PY
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+8 delta66/b 1 delta70/b 0 equal tagged totals True correction sizes [2, 3, 5, 9, 17, 33]
+16 delta66/b 1 delta70/b 0 equal tagged totals True correction sizes [2, 3, 5, 9, 17, 33]
+32 delta66/b 1 delta70/b 0 equal tagged totals True correction sizes [2, 3, 5, 9, 17, 33]
+64 delta66/b 1 delta70/b 0 equal tagged totals True correction sizes [2, 3, 5, 9, 17, 33]
+
+Redundancy control using #463 cbb8eafb9dbe5351b196df8eac965534a7ace9db
+  tools/check_criteria.py 7a5d599f4028e71cb4543ea87c1d630d24c6b583
+For the CSV above, run audit on the header and four rows, then all five.
+The first result detects removable checks. The second finds a false positive.
+{"scope": "supplied cases only", "cases": 4, "rejected_valid": {}, "admitted_invalid": [], "ok": false, "removable_individually": ["shared", "one", "two"], "keep": ["four"], "loss_if_removed": {"four": "1/4"}}
+{"scope": "supplied cases only", "cases": 5, "rejected_valid": {}, "admitted_invalid": ["1/64"], "ok": false}
+
+Lean 4.30.0 arm64, existing Mathlib build 6988106320cbae4bcbd5d142075946f7fe08a7b7.
+Verified that lean-toolchain and lake-manifest.json match this checkout.
+From 03_FORMALIZATION, with the absolute path to the file from this PR
 lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/Selection.lean
+'D0.Selection.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.readout_span' depends on axioms: [propext, Quot.sound]
+'D0.Selection.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.repeated_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.correction_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.window_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Selection.middle_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Selection.changes_bound' depends on axioms: [propext, Quot.sound]
 'D0.Selection.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Selection.two_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -48,10 +122,10 @@ lake env lean -DwarningAsError=true ../90_ARCHIVE/d0_paid_existence_2026_12_21/S
 'D0.Selection.no_persistent_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Selection.quiet_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Scope. The owner’s integer experiment is unchanged. The 1184 comparisons
-use its joint mode on a single component at one point in two backgrounds.
-The sample uses the actual 74 input types and both signs. The proof of
-uniform bounds, the full variation and both limits are in SELECTION_RU.md.
-Lean verifies finite and probability inequalities, termination and
-compactness. A physical choice of the successful setting and the cost of
-implementing that choice have not been derived from M1. GR_closed=false.
+Scope. The checks use the original integer counter for actual finite inputs.
+The 240 by 240 trials condition on six slots, the growing affine sample on
+one time slice. Lean checks the finite and sequence lemmas, including the
+repeated-label bound and recovery by a correction tag. The field estimates
+and both limits are mathematical arguments in SELECTION_RU.md. Physical
+admission of the limiting readout and the price of realizing it remain open.
+GR_closed=false.

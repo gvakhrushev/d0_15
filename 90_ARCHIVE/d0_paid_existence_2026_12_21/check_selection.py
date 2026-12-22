@@ -1,11 +1,11 @@
-"""D0 #461. Conditional probabilities of alternatives at a fixed past.
+"""D0 #461. Stabilization of a comparison and selection at a fixed past.
 
 Use the #334 integer displacements and admissions. The probability law for
 the selection of orders is a separate mathematical input (SELECTION_RU.md).
 """
 from collections import defaultdict
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
 from math import comb, isqrt
 import sys
 
@@ -141,24 +141,120 @@ def curved(X):
     return c.scene.field(1.21+np.einsum("ij,j->i", X, c.scene.P[0]))
 
 
-def jumps(n, sample, markers):
-    # All affected loops of an outgoing link pass through its base.
-    # The owner evaluates the union at the base in joint mode.
-    spacing = 96*n**40
-    d = isqrt(n)
-    for i, sign in product(range(74), (-1, 1)):
+def joint_count(n, sample, markers, changes):
+    # A node and its outgoing links have all affected loops in the
+    # owner's joint support. Return the integer change of K in q*D2 units.
+    inputs = {}
+    for i, step in changes:
         point = [0]*4
         if 16 <= i < 64:
             point[((i-16)//6) % 4] = 1
-        u = np.zeros(74, dtype=int)
-        u[i] = sign*d
-        raw = original(n, sample, markers, {tuple(point): u})
-        yield i, sign, F(-raw, spacing)
+        u = inputs.setdefault(tuple(point), np.zeros(74, dtype=int))
+        assert u[i] == 0
+        u[i] = step
+    return -original(n, sample, markers, inputs)
+
+
+def jumps(n, sample, markers):
+    for i, sign in product(range(74), (-1, 1)):
+        count = joint_count(n, sample, markers, [(i, sign*isqrt(n))])
+        yield i, sign, F(count, 96*n**40)
+
+
+def distinguishability(counts, b):
+    # Ordered, independent runs. Check the actual integer comparator,
+    # including ties, before using its concentration formula.
+    changed = 0
+    for v, w in product(counts, repeat=2):
+        plus, minus = v+b >= w, v >= w+b
+        assert plus-minus == int(-b <= v-w < b)
+        changed += plus-minus
+    assert all((v+b >= v) and (v < v+b) for v in counts)
+    return F(changed, len(counts)**2)
+
+
+def affine_controls(markers):
+    # Goal from the continuum y equation at the origin, choices from
+    # the independent integer experiment. One slot in each of m copies.
+    n = 8
+    b = 96*n**40
+    print("case,goal,shared,one,two,four")
+    for slope in (F(0), F(1, 4), F(1, 16), F(1, 32), F(1, 64)):
+        def field(x):
+            v = np.zeros((len(x), 74))
+            v[:, :16] = np.eye(4).ravel()
+            v[:, 64] = c.a*np.tanh(np.log1p(float(slope)*x[:, 0])/4)
+            return v
+        low, high = [joint_count(n, field, markers, [(66, r)]) for r in (1, -1)]
+        assert (low, high) == (-4*slope*b, 4*slope*b)
+        goal = int(3*slope/4 == 0)
+        checks = [int(m*(high-low) < b) for m in (1, 2, 4)]
+        print(slope, goal, int(high-high < b), *checks, sep=",")
+
+
+def blind_bit(markers, lapse):
+    # Restricted exact controls for the theorem, not a simulation of
+    # uniform sampling on the entire spacetime volume.
+    n = 8
+    b = 96*n**40
+    assert distinguishability([0, b], b) == F(3, 4)
+    axes = (0, 5, 16, 64, 66, 70)
+    print("Two independent runs, 4 of 6 overlapping inputs, n=8, response gap")
+    for label, sample, expected in (("flat", "flat", 1), ("curved", curved, 1),
+                                    ("affine", "affine", F(5, 9)), ("lapse", lapse, F(7, 9))):
+        counts = [joint_count(n, sample, markers, zip(sites, word))
+                  for sites in combinations(axes, 4)
+                  for word in product((-1, 1), repeat=4)]
+        assert len(counts) == 240
+        p = distinguishability(counts, b)
+        print(label, p, "pairs", len(counts)**2, "shared reconstruction", 1)
+        assert p == expected
+
+    # Each slot is in a separate old copy. Exhaust the signed block
+    # by its two extreme counts. No bound on computation time is inferred.
+    print("Two extremal orientations, m=floor(sqrt(n)), spread in reference units")
+    print("n, m, curved e11, lapse e11, affine y, flat y")
+    for n in (8, 16, 32, 64):
+        b, m = 96*n**40, isqrt(n)
+        spread = []
+        for sample, i in ((curved, 5), (lapse, 5), ("affine", 66), ("flat", 66)):
+            pair = [joint_count(n, sample, markers, [(i, s)]) for s in (-1, 1)]
+            spread.append(F(m*abs(pair[1]-pair[0]), b))
+        assert spread[0] < 1 <= spread[1] and spread[2:] == [2*m, 0]
+        print(n, m, *("%.9g" % float(v) for v in spread))
+
+    print("Affine and flat controls on m=n^2 different y addresses at time zero")
+    print("n, m, affine gap, n*gap, flat gap, shared reconstruction")
+    for n in (8, 16, 32, 64):
+        b, m = 96*n**40, n*n
+        for sign in (-1, 1):
+            delta = [(66, sign)]
+            assert joint_count(n, "flat", markers, delta) == 0
+            assert joint_count(n, "affine", markers, delta) == -sign*b
+        # y enters only at the base of each loop. No other y can affect
+        # those terms. Every base has the same affine data on this slice.
+        p = F(sum(comb(m, k)**2 for k in range(m+1)), 4**m)
+        assert p == F(comb(2*m, m), 4**m)
+        assert F(1, 4*m) <= p*p <= F(1, m+1)
+        print(n, m, "%.10f %.10f" % (float(p), float(n*p)), 1, 1)
+    # Four real joint calls, with every one of the 74 slots touched before
+    # any internal equation is imposed. Cross terms must not be discarded.
+    for sample in (curved, lapse):
+        for sign in (-1, 1):
+            steps = [(i, sign*(-1)**i) for i in range(74)]
+            v = joint_count(32, sample, markers, steps)
+            if sample is curved:
+                assert abs(v) < 96*32**40
+            else:
+                assert abs(F(v, 96*32**40)-sign*F(2, 3)) < F(1, 1000)
+    print("Four simultaneous 74-input changes evaluated by the original counter.")
 
 
 def fields():
     markers = c.literal_retention()
     lapse = core(np.diag([1., -1., -1.])/16)
+    affine_controls(markers)
+    blind_bit(markers, lapse)
     print("n, d, maximum gain / reference on the curved solution and on the lapse, winning rows")
     for n in (8, 16, 32, 64):
         sol = list(jumps(n, curved, markers))
@@ -180,7 +276,7 @@ def fields():
         # Lower bounds 33*j(1)>=33/2^20 and log(phi)>1/3.
         assert 11*96*n**41 > 2**20*80*n**6
     print("1184 signed jumps and 4 saddle comparisons on original integer counts.")
-    print("Conditional selection law only. GR_closed=false.")
+    print("Conditional results. No M1 requirement of anonymous readout. GR_closed=false.")
 
 
 if __name__ == "__main__":
