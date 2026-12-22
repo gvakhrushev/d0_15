@@ -36,24 +36,24 @@
 
 `prospective-native-selection` → `constitutive`, `native_sector`, `gr_operational_realization`
 
-Показание о единичном шаге до возврата даёт |ΔK*| ≤ 16G. Два запроса по номеру, полное раскрытие и последнее вручение связывают оплату на всех стадиях. Первое общее ослабление входит в (Ск86ж). Его вклад в полную норму после нормировки исчезает по (Ск86з).
+Если прежняя буква различима без одного нового места или сохранено её измерение при действительном продолжении, то |ΔK*| ≤ 16G. При двух подтверждениях и ограниченном доступе к управляющим буквам вклад неизвестной раскладки платежей в полную норму равен O(n⁻¹⁵). При свободном доступе остаётся невязка 7δ/75.
 
 **Что проверить дальше**
 
-Применимы ли §7.7ж.5 и §7.7с.2 одновременно? Проследить вход и момент каждого из двух ответов, возможность повторения и оплату ожидания до g. Исключить раздельный отбор по срокам. Сверить 74 строки и оба предела на том же носителе.
+Можно ли на том же процессе заменить VJg на Jg или прочесть также c? Проверить физический срез прежнего сравнения и входы начисления до каждого платежа. Сопоставить оба конца всех 74 проб до исключения внутренних переменных и пройти оба предела.
 
 <details><summary>Результаты, условия и исходные материалы</summary>
 
-- [two-verdicts-same-clock-price](https://github.com/gvakhrushev/d0_15/blob/23886b1b47c1e0538ec447f7ddd5b29169397805/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md) `native-programme-v1` · `family` — В §7.7ж.5 один ранний разряд ограничивает изменение числа совпадений величиной 16G. В §7.7с.2 на тех же часах совпадение выданных подписей определяет все расходы после первой команды. Сжатие с оплаченной последней передачей фиксирует отношение весов двух детей. Общее ослабление на входе меняет тепло и одну строку архива. В полной норме после деления на действительное усиление эта поправка равна O(n⁻⁴²). При указанных условиях из 74 сравнений и 32 внутренних уравнений остаются 42 строки, в пределе получается (Ск17). Для вычислимых регулярных решений дано обратное построение.
+- [two-verdicts-same-clock-price](https://github.com/gvakhrushev/d0_15/blob/d55d7243cd820e5790cc4cbe482e645586f25ccc/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md) `native-programme-v1` · `family` — В §7.7с.5 на заданной передаче с занятыми местами равносильны три требования. Старую букву можно сверить без одного нового места. Прежний детектор совместим с действительным продолжением. На обеих подачах верны все внутренние ответы о единичном шаге. Отсюда |ΔK*| ≤ 16G. При оплате §7.7г или ограничении доступа §7.7с.4 обе волны входят в источник с одинаковым весом. После решения 32 из 74 строк остаётся 42. Даны прямой предел (Ск17) и восстановление каждого вычислимого регулярного решения.
 
 ### Материалы
 
-- [§§7.7ж.5, 7.7с.2. Первый ответ и цена тех же часов](https://github.com/gvakhrushev/d0_15/blob/23886b1b47c1e0538ec447f7ddd5b29169397805/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
-- [Lean. Ранний разряд, пересечение выдач и оплата после первой команды](https://github.com/gvakhrushev/d0_15/blob/23886b1b47c1e0538ec447f7ddd5b29169397805/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean)
-- [Обе подачи на 74 строках, перенос доплаты и контроль 3/16](https://github.com/gvakhrushev/d0_15/blob/23886b1b47c1e0538ec447f7ddd5b29169397805/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py)
-- [Допуск, цена и реакции в условиях A–D](https://github.com/gvakhrushev/d0_15/blob/23886b1b47c1e0538ec447f7ddd5b29169397805/02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
+- [§§7.7с.4–5. Старая буква и вес двух полей](https://github.com/gvakhrushev/d0_15/blob/d55d7243cd820e5790cc4cbe482e645586f25ccc/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
+- [Lean. Одно невидимое место, отклик прежнего входа и ошибка полной цены](https://github.com/gvakhrushev/d0_15/blob/d55d7243cd820e5790cc4cbe482e645586f25ccc/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean)
+- [Проверка обеих подач, продолжение с ошибками и скрытые доплаты](https://github.com/gvakhrushev/d0_15/blob/d55d7243cd820e5790cc4cbe482e645586f25ccc/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py)
+- [Допуск, цена и реакции в условиях A–D](https://github.com/gvakhrushev/d0_15/blob/d55d7243cd820e5790cc4cbe482e645586f25ccc/02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
 - [Почему выводы о продолжении используют заданную оптимальность](https://github.com/gvakhrushev/d0_15/blob/9dabfa0f3782d51496d26784415d7896b8a7652a/03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean)
-- [Исходная цена Cost−Info, веса историй и оператор](https://github.com/gvakhrushev/d0_15/blob/23886b1b47c1e0538ec447f7ddd5b29169397805/01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md)
+- [Исходная цена Cost−Info, веса историй и оператор](https://github.com/gvakhrushev/d0_15/blob/d55d7243cd820e5790cc4cbe482e645586f25ccc/01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md)
 - [Все 327 циклов при заданном стационарном токе](https://github.com/gvakhrushev/d0_15/blob/bf82fb54c63bbe95aee5e459a30f17a27f576519/02_REGISTRY/research/A4D_GLOBAL_327_BOOK_FISHER_CAR16_MAGNETIC_WICK_AND_DARK_REVIVAL_2026_10_20.md)
 - [Передача знака Q8 и открытая оплата прежнего канала](https://github.com/gvakhrushev/d0_15/blob/fb5d6a57948d3469a4839be27ec45a7d763985ce/02_REGISTRY/research/A4D_LITERAL_GOLDEN_M1_FUTURE_MDL_Q8_ORDER_PORT_TYPED_BRIDGE_2026_10_20.md)
 - [Условная эквивалентность по наблюдаемому отклику](https://github.com/gvakhrushev/d0_15/blob/73bcbe9e9c826cf9e6868c04071e9d23f9cb0049/02_REGISTRY/research/A4D_BOOK_CAR_HOLST_WEYL_BRANSDICKE_EINSTEIN_UNIVERSALITY_2026_10_20.md)

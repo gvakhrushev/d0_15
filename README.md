@@ -26,35 +26,25 @@ is available for specified equations. The [proposed derivation on one record](02
 starts with a verdict that must stay verifiable after a loss. It recovers
 the local equations with two scalar fields conditional on how that record is read and paid for.
 
-### From one early answer to the full cost
+<a id="from-one-early-answer-to-the-full-cost"></a>
 
-**What does the first reader see?** Did a mark rise by one without
-wrapping around? The sender commits a bit before the last letter arrives.
-A receiver with just that bit has to answer before the return. Only at the
-last mark is the answer always no. This bounds the change in the number
-of matching bits. The proposed application awaits independent review.
+### One record, two tests
 
-**What fixes the full cost?** [Two numbered requests](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи)
-use the same delivered names to compare charges. For a contraction the
-first common charge remains unknown. The calculation retains its effect
-on both terms of the action and bounds it after normalization. See the
-[research ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
-and run `python3 -B tools/gr_assembly.py firewall` for independent review status.
+1. **What can the second reader tell?** Did a mark rise by one without
+   wrapping around? In [one proposed test](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) a wrong answer
+   makes two old records indistinguishable when one new letter is withheld.
+   [The same test in Lean](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L3330-L3401) shows why
+   every occupied name matters.
+2. **Which field pays?** Move a charge between the two ends of a transfer.
+   [Every completed transfer can agree](90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h)
+   while the two fields acquire different weights. On the same clock, test
+   [the weight of active requests](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) or establish
+   [which letters the charging rule can read](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания).
 
-1. **Check the bit.** Two of nine questions require correction when the old
-   name changes. [Lean checks the identity](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L1282-L1292).
-   Read the bit before reversal. Opening that contact leaves `2l−4` adjacent
-   pairs. At `l=2` the price no longer detects the field.
-2. **Check the price.** Move a charge through a waiting address. All
-   [receipts by number](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5121-L5268) can still agree.
-   [The paid final exchange](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2986-L2997)
-   detects the change if the complete transfer is a contraction.
-   Count every setting and failure in the [full price](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения).
-3. **Check both limits.** [Two marks](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
-   bound each of the 74 responses before 32 internal equations are solved.
-   Regular solutions in scope pass the test on refinement. A
-   [residual of 3/16](02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md)
-   survives continuous changes of exact names and fails the refined test.
+[Book 07](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record)
+takes both tests through the 74 responses, the 32 internal equations and
+the two directions of the limit. The [ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
+links each open physical step to a test that could disprove it.
 
 A minimum over ways of implementing a task does not give a minimum over
 physical fields. In [ProspectiveExecution](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157)
