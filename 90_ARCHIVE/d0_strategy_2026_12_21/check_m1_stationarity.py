@@ -1247,6 +1247,278 @@ def comparison_unit(c, markers):
             assert ratio == Q(3,16)*det and wide == 2*sheet
 
 
+def first_wait(c, markers):
+    """One stopped binary probe on the paid input, with the actual
+    first two birth places and the full old g (not the passive R)."""
+    from scipy import sparse
+
+    v = revised_clock(c, markers, "23886b1b47c1e0538ec447f7ddd5b29169397805",
+                      "e3a6a63bfd224176038aa9c393ec7be9edb77f69f1dc2e98b12a4aa587e47112")
+    p,s,z = v.p,math.sqrt(v.p),v.z
+    nominal = np.array([p,p**3,p**4])
+
+    def check(clock):
+        S,g,R,P = (clock[k] for k in ("S","g","R","P"))
+        n,f = S.shape
+        end = g.shape[0]
+        assert f+end==n
+        V = sparse.block_diag((S,g),format="csr")
+        assert V.indptr[2]==0 and np.all(np.diff(V.indptr)[2:]==1)
+        assert np.array_equal(P.diagonal()[2:5],[1,1,0])
+        assert np.array_equal(V.indices[:3],[0,1,1])
+        assert np.allclose(V.data[:3],[1,s,p],rtol=0,atol=1.e-14)
+        # Recover ancestry through the actual handoffs. No dropped
+        # errors, uncharged R edges or history copies.
+        parent = np.r_[0,1,V.indices]
+        path = np.arange(n,n+end)
+        before = [path]
+        for _ in range(clock["ticks"]):
+            path = parent[path]
+            before.append(path)
+        route = np.stack(before[::-1])
+        assert np.all(route[0,:1]==0) and np.all(route[0,1:]==1)
+        early = route[1]-2
+        assert np.array_equal(np.unique(early),[0,1,2])
+        assert len(np.unique(route[-2]))==end
+        terminal = route[-2]-f
+        assert np.array_equal(terminal,g.indices)
+        assert np.array_equal(np.unique(route[2][early==2]),np.where(parent==4)[0])
+        # At each delivery use the coarse projector on the entire group.
+        def masses(mult):
+            entries = np.r_[s,p,V.data]*mult
+            weights = np.prod(entries[route]**2,axis=0)
+            start = entries[2:5]**2*np.array([p,p*p,p*p])
+            finish = np.bincount(early,weights=weights)
+            assert np.all(start>=finish-2.e-12)
+            total = finish.sum()
+            q = finish/total
+            mixed = finish[2]/(start[0]+start[1]+finish[2])
+            gap = finish[2]*sum(start[:2]-finish[:2])/(total*(sum(start[:2])+finish[2]))
+            assert abs(q[2]-mixed-gap)<1.e-12
+            return weights,q,mixed
+
+        unit = np.ones(n+end)
+        ref,q,r = masses(unit)
+        assert abs(r-p**4)<1.e-12 and np.max(abs(q-nominal))<1.e-12
+        # A common first payment and the undetected shift into the
+        # waiting child give the same stopped and ordinary distributions.
+        common = unit.copy()
+        common[2:5] = p
+        moved = common.copy()
+        moved[4] = 1.
+        moved[parent==4] = p
+        for sample in (common,moved):
+            w,q,r = masses(sample)
+            assert abs(r-p**4)<1.e-12 and np.max(abs(q-nominal))<1.e-12
+            assert np.max(abs(w/ref-p*p))<1.e-12
+            raw = V.multiply(sample[:,None])
+            assert np.max(raw.multiply(raw).sum(axis=0))<=1+1.e-12
+
+        # A test vector using BA only witnesses failure of contraction.
+        # k is the first detail of actual g, on the full final input.
+        def inner(a,b):
+            return float(np.einsum("i,i->",a,b))
+        k = ((-p*R.getrow(3)+s*R.getrow(4))@g).toarray().ravel()
+        reached = terminal[early==1]
+        assert np.all(k[reached]!=0)
+        norm = math.sqrt(inner(k[reached],k[reached]))
+        assert abs(norm**2-p)<1.e-12
+        e = np.zeros(end)
+        e[reached] = k[reached]/norm
+        last = R@(g@e)
+        assert abs(inner(last,last)-1)<1.e-12
+        root = S.getcol(1).toarray().ravel()
+        assert abs(inner(last,root))<1.e-12
+        root[3] *= p
+        assert abs(inner(root,root)-p)<1.e-12
+        dot = inner(last,root)
+        diff = last+dot*root
+        excess = inner(diff,diff)-(1+dot**2)
+        assert abs(dot**2-p**8)<1.e-12 and abs(excess-p**7)<1.e-12
+
+        # Omitting each of the three one-sided inequalities separately.
+        # All three altered clocks are genuine contractions U diag(t).
+        fee = unit.copy()
+        fee[n:] = p
+        _,q,r = masses(fee)
+        assert np.max(abs(q-nominal))<1.e-12 and r<p**4
+        assert abs(r-p**6/(1-p**4+p**6))<1.e-12
+        # Reception which instead draws from the final addresses passes.
+        assert abs(np.sum(ref[early==2]*p**2)/np.sum(ref*p**2)-p**4)<1.e-12
+        late = unit.copy()
+        late[n+np.flatnonzero(early==2)] = p
+        _,q1,r1 = masses(late)
+        assert q1[0]>p and q1[2]<p**4 and abs(q1[2]-r1)<1.e-12
+        early_A = unit.copy()
+        early_A[2] = p
+        # One further debit at g only on the proper BBB subcylinder.
+        # In the common raw basis these are columns of the last handoff.
+        bbb = (early==2)&(P.diagonal()[route[2]]==0)
+        assert abs(np.sum(ref[bbb])-p**6)<1.e-12
+        early_A[n+np.flatnonzero(bbb)] = p
+        _,q2,r2 = masses(early_A)
+        assert q2[0]<p and q2[2]>p**4 and abs(q2[2]-r2)<1.e-12
+        print("First BB: ticks, exits, BA columns, detail norm^2, excess, mixed after g fee",
+              clock["ticks"],end,len(reached),*(round(x,12) for x in (norm**2,excess,r)),flush=True)
+
+        # A has no prescribed fee, even on the same physical comparison.
+        # Make its other receipts alternate between one and two extra
+        # units, in different phases in the two settings. On B only the
+        # very first transfer carries a debit. All powers are nonzero.
+        Arows = route[1:,0]
+        def odds(data, early_eff, late_eff):
+            # One accepted beam at BA, the same occupied set at BB
+            # for both questions. Use no per-name correction.
+            early_b = data[3]**2*p**3
+            spectrum = np.prod((np.r_[s,p,V.data]*data)[route]**2,axis=0)
+            late_y,late_z = np.bincount(early,weights=late_eff*spectrum)[1:]
+            return np.array([late_z/(early_b*early_eff),late_z/late_y])
+
+        arbitrary = common.copy()
+        arbitrary[Arows] = p**(1+np.arange(len(Arows))%2)
+        scalar = p**4
+        fixed = odds(arbitrary,scalar,scalar*np.ones(end))
+        assert np.max(abs(fixed-p))<1.e-12
+        # Positive arbitrary efficiencies. The two recovered residuals
+        # are exactly the two losses plus the corresponding variances.
+        late_eff = scalar*(1+((np.arange(end)%7)-3)/8)
+        r1,l1 = odds(arbitrary,scalar,late_eff)
+        r2,l2 = odds(arbitrary,scalar**2,late_eff**2)
+        var = np.bincount(early,weights=(late_eff/scalar-1)**2*ref/p**3)
+        assert min(var[1:])>0
+        assert abs(1-2*r1/l1+r2/l2-var[1])<1.e-12
+        assert abs(p-2*r1+r2-var[2])<1.e-12
+        # Two different receivers. Both factors are responses solely
+        # to the second B birth. On every terminal name the joint
+        # response is the product. After grouping it need not be a square.
+        delayed = P.diagonal()[route[2]]==0
+        bad = arbitrary.copy()
+        bad[n+1:] *= p
+        e = np.where(delayed,1-s,1+p*s)*scalar/p**2
+        h = np.where(delayed,1+1/s,1-s)*scalar/p**2
+        assert np.all((e>0)&(e<1)&(h>0)&(h<1))
+        for eff, base_eff in ((e,scalar),(h,scalar),(e*h,scalar**2)):
+            assert np.max(abs(odds(bad,base_eff,eff)-p))<1.e-12
+        once,twice = odds(bad,scalar,e),odds(bad,scalar**2,e**2)
+        assert 2*once[0]-twice[0]<p
+        assert 2*once[0]/once[1]-twice[0]/twice[1]<1
+        print("B only: two odds, true BB/BA across dates, two unequal sensors, repeat",
+              *(round(float(x),11) for x in (*fixed,odds(bad,1,np.ones(end))[0],
+                                             odds(bad,scalar**2,e*h)[0],twice[0])),flush=True)
+        # Retain both terms in the comparison of working orders. Only
+        # two entrance columns change. In particular the last input is
+        # not removed from the first delayed row.
+        if end>4097:
+            return None
+        U = sparse.hstack([S,R@g],format="csr")
+        gamma = np.ones(n)
+        gamma[:2] = p
+        T = U@sparse.diags(gamma)
+        base = sparse.hstack([clock["bare"],R@g],format="csr")@sparse.diags(gamma)
+        G = clock["gauge"]
+        diag = sparse.diags(gamma**2)
+        def err(x):
+            return np.max(abs(x.data),initial=0.)
+        assert err((diag-T-T.T)@G-G@(diag-base-base.T))<1.e-12
+        Q = sparse.eye(n)-P
+        D = Q@T@P
+        gram = D@D.T
+        eigen = gram.diagonal()
+        assert err(gram-sparse.diags(eigen))<1.e-12
+        assert abs(eigen[4]-p-p**4)<1.e-12
+        # All of A lies in P, also after g. Its entire variable payment
+        # drops from this detector, while remaining in the heat.
+        Acols = route[:-1,0]
+        assert P.diagonal()[Acols].min()==1
+        for phase in (0,1):
+            rates = gamma.copy()
+            rates[Acols] = p**(1+(phase+np.arange(len(Acols)))%2)
+            TT = U@sparse.diags(rates)
+            assert err(Q@TT@P-D)<1.e-12
+            hh = sparse.diags(rates**2)-TT-TT.T
+            delta = hh-(diag-T-T.T)
+            assert np.max(abs(delta).sum(axis=1))<=3+1.e-12
+            assert np.max(abs(delta).sum(axis=1))>.1
+        return base,-33*np.log1p(-z*eigen).sum()
+
+    one = np.arange(4)
+    swap = np.array([0,2,1,3])
+    a,b = [check(v.complete_birth([one,one,op],t,mode="initial"))
+           for t,op in enumerate((one,swap))]
+    assert (a[0]-b[0]).nnz==0
+    assert abs((b[1]-a[1])+132*math.log1p(-z))<1.e-11
+    old = v.complete_birth([one,swap],1,mode="released")
+    check(v.complete_birth([one,one],0,old,(11,[one,swap],1),"released"))
+    print("First BB: same heat and full price difference",
+          "%.12g" % (b[1]-a[1]),flush=True)
+
+
+def occupied_handoff(v):
+    """Single-contact capacity, all inputs to the four old Q8 commands,
+    and the sharp distinction between a handoff and a full product."""
+    # All integer exponents below multiply p in the amplitude. At the
+    # boundary of the dimension inequality different scales are possible
+    # for any split of the excess input and the changed part of the gate.
+    d = 16
+    for extra in range(d+1):
+        old = np.r_[np.zeros(d,int),np.ones(extra,int)]
+        new = np.r_[np.zeros(extra,int),np.ones(d,int)]
+        r = np.count_nonzero(new-old)
+        assert (d+extra)+r==2*d
+        assert np.all(old[:d]==0) and np.all(new[-d:]==1)
+
+    action = v.issued.matrix("XXX")
+    ops = np.array([action[i,s] for (i,s) in ((0,1),(0,-1),(2,1),(2,-1))],int)
+    assert np.all(np.sort(ops,axis=1)==np.arange(d))
+    price = np.zeros(d,dtype=int)
+    price[0] = 1
+    # Present every old name independently in every occupied position.
+    # The second list is untouched and repeats each column d**4 times.
+    inputs = np.indices((d,)*4,dtype=int).reshape(4,-1)
+    width = inputs.shape[1]
+    counts, permutations, charges, tours = [],[],[],[]
+    for order in ((0,1,2,3),(0,2,1,3)):
+        dest = np.array([ops[j,inputs[i]] for i,j in enumerate(order)])
+        fee = 1+price[inputs]-price[dest]
+        assert fee.min()==0 and fee.max()==2
+        out = np.roll(dest,1,axis=0)
+        perm = np.ravel_multi_index(out,(d,)*4)
+        assert np.array_equal(np.sort(perm),np.arange(width))
+        # A deliberately biased payment, without end corrections.
+        unbalanced = (fee+((dest==1) & (np.arange(4)[:,None]==1))).sum(axis=0)
+        assert np.ptp(unbalanced)>0
+        charges.append(unbalanced)
+        # Keep the paid senders and receivers too. Every excess is
+        # nonnegative. At this cut the complete bill is a scalar.
+        actual = 4-price[inputs].sum(axis=0)+fee.sum(axis=0)+price[out].sum(axis=0)
+        assert np.all(actual==8)
+        cycle = np.arange(d)
+        for i in order:
+            cycle = ops[i,cycle]
+        turns = np.count_nonzero(cycle==np.arange(d))
+        assert turns==np.count_nonzero(perm==np.arange(width))
+        tours.append(cycle)
+        counts.append(turns)
+        permutations.append(perm)
+    assert counts==[16,0]
+    assert charges[0].sum()==charges[1].sum() and np.any(charges[0]!=charges[1])
+    assert np.all(tours[0]!=tours[1])
+    assert np.array_equal(tours[1][tours[1]],tours[0])
+    # One column comparison can change everywhere, while its difference
+    # annihilates the uniform sum on the occupied inputs.
+    assert np.all(permutations[0]!=permutations[1])
+    assert np.all(np.bincount(permutations[0])==np.bincount(permutations[1]))
+    # Equal products at two successive stages do not fix the archive.
+    # Compare (1,p^4) with (p^2,p^2) in mass, keeping all other slots.
+    p = (sp.sqrt(5)-1)/2
+    z = sp.Rational(1,2**20)
+    advantage = (1-z*p**2)**2-(1-z)*(1-z*p**4)
+    assert sp.simplify(advantage-z*(1-p**2)**2)==0 and advantage>0
+    print("Full charged Q8 handoff",width,"fixed names",counts,
+          "cost changes before restoring ends",np.count_nonzero(charges[0]!=charges[1]),
+          "17 sharp capacity splits",flush=True)
+
+
 def revised_clock(c, markers, rev="fd133d59d829abef4c693de721bfb53c48016a6e",
                   expected="15f4dd3ede4a050c91a8187c21df931b7a3933645698066977f97b935a15b3ed"):
     """Revise only the counter (the ten original imports are byte-identical)."""
@@ -1401,6 +1673,8 @@ def receipt_calibration(c, markers):
         assert np.count_nonzero(admitted)==(2 if len(hardware)==3 else 4)
         assert np.all(x[admitted,0]==x[admitted,1])==(len(hardware)==3)
 
+    occupied_handoff(v)
+    port_checks = []
     stage_checks = []
     def check_clock(turn, tail):
         clock = v.complete_birth([unit,unit,tail],turn,mode="locked")
@@ -1614,6 +1888,7 @@ def receipt_calibration(c, markers):
         assert np.all(parent[A[1:]+1]==A[:-1]+1)
         assert np.all(active[A+1])
         issued = depth[:n]
+        port_checks.append((V,issued))
         HS = np.bincount(issued,weights=F.multiply(F).sum(axis=0).A1)
         W = np.flatnonzero(abs(HS-(60+2*turn))<1.e-8)
         assert W.size==2 and max(HS[W])<=64
@@ -1685,6 +1960,34 @@ def receipt_calibration(c, markers):
           "raw order gap",round(y-x,14),"common toll changes sign beyond heat",
           round(x-b-3/22,10),flush=True)
 
+    # Work on the actual input before Q. The two settings act differently
+    # on these stages only. For each, compute the rank of the difference
+    # from the connected components of the relative permutation.
+    (V0,age),(V1,ages) = port_checks
+    assert np.array_equal(age,ages)
+    moved = (V1-V0).tocoo()
+    stages = np.unique(age[moved.col])
+    assert set(W).issubset(stages)
+    ranks = []
+    for i in stages:
+        xcols = np.flatnonzero(age==i)
+        d = len(xcols)
+        X,Y = V0[:,xcols],V1[:,xcols]
+        assert (X.T@X-sparse.eye(d)).nnz==0
+        assert (Y.T@Y-sparse.eye(d)).nnz==0
+        rel = (X.T@Y).tocsr()
+        assert rel.nnz==d and np.all(rel.data==1)
+        assert np.array_equal(np.sort(rel.indices),np.arange(d))
+        assert (rel@rel-sparse.eye(d)).nnz==0
+        components = sparse.csgraph.connected_components(rel,directed=False,return_labels=False)
+        rank = d-components
+        assert 0<rank<d and 2*rank==np.count_nonzero(rel.indices!=np.arange(d))
+        # A common charge on the second setting changes the rank to d:
+        # (I-p*rel)(I+p*rel)=(1-p^2)*I on the whole input.
+        control = (sparse.eye(d)-p*rel)@(sparse.eye(d)+p*rel)
+        assert np.max(np.abs((control-(1-p*p)*sparse.eye(d)).data),initial=0.)<1.e-12
+        ranks.append((int(i),d,int(rank)))
+    print("Actual stages (index, occupied width, change rank)",ranks,flush=True)
 
 def reproduce_bit():
     """Independent private decisions and a deliberately shared choice."""
@@ -1871,6 +2174,7 @@ if __name__ == "__main__":
         dial = revised_clock(owner, markers)
         association(dial, markers)
         receipt_calibration(owner, markers)
+        first_wait(owner, markers)
         smooth_saddle(dial, markers)
         comparison_unit(owner, markers)
         archive_overlap(owner, markers)
