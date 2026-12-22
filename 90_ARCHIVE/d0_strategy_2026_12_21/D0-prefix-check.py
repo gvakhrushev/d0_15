@@ -3445,6 +3445,53 @@ def old_mean(add, mul, scale, zero, one, p, base, variant, B, X, I, tensor, comp
         assert nonneg(add(gap, scale(-1, powers[22])))
         tight |= gap == powers[22]
     assert tight
+    old_bits = reduce(compose, (S, L, B, L, S, B, variant))
+    Z = [[one, zero], [zero, scale(-1, one)]]
+    assert old_bits == tensor(Z, Z)
+    paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, R, compose, actual[0])
+
+
+def paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, D, compose, identity):
+    # §88. Allow a second invocation of the tested tick. Include every
+    # permutation in the clock and in the integer endpoint accounting.
+    p2 = mul(p, p)
+    amplitude = [one]
+    for _ in range(4):
+        amplitude.append(mul(amplitude[-1], (0, 1, 0, 0)))
+    for T in (base, variant):
+        word = (T, B, L, B, D, T, D, L)
+        turn, edges, total = identity, 0, 0
+        colours = [bin(i).count("1") % 2 for i in range(32)]
+        orig = colours[:]
+        for t, U in enumerate(word):
+            turn = compose(U, turn)
+            before = total
+            nxt = [None]*32
+            for i in range(32):
+                for out in BITS:
+                    entry = U[out][i//8]
+                    if entry == zero:
+                        continue
+                    j = 8*out + i % 8
+                    h = next(k for k, x in enumerate(amplitude) if entry in (x, scale(-1, x)))
+                    colour = (colours[i]+h) % 2
+                    assert nxt[j] in (None, colour)
+                    nxt[j] = colour
+                    bill = (4+h+colours[i]+colour)//2
+                    assert 2*bill-(2+colours[i])-(2+colour) == h and 2 <= bill <= 5
+                    edges += 1
+                    total += bill
+            assert None not in nxt
+            assert total-before == (512, 208, 80, 208, 80, 512, 80, 80)[t]
+            colours = nxt
+            # P is the medium zero subspace. F = P U* Q U P.
+            charge = (p if t in (0, 5) and T == variant else
+                      p2 if t in (0, 1, 3, 5) else one if U == L else zero)
+            for i, j in product((0, 1), repeat=2):
+                f = add(*(mul(U[r][i], U[r][j]) for r in (2, 3)))
+                assert f == (charge if i == j else zero)
+        assert colours == orig and (edges, total) == (512, 1760)
+        assert turn == identity
 
 
 if __name__ == "__main__":
@@ -3510,6 +3557,7 @@ if __name__ == "__main__":
     print("G12: old bit in two codes detects raw gain at different degrees, but not a unitary reversal")
     print("Book I: both recorded answers unchanged, score rises by p^8/2 (source) or p^4/16 (uniform)")
     print("Natural order: one old mean after a forward check from tick two, exact margin p^22/2")
+    print("Repeated tested tick: coherent identity, 8 layers, 512 edges, gross 1760, feedback changes twice")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
