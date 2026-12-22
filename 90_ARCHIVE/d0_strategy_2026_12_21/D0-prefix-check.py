@@ -1,4 +1,4 @@
-"""Finite checks for §§29–79, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–80, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -2936,7 +2936,7 @@ def five_returns(traces, add, mul, scale, zero, one, p):
 
 
 def one_comparison(traces, add, mul, scale, zero, one, p):
-    # k comes solely from changes of the two bits, not from the paid table.
+    reached_comparison(traces, add, mul, scale, zero, one, p)
     from fractions import Fraction as Q
     powers = {-1: add(one, p), 0: one}
     for k in range(1, 8):
@@ -2990,6 +2990,49 @@ def one_comparison(traces, add, mul, scale, zero, one, p):
         # Grouping ratios use a single reference; a common attenuation cancels.
         assert scale(Q(1, 7), observed) == add(*(
             mul(powers[4-k], scale(Q(1, 7), x)) for k, x in enumerate(groups, 1)))
+
+
+def reached_comparison(traces, add, mul, scale, zero, one, p):
+    from fractions import Fraction as Q
+    powers = {-1: add(one, p), 0: one}
+    for k in range(1, 7):
+        powers[k] = mul(powers[k-1], p)
+    mid = [j for i, j in traces[0] if i == 0]
+    assert set(mid) == {0, 8, 16, 24}
+    inputs = [(0, 0)]+[(1, j) for j in sorted(mid)]
+    for mode in ("same", "alternate", "middle", "uniform", "shared", "outside"):
+        score = zero
+        changed = {(t, i, j) for t, layer in enumerate(traces[:2]) for i, j in layer
+                   if mode == "outside" and t == 0 and i == 1}
+        for idx, (t, i) in enumerate(inputs, 1):
+            # Different positive preparation and detection weights on the five inputs.
+            prior = Q(idx, 31+idx)
+            ref = mul(scale(prior, one), powers[2 if mode == "shared" else 0])
+            subtotal = zero
+            count = 0
+            for (src, j), (_, c, left, right) in traces[t].items():
+                if src != i:
+                    continue
+                h = 1+((i ^ j) >> 4)+(1+int(bool((i ^ j) & 8)) if t == 0 else 0)
+                fee = {"same": 0, "alternate": 1-2*t, "uniform": 1, "shared": 1,
+                       "middle": (1-2*t)*int((j if t == 0 else i) == 8),
+                       "outside": int((t, i, j) in changed)}[mode]
+                raw = scale(prior, powers[2*(c+fee)-left-right])
+                subtotal = add(subtotal, mul(powers[4-h], raw))
+                count += 1
+            assert count == (4 if t == 0 else 2)
+            # p^(-2) = 2+p. Divide by the actual reference of this input.
+            inv = add(scale(2, one), p) if mode == "shared" else one
+            local = mul(subtotal, scale(1/prior, inv))
+            assert mul(ref, local) == subtotal
+            score = add(score, local)
+        target = scale(12, powers[4])
+        assert (score == target) == (mode in ("same", "shared", "outside"))
+        if mode == "alternate":
+            assert score == add(target, scale(4, powers[2]))
+        if mode == "outside":
+            assert len(changed) == 4 and all((t, i) not in inputs for t, i, _ in changed)
+    assert add(powers[2], add(scale(2, one), p)) == scale(3, one)
 
 
 if __name__ == "__main__":
@@ -3046,6 +3089,7 @@ if __name__ == "__main__":
     print("G12 temporal share: 4789/56628 vs 23945/231301; scene independence detects phase gains only")
     print("One blank, five laps: all signs tied by the paid suffix; cut 1 of lap 4 covers all 32 addresses")
     print("One comparison on 192 arrows: target 3p^4; alternating, middle, swapped and uniform charges detected")
+    print("Reached inputs: one local reference per input, 12 paid arrows; a rescaled reference hides the surcharge")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)

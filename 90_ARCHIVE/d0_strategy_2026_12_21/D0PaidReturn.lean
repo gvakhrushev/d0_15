@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! A boundary for the second line, §§60–79. This file uses the existing verification
+/-! A boundary for the second line, §§60–80. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -844,6 +844,21 @@ theorem one_comparison {ι : Type} [Fintype ι] {p a : ℝ} (hp : 0 < p)
   rw [← Finset.mul_sum] at reading
   exact exact_mass hp gold m (mul_left_cancel₀ (mul_pos ha (zpow_pos hp K)).ne' reading)
 
+/-- The reference can differ across all the reached inputs. Only the
+identity and transport parts at that same input must use the same scale. -/
+theorem local_reference {ι : Type} [Fintype ι] {p : ℝ} (hp : 0 < p)
+    (gold : p+p^2 = 1) (K : ℤ) (k m : ι → ℤ)
+    (ref obs : ι → ℝ) (live : ∀ i, 0 < ref i)
+    (paid : ∀ i, obs i = ref i * p^(k i + 2*m i))
+    (reading : ∑ i, p^(K-k i) * (obs i / ref i) = p^K * (Fintype.card ι : ℝ)) :
+    ∀ i, m i = 0 := by
+  refine one_comparison hp gold (a := 1) one_pos K k m (fun i => obs i / ref i) ?_ ?_
+  · intro i
+    dsimp only
+    rw [paid, mul_div_cancel_left₀ _ (live i).ne', one_mul]
+  · simpa using reading
+
+#print axioms local_reference
 #print axioms exact_mass
 #print axioms one_comparison
 #print axioms common_gain
