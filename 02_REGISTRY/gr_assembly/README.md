@@ -493,8 +493,8 @@ result on its own interface when it does not yet transport to
 ## Current scientific gate
 
 The proposed application `two-verdicts-to-constitutive` uses the
-[single record in §7.7](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж4-две-отметки-одной-шкалы)
-on [#334](https://github.com/gvakhrushev/d0_15/commit/fd133d59d829abef4c693de721bfb53c48016a6e).
+[first reading in §7.7ж.5](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
+on [#334](https://github.com/gvakhrushev/d0_15/commit/0322296df75c39b3622667044f9c62dcd2494076).
 The [review of the affine case](reviews/sharp-receipts-do-not-select-fields.md)
 rules out one argument. A continuous path through exact names can leave
 a response of 3/16. Compare both actual changes of order on each input.
@@ -502,7 +502,7 @@ The application concerns a regular local family with two scalar readings.
 
 | Try to falsify | What must stay fixed | Where it changes the conclusion |
 |---|---|---|
-| One old quantity | Keep a row and two different marks. Submit the last letters independently, with the same actual past and access. Can both full checks succeed for every pair? | In Ск43ф–х, excluding at least one pair bounds the difference of the immediate counts by 16G. Sorting gives the converse. A shared last letter cannot test this. |
+| First reading | Send either last letter after fixing the input bit. The receiver must tell if a mark rose by one before the return, with just the output bit. | Only at the last mark is the answer known without the bit. This gives the bound in Ск43ч. Rewriting the input or disclosing the letter in time invalidates the inference. |
 | Full payment | Include completed A, every delayed or failed B and the settings on the same clocks. Read the bit at the turnaround before the inverse acts. | Ск33б gives 2l−4 adjacent contacts. The gain needs l>2. Test the unitary premise before using it or control the actual contraction in Ск80–86. |
 | Physical lift and recovery | Every independent input on every current copy, the collar and earlier releases | After dividing by the actual gain and signed step, the bound vanishes for T=n¹²√n, M=n⁶. Use all 74 rows before solving the 32 internal equations. Regular solutions in scope pass after rounding. |
 

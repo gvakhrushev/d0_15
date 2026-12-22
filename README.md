@@ -22,17 +22,17 @@ and observations and distinguishes the outcomes. An application must supply
 that interpretation.
 
 An [exact nonlinear solution with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-is available for specified equations. The [proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж4-две-отметки-одной-шкалы)
+is available for specified equations. The [proposed derivation on one record](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
 starts with a verdict that must stay verifiable after a loss. It recovers
-the local equations with two scalar fields under two physical conditions.
+the local equations with two scalar fields conditional on how that record is read and paid for.
 
-### Two open questions on one record
+### From one early answer to the full cost
 
-**Do two independent checks measure one quantity?** Ask the two readers
-whether a sign stayed the same at two different marks on a scale. Change
-the last letter of each request independently. A common threshold would
-exclude at least one answer pair. The full record tells the requests apart.
-What would prevent both readers from being right about different quantities?
+**What does the first reader see?** Did a mark rise by one without
+wrapping around? The sender commits a bit before the last letter arrives.
+A receiver with just that bit has to answer before the return. Only at the
+last mark is the answer always no. This bounds the change in the number
+of matching bits. The proposed application awaits independent review.
 
 **What fixes the full cost?** Derive the actual payment for this execution
 including delayed, rejected and returned requests. For the field equations

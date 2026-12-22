@@ -1,6 +1,6 @@
 # BOOK 07 — Gravity Limit and Finite Geometry
 
-**The open question.** Do two independent checks still measure one quantity when a letter of the submitted order changes? On the proposed clock, a positive answer and a complete account of the cost would give the field equations for a local regular class. The physical hypotheses and both limiting arguments await independent review.
+**The open question.** What fixes the charge for all of the work on one record? The local argument uses a check that must finish through one bit before the return. Its physical implementation, pricing and both limits await independent review.
 
 **Standard-language guide.** A record stores information available to a later test. A projection selects degrees of freedom in a specified space. An operator on that space can have a
 spectrum, a heat trace and a first variation. A physical source requires the last of these on the full space of allowed changes. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
@@ -1779,9 +1779,9 @@ This gives the Cauchy property and, in a complete space, the same tail bound to 
 Convergence of the metric alone leaves the matter source undetermined. Even two correct receipts can coexist with a failed equation. On [one exact record](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md) every continuous path through the discrete names has zero derivative, yet row 66 has response $3/16$. Change one old order, update every occurrence and keep the other controls, past and preparation fixed.
 
 * **Price.** Let $\Delta K_*$ count the change in immediate returns in [Ск26](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77в-одна-действительная-поправка-на-все-заявленные-версии). The turnaround must expose the changed bit before the inverse pass. Opening it leaves two runs of $l-1$ joint contacts, hence $b=2l-4$ adjacent pairs. Require $l>2$. Each pair contributes $N-K_*$ exits. Entry into a joint contact contributes $N^2-N$ independently of the field. With fixed heat, one copy changes the price by $-m_c j(1)b\Delta K_*$.
-* **Two marks.** Hold all but the last letter of the submitted order fixed. Ask whether the bit kept its sign at each of two different marks on the same scale. Vary the two letters independently. If each mark can give both answers, all four pairs occur. A single ordered reading rules out at least one pair. At most one mark in a row can therefore be undecided.
+* **One early bit.** At a mark $u$ on a scale of length $L$ the old reading is $y=(u+m)\bmod L$, with $m=0,1$. Did the reading increase by one without wrapping? For $u<L-1$ the answer is $m$. Submit either last letter after committing the input bit. If both submissions must give that same answer through a single bit, whether it changed is fixed at this mark. At $u=L-1$ both answers are no, so only the last mark of a row can carry a discrepancy.
 
-In [§7.7ж.4](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж4-две-отметки-одной-шкалы), take the one group with $c=f=1$ and $d=\pm1$. Its two yes counts differ by $\Delta K_*/16$. There are $G=576qD_2(16T)^3 N_D$ rows for $N_D$ starting sites, $q$ copies and $D_2=3432$ paths. Spread the changed answers one per row by filling each mark across rows before the next. [Lean checks both directions](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2743-L2809). At $h=1/n$, $M=n^6$ the exact test is
+In [§7.7ж.5](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), take the one group with $c=f=1$ and $d=\pm1$. Its two yes counts differ by $\Delta K_*/16$. There are $G=576qD_2(16T)^3 N_D$ rows for $N_D$ starting sites, $q$ copies and $D_2=3432$ paths. Pair equal answers and place any unmatched answers at distinct last marks. [Lean checks both directions](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2862-L2948). At $h=1/n$, $M=n^6$ the exact test is
 
 $$
 |\Delta K_*|\le16G \quad\Longleftrightarrow\quad r=\frac{n^8|\Delta K_*|}{32qD_2(2T)^4}\le73728\,N_D\,n^8/T .
@@ -1794,7 +1794,7 @@ Here $r$ is the absolute price change on one copy divided by its gain, $h^4$ and
 
 [Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4017-L4048) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes. Removing matter while keeping the metric fails rows 1 and 5. The affine counterexample fails row 66. With $T=n^{12}$ the bound would be $9/8$, missing that counterexample. Indices start at zero.
 
-**What would invalidate the inference?** A single shared letter permits at most two answer pairs whatever the field. Independent letters may describe two different quantities. Showing that both trials must still measure one quantity, or that a pair must be excluded on other physical grounds, remains open.
+**What would invalidate the inference?** If the sender can rewrite the committed bit or the receiver can see the submitted letter in time, the same answer can be reconstructed even at a failed equation. Check the actual ports and timing. The single-bit argument applies only to this assignment.
 
 ## Sources for the historical notation
 

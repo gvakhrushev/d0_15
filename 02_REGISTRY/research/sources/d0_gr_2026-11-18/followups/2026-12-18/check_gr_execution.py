@@ -4037,6 +4037,22 @@ def old_dial(markers):
             for col in (0,1):
                 vals=[Q(abs(pair[col]),gain) for pair in odds]
                 missed=[i for i,pair in enumerate(odds) if abs(pair[col])>capacity]
+                # q includes 32 starts and both polarities. Quote registration
+                # errors per block of q*D2, before converting to price.
+                final=capacity//16
+                excesses=[]
+                for i,pair in enumerate(odds):
+                    marks,rem=divmod(abs(pair[col]),16)
+                    need(rem==0,"whole group of paid sign changes")
+                    bad=max(0,marks-final)
+                    need((bad==0)==(i not in missed) and
+                         Q(bad,final)==max(0,vals[i]/Q(capacity,gain)-1),
+                         "old bit failures and full price in the same units")
+                    if bad:
+                        excesses.append((i,Q(bad,final)))
+                if name=="affine":
+                    need(excesses==[(66,Q(1 if n==64 else 5,3))],
+                         "the missing receipt is an actual occupied input")
                 peak=max((abs(pair[col])+capacity-1)//capacity for pair in odds)
                 expected={"affine":[66],"sourced":[],"removed":[1,5]}[name]
                 need(missed==expected and peak==(1 if not expected else (2 if n==64 else 3)),
@@ -4046,6 +4062,136 @@ def old_dial(markers):
                          "T=n^12 alone would not expose this gap on the full box")
             print("one ordered group, n, centre, threshold, maximum, missed rows",
                   n,name,float(Q(capacity,gain)),peak,missed,flush=True)
+
+
+def early_measurement():
+    """Deliver an old difference on the existing polarity at the turn.
+    Each ordered unit has both input labels. On the final mark there is
+    no next mark, but both old names still participate at full price.
+    """
+    length=3
+    places=tuple(range(length))
+    alphabet=(0,1)
+    flags=list(tuples(alphabet,repeat=length))
+    assignments=list(permutations(range(2*length)))
+    tests,attained=0,0
+
+    def group(chart):
+        # Independent readdressings, constrained only by the bit
+        # presented before the last letter. Order old inputs by (u,m).
+        options={}
+        for perm in assignments:
+            early=tuple(i%2 for i in perm)
+            seen=tuple((i%2)^1^chart[i//2] for i in perm)
+            options.setdefault(early,Counter())[seen]+=1
+        return options
+
+    data={a:group(a) for a in flags}
+    names=list(tuples(range(4),alphabet,alphabet,alphabet))
+    number={x:i for i,x in enumerate(names)}
+    N=len(names)**3
+    A=np.arange(N)
+    for chart in tuples(flags,repeat=2):
+        counts=tuple(map(sum,chart))
+        excess=max(0,abs(counts[0]-counts[1])-1)
+        best=2*length
+        feasible=False
+        for early,first in data[chart[0]].items():
+            for (x,i),(y,j) in tuples(first.items(),data[chart[1]][early].items()):
+                tests+=i*j
+                failures=sum(x[k]!=k%2 or y[k]!=k%2 for k in range(2*(length-1)))
+                best=min(best,failures)
+                # Even with separate decoders per mark, both values of
+                # the old input must have disjoint received supports.
+                if all(x[k:k+2]==y[k:k+2] and x[k]!=x[k+1]
+                       for k in range(0,2*(length-1),2)):
+                    feasible=True
+        need(best==2*excess and feasible==(excess==0),"arbitrary readdressing and reader")
+
+        # One early encoding for both versions. Fill the terminal mark last.
+        d=min(min(counts),length-1)
+        reserve=tuple(tuple(int(u < max(d,n-1)) for u in places[:-1])
+                      +(int(n>d),) for n in counts)
+        need(tuple(map(sum,reserve))==counts,"both capacities")
+        def ranks(seq):
+            return sorted(places,key=lambda u:(seq[u],u))
+        p=[dict(zip(ranks(reserve[s]),ranks(chart[s]))) for s in alphabet]
+        def prepare(u,m,s,z0):
+            if u==length:
+                return (u,m,s,z0)  # unused binary code stays in the clock
+            b=m^int(u>=d and u<length-1)
+            return p[s][u],b,s,z0
+
+        before={v:prepare(*v) for v in names}
+        undo={v:k for k,v in before.items()}
+        need(set(undo)==set(names),"full input is still occupied")
+        fixed=[]
+        signed=[]
+        for true in alphabet:
+            def update(v):
+                r,b,s,z0=v
+                if r==length:
+                    return v
+                return r,b^1^chart[s][r],s,z0^s^true
+
+            bad=set()
+            joint=0
+            for x,inlet in before.items():
+                u,m,s,z0=x
+                out=update(inlet)
+                need(undo[update(out)]==x,"inverse through the same addresses")
+                if u==length:
+                    continue
+                r,b,_,_=inlet
+                need((out[3]==z0)==(s==true) and (out[1]==b)==bool(chart[s][r]),
+                     "later check and actual sign")
+                need(b==before[u,m,1-s,z0][1],"issued before the last letter")
+                joint+=(2*(out[3]==z0)-1)*(2*(out[1]==b)-1)
+                y=(u+m)%length
+                for prefix,actual,z1 in tuples(alphabet,repeat=3):
+                    second=z1^prefix^actual
+                    old_answer=(prefix==actual and y-u==1)
+                    received=(second==z1 and u+1<length and out[1]==1)
+                    if old_answer!=received:
+                        need(u+1<length and prefix==actual and m!=out[1],
+                             "a real earlier question is lost")
+                        bad.add((u,m))
+                    if u+1==length:
+                        need(not old_answer and not received,"both end labels answer no")
+                # Later access to the submitted version and address
+                # recovers b even if the early distinction was lost.
+                need(out[1]^1^chart[s][r]==b,"a later comparison has more information")
+                actual_mark=chart[true][p[true][u]]
+                submitted=chart[s][r]
+                changed=chart[0][p[0][u]]!=chart[1][p[1][u]]
+                need(actual_mark==(submitted^((out[3]!=z0) and changed)),
+                     "the later return bit repairs the answer even off the solution")
+            signed.append(joint)
+            need((abs(joint)<=8)==feasible,"one fixed order, joint answers only")
+            need(len(bad)==best,"first measurement with all late letters")
+            perm=np.array([number[update(x)] for x in names])
+            # Three working places. Every equal pair enters a contact.
+            # Direct count after cycling the three places, not an average
+            # over the late versions or over open paths.
+            after=perm[A%len(names)]*len(names)**2+A//len(names)
+            K=int(np.count_nonzero(after==A))
+            need(K==8+4*counts[true],"true rank return with the unused code")
+            fixed.append(2*(N*N-N)+2*(N-K))
+        need(fixed[1]-fixed[0]==signed[0]==-signed[1]==-8*(counts[1]-counts[0]),
+             "two adjacent pairs in the full price")
+        attained+=int(feasible)
+
+        # Negative control. If the intake bit can be rewritten after s
+        # then every chart can transmit both old labels, even at the end.
+        for s in alphabet:
+            late=[(u,m^1^chart[s][u]) for u,m in tuples(places,alphabet)]
+            need(len(set(late))==2*length and
+                 all((b^1^chart[s][u])==i%2 for i,(u,b) in enumerate(late)),
+                 "replacing a filed answer loses the obstruction")
+
+    need(tests==64*720*36 and attained==50,"all ordered unit presentations")
+    print("old unit, permutations, feasible chart pairs, signed price",
+          tests,attained,"checked",flush=True)
 
 
 def retention_game():
@@ -4853,6 +4999,7 @@ def one_pending_order(markers):
     retention_game()
     correction_words()
     ordered_pair()
+    early_measurement()
     old_dial(markers)
     for n in (8,16,32,64):
         eager_correction(n,markers)

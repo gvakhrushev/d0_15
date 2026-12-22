@@ -9,10 +9,10 @@ tracks assignments.
 
 **GR is open.** The [assembly](gr_assembly/VIEW.md) accepts the verification
 kernel and general transfer within their stated scope. In [the revision
-of #334](https://github.com/gvakhrushev/d0_15/commit/fd133d59d829abef4c693de721bfb53c48016a6e)
-two premises remain for the regular local class with two scalar fields.
-[Two marks on one scale](research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж4-две-отметки-одной-шкалы)
-lead to the field test. [The price](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с-обязательна-ли-абсолютная-единица-для-уравнений)
+of #334](https://github.com/gvakhrushev/d0_15/commit/0322296df75c39b3622667044f9c62dcd2494076)
+the [first reading](research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага)
+bounds 74 responses in the regular local class with two scalar fields.
+Review of that step is pending. [The price](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с-обязательна-ли-абсолютная-единица-для-уравнений)
 has to cover the full execution with its independent settings.
 
 ### Decide before calculating
@@ -25,8 +25,8 @@ for the exact scope. An empty list or a successful replay cannot grant acceptanc
 
 | Physical question | Decisive test on the same record | What would advance §7 |
 |---|---|---|
-| **1. Must the two marks refer to the same quantity?** §7.7ж.4 | Fix the past, early access, preparation and old row. Choose the last letters independently. Could all four pairs of answers occur while both full checks remain correct? A shared last letter makes the test vacuous. | Identify an obligatory operation that fails if no pair can be excluded. Establish access to the old readings and the reversible transport. With the stated refinement, the count then bounds all 74 rows and regular lifts pass. |
-| **2. Which response is paid for?** §§7.7а–е, 7.7с | Read the bit before reversing the computation. With the turnaround open, `2l−4` adjacent pairs remain. Can the same early answers, deadlines, occupied addresses, refusals and later checks coexist with another payment? | Derive the full charge on these clocks, including any independent settings. For the equations, prove equivalence of the full first variations after the common map, gain and lift. An absolute price claim still requires calibration. |
+| **Pending review of the first reading** §7.7ж.5 | Fix the preparation, old row and one-bit receiver. Vary the last letter after the sender commits a bit. Can the receiver see a second signal before answering? | A unit increase must be distinguished from no change except at the last mark. Only there can the two submissions change whether the bit was preserved. Reversible pairing gives the converse. Check the timing and port on the actual record. |
+| **Remaining premise. Which response is paid for?** §§7.7а–е, 7.7с | Read the bit before reversing the computation. With the turnaround open, `2l−4` adjacent pairs remain. Can the same early answers, deadlines, occupied addresses, refusals and later checks coexist with another payment? | Derive the full charge on these clocks, including any independent settings. For the equations, prove equivalence of the full first variations after the common map, gain and lift. An absolute price claim still requires calibration. |
 
 One integrator keeps the preparation, clock, cut, record, gain and norm common.
 Before splitting work, check the [live owner](https://github.com/gvakhrushev/d0_15/pull/334),

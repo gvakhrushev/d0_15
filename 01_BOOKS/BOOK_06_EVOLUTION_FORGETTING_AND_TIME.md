@@ -1727,8 +1727,8 @@ spacing $\log\varphi$ would require measured values, a fixed extraction procedur
 
 The [full argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) uses results from this book at three distinct points.
 
-1. Identify what a later observer can vary (§06.6.B). In [the test with two marks](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж4-две-отметки-одной-шкалы),
-  sharing the final letter between the two trials removes the power to reject a false history. Independent trials must also refer to one quantity.
+1. Identify what a later observer can vary (§06.6.B). In the [first check](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), the sender commits the bit before the last letter of the request arrives.
+  Read the unit increment before the reverse pass. Waiting for the full request lets the receiver reconstruct the answer by a different route.
 2. For each proposed replacement retain the same initial state and
   task. Count the actual internal and boundary steps. For instance
   $BD^k C$ uses $k$ internal operations and two couplings. One must price that whole history on the appropriate clock in Book 03.

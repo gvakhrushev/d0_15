@@ -1144,7 +1144,7 @@ With $\beta>0$, finite self-adjoint $\Delta_N(V)$ and the determinant domain of 
 Here $\beta^{-1}$ multiplies only the heat term. At fixed $\beta,z$ stationarity requires
 $0=-\operatorname{Tr}(e^{-\beta\Delta_N}\delta\Delta_N)/\operatorname{Tr}(e^{-\beta\Delta_N})+\operatorname{Tr}(\Pi_{\rm fb}\delta F_N)$
 on every allowed smooth variation, by cyclicity even for noncommuting changes. For $V_N=\operatorname{rank}P_N$, the step $A_{N+1}-A_N$ is per unit rank only if $V_{N+1}-V_N=1$.
-On discrete names the ordinary derivative can vanish along every continuous path while a [finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). A law for finite changes needs an independent argument.
+On discrete names the ordinary derivative can vanish along every continuous path while a [finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). The [first measurement](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) tests a unit increment before the complete reply becomes available. With a one-bit receiver it bounds both signed changes. The payment for passing that bit through the full clock still needs a derivation.
 
 ## 03.26 Golden tick gate
 
