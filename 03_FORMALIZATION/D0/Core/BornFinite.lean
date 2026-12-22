@@ -44,7 +44,6 @@ This is the finite, two-channel form of the detector rule `probability = respons
 structure TwoChannelReadout (r : TwoChannelPositiveResponse) where
   p0 : ℚ
   p1 : ℚ
-  normalized : p0 + p1 = 1
   response_rule0 : p0 * (r.r0 + r.r1) = r.r0
   response_rule1 : p1 * (r.r0 + r.r1) = r.r1
 
@@ -87,10 +86,14 @@ theorem finite_born_two_channel_readout_unique
   · unfold responseBornWeight1
     exact (eq_div_iff hden).2 q.response_rule1
 
+/-- The two recovery equations already give normalization. -/
+theorem TwoChannelReadout.normalized {r : TwoChannelPositiveResponse} (q : TwoChannelReadout r) :
+    q.p0 + q.p1 = 1 := by
+  obtain ⟨h0, h1⟩ := finite_born_two_channel_readout_unique r q
+  rw [h0, h1, response_born_weights_sum_one]
+
 /--
-A finite detector response over an arbitrary finite outcome type.  This is the
-Lean-level replacement for the two-channel-only Born closure: the primitive data
-are raw nonnegative detector responses and a strictly positive total response.
+Raw nonnegative responses with a strictly positive total on a finite outcome type.
 -/
 structure FinitePositiveResponse (ι : Type) [Fintype ι] where
   response : ι → ℚ
@@ -109,7 +112,6 @@ def finiteResponseBornWeight {ι : Type} [Fintype ι]
 /-- Candidate finite readout for an arbitrary finite outcome type. -/
 structure FiniteBornReadout {ι : Type} [Fintype ι] (r : FinitePositiveResponse ι) where
   probability : ι → ℚ
-  normalized : ∑ i, probability i = 1
   response_rule : ∀ i, probability i * finiteResponseTotal r = r.response i
 
 theorem finite_response_total_ne_zero {ι : Type} [Fintype ι]
@@ -142,6 +144,33 @@ theorem finite_born_readout_unique_on_finite_outcomes {ι : Type} [Fintype ι]
   have hden : finiteResponseTotal r ≠ 0 := finite_response_total_ne_zero r
   unfold finiteResponseBornWeight
   exact (eq_div_iff hden).2 (q.response_rule i)
+
+/-- Summing the recovery equations forces normalization, even with zero channels. -/
+theorem FiniteBornReadout.normalized {ι : Type} [Fintype ι] {r : FinitePositiveResponse ι}
+    (q : FiniteBornReadout r) : ∑ i, q.probability i = 1 := by
+  apply mul_right_cancel₀ (finite_response_total_ne_zero r)
+  rw [Finset.sum_mul, one_mul]
+  exact Finset.sum_congr rfl fun i _ => q.response_rule i
+
+/-- The exact information lost by normalization is a common positive scale.
+The raw total suffices to recover it. No law for that total is assumed. -/
+theorem finite_response_equal_weights_iff {ι : Type} [Fintype ι]
+    (r s : FinitePositiveResponse ι) :
+    (∀ i, finiteResponseBornWeight r i = finiteResponseBornWeight s i) ↔
+      ∃ c : ℚ, 0 < c ∧ ∀ i, s.response i = c * r.response i := by
+  constructor
+  · intro heq
+    refine ⟨finiteResponseTotal s / finiteResponseTotal r,
+      div_pos s.total_positive r.total_positive, fun i => ?_⟩
+    have h := (div_eq_div_iff (finite_response_total_ne_zero r)
+      (finite_response_total_ne_zero s)).mp (heq i)
+    rw [div_mul_eq_mul_div, eq_div_iff (finite_response_total_ne_zero r), ← h, mul_comm]
+  · rintro ⟨c, hc, h⟩ i
+    have hs : finiteResponseTotal s = c * finiteResponseTotal r := by
+      unfold finiteResponseTotal
+      simp_rw [h, Finset.mul_sum]
+    unfold finiteResponseBornWeight
+    rw [hs, h, mul_div_mul_left _ _ hc.ne']
 
 /--
 No alternative finite probability assignment can satisfy the detector recovery

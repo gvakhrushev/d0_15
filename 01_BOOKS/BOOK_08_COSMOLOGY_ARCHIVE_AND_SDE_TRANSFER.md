@@ -1,1668 +1,601 @@
 # BOOK 08 — Cosmology, Archive, and Observable Transfer
 
-> **[Standard Physics Isomorphism].** D0's coined terms in this book read, in mainstream physics, as:
->
-> - archive → integrated-out environment / environment bath (open-system trace-out)
-> - forgetting map / coarse-graining → Wilsonian coarse-graining / CPTP decoherence channel
-> - archive pressure → trace anomaly / entropic backreaction
-> - phason → Goldstone mode of broken translation symmetry
-> - readout → measurement outcome (POVM effect)
->
-> Genuinely-D0 (kept, defined in-text against the standard notion): the scene `K(9,11,13)`, the M1 admissibility axiom (no obligatory external catalogue), `δ₀`, `φ`, and *forcing* (= reductio ad absurdum against M1). Full crosswalk: the language-normalization Rosetta (`02_REGISTRY/VOCABULARY.md`).
+**What is fixed?** The normalized graph Laplacian has an intrinsic two-dimensional invariant sector. The roots used in the proposed $S_{DE}$ window are its eigenvalues. Interpreting the pair as pressure and energy, assigning redshift and predicting a survey statistic each require more information.
 
+**Standard-language guide.** A projection separates subspaces. A partial trace discards a tensor factor. A measurement returns a statistic. A phason here starts as a transverse shift of a cut-and-project window. Its dynamics and couplings require a model. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
 
-> Scope: Archive pressure, S_DE transfer, empirical survey discipline, and external-passport guardrails.
-> Claim discipline: Cosmology transfer closure and survey comparison are separate status layers.
-> External bridges, laboratory analogues, LIGO/GWOSC searches and survey comparisons are not promoted to core closure unless a named theorem/certificate/passport owner is stated.
+## 08.0 Reading order
 
+* For the finite result, start with the [two-mode sector](#08122-the-two-roots), its exact change of basis in §08.12.5 and its Hodge origin in §08.12.6.
+* For observations, §§08.45–48 separate a detector diagnostic, an open CMB transfer, a failed galaxy model and a conditional distance comparison. §08.51 distinguishes these from tests of discrete redshift levels and drift.
+* For gravity, start with [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md) and [§7 of the closure argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений). A successful survey comparison cannot establish which comparisons a verifier must retain, what they cost on one clock, or which independent field equations follow. `GR_closed=false`.
 
-## 08.0 Active cosmology/empirical transfer law
+## 08.1 What an archive denotes
 
-BOOK_08 treats `S_DE` as a two-mode feedback-pressure transfer. Internal transfer closure and survey comparison are separate objects.
+On $K(9,11,13)$ the adjacency matrix $A$ has a 30-dimensional kernel. This is the **scene archive**. In a measurement model the archive can instead denote the complement of a chosen readable subspace. Identify the two only after naming the projection and the map between the spaces. The integer graph Laplacian, a compressed time evolution and a feedback determinant act differently even on equally sized spaces.
 
-```text
-F_N^(partial) = F_N^(2) + eta_N partial_V F_N
-eta_N = partial_V Tr(F_N^2) / partial_V Tr(F_N)
-```
+## 08.2 What cosmology adds
 
-Exceptional-point diagnostic:
+A transfer needs an initial state, dynamics, a clock, a map to a redshift or length scale and an observing protocol. The same finite spectrum can be used with several transfer rules. To tell them apart, vary the proposed rule while holding fixed every input said to determine it.
 
-```text
-M(eta) = [[lambda_c, eta],[-eta, lambda_r]]
-eta_EP = sqrt(10)/40
-```
+## 08.3 Finite response and survey comparison
 
-This closes the internal transfer mechanism. Survey comparison remains an empirical passport.
+First specify the support, probe and window. Next fix the response function and all parameter choices that the theory claims to predict. Record external calibrations separately. A comparison needs a release, selection, uncertainty model, baseline, statistic and an account of every fitted quantity.
 
-Cosmological acceleration/entropy flow uses the archive entropy layer through its entropic archive interface; it does not import continuum GR as primitive.
+### 08.3.1 What the formal split establishes
 
-High-energy neutrino decoherence is a falsification hook carried by the neutrino phason-decoherence passport.
+[SurveyReproducibilitySplit](../03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean) stores core parameters, a three-entry window and a three-entry shape. The evaluator returns the stored shape and ignores the empirical argument. Independence follows by definition. A survey record additionally carries external inputs and a likelihood equality. Its projection preserves the shape.
 
-**[Iter22 eight-front]** Reusing the connectivity-onset finite object (the complete-tripartite K(9,11,13) graph Laplacian, spectrum {0:1, 20:12, 22:10, 24:8, 33:2}, total multiplicity 33, algebraic connectivity lambda_2 = 20), the CMB scalar-spectrum front F8 closes its honest scope as D0-CMB-NS-LAPLACIAN-IDS-OWNER-001 (CERT-CLOSED). Three finite facts are proved exactly (Lean D0.Cosmology.CMBLaplacianIDS, cert `vp_cmb_ns_laplacian_ids.py`): (i) the integrated density of states (IDS) staircase N(lambda) = (cumulative multiplicity)/33 takes the exact rationals [1/33, 13/33, 23/33, 31/33, 1] at the jump points 0 < 20 < 22 < 24 < 33 (a genuine probability staircase, strictly increasing to 1); (ii) the dimensionless power proxy P(k) = sum_i mult_i/(k^2 + lambda_i) is the exact rational P(1) = 163196/68425, P(2) = 19857/13468; and (iii) a finite NO-GO -- the discrete tilt proxy n_s - 1 := (k/P)dP/dk takes two genuinely different exact rationals at k = 1 (-29795504237/33500058900) and k = 2 (-119488232/200575557), so the bare Laplacian spectrum ALONE does not determine a single scalar n_s. No n_s value is invented and no Planck datum or inflaton enters (the cert's negative controls reject 'n_s determined by spectrum alone', 'Planck n_s = 0.965 as input', and 'inflaton inserted'). What remains open and is minted as PROOF-TARGET (D0-CMB-IDS-SMOOTHING-OWNER-001) is the exact missing artifact: a canonical, internally-forced smoothing functional / evaluation rule fixing the pair (k, u) so that the tilt proxy collapses to one determined value -- this is absent. The separate spectral-map gap n_s = f({lambda_i}) remains PROOF-TARGET as before (D0-CMB-PHASON-SPECTRUM-OWNER-001, unchanged).
-**[Root R2 — archive/phason transfer no-go].** On the archive sector `K_scene=ker A_scene` the spectrum is the degrees `{24,22,20}`, all `> 1 > φ⁻¹`, so the contraction `QUQ=ψ·V` (`|ψ|=φ⁻¹`) is unwitnessable without an external rescale; and the S_DE active window `{3/2±√10/40}` (product `359/160`) gives `w_A≠w_B` — `D0-ARCHIVE-CONTRACTION-NOGO-001` (Lean `D0.Cosmology.ArchiveContractionCriterion`), missing `PRIM-PHASON-PRESSURE-ENERGY-ROLE-ASSIGNMENT`; sharpens `D0-PHASON-WZ-KERNEL-ONLY-NOGO-001`.
-**[Post-core E3 extension].** No common archive sector exists (integer `L_archive {24,22,20}` incommensurate with the irrational `S_DE` window); even adopting `S_DE`, role `×` coordinate-cocycle give 4 admissible `w_E(z)` (`w_A≠w_B` and `φ−1≠1`) — `D0-POSTCORE-PHASON-EXTENSION-MAXIMALITY-NOGO-001` (Lean `D0.Extensions.ArchiveCoordinateExtension`); the physical map stays an external passport.
-**[Five-primitive: phason P1/P2].** No typed common pressure-energy sector exists (integer `L_archive` vs irrational `S_DE`, no canonical intertwiner) — `D0-PHASON-PRESSURE-ENERGY-MAXIMALITY-NOGO-001` (P1-C); the coordinate functor is therefore external-passport-only (`D0-PHASON-COORDINATE-FUNCTOR-OWNER-001`, P2-E), and the physical `w_DE(z)` stays a maximality no-go.
-**[D0-X5 phason contracts].** The PhasonPressureEnergy contract postulates the `S_DE` common sector (`359/160`; `D0-X5-PHASON-PE-CONTRACT-001`) and the PhasonCoordinate contract the φ-tick cocycle (`D0-X5-PHASON-COORDINATE-CONTRACT-001`, P2-E external redshift passport); one construction edge `P1→P2`. No physical `w_DE(z)` without both contracts and the passport.
-## 08.7a Dark matter as archive phason glass
+The Lean manifest test means a nonempty list of strings. The promotion predicate is defined to be false. Actual reproducibility needs the file contents and a successful replay. The certificates below check hashes and numerical outputs where available.
 
-The phason coordinate reuse does not identify archive dark strain with baryon S3 transfer; that identification is barred by the baryon phason-strain owner. The dark sector is the archive Galois branch; expansion is determinant balance, not a fitted missing component.
+## 08.4 Complement versus environment
 
-By the Phase-Unfolding Theorem, smoothness is the coarse-grained shadow of a finite information quasicrystal (terminal/electroweak return quotients q_T=44, q_EW=710).
+For an orthogonal projector $P$ set $Q=I-P$. Then $\mathcal H=P\mathcal H\oplus Q\mathcal H$. The compression $P\rho P$ may lose probability. A partial trace over an environment instead needs $\mathcal H=\mathcal H_S\otimes\mathcal H_E$ and preserves total trace. Neither construction alone defines backreaction.
 
-## 08.1 Standard reading of cosmological transfer language
+## 08.5 From a positive operator to a distribution
 
-D0 cosmological terminology is translated as follows: effective boundary response of the traced-out complement (D0: archive sector) is the source term generated by unresolved environment; S_DE is a finite-window spectral transfer function; survey comparison protocol is an empirical likelihood comparison protocol with explicit data and transfer assumptions.
+Let $R_N=D_N^\dagger D_N$ have finite positive trace. With effects $\Pi_a\ge0$ summing to the identity,
 
-## 08.2 Role of this book
+$$
+p_N(a)=\frac{\operatorname{Tr}(\Pi_a R_N)}{\operatorname{Tr}R_N}
+$$
 
-BOOK_08 is the final transfer/comparison protocol book of the canonical ordering. It is placed after finite detector foundations, mathematical proof spine, action operators, matter selector/readout protocols, verification discipline, runtime/forgetting theory and finite geometry. Its task is not to introduce a new cosmological substance. Its task is to state the internal traced-out-complement (D0: archive) entropy object first and only then state how that frozen object becomes a finite survey observable.
+is nonnegative and sums to one. If the effects omit nondetections, include the residual effect or explicitly condition on detection. A zero trace supplies no distribution.
 
-The canonical cosmology chain is
+## 08.6 Three different pressure quantities
 
-```math
-\boxed{
-\text{finite archive/boundary operator}
-\rightarrow
-\text{finite runtime window}
-\rightarrow
-S_{DE}(u)
-\rightarrow
-\mathcal T_{survey}^{D0}
-\rightarrow
-\text{survey comparison protocol}
-}
-```
+**A proposed coefficient.** Take $\varphi=(1+\sqrt5)/2$ and $\delta_0=(\sqrt5-2)/2=1/(2\varphi^3)$. For a projector $\Pi$,
 
-The book makes a strict distinction between three levels:
+$$
+\mathsf P_{\rm arch}=-\frac{\delta_0^8}{30}\Pi,\qquad
+\operatorname{Tr}\mathsf P_{\rm arch}=-\frac{\operatorname{rank}\Pi}{30}\delta_0^8 .
+$$
 
-1. **internal traced-out sector closure** — finite operators, entropy/floor dynamics and S_DE shape defined before data;
-2. **frozen internal spectral-transfer object** — the object that survey data cannot mutate;
-3. **typed dynamic transfer** — heat-trace windows, observable kernels and response projections;
-4. **empirical comparison protocol** — comparison to BAO/survey data with external data dependencies declared.
+The ordinary trace equals $-\delta_0^8$ on the rank-30 projector and $-\delta_0^8/10$ on the rank-three projector. A trace normalized by the ambient dimension divides these values again. The sign and power eight are choices in this proposal.
 
-## 08.3 Cosmology is finite survey readout, not bare continuum ontology
+### 08.6.1 Relative and absolute changes
 
-A cosmological observable is a stable large-scale quotient of finite registrations. D0 therefore rejects the starting point
+Take $A_0>0$ and the specific partition
 
-```text
-bare continuum parameter → cosmological fit → inferred ontology.
-```
+$$
+A_n=A_0\varphi^{-n},\quad B_n=A_0(1-\varphi^{-n}),\quad R_n=B_n/A_n=\varphi^n-1 .
+$$
 
-The allowed starting point is
+The forward increments of $B_n$ are positive and decrease, while $\Delta^2R_n=\varphi^n(\varphi-1)^2>0$. Thus a relative quantity can accelerate while the absolute amount saturates. With a fixed $c_R>0$, $\Delta(c_R\Delta R_n)>0$. This proves a sign for that assigned response.[^b08-2]
 
-```text
-finite support / traced-out quotient / boundary operator
-→ typed survey transfer
-→ external comparison protocol.
-```
+M1 requires the distinctions needed by the specified independent tests to remain readable. An implementation may discard redundant addresses. The increase of $B_n$ requires the chosen partition. Even given monotone archive size and monotone $\Lambda$, one obtains nonnegative **increments**. Replacing $\Lambda$ by $\Lambda-C$ preserves every increment and can make the mean negative.
 
-This places cosmology downstream of Books 01--07. BOOK_08 may use the finite detector support, action section, entropy/forgetting and gravity boundary already defined there; it may not redefine them from survey residuals.
+### 08.6.2 Logarithmic derivative of a loop
 
+For $\kappa>0$, $V\ge0$, $0<z<1$ and multiplicity $d>0$, set $r=1-e^{-\kappa V}$, $h=1-zr$ and $L=-d\log h$. Then
 
-## 08.3.1 Frozen archive cosmology before survey likelihood
+$$
+L'=\frac{d z\kappa e^{-\kappa V}}{h}>0,\qquad
+L''=-\frac{d z(1-z)\kappa^2 e^{-\kappa V}}{h^2}<0 .
+$$
 
-The active reading of cosmology is theorem-first. BOOK_08 has two
-objects, not one:
+The limit of $L$ is $-d\log(1-z)$ and $L'$ tends to zero. This calculation uses the stated scalar dependence of every mode on $V$. For a differentiable matrix family away from poles the loop derivative is $z\operatorname{Tr}[(I-zF)^{-1}F']$ on a regular log branch. Its sign depends on $F'$.
 
-```text
-InternalArchiveCosmologyObject
-  = core parameters + finite archive/runtime window + entropy/S_DE transfer shape
+For a fixed inverse temperature $\beta>0$, the partition convention here is
 
-SurveyLikelihoodPassport
-  = frozen internal object + empirical parameters + external survey data + likelihood value
-```
+$$
+Z=\operatorname{Tr}(e^{-\beta\Delta(V)})\det(I-zF(V))^{-1},
+\qquad \mathsf P_{\rm fb}=\beta^{-1}\partial_V\log Z .
+$$
 
-The Lean owner is the survey-reproducibility-split module.  Its central
-statements are:
+It multiplies **both** the heat and loop terms by $\beta^{-1}$. In [Book 03 §03.25](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) the loop term has its own coefficient. Comparing full variations needs the same units, operator family and coefficient. The positive scalar loop alone cannot fix the heat contribution, total price or physical stress tensor.
 
-```text
-internal_archive_shape_independent_of_empirical_parameters
-survey_passport_preserves_internal_archive_shape
-survey_comparison_requires_nonempty_manifest
-survey_likelihood_cannot_promote_to_core_cosmology
-frozen_archive_cosmology_core_shape_closed
-```
+## 08.7 Counting visible modes
 
-BAO, DESI, SDE, Hubble and covariance language cannot choose the D0 cosmology object. They can only compare a frozen internal object against an external manifest.
+The three zone indicators span the range of $A$. Vectors summing to zero in each zone span its kernel. Thus the ratio of dimensions is $30/3=10$ and the equally weighted shares are $1/11$ and $10/11$ (`D0-DARK-RATIO-TRANSFER-OWNER-001`).[^b08-5]
 
-The positive order is therefore:
+### 08.7.0 What weighting changes
 
-```text
-finite archive theorem
-→ frozen entropy/S_DE transfer shape
-→ typed survey external comparison protocol
-→ external data manifest and likelihood
-→ falsification or comparison result.
-```
+With positive weights $a$ per active mode and $b$ per archive mode the active share is $3a/(3a+30b)$. Cross multiplication shows it is at most $1/11$ exactly when $a\le b$, with equality only at equal weights.[^b08-6] Doubling one weight gives $1/6$ or $1/21$. Spectral heat weights need not be uniform.
 
-The forbidden order is:
+### 08.7.1 A conditional attenuation kernel
 
-```text
-survey residual
-→ tune H0/Omega_m/r_d/window centers/amplitudes
-→ declare a new D0 cosmology primitive.
-```
+Set $A(c)=1/(1+\delta_0/c)$ for $c>0$. With input $\lambda_{B,\rm act}=0.012763468417239953$, the product $\lambda_{B,\rm act}A(13)=0.012648624753253252$. For $\chi_B=-\log A(\varphi)$ the proposed $K_B(W)=\exp(-\chi_B W)$ decreases from 1 to $A(\varphi)=0.9320107332894405$ over $0\le W\le1$. The [check](../04_CERTIFICATES/vp_boundary_dark_survey_driver_kernel.py) takes the input scale as given. A survey must still supply $W$, the source distribution and the detector response.
 
-A missing data manifest is not a theoretical failure of the internal archive
-object.  It is a reproducibility failure of the external comparison row.
+### 08.7a Local archive strain
 
-## 08.4 Archive sector as boundary complement
+Let $L=D-A$ and $E(v)=v^\top L v$. For $Av=0$ the energy is $\sum_i d_i v_i^2$, positive unless $v=0$. Take $v=e_i-e_j$ at distinct sites in the same zone. Every zone-constant probe reads zero and a probe at $i$ reads one. The energy is 48, 44 or 40 according to the zone. These graph measurements leave the electromagnetic and metric couplings open (`D0-ARCHIVE-PHASON-METRIC-TRANSFER-OWNER-001`).
 
-Definition. The archive/null sector is the complement of active finite readout after the detector has halted and forgotten unavailable address metadata. The structural statement is
+### 08.7b What must survive the first observation?
 
-```math
-\mathcal H_{total}
-=\mathcal H_{active}\oplus\mathcal H_{archive}.
-```
+Zero and $v$ above give identical $Av$ and different energies. No later processing of $Av$ can recover $E$ on all profiles. Adding linear readings $Bv$ works exactly when $\ker A\cap\ker B=\{0\}$. Necessity follows from positivity on the kernel. For sufficiency recover $v$ from the joint observation. This takes at least 30 extra rational coordinates. The [finite check](../04_CERTIFICATES/vp_dark_archive_transfer_owner.py) reads all sites except one per zone and attains the bound. [Lean](../03_FORMALIZATION/D0/Cosmology/DarkArchiveTransfer.lean) allows any decoder (`D0-COSMOLOGY-INTERNAL-TRANSFER-COMPOSITION-001`). A nonlinear instrument that measures $E$ directly falls outside this bound. Reheating, pressure, branch choice, redshift and the CMB still need compatible physical maps.
 
-The active sector gives registered observables; the traced-out complement sector gives boundary pressure, missing active support and finite-window transfer effects. In cosmology this becomes visible because surveys probe very large boundary and history windows.
+## 08.8 Calibration
 
-## 08.5 Cosmological readout discipline
+The chosen section gives $\Lambda_{\rm act}=38m_ec^2$ and $\ell_0=h/(38m_ec)$. Book 07 §07.7 follows the proposed depth to a length and a value of $G$. A cosmological fit cannot repair a discrepancy in that calibration. State the background $H(z)$, sound horizon $r_d$ and matter density used in each external test.
 
-The finite survey record is a quadratic measurement outcome (D0: readout). A cosmological claim must declare
+## 08.9 A proposed scalar amplitude
 
-```text
-support → probe/operator → response/readout → runtime/window → comparison protocol.
-```
+With $\Delta\lambda=\sqrt{10}/20$ and $I_B=(\Delta\lambda)^2\delta_0^3/24$, the numerator $(1+\delta_0/4)I_B$ is about $1.76352\times10^{-6}$. The proposed normalization gives
 
-In formula form the general response discipline is inherited from the detector stack:
+$$
+A_s=\frac{(1+\delta_0/4)I_B}{2\cdot33\cdot13}\simeq2.05538\times10^{-9}.
+$$
 
-```math
-R_N=D_N^\dagger D_N,
-\qquad
-P_N(a)=\frac{\operatorname{Tr}(\Pi_aR_N)}{\operatorname{Tr}(R_N)}.
-```
+The [numerical check](../04_CERTIFICATES/vp_final_survey_likelihood_and_baryon_form_factor_closure_20260522.py) uses 858 as the denominator and checks the order of six supplied form-factor values. It does not derive a survey measure. Its $n_s=29/30$, $w_0=-1$ and $w_a=-\delta_0^8$ are assigned values.
 
-BOOK_08 uses this not to model every telescope, but to require that every cosmological observable has a finite survey-readout comparison protocol.
+## 08.10 Coefficients and observables
 
-## 08.6 Archive-pressure operator
+A static coefficient is a function of a finite set of inputs. A dynamic prediction must specify how perturbations evolve, which modes the detector sees and how selection changes their weights. The equality of two constants is insufficient to transfer a prediction between operators.
 
-The internal effective-pressure operator from the traced-out sector (D0: archive-pressure) is the first BOOK_08 object:
+## 08.11 The window and the derivative
 
-```math
-\mathsf P_{archive}^{D0}=-\frac{\delta_0^8}{30}\Pi_N.
-```
+A differentiable quantity $D(u)$ gives $S_{DE}(u)=uD'(u)$ for positive $u$. This is a logarithmic-scale derivative. The particular $D$, its normalization and its relation to the pressure in §08.6 are additional inputs.
 
-The normalized finite trace is
+The proposed correction $F^{(2)}_N+\eta_N\partial_V F_N$ uses $\eta_N=\partial_V\operatorname{Tr}(F_N^2)/\partial_V\operatorname{Tr}F_N$. For $F_N=\operatorname{diag}(1/4,3/4)$ the diagonal tangents $(1,0)$ and $(0,1)$ give $1/2$ and $3/2$. The tangent $(1,-1)$ makes the denominator zero while the numerator is nonzero. All three curves stay within the positive contractions near the evaluation point. [The derivative test](../04_CERTIFICATES/vp_sde_feedback_reduction.py) shows why the static data cannot select a correction.
 
-```math
-\operatorname{Tr}_N\mathsf P_{archive}^{D0}=-\delta_0^8.
-```
+## 08.12 From two eigenvalues to a BAO hypothesis
 
-This operator is fixed before comparison with survey data. Its function is to connect finite boundary response of the traced-out environment (D0: archive sector) to survey transfer. It is not an adjustable dark-energy term. (`δ0 = (sqrt5 - 2)/2 = 1/(2 phi^3)`, `Π_N` the retained projector, nullity 30 of the K(9,11,13) scene — all owned by BOOK_01; not re-derived here.)
+Given a reference expansion history, write $H(z)=H_{\rm ref}(z)e^{\Theta(z)}$. The roots in the next sections are exact finite invariants. The following rule for using them in $\Theta$ is a hypothesis.
 
-### 08.6.1 The forced sign: information pressure cannot be negative
+### 08.12.1 A log-Gaussian comparison
 
-Status: CORE-FORCING [^b08-2].
+$$
+\begin{aligned}G(z;s,\sigma)&=\exp\left[-\frac{(\log(1+z)-\log(1+s))^2}{2\sigma^2}\right],\\
+\Theta(z)&=A_c G(z;z_c,\sigma_c)-A_r G(z;z_r,\sigma_r)-\theta_0 e^{-(z/\xi_5)^2}.
+\end{aligned}
+$$
 
-The downstream FACT above states the operator and its trace. The *why the sign is forced* — the M1 root of the non-negative information pressure — is stated here, alongside the weak pressure bridge that sits under §08.42's log-det theorem:
+Use $z_i=\varphi(\lambda_i-1)$, $\sigma_c=\delta_0$, $\sigma_r=\delta_0/\sqrt\varphi$, $A_c=\sigma_c/\sqrt5$ and $A_r=A_c(\lambda_r-1)$. The retrospective calculation in §08.48 sets $\xi_5=\varphi^{-5}$ and $\theta_0$ equal to the first two terms evaluated at zero, so $H(0)=H_{\rm ref}(0)$. This choice and the background enter the comparison explicitly.
 
-Forcing chain. M1 forbids the deletion of information: distinguishability cannot be retracted without an external catalog, so no operation of the scene can shrink what has already been distinguished. The archive `M_arch` is the traced-out complement produced by D0 forgetting (conditional expectation / partial trace / Wilsonian coarse-graining — that Definition and the monotone arrow `H'(u) ≤ 0` are OWNED by BOOK_06 §06.1, cited not re-derived). Three forced links:
+### 08.12.2 The two roots
 
-1. **M1 ⇒ no deletion.** A deletion would erase an already-distinguished mode, i.e. retract distinguishability — forbidden by M1 (forcing-by-contradiction, DEF-0.2.2).
-2. **no deletion ⇒ `M_arch` monotone.** Every refinement step appends to the traced-out complement and removes nothing; `M_arch` is non-decreasing along phase time. (This is the archive-side reading of BOOK_06's heat-trace monotonicity `H'(u) ≤ 0`, `I(u)` non-decreasing — same arrow, traced-out side.)
-3. **`M_arch` monotone ⇒ Λ ≥ 0 on average.** The memory-pressure BRIDGE-parameter `Λ(M_arch)`, *defined* as a monotone function of the archive, inherits non-negativity of its average increment from the monotone growth of its argument. A negative average pressure would require `M_arch` to decrease — i.e. information to be deleted — contradicting link 1.
+For the normalized scene Laplacian on the active plane the characteristic polynomial is
 
-This is exactly what the operator sign encodes. The minus sign in `\operatorname{Tr}_N\mathsf P_{archive}^{D0}=-\delta_0^8` is not a tuning choice: it records that the traced-out archive exerts a **non-negative** information pressure on the retained sector (sign convention: pressure read on the retained projector `Π_N` is the negative of the archive's monotone push). The magnitude `δ0^8` is fixed by the spine (`δ0`, nullity 30); the *sign* is fixed by M1. The term is therefore falsifiable, not adjustable: any survey-layer fit that drove the average pressure negative would falsify the M1 → no-deletion → monotone-`M_arch` chain, not merely retune a constant.
+$$
+x^2-3x+\frac{359}{160}=0,\qquad
+\lambda_c=\frac32-\frac{\sqrt{10}}{40},\qquad \lambda_r=\frac32+\frac{\sqrt{10}}{40}.
+$$
 
-Falsification criterion. CHK 61.5 is the GOLDEN obligation: a finite check that the monotone-archive law forces `Δ⟨Λ⟩ ≥ 0`. [^b08-1] for the M1 → `Λ ≥ 0` average-non-negativity statement at this generality.
+Here 359 counts edges. The divisor $160=24\cdot22\cdot20/(2\cdot33)$ follows from the zone degrees (§08.12.6). Its numerical factorization $2\cdot8\cdot10$ needs no additional physical interpretation. Both roots lie in $\mathbb Q(\sqrt{10})$. A representation $\sqrt{10}=a+b\sqrt5$ with rational $a,b$ would require $2ab=0$ and $a^2+5b^2=10$, impossible over the rationals.
 
-### 08.6.2 What is already discharged vs. what remains open
+For zones of sizes $m,m+2,m+4$ with $m>0$, substitution in §08.12.6 gives
 
-The non-negativity already carries finite certs in their *concrete* forms, owned downstream and cited here (not duplicated):
+$$
+(\lambda_r-\lambda_c)^2=
+9-4\frac{9m^2+36m+24}{4(m+1)(m+3)}
+=\frac{3}{(m+1)(m+3)} .
+$$
 
-- Strong form (primary, §08.42): the global trace/log-det loop contribution `∂_V[-log det(I - z F_N(V))]` is positive on the resolvent domain — an internal dimensionless pressure-response theorem, carried by the finite log-det pressure-coupling certificate. `F_N` is BOOK_01's feedback operator.
-- Weak form (relative): `R_n = B_n/A_n` accelerates with positive discrete second difference `Δ²R_n > 0`, giving `ΔP_rel > 0` for fixed internal `c_R > 0`, carried by the relative-acceleration pressure-coupling certificate.
+It is positive throughout this family. At $m=9$ it is $1/40$. At $m=5$ both roots are rational and at $m=29$ they lie in $\mathbb Q(\sqrt5)$. See `D0-WINDOW-SCALE-DISCRIMINANT-FORCED-001`, [Lean](../03_FORMALIZATION/D0/VNext2/WindowScaleDiscriminant.lean) and `vp_window_scale_discriminant_forced.py`.
 
-These discharge the pressure-response *sign* in the relative-acceleration and log-det channels. What stays open as PROOF-TARGET is the upstream identity: that the *operator-level* average `⟨Λ⟩ ≥ 0` is the same non-negativity forced by M1 (link 3 above), i.e. the bridge from the abstract monotone-`M_arch` law to these two computable witnesses. No survey data and no `H_0` claim enters at this layer; comparison with surveys remains passport-layer.
-## 08.7 Dark sector as archive complement
+A different, skew-coupled model
+$M(\eta)=\left(\begin{smallmatrix}\lambda_c&\eta\\-\eta&\lambda_r\end{smallmatrix}\right)$
+has eigenvalues $3/2\pm\sqrt{1/160-\eta^2}$. They coalesce at $|\eta|=\sqrt{10}/40$ with a one-dimensional eigenspace. This exceptional point is conditional on the skew coupling. Equating it to a pressure derivative would require its own argument.
 
-The sharper rule is: Galois-conjugate unresolved branch corresponds to Galois-conjugate unresolved branch. The unresolved branch is the conjugate eigen-branch of the finite time automorphism, coarse-grained phase-stable readout cancels alternating sign, and expansion is determinant balance, not a fitted missing component.
+### 08.12.3 What a gap label would require
 
-The dark-sector interpretation is typed as unresolved complement:
+The [finite matrix check](../04_CERTIFICATES/vp_phason_flip_entropy_sde.py) verifies trace and determinant for `D0-QUASI008-PHASON-FLIP-ENTROPY-SDE-001`. Its interpretation as a generator of relaxation requires an evolution law. A $K_0$ label also needs a family over a specified hull, a persistent gap and a projection with a computed class or trace. `D0-SDE-K0-001` remains open.
 
-```math
-\Omega_{dark}^{D0}
-\quad\text{means}
-\quad
-\text{unregistered active support expressed through archive/boundary readout}.
-```
+### 08.12.4 Why the unnormalized cubic cannot supply the same operator
 
-The forbidden reading is
+The matrices
 
-```text
-archive sector = primitive dark particle species.
-```
+$$
+T_2=\begin{pmatrix}3/2&1/16\\1/10&3/2\end{pmatrix},\qquad
+T_3=\begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix}
+$$
 
-A particle hypothesis may be studied externally, but it is not the D0 core claim. D0 core says that survey records may contain archive-pressure and finite-window transfer signatures.
+are annihilated by $P(x)=160x^2-480x+359$ and $Q(x)=x^3-359x-2574$, respectively. Their exact Bézout identity is
 
-### 08.7.0 Why the complement is sized 10, not fitted (DarkRatio)
+$$
+\begin{aligned}
+&(-9017440 x^2+66066720 x+3455694001)P(x)\\
+&\quad +(1442790400 x-14899046400)Q(x)
+=39590739579959 .
+\end{aligned}
+$$
 
-The qualitative "unresolved complement" above hides a forced number. The complement is not free: its size is fixed by the rank/nullity split of the scene, and the dark/visible ratio is a *lift* of that split, not a tuned cosmological parameter.
+If $FT_2=T_3F$, multiply the identity at $T_2$ by $F$ on the left. The first term vanishes by $P(T_2)=0$ and the second by $FQ(T_2)=Q(T_3)F=0$. Thus $F=0$ over $\mathbb Q$. See `D0-SDE-CUBIC-SPECTRAL-DISJOINTNESS-001`, [concrete_owned_intertwiner_is_zero](../03_FORMALIZATION/D0/Synthesis/SDECubicSpectralDisjointness.lean).
 
-CORE (cited, not re-derived — owned by BOOK_01 §01.8 / §01.20, replayed in BOOK_03 §03.18). The scene `K(9,11,13)` has
+### 08.12.5 Exact normalized conjugacy
 
-```math
-|V|=33,\qquad \operatorname{rank}(A)=3,\qquad \operatorname{nullity}(A)=30,\qquad
-\gamma=\frac{\operatorname{nullity}(A)}{\operatorname{rank}(A)}=\frac{30}{3}=10.
-```
+Let $A_W=T_3$, $D_W=\operatorname{diag}(24,22,20)$ and $M=D_W^{-1}A_W$. This stochastic operator descends from the $33\times33$ adjacency by lifting three zone values to the vertices and dividing by vertex degree (`D0-SCENE-NORMALIZED-QUOTIENT-DESCENT-001`). The operator carrying the two roots is $L=I-M$.
 
-The rank-3 image is the transport (between-part) channel; the 30-dimensional kernel is the archive/dark memory. This same integer is the echo-depth `γ` that feeds the action coefficient `38 = 2(2γ−1)` (BOOK_03 §03.20); here it carries its cosmological reading.
+The stationary row is $\pi=(216,242,260)$. Its sum is $718$ and $\pi M=\pi$, so $\ker\pi$ is invariant under $L$. Use the [rational maps](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean)
 
-BRIDGE-lift [^b08-5]. The lift is conditional and typed: *if* the "dark" sector is read by a functional that sees **all** graph modes (a heat-trace observable, which weights kernel + image alike) while the "visible" sector is read only through the **transport** modes (the rank), then the two abundances inherit the rank/nullity split:
-
-```math
-\frac{\Omega_{dark}}{\Omega_{vis}}\ \longrightarrow\ \frac{\operatorname{nullity}(A)}{\operatorname{rank}(A)}=10
-```
-
-inside the tolerance of a declared transfer protocol Π. The arrow is forced by *which functional reads which sector* (heat-trace = all modes vs. Rank = transport), not by fitting a missing-mass component. This is the quantitative form of "archive complement": the dark sector is the kernel seen by a mode-blind readout, the visible sector is the image seen by a transport readout, and `10` is their ratio by construction.
-
-[^b08-3] — the CORE rank/nullity arithmetic is cert-backed at its BOOK_01 owner; the BRIDGE identification `Ω_dark/Ω_vis → γ` under (heat-trace, Rank) readout carries a transfer-protocol Π obligation and is not yet discharged by a registered `vp_*` cert in this book.
-
-### 08.7.0.1 Consistency-ratio ceiling
-
-The same split forces a ceiling on the observable transport fraction, independent of the ratio statement.
-
-BRIDGE-MECH-LIMIT [^b08-6]. Under true engagement of the nullity (kernel) régime, the fraction of activity visible through transport modes cannot exceed the transport share of the total mode budget:
-
-```math
-\eta_{obs}\ \le\ \frac{\operatorname{rank}(A)}{\operatorname{rank}(A)+\operatorname{nullity}(A)}
-=\frac{3}{33}=\frac{1}{11}.
-```
-
-Equivalently: at most `1/11` of the scene's modes are transport (visible), the complementary `10/11` are archive (dark). This is the same `γ=10` content read as a ceiling (`1/(γ+1)`) rather than as a ratio (`γ`), and it is consistent with the `Ω_dark/Ω_vis → 10` statement above by `10 = (1-\eta)/\eta` at `η = 1/11`.
-
-[^b08-4] — ceiling inherits the same Π transfer obligation as the DarkRatio lift; no separate `vp_*` cert is registered here.
-
-### 08.7.1 Boundary dark survey-driver kernel
-
-The boundary dark row is not a particle claim.  Its typed kernel is an inverse-return boundary family
-
-```math
-A(c)={1\over1+\delta_0/c}.
-```
-
-The same boundary-return family co-derives
-
-```math
-\lambda_{B,terminal}=0.012648624753253252,
-```
-
-and
-
-```math
-A(\varphi)=0.9320107332894405.
-```
-
-These are boundary-return spectral-shape readouts.  They become survey hypotheses only through a declared survey transfer and external-data comparison protocol.  They may not be reinterpreted as a dark-particle mass, abundance or cross-section without a separate particle operator.
-
-## 08.7b Dark matter as phason-strain disorder
-
-Dark matter phenomenology is modeled as localized phason-strain disorder in the internal/Galois branch. It has zero terminal EM coupling because it lives in the unresolved branch. It gravitates because heat/metric response sees total strain energy.
-
-The Lean owners are the tiling-hull and K-theory gap-labeling modules, and the result is carried by the tiling-hull gap-labeling certificate.
-
-Boundary against dark atoms: phason-strain disorder is not a second particle periodic table. A dark-atom claim would require a separate finite bound-state operator, terminal coupling rule and external comparison protocol. Strain by itself supplies gravitational/heat response, not hidden electromagnetic chemistry.
-
-## 08.8 Single-section discipline in cosmology
-
-Cosmology does not receive a second metrological anchor. The action and length sections have already been fixed:
-
-```math
-\Lambda_{act}=38m_ec^2,
-\qquad
-\ell_0=\frac{h}{38m_ec}.
-```
-
-The gravity bridge has already fixed the length-depth ordering:
-
-```math
-D_L\rightarrow \ell_P^{D0}\rightarrow G_N^{D0}.
-```
-
-Therefore BOOK_08 cannot tune `H_0`, `r_d`, `G_N`, `\Omega_m`, or a new dark scale to repair a survey residual. Cosmological transfer must use fixed internal quantities plus declared external-data comparison.
-
-## 08.9 Scalar survey amplitude comparison protocol
-
-The active scalar amplitude comparison protocol uses the fixed normalization
-
-```math
-A_s^{D0}={(1+\delta_0/4)I_B\over 2|V||V_{13}|}.
-```
-
-The denominator is not a fit parameter. It is the terminal full-cycle survey normalization. Direct comparison of the unnormalized numerator to survey data is rejected because it has the wrong typed scale.
-
-The corresponding rule is
-
-```text
-normalize by the finite survey cycle before external comparison.
-```
-
-## 08.10 Static coefficient versus dynamic transfer
-
-BOOK_08 keeps static closure and dynamic transfer separate.
-
-A static coefficient has the form
-
-```math
-C_{static}^{D0}
-=F(\delta_0,\varphi,\Omega_8,V_9,K(9,11,13),\Lambda_{act},D_L,\ldots).
-```
-
-A dynamic survey observable has the form
-
-```math
-\mathcal O_{survey}^{D0}
-=\mathcal T_{survey}^{D0}\big(C_{static}^{D0},S_{DE}(u),W(u)\big).
-```
-
-The second line cannot be replaced by a direct fit. The finite spectrum and window must be declared before the external comparison.
-
-## 08.11 S_DE finite-window transfer
-
-The dynamic archive-pressure transfer is encoded by a finite-window spectral density/entropy function
-
-```math
-S_{DE}(u)=uD'(u).
-```
-
-The survey kernel uses this as a typed transfer window, not as a post-hoc smoothing function. The allowed direction is
-
-```text
-closed archive coefficient → finite spectrum/window → S_DE transfer → survey shape.
-```
-
-The forbidden direction is
-
-```text
-survey residual → choose S_DE window → claim internal derivation.
-```
-
-## 08.12 BAO archive-transfer comparison protocol
-
-The BAO/S_DE result is the strongest empirical comparison protocol of the cosmology book. In the canonical form the expansion readout is written
-
-```math
-H_{D0}(z)=H_{\Lambda CDM}(z)\exp\Theta_{D0}(z).
-```
-
-The shape parameters are not free cosmological fit knobs. They must be obtained from the finite spectrum, archive window and sector typing before comparison:
-
-```math
-(z_c,z_r,\sigma_c,\sigma_r,A_c,A_r)
-=\mathcal F_{SDE}(K(9,11,13),\Delta D,\epsilon^2,\mu_{release},\ldots).
-```
-
-External survey files are allowed at the comparison protocol stage, but not inside the operator definition.
-
-### 08.12.1 BAO/S_DE finite-window transfer
-
-The finite-window transfer is fixed by the spectral shape before external comparison.  The logarithmic kernel is
-
-```math
-G_{log}(z;z_0,\sigma)=\exp\left[-{1\over2}\left({\log(1+z)-\log(1+z_0)\over\sigma}\right)^2\right].
-```
-
-The frozen S_DE roots and transfer are evaluated against pinned DESI DR2 BAO measurements. No refit of roots, windows, H0, Ωm or rd is performed (see the passport results and the corresponding certificate for exact failure diagnostics: LOW_Z, MID_Z, AMPLITUDE_TOO_LOW).
-
-The internal cosmological response is grounded in finite heat-trace objects. Cosmology = feedback pressure transfer; S_DE = two-mode feedback pressure reduction. External BAO/S_DE comparisons remain survey-transfer protocols and do not mutate the finite Hodge core.
-
-Closed vacuum feedback equation of state: `mathsf P_fb = beta^{-1} partial_V log Z_N`; finite PVT is a downstream equation-of-state readout, not the definition of projection notation. Accelerated expansion is `kappa (mathsf P_fb - mathsf P_cap)`; S_DE roots are a two-mode feedback-pressure sector (no root/window refit; boundary derivative required).
-
-For operator notation, this means `mathsf P_fb=beta^{-1}partial_V log Z_N` with
-`Z_N=Tr exp(-beta Delta_N(V)) det(I-zF_N(V))^{-1}`. The pressure split is
-`mathsf P_fb=mathsf P_heat+mathsf P_loop`; `P_N` remains projection/readout notation and is not
-feedback pressure.
-
-Effective S_DE exceptional-point algebra is allowed only as a two-mode transfer
-proof target. With
-
-```math
-\lambda_c={3\over2}-{\sqrt{10}\over40},\qquad
-\lambda_r={3\over2}+{\sqrt{10}\over40},\qquad
-M(\eta)=\begin{pmatrix}\lambda_c&\eta\\-\eta&\lambda_r\end{pmatrix},
-```
-
-the threshold is `eta_EP=(lambda_r-lambda_c)/2=sqrt(10)/40`. This is not a DESI
-pass, not an H0 theorem, not cosmology closure, and it authorizes no root,
-window, H0, Omega_m or rd refit.
-
-The transfer is
-
-```math
-\Theta_{D0}(z)=A_cG_{log}(z;z_c,\sigma_c)-A_rG_{log}(z;z_r,\sigma_r)-\theta_0\exp[-(z/\xi_5)^2].
-```
-
-The closed finite-window values are
-
-```math
-\lambda_c=1.420943058495791,
-\qquad
-\lambda_r=1.5790569415042093,
-```
-
-```math
-z_c=\varphi(\lambda_c-1),
-\qquad
-z_r=\varphi(\lambda_r-1),
-```
-
-```math
-\sigma_c=\Delta D_{SDE}+\epsilon^2=\delta_0,
-\qquad
-\sigma_r=\sigma_c/\sqrt\varphi,
-```
-
-```math
-A_c=\sigma_c/\sqrt5,
-\qquad
-A_r=A_c(\lambda_r-1).
-```
-
-The proof-cell order is therefore:
-
-```text
-closed static tuple -> finite spectrum/window -> S_DE transfer -> external BAO comparison.
-```
-
-The reverse order is forbidden.
-
-### 08.12.2 Archive-window eigenvalue equation for `λ_c,λ_r`
-
-The window centers are not free BAO fit parameters.  They are the two eigenvalues of the normalized finite archive-window polynomial
-
-```math
-P_{archive}(\lambda)=\lambda^2-3\lambda+{359\over160}.
-```
-
-Equivalently,
-
-```math
-160\lambda^2-480\lambda+359=0.
-```
-
-The trace and determinant are fixed before survey comparison:
-
-```math
-\lambda_c+\lambda_r=3,
-\qquad
-\lambda_c\lambda_r={359\over160}.
-```
-
-Here `359` is the finite line/carrier numerator already used in the topological electromagnetic normalization, while
-
-```math
-160=2\,\Omega_8\,\gamma=2\cdot8\cdot10
-```
-
-is the two-sided signed-octet window count with `γ=10` the reduced terminal echo depth.  Hence
-
-```math
-\lambda_{c,r}={3\over2}\mp {\sqrt{10}\over40},
-```
-
-so
-
-```math
-\lambda_c=1.4209430584957905,
-\qquad
-\lambda_r=1.5790569415042095.
-```
-
-This cell is the analytic source of the pair used in the BAO/S_DE comparison protocol.  External survey data may test the resulting transfer, but cannot choose these two roots.
-
-### 08.12.3 S_DE as gap-labeled phason-flip spectrum
-
-The polynomial $160\lambda^2 - 480\lambda + 359$ (or 160λ² − 480λ + 359) is the finite transfer polynomial of archive phason flips. Its roots are relaxation modes. The corresponding spectral gaps must carry D0 hull/K0 labels.
-
-The Lean owner is the phason-flip-entropy module, and the result is carried by the phason-flip-entropy S_DE certificate.
-
-The S_DE chain is:
-
-```text
-archive phason flip
--> finite entropy transfer matrix
--> characteristic polynomial
--> two relaxation roots
--> K0/gap-labeled spectrum
--> BAO/S_DE observable-transfer external comparison protocol
-```
-
-External survey data may test the transfer shape; they cannot choose the roots or relabel the phason-flip spectrum.
-
-### 08.12.4 The cubic-vs-quadratic window fork is spectrally closed
-
-The quadratic above and the **vacuum cubic**
-
-```math
-\lambda^3 = 359\,\lambda + 2574,
-\qquad (e_1,e_2,e_3) = (0,\ -359,\ 2\cdot 1287),
-```
-
-are both internally owned, but they are not two forms of one transfer.  Write
-
-```math
-P(x)=160x^2-480x+359,\qquad
-Q(x)=x^3-359x-2574.
-```
-
-They satisfy the exact integral Bézout identity
-
-```text
-(-9017440 x² + 66066720 x + 3455694001) P(x)
-+ (1442790400 x - 14899046400) Q(x)
-= 39590739579959,
-```
-
-so their resultant is nonzero.  More strongly, the identity lifts to rational
-endomorphism rings: if \(P(T_2)=0\), \(Q(T_3)=0\), and
-\(F T_2=T_3F\), then \(F=0\).
-The concrete Lean capstone checks these annihilation identities for the actual
-two-mode phason-flip matrix
-
-```math
-T_2=\begin{pmatrix}3/2&1/16\\1/10&3/2\end{pmatrix}
-```
-
-and the actual rank-three zone quotient
-
-```math
-T_3=\begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix},
-```
-
-then proves that every rational linear intertwiner between them is zero
-(`D0-SDE-CUBIC-SPECTRAL-DISJOINTNESS-001`, Lean
-`D0.Synthesis.SDECubicSpectralDisjointness.concrete_owned_intertwiner_is_zero`).
-
-Therefore DESI cannot decide *which operator the internal theory meant*:
-that would be reverse selection, and the two objects are not spectrally
-equivalent in the first place.  The type-correct present state is:
-
-- the quadratic remains the two-mode `S_DE` phason-pressure transfer;
-- the cubic remains the rank-three scene/gravity/metric operator;
-- the cubic can re-enter an `S_DE` comparison only after a new cross-sector
-  transfer is constructed and frozen before looking at survey data.
-
-External surveys may still test separately pre-registered outputs of either
-model.  They may not turn the absent intertwiner into an internal identity.
-
-### 08.12.5 The positive bridge is the normalized active scene operator
-
-The cubic no-go above identifies the wrong operator; it does not say that the
-quadratic window is detached from the scene.  The unnormalized quotient
-
-\[
-A_W=\begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix}
-\]
-
-and the row-stochastic scene transport
-
-\[
-M=D_W^{-1}A_W,\qquad D_W=\operatorname{diag}(24,22,20),
-\]
-
-are different operators.  The latter is now proved to descend from the
-literal \(33\times33\) adjacency through the actual zone-indicator lift; it is
-not a separately fitted matrix
-(`D0-SCENE-NORMALIZED-QUOTIENT-DESCENT-001`).
-
-For the stationary degree weight
-
-\[
-\pi=(216,242,260)
-\]
-
-the hyperplane \(\ker\pi\) is invariant under \(L=I-M\).  With the owned
-phason-flip transfer
-
-\[
-T_2=\begin{pmatrix}3/2&1/16\\1/10&3/2\end{pmatrix}
-\]
-
-and the explicit embedding
-
-\[
+$$
 X=\begin{pmatrix}-132&55\\-24&-120\\132&66\end{pmatrix},
-\]
+\qquad
+Y=\begin{pmatrix}-31/7898&1/4308&175/47388\\
+13/3949&-2/359&9/3949\end{pmatrix}.
+$$
 
-Lean constructs a rational retraction \(Y\) and proves
+Then $LX=XT_2$, $YX=I_2$, $XT_2Y=L$, $YLX=T_2$ and $\operatorname{im}X=\ker\pi$. The projector is
 
-\[
-LX=XT_2,\qquad YX=I_2,\qquad
-XT_2Y=L,\qquad YLX=T_2,\qquad
-\operatorname{im}X=\ker\pi.
-\]
-
-The associated active projector is intrinsic:
-
-\[
-P_{\mathrm{act}}
-=I-\frac1{718}\mathbf1\pi
+$$
+XY=I-\frac1{718}\mathbf1\pi
 =I-\frac{160M^2+160M+39I}{359}.
-\]
+$$
 
-Therefore the two S_DE relaxation modes are not merely roots of a polynomial
-that happens to match the scene.  They are the exact similarity class of the
-normalized scene Laplacian on its canonical active two-dimensional summand
-(`D0-PHASON-ACTIVE-SCENE-CONJUGACY-001`).
+The active plane, its projector and the similarity class are intrinsic (`D0-PHASON-ACTIVE-SCENE-CONJUGACY-001`). Rescaling $X$ and inversely rescaling $Y$ leaves the projector unchanged. The choice of basis is free.
+Lift back to the vertices. Degree projections give the zone indicator map $C$ and averaging restriction $R$, with $RC=I_3$ and $CR=P_{\rm Reynolds}$ (`D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`). The three pairwise annihilating projectors $I-CR$, $C(I-XY)R$ and $CXYR$ have traces 30, 1 and 2. For the full degree matrix $D_{\rm deg}$,
 
-The coordinate matrix \(X\) is not unique; rescaling it gives a distinct
-intertwiner with the same active image.  What is canonical is the active
-subspace, its projector, and the restricted operator up to change of basis.
-This closes the finite algebraic provenance of the S_DE quadratic.  It does
-not identify this active sector with the separate integer archive Laplacian,
-log-det pressure, a physical equation of state, redshift, or DESI data, and it
-does not weaken the no-intertwiner theorem for the unnormalized cubic
-quotient.
+$$
+I-D_{\rm deg}^{-1}A=I-CR+CXT_2YR
+\ \sim\ I_{30}\oplus0\oplus T_2 .
+$$
 
-The conjugacy now lifts all the way back to the literal \(33\)-vertex
-operator.  Degree-spectral fibre projectors construct a representative-free
-indicator \(C\) and averaging restriction \(R\) satisfying
-\(RC=I_3\) and \(CR=P_{\rm Reynolds}\)
-(`D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`).  Together with the stationary
-line and the active embedding \(X\), they produce three exact
-pairwise-annihilating projectors of traces \(30,1,2\):
+The symmetric normalization is similar via $D_{\rm deg}^{1/2}$. The normalized archive block is the identity. On the same within-zone vectors the integer Laplacian $D_{\rm deg}-A$ has eigenvalues $24,22,20$. The two modes belong to the active plane. See `D0-AUTOMORPHISM-HODGE-SDE-DECOMPOSITION-001` and `vp_logdet_window_scale_owner.py`. Deriving them as modes of the loop pressure in §08.6.2 is the open `D0-PHASON-WZ-LOGDET-WINDOW-OWNER-001`.
 
-\[
-\mathbb Q^{33}=A_{30}\oplus S_1\oplus D_2,
-\qquad
-L_{\rm full}\simeq I_{30}\oplus0\oplus T_2.
-\]
+### 08.12.6 Reconstruction from top Hodge data
 
-Equivalently, for an explicit full active retraction \(Y_{\rm full}\),
+For $K(a,b,c)$ with positive parts, put $V=a+b+c$, $E=ab+ac+bc$, $T=abc$ and $d_a=b+c$, with cyclic definitions for $d_b,d_c$. The three-zone normalized quotient satisfies
 
-\[
-L_{\rm full}
- =P_{\rm archive}+X_{\rm full}T_2Y_{\rm full}.
-\]
+$$
+\det(xI-L)=x(x^2-3x+\delta),\qquad
+\delta=\frac{2VE}{VE-T},\qquad VE-T=d_a d_b d_c .
+$$
 
-The archive is an exact eigenvalue-one block, the stationary line an exact
-zero block, and the active block the owned \(S_{DE}\) similarity class
-(`D0-AUTOMORPHISM-HODGE-SDE-DECOMPOSITION-001`).  Top-Hodge data force its
-constant characteristic coefficient \(359/160\).  Here “archive” means the
-within-zone complement of the Reynolds image; it is not an identification
-with the separately typed integer archive Laplacian.  This closes the finite
-operator provenance of the two-mode sector, not its downstream interpretation
-as pressure, redshift or an empirical BAO law.
+Indeed $L\mathbf1=0$, $\operatorname{Tr}L=3$, and the sum of its principal two-by-two minors is $3-ab/(d_a d_b)-bc/(d_b d_c)-ca/(d_c d_a)=\delta$.
 
-### 08.12.6 The quadratic is forced already by the top-Hodge spectrum
+For the top Laplacian of the tripartite clique complex let $D=\dim C_2$, $H=\dim\ker\Delta_2$ and $M_2=\operatorname{Tr}\Delta_2^2$. There are $T$ triangles. Each row has a diagonal entry 3 and $V-3$ off-diagonal entries of magnitude one, so $M_2=D(V+6)$. The kernel has dimension $(a-1)(b-1)(c-1)$. Thus
 
-The explicit conjugacy above is scene-specific, but its polynomial origin is
-now generic.  For any positive complete-tripartite \(K(a,b,c)\), set
+$$
+T=D,\qquad V=M_2/D-6,\qquad E=T+V-1-H.
+$$
 
-\[
-V=a+b+c,\qquad E=ab+ac+bc,\qquad T=abc.
-\]
+The top data recover the quadratic. For $(9,11,13)$ it has constant coefficient $359/160$ (`D0-TOP-HODGE-NORMALIZED-QUOTIENT-SPECTRUM-001`).
 
-If \(L=I-M\) is the normalized three-zone quotient Laplacian, then the actual
-matrix determinant satisfies
+There is also a degree product. For $S=ad_a+bd_b+cd_c=2E$,
 
-\[
-\det(xI-L)
- =x\left(x^2-3x+\frac{2VE}{VE-T}\right),
-\qquad
-VE-T=(a+b)(a+c)(b+c)>0.
-\]
+$$
+K_{\rm high}=Vd_a^{a-1}d_b^{b-1}d_c^{c-1}
+=\delta\,\frac{d_a^a d_b^b d_c^c}{S}.
+$$
 
-The upper-Hodge spectral coordinates
+This is the contribution of the all-constant and one-varying tensor sectors to the top Hodge pseudodeterminant (`D0-TOP-HODGE-KIRCHHOFF-STATIONARY-BRIDGE-001`). The deleted-vertex cofactor of the **integer** graph Laplacian has the same determinant (`D0-COMPLETE-TRIPARTITE-LAPLACIAN-COFACTOR-BRIDGE-001`). The formal calculation stops at the determinant. Counting spanning trees additionally invokes the matrix-tree theorem.
 
-\[
-D=\dim C_2,\qquad H=\dim\ker\Delta_2,\qquad
-M_2=\sum_\lambda\operatorname{mult}(\lambda)\lambda^2
-\]
+## 08.13 Expansion and the equation of state
 
-recover \(T=D\), \(V=M_2/D-6\), and \(E=T+V-1-H\).  They therefore determine
-the normalized active factor before any cosmological reading is introduced.
-At the source values this gives
+Convexity in §08.6.1 is [formalized](../03_FORMALIZATION/D0/Cosmology/ArchiveConvexity.lean) in `D0-PHASON-THAWING-001`. Its [finite check](../04_CERTIFICATES/vp_phason_thawing.py) uses exact arithmetic. It does not fix a density as a function of the cosmological scale factor $a$.
 
-\[
-x^2-3x+\frac{359}{160},
-\]
+For example, even **assuming** the usual separate fluid conservation law, $w=-1-\frac13\,d\log\rho/d\log a$. Put $s=\log a$ and choose $\rho=1+R=e^{\kappa V}$ with $V=V_0+s$ or $V=V_0-s$ in a small interval about $s=0$. For $V_0>0$ and $\kappa>0$ the same convex function of $V$ yields $-1-\kappa/3$ or $-1+\kappa/3$. The time orientation and density assignment matter. Even with $V$ increasing, replacing $\rho$ by its reciprocal reverses the sign of the deviation. These are controls on the inference, with no claim about which fluid is realized.
 
-which Lean proves identical to the characteristic polynomial of the owned
-two-mode phason-flip transfer
-(`D0-TOP-HODGE-NORMALIZED-QUOTIENT-SPECTRUM-001`).  This explains the entire
-quadratic from the finite Hodge scene.  It still does not turn the resulting
-finite relaxation operator into log-det pressure, an equation of state,
-redshift, or survey data; those remain separately typed downstream layers.
+The joint interpretation of an inferred $H_0$ trend, late expansion and structure growth (`D0-H0-EVOLVING-W-001`) remains open. $H(z)$ and an estimate of today's $H_0$ from a redshift subset are different quantities. State the fitted model and the other data sets when using [DESI DR2 constraints](https://arxiv.org/abs/2503.14738). The distance comparison in §08.48 removes the common scale.
 
-The product identity behind this coefficient is also exact.  If
-\(d_a=b+c,d_b=a+c,d_c=a+b\) and
-\(S=ad_a+bd_b+cd_c=2E\), then
+## 08.14 Matter and collapse
 
-\[
-\delta=e_2(L)=\det T_2
-\]
+The QCD scale in Book 04 supplies no conversion to a cosmological density. The discrete self-similarity and capacity calculations in Book 07 §§07.49–50 require a collapse solution, an abundance model and an external clock before they can support a statement about primordial black holes.
 
-at the source scene, while the high positive sector of the actual top-Hodge
-pseudodeterminant is
+## 08.15 Boundary conditions
 
-\[
-K_{\rm high}
- =(a+b+c)d_a^{a-1}d_b^{b-1}d_c^{c-1}
- =\delta\,\frac{d_a^a d_b^b d_c^c}{S}.
-\]
+A given covariance, heat trace and length calibration constrain the comparison. They leave the preparation, matter variation and boundary terms of the physical gravitational action to be justified. Book 07 §07.34 summarizes what cosmology may use.
 
-Lean proves both the generic identity and its descent from the literal
-\(33\times33\) graph
-(`D0-TOP-HODGE-KIRCHHOFF-STATIONARY-BRIDGE-001`).  Therefore \(359/160\)
-is the scale-free active remnant of a larger Hodge/degree product, while
-\(S\) and the full degree volume retain the scale erased by normalization.
-The determinant side is now literal as well: Lean constructs the actual
-deleted-vertex cofactor of the complete-tripartite `SimpleGraph` Laplacian and
-proves
+## 08.16 Interpreting a failed comparison
 
-\[
-\det\widehat L_{K(a,b,c)}=K_{\rm high}
-\]
+A failed comparison constrains the whole tested combination of operator, transfer, calibration and data treatment. To attribute the failure to one link, hold the others fixed and exhibit the alternatives. A missing file prevents a replay. A missing map prevents a prediction even with complete files.
 
-by diagonal-plus-rank-three reduction
-(`D0-COMPLETE-TRIPARTITE-LAPLACIAN-COFACTOR-BRIDGE-001`).  The exact remaining
-gap is combinatorial: the present Lean corpus still has no theorem identifying
-that cofactor with the cardinality of spanning trees.  Accordingly the
-operator determinant is CORE-FORMALIZED, while the spanning-tree count is not
-claimed.
-## 08.13 Hubble and structure tensions
+## 08.31.1 From a finite covariance to smooth geometry
 
-Hubble and structure tensions are not primitive D0 inputs. They may be read as diagnostics of whether finite archive/runtime transfer is missing from a conventional comparison model. The allowed status is
+The numbering below retains the historical cross-references. A finite covariance matrix and an irrational phase increment $\varphi^{-2}$ specify neither a smooth metric nor a cosmological likelihood. The finite return denominators 44 and 710 belong to the phase construction of Book 07 §§07.23–26. A proposed continuum interpretation needs a sequence of compatible coarse measurements and convergence in a specified norm.
 
-```text
-diagnostic / downstream row
-```
+## 08.32 Choosing a Laplacian
 
-unless a claim explicitly declares its operator, window, external data and falsification hook.
+The nearest-neighbour phase cycle, the integer scene Laplacian and its degree normalization have different spectra. Specify which enters each heat trace. Translation invariance alone allows many choices of edge weights and interaction range.
 
-**External anchor (passport target, not core).** The relative-archive acceleration `R_n = φⁿ − 1` has a strictly convex second difference `Δ²R_n = φⁿ(φ−1)² > 0`, which has been proposed as an *evolving* (dynamical) dark-energy equation of state — `w ≠ const −1` — under a physical transfer map. A separate external comparison reports: DESI DR2 BAO rejects ΛCDM in favour of evolving `w` (Δχ²≈4.7, BAO-only; test in `05_EXPERIMENTS/DESI`). Whether the evolution sits in DESI's *thawing* corner (`w₀ > −1`, `wₐ < 0`) depends on the unwritten phason→`w(z)` map; an explicit enumeration of the natural maps (source ∈ {R, R′, R″} × direction `N = ±ln a`, 6 cases) lands **0/6** in the thawing corner — all give `wₐ > 0` (the opposite sign) or a phantom `w₀ < −1`. The convexity is internal; the physical evolution and the corner sign depend on the map and stay HYP. The status of that map is recorded in §08.51. The Hubble tension and the `w₀wₐ` anomaly are still read as **one** phenomenon (an effective `H₀` that declines with redshift), registered as an empirical-passport target against DESI DR2/DR3 with an internal falsifier — a measured `H₀` that *rises* with `z` while `S₈` stays at the Planck value would reject it. It is a diagnostic, never a core observable; only the convexity `Δ²R_n > 0` is forced.
+## 08.33 Projection across scales
 
-## 08.14 QCD archive scale and cosmological guardrail
+For a lift $B$ the coarse quadratic form is $B^T L_{n+1}B$. In nonorthonormal coordinates its metric is $B^TB$. Identify the metric and scale before comparing operators. A fitted scalar and a nonzero residual are separate outputs (Book 07 §07.28).
 
-Primordial black-hole formation (if modeled inside D0) must pass through a
-critical echo-lattice / capacity-threshold operator rather than a purely smooth
-density-threshold scalar. See BOOK_07 §07.49 for the horizon
-birth dynamics bridge and §07.50 for the finite A/4 capacity witness.
+## 08.34 The seam commutator
 
-PBH must combine:
-- DSS echo-lattice critical birth
-- Finite A2 Einstein-response class
-- Finite A/4 horizon capacity witness.
+The rank and support of a commutator constrain a finite measurement. Interpreting its squared norm as a curvature density needs a map to fields and the appropriate scaling. In particular, the rank-two calculation of Book 07 §07.29 leaves the continuum curvature undetermined.
 
-The QCD archive/confinement scale is a matter/runtime object inherited from Books 04 and 06. It may provide an analogy and a guardrail for archive thinking, but it is not a hidden cosmological dark scale.
+## 08.35 Variations
 
-The forbidden shortcut is
+A seam variation tests a restricted set of changes. The variation of the full action must include every term and the independent internal variables. A stress tensor representative can agree on a subspace of variations and differ on its complement (Book 07 §§07.30–31).
 
-```text
-QCD archive scale → dark-energy scale by dimensional coincidence.
-```
+## 08.36 The Poisson compatibility condition
 
-The allowed use is
+On a connected finite cycle $\ker L$ consists of constants. The equation $Lu=f$ requires $\sum f_i=0$. If this holds, the zero-mean gauge selects a unique solution. A point pair with opposite strengths is admissible. A nonzero isolated point charge needs a changed source or boundary. Stationarity alone does not establish neutrality. See Book 07 §07.32.
 
-```text
-QCD shows how active confinement/archive complement can appear in finite readout; cosmology requires its own typed survey operator.
-```
+## 08.37 Results available for a transfer
 
-## 08.15 Boundary geometry cross-reference from BOOK_07
-
-BOOK_07 supplies the finite geometry and boundary conditions:
-
-```math
-\text{finite line covariance}
-\rightarrow
-\text{heat trace}
-\rightarrow
-D_L
-\rightarrow
-\ell_P^{D0}
-\rightarrow
-G_N^{D0}.
-```
-
-BOOK_08 uses that boundary structure only after it has been fixed. Survey data cannot choose the gravity boundary operator.
-
-## 08.16 Observable-transfer discipline and falsification summary
-
-BOOK_08 separates internal archive cosmology from survey comparison.
-
-Internal side:
-
-```text
-finite archive operator
--> entropy/floor dynamics
--> heat-trace or S_DE finite window
--> frozen internal transfer shape
-```
-
-External side:
-
-```text
-SurveyLikelihoodPassport
--> external manifest and hashes
--> covariance convention
--> likelihood runner
--> negative controls / falsification
-```
-
-Falsification rules for cosmology claims:
-
-1. A survey residual may not select a new D0 primitive.
-2. `S_DE` parameters may not be derived after seeing BAO data.
-3. `H0`, `Omega_m`, redshift centers, covariance choices and likelihood cuts are external comparison coordinates.
-4. A missing manifest is a reproducibility dependency, not an internal theorem failure.
-5. Archive pressure is not a dark-particle insertion unless a separate particle operator and external comparison protocol are declared.
-
-The cross-book boundary is:
-
-| dependency | owner role |
+| Result | Hypotheses and conclusion |
 |---|---|
-| finite support and response | Books 01--02 |
-| single action section | BOOK_03 |
-| matter-sector external comparison protocols | BOOK_04 |
-| certificate and negative-control discipline | BOOK_05 |
-| time, forgetting and finite runtime | BOOK_06 |
-| heat-capacity gravity and boundary saturation | BOOK_07 |
-| effective boundary response of the traced-out sector, S_DE and survey transfer | BOOK_08 |
+| [Homogeneous fixed point](../03_FORMALIZATION/D0/Cosmology/ArchiveHomogeneousState.lean) | A map preserving mass and homogeneity on a finite nonempty carrier fixes every homogeneous input. It need not homogenize other inputs. |
+| [Zero-mean mode](../03_FORMALIZATION/D0/Cosmology/ZeroMeanModes.lean) | A nonzero real vector with zero sum has a negative component. Its time dependence is unspecified. |
+| [Transient acceleration](../03_FORMALIZATION/D0/Cosmology/TransientAcceleration.lean) | For $c>0$, $v<0$, $\lambda>1$ and three positive denominators, the second difference of $1/(c+v\lambda^j)$ at $j=-1,0,1$ is positive. |
+| [Normalized update](../03_FORMALIZATION/D0/Cosmology/ConcreteEntropyArchiveFlow.lean) | For fixed $\rho_i>0$, normalize $\rho_i e^{s_i}$ back to total mass, with $s_i=\eta G(\rho-\bar\rho)_i$. Two outputs coincide iff their scores differ by one common constant. Keeping $Z=\sum_i \rho_i e^{s_i}$ too fixes every score. A homogeneous input is fixed if $G(0)=0$. |
+| [Nearest density](../03_FORMALIZATION/D0/Cosmology/FloorMassProjection.lean) | On $N>0$ sites the [mass equation](../03_FORMALIZATION/D0/Probability/ArchiveFloorWaterFilling.lean) $\sum_i\max(\rho_i-\nu,b)=M$ has a solution iff $M\ge Nb$. The vector is the unique least-squares projection, including at $M=Nb$ where the shift can vary. Every feasible input is fixed. |
+| [Spectral moments](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean) | For positive $\rho$ the first trace is $\sum_i L_{ii}/\rho_i$. For symmetric $L$ the second splits into a diagonal term and twice an off-diagonal action proxy. With a positive floor and entries bounded by $B$ in magnitude the $k$th trace is bounded in magnitude by $N^{k+1}(B/\rho_{\min})^k$ for $k\ge3$. |
 
-The BAO/S_DE pipeline is an observable-transfer claim. If a data file is missing from the clean archive, that is a reproducibility dependency, not an internal theorem failure.
-## 08.31.1 Smooth macro-geometry and archive covariance
-
-Cosmological comparison protocols use a smooth likelihood language only after the finite covariance bridge is fixed. The admissible chain is
-
-```text
-finite phase branches
-→ covariance family G_N
-→ heat-trace stabilization
-→ smooth macro-geometry
-→ survey likelihood comparison protocol.
-```
-
-The phase-unfolding and Hurwitz-rigidity results supply the non-resonant branch mechanism. The covariance/heat-trace theorem supplies the condition under which those branches can be averaged into a smooth macroscopic geometry. A survey likelihood cannot be used as evidence for the bridge unless the data manifest, covariance, hash and negative-control windows are declared.
-
-Smoothness is the coarse-grained shadow of a finite information quasicrystal.  The unresolved branch order is non-resonant because
-`alpha_D0=phi^-2` is irrational; the visible branch arms are finite residue
-classes selected by the return quotients `q_T=44` and `q_EW=710`.  A smooth
-macro-geometry is admissible only after this aperiodic finite order is averaged
-through covariance and heat trace.  It is not an upstream lattice or continuum
-background.
-
-## 08.32 Phase-canonical Laplacian in heat trace and spectral action
-
-The dynamic survey transfer, Weyl dimension scaling, and spectral action stability certificates use the phase-canonical Laplacian operator derived from the cyclic phase-distance metric. This canonical Laplacian ensures that all macro-geometric shadows are built from translation-invariant local cycle geometry rather than an ambient pullback.
-
-## 08.33 RG operator source for macro transfer
-
-The cosmology-side heat-trace and spectral-action certificates report the RG operator source explicitly:
-
-```text
-archive_phase_canonical_laplacian
-archive_laplacian_rg_flow / projected_effective_laplacian = B^T L_{n+1} B
-```
-
-This keeps survey transfer downstream of the finite archive RG layer. Cosmological fits may use the heat-trace or spectral-action shadows only after the operator source has passed the phase projection, scale fit, residual check, and negative controls. The survey layer does not choose the Laplacian and does not repair a nonzero RG residual.
-
-## 08.34 Seam curvature source in spectral-action transfer
-
-The spectral-action certificates report the curvature source explicitly:
-
-```text
-curvature_source: seam_commutator_density
-rg_operator_source: archive_laplacian_rg_flow
-operator_source: archive_phase_canonical_laplacian
-```
-
-The seam cert verifies the finite rank/support/density data before any macro transfer is read. Negative controls remove the curvature source, randomize the seam, or break rank `2`; these fail the certificate discipline. Thus cosmological spectral-action language is downstream of the internal seam-curvature action, not a replacement for it.
-
-## 08.35 Variational source in spectral-action transfer
-
-The spectral-action certificates also report the variational origin of the curvature slot:
+The update and the projection have different inputs. The former assumes an exponential law. The latter assumes squared distance. Neither supplies a geometric time profile or a uniform limit as $N$ grows.
 
-```text
-curvature_source: seam_commutator_density
-action_source: archive_curvature_action
-field_equation_source: seam_action_variation
-conservation_source: archive_bianchi_identity
-```
-
-Thus the macro transfer is not allowed to use a curvature density without the
-finite action and field-equation layer that produced it.  The negative controls
-include removal of the field-equation source, nonconserved sources, and random
-seam curvature.
+## 08.38 What the executable examples test
 
-## 08.36 Weak-field Poisson cert and spectral-action cert chain
+* `vp_cosmology_entropy_flow_likelihood.py` implements the three-cycle softmax example with a fixed positive input and **synthetic** data. It tries to change internal parameters and checks that only the declared calibration inputs are accepted.
+* `vp_spectral_action_eh_coefficient.py` and `vp_spectral_action_expansion_stability.py` evaluate finite traces and variations. See Book 07 §07.41 for the scope of the action proxy.
+* `vp_v1133_bao_sde_reproducible_passport.py` checks the legacy file inventory and covariance dimensions when present. The old `D0-COSMO-004` and `D0-COSMO-005` names denote historical calculations. §08.48 has the current distance test and its own inputs.
 
-The cosmological spectral-action and survey transfer models are downstream of the weak-field Poisson equation and the canonical stress representative:
-```text
-curvature_source: seam_commutator_density
-action_source: archive_curvature_action
-field_equation_source: seam_action_variation
-stress_source: canonical_variation_dual_representative
-weak_field_source: archive_poisson_equation
-```
-The archive weak-field Poisson certificate validates the cycle Laplacian, neutral point-pair source, and zero-mean gauge fixing. The spectral-action certificates for the EH coefficient and for expansion stability assert this complete source chain. Their negative controls verify that removing the stress representative, using a non-neutral source, omitting zero-mode gauge fixing, or using a wrong Laplacian fails the certificate discipline.
+## 08.39 SI calibration
 
-## 08.37 Final bridge index and spectral-cosmology status
+[The calibration interface](../03_FORMALIZATION/D0/Bridge/SICalibrationBoundary.lean) sends $(a_0,a_2)$ to the action values $(c_0a_0,c_2a_2)$. It returns the original trace pair under projection. This separates unit or amplitude changes from changes of the spectrum. The dimensionless traces alone assign no SI value to $G_N$, $H_0$ or $\Lambda$.
 
-The final bridge index separates internal cosmology theorems, certificate-backed transfer, empirical comparison protocols and explicit boundary/no-go rows.
+## 08.40 The observing protocol
 
-The constructive closure chain is:
+Declare the time, frequency or distance coordinate on which an instrument reports. If a latent quantity is measured indirectly, specify the response and its uncertainty. Parameters supplied to make this conversion belong in the comparison record.
 
-```text
-entropy archive flow
--> density-floor projection
--> core-shape observable-transfer boundary
--> heat-trace A0/A2 ladder
--> higher-curvature floor-bounded absolute control
--> S_DE / survey transfer certificate
--> empirical comparison protocol with external-data status.
-```
+## 08.41 Reproduction
 
-Machine ownership:
+The links below give the files, commands and decisions for each measurement. Successful arithmetic can coexist with a failed model criterion or a missing physical comparison. The [superseded outputs](../90_ARCHIVE/withdrawn_comparisons_2026_12_21/README.md) are retained to explain the corrections.
 
-| statement | status | owner |
-|---|---|---|
-| homogeneous entropy-flow fixed point | `CORE-CLOSED` | `D0.Cosmology.homogeneous_fixed_point` |
-| zero-mean modes contain underdense regions | `CORE-CLOSED` | `D0.Cosmology.zero_mean_mode_has_underdense_region` |
-| underdense geometric mode gives transient acceleration | `CORE-CLOSED` | `D0.Cosmology.underdense_geometric_mode_generates_positive_acceleration` |
-| softmax flow preserves mass | `CORE-CLOSED` | `D0.Cosmology.softmax_flow_mass_preserving` |
-| floor projection preserves mass and floor | `CORE-CLOSED` | `D0.Cosmology.projection_preserves_mass` |
-| core shape is independent of empirical parameters | `CORE-CLOSED` | `D0.Cosmology.core_shape_independent_of_empirical_parameters` |
-| empirical comparison protocol cannot promote to core closure | `CORE-CLOSED` | `D0.Traceability.external_likelihood_cannot_promote_to_core_closed` |
-| heat-trace A2 decomposition / EH proxy | `CORE-CLOSED` | `D0.Geometry.HeatTraceA2Decomposition.heat_trace_sq_exact_decomposition` |
-| spectral action A0/A2 ladder and higher-power bounds | `CORE-CLOSED` | `D0.Geometry.SpectralActionLadder.a0_is_volume_proxy`; `D0.Geometry.SpectralActionLadder.a2_is_eh_proxy`; `D0.Geometry.SpectralActionLadder.higher_powers_floor_bounded` |
-| internal S_DE / entropy-flow shape | `CORE-CLOSED` / `CERT-CLOSED` | `vp_cosmology_entropy_flow_likelihood.py`; `vp_spectral_action_eh_coefficient.py` |
-| BAO/S_DE and likelihood comparison with unpackaged external files | `EXTERNAL-DATA-REQUIRED` | external survey manifest / release data bundle |
-| external survey files and covariance hashes | `EXTERNAL-DATA-REQUIRED` | certificate manifest / release data bundle |
+## 08.42 Global pressure and local propagation
 
-The continuum GR and survey-likelihood statements therefore have a precise status: finite spectral/entropy operators are core-closed or cert-closed; smooth cosmology and observational likelihoods are bridge/comparison protocol layers with declared external-data requirements.
+The sign in §08.6.2 concerns a derivative of the full log determinant. In §08.45 the proposed [propagation law](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean) uses proxies $x,z$ and $u=x/\varphi^2$. With $g=(1+100|u-\operatorname{round}(u)|)^{-1}$, the damping is $D=\exp[-\delta_0^2\log(1+z)g]$. The distance to the nearest integer is at most $1/2$, so $1/51\le g\le1$. Thus $D=1$ at zero depth and $0<D<1$ for $z>0$. The determinant sign does not select this law.
 
-The `a0/a2` trace ratio is a dimensionless `CORE-CLOSED` spectral shape.  Any
-`c0/c2` SI coefficient ratio requires `ExternalSICalibration`; `H0`, `G_N` and
-`Lambda` are not `DimensionlessCoreTraces` outputs.
+## 08.43 Matter comparisons
 
-## 08.38 Likelihood certificate classification audit
+The particle-mass and nuclear short-range correlation tests in [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md) have their own measured quantities and data releases. They do not constrain the normalization of a primordial spectrum without a separate transfer.
 
-No cosmology likelihood script is allowed to promote `H0`, `Omega_m`, redshift centers or survey amplitudes to core D0 observables. The active classification is:
+## 08.44 Local strain and lensing
 
-| script | status | role |
-|---|---|---|
-| `04_CERTIFICATES/vp_cosmology_entropy_flow_likelihood.py` | `EMPIRICAL-PASSPORT` | verifies locked core-shape guardrails while external bridge parameters cannot mutate core parameters |
-| `04_CERTIFICATES/vp_spectral_action_eh_coefficient.py` | `CERT-CLOSED` | checks heat-trace A0/A2 proxy and higher-curvature report artifacts |
-| `04_CERTIFICATES/vp_spectral_action_expansion_stability.py` | `CERT-CLOSED` | checks finite spectral-action stability and negative controls |
-| `04_CERTIFICATES/vp_v1133_bao_sde_reproducible_passport.py` | `EMPIRICAL-PASSPORT` | BAO/SDE reproducibility comparison protocol, not core parameter derivation |
-| `04_CERTIFICATES/D0-COSMO-004/run_cosmological_full_likelihood.py` | `EMPIRICAL-PASSPORT` / `EXTERNAL-DATA-REQUIRED` | ported full-likelihood comparison with external survey data |
-| `04_CERTIFICATES/D0-COSMO-005/run_bao_sde_shape_parameter_derivation.py` | `CERT-CLOSED` | internal SDE window-shape derivation |
-| `04_CERTIFICATES/D0-COSMO-005/run_bao_sde_kernel_archive_transfer.py` | `CERT-CLOSED` | finite bridge kernel construction before survey comparison |
-| `04_CERTIFICATES/D0-COSMO-005/run_bao_dynamic_archive_pressure.py` | `EMPIRICAL-PASSPORT` | dynamic archive-pressure comparison protocol layer |
+Book 07 §07.42 gives a model in which one coordinate is invisible to an assigned projection while its norm enters a positive quadratic form. This does not predict a galactic velocity, lensing shear or a common origin for local strain and accelerated expansion.
 
-Thus redshift variables `z`, `z_c` and `z_r` are transfer coordinates, and `H0` / `Omega_m` are external comparison coordinates. They are fixed for a comparison protocol run only after the finite D0 source and bridge schema are declared.
+## 08.45 IceCube
 
-## 08.39 Typed SI calibration closure
+For fixed nonnegative incident intensities $w_i$ and detector response $R_{bi}$, damping changes $\sum_i R_{bi}w_i$ to $\sum_i R_{bi}D_iw_i$. A positive contribution at positive depth makes this count strictly smaller. With a free spectrum, replacing $w_i$ by $w_i/D_i$ restores every undamped count simultaneously, even with the same response ([proof](../03_FORMALIZATION/D0/Passport/IceCubePhasonDecoherence.lean), `D0-ICECUBE-001`). The [HESE replay](../05_EXPERIMENTS/IceCube/README_DATA_REQUIREMENTS.md) uses the numerical energy field $x$ and sets $z=x/10^6$. This supplies no independent propagation distance. The three bins contain 127, 33 and 4 events, including the sample minimum once lost to rounding. The high-bin mean damping is 0.99933634. The extrapolation changes from 8.57480 to 8.56911. It uses those same four observed events. `D0-PASSPORT-ICECUBE-HESE-001` still needs independent flux and exposure.
 
-The SI bridge is a typed object boundary.  The SI-calibration-closure module
-defines `DimensionlessCoreTraces` for core `a0`, `a2` and `Delta^2 V` shapes,
-and `ExternalSICalibration` for macroscopic SI declarations such as `H0`, `GN`
-and `Lambda`.
+## 08.46 Cosmic microwave background
 
-The Lean owner keeps the D0 output in `DimensionlessCore` status and enforces
-the guardrail: calibration changes only action scaling, it changes units but
-not the core shape, no SI observable exists without external calibration, and
-`H0`, `GN` and `Lambda` are not core observables.  D0 core computes
-dimensionless shapes and ratios only.  SI observables require an explicit
-`ExternalSICalibration` object.
+A prediction needs an initial covariance, an evolution law and a map to multipoles. The proposed two-mode spectrum has no established $K_0$ labels. The scale and smoothing ambiguity is explicit in §08.49. A later comparison needs a fixed map release, sky mask, foreground treatment, multipole range, covariance and statistic. There is no CMB likelihood result here.
 
+## 08.47 SPARC rotation curves
 
-## 08.40 Observable-transfer boundary
+The [replay](../05_EXPERIMENTS/SPARC/README.md) uses 171 of 175 galaxies under the five-point minimum. With signed gas contributions and unit stellar mass-to-light ratios the radial response has positive correlation on 66 of 163 defined curves. The median is $-0.310425$. One global fitted scale lowers RMS error from 10727.96 to 10698.69 in $(\mathrm{km/s})^2/\mathrm{kpc}$, short of the required 2%. The unsigned convention also fails. The proposed hull-boundary and lensing maps remain open (`D0-PASSPORT-SPARC-001`).
 
-Cosmology is the sector where external data can most easily masquerade as internal theory. The boundary is therefore stated explicitly.  A cosmological D0 statement is core only when it concerns the finite archive operator, entropy flow, heat-trace window, convex response or no-go bound.  A statement about BAO, S_DE likelihoods, HST tension, survey covariance or external parameter tables is an observable-transfer statement.
+[The feedback classifier](../03_FORMALIZATION/D0/Cosmology/SDEFeedbackReduction.lean) takes seven flags, including two survey failures, a nonzero trace derivative and the rejection of an arbitrary kernel. It returns the derivative label on that branch by definition. The data do not establish those premises or uniqueness of the proposed correction.
 
-The rule is:
+## 08.48 DESI baryon acoustic oscillations
 
-```text
-finite archive theorem first;
-observable transfer second;
-external survey comparison last;
-no survey residual may select a new D0 primitive.
-```
+The old three-row diagnostic compared observations to themselves in the reference case. Its reported rejection is withdrawn. The [DR2 replay](../05_EXPERIMENTS/DESI/desi_bao_sde_real_data_summary.md) uses all 13 distances and their full covariance. It fixes $\Omega_m=0.31559480312316$ and compares the flat matter and cosmological-constant background to §08.12.1. It profiles **one** scale $c/(H_0r_d)$ for each fixed shape.
 
-This is parallel to the BOOK_04 selector rule.  External cosmological data may falsify a declared transfer, but they may not choose the traced-out complement operator after the fact.
+| Shape | $\chi^2$ for 12 residual degrees of freedom |
+|---|---:|
+| Flat reference | 14.413197 |
+| Log-Gaussian pair | 4.254112 |
+| Both centres shifted down by one half-gap in $\lambda$ | 9.806712 |
+| Both centres shifted up by one half-gap in $\lambda$ | 10.560010 |
 
+Both principal shapes are compatible in this retrospective calculation. The difference $-10.159085$ compares two non-nested fixed shapes. No discovery significance follows. The result is conditional on the chosen background, transfer and normalization. `D0-PASSPORT-DESI-BAO-001` still needs independent physical validation. The separate redshift-step test appears in §08.51.1.
 
-## 08.41 Reproducibility split closure
+## 08.49 Rank, heat and the CMB proxy
 
-The active cosmology closure is split exactly at the point where a
-hostile reviewer would otherwise conflate theory with survey fitting.
+If $V_N=\operatorname{rank}P_N$, a change of rank is an integer. To subtract $F_{N+1}$ and $F_N$, first transport them to one space. The difference quotient needs division by $\Delta V_N$ unless the step is one. A constant rank gives no such quotient. For a smooth interpolation avoiding poles, the finite change of $-\log\det(I-zF)$ is the integral of the derivative in §08.6.2. Substituting a finite difference into its value at the initial point is a linear approximation.
 
-Internal core/cert side:
+### Two graphs
 
-```text
-archive entropy flow
-→ density floor / volume bound
-→ finite S_DE transfer shape
-→ InternalArchiveCosmologyObject
-```
+Compare 33 isolated vertices with $K(9,11,13)$. [Counting components](../04_CERTIFICATES/vp_connectivity_threshold_owner.py) gives 33 and 1. Isolating a vertex in the second graph gives two. The disconnected stages still have well-defined projectors and ranks. Propagation between components requires a connection.
 
-External comparison side:
+The [formal transition](../03_FORMALIZATION/D0/Cosmology/ReheatingPercolationOwner.lean) takes the two connectivity flags as assumptions or assigns them directly (`D0-COSMOLOGY-CONNECTIVITY-THRESHOLD-OWNER-001`, `D0-REHEATING-PERCOLATION-OWNER-001`). The comparison supplies no transition rate or cosmological onset and excludes no spacetime singularity. A physical energy balance and clock remain open (`D0-INFLATIONLESS-EARLY-UNIVERSE-OWNER-001`).
 
-```text
-SurveyLikelihoodPassport
-→ external manifest
-→ covariance convention
-→ likelihood runner
-→ negative controls / falsification.
-```
+### The full heat average
 
-The Lean owner proves that empirical parameters do not mutate the internal
-archive shape; that an unpackaged external survey comparison cannot be
-advertised as reproducible without a nonempty manifest; and that a survey
-likelihood cannot promote to core cosmology — blocking the strongest overclaim,
-that a likelihood agreement is a new D0 core theorem.
+Use the integer graph Laplacian. The diagonal example `D0-ARCHIVE-LAPLACIAN-001` and the normalized operator of §08.12.5 have other spectra. A [full eigenbasis](../04_CERTIFICATES/vp_reheating_heat_trace_jump.py) consists of the constant vector, within-zone differences and two independent zero-sum zone-constant vectors. The latter have eigenvalue 33. The zero multiplicity changes from 33 to 1 while total multiplicity stays 33 (`D0-REHEATING-HEAT-TRACE-JUMP-001`). For the connected graph,
 
-BOOK_08 is therefore a split between frozen finite cosmology and external reproducibility protocol, not a list of cosmological external comparison protocols.
+$$
+H(u)=1+12e^{-20u}+10e^{-22u}+8e^{-24u}+2e^{-33u},\qquad
+E(u)=-\partial_u\log H(u).
+$$
 
-Cosmological acceleration/entropy flow uses the archive entropy layer.  It must
-go through the entropic archive interface, not import continuum GR as primitive.
-Survey likelihoods remain external comparison protocols after the finite archive macro-interface
-has been frozen.
+Under probabilities proportional to $m_\lambda e^{-u\lambda}$, $E$ is the mean of $\lambda$ and $E'=-\operatorname{Var}_u(\lambda)$. For finite $u\ge0$ it decreases strictly from $718/33$ toward zero. For the edgeless graph $H=33$ and $E=0$. These are dimensionless averages.
 
-## 08.42 IceCube neutrino phason decoherence passport
+[HeatTraceEnergyFunctional](../03_FORMALIZATION/D0/Cosmology/HeatTraceEnergyFunctional.lean) defines the ratio and evaluates it at the two endpoint weight vectors. [ReheatingEnergyBudgetOwner](../03_FORMALIZATION/D0/Cosmology/ReheatingEnergyBudgetOwner.lean) proves the bounds for positive weights. See `D0-REHEATING-HEATTRACE-ENERGY-FUNCTIONAL-001` and `D0-REHEATING-ENERGY-BUDGET-OWNER-001`. The [shared check](../04_CERTIFICATES/vp_reheating_energy_budget_owner.py) compares both derivatives numerically.
 
-Dark/archive branch remains the Galois completion required for integer finite time readout.
+The [threshold calculation](../03_FORMALIZATION/D0/Cosmology/InflationlessThresholdEnergyOwner.lean) uses no inflaton parameter (`D0-INFLATIONLESS-THRESHOLD-ENERGY-OWNER-001`). The theorem named `D0-REHEATING-NO-INFLATON-NOGO-001` evaluates $718/33$. It establishes no physical exclusion of an inflaton.
 
-D0 core proves internal relative archive acceleration and its positive log-det loop-pressure response. The finite relative observable \(R(V)=e^{\kappa V}-1\) induces \(r(V)=1-e^{-\kappa V}\) in the normalized feedback trace. Therefore the loop contribution \(\partial_V[-\log\det(I-zF_N(V))]\) is positive on the resolvent domain. This is an internal dimensionless pressure-response theorem. Survey comparison remains passport-layer.
+### What changes when the zero mode is removed
 
-\[
-R(V)=e^{\kappa V}-1, \qquad r(V)=1-e^{-\kappa V},
-\]
+Restricting to positive modes replaces $H$ by $H-1$. Thus
 
-\[
-\partial_V[-d_\tau\log(1-zr(V))]
-= d_\tau\frac{z\kappa e^{-\kappa V}}{1-z(1-e^{-\kappa V})}>0.
-\]
+$$
+\rho_\varphi=-\partial_u\log(H-1),\qquad
+E=(1-1/H)\rho_\varphi,\qquad \rho_\varphi(0)=718/32 .
+$$
 
-The log-det loop pressure term has positive first derivative and negative second derivative in the safe resolvent domain \(0<z<1\). Thus the finite feedback response is positive but bounded and saturating: \(L(V)\to -d_\tau\log(1-z)\) and \(L'(V)\to0\). This does not contradict internal relative archive acceleration, because \(R(V)=e^{\kappa V}-1\) has \(R''(V)>0\). D0 core therefore separates accelerating relative geometry from bounded feedback response. Survey comparison remains passport-layer.
+This [choice of initial covariance](../03_FORMALIZATION/D0/Cosmology/PhasonInitialCovariance.lean) gives a normalized mean in $[20,33]$ (`D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001`, `D0-PHASON-INITIAL-COVARIANCE-OWNER-001`). With $t=e^{-u}$ the share of the lowest mode is $12/(12+10t^2+8t^4+2t^{13})$. Its deficit from one is at most $5t^2/3$, and $0\le\rho_\varphi-20\le13t^2/2$ (`D0-FIEDLER-RELAXATION-LIMIT-001`). This mean approaches 20 while the full mean approaches zero.
 
-The absolute archive increment decreases monotonically, while total archive trace increases monotonically. Any relative acceleration statement must specify the normalized observable. The strong log-det derivation is the primary internal statement; the weak pressure bridge is the secondary, relative-pressure support.
+### Why the mode list leaves the tilt open
 
-Determinant Expansion Mode: global trace/log-det contribution to \(\mathsf P_{fb}\); source of cosmological pressure transfer.
+At $\lambda=0,20,22,24,33$ the cumulative counts divided by 33 are $(1,13,23,31,33)/33$. For $k>0$ define the proxies
 
-Archive Strain Mode: localized phason/defect strain; source of galaxy-scale effective potential.
+$$
+P(k)=\sum_\lambda \frac{w_\lambda}{k^2+\lambda},\qquad T(k)=\frac{kP'(k)}{P(k)}.
+$$
 
-Global archive pressure and localized archive strain are distinct operator regimes.
+Using all modes with multiplicities gives the [exact checks](../04_CERTIFICATES/vp_cmb_ns_laplacian_ids.py) in `D0-CMB-NS-LAPLACIAN-IDS-OWNER-001`.
 
-Active contraction and archive expansion are the stable and unstable eigen-branches of one determinant-balanced time automorphism, not two independent fitted forces.
+| $k$ | $P(k)$ | $T(k)$ |
+|---:|---:|---:|
+| 1 | $163196/68425$ | $-29795504237/33500058900$ |
+| 2 | $19857/13468$ | $-119488232/200575557$ |
 
-```text
-active localization x archive expansion = 1
-expansion = determinant-balance compensation
-black-hole-like regions = finite boundary-capacity saturation events
-```
+After dropping zero, the three weightings $(12,10,8,2)$, $(12,5,2,1)$ and $(2,4,8,12)$ also give distinct slopes at $k=1$ (`D0-CMB-NS-SMOOTHING-UNDETERMINED-NOGO-001` and `D0-CMB-CANONICAL-SMOOTHING-MAXIMALITY-NOGO-001`). They are arbitrary positive weights.
 
-Any survey comparison of this mechanism is an external comparison protocol after the fixed finite trace-heat object is declared.
+Even the [actual heat family](../02_REGISTRY/research/sources/d0_cmb_heat_window_2026_11_26/RESULT_RU.md) with $w_\lambda=m_\lambda e^{-u\lambda}$ varies at fixed $q=k^2>0$. Normalize $p_\lambda\propto w_\lambda/(q+\lambda)$ and set $f_\lambda=1/(q+\lambda)$. Then $\partial_u T=2q\operatorname{Cov}_p(f,\lambda)<0$ since $f$ decreases strictly and the spectrum has multiple levels. At $q=20$, $u=\log 2$ and $2\log 2$ give $-0.9895693$ and $-0.9975500$.
 
-## 08.43 CMB phason-flip entropy spectrum passport
+### A scale choice and a transfer obstruction
 
-Core-13 particle-shell diagnostics and cosmological survey external comparison protocols are separate validation layers. PDG/Core-13 may validate frozen matter/geometry embeddings through the PDG passport; BAO/SDE/HST survey external comparison protocols validate frozen cosmology transfer shapes. Neither external comparison protocol layer can create a D0 primitive.
+The Fiedler eigenvalue is 20, with multiplicity 12. [The freeze-out definition](../03_FORMALIZATION/D0/Cosmology/CMBFiedlerFreezeout.lean) sets $k_*^2=20$ (`D0-CMB-FIEDLER-FREEZEOUT-OWNER-001`). For **any** one-mode kernel proportional to $1/(q+\lambda)$ the nonzero prefactor cancels, leaving $T=-2q/(q+\lambda)$. At $q=\lambda>0$ this is always $-1$. At $\lambda=20,q=40$ it is $-4/3$ (`D0-FIEDLER-HODGE-PROJECTION-001`, `D0-FIEDLER-TILT-TAUTOLOGY-NOGO-001`).
 
-Nuclear shell-contact SRC passport boundary: the Nuclear SRC passport is a matter-sector external-data boundary, not a cosmology input. The frozen D0 object is the nuclear shell-contact SRC owner; Nature source-data workbooks may test the shell-contact ranking only after manifest/hash pinning. Without pinned source data the required result is `SKIP_NATURE2026_SOURCE_DATA_REQUIRED`.
+There is a separate obstruction even with a fixed scale. Let $Q$ here be the zone-average projector, $\Pi_F$ the Fiedler projector and $P$ a measurement with $P=PQ$. The Fiedler vectors sum to zero in each zone, so $Q\Pi_F=\Pi_FQ=0$. For every rational scene matrix $T$ equivariant under the zone permutations, $PT\Pi_F=0$. The [formal statement](../03_FORMALIZATION/D0/Cosmology/PhasonTransferMaximalityNoGo.lean) uses this symmetry and target condition. A different carrier dimension alone would not forbid a map. See `D0-FIEDLER-PROJECTOR-OPERATOR-001`, `D0-CMB-FIEDLER-ACTIVE-SECTOR-DISJOINTNESS-001`, `D0-CMB-EQUIVARIANT-PHASON-CURVATURE-TRANSFER-NOGO-001` and `D0-CMB-PHASON-TRANSFER-MAXIMALITY-NOGO-001`.
 
-Core-13 Passport Boundary: the Core-13 shell-geometry passport is the
-external geometry comparison protocol pointer for the finite shell geometry row.
-The PDG/Core-13 passport validates the three-orbit shell geometry as an external shadow of the internal V_shell carrier. It does not choose the baryon spin-flavour projectors.
+### 08.COSMOLOGY-CLOSURE What is missing
 
-## 08.44 Archive phason halo / lensing passport
+The [cosmology register](../02_REGISTRY/frontier/cosmology_frontier.csv) tracks the proposal `D0-COSMOLOGY-REHEATING-TO-CMB-CLOSURE-001`. A physical prediction needs a source and clock, an independently justified transfer to observed scalar perturbations, and an evaluation and smoothing rule. `D0-CMB-IDS-SMOOTHING-OWNER-001` and `D0-CMB-PHASON-SPECTRUM-OWNER-001` remain open. The counterexamples exclude uniqueness from the listed inputs. They leave room for a selection rule justified by additional physics.
 
-Dark matter and dark energy are separate readout regimes of the traced-out complement branch:
+## 08.50 Averaging over the terminal roles
 
-```text
-dark matter = localized archive phason strain
-dark energy = determinant-balance/archive expansion
-```
+For $\Omega_8=\{A,B,C,D\}\times\{+,-\}$ consider
 
-The dark-matter side is owned by the archive phason dark-matter module and carried by its finite certificate: the traced-out complement coordinate is killed by the active EM projection, while finite heat/metric readout sees the positive phason strain energy. The dark-energy side remains the determinant-balance/archive expansion branch supplied by the toral active/archive split.
+$$
+\mathcal E_\Omega=\frac18\sum_{\omega\in\Omega_8}P_\omega F_N P_\omega^\dagger .
+$$
 
-The archive dark-strain module and the baryon S3 phason module reuse the same finite phason coordinate vocabulary, but they do not identify the same transfer. The owner for the baryon side is the baryon phason-strain-generations module; the owner for the traced-out complement dark side remains the archive phason dark-matter module.
+A symmetry that permutes these summands fixes the average. If the maps are unitary it also preserves the trace. Spatial isotropy requires an action on physical directions. The profile $B(s)=B_0+A_0(1-e^{-s\log\varphi})$ is the continuum version of the chosen partition in §08.6.1, with an initial offset.
 
-## 08.45 IceCube neutrino phason decoherence external comparison protocol
+The dusty-plasma comparison in Book 07 §07.46 illustrates dependence on the observing medium. Any laboratory measurement needs its own frozen protocol and off-source controls. It cannot supply a cosmological source.
 
-Frozen D0 object:
+## 08.51 From a window to a measurement
 
-```text
-neutral bulk phason-wave kernel with finite decoherence window
-```
+### Displacing the cut
 
-External manifest:
+Choose the two-dimensional lattice and one-dimensional physical projection of Book 01 §01.19a. The transverse space is one-dimensional. Call a displacement of the window in this space a **phason shift**.[^b08-8] With $\alpha=\varphi^{-2}$ and intercept $r$, the word is
 
-```text
-event id; energy proxy; direction; topology; detector response; exposure; data hash
-```
+$$
+a_j(r)=\lfloor(j+1)\alpha+r\rfloor-\lfloor j\alpha+r\rfloor .
+$$
 
-Prediction:
+Summing telescopes. In $N$ letters the number of ones differs from $N\alpha$ by less than one, yet the first letter can change. For each length $k$ the factors depend on which interval contains $\{j\alpha+r\}$ among the $k+1$ cuts $\{-i\alpha\}$, $0\le i\le k$. Irrational rotation visits every such interval. The half-open convention at a cut gives the factor on its right. Thus changing $r$ preserves the language of the infinite word.
 
-```text
-high-energy neutrino decoherence follows the frozen phason-window kernel.
-```
+The [finite test](../04_CERTIFICATES/vp_phason_forcing.py) uses four 400-letter words. They have the same factors through length eight, counts $152,153,153,153$ and different costs for the tagged observable $a_0$. A rational slope $2/5$ gives only five length-five factors. These checks delimit `D0-PHASON-FORCING-001`. To infer a gapless excitation one needs a dynamics, a symmetry of its energy and a long-wavelength limit. To infer darkness one needs a coupling law. [Baggioli and Landry](https://arxiv.org/abs/2008.05339) study diffusive phasons in a specified effective theory. D0 has no transfer of that theory to this word.
 
-High-energy neutrino decoherence is a falsification hook for the frozen neutral
-bulk phason-wave kernel, not a license to retune the kernel from IceCube data.
+### What fixes a pressure ratio?
 
-Forbidden retuning:
+With energy $\rho\ne0$ the ratio $w=p/\rho$ is defined. The same kernel can carry $(\rho,p)=(1,-1)$ or $(1,-1/2)$. The [two Lean results](../03_FORMALIZATION/D0/Cosmology/PhasonWZTransfer.lean) use an arbitrary kernel parameter (`D0-PHASON-PRESSURE-EOS-SCAFFOLD-001`, `D0-PHASON-WZ-KERNEL-ONLY-NOGO-001`). Knowing its dimension supplies neither argument of the ratio.
 
-```text
-no energy-window retuning after event selection;
-no detector-response tuning inside the D0 kernel;
-no IceCube residual may select a new neutrino operator.
-```
+Use $R_n$ of §08.6.1 (`D0-IM-COSMO-001`). The sign law in `D0-IM-COSMO-002` allows $\Delta p_n=c_R\Delta^2R_n$ for any fixed $c_R>0$. Taking $p_n=\Delta R_n$ additionally fixes the scale and offset. With $\rho_n=R_n$ this gives, for $n\ge1$,
 
-Result semantics:
+$$
+w_n=\frac{\varphi^{n-1}}{\varphi^n-1}=
+\frac1\varphi+\frac1{\varphi(\varphi^n-1)} .
+$$
 
-```text
-PASS / FAIL / SKIP_NEUTRINO_PHASON_DECOHERENCE_EXTERNAL_DATA_REQUIRED
-```
+Thus $w_1=\varphi$, $w_2=1$ and $w_n$ decreases strictly to $\varphi^{-1}$. These are elements of $\mathbb Q(\varphi)$ (`D0-PHASON-WZ-FINITE-SEQUENCE-SCAFFOLD-001`, [proof](../03_FORMALIZATION/D0/VNext2/PhasonWZSequence.lean)). The [redshift file](../03_FORMALIZATION/D0/Cosmology/PhasonArchiveCapacityRedshift.lean) starts its sequence at index $n+1$ to avoid the zero denominator (`D0-PHASON-ARCHIVE-CAPACITY-REDSHIFT-001`).
 
-The owner is the IceCube phason-decoherence passport; the default certificate is the neutrino phason-decoherence external-comparison certificate.
+Assume a continuous positive multiplicative interpolation $g(s+t)=g(s)g(t)$, $g(1)=\varphi$. Additivity and continuity of $\log g$ give $g(s)=\exp(s\log\varphi)$. Then for $s>0$ and **internal** $1+z=g(s)$,
 
-See the IceCube HESE certificate and the passport results for the baseline comparison protocol (events used, damping values, delta_loglik / delta_chi2 diagnostics). The internal phason-decoherence law is the primary statement; external comparison is a separate passport protocol.
+$$
+w(s)=\frac1{\varphi(1-e^{-s\log\varphi})}=\frac{1+z}{\varphi z}.
+$$
 
-## 08.46 CMB phason-flip entropy spectrum external comparison protocol
+The [continuum result](../03_FORMALIZATION/D0/Cosmology/PhasonContinuumEnvelope.lean) verifies the integer restriction (`D0-PHASON-CONTINUUM-ENVELOPE-OWNER-001`). The [exact sequence check](../04_CERTIFICATES/vp_phason_wz_explicit_function.py) also samples the extension. The limit $\varphi^{-1}$ occurs at large $z$. At $z\downarrow0$ the function diverges.
 
-Frozen D0 object:
+### Conjugation and the real limit
 
-```text
-S_DE phason-flip entropy transfer roots and gap-labeled relaxation spectrum
-```
+Let $\psi=1-\varphi=-1/\varphi$ and $\sigma(\varphi)=\psi$. The [defined retained reading](../03_FORMALIZATION/D0/Cosmology/PhasonWDESignNormalization.lean) is $\psi^{-1}=-\varphi$, distinct from $-\varphi^{-1}$ (`D0-PHASON-WDE-SIGN-NORMALIZATION-OWNER-001`). The order of operations matters.
 
-External manifest:
+$$
+\sigma\!\left(\lim_{n\to\infty}w_n\right)=-\varphi,\qquad
+\sigma(w_n)=\frac{\psi^{n-1}}{\psi^n-1},\qquad
+\lim_{n\to\infty}\sigma(w_n)=0 .
+$$
 
-```text
-CMB map release; mask; multipole range; covariance; foreground convention; data hash
-```
+The denominator has magnitude at least $1-\varphi^{-2}$ for even $n$ and at least one for odd $n$. The terms are positive for even $n$, negative for odd $n$, with magnitude bounded by $2\varphi^{1-n}$ ([check](../04_CERTIFICATES/vp_phason_wde_sign_normalization_owner.py)). The field automorphism does not commute with this real limit. Interpreting the first number as a measured pressure ratio requires a physical choice of reading.
 
-Prediction:
+Even granting an anchor $w(0)=-\varphi$ and negativity on $z\ge0$, both $-\varphi-z$ and $-\varphi-2z$ obey them (`D0-PHASON-MAGNITUDE-MAXIMALITY-NOGO-001`, `D0-PHASON-WDE-Z-MAP-OWNER-001`). This leaves `D0-PHASON-WZ-EXPLICIT-FUNCTION-001` open.
 
-```text
-large-angle residual structure is compared against the frozen phason-flip entropy spectrum.
-```
+### Operators and roles
 
-Forbidden retuning:
+* On the within-zone archive the integer Laplacian has spectral radius 24. Hence its powers do not contract (`D0-ARCHIVE-CONTRACTION-NOGO-001`). This test says nothing about a separately specified compression $QUQ$.
+* None of $24,22,20$ solves the window quadratic (§08.12.2). An exact intertwiner from this archive to the two-mode block annihilates every eigenvector, so is zero. This is the scope of [spectral disjointness](../03_FORMALIZATION/D0/Extensions/ArchiveCommonSectorConstruction.lean), `D0-PHASON-WZ-TRANSFER-OWNER-001`. The normalized **active** plane already realizes the quadratic. Whether a loop derivative on the same physical process realizes those modes remains open (`vp_phason_wz_logdet_window_owner.py`).
+* The product $359/160$ alone survives swapping the two roles. Their [two ratios](../04_CERTIFICATES/vp_phason_wz_transfer_owner.py) are $(361\mp12\sqrt{10})/359$ and are reciprocal. The Lean theorem `archive_common_sector_P1C` proves the product. It excludes no arbitrary dilation or response map (`D0-PHASON-PRESSURE-ENERGY-MAXIMALITY-NOGO-001`).
+* An internal coordinate needs a law and a normalization. The witnesses $z(1)=\varphi-1$ and $z(1)=1$ differ. Taking $z(s)=s$ fails the multiplicative law for $1+z$, whereas $1+z=2^s$ preserves it and changes the normalization. The [extension](../03_FORMALIZATION/D0/Extensions/ArchiveCoordinateExtension.lean) checks the product and a one-step difference (`D0-POSTCORE-PHASON-EXTENSION-MAXIMALITY-NOGO-001`). An observed coordinate is still missing (`D0-PHASON-COORDINATE-FUNCTOR-OWNER-001`).
 
-```text
-no post-hoc root selection;
-no mask/covariance switch after residual inspection;
-no CMB anomaly may relabel the K0 spectrum.
-```
+The `D0-X5` contracts name the added hypotheses. `D0-X5-PHASON-PE-CONTRACT-001` registers `PRIM-PHASON-PRESSURE-ENERGY-ROLE-ASSIGNMENT`. `D0-X5-PHASON-COORDINATE-CONTRACT-001` registers `PRIM-PHASON-COORDINATE-FUNCTOR`. Their model and deletion records check the stated fields and counts. A physical construction must still supply the assignments.
 
-Result semantics:
+### Two discrete models
 
-```text
-PASS / FAIL / SKIP_CMB_PHASON_FLIP_EXTERNAL_DATA_REQUIRED
-```
+Assign a whole block of each size $8,10,12$ to one of two roles. Then $s$, the size in the first role, lies in $\{0,8,10,12,18,20,22,30\}$. The two readings of `D0-DARK-EOS-DISCRETE-SET-001` have different hypotheses.
 
-Current external-data runner result:
-
-```text
-SKIP_CMB_PHASON_FLIP_EXTERNAL_DATA_REQUIRED
-```
-
-## 08.47 Archive phason halo / lensing external comparison protocol
-
-Frozen D0 object:
-
-```text
-localized archive phason strain with zero active EM coupling and finite heat/metric response
-```
-
-External manifest:
-
-```text
-galaxy/cluster/lensing catalog; redshift convention; mass-map pipeline; covariance; data hash
-```
-
-Prediction:
-
-```text
-halo/lensing residuals compare to the frozen archive phason strain metric response.
-```
-
-Forbidden retuning:
-
-```text
-no hidden dark-particle catalogue;
-no halo profile fitted back into the D0 archive operator;
-no lensing residual may choose the phason strain kernel.
-```
-
-Result semantics:
-
-```text
-PASS / FAIL / SKIP_ARCHIVE_PHASON_HALO_EXTERNAL_DATA_REQUIRED
-```
-
-Current external-data runner result:
-
-See the SPARC certificate and the passport results for the data-ingest and kernel diagnostics. The internal archive phason strain law is independent of any particular survey catalog.
-
-SPARC rejects the first simple archive-response kernels (shape-only and one-global-scale). Hull-boundary response (global gamma on outer/gas-disk boundary proxy) is also insufficient.
-
-This constrains the next allowed dark-sector response operator. External survey comparisons remain passport protocols and do not authorize root/window/arbitrary-kernel or per-galaxy refits. The theorem-grade admitted refinement is the boundary derivative of the feedback-return operator:
-
-```text
-F_N = P_N U_N^dagger Q_N U_N P_N
-eta_N = d_V Tr(F_N^2) / d_V Tr(F_N)
-F_N^(partial) = F_N^(2) + eta_N d_V F_N
-```
-
-Here `d_V` must be a finite-difference deformation or a smooth finite matrix
-family derivative fixed before comparison. IceCube dynamic feedback remains an
-external passport candidate unless the event manifest, response model and frozen
-operator are pinned.
-
-The Lean owner is the S_DE feedback-reduction module: the DESI/SPARC failure
-forces a boundary-derivative feedback, and an arbitrary-kernel repair is not
-theorem-grade. The passport records are the DESI and SPARC feedback-refinement
-constraint files.
-
-## 08.48 DESI BAO/S_DE phason-flip external comparison protocol
-
-Frozen D0 object:
-
-```text
-S_DE archive transfer fixed by the phason-flip entropy roots
-```
-
-External manifest:
-
-```text
-DESI BAO compressed measurements or chains; covariance; release/version hash
-```
-
-Forbidden retuning:
-
-```text
-no post-DESI refit of lambda_c or lambda_r;
-no post-data choice of z_c or z_r;
-no CPL baseline promoted into the D0 core.
-```
-
-Result semantics:
-
-```text
-PASS / FAIL / SKIP_BAO_SDE_EXTERNAL_DATA_REQUIRED
-```
-
-When verified external data are unavailable, the external-data runner result is:
-
-```text
-SKIP_BAO_SDE_EXTERNAL_DATA_REQUIRED
-```
-
-**Historical evidence boundary.** The saved `05_EXPERIMENTS/DESI/desi_bao_sde_real_data_summary.json` and `05_EXPERIMENTS/DESI/desi_bao_sde_real_data_summary.md` report a physical FAIL from a runner that could create a synthetic input while recording it as real. Those saved outputs do not establish a DESI result and are retained as historical artifacts. A physical PASS or FAIL requires independently verified release data, covariance, provenance and the frozen comparison protocol.
-
-
-
-## 08.49 Expansion as retained-rank evolution
-
-D0 represents cosmological expansion internally as the rank evolution of the retained sector:
-\[
-V_N=\operatorname{rank}(P_N),
-\qquad
-\partial_VF_N=F_{N+1}-F_N.
-\]
-The feedback-pressure component is
-\[
-\mathsf P_{fb}
-=
-\beta^{-1}\operatorname{Tr}[(I-zF_N)^{-1}z\,\partial_VF_N].
-\]
-Acceleration is the sign and spectral response of \(\mathsf P_{fb}-\mathsf P_{cap}\) under boundary-rank deformation. Survey likelihoods test this transfer law as external passports; they do not define the discrete volume derivative.
-
-### Connectivity threshold as a finite onset model
-
-The registry records `D0-COSMOLOGY-CONNECTIVITY-THRESHOLD-OWNER-001` as `CERT-CLOSED`. Its named Lean theorem returns the disconnected-before and connected-after Boolean fields already assumed by a `PercolationTransition`. The certificate checks two selected finite graph configurations. Neither establishes a physical onset time or excludes a spacetime curvature singularity.
-
-The retained-rank picture proposes a discrete connectivity model for cosmic onset. The expansion variable is depth \(u\) on the scene graph; the retained sector \(P_N\) is only well-posed once the graph distinguishes points, i.e. once it is **connected**. Below a connectivity (percolation) threshold the graph is disconnected: distinct components carry no mutual transport, so \(\operatorname{rank}(P_N)\) cannot register a single coherent volume and the rank-evolution law \(\partial_VF_N\) has no connected sector to evolve.
-
-Forcing argument: if at depth \(u<\varepsilon^2\) the scene graph is disconnected, then the "beginning of time" is the **onset of graph connectivity (the percolation threshold \(u^\*\))**, not a singular point. In this model the relevant depth is where the largest component first spans the scene and a retained rank becomes definable; the finite construction does not settle a physical \(t=0\) curvature singularity. The corpus proposes that a pointwise singularity would require an external label pinning a "true first instant" off-graph, an external catalog that M1 forbids; the connectivity threshold, by contrast, is internally readable from the graph alone (forcing: GOLDEN THE 61.4 — Percolation as \(t=0\)). The finite connectivity test does not establish that physical implication. This reframes cosmic onset as a phase transition of the retained sector rather than a divergence of curvature. [^b08-7]; GOLDEN flags a toy check CHK 61.6 (PercolationToy: threshold \(u^\*\)).
-
-Consequence for the transfer law: \(\partial_VF_N\) and the feedback pressure \(\mathsf P_{fb}\) are defined only on the connected (post-threshold) regime. The "expansion history" is the rank evolution of the retained sector **after** percolation; the pre-threshold regime is not an earlier expanding universe but a disconnected scene where the volume derivative is simply undefined. Survey reconstructions of an early-time singularity are therefore external passports of the post-threshold law, not evidence of an off-graph \(t=0\) point.
-
-**Internal connectivity-threshold owner; the inflaton replacement (`D0-COSMOLOGY-CONNECTIVITY-THRESHOLD-OWNER-001`).** The finite comparison underlying the percolation model is machine-checked: the complete tripartite scene `K(9,11,13)` (33 vertices, 359 cross-zone edges) is connected (a BFS reaches all 33), while the sub-threshold stage — the intra-zone edges of a complete tripartite graph, of which there are **none** — is 33 isolated vertices, hence disconnected. So the transition `before.connected = false → after.connected = true` is real (Lean `D0.Cosmology.ReheatingPercolationOwner`, cert `vp_connectivity_threshold_owner.py`; CERT-CLOSED). The connectivity transition is proposed as an inflaton-free model (`D0-REHEATING-PERCOLATION-OWNER-001`, the transition structure owned); the physical realization is a separate question. **Honest residuals (PROOF-TARGET):** the reheating energy budget + rate from the discrete rank evolution `∂_V F_N` (`D0-INFLATIONLESS-EARLY-UNIVERSE-OWNER-001`); and the scalar spectral index `n_s` as a function of the archive Laplacian spectrum (`D0-CMB-PHASON-SPECTRUM-OWNER-001`) — the Laplacian source is internal (`D0-ARCHIVE-LAPLACIAN-001`), but the `n_s` formula is not yet derived and no Planck datum enters (the CMB comparison stays passport-only).
-
-**Deep-stitch closure (Iteration 22): the reheating heat-trace jump at the connectivity threshold.** Crossing the connectivity threshold, the `K(9,11,13)` Laplacian spectrum `{0:1,20:12,22:10,24:8,33:2}` replaces the edgeless sub-threshold spectrum `{0:33}`: the zero-eigenvalue multiplicity (= `dim ker L` = number of components = the `u→∞` heat-trace limit) jumps `33→1` while total multiplicity 33 is conserved and `λ₂=20>0`. This is the finite spectral content behind inflaton-free reheating; the scalar tilt `n_s` from the Laplacian spectrum stays PROOF-TARGET (`D0-CMB-PHASON-SPECTRUM-OWNER-001`). Owner: `D0-REHEATING-HEAT-TRACE-JUMP-001` (CERT-CLOSED), Lean `D0.Cosmology.ReheatingHeatTraceJump`, cert `vp_reheating_heat_trace_jump.py`.
-
-### Reheating energy budget from heat-trace jump
-
-The finite reheating budget is the heat-energy functional associated with connectivity onset. For the connected `K(9,11,13)` scene the graph-Laplacian heat trace is
-
-`H(u) = 1 + 12 e^{-20u} + 10 e^{-22u} + 8 e^{-24u} + 2 e^{-33u}`
-
-(spectrum `{0:1, 20:12, 22:10, 24:8, 33:2}`, total multiplicity 33, nonzero spectral weight `Σ mult_k λ_k = 718`), and the heat-energy functional is `E_reheat(u) = −∂_u log H(u)` — the heat-weighted mean eigenvalue. The pre-threshold disconnected baseline has constant `H_pre = 33`, hence `E_pre = 0`, so `E_reheat = E_connected`. For `u > 0` this is strictly positive and bounded above by the maximal scene eigenvalue `λ_max = 33`, with early limit `E(0⁺) = 718/33` and late limit `0`. This closes the internal inflationless threshold-energy owner: the positive heat-energy release at connectivity onset is fixed by the finite spectrum alone — no inflaton potential, Planck scalar index, or survey datum enters (`D0-REHEATING-ENERGY-BUDGET-OWNER-001`, `D0-REHEATING-HEATTRACE-ENERGY-FUNCTIONAL-001`, `D0-INFLATIONLESS-THRESHOLD-ENERGY-OWNER-001`, `D0-REHEATING-NO-INFLATON-NOGO-001`; Lean `D0.Cosmology.ReheatingEnergyBudgetOwner`, cert `vp_reheating_energy_budget_owner.py`). The CMB `n_s` smoothing remains a separate open blocker (`D0-CMB-PHASON-SPECTRUM-OWNER-001`); no `n_s` closure is claimed here.
-
-## 08.COSMOLOGY-CLOSURE Internal cosmology chain (reheating → phason → CMB)
-
-The internal cosmology chain is machine-owned where closed, with every remaining gap named exactly in `02_REGISTRY/frontier/cosmology_frontier.csv`. **No external survey datum retunes any internal window, and global cosmology closure is not claimed.** The chain:
-
-`reheating energy E(u)` → `phason initial covariance C_φ(u)` → `two-mode pressure–energy window` → `continuum EOS w_D0(u)` → `physical branch w_DE(z)` → `archive-capacity redshift` → `IDS smoothing` → `CMB transfer / n_s` → `passports`.
-
-**Closed this campaign (finite owners).** The post-threshold phason initial state is the normalized heat-kernel covariance on the nonzero connected modes, with energy `ρ_φ(u)` the heat-weighted mean eigenvalue in `[λ₂, λ_max] = [20, 33]`, strictly positive and sourced by the reheating heat trace with no inflaton amplitude (`D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001`, `D0-PHASON-INITIAL-COVARIANCE-OWNER-001`, Lean `D0.Cosmology.PhasonInitialCovariance`). The freeze-out scale is the Fiedler value `k_*² = λ₂ = 20`, the minimum nonzero eigenvalue (`D0-CMB-FIEDLER-FREEZEOUT-OWNER-001`, Lean `D0.Cosmology.CMBFiedlerFreezeout`). The dark/transport accounting is rank-3/nullity-30 with `γ = 10`, visible share `1/11`, dark share `10/11`, the archive phason sector EM-dark and metric-active, and the internal transfer composes over five compatible stages (`D0-DARK-RATIO-TRANSFER-OWNER-001`, `D0-ARCHIVE-PHASON-METRIC-TRANSFER-OWNER-001`, `D0-COSMOLOGY-INTERNAL-TRANSFER-COMPOSITION-001`, Lean `D0.Cosmology.DarkArchiveTransfer`).
-
-**Named open links (PROOF-TARGET, exact artifacts).** The two load-bearing gaps that keep the umbrella `D0-COSMOLOGY-REHEATING-TO-CMB-CLOSURE-001` open: (1) a canonical internally-FORCED `(k,u)` smoothing rule for `n_s` — the discrete tilt `n_eff−1 = d log P/d log k` takes different values at different `(k,u)`, so the bare spectrum plus an unforced window does NOT determine `n_s` (`D0-CMB-IDS-SMOOTHING-OWNER-001`); (2) the physical `w_DE(z)` MAGNITUDE map — the negative SIGN is owned by the Galois conjugate `σ(φ⁻¹) = −φ` (`D0-PHASON-WDE-SIGN-NORMALIZATION-OWNER-001`), but the magnitude on the observational window is not (`D0-PHASON-WDE-Z-MAP-OWNER-001`). The two-mode window and the curvature transfer are scratch-verified closable and carried as named Lean-owner PROOF-TARGETs. No Planck `n_s`, DESI/CPL parameter, or inflaton scalar enters any internal owner.
-
-**n_s undetermined no-go (Iteration 22, `D0-CMB-NS-SMOOTHING-UNDETERMINED-NOGO-001`, NO-GO).** The discrete spectral tilt `n_eff − 1 = (k/P)·P'(k)` of the heat-smoothed phason power proxy `P(k) = Σ_i w_i/(k² + λ_i)` over the nonzero `K(9,11,13)` modes is now PROVEN non-constant on the `(k, positive-smoothing)` domain: it differs at `k=1` vs `k=2`, and at fixed `k=1` between the `u=0` weighting and a low-`λ`-emphasising admissible smoothing (exact `ℚ`, Lean `D0.Cosmology.CMBNsSmoothingUndeterminedNoGo`, cert `vp_cmb_ns_smoothing_undetermined_nogo.py`). So the bare spectrum plus an *unforced* `(k,u)` does **not** determine a single `n_s` — this closes the obstruction question negatively. The forced canonical `(k,u)` selection remains the exact missing artifact (`D0-CMB-IDS-SMOOTHING-OWNER-001`, PROOF-TARGET); no Planck `n_s` is used.
-
-**[CMB smoothing maximality].** The heat-smoothed tilt n_eff-1=(k/P)P'(k) over modes {20,22,24,33} is non-constant across the admissible-smoothing family: three positive weightings (flat-mult, low-lambda, high-lambda) give distinct n_s, and it varies with k (`D0-CMB-CANONICAL-SMOOTHING-MAXIMALITY-NOGO-001`, Lean `D0.Cosmology.CMBCanonicalSmoothingMaximalityNoGo`, NO-GO). These finite controls exclude a unique value from the mode list with an unspecified weighting and scale; they do not rule out every independently derived internal selection rule. The selection owner `D0-CMB-IDS-SMOOTHING-OWNER-001` remains `PROOF-TARGET`, and an external Planck-comparison passport is a separate route. A [fixed-pivot heat-family control](../02_REGISTRY/research/sources/d0_cmb_heat_window_2026_11_26/RESULT_RU.md) exhibits distinct tilts at two positive heat times while holding the pivot fixed.
-
-**[Fiedler projection audit: weight invariance is real; scale closure is not (`D0-FIEDLER-HODGE-PROJECTION-001`, FORMALISM; `D0-FIEDLER-TILT-TAUTOLOGY-NOGO-001`, NO-GO)].**
-`D0.Cosmology.FiedlerHodgeProjection` correctly isolates the lowest connected mode $\lambda_2=20$ (multiplicity 12) and proves that an overall nonzero kernel prefactor cancels from the logarithmic tilt.  What it does **not** do is select the evaluation scale.
-For any one-mode Lorentzian denominator the squared-scale tilt is
-\[
--\frac{2q}{q+\lambda}.
-\]
-Hence the prescription $q_*=\lambda$ gives $-1$ for **every** nonzero $\lambda$; the value does not use the special graph eigenvalue $20$.  Lean now records this universal identity in `D0.Cosmology.FiedlerTiltTautologyNoGo`.  At fixed $\lambda=20$, $q=20$ gives $-1$ while $q=40$ gives $-4/3$, so scale dependence remains after the projection.  The honest conclusion is therefore: the Fiedler projector removes an overall weighting ambiguity, but the CMB tilt selector remains underdetermined until an independently forced scale/pivot rule is supplied.
-
-## 08.50 Orbit-averaged trace expansion
-
-Cosmological expansion is the macroscopic orbit-average of completed terminal trace emissions. With
-
-\[
-\Omega_8=ABCD\times\{+,-\},
-\]
-
-the shell-emission operator is
-
-\[
-\mathcal E_{\Omega}=\frac18\sum_{\omega\in\Omega_8}P_\omega F_NP_\omega^\dagger.
-\]
-
-Its invariance under the terminal role symmetries supplies the internal source of isotropic archive growth. In the fractal tick envelope, archive accumulation is
-
-\[
-B(s)=B_0+A_0(1-e^{-s\log\varphi}).
-\]
-
-----
-
-## Tabletop bridge guardrail
-
-**Publication note on external bridge limits.** Tabletop plasma behaviour is admitted here only as an external active-medium bridge. It is not a cosmological proof and does not bypass survey/passport discipline.
-
-
-Status: `LAB-BRIDGE / TABLETOP-PASSPORT-SEED`.
-
-The dusty-plasma bridge is useful for BOOK_08 because it demonstrates how an active medium can deform the observed channel. This supports a conservative interpretation of negative fixed-ratio detector-frame searches: a raw external observable may fail even when the underlying active/archive mechanism remains meaningful, because the detector medium participates in the transfer.
-
-No cosmological conclusion is promoted from this laboratory analogy. The bridge forbids the claims `TABLETOP-QG-PROVED`, `ISOMORPHISM-CLOSED`, and `CORE-CLOSED`. A tabletop experiment may become an empirical passport only after a frozen protocol, off-source/negative controls, and non-retuned prediction targets.
-## 08.51 The archive phason: a forced gapless dark mode
-
-The word *phason* (gapless quasicrystal mode / K₀ gap-label degree of freedom, standard in condensed-matter and operator-K-theory) runs throughout the matter and cosmology sectors — phason strain, phason flips, phason domain walls, phason holonomy. This section is its **owner**: it derives the phason from the forced carrier, so the term is a consequence, not borrowed vocabulary. Every downstream use cites here.
-
-**Forcing (DEF-0.2.2).** The carrier is a cut-and-project quasicrystal — this is already forced, with slope `φ⁻²`, in BOOK_01 §01.19a [^b08-8]. A cut-and-project structure embeds a higher-dimensional periodic lattice and keeps only the slice that falls in an acceptance window. Projecting from the embedding dimension `D` onto the physical line `d_∥ = 1` therefore leaves
-
-```math
-d_\perp = D - d_\parallel
-```
-
-**perpendicular** coordinates. For the golden carrier the embedding is the `ℤ²` of the time operator `T = [[0,1],[1,-1]]`, so `D = 2` and there is exactly **one** perpendicular degree of freedom. That degree of freedom is the **phason**: a uniform shift of the acceptance-window intercept in perpendicular space.
-
-**Why it is gapless.** A phason shift does not deform the physical metric; it relabels which embedding points fall inside the window. For an aperiodic slope the shifted tiling is *locally isomorphic* to the original — it contains exactly the same finite patches. Concretely, the slope-`φ⁻²` cut words for different intercepts share an identical set of finite subwords (the Sturmian factor set is intercept-independent). No patch changes type, so the energy-density cost of a phason shift vanishes in the ideal tiling: the phason is a **gapless Goldstone mode** of the broken `D`-dimensional translation symmetry. (A phonon, by contrast, is an in-plane acoustic displacement and is the separate gapped/elastic channel.)
-
-**Why it is dark.** Because a phason flip is a *geometric relabelling* of archive support rather than a charge oscillation, it carries no electromagnetic coupling and does not radiate. A gapless, non-radiating hydrodynamic mode of the carrier is exactly a dark, collisionless channel — the "archive phason glass" that the cosmology comparisons (§08.44–§08.48: halo lensing, CMB flip entropy, BAO/S_DE) read against survey data. Those remain external-comparison passports; what is forced *here* is only that such a gapless dark mode must exist once the carrier is cut-and-project.
-
-**Status.** This is the forcing owner of the phason concept (a finite certificate verifies the perpendicular-DOF count, the intercept-invariance of the factor set, and the density-preserving relabelling, with a rational-slope negative control). It does **not** promote the downstream spectral-triple / K-theory phason-holonomy constructions, which retain their explicit external gap (the relevant K-theory is not yet in the formal kernel). The language debt is closed: the phason is a forced gapless dark mode of the carrier, and every later use inherits that derivation. [^b08-8]
-
-**Named external owner of "gapless mode".** The masslessness is owned by **Goldstone's theorem** (J. Goldstone, A. Salam, S. Weinberg, *Broken Symmetries*, Phys. Rev. **127**, 965, 1962): spontaneous breaking of a continuous symmetry forces a zero-mass mode, one per broken generator. The phason is precisely the Goldstone mode of the broken perpendicular-space translation symmetry of the cut-and-project carrier, and its *diffusive* (rather than propagating) character at long wavelength is owned by the quasicrystal-phason effective field theory (M. Baggioli, M. Landry, *Effective Field Theory for Quasicrystals and Phasons Dynamics*, SciPost Phys. **9**, 062, 2020; arXiv:2008.05339): the internal phason shifts are symmetries with no associated Noether currents. D0 forces *that a gapless dark mode exists*; Goldstone is the cited classical owner of *why it is massless*.
-
-**Dark-energy connection (HYP, not BRIDGE).** If the archive phason carries a slow-rolling pressure, it reads as an evolving dark-energy equation of state `w(z)`. The DESI DR2 analysis prefers a CPL evolving `w` over `ΛCDM` at `~3.1σ` (K. Lodha et al., arXiv:2503.14743). This is *suggestive* of "evolving `w` = archive pressure", **but the mechanism is not derived**: no numerical `w(z)` has been computed from the phason model (the 30-dimensional kernel → `w(z)` map is unwritten). Status **HYP, not BRIDGE**, pending a phason-derived `w(z)`.
-
-**Update (Iteration 22 dual-frontier strike).** The `30-dim kernel → w(z)` map is now owned at three levels: (i) the **kernel-only no-go** `D0-PHASON-WZ-KERNEL-ONLY-NOGO-001` (NO-GO) — the 30-dim kernel alone does *not* determine `w(z)` (two pressure-energy pairs over the same kernel give different `w_D0`; a finite pressure-energy operator is required; Lean `D0.Cosmology.PhasonWZTransfer.kernel_dim_alone_does_not_determine_w`); (ii) the **EOS-form scaffold** `D0-PHASON-PRESSURE-EOS-SCAFFOLD-001` (CERT-CLOSED) — `w_D0 = p/ρ` is well-defined on the nonzero-energy domain, `ρ` from the archive relative-acceleration energy (`D0-IM-COSMO-001`) and `p` from the log-det loop-pressure response; (iii) the **explicit `w_D0(u)` owner** `D0-PHASON-WZ-TRANSFER-OWNER-001` (PROOF-TARGET) — the closed `u`-dependent formula / finite `w_N` is the named missing artifact. Status stays **HYP-with-mechanism-scaffold, not BRIDGE**: the DESI CPL comparison remains an empirical passport (survey data may compare, never define `w_D0`; `vp_phason_wz_no_survey_tuning.py`).
-
-**Update (Iteration 22 explicit-function strike).** The finite `w_N` artifact named in level (iii) is now **constructed and certified** as `D0-PHASON-WZ-FINITE-SEQUENCE-SCAFFOLD-001` (CERT-CLOSED). On the common archive window `n`, the energy is `ρ_N = R_n = φⁿ − 1` (`D0-IM-COSMO-001`) and the relative pressure is `ΔR_n = φ^{n-1}` (`D0-IM-COSMO-002`, `relative_pressure_bridge_law`), so the internal equation-of-state RATIO is the exact ℚ(φ) sequence
-
-```math
-w_N \;=\; \frac{p_N}{\rho_N} \;=\; \frac{\Delta R_n}{R_n} \;=\; \frac{\varphi^{\,n-1}}{\varphi^{\,n}-1}
-\qquad (n\ge 1),
-```
-
-a monotonically *decreasing* sequence `[φ, 1, φ⁻¹·…] → +φ⁻¹` (cert `vp_phason_wz_explicit_function.py`; controls: energy-only / pressure-only / kernel-dimension-only / CPL-tuned are each rejected; compatibility `vp_phason_energy_pressure_compatibility.py`). **This sharpens, but does not close, the explicit-function owner** `D0-PHASON-WZ-EXPLICIT-FUNCTION-001` (PROOF-TARGET). Two analytic steps remain, and they are now *exactly* named: (a) the **continuum interpolation** `w_N → w_D0(u)` (the envelope function over the windows, not just the discrete ladder); and (b) the **sign/normalization map** — `w_N` is a *positive* internal archive ratio (`→ +φ⁻¹`), whereas a physical dark-energy equation of state is *negative* (`w_DE(z) < 0`); the map from the positive internal object to the negative physical observable is unwritten. The later sign and continuum-envelope results are recorded below; the physical magnitude and redshift map remain open, so no `w(z)` numeric is read as physical, and the DESI/CPL comparison stays passport-only (`vp_phason_wz_passport_boundary.py` forbids any redshift/CPL term from *defining* `w_D0`).
-
-**Update (Iteration 22 five-front strike — the sign is Galois-forced).** Step (b) above is now resolved **at the sign level**. The positive internal archive ratio (`w_N → +φ⁻¹`) and the negative physical `w_DE` are related by the **Galois conjugation** `σ : φ ↦ ψ` of `ℚ(φ)/ℚ`: the archive and retained sectors are the two Galois-conjugate sectors (`D0.Dynamics.GaloisConjugateBalance`; `φ·ψ = −1`, `ψ < 0`). Applying `σ` to the positive ratio gives `σ(φ⁻¹) = ψ⁻¹ = −φ < 0` — the negative sign is **forced by the field automorphism, not inserted by hand**, and it is the specific conjugate value `−φ`, provably distinct from the naive negation `−φ⁻¹` (Lean `D0.Cosmology.PhasonWDESignNormalization`, cert `vp_phason_wde_sign_normalization_owner.py`; `D0-PHASON-WDE-SIGN-NORMALIZATION-OWNER-001`, CERT-CLOSED on the sign). What stays open: the **magnitude/normalization** `|w_DE|` (`D0-PHASON-WZ-EXPLICIT-FUNCTION-001`, PROOF-TARGET) and, at the time of this sign result, the explicit log-det window roots `λ_c, λ_r` (`D0-PHASON-WZ-LOGDET-WINDOW-OWNER-001`, PROOF-TARGET). The later log-det window result is recorded below. The CPL `(w₀, w_a)` reading is a downstream passport (`D0-PHASON-WZ-CPL-PASSPORT-001`, PASSPORT-CLOSED): a survey may compare, never define `w_D0`.
-
-**[Iter22 eight-front]** Front F4 (phason EOS, archive-capacity redshift) now carries a narrow CERT-CLOSED finite-window owner. The redshift map 1+z=phi^n is proved a strict monotone bijection on the integer/rational samples (phi>1), and the integer-window archive ratio w_N=phi^(n-1)/(phi^n-1) is shown well-defined on n>=1 (energy phi^n-1>0; n=0 is the excluded division pole), strictly DECREASING in n, with exact Z[phi] values w_N(1)=phi, w_N(2)=1 (cert verifies n=1..8 symbolically). The load-bearing honesty correction is recorded as a theorem: the limit phi^-1 is the n->inf (z->inf, EARLY-time) limit, sitting strictly BELOW the small-z window edge w_N(1)=phi; it is explicitly NOT the late-time z->0 dark-energy value (w_N diverges as z->0). No survey datum (DESI/CPL/H0) enters; the construction is internal Z[phi]. At this stage the physical dark-energy reading was a PROOF-TARGET, D0-PHASON-WDE-Z-MAP-OWNER-001, with two missing artifacts named: a proven continuum interpolation w_N -> w_D0(u), plus the magnitude/sign normalization onto physical negative w_DE on the late-time window. Lean: D0.Cosmology.PhasonArchiveCapacityRedshift (theorem phason_archive_capacity_redshift); cert: `vp_phason_archive_capacity_redshift.py`. The current registered status of the physical z-map is NO-GO with an external passport: the positive internal continuum and sign are settled, while the physical magnitude profile is not forced.
-
-**[Phason magnitude maximality].** The dark-energy sign is Galois-forced negative (retained reading -phi, `D0-PHASON-WDE-SIGN-NORMALIZATION-OWNER-001`), but the magnitude map z->w_DE(z) is NOT present-core forced: two admissible maps (w1=-phi-z, w2=-phi-2z) respect every owned invariant (negative, anchor -phi at z=0) yet differ at z=1 (`D0-PHASON-MAGNITUDE-MAXIMALITY-NOGO-001`, Lean `D0.Cosmology.PhasonMagnitudeMaximalityNoGo`). The magnitude needs an external physical-branch passport (DESI/CPL); the sign owner is untouched.
-
-**[Phason continuum envelope (internal)].** The closed phi-semigroup forces the continuum interpolation of the discrete EOS ratio: `w_D0(s)=1/[phi(1-exp(-s log phi))]`, restricting to `w_N=phi^(N-1)/(phi^N-1)` at integer N, monotone decreasing to `phi^-1` (`D0-PHASON-CONTINUUM-ENVELOPE-OWNER-001`, CERT, Lean `D0.Cosmology.PhasonContinuumEnvelope`). This closes only the INTERNAL positive envelope; the physical magnitude/redshift map `|w_DE(z)|` stays underdetermined (`D0-PHASON-MAGNITUDE-MAXIMALITY-NOGO-001`). No DESI/CPL/FLRW.
-
-**[Self-unfolding observable elimination, internal].**
-`D0-SELF-UNFOLDING-OBSERVABLE-RELATIONS-001` now joins three formerly adjacent uses of the depth
-index. For the internal registered comparison `1+z_D0(o,e)=phi^(o-e)`, a repeat observation at
-`o+1` forces `Delta z_D0=(phi-1)(1+z_D0)`. At origin depth,
-`z_D0(n,0)=archiveGrowth(n)=phi^n-1`, and the redshift-drift, metric-scale, and relative-archive
-increments coincide. The active time ladder contracts by the inverse generator `phi^-1` in the
-same step. Thus time, expansion, and relative archive growth lose an independent internal knob.
-The result does **not** turn the fixed rank/nullity split `3/30` into a dynamic dark measure and does
-not identify `z_D0` with astronomical redshift; the physical light/detector realization remains the
-registered external owner.
-
-The associated dynamical-measure theorem
-`D0-DYNAMIC-ARCHIVE-MEASURE-REDSHIFT-RELATION-001` makes the bookkeeping distinction exact:
-`f_arch(n)=1-phi^(-n)=z_D0/(1+z_D0)`, while the fixed dimension share remains `30/33=10/11`.
-The first-step golden share `phi^-2=2-phi` is proved unequal to `10/11`. Hence the corpus now has a
-specific internal dark-growth/expansion relation without claiming that nullity count, tick measure,
-or observed cosmological matter fraction are the same object.
-
-**[Physical redshift detector passport and its deletion control].** The formerly open
-light/detector edge is now closed conditionally by
-`D0-PHYSICAL-REDSHIFT-DETECTION-PASSPORT-001`. A positive preregistered frequency protocol uses one
-constant contracting multiplier satisfying the same self-return equation `p+p²=1`; the positive
-root is Lean-forced to `p=phi^-1`. Hence `nu(n)=nu(0)phi^-n`, absolute calibration cancels between
-the typed emission/observation records, and `nu_em/nu_obs=phi^(o-e)=1+z_D0`. The physical drift law
-is inherited from the same generator. The theorem is a representation passport, not a claim that an
-arbitrary survey pipeline already implements this readout.
-
-Its load-bearing deletion control is `D0-RAW-DOUBLE-DETECTION-REDSHIFT-NOGO-001`: two arbitrary
-positive readouts at fixed depths can realize every positive ratio. More generally every raw result
-factors exactly as `(nu_em/nu_obs)=(C_em/C_obs)phi^(o-e)`, with `C_n=nu(n)/phi^-n`. Thus a rival under
-the same depth protocol necessarily carries `C_em!=C_obs`, an additional relative-calibration datum.
-The forcing is structural and universal; no list of rival cosmologies is scanned.
-
-**[Finite phase-cycle realization and its structural reductio].**
-`D0-FINITE-PHASE-CYCLE-FREQUENCY-REALIZATION-001` now realizes the preceding abstract frequency
-passport inside the finite theory. The owned rational phase action is a quarter turn: Lean proves
-`J⁴(v)=v` for every phase quadrature, rejects three turns as a full cycle, and proves that every
-finite count of four-turn blocks is a return. A protocol freezes one positive cycle count `N` and
-one positive base window `W` before observation; with `Delta t_n=W phi^n` and
-`nu_n=N/Delta t_n`, Lean derives `nu_{n+1}=nu_n phi^-1` and constructs the preregistered
-self-return frequency protocol. Hence the redshift ratio and drift laws are inherited without a
-new fitted parameter.
-
-The paired NO-GO `D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001` is universal. For arbitrary positive raw
-registrations it proves
-`nu_em/nu_obs=(N_em/N_obs)(Wbar_obs/Wbar_em)phi^(o-e)`, where
-`Wbar_n=W_n/phi^n`. Therefore a rival ratio at the same registered depths implies, by contradiction,
-that either the completed-cycle counts differ or the normalized windows differ. Raw registrations
-remain ratio-surjective, so the result is not obtained by enumerating cosmologies or by treating any
-two detector numbers as frequencies. The remaining physical obligation is narrow: a laboratory
-pipeline must represent its fringe return and clock gate by this finite counter. Certificate:
-`vp_phase_cycle_frequency_realization.py`.
-
-**[Iter23 — log-det window scales now VALUE-OWNED, with a `ℚ(φ)` NO-GO].** The two window scales `λ_c, λ_r` (`D0-PHASON-WZ-LOGDET-WINDOW-OWNER-001`) are no longer representative domain-check numbers: they are owned **exactly** as the two nontrivial eigenvalues of the **normalized graph Laplacian** `L̂ = I − D^{−1/2} A D^{−1/2}` of the scene `K(9,11,13)` (BOOK_01), verified at the full `33×33` level. Explicitly `λ_{c,r} = 3/2 ∓ √10/40`, the roots of `160λ² − 480λ + 359`, with the two symmetric functions **forced by the scene**: `λ_c + λ_r = 3 = Z` (the zone count, a trace identity) and `λ_c·λ_r = 359/160 = |E|/160` (`|E| = 359` edges). The normalizer is itself an intrinsic scene invariant, `160 = (∏ zone-degrees)/(2V) = 10560/66` — a single graph quantity, not the `2·Ω₈·γ = 2·8·10` octet factorization used in §08.12.2. Nothing is inserted: `A, D, Z, |E|, V` are all owned by BOOK_01, so the scales are FORCED (cert `vp_logdet_window_scale_owner.py`, failable). **NO-GO refinement** (sharpening the former "`EXACT-MISSING: exact ℚ(φ) roots"): the roots lie in `ℚ(√10)` and `√10 ∉ ℚ(φ)=ℚ(√5)` (`√10 = a+b√5` forces `a²+5b²=10, 2ab=0`, which has no rational solution). So an exact `ℚ(φ)` closed form for `λ_c, λ_r` is **provably unreachable** — the correct owned field is `ℚ(√10)`. What remains PROOF-TARGET is narrowed to **formula-ownership**: proving the log-det kernel `d_V[−logdet(I − z F_N(V))]` spectrally *reproduces* these Laplacian scales (the values and their field are now owned). The physical `w_DE(z)` magnitude stays external passport (`D0-PHASON-WZ-CPL-PASSPORT-001`); no survey datum enters.
-
-**[Iter25 — the splitting has an exact forced closed form, and `√10` is a size-fingerprint (`D0-WINDOW-SCALE-DISCRIMINANT-FORCED-001`, Lean `D0.VNext2.WindowScaleDiscriminant`, cert `vp_window_scale_discriminant_forced.py`).** For a general `+2` zone progression `{m, m+2, m+4}` the discriminant of the window pair is exactly `D(m) = (λ_r − λ_c)² = 9 − 4·(λ_cλ_r) = 3/((m+1)(m+3))` — and since the degrees are `2(m+3), 2(m+2), 2(m+1)`, the denominator is the product of the smallest and largest *degree-halves*, so `D(m) = Z/(h_min·h_max)` with `Z = 3`. At the scene `m = 9` this is `3/(10·12) = 1/40`, whence `λ = 3/2 ± √(1/40)/2 = 3/2 ± √10/40` — the corpus `η_EP = √10/40` is now a closed-form consequence, not a readout. Two honest riders. (i) `D(m) > 0` for every `m`, so the two scales are *always* real and distinct: reading "orientation = sign of the discriminant" (§01) here gives a **constant** `+`, never a `ℤ₂` flip — `√10` is **not** an orientation bit, and that tempting reading is rejected. (ii) The field `ℚ(√(sqfree(3(m+1)(m+3))))` is a **size-fingerprint**: the golden field `ℚ(√5)` occurs at `m = 29` (zones `29,31,33`), *not* the scene, and `m = 5` gives rational scales (`3·6·8 = 144 = 12²`). So the scene's `√10` is the fingerprint of the specific sizes `9,11,13` and carries no forced "departure from golden" meaning — which *explains* (does not weaken) the `√10 ∉ ℚ(φ)` NO-GO above: it is generic, not a near-miss.
-
-
-### 08.51.1 PHI-P_DESI_01 real-data verdict (2026-08-31)
- The recovered phenomenological draft has now
-been separated into two hash-pinned external passports and run without fitting phi, the phase
-origin, levels, or redshift bins. The object-level claim `z_n=phi^n-1` was tested by an equal-width
-local core/sideband statistic at the frozen levels `n=1,2,3` and `delta=0.01` in
-`log_phi(1+z)`. On 1,497,382 unique DESI DR1 MAIN/DARK quasars the pooled result is
-`29,083/28,549`, one-sided `p=0.0132016`, above the frozen `p<0.001` threshold
-(`D0-PHI-QSO-LEVEL-EXCESS-DESI-001`). The identical statistic on 750,414 SDSS DR16Q quasars gives
-`14,662/14,629`, `p=0.42584`: no independent replication
-(`D0-PHI-QSO-LEVEL-REPLICATION-SDSS-001`). A QuasarNet-only control is formally stronger but has a
-level-1 deficit and is absent from final DESI `Z`, Redrock, and SDSS, so it is classified as
-estimator/selection structure rather than double detection.
-
-The direct physical reading
-`H(z)=H0 phi^-floor(log_phi(1+z))` was tested separately against the six official DESI DR2 radial
-BAO measurements because `DH/rd=c/[H(z)rd]`. With only one fitted positive normalization, the
-frozen step assignment `[0,1,1,1,1,2]` gives `chi2=7631.137391` for 5 dof and
-`p=1.4738e-1652`: `REJECT_DIRECT_PHYSICAL_STEP_H`
-(`D0-PHI-STEP-H-DESI-DR2-001`). This rejects only the old identification of the symbol `H` with
-the conventional Hubble rate. It does not alter the internal depth/frequency cocycle or its
-conditional detector representation. Protocol, manifests, executable certificates, and full
-scope report: `05_EXPERIMENTS/DESI/PHI_P_DESI_01_PROTOCOL.md` and
-`05_EXPERIMENTS/reports/phi_redshift_real_data.md`.
-
-### 08.51.2 D0-RD-01 direct redshift-drift verdict (2026-09-03)
- The next red point was tested on
-repeated observations of the same absorbers rather than reconstructed from `H(z)`: ten digital
-GBT H I systems at `0.09<=z<=0.69` and the independent three-epoch ESPRESSO Lyman-alpha sightline
-at mean `z=3.57`. The literal physical reading of the Lean one-tick law
-`Delta z=(phi-1)(1+z)` is rejected on every registered baseline; even the weakest
-`minimum jump / (|observed change|+5 sigma)` ratio is `5.1023e4`. This does **not** reject the
-internal theorem, which contains no SI tick duration; it rejects assigning a nonzero refinement
-tick to those astronomical intervals.
-
-The separately typed minimal continuous bridge
-`1+z(t)=(1+z0)phi^(rho t)`, `rho>=0`, eliminates `z` and predicts the common observable
-`c dot(z)/(1+z)=c rho log(phi)`. Fitting its one amplitude to the independent GBT+ESPRESSO blocks
-gives `-4.9321+/-1.8889 m/s/yr`; no positive signal is detected, while the nonnegative family has
-boundary `p=0.004513`, above the frozen `alpha=0.001` rejection threshold. The 99.9% upper limit is
-`rho<6.2742e-9 tick/yr` (more than `1.5938e8 yr` per phi tick under this interpolation). The second
-ESPRESSO analysis is a correlated control and is not double-counted. Status
-`D0-DIRECT-REDSHIFT-DRIFT-PASSPORT-001 = EMPIRICAL-PASSPORT`; full protocol and scope:
-`05_EXPERIMENTS/REDSHIFT_DRIFT/D0_RD_01_PROTOCOL.md` and
-`05_EXPERIMENTS/reports/redshift_drift_direct.md`. The values were public before this
-protocol was written, so the result is retrospective and is not advertised as a prospective
-discovery.
-
-### 08.51.3 D0-RDEC-01 redshift drift and expansion (2026-09-03)
- The continuous
-constant-rate bridge has now been tested against a second observable rather than given another
-amplitude. Combining `dot z=rho log(phi)(1+z)` with the explicit FLRW bridge
-`dot z=(1+z)H0-H(z)` eliminates `rho` from the redshift shape and forces
-
-```math
-\frac{H(z)}{1+z}=\mathrm{constant},\qquad
-\frac{D_H(z)}{r_d}=\frac{C}{1+z}.
-```
-
-On the six hash-pinned DESI DR2 radial-BAO measurements, one-normalization GLS gives
-`C=31.78441+/-0.19922`, `chi2=132.01316/5`, `p=8.8978e-27`. Thus
-`D0-REDSHIFT-DRIFT-EXPANSION-COUPLED-PASSPORT-001` rejects the constant-rate D0+FLRW physical
-bridge at `alpha=0.001`. Phi cancels from this test: it is a coupled-generator falsification, not a
-phi-peak search. A free power-law exponent improves the fit by `Delta chi2=106.013` but still fails
-absolute goodness-of-fit (`p=3.16e-5`). The first five galaxy-tracer points alone do not reject;
-their prediction misses the `z=2.33` DESI Lyman-alpha point by `-11.21 sigma`, and removing that
-point removes the primary rejection. This dependence is part of the verdict, not hidden.
-
-The paired Lean theorem
-`D0-REDSHIFT-SI-TICK-CALIBRATION-NOGO-001` proves that the internal dimensionless protocol cannot
-select an SI `rho`: positive clock rescalings preserve every internal comparison and change the SI
-rate. The repository's existing candidate `tau_e=h/(38m_ec^2)` also cannot be identified directly
-with the cosmological tick: the D0-RD-01 limit requires a dimensionless separation greater than
-`2.3616e37`. This rejects only the cross-scale identification, not the action-section coefficient.
-
-Finally, the internal archive law would conditionally give
-`DH/rd=C(1-f_archive)` for `f_archive=z/(1+z)`. Lean exposes the missing external object as a
-`MeasuredDarkResponseRepresentation`. No independent dark-response dataset instantiates it in this
-run, so that leg remains `NOT_TESTED_NO_INDEPENDENT_DARK_RESPONSE_REPRESENTATION`; BAO residuals are
-not relabelled as dark energy and the phason-magnitude NO-GO remains intact. Full protocol and
-controls: `05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/D0_RDEC_01_PROTOCOL.md` and
-`05_EXPERIMENTS/reports/redshift_drift_expansion_coupled.md`.
-
-### 08.51.4 Local pressure, capacity and the density bound (2026-09-03)
- The global
-phrase "expansion is determinant balance" is now sharpened to a local signed law. For every site,
-the internal one-step acceleration readout is
-
-```math
-\Delta\theta(x)=\kappa\,[P_{fb}(x)-P_{cap}(x)],\qquad \kappa>0.
-```
-
-Exact balance gives zero *acceleration* and therefore preserves an already existing expansion rate;
-it does not force `theta=0`. Feedback excess accelerates, capacity excess brakes, and a capacity
-excess larger than the current positive rate reverses the next-step motion. Unequal local
-imbalances force unequal local accelerations, so no homogeneity premise is smuggled into the law.
-This is the finite internal content of `D0-LOCAL-PRESSURE-CAPACITY-DYNAMICS-001`; identifying
-`P_fb` with a measured dark response or `P_cap` with a physical matter-density source remains a
-separate representation obligation.
-
-The paired `D0-PACKING-LIMIT-HOMOGENEITY-NOGO-001` closes a tempting but invalid black-hole step.
-A pointwise ceiling `rho(x)<=rho_max` does not imply a homogeneous density field; Lean supplies one
-parametric two-site countermodel. Homogeneity follows only from the strictly stronger premise
-`rho(x)=rho_max` at every bulk site. The current D0 black-hole predicate is saturation of
-heat content against **boundary capacity**, which forces boundary encoding but does not assert
-everywhere-saturated bulk density. Therefore black-hole homogeneity is not derived and cannot be
-inserted by renaming boundary saturation as a local packing law.
-
-### 08.51.5 Local Raychaudhuri representation and two-readout theorem (2026-09-03)
- The formerly verbal
-matter/dark interpretation now has a typed conditional owner. A
-`LocalRaychaudhuriRepresentation` supplies three independently checkable equalities:
-
-```math
-\kappa P_{cap}=\theta^2/3+\sigma^2+F_{matter},\qquad
-\kappa P_{fb}=\omega^2+D_{archive},\qquad
-a_{measured}=\kappa(P_{fb}-P_{cap}).
-```
-
-Lean eliminates `P_fb,P_cap` and proves
-`a_measured=(omega^2+D_archive)-(theta^2/3+sigma^2+F_matter)`. Adding positive matter focusing
-lowers acceleration by the same amount; adding positive dark/archive drive raises it by the same
-amount. Exact equality gives zero acceleration, focusing dominance brakes, and sufficient
-overcompensation reverses the next-step expansion rate. This is
-`D0-LOCAL-RAYCHAUDHURI-REPRESENTATION-001 = BRIDGE-ASSUMPTIONS-EXPLICIT`; no physical inhabitant is
-asserted.
-
-The companion `D0-NET-RESPONSE-DARK-DECOMPOSITION-NOGO-001` is unconditional. A lone net
-acceleration `D-F` is unchanged by `(D,F)->(D+g,F+g)` for every local function `g`. Lean therefore
-proves that no universal net-only algorithm can identify `D`. The second independently registered
-focusing field is not optional information: it removes the gauge and gives the unique recovery
-`D=net+F`. Hence a future empirical passport must pair a local acceleration/divergence observable
-with an independently obtained focusing map (matter plus kinematic terms); BAO or expansion data
-alone cannot be recycled as its own dark-sector confirmation.
-## 08.v15 Active standard-language contract
-
-_This section is the active standard-language layer of BOOK_08 and its first-use glossary. Every D0 mnemonic and every compressed metaphor used in this book is a typed abbreviation of the standard object listed below; the only admissible reading direction is the compression rule standard object -> finite D0 operator -> theorem/sector law -> bridge/passport boundary. The corpus-wide crosswalk is the standard-language Rosetta, `02_REGISTRY/VOCABULARY.md`._
-
-_Standard-language reading of the terms this book uses:_
-
-| D0 term | Standard object (standard-language reading) |
+| Reading | Consequence within the model |
 |---|---|
-| archive (archive complement, archive-pressure operator, archive covariance, archive phason halo) | traced-out complement / environment sector (partial-trace quotient); its effective boundary response; its covariance readout; its phason-strain halo profile |
-| dark sector | Galois-conjugate unresolved branch (the traced-out complement read by an external survey functional) |
-| phason glass | phason-strain disorder in the internal/Galois branch |
-| readout (survey readout) | positive measurement outcome (POVM/instrument response functional); survey readout is the external likelihood-transfer instance |
-| ladder (heat-trace A0/A2 ladder) | φ-graded discrete filtration: an indexed family of finite levels/scales of one finite operator family; the word names the index family, never an extra dynamical object |
-| lift (conditional typed lift) | typed extension of a finite operator along an inclusion of finite carriers; the lifted object is derived, not primitive |
-| bridge (tabletop bridge guardrail, final bridge index) | typed transfer / calibration map from an internal finite object to an external model object |
-| D0 cosmology | finite survey readout and transfer/comparison protocols |
-| terminal | absorbing rank-reducing measurement channel; the four terminal roles form the finite instrument alphabet |
+| [Mean](../03_FORMALIZATION/D0/Synthesis/DarkEOSDiscreteSet.lean) of $-\varphi^{-1}$ on $s$ and $-\varphi$ on $30-s$ | $w=-\varphi+s/30$ is irrational. The nearest value to $-1$ is $3/5-\varphi$ at $s=18$. |
+| [Normalized ratio](../03_FORMALIZATION/D0/Synthesis/DarkEOSMagnitudeFree.lean) $w=-s/(30-s)$, $0<s<30$ | Equality to $-1$ requires $s=15$, absent from the list. The nearest value is $-2/3$. |
 
+For the second formula Lean proves $w(s)w(30-s)=1$. Replacing the numerator and denominator weights by $v$ and $1/v$ multiplies the ratio by $v^2$. Their cancellation would need an additional normalization. Splitting the blocks also changes the admissible set. Neither calculation excludes a physical cosmological constant.
 
-## Apparatus — sources & open obligations
+The [CPL check](../04_CERTIFICATES/vp_phason_wz_cpl_passport.py) varies two synthetic curves independently of the ratio (`D0-PHASON-WZ-CPL-PASSPORT-001`). `vp_phason_wz_no_survey_tuning.py` and `vp_phason_wz_passport_boundary.py` check literal examples. `vp_phason_energy_pressure_compatibility.py` checks the ratio and shows how adding one to pressure changes it while preserving every pressure increment. None of these evaluates a likelihood.
 
-_Traceability for the integrated forcing arguments and the open proof obligations. The body above reads as the monograph; these endnotes carry the GOLDEN/v17 provenance and cert/Lean status so nothing is lost._
+### A detector protocol
 
-[^b08-1]: open obligation — cert obligation open
-[^b08-2]: forcing: GOLDEN THE 61.3, criterion CHK 61.5
-[^b08-3]: open obligation — cert obligation open
-[^b08-4]: open obligation — cert obligation open
-[^b08-5]: forcing: GOLDEN THE 61.1, DarkRatio, CORE→BRIDGE
-[^b08-6]: forcing: GOLDEN BRIDGE-LEM 61.1.B
-[^b08-7]: open obligation — cert obligation open
-[^b08-8]: forcing: the phason is the forced perpendicular-space (cut-and-project) mode of the carrier; cert vp_phason_forcing.py (perp DOF=D-d_par=1; intercept-invariant Sturmian factor set => gapless Goldstone; density-preserving relabel => dark, radiation-free); claim D0-PHASON-FORCING-001. Downstream K-theory/spectral-triple phason-holonomy (D0-QUASI007/008/009) stay cert-closed EXTERNAL-GAP.
+With $1+z(o,e)=\varphi^{o-e}$ the next observation gives $\Delta z=(\varphi-1)(1+z)$. At $e=0$ this is the increment of $R_o$. The dynamic fraction is $f_{\rm arch}=z/(1+z)$, equal to $\varphi^{-2}$ on the first step, distinct from $30/33$. See Book 06 §06.40, `D0-SELF-UNFOLDING-OBSERVABLE-RELATIONS-001` and `D0-DYNAMIC-ARCHIVE-MEASURE-REDSHIFT-RELATION-001`.
+
+For a positive constant frequency multiplier satisfying $p+p^2=1$ we obtain $p=\varphi^{-1}$. With a common calibration, $\nu_e/\nu_o=\varphi^{o-e}$ (`D0-PHYSICAL-REDSHIFT-DETECTION-PASSPORT-001`). The quarter-turn model has $J^4=I$ and $J^3\ne I$. Fix $N>0$ complete cycles and gates $W_n=W\varphi^n$ in advance. Then $\nu_n=N/W_n$ obeys exactly this recurrence (`D0-FINITE-PHASE-CYCLE-FREQUENCY-REALIZATION-001`, `vp_phase_cycle_frequency_realization.py`).
+
+For arbitrary positive readings put $C_n=\nu_n\varphi^n$. For actual counts set $\bar W_n=W_n/\varphi^n$. Then
+
+$$
+\frac{\nu_e}{\nu_o}=\frac{C_e}{C_o}\varphi^{o-e}
+=\frac{N_e}{N_o}\frac{\bar W_o}{\bar W_e}\varphi^{o-e}.
+$$
+
+Thus any positive ratio is possible without the calibration constraints (`D0-RAW-DOUBLE-DETECTION-REDSHIFT-NOGO-001`, `D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001`). The telescope must independently realize the proposed gate and count protocol.
+
+### 08.51.1 Two tests of the redshift proposal
+
+[PHI-P_DESI_01](../05_EXPERIMENTS/DESI/PHI_P_DESI_01_PROTOCOL.md) specifies a one-sided binomial test, conditional on counts in two equal-width regions of $x=\log_\varphi(1+z)$. At $n=1,2,3$, compare $|x-n|\le0.01$ to $0.01<|x-n|\le0.02$. The criterion requires a pooled $p<0.001$ and a positive excess at every level.
+
+| Survey | Sample | Core | Adjacent | One-sided $p$ |
+|---|---:|---:|---:|---:|
+| [DESI DR1](https://data.desi.lbl.gov/doc/releases/dr1/) MAIN/DARK, unique targets | 1,497,382 | 29,083 | 28,549 | 0.0132016 |
+| [SDSS DR16Q](https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/289), finite positive redshifts | 750,404 | 14,662 | 14,629 | 0.4258404 |
+
+Neither survey meets the criterion (`D0-PHI-QSO-LEVEL-EXCESS-DESI-001`, `D0-PHI-QSO-LEVEL-REPLICATION-SDSS-001`). The second catalogue contains 750,414 unique identifiers. Overlap between surveys was not removed. DESI's alternative `Z_QN` estimator has a smaller pooled $p$ but a deficit at the first level on the same spectra. The [report](../05_EXPERIMENTS/reports/phi_redshift_real_data.md) gives counts by level and estimator. A local binomial null makes no correction for selection structure.
+
+The separate **retrospective** claim $H(z)=H_0\varphi^{-\lfloor x\rfloor}$ predicts $D_H/r_d=C\varphi^{\lfloor x\rfloor}$. Fit one positive scale using the covariance submatrix for the six radial DR2 measurements. Steps $(0,1,1,1,1,2)$ give $\chi^2=7631.137391$ on five degrees of freedom. Dropping one bin at a time leaves $\chi^2\ge988.47$ on four. This rejects the conventional Hubble-rate reading (`D0-PHI-STEP-H-DESI-DR2-001`). The internal frequency theorem and the smooth shape comparison in §08.48 make different statements.
+
+### 08.51.2 Repeated observations
+
+The retrospective [D0-RD-01 test](../05_EXPERIMENTS/reports/redshift_drift_direct.md) uses ten GBT H I systems and one ESPRESSO sightline. A second reduction of that sightline is a correlated control. On every baseline one forward tick would change redshift by at least $(\varphi-1)(1+z)$. Even the smallest ratio of that jump to the absolute observed change plus five standard errors exceeds $5.10\times10^4$.
+
+With an additional interpolation $1+z(t)=(1+z_0)\varphi^{\rho t}$ the common drift is $c\dot z/(1+z)=c\rho\log\varphi$. The unconstrained estimate is $-4.9321\pm1.8889$ m/s/year. There is no detected positive drift. The boundary test of $\rho\ge0$ gives $p=0.004513$, above $0.001$. The one-sided 99.9% upper limit is $6.2742\times10^{-9}$ tick/year (`D0-DIRECT-REDSHIFT-DRIFT-PASSPORT-001`).
+
+### 08.51.3 Drift and expansion together
+
+Add the FLRW relation $\dot z=(1+z)H_0-H(z)$ to the constant-rate interpolation. It requires $H(z)/(1+z)$ constant, hence $D_H/r_d=C/(1+z)$. The shape is independent of $\varphi$.
+
+[The D0-RDEC-01 joint test](../05_EXPERIMENTS/reports/redshift_drift_expansion_coupled.md) gives $C=31.78441\pm0.19922$ and $\chi^2=132.01316$ on five degrees of freedom. The first five measurements alone give $p\simeq0.179$. Their prediction misses the $z=2.33$ Lyman-alpha point by $11.21$ standard deviations. The six-point rejection depends on that last measurement (`D0-REDSHIFT-DRIFT-EXPANSION-COUPLED-PASSPORT-001`).
+
+Rescaling the duration preserves the internal ratios (`D0-REDSHIFT-SI-TICK-CALIBRATION-NOGO-001`). Under §08.51.2 the tick duration would exceed $2.36\times10^{37}$ times $h/(38m_ec^2)$. The electron cycle cannot directly set that clock. Substituting $1-f_{\rm arch}$ for $1/(1+z)$ is an algebraic identity. No independent dark measurement instantiates `MeasuredDarkResponseRepresentation`.
+
+### 08.51.4 Local pressure, capacity and density
+
+Adopt a unit step and $\kappa>0$. Then
+
+$$
+\theta_{n+1}(x)=\theta_n(x)+\kappa[P_{\rm fb}(x)-P_{\rm cap}(x)] .
+$$
+
+Balance preserves any current rate. Reversal from $\theta_n>0$ requires $P_{\rm cap}-P_{\rm fb}>\theta_n/\kappa$. The update permits unequal local accelerations (`D0-LOCAL-PRESSURE-CAPACITY-DYNAMICS-001`).
+
+For $\rho_{\max}>0$ the two values $(\rho_{\max},\rho_{\max}/2)$ respect a ceiling and differ. Homogeneity follows from saturation everywhere. The black-hole condition of Book 07 concerns total boundary capacity and gives no such pointwise assertion (`D0-PACKING-LIMIT-HOMOGENEITY-NOGO-001`).
+
+### 08.51.5 What a second measurement adds
+
+The local representation assumes all three equalities
+
+$$
+\kappa P_{\rm cap}=\theta^2/3+\sigma^2+F_{\rm matter},\quad
+\kappa P_{\rm fb}=\omega^2+D_{\rm archive},\quad
+a_{\rm measured}=\kappa(P_{\rm fb}-P_{\rm cap}).
+$$
+
+Eliminating the pressures gives $a_{\rm measured}=\omega^2+D_{\rm archive}-\theta^2/3-\sigma^2-F_{\rm matter}$. The substitutions are the content of `D0-LOCAL-RAYCHAUDHURI-REPRESENTATION-001`. A physical realization must justify each equality, its units and the time step.
+
+A measured difference $D-F$ is invariant under $(D,F)\mapsto(D+g,F+g)$. Thus the difference alone cannot identify $D$. Measuring $F$ independently would give $D=(D-F)+F$ (`D0-NET-RESPONSE-DARK-DECOMPOSITION-NOGO-001`). This is why using the same BAO residual twice cannot establish a dark response.
 
 ## 08.V16-REMNANT-LIFETIME-GUARDRAIL
 
-Keep the internal thermodynamic pair together:
-[
-A_n=A_0\varphi^{-n},qquad B_n=A_0(1-\varphi^{-n}),qquad R_n=\varphi^n-1,
-]
-with (\Delta B_n>0), (\Delta^2B_n<0), and (\Delta^2R_n>0). For the owned log-det chart (0<z<1), (L'(V)>0) and (L''(V)<0). A long external metastable remnant envelope does not change these internal signs.
+The partition in §08.6.1 has $\Delta B_n>0$, $\Delta^2B_n<0$, $\Delta^2R_n>0$. The loop in §08.6.2 has $L'>0$ and $L''<0$ in its stated domain (`D0-IM-COSMO-003` and `D0-IM-COSMO-004`). Inverting the relative ratio and introducing a positive energy scale gives
 
-The internal depth
-[
-n_*=\frac{\log(1+R_*)}{\log\varphi},qquad \tau_*=n_*h/\Lambda_{\rm act}
-]
-is not an astrophysical lifetime until a typed section to ((M_0,\tau_C)) exists. Fitting (n_*) to the universe age, PBH masses, H0/DESI, or any remnant lifetime is forbidden. Remnant longevity remains `REMNANT-LIFETIME-PASSPORT-TARGET`.
+$$
+n_*=\log(1+R_*)/\log\varphi,\qquad \tau_*=n_*h/\Lambda_{\rm act}.
+$$
+
+[Book 07 §07.44](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0744-from-a-fixed-split-to-a-history) explains the missing mass evolution and clock calibration. Choosing $n_*$ from a desired lifetime would fit the answer. `REMNANT-LIFETIME-PASSPORT-TARGET` remains open.
+
+## Sources and scope
+
+The compatibility entry `vp_cmb_ns_smoothing_undetermined_nogo.py` runs the shared check in §08.49. Count that result once. The [coordinate check](../04_CERTIFICATES/vp_phason_archive_capacity_redshift.py) tests the additional identity $\varphi z w=1+z$ and samples both ends of the domain.
+
+[^b08-2]: GOLDEN THE 61.3 and CHK 61.5 concern the sign for positive coupling. The derivative of the full functional also involves the heat term.
+[^b08-5]: GOLDEN THE 61.1, DarkRatio. The dimension ratio becomes a measure ratio only with specified weights.
+[^b08-6]: GOLDEN BRIDGE-LEM 61.1.B requires control of the weighting. The counterexamples here show where it enters.
+[^b08-8]: See `D0-QUASI007-MESON-PHASON-DOMAIN-WALLS-001` and `D0-QUASI009-CKM-PHASON-HOLONOMY-001` in Book 04, and the transfer matrix in §08.12.3. The three finite models do not compute the proposed topological labels.

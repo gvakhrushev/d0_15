@@ -1,33 +1,15 @@
 import D0.Geometry.FibonacciBratteliRefinement
 import D0.Spectral.CanonicalRefinementScaleFlow
-import D0.Verification.PresentCoreMaximality
+import D0.Spectral.AlphaPresentCoreMaximalityNoGo
 
-/-!
-# D0-FINAL-RESEARCH-TO-CLOSURE-MAP-001 — research closure boundary
-
-Capstone of the Canonical Renormalization / Final Research Closure campaign. Sits atop the M1–M7
-present-core maximality capstone (`D0.Verification.PresentCoreMaximality.present_core_maximality_classified`,
-imported and re-checked here) and ADDS the Master A renormalization-tower layer:
-
-- the golden cylinder language recovers its Bratteli incidence `M_φ` with Perron `φ`
-  (`perron_eigenvalue_golden`);
-- the refinement scale ratio is forced to `φ` at every level (`scale_ratio_forced`);
-- representative of the maximality layer: every admissible present-core alpha tower is trace-class.
-
-Together with the integrated map (`02_REGISTRY/frontier/research_closure_map.csv`), no-go atlas, new-
-primitives list, and passport index, this is the machine-checked boundary of present-core reach: a
-canonical refinement tower (algebra+trace+scale) exists; the physics-facing extensions are each CERT,
-NO-GO, PASSPORT, or blocked by exactly one named new primitive.
--/
+/-! D0-FINAL-RESEARCH-TO-CLOSURE-MAP-001 uses only the Fibonacci identity,
+the defined scale sequence and a geometric sum for three growth rates.
+The assumptions of a physical scaling argument must still be verified. -/
 
 namespace D0.Verification.FinalResearchClosureBoundary
 
 open D0
 
-/-- **D0-FINAL-RESEARCH-TO-CLOSURE-MAP-001.** The Master A renormalization layer (Bratteli incidence
-`M_φ` Perron-golden + forced scale ratio `φ`) holds together with the maximality layer (every admissible
-present-core alpha tower is trace-class). The full M1–M7 classification is the imported capstone
-`present_core_maximality_classified`. -/
 theorem final_research_closure_boundary :
     (D0.Geometry.FibonacciBratteliRefinement.Mphi ^ 2
         = D0.Geometry.FibonacciBratteliRefinement.Mphi + 1)

@@ -1,0 +1,276 @@
+{
+  "task": "EXP-A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE",
+  "owner": "constitutive",
+  "helpers": [
+    {
+      "id": "D0BinaryContinuation",
+      "question": "Which Lean lemmas and axioms support the binary continuation argument?",
+      "role": "verification",
+      "key": "replay-D0BinaryContinuation",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BINARY_CONTINUATION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0BinaryContinuation.lean"
+    },
+    {
+      "id": "D0FalseReceipt",
+      "question": "Which Lean lemmas and axioms support the false receipt argument?",
+      "role": "verification",
+      "key": "replay-D0FalseReceipt",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FALSE_RECEIPT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0FalseReceipt.lean"
+    },
+    {
+      "id": "D0FirstOpening",
+      "question": "Which Lean lemmas and axioms support the first opening argument?",
+      "role": "verification",
+      "key": "replay-D0FirstOpening",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIRST_OPENING_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0FirstOpening.lean"
+    },
+    {
+      "id": "D0RepeatedAnswer",
+      "question": "Which Lean lemmas and axioms support the repeated answer argument?",
+      "role": "verification",
+      "key": "replay-D0RepeatedAnswer",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_REPEATED_ANSWER_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0RepeatedAnswer.lean"
+    },
+    {
+      "id": "D0ReturnHankel",
+      "question": "Which Lean lemmas and axioms support the return hankel argument?",
+      "role": "verification",
+      "key": "replay-D0ReturnHankel",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RETURN_HANKEL_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0ReturnHankel.lean"
+    },
+    {
+      "id": "D0SchurReceipt",
+      "question": "Which Lean lemmas and axioms support the schur receipt argument?",
+      "role": "verification",
+      "key": "replay-D0SchurReceipt",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_SCHUR_RECEIPT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0SchurReceipt.lean"
+    },
+    {
+      "id": "D0SignedRegister",
+      "question": "Which Lean lemmas and axioms support the signed register argument?",
+      "role": "verification",
+      "key": "replay-D0SignedRegister",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_SIGNED_REGISTER_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0SignedRegister.lean"
+    },
+    {
+      "id": "D0TwoDeadlines",
+      "question": "Which Lean lemmas and axioms support the two deadlines argument?",
+      "role": "verification",
+      "key": "replay-D0TwoDeadlines",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_DEADLINES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0TwoDeadlines.lean"
+    },
+    {
+      "id": "D0UnreadCut",
+      "question": "Which Lean lemmas and axioms support the unread cut argument?",
+      "role": "verification",
+      "key": "replay-D0UnreadCut",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_UNREAD_CUT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/D0UnreadCut.lean"
+    },
+    {
+      "id": "check_binary_continuation",
+      "question": "Does a repeated binary comparison recover paid leakage?",
+      "role": "verification",
+      "key": "replay-check_binary_continuation",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_BINARY_CONTINUATION_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_binary_continuation.py"
+    },
+    {
+      "id": "check_false_receipt",
+      "question": "Does checking the previous answer fix the final cut?",
+      "role": "verification",
+      "key": "replay-check_false_receipt",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FALSE_RECEIPT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_false_receipt.py"
+    },
+    {
+      "id": "check_first_opening",
+      "question": "Which sharp first returns determine the paid aperture?",
+      "role": "verification",
+      "key": "replay-check_first_opening",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_FIRST_OPENING_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_first_opening.py"
+    },
+    {
+      "id": "check_repeated_answer",
+      "question": "Does comparing a new answer to the preceding one fix the clock?",
+      "role": "verification",
+      "key": "replay-check_repeated_answer",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_REPEATED_ANSWER_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_repeated_answer.py"
+    },
+    {
+      "id": "check_return_hankel",
+      "question": "How much of a return is determined by its observed prefixes?",
+      "role": "verification",
+      "key": "replay-check_return_hankel",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_RETURN_HANKEL_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_return_hankel.py"
+    },
+    {
+      "id": "check_schur_receipt",
+      "question": "Do coherent return amplitudes determine the step and cut?",
+      "role": "verification",
+      "key": "replay-check_schur_receipt",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_SCHUR_RECEIPT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_schur_receipt.py"
+    },
+    {
+      "id": "check_signed_register",
+      "question": "Which full cut is selected by a signed record at capacity?",
+      "role": "verification",
+      "key": "replay-check_signed_register",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_SIGNED_REGISTER_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_signed_register.py"
+    },
+    {
+      "id": "check_two_deadlines",
+      "question": "Can two confirmations rule out a false admission?",
+      "role": "verification",
+      "key": "replay-check_two_deadlines",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_TWO_DEADLINES_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_two_deadlines.py"
+    },
+    {
+      "id": "check_unread_cut",
+      "question": "Do two terminal tests determine the unread cut?",
+      "role": "verification",
+      "key": "replay-check_unread_cut",
+      "needs": [
+        "verification_core"
+      ],
+      "depends": [],
+      "paths": [],
+      "cost": 1,
+      "priority": 20,
+      "argument": "02_REGISTRY/research/D0_GR_UNREAD_CUT_RU.md",
+      "check": "02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-17/check_unread_cut.py"
+    }
+  ]
+}

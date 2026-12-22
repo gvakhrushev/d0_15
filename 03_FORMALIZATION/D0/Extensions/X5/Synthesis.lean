@@ -8,42 +8,50 @@ import D0.Extensions.FivePrimitiveSemanticDependence
 import Mathlib.Tactic
 
 /-!
-# D0-X5-SYNTHESIS-001 — joint model + compatibility + dependence (Section 8)
+# D0-X5-SYNTHESIS-001 — checking the five extension records
 
-The five contracts admit a JOINT model `D0X5FullModel` (all five slots populated, compatible) — terminal
-**X-A**. Each contract is well-formed with a complete non-vacuous model and is deletion-minimal. The only real
-construction dependence is `P1 → P2` (the coordinate functor consumes the pressure-energy sector); `G, H, L`
-are mutually independent (cite `FivePrimitiveSemanticDependence`). No joint model forces a physical observation
-without a passport.
+The compatibility flag in this instance is computed from the records.
+It checks dimensions, law names, counts and deletion references. The declared
+P1 to P2 entry is checked in a separate table. Neither check supplies a
+common physical model or proves the necessity of the named laws.
 -/
 
 namespace D0.Extensions.X5.Synthesis
 
 open D0.Extensions.X5
 
-/-- The joint D0-X5 full model: all five contracts present, compatible. -/
-def fullModel : D0X5Extension :=
-  ⟨fun s => match s with
-    | .grading => some Grading.gammaNCContract
-    | .history => some History.histContract
-    | .leptonBranch => some Lepton.branchContract
-    | .phasonPE => some Phason.peContract
-    | .phasonCoord => some Coordinate.coordContract, true⟩
+/-- Bind a contract to the corresponding metadata and proposed deletion. -/
+def slotData : Slot → PrimitiveContract × ModelWitness × DeletionTest
+  | .grading => (Grading.gammaNCContract, Grading.gammaNCModel, Grading.gammaNC_deletion)
+  | .history => (History.histContract, History.histModel, History.hist_deletion)
+  | .leptonBranch => (Lepton.branchContract, Lepton.branchModel, Lepton.branch_deletion)
+  | .phasonPE => (Phason.peContract, Phason.peModel, Phason.pe_deletion)
+  | .phasonCoord => (Coordinate.coordContract, Coordinate.coordModel, Coordinate.coord_deletion)
+
+/-- This is a record check. In particular, the named deletion must refer to
+a listed law. It cannot establish that the surviving models satisfy any law. -/
+def validRecord (c : PrimitiveContract) (m : ModelWitness) (d : DeletionTest) : Bool :=
+  decide (c.wellFormed ∧ c.id ≠ "" ∧ c.laws.Nodup ∧ "" ∉ c.laws ∧
+    m.complete c ∧ d.law ∈ c.laws ∧ d.lawNecessary)
+
+def fullModel : D0X5Extension where
+  contracts s := some (slotData s).1
+  compatible := decide (∀ s : Slot,
+    validRecord (slotData s).1 (slotData s).2.1 (slotData s).2.2 = true)
 
 /-- All five slots are populated. -/
 theorem full_model_all_present : ∀ s, (fullModel.contracts s).isSome := by
-  intro s; cases s <;> rfl
+  intro s; rfl
 
-/-- **Terminal X-A.** All five contracts are well-formed and the joint model is compatible. -/
+/-- Each contract and its attached records pass the structural checks. -/
 theorem x5_compatible_joint_model :
     Grading.gammaNCContract.wellFormed ∧ History.histContract.wellFormed ∧
       Lepton.branchContract.wellFormed ∧ Phason.peContract.wellFormed ∧
       Coordinate.coordContract.wellFormed ∧ fullModel.compatible = true :=
   ⟨Grading.gammaNC_wellFormed, History.hist_wellFormed, Lepton.branch_wellFormed,
-    Phason.pe_wellFormed, Coordinate.coord_wellFormed, rfl⟩
+    Phason.pe_wellFormed, Coordinate.coord_wellFormed, by decide⟩
 
-/-- **Semantic dependence.** Exactly one real construction edge `P1 → P2`; `G,H,L` independent (cite the
-proof-edge graph). -/
+/-- The registered relation has one edge, from P1 to P2. -/
 theorem x5_dependence :
     D0.Extensions.FivePrimitiveSemanticDependence.edgeCount = 1 ∧
       D0.Extensions.FivePrimitiveSemanticDependence.dep 3 4 = true ∧
@@ -52,7 +60,7 @@ theorem x5_dependence :
     D0.Extensions.FivePrimitiveSemanticDependence.p1_p2_asymmetric.1,
     D0.Extensions.FivePrimitiveSemanticDependence.p1_p2_asymmetric.2⟩
 
-/-- All five contracts are deletion-minimal (each consumed law has a ≥2-model deletion test). -/
+/-- One proposed deletion per slot has a recorded count of at least two. -/
 theorem x5_all_deletion_minimal :
     Grading.gammaNC_deletion.lawNecessary ∧ History.hist_deletion.lawNecessary ∧
       Lepton.branch_deletion.lawNecessary ∧ Phason.pe_deletion.lawNecessary ∧

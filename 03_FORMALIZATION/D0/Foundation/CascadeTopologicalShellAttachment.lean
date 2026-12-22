@@ -2,26 +2,12 @@ import D0.Foundation.CascadeFloorDefectClosure
 import D0.Foundation.CascadeFloorShellClosure
 
 /-!
-# Topological closure forces a shell: the finite 2-cell attachment theorem
+# D0-CASCADE-TOPOLOGICAL-SHELL-ATTACHMENT-001 — filling a specified cycle
 
-The previous shell floor closed the radius set under a reflection. Its registered residual was the
-topological/2-cell reading of
-
-`closed circulation datum → shell`.
-
-This module supplies that reading as a finite cellular-chain theorem.
-
-The output of the defect floor is a **closed defect class** (`ConjClasses`): element-level
-circulation changes under a basepoint move, while its conjugacy class is invariant. A closed
-circulation is represented by the nonzero 1-cycle assigning coefficient `1` to the three boundary
-edges. Without 2-cells, every cellular boundary is zero, so this cycle cannot be filled. Attaching
-one shell 2-cell along that cycle makes it a boundary. Moreover any finite attachment filling the
-cycle must have a nonempty 2-cell carrier, while the shell carrier has cardinality one: the
-attachment is minimal.
-
-This is not a reflection proxy and not prose adjacency. The same closed-defect datum produced by
-the previous floor is carried as the label of the cycle filled by the shell cell. The radial shell
-module remains the geometric realisation of that one topological cell.
+A nonzero three-edge chain cannot be the boundary of an empty family
+of cells. Attaching one cell along that chain makes a filling possible.
+The correspondence between a conjugacy class and that cycle uses the
+specified labelling rule. See also `ConcreteRepairForcingCanonicity`.
 -/
 
 namespace D0.Foundation.CascadeTopologicalShellAttachment

@@ -1,39 +1,11 @@
 import Mathlib.Tactic
 
 /-!
-# D0-CASCADE-FLOOR-COMPARISON-001 — a trace without comparison is not a trace (cascade floor 2→3)
+# D0-CASCADE-FLOOR-COMPARISON-001 — a nonconstant acceptance test
 
-Third formalized floor of `D0-CASCADE-INSUFFICIENCY-CHAIN-001` (BOOK_01 §01.6.1c), owning the step
-the cascade opens with: *distinguish ⇒ leave a trace ⇒ **a trace without comparison is not a
-trace** ⇒ comparison needs memory.* It is the same requirement BOOK_01 §01.3 states as the
-**no-monopoly dyad**: a record cannot be only a direct assertion; it must contain a direct branch
-and a return branch that checks it.
-
-```
-Floor        a single registration: one reading, nothing to check it against
-Obligation   VERIFIABILITY — some possible record must be rejectable
-insufficient a monopoly acceptor accepts everything, so nothing is rejectable
-control      the dyadic acceptor (direct vs return) rejects a disagreeing pair
-minimal      one return reading suffices
-```
-
-**Why the failure is not a modelling artefact.** The insufficiency is proved for *every* acceptance
-predicate on a single reading that cannot consult a second one: such a predicate is a function of
-nothing but the value it is asked to certify, and to reject any value it would need a criterion —
-a table of admissible values — which is exactly the external catalogue M1 forbids. So the honest
-formal content is: **a monopoly acceptor is constant.** That is stated and proved here, and the
-constant-accept and constant-reject cases are separated: constant-reject records nothing at all
-(no value is ever admitted), constant-accept discriminates nothing. Neither is a trace.
-
-**Why the control is the point.** An obligation nothing satisfies forces nothing. The dyadic
-acceptor `fun (a, b) => a = b` is exhibited: it accepts agreeing pairs and rejects disagreeing ones,
-so verifiability is a real requirement that the single reading fails and the dyad meets, with
-exactly one extra reading.
-
-Honest scope: this owns the information-theoretic content — that verification needs a second,
-independent reading. Identifying the second reading with the *return branch* of the detector, and
-the memory it requires with `π₁`, is the reading, owned by BOOK_01 §01.3 and the next floor
-(`D0-CASCADE-FLOOR-ONE-LOOP-001`).
+`Verifies` requires one acceptance and one refusal. A constant rule fails
+and equality of two natural numbers succeeds. This criterion alone gives
+neither reliability nor a unique implementation by two readers.
 -/
 
 namespace D0.Foundation

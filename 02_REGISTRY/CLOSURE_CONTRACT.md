@@ -1,144 +1,149 @@
-# D0 Claim Closure Contract
+# How to read and close a D0 claim
 
-`BRIDGE` is not a positive closure status. A proved mathematical bridge is a
-theorem in its declared scope; the status denotes a still-unproved or external
-connection required by a stronger claim.
+**Start with the exact statement.** A row can contain a proved lemma, a
+conditional application and a still open physical question. Use only the part
+whose hypotheses hold in your application.
 
-## Conceptual Terminal Classes
+```sh
+python3 -B tools/research_find.py --claim D0-M1-UNIVERSALITY-001
+python3 -B tools/research_find.py --claim '§07.31a' --limit 20
+python3 -B tools/research_find.py --claim ASSUMP-HURWITZ-GOLDEN
+python3 -B tools/research_find.py --claim D0-JONES-SLOT-SELECTOR-001
+python3 -B tools/research_find.py --claim 'hodge' --limit 5
+python3 -B tools/research_find.py --graph D0-SCENE-001 --to D0-Q8-DEDEKIND-MINIMALITY-001
+```
 
-A D0 question or proof-target is terminally classified when it belongs to one of four conceptual terminal classes:
+## Find the evidence
 
-1. **CORE** — internally derived within declared D0 scope without hidden external or bridge inputs. A Lean theorem or finite certificate is an ownership mechanism, but does not by itself make a claim CORE if it depends on unproved external hypotheses or undeclared bridges.
-2. **NO-GO** — internally proved not derivable from the frozen core (boundary theorem).
-3. **BRIDGE / PASSPORT** — the exact external mathematical or physical input is named, typed, and isolated with an explicit owner and failure scenario. A terminal BRIDGE or PASSPORT is a classified boundary, not a positive internal or core closure.
-4. **EMPIRICAL TEST** — the internal observable is frozen and only comparison with experimental/observational data remains.
+| Question | Source | How to use it |
+|---|---|---|
+| What is asserted? | [Claims](claims.csv) | Read `section`, both status columns and `notes` together. Use the exact theorem statement or test domain to resolve scope. |
+| Which assumptions travel with it? | [Assumptions](assumptions.csv) · [review](assumption_review.csv) | Compare the IDs declared by the claim with the rows naming it from the other direction. Tags are suggestions for review. Inspect hypotheses even if both lists are empty. |
+| Do two arguments share a premise? | [Route review](forcing_routes.json) | The individual claim view lists linked arguments and counterexamples. Compare the conclusions, then withdraw the shared input. A new selection rule needs justification of its own. |
+| Does a step use a particular input? | [Conceptual links](presupposition_edges.json) | `--graph` traces recorded uses, including conditional ones. It lists comparisons separately. For example the scene counts survive a change of multiplication. Follow the historical line reference to review the original rationale. |
+| Where should I start reading? | [Book sections and ID mentions](book_claim_coverage.csv) · [older labels](aliases.csv) | Follow the explicit section and line to the relevant argument. The ID may occur elsewhere or only in the registry. An old label acquires a target only through an explicit mapping. |
+| What can be checked? | [Lean locations](LEAN_REFERENCE_AUDIT.md) · [support modules](formal_support.csv) · [certificate inventory](CERTIFICATE_INVENTORY.md) | Check the quantified statement, exact inputs, execution mode and controls. Code under `04_CERTIFICATES` may also implement a negative example or an open test. |
+| Has the result been applied? | [Research ledger](RESEARCH_LEDGER.md) · [GR assembly](gr_assembly/VIEW.md) | Historical dispositions and conceptual links locate prior work. Positive GR use requires an accepted application on the specified carrier or a proved transport. |
+| Who is doing the work? | [Manifest](../00_WORK/manifest.json) · [open PRs](https://github.com/gvakhrushev/d0_15/pulls) | Some live drafts still have planning rows on main. Files in `frontier/` are topic records. |
 
-These conceptual terminal classes are NOT values of claims.csv.release_status. CP1 leaves the existing registry status vocabulary unchanged; status normalization is a later control-plane task.
+Earlier arguments and corrections remain in [the registry before the book
+review](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/claims.csv).
+Follow a claim by its ID. A line in an earlier snapshot can refer to a
+different statement today.
+
+The [former certificate directory](https://github.com/gvakhrushev/d0_15/tree/8a2e9d97b2d5300210047c01ca745796a03329ad/05_CERTS)
+preserves the four superseded CVFT F4 and F7 programs, the alpha residue
+split and the five-primitive lepton test. Use the replacements named in
+`python_cert`. In particular, the old feedback check confused eigenvalues
+with singular values. The [earlier assumption list](https://github.com/gvakhrushev/d0_15/tree/8a2e9d97b2d5300210047c01ca745796a03329ad/04_VERIFICATION)
+(`EXTERNAL_ASSUMPTION_REGISTRY.csv`, rows 25–27)
+also discusses general real quantum composition, the absence of extra
+fermions and lepton matching. These remain restrictions on the proposed
+interpretations. The current [Lean assumption list](assumptions.csv) has
+a narrower scope.
+
+## Updating the registry
+
+Edit the claim, assumption, book or manually maintained alias target.
+For each claim choose one numbered heading in `section`, for example
+`§07.31a`. Write the books in `book` as `BOOK_07` or `BOOK_03/07`.
+Order in a list carries no priority. The section selects the starting
+point for reading, even if the proof is entirely in code. Metrology and
+Lean metadata keep their labels and have no primary book.
+Use `--claim '§07.31a'` for just that section. Use `--claim ID` to see the
+scope, actual ID occurrences and source locations together.
+
+Run `python3 -B tools/validate_repo.py --refresh` from the repository root and
+review the diff. It updates the combined book index, assumption
+review, alias line references, Lean import list, Lean claim map, work status
+and the managed section of the root README. Without `--refresh` the same
+command checks for drift without writing. The [GR assembly](gr_assembly/README.md)
+has a separate acceptance procedure.
+
+## Status and scope
+
+`lean_status` records the kind of evidence or outstanding formal work.
+`LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS` carries explicit premises. A
+`PYTHON_CERTIFIED` row can concern a finite model, a comparison or a
+procedural check. A named Lean file can also contain a definition relevant to
+an open target. The independent `release_status` column describes scope.
+
+| Release value | What can be used |
+|---|---|
+| `CORE-FORMALIZED` | The internal result with its exact quantified hypotheses. |
+| `CERT-CLOSED` | The certified calculation on its specified domain. An infinite family requires a proof covering the family. |
+| `NO-GO`, `NO_GO_PROVED` | The named obstruction in the tested class. Preserve the allowed alternatives and every fixed input. |
+| `BRIDGE-ASSUMPTIONS-EXPLICIT`, `CORE_BRIDGE_SPLIT`, `BRIDGE-CALIBRATION` | Carry the unproved connection or calibration explicitly. Separate any unconditional part. |
+| `EMPIRICAL-PASSPORT`, `PASSPORT-CLOSED` | Check which data, selection, error model, decision criterion and replay are actually available. A recorded protocol can report a failed comparison. |
+| `EXTERNAL-BACKGROUND`, `FORMALISM` | External context or definitions. |
+| `PROOF-TARGET`, `OPEN` | The stronger conclusion still needs the stated input, even when a supporting lemma is proved. |
+| `DEPRECATED` | Follow the correction or successor named in the row. |
+
+The [status model](../tools/d0_status_model.py) preserves these distinctions.
+[Book 05](../01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) explains the evidence standard. A score, a successful build
+or a count of closed rows cannot establish a new implication. Report skipped
+checks, missing data, open targets and execution failures separately.
+
+## Global stop rule
+
+Classify each essential choice as an internal result, a scoped obstruction,
+an explicit external interface or an empirical test. The classification
+target is zero unclassified essential choices. A positive conclusion still
+requires every one of its hypotheses. A named missing interface remains open.
+
+Before repeating work, identify a changed input or the specific application
+that an existing result cannot yet supply. Check whether distinct actions
+give different physical equations after constraints and gauge reduction.
+A proved equivalence of complete responses may suffice. A bound needs a
+separate proof of attainment when the conclusion concerns the actual process.
 
 ## Foundation, interpretation and theorem transfer
 
-The [architectural objective](research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#architectural-objective)
-uses the owned necessary verification kernel as the foundation for faithful
-interpretations of existing theories. Reuse its proofs with their exact
-hypotheses; an interpretation programme does not require re-proving the kernel
-or the target theory's internal mathematics.
-
-A proved interpretation, factorization or structure-preserving transport is a
-positive mathematical result. A generic theorem transferring `H_T => P_T`
-through a faithful interpretation can be complete while an intended physical
-application remains open. That application must establish the interpreted
-hypotheses on the actual D0 objects. Naming an external theorem, matching a
-tuple or encoding its equations does not establish them. An unproved connection
-assumption remains explicit; it cannot be hidden as physical admission or as
-the desired equation in the definition of the target regime.
-
-Necessary operational structure, faithful theory realization and unique
-physical dynamics are different conclusions. A faithful bridge need not select
-one microscopic action if the relevant physical equivalence is proved. This
-does not remove the complete native source, joint dynamics or refinement
-requirements of the existing positive GR contract.
-
-The assembly's `D0-FOUNDATION` and generic `THEORY-TRANSFER` goals are separate
-from `GR`. Its `gr_architectural_closure` must compose `verification_core`,
-`theory_transfer`, `gr_operational_realization` and the unchanged `positive_gr`
-on the same family, complete action, source, variations, preparation/history,
-clock/readout, normalization and refinement, or through a proved transport
-preserving those structures. A generic transfer theorem does not depend on GR;
-its GR application still requires the declared soundness and recovery theorem.
-These are scoped proof obligations, not new claim-status values.
+[Verification and transfer](research/D0_RESEARCH_MAP_RU.md#от-m1-к-действию)
+are separate accepted steps. For an interpretation, exhibit the state map,
+programs implementing operations, future tests and the map of outcomes.
+Then prove the interpreted hypotheses on the actual objects. Encoding the
+target equation as an admission condition would assume the conclusion.
 
 ## Native minimality and continuation
 
-The [central programme](research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution)
-treats prospective minimality as a physical derivation target within existing
-`constitutive`/`native_sector` obligations. A theorem conditional on
-`ProspectiveExecution.optimal` owns its consequences; physical selection is
-closed only by deriving the needed native condition or a precise alternative
-continuation law from the same admitted D0 process and complete price.
+Compare executable alternatives with the same complete initial state, task
+and constraints. Fix duration only when the task does. Replacing a retained
+history must preserve its required readable distinctions. Account separately
+for redundant representation, generated history and a new independent input.
+Description length, memory size, executed steps and physical cost can differ.
 
-The application must identify native requirements, actual Cost and Info,
-preparation/work/history/clock terms, admissible variations and physical
-consumer. Nontrivial continuation needs a derived required distinction or a
-complete objective for which idle is not optimal. Conditional fixed-current
-minimization, detector-output entropy,
-gate-count optimality, a lower action bound and Book weights each retain their
-own scope. They cannot silently replace the full law or its source. A structural
-certificate needs a native attainment argument; a minimum of a weight functional
-does not by itself prove strict minimization of every executed history.
+In [ProspectiveExecution](../03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157),
+optimality is assumed. To derive a law, establish why nontrivial continuation
+is required or favoured and why the actual process pays the full proposed
+price. Separate a weighted law, its limit, stationarity and strict minimization.
 
-Prospective alternatives need equal full initial conditions and task constraints,
-not equal future clocks unless the task fixes duration. A retained-process
-replacement preserves the distinctions required by its readout. Additional
-record symbols require provenance, not automatically new independent input.
-Physical equivalence or controlled source remainders may establish a bridge
-without uniqueness of the microscopic formula, when that equivalence is proved.
-These distinctions neither add a new status nor weaken positive GR or the
-original raw terminal; injecting an external selector is not native derivation.
+For [GR](research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений),
+compose `verification_core`, `theory_transfer`, `gr_operational_realization`
+and `positive_gr` on one physical family. Preserve preparation, record,
+clock, complete sources, independent variations, boundaries, gain, norm
+and both directions of refinement. The raw-response problem has a separate
+contract. `GR_closed=false` while the physical inputs remain open.
 
-## Global Stop Rule
+## Feedback operators
 
-Research on a lane stops when its load-bearing ambiguity is terminally classified.
+In [Book 03](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action), $P_N$ is a projector,
+$F_N=P_NU_N^\dagger Q_NU_NP_N$ measures transfer into the complement and
+$R_N=D_N^\dagger D_N$ is a positive readout. A nonzero complement need not
+be reached. Use the resolvent on its actual domain and the trace expansion
+of $-\log\det(I-zF_N)$ on its convergence domain. A positive $F_N$ alone
+does not supply complex mass or width poles. Feedback pressure is
+$P_{\rm fb}=\beta^{-1}d_V\log Z_N$ in the stated convention.
 
-The global closure target is:
+Freeze the observable, roots, windows and calibration before an empirical
+comparison. Declare fitted quantities including $H_0,\Omega_m,r_d$. A
+changed kernel or a fit after looking at SPARC or DESI requires a separately
+identified test. Preserve negative results and the original inputs.
 
-> **zero unclassified load-bearing internal ambiguities, with every remaining interface explicitly CORE, NO-GO, BRIDGE/PASSPORT, or EMPIRICAL.**
+## Interface stability and verification
 
-Progress is measured by the reduction of independent unclassified blocking choices, not by raw theorem counts or issue counts.
-
-For a positive target, classification of a missing connection does not discharge
-that connection. Stop repeating a scoped construction once its result is owned;
-reuse it, prove its missing parent application, or record the changed input and
-route that justify a genuinely different question. Splitting one interface into
-more lemmas does not by itself reduce the outstanding ambiguity.
-
-## Forbidden
-
-- `BRIDGE-CLOSED` without proved hypotheses.
-- `CONDITIONAL-CLOSED` as a status upgrade.
-- `external theorem applies` without proof that all external hypotheses hold for
-  the D0 object.
-- `sample cert passed` as proof of an infinite family.
-- `negative controls passed` without a stated failure theorem or finite scope.
-
-## Rule
-
-A claim is closed only if it is a theorem, a complete finite cert, an external
-theorem with all D0 hypotheses proved, an empirical passport within its declared
-data scope, or a no-go/boundary theorem.
-
-Any remaining unproved connection required by the claimed conclusion is a proof
-obligation. A conditional transfer theorem and its physical application retain
-their different scopes; the first cannot silently close the second.
-
-## Existing Sector Guardrail: CVFT Operator Hardening (Outside Global DoD)
-
-The following constraints represent an existing sector-specific guardrail for closed-vacuum feedback closure, outside the general Definition of Done. Relocation to a specialized domain document is deferred to a future control task.
-
-Closed-vacuum feedback closure may use `F_N=P_NU_N^\dagger Q_NU_NP_N` only as
-feedback-return and `R_N=D_N^\dagger D_N` only as positive response/readout.
-Feedback pressure is `P_fb=beta^{-1}d_V log Z_N`; `P_N` is never pressure.
-
-Allowed feedback claims require the positive identities, the correct resolvent
-domain and the logarithmic determinant trace expansion. Forbidden shortcuts are:
-`Q_N\ne0 -> F_N\ne0`, determinant trace without `-\log det`, complex
-mass/width poles from bare positive `F_N`, root/window/H0/Omega_m/rd refits,
-arbitrary-kernel SPARC/DESI repair and empirical promotion without a pinned
-passport.
-
-## Interface Stability and Verification
-
-Previously proved theorems must be imported through stable interface modules whenever possible. Editing a low-level core module invalidates the downstream derivation and is permitted only when the primitive itself changes.
-
-Closure is monotonic only at the interface boundary: once a theorem is frozen, downstream active modules depend on its statement, not on rewriting its proof body.
-
-CP1 does not yet provide a machine-enforced claim impact graph; downstream invalidation requires explicit CONTROL review. Machine impact propagation belongs to future CP3.
-
-The [gravity assembly](gr_assembly/README.md) now checks the declared composition
-contracts for the current GR route, with a generated overview, exact evidence
-pins and scoped independent result applications. It keeps foundation/theory
-transfer, global classification, positive native GR and the original raw terminal
-separate. It is not the global claim impact graph: claims and their release
-vocabulary remain authoritative
-here. Its `impact` query reuses the research-certificate dependency selector and
-identifies applications for compatibility review; it never rewrites scientific
-evidence or turns a selected check into an executed replay.
+Use stable imports and the [validation budget](../00_WORK/README.md#validation-budget).
+When an input changes, check its consumers. The assembly's `impact` query
+selects candidates for review. It neither runs the checks nor tracks every
+dependency in the repository. Follow the [working contract](../AGENTS.md)
+for proof changes, independent acceptance and publication.

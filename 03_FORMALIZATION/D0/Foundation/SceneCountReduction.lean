@@ -3,24 +3,12 @@ import D0.Tower.NoExtension
 import Mathlib.Tactic
 
 /-!
-# D0-SCENE-COUNT-REDUCTION-001 — exact boundary for the three-zone claim
+# D0-SCENE-COUNT-REDUCTION-001 — two maps bound the zone count
 
-The corpus wants the number of scene zones to be an output. The two existing owner modules do not
-yet state that output:
-
-* `CascadeChain.chain_length_lower_bound` proves that two carried cascade obligations cannot be
-  merged. It does not assign a number of zones to an arbitrary scene candidate.
-* `Tower.no_extension_theorem` proves the quadratic reduction and copy-symmetry facts used by the
-  no-extension argument. It does not quantify over scene candidates or state that a fourth zone is
-  inadmissible.
-
-This module makes that seam typed. A candidate has a variable `zoneCount`; the two interpretation
-records below are exactly the missing maps from the proved owner facts to a lower and an upper bound
-on that count. Once both maps exist, `zoneCount = 3` is mechanical. The negative controls show that
-neither map can be dropped.
-
-This is a **reduction theorem**, not closure of `D0-CASCADE-INSUFFICIENCY-CHAIN-001`: current Lean
-constructs neither interpretation record from M1/M1+.
+Apply the supplied interpretations to the two available propositions.
+The resulting injections give opposite cardinal inequalities. See
+`M1CascadeSceneNoGo` for variable-size models and the representation
+required to identify a scene with a repair quotient.
 -/
 
 namespace D0.Foundation.SceneCountReduction

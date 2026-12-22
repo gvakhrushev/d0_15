@@ -14,13 +14,21 @@ Scientific acceptance and live execution are separate. Historical research does 
 
 For the short working composition and next scientific questions, use [SYNTHESIS.md](SYNTHESIS.md) or `python3 tools/gr_assembly.py puzzle`.
 
+## Proposals awaiting independent review
+
+- `constitutive` · [two-verdicts-to-constitutive](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения) · `python3 tools/gr_assembly.py why constitutive`
+  - Обосновать на одной записи права ранней проверки и доставку до обратного хода. При A=B и изменении бита после l шагов списки не совпадают. Проверить действительный стык и ненулевое усиление по числу соседних совместных проверок.
+  - Установить абсолютную оплату завершённой ветви A на тех же часах до применения тождества §02.0, предполагающего изометрию. Проверить (Ск28–31) на всей выдаче с отказами и задержками.
+
+## Obligations
+
 | Obligation | Group | Missing logical inputs | Accepted application |
 |---|---|---|---|
-| verification_core | foundation | none; conclusion still needs accepted evidence | lean-verification-core-to-foundation |
-| theory_transfer | foundation | none; conclusion still needs accepted evidence | lean-operational-transfer-to-theory-transfer |
-| constitutive | native | none; conclusion still needs accepted evidence | none |
+| verification_core | foundation | none | lean-verification-core-to-foundation |
+| theory_transfer | foundation | none | lean-operational-transfer-to-theory-transfer |
+| constitutive | native | none | none |
 | native_sector | native | constitutive | none |
-| probe_law | geometry | none; conclusion still needs accepted evidence | endpoint-probe-to-geometric-law |
+| probe_law | geometry | none | endpoint-probe-to-geometric-law |
 | contrast_refinement_transfer | native | native_sector | none |
 | matter_source_ward | native | native_sector, constitutive | none |
 | on_shell_stationarity | native | contrast_refinement_transfer, matter_source_ward | none |
@@ -32,17 +40,17 @@ For the short working composition and next scientific questions, use [SYNTHESIS.
 | positive_gr | composition | soundness, recovery, matter_source_ward, physical_constraints | none |
 | gr_operational_realization | composition | native_sector, physical_constraints, matter_source_ward, contrast_refinement_transfer | none |
 | gr_architectural_closure | composition | gr_operational_realization, positive_gr | none |
-| raw_response_terminal | original | none; conclusion still needs accepted evidence | none |
-| full_affine_stationarity | support | none; conclusion still needs accepted evidence | none |
-| resonance_divisor | support | none; conclusion still needs accepted evidence | none |
-| primitive_jet_composition | support | none; conclusion still needs accepted evidence | lean-primitive-jet-composition-to-word-slot |
-| mv_tangent_span | support | none; conclusion still needs accepted evidence | lean-memory-tangent-span-to-mv-slot |
-| global_classification | separate | none; conclusion still needs accepted evidence | none |
+| raw_response_terminal | original | none | none |
+| full_affine_stationarity | support | none | none |
+| resonance_divisor | support | none | none |
+| primitive_jet_composition | support | none | lean-primitive-jet-composition-to-word-slot |
+| mv_tangent_span | support | none | lean-memory-tangent-span-to-mv-slot |
+| global_classification | separate | none | none |
 
 ## Declared dependency DAG
 
-Incoming inputs of a method are AND; different methods are alternatives.
-The diagram is a proof plan, not evidence that any transition is closed.
+Each method needs all of its inputs. Alternative methods can satisfy the same obligation.
+The diagram shows dependencies. The table lists accepted applications.
 
 ```mermaid
 flowchart TD
@@ -109,7 +117,7 @@ flowchart TD
     o21 --> g4
 ```
 
-Historical catalogue: 44 preserved IDs; 38 indexed scoped negative results including typed input.
+The historical catalogue preserves 44 IDs. The combined index contains 37 scoped negative results.
 Use `search` for their exact scope and owners. No historical result is accepted automatically.
 
 ## Agent entry

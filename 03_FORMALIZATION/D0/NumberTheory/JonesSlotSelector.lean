@@ -3,44 +3,14 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.NumberTheory.Real.Irrational
 
 /-!
-# D0-JONES-SLOT-SELECTOR-001 — an internal selector for the `n = 5` Jones slot
+# D0-JONES-SLOT-SELECTOR-001 — the least irrational slot
 
-## The defect this repairs
-
-BOOK_01 §01.21.3 lists the Jones subfactor index as one of four *independent* channels forcing `φ`.
-The external half is genuinely independent: Jones (*Invent. Math.* **72** (1983) 1–25) proves that
-the index `[M:N]` of a type-II₁ subfactor lies, below `4`, in the discrete series
-`{4cos²(π/n) : n = 3, 4, 5, …}` — a quantization owing nothing to D0.
-
-The internal half was not independent. The section selects the slot as "the **first irrational**
-member" and then identifies the quantum dimension via the fusion relation `x² = x + 1` — the
-detector route's own equation. So the channel imported what it was supposed to corroborate.
-
-## The repair
-
-Select the slot by two conditions, neither of which mentions `x² − x − 1`:
-
-1. **Finite depth ⇒ index `< 4`** — the discrete series, i.e. some `n ≥ 3`. (Internal: D0 carriers
-   are finite.)
-2. **M1 rational-capture ⇒ the index is irrational.** This is the corpus's already-owned clause,
-   used verbatim for rotation numbers at §01.21.1: *a rational value is captured at some finite
-   stage, becoming indistinguishable from a periodic catalogue entry, hence `⊥M1`.* Applying the
-   same owned clause to the index is a reuse, not a new assumption.
-
-Then the slot is fixed by arithmetic: `4cos²(π/n) = 2 + 2cos(2π/n)` is rational exactly at
-`n ∈ {3, 4, 6}` (values `1, 2, 3`) — by Niven's theorem the only rational values of `cos(rπ)` for
-rational `r` are `0, ±1/2, ±1` — so the **least** `n ≥ 3` with an irrational slot is `n = 5`, whose
-value is `(3+√5)/2 = φ²`.
-
-**The point: `φ` is the OUTPUT.** The route reaches `φ² = (3+√5)/2` from an external quantization
-plus an owned M1 clause plus arithmetic; the golden quadratic is then a *consequence* of the value,
-not an input to the argument. That makes this a second route genuinely independent of
-`p + p² = 1`, as the antifragility claim requires.
-
-Honest scope: Jones's quantization theorem and Niven's rationality classification are cited external
-owners (`ASSUMP-JONES-INDEX`, `ASSUMP-NIVEN`), not re-proved. What is machine-checked here is the
-slot arithmetic — the rational values at `n = 3, 4, 6`, the value at `n = 5`, and that `n = 5` is
-separated from all three rational neighbours.
+Within the series `4 cos²(π/n)`, n ≥ 3, the smallest n with an irrational
+value is 5. Evaluating just 3, 4 and 5 proves minimality. There is no need
+to classify later rational values. To apply this observation to a system,
+exhibit the subfactor, bound its index below four, apply the external Jones
+theorem and justify *both* irrationality and least n. Finiteness of the
+carrier and the verification protocol do not supply those hypotheses.
 -/
 
 namespace D0.NumberTheory
@@ -97,16 +67,13 @@ theorem sqrt_five_bounds : 2 < Real.sqrt 5 ∧ Real.sqrt 5 < 3 := by
     rw [this]
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
 
-/-- **Separation.** The `n = 5` slot differs from all three rational slots, so the M1
-irrationality condition genuinely discriminates it and does not merely re-describe one of them. -/
+/-- Separation from the three displayed integer slots. -/
 theorem jonesSlot_five_ne_rational_slots :
     jonesSlot 5 ≠ jonesSlot 3 ∧ jonesSlot 5 ≠ jonesSlot 4 ∧ jonesSlot 5 ≠ jonesSlot 6 := by
   obtain ⟨hlo, hhi⟩ := sqrt_five_bounds
   rw [jonesSlot_five, jonesSlot_three, jonesSlot_four, jonesSlot_six]
   refine ⟨?_, ?_, ?_⟩ <;> intro h <;> nlinarith [hlo, hhi]
 
-/-- The `n = 5` slot is irrational — the M1 rational-capture clause therefore admits it while
-rejecting `n = 3, 4, 6`. -/
 theorem jonesSlot_five_irrational : Irrational (jonesSlot 5) := by
   have h5 : Irrational (Real.sqrt 5) := by
     simpa using (by norm_num : Nat.Prime 5).irrational_sqrt
@@ -114,10 +81,17 @@ theorem jonesSlot_five_irrational : Irrational (jonesSlot 5) := by
   rintro ⟨q, hq⟩
   exact h5 ⟨2 * q - 3, by push_cast; linarith [hq]⟩
 
-/-- **D0-JONES-SLOT-SELECTOR-001.** Below `4` the Jones series is `{4cos²(π/n)}`; the slots at
-`n = 3, 4, 6` are the rationals `1, 2, 3`; the slot at `n = 5` is `(3+√5)/2 = φ²`, is irrational,
-and is separated from every rational slot. So "finite depth + M1 rational-capture" selects `n = 5`
-without any appeal to `x² − x − 1`, and `φ` emerges as the value rather than as an assumption. -/
+theorem jonesSlot_least_irrational :
+    IsLeast {n : ℕ | 3 ≤ n ∧ Irrational (jonesSlot n)} 5 := by
+  refine ⟨⟨by decide, jonesSlot_five_irrational⟩, ?_⟩
+  intro n hn
+  obtain ⟨h3, hirr⟩ := hn
+  by_contra h
+  rcases (show n = 3 ∨ n = 4 by omega) with rfl | rfl
+  · exact hirr ⟨1, by norm_num [jonesSlot_three]⟩
+  · exact hirr ⟨2, by norm_num [jonesSlot_four]⟩
+
+/-- Four exact values and the irrationality at n = 5. -/
 theorem jones_slot_selector :
     jonesSlot 3 = 1 ∧ jonesSlot 4 = 2 ∧ jonesSlot 6 = 3 ∧
     jonesSlot 5 = ((1 + Real.sqrt 5) / 2) ^ 2 ∧

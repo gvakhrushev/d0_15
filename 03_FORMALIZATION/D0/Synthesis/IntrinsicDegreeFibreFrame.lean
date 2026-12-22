@@ -1,4 +1,4 @@
-import Mathlib.Tactic
+import D0.Spectral.JointCommutant
 import D0.Synthesis.SceneNormalizedQuotientDescent
 import D0.Representation.TypedRepresentationFunctor
 import D0.Representation.TypedRepresentationFunctorNoGo
@@ -6,34 +6,12 @@ import D0.UnifiedFiniteCore.Q8Terminal
 import D0.Integration.V15.RawZone
 
 /-!
-# Intrinsic degree-fibre generation frame
+# What the degree frame determines
 
-This module removes the remaining *provenance* gap behind the formerly displayed
-`diag(24,22,20)` generation operator.
-
-Starting from the literal `33 × 33` scene degree operator, restrict after lifting the
-three intrinsic degree fibres.  The resulting operator is proved to be exactly both
-the already-owned quotient degree matrix and
-`TypedRepresentationFunctor.degreeOp`.  Its three coordinate lines are then recovered
-without choosing eigenvectors: they are the three Lagrange spectral projectors,
-polynomials in that induced graph operator.
-
-The conclusion has two deliberately explicit boundaries.
-
-* The `Q₈` terminal owner really proves ranks `(1,4,3)`, and those ranks agree with the
-  downstream rank tags in the declared order.  But the current corpus contains no map
-  from the 33 scene vertices (or their degree fibres) to the `Q₈` regular carrier.
-  Therefore the cross-carrier pairing remains a typed correspondence, not a theorem
-  of the graph alone.  We exhibit two different rank decorations related by a
-  permutation of the same intrinsic frame.
-* Both residual grading signatures commute with the intrinsic degree operator and all
-  three fibre projectors.  Hence graph reconstruction does not remove the existing
-  `(p,q)` / KO-signature bit.
-
-Thus the graph canonically fixes the *unordered* degree-fibre frame (and the distinct
-degree values intrinsically label its three summands).  The displayed descending order
-`24,22,20` is a coordinate convention, physical generation names are not derived, and
-the residual signature no-go survives unchanged.
+The three degrees recover three intrinsic lines. Commutation with degree
+alone allows three diagonal parameters. Adding the adjacency condition
+leaves only scalar matrices on these lines. The paired Q₈ rank labels
+and either grading signature still need a physical identification.
 -/
 
 namespace D0.Synthesis.IntrinsicDegreeFibreFrame
@@ -74,7 +52,7 @@ theorem intrinsicDegreeOp_eq_typedDegreeOp :
     intrinsicDegreeOp =
       D0.Representation.TypedRepresentationFunctor.degreeOp := by
   rw [intrinsicDegreeOp_eq_DWq]
-  native_decide
+  decide +kernel
 
 /-- Any operator commuting with the graph-induced degree operator is diagonal in the
 intrinsic degree-fibre frame. -/
@@ -85,6 +63,33 @@ theorem intrinsic_degree_commutant_diagonal
   rw [intrinsicDegreeOp_eq_typedDegreeOp] at h
   exact
     D0.Representation.TypedRepresentationFunctor.degree_commutant_diagonal X h
+
+/-- Requiring both compatibilities leaves a scalar visible operator.
+Distinct eigenvalues in the polynomial family require relaxing the
+degree-commutation condition. -/
+theorem degree_and_adjacency_force_scalar (X : Matrix Fibre3 Fibre3 ℚ)
+    (hd : X * intrinsicDegreeOp = intrinsicDegreeOp * X)
+    (hq : X * D0.Spectral.JointCommutant.Q = D0.Spectral.JointCommutant.Q * X) :
+    X = X 0 0 • (1 : Matrix Fibre3 Fibre3 ℚ) := by
+  let Q := D0.Spectral.JointCommutant.Q
+  have h := intrinsic_degree_commutant_diagonal X hd
+  have diag : X = diagonal (fun i => X i i) := by
+    ext i j
+    by_cases hij : i = j <;> simp [hij, h]
+  have column : ∀ i : Fin 3, i ≠ 0 → Q i 0 ≠ 0 := by
+    unfold Q
+    decide +kernel
+  ext i j
+  by_cases hij : i = j
+  · subst j
+    simp only [Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one]
+    by_cases hi : i = 0
+    · rw [hi]
+    apply mul_right_cancel₀ (column i hi)
+    rw [diag] at hq
+    have e := congrArg (fun A : Matrix Fibre3 Fibre3 ℚ => A i 0) hq
+    simpa only [Q, diagonal_mul, mul_diagonal, mul_comm] using e
+  · simp [hij, h]
 
 /-! ## Basis-free recovery of the three fibre lines -/
 
@@ -110,17 +115,17 @@ def fibre20 : Matrix Fibre3 Fibre3 ℚ :=
 theorem fibre24_closed_form :
     fibre24 = !![1, 0, 0; 0, 0, 0; 0, 0, 0] := by
   rw [fibre24, intrinsicDegreeOp_eq_typedDegreeOp]
-  native_decide
+  decide +kernel
 
 theorem fibre22_closed_form :
     fibre22 = !![0, 0, 0; 0, 1, 0; 0, 0, 0] := by
   rw [fibre22, intrinsicDegreeOp_eq_typedDegreeOp]
-  native_decide
+  decide +kernel
 
 theorem fibre20_closed_form :
     fibre20 = !![0, 0, 0; 0, 0, 0; 0, 0, 1] := by
   rw [fibre20, intrinsicDegreeOp_eq_typedDegreeOp]
-  native_decide
+  decide +kernel
 
 /-- The graph-derived Lagrange projectors are a complete orthogonal decomposition. -/
 theorem intrinsic_fibre_projectors :
@@ -132,7 +137,7 @@ theorem intrinsic_fibre_projectors :
     fibre24 * fibre20 = 0 ∧
     fibre22 * fibre20 = 0 := by
   rw [fibre24_closed_form, fibre22_closed_form, fibre20_closed_form]
-  native_decide
+  decide +kernel
 
 /-- The original operator is reconstructed from its intrinsic polynomial projectors. -/
 theorem intrinsicDegreeOp_spectral_reconstruction :
@@ -140,7 +145,7 @@ theorem intrinsicDegreeOp_spectral_reconstruction :
       (24 : ℚ) • fibre24 + (22 : ℚ) • fibre22 + (20 : ℚ) • fibre20 := by
   rw [intrinsicDegreeOp_eq_typedDegreeOp, fibre24_closed_form,
     fibre22_closed_form, fibre20_closed_form]
-  native_decide
+  decide +kernel
 
 /-! ## What the Q8 owner does and does not fix -/
 
@@ -180,21 +185,9 @@ theorem q8_pairing_not_fixed_by_unpaired_frame :
     swappedQ8Ranks 0 ≠ swappedQ8Ranks 1 ∧
     swappedQ8Ranks 0 ≠ swappedQ8Ranks 2 ∧
     swappedQ8Ranks 1 ≠ swappedQ8Ranks 2 := by
-  native_decide
+  decide +kernel
 
-/-! ## The canonical zone-current split is not a typed grading
-
-There is an extremely tempting internal candidate for the missing `(2,1)` grading:
-`RawZone.Pact` and `RawZone.P0` are canonical complementary rank-`2` / rank-`1`
-projectors on this same three-dimensional quotient carrier.  Their difference is
-therefore a genuine involution with signs `(+,+,-)`.
-
-However the typed representation requires the grading to preserve the intrinsic
-degree fibres.  The candidate below fails exactly there: it does not commute with
-the graph-derived degree operator.  This is a useful maximality result — the
-canonical zone-current split cannot silently be recycled as the missing KO/grading
-operator.
--/
+/-! ## The current involution fails degree compatibility -/
 
 /-- The most direct grading candidate built from the canonical zone-current split. -/
 def zoneCurrentGrading : Matrix Fibre3 Fibre3 ℚ :=
@@ -204,20 +197,20 @@ def zoneCurrentGrading : Matrix Fibre3 Fibre3 ℚ :=
 theorem zoneCurrentGrading_involution :
     zoneCurrentGrading * zoneCurrentGrading =
       (1 : Matrix Fibre3 Fibre3 ℚ) := by
-  native_decide
+  decide +kernel
 
 /-- Its rank-`2` active sector has sign `+1`. -/
 theorem zoneCurrentGrading_on_active :
     zoneCurrentGrading * D0.Integration.V15.RawZone.Pact =
       D0.Integration.V15.RawZone.Pact := by
-  native_decide
+  decide +kernel
 
 /-- Its rank-`1` neutral sector has sign `-1`, so algebraically it has the desired
 `(2,1)` sign multiplicities. -/
 theorem zoneCurrentGrading_on_neutral :
     zoneCurrentGrading * D0.Integration.V15.RawZone.P0 =
       -D0.Integration.V15.RawZone.P0 := by
-  native_decide
+  decide +kernel
 
 /-- **Exact obstruction.**  Despite having the desired `(2,1)` split, the canonical
 zone-current involution does not preserve the intrinsic degree-fibre frame. -/
@@ -225,7 +218,7 @@ theorem zoneCurrentGrading_not_degree_compatible :
     zoneCurrentGrading * intrinsicDegreeOp ≠
       intrinsicDegreeOp * zoneCurrentGrading := by
   rw [intrinsicDegreeOp_eq_typedDegreeOp]
-  native_decide
+  decide +kernel
 
 /-! ## The residual signature survives the intrinsic frame -/
 
@@ -248,13 +241,13 @@ theorem intrinsic_frame_is_signature_blind :
   rw [intrinsicDegreeOp_eq_typedDegreeOp, fibre24_closed_form,
     fibre22_closed_form, fibre20_closed_form]
   constructor
-  · native_decide
+  · decide +kernel
   constructor
-  · native_decide
+  · decide +kernel
   constructor
-  · native_decide
+  · decide +kernel
   intro E hE
-  rcases hE with (rfl | rfl | rfl) <;> constructor <;> native_decide
+  rcases hE with (rfl | rfl | rfl) <;> constructor <;> decide +kernel
 
 /-- **Final boundary.**  The graph-derived degree frame is exact, while the old
 two-completion no-go remains exact as well. -/

@@ -1,0 +1,67 @@
+Source D0.Claims.Q8DedekindMinimality 12904a3bdd35e25730a3988f6682667e8702b632cd152eb3185bd553c8e56a87
+Source D0.Core.FiniteTypes ced19b6714c8c9d1f687812c4bf9a19b572c02b689c5bf0881035b4f6bfc1108
+Source D0.Core.DyadABCD 9aa50c746c830a9c81270cecd773b7c5f00ba6b8d19451abeb4aeda4d1c9c358
+Source D0.Core.RoleAlternatingPairing 2f5cccba34e02b0173ca30c9d59b83dca55e2116d2456098f35deafcc77e117f
+Source D0.Matter.FiniteSelector 36376218a1c49a176b7427a2584b421109ffcaacea1707f44be92bcfa0c3d1a2
+D0/Matter/FiniteSelector.lean:16:0: warning: Definition `D0.Matter.finiteSelectorSupportFintype` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+Source D0.Foundation.M1Predicate c9def19a8eff4db17acdfa0a89465b72809759698d81ef522f7aaa6ac2cd33c2
+D0/Foundation/M1Predicate.lean:77:16: warning: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Source D0.Foundation.M1ClassAdmissibility abb9ed9de2de239299b8fc64fdadff86945597b71fcc4c107af4d894648ce6a5
+Source D0.Foundation.GeneralComparisonGrammar 9ac672c6e7d431747cfbd1b80bf09904cc1510c1fa60a67cd41c47dda6656593
+Source D0.Foundation.DetectionCapabilityBoundary ccd3dbd4a0ce079ad5cc1887942ed57ab963eb97411e06ab9e6bcd997422d329
+Source D0.Foundation.CurrentDataFactorization 347e4697788d07b218bc9dbbc8256e56fd912f9e784caa4ae6c8da81a7e8a4f5
+Source D0.Core.Phi 661871661e23ea971e5d50de5c63772db22ecbb5e461640b1f597bb3b6c5e38a
+Source D0.Tower.NoExtension 8a5278c1d56e493e51f0c76a981ba2f11d844be62bc61d24b701fef3e29ae631
+Source D0.Tower.DetectionQuadratic b635a47a4116d1032eeca657efe0aebce22057255d35dcf0bc476ae6aadbb9d2
+Source D0.Tower.PortPowerExhaustion 99122fc0bfce868a9031c897ee79166db21af0c0e09e919b97099b058979a59c
+Source D0.Synthesis.DetectionSceneBoundEquivalence 123c0b0b95bdd6f11b011f17cc99fe71cb076d08346e349758fb4d4a0a92894a
+Source D0.Synthesis.DetectorCatalogueFreedom 0d4655a8f2a8ef04b2c2f0cf69da4936ec3f8910d181353d073522aa59619956
+Source D0.Synthesis.DetectorLayerEquivalence c310fd6c4ed1a9b69715aa1c88ba10d815c65471d10781f2c63bf3b86420ba57
+Source D0.Foundation.EmpiricalTheoryFactorization 2097ab79c64fa719fe066a5545ca0f8b0f8944f9a4900268d0630643bb2618fd
+Source D0.Foundation.FutureExecution 15143b63f2bf1cc51493e3efb36c9da57c203d7e680e2f1370cf2311eb2e9ef1
+D0/Foundation/FutureExecution.lean:195:4: warning: Try `simp at hh` instead of `simpa using hh`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Source D0.Foundation.InformationConnectivity 1203c5d50a6c085324708efd06f24ced4439466eb8fb732a4831a5a1e7fff427
+Source D0.Foundation.VerifiabilityNecessity e851960cf5ed7c3abdb488dc70a2ed098d9a6bfb2ca0a60d2cbecda9f93da48d
+Source D0.Foundation.PopperianBootstrap df0a80b6c90b515dcadc206bfe4afc02f45aba89012b223acfbfe66fdb8a86a5
+Source D0.Foundation.EndogenousActionQuantum 5ca12d6190aca5f75a898e1e7a5c1296a71ed1ff04b963bd3df32f34e8569e94
+Source D0.Foundation.ProspectiveExecution 99db926c47864c53ecf8d43caf2518f86b96e42cdffccaaf26f6c93205155ed4
+'RegisteredWork.program_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisteredWork.observable_price_iff' depends on axioms: [Classical.choice]
+'RegisteredWork.matched_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisteredWork.nonunique_on_actual_record' depends on axioms: [Quot.sound]
+'RetainedAddress.verified' depends on axioms: [propext]
+'RetainedAddress.fetch_reversible_and_equivariant' does not depend on any axioms
+'RetainedAddress.contrast_cases' does not depend on any axioms
+'RetainedAddress.address_not_forced' depends on axioms: [propext, Quot.sound]
+'RetainedSlot.verified' depends on axioms: [propext]
+'RetainedSlot.all_four_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedSlot.strict_preference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedSlot.response_not_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRecords.contract' depends on axioms: [propext]
+'ThreeRecords.only_two_blank_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRecords.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRecords.three_record_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SameReceipt.contract' does not depend on any axioms
+'SameReceipt.same_receipt_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupiedOutcomes.separate_occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupiedOutcomes.checked' does not depend on any axioms
+'OccupiedOutcomes.signed_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupiedOutcomes.price_sign_not_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupiedOrder.essential' does not depend on any axioms
+'OccupiedOrder.checked' depends on axioms: [propext]
+'OccupiedOrder.status' does not depend on any axioms
+'OccupiedOrder.decode_alone' does not depend on any axioms
+'OccupiedOrder.predictive_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupiedOrder.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeEight.left_b' depends on axioms: [propext]
+'NativeEight.actual' depends on axioms: [propext]
+'NativeEight.joint' does not depend on any axioms
+'NativeEight.no_bypass' does not depend on any axioms
+'PaidComparator.all_columns' does not depend on any axioms
+'PaidComparator.physical_verdict' does not depend on any axioms
+'PaidComparator.forced_status_does_not_force_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified D0 imports 24

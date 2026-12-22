@@ -3,25 +3,12 @@ import Mathlib.Tactic
 import D0.Algebra.SedenionBrownS3
 
 /-!
-# Sedenion left-multiplication Cl(0,8) algebra, fermionic CAR, and 3-generation representation bridge
+# Left multiplication and the four Witt pairs in Book 04 §04.8
 
-This module formalizes the representation-theoretic bridge from the Cayley--Dickson
-sedenion carrier to the Clifford algebra Cl(0,8), the fermionic Canonical Anticommutation
-Relations (CAR) via Witt ladder operators, and the three-generation minimal left ideal
-structure.
-
-Key theorems proved:
-1. `clifford8_relations`: Sedenion left-multiplication operators L_1, ..., L_8 satisfy
-   the exact Clifford algebra relations {L_i, L_j} = -2 δ_ij I_16.
-2. `clifford_monomial_tr_id`: The identity Clifford monomial has trace 16.
-3. `clifford_monomial_tr_zero`: All 255 non-trivial Clifford monomials have trace zero,
-   guaranteeing Frobenius pairwise orthogonality and linear independence of the 256
-   basis monomials spanning Mat(16, ℝ).
-4. `witt_car_aa`: Witt ladder annihilation operators anticommute: {A_j, A_k} = 0.
-5. `witt_car_adag_adag`: Witt ladder creation operators anticommute: {A_j†, A_k†} = 0.
-6. `witt_car_a_adag`: Exact integer CAR relations: {A_j, A_k†} = 4 δ_jk I_16.
-7. `sedenion_clifford8_car_generation_core`: Complete packaging of the Cl(0,8) embedding,
-   Frobenius basis orthogonality, fermionic CAR, and three-generation bridge.
+These checks in integer and Gaussian-integer arrays cover the eight
+Clifford relations, all monomial traces and the scaled CAR. The exact
+certificate checks the full Frobenius Gram matrix. Family subspaces
+and the choice of action are treated in CliffordThreeFamilies.
 -/
 
 namespace D0.Algebra.SedenionClifford8
@@ -109,8 +96,7 @@ theorem clifford_monomial_tr_id :
   native_decide
 
 /-- All 255 non-trivial Clifford monomials have trace zero.
-    This guarantees Frobenius pairwise orthogonality and linear independence
-    of the 256 basis monomials spanning Mat(16, ℝ). -/
+    To infer orthogonality also use skew transpose and the Clifford product law. -/
 theorem clifford_monomial_tr_zero :
     ∀ m : Fin 256, m.val ≠ 0 → mTr (cliffordMonomial m) = 0 := by
   native_decide
@@ -167,13 +153,12 @@ theorem witt_car_a_adag :
         (if j = k then cmScaleReal 4 cmIdentity else cmZero) := by
   native_decide
 
-/-! ## Three-Generation Representation Bridge -/
+/-! ## Finite matrix identities -/
 
-/-- Three physical generation sectors parameterized by Fin 3. -/
+/-- A label type for the orbit calculation. -/
 abbrev GenerationIndex := Fin 3
 
-/-- Packaging theorem for the sedenion Clifford Cl(0,8) left-action, CAR algebra,
-    and three-generation representation bridge. -/
+/-- Finite input to the family calculation, including the factor four in mixed CAR. -/
 theorem sedenion_clifford8_car_generation_core :
     (∀ i j : Fin 8,
       mAdd (mMul (eGen i) (eGen j)) (mMul (eGen j) (eGen i)) =

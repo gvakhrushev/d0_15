@@ -1,80 +1,52 @@
 #!/usr/bin/env python3
-"""Tensor Seam Metric-Measure Field Certificate.
+"""Recover scalar and edge weights by counting surviving rows of B_S."""
 
-Pure standard-library implementation.
-Verifies:
-  1. Mass density: mu(x) = prod_s m(x_s) with m(j) in {1, 2}.
-  2. Directional conductances: c_r(x) = prod_(s != r) m(x_s) = mu(x) / m(x_r).
-  3. In 4D, c_r(x) takes values in {1, 2, 4, 8}.
-  4. Principal inverse metric: g^(rr)(x) = c_r(x) / mu(x) = 1 / m(x_r).
-  5. Effective metric component: g_rr(x) = m(x_r).
-  6. Reachable mutation control:
-       Adding a transverse coupling term breaks the exact identity g_rr(x) == m(x_r).
-"""
+from collections import Counter
+from fractions import Fraction
+from itertools import product
+from math import prod
 
-from __future__ import annotations
-import itertools
-import math
-import sys
 
-def m(coord: int) -> int:
-    return 2 if coord == 0 else 1
+def m(i):
+    return 2 if i == 0 else 1
 
-def mu(x: tuple[int, ...]) -> int:
-    prod = 1
-    for xi in x:
-        prod *= m(xi)
-    return prod
 
-def conductance(r: int, x: tuple[int, ...], mutate: bool = False) -> int:
-    prod = 1
-    for s, xs in enumerate(x):
-        if s != r:
-            prod *= m(xs)
-    if mutate and r == 0:
-        prod += 1  # corrupt conductance
-    return prod
+def conductance(r, x, mutate=False):
+    value = prod(m(i) for s, i in enumerate(x) if s != r)
+    if mutate and r == 0 and x[1] == 0:
+        value += 1
+    return value
+
 
 def test_metric_measure():
-    L = 3
-    D = 4
-    all_points = list(itertools.product(range(L), repeat=D))
-    if len(all_points) != L**D:
-        raise AssertionError("The lattice does not contain L**D points")
+    for L in (2, 3, 4):
+        # Vertex map copies 0 at L. The edge map skips the collapsed edge.
+        counts = [Counter() for _ in range(5)]
+        for y in product(range(L+1), repeat=4):
+            x = tuple(i % L for i in y)
+            counts[4][x] += 1
+            for r in range(4):
+                if y[r] < L:
+                    counts[r][x] += 1
+        mu = counts[4]
+        if len(mu) != L**4:
+            raise AssertionError("Incomplete carrier")
+        for r in range(4):
+            if set(counts[r].values()) != {1, 2, 4, 8}:
+                raise AssertionError((L, r, "wrong conductances"))
+            for x, volume in mu.items():
+                weight = counts[r][x]
+                if volume != prod(map(m, x)) or weight != conductance(r, x):
+                    raise AssertionError((L, x, r, "Gram mismatch"))
+                if Fraction(volume, weight) != m(x[r]):
+                    raise AssertionError((L, x, r, "metric mismatch"))
 
-    conductance_values = set()
+        x, y = (0, 0, 0, 0), (0, 1, 0, 0)
+        bad = [Fraction(mu[p], conductance(0, p, mutate=True)) for p in (x, y)]
+        if bad[0] == bad[1]:
+            raise AssertionError("Mutation control failed to generate a transverse difference")
 
-    for x in all_points:
-        mu_x = mu(x)
-        if not 1 <= mu_x <= 16:
-            raise AssertionError(f"Density outside the expected range at x={x}")
-
-        for r in range(D):
-            c_r = conductance(r, x)
-            conductance_values.add(c_r)
-            # Check c_r(x) = mu(x) / m(x_r)
-            if c_r * m(x[r]) != mu_x:
-                raise AssertionError(f"Relation failed at x={x}, r={r}")
-
-            # Check g_rr(x) = mu(x) / c_r(x) = m(x_r)
-            g_rr = mu_x // c_r
-            if g_rr != m(x[r]):
-                raise AssertionError(f"g_rr mismatch at x={x}, r={r}")
-
-    # In 4D, c_r must take values in {1, 2, 4, 8}
-    if conductance_values != {1, 2, 4, 8}:
-        raise AssertionError(f"Unexpected conductances: {conductance_values}")
-
-    # Mutation control: corrupted conductance violates g_rr == m(x_r)
-    corrupted_found = False
-    for x in all_points:
-        c_mut = conductance(0, x, mutate=True)
-        if c_mut * m(x[0]) != mu(x):
-            corrupted_found = True
-            break
-    if not corrupted_found:
-        raise AssertionError("Mutation control failed: corruption was not detected")
 
 if __name__ == "__main__":
     test_metric_measure()
-    print("PASS: vp_archive_tensor_seam_metric_measure certified with reachable negative control.")
+    print("PASS: vp_archive_tensor_seam_metric_measure")

@@ -93,15 +93,126 @@ class SelectorTests(ClosureFixture):
         for index in range(4):
             self.write_cert(f"shared{index}.py", "import shared.owner\n")
         head = self.commit()
-        original = closure.blob
-        calls = []
-        def counted(repo, revision, path):
-            calls.append((revision, path))
-            return original(repo, revision, path)
-        with patch.object(closure, "blob", side_effect=counted):
-            closure.select(self.repo, head, None)
-        # One extraction and at most one shared provenance lookup.
-        self.assertLessEqual(sum(path == "shared/owner.py" for _, path in calls), 2)
+        with closure.snapshot_reader(self.repo) as load:
+            closure._select(self.repo, head, None, load)
+            before = load.cache_info()
+            self.assertEqual(load(head, "shared/owner.py"), b"VALUE = 1\n")
+            self.assertEqual(load.cache_info().hits, before.hits + 1)
+            self.assertGreaterEqual(before.hits, 4)
+            self.assertEqual(before.misses, before.currsize)
+
+    def test_batch_reads_committed_bytes_including_unusual_names(self):
+        for name in ("a b", "a\nb", "a\rb", "файл", "empty"):
+            (self.shared / name).write_bytes(b"" if name == "empty" else b"\x00\xff\n")
+        (self.shared / "link").symlink_to("a b")
+        head = self.commit()
+        (self.shared / "a b").write_bytes(b"uncommitted")
+        with closure.snapshot_reader(self.repo) as load:
+            for name in ("a b", "a\nb", "a\rb", "файл", "link", "empty", "missing"):
+                path = "shared/" + name
+                self.assertEqual(load(head, path), closure.blob(self.repo, head, path))
+            self.assertIsNone(load(head, "shared"))
+            self.assertIsNone(load(head, "../shared/a b"))
+            self.assertIsNone(load(self.base, "shared/a b"))
+            self.assertEqual(load(head, "shared/link"), b"a b")
+
+    def test_suffixes_and_labels_identify_the_actual_inputs(self):
+        source = (
+            "BASE = 'shared/result'\n"
+            "open(BASE + '_results.json')\n"
+            "open(BASE + '.lean')\n"
+            "open('shared/result:part.txt')\n"
+            "compile('', 'shared/owner.py' + ':helper', 'exec')\n"
+        )
+        cert = self.write_cert("suffix.py", source)
+        expected = {"shared/result_results.json", "shared/result.lean", "shared/result:part.txt", "shared/owner.py"}
+        for path in sorted(expected - {"shared/owner.py"}):
+            (self.repo / path).write_text("test\n")
+        good = self.commit()
+        before = closure.select(self.repo, good, self.base)
+        self.assertEqual({r["path"] for r in before["provenance"]}, expected)
+        self.assertTrue(before["provenance_ok"])
+        (self.shared / "result.lean").unlink()
+        after = closure.select(self.repo, self.commit(), good)
+        self.assertFalse(after["provenance_ok"])
+        self.assertEqual([r["certificate"] for r in after["selected"]], [cert])
+        self.assertIn("deleted-input", after["selected"][0]["reasons"])
+
+    def test_nested_pin_uses_the_reader_directory_even_if_a_decoy_exists(self):
+        pin = hashlib.sha256(b"original").hexdigest()
+        self.write_cert("nested.py", (
+            "from pathlib import Path\n"
+            "SOURCE = Path(__file__).resolve().parents[3] / 'shared'\n"
+            f"INPUTS = {{'src/test.py': '{pin}'}}\n"
+            "for key, expected in INPUTS.items():\n"
+            "    data = (SOURCE / key).read_bytes()\n"
+        ))
+        for root in (self.repo, self.shared):
+            (root / "src").mkdir()
+            (root / "src/test.py").write_bytes(b"original")
+        good = self.commit()
+        ok = closure.select(self.repo, good, self.base)
+        self.assertTrue(ok["provenance_ok"])
+        self.assertEqual({r["path"] for r in ok["provenance"] if r["pin_sha256"]}, {"shared/src/test.py"})
+        (self.shared / "src/test.py").write_bytes(b"changed")
+        failed = closure.select(self.repo, self.commit(), good)
+        self.assertFalse(failed["provenance_ok"])
+        self.assertIn("sha-mismatch", failed["selected"][0]["reasons"])
+
+    def test_pilot_snapshot_does_not_excuse_another_reader_or_a_missing_live_file(self):
+        import pilot_historical_inputs as pilot
+
+        path, snapshot = "shared/owner.py", "historic/owner.txt"
+        original = (self.repo / path).read_bytes()
+        pin = hashlib.sha256(original).hexdigest()
+        source = f"PINS = {{'{path}': '{pin}'}}\n"
+        cert = self.write_cert("pilot.py", source)
+        item = {"target": path, "snapshot": snapshot, "sha256": pin,
+                "git_blob": self.git("rev-parse", f"{self.base}:{path}")}
+        binding = {"inputs": [item], "checker_sha256": hashlib.sha256(source.encode()).hexdigest()}
+        manifest = json.dumps({"schema": "d0-pilot-historical-inputs/1",
+                               "scope": "HISTORICAL_REPLAY_NOT_CURRENT_SOURCE_PROOF",
+                               "entrypoints": {cert: binding}}).encode()
+        module = f'MANIFEST_SHA256 = "{hashlib.sha256(manifest).hexdigest()}"\n'.encode()
+        for name, data in ((pilot.MODULE, module), (pilot.MANIFEST, manifest), (snapshot, original)):
+            (self.repo / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.repo / name).write_bytes(data)
+        (self.repo / path).write_bytes(b"maintained")
+        good = self.commit()
+        ok = closure.select(self.repo, good, self.base)
+        self.assertTrue(ok["provenance_ok"])
+        row, = ok["provenance"]
+        self.assertEqual((row["status"], row["read_path"], row["read_sha256"]), ("historical-match", snapshot, pin))
+        self.assertEqual(row["maintained_status"], "sha-mismatch")
+        self.assertEqual(row["actual_sha256"], hashlib.sha256(b"maintained").hexdigest())
+        other = self.write_cert("other.py", source)
+        failed = closure.select(self.repo, self.commit(), good)
+        self.assertFalse(failed["provenance_ok"])
+        self.assertEqual([r["certificate"] for r in failed["provenance"] if r["status"] == "sha-mismatch"], [other])
+        (self.repo / path).unlink()
+        deleted = closure.select(self.repo, self.commit(), good)
+        self.assertFalse(deleted["provenance_ok"])
+        self.assertTrue(all(r["status"] == "deleted-input" for r in deleted["provenance"]))
+        (self.repo / snapshot).write_bytes(b"corrupt")
+        with self.assertRaisesRegex(ValueError, "snapshot hash mismatch"):
+            closure.select(self.repo, self.commit(), good)
+
+    def test_packet_is_bound_to_reader_manifest_and_snapshot(self):
+        import receipt_inputs as receipts
+
+        root = "02_REGISTRY/research/sources/d0_native_joint_field_minimum_2026-10-20/"
+        cert = runner.CERT_DIR + "/a4d_native_joint_field_minimum_check.py"
+        reader, snapshot = root + "check_prospective_field_bridge.py", root + "inputs/report"
+        manifest = json.dumps({"files": [{"source_path": "shared/live", "snapshot": "inputs/report",
+                                          "sha256": hashlib.sha256(b"original").hexdigest()}]}).encode()
+        data = {cert: b"entry", reader: b"reader", root + "replay_packet.py": b"replay",
+                root + "SHA256SUMS.json": b"pins", root + "SOURCE_INPUTS.json": manifest, snapshot: b"original"}
+        resolve = receipts.packet_sources
+        self.assertEqual(resolve(cert, data.get, data.get), {reader: {"shared/live": snapshot}})
+        self.assertEqual(resolve("other.py", data.get, data.get), {})
+        for path in data:
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                resolve(cert, {**data, path: b"tampered"}.get, data.get)
 
     def test_imported_owner_change_selects_consumer_and_keeps_runner_narrow(self) -> None:
         consumer = self.write_cert(
@@ -487,6 +598,19 @@ class LiveBoundaryTests(ClosureFixture):
         report = closure.select(root, head, None)
         after = runner.git(root, "status", "--porcelain=v1", "--untracked-files=no")
         self.assertEqual(before, after)
+        self.assertTrue(report["provenance_ok"])
+        frozen = [r for r in report["provenance"] if r["status"] == "historical-match"]
+        self.assertTrue(frozen)
+        with closure.snapshot_reader(root) as load:
+            for row in frozen:
+                data = load(row["read_revision"], row["read_path"])
+                self.assertEqual(hashlib.sha256(data).hexdigest(), row["read_sha256"])
+                if row["pin_sha256"]:
+                    self.assertEqual(row["pin_sha256"], row["read_sha256"])
+                else:
+                    oid = runner.git(root, "rev-parse", row["read_revision"] + ":" + row["read_path"])
+                    self.assertEqual(row["pin_commit"], oid.decode().strip())
+                self.assertIn(row["maintained_status"], {"match", "sha-mismatch"})
         self.assertEqual(
             [item["certificate"] for item in report["selected"]],
             runner.select_certificates(root, head, None),

@@ -4,32 +4,12 @@ import Mathlib.Tactic
 import D0.Combinatorics.CompleteTripartite
 
 /-!
-# D0-KERNEL-ZONE-SPLIT-001 — kernel zone split of the scene K(9,11,13)
+# D0-KERNEL-ZONE-SPLIT-001
 
-Python certificate: `04_CERTIFICATES/vp_kernel_zone_split.py`.
-
-CLAIM. The adjacency matrix `A` of the complete tripartite scene `K(9,11,13)` on
-`N = 33` vertices (`|E| = 359`) has
-
-  * rank 3  (= the three transport modes = space), and
-  * nullity 30  (= the dark archive),
-
-and the 30-dimensional kernel splits by zone as `30 = 8 + 10 + 12`, where the
-within-zone difference vectors `e_base − e_(base+k)` lie in `ker A`.
-
-This leaf module encodes the exact finite content with `decide` / `native_decide`
-on the real `33 × 33` integer matrix:
-
-  * `numVertices = 33`, `|E| = 359`  (reused from `D0.Combinatorics.CompleteTripartite`).
-  * RANK ≤ 3 (honest witness): every row of `A` equals one of exactly three fixed
-    zone–pattern rows, so the row space is spanned by 3 vectors — `rowPattern_eq`.
-  * NULLITY ≥ 30 (honest witness): all 30 within-zone difference vectors are in
-    `ker A`, i.e. `A.mulVec v = 0` — `all_zoneDiffs_in_kernel`.
-  * the zone split `8 + 10 + 12 = 30` is exactly the per-zone counts `s − 1` for
-    `s ∈ {9, 11, 13}` — `zone_split`.
-
-Together (rank ≤ 3 and 30 independent kernel vectors) these pin rank = 3, nullity = 30.
-Fully closed by `decide`/`native_decide`; no proof gaps, no extra postulates.
+For K(9,11,13) check the three possible adjacency rows and the list of
+within-zone differences. `vp_kernel_zone_split.py` checks rank three and
+independence of all 30 differences over ℚ. `kernel_iff_balanced` in
+`D0.Spectral.DarkArchiveStructure` characterizes the kernel by zone sums.
 -/
 
 namespace D0.Claims
@@ -73,14 +53,14 @@ theorem rowPattern_eq (i : Fin 33) : A i = rowPattern (zoneOf i) := by
   funext j
   simp only [A, Matrix.of_apply, rowPattern]
 
-/-- There are exactly three distinct row patterns, so the row space is ≤ 3-dimensional. -/
+/-- Every row belongs to the displayed set of three patterns. -/
 theorem rank_le_three : ∀ i : Fin 33, A i ∈ ({rowPattern 0, rowPattern 1, rowPattern 2} :
     Set (Fin 33 → Int)) := by
   intro i
   rw [rowPattern_eq]
   fin_cases i <;> decide
 
-/-! ## [2b] / [3] NULLITY ≥ 30: all 30 zone-difference vectors lie in `ker A`. -/
+/-! ## Kernel membership of the thirty listed vectors. -/
 
 theorem all_zoneDiffs_in_kernel : ∀ v ∈ zoneDiffs, A.mulVec v = 0 := by
   native_decide
@@ -95,10 +75,7 @@ theorem zone_split :
 
 /-! ## Master statement of the claim. -/
 
-/-- D0-KERNEL-ZONE-SPLIT-001.  The scene `K(9,11,13)` on `N = 33` vertices
-(`|E| = 359`) has adjacency rank ≤ 3 (every row is one of 3 zone patterns) and
-nullity ≥ 30 (the 30 within-zone difference vectors all lie in `ker A`),
-splitting as `30 = 8 + 10 + 12`. -/
+/-- Finite witnesses for the zone split. Independence is checked separately. -/
 theorem kernel_zone_split :
     D0.numVertices = 33 ∧ D0.numEdges = 359 ∧
     (∀ i : Fin 33, A i = rowPattern (zoneOf i)) ∧

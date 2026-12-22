@@ -1,22 +1,6 @@
 #!/usr/bin/env python3
-"""D0-JY-NONCOMMUTATIVE-ORDER-OBSTRUCTION-001 + D0-TIME-ARROW-ORDERED-SELF-READOUT-001 finite witness cert.
-
-The load-bearing real fact: the localization/defect operator J (nilpotent shift on the rank-3
-localization block {0,1,2} of a 4-dim carrier, fixing the archive index 3) and the boundary-closure
-readout Y (idempotent oblique projection onto the archive direction e3 that reads the localization-top
-slot e2 and the archive slot e3) do NOT commute: J*Y != Y*J, differing at entry (3,1) = -1.
-
-Reading (BOOK_06): a self-readout whose two operations commuted would be order-blind (could not tell
-shift-then-read from read-then-shift), so it could not recover the order of its own registered events;
-recovering the erased order needs an EXTERNAL CATALOGUE (an order log) -- an unprovable input M1 forbids.
-Because the ACTUAL D0 readout (J,Y) is noncommutative, the order is intrinsic finite data: registration
-is forced ordered, and ordered registration is the time arrow. No primitive time object, external clock,
-or SI unit (c, h, hbar, seconds) enters -- only the nonzero finite commutator.
-
-HONEST SCOPE: the witness + the wired M1 reductio are for the SPECIFIC D0 operators (J,Y) and the binary
-ordered-vs-commuting registration selector. The UNIVERSAL claim (every commuting self-readout on any
-carrier erases order) is NOT proven; it is the named residual JY-UNIVERSAL-COMMUTING-READOUT-OBSTRUCTION.
-A finite witness is not a universal theorem.
+"""Check D0-JY-NONCOMMUTATIVE-ORDER-OBSTRUCTION-001 and the binary selector
+of D0-TIME-ARROW-ORDERED-SELF-READOUT-001. The two costs are supplied.
 """
 import sys
 from fractions import Fraction as Fr
@@ -57,9 +41,10 @@ I4 = [[1 if i == j else 0 for j in range(4)] for i in range(4)]
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("Run certificate without -O")
     print("=== D0-JY-NONCOMMUTATIVE-ORDER-OBSTRUCTION-001 / D0-TIME-ARROW-ORDERED-SELF-READOUT-001 ===")
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: J=nilpotent shift on localization block {0,1,2}, archive index 3 "
-          "fixed; Y=idempotent boundary-closure projection (Y e2=e3, Y e3=e3); the order-distinguishing "
+    print("STRUCTURE_FIXED_BEFORE_NUMBER: J=nilpotent shift on localization block {0,1,2}, J e3=0; Y=idempotent boundary-closure projection (Y e2=e3, Y e3=e3); the order-distinguishing "
           "entry is (3,1) of [J,Y] -- structure fixed before any number")
 
     # --- finite fact 1: Y is a genuine readout projection (idempotent) ---
@@ -93,10 +78,9 @@ def main() -> int:
     forced = min(order_recovery_cost, key=lambda p: order_recovery_cost[p])
     assert forced == "ordered", "the ordered registration policy must be the unique strict minimum"
     assert order_recovery_cost["commuting"] > order_recovery_cost["ordered"], \
-        "the commuting (order-erasing) policy must cost an external order catalogue"
-    print("PASS_ORDERED_M1FORCED  registration selector strict-min = 'ordered' (cost 0); 'commuting' "
-          "costs 1 = an external order catalogue (RequiresExternalCatalogue, M1-forbidden)")
-
+        "the specified selector must prefer ordered"
+    assert min(order_recovery_cost, key=lambda choice: -order_recovery_cost[choice]) == "commuting"
+    print("PASS_ORDERED_M1FORCED  the assigned costs (0,1) select ordered, reversing them selects commuting")
     # ================= negative controls (each must actually fire) =================
     # FAIL_J_EQ_I_Y_EQ_I_COMMUTE_REJECTED: J=I, Y=I commute -> no order obstruction
     if commute(I4, I4):
@@ -128,7 +112,7 @@ def main() -> int:
     inserted_clock = bool(data_values & si_clock_constants)
     if not inserted_clock:
         print("FAIL_EXTERNAL_CLOCK_INSERTED_REJECTED  no primitive time object / external clock / SI unit "
-              "(c, h, hbar, seconds) appears in the cert data; the time arrow is sourced ONLY by [J,Y] != 0")
+              "(c, h, hbar, seconds) appears in the cert data; the channel has an order-sensitive output")
     else:
         print("ERROR_CONTROL_NOT_FIRED an SI clock constant leaked into the data"); return 1
     assert not inserted_clock, "no SI clock constant may appear in the numeric data of this cert"

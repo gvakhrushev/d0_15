@@ -1,77 +1,108 @@
-# Инвентаризация 26 файлов сертификатов
+# Как найти проверку результата
 
-Снимок `5d632e3c613e9b7ef44aff1a2a3377ec36fe788e`, 26 ноября 2026. На этом снимке в `04_CERTIFICATES` было 526 Python-файлов, а имена приведённых ниже 26 файлов с расширением `.py` отсутствовали в `claims.csv` и десяти книгах. Таблица фиксирует первоначальную инвентаризацию; последующие проверки и привязки описаны после неё. Ссылки относительны каталогу `02_REGISTRY`.
+Список собирается по полю `python_cert` в [реестре утверждений](claims.csv).
+Из корня репозитория можно получить его целиком или открыть одну запись
+вместе с формулировкой, местом в книге и объявлениями Lean.
 
-| Файл | Классификация и подтверждение |
+```sh
+python3 -B tools/run_registered_certs.py --list
+python3 -B tools/research_find.py --claim vp_archive_car_relations.py
+python3 -B tools/research_find.py --claim D0-ARCHIVE-CAR-RELATIONS-001
+```
+
+Команда `--list` печатает CSV в стандартный вывод, не запуская программы.
+Для каждого файла из [04_CERTIFICATES](../04_CERTIFICATES) она показывает
+отдельную строку на каждую прямую связь с ID. `release_status` относится
+к утверждению. Для файла без прямой связи последние два поля пусты.
+Так видны и общие библиотеки, и отдельные проверки из книг.
+
+## Что именно воспроизводится
+
+| Вопрос | Проверяемый пример |
 |---|---|
-| `cert_runtime.py` | Общая библиотека вывода, [output_path](../04_CERTIFICATES/cert_runtime.py#L26), например [импорт](../04_CERTIFICATES/vp_archive_phason_dark_matter.py#L9). |
-| `vp_internal_feedback_resolvent.py` | Исполняется [агрегатором feedback](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py#L14). |
-| `vp_feedback_partition_function.py` | Исполняется [агрегатором feedback](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py#L15). |
-| `vp_finite_feedback_equation_of_state.py` | Исполняется [агрегатором feedback](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py#L16). |
-| `vp_terminal_feedback_modes.py` | Исполняется [агрегатором feedback](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py#L17). |
-| `vp_pressure_capacity_balance.py` | Исполняется [агрегатором feedback](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py#L18). |
-| `vp_sde_feedback_reduction.py` | Исполняется [агрегатором feedback](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py#L19). |
-| `vp_quasi_generation_inflation.py` | Исполняется [агрегатором phenomenology](../04_CERTIFICATES/vp_quasicrystal_phenomenology_operator_origin.py#L16). |
-| `vp_archive_phason_dark_matter.py` | Исполняется [агрегатором phenomenology](../04_CERTIFICATES/vp_quasicrystal_phenomenology_operator_origin.py#L17). |
-| `vp_window_offset_chirality.py` | Исполняется [агрегатором phenomenology](../04_CERTIFICATES/vp_quasicrystal_phenomenology_operator_origin.py#L18). |
-| `vp_phason_flip_inertia.py` | Исполняется [агрегатором phenomenology](../04_CERTIFICATES/vp_quasicrystal_phenomenology_operator_origin.py#L19). |
-| `vp_window_fractional_charge.py` | Исполняется [агрегатором phenomenology](../04_CERTIFICATES/vp_quasicrystal_phenomenology_operator_origin.py#L20). |
-| `vp_desi_bao_sde_real_data.py` | Диагностика рекомендует запуск при наличии данных. [Упоминание](../04_CERTIFICATES/vp_desi_bao_sde_failure_diagnostics.py#L69). |
-| `vp_finite_spin2_wave_operator.py` | Публичная совместимая обёртка над конкретной реализацией, используется макроинтерфейсом. [Обёртка](../04_CERTIFICATES/vp_finite_spin2_wave_operator.py) · [потребитель](../04_CERTIFICATES/vp_macro_einstein_interface.py#L67). |
-| `vp_external_research_status_guard.py` | Исторический guard требует проверки на актуальных статусах. [Условия](../04_CERTIFICATES/vp_external_research_status_guard.py#L47) · [историческая диагностика FAIL](research/D0_NATIVE_TANGENT_SOURCE_PLAN_2026-10-09.md#L865). |
-| `vp_toral_time_markov_conjugacy.py` | Исторический манифест `PROOF-TARGET`, указанный в Lean и frontier. Соответствующий claim теперь `NO-GO`. [Скрипт](../04_CERTIFICATES/vp_toral_time_markov_conjugacy.py#L2) · [Lean](../03_FORMALIZATION/D0/Geometry/LucasVoronoiMarkovPartition.lean#L9) · [frontier](frontier/continuation_frontier.csv#L40) · [claims](claims.csv#L345). Нужна согласованная редактура ссылок и статусов. |
-| `vp_archive_car_dirac_square.py` | Внешних потребителей по имени не найдено. Скрипт указывает `ArchiveCARDirac`, связанный с несколькими строками, включая `PROOF-TARGET`. [Источник](../04_CERTIFICATES/vp_archive_car_dirac_square.py#L110) · [строка](claims.csv#L815). |
-| `vp_archive_car_permutation_canonicity.py` | Внешних потребителей по имени не найдено. Скрипт указывает `ArchiveCARFockCarrier`, строка имеет `CORE-FORMALIZED`. [Источник](../04_CERTIFICATES/vp_archive_car_permutation_canonicity.py#L88) · [строка](claims.csv#L812). |
-| `vp_archive_car_relations.py` | Внешних потребителей по имени не найдено. Скрипт указывает `ArchiveCARRelations`, строка имеет `CORE-FORMALIZED`. [Источник](../04_CERTIFICATES/vp_archive_car_relations.py#L122) · [строка](claims.csv#L813). |
-| `vp_archive_hodge_zero_mode_pollution.py` | Внешних потребителей по имени не найдено. Скрипт указывает `ArchiveHodgeDiracZeroModePollutionNoGo`, строка имеет `NO-GO`. [Источник](../04_CERTIFICATES/vp_archive_hodge_zero_mode_pollution.py#L67) · [строка](claims.csv#L808). |
-| `vp_archive_pseudoinverse_twist.py` | Внешних потребителей по имени не найдено. Скрипт указывает `ArchivePseudoinverseTwist`, связанный владелец имеет `PROOF-TARGET`. [Источник](../04_CERTIFICATES/vp_archive_pseudoinverse_twist.py#L104) · [строка](claims.csv#L823). |
-| `vp_archive_cochain_refinement.py` | Внешних потребителей по имени не найдено. Проверяет конечное уточнение коцепей и отрицательные контроли. [Описание](../04_CERTIFICATES/vp_archive_cochain_refinement.py#L2). |
-| `vp_archive_graded_rg_extrinsic_curvature.py` | Внешних потребителей по имени не найдено. Проверяет тождество формы и конечный закон следа. [Описание](../04_CERTIFICATES/vp_archive_graded_rg_extrinsic_curvature.py#L2). |
-| `vp_archive_hodge_weight_owner.py` | Внешних потребителей по имени не найдено. Проверяет весовые матрицы и следы. [Описание](../04_CERTIFICATES/vp_archive_hodge_weight_owner.py#L2). |
-| `vp_archive_tensor_seam_metric_measure.py` | Внешних потребителей по имени не найдено. Проверяет конечные плотности и компоненты метрики. [Описание](../04_CERTIFICATES/vp_archive_tensor_seam_metric_measure.py#L2). |
-| `vp_archive_weighted_hodge_dirac.py` | Внешних потребителей по имени не найдено. Проверяет взвешенный оператор Ходжа и сохранение степеней. [Описание](../04_CERTIFICATES/vp_archive_weighted_hodge_dirac.py#L2). |
+| Что покрывает Python, а что Lean? | [Сравнение CAR](research/sources/d0_archive_car_comparison_2026_11_27/check.py) и [Lean](research/sources/d0_archive_car_comparison_2026_11_27/Compare.lean) используют одну кодировку 16 состояний. В [задаче о метрике](../04_CERTIFICATES/vp_archive_tensor_seam_metric_measure.py) Python считает кратности на решётках со стороной 2, 3 и 4. Lean вычисляет поперечную разность на любом уровне. |
+| Как найти косвенный вызов? | [Обратная связь](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py) и [квазикристалл](../04_CERTIFICATES/vp_quasicrystal_phenomenology_operator_origin.py) вызывают группы программ. Для конкретной функции нужно проследить вызов в коде. |
+| Что делать со старым именем? | [Старая команда для тора](../04_CERTIFICATES/vp_toral_time_markov_conjugacy.py) выполняет проверку префикса и сравнение матриц. [Книга 01](../01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) разделяет топологическое сопряжение и кодирование. |
+| Что означает проверка статуса? | [Проверка границ вывода](../04_CERTIFICATES/vp_external_research_status_guard.py) сверяет статусы и имена теорем. Область самих утверждений проверяют по [типам в Lean](LEAN_REFERENCE_AUDIT.md) и доказательствам. |
+| Где смотреть сравнение с наблюдениями? | [Книга 08, §08.48](../01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0848-desi-baryon-acoustic-oscillations) и [воспроизведение DR2](../05_EXPERIMENTS/DESI/desi_bao_sde_real_data_summary.md) используют вектор из 13 измерений и ковариацию. [Старый v11.33](../04_CERTIFICATES/vp_v1133_bao_sde_reproducible_passport.py) требует отдельный `BAO_DESI_DR2_DATA_MANIFEST.csv`. В этом дереве его нет. |
 
-Для последних десяти файлов необходима сверка конкретных входов, утверждений, отрицательных контролей и области вычисления с предполагаемой записью реестра и её Lean-владельцем. Проведённая сверка приведена ниже. Совпадение названия или модуля недостаточно для привязки. Связь сертификата с `PROOF-TARGET` не меняет статус цели. Для обнаружения дубля нужен эквивалентный проверенный потребитель и проверка исторических ссылок и закреплённых входов.
+## Как читать протокол
 
-Проведённая [сверка десяти архивных скриптов](ARCHIVE_CERTIFICATE_REVIEW.md)
-документирует их реальные проверки, контроли и границы применимости на
-указанном снимке. Для двух записей реестра исправлены ссылки на отсутствовавшие
-имена деклараций и уточнён объём фактических Lean-утверждений.
-[Аудит Lean-ссылок](LEAN_REFERENCE_AUDIT.md) содержит остальные кандидаты на
-уточнение и фиксирует ограничения текстового поиска.
+[Общий запуск](../README.md#reproduce-a-result) выполняет каждый прямо
+указанный файл один раз. Результаты и последние строки вывода попадают
+в локальный `.build/cert_results.csv`. [Проверка тождества Бартольди](../04_CERTIFICATES/vp_scene_bartholdi_typed.py)
+входит в этот запуск. Она сверяет полные определители и коэффициенты на
+типах рёбер. [Общая формула](../03_FORMALIZATION/D0/Integration/V15/Feshbach.lean)
+доказана в Lean для произвольного веса возврата.
 
-[Последующая классификация 19 оставшихся имён](CERTIFICATE_CONSUMER_AUDIT_2026_11_28.md)
-разбирает потребителей, фактические проверки и ограничения исторических результатов.
+В чистой копии перед полным прогоном загрузите две [таблицы DESI DR2](../05_EXPERIMENTS/DESI/phi_step_h_desi_dr2_manifest.json). Они обязательны для [совместной проверки дрейфа и расширения](../05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/d0_rdec_01_manifest.json). Первая команда проверяет обе суммы SHA-256 и воспроизводит сохранённый результат. При повторном запуске она читает проверенные файлы из локального кэша. Эти же команды выполняет CI.
 
-Последующая проверка связала `vp_archive_car_relations.py` с существующим
-утверждением `D0-ARCHIVE-CAR-RELATIONS-001`. В ней все 1 024 элемента
-матриц Lean и Python совпали точно, а изменение знака обнаруживается
-отрицательным контролем. [Проверяемое сравнение](research/sources/d0_archive_car_comparison_2026_11_27/check.py)
-и [Lean-вычисление](research/sources/d0_archive_car_comparison_2026_11_27/Compare.lean)
-фиксируют кодировку состояний и порядок ролей.
+```sh
+python3 -B 04_CERTIFICATES/vp_phi_step_h_desi_dr2.py --fetch --check
+python3 -B tools/run_registered_certs.py --workers 6 --timeout 90
+```
 
-`vp_archive_tensor_seam_metric_measure.py` связан с утверждением
-`D0-ARCHIVE-TENSOR-RG-METRIC-MEASURE-001` как конечный контроль для 81
-точки и четырёх направлений. Его проверки переведены с отключаемых при
-`python -O` операторов `assert` на явные проверки, включая отрицательный
-контроль. Lean-владелец формулирует соотношение для произвольной точки
-`Fin 4 → ℕ`, поэтому конечный перебор указан в реестре отдельно от него.
+[Программа запуска](../tools/run_registered_certs.py)
+различает следующие исходы.
 
-Для четырёх других исследованных архивных скриптов проверки больше не
-отключаются при `python -O`. Сохранены проверяемые выражения и обычный
-вывод; [отдельный тест](../tools/test_archive_certificate_optimization.py)
-сравнивает оба режима и проверяет обнаружение искажений. Эти скрипты
-остаются ограниченными контрольными примерами, описанными в обзоре.
+- `PASS` означает нормальное завершение без сообщения о пропуске. Внутри
+  может проверяться контрпример, ограничение формулировки или часть задачи.
+- `SKIP` означает пропуск хотя бы одного этапа. Проверьте входные данные
+  и вывод. Результат предыдущего этапа сохраняет свою область действия.
+- `OPEN` требует кода 2, явного сообщения `RESULT: HONEST-OPEN rc=2`
+  и статуса `PROOF-TARGET` у всех связанных утверждений.
+- `FAIL` и `TIMEOUT` требуют разбора причины. Пропуск в начале вывода
+  не скрывает последующий сбой.
 
-В старой строке `continuation_frontier.csv` пояснено, что raw-сопряжение
-закрыто как NO-GO в действующем реестре, а символический фактор и граничное
-фактор-пространство остаются отдельными задачами. Поля статуса и владельца исторической строки
-сохранены для совместимости с проверкой графа.
+Для применения результата в выводе ОТО нужно дополнительно установить
+совпадение физических данных и условий [аргумента на одном исполнении](research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
 
-## Проверка ID и статусов
+## Какие проверки затрагивает правка
 
-Regex действующего валидатора нашёл 482 уникальных ID в книгах. Из них 425 находятся только в `claims.csv`, 56 только в `aliases.csv`, один в обоих файлах, неразрешённых нет. Из 58 записей `aliases.csv` у 56 отсутствует каноническая цель, они маркированы как исторические идентификаторы. `D0-ACTION-001`, `D0-CARRIER-001` и `D0-CKM-001` уже входят в эту группу. `D0-3-` в [BOOK_07](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#L1387) входит в термин `D0-3-manifold`.
+Из корня репозитория укажите коммит и базу сравнения. Для отчёта нужен новый путь.
 
-Единственный `UNPROVED` — `D0-ALBERT-SM-SUBGROUP-REPRESENTATION-OWNER-001`, `PROOF-TARGET`, для точного построения вложения и действия, без зарегистрированной теоремы. [Строка](claims.csv#L827).
+```sh
+python3 -B tools/research_input_closure.py --ref HEAD --base origin/main --report /tmp/d0-inputs.json
+python3 -B tools/gr_assembly.py impact --base origin/main
+```
 
-Шесть строк имеют `release_status=DEPRECATED`, ещё одна имеет `lean_status=DEPRECATED`, `release_status=EXTERNAL-BACKGROUND`. Три deprecated-записи названы в книгах с исторической квалификацией. [Седенионы](../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#L1072) · [solid/TC](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L868) · [Gromov–Hausdorff](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#L2099).
+Первая команда находит зависимые расчёты. При неясной зависимости расчёт
+остаётся в списке. `match` означает совпадение с текущей версией,
+`historical-match` относится к закреплённой копии. В этом случае
+`read_revision`, `read_path` и `read_sha256` указывают её происхождение,
+а `actual_sha256` и `maintained_status` описывают текущий файл.
+У `unpinned` нет установленной контрольной суммы. `provenance_ok=true`
+показывает, что для найденных путей и сумм проверка не выявила расхождений.
+Вторая команда добавляет перечень применений, требующих пересмотра.
+Обе команды только читают данные.
+
+## Сверка с исходной версией
+
+Для воспроизведения исследовательских расчётов нужны коммиты и их история.
+Из корня репозитория на рабочей ветке можно проверить изменения относительно
+`origin/main`. Для другой базы укажите её хеш. Ключ `--all` вместо `--base origin/main`
+выбирает все исследовательские проверки.
+
+```sh
+python3 -B tools/run_research_certs.py --ref HEAD --base origin/main --workers 2
+```
+
+Команда берёт файлы из указанного коммита во временный каталог. Несохранённые
+в Git правки в расчёт не попадают. Отчёты могут закреплять SHA-256 исходного текста
+или его Git-объект. Для [явно перечисленных проверок](../tools/receipt_inputs.py)
+воспроизводится версия такого входа из [истории](https://github.com/gvakhrushev/d0_15/tree/be88bf4e895fbc15e12269d47662cc7f318efdf3).
+Программа сверяет с этой версией код проверки, отчёт и закреплённую сумму.
+В журнале `historical-receipt-inputs.json` остаются обе суммы и путь к отчёту.
+При расхождении проверка останавливается.
+
+Например, проверка хвоста Джонса читает закреплённые входы сразу двух
+отчётов об активации и переносе записи. Успех воспроизведения относится к указанной паре
+версий. Применимость к текущим определениям проверяется отдельно
+[сборкой Lean](../03_FORMALIZATION/README.md#check-a-research-proof).
+
+## История проверки
+
+[Сверка десяти расчётов](ARCHIVE_CERTIFICATE_REVIEW.md) ·
+[Разбор 19 файлов в ноябре](CERTIFICATE_CONSUMER_AUDIT_2026_11_28.md) ·
+[Прежняя опись целиком](../90_ARCHIVE/d0_registry_2026_12_21/CERTIFICATE_INVENTORY.txt) ·
+[Её исходная редакция с активными ссылками](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/CERTIFICATE_INVENTORY.md)

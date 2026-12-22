@@ -1,83 +1,53 @@
-import Mathlib.Tactic
+import Mathlib.RingTheory.Polynomial.RationalRoot
+import D0.Algebra.GaloisPhiNontrivial
 
 /-!
-# No transport mode of the scene is golden
+# The transport cubic has no root in ℚ(√5)
 
-The corpus names `φ`-recursion as the engine of the whole construction ("Engine: `φ`-recursion",
-BOOK_01 §01.6.1c) and the spatial `3` of the `(3,1)` signature as the three transport modes of the
-scene — the non-zero eigenvalues of the adjacency of `K(9,11,13)`. Those eigenvalues have never
-been placed arithmetically.
+A root `a+b√5` with `b≠0` would produce the rational root `−2a` of the
+same cubic. Its monicity and reduction modulo 5 exclude rational roots.
 
-They are the roots of
-
-    λ³ − 359λ − 2574
-
-(the characteristic polynomial of the quotient matrix `Q = ![![0,11,13],![9,0,13],![9,11,0]]`;
-`359` is the sum of principal `2×2` minors and `2574` the determinant, both computed in
-`D0.Spectral.JointCommutant`). Numerically `λ ≈ 21.837, −9.758, −12.079`.
-
-**Theorem.** None of them lies in `ℚ(√5) = ℚ(φ)`.
-
-Writing a candidate root as `a + b√5` with `a, b ∈ ℚ` and expanding,
-
-    (a + b√5)³ − 359(a + b√5) − 2574
-        = (a³ + 15ab² − 359a − 2574) + (3a²b + 5b³ − 359b)·√5 ,
-
-so both components must vanish. The `√5` component factors as `b(3a² + 5b² − 359)`:
-
-* if `b = 0` the rational component is `a³ − 359a − 2574 = 0`, which has no rational solution;
-* if `b ≠ 0` then `5b² = 359 − 3a²`, and substituting into the rational component gives
-  `−8a³ + 718a − 2574 = 0`, i.e. `4a³ − 359a + 1287 = 0`, which also has no rational solution.
-
-`golden_component_reduction` proves the substitution step; the two root-freeness facts are decided
-over the candidate lists the rational root theorem supplies (denominators dividing the leading
-coefficient, numerators dividing the constant term).
-
-**What this does NOT mean — retraction of an earlier reading.** It is tempting to conclude that
-`φ`-recursion "cannot reach" the transport spectrum. That inference is wrong and is withdrawn.
-A construction driven by `φ` can perfectly well output numbers outside `ℚ(φ)`: the chain here is
-`dyad → Ω₈ → 9, 11, 13 → adjacency → spectrum`, and the characteristic polynomial of a `3 × 3`
-integer matrix lands in a cubic field as a matter of course. Deriving a quantity and that quantity
-lying in a given field are different things, and only the second is settled here.
-
-**What it is.** A plain arithmetic fact about the scene's spectrum, with no target in the corpus:
-no row claims the transport eigenvalues are golden. It rules out one shape of numerological fit
-(`λ = φ^k · c` with `c` rational) and nothing more. Recorded because the computation is exact and
-the eigenvalues had not been placed arithmetically anywhere, not because it constrains the engine.
+**Retraction retained.** This concerns field membership. A construction
+driven by golden recursion can produce integer matrices with cubic
+eigenvalues. The earlier claim excluding that construction is withdrawn.
 -/
 
 namespace D0.Spectral.TransportNotGolden
 
-/-- The transport cubic: the characteristic polynomial of the quotient matrix. -/
 def transport (x : ℚ) : ℚ := x ^ 3 - 359 * x - 2574
-
-/-- The reduced cubic governing the `b ≠ 0` branch. -/
 def reduced (x : ℚ) : ℚ := 4 * x ^ 3 - 359 * x + 1287
 
-/-- Integer divisors of `2574` — the only possible rational roots of the monic `transport`. -/
-def transportDivisors : List ℤ :=
-  [1, 2, 3, 6, 9, 11, 13, 18, 22, 26, 33, 39, 66, 78, 99, 117, 143, 198, 234, 286, 429, 858,
-   1287, 2574, -1, -2, -3, -6, -9, -11, -13, -18, -22, -26, -33, -39, -66, -78, -99, -117,
-   -143, -198, -234, -286, -429, -858, -1287, -2574]
+/-- Monicity reduces rational roots to integers. A single reduction
+modulo 5 then rules out every integer at once. -/
+theorem transport_no_integer_root (n : ℤ) : n ^ 3 - 359 * n - 2574 ≠ 0 := by
+  have h : ∀ x : ZMod 5, x ^ 3 - 359 * x - 2574 ≠ 0 := by decide
+  intro he
+  apply h n
+  exact_mod_cast congrArg (Int.cast : ℤ → ZMod 5) he
 
-/-- Divisors of `1287`, the constant term of `reduced`. -/
-def redNumerators : List ℤ :=
-  [1, 3, 9, 11, 13, 33, 39, 99, 117, 143, 429, 1287,
-   -1, -3, -9, -11, -13, -33, -39, -99, -117, -143, -429, -1287]
+open Polynomial in
+theorem transport_no_rational_root (q : ℚ) : transport q ≠ 0 := by
+  let f : Polynomial ℤ := X^3 - (C 359 * X + C 2574)
+  have hm : f.Monic := by
+    apply monic_X_pow_sub
+    apply lt_of_le_of_lt (b := (1 : WithBot ℕ))
+    · compute_degree
+    · decide
+  intro h
+  unfold transport at h
+  have he : aeval q f = 0 := by simp [f, map_ofNat, ← sub_sub, h]
+  obtain ⟨n, hn, _⟩ := exists_integer_of_is_root_of_monic hm he
+  change q = (n : ℚ) at hn
+  rw [hn] at h
+  exact transport_no_integer_root n (by exact_mod_cast h)
 
-/-- Divisors of `4`, the leading coefficient of `reduced`. -/
-def redDenominators : List ℤ := [1, 2, 4]
-
-/-- **`transport` has no rational root.** Monic, so a rational root is an integer dividing `2574`;
-none is. -/
-theorem transport_no_rational_root :
-    ∀ n ∈ transportDivisors, n ^ 3 - 359 * n - 2574 ≠ 0 := by decide
-
-/-- **`reduced` has no rational root.** Clearing denominators in `4(p/q)³ − 359(p/q) + 1287 = 0`
-gives `4p³ − 359pq² + 1287q³ = 0`; no admissible pair satisfies it. -/
-theorem reduced_no_rational_root :
-    ∀ p ∈ redNumerators, ∀ q ∈ redDenominators,
-      4 * p ^ 3 - 359 * p * q ^ 2 + 1287 * q ^ 3 ≠ 0 := by decide
+/-- The component equation is just the same cubic at `−2a`. -/
+theorem reduced_no_rational_root (a : ℚ) : reduced a ≠ 0 := by
+  intro h
+  apply transport_no_rational_root (-2*a)
+  unfold transport
+  unfold reduced at h
+  linear_combination -2 * h
 
 /-- **The substitution step.** If the `√5` component vanishes with `b ≠ 0`, then `5b² = 359 − 3a²`,
 and the rational component becomes the reduced cubic (up to the factor `−2`). -/
@@ -98,16 +68,33 @@ theorem golden_component_reduction (a b : ℚ) (hb : b ≠ 0)
   unfold reduced
   linarith [this]
 
-/-- **No root of the transport cubic lies in `ℚ(√5)`.** Both components of
-`(a + b√5)³ − 359(a + b√5) − 2574` cannot vanish together: the `b = 0` branch needs a rational root
-of `transport`, the `b ≠ 0` branch a rational root of `reduced`, and neither exists. -/
-theorem no_golden_transport_mode (a b : ℚ)
-    (h1 : a ^ 3 + 15 * a * b ^ 2 - 359 * a - 2574 = 0)
-    (h2 : 3 * a ^ 2 * b + 5 * b ^ 3 - 359 * b = 0) :
-    (b = 0 → transport a = 0) ∧ (b ≠ 0 → reduced a = 0) := by
-  refine ⟨?_, ?_⟩
-  · intro hb; subst hb; unfold transport; linarith [h1]
-  · intro hb; exact (golden_component_reduction a b hb h2).2 h1
+/-- Independent rational and irrational coefficients cannot both vanish. -/
+theorem no_golden_components (a b : ℚ)
+    (h₁ : a^3 + 15*a*b^2 - 359*a - 2574 = 0)
+    (h₂ : 3*a^2*b + 5*b^3 - 359*b = 0) : False := by
+  by_cases hb : b = 0
+  · exact transport_no_rational_root a (by simpa [hb, transport] using h₁)
+  exact reduced_no_rational_root a ((golden_component_reduction a b hb h₂).2 h₁)
+
+theorem no_golden_transport_mode (a b : ℚ) :
+    let x := (a : ℝ) + b * Real.sqrt 5
+    x^3 - 359*x - 2574 ≠ 0 := by
+  intro x h
+  let u := a^3 + 15*a*b^2 - 359*a - 2574
+  let v := 3*a^2*b + 5*b^3 - 359*b
+  have he : (u : ℝ) + v * Real.sqrt 5 = 0 := by
+    dsimp [u, v]
+    push_cast
+    unfold x at h
+    linear_combination h - (3*a*b^2 + b^3 * Real.sqrt 5) * D0.sqrt_five_sq
+  by_cases hv : v = 0
+  · rw [hv, Rat.cast_zero, zero_mul, add_zero] at he
+    exact no_golden_components a b (show u = 0 by exact_mod_cast he) hv
+  apply D0.irrational_sqrt_five
+  refine ⟨-u/v, ?_⟩
+  push_cast
+  rw [div_eq_iff (by exact_mod_cast hv : (v : ℝ) ≠ 0)]
+  linarith
 
 /-- **The three modes are real and separated**, bracketed by integer sign changes:
 one root in `(21, 22)`, one in `(-10, -9)`, one in `(-13, -12)`. -/

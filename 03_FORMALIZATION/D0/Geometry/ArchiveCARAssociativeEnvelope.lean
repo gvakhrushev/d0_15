@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.LinearAlgebra.Trace
 import D0.Geometry.ArchiveCARDegreePreserving
 import D0.Geometry.ArchiveFockIntrinsicCommutant
 
@@ -225,5 +226,31 @@ theorem car_unital_envelope_dimension :
       Fintype.card {s : ArchiveFockState // fockDegree s = 3} ^ 2 +
       Fintype.card {s : ArchiveFockState // fockDegree s = 4} ^ 2 = 70 :=
   degreePreservingEndomorphismDimension
+
+/-- For the *full* matrix algebra a unital action splits the dimension
+equally among the 16 diagonal projectors. This assumes the matrix algebra,
+which is larger than the number-preserving algebra counted above. -/
+theorem fock_matrix_dimension_multiple {K V : Type*}
+    [Field K] [CharZero K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    (ρ : Matrix ArchiveFockState ArchiveFockState K →ₐ[K] Module.End K V) :
+    16 ∣ Module.finrank K V := by
+  classical
+  let v : ArchiveFockState := fun _ => false
+  let e : ArchiveFockState → ArchiveFockState → Matrix ArchiveFockState ArchiveFockState K :=
+    fun i j => Matrix.single i j (1 : K)
+  have prod (i j k) : ρ (e i j) * ρ (e j k) = ρ (e i k) := by
+    rw [← map_mul]
+    simp [e]
+  have hp : IsIdempotentElem (ρ (e v v)) := prod v v v
+  let d := Module.finrank K (LinearMap.range (ρ (e v v)))
+  have h (i) : LinearMap.trace K V (ρ (e i i)) = (d : K) := by
+    rw [← prod i v i, LinearMap.trace_mul_comm, prod]
+    exact ((LinearMap.isProj_range_iff_isIdempotentElem _).mpr hp).trace
+  have total : ∑ i, e i i = 1 := Matrix.sum_single_one
+  have ht := congrArg (fun a => LinearMap.trace K V (ρ a)) total
+  simp only [map_sum, h, map_one, LinearMap.trace_one, Finset.sum_const,
+    Finset.card_univ, card_archive_fock_state, nsmul_eq_mul] at ht
+  refine ⟨d, ?_⟩
+  exact_mod_cast ht.symm
 
 end D0.Geometry

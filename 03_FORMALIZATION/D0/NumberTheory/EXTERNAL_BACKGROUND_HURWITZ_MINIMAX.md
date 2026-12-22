@@ -1,83 +1,31 @@
-# EXTERNAL_BACKGROUND_HURWITZ_MINIMAX
+# Two different questions called Hurwitz
 
-## Exact Theorem Missing
+## Which ranks survive integer doubling?
 
-This file records external mathematical background, not an active D0-core
-dependency.  Local D0 dimensions 1/2/4/8 are closed in
-`D0.Algebra.D0InternalDimensionSelector`; the external upstream theorem is the
-global classification statement:
+Start at $\mathbb Z$ and iterate the [Cayley–Dickson product](../Algebra/CayleyDickson.lean).
+At depth $k$ the additive lattice has rank $2^k$. In this tower the following
+three conditions are [equivalent](../Algebra/D0InternalDimensionSelector.lean).
 
-```lean
-def globalHurwitzLagrangeClassificationStatement : Prop :=
-  forall n : Nat,
-    GlobalHurwitzDivisionDimension n -> d0AdmissibleInternalDimension n
-```
+* The sum of squared coordinates is multiplicative.
+* Two nonzero elements always have nonzero product.
+* $k\le 3$.
 
-Equivalently, every global normed-division/Hurwitz-Lagrange dimension must be
-one of the four locally witnessed dimensions:
+Expand the octonion identity once. It restricts along $x\mapsto(x,0)$ to
+the earlier levels. Positivity excludes zero divisors there. The
+[explicit zero product at depth four](../Algebra/SedenionTower.lean)
+persists under the same inclusions. This proves both implications for
+every depth.
 
-```lean
-theorem global_hurwitz_lagrange_classification :
-  forall n : Nat,
-    GlobalHurwitzDivisionDimension n ->
-      n = 1 \/ n = 2 \/ n = 4 \/ n = 8
-```
+[The external question](../Algebra/HurwitzLocalBoundary.lean) ranges over
+all unital bilinear maps on nonzero real Euclidean spaces that compose the
+squared norm. `remaining_hurwitz_open_is_single_precise_statement`
+rewrites the conclusion using the set of four ranks. Proving it for all such
+maps would require a separate classification theorem.
 
-## Mathlib Modules Searched
+## Which phase maximizes the period-one expression?
 
-- `Mathlib.Algebra.ContinuedFractions.*`
-- `Mathlib.Algebra.ContinuedFractions.Computation.*`
-- `Mathlib.NumberTheory.DiophantineApproximation.Basic`
-- `Mathlib.NumberTheory.DiophantineApproximation.ContinuedFractions`
-- `Mathlib.Analysis.SpecificLimits.Fibonacci`
-
-The available API covers continued-fraction computations and approximation
-infrastructure, but not a ready global Hurwitz/Lagrange classification theorem
-that can discharge the exact D0 statement above.
-
-## Dependencies Needed
-
-- an upstream predicate/API for global normed-division/Hurwitz-Lagrange
-  dimensions;
-- a classification theorem proving that only 1, 2, 4, and 8 satisfy that
-  global predicate;
-- a compatibility lemma connecting the upstream predicate to
-  `GlobalHurwitzDivisionDimension`.
-
-## Already Proved In Lean
-
-Module: `D0.NumberTheory.HurwitzMinimaxPhi`
-
-- `alphaD0_eq_phi_inv_sq`
-- `alphaD0_eq_two_sub_phi`
-- `unique_D0_phase_generator`
-- `unique_D0_phase_generator_is_phi_inv_sq`
-- `alphaD0_cf_head`
-- `alphaD0_cf_second`
-- `alphaD0_cf_tail_ones`
-- `alphaD0_convergents_numerators_fibonacci`
-- `alphaD0_convergents_denominators_fibonacci`
-- `periodOneTail_fixed_point`
-- `periodOnePhase_one_eq_alphaD0`
-- `periodOneBadApproxConstant_max_at_one`
-- `alphaD0_is_extremal_among_period_one_contfrac`
-- `HURWITZ_MINIMAX_D0_CLASS_PROVED`
-
-Module: `D0.Algebra.HurwitzLocalBoundary`
-
-- `dim_one_admissible`
-- `dim_two_admissible`
-- `dim_four_admissible`
-- `dim_eight_admissible`
-- `dim_one_has_local_finite_witness`
-- `dim_two_has_local_finite_witness`
-- `dim_four_has_local_finite_witness`
-- `dim_eight_has_local_finite_witness`
-- `hurwitz_local_boundary_split`
-- `remaining_hurwitz_open_is_single_precise_statement`
-
-## What Remains
-
-The D0-relevant local dimensions and finite witnesses are proved internally.
-They are not promoted to the global classification theorem; the global theorem
-is no longer an active D0 core dependency.
+[HurwitzMinimaxPhi](HurwitzMinimaxPhi.lean) studies the response phase
+$\varphi^{-2}$ and the specified expression $1/\sqrt{a^2+4}$ at integers
+$a\ge 1$. Its maximum is $1/\sqrt5$ at $a=1$. This comparison concerns a
+family of continued-fraction tails. It supplies no hypothesis about real
+algebras, and the dimension proof does not use it.

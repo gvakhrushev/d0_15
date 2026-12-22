@@ -2,13 +2,11 @@ import Mathlib.Data.List.Nodup
 import Mathlib.Tactic
 
 /-!
-# D0-TOTAL-EXTENSION-PRIMITIVES-INDEPENDENCE-OWNER-001 — minimal extension primitives are independent
+# D0-TOTAL-EXTENSION-PRIMITIVES-INDEPENDENCE-OWNER-001 — the original eleven codes
 
-The eleven surviving extension needs each reduce to ONE typed missing primitive. Encode each as a
-signature `(id, type-code, lane-family)`. The signatures are pairwise distinct (`Nodup`), so no two
-primitives collapse into one (no merge), and within the present core none is derivable from another
-(the derive-relation is empty) nor forced by the current axiomatics (none is "forced because useful").
-This is the formal witness behind `extension_primitive_independence_matrix.csv`.
+Here `derives` and `forcedByCore` are input lists. Their emptiness is definitional.
+A distinct code does not exclude a mathematical map between two entries.
+The larger catalogue and its declared edges are checked in Python.
 -/
 
 namespace D0.Verification.TotalExtensionPrimitiveMinimality
@@ -33,29 +31,27 @@ def primSig : List (ℕ × ℕ × ℕ) :=
 /-- Exactly eleven primitives. -/
 theorem prim_count : primSig.length = 11 := by decide
 
-/-- **No merge / no collapse**: the eleven signatures are pairwise distinct. -/
+/-- The eleven signatures are pairwise distinct. -/
 theorem prim_signatures_distinct : primSig.Nodup := by decide
 
-/-- **No derivation**: within the present core, no primitive is derivable from another (empty relation). -/
+/-- The original relation has no recorded edges. -/
 def derives : List (ℕ × ℕ) := []
 
-theorem no_primitive_derives_another : ∀ p ∈ derives, p.1 ≠ p.1 → False := by
-  intro p hp; simp [derives] at hp
+theorem no_primitive_derives_another : ∀ p, p ∉ derives := by
+  simp [derives]
 
-/-- **None forced by core**: each primitive is a genuine missing object (none "forced because useful"). -/
+/-- The input list of forced entries is empty. -/
 def forcedByCore : List ℕ := []
 
 theorem none_forced_by_core : forcedByCore = [] := rfl
 
-/-- The three lane-families that need ≥2 primitives still have distinct primitives (no in-family collapse):
-lane A has 3, lane B has 2, lane G has 3. -/
+/-- Counts of the three families with multiple entries. -/
 theorem in_family_distinct :
     (primSig.filter (·.2.2 = 1)).length = 3 ∧
     (primSig.filter (·.2.2 = 2)).length = 2 ∧
     (primSig.filter (·.2.2 = 7)).length = 3 := by decide
 
-/-- **D0-TOTAL-EXTENSION-PRIMITIVES-INDEPENDENCE-OWNER-001.** Eleven primitives, pairwise-distinct
-signatures (no merge), empty derive-relation (no derivation), none forced by the present core. -/
+/-- Length, distinct signatures and the two declared empty lists. -/
 theorem total_extension_primitive_independence :
     primSig.length = 11 ∧ primSig.Nodup ∧ derives = [] ∧ forcedByCore = [] :=
   ⟨prim_count, prim_signatures_distinct, rfl, rfl⟩

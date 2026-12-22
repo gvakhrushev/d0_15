@@ -1,8 +1,23 @@
 #!/usr/bin/env python3
+"""Validate sources and derived views. The default mode never writes files."""
 from __future__ import annotations
+import argparse
 from pathlib import Path
 import csv, re, sys, collections, os
 from csv_integrity import record_width_errors
+from frontier_links import check_summaries, check_topics
+
+import audit_lean_claim_references
+import book_markdown_audit
+import lint_claim_strength
+import registry_views
+from research_claims import route_reviews
+from research_graph import read_relations
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--refresh", action="store_true",
+                    help="regenerate stale book, registry, Lean and work views after checking inputs")
+args = parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / '02_REGISTRY'
@@ -46,6 +61,12 @@ assumptions=read_csv(REG/'assumptions.csv', ['assumption_id','lean_file','claim_
 support=read_csv(REG/'formal_support.csv', ['lean_module','lean_file','role','referenced_by'])
 aliases=read_csv(REG/'aliases.csv', ['legacy_id','kind','canonical_claim_id','first_reference','note'])
 
+try:
+    check_topics(REG)
+    check_summaries(REG)
+except (ValueError, OSError, csv.Error, KeyError) as error:
+    err(f'frontier: {error}')
+
 # IDs are unique and nonempty.
 for rows,key,label in [(claims,'claim_id','claim'),(assumptions,'assumption_id','assumption')]:
     vals=[r.get(key,'').strip() for r in rows]
@@ -56,6 +77,12 @@ for rows,key,label in [(claims,'claim_id','claim'),(assumptions,'assumption_id',
 claim_ids={r['claim_id'].strip() for r in claims}
 assump_ids={r['assumption_id'].strip() for r in assumptions}
 alias_ids={r['legacy_id'].strip() for r in aliases}
+
+try:
+    route_reviews(REG, claim_ids)
+    read_relations(REG, claim_ids)
+except (ValueError, OSError, TypeError, KeyError) as error:
+    err(f'claim links: {error}')
 
 # Registry notes describe current scope, not development-session history.
 process_note_re = re.compile(
@@ -133,7 +160,7 @@ for r in claims:
         elif len(ps)>1: err(f"{r['claim_id']}: ambiguous cert {b}: {[str(x.relative_to(ROOT)) for x in ps]}")
 
 # Every claim-like ID in books resolves to registry or assumptions.
-id_re=re.compile(r'\bD0-[A-Z0-9][A-Z0-9._-]*-\d{3}\b')
+id_re=re.compile(r'\bD0-[A-Z0-9][A-Z0-9._-]*-\d{3}[A-Z]?\b')
 unknown=collections.defaultdict(set)
 for b in BOOKS.glob('BOOK_*.md'):
     for cid in id_re.findall(b.read_text(errors='ignore')):
@@ -161,6 +188,29 @@ for top in [BOOKS,REG,CERT,LEAN,ROOT/'05_EXPERIMENTS',ROOT/'tools']:
         for old in legacy:
             if old in text:
                 err(f'{p.relative_to(ROOT)} contains legacy token {old}')
+
+if not errors:
+    if book_markdown_audit.main():
+        err("book or navigation check failed")
+    if lint_claim_strength.main([]):
+        err("claim-strength check failed")
+    missing, checked = audit_lean_claim_references.find_unresolved(ROOT)
+    for claim, name in sorted(missing):
+        err(f"{claim}: missing Lean declaration {name}")
+    if not missing:
+        print(f"PASS lean_reference_names={checked}")
+
+if not errors:
+    try:
+        changed = registry_views.synchronize(ROOT, refresh=args.refresh)
+        for path in changed:
+            print("UPDATED" if args.refresh else "STALE", path)
+        if changed and not args.refresh:
+            err("run python3 -B tools/validate_repo.py --refresh to regenerate these files")
+        else:
+            print("PASS generated views")
+    except (ValueError, KeyError, OSError, csv.Error) as exc:
+        err(f"generated views: {exc}")
 
 print(f'claims={len(claims)} assumptions={len(assumptions)} aliases={len(aliases)} formal_support={len(support)} lean_closure={len(closure)}')
 for w in warnings[:100]: print('WARN',w)

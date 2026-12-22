@@ -1,0 +1,28 @@
+Exact: C=x*A-B, D=y*A-B (zero-form equations), golden contrast and path cancellation
+Overlap 0.0 new archive masses [0.94427191 0.94427191]
+Overlap 0.0 new archive masses [0. 0.]
+Overlap 0.0 new archive masses [0.94427191 0.        ]
+Overlap 0.180339887 new archive masses [0.84330629 0.84330629]
+bits/tape=1 L=18 dim=32 maximum tape test error=2.22e-15
+full-name quadratic loss: exact derivative 30.31083506, symmetric estimate 30.31083505
+dB/dq=2.98780863574e-45, archive alone=1.49390431787e-45, ratio=0.5, opposite ratio=-3.29e-17
+J01 tapes+status exact, old o leakage^2=0.41579, overlap=0.02598688, dB=-3.72895691107e-46, dB/common=-0.124805747813
+J12 tapes+status exact, old o leakage^2=1.903143e-31, overlap=4.793027e-33, dB=0, dB/common=0
+hidden rotation: symmetric dimension 24/32, dB=-5.76155528406e-47, dB/common=-0.019283548535, scale=51.8576753747, combined/common=1.315e-16
+both blanks correct before copying the status=0.501552810008
+ordered=False parity one=0.472135955 antisymmetric weight=0 two-lap old label overlap=2.937583893e-33
+both blanks correct before copying the status=0.278640450004
+ordered=True parity one=0.472135955 antisymmetric weight=0.2360679775 two-lap old label overlap=0.001448198943
+tail / lower bound on first hidden moment < 2.0475e-37
+bits/tape=2 L=24 dim=128 maximum tape test error=2.22e-15
+full-name quadratic loss: exact derivative 121.2433402, symmetric estimate 121.2433402
+dB/dq=-1.42428117642e-62, archive alone=-7.12140588212e-63, ratio=0.5, opposite ratio=7.39e-166
+J01 tapes+status exact, old o leakage^2=1.66316, overlap=0.02598688, dB=1.7775847732e-63, dB/common=-0.124805747813
+J12 tapes+status exact, old o leakage^2=7.389639e-31, overlap=3.775802e-33, dB=0, dB/common=-0
+hidden rotation: symmetric dimension 72/128, dB=2.74651951931e-64, dB/common=-0.019283548535, scale=51.8576753747, combined/common=-2.875e-16
+both blanks correct before copying the status=0.501552810008
+ordered=False parity one=0.472135955 antisymmetric weight=0 two-lap old label overlap=6.437571302e-33
+both blanks correct before copying the status=0.278640450004
+ordered=True parity one=0.472135955 antisymmetric weight=0.2360679775 two-lap old label overlap=0.001448198943
+tail / lower bound on first hidden moment < 4.5168e-53
+GR_closed=false

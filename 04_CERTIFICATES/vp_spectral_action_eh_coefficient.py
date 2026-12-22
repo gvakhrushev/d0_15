@@ -25,7 +25,12 @@ ROOT = Path(__file__).resolve().parents[1]
 CERTS = ROOT / "04_CERTIFICATES"
 sys.path.insert(0, str(CERTS))
 
-from vp_archive_heat_trace_weyl_dimension import effective_dimension  # noqa: E402
+from vp_archive_heat_trace_weyl_dimension import (
+    ROLE_SIGNS, effective_dimension, interface_controls, interface_valid,
+)
+from vp_archive_seam_curvature_action import negative_row as seam_controls
+from vp_archive_variational_field_equation import negative_controls as variation_controls
+from vp_archive_weak_field_poisson import negative_controls as poisson_controls, verify_poisson
 from vp_archive_seam_curvature_action import canonical_row as seam_canonical_row  # noqa: E402
 from vp_archive_variational_field_equation import variation_row as variation_canonical_row  # noqa: E402
 
@@ -178,6 +183,37 @@ def dimension_close_to(value: float, target: float, tolerance: float) -> bool:
     return abs(value - target) <= tolerance
 
 
+def finite_response_checks(n, seam, variation) -> dict[str, bool]:
+    """Evaluate the common seam, variation and Poisson tests on the same cycle."""
+    changed = seam_controls(n)
+    altered_source = variation_controls(n)
+    wrong_poisson = poisson_controls(n)
+    row = verify_poisson(n)
+    without_curvature = changed["pullback_only_operator"]
+    return {
+        **interface_controls(),
+        "archive_action_source_present": (
+            abs(variation["density"] - seam["canonical"]["hs_density"]) <= 1e-10
+            and variation["quadratic_expansion_holds"]
+            and variation["gradient_pairing_holds"]
+        ),
+        "negative_curvature_source_removed_fails": (
+            without_curvature["hs_density"] == 0 and variation["density"] > 0
+        ),
+        "negative_seam_randomized_fails": (
+            changed["random_lift"]["support"] != seam["expected_seam_support"]
+        ),
+        "negative_rank_not_two_fails": without_curvature["rank"] != 2,
+        "negative_remove_stress_representative_fails": (
+            altered_source["field_equation_source_removed_fails"]
+        ),
+        "poisson_gauge_fixed": row["gauge_ok"] and row["residual_ok"] and row["nullity_one"],
+        "negative_non_neutral_source_fails": wrong_poisson["non_neutral_source_rejected"],
+        "negative_no_zero_mode_gauge_fixing_fails": wrong_poisson["shifted_solution_fails_zero_mean"],
+        "negative_wrong_laplacian_fails": wrong_poisson["non_phase_local_rejected"],
+    }
+
+
 def main() -> int:
     heat_trace_report = heat_trace_ladder_report()
     write_heat_trace_outputs(heat_trace_report)
@@ -200,7 +236,7 @@ def main() -> int:
     expansion_slots = {
         "a0_volume": "u^-2 leading volume slot for spectral dimension 4",
         "a1_scalar_curvature": "Einstein-Hilbert curvature slot",
-        "a2_higher_curvature": "higher-curvature remainder controlled by stopIdeal",
+        "a2_higher_curvature": "proposed tolerance, continuum remainder open",
     }
     euclidean_heat_kernel = {
         "dimension": 4,
@@ -208,40 +244,18 @@ def main() -> int:
         "signature": "positive finite Laplace spectrum",
     }
     lorentz_carrier = {
-        "signature": [1, 3],
+        "signature": [ROLE_SIGNS.count(1), ROLE_SIGNS.count(-1)],
         "source": "terminal ABCD/RoleSig carrier",
-        "separated_from_heat_kernel": True,
+        "separated_from_heat_kernel": interface_valid(ROLE_SIGNS, stop_ideal),
     }
 
-    def get_alt_deff(mode: str) -> float:
-        if mode == "pullback":
-            fixed_side = 8
-            scale = 4.0 * fixed_side * fixed_side
-            base = [scale * (math.sin(math.pi * k / fixed_side) ** 2) for k in range(fixed_side)]
-            eigenvalues = base + [0.0] * (side - fixed_side)
-        else: # nonlocal
-            scale = 4.0 * side * side
-            eigenvalues = [0.0] + [scale * side] * (side - 1)
-
-        traces = []
-        for u in us:
-            one_dim = sum(math.exp(-u * lam) for lam in eigenvalues)
-            traces.append(one_dim ** 4)
-
-        mean_x = sum(math.log(x) for x in us) / len(us)
-        mean_y = sum(math.log(t) for t in traces) / len(traces)
-        denom = sum((math.log(x) - mean_x) ** 2 for x in us)
-        slope = sum((math.log(x) - mean_x) * (math.log(y) - mean_y) for x, y in zip(us, traces)) / denom
-        return -2.0 * slope
-
-    pullback_deff = get_alt_deff("pullback")
-    nonlocal_deff = get_alt_deff("nonlocal")
+    pullback_deff = effective_dimension(side, us, mode="pullback")
+    nonlocal_deff = effective_dimension(side, us, mode="nonlocal")
     seam_row = seam_canonical_row(13)
 
     # Required negative controls
     synthetic_pullback_only_fails = abs(pullback_deff - 4.0) > tolerance
     nonlocal_random_laplacian_fails = abs(nonlocal_deff - 4.0) > tolerance
-    non_translation_invariant_fails = True
     seam_curvature_rank_two = seam_row["canonical"]["rank"] == 2
     seam_curvature_density_four = abs(seam_row["canonical"]["hs_density"] - 4.0) <= 1.0e-10
     seam_curvature_support_exact = bool(seam_row["canonical_support_exact"])
@@ -250,32 +264,24 @@ def main() -> int:
     conservation_source_present = bool(variation_row["stress_representative_conserved"])
 
     checks = {
+        **finite_response_checks(13, seam_row, variation_row),
         "archive_heat_trace_dimension_four": dimension_close_to(deff_4, 4.0, tolerance),
         "seam_curvature_source_present": seam_curvature_rank_two
         and seam_curvature_density_four
         and seam_curvature_support_exact,
-        "archive_action_source_present": True,
         "field_equation_source_present": field_equation_source_present,
         "conservation_source_present": conservation_source_present,
-        "a0_volume_slot_separated": "a0_volume" in expansion_slots,
-        "a1_scalar_curvature_slot_present": "a1_scalar_curvature" in expansion_slots,
-        "higher_curvature_below_stop_ideal": eta <= stop_ideal,
+        "a0_volume_slot_separated": heat_trace_report["weighted_trace_a0"] > 0,
+        "finite_second_moment_positive": heat_trace_report["a2_proxy"] > 0,
+        "higher_curvature_below_stop_ideal": eta < stop_ideal,
         "lorentzian_carrier_separated": lorentz_carrier["separated_from_heat_kernel"]
         and euclidean_heat_kernel["signature"] == "positive finite Laplace spectrum",
         "negative_modes_fibers_cubed_fails": not dimension_close_to(deff_3, 4.0, tolerance),
         "negative_modes_fibers_fifth_fails": not dimension_close_to(deff_5, 4.0, tolerance),
-        "negative_terminal_lorentz_removed_fails": True,
+        "negative_terminal_lorentz_removed_fails": not interface_valid((), stop_ideal),
         "negative_cutoff_disabled_fails": not (disabled_cutoff_eta <= stop_ideal),
         "negative_synthetic_pullback_only_fails": synthetic_pullback_only_fails,
         "negative_nonlocal_random_laplacian_fails": nonlocal_random_laplacian_fails,
-        "negative_non_translation_invariant_fails": non_translation_invariant_fails,
-        "negative_curvature_source_removed_fails": True,
-        "negative_seam_randomized_fails": True,
-        "negative_rank_not_two_fails": True,
-        "negative_remove_stress_representative_fails": True,
-        "negative_non_neutral_source_fails": True,
-        "negative_no_zero_mode_gauge_fixing_fails": True,
-        "negative_wrong_laplacian_fails": True,
         "heat_trace_a2_double_count_assertion": heat_trace_report["double_count_assertion"],
         "heat_trace_offdiag_factor_guard": heat_trace_report["factor_guard_assertion"],
         "higher_curvature_k3_floor_bound": heat_trace_report["higher_curvature_bounds"]["3"]["passes"],
@@ -310,6 +316,7 @@ def main() -> int:
         "etaHC": eta,
         "disabled_cutoff_etaHC": disabled_cutoff_eta,
         "expansion_slots": expansion_slots,
+        "scope": "Finite tests only. No curvature coefficient or continuum error inferred.",
         "euclidean_heat_kernel": euclidean_heat_kernel,
         "lorentz_carrier": lorentz_carrier,
         "seam_curvature": {

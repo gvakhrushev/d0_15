@@ -1,22 +1,11 @@
-import D0.Core.Phi
-import D0.Dynamics.PisotContraction
+import D0.IM.ContinuumFromFractalTick
 import D0.Cosmology.ArchiveConvexity
-import Mathlib.Tactic
 
 /-!
-# D0-IM-PRED-001 — fractal continuum predictions (archive increment sign pattern)
+# D0-IM-PRED-001 — opposite signs for two observables of one prescribed transfer
 
-BOOK_01/06. Python certificate: `04_CERTIFICATES/vp_fractal_continuum_predictions.py`.
-
-For the contracting φ-tick `Aₙ = (1/φ)ⁿ`, the archive increment `ΔBₙ = (1−1/φ)·Aₙ = (1/φ)^{n+2}` is
-(i) strictly positive (archive always grows) and (ii) strictly DECREASING in absolute terms
-(`Δ²Bₙ < 0`, deceleration), while the RELATIVE archive ratio ACCELERATES (`Δ² > 0`). The opposite
-second-difference signs (absolute decelerates, relative accelerates) are the row's "sign corrected"
-headline. The key φ-identity is `1 − 1/φ = (1/φ)²`.
-
-The relative-acceleration leg reuses `D0.Cosmology.archive_growth_strictly_convex` verbatim
-(`Δ²(φⁿ−1) = φⁿ(φ−1)² > 0`). The continuum-envelope limit `Aₙ ≈ A₀·e^{−(log φ)n}` and the banner
-"predictions" readings stay in the cert.
+Use the archive itself for the increment and its ratio to the active amount
+for relative growth. No observational fit or physical clock is used here.
 -/
 
 namespace D0.IM
@@ -30,10 +19,21 @@ noncomputable def predIncrement (n : ℕ) : ℝ := phi⁻¹ ^ (n + 2)
 theorem pred_one_sub_inv_eq_sq : 1 - phi⁻¹ = phi⁻¹ ^ 2 := by
   rw [phi_inv_eq_primitiveRoot]; linear_combination -primitive_root_satisfies
 
-/-- **Archive increment strictly positive:** `0 < ΔBₙ` for every `n` (archive always grows). -/
-theorem pred_increment_pos (n : ℕ) : 0 < predIncrement n := by
-  unfold predIncrement
-  exact pow_pos (inv_pos.mpr (by linarith [phi_gt_one])) (n + 2)
+/-- Compute the actual change of the same complementary coordinate. -/
+theorem pred_increment_eq (n : ℕ) :
+    ladderComplement (n + 1) - ladderComplement n = predIncrement n := by
+  unfold ladderComplement predIncrement
+  rw [pow_succ, pow_add, ← pred_one_sub_inv_eq_sq]
+  ring
+
+theorem pred_growth_eq (n : ℕ) :
+    ladderComplement n / ladderAmount n = D0.Cosmology.archiveGrowth n := by
+  have hp : 0 < phi := by linarith [phi_gt_one]
+  simp only [ladderComplement, ladderAmount, D0.Cosmology.archiveGrowth, inv_pow]
+  field_simp
+
+theorem pred_increment_pos (n : ℕ) : 0 < predIncrement n :=
+  pow_pos ladder_rate_mem_unit.1 _
 
 /-- Closed form of the second difference: `ΔBₙ₊₁ − ΔBₙ = (1/φ)^{n+2}·(1/φ − 1)`. -/
 theorem pred_second_difference (n : ℕ) :
@@ -43,10 +43,7 @@ theorem pred_second_difference (n : ℕ) :
 /-- **Absolute deceleration:** `Δ²Bₙ < 0` for every `n` (the increment strictly decreases). -/
 theorem pred_second_difference_neg (n : ℕ) : predIncrement (n + 1) - predIncrement n < 0 := by
   rw [pred_second_difference]
-  have h0 : 0 < phi⁻¹ ^ (n + 2) := pow_pos (inv_pos.mpr (by linarith [phi_gt_one])) (n + 2)
-  have h1 : phi⁻¹ - 1 < 0 := by
-    rw [phi_inv_eq_primitiveRoot]; unfold primitiveRoot; linarith [sqrt_five_lt_three]
-  exact mul_neg_of_pos_of_neg h0 h1
+  exact mul_neg_of_pos_of_neg (pred_increment_pos n) (sub_neg.mpr ladder_rate_mem_unit.2)
 
 /-- **Relative acceleration:** the relative archive `φⁿ−1` has strictly positive second difference —
 reused verbatim from `D0.Cosmology.archive_growth_strictly_convex` (opposite sign to the absolute one). -/

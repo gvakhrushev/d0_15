@@ -5,6 +5,7 @@ import D0.Active.NonzeroMatterSourceNeutrality
 import D0.Active.ScalarPoissonReduction
 import D0.Algebra.AlbertJordan
 import D0.Algebra.AlbertTrilinearInvariant
+import D0.Algebra.ArchiveCommutatorOperators
 import D0.Algebra.CayleyDickson
 import D0.Algebra.Clifford
 import D0.Algebra.CliffordThreeFamilies
@@ -169,6 +170,7 @@ import D0.Dynamics.ToralAutomorphism
 import D0.Dynamics.ToralSFTConjugacyNoGo
 import D0.Dynamics.ToralShiftEquivalence
 import D0.Dynamics.TraceHeatCapacityGravity
+import D0.Dynamics.TraceHeatLucasCore
 import D0.Dynamics.TwoTickSymplectic
 import D0.Edge.EdgeHolonomySelectorRevision
 import D0.Edge.HolonomyRamificationSeparation
@@ -366,10 +368,10 @@ import D0.Geometry.ArchiveCanonicalZeroModeProjector
 import D0.Geometry.ArchiveCartanLinkNoGo
 import D0.Geometry.ArchiveChainConnection
 import D0.Geometry.ArchiveChainCurvature
+import D0.Geometry.ArchiveCochainRefinement
 import D0.Geometry.ArchiveConcreteSpectralPropinquity
 import D0.Geometry.ArchiveCovariantCubicalDifferential
 import D0.Geometry.ArchiveCubicalCartan
-import D0.Geometry.ArchiveCubicalCoboundary
 import D0.Geometry.ArchiveCubicalCochainCarrier
 import D0.Geometry.ArchiveCubicalDifferential
 import D0.Geometry.ArchiveCurvatureDensity
@@ -434,7 +436,9 @@ import D0.Geometry.ArchiveTensorSeamCrossRoleNoGo
 import D0.Geometry.ArchiveTickGaugeFixing
 import D0.Geometry.ArchiveTwistedHodgeDirac
 import D0.Geometry.ArchiveTwoLimitSeparation
+import D0.Geometry.ArchiveVariationDomains
 import D0.Geometry.ArchiveVariationDual
+import D0.Geometry.ArchiveWeightedExterior
 import D0.Geometry.ArchiveWeightedHodgeDirac
 import D0.Geometry.ArchiveWeylDimensionVacuityNoGo
 import D0.Geometry.ConformalLaplacianTrace
@@ -516,6 +520,8 @@ import D0.Integration.V15.Feshbach
 import D0.Integration.V15.PhysicalBoundary
 import D0.Integration.V15.RawZone
 import D0.Integration.V15.Refinement
+import D0.Interface.MatterLocalization
+import D0.Interface.ScalarPoissonReduction
 import D0.LeptonClosure.BranchIndexUnique
 import D0.LeptonClosure.BranchRowMinimalExtension
 import D0.LeptonClosure.ObservableBranchCanonicity
@@ -592,6 +598,7 @@ import D0.ParallelClosure.CrossGate
 import D0.ParallelClosure.FiniteDavisKahanGapBound
 import D0.Passport.IceCubePhasonDecoherence
 import D0.Phase
+import D0.Phi
 import D0.Physics.ArchivePhasonDarkMatter
 import D0.Physics.GaloisLorentzSignature
 import D0.Physics.PhasonFlipInertia
@@ -605,6 +612,7 @@ import D0.Probability.EntropyCouplingKernel
 import D0.Probability.ForgettingChannelCP
 import D0.Probability.ForgettingChannelPTP
 import D0.Probability.HSTExternalInterface
+import D0.Probability.SubgaussianArchive
 import D0.Representation.ArchiveFiberConservation
 import D0.Representation.CompatibleInvolutionClassification
 import D0.Representation.CompletionResidualCollapse
@@ -629,6 +637,8 @@ import D0.Representation.PortFrameCovariance
 import D0.Representation.PreparationMemoryBound
 import D0.Representation.RoleRealStructureNoGo
 import D0.Representation.SourcePortPreparation
+import D0.Representation.TypedRepresentationFunctor
+import D0.Representation.TypedRepresentationFunctorClassification
 import D0.Representation.TypedRoleSceneAction
 import D0.Representation.VerifierSwapGradingNoGo
 import D0.Research.GoldenCurvatureKernel
@@ -722,6 +732,7 @@ import D0.Synthesis.RoleAssignmentNarrowing
 import D0.Synthesis.RoleModelDiscrimination
 import D0.Synthesis.RoleOrientationEOS
 import D0.Synthesis.SDECubicSpectralDisjointness
+import D0.Synthesis.SceneAnisotropyCapacityWeld
 import D0.Synthesis.SceneHeatKernel
 import D0.Synthesis.SceneInvariantOverdetermination
 import D0.Synthesis.SceneNormalizedQuotientDescent
@@ -760,6 +771,8 @@ import D0.Topology.ArchiveShiftTopology
 import D0.Topology.BoundaryBoundary
 import D0.Topology.DeloneInstance
 import D0.Topology.FiniteCochainNoAxion
+import D0.Topology.GenericTripartiteFirstHomologyRing
+import D0.Topology.GradedIncidenceComplex
 import D0.Topology.HodgeAlgebraicRealization
 import D0.Topology.SceneTopHomologyOrientation
 import D0.Topology.WitnessHalting

@@ -3,38 +3,10 @@ import Mathlib.NumberTheory.Real.Irrational
 import D0.NumberTheory.HurwitzClassCanonization
 
 /-!
-# D0-CASCADE-FLOOR-SCALE-RATIO-001 — a rational scale is captured (cascade floor 6→7)
+# D0-CASCADE-FLOOR-SCALE-RATIO-001 — excluding rational scales
 
-Fourth formalized floor of `D0-CASCADE-INSUFFICIENCY-CHAIN-001` (BOOK_01 §01.6.1c), owning the step
-*return without an external clock ⇒ the scale ratio is the fixed point of refinement*.
-
-```
-Floor        a rational scale ratio p/q
-Obligation   NON-CAPTURE — the ratio is not exactly matched at any finite stage
-insufficient every rational ratio IS captured: it is its own value at stage q
-control      irrational ratios exist and are never captured (√5, and φ itself)
-minimal      among the non-captured, M1⁺ canonization selects φ — owned upstream
-```
-
-**The M1 clause this instantiates.** §01.21.1 states it for rotation numbers: *any rational `p/q`
-is captured at some finite stage, becoming indistinguishable from a periodic catalogue entry, hence
-`⊥M1`*. The same clause is what selects the irrational Jones slot in
-`D0-JONES-SLOT-SELECTOR-001`. Here it is carried as a floor: rationality is exactly capturability,
-so a rational scale cannot be the self-consistent one.
-
-**Why the control matters.** "Not captured at any finite stage" would force nothing if nothing
-satisfied it. Irrationality is exhibited, so the obligation is a real requirement that rationals
-fail and some reals meet.
-
-**Where φ comes from, and where it does not.** This floor gets you to *irrational*, not to φ.
-Narrowing the survivors to φ is the separate, already-repaired step
-`D0-PHI-HURWITZ-CLASS-CANONIZATION-001`: Hurwitz selects the `GL(2,ℤ)` noble class, `M1⁺`
-canonization selects its minimal-description representative, and `x² − x − 1 = 0` comes out as the
-conclusion. Keeping the two apart is the point — collapsing them is exactly the error the route
-audit found elsewhere, where a floor was credited with a conclusion its premises did not reach.
-
-Honest scope: this owns *rationality ⇒ capture*. The identification of "capture at a finite stage"
-with the operational readout stage is the reading, owned by §01.21.1.
+The definition of `NonCaptured` is irrationality. Both `√5` and `φ`
+pass. The period-one rule is a separate condition.
 -/
 
 namespace D0.Foundation

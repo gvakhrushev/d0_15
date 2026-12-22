@@ -1,48 +1,43 @@
 #!/usr/bin/env python3
-"""D0 internal feedback resolvent finite certificate."""
-from __future__ import annotations
-
-import json
-from pathlib import Path
-from cert_runtime import output_path
+"""Test a Neumann remainder and construct an actual unitary feedback example."""
+import numpy as np
 
 
-ROOT = Path(__file__).resolve().parents[1]
-PASSPORT = ROOT / "05_EXPERIMENTS" / "VacuumFeedback"
+def verify(matrix, z, depth):
+    identity = np.eye(len(matrix))
+    step = z*matrix
+    ratio = np.linalg.norm(step, ord=np.inf)
+    if ratio >= 1:
+        raise ValueError("This geometric tail bound requires norm below one")
+    term = identity
+    total = term
+    for _ in range(depth):
+        term = term @ step
+        total = total + term
+    residual = identity - (identity-step) @ total
+    if not np.allclose(residual, term @ step, atol=1e-14, rtol=0):
+        raise AssertionError("incorrect finite Neumann remainder")
+    error = np.linalg.norm(np.linalg.inv(identity-step)-total, ord=np.inf)
+    if error > ratio**(depth+1)/(1-ratio)+1e-14:
+        raise AssertionError("tail bound violated")
 
 
-def matmul(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:
-    return [[sum(a[i][k] * b[k][j] for k in range(len(b))) for j in range(len(b[0]))] for i in range(len(a))]
-
-
-def eye(n: int) -> list[list[float]]:
-    return [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
-
-
-def main() -> int:
-    r = [[0.1, 0.2, 0.0], [0.15, 0.05, 0.1], [0.0, 0.1, 0.2]]
-    z = 0.7
-    c = eye(3)
-    rk = eye(3)
-    for k in range(1, 16):
-        rk = matmul(rk, r)
-        for i in range(3):
-            for j in range(3):
-                c[i][j] += (z**k) * rk[i][j]
-    PASSPORT.mkdir(parents=True, exist_ok=True)
-    result = {
-        "status": "PASS_INTERNAL_FEEDBACK_RESOLVENT",
-        "operator": "R_N = P U^dagger Q U P",
-        "retained_dim": 3,
-        "truncated_neumann_depth": 15,
-        "negative_controls": ["FAIL_EXTERNAL_MIRROR_MODEL"],
-    }
-    (PASSPORT / "internal_feedback_resolvent_summary.json").write_text(
-        json.dumps(result, indent=2) + "\n", encoding="utf-8"
-    )
-    output_path(__file__, Path(__file__).with_suffix(".results.json").name).write_text(json.dumps(result, indent=2) + "\n")
+def main():
+    # Preserve the old nonsymmetric numerical test as a generic resolvent.
+    verify(np.array([[.1, .2, 0], [.15, .05, .1], [0, .1, .2]]), .7, 15)
+    # In three orthogonal planes rotate two coordinates and fix the third pair.
+    c, s = np.diag([3/5, 12/13, 1]), np.diag([4/5, 5/13, 0])
+    u = np.block([[c, -s], [s, c]])
+    p = np.diag([1]*3+[0]*3)
+    q = np.eye(6)-p
+    f = p @ u.T @ q @ u @ p
+    expected = np.diag([16/25, 25/169, 0, 0, 0, 0])
+    if not (np.allclose(u.T @ u, np.eye(6)) and np.allclose(f, expected)):
+        raise AssertionError("bad split, rotation or feedback operator")
+    verify(f, .7, 15)
+    if np.allclose(f, p @ u.T @ p @ u @ p):
+        raise AssertionError("complement control failed")
     print("PASS_INTERNAL_FEEDBACK_RESOLVENT")
-    print("FAIL_EXTERNAL_MIRROR_MODEL")
     return 0
 
 

@@ -38,9 +38,12 @@ def main() -> dict:
     accelerated_flips = flip_count(accelerated, window)
     rewrite_cost = max(0, accelerated_flips - uniform_flips)
 
+    stopped = accelerated_transport(step=1, q=q, n=44, kick_tick=11, kick=-1)
+    stopped_flips = flip_count(stopped, window)
     checks = {
-        "uniform_admissible_transport_has_minimal_flip_count": uniform_flips == 1,
-        "acceleration_increases_window_crossing_events": accelerated_flips > uniform_flips,
+        "one_crossing_on_the_open_uniform_path": uniform_flips == 1,
+        "kick_plus_seven_gives_twelve_crossings": accelerated_flips == 12,
+        "kick_minus_one_keeps_the_path_inside": stopped_flips == 0,
         "flip_count_gives_nonzero_rewrite_cost": rewrite_cost > 0,
         "cost_is_integer_scale_free_before_si_calibration": isinstance(rewrite_cost, int),
     }
@@ -51,6 +54,7 @@ def main() -> dict:
         "window_size": len(window),
         "uniform_flips": uniform_flips,
         "accelerated_flips": accelerated_flips,
+        "stopped_flips": stopped_flips,
         "rewrite_cost": rewrite_cost,
         "checks": checks,
     }

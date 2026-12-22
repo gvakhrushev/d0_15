@@ -22,6 +22,9 @@ from cert_runtime import output_path
 
 import numpy as np
 
+from vp_archive_seam_curvature_action import archive_fibers, cycle_laplacian
+from vp_archive_variational_field_equation import lift_matrix, is_phase_local
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -32,27 +35,14 @@ STATUS = "PASS_ARCHIVE_WEAK_FIELD_POISSON"
 TOL = 1.0e-10
 
 
-def archive_fibers(n: int) -> int:
-    return n + 2
-
-
-def cycle_laplacian(size: int) -> np.ndarray:
-    if size < 3:
-        raise ValueError("cycle Laplacian cert expects size >= 3")
-    lap = np.zeros((size, size), dtype=float)
-    for i in range(size):
-        lap[i, i] = 2.0
-        lap[i, (i - 1) % size] = -1.0
-        lap[i, (i + 1) % size] = -1.0
-    return lap
-
-
 def solve_poisson_zero_mean(L: np.ndarray, rho: np.ndarray) -> np.ndarray:
     """Solve L φ = rho with sum(φ) = 0 using augmented system.
 
-    Since L is symmetric and has zero-mode (constant vector),
+    For a neutral source and a connected graph with constant zero-mode,
     solving (L + 1/N * J) φ = rho solves L φ = rho and sum(φ) = 0.
     """
+    if abs(np.sum(rho)) > TOL:
+        raise ValueError("A cycle source must sum to zero.")
     N = L.shape[0]
     A = L + np.ones((N, N)) / N
     return np.linalg.solve(A, rho)
@@ -85,7 +75,9 @@ def verify_poisson(n: int) -> dict[str, object]:
 
     # 5. Energy positive: phi.T @ L @ phi = phi[i] - phi[j]
     energy = float(phi @ L @ phi)
-    energy_ok = bool(energy > TOL)
+    energy_ok = bool(energy > TOL and abs(energy - (phi[i] - phi[j])) <= TOL)
+    # The two paths of length j and size-j act in parallel.
+    energy_ok = energy_ok and abs(energy - j*(size-j)/size) <= TOL
 
     # 6. Uniqueness modulo constant check:
     # If we add a constant, L (phi + c) = rho still holds.
@@ -94,12 +86,12 @@ def verify_poisson(n: int) -> dict[str, object]:
     eigenvalues, _ = np.linalg.eigh(L)
     # The smallest eigenvalue is 0. All other eigenvalues must be strictly positive since cycle is connected.
     sorted_evs = sorted(eigenvalues)
-    nullity_one = bool(sorted_evs[0] < TOL and sorted_evs[1] > TOL)
+    nullity_one = bool(abs(sorted_evs[0]) < TOL and sorted_evs[1] > TOL)
 
     # 7. Green's function symmetry check
     # G = inv(L + 1/N * J)
     G = np.linalg.inv(L + np.ones((size, size)) / size)
-    green_symmetric = bool(np.allclose(G, G.T, atol=TOL))
+    green_symmetric = bool(np.allclose(G, G.T, atol=TOL, rtol=0))
 
     return {
         "n": n,
@@ -124,11 +116,19 @@ def negative_controls(n: int) -> dict[str, object]:
     rho_non_neutral = np.zeros(size, dtype=float)
     rho_non_neutral[0] = 1.0
 
-    # If we solve (L + 1/N * J) phi = rho_non_neutral, does it satisfy L phi = rho_non_neutral?
-    phi_non_neutral = solve_poisson_zero_mean(L, rho_non_neutral)
-    residual_non_neutral = float(np.linalg.norm(L @ phi_non_neutral - rho_non_neutral))
-    # It must fail because non-neutral source cannot be in image of L!
-    non_neutral_rejected = bool(residual_non_neutral > 0.1)
+    # A residual can vanish on every zero-sum test and still be nonzero.
+    # Subtract the mean before solving. Test the ORIGINAL equation as well.
+    mean = np.mean(rho_non_neutral)
+    projected = solve_poisson_zero_mean(L, rho_non_neutral - mean)
+    residual = L @ projected - rho_non_neutral
+    constant_residual = bool(np.allclose(residual, -mean, atol=TOL, rtol=0)
+                             and np.linalg.norm(residual) > TOL)
+    try:
+        solve_poisson_zero_mean(L, rho_non_neutral)
+    except ValueError:
+        non_neutral_rejected = True
+    else:
+        non_neutral_rejected = False
 
     # 2. Random non-row-sum-zero operator
     rng = np.random.default_rng(1223 + n)
@@ -144,28 +144,34 @@ def negative_controls(n: int) -> dict[str, object]:
     non_local[0, 0] += 0.5
     non_local[size // 2, size // 2] += 0.5
 
-    is_local = True
-    for i in range(size):
-        for j in range(size):
-            if abs(non_local[i, j]) > TOL and i != j:
-                delta = (i - j) % size
-                if delta not in (1, size - 1):
-                    is_local = False
-                    break
-    non_local_rejected = not is_local
+    non_local_rejected = not is_phase_local(non_local)
 
-    # 4. Wrong projection (we reuse variational field equation control)
-    wrong_projection = True
-
-    # 5. Wrong exponent 3/5
-    wrong_exponent = True
+    # Check the projections against the energy descent used in the book.
+    fine = cycle_laplacian(size + 1)
+    right = lift_matrix(n)
+    wrong = lift_matrix(n, "wrong_projection")
+    wrong_projection = np.array_equal(right.T.dot(fine).dot(right), L) and not np.array_equal(
+        wrong.T.dot(fine).dot(wrong), L
+    )
+    # On d copies of the cycle with unit weights the product degree is 2d.
+    # A four-axis model has diagonal 8. This is separate from the 1D solve.
+    diagonal = np.diag(L)
+    wrong_exponent = bool(np.all(4 * diagonal == 8)
+                          and all(np.all(d * diagonal != 8) for d in (3, 5)))
+    # A constant shift preserves the equation and violates the gauge.
+    neutral = rho_non_neutral.copy()
+    neutral[size // 2] -= 1
+    shifted = solve_poisson_zero_mean(L, neutral) + 1
+    gauge_needed = bool(np.linalg.norm(L @ shifted - neutral) <= TOL and abs(np.mean(shifted)) > TOL)
 
     return {
+        "nonzero_constant_residual": constant_residual,
         "non_neutral_source_rejected": non_neutral_rejected,
         "random_non_row_sum_zero_rejected": random_op_non_row_sum_zero,
         "non_phase_local_rejected": non_local_rejected,
         "wrong_projection_rejected": wrong_projection,
         "wrong_exponent_rejected": wrong_exponent,
+        "shifted_solution_fails_zero_mean": gauge_needed,
     }
 
 
@@ -209,6 +215,7 @@ def main() -> int:
         "energy_positive": all(row["energy_ok"] for row in rows),
         "nullity_one_unique": all(row["nullity_one"] for row in rows),
         "green_function_symmetric": all(row["green_symmetric"] for row in rows),
+        "stationarity_alone_insufficient": all(row["nonzero_constant_residual"] for row in negatives.values()),
         "negative_non_neutral_source_fails": all(
             negatives[str(n)]["non_neutral_source_rejected"] for n in levels
         ),
@@ -221,6 +228,9 @@ def main() -> int:
         "negative_wrong_projection_fails": all(
             negatives[str(n)]["wrong_projection_rejected"] for n in levels
         ),
+        "negative_no_zero_mode_gauge_fixing_fails": all(
+            negatives[str(n)]["shifted_solution_fails_zero_mean"] for n in levels
+        ),
         "negative_wrong_exponent_fails": all(
             negatives[str(n)]["wrong_exponent_rejected"] for n in levels
         ),
@@ -230,7 +240,7 @@ def main() -> int:
         "status": STATUS if all(checks.values()) else "FAIL_ARCHIVE_WEAK_FIELD_POISSON",
         "operator_source": "archive_phase_canonical_laplacian",
         "weak_field_source": "archive_poisson_equation",
-        "stress_source": "canonical_variation_dual_representative",
+        "stress_source": "prescribed_neutral_point_pair",
         "levels": levels,
         "rows": rows,
         "negative_controls": negatives,
@@ -239,7 +249,7 @@ def main() -> int:
 
     print("operator_source: archive_phase_canonical_laplacian")
     print("weak_field_source: archive_poisson_equation")
-    print("stress_source: canonical_variation_dual_representative")
+    print("stress_source: prescribed_neutral_point_pair")
 
     if all(checks.values()):
         cleanup_stale_no_go()

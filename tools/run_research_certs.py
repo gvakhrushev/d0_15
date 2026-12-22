@@ -31,6 +31,7 @@ import uuid
 import historical_book_inputs
 import native_checkpoint_inputs
 import pilot_historical_inputs
+import receipt_inputs
 
 ROOT = Path(__file__).resolve().parents[1]
 CERT_DIR = "02_REGISTRY/research/certificates"
@@ -225,21 +226,20 @@ def run_certificate(repo: Path, commit: str, cert: str, log_dir: Path,
                 result["timeout_seconds"] = seconds
                 if cancelled.is_set():
                     raise CancelledError()
-                historical = native_checkpoint_inputs.apply(sandbox, cert)
-                if historical is not None:
-                    result["historical_input"] = historical.provenance
-                    (logs / "historical-input.json").write_text(
-                        json.dumps(historical.provenance, indent=2) + "\n", encoding="utf-8")
-                historical_books = historical_book_inputs.apply(sandbox, cert)
-                if historical_books is not None:
-                    result["historical_book_inputs"] = historical_books.provenance
-                    (logs / "historical-book-inputs.json").write_text(
-                        json.dumps(historical_books.provenance, indent=2) + "\n", encoding="utf-8")
-                pilot_inputs = pilot_historical_inputs.apply(sandbox, cert)
-                if pilot_inputs is not None:
-                    result["historical_pilot_inputs"] = pilot_inputs.provenance
-                    (logs / "historical-pilot-inputs.json").write_text(
-                        json.dumps(pilot_inputs.provenance, indent=2) + "\n", encoding="utf-8")
+                overlays = []
+                for key, provider in (
+                    ("historical_receipt_inputs", receipt_inputs),
+                    ("historical_input", native_checkpoint_inputs),
+                    ("historical_book_inputs", historical_book_inputs),
+                    ("historical_pilot_inputs", pilot_historical_inputs),
+                ):
+                    overlay = provider.apply(sandbox, cert)
+                    if overlay is None:
+                        continue
+                    overlays.append((key, overlay))
+                    result[key] = overlay.provenance
+                    (logs / (key.replace("_", "-") + ".json")).write_text(
+                        json.dumps(overlay.provenance, indent=2) + "\n", encoding="utf-8")
                 with (logs / "stdout.log").open("wb") as stdout, (logs / "stderr.log").open("wb") as stderr:
                     command, execution_mode = certificate_command(
                         sandbox, cert, source.read_text(encoding="utf-8"))
@@ -271,10 +271,11 @@ def run_certificate(repo: Path, commit: str, cert: str, log_dir: Path,
                     finally:
                         stop_process_group(process)
 
-                pilot_mutation = pilot_inputs.restore() if pilot_inputs is not None else False
-                book_mutation = historical_books.restore() if historical_books is not None else False
-                overlay_mutation = historical.restore() if historical is not None else False
-                overlay_mutation = overlay_mutation or book_mutation or pilot_mutation
+                overlay_mutation = False
+                for key, overlay in reversed(overlays):
+                    mutated = overlay.restore()
+                    result[key.removesuffix("s") + "_mutation"] = mutated
+                    overlay_mutation |= mutated
                 status = git(sandbox, "status", "--porcelain=v1", "--untracked-files=no")
                 head = git(sandbox, "rev-parse", "HEAD").decode().strip()
                 (logs / "tracked-status.txt").write_bytes(status)
@@ -284,12 +285,6 @@ def run_certificate(repo: Path, commit: str, cert: str, log_dir: Path,
                     git(sandbox, "diff", "--no-ext-diff", "--binary", "--cached", replay_commit, "--"))
                 result["head_after"] = head
                 result["tracked_mutation"] = bool(status or head != replay_commit or overlay_mutation)
-                if historical is not None:
-                    result["historical_input_mutation"] = overlay_mutation
-                if historical_books is not None:
-                    result["historical_book_input_mutation"] = book_mutation
-                if pilot_inputs is not None:
-                    result["historical_pilot_input_mutation"] = pilot_mutation
                 if result["tracked_mutation"]:
                     result["execution_status"] = result["status"]
                     result["status"] = "MUTATION"
@@ -339,6 +334,10 @@ def replay(repo: Path, commit: str, certs: list[str], workers: int, log_dir: Pat
             if result.get("historical_execution_commit"):
                 print(result["historical_execution_scope"] + " " +
                       result["historical_execution_commit"], flush=True)
+            if result.get("historical_receipt_inputs"):
+                binding = result["historical_receipt_inputs"]
+                print(binding["mode"], binding["source_commit"],
+                      *(item["path"] for item in binding["inputs"]), flush=True)
             if result.get("historical_input"):
                 pin = result["historical_input"]
                 if pin["mode"] == "HISTORICAL_REPORT_INPUT_NOT_CURRENT_ROUTE":

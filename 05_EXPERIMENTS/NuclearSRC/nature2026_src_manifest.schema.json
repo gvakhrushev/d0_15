@@ -1,42 +1,80 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "D0 Nature 2026 Nuclear SRC source-data manifest",
+  "title": "Nuclear SRC source data, Nature 2026",
   "type": "object",
   "required": [
-    "article",
-    "source_data_fig2",
-    "source_data_fig3",
+    "dataset_id",
+    "source_url",
+    "files",
     "sha256",
-    "comparison_status"
+    "status",
+    "data_fields_required",
+    "data_fields_found"
   ],
   "properties": {
-    "article": {
-      "type": "string",
-      "description": "Nature article URL or DOI for the nuclear shell/SRC study."
+    "dataset_id": {
+      "const": "nature2026_src"
     },
-    "source_data_fig2": {
-      "type": "string",
-      "description": "Path or URL for pinned Source Data Fig. 2 workbook."
+    "source_url": {
+      "const": "https://www.nature.com/articles/s41586-026-10616-2"
     },
-    "source_data_fig3": {
-      "type": "string",
-      "description": "Path or URL for pinned Source Data Fig. 3 workbook."
+    "status": {
+      "const": "READY"
     },
     "sha256": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string",
-        "pattern": "^[0-9a-fA-F]{64}$"
+      "type": "string",
+      "pattern": "^source_data_fig2=[0-9a-f]{64};source_data_fig3=[0-9a-f]{64}$"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "url",
+          "local_path",
+          "sha256"
+        ],
+        "properties": {
+          "label": {
+            "enum": [
+              "source_data_fig2",
+              "source_data_fig3"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://static-content[.]springer[.]com/esm/"
+          },
+          "local_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
       }
     },
-    "comparison_status": {
-      "type": "string",
-      "enum": [
-        "SKIP_NATURE2026_SOURCE_DATA_REQUIRED",
-        "PASS_NUCLEAR_SHELL_CONTACT_SRC_NATURE2026",
-        "FAIL_NUCLEAR_SHELL_CONTACT_SRC_NATURE2026"
-      ]
+    "data_fields_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "minItems": 4
+    },
+    "data_fields_found": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "minItems": 4
     }
-  },
-  "additionalProperties": false
+  }
 }

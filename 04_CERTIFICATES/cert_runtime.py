@@ -6,10 +6,11 @@ certificate run cannot create a second source of truth in the release tree.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -95,3 +96,43 @@ def assert_json_artifact_matches(path: str | Path, expected: Any) -> None:
             f"tracked canonical artifact is not valid JSON: {artifact}: {exc}"
         ) from exc
     _assert_json_value_matches(actual, expected, "$")
+
+
+def file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(4 * 1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def pinned_input(local_path: str, sha256: str, url: str, *, fetch: bool = False,
+                 digest: Callable[[Path], str] = file_sha256) -> Path | None:
+    """Verify a cache file. Publish downloads atomically after verification.
+
+    Hash bytes by default. For variable survey headers a reader may supply a
+    canonical row digest, pinned separately from the original response hash.
+    """
+    import shutil
+    import tempfile
+    from urllib.request import urlopen
+
+    cache = (ROOT / "05_EXPERIMENTS" / "_EXTERNAL_DATA_CACHE").resolve()
+    path = (ROOT / local_path).resolve()
+    if not path.is_relative_to(cache) or path == cache or not sha256:
+        raise ValueError(f"Unpinned or non-cache destination {local_path}")
+    if path.is_file():
+        if digest(path) != sha256:
+            raise ValueError(f"SHA-256 mismatch for {local_path}")
+        return path
+    if not fetch:
+        return None
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        staged = Path(tmp) / path.name
+        with urlopen(url, timeout=120) as response, staged.open("wb") as out:
+            shutil.copyfileobj(response, out, length=1024*1024)
+        if digest(staged) != sha256:
+            raise ValueError(f"SHA-256 mismatch for {url}")
+        staged.replace(path)
+    return path

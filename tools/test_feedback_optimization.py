@@ -10,6 +10,10 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 MUTATIONS = {
+    "vp_internal_feedback_resolvent.py": (
+        "f = p @ u.T @ q @ u @ p",
+        "f = p @ u.T @ p @ u @ p",
+    ),
     "vp_feedback_partition_function.py": (
         "cycle_sum = sum((z**m / m) * trace_power_2x2(r, m) for m in range(1, 16))",
         "cycle_sum = 0.0",
@@ -23,7 +27,7 @@ MUTATIONS = {
         'mode = {"eigenmode": False, "near_critical": True, "terminal_projected": True}',
     ),
     "vp_pressure_capacity_balance.py": (
-        'return "expansion"',
+        'return "acceleration"',
         'return "BROKEN"',
     ),
     "vp_sde_feedback_reduction.py": (

@@ -1,8 +1,7 @@
-# STRUCTURE_FIXED_BEFORE_NUMBER: observations, equivalence, and extension grammar precede counting.
-"""Certificate for the M1 repair observational quotient and no-fourth-class reductio."""
-
+#!/usr/bin/env python3
+"""The extension test uses independent Boolean components and explicit identifications."""
 from collections import defaultdict
-
+from itertools import product
 
 DISCRIMINATIONS = (
     ("comparison-0", "reading"),
@@ -12,91 +11,47 @@ DISCRIMINATIONS = (
 )
 
 
-def quotient_classes(items: tuple[tuple[str, str], ...]) -> dict[str, tuple[str, ...]]:
-    classes: dict[str, list[str]] = defaultdict(list)
+def quotient_classes(items=DISCRIMINATIONS):
+    classes = defaultdict(list)
     for witness, observation in items:
         classes[observation].append(witness)
     return {k: tuple(v) for k, v in classes.items()}
 
 
-def admissible_contents(components: tuple[str, ...]) -> list[dict[str, bool]]:
-    result: list[dict[str, bool]] = []
-    for mask in range(1 << len(components)):
-        result.append(
-            {component: bool((mask >> i) & 1) for i, component in enumerate(components)}
-        )
-    return result
-
-
-def forced_values(
-    components: tuple[str, ...], observer: str, observed: bool, target: str
-) -> set[bool]:
-    values = {
-        content[target]
-        for content in admissible_contents(components)
-        if content[observer] == observed
-    }
+def possible_values(components, observations, target):
+    names = sorted(set(components.values()))
+    # A component receives one Boolean assignment even when two labels share it.
+    values = set()
+    for bits in product((False, True), repeat=len(names)):
+        state = dict(zip(names, bits))
+        if all(state[components[key]] == value for key, value in observations.items()):
+            values.add(state[components[target]])
     return values
 
 
-def main() -> int:
-    print(
-        "STRUCTURE_FIXED_BEFORE_NUMBER: observational equivalence and extension grammar "
-        "are fixed before quotient cardinality is computed."
-    )
-
-    quotient = quotient_classes(DISCRIMINATIONS)
-    assert set(quotient) == {"reading", "history", "op_pair"}
-    assert quotient["reading"] == ("comparison-0", "comparison-1")
-    assert len(quotient) == 3
-    print("PASS_OBSERVATIONAL_QUOTIENT: duplicate reading witnesses collapse; three classes remain")
-
-    current = tuple(quotient)
-    external = "theta"
-    extended = current + (external,)
-    for observer in current:
-        values = forced_values(extended, observer, False, external)
-        assert values == {False, True}
-    print(
-        "PASS_OUTCOME_AFFECTING: theta varies while every chosen current observer is held fixed"
-    )
-
-    current_derivable = set(current)
-    assert external not in current_derivable
-    assert external not in current
-    print("PASS_UNDERIVED_NONPROTOCOL: theta is neither current derivation nor protocol datum")
-
-    for observer in current:
-        values = forced_values(extended, observer, False, external)
-        assert len(values) != 1
-    print("PASS_EXTERNAL_CATALOGUE: no current observer forces either theta value")
-    print("PASS_NO_MANDATORY_FOURTH_CLASS: a mandatory theta contradicts M1 resolution")
-
-    canonical_scene_zones = tuple(sorted(quotient))
-    assert len(canonical_scene_zones) == len(quotient)
-    assert len(canonical_scene_zones) == 3
-    print("PASS_FAITHFUL_SCENE: quotient classes and canonical variable zones are bijective")
-
-    collapsed = {
-        "reading": "reading",
-        "history": "history",
-        "op_pair": "op_pair",
-        external: "reading",
-    }
-    collapsed_components = tuple(dict.fromkeys(collapsed.values()))
-    values_after_mutation = forced_values(
-        collapsed_components, "reading", False, collapsed[external]
-    )
-    assert values_after_mutation == {False}
-    print(
-        "FAIL_CONNECTION_MUTATION_CONTROL: connecting theta to reading makes its value forced"
-    )
-
-    assert len({"reading", "history"}) == 2
-    print("FAIL_CLASS_DELETION_CONTROL: deleting op_pair lowers the quotient cardinality")
+def main():
+    classes = quotient_classes()
+    if set(classes) != {"reading", "history", "op_pair"} or len(classes) != 3:
+        raise AssertionError("unexpected classes")
+    if (classes["reading"] != ("comparison-0", "comparison-1")
+            or len(quotient_classes(DISCRIMINATIONS[:-1])) != 2):
+        raise AssertionError("lost duplicate or class-deletion control")
+    components = {k: k for k in (*classes, "theta")}
+    if "theta" in classes:
+        raise AssertionError("extension already present")
+    for bits in product((False, True), repeat=len(classes)):
+        held = dict(zip(classes, bits))
+        if possible_values(components, held, "theta") != {False, True}:
+            raise AssertionError("disconnected label fixed by existing observations")
+        for name in classes:
+            if possible_values(components, {name: held[name]}, "theta") != {False, True}:
+                raise AssertionError("disconnected label fixed by one reading")
+            linked = dict(components, theta=name)
+            if possible_values(linked, held, "theta") != {held[name]}:
+                raise AssertionError("a connected component must reproduce the reading")
+    print("Three classes for the given observation rule. A disconnected extra label remains free.")
     print("PASS_M1_REPAIR_OBSERVATIONAL_QUOTIENT")
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

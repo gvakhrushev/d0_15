@@ -6,24 +6,18 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedVariables false
 
 /-!
-# D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001 — canonical Perron-GNS isometric tower (Phase A2)
+# D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001
 
-The Perron trace of the Fibonacci AF algebra is consistent under the Bratteli inclusions: with the right-
-Perron eigenvector `v = (φ, 1)` (`M_φ v = φ v`, which is exactly `φ² = φ + 1`), the trace vectors
-`t_N = φ^{-N} v` satisfy `M_φ t_{N+1} = t_N` — i.e. `τ_{N+1} ∘ ι_N = τ_N`. A trace-preserving `*`-algebra
-inclusion induces a genuine **isometry** of GNS spaces `⟨ι x, ι y⟩_{N+1} = ⟨x, y⟩_N` (with the GNS form
-`⟨x,y⟩ = τ(y* x)`). So the canonical AF/GNS isometric tower `J_N` EXISTS — the isometry half of the
-candidate primitive `PRIM-ISOMETRIC-DIRAC-J_N` is realized for free from the Perron trace, with no
-synthetic embedding and no chosen state.
+The scalar Perron identities and preservation of the trace form are separate.
+The latter requires a supplied map preserving products, adjoints and the trace.
+Positivity and completion are additional inputs for a Hilbert representation.
 -/
 
 namespace D0.VNext.PerronGNSTower
 
 open Matrix D0
 
-/-- **The GNS isometry from a trace-preserving `*`-inclusion** (the core of the AF/GNS tower): a
-multiplicative, `star`-preserving, trace-preserving inclusion `ι` preserves the GNS inner product
-`⟨x,y⟩ = τ(y* x)`. Hence each Bratteli level inclusion gives a genuine isometry `J_N`. -/
+/-- A trace-preserving star homomorphism preserves the trace form. -/
 theorem gns_refinement_isometry {A B : Type*} [Mul A] [Mul B] [Star A] [Star B]
     (tauA : A → ℝ) (tauB : B → ℝ) (iota : A → B)
     (hmul : ∀ x y : A, iota (x * y) = iota x * iota y)
@@ -44,18 +38,12 @@ satisfy `M_φ t_{N+1} = t_N`, which reduces to the scalar identities `1 + φ⁻�
 `φ⁻¹·φ = 1` (bottom component). Hence `τ_{N+1} ∘ ι_N = τ_N`. -/
 theorem perron_trace_compatible_with_refinement :
     1 + phi⁻¹ = phi ∧ phi⁻¹ * phi = 1 := by
-  have hp : phi ≠ 0 := phi_ne_zero
-  refine ⟨?_, inv_mul_cancel₀ hp⟩
-  field_simp
-  first
-    | linear_combination phi_sq
-    | linear_combination -phi_sq
-    | nlinarith [phi_sq]
+  refine ⟨?_, inv_mul_cancel₀ phi_ne_zero⟩
+  rw [phi_inv_eq_primitiveRoot]
+  unfold phi primitiveRoot
+  ring
 
-/-- **D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001.** The canonical Perron-GNS isometric tower exists: the Perron
-trace is refinement-compatible (`1 + φ⁻¹ = φ`, the scalar form of `M_φ t_{N+1} = t_N`), and any
-trace-preserving `*`-inclusion induces an isometry of GNS spaces (`gns_refinement_isometry`). The isometry
-half of `PRIM-ISOMETRIC-DIRAC-J_N` is realized canonically — no synthetic embedding, no chosen state. -/
+/-- Perron identities and conditional preservation of the trace form. -/
 theorem perron_gns_tower_owner :
     (1 + phi⁻¹ = phi ∧ phi⁻¹ * phi = 1)
       ∧ (∀ {A B : Type} [inst : Mul A] [inst2 : Mul B] [inst3 : Star A] [inst4 : Star B]

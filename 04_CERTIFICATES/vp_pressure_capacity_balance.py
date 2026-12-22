@@ -1,47 +1,27 @@
 #!/usr/bin/env python3
-"""D0 pressure-capacity balance certificate."""
-from __future__ import annotations
-
-import json
-from pathlib import Path
-from cert_runtime import output_path
+"""Book 08 §08.51.4. The sign of the change is distinct from the next rate."""
 
 
-ROOT = Path(__file__).resolve().parents[1]
-PASSPORT = ROOT / "05_EXPERIMENTS" / "VacuumFeedback"
-
-
-def regime(p_fb: float, p_cap: float) -> str:
+def regime(p_fb, p_cap):
     if p_fb > p_cap:
-        return "expansion"
+        return "acceleration"
     if p_fb == p_cap:
-        return "stationary_horizon"
-    return "collapse"
+        return "unchanged"
+    return "braking"
 
 
-def main() -> int:
-    if not (regime(3, 2) == "expansion"):
-        raise AssertionError
-    if not (regime(2, 2) == "stationary_horizon"):
-        raise AssertionError
-    if not (regime(1, 2) == "collapse"):
-        raise AssertionError
-    result = {
-        "status": "PASS_PRESSURE_CAPACITY_BALANCE",
-        "tokens": [
-            "PASS_PRESSURE_CAPACITY_BALANCE_REGIMES",
-            "PASS_HORIZON_SATURATION_FEEDBACK_LIMIT",
-            "PASS_A4_TERMINAL_FEEDBACK_SATURATION",
-        ],
-        "law": "a_ddot_over_a = kappa_D * (P_fb - P_cap)",
-    }
-    PASSPORT.mkdir(parents=True, exist_ok=True)
-    (PASSPORT / "pressure_capacity_balance_summary.json").write_text(
-        json.dumps(result, indent=2) + "\n", encoding="utf-8"
-    )
-    output_path(__file__, Path(__file__).with_suffix(".results.json").name).write_text(json.dumps(result, indent=2) + "\n")
-    for token in result["tokens"]:
-        print(token)
+def main():
+    for pressure, expected in ((3, "acceleration"), (2, "unchanged"), (1, "braking")):
+        if regime(pressure, 2) != expected:
+            raise AssertionError("wrong acceleration sign")
+
+    def next_rate(rate, feedback, capacity, gain):
+        return rate + gain * (feedback-capacity)
+
+    values = [next_rate(2, 1, capacity, 1) for capacity in (1, 2, 3, 4)]
+    if values != [2, 1, 0, -1]:
+        raise AssertionError("balance, braking, halt and reversal must be distinct")
+    print("PASS_PRESSURE_CAPACITY_BALANCE_REGIMES")
     return 0
 
 

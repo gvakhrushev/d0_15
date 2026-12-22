@@ -13,6 +13,139 @@ import research_find as finder
 from research_citations import citations, render_citations
 
 
+class ClaimLocationsTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        for name, text in {
+            "02_REGISTRY/claims.csv": (
+                "claim_id,book,section,lean_module,lean_theorem,lean_status,python_cert,"
+                "release_status,assumption_ids,notes\n"
+                "D0-A,BOOK_01,first,D0.A,test,LEAN_PROVED,test.py,NO-GO,,First note\n"
+                "D0-AA,BOOK_01/02,second,,,OPEN,,PROOF-TARGET,ASSUMP-A,Second note\n"),
+            "02_REGISTRY/aliases.csv": (
+                "legacy_id,kind,canonical_claim_id,note\n"
+                "D0-OLD,CANONICAL_TARGET,D0-A,Old name\n"
+                "D0-TAG,LEGACY_BOOK_LABEL,,Heading\n"),
+            "02_REGISTRY/assumptions.csv": (
+                "assumption_id,claim_id,status,justification,failure_meaning,lean_name,lean_file,used_by_theorem\n"
+                "ASSUMP-A,D0-A,EXPLICIT,Requires extra input,No transfer,D0.A.test,D0/A.lean,D0-A\n"),
+            "01_BOOKS/BOOK_01_A.md": "D0-AA D0-AA\nD0-TAG\nD0-OLD\n",
+            "03_FORMALIZATION/D0/A.lean": "-- theorem test\n\ntheorem test : True := by trivial\n",
+            "04_CERTIFICATES/test.py": "raise AssertionError('do not run')\n",
+        }.items():
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+
+    def query(self, value, *options):
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            self.assertEqual(finder.main(["--claim", value, "--json", *options], root=self.root), 0)
+        return json.loads(stdout.getvalue())
+
+    def test_shared_inputs_use_only_explicit_links(self):
+        ledger = dict(
+            verified=[dict(section="§1.2", object="Two readings", claim_ids=["D0-AA"],
+                           independent=False, verdict="Same operation")],
+            repaired=[dict(section="§1.3", object="Selection", claim_id="D0-A",
+                           independent_now=True, repair="Assume an order", negative_control="Unordered")],
+            adjudicated_by_hand=[])
+        path = self.root / "02_REGISTRY/forcing_routes.json"
+        path.write_text(json.dumps(ledger), encoding="utf-8")
+        reviews = self.query("D0-OLD")["results"][0]["route_reviews"]
+        self.assertEqual([r["negative_control"] for r in reviews], ["Unordered"])
+        self.assertIn("repaired #1", reviews[0]["source"])
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            finder.main(["--claim", "D0-AA"], root=self.root)
+        self.assertIn("Same operation", out.getvalue())
+        self.assertNotIn("Assume an order", out.getvalue())
+        from research_claims import route_reviews
+        with self.assertRaisesRegex(ValueError, "unknown claim"):
+            route_reviews(path.parent, {"D0-AA"})
+
+    def test_section_is_explicit_and_search_is_exact(self):
+        claims = self.root / "02_REGISTRY/claims.csv"
+        claims.write_text(claims.read_text().replace(",first,", ",§01.2,")
+                          .replace(",second,", ",§01.2a,"))
+        book = self.root / "01_BOOKS/BOOK_01_A.md"
+        book.write_text("## 01.2 First response\n## 01.2a Another response\n")
+        result = self.query("§01.2")
+        self.assertEqual(result["match_count"], 1)
+        row = result["results"][0]
+        self.assertEqual(row["claim_id"], "D0-A")
+        self.assertEqual(row["mentions"], [])
+        self.assertEqual(row["reading"]["path"], "01_BOOKS/BOOK_01_A.md#L1")
+        self.assertEqual(self.query("another response")["results"][0]["claim_id"], "D0-AA")
+
+    def test_exact_id_isolated_no_inferred_book_link(self):
+        result = self.query("d0-a")
+        self.assertEqual(result["match_count"], 1)
+        row = result["results"][0]
+        self.assertFalse(row["mentions"])
+        self.assertEqual(row["source"], "02_REGISTRY/claims.csv#L2")
+        self.assertEqual(row["declaration_sites"], {"test": ["03_FORMALIZATION/D0/A.lean#L3"]})
+        self.assertEqual(row["certificates"], ["04_CERTIFICATES/test.py"])
+        self.assertEqual(row["declared_assumptions"], [])
+        self.assertEqual(row["related_assumptions"], ["ASSUMP-A"])
+
+    def test_assumption_reports_both_directions_and_limits(self):
+        result = self.query("ASSUMP-A")
+        self.assertEqual(result["match_count"], 2)
+        row = result["assumptions"]["ASSUMP-A"]
+        self.assertEqual(row["status"], "EXPLICIT")
+        self.assertEqual(row["source"], "02_REGISTRY/assumptions.csv#L2")
+        self.assertEqual(row["declaration_sites"], ["03_FORMALIZATION/D0/A.lean#L3"])
+        self.assertEqual(row["named_uses"], [])
+        self.assertEqual(self.query("second note")["results"][0]["mentions"],
+                         ["01_BOOKS/BOOK_01_A.md#L1"])
+        self.assertEqual(len(self.query("note", "--limit", "1")["results"]), 1)
+
+    def test_named_uses_are_kept_distinct_from_the_claim(self):
+        path = self.root / "02_REGISTRY/assumptions.csv"
+        path.write_text(path.read_text().replace("D0/A.lean,D0-A", "D0/A.lean,foo;bar"))
+        a = self.query("D0-A")["assumptions"]["ASSUMP-A"]
+        self.assertEqual(a["named_uses"], ["foo", "bar"])
+
+    def test_old_name_and_standalone_label(self):
+        self.assertEqual(self.query("D0-OLD")["results"][0]["claim_id"], "D0-A")
+        label = self.query("D0-TAG")
+        self.assertEqual(label["results"], [])
+        self.assertEqual(label["label"]["mentions"], ["01_BOOKS/BOOK_01_A.md#L2"])
+        self.assertEqual(self.query("absent")["match_count"], 0)
+
+    def test_topic_links_do_not_promote_local_questions(self):
+        from frontier_links import COLUMNS
+        directory = self.root / "02_REGISTRY/frontier"
+        directory.mkdir()
+        (directory / "continuation_frontier.csv").write_text(
+            ",".join(COLUMNS) + "\n"
+            "D0-A,D0-LEGACY-001,,NO-GO,D0.A,test.py,,Finite witness,,False\n"
+            ",D0-QUESTION-001,,PROOF-TARGET,,,D0-A,,Derive a common comparison map,True\n",
+            encoding="utf-8")
+        question = self.query("d0-question-001")
+        self.assertNotIn("research", question)
+        self.assertEqual(question["results"], [])
+        self.assertEqual(question["topics"][0]["depends_on"], "D0-A")
+        self.assertEqual(self.query("D0-LEGACY-001")["results"][0]["claim_id"], "D0-A")
+        self.assertEqual(self.query("D0-A")["topics"][0]["source"],
+                         "02_REGISTRY/frontier/continuation_frontier.csv#L2")
+
+    def test_aliases_track_first_lines_and_reject_shadowing(self):
+        from book_claim_coverage import alias_view, book_references
+        refs = book_references(self.root)
+        row = dict(legacy_id="D0-OLD", kind="CANONICAL_TARGET", canonical_claim_id="D0-A")
+        self.assertEqual(list(alias_view([row], {"D0-A"}, refs))[0]["first_reference"],
+                         "BOOK_01_A.md:3")
+        for change in [dict(legacy_id="D0-A"), dict(canonical_claim_id="D0-NONE"),
+                       dict(legacy_id="D0-NONE"), dict(kind="LEGACY_BOOK_LABEL")]:
+            with self.subTest(change), self.assertRaises(ValueError):
+                list(alias_view([dict(row, **change)], {"D0-A"}, refs))
+        with self.assertRaises(ValueError):
+            list(alias_view([row, row], {"D0-A"}, refs))
+
+
 class ResearchFindTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -77,6 +210,17 @@ class ResearchFindTests(unittest.TestCase):
         self.assertEqual(row["snippet"], r"x = y \tag{JD14}")
         (self.root / finder.CONTRACT).unlink()
         self.assertEqual(self.rows("JD14")[0]["links"], [str(self.check)])
+
+    def test_current_price_and_cyrillic_formula_labels(self):
+        self.write(finder.ARGUMENT, "# Контракт\n## На одной записи\nCost и Info\n"
+                   "x = y \\tag{Ск1}\n## Новый шаг\nСк1 и Кв12–14\ny = z \\tag{Ск11а}\n")
+        self.write(self.proof, "# Другая цена\n## Cost−Info\nf = g \\tag{Кв13}\n")
+        self.assertEqual(self.rows("Cost-Info")[0]["path"], str(finder.ARGUMENT))
+        self.assertEqual(self.rows("ск1")[0]["snippet"], r"x = y \tag{Ск1}")
+        self.assertEqual(len(self.rows("Ск11")), 0)
+        self.assertEqual(self.rows("Кв13")[1]["heading"], "Новый шаг")
+        path = citations(self.root, "Ск11а", target="кв13")["path"]
+        self.assertEqual(path[0]["mentions"][0]["text"], "Кв12–14")
 
     def test_formula_excerpt_uses_math_before_closing_environment(self):
         for sep in ("", " ", "\n"):

@@ -17,22 +17,17 @@ import pathlib
 import sys
 from fractions import Fraction as F
 
+from golden_arithmetic import mul, positive, value as val
+
+if not __debug__:
+    raise RuntimeError("Run this certificate with assertions enabled")
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 PHI = (1.0 + 5.0 ** 0.5) / 2.0
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CSV = ROOT / "02_REGISTRY" / "claims.csv"
-
-
-def mul(x, y):
-    a, b = x
-    c, d = y
-    return (a * c + b * d, a * d + b * c + b * d)
-
-
-def val(x):
-    return float(x[0]) + float(x[1]) * PHI
 
 
 def main() -> int:
@@ -43,9 +38,13 @@ def main() -> int:
     # frozen internal object: Delta_alpha exact in Q(phi) (D0-DELTA-ALPHA-EXACT-001) -> P_sterile = Delta_alpha^2 concrete
     delta_alpha = (F(-156109, 5), F(289442, 15))      # -156109/5 + (289442/15) phi  (D0-DELTA-ALPHA-EXACT-001)
     p_sterile = mul(delta_alpha, delta_alpha)
+    # The comparison uses the same reference energy as Book 03, in eV.
+    mass_ev = 510998.9506917533 * val(p_sterile)
+    assert 0.08809879595714 < mass_ev < 0.08809879595716, "check the conversion to eV"
+    print(f"PASS_EXAMPLE_MASS_SCALE  reference energy times Delta_alpha^2 = {mass_ev:.12g} eV")
     assert abs(val(delta_alpha) - (-4.1522e-4)) < 1e-7, f"Delta_alpha must match the CORE exact value: {val(delta_alpha)}"
-    assert val(p_sterile) > 0, "P_sterile = Delta_alpha^2 must be a positive frozen Q(phi) value"
-    print(f"PASS_FROZEN_SEAM_OBJECT  Delta_alpha={val(delta_alpha):.3e} (exact Q(phi)); P_sterile=Delta_alpha^2={val(p_sterile):.3e} (frozen)")
+    assert positive(p_sterile) and val(p_sterile) > 0, "P_sterile = Delta_alpha^2 must be a positive frozen Q(phi) value"
+    print(f"PASS_FROZEN_SEAM_OBJECT  Delta_alpha={val(delta_alpha):.3e} (exact Q(phi)); P_sterile=Delta_alpha^2={val(p_sterile):.12e} (frozen)")
 
     rows = {r["claim_id"]: r for r in csv.DictReader(CSV.open(encoding="utf-8"))}
     src = rows.get("D0-DELTA-ALPHA-EXACT-001")

@@ -58,16 +58,15 @@ TAGS = {'ADLER-WEISS': ('CLASSICAL_MATH_REFERENCE', 'SCOPE_REVIEW_REQUIRED'),
  'VERLINDE-ENTROPIC': ('EXTERNAL_PROGRAM_OR_FRAMEWORK', 'PHYSICAL_REPRESENTATION'),
  'WILSON-LATTICE-1974': ('EXTERNAL_PROGRAM_OR_FRAMEWORK', 'SCOPE_REVIEW_REQUIRED')}
 
-SCOPE_NOTES = {'ADLER-WEISS': 'Ledger says conjugacy=shift-equivalence; Lean bridge text itself distinguishes '
-                'strong shift-equivalence. Verify exact source and carrier.',
- 'COMPACT-LIE-KILLING-NEGATIVE': 'Semidefinite converse as worded needs extra conditions; see '
-                                 'HEISENBERG_SCOPE_RU.md.',
+SCOPE_NOTES = {'ADLER-WEISS': 'Check the symbolic presentations and boundary fibres. Ordinary shift equivalence does not establish conjugacy.',
+ 'COMPACT-LIE-KILLING-NEGATIVE': 'The abstract action needs only the forward sign condition. '
+                                 'See HEISENBERG_SCOPE_RU.md for a counterexample to the converse.',
  'CONNES-RECONSTRUCTION': 'A theorem of spectral triples does not supply its hypotheses or the D0 '
                           'physical map.',
  'DIXMIER-TRACE': 'Keep abstract theorem separate from actual operator, ideal membership and '
                   'residue identification.',
- 'HST-EXTERNAL': 'Lean structure stores generic propositions; ledger describes a Gaussian '
-                 'comparison. Identify exact theorem and application separately.',
+ 'HST-EXTERNAL': 'The typed implication uses Gaussian convex domination for a fixed cross. '
+                 'A physical record needs a map to this law and an independent detector test.',
  'M1-INFO-RECONSTRUCTION': 'Reconstruction theorem assumptions and physical interpretation must be '
                            'checked separately.',
  'MORDELL-E8': 'Separate uniqueness theorem from verification that this particular object meets '
@@ -147,7 +146,7 @@ def main() -> int:
                 print("FAIL assumption review is missing or stale")
                 return 1
         else:
-            OUTPUT.write_text(content, encoding="utf-8", newline="")
+            OUTPUT.write_bytes(content.encode("utf-8"))
     except (OSError, UnicodeError, csv.Error, ValueError) as exc:
         print(f"FAIL assumption review: {exc}", file=sys.stderr)
         return 1

@@ -5,7 +5,7 @@
   "download_url": "https://astroweb.cwru.edu/SPARC/MassModels_Lelli2016c.mrt",
   "local_path": "05_EXPERIMENTS/_EXTERNAL_DATA_CACHE/sparc/MassModels_Lelli2016c.mrt",
   "sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c",
-  "downloaded_at_utc": "2026-06-05T20:48:39Z",
+  "downloaded_at_utc": "2026-12-21T14:46:29Z",
   "data_fields_required": [
     "galaxy_id",
     "radius",
@@ -25,6 +25,6 @@
     "sha256"
   ],
   "license_or_policy_note": "Use SPARC citation/policy from the release site.",
-  "citation_note": "Pin SPARC table/version and citation in a completed manifest.",
-  "status": "READY"
+  "citation_note": "Lelli, McGaugh and Schombert (2016), AJ 152, 157, Eq. 2, https://doi.org/10.3847/0004-6256/152/6/157",
+  "status": "PINNED"
 }

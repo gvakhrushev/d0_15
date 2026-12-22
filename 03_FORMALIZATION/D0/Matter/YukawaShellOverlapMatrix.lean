@@ -1,60 +1,63 @@
-import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic
 
 /-!
-# D0-YUKAWA-SHELL-OVERLAP-MATRIX-001 — rank-3 shell-overlap Yukawa tensor (Lean scaffold)
+# D0-YUKAWA-SHELL-OVERLAP-MATRIX-001 — three shells and a rank-two matrix
 
-Python certificates: `04_CERTIFICATES/vp_yukawa_shell_overlap_matrix.py`,
-`04_CERTIFICATES/vp_higgs_phason_condensation_owner.py`, `04_CERTIFICATES/vp_lepton_yukawa_hierarchy_owner.py`.
-
-Front P3 construction. The Higgs is read as a macroscopic phason condensation in the three-shell
-space `V_shell = span{|9⟩, |11⟩, |13⟩}`; the Higgs projector is the EXISTING rank-2 frozen-doublet
-scalar projector (`D0-HIGGS-SCALAR-PROJECTOR-CONSTRUCTIVE-001`, CORE-FORMALIZED). The Yukawa coupling is
-a rank-3 shell-overlap tensor — here a symmetric `3×3` matrix over `ℚ` with nonzero nearest-shell
-overlap (noncommuting, not diagonal: the shells genuinely mix).
-
-HONESTY BOUNDARY. What is owned here (operator scaffold, CERT-CLOSED): the rank-3 shell-overlap matrix
-exists, is symmetric, and has a nonzero off-diagonal overlap. What stays PROOF-TARGET: the macroscopic
-Higgs order-parameter EOM from the V13 condensation (`D0-HIGGS-PHASON-CONDENSATION-OWNER-001`), and the
-generation mass HIERARCHY from the overlap eigenvalues + ramification exponents
-(`D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001` — the exponent row `(0,1/4,1/3)` is exact THE, the decimals stay
-HYP behind the external EFT/IR functor). No `246 GeV` VEV and no PDG mass enters as a core input.
+Book 04 §04.16.7. The path adjacency is an input. The characteristic
+polynomial and tensor-factor comparison are checked separately by
+`04_CERTIFICATES/vp_yukawa_shell_overlap_matrix.py`. A scalar order
+parameter and a physical mass hierarchy remain open.
 -/
 
 namespace D0.Matter
 
 open Matrix
 
-/-- The three-shell space `V9 ⊕ V11 ⊕ V13`. -/
+/-- The space has one coordinate for each of V9, V11 and V13. -/
 structure ShellSpace where
   d : Nat
   h_d : d = 3
 
-/-- The shell space of the matter sector. -/
 def shellSpace : ShellSpace := ⟨3, rfl⟩
 
-/-- Rank-3 shell-overlap Yukawa tensor: a symmetric `3×3` matrix over `ℚ` with nonzero
-nearest-shell coupling (the shells mix; it is not diagonal). -/
 def yukawaShellOverlap : Matrix (Fin 3) (Fin 3) ℚ :=
   !![0, 1, 0; 1, 0, 1; 0, 1, 0]
 
 theorem shell_dim_three : shellSpace.d = 3 := shellSpace.h_d
 
-/-- The shell-overlap tensor is symmetric. -/
 theorem yukawa_shell_symmetric : yukawaShellOverlap.transpose = yukawaShellOverlap := by
-  native_decide
+  ext i j
+  fin_cases i <;> fin_cases j <;> rfl
 
-/-- Nonzero nearest-shell overlap (the V9↔V11 coupling is nonzero — the shells genuinely mix). -/
 theorem yukawa_shell_nonzero_overlap : yukawaShellOverlap 0 1 ≠ 0 := by
-  native_decide
+  change (1 : ℚ) ≠ 0
+  exact one_ne_zero
 
-/-- Not diagonal: the off-diagonal overlap differs from the diagonal (no decoupled basis). -/
-theorem yukawa_shell_not_diagonal : yukawaShellOverlap 0 1 ≠ yukawaShellOverlap 0 0 := by
-  native_decide
+theorem yukawa_shell_not_diagonal : yukawaShellOverlap 0 1 ≠ yukawaShellOverlap 0 0 :=
+  yukawa_shell_nonzero_overlap
 
-/-- **D0-YUKAWA-SHELL-OVERLAP-MATRIX-001 (operator scaffold).** The rank-3 shell-overlap Yukawa tensor
-on `V9⊕V11⊕V13` is a symmetric `3×3` `ℚ`-matrix with nonzero off-diagonal overlap (noncommuting, not
-diagonal). The Higgs condensation EOM and the mass hierarchy from its eigenvalues stay PROOF-TARGET. -/
+/-- The first and third rows coincide. Taking rows 0,1 and columns 1,0
+recovers the identity, so the factorization through two coordinates is minimal. -/
+theorem yukawa_shell_rank : yukawaShellOverlap.rank = 2 := by
+  apply le_antisymm
+  · let A : Matrix (Fin 3) (Fin 2) ℚ := !![1, 0; 0, 1; 1, 0]
+    let B : Matrix (Fin 2) (Fin 3) ℚ := !![0, 1, 0; 1, 0, 1]
+    have h : yukawaShellOverlap = A * B := by
+      ext i j
+      fin_cases i <;> fin_cases j <;>
+        norm_num [A, B, yukawaShellOverlap, Matrix.mul_apply, Fin.sum_univ_two]
+    rw [h]
+    exact (rank_mul_le_left A B).trans (rank_le_width A)
+  · let r : Fin 2 → Fin 3 := ![0, 1]
+    let c : Fin 2 → Fin 3 := ![1, 0]
+    have h : yukawaShellOverlap.submatrix r c = 1 := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> rfl
+    have lower := rank_submatrix_le yukawaShellOverlap r c
+    simpa [h] using lower
+
+/-- Symmetry and a nonzero adjacent entry in the specified basis. -/
 theorem yukawa_shell_overlap_scaffold :
     shellSpace.d = 3
       ∧ yukawaShellOverlap.transpose = yukawaShellOverlap

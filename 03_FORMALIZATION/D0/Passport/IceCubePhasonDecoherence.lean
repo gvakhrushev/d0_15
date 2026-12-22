@@ -1,64 +1,67 @@
 import D0.Matter.NeutrinoPhasonWaves
 
-namespace D0.Passport
-
 /-!
-IceCube neutrino phason-decoherence passport boundary.
+# Why the HESE event table alone cannot select attenuation
 
-The passport can compare a frozen D0 phason kernel only after external event,
-energy, direction, response and hash metadata are present.
+Fix energy and depth proxies for true source bins. The proposed attenuation
+acts before a linear detector response. Holding flux and exposure fixed gives
+a testable inequality. If baseline intensity is free in each bin, a rescaling
+can instead reproduce every undamped detector count with the same response.
+The external event and provenance checks live in the HESE replay.
 -/
 
-/-- External IceCube manifest required before running a physical comparison. -/
-structure IceCubeManifest where
-  has_events : Prop
-  has_energy_proxy : Prop
-  has_direction : Prop
-  has_effective_area_or_response : Prop
-  has_hash : Prop
+namespace D0.Passport
 
-/-- Complete manifest predicate for the IceCube phason-decoherence passport. -/
-def IceCubeManifestComplete (M : IceCubeManifest) : Prop :=
-  M.has_events ∧ M.has_energy_proxy ∧ M.has_direction ∧
-    M.has_effective_area_or_response ∧ M.has_hash
+open D0.Matter
+noncomputable section
 
-/-- The passport is runnable only with a complete external manifest. -/
-def CanRunIceCubePhasonDecoherencePassport (M : IceCubeManifest) : Prop :=
-  IceCubeManifestComplete M
+variable {ι : Type*} [Fintype ι]
 
-/-- Concrete empty manifest used as the no-data negative control. -/
-def emptyIceCubeManifest : IceCubeManifest where
-  has_events := False
-  has_energy_proxy := False
-  has_direction := False
-  has_effective_area_or_response := False
-  has_hash := False
+/-- One row of a detector response, applied to the incident intensities. -/
+def detectorCount (response intensity : ι → ℝ) : ℝ :=
+  ∑ i, response i * intensity i
 
-/-- Passport object tying a complete manifest to the frozen D0 phason kernel. -/
-structure IceCubePhasonDecoherencePassport where
-  manifest : IceCubeManifest
-  kernel : D0.Matter.PhasonDecoherenceKernel
-  manifest_complete : IceCubeManifestComplete manifest
+def dampedIntensity (x z intensity : ι → ℝ) (i : ι) : ℝ :=
+  intensity i * phasonDamping (x i) (z i)
 
-/-- IceCube decoherence comparison requires event, energy, direction, response and hash metadata. -/
-theorem icecube_decoherence_passport_requires_external_manifest
-    (M : IceCubeManifest) :
-    CanRunIceCubePhasonDecoherencePassport M →
-      M.has_events ∧ M.has_energy_proxy ∧ M.has_direction ∧
-        M.has_effective_area_or_response ∧ M.has_hash := by
-  intro h
-  exact h
+theorem fixed_baseline_bounds (response x z intensity : ι → ℝ)
+    (hr : ∀ i, 0 ≤ response i) (hz : ∀ i, 0 ≤ z i) (hi : ∀ i, 0 ≤ intensity i) :
+    0 ≤ detectorCount response (dampedIntensity x z intensity) ∧
+    detectorCount response (dampedIntensity x z intensity) ≤ detectorCount response intensity := by
+  constructor
+  · exact Finset.sum_nonneg fun i _ => mul_nonneg (hr i)
+      (mul_nonneg (hi i) (damping_bounds _ _ (hz i)).1.le)
+  · exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left
+      (mul_le_of_le_one_right (hi i) (damping_bounds _ _ (hz i)).2) (hr i)
 
-/-- With no external dataset manifest, the IceCube passport cannot run. -/
-theorem empty_icecube_manifest_cannot_run :
-    ¬ CanRunIceCubePhasonDecoherencePassport emptyIceCubeManifest := by
-  intro h
-  exact h.1
+/-- Strict loss needs at least one positive-depth source with positive response. -/
+theorem positive_exposed_bin_strict (response x z intensity : ι → ℝ)
+    (hr : ∀ i, 0 ≤ response i) (hz : ∀ i, 0 ≤ z i) (hi : ∀ i, 0 ≤ intensity i)
+    (k : ι) (rk : 0 < response k) (zk : 0 < z k) (ik : 0 < intensity k) :
+    detectorCount response (dampedIntensity x z intensity) < detectorCount response intensity := by
+  apply Finset.sum_lt_sum
+  · exact fun i _ => mul_le_mul_of_nonneg_left
+      (mul_le_of_le_one_right (hi i) (damping_bounds _ _ (hz i)).2) (hr i)
+  · exact ⟨k, Finset.mem_univ _, mul_lt_mul_of_pos_left
+      (mul_lt_of_lt_one_right ik (damping_strict _ _ zk)) rk⟩
 
-/-- A runnable passport preserves the frozen nonnegative D0 kernel. -/
-theorem icecube_passport_uses_frozen_phason_kernel
-    (P : IceCubePhasonDecoherencePassport) :
-    0 <= P.kernel.energy_dependence * P.kernel.baseline_dependence := by
-  exact P.kernel.nonnegative
+/-- One change of the free incident spectrum fits all response rows at once. -/
+theorem free_baseline_absorbs_damping (x z intensity : ι → ℝ)
+    (hz : ∀ i, 0 ≤ z i) (hi : ∀ i, 0 ≤ intensity i) :
+    ∃ altered : ι → ℝ, (∀ i, 0 ≤ altered i) ∧
+      (∀ i, 0 < intensity i → 0 < z i → intensity i < altered i) ∧
+      ∀ response, detectorCount response (dampedIntensity x z altered) =
+        detectorCount response intensity := by
+  let altered := fun i => intensity i / phasonDamping (x i) (z i)
+  have hp (i : ι) := (damping_bounds (x i) (z i) (hz i)).1
+  refine ⟨altered, fun i => div_nonneg (hi i) (hp i).le, ?_, ?_⟩
+  · intro i hpos depth
+    exact (lt_div_iff₀ (hp i)).mpr (mul_lt_of_lt_one_right hpos (damping_strict _ _ depth))
+  · have cancel : dampedIntensity x z altered = intensity := by
+      funext i
+      exact div_mul_cancel₀ _ (hp i).ne'
+    intro response
+    rw [cancel]
 
+end
 end D0.Passport

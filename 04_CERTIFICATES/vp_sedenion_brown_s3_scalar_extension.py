@@ -27,11 +27,13 @@ by itself construct the complex Clifford left-action, minimal ideals, or the
 typed D0 generation-carrier map.
 """
 from fractions import Fraction
-from functools import lru_cache
+
+from sedenion import TABLE, check
 
 
 # Exact Q(sqrt(3)) element a + b*r, r^2=3.
 Q3 = tuple[Fraction, Fraction]
+Vec = tuple[Q3, ...]
 ZERO: Q3 = (Fraction(0), Fraction(0))
 ONE: Q3 = (Fraction(1), Fraction(0))
 MHALF: Q3 = (Fraction(-1, 2), Fraction(0))
@@ -51,35 +53,6 @@ def qmul(x: Q3, y: Q3) -> Q3:
     a, b = x
     c, d = y
     return (a * c + 3 * b * d, a * d + b * c)
-
-
-@lru_cache(None)
-def basis_mul(level: int, i: int, j: int) -> tuple[int, int]:
-    """Return (sign,k) with e_i*e_j = sign*e_k in CD^level(Z)."""
-    if level == 0:
-        return (1, 0)
-    half = 1 << (level - 1)
-
-    def basis_conj(k: int) -> tuple[int, int]:
-        return (1 if k == 0 else -1, k)
-
-    if i < half and j < half:
-        return basis_mul(level - 1, i, j)
-    if i < half <= j:
-        s, k = basis_mul(level - 1, j - half, i)
-        return (s, k + half)
-    if j < half <= i:
-        sc, cj = basis_conj(j)
-        s, k = basis_mul(level - 1, i - half, cj)
-        return (sc * s, k + half)
-
-    sd, dj = basis_conj(j - half)
-    s, k = basis_mul(level - 1, dj, i - half)
-    return (-sd * s, k)
-
-
-TABLE = tuple(tuple(basis_mul(4, i, j) for j in range(16)) for i in range(16))
-Vec = tuple[Q3, ...]
 
 
 def basis(i: int, coeff: Q3 = ONE) -> Vec:
@@ -165,47 +138,47 @@ def image_supported_in(image: Vec, block: frozenset[int]) -> bool:
 
 def main() -> int:
     # Repository convention checks.
-    assert all(TABLE[i][j][1] == (i ^ j) for i in range(16) for j in range(16))
+    check(all(TABLE[i][j][1] == (i ^ j) for i in range(16) for j in range(16)), "product index law")
     zx = tuple(ONE if i in (1, 10) else ZERO for i in range(16))
     zy = tuple(ONE if i == 4 else (qneg(ONE) if i == 15 else ZERO) for i in range(16))
-    assert vmul(zx, zy) == (ZERO,) * 16
+    check(vmul(zx, zy) == (ZERO,) * 16, "specified zero-divisor pair")
     print("PASS_REPOSITORY_CD_CONVENTION_AND_ZERO_DIVISOR")
 
     # Correct literature octonion triple, not the old H={0,1,2,3}-containing triple.
-    assert set.intersection(*map(set, LITERATURE_BLOCKS)) == set(LITERATURE_COMMON_H)
-    assert all(len(b) == 8 for b in LITERATURE_BLOCKS)
-    assert all(block_closed(b) for b in LITERATURE_BLOCKS)
+    check(set.intersection(*map(set, LITERATURE_BLOCKS)) == set(LITERATURE_COMMON_H), "common quaternion block")
+    check(all(len(b) == 8 for b in LITERATURE_BLOCKS), "octonion block sizes")
+    check(all(block_closed(b) for b in LITERATURE_BLOCKS), "closure under multiplication")
     print("PASS_LITERATURE_OCTONION_TRIPLE_AND_COMMON_QUATERNION")
 
     # Exact Brown automorphisms on all basis products.
     for f, name in ((psi, "psi"), (epsilon, "epsilon")):
         for i in range(16):
             for j in range(16):
-                assert f(vmul(basis(i), basis(j))) == vmul(f(basis(i)), f(basis(j))), (name, i, j)
+                check(f(vmul(basis(i), basis(j))) == vmul(f(basis(i)), f(basis(j))), (name, i, j))
     print("PASS_BROWN_GENERATORS_MULTIPLICATIVE 2x256 basis products")
 
     # S3 presentation on the canonical basis, hence on the linear extension.
     for i in range(16):
         ei = basis(i)
-        assert psi(psi(psi(ei))) == ei
-        assert epsilon(epsilon(ei)) == ei
-        assert epsilon(psi(ei)) == psi(psi(epsilon(ei)))
+        check(psi(psi(psi(ei))) == ei, "order three")
+        check(epsilon(epsilon(ei)) == ei, "order two")
+        check(epsilon(psi(ei)) == psi(psi(epsilon(ei))), "reflection relation")
     print("PASS_S3_RELATIONS psi^3=epsilon^2=1, epsilon*psi=psi^2*epsilon")
 
     # The literature octonion subalgebras are stabilized setwise by both S3 generators.
     for block in LITERATURE_BLOCKS:
         for i in block:
-            assert image_supported_in(psi_basis(i), block)
-            assert image_supported_in(epsilon_basis(i), block)
+            check(image_supported_in(psi_basis(i), block), "Brown block stability")
+            check(image_supported_in(epsilon_basis(i), block), "reflection stability")
     print("PASS_LITERATURE_BLOCKS_STABILIZED_SETWISE")
 
     # Reachability control: psi genuinely leaves the signed canonical-basis class.
-    assert psi_basis(1) != basis(1)
-    assert sum(c != ZERO for c in psi_basis(1)) == 2
-    assert psi_basis(1)[1] == MHALF and psi_basis(1)[9] == MSQ3HALF
+    check(psi_basis(1) != basis(1), "Brown generator fixes e1")
+    check(sum(c != ZERO for c in psi_basis(1)) == 2, "Brown generator support")
+    check(psi_basis(1)[1] == MHALF and psi_basis(1)[9] == MSQ3HALF, "rotation of e1")
     print("SELFTEST_OK_PSI_NONMONOMIAL_REQUIRES_QSQRT3")
 
-    print("HONEST_SCOPE scalar-extended sedenion S3 automorphism layer closed; Clifford/minimal-ideal/D0 generation functor remains")
+    print("HONEST_SCOPE scalar-extended sedenion S3 automorphisms. The Clifford certificate checks the row ideals separately.")
     print("PASS_SEDENION_BROWN_S3_SCALAR_EXTENSION")
     return 0
 

@@ -16,24 +16,18 @@ HONESTY: NO measured neutrino mass enters; the value is computed from Delta_alph
 identification m_nu ~ P_sterile is declared a PASSPORT reading (EMPIRICAL_PASSPORT firewall), never
 CORE-THE. A planted "m_nu input tunes Delta_alpha" is rejected.
 """
+import csv
+from pathlib import Path
 import sys
 from fractions import Fraction as F
 
+from golden_arithmetic import mul, positive, value as val
+
+if not __debug__:
+    raise RuntimeError("Run this certificate with assertions enabled")
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
-
-PHI = (1.0 + 5.0 ** 0.5) / 2.0
-
-
-def mul(x, y):
-    a, b = x
-    c, d = y
-    return (a * c + b * d, a * d + b * c + b * d)
-
-
-def val(x):
-    return float(x[0]) + float(x[1]) * PHI
-
 
 def main() -> int:
     print("=== D0-NEUTRINO-DELTA-ALPHA-NORM-SQUARE-001  P_sterile = Delta_alpha^2 exactly in Q(phi) ===")
@@ -48,6 +42,11 @@ def main() -> int:
 
     # square via the Q(phi) (a,b) arithmetic
     p_sterile = mul(delta_alpha, delta_alpha)
+    # Exact open interval. Direct binary64 subtraction once printed 2.384e-7.
+    u, v = p_sterile
+    assert positive((u - F("1.724050427850918e-7"), v))
+    assert positive((F("1.724050427850919e-7") - u, -v))
+    assert abs(val(p_sterile) - val(delta_alpha)**2) < 1e-21, "loss of precision in the square"
 
     # closed-form A, B from the (a,b)^2 = (a^2+b^2, 2ab+b^2) identity (phi^2 = phi+1)
     A = a * a + b * b
@@ -60,13 +59,13 @@ def main() -> int:
 
     # nonnegativity (p_sterile_nonneg): P_sterile = a real square >= 0
     assert val(p_sterile) >= 0, f"P_sterile must be >= 0 (a square): {val(p_sterile)}"
-    print(f"PASS_P_STERILE_NONNEG  P_sterile = {val(p_sterile):.6f} >= 0 (p_sterile_nonneg; a real square)")
+    print(f"PASS_P_STERILE_NONNEG  P_sterile = {val(p_sterile):.12e} >= 0 (p_sterile_nonneg; a real square)")
 
     # ---- reachable negative controls ----
     # 1) NO measured neutrino mass enters: a planted m_nu value cannot reproduce the phi-only P_sterile.
-    planted_m_nu = (F("0.06"), F(0))   # an eV-scale measured neutrino-mass scalar (no phi-component)
+    planted_m_nu = (F("0.06"), F(0))   # an illustrative neutrino-mass scalar (no phi-component)
     assert planted_m_nu != p_sterile, "control: a measured m_nu scalar (no phi) is not the phi-only P_sterile"
-    print("FAIL_M_NU_INPUT_CAUGHT  a measured m_nu scalar (~0.06 eV, no phi-component) != P_sterile; "
+    print("FAIL_M_NU_INPUT_CAUGHT  a test m_nu scalar (~0.06 eV, no phi-component) != P_sterile; "
           "P_sterile is computed from Delta_alpha (phi-only), NOT from any measured neutrino mass")
 
     # 2) a planted "m_nu tunes Delta_alpha" is rejected: perturbing Delta_alpha by an m_nu-derived shift
@@ -78,9 +77,11 @@ def main() -> int:
           "Delta_alpha has NO measured-mass tuning degree of freedom (it is fixed phi-only)")
 
     # 3) the m_nu ~ P_sterile identification is PASSPORT, never CORE-THE
-    identification_is_core = False
-    assert identification_is_core is False, "the m_nu ~ P_sterile identification must be PASSPORT, never CORE-THE"
-    print("FAIL_IDENTIFICATION_AS_CORE_CAUGHT  claiming m_nu ~ P_sterile as CORE-THE is rejected; it is an "
+    registry = Path(__file__).resolve().parents[1] / "02_REGISTRY" / "claims.csv"
+    with registry.open(encoding="utf-8") as stream:
+        status = {row["claim_id"]: row["release_status"] for row in csv.DictReader(stream)}
+    assert status["D0-NEUTRINO-MASS-PASSPORT-001"] == "PASSPORT-CLOSED"
+    print("PASS_IDENTIFICATION_PASSPORT  claiming m_nu ~ P_sterile as CORE-THE is rejected; it is an "
           "EMPIRICAL_PASSPORT reading (the neutrino interpretation is passport-only, never core theory)")
 
     print("HONEST_SCOPE  CERT-CLOSED internal object: P_sterile = Delta_alpha^2 is exact in Q(phi) (Lean-CORE "

@@ -1,49 +1,66 @@
-"""D0 v16 LIGO discovery negative-control guardrail.
+#!/usr/bin/env python3
+"""Replay the archived MERS V10 scores. No detector strain enters this calculation."""
+import csv
+import json
+import math
+from statistics import mean
 
-This is a status/discipline certificate.  It does not validate a LIGO signal.
-It freezes the negative outcomes of the V3--V12 discovery scans and prevents
-promotion of proxy results to a D0 core or empirical passport.
-"""
+from cert_runtime import ROOT, assert_json_artifact_matches, file_sha256
+
+DATA = ROOT / "05_EXPERIMENTS/GWOSC_LIGO/MERS_V10"
+DIGEST = "640a9d7022adaca76ef24a6fccf010f0141ee3ad4c1fe7ba671ceb62a5796c87"
+PHI = (1 + math.sqrt(5)) / 2
 
 
-def run():
-    print("--- D0 LIGO DISCOVERY NEGATIVE CONTROL CERT ---")
+def scores(path):
+    events = {}
+    with path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            event = events.setdefault(row["event"], {})
+            alpha, q, score = (float(row[key]) for key in ("alpha", "q", "score"))
+            if (not row["event"] or alpha in event or not math.isfinite(score)
+                    or not math.isclose(PHI**alpha, q, rel_tol=1e-13)):
+                raise ValueError(f"Invalid scan row {row}")
+            event[alpha] = score
+    if len(events) != 6 or any(sorted(round(200*a, 9) for a in e) != list(range(100, 361))
+                               for e in events.values()):
+        raise ValueError("Expected six complete sweeps over the registered V10 grid")
+    return events
 
-    status = "DISCOVERY-NEGATIVE-CONTROL / TRANSFER-MAP-TARGET"
-    forbidden_status = {
-        "LIGO-PHI-PASS",
-        "GW170814-D0-CONFIRMED",
-        "RAMIFIED-PHI-GW-CLOSED",
-        "FIXED-ALPHA-POPULATION-LAW-CLOSED",
-        "CORE-CLOSED",
+
+def calculate(events):
+    grid = sorted(next(iter(events.values())))
+
+    def population(omit=None):
+        return {a: mean(e[a] for key, e in events.items() if key != omit) for a in grid}
+
+    curve = population()
+    held_out = {}
+    for key, e in events.items():
+        train = population(key)
+        pick = max(grid, key=train.get)
+        held_out[key] = (pick, e[pick] - e[1.0])
+    result = {
+        "best_alpha": max(grid, key=curve.get),
+        "phi_rank": 1 + sum(v > curve[1.] for v in curve.values()),
+        "phi_score": curve[1.],
+        "loo_mean_delta": mean(v for _, v in held_out.values()),
+        "status": "MERS_V10_COMPLETE",
     }
-    assert status not in forbidden_status
-    print("PASS_LIGO_RESULTS_NOT_CORE_CLOSED")
+    return result, held_out
 
-    outcomes = {
-        "raw_phi_ratio": "REJECTED_IN_PROXY",
-        "detector_frame_phi": "NOT_SIGNIFICANT",
-        "gw170814_mu_plus_phi_5_4": "P_VALUE_0P53_NOT_SIGNIFICANT",
-        "ramified_population_v9": "NOT_SUPPORTED",
-        "fixed_alpha_population_v10_v11": "NO_STABLE_FIXED_ALPHA",
-    }
-    assert all(v != "CONFIRMED" for v in outcomes.values())
-    print("PASS_LIGO_RAW_PHI_AND_RAMIFIED_SHORTCUTS_REJECTED")
 
-    next_target = "NON_SATURATING_TRANSFER_CORRECTED_RESIDUAL_OBSERVABLE"
-    assert next_target.startswith("NON_SATURATING")
-    print("PASS_LIGO_NEXT_TARGET_TRANSFER_MAP_ONLY")
-
-    forbidden_promotions = [
-        "raw_frequency_phi_ladder",
-        "single_event_mu_plus_without_null",
-        "population_alpha_after_retuning",
-    ]
-    assert len(forbidden_promotions) == 3
-    print("PASS_LIGO_PROXY_PROMOTION_FORBIDDEN")
-
-    print("PASS_LIGO_DISCOVERY_NEGATIVE_CONTROL_CERT")
+def main():
+    path = DATA / "mers_v10_population_alpha_sweep_raw.csv"
+    if file_sha256(path) != DIGEST:
+        raise ValueError("The archived V10 score table changed")
+    result, held_out = calculate(scores(path))
+    for name in ("mers_v10_report.json", "mers_v10_population_alpha_report.json"):
+        assert_json_artifact_matches(DATA / name, result)
+    print(json.dumps({"summary": result, "held_out_alpha_and_delta": held_out}, indent=2))
+    print("PASS_MERS_V10_SCORE_REPLAY_ONLY")
+    return 0
 
 
 if __name__ == "__main__":
-    run()
+    raise SystemExit(main())

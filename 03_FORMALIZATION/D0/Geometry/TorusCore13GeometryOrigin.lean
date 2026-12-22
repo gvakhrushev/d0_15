@@ -8,10 +8,8 @@ open scoped BigOperators
 /-- Three-shell carrier for the D0 memory-torus Core-13 geometry. -/
 abbrev Shell3 : Type := Fin 3
 
-/--
-Algebraic torus parameter.  The concrete passport may instantiate `a = phi^5`;
-the Lean core only needs the finite ordered parameter `1 < a`.
--/
+/-- Rational shell parameter. The proposed real value φ⁵ = 5φ + 3 is
+irrational. Using it exactly requires extending the scalar domain. -/
 structure TorusParameter where
   a : Rat
   h_gt_one : 1 < a

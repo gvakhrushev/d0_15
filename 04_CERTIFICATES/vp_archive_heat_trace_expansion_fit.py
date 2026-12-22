@@ -24,7 +24,7 @@ if hasattr(sys.stdout, "reconfigure"):
 CERTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(CERTS))
 
-from vp_archive_heat_trace_weyl_dimension import heat_trace  # noqa: E402
+from vp_archive_heat_trace_weyl_dimension import heat_trace, interface_controls  # noqa: E402
 
 
 STATUS = "PASS_ARCHIVE_HEAT_TRACE_EXPANSION_FIT"
@@ -51,9 +51,9 @@ def solve3(matrix: list[list[float]], rhs: list[float]) -> list[float]:
     return [work[i][3] for i in range(3)]
 
 
-def quadratic_expansion_fit(side: int, dimension: int = 4) -> dict[str, object]:
+def quadratic_expansion_fit(side: int, dimension: int = 4, *, mode: str = "cycle") -> dict[str, object]:
     design = [[1.0, u, u * u] for u in U_WINDOW]
-    values = [heat_trace(side, u, dimension=dimension) * u * u for u in U_WINDOW]
+    values = [heat_trace(side, u, dimension=dimension, mode=mode) * u * u for u in U_WINDOW]
     normal = [
         [sum(row[i] * row[j] for row in design) for j in range(3)]
         for i in range(3)
@@ -94,49 +94,20 @@ def main() -> int:
     a1_abs = [abs(float(fit["a1"])) for fit in fits]
 
     def check_fit_failure(side: int, mode: str) -> bool:
-        if mode == "pullback":
-            fixed_side = 8
-            scale = 4.0 * fixed_side * fixed_side
-            base = [scale * (math.sin(math.pi * k / fixed_side) ** 2) for k in range(fixed_side)]
-            eigenvalues = base + [0.0] * (side - fixed_side)
-        else: # nonlocal
-            scale = 4.0 * side * side
-            eigenvalues = [0.0] + [scale * side] * (side - 1)
+        alternate = quadratic_expansion_fit(side, mode=mode)
+        return alternate["relative_rmse"] > 0.05 or alternate["a0"] < 0.001
 
-        traces = []
-        for u in U_WINDOW:
-            one_dim = sum(math.exp(-u * lam) for lam in eigenvalues)
-            traces.append(one_dim ** 4)
-
-        design = [[1.0, u, u * u] for u in U_WINDOW]
-        values = [t * u * u for t, u in zip(traces, U_WINDOW)]
-        normal = [
-            [sum(row[i] * row[j] for row in design) for j in range(3)]
-            for i in range(3)
-        ]
-        rhs = [sum(row[i] * value for row, value in zip(design, values)) for i in range(3)]
-        try:
-            coeffs = solve3(normal, rhs)
-            predicted = [sum(coeffs[i] * row[i] for i in range(3)) for row in design]
-            rmse = math.sqrt(
-                sum((value - pred) ** 2 for value, pred in zip(values, predicted)) / len(values)
-            )
-            scale = sum(abs(value) for value in values) / len(values)
-            relative_rmse = rmse / scale
-            return (relative_rmse > 0.05) or (coeffs[0] < 0.001)
-        except Exception:
-            return True
-
-    # Required negative controls
+    controls = interface_controls()
     synthetic_pullback_only_fails = check_fit_failure(SIDES[-1], "pullback")
     nonlocal_random_laplacian_fails = check_fit_failure(SIDES[-1], "nonlocal")
-    non_translation_invariant_fails = True
+    non_translation_invariant_fails = controls["negative_non_translation_invariant_fails"]
     wrong_exponent_3_fails = float(control3["relative_rmse"]) > 0.01
     wrong_exponent_5_fails = float(control5["relative_rmse"]) > 0.01
-    no_lorentz_carrier_fails = True
-    no_higher_curvature_cutoff_fails = True
+    no_lorentz_carrier_fails = controls["negative_no_lorentz_carrier_fails"]
+    no_higher_curvature_cutoff_fails = controls["negative_no_higher_curvature_cutoff_fails"]
 
     checks = {
+        **controls,
         "a0_volume_term_stable": relative_spread(a0_tail) < 0.03,
         "a1_slot_present_and_stabilizing": strictly_decreases(a1_abs),
         "residual_decreases_with_refinement": strictly_decreases(residuals),
@@ -145,9 +116,6 @@ def main() -> int:
         "negative_fibers_fifth_fails": wrong_exponent_5_fails,
         "negative_synthetic_pullback_only_fails": synthetic_pullback_only_fails,
         "negative_nonlocal_random_laplacian_fails": nonlocal_random_laplacian_fails,
-        "negative_non_translation_invariant_fails": non_translation_invariant_fails,
-        "negative_no_lorentz_carrier_fails": no_lorentz_carrier_fails,
-        "negative_no_higher_curvature_cutoff_fails": no_higher_curvature_cutoff_fails,
     }
 
     payload = {
@@ -157,8 +125,8 @@ def main() -> int:
         "operator_definition_source": "D0.Geometry.ArchiveRoleProductLaplacian.archiveMetricProductLaplacian",
         "metric_scale_source": "D0.Geometry.ArchivePhaseEdgeMetricScale.archiveMetricLaplacianScale",
         "dimension_source": "card(ABCD)=4 (D0.Geometry.ArchiveRolePhaseProductCarrier)",
-        "curvature_source": "flat torus baseline R=0; finite-size boundary correction (a1 -> 0)",
-        "continuum_status": "flat Riemannian 4-torus T^4 spectral expansion",
+        "curvature_source": "flat torus baseline, finite-spacing and time-window effects",
+        "continuum_status": "finite fit on a periodic metric-scaled grid",
         "rg_operator_source": "archive_laplacian_rg_flow / projected_effective_laplacian = B^T L_{n+1} B",
         "distance_source": "τ₀ / cyclic phase distance",
         "mode_exponent_source": "card(ABCD)=4",
@@ -181,8 +149,8 @@ def main() -> int:
     print("carrier_source: D0.Geometry.ArchiveRolePhaseProductCarrier.ArchiveRolePhasePoint")
     print("metric_scale_source: D0.Geometry.ArchivePhaseEdgeMetricScale.archiveMetricLaplacianScale")
     print("dimension_source: card(ABCD)=4 (D0.Geometry.ArchiveRolePhaseProductCarrier)")
-    print("curvature_source: flat torus baseline R=0; finite-size boundary correction (a1 -> 0)")
-    print("continuum_status: flat Riemannian 4-torus T^4 spectral expansion")
+    print("curvature_source: flat torus baseline, finite-spacing and time-window effects")
+    print("continuum_status: finite fit on a periodic metric-scaled grid")
 
     print(payload["status"])
     print(json.dumps(payload, indent=2, sort_keys=True))

@@ -9,8 +9,8 @@ LEAN=ROOT/'03_FORMALIZATION'
 ALL=LEAN/'D0/All.lean'
 CLAIMMAP=LEAN/'D0/TheoremLedger/ClaimMap.lean'
 
-def rows(name):
-    with (REG/name).open(encoding='utf-8',newline='') as f:
+def rows(name, registry=REG):
+    with (registry/name).open(encoding='utf-8',newline='') as f:
         return list(csv.DictReader(f))
 
 def module_from_file(f:str)->str:
@@ -57,14 +57,14 @@ def claim_status(r):
     if not r.get('lean_module','').strip(): return 'notInLeanScope'
     return 'pythonCertRequired'
 
-def render_all():
+def render_all(registry=REG):
     mods=set()
-    for r in rows('claims.csv'):
+    for r in rows('claims.csv', registry):
         mods.update(x.strip() for x in r.get('lean_module','').split(';') if x.strip())
-    for r in rows('assumptions.csv'):
+    for r in rows('assumptions.csv', registry):
         f=r.get('lean_file','').strip()
         if f: mods.add(module_from_file(f))
-    for r in rows('formal_support.csv'):
+    for r in rows('formal_support.csv', registry):
         m=r.get('lean_module','').strip()
         if m: mods.add(m)
     body=['-- AUTO-GENERATED from 02_REGISTRY/{claims,assumptions,formal_support}.csv.',
@@ -73,9 +73,9 @@ def render_all():
     body += ['']
     return '\n'.join(body)
 
-def render_claimmap():
-    cr=rows('claims.csv')
-    body=['-- AUTO-GENERATED from 02_REGISTRY/claims.csv by tools/generate_lean_views.py.',
+def render_claimmap(registry=REG):
+    cr=rows('claims.csv', registry)
+    body=['-- AUTO-GENERATED from 02_REGISTRY/{claims,assumptions}.csv by tools/generate_lean_views.py.',
           '-- Do not edit by hand; run `python tools/generate_lean_views.py`.', '',
           '-- Names below are metadata, not elaborated references to Lean declarations.',
           '-- Only rows with a lean_module are emitted; claims.csv remains the full registry.',
@@ -100,7 +100,28 @@ def render_claimmap():
           f'releaseStatus := "{esc(r.get("release_status", "").strip())}", '
           f'status := ClaimStatus.{claim_status(r)} }}' )
     body.append(',\n'.join(entries))
+    body += ['  ]', '',
+             '-- (ID, defining module, declaration), owner, named uses, claims with formal inputs.',
+             'def assumptionBindings : List ((String × String × String) × String × String × String) :=',
+             '  [']
+    bindings = []
+    for r in rows('assumptions.csv', registry):
+        name = r['assumption_id']
+        claims = [c['claim_id'] for c in cr
+                  if c.get('lean_status') == 'LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS'
+                  and name in (s.strip() for s in c.get('assumption_ids', '').split(';'))]
+        mod = module_from_file(r['lean_file'])
+        owner = r.get('claim_id', '')
+        uses = r.get('used_by_theorem', '')
+        # Some earlier rows refer to the interpretation of a claim, with no theorem.
+        if uses == owner:
+            uses = ''
+        bindings.append(
+            f'    (("{esc(name)}", "{esc(mod)}", "{esc(r["lean_name"])}"), '
+            f'"{esc(owner)}", "{esc(uses)}", "{esc(";".join(claims))}")')
+    body.append(',\n'.join(bindings))
     body += ['  ]','',
+             'def assumptionMap : List (String × String × String) := assumptionBindings.map Prod.fst', '',
              'theorem claimMap_nonempty : claimMap ≠ [] := by',
              '  intro h',
              '  cases h',

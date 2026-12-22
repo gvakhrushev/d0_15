@@ -3,30 +3,15 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
-# The Perron-φ³ carrier lands on the Dixmier critical line
+# Critical growth and normalization in the weighted sum
 
-`D0-ALPHA-PROFINITE-TOWER-NOGO-001` proves that every present-core profinite tower (block growth
-`a ≤ 2`, weight decay `φ⁻³ᴺ`) is trace-class, hence its log-Cesàro limit is `0 ≠ μ₂`. Its
-"EXACT MISSING ARTIFACT" is *a canonical refinement carrier with Perron eigenvalue φ³ whose
-multiplicity growth `~φ^{3N}` exactly cancels the `φ^{-3N}` weight decay onto the critical line*.
+The level weight `α^N` is real. In particular, `α = φ³` is not an integer.
+The geometric sum `count` is a real-valued proxy. Applying these limits
+to a list of singular values requires a counting theorem for an operator.
 
-This module supplies the analytic half of that artifact. For the **Perron-φ³ carrier** —
-level `N` carries `α^N` singular values of size `c·α^{-N}` with `α = φ³` (the cube of the
-golden Bratteli rate, i.e. the three-step Fibonacci AF refinement) — we prove:
-
-* the level sums are constant (`c` per level), so the tower is **not** trace-class;
-* the singular-value count `M_K = Σ_{N≤K} α^N` satisfies `α^K ≤ 1 + M_K ≤ C₀·α^{K+1}`;
-* hence `log(1 + M_K)/(K+1) → log α = 3·log φ`;
-* hence the **log-Cesàro ratio converges to `c / (3·log φ) ≠ 0`** — the carrier sits exactly in
-  `L^{1,∞} ∖ L¹` with a nonzero Dixmier coefficient;
-* choosing the level constant `c₂ := 3·μ₂·log φ` gives log-Cesàro limit exactly `μ₂ = 12288/5`.
-
-HONESTY BOUNDARY. What is proved: the φ³-carrier has a nonzero, computable log-Cesàro limit and
-can be normalised to `μ₂`. What is NOT proved: that the D0 scene *forces* the φ³ carrier (i.e.
-that the three-step AF refinement is the canonical archive tower) and that the level constant is
-internally `3·μ₂·log φ`. Those remain `PRIM-PERRON-PHI3-CARRIER` (closure_frontier lane E).
-This module converts the no-go's missing artifact from "unknown analytic object" into "a
-specific, explicitly verified carrier awaiting a canonicity proof".
+For a supplied level constant `c` the logarithmic average tends to
+`c / log α`. The converse identifies the exact input needed for a given
+target. Deriving that input independently is the outstanding question.
 -/
 
 namespace D0.Spectral.PerronPhi3Carrier
@@ -47,11 +32,10 @@ theorem log_alpha_pos : 0 < Real.log alpha := Real.log_pos alpha_gt_one
 theorem log_alpha_eq : Real.log alpha = 3 * Real.log phi := by
   unfold alpha; rw [Real.log_pow]; norm_num
 
-/-- Number of singular values through level `K`: `M_K = Σ_{N≤K} α^N`. -/
+/-- Cumulative real weight through level K. -/
 noncomputable def count (K : ℕ) : ℝ := ∑ N ∈ range (K + 1), alpha ^ N
 
-/-- Level-`K` partial singular-value sum for level constant `c`: each of the `α^N` values at level
-`N` has size `c·α^{-N}`, so each level contributes exactly `c`. -/
+/-- With the specified weighting each level contributes c. -/
 noncomputable def partialSum (c : ℝ) (K : ℕ) : ℝ := c * ((K : ℝ) + 1)
 
 /-- The level sum identity: `α^N · (c·α^{-N}) = c`. -/
@@ -59,7 +43,7 @@ theorem level_sum (c : ℝ) (N : ℕ) : alpha ^ N * (c * (alpha ^ N)⁻¹) = c :
   have h : alpha ^ N ≠ 0 := pow_ne_zero _ (ne_of_gt alpha_pos)
   field_simp
 
-/-- **Not trace-class:** the partial sums are unbounded for `c > 0`. -/
+/-- The partial sums diverge to infinity for positive c. -/
 theorem partialSum_unbounded {c : ℝ} (hc : 0 < c) :
     Tendsto (partialSum c) atTop atTop := by
   unfold partialSum
@@ -188,7 +172,7 @@ theorem logCesaroPhi3_tendsto (c : ℝ) :
   rw [h]
   exact tendsto_const_nhds.div normLog_tendsto (ne_of_gt log_alpha_pos)
 
-/-- **Nonzero Dixmier coefficient** for any `c ≠ 0`: the carrier is in `L^{1,∞} ∖ L¹`. -/
+/-- The modeled coefficient is nonzero for nonzero level constant. -/
 theorem dixmier_coefficient_ne_zero {c : ℝ} (hc : c ≠ 0) : c / Real.log alpha ≠ 0 :=
   div_ne_zero hc (ne_of_gt log_alpha_pos)
 
@@ -200,15 +184,19 @@ theorem perron_phi3_structural_criticality (c : ℝ) :
     (c ≠ 0 → c / Real.log alpha ≠ 0) := by
   exact ⟨logCesaroPhi3_tendsto c, fun hc => dixmier_coefficient_ne_zero hc⟩
 
+/-- A prescribed limit fixes the required level constant. -/
+theorem logCesaroPhi3_tendsto_iff (c y : ℝ) :
+    Tendsto (logCesaroPhi3 c) atTop (𝓝 y) ↔ c = y * Real.log alpha := by
+  have h := logCesaroPhi3_tendsto c
+  rw [← div_eq_iff (ne_of_gt log_alpha_pos)]
+  exact ⟨fun hy => tendsto_nhds_unique h hy, fun e => e ▸ h⟩
+
 /-- The level constant that normalises the carrier onto `μ₂`: `c₂ = 3·μ₂·log φ = μ₂·log α`. -/
 noncomputable def c2 : ℝ := mu2 * Real.log alpha
 
 /-- **μ₂-normalised carrier:** with `c = c₂` the log-Cesàro limit is exactly `μ₂ = 12288/5`. -/
-theorem logCesaroPhi3_c2_tendsto_mu2 : Tendsto (logCesaroPhi3 c2) atTop (𝓝 mu2) := by
-  have h := logCesaroPhi3_tendsto c2
-  have e : c2 / Real.log alpha = mu2 := by
-    unfold c2; exact mul_div_cancel_right₀ mu2 (ne_of_gt log_alpha_pos)
-  rwa [e] at h
+theorem logCesaroPhi3_c2_tendsto_mu2 : Tendsto (logCesaroPhi3 c2) atTop (𝓝 mu2) :=
+  (logCesaroPhi3_tendsto_iff c2 mu2).2 rfl
 
 /-- **Calibration boundary.**  The exact `μ₂` limit follows because the defining
 constant `c2` already contains `μ₂`.  This records a valid normalization identity,
@@ -218,15 +206,12 @@ theorem perron_phi3_calibration_is_normalized :
     Tendsto (logCesaroPhi3 c2) atTop (𝓝 mu2) := by
   exact ⟨rfl, logCesaroPhi3_c2_tendsto_mu2⟩
 
-/-- **Contrast with the present-core no-go.** The forced present-core tower has log-Cesàro limit
-`0`, the φ³ carrier has limit `μ₂`: the two towers are analytically distinct, and only the
-φ³ growth reaches the critical line. -/
+/-- The summable model and the calibrated critical model have distinct limits. -/
 theorem carrier_vs_present_core :
     Tendsto logCesaro atTop (𝓝 0) ∧ Tendsto (logCesaroPhi3 c2) atTop (𝓝 mu2) ∧ mu2 ≠ 0 :=
   ⟨log_cesaro_tendsto_zero, logCesaroPhi3_c2_tendsto_mu2, mu2_ne_zero⟩
 
-/-- **Owner package.** (i) φ³ carrier not trace-class; (ii) `log(1+M_K)/(K+1) → 3 log φ`;
-(iii) log-Cesàro limit `c/(3 log φ)`, nonzero for `c ≠ 0`; (iv) `c₂` normalises it to `μ₂`. -/
+/-- Weighted growth and calibration in the stated model. -/
 theorem perron_phi3_carrier_owner :
     (∀ c, 0 < c → Tendsto (partialSum c) atTop atTop)
       ∧ Tendsto normLog atTop (𝓝 (3 * Real.log phi))

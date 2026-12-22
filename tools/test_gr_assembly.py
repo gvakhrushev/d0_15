@@ -473,6 +473,60 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(gr.evaluate(model), before)
         self.assertEqual(len(model["intake"]["results"]), 2)
 
+    def test_pending_physical_input_is_visible_and_excluded_from_acceptance(self):
+        self.add_result(hypotheses={"h": "previous record"})
+        self.add_app(bindings={"h": {"assumption": "timely readout at this contact"}})
+        model = self.model()
+        view = gr.overview(model)
+        self.assertIn("[app](../../route.md#parent-step)", view)
+        self.assertIn("timely readout at this contact", view)
+        self.assertIn("why A", view)
+        for submission in (False, True):
+            self.assertNotIn("A", gr.evaluate(model, submission=submission)["closed"])
+
+    def test_consolidated_index_is_searchable_but_cannot_prove_a_premise(self):
+        self.add_result("primary")
+        self.add_result("earlier", interface="other", hypotheses={"filter": "different guard"})
+        entry = self.intake["results"].pop()
+        entry["navigation_alias_of"] = "primary"
+        entry["evidence"].append(self.snapshot("replay.txt", b"early replay"))
+        self.intake["results"][0]["index_history"] = [entry]
+        self.contract["synthesis"] = [{"id": "source", "title": "Source", "contribution": "Conditional input",
+                                       "next_question": "Supply the physical map", "consumers": ["A"], "results": ["primary"]}]
+        model = self.model()
+        self.assertEqual(gr.result_registry_budget(model)["active_results"], 1)
+        self.assertNotIn("earlier", model["results"])
+        self.assertEqual(gr.search(model, "different guard")[0]["id"], "primary")
+        self.assertEqual(gr.search(model, "earlier")[0]["indexed_interfaces"], ["native", "other"])
+        data = gr.gr_synthesis.read(self.root, "earlier")
+        alias, = data["pieces"][0]["uses"][0]["alias_records"]
+        self.assertEqual(alias["hypotheses"], entry["hypotheses"])
+        self.assertNotIn("A", gr.evaluate(model)["closed"])
+        self.add_app(result="earlier")
+        with self.assertRaisesRegex(gr.AssemblyError, "dangling application"):
+            self.model()
+
+    def test_index_history_still_checks_every_source_and_requires_shared_proof(self):
+        self.add_result("primary")
+        self.add_result("earlier")
+        entry = self.intake["results"].pop()
+        entry["navigation_alias_of"] = "primary"
+        self.intake["results"][0]["index_history"] = [entry]
+        extra = self.snapshot("replay.txt", b"early replay")
+        entry["evidence"] = [extra]
+        with self.assertRaisesRegex(gr.AssemblyError, "missing shared proof"):
+            self.model()
+        entry["evidence"] = [self.proof, dict(extra, sha256="0" * 64)]
+        with self.assertRaisesRegex(gr.AssemblyError, "SHA-256 mismatch"):
+            self.model()
+        entry["evidence"] = [self.proof]
+        entry["outcome"] = "negative"
+        with self.assertRaisesRegex(gr.AssemblyError, "preserve outcome"):
+            self.model()
+        entry["id"] = "primary"
+        with self.assertRaisesRegex(gr.AssemblyError, "duplicate index id"):
+            self.model()
+
     def test_generated_synthesis_drift_is_detected_at_existing_render_gate(self):
         self.add_result()
         self.contract["synthesis"] = [{"id": "source", "title": "Source", "contribution": "Conditional input",

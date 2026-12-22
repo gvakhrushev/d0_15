@@ -1,14 +1,12 @@
 import Mathlib.Tactic
 
 /-!
-# D0-X5-PRIMITIVE-CONTRACT-001 — the shared typed contract pattern (Section 2)
+# D0-X5-PRIMITIVE-CONTRACT-001 — extension records
 
-A `PrimitiveContract` is the smallest typed datum that resolves one D0 frontier. It is an EXTENSION object
-(`extensionLayer = "D0-X5"`), never present-core. A contract is well-formed when it is in the D0-X5 layer, has
-at least one law, and a positive finite carrier. A `ModelWitness` proves the interface is non-vacuous: a
-concrete carrier on which the laws hold (the lane modules supply the `decide`-checked content). A
-`DeletionTest` proves a law is necessary: dropping it admits `≥ 2` models (the prior two-completions reappear).
-This module is the pattern; the five lanes instantiate it with real finite models.
+The law fields are names. A model record stores a dimension, a count and a flag.
+The deletion record stores one name and a proposed number of surviving models.
+Applied laws and witnesses need mathematical statements in the individual modules.
+The records alone cannot establish consistency, necessity or physical selection.
 -/
 
 namespace D0.Extensions.X5
@@ -25,20 +23,18 @@ structure PrimitiveContract where
 abbrev PrimitiveContract.wellFormed (c : PrimitiveContract) : Prop :=
   c.extensionLayer = "D0-X5" ∧ c.laws ≠ [] ∧ 0 < c.carrierDim
 
-/-- A model witness: a concrete carrier with `lawsVerified` laws checked to hold; `nonVacuous` records that the
-model is a real finite instantiation (the lane proves this by `decide`, not by `True`). -/
+/-- Metadata for the proposed model. Witnesses are separate proof obligations. -/
 structure ModelWitness where
   carrierDim : ℕ
   lawsVerified : ℕ
   nonVacuous : Bool
   deriving Repr, DecidableEq
 
-/-- A model is complete for a contract when it is non-vacuous and verifies all the contract's laws. -/
+/-- The flag is set and the recorded counts and dimensions agree. -/
 abbrev ModelWitness.complete (m : ModelWitness) (c : PrimitiveContract) : Prop :=
   m.nonVacuous = true ∧ m.lawsVerified = c.laws.length ∧ m.carrierDim = c.carrierDim
 
-/-- A deletion test for one law: dropping it admits `survivingModels` admissible models; the law is necessary
-when `survivingModels ≥ 2` (a genuine nonuniqueness witness). -/
+/-- Proposed deletion and survivor count. -/
 structure DeletionTest where
   law : String
   survivingModels : ℕ
@@ -46,7 +42,7 @@ structure DeletionTest where
 
 abbrev DeletionTest.lawNecessary (d : DeletionTest) : Prop := 2 ≤ d.survivingModels
 
-/-- A contract is minimal when every law has a deletion test showing it necessary. -/
+/-- Every listed deletion reports at least two survivors. This does not check coverage. -/
 def deletionMinimal (tests : List DeletionTest) : Prop := ∀ d ∈ tests, d.lawNecessary
 
 /-- The contract layer tag (used by every lane and by the status discipline). -/

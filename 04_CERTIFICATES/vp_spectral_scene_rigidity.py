@@ -49,98 +49,94 @@ def moments(a: list[list[int]]) -> tuple[int, int]:
     )
 
 
-def recognize(a: list[list[int]], triangle: tuple[int, int, int]) -> list[int]:
-    assert all(a[i][j] == int(i != j) for i in triangle for j in triangle)
+def check_scene(a, triangle, sizes):
+    """Reconstruct every adjacency from the three anchor columns."""
+    if not all(a[i][j] == int(i != j) for i in triangle for j in triangle):
+        raise ValueError("invalid triangle")
     labels = []
     for row in a:
         profile = [row[i] for i in triangle]
-        assert sum(profile) == 2, profile
+        if sorted(profile) != [0, 1, 1]:
+            raise ValueError(f"bad profile {profile}")
         labels.append(profile.index(0))
-    assert all(a[i][j] == int(labels[i] != labels[j])
-               for i in range(len(a)) for j in range(len(a)))
-    return labels
+    if a != [[int(i != j) for j in labels] for i in labels]:
+        raise ValueError("different adjacency")
+    if sizes and sorted(labels.count(i) for i in range(3)) != sorted(sizes):
+        raise ValueError("different part sizes")
 
 
-def exhaustive_small_graphs() -> tuple[int, int]:
+def exhaustive_small_graphs():
     tested = recognized = 0
     for n in range(1, 7):
         pairs = list(itertools.combinations(range(n), 2))
+        triangles = list(itertools.combinations(range(n), 3))
+        count = 0
         for mask in range(1 << len(pairs)):
             a = [[0] * n for _ in range(n)]
             for bit, (i, j) in enumerate(pairs):
                 a[i][j] = a[j][i] = (mask >> bit) & 1
             tested += 1
-            if not all(any(row) for row in a):
+            if not all(map(any, a)):
                 continue
-            triangle = next((t for t in itertools.combinations(range(n), 3)
-                             if all(a[i][j] for i, j in itertools.combinations(t, 2))), None)
-            if triangle is not None and rank(a) <= 3:
-                recognize(a, triangle)
-                recognized += 1
+            triangle = next(((i, j, k) for i, j, k in triangles
+                             if a[i][j] and a[j][k] and a[k][i]), None)
+            if triangle and rank(a) <= 3:
+                check_scene(a, triangle, None)
+                count += 1
+        # Exactly one graph for each partition into three nonempty parts.
+        if count != (3**n - 3*2**n + 3) // 6:
+            raise ValueError(f"partition count at n={n}: {count}")
+        recognized += count
     return tested, recognized
+
+
+def readings(a):
+    return len(a), rank(a), *moments(a)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mutate', action='store_true',
-                        help='Deliberately break the input scene; this run must fail.')
-    args = parser.parse_args()
+    parser.add_argument("--mutate", action="store_true", help="Remove one edge. Must fail.")
     scene = tripartite((9, 11, 13))
-    if args.mutate:
+    if parser.parse_args().mutate:
         scene[0][9] = scene[9][0] = 0
-    assert rank(scene) == 3
-    assert moments(scene) == (718, 7722)
-    labels = recognize(scene, (0, 9, 20))
-    assert sorted(labels.count(i) for i in range(3)) == [9, 11, 13]
-    # Reconstruction must not depend on vertex addresses or on the anchor order.
+    if readings(scene) != (33, 3, 718, 7722):
+        raise ValueError("wrong scene rank or moments")
     rng = random.Random(3591287)
+    check_scene(scene, (0, 9, 20), (9, 11, 13))
     for _ in range(12):
         order = list(range(33))
         rng.shuffle(order)
         a = [[scene[i][j] for j in order] for i in order]
         anchor = [order.index(i) for i in (0, 9, 20)]
         rng.shuffle(anchor)
-        zs = recognize(a, tuple(anchor))
-        assert sorted(zs.count(i) for i in range(3)) == [9, 11, 13]
-    print('PASS scene, exact moments, 12 vertex/anchor relabellings')
+        check_scene(a, anchor, (9, 11, 13))
+    print("PASS scene, exact moments, 12 vertex/anchor relabellings")
 
-    # Same V,E,T is NOT sufficient outside the tripartite class. This graph
-    # has 33 vertices, 359 edges, 1287 triangles, but rank 5 rather than 3.
     twin = tripartite((12, 12, 9))
     twin[0][12] = twin[12][0] = 0
-    assert len(twin) == 33 and moments(twin) == (718, 7722)
-    assert rank(twin) == 5
-    assert sorted(map(sum, twin)) != sorted(map(sum, scene))
-    print('PASS rank-deletion rival: K(12,12,9) minus one 12-to-12 edge, rank=5')
-
-    # Carrier size is also observable: an invisible isolated vertex leaves
-    # every positive moment and the rank unchanged.
-    with_isolate = [row + [0] for row in scene] + [[0] * 34]
-    assert rank(with_isolate) == 3 and moments(with_isolate) == (718, 7722)
-    assert len(with_isolate) != 33
-    print('PASS carrier-size deletion rival: scene plus one isolated vertex')
-
-    # Without the quadratic moment, dimension and rank do not pick a scene.
+    isolate = [row + [0] for row in scene] + [[0] * 34]
     balanced = tripartite((11, 11, 11))
-    assert len(balanced) == 33 and rank(balanced) == 3
-    assert moments(balanced)[0] == 726 != 718
-    assert sorted(map(sum, balanced)) != sorted(map(sum, scene))
-    print('PASS quadratic-moment deletion rival: K(11,11,11)')
+    for omitted, rival, expected in (
+        ("rank", twin, (33, 5, 718, 7722)),
+        ("carrier size", isolate, (34, 3, 718, 7722)),
+        ("quadratic moment", balanced, (33, 3, 726, 7986)),
+    ):
+        measured = readings(rival)
+        if measured != expected or sorted(map(sum, rival)) == sorted(map(sum, scene)):
+            raise ValueError(f"{omitted} control: {measured}")
+        print(f"PASS removing {omitted} admits {measured}")
 
-    # Independent finite arithmetic check: E=359 and at most 33 active vertices
-    # admit exactly the selected unordered three-part sizes.
-    triples = [(a, b, c) for a in range(1, 34) for b in range(a, 34)
-               for c in range(b, 34) if a+b+c <= 33 and a*b+a*c+b*c == 359]
-    assert triples == [(9, 11, 13)]
-    assert 33**2 // 4 < 359 and 32**2 // 3 < 359
-    print('PASS three-reading reduction and unique bounded part sizes')
-
+    triples = [t for t in itertools.combinations_with_replacement(range(1, 34), 3)
+               if sum(t) <= 33 and sum(i*j for i, j in itertools.combinations(t, 2)) == 359]
+    if triples != [(9, 11, 13)] or not (33**2 // 4 < 359 and 32**2 // 3 < 359):
+        raise ValueError(f"integer reduction: {triples}")
     tested, recognized = exhaustive_small_graphs()
-    assert tested == 33867
-    assert recognized > 0
-    print(f'PASS exhaustive simple graphs n<=6: tested={tested}, recognized={recognized}')
+    if (tested, recognized) != (33867, 122):
+        raise ValueError((tested, recognized))
+    print(f"PASS exhaustive simple graphs n<=6: tested={tested}, recognized={recognized}")
     return 0
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     raise SystemExit(main())

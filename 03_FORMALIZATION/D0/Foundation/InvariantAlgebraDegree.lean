@@ -1,4 +1,5 @@
 import D0.Foundation.InvariantMinimal
+import D0.Foundation.PartitionAlgebra
 import Mathlib.Combinatorics.SimpleGraph.Finite
 
 /-!
@@ -71,13 +72,13 @@ theorem graphAut_preserves_degree (σ : GraphAut) (i : Fin 33) :
 /-- On this frozen scene, equal degree is equivalent to equal zone. -/
 theorem degree_eq_iff_zone :
     ∀ i j : Fin 33, (deg i = deg j ↔ zoneOf i = zoneOf j) := by
-  native_decide
+  exact degree_zone
 
 /-- Swapping two vertices in the same zone preserves the zone map everywhere. -/
 theorem swap_preserves_zone :
     ∀ i j : Fin 33, zoneOf i = zoneOf j →
       ∀ x : Fin 33, zoneOf (Equiv.swap i j x) = zoneOf x := by
-  native_decide
+  exact swap_zone
 
 /-- A transposition inside one zone, packaged as a genuine graph
 automorphism. -/
@@ -128,14 +129,17 @@ def degree22Vertex : Fin 33 := 9
 /-- A chosen vertex of degree `24`. -/
 def degree24Vertex : Fin 33 := 0
 
-@[simp] theorem deg_degree20Vertex : deg degree20Vertex = 20 := by native_decide
-@[simp] theorem deg_degree22Vertex : deg degree22Vertex = 22 := by native_decide
-@[simp] theorem deg_degree24Vertex : deg degree24Vertex = 24 := by native_decide
+@[simp] theorem deg_degree20Vertex : deg degree20Vertex = 20 := by rw [deg_by_part]; rfl
+@[simp] theorem deg_degree22Vertex : deg degree22Vertex = 22 := by rw [deg_by_part]; rfl
+@[simp] theorem deg_degree24Vertex : deg degree24Vertex = 24 := by rw [deg_by_part]; rfl
 
 /-- Every vertex has one of the three interpolation degrees. -/
 theorem degree_cases :
     ∀ i : Fin 33, deg i = 20 ∨ deg i = 22 ∨ deg i = 24 := by
-  native_decide
+  intro i
+  rw [deg_by_part]
+  generalize zoneOf i = z
+  fin_cases z <;> decide
 
 /-- Explicit Lagrange interpolation coefficients at degrees `20`, `22`, `24`. -/
 def interpolation (f : Fin 33 → ℚ) : QuadraticCoefficients where
@@ -219,9 +223,41 @@ theorem degree_generates_full_invariant_algebra (f : Fin 33 → ℚ) :
       ∃! q : QuadraticCoefficients, ∀ i, f i = q.eval i :=
   graphAut_invariant_iff_existsUnique_quadratic f
 
-/-! ## Negative control: why three values matter -/
+/-! ## Which observable algebras contain the fixed space? -/
 
-/-- A two-point toy "degree" with values `0` and `1`. -/
+/-- A unital rational observable algebra distinguishes every unequal pair of
+degrees exactly when it contains every graph-invariant observable. Individual
+members of the algebra need not be invariant for this inclusion. -/
+theorem separates_degrees_iff_contains_invariants (A : Subalgebra ℚ (Fin 33 → ℚ)) :
+    (∀ i j, deg i ≠ deg j → ∃ f ∈ A, f i ≠ f j) ↔
+    (∀ f, GraphAutInvariant f → f ∈ A) := by
+  constructor
+  · intro sep f hf
+    apply (PartitionAlgebra.mem_iff_constant_on_classes A f).mpr
+    intro i j h
+    apply graphAutInvariant_constant_on_degree_fibers f hf
+    by_contra hne
+    obtain ⟨g, hg, different⟩ := sep i j hne
+    exact different (h g hg)
+  · intro contains i j different
+    let d : Fin 33 → ℚ := fun k => deg k
+    have inv : GraphAutInvariant d := by
+      intro σ k
+      simp only [d, graphAut_preserves_degree]
+    exact ⟨d, contains d inv, fun e => different (Nat.cast_injective (R := ℚ) e)⟩
+
+/-- If the swaps fix every observable individually, containment is equality. -/
+theorem minimal_degree_algebra (A : Subalgebra ℚ (Fin 33 → ℚ))
+    (sep : ∀ i j, deg i ≠ deg j → ∃ f ∈ A, f i ≠ f j)
+    (fixed : ∀ f ∈ A, ∀ g ∈ gens, ∀ i, f (g i) = f i) (f : Fin 33 → ℚ) :
+    f ∈ A ↔ ∃! q : QuadraticCoefficients, ∀ i, f i = q.eval i := by
+  rw [← graphAut_invariant_iff_existsUnique_quadratic]
+  refine ⟨?_, (separates_degrees_iff_contains_invariants A).mp sep f⟩
+  intro hf σ i
+  exact classifier_constant_on_orbits (fixed f hf) i (σ i)
+    ((deg_classifies_orbits _ _).mpr (graphAut_preserves_degree σ i).symm)
+
+/-- The degree function on two points. -/
 def twoPointDegree (i : Fin 2) : ℚ := i
 
 /-- Evaluation of a coefficient triple on the two-point toy degree. -/

@@ -1,41 +1,27 @@
 #!/usr/bin/env python3
-"""D0 terminal feedback modes certificate."""
-from __future__ import annotations
-
-import json
-from pathlib import Path
-from cert_runtime import output_path
+"""Check the declared three-part filter on a diagonal example."""
+from fractions import Fraction as F
 
 
-ROOT = Path(__file__).resolve().parents[1]
-PASSPORT = ROOT / "05_EXPERIMENTS" / "VacuumFeedback"
+def criteria(v):
+    # First and second coordinates have the same near-critical eigenvalue.
+    # Only the first and third coordinates are retained by the terminal cut.
+    if not any(v):
+        raise ValueError("An eigenvector must be nonzero")
+    values = {lam for lam, x in zip((F(99, 100), F(99, 100), F(1, 2)), v) if x}
+    return {"eigenmode": len(values) == 1,
+            "near_critical": all(abs(1-lam) <= F(1, 50) for lam in values),
+            "terminal_projected": v[1] == 0}
 
 
-def main() -> int:
+def main():
     mode = {"eigenmode": True, "near_critical": True, "terminal_projected": True}
-    arbitrary = {"eigenmode": True, "near_critical": True, "terminal_projected": False}
-    if not (all(mode.values())):
-        raise AssertionError
-    if not (not all(arbitrary.values())):
-        raise AssertionError
-    result = {
-        "status": "PASS_TERMINAL_FEEDBACK_MODES",
-        "tokens": [
-            "PASS_TERMINAL_FEEDBACK_MODE_CRITERION",
-            "PASS_HIGGS_RANK2_FEEDBACK_SUBSPACE",
-            "PASS_MESON_DOMAIN_WALL_FEEDBACK_STRETCH",
-            "PASS_BARYON_S3_STABILIZED_FEEDBACK_MODES",
-        ],
-        "negative_controls": ["FAIL_MATTER_AS_ARBITRARY_EIGENVALUE"],
-    }
-    PASSPORT.mkdir(parents=True, exist_ok=True)
-    (PASSPORT / "terminal_feedback_modes_summary.json").write_text(
-        json.dumps(result, indent=2) + "\n", encoding="utf-8"
-    )
-    output_path(__file__, Path(__file__).with_suffix(".results.json").name).write_text(json.dumps(result, indent=2) + "\n")
-    for token in result["tokens"]:
-        print(token)
-    print("FAIL_MATTER_AS_ARBITRARY_EIGENVALUE")
+    if criteria((1, 0, 0)) != mode:
+        raise AssertionError("retained near-critical mode rejected")
+    for control in ((0, 1, 0), (0, 0, 1), (1, 0, 1)):
+        if criteria(control) == mode:
+            raise AssertionError("excluded mode was accepted")
+    print("PASS_TERMINAL_FEEDBACK_MODE_CRITERION")
     return 0
 
 

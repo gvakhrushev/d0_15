@@ -1,22 +1,38 @@
 #!/usr/bin/env python3
-"""vp_vnext2_scene_native_input_audit - typed audit of the frozen scene K(9,11,13). N=33, parts (9,11,13), |E|=359, degrees (24,22,20)=(33-n_i) non-constant; combinatorial Laplacian spectrum {0:1,20:12,22:10,24:8,33:2} trace 718; structural R(3)+K(8+10+12). Controls reject a normalized-for-combinatorial Laplacian substitution and a convenient proxy operator."""
-import sys
-if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+"""Cross-check the Laplacian used for the spectrum against the history graph."""
+from scene_history import A, check, degree, edges, vertices, zone
+from vp_scene_laplacian_spectrum_forced import build_laplacian
 
-def main() -> int:
-    print("STRUCTURE_FIXED_BEFORE_NUMBER: scene-native structures fixed before numbers; no AF revival, "
-          "no manual refinement/measure/Xi/tick/scale, no pullback operator, no physical promotion.")
-    assert 9+11+13 == 33 and 9*11+9*13+11*13 == 359 and [33-9,33-11,33-13] == [24,22,20]
-    print('PASS_SCENE_TYPED  N=33, |E|=359, degrees (24,22,20)=(33-n_i) (non-constant -> not regular).')
-    assert (0*1+20*12+22*10+24*8+33*2) == 718 and (1+12+10+8+2) == 33
-    print('PASS_FINGERPRINT  L spectrum {0:1,20:12,22:10,24:8,33:2}; trace 718; mult sum 33.')
-    assert 3 + (8+10+12) == 33
-    print('PASS_STRUCTURAL  R(3) + within-part K(8,10,12) = 33; K_9@24, K_11@22, K_13@20.')
-    assert [33-9,33-11,33-13] != [33-9,33-9,33-9]
-    print('FAIL_NORMALIZED_SUBSTITUTION_REJECTED  degrees are part-dependent; a normalized (regular) substitution is caught.')
-    assert (0*1+20*12+22*10+24*8+33*2) == 718
-    print('FAIL_PROXY_OPERATOR_REJECTED  the actual combinatorial Laplacian (trace 718) is used, not a convenient proxy.')
-    print('PASS_VNEXT2_SCENE_NATIVE_INPUT_AUDIT')
-    return 0
 
-if __name__ == "__main__": raise SystemExit(main())
+def matches(m):
+    return len(m) == len(vertices) and all(
+        m[i] == [degree[i] * (i == j) - A[i][j] for j in vertices] for i in vertices)
+
+
+def main():
+    print("STRUCTURE_FIXED_BEFORE_NUMBER  Compare operators entry by entry on the given graph.")
+    adj, d, lap, parts = build_laplacian()
+    check((adj, d, parts) == (A, degree, zone) and matches(lap), "different graph")
+    sizes = [zone.count(i) for i in range(3)]
+    check(sizes == [9, 11, 13] and len(vertices) == 33 and len(edges) == 2*359, "vertices and edges")
+    check([33-n for n in sizes] == [24, 22, 20] and len(set(degree)) == 3, "degrees")
+    print("PASS_SCENE_TYPED")
+    bands = {33-n: n-1 for n in sizes}
+    bands.update({0: 1, 33: 2})
+    check(sum(bands.values()) == 33 and sum(k*v for k,v in bands.items()) == sum(degree) == 718,
+          "spectral count or trace")
+    check([s-1 for s in sizes] == [8, 10, 12] and 3 + sum(s-1 for s in sizes) == 33, "zone split")
+    print("PASS_FINGERPRINT", bands)
+    print("PASS_STRUCTURAL")
+    check(not matches([[v / degree[i] for v in row] for i, row in enumerate(lap)]), "normalized accepted")
+    print("FAIL_NORMALIZED_SUBSTITUTION_REJECTED")
+    proxy = [r.copy() for r in lap]
+    proxy[0][0] += 1
+    proxy[1][1] -= 1
+    check(not matches(proxy), "same-trace proxy accepted")
+    print("FAIL_PROXY_OPERATOR_REJECTED")
+    print("PASS_VNEXT2_SCENE_NATIVE_INPUT_AUDIT")
+
+
+if __name__ == "__main__":
+    main()

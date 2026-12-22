@@ -38,6 +38,8 @@ def det(A: Mat2) -> int:
 
 
 def run_certificate() -> None:
+    if not __debug__:
+        raise RuntimeError("Run this certificate with assertions enabled.")
     print("--- D0 QUASI-006 GALOIS / LORENTZ SIGNATURE CERTIFICATE ---")
 
     T: Mat2 = ((0, 1), (1, -1))
@@ -54,12 +56,15 @@ def run_certificate() -> None:
         assert d * d == 1
     print("    det(T^n)^2=1 for n=0..20: PASS")
 
-    print("[3] Terminal role signature:")
-    role_signature = (1, 3)
-    assert role_signature == (1, 3)
-    assert role_signature != (4, 0)
-    assert role_signature != (2, 2)
-    print("    roleSignature=(1,3), no Euclidean/split export: PASS")
+    # D0.Algebra.RoleSignature declares the four signs independently of T.
+    def counts(signs):
+        return signs.count(1), signs.count(-1)
+
+    signs = (1, -1, -1, -1)
+    assert counts(signs) == (1, 3)
+    assert counts((1, 1, -1, -1)) == (2, 2)
+    assert counts((1, 1, 1, 1)) == (4, 0)
+    print("[3] Declared signs A+, B-, C-, D- give (1,3). Other assignments change the count.")
 
     print(f"\n[CERT-CLOSED] {STATUS}")
 

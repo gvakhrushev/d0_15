@@ -82,9 +82,8 @@ def exact_rank(M):
     return r
 
 
-def main() -> int:
-    print("--- D0 FINITE SPIN-2 WAVE OPERATOR CONCRETE CERTIFICATE (exact) ---")
-
+def tt_basis():
+    """Polarizations, projection and elementary basis of Sym(4) over Q."""
     e_plus = [[F(0)] * N for _ in range(N)]
     e_plus[2][2] = F(1); e_plus[3][3] = F(-1)
     e_cross = [[F(0)] * N for _ in range(N)]
@@ -106,7 +105,27 @@ def main() -> int:
             m[i][j] = F(1); m[j][i] = F(1)
             sym_basis.append(m)
     assert len(sym_basis) == 10
+    return e_plus, e_cross, pi_tt, sym_basis
 
+
+def projector_matrix(pi_tt, sym_basis):
+    # 10x10 projector matrix in the sym basis: idempotent, rank 2 (exact)
+    P = [[F(0)] * 10 for _ in range(10)]
+    for col, b in enumerate(sym_basis):
+        p = pi_tt(b)
+        for row, rb in enumerate(sym_basis):
+            denom = sum(rb[i][j] * rb[i][j] for i in range(N) for j in range(N))
+            num = sum(p[i][j] * rb[i][j] for i in range(N) for j in range(N))
+            P[row][col] = num / denom
+    return P
+
+
+def main() -> int:
+    if not __debug__:
+        raise RuntimeError("Run this certificate with assertions enabled.")
+    print("--- D0 FINITE SPIN-2 WAVE OPERATOR CONCRETE CERTIFICATE (exact) ---")
+
+    e_plus, e_cross, pi_tt, sym_basis = tt_basis()
     zero_vec = [F(0)] * N
     for b in sym_basis:
         p = pi_tt(b)
@@ -124,14 +143,7 @@ def main() -> int:
         assert pi_tt(sg) == [[F(0)] * N for _ in range(N)], "gauge mode not annihilated"
     print("[2] trace mode and 4 gauge generators annihilated (exact): PASS")
 
-    # 10x10 projector matrix in the sym basis: idempotent, rank 2 (exact)
-    P = [[F(0)] * 10 for _ in range(10)]
-    for col, b in enumerate(sym_basis):
-        p = pi_tt(b)
-        for row, rb in enumerate(sym_basis):
-            denom = sum(rb[i][j] * rb[i][j] for i in range(N) for j in range(N))
-            num = sum(p[i][j] * rb[i][j] for i in range(N) for j in range(N))
-            P[row][col] = num / denom
+    P = projector_matrix(pi_tt, sym_basis)
     assert matmul(P, P) == P, "projector not idempotent"
     rank = exact_rank(P)
     assert rank == 2, f"projector rank != 2: {rank}"
@@ -160,7 +172,23 @@ def main() -> int:
     print("FAIL_ETA_IS_NOT_TT_TRACE_NONZERO")
     assert rank != 3, "control: the TT projector rank is 2, not 3"
     print("FAIL_PROJECTOR_RANK_NOT_3")
+    # Conservation alone leaves a transverse trace. Projection removes it.
+    transverse_trace = [[F(0)] * N for _ in range(N)]
+    transverse_trace[2][2] = transverse_trace[3][3] = F(1)
+    assert div(transverse_trace) == zero_vec
+    assert tr_eta(transverse_trace) == -2
+    assert pi_tt(transverse_trace) == scal(0, ETA)
+    # Book 09 §09.02. A traceless axial stretch has direction-dependent
+    # response. It vanishes for an aligned ray and survives for a cross ray.
+    axial = scal(0, ETA)
+    axial[1][1], axial[2][2], axial[3][3] = F(2), F(-1), F(-1)
+    assert tr_eta(axial) == 0 and div(axial) != zero_vec and pi_tt(axial) == scal(0, ETA)
+    axial[1][1], axial[2][2] = axial[2][2], axial[1][1]
+    assert tr_eta(axial) == 0 and pi_tt(axial) == scal(F(3, 2), e_plus)
+    # W = Pi L Pi. Taking L = -I preserves the image but violates positivity.
+    assert pairing(e_plus, pi_tt(scal(-1, pi_tt(e_plus)))) == -2
     print("PASS_SPIN2_NEGATIVE_CONTROLS")
+    print("SCOPE  W uses identity between projectors. No propagation law is tested.")
 
     print("[CERT-CLOSED] PASS_FINITE_SPIN2_WAVE_OPERATOR_CONCRETE")
     return 0

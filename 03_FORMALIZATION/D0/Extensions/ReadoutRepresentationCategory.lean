@@ -1,17 +1,17 @@
 import Mathlib.Tactic
 
 /-!
-# ReadoutRep_D0 — the finite response-representation target category (Section 1.2)
+# ReadoutRep_D0 — relation on response records
 
-Objects are `(H, ρ, R = D†D, Π_term, Π_archive, Γ?, J?, C?)`: a faithful finite response representation with
-the readout operator `R`, terminal and archive projectors, and OPTIONAL grading `Γ`, reality `J`, and
-conditional-expectation `C` (each must be derived, not assumed). An object is admissible only if all physical
-labels remain ABSENT until an invariant operator/readout identifies them.
+The record stores a dimension and flags for a proposed representation, response,
+projectors, optional structures and labels. Hom compares dimensions and checks
+the endpoint flags. To apply this data one still needs actual spaces, operators
+and intertwiners with the stated properties.
 -/
 
 namespace D0.Extensions.ReadoutRepresentationCategory
 
-/-- A finite response representation object. -/
+/-- Metadata for a proposed response representation. -/
 structure ReadoutObject where
   carrierDim : ℕ
   hasRho : Bool        -- faithful finite representation present
@@ -27,7 +27,7 @@ structure ReadoutObject where
 def admissible (O : ReadoutObject) : Prop :=
   O.hasRho = true ∧ O.hasR = true ∧ O.hasPiTerm = true ∧ O.hasPiArchive = true ∧ O.labelsAbsent = true
 
-/-- Morphism: a readout-intertwiner between admissible objects of equal carrier dimension. -/
+/-- An admissibility check on two records of equal dimension. -/
 def Hom (O P : ReadoutObject) : Prop :=
   admissible O ∧ admissible P ∧ O.carrierDim = P.carrierDim
 

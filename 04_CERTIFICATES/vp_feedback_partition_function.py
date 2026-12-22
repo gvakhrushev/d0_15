@@ -30,9 +30,12 @@ def main() -> int:
     log_z = math.log(heat) - math.log(det)
     cycle_sum = sum((z**m / m) * trace_power_2x2(r, m) for m in range(1, 16))
     det_log = -math.log(det)
-    if not (abs(cycle_sum - det_log) < 0.01):
+    # r has positive eigenvalues .08 and .20. Bound the omitted tail.
+    tail = 2*(z*.2)**16 / (16*(1-z*.2))
+    if not (abs(cycle_sum - det_log) <= tail+1e-15):
         raise AssertionError
-    PASSPORT.mkdir(parents=True, exist_ok=True)
+    # The archived JSON is compared in full, including its old labels.
+    # Only the determinant series and the sample logZ are tested.
     result = {
         "status": "PASS_FINITE_FEEDBACK_PARTITION_FUNCTION",
         "tokens": [
@@ -49,8 +52,6 @@ def main() -> int:
     output_path(__file__, Path(__file__).with_suffix(".results.json").name).write_text(json.dumps(result, indent=2) + "\n")
     print("PASS_FEEDBACK_DETERMINANT_RETURN_CYCLES")
     print("PASS_FINITE_FEEDBACK_PARTITION_FUNCTION")
-    print("PASS_FEEDBACK_VARIATION_UNIVERSAL_SOURCE")
-    print("FAIL_PHOTON_ACCELERATION_MODEL")
     return 0
 
 

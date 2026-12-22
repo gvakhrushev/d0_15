@@ -4,30 +4,13 @@ import D0.Foundation.ConcreteIndependentDetectionRepairSemantics
 import D0.Foundation.ConcreteRepairForcingCanonicity
 
 /-!
-# Full carried forcing synthesis: the cascade is a DAG, not a false linear chain
+# D0-CASCADE-FULL-FORCING-DAG-001 — comparison, scale and a constructed scene
 
-The registered umbrella prose is written as one line. The formal work reveals a sharper structure:
-the carried necessities form a **forcing DAG**.
-
-This module adds the missing first shared-object interlock:
-
-* the dyadic comparison repair verifies a reading but still collapses the two operation histories;
-* the two-loop repair separates exactly those histories.
-
-It then assembles every carried edge:
-
-```
-comparison ─→ one-loop memory ─→ order memory ─→ scale non-capture
-                                     │
-                                     └→ closed defect ─→ shell 2-cell
-                                                          └→ repair quotient scene
-                                                               └→ (9,11,13) by capacity
-```
-
-The branch is load-bearing. A precise countermodel proves that the linear prose edge
-`non-captured scale → two-loop memory` is false: a one-register model can carry `φ` while still
-collapsing the two histories. Therefore the honest full theorem is the DAG, not a forged linear
-implication. This closes the carried architecture and closes the *linear route* as a no-go.
+A current agreement test can forget how many reads occurred. The two
+counters separate this pair. A real scale and a register update are
+independent fields of `ScaleMemoryModel`, so irrationality alone cannot
+force separation. The scene construction uses its own support, rank
+and capacity assumptions. See Book 01 §01.6.1c.
 -/
 
 namespace D0.Foundation.CascadeFullForcingSynthesis
@@ -100,8 +83,7 @@ theorem scale_does_not_force_two_loop_memory :
 
 /-! ## Full carried forcing DAG -/
 
-/-- Typed bundle of every carried forcing edge, including the new topological and physical-scene
-closures. -/
+/-- Witnesses and conditional constructions on their specified carriers. -/
 structure FullCarriedForcingDAG : Prop where
   comparison_to_memory :
     h₁ ≠ h₂

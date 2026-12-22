@@ -2,42 +2,12 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
 /-!
-# D0.Algebra.AlbertTrilinearInvariant
+# Trace on a diagonal frame
 
-Theoretical owner: `D0-ALBERT-TRILINEAR-INVARIANT-001`.
-
-Formalization of the algebraic substrate of the Albert exceptional Jordan algebra $J_3(\mathbb{O})$:
-Elements of $J_3(\mathbb{O})$ are $3 \times 3$ hermitian matrices over octonions $\mathbb{O}$.
-An element $A \in J_3(\mathbb{O})$ is parameterized by:
-- 3 real diagonal entries: $\alpha, \beta, \gamma \in \mathbb{R}$
-- 3 off-diagonal octonions: $x, y, z \in \mathbb{O}$ (each of real dimension 8)
-Total real dimension: $3 \times 1 + 3 \times 8 = 27$.
-
-The Freudenthal determinant (cubic norm) of $A$:
-$$\det(A) = \alpha \beta \gamma - \alpha N(x) - \beta N(y) - \gamma N(z) + 2 \operatorname{Re}(x (y z))$$
-where $N(\cdot)$ is the standard positive-definite octonionic norm and $\operatorname{Re}(x(yz))$ is the
-associator-independent trilinear real part.
-
-The Jordan product:
-$$A \circ B = \frac{1}{2}(A B + B A)$$
-satisfies the Jordan identity:
-$$(A \circ B) \circ A^2 = A \circ (B \circ A^2).$$
-
-The linear trace:
-$$\operatorname{Tr}(A) = \alpha + \beta + \gamma$$
-induces the symmetric trilinear form via full polarization:
-$$T(A, B, C) = \operatorname{Tr}(A \circ (B \circ C)).$$
-
-Key Structural Results formalized here:
-1. Exact 27-dimensional carrier type with 3 real diagonal slots and 3 octonionic components.
-2. The Jordan trace $\operatorname{Tr}(A)$ and its linearity.
-3. The diagonal subalgebra $J_3(\mathbb{R}) \subset J_3(\mathbb{O})$ on which the Jordan product
-   is commutative, associative, and explicitly computable.
-4. Trilinear form evaluation on diagonal generation states:
-   $$T(D_a, D_b, D_c) = a_1 b_1 c_1 + a_2 b_2 c_2 + a_3 b_3 c_3.$$
-5. Invariance of $T$ under permutations of arguments:
-   $$T(A, B, C) = T(B, A, C) = T(A, C, B).$$
-6. Non-degeneracy: if $T(A, B, C) = 0$ for all $B, C$, then $A = 0$ on the generation subspace.
+The ambient record contains three real scalars and three sets of eight
+real coordinates. Multiplication is restricted to the diagonal copy of
+ℝ³. Its trace trilinear form is symmetric and separates points.
+The full octonionic Jordan product and its invariance are outside this test.
 -/
 
 namespace D0.Algebra.AlbertTrilinearInvariant
@@ -141,10 +111,7 @@ theorem trilinear_nondegenerate (a : ℝ × ℝ × ℝ)
   subst x y z
   rfl
 
-/-- **D0-ALBERT-TRILINEAR-INVARIANT-001 (CORE-FORMALIZED).**
-The Albert algebra carries an intrinsic, fully symmetric, non-degenerate trilinear invariant
-$T(a, b, c) = \operatorname{Tr}(a \circ (b \circ c))$ providing the algebraic substrate for
-Yukawa cubic coupling without heuristic matrix ansätze. -/
+/-- D0-ALBERT-TRILINEAR-INVARIANT-001 for diagonal triples. -/
 theorem albert_trilinear_invariant_owner :
     albertDim = 27 ∧
     (∀ a b c : ℝ × ℝ × ℝ, generationTrilinear a b c = generationTrilinear b a c) ∧

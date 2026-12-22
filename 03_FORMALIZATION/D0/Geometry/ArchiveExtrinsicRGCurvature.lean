@@ -1,114 +1,107 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic
+import D0.Geometry.ArchiveSeamCurvatureScope
+import Mathlib.LinearAlgebra.Matrix.Rank
 
-/-!
-# D0-REFINEMENT-EXTRINSIC-CURVATURE-001 & D0-ARCHIVE-1D-RG-EXTRINSIC-CURVATURE-001
-
-## The Second Fundamental Form Operator of Graded Isometric Compression
--/
+/-! The isometric compression is a different construction from the unnormalized
+cochain lift. Separate the general compression identity, its rank-one endpoint
+case, and the product law for a sum of four independent copies. -/
 
 namespace D0.Geometry.ArchiveExtrinsicRGCurvature
 
-open Matrix
+open Matrix ArchiveSeamCurvatureScope
 
-/-- The fundamental algebraic identity for the second fundamental form / RG extrinsic curvature:
-$$J^* (D^2) J - (J^* D J)^2 = J^* D (I - J J^*) D J.$$ -/
-theorem rg_curvature_identity {n m : Type} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
-    (J : Matrix n m ℝ) (D : Matrix n n ℝ) :
-    J.transpose * D * (1 - J * J.transpose) * D * J =
-    J.transpose * (D * D) * J - (J.transpose * D * J) * (J.transpose * D * J) := by
-  have h_right : (1 - J * J.transpose) * (D * J) = D * J - (J * J.transpose) * (D * J) := by
-    rw [Matrix.sub_mul, Matrix.one_mul]
-  have h_left : J.transpose * D * (1 - J * J.transpose) * D * J =
-      (J.transpose * D) * ((1 - J * J.transpose) * (D * J)) := by
-    simp only [Matrix.mul_assoc]
-  rw [h_left, h_right, Matrix.mul_sub]
+section Compression
+
+variable {n m : Type} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
+    (J : Matrix n m ℝ) (D : Matrix n n ℝ)
+
+omit [DecidableEq m] in
+theorem rg_curvature_identity :
+    Jᵀ * D * (1 - J * Jᵀ) * D * J =
+    Jᵀ * (D * D) * J - (Jᵀ * D * J) * (Jᵀ * D * J) := by
+  simp only [Matrix.mul_sub, Matrix.mul_one, Matrix.sub_mul, Matrix.mul_assoc]
+
+def defectOperator := (1 - J * Jᵀ) * (D * J)
+
+theorem projector_orthogonal_idempotent (hJ : Jᵀ * J = 1) :
+    (1 - J * Jᵀ) * (1 - J * Jᵀ) = 1 - J * Jᵀ := by
+  have e : (J*Jᵀ)*(J*Jᵀ) = J*Jᵀ := by
+    rw [Matrix.mul_assoc, ← Matrix.mul_assoc Jᵀ J, hJ, Matrix.one_mul]
+  simp only [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one,
+    e, sub_self, sub_zero]
+
+theorem rg_curvature_as_gram (hD : Dᵀ = D) (hJ : Jᵀ * J = 1) :
+    (defectOperator J D)ᵀ * defectOperator J D =
+      Jᵀ * (D * D) * J - (Jᵀ * D * J) * (Jᵀ * D * J) := by
+  rw [← rg_curvature_identity, defectOperator, Matrix.transpose_mul, Matrix.transpose_mul,
+    hD, Matrix.transpose_sub, Matrix.transpose_one, Matrix.transpose_mul,
+    Matrix.transpose_transpose]
   simp only [Matrix.mul_assoc]
+  rw [← Matrix.mul_assoc (1-J*Jᵀ) (1-J*Jᵀ), projector_orthogonal_idempotent J hJ]
 
-/-- The defect operator $T = (I - J J^*) D J$. -/
-def defectOperator {n m : Type} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
-    (J : Matrix n m ℝ) (D : Matrix n n ℝ) : Matrix n m ℝ :=
-  (1 - J * J.transpose) * (D * J)
+end Compression
 
-theorem projector_orthogonal_idempotent {n m : Type} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
-    (J : Matrix n m ℝ) (hJ : J.transpose * J = 1) :
-    (1 - J * J.transpose) * (1 - J * J.transpose) = 1 - J * J.transpose := by
-  have h_sub : (1 - J * J.transpose) * (1 - J * J.transpose) =
-      1 * (1 - J * J.transpose) - (J * J.transpose) * (1 - J * J.transpose) := by
-    rw [Matrix.sub_mul]
-  have h_one : 1 * (1 - J * J.transpose) = 1 - J * J.transpose := Matrix.one_mul _
-  have h_term : (J * J.transpose) * (1 - J * J.transpose) =
-      (J * J.transpose) * 1 - (J * J.transpose) * (J * J.transpose) := by
-    rw [Matrix.mul_sub]
-  have h_t1 : (J * J.transpose) * 1 = J * J.transpose := Matrix.mul_one _
-  have h_t2 : (J * J.transpose) * (J * J.transpose) = J * J.transpose := by
-    calc (J * J.transpose) * (J * J.transpose)
-      _ = J * (J.transpose * J) * J.transpose := by simp only [Matrix.mul_assoc]
-      _ = J * (1 : Matrix m m ℝ) * J.transpose := by rw [hJ]
-      _ = J * J.transpose := by rw [Matrix.mul_one]
-  rw [h_sub, h_one, h_term, h_t1, h_t2, sub_self, sub_zero]
+noncomputable section
 
-/-- Identity showing $\mathcal{R}_{RG}$ is the Gram operator $T^* T$ of the defect operator
-when $J^* J = I$ and $D^* = D$. -/
-theorem rg_curvature_as_gram {n m : Type} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
-    (J : Matrix n m ℝ) (D : Matrix n n ℝ) (hD : D.transpose = D) (hJ : J.transpose * J = 1) :
-    (defectOperator J D).transpose * (defectOperator J D) =
-    J.transpose * (D * D) * J - (J.transpose * D * J) * (J.transpose * D * J) := by
-  unfold defectOperator
-  have hP_symm : (1 - J * J.transpose).transpose = 1 - J * J.transpose := by
-    simp [Matrix.transpose_sub, Matrix.transpose_one, Matrix.transpose_mul]
-  have hP_idem := projector_orthogonal_idempotent J hJ
-  have h_trans : ((1 - J * J.transpose) * (D * J)).transpose = (D * J).transpose * (1 - J * J.transpose) := by
-    rw [Matrix.transpose_mul, hP_symm]
-  rw [h_trans]
-  have h_DJ_trans : (D * J).transpose = J.transpose * D := by
-    rw [Matrix.transpose_mul, hD]
-  rw [h_DJ_trans]
-  have h_assoc : J.transpose * D * (1 - J * J.transpose) * ((1 - J * J.transpose) * (D * J)) =
-      J.transpose * D * ((1 - J * J.transpose) * (1 - J * J.transpose)) * (D * J) := by
-    simp only [Matrix.mul_assoc]
-  rw [h_assoc, hP_idem]
-  have h_mid : J.transpose * D * (1 - J * J.transpose) * (D * J) =
-      J.transpose * D * (1 - J * J.transpose) * D * J := by
-    simp only [Matrix.mul_assoc]
-  rw [h_mid, rg_curvature_identity]
+/-- After orthogonal projection only one discarded direction couples to
+the coarse degrees of freedom. The amplitude row v determines the Gram operator. -/
+theorem rank_one_defect {n m : Type} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
+    (J : Matrix n m ℝ) (D : Matrix n n ℝ) (hD : Dᵀ = D) (hJ : Jᵀ * J = 1)
+    (u : n → ℝ) (v : m → ℝ) (hu : u ⬝ᵥ u = 1)
+    (h : defectOperator J D = vecMulVec u v) :
+    Jᵀ * (D * D) * J - (Jᵀ * D * J) * (Jᵀ * D * J) = vecMulVec v v := by
+  rw [← rg_curvature_as_gram J D hD hJ, h, show (vecMulVec u v)ᵀ = vecMulVec v u by
+    ext; simp [vecMulVec_apply, mul_comm], vecMulVec_mul_vecMulVec, hu, one_smul]
 
-/-- 1D unscaled extrinsic curvature invariants: rank 1, trace 1. -/
-structure Extrinsic1DInvariants where
-  rank : ℕ
-  trace : ℝ
-  rank_eq_one : rank = 1
-  trace_eq_one : trace = 1
+/-- On L vertices and L edges, the first and last edge each enter
+with coefficient 1/√2. The two endpoints are distinct for L ≥ 2. -/
+def endpoint (L : ℕ) : Fin L × Bool → ℝ :=
+  fun p => if p.2 = true ∧ (p.1.val = 0 ∨ p.1.val+1 = L) then Real.sqrt 2 / 2 else 0
 
-def frozen1DExtrinsicInvariants : Extrinsic1DInvariants where
-  rank := 1
-  trace := 1
-  rank_eq_one := rfl
-  trace_eq_one := rfl
+def frozenGram (L : ℕ) := vecMulVec (endpoint L) (endpoint L)
 
-/-- Product trace law in dimension d:
-$$\operatorname{Tr} \mathcal{R}_{RG}^{(d)} = d \cdot 2^{d-1} L^{d-1}.$$ -/
-def productTraceLaw (d : ℕ) (L : ℕ) : ℕ :=
-  d * 2^(d - 1) * L^(d - 1)
+theorem frozen1DExtrinsicInvariants (L : ℕ) (hL : 2 ≤ L) :
+    (frozenGram L).rank = 1 ∧ (frozenGram L).trace = 1 := by
+  let a : Fin L := ⟨0, by omega⟩
+  let b : Fin L := ⟨L-1, by omega⟩
+  have entry (i : Fin L) :
+      (∑ j : Bool, endpoint L (i,j) * endpoint L (i,j)) =
+        (if i = a then (1:ℝ)/2 else 0) + (if i = b then (1:ℝ)/2 else 0) := by
+    have sq : Real.sqrt 2 / 2 * (Real.sqrt 2 / 2) = 1/2 := by
+      nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 2 by norm_num)]
+    simp [endpoint, Fin.ext_iff, a, b]
+    split_ifs <;> first | norm_num [sq]; done | omega
+  have tr : (frozenGram L).trace = 1 := by
+    rw [frozenGram, trace_vecMulVec, dotProduct, Fintype.sum_prod_type]
+    simp only [entry, Finset.sum_add_distrib]
+    norm_num
+  refine ⟨le_antisymm (rank_vecMulVec_le _ _) ?_, tr⟩
+  by_contra! h
+  have hz : (frozenGram L).rank = 0 := by omega
+  rw [Matrix.rank, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at hz
+  have hm : frozenGram L = 0 := by
+    apply Matrix.ext_of_mulVec_single
+    intro i
+    exact congrArg (fun f => f (Pi.single i 1)) (hz.trans Matrix.mulVecLin_zero.symm)
+  rw [hm, trace_zero] at tr
+  norm_num at tr
 
-/-- Dimensionless average seam trace density:
-$$\frac{\operatorname{Tr} \mathcal{R}_{RG}^{(4)}}{16 L^4} = \frac{2}{L}.$$ -/
-theorem product_trace_density_4d (L : ℕ) (hL : 0 < L) :
-    ((productTraceLaw 4 L : ℚ) / (16 * (L : ℚ)^4)) = 2 / (L : ℚ) := by
-  unfold productTraceLaw
-  have h_pow : 4 - 1 = 3 := by rfl
-  rw [h_pow]
-  have h_cast : ((4 * 2^3 * L^3 : ℕ) : ℚ) = 32 * (L : ℚ)^3 := by
-    push_cast
-    ring
-  rw [h_cast]
-  have h4 : (L : ℚ)^4 = (L : ℚ)^3 * (L : ℚ) := by ring
-  rw [h4]
-  have hL_pos : (L : ℚ) ≠ 0 := by positivity
-  have hL3_pos : (L : ℚ)^3 ≠ 0 := by positivity
+theorem trace_twice {I : Type} [Fintype I] [DecidableEq I] (R : Matrix I I ℝ) :
+    (twice R).trace = 2 * (Fintype.card I : ℝ) * R.trace := by
+  simp only [twice, trace_add, trace_kronecker, trace_one]
+  ring
+
+theorem product_trace_4d (L : ℕ) (hL : 2 ≤ L) :
+    (twice (twice (frozenGram L))).trace = 32 * (L : ℝ)^3 := by
+  simp [trace_twice, (frozen1DExtrinsicInvariants L hL).2]
+  ring
+
+theorem product_trace_density_4d (L : ℕ) (hL : 2 ≤ L) :
+    (twice (twice (frozenGram L))).trace / (16 * (L : ℝ)^4) = 2 / L := by
+  rw [product_trace_4d L hL]
+  have h : (0:ℝ) < L := by exact_mod_cast (show 0 < L by omega)
   field_simp
   ring
+
+end
 
 end D0.Geometry.ArchiveExtrinsicRGCurvature

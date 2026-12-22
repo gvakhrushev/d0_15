@@ -1,26 +1,13 @@
 import Mathlib.Tactic
 
 /-!
-# The dark archive is the invariant-free part of the scene
+# Zone sums and the kernel of the tripartite adjacency
 
-The corpus reads the adjacency spectrum of `K(9,11,13)` as `rank 3 = space, kernel 30 = dark
-archive`, but records no structure for the kernel beyond its dimension. This module supplies it.
-
-Write `zoneSum v z` for the sum of `v` over zone `z`. Then:
-
-* `balanced_mem_ker` and `ker_imp_balanced` — `A v = 0` **iff every zone sum vanishes**. One
-  direction is immediate; the other uses that the zone sums are then all equal to the total, which
-  for three zones forces the total to vanish. So the archive is exactly the space of zone-wise
-  balanced vectors — the direct sum of the three zones' zero-sum spaces, i.e. the standard
-  representations of `S₉`, `S₁₁`, `S₁₃`, of dimensions `8 + 10 + 12 = 30`.
-
-* `no_invariant_vector_in_archive` — **the archive carries no `Aut`-invariant vector.** `Aut` acts
-  within zones, so its invariants are the zone-constant vectors; a zone-constant vector with
-  vanishing zone sums is zero, because each zone is non-empty.
-
-So the visible/dark division is not a reading laid over the spectrum: it *is* the split of the
-adjacency into its invariants and an invariant-free complement. Nothing in the archive can be seen
-by any `Aut`-invariant measurement — which is why `R^Aut` has dimension three and no more.
+For K(9,11,13), a rational vector is killed by the adjacency exactly when
+all three zone sums are zero. A zone-constant vector in this kernel is zero.
+A linear covector formed from the zone sums vanishes on the kernel. A general
+permutation-invariant measurement can still see it, for instance the squared
+norm. The assignment of physical states and charges is a separate question.
 -/
 
 namespace D0.Spectral.DarkArchiveStructure
@@ -61,20 +48,16 @@ theorem adj_row (v : Fin 33 → ℚ) (u : Fin 33) :
   unfold zoneSum
   linarith [hsplit]
 
-/-- Zone-wise balanced vectors lie in the kernel. -/
+theorem total_eq_zone_sum (v : Fin 33 → ℚ) : total v = ∑ z, zoneSum v z := by
+  unfold total zoneSum
+  rw [← Finset.sum_fiberwise Finset.univ zone v]
+
 theorem balanced_mem_ker (v : Fin 33 → ℚ) (h : ∀ z, zoneSum v z = 0) :
     ∀ u, ∑ w, adj u w * v w = 0 := by
   intro u
-  rw [adj_row]
-  have htot : total v = 0 := by
-    have h3 : total v = ∑ z : Fin 3, zoneSum v z := by
-      unfold total zoneSum
-      rw [← Finset.sum_fiberwise Finset.univ zone v]
-    rw [h3]
-    simp [h]
-  rw [htot, h (zone u)]; ring
+  simp [adj_row, total_eq_zone_sum, h]
 
-/-- Kernel vectors are zone-wise balanced. -/
+/-- First each zone sum equals the total. -/
 theorem ker_imp_balanced (v : Fin 33 → ℚ) (hk : ∀ u, ∑ w, adj u w * v w = 0) :
     ∀ z, zoneSum v z = total v := by
   intro z
@@ -86,6 +69,16 @@ theorem ker_imp_balanced (v : Fin 33 → ℚ) (hk : ∀ u, ∑ w, adj u w * v w 
   obtain ⟨u, hu⟩ := hz
   have := hk u
   rw [adj_row, hu] at this
+  linarith
+
+/-- The three equal zone sums add to the same total. Over ℚ the total must be zero. -/
+theorem kernel_iff_balanced (v : Fin 33 → ℚ) :
+    (∀ u, ∑ w, adj u w * v w = 0) ↔ ∀ z, zoneSum v z = 0 := by
+  refine ⟨fun h z => ?_, balanced_mem_ker v⟩
+  have hb := ker_imp_balanced v h
+  have ht := total_eq_zone_sum v
+  simp [hb] at ht
+  rw [hb z]
   linarith
 
 /-- Each zone is non-empty, with the stated cardinalities. -/

@@ -1,99 +1,99 @@
 # BOOK 00 — Entry Contract and Admissibility Discipline
 
-> **[Standard Physics Isomorphism].** D0's coined terms in this book read, in mainstream physics, as:
->
-> - forgetting map / coarse-graining → Wilsonian coarse-graining / CPTP decoherence channel
-> - archive pressure → trace anomaly / entropic backreaction
-> - terminal (destructive) readout → projective (von Neumann) / POVM measurement
-> - phason → Goldstone mode of broken translation symmetry
-> - golden tick / toral time → discrete Floquet operator / modular (Tomita–Takesaki) flow
-> - carrier → representation (state) space
-> - readout → measurement outcome (POVM effect)
->
-> Genuinely-D0 (kept, defined in-text against the standard notion): the scene `K(9,11,13)`, the M1 admissibility axiom (no obligatory external catalogue), `δ₀`, `φ`, and *forcing* (= reductio ad absurdum against M1). Full crosswalk: the language-normalization Rosetta (`02_REGISTRY/VOCABULARY.md`).
+**What must survive a check?** Suppose an instrument records a bit. A second reader must
+be able to decide later whether that bit agrees with a prediction. If both possible
+answers leave the same record, comparing with the prediction 0 must give the same verdict
+for both. One verdict would be wrong. This is the simplest reason to retain a distinction.
 
+The argument needs two possible answers and a correct comparison. It leaves the memory format open. One bit and a pair consisting of
+that bit and a spare zero both work. This difference between a necessary function and a possible implementation runs through the books.
 
-> Scope: Entry contract, admissibility rules, claim language, and publication guardrails.
-> Claim discipline: This book owns reading rules, not physical-sector closure.
-> External bridges, laboratory analogues, LIGO/GWOSC searches and survey comparisons are not promoted to core closure unless a named theorem/certificate/passport owner is stated.
+**Standard-language guide.** A record is the state available to a later test. A carrier is the set or space of such states. M1
+excludes a compulsory outside list of answers. [Vocabulary](../02_REGISTRY/VOCABULARY.md) explains the terms used in the various models.
 
+| Question | Start here |
+|---|---|
+| What does the verification contract imply? | [The protocol and its counterexamples](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) |
+| What makes a solution unique? | [Proof by contradiction](#method-forcing-by-contradiction-not-enumeration) and §00.8 |
+| Where does a physical model enter? | [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) builds one support. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) assigns dynamics. |
+| What is still needed for gravity? | [One execution from record to equations](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) |
 
 ## 00.16 Active entry contract
 
-D0 is a finite-observability framework over condensed/profinite quasicrystalline support. The primitive object is the finite/profinite support with admissible projections and finite tick maps. The closed-vacuum feedback operator
+D0 starts with verification. Its finite model represents successive records by finite projections of a profinite support. Given an orthogonal split into a retained subspace and its complement, and a unitary step, the model defines the positive operator
 
 ```text
 F_N = P_N U_N^dagger Q_N U_N P_N
 ```
 
-is not the primitive support. It is the central derived dynamical operator of the framework.
+with `Q_N = I − P_N`. It measures the loss of squared norm from the retained subspace in one step.
 
-The reader may ignore D0 mnemonics and follow:
+The same split supports three different questions.
 
-```text
-support -> projection -> finite operator -> response law -> sector reduction -> bridge/passport.
-```
+| Question | Operator | Required input |
+|---|---|---|
+| How strongly does the detector respond? | `R_N = D_N† D_N` | detector map and normalization |
+| How much leaves the retained subspace? | `F_N` | full step and split |
+| What amplitude remains? | `U_eff = P_N U_N P_N` | same step and split |
 
-Every major physical phrase in the corpus must follow:
+Unitarity gives `U_eff† U_eff + F_N = P_N`. Indeed, insert `P_N + Q_N = I` between the two factors of
+`U_N† U_N`. This identity fixes the loss for a given step.
+It leaves the choice of step and active projection open.
 
-```text
-standard object -> finite D0 operator -> theorem/sector law -> bridge/passport boundary
-```
+A detector that measures the lost amplitude can take `D_N = Q_N U_N P_N`. With
+another detector, check the equality before identifying its readout with the loss.
 
-Forbidden:
+A physical use also needs the record that selects the split, the
+operations that implement the step and the cost of those operations.
 
-```text
-D0 slogan -> metaphor -> status row
-```
+Feedback pressure `β⁻¹ ∂_V log Z_N` additionally requires a specified ensemble and a variable `V`. The three operators alone supply neither.
 
-BOOK_00 fixes the public contract: finite support is prior to dynamics; the retained/traced split produces `P_N` and `Q_N`; `R_N = D_N^dagger D_N` is positive readout/Born response; `F_N = P_N U_N^dagger Q_N U_N P_N` is feedback return / unitarity defect; `U_eff = P_N U_N P_N` is compressed nonunitary pole dynamics; `mathsf P_fb = beta^(-1) partial_V log Z_N` is feedback pressure; external comparison is a bridge/passport layer.
+A finite theorem has its own scope. Translating it to an observable adds a separate obligation. Under the seven conditions of `D0-BRIDGE-COMPRESSION-001` (Book 05 §05.6), a fully specified comparison may be `PASSPORT-CLOSED`. Missing internal results remain `PROOF-TARGET`. A comparison without a fixed object or test stays `INACTIVE-BRIDGE`.
 
-D0-core closes at the **finite/profinite admissible** level; external smooth-manifold / C\*-algebra / empirical structures are **passports**, not blockers. A bridge over a frozen internal object is packaging, closed as `PASSPORT-CLOSED` (never `CORE-THE`) under the seven conditions of `D0-BRIDGE-COMPRESSION-001` (BOOK_05 §05.6); a bridge with no internal owner stays `PROOF-TARGET`, and one with no frozen object or PASS/FAIL protocol is `INACTIVE-BRIDGE`.
+Read [claims](../02_REGISTRY/claims.csv) for release scope and [assumptions](../02_REGISTRY/assumptions.csv) for named inputs. A book heading carries no independent status.
 
-The canonical corpus consists of the books, the registry, the formalization, certificates, and empirical passports; no separate synthesis or publication-plan file is normative.
+**Testing uniqueness.** Freeze the admission conditions, retained record and observable. On realized records, a unique decoder exists exactly when equal records always give equal answers. One admissible pair with equal records and different answers excludes every decoder, even after further forgetting. [Proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean) (`D0-COMPLETION-ADMISSIBILITY-001`). This does not classify all completions. E1–E5 state their scope separately (`D0-TWO-COMPLETION-NOGO-STRENGTH-001`). Four outputs remain undetermined by the partial functor (`D0-CANONICAL-SELF-READING-FUNCTOR-001`).
 
-**[Canonical self-reading discipline].** A two-completion no-go counts only under the strengthened 5-item standard (`D0-COMPLETION-ADMISSIBILITY-001`): class + two completions + separating observable + owner-preservation + exhaustion-or-universal-property. Audited so, the E1-E5 no-gos are CLASS-SCOPED or WITNESS-ONLY -- never universal impossibility (`D0-TWO-COMPLETION-NOGO-STRENGTH-001`). The canonical self-reading functor question resolves as **Outcome D (partial functor)**: a unique forced-skeleton functor exists but fixes none of the four disputed outputs (`D0-CANONICAL-SELF-READING-FUNCTOR-001`).
+**Example.** On K(9,11,13), the pair-orbit count 12 follows from the partition (`D0-RAW-SCENE-GRAPH-001`, `D0-SELF-READING-NO-STIPULATION-001`). The raw construction remains partial (`D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001`).
 
-**[Raw self-reading provenance].** Every forced self-reading output is a RAW graph invariant of K(9,11,13), derived by `native_decide` from the partition alone (`D0-RAW-SCENE-GRAPH-001`): commutant 12 is the Aut pair-orbit count `card(image pairClass)`, not a literal (`D0-SELF-READING-NO-STIPULATION-001`). The raw self-reading functor is **partial (S3)** -- forced skeleton raw-derived, total functor obstructed (`D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001`). No stipulated-output list; claim promotion requires a provenance chain raw-object -> raw-map -> derived theorem.
+Five cases illustrate the limits. G gives the Wedderburn decomposition with a grading ambiguity. H admits several towers. L needs a row operator. P1 lacks a common sector. P2 is an external comparison.
 
-**[Five-primitive construction discipline].** Each of the five primitives received a real decision: G Wedderburn DERIVED + grading two-completion, H several towers, L orbit-selector + missing row operator, P1 no common sector, P2 external-passport. No internal operator/count/window is promoted to a physical observable.
-
-**[D0-X5 extension layer].** D0-X5 is a transparent extension of present-core D0 by five typed primitive CONTRACTS (`extension_layer=D0-X5`), each a postulated hypothesis with a concrete non-vacuous model and axiom-deletion minimality (`D0-X5-EXTENSION-001`). A D0-X5 consequence is a theorem RELATIVE to its named contracts, never a present-core claim; present-core remains frozen and unchanged.
+`D0-X5-EXTENSION-001` defines five optional contracts. Cite the contracts used, the concrete examples and any proof of their laws. [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) distinguishes the records from those proofs.
 
 ## 00.0 Publication entry status
 
-D0 keeps the condensed φ-vacuum support as a finite/profinite quasicrystalline hull; the active dynamics are derived later through `F_N`, not inserted as primitive smooth space.
+Use the statement that matches the question.
 
-**Status:** `SCIENTIFIC-FRONT-MATTER / PROCESS-ARCHITECTURE`.
+1. For a record that must support future tests, [VerificationCore](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean) identifies empirical classes by equality of all available future answers.
+2. To reuse a result from another theory, [TheoryTransfer](../03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean)
+  requires maps of states, operations and tests that preserve the relevant observations.
+3. To apply a transferred theorem to the physical process, establish
+  its hypotheses on the same preparation, retained record and clock.
 
-**Current constructive closure entry guide.**  The active archive now has a
-machine-checkable final bridge index:
+The first two steps are available at their stated hypotheses. The third remains open for general relativity. For example, a code
+reproducing today's bit may discard the order of yesterday's operations.
+If a future test asks about that order, the code fails the first step.
 
-```text
-D0.Bridge.D0_FINAL_FOUNDATION_INDEX
-```
+**How to check an assertion**
 
-That index imports and checks the closed theorem groups for topological
-primitives, variation/stress/Poisson, matter source and localization, operator
-origin, scalar/vector/edge equations, gauge kinetic positivity, finite
-Wilson-link covariance, graded-incidence Bianchi closure, entropy cosmology,
-the spectral GR ladder, SM-facing finite gauge decomposition, typed SI calibration and the observable-transfer boundary.  Book
-00 should therefore be read as the entry contract to the current typed-closure
-foundation entry: major claims must cite one of a Lean theorem, a finite
-certificate, an explicit no-go, or a bridge/comparison protocol/external-data status cell.
+Follow the theorem name to its declaration. Read the arguments before the conclusion. For a numerical result inspect the
+certificate's inputs, arithmetic and controls. For a comparison identify what was calibrated and what could refute the prediction.
 
-The closure count is generated from `HARD_CLOSURE_TARGETS.csv` and the hard-closure runner. BOOK_00 deliberately does not treat counts as a proof object: the active requirement is that each major claim names its theorem/cert/no-go/bridge owner and that obsolete prose cannot return through the synchronization guards.
+[FinalBridgeIndex](../03_FORMALIZATION/D0/Bridge/FinalBridgeIndex.lean)
+collects references across finite geometry, source equations, gauge
+covariance, cosmology and calibration. An import or a successful `#check`
+confirms availability. Applying the theorem to another carrier takes a proof.
 
-BOOK_00 is not a physical sector of D0.  It is the entrance contract for the corpus: it states what counts as a D0 claim, how finite measurement is admitted, how later bridge languages are read, and how the books prevent numerical coincidence from being promoted into theory.
+For instance, [phase unfolding](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean) contains
+`quasicrystal_order_not_periodic_lattice`. Before using it to describe a detector,
+identify the detector's phase and establish the hypotheses on that phase.
 
-The active theoretical books are Books 01--08.  BOOK_00 does not replace their proofs.  It fixes the reading order and the admissibility rules under which those proofs are to be interpreted.
-
-D0 detector/vacuum support is a finite information quasicrystal.  The finite
-information quasicrystal owner includes `quasicrystal_order_not_periodic_lattice`.
+Books 01–03 develop the construction. Book 05 explains evidence. Books 04 and 06–09
+examine different uses of the construction and the additional inputs they need.
 
 ## 00.1 Standard-language protocol
 
-D0 uses a compact internal vocabulary, but the active scientific corpus must be readable in standard mathematical and physical language. Therefore every D0-local term is introduced as an abbreviation for a standard object:
+The meaning of an operation depends on its domain. Read these as possible mathematical implementations. State the actual map before using its properties.
 
 ```math
 \begin{aligned}
@@ -108,107 +108,107 @@ D0 uses a compact internal vocabulary, but the active scientific corpus must be 
 
 The D0 name is the framework identifier. The proof is the support object, the operator, the response functional, the quotient or coupling, and the falsification condition. A reader may ignore the D0 mnemonic and follow the standard object alone.
 
-This dictionary extends to the **proof and status vocabulary**, which is the part most likely to mislead an external reader. The complete term map — including three explicit *collision warnings* — is `02_REGISTRY/VOCABULARY.md`. In particular: "**forcing**" is **proof by contradiction (reductio ad absurdum) against the admissibility axiom M1** (BOOK_00 §00.8), **not** Cohen forcing; the proof *technique* is standard, only the axiom M1 is D0-specific. The status word "**`LEM`**" (in "still LEM, not THE") is **not** the Law of Excluded Middle — it means "mechanism established, a limit/external step remains"; it is written **`MECH-LIMIT`** (and is distinct from `LEM`=Lemma in the standard `DEF/LEM/THE` taxonomy). The status word "**`THE`**" abbreviates Theorem, not the article. Nothing in the theory is made harder by this vocabulary: the content lives in M1 and in the finite objects, never in the proof method.
+In the [glossary](../02_REGISTRY/VOCABULARY.md), “forcing” means a reductio against M1. `MECH-LIMIT` marks a mechanism awaiting a limit or external step. `LEM` and `THE` in the proof numbering stand for lemma and theorem.
 
 ### The three status layers: CORE / FORMALISM / BRIDGE
 
-The dictionary above is not free: each standard object is admitted at exactly one of three status layers, and the layer fixes what a claim is allowed to depend on. This is the status calculus that disciplines the whole active corpus.
+Distinguish the internal construction, its mathematical representation and its interpretation in an experiment. One argument may contain all three.
 
-**CORE (constructive axiomatics).** CORE fixes only constructive objects and procedures derivable from BOOK_01 without exogenous parameters: finite codes and the canonicalization `D_min`; finite graphs and operators on finite sets; computable distinguishability tests and finite sums. CORE is where M1 actually bites — physics is what survives self-distinguishability without an external catalog (M1; DEF-0.2.2 forcing-by-contradiction), so a CORE object must be exhibitable as a finite construction, not posited.
+**CORE.** Exhibit the codes, operations and tests used to distinguish outcomes. A use of `D_min` needs a specified class and a rule for comparing descriptions.
 
-**M1+ (the primitivity ban).** M1+ is the admissibility refinement of M1 used throughout the books: in CORE it is *forbidden* to introduce `\(\mathbb{R}\)`, `\(i\)`, `\(\hbar\)`, `\(c\)`, `\(G\)` as primitive entities. These are not banned from the theory — they are admissible only as BRIDGE representations, downstream of a fixed calibration. Status: FORCED. The argument is by contradiction: a continuum primitive carries an uncountable label set, which is exactly an external catalog that M1 refuses; admitting one as CORE would smuggle in the comparison standard the theory is required to construct. The five continuum constants therefore enter as BRIDGE units (see BOOK_00 §00.12 bridge austerity), never as CORE sources.
+**M1+.** A canonical encoding can remove an arbitrary choice of spelling. A finite rule may describe infinitely many objects. Cardinality alone does not decide whether the rule needs an external catalogue. A use of `ℝ` or `i` as mathematical notation and a calibration of `ℏ`, `c` or `G` have different proof obligations.
 
-**FORMALISM (algebraic representation).** FORMALISM is the set of mathematical representations into which CORE embeds *without changing the class of distinguishable outcomes*: Hilbert representations, spectral triples, `\(\zeta\)`-regularization; continuum approximations (heat kernel, smooth limits) **provided** the limiting procedure and a falsification criterion are stated; standard theorems (Gleason, spectral decomposition) admitted as bridge-theorems, never as new axioms. FORMALISM is a language, not a source: any invariant it computes must already be a CORE invariant.
+**FORMALISM.** A Hilbert representation, spectral triple or limiting procedure must preserve the distinctions under study. Name the map, the topology for any limit and the hypotheses of imported theorems.
 
-**BRIDGE (phenomenological mapping).** BRIDGE maps CORE/FORMALISM invariants to familiar physical quantities and units (SI, etc.). Every BRIDGE step must (i) fix its calibration regimen explicitly, (ii) separate tuning parameters from check parameters, (iii) preserve a binary PASS/FAIL at the distinguishability level. The constructive ordering proof object > finite/profinite construction > certificate > comparison protocol is owned by §00.13 — this layer is its status face, not a second copy.
+**BRIDGE.** Specify the observable, units, calibration data and independent test. Record what would falsify this particular translation.
 
-### Finite-observer language: localized packets, not global modes
+### Finite observers and spectral resolution
 
-A consequence of M1+ that the protocol must state explicitly. On a compact discrete scene the global harmonic basis — Fourier modes, infinite-duration eigenmodes — is admissible FORMALISM language, but applying it to a *finite* observer requires an external truncation-or-precision rule: where to cut the mode sum, to what accuracy. That cutoff rule is an external catalog, so an unqualified global-mode description violates M1+ unless it carries an explicit internal procedure. Status: FORCED.
+A finite graph admits a complete finite basis, including global eigenmodes. An infinite expansion used by a finite observer needs an effective truncation rule and a bound on the resulting error.
 
-The CORE-compatible language of finiteness is therefore the localized spectral packet (wavelet basis): a basis that localizes simultaneously in scale and in diffusion "time" and so carries a built-in UV/IR regularization with no external catalog. The choice "wavelet packets over global modes" is not a modeling preference — it is the only finite-observer language consistent with the no-external-catalog law. Status: FORCED. Cert obligation for the explicit UV/IR-bound statement: PROOF-TARGET (cert obligation open).
+Localized packets are one way to control resolution in scale and diffusion time. Their uniqueness does not follow from finite observation. The proposed UV/IR bound still requires a proof.
 
-**[Constrained Hamiltonian embedding bridge].** D0 retained/archive effective dynamics may be read in standard physics as a *constrained Hamiltonian embedding* of non-reciprocal active dynamics (Nature Physics 2026, `s41567-026-03317-0`): the enlarged space carries a reciprocal Hamiltonian/symplectic structure, and the D0 active dynamics is read on the constrained submanifold (or after eliminating the auxiliary/traced sector). This is a FORMALISM reading, never an empirical confirmation and never CORE (`D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001`, PASSPORT-CLOSED).
+A constrained Hamiltonian embedding is one possible comparison for active dynamics after auxiliary variables are eliminated. See `D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001` for its scope.
 
-**[Final-claim reading rule].** A claim may be cited as *closed* only if it names a theorem / certificate / no-go / passport owner of record (never status prose alone); the continuation guard `vp_continuation_no_status_only_diff.py` enforces this. The static-to-dynamics chain (static scene -> `[J,Y]≠0` order obstruction -> Feshbach archive-delay tick -> `φ⁻¹` weight -> semigroup envelope) is closed at the mechanism level (`D0-STATIC-TO-DYNAMICS-OWNER-001`, BOOK_06 §06.8.S); global closure is NOT asserted — the named open front is `02_REGISTRY/frontier/continuation_frontier.csv`.
+The static scene, order obstruction `[J,Y] ≠ 0`, archive delay and semigroup envelope constitute a mechanism (`D0-STATIC-TO-DYNAMICS-OWNER-001`, Book 06 §06.8.S). For status edits see `vp_continuation_no_status_only_diff.py` and the [frontier](../02_REGISTRY/frontier/continuation_frontier.csv).
 
 A named owner is a pointer to check, not evidence that every surrounding prose claim follows. Compare the exact theorem signature, hypotheses and carrier with the statement, and compare certificate inputs and executable checks with the claimed conclusion. The [Lean reference audit](../02_REGISTRY/LEAN_REFERENCE_AUDIT.md) records known mismatches and their current scope.
 
-**[Closure-campaign rule].** Major closure campaigns must follow `02_REGISTRY/frontier/verification_protocol.md` before promoting proof-targets: a grounded verification scout checks the mathematical route first, and a proof-target is closed only with a real owner (Lean theorem / finite cert / no-go / passport), reachable negative controls, and a green gate -- never by status migration (`D0-VERIFIED-CLOSURE-PROTOCOL-001`).
+The [verification protocol](../02_REGISTRY/frontier/verification_protocol.md) describes the evidence needed for promotion, including negative controls (`D0-VERIFIED-CLOSURE-PROTOCOL-001`).
 
 ## 00.2 Primitive thesis
 
-D0 is a finite-observability framework over a condensed/profinite φ-quasicrystalline tiling hull.
+Start with a finite detector record. Which later questions must that record answer?
 
-Its primitive object is not a smooth continuum, not a particle field and not a string vacuum.
-Its primitive object is finite detector readout over a condensed/profinite support (the physical model is the condensed φ-quasicrystalline tiling hull).
+The model in §00.4 uses a weighted binary support. Its ability
+to answer a particular question must be demonstrated.
 
 ### What question the corpus answers
 
-D0 does not postulate physical laws "by analogy" with the observed world. It asks the prior question: *what criteria must any theory satisfy to be finite, verifiable, and free of observer arbitrariness?* The whole corpus is the answer to that question, and the answer is driven by exactly two principles:
+The question is which features every implementation of a declared verification task must share.
 
-- **M1** — no exogenous parameters: no background dependence, no external catalog. Physics is *what survives the requirement to distinguish itself without outside help.* The question "why is the world this way?" changes grammar under M1: the world is the fixed point of "describe yourself, borrowing nothing from outside" — not "which laws did someone pick," but **which structure is uniquely compatible with its own existence as a record.**
-- **M1+** — the constructive recursion stop rule: descriptions canonicalize to the minimal record `Can(S)` rather than recursing without end.
+- **M1** excludes a decision that requires a privileged external catalogue. The formal test compares records for every permitted catalogue value.
+- **M1+** uses a canonical representative `Can(S)` when the equivalence class and an effective ordering are supplied.
 
-D0 is architectural, not a competitor to QM/GR/SM: it fixes the minimal distinguishability-and-self-consistency skeleton on which any theory becomes formally checkable, comparable and auditable. Upper-floor theories are admitted as FORMALISM/BRIDGE layers (continuum, fields, integrals, metrics, Lagrangians) provided each declares its internal projection onto a PASS/FAIL test.
+A theory can share this verification structure while having its own state space and dynamical law. Reusing its results requires the interpretation in §00.0.
 
-### M1 is the single law, read on two levels
+### Two uses of M1
 
-M1 is not one axiom among several; it is **the single law**, and everything else is the theory of survival under it. M1 manifests on two levels that must be held together:
+Ask separately whether the answer depends on a hidden convention and whether an implementation has a minimal description.
 
-- **Algebraically** — minimality (MDL/Kolmogorov): the shortest record, empty catalog.
-- **Operationally** — no hidden degrees of freedom: it is forbidden to keep a side-register "which one of."
+- **Operational test.** Vary the catalogue while keeping the records fixed. Does a verdict change?
+- **Coding test.** Compare equivalent descriptions under a specified order. Does the canonical representative exist and can it be computed?
 
-φ and M1 are *one object read statically and dynamically* (duality lemma; φ forcing owned in BOOK_01 §01.6, from `p+p^2=1`). The self-description equation `p^2+p=1` is not a branch-balance: it **defines the object through its own dynamics** — whole = one act + the act applied to itself. Not "an object that has a dynamics," but "an object that **is** its own recursion." Falling = looping = rational capture = keeping a repetition catalog = ⊥M1.
+Neither test alone gives a transition law. In the golden model, the particular normalization `p + p² = 1` fixes a positive root. The origin of the two weights is a separate question (§00.3).
 
 ### Method: forcing-by-contradiction, not enumeration
 
-The corpus is built by forcing, not by search. This is the dividing line between a THE-claim and a HYP-claim, and it is easy to mistake for numerology if missed.
+[M1Forced](../03_FORMALIZATION/D0/Foundation/M1Predicate.lean) requires a witness `a` satisfying a predicate and a proof that every witness equals `a`. Specify the predicate independently of the answer.
 
-- **Enumeration (forbidden as proof):** "K(9,11,13) is better than other graphs" — bottomless; one can always answer "but you didn't try this one." Search proves nothing.
-- **Forcing (DEF 0.2.2 schema):** assume `¬X`; show `¬X` requires extra structure `θ` not fixed by prior DEF/THE; `θ` affects distinguishable outcomes, hence is an exogenous parameter; that contradicts M1; therefore `X`. This strikes not at candidates but at **any** alternative at once, through the single property "requires a catalog."
+- A search can prove a finite result if it covers the whole stated domain. Finding a good candidate in a larger class leaves uniqueness open.
+- For a reductio, assume an alternative and show that every such alternative violates a named requirement. See DEF-0.2.2 below.
 
-Worked forcings (these are derivations, not associations):
+Check where the assumptions enter.
 
-- *Why 4 roles?* Fewer — the act leaves no distinguishable record, or requires external memory.
-- *Why Q₈?* A non-normal subgroup yields conjugate copies, hence a "which copy" catalog, hence ⊥M1; what survives is the Hamiltonian non-abelian group ⇒ Q₈ (Dedekind-1897 minimality).
-- *Why the torus?* Memory of two independent loops; a torus is abelian ⇒ loop order is not encoded ⇒ defect.
-- *Why stop at 13?* **Not** "because 15 is worse." Three zones because there are exactly three structural necessities (defect, memory, shell); there is no fourth role, so no fourth zone.
+- Four labels encode the four states of a pair of binary registers. Distinct witnesses alone need not form a pair of binary registers.
+- The minimal nonabelian Hamiltonian group example uses the normality requirement on subgroups. Justify that requirement before invoking the classification.
+- Torus loops commute in the fundamental group. A test sensitive to order needs additional structure.
+- The ladder 9, 11, 13 uses a specified inventory, centre and step. §00.3d records the arithmetic.
 
-Operational rule for any reviewer: when scoring a claim, do not ask "does the number match," ask "which `¬X` is impossible here, and why does it require a catalog." If a forcing exists, it is a THE-candidate; if only a numerical coincidence exists, it is HYP and owes an E-account.
+For each claim, ask which test would fail under an alternative and whether the alternatives considered exhaust the declared class.
 
 ### The Finite Holographic Self-Reading Principle
 
-The two-level M1 reading concentrates into one rigid operator rule:
+The following proposal adds structure to the verification contract.
 
-> **Finite Holographic Self-Reading Principle.** Physical information is realized exclusively through a finite holographic readout whose response preserves a symplectic (area-preserving) form across the cut between the retained (active) sector and the archive (traced) sector. The detector must read itself autonomously — hidden states and external memory backgrounds are strictly forbidden.
+> Model a finite readout by a symplectic pair across a retained/archive split. Require the comparison to be executable on the system's own records.
 
-From this principle the structural spine emerges by exact algebraic obstruction, not by choice. Two of these routes give independent (non-algebraic) derivations of facts BOOK_01 forces algebraically:
+Each use has a separate hypothesis.
 
-1. **2D Gleason closure.** A non-degenerate symplectic form requires a minimal 2D phase space. The owned uniqueness premise for the quadratic Born response is quarter-turn phase blindness (`QuarterTurnInvariant`). Generic area preservation does not force that quadratic; `BornAreaPreservationNoGo` (`D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001`) is the negative control. The finite closure itself is owned in §00.13.
-2. **Fibonacci fusion bottleneck.** The strict absence of hidden memory forces the readout to obey the minimal non-trivial topological fusion rule `τ ⊗ τ = 1 ⊕ τ`, isolating φ as the exact minimal quantum dimension permitted by the Jones subfactor index. This is a *second* route to φ, independent of the algebraic forcing `p+p^2=1` owned in BOOK_01 §01.6. for the fusion/Jones route.
-3. **Discrete Darboux extensions.** The structural carrier expands strictly via conjugate symplectic pairs (`+2`), generating the unique `K(9,11,13)` tripartite tensor network — a topological route to the scene that BOOK_01 reaches combinatorially (three necessities ⇒ three zones; scene owned in BOOK_01 §01.8). for the Darboux-route statement.
-4. **Topological index.** The dimensionless action cycle emerges as the homological rank-nullity index of this holographic carrier (rank 3 = space, nullity 30 = traced archive); the action section `Λ_act = 38` is owned in BOOK_03 §03.18, not re-derived here.
+1. **Quadratic response.** In two real dimensions quarter-turn invariance (`QuarterTurnInvariant`) fixes the normalized quadratic in §00.15. Area preservation alone fails the test in `BornAreaPreservationNoGo` (`D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001`).
+2. **Fusion.** For the rule `τ ⊗ τ = 1 ⊕ τ` the positive dimension satisfies `d² = 1 + d`. The rule itself and the application of an index theorem require justification.
+3. **Symplectic extensions.** Adding conjugate pairs explains increments of two in this construction. It leaves the starting size and the number of zones to be justified.
+4. **Rank.** The specified scene adjacency has rank 3 and nullity 30. Identification with physical space or an action scale requires a map. See Book 03 §03.18 for `Λ_act = 38`.
 
-Because the principle forces the Fibonacci rule `τ ⊗ τ = 1 ⊕ τ`, the readout operation `τ` has no algebraic inverse: the fundamental symmetry is a **non-invertible categorical symmetry**, so structural time-irreversibility is an algebraic inevitability rather than a statistical artifact, and unitarity is recovered only as an emergent low-energy shadow..
+The fusion object above is non-invertible. To infer irreversible evolution one must identify a physical time step and the records it loses.
 
 ### Carried objects and the feedback layer
 
-The integer time automorphism T generates the φ/Galois split, Lucas trace layers, Lefschetz scene counts and trace-heat gravity.
+The toral model uses an integer automorphism T. Its return counts and traces are inputs to comparisons with other sectors.
 Observable sectors are represented by standard finite objects over this support: positive measurement outcomes, defect classes, holonomies, domain-wall operators, K0 gap labels and boundary-capacity saturation.  When a finite sector is split into retained and traced-out parts, the downstream closed-vacuum feedback layer may form the derived return-defect operator
 
 ```math
 F_N=P_NU_N^\dagger Q_NU_NP_N,\qquad Q_N=I-P_N.
 ```
 
-This feedback object is not primitive support and is not the Born/readout response.  The same retained/archive split also distinguishes the positive readout/Born response `R_N=D_N^\dagger D_N` and the compressed effective dynamics `U_{eff}=P_NU_NP_N` from this feedback resolvent (F_N feedback operator owned in BOOK_01 §01.2).
+For `D_N` a detector, `D_N† D_N` determines its response. The compressed step `P_N U_N P_N` evolves retained amplitudes. See §00.16 for the identity relating compression to `F_N`.
 
-Closed-vacuum feedback owner: `D0.Dynamics.InternalFeedbackResolvent`. The no-external-boundary rule is `external_mirror_model_forbidden`: because the support has no outside, every attempted escape from the retained sector can only reappear as internal boundary response. This is M1 read operationally — there is no outside to escape to, hence no external catalog to escape into.
+`D0.Dynamics.InternalFeedbackResolvent` studies feedback on the full carrier. The condition `external_mirror_model_forbidden` excludes an outside mirror. Actual return to the retained sector needs dynamics.
 
-RG, spectral-action, cosmology and gauge-facing physical language is assembled only in `D0.Bridge.InterpretationSpine.InterpretationPackage`; it may not be inserted directly into a core theorem row.
+`D0.Bridge.InterpretationSpine.InterpretationPackage` records physical interpretations separately.
 ## 00.3 Admissible measurement skeleton
 
-A continuum-measurement skeleton is the scale-connectivity structure required for a continuum to be measured by a finite detector:
+One model of a scale comparison uses `Q₀ > 0` and a fixed ratio `x > 1`. Write `Δ_x` for the declared test distinguishing scales.
 
 ```math
 \mathfrak C_x=(\mathcal S_x,\rho_x,\Delta_x),
@@ -218,15 +218,15 @@ A continuum-measurement skeleton is the scale-connectivity structure required fo
 \rho_x(Q_k)=Q_{k+1}=xQ_k.
 ```
 
-The statement is not that a mathematical continuum is only this countable skeleton.  The statement is that physical resolution requires a law of scale-connectivity before it can be compared by a finite detector.
+A detector can compare two registered scales once the rule for moving between them is specified.
 
 ```math
 \boxed{
-\text{continuity is not point-density; continuity is lawful scale-connectivity.}
+Q_{k+j}=x^j Q_k.
 }
 ```
 
-The first detector closure is constrained by four obligations: finite binary distinguishability, self-return, internal unit closure, and absence of a hidden coefficient.  If the direct channel has weight `p`, the minimal return/comparison channel has weight `p^2`, and internal closure gives
+In the model of Book 01 §01.6 the direct channel has weight `p` and the two-step return has multiplicative weight `p²`. If these exhaust the normalized response, then
 
 ```math
 p+p^2=1.
@@ -242,72 +242,72 @@ x=\frac1p=\varphi,
 \varphi^2=\varphi+1.
 ```
 
-The detector asymmetry quantum is fixed, not fitted:
+The corresponding half-difference of weights is
 
 ```math
 \delta_0=\frac{\varphi^{-1}-\varphi^{-2}}{2}=\frac{\sqrt5-2}{2}.
 ```
 
-BOOK_00 uses this as a gateway theorem.  BOOK_01 constructs the finite support and scene; BOOK_05 owns the proof and uniqueness audits.
+Positive-root uniqueness uses the stated equation. Applying this price to a physical comparison requires its actual operations and normalization.
 
 ### 00.3a Exact verification forces orthogonal registration supports
 
-In `D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`, the primitive verification contract \(\operatorname{compare}(x, y) = [x \ne y]\) is analyzed on physical states represented by density operators \(\tau_x\). If a two-input measurement effect \(0 \le C \le I\) reliably outputs 0 for identical records and 1 for distinct records, the supports of distinct states are strictly orthogonal:
-\[
+For density operators $\tau_x$ suppose one two-input effect $0\le C\le I$ reports inequality without error on independently prepared pairs. For $x\ne y$ the expectation of $C$ on $\tau_x\otimes\tau_x$ is zero, as is that of $I-C$ on $\tau_y\otimes\tau_x$. Positivity places their supports in the zero and unit eigenspaces of $C$. Taking the same nonzero vector from the second factor gives (`D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`)
+$$
 \operatorname{supp}(\tau_x) \perp \operatorname{supp}(\tau_y)\qquad\text{for all }x \ne y.
-\]
-Thus, exact distinguishability cannot be implemented over non-orthogonal quantum states without error. Furthermore, when records are registered across the three archive sectors of the scene, memory minimality alone drops the intermediate sector \(W_{11}\) (yielding dimension 30), whereas requiring 3-record distinguishable comparison forces full participation of all three archive sectors \(W_9, W_{11}, W_{13}\), fixing the minimal pure memory dimension to 31.
+$$
+Counting memory needs other inputs. One construction omitting the middle sector counts $2\cdot8+12+2=30$ dimensions. A coherent channel with one copy of each archive counts $1+8+10+12=31$ ([Book 02 §02.34c](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234c-covariant-active-archive-channels-memory-dimension-31-and-degree-preservation)). Orthogonality alone gives neither minimum.
 
 ### 00.3b Symmetrizing the golden source: exact price and parity uniqueness
 
-In `D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001`, the Bernoulli golden source with letters \(\{A, B\}\) and weights \(p = \varphi^{-1}\), \(q = \varphi^{-2}\) is tested by arbitrary deterministic binary tests \(f: \{A, B\}^N \to \{0, 1\}\). The exact minimum total variation distance to a fair coin is
-\[
+Take $N\ge1$ independent letters $A,B$ of weights $p=\varphi^{-1}$ and $q=p^2$. Among deterministic bits $f$ of the whole word, parity of the number of $A$'s and its complement attain (`D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001`)
+$$
 \varepsilon_N^* = \min_f \left|\Pr(f = 1) - \frac{1}{2}\right| = \frac{1}{2}\varphi^{-3N}.
-\]
-For every \(N \ge 1\), this lower bound is reached uniquely by the parity of the count of letter \(A\) and its logical negation. The lower bound is proved analytically via the non-zero integer norm in the quadratic ring \(\mathbb Z[p]\), establishing that \(\varepsilon_1^* = \delta_0\), and that parity is the unique algebraic extraction channel.
+$$
+Write $z=\sum_w(-1)^{f(w)}P(w)=1-2\Pr(f=1)$. In $\mathbb Z[p]$, $z\equiv1\bmod 2$, so its integer norm is odd. Under conjugation $p\mapsto-\varphi$ we have $|z'|\le(\varphi+\varphi^2)^N=\varphi^{3N}$. Thus $|z|\ge1/|z'|\ge\varphi^{-3N}$. Equality requires all conjugate summands to share a sign, forcing parity up to inversion. It works since $p-q=p^3$, giving $\varepsilon_1^*=\delta_0$. This proof assumes a fixed word length and no auxiliary randomness.
 
 ### 00.3c Operational independence defect on finite preparation records
 
-In `D0-PREPARATION-INDEPENDENCE-DEFECT-001`, independence between two registered record components \((A, B)\) is tested without assuming prior knowledge of catalog labels or probabilities. Using pair coincidence events across at most four independently prepared records,
-\[
+For a finite pair $(A,B)$ with law $p$ and marginals $u,v$, compare equalities in independent copies of the pair (`D0-PREPARATION-INDEPENDENCE-DEFECT-001`). Define
+$$
 J = \Pr[A_1 = A_2, B_1 = B_2],\quad M = \Pr[A_1 = A_2, B_1 = B_3],\quad K = \Pr[A_1 = A_2, B_3 = B_4],
-\]
-the operational independence defect is defined as:
-\[
+$$
+Expanding gives a defect measurable from these event probabilities,
+$$
 \Delta = J - 2M + K = \sum_{a,b} (p_{ab} - u_a v_b)^2 \ge 0,
-\]
-which vanishes if and only if the joint distribution factorizes: \(p = u \otimes v\). For independent preparations, the relative mean squared error \(\rho\) satisfies \(1 + \rho_{A \otimes B} = (1 + \rho_A)(1 + \rho_B)\), establishing the strict additivity of \(\log(1 + \rho)\).
+$$
+which vanishes exactly for $p=u\otimes v$. Four copies define an event. Determining its probability requires repeated trials or a law. For independent unbiased estimates of the two nonzero marginal coincidence probabilities, second moments multiply. Their product estimates the joint coincidence probability with relative mean squared error $\rho$ satisfying $1+\rho_{A\otimes B}=(1+\rho_A)(1+\rho_B)$.
 
 ## 00.3d External-input ledger after the two-channel origin
 
-The admissibility contract requires every scene number to be traced to an owner. The collision invariant \(P_2 = 371/1089\) and the return modulus \(q_T = 44\) were, until §01.22a, carried as inputs: \(q_T = \operatorname{lcm}(|\mathrm{Role}|, |V_{11}|)\) read \(|V_{11}|\) in, and the capacity centre \(q_T/|\mathrm{Role}| = 11\) read it back out. They are now computed by two independent channels that share no input beyond the integer \(2\): the return groups \(\mathrm{Fix}(T^n)\) of the golden toral class (`D0-TORAL-ORIGIN-OF-QT-NONCIRCULAR-001`, `D0-TORAL-ORIGIN-OF-P2-001`) and the atomic-readout zone ladder of a binary two-line preparation register (`D0-TYPED-LADDER-CENTERING-FORCES-Q2R2-001`, `D0-TYPED-INVENTORY-ORIGIN-OF-QT-001`), which agree on \((|\mathrm{Role}|, \Delta, |\Omega_8|, m, q_T) = (4,2,8,11,44)\) (`D0-TWO-CHANNEL-SCENE-WELD-001`).
+Keep three steps separate. The toral return calculation (`D0-TORAL-ORIGIN-OF-QT-NONCIRCULAR-001`, `D0-TORAL-ORIGIN-OF-P2-001`) and binary inventory (`D0-TYPED-LADDER-CENTERING-FORCES-Q2R2-001`, `D0-TYPED-INVENTORY-ORIGIN-OF-QT-001`) agree on four roles, step 2, eight signed roles, centre 11 and modulus 44 (`D0-TWO-CHANNEL-SCENE-WELD-001`). The resulting zone sizes give `P₂ = (9² + 11² + 13²)/33² = 371/1089`.
 
-The residual inputs are now completely resolved into M1-derived theorems: (i) the golden toral class is forced globally across all of \(\mathrm{GL}_2(\mathbb Z)\) by sterility of returns 1 and 2, which is algebraic generation transitivity on \(\mathbb P^1(\mathbb F_2)\) (`D0-GLOBAL-RETURN-STERILITY-GOLDEN-FORCING-001`, `D0-TRANSITIVE-DEFECT-AND-COLLISION-UNIQUENESS-001`); (ii) the constant-step rule \(\Delta = 2\) is uniquely forced by arithmetic centering over a \(q\)-alphabet (\(q=q(q-1) \implies q=2, \Delta=2\)) and by the non-degenerate integer solution of the collision identity \(2(d_1^2 - d_1 d_2 + d_2^2) = |\Omega_8| = 8\) (`D0-STEP-TWO-AND-LINE-COUNT-NOGO-001`, `D0-TRANSITIVE-DEFECT-AND-COLLISION-UNIQUENESS-001`); (iii) rule (iii) — selecting the first return above the oriented role carrier — is derived from M1-minimality: accommodating \(\Omega_8 \sqcup \{\omega_0\}\) forces capacity \(\ge 9\), uniquely picking \(n^* = 5, m = 11\) (`D0-M1-MINIMALITY-THRESHOLD-FORCING-001`); (iv) line count \(r = 2\) is forced by non-solipsism (\(r \ge 2\)) and quadratic degree of \(\varphi\) (\(r \le 2\)), giving \(|\mathrm{Role}| = 2^2 = 4\); (v) the representation uniqueness of the 2-torus as Cartan's unique compact abelian 2D Lie group, \(\mathbb P^1(\mathbb F_2)\) as the unique 3-ray defect space, and line parity \(r=2k\) as the unique solvability condition for integer \(\Delta\) closes the full M1 representation (`D0-M1-REPRESENTATION-UNIQUENESS-001`). The structural identification of the three zones with the period-3 seed orbit and line-swap orbits is closed by the \(\mathrm{GL}_2(\mathbb F_2)\) functor (`D0-THREE-ZONES-SEED-ORBIT-IDENTIFICATION-001`). No ungrounded external inputs remain.
+For `T ∈ GL₂(ℤ)`, unit first and second return counts give determinant −1 and absolute trace 1 (`D0-GLOBAL-RETURN-STERILITY-GOLDEN-FORCING-001`). Transitivity modulo two alone tests parity, so it cannot replace the integer counts (`D0-TRANSITIVE-DEFECT-AND-COLLISION-UNIQUENESS-001`). Requiring capacity at least nine and choosing the first qualifying return gives 11 (`D0-M1-MINIMALITY-THRESHOLD-FORCING-001`). The constant-step and representation tests use their own hypotheses (`D0-STEP-TWO-AND-LINE-COUNT-NOGO-001`, `D0-M1-REPRESENTATION-UNIQUENESS-001`, `D0-THREE-ZONES-SEED-ORBIT-IDENTIFICATION-001`). A physical application must supply those hypotheses.
 
 ## 00.3e Popperian bootstrap: falsifiability forces the functional tuple
 
-A recurring meta-theoretical demand leveled against structural foundations is to "prove that no other finite realizations exist". When posed over an open class of conceivable models, this demand is an invitation to prove an unbounded universal negative — a moving target where any finite exhaustion can be answered with an unexamined hypothetical alternative.
+The [formal comparison](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean) specifies exactly what counts as a refuting test in this argument.
 
-In `D0-POPPERIAN-BOOTSTRAP-001`, this demand is methodologically inverted via the Popperian criterion of empirical falsifiability. For an empirical theory to be capable of being killed by a test, the operational prerequisites of that test must themselves be defined:
-1. **Prediction and violation:** at least two admissible outcomes must be distinguished by the theory (\(x \ne y\));
-2. **Persistent retention:** the realized outcome must be recorded in an injective manner that survives until independent inspection;
-3. **Independent witnesses:** the verdict must be verifiable across at least two distinct, non-identical observation lines (\(l_0 \ne l_1\)), preventing single-apparatus solipsism;
-4. **Catalogue invariance:** the verdict cannot rely on a privileged external catalogue to manufacture its decision (the M1 condition).
+In `D0-POPPERIAN-BOOTSTRAP-001`, `KillingTest P` has four inputs.
+1. Two distinct states can represent prediction and violation.
+2. Two distinct observation lines are available.
+3. The catalogue type is inhabited. A single dummy value suffices.
+4. For every line and catalogue, comparison of recorded states returns precisely their inequality bit.
 
-Lean formalization (`D0.Foundation.PopperianBootstrap`) proves:
-- `killingTest_iff_contract`: the existence of a Popperian killing test \(\operatorname{KillingTest}(P)\) is logically equivalent to the verification contract \(\operatorname{VerificationContract}(P)\). Falsifiability and the M1 verification contract are not two separate hypotheses, but the identical mathematical structure.
-- `killingTest_forces_functional_tuple`: the full functional tuple (distinction, persistent retention, comparison, two independent lines, catalogue invariance) is forced by the bare possibility of refutation.
-- `no_killingTest_single_line`: a single observation line cannot support a killing test; a solitary-witness apparatus is formally unfalsifiable.
-- `alternative_burden`: the burden of proof is shifted to proposed alternatives. Any competitor realization that claims empirical standing must exhibit its own killing test, which immediately forces it into the same functional tuple. A realization can deviate from the derived structure only by abandoning empirical falsifiability altogether.
+From these inputs the Lean file proves the following.
+- `killingTest_iff_contract` translates between two formulations of the same requirements.
+- `killingTest_forces_functional_tuple` gives the functional roles. In particular the record is injective and the verdict is catalogue invariant.
+- `no_killingTest_single_line` uses the two-line requirement. Distinct line labels alone give no causal independence theorem.
+- `alternative_burden` applies within this definition. `killing_test_does_not_fix_line_card` and `killing_test_does_not_fix_record_card` exhibit different implementations.
 
-In `D0-ENDOGENOUS-ACTION-QUANTUM-001` (`D0.Foundation.EndogenousActionQuantum`), the Popperian verification contract is extended to the operational definition of physical action. Rather than importing continuous Planck scales $\hbar$ or SI units, the action scale is derived endogenously from the requirement of state distinguishability:
-- `endogenous_action_quantum_minimal`: every non-trivial state transition costs at least the canonical endogenous action quantum $S_{\min} \equiv 1$.
-- `subquantum_collapse`: any hypothetical sub-quantum transition with $0 < S < 1$ collapses to identity ($0$) under threshold observation, ensuring the injectivity of the detector's state retention.
-- `relative_action_scale_invariant`: relative ratios of physical actions are strictly invariant under any extrinsic positive rescaling $\hbar_{\mathrm{ext}} > 0$, formalizing that external SI calibrations are operational gauge conventions that cannot alter internal physics.
+[EndogenousActionQuantum](../03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean) (`D0-ENDOGENOUS-ACTION-QUANTUM-001`) adds `ActionProtocol`.
+- `endogenous_action_quantum_minimal` uses the unit floor in `action_nontrivial`. Every cost profile above it is allowed, with arbitrary nonnegative excess on each ordered pair of distinct states.
+- `subquantum_collapse` says a threshold detector returns false for `0 < s < 1`. It does not identify the underlying transition with the identity.
+- `relative_action_scale_invariant` preserves ratios under common positive rescaling. It leaves the return price open. Even two agreeing lines can admit a forward cost of 2 and a least return cost of 4 with all closed bills unchanged. See [the counterexample](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L120) and Book 03 §03.3.0a.
 
 ## 00.4 Condensed/profinite placement
 
-The upstream object is not a smooth carrier.  The upstream test object is a weighted profinite detector support:
+The binary model uses a product measure on infinite records. A finite test reads a finite projection.
 
 ```math
 S_{D0}=\{A,B\}^{\mathbb N},
@@ -323,7 +323,7 @@ The ambient condensed test functor
 \underline X(S)=\operatorname{Hom}_{Top}(S,X)
 ```
 
-is too broad to be physics. D0 uses a constrained finite-readout subfunctor (positive measurement outcome / positive response functional with finite factorization)
+A continuous map need not be an available physical operation. The model restricts to finite readouts with the following additional conditions.
 
 ```math
 \boxed{
@@ -331,22 +331,22 @@ is too broad to be physics. D0 uses a constrained finite-readout subfunctor (pos
 }
 ```
 
-with finite factorization, φ self-return, quadratic response, single-section discipline, gate stationarity, archive/active separation, and explicit falsification hooks.
+Require finite factorization, φ self-return, quadratic response, a single scale section, stationarity, an archive/active split and a way to test the prediction. To obtain a subfunctor, check stability under the specified changes of test space.
 
-This is the placement rule for the rest of the corpus: carrier geometries, Standard Model language, GR, cosmology, scattering and survey likelihoods are downstream tests or shadows of constrained finite readout.  They are not alternative foundations.
+These are restrictions of the model. A claim of physical necessity requires a separate argument for each restriction.
 
 ## 00.4a D0 vacuum as condensed φ-quasicrystalline tiling hull
 
-The D0 vacuum is the condensed/profinite hull of all admissible finite detector registrations.
+The tiling interpretation requires a geometric realization of the weighted record space.
 
-The smooth spacetime manifold is a macro measurement-outcome shadow (D0: readout shadow).
-The active visible geometry is obtained by φ cut-and-project projection from the archive/profinite support.
+A proposed cut-and-project map must specify the window and prove which observations
+it preserves. A smooth spacetime limit requires additional convergence estimates.
 
-The tiling hull of this support is the carrier on which spectral operators, phason defects, holonomies, domain walls and archive pressure modes live.
+Neither a bare binary sequence nor its probability measure supplies that map.
 
 ## 00.5 Terminal alphabet and scene orientation
 
-The first finite detector result is recorded in terminal roles, not in an unbounded continuum of untyped metadata.  The four roles are retained because they test four distinct failure modes of one quadratic closure:
+In this grammar four roles label four operations. These labels are distinct from the two source letters in §00.4.
 
 | Role | Function in the detector grammar |
 |---|---|
@@ -361,10 +361,10 @@ Together with the sign/conjugate branch they form
 ABCD\times\{+,-\}\Rightarrow\Omega_8.
 ```
 
-Observed addressability requires a witness/basepoint:
+Adding a separate address witness gives
 
 ```math
-\Omega_8+\omega_0=V_9,
+\Omega_8\sqcup\{\omega_0\}\simeq V_9,
 ```
 
 and the finite scene is oriented by the odd addressed runtime ladder
@@ -375,11 +375,11 @@ V_9\rightarrow V_{11}\rightarrow V_{13},
 K(9,11,13).
 ```
 
-BOOK_00 states this chain only as the entrance map.  BOOK_01 constructs it; BOOK_05 proves the finite-operator spine; BOOK_02 turns it into action/runtime operators.
+The arrows denote increasing capacities. They do not define dynamics. Book 01 builds the scene and Book 02 studies its invariants.
 
 ## 00.6 The scientific reading order
 
-The canonical proof dependency order is:
+For the direct route to gravity, read 00 → 01 → 02 → 03 → 06 → 07. Use 05 to check evidence at each step. The full reading order is
 
 ```text
 00 entry contract
@@ -390,24 +390,24 @@ The canonical proof dependency order is:
 05 certificate discipline and negative controls
 06 evolution, forgetting and time
 07 gravity, finite geometry and Einstein macro-interface
-08 cosmology, effective boundary response of traced-out sector (D0: archive pressure) and observable transfer
+08 cosmology and survey transfer, 09 gravitational waves and interferometry
 ```
 
-This order prevents later sector closures from being mistaken for first principles. A result is admitted only when its support, operator, normalization, proof/certificate owner, bridge type, and falsification hook are explicit.
+Books 04, 08 and 09 develop additional applications. A comparison there cannot justify an input used earlier.
 
-### 00.6A Why M1 is forced, not chosen (AIT grounding)
+### 00.6A The scope of the coding argument
 
-M1 is not a philosophical preference. It is forced by contradiction with the self-reading requirement.
+M1 is the admission rule for catalogue-independent verification. It is useful to ask whether that rule has a description-length interpretation.
 
-Claim: physics may admit an external catalog of empirical continuous constants. Then there must be an external memory (an Oracle) holding those constants and, in general, resolving arbitrary halting to read them back. But the law itself requires the system to distinguish itself with no external catalog (DEF-0.2.2; forcing-by-contradiction). An Oracle for arbitrary halting is exactly such an external catalog. Contradiction. So no exogenous parameter may enter — which is M1.
+A real parameter can have a finite description. A finite rational approximation can also be supplied as data. Neither operation automatically provides an oracle for arbitrary halting problems. Ask which bits a particular test needs and how the process obtains them.
 
-Stated in Algorithmic Information Theory: let `K(T)` be the Kolmogorov complexity of a theory `T`. A theory that imports an empirical catalog carries `K_catalog > 0` — the catalog cannot be regenerated from the theory's own finite primitives, so it would need that forbidden external store. D0 is generated from finite algorithmic primitives only, so `K_catalog = 0`. By Solomonoff induction (`P(T) \propto 2^{-K(T)}`), the admissible structure is the one with empty external catalog: the minimal-complexity, maximal-probability distinguishable structure. Any nonempty catalog is a strictly less probable, exogenously parameterized theory — and, by the contradiction above, inadmissible.
+In a fixed coding language compare the descriptions of a rule and a rule with auxiliary data. A shorter description may take more steps to execute. The cost of describing a rule, the memory used to keep its output and the physical price of carrying it out require separate accounts.
 
-This is why M1 is a derived spine and not an axiom of taste: admitting the Oracle re-admits the external parameter the law forbids.
+Even a unique shortest description within a coding convention leaves the dynamical law open. See [ProspectiveExecution](../03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean) for the explicit optimality assumption.
 
 ## 00.7 Relation to established physics
 
-D0 does not ask the reader to discard quantum theory, QFT, the Standard Model, or general relativity.  It changes their logical placement:
+The following arrows are proposed directions of interpretation. Each needs its own map and hypotheses.
 
 ```math
 D0\overset{\mathcal D_Q}{\longrightarrow}QM/QFT\overset{\mathcal D_C}{\longrightarrow}classical/GR/cosmology.
@@ -435,33 +435,33 @@ D0 separates proof, calculation and comparison.  A certificate can verify arithm
 
 ### The admissible proof protocol
 
-D0 admits exactly one proof protocol, and bans the rest.  Proof by "obviousness" is forbidden: a result is never licensed because it looks evident, is conventional, or matches a textbook.  The only admissible engine is **Reduction-to-Contradiction-with-Realizability**.  Status: METHODOLOGICAL-LAW (this is the forcing engine the M1 gate exists to protect; without it "THE/LEM/DEF" lose their meaning — see COR 0.4.3, owner GOLDEN §0.4).
+To claim necessity, construct an admissible witness and exclude alternatives within the declared class. Direct construction, exact classification and proof by contradiction can all contribute.
 
-This ban is what M1 protects.  M1 (no obligatory external catalog) is a statement about admissibility, not about physics; the proof protocol is the procedure that turns M1 into an actual derivation.  A claim that cannot be forced by this protocol is at most a HYP, never a THE.
+The following reductio is useful when an alternative would require an externally supplied choice. Demonstrate where the choice enters a real comparison.
 
 ### DEF-0.2.2 — forcing-by-contradiction via exogenous parameterization
 
-The load-bearing recipe of the whole corpus is the named 5-step schema.  To prove a statement `X`:
+To prove a statement `X` by this route, first check that the class is inhabited and that its constraints do not already stipulate `X`.
 
 ```text
 (i)   assume not-X;
-(ii)  show that computing / reproducing the result then requires extra structure theta,
-      not derivable from previously introduced DEF/LEM/THE;
-(iii) fix that theta affects distinguishable outcomes, hence theta is an exogenous
-      parameter in the sense of DEF 0.3.1;
-(iv)  theta therefore violates M1 (THE 0.4.1);
+(ii)  for every such alternative, identify a required datum theta
+      unavailable from the admitted preparation, rules and operations;
+(iii) show which test or reproducible operation needs theta;
+(iv)  rule out a change of representation or a permitted internal source
+      for theta, so the remaining obligation contradicts M1;
 (v)   so not-X is impossible and X is forced.  []
 ```
 
-Status: CORE-FORCING-SCHEMA.  This is "forcing = contradiction via exogenous parameterization" stated as an explicit, reusable recipe rather than as ad hoc per-result contradiction arguments.  Every forced claim in the corpus — phi from p+p^2=1, delta0, Q8~Omega8 minimality, the K(9,11,13) scene, the toral time generator — instantiates this schema with a different θ.  When a section says "(forced)" it means: the negation demands an undefined, outcome-affecting structure, and that structure is an exogenous catalog M1 forbids.
+This procedure tests necessity relative to the inputs. A failed attempt to construct an alternative supplies no general exclusion.
 
-**Standard-language note (the technique is not new — only the axiom is).**  The *logical form* of DEF-0.2.2 is **ordinary proof by contradiction (reductio ad absurdum)**: steps (i)–(v) are the textbook pattern *assume `¬X`, derive a contradiction, conclude `X`*.  There is no novel inference rule here.  The **only** D0-specific ingredient is the admissibility axiom **M1** (no obligatory external catalog), which supplies *which* contradiction counts: a reductio closes iff `¬X` forces an exogenous parameter that M1 forbids.  So "**forcing**" in this corpus is shorthand for "**reductio against M1**" — it is **not** Cohen/set-theoretic forcing, and it does not make a proof harder or more exotic than a standard contradiction argument; the content lives entirely in the axiom M1 and in the finite objects, not in the proof method.  (Full term map: `02_REGISTRY/VOCABULARY.md`; the publication rule §00.1 lets a reader drop every D0 mnemonic and read the standard object.)
+**Standard-language note.** This is ordinary proof by contradiction. M1 supplies the constraint. The term “forcing” here has no set-theoretic meaning.
 
-The exogenous-parameter test (DEF 0.3.1, owner GOLDEN §0.3) is the hinge of step (iii)–(iv): θ counts as exogenous iff it (1) is not derived inside the corpus, (2) affects a distinguishable result or a law's formulation, and (3) is not an unavoidable part of the distinguishability protocol.  A required-but-not-distinguishing addition is, by LEM 0.4.1a (the dichotomy of an added structure K), exactly a hidden external catalog and falls to M1.
+If an extra degree of freedom is invisible today, test its effect on future readings and on the full price before discarding it.
 
 ### THE-0.4.5 — the minimality / canonicity template
 
-Uniqueness and minimality claims are not asserted per-result; they are forced by one reusable template:
+For a minimality claim, fix the task, alternatives, cost and conditions for a tie.
 
 ```text
 (A) assume an equivalent description of smaller complexity, or of other structure;
@@ -470,36 +470,36 @@ Uniqueness and minimality claims are not asserted per-result; they are forced by
 (C) conclude the chosen description is minimal-canonical.
 ```
 
-Status: CORE-FORCING-SCHEMA.  This is why D0 does not argue by enumeration of alternatives: the family of M1-equivalent extensions is infinite (EX 0.4.3 / LEM 0.4.4, owner GOLDEN §0.4), so "variant 1 is wrong, variant 2 is wrong, ... therefore mine is right" never terminates.  The protocol does not *choose the best* description — it *takes the only admissible one* by ruling out every cheaper or alternative competitor through M1 or the canon order.  Minimality claims in this corpus (Q8 = the Dedekind-1897 minimal example; the K(9,11,13) rank-3 / nullity-30 scene) are instances of THE 0.4.5, not standalone assertions.
+Existence, optimality and uniqueness are distinct. If only the observable result must be unique, prove equivalence of all minimizers on the required tests. To claim physical selection, also show that the actual process attains the bound.
 
-### Promotion discipline
+### From a finite result to a physical test
 
-An active theorem requires both a proof of admissibility (forced by the protocol above) and a reproducibility/falsification hook.  The minimal promotion chain is
+1. Specify the support, operator and allowed comparisons.
+2. Prove the stationarity or trace statement under these conditions.
+3. Check the same operator on a reproducible example and a control that should fail.
+4. Give the map from the mathematical output to the measured quantity.
+5. State which observation would count against that map.
 
-```math
-\text{finite support}\rightarrow\text{operator}\rightarrow\text{stationarity or trace theorem}\rightarrow\text{certificate}\rightarrow\text{typed bridge}\rightarrow\text{falsification hook}.
-```
+A finite computation can establish uniqueness on an exhaustively covered finite class. The argument that this is the correct class belongs in the proof.
 
-A certificate sits at one link only: it discharges the *calculation* obligation (arithmetic, finite matrices, dependency graphs, tolerances).  It never discharges the *selection* obligation — that is owned by the DEF-0.2.2 / THE-0.4.5 forcing schemata above.  A forcing claim still lacking its calculation cert is flagged as an open obligation; it is never backed by a fabricated cert token.
+The [registry](../02_REGISTRY/claims.csv) and [historical labels](../02_REGISTRY/aliases.csv) resolve the following references.
 
-Mapped BOOK_00 claims are:
-
-| Claim ID | Status | Claim | Certificates / ledgers |
-|---|---|---|---|
-| `D0-FOUND-001` | CORE-FOUNDATION | No-monopoly verification algebra | (see canonical registry); minimal Popper/dyad certs |
-| `D0-FOUND-002` | CORE-FOUNDATION | Minimal addressable record split | (see canonical registry) |
-| `D0-FOUND-003` | CORE-FOUNDATION | Minimal continuum-measurement skeleton | (see canonical registry) |
-| `D0-SCENE-001` | CORE-SUPPORT | Omega8 detector cycle | (see canonical registry) |
-| `D0-SCENE-002` | CORE-ACTION | J_scene selects K(9,11,13) | (see canonical registry) |
-| `D0-META-001` | DIAGNOSTIC-ONLY | Active corpus integrity and reader-orientation checks | vp_book*; vp_*refactor*; vp_full_book_audit* |
-| `D0-PROOF-PROTOCOL` | METHODOLOGICAL-LAW | Only Reduction-to-Contradiction-with-Realizability admitted; "obviousness" banned (GOLDEN §0.2) | n/a (protocol-level; gates every THE) |
-| `D0-FORCING-SCHEMA` | CORE-FORCING-SCHEMA | DEF-0.2.2 5-step forcing via exogenous theta; THE-0.4.5 minimality/canonicity template (GOLDEN DEF 0.2.2 / THE 0.4.5) | n/a (schema instantiated per forced result) |
+| Reference | Meaning here |
+|---|---|
+| `D0-FOUND-001` | Unique positive root of the quadratic in §00.3 |
+| `D0-SCENE-001` | Counts of vertices, edges and triangles of the given scene |
+| `D0-FOUND-002` | Historical label for record splitting |
+| `D0-FOUND-003` | Historical label for measurement scales |
+| `D0-SCENE-002` | Historical label for scene selection |
+| `D0-META-001` | Historical editorial check |
+| `D0-PROOF-PROTOCOL` | Method described above |
+| `D0-FORCING-SCHEMA` | DEF-0.2.2 and THE-0.4.5 |
 ## 00.9 Anti-numerology firewall
 
-A numerical match is not a theorem.  A D0 expression may be promoted only when the admissible search space and uniqueness reason are stated.
+Fix the expression class and selection rule before comparison. Check the size of the set of winners.
 
 ```math
-\text{admissible grammar}+\text{finite support}+S_{gate}\text{ or }\operatorname{Tr}_K\text{ selection}\Rightarrow\text{unique readout}.
+\#\operatorname{argmin}_{x\in\mathcal A} S_{\rm gate}(x)=1\quad\text{is a claim to prove.}
 ```
 
 The hostile-reading question is mandatory:
@@ -508,11 +508,11 @@ The hostile-reading question is mandatory:
 \text{Could a different admissible finite expression hit the same benchmark?}
 ```
 
-If the answer is yes, the result remains a stress test. If the answer is no, the active book must show the M1, finite variational test functional (D0: gate), trace, finite-spectrum or stationarity reason why alternatives fail.
+If so, show which independent criterion separates the candidates or report the ambiguity. If no rival was found, state the scope of the search.
 
 ### The law the firewall enforces: M1
 
-The firewall is not a heuristic — it is the operational face of the single law the whole D0 spine is forced from. BOOK_00 owns the statement of that law; everything below states *why* the firewall facts (no-monopoly, no fitted catalog) hold.
+The question is whether reproducing the result requires an unaccounted choice.
 
 **Exogenous parameter — the thing M1 forbids.** An *exogenous parameter* (background dependence) is required-but-underivable structure — a constant table, an exception list, an external label, an index-scheme, a choice rule — satisfying all three clauses at once:
 
@@ -520,92 +520,92 @@ The firewall is not a heuristic — it is the operational face of the single law
 2. it **affects the result** or the statement of the laws;
 3. it is **not an inevitable part of the distinguishability protocol**.
 
-Canonical example: the Standard-Model list of particle masses is exogenous — the theory does not explain it, it reads it from a catalogue. A parameter `K` counts as *mandatory* when without `K` you cannot (1) compute a claimed quantity, (2) run a `VER`/`CHK`, or (3) let an independent executor reproduce the result from the published corpus. Anything else is an optional format convention and may not appear as a necessary part of a law.
+A mass table is external input if a purported prediction has to read the mass from it. The same table can serve as a test after the prediction has been frozen.
 
-**M1 — the central correctness law.** *Principle M1 = ban on a mandatory external catalogue.* This is the central correctness rule of the axiomatic base, the blade that severs infinitely-flexible non-falsifiable extensions:
+**M1.** No mandatory external catalogue may determine the verdict.
 
 ```math
-\text{If two constructions give the same class of distinguishable outcomes, the one requiring an extra mandatory external catalogue/parameter is inadmissible.}
+\operatorname{compare}(l,c,Rx,Ry)=\operatorname{compare}(l,c',Rx,Ry).
 ```
 
-"No-monopoly verification" and "no fitted catalogue" are downstream *effects* of M1; M1 itself is the named theorem they descend from.
+In §00.3e this follows by equating both sides to the inequality bit. The two-line premise enters separately. A whole class of tests can satisfy this equation. Uniqueness needs an independent constraint.
 
-**M1 = MDL for physical laws.** Let `K(·)` be (conditional) Kolmogorov complexity in a fixed universal language. Adding an underivable `theta` moves the law from `K(T)` to `K(T) + K(theta | T)` — it strictly increases the minimal description length. M1 forbids exactly such increases at an unchanged distinguishable class. So M1 is a Minimum-Description-Length principle for physical laws, not an aesthetic preference. This is the precise WHY the firewall has teeth: a numerological add-on is, formally, longer code at equal predictive content.
+**Changing descriptions.** Suppose a map $F$ preserves and reflects admission of candidate answers, and only $a$ passes in the source. Then $F(a)$ is the unique target answer [exactly when](../03_FORMALIZATION/D0/Foundation/M1Universality.lean#L65-L104) every admitted target answer lies in the image. Conversely, given target uniqueness at $F(a)$, source uniqueness requires exactly $F^{-1}(F(a))=\{a\}$. A second accepted target outside the image or two sources with the same image defeat the respective inferences. For inhabited classes of implementations, apply the coverage test to actual readouts. Whether a datum is compulsory and affects a reading must still be checked (`D0-M1-UNIVERSALITY-001`).
 
-**External corroboration of M1 (cited owners, not re-derived).** M1's finite-distinguishability premise is not only a self-imposed economy — it is the exact hypothesis from which quantum theory is *reconstructed* externally. The operational reconstruction theorems — Hardy (arXiv:quant-ph/0101012), Dakić–Brukner, Masanes–Müller (*New J. Phys.* 13, 053040, 2011), Chiribella–D'Ariano–Perinotti (*Phys. Rev. A* 84, 012311, 2011) — show that a **finite information capacity** of an elementary system, plus continuity and tomographic locality, *uniquely* yields the complex Hilbert-space structure of QM. So the finite-capacity law M1 has, as a downstream theorem, the entire structure of QM (owner edge `D0-M1-INFO-RECONSTRUCTION-001`, `ASSUMP-M1-INFO-RECONSTRUCTION`). Relatedly, that structure must be **complex**, not real: real-vector-space QM is experimentally excluded (Renou et al., *Nature* 600, 625, 2021; Chen et al., *Phys. Rev. Lett.* 128, 040403, 43σ; Li et al., 5.30σ) — owner edge `D0-COMPLEX-QM-FORCING-001`, `ASSUMP-COMPLEX-QM`. Honest scope: these are **cited external owners** (the reconstructions assume continuity + tomographic locality; the experiments assume the standard QM postulates), corroborating the D0 axiomatic base, not derived inside D0 — BRIDGE, never core.
+**Description length.** Shared information and coding overhead prevent an exact general rule $K(T,\theta)=K(T)+K(\theta\mid T)$. **External inputs.** [Masanes and Müller](https://arxiv.org/abs/1004.1483) use five physical requirements. Finite capacity alone gives no such reconstruction (`D0-M1-INFO-RECONSTRUCTION-001`, `ASSUMP-M1-INFO-RECONSTRUCTION`). Testing a real quantum model also requires its composition rule (`D0-COMPLEX-QM-FORCING-001`, `ASSUMP-COMPLEX-QM`). [Book 02 §02.28](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0228-bornepr-assumption-split) compares two rules.
 
-**The dichotomy blade.** Add structure `K` to a construction. Exactly one holds:
+**Test an added structure `K` on the full set of admitted futures.**
 
-- **(A)** `K` **changes** the class of distinguishable outcomes → `K` is contentful and *must* be derived/justified inside the corpus; or
-- **(B)** `K` **does not change** the distinguishable class → `K` carries no distinguishability; if it is nonetheless mandatory (DEF 0.3.1a) it is an external catalogue (DEF 0.3.1) and is banned by M1.
+- If a test can distinguish it, identify the source of the new information.
+- If all tests agree, it is observationally redundant for this protocol. Its implementation may still change clock or work.
 
-Proof (by contradiction): suppose an exogenous parameter is mandatory yet distinguishability-neutral. Then (1) the catalogue cannot be falsified through distinguishability — it changes no `0`-vs-`1` outcome; (2) it is required for the theory to run; (3) therefore the theory's operation depends on an underivable, untestable convention; (4) this violates DEF 0.3.3 (no dependence on hidden conventions). Contradiction. This dichotomy is the operational decision procedure the firewall executes on every candidate add-on.
+For example, ignore the spare zero in the opening example. The comparison still works. If writing the zero costs one more tick, deleting it changes the clock. A comparison of physical prices must retain this difference.
 
-**Why M1 is the keystone, not a physics claim.** Without M1 there is no *end* of definition and no *end* of proof: any statement can be modified forever by external corrections (`a = b + c -> a = b + c + c1 + c2 + ...`). Then three distinctions collapse — axiom vs ad-hoc assumption, theorem vs fit, refutation vs rescue-by-new-parameter. So M1 is not an assertion about physics; it is the **minimal condition under which the THE/LEM/DEF language is meaningful at all**. This is the deepest justification of the entire method.
+A prospective choice compares alternatives from the same initial preparation and task. It may allow different finishing times.
 
-**The infinite-recursion intuition pump.** Format conventions (symbol order, alphabet) are allowed when they add no information. But a description `A = B + C` is equivalent to an *infinite* family `A = B + C + 0`, `A = B + C + eps_1(interaction_1)`, ..., `A = B + C + ad_hoc_n`. At every step `n` an opponent asks "why did you stop here? why not term `n+1`?" To answer "term `n+1` is zero" you need a justification: if it is derived, fine; if not, zeroing the term is an arbitrary choice — an element of an external catalogue of zeros. M1 is what terminates the recursion. This is the intuition that makes M1 *necessary*, not merely convenient.
+Replacing an already retained history has a different requirement. The replacement must preserve every distinction the task still makes readable, including elapsed time when it can be queried.
 
-**Take the only-possible, never the best.** A theory cannot be proved by enumeration of alternatives ("variant 1 fails, variant 2 fails, ... so mine is right"): since the family of equivalent extensions is infinite (EX 0.4.3), the enumeration never terminates. The only way to a finite theory is to forbid every add-on that needs external specification — **we do not "select the best", we "take the only-possible"**. This is the forcing-vs-fitting distinction the hostile-reading question above is the field form of: a "yes" answer means selection survived, a "no" answer means the object was forced.
+The criterion for dropping a register is thus relative to the task. A lossless description for one question may fail for a later question.
 
-**M1+ — canonization is the only admissible addition.** The constructive companion that halts the description recursion. Let `S` be the set of all representations of one and the same distinguishable object. Then (1) any mandatory in-class distinction not reducible to choosing `Can(S) := min_{<=}(S)` is a banned external catalogue (by M1); (2) to stop the infinite recursion (EX 0.4.3) one *must* fix a canonical representative. Proof: not fixing a canon forces you to store the *choice* of a specific spelling; that choice does not affect meaning but costs memory and demands an index — and the choice-index is itself an exogenous parameter. Taking the minimal element automatically removes the index. So M1+ is the second half of the foundational law: M1 forbids the catalogue, M1+ removes the last surviving one (the representative-choice index). The ordering `<=` (length-first, then lexicographic) is itself format, not content.
+**M1+ and canonical forms.** For a nonempty class of finite strings over a finite ordered alphabet, length followed by lexicographic order gives a least element. To compute it, supply a decision procedure or an effective normal form. A proof using only the quotient may avoid choosing representatives entirely.
 
 ### The science/numerology boundary is instrumental, not aesthetic
 
-`phi` as a *forced* constant is numerology by no measure: extreme irrationality by Hurwitz (a theorem), the quantum dimension of Fibonacci anyons, the last KAM torus, Shechtman quasicrystals (Nobel), the `E8`-spectrum mass ratio measured in CoNb2O6 (Coldea 2010, an experiment). That is not a "pretty number" — it is measurable physical fact plus proved mathematics. Numerology does not begin with `phi`; it begins with the *manner of use*.
+The positive root calculation in §00.3 is exact. Using the same number in an unrelated observable still needs an independent argument.
 
-- **Numerology:** a `phi`-combination back-fitted from a rich stock of small integers with no look-elsewhere accounting. (Calibration case: `710 = 2·355`, `113` read as *free integers* fit to `2·(355/113)`, a known approximation of `pi`, is numerology. The discriminant is **grammar-priority** (§05.8.R): the claim `D0-EW-WINDOW-FORCING-001` (§07.23) instead reads both numbers as *closed named-invariant expressions* — `710 = 2·D_Σ·(2|V|+D_Σ)`, `113 = (|ABCD|+1)·d₁₃+|V₁₃|`, zero free numbers — plus continued-fraction minimality of the `2π` near-return. That is forcing *iff* the invariant grammar was fixed independently of the `2π` target; a reader who rejects grammar-priority reads it as this failure example. The two readings are distinguished only by whether the grammar is prior, never by the closeness of the fit.)
-- **Science:** a forced constant with a frozen protocol, OR a number that entered the data *after* the grammar was frozen, with honest E-accounting.
+- **Example.** `710/113 = 2·355/113` approximates `2π`. The decompositions `710 = 2·D_Σ·(2|V|+D_Σ)` and `113 = (|ABCD|+1)·d₁₃+|V₁₃|` only help if the grammar and selection criterion were fixed before comparison. See `D0-EW-WINDOW-FORCING-001` and Book 05 §05.8.R.
+- **Test.** Record alternatives, fitted quantities and independent measurements. Count shared inputs only once.
 
-**E-accounting (mandatory for every `HYP`, forcing: transfer D0_PHILOSOPHY §4).** Declare the grammar of admissible expressions *before* looking at the data; then compute
+**Expected accidental matches.** With a predeclared grammar and approximately constant local density of candidates, a first estimate is
 
 ```math
-E[\text{accidental}] = (\text{local density})\times 2\,|\text{miss}|
+E[\text{accidental}] \simeq (\text{local density})\times 2\,|\text{miss}|.
 ```
 
-— the expected number of chance hits no worse than the one found. In isolation `E ~ 1` is noise. Strength comes *only* from family-coherence plus out-of-sample (numbers that were never targets, measured by independent processes). This is how the CKM quadruple became strong: `gamma, beta, alpha, J` are independent consequences of four constants — a coherent family, not four separate fits. The CKM-quadruple coherence is held by an existing finite certificate carrying its own external-convention firewall passport. The general E-accounting *procedure* itself has no cert owner.
+State the null model and account for searches over multiple families. Correlated CKM quantities, for example, need a joint test. The estimate alone gives no significance level.
 
-**Self-guillotine — the machine must kill its own finds.** Two worked rejections from this corpus, kept as the firewall's calibration:
+Two rejected arguments illustrate the procedure.
 
-- `sin^2 theta_12 = 9/40` — **rejected**: `40` lives only on the degree scale, i.e. a Babylonian catalogue; failing clause 3 of DEF 0.3.1 it is an exogenous label, banned by M1.
-- `|lambda_3|/|lambda_2| ~ 2/phi` — **discarded**: `0.15%` miss with large `E`; E-accounting kills it as noise.
+- `sin² θ₁₂ = 9/40` lacked an independently justified denominator in the proposed construction.
+- `|λ₃|/|λ₂| ≈ 2/φ` had a reported 0.15% discrepancy in a dense family of alternatives.
 
-M1 thus acts as an automatic numerology filter, and the operational rule is absolute: **a cert that cannot return `FAIL` is not a cert**.
+A useful certificate includes a test that can fail on a relevant input.
 
 ### Rejected forcing-links — the external-theorem audit (kept as calibration)
 
-A systematic search for classical *forcing-owner* theorems (uniqueness/classification) that
-could own D0 links (the "Frobenius-class" audit) produced genuine owners — Jones index for
-`phi` (§01.21.3), Mordell for `E_8` (§02.18), Connes/Tomita–Takesaki for geometry/time — but
-also a list of links the audit **refused**, because a number-coincidence or a structural
-resemblance is not forcing. They are recorded here so the same coincidences are not re-proposed:
+The external results cited in the books have narrower conclusions than some proposed
+applications. A failed identification can often be seen before running a numerical check.
 
-- **Leech lattice `Λ₂₄` ↔ readout kernel `K=30`** — *rejected as forcing.* `Λ₂₄` has rank 24;
-  the scene kernel `K(9,11,13)` has nullity 30. `24 ≠ 30`, and D0 carries no 24-dimensional
-  object, so the link is a *theme* (both are even-unimodular-lattice topics), not a forcing.
-  (Distinct from the legitimate `E_8 → Λ₂₄` lattice tower of BOOK_02 §02.18, which is a *cited
-  external construction* (Wilson 2009; Conway–Sloane), not a `K=30` identification.)
-- **`Spin(8)` triality ⇒ exactly 3 fermion generations** — *rejected (HYP).* The "3" of triality
-  is the number of 8-dimensional representations of `D₄` (`V, Δ_+, Δ_−`) permuted by
-  `Out(Spin(8)) ≅ S₃` — **not** the number of fermion families. It is a content-coincidence of
-  the integer 3; triality is a valid member of the *dimension-8* network (§02.18.3) for the
-  number **8**, never for the number 3.
-- **`C_max = 3/8` from Weinberg / Weinberg–Witten** — *rejected as the owner of the value.* The
-  soft-graviton and Weinberg–Witten theorems force spin-2 and general covariance, not the causal-
-  compactness threshold. `3/8 = rank/|Ω₈|` is forced by the D0 posing (`D0-COMPACTNESS-DEF-FORCING-001`),
-  not by the spin-2 theorems; the value `3/8` must not be attributed to Weinberg.
-- **Pisot substitution conjecture for `≥3` letters** — *open, not usable as a forcing.* Pure-
-  discrete-spectrum (the time-layer forcing) is a theorem only for the 2-letter / degree-2 case
-  (Hollander–Solomyak 2003), which covers `phi`. A `≥3`-letter Pisot forcing is an OPEN
-  conjecture; the time-layer forcing stays scoped to degree-2.
-- **Frobenius integrability theorem** — *structural scaffold, not an owner.* Involutivity ⇔
-  integrability (unique maximal leaf) supports the golden-foliation picture, but forces no
-  specific D0 object; it is a prop, not a forcing-owner, and is cited as such only.
+**Dimension.** The rank of the Leech lattice is 24. The kernel of the scene adjacency matrix has
+dimension 30. A construction involving the lattice
+in Book 02 §02.18 does not identify these spaces.
 
-The review-side rule that licenses this list is BOOK_05 §05.8.R: a critique may lower or refuse
-a link only by **failing forcing-uniqueness (a named second object)** or by **naming an open
-gap** — never by enumerating coincidences. Each refusal above names exactly why forcing fails.
+**Symmetry.** Triality permutes the three eight-dimensional
+representations `V, Δ₊, Δ₋`. Identifying them with three
+fermion families would require maps of representations and
+observables. A shared count does not give those maps.
 
-(Owner note: BOOK_01 owns `phi`-from-`(p+p^2=1)`, `delta0`, the `F_N` feedback operator and the role alphabet; BOOK_03 owns `Lambda_act`. BOOK_00 keeps M1/M1+ and the admissibility contract — the law and its firewall — and cites the downstream `phi`-facts rather than re-deriving them.)
+**Compactness.** The value `3/8` in `D0-COMPACTNESS-DEF-FORCING-001`
+uses the proposed ratio of rank to signed roles. It cannot
+be attributed to the Weinberg–Witten theorem. It takes a separate
+argument to transfer an internal ratio to a physical threshold.
+
+**Substitution systems.** Use the two-letter spectral result only in its stated class. An
+application to a larger alphabet must provide a theorem applicable to the actual substitution.
+
+**Integrability.** A theorem that associates leaves
+with an involutive distribution still requires
+a specified distribution satisfying the hypotheses. It does not prescribe the golden foliation.
+
+For each proposed transfer write down the two objects,
+the operation on each and the equality to check. A
+failure of the equality rules out that map. If no map
+is known, leave that particular application open.
+
+Book 05 §05.8.R explains how to report the missing hypothesis. Book 02 supplies examples
+of invariants that admit several representations with identical numerical readouts.
+
+Book 01 owns the detector weights, role alphabet and finite support. Book 03 defines the action section.
 ## 00.9a Gap-label firewall
 
 A spectral number is admissible only if it is owned by:
@@ -620,46 +620,46 @@ They label spectra of frozen operators.
 
 ## 00.10 Benchmark closure table
 
-The following table orients the reader.  It is not a proof table and must not be used as a selection principle.
+The entries below reproduce model outputs and proposed comparisons. The input column describes the proposed protocol. It does not certify independence, current observational agreement or full pipeline replay.
 
 | Object | D0 status | Readout/observable-transfer role | External comparison role | Used as input? |
 |---|---|---:|---|---|
 | electron full cycle | section dictionary | `Λ_act=38 m_e c^2` | SI unit section | yes, section only |
-| neutron lifetime | single-section prediction | `877.8706191589381 s` | bottle/beam lifetime | no |
+| neutron lifetime | proposed single-section transfer | `877.8706191589381 s` | bottle/beam lifetime | no |
 | `M_Z` | bare EW radial readout | `91180.882562 MeV` | pole/RG dressing | no |
 | `M_W` | bare EW ratio readout | `80359.420522 MeV` | pole/RG dressing | no |
 | `m_μ/m_e` | lepton generation readout | `206.769987111730` | PDG mass comparison | no |
 | scalar amplitude | survey comparison protocol | `2.0553825512209827×10^-9` | CLASS/CAMB likelihood | no |
 | Newton coupling | Planck-shadow bridge | `G_N^{D0}` | CODATA stress test | no |
-| Born probabilities | internal theorem | finite trace ratio | QM/QFT shadow | no |
+| Born probabilities | calibrated quadratic response | finite trace ratio | QM/QFT comparison | no |
 
 ## 00.11 Spectrum before transfer
 
-External observables are usually not the bare static coefficient.  They are the coefficient after a finite spectral transfer:
+A static coefficient alone rarely supplies a prediction. Even for a fixed finite operator, the trace over all modes and the trace over a selected band answer different questions.
 
-```math
-\boxed{
-\text{closed static coefficient}\rightarrow\text{finite spectrum}\rightarrow S_{DE}\text{/heat-trace window}\rightarrow\text{typed transfer}\rightarrow\text{observable comparison protocol}.
-}
-```
+For example, a zero eigenvalue contributes one to the heat trace and nothing to the weighted energy numerator. Removing this mode changes the normalized mean. If the detector sees only positive modes, justify that selection before comparing means.
 
-The allowed order is:
+| Step | What to fix |
+|---|---|
+| Coefficient | Give its definition, units and assumptions. |
+| Spectrum | Name the operator, support, multiplicities and zero modes. |
+| Window | Derive the weights from the proposed $S_{DE}$, heat trace, memory response or finite return. |
+| Transfer | Give the map to the observed quantity, including its calibration. |
+| Test | Reserve independent data and specify the negative controls. |
 
-1. identify the already closed static coefficient;
-2. identify the finite operator and active spectrum;
-3. derive the transfer window from `S_DE`, heat trace, memory pressure, or the sector's finite return spectrum;
-4. declare the typed transfer operator;
-5. test holdouts and negative controls;
-6. integrate the theorem only after the above survives.
+A successful comparison tests the composition under those inputs.
+It cannot identify which intermediate choice was necessary.
+If a coefficient was chosen from the same data,
+report it as a fit.
 
-The BAO/S_DE closure is the canonical example of the method.  It does not license arbitrary future fitting.
+For the BAO/S_DE example see [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md). Separate the finite window from the survey likelihood.
 
 ## 00.12 Bridge austerity
 
 All external bridges are typed.  The following are downstream applications of finite readout, not new foundations:
 
 - Standard Model and QFT: dressing and operator-comparison languages after finite support and response are fixed.
-- General relativity: covariance and heat-trace forgetting shadow of finite line exchange.
+- General relativity requires a faithful physical realization, joint equations and both directions of the refinement limit.
 - F-theory/carrier geometry: tested carrier application, not the source of D0.
 - Cosmology: survey readout of archive pressure and finite-window transfer.
 - Collider physics: transition probability, area section, luminosity/PDF/cuts/detector pipeline.
@@ -683,30 +683,30 @@ A proof object owns the theorem.  A certificate evaluates a finite invariant or 
 
 ### CORE and BRIDGE: the admissibility split is forced, not a style choice
 
-The constructive hierarchy is enforced by a two-layer typing of every promoted claim.  This split is not editorial taste; it is the only way M1 (no exogenous catalog) survives contact with SI/PDG observables, and D0 fixes its two layers by definition.
+Apply the distinction in §00.1 to the assumptions and to the conclusion separately.
 
 **CORE.**  A CORE statement is derivable *only* from the axioms and constructions of the corpus inside the internal algebra — typically `\mathbb Q(\varphi)` (the field BOOK_01 forces from `p+p^2=1`; see BOOK_01 §01.6) and the finite combinatorial objects of the scene `K(9,11,13)` — with no appeal to external numerical constants and no hand-chosen SI scale.  A CORE statement must be:
 
 1. **finite/constructive** — it is an explicit construction, not an existence claim resting on choice or a continuum limit;
 2. **representation-invariant** — invariant under any computable bijective re-encoding `f` of codes that preserves meaning-equivalence and the distinguishability bit `\Delta`; changing alphabet/encoding moves only the carrier, never the `{0,1}` content;
-3. **internally self-consistent under the `\varepsilon^2` gluing threshold** — *if two independent derivations of the same quantity disagree by more than `\varepsilon^2`, they are not the same statement*.  `\varepsilon^2` is the inter-derivation agreement scale, not a fit tolerance: it is what makes "two routes to the same invariant" a checkable identity rather than a coincidence.
+3. **checked at the claimed precision**. For exact agreement prove equality. For an error budget such as `ε²` state the norm, normalization and justification for that budget.
 
-The forcing behind the CORE definition is M1+ canonicalization (GOLDEN THE 0.5.4): any obligatory distinction inside a meaning-equivalence class `S` that does not reduce to selecting the canonical representative `\mathrm{Can}(S)` is a forbidden external catalog.  Refusing to fix a canon forces the corpus to store the *choice* of one particular record — an exogenous index with no effect on meaning — which M1 prohibits.  Hence the canonical (minimal-code) representative is taken automatically, and only algorithmic minimization, never "intuitive simplicity," is admissible.
+When using canonical forms, also verify that recoding commutes with the operations in the claim. A least string alone does not supply this property.
 
 **BRIDGE.**  A BRIDGE statement is the *packaging* of a CORE invariant into a standard observable (SI units, PDG parameters, cosmological `\Omega`, spectra, `H(z)`, and so on).  A BRIDGE statement is admissible only if it carries both:
 
 1. **an explicit translation/calibration protocol** — what is fixed as the scale, which data are used only to set the convention, and which data remain a genuine test rather than an input;
 2. **an independent falsification criterion** — a stated observation that refutes *this specific* BRIDGE variant, written so the translation cannot be silently re-tuned after the fact.
 
-A BRIDGE object is an external-comparison object *unless a separate D0 theorem proves more*.  It may use the standard field content, beta functions and scheme conventions of the Standard Model; it may not introduce a hidden scale, a new field, a fitted threshold, or a post-hoc scheme switch.  Status: a claim that has only a CORE derivation but no discharged BRIDGE protocol is PROOF-TARGET at the bridge layer until both clauses above are supplied.
+A bridge without its calibration and falsification conditions remains open.
 
 ### Proof-assistant target
 
-The intended formalization target is compatible with proof-assistant logic.  In a Lean/Coq-style reading, a foundational D0 theorem is a type inhabited by an explicit construction; a core certificate is a finite computation over algebraic numbers, matrices, graphs or finite spectra; an empirical comparison protocol is an exported comparison layer.  D0 does not claim that the present monograph has already been fully formalized in Lean.  It claims the stronger architectural requirement that promoted core claims must be expressible without nonconstructive physical primitives — which is exactly clause (i)/(ii) of the CORE definition above made into a typing obligation.
+A Lean declaration determines the scope of its conclusion through its type. Inspect explicit and implicit hypotheses, including the fields of each structure. The books also contain arguments and proposals outside the formal library.
 
 ### The QFT/EFT bridge is one instance of the BRIDGE layer
 
-The relation to quantum field theory is handled by the same discipline.  D0 does not reject QFT or the Standard Model.  It assigns them a typed role: the EFT-matching functor below is a *BRIDGE object in the sense of DEF 19.0.2*, and inherits both of that layer's obligations.  A D0 core invariant gives a finite ultraviolet boundary object.  A QFT/EFT dressing functor transports that object to the infrared convention used by an experimental comparison.  The bridge is therefore written as
+For example, an effective field theory may carry a bare quantity to an experimental convention.
 
 ```math
 O_{\mathrm{D0}}^{\mathrm{bare}}
@@ -714,9 +714,9 @@ O_{\mathrm{D0}}^{\mathrm{bare}}
 O_{\mathrm{SM}}^{\mathsf S}(\mu),
 ```
 
-where `\mathsf S` is an explicitly declared renormalization scheme, `\mu` is the comparison scale, and `\Lambda_{\mathrm{act}}` is the single D0 action section (owned in BOOK_03).  The functor is a bridge/external-comparison object unless a separate D0 theorem proves more.  It may use the standard field content, beta functions and scheme conventions of the Standard Model; it may not introduce a hidden scale, a new field, a fitted threshold, or a post-hoc scheme switch.  The declared scheme `\mathsf S` discharges BRIDGE clause (1); a stated mismatch at the comparison scale `\mu` that would refute this matching discharges BRIDGE clause (2).
+Specify the scheme `𝕊`, comparison scale `μ` and action section `Λ_act`. Establish the match for the chosen sector. Record the discrepancy that would refute the comparison.
 
-This is the publication rule: D0 may use established QFT as a Wilsonian infrared evolution engine, but every use must say what is core, what is bridge, what is scheme-dependent, and what would falsify the comparison protocol.
+Reuse the [vocabulary](../02_REGISTRY/VOCABULARY.md) when translating to another sector.
 ## 00.14 Rosetta stone for standard physics language
 
 D0 uses finite-registration terminology because its primitive object is a finite detector record rather than a continuum Lagrangian.  For external communication these terms must always be translated into standard mathematical and physical language before a result is presented as a bridge claim.
@@ -731,41 +731,41 @@ D0 uses finite-registration terminology because its primitive object is a finite
 | archive pressure | boundary/complement response entering a finite window or survey transfer | not a primitive dark fluid unless a separate operator is declared |
 | dressing functor | EFT/RG/scheme-dependent comparison map from a bare D0 object to an external observable | cannot introduce new fields, scales or fitted exponents |
 | comparison protocol | typed comparison with an external table, covariance, experiment or survey | not identical to a core theorem |
-| forcing / "(forced)" | proof by contradiction (reductio ad absurdum) against the admissibility axiom M1 (BOOK_00 §00.8) | **not** Cohen/set-theoretic forcing; the technique is standard reductio, only M1 is D0-specific |
-| M1 | admissibility axiom: no obligatory external catalogue / no hidden exogenous parameter | kin to MDL/Kolmogorov but stronger (distinguishability-affecting); genuinely D0-specific, keep the name |
-| status word `MECH-LIMIT` | a result whose mechanism is established but a limit/external-mechanism step remains (conditional result) | **not** the Law of Excluded Middle; and **not** `LEM`=Lemma in the `DEF/LEM/THE` taxonomy (which is standard) |
-| status word `THE` / `[THE n.n]` | Theorem (proved by reductio against M1) | reads like the article "the"; gloss on first use |
+| forcing | contradiction with M1 within a stated class | check that the class is justified |
+| M1 | independence from an obligatory catalogue | give the records and test |
+| `MECH-LIMIT` | established mechanism with a remaining limit | name the missing estimate |
+| `THE` | theorem | inspect its hypotheses |
 
-This table is not an analogy layer.  It is a bridge discipline.  A manuscript or book section may use D0 terms internally, but every external-facing claim must include its standard-language translation, bridge status and falsification hook.  The full term map (including the proof/status vocabulary and the collision warnings) is `02_REGISTRY/VOCABULARY.md`.
+For comparison with another theory, specify the carrier, observable and units on both sides.
 
 ## 00.23 Theory-improvement rule: no decorative layer
 
-A pure change of status vocabulary is not theory improvement.  A claim improves
-only when a proof owner, no-go, executable certificate or external passport
-removes a concrete ambiguity.
+An improvement resolves a concrete ambiguity. For a finite selector, identify its candidate set and explain how a tie is excluded. In Book 04, uniqueness of a CKM matrix at a fixed origin leaves the origin to be selected. In Book 07, a spin-2 quotient leaves the nonlinear dynamics to be derived.
 
-BOOK_04 carries named finite selectors for the charged-lepton electron terminal, the electroweak depth, the proton measurement outcome (D0: readout), the neutron traced-out sibling (D0: archive sibling) and the beta-unlock depth.  Such selectors named as abstract labels are not enough: each
-must discharge a concrete ambiguity through its proof owner or certificate.
+**Which part of a payment can be checked?** Compare two represented states in the same experiment with the same tests. Three questions require different evidence.
 
-CKM basis origin: the finite basis-origin selectors establish that the candidate
-origin matrix is unique and that no free matrix survives at a fixed basis origin,
-so the up/down bases are selected rather than fitted.
+| Question | What suffices | What remains free |
+|---|---|---|
+| Did the state change? | A finite continuation and test with different answers. Under `ActionProtocol` this is equivalent to [positive cost](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidExistence.lean#L16-L32) between the represented states. | The amount above the unit floor. |
+| Where do two bills differ? | With one tariff and readable ordered endpoints, a changed bill implies a changed endpoint at [one of the two positions](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L44-L60). | An unknown tariff. |
+| Did a continuation disappear? | An executable word with a [finite stopping point](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L29-L41) loses at least one continuation after its first execution. | Positive cost alone allows all commands to remain executable. |
 
-Finite spin-2 derivation: the finite weak-field quotient yields a transverse-traceless
-representative and a closed conserved-stress spin-2 coupling, which replace the
-forbidden shortcut "Poisson-like response therefore GR".
+**A total does not determine the first payment.** Keep three distinct represented states $x,y,z$ and the same archive of $x\to y\to z$. One symmetric tariff charges 2 then 1. Another charges 1 then 2. Both respect the unit floor and give the same total 3. A decoder using only the archive and this total must give the same answer in both cases and hence fails for one. See [no_tariff_free_decoder](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L61-L82).
+
+A way to measure an integer balance $B$ is to ask whether at least $k$ common units remain. Success at $k=B$ and failure at $k=B+1$ fix the threshold.
+For a comparison of two runs this requires the same unit, an actual stock and access to the two tests at each relevant time. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0619-integrated-causal-information-invariants) explains why the extra tests matter.
 
 ## 00.15 Assertion discipline
 
-The monograph uses a two-layer assertion policy. A theorem may be internally closed when its finite proof cell is complete. An external comparison claim is stronger: it also requires the appropriate certificate, bridge declaration, data manifest and falsification hook.
+Cite a result at the strongest scope for which the evidence supplies all the hypotheses. A measurement adds calibration, data provenance and an independent test.
 
-This prevents the common failure mode in which a strong internal invariant is advertised as a fully reproduced external measurement. The canonical chain is:
+**Example.** Quarter-turn invariance of $a x^2 + bxy + c y^2$ gives $a=c$ and $b=0$ by coefficient comparison.
+Unit calibration fixes the remaining scalar. Probabilities then require normalization by a positive total.
 
-```text
-support -> admissible operator -> positive response or finite trace -> quotient/window -> certificate/owner -> typed bridge -> falsification hook
-```
-
-**Born quadratic-response closure.** The raw Born response is not a supplied positive list but a forced closure. A finite phase-quadrature atom admits the general quadratic response `a x^2+bxy+c y^2`; internal quarter-turn phase blindness forces `a=c` and `b=0`, hence the response is a scalar multiple of `x^2+y^2`, and unit calibration gives the finite `D†D` response. Only after this step does finite normalization produce probabilities.
+**Application to the price of a history.** A change of represented state can be detected by some allowed test.
+There is no guarantee that the test is already in the retained record, that performing it preserves interference,
+or that the work is proportional to the number of bits read.
+For the effect of adding one bit see [Book 03 §03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176).
 
 ## 00.17 Self-substrate trace and informational mechanics
 
@@ -773,38 +773,18 @@ D0 assumes no external vacuum, no external observer and no background arena. Mot
 
 For a retained/traced split
 
-\[
+$$
 \mathcal H_N=\mathcal H_N^{ret}\oplus\mathcal H_N^{tr},
 \qquad
 P_N+Q_N=I,
-\]
+$$
 
-the trace intensity of a retained state \(\psi\) is
+the trace intensity of a retained state $\psi$ is
 
-\[
+$$
 \langle\psi,F_N\psi\rangle=\|Q_NU_NP_N\psi\|^2,
 \qquad
 F_N=(Q_NU_NP_N)^\dagger(Q_NU_NP_N).
-\]
+$$
 
-A finite event exists when internal circulation becomes addressable as such a trace. This entry principle supplies the ontological layer for CVFT and informational mechanics.
-## 00.v15 Active standard-language contract
-
-_This section is the active standard-language layer of BOOK_00 and its first-use glossary. Every D0 mnemonic and every compressed metaphor used in this book is a typed abbreviation of the standard object listed below; the only admissible reading direction is the compression rule standard object -> finite D0 operator -> theorem/sector law -> bridge/passport boundary, never slogan-first. The corpus-wide crosswalk is the standard-language Rosetta, `02_REGISTRY/VOCABULARY.md`._
-
-_Standard-language reading of the terms this book uses:_
-
-| D0 term | Standard object (standard-language reading) |
-|---|---|
-| ladder (spectral GR ladder, addressed runtime ladder) | φ-graded discrete filtration: an indexed family of finite levels/scales of one finite operator family; the word names the index family, never an extra dynamical object |
-| runtime | ordered finite evolution / finite record dynamics (composition of finite tick maps) |
-| tick | discrete evolution endomorphism (time-step operator) |
-| terminal (alphabet, roles A,B,C,D) | absorbing rank-reducing measurement channel; the four terminal roles form the finite instrument alphabet |
-| scene | finite incidence / clique complex K(9,11,13) |
-| D0 vacuum | condensed/profinite φ-quasicrystalline tiling hull |
-| archive | traced-out complement / environment sector (partial-trace quotient) |
-| archive pressure | effective boundary response of the traced-out sector entering a finite window or survey transfer |
-| bridge (QFT/EFT bridge, bridge austerity) | typed transfer / calibration map from an internal finite object to an external model object |
-| passport | external comparison protocol |
-
-_CORE / FORMALISM / BRIDGE are status-layer labels of the admissibility split of this glossary's contract, not physical claims; a heading that uses a table term inherits the standard-language reading above._
+This identity quantifies leakage into the complement. A recorded event needs a readable trace, and a later test may require additional memory. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) develops the finite representation. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) considers what survives repeated steps.
