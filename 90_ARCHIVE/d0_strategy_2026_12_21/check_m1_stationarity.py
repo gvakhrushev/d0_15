@@ -1519,7 +1519,97 @@ def paired_inputs():
               *(round(float(v),12) for v in (mass,np.trace(q)/4,p**9)),flush=True)
     paired_source()
 
-    def classical_questions(shift,undo,correct):
+    # Three inputs at a single port. No opening or stored copy of
+    # the tested pair. Retain both the raw mark and the actual report.
+    def parent_return():
+        v = pair[:,0]
+        u = p**3
+        bound = (math.sqrt(2)-1)**2*u/2
+        assert np.max(abs(v-[p,math.sqrt(u),math.sqrt(u),p*p]))<1.e-12
+        P = np.kron(np.outer(v,v),np.eye(2))
+        # Error on the two joint basis tests and on the inverse of
+        # the old birth. No promise on the two other input columns.
+        def errors(U,out):
+            assert np.linalg.norm(U.conj().T@U-np.eye(4))<1.e-12
+            a,b = 2+out[0],4+out[1]
+            r = U@v
+            split = P@r
+            early = (np.abs(U[[a,b],[1,2]])**2)
+            f = (np.eye(8)-P)@r
+            e = float(np.vdot(f,f).real)
+            fail = (1.-early).sum()
+            if out[0]!=out[1]:
+                assert abs(split[a])**2+abs(split[b])**2<=u+1.e-12
+                assert math.sqrt(2*u)<=np.linalg.norm(r[[a,b]])+math.sqrt(max(0,fail))+1.e-10
+                assert fail+e>=bound-1.e-12
+            return fail,e
+        for tags in product(bit,repeat=4):
+            A = np.eye(8)[:,2*np.arange(4)+tags]
+            fail,e = errors(A,tags[1:3])
+            q = sum(v[i]**2*tags[i] for i in range(4))
+            assert fail==0 and abs(e-2*q*(1-q))<1.e-12
+            # Undoing the record or leaving the target in the
+            # unmarked, symmetric state gives the same parent back.
+            for target in (np.ones(2)/math.sqrt(2),np.array([1.,0.])):
+                M = np.kron(np.eye(4),target[:,None])
+                C = np.eye(8)[:,[2*i+(k^tags[i]) for i,k in product(range(4),bit)]]
+                assert np.array_equal(C@C@M,M)
+                if target[1]:
+                    assert np.array_equal(C@M,M)
+                    assert abs(errors(C@M,tags[1:3])[0]-1)<1.e-12
+                else:
+                    assert np.array_equal(C@M,A)
+        # Reset the old parent on all inputs while reporting
+        # opposite names perfectly. Only the raw return catches it.
+        restore = np.kron(v[:,None],np.eye(4))
+        assert np.linalg.norm(np.kron(np.eye(4)-np.outer(v,v),np.eye(4))@restore)<1.e-12
+        assert np.max(abs((restore.T@restore)-np.eye(4)))<1.e-12
+        assert abs(abs(restore[5,1])**2-u)<1.e-12
+        # With a label naming the type of preparation, the three
+        # inputs become orthogonal and every test can pass.
+        inp = np.column_stack((np.kron([1,0],np.eye(4)[:,1:3].T).T,
+                               np.kron([0,1],v)))
+        out = np.column_stack((np.eye(8)[:,[2,5]],np.kron(v,[1.,0.])))
+        out = np.vstack((out[:,:]*np.array([1,1,0]),out[:,:]*np.array([0,0,1])))
+        assert np.max(abs(out.T@out-np.eye(3)))<1.e-12
+        assert np.max(abs(out.T@out-inp.T@inp))<1.e-12
+        # All three inputs on one port have a different Gram matrix.
+        assert abs(v[1]-math.sqrt(u))+abs(v[2]-math.sqrt(u))<1.e-12
+        # Put slight coherent errors into all three returns.
+        A = np.eye(8)[:,[0,2,5,6]]
+        for r in (.02,.18,.47):
+            Z = np.array([[math.cos(r),-math.sin(r)],[math.sin(r),math.cos(r)]])
+            e0,e1 = errors(np.kron(np.kron(Z,Z),Z)@A,(0,1))
+            assert min(e0,e1)>1.e-6
+        print("One parent: basis and inverse test, universal floor, literal error, reset on one name",
+              *(round(float(x),12) for x in (bound,2*u*(1-u),1-u)),flush=True)
+    parent_return()
+
+    # Extend the literal word by a previously occupied scratch pair.
+    # Keep every filling: invalid scratch blocks never become valid.
+    # The single additional instruction reads the actual current b.
+    # Run it even on bad presentations, without consulting z.
+    def stored(shift,undo,correct):
+        image = {}
+        wrong = {}
+        for w in raw:
+            mid = correct[shift[w]]
+            assert undo[correct[mid]]==w
+            for start in range(4):
+                valid = start in (1,2)
+                t = mid if valid else w
+                r = 3-start if valid and t[2]==2 else start
+                end = undo[correct[t]] if r in (1,2) else t
+                assert end==w and (start in (1,2))==(r in (1,2))
+                assert (r>>1)+(r&1)==(start>>1)+(start&1)
+                image[w,start] = r
+                if valid:
+                    assert (r!=start)==(t[2]==2)
+                    wrong[w,start] = 3-start if t[3]==2 else start
+        assert all(image[w,image[w,k]]==k for w,k in image)
+        return image,wrong
+
+    def classical_questions(shift,undo,correct,mark):
         # Same word and cyclic command as phase_word. The moving
         # operator is independent of the held word. On invalid AA and BB the
         # old m passes unchanged. The preencoding b -> m is uncomputed.
@@ -1545,6 +1635,10 @@ def paired_inputs():
                         state = correct[k],i,j
                         assert state not in fixed
                     tags.append(state[0][2]-1)
+                    # A true occupied output pair, both starting
+                    # polarities. The inverse uses the NEW scratch value.
+                    target = (1+tags[-1],2-tags[-1])
+                    assert target==tuple(mark[src,k] for k in (1,2))
                     for _ in range(3):
                         i,j,k = state
                         state = j,k,correct[i]
@@ -1555,6 +1649,8 @@ def paired_inputs():
                     assert (old(src[2]-1) if a in (1,2) else src[2]-1)==m
                 assert tags[0]==tags[1]==tags[3]==m
                 err,fault = traced[tuple(tags)]
+                prob = sum(v*v*t for v,t in zip(pair[:,0],tags))
+                assert abs(2*prob*(1-prob)-2*p**3*(1-p**3)*int(tags[1]!=tags[2]))<1.e-12
                 missed = int(tags[1]!=tags[2])
                 assert abs(fault-2*p**3*(p**2+p**4)*missed)<1.e-12
                 assert int(sum(err)>1.e-12)==missed
@@ -1610,6 +1706,7 @@ def paired_inputs():
             prep[w] = word(choice[s,z,u],b,z,s)
         inverse = {w:a for a,w in prep.items()}
         assert len(inverse)==E and all(den[prep[w]]==den[w] for w in raw)
+        stamps = []
         broken,early_ok,two_ok,phys,erased = [],[],[],[],[]
         for theta in bit:
             actual = dict(zip(raw,raw))
@@ -1618,8 +1715,9 @@ def paired_inputs():
                 actual[w] = word(r,b^1^chart[s][r],z^s^theta,s)
             assert all(actual[actual[w]]==w and den[actual[w]]==den[w] and
                        inverse[actual[actual[prep[w]]]]==w for w in raw)
+            stamps.append(stored(prep,inverse,actual))
             erased.append(phase_word(prep,inverse,actual,theta))
-            assert classical_questions(prep,inverse,actual)==erased[-1]
+            assert classical_questions(prep,inverse,actual,stamps[-1][0])==erased[-1]
             K = sum(actual[w]==w for w in raw)
             # For the three-place cyclic step with gates id,id,actual,
             # a fixed list is exactly (w,w,w) with actual(w)=w.
@@ -1654,6 +1752,7 @@ def paired_inputs():
             broken.append(faults)
             early_ok.append(recovers(no_late))
             two_ok.append(recovers(with_late))
+        assert stamps[0][0]==stamps[1][0] and stamps[0][1]!=stamps[1][1]
         assert phys[0][0]==phys[1][0]
         a0,a1 = (4*sum(v) for v in chart)
         assert phys[1][1]-phys[0][1]==(2*l-4)*(a0-a1)
@@ -1791,6 +1890,7 @@ def paired_inputs():
           len(digits),[joint[i] for i in range(3)],flush=True)
     print("Same 60 births, 512 assignments, passive first mark, joint passes",
           [joint[i] for i in range(3)],flush=True)
+    print("Stored polarity: chart pairs, settings per word, common b-mark and rejected z-mark",sum(attained.values()),4*E,flush=True)
     print("Late old bit: exact minima (pairs, chart pairs), raw letters, full lists",
           sorted(attained.items()),E,N,flush=True)
     balanced = ((1,0,1,0),)*2
@@ -2331,6 +2431,97 @@ def nested_clock(c, markers):
     close(hi[1]-lo[1],132*j(1))
     print("Nested: first archive shift and same full price differences",
           *(round(float(x),13) for x in (33*(j(p+p**4)-j(1)),hi[0]-lo[0],hi[1]-lo[1])),flush=True)
+
+    def stamp(old,L):
+        # One extra fully open transmission. On this small clock a
+        # control BB on the last moving letter exchanges AB/BA on the
+        # first. Both bits of the same list travel through the true
+        # inverse. The larger literal b-control is tested in stored().
+        n,d = old["size"],old["g"].shape[0]
+        j = n-(6 if L==3 else 2)*d
+        assert old["P"].diagonal()[j-d:j].all()
+        I = sp.eye(d,format="csr")
+        N = 4**L
+        slots = N*N
+        assert (d-1)%slots==0
+        x = np.arange(d-1)
+        h,t = (x%slots)//(slots//4),(x//N)%4
+        G = old["gauge"][j-d:j,j-d:j]
+        def gate(k):
+            dest = x+np.where((t==k)&((h==1)|(h==2)),(3-2*h)*(slots//4),0)
+            assert np.array_equal(dest[dest],x)
+            assert np.count_nonzero(dest!=x)==len(x)//8
+            return I[np.r_[0,dest+1]]
+        C = gate(3)
+        neutral = (G.T@C@G).tocsr()
+        wrong = same_matrix(G.T@gate(2)@G)
+        assert err(neutral-I)>.9 and err(neutral@neutral-I)<1.e-13
+        def extend(M,B,col):
+            assert M[:j,col:].nnz==M[j:,:col].nnz==0
+            return sp.block_diag((M[:j,:col],B,M[j:,col:]),format="csr")
+        R = old["R"]
+        step = dict(old,size=n+d,ticks=old["ticks"]+1,
+                    S=extend(old["S"],C,j-d),bare=extend(old["bare"],neutral,j-d),
+                    R=sp.vstack((R[:j],sp.csr_matrix((d,d)),R[j:]),format="csr"),
+                    P=extend(old["P"],I,j),gauge=extend(old["gauge"],G,j))
+        if old['rate'] is not None:
+            step['rate'] = np.r_[old['rate'][:j],np.ones(d),old['rate'][j:]]
+        # Direct traversal. A canceled record would give I.
+        F = step["S"].tocsr()
+        prefix = j-d-(6 if L==3 else 2)*d
+        U = I
+        for r in range(prefix,n,d):
+            U = F[r+d:r+2*d,r:r+d]@U
+        assert err(U-neutral)<1.e-13
+        # The actual incoming coherent column is fixed. No record
+        # is asserted on a symmetric, unprepared target.
+        letter = np.array([s,p])
+        born = np.array([1.])
+        for _ in range(4*L):
+            born = np.kron(born,letter)
+        roots = sp.block_diag((sp.eye(1),sp.kron(sp.eye(len(x)//slots),born[:,None])),format="csr")
+        assert err(U@roots-roots)<1.e-13
+        assert err(step["g"]@roots-roots)<1.e-13
+        assert err(F.T@F-sp.eye(F.shape[1]))<1.e-12
+        full = sp.hstack((F,step["R"]@step["g"]),format="csr")
+        assert err(full@full.T-sp.eye(n+d))<1.e-11
+        _,D,bill,_ = paid(old)
+        T,H,amount,common = paid(step)
+        J = sp.eye(n,format="csr")
+        W = sp.vstack((J[:j-d],sp.csr_matrix((d,n)),J[j-d:]),format="csr")
+        assert err(H-W@D@W.T)<1.e-13
+        close(bill,amount)
+        return step,common,wrong,amount,roots,T,H
+
+    def issued_clock(turn,cmd,L):
+        old = (v.complete_birth([one,one,cmd],turn,mode="locked") if L==3 else
+               v.complete_birth([one,cmd],turn,mode="released"))
+        step,key,bad,bill,_,T,D = stamp(old,L)
+        ordered_receipts(step,p,turn)
+        if L==3:
+            return (key,),(bad,),[bill],(step["size"],)
+        # The next release has its own persistent mark. The earlier
+        # issued one is carried on the actual old roots, not reset.
+        new = v.complete_birth([one,one],0,step,(11,[one,swap],1),"released")
+        final,k2,_,price,roots,U,H = stamp(new,L)
+        n,N = step["size"],final["size"]
+        g = step["g"]
+        d,m = g.shape[0],roots.shape[0]
+        assert err(U[n:n+d,n-d:n]-g)==0
+        W = sp.eye(N,n,format="csr")
+        J = sp.block_diag((sp.eye(N-m,n-d,format="csr"),roots@g),format="csr")
+        assert err(U@J-W@T)+err(U.T@W-J@T.T)<1.e-11
+        assert err(H@J-J@D)+err(H.T@J-J@D.T)<1.e-11
+        assert err(H.T@(H@J)-J@(D.T@D))<1.e-11
+        return (key,k2),(bad,),[bill,price],(n,N)
+
+    for L in (3,2):
+        x,y = issued_clock(0,one,L),issued_clock(1,swap,L)
+        assert x[0]==y[0] and x[1]!=y[1] and x[3]==y[3]
+        diff = np.subtract(y[2],x[2])
+        close(diff,132*j(1) if L==3 else 0.)
+        print("Persistent report: l, sizes with one stamp per release, price differences",
+              L,*x[3],*(round(float(r),13) for r in diff),flush=True)
 
     def longer(turn,cmd,long):
         old = (v.complete_birth([one,one,cmd],turn,mode='locked') if long else
@@ -3172,6 +3363,98 @@ def hidden_bill(v, V, P, U, depth, mu, active, parent, turn):
             assert min(cap)<-1.e-4 and max(cap)>1.e-4 and sum(cap)>1.e-4
         return np.prod(zt/at)
 
+    def paid_ports(tariff, fix, swap):
+        """Use a third retained pair for the invalid marker of (108).
+        At a hidden port test BOTH tariffs on noncommuting comparisons.
+        The extra probe is charged only in the comparison, never inserted
+        into the price of the unmodified clock.
+        """
+        b = np.arange(64)
+        guard = np.isin(b%4, [1,2])
+        g = tariff*guard
+        assert not np.any(g[(b%4)==0]) and set(g)=={-1,0,1}
+        live = np.array([21,42])
+        assert np.array_equal(g[live],tariff[live]) and set(g[live])=={0,1}
+        f = np.zeros(len(depth),dtype=int)
+        for t in work:
+            pos = first[t]+1+np.arange(64**2)
+            f[pos] = g[np.arange(64**2)%64]*(~active[pos])
+        D = p**f
+        assert np.max(abs(np.bincount(depth,weights=mu*D**2)-1))<1.e-11
+        paid = diag(D[:n])@T0@diag(1/D[:n])
+        u,w = U.nonzero()
+        fees = base[w]+f[u]-f[w]
+        assert np.min(fees)>=0
+        assert norm(paid@diag(D[:n])-diag(D[:n])@T0)<1.e-13
+        assert norm(P@(paid-T0)@P)<1.e-13 and norm(Q@(paid-T0)@P)>.1
+        diff = j(p**(4+2*g))-j(p**4)
+        delta = feedback(paid)-J0
+        assert abs(delta-33*(2*63*diff.sum()+2*(diff.sum()-diff[fix].sum())))<3.e-13
+
+        def block(M,i):
+            return M[first[i+1]:first[i+2],first[i]:first[i+1]]
+        def section(M,ids):
+            incoming = block(M,16)[ids,:]
+            outgoing = (block(M,18)@block(M,17))[:,ids]
+            # Compare the same matrix entries in the two runs.
+            return incoming[:,sorted(incoming.indices)].toarray(),outgoing[sorted(outgoing.nonzero()[0]),:].toarray()
+
+        # Entire passage from P to P, from full 16 through 17 and 18
+        # to full 19. Select four orthogonal inputs, using the actual
+        # signed incoming and outgoing gates on their old names.
+        assert active[first[16]:first[17]].all() and active[first[19]:first[20]].all()
+        cut = np.arange(first[17],first[18])
+        ids = np.array([0]+[np.flatnonzero((f[cut]==h)&(~active[cut]))[0] for h in (-1,0,1)])
+        d = D[cut[ids]]
+        a,c = section(T0,ids)
+        b,e = section(paid,ids)
+        assert np.max(abs(b-d[:,None]*a))<1.e-13
+        assert np.max(abs(c-e*d))<1.e-13
+        G = np.array([[math.sqrt(p),-p],[p,math.sqrt(p)]])
+        W = np.kron(G,G)
+        def at_port(k):
+            return d[:,None]*k/d
+        assert np.linalg.norm(at_port(W)-W)>.1
+        assert np.linalg.norm(at_port(W.T)-at_port(W).T)>.1
+        opaque = 0.
+        branches = 0
+        for i in (0,1):
+            for j0 in (0,1):
+                complete = np.zeros((4,4))
+                for r in (0,1):
+                    k = np.diag(np.arange(4)%2==r)@(W if i else W.T)
+                    # The second choice may depend on the actual first bit.
+                    for s0 in (0,1):
+                        l = np.diag(np.arange(4)//2==s0)@(W if j0^r else W.T)
+                        kr,lr = p**2*k,p**2*l
+                        assert max(np.linalg.norm(at_port(R),2) for R in (kr,lr))<=1+1.e-12
+                        old = c@lr@kr@a
+                        new = e@at_port(lr)@at_port(kr)@b
+                        assert np.linalg.norm(old-new)<1.e-14
+                        opaque = max(opaque,np.linalg.norm(old-e@lr@kr@b))
+                        full = old/p**10
+                        complete += full.T@full
+                        branches += 1
+                assert np.linalg.norm(complete-np.eye(4))<1.e-12
+        assert opaque>1.e-4 and branches==16
+        # #461, (24): the two A readers have independent trigger times.
+        # Compare counting at g with charging the pair when it is ready.
+        Z = p**(2*total[-1])
+        arms = np.array([.73,.47])[:,None]*np.array([.41,.37])
+        early = arms*p/(1-p)
+        collected = early.copy()
+        early[0,0] /= Z
+        def cross(o):
+            prob = o/(1+o)
+            odds = prob/(1-prob)
+            return odds[0,1]*odds[1,0]/(odds[0,0]*odds[1,1])
+        assert abs(cross(collected)-1)<1.e-13
+        assert abs(cross(early)/Z-1)<1.e-9
+        print("Paid probes on one clock",turn,int(swap),branches,
+              "raw fixed-port gap %.9g, determinant shift %.12g, origin ratios 1 vs %.12g" %
+              (opaque,delta,cross(early)),flush=True)
+
+
     closed_code(base,total[depth],True)
     for swap in (False, True):
         f = np.zeros(len(depth), dtype=int)
@@ -3223,6 +3506,7 @@ def hidden_bill(v, V, P, U, depth, mu, active, parent, turn):
         J = feedback(T)
         # Fixed lists are constant along the first two identity gates.
         fix = np.array([0,21,42,63]) if turn==0 else np.array([0,63])
+        paid_ports(tariff,fix,swap)
         d = j(p**(2*(2+tariff)))-j(p**4)
         predicted = 33*(2*63*d.sum()+2*(d.sum()-d[fix].sum()))
         assert abs(J-J0-predicted)<2.e-13

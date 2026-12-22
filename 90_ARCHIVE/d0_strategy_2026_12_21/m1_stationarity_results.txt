@@ -63,8 +63,10 @@ Flat 4 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.0312
 Flat 16 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
 Flat 64 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
 Flat 256 148 original signs, max 0.0 volume and mod4 shifts 8 2 coefficient 0.031250014901
+Paid probes on one clock 0 0 16 raw fixed-port gap 0.00861042191, determinant shift 0.000903638588445, origin ratios 1 vs 9.64487567843e-06
 Mirror payments 0 0 two A defect 0.150723304, delta J 0.00704350741729, FLRW gap 0.0186666708223
 Hidden toll 0 0 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07236780706, delta J 0.00178674294065
+Paid probes on one clock 0 1 16 raw fixed-port gap 0.00861042191, determinant shift 0.000903638588445, origin ratios 1 vs 9.64487567843e-06
 Mirror payments 0 1 two A defect 0.150723304, delta J 0.00704350741729, FLRW gap -0.0186666708223
 Hidden toll 0 1 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07236780706, delta J 0.00178674294065
 Only first delayed row affected 0 4 0.7639320225
@@ -82,8 +84,10 @@ First BB tariff 1 late bit at 6 vs 5 and 5 vs 5 0.1458980338 extra at g 0.061251
 Two calls 1 BA witnesses 2048 late BB 0.14589803375 one binary late report, fake column contraction rejected
 After the first transfer 1 3 uncalibrated names, all 4097 tails recovered, split B violates contraction, one delayed row
 Paid split 1 input, exit, rank 19 21 4032 one total, three prices, hidden shared intake
+Paid probes on one clock 1 0 16 raw fixed-port gap 0.00861042191, determinant shift 0.000897963065774, origin ratios 1 vs 9.64487567843e-06
 Mirror payments 1 0 two A defect 0.150723304, delta J 0.00704809901274, FLRW gap 0.0186666708223
 Hidden toll 1 0 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07240125196, delta J 0.00178106741798
+Paid probes on one clock 1 1 16 raw fixed-port gap 0.00861042191, determinant shift 0.000897963065774, origin ratios 1 vs 9.64487567843e-06
 Mirror payments 1 1 two A defect 0.150723304, delta J 0.00704809901274, FLRW gap -0.0186666708223
 Hidden toll 1 1 61465 all P returns through 13 mixed A 0.999994039, Q with X 0.381966011, code product 1.07240125196, delta J 0.00178106741798
 Only first delayed row affected 1 4 0.7639320225
@@ -132,6 +136,22 @@ Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 4
 B origin, chronological vs embedded old g 256 squared overlaps 0.0 0.013155617496
 Nested: old,continued,first stage,names,folded overlap^2,p,mixed with fee 1805 460315 9 257 0.14589803375 0.61803398875 0.809016994375
 Nested: first archive shift and same full price differences -7.4293612e-06 0.0001258850698 0.0001258850698
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 27 45339 0.1458980338 0.4350326245 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 0 27 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 13 27 2.6180339887 2.6180339887
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 27 45339 0.1458980338 0.4350326245 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 1 27 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 13 27 2.6180339887 2.6180339887
+Persistent report: l, sizes with one stamp per release, price differences 3 65562 0.0001258850698
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 15 1327 0.1458980338 0.4235369488 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 0 15 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 9 15 2.6180339887 2.6180339887
+full chronological projection and double-swap defect 460572 0.6180339887498948 0.6180339887498948
+Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 1 15 1327 0.1458980338 0.4235369488 0.4370160244
+First A vs old A: turn, ticks, shifted first/mixed, old odds identical 1 15 0.61803398875
+One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 1 9 15 2.6180339887 2.6180339887
+full chronological projection and double-swap defect 460572 0.6180339887498948 0.6180339887498948
+Persistent report: l, sizes with one stamp per release, price differences 2 2062 526109 0.0 0.0
 Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts 0 28 49436 0.1458980338 0.4350326245 0.4370160244
 First A vs old A: turn, ticks, shifted first/mixed, old odds identical 0 28 0.61803398875
 One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights 0 13 28 2.6180339887 2.6180339887
@@ -151,8 +171,10 @@ Whole packet: open l=2 including continuation, both changes zero 2319 460829
 Late old bit: all tables and orders, readable on one, two, two plus old parity 512 4 8 32
 Common A vs both reports: proved lower bound, absent A report 0.095491502813 0.38196601125
 Two prior readings: complementary mass, dephased error, joint lower bound 0.222912360003 0.498447189992 0.013155617496
+One parent: basis and inverse test, universal floor, literal error, reset on one name 0.020251430827 0.360679774998 0.7639320225
 Golden charges and the earliest A test with either old opening 13 [364, 0, 0]
 Same 60 births, 512 assignments, passive first mark, joint passes [364, 0, 0]
+Stored polarity: chart pairs, settings per word, common b-mark and rejected z-mark 256 4096
 Late old bit: exact minima (pairs, chart pairs), raw letters, full lists [(0, 182), (4, 56), (8, 16), (12, 2)] 1024 1073741824
 Phase on held and moving pairs: copied and independent, full return tag, erased in XOR 0.052622469986 0.012422480061 0 [12, 12]
 Old equality: four modes, opening chosen after issue, sum error, two-copy disagreement 0.2360679775 0.472198577482 0.249223594996
@@ -257,6 +279,8 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.delayed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.receipt_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.two_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.priced_instruments' does not depend on any axioms
+'D0.ConstraintPropagation.paid_adjoint_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.chronological_instrument' does not depend on any axioms
 'D0.ConstraintPropagation.stored_pair_forces_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.two_delay_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -319,6 +343,8 @@ Conditional implication only. GR_closed=false.
 'D0.ConstraintPropagation.prefix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.linear_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.ConstraintPropagation.quadratic_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.ConstraintPropagation.priced_class' depends on axioms: [propext, Quot.sound]
+'D0.ConstraintPropagation.same_gain_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.one_full_delivery' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.exposure_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.first_delay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -352,3 +378,7 @@ Conditional implication only. GR_closed=false.
 'D0.FirstExposure.opened_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.opening_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.FirstExposure.opening_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.parent_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.parent_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.output_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FirstExposure.output_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,4 @@
+import D0.Foundation.EmpiricalTheoryFactorization
 import Mathlib.Tactic
 
 /-! Algebraic and limit steps for independent predictions in
@@ -876,6 +877,26 @@ theorem retained_line_iff (r s : ℝ) (norm : r+s=2) :
   constructor <;> intro h <;> linarith
 
 /-- One fixed sequence of results of a possibly adaptive instrument.
+Each intervention, as well as each command, has a paid realization
+at either end of the comparison. No commutation with B is assumed.
+All factors can be blocks on a direct sum, also with an observer. -/
+theorem priced_instruments {R : Type*} [Monoid R]
+    (B M U K K₂ raw seen : ℕ → R)
+    (start : B 0 * raw 0 = seen 0)
+    (paid : ∀ t, B (t+1) * M t = U t * B t)
+    (same : ∀ t, B t * K t = K₂ t * B t)
+    (step : ∀ t, raw (t+1) = M t * (K t * raw t))
+    (read : ∀ t, seen (t+1) = U t * (K₂ t * seen t))
+    (n : ℕ) : B n * raw n = seen n := by
+  induction n with
+  | zero => exact start
+  | succ t ih =>
+    rw [step, read, ← mul_assoc, paid, mul_assoc, ← mul_assoc (B t),
+      same, mul_assoc, ih]
+
+#print axioms priced_instruments
+
+/-- One fixed sequence of results of a possibly adaptive instrument.
 M is paid; U transports the same origins in unit operational norm.
 B is the square root of the remaining Gram matrix on the current cut.
 All factors can be blocks on a direct sum, also with an observer. -/
@@ -886,12 +907,26 @@ theorem chronological_instrument {R : Type*} [Monoid R]
     (same : ∀ t, B t * K t = K t * B t)
     (step : ∀ t, raw (t+1) = M t * (K t * raw t))
     (read : ∀ t, seen (t+1) = U t * (K t * seen t))
-    (n : ℕ) : B n * raw n = seen n := by
-  induction n with
-  | zero => exact start
-  | succ t ih =>
-    rw [step, read, ← mul_assoc, paid, mul_assoc, ← mul_assoc (B t),
-      same, mul_assoc, ih]
+    (n : ℕ) : B n * raw n = seen n :=
+  priced_instruments B M U K K raw seen start paid same step read n
+
+/-- A return through the very same two ports that is physically
+adjoint in BOTH realizations pins their relative endpoint charges.
+The second equation follows from the reverse transition after
+complex conjugation. No such statement holds for a mere undoing on
+names, or if the return uses two different physical ports. -/
+theorem paid_adjoint_anchor {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
+    {a b : ℂ} (nz : a ≠ 0)
+    (outward : (x : ℂ) * b = (y : ℂ) * a)
+    (back : (y : ℂ) * b = (x : ℂ) * a) : x = y := by
+  have eq : (x : ℂ)^2 * a = (y : ℂ)^2 * a := by
+    rw [sq, sq, mul_assoc, mul_assoc, ← back, ← outward]
+    ring
+  have sqeq := mul_right_cancel₀ nz eq
+  have real : x^2 = y^2 := by exact_mod_cast sqeq
+  nlinarith
+
+#print axioms paid_adjoint_anchor
 
 /-- A true report of equality on ONE occupied binary register must
 place the two equal inputs in the same output sector. The two other
@@ -1246,4 +1281,77 @@ theorem wait_on_B {I J : Type*} [Fintype I] [Fintype J]
 #print axioms linear_symbol
 #print axioms quadratic_symbol
 
+open D0.Foundation.EmpiricalTheoryFactorization
+
+/-- All completed outputs of finite branches. Operators are listed in
+product order. A test may include a whole adaptive continuation and a
+resolved outcome. The Boolean selects the candidate implementation,
+not a catalogue value. -/
+def paidWords {R C T : Type} [Monoid R] (P : R)
+    (word : Bool → C → T → List R) : EmpiricalTheory where
+  State := Bool
+  Catalogue := C
+  Test := T
+  Outcome := R
+  observe u c t := P * (word u c t).prod * P
+
+/-- Every priced test uses the same two endpoints as the commands.
+An overlap at accessible ports pins D there. All allowed lengths of
+tests and future branches can occur in T, including the empty list. -/
+theorem priced_class {R C T : Type} [Monoid R] (P : R)
+    (word : Bool → C → T → List R)
+    (cover : ∀ c t, ∃ D, P * D = P ∧ D * P = P ∧
+      List.Forall₂ (fun x y => D * x = y * D) (word false c t) (word true c t)) :
+    empiricalClass (paidWords P word) false = empiricalClass (paidWords P word) true := by
+  apply evaluate_injective
+  funext c t
+  change P * (word false c t).prod * P = P * (word true c t).prod * P
+  obtain ⟨D, left, right, hw⟩ := cover c t
+  have move {u v : List R} (h : List.Forall₂ (fun x y => D*x=y*D) u v) :
+      D * u.prod = v.prod * D := by
+    induction h with
+    | nil => simp
+    | cons a _ ih => rw [List.prod_cons, List.prod_cons, ← mul_assoc, a,
+        mul_assoc, ih, ← mul_assoc]
+  calc
+    _ = P * (D * (word false c t).prod) * P := by rw [← mul_assoc P D, left]
+    _ = _ := by rw [move hw, mul_assoc P _ P, mul_assoc _ D P, right, mul_assoc]
+
+/-- Both field readings and the gain can be given to the estimator.
+The estimator must still make an error at least 7δ/75 on one of the
+two residuals on this retained line. No finite test budget is assumed. -/
+theorem same_gain_obstruction {R C T : Type} [Monoid R] (P : R)
+    (word : Bool → C → T → List R)
+    (cover : ∀ c t, ∃ D, P * D = P ∧ D * P = P ∧
+      List.Forall₂ (fun x y => D * x = y * D) (word false c t) (word true c t))
+    (J K : ℝ) (low : 0 < K) (high : K < J)
+    (estimate : EmpiricalState (paidWords P word) → ℝ → ℝ) :
+    let h := (J + K) / 2
+    let r := fun x y : ℝ => 1/3 - 3/2 * (x/h*(32/225) + y/h*(18/225))
+    let e := fun b => estimate (empiricalClass (paidWords P word) b) h
+    let gap := 7/75 * ((J-K)/(J+K))
+    0 < gap ∧ r h h = 0 ∧ r J K = -gap ∧ r K J = gap ∧
+      (gap ≤ |e false - r J K| ∨ gap ≤ |e true - r K J|) := by
+  have pos : 0 < J+K := by linarith
+  have ne := pos.ne'
+  have gap : 0 < (7:ℝ)/75*((J-K)/(J+K)) :=
+    mul_pos (by norm_num) (div_pos (by linarith) pos)
+  dsimp only
+  have h0 : 1/3-3/2*((J+K)/2/((J+K)/2)*(32/225)+(J+K)/2/((J+K)/2)*(18/225))=0 := by
+    field_simp
+    ring
+  have hm : 1/3-3/2*(J/((J+K)/2)*(32/225)+K/((J+K)/2)*(18/225))=
+      -(7/75*((J-K)/(J+K))) := by field_simp; ring
+  have hp : 1/3-3/2*(K/((J+K)/2)*(32/225)+J/((J+K)/2)*(18/225))=
+      7/75*((J-K)/(J+K)) := by field_simp; ring
+  refine ⟨gap,h0,hm,hp,?_⟩
+  rw [hm, hp, priced_class P word cover]
+  rcases le_total 0 (estimate (empiricalClass (paidWords P word) true) ((J+K)/2)) with a|a
+  · left
+    exact le_trans (by linarith) (le_abs_self _)
+  · right
+    exact le_trans (by linarith) (neg_le_abs _)
+
+#print axioms priced_class
+#print axioms same_gain_obstruction
 end D0.ConstraintPropagation
