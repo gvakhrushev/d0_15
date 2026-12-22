@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Real.GoldenRatio
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.ObservableCompletionCanonicity
-/-! Results on the second line, §§60–82, §§85–86 and §§88–92. This file uses the existing verification
+/-! Results on the second line, §§60–82, §§85–86 and §§88–93. This file uses the existing verification
 and action interfaces. An admissible abstract charge is not a physical admission
 of that charge in Book III. No choice of detectors or dynamics is added to D0.
 -/
@@ -1228,5 +1228,63 @@ theorem retained_bit_error {a p r u v b c d e f err : ℝ}
 
 #print axioms no_cross_when_silent
 #print axioms retained_bit_error
+
+/-- On an empty pair at the reader, the work factor of (B T)* has
+second components a²-p² for G and zero for V. The first wire has
+squared second component p² or p. Only the old question is used. -/
+theorem empty_pair {p a : ℝ} (gold : p+p^2 = 1) (root : a^2 = p) :
+    (a*a-p*p)^2 = p^6 ∧ (-a*p+p*a)^2 = 0 ∧
+    (p+p^2*p^2)*p^6 = 2*p^8 := by
+  have h : a*a-p*p = p^3 := by linear_combination root - p*gold
+  rw [h]
+  refine ⟨by ring, by ring, ?_⟩
+  linear_combination p^6*(p-1)^2*gold + p^6*(p-1)*gold
+
+/-- For equal-time orders, test the *same* old empty vector on
+the output side. The remaining work factor is either one or p^6. -/
+theorem empty_orders {p a : ℝ} (gold : p+p^2 = 1) (root : a^2 = p) :
+    (2*p*a*a + p^3*p)^2 - (2*p*a*a - p^3*p)^2 = 8*p^6 ∧
+    (-a*a+p*p)^2 = p^6 := by
+  constructor
+  · linear_combination 8*p^5*root
+  · rw [show -a*a+p*p = -(a*a-p*p) by ring, neg_sq]
+    exact (empty_pair gold root).1
+
+/-- A single missing suffix incurs its whole loss. This applies
+to a zero signal as well as to a strict resolution threshold. -/
+theorem one_blank_excludes_changes {ι : Type} [Fintype ι]
+    (changed : ι → Prop) [DecidablePred changed]
+    (loss : ι → ℝ) (bound : ℝ) (pos : 0 < bound)
+    (lower : ∀ i, bound ≤ loss i)
+    (gap : (∑ i, if changed i then loss i else 0) < bound) :
+    ∀ i, ¬ changed i := by
+  intro i hi
+  have nonneg (j : ι) (_ : j ∈ Finset.univ) :
+      0 ≤ if changed j then loss j else 0 := by
+    split
+    · exact pos.le.trans (lower j)
+    · exact le_rfl
+  have h := Finset.single_le_sum nonneg (Finset.mem_univ i)
+  rw [if_pos hi] at h
+  exact (not_lt_of_ge ((lower i).trans h)) gap
+
+#print axioms empty_pair
+#print axioms empty_orders
+#print axioms one_blank_excludes_changes
+
+/-- Only one entry of the response descent is used. The fresh
+selector is (a,p). Its perpendicular (-p,a) projects to zero.
+Each sector can have its own exact reader at the current tariff. -/
+theorem blank_response_descent {p a qp qm c : ℝ}
+    (hp : 0 < p) (root : a^2 = p)
+    (entry : a*qp*(-p) + p*qm*a = c*(a*(-p) + p*a)) : qm = qp := by
+  have ha : a ≠ 0 := by
+    intro z
+    rw [z] at root
+    nlinarith
+  have h : (a*p)*(qm-qp) = 0 := by linear_combination entry
+  exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (mul_ne_zero ha hp.ne'))
+
+#print axioms blank_response_descent
 
 end D0PaidReturn

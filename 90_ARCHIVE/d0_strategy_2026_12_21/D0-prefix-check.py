@@ -1,4 +1,4 @@
-"""Finite checks for §§29–92, including the old-port tests and auxiliary registers."""
+"""Finite checks for §§29–93, including the old-port tests and auxiliary registers."""
 from collections import Counter
 from itertools import product
 
@@ -3450,7 +3450,7 @@ def old_mean(add, mul, scale, zero, one, p, base, variant, B, X, I, tensor, comp
     assert old_bits == tensor(Z, Z)
     paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, R, compose, actual[0])
     old_disagreement(add, mul, scale, zero, one, powers, actual, compose(B, base), weight, score, names, nonneg)
-    two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, R, S, compose, actual[0])
+    two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, R, S, compose, actual[0], score)
 
 
 def paid_echo(add, mul, scale, zero, one, p, base, variant, B, L, D, compose, identity):
@@ -3550,7 +3550,7 @@ def old_disagreement(add, mul, scale, zero, one, powers, actual, bare, weight, s
                     assert mul(cross, cross) == mul(mul(tag, tag), floor)
 
 
-def two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, D, S, compose, identity):
+def two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, D, S, compose, identity, score):
     # §91. T, B occur exactly once on either route. K flips both bits.
     # Check both the four controlled stages and the expanded X/CX bill.
     K = compose(L, D)
@@ -3564,6 +3564,9 @@ def two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, D, S, co
     amps = [one, a, p, mul(p, a), p2]
     def inner(U, i, V, j, rows=BITS):
         return add(*(mul(U[r][i], V[r][j]) for r in rows))
+    def dot(row, col):
+        assert len(row) == len(col) == 4
+        return add(*(mul(i, j) for i, j in zip(row, col)))
     def build(word):
         turn = identity
         for U in word:
@@ -3637,9 +3640,6 @@ def two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, D, S, co
         x, y, w = (u, blank), (blank, v), (blank, u)
         g0 = ([mul(a, t) for t in u], [mul(p, t) for t in u])
         g1 = ([scale(-1, mul(p, t)) for t in u], [mul(a, t) for t in u])
-        def dot(row, col):
-            assert len(row) == len(col) == 4
-            return add(*(mul(i, j) for i, j in zip(row, col)))
         def unpack(state, frames=(U, V)):
             assert len(frames) == len(state) == 2
             return [[dot(col, arm) for col in zip(*frame)]
@@ -3672,6 +3672,56 @@ def two_orders(add, mul, scale, zero, one, powers, base, variant, B, L, D, S, co
             restored = unpack(state, (U, U))
             assert read_bit(restored)[bit] == ba and read_bit(restored)[1-bit] == blank
         assert unpack(x, (U, U)) == [ba, blank] and unpack(y, (V, V)) == [blank, bb]
+
+    # §93. Test the exact old effects on the empty vector supplied
+    # directly at the reader. Test a dephased mixture as a control.
+    omega = [p, mul(a, p), mul(a, p), p2]
+    assert dot(omega, omega) == one
+    def read(frame, flags):
+        # A blank entering the WORD reaches the reader in a different
+        # frame. Decoding that transported blank always returns omega.
+        carried = [dot(row, omega) for row in frame]
+        assert [dot(col, carried) for col in zip(*frame)] == omega
+        on_blank = on_mixture = zero
+        for col, wanted in zip(zip(*frame), flags):
+            if wanted:
+                amp = dot(omega, col)
+                on_blank = add(on_blank, mul(amp, amp))
+                on_mixture = add(on_mixture, *(mul(mul(z, z), mul(t, t))
+                                               for z, t in zip(omega, col)))
+        return on_blank, on_mixture
+    # A valid single B tick has no old first-wire B event on its
+    # empty input to the decoder. Universal positivity would fail.
+    assert read(B, (0, 0, 1, 1))[0] == zero
+    total = ordinary = transported = zero
+    for suffix in product("AB", repeat=3):
+        s = "".join(suffix)
+        flags = [score(name+s) == 1 for name in ("AA", "AB", "BA", "BB")]
+        mu = powers[3+s.count("B")]
+        old = add(*(mul(z, z) for z, take in zip(omega, flags) if take))
+        transported = add(transported, mul(mu, old))
+        for first in (base, variant):
+            direct = compose(B, first)
+            old_work, _ = read(direct, (0, 1, 0, 1))
+            assert old_work == (e if first == base else zero)
+            q, _ = read(direct, flags)
+            assert q == (zero if first == variant else (e if s[0] == "A" else powers[8]))
+            plus = compose(B, compose(K, compose(first, S)))
+            minus = compose(first, compose(K, compose(B, S)))
+            qp, mp = read(plus, flags)
+            qm, mm = read(minus, flags)
+            assert mp == mm
+            gap = add(qm, scale(-1, qp))
+            if first == base:
+                total = add(total, mul(mu, q))
+                ordinary = add(ordinary, mul(mu, qp))
+                assert gap == zero
+                assert (mul(mu, q) == powers[14]) == (s == "BBB")
+            else:
+                assert gap == scale(8, e if s[0] == "A" else powers[12])
+                assert (mul(mu, gap) == scale(8, powers[18])) == (s == "BBB")
+    assert total == scale(2, powers[8])
+    assert ordinary == p2 and transported == scale(2, powers[4])
 
 
 if __name__ == "__main__":
@@ -3742,6 +3792,7 @@ if __name__ == "__main__":
     print("Same current tariff: BA vs BB error at least 4p^9 times squared tag overlap on a reversal")
     print("Same-time orders: 880 each or 1120 expanded, identical heat, exact error p^6 on a reversed block")
     print("Visible selector: exact verdict forces at least 16p^12 old-bit error per reversal without a spare tag")
+    print("One empty input: direct loss at least p^14, order gap at least 8p^18, dephased gap zero")
     import sys
     if "--clock" in sys.argv[1:]:
         clock_comparison(ring)
