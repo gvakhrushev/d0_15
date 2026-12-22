@@ -1341,6 +1341,137 @@ def paired_inputs():
             signals[report] = a
         return signals[report]
 
+    # One party can open either classical input AFTER the public
+    # polarity has been issued. Test equality against the other input.
+    # The old pair uses G|m>, G|n>. No sign setting or phase readout.
+    choices = ((0,2),(1,3),(0,1),(2,3))
+    def opening_trace(F):
+        R = pair.T@F@pair
+        h = np.array([R[i,j] for i,j in choices])
+        assert abs(h[:2].sum()-h[2:].sum()-2*p**1.5*(F[2,2]-F[1,1]))<1.e-12
+        return h
+    def test_openings(tags):
+        # Irreversible issue followed by complete inverse on all words.
+        # Ignore the value only after it has split the two subspaces.
+        mask = np.equal.outer(tags,tags)
+        def issued(j):
+            v = pair[:,j]
+            return mask*np.outer(v,v)
+        h = opening_trace(np.diag(tags))
+        errors = []
+        for (i,j),v in zip(choices,h):
+            # Best binary comparison on all the returned data, supplied
+            # with the chosen old answer. On each sector the public bit
+            # can be read back, so the block diagonal already includes it.
+            delta = issued(i)-issued(j)
+            error = .5-.25*abs(np.linalg.eigvalsh(delta)).sum()
+            assert v*v<=error*(1-error)+1.e-13
+            errors.append(error)
+        # Reading two new copies from the single old ready state uses
+        # exactly the same returned modes. A common X on both does not
+        # affect disagreement. AB and BA are never postselected.
+        again = pair.T@issued(0)@pair
+        fault = again[1,1]+again[2,2]
+        if tags[1]!=tags[2]:
+            assert sum(errors)>=p**3-1.e-12 and fault>=p**3-1.e-12
+        if len(set(tags))==1:
+            assert max(map(abs,errors))<1.e-12 and abs(fault)<1.e-12
+        return np.array(errors),fault
+    traced = {tags:test_openings(tags) for tags in product(bit,repeat=4)}
+    for ab,ba in product(bit,repeat=2):
+        F = np.diag([.5,ab,ba,.5])
+        F[0,3] = F[3,0] = -.375
+        assert min(np.linalg.eigvalsh(F))>=-1.e-12
+        assert max(np.linalg.eigvalsh(F))<=1+1.e-12
+        opening_trace(F)
+    # If the opening side is fixed in advance, its own raw
+    # coordinate can carry the public result on the two valid names.
+    for tags,skip in (((0,1,0,1),0),((1,1,0,0),2)):
+        err = traced[tags][0]
+        assert max(abs(err[skip:skip+2]))<1.e-12 and max(err)>.1
+    assert traced[(0,0,1,0)][1]>=p**3
+    # A basis read on every mode reveals s even on a nominal solution.
+    assert abs((pair.T@np.diag(pair[:,0]**2)@pair)[1:3,1:3].trace())>.1
+
+    # A single source on the two existing lists, before choosing the
+    # reading. The four complementary words have identical amplitudes.
+    # Undo the complement only on the held register. The initial tests
+    # compare the words directly and the equality of their two readings.
+    def paired_source():
+        amp = pair[:,0]
+        raw = np.outer(amp,amp)
+        comp = np.eye(4)[::-1]
+        ready = (raw*comp)@comp
+        mass = (ready**2).sum()
+        assert abs(mass-4*p**6)<1.e-12
+        assert abs(((raw*(1-comp))**2).sum()+mass-1)<1.e-12
+        assert np.max(abs(ready-p**3*np.eye(4)))<1.e-12
+        parity = pair@np.diag([1.,-1.,-1.,1.])@pair.T
+        assert np.min(abs(parity))>.003
+        reject = (np.eye(16)-np.kron(parity,parity))/2
+        active = np.arange(4)*5
+        q = reject[np.ix_(active,active)]
+        assert np.linalg.norm(q@np.ones(4))<1.e-12
+        assert np.linalg.eigvalsh(q)[1]>.01
+        # The incoherent mixture has the same raw words.
+        assert np.trace(q)/4>.1
+        # The right-hand reading leaves each possible input on the
+        # left, with its old status retained by the other party.
+        for R in (np.eye(4),pair):
+            stage = ready@R
+            assert np.max(abs(stage-p**3*R))<1.e-12
+            for status in range(4):
+                prob = sum(stage[:,status]**2)
+                assert abs(prob-p**6)<1.e-12
+                assert np.max(abs(R.T@stage[:,status]-p**3*np.eye(4)[:,status]))<1.e-12
+        # A measurement dephasing the four raw words before the
+        # choice preserves direct agreement but destroys the old test.
+        print("Two prior readings: complementary mass, dephased error, joint lower bound",
+              *(round(float(v),12) for v in (mass,np.trace(q)/4,p**9)),flush=True)
+    paired_source()
+
+    def classical_questions(shift,undo,correct):
+        # Same word and cyclic command as phase_word. The moving
+        # operator is independent of the held word. On invalid AA and BB the
+        # old m passes unchanged. The preencoding b -> m is uncomputed.
+        bad = (0,)*5
+        # Even coherent changes on the retained pair cannot affect P.
+        fixed = {(bad,bad,(0,0,0,0,a)) for a in range(4)}
+        spectator = (1,)*5
+        losses = 0
+        for u,z in product(order[:-1],bit):
+            def old(b):
+                return correct[shift[word(u,b,z,0)]][2]-1
+            assert old(0)!=old(1)
+            for b in bit:
+                m = old(b)
+                tags = []
+                for a in range(4):
+                    src = (*word(u,m,z,0)[:-1],a)
+                    if a in (1,2):
+                        src = word(u,b,z,a-1)
+                    state = (shift[src],spectator,bad)
+                    for _ in range(3):
+                        i,j,k = state
+                        state = correct[k],i,j
+                        assert state not in fixed
+                    tags.append(state[0][2]-1)
+                    for _ in range(3):
+                        i,j,k = state
+                        state = j,k,correct[i]
+                        assert state not in fixed
+                    # The real exchange g, before the passive folding.
+                    left,right = (bad,bad,(0,0,0,0,3-a)),(undo[state[0]],state[1],state[2])
+                    assert left in fixed and right==(src,spectator,bad)
+                    assert (old(src[2]-1) if a in (1,2) else src[2]-1)==m
+                assert tags[0]==tags[1]==tags[3]==m
+                err,fault = traced[tuple(tags)]
+                missed = int(tags[1]!=tags[2])
+                assert abs(fault-2*p**3*(p**2+p**4)*missed)<1.e-12
+                assert int(sum(err)>1.e-12)==missed
+                losses += missed
+        return losses
+
     def phase_word(shift,undo,correct,theta):
         bad = (0,)*5
         spectator = (1,)*5
@@ -1393,6 +1524,7 @@ def paired_inputs():
             assert all(actual[actual[w]]==w and den[actual[w]]==den[w] and
                        inverse[actual[actual[prep[w]]]]==w for w in raw)
             erased.append(phase_word(prep,inverse,actual,theta))
+            assert classical_questions(prep,inverse,actual)==erased[-1]
             K = sum(actual[w]==w for w in raw)
             # For the three-place cyclic step with gates id,id,actual,
             # a fixed list is exactly (w,w,w) with actual(w)=w.
@@ -1528,6 +1660,8 @@ def paired_inputs():
     assert good[4]==bad[4]==[12,12]
     print("Phase on held and moving pairs: copied and independent, full return tag, erased in XOR",
           *(round(a,12) for a in (4*p**9,4*p**12)),0,good[4],flush=True)
+    print("Old equality: four modes, opening chosen after issue, sum error, two-copy disagreement",
+          *(round(float(x),12) for x in (p**3,sum(traced[(0,0,1,0)][0]),traced[(0,0,1,0)][1])),flush=True)
     # Equality across two preparations, independently occupied in z
     # and sigma, needs no information about the correct theta.
     for u,theta,x,y in product(order[:-1],bit,names,names):
@@ -1663,6 +1797,57 @@ def ordered_receipts(clock,p,turn):
     assert root.max()<1.e-10 and local>.1 and F.max()>1.1
     print("Receipt order: turn, ticks, active starts, min late mass, last and ordinal conflicts",
           turn,L,len(start),*(round(float(u),10) for u in (min(late[1:L]),stop,local)),flush=True)
+
+
+    # First full and actual last, also the first A with the last B.
+    # Only the relative reading of this single origin is used here.
+    b = next(j for j in dates[1:] if active[layers[j]].all())
+    assert b<L
+    def old_origin(charge):
+        w = np.r_[p,p*p,V.data**2*p**(2*charge[2:])]
+        for y in layers[1:]:
+            w[y] *= w[parent[y]]
+        E,D = layers[b],layers[L]
+        a,g = w[E[0]],w[D[0]]
+        r,t = w[E[1:]].sum(),w[D[1:]].sum()
+        odds = np.array([a/r,a/t,g/t])
+        # Unknown fixed response to one origin multiplies all odds.
+        assert (np.ptp(odds)<1.e-10)==(np.ptp(odds*p**2)<1.e-10)
+        if np.all(charge[depth>b]>=0):
+            assert g<=a+1.e-10 and t<=r+1.e-10
+            if np.ptp(odds)<1.e-10:
+                assert np.all(charge[depth>b]==0)
+        return odds,w
+    # An unbalanced early fee changes even the overall old reading.
+    early = rates.copy()
+    early[3] = 1
+    bias,u = old_origin(early)
+    assert np.ptp(bias)<1.e-10 and abs(bias[0]-1/p)>.1
+    assert np.ptp(u[n:]/mu[n:])>.1
+    # Both individual comparisons are necessary for this inference.
+    lateA = rates.copy()
+    lateA[n] = 1
+    onlyA,_ = old_origin(lateA)
+    lateB = rates.copy()
+    lateB[n+1:] = 1
+    onlyB,_ = old_origin(lateB)
+    assert abs(onlyA[0]-onlyA[1])<1.e-10 and onlyA[2]<onlyA[1]-.1
+    assert abs(onlyB[2]-onlyB[1])<1.e-10 and onlyB[0]<onlyB[1]-.1
+    # With only the aggregate code budget, two B names can exchange
+    # their powers at the last payment. This is a relaxation control.
+    hi = n+1+np.argmax(mu[n+1:])
+    lo = n+1+np.flatnonzero(abs(mu[n+1:]/mu[hi]-p*p)<1.e-10)[0]
+    agg = rates.copy()
+    agg[hi],agg[lo] = 1,-1
+    assert abs(mu[lo]/mu[hi]-p**2)<1.e-10
+    code = mu[n:]*np.power(p,agg[n:])
+    assert np.isfinite(code).all() and np.all(code>0)
+    assert code[hi-n]+code[lo-n]<mu[hi]+mu[lo] and math.fsum(code)<1
+    tied,w = old_origin(agg)
+    assert np.ptp(tied)<1.e-10
+    assert abs(w[lo]/mu[hi]-1)+abs(w[hi]/mu[lo]-1)<1.e-10
+    print("One old origin: turn, full stages, unknown common odds, hidden exchange of two B weights",
+          turn,int(b),int(L),round(float(bias[0]),10),round(float(w[lo]/mu[lo]),10),flush=True)
 
 
 def nested_clock(c, markers):
