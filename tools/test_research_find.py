@@ -5,6 +5,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -159,6 +160,67 @@ class ClaimLocationsTests(unittest.TestCase):
                 list(alias_view([dict(row, **change)], {"D0-A"}, refs))
         with self.assertRaises(ValueError):
             list(alias_view([row, row], {"D0-A"}, refs))
+
+
+class StatusComparisonTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.path = self.root / "02_REGISTRY/claims.csv"
+        self.path.parent.mkdir()
+        self.header = "claim_id,release_status,lean_status,uses_bridge_assumptions,assumption_ids,notes\n"
+        self.path.write_text(self.header +
+                             "A,PROOF-TARGET,OPEN,False,,Old statement\n"
+                             "B,CORE_BRIDGE_SPLIT,LEAN_PROVED,True,X;Y,Old note\n"
+                             "C,CERT-CLOSED,PYTHON_CERTIFIED,False,,C\n", encoding="utf-8")
+        self.git("init", "-q")
+        self.git("add", "02_REGISTRY/claims.csv")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.org",
+                 "commit", "--no-gpg-sign", "-qm", "initial")
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
+
+    def compare(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(finder.main(["--status-since", "HEAD", *args], self.root), 0)
+        return out.getvalue()
+
+    def test_identity_reordering_and_working_copy(self):
+        self.assertEqual(json.loads(self.compare("--json"))["match_count"], 0)
+        self.path.write_text(self.header +
+                             'B,CORE_BRIDGE_SPLIT,LEAN_PROVED,True,"Y; X","New\nnote"\n'
+                             "D,PROOF-TARGET,OPEN,False,,D\n"
+                             "A,CORE_BRIDGE_SPLIT,LEAN_PROVED,True,Z,New statement\n", encoding="utf-8")
+        status = self.git("status", "--porcelain")
+        diff = json.loads(self.compare("--json"))
+        self.assertEqual(diff["base"], self.git("rev-parse", "HEAD"))
+        self.assertEqual(diff["match_count"], 3)
+        self.assertEqual(diff["counts"], dict(added=1, removed=1, release_status=1, lean_status=1,
+                                              uses_bridge_assumptions=1, assumption_ids=1))
+        a, c, d = diff["results"]
+        self.assertEqual([x["claim_id"] for x in (a, c, d)], ["A", "C", "D"])
+        self.assertEqual(a["before"]["notes"], "Old statement")
+        self.assertTrue(a["before"]["source"].endswith("claims.csv#L2"))
+        self.assertEqual(a["after"]["source"], "02_REGISTRY/claims.csv#L5")
+        self.assertIsNone(c["after"])
+        self.assertIsNone(d["before"])
+        brief = self.compare("--limit", "1")
+        self.assertIn("PROOF-TARGET → CORE_BRIDGE_SPLIT", brief)
+        self.assertIn("Showing 1. Use --limit 3", brief)
+        self.assertEqual(self.git("status", "--porcelain"), status)
+
+    def test_reject_missing_ref_incomplete_and_duplicate_records(self):
+        pristine = self.path.read_text(encoding="utf-8")
+        for arg, text in [("absent", pristine), ("HEAD", "claim_id\nA\n"),
+                          ("HEAD", pristine+"D,too short\n"), ("HEAD", pristine+pristine.splitlines()[1])]:
+            self.path.write_text(text, encoding="utf-8")
+            with self.subTest(arg=arg), contextlib.redirect_stderr(io.StringIO()), \
+                    self.assertRaises(SystemExit) as result:
+                finder.main(["--status-since", arg], self.root)
+            self.assertEqual(result.exception.code, 2)
 
 
 class ResearchFindTests(unittest.TestCase):
@@ -401,6 +463,8 @@ class ResearchFindTests(unittest.TestCase):
                      ["AA1", "--reverse"], ["--graph", "A", "--reverse"],
                      ["AA1", "--common", "BB2"], ["--graph", "A", "--common", "BB2"],
                      ["--imports", "A", "--common", "BB2"],
+                     ["--status-since", "HEAD", "--claim", "D0-A"],
+                     ["--status-since", "HEAD", "--to", "D0-A"],
                      ["--graph", "A", "--depth", "2", "--to", "B"]):
             with self.subTest(args=args), contextlib.redirect_stderr(io.StringIO()), \
                  self.assertRaises(SystemExit) as result:

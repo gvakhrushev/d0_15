@@ -1,7 +1,11 @@
 """Locate records, direct assumptions, literal mentions and candidate declaration lines."""
 from __future__ import annotations
 
+import csv
+import hashlib
+import io
 import json
+import subprocess
 from pathlib import Path
 
 if __package__:
@@ -38,6 +42,84 @@ def route_reviews(reg: Path, claim_ids) -> dict:
 
 def fields(value):
     return [v.strip() for v in value.split(";") if v.strip()]
+
+
+STATUS_FIELDS = ("release_status", "lean_status", "uses_bridge_assumptions", "assumption_ids")
+
+
+def _snapshot(text: str, source: str) -> dict:
+    rows = csv.reader(io.StringIO(text, newline=""), strict=True)
+    columns = next(rows, [])
+    if len(columns) != len(set(columns)) or not {"claim_id", *STATUS_FIELDS} <= set(columns):
+        raise ValueError(f"Missing or repeated status columns in {source}")
+    index = {}
+    end = rows.line_num
+    for cells in rows:
+        line, end = end + 1, rows.line_num
+        if not cells:
+            continue
+        row = dict(zip(columns, cells))
+        key = row.get("claim_id", "").strip()
+        if not key or key in index or len(cells) != len(columns):
+            raise ValueError(f"Invalid or repeated claim at {source}#L{line}")
+        index[key] = dict(row, source=f"{source}#L{line}")
+    return index
+
+
+def status_changes(root: Path, ref: str, limit: int | None = None) -> dict:
+    """Compare two actual registers by ID without ranking their scientific content."""
+    name = "02_REGISTRY/claims.csv"
+    git = ["git", "--no-replace-objects", "-C", str(root)]
+    try:
+        commit = subprocess.check_output(
+            [*git, "rev-parse", "--verify", "--end-of-options", ref + "^{commit}"],
+            stderr=subprocess.PIPE, text=True).strip()
+        saved = subprocess.check_output([*git, "cat-file", "blob", f"{commit}:{name}"],
+                                        stderr=subprocess.PIPE)
+    except subprocess.CalledProcessError as error:
+        raise ValueError(f"Cannot read {name} at local commit {ref!r}") from error
+    current = (root / name).read_bytes()
+    try:
+        before = _snapshot(saved.decode("utf-8-sig"), f"{commit}:{name}")
+        after = _snapshot(current.decode("utf-8-sig"), name)
+    except csv.Error as error:
+        raise ValueError(f"Cannot parse {name}: {error}") from error
+
+    def value(row, field):
+        text = row[field].strip()
+        return sorted(fields(text)) if field == "assumption_ids" else text
+
+    changes = []
+    counts = dict.fromkeys((*STATUS_FIELDS, "added", "removed"), 0)
+    for key in sorted(before.keys() | after.keys()):
+        old, new = before.get(key), after.get(key)
+        if old is None or new is None:
+            changed = ["added" if old is None else "removed"]
+        else:
+            changed = [f for f in STATUS_FIELDS if value(old, f) != value(new, f)]
+        if changed:
+            for field in changed:
+                counts[field] += 1
+            changes.append(dict(claim_id=key, before=old, after=new, changed=changed))
+    return dict(scope="Declared status and assumptions only. Read both statements before comparing scope.",
+                base=commit, current_sha256=hashlib.sha256(current).hexdigest(), counts=counts,
+                match_count=len(changes), results=changes[:limit])
+
+
+def render_changes(data):
+    lines = [data["scope"], f"{data['base']} → working tree   {data['match_count']} affected IDs",
+             "  ".join(f"{field}={n}" for field, n in data["counts"].items())]
+    for row in data["results"]:
+        a, b = row["before"], row["after"]
+        lines.append(f"{row['claim_id']}  {(b or a)['source']}")
+        for field in row["changed"]:
+            if a and b:
+                lines.append(f"  {field}  {a[field] or '∅'} → {b[field] or '∅'}")
+            else:
+                lines.append(f"  {field}  {(a or b)['release_status']}")
+    if data["match_count"] > len(data["results"]):
+        lines.append(f"Showing {len(data['results'])}. Use --limit {data['match_count']} for all IDs.")
+    return "\n".join(lines)
 
 
 def find_claims(root: Path, query: str, limit: int) -> dict:

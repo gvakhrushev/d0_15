@@ -2361,65 +2361,65 @@ for the reduced graph Laplacian (`D0-COMPLETE-TRIPARTITE-LAPLACIAN-COFACTOR-BRID
 Counting spanning trees requires the separate matrix-tree theorem.
 ## 02.34a Operator recognition without a preselected tripartite class
 
-[DenseOperatorSceneRigidity](../03_FORMALIZATION/D0/Synthesis/DenseOperatorSceneRigidity.lean)
-(`D0-DENSE-OPERATOR-SCENE-RIGIDITY-001`) starts from any finite
-symmetric zero-one matrix over `ℚ` with zero diagonal and proves
+Which readings determine the graph in [Book 01 §01.20](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#orbital-rigidity-for-a-fixed-partition)? Fix a finite simple undirected graph. Write $n,E,T$ for its numbers of vertices, edges and unordered triangles. A two-step walk records an **ordered** triple of sites. Put
 
 $$
-|V|=33,\qquad \operatorname{rank}A\leq3,\qquad
-\operatorname{tr}(A^2)=718
-\quad\Longrightarrow\quad G_A\cong K(9,11,13).
+D=2E,\qquad W=\sum_v d_v^2,\qquad U=W-D,\qquad C=6T.
 $$
 
-No partition, triangle, connectedness or absence of isolated vertices is
-assumed. Lean constructs three nonempty fibres, proves that adjacency is
-exactly inequality of their labels, and recovers the unordered cardinalities
-$\{9,11,13\}$. Two vertices belong to the same fibre if and only if their
-adjacency rows are equal. The implementation also constructs the corresponding
-graph isomorphism. Permuting labels changes neither this equivalence relation
-nor the recovered graph.
+There are $D$ immediate returns. Thus $U$ counts walks without them. The readings below belong to a single graph. Repeating a walk adds no evidence to a lower bound on the number of distinct walks.
+Computing the counts on a graph already built with the target sizes checks consistency only.
 
-The proof uses four steps.
+### What can the holder distinguish?
 
-1. The second moment counts twice the edges, so $E=359$. On 33 vertices
-   this exceeds the triangle-free bound $\lfloor33^2/4\rfloor=272$.
-2. A triangle and rank at most three determine every matrix entry through its
-   three triangle columns. Symmetry, the zero diagonal and binary entries force
-   every nonisolated vertex to miss exactly one triangle neighbour. These three
-   possible profiles give the complete-tripartite support.
-3. A support of at most 32 vertices would have at most
-   $\lfloor32^2/3\rfloor=341$ edges. Thus all 33 vertices are active.
-4. The existing exact vertex/edge inverse theorem forces the positive part
-   sizes to be $9,11,13$. Consequently
-   $\operatorname{tr}(A^3)=6\cdot9\cdot11\cdot13=7722$
-  follows from the recovered graph.
+First suppose two sites are joined exactly when their rows of permitted answers differ. In the [verification kernel](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean), `representedComparison_iff` gives this rule for a verified comparison on the complete future profiles. [VerifiedScene](../03_FORMALIZATION/D0/Synthesis/VerifiedScene.lean) applies it to the sampled sites. It derives all three part sizes, $n=33$ and $E=359$ from **exactly 1287 triangles** and either reading below.
 
-The rank/clique argument is a formalized special case of the classical
-[Akbari-Cameron-Khosrovshahi recognition theorem, Corollary 8](https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/ranksign.pdf).
-Here it is combined with the finite inverse theorem to
-recover the partition from
-the matrix readings alone.
-
-This recognition route does not use `ASSUMP-SMITH-ONE-POSITIVE`. It proves the
-required scene instance directly; the broader Smith characterization for
-arbitrary numbers of parts remains an explicit external owner.
-
-The independent exact-integer certificate `vp_spectral_scene_rigidity.py`
-checks all 33,867 labelled simple graphs with one through six vertices, scene
-relabelings, and one deletion rival for each input reading:
-
-| Omitted reading | Rival | Why it is not the scene |
+| Independently established reading | Sufficient range | Closest alternatives on the left and right |
 |---|---|---|
-| Rank bound | $K(12,12,9)$ minus one edge between its two 12-parts | Same 33 vertices and both moments 718 and 7722, but rank 5 |
-| Carrier size | $K(9,11,13)$ plus an isolated vertex | Same rank and every positive moment, but 34 vertices |
-| Second moment | $K(11,11,11)$ | Same 33 vertices and rank 3, but second moment 726 |
+| Edges | $330\le E\le362$ | 329 and 363 |
+| Two-step walks, every nonreturn counted once, any subset of returns included | $14719\le R\le16565$ | 14718 and 16566 |
 
-[The formal proof](../03_FORMALIZATION/D0/Synthesis/DenseOperatorSceneRigidity.lean) establishes
-the universal implication and gives an instance satisfying its hypotheses. The finite
-checks test particular alternatives. The
-physical problem is still to derive the binary
-adjacency relation, carrier size, rank bound
-and second moment from a verification process.
+In the second row one only needs $W\ge14719$ and $U\le16565$. Since $U\le R\le W$, either return convention in [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#060-active-timeevolution-sector-law) works. These intervals isolate the only possible graph. An exact count of 330 edges would contradict the assumptions, since the conclusion also fixes the exact count at 359.
+
+**Proof.** Sort the positive row multiplicities. Adding a new class of size $k$ sends $(n,E,T)$ to $(n+k,E+nk,T+Ek)$, since each new triangle uses an old edge. For a next size at least $a$, two more classes would cost at least $a(2E+na)$ triangles. If this exceeds the remaining budget only the last size needs checking. The first size satisfies $a^3\le1287$. Lean proves that the finite test covers every sorted list. Running out of search depth makes the test fail.
+The [independent enumeration](../04_CERTIFICATES/vp_spectral_scene_rigidity.py) gives 20 lists. The two closest alternatives to $(9,11,13)$ are $(3,5,6,19)$ and $(3,3,7,24)$ at the indicated endpoints. The first allows 14718 walks including all returns. The second already has 16566 without any. For the scene itself $14990\le R\le15708$. This test identifies the graph while leaving the actual rule for returns open.
+
+### What if the observed edges are arbitrary?
+
+[WalkSceneRecognition](../03_FORMALIZATION/D0/Synthesis/WalkSceneRecognition.lean) proves a different reading of `D0-DENSE-OPERATOR-SCENE-RIGIDITY-001`. No profile, partition or rank bound is assumed. On the original graph, the following one-sided bounds force $K(9,11,13)$ up to relabelling.
+
+$$
+n\le33,\qquad T\le1287,\qquad (W\ge15691\ \text{or}\ U\ge14973).
+$$
+
+**Count the failures.** Let $B$ count unordered triples spanning exactly one edge. For each edge $xy$ there are $n-d_x-d_y+|N(x)\cap N(y)|$ sites meeting neither endpoint. Hence
+
+$$
+ B=nE-W+3T.
+$$
+
+A full comparison has $B=0$, so $W=nE+3T$. In the general case we first show $E\le359$.
+
+1. At each vertex put $r=d_v$, $s=n-r$, and let $a_v$ count missing edges across its neighbourhood cut. Each bad triple contributes at its two adjacent sites, so $\sum a_v=2B$. If $E\ge360$, summing $2(r-22)^2+(r-22)+a_v$ gives $(n-87)2E+946n+6T\le60$. All terms are nonnegative and $n<33$ would give a negative sum. Some vertex has cost at most one. Thus $r=21,a_v=0$ or $r=22,a_v\le1$.
+2. Write $a=a_v$ and $b$ for the internal edge count on the $s$ side. Internal edges on the two sides produce at least $s(E-rs+a-b)+rb-a(r-1+b)$ triangles with one vertex across. Indeed each missing crossing spoils at most $r-1$ internal edges on one side and at most $b$ on the other. In the first case this gives at least 1296 triangles. The second gives at least 1288. Both contradict the bound.
+3. With $E\le359$, the identity for $B\ge0$ and either walk bound give $n=33,E=359,W\le15708,B\le17$. For example $U=(n-2)E+3T-B$. A drop to 358 edges allows at most 14959 nonreturns.
+4. In a set of $m$ sites connected by **missing** edges, any original edge forces at least $m-2$ bad triples. Start with the first three sites of a shortest missing-edge path between adjacent sites. Grow along missing edges. A new site missing every old site gives a triple with an old edge. Otherwise, somewhere along a missing-edge path its adjacency changes, giving a new bad triple there.
+5. Each component of the complement that contains no original edge has size at most 13. Indeed $\sum_v(d_v-21)(d_v-22)\le80$, whereas 14 such sites would each contribute at least six. With just one component step 4 exceeds the budget. With two, either both contain edges and cost at least 29 triples, or the larger has size at least 20 and costs at least 18. Thus there are at least three components.
+6. Group whole components into three nonempty sets. All crossings are present. A set of size $k\le8$ contributes at least $k(12-k)(11-k)>80$ to the same sum. Also $\sum_v(d_v-20)(d_v-21)\le130$ excludes two sets of sizes 9 and 9 or 9 and 10. All parts therefore have sizes between 9 and 13. Among such triples summing to 33, the crossings alone need at least 359 edges, with equality only at $(9,11,13)$. No internal edge remains.
+
+**Sharp loss.** At most 17 missing ordered walks are harmless under either convention. Removing one edge between the two small parts of $K(10,10,13)$ gives $E=359,T=1287,W=15690,U=14972$. One further loss admits this rival. Appending an isolated vertex to the scene tests the size bound. The balanced graph $K(11,11,11)$ tests the triangle bound.
+
+### When rank is available
+
+For a symmetric zero-one matrix $A$ over $\mathbb Q$ with zero diagonal, [DenseOperatorSceneRigidity](../03_FORMALIZATION/D0/Synthesis/DenseOperatorSceneRigidity.lean) uses $n=33$, $\operatorname{rank}A\le3$ and $\operatorname{tr}(A^2)=718$. The 359 edges force a triangle. Its three columns determine every active row. Binary entries and zero diagonal force each active vertex to miss exactly one anchor. A support of at most 32 sites could have at most 341 edges. The three fibres therefore cover all sites, and the vertex and edge counts determine their sizes.
+The rank step is a special case of [Akbari, Cameron and Khosrovshahi, Corollary 8](https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/ranksign.pdf). The Lean proof also gives the graph isomorphism and $\operatorname{tr}(A^3)=7722$. It uses no `ASSUMP-SMITH-ONE-POSITIVE`. The replay checks all 33,867 simple graphs on one to six labelled vertices. Deleting one edge between the 12-parts of $K(12,12,9)$ preserves both traces while giving rank five.
+
+**Reproduction.** Run the following in the repository. The second command reads a square binary adjacency matrix in JSON. On rejection of a profile interpretation, `witness` gives the endpoints of an edge and a third site adjacent to neither, indexed from zero.
+
+```sh
+python3 -B 04_CERTIFICATES/vp_spectral_scene_rigidity.py --walks 14719 16565
+python3 -B 04_CERTIFICATES/vp_spectral_scene_rigidity.py --matrix graph.json
+```
 
 ## 02.34b Scene selection from comparison statistics without rank bounds
 

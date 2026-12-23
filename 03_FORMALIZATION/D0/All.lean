@@ -713,6 +713,7 @@ import D0.Synthesis.EquivariantHyperchargeCarrier
 import D0.Synthesis.EquivariantMatrixStructure
 import D0.Synthesis.EquivariantSeamNoGo
 import D0.Synthesis.FiveSectorFieldLedger
+import D0.Synthesis.FutureQuestions
 import D0.Synthesis.GenerationRootOrderBridge
 import D0.Synthesis.GenericSceneCalculus
 import D0.Synthesis.HodgeThreeLevelSpectrum
@@ -724,6 +725,7 @@ import D0.Synthesis.M1HomologicalSceneReading
 import D0.Synthesis.MassSectorCompletionNoGo
 import D0.Synthesis.MassSectorMetricUnderdetermination
 import D0.Synthesis.MassSectorSelection
+import D0.Synthesis.OneRecord
 import D0.Synthesis.PhasonActiveSceneConjugacy
 import D0.Synthesis.PuiseuxTransferSaturation
 import D0.Synthesis.RankCausalCone
@@ -759,6 +761,8 @@ import D0.Synthesis.TransportSpectrumBlindness
 import D0.Synthesis.TransportSplittingFieldObstruction
 import D0.Synthesis.TypedDetectorPrimitiveExhaustion
 import D0.Synthesis.UnitySplitSpacetime
+import D0.Synthesis.VerifiedScene
+import D0.Synthesis.WalkSceneRecognition
 import D0.Synthesis.YukawaCommutantSpectrum
 import D0.Synthesis.YukawaQualitativeSelectorNoGo
 import D0.Synthesis.YukawaSpectralFiber

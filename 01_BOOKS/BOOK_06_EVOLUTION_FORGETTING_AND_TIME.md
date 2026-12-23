@@ -35,8 +35,8 @@ Even a trace-preserving reset to a pure state lowers the entropy of the maximall
 commutant (`D0-RAW-HISTORY-CATEGORY-001`). A rule for extending a history
 across levels is extra data (`PRIM-SCENE-HISTORY-REFINEMENT-RULE`).
 
-At depth two there are $\sum_v d_v^2=15708$ walks. Excluding immediate returns
-removes 718, leaving 14990 (`D0-SCENE-HISTORY-REFINEMENT-RULE-OWNER-001`).
+At depth two, $\sum_v d_v^2=15708$ ordered walks become 14990 after excluding 718 immediate returns (`D0-SCENE-HISTORY-REFINEMENT-RULE-OWNER-001`).
+[Book 02 §02.34a](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234a-operator-recognition-without-a-preselected-tripartite-class) runs the implication backwards. The same full comparisons can identify the graph even if the record omits an unknown subset of immediate returns. The probability of returning in two steps still depends on the actual rule.
 [Book 02 §02.15.5](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02155-what-an-endpoint-forgets) distinguishes endpoint tests, whole-path
 counts and Perron weights. The D0-X5 extension uses all walks (`D0-X5-HISTORY-CONTRACT-001`). Its use in cosmology needs physical justification.
 

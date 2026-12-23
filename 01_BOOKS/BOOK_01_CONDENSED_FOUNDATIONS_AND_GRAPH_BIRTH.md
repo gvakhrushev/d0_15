@@ -2112,31 +2112,31 @@ The centre of `Q₈` and its quotient by the centre have sizes 2 and 4. Identify
 
 **Which address survives?** Start with a rotating octet and `m` extra marks. Averaging a point marker over the octet gives the same matrix at every starting phase. Suppose [reading this average](../03_FORMALIZATION/D0/Core/WRecArchitecture.lean) selects one address (`ASSUMP-CLASS-RECORD-IS-ADDRESSABLE`), rotates with the phase and treats the marks as interchangeable. No octet address survives rotation. Selection therefore needs a mark. With two or more, exchanging the chosen mark with another contradicts uniqueness. One suffices (`D0-GAP-W-WITNESS-PLUS-ONE-001`). An invariant matrix can exist without selecting an address.
 
-**Which tests count?** In the [two-sided detector](../03_FORMALIZATION/D0/Synthesis/ConcretePhysicalDetectorRepresentation.lean) a comparison survives independent changes of the two histories. The only primitive profiles are membership and value (`D0-CONCRETE-PHYSICAL-DETECTOR-REPRESENTATION-001`). [If history counts](../04_CERTIFICATES/close_gap_e_dimensional_check.py), the third rank adds eight positions and admits size 17. The [test with a later question](#how-many-messages-must-arrive-before-the-question) replaces the full binary alphabet assumption for these two tasks. Identifying them with all physical extensions remains open (`D0-GAP-E-PORT-EXHAUSTION-001`). The algebra in `D0-DETECTION-QUADRATIC-001` alone supplies no such identification.
+**Which tests count?** In the [two-sided detector](../03_FORMALIZATION/D0/Synthesis/ConcretePhysicalDetectorRepresentation.lean) a comparison survives independent changes of the two histories. The only primitive profiles are membership and value (`D0-CONCRETE-PHYSICAL-DETECTOR-REPRESENTATION-001`). The [two cuts](#how-many-messages-must-arrive-before-the-question) explain how one device can require two or four messages. [Test all continuations](#can-three-messages-be-enough) for the effect of the moves, the sign and a fixed clock. The earlier [port calculation](../03_FORMALIZATION/D0/Tower/PortPowerExhaustion.lean) assumes the full binary ladder at ranks one and two. The timing test replaces that assumption for these tasks. A [single record](#without-a-reset-or-a-group-assumption) can test the proposed moves under two short memory bounds. Which extensions are physical remains open (`D0-GAP-E-PORT-EXHAUSTION-001`).
 
 ### Orbital rigidity for a fixed partition
 
-The scene is the complete tripartite graph
+Consider a finite simple graph [^b01-47]. We seek the comparisons that give
 
 $$
-G:=K(9,11,13),\qquad V=V_9\sqcup V_{11}\sqcup V_{13}.
+G=K(9,11,13),\qquad V=V_9\sqcup V_{11}\sqcup V_{13}.
 $$
 
-Fix the partition and consider simple loopless graphs [^b01-47]. The following conditions suffice.
+With these parts already identified, two observable conditions are necessary and sufficient [^b01-42].
 
-- **C1.** Adjacency is invariant under every permutation within a part.
-- **C2.** Each pair of different parts has at least one direct edge.
-- **C3.** Vertices within the same part have identical open neighbourhoods.
+- **C2.** Every two distinct parts have at least one edge between them.
+- **C3.** Vertices in the same part have identical open neighbourhoods.
 
-Proof by symmetry.
+By C3 we can replace either end of the edge in C2 by any vertex in its own part. This fills every cross block. An internal edge would give a loop by the same substitution. Conversely the proposed graph has both properties. Invariance under permutations inside a part (C1) follows. It need not be postulated.
 
-1. From **(C1)**, `A` is constant on the orbits of `S9 × S11 × S13`. Hence every block `A|_{Vi×Vj}` is block-constant: for `i≠j` it is all-zeros or all-ones; for `i=j` it is the empty or the complete graph on `Vi`.
-2. Adjacent vertices cannot have identical open neighbourhoods in a loopless graph. C3 therefore excludes all internal edges.
-3. C2 makes each off-diagonal block nonempty. C1 then makes it full.
+Omit C2 and the graph joining only successive parts still passes C3. Omit C3 and one may add a clique inside one part, preserving even C1 and C2 [^b01-48].
 
-This proves uniqueness within C1–C3 [^b01-42]. Mere connectivity would also allow edges only between successive parts.
+**Which comparisons can do this?** Give each site its row of answers to the same permitted future questions. Join sites if some column distinguishes them. The equal rows form the parts. This uses the [two quantifiers in the first study](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#два-разных-квантора). One trial need not reveal the entire row.
 
-Exchangeability alone permits a clique within any part. To infer the graph from verification, justify C2 and C3 separately [^b01-48].
+There is a short test for this interpretation. Three sites with exactly one edge refute it. The third row would equal both different rows. Conversely, if no such triple exists, nonadjacency is an equivalence relation. Its classes give a possible table. Realizing that table by the allowed questions remains a physical obligation.
+
+[Book 02 §02.34a](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234a-operator-recognition-without-a-preselected-tripartite-class) recovers the parts from short histories. It also treats graphs that come with no comparison table. The holder, common preparation and admissible tests must be specified before counting.
+The edges in the rest of this section refer to the complete graph between the three parts.
 
 **Adjacency matrix (DEF 17.0.2).** The block-constant form forced above is
 
@@ -2787,7 +2787,7 @@ $$
  (9,9+2,9+4)=(9,11,13).
 $$
 
-[Lean](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) proves the two minima, the row equivalence and the resulting triple (`question_minima`, `answer_eq_iff`, `scene_triple_from_questions`). This removes the two ranks, their cap and the full binary alphabet premise of the [earlier calculation](../03_FORMALIZATION/D0/Tower/PortPowerExhaustion.lean). The physical application still needs the marked base, the two timings, actual access and the identification of each extension with **minimal** message capacity. A redundant fifth name changes no comparison.
+[Lean](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) proves the two minima, the row equivalence and the resulting triple (`question_minima`, `answer_eq_iff`, `scene_triple_from_questions`). This removes the two ranks, their cap and the full binary alphabet premise of the [earlier calculation](../03_FORMALIZATION/D0/Tower/PortPowerExhaustion.lean). For a physical count justify the marked base, the two timings and the accessible distinctions. The [observable extension](#can-three-messages-be-enough) is independent of redundant names if no further test can distinguish them.
 
 One can use fewer questions than the full detector. Separation of the four pairs is necessary and sufficient within this model. Asking for membership and, separately, whether both bits are set gives three rows. Both questions depend only on current data. If histories can also be queried independently the eight rows of three bits need eight messages. Merely observing two primitive profiles does not settle the timing or the availability of a question.
 
@@ -2836,6 +2836,114 @@ $$
 $$
 
 The private decoder probabilities lie in $\mathbb Q(p)$ and are realizable. A fresh independent draw unknown to the writer would leave the original private bound intact. The shared preparation helps because the writer can use it **before** issuing the message. It cannot restore a name lost before both parties saw it.
+
+### Can three messages be enough?
+
+Fix the holder and the cut of the [first study](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#2-что-обязан-знать-держатель). Let the writer see the preparation. Require an exact answer for every allowed choice after the message. No information about the preparation reaches the holder by another channel. For now every action is defined on every state and the holder may choose **any finite word**, including the empty word, followed by any test from a fixed menu. We will change only the allowed words in [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#the-work-of-choosing-a-question).
+
+First count what can be distinguished, even on a wasteful device. Each message that can actually be issued has a row of decoded answers. It must be the row of every preparation that can produce the message. Every preparation produces at least one message. Hence the set of reachable decoded rows is exactly the set of preparation rows. This works even with several possible messages per preparation. A physical label, transmission delay or private tag independently open to another test must be included before taking this quotient.
+
+#### A single move can rule out a merger
+
+Suppose there are $n\ge2$ visible labels. Different preparations of one label can have different hidden states. Require that no permitted **complete** question distinguishes them. To decide whether **some** Boolean menu can require exactly $n-1$ messages, try the following on each pair of labels.
+
+1. Merge the pair. Leave all other labels separate.
+2. For every allowed single move, check that all preparations in each resulting class land in one resulting class. This includes different preparations of the same original label.
+
+One surviving merger is necessary and sufficient. Indeed $n-1$ rows merge just one pair. If a move broke that merger, following it by the distinguishing question would contradict the original equality. Conversely, for a surviving merger ask only for equality with each outside label. The empty word already distinguishes all classes. Stability keeps the pair equal through every longer word. These tests use only current data. The [Lean proof](../03_FORMALIZATION/D0/Synthesis/FutureQuestions.lean) applies the [future equivalence theorem](../03_FORMALIZATION/D0/Foundation/FutureExecution.lean) to this partition (`missing_one_iff`). This is an existence test over menus. For a given menu use its actual rows.
+
+**How long to test.** If hidden preparations agree on all words through $n-1$ moves, they agree forever. Then $n-2$ moves suffice to distinguish every pair that can ever be distinguished (`blind_iff_short`, `visible_depth`). Here is why. Pick one preparation of each label. After each action replace its output by the chosen preparation of the new label. For words of length at most $n-1$ the replacement preserves answers by the test just performed. On this $n$-state machine refine the current rows by their successors' rows. A nonconstant menu starts with at least two classes. Each change adds at least one. Equality at consecutive depths is stable, so the partition at depth $n-2$ already suffices. Back on the original states the extra tested step gives the same stability. A constant menu needs no moves.
+
+Both depths matter. Run $i\mapsto\max(i-1,0)$ on $0,1,2,3,4$ and test equality with zero. Give states 3 and 4 the same label. They first disagree after three moves. On just the first four states, 2 and 3 first disagree after two. The last command below returns the first offending pair, a shortest distinguishing word, the question and both answers. Each transition or test is listed in order of state index, starting at zero.
+
+```sh
+python3 -B 04_CERTIFICATES/close_gap_e_dimensional_check.py --future
+echo '{"view":[0,1,2,3,3],"moves":[[0,0,1,2,3]],"tests":[[1,0,0,0,0]]}' |
+  python3 -B 04_CERTIFICATES/close_gap_e_dimensional_check.py --machine -
+```
+
+#### What the signed product adds
+
+Use the typed axes of [§01.7.1A](#0171a-the-quaternion-representation-of-the-signed-roles). The moves multiply on the left by a lift of $(1,0)$ or $(0,1)$. On the role they flip the respective bit. No single pair survives. Some flip sends the two distinct endpoints to a different pair. Consequently **every** nonconstant menu ignoring sign needs two or four messages. Either coordinate alone gives two. A single final test “are both bits set?” gives four. The empty word and the two single moves single out three distinct starting roles. The remaining role gives three negative answers. Retaining only one of the two moves gives three rows even with all its repetitions allowed.
+
+There is a way to test the choice of group itself. Let $z$ be the sign, of order two. Allow all left translations. Consider this operational requirement.
+
+> Whenever a binary detector distinguishes $u$ and $uz$ anywhere, its complete rows $g\mapsto f(gx)$ must distinguish every pair of starting states $x$.
+
+This is equivalent to $z\in\langle d\rangle$ for every $d\ne1$. Equal rows for $x\ne y$ would make $d=x^{-1}y$ a right period of $f$. All its powers would be periods too. Conversely, if the inclusion fails, use membership in $\langle d\rangle$ as the detector. It distinguishes $1,z$ while identifying $1,d$ even after every left translation. The counterexample uses only the given group and element.
+
+For a noncommuting group of at most eight elements the requirement is equivalent to the quaternion law up to isomorphism. Take a noncommuting pair $x,y$. The shared-power argument of §01.7.1A applies to $z$ for the pairs $x,y$ and $xy,x$. It gives $x^2=y^2=(xy)^2=z$. Cancelling the last $y$ gives $xyx=y$, the required relation. In $Q_8$ each nonidentity element is the sign or squares to it. [Lean](../03_FORMALIZATION/D0/Foundation/CascadeFloorOrderMemory.lean) checks both directions (`sign_recovery_quaternion`) and [transports the test](../03_FORMALIZATION/D0/Synthesis/FutureQuestions.lean) to the two actual generators (`eight_iff`). Their words realize all left translations.
+
+The [independent check](../04_CERTIFICATES/vp_q8_dedekind_minimality.py) finds 240 sign-sensitive Boolean detectors. All 240 recover the original state in $Q_8$ and in the cyclic group of order eight. In the symmetry group of a square, 48 fail with the half turn as sign. The cyclic example shows why order sensitivity matters. On the signed octet a detector sensitive to sign therefore needs eight messages for these complete futures. For a catalogue that can independently change either sign, such a detector fails the history-independence test.
+
+**What follows for the scene.** With the single test of both bits, a specified word known before writing needs two answers. If the word is freely chosen afterwards, four rows are needed. Counting just the distinct replies in the first case and distinct reachable rows in the second, the [marked base](#0120-capacity-closure-of-four-terminal-roles-abcd-ω8-and-v9) gives $(9,11,13)$ even with redundant hardware (`observed_extensions`). The physical model must justify the moves, the two cuts and which replies constitute the extension. The right to use every word and the requirement on every sign detector are testable additional conditions. Neither follows from M1 alone.
+
+### Can a single record identify the operations?
+
+The [first study](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#два-разных-квантора) separates two questions. Can some experiment distinguish each pair? Can one experiment distinguish all pairs? Here we can go further. A single retained record can identify both transition maps on the **observable** states. The only actions are two deterministic commands $a,b$ defined everywhere. One fixed detector gives one bit at the start and after every command. A reading does not change the state. A later question can ask for the bit after any finite word. Include any clock or history that can affect the answer in the state.
+
+**Test the group hypothesis separately.** With repeatable preparation and a group of at most eight transformations there is a short sufficient test. Compare the terminal readings of four words in chronological order.
+
+| Word | $a$ | $aaa$ | $abb$ | $bab$ |
+|---|---:|---:|---:|---:|
+| Required bit | $s$ | $1-s$ | $1-s$ | $s$ |
+
+The first two comparisons imply $a^2\ne1$ and $b^2\ne1$. The last two words rule out commutation. Each cyclic subgroup is proper with at least three elements, hence of index two and normal. The [common square argument](#0171a-the-quaternion-representation-of-the-signed-roles) only needs these two normal subgroups. Therefore the group is $Q_8$. In that group the words for $a=i,b=j$ give $i,-i,-i,i$ from the identity. The detector need only distinguish this pair. [Lean](../03_FORMALIZATION/D0/Foundation/CascadeFloorOrderMemory.lean) proves the implication (`quaternion_of_four`). [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-many-readings-identify-the-law) gives the sharp tradeoff between readings and deadlines.
+
+#### Without a reset or a group assumption
+
+Allow arbitrary hidden states and arbitrary total updates. In the reference table take $a,b$ to multiply on the left by $i,j$ in the typed order of §01.7.1A. Write $P=ab$, so $P$ acts by $ji=-k$. Pick $R=P^d$ with $d=1,2,3$. Call the bits from the start through the end of $R$ the **name** $N(u)$ of state $u$. For $d=3$ this is a seven-bit string.
+
+**Independent input.** For each $c=a,b$ establish that at most eight different pairs
+
+$$
+ (N(u),N(cu))
+$$
+
+occur over the allowed preparations, closed under both moves. Here $cu$ is the state after applying $c$ to $u$. Equivalently the writer can issue one of eight messages before a reader chooses any prefix of $R$ or $cR$ and asks for the final bit. The writer knows $c$ before writing. Even the encodings for the two bounds may differ. For $d=3$ no question in this input needs more than seven commands. Counting only pairs seen on the trial would be circular.
+
+**One run.** Put $L=P^4R$ and make the uninterrupted record
+
+$$
+ L\,a\,L\,(aR)^3\,P\,(aR)^3 .
+$$
+
+The first eight readings assign the detector bits to $1,i,-k,j,-1,-i,k,-j$ in that order. This determines the only possible calibration, with the start named $1$. From it predict every remaining bit. Require an exact match and eight different reference names. All three versions share the calibration segment.
+
+| $d$ | Commands | Work at prices 1 and 2 | Detectors giving eight names out of 256 |
+|---:|---:|---:|---:|
+| 1 | 41 | 58 | 16 |
+| 2 | 57 | 82 | 176 |
+| 3 | 73 | 106 | 240 |
+
+At $d=3$ the probe visits seven of the eight left translations. Equal outputs on those seven force equality on the eighth since the sum over each translated octet is the same. By [sign recovery](#what-the-signed-product-adds) eight different names occur exactly when the detector distinguishes a sign somewhere. Seven readings are optimal for a fixed probe that must distinguish the starts with **any** such known detector. With six readings at most six starts can encounter a detector's unique positive state. Two starts then give only zeros. No optimality of the entire run length is assumed here.
+
+**Recovery proof.**
+
+1. Each $L$ reads the names at five positions separated by $P$. The two blocks visit separate four-cycles, each returning to its first name. Thus all eight names actually occur. If the same name could lead to two names after $c$, there would already be nine pairs in the bound for $c$. Hence both commands act on the names everywhere.
+2. The cycles give the whole permutation $P$ on names. Its first factor $a$ is injective and therefore bijective. At each isolated $a$ we know the preceding name by advancing through $R$ with the known $P$. We read the next name from the following $R$.
+3. The seven isolated commands test $a$ on seven different sources. At $d=3$ these are $k,i,-k,-i,1,j,-1$. Bijection fixes the image of $-j$. Then $b$ is fixed by $P=b\circ a$. Induction gives the answer to every future word. Different names already disagree on a prefix of $R$.
+
+Conversely the observable reference table gives the record and both bounds. [OneRecord](../03_FORMALIZATION/D0/Synthesis/OneRecord.lean) proves the equivalence for an arbitrary state space (`one_record`, `seven_iff`, `identify_signed`). The table is tied to the actual typed lifts by `typed_step`. The work column charges commands alone.
+
+**Why each bound matters.** Use $d=3$ and let only $i$ read one. Each device below visits all nine states and gives the same 74 readings. All transitions not specified are unchanged. The extra state reads zero.
+
+| Device | Pairs for $a,b$ | Shortest word giving a different answer |
+|---|---:|---|
+| Start in a copy of $1$. Its $a$ goes to $i$ as usual, its $b$ also goes to $i$. | 8, 9 | $b$ |
+| Start at $1$. Send $-j$ under $a$ to a copy of $-k$. From the copy send $a$ to $-1$ and $b$ to $-i$. | 9, 8 | $aabaaab$ |
+
+The first construction works against any fixed single run starting with $a$. Change the other first answer at the copy and leave the recorded branch alone. A redundant copy with both transitions unchanged passes.
+
+**Reproduction.** The first command uses the common record. It reports `null` for the two unknown bounds and for identification. The second checks the second device on all preparations. The moves in the JSON are $a,b$ in that order, starting at state zero. States follow the signed order $1,-1,i,-i,j,-j,k,-k$ and then the extra state.
+
+```sh
+python3 -B 04_CERTIFICATES/vp_q8_dedekind_minimality.py --record 01000000010000000000010000000100000100010000010000000100000000010000000100
+echo '{"view":[0,1,2,3,4,5,6,7,7],"moves":[[2,3,1,0,6,8,5,4,1],[4,5,7,6,1,0,2,3,3]],"tests":[[0,0,1,0,0,0,0,0,0]]}' |
+  python3 -B 04_CERTIFICATES/close_gap_e_dimensional_check.py --machine -
+```
+
+A device whose readings change the state, whose future questions have different permissions or whose output is stochastic requires its own experiment. M1 alone supplies neither the observed bits nor the two bounds.
 
 ## Apparatus — sources & open obligations
 
