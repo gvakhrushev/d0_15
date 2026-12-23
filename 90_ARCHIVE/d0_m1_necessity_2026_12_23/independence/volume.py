@@ -11,6 +11,7 @@ import io
 import json
 
 from check_access import clock, issued_base, need, paper
+from tail import cutoff
 
 
 def exhaustive():
@@ -103,7 +104,11 @@ def totals(profile, n, marker):
     tag = (S + count - 1)//count
     need(count*(tag-1) < S <= count*tag, "smallest erasing alphabet")
     need(tag*count < S*L, "larger whole-table denominator misses the same loss")
-    return (tag, load, norm, high)
+    first, depth = cutoff(S, count)
+    need(first == depth and S % (1 << first) == 0, "exact early blocks")
+    need(128*count < S <= 256*count if profile == 'extra' else first > 16,
+         "seventh and eighth global old inputs")
+    return (tag, load, norm, high, first, depth)
 
 
 def run():
@@ -120,8 +125,9 @@ def run():
     out["cut"] = {}
     for profile in ("extra", "line"):
         data = {n: totals(profile, n, marker) for n in (16, 64, 256)}
-        out["cut"][profile] = {n: [r[0]] + [f"{float(z):.10g}" for z in r[1:]]
+        out["cut"][profile] = {n: [r[0]] + [f"{float(z):.10g}" for z in r[1:4]]
                                for n, r in data.items()}
+        out[profile + "_first_bit_and_depth"] = {n: row[4:] for n, row in data.items()}
         if profile == "extra":
             # For the local test the old register of one signed question
             # comprises g rows. Three fixed bits suffice for survival,
@@ -129,7 +135,7 @@ def run():
             need(all(8*z[3] < 18 <= 16*z[3] and z[3] < 9 for z in data.values()),
                  "three and four old bits, long reading control")
             need([z[0] for z in data.values()] == [179, 178, 178]
-                 and all(v > Q(1, 1024) for _, _, v, _ in data.values()),
+                 and all(z[2] > Q(1, 1024) for z in data.values()),
                  "one fixed finite register kills the non-solution")
         else:
             need(data[16][0] < data[64][0] < data[256][0]
