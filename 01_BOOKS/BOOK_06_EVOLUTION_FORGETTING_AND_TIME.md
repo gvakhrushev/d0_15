@@ -29,7 +29,7 @@ $$
 This update is generally nonlinear in $\rho$. Summing all outcomes yields a trace-preserving
 channel for a complete instrument. A normalized outcome can lower entropy. Measuring a
 maximally mixed qubit in an orthonormal basis and retaining one outcome gives a pure state.
-Even a trace-preserving reset to a pure state lowers the entropy of the maximally mixed input.
+Even a trace-preserving reset to a pure state lowers the entropy of the maximally mixed input. [Section 06.43](#0643-which-payments-does-one-complete-delivery-determine) tests completeness before conditioning on delivery.
 
 **Choice of history.** At one level the scene $K(9,11,13)$ has automorphism group $S_9\times S_{11}\times S_{13}$ and a 12-dimensional vertex
 commutant (`D0-RAW-HISTORY-CATEGORY-001`). A rule for extending a history
@@ -2047,3 +2047,43 @@ Indeed one can split a smaller cover to size $w$. For each ordered composition o
 For $N=225$ and $w=25$ this is below $3.15\cdot10^{-140}$. The bound is for a fixed sampling model and a fixed test. Selection after searching intervals, correlations or a different measure require their own analysis. The [order command](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#проверить-только-порядок) needs no clock to falsify this specific sampling model. A compatible order alone supplies neither volume nor a dynamical law.
 
 For example, pass `{"N":5,"edges":[[0,1],[0,2],[1,3],[2,3],[3,4]]}` as the contents of `order.json` to `interval.py --order order.json`. The two chains `(0,1,3,4)` and `(2)` cover all events. The incomparable pair `(1,2)` proves that one chain cannot suffice.
+
+## 06.43 Which payments does one complete delivery determine?
+
+Could an apparatus lose an old name on the way to a correct final report? Consider a finite trial that delivers *resolved histories*, including refusals, at their absolute probabilities $P_w$. A history $w$ consists of a starting name and one transition per stage. The distribution $P$ sums to one. At each stage let $q_e$ be the marginal probability of transition $e:i\to k$ and $\mu_i,\mu'_k$ the input and output marginals. Histories may branch or merge.
+
+Use the [work and information rule](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) on the very same transitions. Write $r_e=p^{c_e}$ for the weight of gross work and $s_i=p^{I_i},u_k=p^{I'_k}$ for the weights of the two credits. A common prefix code for the whole stage gives $\sum_e r_e\le1$. Require $s_i\ge\mu_i$, $u_k\ge\mu'_k$ and starting weights $\sum_i\nu_i\le1$. Assume that the complete trial has no additional amplification, so that
+
+$$
+ P_w\le R_w=\nu_{i_0}\prod_{e:i\to k\ {\rm in}\ w}\frac{r_e^2}{s_i u_k}.
+$$
+
+This inequality concerns unconditioned outcomes. To check its consequences, denote the prefix entering a stage by $H$, the current input by $i$, the transition by $E$ and its new name by $k$. Relative entropy against a subprobability is $D(a\Vert b)=\sum_j a_j\log(a_j/b_j)$. On the occupied support,
+
+$$
+\begin{aligned}
+ \mathbb E_P\log(P_w/R_w)
+  &=D(\mu_0\Vert\nu)+\sum_{\rm stages}
+    \bigg[I(E;H\mid i)+2D(q\Vert r)+H(E\mid k)\\
+  &\hspace{38mm}+\mathbb E_P\log\frac{s_i u_k}{\mu_i\mu'_k}\bigg].
+\end{aligned}
+$$
+
+To verify the identity, factor $P_w$ into the initial probability and the conditional probabilities of the successive transitions. At one stage the ratio inside the logarithm factors as
+
+$$
+ \frac{P(E=e\mid H)}{q_e/\mu_i}
+ \left(\frac{q_e}{r_e}\right)^2
+ \frac{\mu'_k}{q_e}\frac{s_i u_k}{\mu_i\mu'_k}.
+$$
+
+The left side of the balance is nonpositive and each term on the right is nonnegative. Thus $k$ determines the full incoming transition, the transition law depends only on $i$, and on every occupied transition
+
+$$
+ r_e=q_e=\mu'_k=u_k,\qquad s_i=\mu_i,\qquad
+ r_e^2/(s_i u_k)=\mu'_k/\mu_i .
+$$
+
+Consequently a stage with no increase in the number of occupied names is a permutation with unit transmission. If the initial mass is one and each binary split uses one codeword of integer length per transition, $p^a+p^b=p^m$ forces the child lengths to be $m+1,m+2$. Both exceed $m$ and $2p^{m+2}<p^m$. This argument neither determines the order of the two letters nor covers a split into packets of codewords.
+
+Multiplying every amplitude at a stage by the same factor below one leaves a normalized report unchanged. The absolute bound can then fail. Also, when paths interfere, a reported terminal name need not resolve them. The [balance with a common output](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#3-если-несколько-путей-дают-один-результат) specifies the extra evidence needed from the credits. The [two experiments in Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) retain their own calibration. Neither experiment requires recording the path during coherent transfer.

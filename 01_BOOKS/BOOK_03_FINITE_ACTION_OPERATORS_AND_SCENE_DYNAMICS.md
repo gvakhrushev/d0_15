@@ -1239,7 +1239,7 @@ The calculation assumes those resources and access to the joint test.
 The [application to one family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) uses two previous questions. A holder must recover an earlier letter on the first return of its address. The next holder must also be able to repeat the old answer about the preparation. These requirements are set before choosing fields.
 
 **First return.** Let $W$ be the exchange of the old and new letters, $F$ the forward computation and $C_*$ the controlled involution. The first return uses $V=WF^{-1}C_*FW$. Here $W$ names an exchange, distinct from the field functional $W_h$ below.
-A second pass gives $V^2=I$ even on an erroneous input. The old holder can ask for its letter after the first pass, before seeing the last new one. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) explains the information loss and [§03.27.4](#03274-which-old-address-would-fail-first) gives an address that detects it.
+A second pass gives $V^2=I$ even on an erroneous input. The old holder can ask for its letter after the first pass, before seeing the last new one. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) explains the information loss and [§03.27.4](#03274-which-old-address-would-fail-first) gives an address that detects it. A [different test](#can-the-first-return-be-left-unread) keeps the clock unchanged and asks which comparison can still be made at the end.
 
 **Price.** A comparison after both passages can miss a common charge. Keep the earlier handover available on a separate repetition, with identical preparation, prices and connections. Its probability bounds the absolute scale. A coherent repetition tests the individual paths. [The calculation below](#how-the-early-receipt-fixes-the-price) gives unit transmission relative to the prescribed name weights at both ends of each variation.
 
@@ -1299,7 +1299,7 @@ $$
  \Xi'_k=2P_{<k}\Gamma_k .
 $$
 
-Here $P_{<k}$ is the number of old copies. Both the change and the gain have doubled. This is why the same normalized comparison applies. Using a polar normalization in just one of the two experiments would lose the bound on $Z$.
+Here $P_{<k}$ is the number of old copies. Both the change and the gain have doubled. This is why the same normalized comparison applies. Using a polar normalization in just one of the two experiments would lose the bound on $Z$. If a single instrument delivers resolved histories at their absolute paid weights, [the balance of the whole delivery](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0643-which-payments-does-one-complete-delivery-determine) also determines the transitions.
 
 #### How precisely must the two probabilities be known?
 
@@ -1541,6 +1541,24 @@ $$
 This tends to zero on a fixed window with $Nh^4$ bounded. The same bound controls the current covector error when the signs are available. A further lift needs the bound multiplied by its norm to vanish. Previous issues and changes of work still need their own controls.
 
 [Run the inverse check](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#что-видно-при-первом-возврате). This is a diagnostic on reproducible ranked replies, including failed trials. It assumes access to the indicated preparations. It gives the early holder no extra wire. Counting retrospective queries says nothing about the physical cost of adding a new measurement.
+
+#### Can the first return be left unread?
+
+**A conditional alternative.** Keep both paid passes, the calibrated charge above and the two versions open at each address. The initial issue before there is an old letter retains the original comparison of marks. On later issues remove the right to recover the old letter in the middle. The question at the end is whether the two commands to exchange letters in the **first** pass agreed. The commands are distinguishable by their actions on AB even when the actual letters being exchanged happen to agree.
+
+In the [switch circuit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы) the first command tests whether a designated pair $h_m$ reads BA. At the turn the circuit reverses $h_{1-B}$ when the check succeeds. The second command tests $h_m$ again. Here $B$ is the delivered bit. Thus the flag $D(x)$ for different commands on a signed input $x$ is one precisely when the switch is enabled, the check succeeds and $B\ne m$. Each wrong interior answer has such an input. Choose both pairs AB, present the version in question and fill the other positions correctly. The first exchange is then idle, so it cannot change the address of the error. Conversely every flag identifies a wrong interior answer.
+
+After the second pass all words have returned. On separate trials the output labels after the final permutation identify every $x$. On the coherent trial write $\Omega=\sum_x\sqrt{\mu_x}|x\rangle$ for the same delivery, with all $\mu_x>0$ and total mass one. The early receipt $e$ involves no exchange. Comparing the commands on the signed inputs specifies two rates
+
+$$
+ 0,\qquad r=\sum_x\mu_x D(x).
+$$
+
+Now require that these rates can be reproduced on $e,\Omega$ **with the answer about the origin retained**. This is a physical assumption about one apparatus. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) gives the minimum possible error $p^2r$ for an exact origin reading. Consequently $r=0$. Positive weights force every interior answer to be right. This recovers $H\le g$ for both signs at every free coordinate. Conversely the paired order with $H\le g$ always gives equal commands. The old receiver and the constant answer “no difference” then suffice.
+
+Even errors tending to zero suffice if the question is kept fixed. The masses of all continuations of an old name sum to its original mass. At a finite issue where no order works each order has an offending name of mass at least $\min_x\mu_x>0$. In contrast, always asking about the **newest** issue can miss every error. Already $d$ fresh pairs required to be AB or BA have total probability $(2p^3)^d$, which tends to zero. A reader always denying a discrepancy then appears accurate on arbitrary fields.
+
+[The calculation with both errors and the full price](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/ONE_QUESTION_RU.md#7-от-ответа-до-физического-уравнения) keeps the heat difference zero even away from a solution since $V^2=1$. It gives the same gain and [both directions of the field test](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record). If the holder may choose either question on its own, $V^2=1$ lets both individual tests succeed on wrong fields as well. The alternative has no separate acceptance in the [assembly](../02_REGISTRY/gr_assembly/VIEW.md).
 
 ### 03.27.5 Read the field equations before the return
 

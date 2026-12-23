@@ -1719,7 +1719,7 @@ P_{N+1,N}D_{N+1}=D_NP_{N+1,N},
 P_{N+1,N}R_{N+1}=R_NP_{N+1,N}.
 $$
 
-Check both relations. Projection onto the first coordinate of a lower triangular matrix can preserve the amplitude and lose part of its squared norm. Conversely, with an isometric inclusion $W$ and projection $W^\dagger$, write $D=D_N$ and $D'=D_{N+1}$. The two relations give $D'W=WD$. The projection of $D'W$ onto the old space is $WD$ and the norms agree on every input. [One delayed output](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) detects a changed old letter on a proposed clock. See the [test on a continued record](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-проверить-совместимость-при-продлении).
+Check both relations. Projection onto the first coordinate of a lower triangular matrix can preserve the amplitude and lose part of its squared norm. Conversely, with an isometric inclusion $W$ and projection $W^\dagger$, write $D=D_N$ and $D'=D_{N+1}$. The two relations give $D'W=WD$. The projection of $D'W$ onto the old space is $WD$ and the norms agree on every input. [One delayed output](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) detects a changed old letter on a proposed clock. The two identities apply to a specified old detector. They do not make each question first defined at the finer stage into a previously issued one. See the [test on a continued record](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-проверить-совместимость-при-продлении).
 
 ## 01.16 Condensed finite stages and response-order comparison
 
@@ -2677,6 +2677,28 @@ There is a simple test even when the processor may drop outcomes. Suppose the tw
 For a [staged protocol](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#4-как-проверять-протокол-по-стадиям), marginalize all future outputs before checking a prefix. Later choices cannot change the law already received. In addition, the local action must be a function of the actual predecessors available to its holder. A perfectly reversible global permutation may fail this second test. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) applies the distinction to causal order.
 
 The input distribution matters even for a deterministic clock. In the [four-position calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py), two permutations $P,R$ of 65,536 words disagree on 65,280 successors. The answers $[y=Px]$ and $[y=Rx]$ differ on two values of $y$ for each such $x$. The fraction is $255/8388608$ on independent uniform pairs but $255/256$ on uniform pairs $(x,Px)$. A small error measured on independent inputs may thus miss most errors on actual continuations. See the [order of events in the same two routes](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points).
+
+### What can still be asked after an exact answer?
+
+Here is a case where the cost of replacing an experiment rules out a field configuration. Two orthogonal preparations have to be identified without error. In the plane spanned by an early receipt $e$ and a complete later delivery $\Omega$, put
+
+$$
+ p=\varphi^{-1},\qquad q=p^2=1-p,\qquad
+ \xi_0=\sqrt p\,e+\sqrt q\,\Omega,\qquad
+ \xi_1=-\sqrt q\,e+\sqrt p\,\Omega .
+$$
+
+Keep the answer. On separate trials give the same instrument either $e$ or $\Omega$, with no tag saying which. What can it report about a second question? Even if it keeps additional quantum memory, the probabilities of a later yes must be
+
+$$
+  E=p u+q v,\qquad B=q u+p v,\qquad 0\le u,v\le1 .
+$$
+
+Indeed, a joint outcome with first answer 0 has a positive effect with zero expectation on $\xi_1$. It annihilates $\xi_1$. Its compression to the plane is a multiple of $|\xi_0\rangle\langle\xi_0|$. Interchange the answers for the other branch. This uses [exact verification](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003a-exact-verification-forces-orthogonal-registration-supports) and works for any later processing that leaves the first answer on record. Conversely a reader with randomization can use the two probabilities $u,v$ after the first answer.
+
+Suppose the second question has target rates $0,r$ on these inputs. Since $qB\le pE$, the smallest possible maximum error is $qr$, attained at $u=0,v=r$. In particular the two readings can coexist exactly only if $r=0$. If $\epsilon$ is the sum of the two error probabilities for the first question and $\delta$ bounds both errors in the second, the [estimate with imperfect answers](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/ONE_QUESTION_RU.md#2-цена-сохранения-двух-частот) gives $qr\le2(\epsilon+\delta)$. The [optimal tradeoff](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/ONE_QUESTION_RU.md#4-сколько-ошибок-неизбежно) allows arbitrary positive measurements. An instrument restricted to specific operations can do worse.
+
+[Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread) constructs $r$ by comparing two switch commands. Both questions separately can have an exact answer for **any** $r$. The physical issue is whether the comparison can still be made while the other answer is retained. Two registered lines in the [verification contract](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean) specify who can compare a given pair. They do not supply that joint operation.
 
 ### What can fresh letters reconstruct?
 
