@@ -39,7 +39,10 @@ MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted 
            "Diameter Channels Rebind Unseen CutFinish Coherence Clearance "
            "CommonCode Orbit ReturnCost CodedBill OneCode Socket "
            "Toll IntegerFees FirstMoment FeesAtWork TailPower Unstable PowerTransfer "
-           "Join WireBill NamedLink Anchor DirectFee OrderBill OrderCost SingleBranch CopyMean").split()
+           "Join WireBill NamedLink Anchor DirectFee OrderBill OrderCost SingleBranch CopyMean "
+           "Flow PastFlow LogFlow PathCharge HistoryFlow PairedFlow Interfere "
+           "PointerFlow Allot CreditFlow ClockFlow GoldenFlow WorkFlow "
+           "DetailFlow ExchangeFlow TowerFlow CheckFlow").split()
 
 
 def run(*args, cwd=ROOT, env=None):
@@ -106,7 +109,7 @@ def checks():
     for check in ("charges.py", "delay.py", "observer.py", "volume.py", "history.py",
                   "tail.py", "currents.py", "periodic.py", "waves.py", "agreement.py", "flags.py",
                   "means.py", "memory.py", "sweep.py", "cuts.py", "old_zero.py",
-                  "wire_cycle.py", "raw_fee.py", "joined.py"):
+                  "wire_cycle.py", "raw_fee.py", "joined.py", "flow.py"):
         value = json.loads(run(sys.executable, "-B", "-W", "error", str(HERE / check)))
         print(check, json.dumps(value, sort_keys=True))
     raw = run(sys.executable, "-B", "-W", "error", str(HERE / "check_access.py"))
