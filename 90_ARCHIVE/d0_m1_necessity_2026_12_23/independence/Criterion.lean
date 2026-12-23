@@ -7,7 +7,7 @@ Compare existence of one success cofinally to full programmability. This
 does not force nature to execute the program or supply the apparatus.
 -/
 namespace D0.Independent
-open Filter Topology D0.GRFinish
+open Filter Topology D0.GRFinish D0GRExecution
 noncomputable section
 
 abbrev Program := ∀ r : Reading, Order r
@@ -21,6 +21,76 @@ theorem common_program : ∃ p : Program, ∀ r, r.possible → (p r).good := by
     exact ⟨⟨Equiv.refl _,Equiv.refl _,fun _ => Equiv.refl _⟩,
       fun k => False.elim (h k)⟩
   exact Classical.skolem.mp works
+
+/- Eventual implementability on the same readings also needs a comparison
+   of the raw remainder with the actual tolerance. -/
+section
+theorem Probe.exact {x : ℝ} (a : Probe x) : a.q.possible ↔ |x| ≤ a.τ := by
+  refine ⟨a.small,fun h => ?_⟩
+  have e : a.τ * Order.H a.q ≤ a.τ * a.q.last.card :=
+    a.count ▸ mul_le_mul_of_nonneg_right h (Nat.cast_nonneg _)
+  have k : Order.H a.q ≤ a.q.last.card := by
+    exact_mod_cast le_of_mul_le_mul_left e a.pos
+  rw [Reading.possible,first_reading_iff]
+  unfold Order.H at k
+  omega
+
+variable {F : Family} {d : Record F} {t : F.Tape} {c : Track d t}
+
+namespace Track.Releases
+variable (u : Track.Releases c)
+
+def sparse := ∃ᶠ n in atTop, ∃ i, (u.address n i).words.verified
+
+def permanent (p : Program) := ∀ᶠ n in atTop, ∀ i,
+  let a := u.address n i
+  Nonempty (Mark a.words.port (a.words.current (fun j => p (a.ask j).q)))
+
+def within := ∀ᶠ n in atTop, ∀ i j, c.err n ≤ ((u.address n i).ask j).τ
+
+theorem enough (s : ℕ → ℝ) (C : ℝ) (pos : 0 < C)
+    (units : ∀ᶠ n in atTop, 0 < s n ∧ ∀ i j, C ≤ s n * ((u.address n i).ask j).τ)
+    (order : Tendsto (fun n => s n * c.err n) atTop (𝓝 0)) : u.within := by
+  filter_upwards [units,order.eventually (gt_mem_nhds pos)] with n pair gap i j
+  exact le_of_mul_le_mul_left (gap.le.trans (pair.2 i j)) pair.1
+
+theorem necessary (h : u.sparse) : ∀ z, c.value z = 0 := by
+  apply c.vanishes u.tolerance u.refine
+  intro k
+  refine (h.and_eventually (u.mesh k)).mono ?_
+  rintro n ⟨⟨i,ok⟩,cover⟩
+  obtain ⟨j,w⟩ := cover i
+  have fit := ((u.address n i).words.capacity.mp ok) j
+  exact ⟨(u.address n i).slot j,w,(mul_le_mul_of_nonneg_left
+    (((u.address n i).ask j).small fit) (c.positive _ _).le).trans (u.scale n i j)⟩
+
+theorem assign (p : Program) (works : ∀ r, r.possible → (p r).good)
+    (threshold : u.within) (zero : ∀ z, c.value z = 0) : u.permanent p := by
+  refine threshold.mono fun n fit i => ?_
+  apply ((u.address n i).words.on_record _).mpr
+  intro j
+  apply works
+  rw [((u.address n i).ask j).exact]
+  have e := c.consistent n ((u.address n i).slot j)
+  rw [zero,zero_div,sub_zero] at e
+  exact e.trans (fit i j)
+
+theorem repeats (present : ∀ᶠ n in atTop, Nonempty (u.A n)) {p : Program}
+    (ok : u.permanent p) : u.sparse := by
+  refine ((ok.and present).frequently).mono ?_
+  rintro n ⟨all,⟨i⟩⟩
+  exact ⟨i,fun j => p (((u.address n i).ask j).q),all i⟩
+
+theorem same_tape (present : ∀ᶠ n in atTop, Nonempty (u.A n)) (room : u.within) :
+    ∃ p : Program, (u.sparse ↔ ∀ z, c.value z = 0) ∧
+      ((∀ z, c.value z = 0) ↔ u.permanent p) ∧ (u.sparse → F.stationary t) := by
+  obtain ⟨p,h⟩ := common_program
+  have b := u.assign p h room
+  exact ⟨p,⟨u.necessary,fun v => u.repeats present (b v)⟩,
+    ⟨b,fun v => u.necessary (u.repeats present v)⟩,fun v => c.paid (u.necessary v)⟩
+
+end Track.Releases
+end
 
 variable {F : Family} {d : Record F}
 
@@ -36,33 +106,18 @@ structure Windows (d : Record F) where
 namespace Windows
 variable (s : Windows d)
 
-def sometimes (t : F.Tape) :=
-  ∃ᶠ n in atTop, ∃ a, ((s.data t).address n a).words.verified
+def sometimes (t : F.Tape) := (s.data t).sparse
 
 def always (t : F.Tape) (p : Program) :=
   ∀ n (a : (s.data t).A n),
     let b := (s.data t).address n a
     Nonempty (Mark b.words.port (b.words.current (fun j => p (b.ask j).q)))
 
-theorem weak {p : Program} {t : F.Tape} (ok : s.always t p) : s.sometimes t := by
-  apply Eventually.frequently
-  apply Eventually.of_forall
-  intro n
-  obtain ⟨a⟩ := s.occupied t n
-  exact ⟨a,fun j => p (((s.data t).address n a).ask j).q,ok n a⟩
+theorem weak {p : Program} {t : F.Tape} (ok : s.always t p) : s.sometimes t :=
+  (s.data t).repeats (Eventually.of_forall (s.occupied t)) (p := p) (Eventually.of_forall ok)
 
-theorem use {t : F.Tape} (r : s.sometimes t) : F.stationary t := by
-  let u := s.data t
-  apply (s.track t).paid
-  apply (s.track t).vanishes u.tolerance u.refine
-  intro k
-  apply (r.and_eventually (u.mesh k)).mono
-  rintro n ⟨⟨a,ok⟩,fine⟩
-  obtain ⟨j,here⟩ := fine a
-  have cap := ((u.address n a).words.capacity.mp ok) j
-  have obs := ((u.address n a).ask j).small cap
-  exact ⟨(u.address n a).slot j,here,
-    (mul_le_mul_of_nonneg_left obs ((s.track t).positive _ _).le).trans (u.scale n a j)⟩
+theorem use {t : F.Tape} (r : s.sometimes t) : F.stationary t :=
+  (s.track t).paid ((s.data t).necessary r)
 
 theorem install (p : Program) (working : ∀ r, r.possible → (p r).good)
     {t : F.Tape} (h : F.tests t Reading.bound) : s.always t p := by
