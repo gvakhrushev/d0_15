@@ -52,6 +52,16 @@ with the checked base. At Ready a GR research PR must gain at least one
 mandatory obligation and lose none. Keep its proof, independent decision
 and final application in the same PR. Other PRs have no growth requirement.
 
+For mixed PRs the research part determines whether growth is required.
+Book edits alone receive the informational comparison. A new experimental
+driver importing `check_gr_execution` also brings the GR check into scope,
+even if its directory has a neutral name. The comparison reads both Git
+trees and reports the matching source or package README. Use the registered
+task and paths for new research without an explicit reference to §7.
+The summary identifies each recorded reviewer and decision. The digest
+verifies the reviewed material. Reviewer independence and the physical
+argument still require scrutiny.
+
 ## Default GR execution: finish the exact positive nonlinear example
 
 Start from the [main-resident positive nonvacuum recovery](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)

@@ -12,6 +12,12 @@ import gr_firewall as guard
 
 SOURCES = guard.RESEARCH + "sources/"
 PILOT = SOURCES + "d0_two_agent_pilot_2026-11-13/"
+RESEARCH_ROOTS = (SOURCES, guard.RESEARCH + "certificates/", guard.RESEARCH, "03_FORMALIZATION/D0/",
+                  "04_CERTIFICATES/", "05_EXPERIMENTS/", "90_ARCHIVE/")
+GR_REFERENCES = tuple(s.encode() for s in (
+    Path(guard.RUN).stem, Path(guard.LEAN).stem, "D0.GRFinish", "D0.Gravity.",
+    Path(guard.ARGUMENT).name, Path(finish.SCOPE).name, Path(guard.SOURCES).name,
+))
 
 
 def required_inputs(model):
@@ -83,7 +89,42 @@ def compare(root, base, ref="HEAD", *, cached=False, task=None):
     result = delta(before, after)
     result.update(base=base, ref="index" if cached else dest)
     result["scope"] = scope(before, after, paths, task, old)
+    if result["scope"] == "outside":
+        dependency = research_dependency(paths, new, old)
+        if dependency:
+            result.update(scope="GR dependency", dependency=dependency)
     return result
+
+
+def research_dependency(paths, new, old):
+    """Find a direct link to the GR proof, even inside a mixed books/experiment PR."""
+    # Read only Git objects. Test the old tree too, so removing an import or
+    # renaming a directory cannot erase the scope of the work under review.
+    for side, tree in (("after", new), ("before", old)):
+        candidates, guides = {}, {}
+        for path in sorted(paths, key=lambda p: (p.endswith(".md"), p)):
+            root = next((r for r in RESEARCH_ROOTS if path.startswith(r)), None)
+            if not root or path not in tree or path.startswith(PILOT):
+                continue
+            suffix = Path(path).suffix.lower()
+            if suffix not in {".py", ".lean", ".md", ".tex", ".ipynb", ".jl", ".sage"}:
+                continue
+            package, nested, _ = path[len(root):].partition("/")
+            # Top-level programme maps link many theories. A citation there is insufficient.
+            if suffix == ".md" and not nested:
+                continue
+            candidates[path] = path
+            if nested:
+                guides.setdefault(root + package + "/README.md", path)
+        # Prefer direct use in a changed source. A later edit may affect only a helper.
+        for source, path in [*candidates.items(), *guides.items()]:
+            if source not in tree:
+                continue
+            data = tree.blob(source)
+            for marker in GR_REFERENCES:
+                if marker in data:
+                    return {"side": side, "path": path, "source": source, "reference": marker.decode()}
+    return None
 
 
 def research_path(path):
@@ -145,13 +186,16 @@ def summary(change):
              f'Base `{change["base"]}` · checked `{change["ref"]}`',
              f'PR #{change["pr"]} · head `{change["head"]}`',
              "", f'Scope `{change["scope"]}` · gate `{change["gate"]}`', ""]
+    if dep := change.get("dependency"):
+        lines.append(f'- Changed `{dep["path"]}`. Found `{dep["reference"]}` in '
+                     f'`{dep["source"]}` ({dep["side"]}).')
     for kind, side in (("gained", after), ("lost", before)):
         for name in change[kind]:
             witness = side["witnesses"][name]
             decision = witness["decision"]
             link = f'https://github.com/gvakhrushev/d0_15/blob/{decision["ref"]}/{decision["path"]}'
             lines.append(f'- {kind} `{name}` via [`{witness["application"]}`]({link}) '
-                         f'· digest `{witness["digest"]}`')
+                         f'· recorded reviewer `{witness["reviewer"]}` · digest `{witness["digest"]}`')
     for name in change["reviewed_exclusions"]:
         lines.append(f'- Reviewed exclusion `{name}` · no positive credit')
     if not change["gained"] and not change["lost"]:
