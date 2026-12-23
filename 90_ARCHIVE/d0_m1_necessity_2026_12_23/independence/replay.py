@@ -23,7 +23,8 @@ ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted "
            "Sparse Recurrence Joint Presence OneReturn Criterion TwoPorts Rays "
            "Packets Minimax Relay Chain Retained Orientation Intervals Harmonic "
-           "Calibration Rates Menus Fold Detector Schedule Pricing TwoSided Uniform").split()
+           "Calibration Rates Menus Fold Detector Schedule Pricing TwoSided Uniform "
+           "Recheck Carry Kept Five Delayed Visibility").split()
 
 
 def run(*args, cwd=ROOT, env=None):
@@ -87,7 +88,9 @@ def lean(build, reuse):
 
 
 def checks():
-    print(run(sys.executable, "-B", "-W", "error", str(HERE / "charges.py")).strip())
+    for check in ("charges.py", "delay.py", "observer.py"):
+        value = json.loads(run(sys.executable, "-B", "-W", "error", str(HERE / check)))
+        print(check, json.dumps(value, sort_keys=True))
     raw = run(sys.executable, "-B", "-W", "error", str(HERE / "check_access.py"))
     data = json.loads(raw)
     print(json.dumps({key: value for key, value in data.items() if key != "signed"},
