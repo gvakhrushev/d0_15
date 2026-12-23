@@ -82,25 +82,30 @@ def continues :=
   ∃ (p : ∀ n, (z n).Plan) (f : ∀ n, (e n).Listener),
     Flag.projects (fun n => (e n).flag (p n) (f n))
 
+theorem serial (p : ∀ n, (z n).Plan) (f : ∀ n, (e n).Listener)
+    (h : Relay.remembers (fun n => (e n).coefficient (p n) (f n))) :
+    Summable (fun n => (z n).load) := by
+  let c := fun n => (e n).coefficient (p n) (f n)
+  have t : Summable (fun n => 1-|c n|) := Relay.necessary
+    (fun n => sub_nonneg.mpr ((e n).flag (p n) (f n)).power)
+    (fun n => by change |c n| ≤ 1-(1-|c n|); linarith) h
+  obtain ⟨N,w⟩ := eventually_atTop.mp
+    (t.tendsto_atTop_zero.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1/2)))
+  refine (summable_nat_add_iff N).mp ?_
+  apply Summable.of_nonneg_of_le (fun n => by unfold Volume.load; positivity) _
+    ((summable_nat_add_iff N).mpr (t.mul_left 2))
+  intro n
+  let i := n+N
+  have k : 1 - |c i| < 1/2 := w i (Nat.le_add_left N n)
+  have d : |c i| * (z i).load ≤ 1 - |c i| := (e i).variation _ _
+  have a : 0 ≤ (z i).load := by unfold Volume.load; positivity
+  change (z i).load ≤ 2*(1-|c i|)
+  nlinarith only [k,d,a]
+
 theorem series : continues e ↔ Summable (fun n => (z n).load) := by
   constructor
   · rintro ⟨p,f,h⟩
-    let c := fun n => (e n).coefficient (p n) (f n)
-    have t : Summable (fun n => 1-|c n|) := Relay.necessary
-      (fun n => sub_nonneg.mpr ((e n).flag (p n) (f n)).power)
-      (fun n => by change |c n| ≤ 1-(1-|c n|); linarith) (Flag.old h)
-    obtain ⟨N,w⟩ := eventually_atTop.mp
-      (t.tendsto_atTop_zero.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1/2)))
-    refine (summable_nat_add_iff N).mp ?_
-    apply Summable.of_nonneg_of_le (fun n => by unfold Volume.load; positivity) _
-      ((summable_nat_add_iff N).mpr (t.mul_left 2))
-    intro n
-    let i := n+N
-    have k : 1 - |c i| < 1/2 := w i (Nat.le_add_left N n)
-    have d : |c i| * (z i).load ≤ 1 - |c i| := (e i).variation _ _
-    have a : 0 ≤ (z i).load := by unfold Volume.load; positivity
-    change (z i).load ≤ 2*(1-|c i|)
-    nlinarith only [k,d,a]
+    exact serial e p f (Flag.old h)
   intro h
   choose p sorted using fun n i => ((z n).probe i).load
   let f := fun n => (e n).balanced (p n)
