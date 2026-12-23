@@ -134,7 +134,7 @@ def omissions():
                     old=(x^y)&~(1<<j)==0
                     require(new==(x^y in (0,S)),"exact omitted answer")
                     if mask:
-                        require(not new or x==y or (x^y).bit_count()>1,"not an atomic question")
+                        require(not new or x==y or bin((x^y)).count("1")>1,"not an atomic question")
                     trials+=1
                     changed+=new!=old
     return {"trials":trials,"changed":changed}

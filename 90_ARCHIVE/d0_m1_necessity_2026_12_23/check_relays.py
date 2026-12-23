@@ -15,7 +15,8 @@ def require(ok, where):
 
 def one_layer(n, source, target):
     perm = list(range(n))
-    for x, y in zip(sorted(source-target), sorted(target-source), strict=True):
+    require(len(source-target) == len(target-source), "mismatched exchange sets")
+    for x, y in zip(sorted(source-target), sorted(target-source)):
         perm[x], perm[y] = y, x
     require(all(perm[perm[i]] == i for i in range(n)), "mutually disjoint exchanges")
     require({perm[i] for i in source} == target, "image")
