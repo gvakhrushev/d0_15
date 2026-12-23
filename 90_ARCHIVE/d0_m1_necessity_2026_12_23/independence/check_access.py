@@ -171,8 +171,9 @@ def physical_exchange():
         checks.append({"after_g": answer, "m": m, "interior": inside, "wrong": wrong, "claim": claim,
                        "loss_count": conflicts, "lost_mass": r, "gap": gap, "defect": defect})
     from first_port import compare
+    from borrowed_pair import verify
     return {"states_per_case": len(x), "ports": probe.ports, "cases": checks,
-            **compare(probe, tables, (add, scale, power, mul))}
+            **compare(probe, tables, (add, scale, power, mul)), **verify(probe, tables)}
 
 
 def price():

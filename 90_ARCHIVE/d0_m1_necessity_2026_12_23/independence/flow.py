@@ -196,7 +196,8 @@ def test_exchange(size):
     a = p**(size-2)
     b = p**(swapped-2)
     close([a.sum(), b.sum()], np.ones(2), "same source after the exchange")
-    cost = float(a @ (swapped-size))
+    # Direct sums also work with strict warning checks on macOS Accelerate.
+    cost = fsum(a * (swapped - size))
     loss = 0.
     old = a.copy()
     v = np.sqrt(b)
@@ -209,7 +210,7 @@ def test_exchange(size):
         detail = short*vb-long*va
         loss += float(np.sum((short*detail)**2))
         v = short*va+long*vb
-    close(v, [np.sqrt(a) @ np.sqrt(b)], "actual J after g")
+    close(v, [fsum(np.sqrt(a) * np.sqrt(b))], "actual J after g")
     gap = np.sum((np.sqrt(a)-np.sqrt(b))**2)
     need(p**2/2*gap <= loss + 2e-15 and loss <= gap+2e-15, "weighted details")
     if np.array_equal(size, swapped):

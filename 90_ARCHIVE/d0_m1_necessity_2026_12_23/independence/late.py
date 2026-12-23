@@ -103,6 +103,10 @@ class Late:
         # Three rows per prefix, all unaltered. Apply G^T to the last
         # two and G to the preceding row and the difference component.
         original = previous['R'][:, 1:].tocsr()
+        self.dated = {name: (original[last_a+offset, :].tocsr(),
+                              R[last_a+offset, 1:].tocsr())
+                      for name, offset in (("P", 0), ("Q", 1))}
+        need(np.all(diag[last_a+1] == 0), "dated Q references")
         level = original[pre_a, :].toarray()
         fresh = original[last_a, :].toarray().reshape(old//4, 2, old)
         signal = np.sum(fresh*fresh, axis=(0, 1))
