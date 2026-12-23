@@ -1625,6 +1625,72 @@ class AssemblyTests(unittest.TestCase):
                   p.SOURCES + "d0_cmb_heat_window_2026_11_26/check.py"}
         self.assertEqual(p.scope(model, model, others, None, {}), "outside")
 
+    def stage_lean_views(self, claim="old", *, theorem="same", status="OPEN",
+                         gravity=True, support="", bound=False):
+        import generate_lean_views as views
+
+        registry = self.root / "02_REGISTRY"
+        (registry / "claims.csv").write_text(
+            "claim_id,lean_module,lean_theorem,lean_status,release_status,assumption_ids\n"
+            + (f"FIELD,D0.Gravity.Response,{theorem},{status},PROOF-TARGET,\n" if gravity else "")
+            + f"BIT,D0.Example.{claim},bit,LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS,CERT-CLOSED,"
+              f"{'AX' if bound else ''}\n")
+        (registry / "assumptions.csv").write_text(
+            "assumption_id,lean_name,lean_file,claim_id,used_by_theorem\n"
+            "AX,variable,D0/Gravity/Data.lean,FIELD,same\n")
+        (registry / "formal_support.csv").write_text("lean_module\n" + support)
+        for path, render in ((views.ALL, views.render_all), (views.CLAIMMAP, views.render_claimmap)):
+            dst = self.root / path.relative_to(views.ROOT)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(render(registry).encode())
+        self.git("add", "02_REGISTRY", "03_FORMALIZATION")
+
+    def test_progress_compares_complete_lean_records_against_both_git_trees(self):
+        self.finish_fixture()
+        self.stage_lean_views()
+        self.git("commit", "-qm", "one gravity row and one unrelated row")
+        base = self.git("rev-parse", "HEAD").strip()
+        self.stage_lean_views("new")
+        self.assertEqual(gr.gr_progress.compare(self.root, base, cached=True)["scope"], "outside")
+        self.git("commit", "-qm", "regenerate both files for the unrelated module")
+        self.stage_lean_views("new", theorem="changed")
+        # Index and working tree can differ from the revision whose CI event is being tested.
+        self.assertEqual(self.progress_event(base)[1]["gate"], "informational")
+        for changes in ({"theorem": "changed"}, {"status": "LEAN_PROVED"},
+                        {"gravity": False}, {"support": "D0.Gravity.Other\n"}, {"bound": True}):
+            with self.subTest(changes=changes):
+                self.stage_lean_views("new", **changes)
+                self.git("commit", "-qm", "change one protected field")
+                self.assertEqual(self.progress_event(base)[1]["gate"], "STOP")
+                self.assertEqual(self.progress_event(base, draft=True)[1]["gate"], "draft")
+
+    def test_progress_retains_stale_manual_and_mixed_dependencies(self):
+        self.finish_fixture()
+        self.stage_lean_views()
+        self.git("commit", "-qm", "baseline")
+        base = self.git("rev-parse", "HEAD").strip()
+        self.stage_lean_views("new")
+        paths = sorted(gr.gr_progress.LEAN_INDEXES)
+        for name in paths:
+            with self.subTest(name=name):
+                self.stage_lean_views("new")
+                with (self.root / name).open("a") as f:
+                    f.write("-- unregistered change\n")
+                self.git("add", name)
+                self.git("commit", "-qm", "manual edit")
+                self.assertEqual(self.progress_event(base)[1]["gate"], "STOP")
+        stale = self.git("rev-parse", "HEAD").strip()
+        self.stage_lean_views("new")
+        self.git("commit", "-qm", "exact regenerated views")
+        self.assertEqual(self.progress_event(stale)[1]["gate"], "STOP")
+        other = self.root / "03_FORMALIZATION/D0/Mixed.lean"
+        other.write_text("import D0.Gravity.Response\n")
+        self.git("add", "03_FORMALIZATION")
+        self.git("commit", "-qm", "common index and direct import")
+        code, result = self.progress_event(base)
+        self.assertEqual((code, result["gate"], result["dependency"]["source"]),
+                         (2, "STOP", "03_FORMALIZATION/D0/Mixed.lean"))
+
     def test_progress_follows_gr_dependency_in_a_mixed_book_pr_and_its_removal(self):
         self.finish_fixture()
         base = self.git("rev-parse", "HEAD").strip()
