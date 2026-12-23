@@ -115,14 +115,17 @@ def common(probe, cols, d):
         flat = states.reshape(-1, 4)
         target = flat[:, 0]
         close(flat[:, 2], 0, "hidden v on the common input")
-        close(target.conj() @ flat, [1, 0, 0, theta], "actual cross terms on a shared prefix")
-        close(flat.conj().T @ flat,
+        # Use direct contractions here also on backends that warn on complex matmul.
+        close(np.einsum("i,ij->j", target.conj(), flat), [1, 0, 0, theta],
+              "actual cross terms on a shared prefix")
+        close(np.einsum("ij,ik->jk", flat.conj(), flat),
               [[1, 0, 0, theta], [0, 1-theta, 0, 0],
                [0, 0, 0, 0], [theta, 0, 0, theta]], "common prefix channel")
         for s, t in ((0, 1), (np.sqrt(p), -p), (p, 1j*np.sqrt(p))):
             named = flat.reshape(-1, 2, 2) @ np.array([s, t])
             minimum = abs(s)**2+abs(t*theta)**2
-            close(np.sum(np.abs(target.conj() @ named)**2), minimum, "attaining projector")
+            overlap = np.einsum("i,ij->j", target.conj(), named)
+            close(np.sum(np.abs(overlap)**2), minimum, "attaining projector")
             # Read the actual full visible basis. Then forget all but parity.
             left = np.abs(target)**2
             right = np.sum(np.abs(named)**2, axis=1)
