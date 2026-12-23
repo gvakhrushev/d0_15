@@ -2,9 +2,12 @@
 """Verify and assemble an archived D0 recovery bundle from its parts."""
 from __future__ import annotations
 import argparse
+import gzip
 import hashlib
+import io
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import tarfile
 
 ROOT = Path(__file__).resolve().parent
 
@@ -26,6 +29,51 @@ def read_archive(label: str) -> bytes:
     if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
         raise ValueError("complete archive verification failed")
     return data
+
+
+def open_archive(label: str) -> tarfile.TarFile:
+    # The indexes visit members out of order. Inflate the verified chunks once.
+    return tarfile.open(fileobj=io.BytesIO(gzip.decompress(read_archive(label))), mode="r:")
+
+
+def safe_path(value: str) -> PurePosixPath:
+    path = PurePosixPath(value)
+    if path.is_absolute() or not path.parts or any(x in ("", ".", "..", ".git") for x in path.parts):
+        raise ValueError("unsafe archive path: " + value)
+    return path
+
+
+def git_blob(data: bytes) -> str:
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def read_snapshot(path: Path, expected: str) -> bytes:
+    data = path.read_bytes()
+    if git_blob(data) == expected:
+        return data
+    # A checkout can expand LF to CRLF (notably *.ps1). Only the original
+    # manifest blob is admissible, including when CRLF was native to the file.
+    original = data.replace(b"\r\n", b"\n")
+    if git_blob(original) != expected:
+        raise ValueError("Git blob mismatch: " + expected)
+    return original
+
+
+def indexed_blob(archive: tarfile.TarFile, info: dict, sha: str) -> bytes:
+    if "archive_member" not in info:
+        return read_snapshot(ROOT.parents[1] / safe_path(info["branch_archive_path"]), sha)
+    member = archive.getmember(info["archive_member"])
+    if not member.isfile():
+        raise ValueError("blob archive member is not a file")
+    stream = archive.extractfile(member)
+    if stream is None:
+        raise ValueError("unreadable blob: " + sha)
+    with stream:
+        data = stream.read()
+    if hashlib.sha256(data).hexdigest() != info["sha256"] or git_blob(data) != sha:
+        raise ValueError("archived blob mismatch: " + sha)
+    return data
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)

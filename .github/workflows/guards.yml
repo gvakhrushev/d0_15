@@ -129,6 +129,8 @@ jobs:
       - name: Fast tooling controls
         run: |
           python tools/test_task_dispatch.py
+          python tools/test_prune_merged_branches.py
+          python tools/test_archive_recovery.py
           python tools/test_run_research_certs.py
           python tools/test_historical_book_inputs.py
           python tools/test_pilot_historical_inputs.py

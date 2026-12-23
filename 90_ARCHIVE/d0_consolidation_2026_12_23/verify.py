@@ -34,7 +34,7 @@ def verify():
     require(not git('rev-list', '--max-count=1', SNAPSHOT, '--not', 'HEAD'),
             'The snapshot is outside this checkout history')
     rel = HERE.relative_to(ROOT).as_posix()
-    for name, location in [('heads.tsv', rel), ('sources.tsv', ARCHIVE)]:
+    for name, location in [('heads.tsv', rel), ('programs.tsv', rel), ('sources.tsv', ARCHIVE)]:
         oid = git('hash-object', str(HERE / name))
         require(oid == git('rev-parse', f'{SNAPSHOT}:{location}/{name}'),
                 f'Index differs from the snapshot: {name}')
@@ -59,25 +59,69 @@ def verify():
         require(tree.pop(name, None) == row['blob'], f'Missing or changed source: {name}')
     require(set(tree) == {'README.md', 'sources.tsv', 'verify.py'}, 'Unexpected archive content')
     print(len(rows('sources.tsv')), 'archive paths match the indexed Git objects')
-    return heads
+    programs = rows('programs.tsv')
+    seen = set()
+    for row in programs:
+        name = row['file']
+        key = (row['bundle'], name.casefold())
+        require(re.fullmatch(r'[\w.-]+', row['bundle'])
+                and re.fullmatch(r'(?:\w[\w.+-]*/)*\w[\w.+-]*\.(?:py|lean)', name)
+                and key not in seen, f'Invalid or repeated source: {key}')
+        seen.add(key)
+    # Partial clones can omit historical file contents until extraction.
+    reachable = git('rev-list', '--objects', '--no-object-names',
+                    '--missing=print', SNAPSHOT).splitlines()
+    blobs = {row['blob'] for row in programs}
+    absent = blobs.difference(line.lstrip('?') for line in reachable)
+    require(blobs and not absent, f'Unreachable sources: {sorted(absent)}')
+    print(len(programs), 'source paths,', len(blobs), 'distinct objects in',
+          len({r['bundle'] for r in programs}), 'bundles')
+    return heads, programs
+
+
+def new_directory(path):
+    target = Path(path).expanduser().absolute()
+    require(not target.exists() and not target.is_symlink(),
+            'Choose a path that does not yet exist')
+    require(ROOT not in target.resolve().parents, 'Choose a directory outside this checkout')
+    return target
+
+
+def extract(programs, bundle, path):
+    selected = [r for r in programs if r['bundle'] == bundle]
+    require(selected, 'Unknown source set. See the first column of programs.tsv.')
+    target = new_directory(path)
+    # Read the entire set before creating any files. Never execute its contents.
+    contents = {r['file']: subprocess.check_output(
+        ['git', '--no-replace-objects', '-C', str(ROOT), 'cat-file', 'blob', r['blob']]
+    ) for r in selected}
+    target.mkdir()
+    for name, data in contents.items():
+        file = target / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        with file.open('xb') as out:
+            out.write(data)
+    print(target, bundle, len(contents), 'Python and Lean files')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--worktree', type=Path, help='Check out a version in a new directory')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--worktree', type=Path, help='Check out a version in a new directory')
+    mode.add_argument('--bundle', nargs=2, metavar=('NAME', 'DIRECTORY'),
+                      help='Restore only the Python and Lean sources of one original set')
     parser.add_argument('--commit', help='Use an indexed commit instead of the combined replay')
     args = parser.parse_args()
     if args.commit and not args.worktree:
         parser.error('--commit requires --worktree')
-    heads = verify()
+    heads, programs = verify()
+    if args.bundle:
+        extract(programs, *args.bundle)
     if args.worktree:
         rev = args.commit or SNAPSHOT
         require(rev == SNAPSHOT or rev in {row['commit'] for row in heads},
                 'Specify a full commit id from heads.tsv')
-        target = args.worktree.expanduser().absolute()
-        require(not target.exists() and not target.is_symlink(),
-                'Choose a path that does not yet exist')
-        require(ROOT not in target.resolve().parents, 'Choose a directory outside this checkout')
+        target = new_directory(args.worktree)
         git('worktree', 'add', '--detach', str(target), rev)
         print(target, rev)
 

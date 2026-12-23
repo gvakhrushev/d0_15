@@ -20,8 +20,11 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
+      # A closed PR can point to a historical merge with obsolete protections.
       - uses: actions/checkout@v4
-      - name: Prune merged and audited stale branches
+        with:
+          ref: refs/heads/main
+      - name: Remove exact merged heads included in main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tools/prune_merged_branches.py

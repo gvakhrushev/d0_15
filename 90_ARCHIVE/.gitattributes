@@ -1,0 +1,4 @@
+# Restore byte-verified historical files unchanged on all checkouts.
+d0_local_sources_2026_12_23/** -text
+d0_local_sources_2026_12_23/papers/*.pdf binary
+d0_consolidation_2026_12_23/*.tsv text eol=lf

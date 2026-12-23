@@ -3,25 +3,13 @@
 from __future__ import annotations
 import argparse
 import gzip
-import io
-import hashlib
 import json
-import os
 from pathlib import Path, PurePosixPath
-import tarfile
 import unicodedata
-from assemble_archive import read_archive
+from assemble_archive import indexed_blob, open_archive, safe_path
 
 ROOT = Path(__file__).resolve().parent
 
-def git_blob(data: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
-
-def safe_path(value: str) -> PurePosixPath:
-    path = PurePosixPath(value)
-    if path.is_absolute() or not path.parts or any(x in ("", ".", "..", ".git") for x in path.parts):
-        raise ValueError("unsafe archive path: " + value)
-    return path
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -41,7 +29,7 @@ def main() -> int:
     destination.mkdir(parents=True, exist_ok=True)
     index = json.loads((ROOT / "local_branch_blob_index.json").read_text(encoding="utf-8"))
     seen = set()
-    with tarfile.open(fileobj=io.BytesIO(read_archive("local_branches")), mode="r:gz") as archive:
+    with open_archive("local_branches") as archive:
         for item in matches[0].get("unique", []):
             path = safe_path(item["path"])
             if item["mode"] == "120000":
@@ -51,23 +39,7 @@ def main() -> int:
                 raise ValueError("case-insensitive path collision: " + str(path))
             seen.add(key)
             sha = item["sha"]
-            source = index[sha]
-            if "archive_member" in source:
-                member = archive.getmember(source["archive_member"])
-                if not member.isfile():
-                    raise ValueError("blob archive member is not a file")
-                stream = archive.extractfile(member)
-                if stream is None:
-                    raise ValueError("blob archive member cannot be read")
-                data = stream.read()
-                if hashlib.sha256(data).hexdigest() != source["sha256"]:
-                    raise ValueError("SHA-256 mismatch: " + sha)
-            else:
-                archive_path = safe_path(source["branch_archive_path"])
-                repo_root = ROOT.parents[1]
-                data = (repo_root / archive_path).read_bytes()
-            if git_blob(data) != sha:
-                raise ValueError("Git blob hash mismatch: " + sha)
+            data = indexed_blob(archive, index[sha], sha)
             target = destination.joinpath(*path.parts)
             target.parent.mkdir(parents=True, exist_ok=True)
             with target.open("xb") as f:
