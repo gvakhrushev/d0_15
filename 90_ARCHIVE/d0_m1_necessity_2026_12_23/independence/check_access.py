@@ -174,9 +174,11 @@ def physical_exchange():
     from first_port import compare
     from borrowed_pair import verify
     from shared_question import check
+    from local_mark import check as local
     return {"states_per_case": len(x), "ports": probe.ports, "cases": checks,
             **compare(probe, tables, (add, scale, power, mul)), **verify(probe, tables),
-            **check(probe, tables, (add, scale, power, mul))}
+            **check(probe, tables, (add, scale, power, mul)),
+            **local(probe, tables, (add, scale, power, mul))}
 
 
 def price():

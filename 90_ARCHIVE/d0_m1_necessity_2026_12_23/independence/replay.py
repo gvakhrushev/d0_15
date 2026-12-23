@@ -54,7 +54,8 @@ MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted 
            "SignReference GoldenSigns SwitchSign SignedOrigin OriginFrame SignedBill SignPorts LocalTransfer "
            "RoleOrder OldOrder SameSwitch RolePorts OrderApplication "
            "SingleCall RowLoss ShiftOrder FourUses Contrast RankWeights MeasuredRank "
-           "RankCapacity RankBound RankUse BlindWeight").split()
+           "RankCapacity RankBound RankUse BlindWeight "
+           "LocalMark ReadBack MarkedTurn AddressCheck SpareAnswer MarkUse").split()
 
 
 def run(*args, cwd=ROOT, env=None):
