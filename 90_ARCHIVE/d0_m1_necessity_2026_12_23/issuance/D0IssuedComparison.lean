@@ -238,6 +238,24 @@ theorem without_second_iff {Y E Z : Type*} (V : Y × Bool → Y × Bool)
       subst t
       exact h ht he
 
+/-- Compare two actual results of one test. No reference verdict, inverse,
+    choice of input labels or further run is needed for this comparison.
+    Refusal counts if it is one of the reported results. -/
+theorem compare_second {Z : Type*} (q : Bool → Bool → Z)
+    (rename : ∀ a b, q (!a) (!b) = q a b)
+    (live : ∃ a b c d, q a b ≠ q c d) (r s u v : Bool) :
+    s = v ↔ (r = u ↔ q r s = q u v) := by
+  have diag : q true true = q false false := rename false false
+  have cross : q true false = q false true := rename false true
+  have distinct : q false false ≠ q false true := by
+    intro flat
+    have all (a b : Bool) : q a b = q false true := by
+      cases a <;> cases b <;> simp only [diag, cross, flat]
+    obtain ⟨a, b, c, d, diff⟩ := live
+    exact diff ((all a b).trans (all c d).symm)
+  cases r <;> cases s <;> cases u <;> cases v <;>
+    simp [diag, cross, distinct, Ne.symm distinct]
+
 /-- A verdict can include refusal. At fixed context it need only survive
     a simultaneous renaming and have two distinct values somewhere.
     The test need not be specified as equality in advance. -/
@@ -251,20 +269,13 @@ theorem unmarked_iff {Y E Z : Type*}
     let z := V ((V x).1, !(V x).2)
     (∃ b, ∀ t, legal t → e t = e x → (V t).1 = (V x).1 →
       q (V t).1.1 (V t).2 = b) ↔ ¬(legal z ∧ e z = e x) := by
-  have two : ∀ u v : Bool, u = v ∨ u = !v := by decide
-  have separates (r s : Bool) : q r (!s) ≠ q r s := by
-    intro flat
-    have all (u v : Bool) : q u v = q r s := by
-      rcases two u r with h | h <;> rcases two v s with k | k <;> rw [h, k]
-      · exact flat
-      · simpa using (rename r (!s)).trans flat
-      · exact rename r s
-    obtain ⟨a, b, c, d, diff⟩ := live
-    exact diff ((all a b).trans (all c d).symm)
   have rule := without_second_iff V back legal e (fun t => q (V t).1.1 (V t).2) x hx
   dsimp only at rule ⊢
   rw [rule, back]
-  exact ⟨fun h a => separates _ _ (h a.1 a.2), fun h a b => (h ⟨a, b⟩).elim⟩
+  refine ⟨fun h a => ?_, fun h a b => (h ⟨a, b⟩).elim⟩
+  have same := (compare_second q rename live (V x).1.1 (!(V x).2) (V x).1.1 (V x).2).mpr
+    (iff_of_true rfl (h a.1 a.2))
+  exact Bool.not_ne_self _ same
 
 /-- A refusal must be detectable too. Fix everything the verifier sees
     except S. Both second letters occur on successful inputs iff the opposite output
@@ -351,6 +362,7 @@ theorem old_at_first_return (r : Bool → Bool → Bool)
 #print axioms independent_iff_usable
 #print axioms one_hit
 #print axioms without_second_iff
+#print axioms compare_second
 #print axioms unmarked_iff
 #print axioms confirm_iff_both
 #print axioms before_renewal
