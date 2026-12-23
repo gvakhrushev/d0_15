@@ -96,8 +96,6 @@ private def bridge (w r : Word) (x : Fin 8) (i : ℕ) : Prop :=
   w = w.take i ++ ((r ++ (true :: r)) ++ w.drop (i + r.length + 1 + r.length)) ∧
   run ref 0 (w.take i ++ r) = x
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 800000 in
 private theorem coverage :
     ∀ d : Fin 3, ∀ x : Fin 8,
     (∃ i ∈ pairSites d, hit (trial d) p (probe d) x i) ∧
