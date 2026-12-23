@@ -16,7 +16,7 @@ SOURCES = (COMMON / "D0GRExecution.lean", ROOT / "02_REGISTRY/gr_assembly/GRFini
            HERE.parent / "issuance/D0IssuedComparison.lean")
 ORDER = ("D0Response", "D0Comparison", "D0Paired", "D0Application", "D0Measurement",
          "D0Scale", "D0Schedule", "D0Full", "D0Threshold", "D0Occurrence", "D0Holder", "D0Cross",
-         "D0Rounding", "D0History")
+         "D0Rounding", "D0History", "D0Access", "D0AccessPrice", "D0AccessBound")
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 
 
@@ -66,11 +66,15 @@ def run_lean():
                     "crossed_iff", "crossed_finish", "separate_not_crossed",
                     "rounded_plane", "bill_from_either", "measured_lower", "nonstationary",
                     "History.short", "History.retained", "History.full_price", "History.affected",
-                    "History.paid_history", "History.same_launch"):
+                    "History.paid_history", "History.same_launch",
+                    "Access.Setup.can_iff", "Access.Setup.forced", "Access.recover_local",
+                    "Access.orbit", "Access.locked", "Access.counter", "Access.finish_linked",
+                    "Access.exact_capacity", "Access.attained", "Access.audit_eq",
+                    "Access.ninth", "Access.survives", "Access.both_limits"):
             if target+end not in names:
                 raise SystemExit("missing audit target "+end)
         audit = Path(tmp) / "Audit.lean"
-        audit.write_text("import D0History\n" +
+        audit.write_text("import D0AccessBound\n" +
                          "".join("#print axioms "+n+"\n" for n in names), encoding="utf-8")
         result = lean(*options, "-DwarningAsError=true", str(audit))
         all_used = set()

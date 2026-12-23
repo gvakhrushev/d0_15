@@ -22,6 +22,7 @@ sys.path.insert(0, str(SOURCE))
 import check_gr_execution as gr  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from check_criteria import audit  # noqa: E402
+from check_access import graph_test, marker_test, panel_test, sharp_test  # noqa: E402
 
 
 def check(condition, message):
@@ -103,6 +104,7 @@ def lifted(native_data):
     hold_h = np.where(m == 0, h0, h1) == 2
     hold_t = np.where(m == 0, t0, t1) == 2
     count = {}
+    samples = {}
     for mode, both in product(("direct", "comparison"), (True, False)):
         # The crossed control is physically computed at the exchange.
         use = hold_h if mode == "direct" else hold_t[shear]
@@ -155,6 +157,10 @@ def lifted(native_data):
                 # of B's after removing the held a.
                 check(np.all((weight-a)[V] == weight-a), "raw first-return embedding")
             if mode == "comparison" and both and policy[0] == policy[1]:
+                for state in (0, 1):
+                    keep = legal & (m == state)
+                    samples[state, policy[0]] = tuple(row[keep] for row in
+                        (hold_h, hold_t, hold_h[turn], hold_t[turn]))
                 # With a common setting the full first permutation factors as
                 # identity on (a,c) times the motion on the remaining cells.
                 for bit in (32, 1):
@@ -168,6 +174,7 @@ def lifted(native_data):
             check(np.array_equal(np.bincount(weight[V]),
                                  np.array([comb(18, k) for k in range(19)])), "no lost support")
             count[mode, both, policy] = (paid, int(wrong.sum()), int(conflicts))
+    marker_test(samples)
     left = count["direct", True, (0, 0)]
     right = count["direct", True, (1, 1)]
     side = count["comparison", True, (1, 1)]
@@ -225,6 +232,7 @@ def assignment_test():
     tables = list(product((0, 1), repeat=4))
     positions = {t: set(permutations(t)) for t in tables}
     works = local_table()
+    sharp_test(works)
     rows = ["case,goal,left_fits,right_fits"]
     bad_if_paired = 0
     uneven = 0
@@ -400,6 +408,13 @@ def field_test():
                                 check(target*signed > 0, "nonzero issued work sign")
                         # Count actual observations per polarity, with no averaging of signs.
                         excess, last = abs(delta)//32, G//2
+                        total_width = (s//32)*last
+                        if d and a == 5 and side == 1:
+                            check(9*excess > 8*total_width, "positive probe exceeds eight ninths")
+                            # No field equation, approximation or averaging in this test.
+                            front = total_width-excess
+                            check(9*front < total_width and 0 <= front,
+                                  "critical coverage on an actual signed command")
                         needed[run] = max(needed[run], (excess+last-1)//last)
                         check(excess <= (s//32)*last, "pair comparison on the doubling suffix")
                         check((excess > last) == (d != 0 and n > 1024 and a in (1, 5)),
@@ -417,6 +432,8 @@ def field_test():
 
 
 def main():
+    graph_test()
+    panel_test()
     assignment_test()
     lifted([native(i) for i in range(2)])
     field_test()
