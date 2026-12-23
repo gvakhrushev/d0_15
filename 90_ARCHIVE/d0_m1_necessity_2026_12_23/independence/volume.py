@@ -123,6 +123,11 @@ def run():
         out["cut"][profile] = {n: [r[0]] + [f"{float(z):.10g}" for z in r[1:]]
                                for n, r in data.items()}
         if profile == "extra":
+            # For the local test the old register of one signed question
+            # comprises g rows. Three fixed bits suffice for survival,
+            # four admit an erasure. A truth table remains decodable.
+            need(all(8*z[3] < 18 <= 16*z[3] and z[3] < 9 for z in data.values()),
+                 "three and four old bits, long reading control")
             need([z[0] for z in data.values()] == [179, 178, 178]
                  and all(v > Q(1, 1024) for _, _, v, _ in data.values()),
                  "one fixed finite register kills the non-solution")
