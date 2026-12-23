@@ -7,7 +7,7 @@ import sys
 import numpy as np
 import sympy as sp
 
-from check_issuance import old_bit, one_hit, require, without_second
+from check_issuance import old_bit, one_hit, require, unmarked_verdicts, without_second
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "02_REGISTRY/research/sources/d0_gr_2026-11-18"
@@ -42,6 +42,7 @@ def starts():
 
 
 def custody():
+    verdicts = unmarked_verdicts()
     # Independent expansion of (Ск86ю.1) on previous_letter's 256 x 256
     # complete words. Bits 8 and 0 carry a and c. All other bits are live.
     x = np.arange(256*256)
@@ -80,6 +81,13 @@ def custody():
             counts.append(excess)
             # Full M1 comparison at the handover is always accurate.
             require(np.array_equal(a[V] ^ c[V], a ^ c), "simultaneous comparison")
+            # No chosen meaning of the verdict. Check every invariant
+            # table with two answers and a possible refusal.
+            other = V[V ^ 1]
+            for table in verdicts:
+                values = np.asarray(table)[2*a + c]
+                require(np.array_equal(values[V], values), "exchange changed the question")
+                require(np.all(values[V] != values[V[other]]), "second output bypass")
             # A different task accepts exactly on agreement. Both old values
             # succeed, and R is faithful there, even if S loses the challenge.
             accepted = a[V] == c[V]
@@ -104,7 +112,6 @@ def custody():
             if not excess:
                 # Every other output fixed. Reverse both completions.
                 # Even the whole old prefix including a cannot tell them apart.
-                other = V[V ^ 1]
                 require(np.array_equal(other[other], x) and
                         np.array_equal(V[other], V ^ 1), "two compatible completions")
                 require(np.array_equal(other >> 8, x >> 8) and

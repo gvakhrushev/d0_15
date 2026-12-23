@@ -62,6 +62,25 @@ def one_hit():
     print("one conclusive old answer covers both letters on a reversible local test")
 
 
+def unmarked_verdicts():
+    # 0, 1 and refusal. The output symbols have fixed meanings.
+    live = []
+    for q in product(range(3), repeat=4):
+        if q == q[::-1] and len(set(q)) > 1:
+            require(all(q[t] != q[t ^ 1] for t in range(4)), "second letter lost")
+            live.append(q)
+    require(len(live) == 6, "all nonconstant unmarked verdicts")
+    # An old sample can travel with a name change. With the sample fixed
+    # the verdict can then vary and still ignore the second letter.
+    def match(r, sample):
+        return int(r == sample)
+
+    for r, sample in product(range(2), repeat=2):
+        require(match(r, sample) == match(1-r, 1-sample) != match(1-r, sample),
+                "a retained sample makes the first letter sufficient")
+    return live
+
+
 def without_second():
     # The reader sees the first output and one retained bit. Compute all
     # possible verdicts without looking at the second output of this run.
@@ -99,4 +118,5 @@ def without_second():
 if __name__ == "__main__":
     old_bit()
     one_hit()
+    print("nonconstant verdicts on an unmarked pair:", len(unmarked_verdicts()))
     without_second()
