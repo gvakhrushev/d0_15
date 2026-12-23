@@ -1798,6 +1798,20 @@ At fixed entrance charge, $r$ is the absolute price change divided by the gain o
 
 **What would change the result?** In another apparatus the [total deficit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) bounds the archive error if $PT^\dagger TP\le aP$ and $za<1$. A [single bill](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) can bound that deficit. The [alternative test using a change of address](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания) relies on limited access to controlling letters. With unrestricted access in that alternative, opposite changes $\pm\delta$ of the two matter weights can leave a $00$ residual of magnitude $7\delta/75$. The early handover in the two-pass proof detects the common charge without this access restriction.
 
+### Can the same record be used on every finer grid?
+
+Keep separate two statements about the reverse limit. A regular solution may admit a sequence of rounded records even if some **other** sequence approaching that solution fails the finite tests. The [alternative at final delivery](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread) makes the same distinction.
+
+On a box with $N_D=(n/8)^4$, set $M=n^6$, $T=M^2 s_k$, $1\le s_k\le\sqrt n$ with the required divisibilities. The tolerance above is $18/s_k$. Under the [regularity and collar conditions of (Ск67)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77н-как-получить-поле-из-конечных-показаний), the two signed densities converge uniformly over copies to their continuous equations with error $O(h^{1/3})$. Suppose a single old copy has feasible tables at arbitrarily fine levels for **every** site, row and sign on that copy. If $s_k\to\infty$, a nonzero limiting equation is impossible. It would be bounded away from zero on an interior neighbourhood reached by each sufficiently fine grid. Thus all the equations vanish. With the further bound $s_k=o(n^{1/3})$, the error now fits the tolerance for *all* copies on every sufficiently fine level. One rule pairing equal answers suffices on the original data.
+
+For $s_k=\sqrt n$ the last inference can fail. In the [flat-limit example](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/ONE_RETURN_RU.md#когда-подходит-та-же-запись), put $n=4^k$ and $b=2^{\lfloor2k/3\rfloor}$ on selected levels. Before rounding, one coframe entry at site $j$ is $1+A h^2(j/b)/(1+(j/b)^2)$, with fixed $A>0$. Take the flat data on all other levels. Both sides of row 29 on the selected grids have absolute density
+
+$$
+ \frac{Ab}{2(1+b^2)}+O(h^4).
+$$
+
+It tends to zero, yet its ratio to $18/\sqrt n$ grows without bound. A regular solution still has the $O(h)$ **constructed** recovery above. An admissible slower choice such as $s_k=2^{\lfloor k/2\rfloor}$ gives the stronger conclusion on the same data once the corresponding widths, price and gain are used throughout.
+
 ## 07.53 Which equation is missing?
 
 **A conditional reduction.** The [closure study, §§3–12](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#7-остаётся-одна-константа) identifies a precise way in which local field tests can miss a solution of the wrong equations. The missing number can be checked at one point of a smooth connected region. [§07.54](#0754-what-one-causal-interval-can-measure) gives a second way to measure it. Neither calculation makes a probe compulsory.

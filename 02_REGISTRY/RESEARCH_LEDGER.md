@@ -32,6 +32,14 @@ This result leaves the general `GR_closed=false` flag and public claims
 unchanged. M1 alone does not select this apparatus. Other matter,
 global continuation and the original RAW-216 question remain separate.
 
+### Which assumptions can be weakened?
+
+* [Access at the first return](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread) can be replaced by a joint test at the end. The [two rates](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/ONE_QUESTION_RU.md) must be reproducible **while the origin answer is retained**. Independent success on separate trials fails to imply the field equations.
+* [A complete delivery](../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0643-which-payments-does-one-complete-delivery-determine) can determine the paid transfer at every step if the raw path weights dominate the absolute resolved probabilities and the work and credit bounds hold. A conditional distribution alone loses the common scale.
+* [Recovery on a prescribed record](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#can-the-same-record-be-used-on-every-finer-grid) is stronger than recovery of the limiting solution. A sequence approaching flat fields can miss the original tolerance infinitely often.
+
+These are conditional extensions. The two accepted tests below and their pinned decisions stay in force.
+
 ### Decide before calculating
 
 Apply the [M1 argument](research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
