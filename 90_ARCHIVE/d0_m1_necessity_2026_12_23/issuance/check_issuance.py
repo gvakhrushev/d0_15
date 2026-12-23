@@ -66,8 +66,11 @@ def unmarked_verdicts():
     # 0, 1 and refusal. The output symbols have fixed meanings.
     live = []
     for q in product(range(3), repeat=4):
-        if q == q[::-1] and len(set(q)) > 1:
-            require(all(q[t] != q[t ^ 1] for t in range(4)), "second letter lost")
+        # Compare two actual trials. No chosen reference pair or inverse map.
+        recovers = all(((s == v) == ((r == u) == (q[2*r+s] == q[2*u+v])))
+                       for r, s, u, v in product(range(2), repeat=4))
+        require(recovers == (q == q[::-1] and len(set(q)) > 1), "relative comparison")
+        if recovers:
             live.append(q)
     require(len(live) == 6, "all nonconstant unmarked verdicts")
     # An old sample can travel with a name change. With the sample fixed

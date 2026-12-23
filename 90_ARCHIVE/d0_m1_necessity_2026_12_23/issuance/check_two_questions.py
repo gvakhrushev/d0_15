@@ -88,6 +88,10 @@ def custody():
                 values = np.asarray(table)[2*a + c]
                 require(np.array_equal(values[V], values), "exchange changed the question")
                 require(np.all(values[V] != values[V[other]]), "second output bypass")
+                # Use all four pairs actually observed, one representative per pair.
+                for i in (0, 1, 256, 257):
+                    same = (a[V] == a[i]) == (values[V] == values[i])
+                    require(np.array_equal(same, c[V] == c[i]), "two issued results")
             # A different task accepts exactly on agreement. Both old values
             # succeed, and R is faithful there, even if S loses the challenge.
             accepted = a[V] == c[V]
