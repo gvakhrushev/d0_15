@@ -148,6 +148,45 @@ def usable := usableOn (fun _ => True)
 theorem usable_iff (s : Bool → Bool) : usable s ↔ s false ≠ s true := by
   simp [usable, usableOn_iff]
 
+/-- Fix the data u seen without the second output. Each implementation
+    can produce both completions. The verifier confirms the rest of the
+    old word from u, including the fact of issue. This forces a separate
+    binary record in each implementation. A single old-word comparison
+    at one completion calibrates that record across implementations. -/
+theorem occupied_word {I X U : Type*} (V : I → X × Bool → U × Bool)
+    (ok : I → X × Bool → Prop) (x : X) (u : U) (s c : Bool)
+    (covers : ∀ i b, ∃ t, V i t = (u,b))
+    (old : ∀ i t, (V i t).1 = u → ok i t ∧ t.1 = x) :
+    (∀ i, usableOn (fun d => ok i (x,d) ∧ (V i (x,d)).1 = u)
+      (fun d => (V i (x,d)).2)) ∧
+    ((∀ i t, V i t = (u,s) → t.2 = c) ↔
+      ∀ i d, (V i (x,d)).2 = s ↔ d = c) := by
+  have lift (i b) : ∃ d, ok i (x,d) ∧ V i (x,d) = (u,b) := by
+    obtain ⟨⟨a,d⟩, h⟩ := covers i b
+    obtain ⟨yes, eq⟩ := old i (a,d) (congrArg Prod.fst h)
+    change a = x at eq
+    subst a
+    exact ⟨d, yes, h⟩
+  have both (i) : usableOn (fun d => ok i (x,d) ∧ (V i (x,d)).1 = u)
+      (fun d => (V i (x,d)).2) := by
+    obtain ⟨a, ha, fa⟩ := lift i false
+    obtain ⟨b, hb, fb⟩ := lift i true
+    rw [usableOn_iff]
+    cases a <;> cases b <;> simp_all [Bool.forall_bool]
+  refine ⟨both, ?_, ?_⟩
+  · intro exactAt i d
+    have same := ((usableOn_iff ..).mp (both i)).1 d
+    refine ⟨fun h => exactAt i (x,d) (Prod.ext same.2 h), ?_⟩
+    rintro rfl
+    obtain ⟨a, _, ha⟩ := lift i s
+    have ad : a = d := exactAt i (x,a) ha
+    subst a
+    exact congrArg Prod.snd ha
+  · rintro read i ⟨a,d⟩ h
+    have eq : a = x := (old i _ (congrArg Prod.fst h)).2
+    subst a
+    exact (read i d).mp (congrArg Prod.snd h)
+
 /-- Only the first holder is tested. The equal input fixes the other
     signal, so one unequal input is decisive. No detector on S is assumed. -/
 theorem unequal_iff (a : Bool) (out : Bool → Bool × Bool)
@@ -364,6 +403,7 @@ theorem old_at_first_return (r : Bool → Bool → Bool)
 #print axioms without_second_iff
 #print axioms compare_second
 #print axioms unmarked_iff
+#print axioms occupied_word
 #print axioms confirm_iff_both
 #print axioms before_renewal
 #print axioms one_certificate
