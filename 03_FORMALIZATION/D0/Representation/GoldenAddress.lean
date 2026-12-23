@@ -657,6 +657,258 @@ theorem deadline_bound {ι : Type*} (s : Finset ι) (I : ℕ → ℕ)
   linarith only [neg l hl hl', neg j hj hj', both.1,
     mul_le_mul_of_nonneg_right p_range.1 (pow_nonneg p_positive.le 3)]
 
+/-! ## Nearest fair choice at a deadline in work
+
+At deadline n+1 the available words have costs n and n+1. A signed count
+is the number marked yes minus the number marked no in the corresponding
+column. Its magnitude and parity are exactly the constraints on the marking.
+-/
+
+private def shift (z : ℤ × ℤ) : ℤ × ℤ := (z.1 + z.2, z.1)
+private def back (z : ℤ × ℤ) : ℤ × ℤ := (z.2, z.1 - z.2)
+private def cap (n : ℕ) := shift^[n] (1, 0)
+private def sameParity (z w : ℤ × ℤ) : Prop :=
+  z.1 % 2 = w.1 % 2 ∧ z.2 % 2 = w.2 % 2
+private noncomputable def readPair (t : ℝ) (z : ℤ × ℤ) : ℝ := z.1 + z.2 * t
+
+private theorem cap_step (n : ℕ) : cap (n+1) = shift (cap n) :=
+  Function.iterate_succ_apply' _ _ _
+
+private theorem cap_nat (n : ℕ) :
+    cap n = ((↑(advance^[n] (1, 0)).1 : ℤ), (↑(advance^[n] (1, 0)).2 : ℤ)) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [cap_step, ih, Function.iterate_succ_apply' advance]
+    simp [shift, advance]
+
+private theorem cap_bounds (n : ℕ) :
+    0 ≤ (cap n).2 ∧ (cap n).2 ≤ (cap n).1 ∧ 0 < (cap n).1 := by
+  induction n with
+  | zero => decide
+  | succ n ih => rw [cap_step]; simp only [shift]; omega
+
+private theorem cap_mono {m n : ℕ} (h : m ≤ n) :
+    (cap m).1 ≤ (cap n).1 ∧ (cap m).2 ≤ (cap n).2 := by
+  induction n, h using Nat.le_induction with
+  | base => exact ⟨le_rfl, le_rfl⟩
+  | succ n h ih =>
+    have := cap_bounds n
+    rw [cap_step]
+    simp only [shift]
+    omega
+
+private theorem back_bounds (m : ℕ) :
+    |(back^[m+1] (1,0)).1| ≤ (cap m).2 ∧ |(back^[m+1] (1,0)).2| ≤ (cap m).1 := by
+  induction m with
+  | zero => decide
+  | succ m ih =>
+    rw [cap_step, Function.iterate_succ_apply' back (m+1)]
+    simp only [shift, back, abs_le] at *
+    omega
+
+private theorem shift_back {m n : ℕ} (h : m ≤ n) :
+    shift^[n] (back^[n-m] (1,0)) = cap m := by
+  rw [show n = m+(n-m) by omega, Nat.add_sub_cancel_left, Function.iterate_add_apply]
+  have hb : Function.LeftInverse shift back := by
+    rintro ⟨a,b⟩
+    simp [shift, back]
+  rw [hb.iterate (n-m) (1,0)]
+  rfl
+
+private theorem parity_iff (n : ℕ) (z w : ℤ × ℤ) :
+    sameParity (shift^[n] z) (shift^[n] w) ↔ sameParity z w := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [Function.iterate_succ_apply' shift n z, Function.iterate_succ_apply' shift n w, ← ih]
+    simp only [sameParity, shift]
+    omega
+
+private theorem cap_mod (n : ℕ) : sameParity (cap n) (cap (n%3)) := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases h : n < 3
+    · rw [Nat.mod_eq_of_lt h]; exact ⟨rfl,rfl⟩
+    obtain ⟨m,rfl⟩ : ∃ m, n = m+3 := ⟨n-3, by omega⟩
+    have hx := ih m (by omega)
+    rw [show (m+3)%3 = m%3 by omega, cap_step, cap_step, cap_step]
+    simp only [sameParity, shift] at *
+    omega
+
+private theorem shift_read {t : ℝ} (ht : t+t^2=1) (z : ℤ × ℤ) (n : ℕ) :
+    readPair t (shift^[n] z) = (1+t)^n * readPair t z := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', pow_succ', mul_assoc, ← ih]
+    simp only [readPair, shift, Int.cast_add]
+    linear_combination -(↑(shift^[n] z).2 : ℝ) * ht
+
+private theorem shift_conjugate {n : ℕ} (hn : 2 ≤ n) {z : ℤ × ℤ}
+    (h₁ : |z.1| ≤ (cap n).1) (h₂ : |z.2| ≤ (cap n).2) :
+    |readPair q (shift^[n] z)| < 1+p := by
+  have hc : ((cap n).2 : ℝ) < (cap n).1 := by
+    obtain ⟨m,rfl⟩ : ∃ m, n = m+1+1 := ⟨n-2, by omega⟩
+    have hx := cap_bounds m
+    rw [cap_step, cap_step]
+    simp only [shift]
+    exact_mod_cast (show (cap m).1 + (cap m).2 <
+      (cap m).1 + (cap m).2 + (cap m).1 by omega)
+  have h₃ : readPair p (cap n) = (1+p)^n := by
+    unfold cap
+    rw [shift_read p_unit_closure]
+    simp [readPair]
+  have hq : |q| = 1+p := by
+    unfold q
+    rw [abs_of_neg (by linarith [p_positive])]
+    ring
+  have h₄ : |readPair q z| < (1+p) * (1+p)^n := by
+    rw [← h₃]
+    unfold readPair
+    have ha : |(z.1 : ℝ)| ≤ (cap n).1 := by exact_mod_cast h₁
+    have hb : |(z.2 : ℝ)| ≤ (cap n).2 := by exact_mod_cast h₂
+    refine lt_of_le_of_lt (abs_add_le _ _) ?_
+    rw [abs_mul, hq]
+    have hp := mul_lt_mul_of_pos_left hc p_positive
+    have hb' := mul_le_mul_of_nonneg_right hb (show 0 ≤ 1+p by linarith [p_positive])
+    have hu := congrArg (fun x : ℝ => (↑(cap n).2 : ℝ)*x) p_unit_closure
+    dsimp at hu
+    linarith
+  rw [shift_read q_root, abs_mul, abs_pow, show 1+q = -p by unfold q; ring,
+    abs_neg, abs_of_pos p_positive]
+  refine lt_of_lt_of_eq (mul_lt_mul_of_pos_left h₄ (pow_pos p_positive n)) ?_
+  rw [mul_left_comm, ← mul_pow, show p*(1+p)=1 by nlinarith [p_unit_closure], one_pow, mul_one]
+
+-- At this scale there are only two possible magnitudes below (1+p)^2.
+private theorem small_rectangle (r : ℕ) (hr : r < 3) (z : ℤ × ℤ)
+    (hm : sameParity z (cap r)) (hq : |readPair q z| < 1+p) :
+    (1+p)^r ≤ |readPair p z| := by
+  have hp : 1/2 < p := by nlinarith [p_positive, p_unit_closure]
+  by_cases h : (1+p)^2 ≤ |readPair p z|
+  · exact le_trans (pow_le_pow_right₀ (by linarith : (1:ℝ) ≤ 1+p) (by omega : r ≤ 2)) h
+  obtain ⟨a,b⟩ := z
+  simp only [readPair, q, abs_lt, not_le] at h hq ⊢
+  have hb : -2 < (b : ℝ) ∧ (b : ℝ) < 2 := by
+    constructor <;> nlinarith [p_unit_closure]
+  have hb' : -2 < b ∧ b < 2 := by exact_mod_cast hb
+  have h0 : cap 0 = (1,0) := rfl
+  have h1 : cap 1 = (1,1) := rfl
+  have h2 : cap 2 = (2,1) := rfl
+  interval_cases r <;> simp only [sameParity, h0, h1, h2] at hm
+  · have hzero : b = 0 := by omega
+    rw [hzero, Int.cast_zero, zero_mul, add_zero, pow_zero]
+    exact_mod_cast (show 1 ≤ |a| by rw [le_abs]; omega)
+  · rw [le_abs, pow_one]
+    rcases (show b = 1 ∨ b = -1 by omega) with h | h
+    · subst b
+      norm_num at hq ⊢
+      have hpos : 0 < a := by exact_mod_cast (show (0:ℝ) < a by linarith)
+      left
+      linarith [show (1:ℝ) ≤ a by exact_mod_cast (show 1 ≤ a by omega)]
+    · subst b
+      norm_num at hq ⊢
+      have hneg : a < 0 := by exact_mod_cast (show (a:ℝ) < 0 by linarith)
+      right
+      linarith [show (a:ℝ) ≤ -1 by exact_mod_cast (show a ≤ -1 by omega)]
+  · exfalso
+    rcases (show b = 1 ∨ b = -1 by omega) with h1 | h1
+    · subst b
+      norm_num at hq h
+      have hpos : 0 < a := by exact_mod_cast (show (0:ℝ) < a by linarith)
+      have := (show (2:ℝ) ≤ a by exact_mod_cast (show 2 ≤ a by omega))
+      linarith [p_unit_closure]
+    · subst b
+      norm_num at hq h
+      have hneg : a < 0 := by exact_mod_cast (show (a:ℝ) < 0 by linarith)
+      have := (show (a:ℝ) ≤ -2 by exact_mod_cast (show a ≤ -2 by omega))
+      linarith [p_unit_closure]
+
+private theorem shifted_parity (n : ℕ) (z : ℤ × ℤ) :
+    sameParity z (cap n) ↔ sameParity (shift^[n] z) (cap (2*n%3)) := by
+  have h := cap_mod (2*n)
+  have h' : shift^[n] (cap n) = cap (2*n) := by
+    unfold cap
+    rw [two_mul, Function.iterate_add_apply]
+  rw [← parity_iff n z (cap n), h']
+  simp only [sameParity] at *
+  omega
+
+private theorem paid_identity (n : ℕ) (z : ℤ × ℤ) :
+    p^n * |readPair p z| = p^(2*n) * |readPair p (shift^[n] z)| := by
+  rw [shift_read p_unit_closure, abs_mul, abs_of_pos (pow_pos (show 0 < 1+p by linarith [p_positive]) n),
+    two_mul, pow_add, mul_assoc, ← mul_assoc (p^n) ((1+p)^n), ← mul_pow,
+    show p*(1+p)=1 by nlinarith [p_unit_closure], one_pow, one_mul]
+
+private theorem ideal_scale (n : ℕ) (hn : 2 ≤ n) :
+    p^(2*n) * (1+p)^(2*n%3) = p^(3 * max 1 (2*n/3)) := by
+  have h : 2*n = 3 * max 1 (2*n/3) + (2*n%3) := by omega
+  conv_lhs => lhs; rw [h, pow_add]
+  rw [mul_assoc, ← mul_pow, show p*(1+p)=1 by nlinarith [p_unit_closure], one_pow, mul_one]
+
+/-- Minimum absolute probability difference between a Boolean event and
+its complement by paid cost n+1. The signed differences a,b of the marks
+in the two columns can be chosen independently within the stated bounds. -/
+theorem paid_bias_minimum (n : ℕ) (hn : 1 ≤ n) :
+    let c := advance^[n] (1,0)
+    IsLeast {w : ℝ | ∃ a b : ℤ, |a| ≤ (c.1 : ℤ) ∧ |b| ≤ (c.2 : ℤ) ∧
+      a % 2 = (c.1 : ℤ) % 2 ∧ b % 2 = (c.2 : ℤ) % 2 ∧
+      w = p^n * |(a : ℝ) + b*p|} (p^(3 * max 1 (2*n/3))) := by
+  let S : Set ℝ := {w | ∃ z : ℤ × ℤ, |z.1| ≤ (cap n).1 ∧ |z.2| ≤ (cap n).2 ∧
+    sameParity z (cap n) ∧ w = p^n * |readPair p z|}
+  suffices h : IsLeast S (p^(3 * max 1 (2*n/3))) by
+    simpa only [S, cap_nat, Prod.exists, sameParity, readPair, and_assoc] using h
+  rcases hn.eq_or_lt with rfl | hn
+  · have hc : cap 1 = (1,1) := rfl
+    have he : p*(1-p)=p^3 := by linear_combination -p * p_unit_closure
+    have hp : 0 < 1-p := by linarith [p_range.2]
+    change IsLeast S (p^3)
+    constructor
+    · refine ⟨(1,-1), by decide, by decide, ⟨by decide, by decide⟩, ?_⟩
+      simpa [readPair, show 1 + -p = 1-p by ring, abs_of_pos hp] using he.symm
+    · rintro w ⟨⟨a,b⟩, ha,hb,hm,rfl⟩
+      simp only [hc, sameParity, abs_le, readPair, pow_one] at *
+      rw [← he]
+      refine mul_le_mul_of_nonneg_left ?_ p_positive.le
+      have ax : a = 1 ∨ a = -1 := by omega
+      have : b = 1 ∨ b = -1 := by omega
+      rw [le_abs]
+      rcases ax with h | h <;> rcases this with t | t <;>
+        subst a <;> subst b <;> norm_num <;>
+        first | linarith [p_positive] | (left; linarith [p_positive])
+  let r := 2*n%3
+  have hr : r < 3 := Nat.mod_lt _ (by decide)
+  have hrn : r < n := by
+    by_cases e : n = 2
+    · subst n; decide
+    · omega
+  constructor
+  · let z := back^[n-r] (1,0)
+    have hz : shift^[n] z = cap r := shift_back hrn.le
+    have he : sameParity z (cap n) := by
+      rw [shifted_parity n, hz]
+      exact ⟨rfl,rfl⟩
+    have hb : |z.1| ≤ (cap n).1 ∧ |z.2| ≤ (cap n).2 := by
+      obtain ⟨m,hm⟩ : ∃ m, n-r = m+1 := ⟨n-r-1, by omega⟩
+      unfold z
+      rw [hm]
+      have h := back_bounds m
+      have ht := cap_mono (show m+1 ≤ n by omega)
+      rw [cap_step] at ht
+      simp only [shift] at ht
+      have := cap_bounds m
+      omega
+    refine ⟨z,hb.1,hb.2,he,?_⟩
+    rw [paid_identity, hz, ← ideal_scale n hn]
+    unfold cap
+    rw [shift_read p_unit_closure]
+    simp [readPair, r, abs_of_pos (pow_pos (show 0 < 1+p by linarith [p_positive]) (2*n%3))]
+  · rintro w ⟨z,h₁,h₂,he,rfl⟩
+    rw [paid_identity, ← ideal_scale n hn]
+    exact mul_le_mul_of_nonneg_left
+      (small_rectangle r hr _ ((shifted_parity n z).mp he) (shift_conjugate hn h₁ h₂))
+      (pow_nonneg p_positive.le _)
+
 end GoldenAddress
 
 end D0

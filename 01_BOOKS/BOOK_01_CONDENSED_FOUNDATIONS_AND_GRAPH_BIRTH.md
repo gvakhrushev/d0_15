@@ -2744,6 +2744,8 @@ To prove this, minimize $z=|2q-1|$ over the attainable probabilities. The case $
 
 Also $z\equiv1\bmod 2G$. The powers of $p$ modulo $2G$ repeat $1,p,1+p$ with period three. Among exponents $2n,2n-1,2n-2$ only $E_D$ is possible. It is attainable. Write $p^{E_D-n}=u+vp$ by the Fibonacci recurrence. Since $1\le E_D-n\le n$, $|u|\le F_{n+1}$ and $|v|\le F_n$. Its coefficients have the parities of $p^{-n}=F_{n+1}+F_np$. So $(F_{n+1}+u)/2,(F_n+v)/2$ are valid counts for one event. The [check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) compares all attainable probabilities up to $D=12$.
 
+An independent [Lean proof](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) (`GoldenAddress.paid_bias_minimum`) gives the least absolute imbalance over both signed count columns with their bounds and parities. It shifts the counts $n$ times, then bounds the value at the other root $-\varphi$. For $n\ge2$ any value below $\varphi^2$ in the scaled comparison has second coefficient $0,1$ or $-1$. The parities again determine the minimum, and reversing the shift constructs a witness.
+
 **Two short experiments that need a long conversion.** Let the available signal and the required success probabilities be
 
 $$

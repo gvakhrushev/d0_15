@@ -1724,7 +1724,7 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "scale_gap;scene_eligible;finite_cost_selector",
       leanStatus := "LEAN_PROVED", releaseStatus := "CERT-CLOSED", status := ClaimStatus.leanFactProved },
     { claimId := "D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001", moduleName := "D0.Representation.GoldenAddress",
-      theoremName := "GoldenAddress.parity_optimum;FiniteSplitEvent.bounds;FiniteSplitEvent.compl;finite_event_iff;exact_address_iff;split_masked_sum;address_prefix_minimum;address_weighted_minimum;GoldenAddress.trialBill_eq;GoldenAddress.fair_work_minimum;GoldenAddress.deadline_bound",
+      theoremName := "GoldenAddress.parity_optimum;FiniteSplitEvent.bounds;FiniteSplitEvent.compl;finite_event_iff;exact_address_iff;split_masked_sum;address_prefix_minimum;address_weighted_minimum;GoldenAddress.trialBill_eq;GoldenAddress.fair_work_minimum;GoldenAddress.deadline_bound;GoldenAddress.paid_bias_minimum",
       leanStatus := "PYTHON_CERTIFIED", releaseStatus := "CERT-CLOSED", status := ClaimStatus.pythonCertClosed },
     { claimId := "D0-TORAL-RETURN-GROUP-LADDER-001", moduleName := "D0.Synthesis.LefschetzZoneExclusion",
       theoremName := "periodic_counts",
