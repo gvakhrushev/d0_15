@@ -50,8 +50,13 @@ For each claim choose one numbered heading in `section`, for example
 Order in a list carries no priority. The section selects the starting
 point for reading, even if the proof is entirely in code. Metrology and
 Lean metadata keep their labels and have no primary book.
-Use `--claim '§07.31a'` for just that section. Use `--claim ID` to see the
-scope, actual ID occurrences and source locations together.
+Use `python3 -B tools/research_find.py '§07.53'` to open a section even
+when it has no registered claim. `--claim '§07.31a'` looks up the exact
+section in the registry. A text match shown separately adds no status.
+Local links refer to files in the checkout. The `pinned` list in JSON holds
+citations to specific repository revisions. The search does not fetch them.
+Use `--claim ID` to see the scope, actual ID occurrences and source locations
+together.
 
 Run `python3 -B tools/validate_repo.py --refresh` from the repository root and
 review the diff. It updates the combined book index, assumption
