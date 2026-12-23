@@ -1,0 +1,23 @@
+import sympy as S
+z=S.sqrt(5)
+p=(z-1)/2
+a=S.sqrt(p);b=-p**3;alpha=a*p;k=2*alpha
+x,y=S.symbols("x y")
+s0=x/(2*p**5)
+s1=y/(2*p**5)
+L=alpha*p*(s0+s1)
+L1=-2*alpha*p
+H=2*alpha
+H1=-2*alpha*(p*p*s0+p*s1)
+K=alpha*(s0*s1-p*s0-p*p*s1)
+M=S.expand(k*(p*p*L-p*L1))
+J=S.expand(2*alpha*b*k*k*(L+L1)+k**3*(p*H1-p*p*H)-2*b*(b*M+k*k*alpha*K))
+gamma=-p**6-2*(x+y)
+T=S.expand(-2*J+4*gamma*M)
+pt={x:0,y:0}
+def val(v):return [S.expand(v).subs(pt),S.N(v.subs(pt))]
+for name,k0 in zip("MJKT",[M,J,K,T]):print(name,S.collect(S.expand(k0),(x,y)),val(k0),[val(k0.diff(u)) for u in (x,y)])
+for sign in [1,-1]:
+    g=[S.simplify((16*p**6*(p*p+p**4)+sign*2*p**3*T.diff(u)).subs(pt)) for u in (x,y)]
+    print(sign,g,list(map(S.N,g)),S.simplify(sum(g)/2))
+    vals=[S.simplify(2*u/sum(g)) for u in g];print(vals,list(map(S.N,vals)),S.simplify(8*(vals[0]-1)/25),S.N(8*(vals[0]-1)/25))

@@ -1,0 +1,110 @@
+
+/-- In one lap the two comparisons in a slot share the old B name.
+Each packet has its own permutation. -/
+def turn (d : E → ℝ) (a b : Bool) : Matrix E E ℝ :=
+  diagonal d * (hits a * (diagonal d * hits b))
+
+theorem turn_comm (d : E → ℝ) (a b : Bool) (g : Equiv.Perm E)
+    (hg : ∀ i, d (g i) = d i) :
+    oneName g * turn d a b = turn d a b * oneName g := by
+  unfold turn
+  rw [← Matrix.mul_assoc, send_mass d g hg, Matrix.mul_assoc, ← Matrix.mul_assoc (oneName g),
+      send_hit, Matrix.mul_assoc, ← Matrix.mul_assoc (oneName g), send_mass d g hg,
+      Matrix.mul_assoc, send_hit]
+  simp only [Matrix.mul_assoc]
+
+theorem turn_sub (d : E → ℝ) (w : ℝ) (g h : Equiv.Perm E)
+    (live : ∀ i, g i ≠ h i → d i = w) (a b : Bool) :
+    turn d a b * (oneName g - oneName h) =
+      (w * (sg a * (w * sg b))) • (oneName g - oneName h) := by
+  simp only [turn,Matrix.mul_assoc,hit_sub,Matrix.mul_smul,mass_sub d w g h live,smul_smul]
+  <;> congr 1 <;> ring
+
+abbrev Mark (Y : Type*) := Bool × Bool × Equiv.Perm Y
+
+def group : List (Mark E) → Equiv.Perm E
+  | [] => Equiv.refl E
+  | u :: us => u.2.2.trans (group us)
+
+def chron (d : E → ℝ) : List (Mark E) → Matrix E E ℝ
+  | [] => 1
+  | u :: us => turn d u.1 u.2.1 * (oneName u.2.2 * chron d us)
+
+def paths (d : E → ℝ) : List (Bool × Bool) → Matrix E E ℝ
+  | [] => 1
+  | u :: us => turn d u.1 u.2 * paths d us
+
+def signs (w : ℝ) : List (Bool × Bool) → ℝ
+  | [] => 1
+  | u :: us => (w * (sg u.1 * (w * sg u.2))) * signs w us
+
+theorem send_paths (d : E → ℝ) (g : Equiv.Perm E) (hg : ∀ i, d (g i) = d i)
+    (us : List (Bool × Bool)) : oneName g * paths d us = paths d us * oneName g := by
+  induction us with
+  | nil => simp [paths]
+  | cons u us ih =>
+    rw [paths, ← Matrix.mul_assoc, turn_comm d _ _ g hg, Matrix.mul_assoc, ih, Matrix.mul_assoc]
+
+def pairs (us : List (Mark E)) := us.map (fun v => (v.1, v.2.1))
+
+theorem separate (d : E → ℝ) (us : List (Mark E))
+    (paid : ∀ u ∈ us, ∀ i, d (u.2.2 i) = d i) :
+    chron d us = paths d (pairs us) * oneName (group us) := by
+  induction us with
+  | nil =>
+    simp only [chron,pairs,List.map_nil,paths,group,Matrix.one_mul]
+    ext i j
+    simp [oneName, Matrix.one_apply]
+  | cons u us ih =>
+    have p : ∀ i, d (u.2.2 i) = d i := paid u (List.mem_cons_self ..)
+    have r : ∀ v ∈ us, ∀ i, d (v.2.2 i) = d i :=
+      fun v hv => paid v (List.mem_cons_of_mem _ hv)
+    change turn d u.1 u.2.1 * (oneName u.2.2 * chron d us) =
+      (turn d u.1 u.2.1 * paths d (pairs us)) * oneName (u.2.2.trans (group us))
+    rw [ih r, ← Matrix.mul_assoc (oneName u.2.2), send_paths d _ p, ← send_seq]
+    simp only [Matrix.mul_assoc]
+
+theorem path_sub (d : E → ℝ) (w : ℝ) (g h : Equiv.Perm E)
+    (live : ∀ i, g i ≠ h i → d i = w) (us : List (Bool × Bool)) :
+    paths d us * (oneName g - oneName h) =
+      signs w us • (oneName g - oneName h) := by
+  induction us with
+  | nil => simp [paths, signs]
+  | cons u us ih =>
+    rw [paths, signs, Matrix.mul_assoc, ih, Matrix.mul_smul, turn_sub d w g h live, smul_smul,
+      mul_comm (signs w us)]
+
+def fixed (g : Equiv.Perm E) : ℝ := ∑ i, if g i = i then (1 : ℝ) else 0
+
+/-- Includes every inactive and malformed name with its own weight.
+Use d = 1 for counts and d = the actual single-packet weights for masses. -/
+theorem same_lap (d : E → ℝ) (w : ℝ) (us vs : List (Mark E))
+    (paid : ∀ u ∈ us, ∀ i, d (u.2.2 i) = d i)
+    (paid' : ∀ v ∈ vs, ∀ i, d (v.2.2 i) = d i)
+    (questions : pairs us = pairs vs)
+    (live : ∀ i, group us i ≠ group vs i → d i = w) :
+    (chron d us).trace - (chron d vs).trace =
+      signs w (pairs us) * (fixed (group us) - fixed (group vs)) := by
+  rw [separate d us paid, separate d vs paid', ← questions,
+    ← Matrix.trace_sub, ← Matrix.mul_sub, path_sub d w _ _ live, Matrix.trace_smul,
+    Matrix.trace_sub,smul_eq_mul]
+  simp [Matrix.trace, Matrix.diag,oneName, fixed]
+
+theorem comparison_loss {X : Type*} [Fintype X] (f wt s : X → ℝ) (k : ℝ)
+    (zero : ∑ x, s x = 0) :
+    ∑ x, ∑ y, f x * (1 - f y) * (wt x * wt y + k * s x * s y) =
+      (∑ x, f x * wt x) * ((∑ x, wt x) - (∑ x, f x * wt x)) -
+      k * (∑ x, f x * s x)^2 := by
+  calc
+    _ = (∑ x, f x * wt x) * (∑ y, (1 - f y) * wt y) +
+        k * (∑ x, f x * s x) * (∑ y, (1 - f y) * s y) := by
+      simp only [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro x _
+      apply Finset.sum_congr rfl
+      intro y _
+      ring
+    _ = _ := by
+      simp only [sub_mul,one_mul,Finset.sum_sub_distrib,zero]
+      ring
+

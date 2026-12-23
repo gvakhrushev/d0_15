@@ -1,0 +1,235 @@
+def compatible_factors():
+    """First coefficients in the four fixed clocks, per four-fold
+    multiplicity.  No four-name component is omitted on a regular clock.
+    """
+    delta = p**3
+    c4 = 2*delta**2-1
+    g = np.array([4*delta**3-3*delta, delta])
+    bare = 4*p**2-delta-g
+    first = 4*p**4+delta+g
+    last = np.full(2,4*p**4-1-c4)
+    ab = np.stack([first,last,first+bare,last+bare])
+    c = (ab[:,0]-ab[:,1])/(ab[:,0]+3*ab[:,1])
+    close(c, [(6-4*math.sqrt(5))/11,0.,0.,.5-math.sqrt(5)/6],
+          "the two different laws which agree on all compatible readings")
+    need(np.min(ab)>0., "nondegenerate field gains on all four clocks")
+    return ab,c
+
+
+def compatible_matrices(q,n):
+    """Status is z. On the two physical spin realizations, the
+    pre-contact operator is the SAME paid minus word of Pa4.
+    """
+    data = paper_record(*q,n,True,True)
+    N,frame,shift = data[2],data[7],data[6]
+    W = paired_receipt(N,frame,True)
+    names = np.arange(64)
+    z = (names >> 5)
+    parity = (names ^ (names >> 1)) & 1
+    one = (1-2*parity)[:,None]*W
+    two = (1-2*z)[:,None]*one
+    actual = [shift(M) for M in (one,two,W)]
+    v = np.array([0.,-p**6])-2*q
+    ab = compatible_factors()[0]
+    constant0 = 4*p**2
+    constant1 = constant0-2-2*math.cos(4*ALPHA)
+    const = np.array([constant0,constant1,constant0+4*p,constant1+4*p])*8
+    t = np.array([np.trace(A) for A in actual])
+    allfour = np.r_[t[:2],t[:2]+t[2]]
+    expected = const+ab@(-4*np.array([2*p**3,anchor])+4*v.sum()*v)
+    close(allfour,expected,"actual unnormalised first traces on all names")
+    return actual,allfour
+
+
+def compatible_slope(q,coef,n=1,report=False):
+    """All clock modes in the displayed truncation.  Analytical control
+    of higher terms is in (Co9). L here is the block model only.
+    """
+    q = np.asarray(q)
+    L = 42+6*(n-1)
+    eps = 1.e-18
+    def value(v):
+        actual,t = compatible_matrices(v,n)
+        h = np.array([thermal_sum(A,coef,L) for A in actual])
+        return 4*np.r_[h[:2],h[:2]+h[2]],4*t
+    Z,first = value(q)
+    dfirst,deriv = [],[]
+    for e in np.eye(2):
+        hot,f = value(q+1j*eps*e)
+        dfirst.append(f.imag/eps)
+        deriv.append(np.log(hot).imag/(BETA*eps))
+    grad = np.array(deriv).T
+    v = np.array([0.,-p**6])-2*q
+    b,c = compatible_factors()
+    target = -32*(v.sum()*b+(b@v)[:,None])
+    close(np.array(dfirst).T,target,"derivatives on both actual ruler addresses")
+    K = 8*L*coef[L]*math.cos(L*ALPHA)/(BETA*Z)
+    close(grad/K[:,None],target,"log of the whole partition including both sectors")
+    gain = grad.mean(axis=1)
+    need(np.min(abs(gain))>0., "actual compatible gains are invertible")
+    answer = grad/gain[:,None]
+    if not np.any(q):
+        close(answer[:,0],1+c,"four normalized limits with a common calibration")
+    if report:
+        print("Compatible returns: n,L",n,L,"t1",first.tolist(),"gains",gain.tolist(),
+              "weights",answer.tolist(),flush=True)
+    return answer
+
+
+def compatible_quaternion(regular):
+    """Left i,j in the two actual representations, not formal controls."""
+    if regular:
+        ids=np.arange(8)  # (-1)^a i^t j^u coded by (a,u,t)
+        I=np.eye(8)[:,(ids^1)^(4*(ids&1))]
+        J=np.eye(8)[:,(ids^2)^(4*((ids^(ids>>1))&1))]
+        C=np.eye(8)[:,ids^4]
+    else:
+        I=np.array([[0,-1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]],float)
+        J=np.array([[0,0,-1,0],[0,0,0,1],[1,0,0,0],[0,-1,0,0]],float)
+        C=-np.eye(4)
+    unit=np.eye(len(I))
+    close(product(I,I),C,"central square, physical spin space")
+    close(product(J,J),C,"second central square")
+    for z in (0,1):
+        words=[]
+        for command in ("XXXXYYYY","XYXXXYYY"):
+            M=unit
+            for op in command:
+                M=product(J if op=="Y" else I if z else unit,M)
+            words.append(M)
+        close(words[0],unit,"eight first operations, on both controls")
+        close(words[1],C if z else unit,"eight second operations: relative operation")
+    return I,C
+
+
+def compatible_readout_test():
+    """Optimal joint effects see no chronological choice.  A single
+    erasing interference distinguishes them; it loses the old bit.
+    """
+    coef=thermal_coefficients(96)[0]
+    for n in (1,2):
+        compatible_slope(np.zeros(2),coef,n,True)
+    for q in (np.array([.011,-.013]),np.array([-.009,.017])):
+        compatible_slope(q,coef)
+    A,B,W=compatible_matrices(np.array([.011,-.013]),1)[0]
+    for turn in (A,B,W):
+        close(product(turn.T,turn),np.eye(64),"complete turn")
+    close(B[:32],A[:32],"every joint input, status zero")
+    close(B[32:],-A[32:],"every joint input, status one")
+    # A maximal reference.  Both possibilities for either status
+    # have probability one half including every occupied direction.
+    u=A.ravel()/8
+    v=B.ravel()/8
+    close(np.sum(u*v),0.,"the erasing comparison distinguishes the two turns perfectly")
+    T=np.array([np.sum(u[:2048]**2),np.sum(u[2048:]**2)])
+    close(T,[.5,.5],"two old status masses")
+    for sign in (1,-1):
+        chi=np.array([math.sqrt(.5),sign*math.sqrt(.5)])
+        close(chi**2,T,"a sharp interference outcome cannot recover the old bit")
+    for e in (0.,1.e-6,.071,.5):
+        sa,ca=math.sqrt(e),math.sqrt(1-e)
+        # Binary noisy status followed by a complementary observation.
+        effects=np.array([[ca,sa],[ca,-sa],[sa,ca],[sa,-ca]])/math.sqrt(2.)
+        close(product(effects.T,effects),np.eye(2),"joint measurement including both mistakes")
+        probs=product(effects,np.array([[1.,1.],[1.,-1.]])/math.sqrt(2.))**2
+        close(abs(probs[:,0]-probs[:,1]).sum()/2,2*math.sqrt(e*(1-e)),
+              "tight tradeoff for a balanced old input")
+    print("Compatible effects: four clocks, erasing vs retained status verified",flush=True)
+
+
+def compatible_literal(word,N,frame,axis):
+    """One actual four-work-address word. Apply all forward letters
+    and the two spin contacts in physical time. Track both environment
+    ports and every gross arrow. No eight-letter stage is inserted.
+    """
+    from scipy.sparse import csr_matrix
+    G=np.array([[a,-p],[p,a]])
+    z,t,l,r,s=16,8,4,2,1
+    names=np.arange(32)
+    status=names//z
+    parity=(names^(names>>1))&1
+    def inv(i):
+        return [(0,i),(-1,i),(0,i)]
+    # Decode. On distinct addressable wires execute the two first
+    # flips together. Both permutations are paid on every arrow.
+    pre=[(0,r+s),(-1,r),(-1,s),(0,s),(s,z),(z,s),(s,z)]
+    code=[(z,r),(r,z),(0,r)]
+    half=[(l,s),(r,s)]+inv(s)+[(r,s),(-1,s),(l,s)]
+    back=[(l,s)]+inv(s)+[(r,s),(-1,s),(r,s),(l,s)]
+    head=pre+word+code+half+[(s,z)]+back+[(s,z)]
+    tail=[(z,r),(z,s),(s,z)]
+    W=paired_receipt(N,frame,True)
+    fresh=np.kron(np.eye(8),np.kron(G[:,0:1],G[:,0:1]))
+    for regular in (False,True):
+        H,C=compatible_quaternion(regular)
+        k=len(H)
+        unit=np.eye(k)
+        dim=32*k
+        base=np.eye(32)
+        def gate(op):
+            i,j=op
+            if i==-2:
+                return np.where((np.arange(dim)//k&j)[:,None],
+                                np.kron(base,H),np.eye(dim))
+            if i==-1:
+                A=a*base+p*np.where((names&j)[:,None],1.,-1.)*base[names^j]
+            elif i==0:
+                A=base[names^j]
+            else:
+                A=base[names^np.where(names&i,j,0)]
+            return np.kron(A,unit)
+        U0=np.kron(W,unit)
+        old=np.kron(fresh,unit)
+        matrices=[]
+        prices=[]
+        for variant in (0,1):
+            change=[(s,r)]
+            pulses=[(-2,r)]*2
+            order=head+(change+pulses if variant else pulses+change)+tail
+            need(len(order)==len(word)+34 and len(order)%2==0,"exact compatible contact clock")
+            seed=np.array([bin(j//k).count("1")%2 for j in range(2*dim)])
+            color=seed.copy()
+            hist=np.zeros(16,dtype=int)
+            M=np.eye(dim)
+            for i,operation in enumerate(order):
+                A=csr_matrix(gate(operation))
+                M=A.dot(M)
+                if i==len(order)-2:
+                    present=product(M,old)
+                    close(present[:dim//2],0.,"the old status wire really is blank")
+                row,col=A.nonzero()
+                amp=A.data
+                need(np.array_equal(amp,A.toarray()[row,col]),"one arrow per cell")
+                row,col,amp=np.concatenate([np.stack((row+x*dim,col+y*dim,
+                              abs(amp)*abs(G[x,y]))) for x in range(2) for y in range(2)],axis=1)
+                row=row.astype(int)
+                col=col.astype(int)
+                powers=np.rint(2*np.log(amp)/math.log(p)).astype(int)
+                close(amp,p**(.5*powers),"all arrow exponents")
+                new=np.full(2*dim,-1)
+                new[row]=color[col]^(powers%2)
+                need(np.all(new>=0) and np.all((color[col]^new[row])==powers%2),
+                     "both ports, including spin and every occupied address")
+                twice=powers+4+color[col]+new[row]
+                need(not np.any(twice%2),"integer work per processed arrow")
+                hist+=np.bincount(twice//2,minlength=len(hist))
+                color=new
+            close(color,seed,"the color closes on this actual clock")
+            pulse=np.where((parity^(variant*status))[:,None,None],C,unit)
+            want=np.einsum("nij,njp->nip",pulse,U0.reshape(32,k,dim)).reshape(dim,dim)
+            close(M,want,"all occupied inputs after two actual contacts")
+            matrices.append(M)
+            prices.append((len(order),int(hist.sum()),int(hist@np.arange(len(hist)))))
+        close(prices[0],prices[1],"same duration, number of arrows, gross work")
+        relative=np.where(status[:,None,None],C,unit)
+        close(matrices[1],np.einsum("nij,njp->nip",relative,
+                  matrices[0].reshape(32,k,dim)).reshape(dim,dim),"eight commands only as a test")
+        if regular:
+            # All eight central names may be read if chi need not survive.
+            y=matrices[0][dim//2]
+            close(np.sum(matrices[1][dim//2]*y),0.,"one sharp oriented name distinguishes")
+        else:
+            close(matrices[0][:dim//2],matrices[1][:dim//2],"old block zero")
+            close(matrices[0][dim//2:],-matrices[1][dim//2:],"old block one")
+        print("Compatible literal",axis,k,"clock, arrows, gross",prices[0],
+              "first traces",list(map(float,map(np.trace,matrices))),flush=True)

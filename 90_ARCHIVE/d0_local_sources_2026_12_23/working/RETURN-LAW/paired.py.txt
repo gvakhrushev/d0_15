@@ -1,0 +1,205 @@
+def receipt_parts(A, B, n):
+    base = reflected_turn(A,B,[0,1,0,1],n)
+    ids = np.arange(len(base))
+    odd = ((ids//2)^ids) % 2  # latest issued pair
+    # Fresh status forgotten at the first XOR, restored by the second.
+    rows = base[ids ^ (odd*(len(base)//2))]
+    return rows*(1-odd[:,None]), rows*odd[:,None]
+
+
+def receipt_price(q, coef, n=1, length=40, regular=True, uniform=False, central=False):
+    need(not central or regular and not uniform, "the two-sector test retains all eight names")
+    def value(pos):
+        A,B = reflected_columns(*pos)
+        x,y = receipt_parts(A,A if uniform else B,n)
+        sums = [rotor_heat(x,y,False,coef,length)]
+        if regular:
+            if central:
+                x,y=receipt_parts(A,A,n)
+            sums.append(rotor_heat(x,y,True,coef,length))
+        return np.sum(sums,axis=0)
+    Z,t1 = value(q)
+    mult = 8 if regular else 4
+    expected = mult*32*anchor*np.array([p**6+2*q[0],2*q[1]])
+    common = mult*32*anchor*(p**6+2*sum(q))
+    if uniform:
+        expected[:] = common
+    if central:
+        expected = (expected+common)/2
+    eps = 1.e-18
+    K = 8*length*coef[length]*math.cos(length*ALPHA)/(BETA*Z)
+    dots = []
+    for j,dirn in enumerate(np.eye(2)):
+        heat, first = value(q+1j*eps*dirn)
+        close(first.imag/eps,expected[j],"old sign with physical restoration, full first trace")
+        dots.append(np.log(heat).imag/(BETA*eps))
+    close(np.array(dots)/K, expected,"old sign with full cost of physical restoration")
+    return np.array(dots),Z,t1
+
+
+def reflected_field_test():
+    # Arbitrary perturbations of an aligned pair, including movements of
+    # its internal work. Test all 74 components on the same centered map.
+    coef=thermal_coefficients(96)[0]
+    eps=1.e-18
+    q=np.array([.0004,-.00025])
+    def value(v,w):
+        X,Y=receipt_parts(v,w,1)
+        return np.sum([rotor_heat(X,Y,sign,coef,40) for sign in (False,True)],axis=0)
+    A = reflected_columns(*q)[0]
+    Z,_=value(A,A)
+    K=8*40*coef[40]*math.cos(40*ALPHA)/(BETA*Z)
+    x,z0=receipt_price(q,coef,uniform=True)[:2]
+    close(Z,z0,"unaltered full operator at the center")
+    # Arbitrary 74 velocities, no Euler equation is used here.
+    T=np.arange(1,75,dtype=float)
+    V=np.array([np.sin(T),np.cos(T),np.sin(2*T),np.cos(2*T)]).T
+    peaks=[]
+    for a0,b0,a1,b1 in V:
+        v=reflected_columns(*(q+1j*eps*np.array([a0,b0])))[0]
+        w=reflected_columns(*(q+1j*eps*np.array([a1,b1])))[0]
+        off=reflected_columns(*(q-1j*eps*np.array([a0,b0])))[0]
+        heat,_=value(v,w)
+        zero,_=value(v,off)
+        slopes=np.array([np.log(t).imag/(eps*BETA*K) for t in (heat,zero)])
+        close(slopes,[x[0]/K*(a0+b0+a1+b1)/2,0.],"two opposite physical variations on the same record")
+        peaks.append(abs(slopes[1]))
+    print("74 controlled velocities at one nonzero center, largest odd component / K",max(peaks),flush=True)
+
+
+def literal_pair(regular):
+    """The original two eight-command words selected by an already
+    charged record wire. No program memory, stage or outcome is dropped.
+    """
+    from scipy.sparse import csr_matrix
+    X = np.eye(2)[::-1]
+    g = np.array([[a,-p],[p,a]])
+    L0 = np.array([[0, -1, 0, 0], [1, 0, 0, 0],
+                   [0, 0, 0, -1], [0, 0, 1, 0]])
+    L1 = np.array([[0,0,-1,0],[0,0,0,1],[1,0,0,0],[0,-1,0,0]])
+    if regular:
+        # (-1)^a i^t j^u  -> i g or j g.
+        idx = np.arange(8)
+        L0 = np.eye(8)[:,(idx ^ 1) ^ (4*(idx&1))]
+        L1 = np.eye(8)[:,(idx ^ 2) ^ (4*((idx ^ (idx//2))&1))]
+    w = len(L0)
+    close(product(L0,L0),product(L1,L1),"same central element")
+    close(product(L0,L1),product(L1,L0,L0,L0),"regular quaternion commutation")
+    d = 8*w
+    zed,r,s=4*w,2*w,w  # z,r,s,spin
+    ids=np.arange(d)
+    I=np.eye(d)
+    def toggle(bit,ctl=None):
+        return I[ids^bit] if ctl is None else I[ids^np.where(ids&ctl,bit,0)]
+    def gold(bit):
+        return a*I+p*np.where((ids&bit)[:,None],1.,-1.)*I[ids^bit]
+    def left(bit,L):
+        W = np.kron(np.eye(8),L)
+        return W if bit is None else np.where((ids&bit)[:,None],W,I)
+    def control(x,y):
+        return np.where((ids&s)[:,None],y,x)
+    Ix=left(zed,L0)
+    Iy=left(None,L1)
+    A=[Ix]*4+[Iy]*4
+    B=[Ix,Iy]+[Ix]*3+[Iy]*3
+    def orders(other):
+        a1,a2=(B,A) if other else (A,B)
+        return [gold(zed)]+[control(*gates) for gates in zip(a1,a2)]+[Ix,Ix,gold(zed),Ix,Ix]
+    first=[]
+    for bit in (r,s):
+        first.extend([toggle(bit),gold(bit),toggle(bit)])
+    # The sixth stage executes two independent permutations.
+    finish=[toggle(zed),toggle(r,zed),toggle(s,zed),toggle(zed,r),toggle(zed,s),
+            product(toggle(zed),toggle(s,r)),left(s,L0),toggle(s,r)]
+    v = g[:, :1]
+    blank = np.kron(np.kron(np.eye(2)[:,:1],np.kron(v,v)),np.eye(w))
+    other_bit = np.kron(np.kron(np.eye(2)[:,:1],np.kron(v,g[:,1:])),np.eye(w))
+    if regular:
+        other_bit = product(other_bit,(np.eye(8)[:,:4]-np.eye(8)[:,4:])/math.sqrt(2))
+        blank = product(blank,(np.eye(8)[:,:4]-np.eye(8)[:,4:])/math.sqrt(2))
+    J=np.array([[0,-1],[1,0]])
+    switch = np.kron(np.kron(np.eye(2),np.kron(J,J)),np.eye(w))
+    products = []
+    costs = []
+    results = []
+    for other in (False,True):
+        sequence = first+orders(other)+finish
+        need(len(sequence)==28, "six decoding, fourteen old, eight writing and restoration")
+        color = np.array([bin(i & (~4 if regular else -1)).count("1")%2 for i in range(2*d)])
+        start = color.copy()
+        price = np.zeros(16,dtype=int)
+        word = I
+        for t,gate in enumerate(sequence):
+            word = csr_matrix(gate) @ word
+            A0 = np.kron(g,gate)
+            y,x = np.nonzero(A0)
+            powers = np.rint(2*np.log(abs(A0[y,x]))/np.log(p)).astype(int)
+            close(abs(A0[y,x]),a**powers,"actual forward arrows, including comparison bit")
+            nxt = np.full_like(color,-1)
+            nxt[y] = color[x] ^ (powers%2)
+            need((nxt>=0).all() and np.array_equal(nxt[y],color[x]^(powers%2)),
+                 "payable colour on every order and register name")
+            gross = 4+color[x]+nxt[y]+powers
+            need((gross%2==0).all(),"no fractional unaccounted work")
+            price += np.bincount(gross//2,minlength=16)
+            color = nxt
+            if t == 23: # after clearing b from the first copy
+                close(product(word,blank)[ids>=zed],0.,"status actually cleared by first issued bit")
+        close(start,color,"feedback with both true copies")
+        close(product(word.T,word),I,"full literal orthogonality")
+        final = product(word,blank)
+        close(final[(ids//r%2 == ids//zed) | (ids//s%2 == ids//zed)],0.,"both matching copies recovered")
+        active = final[ids//s%2 == 0]
+        close(product(active.T, active),np.eye(4)*(4*p**3 if other else 0.), "eight-command killing test")
+        products.append(word)
+        costs.append(price)
+        results.append(float((active**2).sum()/4))
+    # The second input is a program, not a fresh record. Decode
+    # its actual raw status using the receipt, retaining every name.
+    raw = ((ids//zed) ^ (ids//r) ^ (ids//s))%2
+    coef=thermal_coefficients(96)[0]
+    power=products[0]
+    Z=thermal_sum(power,coef,28)
+    trial=[]
+    for pr in (0.,p*p,.5,p,1.):
+        prep=math.sqrt(1-pr)*blank+math.sqrt(pr)*other_bit
+        out=product(power,prep)[raw==1]
+        close(product(out.T,out),np.eye(4)*4*p**3*pr,"one autonomous controlled comparison on every old state")
+        trial.append(float(np.sum(out*out)/4))
+    close(product(power.T,power),I,"unconditioned response is the identity")
+    close(np.sum(raw)/len(raw),.5,"unconditioned trace reading at fixed rank")
+    print("same autonomous word, spin",w,"conditioned status",trial,"unconditioned trace",.5,
+          "Z independent of input",Z,"dimension",2*28*d,flush=True)
+    close(costs[0],costs[1],"same whole charged operations")
+    close(product(switch.T,products[0],switch),products[1],"the full prices agree by conjugation")
+    need(np.max(abs(products[0]-products[1]))>.1,"the two instructions act differently")
+    print("paired physical receipt, 28 operations, spin",w,"arrows",costs[0].sum(),
+          "gross",costs[0]@np.arange(16),"read",results,"full spectra conjugate",flush=True)
+
+
+def paired_test():
+    coef=thermal_coefficients(96)[0]
+    reflected_field_test()
+    q0 = np.array([.0004,0.])
+    for regular in (False,True):
+        literal_pair(regular)
+        for q in (q0,np.array([.0004,-.0003])):
+            for n in (1,2):
+                length=40+6*(n-1)
+                x,Z,t=receipt_price(q,coef,n,length,regular)
+                y,Zb,u=receipt_price(q*np.array([1.,-1.]),coef,n,length,regular)
+                close(t,u,"both first traces under the actual internal switch")
+                close(Z/Zb,1.,"all calculated harmonics, common normalizer")
+                close(x/x[0],y/y[0]*[1.,-1.],"odd response at opposite old questions")
+                if regular:
+                    u2,Z2,t2=receipt_price(q,coef,n,length,regular,central=True)
+                if q[1]==0:
+                    ref,Z0,t0=receipt_price(q,coef,n,length,regular,uniform=True)
+                    close([Z/Z0,t/t0],[1.,1.],"the center apparatus is the same")
+                    close(x/ref,[1.,0.],"the full second coefficient vanishes even after receipt")
+                    if regular:
+                        close([Z2/Z0,t2/t0],[1.,1.],"common center on both Q8 sectors")
+                        close(u2/ref,[1.,.5],"second component on four of eight names")
+                        print("paired full heat Q8, central switch",n,"relative gains",(u2/ref).tolist(),flush=True)
+                    print("paired full heat, spin",8 if regular else 4,"length",length,
+                          "first slope",x[0],"second/first",x[1]/x[0], flush=True)

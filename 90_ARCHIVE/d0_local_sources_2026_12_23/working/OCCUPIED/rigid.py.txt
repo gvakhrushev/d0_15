@@ -1,0 +1,187 @@
+def occupied_rigid_questions():
+    """Construct the three physical R inputs on the old selector.
+    Verify the controls literally, then insert them in the ideal N.
+    """
+    import sympy as sp
+    from scipy.linalg import block_diag
+    sr=sp.Symbol("a")
+    av=sp.sqrt((sp.sqrt(5)-1)/2)
+    rel=sr**4+sr**2-1
+    def red(x):
+        return sp.rem(sp.expand(x),rel,sr)
+    c=[1,sr]
+    for i in range(6):
+        c.append(red(2*sr*c[-1]-c[-2]))
+    t=red(sr**12+4*sr**6*c[1]*c[2]*c[3])
+    g=red(-sr**12-8*sr**9*c[1]*c[3]*c[4])
+    g7=red(-sr**12-8*sr**9*c[1]*c[3]*c[4]*c[7])
+    def bound(x,lo,hi):
+        # Directed rational evaluation, with no floating powers.
+        L=sp.Rational(78615137775742,10**14)
+        U=L+sp.Rational(1,10**14)
+        need(rel.subs(sr,L)<0<rel.subs(sr,U),"golden root bracket")
+        h=k=sp.Integer(0)
+        for (e,),z0 in sp.Poly(x,sr).terms():
+            h+=z0*((U if z0<0 else L)**e)
+            k+=z0*((L if z0<0 else U)**e)
+        need(sp.Rational(lo)<h<=k<sp.Rational(hi),"three physical probe angles")
+    bound(t,"-.0170","-.0169")
+    bound(g,"-.322","-.321")
+    bound(g7,"-.043","-.042")
+    G=np.array([[a,-p],[p,a]])
+    X=np.eye(2)[::-1]
+    for reverse in (False,True):
+        for extra in ((),(7,)):
+            count=3+len(extra)
+            m=2**count
+            I=np.eye(m)
+            ids=np.arange(2*m)
+            letters=[]
+            vectors=[]
+            for shift in range(3):
+                ks=list(np.roll([1,3,4],shift))+list(extra)
+                parts=[np.linalg.matrix_power(G,k) for k in ks]
+                op=np.eye(2*m)
+                R0=np.eye(1)
+                cost=0
+                for i,(k,source) in enumerate(zip(ks,parts)):
+                    t0=1<<(count-1-i)
+                    cx=np.eye(2*m)[ids^((ids//m)*t0)]
+                    raw=np.kron(np.kron(np.eye(m//t0),G),np.eye(t0))
+                    op=product(cx,op)
+                    for _ in range(k):
+                        op=product(raw,op)
+                    op=product(cx,op)
+                    R0=np.kron(R0,source)
+                    cost+=k+2
+                close(op,block_diag(R0,R0.T),"literal controlled inverse on the other ruler")
+                if reverse:
+                    swap=np.kron(X,I)
+                    op=product(swap,op,swap)
+                    cost+=2
+                R=product(np.kron(X@G,I),op,np.kron(G,I))
+                eye=np.eye(2*m)
+                start=np.kron(G,eye)
+                W=product(start.T,block_diag(eye,R),start)
+                col=product(W.T,block_diag(-eye,eye),W)[:,0]
+                close(col[0],float((g7 if extra else g).subs(sr,av).evalf(40)),"measured overlap")
+                v=np.eye(len(col))[:,0]
+                D=product(np.eye(len(v))-2*np.outer(v,v),np.eye(len(v))-2*np.outer(col,col))
+                zport=np.kron(G,np.eye(len(v)))
+                N=product(zport.T,block_diag(np.eye(len(v)),D),zport)
+                hit=N[len(v):,0]
+                close(hit@hit,4*p**3*(1-col[0]**2),"the same returned status response")
+                vectors.append(col)
+                letters.append(int(cost+3))
+            need(len(set(letters))==1,"no omitted letters in a change of question")
+            V=np.stack(vectors)
+            overlap=product(V,V.T)
+            close(overlap,np.eye(3)+float(t.subs(sr,av).evalf(40))*(1-np.eye(3)),
+                  "three full N inputs on each orientation")
+            print("One-call tests, reversed",reverse,"literal R lengths",letters,
+                  "gamma",V[0,0],"pair",overlap[0,1],flush=True)
+
+
+def occupied_rigid_span(n,hidden):
+    """Exact lower rank on histories actually obtained from one start.
+    All matrix identities have algebraic or rational coefficients. Reduce
+    at a prime where a and the chosen plane sine have the following images.
+    hidden = 0 for the reference, 1 for an isometric hidden mixer outside
+    the active plane and 2 for genuine active mixing of all the old names.
+    """
+    prime=3001
+    a=109
+    p=a*a%prime
+    g,u=2012,338
+    need((p*p+p-1)%prime==0 and (g+p**6)%prime==0 and (g*g+u*u-1)%prime==0,
+         "algebraic reduction of the golden plane")
+    I=lambda d:np.eye(d,dtype=np.int64)
+    d=3
+    T=4**n
+    m=2*d*T
+    def mat(x,y):
+        return (x@y)%prime
+    v=np.array([a,p],dtype=np.int64)
+    f=np.kron(v,v)%prime
+    F=np.array([g,u,0],dtype=np.int64)
+    C=np.diag([-1,1,1])
+    D=mat(C,I(3)-2*np.outer(F,F))
+    G=np.array([[a,-p],[p,a]],dtype=np.int64)
+    H=mat(np.kron(G.T,I(d)),mat(np.kron(I(2)[0:1].T@I(2)[0:1],I(d))+
+       np.kron(I(2)[1:2].T@I(2)[1:2],D),np.kron(G,I(d))))
+    B=np.kron(G.T,G.T)%prime
+    Z=np.arange(m)
+    lab=Z//(d*T)
+    work=(Z//T)%d
+    first=(Z%T)//(T//4)
+    last=Z%4
+    rest=Z%(T//4)
+    reg=(Z//T)*T+4*rest+(first^((1-lab)*3))
+    U0=mat(I(m)[:,reg],np.kron(H,np.kron(B,I(T//4))))
+    # The columns of this permutation send an input name to reg[name].
+    fresh=np.kron(f[:,None],I(T//4))
+    J=np.kron(I(2*d),fresh)
+    U=U0
+    if hidden:
+        # A reflection orthogonal to the fresh domain. In variant 1
+        # both statuses and all old names can still move on the complement.
+        data=np.arange(1,m+1,dtype=np.int64)
+        data=(data**2+data*37+11)%prime
+        if hidden==1:
+            data[work!=2]=0
+        data=(data-mat(J,mat(J.T,data)))%prime
+        norm=int(data@data%prime)
+        need(norm!=0,"nonzero reflecting vector")
+        U=(U0-2*pow(norm,-1,prime)*np.outer(mat(U0,data),data))%prime
+    need(np.array_equal(mat(U.T,U),I(m)) and np.array_equal(mat(U,J),mat(U0,J)),
+         "all columns really unitary and exactly the same fresh operation")
+    if hidden:
+        need(np.any((U%prime)[np.ix_(lab==0,lab==1)]!=(U0%prime)[np.ix_(lab==0,lab==1)]),
+             "literal preservation of the full work was removed")
+    available=np.kron(I(2*d)[:,0],f)
+    for _ in range(n-1):
+        available=np.kron(available,f)%prime
+    available=(available%prime)[:,None]
+    def branch(words,values):
+        out=[]
+        for tag in sorted(set(values)):
+            proj=words*(values==tag)[:,None]
+            mask=np.any(proj,axis=0)
+            if np.any(mask):
+                out.append(proj[:,mask])
+        return np.concatenate(out,axis=1)
+    for _ in range(n-1):
+        available=branch(mat(U,available),lab*4+last)
+    labels=lab*16+4*first+last
+    available=branch(mat(U,available),labels)
+    basis={}
+    rounds=0
+    while len(available.T):
+        new=[]
+        for v in available.T:
+            for pivot,b in basis.items():
+                if v[pivot]:
+                    v=(v-v[pivot]*b)%prime
+            if not np.any(v):
+                continue
+            j=np.flatnonzero(v)[0]
+            v=(v*pow(int(v[j]),-1,prime))%prime
+            basis[j]=v
+            new.append(v)
+        rounds+=1
+        if not new:
+            break
+        available=branch(mat(U,np.stack(new).T),labels)
+    target=m if hidden==2 else 4*T
+    need(len(basis)==target,"exact active-plane span at every old label")
+    print("Two ends only, n",n,"mixer",hidden,"actual span",len(basis),
+          "ambient",m,"rounds",rounds,flush=True)
+
+
+
+
+def occupied_rigid_test():
+    occupied_rigid_questions()
+    for n in (1,2,3):
+        for hidden in (0,1,2):
+            occupied_rigid_span(n,hidden)

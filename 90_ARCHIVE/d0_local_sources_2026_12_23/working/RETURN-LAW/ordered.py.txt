@@ -1,0 +1,93 @@
+def registered_order_gap(U,N,word_sign=0):
+    """No intermediate test in a command. Record the two output wires
+    at k=2..11, then both wires and the returned status at k+1. The
+    unmarked histories are checked separately, including their sign.
+    """
+    work=len(N)
+    idx=np.arange(4*work)
+    eye=np.eye(work)
+    g=np.array([[a,-p],[p,a]])
+    start=np.kron(eye[:,0:1],np.kron(g[:,:1],g[:,:1]))
+    B,X,skew,sym=paired_links(work//2)
+    standard=product(np.kron(np.diag([1.,0.]),np.kron(np.eye(work//2),X@B))
+                     +np.kron(np.diag([0.,1.]),np.kron(np.eye(work//2),B)),
+                     np.kron(N,np.eye(4)))
+    h=start
+    v=start
+    sign=(idx%4==1).astype(float)-(idx%4==2)
+    z=2.*(idx//(len(idx)//2))-1.
+    status=2.*(np.arange(work)//(work//2))-1.
+    outputs=[]
+    den=num=0.
+    for step in range(1,12):
+        h=product(U,h)
+        v=product(standard,v)
+        close(h,v,"signed unmarked old trajectory at issuance")
+        if step==1:
+            continue
+        u=h[1::4]
+        close(u,h[2::4],"both orders occur with the same vector")
+        outputs.append(u)
+        m=sum(t*np.dot(z*sign,product(U,h*(sign==t)[:,None])[:,0]**2) for t in (1,-1))
+        delta=product(U,skew,u)-product(skew,status[:,None]*product(N,u))
+        weight=2*np.sum(u**2)
+        close(p**3*weight-m,p**3*np.sum(delta**2),"endpoint deficit is the entire missing squared norm")
+        den+=weight
+        num+=m
+    span=np.column_stack(outputs)
+    need(np.linalg.matrix_rank(span,tol=1.e-10)==4,"ten time choices cover the four active work directions")
+    need(np.linalg.svd(span,compute_uv=False)[3]>.01,"conditioning of actual input directions")
+    target=p**3 * (1. if not word_sign else word_sign*math.cos(4*ALPHA))
+    close(num/den,target,"observed signed conditional probability, all terminal times")
+    return num/den
+
+
+def single_invocation_test():
+    """A true nontrivial invisible extension and its exact active source.
+    Both surrounding matrices are fixed. There is no requirement that
+    the whole ambient operator or the full value of Z coincide.
+    """
+    g=np.array([[a,-p],[p,a]])
+    fixed=np.kron(g.T[:,0:1],np.eye(8)[:,1:2])
+    bell=np.array([1.,0.,0.,1.])[:,None]/math.sqrt(2.)
+    spectator=np.kron(fixed,bell)
+    S=np.eye(64)-2*product(spectator,spectator.T)
+    values=[]
+    for q0,q1 in ((0.,0.),(.002,-.002),(.003,-.001)):
+        U,Y,N=real_return_pair((q0,q1),0,1)
+        D=product(S,U)
+        close(product(U,spectator),spectator,"field-independent missing fixed direction")
+        # The test is on orthogonal matrices; no primitive gate is inferred.
+        delta=registered_order_gap(D,N)
+        all_read=[delta]
+        for sig in (1,-1):
+            candidate=twin_block(q0,q1,sig<0)[0]
+            all_read.append(registered_order_gap(candidate,N,sig))
+        first=np.eye(len(U))
+        second=first.copy()
+        diffs=[]
+        for k in range(1,8):
+            first=product(first,U)
+            second=product(second,D)
+            diffs.append(np.trace(first)-np.trace(second))
+            close(diffs[-1],1-(-1)**k,"unknown constant on unprobed part of the whole trace")
+        values.append(diffs)
+    print("endpoint reading standard and two alternatives",all_read,
+          "different paid constant, all trace increments agree",values[-1][:4],flush=True)
+    # For the actual two ruler family verify the finite hypotheses.
+    # Holding gamma fixed, only the signed address split is varied.
+    levels=[]
+    for total in np.linspace(-.01,.01,9):
+        xs=[]
+        for q0 in np.linspace(-.014,.014,9):
+            data=paper_record(q0,total-q0,1,True,True)
+            x=data[-1]
+            close(x[0],-p**6-2*total,"a fixed nonzero old overlap on each level")
+            xs.append(x)
+        from scipy.spatial.distance import pdist
+        need(min(pdist(xs))>.01,"nine distinct columns, no duplicate old response")
+        levels.append(xs)
+    need(len(set(round(x[0][0]**2,10) for x in levels))==9,"nine distinct absolute old overlaps")
+    print("single invocation","work dimension 8, levels/columns",len(levels),len(levels[0]),
+          "smallest unsigned separation within a level",min(min(pdist(x)) for x in levels),flush=True)
+

@@ -1,0 +1,51 @@
+[
+    {
+        "headRefOid": "f7fad2cabe9cff19e6a5ad987562629bab90fed8",
+        "isDraft": true,
+        "number": 461,
+        "title": "D0 к №334 — условный вывод стационарности из повторных заявок",
+        "updatedAt": "2026-12-22T12:07:58Z"
+    },
+    {
+        "headRefOid": "48390513b9c8d2901591b13d2484a8331f1a828a",
+        "isDraft": false,
+        "number": 459,
+        "title": "Согласовать книги, реестр и путь от проверки к ОТО в main",
+        "updatedAt": "2026-12-22T11:25:16Z"
+    },
+    {
+        "headRefOid": "0721872bbf2e4803abb568e0987388eb13137347",
+        "isDraft": true,
+        "number": 458,
+        "title": "Д0 к №334 — когда сравнение 3p⁴ Книги I определяет оплату двух тактов",
+        "updatedAt": "2026-12-22T12:19:39Z"
+    },
+    {
+        "headRefOid": "e9a3a87dd0ce46e74e4a41fcfad26e98e7e0fe39",
+        "isDraft": true,
+        "number": 402,
+        "title": "Formalize and refactor D0 proof architecture",
+        "updatedAt": "2026-11-06T12:30:19Z"
+    },
+    {
+        "headRefOid": "a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd",
+        "isDraft": true,
+        "number": 334,
+        "title": "Compose the full Einstein source and retain the physical price binding gate",
+        "updatedAt": "2026-12-22T02:15:36Z"
+    },
+    {
+        "headRefOid": "a672878cb5b347017c7a8b6b559135a35c3ac3b8",
+        "isDraft": true,
+        "number": 317,
+        "title": "EXP-A4D: exact Laurent resonance divisor and rank strata",
+        "updatedAt": "2026-11-28T20:14:09Z"
+    },
+    {
+        "headRefOid": "0362882dcf99b166dc45248a94407e63e8b1d975",
+        "isDraft": true,
+        "number": 202,
+        "title": "EXP-A4D: search resolved curved stationary sector",
+        "updatedAt": "2026-11-28T20:18:00Z"
+    }
+]

@@ -1,0 +1,125 @@
+def return_sectors(A,B,linear=False,n=1):
+    # The two fully addressed orders.  With all 8 Q8 names, H^{-1}
+    # is H or -H on the two eigenvalues of the central element.
+    blocks = [0,1,1,0] if linear else [0,1,0,1]
+    base=reflected_turn(A,B,blocks,n)
+    ids=np.arange(len(base))
+    odd=((ids//2)^ids)%2
+    zbit=len(base)//2
+    before=ids^(odd*zbit)
+    r0=(ids//2%2)^(1-before//zbit)
+    rows=base[before]
+    u=rows*(1-odd[:,None])
+    v=rows*odd[:,None]
+    return [(u,v*(1-2*r0[:,None])),(u,v)]
+
+
+def two_actual_orders(regular):
+    """The same genuine operations. Move just the CNOT constructing
+    the comparison and a physical i pulse across the marked work.
+    At each time the fresh states agree. All permutations and word
+    arrows are charged, with no timing identity.
+    """
+    from scipy.sparse import csr_matrix
+    g=np.array([[a,-p],[p,a]])
+    H=np.array([[0,-1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]])
+    if regular:
+        ids=np.arange(8)
+        H=np.eye(8)[:,(ids^1)^(4*(ids&1))]
+    w=len(H)
+    size=16*w
+    zed,l,r,s=8*w,4*w,2*w,w
+    ids=np.arange(size)
+    eye=np.eye(size)
+    def toggle(bit,ctl=None):
+        return eye[ids^bit] if ctl is None else eye[ids^np.where(ids&ctl,bit,0)]
+    def gold(bit):
+        return a*eye+p*np.where((ids&bit)[:,None],1.,-1.)*eye[ids^bit]
+    pulse=np.where((ids&r)[:,None],np.kron(np.eye(16),H),eye)
+    change=toggle(s,r)
+    swap=[toggle(r,s),change,toggle(r,s)]
+    dec=[]
+    for bit in (r,s):
+        dec.extend([toggle(bit),gold(bit),toggle(bit)])
+    first=swap+[pulse]+swap
+    C,K,G=toggle(zed,l),toggle(l,s),gold(zed)
+    work=[C,G,G,C,K,C,G,G,C,K]
+    end=[pulse,product(pulse,toggle(zed)),toggle(r,zed),change,toggle(zed,r),
+         toggle(zed,s),toggle(zed)]
+    turns=[]
+    fields=[]
+    records=[]
+    for direct in (True,False):
+        pre,post=(change,pulse) if direct else (pulse,change)
+        stages=dec+first+[pre]+work+[post]+end
+        need(len(stages)==32,"ten working letters, six preparation and sixteen paid receipt stages")
+        col=np.array([bin(i & (~4 if regular else -1)).count('1')%2 for i in range(2*size)])
+        initial=col.copy()
+        word=eye
+        cost=np.zeros(16,dtype=int)
+        fresh=np.kron(np.eye(4),np.kron(np.kron(g[:,:1],g[:,:1]),np.eye(w)))
+        status=[]
+        for t,gate in enumerate(stages):
+            need(not np.array_equal(gate,eye),"no timing identity")
+            word=csr_matrix(gate) @ word
+            status.append(product(word,fresh))
+            layer=np.kron(g,gate)
+            v,u=np.nonzero(layer)
+            powers=np.rint(2*np.log(abs(layer[v,u]))/np.log(p)).astype(int)
+            close(abs(layer[v,u]),a**powers,"literal charge on every nonzero entry")
+            after=np.full_like(col,-1)
+            after[v]=col[u]^(powers%2)
+            need(np.array_equal(after[v],col[u]^(powers%2)) and np.all(after>=0),"integer information on old and returned cells")
+            gross=4+col[u]+after[v]+powers
+            need(np.all(gross%2==0),"integer full edge work")
+            cost+=np.bincount(gross//2,minlength=16)
+            col=after
+        close(col,initial,"same clock seam on the whole carrier")
+        close(product(word.T,word),eye,"complete orthogonal maps")
+        close(status[-3][ids>=zed],0.,"actual feedback uses the second copy")
+        close(status[-1][((ids//r%2)==(ids//zed)) | ((ids//s%2)==(ids//zed))],0.,"both true outputs")
+        A0=np.linalg.matrix_power(g,4)
+        U=np.kron(A0,np.diag([1.,0.]))+np.kron(A0.T,np.diag([0.,1.]))
+        pos=return_sectors(U,np.eye(4),direct)
+        if regular:
+            sign=product(H,H)
+            lhs=np.zeros_like(word)
+            for sector,(R,S) in zip((-1,1),pos):
+                P=(np.eye(8)+sector*sign)/2
+                lhs+=np.kron(R,P)+np.kron(S,product(H,P))
+        else:
+            R,S=pos[0]
+            lhs=np.kron(R,np.eye(w))+np.kron(S,H)
+        close(lhs,word,"physical word agrees with the two sector contractions including the spin phase")
+        turns.append(word)
+        fields.append(status)
+        records.append(cost)
+    close(records[0],records[1],"same gross charges on all paid names at both orders")
+    close(np.asarray(fields[0]),np.asarray(fields[1]),"fresh states agree at every physical prefix on every old name")
+    need(np.max(abs(turns[0]-turns[1]))>.1,"the old pair is actually used")
+    d1=np.trace(turns[1])-np.trace(turns[0])
+    close(d1,4*w*(1-p**6),"difference of complete first traces")
+    print("same charged comparison in two orders, spin",w,"L",len(stages),
+          "arrows",sum(records[0]),"gross",records[0]@np.arange(16),"first difference",d1,flush=True)
+
+
+def schedule_test():
+    for reg in (False,True):
+        two_actual_orders(reg)
+    g=np.array([[a,-p],[p,a]])
+    J=np.array([[0.,-1.],[1.,0.]])
+    N,P=reflected_columns(.0012,.00045)
+    for n in (1,2):
+        Q=np.kron(J,J)
+        if n==2:
+            Q=np.kron(Q,Q)
+        S=np.kron(np.eye(len(N)),Q)
+        for i,(X,Y) in enumerate(return_sectors(N,P,n=n)):
+            V,W=return_sectors(P,N,n=n)[i]
+            close(product(S.T,X,S),V,"full 00/11 orbit under complement")
+            close(product(S.T,Y,S),(2*i-1)*W,"opposite signed i powers after complement")
+            close(product(X.T,X)+product(Y.T,Y),np.eye(len(X)),"whole spectral norm on both signs")
+            close(product(X.T,Y),0.,"orthogonal outgoing parity")
+    # No relation on unused controls has been assumed.
+    close(g@J,J@g,"commutation with the common decoder")
+

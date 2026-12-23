@@ -1,0 +1,18 @@
+from pathlib import Path
+from fractions import Fraction as Q
+p=Path(__file__).parent/'checked'/'2026-12-18'/'check_gr_execution.py'
+src=p.read_text()
+i=src.index('    if together is not None:\n        if separate:\n')
+src=src[:i]+'''    experiment(0,0)
+    for A in range(2):
+        got=[z for (*_,a),z in central.items() if a==A]
+        print("total",A,len(got),sum(x!=0 for x in got),sum(got)==0, max([abs(x).bit_length() for x in got]),flush=True)
+        print("by face",[(r,t,sum(v for (_,a,_,b,_,j),v in central.items() if j==A and (r,t)==(a,b))==0) for r,t in scene.old.ordered],flush=True)
+    return
+'''+src[i:]
+src=src.replace('        rows = issue()\n','        print("absolute",source); issue();continue\n')
+gl={'__file__':str(p),'__name__':'test'}
+exec(compile(src,str(p),'exec'),gl)
+markers=gl['literal_retention']()
+gl['calibrated_wave'](markers,{'own':(Q(1),Q(1)),'shared':(Q(20,19),Q(18,19))},{})
+

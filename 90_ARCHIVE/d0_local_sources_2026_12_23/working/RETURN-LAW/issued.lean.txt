@@ -1,0 +1,805 @@
+section IssuedMeasurements
+
+/-- Binary readout. Omission sums amplitudes before squaring. -/
+def probSigns {A I : Type*} [Neg A] (test : A → I → ℝ) : Prop :=
+  ∀ x y, (∀ i, test x i ^ 2 = test y i ^ 2) → x = y ∨ x = -y
+
+theorem probSigns_root : probSigns (fun x : ℝ => fun _ : Unit => x) := by
+  intro x y seen
+  exact sq_eq_sq_iff_eq_or_eq_neg.mp (seen ())
+
+def oneMoreReading {A I : Type*} [Add A] (test : A → I → ℝ) (v : A × A) :
+    Option Bool × I → ℝ
+  | (none,i) => test (v.1 + v.2) i
+  | (some false,i) => test v.1 i
+  | (some true,i) => test v.2 i
+
+/-- Signs from one more recorded yes/no or no inspection, even
+when the unmarked return vanishes. Iterate from probSigns_root. -/
+theorem probSigns_step {A I : Type*} [AddCommGroup A] [Module ℝ A]
+    (test : A → I → ℝ) (h : probSigns test) : probSigns (oneMoreReading test) := by
+  have negfix (x : A) (hx : x = -x) : x = 0 := by
+    have hz : (2 : ℝ) • x = 0 := by rw [two_smul,← eq_neg_iff_add_eq_zero]; exact hx
+    exact (smul_eq_zero.mp hz).resolve_left (by norm_num)
+  rintro ⟨a,b⟩ ⟨u,v⟩ obs
+  have f := h a u (fun i => obs (some false,i))
+  have g := h b v (fun i => obs (some true,i))
+  have both := h (a+b) (u+v) (fun i => obs (none,i))
+  rcases f with rfl | rfl <;> rcases g with rfl | rfl
+  · exact Or.inl rfl
+  · rcases both with e | e
+    · have ev := negfix v (add_left_cancel e.symm)
+      subst v
+      simp
+    · rw [neg_add] at e
+      have eu := negfix a (add_right_cancel e)
+      subst a
+      simp
+  · rcases both with e | e
+    · have eu := negfix u (add_right_cancel e.symm)
+      subst u
+      simp
+    · rw [neg_add] at e
+      have ev := negfix b (add_left_cancel e)
+      subst b
+      simp
+  · exact Or.inr rfl
+
+theorem joint_mass_split (a b c d : ℝ) :
+    a^2 + b^2 - (a-b)^2 + (c^2+d^2-(c-d)^2) -
+      ((a-c)^2 + (b-d)^2 - ((a-c)-(b-d))^2) = 2*(a*d+b*c) := by
+  ring
+
+theorem fixed_old_sign (a b m : ℝ) (old : m ≠ 0)
+    (same : a^2=b^2) (miss : (m-a)^2=(m-b)^2) : a=b := by
+  have term : m*(a-b)=0 := by linarith
+  exact sub_eq_zero.mp ((mul_eq_zero.mp term).resolve_left old)
+
+variable {m r : Type*} [Fintype m] [Fintype r] [DecidableEq r]
+
+/-- No assumption that all addresses are directly preparable.
+Both X and L can be obtained from actual history words. -/
+theorem issued_rank_recovery (Q : Matrix m m ℝ)
+    (X : Matrix m r ℝ) (L : Matrix r m ℝ) (J : Matrix r r ℝ)
+    (cap : Q.rank ≤ Fintype.card r)
+    (sample : J * (L * (Q * X)) = 1) :
+    Q * X * (J * (L * Q)) = Q := by
+  have lower : Fintype.card r ≤ (Q * X).rank := by
+    have z := (Matrix.rank_mul_le_right J (L*(Q*X))).trans
+      (Matrix.rank_mul_le_right L (Q*X))
+    rwa [sample, Matrix.rank_one] at z
+  have sub : LinearMap.range (Q*X).mulVecLin ≤ LinearMap.range Q.mulVecLin := by
+    rw [Matrix.mulVecLin_mul]
+    exact LinearMap.range_comp_le_range _ _
+  have eq := Submodule.eq_of_le_of_finrank_le sub (cap.trans lower)
+  apply Matrix.mulVec_injective
+  funext w
+  have mem : Q.mulVecLin w ∈ LinearMap.range (Q*X).mulVecLin := by
+    rw [eq]
+    exact ⟨w,rfl⟩
+  obtain ⟨y,hy⟩ := mem
+  change (Q * X) *ᵥ y = Q *ᵥ w at hy
+  rw [← Matrix.mulVec_mulVec w (Q*X),← Matrix.mulVec_mulVec w J,
+      ← Matrix.mulVec_mulVec w L,← hy,Matrix.mulVec_mulVec y L,Matrix.mulVec_mulVec y J,sample,one_mulVec]
+
+theorem issued_first_moment (U Y : Matrix m m ℝ)
+    (X : Matrix m r ℝ) (L : Matrix r m ℝ) (J : Matrix r r ℝ)
+    (cap : (U-Y).rank ≤ Fintype.card r)
+    (sample : J * (L * ((U-Y)*X)) = 1) :
+    trace U - trace Y = trace (J * (L * ((U*U - U*Y - Y*U + Y*Y) * X))) := by
+  have res := first_actual_return U Y _ _ (issued_rank_recovery (U-Y) X L J cap sample)
+  have h : U*U-U*Y-Y*U+Y*Y=(U-Y)*(U-Y) := by
+    rw [Matrix.sub_mul,Matrix.mul_sub,Matrix.mul_sub]
+    abel
+  rw [h,res]
+  simp only [Matrix.mul_assoc]
+
+theorem issued_all_moments [DecidableEq m] (U Y : Matrix m m ℝ)
+    (X : Matrix m r ℝ) (L : Matrix r m ℝ) (J : Matrix r r ℝ)
+    (cap : (U-Y).rank ≤ Fintype.card r)
+    (sample : J * (L * ((U-Y)*X)) = 1) (n : ℕ) :
+    trace (U^n) - trace (Y^n) =
+      oldTrace U Y ((U-Y)*X) (J*(L*(U-Y))) n 1 := by
+  have res := full_relative_trace U Y _ _ (issued_rank_recovery (U-Y) X L J cap sample) n 1
+  rwa [Matrix.one_mul,trace_sub] at res
+
+end IssuedMeasurements
+
+
+section ActualAddress
+
+variable {m r : Type*} [Fintype m] [Fintype r]
+
+/-- The common prefix and suffix may mix every wire. The changed
+comparison occupies a single block of width card r in each setting. -/
+theorem common_query_rank (A B C : Matrix m m ℝ)
+    (P Q : Matrix m r ℝ) (H K : Matrix r m ℝ) :
+    (A*(C+P*H)*B - A*(C+Q*K)*B).rank ≤ 2*Fintype.card r := by
+  let L : Matrix m (r ⊕ r) ℝ := Matrix.of fun i j => Sum.elim (P i) (Q i) j
+  let R : Matrix (r ⊕ r) m ℝ := Matrix.of fun i j =>
+    Sum.elim (fun k => H k j) (fun k => -K k j) i
+  have fact : L*R=P*H-Q*K := by
+    ext i j
+    simp [L,R,Matrix.mul_apply,Fintype.sum_sum_type,sub_eq_add_neg]
+  have split : A*(C+P*H)*B-A*(C+Q*K)*B=A*(L*R)*B := by
+    rw [fact,Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_add,Matrix.mul_add,
+        Matrix.add_mul,Matrix.add_mul]
+    abel
+  rw [split]
+  have h := (rank_mul_le_left (A*(L*R)) B).trans ((rank_mul_le_right A (L*R)).trans
+    ((rank_mul_le_left L R).trans (rank_le_card_width L)))
+  simpa [two_mul] using h
+
+omit [Fintype m] in
+/-- Each pair of names uses the SAME nonzero old reference.
+The common sign is the only ambiguity of the full real matrix. -/
+theorem all_addresses_same_sign {A I : Type*} [AddCommGroup A] [Module ℝ A]
+    (test : A → I → ℝ) (separates : probSigns test)
+    (origin cell : A →ₗ[ℝ] ℝ)
+    (x y : m → m → A) (U V : Matrix m m ℝ) (s t : ℝ)
+    (old : s ≠ 0) (scale : m → m → ℝ) (nz : ∀ i j, scale i j ≠ 0)
+    (sx : ∀ i j, origin (x i j)=s) (sy : ∀ i j, origin (y i j)=t)
+    (here : ∀ i j, cell (x i j) = scale i j * U i j)
+    (there : ∀ i j, cell (y i j) = scale i j * V i j)
+    (same : ∀ i j k, test (x i j) k ^ 2 = test (y i j) k ^ 2) :
+    U=V ∨ U= -V := by
+  by_cases eq : s=t
+  · left
+    ext i j
+    rcases separates _ _ (same i j) with e | e
+    · apply mul_left_cancel₀ (nz i j)
+      rw [← here,← there,e]
+    · have bad := sx i j
+      rw [e,map_neg,sy] at bad
+      exfalso
+      apply old
+      linarith
+  · right
+    ext i j
+    rcases separates _ _ (same i j) with e | e
+    · have bad := sx i j
+      rw [e,sy] at bad
+      exact (eq bad.symm).elim
+    · apply mul_left_cancel₀ (nz i j)
+      rw [Matrix.neg_apply,mul_neg,← here,← there,e,map_neg]
+
+theorem gold_diagonal (U : Matrix m m ℝ) (b g : m → ℝ)
+    (a c : ℝ) (flat : ∀ i, b i * g i=c) :
+    (∑ i, a*b i*g i*U i i)=a*c*U.trace := by
+  simp only [mul_assoc,flat,← Finset.mul_sum]
+  simp [trace,Matrix.diag_apply,Finset.mul_sum,← mul_assoc]
+
+end ActualAddress
+
+
+section MatchedPrice
+
+theorem three_joint_masses (c mu t : ℝ) :
+    (c*t)^2+(c*mu)^2-(c*(t-mu))^2 = 2*c^2*mu*t := by
+  ring
+
+theorem three_joint_masses_unique (c mu t u : ℝ) (live : c ≠ 0) (old : mu ≠ 0)
+    (agree : (c*t)^2=(c*u)^2) (reject : (c*(t-mu))^2=(c*(u-mu))^2) : t=u := by
+  have eq := three_joint_masses c mu t
+  rw [agree,reject,three_joint_masses] at eq
+  exact (mul_left_cancel₀ (by simp [live,old] : (2:ℝ)*c^2*mu ≠ 0) eq).symm
+
+theorem two_new_letters (p : ℝ) (gold : p+p^2=1) (live : 0<p) :
+    p^2+p^4<1 := by
+  have k : p^2+p^4 + 2*p^3=1 := by
+    calc
+      _ = (p+p^2)^2 := by ring
+      _ = 1 := by rw [gold,one_pow]
+  linarith [show 0<2*p^3 by positivity]
+
+variable {m r : Type*} [Fintype m] [Fintype r] [DecidableEq r]
+
+/-- A minor of the signed history matrix gives the lower bound
+on every real amplitude realization, regardless of its coordinates. -/
+theorem history_minimum (X : Matrix m r ℝ) (L : Matrix r m ℝ) (J : Matrix r r ℝ)
+    (seen : J*(L*X)=1) : Fintype.card r ≤ Fintype.card m := by
+  have h := (Matrix.rank_mul_le_right J (L*X)).trans
+    ((Matrix.rank_mul_le_right L X).trans (Matrix.rank_le_card_height X))
+  rwa [seen,Matrix.rank_one] at h
+
+/-- All entries here are measured between the same two families of
+histories. Stability is needed only on their linear span. -/
+theorem measured_turn (X : Matrix m r ℝ) (L : Matrix r m ℝ) (J : Matrix r r ℝ)
+    (U : Matrix m m ℝ)
+    (seen : J*(L*X)=1) (stable : ∃ A, U*X=X*A) :
+    U*X = X*(J*(L*(U*X))) := by
+  obtain ⟨A,h⟩ := stable
+  rw [h,← Matrix.mul_assoc L,← Matrix.mul_assoc J,seen,Matrix.one_mul]
+
+variable [DecidableEq m]
+
+/-- When the measured minor fills the apparatus no unobserved trace,
+not even a constant one, is left. -/
+theorem measured_price_whole (X : Matrix m r ℝ) (L : Matrix r m ℝ) (J : Matrix r r ℝ)
+    (U : Matrix m m ℝ) (n : ℕ)
+    (seen : J*(L*X)=1) (full : Fintype.card m ≤ Fintype.card r) :
+    trace (U^n)=trace ((J*(L*(U*X)))^n) := by
+  have cap : (1 : Matrix m m ℝ).rank ≤ Fintype.card r := by
+    rwa [Matrix.rank_one]
+  have both : X*(J*L)=1 := by
+    have e := issued_rank_recovery (1 : Matrix m m ℝ) X L J cap (by simpa using seen)
+    simpa using e
+  let A := J*(L*(U*X))
+  have one : U*X=X*A := by
+    dsimp [A]
+    rw [← Matrix.mul_assoc J,← Matrix.mul_assoc X,both,Matrix.one_mul]
+  have powers : U^n*X=X*A^n := by
+    induction n with
+    | zero => simp
+    | succ j ih =>
+      rw [pow_succ',pow_succ' A,Matrix.mul_assoc,ih,← Matrix.mul_assoc,one,Matrix.mul_assoc]
+  change trace (U^n)=trace (A^n)
+  calc
+    _ = trace ((U^n*X)*(J*L)) := by rw [Matrix.mul_assoc,both,Matrix.mul_one]
+    _ = trace (A^n) := by
+      rw [powers, trace_mul_comm, ← Matrix.mul_assoc,Matrix.mul_assoc J L,seen,Matrix.one_mul]
+
+/-- No bound on the rank of the field substitution. The entire change
+must take values in the common reported span. The complementary heat
+term is paid and is constant across the compared settings. -/
+theorem measured_price_change (X : Matrix m r ℝ) (L : Matrix r m ℝ) (J : Matrix r r ℝ)
+    (U V : Matrix m m ℝ) (n : ℕ)
+    (seen : J*(L*X)=1) (stable : ∃ A, U*X=X*A) (stable' : ∃ B, V*X=X*B)
+    (change : ∃ R, U-V=X*R) :
+    trace (U^n) - trace (V^n) =
+      trace ((J*(L*(U*X)))^n) - trace ((J*(L*(V*X)))^n) := by
+  let A := J*(L*(U*X))
+  let B := J*(L*(V*X))
+  have e : U*X=X*A := measured_turn X L J U seen stable
+  have f : V*X=X*B := measured_turn X L J V seen stable'
+  obtain ⟨R,u⟩ := change
+  have cov : ∃ C, U^n-V^n=X*C := by
+    induction n with
+    | zero => exact ⟨0,by simp⟩
+    | succ j ih =>
+      obtain ⟨C,h⟩ := ih
+      refine ⟨A*C+R*V^j,?_⟩
+      rw [Matrix.mul_add,← Matrix.mul_assoc,← e,Matrix.mul_assoc,← h,← Matrix.mul_assoc X,
+        ← u, Matrix.mul_sub,Matrix.sub_mul,pow_succ',pow_succ' V]
+      abel
+  have po : U^n*X=X*A^n ∧ V^n*X=X*B^n := by
+    clear cov
+    induction n with
+    | zero => simp
+    | succ j ih =>
+      constructor
+      · rw [pow_succ',pow_succ' A,Matrix.mul_assoc,ih.1,← Matrix.mul_assoc,e,Matrix.mul_assoc]
+      · rw [pow_succ',pow_succ' B,Matrix.mul_assoc,ih.2,← Matrix.mul_assoc,f,Matrix.mul_assoc]
+  obtain ⟨C,h⟩ := cov
+  have t := congrArg (fun Y => J*(L*(Y*X))) h
+  change J*(L*((U^n-V^n)*X))=J*(L*(X*C*X)) at t
+  rw [Matrix.sub_mul,po.1,po.2,← Matrix.mul_sub, ← Matrix.mul_assoc L X,
+      ← Matrix.mul_assoc J,seen,Matrix.one_mul,Matrix.mul_assoc X,
+      ← Matrix.mul_assoc L X,← Matrix.mul_assoc J,seen,Matrix.one_mul] at t
+  change trace (U^n)-trace (V^n)=trace (A^n)-trace (B^n)
+  rw [← trace_sub,← trace_sub,h,t,trace_mul_comm]
+
+end MatchedPrice
+
+section RetainedVerdict
+open scoped MatrixOrder
+variable {m r : Type*} [Fintype m] [DecidableEq m] [Fintype r]
+
+/-- A positive subevent cannot detect a vector excluded by the entire
+old outcome. F is the sum of all other outcomes with this same report. -/
+theorem retained_subevent (E F : Matrix m m ℝ) (X : Matrix m r ℝ)
+    (he : 0 ≤ E) (hf : 0 ≤ F) (h : (E + F) * X = 0) :
+    E * X = 0 ∧ Xᴴ * E = 0 := by
+  obtain ⟨A,rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp he
+  obtain ⟨B,rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hf
+  change (Aᴴ * A + Bᴴ * B) * X = 0 at h
+  have v : (A * X)ᴴ * (A * X) + (B * X)ᴴ * (B * X) = 0 := by
+    have u := congrArg (fun Y => Xᴴ * Y) h
+    change Xᴴ * ((Aᴴ * A + Bᴴ * B) * X) = Xᴴ * 0 at u
+    simp only [Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc, Matrix.mul_zero] at u
+    simpa only [conjTranspose_mul, Matrix.mul_assoc] using u
+  have q : (A * X)ᴴ * (A * X) ≤ 0 :=
+    (le_add_of_nonneg_right (Matrix.posSemidef_conjTranspose_mul_self (B * X)).nonneg).trans_eq v
+  have s := Matrix.conjTranspose_mul_self_eq_zero.mp
+    (le_antisymm q (Matrix.posSemidef_conjTranspose_mul_self (A * X)).nonneg)
+  change Aᴴ * A * X = 0 ∧ Xᴴ * (Aᴴ * A) = 0
+  constructor
+  · rw [Matrix.mul_assoc,s,Matrix.mul_zero]
+  · rw [← Matrix.mul_assoc,← conjTranspose_mul,s,conjTranspose_zero,Matrix.zero_mul]
+
+/-- An arbitrary final observation, including rejects, with an exact
+old binary marginal. Neither a reference nor the input is restricted.
+E and D occur with the selected final result. F and K are the rest. -/
+theorem compatible_reading (E F D K : Matrix m m ℝ) (X Y : Matrix m r ℝ)
+    (he : 0 ≤ E) (hf : 0 ≤ F) (hd : 0 ≤ D) (hk : 0 ≤ K)
+    (noY : (E + F) * Y = 0) (noX : (D + K) * X = 0) :
+    (X + Y)ᴴ * (E + D) * (X + Y) = (X - Y)ᴴ * (E + D) * (X - Y) := by
+  obtain ⟨e,f⟩ := retained_subevent E F Y he hf noY
+  obtain ⟨d,k⟩ := retained_subevent D K X hd hk noX
+  simp only [conjTranspose_add, conjTranspose_sub, Matrix.mul_add, Matrix.add_mul,
+    Matrix.sub_mul, Matrix.mul_sub, f,k,Matrix.zero_mul,add_zero,sub_zero,
+    zero_add,Matrix.mul_assoc,e,d,Matrix.mul_zero]
+  abel
+
+/-- Tight scalar bound after the two positive Schwarz inequalities.
+The loss here counts BOTH ways to misreport the retained verdict. -/
+theorem retained_error_bound (u v a b : ℝ) :
+    (2 * (u*b + a*v))^2 ≤ 4 * ((u^2 + v^2) * (a^2 + b^2)) := by
+  nlinarith [sq_nonneg (2 * (u*a - v*b))]
+
+end RetainedVerdict
+
+section GoldenSum
+/- A column of a finite word in G, X and CX. Coefficients are stored
+in the integral basis 1, a, a^2, a^3 with a^4 = 1 - a^2. -/
+abbrev GoldCell := ℤ × ℤ × ℤ × ℤ
+
+def timesRoot : GoldCell →+ GoldCell where
+  toFun v := (v.2.2.2, v.1, v.2.1 - v.2.2.2, v.2.2.1)
+  map_zero' := by simp
+  map_add' := by
+    intro a b
+    simp
+    abel
+
+def timesSquare := timesRoot.comp timesRoot
+
+def goldMass (a : ℝ) (v : GoldCell) : ℝ :=
+  v.1 + a * v.2.1 + a^2 * v.2.2.1 + a^3 * v.2.2.2
+
+theorem root_letter (a : ℝ) (ha : a^4 + a^2 = 1) (w : GoldCell) :
+    goldMass a (timesRoot w) = a * goldMass a w := by
+  simp [timesRoot, goldMass]
+  linear_combination -(w.2.2.2 : ℝ) * ha
+
+theorem square_letter (a : ℝ) (ha : a^4 + a^2 = 1) (w : GoldCell) :
+    goldMass a (timesSquare w) = a^2 * goldMass a w := by
+  change goldMass a (timesRoot (timesRoot w)) = _
+  rw [root_letter a ha, root_letter a ha]
+  ring
+
+def totalResidue (odd : Bool) (v : GoldCell) : Prop :=
+  if odd then
+    v.1 % 2 = 0 ∧ v.2.1 % 2 = 1 ∧ v.2.2.1 % 2 = 1 ∧
+      v.2.2.2 % 2 = 0 ∧ (v.1 + v.2.1) % 4 = 1
+  else
+    v.1 % 2 = 1 ∧ v.2.1 % 2 = 0 ∧ v.2.2.1 % 2 = 0 ∧
+      v.2.2.2 % 2 = 0 ∧ (v.1 + v.2.2.1) % 4 = 1
+
+def partResidue (odd : Bool) (v : GoldCell) : Prop :=
+  if odd then v.1 % 2 = 0 else (v.2.2.1 + v.2.2.2) % 2 = 0
+
+theorem sum_gold_step (odd : Bool) (T K : GoldCell)
+    (h : totalResidue odd T) (k : partResidue odd K) :
+    totalResidue (!odd) (timesRoot T + timesSquare (T - (K+K))) := by
+  cases odd <;> simp [totalResidue,partResidue,timesSquare,timesRoot] at * <;> omega
+
+theorem part_gold_step (odd : Bool) (T A B E : GoldCell)
+    (h : totalResidue odd T) (k : partResidue odd A)
+    (flip : B = A ∨ B + A = T) :
+    partResidue (!odd) (timesRoot A + timesSquare (B - (E+E))) := by
+  cases odd <;> simp [totalResidue,partResidue,timesSquare,timesRoot, Prod.ext_iff] at * <;> omega
+
+variable {I : Type*} [Fintype I]
+
+def maskMass (f : I → GoldCell) (b : I → Bool) : GoldCell :=
+  ∑ i, if b i then f i else 0
+
+def goldTurn (v : I → GoldCell) (e : I ≃ I) (z : I → Bool) (y : I) : GoldCell :=
+  timesRoot (v y) + timesSquare (if z (e.symm y) then -v (e.symm y) else v (e.symm y))
+
+theorem gold_total_turn (v : I → GoldCell) (e : I ≃ I) (z : I → Bool) :
+    (∑ i, goldTurn v e z i) =
+      timesRoot (∑ i, v i) + timesSquare ((∑ i, v i) - (maskMass v z + maskMass v z)) := by
+  unfold goldTurn maskMass
+  rw [Finset.sum_add_distrib,← map_sum,← map_sum,← Finset.sum_add_distrib,← Finset.sum_sub_distrib]
+  congr 2
+  rw [← e.sum_comp]
+  apply Finset.sum_congr rfl
+  intro i _
+  cases h : z i <;> simp [h]
+
+theorem gold_part_turn (v : I → GoldCell) (e : I ≃ I) (z b : I → Bool) :
+    maskMass (goldTurn v e z) b = timesRoot (maskMass v b) +
+      timesSquare (maskMass v (b ∘ e) -
+        (maskMass v (fun i => b (e i) && z i) + maskMass v (fun i => b (e i) && z i))) := by
+  unfold maskMass goldTurn
+  have split (y : I) : (if b y then (timesRoot (v y) + timesSquare
+        (if z (e.symm y) then -v (e.symm y) else v (e.symm y))) else 0) =
+      timesRoot (if b y then v y else 0) +
+      timesSquare (if b y then (if z (e.symm y) then -v (e.symm y) else v (e.symm y)) else 0) := by
+    cases b y <;> simp
+  simp only [split]
+  rw [Finset.sum_add_distrib,← map_sum,← map_sum,← Finset.sum_add_distrib,← Finset.sum_sub_distrib]
+  congr 2
+  rw [← e.sum_comp]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [Function.comp_apply, Equiv.symm_apply_apply]
+  rcases Bool.eq_false_or_eq_true (b (e i)) with hb|hb <;>
+    rcases Bool.eq_false_or_eq_true (z i) with hz|hz <;> simp [hb,hz]
+
+
+
+variable [DecidableEq I]
+
+/-- The family of masks need only contain each tested bit and be
+stable under the affine permutation gates. For a G its direction
+flips each affine mask everywhere or nowhere. -/
+inductive GoldWord (A : Set (I → Bool)) : Bool → (I → GoldCell) → Prop where
+  | start (x : I) : GoldWord A false (fun i => if i = x then (1,0,0,0) else 0)
+  | affine {odd f} (e : I ≃ I) (perm : ∀ b ∈ A, b ∘ e ∈ A)
+      (prev : GoldWord A odd f) : GoldWord A odd (f ∘ e.symm)
+  | gold {odd f} (e : I ≃ I) (z : I → Bool) (hz : z ∈ A)
+      (dir : ∀ b ∈ A, b ∘ e = b ∨ b ∘ e = (fun i => !(b i)))
+      (prev : GoldWord A odd f) : GoldWord A (!odd) (goldTurn f e z)
+
+theorem golden_word_sum {A : Set (I → Bool)} {odd : Bool} {f : I → GoldCell}
+    (exec : GoldWord A odd f) :
+    totalResidue odd (∑ i, f i) ∧ ∀ b ∈ A, partResidue odd (maskMass f b) := by
+  induction exec with
+  | start x =>
+    constructor
+    · simp [totalResidue]
+    · intro b _
+      have t : maskMass (fun i => if i = x then (1,0,0,0) else 0) b =
+          (if b x then (1,0,0,0) else 0) := by
+        unfold maskMass
+        rw [Finset.sum_eq_single x]
+        · simp
+        · intro i _ ne
+          simp [ne]
+        · simp
+      rw [t]
+      cases b x <;> simp [partResidue]
+  | @affine odd f e perm _ ih =>
+    constructor
+    · rw [← e.sum_comp]
+      simpa only [Function.comp_apply,Equiv.symm_apply_apply] using ih.1
+    · intro b hb
+      have t : maskMass (f ∘ e.symm) b = maskMass f (b ∘ e) := by
+        unfold maskMass
+        rw [← e.sum_comp]
+        apply Finset.sum_congr rfl
+        intro i _
+        rcases Bool.eq_false_or_eq_true (b (e i)) with hb|hb <;> simp [hb]
+      rw [t]
+      exact ih.2 _ (perm b hb)
+  | @gold odd f e z hz dir _ ih =>
+    constructor
+    · rw [gold_total_turn]
+      exact sum_gold_step odd _ _ ih.1 (ih.2 z hz)
+    · intro b hb
+      rw [gold_part_turn]
+      refine part_gold_step odd _ _ _ _ ih.1 (ih.2 b hb) ?_
+      rcases dir b hb with h | h
+      · exact Or.inl (congrArg (maskMass f) h)
+      · right
+        rw [h]
+        unfold maskMass
+        rw [← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro i _
+        rcases Bool.eq_false_or_eq_true (b i) with hb|hb <;> simp [hb]
+
+/-- Signs can be read from the total of ONE column. The two programs
+need neither the same length nor the same gate counts. -/
+theorem golden_no_opposite {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g) :
+    (∑ i, f i) ≠ -(∑ i, g i) := by
+  have h := (golden_word_sum exec).1
+  have k := (golden_word_sum other).1
+  intro e
+  rw [e] at h
+  cases p <;> cases q <;> simp [totalResidue] at h k <;> omega
+
+theorem golden_no_negative {A : Set (I → Bool)} {p : Bool} {f : I → GoldCell}
+    (exec : GoldWord A p f) :
+    (∑ i, f i) ≠ (-1,0,0,0) := by
+  have h := (golden_word_sum exec).1
+  intro e
+  rw [e] at h
+  cases p <;> simp [totalResidue] at h
+
+end GoldenSum
+
+section GoldenReal
+open scoped goldenRatio
+
+theorem conjugate_pair_zero (v w : ℤ) (h : (v:ℝ) - φ * w = 0) : v = 0 ∧ w = 0 := by
+  by_cases hw : w = 0
+  · simp [hw] at h
+    exact ⟨h,hw⟩
+  exfalso
+  have hw' : (w:ℝ) ≠ 0 := by exact_mod_cast hw
+  apply Real.goldenRatio_irrational
+  refine ⟨(v:ℚ)/w, ?_⟩
+  push_cast
+  apply (div_eq_iff hw').mpr
+  linarith
+
+/-- Injectivity of the coefficient coordinates at the real physical
+root. Conjugate the squared relation through the existing paired field. -/
+theorem cell_coordinates (a : ℝ) (ha : a^2 = -ψ) (t : GoldCell)
+    (h : goldMass a t = 0) : t = 0 := by
+  rcases t with ⟨u,v,w,x⟩
+  have linear (i j : ℤ) : paired ((i:ℝ)-ψ*j) ((i:ℝ)-φ*j) := by
+    refine ⟨i,-(j:ℚ), ?_, ?_⟩ <;> push_cast <;> ring
+  have s : paired ψ φ := ⟨0,1, by simp, by simp⟩
+  have hu := linear u w
+  have hv := linear v x
+  have mass := pair_add (pair_rat 1)
+    (pair_add (pair_mul hu hu) (pair_mul s (pair_mul hv hv)))
+  have factor : (u:ℝ)-ψ*w+a*((v:ℝ)-ψ*x) = 0 := by
+    simp only [goldMass] at h
+    rw [show ψ = -a^2 by linarith]
+    linarith
+  have vanish : ((u:ℝ)-ψ*w)*((u:ℝ)-ψ*w) + ψ*(((v:ℝ)-ψ*x)*((v:ℝ)-ψ*x)) = 0 := by
+    rw [show ψ = -a^2 by linarith]
+    rw [show ψ = -a^2 by linarith] at factor
+    linear_combination ((u:ℝ) - -a^2*w - a*((v:ℝ) - -a^2*x)) * factor
+  rw [vanish,add_zero,Rat.cast_one] at mass
+  have z := pair_one mass
+  have pos := Real.goldenRatio_pos
+  have t : 0 ≤ φ * (((v:ℝ)-φ*x)*((v:ℝ)-φ*x)) := mul_nonneg pos.le (mul_self_nonneg _)
+  have l : (u:ℝ)-φ*w=0 := by nlinarith [sq_nonneg ((u:ℝ)-φ*w)]
+  rw [l,zero_mul] at z
+  have j : (v:ℝ)-φ*x=0 := by
+    have c : φ * (((v:ℝ)-φ*x)*((v:ℝ)-φ*x))=0 := by linarith
+    exact mul_self_eq_zero.mp ((mul_eq_zero.mp c).resolve_left pos.ne')
+  obtain ⟨rfl,rfl⟩ := conjugate_pair_zero _ _ l
+  obtain ⟨rfl,rfl⟩ := conjugate_pair_zero _ _ j
+  rfl
+
+def evalCell (a : ℝ) : GoldCell →+ ℝ where
+  toFun := goldMass a
+  map_zero' := by simp [goldMass]
+  map_add' := by
+    intro u v
+    simp [goldMass]
+    ring
+
+variable {I : Type*} [Fintype I] [DecidableEq I]
+
+theorem golden_absolute_column (a : ℝ) (ha : a^2 = -ψ)
+    {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g) :
+    (∑ i, goldMass a (f i)) ≠ -(∑ i, goldMass a (g i)) := by
+  change (∑ i, evalCell a (f i)) ≠ -(∑ i, evalCell a (g i))
+  rw [← map_sum,← map_sum]
+  intro h
+  apply golden_no_opposite exec other
+  apply eq_neg_iff_add_eq_zero.mpr
+  apply cell_coordinates a ha
+  change evalCell a _ = _
+  rw [map_add,h,neg_add_cancel]
+
+theorem golden_signed_row (a : ℝ) (ha : a^2 = -ψ)
+    {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g)
+    (read : goldMass a ∘ f = goldMass a ∘ g ∨ goldMass a ∘ f = -(goldMass a ∘ g)) :
+    goldMass a ∘ f = goldMass a ∘ g := by
+  refine read.resolve_right ?_
+  intro neg
+  apply golden_absolute_column a ha exec other
+  simp_rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact congrFun neg i
+
+end GoldenReal
+
+section RegisteredRow
+open scoped goldenRatio
+variable {I J : Type*} [Fintype I] [Fintype J]
+
+/-- Abstract interpolation boundary used for the golden product settings.
+Every nonzero row must be visible at D of the 2D-1 inputs. -/
+def rowCoverage (T : (I → ℝ) →ₗ[ℝ] (J → ℝ)) : Prop :=
+  ∀ w, w ≠ 0 → Fintype.card I ≤ (Finset.univ.filter (fun j => T w j ≠ 0)).card
+
+theorem joint_nonzero_rows (T : (I → ℝ) →ₗ[ℝ] (J → ℝ))
+    (size : Fintype.card J < 2 * Fintype.card I) (seen : rowCoverage T)
+    (x y : I → ℝ) (all : ∀ j, T x j * T y j = 0) : x = 0 ∨ y = 0 := by
+  classical
+  by_contra! h
+  let A := Finset.univ.filter (fun j => T x j ≠ 0)
+  let B := Finset.univ.filter (fun j => T y j ≠ 0)
+  have dis : Disjoint A B := by
+    apply Finset.disjoint_left.mpr
+    intro j hj hk
+    exact mul_ne_zero (Finset.mem_filter.mp hj).2 (Finset.mem_filter.mp hk).2 (all j)
+  have bound := Finset.card_le_univ (A ∪ B)
+  rw [Finset.card_union_of_disjoint dis] at bound
+  have h1 : Fintype.card I ≤ A.card := seen x h.1
+  have h2 : Fintype.card I ≤ B.card := seen y h.2
+  omega
+
+theorem measured_row_tangent (T : (I → ℝ) →ₗ[ℝ] (J → ℝ))
+    (size : Fintype.card J < 2 * Fintype.card I) (seen : rowCoverage T)
+    (x v w : I → ℝ) (nz : x ≠ 0)
+    (all : ∀ j, 2 * T x j * T v j = 2 * T x j * T w j) : v = w := by
+  apply sub_eq_zero.mp
+  refine (joint_nonzero_rows T size seen x (v - w) ?_).resolve_left nz
+  intro j
+  rw [map_sub,Pi.sub_apply]
+  linarith [all j]
+
+variable [DecidableEq I]
+
+theorem oriented_golden_row (a : ℝ) (ha : a^2 = -ψ)
+    {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g)
+    (T : (I → ℝ) →ₗ[ℝ] (J → ℝ))
+    (size : Fintype.card J < 2 * Fintype.card I) (seen : rowCoverage T)
+    (obs : ∀ j, T (goldMass a ∘ f) j ^ 2 = T (goldMass a ∘ g) j ^ 2) :
+    goldMass a ∘ f = goldMass a ∘ g := by
+  let x := goldMass a ∘ f
+  let y := goldMass a ∘ g
+  have test : ∀ j, T (x-y) j * T (x+y) j = 0 := by
+    intro j
+    rw [map_add,map_sub,Pi.add_apply,Pi.sub_apply]
+    have h : T x j ^ 2 = T y j ^ 2 := obs j
+    linarith
+  apply golden_signed_row a ha exec other
+  rcases joint_nonzero_rows T size seen (x-y) (x+y) test with h | h
+  · exact Or.inl (sub_eq_zero.mp h)
+  · exact Or.inr (eq_neg_iff_add_eq_zero.mpr h)
+
+end RegisteredRow
+
+section RepeatedReading
+
+def fourBitLines (a p x y : ℝ) (v : Bool × Bool) : ℝ :=
+  match v with
+  | (false,false) => x
+  | (false,true) => y
+  | (true,false) => a*x+p*y
+  | (true,true) => -p*x+a*y
+
+theorem one_dead_bit (a p : ℝ) (ha : 0 < a) (hp : 0 < p) (norm : a^2+p^2=1)
+    (x y : ℝ) (live : x ≠ 0 ∨ y ≠ 0) :
+    (Finset.univ.filter (fun v => fourBitLines a p x y v = 0)).card ≤ 1 := by
+  have d1 (t : x=0) : y≠0 := live.resolve_left (not_not.mpr t)
+  have d2 (t : y=0) : x≠0 := live.resolve_right (not_not.mpr t)
+  have notBoth (f : a*x+p*y=0) (g : -p*x+a*y=0) : False := by
+    have fx : x=0 := by linear_combination a*f - p*g - x*norm
+    have fy : y=0 := by linear_combination p*f + a*g - y*norm
+    exact d1 fx fy
+  apply Finset.card_le_one.mpr
+  rintro ⟨i,j⟩ h ⟨k,l⟩ t
+  replace h := (Finset.mem_filter.mp h).2
+  replace t := (Finset.mem_filter.mp t).2
+  cases i <;> cases j <;> cases k <;> cases l <;> try rfl
+  all_goals simp only [fourBitLines] at h t
+  all_goals exfalso
+  all_goals first
+    | exact notBoth h t
+    | exact notBoth t h
+    | have w := d1 h; simp [h,hp.ne',ha.ne',w] at t
+    | have w := d2 h; simp [h,hp.ne',ha.ne',w] at t
+    | have w := d1 t; simp [t,hp.ne',ha.ne',w] at h
+    | have w := d2 t; simp [t,hp.ne',ha.ne',w] at h
+
+theorem common_live_bit (a p : ℝ) (ha : 0 < a) (hp : 0 < p) (norm : a^2+p^2=1)
+    (x y u v b c : ℝ) (l : x ≠ 0 ∨ y ≠ 0) (k : u ≠ 0 ∨ v ≠ 0)
+    (j : b ≠ 0 ∨ c ≠ 0) :
+    ∃ i, fourBitLines a p x y i ≠ 0 ∧ fourBitLines a p u v i ≠ 0 ∧
+      fourBitLines a p b c i ≠ 0 := by
+  let bad (x y : ℝ) := Finset.univ.filter (fun i => fourBitLines a p x y i = 0)
+  have h1 : (bad x y).card ≤ 1 := one_dead_bit _ _ ha hp norm _ _ l
+  have h2 : (bad u v).card ≤ 1 := one_dead_bit _ _ ha hp norm _ _ k
+  have h3 : (bad b c).card ≤ 1 := one_dead_bit _ _ ha hp norm _ _ j
+  have h4 := Finset.card_union_le (bad x y) (bad u v)
+  have h5 := Finset.card_union_le (bad x y ∪ bad u v) (bad b c)
+  by_contra! fail
+  have sub : Finset.univ ⊆ bad x y ∪ bad u v ∪ bad b c := by
+    intro i _
+    simp only [bad, Finset.mem_union, Finset.mem_filter,Finset.mem_univ,true_and]
+    by_cases X : fourBitLines a p x y i = 0
+    · exact Or.inl (Or.inl X)
+    by_cases U : fourBitLines a p u v i = 0
+    · exact Or.inl (Or.inr U)
+    exact Or.inr (fail i X U)
+  have too := Finset.card_le_card sub
+  rw [Finset.card_univ,Fintype.card_prod,Fintype.card_bool] at too
+  omega
+
+variable {V J : Type*} [AddCommGroup V]
+
+def seesThree (T : V → J → ℝ) : Prop :=
+  ∀ u v w, u ≠ 0 → v ≠ 0 → w ≠ 0 → ∃ i, T u i ≠ 0 ∧ T v i ≠ 0 ∧ T w i ≠ 0
+
+theorem seesThree_start : seesThree (fun x : ℝ => fun _ : Unit => x) := by
+  intro x y z h k t
+  exact ⟨(),h,k,t⟩
+
+def nextBitReading (a p : ℝ) (T : V → J → ℝ) (s : V × V) (j : J × (Bool × Bool)) :=
+  fourBitLines a p (T s.1 j.1) (T s.2 j.1) j.2
+
+theorem seesThree_step (a p : ℝ) (ha : 0 < a) (hp : 0 < p) (norm : a^2+p^2=1)
+    {T : V → J → ℝ} (h : seesThree T) : seesThree (nextBitReading a p T) := by
+  have pick (v : V × V) (hv : v ≠ 0) :
+      ∃ x, x ≠ 0 ∧ ∀ i, T x i ≠ 0 → T v.1 i ≠ 0 ∨ T v.2 i ≠ 0 := by
+    by_cases l : v.1=0
+    · have k : v.2 ≠ 0 := by
+        intro t
+        exact hv (Prod.ext l t)
+      exact ⟨v.2,k,fun _ => Or.inr⟩
+    exact ⟨v.1,l,fun _ => Or.inl⟩
+  intro x y z hx hy hz
+  obtain ⟨r,rr,rl⟩ := pick _ hx
+  obtain ⟨s,ss,sl⟩ := pick _ hy
+  obtain ⟨t,tt,tl⟩ := pick _ hz
+  obtain ⟨i,ri,si,ti⟩ := h r s t rr ss tt
+  obtain ⟨v,ok⟩ := common_live_bit a p ha hp norm _ _ _ _ _ _ (rl i ri) (sl i si) (tl i ti)
+  exact ⟨(i,v),ok⟩
+
+theorem two_reading_sign (T : V →+ (J → ℝ)) (live : seesThree T)
+    (u x y : V) (hu : u ≠ 0)
+    (joint : ∀ i, (T u i)^2 * (T x i)^2 = (T u i)^2 * (T y i)^2) :
+    x = y ∨ x = -y := by
+  by_contra! fail
+  have h1 : x-y ≠ 0 := sub_ne_zero.mpr fail.1
+  have h2 : x+y ≠ 0 := mt eq_neg_iff_add_eq_zero.mpr fail.2
+  obtain ⟨i,hi,si,ti⟩ := live u (x-y) (x+y) hu h1 h2
+  have e := mul_left_cancel₀ (pow_ne_zero 2 hi) (joint i)
+  rcases sq_eq_sq_iff_eq_or_eq_neg.mp e with p | p
+  · rw [map_sub,Pi.sub_apply,p,sub_self] at si
+    exact si rfl
+  · rw [map_add,Pi.add_apply,p,neg_add_cancel] at ti
+    exact ti rfl
+
+theorem two_reading_source (T : V →+ (J → ℝ)) (live : seesThree T)
+    (u x v w : V) (hu : u ≠ 0) (hx : x ≠ 0)
+    (joint : ∀ i, (T u i)^2*T x i*T v i = (T u i)^2*T x i*T w i) : v = w := by
+  by_contra fail
+  obtain ⟨i,hi,si,ti⟩ := live u x (v-w) hu hx (sub_ne_zero.mpr fail)
+  have e := mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 2 hi) si) (joint i)
+  rw [map_sub,Pi.sub_apply,e,sub_self] at ti
+  exact ti rfl
+
+end RepeatedReading
+
+section SharpRecord
+/- Calculations modulo four, in any matrix ring. Q is twice a matrix,
+and each of the indicated commutators is twice a matrix. Their products
+therefore vanish. X and Y are translations of the read names. -/
+theorem sharp_conjugation {R : Type*} [Ring R] (X Y Q : R)
+    (hx : X*X=1) (zero : Q*X*Q=0)
+    (rel : Y*((1+Q)*X*(1-Q)*X) = (1+Q)*X*(1-Q)*X*Y) :
+    Y*(Q-X*Q*X) = (Q-X*Q*X)*Y := by
+  have e : (1+Q)*X*(1-Q)*X = 1+(Q-X*Q*X) := by
+    rw [mul_sub, mul_one, add_mul, one_mul, add_mul, zero, add_zero, sub_mul,
+        add_mul, mul_assoc Q X X, hx, mul_one]
+    abel
+  rw [e, mul_add, mul_one, add_mul, one_mul] at rel
+  exact add_left_cancel rel
+
+theorem sharp_transfer {R : Type*} [Ring R] (X Y Q U V : R)
+    (hx : X*X=1) (zero : Q*X*Q=0)
+    (wt : V-U=Q*U) (sx : Q*(X*U-U*X)=0)
+    (sy : (Q-X*Q*X)*(Y*U-U*Y)=0)
+    (rel : Y*((1+Q)*X*(1-Q)*X) = (1+Q)*X*(1-Q)*X*Y) :
+    Y*(V-U-X*(V-U)*X) = (V-U-X*(V-U)*X)*Y := by
+  have step := sharp_conjugation X Y Q hx zero rel
+  rw [mul_sub, sub_eq_zero] at sx sy
+  have move : V-U-X*(V-U)*X = (Q-X*Q*X)*U := by
+    rw [wt, sub_mul, mul_assoc X (Q*U), mul_assoc Q U X, ← sx, ← mul_assoc X Q, ← mul_assoc]
+  rw [move, ← mul_assoc, step, mul_assoc, sy, ← mul_assoc]
+
+/- At the fresh column the two single flips cancel in each rejected
+row. The shared sign of each adjacent pair transfers those two
+relations to the double flip. -/
+theorem sharp_zero_diagonal (d e f g i j k : ℝ)
+    (row1 : e+f=0) (row2 : g+i=0) (last : j+k-f-i=0) (lead : d=j) :
+    d+e+g+k=0 := by
+  linarith
+
+theorem sharp_second_gap (p b c : ℝ) (lo : 1/2 < p) (hi : p < 2/3)
+    (hb : 0 < b) (hc : 0 < c) :
+    (8-16*p)*b+(24*p-16)*c < 0 := by
+  exact add_neg (mul_neg_of_neg_of_pos (by linarith) hb)
+    (mul_neg_of_neg_of_pos (by linarith) hc)
+
+end SharpRecord

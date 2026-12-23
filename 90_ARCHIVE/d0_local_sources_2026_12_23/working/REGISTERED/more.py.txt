@@ -1,0 +1,20 @@
+src=exact(src, '(mix @ excess)','np.einsum("i,i->",mix,excess)')
+start = src.index("def issued_source(")
+end = src.index("def off_shell_stress(")
+span = replace(src[start:end],[
+    ("markers, together=None):", "markers, together=None, split_old=False):"),
+    ("        total = 0\n","        total = [0, 0]\n"),
+    ("                    total += term(x, r, s, t, u, A)","                    total[A] += term(x, r, s, t, u, A)"),
+    ("        return 2*(2*scale//m)**3*total","""        numerator = [2*(2*scale//m)**3*t for t in total]
+        return np.array(numerator,dtype=object) if split_old else sum(numerator)"""),
+    ("    return np.array(result)\n","""    if split_old:
+        return np.array(result,dtype=float).transpose(2,0,1)
+    return np.array(result)
+""")])
+src = src[:start]+span+src[end:]
+src=exact(src,"    gains = early_full_clock()","    gains = early_full_clock()\n    registered_field(markers, gains, global_reading)")
+
+
+src=exact(src,'    need(two[\'middle\'] == 257*clock[\'middle\']',
+          '    tower_handoff(first,two)\n    need(two[\'middle\'] == 257*clock[\'middle\']')
+

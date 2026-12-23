@@ -1,0 +1,95 @@
+def test_reachable_cut(blocks, lengths, plain):
+    """Both clocks in the transported bases already checked on every
+    coordinate in literal_relay. No invisible coordinate is discarded.
+    """
+    from scipy.sparse import block_diag, identity, diags, kron, csr_matrix, vstack, hstack
+    g = np.array([[a, -p], [p, a]])
+    lines, old, age = [], [], []
+    for i, (C, ell) in enumerate(zip(blocks, lengths)):
+        need(ell % 2 == 0, "birth phases on both sides of each seam")
+        n = len(C)
+        lines.append(vstack([hstack([csr_matrix((n, (ell-1)*n)), csr_matrix(C)]),
+                             hstack([identity(n*(ell-1)), csr_matrix((n*(ell-1), n))])]))
+        old.extend([int(i == 0)]*(n*ell))
+        age.extend(np.repeat(np.arange(ell) % 2, n))
+    U = kron(csr_matrix(g), block_diag(lines), format="csr")
+    old, age = np.array(old), np.array(age)
+    K = len(old)
+    I = identity(2*K, format="csr")
+    def projector(v):
+        return diags(v.astype(float), format="csr")
+    E = projector(np.r_[old, 0*old])
+    inside = projector(np.r_[old, old])
+    rest = I-inside
+    odd = projector(np.r_[age, age])
+    X = rest @ odd
+    liveQ = inside-E
+    allGold = projector(np.r_[old*0+1, 0*old])
+    def zero(A, name):
+        if A.nnz:
+            need(abs(A.data).max() < 2.e-12, name)
+    zero(U.T @ U - I, "all periods in the one actual unitary")
+    zero(U @ inside-inside @ U, "reducing reachable space")
+    zero(U.T @ odd @ U - (I-odd), "one clock with two alternating classes")
+    invisible = int(X.diagonal().sum())
+    need(invisible == (K-len(blocks[0])*lengths[0]), "unchanged total rank")
+    z0 = 2.**-20
+    for full in (False, True):
+        P = allGold if full else E+X
+        Q = I-P
+        hidden = P-E
+        B = U.T @ Q @ U
+        F = P @ B @ P
+        C = hidden @ B @ hidden
+        zero(F-p**2*E-(p**2 if full else 1.)*hidden, "complete feedback, including X")
+        zero(C-C @ C-(p**3 if full else 0.)*hidden, "exact defect matrix")
+        A = Q @ U @ Q
+        zero(A.T @ A-p*(Q if full else liveQ), "strict contraction")
+        # Check the actual replica statistic, including the whole input.
+        R = I-B
+        allmass = ((Q @ R @ P).data**2).sum()
+        sent = ((Q @ R @ E).data**2).sum()
+        moment = p**3*E.diagonal().sum()
+        eps = allmass+moment-2*sent
+        close(eps, (p**3*invisible if full else 0.), "measured u+w-2v", 2.e-10)
+        close((C-C @ C).diagonal().sum(), eps, "measured versus full trace", 2.e-10)
+        # First variation of the complete log determinant under any
+        # rank-preserving cut rotation. Divide out z0 before checking.
+        weight = E/(1-z0*p**2)+hidden/(1-z0*(p**2 if full else 1.))
+        grad = B @ weight+weight @ B-U @ weight @ U.T
+        zero(Q @ grad @ P, "all rotations of the physical cut")
+        # The operator identity on every old address implies the zero
+        # for all normalized old vectors, not just an averaged statistic.
+        move = I
+        for j in range(1, 4):
+            move = U @ move
+            marked = move.T @ (2*P-I) @ move
+            zero(P @ marked @ E-math.cos(2*j*ALPHA)*E, "tag on all old addresses")
+        raw = F.diagonal().sum()
+        live = (E @ F).diagonal().sum()
+        close(live/E.diagonal().sum(), p*p, "calibrated live test, first two events")
+        theory = p**2 if full else p**2+p*invisible/K
+        close(raw/K, theory, "same full mixture as the earlier replica experiment")
+        need(abs(raw-live-p**2*invisible)+2*abs(eps) >= 1/(((3+math.sqrt(5))/2)*invisible),
+             "the two premises cannot both hold with hidden cycles")
+        print("reachable cut", "a" if plain else "b", "gold on full P", full,
+              "active", K, "hidden", invisible, "replica defect", eps,
+              "conditional refusal", raw/K, "stationary cut, tag mass 0, strict contraction", flush=True)
+
+
+def reading_test():
+    # Even the full trace Gram separates a return observed for one
+    # power from one known on its cyclic span. Compare every old moment
+    # on the smallest two alternatives with the same dimensions.
+    from scipy.linalg import block_diag
+    N, X, _ = short_record(0., 0., detail=True)
+    left = relay_periods(N, X, 1, True)
+    right = relay_periods(N, X, 1, False)
+    A = block_diag(*left)
+    B = block_diag(*right)
+    J = np.eye(len(A))[:, :len(left[0])]
+    x, y = J, J
+    for _ in range(7):
+        x, y = product(A, x), product(B, y)
+        close(x, y, "complete powers on the old entrance agree")
+    need(abs(np.trace(A)-np.trace(B)) > 8., "whole first trace witnesses the missing cyclicity")

@@ -1,0 +1,127 @@
+def receipt_return_mod(prime,root,log=True):
+    """A single binary reading P at two output times and the original
+    rank-one return. Reduction in Z[a], with a^4+a^2=1, and an
+    unnormalized second plane vector so no extra square root is needed.
+    """
+    from math import isqrt
+    need(3<=prime<100000000 and all(prime%i for i in range(2,isqrt(prime)+1)),
+         "prime residue, safe in every matrix of order at most 16")
+    s=root
+    w=s*s%prime
+    need((w*w+w-1)%prime==0,"reduction of the positive golden constants")
+    xx=(2*pow(w,12,prime)-1)%prime
+    yy=(1-xx*xx)%prime
+    R=np.array([[xx,-yy],[1,xx]],dtype=np.int64)%prime
+    M=np.array([[s,-w],[w,s]],dtype=np.int64)%prime
+    I=np.eye(2,dtype=np.int64)
+    F=I[::-1]
+    def kron(*xs):
+        z=xs[0]
+        for other in xs[1:]:
+            z=np.kron(z,other)%prime
+        return z
+    def mul(*xs):
+        z=xs[0]
+        for other in xs[1:]:
+            z=(z@other)%prime
+        return z
+    D=kron(np.diag([1,0]),I)+kron(np.diag([0,1]),R)
+    J=kron(M,I)
+    N=mul(J.T,D,J)
+    box=kron(M.T,M.T)
+    record=kron(np.diag([1,0]),I,mul(kron(F,F),box))+kron(np.diag([0,1]),I,box)
+    U=mul(record,kron(N,np.eye(4,dtype=np.int64)))
+    measure=kron(I,np.diag([1,yy]),I,I)
+    h=kron(I[:,:1],I[:,:1],M[:,:1],M[:,:1])
+    need(np.array_equal(mul(U.T,measure,U),measure),"exact plane metric")
+    P=kron(I,I,np.diag([1,0]),I)
+    b=mul(P,U,U,h)
+    powers=[np.eye(16,dtype=np.int64)]
+    for _ in range(29):
+        powers.append(mul(powers[-1],U))
+    def moment(v,op,y):
+        return int(mul(v.T,measure,op,y)[0,0])
+    m=[moment(h,op,h) for op in powers]
+    n=[moment(h,op,b) for op in powers]
+    r=[moment(b,op,b) for op in powers[:17]]
+    def det(values,num):
+        arr=np.array([[values[abs(i-j)] for j in range(num)] for i in range(num)],dtype=np.int64)
+        result=1
+        for i in range(num):
+            j=next((z for z in range(i,num) if arr[z,i]),None)
+            if j is None:
+                return 0
+            if j!=i:
+                result=-result
+                arr[[i,j]]=arr[[j,i]]
+            pivot=int(arr[i,i])
+            result=result*pivot%prime
+            row=(arr[i]*pow(pivot,-1,prime))%prime
+            arr[i+1:] = (arr[i+1:]-arr[i+1:,i,None]*row[None,:])%prime
+        return result
+    out=[det(m,11),det(m,12),det(r,15),det(r,16)]
+    def prod(y):
+        a0=1
+        for v in y:
+            a0=a0*int(v)%prime
+        return a0
+    witness=(prod(m[4:30]),prod(n[2:28]),*out)
+    if log:
+        print("old return twice, modulus/root",prime,s,"divisor products and Gram determinants",witness,flush=True)
+    if prime==89:
+        need(witness==(31,28,3,0,28,0),"exact fifteen-column receipt and nonzero amplitude divisors")
+        return witness
+
+    def inverse(A):
+        A=A.copy()
+        s0=len(A)
+        B=np.column_stack((A,np.eye(s0,dtype=np.int64)))
+        for i0 in range(s0):
+            i1=next(z0 for z0 in range(i0,s0) if B[z0,i0])
+            B[[i0,i1]]=B[[i1,i0]]
+            row=B[i0]*pow(int(B[i0,i0]),-1,prime)%prime
+            B=(B-B[:,i0,None]*row[None,:])%prime
+            B[i0]=row
+        return B[:,s0:]
+    control=record%prime
+    gram=np.array([[m[abs(i-j)] for j in range(11)] for i in range(11)],dtype=np.int64)
+    relation=np.append(mul(inverse(gram),np.array(m[1:12][::-1],dtype=np.int64)),-1)%prime
+    need(np.all(sum(v*t for v,t in zip(relation,[mul(W,h) for W in powers]))%prime==0),
+         "actual old cyclic relation")
+    # L and R are the left and right lists of the SAME unmarked orbit.
+    L=np.row_stack([mul(h.T,measure,W) for W in powers[2:14]])
+    R=np.column_stack([mul(W,h) for W in powers[2:14]])
+    # The second recording is not regenerated after the first inspection.
+    Y=mul(L,control,R)
+    need(np.all(mul(Y,relation)==0) and np.all(mul(relation,Y)==0),"cyclic identities on both sides")
+    signs=[int(i) for i in range(1,1<<11)]
+    choices=np.array([[(mask>>j)&1 for j in range(11)] for mask in signs],dtype=np.int64)
+    cols=np.column_stack((Y,Y[0]))
+    sums=mul(choices,(cols[:11]*relation[:11,None])%prime)
+    zero_counts=list(map(int,np.sum(sums==0,axis=0)))
+    if log:
+        print("fixed control, proper vanishing subsums",zero_counts)
+    I16=np.eye(16,dtype=np.int64)
+    Z=np.column_stack((R[:,:11],mul(P,R[:,0:10:2])))
+    ZL=np.row_stack((L[:11],mul(L[0:10:2],P)))
+    G=mul(ZL,Z)
+    need(np.array_equal(mul(G,inverse(G)),I16),"the chosen right and left bases have order 16")
+    # Direct products certify that the real probability polarizations are defined.
+    def vv(A):
+        return prod(A.ravel())
+    vals=[vv(Y)]
+    for W in (I16,U,control):
+        vals.extend((vv(mul(L[:11],W,R[:,:11])),vv(mul(L[:11],W,P,R[:,:11]))))
+    # Coefficients of the literal question on the antisymmetric block
+    # are set by the cross Gram, including its one unmarked fixed axis.
+    invG=inverse(G)
+    real_U=mul(invG,ZL,U,Z)
+    real_Y=mul(invG,ZL,control,Z)
+    need(np.array_equal(mul(Z,real_U),mul(U,Z)) and
+         np.array_equal(mul(Z,real_Y),mul(control,Z)), "all sixteen basis images")
+    need(np.array_equal(mul(inverse((real_U+real_Y)%prime),(real_U+real_Y)%prime),I16),
+         "a relative minus cannot have rank at most eight")
+    if log:
+        print("fixed control, nonzero products",vals,"relation",list(map(int,relation)))
+    return vals,zero_counts
+

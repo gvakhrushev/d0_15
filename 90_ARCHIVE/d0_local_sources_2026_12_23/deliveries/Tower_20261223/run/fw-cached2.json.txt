@@ -1,0 +1,4 @@
+{
+  "decision": "outside",
+  "scientific_promotion": false
+}

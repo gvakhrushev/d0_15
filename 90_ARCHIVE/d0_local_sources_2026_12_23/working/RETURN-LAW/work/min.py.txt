@@ -1,0 +1,53 @@
+
+    # Independent meet-in-the-middle check on one arbitrary old bit,
+    # two copies and one status. No imposed choice of gate placements.
+    from itertools import product as tuples
+    from collections import defaultdict
+    sys_out = []
+    ids = np.arange(16)
+    I = np.zeros((16, 16, 4), dtype=np.int64)
+    I[ids, ids, 0] = 1
+    x0 = command(command(I[:, ::4, :], g(s)[0]), g(r)[0])
+    target = I[:, np.where(ids[::4] & 8, ids[::4], ids[::4] ^ 3), :]
+    plain = X(r)+g(r)+cx(8, r)+X(s)+g(s)+cx(8, s)
+    U0 = I.copy()
+    for op in plain:
+        U0 = command(U0, op)
+    available = [(k, i, 0) for k in ("X", "G") for i in (1, 2, 4, 8)]
+    available += [("C", i, j) for i, j in tuples((1, 2, 4, 8), repeat=2) if i != j]
+    initial = np.array([bin(i).count("1") % 2 for i in range(16)], dtype=np.int8)
+    def half(X0, inverse):
+        def walk(data, color, word):
+            yield ((data.tobytes(), color.tobytes()), word)
+            if len(word) == 3:
+                return
+            for op in available:
+                k, i, j = op
+                flip = ids ^ i
+                if k == "G":
+                    if not np.all(color[flip] != color):
+                        continue
+                    col = 1-color
+                    new = command(data[flip], op)[flip] if inverse else command(data, op)
+                else:
+                    col = color[flip if k == "X" else np.where(ids & j, flip, ids)]
+                    new = command(data, op)
+                yield from walk(new, col, word+(op,))
+        yield from walk(X0, initial, ())
+    forward = defaultdict(list)
+    for key, word in half(x0, False):
+        forward[key].append(word)
+    hits = set()
+    for sign in (1, -1):
+        for key, end in half(sign*target, True):
+            for start_word in forward.get(key, ()):
+                item = start_word+end[::-1]
+                hits.add(item)
+                full = I.copy()
+                for op in item:
+                    full = command(full, op)
+                need(len(item) == 6 and np.array_equal(full, U0), "D2 on all occupied inputs")
+    need(len(hits) == 20, "exactly the interleavings of two triples")
+    print("D1-D4: all lengths through six, four bits, 20 shortest words,",
+          "one full operator, cheapest for arbitrary spectral completions", flush=True)
+

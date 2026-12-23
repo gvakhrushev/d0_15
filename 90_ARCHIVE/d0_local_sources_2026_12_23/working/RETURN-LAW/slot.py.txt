@@ -1,0 +1,281 @@
+def slot_columns(x,y):
+    """The same compulsory flip in W, with a possible internal control.
+    The tag and the old measure bit are different coordinates.
+    """
+    from scipy.linalg import block_diag
+    G=np.array([[a,-p],[p,a]])
+    F=np.eye(2)[::-1]
+    I=np.eye(4)
+    unit=np.eye(8)[0]
+    tag=np.kron(G,I)
+    port=np.kron(G,np.eye(8))
+    def transfer(i):
+        v=i/(2*p**3*a*p)
+        b=np.sqrt(1-v*v)
+        return np.array([[v,-b],[b,v]])
+    A=block_diag(I,product(block_diag(transfer(x),transfer(y)),np.kron(G,np.eye(2))))
+    B=block_diag(I,np.kron(G@F,np.eye(2)))
+    X=np.kron(np.eye(2),np.kron(F,np.eye(2)))
+    sign=block_diag(-I,I)
+    Z=np.eye(8)-2*np.outer(unit,unit)
+    axes=[]
+    out=[]
+    for i,K in enumerate((X,np.eye(8))):
+        W=product(tag.T,B,K,A,tag)
+        C=product(W.T,sign,W)
+        c=C[:,0]
+        axes.append(c)
+        close(c[0],-p**6-2*(y+(-1)**i*x),"one changed sign in the combined question")
+        D=product(Z,C,Z,C)
+        N=product(port.T,block_diag(np.eye(8),D),port)
+        out.append(N)
+    close(axes[0]@axes[1],5*p**6,"both real planes at the controller, all work outputs")
+    return out
+
+
+def slot_gain(q,coef,mode,n=1,length=40):
+    def price(arg):
+        U=reflected_turn(*slot_columns(*arg),mode,n)
+        return thermal_sum(U,coef,length),np.trace(U)
+    weight=np.array([anchor,p**3,p**3,anchor])
+    rho=np.dot(1-2*np.asarray(mode),weight)/(4*p*p)
+    target=64*p*p*np.array([2*q[0]+rho*(p**6+2*q[1]),p**6+2*q[1]+2*rho*q[0]])
+    Z,_=price(q)
+    K=8*length*coef[length]*math.cos(length*ALPHA)/(BETA*Z)
+    slopes=[]
+    for v in np.eye(2):
+        h=1.e-20
+        value,first=price(q+1j*h*v)
+        close(first.imag/h,target[len(slopes)],"asymmetric sign of the old address under the spectral trace")
+        slopes.append(np.log(value).imag/(h*BETA))
+    close(np.array(slopes)/K,target,"full logarithm of the two-wire single-slot operator")
+    return np.array(slopes),K
+
+
+def optimal_routing():
+    """Exact lower bound with all 24 affine intermediate codes for r,s.
+    Deleting gold rotations gives the necessary permutation. Extra G cost
+    is bounded below by support growth of the inverse on a blank input.
+    """
+    from itertools import permutations, product as binary
+    from collections import deque
+    dist={(4,2,1):0}
+    tasks=deque(dist)
+    while tasks:
+        w=tasks.popleft()
+        for i in range(3):
+            for k in (8,)+w[:i]+w[i+1:]:
+                v=w[:i]+(w[i]^k,)+w[i+1:]
+                if v not in dist:
+                    dist[v]=dist[w]+1
+                    tasks.append(v)
+    need(len(dist)==1344,"every affine three-bit permutation included")
+    lower=[]
+    for x,y in permutations((1,2,3),2):
+        def decode(i,b,c):
+            u=int(i in (x,x^y))
+            v=int(i in (y,x^y))
+            return 4*u+2*v+8*((u*b+v*c)%2)
+        for b,c in binary((0,1),repeat=2):
+            head=(x+8*b,y+8*c,4)
+            tail=(1,decode(2,b,c)^9,decode(1,b,c)^9)
+            steps=2+dist[head]+dist[tail]
+            if head==(9,10,4):
+                need(steps==10 and dist[tail]==3,"attained length for passage with fresh controls equal to one")
+            lower.append(steps)
+    need(len(lower)==24 and min(lower)==10,"shortest physical transfer, including the two decoders")
+    # The gate alphabet on arbitrary work labels. While z and r are
+    # fixed to one there are exactly three single-letter implementations.
+    accepted=[]
+    for n in (4,7):
+        names=np.arange(2**n)
+        fresh=names[names%4==3]
+        hits=[]
+        for t in range(n):
+            for u in range(-1,n):
+                if u==t:
+                    continue
+                y=fresh^(1<<t) if u<0 else fresh^(((fresh>>u)&1)<<t)
+                if np.all(y==fresh^4):
+                    hits.append((t,u))
+        need(hits==[(2,-1),(2,0),(2,1)],"all one-letter substitutions, all input work names")
+        accepted.append(hits)
+    return len(lower),len(accepted[0])
+
+
+def slot_test():
+    from scipy.linalg import block_diag
+    num,slots=optimal_routing()
+    I=np.eye(64)
+    ids=np.arange(64)
+    z,tag,ell,r,s=32,16,8,2,1
+    def toggle(i,j=None):
+        return I[ids^i] if j is None else I[ids^np.where(ids&j,i,0)]
+    def gold(i):
+        return a*I+p*np.where((ids&i)[:,None],1.,-1.)*I[ids^i]
+    dec=[toggle(r),gold(r),toggle(s),gold(s)]
+    before=dec+[toggle(z,s),toggle(s,z),toggle(z,s)]
+    after=[toggle(r,s),toggle(s,z),toggle(z,s)]
+    G=np.array([[a,-p],[p,a]])
+    fresh=np.kron(np.eye(16),np.kron(G[:,:1],G[:,:1]))
+    F=np.eye(2)[::-1]
+    I4,I8=np.eye(4),np.eye(8)
+    # Completely off-shell real angle pair, no injected price or target slope.
+    angles=(1.29,1.96)
+    D=block_diag(*(np.array([[math.cos(t),-math.sin(t)],[math.sin(t),math.cos(t)]]) for t in angles))
+    arg=2*p**3*a*p*np.cos(angles)
+    A=block_diag(I4,product(D,np.kron(G,np.eye(2))))
+    B=block_diag(I4,np.kron(G@F,np.eye(2)))
+    Z=I8-2*np.outer(I8[0],I8[0])
+    def work(V):
+        return np.kron(np.kron(np.eye(2),V),np.eye(4))
+    def branch(V):
+        return block_diag(np.kron(I8,np.eye(4)),np.kron(V,np.eye(4)))
+    def by_status(V):
+        # In the middle, s is the genuine status wire.
+        J=product(toggle(z,s),toggle(s,z),toggle(z,s))
+        return product(J,branch(V),J)
+    def walk(k):
+        W=[gold(tag),work(A),k,work(B),gold(tag).T]
+        C=W+[by_status(block_diag(-I4,I4))]+[x.T for x in W[::-1]]
+        steps=before+[gold(s)]+(C+[by_status(Z)])*2+[gold(s).T]+after
+        M=I
+        history=[]
+        for i,H in enumerate(steps):
+            M=product(H,M)
+            history.append(product(M,fresh))
+            if len(before)-1<=i<len(steps)-len(after):
+                close(history[-1][(ids&z==0)|(ids&r==0)],0.,"work gets both old controls, status on the second record only")
+        close(product(M.T,M),I,"every column including occupied inputs")
+        return M,np.stack(history)
+    first,second=slot_columns(*arg)
+    close(first,reflected_columns(*arg)[0],"same old C, same N, no relabeling of external matter")
+    good,prefix=walk(toggle(ell))
+    close(good,reflected_turn(first,second,[0]*4),"actual passage around both old signs")
+    for wire,code in ((r,[0,0,1,1]),(z,[0,1,0,1])):
+        other,w=walk(toggle(ell,wire))
+        close(w,prefix,"all prepared substeps in the same implementation of the old question")
+        close(other,reflected_turn(first,second,code),"change in a single slot, no new branch or storage")
+    _,empty=walk(I)
+    need(np.linalg.norm(empty[-1]-prefix[-1])>.1,"omission really changes the prepared question")
+    need(np.linalg.norm(other-good)>1.,"occupied executions really differ")
+    print("direct physical transfer, codes",num,"minimum 10, indispensable slot",slots,
+          "old work, all prepared prefixes agree, omission gap",np.linalg.norm(empty[-1]-prefix[-1]),flush=True)
+    coeff=thermal_coefficients(96)[0]
+    for n in (1,2):
+        L=40+6*(n-1)
+        for q in (np.zeros(2),np.array([.00051,-.00038])):
+            ref=reflected_turn(*slot_columns(*q),[0]*4,n)
+            for bits,rho in (([0]*4,1.),([0,1,0,1],0.),([0,0,1,1],0.),([0,1,1,0],p*p)):
+                test=reflected_turn(*slot_columns(*q),bits,n)
+                v,K=slot_gain(q,coeff,bits,n,L)
+                first_gap=-64*p*p*(1-rho)*q[0]*(p**6+2*q[1])
+                close(np.trace(test)-np.trace(ref),first_gap,"complete first spectral gap from the two record wires")
+                if q[0]==0:
+                    close(v[0]/v[1],rho,"whole cost at a shared old field, active gain on the other field")
+                    weight=0. if rho==1. else ((4*p**6 if rho==0 else -8*p**6) if n%2 else
+                                               (8*p**4 if rho==0 else 8*anchor*p**3))
+                    exact=-4*(1-5*p**6)*(1+5*p**6-4*p**12)*weight
+                    close(np.trace(product(test,test))-np.trace(product(ref,ref)),exact,
+                          "difference of second harmonics even when the first harmonics coincide",2.e-10)
+                    print("old X slot",L,bits,"full gains",v.tolist(),"first scale",K,"second gap",exact,flush=True)
+
+
+def slot_field_test(info,weights,base_coef):
+    """No timer change or additional probe. Opposite compact variations
+    of the same terminal coordinate on a flat profile separate both prices.
+    """
+    def data(t,sign=1.):
+        y=flat_false_data(np.asarray(t))
+        y[:,64],y[:,65]=y[:,65].copy(),0.
+        y[:,66]=-sign/8
+        return y
+    val=data(0.)[0]
+    dx=np.eye(4)[0,:,None]*(data(1j*scene.tiny).imag/scene.tiny)
+    cont=registration_euler(val,dx)
+    close(cont[1],0.,"flat single-wave solution on the retained branch")
+    close(cont[0,66],-.75,"lost raw equation has a fixed nonzero limit")
+    def sample(x):
+        return data(x[:,0])
+    coef=thermal_coefficients(96)[0]
+    for width in (128,256,512,1024):
+        h=1/width
+        split,q,original=source(h,sample,info,weights,base_coef,separate=True)
+        if width==128:
+            other,negative,_=source(h,lambda x:data(x[:,0],-1),info,weights,base_coef,separate=True)
+            close(negative[0]/q[0],-1.,"opposite real terminal data switch the sign")
+            close(other[0,66],split[0,66],"same derivative on both actual old fields")
+        need(q[0]>0. and abs(q[1])<1.e-30,"true positive first contribution, other field absent")
+        # q is much smaller than machine precision. Enforce evenness
+        # before evaluating the relative derivatives at this scale.
+        bit=2*q[0]/(p**6+2*q[1])
+        drops=-64*p*p*q[0]*(p**6+2*q[1])
+        branches=[0,1,0,1]
+        gains,K=slot_gain(q,coef,branches)
+        mean=gains[1]*(1+bit)/2
+        close(gains/mean,2*np.array([bit,1])/(1+bit),"full spectral map up to machine errors and the controlled tail")
+        actual=np.einsum("a,ai->i",gains/mean,split)
+        lead=2*(bit*split[0]+split[1])/(1+bit)
+        close(actual,lead,"all 74 slot variations before eliminating any row",3.e-10)
+        need(abs(original[66])>.74 and np.max(abs(lead))<1.e-10,"opposite field systems on the true control program")
+        # log Z differences cannot be obtained by direct subtraction.
+        # K from the second clock uses exactly its Z. Higher terms are
+        # controlled by Sk12 with a safe lower bound on |cos(L theta)|.
+        L=40
+        tail=8*len(slot_columns(*q)[0])*4*3**L*(BETA/(22*L))**L
+        if width == 128:
+            opposite=-64*p*p*negative[0]*(p**6+2*negative[1])
+            need(K*opposite>0. and tail<opposite*1.e-10,"the unmodified branch wins on the other genuine field")
+        need(tail<abs(drops)*1.e-10 and K*drops<0,"strict full-price preference and reverse on the opposed terminal input")
+        print("same slot actual field",width,"q0",q[0],"t1 difference",drops,
+              "higher gap bound",tail,"dB first",K*drops,
+              "original y0",original[66],"74 leading max",np.max(abs(lead)),
+              "74 direct max",np.max(abs(actual)),flush=True)
+
+
+
+def reuse_gap():
+    """Only two consecutive final statuses. The n-th one is still
+    encoded on the next-to-last pair. No intervention halfway through.
+    """
+    c=p**12
+    alpha=a*p
+    omega=2*c-1+2j*math.sqrt(c*(1-c))
+    U=np.array([[p+p*p*omega,alpha*(omega-1)],[alpha*(omega-1),p*p+p*omega]])
+    z1=4*p**3*(1-c)
+    loss=z1*(1-((5*p**6-c)/(1-c))**2)
+    det2=4*p**3*c*(1-c)
+    close(np.imag(U[0].conj()*U[1])**2,det2,"uniform final two-outcome variance")
+    v=np.array([p,p*p])
+    mass=v@abs(U[:,0])**2
+    T=U**2
+    radius=np.linalg.norm(product(T,T),ord=1)
+    need(radius<1,"no coherent phase lock upon repeating the common question")
+    lower=loss*p**2*det2
+    need(lower>.0009,"uniform discrimination by an old public frequency")
+    print("two statuses fresh",z1,"guaranteed decrease",lower,"long-tape decrease",.5*loss*mass,
+          "two-step norm",radius,flush=True)
+    A,B=slot_columns(0.,0.)
+    start=np.eye(16)[0]
+    for n in range(1,5):
+        start=np.kron(start,np.kron([a,p],[a,p]))
+        if n==1:
+            continue
+        Tn=np.linalg.matrix_power(T,n-1)
+        gap=.5*loss*(mass-np.sum(np.einsum("ij,j->i",Tn,v*T[:,0])).real)
+        need(gap>=lower,"one universal degree of separation")
+        if n==4:
+            # Higher orders use the two-state contraction only.
+            break
+        for code in ([0]*4,[0,0,1,1],[0,1,0,1]):
+            turn=reflected_turn(A,B,code,n)
+            psi=start
+            for _ in range(n+1):
+                psi=np.einsum("ij,j->i",turn,psi)
+            ids=np.arange(len(psi))
+            # After cyclic shift the newest pair is last.
+            last=ids//(len(psi)//2)
+            one_before=1-(ids//4)%2
+            observed=np.sum(psi[one_before!=last]**2)
+            close(observed,z1-gap*int(any(code)),"charged trajectory measured only at the end")
+            print("one old change, no mid-course measurement",n,code,observed,"drop",z1-observed,flush=True)

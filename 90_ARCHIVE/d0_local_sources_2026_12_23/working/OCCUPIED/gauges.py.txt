@@ -1,0 +1,25 @@
+import itertools
+def codes(flag):
+    return ("dz rl ld rl se ed se "+("lz ez" if flag else "ld ed")+" dz").split()
+abc="dzlers"
+bits={v:1<<i for i,v in enumerate(abc)}
+def conv(a,b,w):
+    for g in w[::-1]:
+        t,c=map(bits.get,g)
+        if a&c:a^=t
+        if b&t:b^=c
+    return a,b
+def txt(k):
+    return ''.join(v for v in abc if k&bits[v])
+def basis(f):
+    ops=codes(f)
+    curves={}
+    for i,g in enumerate(ops):
+        t,c=map(bits.get,g)
+        for x,z in itertools.product((t,c,t+c),repeat=2):
+            if bin(x&z).count("1")==1:
+                a,b=conv(x,z,ops[:i])
+                curves.setdefault((a,b),[]).append((i+1,txt(x),txt(z)))
+    for (a,b),meth in curves.items():
+        if len(meth)>1:print(txt(a),txt(b),meth)
+basis(True)

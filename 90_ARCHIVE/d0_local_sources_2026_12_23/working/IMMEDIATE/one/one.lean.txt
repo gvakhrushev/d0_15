@@ -1,0 +1,127 @@
+section WholeList
+
+/-- One verdict for a product of two independently occupied
+parts rules out a simultaneous negative option in both. -/
+theorem one_verdict_product {E F : Type*} [DecidableEq E] [DecidableEq F]
+    (u : E → E → Prop) (v : F → F → Prop)
+    (ud : ∀ x, u x x) (vd : ∀ y, v y y)
+    (decode : E × F → Bool → E × F)
+    (ok : ∀ a b : E × F, u a.1 b.1 → v a.2 b.2 →
+      decode a (decide (a ≠ b)) = b) :
+    (∀ x y, u x y → x = y) ∨ (∀ x y, v x y → x = y) := by
+  by_cases hu : ∀ x y, u x y → x = y
+  · exact Or.inl hu
+  push Not at hu
+  obtain ⟨a,b,h,e⟩ := hu
+  right
+  intro x y hxy
+  by_contra d
+  have h₀ := ok (a,x) (b,x) h (vd x)
+  have h₁ := ok (a,x) (a,y) (ud a) hxy
+  have n₀ : (a,x) ≠ (b,x) := fun u => e (congrArg Prod.fst u)
+  have n₁ : (a,x) ≠ (a,y) := fun u => d (congrArg Prod.snd u)
+  rw [decide_eq_true n₀] at h₀
+  rw [decide_eq_true n₁] at h₁
+  exact d (congrArg Prod.snd (h₀.symm.trans h₁))
+
+/-- Conversely a single admitted partner needs only the actual
+distinction bit and the holder's old name, in either direction. -/
+theorem one_verdict_decode {E : Type*} [DecidableEq E] (f : E → E)
+    (inv : Function.Involutive f) (x y : E) (can : y = x ∨ y = f x) :
+    (if decide (x ≠ y) then f x else x) = y ∧
+    (if decide (x ≠ y) then f y else y) = x := by
+  by_cases eq : x = y
+  · subst y
+    simp
+  · have h : y = f x := can.resolve_left (Ne.symm eq)
+    rw [decide_eq_true eq,if_pos rfl,if_pos rfl,h,inv]
+    exact ⟨rfl,rfl⟩
+
+/-- Old name x and full-circuit result W x must be able to use
+the SAME stationary signature. Compute this overlap without requiring
+W x = x. The term W x = f x is indispensable. -/
+theorem two_open_count {E : Type*} [DecidableEq E] [Fintype E]
+    (f W : E → E) (inv : Function.Involutive f)
+    (nf : ∀ x, f x ≠ x)
+    (P : E → E → ℕ)
+    (rows : ∀ x y, P x y = (if x = y then 1 else 0) +
+      (if f x = y then 1 else 0)) :
+    (∑ x, ∑ y, P x y * P (W x) y) =
+    2 * ((∑ x, if W x = x then 1 else 0) +
+         (∑ x, if W x = f x then 1 else 0)) := by
+  have point : ∀ x, (∑ y, P x y * P (W x) y) =
+      2 * ((if W x = x then 1 else 0) + (if W x = f x then 1 else 0)) := by
+    intro x
+    calc
+      _ = P (W x) x + P (W x) (f x) := by
+        simp only [rows x,add_mul,ite_mul,one_mul,zero_mul,Finset.sum_add_distrib]
+        simp
+      _ = _ := by
+        have i₁ : f (W x) = x ↔ W x = f x :=
+          ⟨fun h => (inv (W x)).symm.trans (congrArg f h),
+           fun h => (congrArg f h).trans (inv x)⟩
+        have i₂ : f (W x) = f x ↔ W x = x := inv.injective.eq_iff
+        by_cases h : W x = x
+        · rw [h,rows,rows]
+          simp [nf x,Ne.symm (nf x)]
+        · rw [rows,rows,if_neg h,if_neg (mt i₂.mp h)]
+          simp only [i₁]
+          ring
+  simp_rw [point]
+  rw [← Finset.mul_sum,Finset.sum_add_distrib]
+
+/-- The measured coefficient is exactly twice the fraction of
+partners which do not absorb the b correction. Constant terms in
+the total count still occur, including in the zero-gain case. -/
+theorem b_overlap_source (a c x y u v k j : ℝ) :
+    (2*(a*x+(1-a)*k) - 2*(a*y+(1-a)*k)) +
+    (2*(c*u+(1-c)*j) - 2*(c*v+(1-c)*j)) =
+    2*a*(x-y) + 2*c*(u-v) := by ring
+
+theorem whole_angle_margin (k s m b : ℝ) (hk : 0 < k) (hb : 0 < b)
+    (margin : 192*k*s^2 < 1) (hm : m ≤ 2*b*s^2) : 6*k*m < b/16 := by
+  have u := mul_lt_mul_of_pos_right margin hb
+  have v := mul_le_mul_of_nonneg_left hm hk.le
+  linarith only [u,v]
+
+/-- Three passes address the same stationary name. With one bit
+a length-three orbit segment must repeat at least one value. -/
+theorem three_pass_orbit {E : Type*} [DecidableEq E] (U : E → E)
+    (inj : Function.Injective U) (x y : E) (restore : E → Bool → E)
+    (a : restore y (decide (x ≠ y)) = x)
+    (b : restore y (decide (U x ≠ y)) = U x)
+    (c : restore y (decide (U (U x) ≠ y)) = U (U x)) :
+    U x = x ∨ U (U x) = x := by
+  let d : Bool → E := restore y
+  have two : ∀ i j k : Bool, d j = d i ∨ d k = d i ∨ d k = d j := by
+    intro i j k
+    cases i <;> cases j <;> cases k <;> simp
+  have e := two (decide (x ≠ y)) (decide (U x ≠ y)) (decide (U (U x) ≠ y))
+  unfold d at e
+  rw [a,b,c] at e
+  exact e.elim Or.inl (fun h => h.elim Or.inr (fun t => Or.inl (inj t)))
+
+/-- On a single isolated exceptional site the image of every
+discrepancy is read without ambiguity at its actual successor. -/
+theorem next_contact {E I : Type*} (U : E → E)
+    (slot successor : E → I) (send : I → I) (inj : Function.Injective send)
+    (moves : ∀ x, successor (U x) = send (slot x))
+    (x : E) (first : successor x = successor (U x))
+    (next : successor (U x) = successor (U (U x)))
+    (rest : slot x = slot (U x) → successor x = successor (U x) → U x = x) :
+    U x = x := by
+  simp only [moves] at next
+  exact rest (inj next) first
+
+/-- First and second loss terms on the active subspace sum
+to the loss after two consecutive transfers. The Book price
+uses only the first operator for this edge. -/
+theorem next_loss {I : Type*} [DecidableEq I] [Fintype I]
+    (P T : Matrix I I ℂ) (PT : P*T=T) :
+    (P - Tᴴ*T) + Tᴴ*(P - Tᴴ*T)*T = P - (T*T)ᴴ*(T*T) := by
+  rw [Matrix.conjTranspose_mul,Matrix.mul_assoc Tᴴ (P - Tᴴ*T) T,
+      Matrix.sub_mul,PT,Matrix.mul_sub]
+  simp only [Matrix.mul_assoc]
+  abel
+
+end WholeList

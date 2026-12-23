@@ -1,0 +1,64 @@
+        # Do not subtract the centre before comparing the three orders.
+        # There are 12 oriented axis pairs, four choices of signs
+        # and four complete starting faces meeting the varied vertex.
+        keys=set()
+        for r0,t0 in scene.old.ordered:
+            for s0,u0,i0,j0 in tuples((-1,1),(-1,1),(0,1),(0,1)):
+                y=move(move((0,)*4,r0,-2*s0*i0),t0,-2*u0*j0)
+                keys.add((y,r0,s0,t0,u0))
+        need(len(keys)==192 and set(faces)=={k+(a0,) for k in keys for a0 in (0,1)},
+             "the complete unvaried support in both rulers")
+        need(all(val==0 for val in faces.values()),
+             "every individual rounded central determinant sum vanishes")
+        L=16*scale
+        # Include both changed and both unchanged missing places.
+        # The common q old repetitions and D2 physical paths may be
+        # restored by multiplication, never by a conditional average.
+        eligible=len(keys)*4*9*(4*L)**4
+        corrected=[]
+        for a0 in (0,1):
+            signed=sum(faces[k+(a0,)] for k in keys)*2*(2*scale//frame)**3
+            corrected.append(len(keys)*(2*488+2*192)*L**4-signed)
+        need(0<corrected[0]==corrected[1]<eligible,"actual equal correction masses")
+        def closures(pair,r0,r1):
+            return 4*eligible-pair[0]*(corrected[0]-r0)-pair[1]*(corrected[1]-r1)
+        at_centre={closures(pair,0,0) for pair in fixed.values()}
+        need(len(at_centre)==1,"same full unvaried double-pass count")
+        J=at_centre.pop()
+        need(J.denominator==1 and J>2*eligible-sum(corrected),
+             "same positive excess at unit gain")
+        print("Unsubtracted central faces",source,len(faces),
+              "one closure count per q D2",sha256(hex(int(J)).encode("ascii")).hexdigest(),
+              flush=True)
+        responses={}
+        for label,pair in fixed.items():
+            need(sum(pair)==2,"fixed absolute gain of the original programme")
+            euu=Q(1,4)-pair[0]/(4*x)
+            signed_hits=angular_hits=0
+            for j,(lo,hi) in enumerate(rows):
+                left,right=closures(pair,*lo),closures(pair,*hi)
+                need(left+right==2*J and 0<min(left,right)<=max(left,right)<=4*eligible,
+                     "same total angular multiplicity at the midpoint")
+                for side,value,raw in ((-1,left,lo),(1,right,hi)):
+                    amount=value-J
+                    need(value.denominator==1 and amount==pair[0]*raw[0]+pair[1]*raw[1],
+                         "integer change at fixed P from the absolute counts")
+                    density=-Q(frame*n*n,unit)*amount
+                    need(density==side*((j==1)-(j==5))*euu,
+                         "every comparison after the paid reordering")
+                    signed_hits+=not amount
+                diff=right-left
+                copies=(frame if j<16 else m)//frame
+                need((2*diff/quantum).denominator==1 and
+                     -Q(copies*frame*n*n,2*unit)*diff==((j==1)-(j==5))*euu,
+                     "each independent angular derivative at the same spectrum")
+                angular_hits+=not diff
+            need((signed_hits,angular_hits)==((148,74) if not euu else (144,72)),
+                 "fixed P, identical absolute price, distinct covectors")
+            responses[label]=euu
+            print("Fixed P field",source,label,signed_hits,angular_hits,"density",str(euu),flush=True)
+        need(len(set(responses.values()))==3 and
+             responses["forward"]-responses["plain"]==-Q(1,8)/x and
+             responses["backward"]-responses["plain"]==Q(1,8)/x,
+             "the joint reordering and field probe separates the sources")
+

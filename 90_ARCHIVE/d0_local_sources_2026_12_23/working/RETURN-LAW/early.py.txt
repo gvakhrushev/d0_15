@@ -1,0 +1,320 @@
+def relay_periods(N, xe, n, uniform):
+    """Three exact parts of a clock with two births.
+    The oldest status is entered in the n-pair archive after the live
+    receipt. The two other parts are in the SAME unitary, with multiplicities.
+    """
+    d = len(N)//2
+    g = np.array([[a, -p], [p, a]])
+    flip = np.eye(2)[::-1]
+    cnt = 2**n
+    ids = np.arange(cnt)
+    perm = np.eye(cnt)[:, (2*ids) % cnt+(ids >> (n-1))]
+    blocks = []
+    for live in (True, False):
+        out = []
+        for status in (0, 1):
+            lane = product(perm, np.kron(product(flip if status else np.eye(2), g,
+                                                   flip if live else np.eye(2)), np.eye(cnt//2)))
+            out.append(np.kron(N[:, status*d:(status+1)*d], np.kron(lane, lane)))
+        blocks.append(np.column_stack(out))
+    # The physical r coordinate at entry 2 uses the original basis.
+    tail = product(g, flip, g.T) if uniform else np.eye(2)
+    turn = product(np.kron(flip, np.eye(d) if uniform else xe), N)
+    blocks.append(np.kron(turn, np.kron(np.eye(cnt*cnt), tail)))
+    return blocks
+
+
+def literal_relay(old_word, letter):
+    """The original finite-stage G3, no free stage or backward call.
+    All matrices up to the terminal split are applied at their actual widths.
+    """
+    from scipy.sparse import csr_matrix
+    from scipy.linalg import block_diag
+    g = np.array([[a, -p], [p, a]])
+    x = np.eye(2)[::-1]
+    v, w = g[:, :1], g[:, 1:]
+    # work = status, t, l, archive with two n-bit tapes.
+    def run(sign, uniform, n, schedule):
+        old = old_word(sign)
+        N = np.eye(8)
+        for op in old:
+            N = product(op, N)
+        T = 4**n
+        k = 8*T
+        Z = k//2
+        A = np.eye(k)
+        j1, j2 = np.kron(A, v), np.kron(np.eye(2*k), v)
+        d1, d2 = np.kron(A, w), np.kron(np.eye(2*k), w)
+        r1 = 1 << (2*n-1)
+        r2 = 1 << (n-1)
+
+        def perm(dim, mask, ctl=0):
+            return letter(dim, "C" if ctl else "X", mask, ctl)
+
+        def pair(dim, action, i, j):
+            return product(letter(dim, action, i), letter(dim, action, j))
+
+        tape = [pair(k, "X", r1, r2), j1, pair(2*k, "G", 2*r1, 2*r2),
+                perm(2*k, 2*r1, 2*Z), perm(2*k, 2*r2, 2*Z)]
+        for first in (2*r1, 2*r2):
+            for j in range(n-1):
+                left = first >> j
+                right = left >> 1
+                tape.extend([perm(2*k, right, left), perm(2*k, left, right),
+                             perm(2*k, right, left)])
+        tape.append(j2)
+        i1, i2 = 2, len(tape)
+        need(i2 == 6*n, "every previous address retained")
+        acts = [np.kron(G, np.eye(T*4)) for G in old]
+        D = 4*k
+        zbit, e = Z*4, T*4
+        if schedule in (1, 2):
+            issue = [pair(D, "X", 2, 1), pair(D, "G", 2, 1)]
+        else:
+            issue = [perm(D, 2), letter(D, "G", 2), perm(D, 1), letter(D, "G", 1)]
+        issue += [perm(D, e, zbit), perm(D, 2, e), perm(D, e, 1 if uniform else 0),
+                  perm(D, 1, zbit), perm(D, e, 1), perm(D, 2, e)]
+        # Status must be read FROM the written s. r+s asks whether they agree.
+        read = [perm(D, 2, 1), perm(D, 1, zbit), perm(D, zbit, 1)]
+        if schedule == 2:
+            read += [pair(D, "X", zbit, 1), pair(D, "G", 2, 1)]
+        else:
+            read += [perm(D, zbit), perm(D, 1), letter(D, "G", 2), letter(D, "G", 1)]
+        if schedule >= 3:
+            # The same two simultaneous gates in early and late timetables.
+            # Delay only r and s, through operations on disjoint bits.
+            lastOld = perm(D, zbit)
+            close(acts[-1], lastOld, "compulsory X_z")
+            pair_zr = product(lastOld, issue[0])
+            pair_rs = product(issue[1], issue[2])
+            if schedule == 3:
+                start = tape+acts[:-1]+[pair_zr, pair_rs]
+            else:
+                # X,X ; G,G ; C,C ; swaps, all at actual old width.
+                tape0 = [tape[0]]+[w[::2, ::2] for w in tape[2:-1]]
+                stage0 = tape0+[np.kron(G, np.eye(T)) for G in old[:-1]]
+                i1 = len(stage0)+1
+                i2 = i1+2
+                start = stage0+[j1, pair_zr[::2, ::2], j2, pair_rs]
+            ops = start+issue[3:]+read
+            need(len(ops) == 54+6*n, "no retiming cost omitted")
+        else:
+            ops = tape+acts+issue+read
+        L = len(ops)
+        lengths = [L, L-i1, L-i2]
+        need(lengths[-1] == (15 if schedule == 4 else 54 if schedule == 3
+                            else 56-2*schedule), "lengths of the three cycles")
+        # The last operation is real. No extra identity or external reset.
+        p1, p2 = product(d1, d1.T), product(d2, d2.T)
+        last = [product(j1.T, j2.T, ops[-1]), product(p1, j2.T, ops[-1]),
+                product(p2, ops[-1])]
+        # v^T G = (1,0), (I-vv^T)G = v_perp (0,1), exactly.
+        d0, u1 = np.eye(2)[:1], np.eye(2)[1:]
+        gg = g if schedule == 2 else np.eye(2)
+        fixed = [np.kron(A, np.kron(d0 if schedule == 2 else v.T, d0)),
+                 np.kron(A, np.kron(product(w, u1) if schedule == 2 else product(w, w.T), d0)),
+                 np.kron(A, np.kron(gg, product(w, u1)))]
+        for block, exact in zip(last, fixed):
+            close(block, exact, "terminal cancellations are algebraic")
+        last = fixed
+        seam = np.vstack(last)
+        close(product(seam.T, seam), np.eye(D), "complete isometric terminal")
+        num = sum(op.shape[1] for op in ops)
+        need(num == sum(t*m for t, m in zip(lengths, (k, k, 2*k))),
+             "no unused direction omitted in the full trace")
+        # Include the environmental gate. Check every incidence and both ports.
+        colors = [np.array([bin(i).count("1") % 2 for i in range(2*k)])]
+        hist = np.zeros(16, dtype=np.int64)
+        for i, op in enumerate(ops):
+            edges = [(i+1, op)] if i < L-1 else zip((0, i1, i2), last)
+            for j, block in edges:
+                rows, cols = np.nonzero(block)
+                env = np.arange(4)
+                amp = (block[rows, cols, None] * g.reshape(4)).reshape(-1)
+                row = (rows[:, None]+block.shape[0]*(env//2)).reshape(-1)
+                col = (cols[:, None]+block.shape[1]*(env % 2)).reshape(-1)
+                ex = np.rint(2*np.log(np.abs(amp))/np.log(p)).astype(int)
+                close(np.abs(amp), a**ex, "powers only")
+                cc = colors[i][col] ^ (ex % 2)
+                use = np.full(2*len(block), -1)
+                use[row] = cc
+                need(np.all(use[row] == cc), f"unique parity at {i} to {j}")
+                if j < len(colors):
+                    need(np.all(colors[j][row] == cc), "closed parity on all three returns")
+                else:
+                    need(np.all(use >= 0), "uncovered entry")
+                    colors.append(use)
+                twice = 4+colors[i][col]+colors[j][row]+ex
+                need((twice % 2 == 0).all(), "integer Cost-Info")
+                hist += np.bincount(twice//2, minlength=len(hist))
+        # Transport all three bases through all stages and compare the
+        # actual terminal product, not just spectra on selected columns.
+        state = A
+        all_live = []
+        for i, gate in enumerate(ops[:-1]):
+            state = csr_matrix(gate) @ state
+            if i+1 == i1:
+                state = np.column_stack((state, d1))
+            if i+1 == i2:
+                state = np.column_stack((state, d2))
+            all_live.append(state[:, :k].copy())
+        reading = L-len(read)-1
+        show = all_live[reading]
+        live = np.arange(D)
+        bad = (live % 4 != np.where(live & zbit, 0, 3))
+        close(show[bad], 0., "both real registered copies before the check")
+        # Every root name, including arbitrary old tape inputs.
+        got = np.vstack((last[0], product(d1.T, last[1]), product(d2.T, last[2])))
+        turns = product(got, state)
+        # The real terminal stroke BEFORE redirecting any failures.
+        pending = product(ops[-1], state)
+        passive = product(j2, j1)
+        root = product(passive.T, pending)
+        close(root, turns[:k], "old overlap before routing the two complements")
+        close(pending[:, :k], product(passive, turns[:k, :k]),
+              "true old return as an isometry into the last actual width")
+        close(root[:, k:], 0., "no part of a new complement overlaps the passive start")
+        Xe = np.kron(np.eye(2), x)
+        want = relay_periods(N, Xe, n, uniform)
+        if schedule == 4:
+            want[1] = perm(k, Z)
+            u = np.kron(x, np.eye(k//2)) if uniform else np.kron(np.kron(x, Xe), np.eye(T))
+            want[2] = np.kron(u, product(g, x, g.T, x) if uniform else x)
+        close(turns, block_diag(*want), "whole exact splitting after two real births")
+        if n == 1 and schedule == 0 and sign == 1:
+            test_reachable_cut(want, lengths, uniform)
+        first = np.array(list(map(np.trace, want)))
+        close(first[2], 0. if uniform or schedule == 4 else 2*T*np.trace(product(np.kron(x, Xe), N)),
+              "shortest orbit on the new bilinear test")
+        summary = np.array([num, hist.sum(), hist @ np.arange(len(hist))])
+        if schedule >= 3:
+            # Weighted path polynomials at two less symmetric arguments.
+            # The last row is the actual, directly paid root receipt.
+            paths = []
+            for t, oriented in ((.741, True), (.577, False)):
+                rng = A
+                for step in ops[:-1]+last[:1]:
+                    piece = csr_matrix(step)
+                    indices = np.rint(2*np.log(abs(piece.data))/np.log(p)).astype(int)
+                    piece.data = t**indices * (np.sign(piece.data) if oriented else 1.)
+                    rng = piece @ rng
+                paths.append(rng)
+            return summary, hist, all_live[reading:], want, lengths, paths
+        return summary, hist, all_live, first
+
+    for n, s in ((1, 0), (1, 1), (1, 2), (2, 0)):
+        table, stats, base = {}, [], []
+        for sig in (1, -1):
+            u, vhist, live, plain = run(sig, True, n, s)
+            zed, h, changed, mixed = run(sig, False, n, s)
+            need(np.array_equal(u, zed), "same full charges before spectral reduction")
+            close(h, vhist, "same histogram on the two completions")
+            for p0, p1 in zip(live, changed):
+                close(p0, p1, "all intermediate live states, no extra history hypotheses")
+            close(plain[:2], mixed[:2], "same active return and first detail")
+            base.append(plain)
+            table[sig] = mixed
+            stats.append(u)
+            del live, changed
+        close(stats[0], stats[1], "both orders same total payment")
+        close(base[0], base[1], "uniform old clock")
+        gap = table[1]-table[-1]
+        close(gap[:2], 0., "only the second detail moves")
+        close(gap[2], 16*a*p*(4**n)*(1-p**6)*math.sin(8*ALPHA),
+              "literal mixed gap, fixed same q")
+        print("real receipt", n, "pairs, lengths", [56-2*s+6*n, 54-2*s+6*n, 56-2*s],
+              "work coordinates, arrows, gross", stats[0].tolist(),
+              "delta traces", gap.tolist(), flush=True)
+
+    for n in (1, 2):
+        late_ref = {}
+        for sig in (1, -1):
+            for plain in (True, False):
+                early = run(sig, plain, n, 3)
+                late = run(sig, plain, n, 4)
+                close(early[3][0], late[3][0], "the actual return is unchanged")
+                for epath, lpath in zip(early[5], late[5]):
+                    close(epath, lpath, "same Cost-Info exponent, direct root histories")
+                for e, l in zip(early[2], late[2]):
+                    close(e, l, "issued pair and receipt identical")
+                if plain in late_ref:
+                    for u, later in zip(late_ref[plain][1:], late[3][1:]):
+                        close(u, later, "neither late part depends on the order")
+                late_ref[plain] = late[3]
+                k = 8*4**n
+                for m in (early, late):
+                    need(m[0][0] == k*np.dot(m[4], [1, 1, 2]), "actual volume")
+                need(early[0][0]-late[0][0] == (6*n+37-2+2*39)*k,
+                     "saving with both births as late as possible")
+                chi = BETA/22
+                bound = 32*33*chi*math.exp(chi)*k
+                need(2*359*(early[0][0]-late[0][0]) > 2*bound,
+                     "strict dominance for the full heat without subtracting logs")
+                if plain and sig == 1:
+                    print("same slots, early vs late", n, "lengths", early[4], late[4],
+                          "volume, arrows, gross", early[0].tolist(), late[0].tolist(),
+                          "heat advantage at least", 2*359*(early[0][0]-late[0][0])-2*bound,
+                          flush=True)
+
+
+def relay_gains(offsets, coef, uniform=False, n=1, duration=56, report=False):
+    """The price of one unitary, without individual logarithms per cycle.
+    All three summands are required. Matrix calibration uses the same
+    tag/address computation as D8. The literal G,X,CX check is separate.
+    """
+    L2 = duration
+    L0 = duration+6*n
+    L1 = L0-2
+    lengths = np.array([L0, L1, L2])
+    need(2*L2 >= len(coef) > L0, "analytic tail starts after all first laps")
+
+    def value(point):
+        N, Xe, g1 = short_record(*point, detail=True)
+        ops = relay_periods(N, Xe, n, uniform)
+        zeta = sum(thermal_sum(t, coef, int(ell)) for t, ell in zip(ops, lengths))
+        tr = np.array([np.trace(t) for t in ops])
+        d = np.dot([len(m) for m in ops], lengths)
+        return zeta, tr, g1, d
+
+    eps = 1.e-19
+    base, _, slopes, d = value(offsets)
+    need(359*2*d < base < 425*2*d, "all real modes in one price")
+    diff, tr = [], []
+    for direction in np.eye(2):
+        Z, s, _, _ = value(offsets+1j*eps*direction)
+        diff.append(np.log(Z).imag/(BETA*eps))
+        tr.append(s.imag/eps)
+    diff = np.array(diff)
+    c = 2*(anchor+offsets.sum())-1
+    predicted = np.array([[64*p**2*c]*2, [64*p**3*c]*2,
+                          np.zeros(2) if uniform else
+                          (4*a*p*4**n)*(32*p**2*c-slopes)/(2*a*p**3)])
+    close(np.array(tr).T, predicted, "three full derivatives from the actual receipt")
+    terms = 8*coef[lengths]*lengths*np.cos(lengths*ALPHA)/(BETA*base)
+    close(diff/np.max(abs(diff)), terms @ predicted / np.max(abs(diff)),
+          "the actual complete heat including all three first laps")
+    need(np.all(diff != 0.) and (np.sign(diff[0]) == np.sign(diff[1])) == uniform,
+         "ordinary physical field or a reversed source")
+    if report:
+        print("computed old receipt, lengths", lengths.tolist(), "uniform", uniform,
+              "modes", 425*2*d, "Z", base,
+              "scale", diff.mean(), "weights", (diff/diff.mean()).tolist(), flush=True)
+    return diff/diff.mean(), diff.mean()
+
+
+def relay_test():
+    coef = thermal_coefficients(size=96)[0]
+    contrast = (13+6*math.sqrt(5))/11
+    want = [1-contrast, 1+contrast]
+    for n in (1, 2):
+        for uniform in (True, False):
+            w, gain = relay_gains(np.zeros(2), coef, uniform, n=n, report=True)
+            close(w, [1., 1.] if uniform else want, "opposite signs with the same archive", 1.e-9)
+    for d in (52, 54, 56):
+        for uniform in (True, False):
+            for v in ((.0012, -.0002), (-.00017, .00038)):
+                relay_gains(np.array(v), coef, uniform, duration=d)
+    # Check the actual normalized geometric contrast, including real units.
+    close(1/3-1.5*np.dot(want, (np.array([1., 7.])/15)**2), -8*contrast/25,
+          "unweighted solution fails the active equations of the early clock")
+

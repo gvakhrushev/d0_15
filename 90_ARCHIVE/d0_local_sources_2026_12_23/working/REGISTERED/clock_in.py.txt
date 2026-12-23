@@ -1,0 +1,33 @@
+    chosen = early_rule(len(local), reading)
+    joint = (xs[x] == xs[y]) @ (1 << np.arange(len(local)-1,-1,-1))
+    passed = chosen[joint].copy()
+    if reading == "joint":
+        need(np.array_equal(passed, x == y), "the original contact, all old pairs")
+    if hidden:
+        need(reading == "joint" and hidden in (3,7) and len(local) >= 3,
+             "a relative old record on the active alphabet")
+        # Conditional AB/BA polarity, every AA and BB is still present.
+        real = np.all((xs >= 1)&(xs <= 2),axis=1)
+        opposite = xs.copy()
+        for index in range(len(local)):
+            if (hidden >> index) & 1:
+                opposite[:,index] = 3-opposite[:,index]
+        other = np.ravel_multi_index(opposite.T,(4,)*len(local))
+        extra = real[x] & (other[x] == y)
+        need(not np.any(extra & (x == y)), "a proper extra comparison")
+        passed[extra] = 1
+        need(np.sum(extra) == 2**len(local), "additional status weight at full dimension")
+    same = with_receipt(on_old(sp.diags(passed,format="csr")))
+    # One true distribution identified by the old cylinders. No
+    # conditioning on simultaneous success and no filtering of AB/BA.
+    uniform = float((p**2+p**4)**(m//2))
+    collision = float(mu[passed==1].sum())
+    if reading == "joint":
+        close(collision,uniform+int(hidden != 0)*2**len(local)*p**(6*len(local)),
+              "all occupied names in the independent coincidence probe")
+    lost_raw = []
+    for block in blocks:
+        arriving = np.asarray(block.T @ passed).reshape(-1)
+        deny = passed*(1-arriving)
+        lost_raw.append(float(np.einsum("i,i->",mu,deny)))
+    need(len(lost_raw) == old,"each actual previous address contributes")

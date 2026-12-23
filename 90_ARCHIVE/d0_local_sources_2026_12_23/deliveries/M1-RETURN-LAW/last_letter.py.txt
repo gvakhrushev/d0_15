@@ -1,0 +1,53 @@
+"""Test all terminal columns and necessity of full Gram calibration."""
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent/"2026-12-18"))
+from check_gr_execution import np, p, a, GOLD, need, close, product
+rng=np.random.default_rng(353)
+for n in range(2,7):
+    M=2**n-1
+    H=2**(n-1)
+    x=np.arange(M)
+    final=np.array([0]+list(range(H,M)))
+    active=np.eye(M)
+    E=np.eye(2*M)
+    def arrow(s,b):
+        return np.kron(GOLD[:,s],active[:,b])
+    def completed():
+        u=E.copy()
+        for s in range(2):
+            r=active[:,(2*x+s)%M]
+            slot=final
+            r[:,slot]=product(r[:,slot],np.linalg.qr(rng.normal(size=(len(slot),len(slot))))[0])
+            u[:,s*M:(s+1)*M]=np.kron(GOLD[:,s:s+1],r)
+        return u
+    def check(U):
+        close(product(U.T,U),E,"whole step")
+        close(product(U[M:,:M].T,U[M:,:M]),p*p*active,"golden information")
+        for s in range(2):
+            for w in range(1,H):
+                close(U[:,s*M+w],arrow(s,(2*w+s)%M),"old interior")
+    def label(s):
+        return np.tile(np.array([int((j or M)!=1 and (j or M)%2==s) for j in x]),2)
+    U=completed()
+    check(U)
+    need(np.linalg.norm(U[:,H]-arrow(0,1))>1.e-4,"free root")
+    for s in range(2):
+        close(U[:,s*M+final]*label(s)[:,None],0.,"no correct last letter on any terminal column")
+    # Negative control: diagonal probability p is not the operator identity.
+    V=U.copy()
+    for s in range(2):
+        for w in final:
+            V[:,s*M+w]=arrow(s,(2*w+s)%M)
+    # At input 0, s=1 goes to the empty word. At M-1, s=1 goes to M-1.
+    good=arrow(1,M-1)
+    V[:,H]=p*E[:,1]+a*good
+    V[:,M]=E[:,M+1]
+    V[:,2*M-1]=a*E[:,1]-p*good
+    close(product(V.T,V),E,"negative control unitary")
+    gram=product(V[M:,:M].T,V[M:,:M])
+    close(np.diag(gram),np.full(M,p*p),"correct individual masses")
+    close(np.sum((V[:,H]*label(0))**2),p,"false positive under column-only test")
+    close(abs(gram[H,H-1]),p*p,"cross term detects corruption")
+    print("depth",n,"correct final letter 0, diagonal-only control",p,"Gram defect",abs(gram[H,H-1]))
+

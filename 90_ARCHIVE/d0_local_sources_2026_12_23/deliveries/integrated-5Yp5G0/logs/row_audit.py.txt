@@ -1,0 +1,59 @@
+"""Independently check the exported count table. Run alongside rows.json."""
+import json
+from decimal import Decimal, localcontext
+from fractions import Fraction as Q
+from pathlib import Path
+from collections import Counter
+
+def require(value):
+    if not value:
+        raise ValueError("unexpected signed comparison")
+
+def inspect(rows):
+    keys = Counter((r["case"],r["n"],r["row"],r["side"]) for r in rows)
+    samples = [(case,4096) for case in ("two_waves","no_gradients")]
+    samples += [(case,n) for case in ("line","circle") for n in (256,1024,4096)]
+    require(keys == Counter((case,n,j,s) for case,n in samples for j in range(74) for s in (-1,1)))
+    worst = {}
+    for r in rows:
+        label,n,j,side = (r[k] for k in ("case","n","row","side"))
+        cnt = [int(r[k]) for k in ("count0","count15")]
+        require(sum(cnt)==int(r["count"]))
+        scale = -side*Q(n**8,32*(2*n**12*int(n**0.5))**4)
+        require(sum(cnt)*scale==Q(r["signed"]) and abs(Q(r["signed"]))==Q(r["absolute"]))
+        if j not in (*range(16),64,65):
+            require("analytic_intervals" not in r)
+            continue
+        ranges = [(Q(lo),Q(hi)) for lo,hi in r["analytic_intervals"]]
+        require(len(ranges)==2)
+        # Direct field gradients in the orthonormal frame. No directed pair fit.
+        speeds = {"two_waves":(-4,3),"line":(0,5),"circle":(0,5),"no_gradients":(0,0)}[label]
+        extra = 0
+        for a,(lo,hi) in enumerate(ranges):
+            sig = 1 if j==0 else -1 if j in (5,10,15) else 0
+            if label=="circle" and j==64 and a==0:
+                with localcontext() as ctx:
+                    ctx.prec=100
+                    c=Decimal(2).sqrt()/3
+                    x=Q(3*c*(-c).exp())
+                    require(lo<x<hi and hi-lo<Q(1,10**18))
+            else:
+                require(lo==hi==sig*(Q(1,6)-Q(speeds[a]**2,75)))
+            extra+=max(abs(scale*cnt[a]-lo),abs(scale*cnt[a]-hi))
+        require(extra==Q(r["error_bound"]) and n*n*extra<Q(7,8))
+        worst[label,n]=max(worst.get((label,n),0),n*n*extra)
+    return worst
+
+if __name__=="__main__":
+    records=json.loads(Path(__file__).with_name("rows.json").read_text())["rows"]
+    for k,v in inspect(records).items():
+        print(*k,"max n^2 * absolute error sum, upper bound",float(v))
+    r=next(r for r in records if r["case"]=="two_waves" and r["row"]==0 and r["side"]==-1)
+    r["count0"],r["count15"]=r["count15"],r["count0"]
+    require(int(r["count0"])+int(r["count15"])==int(r["count"]))
+    try:
+        inspect(records)
+    except ValueError:
+        print("Rejected a sector swap preserving the signed sum")
+    else:
+        raise RuntimeError("unchanged total concealed swapped sectors")

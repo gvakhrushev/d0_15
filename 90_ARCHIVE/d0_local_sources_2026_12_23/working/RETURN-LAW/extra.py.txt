@@ -1,0 +1,208 @@
+def signed_register(order, N, frame, regular=False):
+    """True receipt.  The two real spin summands of L_i have eigenvalues
+    i,-i on the negative sector and 1,-1 on the positive one.  We
+    diagonalize only this known factor, never the working controls.
+    """
+    from scipy.linalg import block_diag
+    d = len(N)//2
+    g = np.array([[a, -p], [p, a]])
+    flip = np.eye(4)[::-1]
+    pair = np.kron(g.T, g.T)
+    bare = product(block_diag(np.kron(np.eye(d), flip), np.eye(4*d)), np.kron(N, pair))
+    # frame[i] means e = 1-i. order == 1 phases e=0, order == 3 phases e=1.
+    j = 1 if order == 1 else 0
+    mask = np.kron(np.kron(np.eye(2), frame[j]), np.diag([0., 1., 1., 0.]))
+    phased = bare-2*product(mask, bare)
+    names = np.arange(8*d)
+    flag = (names % 2) ^ (1-(names//(4*d)))
+    dest = names ^ (flag*(4*d+3))
+    need(len(set(dest)) == len(dest), "bijection on the real receipt")
+    def parts(matrix):
+        rows = np.empty_like(matrix)
+        rows[dest] = matrix
+        return rows*(1-flag[:, None]), rows*flag[:, None]
+    if regular:
+        return [parts(phased), parts(bare)]
+    return [parts(phased)]
+
+
+def rotor_heat(A, B, positive, coef, L):
+    # A tensor 1 + B tensor L_i on exactly four spin coordinates.
+    # Trace(L_i)=0 on both central sectors. Keeping this pair of real
+    # coefficient matrices also protects complex-step derivatives.
+    Z = 4*(359+2*coef[0])*L*2*len(A)
+    first = 4*np.trace(A)
+    X, Y = A, B
+    sign = 1 if positive else -1
+    for j in range(L, len(coef), L):
+        if j > L:
+            X, Y = product(X, A)+sign*product(Y, B), product(X, B)+product(Y, A)
+        Z += 4*8*coef[j]*L*math.cos(j*ALPHA)*np.trace(X)
+    return Z, first
+
+
+def literal_registered_order(old_word, letter, regular=False):
+    """One physical L_i port on s.  All six three-CX exchanges are paid.
+    There is no time for a comparison left out from this word.
+    """
+    from scipy.sparse import csr_matrix
+    g = np.array([[a, -p], [p, a]])
+    # left(0,1,0,0) from OrderMemoryReadout.lean
+    Li = np.array([[0, -1, 0, 0], [1, 0, 0, 0],
+                   [0, 0, 0, -1], [0, 0, 1, 0]])
+    need(np.array_equal(product(Li, Li), -np.eye(4)), "the sign is a physical quaternion square")
+    spin = 8 if regular else 4
+    center = -np.eye(spin)
+    if regular:
+        # g=(-1)^a i^t j^u coded by (a,u,t).  Multiplying by i toggles t
+        # and toggles the central bit on carry.  No central class discarded.
+        group = np.arange(8)
+        Li = np.eye(8)[:, (group ^ 1) ^ (4*(group & 1))]
+        center = np.eye(8)[:, group ^ 4]
+        close(product(Li, Li), center, "literal left regular square")
+    unit = np.eye(spin)
+    J = 32*spin  # z,t,l,r,s,spin
+    r, s, e, zed = 2*spin, spin, 4*spin, 16*spin
+    ids = np.arange(J)
+    R, L = letter(J, "C", s, r), letter(J, "C", e, s)
+    K = letter(J, "C", s, e)
+    zero = np.zeros_like(unit)
+    local = np.kron(np.eye(16), np.block([[unit, zero], [zero, Li]]))
+    swap = [L, K, L]
+    def old_port(count):
+        return swap+[local]*count+swap
+    B = []
+    for bit in (r, s):
+        B.extend([letter(J, "X", bit), letter(J, "G", bit), letter(J, "X", bit)])
+    write = [letter(J, "X", zed), letter(J, "C", r, zed),
+             letter(J, "C", s, zed)]
+    receipt = [letter(J, "C", r, s), letter(J, "C", s, zed), local,
+               letter(J, "C", r, zed), letter(J, "C", zed, s),
+               letter(J, "C", s, zed), letter(J, "X", zed)]
+    v = g[:, :1]
+    fresh = np.kron(np.kron(np.eye(8), np.kron(v, v)), unit)
+    odd = ((ids//r) ^ (ids//s)) % 2
+    frame = [np.diag([0., 1., 0., 1.]), np.diag([1., 0., 1., 0.])]
+    def run(sigma, mode):
+        A, B1 = (L, local) if mode == 1 else (local, L)
+        compare = [R, L]+old_port(1)+[A]+old_port(2)+[B1]+old_port(1)+[R]
+        parts = old_word(sigma)
+        ops = B+[np.kron(op, np.eye(4*spin)) for op in parts]+write+compare+receipt
+        need(len(ops) == 82 and len(compare) == 27, "one routed spin port")
+        N = np.eye(8)
+        for op in parts:
+            N = product(op, N)
+        I = np.eye(J)
+        word = I
+        before = fresh
+        prefix = []
+        hist = np.zeros(16, dtype=int)
+        # On eight names we use the parity of t,u.  Equivalently
+        # label by (a,u,t xor a) and use ordinary parity on all bits.
+        color = np.array([bin(i & (~4 if regular else -1)).count("1") % 2
+                          for i in range(2*J)])
+        start = color.copy()
+        for gate in ops:
+            curr = csr_matrix(gate)
+            word, before = curr @ word, curr @ before
+            prefix.append(before)
+            A0 = np.kron(g, gate)
+            y, x = np.nonzero(A0)
+            powers = np.rint(2*np.log(abs(A0[y, x]))/np.log(p)).astype(int)
+            close(abs(A0[y, x]), a**powers, "each signed oriented edge")
+            delta = color[x] ^ (powers % 2)
+            new = -np.ones_like(color)
+            new[y] = delta
+            need(np.all(new >= 0) and (new[y] == delta).all(), "full colour at every spin port")
+            gross = 4+powers+color[x]+new[y]
+            need((gross % 2 == 0).all(), "integral work on the routed gates")
+            hist += np.bincount(gross//2, minlength=len(hist))
+            color = new
+        close(start, color, "routed colour at the seam")
+        exact = np.zeros((J, J))
+        for i, (A0, A1) in enumerate(signed_register(mode, N, frame, regular)):
+            sector = ((unit+(-1 if i == 0 else 1)*center)/2 if regular else unit)
+            exact += np.kron(A0, sector)+np.kron(A1, product(Li, sector))
+        close(product(word.T, word), I, "full signed implementation")
+        close(word, exact, "signed record on every occupied name")
+        close(before[(ids//s % 2 != 1-ids//zed) | (odd == 1)], 0., "actual registration")
+        return word, hist, prefix
+
+    for sigma in (-1, 1):
+        U, hist, head = run(sigma, 1)
+        V, same, other = run(sigma, 3)
+        close(hist, same, "identical arrow histogram over all paid directions")
+        close(np.array(head), np.array(other), "every fresh prefix including intermediate spin")
+        parity = (np.arange(32)//2 ^ np.arange(32)) % 2
+        relative = np.kron(np.diag(1-parity), unit)+np.kron(np.diag(parity), center)
+        close(U, product(relative, V), "same record with a central order change")
+        for value in range(4):
+            keep = np.diag((np.arange(32) % 4 == value).astype(float))
+            for sign in (1, -1):
+                obs = np.kron(keep, (unit+sign*center)/2)
+                coeff = 1 if value in (0, 3) else sign
+                close(product(obs,U), coeff*product(obs,V), "each complete subchannel")
+        # Coherently recombining unlike delivered records distinguishes the two.
+        v0 = unit[:, 0] if not regular else (unit[:, 0]-unit[:, 4])/math.sqrt(2)
+        w = np.kron((np.eye(32)[0]+np.eye(32)[1])/math.sqrt(2), v0)
+        start = np.einsum('ij,i->j', U, w)
+        close(np.einsum('i,ij,j', w, V, start), 0., "countertest at the very same input")
+        if regular:
+            # A raw central NAME, unlike the central CHARACTER, retains
+            # coherence between the two sectors.
+            pick = np.eye(J)[spin]
+            clean = np.einsum('ij,i->j', U, pick)
+            close(np.einsum('i,ij,j', pick, V, clean), 0., "central name is a stronger observation")
+        gap = np.trace(U)-np.trace(V)
+        expected = 4*8*(p**2-p**4)*(1-p**6)*math.cos(4*ALPHA)**2
+        close(gap, expected, "four original spin copies in the shortest harmonic")
+        print("signed complete record", sigma, "dimension", spin, "82 real steps", int(hist.sum()),
+              int(hist @ np.arange(len(hist))), "first trace gap", gap, flush=True)
+
+
+def signed_gains(offsets, coef, order, regular=False, length=82, report=False):
+    def value(q):
+        _, _, N, _, _, _, _, J, _ = paper_record(*q, detail=True)
+        pieces = signed_register(order, N, J, regular)
+        return np.sum([rotor_heat(A, B, j == 1, coef, length)
+                       for j, (A, B) in enumerate(pieces)], axis=0)
+    lo, high = 2*p**4, 2*p**2
+    g = np.array([high, lo] if order == 1 else [lo, high])
+    if regular:
+        g = g+high
+    v = np.array([0., -p**6])-2*offsets
+    expected = -32*(v.sum()*g+v @ g)
+    Z, _ = value(offsets)
+    eps = 1.e-18
+    w = []
+    for i, u in enumerate(np.eye(2)):
+        heat, first = value(offsets+1j*eps*u)
+        close(first.imag/eps, expected[i], "both whole signs, all fields")
+        w.append(np.log(heat).imag/(BETA*eps))
+    K = 8*length*coef[length]*math.cos(length*ALPHA)/(BETA*Z)
+    w = np.array(w)
+    close(w/K, expected, "full heat of the retained-discrepancy reader")
+    if report:
+        print("one spin port", order, "regular", regular, "first derivatives", expected.tolist(),
+              "mean gain", w.mean(), "field weights", (w/w.mean()).tolist(), flush=True)
+    return w/w.mean(), w.mean()
+
+
+def extra_test():
+    coef = thermal_coefficients(96)[0]
+    for regular in (False, True):
+        for mode in (1, 3):
+            x, y = signed_gains(np.zeros(2), coef, mode, regular, report=True)
+            v = p/(1+3*p*p+(4 if regular else 0)) if mode == 1 else -p/(3+p*p+(4 if regular else 0))
+            close(x, [1+v, 1-v], "four-spin and full regular variants")
+            need(y != 0., "genuine spectral gain")
+            signed_gains(np.array([.0004, -.001]), coef, mode, regular)
+    # A direct sum in the actual regular representation.  The central
+    # projectors are not an excision of the positive-character sector.
+    flip = np.eye(8)[np.arange(8)^4]
+    sectors = [(np.eye(8)+sign*flip)/2 for sign in (1, -1)]
+    for P, sign in zip(sectors, (1, -1)):
+        close(P @ flip, sign*P, "central output of either sign")
+        close(P @ P, P, "actual central projectors")
+        close(np.trace(P), 4., "retained central multiplicity")
+    close(sectors[0] @ sectors[1], 0., "the full regular basis")

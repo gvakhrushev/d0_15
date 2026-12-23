@@ -1,0 +1,3 @@
+n=256 trace_defect=1/2 T/M^2=1 positions=256 cap=9/8 peak=590295810358706179825/1180591620717411303424 maxerr=4.4733e-16 nonzero=1024/37888 failed_per_position=[]
+n=256 trace_defect=1/2 T/M^2=16 positions=256 cap=9/128 peak=590295810358706179825/1180591620717411303424 maxerr=4.4733e-16 nonzero=1024/37888 failed_per_position=[(1, -1), (1, 1), (5, -1), (5, 1)]
+Independent calculation only 75776 signed densities

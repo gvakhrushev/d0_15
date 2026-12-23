@@ -1,0 +1,7 @@
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent / "2026-12-18"))
+from check_gr_execution import filled_assignment
+from seam_probe import check_rotations
+filled_assignment()
+check_rotations()

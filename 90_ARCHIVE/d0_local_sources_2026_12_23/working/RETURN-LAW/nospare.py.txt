@@ -1,0 +1,192 @@
+def two_wire_word():
+    """No auxiliary representation. Input status literally becomes
+    the second record wire. Both four-command maps are shortest for
+    their stated bijections on all names.
+    """
+    from scipy.sparse import csr_matrix
+    g=np.array([[a,-p],[p,a]])
+    z,l,r,s=8,4,2,1
+    ids=np.arange(16)
+    I=np.eye(16)
+    def toggle(bit,ctl=None):
+        return I[ids^bit] if ctl is None else I[ids^np.where(ids&ctl,bit,0)]
+    def gold(bit):
+        return a*I+p*np.where((ids&bit)[:,None],1.,-1.)*I[ids^bit]
+    pre=[toggle(r,s),toggle(z,s),toggle(s,z),toggle(z,s)]
+    post=[toggle(s,z),toggle(z,s),toggle(s),toggle(r,s)]
+    controls=[toggle(i) for i in (z,r,s)]+[toggle(i,j) for i in (z,r,s) for j in (z,r,s) if i!=j]
+    from itertools import product as choices, permutations
+    from collections import deque
+    # Shortest pair of reversible encoders when all three transmitted
+    # names are fixed exactly, but the coding of the two old bits is free.
+    # Coordinate masks contain z,r,s,constant, with weights 4,2,1,8.
+    dist={(4,2,1):0}
+    dq=deque(dist)
+    while dq:
+        t=dq.popleft()
+        for j in range(3):
+            for k in (8,)+t[:j]+t[j+1:]:
+                v=t[:j]+(t[j]^k,)+t[j+1:]
+                if v not in dist:
+                    dist[v]=dist[t]+1
+                    dq.append(v)
+    need(len(dist)==8*7*6*4,"complete group of affine maps")
+    candidates=[]
+    for x0,y0 in permutations([1,2,3],2):
+        def get(m):
+            return 4*int(m in (x0,x0^y0))+2*int(m in (y0,x0^y0))
+        cost_in=dist[(x0,y0,4)]
+        cost_out=dist[(1,get(2)^9,get(1)^9)]
+        candidates.append(cost_in+cost_out)
+        if (x0,y0)==(1,3):
+            need((cost_in,cost_out)==(4,4),"selected intermediate coding reaches minimum")
+    need(min(candidates)==8,"no shorter exact transfer by re-encoding the occupied pair")
+    for word in (pre,post):
+        want=product(*word[::-1])
+        for length in range(4):
+            for alt in choices(controls,repeat=length):
+                need(not np.array_equal(product(I,*alt),want),"minimal transfer of all existing bits")
+    dec=[]
+    for bit in (r,s):
+        dec.extend([toggle(bit),gold(bit),toggle(bit)])
+    C,G=toggle(s,l),gold(s)
+    v=np.kron(g[:,:1],g[:,:1])
+    fresh=np.kron(np.eye(4),v)
+    status=[]
+    turns=[]
+    prices=[]
+    for wire,code in [(r,[0,1,1,0]),(z,[0,1,0,1])]:
+        K=toggle(l,wire)
+        work=[C,G,G,C,K,C,G,G,C,K]
+        stages=dec+pre+work+post
+        path=[]
+        color=np.array([bin(i).count("1")%2 for i in range(32)])
+        start=color.copy()
+        cost=np.zeros(16,dtype=int)
+        M=I
+        flow=[]
+        for t,gate in enumerate(stages):
+            M=csr_matrix(gate) @ M
+            path.append(product(M,fresh))
+            if 9 <= t < 21:
+                close(path[-1][ids>=z],0.,"status completely transferred to the record until the return")
+            layer=np.kron(g,gate)
+            y,x=np.nonzero(layer)
+            powers=np.rint(2*np.log(abs(layer[y,x]))/np.log(p)).astype(int)
+            close(abs(layer[y,x]),a**powers,"all arrows of the two-wire clock")
+            after=np.full_like(color,-1)
+            after[y]=color[x]^(powers%2)
+            need(np.array_equal(after[y],color[x]^(powers%2)) and np.all(after>=0),"whole color in the absence of extra spin")
+            raw=4+color[x]+after[y]+powers
+            need(np.all(raw%2==0),"exact scalar cost")
+            cost+=np.bincount(raw//2,minlength=16)
+            # Each name of a given input color has the same count of
+            # children of each physical cost and color, in both devices.
+            profile=np.zeros((32,8,2,10),dtype=int)
+            np.add.at(profile,(x,powers,after[y],raw//2),1)
+            for cl in (0,1):
+                ar=profile[color==cl]
+                close(ar,ar[:1],"continuations per charged color, every possible input")
+            flow.append([profile[color==cl][0] for cl in (0,1)])
+            color=after
+        close(color,start,"complete restored color")
+        close(path[-1][((ids//r%2)==(ids//z)) | ((ids//s%2)==(ids//z))],0.,"both copies retained")
+        close(product(M.T,M),I,"full orthogonality on all names")
+        A0=np.linalg.matrix_power(g,4)
+        N=np.kron(A0,np.diag([1.,0.]))+np.kron(A0.T,np.diag([0.,1.]))
+        close(M,reflected_turn(N,np.eye(4),code),"two-wire full operator literally equals the old registered block law")
+        status.append(path)
+        turns.append(M)
+        prices.append((cost,flow))
+    close(np.asarray(status[0]),np.asarray(status[1]),"all 24 actual prefixes, no extra copy")
+    for j in (0,1):
+        close(np.array(prices[0][j]),np.array(prices[1][j]),"all finite scalar price sequences")
+    gap=np.trace(turns[1])-np.trace(turns[0])
+    close(gap,2*(1-p**3)*(1-math.cos(4*ALPHA)),"full trace difference without a spin spectator")
+    print("no auxiliary spin, shortest 4+4, stages",len(stages),"arrows",sum(prices[0][0]),
+          "gross",prices[0][0]@np.arange(16),"full gap",gap,flush=True)
+
+
+def nospare_price(q,r,dq,dr,coef,direct,length=40):
+    code=[0,1,1,0] if direct else [0,1,0,1]
+    def value(x,y):
+        A,B=reflected_columns(*x)[0],reflected_columns(*y)[0]
+        W=reflected_turn(A,B,code)
+        return thermal_sum(W,coef,length),np.trace(W)
+    Z,t=value(q,r)
+    K=8*length*coef[length]*math.cos(length*ALPHA)/(BETA*Z)
+    gain=np.array([anchor,p**3]) if direct else np.array([p*p,p*p])
+    expected=32*gain*(p**6+2*np.array([sum(q),sum(r)]))
+    slopes=[]
+    eps=1.e-20
+    for velocity in np.eye(4):
+        heat,first=value(q+1j*eps*velocity[:2],r+1j*eps*velocity[2:])
+        close(first.imag/eps,expected[len(slopes)//2],"two-wire first trace")
+        slopes.append(np.log(heat).imag/(eps*BETA))
+    dots=np.asarray(slopes).reshape(2,2)
+    close(dots/K,expected[:,None],"no extra spin clock, complete spectral derivative")
+    mean=dots.sum()/2
+    need(abs(mean/K)>1.,"two-wire active normalization")
+    return (np.einsum("i,ij->j",dots[0],dq)+np.einsum("i,ij->j",dots[1],dr))/mean,mean,dots/mean
+
+
+def nospare_test():
+    two_wire_word()
+    coef=thermal_coefficients(96)[0]
+    for q in (np.zeros(2),np.array([.00045,-.00013])):
+        for flag in (True,False):
+            got,amp,dots=nospare_price(q,q,np.eye(2),-np.eye(2),coef,flag)
+            close(got,p*p if flag else 0.,"survival of the relative source without a spare coordinate")
+            print("controller on the two genuine record wires, parity",flag,"weights",dots[:,0].tolist(),
+                  "relative coefficient",got[0],"full gain",amp,flush=True)
+
+
+
+def no_spare_lift(info,weights,base_coef):
+    """The right lift for the nonsingular two-wire implementation.
+    No rescaling of the observable scalar matter fields."""
+    from types import FunctionType
+    eta=1/24
+    rates=math.sqrt(1/9-eta**2)+np.array([eta,-eta])
+    field=FunctionType(scene.field.__code__,dict(scene.field.__globals__,slope=rates))
+    t0=1.21
+    coef=thermal_coefficients(96)[0]
+    def M(v,m):
+        return endpoint_mean(v)+m*(v-endpoint_mean(v))
+    def sample(x):
+        return M(field(t0+np.einsum("ni,i->n",x,scene.P[0])),1/p**2)
+    val=field(t0)[0]
+    dx=scene.P[0,:,None]*(field(t0+1j*scene.tiny).imag/scene.tiny)
+    close(M(M(val,1/p**2),p**2),val,"right lift uses actual inverse of the terminal map")
+    close(M(registration_euler(val,dx).sum(axis=0),p**2),0.,"two independent scalar waves")
+    need(abs(rates[0]-rates[1])>.08,"observable relative scalar is present")
+    wrong=endpoint_mean(registration_euler(endpoint_mean(val),endpoint_mean(dx)).sum(axis=0))
+    need(np.max(abs(wrong[16:64]))>.01,"loss of the relative link equation")
+    errors=[]
+    for width in (128,256,512,1024):
+        h=1/width
+        z1,q,_=source(h,sample,info,weights,base_coef,separate=True)
+        z2,r,_=source(h,lambda x:exchange_endpoints(sample(x)),info,weights,base_coef,separate=True)
+        s,amp,_=nospare_price(q,r,z1,exchange_endpoints(z2),coef,True)
+        b,amp2,_=nospare_price(q,r,z1,exchange_endpoints(z2),coef,False)
+        er=[np.sum(abs(s[scene.rows])),np.sum(abs(s[16:64]))]
+        errors.append(er)
+        reference=wrong.copy()
+        reference[16:64]/=h
+        jac=scene.derivative(scene.calibrated(h*val[16:64].reshape(8,6),True),True)
+        e2=abs(b-scene.pull(reference,jac))
+        # Convert the angular response back to the very same omega units
+        # as the continuum lower bound. The chart is not an isometry.
+        recovered=np.linalg.solve(jac.swapaxes(1,2),h*b[16:64].reshape(8,6,1)).ravel()
+        discrepancy=np.max(abs(recovered-wrong[16:64]))
+        need(discrepancy < np.max(abs(wrong[16:64]))/8,
+             "wrong link residual quantitatively separated in the native omega units")
+        print("two-wire inverse lift",width,"gains",amp,amp2,"74 errors",er,
+              "wrong residual in omega",np.max(abs(recovered)),"predicted",np.max(abs(wrong[16:64])),
+              "omega error",discrepancy,"angular residual times h",np.max(abs(b[16:64]))*h,
+              "error to its own wrong equations",np.max(e2),flush=True)
+    ratio=np.asarray(errors[:-1])/np.asarray(errors[1:])
+    need(np.all(ratio>(3.4,1.75)) and np.all(ratio<(4.5,2.3)),"all equations of the physical inverse lift")
+    need(np.max(abs(s[:16]))<.0003 and np.max(abs(recovered))>.01 and np.max(e2)<.03 and discrepancy<.0001,
+         "original two-field solution survives only with the nonsingular connection")
+

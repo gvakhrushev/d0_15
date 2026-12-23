@@ -1,0 +1,208 @@
+def sharp_writer(N,variant,n=1):
+    """Both copies stay sharp at the inspection. The second writer
+    reverses the orientation of G on the other decoded value of r.
+    """
+    G=np.array([[a,-p],[p,a]])
+    I=np.eye(2)
+    X=I[::-1]
+    flip=np.kron(X,X)
+    C=np.eye(4)[[0,1,3,2]]
+    B=np.kron(G.T,G.T)
+    A=product(C,np.kron(I,G.T),C,np.kron(G.T,I)) if variant else B
+    d=len(N)//2
+    V=np.kron(N,A)
+    V[:4*d]=product(np.kron(np.eye(d),flip),V[:4*d])
+    k=4**(n-1)
+    return np.kron(V,np.eye(k)).reshape(2*d,4,k,-1).transpose(0,2,1,3).reshape(8*d*k,-1)
+
+
+def sharp_harmonics(N,n=1):
+    d=len(N)//2
+    K=[sharp_writer(N,flag,n) for flag in (False,True)]
+    close(abs(K[0]),abs(K[1]),"ordinary names coincide for all occupied inputs")
+    close(np.trace(K[0]),np.trace(K[1]),"first trace is fixed by sharp names")
+    if n==1:
+        a0,a1=N[:d,:d],N[d:,d:]
+        e=(8-16*p)*np.trace(product(a0,a0))+(24*p-16)*np.trace(product(a1,a1))
+        got=np.trace(product(K[1],K[1]))-np.trace(product(K[0],K[0]))
+        close(got,e,"second trace on exactly the same old record")
+        need(got<-.1,"different complete spectra even though the first moment is unchanged")
+    return K
+
+
+def sharp_literal(word,N,axis):
+    """Full controller and actual unmodified old comparison on s.
+    The last CX reconstructs the old status from the occupied pair.
+    """
+    d=4
+    z,r,s=16,2,1
+    ids=np.arange(8*d)
+    E=np.eye(len(ids))
+    G=np.array([[a,-p],[p,a]])
+    fresh=np.kron(np.eye(2*d),np.kron(G[:,:1],G[:,:1]))
+    def gate(i,t):
+        if i==-1:
+            return a*E+p*np.where(ids&t,1.,-1.)[:,None]*E[ids^t]
+        return E[ids^(np.where(ids&i,t,0) if i else t)]
+    targets=sharp_harmonics(N)
+    trails=[]
+    costs=[]
+    controls=[]
+    for flag in (False,True):
+        flip=(r if flag else 0,s)
+        letters=[(0,r),(-1,r),flip,(-1,s),flip,(0,r),(s,z),(z,s),(s,z)]
+        letters+=word+[(0,z),(0,r),(s,r),(z,s),(s,z)]
+        T=E
+        gold=np.zeros((len(ids),len(ids),4),dtype=int)
+        gold[:,:,0]=E.astype(int)
+        color=np.array([bin(i).count("1")%2 for i in range(16*d)])
+        old=color.copy()
+        costs_total=np.zeros(16,dtype=int)
+        states=[]
+        for i,t in letters:
+            A=gate(i,t)
+            T=product(A,T)
+            states.append(product(T,fresh))
+            if i==-1:
+                gold=golden_shift_mod4(gold,t,t)
+            else:
+                gold=gold[A.argmax(axis=1)]
+            full=np.kron(G,A)
+            rows,cols=full.nonzero()
+            u=np.rint(2*np.log(abs(full[rows,cols]))/math.log(p)).astype(int)
+            close(abs(full[rows,cols]),p**(.5*u),"golden two-port masses")
+            nxt=np.full_like(color,-1)
+            nxt[rows]=color[cols]^(u%2)
+            need(np.all(nxt>=0) and np.all((nxt[rows]^color[cols])==u%2),"both color equations")
+            twice=u+4+color[cols]+nxt[rows]
+            need(np.all(twice%2==0) and min(twice)>0,"integer charged arrows")
+            costs_total+=np.bincount(twice//2,minlength=len(costs_total))
+            color=nxt
+        close(T,targets[int(flag)],"all paid columns of the restored action")
+        close(states[-2][ids&z==0],0.,"status is one before the actual restoration")
+        close(color,old,"charged seam, both ports")
+        trails.append(np.stack(states))
+        costs.append((len(letters),int(sum(costs_total)),int(costs_total@np.arange(len(costs_total)))))
+        # Remove the common last permutation. The leading bit of
+        # the sign test is per-column, not per accepted trajectory.
+        order=ids^np.where(ids&z,0,3)
+        controls.append(gold[order])
+        need(all(absolute_golden_row(col)==1 for col in gold.swapaxes(0,1)),
+             "absolute orientations on both programs")
+    close(trails[0],trails[1],"same physical vector at every fresh prefix")
+    close(costs[0],costs[1],"same duration, number of transitions, gross work")
+    U,V=controls
+    need(np.all((V-U)%2==0),"the two words agree modulo two")
+    D=(V-U)//2%2
+    for k in range(len(ids)):
+        delta=D[ids^k,ids]
+        for i in (1,2,4,8,16):
+            need(np.all((delta^delta[ids^i])==(delta[0]^delta[i])),
+                 "displacement of each differential coefficient is independent of the old name")
+    need(not np.any(D[ids,ids]),"golden letter fixes the leading sign in every column")
+    need(np.any(D[ids^3,ids]),"sharp signs on the opposite entries genuinely change")
+    need(all(np.any(U[i,i]) for i in ids),"dominant prescribed entry never removed")
+    for v in (U,V):
+        for i in range(d):
+            rows=4*i+np.arange(4)
+            need((v[rows^3,rows].sum(axis=0)%4==0).all(),"sharp upper block trace vanishes modulo four")
+    l=costs[0][0]
+    e=[np.trace(product(M,M)) for M in targets]
+    m=2*l
+    # Each higher winding carries <= 2*dim, against |cos(m theta)|>=3^-m/2.
+    loss=math.log(4*len(ids)/abs(e[1]-e[0]))+m*math.log(3)+l*math.log(BETA/(22*(m+1)))
+    need(loss<-100,"no cancellation by the higher terms of the physical heat")
+    print("Sharp names, literal",axis,"clock, arrows, gross",costs[0],"second traces",e,
+          "log bound higher/leading before geometric sum",loss,flush=True)
+
+
+def sharp_access(n):
+    """Reach every paid classical column from h in 2n calls.
+    At most one work reading may change its basis, no tape rotation.
+    """
+    q=(0.,0.)
+    target,_,N=paper_record(*q,n,True,True)[:3]
+    K=sharp_harmonics(N,n)
+    close(K[0],target,"book clock on the same n pairs")
+    d=len(N)//2
+    count=4**n
+    G=np.array([[a,-p],[p,a]])
+    bases=np.array([[1.]])
+    for _ in range(d.bit_length()-1):
+        bases=np.kron(bases,np.vstack([np.eye(2),G.T]))
+    f=np.kron(G[:,0],G[:,0])
+    prepared=np.array([1.])
+    for _ in range(n):
+        prepared=np.kron(prepared,f)
+    h=np.kron(np.eye(2*d)[0],prepared)
+    shape=(2,d,count)
+    old=[]
+    for U in K:
+        # Keep z and the last pair at each read, no preloading of
+        # arbitrary work names. Every retained prefix has its raw mass.
+        scores=np.zeros(shape)
+        for j in (0,1):
+            v=h.copy()
+            for t in range(n):
+                b=j if t==2*n-2 else 0
+                v=product(U,v[:,None]).reshape(2,d,count)
+                v[1-b]=0.
+                v[:,:,np.arange(count)%4!=3*(1-b)]=0.
+                v=v.reshape(-1)
+            for history in range(4**(n-1)):
+                w=v.copy()
+                for t in range(n,2*n-1):
+                    b=j if t==2*n-2 else 0
+                    w=product(U,w[:,None]).reshape(2,d,count)
+                    w[1-b]=0.
+                    w[:,:,np.arange(count)%4!=((history//(4**(2*n-2-t)))%4)]=0.
+                    w=w.reshape(-1)
+                read=w.reshape(2,d,count)[j]
+                pos=int(np.argmax(np.sum(read**2,axis=0)))
+                close(np.sum(read**2),np.sum(read[:,pos]**2),"previous names are all definite")
+                i=(j*d+np.arange(d))*count+pos
+                first=product(bases,read[:,pos:pos+1])[:,0]
+                second=product(U[:,i],bases.T)
+                joint=((first[None,:]*second)**2).reshape(2,d,count,-1)
+                # This is an existence test over settings. Masses
+                # in different experiments are never added as one.
+                scores[j]=np.maximum(scores[j],joint[j].max(axis=2))
+        old.append(scores)
+    close(old[0],old[1],"same attainable recorded histories on the two programs")
+    need(np.min(old)>1.e-20,"every sharp paid name actually occurs on a positive history")
+    close(K[0]**2*old[0].reshape(1,-1),K[1]**2*old[1].reshape(1,-1),
+          "all raw next-registered masses, including refusals")
+    X=np.arange(2*d*count)
+    for M in K:
+        # The diagonal with z=0 is a sum over the four constant tapes.
+        for k in range(d):
+            index=k*count+(count-1)//3*np.arange(4)
+            close(M[index,index].sum(),0.,"signed upper trace per individual work name")
+        snap=M[X,X]
+        close(snap[X>=d*count].sum(),4*p*np.trace(N[d:,d:]),"lower diagonal response")
+    print("Sharp names: pairs",n,"actual calls",2*n+1,"paid names",2*d*count,
+          "minimum best intermediate mass",np.min(old),flush=True)
+
+
+def sharp_field(q,coef,report=False):
+    """Absolute heat response at fixed cut, including the full seam.
+    Both implementations use the same working N on the same probes.
+    """
+    L=42
+    eps=1.e-18
+    target,_,N=paper_record(*q,1,True,True)[:3]
+    both=sharp_harmonics(N)
+    close(both[0],target,"restored Sk10 on actual field data")
+    raw=np.empty((2,2))
+    for i,M in enumerate(both):
+        Z=thermal_sum(M,coef,L)
+        K=8*L*coef[L]*math.cos(L*ALPHA)/(BETA*Z)
+        for j in range(2):
+            A=paper_record(*(q+1j*eps*np.eye(2)[j]),1,True,True)[2]
+            whole=sharp_writer(A,i)
+            raw[i,j]=np.log(thermal_sum(whole,coef,L)).imag/(eps*BETA)
+        close(raw[i]/K,64*p**2*(p**6+2*q.sum()),"correct absolute first gain on both sharp programs",1.e-8)
+    if report:
+        print("Sharp names: genuine gains",raw.tolist(),"second traces",
+              [float(np.trace(product(M,M))) for M in both],flush=True)
+    return raw/raw.mean(axis=1)[:,None]

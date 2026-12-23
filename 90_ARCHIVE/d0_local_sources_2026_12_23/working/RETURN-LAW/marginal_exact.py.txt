@@ -1,0 +1,77 @@
+
+def exact_paid_bit_laws(ops,marks,n,values,hit,controlled):
+    """Independent replay with signed amplitudes in Z[a]. No reduction
+    until after the sum over all interfering paths and the Born square.
+    Only one earlier mark is made in each of the nontrivial trials."""
+    size=len(ops[0])
+    m=3+2*n
+    indicators=[np.arange(size)&(1<<j)!=0 for j in range(m)]
+    def times_a(v):
+        p0,p1,p2,p3=np.moveaxis(v,-1,0)
+        return np.stack((p3,p0,p1-p3,p2),axis=-1)
+    def squared(v):
+        c0,c1,c2,c3=np.moveaxis(v,-1,0)
+        c4=2*c1*c3+c2*c2
+        c5=2*c2*c3
+        c6=c3*c3
+        return np.stack((c0*c0+c4-c6,2*c0*c1+c5,
+                         2*c0*c2+c1*c1-c4+2*c6,
+                         2*(c0*c3+c1*c2)-c5),axis=-1)
+    def advance(A,v):
+        i,j=np.nonzero(A)
+        if len(i)==size:
+            need(np.all(A[i,j]==1.),"classical letters have their actual positive sign")
+            return v[j]
+        diag=np.arange(size)
+        flip=j[i!=j]
+        need(np.all(A[diag,diag]==a) and np.all(abs(A[diag,flip])==p),"same signed G")
+        t=times_a(v)
+        return t+np.sign(A[diag,flip]).astype(int)[:,None,None]*times_a(t[flip])
+    def reduce(v):
+        # a^3 = 1 after reduction in F4, a^2 = p.
+        c=np.asarray(v%2,dtype=np.uint8)
+        return c[...,0]^c[...,3]^(2*c[...,1])^(3*c[...,2])
+    def toss(v):
+        sq=squared(v)
+        total=reduce(sq.sum(axis=0))
+        y=reduce(np.stack([sq[s].sum(axis=0) for s in indicators]))
+        table=np.array([[0,0,0,0],[0,1,2,3],[0,2,3,1],[0,3,1,2]],dtype=np.uint8)
+        return y[:,0],y[:,1:]^table[y[:,0,None],total[None,1:]]
+    # The one actual all-zero old address and the n prepared vv.
+    q=np.zeros((size,m+1,4),dtype=object)
+    v=np.array([1,0,0,0],dtype=object)
+    for k in range(4*n+1):
+        for j in range(4**n):
+            if 2*n+bin(j).count("1")==k:
+                q[j,0]=v
+        v=times_a(v)
+    for gate in ops*n:
+        q=advance(gate,q)
+    if hit is not None:
+        v=q[:,:1]
+        for gate in ops[:2]:
+            v=advance(gate,v)
+        mass=np.zeros(4,dtype=object)
+        for ans in (0,1):
+            w=v.copy()
+            w[indicators[1]!=ans]=0
+            for gate in ops[2:hit+1]:
+                w=advance(gate,w)
+            mass+=squared(w[indicators[4]!=ans,0]).sum(axis=0)
+        need(mass.tolist()==([0,0,0,0] if controlled else [-2,0,4,0]),
+             "literal signed Z[a] probabilities are zero or 2 p^3")
+    for t,gate in enumerate(ops*n):
+        for k,(j,i) in enumerate(marks):
+            if t==j:
+                mask=indicators[i]
+                q[mask,k+1]=q[mask,0]
+        q=advance(gate,q)
+    for k,pair in enumerate(values):
+        x,V=toss(q)
+        need(np.array_equal(x,pair[0]) and np.array_equal(V,pair[1]),
+             "complete signed amplitudes give the same later one-bit tests")
+        if k<len(ops):
+            q=advance(ops[k],q)
+    need(squared(q[:,0]).sum(axis=0).tolist()==[1,0,0,0],"signed final old mass exactly one")
+
+

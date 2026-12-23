@@ -1,0 +1,66 @@
+import D0.Foundation.VerificationCore
+import D0.Foundation.PopperianBootstrap
+
+open D0.Foundation.EmpiricalTheoryFactorization
+open D0.Foundation.PopperianBootstrap
+open D0.Foundation.VerifiabilityNecessity
+
+namespace D0OrderProfiles
+
+/-- The old order has two distinguishable laws on an already admitted
+    test. Any complete future representation must separate the inputs. -/
+theorem old_order_required (F : FutureExecution) (x y : F.State)
+    (w : List F.Action) (q : F.Test)
+    (different : F.profile x w q ≠ F.profile y w q) :
+    empiricalClass F.futureEmpiricalTheory x ≠ empiricalClass F.futureEmpiricalTheory y := by
+  intro h
+  exact different (congrFun (congrFun ((F.empiricalClass_eq_iff_profile x y).mp h) w) q)
+
+/-- A quoted cost which factors through all empirical classes must have
+    an additional distinguishing experiment outside any matching family.
+    The existence of that factoring map is not a premise of M1. -/
+theorem price_requires_new_test (F : FutureExecution) (x y : F.State)
+    (same : List F.Action → F.Test → Prop)
+    (matchData : ∀ w q, same w q → F.profile x w q = F.profile y w q)
+    {Value : Type} (cost : EmpiricalState F.futureEmpiricalTheory → Value)
+    (gap : cost (empiricalClass F.futureEmpiricalTheory x) ≠
+           cost (empiricalClass F.futureEmpiricalTheory y)) :
+    ∃ w q, ¬ same w q ∧ F.profile x w q ≠ F.profile y w q := by
+  classical
+  by_contra h
+  apply gap
+  apply congrArg cost
+  apply (F.empiricalClass_eq_iff_profile x y).mpr
+  funext w q
+  by_cases a : same w q
+  · exact matchData w q a
+  · exact Classical.byContradiction (fun neq => h ⟨w,q,a,neq⟩)
+
+/-- Verification can compare two stored predictions in either reading
+    direction even when no physical gate-order question has been added. -/
+def bitProtocol : VerificationProtocol where
+  State := Bool
+  Record := Bool
+  Line := Bool
+  Catalogue := Bool
+  record := id
+  compare l _ x y := if l then decide (y ≠ x) else decide (x ≠ y)
+
+theorem two_lines : KillingTest bitProtocol where
+  prediction_violation := ⟨false,true,by change false ≠ true; decide⟩
+  two_witnesses := ⟨false,true,by change false ≠ true; decide⟩
+  runnable := ⟨false⟩
+  verdict := by
+    intro l c x y
+    change Bool at l
+    change Bool at x y
+    cases l
+    · rfl
+    · simp [bitProtocol, ne_comm]
+
+end D0OrderProfiles
+
+#print axioms D0OrderProfiles.old_order_required
+#print axioms D0OrderProfiles.price_requires_new_test
+#print axioms D0OrderProfiles.two_lines
+

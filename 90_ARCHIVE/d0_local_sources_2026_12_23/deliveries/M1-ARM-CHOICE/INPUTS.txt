@@ -1,0 +1,11 @@
+PR 334 head bf7eaa88ff4b34a5cdc339c833c883bede462043
+Python 3.9.6
+NumPy 2.0.2
+SciPy 1.13.1
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+before 666a332a904bf6e4f486cd21aeed406ba15e56bfabbf831f50d977b71a201e65 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md
+after 8da59a8afd037ae2452259e81a7b1a22e4dd9903bb795380dc980705b6928159 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md
+before b7e15630f807f0565e6bcc567d48ea51c90c5f616252b1f18339d3f8611cd4a2 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean
+after a34c79c40f8ce6b8ef7c964130b5911632efc59c9ca6daf2f39e386860f03b5c 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean
+before cf2bc658803e0fbd3f6a28aa9923780fc81baba7f76cbd634befd8a54eac5ffd 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py
+after bb97a273b0dcfa655f7f0e9872a8cc387905f88ac69ebee84c9df250fbd3dea8 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py

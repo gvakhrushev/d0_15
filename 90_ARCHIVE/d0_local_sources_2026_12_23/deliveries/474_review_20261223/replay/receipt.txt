@@ -1,0 +1,7 @@
+Exact cyclic subspace: fixed old time [1,0], respective terminal times [1,1].
+port0 dim 135261 first 47 max_error 2.8e-14 C*U^tC {46: [[0.0, 0.0], [0.0, 0.0]], 47: [[1.0, -0.0], [0.0, 1.0]]}
+port1 dim 135261 first 47 max_error 2.8e-14 C*U^tC {46: [[0.0, 0.0], [0.0, 0.0]], 47: [[1.0, -0.0], [0.0, 1.0]]}
+full chronological projection and double-swap defect 460315 0.6180339887498948 0.6180339887498948
+short release dim 1825 first 17 max_error 2e-15 C*U^tC {17: [[1.0, 0.0], [0.0, 1.0]]}
+continued release dim 460349 first 31 max_error 1.28e-13 C*U^tC {17: [[0.0, 0.0], [0.0, 0.0]], 31: [[1.0, -0.0], [-0.0, 1.0]]}
+The continued test changes only if the terminal time is held fixed.

@@ -1,0 +1,5 @@
+import runpy
+from pathlib import Path
+d=runpy.run_path(str(Path("checked/2026-12-18/check_gr_execution.py").resolve()))
+exec(Path('rotated.py').read_text(),d)
+d["timed_rotation"](d["admission_contacts"]())

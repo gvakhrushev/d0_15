@@ -1,0 +1,40 @@
+from check_gr_execution import np, p, a, product, kron, close, need
+
+def check_rotations():
+    rng = np.random.default_rng(298)
+    J = np.array([[0.,-1.],[1.,0.]])
+    I = np.eye(2)
+    x,y = p+p**2*(2*p**2-1), 2*a*p**3
+    B = x*I+y*J
+    low = 1.
+    for L in (2,3,4):
+        n = 2*L-1
+        m = 2**n
+        j = np.arange(m)
+        first = j//(m//2)
+        R = [np.eye(m)[:,(2*j)%m+(first^s)] for s in (0,1)]
+        C = np.block([[a*R[0],-p*R[1]],[p*R[0],a*R[1]]])
+        power = product(np.eye(2*m),*([C]*L))
+        for s in (0,1):
+            ids = s*m+j[m//2:]
+            sub = power[np.ix_(ids,ids)]
+            # A signed permutation can move every matched entry.
+            for _ in range(8):
+                A = sub[:,rng.permutation(m//2)]*rng.choice([-1.,1.],size=m//2)
+                F = np.where(abs(A) > .99*a**L,np.sign(A),0.)
+                r = np.count_nonzero(F)
+                need(r==m//4,"one forced entry per active source")
+                t = np.trace(product(A,F))/(r*a**L)
+                need(abs(t)<1+1.e-12,"reverse bound")
+                K0 = kron(F.T,I-J)
+                K = (K0-K0.T)/4
+                H = kron(A,B)
+                q = np.einsum("ij,ji",H,K)/(r*a**L)
+                close(q,(x+y-t*(x-y))/2,"matrix pairing")
+                low = min(low,p**3*q)
+    need(low>.08,"stationarity inconsistent in enlarged variation class")
+    print("seam test lower bound",p**3*min(x,y),"minimum in sample",low)
+
+if __name__ == "__main__":
+    check_rotations()
+

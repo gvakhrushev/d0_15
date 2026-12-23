@@ -1,0 +1,84 @@
+
+def short_record(q0, q1, bits=1, uniform=False, extra=0):
+    """Joint carrier with a common output reserve before the two old
+    registers are compared. No postselection or omitted failure modes.
+    """
+    from scipy.linalg import block_diag
+    g = np.array([[a, -p], [p, a]])
+    X = np.eye(2)[::-1]
+    K = 2*p**5
+    s0, s1 = q0/K, q1/K
+    I = np.eye(2+extra)
+    def make(t, n):
+        c = np.sqrt(1-t*t)
+        M = block_diag(np.array([[t, -c], [c, t]]), np.eye(extra))
+        if extra:
+            rng = np.random.default_rng(152+n)
+            for left in (True, False):
+                A = block_diag(1., np.linalg.qr(rng.normal(size=(extra+1, extra+1)))[0])
+                M = product(A, M) if left else product(M, A)
+        return product(np.kron(g, I), block_diag(M, I))
+    R = product(np.kron(X@g, np.eye(2*len(I))), block_diag(make(s0, 0), make(s1, 1)),
+                np.kron(g, np.eye(2*len(I))))
+    tag = np.kron(g, np.eye(len(R)))
+    W = product(tag.T, block_diag(np.eye(len(R)), R), tag)
+    old = np.eye(len(W))[0]
+    u = product(W.T, np.diag([-1]*len(R)+[1]*len(R)), W)[:, 0]
+    d = len(u)
+    flip_work = np.kron(np.eye(4), np.kron(X, I))
+    M = -2*p**3*a*p*p*(s0+s1-2)
+    T = 4*p**6*a*p*p*(s0+s1+2) + 8*p**3*a*p*(p*p-p*(p*p*s0+p*s1))
+    c = -p**6-2*(q0+q1)
+    close([u[0], flip_work[0]@u, u@(flip_work@u)], [c, M, T], "short full Gram data")
+    D = product(np.eye(d)-2*np.outer(old, old), np.eye(d)-2*np.outer(u, u))
+    E = np.kron(g, np.eye(d))
+    N = product(E.T, block_diag(np.eye(d), D), E)
+    # Ten individual operations, including the common split and each
+    # necessary use of the old wire. Colour tested by exact_paper_writer.
+    m = 8*d
+    ids = np.arange(m)
+    flag = 4*len(I)
+    status = 4*d
+    U = np.kron(N, np.kron(g@X, g@X))
+    for i, ctrl in ((flag, status), (2, flag), (flag, 1 if uniform else 0),
+                    (1, status), (flag, 1), (2, flag)):
+        U = U[np.where(ids & ctrl, ids ^ i, ids) if ctrl else ids ^ i]
+    rest = 4**(bits-1)
+    turn = np.kron(U, np.eye(rest)).reshape(2*d, 4, rest, -1).transpose(
+        0, 2, 1, 3).reshape(m*rest, -1)
+    if uniform:
+        t1 = 4*p*(d+4*p*(c*c-1))
+        g1 = np.repeat(-64*p*p*c, 2)
+    else:
+        t1 = 2*p*d+8*p*p*(c*c-1)-2*a*p**3*(-2*T+4*c*M)
+        dM = -2*p**3*a*p*p/K
+        dT = (4*p**6*a*p*p-8*p**3*a*p*p*np.array([p*p, p]))/K
+        g1 = -32*p*p*c-2*a*p**3*(-2*dT+4*c*dM-8*M)
+    close(np.trace(turn), t1, "the occupied tape of the short word contributes to heat")
+    return turn, g1
+
+
+def short_test():
+    coef = thermal_coefficients(size=96)[0]
+    d = (4*math.sqrt(5)+11)/41
+    for unif in (False, True):
+        for x, y in ((0., 0.), (.00131, -.00197)):
+            M, g = short_record(x, y, uniform=unif)
+            full, h = short_record(x, y, uniform=unif, extra=2)
+            close(h, g, "all failure columns of the output reserve")
+            for k, U in enumerate((M, full)):
+                close(product(U.T, U), np.eye(len(U)), "whole ten-step implementation")
+                for v, target in zip(np.eye(2), g):
+                    A, _ = short_record(x+1j*1.e-19*v[0], y+1j*1.e-19*v[1],
+                                        uniform=unif, extra=2*k)
+                    close(np.trace(A).imag*1.e19, target, "joint short rate")
+            if x == 0 and y == 0:
+                w, gain = paper_gains(np.zeros(2), coef, unif, record=short_record)
+                want = [1, 1] if unif else [1+d, 1-d]
+                close(w, want, "minimal under deletion is insufficient")
+                if not unif:
+                    close(paper_gains(np.zeros(2), coef, unif, bits=2, length=46,
+                                      record=short_record)[0], want, "second shifted pair")
+                print("10-step write, uniform", unif, "full gain on 40-stage model", gain,
+                      "first slopes", g.tolist(), "weights", w.tolist(), flush=True)
+

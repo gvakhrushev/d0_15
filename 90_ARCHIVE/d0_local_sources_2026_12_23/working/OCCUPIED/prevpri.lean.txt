@@ -1,0 +1,216 @@
+/-- If agreement can pass a positive fraction of a deficit through
+one call, equality on the last call excludes any earlier deficit. -/
+theorem occupied_last_rate (gap : ℕ → ℝ) (c : ℝ) (pos : 0 < c)
+    (positive : ∀ k, 0 ≤ gap k) (T : ℕ)
+    (step : ∀ k, k < T → c*gap k ≤ gap (k+1)) (last : gap T = 0) :
+    ∀ k, k ≤ T → gap k = 0 := by
+  intro k hk
+  induction T, hk using Nat.le_induction with
+  | base => exact last
+  | succ t _ ih =>
+    have prev : gap t = 0 := by
+      apply le_antisymm _ (positive t)
+      have h := step t (Nat.lt_succ_self _)
+      rw [last] at h
+      exact nonpos_of_mul_nonpos_right h pos
+    exact ih (fun i hi => step i (Nat.lt_succ_of_lt hi)) prev
+
+omit [DecidableEq r] in
+/-- F is the matrix of actual unnormalised incoming histories for
+each archive name. A right factor Y certifies that the histories
+span the active work plane. No basis preparations are used. -/
+theorem occupied_rate_recovers_work {A : Type*} [Fintype A]
+    (P : Matrix m m ℝ) (R : A → Matrix m m ℝ)
+    (F : A → Matrix m r ℝ) (Y : A → Matrix r m ℝ)
+    (active : ∀ i, P * F i = F i)
+    (spans : ∀ i, F i * Y i = P)
+    (p q : ℝ) (hp : 0 < p)
+    (experiment : p - q = p * ∑ t : A × m × r,
+      (((1-P)*R t.1*F t.1 : Matrix m r ℝ) t.2.1 t.2.2)^2) :
+    q = p ↔ ∀ i, (1-P)*R i*P=0 := by
+  let z (t : A × m × r) := ((1-P)*R t.1*F t.1 : Matrix m r ℝ) t.2.1 t.2.2
+  change p - q = p * ∑ t, (z t)^2 at experiment
+  constructor
+  · intro he
+    rw [he, sub_self] at experiment
+    have h := (mul_eq_zero.mp experiment.symm).resolve_left hp.ne'
+    have all := (Finset.sum_eq_zero_iff_of_nonneg (fun t _ => sq_nonneg (z t))).mp h
+    intro i
+    have v : (1-P)*R i*F i=0 := by
+      ext j k
+      exact sq_eq_zero_iff.mp (all (i,j,k) (Finset.mem_univ _))
+    calc
+      _ = (1-P)*R i*(F i*Y i) := by rw [spans]
+      _ = 0 := by rw [← Matrix.mul_assoc, v, Matrix.zero_mul]
+  · intro onPlane
+    have h (i : A) : (1-P)*R i*F i=0 := by
+      calc
+        _ = (1-P)*R i*(P*F i) := by rw [active]
+        _ = 0 := by rw [← Matrix.mul_assoc, onPlane, Matrix.zero_mul]
+    have hz (t : A × m × r) : z t = 0 := by simp [z,h]
+    simp [hz] at experiment
+    exact (sub_eq_zero.mp experiment).symm
+
+omit [DecidableEq m] in
+/-- In the absolute experiment the whole first-trace derivative
+from mismatches pairs with a difference of the two status actions.
+The work on a mismatch is allowed to be nonidentity. -/
+theorem occupied_absolute_mismatch (p : ℝ) (A B V : Matrix m m ℝ) :
+    p*trace (A*(p^2 • V))-p^2*trace (B*(p • V)) =
+    p^3 * trace ((A-B)*V) := by
+  rw [Matrix.mul_smul, Matrix.mul_smul, Matrix.sub_mul,
+      trace_sub, trace_smul, trace_smul, smul_eq_mul, smul_eq_mul]
+  ring
+
+/-- Cancellation at the first harmonic does not omit the other
+harmonics. The coefficient below is for the normalized first trace. -/
+theorem occupied_fixed_scale (p g : ℝ) (hp : p^2+p=1) :
+    -32*g*(p^2+p^4) = -32*g*(1-p)*(2-p) := by
+  linear_combination (-32*g*(p^2-p+2))*hp
+
+/-- Uniform bound for every orthogonal extension in the relative
+experiment when the status can be moved within a mismatch. -/
+theorem occupied_relative_gap (p r s : ℝ) (h : 0 < p) (hr : 0 < r)
+    (small : 8*p^3 < 3*r) (bound : -8 ≤ s) :
+    1 < 4+p^3*s/r := by
+  have e := mul_le_mul_of_nonneg_left bound (pow_pos h 3).le
+  have low : -3 < p^3*s/r := (lt_div_iff₀ hr).mpr (by linarith)
+  linarith
+
+/-- A lower bound on the unnormalised mass of a history before
+a later test. The observer can miss earlier losses only at the
+cost of the positive mass of a sequence of agreements. -/
+theorem occupied_gap_propagation (D : ℕ → ℝ) (r : ℝ) (pos : 0 < r)
+    (step : ∀ k, (2*r)*D k ≤ D (k+1)) (k n : ℕ) (m u : ℝ)
+    (initial : m*u ≤ D k) : 2^n*r^n*m*u ≤ D (k+n) := by
+  induction n with
+  | zero => simpa using initial
+  | succ n ih =>
+    rw [pow_succ, pow_succ, ← Nat.add_assoc]
+    exact le_trans (le_of_eq (show 2^n*2*(r^n*r)*m*u=2*r*(2^n*r^n*m*u) by ring))
+        ((mul_le_mul_of_nonneg_left ih (by positivity : 0 ≤ 2*r)).trans (step (k+n)))
+
+/-- The discrepancy has to be compared with the mass of the
+two constant split histories. The coefficient three has no
+dependence on tape length or work dimension. -/
+theorem occupied_block_bound (L M u v d : ℝ) (hu : u^2 ≤ d)
+    (hv : v^2 ≤ d/2) (transfer : M*L^2 ≤ (u+v)^2) :
+    M*L^2 ≤ 3*d := by
+  nlinarith [sq_nonneg (u-2*v)]
+
+/-- Both signs of the kinetic form from the same phase interval.
+The raw scale 16 p^6 is removed from each direction. -/
+theorem occupied_tower_signature (p b : ℝ) (gold : p^2+p=1)
+    (pos : 0 < p) (separate : 2*(p+p^3)<b) (upper : b ≤ 2) :
+    let v := 2*(p^2+p^4)
+    (v-p*b < 0 ∧ 0 < v-p^2*b ∧ 0 < (v-p*b)+(v-p^2*b)) ∧
+    (0 < v+p*b ∧ 0 < v+p^2*b) := by
+  dsimp
+  have bpos : 0 < b := lt_trans (by positivity) separate
+  have gap : p^2+p^4-2*p^3=p^6 := by
+    linear_combination (-p^4+p^3-p^2)*gold
+  have bound : 2*(p^2+p^4)-1=p^6 := by
+    linear_combination (-p^4+p^3+p+1)*gold
+  exact ⟨⟨by linarith [mul_lt_mul_of_pos_left separate pos],
+    by linarith [mul_le_mul_of_nonneg_left upper (sq_nonneg p), pow_pos pos 4],
+    by linarith [congrArg (· * b) gold, pow_pos pos 6]⟩,by positivity,by positivity⟩
+
+/-- Factorization through any one finite retention depth is impossible
+for a binary verdict separating a pair at arbitrarily large depths.
+The data may include the entire distribution at that depth. -/
+theorem occupied_no_finite_test {Data : ℕ → Type*}
+    (read : ∀ k, ℕ → Bool → Data k) (D : ℕ → Bool → Prop)
+    (past : ∀ k n, k ≤ n → read k n false = read k n true)
+    (changes : ∀ k, ∃ n, k ≤ n ∧ D n false ≠ D n true) :
+    ¬ ∃ k, ∃ f : ℕ → Data k → Prop, ∀ n i, D n i = f n (read k n i) := by
+  rintro ⟨k,f,h⟩
+  obtain ⟨n,hkn,ne⟩ := changes k
+  exact ne ((h n false).trans ((congrArg (f n) (past k n hkn)).trans (h n true).symm))
+
+/-- A scalar action on a retained sector has only one active axis
+there. Every compression of a power has the form below. Its trace
+derivative vanishes for all internal rotations, at any harmonic. -/
+theorem occupied_sector_harmonic (K T P : Matrix m m ℝ) (x y : ℝ)
+    (skew : Kᵀ = -K) (axis : Pᵀ=P)
+    (compression : T=x • (1 : Matrix m m ℝ)+y • P) :
+    trace (K*T)=0 := by
+  have sym : Tᵀ=T := by
+    rw [compression, Matrix.transpose_add, Matrix.transpose_smul,
+        Matrix.transpose_smul, Matrix.transpose_one, axis]
+  have a := Matrix.trace_transpose (K*T)
+  rw [Matrix.transpose_mul, skew, sym, Matrix.mul_neg, trace_neg, trace_mul_comm] at a
+  linarith
+
+/-- Flipping a sector individually is enough to test the necessity
+of equal derivatives. Conversely equal derivatives suffice against
+arbitrary weighted mixtures, not just the sign choices. -/
+theorem occupied_sector_iff {A : Type*} [Fintype A] [DecidableEq A]
+    (d e : A → ℝ) (p b : ℝ) (pos : 0 < p) :
+    (∀ a, b+8*p^3*d a = b+8*p^3*e a) ↔
+      (∀ w : A → ℝ, ∑ a, w a * d a = ∑ a, w a * e a) := by
+  constructor
+  · intro h w
+    have eq : d = e := by
+      funext i
+      exact mul_left_cancel₀ (by positivity : 8*p^3≠0) (add_left_cancel (h i))
+    rw [eq]
+  · intro h a
+    have ha := h fun i => if i = a then 1 else 0
+    have eq : d a = e a := by simpa using ha
+    rw [eq]
+
+/-- In a sector orthogonal to the old name, I-2l[Qu] has one
+exceptional eigenvalue t. The off-diagonal row and column of a
+real orthogonal matrix have the same Euclidean norm. No inverse of
+the compression is needed, even if t vanishes. -/
+theorem occupied_sector_skew (t b e : ℝ) (lower : -(1:ℝ)/4 ≤ t)
+    (nonneg : 0 ≤ b) (error : 0 ≤ e) (row : b ≤ |t| * b+e) :
+    (1-t)*b ≤ 2*e := by
+  by_cases h : 0 ≤ t
+  · rw [abs_of_nonneg h] at row
+    linarith
+  · rw [abs_of_neg (lt_of_not_ge h)] at row
+    nlinarith [mul_le_mul_of_nonneg_right lower nonneg]
+
+/-- A symmetric orthogonal block congruent to I modulo 4 across a
+literal word is exactly I. Reduction can use any nonzero residue
+ring of characteristic two. No eigenvectors in that ring are needed. -/
+theorem occupied_literal_involution {O F : Type*} [CommRing O] [IsDomain O]
+    [CharZero O] [CommRing F] [Nontrivial F] [CharP F 2] (red : O →+* F)
+    (U A : Matrix m m O) (ortho : Uᵀ*U=1) (sym : Uᵀ=U)
+    (cong : U=1+(4:O) • A) : U=1 := by
+  let D : Matrix m m O := 1+(2:O) • A
+  have r : red.mapMatrix D=1 := by
+    have h : red.mapMatrix ((2:O) • A)=0 := by
+      ext i j
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.smul_apply,
+                 smul_eq_mul, map_mul, map_ofNat, CharTwo.two_eq_zero,
+                 zero_mul, Matrix.zero_apply]
+    rw [show D = 1+(2:O) • A from rfl, map_add, h, map_one, add_zero]
+  have nd : D.det ≠ 0 := by
+    intro h
+    have z := red.map_det D
+    rw [h, map_zero, r, Matrix.det_one] at z
+    exact zero_ne_one z
+  have factor : (2:O) • D=U+1 := by
+    ext i j
+    rw [cong]
+    simp only [D, Matrix.smul_apply, smul_eq_mul, Matrix.add_apply]
+    ring
+  rw [sym] at ortho
+  have z : ((2:O) • D) * (U-1) = 0 := by
+    rw [factor, Matrix.add_mul, Matrix.mul_sub, ortho, Matrix.mul_one, Matrix.one_mul]
+    abel
+  rw [Matrix.smul_mul] at z
+  have v : D * (U-1) = 0 := by
+    ext i j
+    have a := congrArg (fun M : Matrix m m O => M i j) z
+    simp only [Matrix.smul_apply, smul_eq_mul, Matrix.zero_apply] at a
+    exact (mul_eq_zero.mp a).resolve_left (by norm_num)
+  have w : D.adjugate * (D * (U-1)) = 0 := by rw [v, Matrix.mul_zero]
+  rw [← Matrix.mul_assoc, Matrix.adjugate_mul, Matrix.smul_mul, Matrix.one_mul] at w
+  apply sub_eq_zero.mp
+  ext i j
+  have a := congrArg (fun M : Matrix m m O => M i j) w
+  simp only [Matrix.smul_apply, smul_eq_mul, Matrix.zero_apply] at a
+  exact (mul_eq_zero.mp a).resolve_left nd

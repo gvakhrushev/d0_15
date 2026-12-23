@@ -1,0 +1,5 @@
+Polynomial identity in A,v,w: zero residual
+Hessian ranks: connection 24 internal block 32 common connection 24 remaining 42
+harmonic G_uu at u=0 = 0 other entries = 0
+defect G_uu at u=0 = 1/2 other entries = 0
+matter G_uu at u=0 = 123/400 other entries = 0

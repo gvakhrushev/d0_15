@@ -1,0 +1,13 @@
+PR 334 head bf7eaa88ff4b34a5cdc339c833c883bede462043
+Python 3.9.6
+NumPy 2.0.2
+SciPy 1.13.1
+SymPy 1.14.0
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+before 8da59a8afd037ae2452259e81a7b1a22e4dd9903bb795380dc980705b6928159 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md
+after c98ca0b39270137497081fbbaedbae61ae966c988fad6b9f446e6cf8c5386f04 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md
+before a34c79c40f8ce6b8ef7c964130b5911632efc59c9ca6daf2f39e386860f03b5c 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean
+after 388754de73f4d364d4f0ae9801709cdc1e07e7ede0c14de2d3aec099377bb02a 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean
+before bb97a273b0dcfa655f7f0e9872a8cc387905f88ac69ebee84c9df250fbd3dea8 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py
+after eeeeae73f78ef2c7cd7689bf20e2c6839d56f87e2f281d2e3fc0257e521e6d0a 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py
+local reference: gr-zone-contact-20261220/d0_15/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md section 7.7ya.35a, sha256 3573c8d1a70545ce783ef545c977ed449af5148bc908406777264c05753273c2

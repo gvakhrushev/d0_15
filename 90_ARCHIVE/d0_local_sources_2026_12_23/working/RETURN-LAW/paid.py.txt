@@ -1,0 +1,96 @@
+def paid_test():
+    """Independent tests on the real-return carrier: disturbance, full
+    covectors, and the effect of varying only the two new complements.
+    """
+    g = np.array([[a, -p], [p, a]])
+    # First question after a read of the formerly unused s, summed over
+    # both branches and including all failed deliveries (Вз10).
+    for plain in (True, False):
+        for z in (0, 1):
+            b = 1-z
+            mass = np.zeros(3)
+            # Each projection takes v to v[j] * |j>; G^T is the old frame.
+            for j in (0, 1):
+                for s in (0, 1):
+                    prob = (g[j, 0]*g[j, s])**2
+                    r1 = b ^ (0 if plain else s)
+                    s1 = b ^ s
+                    mass += prob*np.array([r1 != s1, r1 == s1 != b, r1 == s1 == b])
+            close(mass, [2*p**3 if plain else 0., 0. if plain else 2*p**3, 1-2*p**3],
+                  "both answers with the new s read before use")
+    point = np.zeros(2)
+    coef = thermal_coefficients(size=96)[0]
+    lengths = [62, 60, 56]
+    eps = 1.e-18
+
+    def heat(ops):
+        return sum(thermal_sum(t, coef, h) for t, h in zip(ops, lengths))
+
+    N, Xe, _ = short_record(*point, detail=True)
+    for plain in (True, False):
+        centers = relay_periods(N, Xe, 1, plain)
+        Z = heat(centers)
+        lit = np.array([8*h*math.cos(ALPHA*h)*coef[h]/(BETA*Z) for h in lengths])
+        baseline = lit[0]*(64*p**8)
+        for tangent in ((1., -1.), (1., 0.), (0., 1.)):
+            q = point+1j*eps*np.array(tangent)
+            moved, _, _ = short_record(*q, detail=True)
+            change = relay_periods(moved, Xe, 1, plain)
+            turns = []
+            for j, (E, C) in enumerate(zip(change, centers)):
+                # The same old program with a rotation at a single common
+                # seam, exactly zero on the live image.
+                K = product(C.T, E.imag/eps)
+                close(K.T, -K, "skew correction at the unchanged clock")
+                if j == 2:
+                    # Multiplying the 256-square Kronecker factors as
+                    # dense arrays can swamp the first cycle by roundoff.
+                    # Keep the exact idle tape and the two opposite
+                    # diagonal entries of G X G^T as a tensor factor.
+                    single = product(N.T, moved.imag/eps)
+                    close(K, np.kron(single, np.eye(8)), "second entrance lift")
+                    lift = relay_periods(product(N, single), Xe, 1, plain)[2]
+                    close(lift, product(C, K), "factored generator equals the dense insertion")
+                else:
+                    lift = product(C, K)
+                turns.append(C+1j*eps*lift if j else C)
+            scale = np.abs(lit[1 if plain else 2])
+            total = np.log(heat(change)).imag/(BETA*eps)
+            held = np.log(heat(turns)).imag/(BETA*eps)
+            close((total-held)/scale, baseline*sum(tangent)/scale,
+                  "all visible plus unobserved equations", 1.e-10)
+            if (not plain and sum(tangent) == 0) or (plain and sum(tangent) == 1):
+                need(abs(held/scale) > .1, "unmet independent equation in the frozen apparatus")
+            # Do not subtract a tiny live slope from the much bigger
+            # one in floating point. Evaluate its insertion separately.
+            direct = np.log(heat([change[0]]+centers[1:])).imag/(BETA*eps)
+            close(direct/baseline, sum(tangent), "real denominator in live sector")
+            # Choose the inverse monodromies at the last common stage.
+            flat = [centers[0]]+[product(C.T, C) for C in centers[1:]]
+            for C in flat[1:]:
+                close(C, np.eye(len(C)), "stationary completion")
+            s = 8*lengths[0]*math.cos(lengths[0]*ALPHA)*coef[lengths[0]]/(BETA*heat(flat))
+            direct = np.log(heat([change[0]]+flat[1:])).imag/(BETA*eps)
+            close(direct/s, (64*p**8)*sum(tangent), "stationary source on the whole clock")
+        # Full price, on the same timeline for either scheduled answer.
+        rate = np.trace(centers[-1])
+        if plain:
+            close(rate, 0., "uniform shortest trace")
+        else:
+            zero_trace = -16*a*p*(p**5+p**7+p**10)
+            close(rate, 4*a*p*4*zero_trace, "center of the strict price comparison")
+            need(rate < -1 and math.cos(56*ALPHA) > .9,
+                 "strictly lower spectral price in schedule 56")
+            # One or two last pairs of swaps after the second birth.
+            for u in (0, 1, 2):
+                tape = 2**(u+1)
+                ids = np.arange(tape)
+                R = np.eye(tape)[:, (2*ids) % tape+(ids >> u)]
+                count = 4**(3-u-1)*np.trace(np.kron(R, R))
+                close(count, 4**(3-u), "two archived tapes still in the shortest path")
+            arc = 2*math.pi-6*ALPHA
+            need(2*math.pi/3 < arc < math.acos(-.75) and math.cos(arc/2) > .25,
+                 "both strict signs for every initial phase")
+        print("real return, independent equations, frozen", plain,
+              "stationary live slope", (64*p**8)*s, "last trace", rate, flush=True)
+

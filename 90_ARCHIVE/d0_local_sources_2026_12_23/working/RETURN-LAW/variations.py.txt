@@ -1,0 +1,134 @@
+def paper_variations():
+    """The actual correction I11, first-lap coefficient and all-harmonic identity.
+    No internal direction is erased from the response of a fixed machine.
+    """
+    from scipy.linalg import block_diag
+    eps = 1.e-19
+    coef = thermal_coefficients(size=96)[0]
+    for bits in (1, 2):
+        L = 40+6*(bits-1)
+        point = np.array([.0, .0])
+        turn, first, N, V, B, blank, shift, J, u = paper_record(*point, bits, False, True)
+        old = np.eye(8)[0]
+        c = u[0]
+        w = (u-c*old)/np.sqrt(1-c*c)
+        duq = -2*old+2*c*w/np.sqrt(1-c*c)
+        g = np.array([[a, -p], [p, a]])
+        spin = np.kron(g, np.eye(8))
+        Dq = product(np.eye(8)-2*np.outer(old, old),
+                     -2*(np.outer(u, duq)+np.outer(duq, u)))
+        Nq = product(spin.T, block_diag(np.zeros((8, 8)), Dq), spin)
+        Vq = -product(V, np.kron(product(Nq, N.T), np.eye(4)-blank))
+        motion = np.kron(np.eye(16), blank)
+        def nstep(A, move):
+            return shift(product(A, np.kron(move, B)))
+        def on_trace(H, X, power):
+            P = H.astype(complex)+1j*eps*X
+            Y = P.copy()
+            for _ in range(1, power):
+                Y = product(Y, P)
+            return np.trace(Y).imag/eps
+        Q = nstep(V, Nq)+nstep(Vq, N)
+        close(Q, shift(product(V, np.kron(Nq, blank@B))), "exact blank-only derivative")
+        close(np.trace(Q), 16*anchor*(2*anchor-1), "universal gain in I14")
+        Zi = thermal_sum(turn, coef, L)
+        def logarithm(X):
+            return np.log(thermal_sum(turn+1j*eps*X, coef, L)).imag/(BETA*eps)
+        scale = 8*coef[L]*L*math.cos(L*ALPHA)/(BETA*Zi)
+        close(logarithm(Q)/scale, 16*anchor*(2*anchor-1), "full gain after internal equation")
+        for delta in (np.array([1., -1.]), np.array([1., 0.]), np.array([0., 1.])):
+            moved = paper_record(*(point+1j*eps*delta), bits, False, True)
+            dturn, dn, du = [moved[k].imag/eps for k in (0, 2, 8)]
+            dq = sum(delta)
+            dw = (du-duq*dq)/np.sqrt(1-c*c)
+            K = np.outer(dw, w)-np.outer(w, dw)
+            close(K@old, 0., "fixing the old name")
+            Ko = np.kron(np.eye(2), K)
+            close(dn, Nq*dq+product(Ko, N)-product(N, Ko), "whole working motion")
+            D = np.kron(Ko, np.eye(4))
+            Vk = product(D, V)-product(V, D)
+            for free in (Vk, Vq):
+                close(product(free, motion), 0., "unchanged complete physical input")
+                close(product(V.T, free)+product(free.T, V), 0., "orthogonal tangent")
+            correction = nstep(Vk+Vq*dq, N)
+            H = dturn+correction
+            for j in range(1, 5):
+                close(on_trace(turn, H, j), dq*on_trace(turn, Q, j),
+                      "I13 in each winding", 5.e-10)
+            close(logarithm(H)/scale, dq*logarithm(Q)/scale,
+                  "full normalised covector on the same clock")
+            if dq == 0:
+                need(abs(logarithm(correction)/scale) > .1, "fixed unequal writer is not critical")
+        print("I11-I15, paid pairs", bits, "first trace at fixed writer", first.tolist(),
+              "compensated slope", float(np.trace(Q)), flush=True)
+
+    # Status-preserving completions. Construct the compressed occupied
+    # matrix, do not presume an eigenspace dimension in the computation.
+    from itertools import product as tuples
+    center = 1-2*anchor
+    r = np.sqrt(1-4*p**3*(1-center**2))
+    for b, alpha in enumerate((p, p*p)):
+        offset = 8*(1-b)
+        T = N[offset:offset+8, offset:offset+8]
+        block = np.delete(B[1:], 3*b, axis=1)
+        vals = np.linalg.svd(np.kron(T, block), compute_uv=False)
+        want = sorted([1.]*12+[alpha]*6+[r]*4+[r*alpha]*2, reverse=True)
+        close(vals, want, "I16 singular values of the occupied part")
+    gap = min(abs(4*anchor+2*p**3/r*(k+p*i+p*p*j))
+              for k, i, j in tuples(range(-8, 9, 2), range(-2, 3, 2), range(-2, 3, 2)))
+    need(gap > .29, "signed trace cannot remove the gain")
+    print("I17, all allowed signs at the flat point, lower bound", gap, flush=True)
+
+
+def paper_edges():
+    """Build I18 on all 24 nonblank names of a five-bit example.
+    Check both signs on every edge, with all old prepared prefixes.
+    """
+    from itertools import product as bits_product
+    ids = np.arange(32)
+    edge_count = 0
+    for axis in (1, 2, 4, 8, 16):
+        for left in range(32):
+            if left & axis or not left & 3:
+                continue
+            rest = [i for i in (1, 2) if (i & left) and i != axis]
+            fixed = rest[0]
+            spare = next(i for i in (4, 8) if i != axis)
+            others = [i for i in (1, 2, 4, 8, 16) if i not in (fixed, axis)]
+            masks = [sum(w*b for w, b in zip(others, bits)) for bits in
+                     bits_product((0, 1), repeat=len(others))]
+            def pulse(sign):
+                U = np.eye(32)
+                prefix = []
+                color = np.array([bin(x).count("1") % 2 for x in ids])
+                start = color.copy()
+                for mask in masks:
+                    Y, Z = (axis, fixed), (spare, fixed)
+                    if (sign < 0) != bool(bin(mask & left).count("1") % 2):
+                        Y, Z = Z, Y
+                    frame = [(axis, i) for i in others if i & mask]
+                    for i, cbit in frame+[Z, (axis, -1), Z, Y, (axis, 0),
+                                         (axis, -1), (axis, 0), Y]+frame[::-1]:
+                        if cbit == -1:
+                            need((color[ids ^ i]+color == 1).all(), "golden target")
+                            U = a*U+p*np.where((ids & i)[:, None], 1., -1.)*U[ids ^ i]
+                            color = 1-color
+                        else:
+                            f = ids ^ i if cbit == 0 else np.where(ids & cbit, ids ^ i, ids)
+                            U, color = U[f], color[f]
+                        prefix.append(U[:, ::4])
+                need(np.array_equal(start, color), "closed integral edge word")
+                return U, np.stack(prefix)
+            U, old = pulse(1)
+            V, same = pulse(-1)
+            close(old, same, "all prepared prefixes identical", 1.e-14)
+            close(V, U.T, "both signs available")
+            want = np.eye(32)
+            slots = np.ix_([left, left ^ axis], [left, left ^ axis])
+            angle = 2*len(masks)*ALPHA
+            want[slots] = [[math.cos(angle), -math.sin(angle)],
+                           [math.sin(angle), math.cos(angle)]]
+            close(U, want, "only the requested edge rotates")
+            edge_count += 1
+    need(edge_count == 52, "all edges of 24 occupied names")
+    print("I18 masks, support verified numerically on", edge_count, "edges", flush=True)

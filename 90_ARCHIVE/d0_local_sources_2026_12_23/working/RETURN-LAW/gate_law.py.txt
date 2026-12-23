@@ -1,0 +1,106 @@
+def golden_gate_readback(operations,h,hit,controlled):
+    """One fresh inspection per run. Two local golden outcomes and a
+    final ordinary bit distribution suffice for every gate, regardless
+    of which unmarked histories were reachable at the entrance.
+    """
+    d=len(h)
+    eye=np.eye(d)
+    wires=[1<<j for j in range(d.bit_length()-1)]
+    need(2**len(wires)==d and len(wires)>=2,"binary paid wires")
+    idx=np.arange(d)
+    Z={bit:np.where(idx&bit,-1.,1.) for bit in wires}
+    g={bit:a*eye-p*Z[bit][:,None]*eye[idx^bit] for bit in wires}
+    signed=p**3
+    one=2*signed**2-1
+    masks=[]
+    # These arrays describe hypothetical independent interventions,
+    # applied to a fresh copy of the same actual prefix each time.
+    for i in wires:
+        for j in wires:
+            if i>=j:
+                continue
+            rot=product(g[i],g[j])
+            cuts=np.array([(idx&(i|j))==k for k in (0,i,j,i|j)])
+            masks.append((i,j,rot,cuts))
+    def observe(U,v):
+        ans={}
+        for i,j,change,cuts in masks:
+            x=product(change.T,v)
+            values=x*x if not np.iscomplexobj(x) else abs(x)**2
+            weights=np.sum(cuts*np.sum(values,axis=1),axis=1)
+            pos=int(np.argmax(weights))
+            need(weights[pos]>.249999999,"no small-probability hypothesis about the two marked bits")
+            raw=product(U,change,x*cuts[pos][:,None])
+            prob=np.sum(abs(raw)**2,axis=1)/weights[pos]
+            close(prob.sum(),1.,"the two-wire probe retains all outputs")
+            b=1-2*(pos%2)
+            c=1-2*(pos//2)
+            mi,mj,mij=[float(np.sum(prob*z0)) for z0 in (Z[i],Z[j],Z[i]*Z[j])]
+            ans[i,j]=b,c,mi,mij
+            ans[j,i]=c,b,mj,mij
+        return ans
+    def read(ans):
+        decoded=[]
+        margins=[]
+        for i in wires:
+            candidates=[]
+            for j in wires:
+                if j==i:
+                    continue
+                b,c,mi,mij=ans[i,j]
+                discrepancy=max(abs(mi-b*c*signed**2),abs(mij-b*signed))
+                if discrepancy<1.e-9:
+                    candidates.append(j)
+                else:
+                    margins.append(discrepancy)
+            if candidates:
+                need(len(candidates)==1,"one bit controls this target")
+                decoded.append((candidates[0],i))
+            else:
+                alt=[]
+                for t,expected in ((-1,one),(0,-signed),(None,signed)):
+                    mismatch=max(abs(obs[0]*obs[2]-expected) for (x0,y0),obs in ans.items() if x0==i)
+                    if mismatch<1.e-9:
+                        alt.append(t)
+                need(len(alt)==1,"uncontrolled, idle and golden target laws are distinct")
+                if alt[0] is not None:
+                    decoded.append((alt[0],i))
+        need(min(margins)>2*signed**3-1.e-11,"fixed gap for every incorrect control")
+        return decoded,min(margins)
+    def build(decoded):
+        out=eye.copy()
+        for c,b in decoded:
+            if c==-1:
+                out=product(g[b],out)
+            elif c==0:
+                out=out[idx^b]
+            else:
+                out=out[idx^np.where(idx&c,b,0)]
+        return out
+    norms=[]
+    old=h.copy()
+    full=eye.copy()
+    recovered=eye.copy()
+    for k0,gate0 in enumerate(operations):
+        dec,sep=read(observe(gate0,old))
+        need(len(dec)==1,"a single actual command at each tick")
+        new=build(dec)
+        close(new,gate0,"every signed column of the real old step")
+        full=product(gate0,full)
+        recovered=product(new,recovered)
+        old=product(gate0,old)
+        norms.append(sep)
+        if k0==hit:
+            need(dec==[(2 if controlled else 0,16)],"the disputed command is identified from the output pair")
+    close(full,recovered,"literal operator, signed rather than projective, from an arbitrary actual prefix")
+    # Test mixtures and entanglement with unmarked wires as well as
+    # unknown external work and independent simultaneous commands.
+    state=np.random.default_rng(9127).normal(size=(d,d+1))
+    state=state/np.linalg.norm(state)
+    for jobs in [[(2,1),(8,4)],[(4,2),(-1,8),(0,1)],[],[(-1,1),(-1,2)]]:
+        A=build(jobs)
+        dec,_=read(observe(A,state))
+        close(build(dec),A,"no control confusion in a layer on a mixed input")
+    print("golden checks one pair before one command",len(operations),
+          "true slot",hit+1,"controlled",controlled,"minimum false-control gap",min(norms),flush=True)
+

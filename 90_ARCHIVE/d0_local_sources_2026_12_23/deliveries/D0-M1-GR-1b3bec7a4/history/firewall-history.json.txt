@@ -1,0 +1,9 @@
+{
+  "decision": "proposed substitution",
+  "head": "1b3bec7a4b8fea37268a377e650ba70f3d96f6d9",
+  "inputs": [
+    "work"
+  ],
+  "remaining": [],
+  "scientific_promotion": false
+}

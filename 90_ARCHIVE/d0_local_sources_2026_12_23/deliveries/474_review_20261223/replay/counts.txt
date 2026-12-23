@@ -1,0 +1,3 @@
+n=64 identical_pairs=2368 failures=[0, 64]
+n=256 identical_pairs=37888 failures=[0, 1024]
+exact matches across the two scales = 40256

@@ -1,0 +1,219 @@
+def receipt_slots(gains):
+    """All four-position classical blocks before tag contraction. The
+    first two steps are the actual A and B. The third is the accumulated
+    prefix to the last L. The final step records the correction. This
+    is a short control, never used for the length of the issued word.
+    """
+    from fractions import Fraction as Q
+    b,h,k,s = 1,2,4,8
+    v=16
+    words = np.arange(v**4, dtype=np.int32)
+    held = tuple((words >> (4*r)) % v for r in range(4))
+    slots = (0,2,3)
+    masks = {}
+    for label in gains:
+        if label == "literal":
+            masks[label]=np.zeros(v,bool)
+        elif label == "own":
+            masks[label]=(np.arange(v)&b)==0
+        elif label == "mirror":
+            masks[label]=((np.arange(v)&s)==0)==((np.arange(v)&h)==0)
+        else:
+            masks[label]=((np.arange(v)&s)!=0)==(label=="opposite")
+
+    counts={}
+    for alpha in (0,1):
+        ids=np.arange(v)
+        A=ids^(alpha*s*((ids&h)!=0))
+        B=ids^(alpha*b*((ids&k)!=0))
+        need(np.array_equal(A[B],B[A]),"commuting elementary steps")
+        # A pass at both ends requires all local arm labels to agree.
+        # If the held list has different arms this is impossible, even
+        # when H or K differs. Such columns still contribute to the rank.
+        for j in slots:
+            options=[]
+            for flags in range(4):
+                ys=list(held)
+                if flags&1:
+                    ys[j]=ys[j]^h
+                if flags&2:
+                    ys[1]=ys[1]^k
+                options.append(ys)
+            for correction in (0,1):
+                closing=[]
+                for r,xs in enumerate(options):
+                    us=[xs[3]^(correction*b), A[xs[0]], B[xs[1]], A[B[xs[2]]]]
+                    for t,ys in enumerate(options):
+                        hot=np.flatnonzero(np.logical_and.reduce([a==c for a,c in zip(us,ys)]))
+                        if r!=t or correction:
+                            need(len(hot)==0, "no off-diagonal transmission in any service block")
+                        else:
+                            closing.append((r,hot))
+                if correction:
+                    continue
+                for name,g in gains.items():
+                    total=0
+                    for r,ix in closing:
+                        ok=np.ones(len(ix),bool)
+                        if r&1:
+                            ok &= ((held[j][ix]&s)==0) & (name!="literal")
+                        if r&2:
+                            ok &= masks[name][held[1][ix]]
+                        total+=int(ok.sum())
+                    need(total==v*g[alpha if j!=2 else 0],"full contact gain on the selected arm")
+                    counts[name,alpha,j]=total
+    # Include all inconsistent arm words, before any requirement of closure.
+    # For each arm pattern, a local extra gives a full half of all partners.
+    for jp,jm in tuples(slots,repeat=2):
+        rank=sum(prod(v+(v//2 if i==1 or i==(jp,jm)[r] else 0)
+                      for i,r in enumerate(arms)) for arms in tuples((0,1),repeat=4))
+        need(rank==(2*v)**4*(Q(9,4) if jp==jm else Q(75,32)),
+             "all address patterns at both placements")
+    print("Two readings, full ranks for repeated and distinct slots",
+          9*(2*v)**4//4,75*(2*v)**4//32,
+          "shared ruler 15", [counts["shared",1,j] for j in slots],flush=True)
+
+
+def active_excess():
+    """All four tag compressions including the two mixed blocks. One
+    occupied pair at each real place, both invalid names kept. Verify
+    the formula independently using coherent cuts on the full pair of
+    lists, and direct contraction of complex source and target spaces.
+    """
+    from fractions import Fraction as Q
+
+    def pairblocks(l, a, c, d):
+        # The four symbols stand for AA, AB, BA, BB. Only AB / BA rotate.
+        v=4**l
+        ids=np.arange(v)
+        shift=4*(ids%(v//4))+(ids//(v//4))
+        inv=np.argsort(np.concatenate([shift+v*j for j in ids]))
+        V=np.eye(4,dtype=np.int64)*d
+        V[1:3,1:3]=np.array([[a,-c],[c,a]])
+        V2=np.zeros_like(V)
+        V2[1:3,1:3]=np.array([[-c,-a],[a,-c]]) # 2 dV/dphi times d
+        E=np.zeros((v*v,v),dtype=np.int64)
+        Z=np.zeros_like(E)
+        E0=np.zeros_like(E)
+        for x in ids:
+            E0[(v+1)*x,x]=d*d
+            for i,j in tuples(range(4),repeat=2):
+                k=x%4
+                dst=x-k+i+v*(x-k+j)
+                E[dst,x]=V[i,k]*V[j,k]
+                Z[dst,x]=V2[i,k]*V[j,k]+V[i,k]*V2[j,k]
+        zero=Z*0
+        need(np.array_equal(E.T@E,np.eye(v,dtype=np.int64)*d**4),
+             "all old active pairs, including AA and BB")
+        need(not np.any(E.T@Z+Z.T@E),"moving projection has constant rank")
+        # A real interrupted pass on an old classical name.
+        x,y=(1+v),2*(1+v)
+        need(Q(int(E[x]@E[y]),d**4)==2*Q(a*c,d*d)**2,
+             "retention obstruction at a nontrivial negative read")
+        blocks={}
+        for src,dst in tuples((0,1),repeat=2):
+            U,W=(E0,E)[src],(E0,E)[dst]
+            dU,dW=(zero,Z)[src],(zero,Z)[dst]
+            T=W.T@U[inv]
+            T2=dW.T@U[inv]+W.T@dU[inv]
+            predicted=np.zeros_like(T)
+            tangent=np.zeros_like(T)
+            for b in range(4):
+                centre=b*((v-1)//3)
+                if not (src or dst) or b in (0,3):
+                    predicted[centre,centre]=d**4
+                    continue
+                for slot in (1,2):
+                    k=centre-b+slot
+                    row,col=(k if dst else centre),(k if src else centre)
+                    predicted[row,col]=V[b,slot]**2*d*d
+                    tangent[row,col]=2*V[b,slot]*V2[b,slot]*d*d
+            need(np.array_equal(T,predicted) and np.array_equal(T2,tangent),
+                 "each column of each mixed tag block and its tangent")
+            blocks[dst,src]=(T/d**4,T2/(2*d**4))
+        return blocks
+
+    # A literal clock on two lists. Transport fixes 0 and exchanges
+    # the other two old first names. Each chosen M is a complex subspace
+    # of the six noncoincident basis vectors. It may change at each end.
+    rng=np.random.default_rng(31037)
+    move=np.eye(9,dtype=complex)[[3*j+b for j in (0,2,1) for b in range(3)]]
+    D=np.eye(9,dtype=complex)[:,[0,4,8]]
+    off=np.eye(9,dtype=complex)[:,[1,2,3,5,6,7]]
+    kappa=z/(1-z)
+    def extras(k):
+        A=rng.normal(size=(6,k))+1j*rng.normal(size=(6,k))
+        return product(off,np.linalg.qr(A)[0])
+
+    def paid(X,B):
+        # Remove only zero rows/columns, preserving their rank charge separately.
+        cols=np.any(X!=0,axis=0)|np.any(B!=0,axis=0)
+        rows=np.any(X!=0,axis=1)|np.any(B!=0,axis=1)
+        X,B=X[rows][:,cols],B[rows][:,cols]
+        if min(X.shape)==0:
+            return 0.,0.,0.
+        gram=product(X.conj().T,X)
+        y=np.linalg.eigvalsh(gram)
+        need(min(y)>-4.e-13 and max(y)<1+4.e-13, "full unitarity interval")
+        value=np.log1p(kappa*y).sum()/kappa
+        M=gram*kappa+np.eye(len(gram))
+        slope=2*np.trace(np.linalg.solve(M,product(X.conj().T,B))).real
+        return value, slope, gram.trace().real
+
+    tested=0
+    mixed=np.linalg.qr(rng.normal(size=(9,9))+1j*rng.normal(size=(9,9)))[0]
+    for l,a,c,d in ((2,4,3,5),(3,4,3,5),(3,3,4,5),(3,1,0,1)):
+        blocks=pairblocks(l,a,c,d)
+        r=(a*a-c*c)/d**2
+        t=r*r
+        velocity=-4*r*a*c/d**2
+        cases=((0,0),(1,0),(0,2),(1,2),(3,4),(6,6))
+        for carrier,(i,j) in tuples((move,mixed),cases):
+            left,right=(D,extras(j)),(D,extras(i))
+            U={(y,x):product(left[y].conj().T,carrier,right[x])
+               for y,x in tuples((0,1),repeat=2)}
+            E=U[0,0]
+            if carrier is move:
+                close(E,np.diag([1,0,0]),"all compulsory returns")
+            # Every transmitted and failed column contributes. The ranks
+            # at the two ends are (3+i)*4^l and (3+j)*4^l.
+            def assemble(kind):
+                return np.block([[np.kron(U[y,x],blocks[y,x][kind])
+                                  for x in (0,1)] for y in (0,1)])
+            full,der,trace=paid(assemble(0),assemble(1))
+            X,Y,Z=U[0,1],U[1,0],U[1,1]
+            T=np.block([[E,X],[Y,Z]])
+            mass=sum(np.vdot(W,W).real for W in (X,Y,Z))
+            def copy(up,down):
+                return np.block([[E,up*X,down*X],
+                                 [up*Y,up*Z,0*Z],[down*Y,0*Z,down*Z]])
+            core,_,_=paid(T,0*T)
+            mark=copy((1+r)/2,(1-r)/2)
+            even,_,_=paid(mark,0*mark)
+            control,_,tr0=paid(E,0*E)
+            close(trace,4*tr0+(3+t)*mass,"unconditional excess trace")
+            close(full,2*core+2*even,"unsubtracted determinant terms")
+            coeff=1/(1+kappa)-2*kappa
+            need(coeff*(3+t)*mass-2.e-12 <= full-4*control <= (3+t)*mass+2.e-12,
+                 "quadratic log saving with a non-isometric baseline")
+            if velocity:
+                rate=der/velocity
+                need(coeff*mass-2.e-12 <= rate <= mass+2.e-12,
+                     "slope bounds for noncommuting cuts")
+                need((rate>1.e-10)==(i+j!=0),"actual excess instead of a count of angles")
+            else:
+                close(der,0.,"a sharp read can be stationary at positive excess")
+            tested+=1
+    # The first derivative of the excess vanishes at W=0 even when
+    # the old response has nontrivial singular values and moves.
+    beta0=np.array([[.5,0.],[0.,0.]])
+    v0=np.array([[.13,0.],[0.,0.]])
+    vx=np.array([[.13,.3],[-.7,.5]])
+    base,s0,_=paid(beta0,v0)
+    same,s1,_=paid(beta0,vx)
+    close(base,same,"unchanged response at the point")
+    close(s0,s1,"every first variation, including mixed directions")
+    need(abs(s1)>.1,"the retained equation has not disappeared")
+    print("Excess and full determinant, complex cuts, mixed blocks and endpoint",
+          tested,flush=True)
+

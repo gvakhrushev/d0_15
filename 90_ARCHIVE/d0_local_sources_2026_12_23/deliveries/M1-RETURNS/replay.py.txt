@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent / "2026-12-18"))
+from check_gr_execution import port_returns, recorded_variations
+port_returns()
+recorded_variations()

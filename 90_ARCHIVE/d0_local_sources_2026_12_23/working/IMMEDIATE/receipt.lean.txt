@@ -1,0 +1,75 @@
+
+namespace ActualUse
+
+open OccupiedClock
+
+/-- The witness receives the truthful verdict on the unmodified names,
+including when the negative reply also has an immediate outlet. -/
+def route {Y : Type} [DecidableEq Y] (on : Y → Bool) (x y : X Y) : Bool :=
+  decide (x = y) || (on x.1 && decide (x.1 = y.1))
+
+def twoColumns {Y : Type} [DecidableEq Y] (on : Y → Bool) : CatalogueSystem where
+  Candidate := Bool
+  Catalogue := Bool
+  Output := X Y → X Y → Bool × Bool
+  eval i c x y := (verificationLineOutcome (protocol Y) i c x y,route on x y)
+
+theorem independent_use {Y : Type} [DecidableEq Y] (on : Y → Bool) (i : Bool) :
+    M1ClassAdmissible (twoColumns on) i := by
+  intro _ _
+  rfl
+
+theorem unaltered {Y : Type} [DecidableEq Y] (on : Y → Bool) (i c : Bool) (x y : X Y) :
+    (twoColumns on).eval i c x y = (decide (x ≠ y),route on x y) := by
+  cases i <;> rfl
+
+def restore {Y : Type} (x : X Y) (r : Bool) : X Y :=
+  (x.1, if r then !x.2 else x.2)
+
+theorem decodable {Y : Type} [DecidableEq Y] (on : Y → Bool) (i c : Bool) (x y : X Y)
+    (use : ((twoColumns on).eval i c x y).2 = true) :
+    restore x ((twoColumns on).eval i c x y).1 = y := by
+  rw [unaltered] at use ⊢
+  have same : x.1 = y.1 := by
+    simp only [route,Bool.or_eq_true,decide_eq_true_eq,Bool.and_eq_true] at use
+    exact use.elim (fun e => congrArg Prod.fst e) And.right
+  obtain ⟨a,b⟩ := x
+  obtain ⟨u,v⟩ := y
+  change a = u at same
+  subst u
+  cases b <;> cases v <;> simp [restore]
+
+/-- A holder given even the true comparison and its whole prior name
+does not in general know whether that result is usable immediately. -/
+theorem no_early_inference :
+    KillingTest (protocol Bool) ∧
+    (∀ i, M1ClassAdmissible (twoColumns Bool.not) i) ∧
+    ¬ ∃ f : X Bool → Bool → Bool, ∀ x y,
+      f x ((twoColumns Bool.not).eval true false x y).1 =
+        ((twoColumns Bool.not).eval true false x y).2 := by
+  refine ⟨contract_toKillingTest exactProtocol,independent_use _,?_⟩
+  rintro ⟨f,h⟩
+  have a : f (false,false) true = true :=
+    h (false,false) (false,true)
+  have b : f (false,false) true = false :=
+    h (false,false) (true,false)
+  exact Bool.noConfusion (a.symm.trans b)
+
+/-- The local use law agrees with the pair count in the consumed
+occupied-clock argument. The meaning of the reported bit is different. -/
+theorem counted {Y : Type} [DecidableEq Y] (on : Y → Bool) (x y : X Y) :
+    route on x y = true ↔ key on x = key on y := by
+  obtain ⟨a,b⟩ := x
+  obtain ⟨u,v⟩ := y
+  by_cases e : a = u
+  · subst u
+    cases t : on a <;> simp [route,key,t]
+  · simp [route,key,e]
+
+end ActualUse
+
+#print axioms ActualUse.independent_use
+#print axioms ActualUse.unaltered
+#print axioms ActualUse.decodable
+#print axioms ActualUse.no_early_inference
+#print axioms ActualUse.counted

@@ -1,0 +1,1037 @@
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/- The calibrated medium and the recorded comparison belong to the same
+clock. The complete field transport and error bounds are analytical. -/
+
+namespace D0GRExecution
+
+open Matrix
+open scoped MatrixOrder
+open scoped goldenRatio
+
+/-- The comparison lives over the two embeddings of the golden field. -/
+def paired (x y : ℝ) : Prop :=
+  ∃ a b : ℚ, x = a + (b : ℝ)*ψ ∧ y = a + (b : ℝ)*φ
+
+theorem pair_rat (a : ℚ) : paired a a := by
+  exact ⟨a, 0, by simp, by simp⟩
+
+theorem pair_add {x y a b : ℝ} (p : paired x y) (q : paired a b) :
+    paired (x+a) (y+b) := by
+  obtain ⟨c, d, rfl, rfl⟩ := p
+  obtain ⟨r, s, rfl, rfl⟩ := q
+  refine ⟨c+r, d+s, ?_, ?_⟩ <;> push_cast <;> ring
+
+theorem pair_mul {x y a b : ℝ} (p : paired x y) (q : paired a b) :
+    paired (x*a) (y*b) := by
+  obtain ⟨c, d, rfl, rfl⟩ := p
+  obtain ⟨r, s, rfl, rfl⟩ := q
+  have mul (u : ℝ) (hu : u^2 = u+1) :
+      (c + (d : ℝ)*u)*(r + (s : ℝ)*u) =
+      ((c*r+d*s : ℚ) : ℝ)+((c*s+d*r+d*s : ℚ) : ℝ)*u := by
+    push_cast
+    calc
+      _ = c*r + (c*(s : ℝ)+d*(r : ℝ))*u + d*(s : ℝ)*u^2 := by ring
+      _ = _ := by rw [hu]; ring
+  exact ⟨_, _, mul ψ Real.goldenConj_sq, mul φ Real.goldenRatio_sq⟩
+
+theorem pair_one {y : ℝ} (p : paired 1 y) : y = 1 := by
+  obtain ⟨a, b, hx, rfl⟩ := p
+  by_cases h : b = 0
+  · simp [h] at hx ⊢
+    exact hx.symm
+  have b0 : (b : ℝ) ≠ 0 := by exact_mod_cast h
+  exfalso
+  apply Real.goldenConj_irrational
+  refine ⟨(1-a)/b, ?_⟩
+  push_cast
+  apply (div_eq_iff b0).mpr
+  linarith
+variable {m r : Type*} [Fintype m] [Fintype r] [DecidableEq r]
+
+/-- No assumption that all addresses are directly preparable.
+Both X and L can be obtained from actual history words. -/
+theorem issued_rank_recovery (Q : Matrix m m ℝ)
+    (X : Matrix m r ℝ) (L : Matrix r m ℝ) (J : Matrix r r ℝ)
+    (cap : Q.rank ≤ Fintype.card r)
+    (sample : J * (L * (Q * X)) = 1) :
+    Q * X * (J * (L * Q)) = Q := by
+  have lower : Fintype.card r ≤ (Q * X).rank := by
+    have z := (Matrix.rank_mul_le_right J (L*(Q*X))).trans
+      (Matrix.rank_mul_le_right L (Q*X))
+    rwa [sample, Matrix.rank_one] at z
+  have sub : LinearMap.range (Q*X).mulVecLin ≤ LinearMap.range Q.mulVecLin := by
+    rw [Matrix.mulVecLin_mul]
+    exact LinearMap.range_comp_le_range _ _
+  have eq := Submodule.eq_of_le_of_finrank_le sub (cap.trans lower)
+  apply Matrix.mulVec_injective
+  funext w
+  have mem : Q.mulVecLin w ∈ LinearMap.range (Q*X).mulVecLin := by
+    rw [eq]
+    exact ⟨w,rfl⟩
+  obtain ⟨y,hy⟩ := mem
+  change (Q * X) *ᵥ y = Q *ᵥ w at hy
+  rw [← Matrix.mulVec_mulVec w (Q*X),← Matrix.mulVec_mulVec w J,
+      ← Matrix.mulVec_mulVec w L,← hy,Matrix.mulVec_mulVec y L,Matrix.mulVec_mulVec y J,sample,one_mulVec]
+
+section GoldenSum
+/- A column of a finite word in G, X and CX. Coefficients are stored
+in the integral basis 1, a, a^2, a^3 with a^4 = 1 - a^2. -/
+abbrev GoldCell := ℤ × ℤ × ℤ × ℤ
+
+def timesRoot : GoldCell →+ GoldCell where
+  toFun v := (v.2.2.2, v.1, v.2.1 - v.2.2.2, v.2.2.1)
+  map_zero' := by simp
+  map_add' := by
+    intro a b
+    simp
+    abel
+
+def timesSquare := timesRoot.comp timesRoot
+
+def goldMass (a : ℝ) (v : GoldCell) : ℝ :=
+  v.1 + a * v.2.1 + a^2 * v.2.2.1 + a^3 * v.2.2.2
+
+theorem root_letter (a : ℝ) (ha : a^4 + a^2 = 1) (w : GoldCell) :
+    goldMass a (timesRoot w) = a * goldMass a w := by
+  simp [timesRoot, goldMass]
+  linear_combination -(w.2.2.2 : ℝ) * ha
+
+theorem square_letter (a : ℝ) (ha : a^4 + a^2 = 1) (w : GoldCell) :
+    goldMass a (timesSquare w) = a^2 * goldMass a w := by
+  change goldMass a (timesRoot (timesRoot w)) = _
+  rw [root_letter a ha, root_letter a ha]
+  ring
+
+def totalResidue (odd : Bool) (v : GoldCell) : Prop :=
+  if odd then
+    v.1 % 2 = 0 ∧ v.2.1 % 2 = 1 ∧ v.2.2.1 % 2 = 1 ∧
+      v.2.2.2 % 2 = 0 ∧ (v.1 + v.2.1) % 4 = 1
+  else
+    v.1 % 2 = 1 ∧ v.2.1 % 2 = 0 ∧ v.2.2.1 % 2 = 0 ∧
+      v.2.2.2 % 2 = 0 ∧ (v.1 + v.2.2.1) % 4 = 1
+
+def partResidue (odd : Bool) (v : GoldCell) : Prop :=
+  if odd then v.1 % 2 = 0 else (v.2.2.1 + v.2.2.2) % 2 = 0
+
+theorem sum_gold_step (odd : Bool) (T K : GoldCell)
+    (h : totalResidue odd T) (k : partResidue odd K) :
+    totalResidue (!odd) (timesRoot T + timesSquare (T - (K+K))) := by
+  cases odd <;> simp [totalResidue,partResidue,timesSquare,timesRoot] at * <;> omega
+
+theorem part_gold_step (odd : Bool) (T A B E : GoldCell)
+    (h : totalResidue odd T) (k : partResidue odd A)
+    (flip : B = A ∨ B + A = T) :
+    partResidue (!odd) (timesRoot A + timesSquare (B - (E+E))) := by
+  cases odd <;> simp [totalResidue,partResidue,timesSquare,timesRoot, Prod.ext_iff] at * <;> omega
+
+variable {I : Type*} [Fintype I]
+
+def maskMass (f : I → GoldCell) (b : I → Bool) : GoldCell :=
+  ∑ i, if b i then f i else 0
+
+def goldTurn (v : I → GoldCell) (e : I ≃ I) (z : I → Bool) (y : I) : GoldCell :=
+  timesRoot (v y) + timesSquare (if z (e.symm y) then -v (e.symm y) else v (e.symm y))
+
+theorem gold_total_turn (v : I → GoldCell) (e : I ≃ I) (z : I → Bool) :
+    (∑ i, goldTurn v e z i) =
+      timesRoot (∑ i, v i) + timesSquare ((∑ i, v i) - (maskMass v z + maskMass v z)) := by
+  unfold goldTurn maskMass
+  rw [Finset.sum_add_distrib,← map_sum,← map_sum,← Finset.sum_add_distrib,← Finset.sum_sub_distrib]
+  congr 2
+  rw [← e.sum_comp]
+  apply Finset.sum_congr rfl
+  intro i _
+  cases h : z i <;> simp [h]
+
+theorem gold_part_turn (v : I → GoldCell) (e : I ≃ I) (z b : I → Bool) :
+    maskMass (goldTurn v e z) b = timesRoot (maskMass v b) +
+      timesSquare (maskMass v (b ∘ e) -
+        (maskMass v (fun i => b (e i) && z i) + maskMass v (fun i => b (e i) && z i))) := by
+  unfold maskMass goldTurn
+  have split (y : I) : (if b y then (timesRoot (v y) + timesSquare
+        (if z (e.symm y) then -v (e.symm y) else v (e.symm y))) else 0) =
+      timesRoot (if b y then v y else 0) +
+      timesSquare (if b y then (if z (e.symm y) then -v (e.symm y) else v (e.symm y)) else 0) := by
+    cases b y <;> simp
+  simp only [split]
+  rw [Finset.sum_add_distrib,← map_sum,← map_sum,← Finset.sum_add_distrib,← Finset.sum_sub_distrib]
+  congr 2
+  rw [← e.sum_comp]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [Function.comp_apply, Equiv.symm_apply_apply]
+  rcases Bool.eq_false_or_eq_true (b (e i)) with hb|hb <;>
+    rcases Bool.eq_false_or_eq_true (z i) with hz|hz <;> simp [hb,hz]
+
+
+
+variable [DecidableEq I]
+
+/-- The family of masks need only contain each tested bit and be
+stable under the affine permutation gates. For a G its direction
+flips each affine mask everywhere or nowhere. -/
+inductive GoldWord (A : Set (I → Bool)) : Bool → (I → GoldCell) → Prop where
+  | start (x : I) : GoldWord A false (fun i => if i = x then (1,0,0,0) else 0)
+  | affine {odd f} (e : I ≃ I) (perm : ∀ b ∈ A, b ∘ e ∈ A)
+      (prev : GoldWord A odd f) : GoldWord A odd (f ∘ e.symm)
+  | gold {odd f} (e : I ≃ I) (z : I → Bool) (hz : z ∈ A)
+      (dir : ∀ b ∈ A, b ∘ e = b ∨ b ∘ e = (fun i => !(b i)))
+      (prev : GoldWord A odd f) : GoldWord A (!odd) (goldTurn f e z)
+
+theorem golden_word_sum {A : Set (I → Bool)} {odd : Bool} {f : I → GoldCell}
+    (exec : GoldWord A odd f) :
+    totalResidue odd (∑ i, f i) ∧ ∀ b ∈ A, partResidue odd (maskMass f b) := by
+  induction exec with
+  | start x =>
+    constructor
+    · simp [totalResidue]
+    · intro b _
+      have t : maskMass (fun i => if i = x then (1,0,0,0) else 0) b =
+          (if b x then (1,0,0,0) else 0) := by
+        unfold maskMass
+        rw [Finset.sum_eq_single x]
+        · simp
+        · intro i _ ne
+          simp [ne]
+        · simp
+      rw [t]
+      cases b x <;> simp [partResidue]
+  | @affine odd f e perm _ ih =>
+    constructor
+    · rw [← e.sum_comp]
+      simpa only [Function.comp_apply,Equiv.symm_apply_apply] using ih.1
+    · intro b hb
+      have t : maskMass (f ∘ e.symm) b = maskMass f (b ∘ e) := by
+        unfold maskMass
+        rw [← e.sum_comp]
+        apply Finset.sum_congr rfl
+        intro i _
+        rcases Bool.eq_false_or_eq_true (b (e i)) with hb|hb <;> simp [hb]
+      rw [t]
+      exact ih.2 _ (perm b hb)
+  | @gold odd f e z hz dir _ ih =>
+    constructor
+    · rw [gold_total_turn]
+      exact sum_gold_step odd _ _ ih.1 (ih.2 z hz)
+    · intro b hb
+      rw [gold_part_turn]
+      refine part_gold_step odd _ _ _ _ ih.1 (ih.2 b hb) ?_
+      rcases dir b hb with h | h
+      · exact Or.inl (congrArg (maskMass f) h)
+      · right
+        rw [h]
+        unfold maskMass
+        rw [← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro i _
+        rcases Bool.eq_false_or_eq_true (b i) with hb|hb <;> simp [hb]
+
+/-- Signs can be read from the total of ONE column. The two programs
+need neither the same length nor the same gate counts. -/
+theorem golden_no_opposite {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g) :
+    (∑ i, f i) ≠ -(∑ i, g i) := by
+  have h := (golden_word_sum exec).1
+  have k := (golden_word_sum other).1
+  intro e
+  rw [e] at h
+  cases p <;> cases q <;> simp [totalResidue] at h k <;> omega
+
+theorem golden_no_negative {A : Set (I → Bool)} {p : Bool} {f : I → GoldCell}
+    (exec : GoldWord A p f) :
+    (∑ i, f i) ≠ (-1,0,0,0) := by
+  have h := (golden_word_sum exec).1
+  intro e
+  rw [e] at h
+  cases p <;> simp [totalResidue] at h
+
+end GoldenSum
+
+section GoldenReal
+open scoped goldenRatio
+
+theorem conjugate_pair_zero (v w : ℤ) (h : (v:ℝ) - φ * w = 0) : v = 0 ∧ w = 0 := by
+  by_cases hw : w = 0
+  · simp [hw] at h
+    exact ⟨h,hw⟩
+  exfalso
+  have hw' : (w:ℝ) ≠ 0 := by exact_mod_cast hw
+  apply Real.goldenRatio_irrational
+  refine ⟨(v:ℚ)/w, ?_⟩
+  push_cast
+  apply (div_eq_iff hw').mpr
+  linarith
+
+/-- Injectivity of the coefficient coordinates at the real physical
+root. Conjugate the squared relation through the existing paired field. -/
+theorem cell_coordinates (a : ℝ) (ha : a^2 = -ψ) (t : GoldCell)
+    (h : goldMass a t = 0) : t = 0 := by
+  rcases t with ⟨u,v,w,x⟩
+  have linear (i j : ℤ) : paired ((i:ℝ)-ψ*j) ((i:ℝ)-φ*j) := by
+    refine ⟨i,-(j:ℚ), ?_, ?_⟩ <;> push_cast <;> ring
+  have s : paired ψ φ := ⟨0,1, by simp, by simp⟩
+  have hu := linear u w
+  have hv := linear v x
+  have mass := pair_add (pair_rat 1)
+    (pair_add (pair_mul hu hu) (pair_mul s (pair_mul hv hv)))
+  have factor : (u:ℝ)-ψ*w+a*((v:ℝ)-ψ*x) = 0 := by
+    simp only [goldMass] at h
+    rw [show ψ = -a^2 by linarith]
+    linarith
+  have vanish : ((u:ℝ)-ψ*w)*((u:ℝ)-ψ*w) + ψ*(((v:ℝ)-ψ*x)*((v:ℝ)-ψ*x)) = 0 := by
+    rw [show ψ = -a^2 by linarith]
+    rw [show ψ = -a^2 by linarith] at factor
+    linear_combination ((u:ℝ) - -a^2*w - a*((v:ℝ) - -a^2*x)) * factor
+  rw [vanish,add_zero,Rat.cast_one] at mass
+  have z := pair_one mass
+  have pos := Real.goldenRatio_pos
+  have t : 0 ≤ φ * (((v:ℝ)-φ*x)*((v:ℝ)-φ*x)) := mul_nonneg pos.le (mul_self_nonneg _)
+  have l : (u:ℝ)-φ*w=0 := by nlinarith [sq_nonneg ((u:ℝ)-φ*w)]
+  rw [l,zero_mul] at z
+  have j : (v:ℝ)-φ*x=0 := by
+    have c : φ * (((v:ℝ)-φ*x)*((v:ℝ)-φ*x))=0 := by linarith
+    exact mul_self_eq_zero.mp ((mul_eq_zero.mp c).resolve_left pos.ne')
+  obtain ⟨rfl,rfl⟩ := conjugate_pair_zero _ _ l
+  obtain ⟨rfl,rfl⟩ := conjugate_pair_zero _ _ j
+  rfl
+
+def evalCell (a : ℝ) : GoldCell →+ ℝ where
+  toFun := goldMass a
+  map_zero' := by simp [goldMass]
+  map_add' := by
+    intro u v
+    simp [goldMass]
+    ring
+
+variable {I : Type*} [Fintype I] [DecidableEq I]
+
+theorem golden_absolute_column (a : ℝ) (ha : a^2 = -ψ)
+    {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g) :
+    (∑ i, goldMass a (f i)) ≠ -(∑ i, goldMass a (g i)) := by
+  change (∑ i, evalCell a (f i)) ≠ -(∑ i, evalCell a (g i))
+  rw [← map_sum,← map_sum]
+  intro h
+  apply golden_no_opposite exec other
+  apply eq_neg_iff_add_eq_zero.mpr
+  apply cell_coordinates a ha
+  change evalCell a _ = _
+  rw [map_add,h,neg_add_cancel]
+
+theorem golden_signed_row (a : ℝ) (ha : a^2 = -ψ)
+    {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g)
+    (read : goldMass a ∘ f = goldMass a ∘ g ∨ goldMass a ∘ f = -(goldMass a ∘ g)) :
+    goldMass a ∘ f = goldMass a ∘ g := by
+  refine read.resolve_right ?_
+  intro neg
+  apply golden_absolute_column a ha exec other
+  simp_rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact congrFun neg i
+
+end GoldenReal
+
+section OccupiedRecord
+open scoped goldenRatio
+
+variable {m r : Type*} [Fintype m] [Fintype r] [DecidableEq m] [DecidableEq r]
+
+omit [DecidableEq r] in
+/-- The successful branch is fixed as an operator, before normalizing.
+The second equality also applies to any later interrogation inside it. -/
+theorem occupied_joint_range (U : Matrix m m ℝ) (J Y : Matrix m r ℝ)
+    (orth : Uᵀ * U = 1) (fresh : U * J = Y) (A : Matrix r r ℝ) :
+    Y * Yᵀ * U = Y * Jᵀ ∧
+      Uᵀ * (Y * A * Yᵀ) * U = J * A * Jᵀ := by
+  have left : Uᵀ * Y = J := by
+    rw [← fresh, ← Matrix.mul_assoc, orth, Matrix.one_mul]
+  have right : Yᵀ * U = Jᵀ := by
+    simpa only [Matrix.transpose_mul, Matrix.transpose_transpose] using congrArg transpose left
+  constructor
+  · rw [Matrix.mul_assoc, right]
+  · rw [← Matrix.mul_assoc Uᵀ, ← Matrix.mul_assoc Uᵀ, left,
+        Matrix.mul_assoc (J * A), right]
+
+/-- A physical same-name projection cannot be both the transported
+proper blank projection and certain on every input. -/
+theorem occupied_not_fresh (U : Matrix m m ℝ) (J Y : Matrix m r ℝ)
+    (orth : Uᵀ * U = 1) (fresh : U * J = Y) (proper : J * Jᵀ ≠ 1) :
+    Uᵀ * (Y * Yᵀ) * U ≠ 1 := by
+  have h := (occupied_joint_range U J Y orth fresh 1).2
+  rw [Matrix.mul_one, Matrix.mul_one] at h
+  rwa [h]
+
+/-- The rank argument for ONE line, without probabilities on any
+occupied input. J contains both old letters of the other line. -/
+theorem occupied_private_line (U Q : Matrix m m ℝ) (J : Matrix m r ℝ)
+    (orth : Uᵀ * U = 1) (symm : Qᵀ = Q) (iso : Jᵀ * J = 1)
+    (width : Q.rank ≤ Fintype.card r) (correct : Q * (U * J) = U * J) :
+    Uᵀ * Q * U = J * Jᵀ := by
+  let E := Uᵀ * Q * U
+  have rankE : E.rank ≤ Fintype.card r :=
+    (rank_mul_le_left _ _).trans ((rank_mul_le_right _ _).trans width)
+  have onJ : E * J = J := by
+    dsimp [E]
+    rw [Matrix.mul_assoc, Matrix.mul_assoc, correct, ← Matrix.mul_assoc, orth, Matrix.one_mul]
+  have right : Jᵀ * E = Jᵀ := by
+    have symmE : Eᵀ = E := by
+      simp only [E, Matrix.transpose_mul, Matrix.transpose_transpose, symm, Matrix.mul_assoc]
+    simpa only [Matrix.transpose_mul, symmE] using congrArg transpose onJ
+  have sample : (1 : Matrix r r ℝ) * (Jᵀ * (E * J)) = 1 := by
+    rw [onJ, iso, Matrix.one_mul]
+  have h := issued_rank_recovery E J Jᵀ 1 rankE sample
+  rw [onJ, right, Matrix.one_mul] at h
+  exact h.symm
+
+def chooseSide {A : Type*} [One A] [Sub A] (b : Bool) (P : A) :=
+  if b then 1-P else P
+
+/-- All four effects on an arbitrary entangled input. -/
+theorem occupied_two_errors (U Q S P R : Matrix m m ℝ)
+    (l : Uᵀ * U = 1) (rgt : U * Uᵀ = 1)
+    (one : Uᵀ * Q * U = P) (other : Uᵀ * S * U = R) (i k : Bool) :
+    Uᵀ * (chooseSide i Q * chooseSide k S) * U =
+          chooseSide i P * chooseSide k R := by
+  have e (X Y : Matrix m m ℝ) (h : Uᵀ * X * U = Y) (j : Bool) :
+      Uᵀ * chooseSide j X * U = chooseSide j Y := by
+    cases j <;> simp [chooseSide, Matrix.mul_sub, Matrix.sub_mul, l, h]
+  rw [← e Q P one i, ← e S R other k, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+      Matrix.mul_assoc (Uᵀ * chooseSide i Q) U Uᵀ, rgt, Matrix.mul_one]
+
+/-- Realizing the conjugated translation as a literal word removes
+the putative negative sign of its one remaining column. -/
+theorem occupied_column_sign (a : ℝ) (ha : a^2 = -ψ)
+    {A : Set (m → Bool)} {odd : Bool} {f : m → GoldCell}
+    (exec : GoldWord A odd f) (x : m)
+    (signed : goldMass a ∘ f = (fun i => if i = x then (1:ℝ) else 0) ∨
+      goldMass a ∘ f = -(fun i => if i = x then (1:ℝ) else 0)) :
+    goldMass a ∘ f = (fun i => if i = x then (1:ℝ) else 0) := by
+  let g : m → GoldCell := fun i => if i = x then (1,0,0,0) else 0
+  have base : GoldWord A false g := GoldWord.start x
+  have read : goldMass a ∘ g = (fun i => if i = x then (1:ℝ) else 0) := by
+    funext i
+    by_cases hx : i = x <;> simp [Function.comp, g, hx, goldMass]
+  rw [← read] at signed ⊢
+  exact golden_signed_row a ha exec base signed
+
+/-- Exchange of two records is unobservable through any number of
+commuting branch readings. This is an identity of operators. -/
+theorem occupied_exchange_path {A : Type*} [Monoid A] (S : A)
+    (X Y : ℕ → A) (init : X 0 = Y 0) (step : ℕ → A)
+    (right : ∀ n, X (n+1) = step n * X n)
+    (left : ∀ n, Y (n+1) = (S * step n) * Y n)
+    (comm : ∀ n, Commute S (step n)) (n : ℕ) :
+    Y n = S^n * X n := by
+  induction n with
+  | zero => simp [init]
+  | succ n ih =>
+    rw [left, right, ih, pow_succ', mul_assoc, ← mul_assoc (step n),
+        ((comm n).pow_left n).eq.symm, mul_assoc, mul_assoc]
+
+/-- A nontrivial rotation splits the two derivatives on the same clock. -/
+theorem occupied_slope_gap (p b k d x y : ℝ) (pos : 0 < p)
+    (rot : 0 < d) (diff : y < x) :
+    16*k*b+2*p*d*y < 16*k*b+2*p*d*x := by
+  exact add_lt_add_right (mul_lt_mul_of_pos_left diff (by positivity)) _
+
+
+
+omit [Fintype m] [DecidableEq m] in
+/-- A difference of rank one with a definite sign aligns both rows
+with its range, even if only the sum of their output masses is tested. -/
+theorem occupied_row_parallel (v x y : m → ℝ) (c : ℝ) (nonzero : c ≠ 0)
+    (effect : ∀ i j, y i*y j = x i*x j+c*v i*v j) (i j : m) :
+    x i*v j = x j*v i ∧ y i*v j = y j*v i := by
+  have parallel (u t : m → ℝ) (k : ℝ) (nk : k ≠ 0)
+      (h : ∀ i j, t i*t j = u i*u j+k*v i*v j) :
+      u i*v j = u j*v i := by
+    have e : k*(u i*v j-u j*v i)^2 = 0 := by
+      calc
+        _ = (u i*u i+k*v i*v i)*(u j*u j+k*v j*v j) -
+               (u i*u j+k*v i*v j)^2 := by ring
+        _ = 0 := by rw [← h i i, ← h j j, ← h i j]; ring
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp ((mul_eq_zero.mp e).resolve_left nk))
+  exact ⟨parallel x y c nonzero effect, parallel y x (-c) (neg_ne_zero.mpr nonzero)
+    (by intro k l; rw [effect]; ring)⟩
+
+def occupiedElimination (A B C D : ℝ) :=
+  ((A+B-C-D)^2-4*(A*B+C*D))^2-64*A*B*C*D
+
+theorem occupied_row_elimination (a b c d : ℝ) (orth : a+b+c+d=0) :
+    occupiedElimination (a^2) (b^2) (c^2) (d^2) = 0 := by
+  have e : a^2+b^2-c^2-d^2 = 2*(c*d-a*b) := by
+    linear_combination (a+b-c-d)*orth
+  unfold occupiedElimination
+  rw [e]
+  ring
+
+theorem occupied_row_factor (p x : ℝ) (h : p^2+p-1=0) :
+    occupiedElimination (p^2*(x-p^2)) (p^3*(x-p^3))
+      (p^3*(1-x-p^3)) (p^4*(1-x-p^4)) = p^12*(x-p)^3*(17*x-8-p) := by
+  have A : p^2*(x-p^2)=p*(3-x)+x-2 := by
+    linear_combination (-p^2+p+x-2)*h
+  have B : p^3*(x-p^3)=p*(2*x+8)-x-5 := by
+    linear_combination (-p^4+p^3-2*p^2+p*(x+3)-x-5)*h
+  have C : p^3*(1-x-p^3)=p*(10-2*x)+x-6 := by
+    linear_combination (-p^4+p^3-2*p^2+p*(4-x)+x-6)*h
+  have D : p^4*(1-x-p^4)=p*(3*x+18)-2*x-11 := by
+    linear_combination (-p^6+p^5-2*p^4+3*p^3+p^2*(-x-4)+p*(x+7)-2*x-11)*h
+  have E : p^12=89-144*p := by
+    linear_combination (p^10-p^9+2*p^8-3*p^7+5*p^6-8*p^5+13*p^4-21*p^3+
+      34*p^2-55*p+89)*h
+  rw [A,B,C,D,E]
+  unfold occupiedElimination
+  linear_combination (144*p^3+p^2*(256*x^4+512*x^3-1216*x^2-4352*x+2168)
+    +p*(-768*x^4-2688*x^3+6352*x^2+2224*x-2192)
+    +1472*x^4-1120*x^3-1176*x^2-608*x+624)*h
+
+/-- There are two algebraic roots. Only one is a golden integer.
+The integrality comes from the total squared norm of an entire row block. -/
+theorem occupied_rate (a p x : ℝ) (ha : a^2 = -ψ)
+    (hp : a^2=p) (pos : 0<p) (unit : p^2+p-1=0)
+    (addr : GoldCell) (literal : x = goldMass a addr)
+    (i j k l : ℝ) (orth : i+j+k+l=0)
+    (A : i^2=p^2*(x-p^2)) (B : j^2=p^3*(x-p^3))
+    (C : k^2=p^3*(1-x-p^3)) (D : l^2=p^4*(1-x-p^4)) : x=p := by
+  have eq := occupied_row_elimination i j k l orth
+  rw [A,B,C,D,occupied_row_factor p x unit] at eq
+  have bad : 17*x-8-p ≠ 0 := by
+    intro h
+    rcases addr with ⟨v,w,r,s⟩
+    let t : GoldCell := (17*v-8,17*w,17*r-1,17*s)
+    have hz : goldMass a t = 0 := by
+      simp only [t,goldMass]
+      push_cast
+      simp only [goldMass] at literal
+      rw [literal,← hp] at h
+      linear_combination h
+    have ht := cell_coordinates a ha t hz
+    have impossible : 17*r-1=0 := congrArg (fun b : GoldCell => b.2.2.1) ht
+    omega
+  have yz := (mul_eq_zero.mp eq).resolve_right bad
+  exact sub_eq_zero.mp (eq_zero_of_pow_eq_zero ((mul_eq_zero.mp yz).resolve_left (by positivity)))
+
+/-- Repeated return on the same recorded input. The second tape
+state before compression and its compression may be different. -/
+theorem occupied_return_identity {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (A B : ℝ) (v y : E) (u w : F)
+    (hv : ‖v‖=1) (hu : ‖u‖=1) (hw : ‖w‖=1)
+    (coh : inner ℝ v y = inner ℝ u w) :
+    ‖A • v - B • y‖^2 - (A-B)^2 =
+      (A-B)*B*‖u-w‖^2 + B^2*‖v-y‖^2 := by
+  rw [norm_sub_sq_real, norm_sub_sq_real, norm_sub_sq_real,
+      real_inner_smul_left, real_inner_smul_right, norm_smul, norm_smul,
+      Real.norm_eq_abs, Real.norm_eq_abs, mul_pow, mul_pow, sq_abs, sq_abs,
+      hv, hu, hw, coh]
+  ring
+
+theorem occupied_return_zero {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (A B : ℝ) (v y : E) (u w : F)
+    (hv : ‖v‖=1) (hu : ‖u‖=1) (hw : ‖w‖=1)
+    (coh : inner ℝ v y = inner ℝ u w)
+    (hb : 0 < B) (h : B < A)
+    (test : ‖A • v - B • y‖^2 = (A-B)^2) :
+    u=w ∧ v=y := by
+  have l := occupied_return_identity A B v y u w hv hu hw coh
+  rw [test, sub_self] at l
+  have h' := sub_pos.mpr h
+  have first := mul_pos h' hb
+  have other := pow_pos hb 2
+  constructor
+  · by_contra contra
+    have e := mul_pos first (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr contra)) 2)
+    linarith [mul_nonneg other.le (sq_nonneg ‖v-y‖)]
+  · by_contra contra
+    have e := mul_pos other (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr contra)) 2)
+    linarith [mul_nonneg first.le (sq_nonneg ‖u-w‖)]
+
+/-- An individual ordinary probability suffices to recover the sign
+inside one common residue class with a non-even element. -/
+theorem occupied_even_sign (a : ℝ) (ha : a^2 = -ψ)
+    (x y : GoldCell) (diff : ∃ r : GoldCell, x-y=r+r+r+r)
+    (odd : ¬ ∃ k : GoldCell, x=k+k)
+    (same : (evalCell a x)^2 = (evalCell a y)^2) : x=y := by
+  have inj : Function.Injective (evalCell a) := by
+    intro v w e
+    apply sub_eq_zero.mp
+    apply cell_coordinates a ha
+    change evalCell a _ = 0
+    rw [map_sub, e, sub_self]
+  rcases sq_eq_sq_iff_eq_or_eq_neg.mp same with h|h
+  · exact inj h
+  · obtain ⟨r,hr⟩ := diff
+    have l := congrArg (evalCell a) hr
+    simp only [map_add,map_sub] at l
+    apply False.elim
+    apply odd
+    refine ⟨r,inj ?_⟩
+    simp only [map_add]
+    rw [← neg_eq_iff_eq_neg.mpr h] at l
+    linear_combination (1/2:ℝ)*l
+
+/-- A difference of the two estimated frequencies at fixed total
+mass is the complete defect of two binary outcomes. -/
+theorem occupied_binary_defect (u p q : ℝ) :
+    let r := u*p+(1-u)*q
+    (u*p-u*r)^2+((1-u)*q-(1-u)*r)^2+
+      (u*(1-p)-u*(1-r))^2+((1-u)*(1-q)-(1-u)*(1-r))^2 =
+        4*(u*(1-u))^2*(p-q)^2 := by
+  dsimp
+  ring
+
+/-- Only the interference of the forward and reversed work words
+on the already occupied bit differentiates the two populations. -/
+theorem occupied_tag_mass (p v : ℝ) (hp : p^2+p=1) :
+    8*p^8*(1-v)+4*p^5*(p^4+p^2+2*p^3*v) = 4*p^5 := by
+  linear_combination (4*p^7+4*p^6+4*p^5)*hp
+
+theorem occupied_tag_source (p k l base : ℝ) (pos : 0 < p) (lt : p < 1) :
+    base+8*p^5*(k-l)=base+8*p^6*(k-l) ↔ k=l := by
+  constructor
+  · intro h
+    have e : 8*p^5*(1-p)*(k-l) = 0 := by linear_combination h
+    have hp := sub_pos.mpr lt
+    exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_left (by positivity))
+  · intro h
+    rw [h,sub_self,mul_zero,mul_zero]
+
+/-- At a stable optimum the sole exceptional old diagonal entry
+contributes the same derivative for both field questions. -/
+theorem occupied_stable_gain (p c x a s : ℝ) (hp : p^2+p=1) :
+    -4*(x*a+2*s)*(1-c)-4*s*(1-2*p*(1-c)) =
+      -4*(x*a+2*s*p^2)*(1-c)-4*s := by
+  linear_combination (8*s*(1-c))*hp
+
+/-- Three comparable paid continuations, with the balanced one
+strictly interior. Multiplying by a negative common gain reverses both signs. -/
+theorem occupied_middle_charge (d x y l r : ℝ)
+    (hd : 16 ≤ d) (hx : d/4-0.45 ≤ x) (hy : d/4-0.45 ≤ y)
+    (u : y ≤ d/4) (hl : l < -2.56)
+    (hr : -0.726 < r) (hr' : r < -0.725) :
+    l*x+d/10 < r*(x+y) ∧ r*(x+y)+d/10 < r*y := by
+  have h : 0 < x := by linarith
+  have t : 0 < x+y := by linarith
+  constructor
+  · linarith [mul_lt_mul_of_pos_right hl h,mul_lt_mul_of_pos_right hr t]
+  · linarith [mul_lt_mul_of_pos_right hr' h]
+
+/-- If agreement can pass a positive fraction of a deficit through
+one call, equality on the last call excludes any earlier deficit. -/
+theorem occupied_last_rate (gap : ℕ → ℝ) (c : ℝ) (pos : 0 < c)
+    (positive : ∀ k, 0 ≤ gap k) (T : ℕ)
+    (step : ∀ k, k < T → c*gap k ≤ gap (k+1)) (last : gap T = 0) :
+    ∀ k, k ≤ T → gap k = 0 := by
+  intro k hk
+  induction T, hk using Nat.le_induction with
+  | base => exact last
+  | succ t _ ih =>
+    have prev : gap t = 0 := by
+      apply le_antisymm _ (positive t)
+      have h := step t (Nat.lt_succ_self _)
+      rw [last] at h
+      exact nonpos_of_mul_nonpos_right h pos
+    exact ih (fun i hi => step i (Nat.lt_succ_of_lt hi)) prev
+
+omit [DecidableEq r] in
+/-- F is the matrix of actual unnormalised incoming histories for
+each archive name. A right factor Y certifies that the histories
+span the active work plane. No basis preparations are used. -/
+theorem occupied_rate_recovers_work {A : Type*} [Fintype A]
+    (P : Matrix m m ℝ) (R : A → Matrix m m ℝ)
+    (F : A → Matrix m r ℝ) (Y : A → Matrix r m ℝ)
+    (active : ∀ i, P * F i = F i)
+    (spans : ∀ i, F i * Y i = P)
+    (p q : ℝ) (hp : 0 < p)
+    (experiment : p - q = p * ∑ t : A × m × r,
+      (((1-P)*R t.1*F t.1 : Matrix m r ℝ) t.2.1 t.2.2)^2) :
+    q = p ↔ ∀ i, (1-P)*R i*P=0 := by
+  let z (t : A × m × r) := ((1-P)*R t.1*F t.1 : Matrix m r ℝ) t.2.1 t.2.2
+  change p - q = p * ∑ t, (z t)^2 at experiment
+  constructor
+  · intro he
+    rw [he, sub_self] at experiment
+    have h := (mul_eq_zero.mp experiment.symm).resolve_left hp.ne'
+    have all := (Finset.sum_eq_zero_iff_of_nonneg (fun t _ => sq_nonneg (z t))).mp h
+    intro i
+    have v : (1-P)*R i*F i=0 := by
+      ext j k
+      exact sq_eq_zero_iff.mp (all (i,j,k) (Finset.mem_univ _))
+    calc
+      _ = (1-P)*R i*(F i*Y i) := by rw [spans]
+      _ = 0 := by rw [← Matrix.mul_assoc, v, Matrix.zero_mul]
+  · intro onPlane
+    have h (i : A) : (1-P)*R i*F i=0 := by
+      calc
+        _ = (1-P)*R i*(P*F i) := by rw [active]
+        _ = 0 := by rw [← Matrix.mul_assoc, onPlane, Matrix.zero_mul]
+    have hz (t : A × m × r) : z t = 0 := by simp [z,h]
+    simp [hz] at experiment
+    exact (sub_eq_zero.mp experiment).symm
+
+omit [DecidableEq m] in
+/-- In the absolute experiment the whole first-trace derivative
+from mismatches pairs with a difference of the two status actions.
+The work on a mismatch is allowed to be nonidentity. -/
+theorem occupied_absolute_mismatch (p : ℝ) (A B V : Matrix m m ℝ) :
+    p*trace (A*(p^2 • V))-p^2*trace (B*(p • V)) =
+    p^3 * trace ((A-B)*V) := by
+  rw [Matrix.mul_smul, Matrix.mul_smul, Matrix.sub_mul,
+      trace_sub, trace_smul, trace_smul, smul_eq_mul, smul_eq_mul]
+  ring
+
+/-- Cancellation at the first harmonic does not omit the other
+harmonics. The coefficient below is for the normalized first trace. -/
+theorem occupied_fixed_scale (p g : ℝ) (hp : p^2+p=1) :
+    -32*g*(p^2+p^4) = -32*g*(1-p)*(2-p) := by
+  linear_combination (-32*g*(p^2-p+2))*hp
+
+/-- Uniform bound for every orthogonal extension in the relative
+experiment when the status can be moved within a mismatch. -/
+theorem occupied_relative_gap (p r s : ℝ) (h : 0 < p) (hr : 0 < r)
+    (small : 8*p^3 < 3*r) (bound : -8 ≤ s) :
+    1 < 4+p^3*s/r := by
+  have e := mul_le_mul_of_nonneg_left bound (pow_pos h 3).le
+  have low : -3 < p^3*s/r := (lt_div_iff₀ hr).mpr (by linarith)
+  linarith
+
+/-- A lower bound on the unnormalised mass of a history before
+a later test. The observer can miss earlier losses only at the
+cost of the positive mass of a sequence of agreements. -/
+theorem occupied_gap_propagation (D : ℕ → ℝ) (r : ℝ) (pos : 0 < r)
+    (step : ∀ k, (2*r)*D k ≤ D (k+1)) (k n : ℕ) (m u : ℝ)
+    (initial : m*u ≤ D k) : 2^n*r^n*m*u ≤ D (k+n) := by
+  induction n with
+  | zero => simpa using initial
+  | succ n ih =>
+    rw [pow_succ, pow_succ, ← Nat.add_assoc]
+    exact le_trans (le_of_eq (show 2^n*2*(r^n*r)*m*u=2*r*(2^n*r^n*m*u) by ring))
+        ((mul_le_mul_of_nonneg_left ih (by positivity : 0 ≤ 2*r)).trans (step (k+n)))
+
+/-- The discrepancy has to be compared with the mass of the
+two constant split histories. The coefficient three has no
+dependence on tape length or work dimension. -/
+theorem occupied_block_bound (L M u v d : ℝ) (hu : u^2 ≤ d)
+    (hv : v^2 ≤ d/2) (transfer : M*L^2 ≤ (u+v)^2) :
+    M*L^2 ≤ 3*d := by
+  nlinarith [sq_nonneg (u-2*v)]
+
+/-- Both signs of the kinetic form from the same phase interval.
+The raw scale 16 p^6 is removed from each direction. -/
+theorem occupied_tower_signature (p b : ℝ) (gold : p^2+p=1)
+    (pos : 0 < p) (separate : 2*(p+p^3)<b) (upper : b ≤ 2) :
+    let v := 2*(p^2+p^4)
+    (v-p*b < 0 ∧ 0 < v-p^2*b ∧ 0 < (v-p*b)+(v-p^2*b)) ∧
+    (0 < v+p*b ∧ 0 < v+p^2*b) := by
+  dsimp
+  have bpos : 0 < b := lt_trans (by positivity) separate
+  have gap : p^2+p^4-2*p^3=p^6 := by
+    linear_combination (-p^4+p^3-p^2)*gold
+  have bound : 2*(p^2+p^4)-1=p^6 := by
+    linear_combination (-p^4+p^3+p+1)*gold
+  exact ⟨⟨by linarith [mul_lt_mul_of_pos_left separate pos],
+    by linarith [mul_le_mul_of_nonneg_left upper (sq_nonneg p), pow_pos pos 4],
+    by linarith [congrArg (· * b) gold, pow_pos pos 6]⟩,by positivity,by positivity⟩
+
+/-- Factorization through any one finite retention depth is impossible
+for a binary verdict separating a pair at arbitrarily large depths.
+The data may include the entire distribution at that depth. -/
+theorem occupied_no_finite_test {Data : ℕ → Type*}
+    (read : ∀ k, ℕ → Bool → Data k) (D : ℕ → Bool → Prop)
+    (past : ∀ k n, k ≤ n → read k n false = read k n true)
+    (changes : ∀ k, ∃ n, k ≤ n ∧ D n false ≠ D n true) :
+    ¬ ∃ k, ∃ f : ℕ → Data k → Prop, ∀ n i, D n i = f n (read k n i) := by
+  rintro ⟨k,f,h⟩
+  obtain ⟨n,hkn,ne⟩ := changes k
+  exact ne ((h n false).trans ((congrArg (f n) (past k n hkn)).trans (h n true).symm))
+
+/-- A scalar action on a retained sector has only one active axis
+there. Every compression of a power has the form below. Its trace
+derivative vanishes for all internal rotations, at any harmonic. -/
+theorem occupied_sector_harmonic (K T P : Matrix m m ℝ) (x y : ℝ)
+    (skew : Kᵀ = -K) (axis : Pᵀ=P)
+    (compression : T=x • (1 : Matrix m m ℝ)+y • P) :
+    trace (K*T)=0 := by
+  have sym : Tᵀ=T := by
+    rw [compression, Matrix.transpose_add, Matrix.transpose_smul,
+        Matrix.transpose_smul, Matrix.transpose_one, axis]
+  have a := Matrix.trace_transpose (K*T)
+  rw [Matrix.transpose_mul, skew, sym, Matrix.mul_neg, trace_neg, trace_mul_comm] at a
+  linarith
+
+/-- Flipping a sector individually is enough to test the necessity
+of equal derivatives. Conversely equal derivatives suffice against
+arbitrary weighted mixtures, not just the sign choices. -/
+theorem occupied_sector_iff {A : Type*} [Fintype A] [DecidableEq A]
+    (d e : A → ℝ) (p b : ℝ) (pos : 0 < p) :
+    (∀ a, b+8*p^3*d a = b+8*p^3*e a) ↔
+      (∀ w : A → ℝ, ∑ a, w a * d a = ∑ a, w a * e a) := by
+  constructor
+  · intro h w
+    have eq : d = e := by
+      funext i
+      exact mul_left_cancel₀ (by positivity : 8*p^3≠0) (add_left_cancel (h i))
+    rw [eq]
+  · intro h a
+    have ha := h fun i => if i = a then 1 else 0
+    have eq : d a = e a := by simpa using ha
+    rw [eq]
+
+/-- In a sector orthogonal to the old name, I-2l[Qu] has one
+exceptional eigenvalue t. The off-diagonal row and column of a
+real orthogonal matrix have the same Euclidean norm. No inverse of
+the compression is needed, even if t vanishes. -/
+theorem occupied_sector_skew (t b e : ℝ) (lower : -(1:ℝ)/4 ≤ t)
+    (nonneg : 0 ≤ b) (error : 0 ≤ e) (row : b ≤ |t| * b+e) :
+    (1-t)*b ≤ 2*e := by
+  by_cases h : 0 ≤ t
+  · rw [abs_of_nonneg h] at row
+    linarith
+  · rw [abs_of_neg (lt_of_not_ge h)] at row
+    nlinarith [mul_le_mul_of_nonneg_right lower nonneg]
+
+/-- A symmetric orthogonal block congruent to I modulo 4 across a
+literal word is exactly I. Reduction can use any nonzero residue
+ring of characteristic two. No eigenvectors in that ring are needed. -/
+theorem occupied_literal_involution {O F : Type*} [CommRing O] [IsDomain O]
+    [CharZero O] [CommRing F] [Nontrivial F] [CharP F 2] (red : O →+* F)
+    (U A : Matrix m m O) (ortho : Uᵀ*U=1) (sym : Uᵀ=U)
+    (cong : U=1+(4:O) • A) : U=1 := by
+  let D : Matrix m m O := 1+(2:O) • A
+  have r : red.mapMatrix D=1 := by
+    have h : red.mapMatrix ((2:O) • A)=0 := by
+      ext i j
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.smul_apply,
+                 smul_eq_mul, map_mul, map_ofNat, CharTwo.two_eq_zero,
+                 zero_mul, Matrix.zero_apply]
+    rw [show D = 1+(2:O) • A from rfl, map_add, h, map_one, add_zero]
+  have nd : D.det ≠ 0 := by
+    intro h
+    have z := red.map_det D
+    rw [h, map_zero, r, Matrix.det_one] at z
+    exact zero_ne_one z
+  have factor : (2:O) • D=U+1 := by
+    ext i j
+    rw [cong]
+    simp only [D, Matrix.smul_apply, smul_eq_mul, Matrix.add_apply]
+    ring
+  rw [sym] at ortho
+  have z : ((2:O) • D) * (U-1) = 0 := by
+    rw [factor, Matrix.add_mul, Matrix.mul_sub, ortho, Matrix.mul_one, Matrix.one_mul]
+    abel
+  rw [Matrix.smul_mul] at z
+  have v : D * (U-1) = 0 := by
+    ext i j
+    have a := congrArg (fun M : Matrix m m O => M i j) z
+    simp only [Matrix.smul_apply, smul_eq_mul, Matrix.zero_apply] at a
+    exact (mul_eq_zero.mp a).resolve_left (by norm_num)
+  have w : D.adjugate * (D * (U-1)) = 0 := by rw [v, Matrix.mul_zero]
+  rw [← Matrix.mul_assoc, Matrix.adjugate_mul, Matrix.smul_mul, Matrix.one_mul] at w
+  apply sub_eq_zero.mp
+  ext i j
+  have a := congrArg (fun M : Matrix m m O => M i j) w
+  simp only [Matrix.smul_apply, smul_eq_mul, Matrix.zero_apply] at a
+  exact (mul_eq_zero.mp a).resolve_left nd
+
+/-- The noncommuting seven letters read two existing wires differing
+by the discrepancy. A quarter-turn between them negates only the
+second exponent. Four common turns give no final offset. -/
+theorem occupied_order_exponent (a d b : Bool) :
+    let x := if b then a ^^ d else a
+    let y := if b then a else a ^^ d
+    (x.toNat+3*y.toNat+d.toNat)%4 = 2*(d && (a ^^ b)).toNat := by
+  cases a <;> cases d <;> cases b <;> rfl
+
+/-- On the observed split the correction to the first trace is the
+sum of two compressions determined by a one-name return test. -/
+theorem occupied_return_inverts (c e v y : ℝ) (small : c < 1/2)
+    (pos : 0 < c) (cases : e = 0 ∨ e = 1) (lo : 0 ≤ v) (hi : v ≤ 1)
+    (observed : y = (1-c)*e + c*v) :
+    (1/2 < y ↔ e = 1) ∧ v = (y-(1-c)*e)/c := by
+  constructor
+  · rcases cases with h|h
+    · have hy : y < 1/2 := by
+        rw [observed,h,mul_zero,zero_add]
+        nlinarith [mul_le_mul_of_nonneg_left hi pos.le]
+      exact iff_of_false (not_lt.mpr hy.le) (by linarith)
+    · exact iff_of_true (by nlinarith [mul_nonneg pos.le lo]) h
+  · apply (eq_div_iff pos.ne').mpr
+    rw [observed]
+    ring
+
+/-- A bare orientation is a perfect verifier exactly when the active
+work does not reach the second parity. This is the conditional
+error in the calibrated two-label case. -/
+theorem occupied_order_error (p l c r : ℝ) (hl : 0 < l)
+    (gold : p^3 + l^2 = l) (live : 0 < c) (small : c < 1) :
+    let e := 4*p^3*(1-c)*c*r + 4*l^2*c*(1-c)*r
+    e = 4*l*c*(1-c)*r ∧ (e = 0 ↔ r = 0) := by
+  dsimp
+  have ar : 4*p^3*(1-c)*c*r + 4*l^2*c*(1-c)*r = 4*l*c*(1-c)*r := by
+    linear_combination 4*(1-c)*c*r*gold
+  rw [ar]
+  have ne : 4*l*c*(1-c) ≠ 0 := by
+    exact (mul_pos (mul_pos (by positivity) live) (sub_pos.mpr small)).ne'
+  simp only [mul_eq_zero,ne,false_or,and_self]
+
+/-- A sharp old bit that is used in the order comparison can also
+predict a later result. It need not be a redundant inscription. -/
+theorem occupied_predictive_gap (η c r : ℝ) (pos : 0 < η) (small : 2*c*r<1)
+    (split : r<1) :
+    let x := η*((1-c)+c*(1-r)^2)/(1-c*r)
+    let y := η*r
+    (1-c*r)*(x-y) = η*(1-r)*(1-2*c*r) ∧ y < x := by
+  dsimp
+  have lt : 0 < 1-c*r := by linarith
+  have h : (1-c*r)*(η*((1-c)+c*(1-r)^2)/(1-c*r)-η*r) =
+      η*(1-r)*(1-2*c*r) := by
+    rw [mul_sub,mul_div_cancel₀ _ lt.ne']
+    ring
+  have hp : 0 < η*(1-r)*(1-2*c*r) :=
+    mul_pos (mul_pos pos (sub_pos.mpr split)) (sub_pos.mpr small)
+  rw [← h] at hp
+  exact ⟨h,sub_pos.mp (pos_of_mul_pos_right hp lt.le)⟩
+
+/-- No lower bound on the frequencies of long constant archives is
+required for the common-parity control. -/
+theorem occupied_single_parity (D p η M r : ℝ)
+    (p0 : 0 < p) (signal : 0 < η) (incoming : 0 < M)
+    (rates : D = 4*p^3*η*M*r*(1-r)) :
+    D = 0 ↔ r = 0 ∨ r = 1 := by
+  rw [rates]
+  simp only [mul_eq_zero, pow_eq_zero_iff (by decide : 3 ≠ 0),
+    p0.ne', signal.ne',incoming.ne', show (4:ℝ) ≠ 0 by norm_num,
+    false_or,sub_eq_zero,eq_comm (a:=(1:ℝ))]
+
+/-- A response direction independent of the central relabelling
+is necessarily diagonal, even allowing two different nonzero
+physical gains. This proves necessity of balance for descent. -/
+theorem occupied_order_descent (A x y s t : ℝ)
+    (base : A ≠ 0) (a : s ≠ 0) (b : t ≠ 0) :
+    (s*(A+x)*(t*(A-y)) = s*(A+y)*(t*(A-x))) ↔ x = y := by
+  constructor
+  · intro h
+    have hx : 2*s*t*A*(x-y)=0 := by
+      linear_combination h
+    have ne : 2*s*t*A ≠ 0 := mul_ne_zero (mul_ne_zero
+      (mul_ne_zero (by norm_num) a) b) base
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hx).resolve_left ne)
+  · intro h
+    rw [h]
+
+/-- The negative component cannot be removed by the common price
+scale. The mean here is divided by 32 p^6 in both entries. -/
+theorem occupied_order_weights (p : ℝ) (pos : 0 < p) (gold : p^2+p=1) :
+    let x := p^2+p^4-p
+    let y := p^2+p^4-p^2
+    x = -(p^5) ∧ x+y=p^6 ∧
+    2*x/(x+y) = -2/p ∧ 2*y/(x+y) = 2/p^2 := by
+  dsimp
+  have ex : p^2+p^4-p = -(p^5) := by
+    linear_combination (p^3+p)*gold
+  have es : p^2+p^4-p+(p^2+p^4-p^2) = p^6 := by
+    rw [ex]
+    linear_combination -p^4*gold
+  refine ⟨ex,es,?_,?_⟩
+  · rw [es,ex,div_eq_div_iff (by positivity : p^6≠0) pos.ne']
+    ring
+  · rw [es,div_eq_div_iff (by positivity : p^6≠0) (by positivity : p^2≠0)]
+    ring
+
+omit [DecidableEq m] in
+/-- Between two consecutive issues let A be the span of the retained
+P histories and B the span of their Q siblings.  J,K are the next
+and previous off-diagonal isometries (rescaled).  The hidden equation
+is tested only on rotations annihilating every actually issued name.
+It rules out *any* return of B. No equality of port ranks is used. -/
+theorem occupied_hidden_return_blocked
+    (J K : Matrix m r ℝ) (A : Matrix r r ℝ) (B : Matrix m m ℝ)
+    (bj : Bᵀ = B) (next : Jᵀ * J = 1) (prev : Kᵀ * K = 1)
+    (siblings : B * K * (1-A) = 0) (record : B * J * A = 0)
+    (hidden : (J-K) * (1-A) = B * ((J-K) * (1-A))) :
+    B * J = 0 := by
+  have eqn : J * (1-A) = K * (1-A) + B * J := by
+    rw [Matrix.sub_mul, Matrix.mul_sub B, ← Matrix.mul_assoc B K, siblings,
+        sub_zero, ← Matrix.mul_assoc B J, Matrix.mul_sub (B*J), Matrix.mul_one,
+        record, sub_zero] at hidden
+    exact sub_eq_iff_eq_add'.mp hidden
+  have cross : (B * J)ᵀ * (K * (1-A)) = 0 := by
+    rw [Matrix.transpose_mul, bj, Matrix.mul_assoc, ← Matrix.mul_assoc B,
+        siblings, Matrix.mul_zero]
+  have flip : (K * (1-A))ᵀ * (B * J) = 0 := by
+    simpa only [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.transpose_zero]
+      using congrArg transpose cross
+  have norm : (J * (1-A))ᵀ * (J * (1-A)) = (K * (1-A))ᵀ * (K * (1-A)) := by
+    rw [Matrix.transpose_mul, Matrix.transpose_mul K, Matrix.mul_assoc,
+        Matrix.mul_assoc (1-A)ᵀ Kᵀ, ← Matrix.mul_assoc Jᵀ J,
+        ← Matrix.mul_assoc Kᵀ K, next, prev]
+  rw [eqn, Matrix.transpose_add, Matrix.add_mul, Matrix.mul_add, Matrix.mul_add,
+      cross, flip, add_zero, zero_add] at norm
+  have h : (B * J)ᴴ * (B * J) = 0 := by
+    rw [Matrix.conjTranspose_eq_transpose_of_trivial]
+    exact (add_eq_left.mp norm)
+  exact Matrix.conjTranspose_mul_self_eq_zero.mp h
+
+
+omit [DecidableEq m] in
+/-- Two adjacent stages of the calibrated splitter, with full
+prefix spans but possibly different sizes of the P and Q ports.
+The old Q histories have the form Y L + Z T. Their P siblings
+have the forms V L and X T (rescaled). The next P outputs of
+A and B distinguish the old record. Only the unissued subspaces
+are tested for stationarity. -/
+theorem occupied_calibrated_no_return
+    (V X Y Z W R A B L T)
+    (vp : (V : Matrix r r ℝ) * Vᵀ = 1)
+    (wp : (W : Matrix r r ℝ) * Wᵀ = 1)
+    (wp' : Wᵀ * W = 1)
+    (y : (Y : Matrix m r ℝ)ᵀ * Y = 1)
+    (rr : (R : Matrix r m ℝ) * Rᵀ = 1)
+    (mixed : V * (Yᵀ * (Z : Matrix m m ℝ)) = (X : Matrix r m ℝ))
+    (ah : (A : Matrix r r ℝ)ᵀ = A) (bh : (B : Matrix m m ℝ)ᵀ = B)
+    (spanQ : B = Y * (L : Matrix r m ℝ) + Z * (T : Matrix m m ℝ))
+    (spanP : (1-A) * (V * L) = 0)
+    (spanX : (1-A) * (X * T) = 0)
+    (retained : (W * A)ᵀ * (R * B) = 0)
+    (vertical : (Rᵀ * W-Y * Vᵀ) * (1-A) =
+      B * ((Rᵀ * W-Y * Vᵀ) * (1-A))) : R * B = 0 := by
+  have jk : (Rᵀ * W)ᵀ * (Rᵀ * W) = 1 := by
+    rw [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.mul_assoc,
+        ← Matrix.mul_assoc R, rr, Matrix.one_mul, wp']
+  have kk : (Y * Vᵀ)ᵀ * (Y * Vᵀ) = 1 := by
+    rw [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.mul_assoc,
+        ← Matrix.mul_assoc Yᵀ, y, Matrix.one_mul, vp]
+  have span : (Y * Vᵀ)ᵀ * B = V * L + X * T := by
+    rw [spanQ, Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.mul_add,
+        Matrix.mul_assoc V Yᵀ, ← Matrix.mul_assoc Yᵀ Y, y, Matrix.one_mul,
+        ← Matrix.mul_assoc (V * Yᵀ), Matrix.mul_assoc V Yᵀ, mixed]
+  have sib : B * (Y * Vᵀ) * (1-A) = 0 := by
+    apply Matrix.transpose_injective
+    rw [Matrix.transpose_mul, Matrix.transpose_sub, Matrix.transpose_one, ah,
+        Matrix.transpose_mul B, bh, span, Matrix.mul_add, spanP, spanX,
+        add_zero, Matrix.transpose_zero]
+  have recd : B * (Rᵀ * W) * A = 0 := by
+    have h := congrArg transpose retained
+    simpa only [Matrix.transpose_mul, Matrix.transpose_transpose, bh,
+      Matrix.transpose_zero, Matrix.mul_assoc] using h
+  have done := occupied_hidden_return_blocked (Rᵀ * W) (Y * Vᵀ) A B bh jk kk sib recd vertical
+  have b0 : B * Rᵀ = 0 := by
+    simpa only [Matrix.mul_assoc, wp, Matrix.mul_one, Matrix.zero_mul]
+      using congrArg (fun M => M * Wᵀ) done
+  simpa only [Matrix.transpose_mul, Matrix.transpose_transpose, bh,
+    Matrix.transpose_zero] using congrArg transpose b0
+
+end OccupiedRecord
+end D0GRExecution

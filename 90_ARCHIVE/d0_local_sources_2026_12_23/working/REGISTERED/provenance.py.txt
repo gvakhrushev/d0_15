@@ -1,0 +1,59 @@
+
+def issued_partition(second):
+    """An early provenance question on fourteen already issued receipts.
+    Every other old receipt remains available even at the contact.
+    The original full word is delivered at the end in both cases.
+    """
+    sizes = (2,2,2,4,4) if second else (1,3,3,3,4)
+    selected = [u for u in range(32) if bin(u).count("1")%2==0][:14]
+    labels = np.arange(3432)
+    off = 0
+    for n in sizes:
+        cells = selected[off:off+n]
+        labels[cells] = cells[0]
+        off += n
+    need(off==14 and len(set(labels))==3423,"a genuine old receipt partition")
+    for slot in range(12):
+        x = np.arange(3432)
+        y = x ^ (1 << slot)
+        live = y < 3432
+        need(np.all(labels[x[live]] != labels[y[live]]),"each separate receipt bit can be tested")
+    return labels,selected
+
+
+def issued_moment(length, second):
+    return (3418 + (3*2**(2*length)+2*4**(2*length)
+                     if second else 1+3*3**(2*length)+4**(2*length)))
+
+
+def provenance_law():
+    """The tag is part of the old address. All elementary gates preserve
+    its receipt label and the reduced data are themselves autonomous.
+    """
+    k = 11*13*(11+13)
+    old = [issued_partition(m) for m in (False,True)]
+    rank = []
+    for j,(labels,selected) in enumerate(old):
+        sizes = Counter(labels)
+        rank.append((len(sizes),sum(x*x for x in sizes.values())))
+        # Sum over every A,B in a cycle, using the actual equivalence.
+        # The remaining 3418 isolated vertices are exact 1-by-1 blocks.
+        a = labels[selected]
+        eq = (a[:,None]==a[None,:]).astype(object)
+        for ell in (1,2,3,4,8,19,64):
+            value = 3418+np.trace(np.linalg.matrix_power(eq@eq.T,ell))
+            need(value==issued_moment(ell,j)==sum(x**(2*ell) for x in sizes.values()),
+                 "physical trace rather than number of observer labels")
+    need(rank==[(3423,3462)]*2 and len(old[0][0])==k,
+         "same number of early names, rank, paid memory and one-contact coincidence")
+    for ell in (2,3,5,19,64,1024):
+        x,y = [issued_moment(ell,m) for m in (False,True)]
+        need(0 < y-x and 0 < 2*x-y < 6*9**ell+3420,"unequal nondegenerate leading weights")
+        need(2*(2*x-y)*16**ell <= 2*(x+y)*(6*9**ell+3420),"relative error bound")
+        if ell in (2,5,64):
+            print("Receipt classes length",ell,"joint ranks",rank,
+                  "kinetic",2*x/(x+y),2*y/(x+y),flush=True)
+    # The largest blocks have sizes four in both and multiplicities 1,2.
+    # Check the actual arithmetical limit separately from the finite gains.
+    return np.array([sum(n==4 for n in Counter(labels).values()) for labels,_ in old])
+

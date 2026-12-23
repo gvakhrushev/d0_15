@@ -1,0 +1,799 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/- The calibrated medium and the recorded comparison belong to the same
+clock. The complete field transport and error bounds are analytical. -/
+
+namespace D0GRExecution
+
+open Matrix
+open scoped MatrixOrder
+
+section RegisteredComparison
+
+open Finset
+
+section Logical
+
+variable {E J R : Type*} [DecidableEq J]
+
+/-- Equality of an early record, seen through local coincidence bits.
+Three old names suffice. A legal comparison of just two names would
+also admit a parity quotient that detects every one-site change. -/
+theorem one_slot_forces_all (recall : (J → E) → R)
+    (locality : ∀ a b u v : J → E, (∀ i, a i = b i ↔ u i = v i) →
+      (recall a = recall b ↔ recall u = recall v))
+    (third : ∀ x y : E, ∃ z : E, z ≠ x ∧ z ≠ y)
+    (seen : ∀ j : J, ∃ a b : J → E, recall a ≠ recall b ∧ ∀ k, k ≠ j → a k = b k) :
+    Function.Injective recall := by
+  intro a b hab
+  funext j
+  by_contra h
+  obtain ⟨c,hca,hcb⟩ := third (a j) (b j)
+  let w := Function.update b j c
+  have wj : w j = c := Function.update_self _ _ _
+  have wk : ∀ k, k ≠ j → w k = b k := fun _ hk => Function.update_of_ne hk _ _
+  have haw : recall a = recall w := by
+    apply (locality a b a w ?_).mp hab
+    intro k
+    by_cases hk : k = j
+    · subst k
+      simp [wj, h, Ne.symm hca]
+    · rw [wk k hk]
+  obtain ⟨u,v,huv,e⟩ := seen j
+  have hne : u j ≠ v j := by
+    intro hu
+    apply huv
+    congr 1
+    funext k
+    by_cases hk : k = j
+    · rwa [hk]
+    exact e k hk
+  apply huv
+  apply (locality w b u v ?_).mp (haw.symm.trans hab)
+  intro k
+  by_cases hk : k = j
+  · subst k
+    simp [wj,hcb,hne]
+  · simp only [wk k hk, e k hk]
+
+/-- Correct at a single independent full-support preparation implies
+correct at every pair of occupied names. -/
+theorem paid_floor {X : Type*} [Fintype X] (μ u v : X → ℝ)
+    (pos : ∀ i, 0 < μ i) (higher : ∀ i, u i ≤ v i)
+    (same : ∑ i, μ i * v i = ∑ i, μ i * u i) : u = v := by
+  funext i
+  by_contra hn
+  have lt := Finset.sum_lt_sum
+    (s := Finset.univ)
+    (f := fun j => μ j * u j) (g := fun j => μ j * v j)
+    (fun j _ => mul_le_mul_of_nonneg_left (higher j) (pos j).le)
+    ⟨i, mem_univ i, mul_lt_mul_of_pos_left ((higher i).lt_of_ne hn) (pos i)⟩
+  exact lt.ne same.symm
+
+end Logical
+
+section Cyclic
+
+variable {E : Type*} [Fintype E] [DecidableEq E]
+
+def oneName (g : Equiv.Perm E) : Matrix E E ℝ :=
+  fun i j => if g i = j then 1 else 0
+
+def hits (a : Bool) : Matrix E E ℝ :=
+  if a then 1 else Matrix.of (fun _ _ => (1 : ℝ)) - 1
+
+def sg (a : Bool) : ℝ := if a then 1 else -1
+
+omit [Fintype E] in
+theorem hit_entry (a : Bool) (i j : E) :
+    hits a i j = if decide (i = j) = a then 1 else 0 := by
+  cases a <;> by_cases eq : i = j <;> simp [hits,eq,Matrix.one_apply]
+
+theorem send_left (g : Equiv.Perm E) (B : Matrix E E ℝ) (i j : E) :
+    (oneName g * B) i j = B (g i) j := by
+  simp [Matrix.mul_apply,oneName]
+
+theorem send_right (g : Equiv.Perm E) (B : Matrix E E ℝ) (i j : E) :
+    (B * oneName g) i j = B i (g.symm j) := by
+  simp [Matrix.mul_apply,oneName,Equiv.apply_eq_iff_eq_symm_apply]
+
+theorem send_seq (g h : Equiv.Perm E) :
+    oneName g * oneName h = oneName (g.trans h) := by
+  ext i j
+  rw [send_left]
+  rfl
+
+theorem send_hit (g : Equiv.Perm E) (a : Bool) :
+    oneName g * hits a = hits a * oneName g := by
+  ext i j
+  rw [send_left,send_right,hit_entry,hit_entry]
+  simp only [Equiv.apply_eq_iff_eq_symm_apply]
+
+theorem send_mass (d : E → ℝ) (g : Equiv.Perm E) (hg : ∀ i, d (g i) = d i) :
+    oneName g * diagonal d = diagonal d * oneName g := by
+  ext i j
+  rw [send_left,send_right,Matrix.diagonal_apply,Matrix.diagonal_apply]
+  simp only [Equiv.apply_eq_iff_eq_symm_apply,hg]
+
+theorem hit_sub (g h : Equiv.Perm E) (a : Bool) :
+    hits a * (oneName g - oneName h) = sg a • (oneName g - oneName h) := by
+  cases a
+  · simp only [hits,sg,Bool.false_eq_true,ite_false,Matrix.sub_mul,Matrix.one_mul,
+       neg_smul,one_smul]
+    rw [Matrix.mul_sub, show Matrix.of (fun _ _ : E => (1 : ℝ)) * oneName g =
+      Matrix.of (fun _ _ : E => (1 : ℝ)) * oneName h from by
+        ext i j; rw [send_right, send_right]; rfl]
+    abel
+  · simp [hits,sg]
+
+theorem mass_sub (d : E → ℝ) (w : ℝ) (g h : Equiv.Perm E)
+    (live : ∀ i, g i ≠ h i → d i = w) :
+    diagonal d * (oneName g - oneName h) = w • (oneName g - oneName h) := by
+  ext i j
+  rw [diagonal_mul, Matrix.smul_apply, Matrix.sub_apply,smul_eq_mul]
+  by_cases e : g i = h i
+  · simp [oneName,e]
+  · rw [live i e]
+
+
+/-- In one lap the two comparisons in a slot share the old B name.
+Each packet has its own permutation. -/
+def turn (d : E → ℝ) (a b : Bool) : Matrix E E ℝ :=
+  diagonal d * (hits a * (diagonal d * hits b))
+
+theorem turn_comm (d : E → ℝ) (a b : Bool) (g : Equiv.Perm E)
+    (hg : ∀ i, d (g i) = d i) :
+    oneName g * turn d a b = turn d a b * oneName g := by
+  unfold turn
+  rw [← Matrix.mul_assoc, send_mass d g hg, Matrix.mul_assoc, ← Matrix.mul_assoc (oneName g),
+      send_hit, Matrix.mul_assoc, ← Matrix.mul_assoc (oneName g), send_mass d g hg,
+      Matrix.mul_assoc, send_hit]
+  simp only [Matrix.mul_assoc]
+
+theorem turn_sub (d : E → ℝ) (w : ℝ) (g h : Equiv.Perm E)
+    (live : ∀ i, g i ≠ h i → d i = w) (a b : Bool) :
+    turn d a b * (oneName g - oneName h) =
+      (w * (sg a * (w * sg b))) • (oneName g - oneName h) := by
+  simp only [turn,Matrix.mul_assoc,hit_sub,Matrix.mul_smul,mass_sub d w g h live,smul_smul]
+  congr 1
+  ring
+
+abbrev Mark (Y : Type*) := Bool × Bool × Equiv.Perm Y
+
+def group : List (Mark E) → Equiv.Perm E
+  | [] => Equiv.refl E
+  | u :: us => u.2.2.trans (group us)
+
+def chron (d : E → ℝ) : List (Mark E) → Matrix E E ℝ
+  | [] => 1
+  | u :: us => turn d u.1 u.2.1 * (oneName u.2.2 * chron d us)
+
+def paths (d : E → ℝ) : List (Bool × Bool) → Matrix E E ℝ
+  | [] => 1
+  | u :: us => turn d u.1 u.2 * paths d us
+
+def signs (w : ℝ) : List (Bool × Bool) → ℝ
+  | [] => 1
+  | u :: us => (w * (sg u.1 * (w * sg u.2))) * signs w us
+
+theorem send_paths (d : E → ℝ) (g : Equiv.Perm E) (hg : ∀ i, d (g i) = d i)
+    (us : List (Bool × Bool)) : oneName g * paths d us = paths d us * oneName g := by
+  induction us with
+  | nil => simp [paths]
+  | cons u us ih =>
+    rw [paths, ← Matrix.mul_assoc, turn_comm d _ _ g hg, Matrix.mul_assoc, ih, Matrix.mul_assoc]
+
+def pairs (us : List (Mark E)) := us.map (fun v => (v.1, v.2.1))
+
+theorem separate (d : E → ℝ) (us : List (Mark E))
+    (paid : ∀ u ∈ us, ∀ i, d (u.2.2 i) = d i) :
+    chron d us = paths d (pairs us) * oneName (group us) := by
+  induction us with
+  | nil =>
+    simp only [chron,pairs,List.map_nil,paths,group,Matrix.one_mul]
+    ext i j
+    simp [oneName, Matrix.one_apply]
+  | cons u us ih =>
+    have p : ∀ i, d (u.2.2 i) = d i := paid u (List.mem_cons_self ..)
+    have r : ∀ v ∈ us, ∀ i, d (v.2.2 i) = d i :=
+      fun v hv => paid v (List.mem_cons_of_mem _ hv)
+    change turn d u.1 u.2.1 * (oneName u.2.2 * chron d us) =
+      (turn d u.1 u.2.1 * paths d (pairs us)) * oneName (u.2.2.trans (group us))
+    rw [ih r, ← Matrix.mul_assoc (oneName u.2.2), send_paths d _ p, ← send_seq]
+    simp only [Matrix.mul_assoc]
+
+theorem path_sub (d : E → ℝ) (w : ℝ) (g h : Equiv.Perm E)
+    (live : ∀ i, g i ≠ h i → d i = w) (us : List (Bool × Bool)) :
+    paths d us * (oneName g - oneName h) =
+      signs w us • (oneName g - oneName h) := by
+  induction us with
+  | nil => simp [paths, signs]
+  | cons u us ih =>
+    rw [paths, signs, Matrix.mul_assoc, ih, Matrix.mul_smul, turn_sub d w g h live, smul_smul,
+      mul_comm (signs w us)]
+
+def fixed (g : Equiv.Perm E) : ℝ := ∑ i, if g i = i then (1 : ℝ) else 0
+
+/-- Includes every inactive and malformed name with its own weight.
+Use d = 1 for counts and d = the actual single-packet weights for masses. -/
+theorem same_lap (d : E → ℝ) (w : ℝ) (us vs : List (Mark E))
+    (paid : ∀ u ∈ us, ∀ i, d (u.2.2 i) = d i)
+    (paid' : ∀ v ∈ vs, ∀ i, d (v.2.2 i) = d i)
+    (questions : pairs us = pairs vs)
+    (live : ∀ i, group us i ≠ group vs i → d i = w) :
+    (chron d us).trace - (chron d vs).trace =
+      signs w (pairs us) * (fixed (group us) - fixed (group vs)) := by
+  rw [separate d us paid, separate d vs paid', ← questions,
+    ← Matrix.trace_sub, ← Matrix.mul_sub, path_sub d w _ _ live, Matrix.trace_smul,
+    Matrix.trace_sub,smul_eq_mul]
+  simp [Matrix.trace, Matrix.diag,oneName, fixed]
+
+theorem comparison_loss {X : Type*} [Fintype X] (f wt s : X → ℝ) (k : ℝ)
+    (zero : ∑ x, s x = 0) :
+    ∑ x, ∑ y, f x * (1 - f y) * (wt x * wt y + k * s x * s y) =
+      (∑ x, f x * wt x) * ((∑ x, wt x) - (∑ x, f x * wt x)) -
+      k * (∑ x, f x * s x)^2 := by
+  calc
+    _ = (∑ x, f x * wt x) * (∑ y, (1 - f y) * wt y) +
+        k * (∑ x, f x * s x) * (∑ y, (1 - f y) * s y) := by
+      rw [Finset.mul_sum (a := k), Finset.sum_mul, Finset.sum_mul]
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro x _
+      apply Finset.sum_congr rfl
+      intro y _
+      ring
+    _ = _ := by
+      simp only [sub_mul,one_mul,Finset.sum_sub_distrib,zero]
+      ring
+
+
+end Cyclic
+
+/-- One occupied slot is saturated by equal inputs, even if all separate
+old labels are only inspected later. The decoding premise concerns the
+whole available input to the late computation, including any side data. -/
+theorem occupied_capacity {X Z : Type*} [Fintype X] [Fintype Z]
+    (ok : X → X → Prop) (slot : X → X → Z)
+    (refl : ∀ i, ok i i)
+    (keep : ∀ i j k l, ok i j → ok k l → slot i j = slot k l → i = k ∧ j = l)
+    (cap : Fintype.card Z ≤ Fintype.card X) :
+    ∀ i j, ok i j ↔ i = j := by
+  have inj : Function.Injective (fun i => slot i i) :=
+    fun i j e => (keep i i j j (refl i) (refl j) e).1
+  have card := le_antisymm (Fintype.card_le_of_injective _ inj) cap
+  have sur := (Fintype.bijective_iff_injective_and_card
+    (fun i => slot i i)).mpr ⟨inj,card⟩
+  intro i j
+  refine ⟨fun h => ?_, fun e => e ▸ refl i⟩
+  obtain ⟨k,hk⟩ := sur.2 (slot i j)
+  obtain ⟨hi,hj⟩ := keep k k i j (refl k) h hk
+  exact hi.symm.trans hj
+
+/-- If an actual later complete registration factors through the early
+one alone, then literal early comparison follows, whatever its encoding. -/
+theorem reusable_name {X Z Y : Type*} (name : X → Z) (step : Z → Y)
+    (remember : Function.Injective (step ∘ name)) :
+    ∀ a b, name a = name b ↔ a = b :=
+  fun _ _ => ⟨fun h => remember (congrArg step h), congrArg name⟩
+
+section Receipt
+
+variable {E X : Type*} [Fintype E] [DecidableEq X]
+
+def aliases (q : E → X) (i : E) : ℝ := ∑ j, if q i = q j then (1 : ℝ) else 0
+
+def matching (q : E → X) : Matrix E E ℝ := fun i j => if q i = q j then 1 else 0
+
+theorem matching_power [DecidableEq E] (q : E → X) (n : ℕ) (i j : E) :
+    (matching q ^ (n+1)) i j = if q i = q j then (aliases q i)^n else 0 := by
+  induction n generalizing j with
+  | zero => simp [matching]
+  | succ n ih =>
+    rw [pow_succ, Matrix.mul_apply]
+    simp only [ih]
+    by_cases e : q i = q j
+    · rw [if_pos e,pow_succ]
+      unfold aliases
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro k _
+      by_cases u : q i = q k
+      · simp only [matching, if_pos u, if_pos (u.symm.trans e)]
+      · simp [u]
+    · rw [if_neg e]
+      apply Finset.sum_eq_zero
+      intro k _
+      by_cases u : q i = q k
+      · simp [matching,show q k ≠ q j by exact fun v => e (u.trans v)]
+      · simp [u]
+
+/-- After identifying the slots in the transported frame. The right
+factor is the true return and the two adjacent tests each supply one
+factor of the same relation. -/
+theorem active_moment [DecidableEq E] (q : E → X) (g : Equiv.Perm E)
+    (n : ℕ) :
+    Matrix.trace ((matching q * (matching q)ᵀ)^(n+1) * oneName g) =
+      ∑ i, if q (g i) = q i then (aliases q (g i))^(2*n+1) else 0 := by
+  have tr : (matching q)ᵀ = matching q := by
+    ext i j
+    simp [matching,eq_comm]
+  rw [tr,← pow_two,← pow_mul, show 2*(n+1)=2*n+1+1 by omega, Matrix.trace_mul_comm]
+  unfold Matrix.trace
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [Matrix.diag_apply,send_left,matching_power]
+
+theorem active_moment_faithful [DecidableEq E] (q : E → X) (g : Equiv.Perm E)
+    (n : ℕ) (faithful : ∀ i, q (g i) = q i → g i = i) :
+    Matrix.trace ((matching q * (matching q)ᵀ)^(n+1) * oneName g) =
+      ∑ i, if g i = i then (aliases q i)^(2*n+1) else 0 := by
+  rw [active_moment]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases e : g i = i
+  · simp [e]
+  · simp [e, mt (faithful i) e]
+
+/-- For fixed context, a permutation of the actual occupied packet
+labels taking each equivalence to the other transports every multiplicity. -/
+theorem aliases_exchange (q : E → X) (swap : Equiv.Perm E)
+    (pairs : ∀ i j, q (swap i) = q (swap j) ↔ q i = q j) (i : E) :
+    aliases q (swap i) = aliases q i := by
+  unfold aliases
+  rw [← Equiv.sum_comp swap (fun j => if q (swap i) = q j then (1 : ℝ) else 0)]
+  simp only [pairs]
+
+end Receipt
+
+/-- Chronological implementation of two necessary terms on pre-filled bits.
+The second and third components are returned scratch registers. -/
+def serviceFour (a u v b h k s : Bool) : Bool × Bool × Bool × Bool :=
+  let s1 := s ^^ (a && h)
+  let b1 := b ^^ (a && k)
+  let h1 := h ^^ v
+  let k1 := k ^^ u
+  (b1 ^^ (a && k1), h1 ^^ v, k1 ^^ u, s1 ^^ (a && h1))
+
+theorem service_word_four :
+    ∀ a u v b h k s, serviceFour a u v b h k s =
+      (b ^^ (a && u), h, k, s ^^ (a && v)) := by decide
+
+def directService (a base u v t b h k s : Bool) : Bool × Bool × Bool × Bool :=
+  let (br,hr,kr,sr) := serviceFour a u v b h k s
+  let bs := br ^^ (sr && t)
+  let sr' := sr ^^ (a && hr)
+  let hr' := hr ^^ v
+  let sr'' := sr' ^^ (a && hr')
+  let hr'' := hr' ^^ v
+  ((bs ^^ (sr'' && t)) ^^ base, hr'', kr, sr'')
+
+theorem service_word_all (a base u v t b h k s : Bool) :
+    directService a base u v t b h k s =
+      (b ^^ (base ^^ (a && (u ^^ (t && v)))), h, k, s) := by
+  unfold directService
+  rw [service_word_four]
+  cases a <;> cases v <;> cases t <;> simp <;>
+    cases b <;> cases h <;> cases u <;> cases base <;> cases s <;> rfl
+
+/-- A disturbance of h and/or k at the first contact must be cancelled
+at the second. Besides their return, check the actual s and b bits. -/
+def surviveTwo (a vh vk loss : Bool) : ℤ :=
+  4 * ∑ p : Bool, ∑ q : Bool,
+    if p = q ∧ (a && (p && vh)) = false ∧ (a && (p && vk)) = loss then 1 else 0
+
+theorem service_gain (a vh vk : Bool) :
+    surviveTwo a vh vk false - surviveTwo a vh vk true =
+      if a && vh then 4 else if a && vk then 0 else 8 := by
+  cases a <;> cases vh <;> cases vk <;> decide
+
+
+section Growing
+
+variable {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+
+/-- The open shift alone lacks precisely the incoming birth complement.
+There is no need to choose an auxiliary rotation of those inputs. -/
+theorem open_incoming (P Q : Matrix X X ℝ) (S : Matrix Y X ℝ) (W : Matrix Y Y ℝ)
+    (pp : P * Pᴴ = P) (qq : Q * Qᴴ = Q) (ww : W * Wᴴ = W) (parts : P + Q = 1) :
+    W - (W * S * Q) * (W * S * Q)ᴴ =
+      (W * S * P) * (W * S * P)ᴴ + W * (1 - S * Sᴴ) * Wᴴ := by
+  have part (A : Matrix X X ℝ) (h : A * Aᴴ = A) :
+      (W * S * A) * (W * S * A)ᴴ = W * S * A * (W * S)ᴴ := by
+    rw [Matrix.conjTranspose_mul, ← Matrix.mul_assoc,
+      Matrix.mul_assoc (W * S) A, h]
+  have joined : (W * S * P) * (W * S * P)ᴴ + (W * S * Q) * (W * S * Q)ᴴ =
+      W * (S * Sᴴ) * Wᴴ := by
+    rw [part P pp,part Q qq,← Matrix.add_mul,← Matrix.mul_add,parts,Matrix.mul_one,
+      Matrix.conjTranspose_mul]
+    simp only [Matrix.mul_assoc]
+  rw [Matrix.mul_sub,Matrix.mul_one,Matrix.sub_mul,ww,← joined]
+  abel
+
+/-- The input and output maps at the handoff need not coincide on the
+last active input. Each operator is compared in its own space. -/
+theorem paid_handoff (p q u : Matrix X X ℝ) (P Q U : Matrix Y Y ℝ)
+    (T I : Matrix Y X ℝ)
+    (left : Uᴴ * U = 1) (right : u * uᴴ = 1)
+    (p₀ : pᴴ = p) (p₁ : Pᴴ = P) (q₀ : qᴴ = q) (q₁ : Qᴴ = Q)
+    (move : U * T = I * u) (active : P * T = T * p) (delayed : Q * I = I * q) :
+    let c := q * u * p
+    let C := Q * U * P
+    C * T = I * c ∧ Cᴴ * I = T * cᴴ ∧
+    (Cᴴ * C) * T = T * (cᴴ * c) ∧ (C * Cᴴ) * I = I * (c * cᴴ) := by
+  have backward : Uᴴ * I = T * uᴴ := by
+    calc
+      _ = Uᴴ * (I * (u * uᴴ)) := by rw [right,Matrix.mul_one]
+      _ = _ := by
+        rw [← Matrix.mul_assoc I, ← move, ← Matrix.mul_assoc,
+            ← Matrix.mul_assoc, left, Matrix.one_mul]
+  have f : Q * U * P * T = I * (q * u * p) := by
+    rw [Matrix.mul_assoc, active, ← Matrix.mul_assoc,
+        Matrix.mul_assoc Q U, move, ← Matrix.mul_assoc Q I, delayed]
+    simp only [Matrix.mul_assoc]
+  have h : (Q * U * P)ᴴ * I = T * (q * u * p)ᴴ := by
+    simp only [Matrix.conjTranspose_mul,p₀,p₁,q₀,q₁, Matrix.mul_assoc]
+    rw [delayed, ← Matrix.mul_assoc Uᴴ,backward, ← Matrix.mul_assoc,
+      ← Matrix.mul_assoc,active]
+    simp only [Matrix.mul_assoc]
+  refine ⟨f,h,?_,?_⟩
+  · rw [Matrix.mul_assoc,f,← Matrix.mul_assoc,h,Matrix.mul_assoc]
+  · rw [Matrix.mul_assoc,h,← Matrix.mul_assoc,f,Matrix.mul_assoc]
+
+end Growing
+
+
+section
+/-- Valid pairs occupy at most four sevenths of even the largest
+permitted one-slot readout on the full four-letter alphabet. -/
+theorem valid_port_ratio (v e : ℝ) (hv : 4 ≤ v) (he : e ≤ v ^ 2 - v) :
+    v + e ≤ 4 / 7 * (v ^ 2 + e) := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr hv) (show 0 ≤ v by linarith)]
+
+/-- Gain in valid rank for nested product projections. All old invalid
+labels remain present in the rank on the right hand side. -/
+theorem valid_rank_gain (v : ℝ) (hv : 4 ≤ v) (l : List (ℝ × ℝ))
+    (h : ∀ t ∈ l, 0 ≤ t.1 ∧ t.1 ≤ t.2 ∧ t.2 ≤ v^2 - v) :
+    let C := fun a : ℝ × ℝ => v + a.1
+    let D := fun a : ℝ × ℝ => v + a.2
+    let A := fun a : ℝ × ℝ => v^2 + a.1
+    let B := fun a : ℝ × ℝ => v^2 + a.2
+    (l.map C).prod ≤ (4/7 : ℝ)^l.length * (l.map A).prod ∧
+    (l.map A).prod ≤ (l.map B).prod ∧
+    0 ≤ (l.map A).prod ∧
+    ((4/7 : ℝ) * ((l.map D).prod - (l.map C).prod) ≤
+      (4/7 : ℝ)^l.length * ((l.map B).prod - (l.map A).prod)) := by
+  dsimp only
+  induction l with
+  | nil => simp
+  | cons t l ih =>
+    have ht := h t (List.mem_cons_self ..)
+    obtain ⟨hc, hab, ha, hg⟩ := ih (fun u hu => h u (List.mem_cons_of_mem _ hu))
+    have ca := valid_port_ratio v t.1 hv (ht.2.1.trans ht.2.2)
+    have db := valid_port_ratio v t.2 hv ht.2.2
+    have pn : 0 ≤ (4/7 : ℝ)^l.length := by positivity
+    have cn : 0 ≤ v + t.1 := by linarith [ht.1]
+    have dn : 0 ≤ v + t.2 := by linarith [ht.1, ht.2.1]
+    have an : 0 ≤ v^2 + t.1 := add_nonneg (sq_nonneg _) ht.1
+    have ab : v^2 + t.1 ≤ v^2 + t.2 := by linarith [ht.2.1]
+    simp only [List.map_cons, List.prod_cons, List.length_cons, pow_succ (4/7 : ℝ) l.length]
+    refine ⟨?_, mul_le_mul ab hab ha (an.trans ab),mul_nonneg an ha,?_⟩
+    · have g := (mul_le_mul_of_nonneg_left hc cn).trans
+        (mul_le_mul_of_nonneg_right ca (mul_nonneg pn ha))
+      linarith only [g]
+    · have h₁ := mul_le_mul_of_nonneg_left hg dn
+      have h₂ := mul_le_mul_of_nonneg_right db (mul_nonneg pn (sub_nonneg.mpr hab))
+      have h₃ := mul_le_mul_of_nonneg_left hc
+        (mul_nonneg (show (0:ℝ) ≤ 4/7 by norm_num) (sub_nonneg.mpr ht.2.1))
+      linarith only [h₁, h₂, h₃]
+
+/-- The saving on the two ends already includes their whole logarithmic
+feedback and the shorter initial loss. -/
+theorem strict_full_gap (t R j H : ℝ) (ht : 4 ≤ t) (hr : 0 ≤ R)
+    (hp : 0 ≤ j) (bound : 49*H ≤ 32*j*R) :
+    (19/196 : ℝ)*t*j*R ≤ (t-1)*j*R-t*H := by
+  linarith only [mul_le_mul_of_nonneg_left bound (show 0 ≤ t by linarith),
+    mul_nonneg (sub_nonneg.mpr ht) (mul_nonneg hp hr)]
+
+/-- A single rotation at a lost input can decrease the price even if
+the adverse direction reappears in the following loss. -/
+theorem strict_rotation (z s : ℝ) (hz : 0 < z) (hs : 0 < s) (hu : s < 1) :
+    1-z < (1-z*s)*(1-z*(1-s)) := by
+  have h := mul_pos (mul_pos (sq_pos_of_pos hz) hs) (sub_pos.mpr hu)
+  linarith only [h]
+
+end
+
+
+section
+variable {I E : Type*} [Fintype I]
+
+/-- A visible refusal needs a refused local contact, and any local refusal
+prevents joint use. Nothing here assumes a product distribution. -/
+theorem isolated_to_joint
+    (fail : (I → E) → (I → E) → ℝ)
+    (part : I → (I → E) → (I → E) → ℝ)
+    (locality : ∀ i a b c d, a i = c i → b i = d i → part i a b = part i c d)
+    (mono : ∀ i a b, part i a b ≤ fail a b)
+    (cover : ∀ a b, fail a b ≤ ∑ i, part i a b)
+    (bounded : ∀ a b, fail a b ≤ 1)
+    (same : ∀ a, fail a a = 0)
+    (isolated : ∀ i a b, a i ≠ b i → (∀ j, j ≠ i → a j = b j) → fail a b = 1)
+    (a b : I → E) :
+    (a = b → fail a b = 0) ∧ (a ≠ b → fail a b = 1) := by
+  refine ⟨fun h => h ▸ same _, ?_⟩
+  intro h
+  classical
+  obtain ⟨i,hi⟩ : ∃ i, a i ≠ b i := by
+    by_contra! hn
+    exact h (funext hn)
+  let c := Function.update a i (b i)
+  have ci : c i = b i := by simp [c]
+  have cj : ∀ j, j ≠ i → a j = c j := by
+    intro j hj
+    simp [c,hj]
+  have one : fail a c = 1 := isolated i a c (ci.symm ▸ hi : a i ≠ c i) cj
+  have u := cover a c
+  have other : ∀ j ∈ Finset.univ.erase i, part j a c ≤ 0 := by
+    intro j hj
+    rw [locality j a c a a rfl (cj j (Finset.mem_erase.mp hj).1).symm,← same a]
+    exact mono j a a
+  have s := Finset.sum_nonpos other
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i),
+      locality i a c a b rfl ci,one] at u
+  exact le_antisymm (bounded a b) (by linarith [mono i a b])
+
+/-- If the lowest-weight-error sector is empty, a spare unread bit would
+already contribute a strictly positive first-order coefficient. -/
+theorem paid_read_width (s k e : ℕ)
+    (degree_one : s = e + (k+s)) : k = 0 := by
+  omega
+
+omit [Fintype I] in
+/-- The global verifier can pair old labels without erasing the physical
+letters. A local witness suffices to exclude every proper sublist. -/
+theorem whole_sublist {X : Type*} (inv : (I → X) → (I → X))
+    (active : (I → X) → Prop)
+    (all : ∀ x, active x → ∀ i, inv x i ≠ x i)
+    (a b : I → X) (i : I) (h : a i = b i) :
+    (a = b ∨ (active a ∧ inv a = b)) ↔ a = b := by
+  refine ⟨?_, Or.inl⟩
+  rintro (r | ⟨w,r⟩)
+  · exact r
+  · exact False.elim (all a w i ((congrFun r i).trans h.symm))
+
+/-- Two continuations per orbit, counting both representatives of the
+retained pair. Counts are taken on the same paid alphabet. -/
+theorem whole_moment {X : Type*} [Fintype X] [DecidableEq X]
+    (swap : X → X) (h : Function.Involutive swap) (free : ∀ u, swap u ≠ u)
+    (step : X → X) :
+    let entry := fun x y => if y = x ∨ y = swap x then (1 : ℕ) else 0
+    ∑ x, ∑ y, entry x y * entry (step x) y =
+       2 * ((∑ x, if step x = x then 1 else 0) +
+            (∑ x, if step x = swap x then 1 else 0)) := by
+  intro entry
+  rw [← Finset.sum_add_distrib,Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun x _ => ?_)
+  have row : ∀ y, entry x y = (if y = x then 1 else 0) +
+          (if y = swap x then 1 else 0) := by
+    intro y
+    by_cases hy : y = x
+    · simp [entry,hy,(free x).symm]
+    · simp [entry,hy]
+  simp_rw [row,add_mul,ite_mul,one_mul,zero_mul]
+  rw [Finset.sum_add_distrib]
+  simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  by_cases hs : step x = x
+  · simp [hs,entry,(free x).symm,free x]
+  by_cases ht : step x = swap x
+  · simp [ht,entry,h x,free x]
+  · have hh : x ≠ swap (step x) := fun hx => ht ((h _).symm.trans (congrArg swap hx.symm))
+    have hg : swap x ≠ swap (step x) := fun e => hs (h.injective e.symm)
+    simp [entry,hs,ht,hh,hg,Ne.symm hs,Ne.symm ht]
+
+end
+
+
+section
+/-- Paid births at a fixed complete initial filling, with no extra input. -/
+def Birth : ℕ → Type
+  | 0 => Unit
+  | n+1 => Birth n × Bool
+
+/-- Only two distinct continuations in the issued record are used. Their
+particular encodings and even their probabilities are not prescribed. -/
+theorem registered_birth (Y : ℕ → Type) (read : ∀ n, Birth n → Y n)
+    (prev : ∀ n, Y (n+1) → Y n)
+    (retained : ∀ n x b, prev n (read (n+1) (x,b)) = read n x)
+    (two : ∀ n x, ∃ u v : Birth (n+1),
+        prev n (read (n+1) u) = read n x ∧
+        prev n (read (n+1) v) = read n x ∧
+        read (n+1) u ≠ read (n+1) v)
+    (n : ℕ) : Function.Injective (read n) := by
+  induction n with
+  | zero =>
+    change Function.Injective (read 0 : Unit → Y 0)
+    exact fun x y _ => @Subsingleton.elim Unit inferInstance x y
+  | succ n ih =>
+    rintro ⟨x,b⟩ ⟨y,c⟩ h
+    have eq : x = y := ih ((retained n x b).symm.trans
+        ((congrArg (prev n) h).trans (retained n y c)))
+    subst y
+    obtain ⟨⟨u,d⟩,⟨v,e⟩,hu,hv,hne⟩ := two n x
+    have hx := ih ((retained n u d).symm.trans hu)
+    have hy := ih ((retained n v e).symm.trans hv)
+    subst u; subst v
+    cases b <;> cases c
+    · rfl
+    · exfalso
+      apply hne
+      cases d <;> cases e <;> first | rfl | exact h | exact h.symm
+    · exfalso
+      apply hne
+      cases d <;> cases e <;> first | rfl | exact h | exact h.symm
+    · rfl
+
+variable {X : Type*} [Fintype X] [DecidableEq X]
+
+/-- Forward and inverse transfers at the same addressed turn.
+A symmetric difference costs one loss, charged on one of the legs. -/
+def turnCost (j : ℝ) (arrived active : Finset X) : ℝ :=
+  ∑ x : X, if x ∈ arrived ↔ x ∈ active then 0 else j
+
+theorem add_turn_axis (j : ℝ) (a b : Finset X) (x : X) (old : x ∉ b) :
+    turnCost j a (insert x b) - turnCost j a b =
+    if x ∈ a then -j else j := by
+  unfold turnCost
+  rw [← Finset.sum_sub_distrib,Finset.sum_eq_single_of_mem x (Finset.mem_univ _)]
+  · by_cases hx : x ∈ a <;> simp [old,hx]
+  · intro y _ hy
+    simp [hy]
+
+/-- A free one-sided extension test at a reversible turn forces zero
+working loss. It is inadmissible at a protected unequal pair. -/
+theorem free_turn_no_loss (j : ℝ) (hj : 0 < j) (a b : Finset X)
+    (same : a.card = b.card)
+    (test : ∀ x ∈ a, x ∉ b → turnCost j a b ≤ turnCost j a (insert x b)) :
+    a = b := by
+  apply Finset.eq_of_subset_of_card_le _ same.ge
+  intro x hx
+  by_contra hw
+  have h := add_turn_axis j a b x hw
+  rw [if_pos hx] at h
+  linarith [test x hx hw]
+
+end
+
+
+section
+variable {X Y : Type*} [Fintype X] [Fintype Y]
+
+/-- Compare only the measured mass of *two* successive prompt uses.
+On every mandatory returning column K the transport is already certain.
+A faithful incoming population excludes every additional survivor. -/
+theorem double_use_from_mass (μ : X → ℝ) (K T : Matrix Y X ℝ)
+    (pos : ∀ x, 0 < μ x)
+    (sure : ∀ x, (∃ y, K y x ≠ 0) → ∀ y, T y x = K y x)
+    (measured : ∑ x, μ x * ∑ y, T y x ^ 2 = ∑ x, μ x * ∑ y, K y x ^ 2) :
+    T = K := by
+  classical
+  have smaller : ∀ x, ∑ y, K y x ^ 2 ≤ ∑ y, T y x ^ 2 := by
+    intro x
+    by_cases h : ∃ y, K y x ≠ 0
+    · simp only [sure x h,le_refl]
+    · push Not at h
+      rw [show (∑ y, K y x ^ 2) = 0 by simp [h]]
+      exact Finset.sum_nonneg fun i _ => sq_nonneg _
+  have equal := paid_floor μ (fun x => ∑ y, K y x ^ 2) (fun x => ∑ y, T y x ^ 2)
+      pos smaller measured
+  ext y x
+  by_cases h : ∃ y, K y x ≠ 0
+  · exact sure x h y
+  · push Not at h
+    have hs : (∑ y, T y x ^ 2) = 0 := by simpa [h] using (congrFun equal x).symm
+    have hle : T y x ^ 2 ≤ ∑ j, T j x ^ 2 :=
+      Finset.single_le_sum (f:=fun j => T j x ^ 2) (fun j _ => sq_nonneg _) (mem_univ y)
+    rw [h y]
+    nlinarith
+
+variable [DecidableEq Y]
+
+/-- The loss on the same measured transfer is forced after the two-use
+test, even with non-diagonal cuts. -/
+theorem double_use_loss (μ : X → ℝ) (K V : Matrix Y X ℝ) (Q : Matrix Y Y ℝ)
+    (P : Matrix X X ℝ) (isom : Vᴴ * V = P)
+    (proj : Q * Q = Q) (self : Qᴴ = Q) (pos : ∀ x, 0 < μ x)
+    (sure : ∀ x, (∃ y, K y x ≠ 0) → ∀ y, (Q * V) y x = K y x)
+    (measured : ∑ x, μ x * ∑ y, (Q * V) y x ^ 2 = ∑ x, μ x * ∑ y, K y x ^ 2) :
+    ((1-Q)*V)ᴴ * ((1-Q)*V) = P - Kᴴ*K := by
+  have eq := double_use_from_mass μ K (Q*V) pos sure measured
+  rw [← eq, Matrix.conjTranspose_mul, Matrix.conjTranspose_sub,
+      Matrix.conjTranspose_one, self, Matrix.conjTranspose_mul, self]
+  have id : (1-Q)*(1-Q) = 1-Q := by
+    rw [Matrix.sub_mul,Matrix.one_mul,Matrix.mul_sub Q,Matrix.mul_one,proj,sub_self,sub_zero]
+  rw [Matrix.mul_assoc, ← Matrix.mul_assoc (1-Q),id,Matrix.sub_mul,Matrix.one_mul,
+    Matrix.mul_sub,isom,Matrix.mul_assoc, ← Matrix.mul_assoc Q,proj]
+
+end
+
+
+section
+
+variable {I : Type*} [Fintype I]
+
+/-- The variance here is the sum of the diagonal minus the square
+of the Hilbert-Schmidt norm for real self-adjoint loss operators. -/
+def lostVariance (C : Matrix I I ℝ) : ℝ :=
+  ∑ i, (C i i - ∑ k, C i k ^ 2)
+
+/-- The two physical branches must be descendants of the same still
+unresolved event for this to be its measured parent variance. -/
+theorem born_variance (q : ℝ) (C D : Matrix I I ℝ) :
+    lostVariance (q • C + (1-q) • D) =
+      q * lostVariance C + (1-q) * lostVariance D +
+      q * (1-q) * ∑ i, ∑ k, (C i k - D i k)^2 := by
+  unfold lostVariance
+  simp only [Matrix.add_apply,Matrix.smul_apply,smul_eq_mul]
+  rw [Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,
+      ← Finset.sum_add_distrib,← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  have h : (∑ k, (q * C i k + (1-q) * D i k)^2) =
+       q * ∑ k, C i k ^ 2 + (1-q) * ∑ k, D i k ^ 2 -
+          q * (1-q) * ∑ k, (C i k - D i k)^2 := by
+    rw [Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib,
+        ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    ring
+  rw [h]
+  ring
+
+theorem parent_identity (q : ℝ) (C D : Matrix I I ℝ) (hq : 0 < q)
+    (hu : q < 1) (hc : 0 ≤ lostVariance C) (hd : 0 ≤ lostVariance D)
+    (parent : lostVariance (q • C + (1-q) • D) = 0) :
+    C = D ∧ lostVariance C = 0 ∧ lostVariance D = 0 := by
+  classical
+  have hp := sub_pos.mpr hu
+  have weight := mul_pos hq hp
+  have lo := mul_nonneg hq.le hc
+  have hi := mul_nonneg hp.le hd
+  have sq : ∀ i, 0 ≤ ∑ k, (C i k - D i k)^2 :=
+    fun i => Finset.sum_nonneg fun _ _ => sq_nonneg _
+  rw [born_variance] at parent
+  have sum := Finset.sum_nonneg (s:=Finset.univ) (fun i _ => sq i)
+  have bound := mul_nonneg weight.le sum
+  have e : ∑ i, ∑ k, (C i k - D i k)^2 = 0 :=
+    (mul_eq_zero.mp (show q*(1-q) * (∑ i, ∑ k, (C i k - D i k)^2) = 0 by
+      linarith only [parent,lo,hi,bound])).resolve_left weight.ne'
+  refine ⟨?_,?_,?_⟩
+  · ext i j
+    have row := Finset.single_le_sum (s:=Finset.univ) (fun i _ => sq i) (mem_univ i)
+    have entry := Finset.single_le_sum (s:=Finset.univ)
+      (f:=fun k => (C i k-D i k)^2) (fun _ _ => sq_nonneg _) (mem_univ j)
+    have he := entry.trans (row.trans e.le)
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm he (sq_nonneg _)))
+  · exact (mul_eq_zero.mp (show q * lostVariance C = 0 by
+      linarith only [parent,lo,hi,bound])).resolve_left hq.ne'
+  · exact (mul_eq_zero.mp (show (1-q) * lostVariance D = 0 by
+      linarith only [parent,lo,hi,bound])).resolve_left hp.ne'
+
+/-- A controller that is just another fully occupied register cannot
+select a scalar trace by naming a different initial address. -/
+theorem all_settings (w : I → ℝ) (move : I ≃ I) :
+    ∑ i, w (move i) = ∑ i, w i := by
+  exact Fintype.sum_equiv move _ _ (fun _ => rfl)
+
+end
+
+
+end RegisteredComparison
+
+end D0GRExecution

@@ -1,0 +1,117 @@
+def actual_receipt_rows(U,n,back=False,read=False):
+    """2n+2 true emissions, not free initial memory.
+    Transpose propagation describes the probability of a FORWARD
+    suffix ending with the same old question. Nothing physical is
+    run backwards. Only the status and tape cells are inspected.
+    """
+    d=len(U)
+    idx=np.arange(d)
+    z=idx//(d//2)
+    cell=idx//(4**(n-1))%4 if back else idx%4
+    turn=U.T if back else U
+    old=np.eye(d//4**n)[:,:1]
+    f=np.kron([a,p],[a,p])[:,None]
+    for _ in range(n):
+        old=np.kron(old,f)
+    # Each row of a mask is one possible question at a completed turn.
+    def apply(inputs,masks,choices):
+        states=[]
+        histories=[]
+        for goal in choices:
+            for h0,hist in zip(inputs,masks):
+                states.append(product(turn,h0)*goal)
+                histories.append(hist+[goal])
+        return states,histories
+    first=[old]
+    paths=[[]]
+    keep=[((z==i)&(cell==3))[:,None] for i in range(2)]
+    for _ in range(n):
+        first,paths=apply(first,paths,keep[:1])
+    for _ in range(2):
+        first,paths=apply(first,paths,keep)
+    for _ in range(n):
+        first,paths=apply(first,paths,[(cell==b)[:,None] for b in range(4)])
+    return (np.hstack(first),paths,old) if read else np.hstack(first)
+
+
+def basis_by_rows(A,count):
+    from scipy.linalg import qr
+    return qr(A.T,mode="economic",pivoting=True)[2][:count]
+
+
+def calibrated_relative_receipt(U,Y,n,old=False,report=True,steps=6):
+    """Real measurements use the same preparation on all input
+    and output histories. All reported traces are compared against
+    the complete matrices AFTER reconstruction. Column rescaling
+    is harmless in both rectangular bases and their minors.
+    """
+    X=actual_receipt_rows(U,n)
+    L=actual_receipt_rows(U,n,True)
+    X=X/np.linalg.norm(X,axis=0)
+    L=L/np.linalg.norm(L,axis=0)
+    rank=2*4**n
+    Q=U-Y
+    D=product(L.T,Q,X)
+    other=product(L.T,U+Y,X)
+    cut=1.e-8
+    def num(B):
+        return int(np.linalg.matrix_rank(B,tol=cut))
+    need(num(X)==num(L)==num(product(L.T,X))==2*rank,"both histories cover four active work coordinates per cell")
+    need(num(Q)==num(D)==rank,"saturation on two actual preparations of the same old name")
+    need(num(other)>rank,"a false relative choice of sign is detectable")
+    cols=basis_by_rows(D.T,rank)
+    rows=basis_by_rows(D[:,cols],rank)
+    A=L[:,rows].T
+    B=X[:,cols]
+    M=D[rows,:][:,cols]
+    need(np.linalg.cond(M)<1.e7,"resolved return minor")
+    inv=np.linalg.inv(M)
+    first=product(inv,A,Q,Q,B)
+    result=[np.trace(first)]
+    close(result[0],np.trace(Q),"first full difference only from two calls",3.e-8)
+    close(product(Q,B,inv,A,Q),Q,"full change saturated by actual history responses",2.e-8)
+    # All higher relative moments, with every passive axis retained.
+    powers=[np.eye(len(U))]
+    controls=[np.eye(len(U))]
+    for j in range(1,steps+1):
+        powers.append(product(powers[-1],U))
+        controls.append(product(controls[-1],Y))
+    for j in range(2,steps+1):
+        items=[np.trace(product(inv,A,Q,controls[i],powers[j-1-i],Q,B)) for i in range(j)]
+        result.append(sum(items))
+        close(result[-1],np.trace(powers[j]-controls[j]),"actual relative higher harmonics",3.e-7)
+    if report:
+        print("rank saturation from same old data",n,"pairs, control" if old else "pairs, two fields",
+              "axes",len(U),"rank, opposite rank",rank,num(other),
+              "minimum cross singular",np.linalg.svd(M,compute_uv=False)[-1],
+              "first relative moment",result[0],"harmonics",steps,flush=True)
+    return np.array(result)
+
+
+def genuine_two_field_test():
+    """Never feed a mismatch, never insert free stages. Compare a
+    true neighboring field, the old unchanged question, and an
+    independent hidden action in a case where the bound is violated.
+    """
+    for n in (1,2):
+        U,Y,N=real_return_pair((0.,0.),0,n)
+        R,_,_=real_return_pair((.012,.009),0,n)
+        calibrated_relative_receipt(U,Y,n,old=True)
+        nums=calibrated_relative_receipt(U,R,n)
+        close(nums[0],16*p**2*((p**6)**2-(p**6+.042)**2),
+              "actual field change and first moment",3.e-8)
+        paired=real_return_pair((.03,-.03),0,n)[0]
+        same=calibrated_relative_receipt(U,paired,n)
+        close(same,np.zeros_like(same),"unchanged sum, six true moments",1.e-9)
+        if n==1:
+            num=probability_cross(U,R)
+            close(num,nums[0],"all rows versus probability only")
+            close(probability_cross(-U,-R),num,"real global phase is not resolved by the old returns")
+            arm=[probability_cross(U,real_return_pair(what,0,1)[0]) for what in ((.012,0.),(0.,.012))]
+            direct=16*p*p*(p**12-(p**6+.024)**2)
+            close(arm,[direct,direct],"same true first comparison from both raw distributions")
+            close(arm[0],arm[1],"actual two address sensitivities from return probabilities")
+            close(probability_cross(U,paired),0.,"opposite probe reconstructed from all probabilities",3.e-10)
+            print("measured equal single-arm increments",arm,flush=True)
+    unseen_address_test()
+

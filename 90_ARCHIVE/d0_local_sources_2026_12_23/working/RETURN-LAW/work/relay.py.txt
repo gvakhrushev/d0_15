@@ -1,0 +1,58 @@
+from itertools import product as tuples
+from functools import lru_cache
+from collections import defaultdict,deque,Counter
+# Each tuple is affine bit over (z,e,r,s,1). Fresh pairs prepared 11 by X,G.
+begin=(1,2,8,8,8)
+end=(1,2,9,9,8)
+letters=[(i,j) for i in range(4) for j in range(5) if i!=j]
+def apply(k,gate):
+    i,j=gate
+    return k[:i]+(k[i]^k[j],)+k[i+1:]
+def go(k,word):
+    for op in word:k=apply(k,op)
+    return k
+dist={end:0}
+queue=deque([end])
+while queue:
+    h=queue.popleft()
+    for op in letters:
+        u=apply(h,op)
+        if u not in dist:
+            dist[u]=dist[h]+1
+            queue.append(u)
+def minimal(w):
+    paths={begin:0}
+    for i,op in enumerate(w):
+        for u,depth in list(paths.items()):
+            v=apply(u,op)
+            if v not in paths or paths[v]>depth+1:
+                paths[v]=depth+1
+    return paths[end] == len(w)
+def word(W):
+    return ' '.join('zert'[l]+'+'+'zert1'[r] for l,r in W)
+def walk(hist,words,L):
+    h=hist[-1]
+    left=L+1-len(hist)
+    if h==end:
+        if left or len(words)==1:return
+        ans={}
+        for W in words:
+            a,b,c,d,_=go((1,2,4,8,16),W)
+            if (a^b^c^d)&15 != 15:continue
+            if not minimal(W):continue
+            ans[(a,b,c,d)]=W
+        if len(ans)>=2 and any(b!=2 and a==1 for a,b,c,d in ans) and any(b==2 and a==1 for a,b,c,d in ans):
+            print("FOUND",L,hist,{k:word(w) for k,w in ans.items()},flush=True)
+            yield hist,ans
+        return
+    nxt=defaultdict(list)
+    for op in letters:
+        k=apply(h,op)
+        if k not in hist and dist[k]<left:
+            nxt[k].append(op)
+    for k,ops in nxt.items():
+        yield from walk(hist+[k],[w+[op] for w in words for op in ops],L)
+for L in range(2,9):
+    print('length',L,flush=True)
+    for i,_ in enumerate(walk([begin],[[]],L)):
+        if i>=4:quit()

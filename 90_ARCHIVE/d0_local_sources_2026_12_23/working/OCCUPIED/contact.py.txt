@@ -1,0 +1,233 @@
+def occupied_contact_formula(q,powers):
+    """The full D8 work reserve, with a diagonal controller on the two
+    already existing bits t and e. No scalar amplitude is fed to a gate."""
+    q=np.asarray(q)
+    gamma=-p**6-2*sum(q)
+    var=(q[0]+p*q[1])/(2*p**4)
+    M=np.array([8*p**8*(1-var),4*p**5*(p**4+p**2+2*p**3*var)])
+    dM=4*p**4*np.array([[-1.,-p],[1.,p]])
+    angle=np.asarray(powers)*ALPHA
+    delta=2*a*np.cos(angle-ALPHA)-2*p
+    g=-64*p**2*gamma-2*p*(delta@dM)
+    return gamma,M,delta,g
+
+
+def occupied_contact_matrix(N,powers,n=1,by_status=False):
+    d=len(N)//2
+    g=np.array([[a,-p],[p,a]])
+    B=np.kron(g.T,g.T)
+    cells=[]
+    for k in (0,*powers):
+        R=np.eye(4)
+        R[np.ix_([1,3],[1,3])]=np.linalg.matrix_power(g,int(k))
+        cells.append(product(R,B))
+        close([np.trace(cells[-1]),np.trace(cells[-1][::-1])],
+              [2*p+2*a*math.cos((k-1)*ALPHA),0.],"both ordinary and flipped cell traces")
+    i=np.arange(2*d)
+    code=i//d if by_status else (i//(d//2)%2)
+    v=(i//(d//8)%2)*(1+code)
+    blocks=np.array(cells)[v]
+    blocks[:d]=blocks[:d,::-1]
+    op=np.einsum("ijk,il->ijlk",blocks,N).reshape(8*d,8*d)
+    rest=4**(n-1)
+    return np.kron(op,np.eye(rest)).reshape(2*d,4,rest,-1).transpose(
+        0,2,1,3).reshape(8*d*rest,-1)
+
+
+def occupied_contact_field(q,powers,n=1,extra=0):
+    N=short_record(*q,uniform=True,extra=extra,detail=True)[0]
+    U=occupied_contact_matrix(N,powers,n)
+    d=len(N)//2
+    gamma,M,delta,g=occupied_contact_formula(q,powers)
+    # The old reference is o. Its first column of the 10 status block
+    # independently measures the two components in the charged reserve.
+    col=(N[d:,0]**2).reshape(2,2,2,-1)
+    close(col[:,:,1].sum(axis=(1,2)),4*p**3*gamma**2*M,"reachable old names on both t branches")
+    tr=4*p*d-16*p**2*(1-gamma**2)+sum(delta*(d/4-2*p*M))
+    close(np.trace(U),tr,"same field inputs and every occupied register")
+    return U,N,g
+
+
+def occupied_contact_word(N,sign,word=None,by_status=False):
+    """One lookup of N on s, restorable z, both r,s actually issued.
+    t,l,e are work bits. In the small literal check use l as e."""
+    d=len(N)//2
+    z,t,e,r,s=4*d,2*d,max(d//2,4),2,1
+    pre=[(0,r),(-1,r),(0,s),(-1,s),(0,s),(s,z),(z,s),(s,z)]
+    switch=(z,t if sign==1 else r)
+    controls=[e,s if by_status else t,z]
+    pulse=[]
+    for i in range(8):
+        gray=i^(i>>1)
+        j=(i+1)%8
+        ix=(gray^j^(j>>1)).bit_length()-1
+        inv=bin(gray).count("1")%2==0
+        if inv:
+            pulse.append((0,r))
+        pulse.extend([(-1,r),(-1,r)])
+        if inv:
+            pulse.append((0,r))
+        pulse.append((controls[ix],r))
+    post=[switch]+pulse+[switch,(s,r),(0,z),(z,s),(s,z)]
+    need(len(post)+len(pre)==46,"every control and inverse charged")
+    I=np.eye(8*d)
+    ids=np.arange(8*d)
+    def gate(key):
+        control,i=key
+        if control==-1:
+            return a*I+p*np.where(ids&i,1.,-1.)[:,None]*I[ids^i]
+        return I[ids^np.where(ids&control,i,0)] if control else I[ids^i]
+    if word is None:
+        labels=(ids&~(z|s))//4+(ids&s)*(z//4)
+        mid=[N[labels[:,None],labels[None,:]]*((ids[:,None]&(z|r))==(ids[None,:]&(z|r)))]
+    else:
+        mid=[gate(key) for key in word]
+    g=np.array([[a,-p],[p,a]])
+    J=np.kron(np.eye(2*d),np.kron(np.eye(2),g[:,:1]))
+    ops=[gate(key) for key in pre]+mid+[gate(key) for key in post]
+    U=I
+    prefix=[]
+    for j,op in enumerate(ops):
+        U=product(op,U)
+        prefix.append(product(U,J))
+        if j==len(ops)-2:
+            close(prefix[-1][(ids&z)==0],0.,"a constant before restoration from s alone")
+    powers=(16,0) if sign==1 else (0,-16)
+    if d==4:
+        # The second work bit plays the role of the reserve in this
+        # separate exact check, so the axis partition has width one.
+        B=np.kron(g.T,g.T)
+        test=np.kron(N,B)
+        active=1 if sign==1 else 3
+        axes=[4*(d+1),4*(d+3)] if by_status else [4*active,4*(d+active)]
+        for base in axes:
+            pos=[base+1,base+3]
+            test[pos]=product(np.linalg.matrix_power(g,sign*16),test[pos])
+        test[:4*d]=test[:4*d].reshape(-1,4,8*d)[:,::-1].reshape(4*d,-1)
+    else:
+        test=occupied_contact_matrix(N,powers,by_status=by_status)
+    close(U,test,"actual occupied outcome word, including every error",3.e-10)
+    close(product(U.T,U),I,"restorable full record",4.e-10)
+    counts=occupied_count(ops) if word is not None else None
+    return U,np.array(prefix),counts
+
+
+def occupied_coincidence(joint):
+    """Book 00.3c on a pair of real reported names, both columns occupied."""
+    P=joint/joint.sum()
+    u,v=P.sum(axis=1),P.sum(axis=0)
+    J=(P**2).sum()
+    M=(P*np.outer(u,v)).sum()
+    K=(u**2).sum()*(v**2).sum()
+    d=J-2*M+K
+    close(d,((P-np.outer(u,v))**2).sum(),"collision law")
+    close(d,2*(v[0]*v[1])**2*((P[:,0]/v[0]-P[:,1]/v[1])**2).sum(),"operational tag test")
+    return d
+
+
+def occupied_contact_test():
+    Q=np.array([.009,-.005])
+    g=np.array([[a,-p],[p,a]])
+    h=1.e-18
+    prefixes=[]
+    for powers in [(16,0),(0,-16),(0,0),(8,8)]:
+        gamma,M,delta,gain=occupied_contact_formula(np.zeros(2),powers)
+        U,N,_=occupied_contact_field(np.zeros(2),powers)
+        d=len(N)//2
+        same=powers[0]==powers[1]
+        if not same:
+            sign=1 if powers[0] else -1
+            word,pre,_=occupied_contact_word(N,sign)
+            close(word,U,"same reserve and old address")
+            prefixes.append(pre)
+        ref=occupied_contact_matrix(N,(0,0))
+        occupied_record_check(U,N,powers==(0,0),powers==(0,0))
+        # Check each complete ordinary old work name on arbitrary inputs.
+        rows=U.reshape(2*d,4,-1)
+        old=ref.reshape(2*d,4,-1)
+        close(np.einsum("aij,aik->ajk",rows,rows),np.einsum("aij,aik->ajk",old,old),"every former sharp record")
+        # One zero-discrepancy single blank extends the passive one-wire test.
+        j=np.kron(np.eye(2*d),np.kron(np.eye(2),g[:,:1]))
+        close(product(U,j),product(ref,j),"own old r and a free s")
+        b=1-np.arange(8*d)//(4*d)
+        sbit=np.diag(((np.arange(8*d)%2)==b)*1.)
+        close(product(U.T,sbit,U),product(ref.T,sbit,ref),"second line has its own exact effect")
+        # Reach 00 on the first call from the fresh state. The 00
+        # confirmed old input of the next call needs z=1, not z=0.
+        fresh=np.kron(np.eye(2*d)[:,0:1],np.kron(g[:,:1],g[:,:1]))
+        need(product(U,fresh)[4*d,0]**2>.1,"reachable fully registered old status")
+        # From z=1,o use the 11 status-preserving block to see t,e.
+        col=U[4*d:,4*d].reshape(2,2,2,-1,2,2)
+        joint=(col[:,:,1]**2).sum(axis=(1,2,4)).T
+        close(joint.sum(axis=0),4*p**2*gamma**2*M,"two occupied paths from a single origin")
+        pred=p**2+p**2*np.cos((np.asarray(powers)-1)*ALPHA)**2
+        close(joint[0]/joint.sum(axis=0),pred,"local first-line failure detects the other bit")
+        defect=occupied_coincidence(joint)
+        if same:
+            close([gain[0]-gain[1],defect],0.,"identical tag responses give equal weights")
+        else:
+            need(abs(gain[0]-gain[1])>.15 and defect>1.e-5,"two occupied controllers give unequal weights")
+        for q in [np.zeros(2),Q]:
+            for n,extra in [(1,0),(1,2),(2,0)]:
+                raw=np.array([np.trace(occupied_contact_field(q+1j*h*v,powers,n,extra)[0]).imag/h
+                              for v in np.eye(2)])
+                close(raw,occupied_contact_formula(q,powers)[3],"both derivatives on actual full work")
+        print("Occupied tag",powers,"first-yes",pred.tolist(),"defect",defect,
+              "raw/K",gain.tolist(),"relative", (gain/gain.mean()).tolist(),flush=True)
+    close(prefixes[0],prefixes[1],"all intermediate states, even when only s is blank")
+
+
+def occupied_contact_literal(word,N,axis):
+    runs=[]
+    data=[]
+    for sign in (1,-1):
+        U,trail,cost=occupied_contact_word(N,sign,word)
+        runs.append(trail)
+        data.append((np.trace(U),cost))
+    close(runs[0],runs[1],"all old names, same fresh prehistory even if only s is free",2.e-10)
+    need(data[0][1]==data[1][1],"actual time and gross price of the two controls")
+    middle,_,mc=occupied_contact_word(N,-1,word,True)
+    need(mc==data[0][1],"same charge as the intervening equal-weight controller")
+    data.append((np.trace(middle),mc))
+    print("Occupied preserving every name, literal",axis,data,flush=True)
+    return np.array([t for t,_ in data[:2]])
+
+
+def occupied_literal_contrast(both):
+    """A change in a leading trace gives a nonzero change of the whole price."""
+    need(len(both)==2,"both independent equal-q field questions")
+    v=np.asarray(both[0])-np.asarray(both[1])
+    leading=8*p*(math.cos(4*ALPHA)*math.sin(4*ALPHA))**4
+    old=leading*(1-math.cos(80*ALPHA))*math.cos(6*ALPHA)**2
+    new=leading*(2*a*math.cos(15*ALPHA)-2*p)
+    close(v[0],[-old,old],"old name contrast with opposite signs")
+    close(v[1,0],new,"different complete returns while every work name stays fixed")
+    for L,val in [(250,old),(146,new)]:
+        need(abs(val)>.1 and abs(math.cos(L*ALPHA))>.05,"nonzero marked leading response")
+        need(math.log10(128/abs(val*math.cos(L*ALPHA)))+
+             L*math.log10(BETA/(22*L))< -450,"every remaining harmonic is negligible")
+    close(v[1,1],0.,"the other control acts on an orthogonal unused work axis")
+    print("Occupied literal trace contrasts",v.tolist(),flush=True)
+
+
+def occupied_intermediate():
+    """Actual adjacent price alternatives at the same gross clock cost."""
+    h=1.e-18
+    for q in [np.zeros(2),np.array([.009,-.005])]:
+        m,N,_=occupied_contact_field(q,(16,0))
+        z=occupied_contact_field(q,(0,-16))[0]
+        mid=occupied_contact_word(N,-1,by_status=True)[0]
+        gamma,M,Delta,_=occupied_contact_formula(q,(0,-16))
+        d=len(N)//2
+        close(np.trace(mid),4*p*d-16*p**2*(1-gamma**2)+Delta[1]*(d/2-2*p*sum(M)),
+              "exact heat harmonics on the comparator that uses the new status")
+        result=np.array([np.trace(v) for v in (m,mid,z)])
+        need(min(np.diff(result))>d/10,"same-length balanced price is strictly in the middle")
+        for n in [1,2]:
+            def trace(q):
+                N=short_record(*q,uniform=True,detail=True)[0]
+                return np.trace(occupied_contact_matrix(N,(0,-16),n,True))
+            slope=[trace(q+1j*h*v).imag/h for v in np.eye(2)]
+            close(slope,-64*p**2*gamma,"same weights at actual middle wiring")
+        print("Occupied three first traces",result.tolist(),"balanced",slope,flush=True)
+

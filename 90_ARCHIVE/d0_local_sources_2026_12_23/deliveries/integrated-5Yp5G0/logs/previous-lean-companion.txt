@@ -1,0 +1,12 @@
+d55d7243cd820e5790cc4cbe482e645586f25ccc
+61b1ce289008a19b492ec65e4813dfe1d6011497
+Lean full file, exit code 0, warnings as errors
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+       0
+Git patch, clean index over base, identical tree
+61b1ce289008a19b492ec65e4813dfe1d6011497
+ 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md  | 239 ++++++++++++++++++
+ .../sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md       |   4 +
+ .../followups/2026-12-18/D0GRExecution.lean        | 176 ++++++++++++++
+ .../followups/2026-12-18/check_gr_execution.py     | 269 +++++++++++++++++++++
+ 4 files changed, 688 insertions(+)

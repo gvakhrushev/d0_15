@@ -1,0 +1,130 @@
+
+def fixed_spectrum(n, q):
+    """Build an extension on exactly the paid memory, unchanged on
+    work x status x new pair x arbitrary older pairs. No initial-state
+    replacement. Orthogonal real coordinates at the period boundary.
+    """
+    from scipy.linalg import block_diag, null_space
+    def pinv(U):
+        left, val, right = np.linalg.svd(U, full_matrices=False)
+        take = val > 1.e-10
+        return product(right[take].T/val[take], left[:, take].T)
+    g = np.array([[a, -p], [p, a]])
+    c = (1-2*q)**2
+    ht, st = 2*c-1, 2*np.sqrt(c*(1-c))
+    D = np.array([[ht, -st], [st, ht]])
+    k = 4
+    port = np.kron(g, np.eye(2))
+    N = product(port.T, block_diag(np.eye(2), D), port)
+    rest = 4**(n-1)
+    s, full = k*rest, k*4*rest
+    B = np.kron(g.T, g.T)
+    tape = B[0, :, None]
+    J = np.kron(np.kron(np.eye(k), tape), np.eye(rest))
+    M = product(np.diag([p*p, p*p, p, p]), N)
+    a0 = np.eye(k)
+    for _ in range(n-1):
+        a0 = np.kron(a0, tape)
+    def lap(Q):
+        slot = block_diag(np.kron(np.eye(2), B[::-1]), np.kron(np.eye(2), B))
+        data = np.kron(product(slot, np.kron(Q, np.eye(4))), np.eye(rest))
+        return data.reshape(k, 4, rest, -1).transpose(0, 2, 1, 3).reshape(full, -1)
+    old = lap(N)
+    target = product(old, J)
+    C = product(J.T, target)
+    slot = a0
+    past = []
+    for j in range(n):
+        past.append(slot)
+        slot = product(C, slot)
+    close(slot, product(past[-1], M), "end of compression")
+    span = np.hstack(past)
+    I = np.eye(s)
+    tail = null_space(span.T)
+    need(tail.shape[1] == s-n*k, "independent turns")
+    nil = product(tail.T, C, tail)
+    close(product(tail.T, C, span), 0., "reducing subspace forward")
+    close(product(tail.T, C.T, span), 0., "reducing subspace backwards")
+    nilpower = np.eye(len(nil))
+    for depth in range(1, n):
+        nilpower = product(nilpower, nil)
+        close(product(nilpower, nilpower.T, nilpower), nilpower, "truncated shifts")
+        close(np.sum(nilpower**2), (4**(n-1-depth)-(n-depth))*k, "fixed nil rank")
+    I0 = np.eye(len(nil))
+    dilation = np.block([[nil, I0-product(nil, nil.T)],
+                         [I0-product(nil.T, nil), -nil.T]])
+
+    R = max(6, n)
+    m = R+n+1
+    blocks, emb = [], []
+    for j in range(m//2+1):
+        ang = 2*math.pi*j/m
+        u = np.exp(1j*ang)
+        H, term = np.eye(k, dtype=complex), np.eye(k)
+        for _ in range(R):
+            term = product(term, M)/u
+            H += term+term.T.conj()
+        vals, vec = np.linalg.eigh(H)
+        need(min(vals) > .05, "positive Fourier weights")
+        half = product(vec*np.sqrt(vals/m), vec.T.conj())
+        if j == 0 or 2*j == m:
+            blocks.append(u.real*np.eye(k))
+            emb.append(half.real)
+        else:
+            blocks.append(np.kron([[u.real, -u.imag], [u.imag, u.real]], np.eye(k)))
+            emb.extend([np.sqrt(2.)*half.real, np.sqrt(2.)*half.imag])
+    fixed = block_diag(*blocks)
+    init = np.vstack(emb)
+    generated = [init]
+    power = np.eye(k)
+    for _ in range(n):
+        generated.append(product(fixed, generated[-1]))
+        power = product(power, M)
+        close(product(init.T, generated[-1]), power, "all finite matrix moments")
+    match = product(np.hstack(generated[:-1]), pinv(span))
+    free = full-len(fixed)-len(dilation)
+    need(free > 0, "no extra physical memory")
+    total = block_diag(fixed, dilation, np.eye(free))
+    if det(total) < 0:
+        total[-1,-1] = -1.
+    embed = np.vstack((match, tail.T, np.zeros((len(nil)+free, s))))
+    close(product(embed.T, embed), I, "compression embedded isometrically")
+    close(product(embed.T, total, embed), C, "prescribed old compression")
+    a1 = np.hstack((embed, product(total, embed)))
+    a2 = np.hstack((J, target))
+    close(product(a1.T, a1), product(a2.T, a2), "joint Gram matches")
+    # This is a change of basis in the construction, not of physical data.
+    Q = product(a2, pinv(a1))+product(null_space(a2.T), null_space(a1.T).T)
+    close(product(Q.T, Q), np.eye(full), "identification of the two bases")
+    V = product(Q, total, Q.T)
+    close(product(V, J), target, "all physical columns, even previously modified records")
+    close(product(V.T, V), np.eye(full), "paid orthogonal completion")
+    need(det(V) > .99, "proper correction component")
+    # One allowed tangent fixes every condition on those columns.
+    eps = 1.e-19
+    cq = (1-2*(q+1j*eps))**2
+    tq, sq = 2*cq-1, 2*np.sqrt(cq*(1-cq))
+    dN = product(port.T, block_diag(np.eye(2), [[tq, -sq], [sq, tq]]), port).imag/eps
+    active = product(lap(dN), J, J.T)
+    free_change = active-product(V, np.kron(product(N.T, dN), np.eye(4*rest)))
+    close(product(free_change, J), 0., "complement tangent keeps prescribed work")
+    close(product(V.T, free_change)+product(free_change.T, V), 0.,
+          "orthogonal complement tangent")
+    close(np.trace(active), 16*anchor*(2*q-1), "universal derivative on the actual histories")
+    # Complex eigenvalues are compared via all moments through dimension.
+    def traces(A):
+        eig = np.linalg.eigvals(A)
+        power = np.arange(1, full+1)[:, None]
+        return np.sum(eig[None, :]**power, axis=1).real
+    return traces(V), traces(old), s, full
+
+
+def isospectral_test():
+    for n in (2, 3):
+        S, A, paid, width = fixed_spectrum(n, anchor)
+        V, B, _, _ = fixed_spectrum(n, anchor+.026)
+        close(S, V, "constant spectrum at the same old preparation", 3.e-8)
+        need(abs(A[0]-B[0]) > .01, "standard price does respond")
+        print("isospectral extension", n, "pairs", paid, "specified columns", width,
+              "paid inputs; full traces gap", np.max(abs(S-V)), flush=True)
+

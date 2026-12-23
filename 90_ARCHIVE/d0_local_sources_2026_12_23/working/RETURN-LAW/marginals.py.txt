@@ -1,0 +1,200 @@
+
+# The input is one literal run and its actual consecutive powers. A trial
+# may retain ONE earlier bit. Never condition on a chosen archive column.
+# Work with the reduction of the amplitudes themselves, agree on both
+# branches of a measurement, and infer each letter from the outputs only.
+def paid_readback(ops,hit,controlled,reference,n=1):
+    """F4 images of the one-bit laws and two-time joint probabilities.
+    0, 1, a, p are encoded as 0, 1, 2, 3. Input gates are used in
+    generating observations, never as constraints on the decoder."""
+    mul=np.array([[0,0,0,0],[0,1,2,3],[0,2,3,1],[0,3,1,2]],dtype=np.uint8)
+    square=mul.diagonal()
+    dim=len(reference)
+    m=dim.bit_length()-1
+    need(dim==2**(3+2*n),"three old wires, all actual pairs")
+    ids=np.arange(dim)
+    mask=(1<<np.arange(m))
+    bits=((ids[None,:]&mask[:,None])!=0).astype(np.uint8)
+    def reduce_matrix(A):
+        v=np.abs(A)
+        classes=[np.isclose(v,val,rtol=0,atol=1.e-14) for val in (0.,1.,a,p)]
+        need(np.all(np.sum(classes,axis=0)==1),"literal golden instruction only")
+        return np.argmax(classes,axis=0).astype(np.uint8)
+    def advance(M,X):
+        # Sum in characteristic two, before the final square.
+        row,col=np.nonzero(M)
+        result=np.zeros_like(X)
+        np.bitwise_xor.at(result,row,mul[M[row,col,None],X[col]])
+        return result
+    def probabilities(X):
+        return np.bitwise_xor.reduce(bits[:,:,None]*square[X][None,:,:],axis=1)
+    def cov(X):
+        z=probabilities(X)
+        total=np.bitwise_xor.reduce(square[X],axis=0)
+        need(total[0]==1,"the original unobserved input has unit weight")
+        return z[:,0],z[:,1:] ^ mul[z[:,0,None],total[None,1:]]
+    def pivots(arr):
+        R=arr.copy()
+        n=0
+        out=[]
+        for j in range(R.shape[1]):
+            v=np.nonzero(R[n:,j])[0]
+            if not len(v):
+                continue
+            i=n+int(v[0])
+            R[[n,i]]=R[[i,n]]
+            R[n]=mul[square[R[n,j]],R[n]]
+            for i in range(R.shape[0]):
+                if i!=n:
+                    R[i]^=mul[R[i,j],R[n]]
+            n+=1
+            out.append(j)
+            if n==R.shape[0]:
+                break
+        return out
+    def decode(data):
+        # No matrix or gate from the run is consulted here.
+        recovered=[]
+        for (x,V),(y,W) in zip(data,data[1:]):
+            i=np.nonzero((x!=y)|np.any(V!=W,axis=1))[0]
+            need(len(i)==1,"exactly one elementary target is visible")
+            j=int(i[0])
+            diff=V[j]^W[j]
+            if np.any(diff):
+                labels=np.nonzero(np.all(V==diff,axis=1))[0]
+                need(len(labels)==1 and labels[0]!=j,"the earlier trials fix the control")
+                k=int(labels[0])
+                need(x[k]==(x[j]^y[j]),"control and data have the same observed increment")
+                source=1<<k
+            else:
+                inc=int(x[j]^y[j])
+                need(inc in (1,2),"the absolute increment identifies X or G")
+                source=0 if inc==1 else -1
+            recovered.append((source,1<<j))
+        return recovered
+    def matrix(tag):
+        s,t=tag
+        eye=np.eye(dim)
+        if s==-1:
+            return a*eye+p*np.where(ids&t,1.,-1.)[:,None]*eye[ids^t]
+        return eye[ids^(np.where(ids&s,t,0) if s else t)]
+    red=[reduce_matrix(gate) for gate in ops]
+    # One old sharp head, n actual pairs. No external full-rank input.
+    start=np.zeros((dim,1),dtype=np.uint8)
+    init=np.ones(1,dtype=np.uint8)
+    for _ in range(n):
+        init=mul[init[:,None],np.array([3,1,1,2])[None,:]].reshape(-1)
+    start[:len(init),0]=init
+    X=start
+    for _ in range(n):
+        for M in red:
+            X=advance(M,X)
+    # Only after the first complete filling. Capture alternatives to
+    # reading ONE wire at different earlier phases, never both at once.
+    marks=[]
+    for t,M in enumerate(red*n):
+        for j in range(m):
+            marks.append((t,j))
+        X=np.column_stack((X,X[:,:1]*bits.T))
+        X=advance(M,X)
+    _,Q=cov(X)
+    # Restrict to distinct earlier and later times (the current time
+    # lies in the NEXT turn). Cancellations are performed on probabilities.
+    selected=pivots(Q)
+    need(len(selected)==m,"readings on the occupied pairs expose the entire actual writer")
+    refs=[marks[j] for j in selected]
+    need(len(pivots(Q[:,:m]))<m,"a comparison of completed copies alone misses paid directions")
+    # All possible earlier marks and the later unmeasured boundary are
+    # on the same physical overflow run.
+    if hit is not None:
+        need(np.all(Q[0,:m]==Q[1,:m]),"no independent disagreeing input at the old boundary")
+    generated=[]
+    for t,M in enumerate(red*n):
+        if np.count_nonzero(M)==dim:
+            continue
+        anchor=next(j for j in range(m) if np.any(
+            (bits[j,np.nonzero(M)[0]]^bits[j,np.nonzero(M)[1]])!=0))
+        if t+1<len(ops)*n:
+            v=Q[:,m*t+anchor]^Q[:,m*(t+1)+anchor]
+            need(np.all(v<2) and np.any(v),"transported binary direction at the actual measured gate")
+            generated.append(v)
+    need(len(pivots(np.column_stack(generated)))==m,
+         "the actual golden transitions alone generate the entire binary name space")
+    # Keep only one untouched column and the raw joint events of the m
+    # single-bit marks. The input at each trial is independently the same.
+    X=X[:,[0]+[i+1 for i in selected]]
+    values=[cov(X)]
+    for M in red:
+        X=advance(M,X)
+        values.append(cov(X))
+    exact_paid_bit_laws(ops,refs,n,values,hit,controlled)
+    plan=decode(values)
+    restored=np.eye(dim)
+    for tag,gate in zip(plan,ops):
+        A=matrix(tag)
+        close(A,gate,"recovered literal paid letter at its true time")
+        restored=product(A,restored)
+    close(restored,reference,"all paid columns reconstructed without supplying any other old input")
+    if hit is None:
+        print("Sk10 exact readback",n,"pairs",len(ops),"letters, retained bit choices",refs,flush=True)
+        return
+    need(plan[hit]==((2 if controlled else 0),16),"the hidden decision recovered from old readings")
+    # Direct real-amplitude verification of the short discriminator. Stop
+    # at the two indicated instants of a repeat on the SAME occupied pair.
+    G=np.array([[a,-p],[p,a]])
+    y=np.zeros(dim)
+    y[:4]=np.kron(G[:,0],G[:,0])
+    y=product(restored,y[:,None])
+    for gate in ops[:2]:
+        y=product(gate,y)
+    miss=0.
+    total=0.
+    for value in (0,1):
+        r=y*(bits[1,:,None]==value)
+        for gate in ops[2:hit+1]:
+            r=product(gate,r)
+        miss+=np.sum(r[bits[4]!=value]**2)
+        total+=np.sum(r*r)
+    close(total,1.,"keep both actual answers and all other wires")
+    close(miss,0. if controlled else 2*p**3,"one occupied bit reveals the entire change")
+    print("one earlier bit",len(ops),"marks (elapsed, wire)",refs,
+          "whole plan recovered; gate",hit+1,plan[hit],"mismatch",miss,flush=True)
+
+
+
+def original_readback(old_word,N,n):
+    """The unmodified cyclic Book writer, including actual swaps.
+    The active port has the same old four names and one status."""
+    from scipy.linalg import block_diag
+    width=4**n
+    dim=8*width
+    z=4*width
+    index=np.arange(dim)
+    eye=np.eye(dim)
+    def rename(i):
+        return i if i<=0 else (z if i==1 else i*width//4)
+    labels=[(rename(c),rename(t)) for c,t in old_word]
+    for bit in (2,1):
+        labels.extend([(0,bit),(-1,bit),(0,bit),(0,z),(z,bit),(0,z)])
+        for j in range(n-1):
+            x=bit*4**j
+            labels.extend([(x,4*x),(4*x,x),(x,4*x)])
+    def elem(u,t):
+        if u==-1:
+            return a*eye+p*np.where(index&t,1.,-1.)[:,None]*eye[index^t]
+        return eye[index^(np.where(index&u,t,0) if u else t)]
+    # Direct Sk10 without the physical decomposition into instructions.
+    B,F=paired_links(1)[:2]
+    T=block_diag(np.kron(np.eye(4),product(F,B)),np.kron(np.eye(4),B))
+    compact=product(T,np.kron(N,np.eye(4)))
+    if n==1:
+        matrix=compact
+    else:
+        # The pair immediately in use has the two least significant
+        # bits. The old pairs keep their order through the shift.
+        matrix=compact.reshape(8,4,8,4)
+        matrix=np.einsum("aibj,kl->aikblj",matrix,np.eye(width//4)).reshape(dim,dim)
+    ops=[elem(*spec) for spec in labels]
+    need(len(ops)==100+12+6*(n-1),"unchanged two-tape duration")
+    paid_readback(ops,None,None,matrix,n)
+

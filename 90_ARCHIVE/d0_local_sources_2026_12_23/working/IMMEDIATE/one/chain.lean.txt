@@ -1,0 +1,37 @@
+/-- Three passes address the same stationary name. With one bit
+a length-three orbit segment must repeat at least one value. -/
+theorem three_pass_orbit {E : Type*} [DecidableEq E] (U : E → E)
+    (inj : Function.Injective U) (x y : E) (restore : E → Bool → E)
+    (a : restore y (decide (x ≠ y)) = x)
+    (b : restore y (decide (U x ≠ y)) = U x)
+    (c : restore y (decide (U (U x) ≠ y)) = U (U x)) :
+    U x = x ∨ U (U x) = x := by
+  let d : Bool → E := restore y
+  have two : ∀ i j k : Bool, d j = d i ∨ d k = d i ∨ d k = d j := by decide +revert
+  have e := two (decide (x ≠ y)) (decide (U x ≠ y)) (decide (U (U x) ≠ y))
+  unfold d at e
+  rw [a,b,c] at e
+  exact e.elim Or.inl (fun h => h.elim Or.inr (fun t => Or.inl (inj t)))
+
+/-- On a single isolated exceptional site the image of every
+discrepancy is read without ambiguity at its actual successor. -/
+theorem next_contact {E I : Type*} (U : E → E)
+    (slot successor : E → I) (send : I → I) (inj : Function.Injective send)
+    (moves : ∀ x, successor (U x) = send (slot x))
+    (x : E) (first : successor x = successor (U x))
+    (next : successor (U x) = successor (U (U x)))
+    (rest : slot x = slot (U x) → successor x = successor (U x) → U x = x) :
+    U x = x := by
+  rw [moves,moves] at next
+  exact rest (inj next) first
+
+/-- First and second loss terms on the active subspace sum
+to the loss after two consecutive transfers. The Book price
+uses only the first operator for this edge. -/
+theorem next_loss {I : Type*} [DecidableEq I] [Fintype I]
+    (P T : Matrix I I ℂ) (PT : P*T=T) :
+    (P - Tᴴ*T) + Tᴴ*(P - Tᴴ*T)*T = P - (T*T)ᴴ*(T*T) := by
+  rw [Matrix.conjTranspose_mul,Matrix.mul_assoc Tᴴ (P - Tᴴ*T) T,
+      Matrix.sub_mul,PT,Matrix.mul_sub]
+  simp only [Matrix.mul_assoc]
+  abel

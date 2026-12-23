@@ -1,0 +1,504 @@
+def paper_record(q0, q1, bits=1, uniform=False, detail=False):
+    """The actual shared reporter and the full active writing operator.
+    q_A are contributions above a_*. Use the two real work words of
+    dimension two (one active column each). All other columns are paid.
+    """
+    from scipy.linalg import block_diag
+    g = np.array([[a, -p], [p, a]])
+    X = np.eye(2)[::-1]
+    I2 = np.eye(2)
+    mu = np.array([q0, q1])/(2*p**3)
+    def prepared(x):
+        w = x/(a*p)
+        b = np.sqrt(1-w*w)
+        return np.array([[w, -b], [b, w]])
+    # Address bit and an actual success/failure degree of freedom.
+    pr = np.kron(g, I2)
+    read = np.kron(X@g, I2)
+    R = product(read, block_diag(*map(prepared, mu)), pr)
+    I4 = np.eye(4)
+    It = np.eye(8)
+    old = It[0]
+    tag = np.kron(g, I4)
+    W = product(np.kron(g.T, I4), block_diag(I4, R), tag)
+    C = product(W.T, np.diag([-1]*4+[1]*4), W)
+    co = C[:, 0]
+    P = np.outer(old, old)
+    D = product(It-2*P, It-2*np.outer(co, co))
+    port = np.kron(g, It)
+    N = product(port.T, block_diag(It, D), port)
+    # The index j is the complement of the physical bit e after CX(tag,A).
+    Tphys = product(block_diag(I4, np.kron(X, I2)), np.kron(I2, pr), tag)
+    T = product(np.kron(I2, np.kron(X, I2)), Tphys)
+    J = [product(T.T, np.diag([int(i//2 % 2 == j) for i in range(8)]), T)
+         for j in (0, 1)]
+    mass = np.array([2*p**3, anchor])
+    v = np.array([0., -p**6])-2*np.array([q0, q1])
+    close(v.sum(), co[0], "old q, one shared reporter")
+    close([A[0, 0] for A in J], mass, "old label masses")
+    close([np.sum(A*np.outer(co, co)) for A in J], mass, "tag return cancellation")
+    close([A[0]@co for A in J], v, "old address transported twice")
+    close([np.trace(A@(D-It)) for A in J], -4*mass+4*v.sum()*v,
+          "two diagonal traces of the actual full question")
+    # Cell order r,s. Both programs contain the same ten gates with
+    # two placements of the existing controlled flips.
+    B = np.kron(g.T, g.T)
+    flip = np.kron(X, X)
+    cs = np.eye(4)[:, [0, 3, 2, 1]]
+    gg = np.kron(g@g, I2)
+    hidden, gains = [], []
+    for e in (0, 1):
+        ce = np.kron(X if e else I2, I2)
+        if uniform:
+            H = I4
+        else:
+            H = product(ce, cs, gg, cs, gg.T, ce)
+        close(H[:, 0], np.eye(4)[:, 0], "exact old blank action")
+        hidden.append(H)
+        l0 = np.trace(H@B)
+        l1 = np.trace(flip@H@B)
+        close(l1, 0., "upper status")
+        gains.append(p*l0+p*p*l1)
+    g0, g1 = gains
+    if not uniform:
+        close(g0+g1, 2*p**3*g1, "analytic imbalance")
+        need(g0 < 0 < g1 and g0+g1 > 0, "two positive different limiting slopes")
+    # Explicit paid writer before the shift of n cell pairs.
+    record = sum(np.kron(j, h) for j, h in zip(J, hidden))
+    V = block_diag(product(np.kron(It, flip), record), record)
+    paid = np.eye(16)
+    P0 = np.diag([1, 0, 0, 0])
+    ready = np.kron(paid, P0)
+    wanted = block_diag(np.kron(It, flip), np.eye(32))
+    close(product(V, ready), product(wanted, ready), "full work, status, both copies on a fresh pair")
+    close(product(V.T, V), np.eye(64), "full writer")
+    def shift(value):
+        rest = 4**(bits-1)
+        return np.kron(value, np.eye(rest)).reshape(16, 4, rest, -1).transpose(
+            0, 2, 1, 3).reshape(16*4*rest, -1)
+    turn = shift(product(V, np.kron(N, B)))
+    t1 = sum(np.trace(f@h@B) for f in (I4, flip) for h in hidden)*4
+    t1 += 4*(v.sum()*(v @ gains)-mass @ gains)
+    close(np.trace(turn), t1, "all occupied inputs and all shifted pairs")
+    first = 8*((-v.sum())*np.array(gains)-(v @ gains))
+    if detail:
+        return turn, first, N, V, B, P0, shift, J, co
+    return turn, first
+
+
+def paper_test():
+    for x, y in ((0., 0.), (.013, -.019), (-.023, .031)):
+        for unif in (True, False):
+            for n in (1, 2):
+                A, g = paper_record(x, y, n, unif)
+                for i in range(2):
+                    z = 1j*1.e-19
+                    M, _ = paper_record(x+(1-i)*z, y+i*z, n, unif)
+                    close(np.trace(M).imag/z.imag, g[i], "two independent derivatives")
+                if n == 1:
+                    print("old work coupling", x, y, unif, g, g[0]/g[1], flush=True)
+
+
+def exact_paper_writer():
+    """Every single step of I4 including preparation and inverse frames.
+    Integer coefficients of 1,a,a^2,a^3, a^4=1-a^2.
+    """
+    from collections import Counter
+    def times_a(x):
+        u, v, w, d = np.moveaxis(x, -1, 0)
+        return np.stack((d, u, v-d, w), axis=-1)
+    def command(data, letter):
+        gate, i, k = letter
+        alt = ids ^ i
+        if gate == "X":
+            return data[alt]
+        if gate == "C":
+            return data[np.where(ids & k, alt, ids)]
+        low = (ids & i) == 0
+        out = times_a(data)
+        off = times_a(times_a(data[alt]))
+        out[low] -= off[low]
+        out[~low] += off[~low]
+        return out
+    def value(x):
+        return np.einsum("...k,k->...", x, a**np.arange(4))
+    def g(i):
+        return [("G", i, 0)]
+    def X(i):
+        return [("X", i, 0)]
+    def inv(i):
+        return X(i)+g(i)+X(i)
+    def cx(c, i):
+        return [("C", i, c)]
+    zc, t, e, r, s = 32, 16, 8, 2, 1
+    ids = np.arange(64)
+    I = np.zeros((64, 64, 4), dtype=np.int64)
+    I[ids, ids, 0] = 1
+    seed = I[:, ::4, :]
+    for op in g(r)+g(s):
+        seed = command(seed, op)
+    Y, Z, E = cx(s, r), cx(s, e), cx(e, r)
+    T, Tb = g(t)+g(e)+cx(t, e), cx(t, e)+inv(e)+inv(t)
+    F = X(zc)+cx(zc, r)+X(zc)+X(zc)+cx(zc, s)+X(zc)
+    results = []
+    for uniform in (False, True):
+        L, M = (Y, Z) if uniform else (Z, Y)
+        center = L+E+M+g(r)*2+M+X(r)+g(r)*2+X(r)+E+L
+        program = inv(r)+inv(s)+T+center[::-1]+Tb+F
+        raw = seed.copy()
+        whole = I.copy()
+        color = np.array([bin(int(i)).count("1") % 2 for i in ids])
+        start = color.copy()
+        cost = Counter()
+        prefixes = []
+        for letter in program:
+            gate, i, k = letter
+            old = color.copy()
+            if gate == "G":
+                need(np.array_equal(color[ids ^ i], 1-color), "unit colour on golden target")
+                color = 1-color
+                ways = ((ids, 1), (ids ^ i, 2))
+            else:
+                go = ids ^ i if gate == "X" else np.where(ids & k, ids ^ i, ids)
+                color = old[go]
+                ways = ((go, 0),)
+            for go, power in ways:
+                twice = 4+old+color[go]+power
+                need(not np.any(twice % 2), "integer work on every edge")
+                cost.update((int(power), int(c//2)) for c in twice)
+            raw = command(raw, letter)
+            whole = command(whole, letter)
+            prefixes.append(raw)
+        need(len(program) == 34 and np.array_equal(start, color), "exact feedback colour")
+        out = I[:, np.where(ids[::4] & zc, ids[::4], ids[::4] ^ 3), :]
+        need(np.array_equal(raw, out), "writes every old status on both actual wires")
+        result = paper_record(.0, .0, 1, uniform, True)
+        V, B = result[3:5]
+        close(value(whole), product(V, np.kron(np.eye(16), B)), "literal 34-letter word")
+        results.append((Counter(program), cost, np.array(prefixes), whole))
+    x, y = results
+    need(x[:2] == y[:2], "same inventory and same charges on all paid arrows")
+    need(np.array_equal(x[2], y[2]), "same state on every prepared prefix")
+    need(not np.array_equal(x[3], y[3]), "separation on full inputs")
+    print("I4 exact, 34 steps, old work and both copies, arrows",
+          sum(x[1].values()), "gross", sum(k*n for (_, k), n in x[1].items()),
+          "all 16 prepared columns at all prefixes agree", flush=True)
+
+    # A separate completely literal test of the same missing implication.
+    # Here e is the *existing* address bit and not a rotated one. No test
+    # of a large field compiler is inferred from this four-state work.
+    from fractions import Fraction as Rat
+    ids = np.arange(32)
+    zc, t, e = 16, 8, 4
+    Y, Z, E = cx(s, r), cx(s, e), cx(e, r)
+    F = X(zc)+cx(zc, r)+X(zc)+X(zc)+cx(zc, s)+X(zc)
+    I = np.zeros((32, 32, 4), dtype=object)
+    I[ids, ids, 0] = 1
+    seed = command(command(I[:, ::4, :], g(s)[0]), g(r)[0])
+    def controlled(i, j):
+        # 1+(-1)^j-(-1)^(z+j)-(-1)^z.
+        return g(i)+cx(j, i)+g(i)+cx(zc, i)+inv(i)+cx(j, i)+inv(i)+cx(zc, i)
+    def run(first, uniform, short=False):
+        second = e if first == t else t
+        R, U = controlled(first, second), controlled(second, first)
+        main_word = g(zc)+(R+U+U+R)*2+inv(zc)
+        L, M = (Y, Z) if uniform else (Z, Y)
+        hand = (L+E+M+g(r)*2+M+X(r)+g(r)*2+X(r)+E+L)[::-1]
+        program = main_word+inv(r)+inv(s)+hand+F
+        if short:
+            def quarter(sign):
+                # Rotate l when z=t=1. Product of four signs =+1.
+                R = g if sign > 0 else inv
+                S = inv if sign > 0 else g
+                return (R(e)+cx(t, e)+S(e)+cx(zc, e)+
+                        R(e)+cx(t, e)+S(e)+cx(zc, e))
+            main_word = g(zc)+quarter(first)+controlled(t, e)+quarter(-first)+inv(zc)
+            hand = (X(r)+g(r)+X(s)+g(s)+cx(zc, e)+cx(e, r)
+                    +(cx(s, e) if uniform else X(e))+cx(zc, s)+cx(s, e)+cx(e, r))
+            program = main_word+hand
+            if first == 1:
+                # Even deleting several operations at once fails. Test
+                # exactly all proper subsequences, retaining the order.
+                states = [seed]
+                for op in hand:
+                    states.extend([command(x, op) for x in states])
+                output = I[:, np.where(ids[::4] & zc, ids[::4], ids[::4] ^ 3), :]
+                need(np.array_equal(states[-1], output), "both names, all work")
+                need(not any(np.array_equal(abs(x), output) for x in states[:-1]),
+                     "no proper subword writes both copies")
+        cell = np.arange(64)
+        start = np.array([bin(int(i)).count("1") % 2 for i in cell])
+        color, cost, prefixes = start.copy(), Counter(), []
+        data = np.concatenate((I, seed), axis=1)
+        for op in program:
+            gate, bit, ctrl = op
+            data = command(data, op)
+            prefixes.append(data[:, 32:])
+            choices = [(cell, 1), (cell ^ bit, 2)] if gate == "G" else [
+                (cell ^ bit if gate == "X" else np.where(cell & ctrl, cell ^ bit, cell), 0)]
+            after = np.full(64, -1)
+            for dest, power in choices:
+                for d, k in ((dest, power+1), (dest ^ 32, power+2)):
+                    col = color ^ (k % 2)
+                    need(np.all((after[d] < 0) | (after[d] == col)), "all integer seams")
+                    after[d] = col
+                    twice = k+4+color+col
+                    need((twice % 2 == 0).all(), "both environmental branches charged")
+                    cost.update((int(k), int(x//2)) for x in twice)
+            color = after
+        need(len(program) == (50 if short else 124) and np.array_equal(color, start), "literal feedback seam")
+        trace = data[ids, ids, :].sum(axis=0)
+        return Counter(program), cost, np.array(prefixes), trace
+    both = {(i, u): run(i, u) for i in (t, e) for u in (False, True)}
+    for i in (t, e):
+        need(np.array_equal(both[i, 0][2], both[i, 1][2]), "all 124 actual prefixes")
+    for result in both.values():
+        need(result[:2] == both[e, 0][:2], "same complete instruction and cost multisets")
+    need(np.array_equal(both[e, 1][3], both[t, 1][3]), "symmetric comparison")
+    # In Z[p] the only reduction is p^2=1-p. Use no floating subtraction.
+    def mul(x, y):
+        i, j = x
+        l, m = y
+        return i*l+j*m, i*m+j*l-j*m
+    def add(x, y):
+        return x[0]+y[0], x[1]+y[1]
+    def powp(x, n):
+        return mul(x, powp(x, n-1)) if n else (1, 0)
+    def gt(x, bound):
+        c = x[0]-bound
+        if not x[1]:
+            return c > 0
+        q = Rat(-c, x[1])
+        above = q < 0 or q*q+q < 1
+        return above if x[1] > 0 else not above
+    pp = (0, 1)
+    cosine = add((-1, 0), mul((2, 0), powp(pp, 6)))
+    q = powp(cosine, 4)
+    miss = add((1, 0), mul((-1, 0), powp(cosine, 2)))
+    delta_g = mul(mul((2, 0), powp(pp, 2)), add((8, -24), mul((16, 0), powp(pp, 2))))
+    truth = mul(mul((8, 0), q), mul(delta_g, powp(miss, 2)))
+    obs = both[e, 0][3]-both[t, 0][3]
+    need(np.array_equal(obs, [truth[0], 0, truth[1], 0]), "ordered first trace in Z[p]")
+    need(gt(q, Rat(623, 1000)) and not gt(q, Rat(624, 1000)) and
+         gt(truth, Rat(-122, 1000)) and not gt(truth, Rat(-121, 1000)),
+         "old q and oriented finite difference")
+    n = 124
+    ratio = Rat(1, 22*n)**n
+    need(2*3**n*64*ratio/(1-ratio) < Rat(1, 10**100), "tail relative to first cosine")
+    cost = both[e, 0][1]
+    print("124 literal ticks including both environmental outcomes, arrows",
+          sum(cost.values()), "gross", sum(c*n for (_, c), n in cost.items()),
+          "q in (.623,.624), mixed t1(lt)-t1(tl) =", truth,
+          "in Z[p], plain all-moment gap 0", flush=True)
+
+    small = {(i, u): run(i, u, True) for i in (1, -1) for u in (True, False)}
+    for k in (1, -1):
+        need(np.array_equal(small[k, 0][2], small[k, 1][2]), "50 equal physical states")
+        need(small[k, 0][1] == small[k, 1][1], "same prices including the environment")
+    for u in (True, False):
+        need(small[1, u][:2] == small[-1, u][:2], "same primitive inventory in two orders")
+    need(np.array_equal(small[1, 1][3], small[-1, 1][3]), "symmetric short readout")
+    # -8*a*p^3*(1-p^6)*sin(8 theta), sin(4 theta)=4*a*p^4.
+    delta_short = mul((-64, 0), mul(powp(pp, 8), mul(add((1, 0),
+                      mul((-1, 0), powp(pp, 6))), cosine)))
+    actual = small[1, 0][3]-small[-1, 0][3]
+    need(np.array_equal(actual, [delta_short[0], 0, delta_short[1], 0]),
+         "nonzero short contrast on the very same question")
+    need(gt(delta_short, Rat(1143, 1000)) and not gt(delta_short, Rat(1144, 1000)),
+         "exact order interval")
+    ratio = Rat(1, 22*50)**50
+    need(2*3**50*64*ratio/(1-ratio) < Rat(1, 10**100), "short heat tail")
+    cost = small[1, 0][1]
+    print("50 literal ticks, no proper writer subword, all 50 prefixes, arrows",
+          sum(cost.values()), "gross", sum(c*n for (_, c), n in cost.items()),
+          "q=p, unequal delta t1", delta_short, "in Z[p]", flush=True)
+
+    # Independent meet-in-the-middle check on one arbitrary old bit,
+    # two copies and one status. No imposed choice of gate placements.
+    from itertools import product as tuples
+    from collections import defaultdict
+    ids = np.arange(16)
+    I = np.zeros((16, 16, 4), dtype=np.int64)
+    I[ids, ids, 0] = 1
+    x0 = command(command(I[:, ::4, :], g(s)[0]), g(r)[0])
+    target = I[:, np.where(ids[::4] & 8, ids[::4], ids[::4] ^ 3), :]
+    plain = X(r)+g(r)+cx(8, r)+X(s)+g(s)+cx(8, s)
+    U0 = I.copy()
+    for op in plain:
+        U0 = command(U0, op)
+    available = [(k, i, 0) for k in ("X", "G") for i in (1, 2, 4, 8)]
+    available += [("C", i, j) for i, j in tuples((1, 2, 4, 8), repeat=2) if i != j]
+    initial = np.array([bin(i).count("1") % 2 for i in range(16)], dtype=np.int8)
+    def half(X0, inverse):
+        def walk(data, color, word):
+            yield ((data.tobytes(), color.tobytes()), word)
+            if len(word) == 3:
+                return
+            for op in available:
+                k, i, j = op
+                flip = ids ^ i
+                if k == "G":
+                    if not np.all(color[flip] != color):
+                        continue
+                    col = 1-color
+                    new = command(data[flip], op)[flip] if inverse else command(data, op)
+                else:
+                    col = color[flip if k == "X" else np.where(ids & j, flip, ids)]
+                    new = command(data, op)
+                yield from walk(new, col, word+(op,))
+        yield from walk(X0, initial, ())
+    forward = defaultdict(list)
+    for key, word in half(x0, False):
+        forward[key].append(word)
+    hits = set()
+    for sign in (1, -1):
+        for key, end in half(sign*target, True):
+            for start_word in forward.get(key, ()):
+                item = start_word+end[::-1]
+                hits.add(item)
+                full = I.copy()
+                for op in item:
+                    full = command(full, op)
+                need(len(item) == 6 and np.array_equal(full, U0), "D2 on all occupied inputs")
+    need(len(hits) == 20, "exactly the interleavings of two triples")
+    print("D1-D4: all lengths through six, four bits, 20 shortest words,",
+          "one full operator, cheapest for arbitrary spectral completions", flush=True)
+
+
+
+    # Same initial preparation and all requested intermediate states.
+    # At each slot find every single primitive which maps the current
+    # prepared columns to the next ones. Track colour on *all* inputs.
+    prefixes = [x0]
+    opts = []
+    reference = (X(2)+g(2)+X(1)+g(1)+cx(8,4)+cx(4,2)
+                 +cx(1,4)+cx(8,1)+cx(1,4)+cx(4,2))
+    for letter in reference:
+        orig = prefixes[-1]
+        dest = command(orig, letter)
+        need(not np.array_equal(orig, dest), "each prescribed change has a test")
+        choices = [gate for gate in available if np.array_equal(command(orig, gate), dest)]
+        prefixes.append(dest)
+        opts.append(choices)
+    need([len(c) for c in opts] == [1,1,2,1,1,1,2,1,1,1], "only two ambiguous steps")
+    valid = []
+    for w0 in tuples(*opts):
+        color = initial.copy()
+        for gate, i, j in w0:
+            if gate == "G":
+                need((color[ids ^ i]+color == 1).all(), "colour on the target")
+                color = 1-color
+            else:
+                color = color[ids ^ i if gate == "X" else np.where(ids & j, ids ^ i, ids)]
+        if np.array_equal(color, initial):
+            valid.append(w0)
+    need(len(valid) == 2 and all(x[2] == ("X", 1, 0) for x in valid)
+         and {x[6] for x in valid} == {("C", 4, 1), ("X", 4, 0)},
+         "exactly two feasible shortest recorders of the scheduled history")
+    # old q=p comparison in each of the two actual orders. A single
+    # older pair costs six real swaps' constituent CX gates.
+    chart = {0: (1, 0), 1: powp(pp, 3)}
+    for j in range(2, 30):
+        chart[j] = add(mul(mul((2, 0), chart[1]), chart[j-1]), mul((-1, 0), chart[j-2]))
+    need(not gt(chart[25], 0) and gt(chart[28], 0), "exact signs of cos(50theta) and cos(56theta)")
+    need(gt(chart[3], Rat(-3,4)) and not gt(chart[3], Rat(-1,2)), "three sizes cover both signs")
+    for direction in (1, -1):
+        obs = small[direction, True][3]-small[direction, False][3]
+        truth = int(obs[0]), int(obs[2])
+        need(obs[1] == obs[3] == 0 and gt(truth, Rat(4, 20)),
+             "fixed prehistory, minimizer decided at length 50 or 56")
+    # General lower bound (use a<4/5, p>618/1000 and p<619/1000).
+    need(2*Rat(618,1000)-2*Rat(619,1000)**2-2*Rat(4,5)*Rat(619,1000)**3 > Rat(1,20),
+         "uniform gap for d>=4")
+    need(160*12**10*Rat(1, 22*10)**10 < Rat(1, 100),
+         "all higher harmonics, L>=10 and n<=L")
+    print("scheduled shortest words", len(valid), "minimum of the full price",
+          "at 50 uniform and at 56 mixed, both signs on every three old depths", flush=True)
+
+
+
+def short_record(q0, q1, bits=1, uniform=False, extra=0, detail=False):
+    """Joint carrier with a common output reserve before the two old
+    registers are compared. No postselection or omitted failure modes.
+    """
+    from scipy.linalg import block_diag
+    g = np.array([[a, -p], [p, a]])
+    X = np.eye(2)[::-1]
+    K = 2*p**5
+    s0, s1 = q0/K, q1/K
+    I = np.eye(2+extra)
+    def make(t, n):
+        c = np.sqrt(1-t*t)
+        M = block_diag(np.array([[t, -c], [c, t]]), np.eye(extra))
+        if extra:
+            rng = np.random.default_rng(152+n)
+            for left in (True, False):
+                A = block_diag(1., np.linalg.qr(rng.normal(size=(extra+1, extra+1)))[0])
+                M = product(A, M) if left else product(M, A)
+        return product(np.kron(g, I), block_diag(M, I))
+    R = product(np.kron(X@g, np.eye(2*len(I))), block_diag(make(s0, 0), make(s1, 1)),
+                np.kron(g, np.eye(2*len(I))))
+    tag = np.kron(g, np.eye(len(R)))
+    W = product(tag.T, block_diag(np.eye(len(R)), R), tag)
+    old = np.eye(len(W))[0]
+    u = product(W.T, np.diag([-1]*len(R)+[1]*len(R)), W)[:, 0]
+    d = len(u)
+    flip_work = np.kron(np.eye(4), np.kron(X, I))
+    M = -2*p**3*a*p*p*(s0+s1-2)
+    T = 4*p**6*a*p*p*(s0+s1+2) + 8*p**3*a*p*(p*p-p*(p*p*s0+p*s1))
+    c = -p**6-2*(q0+q1)
+    close([u[0], flip_work[0]@u, np.einsum("i,ij,j", u, flip_work, u)], [c, M, T], "short full Gram data")
+    D = product(np.eye(d)-2*np.outer(old, old), np.eye(d)-2*np.outer(u, u))
+    E = np.kron(g, np.eye(d))
+    N = product(E.T, block_diag(np.eye(d), D), E)
+    # Ten individual operations, including the common split and each
+    # necessary use of the old wire. Colour tested by exact_paper_writer.
+    m = 8*d
+    ids = np.arange(m)
+    flag = 4*len(I)
+    status = 4*d
+    U = np.kron(N, np.kron(g@X, g@X))
+    for i, ctrl in ((flag, status), (2, flag), (flag, 1 if uniform else 0),
+                    (1, status), (flag, 1), (2, flag)):
+        U = U[np.where(ids & ctrl, ids ^ i, ids) if ctrl else ids ^ i]
+    rest = 4**(bits-1)
+    turn = np.kron(U, np.eye(rest)).reshape(2*d, 4, rest, -1).transpose(
+        0, 2, 1, 3).reshape(m*rest, -1)
+    if uniform:
+        t1 = 4*p*(d+4*p*(c*c-1))
+        g1 = np.repeat(-64*p*p*c, 2)
+    else:
+        t1 = 2*p*d+8*p*p*(c*c-1)-2*a*p**3*(-2*T+4*c*M)
+        dM = -2*p**3*a*p*p/K
+        dT = (4*p**6*a*p*p-8*p**3*a*p*p*np.array([p*p, p]))/K
+        g1 = -32*p*p*c-2*a*p**3*(-2*dT+4*c*dM-8*M)
+    close(np.trace(turn), t1, "the occupied tape of the short word contributes to heat")
+    if detail:
+        return N, flip_work, g1
+    return turn, g1
+
+
+def short_test():
+    coef = thermal_coefficients(size=96)[0]
+    d = (4*math.sqrt(5)+11)/41
+    for unif in (False, True):
+        for x, y in ((0., 0.), (.00131, -.00197)):
+            M, g = short_record(x, y, uniform=unif)
+            full, h = short_record(x, y, uniform=unif, extra=2)
+            close(h, g, "all failure columns of the output reserve")
+            for k, U in enumerate((M, full)):
+                close(product(U.T, U), np.eye(len(U)), "whole ten-step implementation")
+                for v, target in zip(np.eye(2), g):
+                    A, _ = short_record(x+1j*1.e-19*v[0], y+1j*1.e-19*v[1],
+                                        uniform=unif, extra=2*k)
+                    close(np.trace(A).imag*1.e19, target, "joint short rate")
+            if x == 0 and y == 0:
+                w, gain = paper_gains(np.zeros(2), coef, unif, record=short_record)
+                want = [1, 1] if unif else [1+d, 1-d]
+                close(w, want, "minimal under deletion is insufficient")
+                if not unif:
+                    close(paper_gains(np.zeros(2), coef, unif, bits=2, length=46,
+                                      record=short_record)[0], want, "second shifted pair")
+                print("10-step write, uniform", unif, "full gain on 40-stage model", gain,
+                      "first slopes", g.tolist(), "weights", w.tolist(), flush=True)
+

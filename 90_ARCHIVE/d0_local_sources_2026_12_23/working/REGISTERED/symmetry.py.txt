@@ -1,0 +1,48 @@
+
+def vertex_law():
+    """Use only the two external zones of (Kv18) and comparisons of names.
+    Independent renamings in B and C and reversal of both lists are allowed.
+    No chosen external vertex or subset of vertices defines either rule.
+    """
+    trips = [(u,i,j,k) for u,m,n in [(0,11,13),(1,13,11)]
+             for i,j,k in tuples(range(m),range(n),range(m))]
+    need(len(trips)==3432,"all six-edge histories per signed pair")
+    def view(ticket,second):
+        u,i,j,k = ticket
+        if u==0:
+            return (u,i,None,k) if i==k else ticket
+        if second:
+            return u,min(i,k),j,max(i,k)
+        return (u,None,j,None) if i==k else ticket
+    def partition(addr,which):
+        cells = {}
+        for i,t in enumerate(addr):
+            cells.setdefault(view(t,which),[]).append(i)
+        return sorted(tuple(v) for v in cells.values())
+    def exchange(t,n,i):
+        u,j,m,k = t
+        def s(x):
+            return i+1 if x==i else i if x==i+1 else x
+        return (u,s(j),m,s(k)) if u==n else (u,j,s(m),k)
+    partitions = [partition(trips,a) for a in (False,True)]
+    for n,L in enumerate([11,13]):
+        for i in range(L-1):
+            image = [exchange(x,n,i) for x in trips]
+            for a,orig in enumerate(partitions):
+                need(orig==partition(image,a),"every generator of independent vertex renaming")
+    maxima = []
+    for a,orig in enumerate(partitions):
+        need(orig==partition([(u,k,j,i) for u,i,j,k in trips],a),
+             "reversing the receipt preserves the equivalence")
+        counts = Counter(map(len,orig))
+        need(sum(n*n*w for n,w in counts.items())==6864,
+             "identical first ranks of actual comparisons")
+        for n in (1,2,3,7,15,62):
+            actual = sum(len(cell)**(2*n) for cell in orig)
+            target = (11*169**n+858*4**n+1573 if a else 22*169**n+3146)
+            need(actual==target,"label covariance does not fix the active moment")
+        maxima.append(counts[max(counts)])
+        print("Unlabelled exterior, ruler",15*a,"old blocks",sorted(counts.items()),flush=True)
+    need(maxima==[22,11],"largest classes count actual weights")
+    return np.array(maxima)
+

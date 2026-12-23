@@ -1,0 +1,23 @@
+{
+  "argument": "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+  "assembly": {
+    "application": null,
+    "applications": [
+      {
+        "id": "two-verdicts-to-constitutive",
+        "retained_assumptions": [
+          "§7.7ж.5. Проверить на одной записи момент фиксации бита, две независимые подачи, единственный ранний выход и обратную укладку. Если перед ответом видна последняя буква, граница 16G теряет основание.",
+          "§7.7с.2. Проверить, действительно ли вход в (Ск86в) передан без нового отбора и часы с тем же R допускают сжатие. Включить первую плату, все отказы и независимые реакции. При чтении одних поздних стенограмм сравнение разных сроков не обосновано."
+        ],
+        "review": "proposed"
+      }
+    ],
+    "discharged": false,
+    "obligation": "constitutive"
+  },
+  "first_unresolved": null,
+  "guide": "02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map",
+  "next_check": "Test the retained assumptions on the same execution. Check its full response and law of motion.",
+  "remaining": [],
+  "scientific_promotion": false
+}

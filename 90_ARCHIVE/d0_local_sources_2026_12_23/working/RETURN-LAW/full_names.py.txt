@@ -1,0 +1,57 @@
+def all_live_names():
+    """Full root access by ordinary readings of one occupied pair.
+    The extra work rotation is compiled in the same comparison, on
+    the two previously named addresses 2 and 3. There is no padding.
+    """
+    G = np.array([[a, -p], [p, a]])
+    L = 138
+    need(F(64*2*3**(2*L),1)*(F(35,1000)/(2*L+1))**L < F(1,10**300),
+         "second harmonic remains separated at 138")
+    base, N = old_comparison(4)
+    def turn(inverse):
+        return [(0,4),(-1,4),(0,4)] if inverse else [(-1,4)]
+    def address(inverse):
+        return sum((turn(i^inverse)+[(c,4)] for i,c in zip((0,1,0,1),(8,1,8,1))), [])
+    word = base[:1]+address(False)+base[1:-3]+address(True)+base[-3:]
+    R = np.eye(4)
+    R[2:,2:] = np.linalg.matrix_power(G,4)
+    change = np.kron(np.eye(2),R)
+    Nnew = product(change.T,N,change)
+    need(min(abs(Nnew[:,0])) > .06, "all work/status names genuinely present")
+    gr.sharp_literal(word,Nnew,4)
+    # The verifier reads actual outputs; it never initializes a spare
+    # input. No basis other than the name basis is used in either call.
+    entry = np.zeros(32)
+    entry[:4] = [p,a*p,a*p,p*p]
+    seen = []
+    for flag in (False,True):
+        U = gr.sharp_writer(Nnew,flag)
+        first = product(U,entry[:,None])[:,0]**2
+        second = product(U**2, first[:,None])[:,0]
+        need(min(second) > .0027, "all 32 paid names have positive mass on the real start")
+        need(min((U[:,3]**2)*first[3]) > 1.e-6, "the single previous name (0,o,11) suffices")
+        seen.append(second)
+        # Both port labels also have positive weight, and after
+        # the two inspections their columns span the full stage.
+        env = np.linalg.matrix_power(G,L)
+        ports = product(env**2, (env[:,0:1])**2)[:,0]
+        need(min(ports)>.001 and min(np.kron(ports,second))>0, "both actual entry sectors")
+        close(product(U.T,U),np.eye(32),"unitary work on all live columns")
+        # The active test is fixed at every stage, together with the
+        # whole live space. All future depth formulas reduce to G^j.
+        E = P = np.diag([1.,0.])
+        X = P-E
+        reject = np.eye(2)-P
+        for F in (G,env):
+            test = product(F.T,reject,F)
+            C = product(X,test,X)
+            close(np.trace(C-product(C,C)),0.,"epsilon on all work copies")
+        for j in (1,2,3,L-1,L,L+1,2*L,2*L+1):
+            A = np.linalg.matrix_power(G,j)
+            sign = product(P,A.T,2*P-np.eye(2),A,P)
+            close(sign, np.cos(2*j*gr.ALPHA)*P, "effect of the future admission on every old name")
+            close(2*a*a*p*p*np.sum((sign-sign[0,0]*P)**2),0.,"tag at positive depth")
+        close(product(P,G.T,reject,G,P),p*p*P,"same absolute return effect")
+    close(seen[0],seen[1],"same entire distribution at both inspections")
+    print("All names: 32/32 work, both ports; least second mass",min(seen[0]),
+          "port weights",ports.tolist(),"both admission defects vanish")

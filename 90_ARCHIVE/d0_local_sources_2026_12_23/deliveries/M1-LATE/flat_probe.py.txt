@@ -1,0 +1,57 @@
+"""Independent check of the leading flat-frame variation."""
+import math
+from collections import defaultdict
+from itertools import product
+import numpy as np
+from check_gr_execution import p, a, scene, need
+from check_q8_exchange import comp, I, matrix, LETTERS, scaled_weights
+
+def flat_probe():
+    c = scene.c0
+    tau2 = (1-c)/c
+    decay = (1+tau2)/(2*tau2)
+    rho = p**9
+    r = rho/scene.old.L
+    lower = 4*11**2*c**46*p**42
+    upper = 4*24**2*p**42/(1-24*p**10)**2
+    need(upper/lower < 12 and 2*p*rho < .02,"uniform mass bounds")
+    for kind,zone in product(("XXX","ZZZ"),"BC"):
+        U = matrix(kind)
+        M,N = defaultdict(float),defaultdict(float)
+        pi2 = 0.
+        for (n,turns),weight in scaled_weights(10,p,c,zone).items():
+            if n == 2:
+                pi2 += weight
+            for word in product(LETTERS,repeat=n):
+                g = I
+                for letter in word:
+                    g = comp(g,U[letter])
+                # two active crossings on a turn and two choices out of eight
+                count = sum(i==2 for i,_ in word) + sum(turns)*.5
+                M[g] += weight
+                N[g] += weight*count
+        need(len(M)==32 and lower <= N[I] <= sum(N.values()) <= upper,"full old names")
+        dot = sum(M[g]*N[g] for g in M)
+        response = 4*p**3*r*decay*(N[I]-2*p*r*dot)
+        need(response > 0 and dot < 6*N[I],"positive diagonal response")
+        # Independent two-sided derivative of the actual boost loss in
+        # the coefficient of h^2. Normalised by rapidity squared.
+        def loss(v):
+            t = np.arctan(np.tanh(v/2)/math.tan(14*math.asin(p)))
+            return np.cos(t)**2-tau2*np.sin(t)**2
+        d = 1.e-20
+        need(abs(-loss(1.e-6+1j*d).imag/(d*1.e-6)-decay)<1.e-6,"calibrated boost")
+        # Closure of the off-diagonal antisymmetric rows on a pure boost.
+        for i,j in ((0,1),(1,0)):
+            u,v = U[i,-1],U[j,1]
+            central = comp(U[0,1],U[0,1])
+            for g in M:
+                direct = comp(comp(u,g),v)
+                reverse = comp(comp(U[j,-1],g),U[i,1])
+                need((reverse==I)==(comp(central,direct)==I),"old two-label endpoint")
+        print("flat probe",kind,zone,"M_id, N_id, ratio, derivative per h^2",
+              M[I],N[I],sum(N.values())/N[I],response,"late / intended units",
+              -32*a*p**4*response/(64*p**6*r*16*pi2))
+if __name__ == "__main__":
+    flat_probe()
+

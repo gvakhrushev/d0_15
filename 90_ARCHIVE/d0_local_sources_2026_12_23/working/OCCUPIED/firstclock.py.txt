@@ -1,0 +1,24 @@
+import sympy as s
+p=(s.sqrt(5)-1)/2
+x,y=s.symbols("x y")
+alpha2=p**3
+s0,s1=x/(2*p**5),y/(2*p**5)
+L=p*(p*s0-p**2*s1)
+L1=-p*(p-p**2)
+H=4*alpha2*(p-p*p)*(1+s0*s1)
+H1=-2*alpha2*((p-3*p**2)*s0+(3*p-p**2)*s1)
+M=-2*p**3*(L+L1)
+J=4*p**6*(L-L1)+4*p**3*(p**2*H+p*H1)
+g=-p**6-2*(x+y)
+T=s.expand(s.factor(-2*J+4*g*M,extension=s.sqrt(5)))
+S=4*(g**2-1)
+f=s.simplify(p*S+p**2*T)
+def calc(f):
+    z=[s.radsimp(s.simplify(t.subs({x:0,y:0}))) for t in (f,f.diff(x),f.diff(y))]
+    print(s.collect(s.expand(sum(s.simplify(v)*x**i*y**j for (i,j),v in s.Poly(s.expand(f),x,y).terms())),(x,y)))
+    print(z,[s.N(t,10) for t in z])
+    return z
+calc(T)
+_,u,v=calc(f)
+l=[s.radsimp(s.simplify(V)) for V in ((u+v)/2,2*u/(u+v),2*v/(u+v),8*(u-v)/25/(u+v))]
+print(l,[s.N(t,12) for t in l])

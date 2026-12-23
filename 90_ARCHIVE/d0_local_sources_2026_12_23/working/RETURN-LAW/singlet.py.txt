@@ -1,0 +1,350 @@
+def paired_links(d):
+    """Frames for the three symmetric columns and the one antisymmetric
+    column of a paid pair of records. Used for analysis, not for preparation.
+    """
+    g=np.array([[a,-p],[p,a]])
+    flip=np.eye(2)[::-1]
+    Q=np.kron(g.T,g.T)
+    x=np.kron(flip,flip)
+    j=np.eye(4)
+    skew=(j[:,1:2]-j[:,2:3])/math.sqrt(2.)
+    sym=np.column_stack((j[:,0],(j[:,1]+j[:,2])/math.sqrt(2.),j[:,3]))
+    units=np.eye(2*d)
+    return Q,x,np.kron(units,skew),np.kron(units,sym)
+
+
+def paired_receipt_letters(d,N,controlled,physical=True,old_word=None,allow_detail=False):
+    """The status is on s at comparison. Exactly one instruction differs.
+    No old address, work or status is assumed diagonal in the comparison.
+    """
+    k=8*d
+    z,t,l,r,s=4*d,2*d,d,2,1
+    I=np.eye(k)
+    ids=np.arange(k)
+    def gate(op):
+        control,target=op
+        if control==-1:
+            return a*I+p*np.where(ids&target,1.,-1.)[:,None]*I[ids^target]
+        if control:
+            return I[ids^np.where(ids&control,target,0)]
+        return I[ids^target]
+    def rev(t):
+        return [(0,t),(-1,t),(0,t)]
+    # Pair r is decoded with one reversal, s is decoded without one.
+    before=[(0,r),(-1,r)]+rev(s)+[(s,z),(z,s),(s,z)]
+    if old_word is None:
+        labels=(ids&~(z|s))//4+(ids&s)*(z//4)
+        left=N[labels[:,None],labels[None,:]]*((ids[:,None]&(z|r))==(ids[None,:]&(z|r)))
+        middle=[left]
+    else:
+        middle=[gate(a) for a in old_word]
+    slot=(r,z) if controlled else (0,z)
+    code=[(z,r),slot,(0,r)]
+    frame=[(-1,t),(-1,l),(t,l)] if physical else []
+    undo=[(t,l)]+rev(l)+rev(t) if physical else []
+    # In the odd sector this rotates status by +2 theta, or -2 theta
+    # when the old ruler address is one. On agreeing bits it is I.
+    half=[(l,s),(r,s)]+rev(s)+[(r,s),(r,l),(-1,s),(r,l),(l,s)]
+    inv=[(l,s),(r,l)]+rev(s)+[(r,l),(r,s),(-1,s),(r,s),(l,s)]
+    tail=[(z,r),(s,z),(z,s),(s,z)]
+    after=code+frame+half+[(s,z)]+inv+undo+tail
+    word=[gate(op) for op in before]+middle+[gate(op) for op in after]
+    hit=len(before)+len(middle)+1
+    B,X,anti,sym=paired_links(d)
+    state=I
+    all_actual=[]
+    for i,G in enumerate(word):
+        state=product(G,state)
+        all_actual.append(product(state,sym))
+        if i+1==len(word)-2:
+            g=np.array([[a,-p],[p,a]])
+            fresh=np.kron(np.eye(2*d),np.kron(g[:,0:1],g[:,0:1]))
+            current=product(state,fresh)
+            close(current[ids&z==0],0.,"old z is constant just before its restoration from s")
+    if allow_detail:
+        return state,np.stack(all_actual),hit,word
+    return state
+
+
+def paired_receipt(N,J,controlled):
+    """Direct whole matrix: the plus sign corresponds to the single X.
+    Every symmetric name carries exactly the book program (Sk10)."""
+    from scipy.linalg import block_diag
+    d=len(N)//2
+    B,X,anti,sym=paired_links(d)
+    W=product(block_diag(np.kron(np.eye(d),X),np.eye(4*d)),np.kron(N,B))
+    G=np.array([[a,-p],[p,a]])
+    Z=np.diag([-1.,1.])
+    # e=1 for i=0. G^{-4(-1)^e} is the status reflection axis change.
+    R=sum(np.kron(product(np.linalg.matrix_power(G,k),Z),j) for k,j in zip((4,-4),J))
+    factor=-1 if controlled else 1
+    A=factor*product(R,N)
+    P=product(sym,sym.T)
+    M=product(W,P)+product(anti,A,anti.T)
+    close(product(W,sym),product(M,sym),"identical return on every symmetric input")
+    close(product(M.T,M),np.eye(8*d),"complete orthogonal extension")
+    close(product(M,anti),product(anti,A),"exact antisymmetric sector")
+    return M
+
+
+def twin_block(q0,q1,controlled,detail=False):
+    old=paper_record(q0,q1,1,True,True)
+    N,J=old[2],old[-2]
+    M=paired_receipt(N,J,controlled)
+    k=p**6
+    c1=-k-2*(q0+q1)
+    m=np.array([2*p**3,anchor])
+    v=np.array([-2*q0,-k-2*q1])
+    h=4*p*p-p**3
+    factors=h+(-1 if controlled else 1)*np.cos(ALPHA*np.array([6.,-2.]))
+    t1=4*p*8+np.dot(factors,-4*m+4*c1*v)
+    # Traces of the two controlled status reflections vanish. The entire
+    # constant 4p*d is the (three-dimensional) symmetric one.
+    close(np.trace(M),t1,"singlet and symmetric terms of the full price")
+    grad=-8*(c1*factors+np.dot(factors,v))
+    if detail:
+        return M,grad,N
+    return M,grad
+
+
+def twin_literal():
+    """Physical Sk8 witness on a literal four-address world. Separate
+    the two real questions at exactly equal q. All stages including G
+    on both environmental ports are charged at every tick."""
+    from scipy.linalg import block_diag
+    G=np.array([[a,-p],[p,a]])
+    t,l,s=8,4,1
+    phi=4*ALPHA
+    q=math.cos(phi)**4
+    def inv(i):
+        return [(0,i),(-1,i),(0,i)]
+    def pulse(i,j):
+        return [(-1,i),(j,i),(-1,i),(s,i)]+inv(i)+[(j,i)]+inv(i)+[(s,i)]
+    J=[np.diag([0.,1.,0.,1.]),np.diag([1.,0.,1.,0.])]
+    d=4
+    f=np.kron(np.eye(8),np.kron(G[:,:1],G[:,:1]))
+    _,_,anti,sym=paired_links(d)
+    def run(axis):
+        other=t+l-axis
+        pair=[axis,other,other,axis]*2
+        word=[(-1,s)]+sum((pulse(i,t+l-i) for i in pair),[])+inv(s)
+        def spin(axis):
+            Q=np.eye(4)
+            idx=[0,axis//4]
+            Q[np.ix_(idx,idx)]=np.linalg.matrix_power(G,4)
+            return Q
+        U=product(spin(other),spin(axis))
+        C=product(U.T,np.diag([-1.,1.,1.,-1.]),U)
+        sign=np.diag([-1.,1.,1.,1.])
+        D=product(sign,C,sign,C)
+        close(C[0,0],1-2*q,"same literal q on both real comparisons")
+        frame=np.kron(G,np.eye(4))
+        N=product(frame.T,block_diag(np.eye(4),D),frame)
+        out=[]
+        for flag in (False,True):
+            M,live,hit,ops=paired_receipt_letters(d,N,flag,False,word,True)
+            expect=paired_receipt(N,J,flag)
+            close(M,expect,"absolute letter comparison on all paid directions")
+            clocks=[]
+            for b in range(1,5):
+                clocks.append(product(M,sym if not clocks else clocks[-1]))
+            old=product(sym,sym.T)
+            close(product(M,old),product(old,M),"the prepared component is invariant")
+            close(product(M,f),product(expect,f),"every work input with one actual pair")
+            colors=np.array([bin(n).count("1")%2 for n in range(64)])
+            start=colors.copy()
+            hist=np.zeros(16,dtype=int)
+            for op in ops:
+                block=np.kron(G,op)
+                row,col=np.nonzero(block)
+                kp=np.rint(2*np.log(abs(block[row,col]))/math.log(p)).astype(int)
+                close(abs(block[row,col]),p**(.5*kp),"integer exponents on this true letter")
+                nxt=np.full(64,-1)
+                nxt[row]=colors[col]^(kp%2)
+                need(np.all(nxt>=0) and np.all((colors[col]^nxt[row])==kp%2),"both ports on every edge")
+                twice=kp+4+colors[col]+nxt[row]
+                need(not np.any(twice%2),"integer gross edge work")
+                hist+=np.bincount(twice//2,minlength=len(hist))
+                colors=nxt
+            close(colors,start,"legal coloring of the clock seam")
+            cost=(len(ops),int(sum(hist)),int(hist@np.arange(len(hist))))
+            # No consecutive block can be deleted on this one old
+            # preparation if its coherent returns are to be retained.
+            # This does not assert a global shortest program.
+            from scipy.spatial.distance import pdist
+            cur=f[:,:1]
+            for k in range(10):
+                cur=np.column_stack((cur,product(M,cur[:,-1:])))
+            turns=[cur]
+            for gate in ops:
+                turns.append(product(gate,turns[-1]))
+            flat=np.array(turns).reshape(len(turns),-1)
+            gap=np.min(pdist(flat,"chebyshev"))
+            need(gap>.07,"a contiguous deletion changes a required end state of the eleven tests")
+            out.append((np.trace(M),live,hit,ops,cost,np.stack(clocks)))
+        u,v=out
+        close(u[1],v[1],"identical partial products at every stage, full triplet of each pair")
+        close(u[5],v[5],"all future unperturbed work, beyond overwrite as well")
+        close(u[4],v[4],"the same paid clock and total work")
+        diff=[i for i,(A,B) in enumerate(zip(u[3],v[3])) if np.any(A!=B)]
+        need(diff==[u[2]],"only one instruction differs over the entire run")
+        return np.array([u[0],v[0]]),u[4],diff
+    first,cost,diff=run(l)
+    last,cost1,_=run(t)
+    close(cost,cost1,"same time for the two actual questions")
+    gap=first-last
+    change=8*q*math.sin(phi)**4*(math.cos(6*ALPHA)-math.cos(2*ALPHA))
+    close(gap,[change,-change],"opposite first harmonic at fixed old q in the two apparatuses")
+    L=cost[0]
+    v=math.cos(L*ALPHA)
+    need(v<-.87,"absolute sign on the original ruler probes")
+    logtail=math.log10(128/abs(v*change))+L*math.log10(BETA/(22*L))
+    need(logtail < -470,"every subsequent return is included")
+    logterm=L*math.log10(BETA/22)-math.lgamma(L+1)/math.log(10.)
+    logs=[logterm+math.log10(8*L*abs(v*change)*b*t0/(BETA*h*64*L))
+          for b,h,t0 in ((13*math.exp(-BETA),425,.99),(33,359,1.01))]
+    need(logs[0]>-435 and logs[1]<-433,"strictly opposite full-price signs")
+    print("Sk10 literal all-mode signs + -",logs,"log10 relative bound",logtail,
+          "all contiguous deletions detected",flush=True)
+    print("Sk10 literal actual return","duration, arrows, work",cost,"changed gate at zero-based",diff,
+          "same q",q,"two real trace contrasts",gap.tolist(),flush=True)
+
+
+def twin_test():
+    f,b,g,e,y,r,h0=orthogonal_record_bases(16)
+    B,X,anti,sym=paired_links(8)
+    for point in ((0.,0.),(.003,-.0014)):
+        out=[]
+        for flag in (False,True):
+            M,grad,N=twin_block(*point,flag,True)
+            literal,live,hit,ops=paired_receipt_letters(8,N,flag,True,None,True)
+            close(literal,M,"genuine status path, one N, actual t,l, whole address")
+            out.append(live)
+            # Returning unmarked old work through the same program twice
+            # would force commutation with the two blank weights.
+            Q=product(f.T,M,f)
+            W=np.diag([p*p]*8+[p]*8)
+            close(Q,product(W,N),"old blank overlap sees the two unequal eigenvalues")
+            need(np.linalg.norm(product(N,W,W)-product(W,W,N))>.25,"two-step blank restoration is forbidden")
+        close(out[0],out[1],"amplitudes on all symmetric states, every intermediate stage")
+        print("Sk10 symmetric old record",point,"all stages agree, already on",sym.shape[1],"columns",flush=True)
+    twin_literal()
+
+
+
+def twin_slope(q,coef,controlled,n=1,check=False):
+    """One actual sweep, n pairs and its real duration in a block model.
+    Only the part through the old turn is independent of the choice of
+    implementation. Full costs have an extra contribution on odd inputs.
+    """
+    L=48+6*(n-1)
+    step=1.e-18
+    sym=paired_links(8)[-1]
+    def full(q):
+        U,grad=twin_block(*q,controlled)
+        P=product(sym,sym.T)
+        # Insert the SAME single change at every use. The first-trace
+        # identities hold through an arbitrary genuine cyclic buffer.
+        def shift(M):
+            rest=4**(n-1)
+            return np.kron(M,np.eye(rest)).reshape(16,4,rest,-1).transpose(
+                0,2,1,3).reshape(16*4*rest,-1)
+        A=shift(U)
+        cost=thermal_sum(A,coef,L)
+        close(np.trace(A),np.trace(U),"all moved cells in one real n-pair trace")
+        E=thermal_sum(product(P,U,P),coef,L) if n==1 else 0.
+        return cost,E,grad
+    base,_,pred=full(q)
+    K=8*L*coef[L]*math.cos(L*ALPHA)/(BETA*base)
+    ans=[]
+    for v in np.eye(2):
+        Z,vis,_=full(q+1j*step*v)
+        raw=np.log(Z).imag/(BETA*step)
+        if n==1:
+            old=vis.imag/(BETA*step*base)
+            close(old/K,16*(4*p*p-p**3)*(2*(anchor+sum(q))-1),
+                  "all symmetric orders, full denominator")
+        ans.append(raw)
+    ans=np.array(ans)
+    close(ans/K,pred,"actual 359, both Hodge degrees, including singlets")
+    ratio=ans/np.mean(ans)
+    if check:
+        c=.5-3*math.sqrt(5)/10 if not controlled else (14-4*math.sqrt(5))/29
+        close(ratio,[1+c,1-c],"analytic ratio in the same old field units")
+        print("Sk10 full slopes","gate",controlled,"pairs",n,"duration",L,
+              "mean",np.mean(ans),"ratio",ratio.tolist(),flush=True)
+    return ratio,np.mean(ans)
+
+
+def twin_extra():
+    coef=thermal_coefficients(96)[0]
+    for flag in (False,True):
+        for n0 in (1,2):
+            twin_slope(np.zeros(2),coef,flag,n0,True)
+        twin_slope(np.array([.0017,-.0011]),coef,flag)
+    protected_slope(np.zeros(2),coef,True)
+    protected_slope(np.array([.0017,-.0011]),coef,True)
+    eleven_transfer()
+
+
+
+def twin_field_test(state,gradient,info,weights,base_coef):
+    """Same original independent columns, off shell and in both
+    directions of the physical solution test. Never tune a field
+    normalization to make an incorrect metric law agree.
+    """
+    from types import FunctionType
+    coef=thermal_coefficients(96)[0]
+    c=np.array([.5-3*math.sqrt(5)/10,(14-4*math.sqrt(5))/29])
+    systems=np.array([[1.,1.],[1+c[0],1-c[0]],[1+c[1],1-c[1]]])
+    slopes=[np.array([1.,7.])/15]+[np.array([1.,2.])*math.sqrt(2/(9*(5-3*u))) for u in c]
+    for j in range(2):
+        close(1/3-1.5*np.dot(systems[j+1],slopes[0]**2),8*c[j]/25,"wrong law on the original solution")
+        close(1/3-1.5*np.dot(systems[0],slopes[j+1]**2),-c[j]/(5-3*c[j]),"old law on the new solution")
+    t=1.21
+    for root in (-1,0,1,2):
+        if root<0:
+            def sample(q):
+                return state+product(q,gradient)
+            x,dx=state,gradient
+        else:
+            calc=FunctionType(scene.field.__code__,dict(scene.field.__globals__,slope=slopes[root]))
+            def sample(q):
+                return calc(t+np.einsum("ni,i->n",q,scene.P[0]))
+            x=calc(t)[0]
+            dx=scene.P[0,:,None]*calc(t+1j*scene.tiny).imag/scene.tiny
+        force=registration_euler(x,dx)
+        trial=product(systems,force)
+        if root<0:
+            need(np.min(abs(trial))>1.e-8,"all 74 old-address equations active")
+        else:
+            close(trial[root],0.,"74 independent equations of the matching solution")
+            other=np.arange(3)!=root
+            close(trial[other,16:],0.,"nonmetric equations agree on that solution")
+            need(np.min(np.max(abs(trial[other,:16]),axis=1))>.009,"metric distinguishes both of the others")
+        errors=[]
+        for w in ((128,256,512) if root<0 else (128,256,512,1024)):
+            h=1/w
+            split,q,original=source(h,sample,info,weights,base_coef,separate=True)
+            reads=[twin_slope(q,coef,k)[0] for k in (False,True)]
+            got=np.vstack((original,product(np.array(reads),split)))
+            raw,gain=protected_slope(q,coef)
+            full=product(raw/gain,split)
+            close(full[0],0.,"physical field on the truly empty program")
+            close(full[1],original,"same law from the paid but unreached sector",7.e-10)
+            ref=trial.copy()
+            ref[:,16:64]/=h
+            omega=sample(np.zeros((1,4)))[0,16:64].reshape(8,6)
+            jac=scene.derivative(scene.calibrated(h*omega,True),True)
+            delta=abs(got-np.stack([scene.pull(v,jac) for v in ref]))
+            error=np.stack((delta[:,scene.rows].sum(axis=1),delta[:,16:64].sum(axis=1)),axis=1)
+            errors.append(error)
+            metric=np.max(abs(got[:,:16]),axis=1)
+            print("Sk10 field",root,w,"74 independent errors (nodes, angles)",error.tolist(),
+                  "metric",metric.tolist(),flush=True)
+        ratios=np.array(errors[:-1])/errors[1:]
+        need(np.all(ratios>(3.5,1.8)) and np.all(ratios<(4.5,2.3)),
+             "all independent rows converge on all three older equations")
+        if root>=0:
+            need(metric[root]<.0002 and min(metric[other])>.009,"each law separates the other two")
+

@@ -1,0 +1,57 @@
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/- The calibrated medium and the recorded comparison belong to the same
+clock. The complete field transport and error bounds are analytical. -/
+
+namespace D0GRExecution
+
+open Matrix
+open scoped MatrixOrder
+#check Matrix.finite_spectrum
+#check Module.End.finite_spectrum
+#check Matrix.mem_spectrum_iff
+#check Matrix.mulVec_injective_of_isUnit
+#check Matrix.mulVec_injective_iff_isUnit
+#check Matrix.mulVec_mulVec
+#check Matrix.smul_mulVec
+#check Matrix.one_mulVec
+#check Matrix.mulVec_single
+#check Matrix.mulVec_eq_zero_iff
+#check Matrix.single_mul_apply_same
+#check Matrix.mul_single_apply_same
+#check Matrix.single_mulVec
+#check Matrix.single_mul_single
+#check Matrix.single_mul_single_of_ne
+#check Matrix.single_mul_mul_single
+#check spectrum.mem_iff
+#check Matrix.transpose_mul_self_eq_zero
+#check Matrix.transpose_mul_self_eq_zero_iff
+#check Matrix.mul_self_transpose_eq_zero
+#check Matrix.mul_eq_one_comm
+#check Matrix.mul_eq_one_comm_of_mem_nonZeroDivisors
+#check Set.finite_pi
+#check Set.Finite.pi
+#check Set.finite_range
+#check Set.Finite.finite_coe
+#check Infinite.exists_ne_map_eq_of_mapsTo
+#check Finite.exists_ne_map_eq_of_infinite
+#check Finite.exists_ne_map_eq
+#check Set.Infinite.exists_ne_map_eq_of_mapsTo
+#check Set.finite_range_iff
+#check LinearMap.exists_hasEigenvalue
+#check Matrix.smul_mul
+#check Matrix.mul_smul
+#check Matrix.transpose_smul
+#check Matrix.mul_transpose_self_eq_zero
+#check Matrix.mul_transpose_self_eq_zero_iff
+#check Matrix.mul_eq_one_comm
+#check Matrix.orthogonalGroup
+#check Matrix.mul_eq_mul_iff_right
+#check Matrix.mem_spectrum_iff_not_isUnit
+end D0GRExecution

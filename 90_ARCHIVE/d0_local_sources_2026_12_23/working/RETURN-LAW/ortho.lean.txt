@@ -1,0 +1,157 @@
+
+section FreshAndRead
+
+/-- Chronological receipt. The second wire restores the status even when
+the original input on the wire was not the expected 1. -/
+def readParity (z r s : Bool) : Bool × Bool × Bool × Bool :=
+  let output := s ^^ z
+  let current := z ^^ output
+  let first := r ^^ output
+  let next := first ^^ current
+  (current,current ^^ output,!next,output)
+
+theorem parity_on_all_names (z r s : Bool) :
+    readParity z r s = (s,z,r ^^ (!z),s ^^ z) ∧
+    ((r ^^ (!z)) ^^ (s ^^ z)) = !(r ^^ s) ∧
+    readParity z (r ^^ (!z)) (s ^^ z) = (s ^^ z,z,r,s) ∧
+    readParity z false true = (true,z,!z,!z) := by
+  cases z <;> cases r <;> cases s <;> exact ⟨rfl,rfl,rfl,rfl⟩
+
+/-- Orthogonality of the legitimate two outputs to the initial blank
+after its two actual rotations. -/
+theorem both_ready_coordinates (p a : ℝ) (norm : a*a+p*p=1) :
+    (a*a+p*p, -p*a+a*p) = (1,0) ∧
+    (a*p-p*a,p*p+a*a) = (0,1) := by
+  constructor <;> apply Prod.ext <;> dsimp <;> linarith
+
+variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
+
+omit [Fintype n] [DecidableEq m] [DecidableEq n] in
+/-- The other half of a readout can be changed without affecting any
+fresh column, even if the two blocks are not individually invertible. -/
+theorem identical_new_reads (F K L R : Matrix m m ℝ) (J : Matrix m n ℝ)
+    (P : Matrix m m ℝ) (hit : P * (K * (F*J)) = K * (F*J))
+    (same : L*P=R*P) : (L*K*F)*J = (R*K*F)*J := by
+  simp only [Matrix.mul_assoc]
+  calc
+    _ = (L*P)*(K*(F*J)) := by rw [Matrix.mul_assoc, hit]
+    _ = _ := by rw [same, Matrix.mul_assoc, hit]
+
+/-- A complete paid reflection, including all inputs that were not
+prepared. This uses only one oriented return on the actual columns. -/
+theorem full_involutive_read (F K : Matrix m m ℝ) (left : Fᴴ*F=1)
+    (right : F*Fᴴ=1) (sym : Kᴴ=K) (sq : K*K=1) :
+    let U := Fᴴ*K*F
+    Uᴴ=U ∧ U*U=1 := by
+  dsimp
+  constructor
+  · rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose, sym,
+        Matrix.mul_assoc]
+  · rw [Matrix.mul_assoc (Fᴴ*K) F, ← Matrix.mul_assoc F, ← Matrix.mul_assoc F,
+        right, Matrix.one_mul, ← Matrix.mul_assoc, Matrix.mul_assoc Fᴴ K K,
+        sq, Matrix.mul_one, left]
+
+/-- At a symmetric final work matrix every trace insertion vanishes,
+even with an arbitrary full-space infinitesimal skew change. -/
+theorem all_full_harmonics (U K : Matrix m m ℝ) (sym : Uᴴ=U)
+    (skew : Kᴴ = -K) (r : ℕ) : trace (U^r * K) = 0 := by
+  have e : trace (U^r*K) = -trace (U^r*K) := by
+    calc
+      _ = trace ((U^r*K)ᴴ) := by rw [trace_conjTranspose, star_trivial]
+      _ = _ := by rw [conjTranspose_mul, skew, conjTranspose_pow, sym,
+                         Matrix.neg_mul, trace_neg, trace_mul_comm]
+  linarith
+
+/-- A change in a prescribed execution on a blank register can be
+realized by conjugation if completed records never lie in the blank.
+All retained work is present in J. -/
+theorem rotate_initial_space (U : Matrix m m ℝ) (J : Matrix m n ℝ)
+    (R : Matrix n n ℝ) (iso : Jᴴ*J=1) (right : R*Rᴴ=1)
+    (gap : Jᴴ*(U*J)=0) :
+    let L := 1 - J*Jᴴ + J*Rᴴ*Jᴴ
+    Lᴴ*L=1 ∧ L*(U*J)=U*J ∧ (L*U*Lᴴ)*J=(U*J)*R := by
+  let P := 1 - J*Jᴴ
+  have pj : P*J=0 := by
+    dsimp [P]
+    rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc, iso, Matrix.mul_one, sub_self]
+  have hp : Pᴴ=P := by simp [P]
+  have jp : Jᴴ*P=0 := by
+    simpa only [conjTranspose_mul,hp,conjTranspose_zero] using congrArg Matrix.conjTranspose pj
+  have pp : P*P=P := by
+    change P * (1-J*Jᴴ) = P
+    rw [Matrix.mul_sub, Matrix.mul_one, ← Matrix.mul_assoc, pj, Matrix.zero_mul, sub_zero]
+  let L := P+J*Rᴴ*Jᴴ
+  have hl : Lᴴ = P+J*R*Jᴴ := by
+    dsimp [L]
+    rw [conjTranspose_add,hp,conjTranspose_mul,conjTranspose_mul,conjTranspose_conjTranspose,
+      conjTranspose_conjTranspose,Matrix.mul_assoc]
+  have rj : Lᴴ*J = J*R := by
+    rw [hl, Matrix.add_mul, pj, zero_add, Matrix.mul_assoc, iso, Matrix.mul_one]
+  have fixed : L*(U*J) = U*J := by
+    dsimp [L,P]
+    rw [Matrix.add_mul,Matrix.sub_mul,Matrix.one_mul,Matrix.mul_assoc, gap,
+      Matrix.mul_zero,sub_zero,Matrix.mul_assoc,gap,Matrix.mul_zero,add_zero]
+  refine ⟨?_, fixed, ?_⟩
+  · change Lᴴ*L=1
+    have q : Lᴴ*P = P := by
+      rw [hl, Matrix.add_mul, pp, Matrix.mul_assoc, jp, Matrix.mul_zero, add_zero]
+    change Lᴴ*(P+J*Rᴴ*Jᴴ)=1
+    rw [Matrix.mul_add, q, ← Matrix.mul_assoc, ← Matrix.mul_assoc, rj,
+        Matrix.mul_assoc J R, right, Matrix.mul_one]
+    exact sub_add_cancel 1 (J*Jᴴ)
+  · change L*U*Lᴴ*J = (U*J)*R
+    rw [Matrix.mul_assoc, rj, ← Matrix.mul_assoc, Matrix.mul_assoc L U J, fixed]
+
+/-- No law with a nonzero linear response can be stationary on every
+completion of an orthogonal blank if the field enters by its old operator.
+Only commutators and variations annihilating the prescribed columns are used. -/
+theorem orthogonal_blank_zero_source (J : Matrix m n ℝ) (U dU : Matrix m m ℝ)
+    (X : Matrix n n ℝ) (iso : Jᴴ*J = 1) (orth : Uᴴ*U = 1)
+    (gap : Jᴴ*(U*J) = 0) (skew : Xᴴ = -X)
+    (tangent : dUᴴ*U+Uᴴ*dU = 0) (field : dU*J = (U*J)*X)
+    (L : Matrix m m ℝ →ₗ[ℝ] ℝ)
+    (orbit : ∀ K : Matrix m m ℝ, Kᴴ= -K → L (K*U-U*K)=0)
+    (internal : ∀ R : Matrix m m ℝ, Rᴴ*U+Uᴴ*R=0 → R*J=0 → L R=0) :
+    L dU = 0 := by
+  let K := -(J*X*Jᴴ)
+  have hk : Kᴴ= -K := by
+    dsimp [K]
+    rw [conjTranspose_neg,conjTranspose_mul,conjTranspose_mul,
+        conjTranspose_conjTranspose,skew,Matrix.neg_mul,Matrix.mul_neg,neg_neg,neg_neg,
+        Matrix.mul_assoc]
+  have kj : K * J = -(J*X) := by
+    dsimp [K]
+    rw [Matrix.neg_mul,Matrix.mul_assoc,iso,Matrix.mul_one]
+  have ku : K * (U*J) = 0 := by
+    dsimp [K]
+    rw [Matrix.neg_mul, Matrix.mul_assoc, gap, Matrix.mul_zero, neg_zero]
+  have kj' : (K*U-U*K)*J = dU*J := by
+    rw [Matrix.sub_mul, Matrix.mul_assoc K U, ku, Matrix.mul_assoc U K, kj,
+        Matrix.mul_neg, zero_sub, neg_neg, ← Matrix.mul_assoc, field]
+  have step : (K*U-U*K)ᴴ*U+Uᴴ*(K*U-U*K)=0 := by
+    rw [conjTranspose_sub,conjTranspose_mul,conjTranspose_mul,hk,Matrix.sub_mul,
+        Matrix.mul_sub, Matrix.mul_assoc (-K), orth, Matrix.mul_one,
+        ← Matrix.mul_assoc Uᴴ U,orth,Matrix.one_mul,Matrix.mul_neg,
+        Matrix.neg_mul,Matrix.mul_assoc]
+    abel
+  have r : L (dU-(K*U-U*K))=0 := by
+    apply internal
+    · rw [conjTranspose_sub, Matrix.sub_mul, Matrix.mul_sub, sub_add_sub_comm,
+           tangent, step, sub_self]
+    · rw [Matrix.sub_mul, kj', sub_self]
+  rwa [map_sub, orbit K hk, sub_zero] at r
+
+/-- A finite cyclic price on the whole increasing tower would assign
+unit mass to each of four mutually complementary images. -/
+theorem no_finite_cyclic_measure {R : Type*} [Ring R] (f : R →+ ℝ)
+    (v : Fin 4 → R) (r : Fin 4 → R) (iso : ∀ i, r i * v i = 1)
+    (cover : ∑ i, v i * r i = 1)
+    (cyclic : ∀ x y, f (x*y) = f (y*x)) : f 1 = 0 := by
+  have h : f 1 = ∑ _i : Fin 4, f 1 := by
+    calc
+      _ = f (∑ i, v i * r i) := congrArg f cover.symm
+      _ = _ := by simp only [map_sum, cyclic (v _) (r _), iso]
+  rw [Fin.sum_univ_four] at h
+  linarith
+
+end FreshAndRead

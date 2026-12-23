@@ -1,0 +1,145 @@
+def single_receipt():
+    """A single negative answer for an ENTIRE occupied list.
+    The extra partner flips one retained bit. No individual verification
+    is replaced by equality of a coarse record. A unitary list and
+    its inverse carry both true and false claims through the full turn.
+    """
+    from fractions import Fraction as Q
+    # Two additional OLD freely filled bits, never set to constants.
+    # The unused first two bits of each start label can serve here.
+    b,h,k,s,r,zz,t,v = [1<<i for i in range(8)]
+    old = np.arange(256)
+    eye = np.eye(len(old),dtype=np.int64)
+    limits = {}
+    for alpha in (0,1):
+        H,S,R,T,V = [(old&m)!=0 for m in (h,s,r,t,v)]
+        pulsed = H & bool(alpha)
+        choices = {
+            "service":np.ones(len(old),bool),
+            "absorbed":np.zeros(len(old),bool),
+            "neutral":(~S) | ((~R) & (~T) & (~(H&V))),
+            "direct":(~S) | ((~R) & (~T) & (~pulsed)),
+            "reverse":(~S) | ((~R) & (~T) & (pulsed==H)),
+        }
+        for name,free in choices.items():
+            dest = old ^ np.where(free,k,b)
+            need(np.array_equal(dest[dest],old) and np.all(dest!=old),
+                 "one symmetric negative partner at every name")
+            P = eye + eye[dest]
+            need(np.all(P.sum(axis=0)==2) and np.all(P.sum(axis=1)==2),
+                 "same first-open mass conditional on EITHER name")
+            x,y = np.nonzero(P)
+            verdict = (x!=y).astype(int)
+            need(np.array_equal(np.where(verdict,dest[x],x),y) and
+                 np.array_equal(np.where(verdict,dest[y],y),x),
+                 "one truthful global verdict with both decoders")
+            need(np.unique(2*x+verdict).size==len(x) and
+                 np.unique(2*y+verdict).size==len(y),
+                 "no hidden index for the negative reply")
+            need(np.all(((x^y)&zz)==0),"every old version witness preserved")
+            # A second independent occurrence in the same list breaks
+            # the decoder even with exactly the same physical switches.
+            edge = int(dest[0])
+            concat = {(0,edge),(edge,0),(edge,edge)}
+            need(len(concat)==3 and all(u!=(0,0) for u in concat),
+                 "three different passing partners of a single word")
+            gram = P @ P.T
+            need(np.array_equal(gram,2*P),"overlap for a matching of size two")
+            limits[name,alpha] = Q(2*int(free.sum()),len(old))
+            for base,q0,q1,select,wrong in tuples((0,1),repeat=5):
+                gates,change = service_word(alpha,base,q0,q1,select,wrong)
+                full = [g[old%64]+(old//64)*64 for g in gates]
+                n_yes = 0 if wrong else (int(free.sum()) if not change else 0)
+                n_always = 0 if wrong else int((~free).sum())
+                expected = 2*(n_yes+n_always)
+                for route in (full,[np.argsort(g) for g in full[::-1]]):
+                    move = old
+                    for g in route:
+                        move = g[move]
+                    direct = int(np.sum(P*P[move]))
+                    need(direct==int(gram[old,move].sum())==expected,
+                         "complete turn, support shared by adjacent admissions")
+                    need(direct>=int(np.sum(old==move)), "literal returns included")
+                    if not wrong and change:
+                        need(Q(2*len(old)-direct,len(old))==limits[name,alpha],
+                             "measured gain from a real change of b")
+                    if wrong:
+                        need(not direct,"no false acceptance of a wrong version")
+    pairs = {k:tuple(limits[k,a] for a in (0,1)) for k in choices}
+    need(pairs=={"service":(2,2),"absorbed":(0,0),"neutral":(Q(19,16),Q(19,16)),
+                 "direct":(Q(5,4),Q(9,8)),"reverse":(Q(9,8),Q(5,4))},
+         "equal total gain, unequal sources, both endpoints")
+    print("Whole-list verdict, both arms, 256 old names",
+          {k:tuple(map(str,p)) for k,p in pairs.items()},flush=True)
+
+    # Three actual sites, one legal early exception, arbitrary arm
+    # and both values of the old direction marker. There is no freedom
+    # to delete an off-diagonal part of the compressed transition.
+    b,k,arm,mark=1,2,4,8
+    width=16
+    idx=np.arange(width)
+    held=np.arange(width**3,dtype=np.int32)
+    h0,h1,h2=held%width,(held//width)%width,held//width**2
+    theta=z/(1-z)
+    scal=theta/4
+    def f(u):
+        return 2*math.log1p(2*scal*(1+u)+scal**2*(1-u)**2)
+    def df(u):
+        return theta*(1-scal*(1-u))/(1+2*scal*(1+u)+scal**2*(1-u)**2)
+    total=0
+    for tau in (.25,.5,.75):
+        # Pin the two questions before seeing a correction.
+        V=np.zeros((width,width),complex)
+        dV=np.zeros_like(V)
+        for x in idx:
+            angle = -math.acos(math.sqrt(1-tau)) if x&arm else math.acos(math.sqrt(tau))
+            dangle = -1/(4*math.sqrt(tau*(1-tau)))
+            co,si=math.cos(angle/2),math.sin(angle/2)
+            V[x,x],V[x^mark,x]=co,1j*si
+            dV[x,x],dV[x^mark,x]=-si*dangle,1j*co*dangle
+        close(product(V.conj().T,V),np.eye(width),"same occupied tag basis")
+        for a,cp,cm in tuples((0,1),repeat=3):
+            route1=idx^(a*((idx&k)>0)*b)
+            route2=idx
+            route3=route1^(b*np.where((idx&arm)!=0,cm,cp))
+            start=V[np.argsort(route1)]
+            ds=dV[np.argsort(route1)]
+            finish=V.conj().T[:,route3]
+            du=dV.conj().T[:,route3]
+            for bit in (k,b):
+                # For every held list, retain BOTH input and output partners.
+                U=np.empty((held.size,2,2),complex)
+                H=np.empty_like(U)
+                for j,i in tuples((0,1),repeat=2):
+                    x,y=h0^(i*bit),h0^(j*bit)
+                    value,delta = start[h1,x],ds[h1,x]
+                    end,dend = finish[y,h2],du[y,h2]
+                    U[:,j,i] = value*end*(h2==route2[h1])
+                    H[:,j,i] = (value*dend+delta*end)*(h2==route2[h1])
+                gram=U.conj().swapaxes(1,2)@U
+                dgram=H.conj().swapaxes(1,2)@U+U.conj().swapaxes(1,2)@H
+                # Entire compressed operator incl. both off-diagonal entries.
+                ev=np.linalg.eigvalsh(gram)
+                need(np.min(ev)>-1e-12 and np.max(ev)<1+1e-12,"full contraction")
+                saved=np.log1p(theta*ev).sum()
+                deriv=np.trace(np.linalg.solve(np.eye(2)+theta*gram,dgram),
+                               axis1=1,axis2=2).sum().real
+                counts=[8*(1-c if bit==k else 1) for c in (cp,cm)]
+                need(np.count_nonzero(ev>1.e-12)==4*sum(counts),
+                     "active axes include the distinct old correction")
+                close(saved/theta,(counts[0]*f(tau)+counts[1]*f(1-tau))/theta,
+                      "one-bit marked determinant",3.e-11)
+                close(deriv,(counts[0]*df(tau)-counts[1]*df(1-tau))/theta,
+                      "same one-bit angular derivative",3.e-11)
+                # Reversing the physical word transposes all of these blocks.
+                back=U@U.conj().swapaxes(1,2)
+                close(np.linalg.eigvalsh(back),ev,"every reversed singular value")
+                if bit==b and cp+cm>0:
+                    need(np.count_nonzero(U[:,0,1])>0 and np.count_nonzero(U[:,1,0])>0,
+                         "off-diagonal transfers actually occur")
+                total+=1
+    need(total==48,"complete three-site support")
+    print("Whole-list spectrum, rank and turns",2*len(held),total,flush=True)
+    return pairs
+
+

@@ -1,0 +1,5 @@
+import runpy
+s=runpy.run_path("checked/2026-12-18/check_gr_execution.py")
+exec(__import__("pathlib").Path("narrow.py").read_text(),s)
+s["active_excess"]()
+s["receipt_slots"](s["admission_contacts"]())

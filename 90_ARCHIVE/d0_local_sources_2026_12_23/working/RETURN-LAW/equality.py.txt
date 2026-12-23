@@ -1,0 +1,146 @@
+def trace_by_agreement(U,n,j=1,keep=False):
+    """The answer is read only on the original h after comparing
+    the address to itself. There is a single coherent complement of
+    equality. Auxiliary comparison gates are external to U.
+    """
+    N=len(U)
+    m=N.bit_length()-1
+    need(2**m==N and m>=2*n,"whole binary old name")
+    g=np.ones((1,1))
+    h=g.copy()
+    # Exact per-wire comparison: d -> ancillary X^d v,
+    # then an ordinary zero and a complementary golden zero.
+    row=np.array([p,a])*np.array([a,p])
+    close(row,[a*p,a*p],"erasure with a genuine golden ancillary bit")
+    uniform=np.array([1.])
+    for i in range(m):
+        g=np.kron(g,np.array([a,p])[:,None])
+        h=np.kron(h,np.array([a,p] if i>=m-2*n else [1.,0.])[:,None])
+        uniform=np.kron(uniform,row)
+    v=g[::-1]
+    def takes(x,r):
+        u=product(x,x.T,r)
+        return np.hstack([r,u,r-u])
+    before=takes(g,h)
+    after=takes(v,h)
+    A=np.eye(N)
+    for _ in range(j):
+        A=product(A,U)
+    # s is the final work address; d holds input xor s. None of
+    # these labels are read individually in the equality experiment.
+    s=np.arange(N)[:,None]
+    d=np.arange(N)[None,:]
+    first=s^d
+    state=A[s,first,None]*before[first,:]
+    yes=state*(d==0)[:,:,None]
+    responses=[]
+    for part in (state,yes,state-yes):
+        pieces=np.einsum("stb,sa,t->abst",part,after,uniform)
+        if keep:
+            # A complete earlier record of the input name makes these
+            # amplitudes orthogonal. Trace it out at the end.
+            by_input=pieces[:,:,s,first].sum(axis=2)
+            responses.append(np.sum(by_input**2,axis=2))
+        else:
+            responses.append(np.sum(pieces,axis=(2,3))**2)
+    probs=np.stack(responses,axis=1)
+    mass0=float(probs[0,0,0])
+    if keep:
+        return probs
+    # Polarize one optional binary comparison at a time. Intermediate
+    # masses are never divided by the success of an individual branch.
+    marked={0:math.sqrt(mass0)}
+    need(marked[0]>1.e-12,"use the old return as a sign in this run")
+    from itertools import product as choices
+    for mask in range(1,8):
+        set0=[i for i in range(3) if mask>>i&1]
+        total=0.
+        for signs in choices(range(3),repeat=len(set0)):
+            idx=[0,0,0]
+            for k,slot in enumerate(set0):
+                idx[slot]=signs[k]
+            total+=(-1)**signs.count(2)*probs[tuple(idx)]
+        q0=(mask-1)&mask
+        while q0:
+            total-=marked[q0]*marked[mask^q0]
+            q0=(q0-1)&mask
+        root=math.sqrt(probs[tuple((mask>>k)&1 for k in range(3))])
+        close(abs(total/(2*marked[0])),root,"joint yes, no and omitted returns",1.e-12)
+        marked[mask]=math.copysign(root,total)
+    common=(a*p)**(m-2*n)*(2*a*p)**(2*n)
+    recovered=marked[7]/((a*p)**(2*m)*common)
+    # Changes of sign from one number of turns to another are fixed by
+    # comparing an unmarked return with a real intervening old test.
+    pref=np.eye(N)
+    sign=1
+    for _ in range(j):
+        previous=product(h.T,pref,h)[0,0]
+        pref=product(pref,U)
+        now=product(h.T,pref,h)[0,0]
+        selected=previous*product(h.T,U,h)[0,0]
+        signed_cross=now**2+selected**2-(now-selected)**2
+        need(abs(signed_cross)>1.e-10,"positive phase calibration scale in this check")
+        sign*=np.sign(signed_cross)
+    result=sign*recovered
+    close(result,np.sign(product(h.T,U,h)[0,0])**j*np.trace(A),
+          "one coherent matching question measures the full signed trace",5.e-11)
+    return result,probs
+
+
+def single_agreement_test():
+    # The negative control has exactly the same unmarked histories,
+    # yet its first spectral difference is substantial.
+    d0,d1=uncovered_arm_operator((0.,0.))
+    e0,e1=uncovered_arm_operator((.03,-.03))
+    bad=trace_by_agreement(d1,1,keep=True)
+    first=[]
+    for v0 in (d0,d1,e0,e1,-e1):
+        r,P=trace_by_agreement(v0,1)
+        first.append(float(r))
+        if v0 is d1:
+            need(abs(P[1,1,1]-bad[1,1,1])>1.e-7*P[1,1,1],
+                 "unretired extra copy spoils the sum even on the equality branch")
+    close(first[0],first[2],"ordinary opposite trace unchanged")
+    close(first[1]-first[3],-4*.03/(p**2*a*p),"one golden address equality recovers the invisible change")
+    close(first[3],first[4],"orientation remains a separate question")
+    for T in [real_return_pair((0.,0.),kind,1)[0] for kind in (0,1,2)]+[d1,-d1]:
+        for j in range(2,7):
+            trace_by_agreement(T,1,j)
+    for V in second_old_name((.003,-.003)):
+        trace_by_agreement(V,1)
+    for n0 in (1,2):
+        trace_by_agreement(real_return_pair((.004,-.003),0,n0)[0],n0)
+    print("twenty-seven returns, recovered first trace",first,"opposite difference",first[1]-first[3],flush=True)
+
+
+    # Feedback term at a general finite cut, not inferred from matching
+    # the heat. Intersect a straight and a complementary golden source.
+    m=6
+    g=np.ones(1)
+    for _ in range(m):
+        g=np.kron(g,[a,p])
+    bell=np.diag(g*g[::-1])
+    close(bell,(a*p)**m*np.eye(len(g)),"equal two-register branch, no success renormalization")
+    for T in (d0,d1):
+        kept=np.diag((np.arange(len(T))%5<2).astype(float))
+        lost=np.eye(len(T))-kept
+        A=product(lost,T,kept)
+        F=product(A.T,A)
+        x=bell
+        f=np.eye(len(F))
+        for j in range(1,7):
+            x=product(A if j%2 else A.T,x)
+            f=product(f,F)
+            close(np.sum(x*x)/(a*p)**(2*m),np.trace(f),
+                  "response of retained name and feedback determinant powers")
+    # Convergent in the domain of Sk3, compare separately with a full
+    # dense determinant at a deliberately nonconstant test cut.
+    test=.125
+    res=0.
+    f=np.eye(len(F))
+    for j in range(1,22):
+        f=product(f,F)
+        res+=test**j*np.trace(f)/j
+    close(res,-math.log(det(np.eye(len(F))-test*F)),
+          "unrelated check of the full feedback prescription",1.e-12)
+

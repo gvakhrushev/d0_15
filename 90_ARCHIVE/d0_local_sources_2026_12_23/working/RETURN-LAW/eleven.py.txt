@@ -1,0 +1,174 @@
+def eleven_exact():
+    """Probabilities of ONE old return at eleven different numbers of
+    applications, no free phase observations. Integer arithmetic in
+    Z[p], including every discarded Gram determinant.
+    """
+    from math import isqrt
+    zero,one,w=(0,0),(1,0),(0,1)
+    def add(*args):
+        return sum(x for x,_ in args),sum(y for _,y in args)
+    def neg(x):
+        return -x[0],-x[1]
+    def mul(*args):
+        x,y=one
+        for a0,b0 in args:
+            x,y=x*a0+y*b0,x*b0+y*a0-y*b0
+        return x,y
+    def sign(t):
+        a0,b0=t
+        d=2*a0-b0
+        number=d+isqrt(5*b0*b0) if b0>=0 else d-isqrt(5*b0*b0)-1
+        return 0 if t==zero else (1 if number>=0 else -1)
+    def value(t):
+        a0,b0=t
+        prec=10**(max(len(str(abs(b0)))+25,32))
+        return ((2*a0-b0)*prec+b0*isqrt(5*prec*prec))/(2*prec)
+    def apply(A,x):
+        return [add(*(mul(t,v) for t,v in zip(row,x))) for row in A]
+    def tensor(A,scalar):
+        return [[mul(scalar,A[i//2][j//2],A[i%2][j%2]) for j in range(4)]
+                for i in range(4)]
+    # Conjugate each wire by diag(1,a). G -> a [[1,-p],[1,1]],
+    # G* -> a [[1,p],[-1,1]]. The head has blank status zero.
+    upper=tensor([[neg(w),w],[one,w]],one)
+    lower=tensor([[one,w],[neg(one),one]],w)
+    p2=mul(w,w)
+    cos=add(mul((2,0),*([w]*12)),neg(one))
+    sin2=add(one,neg(mul(cos,cos)))
+    # y + i sin(angle) z. The other eigenspace gives the conjugate.
+    y=[w]*4+[zero]*4
+    im=[zero]*8
+    steps=[]
+    def incoming(x):
+        return ([add(i,neg(mul(w,j))) for i,j in zip(x[:4],x[4:])],
+                [add(i,j) for i,j in zip(x[:4],x[4:])])
+    def back(x,r):
+        m=[mul(w,add(i,mul(w,j))) for i,j in zip(x,r)]
+        n=[mul(w,add(neg(i),j)) for i,j in zip(x,r)]
+        return apply(upper,m)+apply(lower,n)
+    for k in range(12):
+        steps.append(mul(w,apply([[one,w,w,p2]],y[:4])[0]))
+        a0,b=incoming(y)
+        a1,c=incoming(im)
+        y=back(a0,[add(mul(cos,h),neg(mul(sin2,j))) for h,j in zip(b,c)])
+        im=back(a1,[add(h,mul(cos,j)) for h,j in zip(b,c)])
+    need(all(sign(v)==1 for v in steps),"the original amplitudes are nonzero and positive on one open neighborhood")
+    need(sign(add(mul((20,0),steps[4]),(-19,0)))==1,"fourth old return exceeds 19/20")
+    def det(kappa):
+        # Signed column subsets. Avoid division and numerical rank.
+        full=(1<<len(kappa))-1
+        cache={0:one}
+        for mask in range(full):
+            i=bin(mask).count("1")
+            available=full ^ mask
+            while available:
+                bit=available & -available
+                j=bit.bit_length()-1
+                available^=bit
+                term=mul(cache[mask],kappa[abs(i-j)])
+                if bin(mask>>(j+1)).count("1")%2:
+                    term=neg(term)
+                cache[mask|bit]=add(cache.get(mask|bit,zero),term)
+        return cache[full]
+    # Normalize the arbitrary global sign by k1>0. Positive lower-order
+    # minors have already been enforced on each surviving prefix.
+    possible=[steps[:2]]
+    counts=[]
+    for end in range(2,12):
+        trial=[]
+        for path in possible:
+            for v in (steps[end],neg(steps[end])):
+                new=path+[v]
+                D=det(new)
+                if D==zero:
+                    need(end==11 and new==steps,"only the true last rank relation may vanish")
+                if sign(D)>=0:
+                    trial.append(new)
+        possible=trial
+        counts.append(len(possible))
+    need(counts==[2,4,4,8,4,4,1,1,1,1] and possible==[steps],"unique signs up to reversing the entire turn")
+    D=det(steps[:-1])
+    need(sign(D)==1 and (D[0]+3*D[1])%11==8,"nonsingular 11-column Gram")
+    need(det(steps)==zero,"rank is exactly eleven")
+    vals=np.array([value(x) for x in steps])
+    print("one old name, exact Z[p]", "k0..11",vals.tolist(),"det11",value(D),
+          "det12=0, sign prefixes",counts,flush=True)
+    return vals
+
+
+
+def eleven_transfer():
+    """Rebuild only the old part using scalar probabilities. Check
+    the exact differential split on the entire actual two-wire pair.
+    """
+    from scipy.linalg import solve
+    f=orthogonal_record_bases(16)[0][:,:1]
+    _,_,anti,sym=paired_links(8)
+    exact=eleven_exact()
+    eps=1.e-18
+    def one_read(T):
+        now=f
+        ks=[]
+        vectors=[]
+        for power in range(12):
+            vectors.append(now)
+            ks.append(np.sum(now*f))
+            now=product(T,now)
+        return np.asarray(ks),np.column_stack(vectors)
+    def recovery(M,dM,expect):
+        ks,vectors=one_read(M+1j*eps*dM)
+        # Only squared responses to the one initial state are supplied
+        # to this reconstruction. Positive signs were proved exactly.
+        squares=ks*ks
+        mag=np.sqrt(squares.real)
+        diff=squares.imag/(2*eps*mag)
+        close(mag,expect,"one true old probability at each turn")
+        i=np.arange(11)
+        loc=abs(i[:,None]-i[None,:])
+        shift=abs(i[:,None]-1-i[None,:])
+        K=mag[loc]
+        A=solve(K,mag[shift])
+        dA=solve(K,diff[shift]-product(diff[loc],A))
+        root=vectors[:,:11].real
+        # The reachability coordinates need not be orthonormal.
+        close(product(root,A),product(M,root),"last column determined by the first eleven",1.e-10)
+        P=product(root,solve(K,root.T))
+        Q=np.eye(64)-P
+        close(product(P,P),P,"cyclic projector",4.e-9)
+        close(product(M,P),product(P,M),"reduction by the one old name",4.e-9)
+        hidden=product(Q,dM,Q)
+        close(product(hidden.T,M)+product(M.T,hidden),0.,"complement is tangent",2.e-8)
+        # A stronger accessibility bound has not been put into the model.
+        close(product(hidden,root),0.,"does not alter a future real column",2.e-8)
+        B=np.eye(11)
+        W=np.eye(64)
+        for j in range(1,7):
+            old=j*np.trace(product(B,dA))
+            whole=j*np.trace(product(W,dM))
+            outside=j*np.trace(product(W,hidden))
+            close(old+outside,whole,"entire old/hidden trace decomposition",3.e-5)
+            if j==1:
+                first=16*(4*p*p-p**3)*p**6
+                close(old,first,"visible part is fixed by the same old probabilities",3.e-6)
+            B=product(B,A)
+            W=product(W,M)
+        return np.trace(dA),np.trace(hidden)
+    for flag in (False,True):
+        M,_=twin_block(0.,0.,flag)
+        rows=[]
+        for dq in np.eye(2):
+            X,G=twin_block(*(1j*eps*dq),flag)
+            old,hidden=recovery(M,X.imag/eps,exact)
+            rows.append((old,hidden))
+        print("Sk10 spectral transfer","one changed gate",flag,
+              "old and hidden contributions to dt1",rows,flush=True)
+    # Same prepared inputs in a genuinely growing history (no empty
+    # slot is declared to have already been used).
+    N=read_trial(0.,0.)[-1]
+    D=np.diag([p*p]*8+[p]*8)
+    value=product(D,N,D,N)
+    v4=product(value,value)[0,0]
+    need(abs(v4)<=p**4 and exact[4]>.95,"cyclic and growing returns separate on the old state")
+    print("Sk10 fourth return, amplitude and probability",exact[4],exact[4]**2,
+          "fresh growing",v4,v4*v4,flush=True)
+

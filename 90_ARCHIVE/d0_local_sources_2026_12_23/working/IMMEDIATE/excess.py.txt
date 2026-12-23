@@ -1,0 +1,210 @@
+def actual_turn_price():
+    """Retain the whole corrected word on the real turnover. The old diagram
+    with a single uninterrupted series of joint checks is also replayed."""
+    step = np.arange(4)
+    flip = np.array([0,2,1,3])
+    counts = {}
+    for l in (2,3):
+        for v in (0,1):
+            route = [flip if v else step]+[step]*(l-1)
+            r = complete_birth(route, v, open_turn=True)
+            N = 4**l
+            need(r["ones"]==N*N//2+2*(N*N-N)+(2*l-4)*(N-4+2*v), "open price from full Gram")
+            need(r["middle"]==N*N//2-1, "all old births at the actual turn")
+            d = np.arange(4)
+            for g in route:
+                d = g[d]
+            need(int(np.sum(d==np.arange(4)))==4-2*v, "two changed starting signs are visible")
+            counts[l,v] = r["ones"]
+            if l==2 and v:
+                first=r
+    need(counts[2,0]==counts[2,1]==608 and counts[3,1]-counts[3,0]==4, "open-turn gain")
+    second = complete_birth([step,step],0,first,(11,[step,flip],1),open_turn=True)
+    tower_handoff(first,second)
+    need(second["ones"]==257*608 and second["middle"]==257*127,"two real open receipts")
+    print("Open turn full spectra, (l, correction) to ones",counts,
+          "joined",second["size"],second["ones"],second["middle"],flush=True)
+
+
+def projection_price():
+    """Boundary terms for arbitrary cuts and the exact two-sided verification
+    using the actual reversal. Includes unequal ranks, complex amplitudes,
+    a genuine excess and an absence of excess with a nonminimal rank.
+    """
+    rng = np.random.default_rng(13107)
+    def mix(n):
+        return np.linalg.qr(rng.standard_normal((n,n))+1j*rng.standard_normal((n,n)))[0]
+    n = 11
+    d = 2
+    I = np.eye(n)
+    origin = I[:,:d]
+    D = origin @ origin.T
+    def block():
+        v = I.astype(complex)
+        v[d:,d:] = mix(n-d)
+        return v
+    def cut(rank):
+        v = block()[:,:rank]
+        return product(v,v.conj().T)
+    rho = mix(n)
+    rho = product(rho,np.diag(np.arange(1,n+1,dtype=float)/(n*(n+1)/2)),rho.conj().T)
+    tr = lambda x: np.trace(x).real
+    def L(z,H):
+        return -math.fsum(np.log1p(-z*np.linalg.eigvalsh(H)))
+    for c in (z,0.375,0.96):
+        charge = lambda x:L(c,x)
+        j = -math.log1p(-c)
+        chain = [I,cut(8),cut(5),cut(4),cut(9),I]
+        direct = symmetric = 0.
+        for a,b in zip(chain,chain[1:]):
+            g = block()
+            q = product(g.conj().T,b,g)
+            grad = a-q
+            exit_op = product(a,I-q,a)
+            swap = product(q,I-a,q)
+            square = product(grad,grad)
+            close(product(square,a),exit_op, "quadratic projector identity")
+            close(charge(exit_op)+charge(swap),charge(square),"both orientations")
+            close(charge(exit_op)-charge(swap),j*(tr(a)-tr(b)), "boundary price")
+            direct += charge(exit_op)
+            symmetric += charge(square)/2
+        close(direct,symmetric,"exact full price with all boundary terms")
+        for v,w in ((2,8),(8,2),(7,9),(10,6)):
+            a,b = cut(v),cut(w)
+            g,h = block(),block()
+            # conditional on four prompt contacts around the full turn
+            t = product(b,g,a)
+            go = product(h,t)
+            back = product(a,g.conj().T,b,h.conj().T)
+            W = product(back,go)
+            G = product(t.conj().T,t)
+            close(W,G,"actual outward and returning word")
+            Z = G-D
+            delayed = tr(product(rho,W.conj().T,W))-tr(product(rho,D))
+            delta = tr(product(rho,Z))
+            close(delayed,tr(product(rho,Z,Z)),"full return relative to required fixed points")
+            need(-1.e-10<=delayed<=delta+1.e-10 and delta*delta<=delayed+1.e-10,
+                 "a late probability bounds early excess")
+            need((abs(delayed)<1.e-10)==(min(v,w)==2), "known intersection")
+    print("Complex contact prices, endpoint correction and return test at z=2^-20, 3/8, .96",flush=True)
+
+
+def full_prompt_trial():
+    """Directly test the claimed survivor law on the entire addressed pair
+    space for a complete small word. No old occupied bit starts at zero.
+    All 16 letters here are valid H,K,S,b. The full price with every
+    malformed format and version is separately contracted above.
+    """
+    labels = np.arange(16)
+    words = np.indices((16,16)).reshape(2,-1).T
+    encode = lambda u:u[:,0]*16+u[:,1]
+    n = len(words)
+    x,y = np.unravel_index(np.arange(n*n),(n,n))
+    delta = words[x]^words[y]
+    # b=1 H=2 K=4 S=8
+    for alpha,change in tuples(range(2),repeat=2):
+        GA = labels ^ (8*alpha*(labels&2!=0))
+        GB = GA ^ change
+        pi = encode(np.column_stack((GB[words[:,1]],GA[words[:,0]])))
+        need(len(set(pi))==n, "full simultaneous transfer")
+        old = x==y
+        fixed = pi[x]==x
+        close(np.sum(fixed & old),16*(1-change),"all old answers at the turn")
+        for mode in ("literal","own","shared","opposite"):
+            local = delta==0
+            if mode!="literal":
+                local[:,0] |= (delta[:,0]==2)&(words[x,0]&8==0)
+                mask = 1 if mode=="own" else 8
+                local[:,1] |= (delta[:,1]==4)&((words[x,1]&mask!=0)==(mode=="opposite"))
+            passed = local.all(axis=1)
+            eligibility = passed.reshape(n,n)
+            need(np.all(np.diag(eligibility)) and np.array_equal(eligibility.T,eligibility),
+                 "all truthful equal pairs, either direction")
+            need(passed.sum()==(256 if mode=="literal" else 576), "occupied rank")
+            step = pi[x]*n+y
+            joint = passed & passed[step]
+            need(np.array_equal(joint,passed & fixed),"entire support of the double passage")
+            need(np.array_equal(joint[step],joint),"survival on every further step")
+            close(np.sum(joint),[16,36,40-4*alpha,32+4*alpha][
+                ("literal","own","shared","opposite").index(mode)]*(1-change),
+                "stationary excess before any compression")
+            # Actual direct-use test: with the other word held, a swap of
+            # two already occupied positions (truth and negative answer)
+            # can occur only at the indicated contact. The unmodified
+            # operation and the switched operation have the same duration.
+            visible = np.arange(n*n)
+            negative = np.where(passed & ~old)[0]
+            active = passed.copy()
+            for slot,bit in ((0,2),(1,4)):
+                partner = x ^ (bit*(16 if slot==0 else 1))
+                move = passed & eligibility[partner,y]
+                pulse = np.where(move, partner*n+y, visible)
+                need(np.array_equal(pulse[pulse],visible),"a reversible address exchange")
+                need(np.array_equal(step[pulse]!=step,move),"addressable before advance")
+                active &= pulse==visible
+            need(not np.any(active[negative]), "every additional wire is usable now")
+            # Same exact deadline record on all orbits starting from
+            # equality, although the negative outputs above are real.
+            position = np.arange(n)
+            for _ in range(5):
+                need(np.array_equal(eligibility[position,np.arange(n)],position==np.arange(n)),
+                     "identical use along every history out of a coincidence")
+                position = pi[position]
+    print("Prompt use and late release checked on all 65536 pair inputs, including the physical exchanges",
+          flush=True)
+
+
+def terminal_capacity():
+    """One reader of the branch that returns without delay. No resetting
+    old names or preselecting a history. Test both the sharp extremizer
+    and noncommuting compressions of the same general effect.
+    """
+    rng = np.random.default_rng(19031)
+    n = 17
+    def mix(m):
+        return np.linalg.qr(rng.normal(size=(m,m))+1j*rng.normal(size=(m,m)))[0]
+    def counts(a,c):
+        j = -math.log1p(-c)
+        return np.log1p(c/(1-c)*np.sqrt(np.clip(a,0.,1.)))/j
+    for d in (0,1,5,17,23):
+        m = n+d
+        I = np.eye(m)
+        u = mix(m)
+        spectrum = np.sort(rng.uniform(.001,.999,size=m))
+        E = product(u,np.diag(spectrum),u.conj().T)
+        A = []
+        for _ in range(5):
+            v = mix(m)[:,:n]
+            ev = np.linalg.eigvalsh(product(v.conj().T,E,v))
+            need(np.all(ev>=spectrum[:n]-1.e-11) and np.all(ev<=spectrum[d:]+1.e-11),
+                 "common late test, spectral bands")
+            A.append(ev)
+        for c in (z,.375,.96):
+            J = counts(np.array(A),c).sum(axis=1)
+            need(np.ptp(J)<=min(d,n)+1.e-10,"terminal capacity versus logarithmic price")
+            # One and the same readout of old addresses and of the verdict.
+            # Only inputs whose verdict changes acquire a second address.
+            k = min(d,n)
+            new = np.arange(n)
+            new[:k] += n
+            v0,v1 = I[:,:n],I[:,new]
+            name = np.arange(m)%n
+            need(np.array_equal(name[new],np.arange(n)),"all old names recoverable")
+            sharp = np.diag((np.arange(m)>=n).astype(float))
+            a,b = (np.linalg.eigvalsh(product(v.T,sharp,v)) for v in (v0,v1))
+            close(counts(b,c).sum()-counts(a,c).sum(),k,"attained dimension bound")
+    # Transport a previously settled question, including on moved pairs.
+    # Both successive uses then succeed on every initially equal address.
+    basic = np.eye(4**2)
+    p0 = np.diag(np.ravel(np.eye(4)))
+    for perm,excess in (([0,1,2,3],0),([0,2,1,3],2),([1,2,3,0],4)):
+        g = np.kron(np.eye(4)[:,perm],np.eye(4))
+        p1 = product(g,p0,g.T)
+        T = product(p1,g,p0)
+        F = product(p0,g.T,basic-p1,g,p0)
+        close(F,np.zeros_like(F),"transported truth gives zero internal charge")
+        close(product(T.T,T),p0,"persistence on all old names")
+        old_star = product(p0,g.T,p0,g,p0)
+        close(np.trace(product(T.T,T)-old_star), excess, "nonzero excess without mismatch loss")
+    print("One late reader, exact sharp capacities 0,1,5,17,17 and noncommuting compressions; "
+          "carried truth preserves the original admission",flush=True)

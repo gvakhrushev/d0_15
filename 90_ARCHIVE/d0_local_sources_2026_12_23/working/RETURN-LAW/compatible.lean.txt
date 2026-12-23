@@ -1,0 +1,47 @@
+section RetainedVerdict
+open scoped MatrixOrder
+variable {m r : Type*} [Fintype m] [DecidableEq m] [Fintype r]
+
+/-- A positive subevent cannot detect a vector excluded by the entire
+old outcome. F is the sum of all other outcomes with this same report. -/
+theorem retained_subevent (E F : Matrix m m ℝ) (X : Matrix m r ℝ)
+    (he : 0 ≤ E) (hf : 0 ≤ F) (h : (E + F) * X = 0) :
+    E * X = 0 ∧ Xᴴ * E = 0 := by
+  obtain ⟨A,rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp he
+  obtain ⟨B,rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hf
+  change (Aᴴ * A + Bᴴ * B) * X = 0 at h
+  have v : (A * X)ᴴ * (A * X) + (B * X)ᴴ * (B * X) = 0 := by
+    have u := congrArg (fun Y => Xᴴ * Y) h
+    change Xᴴ * ((Aᴴ * A + Bᴴ * B) * X) = Xᴴ * 0 at u
+    simp only [Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc, Matrix.mul_zero] at u
+    simpa only [conjTranspose_mul, Matrix.mul_assoc] using u
+  have q : (A * X)ᴴ * (A * X) ≤ 0 :=
+    (le_add_of_nonneg_right (Matrix.posSemidef_conjTranspose_mul_self (B * X)).nonneg).trans_eq v
+  have s := Matrix.conjTranspose_mul_self_eq_zero.mp
+    (le_antisymm q (Matrix.posSemidef_conjTranspose_mul_self (A * X)).nonneg)
+  change Aᴴ * A * X = 0 ∧ Xᴴ * (Aᴴ * A) = 0
+  constructor
+  · rw [Matrix.mul_assoc,s,Matrix.mul_zero]
+  · rw [← Matrix.mul_assoc,← conjTranspose_mul,s,conjTranspose_zero,Matrix.zero_mul]
+
+/-- An arbitrary final observation, including rejects, with an exact
+old binary marginal. Neither a reference nor the input is restricted.
+E and D occur with the selected final result. F and K are the rest. -/
+theorem compatible_reading (E F D K : Matrix m m ℝ) (X Y : Matrix m r ℝ)
+    (he : 0 ≤ E) (hf : 0 ≤ F) (hd : 0 ≤ D) (hk : 0 ≤ K)
+    (noY : (E + F) * Y = 0) (noX : (D + K) * X = 0) :
+    (X + Y)ᴴ * (E + D) * (X + Y) = (X - Y)ᴴ * (E + D) * (X - Y) := by
+  obtain ⟨e,f⟩ := retained_subevent E F Y he hf noY
+  obtain ⟨d,k⟩ := retained_subevent D K X hd hk noX
+  simp only [conjTranspose_add, conjTranspose_sub, Matrix.mul_add, Matrix.add_mul,
+    Matrix.sub_mul, Matrix.mul_sub, f,k,Matrix.zero_mul,add_zero,sub_zero,
+    zero_add,Matrix.mul_assoc,e,d,Matrix.mul_zero]
+  abel
+
+/-- Tight scalar bound after the two positive Schwarz inequalities.
+The loss here counts BOTH ways to misreport the retained verdict. -/
+theorem retained_error_bound (u v a b : ℝ) :
+    (2 * (u*b + a*v))^2 ≤ 4 * ((u^2 + v^2) * (a^2 + b^2)) := by
+  nlinarith [sq_nonneg (2 * (u*a - v*b))]
+
+end RetainedVerdict

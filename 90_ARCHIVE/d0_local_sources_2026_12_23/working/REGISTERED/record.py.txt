@@ -1,0 +1,357 @@
+def early_rule(length, name):
+    """Truth table on recorded local coincidences, including failures."""
+    def pick(u):
+        k = sum(u)
+        if name == "joint":
+            return k == length
+        if name == "any":
+            return k >= 1
+        if name == "middle":
+            return k >= (length+1)//2
+        if name == "odd":
+            return k % 2
+        if name == "head":
+            return u[0]
+        if name == "triple":
+            return sum(u[:3]) >= 2 and all(u[3:])
+        if name == "path":
+            return any(u[i] and u[i+1] for i in range(3)) and all(u[4:])
+        raise ValueError(name)
+    return np.array([int(pick(u)) for u in tuples((0, 1), repeat=length)])
+
+
+def coincidence_vectors(letters, length):
+    path = list(tuples((0, 1), repeat=length))
+    return (np.array([(letters-1)**(length-sum(x)) for x in path], dtype=object),
+            np.array([(-1)**sum(x) for x in path], dtype=object))
+
+
+def early_coefficients(letters, length, mask):
+    w, signs = coincidence_vectors(letters, length)
+    old = int(w @ mask)
+    parity = int(signs @ mask)
+    return old, parity
+
+
+def early_losses(letters, length, fixed, mask):
+    old, parity = early_coefficients(letters, length, mask)
+    return old*(letters**length-old) - (fixed-1)*parity**2
+
+
+def coincidence_power(n):
+    """Exact p^n as 1,p coefficients for p^2+p=1."""
+    x, y = 1, 0
+    for _ in range(n):
+        x, y = y, x-y
+    return np.array([x,y], dtype=object)
+
+
+def registered_histories(gates, powers, tagged=None):
+    """Every pair of independent lists. The probability calculation
+    keeps the unequal masses and counts malformed codes too. The cut
+    may also be tested with one readable pre-existing public label.
+    """
+    length = len(gates)
+    alphabet = len(gates[0])
+    dim = 2**length
+    words = np.array(list(tuples(range(alphabet), repeat=length)))
+    weights = np.sum(np.asarray(powers)[words], axis=1)
+    moved = np.roll(np.column_stack([g[words[:,i]] for i,g in enumerate(gates)]), 1, axis=1)
+    cycles = np.arange(alphabet)
+    for g in gates:
+        need(np.array_equal(np.sort(g), np.arange(alphabet)), "old word is a permutation")
+        need(np.array_equal(np.asarray(powers)[g],powers), "old code cost is preserved")
+        cycles = g[cycles]
+    need(np.count_nonzero(cycles == np.arange(alphabet)) ==
+         np.count_nonzero(np.all(moved == words, axis=1)), "one actual cycle")
+    groups = [None] if tagged is None else sorted(set(tagged))
+    count, prob = {}, {}
+    labels = np.zeros(len(words), dtype=int)
+    if tagged is not None:
+        for i,u in enumerate(groups):
+            all_same = np.all(np.asarray(tagged)[words] == u, axis=1)
+            need(np.array_equal(all_same,np.all(np.asarray(tagged)[moved] == u, axis=1)),
+                 "a homogeneous old label is retained")
+            labels[all_same] = i+1
+        groups.append(None)
+    for key in groups:
+        count[key] = np.zeros((dim,dim),dtype=np.int64)
+        prob[key] = np.zeros((dim,dim,2),dtype=object)
+    code = 2**np.arange(length-1,-1,-1)
+    for i, A in enumerate(words):
+        old = (words == A) @ code
+        new = (words == moved[i]) @ code
+        k = groups[labels[i]-1]
+        addr = old*dim+new
+        count[k] += np.bincount(addr,minlength=dim**2).reshape(dim,dim)
+        for value in range(int(min(weights)),int(max(weights))+1):
+            ids = addr[weights == value]
+            local = np.bincount(ids,minlength=dim**2).reshape(dim,dim)
+            prob[k] += local[:,:,None]*coincidence_power(int(value+weights[i]))
+    return count, prob
+
+
+def registered_transfer():
+    """Joint outcome law, with unweighted trace and actual golden births."""
+    noop = np.arange(4)
+    exchange = np.array([0,2,1,3])
+    charges = [2,3,3,4]
+    for length in (2,3,4):
+        base = [exchange,exchange]+[noop]*(length-2)
+        shifted = base[:1]+[noop]+base[2:]
+        w, t = coincidence_vectors(4, length)
+        sign = np.outer(t,t)
+        tabs = [registered_histories(seq,charges) for seq in (base,shifted)]
+        for K, (count,prob) in zip((4,2),tabs):
+            need(np.array_equal(count[None],np.outer(w,w)+(K-1)*sign),
+                 "all consecutive occupancy patterns")
+            need(np.array_equal(prob[None].sum(axis=(0,1)), [1,0]),"one unconditioned long branch")
+        diff = tabs[0][1][None]-tabs[1][1][None]
+        need(np.array_equal(diff,2*sign[:,:,None]*coincidence_power(6*length)),
+             "same occupied histories with all unused code formats")
+        names = ["joint","any","middle","head","odd"]
+        if length >= 3:
+            names.append("triple")
+        if length >= 4:
+            names.append("path")
+        gains = {}
+        for name in names:
+            mask = early_rule(length,name)
+            m, mixed = early_coefficients(4,length,mask)
+            seen = np.outer(mask,1-mask)
+            for K,(count,prob) in zip((4,2),tabs):
+                need(early_losses(4,length,K,mask) == int(np.sum(seen*count[None])),
+                     "projector spectrum at each local rule")
+            change = (seen[:,:,None]*diff).sum(axis=(0,1))
+            need(np.array_equal(change,-2*mixed**2*coincidence_power(6*length)),
+                 "single absolute P then Q frequency")
+            gains[name] = mixed**2
+        need(gains["joint"] == gains["any"] == 1 and
+             gains["middle"] == math.comb(length-1,(length+1)//2-1)**2 and
+             gains["odd"] == 4**(length-1) and not gains["head"],
+             "same absolute unscaled response, and a vanishing one")
+        print("Recorded pairs",length,"joint law K=4,2",gains,flush=True)
+    # Two disjoint old labels each have independently switchable words.
+    # E consists of 3 actual golden letters. Within each block the middle
+    # two suffixes have equal cost. The rules change only what is visible.
+    charges = [3+bin(i).count("1") for i in range(8)]
+    flags = np.arange(8)//4
+    base = [np.arange(8) for i in range(3)]
+    masks = {0:early_rule(3,"joint"),1:early_rule(3,"triple"),None:early_rule(3,"joint")}
+    rates = []
+    for left,right in tuples((0,1),repeat=2):
+        seq = [g.copy() for g in base]
+        if left:
+            seq[1][1:3] = [2,1]
+        if right:
+            seq[1][5:7] = [6,5]
+        counts,_ = registered_histories(seq,charges,flags)
+        value = sum(int(np.sum(counts[k]*np.outer(mask,1-mask))) for k,mask in masks.items())
+        rates.append(value)
+    need([v-rates[0] for v in rates] == [0,8,2,10],
+         "changing the readable data breaks the equal weights, same occupied words")
+    print("Earlier access to the designation", [v-rates[0] for v in rates],flush=True)
+
+def registered_law_test():
+    """The terminal question is equality of a record. Any one slot
+    may have three different names. Verify all alternatives on 3 slots,
+    including a binary alphabet where the implication fails.
+    """
+    number = 3
+    words = np.array(list(tuples(range(3),repeat=number)))
+    P = (words[None,:,:] == words[:,None,:]) @ (2**np.arange(number-1,-1,-1))
+    valid = []
+    for w in range(1<<7):
+        f = np.array([(w>>i)&1 for i in range(7)]+[1])
+        relation = f[P]
+        if np.any((relation @ relation > 0) & (relation == 0)):
+            continue
+        slots = sum(1<<i for i in range(number) if not f[7^(1<<i)])
+        need(all(f[i] == int((slots & i) == slots) for i in range(8)),
+             "saturated old answers force a coordinate test")
+        valid.append(slots)
+    need(sorted(valid)==list(range(8)), "all quotient records")
+    binary = np.array(list(tuples(range(2),repeat=number)))
+    parity = (binary[:,None,:] != binary[None,:,:]).sum(axis=2) % 2
+    relation = 1-parity
+    need(not np.any((relation @ relation > 0) & (relation == 0)) and relation.sum() > 8,
+         "two names cannot replace the real alphabet in this proof")
+    f = early_rule(4,"path")
+    need(all(np.any(f != f[np.arange(16) ^ (1<<i)]) for i in range(4)) and
+         early_coefficients(4,4,f)[1] == 0,"each site essential, but not an equality test")
+    # Transitive action of a cyclic shift on the slots does not suffice
+    # for general monotone admission. Count independent sets by the last
+    # four bits, also across the seam. The distances are 1, 3 and 4.
+    index = np.arange(16)
+    mix = np.zeros((16,16),dtype=object)
+    for old in index:
+        for bit in range(2):
+            if bit and old & 13:
+                continue
+            mix[old, (2*old+bit)%16] = 1-2*bit
+    need(np.trace(np.linalg.matrix_power(mix,30)) == 0,
+         "all 30 cyclic slots can be pivotal, with zero field source")
+    print("Exact old equality on three slots",valid,"cyclic loss control",flush=True)
+
+
+def conjugate_counter(length=3):
+    """Compare exact coarser equivalences with the original occupied law.
+    Permutations act on both senses b. No slot can change alone unnoticed.
+    E is the 4-letter word with two AB/BA pairs, including every refusal.
+    """
+    # Work with the active AB/BA subalphabet only for the joint sectors,
+    # and include the complete 16-letter complement separately below.
+    need(length >= 3,"one pair and one triple")
+    ids = np.arange(2**length)
+    even, odd = 3, 7
+    bit = (ids[:,None] >> np.arange(length-1,-1,-1)) & 1
+    answers = []
+    for change in (0,1):
+        U = np.roll(bit,1,axis=1)
+        U[:,0] ^= change
+        sent = U @ (1<<np.arange(length-1,-1,-1))
+        counts = []
+        for switch in (0,even,odd):
+            # The sector consists of lists with the same readable tag
+            # at every site. Toggle only b in the marked positions.
+            low = np.minimum(ids,ids ^ switch)
+            keep = (low[:,None] == low[None,:])
+            need(all(not keep[ids,ids^(1<<k)].any() for k in range(length)),
+                 "every one-site substitution is detected")
+            need(np.all(np.diag(keep)) and (keep.T == keep).all(),
+                 "honest equivalence on the same old support")
+            present = int(keep.sum())
+            both = int(np.sum(keep & keep[sent]))
+            k = int(np.sum(sent==ids))
+            ks = int(np.sum(sent==(ids^switch)))
+            need(both == (k if not switch else 2*(k+ks)),"true and shifted monodromies")
+            counts.append((present, present-both))
+        need(counts[1][0] == counts[2][0],"equal paid lengths and active ranks")
+        answers.append(counts)
+    delta = np.diff(np.asarray(answers),axis=0)[0,:,1]
+    need(np.array_equal(delta,[2,8,0]), "a real occupied bit, an even and an odd withheld shift")
+    print("Shifted polarity on",length,"occupied places, delta loss",delta.tolist(),flush=True)
+    return delta
+
+
+def early_replay():
+    occupied_issue()
+    issue_average()
+    real_turn()
+    two_use_full_cost()
+    common_parent_test()
+    strict_selection()
+    stationary_rotation()
+    registered_law_test()
+    registered_transfer()
+    for n in (3,4,7):
+        conjugate_counter(n)
+    return whole_pair_result()
+
+
+def early_full_clock():
+    """Measure one true transition and compare at the level of the entire
+    growing clock, before any subtraction of two nearly equal prices.
+    """
+    steady = np.arange(4)
+    changed = np.array([0,2,1,3])
+    n = 3
+    gains = {}
+    for read, shift in (("joint",0),("any",0),("middle",0),("head",0),
+                        ("joint",3),("joint",7)):
+        values = []
+        direct = []
+        for mode in (0,1):
+            word = [changed if mode else steady]+[steady]*(n-1)
+            s = complete_birth(word,mode,reading=read,hidden=shift)
+            direct.append(open_chronology(s))
+            values.append((s['ones'],s['first_loss'],s['collision']))
+        full = values[1][0]-values[0][0]
+        need((direct[1][0]-direct[0][0],direct[1][1]-direct[0][1])==(full,0),
+             "actual open current including all occupied cuts equals the closed current")
+        measured = (2*n-2)*(values[1][1]-values[0][1])/p**(6*n)
+        close(measured,full,"calibrated current from one old admission",1.e-9)
+        close(values[0][2],values[1][2],"one independent preparation")
+        gains[read,shift] = full//(2*(2*n-2))
+        print("Growing two lists",read,shift,"rank change",full,
+              "joint probability",round(values[0][2],12),
+              "delta P,Q",round(values[1][1]-values[0][1],12),flush=True)
+    need(list(gains.values()) == [1,1,4,0,4,0], "same-clock sources, even and odd polarities")
+    return gains
+
+
+def registered_geometry(slope, extra):
+    """Exact expanding solution for a weighted field equation, in the
+    same physical units for both scales. In the singular control, one
+    scalar is deliberately non-harmonic even on the usual auxiliary section.
+    """
+    P = scene.P
+    def state(points):
+        result = np.zeros((len(points),74))
+        for i,r in enumerate(points):
+            t = 1.21+np.einsum("i,i",P[0],r)
+            scale = t**(1/3)
+            frame = np.diag([1.,scale,scale,scale]) @ P
+            result[i,:16] = frame.reshape(-1)
+            for b in (0,1):
+                if extra and b:
+                    phi, rate = t*t/4,t/2
+                else:
+                    phi, rate = slope[b]*math.log(t),slope[b]/t
+                angles = (1/(3*t)+rate)*scale*P[1:].T
+                result[i,16+24*b:40+24*b].reshape(4,6)[:,:3] = angles
+                result[i,66+4*b] = 4*rate
+                result[i,64+b] = a*math.tanh(phi/4)
+        return result
+    return state
+
+
+def registered_field(markers, gains, global_reading):
+    """Raw counts first, use the computed full contact factors only once.
+    No scalar rescaling is made when testing the other field equation.
+    """
+    observed = [gains["joint",shift] for shift in (0,3,7)]
+    service = service_law()
+    rel = provenance_law()
+    orbit = vertex_law()
+    need(np.array_equal(orbit*4,11*service[2]),"independent true receipt and service limits")
+    need(service[3,1]==observed[2] and service[1,0]==service[1,1],
+         "a second computation of the equal and missing weights")
+    theta = np.array([[1,b] for b in observed]+[list(service[2]),list(rel)])
+    kinetic = 2.*theta/theta.sum(axis=1)[:,None]
+    close(kinetic,[[1,1],[.4,1.6],[2,0],[4/3,2/3],[2/3,4/3]],
+          "physical gains for the occupied comparisons")
+    alt = 2.*global_reading/global_reading.sum(axis=1)[:,None]
+    close(alt,kinetic[[0,3,4]],"all-sublist distinction, actually measured gains")
+    kinetic[[0,3,4]] = alt
+    b = np.array([1.,7.])/15
+    difference = 1/3-1.5*(kinetic @ (b*b))
+    close(difference,[0.,-24/125,8/25,8/75,-8/75],"metric residual at the very same solution")
+    print("Full comparison, common Einstein solution, weights",kinetic.tolist(),
+          "tau^2 residual",difference.tolist(),flush=True)
+    branches = []
+    for i in range(len(kinetic)):
+        if i==2:
+            branches.append((np.array([1/3,0.]),True))
+        else:
+            v = np.array([1.,7.])
+            branches.append((v*math.sqrt(2/(9*(kinetic[i] @ (v*v)))),False))
+    for test,(slope,extra) in enumerate(branches):
+        curve = registered_geometry(slope,extra)
+        errors = []
+        for n in (16,32,64):
+            old = issued_source(n,curve,markers,split_old=True)
+            actual = np.einsum("bi,ijk->bjk",kinetic,old)
+            if extra:
+                need(not np.any(actual[2,np.r_[40:64,65,70:74]]),
+                     "all 29 independent second-field rows disappear before any solution")
+                need(np.min(abs(actual[0,65]))>1.,
+                     "a true scalar equation would detect the non-harmonic datum")
+            error = np.max(abs(actual[test]),axis=1)
+            errors.append([error[scene.rows].sum(),error[16:64].sum()])
+            mismatch = np.max(abs(actual[:,:16]),axis=(1,2))
+            need(min(np.delete(mismatch,test))>.04,"other metric equations must fail")
+        ratio = np.array(errors[:-1])/np.array(errors[1:])
+        print("Real claims, weighted branch",test,"74 errors",errors,"metric",mismatch.tolist(),flush=True)
+        need(np.all(ratio>(3.4,1.7)) and np.all(ratio<(4.6,2.3)), "both types of rows converge")
+

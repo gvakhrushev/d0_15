@@ -1,0 +1,270 @@
+{
+  "after": {
+    "accepted": 16,
+    "assembly_complete": true,
+    "goal": "GR",
+    "open": [],
+    "percent": 100.0,
+    "required": 16,
+    "scientific_promotion": false,
+    "witnesses": {
+      "constitutive": {
+        "application": "two-verdicts-to-constitutive",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md",
+          "ref": "83d2a95c2f4b7c01b0b9ad58c3922281192a2d75",
+          "sha256": "6960ee08834f6835e60799f098ee8ed08ba05ac64ad195312c0c8361bdfa7620"
+        },
+        "digest": "65e8ad387aa2029853a5bb3c87fd009408d2c1cc08d401c68570dea927abb7e4",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "contrast_refinement_transfer": {
+        "application": "same-clock-to-contrast-refinement-transfer",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "54e2d9f0b02db6af46c5eb09ca945c35e51626b12baa7490bfea17980fbbd9a0",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "gauge_range": {
+        "application": "same-clock-to-gauge-range",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "5da8b871ecfee9164b8e90052d792fb226d4cd94eb723b26473cc1429afc5f5b",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "gr_architectural_closure": {
+        "application": "one-history-to-gr-architectural-closure",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "7b1b022d4388bf8fab8ad281c5b2e68b63bc09e2ee6a56839c2435fbf52b3151",
+        "result": "one-history-operational-realization",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "gr_operational_realization": {
+        "application": "one-history-to-gr-operational-realization",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "f11ccd64e2a9418f30ec723d29badc0467da091ee90c9290cb0cc753da750b5d",
+        "result": "one-history-operational-realization",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "joint_nonlinear_solve": {
+        "application": "same-clock-to-joint-nonlinear-solve",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "8f54bb261a7745983aadcd27f7f44f1a42737d1cbb1824b498650bb50443930e",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "matter_source_ward": {
+        "application": "same-clock-to-matter-source-ward",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "b6dacfb3390c56f3c27862885ba956888e7b52ab29b70f64c665442ec242dd75",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "native_sector": {
+        "application": "same-clock-to-native-sector",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "309edbdcff9c18623cd051e442b122fa0f4e8625d337a51297dcbb45f5d4b09a",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "on_shell_stationarity": {
+        "application": "same-clock-to-on-shell-stationarity",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "453618227d6a36b1641ebf05ccdccd18afbf1462e4fe074f38343c894221ac4d",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "physical_constraints": {
+        "application": "same-clock-to-physical-constraints",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "936925f6e8ef167c8a60dcbff3817ec5becf15aad4413f4753e31c25b267707c",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "positive_gr": {
+        "application": "same-clock-to-positive-gr",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "704c8c68093a27e6ec3d65948c3b0f53eb44d49853cb2c9ae4db25552d35ce29",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "probe_law": {
+        "application": "endpoint-probe-to-geometric-law",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/endpoint-probe-to-geometric-law.md",
+          "ref": "6dbabf6c775b7c26f73f6a84cecc1f713652a752",
+          "sha256": "fe54ff42fd59626d06db4b91b55ed219fbeb6402a61a4f70ca7c46bc60d1530a"
+        },
+        "digest": "be2a1df1433c745633d08d61aee0cf932a794e57bfa2138ca66eae2ead09a921",
+        "result": "endpoint-probe-law",
+        "reviewer": "Codex CONTROL independent reviewer (2026-10-18)"
+      },
+      "recovery": {
+        "application": "same-clock-to-recovery",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "b906125411caad75b560a6bddaa289b49fe0dcde634187ab6f74081b07a0d63b",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "soundness": {
+        "application": "same-clock-to-soundness",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md",
+          "ref": "ff2c7678aef176dfe4665719ccdda28bc37f8f10",
+          "sha256": "3904bb56971c5f63d06c964ee3eede63f9038a9a002fde4cde375d68e778acbb"
+        },
+        "digest": "0d48b4fb3a432943119f83e831d6f7d61fe825ad0eaf375bc5f0c6850f98bdff",
+        "result": "two-verdicts-same-clock-price",
+        "reviewer": "Независимый ИИ-рецензент Codex, общий аккаунт с автором"
+      },
+      "theory_transfer": {
+        "application": "lean-operational-transfer-to-theory-transfer",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/lean-operational-transfer-to-theory-transfer.md",
+          "ref": "4aa19a667387b3250d310d00c511bd1dd315bbb0",
+          "sha256": "2b5ee6947b223eda12fbaa1ebd10328ce68429ea4b055e5a4ca9346ff97ca250"
+        },
+        "digest": "0230078042b9861d8a3599d32ceea20452eba9e945260507c4c0dd325d46fd2a",
+        "result": "lean-operational-theory-transfer",
+        "reviewer": "Codex CONTROL independent reviewer (native_selection_synthesis, 2026-10-20)"
+      },
+      "verification_core": {
+        "application": "lean-verification-core-to-foundation",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/lean-verification-core-to-foundation.md",
+          "ref": "4aa19a667387b3250d310d00c511bd1dd315bbb0",
+          "sha256": "0f2d369c951408ae0c692447d09eccf172f42d1a83365ad125cc091de6a6b9a5"
+        },
+        "digest": "72b0df30c89b39c29a5053bd0f1b27231f61f76ab82f72ebf6356f28cf42ede2",
+        "result": "lean-verification-core-composition",
+        "reviewer": "Codex CONTROL independent reviewer (native_selection_synthesis, 2026-10-20)"
+      }
+    }
+  },
+  "base": "b301c37378e324cb1cb22a3755c82dfe35cd6f3a",
+  "before": {
+    "accepted": 3,
+    "assembly_complete": false,
+    "goal": "GR",
+    "open": [
+      "constitutive",
+      "contrast_refinement_transfer",
+      "gauge_range",
+      "gr_architectural_closure",
+      "gr_operational_realization",
+      "joint_nonlinear_solve",
+      "matter_source_ward",
+      "native_sector",
+      "on_shell_stationarity",
+      "physical_constraints",
+      "positive_gr",
+      "recovery",
+      "soundness"
+    ],
+    "percent": 18.75,
+    "required": 16,
+    "scientific_promotion": false,
+    "witnesses": {
+      "probe_law": {
+        "application": "endpoint-probe-to-geometric-law",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/endpoint-probe-to-geometric-law.md",
+          "ref": "6dbabf6c775b7c26f73f6a84cecc1f713652a752",
+          "sha256": "fe54ff42fd59626d06db4b91b55ed219fbeb6402a61a4f70ca7c46bc60d1530a"
+        },
+        "digest": "be2a1df1433c745633d08d61aee0cf932a794e57bfa2138ca66eae2ead09a921",
+        "result": "endpoint-probe-law",
+        "reviewer": "Codex CONTROL independent reviewer (2026-10-18)"
+      },
+      "theory_transfer": {
+        "application": "lean-operational-transfer-to-theory-transfer",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/lean-operational-transfer-to-theory-transfer.md",
+          "ref": "4aa19a667387b3250d310d00c511bd1dd315bbb0",
+          "sha256": "2b5ee6947b223eda12fbaa1ebd10328ce68429ea4b055e5a4ca9346ff97ca250"
+        },
+        "digest": "0230078042b9861d8a3599d32ceea20452eba9e945260507c4c0dd325d46fd2a",
+        "result": "lean-operational-theory-transfer",
+        "reviewer": "Codex CONTROL independent reviewer (native_selection_synthesis, 2026-10-20)"
+      },
+      "verification_core": {
+        "application": "lean-verification-core-to-foundation",
+        "decision": {
+          "path": "02_REGISTRY/gr_assembly/reviews/lean-verification-core-to-foundation.md",
+          "ref": "4aa19a667387b3250d310d00c511bd1dd315bbb0",
+          "sha256": "0f2d369c951408ae0c692447d09eccf172f42d1a83365ad125cc091de6a6b9a5"
+        },
+        "digest": "72b0df30c89b39c29a5053bd0f1b27231f61f76ab82f72ebf6356f28cf42ede2",
+        "result": "lean-verification-core-composition",
+        "reviewer": "Codex CONTROL independent reviewer (native_selection_synthesis, 2026-10-20)"
+      }
+    }
+  },
+  "delta_pp": 81.25,
+  "gained": [
+    "constitutive",
+    "contrast_refinement_transfer",
+    "gauge_range",
+    "gr_architectural_closure",
+    "gr_operational_realization",
+    "joint_nonlinear_solve",
+    "matter_source_ward",
+    "native_sector",
+    "on_shell_stationarity",
+    "physical_constraints",
+    "positive_gr",
+    "recovery",
+    "soundness"
+  ],
+  "increased": true,
+  "lost": [],
+  "ref": "e2d2f3ed6a44541d5c70debd2e624999b973cd02",
+  "reviewed_exclusions": [],
+  "scientific_promotion": false,
+  "scope": "GR evidence"
+}

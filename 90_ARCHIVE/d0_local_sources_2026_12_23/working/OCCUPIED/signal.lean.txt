@@ -1,0 +1,76 @@
+
+omit [Fintype m] [DecidableEq m] in
+/-- A difference of rank one with a definite sign aligns both rows
+with its range, even if only the sum of their output masses is tested. -/
+theorem occupied_row_parallel (v x y : m → ℝ) (c : ℝ) (nonzero : c ≠ 0)
+    (effect : ∀ i j, y i*y j = x i*x j+c*v i*v j) (i j : m) :
+    x i*v j = x j*v i ∧ y i*v j = y j*v i := by
+  have parallel (u t : m → ℝ) (k : ℝ) (nk : k ≠ 0)
+      (h : ∀ i j, t i*t j = u i*u j+k*v i*v j) :
+      u i*v j = u j*v i := by
+    have e : k*(u i*v j-u j*v i)^2 = 0 := by
+      calc
+        _ = (u i*u i+k*v i*v i)*(u j*u j+k*v j*v j) -
+               (u i*u j+k*v i*v j)^2 := by ring
+        _ = 0 := by rw [← h i i, ← h j j, ← h i j]; ring
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp ((mul_eq_zero.mp e).resolve_left nk))
+  exact ⟨parallel x y c nonzero effect, parallel y x (-c) (neg_ne_zero.mpr nonzero)
+    (by intro k l; rw [effect]; ring)⟩
+
+def occupiedElimination (A B C D : ℝ) :=
+  ((A+B-C-D)^2-4*(A*B+C*D))^2-64*A*B*C*D
+
+theorem occupied_row_elimination (a b c d : ℝ) (orth : a+b+c+d=0) :
+    occupiedElimination (a^2) (b^2) (c^2) (d^2) = 0 := by
+  have e : a^2+b^2-c^2-d^2 = 2*(c*d-a*b) := by
+    linear_combination (a+b-c-d)*orth
+  unfold occupiedElimination
+  rw [e]
+  ring
+
+theorem occupied_row_factor (p x : ℝ) (h : p^2+p-1=0) :
+    occupiedElimination (p^2*(x-p^2)) (p^3*(x-p^3))
+      (p^3*(1-x-p^3)) (p^4*(1-x-p^4)) = p^12*(x-p)^3*(17*x-8-p) := by
+  have A : p^2*(x-p^2)=p*(3-x)+x-2 := by
+    linear_combination (-p^2+p+x-2)*h
+  have B : p^3*(x-p^3)=p*(2*x+8)-x-5 := by
+    linear_combination (-p^4+p^3-2*p^2+p*(x+3)-x-5)*h
+  have C : p^3*(1-x-p^3)=p*(10-2*x)+x-6 := by
+    linear_combination (-p^4+p^3-2*p^2+p*(4-x)+x-6)*h
+  have D : p^4*(1-x-p^4)=p*(3*x+18)-2*x-11 := by
+    linear_combination (-p^6+p^5-2*p^4+3*p^3+p^2*(-x-4)+p*(x+7)-2*x-11)*h
+  have E : p^12=89-144*p := by
+    linear_combination (p^10-p^9+2*p^8-3*p^7+5*p^6-8*p^5+13*p^4-21*p^3+
+      34*p^2-55*p+89)*h
+  rw [A,B,C,D,E]
+  unfold occupiedElimination
+  linear_combination (144*p^3+p^2*(256*x^4+512*x^3-1216*x^2-4352*x+2168)
+    +p*(-768*x^4-2688*x^3+6352*x^2+2224*x-2192)
+    +1472*x^4-1120*x^3-1176*x^2-608*x+624)*h
+
+/-- There are two algebraic roots. Only one is a golden integer.
+The integrality comes from the total squared norm of an entire row block. -/
+theorem occupied_rate (a p x : ℝ) (ha : a^2 = -ψ)
+    (hp : a^2=p) (pos : 0<p) (unit : p^2+p-1=0)
+    (addr : GoldCell) (literal : x = goldMass a addr)
+    (i j k l : ℝ) (orth : i+j+k+l=0)
+    (A : i^2=p^2*(x-p^2)) (B : j^2=p^3*(x-p^3))
+    (C : k^2=p^3*(1-x-p^3)) (D : l^2=p^4*(1-x-p^4)) : x=p := by
+  have eq := occupied_row_elimination i j k l orth
+  rw [A,B,C,D,occupied_row_factor p x unit] at eq
+  have bad : 17*x-8-p ≠ 0 := by
+    intro h
+    rcases addr with ⟨v,w,r,s⟩
+    let t : GoldCell := (17*v-8,17*w,17*r-1,17*s)
+    have hz : goldMass a t = 0 := by
+      simp only [t,goldMass]
+      push_cast
+      simp only [goldMass] at literal
+      rw [literal,← hp] at h
+      linear_combination h
+    have ht := cell_coordinates a ha t hz
+    have impossible : 17*r-1=0 := congrArg (fun b : GoldCell => b.2.2.1) ht
+    omega
+  have yz := (mul_eq_zero.mp eq).resolve_right bad
+  exact sub_eq_zero.mp (eq_zero_of_pow_eq_zero ((mul_eq_zero.mp yz).resolve_left (by positivity)))
+

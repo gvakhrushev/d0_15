@@ -1,0 +1,17 @@
+import sympy as s
+P,r=s.symbols("P r")
+v=(P+r)**2/(16*P*r)
+dp,dr=P-1/P,r-1/r
+sp,sr=P+1/P,r+1/r
+c=s.factor(-dr/(1-2*v))
+b=s.factor(v*c)
+A=4*(sr+2)
+D=s.factor((2*b*(sp+sr)-2*(P*r-1/(P*r))-4*dp)/dr)
+E=s.factor(-(D*(A-c*dr)+2*b*c*(sp+sr-4)-8*b*dr-4*c*dp-2*c*(P/r-r/P))/16)
+H=s.factor((A+c*dr)/16)
+F=s.factor(D*H/2)
+if __name__=='__main__':
+ for name,expr in [('H',H),('D',D),('F',F),('E',E),('Eplus',s.factor(E+2*F)),('Em2F',s.factor(E-2*F))]:print(name,expr)
+ for name,expr in [('E',E),('Em2F',s.factor(E-2*F))]:
+    f=s.factor(s.together(expr).as_numer_denom()[0])
+    print(s.degree(f,P),s.degree(f,r),s.factor(s.resultant(f,s.diff(f,P),P)))

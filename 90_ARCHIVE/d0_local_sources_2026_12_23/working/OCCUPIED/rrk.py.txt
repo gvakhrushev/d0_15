@@ -1,0 +1,95 @@
+import itertools,collections,sys,random
+# z,t,r; s=r+d. affine forms 8=z 4=t 2=r 1=d 16=constant.
+S=(8,4,2,0)
+ops=('zt','tz','Xz','Xt','Iz','It','zr','tr')
+val=[sum((bin(i&(k&15)).count('1')%2^(k//16))<<i for i in range(16)) for k in range(32)]
+def go(Y,g,rev=False):
+    z,t,r,f=Y
+    if g=='zt':z^=t
+    elif g=='tz':t^=z
+    elif g=='Xz':z^=16
+    elif g=='Xt':t^=16
+    elif g[0]=='I':
+        b=z if g[1]=='z' else t
+        f^=val[b] & val[r]
+        if rev:f^=val[b]
+        r^=b
+    elif g[0]=='z':z^=r^(g[1]=='s')
+    else:t^=r^(g[1]=='s')
+    return (z,t,r,f)
+def name(w):return ' '.join(w)
+target=(8,4,10,val[18])
+goals={(a,b):(8,4^a,11,(val[18]&val[17])^(val[1]&val[8^(b*16)])) for a,b in itertools.product((0,1),repeat=2)}
+outcomes={p:k for k,p in goals.items()}
+def pathsr(start,back=False,level=10):
+ de={start:()};tasks=collections.deque([start])
+ while tasks:
+    y=tasks.popleft()
+    if len(de[y])==level: continue
+    for g in ops:
+        u=go(y,g,back)
+        if u not in de:
+            de[u]=de[y]+(g,);tasks.append(u)
+ return de
+def routes(space,k,mn,word=()):
+ if len(word)==k:
+    if space==S:yield word
+    return
+ for g in ops:
+    y=go(space,g,True)
+    if y in mn and len(mn[y])+len(word)<k:
+        yield from routes(y,k,mn,(g,)+word)
+def variants(word,same=False):
+    Y=S
+    changes=[]
+    cut=False
+    for idx,g in enumerate(word):
+        Y=go(Y,g)
+        if g[1]=='r':changes.append(idx)
+        if not (Y[0]&8 or Y[1]&8):cut=True
+    if not cut or len(changes)<4:return {}
+    D=collections.defaultdict(dict)
+    for x in range(1<<len(changes)):
+        u=S
+        v=list(word)
+        for i,j in enumerate(changes):
+            if x>>i&1:v[j]=v[j][0]+'s'
+        key=(v.count('zs'),v.count('ts')) if same else ()
+        for g in v:u=go(u,g)
+        if u in outcomes:
+            D[key][outcomes[u]]=v
+    return D
+def sub(w):
+    Y={S:1}
+    for g in w:
+        for s,n in list(Y.items()):
+            a=go(s,g);Y[a]=Y.get(a,0)+n
+    goal0=sum(n for (z,t,r,f),n in Y.items() if (z,t,r)==(8,4,10))
+    ok={}
+    for (z,t,r,f),n in Y.items():
+        if z==8 and t in (4,5) and r==11 and f&val[16+1]==target[-1]&val[16+1] and ((f^(f>>8))&255)==val[1]%256:
+            ok[t,f]=n
+    u=S
+    for g in w:u=go(u,g)
+    return Y[u],sum(ok.values()),ok
+def main(l=10,maxN=20000):
+    F=pathsr(S,level=9);B=pathsr(target,True,level=9)
+    print(len(F),len(B),len(F.get(target,())), min(len(F[x])+len(B[x]) for x in set(F)&set(B)))
+    for n in range(l,19,2):
+        roots=sorted(set(F)&set(B));random.Random(1298).shuffle(roots)
+        kept=collections.Counter(); total=0
+        for x in roots:
+            if len(F[x])+len(B[x])!=n:continue
+            w=F[x]+B[x][::-1]
+            store=variants(w)
+            if not store:continue
+            total+=1
+            if total>maxN:break
+            D=store[()]
+            kept[tuple(sorted(D))]+=1
+            if (0,1) in D and (1,1) in D and len(D)>=3:
+                print(n,name(w))
+                for k,v in D.items(): print(k,name(v),sub(v))
+                return
+        print(n,kept.most_common(6),flush=True)
+if __name__=='__main__':main()

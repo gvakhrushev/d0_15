@@ -1,0 +1,140 @@
+def occupied_stationary_formula(q,profile):
+    """The full-block stationary limits before normalization."""
+    gamma,M,_,_=occupied_contact_formula(q,(0,0))
+    eps,choice=profile
+    if choice==0:
+        return np.array([-16*gamma*(2+2*anchor)]*2)-32*p**5*np.array([1.,p])
+    return np.array([-16*gamma*((1+eps)*anchor+2*choice*p*p)]*2)
+
+
+def occupied_stationary_matrix(q,profile,extra=0,raw=False):
+    from scipy.linalg import block_diag
+    eps,choice=profile
+    N=short_record(*q,uniform=True,extra=extra,detail=True)[0]
+    d=len(N)//2
+    f=np.array([p,a*p,a*p,p*p])
+    blocks=[]
+    proj=[]
+    for j in [0,1]:
+        h=np.eye(4)[3*(1-j)]
+        lam=h@f
+        b=math.sqrt(1-lam**2)
+        u=(f-lam*h)/b
+        H=np.outer(h,h)
+        D=np.outer(u,u)
+        for w in range(d):
+            if choice==0:
+                need(eps==1,"chosen orientation of the stationary adversary")
+                r=-1 if j==1 and w<d//2 and w//(d//8)%2 else 1
+            else:
+                r=choice*(-1 if j==1 and w==0 else 1)
+            W=lam*(H+eps*D)+b*(np.outer(h,u)-eps*np.outer(u,h))+r*(np.eye(4)-H-D)
+            blocks.append(W)
+            proj.append(np.eye(4)-H)
+    W=np.array(blocks)
+    U=product(block_diag(*W),np.kron(N,np.eye(4)))
+    if raw:
+        return U,N,W,np.array(proj)
+    return U
+
+
+def occupied_stationary_residues():
+    """Exact three skew entries of both physical status blocks."""
+    import sympy as sy
+    t=sy.symbols("t")
+    def div(u,n):
+        v=sy.Poly(sy.rem(sy.expand(u),t**4+t**2-1,t),t)
+        return all(int(c)%n==0 for c in v.all_coeffs())
+    G=sy.Matrix([[t,-t**2],[t**2,t]])
+    B=sy.kronecker_product(G.T,G.T)
+    I=sy.eye(4)
+    F=I[::-1,:]
+    R=[]
+    for i in (1,2):
+        M=I.copy()
+        M[i,i]=M[3,3]=2*t**2-1
+        M[i,3]=-2*t**3
+        M[3,i]=2*t**3
+        R.append(M)
+    for swap in [0,1]:
+        for x in [0,1]:
+            for y in [0,1]:
+                U=I[[0,1+swap,2-swap,3],:]*R[0]**x*R[1]**y*B
+                V=F*U
+                A=U-U.T
+                H=V-V.T
+                vals=[A[1,3],H[0,1],H[0,2]]
+                ref=[2*t**3*s for s in (1+swap*(x+y),x,y)]
+                need(all(div(r-s,4) for r,s in zip(vals,ref)),"three simultaneous failure directions")
+                need(not div(vals[0],4) or not div(sum(vals[1:]),4),"literal stationarity obstruction")
+                need(not any(div(entry,2) for entry in U),"every occupied input can create every ordered pair")
+    # The signs of the first derivatives do not rely on floating point.
+    # Remainders are in Z[p]. Bracket p using a strict rational interval.
+    v=sy.symbols("p")
+    a2=lambda x:sy.rem(sy.expand(x),v**2+v-1,v)
+    def bounds(r,lo,hi):
+        s=a2(r)
+        for num in [61803398874989484820,61803398874989484821]:
+            z=s.subs(v,sy.Rational(num,10**20))
+            need(lo<z*10**6<hi,"exact bounds for the signed coefficients")
+    need(61803398874989484820**2+61803398874989484820*10**20<10**40<
+         61803398874989484821**2+61803398874989484821*10**20,"enclosure of the unique positive root")
+    c,d=1,t
+    cos=[c,d]
+    for j in range(2,18):
+        c,d=d,sy.rem(sy.expand(2*t*d-c),t**4+t**2-1,t)
+        cos.append(d)
+    def delta(k):
+        return sy.expand(2*t*cos[k]-2*t**2).subs(t**2,v)
+    base=16*v**6*(2+2*(v**2+v**4))
+    for r,lo,hi in [(64*v**8+8*v**5*delta(15),-484937,-484936),
+                    (64*v**8+8*v**6*delta(15),220652,220653),
+                    (64*v**8-8*v**5*delta(17),1885908,1885909),
+                    (64*v**8-8*v**6*delta(17),1685914,1685915),
+                    (base-32*v**5,-160800,-160799),
+                    (base-32*v**6,941339,941340)]:
+        bounds(r,lo,hi)
+
+
+def occupied_stationary_test():
+    occupied_stationary_residues()
+    h=1.e-18
+    L=146
+    # Sum j^k sigma^(j-1) for k<=3, using j^3<=8*4^(j-2) at j>=2.
+    log_tail=math.log10(16)+L*math.log10(3*BETA/(22*L))
+    need(log_tail< -450 and log_tail<-12-(4*L+12)*math.log10(3),
+         "the whole priced tail lies below the nonzero algebraic obstruction")
+    for q in [np.zeros(2),np.array([.015,-.007])]:
+        for eps,s in [(1,0),(1,1),(1,-1),(-1,1),(-1,-1)]:
+            profile=(eps,s)
+            U,N,W,Q=occupied_stationary_matrix(q,profile,raw=True)
+            d=len(N)//2
+            n=np.diag(N)
+            need(n[d]<-.2 and min(np.delete(n,d))>.2,"only one negative entry of the old block")
+            close(np.linalg.det(W),eps,"one orientation for the full register")
+            close(product(U.T,U),np.eye(len(U)),"orthogonal continuation in the given component")
+            f=np.array([p,a*p,a*p,p**2])
+            close(np.einsum('wij,j->wi',W,f),np.eye(4)[[3]*d+[0]*d],"honest pair for all old work")
+            # All 6d tangential equations and the 6d eigenvalues of the Hessian.
+            S=np.einsum("wij,wjk,wkl,w->wil",Q,W,Q,n)
+            close(S,S.transpose(0,2,1),"all skew equations including the old working record")
+            hess=[]
+            for i,A in enumerate(S):
+                idx=[0,1,2] if i<d else [1,2,3]
+                vals=np.linalg.eigvalsh(A[np.ix_(idx,idx)])
+                hess.extend(vals-vals.sum())
+            signs=np.sign(hess)
+            need(np.min(abs(np.array(hess)))>.07,"uniform gap of the angular roots")
+            if s==0:
+                need(min(signs)<0<max(signs),"internal saddle survives every first-order condition")
+            else:
+                close(signs,-s,"all local signs at a stable extremum")
+            # Contract all elements of the two derivatives, including failures.
+            for extra in [0,2]:
+                g=np.array([np.trace(occupied_stationary_matrix(q+1j*h*v,profile,extra)).imag/h
+                            for v in np.eye(2)])
+                close(g,occupied_stationary_formula(q,profile),"independent field variations at the stationary branch")
+            if not np.any(q):
+                print("Occupied stationary",profile,"Hessian + / -",sum(signs>0),sum(signs<0),
+                      "raw/K",g.tolist(),"relative",(g/g.mean()).tolist(),flush=True)
+

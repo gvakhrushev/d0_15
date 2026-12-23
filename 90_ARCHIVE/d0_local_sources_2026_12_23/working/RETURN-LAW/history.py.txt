@@ -1,0 +1,180 @@
+def old_history_certificate():
+    """Rigorous bound on b'(c) and r'(c) from the first preparation, all n>=2.
+    Integer pairs in Z[p] calculate the moments and their derivatives at p^12.
+    Rounded prediction vectors are proposals; exact residuals and a norm
+    bound verify them. All inequalities are integer or rational arithmetic.
+    """
+    from math import isqrt
+    from fractions import Fraction as Rat
+    N = 64
+    prec = 10**512
+    S = 10**22
+    root = isqrt(5*prec*prec)
+    zero, one, phi = (0, 0), (1, 0), (0, 1)
+    def mul(u, v):
+        return (u[0]*v[0]+u[1]*v[1], u[1]*v[0]+u[0]*v[1]-u[1]*v[1])
+    def add(*xs):
+        return (sum(x for x, _ in xs), sum(y for _, y in xs))
+    def times(k, u):
+        return (k*u[0], k*u[1])
+    pp = [one, phi]
+    for i in range(2, 13):
+        pp.append(mul(pp[-1], phi))
+    P3, center = pp[3], add(pp[2], pp[4])
+    u = add(times(2, pp[12]), (-1, 0))
+    def fixed(a):
+        x, y = a
+        lo = (2*prec*x+(root-prec)*y)*S
+        hi = lo+S*y
+        f = (lo+prec)//(2*prec)
+        need(max(abs(lo-2*prec*f), abs(hi-2*prec*f)) <= 2*prec, "rounding enclosure")
+        return f
+    # mu_i = A_i + B_i lambda, lambda^2=2 u lambda-1.
+    # Differentiate the polynomial recurrence before substitution.
+    moments = [(one, zero, zero, zero), (P3, pp[4], zero, zero)]
+    while len(moments) <= N:
+        A, B, dA, dB = moments[-1]
+        U, V, dU, dV = moments[-2]
+        def formula(x, y, s, t):
+            val = add(mul(center, y), times(-1, mul(P3, t)))
+            return (add(times(2, mul(P3, x)), times(-1, val)),
+                    add(times(2, mul(P3, y)), mul(center, x),
+                        times(-1, mul(P3, s)), times(2, mul(u, val))), val)
+        xx, yy, rem = formula(A, B, U, V)
+        dx, dy, _ = formula(dA, dB, dU, dV)
+        moments.append((xx, yy, dx, add(dy, times(4, rem))))
+    k = [fixed(add(A, mul(u, B))) for A, B, _, _ in moments]
+    dk = [fixed(add(x, mul(u, y), times(2, B))) for _, B, x, y in moments]
+    def residual(m, a, da):
+        ea = sum(map(abs, a))
+        ed = sum(map(abs, da))
+        R = D = 0
+        for i in range(1, m+1):
+            h = [abs(i-j) for j in range(1, m+1)]
+            R += abs(S*k[i]-sum(k[r]*x for r, x in zip(h, a)))+S+ea
+            D += abs(S*dk[i]-sum(dk[r]*x+k[r]*y for r, x, y in zip(h, a, da)))+S+ea+ed
+        return Rat(R, S*S), Rat(D, S*S)
+    arow, drow = [], []
+    v, w = S, 0
+    margin = 1
+    for m in range(1, N+1):
+        # Fixed point Levinson recursion, no reliance on rounding accuracy.
+        need(v > S//5, "positive predictor pivot")
+        r = (k[m]*S-sum(x*k[m-i] for i, x in enumerate(arow, 1)))//v
+        dr = (dk[m]*S-sum(y*k[m-i]+x*dk[m-i] for i, (x, y)
+                       in enumerate(zip(arow, drow), 1))-w*r)//v
+        arow, drow = ([x-r*y//S for x, y in zip(arow, arow[::-1])]+[r],
+                      [x-(dr*z+r*y)//S for x, y, z in zip(drow, drow[::-1], arow[::-1])]+[dr])
+        v, w = v*(S*S-r*r)//(S*S), (w*(S*S-r*r)-2*v*r*dr)//(S*S)
+        err, der = residual(m, arow, drow)
+        need(max(err, der) < Rat(1, 10**15), "rigorous finite predictor residuals")
+        if m >= 2:
+            lower = min(abs(drow[0]+i*drow[-1]) for i in (1, -1))
+            if m >= 8:
+                need(drow[0]-abs(drow[-1]) == lower, "either sign or any bounded joining entry")
+            margin = min(margin, Rat(lower, S))
+            need(Rat(lower, S) > Rat(13, 1000), "two critical extensions")
+    # Pad this very same proposal with zeros for all larger n.
+    t = Rat(619, 1000)
+    A = [Rat(1)]+[Rat(abs(q), S) for q in arow]
+    D = [Rat(0)]+[Rat(abs(q), S) for q in drow]
+    tail = sum(x*t**(N-i) for i, x in enumerate(A))
+    d_tail = sum(x*t**(N-i) for i, x in enumerate(D))
+    err += tail*t/(1-t)
+    der += (d_tail+19*N*tail)*t/(1-t)+19*tail*t/(1-t)**2
+    correction = 5*(der+800*err)
+    need(correction < Rat(1, 10**6) and
+         Rat(drow[0], S)-2*correction > Rat(57, 1000), "bound for all n>64")
+    print("old-history exact certificate n>=2; both signs, minimum through N", float(margin),
+          "uniform derivative correction above N", float(correction), flush=True)
+    return [q/S for q in k], [q/S for q in dk]
+
+
+
+def history_moments(q, n):
+    """No old input except |0,o,vv,...,vv>. Real 4-d representation."""
+    c = (1-2*q)**2
+    g = np.array([[a, -p], [p, a]])
+    ct, st = 2*c-1, 2*np.sqrt(c*(1-c))
+    from scipy.linalg import block_diag
+    D = np.array([[ct, -st], [st, ct]])
+    R = np.kron(g, np.eye(2))
+    M = product(np.diag([p*p, p*p, p, p]), R.T, block_diag(np.eye(2), D), R)
+    power = np.eye(4)
+    data = [1.]
+    for _ in range(n):
+        power = product(power, M)
+        data.append(power[0, 0])
+    return np.array(data)
+
+
+def history_choice(q, n, sign):
+    """The whole moving part of a stationary completion.
+    Computations admit a complex step without conjugating tangents."""
+    v = history_moments(q, n)
+    H = v[abs(np.subtract.outer(np.arange(n+1), np.arange(n+1)))]
+    # A frame of unit vectors h_i with Gram matrix H.
+    R = np.zeros_like(H)
+    for i in range(n+1):
+        for j in range(i, n+1):
+            x = H[i,j]-np.sum(R[:i, i]*R[:i, j])
+            R[i, j] = np.sqrt(x) if j == i else x/R[i, i]
+    close(product(R.T, R), H, "physical history Gram")
+    first, last, mid = R[:, 0], R[:, -1], R[:, 1:-1]
+    past, future = R[:, :-1], R[:, 1:]
+    nothing = np.eye(n+1)
+    if n > 1:
+        nothing = nothing-product(mid, np.linalg.inv(H[1:-1, 1:-1]), mid.T)
+    x, y = (np.einsum("ij,j->i", nothing, a) for a in (first, last))
+    x, y = x/np.sqrt(x@x), y/np.sqrt(y@y)
+    r = x@y
+    dz = (y-r*x)/np.sqrt(1-r*r)
+    dw = (x-r*y)/np.sqrt(1-r*r)
+    fixed = product(future, np.linalg.inv(H[:-1, :-1]), past.T)
+    advance = fixed+sign*np.outer(dw, dz)
+    close(product(advance.T, advance), np.eye(n+1), "first register extension")
+    close(product(advance, past), future, "literal previous history")
+    solve = np.einsum("ij,j->i", np.linalg.inv(H[:-1, :-1]), v[1:])
+    close(np.trace(advance), solve[0]-sign*solve[-1], "two reflection signs")
+    return advance, dz
+
+
+def old_history_test():
+    vals, rates = old_history_certificate()
+    eps = 1.e-19
+    coef = thermal_coefficients(size=96)[0]
+    sample = history_moments(anchor+1j*eps, 64)
+    close(sample.real, vals, "moments from a real old comparison")
+    close(sample.imag/eps, 4*p**6*np.asarray(rates), "all predicted derivatives")
+    for n in range(1, 13):
+        for sign in (1, -1):
+            U, w = history_choice(anchor, n, sign)
+            Uc, _ = history_choice(anchor+1j*eps, n, sign)
+            slope = np.trace(Uc).imag/eps
+            if n == 1 and sign == 1:
+                close(product(U, U), np.eye(2), "one record can be an involution")
+                close(slope, 0., "one record does not force a source")
+            else:
+                need(abs(slope) > .012*4*p**6, "surviving gain in actual q units")
+            from scipy.linalg import block_diag
+            V = block_diag(U, 1., -1.)
+            O = block_diag(Uc, 1., -1.)
+            axis = np.r_[w, 0, 0]
+            tail = np.column_stack((axis, np.eye(n+3)[:, -2:]))
+            Vj = np.eye(n+3)
+            for j in range(1, n+4):
+                Vj = product(Vj, V)
+                test = product(tail.T, Vj, tail)
+                close(test, test.T, "stationarity on every unrecorded direction")
+            # The unchanged stationary complement may be summed analytically.
+            width = 8*4**n
+            L = 40
+            Z = thermal_sum(O, coef, L)
+            rest = width-len(O)
+            Z += rest*((359+2*coef[0])*2*L +
+                       sum(8*L*coef[k]*math.cos(k*ALPHA) for k in range(L, len(coef), L)))
+            gain = 8*L*coef[L]*math.cos(L*ALPHA)/(BETA*Z.real)
+            close(np.log(Z).imag/(eps*BETA*gain), slope, "entire stationary price")
+    print("single old preparation, both signs, n=1..12, one exact cancellation at n=1",
+          "and the full moment certificate beyond", flush=True)
+

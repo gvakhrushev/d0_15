@@ -1,0 +1,51 @@
+"""Sensitivity to the input row and to the last active cut.
+Only time edges that actually occur are used in the row-deleted case."""
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent/"2026-12-18"))
+from check_gr_execution import (np, math, p, z, close, product, BETA,
+                                serial_writes, returning_word)
+sizes=np.array([9,11,13])
+c=1/(35-sizes)
+w=np.sqrt(c*sizes)
+B=np.outer(w,w)
+np.fill_diagonal(B,0)
+def temporal(l,initial):
+    if initial:
+        return 2*np.cos((2*np.arange(l)+1)*math.pi/(2*l+1))
+    return 2*np.cos(np.arange(l)*math.pi/l)
+def packet(l,initial):
+    t=temporal(l,initial)
+    f=np.eye(3)-B-np.diag(c)[None,:,:]*t[:,None,None]
+    return (359*l-33*(not initial)+
+            2*(np.sum(np.exp(-BETA*np.linalg.eigvalsh(f)))+
+               np.sum((sizes-1)*np.exp(-BETA*(1-t[:,None]*c)))))
+for l in range(1,102):
+    edge=np.eye(l)-np.eye(l,k=-1)
+    for root in (False,True):
+        rows=edge[int(not root):]
+        gram=product(rows.T,rows)
+        close(np.linalg.eigvalsh(gram),2-temporal(l,root),"edge boundary")
+chain=[0.]+[packet(l,True) for l in range(1,102)]
+for alt in (0,1):
+    for orientation in (False,True):
+        seq=returning_word(alt)[0][3:]+serial_writes(32,orientation,True)[0]
+        dims=[32]+[int(u.shape[0])<<j for j,u in enumerate(seq,1)]
+        counts=[v-w for v,w in zip(dims,[0]+dims)]
+        for N in (1,4,99,100):
+            Z=math.fsum(counts[j]*chain[N+1-j] for j in range(N+1))
+            # Use log1p: for N=100 the difference is far below
+            # floating-point resolution of either full heat alone.
+            shift=dims[0]*(packet(N+1,False)-chain[N+1])
+            delta=math.log1p(shift/Z)/BETA
+            rprev=dims[N-1]//(2 if N>1 else 1)
+            released=rprev*(math.log1p(-z*p*p)-math.log1p(-z))
+            result=(Z,delta,released)
+            if alt==0 and not orientation:
+                if N==1: baseline={}
+                baseline[N]=result
+                print("N",N,"edge-only minus input-row heat",float(delta),
+                      "last layer fully archived minus retained J",float(released))
+            else:
+                assert result==baseline[N]
+

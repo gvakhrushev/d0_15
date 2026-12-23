@@ -1,0 +1,24 @@
+ 00_WORK/STATUS.md                                  |    6 +-
+ 00_WORK/manifest.json                              |    2 +-
+ ...A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE.md |  921 ++++++++-
+ .../BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md    |   23 +-
+ ...OOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md |    2 +-
+ ...3_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md |   16 +-
+ .../BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md   |   92 +
+ 02_REGISTRY/gr_assembly/GRFinish.lean              |    7 +-
+ 02_REGISTRY/gr_assembly/README.md                  |   67 +-
+ 02_REGISTRY/gr_assembly/SYNTHESIS.md               |    2 +-
+ 02_REGISTRY/gr_assembly/VIEW.md                    |   36 +-
+ 02_REGISTRY/gr_assembly/applications.json          |  703 ++++++-
+ .../reviews/old-signal-and-paid-returns.md         |  114 ++
+ .../reviews/one-history-gr-composition.md          |  160 ++
+ 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md  |  730 ++++++-
+ 02_REGISTRY/research/D0_RESEARCH_MAP_RU.md         |  117 +-
+ .../sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md       |   10 +
+ .../followups/2026-12-18/D0GRExecution.lean        |  288 ++-
+ .../followups/2026-12-18/check_gr_execution.py     | 2149 +++++++++++++++++++-
+ .../D0/Foundation/VerificationCore.lean            |   41 +
+ AGENTS.md                                          |   19 +-
+ README.md                                          |   63 +-
+ tools/test_gr_team.py                              |   18 +-
+ 23 files changed, 5444 insertions(+), 142 deletions(-)

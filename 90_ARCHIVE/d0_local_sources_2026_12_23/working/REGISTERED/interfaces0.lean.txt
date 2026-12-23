@@ -1,0 +1,144 @@
+import D0.Foundation.PopperianBootstrap
+
+open D0.Foundation
+open D0.Foundation.VerifiabilityNecessity
+open D0.Foundation.PopperianBootstrap
+open D0.Foundation.M1ClassAdmissibility
+
+namespace JointIssue
+
+/-- The actual comparison concerns the same registered state as the
+eventual complete comparison. Neither the early label nor the early
+access to individual bits is prescribed. -/
+theorem same_fact (P : VerificationProtocol) (V : VerificationContract P)
+    {X : Type} (old : X → P.State)
+    (separates : ∀ a b, a ≠ b → ∃ i c,
+      P.compare i c (P.record (old a)) (P.record (old b)) = true) :
+    ∀ i c a b, P.compare i c (P.record (old a)) (P.record (old b)) = false ↔ a = b := by
+  intro i c a b
+  constructor
+  · intro h
+    by_contra he
+    obtain ⟨j,d,w⟩ := separates a b he
+    rw [verification_lines_agree V i j c d] at h
+    exact Bool.noConfusion (w.symm.trans h)
+  · rintro rfl
+    simp [V.correct]
+
+/-- A physical gate acting on issued names has a deterministic representative
+on the early record precisely when it cannot tell two merged names apart.
+This is tested before specifying any field equations. -/
+theorem early_law {X Y : Type} (read : X → Y) (g : X → X)
+    (onto : Function.Surjective read) :
+    (∃ f : Y → Y, ∀ x, read (g x) = f (read x)) ↔
+    (∀ x y, read x = read y → read (g x) = read (g y)) := by
+  constructor
+  · rintro ⟨f,h⟩ x y r
+    rw [h,h,r]
+  · intro h
+    choose u hu using onto
+    exact ⟨fun y => read (g (u y)), fun x => h _ _ (hu _).symm⟩
+
+/-- Two readouts of a single occupied address. A complete later record
+is available under either early rule. -/
+abbrev Old := Bool × Fin 14
+abbrev Early := Bool × Fin 5
+abbrev Subject := Early ⊕ Old
+
+def take (i : Bool) (x : Subject × Subject) := if i then x.1 else x.2
+
+def protocol : VerificationProtocol where
+  State := Subject
+  Record := Subject × Subject
+  Line := Bool
+  Catalogue := Bool
+  record x := (x,x)
+  compare i _ x y := decide (take i x ≠ take i y)
+
+theorem honest : VerificationContract protocol where
+  state_nontrivial := by
+    change Nontrivial Subject
+    exact ⟨⟨.inr (false,0),.inr (true,0),by decide⟩⟩
+  line_nontrivial := inferInstanceAs (Nontrivial Bool)
+  catalogue_nonempty := inferInstanceAs (Nonempty Bool)
+  correct := by
+    intro i c x y
+    change Bool at i
+    cases i <;> rfl
+
+def className (alternative : Bool) (i : Fin 14) : Fin 5 :=
+  if alternative then
+    if i.val < 2 then 0 else if i.val < 4 then 1 else if i.val < 6 then 2
+    else if i.val < 10 then 3 else 4
+  else
+    if i.val < 1 then 0 else if i.val < 4 then 1 else if i.val < 7 then 2
+    else if i.val < 10 then 3 else 4
+
+def issue (w : Bool) (x : Old) : Subject :=
+  .inl (x.1, className (w && x.1) x.2)
+
+def terminal (x : Old) : Subject := .inr x
+
+def both (w : Bool) (x : Old) := (issue w x,terminal x)
+
+theorem complete (w : Bool) : Function.Injective (both w) := by
+  intro a b h
+  exact Sum.inr.inj (congrArg Prod.snd h)
+
+def amount (w : Bool) (n : ℕ) : ℕ :=
+  ∑ j : Fin 5, (∑ i : Fin 14, if className w i = j then 1 else 0)^n
+
+def current (w : Bool) := (amount false 4,amount w 4)
+
+def evidence : CatalogueSystem where
+  Candidate := Bool × Bool
+  Catalogue := Bool
+  Output := (Old → Old → Bool × Bool) × ℕ × ℕ
+  eval a c :=
+    let q := verificationLineOutcome protocol a.2 c
+    (fun x y => (q (issue a.1 x) (issue a.1 y),q (terminal x) (terminal y)),current a.1)
+
+theorem independent (a : evidence.Candidate) : M1ClassAdmissible evidence a := by
+  intro c d
+  rfl
+
+theorem later_same (w w' : Bool) (line line' c d : Bool) (x y : Old) :
+    ((evidence.eval (w,line) c).1 x y).2 =
+      ((evidence.eval (w',line') d).1 x y).2 :=
+  verification_lines_agree honest line line' c d (terminal x) (terminal y)
+
+set_option maxRecDepth 12000 in
+theorem two_moments :
+    amount false 2 = 44 ∧ amount true 2 = 44 ∧
+    current false = (500,500) ∧ current true = (500,560) := by
+  decide +kernel
+
+/-- The local old receipts are the same 14 out of 3432 in either rule.
+The other 3418 singletons contribute the same integer. -/
+def allowed (z : ℕ × ℕ) : Prop :=
+  ∃ w : Bool, (∀ i : Bool, M1ClassAdmissible evidence (w,i)) ∧
+    Function.Injective (both w) ∧
+    (∀ i j c d : Bool, ∀ x y : Old, ((evidence.eval (w,i) c).1 x y).2 =
+      ((evidence.eval (false,j) d).1 x y).2) ∧
+    amount w 2 = 44 ∧ current w = z
+
+theorem no_forced_coefficient :
+    KillingTest protocol ∧ (¬ ∃ z, M1Forced allowed z) := by
+  obtain ⟨u,v,a,b⟩ := two_moments
+  refine ⟨contract_toKillingTest honest,
+    non_singleton_class_not_M1Forced allowed (x := (500,500)) (y := (500,560)) ?_ ?_ ?_⟩
+  · exact ⟨false,fun i => independent (false,i),complete false,later_same false false,u,a⟩
+  · exact ⟨true,fun i => independent (true,i),complete true,later_same true false,v,b⟩
+  · decide
+
+end JointIssue
+
+#print axioms JointIssue.same_fact
+#print axioms JointIssue.early_law
+#print axioms JointIssue.honest
+#print axioms JointIssue.complete
+#print axioms JointIssue.independent
+#print axioms JointIssue.later_same
+#print axioms JointIssue.two_moments
+#print axioms JointIssue.no_forced_coefficient
+

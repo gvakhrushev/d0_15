@@ -1,0 +1,125 @@
+def admission_contacts():
+    """An actual two-outcome local comparison. A negative reply may travel
+    promptly in an existing address. Both names are recoverable even there.
+    Fixing the role of the two neighbouring contacts is independent of the
+    primitive setting. No primitive reads the ruler when assigning a port.
+    """
+    from fractions import Fraction as F
+    b, h, k, s, r, z0 = [1 << i for i in range(6)]
+    letters = np.arange(64)
+    ident = np.eye(64, dtype=np.int64)
+    law = {}
+    for mode in ("literal", "own", "shared", "opposite"):
+        def make(slot):
+            port = ident.copy()
+            if mode != "literal":
+                addr = (s if slot == 0 or mode != "own" else b)
+                flag = int(mode == "opposite" and slot == 1)
+                direct = letters[((letters & addr) != 0) == flag]
+                axis = (h,k)[slot]
+                port[direct, direct ^ axis] = 1
+                # Both lines can ask for the real prior name in either order,
+                # including a correct negative reply. There is no third input.
+                need(np.array_equal(port,port.T) and int(port.sum()) == 96, "same local rank")
+                first,second = np.nonzero(port)
+                neg = (first != second).astype(int)
+                need(np.array_equal(first ^ (neg*axis),second), "honest two-name decoder")
+                need(np.array_equal(second ^ (neg*axis),first), "exchange of witnesses")
+                need(np.all((first ^ second == axis)==(neg==1)), "no false confirmation")
+                need(np.unique(2*first+neg).size==len(first), "old name and truth suffice")
+            return port
+        c0,c1 = make(0),make(1)
+        law[mode] = (c0,c1)
+
+    def joined(route, ports, back):
+        # Counts on both sides of the very same local transfer. The two
+        # candidate first names need only share an available second label.
+        out = ident.copy()
+        for i in range(len(route)):
+            j = (-i) % len(route) if back else i
+            if j < 2:
+                cell = ports[j]
+                out = out @ (cell @ cell.T)
+            g = np.argsort(route[j-1]) if back else route[j]
+            out = out[:,np.argsort(g)]
+        return int(np.trace(out))
+
+    data = {}
+    for alpha,base,q0,q1,t,wrong in tuples((0,1),repeat=6):
+        gates,change = service_word(alpha,base,q0,q1,t,wrong)
+        for reverse in (False,True):
+            route = ([gates[1],gates[0]]+gates[2:]) if reverse else gates
+            pos = letters.copy()
+            for g in route:
+                pos = g[pos]
+            need(np.array_equal(pos, letters ^ (change*b) ^ (wrong*z0)), "full turn receipt")
+            # No unseen input can change an already recorded H or K on a full lap.
+            need(np.array_equal(pos & (h+k),letters & (h+k)), "two transported checks")
+            frozen = pos == letters
+            for mode,ports in law.items():
+                actual = joined(route, ports, False)
+                need(actual == joined(route,ports,True), "return pass uses the same addresses")
+                # Independent count. It uses no product of transfer matrices.
+                weight = ports[0].sum(axis=1) * ports[1].sum(axis=1)[route[0]]
+                direct = int(weight[frozen].sum())
+                need(actual == direct, "all survivors have a stationary first name")
+                need(np.all(weight >= 1) and np.all(weight <= 4), "multiplicities")
+                key = (mode, reverse, alpha, change, wrong)
+                need(actual == data.setdefault(key,actual), "only the actual verdict matters")
+                if wrong or change:
+                    need(not actual, "no joint survivor for changed polarity or version")
+                # A diagnostic rewiring of occupied direct columns.
+                # Never act on a delayed input. Reconstruct the actual
+                # negative name from the truth bit alone on that port.
+                for i,(port,axis) in enumerate(zip(ports,(h,k))):
+                    p0,p1=np.nonzero(port)
+                    paired=port[p0 ^ axis,p1].astype(bool)
+                    output=np.where(paired,p0 ^ axis,p0)
+                    need(len(np.unique(output*64+p1))==len(p0)
+                         and np.all(port[output,p1]), "reversible prompt rewiring")
+                    need(np.all(output[p0!=p1]==p1[p0!=p1]),
+                         "every promptly conveyed negative column can be used")
+                    need(np.all((route[i][output]!=route[i][p0])==paired),
+                         "the next output changes without an extra stage")
+    names = ("literal","own","shared","opposite")
+    gains = {}
+    for rev in (False,True):
+        for mode in names:
+            gains[mode,rev] = tuple(F(data[mode,rev,a,0,0],64) for a in range(2))
+    need([gains[k,False] for k in names] ==
+        [(1,1),(F(9,4),F(9,4)),(F(5,2),F(9,4)),(2,F(9,4))],
+        "distinct joint gains at equal ranks")
+    need(gains["shared",True] == (F(5,2),F(5,2)), "fixed circuit ports, change two orders")
+    need(data["shared",True,0,0,0]==data["shared",False,0,0,0] and
+         data["shared",True,1,0,0]-data["shared",False,1,0,0]==16,
+         "same cuts, different order: a further independent comparison")
+    # One complete alphabet fibre, including AA, BB and nonworking symbols.
+    # All malformed names have one full partner and remain fixed locally.
+    size = 4**6
+    layers = len(gates)
+    full = size**layers
+    coefficients = {}
+    for mode in names:
+        rank = (size+(mode!="literal")*32)**2*size**(layers-2)
+        spans = []
+        for a0 in range(2):
+            first = data[mode,False,a0,0,0]
+            def invoice(turn, claim):
+                windows = 1+turn
+                count = 2*layers-2*windows
+                return (full**2//2 + windows*(full**2-rank)
+                        +count*(rank-(size-64+data[mode,False,a0,claim,0])))
+            for turn in (0,1):
+                change = invoice(turn,1)-invoice(turn,0)
+                need(change==(2*layers-2*(1+turn))*first, "all omissions in the invoice")
+            spans.append(F(change,64*(2*layers-4)))
+        need(tuple(spans)==gains[mode,False], "full normalized charge")
+        weights = tuple(2*x/sum(spans) for x in spans)
+        residual = F(1,3)-F(3,2)*(weights[0]+49*weights[1])/225
+        coefficients[mode]=weights
+        print("Paid turn", mode, "counts", [data[mode,False,j,0,0] for j in range(2)],
+              "gain", list(map(str,spans)), "weights", list(map(str,weights)),
+              "Einstein residual", str(residual), flush=True)
+    need(coefficients["shared"]==(F(20,19),F(18,19)) and
+         coefficients["opposite"]==(F(16,17),F(18,17)), "two asymmetries")
+    return np.array([coefficients[j] for j in ("own","shared","opposite")],dtype=float)

@@ -1,0 +1,239 @@
+def old_difference_inputs(U,n,room):
+    """Two genuine recorded histories per final tape in 2n+2 turns.
+    No mismatch is injected. All projections are at completed outputs.
+    The first n yield 11. On two more turns hold each newly issued pair
+    at 11, with the restored status respectively i and 0. In the last
+    pass keep status 0 and record every outcome. This computes the
+    subnormalised columns, without preparing unknown work states.
+    """
+    f=np.kron([a,p],[a,p])
+    h=np.eye(room)[0]
+    for _ in range(n):
+        h=np.kron(h,f)
+    idx=np.arange(U.shape[0])
+    def taken(x,bit,read):
+        return product(U,x)*(((idx&3)==read)&(idx//(U.shape[0]//2)==bit))[:,None]
+    h=h[:,None]
+    for _ in range(n):
+        h=taken(h,0,3)
+    x=np.hstack((taken(h,0,3),taken(h,1,3)))
+    x=taken(x,0,3)
+    for _ in range(n):
+        x=np.hstack([taken(x,0,j) for j in range(4)])
+    return x
+
+
+def observed_returns(U,Y,X,count):
+    """C_j from inner products of old calls. Transposes implement
+    the analytic continuation of real polynomials for complex steps.
+    """
+    Q=U-Y
+    W=product(Q,X)
+    # Independent positive column scalings amount to similarity.
+    col=np.linalg.norm(W,axis=0)
+    need(np.min(col)>0.,"no zero-weight comparison histories")
+    W=W/col
+    gram=product(W.T,W)
+    need(np.linalg.cond(gram)<3.e4,"recorded differences span the changing range")
+    first=product(Q,W)
+    C=[]
+    D=[]
+    state=W
+    for j in range(count):
+        comp=product(Q,state)
+        obs=product(W.T,comp)
+        pair=np.sum((a*a*W[:,:,None]+p*p*comp[:,None,:])**2,axis=0)
+        from_prob=(pair-a**4*np.diag(gram)[:,None]-p**4*np.sum(comp**2,axis=0)[None,:])/(2*p**3)
+        close(from_prob,obs,"polarization of subnormalized coherent comparisons")
+        coeff=np.linalg.solve(gram,obs)
+        close(product(W,coeff),comp,"the old range sees every Y return",3.e-11)
+        C.append(coeff)
+        D.append((j+1)*coeff+sum(product(C[i],D[j-1-i]) for i in range(j)))
+        state=product(Y,state)
+    close(product(W,C[0]),first,"second difference through the actual old deviations")
+    return np.array([np.trace(d) for d in D])
+
+
+def real_return_pair(q,kind,n):
+    """kind 0 is Sk10 and 1,2 are Pa4. Y is the same fixed apparatus
+    with N=I. The old selector T and the assignment of both rulers stay put.
+    """
+    old=paper_record(*q,n,True,True)
+    N,shift,J=old[2],old[6],old[7]
+    if kind==0:
+        U=old[0]
+        Y=shift(product(old[3],np.kron(np.eye(16),old[4])))
+    else:
+        U=shift(paired_receipt(N,J,kind==2))
+        Y=shift(paired_receipt(np.eye(len(N)),J,kind==2))
+    return U,Y,N
+
+
+def price_from_old(q,kind,n,coef,check=False):
+    """Compare the old range and the literal full trace at the same
+    real length in each matrix model. Check further coefficients
+    independently of the thermal truncation.
+    """
+    U,Y,N=real_return_pair(q,kind,n)
+    X=old_difference_inputs(U,n,len(N))
+    L=(40 if kind==0 else 48)+6*(n-1)
+    count=7 if check else (len(coef)-1)//L
+    gap=observed_returns(U,Y,X,count)
+    if check:
+        r=2*4**n
+        W=product(U-Y,X)
+        need(np.linalg.matrix_rank(W)==r and np.linalg.matrix_rank(U-Y)==r,
+             "full rank through output histories, including both orientations of a disagreement")
+        need(np.linalg.matrix_rank(W[:,:-1])==r-1,"missing last old trial loses rank")
+        need(np.linalg.matrix_rank(X)<len(U),"no request for the entire apparatus")
+        close(X,old_difference_inputs(real_return_pair(q,0,n)[0],n,len(N)),
+              "the very same old histories up to their comparison")
+        states=np.eye(len(U))
+        control=states.copy()
+        for j in range(count):
+            states=product(U,states)
+            control=product(Y,control)
+            close(gap[j],np.trace(states)-np.trace(control),"all paid components of the trace difference",2.e-9)
+        measured=KMAX*(1-(1-2*(anchor+np.sum(q)))**2)
+        close(measured,np.sum(N[8:,0]**2),"the first old status, before reuse")
+        if kind==0:
+            close(gap[0],-4*measured/p,"two actual difference calls determine the leading Sk10 trace")
+        else:
+            need(abs(gap[0]+4*measured/p)>.06,"same first question fails the Sk10 return test")
+        print("full-price return","program",kind,"pairs",n,"paid work axes",len(U),
+              "measured rank",r,"smallest history mass",np.min(np.sum(X**2,axis=0)),
+              "first return",gap[0],"old equality defect",gap[0]+4*measured/p,flush=True)
+    ref=thermal_sum(Y,coef,L)
+    delta=sum(8*L*coef[k]*math.cos(k*ALPHA)*gap[k//L-1] for k in range(L,len(coef),L))
+    # Work with the relative increment before adding it to the large
+    # field-independent positive heat partition.
+    return np.log1p(delta/ref)/BETA,L
+
+
+def old_return_gains(q,coef,n=1,check=False):
+    values=[]
+    eps=1.e-18
+    for kind in (0,1,2):
+        if check:
+            price_from_old(q,kind,n,coef,True)
+        increments=[]
+        for j in range(2):
+            x=np.array(q,dtype=complex)
+            x[j]+=1j*eps
+            change,L=price_from_old(x,kind,n,coef)
+            direct=np.log(thermal_sum(real_return_pair(x,kind,n)[0],coef,L))/BETA
+            ratio=change.imag/direct.imag
+            close(ratio,1.,"old projections reproduce the derivative of the whole spectral price",5.e-9)
+            increments.append(change.imag/eps)
+        values.append(np.array(increments))
+    return np.stack(values)
+
+
+def two_completed_answers():
+    """One old preparation. After a first mismatch there is only one
+    further turn to read. No query in the middle of the program.
+    """
+    for q in [(0.,0.),(.003,-.0014)]:
+        status=[]
+        for kind in (0,1,2):
+            U,Y,N=real_return_pair(q,kind,1)
+            idx=np.arange(len(U))
+            orientation=(idx%4==1).astype(float)-(idx%4==2)
+            Z=2*(idx>=len(U)//2).astype(float)-1
+            state=np.kron(np.eye(len(N))[0],np.kron([a,p],[a,p]))
+            t=product(U,U,state[:,None])[:,0]
+            # The joint probabilities use the early projection, not a
+            # mixture replacing the unmarked observation.
+            tilt=0.
+            for sign in [1,-1]:
+                g=t*(orientation==sign)
+                close(g@g,p**3,"each first ordered mismatch is available with positive mass")
+                if sign==1:
+                    status.append(g)
+                follow=product(U,g[:,None])[:,0]
+                tilt+=sign*np.sum((Z*orientation)*follow**2)
+            expected=[1.,math.cos(4*ALPHA),-math.cos(4*ALPHA)][kind]
+            close(tilt/(2*p**6),expected,"two completed reports including returned status")
+            if q==(0.,0.):
+                print("ordered disagreement",kind,"joint signed mean",tilt,
+                      "conditional",tilt/(2*p**3),"relative",tilt/(2*p**6),flush=True)
+        close(np.array(status),status[0],"same state at the first outcome on all three devices")
+
+
+def old_difference_test():
+    two_completed_answers()
+    coef=thermal_coefficients(96)[0]
+    for n in (1,2):
+        raw=old_return_gains(np.array([0.,0.]),coef,n,True)
+        signs=np.array([0.,(5-3*math.sqrt(5))/10,(14-4*math.sqrt(5))/29])
+        close(raw/raw.mean(axis=1)[:,None],np.column_stack((1+signs,1-signs)),
+              "the two old deviations recover both nonuniform weights and the uniform one",5.e-9)
+    # Vary the field and use a genuinely different old reference
+    # from a noncommuting work frame rather than a fixed spectator block.
+    old_return_gains(np.array([.002,-.0013]),coef)
+    rng=np.random.default_rng(25449)
+    A=np.linalg.qr(rng.normal(size=(64,64)))[0]
+    B=np.linalg.qr(rng.normal(size=(64,64)))[0]
+    data=paper_record(0.,0.,1,True,True)
+    U=product(A,np.kron(data[2],np.eye(4)),B)
+    Y=product(A,B)
+    X=old_difference_inputs(U,1,16)
+    need(np.linalg.matrix_rank(product(U-Y,X))==8,"the test does not presuppose a reducing subspace")
+    obs=observed_returns(U,Y,X,7)
+    first,zero=np.eye(64),np.eye(64)
+    for i in range(1,8):
+        first,zero=product(U,first),product(Y,zero)
+        close(obs[i-1],np.trace(first)-np.trace(zero),
+              "finite recurrence with unresolved work channels",1.e-7)
+
+
+
+def literal_difference(M,flag,halves,axis):
+    """The unaltered comparison is made on the very same wires.
+    Change the signs of the four conjugate pulses in the second half.
+    The first four and the second four now test the same order.
+    """
+    s=1
+    def inv(i):
+        return [(0,i),(-1,i),(0,i)]
+    def block(i,opposite):
+        j=12-i
+        f,r=[(-1,i)],inv(i)
+        if opposite:
+            f,r=r,f
+        return f+[(j,i)]+f+[(s,i)]+r+[(j,i)]+r+[(s,i)]
+    word=[(-1,s)]+sum((block(i,h>=4) for h,i in enumerate(halves)),[])+inv(s)
+    Y,_,_,ops=paired_receipt_letters(4,np.eye(8),flag,False,word,True)
+    J=[np.diag([0.,1.,0.,1.]),np.diag([1.,0.,1.,0.])]
+    close(Y,paired_receipt(np.eye(8),J,flag),"the actual unchanged question, not an unpaid identity")
+    colors=np.array([bin(i).count("1")%2 for i in range(64)])
+    original=colors.copy()
+    G=np.array([[a,-p],[p,a]])
+    charges=arrows=0
+    for gate in ops:
+        A=np.kron(G,gate)
+        h,k=np.nonzero(A)
+        weight=np.rint(2*np.log(abs(A[h,k]))/math.log(p)).astype(int)
+        close(abs(A[h,k]),p**(.5*weight),"actual control weights")
+        nxt=np.full(64,-1)
+        nxt[h]=colors[k]^(weight%2)
+        work=4+weight+colors[k]+nxt[h]
+        need(np.all(nxt>=0) and np.all(work%2==0),"absolute work at the unchanged comparison")
+        arrows+=len(h)
+        charges+=sum(work//2)
+        colors=nxt
+    close(original,colors,"same seam and duration as the changed question")
+    need((len(ops),arrows,charges)==(136,22528,80896),"pay for every stage of the old control")
+    X=old_difference_inputs(M,1,8)
+    Q=M-Y
+    W=product(Q,X)
+    need(np.linalg.matrix_rank(W)==np.linalg.matrix_rank(Q)==8,"actual eight response directions, no injected name")
+    obs=observed_returns(M,Y,X,7)
+    m,y=np.eye(32),np.eye(32)
+    for j in range(7):
+        m,y=product(M,m),product(Y,y)
+        close(obs[j],np.trace(m)-np.trace(y),"four real addresses, all paid harmonics",3.e-9)
+    print("literal old differences",axis,flag,"working axes",len(M),
+          "full rank",len(obs)+1,"paid control",len(ops),arrows,charges,
+          "first return",obs[0],flush=True)
+

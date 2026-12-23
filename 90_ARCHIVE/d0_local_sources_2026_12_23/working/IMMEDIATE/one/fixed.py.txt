@@ -1,0 +1,127 @@
+def fixed_contact():
+    """Same question on every pair, same W, same three paid blocks.
+    Only their order changes. The first slot is the one immediately
+    AFTER the first completed Toffoli operation in each order.
+    The old inputs are b, S, a, H, R, V, z (a is the ruler sign).
+    The predicates on c and J are evaluated on fixed fibres here.
+    Their reversible expansions and format checks are in the proof.
+    """
+    from fractions import Fraction as Q
+    old=np.arange(128,dtype=np.int64)
+    b,s,a,h,r,v,z0=[1<<i for i in range(7)]
+    alpha=(old&a)!=0
+    theta=(old&(r|v))!=0
+    partner=old ^ b ^ (s*theta)
+    need(np.array_equal(partner[partner],old) and np.all(old!=partner),
+         "one common involution on the full slot")
+    # The same operator, including its action on discordant pairs.
+    P=(old[:,None]==old[None,:]) | (old[:,None]==partner[None,:])
+    i,j=np.nonzero(P)
+    need(np.array_equal(P,P.T) and np.all(P.sum(axis=0)==2) and
+         np.array_equal(np.where(i==j,i,partner[i]),j) and
+         np.array_equal(np.where(i==j,j,partner[j]),i),
+         "one fixed first admission, both old names on the same single bit")
+    overlap=P.astype(int) @ P.T.astype(int)
+    need(np.array_equal(overlap,2*P),"exact overlap before and after a transfer")
+    def xor(w,cond):
+        return old^(w*np.asarray(cond,dtype=np.int64))
+    def gate_block(k,c,active):
+        tmp=h if k==0 else a
+        bit=((old&tmp)!=0)^(k==2)
+        Z=xor(s, ((old&b)!=0)&bit)
+        F=xor(b, c//4==k//4)
+        G=xor(tmp, c%4==k%4)
+        corner=(Z,F,Z,G,Z,F,Z,G)
+        D=xor(b, ((old&s)!=0)&active)
+        return (*corner,D,*corner,D)
+    def run(word,x):
+        for move in word:
+            x=move[x]
+        return x
+    trials=0
+    weights={}
+    # The three blocks add [c=k]J_k. The residual branch on a
+    # changes b by its genuine active bit; z reacts to a bad version.
+    for c in range(16):
+        for flags in tuples((0,1),repeat=3):
+            blocks=[gate_block(k,c,bool(flags[k])) for k in range(3)]
+            for k,block in enumerate(blocks):
+                need(np.array_equal(run(block,old),xor(b,(c==k)*flags[k])),
+                     "temporary use of b, borrowed sign and S all restored")
+                need(all(np.array_equal(g[g],old) for g in block),
+                     "an inverse on every occupied sign, not a blank scratch bit")
+            for u0,u1,bad in tuples((0,1),repeat=3):
+                rest=np.where(alpha,u1,u0)
+                change=rest ^ (flags[c] if c<3 else 0)
+                expected=old^(b*change)^(z0*bad)
+                suffix=(xor(b,rest),xor(z0,bad))
+                for sigma in permutations(range(3)):
+                    word=tuple(g for k in sigma for g in blocks[k])+suffix
+                    k=sigma[0]
+                    g=word[0]
+                    need(np.array_equal(run(word,old),expected),
+                         "all six orders on the very same full input")
+                    local=word[1:]+word[:1]
+                    shifted=run(local,old)
+                    need(np.array_equal(shifted,g[expected[g]]),
+                         "rotated word at the same paid slot")
+                    need(np.array_equal(run(local[::-1],shifted),old),
+                         "actual inverse on all inputs, including refusals")
+                    label=(((old&h)!=0),alpha,~alpha)[k]
+                    need(np.array_equal(shifted,expected^(s*label*change)),
+                         "the real image of the old b changes b and possibly S")
+                    common=overlap[old,shifted]
+                    first=~P[old,shifted]
+                    need(np.array_equal(common,2*(~first)),
+                         "all signatures at two neighbouring contacts")
+                    for t in (0,1):
+                        arm=alpha==t
+                        m=int(arm.sum())
+                        count=int(common[arm].sum())
+                        if bad:
+                            need(count==0,"false version cannot survive both contacts")
+                        elif not change[arm][0]:
+                            need(count==2*m,"a good unchanged answer gives both signatures")
+                        else:
+                            loss=int(first[arm].sum())
+                            value=Q(2*m-count,m)
+                            need(value==Q(2*loss,m)==weights.setdefault((k,t),value),
+                                 "independent gain from a real correction in each fibre")
+                    trials+=1
+    # Follow actual prepared histories, with both old signs and all
+    # three corrected questions. No flag or timing bit is appended.
+    cases=0
+    for sigma,c in tuples(permutations(range(3)),range(3)):
+        word=tuple(g for k in sigma for g in gate_block(k,c,True))
+        word=word+(xor(b,False),xor(z0,False))
+        local=word[1:]+word[:1]
+        chain=[old]
+        for g in local[:-1]:
+            chain.append(g[chain[-1]])
+        def move(tape):
+            return [local[i-1][tape[i-1]] for i in range(len(tape))]
+        def accepts(x,y):
+            return P[x[0],y[0]] & np.all(np.array(x[1:])==np.array(y[1:]),axis=0)
+        once=move(chain)
+        twice=move(once)
+        for initial in (old,partner):
+            held=[initial]+chain[1:]
+            first=~accepts(once,held)
+            second=(~first)&(~accepts(twice,held))
+            need(accepts(chain,held).all() and np.all(first^second),
+                 "each real correction reaches exactly one of the two exits")
+            for t in (0,1):
+                arm=alpha==t
+                need(Q(2*int(first[arm].sum()),int(arm.sum()))==weights[sigma[0],t],
+                     "measured first-exit coefficient, no access to the control at P")
+            cases+=len(old)
+    pairs={name:tuple(weights[k,t] for t in (0,1))
+           for k,name in enumerate(("plain","forward","backward"))}
+    need(pairs=={"plain":(1,1),"forward":(Q(3,2),Q(1,2)),"backward":(Q(1,2),Q(3,2))},
+         "one and the same raw amplification as the literal device")
+    need(trials==6144 and cases==4608,"every order, predicate, spare code and old version")
+    print("Fixed P, fixed W, orders, fibre trials, prepared histories",6,trials,cases,
+          {k:tuple(map(str,p)) for k,p in pairs.items()},flush=True)
+    return pairs
+
+

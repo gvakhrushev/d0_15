@@ -1,0 +1,10 @@
+52350b2b6a094fffd95f1002b3289ed9991dc9e3 02_REGISTRY/gr_assembly/GRFinish.lean
+34e524998a12f25f7b56bdae3da541aadc901a15 02_REGISTRY/gr_assembly/VIEW.md
+be8a94f26582b5a65319c4a9780160caaeb72255 02_REGISTRY/gr_assembly/applications.json
+e1cf3ba427517d434231720b34e918409f9045c6 02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md
+38d91e4c1dde0660c6aaf71f363d9bb863f79ae9 02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md
+adc0f4c87708f9e85fcf183fb85662e0db9dd69c 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md
+1a4324548871e6eb121634e8aa4e03c317fbdfea 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean
+02eb1ffbd019ee65daaa8698af9a7736956b21df 02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py
+a398166573431544fc02082e4b5b972e80c6a364 AGENTS.md
+8d12671455c1f9bc83d3b5ec5771729f5423f0e2 README.md

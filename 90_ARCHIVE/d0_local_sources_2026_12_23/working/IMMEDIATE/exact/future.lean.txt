@@ -1,0 +1,88 @@
+
+namespace FuturePort
+
+open D0.Foundation.EmpiricalTheoryFactorization
+
+/-- Only a consequence of the previously allowed future tests. No new
+observable is placed among the hypotheses. -/
+def Reads {X : Type} (F : FutureExecution) (old : F.State → X) : Prop :=
+  ∀ s t, F.profile s = F.profile t → old s = old t
+
+theorem reads_from_return {X : Type} (F : FutureExecution)
+    (old : F.State → X) (w : List F.Action)
+    (decode : (F.Test → F.Outcome) → X)
+    (returns : ∀ s, decode (F.profile s w) = old s) :
+    Reads F old := by
+  intro s t h
+  exact (returns s).symm.trans ((congrArg decode (congrFun h w)).trans (returns t))
+
+/-- Every predicate on this actual old address, including the use now
+of a correct negative, descends uniquely to the coarsest future memory.
+No claim about the cost of realizing such an outlet is built in. -/
+theorem on_minimal_memory {X Y : Type} (F : FutureExecution)
+    (old : F.State → X) (reads : Reads F old) (use : X → Y) :
+    ∃! q : F.FutureClass → Y, ∀ s, q (Quotient.mk F.futureSetoid s) = use (old s) := by
+  refine ⟨Quotient.lift (fun s => use (old s))
+    (fun s t h => congrArg use (reads s t h)),fun _ => rfl,?_⟩
+  intro q h
+  funext z
+  exact Quotient.inductionOn z (fun s => h s)
+
+/-- Extend tests by observing timing, without changing one operation. -/
+def timed (F : FutureExecution) (u : F.State → Bool) : FutureExecution where
+  State := F.State
+  Action := F.Action
+  Test := Option F.Test
+  Outcome := Sum F.Outcome Bool
+  step := F.step
+  observe s q := match q with
+    | none => .inr (u s)
+    | some t => .inl (F.observe s t)
+
+/-- Necessary AND sufficient criterion for the old memory to stay
+minimal after the access status becomes observable at every future. -/
+theorem same_memory (F : FutureExecution) (u : F.State → Bool) :
+    (∀ s t, (timed F u).profile s = (timed F u).profile t ↔
+      F.profile s = F.profile t) ↔ Reads F u := by
+  constructor
+  · intro h s t hst
+    have q := (h s t).mpr hst
+    exact Sum.inr.inj (congrFun (congrFun q []) none)
+  · intro rd s t
+    constructor
+    · intro h
+      funext w q
+      exact Sum.inl.inj (congrFun (congrFun h w) (some q))
+    · intro h
+      apply (timed F u).largest_observation_stable_relation
+        (fun a b => F.profile a = F.profile b) _ _ h
+      · intro x y e q
+        cases q with
+        | none => exact congrArg Sum.inr (rd x y e)
+        | some v => exact congrArg Sum.inl (congrFun (congrFun e []) v)
+      · intro a x y e
+        exact F.profile_step_congr e a
+
+theorem every_use {X : Type} (F : FutureExecution) (old : F.State → X)
+    (reads : Reads F old) (use : X → Bool) (s t : F.State) :
+    (timed F (fun p => use (old p))).profile s =
+      (timed F (fun p => use (old p))).profile t ↔
+    F.profile s = F.profile t :=
+  (same_memory _ _).mpr (fun x y h => congrArg use (reads x y h)) s t
+
+/-- The new outcome varies across physical connections, even though the
+memory quotient for either connection is exactly the original quotient. -/
+theorem actual_use {Y : Type} [DecidableEq Y] (F : FutureExecution)
+    (old : F.State → OccupiedClock.X Y × OccupiedClock.X Y) (reads : Reads F old)
+    (on : Y → Bool) (s t : F.State) :
+    let u := fun p => ActualUse.route on (old p).1 (old p).2
+    (timed F u).profile s = (timed F u).profile t ↔ F.profile s = F.profile t :=
+  every_use F old reads (fun z => ActualUse.route on z.1 z.2) s t
+
+end FuturePort
+
+#print axioms FuturePort.reads_from_return
+#print axioms FuturePort.on_minimal_memory
+#print axioms FuturePort.same_memory
+#print axioms FuturePort.every_use
+#print axioms FuturePort.actual_use

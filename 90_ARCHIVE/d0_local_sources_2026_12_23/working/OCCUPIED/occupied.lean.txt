@@ -1,0 +1,106 @@
+
+section OccupiedRecord
+open scoped goldenRatio
+
+variable {m r : Type*} [Fintype m] [Fintype r] [DecidableEq m] [DecidableEq r]
+
+omit [DecidableEq r] in
+/-- The successful branch is fixed as an operator, before normalizing.
+The second equality also applies to any later interrogation inside it. -/
+theorem occupied_joint_range (U : Matrix m m ℝ) (J Y : Matrix m r ℝ)
+    (orth : Uᵀ * U = 1) (fresh : U * J = Y) (A : Matrix r r ℝ) :
+    Y * Yᵀ * U = Y * Jᵀ ∧
+      Uᵀ * (Y * A * Yᵀ) * U = J * A * Jᵀ := by
+  have left : Uᵀ * Y = J := by
+    rw [← fresh, ← Matrix.mul_assoc, orth, Matrix.one_mul]
+  have right : Yᵀ * U = Jᵀ := by
+    simpa only [Matrix.transpose_mul, Matrix.transpose_transpose] using congrArg transpose left
+  constructor
+  · rw [Matrix.mul_assoc, right]
+  · rw [← Matrix.mul_assoc Uᵀ, ← Matrix.mul_assoc Uᵀ, left,
+        Matrix.mul_assoc (J * A), right]
+
+/-- A physical same-name projection cannot be both the transported
+proper blank projection and certain on every input. -/
+theorem occupied_not_fresh (U : Matrix m m ℝ) (J Y : Matrix m r ℝ)
+    (orth : Uᵀ * U = 1) (fresh : U * J = Y) (proper : J * Jᵀ ≠ 1) :
+    Uᵀ * (Y * Yᵀ) * U ≠ 1 := by
+  have h := (occupied_joint_range U J Y orth fresh 1).2
+  rw [Matrix.mul_one, Matrix.mul_one] at h
+  rwa [h]
+
+/-- The rank argument for ONE line, without probabilities on any
+occupied input. J contains both old letters of the other line. -/
+theorem occupied_private_line (U Q : Matrix m m ℝ) (J : Matrix m r ℝ)
+    (orth : Uᵀ * U = 1) (symm : Qᵀ = Q) (iso : Jᵀ * J = 1)
+    (width : Q.rank ≤ Fintype.card r) (correct : Q * (U * J) = U * J) :
+    Uᵀ * Q * U = J * Jᵀ := by
+  let E := Uᵀ * Q * U
+  have rankE : E.rank ≤ Fintype.card r :=
+    (rank_mul_le_left _ _).trans ((rank_mul_le_right _ _).trans width)
+  have onJ : E * J = J := by
+    dsimp [E]
+    rw [Matrix.mul_assoc, Matrix.mul_assoc, correct, ← Matrix.mul_assoc, orth, Matrix.one_mul]
+  have right : Jᵀ * E = Jᵀ := by
+    have symmE : Eᵀ = E := by
+      simp only [E, Matrix.transpose_mul, Matrix.transpose_transpose, symm, Matrix.mul_assoc]
+    simpa only [Matrix.transpose_mul, symmE] using congrArg transpose onJ
+  have sample : (1 : Matrix r r ℝ) * (Jᵀ * (E * J)) = 1 := by
+    rw [onJ, iso, Matrix.one_mul]
+  have h := issued_rank_recovery E J Jᵀ 1 rankE sample
+  rw [onJ, right, Matrix.one_mul] at h
+  exact h.symm
+
+def chooseSide {A : Type*} [One A] [Sub A] (b : Bool) (P : A) :=
+  if b then 1-P else P
+
+/-- All four effects on an arbitrary entangled input. -/
+theorem occupied_two_errors (U Q S P R : Matrix m m ℝ)
+    (l : Uᵀ * U = 1) (rgt : U * Uᵀ = 1)
+    (one : Uᵀ * Q * U = P) (other : Uᵀ * S * U = R) (i k : Bool) :
+    Uᵀ * (chooseSide i Q * chooseSide k S) * U =
+          chooseSide i P * chooseSide k R := by
+  have e (X Y : Matrix m m ℝ) (h : Uᵀ * X * U = Y) (j : Bool) :
+      Uᵀ * chooseSide j X * U = chooseSide j Y := by
+    cases j <;> simp [chooseSide, Matrix.mul_sub, Matrix.sub_mul, l, h]
+  rw [← e Q P one i, ← e S R other k, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+      Matrix.mul_assoc (Uᵀ * chooseSide i Q) U Uᵀ, rgt, Matrix.mul_one]
+
+/-- Realizing the conjugated translation as a literal word removes
+the putative negative sign of its one remaining column. -/
+theorem occupied_column_sign (a : ℝ) (ha : a^2 = -ψ)
+    {A : Set (m → Bool)} {odd : Bool} {f : m → GoldCell}
+    (exec : GoldWord A odd f) (x : m)
+    (signed : goldMass a ∘ f = (fun i => if i = x then (1:ℝ) else 0) ∨
+      goldMass a ∘ f = -(fun i => if i = x then (1:ℝ) else 0)) :
+    goldMass a ∘ f = (fun i => if i = x then (1:ℝ) else 0) := by
+  let g : m → GoldCell := fun i => if i = x then (1,0,0,0) else 0
+  have base : GoldWord A false g := GoldWord.start x
+  have read : goldMass a ∘ g = (fun i => if i = x then (1:ℝ) else 0) := by
+    funext i
+    by_cases hx : i = x <;> simp [Function.comp, g, hx, goldMass]
+  rw [← read] at signed ⊢
+  exact golden_signed_row a ha exec base signed
+
+/-- Exchange of two records is unobservable through any number of
+commuting branch readings. This is an identity of operators. -/
+theorem occupied_exchange_path {A : Type*} [Monoid A] (S : A)
+    (X Y : ℕ → A) (init : X 0 = Y 0) (step : ℕ → A)
+    (right : ∀ n, X (n+1) = step n * X n)
+    (left : ∀ n, Y (n+1) = (S * step n) * Y n)
+    (comm : ∀ n, Commute S (step n)) (n : ℕ) :
+    Y n = S^n * X n := by
+  induction n with
+  | zero => simp [init]
+  | succ n ih =>
+    rw [left, right, ih, pow_succ', mul_assoc, ← mul_assoc (step n),
+        ((comm n).pow_left n).eq.symm, mul_assoc, mul_assoc]
+
+/-- A nontrivial rotation splits the two derivatives on the same clock. -/
+theorem occupied_slope_gap (p b k d x y : ℝ) (pos : 0 < p)
+    (rot : 0 < d) (diff : y < x) :
+    16*k*b+2*p*d*y < 16*k*b+2*p*d*x := by
+  exact add_lt_add_right (mul_lt_mul_of_pos_left diff (by positivity)) _
+
+end OccupiedRecord
+

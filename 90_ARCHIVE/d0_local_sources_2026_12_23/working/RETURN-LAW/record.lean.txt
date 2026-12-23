@@ -1,0 +1,74 @@
+
+section TwoTimes
+
+/- One-bit joint probabilities after an earlier recording and ordinary
+   probabilities of a later observation must not be confused. This
+   argument is for their images under reduction to characteristic two. -/
+variable {k : Type*} [Field k]
+
+theorem square_no_cross (two : (2 : k) = 0) (x y : k) :
+    (x+y)^2=x^2+y^2 := by
+  calc
+    _ = x^2+2*x*y+y^2 := by ring
+    _ = _ := by rw [two]; ring
+
+theorem binary_twist (two : (2 : k) = 0) (alpha : k)
+    (gold : alpha^2+alpha=1) (x y : k) :
+    (alpha^2*x + alpha*y)^2 = y^2 + alpha*(x^2+y^2) ∧
+      alpha-alpha^2=1 := by
+  have fourth : alpha^4=alpha := by
+    have h := square_no_cross two (alpha^2) alpha
+    rw [gold,one_pow] at h
+    linear_combination -h - gold
+  constructor
+  · rw [square_no_cross two, mul_pow, mul_pow, ← pow_mul, show 2*2=4 by rfl, fourth]
+    linear_combination y^2*gold - alpha*y^2*two
+  · linear_combination gold - alpha^2*two
+
+variable {i m : Type*} [Fintype i] [Fintype m]
+variable (A : Matrix i i k) (b x : Matrix i Unit k)
+    (J : Matrix i m k) (w : Matrix Unit m k)
+
+omit [Fintype m] in
+/-- Remove the marked total weight once. A column of J is a joint
+    probability for two different times. No conditioning on nonzero
+    amplitudes and no diagonal-state approximation is needed. -/
+theorem retained_increment :
+    (A*J+b*w)-(A*x+b)*w=A*(J-x*w) := by
+  rw [Matrix.add_mul,Matrix.mul_sub,Matrix.mul_assoc]
+  abel
+
+variable [DecidableEq i]
+
+/-- Every full-rank collection of old one-bit events recovers the
+    linear part and offset of the next literal gate. -/
+theorem identify_paid_layer (R : Matrix m i k) (onto : (J-x*w)*R=1)
+    (x' : Matrix i Unit k) (J' : Matrix i m k)
+    (fresh : x'=A*x+b) (record : J'=A*J+b*w) :
+    (J'-x'*w)*R=A ∧ x'-(J'-x'*w)*R*x=b := by
+  have eq : (J'-x'*w)*R=A := by
+    rw [record,fresh,retained_increment,Matrix.mul_assoc,onto,Matrix.mul_one]
+  exact ⟨eq, by rw [eq,fresh]; abel⟩
+
+/-- Once two proposed layers agree on the actual one-bit data and
+    these earlier marks span, there is no free extra control wire. -/
+theorem same_paid_layer (R : Matrix m i k) (onto : (J-x*w)*R=1)
+    (A' : Matrix i i k) (b' : Matrix i Unit k)
+    (fresh : A*x+b=A'*x+b') (record : A*J+b*w=A'*J+b'*w) :
+    A=A' ∧ b=b' := by
+  have h := identify_paid_layer A b x J w R onto _ _ rfl rfl
+  have h' := identify_paid_layer A' b' x J w R onto _ _ fresh record
+  exact ⟨h.1.symm.trans h'.1,h.2.symm.trans h'.2⟩
+
+omit [DecidableEq i] in
+/-- Difference of the two earlier marks around the golden letter.
+    The later propagation B can include any number of swaps. -/
+theorem marking_a_gold_step (B C : Matrix i i k)
+    (u : Matrix i Unit k) (col : uᵀ*u=1) :
+    (B*(C+u*uᵀ))*u - (B*C)*u = B*u := by
+  rw [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc B (u*_),
+      Matrix.mul_assoc u, col, Matrix.mul_one]
+  abel
+
+end TwoTimes
+

@@ -1,0 +1,109 @@
+def timed_rotation(gains):
+    """Full matrix of the compressed transfer on three rotating places.
+    Enumerate every held word B in the active format and every admitted
+    input AND output A over B. Off-diagonal terms are not removed by hand.
+    Never instantiate the inactive bulk, which contributes by its rank.
+    The third transfer here is one block, not the length of the field word.
+    """
+    from fractions import Fraction as Q
+    # Occupied H,K,S,b, arm and rotated mark. Group the two directions
+    # independently so a fixed second word gives at most a 4-by-4 block.
+    width = 64
+    h,k,s,b,arm,tag = 1,2,4,8,16,32
+    ids = np.arange(width)
+    w = np.arange(width**3,dtype=np.int32)
+    B0,B1,B2 = w % width, (w//width) % width, w//(width**2)
+    theta = z/(1-z)
+    lam = theta/4  # the explicit test has a single label bit
+    eye = np.eye(width)
+    def gate(p):
+        need(np.array_equal(np.sort(p),ids), "local bijection on occupied bits")
+        return eye[p].T
+
+    def laws(mode):
+        first = (B0&s)==0
+        if mode=="own":
+            second = (B1&b)==0
+        elif mode=="mirror":
+            second = ((B1&s)==0)==((B1&h)==0)
+        else:
+            second = ((B1&s)!=0)==(mode=="opposite")
+        return [(B0^(h*i),B1^(k*j)) for i,j in tuples((0,1),repeat=2)], first, second
+
+    def build(t):
+        H, J = np.zeros((width,width),complex),np.zeros((width,width),complex)
+        for col in ids:
+            other = col^tag
+            phi = -math.acos(math.sqrt(1-t)) if col&arm else math.acos(math.sqrt(t))
+            ang = -1/(4*math.sqrt(t*(1-t)))
+            si,co = math.sin(phi/2),math.cos(phi/2)
+            H[col,col],H[other,col] = co,1j*si
+            J[col,col],J[other,col] = -ang*si,1j*ang*co
+        close(product(H.conj().T,H),eye,"orthogonal readout of the same label")
+        close(product(J.conj().T,H)+product(H.conj().T,J),0,"derivative of both ends")
+        return H,J
+
+    # Enumerate admissible pairs of columns within each block once.
+    # Store just the indices at which the unrotated middle edge is nonzero.
+    support={}
+    for mode in gains:
+        if mode=="literal":
+            pairs= [(B0,B1)]
+            flags= [np.ones(len(w),bool)]
+        else:
+            pairs,first,second=laws(mode)
+            flags=[np.ones(len(w),bool),second,first,first&second]
+        R=sum(int(f.sum()) for f in flags)
+        m=width if mode=="literal" else width+width//2
+        need(R==m*m*width,"all active columns")
+        for alpha in (0,1):
+            rows=[]
+            middle=ids^(alpha*b*((ids&k)!=0))
+            for i,(c0,c1) in enumerate(pairs):
+                for j,(d0,d1) in enumerate(pairs):
+                    at=np.flatnonzero(flags[i]&flags[j]&(B2==middle[c1]))
+                    rows.append((i==j,c0[at],d0[at],d1[at],B2[at]))
+            support[mode,alpha]=R,rows
+
+    for t in (.25,.5,.75):
+        V,dV=build(t)
+        def value(y):
+            return 2*math.log1p(2*lam*(1+y)+lam**2*(1-y)**2)
+        def rate(y):
+            return theta*(1-lam*(1-y))/(1+2*lam*(1+y)+lam**2*(1-y)**2)
+        for alpha in (0,1):
+            a0=ids^(alpha*s*((ids&h)!=0))
+            a1=ids^(alpha*b*((ids&k)!=0))
+            left,dleft=product(gate(a0),V),product(gate(a0),dV)
+            for change in tuples((0,1),repeat=2):
+                a2=a0[a1]^(b*np.where((ids&arm)!=0,change[1],change[0]))
+                right,dright=product(V.conj().T,gate(a2)),product(dV.conj().T,gate(a2))
+                for mode,units in gains.items():
+                    R,rows=support[mode,alpha]
+                    saved,derivative,closed=0.,0.,0
+                    for diag,c0,d0,d1,v in rows:
+                        T=left[d1,c0]*right[d0,v]
+                        dT=dleft[d1,c0]*right[d0,v]+left[d1,c0]*dright[d0,v]
+                        if not diag:
+                            need(not np.any(T) and not np.any(dT),"off-diagonal transmission")
+                            continue
+                        ok=np.abs(T)**2
+                        d=2*(T.conjugate()*dT).real
+                        saved+=np.log1p(theta*ok).sum()
+                        derivative+=(theta*d/(1+theta*ok)).sum()
+                        closed+=int(np.count_nonzero(ok))
+                    count=[16*units[alpha]*(1-swapped) for swapped in change]
+                    need(closed==4*sum(count),"closed mark pairs and admission multiplicity")
+                    target=count[0]*value(t)+count[1]*value(1-t)
+                    slope=count[0]*rate(t)-count[1]*rate(1-t)
+                    close(saved/theta,target/theta,"absolute price on admitted columns",3.e-11)
+                    close(derivative/theta,slope/theta,"derivative with two masked contacts",3.e-11)
+                    need(6*lam*max(count)<1, "integer margin in the three-place check")
+    # k need only satisfy the actual integer budget. A partial bijection
+    # in each of two places multiplies the original bound by at most four.
+    for size in (1,2,32,2**128):
+        y=Q(1,2**20-1)/(4*size**2)
+        need(0 < 6*y*4*size**2 < Q(1,4),"integer margin for both orientations")
+    print("Active cuts, smooth prices and derivatives",
+          {mode:support[mode,0][0] for mode in gains},flush=True)
+

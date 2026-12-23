@@ -1,0 +1,112 @@
+section RepeatedReading
+
+def fourBitLines (a p x y : ℝ) (v : Bool × Bool) : ℝ :=
+  match v with
+  | (false,false) => x
+  | (false,true) => y
+  | (true,false) => a*x+p*y
+  | (true,true) => -p*x+a*y
+
+theorem one_dead_bit (a p : ℝ) (ha : 0 < a) (hp : 0 < p) (norm : a^2+p^2=1)
+    (x y : ℝ) (live : x ≠ 0 ∨ y ≠ 0) :
+    (Finset.univ.filter (fun v => fourBitLines a p x y v = 0)).card ≤ 1 := by
+  have d1 (t : x=0) : y≠0 := live.resolve_left (not_not.mpr t)
+  have d2 (t : y=0) : x≠0 := live.resolve_right (not_not.mpr t)
+  have notBoth (f : a*x+p*y=0) (g : -p*x+a*y=0) : False := by
+    have fx : x=0 := by linear_combination a*f - p*g - x*norm
+    have fy : y=0 := by linear_combination p*f + a*g - y*norm
+    exact d1 fx fy
+  apply Finset.card_le_one.mpr
+  rintro ⟨i,j⟩ h ⟨k,l⟩ t
+  replace h := (Finset.mem_filter.mp h).2
+  replace t := (Finset.mem_filter.mp t).2
+  cases i <;> cases j <;> cases k <;> cases l <;> try rfl
+  all_goals simp only [fourBitLines] at h t
+  all_goals exfalso
+  all_goals first
+    | exact notBoth h t
+    | exact notBoth t h
+    | have w := d1 h; simp [h,hp.ne',ha.ne',w] at t
+    | have w := d2 h; simp [h,hp.ne',ha.ne',w] at t
+    | have w := d1 t; simp [t,hp.ne',ha.ne',w] at h
+    | have w := d2 t; simp [t,hp.ne',ha.ne',w] at h
+
+theorem common_live_bit (a p : ℝ) (ha : 0 < a) (hp : 0 < p) (norm : a^2+p^2=1)
+    (x y u v b c : ℝ) (l : x ≠ 0 ∨ y ≠ 0) (k : u ≠ 0 ∨ v ≠ 0)
+    (j : b ≠ 0 ∨ c ≠ 0) :
+    ∃ i, fourBitLines a p x y i ≠ 0 ∧ fourBitLines a p u v i ≠ 0 ∧
+      fourBitLines a p b c i ≠ 0 := by
+  let bad (x y : ℝ) := Finset.univ.filter (fun i => fourBitLines a p x y i = 0)
+  have h1 : (bad x y).card ≤ 1 := one_dead_bit _ _ ha hp norm _ _ l
+  have h2 : (bad u v).card ≤ 1 := one_dead_bit _ _ ha hp norm _ _ k
+  have h3 : (bad b c).card ≤ 1 := one_dead_bit _ _ ha hp norm _ _ j
+  have h4 := Finset.card_union_le (bad x y) (bad u v)
+  have h5 := Finset.card_union_le (bad x y ∪ bad u v) (bad b c)
+  by_contra! fail
+  have sub : Finset.univ ⊆ bad x y ∪ bad u v ∪ bad b c := by
+    intro i _
+    simp only [bad, Finset.mem_union, Finset.mem_filter,Finset.mem_univ,true_and]
+    by_cases X : fourBitLines a p x y i = 0
+    · exact Or.inl (Or.inl X)
+    by_cases U : fourBitLines a p u v i = 0
+    · exact Or.inl (Or.inr U)
+    exact Or.inr (fail i X U)
+  have too := Finset.card_le_card sub
+  rw [Finset.card_univ,Fintype.card_prod,Fintype.card_bool] at too
+  omega
+
+variable {V J : Type*} [AddCommGroup V]
+
+def seesThree (T : V → J → ℝ) : Prop :=
+  ∀ u v w, u ≠ 0 → v ≠ 0 → w ≠ 0 → ∃ i, T u i ≠ 0 ∧ T v i ≠ 0 ∧ T w i ≠ 0
+
+theorem seesThree_start : seesThree (fun x : ℝ => fun _ : Unit => x) := by
+  intro x y z h k t
+  exact ⟨(),h,k,t⟩
+
+def nextBitReading (a p : ℝ) (T : V → J → ℝ) (s : V × V) (j : J × (Bool × Bool)) :=
+  fourBitLines a p (T s.1 j.1) (T s.2 j.1) j.2
+
+theorem seesThree_step (a p : ℝ) (ha : 0 < a) (hp : 0 < p) (norm : a^2+p^2=1)
+    {T : V → J → ℝ} (h : seesThree T) : seesThree (nextBitReading a p T) := by
+  have pick (v : V × V) (hv : v ≠ 0) :
+      ∃ x, x ≠ 0 ∧ ∀ i, T x i ≠ 0 → T v.1 i ≠ 0 ∨ T v.2 i ≠ 0 := by
+    by_cases l : v.1=0
+    · have k : v.2 ≠ 0 := by
+        intro t
+        exact hv (Prod.ext l t)
+      exact ⟨v.2,k,fun _ => Or.inr⟩
+    exact ⟨v.1,l,fun _ => Or.inl⟩
+  intro x y z hx hy hz
+  obtain ⟨r,rr,rl⟩ := pick _ hx
+  obtain ⟨s,ss,sl⟩ := pick _ hy
+  obtain ⟨t,tt,tl⟩ := pick _ hz
+  obtain ⟨i,ri,si,ti⟩ := h r s t rr ss tt
+  obtain ⟨v,ok⟩ := common_live_bit a p ha hp norm _ _ _ _ _ _ (rl i ri) (sl i si) (tl i ti)
+  exact ⟨(i,v),ok⟩
+
+theorem two_reading_sign (T : V →+ (J → ℝ)) (live : seesThree T)
+    (u x y : V) (hu : u ≠ 0)
+    (joint : ∀ i, (T u i)^2 * (T x i)^2 = (T u i)^2 * (T y i)^2) :
+    x = y ∨ x = -y := by
+  by_contra! fail
+  have h1 : x-y ≠ 0 := sub_ne_zero.mpr fail.1
+  have h2 : x+y ≠ 0 := mt eq_neg_iff_add_eq_zero.mpr fail.2
+  obtain ⟨i,hi,si,ti⟩ := live u (x-y) (x+y) hu h1 h2
+  have e := mul_left_cancel₀ (pow_ne_zero 2 hi) (joint i)
+  rcases sq_eq_sq_iff_eq_or_eq_neg.mp e with p | p
+  · rw [map_sub,Pi.sub_apply,p,sub_self] at si
+    exact si rfl
+  · rw [map_add,Pi.add_apply,p,neg_add_cancel] at ti
+    exact ti rfl
+
+theorem two_reading_source (T : V →+ (J → ℝ)) (live : seesThree T)
+    (u x v w : V) (hu : u ≠ 0) (hx : x ≠ 0)
+    (joint : ∀ i, (T u i)^2*T x i*T v i = (T u i)^2*T x i*T w i) : v = w := by
+  by_contra fail
+  obtain ⟨i,hi,si,ti⟩ := live u x (v-w) hu hx (sub_ne_zero.mpr fail)
+  have e := mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 2 hi) si) (joint i)
+  rw [map_sub,Pi.sub_apply,e,sub_self] at ti
+  exact ti rfl
+
+end RepeatedReading

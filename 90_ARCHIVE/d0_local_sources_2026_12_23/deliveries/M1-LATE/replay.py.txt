@@ -1,0 +1,7 @@
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent / "2026-12-18"))
+from check_gr_execution import late_response
+from flat_probe import flat_probe
+late_response()
+flat_probe()

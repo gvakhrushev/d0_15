@@ -1,0 +1,190 @@
+
+def occupied_order_readback(n,q,shared=False):
+    """Measure orientation on the actual constant histories, then repeat
+    without measuring the work or the oriented group name. The first
+    spin input is the ordinary name 1, never a selected sign sector.
+    """
+    N,gamma,m=occupied_order_field(q,shared=shared)
+    c=gamma**2
+    eta=4*p**3*(1-c)
+    d=len(N)//2
+    r=(1-m)/(1-c)
+    head=(np.arange(d)//(d//2))%2
+    Z=1-2*head
+    # Direction w in the real work plane from the current word.
+    w=N[d:,0].copy()
+    w[0]=0.
+    w/=np.linalg.norm(w)
+    close(w[head==1]@w[head==1],r,"amount of the live direction in the exceptional parity")
+    A=np.zeros((d,d))
+    A[0,0]=1.
+    Y=[A,np.zeros_like(A)]
+    def step(i,j):
+        return N[j*d:(j+1)*d,i*d:(i+1)*d]
+    for _ in range(n+1):
+        Y=[sum(product(step(i,j),Y[i],step(i,j).T) for i in (0,1)) for j in (0,1)]
+    amount=sum(np.einsum("i,ij,j",w,V,w) for V in Y)
+    # For an ordinary initial group name, the two central spectral
+    # weights are 1/2. Direct tracing on the two oriented outputs
+    # instead dephases the work precisely across the measured parity.
+    dec=[v*((head[:,None]==head[None,:])) for v in Y]
+    prob=sum(float(np.trace(product(step(j,1-j),dec[j],step(j,1-j).T))) for j in (0,1))
+    deficit=2*p**3*(eta-prob)
+    close(deficit,4*p**3*eta*amount*r*(1-r),"unconditional first deficit after touching an occupied record")
+    need(deficit>0.,"the working flag matters, even without orienting the spin")
+    # At either status, a no-change step followed by a potential
+    # disagreement brings the only inactive direction back into play.
+    o=np.eye(d)[0]
+    w0=w*(head==0)
+    w1=w*(head==1)
+    basis=np.stack((o,w0/np.linalg.norm(w0),w1/np.linalg.norm(w1)),axis=1)
+    minimum=1.
+    for j in (0,1):
+        first=product(step(j,1-j),basis)
+        then=product(step(j,1-j),Z[:,None]*step(j,j),basis)
+        lower=product(first.T,first)+2*p**3*product(then.T,then)
+        minimum=min(minimum,float(np.linalg.eigvalsh(lower)[0]))
+    need(minimum>.12,"indefinite renewal is possible in both unequal cases")
+    # Reaching each of the four rows from the same 0,o initial
+    # preparation, under the separate protocol with work readout.
+    # One fixed incoming status for both possible j. At the first
+    # disagreement the old group name is still the starting one.
+    for i in (0,1):
+        mass=np.zeros((2,2))
+        for j in (0,1):
+            vec=step(i,j)[:,0]
+            for t in (0,1):
+                v=vec*(head==t)
+                mass[j,t]=v@v
+                if i!=j:
+                    wj=np.einsum("ij,j->i",step(j,i),v)
+                    actual=(wj@wj)/(v@v)
+                    expected=eta*(r if t else ((1-c)+c*(1-r)**2)/(1-c*r))
+                    close(actual,expected,"old t predicts the next change on a true split")
+        ell=(p*p,p)[i]
+        V=eta*(1-r)*(1-2*c*r)/(1-c*r)
+        need(V>0.,"distinct predictive records require the old distinction")
+        close(mass[1-i],[eta*(1-c*r),eta*c*r],"same incoming status on both branches")
+        close(mass[i,1],4*ell**2*c*(1-c)*r,"the unchanged status also has two outputs")
+        need(np.min(mass)>0.,"all four verification inputs are actually occupied")
+        for b in (0,1):
+            for late in (False,True):
+                channel=np.zeros((2,2))
+                tested=set()
+                for j,t in np.ndindex((2,2)):
+                    val=j^b^(0 if late else t)
+                    channel[j,val]+=mass[j,t]
+                    tested.add((val,t))
+                    for k,u in np.ndindex((2,2)):
+                        nxt=k^b^(0 if late else u)
+                        need(((j,t)==(k,u))==((val,t)==(nxt,u)),"second verifier uses only its own two bits")
+                need(len(tested)==4,"both minimal four-name records")
+                risk=np.minimum(*channel).sum()
+                close(risk,0. if late else 4*ell*c*(1-c)*r,
+                      "operational decision error for one bare orientation")
+    if n==1:
+        print("First split: old-head predictive gap",V,"orientation-only errors",
+              (4*np.array([p*p,p])*c*(1-c)*r).tolist(),flush=True)
+    rows={}
+    for target in [1,2]:
+        for j in (0,1):
+            status=0
+            tape=[None]*n
+            weight=1.
+            for h in range(1,2*n):
+                next_status=(1-status) if h!=1 or j==0 else status
+                weight*=step(status,next_status)[0,0]**2
+                status=next_status
+                old=tape.pop(0)
+                if h<=n:
+                    need(old is None,"first real use of a new pair")
+                    tape.append(3*(1-status))
+                else:
+                    need(old in (0,3),"true first use of an occupied pair")
+                    tape.append(target)
+                    weight*=p**3
+            need(status==1-j and tuple(tape[1:])==(target,)*(n-1) and tape[0] in (0,3),
+                 "same first state, no external preparation of a repeated mismatch")
+            issued=step(status,j)[:,0]
+            close(issued@issued,eta,"conditional status-flip weight")
+            need(weight*p**3*eta>0.,"positive mass for actual verification of the price addresses")
+            for late in (True,False):
+                for bit in (0,1):
+                    # Only the observed equality of the old and new
+                    # oriented names is needed for the compressed trace.
+                    returned=(((head if not late else 0*head)^j^bit)==0)
+                    mass=np.sum(issued[returned]**2)/eta
+                    indicator=float(mass>.5)
+                    rest=(mass-(1-c)*indicator)/c
+                    direct=np.sum((np.diag(step(j,j))-1.)[returned])
+                    ell=(p**2,p)[j]
+                    close(direct,-2*ell*(1-c)*(indicator+rest),
+                          "actual readback determines the field-dependent trace without a catalogue")
+                    close(min(mass,1-mass),c*(0 if late else r),"one sharp test of the charged transition")
+                    rows[late,bit,j,target]=mass
+    print("Occupied price readback n",n,"base",q.tolist(),"gap",deficit,
+          "two-call lower",minimum,"old-name tests",[rows[k,b,0,1] for k in (True,False) for b in (0,1)],flush=True)
+
+
+def occupied_order_quotient():
+    """The only table needed for a physical orientation on disagreement.
+    Check both retained schedules including an arbitrary entangled input;
+    preparing a hidden external orientation is unnecessary.
+    """
+    N,gamma,m=occupied_order_field(np.zeros(2))
+    d=len(N)//2
+    U=occupied_checked_matrix(N,False,relative=False)
+    row=np.arange(len(U))
+    j=row//(4*d)
+    t=(row//(2*d))%2
+    delta=(row%2)^((row//2)%2)
+    # A direct eight-name state, including a spectator, entangled
+    # across all tape, spin and work labels before the intervention.
+    rng=np.random.default_rng(73193)
+    V=rng.normal(size=(len(U),8,2))
+    V/=np.linalg.norm(V)
+    def execute(V,late,bit):
+        r=np.einsum("ij,jgp->igp",U,V)
+        z=delta&(j^bit^(0 if late else t))
+        return r[row[:,None],np.arange(8)[None,:]^(4*z[:,None])]
+    A,B=V.copy(),V.copy()
+    mu=0
+    for y in (1,0,2,1):
+        A=execute(A,False,0)
+        B=execute(B,False,1)
+        mu^=(y&1)^(y//2)
+        A[(row%4)!=y]=0
+        B[(row%4)!=y]=0
+        close(A,B[:,np.arange(8)^(4*mu)],"all retained oriented effects through a true history")
+        A/=np.linalg.norm(A)
+        B/=np.linalg.norm(B)
+    C,D=execute(V,False,1),execute(V,True,1)
+    close(C,D[row[:,None],np.arange(8)[None,:]^(4*(t*delta)[:,None])],
+          "moving one paid command changes only an oriented shift at fixed retained head")
+    # For a noninterfered true preparation no input spin ambiguity
+    # is needed to distinguish the alternatives.
+    for late in (True,False):
+        W=occupied_order_signs(1,d,late,1)
+        V=np.zeros((len(U),8,1))
+        V[0,0,0]=a*a
+        V[[1,2],0,0]=a*p
+        V[3,0,0]=p*p
+        V=execute(V,late,1)
+        need(np.sum(V[:,1:,:]**2)<1.e-20,"no extra control on the actual fresh input")
+        need(np.array_equal(W,delta&(j^1^(0 if late else t))),"central phase on every binary output")
+    # One nonconstant orientation dependence can kill the whole first
+    # harmonic contrast without killing later harmonics.
+    contrast=[]
+    for k in (1,2):
+        grad=[]
+        for v in np.eye(2):
+            U0=occupied_checked_matrix(occupied_order_field(1j*1.e-18*v)[0],False,relative=False)
+            U1=(1-2*(delta*t))[:,None]*U0
+            if k==2:
+                U0,U1=product(U0,U0),product(U1,U1)
+            grad.append(np.trace(U0+U1).imag/(2.e-18))
+        contrast.append(grad[0]-grad[1])
+    close(contrast[0],0.,"status-independent shift has exact leading equality")
+    need(abs(contrast[1])>.01,"the higher traces cannot be silently discarded")
+    print("Without stored t, order differences by moment",contrast,flush=True)
+

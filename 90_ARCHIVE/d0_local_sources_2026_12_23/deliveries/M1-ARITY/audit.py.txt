@@ -1,0 +1,185 @@
+"""Check the integrity of the replay package, its reported intervals and
+explicit field solutions. This quick check does not run the matrix or Lean
+replays and does not infer admission of a physical comparison.
+"""
+from pathlib import Path
+from hashlib import sha256
+from fractions import Fraction as F
+import ast
+import re
+
+base = Path(__file__).resolve().parent
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read(name):
+    return (base / name).read_text(encoding="utf-8")
+
+
+def check_integrity():
+    paths = set()
+    for line in read("SHA256SUMS").splitlines():
+        h, name = line.split("  ", 1)
+        path = (base / name).resolve()
+        require(base in path.parents and path.is_file() and path not in paths, name)
+        require(sha256(path.read_bytes()).hexdigest() == h, name)
+        paths.add(path)
+    for key in ("PROOF_RU.md", "matrix.log", "D0GRExecution.lean", "Checked.lean",
+                "2026-12-18/check_gr_execution.py", "integration.log", "lean.log"):
+        require((base / key) in paths, key)
+    for line in read("INPUTS.txt").splitlines():
+        if not line.startswith(("after ", "dependency ")):
+            continue
+        _, digest, original = line.split()
+        source = Path(original)
+        target = source.name if source.suffix != ".py" else str(Path(source.parent.name) / source.name)
+        require(sha256((base / target).read_bytes()).hexdigest() == digest, target)
+    print("Files verified", len(paths))
+
+
+def check_evidence():
+    proof = read("PROOF_RU.md")
+    require(re.findall(r"\\tag\{Ск(\d+)\}", proof) == list(map(str, range(667, 690))),
+            "numbered equations")
+    require("GR_closed=false" in proof and "firewall STOP" in read("firewall.log")
+            and "exit=2" in read("firewall.log"), "scientific status")
+    mod = read("D0GRExecution.lean")
+    lines = read("lean-audit.txt").splitlines()[1:]
+    require(len(lines) == 356 and read("Checked.lean").startswith(mod), "Lean source and report")
+    names = {x.split()[0].split(".")[-1] for x in lines}
+    require(len(names) == 356 and len({x for x in names if x.startswith("arity_")}) == 24,
+            "audited names")
+    require({"recheck_paid_support", "coverage_two_body", "coverage_fixed_fields",
+             "coverage_cut_difference", "coverage_law", "coverage_return",
+             "coverage_one_handoff","arity_exchange","arity_no_pairs","arity_trace_equal",
+             "arity_trace_defect","arity_stationary","arity_fields","arity_projected_span",
+             "arity_kept_line","arity_one_line_price","arity_line_product",
+             "arity_idle_trace","arity_short_multiple","arity_three_swaps","arity_broken_port"} <= names, "named results")
+    require(all({a.rstrip(",") for a in row.split()[1:]}
+                <= {"propext", "Classical.choice", "Quot.sound"} for row in lines),
+            "axiom set")
+    first, second = [[s for s in read(log).splitlines() if s.startswith(("coverage ", "recheck ", "arity"))]
+                     for log in ("matrix.log", "integration.log")]
+    extra = [r for r in second if r.startswith("recheck real 74 rows,")]
+    new = [r for r in second if r.startswith("arity refined 74 rows")]
+    require(first == [r for r in second if r not in extra + new] and len(first) == 59,
+            "standalone and integrated results")
+    require(len(extra) == 3, "integration on three refining grids")
+    for n, row in zip((128,256,512), extra):
+        step, err, f, g = row.split("unequal frame ")[1].replace("[","").replace("]","").split()
+        require(F(step)*n == 1 and 0 <= F(err) < F("3e-10") and min(F(f),F(g)) > F(".01"),
+                "independent equations before reduction")
+
+    require(len(new)==6, "both scalings on three grids")
+    for i,row in enumerate(new):
+        h,x,y,f,g=map(F,row.split("residuals ")[1].split())
+        require(h*(128,256,512)[i//2]==1 and (x,y)==((769,961),(123,155))[i%2],
+                "both marked weights and all grids")
+        require(min(f,g)>F("0.01") and abs(f-g)<F("3e-10"),"two separated frame responses")
+    law=[row.split("limit ")[1].split() for row in first if row.startswith("arity, full k=15")]
+    require(len(law)==3, "three ratio intervals")
+    for row,expected in zip(law,((4992,960,960,999999986,1000000014),
+                                (23839,5952,0,800208058,800208063),
+                                (22878,5952,0,793548327,793548333))):
+        b,m,n,lo,hi=expected
+        require(list(map(int,row[:3]))==[b,m,n],"actual joint multiplicities")
+        l,r,ratio=map(F,row[3:])
+        require(F(lo,10**9)<l<r<F(hi,10**9) and ratio==F(b+n,b+m),"Sk683 and Sk684")
+    require(F(31**2+2*30*31-30)==2791 and 16*31**2>11760,"low part and one-port bound")
+    require(10*20**2+8*(10**2+12**2)==2*31*8*12==5952,"rank of the rewired part")
+    require(all("961 961 5952 1920 5952 192" in row for row in first
+                if row.startswith("arity pair permutations")),"two pair permutations")
+    require(sum(row.startswith("arity pair permutations") for row in first)==2,"wiring replay count")
+
+    def get(label):
+        out = [s[len(label):].strip() for s in first if s.startswith(label)]
+        require(len(out) == 1, label)
+        return out[0]
+
+    a = get("arity spectator, minimum displaced, actual, one vertical before/current/loss").split()
+    require(list(map(int,a[:4]))==[192,620,930,930],"missing blank coordinates")
+    p,q,f = map(F,a[4:])
+    require(abs(p+q-1)<F("1e-14") and abs(q-p**2)<F("1e-14") and abs(f-(p-q))<F("1e-14"),
+            "change in the blank response on one vertical")
+    require(get("coverage exact 234, F101 root, local dimensions, joint, missing, diagonal")
+            == "22 [94, 94, 94] 2974 26817 11760", "exact rank witness")
+    require((22**2+22-1) % 101 == 0, "golden polynomial residue")
+    d = 31**3
+    l = 31**2+2*33*31-33
+    sizes = [8,10,12]
+    require(d-l == 26817 and sum(v*(30-v)**2 for v in sizes) == 11760, "Sk655 and Sk658")
+    require(F(d-l) / (d-l+l*F("2.15")**2) > F(".661"), "Sk665")
+    require(F(1,9)/F(".618") < F(".18"), "Sk666")
+    a,b,c,f = map(F,get("coverage fixed 234, 42 ticks, restored full ratios, extreme and two comparisons").split())
+    require(F("10.0171508") < a < b < F("10.0171527"), "Sk662 first")
+    require(F(".35064925") < c < f < F(".35064929"), "Sk662 second")
+    xy, ends = get("coverage both orientations, full angular enclosures").split(" ratio ")
+    lo,hi = map(F,ends.split())
+    require(F(".6086954359") < lo < hi < F(".6086954361"), "Sk645")
+    table = ast.literal_eval(xy)
+    require(len(table) == 3 and all(0 < u < v for u,v in table), "positive bounds")
+    a0,a1,high = map(F,get("coverage true length 120, eight coefficients, limit constants and ratio").split())
+    require(abs(a0/a1-F(14,23)) < F("1e-13") and abs(high-F(14,23)) < F(".000001"),
+            "asymptotic coefficient and the separate eight-term check")
+    print("Standalone and integrated logs agree. Rank, intervals, weights and status checked.")
+
+
+def check_characters():
+    # Rebuild the integer witness from traces on the actual three zones.
+    from itertools import permutations
+
+    def coefficients(x,y,z):
+        return (x*x*y,x*x*z,y*y*x,y*y*z,z*z*x,z*z*y,x*y*z)
+    rows = [coefficients(6,10,12),coefficients(8,8,12),coefficients(8,10,10)]
+    factors = ((3,-8,-13),(7,1,-9),(-6,-10,-14),(9,13,9),(1,7,-14),(5,-8,-9))
+    short = [[(sum(ci*rij for ci,rij in zip(c,col))+14)%29-14
+              for col in zip(*rows)] for c in factors]
+    require(all(w[-1]==0 and sum(abs(x) for x in w)<=24 for w in short),
+            "three conjugation traces and the range of the short combinations")
+    det = 0
+    for perm in permutations(range(6)):
+        term = (-1)**sum(a>b for i,a in enumerate(perm) for b in perm[i+1:])
+        for row,idx in zip(short,perm):
+            term *= row[idx]
+        det += term
+    require(det==29**4 and (720*(-6))%29==1,"full independent certificate")
+    require([d for d in range(1,32) if 29**3%d==0 and 29**3//d<=961]==[29],
+            "trace of a renamed free wire")
+    require(10*(6+12)**2+6*(100+144)==29*162+6,"impossible product action on the spare wire")
+    require("Ск675г" in read("PROOF_RU.md"), "consumer of the integer certificate")
+    for w in short:
+        require("&".join(map(str,w[:-1])) in read("PROOF_RU.md"),"displayed certificate row")
+    print("Three zone transpositions, short integer certificate and crossed code checked.")
+
+
+def check_fields():
+    d = 31**3
+    l = 2974
+
+    def residuals(x,y):
+        u,v = F(3*x,x+y), F(3*y,x+y)
+        require(u+v == 3, "coframe unit")
+        require(F(3,2)*(1+49)/225 == F(1,3), "target solution")
+        b = F(1,3)/(u+4*v)
+        require((u+4*v)*b == F(1,3), "other solution")
+        return F(1,3)-(u+49*v)/225, F(1,3)-F(15,2)*b
+
+    require(residuals(769,961)==(-F(768,21625),F(96,4613)),"Sk689 full reference")
+    require(residuals(123,155)==(-F(128,3475),F(16,743)),"Sk689 presence test")
+    require(residuals(d,l) == (F(214536,819125), -F(26817,83374)), "Sk663")
+    require(residuals(14,23) == (-F(72,925),F(9,212)), "Sk650")
+    require(residuals(d,d-5760) == (F(4608,134555),-F(576,25183)), "Sk616")
+    require(F(8*(31-10),12*(31-8)) == F(14,23), "different weights at equal ranks")
+    require(F(8**3+10**3+12**3,30*(8**2+10**2+12**2)) == F(27,77), "Sk659")
+    print("Exact field residuals in both directions checked. GR_closed=false")
+
+
+if __name__ == "__main__":
+    check_integrity()
+    check_evidence()
+    check_characters()
+    check_fields()

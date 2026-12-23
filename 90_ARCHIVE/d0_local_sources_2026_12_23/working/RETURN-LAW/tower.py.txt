@@ -1,0 +1,122 @@
+def tower_test():
+    """Do not identify a growing history with a unitary endomorphism.
+    Directly test the open incidence, the cut equation and loss of a
+    whole-level approximation for the actual retained history.
+    """
+    from scipy.linalg import block_diag
+    g = np.array([[a, -p], [p, a]])
+    f = np.kron(g[:, :1], g[:, :1])
+    # True appending, oldest address first, and a passive cylinder
+    # embedding putting a fresh pair in front of the old stack.
+    N = second_word(anchor)[2]
+    k = len(N)
+    M = product(np.diag([p*p]*(k//2)+[p]*(k//2)), N)
+    def append(bits):
+        four = 4**bits
+        block = np.kron(N, np.eye(four))
+        eye = np.eye(4)
+        body = np.vstack([np.kron(part, eye[:, b:b+1]) for part, b in
+                          zip(np.vsplit(block, 2), [3, 0])])
+        front = np.kron(np.eye(k), np.kron(f, np.eye(four)))
+        return body, front
+
+    last = None
+    for bits in range(3):
+        V, J = append(bits)
+        I = np.eye(len(V.T))
+        close(product(V.T, V), I, "actual forward transport, no completion")
+        close(product(J.T, J), I, "passive inclusion")
+        C = product(J.T, V)
+        if last is None:
+            close(C, M, "vacuum contraction")
+        else:
+            old, emb = last
+            close(product(V, emb), product(J, old), "one natural growing process")
+            P = product(emb, emb.T)
+            close(product(C.T, C), P, "only the oldest fresh pair remains in the level")
+            # A genuine same-width return on exactly the prepared columns.
+            # Construct one extension by the original record rule.
+            m0 = 4**(bits-1)
+            frame = np.kron(g.T, g.T)
+            slot = block_diag(np.kron(np.eye(k//2), frame[::-1]),
+                              np.kron(np.eye(k//2), frame))
+            H = np.kron(product(slot, np.kron(N, np.eye(4))), np.eye(m0))
+            U = H.reshape(k, 4, m0, -1).transpose(0, 2, 1, 3).reshape(len(I), -1)
+            close(product(U, P), C, "correct old columns")
+            gap = V-product(J, U)
+            close(product(gap.T, gap), 2*(I-P), "optimal obstruction on the whole paid level")
+            close(np.sum(gap**2)/len(I), 1.5, "normalized square error")
+            close(product(V.T, J), C.T, "adjoint maps into the old layer")
+        last = V, J
+        A, B = I, np.eye(k)
+        for c in range(1, 8):
+            A, B = product(A, C), product(B, M)
+            close(np.trace(A), np.trace(B), "old compression moments at all tested heights")
+
+    # Real retained relay before closing the additional arrows.  In
+    # propagated frames its new directions are open path shifts.
+    coef, B, C = thermal_coefficients(96)
+    def heat(angle):
+        return np.exp(-BETA*np.linalg.eigvalsh(np.eye(33)-B-2*math.cos(angle)*np.diag(C))).sum()
+    def piece(length):
+        # One representative of each occupied path, with both ports.
+        T = np.zeros((length+1, length))
+        T[1:, :] = np.eye(length)
+        J = np.eye(length+1)[:, :-1]
+        forward, incoming = np.kron(g, T), np.kron(np.eye(2), J)
+        lap = product((incoming-forward).T, incoming-forward)
+        angles = math.pi*np.arange(1, length+1)/(length+1)
+        close(np.linalg.eigvalsh(lap), np.repeat(2-2*np.cos(angles), 2),
+              "full open incidence, both environmental ports")
+        a0 = sum(heat(u) for u in angles)
+        # Harmonic term 359 per domain plus 33 per additional range
+        # coordinate. An open path has one more output than input.
+        return 2*359*length+2*33+4*a0
+    def rotation(t):
+        return np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
+    def env(t):
+        return rotation(t)[:, :1]
+    P = product(env(0), env(0).T)
+    Q = np.eye(2)-P
+    # At the first new coordinate there is an outgoing action but no
+    # previous temporal input. There is no incoming derivative to cancel it.
+    eps = 1.e-18
+    leakage = product(env(1j*eps).T, g.T, Q, g, env(1j*eps))[0, 0]
+    zdet = 2.**-20
+    entry = -np.log(1-zdet*leakage).imag/eps
+    close(leakage.real, p**2, "golden split on a fresh coordinate")
+    close(entry/(zdet/(1-zdet*p*p)), 2*a*p, "nonzero free entry equation")
+    for swap in (False, True):
+        # At either true stationary angular branch the contrast is
+        # extreme on a new open path. Check both endpoints and internal
+        # seams of a whole path.
+        j = 17
+        move = ALPHA+(math.pi/2 if swap else 0)
+        for changed in range(j+1):
+            f0 = 0.
+            for w in range(j):
+                L = env(w*move+1j*eps*(w == changed))
+                R = env((w+1)*move+1j*eps*(w+1 == changed))
+                t = product(L.T, g.T, np.eye(2)-product(R, R.T), g, L)[0, 0]
+                close(t.real, float(swap), "stationary detail exponent")
+                f0 -= np.log(1-zdet*t)
+            close(f0.imag/(zdet*eps), 0., "all open cut equations on the new path")
+    N, Xe, _ = short_record(0., 0., detail=True)
+    old = relay_periods(N, Xe, 1, True)[0]
+    k = len(old)
+    L = 62
+    extra = k*(piece(60)+2*piece(56))
+    total = 2*k*(62+60+2*56)
+    modes = 425*total+33*2*3*k
+    Z = thermal_sum(old, coef, L)+extra
+    need(359*total < Z < modes, "open heat with additional harmonic modes")
+    scale = 8*coef[L]*L*math.cos(L*ALPHA)/(BETA*Z)
+    for u in np.eye(2):
+        nn, xe, _ = short_record(*(1j*eps*u), detail=True)
+        for version in (True, False):
+            turn = relay_periods(nn, xe, 1, version)[0]
+            rate = np.log(thermal_sum(turn, coef, L)+extra).imag/(BETA*eps)
+            close(rate/scale, 64*p**8, "both actual open slopes agree")
+    print("open comparator only", "modes", modes, "Z", Z,
+          "slope", 64*p**8*scale, "free cut defect", entry,
+          "unavoidable normalized square error for retained levels", 1.5, flush=True)

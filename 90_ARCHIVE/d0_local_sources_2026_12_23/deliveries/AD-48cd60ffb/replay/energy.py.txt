@@ -1,0 +1,31 @@
+"""Check both signs of every row of the excess-energy branch at the common widths."""
+from fractions import Fraction
+from math import isqrt
+from pathlib import Path
+import sys
+
+repo = Path(__file__).resolve().parents[1]/"repo"
+sys.path.insert(0, str(repo/"05_EXPERIMENTS/CausalIntervals"))
+import check_price as p
+
+def need(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+n = 1024
+t = n**12 * isqrt(n)
+cut = Fraction(73728*(n//16)**4*n**8, t)
+m, start = p.clock.literal_retention(), p.issued_base("extra", n)
+measurements = list(p.signed(m, start, n, t))
+need(len(measurements) == 74 and cut == Fraction(9,256), "widths")
+bad = []
+for i, pair in zip(p.ORDER, measurements):
+    need(len(pair) == 2, "both signs")
+    for x in pair:
+        if abs(x) > cut:
+            bad.append(i)
+            need(abs(x+Fraction(15, 8 if i >= 64 else 16)) < Fraction(1,n*n), i)
+need(sorted(bad) == [0,0,5,5,10,10,15,15,64,64,65,65], bad)
+need(p.cut(m,start,n,t,[0]*64+[1,-1]+[0]*8,1)==0, "relative current")
+need(abs(p.cut(m,start,n,t,[1]*16+[0]*48+[-1]*10,2))<Fraction(1,n*n), "scaling")
+print("n =",n,"threshold",cut,"relative current zero. Rejected on both sides",sorted(set(bad)))

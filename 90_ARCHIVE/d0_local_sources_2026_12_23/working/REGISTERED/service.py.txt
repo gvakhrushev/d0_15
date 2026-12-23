@@ -1,0 +1,109 @@
+
+def service_word(alpha, base, q0, q1, select, wrong):
+    """A paid implementation of (18) on a fibre of the old controls.
+    b,h,k,s,r,z are all occupied, with no clear memory. The occupied
+    bits controlling this fibre are held fixed, not tossed as free coins.
+    q0,q1 are the two functions in the decomposition of the actual change.
+    """
+    states = np.arange(64)
+    b, h, k, s, r, z = [1 << i for i in range(6)]
+    def toggle(target, when):
+        return states ^ (target*np.broadcast_to(np.asarray(when,dtype=int),states.shape))
+    A = toggle(s, (states & h != 0)*alpha)
+    B = toggle(b, (states & k != 0)*alpha)
+    X = toggle(h, q1)
+    Y = toggle(k, q0)
+    S = toggle(b, (states & s != 0)*select)
+    route = [A,B,X,Y,A,B,X,Y,S,A,X,A,X,S,toggle(b,base),toggle(z,wrong)]
+    value = base ^ (alpha & (q0 ^ (select & q1)))
+    pos = states
+    for gate in route:
+        need(np.array_equal(gate[gate],states),"occupied reversible elementary update")
+        pos = gate[pos]
+    need(np.array_equal(pos,states ^ (value*b) ^ (wrong*z)),
+         "both occupied senses, borrowed registers and wrong version")
+    return route, value
+
+
+def service_transfer(route, axis, where=(0,2), backwards=False):
+    """Sum over every A,B and each route of the service packet.
+    At a slot, M[i,j] counts the actual B names compatible with
+    both the incoming name i and the next name j. No monodromy
+    criterion and no field gains enter this calculation.
+    """
+    n = len(route[0])
+    u = np.arange(n)
+    eq = np.eye(n,dtype=np.int64)
+    mark = eq.copy()
+    if axis:
+        need(bin(axis).count("1")==2,"only a relative pair is compared")
+        mark[u,u^axis] = 1
+        need(np.array_equal(mark,mark.T) and np.all(np.diag(mark)==1) and
+             np.array_equal(mark@mark,2*mark),"equivalence on actual occupied pairs")
+        for t in range(6):
+            need(not mark[u,u^(1<<t)].any(),"a single changed bit never passes")
+    table = eq.copy()
+    for i in range(len(route)):
+        j = (-i) % len(route) if backwards else i
+        contact = mark if j in where else eq
+        if j in where:
+            table = table @ (contact @ contact.T)
+        gate = np.argsort(route[(j-1)%len(route)]) if backwards else route[j]
+        table = table[:,np.argsort(gate)]
+    return int(np.trace(table))
+
+
+def service_law():
+    """Two physical contacts of a single word. The early law has no
+    access to the ruler tag and never withholds b, c, z or the version.
+    The alternatives have equal rank and the same probability of first
+    coincidence on the full alphabet, including every malformed name.
+    """
+    b, h, k, s, r, z = [1 << i for i in range(6)]
+    axes = (0,r|s,r|h,r|k)
+    values = {}
+    exchanged = {}
+    for alpha, base, q0, q1, select, wrong in tuples((0,1),repeat=6):
+        route, truth = service_word(alpha,base,q0,q1,select,wrong)
+        result = tuple(service_transfer(route,m) for m in axes)
+        rev = tuple(service_transfer(route,m,backwards=True) for m in axes)
+        need(result==rev,"two directions with no reset")
+        key = (alpha,truth,wrong)
+        need(values.setdefault(key,result)==result,"all underlying settings of the same verdict")
+        for exchange in (False,True):
+            arr = ([route[1],route[0]]+route[2:]) if exchange else route
+            need(np.array_equal(arr[1][arr[0]],route[1][route[0]]),
+                 "the two real controls commute on the entire alphabet")
+            data = tuple(service_transfer(arr,m,where=(0,1)) for m in axes)
+            need(exchanged.setdefault((key,exchange),data)==data,
+                 "all direct costs of the same internal order")
+        if wrong:
+            need(result==(0,0,0,0),"all old version errors remain excluded")
+    letters = 4**6
+    n = len(route)
+    total = letters**n
+    rank = (letters+64)**2*letters**(n-2)
+    def entire(row):
+        # Mixed formats do not close, homogeneous invalid words have
+        # exactly one fixed history for each invalid packet.
+        survivors = np.array([s0+(letters-64) for s0 in row],dtype=object)
+        active = np.array([total]+[rank]*3,dtype=object)
+        return total**2//2+total**2-active+(2*n-2)*(active-survivors)
+    answer = []
+    for alpha in (0,1):
+        low, high = (values[alpha,v,0] for v in (0,1))
+        delta = entire(high)-entire(low)
+        need(all(x % delta[0] == 0 for x in delta),"exact spectral multiplicity")
+        answer.append([int(x//delta[0]) for x in delta])
+        print("Occupied service, ruler",15*alpha,"two passes",low,high,
+              "whole-clock delta",delta.tolist(),flush=True)
+    answer = np.array(answer).T
+    need(answer.tolist()==[[1,1],[8,8],[8,4],[8,0]],
+         "the early rule is the same for both rulers")
+    for v in (0,1):
+        need(exchanged[(0,v,0),False]==exchanged[(0,v,0),True],"unchanged first ruler")
+    need([exchanged[(1,v,0),q][-1] for v in (0,1) for q in (False,True)] ==
+         [512,256,0,256],"changing the order alone changes the current")
+    print("Service transfer, true gains",answer.tolist(),flush=True)
+    return answer
+

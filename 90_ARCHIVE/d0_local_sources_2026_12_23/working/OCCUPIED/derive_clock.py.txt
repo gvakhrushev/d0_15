@@ -1,0 +1,33 @@
+import sympy as s
+x,y,a=s.symbols("x y a")
+p=a*a
+F=s.Poly(a**4+a**2-1,a)
+def shr(v):
+    num,den=s.fraction(s.cancel(v))
+    inv=s.invert(den,F.as_expr(),a)
+    return s.rem(s.expand(num*inv),F.as_expr(),a)
+s0,s1=map(shr,(x/(2*p**5),y/(2*p**5)))
+m=s.Matrix([[1,s0,s1],[s0,1,s0*s1],[s1,s0*s1,1]])
+u=s.Matrix([1,0,0])
+v,w=s.Matrix([0,1,0]),s.Matrix([0,0,1])
+def vec(*vv):
+    return s.Matrix.vstack(*vv)
+def two(i,j):return vec(a*p*(i+j),p*i-p**2*j)
+def back(i,j):return vec(a*p*(i+j),-p**2*i+p*j)
+def mat(M):return s.kronecker_product(M,m)
+def bv(A,B):return shr((A.transpose()*K*B)[0])
+r=two(vec(a*v,p*v),vec(a*w,p*w))
+b=back(vec(a*v,-p*u),vec(a*w,-p*u))
+o=vec(u,0*u,0*u,0*u)
+g=-p**6-2*(x+y)
+X=s.Matrix([[0,1],[1,0]])
+Z=s.diag(1,-1)
+for i in (X,Z):
+    for j in (X,Z):
+        K=mat(s.kronecker_product(i,j))
+        L,L1,H,H1,B=bv(o,r),bv(o,b),bv(r,r),bv(b,b),bv(o,o)
+        M=-p**6*B-2*p**3*(L+L1)
+        J=p**6*B+4*p**6*(L-L1)+4*p**3*(p**2*H+p*H1)
+        P=shr(-2*(B+J)+4*g*M)
+        print([s.factor(t) for t in s.Poly(P,x,y).coeffs()])
+        print(P.subs(a,0.7861513777574233))

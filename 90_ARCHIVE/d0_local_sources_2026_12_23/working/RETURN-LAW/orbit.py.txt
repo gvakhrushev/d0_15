@@ -1,0 +1,146 @@
+def no_unreached_on_reuse():
+    """Reachability at one pre-existing pair, without feeding any occupied
+    label or inserting a projector. Ring reduction proves nonzero determinants.
+    """
+    prime = 89
+    root = 3
+    pr = root**2 % prime
+    need((pr*pr+pr-1) % prime == 0 and (34**2+1) % prime == 0, "split prime")
+    G = np.array([[root, -pr], [pr, root]], dtype=np.int64)
+    v = G[:, :1]
+    def det(M):
+        K = M.copy() % prime
+        size = len(K)
+        value = 1
+        for j in range(size):
+            good = np.flatnonzero(K[j:, j])
+            if not len(good):
+                return 0
+            i = j+good[0]
+            if i != j:
+                K[[j,i]] = K[[i,j]]
+                value *= -1
+            coeff = int(K[j,j])
+            value = (value*coeff) % prime
+            K[j] = (K[j]*pow(coeff,-1,prime)) % prime
+            K[j+1:] = (K[j+1:]-K[j+1:,j:j+1]*K[j]) % prime
+        return value
+    def block(case):
+        if case < 2:  # one work direction orthogonal to both o_e,u_e
+            return np.eye(2,dtype=np.int64), np.array([case])
+        # The basis is (J0 o,J0 u,J1 o,J1 u); phi is the actual Gram form.
+        m0, m1, van = 2*pr**3, pr**2+pr**4, -pr**6
+        phi = np.array([[m0,0,0,0], [0,m0,0,0], [0,0,m1,van], [0,0,van,m1]],
+                       dtype=np.int64) % prime
+        need(det(phi) != 0, "nonsingular old Gram frame")
+        I = np.eye(4, dtype=np.int64)
+        def flip(col):
+            return (I-2*col[:,None]*(col@phi)) % prime
+        D = (flip(I[0]+I[2]) @ flip(I[1]+I[3])) % prime
+        W = np.kron(G,I)
+        N = (np.eye(8,dtype=np.int64)+W[4:].T@(D-I)@W[4:]) % prime
+        return N, np.array([1,1,0,0])
+    final = {}
+    def matrix(mode, spin, case):
+        N, frame = block(case)
+        d = len(frame)
+        raw = np.kron(N,np.kron(G.T,G.T)) % prime
+        U = np.zeros_like(raw)
+        for i in range(8*d):
+            z, j = divmod(i,4*d)
+            j, pair = divmod(j,4)
+            x,y = divmod(pair,2)
+            odd = x ^ y
+            b = 1-z
+            index = (z ^ y)*4*d+4*j+2*(b ^ odd)+b
+            power = y+2*odd*int(frame[j] == int(mode == 3))
+            U[index] = (pow(spin,power,prime)*raw[i]) % prime
+        need(det(U) != 0, "full program after reduction")
+        fresh = np.kron(np.eye(2*d,dtype=np.int64),np.kron(v,v)) % prime
+        blocks = [fresh]
+        for _ in range(3):
+            blocks.append(U @ blocks[-1] % prime)
+        if case == 2 and abs(spin) == 34:
+            # z=0, o=J0 o+J1 o.  Keep 00 at the third return.
+            final[mode, spin] = (blocks[3][::4,0]+blocks[3][::4,2]) % prime
+        return det(np.hstack(blocks))
+    for mode in (1,3):
+        witness = [[matrix(mode,spin,case) for case in (0,1,2)] for spin in (1,-1,34,-34)]
+        need(np.min(witness)>0,"four uses of fresh work span the whole paid carrier")
+        print("three unmeasured turns, all occupied directions, mod",prime, "order",mode,witness,flush=True)
+
+    m0, m1, van = 2*pr**3, pr**2+pr**4, -pr**6
+    gram = np.kron(np.eye(2,dtype=np.int64),np.array([
+        [m0,0,0,0],[0,m0,0,0],[0,0,m1,van],[0,0,van,m1]],dtype=np.int64) % prime)
+    residue = [int(final[mode,-34] @ gram @ final[mode,34]) % prime for mode in (1,3)]
+    need(residue[0]!=residue[1],"exact separation before rounding")
+    print("00 at the third coherent return, exact residues",residue,flush=True)
+
+    # The first discriminating readout on the standard fresh old input.
+    _, _, N, _, _, _, _, J, _ = paper_record(0.,0.,detail=True)
+    seed = np.kron(np.eye(16)[0], np.kron([a,p],[a,p]))
+    outcomes = []
+    for mode in (1,3):
+        A,B = signed_register(mode, N, J)[0]
+        U = A+1j*B
+        w = seed
+        obs = []
+        for _ in range(3):
+            w = np.einsum("ij,j->i", U, w)
+            obs.append((abs(w.reshape(-1,4))**2).sum(axis=0))
+        outcomes.append(np.array(obs))
+    close(outcomes[0][:2], outcomes[1][:2], "first two coherent runs on an old name")
+    delta = outcomes[0][2,0]-outcomes[1][2,0]
+    need(-.0092<delta<-.0091, "later coherent future detects the order")
+    print("unmeasured turns, third read 00, spin",
+          [float(row[2,0]) for row in outcomes], "difference", delta, flush=True)
+
+
+def complete_instruments():
+    """All real signs for the full retained conditional outputs in (Zn8).
+    Included here even if not synthesizable by the declared alphabet.
+    """
+    coef = thermal_coefficients(96)[0]
+    length = 82
+    h0 = p*p+p**4
+    eps = 1.e-18
+    def dual(direction):
+        _, _, N, _, _, _, _, J, _ = paper_record(*direction, detail=True)
+        return signed_register(1, N, J, True)
+    derivatives = [dual(1j*eps*u) for u in np.eye(2)]
+    def sector(pair, flags, positive):
+        A,B = pair
+        scale = np.tile([1., flags[1], flags[0], 1.], len(A)//4)[:,None]
+        return rotor_heat(scale*A, scale*B, positive, coef, length)
+    signs = [(u,v) for u in (-1,1) for v in (-1,1)]
+    number = 0
+    least = 1.
+    for minus in signs:
+        d = p*p*minus[0]-p**4*minus[1]
+        need(abs(d)>=p**3-1.e-14, "gap for both real signs")
+        for plus in [None]+signs:
+            B = h0 if plus is None else 2*h0+p*p*plus[0]-p**4*plus[1]
+            expected = 64*p**6*np.array([B,B-d])
+            exact, actual = [], []
+            for blocks in derivatives:
+                heat, slope = sector(blocks[0],minus,False)
+                if plus is not None:
+                    zz, ss = sector(blocks[1],plus,True)
+                    heat, slope = heat+zz, slope+ss
+                exact.append(slope.imag/eps)
+                K = 8*length*coef[length]*math.cos(length*ALPHA)/(BETA*heat.real)
+                actual.append(np.log(heat).imag/(BETA*eps*K))
+            close(exact, expected, "all resolved instruments, whole first trace")
+            close(actual, expected, "all resolved instruments, single spectral price")
+            contrast = (actual[0]-actual[1])/(actual[0]+actual[1])
+            close(contrast, d/(2*B-d),"same unavoidable difference for every implementation")
+            least = min(least,abs(contrast))
+            number += 1
+    need(least>=p**3/(6*h0+p**3)-1.e-14,"one strictly positive lower bound")
+    print("every real completion at resolved outcomes", number,
+          "least relative contrast", least,flush=True)
+
+
+def orbit_test():
+    no_unreached_on_reuse()
+    complete_instruments()

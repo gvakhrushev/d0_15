@@ -1,0 +1,25 @@
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/- The calibrated medium and the recorded comparison belong to the same
+clock. The complete field transport and error bounds are analytical. -/
+
+namespace D0GRExecution
+
+open Matrix
+open scoped MatrixOrder
+
+#check Matrix.trace_mul_comm
+#check Matrix.trace_mul_cycle
+#check Matrix.trace_mul_cycle'
+#check Matrix.mul_pow
+#check Commute.mul_pow
+#check Matrix.trace_mul_comm
+#check Matrix.trace_smul
+#check Matrix.mul_neg
+end D0GRExecution

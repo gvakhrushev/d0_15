@@ -1,0 +1,256 @@
+def paid_report_span(progs,n):
+    """Reachability AND observability from the one old preparation,
+    using only actual next turns, optional readings of the reported
+    status and pair, and the final question about the old state.
+    """
+    from scipy.linalg import qr
+    width=len(progs[0])
+    h=np.eye(width//(4**n))[:,0:1]
+    for _ in range(2*n):
+        h=np.kron(h,np.array([a,p])[:,None])
+    idx=np.arange(width)
+    gates=[((idx&3)==i)[:,None]*(idx//(width//2)==z)[:,None]
+           for z in range(2) for i in range(4)]
+    def directions(back):
+        states=h
+        previous=np.zeros_like(h)[:,:0]
+        for length in range(width+1):
+            candidates=[]
+            for U in progs:
+                if back:
+                    # Adjoint traversal of a forward word with a final h.
+                    cols=np.hstack([g*states for g in gates])
+                    candidates.append(product(U.T,cols))
+                else:
+                    active=product(U,states)
+                    candidates.extend([g*active for g in gates])
+            previous=np.hstack([previous,states])
+            if previous.shape[1]==width:
+                return previous,length
+            B=np.hstack(candidates)
+            for _ in range(2):
+                B-=product(previous,previous.T,B)
+            Q,R,_=qr(B,mode="economic",pivoting=True)
+            scales=np.abs(np.diag(R))
+            need(np.all((scales<1.e-9)|(scales>5.e-8)),"test has a resolved spectral gap")
+            count=int(np.sum(scales>1.e-9))
+            if not count:
+                return previous,length
+            states=Q[:,:count]
+        raise ValueError("finite span must stabilize")
+    X,steps=directions(False)
+    L,exits=directions(True)
+    P=product(X,X.T)
+    close(product(L,L.T),P,"forward and backward reachable through the issued names",1.e-8)
+    cross=product(L.T,X)
+    close(product(cross.T,cross),np.eye(len(cross)),"reachable space also observed by the same questions",1.e-8)
+    for U in progs:
+        close(product(P,U),product(U,P),"reduction of all actual turns",1.e-8)
+        phone=product(L.T,U,X)
+        A=np.linalg.solve(cross,phone)
+        B=product(X.T,U,X)
+        close(A,B,"matrix on the minimal history space",2.e-8)
+    return X,P,steps,exits
+
+
+def probe_quotient_instance(q,branch,extra=False):
+    """Two addressed real rotors. The additional option uses the other
+    determinant component of O(2) while keeping the same old scalar.
+    """
+    from scipy.linalg import block_diag
+    if not extra:
+        return real_return_pair(q,branch,1)[0]
+    G=np.array([[a,-p],[p,a]])
+    rots=[]
+    for i,v in enumerate(q):
+        t=v/(2*p**3*a*p)
+        b=np.sqrt(1-t*t)
+        H=np.array([[t,-b],[b,t]])
+        if i+1==extra:
+            H=H*np.array([1.,-1.])
+        rots.append(H)
+    R=product(np.kron(G[::-1],np.eye(2)),block_diag(*rots),np.kron(G,np.eye(2)))
+    W=product(np.kron(G.T,np.eye(4)),block_diag(np.eye(4),R),np.kron(G,np.eye(4)))
+    C=product(W.T,np.diag([-1.]*4+[1.]*4),W)
+    o=np.eye(8)[:,:1]
+    u=C[:,:1]
+    D=product(np.eye(8)-2*product(o,o.T),np.eye(8)-2*product(u,u.T))
+    N=product(np.kron(G.T,np.eye(8)),block_diag(np.eye(8),D),np.kron(G,np.eye(8)))
+    usual=paper_record(*q,1,True,True)
+    if branch==0:
+        U=product(usual[3],np.kron(N,usual[4]))
+    else:
+        U=paired_receipt(N,usual[7],branch==2)
+    check=real_return_pair(q,branch,1)[0]
+    close(u[0],1-2*(anchor+sum(q)),"old calibration unchanged")
+    close(np.trace(U),np.trace(check),"same first trace at the same physical address")
+    return U
+
+
+def paid_report_quotient():
+    """Unobservable directions contribute a constant to Z. Removing
+    them does not make the two normalized field coefficients equal."""
+    eps=1.e-18
+    probes=np.array([[0.,0.],[p**6,0.],[2*p**6,0.],[0.,p**6],[0.,2*p**6]])
+    for branch in (0,1,2):
+        progs=[probe_quotient_instance(q,branch) for q in probes]
+        others=[probe_quotient_instance(probes[0],branch,i) for i in (1,2)]
+        first,_,_,_=paid_report_span(progs[:1],1)
+        need(first.shape[1]==(16 if branch==0 else 32),"minimal real dimension for one field")
+        X,P,before,after=paid_report_span(progs,1)
+        Z,Pall,steps,exits=paid_report_span(progs+others,1)
+        need(X.shape==(64,48) and Z.shape==(64,64),"same minimum for the three observable laws")
+        off=np.eye(64)-P
+        for U in progs[1:]:
+            close(product(off,U-progs[0]),0.,"the truly inaccessible action is a constant",2.e-8)
+        unit=64*p**8
+        whole=[]
+        part=[]
+        for direction in np.eye(2):
+            U=probe_quotient_instance(1j*eps*direction,branch)
+            dU=U.imag/eps
+            close(product(P,dU,P),dU,"no first variation left outside all possible old reports",1.e-8)
+            M=product(X.T,U,X)
+            full=U
+            visible=M
+            for j in range(1,7):
+                close(np.trace(full).imag/eps,np.trace(visible).imag/eps,
+                      "same actual relative harmonic derivatives",2.e-7)
+                if j==1:
+                    whole.append(np.trace(full).imag/eps)
+                    part.append(np.trace(visible).imag/eps)
+                full=product(full,U)
+                visible=product(visible,M)
+        coef=np.array(part)/np.mean(part)
+        tilt=[0.,.5-3*math.sqrt(5)/10,(14-4*math.sqrt(5))/29][branch]
+        close(coef,[1+tilt,1-tilt],"the mismatch is in the minimal measured system itself",2.e-8)
+        close(whole,part,"unchanged field coefficients before division by the actual Z",2.e-8)
+        if branch==0:
+            close(whole,[unit,unit],"original leading slope")
+        print("all reported changes on the accessible space",branch,
+              "one/five/seven ranks",first.shape[1],X.shape[1],Z.shape[1],
+              "word lengths",before,after,steps,exits,"slopes",coef.tolist(),flush=True)
+        measured_minimum(progs,branch,48)
+        measured_minimum(progs+others,branch,64)
+        if branch==0:
+            # Independent two-tape control for the invariant-span argument.
+            U=real_return_pair(probes[0],branch,2)[0]
+            long,_,_,_=paid_report_span([U],2)
+            need(long.shape==(256,64),"all 4^2 tapes are attainable in the old work plane")
+
+
+def measured_minimum(progs,branch,r):
+    """Choose actual diagnostic histories, then use only their squared
+    readings for the rank witness and the visible first harmonic.
+    Two turns on each side suffice on this finite test."""
+    from scipy.linalg import qr
+    from itertools import product as words
+    width=len(progs[0])
+    h=np.kron(np.eye(width//4)[:,0],np.kron([a,p],[a,p]))[:,None]
+    indices=np.arange(width)
+    masks=[((indices&3)==i)[:,None]*(indices//(width//2)==s)[:,None]
+           for s in range(2) for i in range(4)]
+    specs=list(words(range(len(progs)),range(8)))
+    def basis(back):
+        paths=[()]
+        states=[h]
+        for i,d0 in specs:
+            q=progs[i]
+            def apply0(v):
+                return product(q.T,v*masks[d0]) if back else product(q,v)*masks[d0]
+            w=apply0(h)
+            paths.append(((i,d0),))
+            states.append(w)
+            for j,e in specs:
+                val=product(progs[j].T,w*masks[e]) if back else product(progs[j],w)*masks[e]
+                paths.append(((i,d0),(j,e)))
+                states.append(val)
+        raw=np.hstack(states)
+        norms=np.linalg.norm(raw,axis=0)
+        Q,R,ix=qr(raw/np.maximum(norms[None,:],1.e-6),mode="economic",pivoting=True)
+        s=np.abs(np.diag(R))
+        need(s[r-1]>1.e-6 and (r==width or s[r]<1.e-8),"chosen real histories span their actual dimension")
+        chosen=[paths[j] for j in ix[:r]]
+        def take(path,choices):
+            x=h
+            if 2 in choices[len(path):]:
+                return np.zeros_like(x)
+            for (i,mask),opt in zip(path,choices):
+                gate=[1.,masks[mask],~masks[mask]][opt]
+                x=product(progs[i].T,x*gate) if back else product(progs[i],x)*gate
+            return x
+        columns=np.hstack([take(path,choices) for choices in words(range(3),repeat=2) for path in chosen])
+        return [[i for i,k in path] for path in chosen],columns
+    left,L=basis(True)
+    right,X=basis(False)
+    # The direct controls below transmit only three squared masses for
+    # each old split, even when a programme is called more than once.
+    from functools import lru_cache
+    @lru_cache(None)
+    def unmarked(word):
+        if len(word)==0:
+            return h
+        return product(progs[word[-1]],unmarked(word[:-1]))
+    @lru_cache(None)
+    def joint(word):
+        if len(word)<2:
+            return 1.
+        x=product(h.T,unmarked(word))[0,0]
+        y=product(h.T,unmarked(word[:-1]))[0,0]*product(h.T,unmarked(word[-1:]))[0,0]
+        old=x*x+y*y-(x-y)**2
+        need(abs(old)>1.e-14,"nonzero sign control for this finite list of actual mixed histories")
+        return np.sign(old)*joint(word[:-1])
+    def measured(mid):
+        ticks=() if mid is None else (mid,)
+        rates=product(L.T,X if mid is None else product(progs[mid],X))**2
+        sign=np.array([[joint(tuple(y)+ticks+tuple(reversed(x))) for y in right] for x in left])
+        return sign*signed_probability_box(rates,r)
+    matrix=measured(None)
+    scaling=np.sqrt(np.maximum(np.sum(matrix**2,axis=1),1.e-200))
+    matrix=matrix/scaling[:,None]
+    scale2=np.sqrt(np.maximum(np.sum(matrix**2,axis=0),1.e-200))
+    matrix=matrix/scale2[None,:]
+    sv=np.linalg.svd(matrix,compute_uv=False)
+    need(sv[-1]>1.e-8,"an actually measured full rank minor")
+    result=[]
+    for j in range(len(progs)):
+        req=measured(j)/scaling[:,None]/scale2[None,:]
+        result.append(np.trace(np.linalg.solve(matrix,req)))
+        if r==width:
+            close(result[-1],np.trace(progs[j]),"complete signed trace from probabilities after five actual turns",2.e-7)
+    fresh=np.array(result)-result[0]
+    true=np.array([np.trace(A-progs[0]) for A in progs])
+    close(fresh,true,"every field increment recovered without any rank premise on changes",2.e-7)
+    print("history minimum from probabilities",branch,r,"normalized min singular",sv[-1],
+          "center trace",result[0],"increments",fresh.tolist(),"max error",max(abs(fresh-true)),flush=True)
+
+
+
+def signed_probability_box(rates,r):
+    """No division by a small unmarked history. Align the reconstructed
+    subarrays by the minimal maximum residual of whole = yes + no."""
+    b=rates.reshape(3,3,r,3,3,r).transpose(0,1,3,4,2,5)
+    # At level j each node contains 3^j real numbers up to one sign.
+    t=np.sqrt(b).reshape(81,1,r,r)
+    for level in range(4):
+        u=t.reshape(-1,3,3**level,r,r)
+        s,x,y=u[:,0],u[:,1],u[:,2]
+        opt=np.full_like(s[:,:1],np.inf)
+        v=np.zeros_like(x)
+        w=np.zeros_like(y)
+        for e,d in [(1,1),(1,-1),(-1,1),(-1,-1)]:
+            loss=np.max(np.abs(s-e*x-d*y),axis=1,keepdims=True)
+            new=loss<opt
+            v=np.where(new,e*x,v)
+            w=np.where(new,d*y,w)
+            opt=np.minimum(loss,opt)
+        need(np.max(opt)<3.e-12,"unpartitioned amplitude agrees with both signed children on the whole box")
+        t=np.concatenate([s,v,w],axis=1)
+    t=t.reshape(3,3,3,3,r,r)
+    close(t*t,b,"recovered real box reproduces every probability",1.e-13)
+    for j in range(4):
+        u=np.moveaxis(t,j,0)
+        close(u[0],u[1]+u[2],"all omissions and complements are consistent",3.e-12)
+    reference=t[0,0,0,0]
+    need(np.min(np.abs(reference))>1.e-10,"nonzero reference in the ordinary calibration word")
+    return t[1,1,1,1]*np.sign(reference)

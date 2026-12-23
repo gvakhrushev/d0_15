@@ -1,0 +1,165 @@
+def exchange_endpoints(v):
+    """Swap just the two four-vectors supplied to the last column.
+    The links, both orientations, field labels and clock stay put.
+    """
+    return np.concatenate((v[..., :66], v[..., 70:74], v[..., 66:70]), axis=-1)
+
+
+def endpoint_mean(v):
+    return .5*(v+exchange_endpoints(v))
+
+
+def exchange_price(q,r,dq,dr,coef,length=40,direct=False):
+    """One log partition function on the full regular Q8 carrier.
+    Each directional variation moves BOTH controlled blocks, including
+    the noncommuting off-plane terms. q and r are contribution pairs.
+    """
+    def data(i,j):
+        A = reflected_columns(*i)[0]
+        B = reflected_columns(*j)[0]
+        parts=return_sectors(A,B,direct)
+        return np.sum([rotor_heat(x,y,bool(i),coef,length) for i,(x,y) in enumerate(parts)],axis=0)
+    Z,t1 = data(q,r)
+    if not direct:
+        Zswap,ts = data(r,q)
+        close([Zswap/Z,ts],[1.,t1],"switch all branches on the full paid pair")
+    K=8*length*coef[length]*math.cos(length*ALPHA)/(BETA*Z)
+    expected = 4*32*anchor*np.array([p**6+2*sum(q),p**6+2*sum(r)])
+    if direct:
+        expected[:]=[2*expected[0],0.]
+    slopes=[]
+    eps=1.e-21
+    for tangent in np.eye(4):
+        heat,first=data(q+1j*eps*tangent[:2],r+1j*eps*tangent[2:])
+        slopes.append(np.log(heat).imag/(eps*BETA))
+        close(first.imag/eps,expected[int(tangent[2:].sum())],"two equally weighted measures on each address")
+    dots=np.asarray(slopes).reshape(2,2)
+    close(dots/K,expected[:,None],"whole partition, both older names, no sector-conditional logarithm")
+    mean=dots.sum()/2
+    need(abs(mean/K) > 1., "nonzero actual common gain including central multiplicity")
+    return (np.einsum("i,ij->j",dots[0],dq)+np.einsum("i,ij->j",dots[1],dr))/mean,mean,dots/mean
+
+
+def exchanged_field_test(state,gradient,info,weights,base_coef):
+    from types import FunctionType
+    coef=thermal_coefficients(96)[0]
+    equal=FunctionType(scene.field.__code__,dict(scene.field.__globals__,slope=np.array([1.,1.])/3))
+    def opposite(t):
+        y = flat_false_data(t)
+        y[:,64] = -y[:,65]
+        return y
+    def curved(t):
+        t = np.atleast_1d(t)
+        y = equal(t)
+        # Non-harmonic relative scalar on a solution for the mean.
+        rel=.27*t+.31*t*t
+        y[:,64:66]=a*np.tanh((np.log(t)[:,None]/3+rel[:,None]*np.array([1.,-1.]))/4)
+        return y
+    for name,profile,t0 in (("free",None,0.),("flat",opposite,0.),("curved",curved,1.21)):
+        if profile is None:
+            val,dval=state,gradient
+            def sample(q):
+                return state+product(q,gradient)
+        else:
+            u = np.eye(4)[0] if name=="flat" else scene.P[0]
+            val=profile(t0)[0]
+            dval=u[:,None]*(profile(t0+1j*scene.tiny).imag/scene.tiny)
+            def sample(q):
+                return profile(t0+np.einsum("ni,i->n",q,u))
+        eq=registration_euler(val,dval).sum(axis=0)
+        eq2=registration_euler(exchange_endpoints(val),exchange_endpoints(dval)).sum(axis=0)
+        target=(eq+exchange_endpoints(eq2))/2
+        projected=endpoint_mean(registration_euler(endpoint_mean(val),endpoint_mean(dval)).sum(axis=0))
+        close(target,projected,"affine scalar columns, independent continuum variation then pullback")
+        if profile is not None:
+            close(target,0.,"projected continuum equations with unrestricted relative scalar")
+            need(np.max(abs(eq[66:])) > .1,"the two unaveraged equations disagree")
+        else:
+            need(np.min(abs(target))>1.e-9,"74 independent rows tested before removing the four linear dependencies")
+        if name=="flat":
+            close(eq[[66,70]],[.75,-.75],"genuine loss of relative scalar wave")
+        errors=[]
+        widths=(128,256,512,1024) if name=="curved" else (128,256,512)
+        if name=="flat":
+            widths+=(8192,)
+        for width in widths:
+            h=1/width
+            z1,q,ref=source(h,sample,info,weights,base_coef,separate=True)
+            if profile is None:
+                z2,r,_=source(h,lambda xy:exchange_endpoints(sample(xy)),info,weights,base_coef,separate=True)
+            else:
+                close(val,exchange_endpoints(val),"full center, both old field end columns agree")
+                z2,r=z1,q
+            got,amp,ratio=exchange_price(q,r,z1,exchange_endpoints(z2),coef)
+            correct,gain2,ratio2=exchange_price(q,r,z1,exchange_endpoints(z2),coef,direct=True)
+            spareless,amp0,r0=nospare_price(q,r,z1,exchange_endpoints(z2),coef,False)
+            close(spareless,got,"loss of the same relative equation with no spare spin",4.e-10)
+            preserved,amp1,r1=nospare_price(q,r,z1,exchange_endpoints(z2),coef,True)
+            if profile is not None:
+                close(r1[:,0],[(1+p**2)/2,(1-p**2)/2],"nonzero relative source on the same old transfer")
+                close(r0,.5,"zero relative source on the same old transfer")
+                close(amp1/amp0,1.,"one common actual scale on the two-wire apparatus")
+                close(preserved,endpoint_mean(ref)+p*p*(ref-endpoint_mean(ref)),
+                      "two-wire normal law with an invertible internal scale",5.e-10)
+                need(np.max(abs(preserved[66:]))>.05,"nonzero rejection in the true y units")
+                print("no spare register",name,width,"common full gain",amp1,
+                      "separate y responses",preserved[[66,70]].tolist(),"max after address loss",np.max(abs(spareless)),flush=True)
+            close(correct,ref,"ordering A retains all original equations to thermal accuracy",4.e-10)
+            close(ratio2,[[1.,1.],[0.,0.]],"order A coefficient before the bounded tail")
+            if profile is not None:
+                close(gain2/amp,1.,"one actual normalization at the common center")
+                close(ratio,.5,"equal full response of both address pairs at fixed point")
+                close(got,endpoint_mean(ref),"exact projection of all 74 rows at any h",4.e-10)
+            if name=="free" and width==128:
+                zmean,rmean,_=source(h,lambda xy:endpoint_mean(sample(xy)),info,weights,base_coef,separate=True)
+                close((q+r)/2,rmean,"actual simultaneous mean before taking any log",1.e-27)
+                close((z1+exchange_endpoints(z2))/2,endpoint_mean(zmean),"actual independent probes on the two labelings",3.e-10)
+            if name=="flat":
+                relative_endpoint_read(q,z1,h,weights,info)
+            ref74=target.copy()
+            ref74[16:64]/=h
+            jac=scene.derivative(scene.calibrated(h*val[16:64].reshape(8,6),True),True)
+            diff=abs(got-scene.pull(ref74,jac))
+            errors.append([diff[scene.rows].sum(),diff[16:64].sum()])
+            print("affine endpoint exchange",name,width,"common gain",amp,
+                  "directions 66/70",ref[[66,70]].tolist(),"74 errors nodes/angles",errors[-1],
+                  "full max",np.max(abs(got)),flush=True)
+        if name=="flat":
+            ratios = np.array(errors[:-1])/np.array(errors[1:])
+            gaps=np.array(widths[1:])/np.array(widths[:-1])
+            close(ratios/np.column_stack((gaps**2,gaps)),1.,"first-order angular and second-order node residuals",.05)
+            need(np.max(abs(got))<.0004 and min(abs(ref[[66,70]]))>.74,"the lost independent equation")
+        else:
+            ratio=np.array(errors[:-1])/np.array(errors[1:])
+            need(np.all(ratio>(3.4,1.75)) and np.all(ratio<(4.5,2.3)),
+                 "endpoint exchange, nodes and actual angle units")
+        if name=="curved":
+            need(np.max(abs(got[:16])) < .0003 and np.max(abs(ref[66:]))>.1,
+                 "curved metric solution rejected by the unmodified scalar equations")
+
+
+def relative_endpoint_read(q,split,h,weights,info):
+    """An old affinely calibrated variation, not a contrast supplied
+    by an external source. It changes the two time components oppositely.
+    """
+    count=4*sum(v for (n,_),v in weights.items() if n==2)
+    # 1089 starts per measure in this replay. The leading bit is A.
+    nstart=int(info[1][4])
+    rho=(a*p)**((2*nstart-1).bit_length())
+    dq=rho*scene.SLOPE*count*h*h*(split[:,66]-split[:,70])
+    need(dq.sum()>0.,"old nonzero relative terminal trial")
+    eps=1.e-19
+    A=reflected_columns(*(q+1j*eps*dq))[0]
+    B=reflected_columns(*(q-1j*eps*dq))[0]
+    C=(p**6+2*sum(q))**2
+    S=2*(1-p**12)*(1-C)-1
+    # Start with an untouched pair, no measurement until after reuse.
+    for orders,exp in (([A,B,B,A],1.),([A,B,A,B],p**3/S)):
+        prob,_=delayed_read(orders)
+        rows=prob.imag/eps
+        close(rows[0]/sum(dq),4*p**3*S*4*(2*(anchor+sum(q))-1),
+              "true magnitude, both ruler names, before dividing observations",1.e-11)
+        close(rows[3]/rows[0],exp,"two final probabilities identify the physical law")
+        print("old signed y[0] field trial",int(1/h),"dP100",rows[0],"dP111",rows[3],
+              "ratio",rows[3]/rows[0],flush=True)
+

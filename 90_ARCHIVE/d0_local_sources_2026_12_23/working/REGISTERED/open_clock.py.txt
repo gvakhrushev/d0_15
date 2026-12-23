@@ -1,0 +1,97 @@
+
+def tower_handoff(previous, current):
+    """Two canonical embeddings of a real paid issue, incoming and outgoing.
+    All columns, including old inactive ports, are tested.
+    """
+    import scipy.sparse as sp
+    def err(a):
+        return np.max(np.abs(a.data),initial=0.)
+    def unit(n):
+        return sp.eye(n,format="csr")
+    def step(clock):
+        return sp.hstack([clock["S"],clock["R"] @ clock["g"]],format="csr")
+    u,U = step(previous),step(current)
+    n,N = u.shape[0],U.shape[0]
+    p,P = previous["P"],current["P"]
+    q,Q = unit(n)-p,unit(N)-P
+    I = sp.eye(N,n,format="csr")
+    boundary = previous['g'].shape[0]
+    # At both ends the actual receipt swap is present. R' restricted
+    # to old rows is R g* J*, with g^2 = I and g' J = J.
+    new = (current["g"].shape[0]-1)//(boundary-1)
+    v = np.ones(1)
+    while len(v)<new:
+        v = np.kron(v,[math.sqrt((math.sqrt(5)-1)/2),
+                       (math.sqrt(5)-1)/2])
+    J = sp.block_diag((unit(1),sp.kron(unit(boundary-1),sp.csr_matrix(v[:,None]))),format="csr")
+    T = sp.vstack([sp.hstack([I[:-current['g'].shape[0],:-boundary],
+                  sp.csr_matrix((N-current['g'].shape[0],boundary))]),
+                  sp.hstack([sp.csr_matrix((current['g'].shape[0],n-boundary)),J])],format="csr")
+    close(err(T.T @ T-unit(n)),0.,"old inputs remain isometric")
+    close(err(U @ T-I @ u),0.,"old outgoing columns are paid")
+    close(err(P @ I-I @ p),0.,"literal old cuts")
+    close(err(P @ T-T @ p),0.,"incoming old cuts")
+    close(err(q @ T.T-q @ I.T),0.,"one delayed space")
+    close(err((T-I)[:,:-boundary]),0.,"only open incoming end is moved")
+    close(err(T[-current["g"].shape[0]:,-boundary:].T @
+              T[-current["g"].shape[0]:,-boundary:]-unit(boundary)),0.,"terminal input only")
+    c = q @ u @ p
+    C = Q @ U @ P
+    d,D = q @ u @ q,Q @ U @ Q
+    close(err(C @ T-I @ c),0.,"all outgoing archived amplitudes")
+    close(err(C.T @ I-T @ c.T),0.,"all incoming archived amplitudes")
+    close(err(C.T @ (C @ T)-T @ (c.T @ c)),0.,"projective old F with the proper input map")
+    close(err(C @ (C.T @ I)-I @ (c @ c.T)),0.,"literal projective row Gram")
+    close(err(D @ I-I @ d),0.,"shared physical delays")
+    close(err(D.T @ I-I @ d.T),0.,"shared physical delays, opposite direction")
+    # A literal old final column now goes to a full issue, so this is
+    # intentionally NOT the identity checked above.
+    wrong = err(C.T @ (C @ I)-I @ (c.T @ c))
+    need(wrong>.1,"incoming and outgoing embeddings cannot be identified")
+    # All delay coefficients including the direct term.
+    close(err(P @ (U @ (P @ T))-I @ (p @ u @ p)),0.,"direct joint continuation")
+    v,cursor = C @ T,c
+    answer = p @ u @ p
+    count = 0
+    while err(cursor)>1.e-14:
+        old = p @ (u @ cursor)
+        close(err(P @ (U @ v)-I @ old),0.,"actual return including arbitrary delays")
+        answer += old
+        count += 1
+        need(count <= previous['ticks'],"finite older delay")
+        cursor = d @ cursor
+        v = D @ v
+    close(err(v),0.,"no hidden delayed continuation")
+    close(err(answer.T@answer-p),0.,"unitarity of the earlier return on active inputs")
+    close(err(answer@answer.T-p),0.,"unitarity of the earlier return on active outputs")
+    print("Physical handoff on",n,N,"delays",count,"mistaken literal input",wrong,flush=True)
+
+
+def open_chronology(clock):
+    """The outgoing complement at an open end. No unphysical column
+    is used in the propagation. Open prices and relative prices differ.
+    """
+    import scipy.sparse as sp
+    p0 = (math.sqrt(5)-1)/2
+    s = clock["S"]
+    cut = clock["P"]
+    q = sp.eye(s.shape[0],format="csr")-cut
+    width = clock["g"].shape[0]
+    init = cut[:-width,:-width]
+    c = q @ s @ init
+    d = q @ s @ (sp.eye(s.shape[1],format="csr")-init)
+    raw = c@c.T
+    complete = q-d@d.T
+    new = q @ clock['R']
+    close(np.max(abs((complete-raw-new@new.T).data),initial=0.),0.,
+          "birth discrepancy equals unfilled incoming directions only")
+    vals = raw.diagonal()
+    need(np.allclose(raw.data,vals[raw.nonzero()[0]]) and
+         np.array_equal(*raw.nonzero()),"open active exits are diagonal in old addresses")
+    count = int(np.sum(abs(vals-1)<1.e-10))
+    first = int(np.sum(abs(vals-p0**2)<1.e-10))
+    need(count+first==np.count_nonzero(vals) and
+         count+first==clock['ones'],"real internal price before incoming details")
+    need(first==clock['middle']+1,"one open issue including all malformed labels")
+    return count,first
+

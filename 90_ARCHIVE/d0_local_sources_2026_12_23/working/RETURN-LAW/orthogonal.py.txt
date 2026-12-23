@@ -1,0 +1,327 @@
+def two_readers(A, B):
+    """Two actual status operations, with the same nonempty physical return.
+    The only difference is an interchange of two work blocks on the still
+    unvisited inputs of the SECOND comparison. No conjugation of the data.
+    """
+    from scipy.linalg import block_diag
+    d=len(A)
+    k=2*d
+    units=np.eye(4)
+    g=np.array([[a,-p],[p,a]])
+    x=np.eye(2)[::-1]
+    dec=np.kron(g.T,product(x,g.T))
+    port=np.kron(g,np.eye(d))
+    T=np.kron(np.eye(k),dec)
+    J=np.kron(np.eye(k),dec[1,:,None])
+    K=block_diag(np.kron(np.eye(d),np.kron(x,np.eye(2))),
+                 np.kron(np.eye(d),np.kron(np.eye(2),x)))
+    P0=np.diag([1.,0.,0.,1.])
+    P1=np.eye(4)-P0
+    def reading(first,second):
+        F=product(port.T,block_diag(first,second),port)
+        return np.kron(F,P1)+np.kron(np.kron(np.eye(2),A),P0)
+    front=reading(A,B)
+    opposite=reading(B,A)
+    y=product(front,T)
+    Z=product(K,y)
+    U=product(y.T,Z)
+    V=product(T.T,opposite.T,Z)
+    N=product(port.T,block_diag(np.eye(d),product(A,B)),port)
+    # An actual old record, on all incoming work and prior histories.
+    recorded=np.vstack([np.kron(N[:d],units[:,3:]),np.kron(N[d:],units[:,:1])])
+    actual=product(T.T,recorded)
+    for R in (front,opposite):
+        close(product(R.T,Z,J),recorded,"identical literal bb before the outgoing golden frame")
+    for E in (U,V):
+        close(product(E,J),actual,"same retained work and both records, on every fresh input")
+        close(product(E.T,E),np.eye(len(E)),"whole orthogonality, including the other three names")
+    close(product(J.T,actual),0.,"physical empty and recorded sheets are orthogonal")
+    close(product(U,U),np.eye(len(U)),"first implementation is an involution")
+    return U,V,J,actual,N
+
+
+def read_trial(q0,q1):
+    from scipy.linalg import block_diag
+    g=np.array([[a,-p],[p,a]])
+    x=np.eye(2)[::-1]
+    def transfer(q):
+        c=q/(2*p**3*a*p)
+        s=np.sqrt(1-c*c)
+        return np.array([[c,-s],[s,c]])
+    old=product(np.kron(product(x,g),np.eye(2)),block_diag(transfer(q0),transfer(q1)),np.kron(g,np.eye(2)))
+    frame=np.kron(g,np.eye(4))
+    W=product(frame.T,block_diag(np.eye(4),old),frame)
+    J=np.eye(8)-2*np.diag([1.]+[0.]*7)
+    C=product(W.T,block_diag(-np.eye(4),np.eye(4)),W)
+    result=two_readers(product(J,C,J),C)
+    close(result[-1],reflected_columns(q0,q1)[0],"one actual order comparison including the old reference")
+    return result
+
+
+def full_read_word():
+    """Literal certificate including switches, 2 reinitialization frames,
+    coherent return from the second cell and charges of all arrows.
+    Within a stage adjacent tuples denote simultaneous disjoint gates.
+    """
+    z,i,l,r,s=16,8,4,2,1
+    ids=np.arange(32)
+    eye=np.eye(32)
+    def X(t):
+        return (0,t)
+    def CX(m,t):
+        return (m,t)
+    def G(t):
+        return (-1,t)
+    def inverse(t):
+        return [X(t),G(t),X(t)]
+    def masked(pivot,inv,controlled=False):
+        out=[]
+        controls=(z,l,r) if controlled else (z,l)
+        masks=range(1<<len(controls))
+        for m in (masks if not inv else reversed(masks)):
+            factors=[CX(ctl,i) for b,ctl in enumerate(controls) if m&(1<<b)]
+            plus=(bin(m&pivot).count('1')%2==0) != inv
+            Y,Z=CX(s,i),CX(s,l)
+            if plus:
+                Y,Z=Z,Y
+            out+=factors+[Z]+inverse(i)+[Z,Y,G(i),Y]+factors[::-1]
+        return out
+    def pulse(pivot):
+        return ([G(z),CX(r,s)]+masked(pivot,False)+[X(i)]
+                +masked(pivot,True)+[CX(r,s)]+inverse(z))
+    def conditional_pulse(pivot):
+        # On r=0 the activation of the status z is always at z=1.
+        # On r=1 we can use either the same rule or the opposite.
+        return ([G(z),CX(r,s)]+masked(3,False,True)+masked(4+pivot,False,True)+[X(i)]
+                +masked(4+pivot,True,True)+masked(3,True,True)+[CX(r,s)]+inverse(z))
+    decode=inverse(r)+[X(s),G(s)]
+    encode=[G(r),X(s),G(s)]
+    write=[CX(z,s),CX(s,z),CX(s,r),CX(z,r),(CX(s,z),X(r))]
+    def matrix(op):
+        if type(op[0]) is tuple:
+            need({t for t in op[0] if t>0}.isdisjoint(set(op[1])),"independent simultaneous operations")
+            return product(*[matrix(gate) for gate in op])
+        m,t=op
+        if m==-1:
+            return a*eye+p*np.where((ids&t)[:,None],1.,-1.)*eye[ids^t]
+        if m:
+            return eye[ids^((ids&m)!=0)*t]
+        return eye[ids^t]
+    g=np.array([[a,-p],[p,a]])
+    f=np.kron(g[:,:1],g[:,:1])
+    blank=np.kron(np.eye(8),f)
+    parity=np.array([bin(j).count("1")%2 for j in range(64)])
+    def all_steps(other):
+        seq=decode+pulse(1)+write+pulse(0 if other else 1)+encode
+        state=eye
+        now=parity
+        old=[]
+        arrows=0
+        gross=0
+        for t,op in enumerate(seq):
+            A=matrix(op)
+            state=product(A,state)
+            current=product(state,blank)
+            old.append(current)
+            # The environment is itself a compulsory G at each phase.
+            full=np.kron(g,A)
+            row,col=np.nonzero(full)
+            k=np.rint(2*np.log(abs(full[row,col]))/math.log(p)).astype(int)
+            close(abs(full[row,col]),p**(.5*k),"squared amplitudes give the integer exponents")
+            nxt=np.zeros(64,dtype=int)
+            nxt[row]=(k+now[col])%2
+            twice=k+4+now[col]+nxt[row]
+            need(not np.any(twice%2),"odd half-cost detected on a physical edge")
+            gross+=int(twice.sum()//2)
+            arrows+=len(row)
+            now=nxt
+            if t+1==len(decode)+len(pulse(1))+2:
+                close(current[ids&z==0],0.,"during transmission z is a constant, the result is on s")
+        close(now,parity,"color closes on the actual odd clock")
+        return state,np.stack(old),len(seq),arrows,gross
+    U,old,L,count,cost=all_steps(False)
+    V,new,L1,num,total=all_steps(True)
+    close((L,count,cost),(L1,num,total),"same duration and full work")
+    close(old,new,"identical amplitudes on all prepared prefixes")
+    close((L,count,cost),(187,29056,102112),"literal three-wire schedule")
+    A=np.kron(np.eye(2)[::-1],np.eye(2))
+    R=np.eye(4)
+    R[::2,::2]=np.linalg.matrix_power(g,8)
+    B=product(R.T,A,R)
+    test,second,J,record,N=two_readers(A,B)
+    close(U,test,"full first schedule, all 32 columns")
+    close(V,second,"full second schedule, all 32 columns")
+    sign=np.eye(4)-2*np.diag([1.,0.,0.,0.])
+    W=np.kron(np.linalg.matrix_power(g,4),np.eye(2))
+    C=product(W.T,np.diag([-1.,-1.,1.,1.]),W)
+    q=math.cos(4*ALPHA)**2
+    c=(1-2*q)**2
+    close(product(A,B),product(sign,C,sign,C),"same comparison of two signs as in Sk8")
+    Q=product(V,V)
+    compare=product(J.T,Q,J)
+    close(np.sum(compare[4:,0]**2),16*p**3*c*(1-c),"one old status after two uses distinguishes the devices")
+    close(product(U,record),J,"true inverse on every retained name")
+    need(np.linalg.norm(compare-np.eye(8))>1,"opposite readout detected on the retained record")
+    sequential_read_word(matrix,decode,pulse,write,encode,U,V,q)
+    both=R.copy()
+    both[::2,::2]=np.linalg.matrix_power(g,16)
+    a0,a1,_,_,_=two_readers(A,product(both.T,A,both))
+    sequential_read_word(matrix,decode,conditional_pulse,write,encode,a0,a1,math.cos(8*ALPHA)**2,True)
+    # Verify costs far below double precision by scaled bounds on the
+    # nonconstant spectral coefficients. No subtraction of two heats.
+    j=2*L
+    v=math.cos(j*ALPHA)
+    need(v<-.55,"strict minimum on the parity-exchanging class")
+    gap=np.trace(Q)-len(U)
+    close(gap,-32*(1-c),"quadratic spectral change")
+    ntime=2*L*len(U)
+    logterm=j*math.log10(BETA/22)-math.lgamma(j+1)/math.log(10.)
+    logs=[logterm+math.log10(8*L*abs(v*gap)*b*t/(BETA*h*ntime))
+          for b,h,t in ((13*math.exp(-BETA),425,.99),(33,359,1.01))]
+    tail=math.log10(16.)+j*math.log10(BETA/(22*j))-math.log10(abs(v))
+    need(tail< -1000 and logs[0]<logs[1]<-1000,"relative error bound includes every higher harmonic")
+    print("orthogonal empty name, literal",L,"arrows",count,"gross",cost,"modes",425*ntime,
+          "q",q,"t2 difference",gap,"cos",v,"log10 price gap enclosed by",logs,
+          "after reuse",np.sum(compare[4:,0]**2),flush=True)
+
+
+def physical_orthogonal():
+    """One terminal readout on a growing record and all hidden actions.
+    Arithmetic at modest lengths uses the whole trace. At the literal
+    length, compare in units of the first nonzero Fourier coefficient.
+    """
+    g=np.array([[a,-p],[p,a]])
+    x=np.eye(2)[::-1]
+    U,V,J,W,N=read_trial(0.,0.)
+    d=len(N)//2
+    k=len(U)
+    eye=np.eye(k)
+    c=p**12
+    restore=product(V,W)
+    close(np.sum(restore[k//2:,0]**2),16*p**3*c*(1-c),"real return on single retained status")
+    close(product(U,W),J,"on the other order every incoming name is returned")
+    close(product(U.T,U),eye,"involution is a full orthogonal word")
+    # All simultaneous variations of a single whole work block, including
+    # arbitrary mixing of clear and charged columns.
+    P=product(J,J.T)
+    hidden=eye-P
+    sq=eye
+    for power in range(1,12):
+        sq=product(sq,U)
+        close(sq-sq.T,0.,"all skew directions vanish for this entire harmonic")
+        close(np.trace(sq),k*(1-power%2),"whole harmonics of the stationary branch")
+    # A conjugation supported only on the initial record realizes the new
+    # experiment on every old input. It also acts on the unvisited columns.
+    # The same construction works without any symmetry of an extension.
+    u0,v0,_,other,newN=read_trial(.002,-.00037)
+    R=product(N.T,newN)
+    O=hidden+product(J,R.T,J.T)
+    close(product(O.T,O),eye,"supported change of old frame")
+    close(product(O,W),W,"all delivered records stay fixed")
+    for base,changed in ((U,u0),(V,v0)):
+        tilted=product(O,base,O.T)
+        close(product(tilted,J),other,"all fresh columns after moving the field")
+        close(product(tilted.T,changed,J),J,"discrepancy is a hidden variation")
+        close(np.trace(product(tilted,tilted)),np.trace(product(base,base)),"same second moment")
+    # General no-trace statement has a finite rank obstruction on each step.
+    for basis in (W, np.vstack([np.kron(N[:d],np.eye(4)[:,3:]),np.kron(N[d:],np.eye(4)[:,:1])])):
+        whole=[]
+        for b in range(4):
+            dec=np.kron(g.T,product(x,g.T)) if basis is W else np.eye(4)
+            shift=product(dec.T,np.eye(4)[np.arange(4)^b],dec)
+            whole.append(product(np.kron(np.eye(2*d),shift),basis))
+        R=np.hstack(whole)
+        close(product(R.T,R),eye,"the four ranges are orthogonal on every old name")
+        close(product(R,R.T),eye,"no missing basis direction")
+    close(product(U.T,product(W,W.T),U),P,"exact factor four between the two trace normalizations")
+    # Genuine finite prefixes. At every extension a new physical pair is
+    # appended at the end. Choose the whole earlier unitary as the first
+    # controlled operation. Its action on the two flag values is exact.
+    dec=np.kron(g.T,product(x,g.T))
+    odd=product(dec.T,np.diag([0.,1.,1.,0.]),dec)
+    f=dec[1,:,None]
+    for forward,previous in ((U,U),(V,V),(V,U),(U,V)):
+        size=len(N)
+        E=np.eye(len(U))
+        charge=np.kron(previous,odd)+np.kron(E,np.eye(4)-odd)
+        lifted=forward.reshape(size,4,size,4)
+        base=np.einsum("abcd,ij->aibcjd",lifted,np.eye(4)).reshape(4*k,4*k)
+        dual=product(charge.T,base,charge)
+        newcols=product(dual,np.kron(E,f))
+        expected=product(np.einsum("abc,ij->aibcj",W.reshape(size,4,size),np.eye(4)).reshape(4*k,k),
+                         previous)
+        close(newcols,expected,"retain earlier history and append exactly the same new output")
+        close(np.trace(product(dual,dual)),4*np.trace(product(forward,forward)),
+              "true new multiplicity, including the unoccupied half")
+        if forward is U:
+            close(product(dual,dual),np.eye(4*k),"involution on a longer paid prefix")
+    # Absolute price and first variation. Do not allow a roundoff error in
+    # the identically absent odd harmonics to stand in for a real response.
+    coef=thermal_coefficients(96)[0]
+    duration=19
+    def price(Z0):
+        return thermal_sum(product(Z0,Z0),coef,2*duration)/2
+    eps=1.e-18
+    def calc(q):
+        x,y=q
+        _,v,J,_,n=read_trial(x,y)
+        cost=price(v).real
+        K=8*duration*coef[2*duration]*math.cos(2*duration*ALPHA)/(BETA*cost)
+        direction=128*(2*(anchor+x+y)-1)
+        run=eye
+        for power in (1,2,3,4,5,6):
+            run=product(run,v)
+            moment=np.trace(run)
+            val=2*(1-2*(anchor+x+y))**2-1
+            expected=0. if power%2 else 8*(d-2+2*math.cos((power//2)*math.acos(val)))
+            close(moment,expected,"exact even powers give all the angle dependence")
+        for step in np.eye(2):
+            a1,b1,_,_,n1=read_trial(*(np.array(q)+1j*eps*step))
+            one=np.log(price(a1)).imag/(BETA*eps*K)
+            two=np.log(price(b1)).imag/(BETA*eps*K)
+            close([one,two],[0.,direction],"normalized absolute derivative, all harmonics included")
+            dn=n1.imag/eps
+            generator=product(J,dn.T,n,J.T)
+            close(generator+generator.T,0.,"physical field in an internal frame")
+            delta=b1.imag/eps
+            remainder=delta-(product(generator,v)-product(v,generator))
+            close(product(remainder,J),0.,"residual variation leaves all verified answers intact")
+            close(product(v.T,remainder)+product(remainder.T,v),0.,"tangent on the entire paid space")
+            close(2*np.trace(product(v,remainder)),direction,"internal work coincides with the lost field response")
+        return K*direction,cost
+    gain,cost=calc((0.,0.))
+    calc((.0013,-.00047))
+    print("second harmonic on the physical question","q",anchor,"representative length",duration,
+          "full gains 0 and",gain,"thermal Z",cost,"next status gap",16*p**3*c*(1-c),flush=True)
+    full_read_word()
+    return gain
+
+
+
+def orthogonal_field(q,split,reference,width,coef,show=False):
+    """Insert both actual signed sums in the same apparatus.
+    Both calculations are compared in the nonzero scale of the second
+    apparatus. The zero price derivative is never used as a divisor.
+    """
+    eps=1.e-18
+    def derivative(U):
+        Z=thermal_sum(product(U,U),coef,38)/2
+        return np.log(Z).imag/(BETA*eps)
+    def pair(step):
+        u,v,_,_,_=read_trial(*(q+1j*eps*step))
+        return derivative(u),derivative(v)
+    zero,two=np.asarray([pair(step) for step in np.eye(2)]).T
+    nonzero=np.mean(two)
+    need(nonzero>0.,"true normalization on the second apparatus at representative duration 19")
+    close(two/nonzero,[1.,1.],"one spectral coefficient for both actual questions")
+    close(zero/nonzero,[0.,0.],"a stationary readout with no field source")
+    out=np.einsum("a,ai->i",two/nonzero,split)
+    stationary=np.einsum("a,ai->i",zero/nonzero,split)
+    close(out,reference,"full second harmonic price recovers all 74 rows",8.e-10)
+    close(stationary,0.,"independent vanishing of all 74 rows, no division by zero",8.e-10)
+    if show:
+        need(abs(out[66])>.74,"a lost term has nonzero size in the true scale")
+        print("orthogonal blank, physical probes",width,"second raw weight",nonzero,
+              "first maximum in common units",np.max(abs(stationary)),
+              "second y[0] row",out[66],"errors",np.max(abs(out-reference)),flush=True)
+

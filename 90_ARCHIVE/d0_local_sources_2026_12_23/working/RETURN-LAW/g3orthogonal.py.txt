@@ -1,0 +1,297 @@
+def orthogonal_record_bases(k=8):
+    """One old status and two empty/distinguishable wires, active and
+    complementary. Only the last two starts have the same length.
+    """
+    g=np.array([[a,-p],[p,a]])
+    v,w=g[:,:1],g[:,1:]
+    base=np.eye(k)
+    H=np.diag([1.]*(k//2)+[0.]*(k//2))
+    f,beta,gamma,eta=[np.kron(base,np.kron(i,j)) for (i,j) in ((v,v),(w,v),(v,w),(w,w))]
+    Y=product(beta,H)+product(gamma,base-H)
+    other=product(gamma,H)+product(beta,base-H)
+    return f,beta,gamma,eta,Y,other,H
+
+
+def renewal_reading(u,minus,turn,lengths,protected=False,probe=True):
+    """Use the actual column lengths of the three incoming stages.
+    In particular no full-sized clock is substituted at the short stages.
+    """
+    k=len(turn)//4
+    f,b,g,e,y,r,h=orthogonal_record_bases(k)
+    E=np.eye(k)
+    n=product(y.T,turn,f)
+    no=product(y.T,turn.T,f)
+    tail=product(r.T,turn.T,e)
+    S=product(n,tail.T)
+    first=product(n,no.T)
+    if protected:
+        close(first,E,'same true return on every old reported name')
+    expected=(product(y,n,f.T)+product(r,n,e.T)+
+              product(f,no.T,y.T)+product(e,tail.T,r.T))
+    close(turn,expected,"all four work columns with both comparison words")
+    if not minus:
+        close(S,E,"the complete first schedule makes an exact reflection")
+    a0,a1,a2=lengths
+    if probe:
+        P=np.column_stack((f,b,g,e))
+        T=product(P.T,turn,P)
+        D=np.diag(np.repeat(u**np.asarray([a0,a1,a2,a2]),k))
+        from scipy.linalg import det
+        left=det(np.eye(4*k)-product(T,D))
+        right=1.
+        for length,j,pair in ((a0,h,first),(a2,E-h,S)):
+            shift=u**a1*j+u**a2*(E-j)
+            right*=det(E-u**length*product(shift,pair))
+        close(left,right,"whole delay determinant, both outputs and every paid work direction",1.e-9)
+        if protected:
+            from scipy.linalg import solve
+            u0=u**a0
+            view=product(n.T,u**a1*h+u**a2*(E-h),n)
+            old=solve(E-u0*view,E)
+            full=solve(np.eye(4*k)-product(T,D),np.eye(4*k))[:k,:k]
+            close(old,full,"entire coherent old return series for both completions")
+            close(product(turn,y),product(f,n.T),"occupied centered return is still exact")
+        # Direct derivative for a fresh-preserving change on one unused
+        # edge with different return times. + is not internally stationary
+        # if this change is allowed on the staggered clock.
+        if not minus:
+            front=r[:,k//2:k//2+1]
+            rear=product(e,n.T)[:,k//2:k//2+1]
+            K=product(rear,front.T)-product(front,rear.T)
+            close(product(K,f),0.,"hidden variation is internal")
+            close(product(K,y),0.,"also preserves the whole earlier return")
+            A=product(g,g.T)+product(e,e.T)
+            close(np.trace(product(A,turn,K)),-1.,"first hidden response on unequal durations")
+    return S
+
+
+def sequential_read_word(matrix,decode,pulse,write,encode,U,V,q,protected=False):
+    """Literal G1--6 with two separate births, old reversible name
+    relabeling and its real inverse. No identity at the seam.
+    """
+    from scipy.linalg import block_diag
+    f,beta,gamma,eta,y,other,H=orthogonal_record_bases()
+    g=np.array([[a,-p],[p,a]])
+    v,w=g[:,:1],g[:,1:]
+    e=np.eye(8)
+    active=np.eye(32)
+    O=matrix(((0,8),(0,4)))
+    O0=O[::4,::4]
+    frame=matrix((0,4))
+    if protected:
+        V=product(U,product(y,y.T))+product(V,active-product(y,y.T))
+    V=product(frame,V,frame)
+    U=product(frame,U,frame)
+    sign=e[:4,:4]-2*np.diag([1.,0.,0.,0.])
+    W=np.kron(np.linalg.matrix_power(g.T,8 if protected else 4),np.eye(2))
+    C=product(W.T,np.diag([-1.,-1.,1.,1.]),W)
+    expected=product(np.kron(g.T,e[:4,:4]),block_diag(e[:4,:4],product(sign,C,sign,C)),np.kron(g,e[:4,:4]))
+    close(product(y.T,O,U,O,f),expected,"actual reflected W on original address, opposite angle")
+    j1,j2=np.kron(e,v),np.kron(np.eye(16),v)
+    d1,d2=np.kron(e,w),np.kron(np.eye(16),w)
+    s1=matrix((decode[0],pulse(3)[0]))
+    middle=s1[::2,::2]
+    close(np.kron(middle,np.eye(2)),s1,"no operation on an unborn cell")
+    # On the last starting space use the same orthonormal convention as
+    # the other two paths. This changes no direction, start, price or time.
+    b2=product(s1,O,np.column_stack((gamma,eta)))
+    close(product(b2,b2.T),product(d2,d2.T),"every last detail and no first detail")
+    def run(minus):
+        seq=[O0,j1,middle,j2]+[matrix(op) for op in (
+            decode[1:]+pulse(3)[1:]+write[:-1]+list(write[-1])+
+            pulse(2 if minus else 3)+[((0,8),(0,4))]+encode)]
+        L=len(seq)
+        lengths=L,L-2,L-4
+        close(lengths,[735,733,731] if protected else [191,189,187],"actual three lengths")
+        # Resolving the real final G against the passive return v* and
+        # w w* avoids making the analytically zero overlaps into new edges.
+        last=[np.kron(np.kron(e,v.T),np.eye(2)[:1]),
+              np.kron(np.kron(e,product(w,w.T)),np.eye(2)[:1]),
+              np.kron(np.eye(16),product(w,np.eye(2)[1:]))]
+        for block,exact in zip((f.T,product(d1,d1.T,j2.T),product(d2,d2.T)), last):
+            close(product(block,seq[-1]),exact,"actual last step and canonical G3 with both complements")
+        seam=np.vstack(last)
+        close(product(seam.T,seam),active,"no discarded column")
+        # The old labels are flipped together before and after comparison.
+        root=[bin(b).count("1")%2 for b in range(16)]
+        colors=[np.array(root)]
+        arrows,gross,entries=0,0,0
+        state=e
+        prefixes=[]
+        for t,op in enumerate(seq):
+            entries+=op.shape[1]
+            for dst,gate in ([(t+1,op)] if t+1<L else zip([0,2,4],last)):
+                full=np.kron(g,gate)
+                row,col=np.nonzero(full)
+                power=np.rint(2*np.log(abs(full[row,col]))/math.log(p)).astype(int)
+                close(abs(full[row,col]),p**(.5*power),"literal positive exponents on every orientation")
+                now=colors[t][col]
+                target=now^(power%2)
+                nxt=np.full(len(full),-1)
+                nxt[row]=target
+                need(np.all(nxt[row]==target) and np.all(nxt>=0),"valid color at every incoming address")
+                if dst<len(colors):
+                    close(colors[dst][row],target,"all three old and new seams paid at %d to %d, expected %s got %s" % (t,dst,colors[dst][:16],nxt[:16]))
+                else:
+                    colors.append(nxt)
+                twice=4+now+nxt[row]+power
+                need(not np.any(twice%2),"integer work on the same two births")
+                gross+=int(twice.sum()//2)
+                arrows+=len(row)
+            state=product(op,state)
+            if t+1==2:
+                state=np.column_stack((state,product(d1,O0)))
+            if t+1==4:
+                state=np.column_stack((state,b2))
+            prefixes.append(state[:,:8].copy())
+        P=np.column_stack((f,beta,gamma,eta))
+        reference=product(O,V if minus else U,O)
+        close(state,product(reference,P),"same actual old comparison on all three lengths")
+        close(product(state.T,state),np.eye(32),"all stages included, square terminal matrix")
+        close(product(y.T,state[:,:8]),product(y.T,reference,f),"direct registration")
+        close(product(f.T,state[:,:8]),0.,"the root really is absent at the first return")
+        close(entries,8*sum((L,L-2,2*(L-4))),"dimension of actual history")
+        S=renewal_reading(.998+.003j,minus,reference,lengths,protected)
+        first=2*lengths[2]
+        H2=product(gamma,gamma.T)+product(eta,eta.T)
+        term=lengths[2]*np.trace(product(H2,reference,H2,reference))
+        close(term/first,np.trace(product(H,S)),"shortest real trace, all other lengths excluded")
+        c=(1-2*q)**2
+        close(term/first,4-4*(1-c) if minus else 4,"real absolute first moment")
+        return prefixes,(arrows,gross,entries),term,lengths
+    left,cost,t0,lengths=run(False)
+    right,price,t1,_=run(True)
+    for x,z in zip(left,right):
+        close(x,z,"same work on every literal prefix from the same installation")
+    close(price,cost,"two genuine births paid equally")
+    sequential_price_gap(lengths,cost[-1],t1-t0,q)
+    print("G3 orthogonal blank","all old returns protected",protected,"lengths",lengths,"arrows, gross, work",cost,
+          "modes",850*cost[-1],"first changed trace",2*lengths[-1],t1-t0,flush=True)
+
+
+
+def sequential_price_gap(lengths,weight,delta,q):
+    s=lengths[-1]
+    j=2*s
+    c=(1-2*q)**2
+    close(delta/j,-4*(1-c),"true delayed trace difference in dimension-free units")
+    theta=math.cos(j*ALPHA)
+    chi=BETA/22.
+    need(abs(theta)>.55 and abs(math.cos(s*ALPHA))>.46,"true two phase factors")
+    # At j+1 no return. Nuclear norm of the difference of the
+    # two scattering matrices is at most 8 (four real directions).
+    # Sum the full positive majorant starting at j+2.
+    r=chi/j
+    err=8*r*r*((j+2)/(1-r)+r/(1-r)**2)/abs(theta*delta)
+    need(err<2.e-7,"higher returns cannot cancel on the actual two calendars")
+    # The same test for the earlier internal variation (s rather than 2s).
+    r=chi/s
+    internal=2*r*r*((s+2)/(1-r)+r/(1-r)**2)/(s*abs(math.cos(s*ALPHA)))
+    need(internal<2.e-6,"a nonzero hidden equation on the genuine growing clock")
+    logterm=j*math.log10(chi)-math.lgamma(j+1)/math.log(10.)
+    logs=[logterm+math.log10(8*abs(theta*delta)*b*t/(BETA*h*2*weight))
+          for b,h,t in ((13*math.exp(-BETA),425,.99),(33,359,1.01))]
+    print("G3 price change",j,"sign",int(np.sign(theta*delta)),
+          "log10 absolute value enclosed by",logs,"relative bounds price and hidden",err,internal,flush=True)
+
+
+def protected_read(q0,q1):
+    """The prepared input and every occupied old return are protected.
+    Only the complement of the reached component moves.
+    """
+    first,alternate,J,issued,n=read_trial(q0,q1)
+    f,b,g,e,y,r,h=orthogonal_record_bases(len(n))
+    P=product(f,f.T)+product(y,y.T)
+    Q=np.eye(len(P))-P
+    last=product(first,P)+product(alternate,Q)
+    close(product(last,f),issued,"actual common physical issuance")
+    close(product(last,issued),f,"actual physical recovery from the same pair")
+    close(product(last,P),product(P,first),"the complete accessible component agrees")
+    close(product(last.T,last),np.eye(len(last)),"the whole system is orthogonal")
+    return first,last,n
+
+
+def delay_series(scatters,lengths,coef):
+    """Independent renewal sum for the whole price at moderate
+    representative durations. All terms through the precision of the
+    positive recurrence, in work units before division by the weight.
+    """
+    dim=len(scatters[0])
+    h=orthogonal_record_bases(dim)[-1]
+    L,r1,r2=lengths
+    E=np.eye(dim)
+    size=dim*(L+r1+2*r2)
+    v=(359+2*coef[0])*2*size
+    for length,j,S in ((L,h,scatters[0]),(r2,E-h,scatters[1])):
+        legs={r1+length:product(j,S),r2+length:product(E-j,S)}
+        word={0:E}
+        for k in range(1,(len(coef)-1)//min(legs)+1):
+            new={}
+            for old,A in word.items():
+                for delay,B in legs.items():
+                    t=old+delay
+                    if t<len(coef):
+                        new[t]=new.get(t,0.)+product(A,B)
+            for t,A in new.items():
+                v+=8*coef[t]*math.cos(t*ALPHA)*np.trace(A)*t/k
+            word=new
+    return v
+
+
+def protected_slope(q,coef,all_directions=False):
+    # At these moderate durations a direct power comparison of the
+    # entire clock is possible. Do not use a zero derivative to calibrate.
+    eps=1.e-18
+    lens=23,21,19
+    dim=16
+    f,b,g,e,y,r,h=orthogonal_record_bases(dim)
+    eye=np.eye(dim)
+    P=np.column_stack((f,b,g,e))
+    a0,a1,a2=lens
+    m=2*a2
+    def compute(point,testing):
+        first,other,n=protected_read(*point)
+        S=renewal_reading(.981+.021j,True,other,lens,True,probe=testing)
+        out=[]
+        # The first scatterer on the live component is exactly I for
+        # either rule. The original and the reversed spectral terms are
+        # both evaluated in the same units.
+        for Y,T in ((eye,first),(S,other)):
+            Z=delay_series((eye,Y),lens,coef)
+            out.append(Z)
+            if testing:
+                order=np.repeat([a0,a1,a2,a2],dim)
+                M=product(P.T,T,P)
+                # Eliminate each shift along the true clock independently.
+                C=np.zeros((len(coef),4*dim,4*dim),dtype=T.dtype)
+                C[0]=np.eye(4*dim)
+                check=(359+2*coef[0])*2*sum(order)
+                for j in range(1,len(coef)):
+                    for step in lens:
+                        if step>j:
+                            continue
+                        match=order==step
+                        C[j]+=product(M[:,match],C[j-step,match,:])
+                    moment=np.sum(order*np.diag(C[j]))
+                    check+=8*coef[j]*math.cos(j*ALPHA)*moment
+                    if j==m:
+                        short=dim/2-4*(1-(1-2*(anchor+sum(point)))**2) if Y is S else dim/2
+                        close(moment/j,short,"first full moment by actual path lengths")
+                close(Z/check,1.,"whole delayed heat by two unrelated recurrences")
+        return np.array(out)
+    if all_directions:
+        base=compute(q,True)
+        close(base[0]/base[1],1.,"unresolved unscaled price at this precision")
+    raw=np.asarray([np.log(compute(q+1j*eps*u,False)).imag/(BETA*eps)
+                    for u in np.eye(2)]).T
+    gain=np.mean(raw[1])
+    need(gain>0.,"nonzero common physical response of the hidden component")
+    close(raw/gain,[[0.,0.],[1.,1.]],"the entire response arises outside the old return")
+    if all_directions:
+        scaled=gain*BETA*base[1]/(8*m*coef[m]*math.cos(m*ALPHA))
+        leading=16*(2*(anchor+sum(q))-1)
+        need(abs(scaled/leading-1)<1.e-4,"all returns versus the first delayed term")
+        print("G3 protected field, representative",lens,"absolute Z",base[1],
+              "raw weights",raw.tolist(),"scaled",scaled,"first",leading,flush=True)
+    return raw,gain
+

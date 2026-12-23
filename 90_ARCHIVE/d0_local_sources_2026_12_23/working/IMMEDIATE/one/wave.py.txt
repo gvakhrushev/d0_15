@@ -1,0 +1,35 @@
+        # A single bit for a whole list. The measured coefficients now
+        # have a sixteenth, not a quarter, as the common unit. Test
+        # the actually unnormalised comparisons before dividing by gain.
+        for label, pair in entire.items():
+            total=sum(pair)
+            euu=Q(1,4)-pair[0]/(2*total*x) if total else None
+            sign_hits=angles=0
+            for j,(minus,plus) in enumerate(rows):
+                proj=lambda r:pair[0]*r[0]+pair[1]*r[1]
+                for side,raw in ((-1,minus),(1,plus)):
+                    amount=proj(raw)
+                    sign_hits+=not amount
+                    if total:
+                        need(cost(pair,raw)==side*((j==1)-(j==5))*euu,
+                             "whole-name signed metric equation")
+                    else:
+                        need(not amount,"the field disappears before division by zero")
+                d=proj(plus)-proj(minus)
+                need((16*d/quantum).denominator==1, "one global verdict, new integer step")
+                angles+=not d
+                if total:
+                    pitch=frame if j<16 else m
+                    copies=pitch//frame
+                    value=-d*Q(copies*frame*n*n,unit)/total
+                    need(value==((j==1)-(j==5))*euu,
+                         "one global verdict, actual angular derivative")
+                else:
+                    need(not d,"vanishing raw derivative in every orientation")
+            need((sign_hits,angles)==((148,74) if not euu else (144,72)),
+                 "both exact field records under the stricter rule")
+            print("Whole-list field",source,label,sign_hits,angles,
+                  "density" if total else "no division",str(euu) if total else "gain zero",flush=True)
+        need(sum(entire["neutral"])==sum(entire["direct"])==sum(entire["reverse"]),
+             "a single field unit in all three tests")
+

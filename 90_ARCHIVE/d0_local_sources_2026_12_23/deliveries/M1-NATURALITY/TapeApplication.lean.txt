@@ -1,0 +1,26 @@
+import D0.Foundation.M1ClassAdmissibility
+open D0.Foundation.M1ClassAdmissibility
+
+namespace TapeApplication
+
+/-- Input is a physical name. Output is the whole signed rule. -/
+def signs (W : Type) : CatalogueSystem where
+  Candidate := W → Bool
+  Catalogue := W → Bool
+  Output := W → Bool
+  eval f _ := f
+
+theorem active_memory {W : Type} (b : W → Bool)
+    (w v : W) (hw : b w = false) (hv : b v = true) :
+    M1ClassAdmissible (signs W) b ∧
+    M1ClassAdmissible (signs W) (fun _ => false) ∧
+    (¬ ∃ f : Unit → Bool, ∀ x, b x = f ()) ∧
+    (∀ (T : Type) (π : T → W), M1ClassAdmissible (signs T) (b ∘ π)) := by
+  refine ⟨fun _ _ => rfl, fun _ _ => rfl, ?_, fun _ _ _ _ => rfl⟩
+  rintro ⟨f,h⟩
+  have eq := (h w).trans (h v).symm
+  rw [hw,hv] at eq
+  contradiction
+
+end TapeApplication
+#print axioms TapeApplication.active_memory

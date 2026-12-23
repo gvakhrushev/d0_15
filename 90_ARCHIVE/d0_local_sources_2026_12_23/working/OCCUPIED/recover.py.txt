@@ -1,0 +1,298 @@
+def occupied_record_word(flip,bit):
+    """In this word t is the existing reserve e in D8, u is the
+    existing head t in I2. No new work bit. u and t move together.
+    """
+    sel="sr"[int(flip)^int(bit)]
+    b="rs"[int(bit)]
+    c="sr"[int(bit)]
+    return ("zt tz uz zu ut zu Xz z"+sel+" Iz zs Iz z"+b+" Iz t"+c+
+            " zr It Xz Iz ts z"+c+" It ut").split()
+
+
+def occupied_record_letter(gate):
+    x=np.arange(64,dtype=np.uint8)
+    if 'u' not in gate:
+        name=occupied_role_letter(gate)[(x&15)|((x&32)>>1)]
+        return (name&15)|((name&16)<<1)|(x&16)
+    a0,b0=[16>>"uztrs".index(char) for char in gate]
+    return np.where(x&b0,x^a0,x).astype(np.uint8)
+
+
+def occupied_record_subwords(word):
+    """Compare all deletions by composing the first half forward
+    with the last half backward. Even shifts fixing a fresh pair may
+    be independent on the two wires. Keep track of the older 00 too.
+    """
+    import itertools
+    y=np.arange(32,dtype=np.uint8)
+    j,e,u,r,s=[(y//k)%2 for k in (8,4,16,2,1)]
+    h=2*(s^j)+(r^j)
+    goals=[]
+    tags=[]
+    for i,l,aa,bb in itertools.product((0,1),(0,1),(0,20),(0,20)):
+        flags=(u*16+e*4)^((1-r)*aa)^((1-s)*bb)
+        goals.append(8*j+h+flags+32*(j^np.array([1,i,l,0],dtype=np.uint8)[h]))
+        tags.append((i,l,aa,bb))
+    def part(word,value,reverse=False):
+        for g in (word[::-1] if reverse else word):
+            perm=occupied_record_letter(g)
+            if reverse:
+                perm=np.argsort(perm).astype(np.uint8)
+            value=np.concatenate((value,perm[value]))
+        return value
+    k=len(word)//2
+    A=part(word[:k],y[None,:])
+    B=part(word[k:],np.array(goals,dtype=np.uint8),True).reshape((-1,len(goals),32))
+    key=np.dtype("V32")
+    left=A.view(key).reshape(-1)
+    order=np.argsort(left)
+    data=left[order]
+    right=B.view(key)[:,:,0]
+    lo=np.searchsorted(data,right)
+    hi=np.searchsorted(data,right,"right")
+    hits=[]
+    for r,u in zip(*np.where(lo!=hi)):
+        for idx in range(lo[r,u],hi[r,u]):
+            deleted=[i+1 for i in range(k) if not order[idx]>>i&1]
+            deleted.extend(i+1 for i in range(k,len(word)) if not r>>(len(word)-1-i)&1)
+            hits.append((tags[u],deleted))
+    return hits
+
+
+def occupied_record_test():
+    import itertools
+    before=None
+    past={}
+    labels=np.arange(64,dtype=np.uint8)
+    j,e,u,r,s=[(labels//k)&1 for k in (8,4,16,2,1)]
+    delta=r^s
+    answer=2*(s^j)+(r^j)
+    for flip,bit in itertools.product((False,True),repeat=2):
+        word=occupied_record_word(flip,bit)
+        hist=[]
+        x=labels
+        for k,g in enumerate(word,1):
+            x=occupied_record_letter(g)[x]
+            hist.append(x[delta==0])
+            if k==6:
+                close(x&28,e*8+j*4+(u^e)*16,"the two old wires share the task")
+            if k==19:
+                close(x&28,((e^r^((flip^bit)*delta))*8+4*(e^(flip*delta))+16*(u^e)),
+                      "old status cleared on all occupied wires")
+                close(x&28,x[labels^8]&28,"nothing outside the one role")
+                need(np.all((x&35)!=(x[labels^8]&35)),"the role itself has the distinction")
+        target=np.array([1,bit,bit,0],dtype=np.uint8)[answer]^j
+        need(np.array_equal(x,(labels&32)^(target*32+8*j+4*e+16*u+answer)^(20*flip*delta)),
+             "actual output, both work flags and addressable eight-state label")
+        close(((x>>5)^(labels>>5))^np.array([1,bit,bit,0],dtype=np.uint8)[x&3],j,
+              "both yes and no responses with one previous orientation")
+        need(set(map(int,(x[:32]&35)))=={0,1,2,3,32,33,34,35},
+             "sharp answers exhaust the one signed role")
+        close((x&20)^(20*flip*delta),4*e+16*u,"recoverability on every occupied input")
+        if before is None:
+            before=np.array(hist)
+        need(np.array_equal(hist,before),"all histories coincide until a disagreement")
+        if flip:
+            old=past[bit]
+            close(x^old[1],20*delta,"a paired change in the work return, none on the signed answer")
+            need([k for k in range(22) if word[k]!=old[0][k]]==[7],"only command eight changed")
+        else:
+            past[bit]=word,x.copy()
+        cases=occupied_record_subwords(word)
+        need([(state,deleted) for state,deleted in cases if state[2]==state[3]]
+             ==[((bit,bit,20*flip,20*flip),[])],"no deletions with work retained at both agreements")
+        need(len(cases)==2 and any(pair[1]==[7,8] for pair in cases),"if only 11 is retained a shorter return exists")
+        print("Occupied Omega8, 22 operations",flip,bit,"all legal subwords with only 11 fixed",cases,flush=True)
+
+
+def occupied_record_literal(main_word,sign,command,seed,identity):
+    """Full D7 cycle on the existing wires with their old coloring.
+    The role contains the only orientation. Include all eight names.
+    """
+    ids=np.arange(64)
+    def pack(x):
+        return (x&39)|((x&16)>>1)|((x&8)<<1)
+    base=np.concatenate((identity,seed),axis=1)
+    steps=[]
+    for op in [("X",2,0),("G",2,0),("X",1,0),("G",1,0)]+main_word:
+        base=command(base,op)
+        opmat=np.einsum("...i,i->...",np.asarray(command(identity,op),dtype=float),a**np.arange(4))
+        steps.append(np.kron(np.eye(2),opmat))
+    U0=np.zeros((64,80,4),dtype=object)
+    for k in (0,1):
+        U0[32*k:32*k+32,32*k:32*k+32]=base[:,:32]
+        U0[32*k:32*k+32,64+8*k:72+8*k]=base[:,32:]
+    records=None
+    for flip in (False,True):
+        for bit in (False,True):
+            ops=steps.copy()
+            W=U0
+            actual=[]
+            for gate in occupied_record_word(flip,bit):
+                dest=pack(occupied_record_letter(gate)[pack(ids)].astype(int))
+                src=np.argsort(dest)
+                W=W[src]
+                ops.append(np.eye(64)[src])
+                actual.append(W[:,64:])
+            if records is None:
+                records=np.asarray(actual)
+            need(np.array_equal(records,np.asarray(actual)),"identical prepared prefixes in the complete word")
+            first=W[ids,ids].sum(axis=0)
+            cost=occupied_count(ops,order_mask=32)
+            expected=[360,0,-576,0] if flip else ([664,0,-1072,0] if bit else [40,0,-48,0])
+            need(cost==(66,20992,74368,84864,2048),"both colors on the full D7 seam, no wire omitted")
+            need(np.array_equal(first,expected),"full old comparison trace on both literal D7 inputs")
+            print("Old role with full outcome",sign,flip,bit,"bill",cost,"moment",first.tolist(),flush=True)
+
+def occupied_record_matrix(N,flip,bit,partial=None):
+    """Apply V, including the same old rotated role before the issue."""
+    d=len(N)//2
+    C=np.array([[-p,a],[a,p]])
+    P=np.kron(N,np.kron(np.eye(2),np.kron(C,C)))
+    ids=np.arange(len(P))
+    j=ids//(8*d)
+    w=(ids//8)%d
+    t,e=[(w//k)%2 for k in (d//2,d//8)]
+    sigma=(ids//4)%2
+    r,s=(ids//2)%2,ids%2
+    change=r^s
+    h=2*(s^j)+(r^j)
+    if partial is None:
+        target=j^np.array([1,bit,bit,0])[h]
+        raw=32*sigma+16*t+8*j+4*e+2*r+s
+        for gate in occupied_record_word(flip,bit):
+            raw=occupied_record_letter(gate)[raw].astype(int)
+        wp=w^(((raw//16)%2^t)*(d//2))^(((raw//4)%2^e)*(d//8))
+        out=8*(d*((raw//8)%2)+wp)+4*(raw//32)+raw%4
+    else:
+        late,compact=partial
+        target=change&(j^bit^(0 if late else t))
+        raw=16*sigma+8*j+4*t+2*r+s
+        for gate in occupied_role_program(late,bit,compact):
+            raw=occupied_role_letter(gate)[raw].astype(int)
+        out=8*(d*((raw//8)%2)+w)+4*(raw//16)+raw%4
+    moved=w^((d//2+d//8)*flip*change)
+    close(out,8*(d*j+moved)+4*(sigma^target)+h,"full reassembly from the actual role commands")
+    return P[np.argsort(out)]
+
+
+def occupied_record_trace(q,flip,bit,extra=0,check=False):
+    N,gamma,m=occupied_order_field(q,extra=extra)
+    d=len(N)//2
+    Q=occupied_checked_matrix(N,False,relative=False)
+    ids=np.arange(len(Q))
+    j=ids//(4*d)
+    h=ids%4
+    mark=j^np.array([1,bit,bit,0])[h]
+    diff=(h//2)^(h%2)
+    shift=(d//2)^(d//8)
+    other=ids^(4*shift*flip*diff)
+    half=Q[ids[mark==0],other[mark==0]].sum()
+    X,Y=q
+    r=math.sqrt(5)
+    M=-22+10*r+p*(X+Y)
+    J=1404-628*r+(45-21*r)*X+(31-15*r)*Y+(1+r)*X*Y
+    T=-2*J+4*gamma*M
+    S=4*(gamma**2-1)
+    target=d+(p*p+p**4)*S+2*((-1)**bit)*(p**3*(T if flip else S)+(1-flip)*d*(p if not bit else p*p))
+    close(half,target,"every return contributes to the absolute moment")
+    if check:
+        W=occupied_record_matrix(N,flip,bit)
+        close(np.trace(W),2*half,"both orientations are paid in the eight-name action")
+        n0=np.arange(d)
+        o=np.eye(d)[0]
+        v=N[d:,0]/np.sqrt(4*p**3*(1-gamma**2))
+        if v[0]<0:
+            v=-v
+        w=(v-v[0]*o)/gamma
+        u=gamma*o+math.sqrt(1-gamma**2)*w
+        close([u[shift],u@u[n0^shift]],[M,J],"physical shift, full cross term")
+        R=np.eye(d)[n0^(shift*flip)]
+        change=N[:d,d:]
+        eta=4*p**3*(1-gamma**2)
+        cross=np.array([[0.,M],[M,(J-2*gamma*M)/math.sqrt(1-gamma**2)]])/math.sqrt(1-gamma**2)
+        v0=np.array([math.sqrt(1-gamma**2),gamma])
+        prob=eta*np.linalg.norm(cross@v0)**2 if flip else eta
+        close(np.linalg.norm(np.einsum("ij,jk,k->i",change,R,v))**2,prob,
+              "next readout after the transition with unequal verdicts")
+        need((prob<.2)==flip,"one future status distinguishes the conventions")
+        # Direct replay of the old preparation until a real split.
+        old=np.zeros(len(W))
+        old[:4]=np.kron([a,p],[a,p])
+        initial=np.einsum("ij,j->i",W,old)
+        ready=np.zeros_like(old)
+        ready[3]=initial[3]
+        need(ready[3]**2>.04,"one real preparation reaches the old 11 at this address")
+        old=ready/np.linalg.norm(ready)
+        next_out=np.einsum("ij,j->i",W,old)
+        keeper=(8*np.arange(d)+8*d+4*(1^bit)+1)
+        ready=np.zeros_like(old)
+        ready[keeper]=next_out[keeper]
+        close(np.linalg.norm(ready)**2,p**3*eta,"actual h=01 with recovered status one")
+        issued=np.einsum("ij,j->i",W,ready/np.linalg.norm(ready))
+        close(np.linalg.norm(issued[:8*d])**2,prob,"three actual readings including the paid return")
+        print("Old work and Omega8",flip,bit,"tr/2",half,"next flip",prob,flush=True)
+        # All rotations preserving the two old flags at their two
+        # offered golden readings and the original zero, with a fixed decoder.
+        # Also check the larger centralizer of just R and the old zero.
+        P=np.eye(d)-np.outer(o,o)-np.outer(R[:,0],R[:,0])
+        if not flip:
+            P+=np.outer(o,o)
+        Z=np.eye(d)-np.outer(R[:,0],R[:,0])
+        shifts=[(np.eye(d)+sign*R)/2 for sign in [1,-1]]
+        fields=[product(E,P) for E in shifts]
+        kept=n0&shift
+        F=W
+        for step in range(1,4):
+            loose=0.
+            raw=0.
+            for j0,ori,h0 in np.ndindex((2,2,2)):
+                ix=8*(j0*d+n0)+4*ori+1+h0
+                block=F[np.ix_(ix,ix)]
+                skew=block-block.T
+                for B in fields:
+                    close(product(B,skew,B),0.,"all old zero and order commuting vertical equations")
+                general=product(Z,skew,Z)
+                loose=max(loose,np.linalg.norm(general))
+                raw=max(raw,np.linalg.norm(general*(kept[:,None]==kept[None,:])))
+            if step==1:
+                need((loose>1.e-4)==flip and (raw>1.e-4)==flip,"releasing the order permits a real first variation")
+            if step<3:
+                F=product(F,W)
+    return half
+
+
+def occupied_record_slopes(q,check=False):
+    rows=[]
+    r=math.sqrt(5)
+    gamma=-p**6-2*sum(q)
+    M=-22+10*r+p*sum(q)
+    DJ=np.array([45-21*r,31-15*r])+(1+r)*np.asarray(q)[::-1]
+    for flip,bit in [(0,0),(0,1),(1,0),(1,1)]:
+        g=np.array([occupied_record_trace(q+1j*1.e-18*e,flip,bit).imag/1.e-18 for e in np.eye(2)])
+        T=-2*DJ-8*M+4*gamma*p if flip else -16*gamma
+        target=-16*(p**2+p**4)*gamma+(1-2*bit)*2*p**3*T
+        close(g,target,"full field differentiation, neither outcome nor work selected")
+        need(np.min(abs(g))>.03 and abs(g.mean())>.03,"both calibrated weights survive")
+        rows.append(g/g.mean())
+        if check:
+            occupied_record_trace(q,flip,bit,check=True)
+            occupied_record_trace(q,flip,bit,extra=2)
+            print("Two jointly verified answers, actual gradient/2",g.tolist(),"weights",rows[-1].tolist(),flush=True)
+    close(rows[:2],1.,"both retained returns preserve the two equal weights")
+    return np.array([rows[0],rows[2],rows[3]])
+
+
+def occupied_record_field_test():
+    q=np.zeros(2)
+    r=math.sqrt(5)
+    known=[[1.,1.],[3-r,r-1],[(7-5*r)/19,(31+5*r)/19]]
+    close(occupied_record_slopes(q,True),known,"real matter signature changes with the same orientation convention")
+    occupied_record_slopes(np.array([.00011,-.00017]),True)
+    for late,bit in np.ndindex((2,2)):
+        for point in (q,np.array([.00011,-.00017])):
+            N,_,_=occupied_order_field(point)
+            U=occupied_record_matrix(N,0,bit,(late,True))
+            close(U,occupied_record_matrix(N,0,bit,(late,False)),"same full action in both direct eight-name circuits")
+            close(np.trace(U)/2,occupied_order_trace(point,late,bit),"first moment on the eight names without an extra group")
+    print("Both full-status and restricted role circuits tested on field data",flush=True)

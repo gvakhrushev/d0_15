@@ -1,0 +1,436 @@
+def occupied_clock_contacts(flip):
+    """First character is the target. d is the very next empty environmental
+    site to be used after this operation. Both l and e belong to the field word.
+    """
+    return ("dz rl ld rl se ed se "+("lz ez" if flip else "ld ed")+" dz").split()
+
+
+def occupied_clock_tangent(flip,word):
+    """Exact tangent calculation. The Pauli words X^a Z^b form a REAL
+    basis. The skew ones have a.b=1 mod 2. Transport every infinitesimal
+    two-site change to the common initial frame. No graph scan.
+    """
+    import itertools
+    bit={v:1 << i for i,v in enumerate("dzlers")}
+    groups={}
+    for i,pair in enumerate(word):
+        a1,a2=map(bit.get,pair)
+        for X,Z in itertools.product((a1,a2,a1+a2),repeat=2):
+            if bin(X&Z).count("1")!=1:
+                continue
+            u,v=X,Z
+            for g in word[:i][::-1]:
+                t,c=map(bit.get,g)
+                if u&c:
+                    u^=t
+                if v&t:
+                    v^=c
+            groups.setdefault((u,v),[]).append((i+1,X,Z))
+    dx=set(groups)
+    # Acting on d=0 drops just the d sign, never the d flip.
+    restricted={(u,v&~1) for u,v in dx}
+    hidden={(u,v) for u,v in restricted if (u,v) in dx and (u,v+1) in dx}
+    expect={(2,2),(2+16+32,2)}|({(4,4),(8,8)} if flip else set())
+    need(hidden==expect and len(dx)-len(restricted)==len(expect),"all unseen joint infinitesimal actions")
+    need(len(dx)==(44 if flip else 41),"all real two-contact derivatives")
+    if flip:
+        # Fourteen ordinary relabellings of internal single wires.
+        # Two further rotations pass across contacts 3 and 6.  Their
+        # generators in the two end gates must agree as actual strings.
+        duplicated=[v for v in groups.values() if len(v)>1]
+        need(len(duplicated)==16 and all(len(v)==2 for v in duplicated),
+             "no dependence of the sixteen work-frame parameters")
+        wire={}
+        ordinary=0
+        for k,g in enumerate(word,1):
+            for label in g:
+                if label in wire:
+                    H=bit[label]
+                    t,c=map(bit.get,word[wire[label]-1])
+                    left=(wire[label],H^(t if H&c else 0),H^(c if H&t else 0))
+                    need([left,(k,H,H)] in duplicated,"actual intermediate wire relabelling")
+                    ordinary+=1
+                wire[label]=k
+        need(ordinary==14,"all gate-to-gate wires, and no external ones")
+        for i,t,c in ((2,16,4),(5,32,8)):
+            need([(i,c,c+t),(i+2,c+t,t)] in duplicated,"crossing the one central gate")
+    return len(dx),len(restricted),len(hidden)
+
+
+def occupied_clock_truth():
+    labels=np.arange(64,dtype=np.uint8)
+    bit={v:1<<i for i,v in enumerate("dzlers")}
+    d,j,l,e,r,s=[(labels//b)&1 for b in bit.values()]
+    histories=None
+    for f in (False,True):
+        w=occupied_clock_contacts(f)
+        dims=occupied_clock_tangent(f,w)
+        x=labels
+        trace=[]
+        y=x[d==0][None,:]
+        for k,g in enumerate(w,1):
+            t,c=map(bit.get,g)
+            x=x^(((x//c)&1)*t)
+            y=np.concatenate((y,y^(((y//c)&1)*t)))
+            trace.append(x[d==0])
+            if 1<=k<10:
+                close((x&1)^((x//2)&1),d,"the old parity is still readable")
+        if histories is None:
+            histories=np.array(trace)
+        need(np.array_equal(histories,trace),"even intermediate prepared states coincide")
+        close(x,labels^(48*(j^d))^(12*f*d),"restored prospective register, all occupied inputs")
+        # Check deletion on the actual subspace alone, even though the
+        # non-emitted columns are present in the price.
+        hits=np.flatnonzero(np.all(y==x[d==0],axis=1))
+        need(hits.tolist()==[1023],"no proper subword retains the prepared task")
+        print("Golden record and occupied work",f,"joint ranks",dims,"necessary contacts",len(w),flush=True)
+
+
+def occupied_clock_coefficients(q,a=a,p=p):
+    """Rows of the work contraction for X,Z on l. Columns for X,Z on e.
+    Coefficients in order 1, x, y, x^2, xy, y^2. No fitted amplitudes.
+    Also evaluated below on rational intervals.
+    """
+    x,y=q
+    cells=[
+        [-48*(89*p-55), -32*(5*p-3), -8*(25*p-16), 8, -8*(2*p-1), -8*p],
+        [0,16*a*(3*p-2),8*a*(7*p-4),8*a*p,8*a*(2*p-1),8*a*p],
+        [-16*a*(212*p-131),-16*a*(8*p-5),-8*a*(18*p-11),8*a,-16*a*p,8*a],
+        [-48*(13*p-8),-16*(8*p-5),-16*(8*p-5),16,16*(1-p),16]]
+    return [(c+u*x+v*y+r*x*x+s*x*y+t*y*y,u+2*r*x+s*y,v+s*x+2*t*y)
+            for c,u,v,r,s,t in cells]
+
+
+def occupied_clock_data(q):
+    H=np.array(occupied_clock_coefficients(q)).T.reshape(3,2,2)
+    left,sv,right=np.linalg.svd(H[0])
+    slopes=np.array([np.diag(product(left.T,d,right.T)) for d in H[1:]]).T
+    S1=-16*(-p**6-2*sum(q))
+    grad=np.array([np.ones(2)*S1,
+                   p*S1+p**2*H[1:,0,0],
+                   p*S1-slopes[1],p*S1-slopes[0]])
+    return H,left,sv,right,grad
+
+
+def occupied_clock_slopes(q):
+    g=occupied_clock_data(q)[-1]
+    return g/g.mean(axis=1)[:,None]
+
+
+def occupied_clock_algebra():
+    """Derive the contraction over the *actual* two controlled maps,
+    before normalising either derivative. Check the polynomial for
+    arbitrary overlaps and both signs by rational enclosure.
+    """
+    import sympy as sp
+    from fractions import Fraction as F
+    sx,sy,h=sp.symbols("s0 s1 a")
+    k=h*h
+    x,y=2*k**5*sx,2*k**5*sy
+    gram=sp.Matrix([[1,sx,sy],[sx,1,sx*sy],[sy,sx*sy,1]])
+    v,u,w=[sp.eye(3)[:,i] for i in range(3)]
+    def pair(*vs):
+        return sp.Matrix.vstack(*vs)
+    a0,a1=pair(h*u,k*u),pair(h*w,k*w)
+    b0,b1=pair(h*u,-k*v),pair(h*w,-k*v)
+    r=pair(h*k*(a0+a1),k*a0-k**2*a1)
+    b=pair(h*k*(b0+b1),-k**2*b0+k*b1)
+    o=pair(v,0*v,0*v,0*v)
+    X,Z=sp.Matrix([[0,1],[1,0]]),sp.diag(1,-1)
+    entries=occupied_clock_coefficients((x,y),h,k)
+    for i,L in enumerate((X,Z)):
+        for j,E in enumerate((X,Z)):
+            mat=sp.kronecker_product(L,E,gram)
+            def dot(s,t):
+                return (s.T*mat*t)[0]
+            B,H,H1=dot(o,o),dot(r,r),dot(b,b)
+            U,V=dot(o,r),dot(o,b)
+            M=-k**6*B-2*k**3*(U+V)
+            J=k**6*B+4*k**6*(U-V)+4*k**3*(k**2*H+k*H1)
+            T=-2*(B+J)+4*(-k**6-2*x-2*y)*M
+            C,gx,gy=entries[2*i+j]
+            for difference in (T-C,T.diff(sx)-2*k**5*gx,T.diff(sy)-2*k**5*gy):
+                need(sp.rem(sp.expand(difference),h**4+h**2-1,h)==0,
+                     "exact two-factor trace identity and both physical derivatives")
+
+    class Box:
+        def __init__(self,x,y=None):
+            if isinstance(x,Box):
+                self.lo,self.hi=x.lo,x.hi
+            else:
+                self.lo,self.hi=F(x),F(x if y is None else y)
+        def __add__(self,b):
+            b=Box(b)
+            return Box(self.lo+b.lo,self.hi+b.hi)
+        __radd__=__add__
+        def __neg__(self):
+            return Box(-self.hi,-self.lo)
+        def __sub__(self,b):
+            return self+(-Box(b))
+        def __rsub__(self,b):
+            return -self+b
+        def __mul__(self,b):
+            b=Box(b)
+            v=[i*j for i in (self.lo,self.hi) for j in (b.lo,b.hi)]
+            return Box(min(v),max(v))
+        __rmul__=__mul__
+        def __truediv__(self,b):
+            b=Box(b)
+            need(b.lo*b.hi>0,"division separated from zero")
+            return self*Box(1/b.hi,1/b.lo)
+        def root(self):
+            def lr(x):
+                z=x*10**90
+                return math.isqrt(z.numerator//z.denominator)
+            need(self.lo>0,"strictly positive radicand")
+            return Box(F(lr(self.lo),10**45),F(lr(self.hi)+1,10**45))
+        def tight(self,lo,hi):
+            need(F(lo)<self.lo<=self.hi<F(hi),"directed rational sign check")
+    P=(Box(5).root()-1)/2
+    A=P.root()
+    vec=occupied_clock_coefficients((0,0),A,P)
+    (e,_,_),(f,_,_),(g,_,_),(h,_,_)=vec
+    norm=e*e+f*f+g*g+h*h
+    det=e*h-f*g
+    det.tight(".39",".41")
+    disc=(norm*norm-4*det*det).root()
+    plus=((norm+disc)/2).root()
+    minus=det/plus
+    plus.tight("1.67931","1.67932")
+    minus.tight(".23745",".23746")
+    base=Box(16)
+    for _ in range(7):
+        base=base*P
+    flows=[]
+    for i in (1,2):
+        u,v,w,j=[entry[i] for entry in vec]
+        dn=2*(e*u+f*v+g*w+h*j)
+        dd=u*h+e*j-v*g-f*w
+        up=(dn+(norm*dn-4*det*dd)/disc)/(4*plus)
+        down=(dd-minus*up)/plus
+        flows.append([base+P*P*u,base-down,base-up])
+    for (X0,X1),(l,r) in zip(zip(*flows),[("-.65680","-.65679"),("-1.54522","-1.54521"),("1.04657","1.04658")]):
+        (2*X0/(X0+X1)).tight(l,r)
+    print("Golden clock H and two derivatives exact. Three disjoint normalised weight intervals, one at a local minimum.",flush=True)
+
+
+
+def occupied_clock_hidden():
+    """The hidden plane leaves all actual records fixed. Even a
+    spectator changes nothing in the cut obstruction.
+    """
+    G=np.array([[a,-p],[p,a]])
+    I=np.eye(2)
+    inp=np.array([bin(j).count("1")%2==0 for j in range(8)])
+    ids=np.eye(8)
+    act,off=ids[:,inp],ids[:,~inp]
+    prev=np.kron(G,np.eye(4))
+    curr=np.kron(I,np.kron(G,I))
+    P=product(act,act.T)
+    A=ids[:,0]
+    B=ids[:,4]
+    J=-product(off.T,curr.T,P,curr,act)/(a*p)
+    K=product(off.T,prev,P,prev.T,act)/(a*p)
+    close(product(J.T,J),np.eye(4),"next isometry")
+    close(product(K.T,K),np.eye(4),"previous isometry")
+    X=product(act,J.T,off.T,B[:,None])
+    Y=product(off,K,act.T,X)
+    old=np.column_stack((A,B))
+    close(product(old.T,np.hstack((X,Y))),0.,"rotation kills both incoming histories")
+    middle=product(prev,ids[:,0:1])
+    final0=product(P,curr,P,middle)
+    final1=product(P,curr,np.eye(8)-P,middle)
+    close(product(final0.T,final1),0.,"the P and Q pasts are readable on return")
+    close([np.linalg.norm(final0),np.linalg.norm(final1)],[p,p*p],"true amplitudes")
+    deriv=product(X,Y.T)+product(Y,X.T)
+    cut=np.eye(8)-product(curr.T,P,curr)-product(prev,P,prev.T)
+    close(np.sum(deriv*cut),-2*a*p,"calibrated cut derivative on a hidden direction")
+    def varied(t):
+        vec=math.cos(t)*X+math.sin(t)*Y
+        T=P+product(vec,vec.T)-product(X,X.T)
+        close(product(T,old),product(P,old),"no change even at finite rotation")
+        u=act+product(vec-X,X.T,act)
+        close(product(u,u.T),T,"actual perturbed basis")
+        val=0.
+        for V,A0,B0 in [(prev,act,T),(curr,u,P)]:
+            F=product(A0.T,V.T,np.eye(8)-B0,V,A0)
+            val-=sum(math.log1p(-z*w) for w in np.linalg.eigvalsh(F))
+        return val
+    h=2.e-5
+    close((varied(h)-varied(-h))/(2*h*z),-2*a*p/(1-z*p*p),"direct determinant in the moving plane",2.e-8)
+    print("Hidden cut derivative", -2*a*p*z/(1-z*p*p),"on an unchanged actual record",flush=True)
+
+
+def occupied_clock_fifo(n):
+    """Six time slots with genuine exchanges. No free cyclic reindexing."""
+    names=list(range(n))
+    count=0
+    for parity in (1,0):
+        for i in range(parity,n-1,2):
+            x,y=1<<names[i],1<<names[i+1]
+            x^=y
+            y^=x
+            x^=y
+            names[i],names[i+1]=x.bit_length()-1,y.bit_length()-1
+            count+=3
+    path=[]
+    j=0
+    while j not in path:
+        path.append(j)
+        j=names[j]
+    need(count==3*(n-1) and j==0 and len(path)==n,"true closed line, no dropped memory")
+    need(path==[0]+list(range(2,n,2))+list(reversed(range(1,n,2))),
+         "the two rays of the same growing line")
+    return names
+
+
+def occupied_clock_terms(N,change,A,B):
+    """All four chronological work blocks. d=1 has the additional
+    initial status change A, final change B and work change F.
+    """
+    G=np.array([[a,-p],[p,a]])
+    I=np.eye(2)
+    X=I[::-1]
+    C=G[:,::-1]
+    out=[]
+    for d0 in (0,1):
+        D=G*I[d0]
+        F=change if d0 else np.eye(len(change))
+        for i in (0,1):
+            H=np.diag(I[i])
+            T=product(B,H,A) if d0 else H
+            gate=product(np.kron(T,F),N)
+            wire=product(X,C) if d0^i else C
+            out.append((gate,D,wire))
+    return out
+
+
+def occupied_clock_trace(terms,n,k):
+    """Fold all three circulating registers through k returns.
+    This keeps every path of the full trace, including failed checks.
+    """
+    from itertools import product as cartesian
+    ans=0.
+    g=math.gcd(n,k)
+    for choice in cartesian(terms,repeat=k):
+        v=np.trace(product(*(op[0] for op in choice[::-1])))
+        for r in range(g):
+            cyc=[choice[(r+i*n)%k] for i in reversed(range(k//g))]
+            v*=np.trace(product(*(op[1] for op in cyc)))*np.trace(product(*(op[2] for op in cyc)))**2
+        ans+=v
+    return ans
+
+
+def occupied_clock_direct(terms,n,turns):
+    """Independent unfolded matrix with three actual n-site registers.
+    The first register uses G. Both reporting lines use GX.
+    """
+    names=occupied_clock_fifo(n)
+    V=sum(np.kron(g,np.kron(d,np.kron(w,w))) for g,d,w in terms)
+    live=len(terms[0][0])
+    close(product(V.T,V),np.eye(live*8),"orthogonality on full slots")
+    old=np.eye(live*8**n)
+    for k in range(1,turns+1):
+        arr=old.reshape(live*8,-1)
+        arr=product(V,arr).reshape([live]+[8]*n+[-1])
+        old=arr.transpose([0]+[i+1 for i in names]+[n+1]).reshape(len(old),-1)
+        close(np.trace(old),occupied_clock_trace(terms,n,k),
+              "unfolded trace with every old word, compared to length-k cycles",2.e-10)
+    return True
+
+
+
+def occupied_clock_rotation(t):
+    return np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]])
+
+
+def occupied_clock_stationary(q,extra=0):
+    """Stationary charts for the first trace. The analytic tail estimate
+    moves the centre by a controlled amount for the full price.
+    """
+    N,gamma,_=occupied_order_field(q,extra)
+    d=len(N)//2
+    D=(N[:d,:d]-np.eye(d))/(p*p)
+    H,U,sv,V,grad=occupied_clock_data(q)
+    X,Z=np.eye(2)[::-1],np.diag([1.,-1.])
+    def work(v,w):
+        return np.kron(np.eye(2),np.kron(v[0]*X+v[1]*Z,np.kron(w[0]*X+w[1]*Z,np.eye(d//8))))
+    for i in (0,1):
+        for j in (0,1):
+            close(np.sum(work(np.eye(2)[i],np.eye(2)[j])*D),H[0,i,j],
+                  "Pauli contraction on the actual returned vector")
+    S=4*(gamma*gamma-1)
+    def response(idx,angles,off=N):
+        if idx==0:
+            R=np.eye(d)
+            th=np.arctan2(a,p)+np.pi/2
+            v0,v1=-th,np.pi+th
+        else:
+            v0,v1=-np.arctan2(a,p),np.arctan2(a,p)
+            if idx==1:
+                R=work([1,0],[1,0])
+                v0,v1=0.,0.
+            else:
+                i=3-idx
+                R=work(-product(occupied_clock_rotation(angles[2]),U)[:,i],
+                       product(occupied_clock_rotation(angles[3]),V[i][:,None])[:,0])
+        A=occupied_clock_rotation(v0+angles[0])
+        B=occupied_clock_rotation(v1+angles[1])
+        T=occupied_clock_terms(off,R,A,B)
+        return occupied_clock_trace(T,17,1)/(a*(2*a)**2)
+    def check(idx,value,gradient):
+        zero=np.zeros(4)
+        close(response(idx,zero),value,"joint contact first trace")
+        if idx==1:
+            return
+        step=1.e-19
+        cols=np.eye(4)[:2 if idx==0 else 4]
+        def deriv(x):
+            return np.array([response(idx,x+1j*step*e).imag/step for e in cols])
+        close(deriv(zero),0.,"every independent hidden direction vanishes")
+        eps=1.e-5
+        J=np.column_stack([(deriv(e*eps)-deriv(-e*eps))/(2*eps) for e in cols])
+        close(J,J.T,"symmetric contact Hessian",3.e-8)
+        eig=np.linalg.eigvalsh(J)
+        need(np.min(abs(eig))>.10,"nonsingular joint stationary chart")
+        if idx in (0,3):
+            need(np.min(eig)>0.,"full hidden local minimum up to relabelling")
+        elif idx==2:
+            need(eig[0]<0<eig[-1],"indefinite stationary chart")
+        for e in np.eye(2):
+            perturbed=occupied_order_field(np.array(q)+1j*step*e,extra)[0]
+            out=response(idx,zero,perturbed).imag/step
+            close(out,np.sum(e*gradient),"actual field derivative at frozen stationary controls")
+    check(1,d+p*S+p**2*H[0,0,0],grad[1])
+    check(0,p*S,p*grad[0])
+    check(2,d+p*S-sv[1],grad[2])
+    check(3,d+p*S-sv[0],grad[3])
+
+
+def occupied_clock_test():
+    occupied_clock_truth()
+    occupied_clock_algebra()
+    occupied_clock_hidden()
+    for n in (3,4,7,24,75):
+        occupied_clock_fifo(n)
+        for m in (40,124):
+            # Slot b is the first operation of the first reporting shift.
+            L=m+26
+            b=m+14
+            for k in range(L):
+                busy={(k-j)%L for j in range(1,7)}
+                need(k not in busy,"no write to the wire being rotated")
+                if m+4<=k<b:
+                    need(b not in busy and b!=k,"forecast bit available in all ten contacts")
+    # Chronological memory identity checked against full powers. n=2
+    # is an algebraic check only. n=3 also has nonempty layers throughout.
+    Q=occupied_clock_rotation(.32)
+    A=occupied_clock_rotation(-.41)
+    B=occupied_clock_rotation(.11)
+    for n in (2,3):
+        occupied_clock_direct(occupied_clock_terms(Q,-np.eye(1),A,B),n,4)
+    for q in [(0.,0.),(.002,-.003)]:
+        occupied_clock_stationary(q)
+        occupied_clock_stationary(q,1)
+    print("All clock moments through four returns. Original two contacts, two moving work axes, full real Hessian and two field columns.",flush=True)
+

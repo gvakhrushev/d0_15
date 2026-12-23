@@ -1,0 +1,7 @@
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent / "2026-12-18"))
+from check_gr_execution import exact_access
+from contact_probe import flat_probe
+exact_access()
+flat_probe()

@@ -1,0 +1,55 @@
+"""At the pinned D0 root, build only the foundation imports used by Connection.lean.
+The unchanged Mathlib packages are reused. All D0 modules are built from source
+in a temporary directory, without changing any project cache or Git index.
+"""
+import hashlib
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+base = "bf7eaa88ff4b34a5cdc339c833c883bede462043"
+where = Path(__file__).resolve().parent
+root = Path.cwd()
+sys.path.insert(0,str(root/"tools"))
+import gr_team
+
+def pinned(f):
+    return subprocess.check_output(["git","cat-file","blob",base+":"+f])
+
+capsule = where.parent/"02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean"
+pin = pinned("03_FORMALIZATION/lean-toolchain").decode().strip()
+paths = gr_team.lean_paths(base)
+print(base,pin,flush=True)
+with tempfile.TemporaryDirectory(prefix="d0-lean-") as folder:
+    work = Path(folder)
+    compiled = set()
+    env = dict(os.environ,LEAN_PATH=str(work)+os.pathsep+paths,ELAN_TOOLCHAIN=pin)
+    def build(name):
+        if name in compiled:
+            return
+        path = Path(*name.split(".")).with_suffix(".lean")
+        if name=="D0GRExecution":
+            raw=capsule.read_bytes()
+        elif name=="Connection":
+            raw=(where/path).read_bytes()
+        else:
+            assert name.startswith("D0.")
+            raw=pinned("03_FORMALIZATION/"+path.as_posix())
+        for i in re.findall(rb"(?m)^import (D0(?:GRExecution|\.[A-Za-z0-9_.]+))\s*$",raw):
+            build(i.decode())
+        print(name,hashlib.sha256(raw).hexdigest(),flush=True)
+        (work/path.parent).mkdir(parents=True,exist_ok=True)
+        (work/path).write_bytes(raw)
+        strict = ["-DwarningAsError=true"] if name in {"D0GRExecution","Connection"} else []
+        subprocess.run(["lean","-j2","-M4096",*strict,"-o",
+                        str(path.with_suffix(".olean")),str(path)],
+                       env=env,cwd=work,check=True)
+        compiled.add(name)
+
+    build("Connection")
+    print(len(compiled),"compiled, including capsule and connection")
+    print("exit=0")
+

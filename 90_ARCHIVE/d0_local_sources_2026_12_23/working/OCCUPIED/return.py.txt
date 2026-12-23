@@ -1,0 +1,120 @@
+
+def occupied_status_test():
+    """One call, actual repeated status interrogation, two different
+    order questions. Check the saturation ranks before factoring."""
+    N=[]
+    u=[]
+    for q in [np.array([.028,-.017]),np.array([-.014,.016]),np.array([-.017,.028])]:
+        _,_,F,_,_,_,_,_,v=paper_record(*q,1,True,True)
+        N.append(F)
+        u.append(v)
+    d=len(u[0])
+    eye=np.eye(d)
+    o=eye[0]
+    def P(x):
+        return np.outer(x,x)
+    def w(x):
+        return (x-x[0]*o)/math.sqrt(1-x[0]**2)
+    def plane(x):
+        return P(o)+P(w(x))
+    def eta(x):
+        return 4*p**3*(1-x[0]**2)
+    def duplicate(t):
+        return np.kron(t,np.eye(4))
+    X=duplicate(N[0])
+    Y=duplicate(N[1])
+    R=product(X.T,Y)
+    H=np.diag([0.]*(4*d)+[1.]*(4*d))
+    F=product(X.T,H,X)
+    diff=F-product(Y.T,H,Y)
+    need(np.linalg.matrix_rank(R-np.eye(len(X)),tol=1.e-10)==8 and
+         np.linalg.matrix_rank(diff,tol=1.e-10)==16,"the two sharp status ranks are saturated")
+    M=np.column_stack([R-np.eye(len(X)),product(F,R-np.eye(len(X)))])
+    U,spec,_=np.linalg.svd(M,full_matrices=False)
+    basis=U[:,spec>1.e-10]
+    need(basis.shape[1]==16,"two saturated support images")
+    close(product(basis,basis.T,diff),diff,"defect lies exactly in the two occupied images",1.e-9)
+    a0,b0=u[:2]
+    angle=w(a0)@w(b0)
+    for step in [N[0][d:,:d],N[0][:d,d:]]:
+        close(product(step.T,step),eta(a0)*plane(a0),"two actual status changes")
+        close(product(step.T,plane(b0),step),angle**2*eta(a0)*plane(a0)+
+              4*p**3*(1-angle**2)*P(o-a0[0]*a0),"two changes, the last one on a different question")
+    # Align the full corrected output on the cyclic work plane but
+    # freely rotate an unused part. Both responses must be conjugate.
+    from scipy.linalg import null_space
+    rest=null_space(np.stack([o,*u]))
+    B=np.eye(4)
+    B[1:3,1:3]=np.array([[a,-p],[p,a]])
+    T=np.kron(np.eye(2),np.eye(4*d)+np.kron(product(rest,rest.T),B-np.eye(4)))
+    K=sharp_writer(np.eye(2*d),0)
+    first=product(T,K,X)
+    second=product(T,K,duplicate(N[2]))
+    z=a0-u[2]
+    O=eye-2*P(z)/(z@z)
+    change=np.kron(np.eye(2),duplicate(O))
+    close(product(change,first,change.T),second,"every moment, including the hidden complement")
+    close(occupied_effects(first)[2],occupied_effects(X)[2],"natural repeated status at fixed input")
+    close(occupied_effects(first)[3],occupied_effects(X)[3],"natural repeated status with actual old return")
+    # Exact repeated-archive control with a genuine occupied discrepancy.
+    for n in [1,2]:
+        target,_,N0,_,_,_,shift,_,_=paper_record(0.,0.,n,True,True)
+        U=shift(occupied_receipt(N0,1,32*9*ALPHA))
+        gap=occupied_return_defect(U,N0,n)
+        need(np.max(gap)>1.e-5,"altering only occupied evolution changes the coherent return")
+        close(occupied_return_defect(target,N0,n),0.,"old return on the undisturbed archive")
+    print("Occupied status, ranks 8/16; all old effects, one changed question and unitary conjugacy",flush=True)
+
+
+def occupied_return_defect(U,N,n):
+    """Two calls, a single status measurement between them. No reset,
+    no question on the intervening work or on the archive."""
+    d=len(N)//2
+    l=4**n
+    eye=np.eye(l)
+    K=product(U,np.kron(N.T,eye)).reshape(2,d,l,2,d,l)
+    # Select the same w on the two status blocks from the first column.
+    w=N[d+1:,0].copy()
+    w/=np.linalg.norm(w)
+    out=[]
+    for j in range(2):
+        for k in range(2):
+            col=U[:,j*d*l:j*d*l+l].reshape(2,d,l,l)[k]
+            a0=N[k*d,j*d]
+            b0=w@N[k*d+1:(k+1)*d,j*d]
+            A,B=a0**2,b0**2
+            m=A-B
+            need(m>.04 and B>0.,"coherent return has strict positive coefficients")
+            V=K[k,0,:,k,0,:]
+            W=np.einsum(
+                "itsr,s->itr",K[k,1:,:,k,1:,:],w)
+            y=np.einsum("i,itr->tr",w,W)
+            close(col[0],a0*V,"old direction before coherent return")
+            close(col[1:],b0*W,"complement before coherent return")
+            actual=product(U[j*d*l:j*d*l+l,k*d*l:(k+1)*d*l],col.reshape(d*l,l))
+            # Equality of quadratic forms tests real and complex tapes.
+            lhs=product(actual.T,actual)-m**2*eye
+            z=(W-np.einsum('i,tr->itr',w,V)).reshape(-1,l)
+            rhs=m*B*product(z.T,z)+B**2*product((V-y).T,V-y)
+            close(lhs,rhs,"joint mass minus the squared measured difference")
+            out.append(np.diag(lhs))
+    return np.array(out).reshape(2,2,l)
+
+
+def occupied_return_test():
+    q=np.zeros(2)
+    for powers in [(16,0),(0,-16),(0,0),(8,8)]:
+        U,N,_=occupied_contact_field(q,powers)
+        gap=occupied_return_defect(U,N,1)
+        if powers==(0,0):
+            close(gap,0.,"no dependence of the writer on the old direction")
+        else:
+            need(gap[0,1,3]>.0005,"coherent return on an actual 11 record")
+        print("Occupied coherent return",powers,"joint excess at j,k,x = 0,1,11",gap[0,1,3],flush=True)
+    for sigma in [1,-1]:
+        U,_,N,_,_=occupied_family(q,sigma,32*9*ALPHA)
+        gap=occupied_return_defect(U,N,1)
+        close(gap[:,:,[0,3]],0.,"two agreeing first receipts are blind without sharp names")
+        need(gap[0,1,1]>1.e-5,"the actually reached split receipt is decisive")
+        print("Occupied coherent return, mixed record",sigma,gap[0,1,1],flush=True)
+

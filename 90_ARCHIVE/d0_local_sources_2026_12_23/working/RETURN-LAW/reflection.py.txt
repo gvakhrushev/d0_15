@@ -1,0 +1,152 @@
+def reflected_columns(q0, q1):
+    """Apply the same affine word with complementary old signs only on
+    the second measure. Both full unitary columns, not two probabilities.
+    """
+    from scipy.linalg import block_diag
+    g = np.array([[a, -p], [p, a]])
+    X = np.eye(2)[::-1]
+    def R(x):
+        y = x/(2*p**3*a*p)
+        f = np.sqrt(1-y*y)
+        return np.array([[y, -f], [f, y]])
+    I2, I4, I8 = np.eye(2), np.eye(4), np.eye(8)
+    Z = np.diag([-1.,1.])
+    unit = I8[0]
+    Zold = I8-2*np.outer(unit,unit)
+    tag = np.kron(g,I4)
+    out = []
+    mat = R(q1)
+    for version in (mat,-product(Z,mat,Z)):
+        word = product(np.kron(X@g,I2),block_diag(R(q0),version),np.kron(g,I2))
+        W = product(tag.T,block_diag(I4,word),tag)
+        u = product(W.T,block_diag(-I4,I4),W)[:,0]
+        D = product(Zold,I8-2*np.outer(u,u))
+        port = np.kron(g,I8)
+        N = product(port.T,block_diag(I8,D),port)
+        out.append((u,N))
+    (plus,A), (minus,B) = out
+    # In the G_t frame the contrast axis has only two nonzero entries.
+    k = product(tag.T,np.kron(np.eye(2),np.kron(g.T,I2)),np.array([[-1/p],[0.],[0.],[0.],[0.],[0.],[-1/p**2],[0.]]))[:,0]
+    close(k[0],-2, "contrast axis pairing")
+    close(k@k, anchor/p**6, "contrast norm")
+    close(plus-minus,2*q1*k,"a fixed direction, no motion on the old address at zero")
+    close(k@(plus+minus),0.,"orthogonal odd direction")
+    close([plus[0],minus[0]],-p**6-2*np.array([q0+q1,q0-q1]),"signed contributions at one 0/10 outcome")
+    return A,B
+
+
+def reflected_turn(A, B, which, n=1):
+    """Only the word BEFORE (Sk10) can now see the already present pair
+    after B. It never consumes either stored record in its fresh range.
+    """
+    from scipy.linalg import block_diag
+    g = np.array([[a, -p], [p, a]])
+    K = len(A)
+    flip = np.eye(4)[::-1]
+    shift = np.eye(4**n).reshape(4,4**(n-1),-1).transpose(1,0,2).reshape(4**n,-1)
+    code = np.diag(np.array(which,dtype=float))
+    read = np.kron(g.T,g.T)
+    turn = np.kron(A,read)+np.kron(B-A,product(code,read))
+    turn = product(block_diag(np.kron(np.eye(K//2),flip),np.eye(2*K)),turn)
+    if n == 1:
+        return turn
+    return product(np.kron(np.eye(K),shift),np.kron(turn,np.eye(4**(n-1))))
+
+
+def reflected_gains(q, code, coef, n=1, length=40):
+    def values(x):
+        U = reflected_turn(*reflected_columns(*x),code,n)
+        return thermal_sum(U,coef,length),np.trace(U)
+    eps = 1.e-18
+    data = []
+    total,_ = values(q)
+    k = 8*length*coef[length]*math.cos(length*ALPHA)/(BETA*total)
+    for direction in np.eye(2):
+        Z,t1 = values(q+1j*eps*direction)
+        data.append((np.log(Z).imag/(BETA*eps),t1.imag/eps))
+    weight = np.array([anchor,p**3,p**3,anchor])
+    rho = np.dot(1-2*np.asarray(code),weight)/(4*p*p)
+    exact = 64*p**2*np.array([p**6+2*q[0]+2*rho*q[1],
+                               rho*(p**6+2*q[0])+2*q[1]])
+    slopes, first = np.array(data).T
+    close(first,exact,"four compressed traces after the true shift")
+    close(slopes/k,exact,"entire reflected price, no projection onto a single output")
+    return slopes,k
+
+
+def reflected_test():
+    coef = thermal_coefficients(96)[0]
+    ordinary = [0,0,0,0]
+    stored = [0,1,0,1]
+    discrepancy = [0,1,1,0]
+    J = np.array([[0.,-1.],[1.,0.]])
+    pair = np.kron(J,J)
+    g = np.array([[a, -p],[p, a]])
+    blank = np.kron(g[:,0],g[:,0])
+    offsets = np.array([.00041,-.0007])
+    A,B = reflected_columns(*offsets)
+    close(A, paper_record(*offsets,detail=True)[2],"exact same work before writing")
+    for code in (ordinary,stored,discrepancy):
+        U = reflected_turn(A,B,code)
+        close(product(U.T,U),np.eye(len(U)),"all true initial names with the same apparatus")
+        initial = np.kron(np.eye(16),blank[:,None])
+        close(product(U,initial),product(reflected_turn(A,B,ordinary),initial),"fresh states on all names")
+        two = reflected_turn(A,B,code,2)
+        start = np.kron(initial,blank[:,None])
+        other = reflected_turn(A,B,ordinary,2)
+        close(product(two,start),product(other,start),"same first reading")
+        close(product(two,two,start),product(other,other,start),"same second reading with both shifts")
+        if code == stored:
+            swap = np.kron(np.eye(16),np.kron(pair,pair))
+            close(product(swap.T,two,swap),reflected_turn(B,A,code,2),"exact paired clock symmetry")
+        K = reflected_gains(offsets,code,coef)[0]
+        M = reflected_gains(offsets,code,coef,n=2,length=46)[0]
+        close(K/K[0], M/M[0], "same leading ratio at two tape lengths")
+    center = np.array([0.,0.])
+    A,B=reflected_columns(*center)
+    close(A,B,"center-identical on all paid old states")
+    reference = reflected_turn(A,B,ordinary)
+    # Actual span after a first writing and a second resolved output.
+    row = product(reference,reference,initial)
+    for j in range(4):
+        K = row[j::4,:]
+        need(np.linalg.svd(K,compute_uv=False)[-1]>=p*p-1.e-13,"occupied histories, two readings")
+    for code, target in ((ordinary,1.),(stored,0.),(discrepancy,p*p)):
+        slopes,k=reflected_gains(center,code,coef)
+        close(slopes/slopes[0],np.array([1.,target]),"absolute responses at a common all-column center")
+        print("common center, code",code,"whole gains",slopes.tolist(),
+              "ratio",slopes[1]/slopes[0],"first reference factor",float(k),flush=True)
+
+
+def flat_false_data(times):
+    t = np.atleast_1d(times)
+    val = np.zeros((len(t),74),dtype=t.dtype)
+    val[:,:16]=np.eye(4).reshape(-1)
+    val[:,65]=a*np.tanh((t+t*t)/4)
+    return val
+
+
+def false_field_test(info, weights, coef):
+    def sample(q):
+        return flat_false_data(q[:,0])
+    initial = flat_false_data(0.)[0]
+    gradient = np.zeros((4,74))
+    gradient[0] = flat_false_data(1j*scene.tiny)[0].imag/scene.tiny
+    equations = registration_euler(initial,gradient)
+    close(equations[0],0.,"vacuum first measure")
+    need(abs(equations[1,70])>.5,"lost independent affine equation is genuinely active")
+    for width in (128,256,512):
+        split,off,original = source(1/width,sample,info,weights,coef,inspect=width==128,separate=True)
+        close(off,np.zeros(2),"all contributions vanish separately on the flat off-shell fixture",1.e-30)
+        need(abs(original[70])>.5,"the original full response rejects the false center")
+        small = thermal_coefficients(96)[0]
+        x,Z,t1=receipt_price(off,small)
+        ref,Zref,tref=receipt_price(off,small,uniform=True)
+        close([Z/Zref,t1/tref,x[0]/ref[0]],[1.,1.,1.],"same center value and first coefficient on all eight names")
+        close(ref/ref[0],[1.,1.],"uniform receipt retains the two responses")
+        close(ref/ref[0] @ split,original,"original covector for the uniform receipt",4.e-10)
+        close(x[1]/x[0],0.,"odd sector vanishes without division by its own gain")
+        wrong = split[0]+x[1]/x[0]*split[1]
+        need(np.max(abs(wrong))<1.e-8,"all 74 retained equations in the wrong full implementation")
+        print("flat false center",width,"original y15[0]",original[70],"analytic",equations[1,70],
+              "max of all 74 after true registration",np.max(abs(wrong)),flush=True)

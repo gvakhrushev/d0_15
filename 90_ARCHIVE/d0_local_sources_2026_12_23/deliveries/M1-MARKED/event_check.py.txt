@@ -1,0 +1,27 @@
+"""Independent checks of (Sk389) and open multiplicities.
+Run after unpacking with python3 -B -Werror event_check.py."""
+import math
+
+p = (math.sqrt(5)-1)/2
+z = 2**(-20)
+charges = []
+for j in range(17):
+    # Sum the two status choices and, if used, two work choices.
+    inputs = 64*2**j
+    steps = [medium+work for medium in (1,2)
+             for work in ((1,2) if j in (0,1,12) else (0,))]
+    charges.append((inputs*len(steps),sum((k+5)*inputs//2 for k in steps)))
+assert tuple(map(sum,zip(*charges)))==(17301760,57017728)
+print("open arrows and total",tuple(map(sum,zip(*charges))))
+for q in (4*p**5,4*p**4):
+    def fee(t):
+        c,s = math.cos(t),math.sin(t)
+        f_in = 1-p*(math.sqrt(1-q)*c+math.sqrt(q)*s)**2
+        f_out = 1-p*c*c
+        return -math.log1p(-z*f_in)-math.log1p(-z*f_out)
+    h = 1.e-5
+    check = (fee(h)-fee(-h))/(2*h)
+    expected = -2*z*p*math.sqrt(q*(1-q))/(1-z*(p**2+p*q))
+    assert abs(check/expected-1)<1.e-9
+    print("rotating one history: derivative %.12g"%expected)
+

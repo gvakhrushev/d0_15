@@ -1,0 +1,124 @@
+"""Check the integrity of the replay package, its reported intervals and
+explicit field solutions. This quick check does not run the matrix or Lean
+replays and does not infer admission of a physical comparison.
+"""
+from pathlib import Path
+from hashlib import sha256
+from fractions import Fraction as F
+import ast
+import re
+
+base = Path(__file__).resolve().parent
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read(name):
+    return (base / name).read_text(encoding="utf-8")
+
+
+def check_integrity():
+    paths = set()
+    for line in read("SHA256SUMS").splitlines():
+        h, name = line.split("  ", 1)
+        path = (base / name).resolve()
+        require(base in path.parents and path.is_file() and path not in paths, name)
+        require(sha256(path.read_bytes()).hexdigest() == h, name)
+        paths.add(path)
+    for key in ("PROOF_RU.md", "matrix.log", "D0GRExecution.lean", "Checked.lean",
+                "2026-12-18/check_gr_execution.py", "integration.log", "lean.log"):
+        require((base / key) in paths, key)
+    for line in read("INPUTS.txt").splitlines():
+        if not line.startswith(("after ", "dependency ")):
+            continue
+        _, digest, original = line.split()
+        source = Path(original)
+        target = source.name if source.suffix != ".py" else str(Path(source.parent.name) / source.name)
+        require(sha256((base / target).read_bytes()).hexdigest() == digest, target)
+    print("Files verified", len(paths))
+
+
+def check_evidence():
+    proof = read("PROOF_RU.md")
+    require(re.findall(r"\\tag\{Ск(\d+)\}", proof) == list(map(str, range(622, 667))),
+            "numbered equations")
+    require("GR_closed=false" in proof and "firewall STOP" in read("firewall.log")
+            and "exit=2" in read("firewall.log"), "scientific status")
+    mod = read("D0GRExecution.lean")
+    lines = read("lean-audit.txt").splitlines()[1:]
+    require(len(lines) == 332 and read("Checked.lean").startswith(mod), "Lean source and report")
+    names = {x.split()[0].split(".")[-1] for x in lines}
+    require(len(names) == 332 and len({x for x in names if x.startswith("coverage_")}) == 34,
+            "audited names")
+    require({"recheck_paid_support", "coverage_two_body", "coverage_fixed_fields",
+             "coverage_cut_difference", "coverage_law", "coverage_return",
+             "coverage_one_handoff"} <= names, "named results")
+    require(all({a.rstrip(",") for a in row.split()[1:]}
+                <= {"propext", "Classical.choice", "Quot.sound"} for row in lines),
+            "axiom set")
+    first, second = [[s for s in read(log).splitlines() if s.startswith(("coverage ", "recheck "))]
+                     for log in ("matrix.log", "integration.log")]
+    extra = [r for r in second if r.startswith("recheck real 74 rows,")]
+    require(first == [r for r in second if r not in extra] and len(first) == 48,
+            "standalone and integrated results")
+    require(len(extra) == 3, "integration on three refining grids")
+    for n, row in zip((128,256,512), extra):
+        step, err, f, g = row.split("unequal frame ")[1].replace("[","").replace("]","").split()
+        require(F(step)*n == 1 and 0 <= F(err) < F("3e-10") and min(F(f),F(g)) > F(".01"),
+                "independent equations before reduction")
+
+    def get(label):
+        out = [s[len(label):].strip() for s in first if s.startswith(label)]
+        require(len(out) == 1, label)
+        return out[0]
+
+    require(get("coverage exact 234, F101 root, local dimensions, joint, missing, diagonal")
+            == "22 [94, 94, 94] 2974 26817 11760", "exact rank witness")
+    require((22**2+22-1) % 101 == 0, "golden polynomial residue")
+    d = 31**3
+    l = 31**2+2*33*31-33
+    sizes = [8,10,12]
+    require(d-l == 26817 and sum(v*(30-v)**2 for v in sizes) == 11760, "Sk655 and Sk658")
+    require(F(d-l) / (d-l+l*F("2.15")**2) > F(".661"), "Sk665")
+    require(F(1,9)/F(".618") < F(".18"), "Sk666")
+    a,b,c,f = map(F,get("coverage fixed 234, 42 ticks, restored full ratios, extreme and two comparisons").split())
+    require(F("10.0171508") < a < b < F("10.0171527"), "Sk662 first")
+    require(F(".35064925") < c < f < F(".35064929"), "Sk662 second")
+    xy, ends = get("coverage both orientations, full angular enclosures").split(" ratio ")
+    lo,hi = map(F,ends.split())
+    require(F(".6086954359") < lo < hi < F(".6086954361"), "Sk645")
+    table = ast.literal_eval(xy)
+    require(len(table) == 3 and all(0 < u < v for u,v in table), "positive bounds")
+    a0,a1,high = map(F,get("coverage true length 120, eight coefficients, limit constants and ratio").split())
+    require(abs(a0/a1-F(14,23)) < F("1e-13") and abs(high-F(14,23)) < F(".000001"),
+            "asymptotic coefficient and the separate eight-term check")
+    print("Standalone and integrated logs agree. Rank, intervals, weights and status checked.")
+
+
+def check_fields():
+    d = 31**3
+    l = 2974
+
+    def residuals(x,y):
+        u,v = F(3*x,x+y), F(3*y,x+y)
+        require(u+v == 3, "coframe unit")
+        require(F(3,2)*(1+49)/225 == F(1,3), "target solution")
+        b = F(1,3)/(u+4*v)
+        require((u+4*v)*b == F(1,3), "other solution")
+        return F(1,3)-(u+49*v)/225, F(1,3)-F(15,2)*b
+
+    require(residuals(d,l) == (F(214536,819125), -F(26817,83374)), "Sk663")
+    require(residuals(14,23) == (-F(72,925),F(9,212)), "Sk650")
+    require(residuals(d,d-5760) == (F(4608,134555),-F(576,25183)), "Sk616")
+    require(F(8*(31-10),12*(31-8)) == F(14,23), "different weights at equal ranks")
+    require(F(8**3+10**3+12**3,30*(8**2+10**2+12**2)) == F(27,77), "Sk659")
+    print("Exact field residuals in both directions checked. GR_closed=false")
+
+
+if __name__ == "__main__":
+    check_integrity()
+    check_evidence()
+    check_fields()

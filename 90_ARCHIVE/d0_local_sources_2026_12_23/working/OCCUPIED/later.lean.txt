@@ -1,0 +1,108 @@
+/-- Repeated return on the same recorded input. The second tape
+state before compression and its compression may be different. -/
+theorem occupied_return_identity {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (A B : ℝ) (v y : E) (u w : F)
+    (hv : ‖v‖=1) (hu : ‖u‖=1) (hw : ‖w‖=1)
+    (coh : inner ℝ v y = inner ℝ u w) :
+    ‖A • v - B • y‖^2 - (A-B)^2 =
+      (A-B)*B*‖u-w‖^2 + B^2*‖v-y‖^2 := by
+  rw [norm_sub_sq_real, norm_sub_sq_real, norm_sub_sq_real,
+      real_inner_smul_left, real_inner_smul_right, norm_smul, norm_smul,
+      Real.norm_eq_abs, Real.norm_eq_abs, mul_pow, mul_pow, sq_abs, sq_abs,
+      hv, hu, hw, coh]
+  ring
+
+theorem occupied_return_zero {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (A B : ℝ) (v y : E) (u w : F)
+    (hv : ‖v‖=1) (hu : ‖u‖=1) (hw : ‖w‖=1)
+    (coh : inner ℝ v y = inner ℝ u w)
+    (hb : 0 < B) (h : B < A)
+    (test : ‖A • v - B • y‖^2 = (A-B)^2) :
+    u=w ∧ v=y := by
+  have l := occupied_return_identity A B v y u w hv hu hw coh
+  rw [test, sub_self] at l
+  have h' := sub_pos.mpr h
+  have first := mul_pos h' hb
+  have other := pow_pos hb 2
+  constructor
+  · by_contra contra
+    have e := mul_pos first (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr contra)) 2)
+    linarith [mul_nonneg other.le (sq_nonneg ‖v-y‖)]
+  · by_contra contra
+    have e := mul_pos other (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr contra)) 2)
+    linarith [mul_nonneg first.le (sq_nonneg ‖u-w‖)]
+
+/-- An individual ordinary probability suffices to recover the sign
+inside one common residue class with a non-even element. -/
+theorem occupied_even_sign (a : ℝ) (ha : a^2 = -ψ)
+    (x y : GoldCell) (diff : ∃ r : GoldCell, x-y=r+r+r+r)
+    (odd : ¬ ∃ k : GoldCell, x=k+k)
+    (same : (evalCell a x)^2 = (evalCell a y)^2) : x=y := by
+  have inj : Function.Injective (evalCell a) := by
+    intro v w e
+    apply sub_eq_zero.mp
+    apply cell_coordinates a ha
+    change evalCell a _ = 0
+    rw [map_sub, e, sub_self]
+  rcases sq_eq_sq_iff_eq_or_eq_neg.mp same with h|h
+  · exact inj h
+  · obtain ⟨r,hr⟩ := diff
+    have l := congrArg (evalCell a) hr
+    simp only [map_add,map_sub] at l
+    apply False.elim
+    apply odd
+    refine ⟨r,inj ?_⟩
+    simp only [map_add]
+    rw [← neg_eq_iff_eq_neg.mpr h] at l
+    linear_combination (1/2:ℝ)*l
+
+/-- A difference of the two estimated frequencies at fixed total
+mass is the complete defect of two binary outcomes. -/
+theorem occupied_binary_defect (u p q : ℝ) :
+    let r := u*p+(1-u)*q
+    (u*p-u*r)^2+((1-u)*q-(1-u)*r)^2+
+      (u*(1-p)-u*(1-r))^2+((1-u)*(1-q)-(1-u)*(1-r))^2 =
+        4*(u*(1-u))^2*(p-q)^2 := by
+  dsimp
+  ring
+
+/-- Only the interference of the forward and reversed work words
+on the already occupied bit differentiates the two populations. -/
+theorem occupied_tag_mass (p v : ℝ) (hp : p^2+p=1) :
+    8*p^8*(1-v)+4*p^5*(p^4+p^2+2*p^3*v) = 4*p^5 := by
+  linear_combination (4*p^7+4*p^6+4*p^5)*hp
+
+theorem occupied_tag_source (p k l base : ℝ) (pos : 0 < p) (lt : p < 1) :
+    base+8*p^5*(k-l)=base+8*p^6*(k-l) ↔ k=l := by
+  constructor
+  · intro h
+    have e : 8*p^5*(1-p)*(k-l) = 0 := by linear_combination h
+    have hp := sub_pos.mpr lt
+    exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_left (by positivity))
+  · intro h
+    rw [h,sub_self,mul_zero,mul_zero]
+
+/-- At a stable optimum the sole exceptional old diagonal entry
+contributes the same derivative for both field questions. -/
+theorem occupied_stable_gain (p c x a s : ℝ) (hp : p^2+p=1) :
+    -4*(x*a+2*s)*(1-c)-4*s*(1-2*p*(1-c)) =
+      -4*(x*a+2*s*p^2)*(1-c)-4*s := by
+  linear_combination (8*s*(1-c))*hp
+
+/-- Three comparable paid continuations, with the balanced one
+strictly interior. Multiplying by a negative common gain reverses both signs. -/
+theorem occupied_middle_charge (d x y l r : ℝ)
+    (hd : 16 ≤ d) (hx : d/4-0.45 ≤ x) (hy : d/4-0.45 ≤ y)
+    (u : y ≤ d/4) (hl : l < -2.56)
+    (hr : -0.726 < r) (hr' : r < -0.725) :
+    l*x+d/10 < r*(x+y) ∧ r*(x+y)+d/10 < r*y := by
+  have h : 0 < x := by linarith
+  have t : 0 < x+y := by linarith
+  constructor
+  · linarith [mul_lt_mul_of_pos_right hl h,mul_lt_mul_of_pos_right hr t]
+  · linarith [mul_lt_mul_of_pos_right hr' h]
+

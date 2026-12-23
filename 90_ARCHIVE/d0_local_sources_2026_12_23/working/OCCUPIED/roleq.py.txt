@@ -1,0 +1,87 @@
+import sys,collections,itertools
+variables=[8,4,2,1]
+ops=['zt','zr','zs','tz','tr','ts','Iz','It']
+idx={x:i for i,x in enumerate('ztrs')}
+M=[sum((bin(i&x).count("1")%2)<<i for i in range(16)) for x in range(16)]
+def call(y,op,inv=False):
+    z,t,r,f=y
+    Z=[z,t,r,r^3]
+    u=Z[idx[op[1]]]
+    if op[0]=='I':
+        f ^= M[r]&M[u]
+        if inv:f^=M[u]
+        r^=u
+    elif op[0]=='z':z^=u
+    else:t^=u
+    return z,t,r,f
+def name(t):return ' '.join(t)
+start=(8,4,2,0)
+goals={(a,b):(8,4,9,M[3]&M[8^(a*4)^(b*3)]) for a,b in itertools.product((0,1),repeat=2)}
+def paths(initial,k,rev=False):
+    queue=collections.deque([initial]);seen={initial:()}
+    while queue:
+        u=queue.popleft()
+        if len(seen[u])>=k:continue
+        for g in ops:
+            v=call(u,g,rev)
+            if v not in seen:
+                queue.append(v);seen[v]=seen[u]+(g,)
+    return seen
+def check(sequence):
+    a=start
+    n=0;cuts=[];y={a:1}
+    for i,g in enumerate(sequence):
+        if g[0]=='I':n+=1
+        a=call(a,g)
+        if not (a[0]&8 or a[1]&8):cuts.append(i+1)
+        for x,m in list(y.items()):
+            p=call(x,g);y[p]=y.get(p,0)+m
+    return n,cuts,sum(v for (z,t,r,f),v in y.items() if (z,t,r)==(8,4,9)),sum(y.get(s,0) for s in goals.values()),y[a]
+if __name__=="__main__":
+    up=paths(start,8)
+    print(len(up))
+    for f,g in goals.items():
+        down=paths(g,8,True)
+        both=set(up)&set(down)
+        if not both:print(f,'none');continue
+        m=min(len(up[y])+len(down[y]) for y in both)
+        sel=[up[y]+down[y][::-1] for y in both if len(up[y])+len(down[y])==m]
+        print(f,m,len(set(sel)),flush=True)
+        for row in list(dict.fromkeys(sel))[:2]:
+            print(name(row),check(row),flush=True)
+
+def variants(word,match=True):
+    DI=collections.defaultdict(dict)
+    changes=[i for i,g in enumerate(word) if g[1] in 'rs']
+    if len(changes)<3:return []
+    for a in range(1<<len(changes)):
+        tmp=word.copy() if type(word)==list else list(word)
+        for i,j in enumerate(changes):
+            if (a>>i)&1:tmp[j]=tmp[j][0]+('s' if tmp[j][1]=='r' else 'r')
+        u=start
+        for q in tmp:u=call(u,q)
+        if u not in goals.values():continue
+        k=tuple(tmp.count(v) for v in ['tr','zr']) if match else ()
+        DI[k][u]=tmp
+    return [L for L in DI.values() if len(L)==4]
+def qcscan(level,weak=False,unique_cut=True):
+    F=paths(start,(level+1)//2);G=paths(goals[1,1],level//2,True)
+    num=0
+    for m in range(level,level+1):
+        for a in set(F)&set(G):
+            if len(F[a])+len(G[a])!=m:continue
+            word=F[a]+G[a][::-1]
+            jx=False;q=start
+            for c in word:
+                q=call(q,c)
+                if (q[0]|q[1])&8==0:jx=True;break
+            if not jx and unique_cut:continue
+            num+=1
+            for D in variants(word):
+                W=[D[v] for v in goals.values()]
+                if not all(check(w)[3+int(weak)]==1 for w in W):continue
+                print('k',m,flush=True)
+                for w in W:print(name(w),check(w),flush=True)
+                return W
+    print('tried',num)
+    return []

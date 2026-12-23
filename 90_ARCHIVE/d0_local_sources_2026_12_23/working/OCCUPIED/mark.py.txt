@@ -1,0 +1,177 @@
+def occupied_mark_data(q,p=p,a=a):
+    x,y=q
+    h=a*p
+    # Change the old projected class, while keeping all field calls.
+    A=2*p**6-1
+    B=4*a*p**4
+    nom=-p**6-2*(x+y)
+    u0,u1=B*B-a*A*B,B*B+A*B/a
+    ctr=-p**6*(A*A-B*B)-4*h*(2*h*p*p*A*A+p*p*A*B*(p*p-p**3))
+    alt=ctr-2*(u0*x+u1*y)
+    g=-16*4*p*p*nom
+    out=[(g,g)]
+    for k in (1,-1):
+        scale=-16*(p*p+k*p**4)*alt
+        out.append((g+scale*u0,g+scale*u1))
+    return nom,alt,out
+
+
+def occupied_mark_slopes(q):
+    data=np.array(occupied_mark_data(q)[2])
+    return data/data.mean(axis=1)[:,None]
+
+
+def occupied_mark_C(q):
+    """Two distinct calls on separate working factors, with equal
+    diagonal entries on the two selected local inputs.
+    """
+    from scipy.linalg import block_diag
+    G=np.array([[a,-p],[p,a]])
+    X=np.eye(2)[::-1]
+    def rot(s):
+        return np.array([[s,-np.sqrt(1-s*s)],[np.sqrt(1-s*s),s]])
+    s0,s1=np.asarray(q)/(2*p**5)
+    calls=[np.kron(rot(s0),np.eye(2)),np.kron(np.eye(2),rot(s1))]
+    Rs=[product(np.kron(G,np.eye(4)),block_diag(T,np.eye(4))) for T in calls]
+    R=product(np.kron(X@G,np.eye(8)),block_diag(*Rs),np.kron(G,np.eye(8)))
+    W=product(np.kron(G.T,np.eye(16)),block_diag(np.eye(16),R),np.kron(G,np.eye(16)))
+    return product(W.T,block_diag(-np.eye(16),np.eye(16)),W)
+
+
+def occupied_mark_letters():
+    """Prepare the second projector in the existing five-bit space.
+    The only ideal signs needed here are the two full membership signs.
+    """
+    G=np.array([[a,-p],[p,a]])
+    I=np.eye(32)
+    ids=np.arange(32)
+    def cx(t,c):
+        return I[ids^(t*((ids//c)%2))]
+    X=I[ids^8]
+    g=np.kron(np.eye(2),np.kron(G,np.eye(8)))
+    path=[cx(8,2),X,g,g,X,cx(8,2),g,g,cx(4,8),cx(16,8)]
+    back=[cx(16,8),cx(4,8),X,g,g,X,cx(8,2),g,g,cx(8,2)]
+    H=product(*path[::-1])
+    close(product(*back[::-1]),H.T,"actual paid inverse")
+    close(H[:,0],I[:,0],"the old zero is fixed by the marker basis")
+    w=H[:,7]
+    close(w,(2*p**6-1)*I[:,7]+(4*a*p**4)*I[:,27],"three correlated old flags")
+    counts=[]
+    for h in (3,1):
+        pos=np.arange(128)
+        sign=np.diag(1-2*((pos//4==0)|(pos==28+h)))
+        ops=[np.kron(A,np.eye(4)) for A in back]+[sign]+[np.kron(A,np.eye(4)) for A in path]
+        gate=product(*ops[::-1])
+        E=np.kron(np.outer(I[:,0],I[:,0]),np.eye(4))+np.kron(np.outer(w,w),np.diag(np.eye(4)[h]))
+        close(gate,np.eye(128)-2*E,"one equal-rank membership sign")
+        counts.append(occupied_count(ops+ops))
+    need(counts[0]==counts[1],"both old signs on equal time and gross work")
+    print("The two enlarged signs in one work port, at ideal diagonal marking cost",counts[0],flush=True)
+    return w
+
+
+def occupied_mark_turn(q,k,w):
+    """Each sign selects the old name and one extra direction in a
+    nonempty decoded branch, implemented before the final registration.
+    k=0 denotes the original registration with no additional marking.
+    """
+    from scipy.linalg import block_diag
+    G=np.array([[a,-p],[p,a]])
+    X=np.eye(2)[::-1]
+    B=np.kron(G.T,G.T)
+    C=occupied_mark_C(q)
+    o=np.eye(32)[0]
+    P=np.kron(np.outer(o,o),np.eye(4))
+    if k:
+        P+=np.kron(np.outer(w,w),np.diag(np.eye(4)[k]))
+    R=np.kron(C,np.eye(4))
+    I=np.eye(len(P))
+    Z=I-2*P
+    D=product(Z,R,Z,R)
+    gt=np.kron(G,I)
+    work=product(gt.T,block_diag(I,D),gt)
+    reading=block_diag(np.kron(np.eye(32),np.kron(X,X)),I)
+    U=product(reading,work,np.kron(np.eye(64),B))
+    return U
+
+
+def occupied_mark_sym():
+    """Compute the diagonal entry using both literal orientations
+    and certify the change of determinant sign without rounding.
+    """
+    import sympy as sp
+    x,y,h=sp.symbols("x y a")
+    k=h*h
+    rel=h**4+h**2-1
+    def mod(p):
+        return sp.rem(sp.expand(p),rel,h)
+    def check(p):
+        need(mod(p)==0,"exact diagonal identity on both underlying field registers")
+    A,B=2*k**6-1,4*h*k**4
+    s0,s1=sp.symbols("s0 s1")
+    X,Y=2*k**5*s0,2*k**5*s1
+    nom,alt,grad=occupied_mark_data((X,Y),k,h)
+    small=sp.Matrix([[2*k**2,-k**3*s0+k**2*s1],[-k**2+k**3,-k**2*(s0+s1)]])
+    v=sp.Matrix([h*A,-k*B])
+    z=sp.Matrix([k*A,h*B])
+    d0=-k**3*(v.dot(v)-z.dot(z))-4*h*k*v.dot(small*z)
+    check(alt-d0)
+    check(A*A+B*B-1)
+    # For signs with markers 11 and 01.
+    intervals=[("2.0469","2.0470"),("1.5532","1.5533")]
+    for l,sign in enumerate((1,-1)):
+        val=16*k*k*(nom**2-1)+4*(k*k+sign*k**4)*(alt**2-1)
+        for variable,target in zip((s0,s1),grad[l+1]):
+            check(val.diff(variable)-2*k**5*target)
+        c,d=map(lambda q:mod(q.subs({s0:0,s1:0})),grad[l+1])
+        lo,hi=map(sp.Rational,intervals[l])
+        for poly in [c+d,2*c-lo*(c+d),hi*(c+d)-2*c]:
+            down=sp.Rational(78615137775742328606955858584295,10**32)
+            up=down+sp.Rational(1,10**32)
+            need(rel.subs(h,down)<0<rel.subs(h,up),"rational enclosure of the primitive letter")
+            lower=sum(q*(down if q>0 else up)**e for (e,),q in sp.Poly(poly,h).terms())
+            need(lower>0,"positive gain, disjoint intervals for the field weights")
+
+
+
+
+def occupied_mark_test():
+    occupied_mark_sym()
+    w=occupied_mark_letters()
+    o=np.eye(32)[0]
+    G=np.array([[a,-p],[p,a]])
+    f=np.kron(G[:,0],G[:,0])
+    fresh=np.kron(np.eye(64),f[:,None])
+    qs=[np.array([0.,0.]),np.array([.002,-.003]),np.array([.003,-.003])]
+    cs=[occupied_mark_C(q) for q in qs]
+    space=np.stack([o]+[np.einsum('ij,j->i',C,o) for C in cs],axis=1)
+    other=np.stack([w]+[np.einsum('ij,j->i',C,w) for C in cs],axis=1)
+    close(product(space.T,other),0.,"common orthogonal supports across settings")
+    K=np.kron(np.kron(np.eye(2),space),np.eye(4))
+    ref=[occupied_mark_turn(q,0,w) for q in qs]
+    for idx,k in enumerate((0,3,1)):
+        turns=[]
+        for i,q in enumerate(qs):
+            U=occupied_mark_turn(q,k,w)
+            turns.append(U)
+            close(product(U.T,U),np.eye(len(U)),"actual return unitarity")
+            close(product(U-ref[i],fresh),0.,"all fresh work columns identical")
+            close(product(U-ref[i],K),0.,"all old inputs on the entire reachable span")
+            gamma,alt,grad=occupied_mark_data(q)
+            close(np.diag(product(np.stack([o,w]),cs[i],np.stack([o,w]).T)),[gamma,alt],
+                  "the two active planes of the same C")
+            first=4*p*(len(o)+p*4*(gamma**2-1))
+            if k:
+                first+=4*(p*p+(1 if k==3 else -1)*p**4)*(alt**2-1)
+                need(np.linalg.norm(U-ref[i])>1,"the full operators must actually differ")
+            close(np.trace(U),first,"absolute first trace including untouched columns")
+            for e,t in zip(np.eye(2),grad[idx]):
+                D=occupied_mark_turn(q+1j*1.e-20*e,k,w).imag/1.e-20
+                close(np.trace(D),t,"both derivatives from the full differentiable clock")
+        r=int(np.linalg.matrix_rank(turns[0]-turns[1],tol=1.e-12))
+        need(r==8+(2 if k else 0),"switch exhausts the true rank budget")
+        print("Full return, visible late histories unchanged, extra decoded name",k,
+              "switch rank",r,"unscaled derivative",occupied_mark_data(qs[0])[-1][idx],flush=True)
+        if k:
+            need(abs(np.trace(turns[0]-turns[2]))>1.e-3,
+                 "the sum of the two field reports has not changed")

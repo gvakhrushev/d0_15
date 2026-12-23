@@ -1,0 +1,62 @@
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent / "2026-12-18"))
+from check_gr_execution import *
+for alt in (0,1):
+    old=returning_word(alt)[0][3:]
+    word=old[:39]+old[48:62]+[old[39],old[62],old[40],old[63]]+old[41:48]
+    Xall=kron(np.eye(8),spin_axes()[0])
+    for k in (53,57):
+        word[k]=np.where((np.arange(32)<16)[:,None],Xall,np.eye(32))
+    for k in (54,56):
+        word[k]=product(Xall,word[k])
+    for neg in (False,True):
+        suffix,starts=serial_writes(32,neg,True)
+        T,ret,visits,offsets,H,_,_=assembled_clock(word,suffix,starts)
+        x=np.eye(sum(H),4)
+        for _ in range(200):
+            x=T@x
+        v=x[offsets[54]:offsets[55]]
+        # Exactly one stage path reaches 54 at t=200: 100+23+23+54.
+        # All nontrivial entries on the path are single signed powers
+        # of a: G, fresh column, or tensor product in joined_births.
+        # The last gate is a permutation. The powers are distinct.
+        zero=(0,0,0,0)
+        def lift(x):
+            i,j,k,l=x
+            return (l,i,j-l,k)  # a^4=1-a^2
+        powers=[(1,0,0,0)]
+        for _ in range(20):
+            powers.append(lift(powers[-1]))
+        def apply(matrix,x):
+            y={}
+            for j,value in x.items():
+                for i in np.flatnonzero(matrix[:,j]):
+                    w=matrix[i,j]
+                    e,=[k for k in range(6) if abs(abs(w)-a**k)<1.e-13]
+                    term=value
+                    for _ in range(e):
+                        term=lift(term)
+                    sign=1 if w>0 else -1
+                    y[i]=tuple(b+sign*t for b,t in zip(y.get(i,zero),term))
+            return {i:t for i,t in y.items() if t!=zero}
+        stages=word+suffix
+        entry=dict(ret)
+        assert {100-j for j in entry}=={100,35,28,23,13}
+        y={0:powers[0]}
+        for start,exit_to in [(0,77),(77,77),(77,0)]:
+            for gate in stages[start:]:
+                y=apply(gate,y)
+            y=apply(entry[exit_to],y)
+        for gate in stages[:54]:
+            y=apply(gate,y)
+        assert {i:z for i,z in y.items() if i<8}=={1:powers[13],5:powers[12]}
+        close(v[:8,0],a**13*np.eye(8)[1]+a**12*np.eye(8)[5],"exact stage-54 column")
+        # At t=201 read stage 55, u=c=0, Spin name 0, sum over w.
+        q=(1-p**12)/2
+        yes=product(word[54],v[:,0:1])[:,0]
+        no=product(old[62],v[:,0:1])[:,0]
+        close(yes[0]**2+yes[4]**2,p**11,"Spin 0 after the i pulse")
+        close(no[0]**2+no[4]**2,0.,"Spin 0 without it")
+        print("order and readout",alt,int(neg),"first new joint mass gap",q*p**11)
+

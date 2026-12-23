@@ -1,0 +1,3 @@
+import D0.Foundation.VerificationCore
+#print axioms D0.Foundation.VerificationCore.represented_deadline_eq
+#print axioms D0.Foundation.VerificationCore.one_strategy_iff

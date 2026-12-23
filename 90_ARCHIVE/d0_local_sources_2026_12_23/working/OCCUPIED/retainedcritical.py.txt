@@ -1,0 +1,140 @@
+def occupied_sector_matrices(q,side,n=1,extra=0,number=None,guard=True):
+    """Sectors of the actual paid work after the calculation.
+    number=None is the exact orthogonal stationary point, not a literal word.
+    number=r uses 2*r golden rotations at every parity in the literal schedule.
+    """
+    N=short_record(*q,extra=extra,detail=True)[0]
+    U=occupied_checked_matrix(N,False,n,relative=False)
+    d=len(N)//2
+    names=4**n
+    idx=np.arange(len(U))
+    j,work,tape=idx//(d*names),(idx//names)%d,idx%names
+    head=(work//(d//2))%2
+    e=(work//(d//8))%2
+    sector=np.where(e,head,np.where(work==0,2,3))
+    used=np.isin(tape%4,[1,2])
+    if guard:
+        used&=(tape==((tape%4)*((names-1)//3)))
+    touched=used&(j==0)&(sector==side)
+    W=U.copy()
+    gamma,mass,*_=occupied_contact_formula(q,(0,0))
+    base=np.repeat(-32*gamma*(p**2+p**4),2)
+    trace=2*np.trace(N[:d,:d])+2*p**3*np.trace(N[d:,d:])
+    if side is not None:
+        need(int(touched.sum())==d//4*(2 if guard else names//2),"two orientations on the retained reserve")
+        if number is None:
+            W[touched]*=-1.
+            co=-1.
+        else:
+            l=(work//(d//4))%2
+            lo,hi=[np.nonzero(touched&(l==k))[0] for k in (0,1)]
+            angle=(2*side-1)*(2**(2*(n if guard else 1)+3))*number*ALPHA
+            co=math.cos(angle)
+            sn=math.sin(angle)
+            W[lo]=co*U[lo]-sn*U[hi]
+            W[hi]=co*U[hi]+sn*U[lo]
+        base=base+(1-2*side)*16*p**7*(co-1)*np.array([1.,p])
+        trace=trace+2*p*(co-1)*(d/4-2*p**2*mass[side])
+    close(np.trace(W),trace,"entire work and the two constant tapes at the stationary comparison")
+    return W,base,sector,tape,j
+
+
+def occupied_sector_slopes(q):
+    system=[]
+    for side in (None,0,1):
+        raw=np.array([np.trace(occupied_sector_matrices(q+1j*1.e-18*x,side)[0]).imag/1.e-18
+                      for x in np.eye(2)])
+        close(raw,occupied_sector_matrices(q,side)[1],"both field derivatives at a full internal critical point")
+        need(min(abs(raw))>.08 and abs(raw.mean())>.04,"gains before division at critical points")
+        system.append(raw/raw.mean())
+    return np.asarray(system)
+
+
+def occupied_sector_critical(q,side,n=1,extra=0,number=None,guard=True,orders=6):
+    W,g,s,b,j=occupied_sector_matrices(q,side,n,extra,number,guard)
+    U=occupied_checked_matrix(short_record(*q,extra=extra,detail=True)[0],False,n,relative=False)
+    # Every sharp flag effect as an operator, including entangled inputs.
+    # Summing the following checks one effect at a time would be expensive.
+    # Check a single separating observable with simple spectrum of labels.
+    tag=4*(4**n*j+b)+s
+    Z=product(W,U.T)
+    close(product(Z,Z.T),np.eye(len(Z)),"full orthogonal continuation")
+    close(Z*(tag[None,:]-tag[:,None]),0.,"all retained observable projectors on every work input")
+    if number is None:
+        close(abs(Z),np.eye(len(Z)),"every individual ordinary label has the same effect")
+    out=np.isin(b%4,[1,2])
+    same=(tag[:,None]==tag[None,:])&out[:,None]
+    joint=(s<=1)&out
+    old=4**n*j+b
+    # If one stops keeping the old head t on e=1, these infinitesimal
+    # rotations are precisely the newly released cross terms.
+    lost=joint[:,None]&joint[None,:]&(old[:,None]==old[None,:])&(~same)
+    T=W
+    first=[]
+    more=[]
+    for k in range(1,orders+1):
+        grad=k*(T-T.T)
+        first.append(float(np.max(abs(grad[same]))))
+        more.append(float(np.max(abs(grad[lost]))))
+        if k<orders:
+            T=product(T,W)
+    if number is None:
+        close(first,0.,"all skew directions, including those invisible to the first trace")
+        if side is not None:
+            need(more[0]>1.e-4,"one released work equation really separates the actions")
+    return np.asarray(first),np.asarray(more),g
+
+
+def occupied_sector_test():
+    gamma=-p**6
+    bb=32*p**6
+    q=np.zeros(2)
+    system=occupied_sector_slopes(q)
+    close(system[1],[-2/p,2/p**2],"unequal signs after common normalization")
+    need(np.all(system[2]>0.),"the second reading has two positive signs")
+    g0=occupied_sector_matrices(q,0)[1]
+    g1=occupied_sector_matrices(q,1)[1]
+    close(g0,bb*np.array([-p**5,p**4]),"exact negative and positive components")
+    close(g1,bb*(p**2+p**4+np.array([p,p**2])),"second comparison with positive determinant")
+    close(g0.mean(),16*p**12,"nonvanishing common scale of the reversed sector")
+    for n,extra,guard in [(1,0,True),(1,2,False),(2,0,True),(2,0,False)]:
+        for side in (0,1):
+            point=q if n==1 and not extra else np.array([.00017,-.00021])
+            exact,new,grad=occupied_sector_critical(point,side,n,extra,guard=guard)
+            print("Occupied critical comparison",n,extra,guard,side,
+                  "within",max(exact),"release",new[0],"raw",grad.tolist(),flush=True)
+    # Successively tighter literal approximations. No tangent is used
+    # in compiling the comparison and all original flag readings are exact.
+    for n in (1,2):
+        power=2**(2*n+3)
+        r=np.arange(1,50001)
+        dist=2*abs(np.cos(power*r*ALPHA/2))
+        for tol in (.03,.001):
+            valid=np.flatnonzero(dist<tol)
+            need(len(valid)>0,"nonempty finite literal approximation")
+            number=int(r[valid[0]])
+            err=float(dist[number-1])
+            for side in (0,1):
+                angle_units,ticks=occupied_tower_alarm(n,0,side,number)
+                need(angle_units==number*power and ticks==16+12*(n-1)+power*(number+1),
+                     "all controls including occupied history, signs and duration")
+                order=np.arange(1,4)
+                first,more,grad=occupied_sector_critical(q,side,n,number=number,orders=len(order))
+                need(np.all(first<=2*order**2*err+2.e-9),"operator-norm continuity of every checked skew derivative")
+                need(first[0]>.05*err and more[0]>.001,"approximate internal critical point is not exact")
+                close(grad,(g0,g1)[side],"second order change of field coefficients",err**2+1.e-10)
+            print("Occupied literal residual",n,number,"error",err,"first skew",first[0],
+                  "additional stages",16+12*(n-1)+power*(number+1),flush=True)
+    # A class-wide control independent of the number of flags.  In a
+    # retained sector the symmetric compression has one unequal eigenvalue t.
+    rng=np.random.default_rng(713)
+    for d in (2,5,27):
+        for t in (-p**3,0.,.38,.99999999,1.):
+            R=np.linalg.qr(rng.normal(size=(d,d)))[0]
+            J=np.ones(d)
+            J[0]=t
+            Y=R*J[None,:]
+            need(np.linalg.norm(R-R.T,2)<=(1+1/p)*np.linalg.norm(Y-Y.T,2)+1.e-12,
+                 "uniform control of skew R, even at a singular compression")
+    close(-8*gamma*(4*(p**2+p**4)-8*p**3),32*p**12,"lower gain when the reserve does not resolve its head")
+

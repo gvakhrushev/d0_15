@@ -1,0 +1,46 @@
+"""Compare the #461 lapse on the 74 signed inputs with the local repetition test in §7.7т."""
+from pathlib import Path
+from fractions import Fraction as Fr
+from functools import lru_cache
+import importlib.util
+import subprocess
+import sys
+import numpy as np
+here=Path(__file__).resolve().parent
+sources,trial=map(Path,sys.argv[1:])
+sys.path.insert(0,str(sources.resolve()/'90_ARCHIVE/d0_paid_existence_2026_12_21'))
+from check_closure import core, c
+assert __debug__
+test=trial.resolve()/'02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py'
+print("Local §7.7т checker",subprocess.check_output(["git","hash-object",str(test)],text=True).strip())
+spec=importlib.util.spec_from_file_location("repetition",test)
+w=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(w)
+markers=w.literal_retention()
+assert markers==c.literal_retention()
+def check(n,amp):
+    Q=np.diag([amp,0.,0.])
+    sample=core(Q-np.eye(3)*np.trace(Q)/2)
+    @lru_cache(None)
+    def raw(x):
+        point=sample(np.array(x,dtype=float)[None,:]/(2*n))[0].copy()
+        point[16:64]/=n
+        point[64:66]=w.scene.old.odds(point[64:66])
+        return tuple(round(float(v)*n**6) for v in point)
+    signed=w.issued_differences(n,raw,markers)
+    rows=[Fr((u-v)*n**8,64*(2*n**12)**4) for u,v in signed]
+    peak,minimum,extra=w.local_box(n,signed)
+    assert abs(rows[5]-Fr(amp))<Fr(1,n**2)
+    assert peak==abs(rows[5])
+    assert len(rows)==74
+    if n==64:
+        old=-c.issued_source(n,sample,markers)
+        for i,(u,v) in enumerate(signed):
+            for j,delta in enumerate((u,-v)):
+                assert float(Fr(delta*n**8,32*(2*n**12)**4))==old[i,j]
+        print("Matched all 148 normalized signed entries with published #334 for amplitude",amp)
+    print("Q11",amp,"n",n,"row 5",str(rows[5]),"minimum starts",minimum[5],"extra rows",extra,flush=True)
+    if not amp: assert not extra and peak==0
+    elif n>=64: assert extra==[5] and minimum[5]>33
+check(64,0.)
+for n in (32,64,128,256): check(n,.125)

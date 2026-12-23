@@ -1,0 +1,136 @@
+
+def increasing_test():
+    """Two paid births at their real widths, with the old G3 return.
+    Two independent controls: one-column direction and fixed-q direction.
+    """
+    from scipy.sparse import csr_matrix
+    from scipy.linalg import block_diag
+    g = np.array([[a, -p], [p, a]])
+    X = np.eye(2)[::-1]
+    v, perp = g[:, :1], g[:, 1:]
+    pp = product(perp, perp.T)
+    k = 8
+    I = np.eye(k)
+    Xz = np.eye(k)[np.arange(k) ^ (k//2)]
+    J1, add = np.kron(I, v), np.kron(np.eye(2*k), v)
+    R0 = np.kron(I, np.kron(v.T, v.T))
+    R1 = np.kron(I, np.kron(pp, v.T))
+    R2 = np.kron(np.eye(2*k), pp)
+    m, L = 39, 50
+    dims = [k]*m+[2*k]*2+[4*k]*(L-m-2)
+    starts = np.r_[0, np.cumsum(dims)]
+    size = starts[-1]
+    def sl(i):
+        return slice(starts[i], starts[i+1])
+    def letter(d, gate, axis, control=0):
+        ids = np.arange(d)
+        if gate in ("C", "X"):
+            return np.eye(d)[ids ^ axis if not control else np.where(ids & control, ids ^ axis, ids)]
+        o = np.eye(d)
+        return a*o+p*np.where((ids & axis)[:, None], 1., -1.)*o[ids ^ axis]
+    def old_word(sign):
+        def f(i, sig=1):
+            return [("G", i, 0)] if sig == 1 else [("X", i, 0), ("G", i, 0), ("X", i, 0)]
+        def pulse(i, j, signs):
+            block = []
+            for s, ctl in zip(signs, (j, 4, j, 4)):
+                block.extend(f(i, s)+[("C", i, ctl)])
+            return block
+        one = [sign, -sign, sign, -sign]
+        gates = f(4)+pulse(1, 2, one)+pulse(2, 1, [1, 1, -1, -1])
+        gates += pulse(1, 2, [-s for s in one])+f(4, -1)
+        need(gates[12] == ("C", 1, 4) and gates[13] == ("G", 2, 0),
+             "two disjoint compulsory gates")
+        ops = [letter(k, *gate) for gate in gates]
+        ops[12:14] = [product(ops[13], ops[12])]
+        need(len(ops) == m and np.array_equal(ops[-1], Xz), "last status flip")
+        return ops
+    def after(uniform):
+        ops = [("G", 2), ("X", 1), ("G", 1), ("C", 4, 16), ("C", 2, 4),
+               ("C", 4, 1) if uniform else ("X", 4),
+               ("C", 1, 16), ("C", 4, 1), ("C", 2, 4)]
+        return [letter(4*k, *gate) for gate in ops]
+    def assemble(old, hand):
+        B = np.zeros((size, size), dtype=old[0].dtype)
+        edges = old[:-1]+[J1, np.kron(Xz, X), add]+hand[:-1]
+        for i, item in enumerate(edges):
+            B[sl(i+1), sl(i)] = item
+        for i, block in ((0, R0), (m, R1), (m+2, R2)):
+            B[sl(i), sl(-1+L)] = product(block, hand[-1])
+        return B
+    def charges(H):
+        # Both environmental arrows, including the three final destinations.
+        start = np.array([bin(i).count("1") % 2 for i in range(2*k)])
+        rows = [start]
+        total, gross = 0, 0
+        for i in range(L):
+            dest = (i+1,) if i < L-1 else (0, m, m+2)
+            for j in dest:
+                A = np.kron(g, H[sl(j), sl(i)])
+                b1, b0 = np.nonzero(A)
+                power = np.rint(2*np.log(abs(A[b1, b0]))/np.log(p)).astype(int)
+                close(abs(A[b1, b0]), a**power, "single oriented arrow")
+                out = rows[i][b0] ^ (power % 2)
+                delta = np.full(2*dims[j], -1)
+                delta[b1] = out
+                need(np.all(delta >= 0) and np.all(delta[b1] == out), "integer within rows")
+                if j < len(rows):
+                    need(np.array_equal(delta, rows[j]), "old and two new detail seams")
+                else:
+                    rows.append(delta)
+                twice = 4+rows[i][b0]+rows[j][b1]+power
+                need((twice % 2 == 0).all(), "old and new paid charges")
+                total += len(power)
+                gross += twice.sum()//2
+        return total, gross
+    def moments(B, stop):
+        powers, values = csr_matrix(np.eye(size)), []
+        A = csr_matrix(B)
+        for _ in range(stop):
+            powers = A @ powers
+            values.append(powers.diagonal().sum())
+        return np.array(values)
+    literal_registered_order(old_word, letter)
+    literal_registered_order(old_word, letter, regular=True)
+    literal_relay(old_word, letter)
+    baseline, columns = None, {}
+    for sign in (-1, 1):
+        old = old_word(sign)
+        N = I
+        for op in old:
+            N = product(op, N)
+        for uniform in (True, False):
+            H = assemble(old, after(uniform))
+            close(product(H.T, H), np.eye(size), "old stages and the true enlarged return")
+            cost = charges(H)
+            if baseline is None:
+                baseline = cost
+            need(cost == baseline, "identical whole edge costs")
+            val = moments(H, L+16)
+            wanted = L*np.trace(product(np.diag([p**2]*4+[p]*4), N))
+            # At L=50 there can also be a field-independent detail cycle.
+            columns[sign, uniform] = val, wanted
+    for uniform in (True, False):
+        x, u = columns[1, uniform]
+        y, w = columns[-1, uniform]
+        close(x[:L+8]-y[:L+8], 0., "fixed q first trace and first eight additional ticks")
+        close(u, w, "the same old test")
+    rates = []
+    for uniform in (True, False):
+        # Only the product of the first m-1 commands varies, as an
+        # exact test of the differential on the same stage carrier.
+        hand = after(uniform)
+        eps = 1.e-19
+        unit = I.astype(complex)
+        N = second_word(anchor+1j*eps)[2]
+        main = [product(Xz, N)]+[unit]*(m-2)+[Xz]
+        V = assemble(main, hand)
+        dh = moments(V, L+16).imag/eps
+        close(dh[:L-1], 0., "details alone have no field derivative")
+        close(dh[L-1], L*16*anchor*p**6, "the old cyclic contraction")
+        close(dh[L:L+8], 0., "first delay is nine")
+        rates.append(dh[L-1])
+    print("G3, two literal paid births", L, "stages", size, "work coordinates",
+          "arrows, gross", baseline, "same first slopes", rates,
+          "first unprotected length at least", L+9, flush=True)
+

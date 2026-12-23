@@ -1,0 +1,82 @@
+import sys, os, inspect, time
+from pathlib import Path
+from functools import lru_cache
+from mpmath import mp
+import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"transfer"/"2026-12-18"))
+import check_gr_execution as c
+n=8
+a=n**6
+def readings(P,r,which=1):
+    v=(P+r)**2/(16*P*r)
+    z=-(r-1/r)/(1-2*v)
+    b=v*z
+    D=(2*b*(P+1/P+r+1/r)-2*(P*r-1/(P*r))-4*(P-1/P))/(r-1/r)
+    _,e,scale=c.null_rows(P,r,b,z,D)
+    return e-mp.mpf(which)*9/5120,D*scale/2-mp.mpf(1)/1024,(P,1/P,b,n*z,D,2*(r-1)/(r+1))
+def centre(m,which=1):
+    with mp.workprec(m.bit_length()+150):
+        P,r=mp.findroot(lambda P,r:readings(P,r,which)[:2], (mp.mpf('1.0367'),mp.mpf('.9648')),maxsteps=25)
+        vals=readings(P,r,which)
+        assert max(map(abs,vals[:2]))*m<mp.ldexp(1,-80)
+        return tuple(int(mp.nint(m*y)) for y in vals[2])
+def build(m,w,a=a):
+    p0,pm,b,z,D,k=w
+    @lru_cache(None)
+    def read(x):
+        i,j=x[2]//2,x[3]//2
+        f=(i*i+j*j)*(a//1024)
+        v=[0]*74
+        v[0],v[4]=a//2+f,-a//2+f
+        v[1]=v[5]=v[10]=v[15]=a
+        for sector in range(2):
+            first=16+24*sector
+            slope=D if not sector else m//512
+            u=slope*i; t=slope*j
+            v[first:first+5]=[0 if sector else k,u,t,-u,-t]
+            v[64+sector]=m
+            if sector==0:
+                v[first+13],v[first+15]=b,-b
+                v[first+20],v[first+22]=b,-b
+                v[64]={1:p0,0:m,-1:pm}[x[0]//2]
+                v[66]=v[67]=z
+        return tuple(v)
+    return read
+
+def proxy(markers,B,frame=False,a=a):
+    s=inspect.getsource(c.issued_differences)
+    s=s.replace('gain += sign*(b[i] @ column[:, j])','''gain += sign*(b[i] @ column[:, j])
+                capture(key,k,inc,i,j,sign,b[i],column[:,j])''')
+    s=s.replace('for k in range(74):','for k in ('+('tuple(range(16))' if frame else '(*range(16,40),64,66,67,68,69)')+'):')
+    s=s.replace('for i in (-1, 1)]','for i in '+('(-1,1)' if frame else '(1,)')+']')
+    s=s.replace('total += term(x, r, s, t, u, A)','if A==0: total += term(x, r, s, t, u, A)')
+    s=s.replace("need(abs(col[pos,j]-unit*column[pos,j]) < unit//2-(1<<30)*scale, 'weighted threshold')","pass")
+    table={}
+    def capture(key,k,inc,i,j,sign,b,col):
+        for pos,val in enumerate(b):
+            if val:
+                ck=(key,i,j,pos)
+                table[(ck,k if inc else None,inc)]=(int(col[pos]),sign*int(val))
+    d=dict(vars(c),capture=capture)
+    exec(s,d)
+    m=1<<B
+    w=centre(m)
+    d['issued_differences'](n,build(m,w,a),markers,widths=(m,m*m),frame_width=a)
+    vals={}
+    for (ck,k,inc),(val,coef) in table.items():
+        if not frame:
+            if not inc: continue
+            val-=table[ck,None,0][0]
+        # quotient by approximate equality up to sign
+        v=abs(val)
+        key=(v+(1<<((2 if frame else 1)*B-101)))>>((2 if frame else 1)*B-100)
+        if key: vals[key]=v
+    return w,sorted(vals.values()),table
+
+if __name__=="__main__":
+    markers=c.literal_retention()
+    for x in (False,True):
+        B=280
+        w,vals,t=proxy(markers,B,x)
+        print(x,'size',len(vals),'tape',len(t),'centre',[float(j/2**B) for j in w],flush=True)
+        print([round(y/2**(B*(1+x)),10) for y in vals[:100]])

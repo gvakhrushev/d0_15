@@ -1,0 +1,40 @@
+def admission_field(markers, weights):
+    """The actual coefficient arrays, not a rescaled target residual.
+    Use all 74 displacements, including both signs of each control.
+    """
+    slopes = np.array([1.,7.])/15
+    residual = 1/3-1.5*(weights @ (slopes**2))
+    close(residual,[0.,8/475,-8/425], "physical energy residual")
+    print("Admission field weights",weights.tolist(),"metric residual t^2",residual.tolist(),flush=True)
+    state,grad=scene.fixture()
+    for n in (16,32,64):
+        data=issued_source(n,lambda v:state+product(v,grad),markers,split_old=True)
+        rows=np.einsum("ai,ijk->ajk",weights,data)
+        need(rows.shape==(3,74,2),"every signed variation")
+        need(np.min(abs(rows))>1.e-7,"all variations on the unreduced example")
+        integers=issued_source(n,lambda v:state+product(v,grad),markers,
+                               split_old=True,raw_counts=True)
+        den=32*(2*n**12)**4
+        scale=n**8
+        close(np.asarray(integers*scale*np.array([-1,1],dtype=object)/den,dtype=float),data,
+              "from literal fixed-word changes to field rows")
+        changes=integers.sum(axis=0)
+        need(all(isinstance(t,int) and t for t in changes.flat),
+             "all literal signed changes are nonzero integers")
+        bound=max(abs(t) for t in changes.flat)
+        need(bound>n**40,"spare dimensions needed by a common late reader")
+        print("Late reader lower bound per qD_2 for worst of 148 literal changes",n,
+              bound,"scaled",bound/n**40,flush=True)
+    for r,w in enumerate(weights):
+        curve = registered_geometry(slopes*math.sqrt(2/(9*(w @ (slopes**2)))),False)
+        err = []
+        for n in (16,32,64):
+            data=issued_source(n,curve,markers,split_old=True)
+            rows=np.einsum("ai,ijk->ajk",weights,data)
+            errors=np.max(abs(rows[r]),axis=1)
+            err.append([errors[scene.rows].sum(),errors[16:64].sum()])
+            other=np.max(abs(rows[:,:16]),axis=(1,2))
+        rate=np.array(err[:-1])/np.array(err[1:])
+        need(np.all(rate>(3.4,1.7)) and np.all(rate<(4.6,2.3)),"admitted full-row convergence")
+        need(np.min(np.delete(other,r))>.006,"distinct field equations at the same data")
+        print("Same receipt, branch",r,"74 summed errors",err,"metric cross-check",other.tolist(),flush=True)

@@ -1,0 +1,24 @@
+from probe import *
+from fractions import Fraction as Q
+import pickle
+markers=c.literal_retention()
+R=int(Path(sys.argv[1]).read_text(),0)
+m=int(Path(sys.argv[2]).read_text(),0)
+w=centre(m)
+read=build(m,w)
+s=inspect.getsource(c.issued_differences)
+s=s.replace('total = 0','total = np.zeros(2,dtype=object)').replace('total += term','total[A] += term')
+s=s.replace("for x, A in tuples(starts, sectors):","""starts=sorted({tuple(u+v for u,v in zip(p,o)) for o in together for p in starts})
+                for x, A in tuples(starts, sectors):""")
+d=dict(vars(c))
+exec(s,d)
+e=32*(2*m*R)**4
+for k in [1,5]:
+ for mode in [1,-1]:
+    l=[0]*74
+    l[1]=1
+    r=[0]*74
+    r[k]=mode
+    pair={(0,0,0,0):l,(0,2,0,0):r}
+    result=d['issued_differences'](n,read,markers,together=pair,widths=(m,m*R),frame_width=a)
+    print(k,mode,'actual result',sum(result)==0, [Q(a*8*n*n*v,e).numerator.bit_length() for v in result],[float(Q(a*8*n*n*v,e)) for v in result],flush=True)

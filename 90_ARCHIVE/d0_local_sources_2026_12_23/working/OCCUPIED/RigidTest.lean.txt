@@ -1,0 +1,413 @@
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/- The calibrated medium and the recorded comparison belong to the same
+clock. The complete field transport and error bounds are analytical. -/
+
+namespace D0GRExecution
+
+open Matrix
+open scoped MatrixOrder
+section OccupiedRecord
+variable {m r : Type*} [Fintype m] [Fintype r] [DecidableEq m] [DecidableEq r]
+omit [Fintype m] [DecidableEq m] [Fintype r] [DecidableEq r] in
+/-- A tested rank-one blank with no zero component and the four
+sharp first names leave no off-diagonal ambiguity in the projection
+onto histories. The other indices are arbitrary. -/
+theorem occupied_full_head (f : r → ℝ) (live : ∀ h, f h ≠ 0)
+    (P : r → Matrix m m ℝ)
+    (matchRow : ∀ h k, (f h*f k) • P h = (f h*f k) • P k) :
+    ∀ h k, P h = P k := by
+  intro h k
+  exact (smul_right_injective _ (mul_ne_zero (live h) (live k))) (matchRow h k)
+
+omit [DecidableEq m] [DecidableEq r] in
+/-- A fresh shift copies all previous tests on the next slot.
+Compressed invariance propagates from the first pair to the next. -/
+theorem occupied_next_slot (P U C : Matrix m m ℝ) (J : Matrix m r ℝ)
+    (D : Matrix r r ℝ) (invariant : Uᵀ * P * U = P)
+    (known : P * C = C * P)
+    (fresh : C * (U * J) = U * J * D)
+    (back : Cᵀ * (U * J) = U * J * Dᵀ) :
+    (Jᵀ * P * J) * D = D * (Jᵀ * P * J) := by
+  have left : (U*J)ᵀ * C = D * (U*J)ᵀ := by
+    simpa only [Matrix.transpose_mul, Matrix.transpose_transpose] using congrArg transpose back
+  have same : (U*J)ᵀ * P * (U*J) = Jᵀ * P * J := by
+    rw [Matrix.transpose_mul, Matrix.mul_assoc Jᵀ Uᵀ,
+      Matrix.mul_assoc Jᵀ, ← Matrix.mul_assoc (Uᵀ*P), invariant, Matrix.mul_assoc]
+  rw [← same, Matrix.mul_assoc, ← fresh, ← Matrix.mul_assoc, Matrix.mul_assoc _ P C,
+    known, ← Matrix.mul_assoc _ C P, left, Matrix.mul_assoc D, Matrix.mul_assoc D]
+
+omit [DecidableEq m] [DecidableEq r] in
+/-- Two normalized local decoders on an actually attained input.
+Squaring the successful row and summing over the other line forces
+the two individual probabilities. -/
+theorem occupied_local_decoder (v l : m → ℝ) (w k : r → ℝ)
+    (vl : ∑ i, v i ^ 2 = 1) (ll : ∑ i, l i ^ 2 = 1)
+    (wl : ∑ i, w i ^ 2 = 1) (kl : ∑ i, k i ^ 2 = 1)
+    (hit : ∀ i j, l i * k j = v i * w j) :
+    (∀ i, l i ^ 2 = v i ^ 2) ∧ (∀ j, k j ^ 2 = w j ^ 2) := by
+  constructor
+  · intro i
+    have h := Finset.sum_congr (rfl : (Finset.univ : Finset r) = Finset.univ)
+      (fun j _ => congrArg (fun x : ℝ => x^2) (hit i j))
+    simpa only [mul_pow, ← Finset.mul_sum, kl, wl, mul_one] using h
+  · intro j
+    have h := Finset.sum_congr (rfl : (Finset.univ : Finset m) = Finset.univ)
+      (fun i _ => congrArg (fun x : ℝ => x^2) (hit i j))
+    simpa only [mul_pow, ← Finset.sum_mul, ll, vl, one_mul] using h
+
+/-- Finiteness of the matrices M_u in (Ох10). L carries each memory
+matrix through the embedding, as for J_u t = e ⊗ u ⊗ t. -/
+theorem occupied_finite_actions {α : Type*}
+    (J : α → Matrix m r ℝ) (M : α → Matrix r r ℝ)
+    (L : Matrix r r ℝ → Matrix m m ℝ) (S : Matrix m m ℝ)
+    (iso : ∀ u, (J u)ᵀ * J u = 1)
+    (tensor : ∀ u T, L T * J u = J u * T)
+    (eigen : ∀ u, S * J u = J u * M u) :
+    (Set.range M).Finite := by
+  let A (i j : r) := L (Matrix.single j i 1) * S
+  have spec (u : α) (i j : r) : M u i j ∈ spectrum ℝ (A i j) := by
+    let w : r → ℝ := Pi.single j 1
+    have nz : J u *ᵥ w ≠ 0 := by
+      intro h
+      have hh := congrArg (fun z => (J u)ᵀ *ᵥ z) h
+      simp only [Matrix.mulVec_mulVec, iso, Matrix.one_mulVec, Matrix.mulVec_zero] at hh
+      have hj := congrFun hh j
+      simp [w] at hj
+    have cell : Matrix.single j i (1 : ℝ) *ᵥ M u *ᵥ w = M u i j • w := by
+      ext k
+      by_cases t : k = j
+      · subst k
+        simp [w,Matrix.mulVec, dotProduct,Matrix.single_apply,Pi.single_apply]
+      · simp [Matrix.single_mulVec,t,w]
+    have av : A i j *ᵥ J u *ᵥ w = M u i j • J u *ᵥ w := by
+      dsimp [A]
+      rw [Matrix.mulVec_mulVec w, Matrix.mul_assoc, eigen,
+        ← Matrix.mul_assoc, tensor, Matrix.mul_assoc, ← Matrix.mulVec_mulVec,
+        ← Matrix.mulVec_mulVec, cell, Matrix.mulVec_smul]
+    rw [spectrum.mem_iff]
+    intro bad
+    apply nz
+    apply Matrix.mulVec_injective_of_isUnit bad
+    rw [Matrix.sub_mulVec, Algebra.algebraMap_eq_smul_one, Matrix.smul_mulVec,
+        Matrix.one_mulVec, av, sub_self, Matrix.mulVec_zero]
+  let F := (i j : r) → ↥(spectrum ℝ (A i j))
+  haveI (i j : r) : Finite ↥(spectrum ℝ (A i j)) :=
+    Set.finite_coe_iff.mpr (Matrix.finite_spectrum _)
+  apply (Set.finite_range (fun f : F => Matrix.of (fun i j => (f i j).val))).subset
+  rintro _ ⟨u,rfl⟩
+  exact ⟨fun i j => ⟨_,spec u i j⟩,rfl⟩
+
+
+/-- Hilbert--Schmidt product in fixed physical coordinates. -/
+def occupiedFrob {i k : Type*} [Fintype i] [Fintype k]
+    (A B : Matrix i k ℝ) := trace (Aᵀ * B)
+
+omit [DecidableEq m] [DecidableEq r] in
+theorem occupied_frob_pos (A : Matrix m r ℝ) :
+    0 ≤ occupiedFrob A A := by
+  unfold occupiedFrob
+  rw [← Matrix.conjTranspose_eq_transpose_of_trivial]
+  exact (Matrix.posSemidef_conjTranspose_mul_self A).trace_nonneg
+
+omit [DecidableEq m] [DecidableEq r] in
+theorem occupied_frob_swap (A B : Matrix m r ℝ) :
+    occupiedFrob B A = occupiedFrob A B := by
+  unfold occupiedFrob
+  rw [← Matrix.trace_transpose (Bᵀ*A), Matrix.transpose_mul, Matrix.transpose_transpose]
+
+omit [DecidableEq m] [DecidableEq r] in
+theorem occupied_frob_difference (A B : Matrix m r ℝ) :
+    2 * occupiedFrob A B ≤ occupiedFrob A A + occupiedFrob B B := by
+  have h := occupied_frob_pos (A-B)
+  simp only [occupiedFrob, Matrix.transpose_sub, Matrix.sub_mul, Matrix.mul_sub,
+    Matrix.trace_sub] at h
+  have t := occupied_frob_swap A B
+  unfold occupiedFrob at *
+  linarith only [h,t]
+
+omit [DecidableEq m] in
+theorem occupied_frob_cross (J K : Matrix m r ℝ) (A B : Matrix r r ℝ) (t : ℝ)
+    (sep : Jᵀ*K=t • (1 : Matrix r r ℝ)) :
+    occupiedFrob (J*A) (K*B) = t*occupiedFrob A B := by
+  unfold occupiedFrob
+  rw [Matrix.transpose_mul,Matrix.mul_assoc,← Matrix.mul_assoc Jᵀ,sep,Matrix.smul_mul,
+    Matrix.one_mul,Matrix.mul_smul,Matrix.trace_smul,smul_eq_mul]
+
+/-- The three-pair inequality uses nonpositive overlaps. -/
+theorem occupied_frob_split (S D : Matrix m m ℝ) (J K : Matrix m r ℝ)
+    (T V : Matrix r r ℝ) (t : ℝ) (total : Sᵀ*S+Dᵀ*D=1)
+    (ST : S*J=J*T) (SV : S*K=K*V)
+    (sep : Jᵀ*K=t • (1 : Matrix r r ℝ)) :
+    occupiedFrob (D*J) (D*K) = t * (trace (1 : Matrix r r ℝ) - occupiedFrob T V) := by
+  have h : (S*J)ᵀ*(S*K)+(D*J)ᵀ*(D*K)=Jᵀ*K := by
+    rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.mul_assoc,
+        Matrix.mul_assoc Jᵀ Dᵀ, ← Matrix.mul_assoc Sᵀ, ← Matrix.mul_assoc Dᵀ,
+        ← Matrix.mul_add, ← Matrix.add_mul, total, Matrix.one_mul]
+  have tr : occupiedFrob (S*J) (S*K)+occupiedFrob (D*J) (D*K)=trace (Jᵀ*K) := by
+    simpa only [occupiedFrob,Matrix.trace_add] using congrArg trace h
+  rw [ST,SV,occupied_frob_cross J K T V t sep,sep,Matrix.trace_smul,smul_eq_mul] at tr
+  linarith
+
+
+theorem occupied_frob_contract (S D : Matrix m m ℝ) (J : Matrix m r ℝ)
+    (T : Matrix r r ℝ) (total : Sᵀ*S+Dᵀ*D=1)
+    (ST : S*J=J*T) (iso : Jᵀ*J=1) :
+    occupiedFrob T T ≤ trace (1 : Matrix r r ℝ) := by
+  have h := occupied_frob_split S D J J T T 1 total ST ST (by rw [one_smul,iso])
+  linarith only [h,occupied_frob_pos (D*J)]
+
+omit [DecidableEq m] in
+theorem occupied_frob_head (J C : Matrix m r ℝ)
+    (iso : Jᵀ*J=1) :
+    occupiedFrob C (J*(Jᵀ*C))=occupiedFrob (Jᵀ*C) (Jᵀ*C) ∧
+    occupiedFrob (J*(Jᵀ*C)) (J*(Jᵀ*C))=occupiedFrob (Jᵀ*C) (Jᵀ*C) := by
+  unfold occupiedFrob
+  simp only [Matrix.transpose_mul, Matrix.transpose_transpose,
+    Matrix.mul_assoc, ← Matrix.mul_assoc Jᵀ J, iso, Matrix.one_mul]
+  constructor <;> first | rfl | trivial
+
+set_option maxHeartbeats 1000000 in
+/-- The same two probes give a bound on the projected cross term
+and a sign test on the rejected cross term. -/
+theorem occupied_pair_sign (S D : Matrix m m ℝ) (C J K : Matrix m r ℝ)
+    (T V : Matrix r r ℝ) (t b c : ℝ) (total : Sᵀ*S+Dᵀ*D=1)
+    (iso : Jᵀ*J=1) (iso' : Kᵀ*K=1) (ST : S*J=J*T) (SV : S*K=K*V)
+    (one : b • (D*J) = C-J*(Jᵀ*C)) (two : c • (D*K) = C-K*(Kᵀ*C))
+    (sep : Jᵀ*K=t • (1 : Matrix r r ℝ))
+    (neg : -(1:ℝ)/8 ≤ t ∧ t ≤ 0) (sign : 0 ≤ b*c) :
+    let X := J*(Jᵀ*C)
+    let Y := K*(Kᵀ*C)
+    2*occupiedFrob X Y ≤ (occupiedFrob X X + occupiedFrob Y Y)/8 ∧
+    occupiedFrob C C ≤ (17/16)*(occupiedFrob X X + occupiedFrob Y Y) := by
+  let X := J*(Jᵀ*C)
+  let Y := K*(Kᵀ*C)
+  have r1 := occupied_frob_head J C iso
+  have r2 := occupied_frob_head K C iso'
+  have x : occupiedFrob X X = occupiedFrob (Jᵀ*C) (Jᵀ*C) := r1.2
+  have y : occupiedFrob Y Y = occupiedFrob (Kᵀ*C) (Kᵀ*C) := r2.2
+  have xy : occupiedFrob X Y = t * occupiedFrob (Jᵀ*C) (Kᵀ*C) :=
+    occupied_frob_cross _ _ _ _ _ sep
+  have mid : 0 ≤ trace (1 : Matrix r r ℝ) - occupiedFrob T V := by
+    linarith only [occupied_frob_difference T V, occupied_frob_contract S D J T total ST iso,
+      occupied_frob_contract S D K V total SV iso']
+  have z : occupiedFrob (C-X) (C-Y) ≤ 0 := by
+    have q : occupiedFrob (b • (D*J)) (c • (D*K)) = (b*c)*occupiedFrob (D*J) (D*K) := by
+      unfold occupiedFrob
+      rw [Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul,
+         Matrix.trace_smul, smul_eq_mul, smul_eq_mul, mul_assoc]
+    change occupiedFrob (C-J*(Jᵀ*C)) (C-K*(Kᵀ*C)) ≤ 0
+    rw [← one,← two,q,occupied_frob_split S D J K T V t total ST SV sep]
+    exact mul_nonpos_of_nonneg_of_nonpos sign (mul_nonpos_of_nonpos_of_nonneg neg.2 mid)
+  have pos := add_nonneg (occupied_frob_pos X) (occupied_frob_pos Y)
+  have h1 : 2*occupiedFrob X Y ≤ (occupiedFrob X X + occupiedFrob Y Y)/8 := by
+    have k := occupied_frob_difference (Jᵀ*C) (-(Kᵀ*C))
+    rw [← x] at k
+    have w : -2*occupiedFrob (Jᵀ*C) (Kᵀ*C) ≤ occupiedFrob X X + occupiedFrob Y Y := by
+      unfold occupiedFrob at k y ⊢
+      simp only [Matrix.transpose_neg, Matrix.neg_mul, Matrix.mul_neg, neg_neg,
+        Matrix.trace_neg] at k
+      linarith only [k,y]
+    linarith only [xy,mul_le_mul_of_nonpos_left w neg.2,
+      mul_le_mul_of_nonneg_right neg.1 pos]
+  have h2 : -2*occupiedFrob X Y ≤ (occupiedFrob X X + occupiedFrob Y Y)/8 := by
+    have w := occupied_frob_difference (Jᵀ*C) (Kᵀ*C)
+    rw [← x,← y] at w
+    linarith only [xy,mul_le_mul_of_nonpos_left w neg.2,
+      mul_le_mul_of_nonneg_right neg.1 pos]
+  have cx : occupiedFrob X C = occupiedFrob X X := (occupied_frob_swap C X).trans (r1.1.trans x.symm)
+  have cy : occupiedFrob C Y = occupiedFrob Y Y := r2.1.trans y.symm
+  have bound : occupiedFrob C C ≤ (17/16)*(occupiedFrob X X + occupiedFrob Y Y) := by
+    unfold occupiedFrob at z cx cy h2 ⊢
+    simp only [Matrix.transpose_sub, Matrix.sub_mul, Matrix.mul_sub, Matrix.trace_sub] at z
+    linarith only [z,cx,cy,h2]
+  exact ⟨h1,bound⟩
+
+
+omit [DecidableEq m] [DecidableEq r] in
+theorem occupied_frob_three (C X Y Z : Matrix m r ℝ)
+    (cx : occupiedFrob C X = occupiedFrob X X)
+    (cy : occupiedFrob C Y = occupiedFrob Y Y)
+    (cz : occupiedFrob C Z = occupiedFrob Z Z)
+    (xy : 2*occupiedFrob X Y ≤ (occupiedFrob X X + occupiedFrob Y Y)/8 ∧
+      occupiedFrob C C ≤ (17/16)*(occupiedFrob X X + occupiedFrob Y Y))
+    (xz : 2*occupiedFrob X Z ≤ (occupiedFrob X X + occupiedFrob Z Z)/8 ∧
+      occupiedFrob C C ≤ (17/16)*(occupiedFrob X X + occupiedFrob Z Z))
+    (yz : 2*occupiedFrob Y Z ≤ (occupiedFrob Y Y + occupiedFrob Z Z)/8 ∧
+      occupiedFrob C C ≤ (17/16)*(occupiedFrob Y Y + occupiedFrob Z Z)) :
+    C = 0 := by
+  have b := occupied_frob_pos ((5/4 : ℝ) • C - (X+Y+Z))
+  have e1 := occupied_frob_swap C X
+  have e2 := occupied_frob_swap C Y
+  have e3 := occupied_frob_swap C Z
+  have e4 := occupied_frob_swap X Y
+  have e5 := occupied_frob_swap X Z
+  have e6 := occupied_frob_swap Y Z
+  have h : occupiedFrob C C=0 := by
+    have c := occupied_frob_pos C
+    unfold occupiedFrob at *
+    simp only [Matrix.transpose_add, Matrix.transpose_sub, Matrix.transpose_smul,
+      Matrix.sub_mul, Matrix.add_mul, Matrix.smul_mul, Matrix.mul_sub, Matrix.mul_add,
+      Matrix.mul_smul, Matrix.trace_sub, Matrix.trace_add, Matrix.trace_smul, smul_eq_mul] at b
+    linarith
+  apply Matrix.trace_conjTranspose_mul_self_eq_zero_iff.mp
+  rw [Matrix.conjTranspose_eq_transpose_of_trivial]
+  exact h
+
+set_option maxHeartbeats 1000000 in
+/-- Three physical probes suffice. Use the actual overlap matrices,
+without restricting the cardinality of the archive or of the work space. -/
+theorem occupied_three_probes (S D : Matrix m m ℝ) (C : Matrix m r ℝ)
+    (J : Fin 3 → Matrix m r ℝ) (T : Fin 3 → Matrix r r ℝ)
+    (g : Fin 3 → ℝ) (t : Fin 3 → Fin 3 → ℝ)
+    (total : Sᵀ*S+Dᵀ*D=1)
+    (iso : ∀ i, (J i)ᵀ * J i=1)
+    (act : ∀ i, S*J i=J i*T i)
+    (diff : ∀ i, g i • (D*J i)=C-J i*((J i)ᵀ*C))
+    (sep : ∀ i j, i<j → (J i)ᵀ*J j=t i j • (1 : Matrix r r ℝ))
+    (neg : ∀ i j, i<j → -(1:ℝ)/8 ≤ t i j ∧ t i j ≤ 0)
+    (sign : ∀ i, g i ≤ 0) : C=0 := by
+  have h (i j : Fin 3) (ij : i < j) :=
+    occupied_pair_sign S D C (J i) (J j) (T i) (T j) (t i j) (g i) (g j)
+      total (iso i) (iso j) (act i) (act j) (diff i) (diff j)
+      (sep i j ij) (neg i j ij) (mul_nonneg_of_nonpos_of_nonpos (sign i) (sign j))
+  have spot (i : Fin 3) := occupied_frob_head (J i) C (iso i)
+  exact occupied_frob_three C _ _ _ ((spot 0).1.trans (spot 0).2.symm)
+      ((spot 1).1.trans (spot 1).2.symm) ((spot 2).1.trans (spot 2).2.symm)
+      (h 0 1 (by decide)) (h 0 2 (by decide)) (h 1 2 (by decide))
+
+
+noncomputable def occupiedMean {n : Type*} (A B : Matrix n n ℝ) := (1/2 : ℝ) • (A+B)
+noncomputable def occupiedSkew {n : Type*} (A B : Matrix n n ℝ) := (1/2 : ℝ) • (B-A)
+
+theorem occupied_balance (A B : Matrix m m ℝ) (h : Aᵀ*A=1) (k : Bᵀ*B=1) :
+    (occupiedMean A B)ᵀ * occupiedMean A B +
+      (occupiedSkew A B)ᵀ * occupiedSkew A B = 1 := by
+  simp only [occupiedMean,occupiedSkew,Matrix.transpose_smul,Matrix.transpose_add,
+    Matrix.transpose_sub, Matrix.smul_mul, Matrix.mul_smul, Matrix.add_mul,
+    Matrix.sub_mul, Matrix.mul_add, Matrix.mul_sub,h,k]
+  ext i j
+  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
+  ring
+
+omit [DecidableEq r] in
+/-- From one forward and one transpose column at the same comparison,
+derive both split equations. A is the transpose of the left frame. -/
+theorem occupied_column_split (A B : Matrix m m ℝ) (X J : Matrix m r ℝ) (g : ℝ)
+    (aa : A*Aᵀ=1) (bb : B*Bᵀ=1) (nz : g ≠ 0)
+    (forward : (Aᵀ * (1-(2:ℝ) • (J*Jᵀ)) * B) * X = X-(2*g) • J)
+    (back : (Bᵀ * (1-(2:ℝ) • (J*Jᵀ)) * A) * X = X-(2*g) • J) :
+    let S := occupiedMean A B
+    let D := occupiedSkew A B
+    S*J = J*(g⁻¹ • (Jᵀ*(S*X))) ∧
+      g • (D*J) = D*X-J*(Jᵀ*(D*X)) := by
+  have lift (A B : Matrix m m ℝ) (a : A*Aᵀ=1)
+      (h : (Aᵀ * (1-(2:ℝ) • (J*Jᵀ)) * B) * X = X-(2*g) • J) :
+      B*X-(2:ℝ) • (J*(Jᵀ*(B*X))) = A*X-(2*g) • (A*J) := by
+    have w := congrArg (fun y => A*y) h
+    simp only [← Matrix.mul_assoc, a, Matrix.one_mul, Matrix.sub_mul, Matrix.smul_mul,
+      Matrix.mul_sub, Matrix.mul_smul] at w
+    simpa only [Matrix.mul_assoc] using w
+  have l := lift A B aa forward
+  have k := lift B A bb back
+  constructor
+  · rw [Matrix.mul_smul]
+    apply smul_right_injective _ nz
+    dsimp only
+    rw [smul_inv_smul₀ nz]
+    ext i j
+    have u := congrArg (fun P : Matrix m r ℝ => P i j) l
+    have v := congrArg (fun P : Matrix m r ℝ => P i j) k
+    simp only [occupiedMean, Matrix.smul_mul, Matrix.mul_smul, Matrix.add_mul, Matrix.mul_add,
+      Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at u v ⊢
+    linarith
+  · ext i j
+    have u := congrArg (fun P : Matrix m r ℝ => P i j) l
+    have v := congrArg (fun P : Matrix m r ℝ => P i j) k
+    simp only [occupiedSkew, Matrix.smul_mul, Matrix.mul_smul, Matrix.sub_mul, Matrix.mul_sub,
+      Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at u v ⊢
+    linarith
+
+
+/-- A common correction, fully independent of the physical query.
+This is the operator identity, before tracing any power. -/
+theorem occupied_constant_difference (A B : Matrix m m ℝ) (J : Matrix m r ℝ)
+    (g : ℝ) (nz : g ≠ 0)
+    (aa : Aᵀ*A=1) (bb : Bᵀ*B=1) (iso : Jᵀ*J=1)
+    (M : Matrix r r ℝ)
+    (act : occupiedMean A B * J=J*M)
+    (gone : g • (occupiedSkew A B * J)=0) :
+    Aᵀ * (1-(2:ℝ) • (J*Jᵀ)) * B - (1-(2:ℝ) • (J*Jᵀ)) = Aᵀ*B-1 := by
+  have z := (smul_eq_zero.mp gone).resolve_left nz
+  rw [occupiedSkew, Matrix.smul_mul] at z
+  have k := (smul_eq_zero.mp z).resolve_left (by norm_num)
+  rw [Matrix.sub_mul,sub_eq_zero] at k
+  have f : A*J=J*M := by
+    rw [occupiedMean,Matrix.smul_mul,Matrix.add_mul,k,← two_smul ℝ,
+      smul_smul] at act
+    simpa using act
+  have u : Mᵀ*M=1 := by
+    have y : (A*J)ᵀ*(A*J)=1 := by
+      rw [Matrix.transpose_mul, Matrix.mul_assoc,← Matrix.mul_assoc Aᵀ,aa,
+        Matrix.one_mul,iso]
+    rw [f,Matrix.transpose_mul,Matrix.mul_assoc,← Matrix.mul_assoc Jᵀ,
+        iso,Matrix.one_mul] at y
+    exact y
+  have q : J*Mᵀ=Aᵀ*J := by
+    have h := congrArg (fun N => Aᵀ*N*Mᵀ) f
+    simpa only [← Matrix.mul_assoc,aa,Matrix.one_mul,Matrix.mul_assoc (Aᵀ*J),
+      mul_eq_one_comm.mp u,Matrix.mul_one] using h
+  have b : Jᵀ*B=M*Jᵀ := by
+    have w : Bᵀ*J=J*Mᵀ := by
+      have v : B*J=J*M := k.trans f
+      have y := congrArg (fun N => N*Mᵀ) v
+      dsimp only at y
+      rw [Matrix.mul_assoc J,mul_eq_one_comm.mp u,Matrix.mul_one] at y
+      nth_rw 1 [← y]
+      rw [← Matrix.mul_assoc Bᵀ,← Matrix.mul_assoc Bᵀ,bb,Matrix.one_mul]
+    simpa only [Matrix.transpose_mul,Matrix.transpose_transpose] using congrArg transpose w
+  have erase : Aᵀ*(J*Jᵀ)*B=J*Jᵀ := by
+    rw [← Matrix.mul_assoc,← q, Matrix.mul_assoc (J*Mᵀ),b,
+      Matrix.mul_assoc J,← Matrix.mul_assoc Mᵀ,u,Matrix.one_mul]
+  rw [Matrix.mul_sub,Matrix.mul_one,Matrix.mul_smul,Matrix.sub_mul,Matrix.smul_mul,
+    erase]
+  abel
+
+
+set_option maxHeartbeats 1000000 in
+/-- Two absolute actions on a single column (one of them the
+transpose), three calibrations, and one occurrence of the variable
+reflection. No global agreement on unprepared work is a premise. -/
+theorem occupied_one_call (A B : Matrix m m ℝ) (X : Matrix m r ℝ)
+    (J : Fin 3 → Matrix m r ℝ) (g : Fin 3 → ℝ) (t : Fin 3 → Fin 3 → ℝ)
+    (aa : Aᵀ*A=1) (bb : Bᵀ*B=1)
+    (iso : ∀ i, (J i)ᵀ * J i=1)
+    (sep : ∀ i j, i<j → (J i)ᵀ*J j=t i j • (1 : Matrix r r ℝ))
+    (neg : ∀ i j, i<j → -(1:ℝ)/8 ≤ t i j ∧ t i j ≤ 0)
+    (sign : ∀ i, g i < 0)
+    (sample : ∀ i, (Aᵀ * (1-(2:ℝ) • (J i*(J i)ᵀ)) * B) * X = X-(2*g i) • J i)
+    (reverse : ∀ i, (Bᵀ * (1-(2:ℝ) • (J i*(J i)ᵀ)) * A) * X = X-(2*g i) • J i)
+    (K : Matrix m r ℝ) (b : ℝ) (nz : b ≠ 0) (kk : Kᵀ*K=1)
+    (forward : (Aᵀ * (1-(2:ℝ) • (K*Kᵀ)) * B) * X = X-(2*b) • K)
+    (back : (Bᵀ * (1-(2:ℝ) • (K*Kᵀ)) * A) * X = X-(2*b) • K) :
+    Aᵀ * (1-(2:ℝ) • (K*Kᵀ)) * B - (1-(2:ℝ) • (K*Kᵀ)) = Aᵀ*B-1 := by
+  have r (i : Fin 3) := occupied_column_split A B X (J i) (g i)
+      (mul_eq_one_comm.mp aa) (mul_eq_one_comm.mp bb) (sign i).ne (sample i) (reverse i)
+  have c : occupiedSkew A B*X=0 :=
+    occupied_three_probes _ _ _ J
+      (fun i => (g i)⁻¹ • ((J i)ᵀ*(occupiedMean A B*X))) g t
+      (occupied_balance A B aa bb) iso (fun i => (r i).1) (fun i => (r i).2)
+      sep neg (fun i => (sign i).le)
+  have q := occupied_column_split A B X K b
+      (mul_eq_one_comm.mp aa) (mul_eq_one_comm.mp bb) nz forward back
+  exact occupied_constant_difference A B K b nz aa bb kk _ q.1
+    (by simpa only [c,Matrix.mul_zero,sub_zero] using q.2)
+
+end OccupiedRecord
+end D0GRExecution

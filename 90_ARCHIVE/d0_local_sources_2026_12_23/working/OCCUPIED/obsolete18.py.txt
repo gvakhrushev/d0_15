@@ -1,0 +1,103 @@
+def occupied_record_word(flip,bit):
+    """The second letter in the cell is denoted t here. In the
+    two-gauge application it is the already paid e of D8. Indices
+    are parameters of whole words, not additional state bits.
+    """
+    sel="sr"[int(flip)^int(bit)]
+    b="rs"[int(bit)]
+    c="sr"[int(bit)]
+    return ("zt tz zt Xz z"+sel+" Iz zs Iz z"+b+" Iz t"+c+
+            " zr It Xz Iz ts z"+c+" It").split()
+
+
+def occupied_record_test():
+    import itertools
+    before=None
+    past={}
+    labels=np.arange(32,dtype=np.uint8)
+    j,e,r,s=[(labels//k)&1 for k in (8,4,2,1)]
+    delta=r^s
+    answer=2*(s^j)+(r^j)
+    for flip,bit in itertools.product((False,True),repeat=2):
+        word=occupied_record_word(flip,bit)
+        hist=[]
+        x=labels
+        subs=labels[:16][None,:]
+        for k,g in enumerate(word,1):
+            perm=occupied_role_letter(g)
+            x=perm[x]
+            hist.append(x[delta==0])
+            subs=np.concatenate((subs,perm[subs]),axis=0)
+            if k==16:
+                close(x&12,((e^r^((flip^bit)*delta))*8+4*(e^(flip*delta))),
+                      "old status cleared on both occupied wires")
+                close(x&12,x[labels^8]&12,"nothing outside the one role")
+                need(np.all((x&19)!=(x[labels^8]&19)),"the role itself has the distinction")
+        target=np.array([1,bit,bit,0],dtype=np.uint8)[answer]^j
+        need(np.array_equal(x,(labels&16)^(target*16+8*j+4*(e^(flip*delta))+answer)),
+             "actual output, old work flag and addressable eight-state label")
+        close(((x>>4)^(labels>>4))^np.array([1,bit,bit,0],dtype=np.uint8)[x&3],j,
+              "both yes and no responses with one previous orientation")
+        need(set(map(int,(x[:16]&19)))=={0,1,2,3,16,17,18,19},
+             "actual sharp answers exhaust the one signed role")
+        close((x>>2)%2^(flip*delta),e,"recoverability on every occupied input")
+        if before is None:
+            before=np.array(hist)
+        need(np.array_equal(hist,before),"all histories coincide until a disagreement")
+        if flip:
+            old=past[bit]
+            close(x^old[1],4*delta,"one change in the work return, none on the signed answer")
+            need([k for k in range(18) if word[k]!=old[0][k]]==[4],"only command five changed")
+        else:
+            past[bit]=word,x.copy()
+        # Leave flexible the orientation on each split outcome
+        # and whether the flag is kept or returned through the verdict.
+        # Retain all other unsigned names, the fresh convention and
+        # recoverability of j given the changed orientation and pair.
+        candidate=((subs&11)==(j*8+answer)[:16])
+        valid=np.where(np.all(candidate,axis=1))[0]
+        trial=subs[valid]
+        cases=[]
+        for i,u in itertools.product((0,1),repeat=2):
+            changed=(np.array([1,i,u,0],dtype=np.uint8)[answer]^j)[:16]
+            for alt in (0,1):
+                required=(8*j+4*(e^(alt*delta))+answer)[:16]+16*changed
+                cases.extend(map(int,valid[np.all(trial==required,axis=1)]))
+        need(cases==[(1<<18)-1],"no deletions with either flag convention, either answer on each mismatch")
+        print("Minimal retained pair, 18 operations through the old Omega8",flip,bit,
+              "unsigned returns fixing j,h",len(valid),"remaining legal subwords",cases,flush=True)
+def occupied_record_literal(main_word,sign,command,seed,identity):
+    """Eighteen real commands, addressed to e on the D7 control.
+    Every regular role, including its orientation, is in the trace.
+    """
+    ids=np.arange(64)
+    pack=((ids>>1)&24)|(ids&7)
+    base=np.concatenate((identity,seed),axis=1)
+    steps=[]
+    for op in [("X",2,0),("G",2,0),("X",1,0),("G",1,0)]+main_word:
+        base=command(base,op)
+        opmat=np.einsum("...i,i->...",np.asarray(command(identity,op),dtype=float),a**np.arange(4))
+        steps.append(np.kron(np.eye(2),opmat))
+    U0=np.zeros((64,80,4),dtype=object)
+    for k in (0,1):
+        U0[32*k:32*k+32,32*k:32*k+32]=base[:,:32]
+        U0[32*k:32*k+32,64+8*k:72+8*k]=base[:,32:]
+    records=None
+    for flip in (False,True):
+        for bit in (False,True):
+            ops=steps.copy()
+            W=U0
+            actual=[]
+            for gate in occupied_record_word(flip,bit):
+                out=occupied_role_letter(gate)[pack].astype(int)
+                dest=((out&24)<<1)|(ids&8)|(out&7)
+                src=np.argsort(dest)
+                W=W[src]
+                ops.append(np.eye(64)[src])
+                actual.append(W[:,64:])
+            if records is None:
+                records=np.asarray(actual)
+            need(np.array_equal(records,np.asarray(actual)),"identical prepared prefixes in the complete word")
+            first=W[ids,ids].sum(axis=0)
+            cost=occupied_count(ops,order_mask=32)
+            print("Old role with full outcome",sign,flip,bit,"bill",cost,"moment",first.tolist(),flush=True)

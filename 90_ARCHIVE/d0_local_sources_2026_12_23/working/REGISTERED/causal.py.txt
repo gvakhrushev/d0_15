@@ -1,0 +1,397 @@
+def occupied_issue():
+    """Reading any smaller group of paid golden letters. Use exact ranks
+    at each fixed number of Bs, without rounding the two golden masses.
+    """
+    def profile(cut, words):
+        w = np.array([bin(int(i)).count('1') for i in range(words)])
+        return np.bincount((w[:,None]+w)[cut], minlength=2*(words.bit_length()-1)+1)
+    def accepted(profile, wires):
+        """Division by (1+X) once per unread wire, and binomial bounds."""
+        v = [int(x) for x in profile]
+        if len(v)-1 < wires:
+            return True
+        while len(v) > wires+1:
+            for j in range(1,len(v)):
+                v[j] -= v[j-1]
+            if v.pop() != 0:
+                return False
+        return all(0 <= c <= math.comb(wires,k) for k,c in enumerate(v))
+    for length in range(2,8):
+        x = np.arange(2**length)
+        ids = (x, np.array([bin(int(i)).count('1') for i in x]),
+               x % (1<<(length-1)))
+        for s,label in enumerate(ids):
+            cut = label[:,None] == label[None,:]
+            vec = profile(cut,len(x))
+            minimum = 2*(length-1 if s==2 else length)
+            if s==0:
+                need(list(vec)==[math.comb(length,j//2) if j%2==0 else 0
+                                 for j in range(1+2*length)],"literal equality polynomial")
+            for spare in (0,1,4,9):
+                full = np.convolve(vec,[math.comb(spare,i) for i in range(spare+1)])
+                need(accepted(full,minimum) and not accepted(full,minimum-1),
+                     "exact output capacity, including all extra occupied letters")
+    # The causal bound tolerates shared randomness or entangled ancillary
+    # registers. For two sites use an extremal non-signalling noise table.
+    for mask in range(4):
+        for errors in (0,1,11):
+            total = 31
+            def distribution(x):
+                out = Counter()
+                out[(1-(x&1),1-(x>>1))] = 2*(total-errors)
+                for a in (0,1):
+                    out[a,a^int(x==3)] += errors
+                return out
+            def marginal(x,i):
+                return sum(t for s,t in distribution(x).items() if s[i])
+            for i in range(2):
+                one = mask & (1<<i)
+                need(marginal(mask,i)==marginal(one,i),"unchanged local marginal")
+            distance = abs(distribution(mask)[1,1]-2*total*int(mask==0))
+            eps = max(2*total-distribution(0)[1,1],
+                      distribution(1)[1,1],distribution(2)[1,1])
+            need(distance<=2*eps,"extension from identical and isolated old tests")
+    print("Occupied comparison: minimum joint wires = all, partial-readout control and two-site causal bound",
+          flush=True)
+
+
+def occupied_alias(length, ruler, exception):
+    """Each paid number is 4*c+2*r+s, 0<=c<858. Terminal origins
+    stay distinct. The off-diagonal partner has every r flipped.
+    """
+    old = np.arange(4**length)
+    scale = 4**np.arange(length)
+    digits = old[:,None]//scale%4
+    r = digits//2
+    flag = (digits%2).sum(axis=1)%2
+    live = (r==r[:,:1]).all(axis=1) & (flag==int(ruler==exception))
+    partner = np.where(live,(digits^2) @ scale,old)
+    turn = np.roll(digits,1,axis=1) @ scale
+    need(np.all(digits[partner[live]]!=digits[live])
+         and np.array_equal(partner[partner],old),"aliases differ at every place")
+    need(np.array_equal(partner[turn],turn[partner]),"unique next early class")
+    need(live.sum()==2**length,"same early rank for every rule")
+    # For any fixed literal B on the diagonal all forward and inverse
+    # turns are the same, including the all-input alternative.
+    motion = old
+    for k in range(length):
+        need(not np.any(live & (motion==partner)),
+             "no diagonal orbit ever enters a hidden pair")
+        motion = turn[motion]
+    # Delete any one place in the two occupancies and count the early
+    # additional passes on all remaining coordinates. Every smaller
+    # marginal is a further projection.
+    partial = []
+    for i in range(length):
+        left = np.delete(digits[live],i,axis=1) @ scale[:-1]
+        right = np.delete(digits[partner[live]],i,axis=1) @ scale[:-1]
+        partial.append(tuple(sorted(zip(left.tolist(),right.tolist()))))
+    return partner,turn,partial
+
+
+def whole_pair_result():
+    from fractions import Fraction
+    result = []
+    for n in (2,3,4,5,6,7,8):
+        marginals = {}
+        for exception in (-1,1,0):
+            coefficients = []
+            for ruler in (0,1):
+                swap,turn,partial = occupied_alias(n,ruler,exception)
+                old = np.arange(len(turn))
+                need(partial==marginals.setdefault(ruler,partial),
+                     "same success on all proper marginal measurements")
+                m = 1+(swap!=old).astype(int)
+                d = turn==old
+                need(np.count_nonzero(d)==4,"literal count includes every old receipt")
+                j = int(m[d].sum())
+                if n<=4:
+                    cut = (old[:,None]==old)|(old[:,None]==swap)
+                    need(np.all(cut.sum(axis=0)==m) and np.all(cut.sum(axis=1)==m),
+                         "conditional count on each paid input")
+                    need(np.array_equal(cut,cut[turn][:,turn]),"both lines see the same class")
+                    need(np.array_equal(cut[turn,old],d),
+                         "all unmodified responses on the live diagonal")
+                    need(int((cut & cut[turn]).sum())==j,"joint price from actual pairs")
+                    # Check the hidden leakage ranks, including changes of the
+                    # true sign. On one private origin all labels have equal
+                    # weight. A and C are literally diagonal before comparison.
+                    for flip in (0,1):
+                        size = 1<<n
+                        sign = np.arange(size)
+                        up = (((sign*2)%size)+(sign>>(n-1))) ^ flip
+                        fixed = up==sign
+                        lost = visible = held = 0
+                        for state in (False,True):
+                            times = int((fixed==state).sum())
+                            nxt = cut[turn] & bool(state)
+                            f = (cut & ~nxt).astype(np.int64)
+                            live = np.diag(np.diag(f))
+                            hidden = f-live
+                            # Products of the diagonal operators on the
+                            # pair basis are entrywise in these masks.
+                            need(np.all(hidden-hidden**2==0),"zero epsilon on all unknown columns")
+                            need(np.all(np.diag(f)==(1-d*int(state))),"same live loss")
+                            lost += times*int(f.sum())
+                            visible += times*int(live.sum())
+                            held += times*int(hidden.sum())
+                        need(lost==visible+held and
+                             visible==size*len(old)-8*(1-flip) and
+                             held==size*2**n-2*(j-4)*(1-flip),
+                             "rank beyond the tag is counted on every old address")
+                        need(size*int(cut.sum())-lost==2*j*(1-flip),
+                             "complete two-contact positive covariance")
+                    # A sign on a registered address is diagonal. All
+                    # column-wise tag errors vanish even inside the alias.
+                    if n==2:
+                        pair = (turn[:,None]*len(old)+old).ravel()
+                        u = np.eye(len(pair))[np.argsort(pair)]
+                        port = np.diag(cut.ravel().astype(float))
+                        zbit = product(u.T,2*port-np.eye(len(pair)),u)
+                        y = product(port,zbit)
+                        ok = np.flatnonzero(cut.ravel())
+                        m0 = y[:,ok]
+                        proj = np.eye(len(pair))[:,ok]*np.diag(zbit)[ok]
+                        e = 2*p**3*np.sum((m0-proj)**2,axis=0)
+                        need(np.max(e)==0.,"all occupied basis tags and their true signs")
+                        different = np.flatnonzero(np.diag(zbit)[ok]<0)
+                        equal = np.flatnonzero(np.diag(zbit)[ok]>0)
+                        x = np.eye(len(pair))[:,ok[[different[0],equal[0]]]].sum(axis=1)/math.sqrt(2)
+                        z0 = np.einsum("ij,j->i",zbit,x)
+                        delta = np.einsum("ij,j->i",port,z0)-x*np.dot(x,z0)
+                        close(2*p**3*np.dot(delta,delta),2*p**3,"unregistered superposition control")
+                coefficients.append(Fraction(j,4))
+            need(coefficients==({-1:[2,2],1:[2,1],0:[1,2]}[exception]
+                                if n%2==0 else [Fraction(3,2)]*2),
+                 "whole paid increments, exact before dividing by the common gain")
+            if n==4:
+                result.append([int(x) for x in coefficients])
+    need(3432==4*858,"old receipt multiplicity")
+    print("All proper substitutions, identical diagonal trajectories, hidden rank and gains",
+          result,flush=True)
+    return np.array(result,dtype=int)
+
+
+def issue_average():
+    """Exact finite sum over independent local recodings. Keep every
+    invalid coordinate in the operator. No hardware averaging is assumed.
+    """
+    from fractions import Fraction
+    for v,n in ((3,3),(4,2)):
+        alphabet = v+1
+        dim = alphabet**n
+        place = alphabet**np.arange(n)
+        word = np.arange(dim)[:,None]//place%alphabet
+        valid = (word<v).all(axis=1)
+        basis = np.zeros((alphabet,alphabet),dtype=int)
+        basis[:v,:v] = v*np.eye(v,dtype=int)-1
+        top = np.array([[1]],dtype=int)
+        for i in range(n):
+            top = np.kron(basis,top)
+        group = np.array([u+(v,) for u in permutations(range(v))])
+        maps = np.array([np.sum(np.array(lst)[np.arange(n),word]*place,axis=1)
+                         for lst in tuples(group,repeat=n)])
+        old = np.arange(dim)
+        shift = np.roll(word,1,axis=1)
+        turns = []
+        for key in group:
+            image = shift.copy()
+            image[:,0] = key[shift[:,0]]
+            turns.append((image @ place, int((key[:v]==np.arange(v)).sum())))
+        codes = (word.sum(axis=1)%v)
+        sheets = (np.eye(dim,dtype=int),
+                  np.ones((dim,dim),dtype=int),
+                  (((old[:,None]*7+old[None,:]**2)%11)<3).astype(int),
+                  ((codes[:,None]==codes)&valid[:,None]&valid).astype(int))
+        for index,sea in enumerate(sheets):
+            moment = sea @ sea.T
+            numerator = int((moment*top).sum())
+            c = Fraction(numerator,(v*(v-1))**n)
+            need(c>=0 and (index not in (0,1) or c==1-index),"nonnegative centered component")
+            if index in (0,3):
+                rank = int(sea[valid].sum())
+                need(Fraction((v-n)*rank,v*(v-1)**n)<=c<=Fraction(rank,(v-1)**n),
+                     "upper and lower bound from all isolated substitutions")
+            price = []
+            for turn,fix in turns:
+                trace = moment[maps,maps[:,turn]].sum(axis=1)
+                price.append((Fraction(int(trace.sum()),len(maps)),fix))
+            need(all(j-price[0][0]==c*(f-price[0][1]) for j,f in price),
+                 "full cyclic answer for general early bit under independent re-encodings")
+        print("Old-name finite mean",v,n,len(maps),"coordinate changes, all sectors retained",
+              flush=True)
+
+
+
+def real_turn():
+    """Compare full feedback on a varying rank at the actual reversal.
+    A common-use port is carried as an orthogonal summand with no new
+    record. Both directions and the delayed summand are retained.
+    """
+    order = np.array([1,2,3,0])
+    x = np.arange(16)
+    a,b = x//4,x%4
+    active = a==b
+    forward = np.eye(len(x))[np.argsort(4*order[a]+b)]
+    place = np.argsort(~active)
+    names = np.eye(len(x))[place]
+    port = np.diag(np.arange(len(x))<4).astype(float)
+    p0 = np.diag(active.astype(float))
+    close(product(names.T,port,names),p0,"same promptly reusable name on the material port")
+    close(product(names.T,names),np.eye(len(x)),"exact earlier and rejected records")
+    u = product(names,forward,names.T)
+    f0 = product(p0,forward.T,np.eye(len(x))-p0,forward,p0)
+    close(product(names,f0,names.T),product(port,u.T,np.eye(len(x))-port,u,port),
+          "conjugacy of the environmental feedback, not observer filtering")
+    image = product(forward,p0,forward.T)
+    zeta = z
+    j = -math.log1p(-zeta)
+    def fee(a):
+        losses = [product(image,np.eye(len(x))-a,image),
+                  product(a,np.eye(len(x))-image,a)]
+        return -sum(np.linalg.slogdet(np.eye(len(x))-zeta*f)[1] for f in losses)/j
+    cheaper = 0
+    for i in np.flatnonzero(~active):
+        w = np.eye(len(x))[i]
+        step = fee(p0+np.outer(w,w))-fee(p0)
+        close(step,1-2*image[i,i],"one finite rank step on both true transfers",1.e-8)
+        cheaper += int(step<0)
+    need(cheaper==4,"dropping four real constraints would allow four cheaper channels")
+    # Test the exact determinant threshold with noncommuting projectors.
+    for c in (p*p,0.23,z):
+        zeta,j = c,-math.log1p(-c)
+        for i in (.125,.5,.9375):
+            w = math.sqrt(i)*np.eye(len(x))[4]+math.sqrt(1-i)*np.eye(len(x))[8]
+            close(fee(p0+np.outer(w,w))-fee(p0),
+                  1-2*math.log1p(c/(1-c)*i)/j,"rank step on a mixed direction",1.e-8)
+    print("Turn: unchanged medium when the label basis is split, four forbidden cheaper directions",
+          flush=True)
+
+
+
+def two_use_full_cost():
+    """A complex excess direction on the first and last contacts can
+    disappear from the FULL price. A genuine interior direction is paid.
+    Use one true cyclic movement of two slots with all wrong words.
+    """
+    a0 = np.arange(16)
+    name = a0[:,None]//np.array([4,1])%4
+    after = name[:,0]+4*name[:,1]
+    old = np.arange(256)
+    first,second = old//16,old%16
+    move = np.eye(256)[16*after[first]+second]
+    di = np.eye(256)[:,17*a0]
+    hold = (first==second)&(after[first]==first)
+    k = int(np.sum(hold))
+    need(k==4 and np.all(after[after]==a0),"one clock in both directions")
+    letter = np.array([p*p,p**3,p**3,p**4])
+    mu = np.kron(letter,letter)
+    rho = np.kron(mu,mu)
+    close(rho.sum(),1.,"all unconditioned address weights")
+    low = float(rho[hold].sum())
+    v = np.zeros(256,dtype=complex)
+    v[16],v[31] = math.sqrt(p),1j*p
+    u = move[:,16]*math.sqrt(p)+1j*p*move[:,31]
+    w = move[:,16]*p-1j*math.sqrt(p)*move[:,31]
+    extra = np.column_stack([di,v])
+    for z0 in (2.**-20,p*p,.81):
+        j1 = -math.log1p(-z0)
+        def work(before,then):
+            a = before[np.argmax(move,axis=1)]
+            overlap = product(then.conj().T,a)
+            gram = product(overlap.conj().T,overlap)
+            loss = np.eye(len(gram))-gram
+            spectrum = np.linalg.eigvalsh(loss)
+            close(np.max([max(spectrum)-1.,-min(spectrum),0.]),0.,"bounded loss eigenvalues")
+            mass = np.einsum("ij,i,ij->",product(before,gram),rho,before.conj()).real
+            fee = -np.log1p(-z0*spectrum).sum()/j1
+            return fee,mass
+        for middle,hidden in ((di,0.),(np.column_stack([di,w]),0.),
+                              (np.column_stack([di,u]),1.),
+                              (np.column_stack([di,math.sqrt(p)*u+p*w]),p)):
+            # The full input, two actual contacts, full output and two-way
+            # heat share the same movement. Only prompt sector ranks vary.
+            r1,r2 = extra.shape[1],middle.shape[1]
+            left,lmass = work(extra,middle)
+            right,rmass = work(middle,extra)
+            absolute = 256-r1+left+right
+            reference = 256-16+2*(16-k)
+            saving = 2*np.log1p(z0*hidden/(1-z0))/j1
+            close(absolute-reference,(r2-16)-saving,"all endpoint ranks and two-use excess")
+            if hidden==0.:
+                close([lmass,rmass],[low,low],"mandatory survivor mass")
+            else:
+                need(min(lmass,rmass)>low,"a hidden survivor is seen at two uses")
+    print("Double-use floor, full paid endpoints and fractional extra survival, correct",flush=True)
+
+
+
+
+def common_parent_test():
+    """Separate a true shared parent test, complete controller on the
+    occupied memory, and a changed transfer at a retained interface."""
+    def defect(c):
+        return np.trace(c)-np.sum(np.abs(c)**2)
+    n = 4
+    eye = np.eye(n)
+    a = eye[:,:2].astype(complex)
+    b = (eye[:,:3]+1j*eye[:,[2,3,0]])/math.sqrt(2)
+    c0 = product(a,a.T.conj())
+    c1 = product(b,b.T.conj())
+    nested = np.diag([1.,1.,1.,0.])
+    direct = np.vstack([math.sqrt(p)*eye,p*eye])
+    for second in (c1,nested,c0):
+        total = np.block([[c0,np.zeros((n,n))],[np.zeros((n,n)),second]])
+        parent = product(direct.T,total,direct)
+        close(defect(total),0.,"full occupied branches")
+        close(defect(parent),p**3*np.sum(abs(c0-second)**2),
+              "parent compression sees the hidden contrast")
+        rank_difference = abs(np.trace(c0-second))
+        need(defect(parent).real+1.e-13>=p**3*rank_difference,
+             "minimal variance beyond a hidden re-encoding")
+        if second is nested:
+            close(defect(parent),p**3,"sharp bound")
+        for z0 in (z,p*p,.9):
+            def price(C):
+                return -np.linalg.slogdet(np.eye(len(C))-z0*C)[1]
+            close(price(total),price(c0)+price(second),"all exposed sectors are paid")
+            order = np.r_[n:2*n,0:n]
+            close(price(total),price(total[order][:,order]),"settings are not external choices")
+    # All inherited directions are identical here. A new direction in
+    # one of the children is not limited by the ancestor projection.
+    old = eye[:,:3]
+    free = c0+np.diag([0.,0.,0.,1.])
+    close(product(old.T,c0,old),product(old.T,free,old),"no invented control of the complement")
+    close(np.trace(free)-np.trace(c0),1.,"one untested hidden degree")
+    # The same omitted origin r bit as in (75). Its hidden loss changes
+    # on the filled subset whenever the physical claim flips the old sign.
+    for k in (2,4,6):
+        out,turn,_ = occupied_alias(k,1,-1)
+        old0 = np.arange(len(turn))
+        active = (out!=old0)
+        born = (turn==old0) & active
+        sign = np.arange(2**k)
+        rot = (2*sign)%len(sign)+sign//(len(sign)//2)
+        change = np.outer(born,sign==rot)
+        # A flipped version has zero fixed signs. Each old name across
+        # all 858 copies contributes either the same projector or one
+        # additional loss in the marked direction.
+        need(not np.any((rot^1)==sign) and int(change.sum())==8,"true phase and 4x2 returns")
+        # Form the parent only on the hidden support.
+        keep = np.outer(active,np.ones(len(sign),dtype=bool))
+        left = (1-change[keep]).astype(float)
+        right = np.ones_like(left)
+        mixed = p*left+p*p*right
+        close(np.sum(mixed*(1-mixed)),8*p**3,"actual hidden variation detected at a parent")
+    # A finite binary tree of genuine descendants, with old directions aligned.
+    nodes = [c0,c1,nested,c0,free,c1,c0,free]
+    variance = 0.
+    while len(nodes)>1:
+        mass = [p**((len(nodes)//2).bit_length()-1+bin(i).count('1')) for i in range(len(nodes)//2)]
+        close(sum(mass),1.,"conditional old prefix law")
+        for i,w in enumerate(mass):
+            variance += w*p**3*float(np.sum(abs(nodes[2*i]-nodes[2*i+1])**2))
+        nodes = [p*x+p*p*y for x,y in zip(nodes[::2],nodes[1::2])]
+    close(defect(nodes[0]),variance,"whole-tree variance accounting")
+    print("Conditional common parent sees a hidden rank change of 8, full controller trace unchanged",flush=True)
+

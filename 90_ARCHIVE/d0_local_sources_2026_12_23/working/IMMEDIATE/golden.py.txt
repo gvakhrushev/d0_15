@@ -1,0 +1,90 @@
+def predictive_gap():
+    """The earliest possible prediction from one true name and the
+    actual mismatch bits. Include both genuine pair codes and AA, BB.
+    """
+    from fractions import Fraction
+    dot=lambda u,v: np.einsum('i,i->',u,v)
+    def letter(d):
+        words = np.indices((2,)*(2*d)).reshape((2*d,-1)).T
+        mu = p**(2*d+words.sum(axis=1))
+        good = np.all(words[:,::2]!=words[:,1::2],axis=1)
+        close(mu.sum(),1.,"unconditional old letter")
+        close(dot(mu,mu),(p*p+p**4)**(2*d),"literal probability")
+        need(np.sum(good)==2**d,"genuine occupied names")
+        return mu,np.where(good)[0]
+    for d in (1,2,3,4,6):
+        mu,valid=letter(d)
+        a,b=np.sort(mu)[-2:]
+        need(2*b+a<=1.+1.e-12,"at most half of a true mismatch")
+        if d==1:
+            close(2*b+a,1.,"tight golden inequality")
+            continue
+        extra = dot(mu[valid[:len(valid)//2]],mu[valid[:len(valid)//2]])
+        close(extra/(dot(mu,mu)),.5*(2/5)**d,"early prediction error on one used slot")
+        # Compute the optimal binary error independently in every
+        # conditioned fibre. In particular, never drop malformed letters.
+        timely = np.zeros(len(mu))
+        eligible=valid[:len(valid)//2]
+        timely[eligible]=mu[eligible.reshape(-1,2)[:,::-1].ravel()]
+        error = dot(mu,np.minimum(timely,1-mu-timely))
+        close(error,extra,"optimal one-name predictor")
+        eps=2*extra/(dot(mu,mu))+(extra/(dot(mu,mu)))**2
+        if d==6:
+            exact = (1+Fraction(1,2)*Fraction(2,5)**d)**2-1
+            close(eps,float(exact),"full error relative to literal contact")
+            print("Earlier use, d=6 relative prediction error at two occupied slots",exact,eps,
+                  "larger d retain the same two different Einstein residuals",flush=True)
+    # Direct product example with the full d=2 alphabet on both slots.
+    mu,valid=letter(2)
+    n=len(mu)
+    ranks=np.arange(n)
+    mix=np.outer(mu,mu).ravel()
+    q=np.arange(n*n)
+    old=np.column_stack(np.unravel_index(q,(n,n)))
+    a,b=np.unravel_index(np.arange(len(q)**2),(len(q),len(q)))
+    prob=mix[a]*mix[b]
+    truth=(old[a]!=old[b]) @ np.array([1,2])
+    for j in (0,1):
+        blocks = []
+        for i in (0,1):
+            cut = np.eye(n,dtype=bool)
+            indices=valid[2*j:2*j+2] if i else valid[:2]
+            cut[indices,indices[::-1]]=True
+            blocks.append(cut[old[a,i],old[b,i]])
+        ok=blocks[0]&blocks[1]
+        label=4*a+truth
+        need(max(np.bincount(label[ok]))==1,"the old pair is recoverable on prompt columns")
+        def wrong(values):
+            split = np.bincount(label,weights=values*ok,minlength=4*n*n)
+            mass = np.bincount(label,weights=values,minlength=4*n*n)
+            return np.minimum(split,mass-split).sum()
+        close(wrong(prob),np.sum(prob[ok & (truth!=0)]),"best predictor, actual golden distribution")
+        close(wrong(prob),((1+.5*(2/5)**2)**2-1)*(dot(mu,mu))**2,
+              "relative error from the probability of equal words")
+        close(wrong(np.ones_like(prob)),int(ok.sum()-n*n),"rank error with one vote per name")
+        # A genuine exchange on valid names; all the other names survive.
+        g = ranks.copy()
+        g[valid]=valid[::-1]
+        step = np.ravel_multi_index((old[:,1],g[old[:,0]]),(n,n))
+        further=step[a]*n*n+b
+        need(np.max(abs(prob[further]-prob))<1.e-14,"same preparation after transfer")
+        both=ok & ok[further]
+        literal=(truth==0) & (truth[further]==0)
+        need(np.all(~literal|both),"all required coincidences continue twice")
+        need(np.sum(prob[both & ~literal]) <= 2*wrong(prob)+1.e-12,
+             "two physical passages have bounded excess")
+        need(both.sum()-literal.sum()<=2*wrong(np.ones_like(prob)),
+             "two-use price controlled by early count")
+    # At least three distinct symbols. No diagonal entry is assumed
+    # in the reduced test. Each old name must have some usable partner.
+    for d in (3,4):
+        t=np.eye(d,dtype=bool)
+        count=0
+        for read in tuples((0,1),repeat=2*d):
+            rule=np.array(read,dtype=bool).reshape(d,2)
+            prompt=rule[np.arange(d)[:,None],(~t).astype(int)]
+            if prompt.any(axis=1).all() and np.all((prompt&~t).sum(axis=1)<=1):
+                count+=1
+                need(np.array_equal(prompt,t),"predictability, coverage and truthful decoder")
+        need(count==1,"no selected deadline for an individual name")
+    print("Exact old-name recovery and coverage force literal timing with one local predictor",flush=True)

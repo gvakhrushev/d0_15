@@ -1,0 +1,165 @@
+
+namespace ThreeRecords
+
+open RegisteredWork
+
+/-- Both wires can be read separately after the check for occupancy.
+Coordinates are expressed in the two physical decoding frames. -/
+def code : Option Bool → Bool × Bool
+  | none => (false,true)
+  | some b => (b,b)
+
+def read (l : Bool) (p : Bool × Bool) : Option Bool :=
+  if p.1 ^^ p.2 then none else some (if l then p.2 else p.1)
+
+theorem correct_reading (l : Bool) (x : Option Bool) : read l (code x) = x := by
+  cases x with
+  | none => rfl
+  | some b => cases l <;> cases b <;> rfl
+
+def protocol : VerificationProtocol where
+  State := Option Bool
+  Record := Bool × Bool
+  Line := Bool
+  Catalogue := Bool
+  record := code
+  compare l _ x y := decide (read l x ≠ read l y)
+
+theorem contract : VerificationContract protocol where
+  state_nontrivial := ⟨none,some true, by intro h; cases h⟩
+  line_nontrivial := inferInstanceAs (Nontrivial Bool)
+  catalogue_nonempty := inferInstanceAs (Nonempty Bool)
+  correct := by
+    intro l c x y
+    change decide (read l (code x) ≠ read l (code y)) = decide (x ≠ y)
+    apply Bool.eq_iff_iff.mpr
+    simp only [decide_eq_true_eq,correct_reading]
+    exact Iff.rfl
+
+/-- The two complementary possibilities if both readouts are sharp,
+each has only two coordinates and the unrecorded pair is separate.
+r and s are squared overlaps of local output zero with the blank. -/
+theorem only_two_blank_codes (r s : ℝ) (empty0 : r*s=0)
+    (empty1 : (1-r)*(1-s)=0) :
+    (r=0 ∧ s=1) ∨ (r=1 ∧ s=0) := by
+  rcases mul_eq_zero.mp empty0 with e|e
+  · left
+    rw [e,sub_zero,one_mul] at empty1
+    exact ⟨e,(sub_eq_zero.mp empty1).symm⟩
+  · right
+    rw [e,sub_zero,mul_one] at empty1
+    exact ⟨(sub_eq_zero.mp empty1).symm,e⟩
+
+/-- At the second working comparison, the selector has access to both
+stored wires and the old status. A zero selector chooses the common block. -/
+def chooseSecond (branch z r s : Bool) := (r ^^ s) && (z ^^ branch)
+
+def common (branch : Bool) (z b : Bool) :=
+  (code (some b), chooseSecond branch z b b)
+
+/-- Unscaled second trace. The constant 8d is retained on both branches. -/
+noncomputable def moment (d k : ℝ) (branch : Bool) (x y : ℝ) :=
+  let c := (k+2*x+2*y)^2
+  if branch then 8*(d-4*(1-c)) else 8*d
+
+noncomputable def response (d k u : ℝ) (branch : Bool) :=
+  (moment d k branch u 0 - moment d k branch (-u) 0,
+   moment d k branch 0 u - moment d k branch 0 (-u))
+
+theorem contrast (d k u : ℝ) :
+    response d k u false = (0,0) ∧
+    response d k u true = (256*k*u,256*k*u) := by
+  constructor <;> apply Prod.ext <;> simp [response,moment] <;> ring
+
+theorem three_record_result (d k u : ℝ) (hk : 0 < k) (hu : 0 < u) :
+    VerificationContract protocol ∧
+    (∀ a, M1ClassAdmissible (declared protocol (response d k u)) a) ∧
+    (∀ l, ¬ M1ClassAdmissible (outsourced protocol (response d k u)) l) ∧
+    (¬ ∃ b, M1Forced (fun w => ∃ branch, common branch = common false ∧
+          response d k u branch = w) b) := by
+  have diff : response d k u false ≠ response d k u true := by
+    rw [(contrast d k u).1, (contrast d k u).2]
+    exact fun e => (show 0 < 256*k*u by positivity).ne (congrArg Prod.fst e)
+  have h : common true = common false := by
+    funext z b
+    cases b <;> rfl
+  refine ⟨contract, ?_, ?_, ?_⟩
+  · intro a i j
+    exact Prod.ext (m1_as_verifiability_necessity contract a.2 i j) rfl
+  · intro l eq
+    exact diff (congrArg Prod.snd (eq (false,false) (true,false)))
+  · exact non_singleton_class_not_M1Forced _ ⟨false,rfl,rfl⟩ ⟨true,h,rfl⟩ diff
+
+end ThreeRecords
+
+#print axioms ThreeRecords.contract
+#print axioms ThreeRecords.only_two_blank_codes
+#print axioms ThreeRecords.contrast
+#print axioms ThreeRecords.three_record_result
+
+namespace SameReceipt
+
+open RegisteredWork
+
+/-- The two logical arguments may disagree. They are old records.
+Every reader can read either argument on their own copy. -/
+abbrev Pair := Bool × Bool
+
+def encode (a : Pair) : Pair × Pair := ((a.1,a.1),(a.2,a.2))
+
+def readBoth (l : Bool) (t : Pair × Pair) : Pair :=
+  if l then (t.1.1,t.2.1) else (t.1.2,t.2.2)
+
+def test : VerificationProtocol where
+  State := Pair
+  Record := Pair × Pair
+  Line := Bool
+  Catalogue := Bool
+  record := encode
+  compare l _ x y := decide (readBoth l x ≠ readBoth l y)
+
+theorem contract : VerificationContract test where
+  state_nontrivial := inferInstanceAs (Nontrivial Pair)
+  line_nontrivial := inferInstanceAs (Nontrivial Bool)
+  catalogue_nonempty := inferInstanceAs (Nonempty Bool)
+  correct := by
+    intro l c x y
+    change decide (readBoth l (encode x) ≠ readBoth l (encode y)) = decide (x ≠ y)
+    change Bool at l
+    cases l <;> rfl
+
+def slot (free : Bool) (p : Pair) : Pair :=
+  let agree := (!p.1) ^^ p.2
+  (p.2 ^^ (if free then true else agree),!agree)
+
+def saved (free : Bool) (x : Pair) :=
+  (slot free (encode x).1,slot free (encode x).2)
+
+noncomputable def normalizedTilt (p : ℝ) (free : Bool) :=
+  if free then (1-3*p)/5 else (10-8*p)/29
+
+theorem same_receipt_not_enough (p : ℝ) (lo : 1/2 < p) (hi : p < 1) :
+    VerificationContract test ∧ saved true = saved false ∧
+    (∀ a, M1ClassAdmissible (declared test (normalizedTilt p)) a) ∧
+    (∀ l, ¬ M1ClassAdmissible (outsourced test (normalizedTilt p)) l) ∧
+    (¬ ∃ v, M1Forced (fun w => ∃ driver, saved driver = saved false ∧
+                normalizedTilt p driver = w) v) := by
+  have h : saved true = saved false := by
+    funext x
+    rcases x with ⟨a,b⟩
+    cases a <;> cases b <;> rfl
+  have e : normalizedTilt p false ≠ normalizedTilt p true := by
+    simp [normalizedTilt]
+    linarith
+  refine ⟨contract,h,?_,?_,?_⟩
+  · intro a b c
+    exact Prod.ext (m1_as_verifiability_necessity contract a.2 b c) rfl
+  · intro l x
+    exact e (congrArg Prod.snd (x (false,false) (true,false)))
+  · exact non_singleton_class_not_M1Forced _ ⟨false,rfl,rfl⟩ ⟨true,h,rfl⟩ e
+
+end SameReceipt
+
+#print axioms SameReceipt.contract
+#print axioms SameReceipt.same_receipt_not_enough
+

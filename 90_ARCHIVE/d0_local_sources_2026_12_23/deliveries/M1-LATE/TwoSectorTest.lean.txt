@@ -1,0 +1,47 @@
+import Mathlib.Tactic
+import D0.Foundation.PopperianBootstrap
+
+open D0.Foundation.VerifiabilityNecessity D0.Foundation.PopperianBootstrap
+
+namespace TwoSectorTest
+
+/-- Sector and observed word, stored together on either implementation. -/
+def tape (n : Nat) : VerificationProtocol where
+  State := Bool × (Fin n → Bool)
+  Record := Bool × (Fin n → Bool)
+  Line := Bool
+  Catalogue := Bool
+  record := id
+  compare l _ x y := if l then decide (y ≠ x) else decide (x ≠ y)
+
+theorem recorded (n : Nat) : KillingTest (tape n) where
+  prediction_violation := by
+    exact ⟨(false, fun _ => false), (true, fun _ => false), by
+      intro h
+      have z : false = true := congrArg Prod.fst h
+      contradiction⟩
+  two_witnesses := ⟨false,true,by intro h; change false = true at h; contradiction⟩
+  runnable := ⟨false⟩
+  verdict := by
+    intro l c x y
+    change Bool at l
+    change Bool × (Fin n → Bool) at x y
+    cases l
+    · rfl
+    · simp [tape, ne_comm]
+
+/-- Both sectors share the same tape. A pairing of closed weights
+is compatible with exact comparison of the prepared terminal records. -/
+theorem retained_with_zero (n : Nat) {ι : Type} [Fintype ι]
+    (flip : ι ≃ ι) (weight : Bool → ι → ℝ)
+    (cancel : ∀ a i, weight a (flip i) = -weight a i) :
+    FunctionalTuple (tape n) ∧ (∀ a, ∑ i, weight a i = 0) := by
+  refine ⟨killingTest_forces_functional_tuple (recorded n), ?_⟩
+  intro a
+  have h : ∑ i, weight a (flip i) = -∑ i, weight a i := by
+    simp only [cancel, Finset.sum_neg_distrib]
+  rw [Equiv.sum_comp] at h
+  linarith
+
+end TwoSectorTest
+#print axioms TwoSectorTest.retained_with_zero

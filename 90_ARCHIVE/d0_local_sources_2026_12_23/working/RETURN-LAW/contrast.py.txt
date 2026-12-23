@@ -1,0 +1,36 @@
+def full_probe_limit():
+    """Which extra question excludes the two unequal sources?
+    One allowed reading on the work, no change of basis on z or tapes.
+    Compute *unconditional* masses from the one h in the field block.
+    """
+    G = np.array([[a,-p],[p,a]])
+    h = np.zeros(64)
+    h[:4] = np.kron(G[:,0],G[:,0])
+    U = gr.paper_record(0.,0.,1,True)[0]
+    trials = [U]+[gr.twin_block(0.,0.,c)[0] for c in (False,True)]
+    grid = np.array([[1.]])
+    for _ in range(3):
+        grid = np.kron(grid,np.vstack([np.eye(2),G.T]))
+    joint = []
+    third = []
+    for V in trials:
+        first = product(V,h[:,None])[:,0]
+        # Each row of the grid is one allowed outcome of an experiment.
+        # Comparing rows never sums over mutually exclusive settings.
+        paths = []
+        for j in (0,1):
+            k = (8*j+np.arange(8))*4+3*(1-j)
+            amplitude = product(grid,first[k,None])[:,0]
+            sec = product(V[:,k],grid.T)*amplitude[None,:]
+            paths.append(sec**2)
+        Y = np.column_stack(paths)
+        need(np.min(Y.max(axis=1)) > 1.e-5, "fully reachable on the two common calls")
+        joint.append(Y)
+        third.append(V**2)
+    for i in (1,2):
+        close(joint[0],joint[i],"all intermediate masses in the chosen two-call protocol")
+        # Maximal joint discrepancy for a single old record, follow-up
+        # question and allowed setting, before dividing by any mass.
+        gap = np.max(abs(third[i]-third[0])*joint[0].max(axis=1)[None,:])
+        need(gap > 1.e-4, "the follow-up sharp question is genuinely stronger")
+        print("Two calls on 64 names: same masses, max difference at next read against Sk10",float(gap))

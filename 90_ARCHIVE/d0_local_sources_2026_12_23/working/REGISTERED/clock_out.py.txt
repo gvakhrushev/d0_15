@@ -1,0 +1,8 @@
+    active = int(sum(passed))
+    def losses(v):
+        target = early_losses(alphabet, len(local), 4-2*v, chosen)
+        if hidden:
+            shifted = v ^ (bin(hidden).count("1") % 2)
+            target += 2**len(local) - (2-2*v) - 2*(2-2*shifted)
+        return target
+    ones = old*(records//2+records-active)+(length-2)*sum(losses(v) for v in turns)

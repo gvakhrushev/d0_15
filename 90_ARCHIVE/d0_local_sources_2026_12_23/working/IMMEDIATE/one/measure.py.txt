@@ -1,0 +1,44 @@
+
+def measured_weights():
+    # Condition only the arrival-time diagnostic on a real changed
+    # b. Each row still uses all 256 old names and both senses of b.
+    samples={}
+    for a in (0,1):
+        gates,change=service(a,1,0,1,0,0)
+        need(change==1,"fixed corrected address for each ruler")
+        for mode in ("service","absorbed","neutral","direct","reverse"):
+            raw=[0,0]
+            for x in range(256):
+                chain=[x]
+                for gate in gates[:-1]:
+                    old=chain[-1]
+                    chain.append(int(gate[old%64])+64*(old//64))
+                def transfer(A):
+                    return [int(gates[i-1][A[i-1]%64])+64*(A[i-1]//64)
+                            for i in range(len(A))]
+                def pass_now(A):
+                    w=chain[0]
+                    H,S,R,T,V=[(w>>j)&1 for j in (1,3,4,6,7)]
+                    pulse=S^((chain[1]>>3)&1)
+                    l={"neutral":not H*V,"direct":pulse==0,"reverse":pulse==H}
+                    choose = (mode=="service" if mode in ("service","absorbed") else
+                              (not S or (not R and not T and l[mode])))
+                    return (A[1:]==chain[1:] and
+                            (A[0]^chain[0]) in (0,4 if choose else 1))
+                after=transfer(chain)
+                later=transfer(after)
+                first=not pass_now(after)
+                second=(not first) and not pass_now(later)
+                need(first+second==1,"the very same physical signal in two transitions")
+                raw[0]+=first
+                raw[1]+=second
+            samples[mode,a]=raw
+    for mode,answer in (("service",1),("absorbed",None),("neutral",1),
+                        ("direct",Fraction(20,19)),("reverse",Fraction(18,19))):
+        d,e=[Fraction(samples[mode,a][0],sum(samples[mode,a])) for a in (0,1)]
+        value=2*d/(d+e) if d+e else None
+        need(value==answer,"instantaneous fractions select the measured Einstein weight")
+        print("Observed first and second",mode,*samples[mode,0],*samples[mode,1],
+              "weight",str(value) if value is not None else "undefined")
+
+measured_weights()

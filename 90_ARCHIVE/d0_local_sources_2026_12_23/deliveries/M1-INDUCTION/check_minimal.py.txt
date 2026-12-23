@@ -1,0 +1,41 @@
+"""Exact check of the two eight-command windows without a spare bit."""
+from itertools import product
+
+states = set(product((0, 1), repeat=5))
+orders = ("XXXXYYYY", "XYXXXYYY")
+
+def run(state, linked):
+    f, h, i, j, t = state
+    yield state
+    for b, which in [(1, f), (0, f if linked else h)]:
+        for op in orders[which]:
+            if op == "X":
+                i, t = i ^ b, t ^ (b & i)
+            else:
+                j, t = j ^ 1, t ^ i ^ j
+            yield f, h, i, j, t
+
+def check(test, why):
+    if not test:
+        raise ValueError(why)
+
+direct, tied = [{w: list(run(w, k)) for w in states} for k in (False, True)]
+for model in (direct, tied):
+    for step in range(17):
+        check({model[w][step] for w in states} == states, "lost an old name")
+for w in states:
+    f,h,i,j,t = w
+    check(direct[w][-1] == tied[w][-1] == (f,h,i,j,t^f), "endpoint")
+    check((direct[w][10][3] ^ direct[w][8][3]) == h, "second order")
+    check((tied[w][10][3] ^ tied[w][8][3]) == f, "second order copied")
+# The conjugating frame is built from the two actual prefixes at every stage.
+frames = [{direct[w][n]: tied[w][n] for w in states} for n in range(17)]
+check(frames[0] == frames[-1] == {w:w for w in states}, "seam")
+for n in range(16):
+    left = {direct[w][n]:direct[w][n+1] for w in states}
+    right = {tied[w][n]:tied[w][n+1] for w in states}
+    check(all(frames[n+1][left[w]] == right[frames[n][w]] for w in states), "clock")
+print("32/32 states occupied at every step in each program")
+print("different states at step 10:", sum(direct[w][10] != tied[w][10] for w in states))
+print("same full endpoint, identity frame at both boundaries, all clock arrows intertwined")
+

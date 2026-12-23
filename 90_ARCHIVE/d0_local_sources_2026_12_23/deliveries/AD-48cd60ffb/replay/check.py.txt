@@ -1,0 +1,63 @@
+"""Replay the packaged D0 calculations. No network or Git is needed."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+BASE = HERE.parent
+REPO = BASE/"repo"
+CLOCK = REPO/"02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py"
+CROSS = REPO/"05_EXPERIMENTS/CausalIntervals"
+
+def require(ok, detail):
+    if not ok:
+        raise SystemExit(detail)
+
+def run(script, *args):
+    print("Running", script.name, *args, flush=True)
+    subprocess.run([sys.executable, "-B", "-W", "error", str(script), *args],
+                   check=True, cwd=REPO)
+
+def verify():
+    expected = json.loads((BASE/"git/files.json").read_text())
+    for name, oid in expected.items():
+        data = (REPO/name).read_bytes()
+        blob = b"blob %d\0" % len(data) + data
+        require(hashlib.sha1(blob).hexdigest() == oid, "Changed Git source: "+name)
+    print(len(expected), "source files agree with the Git blob list", flush=True)
+    run(HERE/"row_audit.py")
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--fast", action="store_true", help="check source hashes and the exported table")
+    mode.add_argument("--full", action="store_true", help="also run the complete §7 execution")
+    opts = parser.parse_args()
+    require(not sys.flags.optimize, "Run without -O")
+    for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+        os.environ[var] = "1"
+    verify()
+    if not opts.fast:
+        require(sys.version_info >= (3,10), "Use Python 3.11 for the graph tests")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)/"rows.json"
+            run(CLOCK, "--study", "--rows", str(out))
+            data = json.loads(out.read_bytes())["rows"]
+            require(len(data) == 1184, "Unexpected number of rows")
+            require(data == json.loads((HERE/"rows.json").read_bytes())["rows"],
+                    "The replay and the issued comparison table differ")
+            print("All 1184 signed rows reproduced", flush=True)
+        run(CROSS/"check_interval.py")
+        run(CROSS/"check_price.py")
+        run(HERE/"energy.py")
+    if opts.full:
+        run(CLOCK)
+    print("Finished all selected checks. Analytic assumptions require separate review.")
+
+if __name__ == "__main__":
+    main()

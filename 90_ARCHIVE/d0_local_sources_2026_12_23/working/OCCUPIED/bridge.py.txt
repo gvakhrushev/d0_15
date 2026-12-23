@@ -1,0 +1,60 @@
+import itertools
+ops=list(itertools.permutations(range(4),2))
+start=(1,2,4,8)
+def red(T):
+    return tuple(v^12 if v&8 else v for v in T)
+target=(1,2,5,9)
+def op(T,x):
+    i,j=x
+    return tuple(t if j!=k else t^T[i] for k,t in enumerate(T))
+def step(ts,x):
+    return [op(T,x) for T in ts]
+def admiss(T):
+    v=red(T)
+    return {op(v,x) for x in ops if v[x[0]]}
+def program(seq):
+    L=[start]
+    for a,b in zip(seq,seq[1:]):
+        L=[r for s in L for x in ops if red(r:=op(s,x))==b]
+    return L
+def chain(seq):
+    paths={start:()}
+    for b in seq[1:]:
+        paths={op(t,x):xs+(x,) for t,xs in paths.items() for x in ops if red(op(t,x))==b}
+    return paths
+def delete(prog):
+    sub={red(start):0}
+    for x in prog:
+        add={op(s,x):k+1 for s,k in sub.items()}
+        for s,k in add.items():
+            sub[s]=min(sub.get(s,999),k)
+    return sub[red(target)]<len(prog)
+def half(origin,n):
+    if n==0:
+        yield (origin,)
+        return
+    for seq in half(origin,n-1):
+        for t in admiss(seq[-1]):
+            if t not in seq:
+                yield seq+(t,)
+def main():
+    for k in range(8,12):
+        tail={}
+        for seq in half(red(target),k//2):
+            tail.setdefault(seq[-1],[]).append(seq[::-1])
+        for seq in half(red(start),k-k//2):
+            for fin in tail.get(seq[-1],()):
+                route=seq+fin[1:]
+                if len(set(route))<len(route):continue
+                cl=chain(route)
+                wanted=[(13,14,5,9)]
+                opts=[t for t in cl if t in wanted]
+                alt=[t for t in cl if t == target]
+                if not (opts and alt):continue
+                pairs=[(x,y) for x in opts for y in alt if not delete(cl[x]) and not delete(cl[y])]
+                if pairs:
+                    print(k,route)
+                    print([(t,cl[t],delete(cl[t])) for t in cl])
+                    return
+        print(k,"-")
+main()

@@ -1,0 +1,562 @@
+def occupied_checked_links(flag):
+    """The one switch is the return of e from r or z. Not a choice of price."""
+    return [(3,2),(1,0),(0,2),(2,1),(1,3),(0 if flag else 2,1),
+            (2,0),(1,2),(2,0),(0,2),(3,2)]
+
+
+def occupied_checked_truth():
+    from itertools import product as tuples
+    from fractions import Fraction as F
+    import sympy as sy
+    old=list(tuples(range(2),repeat=4))
+    def step(table,gate):
+        i,j=gate
+        new=table.copy()
+        new[:,j]^=table[:,i]
+        return new
+    stamps=[]
+    for flag in [False,True]:
+        ops=occupied_checked_links(flag)
+        A=np.array(old)
+        j,e,r,s=A.T.copy()
+        agree=(r==s)
+        dis=r^s
+        hist=[A]
+        for g in ops:
+            hist.append(step(hist[-1],g))
+        close(hist[7][:,0],dis,"the intermediate status is precisely the mismatch test")
+        close(hist[8][agree,2],j[agree],"before readback r is the old calculated status")
+        close(hist[8][agree,0],0,"the original status is cleared on every good history")
+        close(hist[9][agree,0],j[agree],"recovered from a physical record bit")
+        close(hist[-1].T,[j^(flag*dis),e^(flag*dis),s^j,r^j],"ordered comparison on every bit pattern")
+        stamps.append(np.array(hist)[:,agree])
+        good=A[agree]
+        want=hist[-1][agree]
+        # Include every simultaneous deletion. The earlier receipt and
+        # the field comparison themselves are fixed stages of this test.
+        images=good[None]
+        for i,k in ops:
+            new=images.copy()
+            new[:,:,k]^=new[:,:,i]
+            images=np.concatenate((images,new),axis=0)
+        valid=np.where(np.all(images==want,axis=(1,2)))[0]
+        need(valid.tolist()==[2047],"no comparison subsequence on the eight actual input names")
+        oldstates=hist[8][agree]
+        for cue in tuples(range(2),repeat=2):
+            need(set(oldstates[(oldstates[:,1]==cue[0])&(oldstates[:,3]==cue[1]),2])=={0,1},
+                 "nothing outside r recovers j on the good subspace")
+    close(stamps[0],stamps[1],"all physical prefixes on the code, hence all their coherences")
+    # Recompute the two gradients from the full D8 factors over Q[a].
+    w,x,y=sy.symbols('a x y')
+    mod=w**4+w**2-1
+    def red(t):
+        return sy.rem(sy.cancel(sy.expand(t)),mod,w)
+    P=w*w
+    k=2*P**5
+    u=-P**6-2*k*(x+y)
+    M=-2*P**3*w*P*P*(x+y-2)
+    J=4*P**6*w*P*P*(x+y+2)+8*P**3*w*P*(P*P-P*(P*P*x+P*y))
+    T=-2*J+4*u*M
+    ta=2*(-4*(1-u*u))
+    tb=2*P**2*(-4*(1-u*u))-4*w*P**3*T
+    deriv=lambda t: [red(t.diff(v).subs({x:0,y:0})) for v in (x,y)]
+    goal=[red(2*z-32*P**8) for z in (1088*(1+2*P)-2432,984*(1+2*P)-2200)]
+    need(deriv(ta)==[red(k*32*P**6)]*2 and deriv(tb)==[red(k*d) for d in goal],
+         "checked signs in the algebraic ring including the reserve")
+    # Bound exact linear forms using rational brackets, before dividing.
+    lo=F("0.6180339887498948")
+    hi=F("0.6180339887498949")
+    need(lo*lo+lo<1<hi*hi+hi,"exact enclosure for the two new sensitivities")
+    def endpoint(z,r):
+        return int(z.coeff(w,0))+int(z.coeff(w,2))*r
+    for r in (lo,hi):
+        g0,g1=(endpoint(z,r) for z in goal)
+        ratio=2*g0/(g0+g1)
+        need(F("1.00275")<g0<F("1.00277") and F("-.09939")<g1<F("-.09937")
+             and F("2.2200")<ratio<F("2.2201"),"signed limit, positive common gain")
+    tbb=2*(P**2*P**2+P*P)*(-4*(1-u*u))+2*w*P**4*T
+    need(deriv(tbb)==[red(k*z) for z in (2176*P-1344,1840*P-1136)],
+         "absolute comparison, same two old names")
+    lo=F("0.61803398874989484820458683436563811772")
+    hi=lo+F(1,10**38)
+    need(lo*lo+lo<1<hi*hi+hi,"rational boundary for both literal alarms")
+    for relative in [False,True]:
+        dC=red(sy.chebyshevt(16 if relative else 32,w)-1)
+        base=32*P**6*(1 if relative else P**2+P**4)
+        for side in [0,1]:
+            X=[red(base+(1-2*side)*16*P**(5 if relative else 7)*dC*v) for v in (1,P)]
+            for r in [lo,hi]:
+                r0,r1=(endpoint(z,r) for z in X)
+                need(r0+r1>F(1,4) and r1>F(3,10) and (r0>1 if side else r0<F(-1,25)),
+                     "the sign of the determinant is not a rounding effect")
+    print("Both physical comparisons, every prefix, both readbacks, no deletion, signed second row",goal,flush=True)
+
+
+def occupied_checked_matrix(N,flag,n=1,return_prefixes=False,relative=True):
+    """Fresh preparation, genuine retention of the input status,
+    the old question, two comparisons and readback in one clock."""
+    d=len(N)//2
+    X=np.eye(2)[::-1]
+    I=np.eye(2)
+    g=np.array([[a,-p],[p,a]])
+    j,e,r,s=4*d,max(d//2,4),2,1
+    ids=np.arange(8*d)
+    def cx(A,target,control):
+        return A[np.where(ids&control,ids^target,ids)]
+    A=np.kron(np.eye(2*d),np.kron(product(g,X),product(g,X)))
+    if relative:
+        A=cx(cx(A,r,j),s,j)
+    U=product(np.kron(N,np.eye(4)),A)
+    old=U.copy()
+    bits=j,e,r,s
+    if return_prefixes:
+        cols=np.kron(np.eye(2*d),np.kron(g[:,:1],g[:,:1]))
+        capture=[product(A,cols),product(U,cols)]
+    for i,(c,t) in enumerate(occupied_checked_links(flag)):
+        U=cx(U,bits[t],bits[c])
+        if return_prefixes:
+            capture.append(product(U,cols))
+    # Independent construction from the actual terminal labels.
+    b=(ids//j)
+    parity=(ids%2)^((ids//2)%2)
+    out=ids^((parity^b)*3)^((flag*parity)*(j+e))
+    close(U[out],old,"same two reported comparisons, including a mismatch")
+    if return_prefixes:
+        return U,np.array(capture)
+    rest=4**(n-1)
+    return np.kron(U,np.eye(rest)).reshape(2*d,4,rest,-1).transpose(0,2,1,3).reshape(8*d*rest,-1)
+
+
+def occupied_checked_field(q,flag,n=1,extra=0,relative=True):
+    N,xe,old=short_record(*q,extra=extra,detail=True)
+    A=occupied_checked_matrix(N,flag,n,relative=relative)
+    u=-p**6-2*sum(q)
+    d=len(xe)
+    J=np.trace(product(xe,N[d:,d:]))/p
+    t=2*p**2*np.trace(N)-4*a*p**3*J if flag else 2*np.trace(N)
+    g=2*old+32*p**2*u if flag else np.repeat(-32*u,2)
+    if not relative:
+        t=2*p**2*np.trace(N[:d,:d])+2*p*np.trace(N[d:,d:])
+        g=np.repeat(-32*u*(p**2+p**4),2)
+        if flag:
+            g+=p*(-32*p**2*u-old)
+            t+=2*a*p**4*J
+        else:
+            t+=2*p**3*d
+    close(np.trace(A),t,"full trace when both old and new data are read")
+    return A,g
+
+
+def occupied_checked_test(relative):
+    for q in (np.zeros(2),np.array([.007,-.002])):
+        N=short_record(*q,detail=True)[0]
+        d=len(N)//2
+        u,h=occupied_checked_matrix(N,False,return_prefixes=True,relative=relative)
+        v,k=occupied_checked_matrix(N,True,return_prefixes=True,relative=relative)
+        close(h,k,"identical at each stage, every work input and current source")
+        close(h[8,4*d:],0,"alarm off on the freshly recorded comparison")
+        close(h[9,4*d:],0,"alarm is still clear before the only readback")
+        close(h[10],h[9][np.arange(8*d)^(((np.arange(8*d)//2)%2)*4*d)],
+              "z recovered exclusively from r")
+        # Rotate both outputs into the same names by their declared readout.
+        ids=np.arange(8*d)
+        dis=(ids%2)^((ids//2)%2)
+        corr=ids^(dis*(4*d+d//2))
+        close(v[corr],u,"exact physical charge changes when restoration is made coherent")
+        for col in (0,3):
+            trace=np.kron(np.eye(2*d),np.eye(4)[:,[col]])
+            close(np.sum(product(u,trace)[dis==1]**2,axis=0),2*p**3,
+                  "joint mismatch in the first genuinely occupied turnover")
+        rr=u.reshape(2*d,4,-1)
+        ss=v.reshape(2*d,4,-1)
+        close(np.einsum('kwi,kwj->wij',rr,rr),np.einsum('kwi,kwj->wij',ss,ss),
+              "the effects of all four ordered final records on every occupied input")
+        need(np.max(abs(v-u))>.1,"different paid work on the remaining ordinary inputs")
+        for variant in [False,True]:
+            for n,extra in ((1,0),(2,0),(1,2)):
+                W,g=occupied_checked_field(q,variant,n,extra,relative)
+                dx=np.array([np.trace(occupied_checked_field(q+1j*1.e-18*x,variant,n,extra,relative)[0]).imag/1.e-18
+                             for x in np.eye(2)])
+                close(dx,g,"actual signed source with every reserve column and every old cell")
+                if n==1 and not extra and not np.any(q):
+                    need((g.prod()<0)==(variant and relative),"opposite determinants on the very same current record")
+                    print("Actual comparisons",relative,variant,"trace",np.trace(W),"raw/K",g.tolist(),
+                          "relative",(g/g.mean()).tolist(),"residual",8*(g[0]/g.mean()-1)/25,flush=True)
+
+
+
+def occupied_checked_literal(main_word,sign,command,seed,identity,relative=True):
+    """On the four-dimensional old example, compute every prefix as
+    an integer polynomial; evaluate only for an independent cost check."""
+    z,e,r,s=16,4,2,1
+    bits=z,e,r,s
+    def cx(control,target):
+        return ("C",target,control)
+    front=[("X",r,0),("G",r,0),("X",s,0),("G",s,0)]
+    if relative:
+        front.extend([cx(z,r),cx(z,s)])
+    def ev(X):
+        return np.einsum('...k,k->...',np.asarray(X,dtype=float),a**np.arange(4))
+    N=identity.copy()
+    for op in main_word:
+        N=command(N,op)
+    N=ev(N[::4,::4])
+    outcomes=[]
+    for flag in [False,True]:
+        tails=[cx(bits[i],bits[j]) for i,j in occupied_checked_links(flag)]
+        word=[[op] for op in front+main_word]+[tails[:2]]+[[op] for op in tails[2:]]
+        whole=np.concatenate((identity,seed),axis=1)
+        matrices=[]
+        prefixes=[]
+        for stage in word:
+            step=identity.copy()
+            for op in stage:
+                whole=command(whole,op)
+                step=command(step,op)
+            matrices.append(ev(step))
+            prefixes.append(whole[:,len(whole):].copy())
+        U=whole[:,:len(whole)]
+        t1=U[np.arange(len(U)),np.arange(len(U))].sum(axis=0)
+        close(ev(U),occupied_checked_matrix(N,flag,relative=relative),"exact polynomial word versus ordered comparison",5.e-10)
+        cost=occupied_count(matrices)
+        need(cost[0]==54+2*relative,"the comparison actually completes at stage 56")
+        outcomes.append((np.array(prefixes),t1,cost,ev(t1)))
+    X,Y=outcomes
+    need(np.array_equal(X[0],Y[0]),"the two paid checks agree at every registered prefix")
+    need(X[2]==Y[2] and abs(X[3]-Y[3])>.1 and abs(math.cos(X[2][0]*ALPHA))>.1,"strict price gap at the same length")
+    print("Literal comparison with actual readback",relative,sign,X[2],"first traces",X[3],Y[3],flush=True)
+    return X[1],Y[1]
+
+
+def occupied_checked_coverage(n,damage,relative):
+    """Density matrices of actual trajectories. The only work used
+    here is a two-plane and one direction for the negative control."""
+    u=-p**6
+    eta=4*p**3*(1-u*u)
+    o=np.eye(3)[0]
+    Pi=np.diag([1.,1.,0.])
+    eye=np.eye(3)
+    S=-2*u*math.sqrt(1-u*u)
+    C=2*u*u-1
+    D=np.array([[C,-S,0],[S,C,0],[0,0,1.]])
+    e=(p,a)
+    R=np.array([[(j==i)*eye+e[j]*e[i]*(D-eye) for i in (0,1)] for j in (0,1)])
+    data={(0,(-1,)*n):np.outer(o,o)}
+    total=0.
+    cov={}
+    for step in range(1,2*n+2):
+        nxt={}
+        prob=0.
+        leak=0.
+        for (i,tape),rho in data.items():
+            letter,rest=tape[0],tape[1:]
+            leak+=np.trace(rho)-np.trace(product(Pi,rho))
+            if letter<0:
+                options=[(3*(1-i*relative),1.)]
+            else:
+                options=[(z^3*i*relative,p**(2+bin(z^letter).count("1"))) for z in range(4)]
+            for j in (0,1):
+                block=R[j,i]
+                arr=product(block,rho,block.T)
+                if j!=i:
+                    prob+=np.trace(arr)
+                for z,weight in options:
+                    rec=(2*(z%2)+z//2)^(3*j)
+                    pre=weight*arr
+                    if step==2*n:
+                        key=(j,z,rest)
+                        cov[key]=cov.get(key,0.)+pre
+                    # All orientations on the active plane are allowed
+                    # to depend on the complete ordinary archive.
+                    turn=eye
+                    if z in (1,2):
+                        mode=(sum(rest)+z+j)%2
+                        turn=np.diag([1.,(-1.)**mode,1.])
+                        if damage and j==1 and z==2:
+                            turn=eye[[0,2,1]]
+                    key=(j,rest+(rec,))
+                    nxt[key]=nxt.get(key,0.)+product(turn,pre,turn.T)
+        close(sum(map(np.trace,nxt.values())),1.,"all actual histories paid in the comparison test")
+        close(eta-prob,eta*leak,"saturation uses the first observed change rate")
+        if step>=n+2:
+            total+=eta-prob
+        data=nxt
+    if damage:
+        need(total>1.e-6,"a live direction can be lost despite both honest conversions")
+    else:
+        close(total,0.,"all rechecks keep the original transition rate")
+        need(len(cov)==8*4**(n-1),"every combination of both named outcomes and the rest of the tape")
+        ratios=[np.linalg.eigvalsh(x[:2,:2]/np.trace(x))[0] for x in cov.values()]
+        need(min(ratios)>1.e-12,"every archive address is reached in two independent work directions")
+        print("Active comparison",relative,n,"pairs",2*n+1,"calls",len(cov),"blocks",min(ratios),flush=True)
+    return total
+
+
+
+def occupied_checked_geometry(q,relative=True):
+    """The two reported answers are fixed. Compute the part contested
+    by independent variations of the work after a discrepancy."""
+    from scipy.linalg import block_diag
+    N=short_record(*q,detail=True)[0]
+    d=len(N)//2
+    gamma=-p**6-2*sum(q)
+    c=gamma**2
+    D=(N[d:,d:]-np.eye(d))/p
+    plane=product(D.T,D)/(4*(1-c))
+    H=np.array([[p**2,-a*p**2],[-a*p**2,p]])
+    eye=np.eye(2*d)
+    M=eye+np.kron(H,D)
+    proj=np.kron(np.eye(2),plane)
+    tau=np.sqrt(1-4*p**4*(1-c))
+    Q=product(M,eye+(1/tau-1)*proj)
+    close(product(H,H),H-p**4*np.eye(2),"the two previous statuses and their opposite signs")
+    close(product(M.T,M),eye+(tau*tau-1)*proj,"all four charged moving singular values")
+    close(product(Q.T,Q),eye,"orthogonal polar motion at finite resolution")
+    # Correctly indexed contraction, not a prescribed independence assumption.
+    U=occupied_checked_matrix(N,False,relative=relative)
+    contract=p*M if relative else np.repeat([p,-p**2],d)[:,None]*N
+    for name in (1,2):
+        close(U[name::4,name::4],contract,"each of the two directions of disagreement")
+    agree=2*p**2*np.trace(N) if relative else 2*(p**2*np.trace(N[:d,:d])+p*np.trace(N[d:,d:]))
+    close(np.trace(U[0::4,0::4])+np.trace(U[3::4,3::4]),
+          agree,"agreement sector, the physical status is already witnessed")
+    t=np.sqrt(1-4*p**3*(1-c))
+    proj0=np.eye(d)+(1/t-1)*plane
+    Q0=block_diag(product(N[:d,:d],proj0),product(N[d:,d:],proj0))
+    close(product(Q0.T,Q0),eye,"status retained on either line, independently variable work")
+    return U,N,proj,Q,Q0
+
+
+def occupied_checked_polar_test(relative):
+    # Rotate the origin-free part of the work back to its measured
+    # direction. This is a change of frame in the test, not a gate.
+    def align(N,P0):
+        d=len(N)//2
+        v=N[d+1:,0]
+        w=v/np.sqrt(v@v)
+        x=P0[1:,0]
+        x=x/np.sqrt(x@x)
+        K=np.outer(w,x)-np.outer(x,w)
+        B=np.eye(d,dtype=N.dtype)
+        B[1:,1:]+=K+product(K,K)/(1+x@w)
+        return np.kron(np.eye(2),B)
+    # Coordinate-free central vector of the real rotation plane.
+    for q in [np.zeros(2),np.array([.006,-.005])]:
+        U,N,proj,Q,Q0=occupied_checked_geometry(q,relative)
+        d=len(N)//2
+        w=N[d:,0]
+        target=np.outer(w,np.eye(d)[0])
+        eye=np.eye(len(N))
+        gamma=-p**6-2*sum(q)
+        for keep in (False,True):
+            polar=Q0 if keep else Q
+            tau=np.sqrt(1-4*p**(3 if keep else 4)*(1-gamma**2))
+            for mode in (-1,0,1):
+                # The trace on the active work is -4, 0 or 4 in each cell.
+                sign=eye+(mode-1)*proj if mode else eye-2*np.kron(np.diag([1,0]),proj[:d,:d])
+                old=product(sign,polar.T) if keep or relative else product(N.T,sign)
+                if keep:
+                    for start in (0,d):
+                        B=product(old[start:start+d,start:start+d],U[1::4,1::4][start:start+d,start:start+d])
+                        close(B,B.T,"every independent skew derivative with the status fixed")
+                else:
+                    matrix=product(old,U[1::4,1::4])
+                    close(matrix,matrix.T,"all skew equations on the two failure outputs")
+                def first(s):
+                    A,M,_,P,P0=occupied_checked_geometry(s,relative)
+                    B=align(M,target)
+                    V=product(B,old,polar,B.T,(P0 if keep else P).T)
+                    if not (keep or relative):
+                        V=product(M.T,B,sign,B.T)
+                    T=A.copy()
+                    for z in [1,2]:
+                        T[z::4]=product(V,A[z::4])
+                    return np.trace(T)
+                eps=1.e-18
+                deriv=np.array([first(q+1j*eps*x).imag/eps for x in np.eye(2)])
+                y=-8*p**2*gamma*(4+p**(2 if keep else 3)*(8*mode)/tau)
+                if not relative:
+                    S0,S1=(4*mode,4*mode) if mode else (-4,4)
+                    y=-32*gamma*(p*p+p**4)
+                    if keep:
+                        y-=8*p**3*gamma*(p*S0-p*p*S1)/tau
+                close(deriv,y,"differentiating the actual paid comparison on a rotating plane",3.e-9)
+            allowed=4+p**(2 if keep else 3)*np.arange(-8,9,2)/tau
+            need(np.min(abs(allowed))>(.4 if keep else 1.),
+                 "no cancellation of the leading common gain for any inertia")
+            if not relative:
+                allowed=4*(p**2+p**4)+np.array([
+                    p**3*(p*I-p*p*J)/tau if keep else 0.
+                    for I in range(-4,5,2) for J in range(-4,5,2)])
+                need(np.min(abs(allowed))>.13,"the two signed orientations cannot cancel at the old status")
+            print("Comparison polar gap",relative,keep,tau,"min",np.min(abs(allowed)),flush=True)
+
+
+
+def occupied_alarm_work(d,side,relative=True):
+    """Work transformation driven by the ACTUAL disagreement.
+    The status and both reports are untouched, on all inputs."""
+    r=np.eye(d)
+    g=np.array([[a,-p],[p,a]])
+    move=np.linalg.matrix_power(g,(16 if relative else 32)*(2*side-1))
+    for i in range(d//8):
+        ix=np.array([1,3])*(d//8)+side*(d//2)+i
+        r[np.ix_(ix,ix)]=move
+    return r
+
+
+def occupied_alarm_field(q,side,n=1,extra=0,relative=True):
+    N=short_record(*q,extra=extra,detail=True)[0]
+    d=len(N)//2
+    W=occupied_checked_matrix(N,False,relative=relative)
+    guard=np.diag([1.,float(relative)])
+    T=np.eye(2*d)+np.kron(guard,occupied_alarm_work(d,side,relative)-np.eye(d))
+    for i in [1,2]:
+        W[i::4]=product(T,W[i::4])
+    rest=4**(n-1)
+    W=np.kron(W,np.eye(rest)).reshape(2*d,4,rest,-1).transpose(0,2,1,3).reshape(8*d*rest,-1)
+    gamma,M,*_=occupied_contact_formula(q,(0,0))
+    C=math.cos(16*ALPHA)-1
+    grad=-32*gamma+(1-2*side)*16*p**5*C*np.array([1.,p])
+    tr=2*np.trace(N)+2*p*C*(d/2-2*M[side])
+    if not relative:
+        C=math.cos(32*ALPHA)-1
+        grad=-32*gamma*(p**2+p**4)+(1-2*side)*16*p**7*C*np.array([1.,p])
+        tr=2*np.trace(N[:d,:d])+2*p**3*np.trace(N[d:,d:])+2*p*C*(d/4-2*p**2*M[side])
+    close(np.trace(W),tr,"physical alarm and every reserve column")
+    return W,grad
+
+
+def occupied_alarm_controls(side,relative):
+    """Small legal switch on the physical flag z while it is still present."""
+    b,z,t,l,e=16,8,4,2,1
+    size=8 if relative else 16
+    def cx(k):
+        return k,l
+    gate=(z,l if side else t)
+    word=[gate]
+    for i in range(size):
+        h=i^(i>>1)
+        j=(i+1)%size
+        c=(h^j^(j>>1)).bit_length()-1
+        inv=bin(h).count("1")%2==0
+        if inv:
+            word.append((0,l))
+        word.extend([(-1,l),(-1,l)])
+        if inv:
+            word.append((0,l))
+        word.append(cx((e,t,z,b)[c]))
+    word.append(gate)
+    need(len(word)==4*size+2,"two physical toggles and the full parity sum")
+    U=np.eye(2*size)
+    ids=np.arange(2*size)
+    samples=[]
+    for c,r in word:
+        if c==-1:
+            U=a*U+p*np.where(ids&r,1.,-1.)[:,None]*U[ids^r]
+        else:
+            U=U[ids^(np.where(ids&c,r,0) if c else r)]
+        samples.append(U[:,(ids&z)==0])
+    offset=2*size-8
+    close(U[:offset,:offset],np.eye(offset),"no intervention on the agreement code")
+    close(U[offset:,offset:],occupied_alarm_work(8,side,relative),"the flag drives only the declared old register")
+    return np.array(samples)
+
+
+def occupied_late_test():
+    G=np.array([[a,-p],[p,a]])
+    B=np.kron(G.T,G.T)
+    S=np.eye(4)[[0,2,1,3]]
+    C=np.eye(4)
+    C[np.ix_([1,3],[1,3])]=product(G,G)
+    F=np.eye(4)[::-1]
+    for i,V in enumerate((B,product(S,B),product(C,B),product(S,C,S,B))):
+        w=V[:,0]*V[:,3]
+        first=np.array([w[0]+w[1],w[0]+w[2]])
+        det=np.linalg.det(V[:,0].reshape(2,2))
+        if i<2:
+            close([*first,det],[0.,0.,0.],"either reader is still entitled to check")
+            close(p*np.trace(V)+p**2*np.trace(product(F,V)),[4*p*p,2*(p**4+p**2)][i],
+                  "a verified old pair leaves two absolute gains")
+        else:
+            close(det,-2*p**3,"the two rotated ordinary laws do not retain one old local bit")
+            need(np.max(abs(first))>.4,"one of the two late checks fails")
+    V=np.eye(4)
+    V[np.ix_([1,3],[1,3])]=np.linalg.matrix_power(G,16)
+    V=product(V,B)
+    w=V[:,0]*V[:,3]
+    close(w[0]+w[2],0.,"old bit is recoverable when s reports first")
+    need(abs(w[0]+w[1])>.01,"reading r first can lose the old bit")
+    # The pre-existing work label is not available as a second copy.
+    for n in (1,2):
+        _,_,N,_,_,_,_,_,_=paper_record(0.,0.,n,True,True)
+        d=len(N)//2
+        U=occupied_contact_matrix(N,(16,0),n)
+        size=4**n
+        i=3
+        j=d*size if n==1 else 0
+        if n==2: i=3*4
+        overlap=[]
+        for k in (0,1):
+            mask=np.arange(len(U))
+            mask=(mask//(d*size)==k)&(mask%4==3*(1-k))
+            overlap.append(U[mask,i]@U[mask,j])
+        if n==2:
+            close(sum(overlap),p**3,"first reused cell, all current work still available")
+        else:
+            close(overlap,2*a*p**7*(1-p**12)*np.array([-1.,1.]),
+                  "both confirmations on the same retained verdict")
+    print("Two delayed readers, two actual orders and the loss after joint confirmation pass",flush=True)
+
+
+def occupied_checked_both(relative):
+    occupied_checked_test(relative)
+    occupied_checked_polar_test(relative)
+    for n in (1,2,3,4):
+        for corrupt in [False,True]:
+            occupied_checked_coverage(n,corrupt,relative)
+    close(occupied_alarm_controls(0,relative),occupied_alarm_controls(1,relative),"identical prefixes with a clear alarm")
+    q=np.zeros(2)
+    U,N,proj,_,_=occupied_checked_geometry(q,relative)
+    for side in (0,1):
+        for n,extra in ((1,0),(1,2),(2,0)):
+            W,g=occupied_alarm_field(q,side,n,extra,relative)
+            dx=np.array([np.trace(occupied_alarm_field(q+1j*1.e-18*x,side,n,extra,relative)[0]).imag/1.e-18
+                         for x in np.eye(2)])
+            close(dx,g,"the alarm is on the same clock as the two field probes")
+            if n==1 and extra==0:
+                # Joint sharp observations of status and both issued results.
+                shape=(2,len(N)//2,4,-1)
+                X,Y=W.reshape(shape),U.reshape(shape)
+                close(np.einsum("jari,jark->jrik",X,X),np.einsum("jari,jark->jrik",Y,Y),
+                      "every sharp status and ordered receipt effect, for arbitrary occupied inputs")
+                d=len(N)//2
+                plane=proj[:d,:d]
+                leak=product(np.eye(d)-plane,occupied_alarm_work(d,side,relative),plane)
+                need(np.linalg.norm(leak)>.1,"the old active plane can be lost despite a fully honest current status")
+                need((g.prod()<0)==(side==0),"a signed change even with an independent status readout")
+                print("Actual alarm",relative,side,"trace",np.trace(W),"raw/K",g.tolist(),
+                      "relative",(g/g.mean()).tolist(),"residual",8*(g[0]/g.mean()-1)/25,flush=True)
+    for W in [U,occupied_checked_matrix(N,True,relative=relative),occupied_alarm_field(q,0,relative=relative)[0],
+              occupied_alarm_field(q,1,relative=relative)[0]]:
+        X=W[1::4,1::4]
+        need(np.max(abs(X-X.T))>.02,"stationarity does not follow from honest comparison")
+
+def occupied_checked_all():
+    occupied_checked_truth()
+    occupied_late_test()
+    for relative in [False,True]:
+        occupied_checked_both(relative)
+
+def occupied_checked_slopes(q,relative):
+    cases=[(occupied_checked_field,False),(occupied_checked_field,True),
+           (occupied_alarm_field,0),(occupied_alarm_field,1)]
+    system=[]
+    for calc,choice in cases:
+        raw=np.array([np.trace(calc(q+1j*1.e-18*x,choice,relative=relative)[0]).imag/1.e-18
+                      for x in np.eye(2)])
+        close(raw,calc(q,choice,relative=relative)[1],"field derivatives on this very occupied comparison")
+        need(min(abs(raw))>1.e-4 and abs(raw.mean())>.05,"absolute first gains before normalization")
+        system.append(raw/raw.mean())
+    close(system[0],np.ones(2),"reference case with a common physical unit")
+    return np.array(system)

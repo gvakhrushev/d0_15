@@ -1,0 +1,132 @@
+
+section TimedSource
+
+/-- Exhaustion of the diagonal gates that can recover both old names after
+a truthful reply. The two negative fibres must be graphs both ways.
+No causal access to a holder before using the gate is assumed. -/
+theorem negative_matching {E : Type*} [DecidableEq E] (u : E → E → Prop) :
+    (∃ l r : E → Bool → E, ∀ a b, u a b →
+      l a (decide (a ≠ b)) = b ∧ r b (decide (a ≠ b)) = a) ↔
+    (∀ a b c, u a b → u a c → a ≠ b → a ≠ c → b = c) ∧
+    (∀ a b c, u b a → u c a → b ≠ a → c ≠ a → b = c) := by
+  constructor
+  · rintro ⟨l,r,h⟩
+    constructor
+    · intro a b c hab hac e f
+      have hb := (h a b hab).1
+      have hc := (h a c hac).1
+      simp only [decide_eq_true e,decide_eq_true f] at hb hc
+      exact hb.symm.trans hc
+    · intro a b c hba hca e f
+      have hb := (h b a hba).2
+      have hc := (h c a hca).2
+      simp only [decide_eq_true e,decide_eq_true f] at hb hc
+      exact hb.symm.trans hc
+  · rintro ⟨outward,inward⟩
+    classical
+    let l (a : E) (t : Bool) :=
+      if t then (if h : ∃ b, u a b ∧ a ≠ b then h.choose else a) else a
+    let r (b : E) (t : Bool) :=
+      if t then (if h : ∃ a, u a b ∧ a ≠ b then h.choose else b) else b
+    refine ⟨l,r,?_⟩
+    intro a b hab
+    by_cases e : a = b
+    · subst b
+      simp [l,r]
+    · have hl : ∃ c, u a c ∧ a ≠ c := ⟨b,hab,e⟩
+      have hr : ∃ c, u c b ∧ c ≠ b := ⟨a,hab,e⟩
+      simp only [l,r,decide_eq_true e,if_true,dif_pos hl,dif_pos hr]
+      exact ⟨outward a _ _ hl.choose_spec.1 hab hl.choose_spec.2 e,
+        inward b _ _ hr.choose_spec.1 hab hr.choose_spec.2 e⟩
+
+/-- The holder may know its own name and the truthful bit, but not a
+joint reason for making an exception. With three distinct names this
+prohibits every negative edge of the matching. -/
+theorem active_iff_diagonal {E : Type*} [DecidableEq E]
+    (third : ∀ x y : E, ∃ z, z ≠ x ∧ z ≠ y)
+    (u : E → E → Prop) (coverage : ∀ x, ∃ y, u x y)
+    (restore : ∃ l r : E → Bool → E, ∀ a b, u a b →
+      l a (decide (a ≠ b)) = b ∧ r b (decide (a ≠ b)) = a) :
+    (∀ x y z, x ≠ y → x ≠ z → u x y → u x z) ↔
+    (∀ x y, u x y ↔ x = y) := by
+  constructor
+  · intro independent
+    have sound : ∀ x y, u x y → x = y := by
+      intro x y hit
+      by_contra ne
+      obtain ⟨z,hx,hy⟩ := third x y
+      have hz := independent x y z ne hx.symm hit
+      exact hy (((negative_matching u).mp restore).1 x z y hz hit hx.symm ne)
+    intro x y
+    refine ⟨sound x y,?_⟩
+    intro eq
+    obtain ⟨z,hz⟩ := coverage x
+    exact ((sound x z hz).symm.trans eq) ▸ hz
+  · intro rule x y z h _ hit
+    exact (h ((rule x y).mp hit)).elim
+
+/-- A common change of the first occupied bit can change the weights
+ONLY through this signed joint effect. The four entries are the two
+values of the second mask, for H = 0 and H = 1 respectively. -/
+theorem mask_difference (p q a b c d : ℝ) :
+    ((1+p)*(1+a)+(1+q)*(1+b)+(1+p)*(1+c)+(1+q)*(1+d))/4 -
+    ((1+p)*(1+a)+(1+q)*(1+b)+(1+p)*(1+d)+(1+q)*(1+c))/4 =
+    (p-q)*(c-d)/4 := by ring
+
+/-- The measured sector rows for source weight x give the exact
+Einstein residual for any actual gains g and k on the same record. -/
+theorem paid_source (x g k C : ℝ) (hx : 0 < x) (hg : 0 < g+k) :
+    -(2/(g+k))*(g*(C*(2-x)/(8*x))+k*(-C/8)) =
+      C/4 - 3*(2*g/(g+k))*(C/(12*x)) := by
+  have hn := ne_of_gt hx
+  have hk := ne_of_gt hg
+  field_simp
+  ring
+
+theorem exact_source_zero (x u C : ℝ) (hx : 0 < x) (hc : 0 < C) :
+    C/4 - 3*u*(C/(12*x)) = 0 ↔ u = x := by
+  have hn := ne_of_gt hx
+  have hp := ne_of_gt hc
+  field_simp
+  simp only [mul_zero,mul_eq_zero,hp,false_or]
+  constructor <;> intro h <;> linarith
+
+/-- The same actual thresholds preserve EVERY requested integral linear
+identity, including nonzero values and midpoint identities at neighbouring
+centres. The ideal and actually submitted endpoints may differ. -/
+theorem paid_integer_rows {I J : Type*} [Fintype J] (A : I → J → ℤ)
+    (goal : I → ℤ) (x y : J → ℝ) (label : J → ℤ)
+    (ideal : ∀ i, ∑ j, (A i j : ℝ)*x j = (goal i : ℝ))
+    (small : ∀ i, ∑ j, |(A i j : ℝ)| * |(label j : ℝ) - x j| < 1)
+    (applied : ∀ j, |y j - (label j : ℝ)| < 1/2) :
+    ∀ i, ∑ j, A i j * ⌊y j + 1/2⌋ = goal i := by
+  intro i
+  have issue : ∀ j, ⌊y j + 1/2⌋ = label j :=
+    fun j => signed_threshold (y j) (label j) (applied j)
+  simp_rw [issue]
+  apply locked_integer
+  rw [Int.cast_sum,← ideal i,← Finset.sum_sub_distrib]
+  simp only [Int.cast_mul]
+  refine lt_of_le_of_lt (Finset.abs_sum_le_sum_abs _ _) ?_
+  simpa only [← mul_sub, abs_mul] using small i
+
+/-- Changing a previous sign moves every comparison. At the balanced
+orientation the same finite charge responds to their total shift. -/
+theorem shifted_pairs {I : Type*} [Fintype I] (u v u' v' w : I → ℝ)
+    (a b : ℝ) (old : ∀ i, u i + v i = 2*a)
+    (next : ∀ i, u' i + v' i = 2*b) :
+    ∑ i, w i * ((u' i + v' i) - (u i + v i)) =
+      2 * (∑ i, w i) * (b-a) := by
+  simp_rw [next,old]
+  rw [← Finset.sum_mul]
+  ring
+
+/-- For quarter-unit gains, one unit of the previous count has
+to be replaced by a quarter. The same width still suffices. -/
+theorem fourfold_angles (k s m b : ℝ) (hk : 0 < k) (hb : 0 < b)
+    (margin : 96*k*s^2 < 1) (hm : m ≤ 4*b*s^2) : 6*k*m < b/4 := by
+  have u := mul_lt_mul_of_pos_right margin hb
+  have v := mul_le_mul_of_nonneg_left hm hk.le
+  linarith only [u,v]
+
+end TimedSource

@@ -1,0 +1,37 @@
+"""Compare the transcripts from the three full runs after successful independent exit."""
+from pathlib import Path
+import re
+import decimal
+D=decimal.Decimal
+ROOT=Path(__file__).resolve().parent
+lines=lambda f:(ROOT/f).read_text().splitlines()
+base=lines('full.log')
+pack=lines('portable311.log')
+other=lines('full117.log')
+first=pack.index('Running check_gr_execution.py')+1
+if pack[first:-1]!=base:
+    raise RuntimeError('Unmodified Python 3.11 and 3.9 output differs')
+if len(base)!=len(other):
+    raise RuntimeError('Different transcript lengths')
+print('Both unmodified runs have the same',len(base),'lines of §7 output')
+num=re.compile(r'([-+]?(?:[0-9]+\.[0-9]*|\.[0-9]+|[0-9]+)(?:[eE][+-]?[0-9]+)?)')
+def format_line(s):
+    return num.split(re.sub(r'np\.(?:int64|float64)\(([^()]*)\)',r'\1',s))
+worst=D('0')
+differences=0
+for i,(s,t) in enumerate(zip(base,other),1):
+    if s==t:continue
+    a,b=map(format_line,(s,t))
+    if a[::2]!=b[::2]:
+        raise RuntimeError(('different labels',i,s[:82],t[:82]))
+    for x,y in zip(a[1::2],b[1::2]):
+        if x==y:continue
+        if not any(c in x+y for c in '.eE'):
+            raise RuntimeError(('different integers',i,x,y))
+        delta=abs(D(x)-D(y))
+        if delta:
+            print('line',i,'value',x,'and',y,'delta',delta)
+            differences+=1
+            worst=max(delta,worst)
+print('SciPy 1.17 with explicit dtype. Printed integer results unchanged.')
+print('Different printed decimals:',differences,'maximum absolute difference',worst)

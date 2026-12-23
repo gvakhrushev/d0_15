@@ -1,0 +1,378 @@
+gr_team.lean_audit confirmed 377 theorems.
+D0GRExecution.no_loss Classical.choice, Quot.sound, propext
+D0GRExecution.cannot_freeze 
+D0GRExecution.growth Classical.choice, Quot.sound, propext
+D0GRExecution.old_name Classical.choice, Quot.sound, propext
+D0GRExecution.one_run Classical.choice, Quot.sound, propext
+D0GRExecution.no_final_level propext
+D0GRExecution.no_terminal_mass Classical.choice, Quot.sound, propext
+D0GRExecution.pair_rat Classical.choice, Quot.sound, propext
+D0GRExecution.pair_add Classical.choice, Quot.sound, propext
+D0GRExecution.pair_mul Classical.choice, Quot.sound, propext
+D0GRExecution.pair_one Classical.choice, Quot.sound, propext
+D0GRExecution.turns_paired Classical.choice, Quot.sound, propext
+D0GRExecution.turns_cos Classical.choice, Quot.sound, propext
+D0GRExecution.turns_large Classical.choice, Quot.sound, propext
+D0GRExecution.nonzero_clock_harmonic Classical.choice, Quot.sound, propext
+D0GRExecution.common_transfer Classical.choice, Quot.sound, propext
+D0GRExecution.clock_moments Classical.choice, Quot.sound, propext
+D0GRExecution.order_trace Classical.choice, Quot.sound, propext
+D0GRExecution.witnessed_return Classical.choice, Quot.sound, propext
+D0GRExecution.complementary_insertions Classical.choice, Quot.sound, propext
+D0GRExecution.paired_clock_covector Classical.choice, Quot.sound, propext
+D0GRExecution.active_output_covector Classical.choice, Quot.sound, propext
+D0GRExecution.reference_response Classical.choice, Quot.sound, propext
+D0GRExecution.order_harmonic Classical.choice, Quot.sound, propext
+D0GRExecution.hidden_record_trace Classical.choice, Quot.sound, propext
+D0GRExecution.recorded_history Classical.choice, Quot.sound, propext
+D0GRExecution.unique_real_mark Classical.choice, Quot.sound, propext
+D0GRExecution.ordered_spin_words Classical.choice, Quot.sound, propext
+D0GRExecution.unused_column Classical.choice, Quot.sound, propext
+D0GRExecution.frame_obstruction Classical.choice, Quot.sound, propext
+D0GRExecution.minimal_birth Classical.choice, Quot.sound
+D0GRExecution.birth_row Classical.choice, Quot.sound, propext
+D0GRExecution.return_moment Classical.choice, Quot.sound, propext
+D0GRExecution.reached_source Classical.choice, Quot.sound, propext
+D0GRExecution.overlap_sign Classical.choice, Quot.sound, propext
+D0GRExecution.consecutive_returns Quot.sound, propext
+D0GRExecution.occupied_contact Classical.choice, Quot.sound, propext
+D0GRExecution.old_membership Classical.choice, Quot.sound, propext
+D0GRExecution.old_relay Classical.choice, Quot.sound, propext
+D0GRExecution.old_prefix Classical.choice, Quot.sound, propext
+D0GRExecution.return_tails Classical.choice, Quot.sound, propext
+D0GRExecution.early_separation Classical.choice, Quot.sound, propext
+D0GRExecution.terminal_bit Classical.choice, Quot.sound, propext
+D0GRExecution.paired_return Classical.choice, Quot.sound, propext
+D0GRExecution.selected_pair Classical.choice, Quot.sound, propext
+D0GRExecution.old_quotient Classical.choice, Quot.sound, propext
+D0GRExecution.retained_midpoint Classical.choice, Quot.sound, propext
+D0GRExecution.scalar_curvature_zero Classical.choice, Quot.sound, propext
+D0GRExecution.retained_column Classical.choice, Quot.sound, propext
+D0GRExecution.incompatible_record Classical.choice, Quot.sound, propext
+D0GRExecution.old_probability_ratio Classical.choice, Quot.sound, propext
+D0GRExecution.old_response_change Classical.choice, Quot.sound, propext
+D0GRExecution.active_reentry Classical.choice, Quot.sound, propext
+D0GRExecution.signed_old_answer Classical.choice, Quot.sound, propext
+D0GRExecution.single_reference Classical.choice, Quot.sound, propext
+D0GRExecution.all_turns Classical.choice, Quot.sound, propext
+D0GRExecution.golden_joint Classical.choice, Quot.sound, propext
+D0GRExecution.hidden_origin Classical.choice, Quot.sound, propext
+D0GRExecution.occupied_commutator Classical.choice, Quot.sound, propext
+D0GRExecution.old_cyclic propext
+D0GRExecution.old_future Classical.choice, Quot.sound, propext
+D0GRExecution.one_ready_spectrum Classical.choice, Quot.sound, propext
+D0GRExecution.last_serial_order Classical.choice, Quot.sound, propext
+D0GRExecution.two_times Quot.sound, propext
+D0GRExecution.fixed_midpoint Classical.choice, Quot.sound, propext
+D0GRExecution.pair_direction Classical.choice, Quot.sound, propext
+D0GRExecution.actual_strokes Classical.choice, Quot.sound, propext
+D0GRExecution.full_history_lift 
+D0GRExecution.sign_eight 
+D0GRExecution.two_address_orders 
+D0GRExecution.bridge_ratio Classical.choice, Quot.sound, propext
+D0GRExecution.sign_projection Classical.choice, Quot.sound, propext
+D0GRExecution.hidden_partition Classical.choice, Quot.sound, propext
+D0GRExecution.complete_covector Classical.choice, Quot.sound, propext
+D0GRExecution.detect_response Classical.choice, Quot.sound, propext
+D0GRExecution.hidden_weight Classical.choice, Quot.sound, propext
+D0GRExecution.trace_at_identity Classical.choice, Quot.sound, propext
+D0GRExecution.read_actual_eight 
+D0GRExecution.undo_together 
+D0GRExecution.together_solve 
+D0GRExecution.two_sets_meet Classical.choice, Quot.sound, propext
+D0GRExecution.three_signed_answers Classical.choice, Quot.sound, propext
+D0GRExecution.same_live_sign 
+D0GRExecution.linked_for_all_words 
+D0GRExecution.different_order_access 
+D0GRExecution.internal_orders Quot.sound
+D0GRExecution.future_leak propext
+D0GRExecution.log_criterion propext
+D0GRExecution.log_from_update propext
+D0GRExecution.exhausted_record Classical.choice, Quot.sound, propext
+D0GRExecution.no_paid_spare Classical.choice, Quot.sound, propext
+D0GRExecution.first_five 
+D0GRExecution.tower_no_hidden Classical.choice, Quot.sound, propext
+D0GRExecution.double_short Classical.choice, Quot.sound, propext
+D0GRExecution.turn_polarity Classical.choice, Quot.sound, propext
+D0GRExecution.two_masses Classical.choice, Quot.sound, propext
+D0GRExecution.return_variance Classical.choice, Quot.sound, propext
+D0GRExecution.no_silent_ticks Classical.choice, Quot.sound, propext
+D0GRExecution.retained_bit_gap Classical.choice, Quot.sound, propext
+D0GRExecution.recorded_twice Classical.choice, Quot.sound, propext
+D0GRExecution.constrained_feedback Classical.choice, Quot.sound, propext
+D0GRExecution.tape_half Classical.choice, Quot.sound, propext
+D0GRExecution.odd_visit Classical.choice, Quot.sound, propext
+D0GRExecution.passive_names Classical.choice, Quot.sound, propext
+D0GRExecution.sparse_paired_trace Classical.choice, Quot.sound, propext
+D0GRExecution.compressed_sign_loss Classical.choice, Quot.sound, propext
+D0GRExecution.registered_pair_obstruction Classical.choice, Quot.sound, propext
+D0GRExecution.port_pair_sign Classical.choice, Quot.sound, propext
+D0GRExecution.port_half_trace Classical.choice, Quot.sound, propext
+D0GRExecution.exchange_commutant Classical.choice, Quot.sound, propext
+D0GRExecution.early_spin_trace Classical.choice, Quot.sound, propext
+D0GRExecution.early_port_choice Classical.choice, Quot.sound, propext
+D0GRExecution.flat_diagonal_sum Classical.choice, Quot.sound, propext
+D0GRExecution.flat_loss_lower Classical.choice, Quot.sound, propext
+D0GRExecution.separate_contact_balance Classical.choice, Quot.sound, propext
+D0GRExecution.filled_repair Classical.choice, Quot.sound, propext
+D0GRExecution.work_fraction Classical.choice, Quot.sound, propext
+D0GRExecution.joint_signs Classical.choice, Quot.sound, propext
+D0GRExecution.filled_weights Classical.choice, Quot.sound, propext
+D0GRExecution.seam_variation Classical.choice, Quot.sound, propext
+D0GRExecution.filled_translation propext
+D0GRExecution.sign_rectangle 
+D0GRExecution.tapped_crossing 
+D0GRExecution.tap_inverse 
+D0GRExecution.signed_entry_rigid Classical.choice, Quot.sound, propext
+D0GRExecution.update_order_iff 
+D0GRExecution.flip_all_inputs 
+D0GRExecution.separate_controls 
+D0GRExecution.distinct_order_mass Classical.choice, Quot.sound, propext
+D0GRExecution.branch_image propext
+D0GRExecution.growth_forbids_closed_embedding Classical.choice, Quot.sound, propext
+D0GRExecution.impossible_tree_midpoint Classical.choice, Quot.sound, propext
+D0GRExecution.tree_signed_trace Classical.choice, Quot.sound, propext
+D0GRExecution.no_append_trace Classical.choice, Quot.sound, propext
+D0GRExecution.age_delay Quot.sound, propext
+D0GRExecution.reset_deficit Classical.choice, Quot.sound, propext
+D0GRExecution.signed_return_unique 
+D0GRExecution.recover_from_schur propext
+D0GRExecution.tree_frame_step propext
+D0GRExecution.tree_preparation_repair propext
+D0GRExecution.terminal_gram_zero Classical.choice, Quot.sound, propext
+D0GRExecution.no_last_letter Classical.choice, Quot.sound, propext
+D0GRExecution.open_extend_frame Classical.choice, Quot.sound, propext
+D0GRExecution.open_return_mass Classical.choice, Quot.sound, propext
+D0GRExecution.open_gram_phase Classical.choice, Quot.sound, propext
+D0GRExecution.open_laplacian_frame Classical.choice, Quot.sound, propext
+D0GRExecution.open_free_endpoint Classical.choice, Quot.sound, propext
+D0GRExecution.marked_loss_frame Classical.choice, Quot.sound, propext
+D0GRExecution.marked_pullback Classical.choice, Quot.sound, propext
+D0GRExecution.marked_gap Classical.choice, Quot.sound, propext
+D0GRExecution.marked_event Classical.choice, Quot.sound, propext
+D0GRExecution.arm_compression Classical.choice, Quot.sound, propext
+D0GRExecution.arm_compatible Classical.choice, Quot.sound, propext
+D0GRExecution.arm_bounds Classical.choice, Quot.sound, propext
+D0GRExecution.arm_angular_equation Classical.choice, Quot.sound, propext
+D0GRExecution.arm_critical Classical.choice, Quot.sound, propext
+D0GRExecution.arm_extra_direction Classical.choice, Quot.sound, propext
+D0GRExecution.arm_slope_sign Classical.choice, Quot.sound, propext
+D0GRExecution.arm_reader Classical.choice, Quot.sound, propext
+D0GRExecution.arm_record_gap Classical.choice, Quot.sound, propext
+D0GRExecution.arm_extra_pair Classical.choice, Quot.sound, propext
+D0GRExecution.arm_rank_gap Classical.choice, Quot.sound, propext
+D0GRExecution.arm_no_cancellation Classical.choice, Quot.sound, propext
+D0GRExecution.arm_equilibrium Classical.choice, Quot.sound, propext
+D0GRExecution.arm_archive Classical.choice, Quot.sound, propext
+D0GRExecution.arm_full_continuation Classical.choice, Quot.sound, propext
+D0GRExecution.arm_balanced Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_column Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_decoder Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_effect Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_determinant Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_scalar Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_occupancy Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_unmix Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_run Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_all_returns Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_product Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_positive Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_sign Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_free Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_log Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_cost Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_independent Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_excursion Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_flag Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_trace_error Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_xor 
+D0GRExecution.receipt_sharp propext
+D0GRExecution.receipt_saturated Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_gram Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_remove Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_fresh 
+D0GRExecution.receipt_fresh_effect Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_joint 
+D0GRExecution.receipt_orders Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_pair Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_sort Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_four Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_mask Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_full_word Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_clause Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_confirmed Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_scale Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_tv Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_tree Classical.choice, Quot.sound, propext
+D0GRExecution.receipt_early Classical.choice, Quot.sound, propext
+D0GRExecution.phase_moments Classical.choice, Quot.sound, propext
+D0GRExecution.phase_trace Classical.choice, Quot.sound, propext
+D0GRExecution.phase_rotation Classical.choice, Quot.sound, propext
+D0GRExecution.phase_stationary Classical.choice, Quot.sound, propext
+D0GRExecution.phase_lift Classical.choice, Quot.sound, propext
+D0GRExecution.phase_aligned Classical.choice, Quot.sound, propext
+D0GRExecution.phase_contacts Classical.choice, Quot.sound, propext
+D0GRExecution.phase_weighted Classical.choice, Quot.sound, propext
+D0GRExecution.phase_field Classical.choice, Quot.sound, propext
+D0GRExecution.phase_read Classical.choice, Quot.sound, propext
+D0GRExecution.phase_push Classical.choice, Quot.sound, propext
+D0GRExecution.phase_match Classical.choice, Quot.sound, propext
+D0GRExecution.phase_complement Classical.choice, Quot.sound, propext
+D0GRExecution.phase_ready Classical.choice, Quot.sound, propext
+D0GRExecution.phase_invariant Classical.choice, Quot.sound, propext
+D0GRExecution.phase_degree Classical.choice, Quot.sound, propext
+D0GRExecution.phase_upper Classical.choice, Quot.sound, propext
+D0GRExecution.phase_product Classical.choice, Quot.sound, propext
+D0GRExecution.phase_residues Quot.sound, propext
+D0GRExecution.phase_shared Classical.choice, Quot.sound, propext
+D0GRExecution.phase_average Classical.choice, Quot.sound, propext
+D0GRExecution.phase_reports Classical.choice, Quot.sound, propext
+D0GRExecution.phase_parity Classical.choice, Quot.sound, propext
+D0GRExecution.phase_control_trace Classical.choice, Quot.sound, propext
+D0GRExecution.phase_growing_frame Classical.choice, Quot.sound, propext
+D0GRExecution.phase_block_unit Classical.choice, Quot.sound, propext
+D0GRExecution.phase_block_transport Classical.choice, Quot.sound, propext
+D0GRExecution.phase_book_price Classical.choice, Quot.sound, propext
+D0GRExecution.phase_whole_law Classical.choice, Quot.sound, propext
+D0GRExecution.phase_eight_words 
+D0GRExecution.phase_record_effect Classical.choice, Quot.sound, propext
+D0GRExecution.phase_two_born Classical.choice, Quot.sound, propext
+D0GRExecution.phase_commutator_price Classical.choice, Quot.sound, propext
+D0GRExecution.phase_transfer_bound Classical.choice, Quot.sound, propext
+D0GRExecution.phase_cannot_erase Classical.choice, Quot.sound, propext
+D0GRExecution.record_comparison propext
+D0GRExecution.record_swap Classical.choice, Quot.sound, propext
+D0GRExecution.record_verdict 
+D0GRExecution.record_four Classical.choice, Quot.sound, propext
+D0GRExecution.record_cross Classical.choice, Quot.sound, propext
+D0GRExecution.record_gram Classical.choice, Quot.sound, propext
+D0GRExecution.record_store Classical.choice, Quot.sound, propext
+D0GRExecution.record_lift Classical.choice, Quot.sound, propext
+D0GRExecution.record_centre Classical.choice, Quot.sound, propext
+D0GRExecution.record_price_set Classical.choice, Quot.sound, propext
+D0GRExecution.record_field_zero Classical.choice, Quot.sound, propext
+D0GRExecution.record_residual Classical.choice, Quot.sound, propext
+D0GRExecution.record_only Classical.choice, Quot.sound, propext
+D0GRExecution.record_diagonal 
+D0GRExecution.record_calibration Classical.choice, Quot.sound, propext
+D0GRExecution.record_exact_pair 
+D0GRExecution.record_no_mixed 
+D0GRExecution.record_relative propext
+D0GRExecution.record_prefix propext
+D0GRExecution.record_short_word 
+D0GRExecution.record_crossing propext
+D0GRExecution.record_one_change propext
+D0GRExecution.record_late propext
+D0GRExecution.record_weight Classical.choice, Quot.sound, propext
+D0GRExecution.record_score_iff Classical.choice, Quot.sound, propext
+D0GRExecution.record_changed_role Classical.choice, Quot.sound, propext
+D0GRExecution.record_label Classical.choice, Quot.sound, propext
+D0GRExecution.record_no_cancellation Classical.choice, Quot.sound, propext
+D0GRExecution.record_gain Classical.choice, Quot.sound, propext
+D0GRExecution.record_first_live propext
+D0GRExecution.record_flat_iff Classical.choice, Quot.sound, propext
+D0GRExecution.record_both_weights Classical.choice, Quot.sound, propext
+D0GRExecution.record_span Classical.choice, Quot.sound, propext
+D0GRExecution.record_eight propext
+D0GRExecution.record_choice Classical.choice, Quot.sound, propext
+D0GRExecution.record_signed Classical.choice, Quot.sound, propext
+D0GRExecution.record_one_object propext
+D0GRExecution.record_one_test Classical.choice, Quot.sound, propext
+D0GRExecution.record_one_scale Classical.choice, Quot.sound, propext
+D0GRExecution.record_one_min Classical.choice, Quot.sound, propext
+D0GRExecution.record_one_lift Classical.choice, Quot.sound, propext
+D0GRExecution.record_binary 
+D0GRExecution.record_displacement propext
+D0GRExecution.record_between propext
+D0GRExecution.record_coin Classical.choice, Quot.sound, propext
+D0GRExecution.record_old_name propext
+D0GRExecution.record_opposite propext
+D0GRExecution.record_all_roles Classical.choice, Quot.sound, propext
+D0GRExecution.recheck_one_confirmation Classical.choice, Quot.sound, propext
+D0GRExecution.recheck_joint propext
+D0GRExecution.recheck_invisible Quot.sound, propext
+D0GRExecution.recheck_orders propext
+D0GRExecution.recheck_two_solutions Classical.choice, Quot.sound, propext
+D0GRExecution.recheck_nominal Classical.choice, Quot.sound, propext
+D0GRExecution.recheck_cross Classical.choice, Quot.sound, propext
+D0GRExecution.recheck_central_stationary Classical.choice, Quot.sound, propext
+D0GRExecution.recheck_paid_support Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_partition Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_every_wire Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_same_table Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_changed_call Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_error Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_anchor Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_variance Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_tangent 
+D0GRExecution.coverage_one_row Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_parity Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_no_cancellation Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_gain Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_visible_equal Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_visible_distinct Quot.sound, propext
+D0GRExecution.coverage_no_decoder Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_feedback Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_law Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_fields Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_return Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_old_impossible Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_return_spread Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_four_bits 
+D0GRExecution.coverage_one_handoff 
+D0GRExecution.coverage_char_bound Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_double_click Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_pair_obstruction Quot.sound, propext
+D0GRExecution.coverage_cut Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_cut_difference Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_dark Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_hidden_fraction Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_two_body Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_two_checks Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_rank_gap Classical.choice, Quot.sound, propext
+D0GRExecution.coverage_fixed_fields Classical.choice, Quot.sound, propext
+D0GRExecution.arity_projected_span Classical.choice, Quot.sound, propext
+D0GRExecution.arity_two_spectators Classical.choice, Quot.sound, propext
+D0GRExecution.arity_third_difference propext
+D0GRExecution.arity_exchange propext
+D0GRExecution.arity_two_entries Classical.choice, Quot.sound, propext
+D0GRExecution.arity_low_zero Classical.choice, Quot.sound, propext
+D0GRExecution.arity_trace_local Classical.choice, Quot.sound, propext
+D0GRExecution.arity_trace_transport Classical.choice, Quot.sound, propext
+D0GRExecution.arity_trace_defect Classical.choice, Quot.sound, propext
+D0GRExecution.arity_trace_equal Classical.choice, Quot.sound, propext
+D0GRExecution.arity_stationary Classical.choice, Quot.sound, propext
+D0GRExecution.arity_ratio Classical.choice, Quot.sound, propext
+D0GRExecution.arity_fields Classical.choice, Quot.sound, propext
+D0GRExecution.arity_no_pairs Classical.choice, Quot.sound, propext
+D0GRExecution.arity_single_slot Classical.choice, Quot.sound, propext
+D0GRExecution.arity_minimum Classical.choice, Quot.sound, propext
+D0GRExecution.arity_equal_source Classical.choice, Quot.sound, propext
+D0GRExecution.arity_kept_line Classical.choice, Quot.sound, propext
+D0GRExecution.arity_one_line_price Classical.choice, Quot.sound, propext
+D0GRExecution.arity_line_product Classical.choice, Quot.sound, propext
+D0GRExecution.arity_idle_trace Classical.choice, Quot.sound, propext
+D0GRExecution.arity_short_multiple Quot.sound, propext
+D0GRExecution.arity_three_swaps Classical.choice, Quot.sound, propext
+D0GRExecution.arity_broken_port propext
+D0GRExecution.relabel_trace_margin Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_trace_divisors Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_trace_residue Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_agreement Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_signature Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_fixed_entry Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_conjugate propext
+D0GRExecution.relabel_opposite Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_turn_units Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_isolate Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_single_channel Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_trace_average Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_no_descent Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_lift Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_four_outcomes Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_diagonal_tangent Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_source Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_old_swap Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_field_test Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_reverse_test Classical.choice, Quot.sound, propext
+D0GRExecution.relabel_field_gap Classical.choice, Quot.sound, propext

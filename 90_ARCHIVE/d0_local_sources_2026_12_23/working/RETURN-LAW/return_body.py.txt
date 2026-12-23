@@ -1,0 +1,507 @@
+def registration_addresses():
+    """Read the actual order sign on both Q8 representations before pricing."""
+    from collections import Counter
+    from itertools import product as pairs
+    from check_q8_exchange import I, matrix, comp, NAMES, OCTET
+    fields = {}
+    for profile in ("XXX", "ZZZ"):
+        gates = matrix(profile)
+        u = [gates[i, 1] for i in range(4)]
+        neg = comp(u[0], u[0])
+        full = I
+        for gate in reversed(u):
+            full = comp(gate, full)
+        prefixes = {I}
+        for gate in u:
+            prefixes |= {comp(gate, x) for x in prefixes}
+        prefixes |= {comp(neg, x) for x in prefixes}
+        need(len(prefixes) == 32, "32 old actions")
+        for measure, g in [(0, I), (15, full)]:
+            blocks = Counter()
+            for b, H, v in pairs(range(2), prefixes, I):
+                e = u[0] if b else I
+                mask = int(comp(e, g)[v] != comp(g, e)[v])
+                need(mask == int(measure == 15 and b), "internal commutator")
+                old = NAMES[comp(e, H)[v]][1]
+                blocks[abs(old), mask] += 1
+            need(all(blocks[x, 0]+blocks[x, 1] == 256 for x in range(1, 5)),
+                 "no preferential missing role")
+            need(all(blocks[x, 0] == blocks[1, 0] for x in range(1, 5)),
+                 "same count of each schedule on each missing role")
+            fields[profile, measure] = (blocks[1, 0], blocks[1, 1])
+        words = [[0]*4+[1]*4, [0, 1]+[0]*3+[1]*3]
+        for code, letters in enumerate(words):
+            gates8 = [u[i] for i in letters]
+            action = I
+            for gate in gates8:
+                action = comp(gate, action)
+            need(action == (neg if code else I), "old order executed")
+            for initial in I:
+                old = NAMES[initial][1]
+                x = NAMES[action[initial]][1]
+                counts = Counter()
+                for owner in OCTET:
+                    L, U, V = owner == x, owner == old, owner == -old
+                    f = 2*L+int((L != U) and (L == V))
+                    counts[f] += 1
+                need(counts == ({0: 6, 1: 1, 3: 1} if code else {0: 7, 2: 1}),
+                     "actual signed eight-place response")
+        yield profile, u, neg, fields[profile, 0], fields[profile, 15]
+
+
+def registration_clock(u, code, owner, initial, mode):
+    """The two full repeated calls. All 16 old y, all r,s, all phases.
+    At a C stage, the root y has been restored. The non-owner does not
+    advance the phase. No halt, register or spare phase in the comparison.
+    """
+    from check_q8_exchange import NAMES
+    gates = [np.asarray(u[i]) for i in ([0, 1]+[0]*3+[1]*3 if code else [0]*4+[1]*4)]
+    half = gates+[None]+[np.argsort(k) for k in gates[::-1]]+[None]
+    m, T, d = len(half), 2*len(half), 256
+    y, r, s = np.unravel_index(np.arange(d), (16, 4, 4))
+    base = np.arange(d)
+    old = NAMES[initial][1]
+    hit = np.array([NAMES[i][1] == owner for i in range(16)])
+    counter = (hit != (old == owner)) & (hit == (-old == owner))
+    answer = 2*hit.astype(int)+counter
+    switch = np.where(y == initial, y*16+s*4+r, base)
+    # Both real exchanges at exactly the same two dates. "turn" is
+    # the conjugate of the exchange by (t,s) -> (K t,s), t = r+s.
+    def rotate(x):
+        return (x % 2)*2 ^ (x // 2) ^ (x % 2) if mode == "turn" else x
+    change = np.where(y == initial, rotate(r ^ s), 0)
+    gate = y*16+4*(r ^ change)+(s ^ change)
+    need(np.array_equal(gate[gate], base) and np.sum(gate != base) == 12,
+         "same rank, four fixed points and six exchanges on every ready row")
+    active = set() if mode == "local" else {m-1, T-1}
+    owner_steps, other_steps = [], []
+    for j, op in enumerate(half*2):
+        if op is not None:
+            step = op[y]*16+4*r+s
+        elif j % m == len(gates):
+            step = y*16+4*(r ^ answer[y])+s
+        else:
+            step = switch
+        owner_steps.append(step)
+        other_steps.append(gate if j in active else base)
+    shift = np.concatenate([op+(j+1) % T*d for j, op in enumerate(owner_steps)])
+    fixed = np.concatenate([op+j*d for j, op in enumerate(other_steps)])
+    idx = np.arange(d*T)
+    need(np.array_equal(np.sort(shift), idx) and np.array_equal(fixed[fixed], idx),
+         "paid permutation on every input")
+    f = answer[initial]
+    if code:
+        f = answer[next(i for i, v in enumerate(NAMES)
+                        if v == (NAMES[initial][0], -NAMES[initial][1]))]
+    move = (y == initial)*f
+    final = y*16+4*(r ^ move)+(s ^ move)
+    step = base
+    for op in owner_steps:
+        step = op[step]
+    need(np.array_equal(step, final), "correct two lines even on occupied starts")
+    need(np.array_equal(fixed[:d], base), "unchanged non-owner on every rooted prefix")
+    # Conjugate all uncalled exchanges into the old labels. This is
+    # also a direct check that one spatial frame is used at every phase.
+    R, frame = [], base
+    for w, v in zip(owner_steps, other_steps):
+        R.append(np.argsort(frame)[v[frame]])
+        frame = w[frame]
+    delta = rotate(move)
+    shift_delta = 16*y+4*(r ^ delta)+(s ^ delta)
+    want = [base if j not in active else (gate[shift_delta] if j == m-1 else gate)
+            for j in range(T)]
+    need(np.array_equal(R, want), "two phase frames of the very same exchange")
+    relative = np.argsort(fixed)[shift]
+    rr = base
+    for _ in range(T):
+        rr = relative[rr]
+    want_return = final if mode == "local" else final[shift_delta]
+    need(np.array_equal(rr, want_return), "relative return on all old names")
+    rt, wt, vt = idx, idx, idx
+    for _ in range(T):
+        rt, wt, vt = relative[rt], shift[wt], fixed[vt]
+    need(np.array_equal(vt, idx) and (wt != idx).sum() == T*16*int(bool(f)) and
+         (rt != idx).sum() == T*np.count_nonzero(rr != base) and
+         np.array_equal(wt[wt], idx) and np.array_equal(rt[rt], idx),
+         "every occupied start and every starting phase")
+    # First step is at sigma. The coefficient of the unique missed
+    # advancement at final phase T-1 has no recorded location.
+    arr = np.zeros((d, d), dtype=int)
+    for j in range(1, T):
+        arr[final[R[j]], base] += 1
+    at_end = np.zeros((d, d), dtype=int)
+    at_end[:, :] = np.eye(d, dtype=int)
+    missed = np.zeros_like(at_end)
+    for j in range(T):
+        if j:
+            missed = missed[np.argsort(owner_steps[j-1])]+at_end[np.argsort(other_steps[j])]
+        at_end = at_end[np.argsort(owner_steps[j])]
+    need(np.array_equal(missed[np.argsort(owner_steps[-1])], arr),
+         "all-P branch recurrence and common omitted frame")
+    orthogonal = np.max(np.sum(arr > 0, axis=1)) == 1
+    commute = np.array_equal(shift[fixed], fixed[shift])
+    need(orthogonal == commute, "repeated clock delay criterion")
+    need(orthogonal == (mode == "local"), "actual overlap on the old register")
+    if mode == "common":
+        need(np.array_equal(final[R[m-1]], switch), "same delayed output for every f")
+    return f, arr, int(np.count_nonzero(rr != base)), len(R), len(idx)
+
+
+def registration_orders():
+    from check_q8_exchange import OCTET, NAMES
+    weights = []
+    for profile, u, neg, w0, w15 in registration_addresses():
+        need((w0, w15) == ((256, 0), (128, 128)), "two weights from old address counts")
+        for initial in (0, 8):
+            seen = {}
+            for code in range(2):
+                for owner in OCTET:
+                    for mode in ("local", "common", "turn"):
+                        f, delayed, moved, length, size = registration_clock(
+                            u, code, owner, initial, mode)
+                        need(moved == (16 if f and mode != "common" else 0),
+                             "all occupied inputs counted")
+                        seen[code, owner, mode] = f, delayed, moved
+            slot = NAMES[initial][1]
+            for owner in OCTET:
+                for r in range(initial*16, initial*16+16):
+                    for mode in ("local", "common"):
+                        a0, a1 = (seen[i, owner, mode] for i in range(2))
+                        if a0[0] == a1[0]:
+                            continue
+                        common = bool(a0[1][:, r] @ a1[1][:, r])
+                        need(common == (mode == "common"), "old correction erased on a delay")
+            need(seen[0, -slot, "common"][0] == 0 and
+                 seen[1, -slot, "common"][0] == 3, "disputed old miss")
+            diff = {mode: sum(seen[1, x, mode][2]-seen[0, x, mode][2] for x in OCTET)//2
+                    for mode in ("local", "common", "turn")}
+            need(diff == {"local": 8, "common": 0, "turn": 8}, "determinant counts")
+            weights.append([u*diff["turn"]+v*diff["common"] for u, v in (w0, w15)])
+        print("paid registration", profile, "T", length, "names per address", size,
+              "changes in 2T cycles", diff, "old mask counts", w0, w15, flush=True)
+    need(np.array_equal(weights, [[2048, 1024]]*4), "both orientations and both sides")
+    return np.array(weights[0], dtype=float)/sum(weights[0])*2
+
+
+def registration_heat(T, mode, order):
+    """Integer traces on the *whole* 33-place row for old f=0 and f!=0.
+    W at the owner, V at the other 32 places. The simultaneous eigenvalues
+    of M_f, C are mu, chi. Scale away the spatial square roots by similarity.
+    """
+    L = 3432
+    b, c, e = (L//(35-i) for i in (9, 11, 13))
+    m = T//2
+    need(T == 2*m and m >= 2, "two complete half periods")
+    total = [[0]*(order+1) for _ in range(2)]
+    # Eigenvalues: M_f -> mu, M_{K f} -> nu, exchange -> chi.
+    for mu, nu in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        for chi in (1, -1):
+            if mode == "turn":
+                n = (4 if chi == 1 else 0) if mu == nu == 1 else 2
+            else:
+                n = 4+chi*(1+mu) if mu == nu else 0
+            mult = ((8+2*chi if mu == nu == 1 else 0), n)
+            if not any(mult):
+                continue
+            v = [1]*T
+            if mode != "local":
+                v[m-1], v[T-1] = chi*nu, chi
+            x = np.eye(4*T, dtype=object).reshape(4, T, 4*T)
+            diag = np.array(v, dtype=object)[:, None]*2
+            powers = [1, 1, 1]
+            for n in range(order+1):
+                tr = int(np.trace(x.reshape(4*T, 4*T)))
+                # 7,10,12 independent orthogonal modes on the three
+                # non-owner subsets. They are not removed from the price.
+                tr += (T if not n % 2 else sum(v))*sum(
+                    d*q for d, q in zip((7, 10, 12), powers))
+                for i in (0, 1):
+                    total[i][n] += mult[i]*tr
+                if n == order:
+                    break
+                X, Y, U, H = x
+                a = X+8*Y
+                d = 11*U+13*H
+                vertical = np.roll(X, 1, axis=0)+np.roll(X, -1, axis=0)
+                if mu == -1:
+                    vertical[0] -= 2*X[-1]
+                    vertical[-1] -= 2*X[0]
+                x = np.stack((b*(d+vertical), b*(d+diag*Y),
+                              c*(a+13*H+diag*U), e*(a+11*U+diag*H)))
+                powers = [q*2*w for q, w in zip(powers, (b, c, e))]
+    gap = [left-right for left, right in zip(*total)]
+    need(total[0][0] == total[1][0] == 33*16*T and
+         all(t == 0 for t in gap[:T]) and gap[T] == 2*16*T*b**T and
+         min(gap) >= 0, "all spatial modes and first winding")
+    return total, gap
+
+
+def registration_full_spectrum(T, mode, exact):
+    """Independent matrix construction before any change of memory frames."""
+    from scipy.sparse import kron, block_diag, diags, csr_matrix, eye
+    from scipy.sparse.linalg import norm
+    from itertools import product as pairs
+    zsize = np.repeat([9, 11, 13], [9, 11, 13])
+    H = csr_matrix((zsize[:, None] != zsize).astype(float))
+    C = diags(1/(35-zsize))
+    B = C.sqrt() @ H @ C.sqrt()
+    P = csr_matrix((zsize[:, None] == zsize)/zsize[:, None])
+    d = 16*T
+    need(H.nnz == 718 and abs(P.diagonal().sum()-3) < 1.e-14, "359 edges, rank three")
+    m = T//2
+    spots = set() if mode == "local" else {m-1, T-1}
+    idx = np.arange(d)
+    j, r, s = np.unravel_index(idx, (T, 4, 4))
+    flip = np.isin(j, list(spots))
+    t = r ^ s
+    if mode == "turn":
+        t = (t % 2)*2 ^ (t // 2) ^ (t % 2)
+    V = eye(d, format="csc")[:, np.where(flip, 16*j+4*(r ^ t)+(s ^ t), idx)]
+    cut = kron(P, eye(d), format="csr")
+    ct = kron(C, eye(d), format="csr")
+    for f in (0, 3):
+        need(T == 4, "already calculated f here")
+        work = np.where(j % 2 == 1, s*4+r, (r ^ f)*4+s)
+        W = eye(d, format="csc")[:, 16*((j+1) % T)+work]
+        S = block_diag([W]+[V]*32, format="csr")
+        A = kron(B, eye(d), format="csr")+ct @ (S+S.T)
+        QSP = S@cut-cut@S@cut
+        F = QSP.T@QSP
+        rel = V.T@W
+        Y = rel-eye(d)
+        U = np.repeat([1/3., 0.], [9, 24])[:, None]
+        F0 = kron(csr_matrix(U@U.T), Y.T@Y*(8/81), format="csr")
+        need(norm(F-F0) < 2.e-13, "complete QSP feedback, all 33 places")
+        moments = exact[int(bool(f))]
+        Bn = eye(A.shape[0])
+        for n in range(13):
+            close(float(Bn.diagonal().sum()), moments[n]/3432**n,
+                  "direct full heat moment", 7.e-11)
+            Bn = Bn@A
+        # No differentiation of finite field counts here. The following
+        # tests the scalar feedback on actual unitary letter directions.
+        for k in (T, 2*T):
+            R = rel**k
+            count = 0 if k == T and f and mode != "common" else d
+            need(R.diagonal().sum() == count, "old first and second feedback returns")
+    return (33*d, 359*d)
+
+
+def registration_price(T=36, order=88):
+    from decimal import Decimal as D, localcontext
+    from math import factorial
+    # Integer moments, followed by a high-precision evaluation. The
+    # omitted tail bound is analytical. Round-off is not a certificate.
+    with localcontext() as ctx:
+        ctx.prec = 165
+        pp = (D(5).sqrt()-1)/2
+        beta = 2*pp**2
+        cost = D(8)/(81*(2**20))
+        rho = 2*cost/(1-2*cost+(1-4*cost).sqrt())
+        u = rho**T
+        # No subtraction of nearly equal logarithms. Remainder of atanh.
+        dj = 4*sum(u**(2*k+1)/(2*k+1) for k in range(4))
+        need(4*u**9/(9*(1-u*u)) < D("1e-100")*dj, "log tail")
+        scale = [2*(-beta).exp()*(beta/3432)**k/factorial(k) for k in range(order+1)]
+        tail = D(132*16*T)*beta**(order+1)/factorial(order+1)
+        contrasts, Z, moments = {}, {}, {}
+        for mode in ("local", "common", "turn"):
+            traces, gap = registration_heat(T, mode, order)
+            moments[mode] = gap
+            if T == 4:
+                registration_full_spectrum(T, mode, traces)
+            Z[mode] = [D(359*16*T)+sum(x*y for x, y in zip(t, scale)) for t in traces]
+            contrasts[mode] = sum(x*y for x, y in zip(gap, scale))
+            need(tail < D("1e-27")*contrasts[mode], "heat contrast exceeds tail")
+            need(abs(Z[mode][0]-Z[mode][1]-contrasts[mode]) < D("1e-145"),
+                 "same full heat sum")
+            need(0 < contrasts[mode] < 132*16*T*beta**T/factorial(T),
+                 "full heat contrast")
+        mixed = [i-j for i, j in zip(moments["turn"], moments["common"])]
+        need(all(q >= 0 for q in mixed) and
+             next(k for k, q in enumerate(mixed) if q) == T+6,
+             "odd winding and both visits to uncalled exchanges")
+        need(contrasts["turn"]-contrasts["common"] > 100*tail, "strict full heat gap")
+        print("turn minus common", f"{contrasts['turn']-contrasts['common']:.16E}",
+              flush=True)
+        print("full row T", T, "8dJ", f"{8*dj:.12E}",
+              "Z gaps", *(f"{contrasts[v]:.18E}" for v in contrasts),
+              "tail below", f"{tail:.3E}", flush=True)
+        # The algebraic common denominator is the FULL centre, including
+        # all unready y. 16 old r,s per y. k=0 has a single nonempty reply.
+        ready = 7*Z["turn"][0]+Z["turn"][1]
+        busy = 8*15*Z["local"][0]
+        other = 7*Z["common"][0]+Z["common"][1]
+        Zc = 3*ready+other+4*busy
+        need(359*4*8*256*T < Zc < 425*4*8*256*T, "all four addresses paid once")
+        gain = {}
+        for mode in ("turn", "common"):
+            gJ = 8*dj if mode == "turn" else D(0)
+            dz = contrasts[mode]
+            # Exact sign of the total price change on adding one old hit,
+            # evaluated as a series with a rigorous geometric tail.
+            gain[mode] = gJ+dz/(Zc*beta)
+            r = dz/Zc
+            loss = gJ+sum(r**j/j for j in range(1, 16))/beta
+            need(loss > gJ and r**16/(16*(1-r)*beta) < D("1e-27")*loss,
+                 "single log before/after one change")
+            print("  full price decrease, four-address centre,", mode,
+                  f"{loss:.16E}", flush=True)
+        x = gain["turn"]
+        y = (x+gain["common"])/2
+        need(x > y > 0, "unequal full derivatives in the same unit")
+        print("finite full imbalance at this centre", f"{(x-y)/x:.15E}", flush=True)
+        return dj, contrasts
+
+
+
+def registration_forms(h, sample):
+    """Z (SkM123). Keep separate the two complete 74-component forms.
+    The two-step path and old-column replacement use the same construction
+    as two_crossing_source. All ordered pairs and all signs are summed.
+    """
+    i, j, s, t = np.array([(i, j, s, t) for i, s in scene.LETTERS
+                            for j, t in scene.LETTERS if i != j]).T
+    u = s[:, None]*np.eye(4)[i]
+    v = t[:, None]*np.eye(4)[j]
+    ids = np.arange(len(i))
+    ans = np.zeros((2, 74))
+    nodes, mids = [u*0, u, u+v], [u/2, u+v/2]
+    twist = v[:, :, None]*u[:, None, :]-u[:, :, None]*v[:, None, :]
+    eps = scene.tiny
+    for location, shift in enumerate(nodes+mids):
+        node = location < 3
+        n = len(scene.rows) if node else 6
+        points = [h*(q-shift) for q in nodes]
+        values = [sample(q)[:, None].astype(complex) for q in points]
+        if node:
+            values[location] = values[location]+1j*eps*np.eye(74)[scene.rows]
+        for label in (0, 1):
+            def link(index, axis, sign):
+                mid = h*(mids[index]-shift)
+                start, finish = values[index:index+2]
+                layers = sample(mid)[:, 16:64].reshape(-1, 2, 4, 6)
+                a = h*layers[ids, label, axis][:, None]
+                if 3+index == location:
+                    a = a+1j*eps*np.eye(6)
+                sign = sign[:, None, None, None]
+                k = .5*sign*np.einsum("...a,aij->...ij", a, scene.old.bases)
+                ratio = scene.old.odds(finish[..., 64+label])/scene.old.odds(start[..., 64+label])
+                lin = ratio[..., None, None]*np.linalg.solve(np.eye(4)-k, np.eye(4)+k)
+                col = 4*np.arange(4)+axis[:, None, None]
+                left, right = (np.take_along_axis(b, col, axis=2) for b in (start, finish))
+                op = np.zeros((len(i), n, 5, 5), dtype=complex)
+                op[..., :4, :4] = lin
+                op[..., :4, 4] = .5*h*sign[..., 0]*(left+np.einsum("...ij,...j->...i", lin, right))
+                op[..., 4, 4] = 1
+                return op/np.sqrt(ratio)[..., None, None]
+
+            column, _ = scene.ends(values[2], label)
+            _, out = scene.ends(values[0], label)
+            far = (link(0, i, s) @ link(1, j, t) @ column)[..., :4, :]
+            restore = far @ twist[:, None]
+            e = values[0][..., :16].reshape(len(i), -1, 4, 4)
+            changed = np.zeros((len(i), n), complex)
+            for pos in range(4):
+                test = np.broadcast_to(e, restore.shape).copy()
+                test[..., pos] = restore[..., pos]
+                changed += np.linalg.det(test)
+            alternate = out @ far
+            check = (s*t)[:, None]*(alternate[ids, :, i, j]-alternate[ids, :, j, i])
+            close(changed.real, check.real, "old-column determinant versus two ordered readings")
+            close((changed.imag-check.imag)/eps, 0., "all 74 rows before summation")
+            d = changed.imag/eps/(16*h*h)
+            if node:
+                ans[label, scene.rows] += d.sum(axis=0)
+            else:
+                for axis in range(4):
+                    row = 16+24*label+6*axis
+                    ans[label, row:row+6] += d[(i, j)[location-3] == axis].sum(axis=0)
+    return ans
+
+
+def registration_euler(x, dx):
+    """Independent continuum density before any internal elimination.
+    Duplicate one sector, pull its two copies back by the chain rule,
+    then divide by two. This leaves the common coframe in both forms.
+    """
+    from check_vacuum_source import pullback
+    eqs = []
+    eps = scene.tiny
+    for label in (0, 1):
+        mask = np.r_[0:16, np.tile(np.arange(16+24*label, 40+24*label), 2),
+                     [64+label]*2, np.tile(np.arange(66+4*label, 70+4*label), 2)]
+
+        def density(y, dy):
+            return scene.old.continuum(pullback(y), np.pad(dy, ((0, 0), (0, 88))))
+
+        value, slope = x[mask], dx[:, mask]
+        g = np.array([density(value+1j*eps*v, slope).imag/eps for v in np.eye(74)])
+        for mu in range(4):
+            q = value+1j*eps*slope[mu]
+            base = density(q, slope)
+            for k in range(66):
+                shift = slope.copy()
+                shift[mu, k] += 1
+                g[k] -= (density(q, shift)-base).imag/eps
+        eqs.append(np.bincount(mask, weights=.5*g, minlength=74))
+    return np.array(eqs)
+
+
+def registration_solutions(weights):
+    """Two distinct solution sets with the same two calibrated fields."""
+    from fractions import Fraction as Fr
+    from types import FunctionType
+    close(weights, [4/3, 2/3], "measured gain, not a change of field units")
+    target, other = np.ones(2), weights
+    # tau^2 G_00=1/3, tau^2 T_A00=b_A^2.
+    def residual(pair, ratio):
+        return Fr(1, 3)-3*sum(r*t for r, t in zip(ratio, pair))/sum(ratio)
+    cases = ((Fr(1, 225), Fr(49, 225)), (Fr(1, 18), Fr(4, 18)))
+    exact = [(residual(v, (1, 1)), residual(v, (2, 1))) for v in cases]
+    need(exact == [(0, Fr(8, 75)), (-Fr(1, 12), 0)], "distinct equations after reduction")
+    state, gradient = scene.fixture()
+    t = 1.21
+    for name, root in (("generic", None), ("target", 0), ("weighted", 1)):
+        if root is None:
+            def sample(q):
+                return state+product(q, gradient)
+            x, dx = state, gradient
+        else:
+            slopes = np.sqrt(np.asarray(cases[root], dtype=float))
+            # Use the published rotating and boosted frame without mutating the
+            # reference module or identifying the two scalar variations.
+            calc = FunctionType(scene.field.__code__, dict(scene.field.__globals__, slope=slopes))
+            def sample(q):
+                return calc(t+np.einsum("ni,i->n", q, scene.P[0]))
+            x = calc(t)[0]
+            dx = scene.P[0, :, None]*calc(t+1j*scene.tiny).imag/scene.tiny
+        euler = registration_euler(x, dx)
+        eq = np.stack((target @ euler, other @ euler))
+        if root is None:
+            close(eq[0], scene.reference(x, dx, scene.tiny), "74 independent continuum rows")
+            need(np.min(np.abs(eq)) > 1.e-8, "all 74 directions active in both tests")
+        else:
+            close(eq[root], 0., "metric, both connections, both scalars and origins")
+            close(eq[1-root, 16:], 0., "all independent nonmetric equations preserved")
+            need(np.max(abs(eq[1-root, :16])) > .01, "coframe separates the two laws")
+        error = []
+        last = []
+        for width in (64, 128, 256, 512):
+            h = 1/width
+            exact_rows = eq.copy()
+            exact_rows[:, 16:64] /= h
+            forms = registration_forms(h, sample)
+            got = np.stack((target @ forms, other @ forms))
+            err = abs(got-exact_rows)
+            error.append(np.stack((err[:, scene.rows].max(axis=1),
+                                   err[:, 16:64].max(axis=1)), axis=1))
+            last = np.max(abs(got[:, :16]), axis=1)
+        ratio = np.array(error[:-1])/error[1:]
+        print("both 74-row forms", name, "nodes and angles at 1/512", error[-1].tolist(),
+              "coframe norms", last.tolist(), "ratios", ratio.min(axis=(0, 1)).tolist(),
+              ratio.max(axis=(0, 1)).tolist(), flush=True)
+        need(np.all((ratio > (3.88, 1.92)) & (ratio < (4.12, 2.08))) and
+             np.max(error[-1]) < .001, "node and midpoint error for all probes")
+        if root is not None:
+            need(last[root] < .0001 and last[1-root] > .01, "wrong solution rejected")

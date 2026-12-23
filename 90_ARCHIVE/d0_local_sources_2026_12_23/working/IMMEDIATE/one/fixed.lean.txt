@@ -1,0 +1,159 @@
+section FixedContact
+
+/-- Explicit equality of two Boolean expressions. Both sides of
+the equality are grouped before the Boolean coercion. -/
+theorem occupied_formula_eq (h k f g t : Bool) :
+    (t ^^ (h && k) ^^ ((h ^^ f) && k) ^^ ((h ^^ f) && (k ^^ g)) ^^
+      (h && (k ^^ g))) = (t ^^ (f && g)) := by
+  cases h <;> cases k <;> cases f <;> cases g <;> cases t <;> decide
+
+/-- An actual claim in the old register. The corner computation
+borrows the old answer and either occupied sign. Even when the
+answer has already changed it restores the scratch register. -/
+theorem compiled_claim (s b l f g j : Bool) :
+    let box := fun (u w : Bool) =>
+      w ^^ (u && l) ^^ ((u ^^ f) && l) ^^ ((u ^^ f) && (l ^^ g)) ^^ (u && (l ^^ g))
+    let t := box b s
+    let b' := b ^^ (t && j)
+    let r := box b' t
+    (r, b' ^^ (r && j)) = (s, b ^^ (f && g && j)) := by
+  dsimp only
+  simp only [occupied_formula_eq]
+  have h := borrowed_gate (f && g) j s b
+  have r : ((s ^^ (f && g)) ^^ (f && g)) = s := congrArg Prod.fst h
+  rw [r] at h
+  rw [r]
+  exact h
+
+/-- A fixed physical port has the same partner for every paid order.
+The bit at the port is preserved, or the observed correction flips
+it together with the borrowed component. -/
+theorem after_first_corner (b s l change : Bool) :
+    (b ^^ change, (s ^^ (b && l)) ^^ ((b ^^ change) && l)) =
+       (b ^^ change, s ^^ (change && l)) := by
+  cases b <;> cases s <;> cases l <;> cases change <;> decide
+
+theorem first_corner_loss (b s l t change : Bool) :
+    let w := (b ^^ change, s ^^ (change && l))
+    (w ≠ (b,s) ∧ w ≠ (!b, s ^^ t)) ↔ (change = true ∧ l ≠ t) := by
+  cases b <;> cases s <;> cases l <;> cases t <;> cases change <;> decide
+
+/-- On a corrected name the two late-order gains add to two
+pointwise. There is no independence assumption on the control t. -/
+theorem fixed_complements (a t : Bool) :
+    (if a = t then 0 else 2 : ℕ) + (if (!a) = t then 0 else 2) = 2 := by
+  cases a <;> cases t <;> decide
+
+/-- In the neutral order a separate old sign runs through both
+values at each fixed control t, including the occupied extreme cases. -/
+theorem fixed_neutral (t : Bool) :
+    (if false = t then 0 else 2 : ℕ) + (if true = t then 0 else 2) = 2 := by
+  exact fixed_complements false t
+
+/-- Mismatched gains are invisible at equal *absolute* correction
+counts. The identical spectra can have different variations. -/
+theorem fixed_absolute_price (c d gain x y : ℝ) :
+    (4*c - gain*(d-x) - (2-gain)*(d-y)) - (4*c - 2*d) =
+      gain*x + (2-gain)*y := by ring
+
+/-- The two derivative tests on the same physical map enforce
+equality of the two components if the gains differ. -/
+theorem two_orders_common (e p q u v : ℝ) (ne : u ≠ v)
+    (one : e = u*p + (2-u)*q) (two : e = v*p + (2-v)*q) :
+    p = q ∧ e = p+q := by
+  have h : (u-v)*(p-q) = 0 := by
+    calc
+      _ = (u*p+(2-u)*q) - (v*p+(2-v)*q) := by ring
+      _ = 0 := by rw [← one,← two,sub_self]
+  have eq := sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr ne))
+  exact ⟨eq, by rw [one,eq]; ring⟩
+
+/-- After the metric trace removes the common scalar, equality of
+outer products gives a single sign, including null covectors. -/
+theorem one_gradient_sign {I : Type*} (p q : I → ℝ)
+    (same : ∀ i j, p i * p j = q i * q j) :
+    p = q ∨ p = -q := by
+  by_cases zero : ∀ i, q i = 0
+  · left
+    funext i
+    have h := same i i
+    rw [zero i,zero_mul] at h
+    rw [zero i]
+    exact (mul_eq_zero.mp h).elim id id
+  push Not at zero
+  obtain ⟨i,hi⟩ := zero
+  have s : (p i-q i)*(p i+q i) = 0 := by
+    calc
+      _ = p i*p i - q i*q i := by ring
+      _ = 0 := sub_eq_zero.mpr (same i i)
+  rcases mul_eq_zero.mp s with pos | neg
+  · left
+    funext j
+    exact mul_left_cancel₀ hi (by rw [← sub_eq_zero.mp pos, same i j, sub_eq_zero.mp pos])
+  · right
+    funext j
+    change p j = -q j
+    have h := same i j
+    rw [eq_neg_of_add_eq_zero_left neg,neg_mul] at h
+    apply mul_left_cancel₀ hi
+    rw [mul_neg,← h,neg_neg]
+
+end FixedContact
+
+
+section CompleteHistory
+
+/-- On wrong versions use one changing z component. It restores
+the intertwining relation even for an unequal timing label. -/
+theorem wrong_version_shift (s z q r : Bool) :
+    ((s ^^ q) ^^ ((!z) && (q ^^ r))) = ((s ^^ (z && (q ^^ r))) ^^ r) := by
+  cases s <;> cases z <;> cases q <;> cases r <;> decide
+
+theorem matched_port {E : Type*} (f : E → E) (k : E ≃ E)
+    (comm : ∀ x, k (f x) = f (k x)) (x y : E) :
+    (y = x ∨ y = f x) ↔ (k y = k x ∨ k y = f (k x)) := by
+  rw [← comm, k.injective.eq_iff, k.injective.eq_iff]
+
+def observedWord {E A O : Type*} (step : A → E → E) (readout : E → O) :
+    List A → E → List O
+  | [], x => [readout x]
+  | a::w, x => readout x :: observedWord step readout w (step a x)
+
+/-- All real-valued statistics of a finite observation history,
+before any normalisation. The alphabet can contain both directions.
+This statement does not identify records named by an extra label. -/
+theorem history_statistics {E A O : Type*} [Fintype E] (k : E ≃ E)
+    (step next : A → E → E) (readout : E → O) (mass : E → ℝ)
+    (moves : ∀ a x, k (step a x) = next a (k x))
+    (port : ∀ x, readout (k x) = readout x)
+    (weight : ∀ x, mass (k x) = mass x)
+    (word : List A) (test : List O → ℝ) :
+    ∑ x, mass x * test (observedWord step readout word x) =
+    ∑ x, mass x * test (observedWord next readout word x) := by
+  have hist : ∀ (w : List A) (x : E),
+      observedWord next readout w (k x) = observedWord step readout w x := by
+    intro w
+    induction w with
+    | nil => intro x; simp only [observedWord,port]
+    | cons a w ih =>
+      intro x
+      simp only [observedWord,port,← moves,ih]
+  rw [← Equiv.sum_comp k (fun x => mass x * test (observedWord next readout word x))]
+  exact Finset.sum_congr rfl (fun x _ => by rw [weight,hist])
+
+/-- Recover a normalised coefficient from the raw masses of two
+successes followed by an exit, in the equal-correction class. -/
+theorem labelled_third_exit (u d : ℝ) (pos : 0 < d) :
+    let h₀ := (2-u)*d
+    let h₁ := u*d
+    0 < h₀+h₁ ∧ 2*h₁/(h₀+h₁) = u ∧ (h₀ = h₁ ↔ u = 1) := by
+  dsimp only
+  have s : (2-u)*d + u*d = 2*d := by ring
+  have hp : 0 < 2*d := by positivity
+  rw [s]
+  refine ⟨hp, (div_eq_iff hp.ne').mpr (by ring), ?_⟩
+  rw [mul_right_cancel_iff_of_pos pos]
+  constructor <;> intro h <;> linarith
+
+end CompleteHistory
+

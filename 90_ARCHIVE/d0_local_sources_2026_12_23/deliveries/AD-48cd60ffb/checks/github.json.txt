@@ -1,0 +1,43 @@
+{
+  "baseRefName": "main",
+  "baseRefOid": "a9ea1dbdbcb8fd274f29e80416f6eb912f775062",
+  "headRefName": "exp/a4d-joint-response-continuation-2026-10-16",
+  "headRefOid": "48cd60ffbfd11c680928a394749c80b2fd14a6d3",
+  "isDraft": true,
+  "mergeable": "MERGEABLE",
+  "number": 334,
+  "state": "OPEN",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-22T23:24:21Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/gvakhrushev/d0_15/actions/runs/51197009285/job/158130199842",
+      "name": "lean-build",
+      "startedAt": "2026-12-22T23:23:59Z",
+      "status": "COMPLETED",
+      "workflowName": "D0 Lean build"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-22T23:30:20Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/gvakhrushev/d0_15/actions/runs/51197009530/job/158130201120",
+      "name": "guards",
+      "startedAt": "2026-12-22T23:23:58Z",
+      "status": "COMPLETED",
+      "workflowName": "D0 guards"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-22T23:24:39Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/gvakhrushev/d0_15/actions/runs/51197009296/job/158130201024",
+      "name": "preservation",
+      "startedAt": "2026-12-22T23:24:14Z",
+      "status": "COMPLETED",
+      "workflowName": "D0 strategy preservation"
+    }
+  ],
+  "url": "https://github.com/gvakhrushev/d0_15/pull/334"
+}

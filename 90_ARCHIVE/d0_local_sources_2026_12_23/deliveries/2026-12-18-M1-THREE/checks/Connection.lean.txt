@@ -1,0 +1,122 @@
+import D0GRExecution
+import D0.Foundation.FutureExecution
+import D0.Foundation.PopperianBootstrap
+
+open D0GRExecution
+open D0.Foundation.M1ClassAdmissibility
+open D0.Foundation.EmpiricalTheoryFactorization
+
+def controllers : CatalogueSystem where
+  Candidate := Bool
+  Catalogue := Bool
+  Output := Bool → Bool → Bool → TwoOrders × TwoOrders
+  eval := readRelative
+
+theorem catalogues (linked : Bool) :
+    M1ClassAdmissible controllers linked := internal_orders linked
+
+def process (linked : Bool) : FutureExecution where
+  State := List TwoOrders × TwoOrders
+  Action := TwoOrders
+  Test := Unit
+  Outcome := List TwoOrders × Bool
+  step c s := (c :: s.1,together s.2 (relayOrders linked c))
+  observe s _ := (s.1,s.2.1)
+
+theorem run_commands (linked : Bool) (w log : List TwoOrders) (x : TwoOrders) :
+    (process linked).run w (log,x) =
+      (w.reverse ++ log,accumulated linked w x) := by
+  induction w generalizing log x with
+  | nil => rfl
+  | cons c w ih =>
+    change (process linked).run w (c::log,together x (relayOrders linked c)) = _
+    rw [ih]
+    simp [List.reverse_cons, accumulated]
+
+theorem same_complete_reading (x : TwoOrders) :
+    (process true).profile ([],x) = (process false).profile ([],x) := by
+  funext w test
+  change List TwoOrders at w
+  change (process true).observe ((process true).run w ([],x)) test =
+    (process false).observe ((process false).run w ([],x)) test
+  rw [run_commands,run_commands]
+  exact congrArg (fun v : Bool => (w.reverse ++ [],v)) (same_live_sign w x x rfl)
+
+def oneSided (linked : Bool) : Prop :=
+  ∃ w : List TwoOrders, accumulated linked w (false,false) = (true,false)
+
+theorem class_does_not_force_access :
+    (∀ b : Bool, M1ClassAdmissible controllers b) ∧
+    (∀ x : TwoOrders,
+      (process true).profile ([],x) = (process false).profile ([],x)) ∧
+    oneSided false ∧ ¬ oneSided true := by
+  refine ⟨catalogues, same_complete_reading, ⟨[(true,false)],different_order_access.1⟩, ?_⟩
+  rintro ⟨w,h⟩
+  exact different_order_access.2 w h
+
+#print axioms class_does_not_force_access
+#print axioms D0GRExecution.three_signed_answers
+
+open D0.Foundation.VerifiabilityNecessity
+open D0.Foundation.PopperianBootstrap
+
+/-- One order supplies the first bit. The second bit may arrive by a
+separate ordinary record. It then takes no part in the second order. -/
+def oldProtocol (linked : Bool) : VerificationProtocol where
+  State := TwoOrders
+  Record := TwoOrders
+  Line := Bool
+  Catalogue := Bool
+  stateDecidableEq := inferInstance
+  record c := ((relayOrders linked c).1,c.2)
+  compare l _ x y := if l then decide (y ≠ x) else decide (x ≠ y)
+
+theorem both_killing_tests (linked : Bool) : KillingTest (oldProtocol linked) where
+  prediction_violation := ⟨(false,false),(true,false),by change (false,false) ≠ (true,false); decide⟩
+  two_witnesses := ⟨false,true,by change false ≠ true; decide⟩
+  runnable := ⟨false⟩
+  verdict := by
+    intro l _ x y
+    change Bool at l
+    change TwoOrders at x y
+    cases linked <;> cases l <;> simp [oldProtocol, relayOrders, ne_comm]
+
+theorem no_split_from_the_tuple :
+    (∀ b, VerificationContract (oldProtocol b)) ∧
+    (∀ b, FunctionalTuple (oldProtocol b)) ∧ ¬ oneSided true :=
+  ⟨fun b => (both_killing_tests b).toContract,
+   fun b => killingTest_forces_functional_tuple (both_killing_tests b),
+   class_does_not_force_access.2.2.2⟩
+
+/-- Only correctness of the actual comparisons to independently
+presented references is used. No command table is provided. -/
+theorem controls_from_comparison (P : VerificationProtocol) (K : KillingTest P)
+    (ref : Fin 3 → P.State) (distinct : Function.Injective ref)
+    (line : P.Line) (k : P.Catalogue)
+    (a : Fin 3 → TwoOrders) (b : Fin 3 → Fin 3 → TwoOrders)
+    (against₁ against₂ : Fin 3 → TwoOrders → Bool)
+    (first : ∀ j i, against₁ j (a i) = P.compare line k (P.record (ref j)) (P.record (ref i)))
+    (second : ∀ j i v, against₂ j (b i v) = P.compare line k (P.record (ref j)) (P.record (ref v)))
+    (goal : TwoOrders) :
+    ∃ i v, together (a i) (b i v) = goal := by
+  let signature := fun t j : Fin 3 => P.compare line k (P.record (ref j)) (P.record (ref t))
+  have injective : Function.Injective signature := by
+    intro x y eq
+    have h := congrFun eq x
+    simp only [signature,K.verdict,ne_eq,not_true_eq_false,decide_false] at h
+    by_contra wrong
+    have dif : ref x ≠ ref y := fun ha => wrong (distinct ha)
+    simp [dif] at h
+  let read := fun f : Fin 3 → TwoOrders → Bool =>
+    fun u => Function.invFun signature (fun j => f j u)
+  apply three_signed_answers a b (read against₁) (read against₂) _ _ goal
+  · intro i
+    exact (congrArg (Function.invFun signature) (funext (fun j => first j i))).trans
+      (Function.leftInverse_invFun injective i)
+  · intro i v
+    exact (congrArg (Function.invFun signature) (funext (fun j => second j i v))).trans
+      (Function.leftInverse_invFun injective v)
+
+#print axioms no_split_from_the_tuple
+#print axioms controls_from_comparison
+

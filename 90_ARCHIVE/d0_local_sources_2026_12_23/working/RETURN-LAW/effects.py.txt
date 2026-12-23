@@ -1,0 +1,131 @@
+def effects_test():
+    """Old terminal status as an effect, not the unitary for writing.
+    Compare it on all incoming names and on the actual initial vector.
+    """
+    from scipy.sparse import csr_matrix
+    N,M=slot_columns(0.,0.)
+    k=len(N)
+    d=k//2
+    c=p**12
+    jump=4*p**3*(1-c)
+    f=np.kron([a,p],[a,p])[:,None]
+    init=np.kron(np.eye(k)[:,0],f[:,0])
+    H=np.diag([0.]*d+[1.]*d)
+    F=product(N.T,H,N)
+    A=product(N.T,np.kron(np.eye(2),np.ones((d,d)))*F,N)
+    def final(steps,front,code,verify=False):
+        u=csr_matrix(reflected_turn(N,M,code,1+steps))
+        path=front
+        for _ in range(steps):
+            path=u@path
+        ids=np.arange(u.shape[0])
+        one=ids>=len(ids)//2
+        select=((ids%4)==3*(1-one.astype(int))) if verify else one
+        z=select[:,None]*path
+        for _ in range(steps):
+            z=u.T@z
+        return z
+    old=np.eye(4*k)
+    front=np.kron(np.eye(k),np.kron(f,np.eye(4)))
+    extra=np.kron(np.eye(k),np.kron(np.kron(f,f),np.eye(4)))
+    first=np.kron(F,np.eye(4))
+    second=np.kron(A,np.eye(4))
+    near=(5*p**6-c)/(1-c)
+    for code in ([0]*4,[0,1,0,1],[0,0,1,1]):
+        turn=reflected_turn(N,M,code)
+        ok=final(0,old,code,True)
+        # Apply the actual current turn, not a bare output measurement.
+        ok=product(turn.T,ok,turn)
+        close(np.trace(ok),k,"only one fourth of the total width is a correct output")
+        close(product(front.T,final(1,front,code,True)),old,"with a new pair all inputs yield correct copies")
+        read=product(turn.T,np.kron(H,np.eye(4)),turn)
+        close(final(1,front,code),product(front,first),"one more blank implements the old one-step comparison")
+        defect=np.linalg.norm((read-first)[:4*d,:4*d],ord=2)
+        close(defect,jump*math.sqrt(1-near**2)*int(any(code)),
+              "an all-input status check sees the wrong physical gate")
+        full=final(2,extra,code)
+        close(product(extra.T,full),second,"exact central compression with two new real letters per tape")
+        leak=full-product(extra,second)
+        close(product(leak.T,leak),second-product(second,second),"loss for an old effect on every name")
+        lost=np.linalg.norm(np.einsum("ij,j->i",leak,init))
+        close(lost**2,jump*(1-jump),"the very same prepared state excludes naturality")
+        true_effect=product(turn.T,read,turn)
+        close(product(true_effect,true_effect),true_effect,"any closed response is a projection")
+        need(np.linalg.norm(true_effect-second,ord=2)>=1-jump-2.e-12,"even compression fails on a full paid level")
+        print("old post-read",code,"copy rank ratio",np.trace(ok)/len(ok),"one-step discrepancy",defect,
+              "two-step compression gap",np.linalg.norm(true_effect-second,ord=2),
+              "leak on actual old vector",lost,"minimum square gap",jump*(1-jump),flush=True)
+    # Work and two bits. Verify a basis of compatible old observables,
+    # including a coherent alignment of all old labels at a fixed status.
+    unit=np.eye(k)
+    for i in range(k):
+        for j in range(k):
+            if i//d!=j//d:
+                continue
+            Q=np.outer(unit[i],unit[j])
+            turn=reflected_turn(N,M,[0]*4)
+            close(product(turn.T,np.kron(Q,np.eye(4)),turn),np.kron(product(N.T,Q,N),np.eye(4)),
+                  "all conditional old matrix units are preserved on every input")
+    # When the writer follows the field without another use on memory,
+    # saturation of the overlap on both status rows forces a fixed writer.
+    D,E=slot_columns(.0017,-.00032)
+    overlap=np.diag(product(N,D.T)).reshape(2,d).sum(axis=1)
+    need(np.min(overlap)>d-4.,"positive overlap of corresponding status rows")
+    base=reflected_turn(N,M,[0]*4)
+    changed=reflected_turn(D,E,[0]*4)
+    # This invisible real rotation fixes both writing columns but fails
+    # the relative-product identity, even though old tests are unchanged.
+    R=np.eye(4)
+    R[1:3,1:3]=[[a,-p],[p,a]]
+    post=np.kron(np.eye(k),R)
+    extra_change=product(post,changed)
+    close(product(extra_change,np.kron(np.eye(k),f)),product(changed,np.kron(np.eye(k),f)),
+          "postrotation preserves the exact fresh columns")
+    for b in (changed,extra_change):
+        diff=np.sum((base-b)**2)-4*np.sum((N-D)**2)
+        expect=0. if b is changed else overlap.sum()*np.sum((R-np.eye(4))**2)
+        close(diff,expect,"identity with both full program overlaps")
+        print("same field call",b is changed,"excess square distance",diff,flush=True)
+    # Recover both residual two-bit matrices without running or
+    # synthesizing an inverse of a separately supplied work program.
+    g=np.array([[a,-p],[p,a]])
+    add=np.kron(g,g)
+    for b in (0,1):
+        z=1-b
+        clock=product(extra_change,np.kron(np.eye(k),add))
+        col=[]
+        seed=np.zeros((4*k,1))
+        seed[4*z*d+3*b]=1
+        for i in range(4):
+            change=np.kron(np.eye(k),np.eye(4)[np.arange(4)^i])
+            measured=product(clock,change,clock.T,seed).reshape(k,4)
+            close(np.delete(measured,z*d,axis=0),0.,"no accidental work-dependent address in the reconstructed writer")
+            col.append(measured[z*d])
+        recovered=np.stack(col,axis=1)
+        close(recovered,product(R,np.eye(4)[np.arange(4)^(3*b)]),
+              "all occupied columns from conjugating shifts of the current pair")
+    # The entire old status-conditioned set of questions is unchanged
+    # even for the disturbed extra postrotation. Its gain need not be.
+    moved=reflected_turn(D,E,[0,1,0,1])
+    ray=np.array([1.])
+    while len(ray)<d:
+        ray=np.kron(ray,[a,p])
+    tests=[np.outer(v,v) for v in (*np.eye(d),ray)]
+    gaps=[]
+    for candidate in (changed,extra_change,moved):
+        discrepancy=0.
+        for status in np.eye(2):
+            for proj in tests:
+                P=np.kron(np.outer(status,status),proj)
+                delta=product(candidate.T,np.kron(P,np.eye(4)),candidate)-np.kron(product(D.T,P,D),np.eye(4))
+                discrepancy=max(discrepancy,np.max(abs(delta)))
+        gaps.append(discrepancy)
+    close(gaps[:2],0.,"both work tests pass, even for data-dependent extra charging")
+    need(gaps[2]>.2,"occupied control ruled out by the two old work readings")
+    print("old names plus golden ray, good, extra, wrong",gaps,flush=True)
+    # A single coherent status superposition cannot meet the same
+    # comparison on all paid inputs. The two traces of the square differ.
+    v=np.array([a,p])
+    read=np.kron(np.outer(v,v),np.eye(d))
+    diag=read*np.kron(np.eye(2),np.ones((d,d)))
+    close(np.sum(read**2)-np.sum(diag**2),d*2*p**3,"exact missing status coherence")

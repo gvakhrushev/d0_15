@@ -1,0 +1,36 @@
+/-- The same actual thresholds preserve EVERY requested integral linear
+identity, including nonzero values and midpoint identities at neighbouring
+centres. The ideal and actually submitted endpoints may differ. -/
+theorem paid_integer_rows {I J : Type*} [Fintype J] (A : I → J → ℤ)
+    (goal : I → ℤ) (x y : J → ℝ) (label : J → ℤ)
+    (ideal : ∀ i, ∑ j, (A i j : ℝ)*x j = (goal i : ℝ))
+    (small : ∀ i, ∑ j, |(A i j : ℝ)|*|(label j : ℝ) - x j| < 1)
+    (applied : ∀ j, |y j - (label j : ℝ)| < 1/2) :
+    ∀ i, ∑ j, A i j * ⌊y j + 1/2⌋ = goal i := by
+  intro i
+  have issue : ∀ j, ⌊y j + 1/2⌋ = label j :=
+    fun j => signed_threshold (y j) (label j) (applied j)
+  simp_rw [issue]
+  apply locked_integer
+  rw [Int.cast_sum,← ideal i,← Finset.sum_sub_distrib]
+  simp only [Int.cast_mul]
+  refine lt_of_le_of_lt (Finset.abs_sum_le_sum_abs _ _) ?_
+  simpa only [← mul_sub, abs_mul] using small i
+
+/-- Changing a previous sign moves every comparison. At the balanced
+orientation the same finite charge responds to their total shift. -/
+theorem shifted_pairs {I : Type*} [Fintype I] (u v u' v' : I → ℝ)
+    (a b : ℝ) (old : ∀ i, u i + v i = 2*a)
+    (next : ∀ i, u' i + v' i = 2*b) :
+    ∑ i, ((u' i + v' i) - (u i + v i)) =
+      2 * Fintype.card I * (b-a) := by
+  simp_rw [next,old]
+  rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+  ring
+
+/-- The margin applies to all matchings in the two locations. -/
+theorem fourfold_angles (k s m : ℝ) (hs : 0 < s) (hk : 0 < k)
+    (margin : 24*k*s^2 < 1) (hm : m ≤ 4*s^2) : 6*k*m < 1 := by
+  have _ := hs
+  nlinarith [mul_le_mul_of_nonneg_left hm hk.le]
+

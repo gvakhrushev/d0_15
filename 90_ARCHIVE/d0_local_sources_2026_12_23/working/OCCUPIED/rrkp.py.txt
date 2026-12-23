@@ -1,0 +1,44 @@
+from rrk import *
+import math
+valid_goals=set(goals.values())
+for l in (4,5):
+    for alpha in [18,19]:
+        valid_goals.add((8,l,11,val[alpha]))
+def ways(w,start=S,back=False):
+    D=collections.Counter([start])
+    for g in w:
+        D.update({go(y,g,back):n for y,n in D.items()})
+    return D
+def proper(word):
+    half=len(word)//2
+    A=ways(word[:half]);ret=0
+    for g in valid_goals:
+        B=ways(word[:half-1:-1],g,True)
+        ret+=sum(v*A[b] for b,v in B.items())
+        if ret>1:break
+    return ret
+def look(k=18,same=False):
+    up=pathsr(S,level=k//2);lo=pathsr(target,True,level=k//2)
+    names=sorted(s for s in up if s in lo and len(up[s])+len(lo[s])==k)
+    counts=collections.Counter();best=None
+    for s in names:
+        word=up[s]+lo[s][::-1]
+        variants_d=variants(word,same)
+        for D in variants_d.values():
+            if (0,1) not in D or (1,1) not in D:continue
+            u,v=D[0,1],D[1,1]
+            counts['pair']+=1
+            if proper(v)!=1:continue
+            counts['minus']+=1
+            if proper(u)!=1:continue
+            counts['both']+=1
+            n=sum(x!=y for x,y in zip(u,v))
+            if (1,0) in D and proper(D[1,0])==1:n-=2
+            if (0,0) in D and proper(D[0,0])==1:n-=2
+            if not best or n<best:
+                print(k,n,[(k,name(v),proper(v)) for k,v in D.items()],flush=True)
+                best=n
+                if n<=-3:return
+    print(k,len(names),counts,flush=True)
+if __name__=="__main__":
+    for k in (16,18):look(k)

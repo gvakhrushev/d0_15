@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Какую часть записи меняет одна подача</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#192c3a;--teal:#00675f;--soft:#e6f2ef;--orange:#ae4211;--warm:#fff1e7;--line:#ced9d8;--gray:#48616b}
+html{background:#f2f5f4;color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+body{max-width:935px;margin:0 auto;padding:28px 24px 34px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-weight:650;letter-spacing:.04em;color:var(--teal);font-size:13px}
+h1{font-family:Georgia,serif;letter-spacing:-.02em;line-height:1.12;font-size:clamp(27px,4.2vw,40px);margin:18px 0 12px}
+p{margin:8px 0 13px}a{color:var(--teal);text-underline-offset:3px}
+section{background:white;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:18px 0}
+label,.label{display:block;color:var(--gray);font-weight:600;font-size:14px;margin-bottom:7px}
+.controls{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between}
+.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-weight:550;color:var(--teal);background:white;min-height:42px;border:1px solid #94afad;padding:7px 13px;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible{outline:3px solid #ee9368;outline-offset:2px}
+button:not(:disabled):not([aria-pressed=true]):hover{background:var(--soft)}
+#reset{border-color:transparent;color:var(--gray);font-weight:450;font-size:14px}
+figure{margin:18px 0 12px;border-top:1px solid var(--line);padding:14px 0 0}
+.chart{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;row-gap:12px}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:center;text-align:center;isolation:isolate}
+.tag{font-size:14px;color:var(--gray);font-weight:500}
+.node{display:flex;align-items:center;justify-content:center;position:relative}
+.node:not(:first-child)::before{content:"";position:absolute;z-index:-1;height:2px;width:100%;right:50%;background:#b6c9c7}
+.node.late::before{height:4px;background:var(--orange)}
+.disk{width:min(84%,42px);aspect-ratio:1;border:1px solid #9abdb8;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--teal);font-weight:650}
+.change .disk{background:var(--orange);color:white;border-color:var(--orange)}
+.root .disk{background:white;border:2px solid var(--ink);color:var(--ink);border-radius:5px}
+#names{font-weight:600;font-size:14px;color:var(--gray)}
+#names b{color:var(--ink)}
+figcaption{padding-top:12px;color:var(--gray);font-size:14px;line-height:1.45}
+.em{color:var(--orange);font-weight:650}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.metric{padding:12px 14px 13px;background:#f1f6f5;border-radius:12px}
+.metric:nth-child(2){background:var(--warm);color:var(--orange)}
+.metric small{display:block;font-size:13px;line-height:1.3;font-weight:530}
+.metric strong{font:600 28px/1.3 system-ui;font-variant-numeric:tabular-nums}
+#explain{margin-top:16px;font-size:16px;line-height:1.45}
+aside{font-size:14px;color:var(--gray);padding:14px 0 0;border-top:1px solid var(--line)}
+footer{font-size:14px;line-height:1.4}
+@media(max-width:680px){body{padding:16px 12px 26px}section{padding:14px}button{font-size:14px;padding:6px 10px}.chart{grid-template-columns:1fr;row-gap:5px}.tag{margin-top:3px;font-size:13px}.numbers{gap:6px}.metric{padding:9px}.metric strong{font-size:22px}.metric small{font-size:12px}.disk,#names{font-size:13px}.controls{gap:12px}figure{margin-top:12px;padding-top:6px}}
+@media(max-width:375px){.metric strong{font-size:19px}.metric{padding:7px}.buttons{gap:4px}.disk,#names{font-size:11px}}
+</style>
+</head>
+<body>
+<header><span>D0 &nbsp; / &nbsp; ЗАМКНУТАЯ РЕГИСТРАЦИЯ</span><span>§§ 6.4–6.5</span></header>
+<main>
+<h1>Что меняет последняя подача?</h1>
+<p>Один вердикт проверяет всю запись. Приёмник уже знает все соседние различия, кроме одного. Выбери, к какому концу добавить новый знак и какое различие подать последним.</p>
+<section aria-label="Опыт с двумя концами одной записи">
+<div class="controls">
+<div><span class="label">Куда растёт запись</span><div class="buttons">
+<button id="addO">+ к O</button><button id="addA">+ к A</button><button id="undo">Убрать шаг</button><button id="reset">Сначала</button>
+</div></div>
+<div><span class="label">Какой контакт можно оставить последним</span><div class="buttons" role="group" aria-label="Разрешённые контакты">
+<button id="left" aria-pressed="false">RO</button><button id="right" aria-pressed="true">RA</button><button id="both" aria-pressed="false">Оба по очереди</button>
+</div></div>
+</div>
+<figure>
+<div class="chart" id="diagram">
+<div class="tag">Места</div><div id="names" class="row"></div>
+<div class="tag">Подача 0</div><div id="zero" class="row"></div>
+<div class="tag">Подача 1</div><div id="one" class="row"></div>
+</div>
+<figcaption><b>R</b> служит внутренней опорой. Ноль в квадрате означает сравнение опоры с собой и в число знаков не входит. <span class="em">Оранжевым</span> отмечены последняя связь и все знаки, которые она меняет. Показан случай, когда все изменения направлены одинаково.</figcaption>
+</figure>
+<div class="numbers" aria-live="polite">
+<div class="metric"><small>Всего знаков</small><strong id="count"></strong></div>
+<div class="metric"><small>Меняется за раз</small><strong id="m"></strong></div>
+<div class="metric"><small>Допуск на знак</small><strong id="tol"></strong></div>
+</div>
+<p id="explain"></p>
+<aside>Каждый знак получается сложением различий от R по модулю два. При ширине T = M² допуск на знак равен 9/(8m). Здесь m — число согласованных изменений одной координаты при одном последнем выборе. Для наглядности показаны до восьми добавлений.</aside>
+</section>
+<p><b>Почему это важно для ОТО.</b> Если оставить последним RA и всё время продолжать сторону O, величина m останется равной единице. Когда оба порядка доступны на одной цепи, больший из двух ответов охватывает как минимум половину знаков. Тогда в рассматриваемой регулярной семье допуск стремится к нулю. Замкнутость сама по себе не даёт права менять порядок.</p>
+<footer><a href="90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/GR_TOWER_RU.md">Доказательство и границы результата</a><a href="https://github.com/gvakhrushev/d0_15/blob/be4000a1843a8f71544051d3f18ea48743c5767f/90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/GR_TOWER_RU.md#L326-L454">Формулы на GitHub ↗</a></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+let steps=['O','O','O','O'],mode='right'
+function draw(){
+ const left=1+steps.filter(a=>a==='O').length,right=2+steps.length-left
+ const onLeft=mode==='left'||(mode==='both'&&left>right)
+ const edge=onLeft?left:left+1
+ const n=left+right+1
+ const vertices=Array.from({length:n},(_,i)=>i-left)
+ const names=vertices.map(v=>v===0?'<b>R</b>':Math.abs(v)===1?(v<0?'<b>O</b>':'<b>A</b>'):(v<0?'o':'a')+'<sub>'+(Math.abs(v)-1)+'</sub>')
+ const values=bit=>{
+   const a=Array(n).fill(0)
+   for(let i=left+1;i<n;i++) a[i]=a[i-1]^(i===edge?bit:0)
+   for(let i=left-1;i>=0;i--) a[i]=a[i+1]^(i+1===edge?bit:0)
+   return a
+ }
+ const zero=values(0),one=values(1)
+ const m=one.filter((x,i)=>x!==zero[i]).length
+ byId('diagram').style.setProperty('--n',n)
+ byId('names').innerHTML=names.map(x=>'<span>'+x+'</span>').join('')
+ for(const [name,row] of [['zero',zero],['one',one]]){
+   byId(name).innerHTML=row.map((x,i)=>'<span class="node'+(i===left?' root':'')+(i===edge?' late':'')+(x?' change':'')+'"><span class="disk">'+x+'</span></span>').join('')
+ }
+ byId('count').textContent=n-1
+ byId('m').textContent=m
+ byId('tol').textContent=(9/(8*m)).toLocaleString('ru-RU',{maximumFractionDigits:5})
+ byId('explain').textContent=(mode==='both'?'При двух порядках берём больший результат. Показан '+(onLeft?'RO':'RA')+'. ':'Сейчас последним доступен только '+(onLeft?'RO':'RA')+'. ')+
+ 'Доля изменённых знаков при подаче через RO равна '+left+'/'+(n-1)+', а через RA равна '+right+'/'+(n-1)+'.'
+ byId('undo').disabled=steps.length===0
+ byId('addO').disabled=byId('addA').disabled=steps.length>=8
+ for(const id of ['left','right','both']) byId(id).setAttribute('aria-pressed',String(id===mode))
+}
+for(const id of ['left','right','both']) byId(id).onclick=()=>{mode=id;draw()}
+for(const id of ['O','A']) byId('add'+id).onclick=()=>{if(steps.length<8)steps.push(id);draw()}
+byId('undo').onclick=()=>{steps.pop();draw()}
+byId('reset').onclick=()=>{mode='right';steps=[];draw()}
+draw()
+</script>
+</body>
+</html>

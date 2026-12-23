@@ -1,0 +1,369 @@
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+namespace D0GRExecution
+open Matrix
+open scoped goldenRatio
+
+/-- The comparison lives over the two embeddings of the golden field. -/
+def paired (x y : ℝ) : Prop :=
+  ∃ a b : ℚ, x = a + (b : ℝ)*ψ ∧ y = a + (b : ℝ)*φ
+
+theorem pair_rat (a : ℚ) : paired a a := by
+  exact ⟨a, 0, by simp, by simp⟩
+
+theorem pair_add {x y a b : ℝ} (p : paired x y) (q : paired a b) :
+    paired (x+a) (y+b) := by
+  obtain ⟨c, d, rfl, rfl⟩ := p
+  obtain ⟨r, s, rfl, rfl⟩ := q
+  refine ⟨c+r, d+s, ?_, ?_⟩ <;> push_cast <;> ring
+
+theorem pair_mul {x y a b : ℝ} (p : paired x y) (q : paired a b) :
+    paired (x*a) (y*b) := by
+  obtain ⟨c, d, rfl, rfl⟩ := p
+  obtain ⟨r, s, rfl, rfl⟩ := q
+  have mul (u : ℝ) (hu : u^2 = u+1) :
+      (c + (d : ℝ)*u)*(r + (s : ℝ)*u) =
+      ((c*r+d*s : ℚ) : ℝ)+((c*s+d*r+d*s : ℚ) : ℝ)*u := by
+    push_cast
+    calc
+      _ = c*r + (c*(s : ℝ)+d*(r : ℝ))*u + d*(s : ℝ)*u^2 := by ring
+      _ = _ := by rw [hu]; ring
+  exact ⟨_, _, mul ψ Real.goldenConj_sq, mul φ Real.goldenRatio_sq⟩
+
+theorem pair_one {y : ℝ} (p : paired 1 y) : y = 1 := by
+  obtain ⟨a, b, hx, rfl⟩ := p
+  by_cases h : b = 0
+  · simp [h] at hx ⊢
+    exact hx.symm
+  have b0 : (b : ℝ) ≠ 0 := by exact_mod_cast h
+  exfalso
+  apply Real.goldenConj_irrational
+  refine ⟨(1-a)/b, ?_⟩
+  push_cast
+  apply (div_eq_iff b0).mpr
+  linarith
+
+section GoldenSum
+/- A column of a finite word in G, X and CX. Coefficients are stored
+in the integral basis 1, a, a^2, a^3 with a^4 = 1 - a^2. -/
+abbrev GoldCell := ℤ × ℤ × ℤ × ℤ
+
+def timesRoot : GoldCell →+ GoldCell where
+  toFun v := (v.2.2.2, v.1, v.2.1 - v.2.2.2, v.2.2.1)
+  map_zero' := by simp
+  map_add' := by
+    intro a b
+    simp
+    abel
+
+def timesSquare := timesRoot.comp timesRoot
+
+def goldMass (a : ℝ) (v : GoldCell) : ℝ :=
+  v.1 + a * v.2.1 + a^2 * v.2.2.1 + a^3 * v.2.2.2
+
+theorem root_letter (a : ℝ) (ha : a^4 + a^2 = 1) (w : GoldCell) :
+    goldMass a (timesRoot w) = a * goldMass a w := by
+  simp [timesRoot, goldMass]
+  linear_combination -(w.2.2.2 : ℝ) * ha
+
+theorem square_letter (a : ℝ) (ha : a^4 + a^2 = 1) (w : GoldCell) :
+    goldMass a (timesSquare w) = a^2 * goldMass a w := by
+  change goldMass a (timesRoot (timesRoot w)) = _
+  rw [root_letter a ha, root_letter a ha]
+  ring
+
+def totalResidue (odd : Bool) (v : GoldCell) : Prop :=
+  if odd then
+    v.1 % 2 = 0 ∧ v.2.1 % 2 = 1 ∧ v.2.2.1 % 2 = 1 ∧
+      v.2.2.2 % 2 = 0 ∧ (v.1 + v.2.1) % 4 = 1
+  else
+    v.1 % 2 = 1 ∧ v.2.1 % 2 = 0 ∧ v.2.2.1 % 2 = 0 ∧
+      v.2.2.2 % 2 = 0 ∧ (v.1 + v.2.2.1) % 4 = 1
+
+def partResidue (odd : Bool) (v : GoldCell) : Prop :=
+  if odd then v.1 % 2 = 0 else (v.2.2.1 + v.2.2.2) % 2 = 0
+
+theorem sum_gold_step (odd : Bool) (T K : GoldCell)
+    (h : totalResidue odd T) (k : partResidue odd K) :
+    totalResidue (!odd) (timesRoot T + timesSquare (T - (K+K))) := by
+  cases odd <;> simp [totalResidue,partResidue,timesSquare,timesRoot] at * <;> omega
+
+theorem part_gold_step (odd : Bool) (T A B E : GoldCell)
+    (h : totalResidue odd T) (k : partResidue odd A)
+    (flip : B = A ∨ B + A = T) :
+    partResidue (!odd) (timesRoot A + timesSquare (B - (E+E))) := by
+  cases odd <;> simp [totalResidue,partResidue,timesSquare,timesRoot, Prod.ext_iff] at * <;> omega
+
+variable {I : Type*} [Fintype I]
+
+def maskMass (f : I → GoldCell) (b : I → Bool) : GoldCell :=
+  ∑ i, if b i then f i else 0
+
+def goldTurn (v : I → GoldCell) (e : I ≃ I) (z : I → Bool) (y : I) : GoldCell :=
+  timesRoot (v y) + timesSquare (if z (e.symm y) then -v (e.symm y) else v (e.symm y))
+
+theorem gold_total_turn (v : I → GoldCell) (e : I ≃ I) (z : I → Bool) :
+    (∑ i, goldTurn v e z i) =
+      timesRoot (∑ i, v i) + timesSquare ((∑ i, v i) - (maskMass v z + maskMass v z)) := by
+  unfold goldTurn maskMass
+  rw [Finset.sum_add_distrib,← map_sum,← map_sum,← Finset.sum_add_distrib,← Finset.sum_sub_distrib]
+  congr 2
+  rw [← e.sum_comp]
+  apply Finset.sum_congr rfl
+  intro i _
+  cases h : z i <;> simp [h]
+
+theorem gold_part_turn (v : I → GoldCell) (e : I ≃ I) (z b : I → Bool) :
+    maskMass (goldTurn v e z) b = timesRoot (maskMass v b) +
+      timesSquare (maskMass v (b ∘ e) -
+        (maskMass v (fun i => b (e i) && z i) + maskMass v (fun i => b (e i) && z i))) := by
+  unfold maskMass goldTurn
+  have split (y : I) : (if b y then (timesRoot (v y) + timesSquare
+        (if z (e.symm y) then -v (e.symm y) else v (e.symm y))) else 0) =
+      timesRoot (if b y then v y else 0) +
+      timesSquare (if b y then (if z (e.symm y) then -v (e.symm y) else v (e.symm y)) else 0) := by
+    cases b y <;> simp
+  simp only [split]
+  rw [Finset.sum_add_distrib,← map_sum,← map_sum,← Finset.sum_add_distrib,← Finset.sum_sub_distrib]
+  congr 2
+  rw [← e.sum_comp]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [Function.comp_apply, Equiv.symm_apply_apply]
+  rcases Bool.eq_false_or_eq_true (b (e i)) with hb|hb <;>
+    rcases Bool.eq_false_or_eq_true (z i) with hz|hz <;> simp [hb,hz]
+
+
+
+variable [DecidableEq I]
+
+/-- The family of masks need only contain each tested bit and be
+stable under the affine permutation gates. For a G its direction
+flips each affine mask everywhere or nowhere. -/
+inductive GoldWord (A : Set (I → Bool)) : Bool → (I → GoldCell) → Prop where
+  | start (x : I) : GoldWord A false (fun i => if i = x then (1,0,0,0) else 0)
+  | affine {odd f} (e : I ≃ I) (perm : ∀ b ∈ A, b ∘ e ∈ A)
+      (prev : GoldWord A odd f) : GoldWord A odd (f ∘ e.symm)
+  | gold {odd f} (e : I ≃ I) (z : I → Bool) (hz : z ∈ A)
+      (dir : ∀ b ∈ A, b ∘ e = b ∨ b ∘ e = (fun i => !(b i)))
+      (prev : GoldWord A odd f) : GoldWord A (!odd) (goldTurn f e z)
+
+theorem golden_word_sum {A : Set (I → Bool)} {odd : Bool} {f : I → GoldCell}
+    (exec : GoldWord A odd f) :
+    totalResidue odd (∑ i, f i) ∧ ∀ b ∈ A, partResidue odd (maskMass f b) := by
+  induction exec with
+  | start x =>
+    constructor
+    · simp [totalResidue]
+    · intro b _
+      have t : maskMass (fun i => if i = x then (1,0,0,0) else 0) b =
+          (if b x then (1,0,0,0) else 0) := by
+        unfold maskMass
+        rw [Finset.sum_eq_single x]
+        · simp
+        · intro i _ ne
+          simp [ne]
+        · simp
+      rw [t]
+      cases b x <;> simp [partResidue]
+  | @affine odd f e perm _ ih =>
+    constructor
+    · rw [← e.sum_comp]
+      simpa only [Function.comp_apply,Equiv.symm_apply_apply] using ih.1
+    · intro b hb
+      have t : maskMass (f ∘ e.symm) b = maskMass f (b ∘ e) := by
+        unfold maskMass
+        rw [← e.sum_comp]
+        apply Finset.sum_congr rfl
+        intro i _
+        rcases Bool.eq_false_or_eq_true (b (e i)) with hb|hb <;> simp [hb]
+      rw [t]
+      exact ih.2 _ (perm b hb)
+  | @gold odd f e z hz dir _ ih =>
+    constructor
+    · rw [gold_total_turn]
+      exact sum_gold_step odd _ _ ih.1 (ih.2 z hz)
+    · intro b hb
+      rw [gold_part_turn]
+      refine part_gold_step odd _ _ _ _ ih.1 (ih.2 b hb) ?_
+      rcases dir b hb with h | h
+      · exact Or.inl (congrArg (maskMass f) h)
+      · right
+        rw [h]
+        unfold maskMass
+        rw [← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro i _
+        rcases Bool.eq_false_or_eq_true (b i) with hb|hb <;> simp [hb]
+
+/-- Signs can be read from the total of ONE column. The two programs
+need neither the same length nor the same gate counts. -/
+theorem golden_no_opposite {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g) :
+    (∑ i, f i) ≠ -(∑ i, g i) := by
+  have h := (golden_word_sum exec).1
+  have k := (golden_word_sum other).1
+  intro e
+  rw [e] at h
+  cases p <;> cases q <;> simp [totalResidue] at h k <;> omega
+
+theorem golden_no_negative {A : Set (I → Bool)} {p : Bool} {f : I → GoldCell}
+    (exec : GoldWord A p f) :
+    (∑ i, f i) ≠ (-1,0,0,0) := by
+  have h := (golden_word_sum exec).1
+  intro e
+  rw [e] at h
+  cases p <;> simp [totalResidue] at h
+
+end GoldenSum
+
+section GoldenReal
+open scoped goldenRatio
+
+theorem conjugate_pair_zero (v w : ℤ) (h : (v:ℝ) - φ * w = 0) : v = 0 ∧ w = 0 := by
+  by_cases hw : w = 0
+  · simp [hw] at h
+    exact ⟨h,hw⟩
+  exfalso
+  have hw' : (w:ℝ) ≠ 0 := by exact_mod_cast hw
+  apply Real.goldenRatio_irrational
+  refine ⟨(v:ℚ)/w, ?_⟩
+  push_cast
+  apply (div_eq_iff hw').mpr
+  linarith
+
+/-- Injectivity of the coefficient coordinates at the real physical
+root. Conjugate the squared relation through the existing paired field. -/
+theorem cell_coordinates (a : ℝ) (ha : a^2 = -ψ) (t : GoldCell)
+    (h : goldMass a t = 0) : t = 0 := by
+  rcases t with ⟨u,v,w,x⟩
+  have linear (i j : ℤ) : paired ((i:ℝ)-ψ*j) ((i:ℝ)-φ*j) := by
+    refine ⟨i,-(j:ℚ), ?_, ?_⟩ <;> push_cast <;> ring
+  have s : paired ψ φ := ⟨0,1, by simp, by simp⟩
+  have hu := linear u w
+  have hv := linear v x
+  have mass := pair_add (pair_rat 1)
+    (pair_add (pair_mul hu hu) (pair_mul s (pair_mul hv hv)))
+  have factor : (u:ℝ)-ψ*w+a*((v:ℝ)-ψ*x) = 0 := by
+    simp only [goldMass] at h
+    rw [show ψ = -a^2 by linarith]
+    linarith
+  have vanish : ((u:ℝ)-ψ*w)*((u:ℝ)-ψ*w) + ψ*(((v:ℝ)-ψ*x)*((v:ℝ)-ψ*x)) = 0 := by
+    rw [show ψ = -a^2 by linarith]
+    rw [show ψ = -a^2 by linarith] at factor
+    linear_combination ((u:ℝ) - -a^2*w - a*((v:ℝ) - -a^2*x)) * factor
+  rw [vanish,add_zero,Rat.cast_one] at mass
+  have z := pair_one mass
+  have pos := Real.goldenRatio_pos
+  have t : 0 ≤ φ * (((v:ℝ)-φ*x)*((v:ℝ)-φ*x)) := mul_nonneg pos.le (mul_self_nonneg _)
+  have l : (u:ℝ)-φ*w=0 := by nlinarith [sq_nonneg ((u:ℝ)-φ*w)]
+  rw [l,zero_mul] at z
+  have j : (v:ℝ)-φ*x=0 := by
+    have c : φ * (((v:ℝ)-φ*x)*((v:ℝ)-φ*x))=0 := by linarith
+    exact mul_self_eq_zero.mp ((mul_eq_zero.mp c).resolve_left pos.ne')
+  obtain ⟨rfl,rfl⟩ := conjugate_pair_zero _ _ l
+  obtain ⟨rfl,rfl⟩ := conjugate_pair_zero _ _ j
+  rfl
+
+def evalCell (a : ℝ) : GoldCell →+ ℝ where
+  toFun := goldMass a
+  map_zero' := by simp [goldMass]
+  map_add' := by
+    intro u v
+    simp [goldMass]
+    ring
+
+variable {I : Type*} [Fintype I] [DecidableEq I]
+
+theorem golden_absolute_column (a : ℝ) (ha : a^2 = -ψ)
+    {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g) :
+    (∑ i, goldMass a (f i)) ≠ -(∑ i, goldMass a (g i)) := by
+  change (∑ i, evalCell a (f i)) ≠ -(∑ i, evalCell a (g i))
+  rw [← map_sum,← map_sum]
+  intro h
+  apply golden_no_opposite exec other
+  apply eq_neg_iff_add_eq_zero.mpr
+  apply cell_coordinates a ha
+  change evalCell a _ = _
+  rw [map_add,h,neg_add_cancel]
+
+theorem golden_signed_row (a : ℝ) (ha : a^2 = -ψ)
+    {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g)
+    (read : goldMass a ∘ f = goldMass a ∘ g ∨ goldMass a ∘ f = -(goldMass a ∘ g)) :
+    goldMass a ∘ f = goldMass a ∘ g := by
+  refine read.resolve_right ?_
+  intro neg
+  apply golden_absolute_column a ha exec other
+  simp_rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact congrFun neg i
+
+end GoldenReal
+
+section RegisteredRow
+open scoped goldenRatio
+variable {I J : Type*} [Fintype I] [Fintype J]
+
+/-- Abstract interpolation boundary used for the golden product settings.
+Every nonzero row must be visible at D of the 2D-1 inputs. -/
+def rowCoverage (T : (I → ℝ) →ₗ[ℝ] (J → ℝ)) : Prop :=
+  ∀ w, w ≠ 0 → Fintype.card I ≤ (Finset.univ.filter (fun j => T w j ≠ 0)).card
+
+theorem joint_nonzero_rows (T : (I → ℝ) →ₗ[ℝ] (J → ℝ))
+    (size : Fintype.card J < 2 * Fintype.card I) (seen : rowCoverage T)
+    (x y : I → ℝ) (all : ∀ j, T x j * T y j = 0) : x = 0 ∨ y = 0 := by
+  classical
+  by_contra! h
+  let A := Finset.univ.filter (fun j => T x j ≠ 0)
+  let B := Finset.univ.filter (fun j => T y j ≠ 0)
+  have dis : Disjoint A B := by
+    apply Finset.disjoint_left.mpr
+    intro j hj hk
+    exact mul_ne_zero (Finset.mem_filter.mp hj).2 (Finset.mem_filter.mp hk).2 (all j)
+  have bound := Finset.card_le_univ (A ∪ B)
+  rw [Finset.card_union_of_disjoint dis] at bound
+  have h1 : Fintype.card I ≤ A.card := seen x h.1
+  have h2 : Fintype.card I ≤ B.card := seen y h.2
+  omega
+
+theorem measured_row_tangent (T : (I → ℝ) →ₗ[ℝ] (J → ℝ))
+    (size : Fintype.card J < 2 * Fintype.card I) (seen : rowCoverage T)
+    (x v w : I → ℝ) (nz : x ≠ 0)
+    (all : ∀ j, 2 * T x j * T v j = 2 * T x j * T w j) : v = w := by
+  apply sub_eq_zero.mp
+  refine (joint_nonzero_rows T size seen x (v - w) ?_).resolve_left nz
+  intro j
+  rw [map_sub,Pi.sub_apply]
+  linarith [all j]
+
+variable [DecidableEq I]
+
+theorem oriented_golden_row (a : ℝ) (ha : a^2 = -ψ)
+    {A B : Set (I → Bool)} {p q : Bool} {f g : I → GoldCell}
+    (exec : GoldWord A p f) (other : GoldWord B q g)
+    (T : (I → ℝ) →ₗ[ℝ] (J → ℝ))
+    (size : Fintype.card J < 2 * Fintype.card I) (seen : rowCoverage T)
+    (obs : ∀ j, T (goldMass a ∘ f) j ^ 2 = T (goldMass a ∘ g) j ^ 2) :
+    goldMass a ∘ f = goldMass a ∘ g := by
+  let x := goldMass a ∘ f
+  let y := goldMass a ∘ g
+  have test : ∀ j, T (x-y) j * T (x+y) j = 0 := by
+    intro j
+    rw [map_add,map_sub,Pi.add_apply,Pi.sub_apply]
+    have h : T x j ^ 2 = T y j ^ 2 := obs j
+    linarith
+  apply golden_signed_row a ha exec other
+  rcases joint_nonzero_rows T size seen (x-y) (x+y) test with h | h
+  · exact Or.inl (sub_eq_zero.mp h)
+  · exact Or.inr (eq_neg_iff_add_eq_zero.mpr h)
+
+end RegisteredRow
+end D0GRExecution

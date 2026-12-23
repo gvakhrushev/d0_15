@@ -1,0 +1,165 @@
+import itertools,collections
+prod=itertools.product
+mask=(8,4,2,1)
+C=[(i,j) for i,j in prod(range(4),repeat=2) if i!=j]
+def op(y,t):
+    i,j=t
+    z=list(y)
+    if i==4:
+        z[2]^=z[j]
+        z[3]^=z[j]
+    else:
+        z[i]^=z[j]
+    return tuple(z)
+def dist(start):
+    queue=collections.deque([start]);d={start:0}
+    while queue:
+        u=queue.popleft()
+        for a in C:
+            v=op(u,a)
+            if v not in d:
+                d[v]=d[u]+1;queue.append(v)
+    return d
+def best(target,d):
+    if d[target]==0:
+        yield ()
+    for a in C:
+        v=op(target,a)
+        if d[v]<d[target]:
+            for b in best(v,d):
+                yield b+(a,)
+goal=(8,4,9,10)
+d=dist(mask);ds=dist(goal)
+def name(word):return ' '.join('ztrsI'[x]+'ztrs'[y] for x,y in word)
+I=(4,0)
+def subprefix(start,word):
+    y={start}
+    for a in word:y|={op(s,a) for s in y}
+    return y
+def valid(pair,alt=False):
+    x,y=pair[0],pair[2]
+    if y==3:x,y=y,x
+    return x==3 and ((y&8) or alt)
+def subhead(word):
+    return {v for v in subprefix(mask,word) if valid(v)}
+def check(left,right):
+    if len(left)+len(right)>20:return False
+    return len({op(v,I) for v in subhead(left)}&subprefix(goal,right[::-1]))<=1
+def principal(args=None):
+    possibilities=[]
+    for a,b,c,e in prod((0,1),repeat=4):
+        for u in range(4):
+            S=(1 if u%2 else 2)^(4 if u>=2 else 0)
+            y=(3,4^(b*3),8^4^(3*a),S)
+            middle=((2,1),(2,0),I)
+            z=y
+            for h in middle:z=op(z,h)
+            if c or e:continue
+            possibilities.append((d[y]+ds[z]+3,y,z))
+    for score,y,z in sorted(possibilities):
+        models=[]
+        A=list(best(y,d));B=list(best(z,ds))
+        print('N',score,y,z,len(A),len(B),flush=True)
+        if score%2:continue
+        parts={p:subprefix(mask,p) for p in A}
+        heads={p:subprefix(goal,p) for p in B}
+        for p,S in parts.items():
+            if check_all(p,S,heads):
+                break
+def check_all(p,S,heads):
+    req=list(itertools.permutations([(2,1),(2,0),I]))
+    allW=[]
+    for j,seq in enumerate(req):
+        Z=set(S);u=seq.index(I)
+        for h in seq[:u]:Z|={op(x,h) for x in Z}
+        Z={op(x,I) for x in Z if valid(x)}
+        for h in seq[u+1:]:Z|={op(x,h) for x in Z}
+        allW.append(Z)
+    for q,T in heads.items():
+        if all(len(Z&T)==1 for Z in allW):
+            print('possible',name(p),name(q[::-1]), flush=True)
+            return True
+    return False
+if __name__=='__main__':principal()
+
+def subs(U,H):
+    D=collections.Counter(U)
+    for c in H:
+        D.update({op(x,c):n for x,n in list(D.items())})
+    return D
+def role_ok(p):
+    x,y=p[0],p[2]
+    if y==3:x,y=y,x
+    return x==3 and y in (8,11,12,15)
+def statuswords(a,b,c,y0,cc=False):
+    S=1^(3*b)^(4*c)
+    y=(3,4^3*y0,8^4^(3*a),S)
+    M=list(itertools.permutations([(2,1),(2,0),I]))
+    z=y
+    for g in M[0]:z=op(z,g)
+    A=list(best(y,d));B=list(best(z,ds))
+    score=d[y]+ds[z]+3
+    heads={p:subs([goal],p) for p in B}
+    for p in A:
+        partial=subs([mask],p)
+        allW=[]
+        for j,seq in enumerate(M):
+            u=seq.index(I)
+            Z=subs(partial,seq[:u])
+            def val(x):
+                return (x[2] if x[0]==3 else x[0])^3*a
+            before={op(x,I):n for x,n in Z.items() if role_ok(x)}
+            allW.append(subs(before,seq[u+1:]))
+        for q,T in heads.items():
+            good=[sum(n*T[x] for x,n in Z.items()) for Z in allW]
+            if all(x==1 for x in good):
+                yield (p,q[::-1],score,y,z,good)
+                break
+def allsub():
+    for a,b,c,s in prod(range(2),repeat=4):
+        a0=next(statuswords(a,b,c,s),None)
+        if a0:
+            p,q,k,y,z,g=a0
+            print(k,y,z,name(p),'|',name(q),g,flush=True)
+if __name__=='__main__':allsub()
+def near(target,dm,k,word=()):
+    if not k:
+        if dm[target]==0:yield word
+        return
+    for a in C:
+        y=op(target,a)
+        if dm[y]<k and (not word or word[0]!=a):
+            yield from near(y,dm,k-1,(a,)+word)
+def hunt(S,TA=0,allfour=True):
+    for a,b,c,y0 in prod((0,1),repeat=4):
+        y=(3,4^3*y0,8^4^(3*a),1^3*b^4*c)
+        M=list(itertools.permutations([(2,1),(2,0),I]))
+        z=y
+        for g in M[0]:z=op(z,g)
+        for dt in range(S-d[y]-ds[z]-3+1):
+            if S-3-d[y]-dt<ds[z]:continue
+            A=list(near(y,d,d[y]+dt));B=list(near(z,ds,S-d[y]-dt-3))
+            if not A or not B:continue
+            heads={p:subs([goal],p) for p in B}
+            for p in A:
+                partial=subs([mask],p)
+                if partial[y]!=1:continue
+                allW=[]
+                for j,seq in enumerate(M):
+                    u=seq.index(I)
+                    Z=subs(partial,seq[:u])
+                    before={op(x,I):n for x,n in Z.items() if role_ok(x)}
+                    allW.append(subs(before,seq[u+1:]))
+                for q,T in heads.items():
+                    if T[z]!=1:continue
+                    ok=set()
+                    for i,Z in enumerate(allW):
+                        if Z[z]!=1:continue
+                        if sum(n*T[x] for x,n in Z.items())==1:
+                            seq=M[i];v=y
+                            for letter in seq[:seq.index(I)]:v=op(v,letter)
+                            ok.add(v[2])
+                    if len(ok)==4 or (not allfour and {12,15}<=ok):
+                        print('OK',S,ok,y,z, name(p),'|',name(q[::-1]),flush=True)
+                        return True
+    return False

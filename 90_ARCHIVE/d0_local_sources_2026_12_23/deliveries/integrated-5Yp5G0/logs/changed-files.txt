@@ -1,0 +1,12 @@
+ ...A4D-JOINT-RESPONSE-DECOUPLING-MICROSTRUCTURE.md |   11 +
+ .../BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md    |   23 +-
+ ...OOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md |    2 +-
+ ...3_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md |   12 +
+ .../BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md   |   90 ++
+ 02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md  |  381 ++++++-
+ 02_REGISTRY/research/D0_RESEARCH_MAP_RU.md         |   95 +-
+ .../sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md       |    6 +
+ .../followups/2026-12-18/D0GRExecution.lean        |  176 +++
+ .../followups/2026-12-18/check_gr_execution.py     | 1164 ++++++++++++++++++++
+ .../D0/Foundation/VerificationCore.lean            |   41 +
+ 11 files changed, 1997 insertions(+), 4 deletions(-)

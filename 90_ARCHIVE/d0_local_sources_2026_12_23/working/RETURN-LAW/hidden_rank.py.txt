@@ -1,0 +1,125 @@
+
+def uncovered_arm_operator(q,n=1):
+    """Use the same first address rotation as a second physical change
+    on two actual work axes. The known one-call rank bound is then false.
+    No empty extra wire and no externally supplied program index.
+    """
+    data=paper_record(*q,n,True,True)
+    U=data[0]
+    # Rotate xi to eta inside each of the old J_i components.
+    # The old orientation is the SAME on every probe.
+    marks=data[7]
+    turn=np.eye(2)[::-1]
+    columns=np.column_stack([product(np.kron(np.eye(4),turn),A[:,0:1])/math.sqrt(w)
+                      for A,w in zip(marks,(2*p**3,anchor))])
+    close(product(columns.T,columns),np.eye(2),"two fixed real names of unused work")
+    close(columns[0],0.,"no overlap with the old name")
+    close(product(columns.T,data[-1][:,None]),0.,"no overlap with any of the true field columns")
+    m=4**n
+    E=product(columns,columns.T)
+    P=np.kron(np.eye(2),np.kron(np.eye(8)-E,np.eye(m)))
+    co=q[0]/(2*p**3*a*p)
+    sn=np.sqrt(1.-co*co)
+    R=np.array([[co,-sn],[sn,co]])
+    H=np.eye(len(U))+np.kron(np.diag([0.,1.]),np.kron(product(columns,R-np.eye(2),columns.T),np.eye(m)))
+    W=product(H,U)
+    close(product(W.T,W),np.eye(len(W)),"real orthogonality, continued polynomially in the derivative")
+    close(product(P,W),product(W,P),"active planes and every unobserved direction are accounted for")
+    close(product(W,P),product(U,P),"all old reports agree with the ordinary rule")
+    close(np.trace(W-U),4*p*(np.trace(R)-2),"a price-dependent change outside every old marked history")
+    return U,W
+
+
+def unseen_address_test():
+    U,T=uncovered_arm_operator((0.,0.))
+    R,W=uncovered_arm_operator((.03,-.03))
+    close(probability_cross(T,W),0.,"identical return data on the wrong source",3.e-10)
+    real=np.trace(T-W)
+    close(real,-4*.03/(p**2*a*p),"a second address call violates the relative law")
+    need(np.linalg.matrix_rank(T-W,tol=1.e-9)==16,"the full comparison has twice the visible rank")
+    print("unobserved old-address call, rank 16 versus 8, apparent zero, actual first moment",real,flush=True)
+
+
+def extra_arm_slope(q,coef,n=1,show=False):
+    """The complete spectral derivative of the altered and ordinary
+    operators at the same chosen length in the block calculation.
+    No synthesis claim for the new conditional hidden rotation.
+    """
+    L=48+6*(n-1)
+    eps=1.e-18
+    unit=64*p*p*(2*(anchor+sum(q))-1)
+    change=4/(p**2*a*p)
+    T=uncovered_arm_operator(q,n)[1]
+    Z=thermal_sum(T,coef,L)
+    gain=8*L*coef[L]*math.cos(L*ALPHA)/(BETA*Z)
+    raw=[]
+    for v0 in np.eye(2):
+        A=uncovered_arm_operator(q+1j*eps*v0,n)[1]
+        raw.append(np.log(thermal_sum(A,coef,L)).imag/(BETA*eps))
+    raw=np.array(raw)
+    close(raw/gain,[unit+change,unit],"full operator slopes with an extra physical change")
+    if show:
+        c=change/(2*unit+change)
+        close(raw/raw.mean(),[1+c,1-c],"altered leading coefficient after full trace")
+        print("extra call full heat response",n,"pairs",Z,"gain",raw.mean(),
+              "limiting ratios",(raw/raw.mean()).tolist(),"metric residual",8*c/25,flush=True)
+    return raw/raw.mean()
+
+
+def second_old_name(q,n=1):
+    """Same computation, same fields, same paid extra label on BOTH
+    instruments. Replace its empty-address question by the second
+    aligned old name. No extra evaluation of the field itself.
+    """
+    from scipy.linalg import block_diag
+    data=paper_record(*q,n,True,True)
+    V=data[6](product(data[3],np.kron(np.eye(16),data[4])))
+    G=np.array([[a,-p],[p,a]])
+    J=data[7][1]
+    old=J[:,:1]/math.sqrt(anchor)
+    u=product(J,data[-1][:,None])/math.sqrt(anchor)
+    close(np.sum(u*u),1.,"the additional address has unit norm")
+    close(np.sum(old*u),(-p**6-2*q[1])/anchor,"second projector sees only the second ruler")
+    # Verify C on the new column directly from the complete two rotors.
+    rotations=[]
+    for t in q:
+        w=t/(2*p**3*a*p)
+        z0=np.sqrt(1-w*w)
+        rotations.append(np.array([[w,-z0],[z0,w]]))
+    R=product(np.kron(G[::-1],np.eye(2)),block_diag(*rotations),np.kron(G,np.eye(2)))
+    W=product(np.kron(G.T,np.eye(4)),block_diag(np.eye(4),R),np.kron(G,np.eye(4)))
+    C=product(W.T,np.diag([-1.]*4+[1.]*4),W)
+    close(product(C,J),product(J,C),"address commutes with every returned sign")
+    close(product(C,old),u,"same full C applied on the extra old name")
+    D=product(np.eye(8)-2*product(old,old.T),np.eye(8)-2*product(u,u.T))
+    M=np.kron(G,np.eye(8))
+    N=product(M.T,block_diag(np.eye(8),D),M)
+    Z=product(V,np.kron(N,np.eye(4**n)))
+    return block_diag(data[0],V),block_diag(data[0],Z)
+
+
+def second_old_slope(q,coef,n=1,show=False):
+    eps=1.e-18
+    L=48+6*(n-1)
+    raw=[]
+    C,T=second_old_name(q,n)
+    Z=thermal_sum(T,coef,L)
+    K=8*L*coef[L]*math.cos(L*ALPHA)/(BETA*Z)
+    for direction in np.eye(2):
+        U,W=second_old_name(q+1j*eps*direction,n)
+        raw.append(np.log(thermal_sum(W,coef,L)).imag/(BETA*eps))
+    raw=np.array(raw)
+    u=64*p**2*(2*(anchor+sum(q))-1)
+    extra=64*p**2*(p**6+2*q[1])/anchor**2
+    close(raw/K,[u,u+extra],"full two-address trace with the same field call")
+    if show:
+        J=second_old_name((.003,-.003),n)
+        r=len(T)//2
+        close(C[:r,:r],T[:r,:r],"the entire issued old block is unchanged")
+        close(J[0][:r,:r],J[1][:r,:r],"all substitutions at the measured address agree")
+        need(np.linalg.matrix_rank(T-J[1],tol=1.e-9)==4*4**n,"two genuine physical comparisons on the same field word")
+        need(np.linalg.matrix_rank(C-J[0],tol=1.e-9)==2*4**n,"only one address charged in the response")
+        print("same field call, extra name",n,"pairs",Z,"gain",raw.mean(),
+              "limiting ratios",(raw/raw.mean()).tolist(),"metric residual",-8/(25*(1+2*anchor**2)),flush=True)
+    return raw/raw.mean()
+

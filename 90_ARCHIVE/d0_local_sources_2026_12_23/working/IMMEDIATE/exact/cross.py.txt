@@ -1,0 +1,133 @@
+def calibrated_wave(markers, gains):
+    """Exact two-sided finite test of the metric source on a single record.
+    The sampling widths are finite witnesses. No near-zero test is used.
+    Returning a wrong integer invalidates the identity, including in the
+    controls. The only approximate operation generates the six input labels.
+    """
+    from fractions import Fraction as Q
+    from hashlib import sha256
+    from mpmath import mp
+
+    n = 8
+    frame = n**6
+    # Scale and threshold ratio for each preparation. Both clocks are
+    # held fixed across ALL connections, polarities and probes of that record.
+    witnesses = (
+WITNESSES
+    )
+
+    def prepare(m, rho):
+        def readings(P, r):
+            v = (P+r)**2/(16*P*r)
+            c = -(r-1/r)/(1-2*v)
+            b = v*c
+            D = (2*b*(P+1/P+r+1/r)-2*(P*r-1/(P*r))-4*(P-1/P))/(r-1/r)
+            _, e, scale = null_rows(P, r, b, c, D)
+            required = mp.mpf(rho.numerator)/(512*rho.denominator)
+            return e-required, D*scale/2-mp.mpf(1)/1024, (P,1/P,b,n*c,D,2*(r-1)/(r+1))
+
+        with mp.workprec(m.bit_length()+150):
+            P, r = mp.findroot(lambda P, r: readings(P,r)[:2],
+                               (mp.mpf('1.0367'),mp.mpf('.9648')), maxsteps=25)
+            vals = tuple(int(mp.nint(m*t)) for t in readings(P,r)[2])
+        return vals
+
+    for source, m, ratio, fingerprint in witnesses:
+        x = gains[source][0]*2 / sum(gains[source])
+        rho = (2-x)/x
+        vals = prepare(m, rho)
+        signature = ','.join(map(hex, (n,frame,m,ratio,*vals))).encode('ascii')
+        need(sha256(signature).hexdigest() == fingerprint, "exact stored integers")
+        p0, pm, b, c, D, k = vals
+        need(0 < pm < m < p0 and b > 0 and D > 0 and k < 0 and c > m//2,
+             "nonzero scalar field, shift and independent connections")
+        need(m % frame == 0 and frame % 1024 == 0, "exact rational frame and vacuum")
+        scale = m*ratio
+        unit = 32*(2*scale)**4
+
+        @lru_cache(None)
+        def old(site):
+            i, j = site[2]//2, site[3]//2
+            f = (i*i+j*j)*(frame//1024)
+            z = [0]*74
+            z[0], z[4] = frame//2+f, -frame//2+f
+            z[1] = z[5] = z[10] = z[15] = frame
+            # Ruler 0 has matter. Ruler 15 must still see the SAME frame
+            # and obey its own independent transport and origin equations.
+            z[16:21] = [k,D*i,D*j,-D*i,-D*j]
+            z[29], z[31], z[36], z[38] = b,-b,b,-b
+            z[64] = {1:p0, 0:m, -1:pm}[site[0]//2]
+            z[66] = z[67] = c
+            vac = m//512
+            z[40:45] = [0,vac*i,vac*j,-vac*i,-vac*j]
+            z[65] = m
+            return tuple(z)
+
+        def issue(group=None):
+            return issued_differences(n, old, markers, group, widths=(m,scale),
+                                      frame_width=frame, separate=True)
+
+        rows = issue()
+        need(len(rows) == 74 and all(len(pair)==2 for pair in rows), "all signed probes")
+        for idx, pair in enumerate(rows):
+            for side, raw in zip((-1,1), pair):
+                sign = side*((idx==1)-(idx==5))
+                need(all(isinstance(k0, int) for k0 in raw), "integer counts before summation")
+                need(8*frame*n**2*raw[0]*rho.denominator == sign*unit*rho.numerator and
+                     8*frame*n**2*raw[1] == -sign*unit, "both absolute issued contributions")
+
+        def cost(pair, raw):
+            # Divide by h^4 times the signed step 1/frame and by the
+            # actual gain. For a zero internal row its step is immaterial.
+            return -Q(2*frame*n*n,unit)*(pair[0]*raw[0]+pair[1]*raw[1])/sum(pair)
+
+        print("Exact wave, reference, frame, M bits, R bits, integer digest",
+              source,frame,m.bit_length(),ratio.bit_length(),fingerprint,flush=True)
+        for label, pair in gains.items():
+            u = 2*pair[0]/sum(pair)
+            euu = Q(1,4)-u/(4*x)
+            broken = set()
+            for idx, row in enumerate(rows):
+                for side, raw in zip((-1,1), row):
+                    d = cost(pair, raw)
+                    if d:
+                        broken.add((idx,side))
+                    need(d == side*((idx==1)-(idx==5))*euu, "finite price and Einstein uu")
+            need(broken == (set() if x == u else set(tuples((1,5),(-1,1)))),
+                 "stationarity selects a ratio on this record")
+            # A second implementation uses two simultaneous orientation
+            # offers. Its real derivative compares the two counts directly.
+            # The unchanged clocks and labels cancel at the midpoint.
+            quantum = 16*(scale//frame)**3
+            angles = 0
+            for idx,(minus,plus) in enumerate(rows):
+                d0,d1 = (p0-m0 for p0,m0 in zip(plus,minus))
+                need(d0 % quantum == 0 and d1 % quantum == 0,
+                     "the common determinant step in BOTH arms")
+                sep = pair[0]*d0+pair[1]*d1
+                need((4*sep/quantum).denominator == 1, "quarter step after the two contacts")
+                pitch = frame if idx<16 else m
+                copies = pitch//frame
+                need(copies*frame == pitch, "exact repeated address scale")
+                exact = -sep*Q(copies*frame*n*n,unit)/sum(pair)
+                need(exact == ((idx==1)-(idx==5))*euu, "actual measured derivative")
+                angles += (sep == 0)
+            need(angles==(74 if x==u else 72), "all independent movable controls")
+            print("Finite field comparisons",source,label,str(u),148-len(broken),
+                  "of 148 zero, angles",angles,"of 74, signed density",str(euu),flush=True)
+
+        if source == "own":
+            # A second actual node along v. Common plaquettes must be
+            # processed only once. Neither sign is the sum of two runs.
+            for turn in (-1,1):
+                left, right = [0]*74, [0]*74
+                left[1], right[1] = 1, turn
+                raw = issue({(0,0,0,0):left, (0,2,0,0):right})
+                need(8*frame*n*n*raw[0] == (1+turn)*unit and raw[0] == -raw[1],
+                     "two overlapping stencils, joint thresholds")
+                for pair in gains.values():
+                    u = 2*pair[0]/sum(pair)
+                    need(cost(pair,raw)==(1+turn)*(1-u)/4, "additivity on one column")
+                print("Joint neighbouring v probes",turn,"shared price density",
+                      str(cost(gains["shared"],raw)), flush=True)
+

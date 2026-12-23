@@ -1,0 +1,4 @@
+'Receipt474.Receipt.fixed_deadline' depends on axioms: [propext, Quot.sound]
+'Receipt474.Receipt.compare_endpoints' depends on axioms: [propext, Quot.sound]
+'Receipt474.Receipt.no_preservation' depends on axioms: [propext, Quot.sound]
+'Receipt474.Receipt.repeat_after_exact_return' does not depend on any axioms

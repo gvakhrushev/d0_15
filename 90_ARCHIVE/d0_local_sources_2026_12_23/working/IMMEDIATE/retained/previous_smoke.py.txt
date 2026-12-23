@@ -1,0 +1,146 @@
+def receipt_slots(gains):
+    """All four-position classical blocks before tag contraction. The
+    first two steps are the actual A and B. The third is the accumulated
+    prefix to the last L. The final step records the correction. This
+    is a short control, never used for the length of the issued word.
+    """
+    from fractions import Fraction as Q
+    b,h,k,s = 1,2,4,8
+    v=16
+    words = np.arange(v**4, dtype=np.int32)
+    held = tuple((words >> (4*r)) % v for r in range(4))
+    slots = (0,2,3)
+    masks = {}
+    for label in gains:
+        if label == "literal":
+            masks[label]=np.zeros(v,bool)
+        elif label == "own":
+            masks[label]=(np.arange(v)&b)==0
+        elif label == "mirror":
+            masks[label]=((np.arange(v)&s)==0)==((np.arange(v)&h)==0)
+        else:
+            masks[label]=((np.arange(v)&s)!=0)==(label=="opposite")
+
+    counts={}
+    for alpha in (0,1):
+        ids=np.arange(v)
+        A=ids^(alpha*s*((ids&h)!=0))
+        B=ids^(alpha*b*((ids&k)!=0))
+        need(np.array_equal(A[B],B[A]),"commuting elementary steps")
+        # A pass at both ends requires all local arm labels to agree.
+        # If the held list has different arms this is impossible, even
+        # when H or K differs. Such columns still contribute to the rank.
+        for j in slots:
+            options=[]
+            for flags in range(4):
+                ys=list(held)
+                if flags&1:
+                    ys[j]=ys[j]^h
+                if flags&2:
+                    ys[1]=ys[1]^k
+                options.append(ys)
+            for correction in (0,1):
+                closing=[]
+                for r,xs in enumerate(options):
+                    us=[xs[3]^(correction*b), A[xs[0]], B[xs[1]], A[B[xs[2]]]]
+                    for t,ys in enumerate(options):
+                        hot=np.flatnonzero(np.logical_and.reduce([a==c for a,c in zip(us,ys)]))
+                        if r!=t or correction:
+                            need(len(hot)==0, "no off-diagonal transmission in any service block")
+                        else:
+                            closing.append((r,hot))
+                if correction:
+                    continue
+                for name,g in gains.items():
+                    total=0
+                    for r,ix in closing:
+                        ok=np.ones(len(ix),bool)
+                        if r&1:
+                            ok &= ((held[j][ix]&s)==0) & (name!="literal")
+                        if r&2:
+                            ok &= masks[name][held[1][ix]]
+                        total+=int(ok.sum())
+                    need(total==v*g[alpha if j!=2 else 0],"full contact gain on the selected arm")
+                    counts[name,alpha,j]=total
+    # Include all inconsistent arm words, before any requirement of closure.
+    # For each arm pattern, a local extra gives a full half of all partners.
+    for jp,jm in tuples(slots,repeat=2):
+        rank=sum(prod(v+(v//2 if i==1 or i==(jp,jm)[r] else 0)
+                      for i,r in enumerate(arms)) for arms in tuples((0,1),repeat=4))
+        need(rank==(2*v)**4*(Q(9,4) if jp==jm else Q(75,32)),
+             "all address patterns at both placements")
+    print("Two readings, full ranks for repeated and distinct slots",
+          9*(2*v)**4//4,75*(2*v)**4//32,
+          "shared ruler 15", [counts["shared",1,j] for j in slots],flush=True)
+
+
+def negative_tag():
+    """Exact rational compression of the FULL tag pair at three positions,
+    with and without negative-only rotations. Each of the two tag channels
+    occupies a separate bit. No angular motion on literal coincidences.
+    """
+    from fractions import Fraction as Q
+    # Basis ordered by whole retained pairs. Columns index the eight
+    # active pairs. U advances the first list and keeps the second one.
+    def cyclic(x):
+        return ((x<<1)&7) | (x>>2)
+    perm=[cyclic(u%8)+8*(u//8) for u in range(64)]
+    inv=np.argsort(perm)
+    def cut(i,a,c,d):
+        V=np.array([[a,-c],[c,a]],dtype=np.int64)
+        V2=np.array([[-c,-a],[a,-c]],dtype=np.int64) # twice dV / dphi, denominator d
+        E=np.zeros((64,8),dtype=np.int64)
+        E2=np.zeros_like(E)
+        for x in range(8):
+            v=(x>>i)&1
+            for r,s in tuples((0,1),repeat=2):
+                row=(x^((r^v)<<i))+8*(x^((s^v)<<i))
+                E[row,x]=V[r,v]*V[s,v]
+                E2[row,x]=V2[r,v]*V[s,v]+V[r,v]*V2[s,v]
+        need(np.array_equal(E.T@E,np.eye(8,dtype=np.int64)*d**4),
+             "complete occupied mark on both sides")
+        T=E.T@E[inv]
+        T2=E2.T@E[inv]+E.T@E2[inv]
+        G=T.T@T
+        G2=T2.T@T+T.T@T2
+        need(np.all(T==np.diag(T.diagonal())) and np.all(T2==np.diag(T2.diagonal())),
+             "all incoming and outgoing compressed amplitudes")
+        # P on the simultaneous 00 / 11 old mark, retaining all names.
+        j=1<<i
+        need(Q((E@E.T)[0,j+8*j],d**4)==2*Q(a*c,d*d)**2,
+             "old names cannot both be decoded after a rotated interruption")
+        return [(Q(int(G[x,x]),d**8),Q(int(G2[x,x]),2*d**8)) for x in range(8)]
+
+    kappa=Q(1,2**20-1)
+    baseline=cut(0,1,0,1)
+    need(sum(x for x,_ in baseline)==2,"literal tag closes on both words")
+    report=[]
+    for a,c,d in ((4,3,5),(3,4,5),(1,0,1)):
+        t=Q((a*a-c*c)**2,d**4)
+        velocity=-4*Q((a*a-c*c)*a*c,d**4)
+        pieces=[cut(i,a,c,d) for i in (0,1)]
+        for mask in range(4):
+            count=bin(mask).count("1")
+            cols=[pieces[j] if mask&(1<<j) else [(e,Q(0)) for e,_ in baseline]
+                  for j in (0,1)]
+            # ALL 64 singular probabilities in each two-mark block.
+            spectrum=[(x*y,x*dy+dx*y) for (x,dx),(y,dy) in tuples(*cols)]
+            tr=sum(r for r,_ in spectrum)
+            slope=sum(kappa*dr/(1+kappa*r) for r,dr in spectrum)
+            determinant=prod(1+kappa*r for r,_ in spectrum)
+            unit=2**(2-count)
+            need(tr==unit*(1+t)**count,"trace of two real successes")
+            expected=prod(1+kappa*prod(g**4 for g in row)
+                          for row in tuples((Q(a,d),Q(c,d)),repeat=count))**(unit*2**count)
+            need(determinant==expected, "determinant of every retained mark block")
+            if count==0:
+                need(slope==0 and tr==4, "literal comparisons are unchanged")
+            elif velocity:
+                response=slope/velocity
+                need(kappa*(1-Q(3,2)*kappa)*tr <= (1+t)*response <= 2*kappa*tr,
+                     "uniform bound from the actual excess on the feedback derivative")
+                if a==4:
+                    report.append((mask,str(tr),str(response)))
+            else:
+                need(slope==0 and tr>0, "sharp endpoint has a false zero")
+    print("Negative-only tag, mask, occupied excess trace, exact log slope",report,flush=True)

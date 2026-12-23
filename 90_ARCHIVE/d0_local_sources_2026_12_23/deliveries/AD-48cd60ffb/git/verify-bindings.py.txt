@@ -1,0 +1,59 @@
+"""Run with python3 -B in the repository. This compares accepted blobs with their actual source and checks the integrated text."""
+import sys, re, hashlib as h, json, subprocess as sp
+from pathlib import Path
+from functools import lru_cache
+sys.path.insert(0, str(Path("tools").resolve()))
+import gr_assembly as gr
+ref='e2d2f3ed6a44541d5c70debd2e624999b973cd02'
+C=Path("02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md")
+a=Path("02_REGISTRY/gr_assembly/applications.json")
+@lru_cache(None)
+def get(x,f):
+    return sp.check_output(["git","--no-replace-objects","show",x+":"+str(f)])
+def need(val,t):
+    if not val: raise AssertionError(t)
+for f in (a,a.parent/'contract.json',a.parent/'VIEW.md',C.parent/'A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md'):
+    need(get(ref,f)==f.read_bytes(),f)
+original=get(ref,C).decode()
+new=C.read_text()
+start='#### 7.7с.6. Два обмена'
+end='#### 7.7т. Местная сверка'
+def cut(x): return x[x.index(start):x.index(end,x.index(start))].strip()
+need(cut(original)==cut(new),"reviewed proof changed")
+print("Identical reviewed section",len(cut(new).encode()),h.sha256(cut(new).encode()).hexdigest())
+seen,excerpts,apps=set(),0,0
+def scan(val):
+    global excerpts
+    if isinstance(val,list):
+        for v in val: scan(v)
+    if not isinstance(val,dict): return
+    if all(k in val for k in ("ref","path","sha256")):
+        key=(val["ref"],val["path"])
+        source=get(*key)
+        need(h.sha256(source).hexdigest()==val["sha256"],key)
+        if "excerpt" in val:
+            need(val["excerpt"].encode() in source,("original",key))
+            if val["path"]==str(C):
+                need(val["excerpt"] in new,("current",key,val["excerpt"][:90]))
+            excerpts+=1
+        seen.add(key)
+    for x in val.values():scan(x)
+model=gr.load(Path.cwd())
+for row in json.loads(a.read_text())["applications"]:
+    r=row["review"]
+    if r.get("decision",{}).get("ref","")[:9] not in ("83d2a95c2","ff2c7678a"):continue
+    need(r["state"]=="accepted",row["id"])
+    digest=gr.application_digest(model,model["applications"][row["id"]])
+    need(r["digest"]==digest,row["id"])
+    d=r["decision"]
+    text=Path(d["path"]).read_bytes()
+    need(text==get(d["ref"],d["path"]),d)
+    marker="Assembly-Acceptance: "+row["id"]+" "+digest
+    need(text.decode().splitlines().count(marker)==1,marker)
+    scan(row);scan(model["results"][row["result"]])
+    print(row["obligation"],digest,d["ref"]);apps+=1
+need(apps==13,apps)
+print("Accepted applications:",apps,"different pinned blobs:",len(seen),"checked excerpt occurrences:",excerpts)
+for line in cut(original).splitlines():
+    if line.startswith('> §'):need(new.splitlines().count(line)==1,line)
+print("Both physical substitutions appear once.")

@@ -1,0 +1,174 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/- The calibrated medium and the recorded comparison belong to the same
+clock. The complete field transport and error bounds are analytical. -/
+
+namespace D0GRExecution
+
+open Matrix
+open scoped MatrixOrder
+
+section
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+theorem no_loss (A B : Matrix ι ι ℝ) (ha : 0 ≤ A) (hb : B.PosDef)
+    (h : trace (A * B) = 0) : A = 0 := by
+  obtain ⟨C, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp ha
+  change trace (Cᴴ * C * B) = 0 at h
+  rw [Matrix.mul_assoc, trace_mul_comm] at h
+  have zero := (hb.posSemidef.mul_mul_conjTranspose_same C).trace_eq_zero_iff.mp h
+  have first : C * B = 0 := by
+    by_contra hn
+    have zz : C * B * Cᴴ = 0 := zero
+    obtain ⟨D, hd⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hb.posSemidef.nonneg
+    change B = Dᴴ * D at hd
+    have zz' : (D * Cᴴ)ᴴ * (D * Cᴴ) = 0 := by
+      rw [conjTranspose_mul, conjTranspose_conjTranspose, ← Matrix.mul_assoc,
+        Matrix.mul_assoc C, ← hd, zz]
+    have z := trace_conjTranspose_mul_self_eq_zero_iff.mp (by rw [zz', trace_zero] :
+      trace ((D * Cᴴ)ᴴ * (D * Cᴴ)) = 0)
+    have w := congrArg Matrix.conjTranspose z
+    rw [conjTranspose_mul, conjTranspose_conjTranspose, conjTranspose_zero] at w
+    apply hn
+    rw [hd, ← Matrix.mul_assoc, w, Matrix.zero_mul]
+  have c : C = 0 := hb.isUnit.mul_left_inj.mp (by rw [first, Matrix.zero_mul])
+  rw [c, star_zero, Matrix.zero_mul]
+
+end
+section ImmediateAdmission
+
+/-- A common decision, computed independently before the transfer from
+each old name and the true difference bit. Only unequal pairs are at issue.
+No invariance under renaming the old alphabet is postulated. -/
+theorem same_negative {E Y : Type*}
+    (third : ∀ x y : E, ∃ z, z ≠ x ∧ z ≠ y)
+    (left right : E → Y) (agree : ∀ x y, x ≠ y → left x = right y) :
+    ∀ a b, left a = left b := by
+  intro a b
+  obtain ⟨z,ha,hb⟩ := third a b
+  exact (agree a z ha.symm).trans (agree b z hb.symm).symm
+
+/-- No prescribed deadline for an individual name. Actual use with
+some partner suffices when the truth bit is the only signal and the
+previous second name must still be decodable on that very output. -/
+theorem only_literal {E : Type*} [DecidableEq E]
+    (third : ∀ x y : E, ∃ z, z ≠ x ∧ z ≠ y)
+    (active : E → E → Prop) (act : E → Bool → Prop) (decode : E → Bool → E)
+    (localUse : ∀ x y, active x y ↔ act x (decide (x ≠ y)))
+    (truth : ∀ x y, active x y → decode x (decide (x ≠ y)) = y)
+    (used : ∀ x, ∃ y, active x y) :
+    ∀ x y, active x y ↔ x = y := by
+  have sound : ∀ x y, active x y → x = y := by
+    intro x y h
+    by_contra ne
+    obtain ⟨z,hx,hy⟩ := third x y
+    have eq : decide (x ≠ z) = decide (x ≠ y) := by simp [ne,hx.symm]
+    have hz : active x z := (localUse x z).mpr (by rw [eq]; exact (localUse x y).mp h)
+    have he := truth x z hz
+    rw [eq,truth x y h] at he
+    exact hy he.symm
+  intro x y
+  refine ⟨sound x y,?_⟩
+  rintro rfl
+  obtain ⟨b,hb⟩ := used x
+  exact (sound x b hb).symm ▸ hb
+
+/-- Count the extra directions necessary for two settings when the
+same device must still read the old name and the new decision. -/
+theorem late_names {X Y V : Type*} [Fintype X] [Fintype Y] [DecidableEq V]
+    (e f : X → Y) (read : Y → X) (test : Y → V)
+    (he : ∀ x, read (e x) = x) (hf : ∀ x, read (f x) = x) :
+    Fintype.card X + Fintype.card {x // test (e x) ≠ test (f x)} ≤ Fintype.card Y := by
+  let Extra := {x // test (e x) ≠ test (f x)}
+  let tag : X ⊕ Extra → Y := Sum.elim e (fun v => f v.val)
+  have inj : Function.Injective tag := by
+    rintro (x|⟨x,hx⟩) (y|⟨y,hy⟩) h
+    · change e x = e y at h
+      have t := congrArg read h
+      rw [he,he] at t
+      exact congrArg Sum.inl t
+    · change e x = f y at h
+      have t := congrArg read h
+      rw [he,hf] at t
+      rw [t] at h
+      exact (hy (congrArg test h)).elim
+    · change f x = e y at h
+      have t := congrArg read h
+      rw [hf,he] at t
+      rw [← t] at h
+      exact (hx (congrArg test h.symm)).elim
+    · change f x = f y at h
+      have t := congrArg read h
+      rw [hf,hf] at t
+      exact congrArg Sum.inr (Subtype.ext t)
+  simpa only [Fintype.card_sum,Extra] using Fintype.card_le_of_injective tag inj
+
+section
+
+variable {I : Type*} [Fintype I] [DecidableEq I]
+
+/-- At a transported old question every originally admitted
+direction remains admitted. -/
+theorem transported_silent (A B U : Matrix I I ℝ)
+    (ha : A*A = A) (h : B*U = U*A) : (1-B)*U*A = 0 := by
+  rw [Matrix.sub_mul,Matrix.one_mul,h,Matrix.sub_mul,Matrix.mul_assoc,ha,sub_self]
+
+omit [DecidableEq I] in
+theorem price_of_change (A B : Matrix I I ℝ) (ha : A*A = A) (hb : B*B = B) :
+    A * ((A-B)*(A-B)) = A - A*B*A := by
+  rw [← Matrix.mul_assoc,Matrix.mul_sub A A B,ha,Matrix.sub_mul,
+      Matrix.mul_sub A A B,ha,Matrix.mul_sub (A*B) A B,Matrix.mul_assoc A B B,hb]
+  exact sub_sub_sub_cancel_right _ _ _
+
+/-- A real outward word followed by its inverse with an open turn.
+The four prompt contacts are part of this branch. -/
+theorem turn_amplitude (T V : Matrix I I ℝ) (hv : Vᴴ*V = 1) :
+    (V*T)ᴴ * (V*T) = Tᴴ*T := by
+  rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Vᴴ, hv, Matrix.one_mul]
+
+/-- A faithful (possibly non-diagonal) preparation suffices. No fresh
+preparation on the returning leg is used. -/
+theorem return_excess (G D σ : Matrix I I ℝ) (hσ : σ.PosDef)
+    (hg : Gᴴ = G) (hd : Dᴴ = D) (idD : D*D = D)
+    (left : D*G = D) (right : G*D = D) :
+    trace ((Gᴴ*G-D)*σ) = 0 ↔ G = D := by
+  have eq : (G-D)ᴴ * (G-D) = Gᴴ*G-D := by
+    rw [conjTranspose_sub,hg,hd,Matrix.sub_mul,Matrix.mul_sub,
+        right,Matrix.mul_sub,left,idD,sub_self,sub_zero]
+  rw [← eq]
+  constructor
+  · intro h
+    have z := no_loss _ σ (star_mul_self_nonneg (G-D)) hσ h
+    change (G-D)ᴴ * (G-D) = 0 at z
+    exact sub_eq_zero.mp (trace_conjTranspose_mul_self_eq_zero_iff.mp
+      (by rw [z,trace_zero]))
+  · rintro rfl
+    simp
+
+/-- All positive moments of the same late receipt are fixed if the
+old terminal is exhausted, even if the encoding is changed. -/
+theorem exhausted_reader (E V : Matrix I I ℝ) (full : V * Vᴴ = 1) (k : ℕ) :
+    trace ((Vᴴ * E * V)^(k+1)) = trace (E^(k+1)) := by
+  have eq : ∀ m : ℕ, (Vᴴ * E * V)^(m+1) = Vᴴ * E^(m+1) * V := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [pow_succ,ih,pow_succ E (m+1),Matrix.mul_assoc (Vᴴ * E^(m+1)),
+          ← Matrix.mul_assoc V, ← Matrix.mul_assoc V,full,Matrix.one_mul,
+          Matrix.mul_assoc,Matrix.mul_assoc,Matrix.mul_assoc]
+  rw [eq,trace_mul_comm,← Matrix.mul_assoc,full,Matrix.one_mul]
+
+end
+
+end ImmediateAdmission
+end D0GRExecution

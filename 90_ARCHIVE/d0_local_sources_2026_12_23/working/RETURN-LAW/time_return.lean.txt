@@ -1,0 +1,135 @@
+section ObservedReturns
+variable {m r : Type*} [Fintype m] [Fintype r]
+
+/-- W contains only responses to issued histories. The existence of C
+is the rank test, not a right inverse on the full work space. -/
+theorem returned_range [DecidableEq r] (W : Matrix m r ℝ) (S : Matrix r r ℝ)
+    (Q : Matrix m m ℝ) (C : Matrix r m ℝ) (span : W*C=Q)
+    (gram : S*(Wᵀ*W)=1) :
+    W*(S*Wᵀ*Q)=Q := by
+  have left : S*Wᵀ*W=1 := by rw [Matrix.mul_assoc,gram]
+  rw [← span,← Matrix.mul_assoc (S*Wᵀ),left,Matrix.one_mul]
+
+/-- Forward measured differences at the old outputs. Variable H accounts
+for each reference return. No change of the physical time step. -/
+noncomputable def oldTrace [DecidableEq m] (U Y : Matrix m m ℝ) (W : Matrix m r ℝ)
+    (R : Matrix r m ℝ) : ℕ → Matrix m m ℝ → ℝ
+  | 0, _ => 0
+  | n+1, H => trace (R*(H*U^n)*W) + oldTrace U Y W R n (Y*H)
+
+variable (U Y : Matrix m m ℝ) (W : Matrix m r ℝ) (R : Matrix r m ℝ)
+
+theorem full_relative_trace [DecidableEq m] (cover : W*R=U-Y) (n : ℕ) (H : Matrix m m ℝ) :
+    trace (H*(U^n - Y^n))=oldTrace U Y W R n H := by
+  induction n generalizing H with
+  | zero => simp [oldTrace]
+  | succ n h =>
+    have split : U^(n+1)-Y^(n+1) = U^n*(U-Y)+(U^n-Y^n)*Y := by
+      rw [pow_succ,pow_succ,Matrix.mul_sub, Matrix.sub_mul]; abel
+    rw [split,Matrix.mul_add,trace_add,oldTrace,← Matrix.mul_assoc H (U^n-Y^n),
+        trace_mul_comm _ Y,← Matrix.mul_assoc Y H,h, ← Matrix.mul_assoc H (U^n),
+        trace_mul_comm,← cover,Matrix.mul_assoc W, ← trace_mul_comm W]
+
+theorem first_actual_return (cover : W*R=U-Y) :
+    trace U-trace Y=trace (R*W) := by
+  rw [← trace_sub, ← cover,trace_mul_comm]
+
+theorem ordered_deficit (p mass pair : ℝ) (hp : 0 < p)
+    (f : r → ℝ) (h : p^3*mass-pair=p^3*∑ j, (f j)^2) :
+    pair=p^3*mass ↔ ∀ j, f j=0 := by
+  constructor
+  · intro full
+    rw [full,sub_self] at h
+    have empty : (∑ j, (f j)^2)=0 := by
+      exact (mul_eq_zero.mp h.symm).resolve_left (by positivity)
+    have zero := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => sq_nonneg (f i))).mp empty
+    intro i
+    exact sq_eq_zero_iff.mp (zero i (Finset.mem_univ i))
+  · intro exactValue
+    simp [exactValue] at h
+    linarith
+
+end ObservedReturns
+
+section FixedInvocation
+variable {X : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+variable {ι K : Type*} [Fintype ι]
+
+/-- A common list of eigenvectors can be separated even if the slice
+maps do not commute on the rest of the paid work space. -/
+theorem old_eigenpair (T : K → Module.End ℝ X)
+    (u : ι → X) (v : ι → K → ℝ)
+    (ne : ∀ i, u i ≠ 0) (acts : ∀ i k, T k (u i)=v i k • u i)
+    (many : Module.finrank ℝ X < Fintype.card ι) :
+    ∃ i j, i≠j ∧ v i=v j := by
+  classical
+  by_contra noPair
+  have li : LinearIndependent ℝ u := by
+    rw [Fintype.linearIndependent_iff]
+    intro c eq i
+    have isolate (s : Finset ι) (hi : i ∉ s) :
+        ∃ L : Module.End ℝ X, L (u i) ≠ 0 ∧ ∀ j ∈ s, L (u j) = 0 := by
+      induction s using Finset.induction_on with
+      | empty => exact ⟨LinearMap.id, ne i, by simp⟩
+      | @insert j s _ hs =>
+        simp only [Finset.mem_insert,not_or] at hi
+        obtain ⟨L,survive,kill⟩ := hs hi.2
+        have diff : ∃ k, v i k ≠ v j k := by
+          by_contra h
+          push Not at h
+          exact noPair ⟨i,j,hi.1,funext h⟩
+        obtain ⟨k,hk⟩ := diff
+        let D : Module.End ℝ X := T k - (v j k) • LinearMap.id
+        have action (a : ι) : L (D (u a)) = (v a k-v j k) • L (u a) := by
+          simp [D,acts,sub_smul]
+        refine ⟨L.comp D, ?_, ?_⟩
+        · rw [LinearMap.comp_apply,action]
+          exact smul_ne_zero (sub_ne_zero.mpr hk) survive
+        · intro a ha
+          rw [LinearMap.comp_apply,action]
+          rcases Finset.mem_insert.mp ha with h|h
+          · simp [h]
+          · simp [kill a h]
+    obtain ⟨L,survive,kill⟩ := isolate (Finset.univ.erase i) (by simp)
+    have h := congrArg L eq
+    rw [map_sum,map_zero,Finset.sum_eq_single_of_mem i (Finset.mem_univ i)] at h
+    · rw [map_smul] at h
+      exact (smul_eq_zero.mp h).resolve_right survive
+    · intro j hj hji
+      rw [map_smul,kill j (Finset.mem_erase.mpr ⟨hji,hj⟩),smul_zero]
+  exact (not_le.mpr many) li.fintype_card_le_finrank
+
+/-- The two squared norms are measured on one column and a difference
+of two columns on a level. Neither their eigenvalues nor a priori
+uniformity of the apparatus are supplied. -/
+theorem old_levels_zero (T : K → Module.End ℝ X) (F : ι → K → Module.End ℝ X)
+    (u : ι → ι → X) (l c : ι → ι → K → ℝ) (big : Module.finrank ℝ X < Fintype.card ι)
+    (ne : ∀ i j, u i j ≠ 0)
+    (mean : ∀ i j k, T k (u i j)=l i j k • u i j)
+    (change : ∀ i j k, F i k (u i j)=c i j k • u i j)
+    (levels : ι → ℝ) (diff : Function.Injective levels)
+    (b : ℝ) (speed size : (K → ℝ) → ℝ)
+    (one : ∀ i j, b=levels i * speed (l i j) + size (c i j))
+    (two : ∀ i j k, j ≠ k → l i j=l i k → c i j=c i k →
+      levels i * speed (l i j)=size (c i j)) : b=0 := by
+  classical
+  have twins (i : ι) : ∃ j k, j ≠ k ∧ l i j=l i k ∧ c i j=c i k := by
+    obtain ⟨j,k,neq,h⟩ := old_eigenpair
+      (Sum.elim T (F i)) (u i) (fun j => Sum.elim (l i j) (c i j)) (ne i)
+      (by intro j a; cases a with
+          | inl z => exact mean i j z
+          | inr z => exact change i j z) big
+    exact ⟨j,k,neq,funext (fun a => congrFun h (.inl a)),
+          funext (fun a => congrFun h (.inr a))⟩
+  choose j k neq both using twins
+  have twice (i : ι) : b=2*levels i * speed (l i (j i)) := by
+    linarith [one i (j i),two i (j i) (k i) (neq i) (both i).1 (both i).2]
+  obtain ⟨r,s,nrs,h⟩ := old_eigenpair T (fun i => u i (j i)) (fun i => l i (j i))
+    (fun i => ne i (j i)) (fun i => mean i (j i)) big
+  have eq := twice r
+  rw [h] at eq
+  have cancel : (levels r-levels s)*speed (l s (j s))=0 := by linarith [twice s]
+  have z := (mul_eq_zero.mp cancel).resolve_left (sub_ne_zero.mpr (diff.ne nrs))
+  rw [twice s,z,mul_zero]
+
+end FixedInvocation

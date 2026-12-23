@@ -1,0 +1,165 @@
+def recover_signed_history(squared,k,size):
+    dim=2*k
+    # Sum at every selected position the absent and matching
+    # probabilities and subtract the opposite one (twice-polarized).
+    r=squared.reshape((3,)*k+(size,)+(3,)*k+(size,))
+    r=r.transpose(*range(k),*range(k+1,2*k+1),k,2*k+1)
+    magnitude=r
+    for i in range(dim):
+        magnitude=np.take(magnitude,[0,1],axis=i)
+    magnitude=np.sqrt(magnitude.reshape(2**dim,size,size))
+    for i in range(dim):
+        t=np.moveaxis(r,i,0)
+        r=np.moveaxis(np.stack([t[0],t[0]+t[1]-t[2]]),0,i)
+    r=r.reshape(2**dim,size,size)
+    # Only the modulus of the unmarked return is used.
+    ans=np.zeros_like(r)
+    ans[0]=np.sqrt(r[0])
+    need(np.min(ans[0])>1.e-3,"nonzero unmarked answer for the probability reconstruction")
+    for mask in range(1,len(ans)):
+        t=(mask-1)&mask
+        z=r[mask].copy()
+        while t:
+            z-=ans[t]*ans[t^mask]
+            t=(t-1)&mask
+        # Keep each measured modulus. Only the sign is needed
+        # from the polarized identity, avoiding repeated divisions.
+        amp=z/(2*ans[0])
+        close(abs(amp),magnitude[mask],"every polarization has its measured magnitude",1.e-11)
+        ans[mask]=np.where(amp<0,-1.,1.)*magnitude[mask]
+    return ans[-1]
+
+
+def probability_cross(U,Y,n=1):
+    """Reconstruct the complete 16 x 16 matrices L* A X from scalar
+    probabilities. The exact proof works for arbitrary n. In this check
+    every mask combination is used, with n=1 and no auxiliary reference.
+    """
+    from itertools import product as alphabet
+    X,before,h=actual_receipt_rows(U,n,False,True)
+    L,after,_=actual_receipt_rows(U,n,True,True)
+    k=2*n+2
+    dim=2*k
+    size=4**(n+1)
+    def variants(A,paths):
+        # All omissions and complements. Results stay subnormalized.
+        t=np.repeat(h,len(paths),axis=1)
+        q=1
+        for step in range(k):
+            t=product(A,t)
+            bit=np.concatenate([path[step] for path in paths],axis=1)
+            part=t*np.tile(bit,q)
+            t=np.hstack([t,part,t-part])
+            q*=3
+        return t
+    XL=variants(U,before)
+    LL=variants(U.T,after)
+    need(XL.shape==(len(U),size*3**k)==LL.shape,"three choices at every observation")
+    def phase(ops):
+        # Joint observations of h after one letter and at the end
+        # versus the same word with this early observation omitted.
+        row=h.T
+        e=1
+        for A in ops[::-1]:
+            full=product(row,A,h)[0,0]
+            seen=product(row,h)[0,0]*product(h.T,A,h)[0,0]
+            p_full=full**2
+            p_yes=seen**2
+            p_no=(full-seen)**2
+            diff=p_full+p_yes-p_no
+            need(abs(diff)>1.e-10,"visible old sign through an intermediate return")
+            e*=np.sign(diff)
+            row=product(row,A)
+        return e
+    mats={}
+    for j in (1,2):
+        for letters in alphabet(range(2),repeat=j):
+            mid=[(U,Y)[item] for item in letters]
+            probs=product(LL.T,*mid,XL)**2
+            val=recover_signed_history(probs,k,size)
+            val*=phase([U]*k+mid[::-1]+[U]*k)
+            # Independent comparison with the literal matrix, only after reconstruction.
+            normsign=np.prod([np.sign(product(h.T,A,h)[0,0]) for A in mid])
+            close(val,normsign*product(L.T,*mid,X),"all mixed entries from absolute return probabilities",1.e-9)
+            mats[letters]=val
+    D=mats[0,]-mats[1,]
+    bad=mats[0,]+mats[1,]
+    rank=size//2
+    # D may be very small on opposite probes even if it has full
+    # intended rank. Compare the measured gap to its own scale.
+    sv=np.linalg.svd(D,compute_uv=False)
+    wrong=np.linalg.svd(bad,compute_uv=False)
+    need(sv[rank-1]>.001*sv[0] and sv[rank]<1.e-8*sv[rank-1],
+         "resolved eight-dimensional return, including the small opposite probe")
+    need(wrong[rank]>.001*wrong[0],"opposite orientation exceeds the rank bound")
+    cols=basis_by_rows(D.T,rank)
+    rows=basis_by_rows(D[:,cols],rank)
+    d2=mats[0,0]+mats[1,1]-mats[0,1]-mats[1,0]
+    ix=np.ix_(rows,cols)
+    result=np.trace(np.linalg.solve(D[ix],d2[ix]))
+    print("from probabilities, two fields, 16x16, one minor selected from observations",
+          "terms",6*size**2*3**dim,"inferred",result,
+          "normalized direct trace",np.sign(product(h.T,U,h)[0,0])*np.trace(U-Y),flush=True)
+    return result
+
+
+
+def gold_full_matrix(U,n):
+    """Every element with its relative sign from ONE appeal to U.
+    Square amplitudes at the old yes question for four optional
+    projectors. No preparatory basis state is supplied and the
+    amplitudes themselves are not passed to the recovery.
+    """
+    d=len(U)
+    m=d.bit_length()-1
+    need(2**m==d and 2*n<=m,"binary working address and actual tapes")
+    g=np.ones((1,1))
+    h=g.copy()
+    for t in range(m):
+        g=np.kron(g,np.array([a,p])[:,None])
+        h=np.kron(h,np.array([a,p] if t>=m-2*n else [1.,0.])[:,None])
+    def ends(v):
+        hit=product(v,v.T,h)
+        all_ends=[]
+        for x in (h,hit,h-hit):
+            none=np.repeat(x,d,axis=1)
+            yes=np.diag(x[:,0])
+            all_ends.extend([none,yes,none-yes])
+        return np.hstack(all_ends)
+    right=ends(g)
+    left=ends(g[::-1])
+    counts=product(left.T,U,right)**2
+    columns=recover_signed_history(counts,2,d)
+    scale=(a*p)**(m-2*n)*(2*a*p)**(2*n)
+    reconstructed=columns/(scale*g[::-1]*g.T)
+    # Every diagonal has exactly the same gold amplitude.
+    t=np.trace(columns)/(scale*(a*p)**m)
+    close(t,np.trace(reconstructed),"same physical name selects the full trace")
+    sign=np.sign(product(h.T,U,h)[0,0])
+    close(reconstructed,sign*U,"all-element reconstruction, including every dormant entry",2.e-10)
+    close(product(reconstructed.T,reconstructed),np.eye(d),"no loss by dropping off-diagonal signs",4.e-10)
+    return reconstructed,t
+
+
+def gold_full_test():
+    old=real_return_pair((0.,0.),0,1)[0]
+    extra=uncovered_arm_operator((0.,0.))[1]
+    peer=uncovered_arm_operator((.03,-.03))[1]
+    first,t=gold_full_matrix(extra,1)
+    inv,ti=gold_full_matrix(-extra,1)
+    close(first,inv,"ordinary probabilities cannot distinguish the common sign")
+    close(t,ti,"positive return convention")
+    other,u=gold_full_matrix(peer,1)
+    close(t-u,np.trace(extra-peer),"extra field contribution recovered from the four readings")
+    close(t-u,-4*.03/(p**2*a*p),"full unobserved second call is visible on the whole address")
+    delta=0.
+    for W in [old]+[real_return_pair((0.,0.),j,1)[0] for j in [1,2]]:
+        A,d=gold_full_matrix(W,1)
+        close(d,np.trace(W),"correct signed trace with original orientation")
+        delta=max(delta,float(np.max(abs(A-W))))
+    for W in second_old_name((.003,-.003)):
+        A,d=gold_full_matrix(W,1)
+        delta=max(delta,float(np.max(abs(A-W))))
+    print("one full old question, four binary readings, largest entry error",delta,
+          "recovered extra first trace",t-u,"same sign-normalized answer on its negative",flush=True)
+

@@ -1,0 +1,130 @@
+def repeated_centres(q,coef,report=False):
+    """One real old preparation, two complete calls, no controlled
+    omission. The middle result is repeated without changing its
+    labels. All measurement vectors are old bits or their G images.
+    """
+    from scipy.linalg import qr
+    G=np.array([[a,-p],[p,a]])
+    def basis(n):
+        b=np.ones((1,1))
+        one=np.vstack((np.eye(2),G.T))
+        for _ in range(n):
+            b=np.kron(b,one)
+        return b
+    data=paper_record(*q,1,True,True)
+    target=data[0]
+    d=len(target)//2
+    m=d.bit_length()-1
+    xgrid=basis(m)
+    f=np.kron(G[:,0],G[:,0])
+    h=np.kron(np.eye(16)[0],f)
+    start=product(target,h[:,None])[:,0]
+    Z=np.r_[np.ones(d),-np.ones(d)]
+    phase=Z[:,None]*Z[None,:]
+    candidate=phase*target
+    live=product(candidate,h[:,None])[:,0]
+    close(live,Z*start,"same old preparation and saved status masses")
+    need(d==32 and len(xgrid)==1024,"two recorded bases on each of five other bits")
+    inv=product(target.T,target)
+    close(inv,np.eye(2*d),"complete joint paid space")
+    cross=product(target[:d,:d].T,target[:d,d:])
+    need(np.max(abs(cross))>.005,"the two conditional signs cannot be chosen independently")
+    # Four factored choices remain up to overall sign. Exactly the
+    # two rephasings survive the common golden alphabet sign test.
+    q1l=[]
+    for s00 in (1,-1):
+        for s01 in (1,-1):
+            for s10 in (1,-1):
+                for s11 in (1,-1):
+                    a0=np.array([[s00,s01],[s10,s11]])
+                    v=target*np.kron(a0,np.ones((d,d)))
+                    if s00*s01!=s10*s11:
+                        need(np.max(abs(product(v.T,v)-inv))>.01,"nonfactored signs violate an actual cross equation")
+                        continue
+                    close(product(v.T,v),inv,"factored sign arrays are orthogonal")
+                    close(np.trace(v),s11*np.trace(target),"first complete harmonic with the actual sign")
+                    if s00==s11==1:
+                        pv=pu=np.eye(2*d)
+                        for _ in (1,2,3):
+                            pv,pu=product(pv,v),product(pu,target)
+                            close(np.trace(pv),np.trace(pu),"all representative moments are preserved")
+                    q1l.append(s11)
+    need(len(q1l)==8,"all orthogonal sign choices")
+    def choose(grid,scale):
+        # Select only full-probability rows of ambient rank. No basis
+        # is programmed as a function of the perturbed field.
+        _,_,idx=qr((grid*scale[:,None]).T,pivoting=True,mode="economic")
+        sel=grid[idx[:d]]
+        need(np.min(scale[idx[:d]])>1.e-8 and np.linalg.cond(sel)<1.e4,"accessible actual output coordinates")
+        return sel
+    eps=1.e-18
+    changes=np.stack([paper_record(*(q+1j*eps*e),1,True,True)[0] for e in np.eye(2)])
+    physical=changes*phase[None,:,:]
+    # Reconstruct derivatives directly from the unconditioned joint
+    # and marginal probabilities. All sectors in the clock are kept.
+    found=np.zeros_like(changes.real)
+    smallest=1.
+    for c in (0,1):
+        old=slice(d*c,d*(c+1))
+        alpha=product(xgrid,start[old,None])[:,0]
+        alpha2=product(xgrid,live[old,None])[:,0]
+        close(alpha**2,alpha2**2,"all first effects keep the prior status")
+        need(np.sum(alpha**2)>0.,"old status branch is not empty")
+        for b in (0,1):
+            new=slice(d*b,d*(b+1))
+            W=target[new,old]
+            weights=np.abs(alpha)*np.linalg.norm(product(xgrid,W.T),axis=1)
+            x=choose(xgrid,weights)
+            incoming=product(x,start[old,None])[:,0]
+            proj=product(W,x.T)
+            selected=[]
+            for col in proj.T:
+                selected.append(choose(xgrid,abs(product(xgrid,col[:,None])[:,0])))
+            y=np.stack(selected)
+            beta=np.einsum("ijk,ki->ij",y,proj)
+            minimum=np.min((incoming[:,None]*beta)**2)
+            smallest=min(smallest,minimum)
+            need(minimum>1.e-18,"invert the transfer only where the measured mass is nonzero")
+            # No uncontrolled sign has been attached to the candidate.
+            # The old frame below means we recover its derivative up
+            # to the same diagonal rephasing, sufficient for every trace.
+            for r in range(2):
+                pulse=physical[r]
+                first=product(x,product(pulse,h[:,None])[old])[:,0]
+                joint=first[:,None]*np.einsum("ijk,ki->ij",y,product(pulse[new,old],x.T))
+                mass,joint_mass=first**2,joint**2
+                close(mass.real,incoming**2,"actual middle raw probability")
+                close(joint_mass.real,(incoming[:,None]*beta)**2,"actual joint raw probability")
+                db=(joint_mass.imag/eps-(mass.imag/eps)[:,None]*beta**2)/(2*incoming[:,None]**2*beta)
+                temp=np.linalg.solve(y,db[...,None])[:,:,0]
+                block=np.linalg.solve(x,temp).T
+                found[r,new,old]=block
+    close(found,changes.imag/eps,"all four derivative blocks from the actual two-call probabilities",5.e-9)
+    length=42
+    Z0=thermal_sum(target,coef,length)
+    K=8*length*coef[length]*math.cos(length*ALPHA)/(BETA*Z0)
+    raw=np.array([np.log(thermal_sum(target+1j*eps*t,coef,length)).imag/(eps*BETA) for t in found])
+    close(raw/K,np.full(2,64*p**2*(p**6+2*q.sum())),"measured covectors of the full two-call test",1.e-8)
+    if report:
+        print("Two calls, same h, preserved bit: minimum selected raw mass",smallest,
+              "all four blocks error",np.max(abs(found-changes.imag/eps)),
+              "absolute field gains",raw.tolist(),flush=True)
+        common=[]
+        for trial in (target,paired_receipt(data[2],data[7],False),
+                      paired_receipt(data[2],data[7],True)):
+            cur=product(trial,h[:,None])[:,0]
+            close(cur,start,"identical unaltered first registration")
+            simple=(trial*cur[None,:])**2
+            # Gold read of ONE issued wire only.  Leave all remaining
+            # labels in their old basis.  The last reading is classical.
+            rotate=np.kron(np.eye(16),np.kron(G,np.eye(2)))
+            first=product(rotate.T,cur[:,None])[:,0]
+            extra=(product(trial,rotate)*first[None,:])**2
+            close(np.sum(extra),1.,"no rejected name lost")
+            common.append((simple,extra))
+        for j in (1,2):
+            close(common[j][0],common[0][0],"classical first names alone cannot select these actions")
+            gap=.5*np.sum(abs(common[j][1]-common[0][1]))
+            need(gap>.001,"one usable golden basis separates the wrong registered action")
+            print("Two calls: TV of one issued-wire change",j,float(gap),flush=True)
+    return raw/raw.mean()

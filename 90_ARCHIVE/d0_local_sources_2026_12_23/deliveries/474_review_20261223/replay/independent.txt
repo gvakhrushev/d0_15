@@ -1,0 +1,14 @@
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+n=64 trace_defect=1/2 T/M^2=1 positions=1 cap=9/8 peak=9007199254773807/18014398509481984 maxerr=1.8216e-12 nonzero=4/148 failed_per_position=[]
+n=64 trace_defect=1/2 T/M^2=8 positions=1 cap=9/64 peak=9007199254773807/18014398509481984 maxerr=1.8216e-12 nonzero=4/148 failed_per_position=[(1, -1), (1, 1), (5, -1), (5, 1)]
+n=256 trace_defect=1/2 T/M^2=1 positions=1 cap=9/8 peak=590295810358706176047/1180591620717411303424 maxerr=4.4413e-16 nonzero=4/148 failed_per_position=[]
+n=256 trace_defect=1/2 T/M^2=16 positions=1 cap=9/128 peak=590295810358706176047/1180591620717411303424 maxerr=4.4413e-16 nonzero=4/148 failed_per_position=[(1, -1), (1, 1), (5, -1), (5, 1)]
+n=1024 trace_defect=1/2 T/M^2=1 positions=1 cap=9/8 peak=38685626227668133598986287/77371252455336267181195264 maxerr=1.0842e-19 nonzero=4/148 failed_per_position=[]
+n=1024 trace_defect=1/2 T/M^2=32 positions=1 cap=9/256 peak=38685626227668133598986287/77371252455336267181195264 maxerr=1.0842e-19 nonzero=4/148 failed_per_position=[(1, -1), (1, 1), (5, -1), (5, 1)]
+n=4096 trace_defect=1/2 T/M^2=1 positions=1 cap=9/8 peak=2535301200456458802993540628527/5070602400912917605986812821504 maxerr=2.647e-23 nonzero=4/148 failed_per_position=[]
+n=4096 trace_defect=1/2 T/M^2=64 positions=1 cap=9/512 peak=2535301200456458802993540628527/5070602400912917605986812821504 maxerr=2.647e-23 nonzero=4/148 failed_per_position=[(1, -1), (1, 1), (5, -1), (5, 1)]
+n=1024 trace_defect=0/2 T/M^2=1 positions=1 cap=9/8 peak=0 maxerr=0 nonzero=0/148 failed_per_position=[]
+n=1024 trace_defect=0/2 T/M^2=32 positions=1 cap=9/256 peak=0 maxerr=0 nonzero=0/148 failed_per_position=[]
+n=4096 trace_defect=0/2 T/M^2=1 positions=1 cap=9/8 peak=0 maxerr=0 nonzero=0/148 failed_per_position=[]
+n=4096 trace_defect=0/2 T/M^2=64 positions=1 cap=9/512 peak=0 maxerr=0 nonzero=0/148 failed_per_position=[]
+Compared to PR integers 1776 signed densities

@@ -1,0 +1,137 @@
+def occupied_role_program(late,bit,compact):
+    """On (z,t,Omega8) itself. First letter is the target of a
+    controlled binary addition. I is controlled left multiplication
+    by B on the old role. No orientation bit outside Omega8.
+    """
+    if compact:
+        middle={(False,0):"rz Iz rt",(False,1):"Iz rz rt",
+                (True,0):"rt rz Iz",(True,1):"rt Iz rz"}
+        return ("ts zt rz ts zs zr "+middle[late,bit]+" zr rs sz").split()
+    a0,b0=late^bit,late
+    a,b=("rs"[int(v)] for v in (a0,b0))
+    c,d=("sr"[int(v)] for v in (a0,b0))
+    return ("tz z"+a+" tr zt Iz Iz z"+c+" Iz ts z"+b+" It Iz ts It tz z"+d).split()
+
+
+def occupied_role_letter(gate):
+    """Sixteen binary names in each of the two orientations.
+    Use Q8.mul 2 from D0.Claims.Q8DedekindMinimality directly,
+    in the order +1,-1,+i,-i,+j,-j,+k,-k. Tested again in Lean.
+    """
+    x=np.arange(32,dtype=np.uint8)
+    mask={"z":8,"t":4,"r":2,"s":1}
+    if gate=="Xz":
+        return x^8
+    t,c=gate
+    active=(x&mask[c])!=0
+    if t!="I":
+        return np.where(active,x^mask[t],x).astype(np.uint8)
+    role=np.array([0,4,6,2],dtype=np.uint8)[x&3]+(x>>4)
+    left=np.array([2,3,1,0,6,7,5,4],dtype=np.uint8)[role]
+    out=(x&12)|((left&1)<<4)|np.array([0,3,1,2],dtype=np.uint8)[left>>1]
+    close(out,(x^3)^(16*((x>>1)&1)),"source B toggles the actual role and its orientation")
+    return np.where(active,out,x).astype(np.uint8)
+
+
+def occupied_role_all():
+    from collections import Counter
+    import itertools
+    old=np.arange(32,dtype=np.uint8)
+    j,t,r,s=[((old//i)&1) for i in (8,4,2,1)]
+    split=r^s
+    target=8*j+4*t+2*(s^j)+(r^j)
+    for compact in (True,False):
+        before={}
+        bill=None
+        sequences=[]
+        if compact:
+            for middle in itertools.permutations(("rt","rz","Iz")):
+                late=middle.index("rt")<middle.index("Iz")
+                bit=middle.index("rz")>middle.index("Iz")
+                sequences.append((late,bit,["ts","zt","rz","ts","zs","zr",*middle,"zr","rs","sz"]))
+        else:
+            sequences=[(l,b,occupied_role_program(l,b,False)) for l,b in itertools.product((False,True),repeat=2)]
+        for late,bit,word in sequences:
+            x=old
+            history=[]
+            subs=old[:16][None,:]
+            for k,g in enumerate(word,1):
+                perm=occupied_role_letter(g)
+                x=perm[x]
+                history.append(x[split==0])
+                subs=np.concatenate((subs,perm[subs]),axis=0)
+                if (compact and k==6) or (not compact and k in (13,14,15)):
+                    close(x&12,x[old^8]&12,"no current status outside the ordered role")
+                    need(np.all((x&19)!=(x[old^8]&19)),"the mark itself carries the old distinction")
+                if compact and k==6:
+                    close((x^x[old^8]),2,"one physical wire carries the entire status change")
+                    close((x>>3)&1,split,"the discrepancy controls the genuine B turn")
+            out=(target+(old&16))^(16*(split&(j^bit^(0*t if late else t))))
+            close(x,out,"all 32 inputs of the two wires and the minimal eight roles")
+            need(len(set(map(int,x)))==32,"cycle on the entire occupied support")
+            if bill is None:
+                bill=Counter(word)
+            key=word.index("rt") if compact else 0
+            before.setdefault(key,np.array(history))
+            need(bill==Counter(word),"the same paid instructions, with their true control addresses")
+            close(np.array(history),before[key],"each prefix on the whole agreement space")
+            raw=np.all((subs&15)==target[:16],axis=1)
+            hits=np.where(raw)[0]
+            if compact:
+                need(hits.tolist()==[4095],"the unsigned answer alone already needs every stage")
+            else:
+                # Require a status decoder of (old t, relative orientation)
+                # at a split, without access to which of r,s appeared.
+                # Its convention for t=0 and t=1 is unrestricted.
+                good=set()
+                for i,b in itertools.product((0,1),repeat=2):
+                    orient=16*(split&(j^b^(i*t)))
+                    good.update(map(int,hits[np.all((subs[hits]&16)==orient[:16],axis=1)]))
+                need(good=={65535},"joint verification needs every stage of the B-only realization")
+        print("Same Omega8 comparison",len(word),"commands and all deletions on 32 names",
+              sorted(bill.items()),flush=True)
+
+
+def occupied_role_literal(main_word,sign,command,seed,identity):
+    """A full arrow check for the original literal D7 word, including
+    every unobserved entry of the eight-state role. No copied spin.
+    """
+    ids=np.arange(64)
+    pack=((ids>>1)&28)|(ids&3)
+    def unpacked(x):
+        return ((x&28)<<1)|(ids&4)|(x&3)
+    def value(x):
+        return np.einsum("...i,i->...",np.asarray(x,dtype=float),a**np.arange(4))
+    previous=np.concatenate((identity,seed),axis=1)
+    stages=[]
+    for op in [("X",2,0),("G",2,0),("X",1,0),("G",1,0)]+main_word:
+        previous=command(previous,op)
+        stages.append(np.kron(np.eye(2),value(command(identity,op))))
+    idx=np.arange(32)
+    start=np.zeros((64,80,4),dtype=object)
+    for i in (0,1):
+        start[32*i+idx,32*i:32*i+32]=previous[:,:32]
+        start[32*i+idx,64+8*i:72+8*i]=previous[:,32:]
+    for compact in (True,False):
+        before={}
+        for late in (False,True):
+            for bit in (0,1):
+                U=start
+                ops=stages.copy()
+                records=[]
+                for gate in occupied_role_program(late,bit,compact):
+                    targets=unpacked(occupied_role_letter(gate)[pack].astype(int))
+                    src=np.argsort(targets)
+                    U=U[src]
+                    ops.append(np.eye(64)[src])
+                    records.append(U[:,64:])
+                key=late if compact else 0
+                before.setdefault(key,np.array(records))
+                need(np.array_equal(before[key],np.array(records)),"all prepared columns, every prefix and both orientations")
+                paid=occupied_count(ops,order_mask=32)
+                expected=(56,18432,66048,75264,2048) if compact else (60,19456,69376,79104,2048)
+                need(paid==expected,"all occupied arrows and the same two cost conventions")
+                first=U[ids,ids].sum(axis=0)
+                goal=([1024,0,-1648,0] if bit else [400,0,-624,0]) if late else [712,0,-1136,0]
+                need(np.array_equal(first,goal),"absolute first trace with no supplementary group register")
+                print("Actual Omega8",sign,late,bit,paid,"t1",first.tolist(),value(first),flush=True)

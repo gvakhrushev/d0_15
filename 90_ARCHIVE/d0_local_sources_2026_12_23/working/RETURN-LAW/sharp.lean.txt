@@ -1,0 +1,42 @@
+section SharpRecord
+/- Calculations modulo four, in any matrix ring. Q is twice a matrix,
+and each of the indicated commutators is twice a matrix. Their products
+therefore vanish. X and Y are translations of the read names. -/
+theorem sharp_conjugation {R : Type*} [Ring R] (X Y Q : R)
+    (hx : X*X=1) (zero : Q*X*Q=0)
+    (rel : Y*((1+Q)*X*(1-Q)*X) = (1+Q)*X*(1-Q)*X*Y) :
+    Y*(Q-X*Q*X) = (Q-X*Q*X)*Y := by
+  have e : (1+Q)*X*(1-Q)*X = 1+(Q-X*Q*X) := by
+    rw [mul_sub, mul_one, add_mul, one_mul, add_mul, zero, add_zero, sub_mul,
+        add_mul, mul_assoc Q X X, hx, mul_one]
+    abel
+  rw [e, mul_add, mul_one, add_mul, one_mul] at rel
+  exact add_left_cancel rel
+
+theorem sharp_transfer {R : Type*} [Ring R] (X Y Q U V : R)
+    (hx : X*X=1) (zero : Q*X*Q=0)
+    (wt : V-U=Q*U) (sx : Q*(X*U-U*X)=0)
+    (sy : (Q-X*Q*X)*(Y*U-U*Y)=0)
+    (rel : Y*((1+Q)*X*(1-Q)*X) = (1+Q)*X*(1-Q)*X*Y) :
+    Y*(V-U-X*(V-U)*X) = (V-U-X*(V-U)*X)*Y := by
+  have step := sharp_conjugation X Y Q hx zero rel
+  rw [mul_sub, sub_eq_zero] at sx sy
+  have move : V-U-X*(V-U)*X = (Q-X*Q*X)*U := by
+    rw [wt, sub_mul, mul_assoc X (Q*U), mul_assoc Q U X, ← sx, ← mul_assoc X Q, ← mul_assoc]
+  rw [move, ← mul_assoc, step, mul_assoc, sy, ← mul_assoc]
+
+/- At the fresh column the two single flips cancel in each rejected
+row. The shared sign of each adjacent pair transfers those two
+relations to the double flip. -/
+theorem sharp_zero_diagonal (d e f g i j k : ℝ)
+    (row1 : e+f=0) (row2 : g+i=0) (last : j+k-f-i=0) (lead : d=j) :
+    d+e+g+k=0 := by
+  linarith
+
+theorem sharp_second_gap (p b c : ℝ) (lo : 1/2 < p) (hi : p < 2/3)
+    (hb : 0 < b) (hc : 0 < c) :
+    (8-16*p)*b+(24*p-16)*c < 0 := by
+  exact add_neg (mul_neg_of_neg_of_pos (by linarith) hb)
+    (mul_neg_of_neg_of_pos (by linarith) hc)
+
+end SharpRecord

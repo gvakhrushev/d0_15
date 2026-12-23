@@ -1,0 +1,173 @@
+def common_gold_mask():
+    """Finite implementation of a common time profile. Real G and
+    two choices of a non-mixing letter. No idle or identity block.
+    """
+    from fractions import Fraction as F
+    from math import isqrt
+    scale=10**23
+    def root(x):
+        t=isqrt(x.numerator*scale**2//x.denominator)
+        return F(t,scale),F(t+1,scale)
+    def arc(x):
+        # Strict lower and upper rational bounds for atan(0<x<1).
+        t=sum((-1)**k*x**(2*k+1)/(2*k+1) for k in range(24))
+        return t,t+x**49/49
+    l,h=root(F(5))
+    b,c=(l-1)/2,(h-1)/2
+    u,v=root(b)[0],root(c)[1]
+    t0,t1=2*arc(b/(1+v))[0],2*arc(c/(1+u))[1]
+    x,y=arc(F(1,5))
+    z0,z1=arc(F(1,239))
+    pi0,pi1=16*x-4*z1,16*y-4*z0
+    den=10**15
+    numerator=212070597927845
+    need(F(numerator,den)<t0/pi1<t1/pi0<F(numerator+1,den),"certified golden angle")
+    residue=sorted(i*numerator%den for i in range(1,2001))
+    maxgap=F(max(y-x for x,y in zip(residue,residue[1:]+[residue[0]+den])),den)
+    need(3*pi1*(maxgap+F(4000,den))<F(1,144),"three-plane rotation net including endpoint gap")
+    N=4012
+    skip=(1,N-3,N-2,N)
+    sw=np.array([int(i not in skip) for i in range(1,N+1)])
+    series=np.cumsum(1-2*(np.r_[0,np.cumsum(sw)[:-1]]%2))
+    need(np.array_equal(np.flatnonzero(series==0)+1,[N-2,N]),"all repeated partial sums at the two edges")
+    need(sum(sw)==4008 and sum(sw)%2==0 and N%2==0,"color and common stage profile")
+    for i in range(1,2001):
+        end=2+N//2+i
+        need(sw[1]==sw[end-1]==1,"both alternative X are real slots")
+        need(N-2*(end-2)==-2*i and 2*(end-2)>N,"direct action has no zero window on the two internal flips")
+        need(series[3]!=0 and series[2*end-N-1]!=0,
+             "neither end of the actual inverse has a removable interval")
+    for i in (1,1000,2000):
+        for s in (0,1):
+            # G angle and reflection parity on the two actual controls.
+            e=hbit=0
+            for j in range(1,N+1):
+                e+=1
+                if sw[j-1] and (s or j in (2,2+N//2+i)):
+                    e=-e
+                    hbit^=1
+            need(not hbit and e==(-2*i if not s else 0),"chronological action from the actual mask")
+    print("Fixed mixing times: direct 8020, inverse 8022, maximum certified 3-plane error",
+          float(3*pi1*(maxgap+F(4000,den))),flush=True)
+
+
+def reserve_spectrum(shift,limit):
+    """Per-stage winding coefficients on K(9,11,13) from G12 itself,
+    with non-unitary scalar multipliers. Includes all 33 spatial modes.
+    """
+    m=np.array([9.,11.,13.])
+    C=1/(35-m)
+    v=np.sqrt(m*C)
+    B=np.outer(v,v)-np.diag(v*v)
+    s=p**np.asarray(shift,dtype=float)
+    need(sum(shift)==0 and min(s)>0,"admissible fixed nonuniform schedule")
+    L=len(s)
+    # One matrix for the three means; three scalar transverse matrices
+    # are the diagonal block of a second three-dimensional evolution.
+    T=np.zeros((2,2*limit+1,L,3,3))
+    T[:,limit,:,:,:]=np.eye(3)
+    spatial=np.stack([B,np.zeros((3,3))])
+    total=T.copy()
+    y=(np.arange(-limit,limit+1)[:,None]+np.arange(L))%L
+    here=s[y]
+    prior=s[(y-1)%L]
+    for n in range(1,limit+1):
+        step=(1-here**2)[None,:,:,None,None]*T
+        step+=prior[None,:,:,None,None]*np.roll(T,1,axis=1)
+        step+=here[None,:,:,None,None]*np.roll(T,-1,axis=1)
+        T=BETA/n*(step*C[None,None,None,:,None]+np.einsum("nij,nysjk->nysik",spatial,T))
+        total+=T
+    coeff=math.exp(-BETA)*(np.einsum("ytii->y",total[0])+
+                                      np.einsum("ytii,i->y",total[1],m-1))/L
+    close(coeff,coeff[::-1],"two orientations of the weighted clock")
+    out=coeff[limit::L]
+    need(min(out[:3])>0,"zero winding and first and second positive harmonics")
+    return out
+
+
+def reserve_direct(shift,mon):
+    """Independent 33-mode check on a small nonnormal temporal matrix.
+    No Fourier reduction, and no use of a unitary Hodge formula.
+    """
+    L=len(shift)
+    b=p**np.asarray(shift,dtype=float)
+    M=len(mon)
+    c=2*L*M
+    T=np.zeros((c,c))
+    G=np.array([[a,-p],[p,a]])
+    for t in range(L):
+        target=(t+1)%L
+        V=mon if t==L-1 else np.eye(M)
+        T[2*M*target:2*M*(target+1),2*M*t:2*M*(t+1)]=b[t]*np.kron(G,V)
+    W=np.eye(c)-T
+    temporal=np.linalg.eigvalsh(product(W.T,W))
+    m=np.array([9.,11.,13.])
+    t=np.repeat(np.arange(3),m.astype(int))
+    C=np.diag(1/(35-m[t]))
+    B=(t[:,None]!=t[None,:])*np.sqrt(np.outer(np.diag(C),np.diag(C)))
+    Ls=np.eye(33)-B-2*C
+    zeta=2.**-20
+    Z=359*c+2*sum(np.exp(-BETA*np.linalg.eigvalsh(Ls+x*C)).sum() for x in temporal)
+    keep=np.arange(c)%int(2*M)<M
+    R=T[~keep][:,keep]
+    F=product(R.T,R)
+    close(F,np.diag(np.repeat(b*b*p*p,M)),"raw cut retention including the stage factors")
+    return Z,np.log(Z)/BETA-np.linalg.slogdet(np.eye(L*M)-zeta*F)[1]
+
+
+def reserve_price(shift,coef,mon):
+    L=len(shift)
+    M=len(mon)
+    zeta=2.**-20
+    Z=2*L*M*(359+2*coef[0])
+    power=np.eye(M)
+    for j,r in enumerate(coef[1:],1):
+        power=mon if j==1 else product(power,mon)
+        Z+=8*L*r*math.cos(j*L*ALPHA)*np.trace(power)
+    g=p**(2*np.asarray(shift,dtype=float))
+    return Z,np.log(Z)/BETA-M*sum(np.log1p(-zeta*p*p*g))
+
+
+def reserve_check():
+    common_gold_mask()
+    G=np.array([[a,-p],[p,a]])
+    U=np.linalg.matrix_power(G,3)
+    old=thermal_coefficients(56)[0]
+    prices=[]
+    for shift in ((0,)*4,(1,-1,0,0),(0,1,-1,0),(0,0,-1,1),(1,0,-1,0)):
+        coef=reserve_spectrum(shift,56)
+        direct=reserve_direct(shift,U)
+        Z,B=reserve_price(shift,coef,U)
+        close(Z/direct[0],1.,"non-unitary G12 and all 425 modes at once")
+        close(B,direct[1],"complete weighted heat and feedback determinant")
+        if shift==(0,)*4:
+            close(coef,old[::4],"old normalization recovered")
+            close(coef[1]/old[4],1.,"absolute first harmonic at the old clock")
+        prices.append(B)
+    close(prices[1:4],prices[1],"cyclic and reversed common profiles cost the same")
+    need(abs(prices[0]-prices[1])>1.e-6,"the initial reserve distribution matters for absolute price")
+    need(abs(prices[-1]-prices[1])>1.e-11,"even the histogram alone need not fix the price")
+    print("G12 direct and cycle expansion: absolute prices",prices,flush=True)
+    shifts=np.array([0,1,-1,0,0,0,0]*6,dtype=int)
+    return shifts,reserve_spectrum(shifts,96)
+
+
+def reserve_derivative(q,profile,report=False):
+    """Lift the real field probes through the same non-uniform profile."""
+    q=np.asarray(q)
+    shift,coef=profile
+    L=len(shift)
+    Z,_=reserve_price(shift,coef,paper_record(*q,1,True)[0])
+    eps=1.e-18
+    K=8*L*coef[1]*math.cos(L*ALPHA)/(BETA*Z)
+    raw=[]
+    for e in np.eye(2):
+        U=paper_record(*(q+1j*eps*e),1,True)[0]
+        _,price=reserve_price(shift,coef,U)
+        raw.append(price.imag/eps)
+    raw=np.asarray(raw)
+    close(raw/K,np.full(2,64*p**2*(p**6+2*q.sum())),"both non-uniform gains are nonzero and equal")
+    if report:
+        print("G12 fixed nonuniform profile, first two winding coefficients",coef[1:3].tolist(),
+              "raw gains",raw.tolist(),flush=True)
+    return raw/raw.mean()

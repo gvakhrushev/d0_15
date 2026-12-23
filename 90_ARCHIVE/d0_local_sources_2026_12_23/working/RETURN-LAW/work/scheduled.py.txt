@@ -1,0 +1,50 @@
+
+    # Same initial preparation and all requested intermediate states.
+    # At each slot find every single primitive which maps the current
+    # prepared columns to the next ones. Track colour on *all* inputs.
+    prefixes = [x0]
+    opts = []
+    reference = (X(2)+g(2)+X(1)+g(1)+cx(8,4)+cx(4,2)
+                 +cx(1,4)+cx(8,1)+cx(1,4)+cx(4,2))
+    for letter in reference:
+        orig = prefixes[-1]
+        dest = command(orig, letter)
+        need(not np.array_equal(orig, dest), "each prescribed change has a test")
+        choices = [gate for gate in available if np.array_equal(command(orig, gate), dest)]
+        prefixes.append(dest)
+        opts.append(choices)
+    need([len(c) for c in opts] == [1,1,2,1,1,1,2,1,1,1], "only two ambiguous steps")
+    valid = []
+    for w0 in tuples(*opts):
+        color = initial.copy()
+        for gate, i, j in w0:
+            if gate == "G":
+                need((color[ids ^ i]+color == 1).all(), "colour on the target")
+                color = 1-color
+            else:
+                color = color[ids ^ i if gate == "X" else np.where(ids & j, ids ^ i, ids)]
+        if np.array_equal(color, initial):
+            valid.append(w0)
+    need(len(valid) == 2 and all(x[2] == ("X", 1, 0) for x in valid)
+         and {x[6] for x in valid} == {("C", 4, 1), ("X", 4, 0)},
+         "exactly two feasible shortest recorders of the scheduled history")
+    # old q=p comparison in each of the two actual orders. A single
+    # older pair costs six real swaps' constituent CX gates.
+    chart = {0: (1, 0), 1: powp(pp, 3)}
+    for j in range(2, 30):
+        chart[j] = add(mul(mul((2, 0), chart[1]), chart[j-1]), mul((-1, 0), chart[j-2]))
+    need(not gt(chart[25], 0) and gt(chart[28], 0), "exact signs of cos(50theta) and cos(56theta)")
+    need(gt(chart[3], Rat(-3,4)) and not gt(chart[3], Rat(-1,2)), "three sizes cover both signs")
+    for direction in (1, -1):
+        obs = small[direction, True][3]-small[direction, False][3]
+        truth = int(obs[0]), int(obs[2])
+        need(obs[1] == obs[3] == 0 and gt(truth, Rat(4, 20)),
+             "fixed prehistory, minimizer decided at length 50 or 56")
+    # General lower bound (use a<4/5, p>618/1000 and p<619/1000).
+    need(2*Rat(618,1000)-2*Rat(619,1000)**2-2*Rat(4,5)*Rat(619,1000)**3 > Rat(1,20),
+         "uniform gap for d>=4")
+    need(160*12**10*Rat(1, 22*10)**10 < Rat(1, 100),
+         "all higher harmonics, L>=10 and n<=L")
+    print("scheduled shortest words", len(valid), "minimum of the full price",
+          "at 50 uniform and at 56 mixed, both signs on every three old depths", flush=True)
+

@@ -1,0 +1,191 @@
+
+section OldClock
+
+variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
+variable (T H : Matrix m m ℝ)
+
+omit [Fintype n] [DecidableEq n] in
+/-- Agreement at every return time if the two clocks act identically
+on the reached part. No assumption on their orthogonal complements. -/
+theorem all_old_returns (S P : Matrix m m ℝ) (J : Matrix m n ℝ)
+    (root : P*J=J) (reduce : P*T=T*P) (equal : S*P=T*P) (k : ℕ) :
+    T^k*J=S^k*J := by
+  have e : T^k*P = S^k*P := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ, Matrix.mul_assoc, ← reduce, ← Matrix.mul_assoc,
+          ih, Matrix.mul_assoc, reduce, ← equal, ← Matrix.mul_assoc, ← pow_succ]
+  rw [← root, ← Matrix.mul_assoc, e, Matrix.mul_assoc]
+
+omit [Fintype n] [DecidableEq n] in
+/-- Exact unmarked recovery of the same old work after two turns makes
+the single-turn compression self-adjoint. -/
+theorem two_turn_obstruction (J : Matrix m n ℝ)
+    (unit : Tᴴ*T=1) (back : T*(T*J)=J) :
+    (Jᴴ*T*J)ᴴ=Jᴴ*T*J := by
+  have a : Tᴴ*J=T*J := by
+    calc
+      _ = Tᴴ*(T*(T*J)) := by rw [back]
+      _ = _ := by rw [← Matrix.mul_assoc,unit,Matrix.one_mul]
+  rw [conjTranspose_mul,conjTranspose_mul,conjTranspose_conjTranspose,
+      ← Matrix.mul_assoc, Matrix.mul_assoc, a, ← Matrix.mul_assoc]
+
+/-- Two different positive overlaps with an initial blank forbid
+mixing its two status eigenspaces under exact two-turn recovery. -/
+theorem overlap_commutation (A N : Matrix m m ℝ) (sym : Aᴴ=A)
+    (right : N*Nᴴ=1)
+    (cap : (A*N)ᴴ=A*N) : N*(A*A)=(A*A)*N := by
+  have e : (A*N)ᴴ*(A*N) = (A*N)*(A*N)ᴴ := by rw [cap]
+  rw [conjTranspose_mul,sym,Matrix.mul_assoc A N (Nᴴ*A), ← Matrix.mul_assoc N Nᴴ A,
+      right, Matrix.one_mul] at e
+  have w := congrArg (fun M => N*M) e
+  dsimp at w
+  rw [← Matrix.mul_assoc, ← Matrix.mul_assoc N Nᴴ A, right, Matrix.one_mul,
+      ← Matrix.mul_assoc] at w
+  exact w.symm
+
+/-- Linear term of (T + t H)^k, with no smoothness axiom. -/
+def oldPowerTerm : ℕ → Matrix m m ℝ
+  | 0 => 0
+  | j+1 => H*T^j+T*oldPowerTerm j
+
+theorem oldPower_move (k : ℕ) :
+    oldPowerTerm T H k*T-T*oldPowerTerm T H k=H*T^k-T^k*H := by
+  induction k with
+  | zero => simp [oldPowerTerm]
+  | succ j ih =>
+    rw [oldPowerTerm,Matrix.add_mul,Matrix.mul_add,Matrix.mul_assoc H,
+        ← pow_succ,Matrix.mul_assoc T, ← sub_add_sub_comm]
+    rw [← Matrix.mul_sub, ih, Matrix.mul_sub, ← Matrix.mul_assoc T H,
+        ← Matrix.mul_assoc T (T^j), ← pow_succ']
+    abel
+
+theorem oldPower_trace (k : ℕ) (B : Matrix m m ℝ) (comm : B*T=T*B) :
+    trace (B*oldPowerTerm T H (k+1)) =
+    ((k:ℝ)+1)*trace (B*T^k*H) := by
+  induction k generalizing B with
+  | zero => simp [oldPowerTerm]
+  | succ j ih =>
+    have c : (B*T)*T=T*(B*T) := by rw [← Matrix.mul_assoc T B T,comm]
+    have b : (T^(j+1))*B=B*(T^(j+1)) :=
+      ((show Commute B T from comm).pow_right (j+1)).symm.eq
+    rw [oldPowerTerm,Matrix.mul_add,trace_add,← Matrix.mul_assoc B T,
+        ih (B*T) c, Matrix.mul_assoc B T (T^j), ← pow_succ',
+        ← Matrix.mul_assoc B H, trace_mul_comm (B*H), ← Matrix.mul_assoc,b]
+    push_cast
+    ring
+
+omit [DecidableEq n] in
+/-- If the old record returns exactly at a fixed period along the
+physical variations, every central trace differential on its entire
+reachable space vanishes. The reachability equation merely expands the
+columns of P using old inputs propagated by powers of T. -/
+theorem periodic_old_trace (P : Matrix m m ℝ) (J : Matrix m n ℝ) (k d : ℕ)
+    (C : ℕ → Matrix n m ℝ)
+    (reach : P = ∑ i ∈ Finset.range d, T^i*J*C i)
+    (start : P*J=J) (reduce : P*T=T*P) (proj : P*P=P)
+    (period : T^(k+1)*J=J) (back : oldPowerTerm T H (k+1)*J=0) (s : ℕ) :
+    trace (P*T^s*H)=0 := by
+  have comm : Commute P T := reduce
+  have fixes : T^(k+1)*P=P := by
+    rw [reach, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, (Commute.pow_pow_self T (k+1) i).eq,
+        Matrix.mul_assoc (T^i), period]
+  have fixes' : P*T^(k+1)=P := (comm.pow_right _).eq.trans fixes
+  let D := oldPowerTerm T H (k+1)
+  have e : (P*D*P)*T=T*(P*D*P) := by
+    have a := congrArg (fun M => P*M*P) (oldPower_move T H (k+1))
+    dsimp at a
+    rw [Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_sub,Matrix.sub_mul, Matrix.mul_assoc P (H*_),
+        Matrix.mul_assoc H, fixes, ← Matrix.mul_assoc P (T^(k+1)), fixes',
+        Matrix.mul_assoc P H P, sub_self, sub_eq_zero] at a
+    change P*(D*T)*P=P*(T*D)*P at a
+    rw [← Matrix.mul_assoc P T D,reduce, Matrix.mul_assoc T P D,Matrix.mul_assoc T (P*D)] at a
+    rw [Matrix.mul_assoc (P*D),reduce,← Matrix.mul_assoc (P*D),Matrix.mul_assoc P D T,a]
+  have z : P*D*P=0 := by
+    have atRoot : P*D*P*J=0 := by
+      rw [Matrix.mul_assoc,start,Matrix.mul_assoc,show D*J=0 from back,Matrix.mul_zero]
+    have r : P*D*P*P=P*D*P := by rw [Matrix.mul_assoc,proj]
+    calc
+      _ = P*D*P*P := r.symm
+      _ = (P*D*P)*(∑ i ∈ Finset.range d, T^i*J*C i) := by rw [← reach]
+      _ = 0 := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_eq_zero
+        intro i _
+        rw [← Matrix.mul_assoc, ← Matrix.mul_assoc,
+            (show Commute (P*D*P) T from e).pow_right i |>.eq,
+            Matrix.mul_assoc (T^i),atRoot,Matrix.mul_zero, Matrix.zero_mul]
+  let B := T^(s+1)*P
+  have bc : B*T=T*B := by
+    dsimp [B]
+    rw [Matrix.mul_assoc,reduce, ← Matrix.mul_assoc, ← Matrix.mul_assoc T,
+        ← pow_succ,← pow_succ']
+  have w := oldPower_trace T H k B bc
+  have zero : trace (B*D)=0 := by
+    have r : P*B=B := by
+      dsimp [B]
+      rw [← Matrix.mul_assoc,(comm.pow_right _).eq, Matrix.mul_assoc,proj]
+    calc
+      _ = trace (P*(B*D)) := by rw [← Matrix.mul_assoc,r]
+      _ = trace (T^(s+1)*(P*D*P)) := by
+        rw [trace_mul_comm P]
+        simp only [B,Matrix.mul_assoc]
+      _ = _ := by rw [z,Matrix.mul_zero,trace_zero]
+  have right : B*T^k=P*T^s := by
+    dsimp [B]
+    rw [Matrix.mul_assoc,(comm.pow_right _).eq,← Matrix.mul_assoc,← pow_add,
+        show s+1+k=s+(k+1) by omega, pow_add,Matrix.mul_assoc,fixes,(comm.pow_right _).eq]
+  change trace (B*D)=_ at w
+  rw [zero,right] at w
+  exact (mul_eq_zero.mp w.symm).resolve_left (by positivity)
+
+/-- Whole infinitesimal cost, on any harmonic, is exactly the
+contribution of the complementary variation once the visible term
+has vanished. No division by an apparatus gain. -/
+theorem price_on_hidden_part (P : Matrix m m ℝ)
+    (reduce : P*T=T*P) (proj : P*P=P) (s : ℕ)
+    (vanish : trace (P*T^s*H)=0) :
+    trace (T^s*H) = trace (T^s*((1-P)*H*(1-P))) := by
+  have c : (1-P)*T^s=T^s*(1-P) := by
+    rw [Matrix.sub_mul,Matrix.mul_sub,Matrix.one_mul,Matrix.mul_one,
+        (show Commute P T from reduce).pow_right s |>.eq]
+  have q : (1-P)*(1-P)=1-P := by
+    rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub,Matrix.mul_one,proj,sub_self,sub_zero]
+  rw [← Matrix.mul_assoc,trace_mul_comm _ (1-P), ← Matrix.mul_assoc, c,
+      ← Matrix.mul_assoc,Matrix.mul_assoc (T^s) (1-P), q, ← c,
+      Matrix.sub_mul,Matrix.one_mul, Matrix.sub_mul,trace_sub,vanish,sub_zero]
+
+omit [Fintype n] [DecidableEq n] in
+/-- Compress a tangent to the orthogonal complement of the reached
+record. It is still tangent and changes no actual future old input.
+Access to it in a physical program is a separate requirement. -/
+theorem hidden_old_variation (Q : Matrix m m ℝ) (J : Matrix m n ℝ)
+    (tang : Hᴴ*T+Tᴴ*H=0) (sym : Qᴴ=Q) (comm : Q*T=T*Q) (empty : Q*J=0) :
+    let R := Q*H*Q
+    Rᴴ*T+Tᴴ*R=0 ∧ ∀ i : ℕ, oldPowerTerm T R i * J=0 := by
+  have cq : Tᴴ*Q=Q*Tᴴ := by
+    simpa only [conjTranspose_mul,sym] using congrArg Matrix.conjTranspose comm
+  dsimp
+  constructor
+  · calc
+      _ = Q*(Hᴴ*T+Tᴴ*H)*Q := by
+        rw [conjTranspose_mul,conjTranspose_mul,sym, Matrix.mul_add,Matrix.add_mul]
+        simp only [Matrix.mul_assoc]
+        rw [comm, ← Matrix.mul_assoc Tᴴ Q, cq]
+        simp only [Matrix.mul_assoc]
+      _ = 0 := by rw [tang,Matrix.mul_zero,Matrix.zero_mul]
+  · intro i
+    induction i with
+    | zero => simp [oldPowerTerm]
+    | succ i ih =>
+      rw [oldPowerTerm,Matrix.add_mul,Matrix.mul_assoc T _ J,ih,Matrix.mul_zero,add_zero,
+          Matrix.mul_assoc (Q*H), (show Commute Q T from comm).pow_right i |>.eq,
+          Matrix.mul_assoc, Matrix.mul_assoc,Matrix.mul_assoc,empty,Matrix.mul_zero,
+          Matrix.mul_zero, Matrix.mul_zero]
+
+end OldClock
+

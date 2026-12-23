@@ -1,0 +1,287 @@
+def occupied_order_program(late,bit,form="Q"):
+    """z,t,r,s have masks 8,4,2,1. Keep every stage. For Q
+    the controls are read as soon as both live masks exist.
+    Form I uses powers of the first generator only. Form D
+    keeps both time orders on the old controlled-addition slot.
+    """
+    z,t,r,s=8,4,2,1
+    pair=(z,t,r,s)
+    gates=[("C",pair[j],pair[i]) for i,j in occupied_checked_links(False)]
+    ir=("I",0,r)
+    iz=("I",0,z)
+    if form=="D":
+        add=("C",r,z)
+        block=[ir,add if bit else iz,ir,ir,iz if bit else add,ir,add]
+        n=7+int(late)
+        return gates[:n]+block+gates[n:]
+    J=("J",0,0)
+    first,last=(ir,iz) if bit else (iz,ir)
+    block=[first,J,last,J,J,J] if form=="Q" else [first]+3*[last]
+    slots={7:[iz],9 if late else 3:block}
+    return [gate for i,C in enumerate(gates,1) for gate in [C]+slots.get(i,[])]
+
+
+def occupied_order_truth():
+    """Check the regular permutation on all 128 inputs, the prefixes
+    and the obstruction after arbitrary multiple deletions. The 11
+    binary controls were separately checked in occupied_checked_truth.
+    """
+    from collections import Counter
+    inp=np.arange(128)
+    w=inp//8
+    def b(x,i):
+        return (x//i)%2
+    z,t,r,s=8,4,2,1
+    status,head,u,v=[b(w,k) for k in (z,t,r,s)]
+    delta=u^v
+    finish=8*status+4*head+2*(v^status)+(u^status)
+    def left_i(g):
+        return (g^1)^(4*(g&1))
+    def left_j(g):
+        return (g^2)^(4*((g^(g>>1))&1))
+    for form in ("Q","I","D"):
+        profiles={}
+        bills=[]
+        if form!="D":
+            count=7 if form=="Q" else 5
+            keep=np.arange(1<<count)[:,None]
+        for late in (False,True):
+            for bit in (0,1):
+                program=occupied_order_program(late,bit,form)
+                bills.append(Counter(program))
+                history=[]
+                x=w.copy()
+                g=inp%8
+                if form!="D":
+                    partial=np.broadcast_to(g,(1<<count,len(inp))).copy()
+                index=0
+                for kind,target,control in program:
+                    if kind=="C":
+                        x=x^(target*b(x,control))
+                    else:
+                        def step(y):
+                            if kind=="J":
+                                return left_j(y)
+                            return np.where(b(x,control),left_i(y),y)
+                        g=step(g)
+                        if form!="D":
+                            partial=np.where((keep>>index)&1,step(partial),partial)
+                        index+=1
+                    history.append(x*8+g)
+                toggle=delta&(status^bit^(0 if late else head))
+                close(x,finish,"both ordered answers, ordinary work and status")
+                close(g,(inp%8)^(4*toggle),"every old order name, both orientations")
+                need(len(np.unique(history[-1]))==128,"reversible on every old name")
+                profiles[late,bit]=np.array(history)
+                if form!="D":
+                    # Test only preservation on matches, centrality, and
+                    # the ability to distinguish j on a disagreement at
+                    # fixed head. Do not stipulate which orientation is j.
+                    change=partial^(inp%8)
+                    ok=np.all(change[:,delta==0]==0,axis=1)
+                    ok&=np.all((change==0)|(change==4),axis=1)
+                    j0=np.where((delta==1)&(status==0))[0]
+                    ok&=np.all(change[:,j0]!=change[:,j0^64],axis=1)
+                    need(np.where(ok)[0].tolist()==[(1<<count)-1],
+                         "no proper subword implements even an unlabelled comparison of both statuses")
+        need(len(program)==(16 if form=="I" else 18),"real comparison length")
+        if form!="I":
+            need(all(c==bills[0] for c in bills),"same multiset of actual commands")
+        for late in (False,True):
+            A,B=profiles[late,0],profiles[late,1]
+            close(A[:,delta==0],B[:,delta==0],"no prefix change on the fresh code")
+            close(A[-1]^B[-1],4*delta,"central action on exactly the actual disagreement")
+        for bit in (0,1):
+            close(profiles[False,bit][-1]^profiles[True,bit][-1],4*(head&delta),
+                  "same order comparison across the return of the working bit")
+        print("Old-name comparison",form,"on all 128 joint names",sorted(bills[0].items()),flush=True)
+    ids=np.arange(16)
+    X=np.where(ids//8,left_i(ids),ids)
+    Y=left_j(ids)
+    def act(word):
+        a0=ids.copy()
+        for c in word:
+            a0=(X if c=="X" else Y)[a0]
+        return a0
+    close(act("XXXXYYYY"),ids,"first order loop")
+    close(act("XYXXXYYY"),ids^(4*(ids//8)),"second order loop")
+
+
+
+def occupied_order_literal(main_word,sign,command,seed,identity,form="Q"):
+    """Exact chronological products on the two old, fully compiled D7 inputs.
+    The binary prefix is expanded once before the final permutation of
+    8 copies. Each I step pays all eight arrows on every binary name.
+    """
+    f=[("X",2,0),("G",2,0),("X",1,0),("G",1,0)]+main_word
+    y=np.concatenate([identity,seed],axis=1)
+    def value(a0):
+        return np.einsum("...i,i->...",np.asarray(a0,dtype=float),a**np.arange(4))
+    costs=[]
+    for op in f:
+        y=command(y,op)
+        costs.append(value(command(identity,op)))
+    out={}
+    ids=np.arange(len(identity))
+    for late in (False,True):
+        for b in (0,1):
+            U=y.copy()
+            perm=np.zeros(len(identity),dtype=np.int64)
+            stages=costs.copy()
+            for gate,i,k in occupied_order_program(late,b,form):
+                data=gate,2*i if i>2 else i,2*k if k>2 else k
+                if gate in ("I","J"):
+                    if gate=="I":
+                        val=(perm^1)^(4*(perm&1))
+                        perm=np.where((ids&data[2])!=0,val,perm)
+                    else:
+                        perm=(perm^2)^(4*((perm^(perm>>1))&1))
+                    stages.append(np.eye(len(identity)))
+                else:
+                    perm=command(perm,data)
+                    U=command(U,data)
+                    stages.append(value(command(identity,data)))
+            delta=(ids%2)^((ids//2)%2)
+            enabled=delta&((ids//16)^b^(0 if late else (ids//8)%2))
+            close(perm,4*enabled,"all eight columns are charged, the central shift has zero trace")
+            cost=occupied_count(stages)
+            cost=(cost[0],*(8*x for x in cost[1:]))
+            diag=U[ids,ids]
+            matrix=8*diag[perm==0].sum(axis=0)
+            out[late,b]=cost,matrix,U
+            print("Full eight-name literal",sign,late,b,cost,"first trace",matrix.tolist(),value(matrix),flush=True)
+    need(len(costs)==44,"four fresh operations and the original 40 physical field stages")
+    need(all(w[0]==out[True,0][0] and np.array_equal(w[2],out[True,0][2]) for w in out.values()),
+         "the complete binary action and both gross accounts agree")
+    target=(62,79872,284160,324096,8192) if form=="Q" else (60,77824,277504,316416,8192)
+    need(out[True,0][0]==target,"both physical ledgers")
+    first=np.array([out[k][1] for k in out])
+    need(np.array_equal(first,[[2848,0,-4544,0],[2848,0,-4544,0],
+                               [1600,0,-2496,0],[4096,0,-6592,0]]),"all four exact order traces")
+
+
+def occupied_order_field(q,extra=0,shared=False):
+    """One calculation with a real reserve and two full calls.
+    The two controlled questions act on their own work factors.
+    The shared case tests the uncontracted overlap formula.
+    """
+    from scipy.linalg import block_diag
+    g=np.array([[a,-p],[p,a]])
+    X=np.eye(2)[::-1]
+    q=np.asarray(q)
+    x0,x1=q/(2*p**5)
+    def rot(t,k):
+        v=np.sqrt(1-t*t)
+        M=block_diag(np.array([[t,-v],[v,t]]),np.eye(extra))
+        if extra:
+            rng=np.random.default_rng(1231+k)
+            A=[block_diag(1.,np.linalg.qr(rng.normal(size=(extra+1,extra+1)))[0]) for _ in range(2)]
+            M=product(A[0],M,A[1])
+        return M
+    I=np.eye(2+extra)
+    U,V=rot(x0,0),rot(x1,1)
+    if not shared:
+        U,V=np.kron(U,I),np.kron(I,V)
+    prod0=U[:,0]@V[0,:]
+    prod1=V[:,0]@U[0,:]
+    joint=p*prod0+p**2*prod1
+    if not shared:
+        close([prod0,prod1],x0*x1,"different working factors, with no postselection")
+    eye=np.eye(len(U))
+    R0,R1=[product(np.kron(g,eye),block_diag(A,eye)) for A in (U,V)]
+    R=product(np.kron(X@g,np.eye(len(R0))),block_diag(R0,R1),np.kron(g,np.eye(len(R0))))
+    idr=np.eye(len(R))
+    B=np.kron(g,idr)
+    W=product(B.T,block_diag(idr,R),B)
+    u=product(W.T,block_diag(-idr,idr),W)[:,0]
+    d=len(u)
+    old=np.eye(d)[0]
+    D=product(np.eye(d)-2*np.outer(old,old),np.eye(d)-2*np.outer(u,u))
+    port=np.kron(g,np.eye(d))
+    N=product(port.T,block_diag(np.eye(d),D),port)
+    gamma=-p**6-2*sum(q)
+    m=p**12+4*p**6*sum(q)+8*p**6*(1+p*joint-p**2*(p*x0+p**2*x1))
+    close([u[0],u[:d//2]@u[:d//2]],[gamma,m],"retained head on the full occupied work")
+    return N,gamma,m
+
+
+def occupied_order_signs(n,d,late,bit):
+    names=4**n
+    ar=np.arange(2*d*names)
+    label=ar//names
+    work=label%d
+    split=(ar%2)^((ar//2)%2)
+    flags=split&((label//d)^bit^(0 if late else (work//(d//2))))
+    return flags
+
+
+def occupied_order_trace(q,late,bit,n=1,extra=0,shared=False,check=False):
+    N,gamma,m=occupied_order_field(q,extra,shared)
+    d=len(N)//2
+    A=occupied_checked_matrix(N,False,n,relative=False)
+    mask=occupied_order_signs(n,d,late,bit)
+    neg=(1-2*mask[:,None])*A
+    t=(np.trace(neg)+np.trace(A))/2
+    fixed=2*p**2*np.trace(N[:d,:d])+2*p*np.trace(N[d:,d:])+p**3*d
+    s=1-2*bit
+    target=fixed+(s*d if late else 0)+8*s*p**3*(gamma**2-(1 if late else m))
+    close(t,target,"mean trace over all eight names before the logarithm")
+    if check:
+        need(not np.iscomplexobj(A),"verify a real action and the complete variation groups")
+        # The complete diagonal compression at each old label is
+        # 1/2*(A^l+B^l)*I_8 + 1/2*(A^l-B^l)*C_*. Off-diagonal
+        # elements between the central sectors vanish identically.
+        ids=np.arange(len(A))
+        w=(ids//4**n)%d
+        sector=np.where(w==0,2,w//(d//2))
+        code=3*(ids%(4**n)+(4**n)*(ids//(d*4**n)))+sector
+        allowed=np.isin(ids%4,[1,2])[:,None]&(code[:,None]==code[None,:])
+        free=(w[:,None]!=0)&(w[None,:]!=0)&(code[:,None]//3==code[None,:]//3)&(
+            code[:,None]!=code[None,:])&np.isin(ids%4,[1,2])[:,None]
+        for M in (A,neg):
+            Y=M.copy()
+            for power in range(1,5):
+                close((Y-Y.T)[allowed],0.,"all retained-sector and regular-memory gradients")
+                if power==1 and M is neg:
+                    norm=np.linalg.norm((Y-Y.T)[free])
+                    need((norm<1.e-11)==late,"one old reading decides the extended work equation")
+                if power<4:
+                    Y=product(Y,M)
+    return t
+
+
+def occupied_order_slopes(q,extra=0,check=False):
+    rows=[]
+    gamma=-p**6-2*sum(q)
+    dq=8*sum(q)-2/p**3*np.asarray(q)[::-1]+4*p**4*np.array([1.,p])
+    for late,bit in [(True,0),(True,1),(False,1),(False,0)]:
+        g=np.array([occupied_order_trace(q+1j*1.e-18*e,late,bit,extra=extra).imag/1.e-18
+                    for e in np.eye(2)])
+        target=-32*(p**2+p**4)*gamma+(1-2*bit)*8*p**3*(-4*gamma if late else dq)
+        close(g,target,"order and real work differentiated before common scaling")
+        need(np.min(abs(g))>.06 and abs(g.mean())>.04,"nonzero order coupling on every field probe")
+        rows.append(g/g.mean())
+        if check:
+            t=occupied_order_trace(q,late,bit,extra=extra,check=True)
+            print("Full-order action",late,bit,"d",8*(2+extra)**2,"tr / 8",t,
+                  "g / 8",g.tolist(),"lambda",rows[-1].tolist(),flush=True)
+    close(rows[:2],1.,"either placement after step eight gives equal calibrated weights")
+    return np.array([rows[0],rows[2],rows[3]])
+
+
+def occupied_order_test():
+    occupied_order_truth()
+    occupied_order_quotient()
+    q=np.zeros(2)
+    small=occupied_order_slopes(q,check=True)
+    close(small,occupied_sector_slopes(q),"literal carry realizes the two different limiting field signatures")
+    for n in (1,2,3,7,20):
+        occupied_order_readback(n,q)
+    occupied_order_readback(2,np.array([.00011,-.00017]),shared=True)
+    for point in (q,np.array([.00019,-.00027])):
+        for late in (True,False):
+            for bit in (0,1):
+                occupied_order_trace(point,late,bit,n=2,shared=True,check=True)
+                occupied_order_trace(point,late,bit,n=1,extra=2,shared=True,check=True)
+                occupied_order_trace(point,late,bit,n=1,extra=2)
+

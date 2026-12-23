@@ -1,0 +1,598 @@
+def occupied_coefficients(q,sigma,cos_omega):
+    """First trace from the old four returned names, not from the two gains."""
+    q=np.asarray(q)
+    R=np.array([2.,-math.sqrt(5.)])
+    al=a*p
+    S,C=math.sin(6*ALPHA),math.cos(6*ALPHA)
+    v=np.array([-p**6-2*sum(q),-al*sum(q),al*(2*p**3-sum(q)),R@q])
+    row=S*v[2]+C*v[3]
+    M=v[1]**2+row**2
+    dM=-2*al*v[1]+2*row*(-al*S+C*R)
+    b=4*p**2-p**3+sigma*p**3
+    delta=1-cos_omega
+    value=-4*b*(1-v[0]**2)-2*sigma*delta*(1-p*M)
+    grad=-16*b*v[0]+2*sigma*delta*p*dM
+    return v,M,value,grad
+
+
+def occupied_receipt(N,sigma,angle):
+    """Independent formula on *all* directions. Status and P remain unchanged."""
+    from scipy.linalg import block_diag
+    d=len(N)//2
+    g=np.array([[a,-p],[p,a]])
+    B,X,anti,sym=paired_links(d)
+    ordinary=product(block_diag(np.kron(np.eye(d),X),np.eye(4*d)),np.kron(N,B))
+    u=np.eye(d)
+    u[np.ix_([d//2,3*d//4],[d//2,3*d//4])]=np.linalg.matrix_power(g,6)
+    # On the xi=0 component the work rotation only touches l=1. Q may
+    # also act on all the other xi components, where it cancels out.
+    r=np.eye(d)
+    c,s=math.cos(angle),math.sin(angle)
+    r[np.ix_([d//4,3*d//4],[d//4,3*d//4])]=[[c,s],[-s,c]]
+    phase=block_diag(-np.eye(d),product(u.T,r,u))
+    return product(ordinary,sym,sym.T)+sigma*product(anti,phase,N,anti.T)
+
+
+def occupied_family(q,sigma,angle,n=1):
+    old,_,N,_,_,_,shift,_,u=paper_record(*q,n,True,True)
+    m=shift(occupied_receipt(N,sigma,angle))
+    v,M,t,g=occupied_coefficients(q,sigma,math.cos(angle))
+    close(u[::2],v,"four returned amplitudes of the original field word")
+    close(np.trace(m),4*8*p+t,"trace including every pair of the occupied tape")
+    return m,g,N,u,old
+
+
+def occupied_gates(d,sigma,repeat):
+    """Only X, CX and G. Prefix/suffix surround one complete call on s."""
+    z,t,l,r,s=4*d,2*d,d,2,1
+    xi=[1<<i for i in range(2,d.bit_length()-1)]
+    def multiplex(target,controls,value,power):
+        # A closed Gray cycle visits every parity once and restores the target.
+        out=[]
+        for i in range(1<<len(controls)):
+            gray=i^(i>>1)
+            j=(i+1)%(1<<len(controls))
+            diff=gray^j^(j>>1)
+            inv=power*(-1)**(bin(gray&value).count("1"))<0
+            if inv:
+                out.append((0,target))
+            out.extend([(-1,target)]*abs(power))
+            if inv:
+                out.append((0,target))
+            out.append((controls[diff.bit_length()-1],target))
+        return out
+    pre=[(0,r),(-1,r),(0,s),(-1,s),(0,s),(s,z),(z,s),(s,z)]
+    pair=[(z,r),(0 if sigma==1 else r,z),(0,r)]
+    def Q(sign):
+        return multiplex(l,[t],1,sign*3)
+    def D(sign):
+        return multiplex(t,[r,s,l]+xi,7,sign*repeat)
+    post=pair+Q(1)+[(t,z)]+D(1)+[(t,z)]+D(-1)+Q(-1)
+    post.extend([(s,z),(z,r),(s,z),(z,s),(s,z)])
+    need(len(pre+post)==38+2*(repeat+2)*(2*d),"actual length of the two multiplexed rotations")
+    return pre,post,4*d*repeat*ALPHA
+
+
+def occupied_letters(N,sigma,repeat,word=None):
+    """No rotation at a chosen angle is passed as a primitive."""
+    d=len(N)//2
+    pre,post,angle=occupied_gates(d,sigma,repeat)
+    z,r,s=4*d,2,1
+    size=8*d
+    I=np.eye(size)
+    ids=np.arange(size)
+    def gate(key):
+        control,i=key
+        if control==-1:
+            return a*I+p*np.where(ids&i,1.,-1.)[:,None]*I[ids^i]
+        return I[ids^np.where(ids&control,i,0)] if control else I[ids^i]
+    if word is None:
+        labels=(ids&~(z|s))//4+(ids&s)*(z//4)
+        middle=[N[labels[:,None],labels[None,:]]*((ids[:,None]&(z|r))==(ids[None,:]&(z|r)))]
+    else:
+        middle=[gate(key) for key in word]
+    ops=[gate(key) for key in pre]+middle+[gate(key) for key in post]
+    U=I.copy()
+    symmetric=paired_links(d)[3]
+    prefix=[]
+    g=np.array([[a,-p],[p,a]])
+    f=np.kron(np.eye(2*d),np.kron(g[:,:1],g[:,:1]))
+    for j,op in enumerate(ops):
+        U=product(op,U)
+        prefix.append(product(U,symmetric))
+        if j==len(ops)-3:
+            close(product(U,f)[(ids&z)==0],0.,"the old status is a constant before being restored from the issued wire")
+    close(U,occupied_receipt(N,sigma,angle),"entire word on filled and free cells",2.e-10)
+    close(product(U.T,U),I,"orthogonality on the full memory",3.e-10)
+    if word is None:
+        return U,np.array(prefix),None
+    return U,np.array(prefix),occupied_count(ops)
+
+
+def occupied_count(ops,order_mask=0):
+    size=len(ops[0])
+    g=np.array([[a,-p],[p,a]])
+    # Validate the gross work and the two port colors for every nonzero arrow.
+    colors=np.array([bin(i&~order_mask).count("1")%2 for i in range(size*2)])
+    initial=colors.copy()
+    hist=np.zeros(16,dtype=int)
+    total=0
+    quads=0
+    for slot,op in enumerate(ops):
+        step=np.kron(g,op)
+        row,col=np.nonzero(step)
+        power=np.rint(2*np.log(abs(step[row,col]))/math.log(p)).astype(int)
+        close(abs(step[row,col]),p**(.5*power),"two-port golden weights")
+        nxt=np.full(2*size,-1)
+        nxt[row]=colors[col]^(power%2)
+        need(np.all(nxt>=0) and np.all((colors[col]^nxt[row])==power%2),"all occupied arrows")
+        twice=power+4+colors[col]+nxt[row]
+        need(not np.any(twice%2),"integer work")
+        hist+=np.bincount(twice//2,minlength=len(hist))
+        # Sections 63-69: the two individual remainders and the
+        # four-crossing comparison before terminal frames are removed.
+        b=(col//size)^(slot%2)
+        env=1+((col^row)//size)
+        work=power-env
+        d=b^colors[col]
+        f=(b+env)%2
+        e=(d+work)%2
+        need(not np.any((f^e)^nxt[row]),"separate frame, same arrow")
+        ne=(env+f-b)//2
+        nw=(work+e-d)//2
+        need(min(ne)>=0 and min(nw)>=0,"no refund on any paid position")
+        ce=1+b+ne
+        cw=1+d+nw
+        C=ce+cw
+        J=2+f+e
+        raw=C-(2+b+d)-J
+        close(C,twice//2+b*d+f*e,"joint and separate calibrations on the same graph")
+        close(2*C-(2+b+d)-J,power,"same unnormalized exponent after gluing")
+        width=len(row)//len(colors)
+        if width==4:
+            perm=np.lexsort((e,f,col))
+            close((2*f+e)[perm].reshape(-1,4),np.array([0,1,2,3]),"every elementary two-bit question")
+            for bills in [C,J,raw]:
+                close(bills[perm].reshape(-1,4)@np.array([1,-1,-1,1]),0,
+                      "separate four-output criterion: no mixed charge in raw amplitude")
+            quads+=len(colors)
+        total+=int(C.sum())
+        colors=nxt
+    close(colors,initial,"two-port seam")
+    counts=(len(ops),int(sum(hist)),int(hist@np.arange(len(hist))),total,quads)
+    return counts
+
+
+def occupied_effects(program,other=None):
+    """Effects with the first status really recorded, not U^2 at the last readout."""
+    size=len(program)
+    H0=np.diag((np.arange(size)<size//2)*1.)
+    H=[H0,np.eye(size)-H0]
+    P=np.diag((np.arange(size)%(size//2)<size//16)*1.)
+    V=program if other is None else other
+    def pull(U,A):
+        return product(U.T,A,U)
+    def flip(D):
+        return pull(program,sum(product(H[j],pull(V,product(H[1-j],D)),H[j]) for j in range(2)))
+    return (pull(program,H0),pull(program,P),flip(np.eye(size)),flip(P))
+
+
+def occupied_laurent(top):
+    """a_j j!/chi^j. A positive recurrence, even when a_j underflows.
+    No new precision package is needed for an exponentially small gain."""
+    m=np.array([9.,11.,13.])
+    c=1/(35-m)
+    chi=BETA/22
+    roots=np.sqrt(c*m)
+    A=np.outer(roots,roots)-np.diag(roots**2)
+    x=np.zeros((top+42,3,4))
+    x[0,:,:3]=np.eye(3)
+    x[0,:,3]=1.
+    totals=np.zeros(top+42)
+    k=np.arange(1,len(totals))[:,None,None]
+    lo,hi=c[None,:,None]*(k/chi),c[None,:,None]*(chi/k)
+    for j in range(top+41):
+        totals+=np.trace(x[:,:,:3],axis1=1,axis2=2)+np.sum(x[:,:,3]*(m-1),axis=1)
+        z=np.zeros_like(x)
+        z[:,:,:3]=np.einsum('ij,njk->nik',A,x[:,:,:3])
+        z[1:]+=lo*x[:-1]
+        z[:-1]+=hi*x[1:]
+        z[0]+=hi[0]*x[1]
+        x=(BETA/(j+1))*z
+    res=math.exp(-BETA)*totals[:top+1]
+    ref=thermal_coefficients()[0]
+    for j in [0,1,7,18,35]:
+        close(res[j],ref[j]*math.factorial(j)/chi**j,"scaled and ordinary heat recurrence",2.e-10)
+    need(min(res)>=13*math.exp(-BETA)-1.e-8,"positive original 13-mode lower bound")
+    return res
+
+
+def occupied_gain_log(U,L,coeff):
+    """Log10 of |K_L| for nu=1. Bound the error *before* rescaling."""
+    chi=BETA/22
+    log_a=math.log(coeff[L])+L*math.log(chi)-math.lgamma(L+1)
+    dim=2*len(U)*L
+    Z=(359+2*coeff[0])*dim
+    relative=math.log(8*L*len(U)/Z)+log_a+math.log(2)
+    need(L>=100 and relative<-100,"proven negligible change in denominator Z")
+    cL=math.cos(L*ALPHA)
+    need(abs(cL)>.0001,"resolved clock phase")
+    return (math.log(8*L*abs(cL)/(BETA*Z))+log_a)/math.log(10.)
+
+
+def occupied_hostile():
+    """One commuting old name is insufficient. The two runs agree even
+    on the whole algebra of old questions and interleaved work operations."""
+    g=np.array([[a,-p],[p,a]])
+    f=np.kron(g[:,:1],g[:,:1])
+    z=np.zeros(2)
+    Y=np.array([.011,-.008])
+    n=1
+    repeat=9
+    gamma=32*repeat*ALPHA
+    pre,post,_=occupied_gates(8,1,repeat)
+    # N is one changeable comparison block in this test of the continuous model.
+    # The fully split G/X/CX witness below counts every letter of N separately.
+    L=len(pre+post)+1
+    coeff=occupied_laurent(L)
+    first,prefix,refs=[],[],[]
+    for sigma in [1,-1]:
+        M,slopes,N,u,ref=occupied_family(z,sigma,gamma)
+        U,pref,_=occupied_letters(N,sigma,repeat)
+        close(M,U,"occupied-price branch calculated from the same word")
+        X,_,NT,v,_=occupied_family(Y,sigma,gamma)
+        T=np.kron(N,np.eye(4))
+        TY=np.kron(NT,np.eye(4))
+        old=occupied_effects(T)
+        hit=occupied_effects(M)
+        close(np.array(hit[:2]),np.array(old[:2]),"every one-turn status and old-name effect")
+        close(product(M,T.T),product(X,TY.T),"one fixed wiring for the whole changed comparison")
+        need(np.linalg.matrix_rank(X-M,tol=1.e-9)==8,"one-call bound on full memory")
+        close(product(M,np.kron(np.eye(16),f)),product(ref,np.kron(np.eye(16),f)),
+              "same fresh execution on every old address")
+        gap=np.linalg.norm(hit[2]-old[2],ord=2)
+        need(gap>.1,"two-step change is not one old detector after switching to free cells")
+        # Adding two more *free* slots yields the calibrated second answer.
+        _,_,_,_,ref2=occupied_family(z,sigma,gamma,2)
+        close(occupied_effects(ref2)[2],occupied_effects(np.kron(N,np.eye(16)))[2],
+              "ideal status change on the old tape")
+        close(occupied_effects(ref2)[3],occupied_effects(np.kron(N,np.eye(16)))[3],
+              "ideal switch and return on the old tape")
+        op2=occupied_family(z,sigma,gamma,2)[0]
+        j=np.kron(np.eye(16),np.kron(f,np.eye(4)))
+        close(product(j.T,occupied_effects(op2)[2],j),old[2],"two nominal slots restore the free change law")
+        close(product(j.T,occupied_effects(op2)[3],j),old[3],"two nominal slots restore the free return law")
+        # Independently differentiate the actual trace, before any division.
+        step=1.e-18
+        for n in [1,2]:
+            for q in [z,Y]:
+                grad=[]
+                for unit in np.eye(2):
+                    m=occupied_family(q+1j*step*unit,sigma,gamma,n)[0]
+                    grad.append(np.trace(m).imag/step)
+                close(grad,occupied_coefficients(q,sigma,math.cos(gamma))[-1],
+                      "two derivatives, no independent normalization or idealized completion")
+        first.append(M)
+        prefix.append(pref)
+        refs.append(np.stack(hit+occupied_effects(M,X)))
+        print("Occupied one-call comparator",sigma,"clock",L,
+              "log10 |K|",occupied_gain_log(M,L,coeff),"raw/K",slopes.tolist(),
+              "two-step gap",gap,flush=True)
+    close(prefix[0],prefix[1],"all prefixes on the full symmetric sector")
+    S=np.kron(np.eye(16),np.eye(4)[[0,2,1,3]])
+    close(product(S,first[0]),first[1],"same status intervention at every depth")
+    close(product(first[0],S),first[1],"record exchange on the input")
+    close(refs[0],refs[1],"all tested outcomes including old P and two-step effects agree between programs")
+    close(product(first[0],first[0]),product(first[1],first[1]),"even full coherent return agrees")
+    need(np.linalg.norm(first[0]-first[1])>1,"the complete matrices must differ")
+
+
+def occupied_literal(word,N,axis):
+    """The same two exact old tests as twin_literal. No free call or extra port."""
+    reference=[]
+    counts=[]
+    costs=[]
+    gains=occupied_laurent(250)
+    for sigma in [1,-1]:
+        U,run,count=occupied_letters(N,sigma,5,word)
+        reference.append(run)
+        counts.append(count)
+        costs.append(np.trace(U))
+        need(count[0]==250,"actual length of the paid reference example")
+        k=occupied_gain_log(U,count[0],gains)
+        need(k<-500,"underflow must be handled in log scale")
+    close(reference[0],reference[1],"same states at every tick of both literal prefixes",2.e-10)
+    need(counts[0]==counts[1],"same time and gross work")
+    print("Occupied absolute letters, axis",axis,"length/edges/work",counts[0],
+          "trace",costs,"log10 |K|",k,flush=True)
+    return np.asarray(costs)
+
+
+def occupied_field_test(state,gradient,info,weights,base_coef,relative=None):
+    """Both non-zero gains in the same units, on all rows before elimination."""
+    from types import FunctionType
+    system=[np.ones(2)]
+    if relative is None:
+        for sigma in [1,-1]:
+            g=occupied_coefficients(np.zeros(2),sigma,-1.)[-1]
+            system.append(g/g.mean())
+        for powers in [(16,0),(0,-16)]:
+            g=occupied_contact_formula(np.zeros(2),powers)[3]
+            system.append(g/g.mean())
+        g=occupied_stationary_formula(np.zeros(2),(1,0))
+        system.append(g/g.mean())
+        system=np.asarray(system)
+        need(system[1,1]<-.2 and system[2,0]>.09 and system[2,0]<.11,
+             "opposite signatures of the real kinetic matrices")
+    elif relative=="moving":
+        law=occupied_clock_slopes
+        system=law(np.zeros(2))
+        need(system.shape==(4,2) and system[1,0]<0 and system[2,0]<-1.54 and system[3,0]>1.046,
+             "the literal clock, a joint saddle and a joint local minimum")
+    elif relative=="record":
+        law=occupied_record_slopes
+        system=law(np.zeros(2))
+        need(system.shape==(3,2) and system[2,0]<-.2 and min(system[1])>0.,
+             "opposite determinants for the same complete eight comparison outcomes")
+    elif relative in ("retained","order"):
+        law=occupied_order_slopes if relative=="order" else occupied_sector_slopes
+        system=law(np.zeros(2))
+        need(system.shape==(3,2) and system[1,0]<-3. and min(system[2])>0.,
+             "opposite determinants persist on the actual work flags")
+    else:
+        system=occupied_checked_slopes(np.zeros(2),relative)
+        need(system.shape==(4,2) and system[2,0]<0. and system[3,1]>0.,
+             "one sign changes even when the public status is perfectly retained")
+    b=[np.array([1.,7.])/15]
+    for i,row in enumerate(system[1:],1):
+        direction=np.array([2.,1.]) if i==3 and relative is None else np.array([1.,2.])
+        if relative=="moving":
+            # Keep the (1,2) comparison. The positive minimum is close
+            # enough to flat weighting to need the exact residual here.
+            test=direction*math.sqrt(2/(9*(row@(direction**2))))
+            mismatch=1/3-1.5*product(system,(test**2)[:,None])[:,0]
+            close(mismatch,(system[:,0]-row[0])/(8-3*row[0]),"analytic cross-test at 1:2")
+            if i==3:
+                need(-.009584<mismatch[0]<-.009583,"strict gap at the new local minimum")
+                print("Clock, local minimum vs original, 1:2",mismatch.tolist(),flush=True)
+            direction=np.array([1.,7.])
+        b.append(direction*math.sqrt(2/(9*(row@(direction**2)))))
+    residual=1/3-1.5*product(system,(np.array(b)**2).T)
+    close(np.diag(residual),0.,"each logarithmic solution solves its own equation")
+    close(residual[:,0],8*(system[:,0]-1)/25,"physical mismatch at fixed scalar units")
+    need(np.min(abs(residual[~np.eye(len(system),dtype=bool)]))>.01,"no off-diagonal solution")
+    print("Occupied continuum systems",relative,system.tolist(),"metric discrepancy",residual.tolist(),flush=True)
+    step=1.e-18
+    for root in range(-1,len(system)):
+        if root<0:
+            def sample(q):
+                return state+product(q,gradient)
+            x,dx=state,gradient
+        else:
+            calc=FunctionType(scene.field.__code__,dict(scene.field.__globals__,slope=b[root]))
+            def sample(q):
+                return calc(1.21+np.einsum("ni,i->n",q,scene.P[0]))
+            x=calc(1.21)[0]
+            dx=scene.P[0,:,None]*calc(1.21+1j*scene.tiny).imag/scene.tiny
+        rows=product(system,registration_euler(x,dx))
+        if root<0:
+            need(np.min(abs(rows))>1.e-9,"none of the 74 off-shell rows is dropped")
+        else:
+            close(rows[root],0.,"all independent continuum equations on the matching solution")
+            close(rows[:,16:],0.,"same 58 nonmetric equations at the solutions")
+            other=np.arange(len(system))!=root
+            need(np.min(np.max(abs(rows[other,:16]),axis=1))>.003,"physical metric check")
+        errors=[]
+        for w in [128,256,512,1024]:
+            h=1/w
+            split,q,ordinary=source(h,sample,info,weights,base_coef,separate=True)
+            if relative is None:
+                slopes=[]
+                for sigma in [1,-1]:
+                    # The limiting two-plane action for the ideal field word.
+                    # Only four returned amplitudes enter its first harmonic.
+                    raw=np.array([np.trace(occupied_family(q+1j*step*u,sigma,math.pi)[0]).imag/step
+                                  for u in np.eye(2)])
+                    close(raw,occupied_coefficients(q,sigma,-1.)[-1],"absolute field harmonic on the actual two probes")
+                    slopes.append(raw/raw.mean())
+                for powers in [(16,0),(0,-16)]:
+                    raw=np.array([np.trace(occupied_contact_field(q+1j*step*u,powers)[0]).imag/step
+                                  for u in np.eye(2)])
+                    close(raw,occupied_contact_formula(q,powers)[3],"reserve and actual field rows")
+                    slopes.append(raw/raw.mean())
+                raw=np.array([np.trace(occupied_stationary_matrix(q+1j*step*u,(1,0))).imag/step
+                              for u in np.eye(2)])
+                close(raw,occupied_stationary_formula(q,(1,0)),"all free sharp-name angles and both fields")
+                slopes.append(raw/raw.mean())
+            elif relative in ("retained","order","record","moving"):
+                slopes=law(q)[1:]
+            else:
+                slopes=occupied_checked_slopes(q,relative)[1:]
+            got=np.vstack((ordinary,product(np.array(slopes),split)))
+            expected=rows.copy()
+            expected[:,16:64]/=h
+            omega=sample(np.zeros((1,4)))[0,16:64].reshape(8,6)
+            jac=scene.derivative(scene.calibrated(h*omega,True),True)
+            delta=abs(got-np.stack([scene.pull(v,jac) for v in expected]))
+            error=np.stack((delta[:,scene.rows].sum(axis=1),delta[:,16:64].sum(axis=1)),axis=1)
+            errors.append(error)
+            metric=np.max(abs(got[:,:16]),axis=1)
+        ratios=np.array(errors[:-1])/errors[1:]
+        print("Occupied 74 rows, trial",relative,root,"errors at 1/1024",error.tolist(),
+              "ratio range",ratios.min(axis=(0,1)).tolist(),ratios.max(axis=(0,1)).tolist(),
+              "metric",metric.tolist(),flush=True)
+        need(np.all(ratios>(3.45,1.75)) and np.all(ratios<(4.6,2.4)),"convergence of the independent equations")
+        if root>=0:
+            need(metric[root]<.0003 and min(metric[other])>.003,"each field law excludes the other lifted solutions")
+
+
+def occupied_ordinary_gaps(U):
+    """Equation (Vh1) as two effects for every corresponding old name.
+    Output on a hit and on a refusal. Row tensors include all old inputs.
+    The first pair on the left has become the final pair on the right."""
+    d=len(U)//4
+    rows=U.reshape(d,4,d,4)
+    raw=np.einsum("asit,asjt->atsij",rows,rows)
+    r=raw[:,:,0:2].sum(axis=2)
+    s=raw[:,:,[0,2]].sum(axis=2)
+    all_out=raw.sum(axis=2)
+    diff=[]
+    for m,i,j in [(r,[0,2],[1,3]),(s,[0,1],[2,3])]:
+        for A in (m,all_out-m):
+            diff.append(np.max(abs(A[:,i]-A[:,j])))
+    return np.array(diff)
+
+
+def occupied_record_check(U,N,agrees,private):
+    """Every amplitude of the two honest records, on the filled tape as well."""
+    g=np.array([[a,-p],[p,a]])
+    dim=len(N)
+    f=np.kron(g[:,:1],g[:,:1])
+    J=np.kron(np.eye(dim),f)
+    ids=np.arange(4*dim)
+    b=1-ids//(2*dim)
+    reads=[np.diag((ids//2%2==b)*1.),np.diag((ids%2==b)*1.)]
+    Y=np.zeros((4*dim,dim))
+    Y[4*np.arange(dim)+3*(np.arange(dim)<dim//2)]=N
+    Q=product(*reads)
+    close(product(U,J),Y,"unconditional correct issuance with a fully fresh pair")
+    close(product(Q,U),product(Y,J.T),"complete unnormalized correct channel for all inputs")
+    hit=product(U.T,Q,U)
+    close(hit,product(J,J.T),"forced joint effect")
+    close(np.linalg.norm(hit-np.eye(4*dim),2),1.,"cannot treat old and switched records as the same question")
+    close(hit.diagonal()[:4],[p**2,p**3,p**3,p**4],"occupied probabilities on the same current wires")
+    priv=[]
+    for i in range(2):
+        mask=np.kron(g[:,:1],np.eye(2)) if i==0 else np.kron(np.eye(2),g[:,:1])
+        K=np.kron(np.eye(dim),mask)
+        response=product(U.T,reads[i],U)
+        reject=np.eye(len(U))-response
+        close(np.linalg.matrix_rank(response),2*dim,"one line has exactly rank half")
+        error=np.linalg.norm(product(reject,K),2)
+        close(np.linalg.norm(response-product(K,K.T),2),error,"principal angle of two equal-rank projections")
+        # Failure on the other old letter in the one-fresh experiment.
+        failure=product(K.T,reject,K).reshape(dim,2,dim,2)
+        close(failure[:,0,:,0],p*failure[:,1,:,1],"the golden imbalance detects hidden one-wire errors")
+        priv.append(error)
+    gaps=occupied_ordinary_gaps(U)
+    if agrees:
+        close(gaps,0.,"both occupied ordinary input comparisons")
+        if private:
+            close(priv,0.,"both single blanks are protected")
+        else:
+            need(max(priv)>.2,"phases survive the classical experiment")
+    else:
+        need(max(gaps)>.001 and max(priv)>.1,"two distinct tests for the altered law")
+
+
+def occupied_algebra():
+    """Exact elimination, including the coherent alternatives excluded by the alphabet."""
+    import sympy as sp
+    X,u=sp.symbols("p u")
+    A,B,C,D=X**2*(u-X**2),X**3*(u-X**3),X**3*(1-u-X**3),X**4*(1-u-X**4)
+    poly=((A+B-C-D)**2-4*(A*B+C*D))**2-64*A*B*C*D
+    need(sp.rem(sp.expand(poly-X**12*(u-X)**3*(17*u-8-X)),X**2+X-1,X)==0,
+         "eliminate the four signed components over the golden field")
+    other=(8+X)/17
+    need(sp.simplify(other+other.subs(X,-1-X))==sp.Rational(15,17),
+         "other root cannot be an algebraic integer")
+    # Check the exact rational brackets used for both matter signatures.
+    from fractions import Fraction as F
+    def box(lo,hi=None):
+        return F(lo),F(lo if hi is None else hi)
+    def add(x,y):
+        return x[0]+y[0],x[1]+y[1]
+    def times(x,y):
+        t=[i*j for i in x for j in y]
+        return min(t),max(t)
+    def power(x,n):
+        t=box(1)
+        for _ in range(n):
+            t=times(t,x)
+        return t
+    def diff(x,y):
+        return add(x,times(box(-1),y))
+    P=box("0.61803398","0.61803400")
+    al=box("0.48586826","0.48586829")
+    need(P[0]**2+P[0]<1<P[1]**2+P[1],"rational enclosure for p")
+    d=power(P,3)
+    need(al[0]**2<d[0] and d[1]<al[1]**2,"rational enclosure for alpha")
+    s=diff(times(box(6),al),times(box(32),power(al,3)))
+    c=diff(times(box(4),power(d,3)),times(box(3),d))
+    for sig,target in [(1,[(217,218),(-21,-20)]),(-1,[(13,14),(251,252)])]:
+        b=add(times(box(4),power(P,2)),times(box(sig-1),d))
+        for ri,(lo,hi) in zip([box(2),diff(box(-1),times(box(2),P))],target):
+            di=times(times(times(box(4),al),d),times(s,diff(times(c,ri),times(al,s))))
+            base=times(times(box(16),power(d,2)),b)
+            grad=add(base,times(times(box(4*sig),P),di))
+            need(F(lo,100)<grad[0] and grad[1]<F(hi,100),"two matter signatures over exact intervals")
+            broad=add(base,times(times(times(box("3.9","4"),box(sig)),P),di))
+            need(broad[0]>0 or broad[1]<0,"no tuning to a zero")
+    print("Occupied ordinary readings: p^12 (u-p)^3 (17u-8-p), trace of spurious root 15/17. Both inertia signs enclosed.",flush=True)
+
+
+def occupied_ordinary_test():
+    from scipy.linalg import block_diag
+    occupied_algebra()
+    G=np.array([[a,-p],[p,a]])
+    B,X,w,s=paired_links(8)
+    I=np.eye(4)
+    C=I.copy()
+    C[np.ix_([1,3],[1,3])]=product(G,G)
+    swap=I[[0,2,1,3]]
+    q=np.zeros(2)
+    M,_,N,_,_,_,_,_,_=paper_record(*q,1,True,True)
+    V=block_diag(np.kron(np.eye(8),X),np.eye(32))
+    tr=[]
+    for O in [I,C,product(swap,C,swap)]:
+        A=product(O,B)
+        close([np.trace(A),np.trace(product(X,A))],[4*p,0.],"absolute complete first harmonic")
+        U=product(V,np.kron(N,A))
+        close(abs(U),abs(M),"forced joint response, with both ordered failures retained")
+        occupied_record_check(U,N,True,np.array_equal(O,I))
+        tr.append(np.trace(product(U,U)))
+    need(abs(tr[0]-tr[1])>1,"the second harmonic is not a probability observable")
+    close(tr[1],tr[2],"exchanging both names is a change of frame")
+    # One genuinely orthogonal rival at the non-integral root.
+    u=(8+p)/17
+    f=B[0]
+    v=np.sqrt(np.array([u,u,1-u,1-u])-f*f)*[1.,1.,-1.,-1.]
+    z=np.array([-a*p,p*p,p,-a*p])
+    rows=np.array([f,v,z])
+    close(product(rows,rows.T),np.eye(3),"the exceptional root really admits both nonsignalling rows")
+    other=np.linalg.svd(rows)[2][-1]
+    ctl=np.vstack((rows,other))
+    rival=product(V,np.kron(N,ctl))
+    close(occupied_ordinary_gaps(rival),0.,"classical independence alone in the unrestricted real class")
+    need(np.max(abs(abs(rival)-abs(M)))>.04,"the golden integer condition is used")
+    gamma=32*9*ALPHA
+    for sigma in [1,-1]:
+        U=occupied_receipt(N,sigma,gamma)
+        occupied_record_check(U,N,False,False)
+        f=np.kron(G[:,0],G[:,0])
+        initial=np.kron(np.eye(16)[0],f)
+        result=product(U,initial[:,None])[:,0]
+        A=1-2*p**2*(1-p**12)
+        close([result[3]**2,U[1,3]**2,U[33,1]**2],
+              [A**2,p**3*A**2,4*p**3*(1-p**12)**2*p**(3-sigma)],
+              "ordinary reachable histories: 0,o,11 -> 0,o,01 -> 1,o,01")
+        need(U[0,3]**2>0,"the other real old bit is also reached")
+        prob=(U.reshape(2,8,2,2,64)[1,:,0,:,:]**2).sum(axis=(0,1))
+        M0=occupied_coefficients(q,sigma,math.cos(gamma))[1]
+        expected=p**3/2*((1-sigma)*4*p**3*(1-p**12)+sigma*(1-math.cos(gamma))*4*p**3*p**12*M0)
+        close(prob[0]-prob[1],expected,"a real old bit changes the local report")
+        need(expected>1.e-6,"the already occupied bit is not a dummy catalogue")
+        print("Occupied measured path",sigma,"first two",result[3]**2,U[1,3]**2,
+              "third",U[33,1]**2,"change from the other line",expected,flush=True)
+    # One change of the clock on the admitted sector is still too much.
+    # A double failure can rotate two old names and keep both success effects.
+    T=np.eye(64)
+    T[np.ix_([0,4],[0,4])]=G  # j=0, both issued names wrong
+    wrong=product(T,M)
+    gaps=occupied_ordinary_gaps(wrong)
+    # Here the gap helper uses raw bit positions, so compare success directly.
+    close(wrong.reshape(2,8,4,64)[0,:,1:],M.reshape(2,8,4,64)[0,:,1:],
+          "both true marks and either singly true mark are unchanged")
+    need(max(gaps)>.01,"one cannot simply drop all failed-response tests")
+    print("Occupied column choices: trace of square",tr,"two real no-signalling roots checked",flush=True)
+

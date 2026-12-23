@@ -1,0 +1,79 @@
+def three_mass_probe(U,n,signed_target=None):
+    """Prepare two independent, oppositely oriented golden registers.
+    The old return, its single coherent complement and omission are
+    the only variants. No individual address is observed."""
+    M=len(U)
+    m=M.bit_length()-1
+    need(2**m==M,"binary paid memory")
+    g=np.ones(1)
+    h=g.copy()
+    for i in range(m):
+        g=np.kron(g,[a,p])
+        h=np.kron(h,[a,p] if i>=m-2*n else [1.,0.])
+    raw=np.outer(g,g[::-1])
+    name=np.arange(M)
+    i,j=np.meshgrid(name,name,indexing="ij")
+    diff=i^j
+    decoded=raw[i,diff]
+    hit=decoded*(j==0)
+    matched=hit[i,diff]
+    k=(a*p)**(2*m)
+    close(np.sum(matched**2),M*k,"retained weight of all successful comparisons",1.e-12)
+    selected=product(np.outer(h,h),matched)
+    out=[product(U,t) for t in (matched,selected,matched-selected)]
+    masses=[np.sum(t*matched)**2 for t in out]
+    tagged=[np.sum((t*matched)**2) for t in out]
+    m0,mp,mm=masses
+    need(mp>0,"an old return is visible")
+    result=(m0+mp-mm)/(2*k*math.sqrt(mp))
+    scale=float(np.sum(h*product(U,h[:,None])[:,0]))
+    close(result,np.sign(scale)*np.trace(U),"three joint probabilities give signed first harmonic",2.e-10)
+    if signed_target is not None:
+        close(result,signed_target,"alternative reconstruction of the full signed first trace",2.e-10)
+    # No global normalization from one successful branch is used.
+    close(np.array(masses),k*k*np.array([np.trace(U),scale,np.trace(U)-scale])**2,
+          "joint old, absent, other probabilities",1.e-13)
+    return result,np.array(masses),np.array(tagged)
+
+
+def three_mass_check():
+    old,extra=uncovered_arm_operator((0.,0.))
+    other,peer=uncovered_arm_operator((.03,-.03))
+    r0,coin,recorded=three_mass_probe(extra,1)
+    r1,coin2,_=three_mass_probe(peer,1)
+    close(r0-r1,-.03*4/(p**2*a*p),"hidden action is detected by the three masses")
+    need(abs(recorded[0]-coin[0])>coin[0]/2,"extra input label spoils the trace")
+    close(three_mass_probe(-extra,1)[1],coin,"common sign cancels in every probability")
+    close(three_mass_probe(old,1)[0],three_mass_probe(other,1)[0],"the target has no opposite change")
+    for n in (1,2):
+        for flag in (0,1,2):
+            W=real_return_pair((.004,-.003),flag,n)[0]
+            three_mass_probe(W,n,trace_by_agreement(W,n)[0])
+        for T in second_old_name((.003,-.003),n):
+            three_mass_probe(T,n)
+    # A two-turn instance with zero ordinary two-turn overlap.
+    # Probe every branch of the joint old test instead.
+    s=math.sqrt(.5)
+    U=np.eye(4)
+    U[:2,:2]=np.array([[s,-s],[s,s]])
+    h=np.array([1.,0.,0.,0.])
+    R=np.outer(h,h)
+    masks=[np.eye(4),R,np.eye(4)-R]
+    close(product(U,U)[0,0],0.,"an unobserved old return really vanishes")
+    g=np.kron([a,p],[a,p])
+    omega=np.diag(g*g[::-1])
+    vals=np.array([[np.sum(product(U,x,U,y,omega)*omega)**2 for x in masks] for y in masks])
+    ref=np.array([[np.trace(product(U,x,U,y)) for x in masks] for y in masks])
+    close(vals,(a*p)**8*ref**2,"matched pair retains all second moments even at an old zero")
+    # Real polarization with the known positive all-hit reference.
+    # a0=both tested, a1,a2=one omitted, a3=both omitted.
+    t=vals[np.ix_([1,0,2],[1,0,2])]
+    a0=math.sqrt(t[0,0])
+    a1=(t[0,0]+t[0,1]-t[0,2])/(2*a0)
+    a2=(t[0,0]+t[1,0]-t[2,0])/(2*a0)
+    signs=np.array([1.,1.,-1.])
+    a3=(np.sum(t*np.outer(signs,signs))-2*a1*a2)/(2*a0)
+    close(np.trace(product(U,U)),2.,"nonzero second trace")
+    close(a3/(a*p)**4,np.trace(product(U,U)),"recovery without nonzero second overlap")
+    print("three raw masses, first trace of 64 paid names",coin.tolist(),r0,
+          "other",coin2.tolist(),r1,"opposite",r0-r1,"stored copy",recorded[0],flush=True)

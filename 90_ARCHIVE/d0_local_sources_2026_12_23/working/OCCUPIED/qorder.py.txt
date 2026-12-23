@@ -1,0 +1,110 @@
+def occupied_order_program(late,bit,form="Q"):
+    """z,t,r,s have masks 8,4,2,1. Keep every stage. For Q
+    the controls are read as soon as both live masks exist.
+    Form I uses powers of the first generator only. Form D
+    keeps both time orders on the old controlled-addition slot.
+    """
+    z,t,r,s=8,4,2,1
+    pair=(z,t,r,s)
+    gates=[("C",pair[j],pair[i]) for i,j in occupied_checked_links(False)]
+    ir=("I",0,r)
+    iz=("I",0,z)
+    if form=="D":
+        add=("C",r,z)
+        block=[ir,add if bit else iz,ir,ir,iz if bit else add,ir,add]
+        n=7+int(late)
+        return gates[:n]+block+gates[n:]
+    J=("J",0,0)
+    first,last=(ir,iz) if bit else (iz,ir)
+    block=[first,J,last,J,J,J] if form=="Q" else [first]+3*[last]
+    slots={7:[iz],9 if late else 3:block}
+    return [gate for i,C in enumerate(gates,1) for gate in [C]+slots.get(i,[])]
+
+
+def occupied_order_truth():
+    """Check the regular permutation on all 128 inputs, the prefixes
+    and the obstruction after arbitrary multiple deletions. The 11
+    binary controls were separately checked in occupied_checked_truth.
+    """
+    from collections import Counter
+    inp=np.arange(128)
+    w=inp//8
+    def b(x,i):
+        return (x//i)%2
+    z,t,r,s=8,4,2,1
+    status,head,u,v=[b(w,k) for k in (z,t,r,s)]
+    delta=u^v
+    finish=8*status+4*head+2*(v^status)+(u^status)
+    def left_i(g):
+        return (g^1)^(4*(g&1))
+    def left_j(g):
+        return (g^2)^(4*((g^(g>>1))&1))
+    for form in ("Q","I","D"):
+        profiles={}
+        bills=[]
+        if form!="D":
+            count=7 if form=="Q" else 5
+            keep=np.arange(1<<count)[:,None]
+        for late in (False,True):
+            for bit in (0,1):
+                program=occupied_order_program(late,bit,form)
+                bills.append(Counter(program))
+                history=[]
+                x=w.copy()
+                g=inp%8
+                if form!="D":
+                    partial=np.broadcast_to(g,(1<<count,len(inp))).copy()
+                index=0
+                for kind,target,control in program:
+                    if kind=="C":
+                        x=x^(target*b(x,control))
+                    else:
+                        def step(y):
+                            if kind=="J":
+                                return left_j(y)
+                            return np.where(b(x,control),left_i(y),y)
+                        g=step(g)
+                        if form!="D":
+                            partial=np.where((keep>>index)&1,step(partial),partial)
+                        index+=1
+                    history.append(x*8+g)
+                toggle=delta&(status^bit^(0 if late else head))
+                close(x,finish,"both ordered answers, ordinary work and status")
+                close(g,(inp%8)^(4*toggle),"every old order name, both orientations")
+                need(len(np.unique(history[-1]))==128,"reversible on every old name")
+                profiles[late,bit]=np.array(history)
+                if form!="D":
+                    # Test only preservation on matches, centrality, and
+                    # the ability to distinguish j on a disagreement at
+                    # fixed head. Do not stipulate which orientation is j.
+                    change=partial^(inp%8)
+                    ok=np.all(change[:,delta==0]==0,axis=1)
+                    ok&=np.all((change==0)|(change==4),axis=1)
+                    j0=np.where((delta==1)&(status==0))[0]
+                    ok&=np.all(change[:,j0]!=change[:,j0^64],axis=1)
+                    need(np.where(ok)[0].tolist()==[(1<<count)-1],
+                         "no proper subword implements even an unlabelled comparison of both statuses")
+        need(len(program)==(16 if form=="I" else 18),"real comparison length")
+        if form!="I":
+            need(all(c==bills[0] for c in bills),"same multiset of actual commands")
+        for late in (False,True):
+            A,B=profiles[late,0],profiles[late,1]
+            close(A[:,delta==0],B[:,delta==0],"no prefix change on the fresh code")
+            close(A[-1]^B[-1],4*delta,"central action on exactly the actual disagreement")
+        for bit in (0,1):
+            close(profiles[False,bit][-1]^profiles[True,bit][-1],4*(head&delta),
+                  "same order comparison across the return of the working bit")
+        print("Old-name comparison",form,"on all 128 joint names",sorted(bills[0].items()),flush=True)
+    ids=np.arange(16)
+    X=np.where(ids//8,left_i(ids),ids)
+    Y=left_j(ids)
+    def act(word):
+        a0=ids.copy()
+        for c in word:
+            a0=(X if c=="X" else Y)[a0]
+        return a0
+    close(act("XXXXYYYY"),ids,"first order loop")
+    close(act("XYXXXYYY"),ids^(4*(ids//8)),"second order loop")
+
+
+
