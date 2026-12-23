@@ -7,7 +7,6 @@ list of labels with or without a fixed deadline. The books give the proofs.
 """
 
 from functools import cache, cmp_to_key
-from itertools import chain, combinations_with_replacement, groupby, product
 from math import comb
 
 from golden_arithmetic import add, mul, positive, powphi, scale
@@ -198,7 +197,6 @@ def allocate(requests, nodes, size):
     pool = [[] for _ in requests]
     pool[0].append("")
     labels = [[] for _ in range(size)]
-    work = ZERO
     for k, (names, wanted, b) in enumerate(zip(pool, requests, nodes)):
         names.sort()
         if len(names) - len(wanted) != b:
@@ -212,14 +210,15 @@ def allocate(requests, nodes, size):
         for word in names[len(wanted):]:
             pool[k + 1].append(word + "A")
             pool[k + 2].append(word + "B")
-        if b > 0:
-            work = add(work, scale(b, powphi(-k)))
+    return labels, mean_work(nodes)
 
-    # Return the mean in the book's (1,p) coordinates. Internally we use (1,phi).
-    a, b = mul(work, add(powphi(-1), scale(2, powphi(-2))))
-    if int(a) != a or int(b) != b:
-        raise AssertionError("nonintegral work coefficients")
-    return labels, [int(a + b), int(b)]
+
+def mean_work(nodes):
+    """Sum max(0, I_k) p^k by Horner, then charge 2-p per new letter."""
+    a, b = 0, 0
+    for n in reversed(nodes):
+        a, b = max(0, n) + b, a-b
+    return [2*a-b, 3*b-a]
 
 
 def deadline_counts(masses):
@@ -237,76 +236,62 @@ def deadline_counts(masses):
     return d, counts
 
 
-def individual_counts(counts, cap):
-    """Take the earliest leaf affordable in both coordinates for each label.
-    These schedules always fit together for a binary law (Book 03 §03.28).
+def priority(rest, j, columns):
+    """Priority to receive one unit of cost j+1 on top of rest at level j.
+    The first test that differs dominates every later one. A successful
+    subtraction reverses the subsequent comparison (Book 03 §03.28).
     """
-    f, rows = fibonacci(cap), []
-    for m in range(cap, 1, -1):
-        u, v = f[m], f[m-1]
-        row = tuple(int(a >= u and b >= v) for a, b in counts)
-        rows.append(row)
-        counts = tuple((a-i*u, b-i*v) for (a, b), i in zip(counts, row))
-    rows.extend(zip(*counts))
-    return rows if min(schedule(map(sum, rows))) >= 0 else None
+    a, b = rest
+    h = len(columns) - 1
+    score, sign = 0, 1
+    while j + 2 <= h:
+        u, v = columns[j + 2]
+        if a >= u and b >= v:
+            a, b = a-u, b-v
+            score += sign * (1 << (h-j))
+            sign = -sign
+            j += 1
+        else:
+            j += 2
+    return score
 
 
 def minimum_counts(counts, cap):
-    """Minimize work by the deadline cap. Counts are at costs cap−1 and cap.
-
-    At cost k, x slots can be used now and y are already headed to k+1.
-    A leaf debits its two cut counts. Every unused slot produces one of
-    each kind. The last two levels admit no further branching.
-    """
+    """Optimal leaf counts by cost and label, without enumerating trees."""
     f = fibonacci(cap)
+    columns = [(f[m], f[m-1]) for m in range(cap, 1, -1)] + [(1, 0), (0, 1)]
+    rows = []
+    slots, carry = 1, 0
+    for k, (u, v) in enumerate(columns[:-2]):
+        row = [min(a//u, b//v) for a, b in counts]
+        excess = sum(row) - slots
+        if excess > 0:
+            # A split at k-1 made a slot at k+1. Every request at k is
+            # for one word. Decide which excess requests to defer.
+            if not carry or max(row) != 1:
+                raise AssertionError("invalid conflict at a Fibonacci cut")
+            candidates = [i for i, n in enumerate(row) if n]
 
-    @cache
-    def best(m, x, y, left):
-        if m == 1:
-            if tuple(map(sum, zip(*left))) != (x, y):
-                raise AssertionError("unbalanced cut")
-            return ZERO, None
-        # Equal remaining masses can exchange names. Visit one ordering.
-        # With two levels still available the local exchanges give the caps.
-        u, v = f[m], f[m-1]
-        choices = []
-        for (a, b), group in groupby(left):
-            limit = min(x, 1 if y else 2, a//u, b//v)
-            choices.append(combinations_with_replacement(range(limit+1), len(list(group))))
-        cost = plan = None
-        for blocks in product(*choices):
-            row = tuple(chain.from_iterable(blocks))
-            split = x - sum(row)
-            if split < 0:
-                continue
-            rest = debit(left, row, m)
-            tail, _ = best(m-1, split+y, split, tuple(sorted(rest)))
-            # Work in units of one expected letter, using the basis (1,phi).
-            price = add((split, 0), mul((-1, 1), tail))
-            if cost is None or positive(sub(cost, price)):
-                cost, plan = price, row
-        return cost, plan
+            def key(i):
+                a, b = counts[i]
+                return priority((a-u, b-v), k+1, columns)
 
-    def debit(left, row, m):
-        return tuple((a-i*f[m], b-i*f[m-1]) for (a, b), i in zip(left, row))
-
-    rows, x, y = [], 1, 0
-    for m in range(cap, 1, -1):
-        _, plan = best(m, x, y, tuple(sorted(counts)))
-        row = [0]*len(counts)
-        for i, n in zip(sorted(range(len(counts)), key=counts.__getitem__), plan):
-            row[i] = n
-        rows.append(row)
-        x, y = x+y-sum(row), x-sum(row)
-        counts = debit(counts, row, m)
-    rows.extend(zip(*counts))
-    best.cache_clear()
+            for i in sorted(candidates, key=key, reverse=True)[:excess]:
+                row[i] = 0
+        rows.append(tuple(row))
+        split = slots - sum(row)
+        slots, carry = carry + split, split
+        counts = [(a-n*u, b-n*v) for (a, b), n in zip(counts, row)]
+    last = tuple(zip(*counts))
+    if tuple(map(sum, last)) != (slots, carry):
+        raise AssertionError("unbalanced cut")
+    rows.extend(last)
     return rows
 
 
-def mass_plan(masses, by=None):
-    """Exact finite search. Exponential in the general case. Use reading_plan
-    for large lists of single powers, for which no search is necessary.
+def mass_plan(masses, by=None, *, compact=False):
+    """Minimum expected work for every finite attainable law. Use compact
+    to keep counts when the list of actual words would be exponentially long.
     """
     masses = tuple(map(tuple, masses))
     d, counts = deadline_counts(masses)
@@ -318,18 +303,20 @@ def mass_plan(masses, by=None):
         cap = 2*d-2 if by is None else min(2*d-2, by)
         for _ in range(cap-d):
             counts = tuple((a+b, a) for a, b in counts)
-        rows = individual_counts(counts, cap)
-        if rows is None:
-            if sum(x != ZERO for x in counts) <= 2:
-                raise AssertionError("two individual schedules must fit")
-            rows = minimum_counts(counts, cap)
-    requests = [[i for i, n in enumerate(row) for _ in range(n)] for row in rows]
-    while not requests[-1]:
-        requests.pop()
-    nodes = list(schedule(map(len, requests)))
-    words, price = allocate(requests, nodes, len(masses))
-    return {"masses_in_1_p": list(masses), "earliest_deadline": d,
-            "deadline": len(requests)-1, "words": words, "mean_in_1_p": price}
+        rows = minimum_counts(counts, cap)
+    while not any(rows[-1]):
+        rows.pop()
+    nodes = list(schedule(map(sum, rows)))
+    if min(nodes) < 0 or any(nodes[-2:]):
+        raise AssertionError("infeasible joint allocation")
+    result = {"masses_in_1_p": list(masses), "earliest_deadline": d, "deadline": len(rows)-1}
+    if compact:
+        result.update(counts_by_cost=rows, mean_in_1_p=mean_work(nodes))
+    else:
+        requests = [[i for i, n in enumerate(row) for _ in range(n)] for row in rows]
+        words, price = allocate(requests, nodes, len(masses))
+        result.update(words=words, mean_in_1_p=price)
+    return result
 
 
 def validate_plan(counts, best):
@@ -460,9 +447,27 @@ def check_masses():
         older, recent = recent, current
         join.cache_clear()
 
-    conflict = ((-4, 7), (-4, 7), (9, -14))
-    third = mass_plan(conflict, 8)
-    audit_words(third, [(a-b, b) for a, b in conflict], 8, (49, -28))
+    # The three comparisons in the exchange proof. These cases distinguish
+    # both-coordinate coverage, reversal after success and the two-level skip.
+    cases = [
+        (8, [(-4, 7)]*2 + [(9, -14)], (21, -28)),
+        (9, [(5, -8)]*5 + [(-9, 15), (-15, 25)], (-19, 37)),
+        (9, [(-3, 5)]*3 + [(10, -16)]*2 + [(2, -3), (-12, 20)], (38, -54)),
+        (9, [(-3, 5)]*3 + [(-12, 20), (22, -35)], (42, -61)),
+        (11, [(-8, 13)] + [(-3, 5)]*5 + [(-6, 10), (30, -48)], (56, -83)),
+    ]
+    for h, law, (a, b) in cases:
+        for request in (law, law[::-1]):
+            plan = mass_plan(request, h)
+            audit_words(plan, [(x-y, y) for x, y in request], h, (a-b, b))
+            summary = mass_plan(request, h, compact=True)
+            rows = [[0]*len(law) for _ in range(plan["deadline"]+1)]
+            for i, words in enumerate(plan["words"]):
+                for w in words:
+                    rows[len(w)+w.count("B")][i] += 1
+            if (summary["counts_by_cost"] != list(map(tuple, rows))
+                    or summary["mean_in_1_p"] != [a, b]):
+                raise AssertionError("counts disagree with explicit words")
 
     # A gives alternate answers, with B continuing until the last trial.
     u, v, work = p, q, letter
@@ -507,9 +512,12 @@ if __name__ == "__main__":
     choice.add_argument("--costs", type=int, nargs="+", metavar="K",
                         help="a minimum-work reading plan for masses p^K")
     choice.add_argument("--masses", type=int, nargs="+", metavar="N",
-                        help="pairs a b for masses a+b*p (small lists, exponential search)")
+                        help="pairs a b for masses a+b*p")
     parser.add_argument("--by", type=int, metavar="D", help="deadline for --masses")
+    parser.add_argument("--counts", action="store_true", help="return counts per cost and label for --masses")
     args = parser.parse_args()
+    if args.counts and args.masses is None:
+        parser.error("--counts requires --masses")
     if args.by is not None and args.masses is None:
         parser.error("--by requires --masses")
     if args.costs is None and args.masses is None:
@@ -521,7 +529,7 @@ if __name__ == "__main__":
             else:
                 if len(args.masses) % 2:
                     parser.error("each mass requires two coefficients")
-                result = mass_plan(list(zip(args.masses[::2], args.masses[1::2])), args.by)
+                result = mass_plan(list(zip(args.masses[::2], args.masses[1::2])), args.by, compact=args.counts)
             print(json.dumps(result))
         except ValueError as exc:
             parser.error(str(exc))

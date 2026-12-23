@@ -1608,7 +1608,7 @@ In fact $y_a$ occurs at the inlet and is absent from both leg maps. On the flat 
 
 ## 03.28 Least work to draw an answer
 
-[Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct) asks whether the required frequencies can be produced in time. Here we minimize the mean work of drawing one new answer (`D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001`). We charge 1 for a completed A and 2 for a completed B. Their independent probabilities are $p$ and $p^2$, so a terminal word of cost $k$ carries mass $p^k$. The rule is deterministic given the letters. Count refusals among the answers. The cost of carrying memory, transmitting an answer or maintaining the original process is separate.
+[Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct) asks whether the required frequencies can be produced in time. Here we minimize the mean work of drawing one new answer (`D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001`). We charge 1 for a completed A and 2 for a completed B. Their independent probabilities are $p$ and $p^2$, so a terminal word of cost $k$ carries mass $p^k$. Given the letters, the [optimal rule](#a-direct-rule-for-any-number-of-answers) is deterministic. Count refusals among the answers. The cost of carrying memory, transmitting an answer or maintaining the original process is separate.
 
 ### Earliest finish and least mean work
 
@@ -1684,9 +1684,59 @@ $$
  + p^{2j}(D-j-1+V_{D-j}).
 $$
 
-**Three answers can conflict.** At limit 8 give two answers $p^3+p^5$ each and the third $p^3+p^5+p^8$. Individual optima require three leaves at cost 5 after taking all three leaves of cost 3. Only two slots remain at 5. The third answer can instead use $p^3+2p^6$. Run `--masses -4 7 -4 7 9 -14 --by 8` to recover a joint minimum $21-28p$.
+**Three answers can conflict.** At limit 8 give two answers $p^3+p^5$ each and the third $p^3+p^5+p^8$. Individual optima require three leaves at cost 5 after taking all three leaves of cost 3. Only two slots remain at 5. The third answer can instead use $p^3+2p^6$. The joint minimum is $21-28p$.
 
-The [program](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) first tries the individual schedules. If they conflict, it tests every affordable allocation, retaining the cheapest continuation for each remaining list and slot count. Moves 2 and 3 fit within the remaining time when $m\ge2$, so try at most two leaves per answer, or one when $I_{k-1}>0$. Equal remaining requests can exchange names. The search can grow exponentially. An independent computation joins two child trees in every possible matching of their answers and checks all 1,576 laws available by cost 6.
+### A direct rule for any number of answers
+
+The [program](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) can resolve all conflicts in one pass over the levels. It needs only two integers per remaining answer and the counts of slots at the next two levels. We assume a nonconstant list. Use the same final cut $H$ as above. Write $v_k=f_{H-k}$ for $k\le H-2$, $v_{H-1}=(1,0)$ and $v_H=(0,1)$. A leaf of cost $k$ uses $v_k=v_{k+1}+v_{k+2}$ before the last two levels. A pair **covers** another if both its coordinates suffice.
+
+At cost $k$ let $x$ slots be available now and $y$ already headed to $k+1$. Start with $(1,0)$.
+
+1. Request as many copies of $v_k$ per answer as its remaining pair covers. If there is room, grant all requests.
+2. In a conflict each request is for just one copy. For each candidate subtract $v_k$ provisionally and call the remainder $r$. **Defer** the excess requests with the largest $P_{k+1}(r)$, breaking ties arbitrarily.
+3. Debit only the copies granted. If $s$ slots remain, split all of them. Continue with $(s+y,s)$. At $H-1,H$ the two remaining counts per answer specify the leaves exactly.
+
+The following score compares pairs. Use $P_j(r)=0$ for $j\ge H-1$. Otherwise use
+
+$$
+ P_j(r)=
+ \begin{cases}
+  2^{H-j}-P_{j+1}(r-v_{j+2}) & r\text{ covers }v_{j+2},\\
+  P_{j+2}(r) & \text{otherwise}.
+ \end{cases}
+$$
+
+The power of two just implements an ordering. Passing the test beats failing it, since $0\le P_j\le2^{H-j}$. When both pass, subtract and reverse the comparison. When both fail, skip a level. In the three-answer example at $k=5$, the remainders are $0,0,v_8$. Only the third passes at $j=6$. Deferring it lets two cost-6 words cover $p^5+p^8$. The optimum finishes at 6 even though 8 was allowed.
+
+```sh
+python3 -B 04_CERTIFICATES/vp_golden_readout_symmetrization.py --masses -4 7 -4 7 9 -14 --by 8 --counts
+```
+
+**Proof.** We compare continuations after the same fixed earlier decisions. A forest of $x$ current and $y$ incoming slots has total pair $xv_k+yv_{k+1}$. Nonnegative requests summing to that pair always fit by expanding to the final cut. One can also reserve a specified leaf and optimize on the remaining slots. The work still to pay is $\mu\sum I_j p^j$, where $\mu=p+2p^2$.
+
+**Taking one unit out of later words.** Suppose words of a single answer at costs $s$ or later cover $v_s$ in total. Assume there are at most two of this answer at each cost strictly between $s$ and $H-1$. We can rewrite these words as one at $s$ and the remainder. Before repairing any negative internal counts, this costs at most one extra internal node, at some level strictly after $s$. If there was no word at $s$, it saves one internal node at $s$.
+
+Here are the details. Set aside an existing word at $s$ if possible. Otherwise insert one and put $e_{s-1}=0,e_s=-1$ for the changes in internal counts. At each subsequent level $t$ we owe $d=-e_{t-1}-e_{t-2}$ words. If we remove $a$ words there, the slot equation gives $e_t=a-d$.
+
+* At $d=0$ the debt is clear. When at most $d$ words are present, remove them all and continue with $e_t\le0$.
+* An excess before $H-1$ requires $d=1$ and two words. If $e_{t-1}=0$, remove just one and finish. Otherwise $e_{t-1}=-1$. Remove both, so $e_t=1$, keep level $t+1$ unchanged and add one word at $t+2$. Then $e_{t+1}=e_{t+2}=0$ and the bill is settled.
+* On reaching the final cut, the remaining debts are exactly $-e_{H-2}-e_{H-3}$ and $-e_{H-2}$ in its two coordinates. The assumed coverage pays both. If $s$ itself is on the final cut, coverage already gives a word there.
+
+Every rewrite preserves the answer's mass by the slot equation. After combining changes, repair negative internal counts from left to right. At a deficit of $b$ there are at least $b$ leaves. Split that many, keeping both children under the old label. This raises only the deficient count to zero and never passes $H$, since the last two internal counts are unchanged at zero.
+
+**No affordable request is left beside a split.** In an optimum with $I_k>0$, at most two words of any one label occur at each cost $k<t\le H-2$. At $t=k+1$ use improvement 2 above. At later levels use 2 or 3. These changes leave the earlier fixed decisions intact. If another copy of $v_k$ were affordable from the remaining words of a label, take it out as just proved. Repair preserves the saving at $k$ and costs at most one later internal node. This strictly reduces work.
+
+Consequently if $y=0$ the optimum satisfies every request, since the total pair is $xv_k$. In particular this happens immediately after a level with no splits. If $y>0$ in the original pass, a split at $k-1$ means no remaining label covers $v_{k-1}$. As $2v_k$ covers $v_{k-1}$ for $k\le H-2$, each request is for one copy at most. After a provisional debit its remainder cannot cover $v_{k+1}$.
+
+**Which label should get an extra unit?** At level $j$, take two base requests $r,t$ that each fail to cover $v_j$. Add a single $v_{j+1}$ to one of them. All other requests and all slots stay fixed. Giving the unit to the higher score $P_j$ permits at least as low a minimum. We prove this backwards, starting with the forced final counts. In the comparison below start with an optimum giving the unit to the other label.
+
+* **Only $r$ covers $v_{j+2}$.** Neither $r$ nor $t+v_{j+1}$ can take a leaf at $j$. If $I_j=0$, the latter takes a leaf at $j+1$. Give it to $r$ instead. If $I_j>0$, take out a unit $v_{j+1}$ from the second label and $v_{j+2}$ from the first. The first has no leaf at $j+1$ since $r$ cannot cover $v_j$. Replace the two units by one leaf at $j$ for the first label. This saves one split at $j$ and costs at most one extra split per withdrawal. The possible charges satisfy $p^{j+2}+p^{j+3}<p^j$. Repair as above.
+* **Both cover $v_{j+2}$.** Only the recipient can take a leaf at $j$. If it does not, $I_j=0$ and its extra unit can be transferred at $j+1$. If it does, switch the leaf to the new recipient. The base requests at $j+1$ become $r-v_{j+2},t-v_{j+2}$, each missing $v_{j+1}$. The extra $v_{j+2}$ now goes to the other label. Hence the reversed comparison at $j+1$.
+* **Neither covers $v_{j+2}$.** Both labels skip $j$. Transfer the extra unit directly if the recipient takes a leaf at $j+1$. Otherwise $I_{j+1}=0$ and the recipient must take a leaf at $j+2$. Reserve that slot for whichever label gets the unit. On the remaining slots the same bases $r,t$ compete for $v_{j+3}$ at level $j+2$. This is exactly the comparison two levels later. If $j+1$ was already on the final cut the direct transfer was forced.
+
+Finally, a conflict at $k$ uses every current slot. Each deferred request therefore gets at least one leaf at $k+1$. Compare deferring either of two candidates. Reserve one such leaf for the deferred one. Their two provisional remainders now compete for $v_{k+2}$ at $j=k+1$. The comparison proves the stated order. Pairwise exchanges implement the entire row without raising the optimum. Induction over the rows proves optimality for any number of answers.
+
+For $L$ labels this takes $O(LH(H+\log L))$ integer operations, including all comparisons. The counts give a complete construction up to the assignment of names within each level. Listing the actual words can take exponentially more space. The option `--counts` returns the counts and exact mean without writing out the words.
 
 ### Minimum work with several words per answer
 
