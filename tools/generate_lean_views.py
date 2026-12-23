@@ -73,22 +73,9 @@ def render_all(registry=REG):
     body += ['']
     return '\n'.join(body)
 
-def render_claimmap(registry=REG):
+def claim_records(registry=REG):
+    """Complete Lean entries, including the generated uses of each assumption."""
     cr=rows('claims.csv', registry)
-    body=['-- AUTO-GENERATED from 02_REGISTRY/{claims,assumptions}.csv by tools/generate_lean_views.py.',
-          '-- Do not edit by hand; run `python tools/generate_lean_views.py`.', '',
-          '-- Names below are metadata, not elaborated references to Lean declarations.',
-          '-- Only rows with a lean_module are emitted; claims.csv remains the full registry.',
-          'namespace D0','',
-          'inductive ClaimStatus where',
-          '  | leanCoreProved','  | leanFactProved','  | leanBridgeAssumptionsExplicit','  | pythonCertRequired',
-          '  | pythonCertClosed','  | empiricalDataRequired','  | leanNoGoProved',
-          '  | openObligation','  | deprecated','  | notInLeanScope',
-          '  deriving DecidableEq, Repr','',
-          'structure ClaimMapEntry where','  claimId : String','  moduleName : String',
-          '  theoremName : String','  leanStatus : String','  releaseStatus : String',
-          '  status : ClaimStatus','',
-          'def claimMap : List ClaimMapEntry :=','  [']
     entries=[]
     for r in cr:
         m=r.get('lean_module','').strip()
@@ -99,11 +86,6 @@ def render_claimmap(registry=REG):
           f'      leanStatus := "{esc(r.get("lean_status", "").strip())}", '
           f'releaseStatus := "{esc(r.get("release_status", "").strip())}", '
           f'status := ClaimStatus.{claim_status(r)} }}' )
-    body.append(',\n'.join(entries))
-    body += ['  ]', '',
-             '-- (ID, defining module, declaration), owner, named uses, claims with formal inputs.',
-             'def assumptionBindings : List ((String × String × String) × String × String × String) :=',
-             '  [']
     bindings = []
     for r in rows('assumptions.csv', registry):
         name = r['assumption_id']
@@ -119,6 +101,33 @@ def render_claimmap(registry=REG):
         bindings.append(
             f'    (("{esc(name)}", "{esc(mod)}", "{esc(r["lean_name"])}"), '
             f'"{esc(owner)}", "{esc(uses)}", "{esc(";".join(claims))}")')
+    return entries, bindings
+
+
+def render_claimmap(registry=REG):
+    return render_records(*claim_records(registry))
+
+
+def render_records(entries, bindings):
+    body=['-- AUTO-GENERATED from 02_REGISTRY/{claims,assumptions}.csv by tools/generate_lean_views.py.',
+          '-- Do not edit by hand; run `python tools/generate_lean_views.py`.', '',
+          '-- Names below are metadata, not elaborated references to Lean declarations.',
+          '-- Only rows with a lean_module are emitted; claims.csv remains the full registry.',
+          'namespace D0','',
+          'inductive ClaimStatus where',
+          '  | leanCoreProved','  | leanFactProved','  | leanBridgeAssumptionsExplicit','  | pythonCertRequired',
+          '  | pythonCertClosed','  | empiricalDataRequired','  | leanNoGoProved',
+          '  | openObligation','  | deprecated','  | notInLeanScope',
+          '  deriving DecidableEq, Repr','',
+          'structure ClaimMapEntry where','  claimId : String','  moduleName : String',
+          '  theoremName : String','  leanStatus : String','  releaseStatus : String',
+          '  status : ClaimStatus','',
+          'def claimMap : List ClaimMapEntry :=','  [']
+    body.append(',\n'.join(entries))
+    body += ['  ]', '',
+             '-- (ID, defining module, declaration), owner, named uses, claims with formal inputs.',
+             'def assumptionBindings : List ((String × String × String) × String × String × String) :=',
+             '  [']
     body.append(',\n'.join(bindings))
     body += ['  ]','',
              'def assumptionMap : List (String × String × String) := assumptionBindings.map Prod.fst', '',

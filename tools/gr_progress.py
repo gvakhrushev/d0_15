@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import csv
 import json
 import os
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 
+import generate_lean_views as views
 import gr_finish as finish
 import gr_firewall as guard
 
@@ -96,10 +99,50 @@ def compare(root, base, ref="HEAD", *, cached=False, task=None):
     return result
 
 
+# Lean modules also use A4DName and D0GRName without separators.
+GR_NAME = re.compile(r"(?:^|[./_-])(?:(?i:gr|ото)(?:$|[./_-])|(?i:a4d)|(?:D0)?GR[A-Z])"
+                     r"|(?i:einstein|gravity|brinkmann|full42)")
+LEAN_INDEXES = {p.relative_to(views.ROOT).as_posix() for p in (views.ALL, views.CLAIMMAP)}
+
+
+def gravity_records(tree):
+    """Trust only byte-exact projections of the three registry inputs at this revision."""
+    with TemporaryDirectory() as tmp:
+        registry = Path(tmp)
+        for name in ("claims.csv", "assumptions.csv", "formal_support.csv"):
+            source = "02_REGISTRY/" + name
+            if source not in tree:
+                return None
+            (registry / name).write_bytes(tree.blob(source))
+        try:
+            imports = views.render_all(registry)
+            entries, bindings = views.claim_records(registry)
+            claims = views.render_records(entries, bindings)
+            for path, text in ((views.ALL, imports), (views.CLAIMMAP, claims)):
+                if tree.blob(path.relative_to(views.ROOT).as_posix()) != text.encode():
+                    return None
+        except (KeyError, AttributeError, ValueError, csv.Error):
+            return None
+    # Compare whole records. A theorem or status may change on a different
+    # line from its module. Retain order and multiplicity on both sides.
+    return tuple(row for group in (imports.splitlines(), entries, bindings) for row in group
+                 if GR_NAME.search(row) or any(marker.decode() in row for marker in GR_REFERENCES))
+
+
+def shared_indexes(paths, new, old):
+    """Compare both complete index files and only accept unchanged GR records."""
+    changed = paths & LEAN_INDEXES
+    if not changed or "tools/generate_lean_views.py" in paths:
+        return set()
+    previous = gravity_records(old)
+    return changed if previous is not None and previous == gravity_records(new) else set()
+
+
 def research_dependency(paths, new, old):
     """Find a direct link to the GR proof, even inside a mixed books/experiment PR."""
     # Read only Git objects. Test the old tree too, so removing an import or
     # renaming a directory cannot erase the scope of the work under review.
+    shared = shared_indexes(paths, new, old)
     for side, tree in (("after", new), ("before", old)):
         candidates, guides = {}, {}
         for path in sorted(paths, key=lambda p: (p.endswith(".md"), p)):
@@ -113,7 +156,8 @@ def research_dependency(paths, new, old):
             # Top-level programme maps link many theories. A citation there is insufficient.
             if suffix == ".md" and not nested:
                 continue
-            candidates[path] = path
+            if path not in shared:
+                candidates[path] = path
             if nested:
                 guides.setdefault(root + package + "/README.md", path)
         # Prefer direct use in a changed source. A later edit may affect only a helper.
@@ -137,9 +181,7 @@ def research_path(path):
     # even under another branch or an administrative PR title.
     if path.startswith((guard.RESEARCH, "03_FORMALIZATION/", "04_CERTIFICATES/",
                         "05_EXPERIMENTS/", "90_ARCHIVE/")):
-        # Lean modules also use A4DName and D0GRName without separators.
-        return bool(re.search(r"(?:^|[./_-])(?:(?i:gr|ото)(?:$|[./_-])|(?i:a4d)|(?:D0)?GR[A-Z])"
-                              r"|(?i:einstein|gravity|brinkmann|full42)", path))
+        return bool(GR_NAME.search(path))
     return False
 
 
