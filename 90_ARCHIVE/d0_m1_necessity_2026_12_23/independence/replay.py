@@ -36,7 +36,8 @@ MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted 
            "TwoOrders MixedCard WordReading WordFinish "
            "PairAverage TwoSweeps Walsh Exposure Survival SweepFinish "
            "Filling Reserve RareFinish Cofinal "
-           "Diameter Channels Rebind Unseen CutFinish Coherence Clearance").split()
+           "Diameter Channels Rebind Unseen CutFinish Coherence Clearance "
+           "CommonCode Orbit ReturnCost CodedBill OneCode").split()
 
 
 def run(*args, cwd=ROOT, env=None):
@@ -102,7 +103,8 @@ def lean(build, reuse):
 def checks():
     for check in ("charges.py", "delay.py", "observer.py", "volume.py", "history.py",
                   "tail.py", "currents.py", "periodic.py", "waves.py", "agreement.py", "flags.py",
-                  "means.py", "memory.py", "sweep.py", "cuts.py", "old_zero.py"):
+                  "means.py", "memory.py", "sweep.py", "cuts.py", "old_zero.py",
+                  "wire_cycle.py"):
         value = json.loads(run(sys.executable, "-B", "-W", "error", str(HERE / check)))
         print(check, json.dumps(value, sort_keys=True))
     raw = run(sys.executable, "-B", "-W", "error", str(HERE / "check_access.py"))
