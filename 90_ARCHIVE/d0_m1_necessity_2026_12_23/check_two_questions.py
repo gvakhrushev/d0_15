@@ -95,6 +95,19 @@ def custody():
             require(excess == (a[V] != a).sum() == depends[a == 0].sum(), "one count")
             require(excess == c[V][a == 1].sum() - c[V][a == 0].sum(), "two balanced arms")
             counts.append(excess)
+            # Full M1 comparison at the handover is always accurate.
+            require(np.array_equal(a[V] ^ c[V], a ^ c), "simultaneous comparison")
+            # Hold the old address fixed, h0=h1=z=AB. Offer both c on
+            # each fixed choice. Can *any* record survive outside R?
+            anchor = x[((x & 0xfc) == 0x54) & (c == 0)]
+            require(len(anchor) == 256*2, "every old name and both independent submissions")
+            silent = (V[anchor] ^ V[anchor+1]) == 256
+            require(np.array_equal(silent, c[V[anchor]] == c[V[anchor+1]]),
+                    "all remaining bits agree when the second signal collapses")
+            require(np.array_equal(silent, (active & issued & (b != m))[anchor]),
+                    "wrong internal response loses even a single local test")
+            require(bool(silent.any()) == bool(excess), "same zero as the crossed count")
+
             if interior and not wrong and m == 0:
                 # AB,AB and AB,BA with z = AB, the same last choice and c.
                 left, right = 10*256 + 0x54, 11*256 + 0x64
@@ -102,6 +115,47 @@ def custody():
                         "even truthful early letters can control repayment of h1")
         require(counts == [0, 0, 4, 1020], "same failures as the omitted-letter test")
         print("second c depends on the resubmitted letter, m =", m, counts)
+
+
+def check_family():
+    # Retain both signs, every row and the old controls of gr.old_dial.
+    # A mark with different membership forces one dead local signal
+    # for every prior writing. Equal membership can keep both live.
+    from fractions import Fraction as Q
+    for left, right in product(range(2), repeat=2):
+        def lost(m, w, a):
+            def signal(keep, c):
+                return c if (w ^ (1-keep)) == m else a
+            return sum(signal(k, 0) == signal(k, 1) for k in (left, right))
+        require(all(min(lost(m, w, a) for w in range(2)) == (left != right)
+                    for a, m in product(range(2), repeat=2)), "one common writing")
+    markers = gr.late_marker_table()
+    for n in (64, 256):
+        m, t = n**6, n**12*math.isqrt(n)
+        G = 192*3*(16*t)**3*(n//16)**4
+
+        def affine(x):
+            v = [0]*74
+            for k in (0, 5, 10, 15, 64, 65):
+                v[k] = m
+            v[64] += x[0]*n**5//8
+            return tuple(v)
+
+        def wave(vacuum):
+            return gr.material_wave(n, [Q(1, 5), -Q(1, 7)], (0, 0, 0), vacuum)
+
+        for field, failed in ((affine, [66]), (wave(False), []), (wave(True), [1, 5])):
+            rows = gr.issued_differences(n, field, markers, widths=(m, t))
+            require(len(rows) == 74, "all independent coordinates")
+            for sign in (0, 1):
+                gap = [abs(pair[sign]) for pair in rows]
+                require(all(k % 16 == 0 for k in gap), "whole marks")
+                missing = [max(0, k//16 - G) for k in gap]
+                require([i for i, count in enumerate(missing) if count] == failed,
+                        "same obstruction after the best assignment")
+                if field is affine:
+                    require(Q(missing[66], G) == Q(math.isqrt(n), 6)-1, "affine excess")
+        print("local test, both signs, affine row 66, minimal missing / G:", n, Q(math.isqrt(n), 6)-1)
 
 
 def certificates():
@@ -250,6 +304,7 @@ if __name__ == "__main__":
     old_bit()
     starts()
     custody()
+    check_family()
     certificates()
     receipt_cuts()
     action()

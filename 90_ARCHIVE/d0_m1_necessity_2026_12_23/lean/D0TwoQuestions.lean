@@ -1,4 +1,4 @@
-import D0GRExecution
+import GRFinish
 import D0.Foundation.VerifiabilityNecessity
 
 /-! What one compulsory, exact use of a binary record implies at a specified
@@ -228,6 +228,116 @@ theorem other_end_bound {X Y : Type*} [Fintype X] (Z : Finset X)
 
 end Custody
 
+section SecondLine
+open D0.Foundation.VerifiabilityNecessity D0GRExecution D0.GRFinish
+
+/-- Could this signal alone carry even one nontrivial verification?
+    All other information available to this receiver is fixed. No
+    interpretation of the states or orientation of the bit is required. -/
+def usable (s : Bool → Bool) : Prop :=
+  ∃ P : VerificationProtocol, VerificationContract P ∧
+    ∃ (prepare : P.State → Bool) (code : Bool → P.Record),
+      ∀ u, P.record u = code (s (prepare u))
+
+theorem usable_iff (s : Bool → Bool) : usable s ↔ s false ≠ s true := by
+  constructor
+  · rintro ⟨P, verified, prep, code, factors⟩ equal
+    obtain ⟨x,y,different⟩ := verified.state_nontrivial.exists_pair_ne
+    apply different
+    apply record_injective verified
+    rw [factors, factors]
+    cases prep x <;> cases prep y <;> simp [equal]
+  · intro distinct
+    refine ⟨canonicalProtocol, canonicalProtocol_verifiable, id,
+      fun b => decide (b = s true), ?_⟩
+    change ∀ b : Bool, b = decide (s b = s true)
+    intro b
+    cases b <;> simp [distinct]
+
+/-- An actual dependence forces a constant record for the second holder
+    with the first input fixed. This is a statement about one socket. -/
+theorem independent_iff_usable {Y : Type*} (V : ((Bool × Y) × Bool) → ((Bool × Y) × Bool))
+    (pair : ∀ x, ((V x).1.1 = x.1.1 ∧ (V x).2 = x.2) ∨
+                 ((V x).1.1 = x.2 ∧ (V x).2 = x.1.1)) :
+    (∀ y c, (V ((false,y),c)).2 = (V ((true,y),c)).2) ↔
+    ∀ a y, usable (fun c => (V ((a,y),c)).2) := by
+  have diag (a y) : (V ((a,y),a)).2 = a := (pair ((a,y),a)).elim And.right And.right
+  simp only [usable_iff]
+  constructor
+  · intro h a y
+    cases a <;> simp only [h y false, h y true, diag] <;>
+      have d := h y false <;> rw [diag] at d <;> simp [← d]
+  · intro h y c
+    have l := h false y
+    have r := h true y
+    rw [diag] at l r
+    cases c <;> rw [diag] <;> simp_all
+
+/-- On the interior witness, both marks initially AB, the first W
+    leaves the address fixed. Use just one prior m and writing w common
+    to the two late submissions. Only c is varied at the second input. -/
+def second (a m b c : Bool) : Bool :=
+  let h := fun _ : Bool => false
+  (pass_pair (true && marked h b true m)
+    (pass_pair (true && h m) (a,c))).2
+
+theorem second_usable (a m b : Bool) : usable (second a m b) ↔ b = m := by
+  rw [usable_iff]
+  simp only [second, paired_switch]
+  cases b <;> cases m <;> simp [pass_pair]
+
+/-- Finite possibility on the original reading. The previous address
+    fixes a. Its value is immaterial by second_usable. -/
+def localTest (q : Reading) : Prop :=
+  ∃ p r : Equiv.Perm (Fin q.size), ∀ x ∉ q.last, ∃ a m w : Bool,
+    usable (second a m (delivered (q.left.image p) x w)) ∧
+    usable (second a m (delivered (q.right.image r) x w))
+
+theorem localTest_iff (q : Reading) : localTest q ↔ q.possible := by
+  unfold Reading.possible
+  constructor
+  · rintro ⟨p,r,live⟩
+    apply (first_reading_iff ..).mpr
+    have agree : ∀ x ∉ q.last, x ∈ q.left.image p ↔ x ∈ q.right.image r := by
+      intro x hx
+      obtain ⟨a,m,w,l,h⟩ := live x hx
+      have eq := ((second_usable ..).mp l).trans ((second_usable ..).mp h).symm
+      by_cases u : x ∈ q.left.image p <;> by_cases v : x ∈ q.right.image r <;>
+        simp [delivered,u,v] at eq ⊢
+    have bound := kept_count_bound _ _ _ agree
+    rwa [Finset.card_image_of_injective _ p.injective,
+      Finset.card_image_of_injective _ r.injective] at bound
+  · intro works
+    obtain ⟨p,r,w,good⟩ := (early_iff_old ..).mp works
+    refine ⟨p,r,fun x hx => ⟨false,false,w x false,?_⟩⟩
+    simpa only [returnsLetter_iff,second_usable] using good x hx false
+
+/-- The off-shell obstruction does not use Admission. With the work and
+    limit hypotheses some probe must defeat every allocation. -/
+theorem probe_loses_test (F : Family) (limits : F.Limits) (work : F.Work) :
+    ∃ t x, F.tends t x ∧ ¬ F.solves x ∧ ¬ F.stationary t ∧
+      ∃ n c i sign, ¬ localTest (F.question t n c i sign) := by
+  obtain ⟨t,x,tends,miss⟩ := limits.offShell
+  have fail : ¬ F.stationary t := fun h =>
+    miss (limits.forward t x tends (F.recoverSource work t h))
+  refine ⟨t,x,tends,miss,fail,?_⟩
+  by_contra! all
+  apply fail
+  apply (F.transfer work t).mpr
+  exact limits.count t ((F.capacity t).mp
+    (fun n c i sign => (localTest_iff _).mp (all n c i sign)))
+
+/-- Apply the local test only to admission and recovery. Full work,
+    both signs, every copy and the two limits are unchanged. -/
+theorem via_local_test (F : Family) (limits : F.Limits) (work : F.Work)
+    (required : ∀ t, F.issued t → F.tests t localTest)
+    (allowed : ∀ t, F.liftCandidate t → F.tests t localTest → F.issued t) :
+    F.Conclusion := by
+  have eq : localTest = Reading.possible := funext fun q => propext (localTest_iff q)
+  rw [eq] at required allowed
+  exact F.sameFamily limits ⟨required,allowed⟩ work
+end SecondLine
+
 /-- One common possible future transcript per pair suffices. The transcript
     may be different for every pair. The reader is not required to speak
     at the cut. -/
@@ -315,6 +425,12 @@ theorem first_receipt {x y η Z d : ℝ} (different : x ≠ y) (someStop : 0 < �
 #print axioms other_end_iff
 #print axioms one_count_iff
 #print axioms other_end_bound
+#print axioms usable_iff
+#print axioms independent_iff_usable
+#print axioms second_usable
+#print axioms localTest_iff
+#print axioms probe_loses_test
+#print axioms via_local_test
 #print axioms before_renewal
 #print axioms one_certificate
 #print axioms old_at_first_return
