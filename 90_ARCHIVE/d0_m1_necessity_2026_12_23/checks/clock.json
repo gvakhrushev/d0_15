@@ -1,0 +1,140 @@
+{
+  "contrast_in_j1": {
+    "joint": 264,
+    "open": 0
+  },
+  "controls": [
+    {
+      "alphabet": 64,
+      "closed_runs": [
+        true,
+        true
+      ],
+      "columns_per_step": 4096,
+      "conjugate_heat": true,
+      "fixed": 4,
+      "joint_membership_changes": [
+        120,
+        120,
+        0,
+        120,
+        120,
+        0,
+        120,
+        120,
+        0,
+        120,
+        120,
+        0
+      ],
+      "loss_by_step": {
+        "joint": [
+          4032,
+          60,
+          0,
+          4032,
+          60,
+          0,
+          4032,
+          60,
+          0,
+          4032,
+          60,
+          0
+        ],
+        "open": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "loss_multiplicity_33": {
+        "joint": 540144,
+        "open": 0
+      },
+      "steps": 12,
+      "swap_AB_BA": false
+    },
+    {
+      "alphabet": 64,
+      "closed_runs": [
+        true,
+        true
+      ],
+      "columns_per_step": 4096,
+      "conjugate_heat": true,
+      "fixed": 2,
+      "joint_membership_changes": [
+        124,
+        120,
+        0,
+        120,
+        124,
+        0,
+        124,
+        120,
+        0,
+        120,
+        124,
+        0
+      ],
+      "loss_by_step": {
+        "joint": [
+          4032,
+          62,
+          0,
+          4032,
+          62,
+          0,
+          4032,
+          62,
+          0,
+          4032,
+          62,
+          0
+        ],
+        "open": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "loss_multiplicity_33": {
+        "joint": 540408,
+        "open": 0
+      },
+      "steps": 12,
+      "swap_AB_BA": true
+    }
+  ],
+  "two_requests": [
+    {
+      "correct_encoders_and_decoders": 0,
+      "full_late_archive": true,
+      "same_name": false
+    },
+    {
+      "correct_encoders_and_decoders": 2,
+      "full_late_archive": true,
+      "same_name": true
+    }
+  ]
+}

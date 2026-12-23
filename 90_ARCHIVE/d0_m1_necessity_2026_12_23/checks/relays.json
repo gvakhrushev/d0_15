@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "impossible": 0,
+      "possible": 1,
+      "size": 0
+    },
+    {
+      "impossible": 2,
+      "possible": 6,
+      "size": 1
+    },
+    {
+      "impossible": 14,
+      "possible": 50,
+      "size": 2
+    },
+    {
+      "impossible": 92,
+      "possible": 420,
+      "size": 3
+    },
+    {
+      "impossible": 598,
+      "possible": 3498,
+      "size": 4
+    },
+    {
+      "impossible": 3882,
+      "possible": 28886,
+      "size": 5
+    }
+  ],
+  "control": {
+    "missing_left": true,
+    "missing_right": true
+  }
+}

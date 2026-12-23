@@ -1,0 +1,523 @@
+D0.GRFinish.Family.sameFamily (F : D0.GRFinish.Family) (limits : F.Limits) (admission : F.Admission) (work : F.Work) :
+  F.Conclusion
+D0.Physical.no_gradient {U : Type} [NormedAddCommGroup U] [NormedSpace ℝ U] {Ω : Set U} (s : D0.Physical.Patch Ω)
+  (x : U) (hx : x ∈ Ω) : HasFDerivAt (D0.Physical.value s) 0 x
+D0.Physical.constant_on_patch {U : Type} [NormedAddCommGroup U] [NormedSpace ℝ U] {Ω : Set U} (s : D0.Physical.Patch Ω)
+  (x y : ↑Ω) : D0.Physical.value s ↑x = D0.Physical.value s ↑y
+D0.Physical.estimate_constant {F : D0.GRFinish.Family} {t : F.Tape} {q : ℕ → ℕ} {V : ℝ} {X : Type}
+  (r : D0.Physical.Component X) (x : X) (a : (k : ℕ) → D0.Physical.Panel F t k (q k) V) {D L : ℝ} (volume : 0 < D)
+  (ruler : 0 < L) (law : Filter.Tendsto (D0.Physical.scaleBill a) Filter.atTop (nhds (3 * D * r.b₀ x / L))) :
+  Filter.Tendsto (fun k => -L / (2 * D * r.scale x) * D0.Physical.scaleBill a k) Filter.atTop (nhds r.c)
+D0.Physical.one_old_scalar {F : D0.GRFinish.Family} {t : F.Tape} {q : ℕ → ℕ} {V : ℝ} {X : Type}
+  (r : D0.Physical.Component X) (x : X) (a : (k : ℕ) → D0.Physical.Panel F t k (q k) V) {D L : ℝ} (volume : 0 < D)
+  (ruler : 0 < L) (pos : 0 < V) (growth : D0.Resolution.cofinal (Set.range q))
+  (read : ∀ᶠ (k : ℕ) in Filter.atTop, (D0.Physical.ask F t k (D0.Physical.scaleIndex F t k)).possible)
+  (law : Filter.Tendsto (D0.Physical.scaleBill a) Filter.atTop (nhds (3 * D * r.b₀ x / L))) :
+  r.c = 0 ∧ ∀ (y : X), r.b₀ y = 0 ∧ r.b₁₅ y = 0 ∧ ∀ (i j : Fin 4), r.E y i j = 0
+D0.Physical.repeated_refusal {F : D0.GRFinish.Family} {t : F.Tape} {q : ℕ → ℕ} {V : ℝ} {X : Type}
+  (r : D0.Physical.Component X) (x : X) (a : (k : ℕ) → D0.Physical.Panel F t k (q k) V) {D L : ℝ} (volume : 0 < D)
+  (ruler : 0 < L) (pos : 0 < V) (growth : D0.Resolution.cofinal (Set.range q)) (nonzero : r.c ≠ 0)
+  (law : Filter.Tendsto (D0.Physical.scaleBill a) Filter.atTop (nhds (3 * D * r.b₀ x / L))) (K : ℕ) :
+  ∃ k ≥ K, ¬(D0.Physical.ask F t k (D0.Physical.scaleIndex F t k)).possible
+D0.Physical.from_one_address {F : D0.GRFinish.Family} {t : F.Tape} {q : ℕ → ℕ} {V : ℝ} {U : Type} [NormedAddCommGroup U]
+  [NormedSpace ℝ U] {Ω : Set U} (s : D0.Physical.Patch Ω) (x : ↑Ω) (p : D0.Physical.Sequence F q V)
+  (mesh : D0.Physical.Mesh q V) (m : D0.Physical.Menus F) (ok : D0.Physical.supplied m t) {D L : ℝ} (volume : 0 < D)
+  (ruler : 0 < L) (law : Filter.Tendsto (D0.Physical.scaleBill (p.panels t)) Filter.atTop (nhds (3 * D * s.u ↑x / L))) :
+  D0.Physical.value s ↑x = 0 ∧ ∀ y ∈ Ω, s.u y = 0 ∧ s.v y = 0 ∧ ∀ (i j : Fin 4), s.E y i j = 0
+D0.FrameTest.invariant (f : D0.FrameTest.Mat →ₗ[ℝ] ℝ) (L U : D0.FrameTest.Mat) (inv : U * L = 1) :
+  f (U * D0.FrameTest.boost ^ 2 * L) - f (U * D0.FrameTest.rotation ^ 2 * L) = f 1
+D0.FrameTest.lower (L : D0.FrameTest.Mat) (h : D0.FrameTest.lorentz L) :
+  4 / 9 ≤ |D0.FrameTest.temporal (D0.FrameTest.block L)|
+D0.FrameTest.no_frame (F : D0.GRFinish.Family) (x : F.Field) (solution : F.solves x) {q : ℕ → ℕ} {M : ℕ → ℝ}
+  (pm : ∀ (k : ℕ), 0 < M k) (high : ∃ B, 81 < B ∧ ∀ (K : ℕ), ∃ k ≥ K, B ≤ D0.Resolution.width (q k) / M k)
+  (all :
+    ∀ (t : F.Tape),
+      F.liftCandidate t →
+        F.tends t x →
+          ∃ L p m d e,
+            D0.FrameTest.lorentz L ∧
+              D0.Resolution.two_sided F t q 18 p m ∧
+                (∀ᶠ (k : ℕ) in Filter.atTop, D0.Resolution.width (q k) / M k * |d k - M k * (p k + m k)| ≤ e k) ∧
+                  Filter.Tendsto e Filter.atTop (nhds 0) ∧
+                    Filter.Tendsto d Filter.atTop (nhds (D0.FrameTest.temporal (D0.FrameTest.block L)))) :
+  ¬F.Limits
+D0.M1Test.generated_counterexamples :
+  (∃ p, ∀ (c : Bool), (D0.M1Test.family (D0.M1Test.produced c p)).Conclusion) ∧
+    (∃ p,
+        ∀ (c : Bool),
+          have F := D0.M1Test.family (D0.M1Test.produced c p);
+          ¬F.Admission ∧ F.Work ∧ F.Limits ∧ ¬F.Conclusion) ∧
+      (∃ p,
+          ∀ (c : Bool),
+            have F := D0.M1Test.family (D0.M1Test.produced c p);
+            F.Admission ∧ ¬F.Work ∧ F.Limits ∧ ¬F.Conclusion) ∧
+        ∃ p,
+          ∀ (c : Bool),
+            have F := D0.M1Test.family (D0.M1Test.produced c p);
+            F.Admission ∧ F.Work ∧ ¬F.Limits ∧ ¬F.Conclusion
+D0.M1Test.no_forcing :
+  (∀ (a : D0.M1Test.Setup), D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible D0.M1Test.instrument a) ∧
+    D0.Foundation.VerifiabilityNecessity.VerificationContract D0.M1Test.verifiedTheory.protocol ∧
+      ¬D0.Foundation.VerifiabilityNecessity.CatalogueOutsourced D0.M1Test.verifiedTheory.protocol ∧
+        (¬∀ (a : D0.M1Test.Setup),
+              D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible D0.M1Test.instrument a →
+                (D0.M1Test.family a).Work → (D0.M1Test.family a).Limits → (D0.M1Test.family a).Admission) ∧
+          (¬∀ (a : D0.M1Test.Setup),
+                D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible D0.M1Test.instrument a →
+                  (D0.M1Test.family a).Admission → (D0.M1Test.family a).Limits → (D0.M1Test.family a).Work) ∧
+            (¬∀ (a : D0.M1Test.Setup),
+                  D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible D0.M1Test.instrument a →
+                    (D0.M1Test.family a).Admission → (D0.M1Test.family a).Work → (D0.M1Test.family a).Limits) ∧
+              ¬∀ (a : D0.M1Test.Setup),
+                  D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible D0.M1Test.instrument a →
+                    (D0.M1Test.family a).Conclusion
+D0.M1Test.early_decoder (a : D0.M1Test.Setup) (x : D0.M1Test.Pair) (i : Fin 74) (s : Bool)
+  (ok : D0.M1Test.contact a x i s = true) (u : Fin 2) (hu : u ∉ D0.M1Test.lastSlot (D0.M1Test.terminal a x i))
+  (m : Bool) :
+  have dec := D0GRExecution.delivered (D0.M1Test.places (D0.M1Test.flag x i s)) u;
+  dec (D0GRExecution.delivered (D0.M1Test.places (D0.M1Test.flag x i s)) u m) = m ∧
+    dec (D0GRExecution.delivered (D0.M1Test.places (D0.M1Test.flag x i !s)) u m) = m
+D0.M1Test.same_observable (a : D0.M1Test.Setup) (x : D0.M1Test.Pair) (n : ℕ) (v : D0.M1Test.Bank n) :
+  ((D0.M1Test.family a).stage x n).paid v =
+    ∑ c, ∑ i, (D0.M1Test.charge a x n (c, i, true) - D0.M1Test.charge a x n (c, i, false)) * v c i
+D0.M1Test.keep_both (a : D0.M1Test.Setup) (x : D0.M1Test.Pair) (n : ℕ) :
+  D0.M1Test.restriction (D0.M1Test.extend n) * D0.M1Test.detector (D0.M1Test.saved a x (n + 1)) =
+      D0.M1Test.detector (D0.M1Test.saved a x n) * D0.M1Test.restriction (D0.M1Test.extend n) ∧
+    D0.M1Test.restriction (D0.M1Test.extend n) * D0.M1Test.response (D0.M1Test.saved a x (n + 1)) =
+      D0.M1Test.response (D0.M1Test.saved a x n) * D0.M1Test.restriction (D0.M1Test.extend n)
+D0.M1Test.read_three (a : D0.M1Test.Setup) :
+  ((D0.M1Test.family a).Admission ↔ (D0.M1Test.signal a).1 = true) ∧
+    ((D0.M1Test.family a).Work ↔ (D0.M1Test.signal a).2.1 = 2) ∧
+      ((D0.M1Test.family a).Limits ↔ (D0.M1Test.signal a).2.2 = false)
+D0.M1Test.eight_successes (a : D0.M1Test.Setup) :
+  (D0.M1Test.routed a).Conclusion ∧
+    ((D0.M1Test.routed a).Admission ↔ a.shared = false) ∧
+      ((D0.M1Test.routed a).Work ↔ a.reread = false) ∧ ((D0.M1Test.routed a).Limits ↔ a.defer = false)
+D0.GRFinish.Family.exact_admission (F : D0.GRFinish.Family) (l : F.Limits) (w : F.Work) :
+  F.Conclusion ↔
+    (∀ (t : F.Tape), F.issued t → F.zeroSource t) ∧ ∀ (x : F.Field), F.image F.available x → F.image F.issued x
+D0.GRFinish.Family.exact_work (F : D0.GRFinish.Family) (a : F.Admission) (l : F.Limits)
+  (right : ∀ (t : F.Tape) (n : ℕ), Function.RightInverse ⇑(F.stage t n).lift ⇑(F.stage t n).project) :
+  F.Conclusion ↔
+    (∀ (t : F.Tape) (n : ℕ), 0 < (F.stage t n).gain) ∧
+      (∀ (t : F.Tape), F.issued t → F.stationary t) ∧ ∃ t x, F.tends t x ∧ ¬F.solves x ∧ ¬F.stationary t
+D0.GRFinish.Family.between (F : D0.GRFinish.Family) :
+  (∀ (I : F.Tape → Prop), (F.give I).Admission → (F.give I).Conclusion) ↔
+    (F.give F.least).Conclusion ∧ (F.give F.available).Conclusion
+D0.GRFinish.Family.exact_limits (F : D0.GRFinish.Family) (w : F.Work) :
+  F.Limits ↔ (F.give F.least).Conclusion ∧ (F.give F.available).Conclusion ∧ F.coverage
+D0.GRFinish.Family.all_admissions (F : D0.GRFinish.Family) (w : F.Work) :
+  F.Limits ↔ (∀ (I : F.Tape → Prop), (F.give I).Admission → (F.give I).Conclusion) ∧ F.coverage
+D0.M1Test.exact_controls (c : D0.M1Test.Ports) :
+  (D0.M1Test.ports c).Work ∧ ((D0.M1Test.ports c).Limits ↔ c.reserve = false ∧ c.delay = false ∧ c.bypass = false)
+D0.Physical.relays_iff {n : ℕ} (P Q : D0.Physical.Relays n) :
+  D0.Physical.universal P Q ↔ D0.Physical.reaches P ∧ D0.Physical.reaches Q
+D0.Physical.one_layer (n : ℕ) : D0.Physical.reaches fun p => Function.Involutive ⇑p
+D0.Physical.exchange_plan (r : D0.GRFinish.Reading) (p : r.possible) :
+  ∃ w, D0.Physical.exchanges r w ∧ D0.Physical.safe r w
+D0.Physical.actual_admission {F : D0.GRFinish.Family} (m : D0.Physical.Menus F)
+  (actual : ∀ (t : F.Tape), F.issued t ↔ D0.Physical.supplied m t) :
+  F.Admission ↔
+    ∀ (t : F.Tape),
+      F.least t → ∀ (k : ℕ) (i : D0.Resolution.Index F t k), ∃ p ∈ m t k i, D0.Physical.safe (D0.Physical.ask F t k i) p
+D0.Physical.actual_endpoint {F : D0.GRFinish.Family} {q : ℕ → ℕ} {C : ℝ} (p : D0.Physical.Sequence F q C)
+  (a : D0.Physical.ChartData F) (b : D0.Physical.Mesh q C) (lift : D0.Physical.sampling p a b) (m : D0.Physical.Menus F)
+  (actual : ∀ (t : F.Tape), F.issued t ↔ D0.Physical.supplied m t) :
+  F.Conclusion ↔ ∀ (x : F.Field), F.image F.least x → F.image (D0.Physical.supplied m) x
+D0.Physical.restricted_execution {F : D0.GRFinish.Family} {q : ℕ → ℕ} {C : ℝ} (p : D0.Physical.Sequence F q C)
+  (a : D0.Physical.ChartData F) (b : D0.Physical.Mesh q C) (lift : D0.Physical.sampling p a b) (m : D0.Physical.Menus F)
+  (actual : ∀ (t : F.Tape), F.issued t ↔ D0.Physical.supplied m t)
+  (choices :
+    ∀ (t : F.Tape),
+      F.least t →
+        ∀ (k : ℕ) (i : D0.Resolution.Index F t k), ∃ plan ∈ m t k i, D0.Physical.safe (D0.Physical.ask F t k i) plan) :
+  F.Limits ∧ F.Admission ∧ F.Work ∧ F.Conclusion
+D0.Physical.physical_coverage {F : D0.GRFinish.Family} {q : ℕ → ℕ} {C : ℝ} (p : D0.Physical.Sequence F q C)
+  (a : D0.Physical.ChartData F) (b : D0.Physical.Mesh q C) (lift : D0.Physical.sampling p a b) :
+  (∀ (I : F.Tape → Prop), (F.give I).Admission → (F.give I).Conclusion) ∧ F.coverage
+D0.Physical.relay_execution {F : D0.GRFinish.Family} {q : ℕ → ℕ} {C : ℝ} (p : D0.Physical.Sequence F q C)
+  (a : D0.Physical.ChartData F) (b : D0.Physical.Mesh q C) (lift : D0.Physical.sampling p a b) (m : D0.Physical.Menus F)
+  (actual : ∀ (t : F.Tape), F.issued t ↔ D0.Physical.supplied m t) (wire : D0.Physical.independent_relays m) :
+  F.Limits ∧ F.Admission ∧ F.Work ∧ F.Conclusion
+D0.Physical.exchange_execution {F : D0.GRFinish.Family} {q : ℕ → ℕ} {C : ℝ} (p : D0.Physical.Sequence F q C)
+  (a : D0.Physical.ChartData F) (b : D0.Physical.Mesh q C) (lift : D0.Physical.sampling p a b) (m : D0.Physical.Menus F)
+  (actual : ∀ (t : F.Tape), F.issued t ↔ D0.Physical.supplied m t)
+  (wire :
+    ∀ (t : F.Tape) (k : ℕ) (i : D0.Resolution.Index F t k) (w : D0.Physical.Plan (D0.Physical.ask F t k i)),
+      D0.Physical.exchanges (D0.Physical.ask F t k i) w → w ∈ m t k i) :
+  F.Limits ∧ F.Admission ∧ F.Work ∧ F.Conclusion
+D0.Resolution.all_contacts {S : Set ℕ} (u : D0.Resolution.cofinal S) {C : ℝ} (pos : 0 < C) (F : ℕ → D0.GRFinish.Family)
+  (t : (j : ℕ) → (F j).Tape)
+  (z :
+    ∀ (j k : ℕ) (c : Fin ((F j).extraCopies (t j) k + 1)) (i : Fin 74) (s : Bool),
+      0 < ((F j).question (t j) k c i s).last.card)
+  {d : ℝ} (e : D0.Resolution.Estimate d fun j k => D0.Resolution.peak C j (F j) (t j) k) :
+  ((∀ j ∈ S, ∀ (K : ℕ), ∃ k ≥ K, D0.Resolution.atLevel (F j) (t j) k) ↔ d = 0) ∧
+    ((∀ j ∈ S, ∀ᶠ (k : ℕ) in Filter.atTop, D0.Resolution.atLevel (F j) (t j) k) ↔ d = 0)
+D0.Resolution.single_contacts (F : D0.GRFinish.Family) (t : F.Tape)
+  (z : ∀ (k : ℕ) (c : Fin (F.extraCopies t k + 1)) (i : Fin 74) (s : Bool), 0 < (F.question t k c i s).last.card)
+  {q : ℕ → ℕ} (u : D0.Resolution.cofinal (Set.range q)) {C d A : ℝ} (pos : 0 < C) (hd : 0 ≤ d) {e r h : ℕ → ℝ}
+  (err : Filter.Tendsto e Filter.atTop (nhds 0))
+  (rate : Filter.Tendsto (fun k => D0.Resolution.width (q k) * h k) Filter.atTop (nhds 0))
+  (ineq :
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      d - e k ≤ D0.Resolution.peak C (q k) F t k ∧ D0.Resolution.peak C (q k) F t k ≤ r k * d + A * h k) :
+  (∀ᶠ (k : ℕ) in Filter.atTop, D0.Resolution.atLevel F t k) ↔ d = 0
+D0.Resolution.sharp_history {q : ℕ → ℕ} {C : ℝ} (pos : 0 < C) :
+  D0.Resolution.cofinal (Set.range q) ↔
+    ∀ (d : ℝ) (p e : ℕ → ℝ),
+      0 ≤ d →
+        Filter.Tendsto e Filter.atTop (nhds 0) →
+          (∀ᶠ (k : ℕ) in Filter.atTop, d - e k ≤ p k) →
+            (∀ᶠ (k : ℕ) in Filter.atTop, D0.Resolution.width (q k) * p k ≤ C) → d = 0
+D0.Resolution.bounded_history {q : ℕ → ℕ} (b : ¬D0.Resolution.cofinal (Set.range q)) {C : ℝ} (pos : 0 < C) :
+  ∃ m,
+    0 < (1 / 2) ^ m ∧
+      ∀ (p : ℕ → ℝ),
+        Filter.Tendsto p Filter.atTop (nhds ((1 / 2) ^ m)) →
+          ∀ᶠ (k : ℕ) in Filter.atTop, D0.Resolution.width (q k) * p k < C
+D0.Resolution.sharp_raw {q : ℕ → ℕ} {C : ℝ} (pos : 0 < C) :
+  Filter.Tendsto (fun k => D0.Resolution.width (q k)) Filter.atTop Filter.atTop ↔
+    ∀ (p : ℕ → ℝ),
+      (∀ (k : ℕ), 0 ≤ p k) →
+        (∀ᶠ (k : ℕ) in Filter.atTop, D0.Resolution.width (q k) * p k ≤ C) → Filter.Tendsto p Filter.atTop (nhds 0)
+D0.Resolution.recurring_failure {q : ℕ → ℕ} {C : ℝ}
+  (fail : ¬Filter.Tendsto (fun k => D0.Resolution.width (q k)) Filter.atTop Filter.atTop) (pos : 0 < C) :
+  ∃ B m,
+    0 < B ∧
+      0 < (1 / 2) ^ m ∧
+        (∀ (K : ℕ), ∃ k ≥ K, D0.Resolution.width (q k) < B) ∧
+          ∀ (p : ℕ → ℝ),
+            Filter.Tendsto (fun k => D0.Resolution.width (q k) * |p k - D0.Resolution.target q B ((1 / 2) ^ m) k|)
+                Filter.atTop (nhds 0) →
+              (∀ᶠ (k : ℕ) in Filter.atTop, D0.Resolution.width (q k) * p k < C) ∧
+                ¬Filter.Tendsto p Filter.atTop (nhds 0)
+D0.Resolution.assembled (F : D0.GRFinish.Family) (a : F.Admission) (w : F.Work) {q : ℕ → ℕ} {C : ℝ}
+  (go : Filter.Tendsto (fun k => D0.Resolution.width (q k)) Filter.atTop Filter.atTop) (positive : 0 < C)
+  (z :
+    ∀ (t : F.Tape) (k : ℕ) (c : Fin (F.extraCopies t k + 1)) (i : Fin 74) (s : Bool),
+      0 < (F.question t k c i s).last.card)
+  (measured :
+    ∀ (t : F.Tape),
+      ∃ A err,
+        0 ≤ A ∧
+          Filter.Tendsto err Filter.atTop (nhds 0) ∧
+            ∀ᶠ (k : ℕ) in Filter.atTop,
+              (1 + ‖(F.stage t k).lift‖) * ‖(F.stage t k).normalized‖ ≤ A * D0.Resolution.peak C (q k) F t k + err k)
+  {Test : Type} (E : F.Field → Fin 42 → Test → ℝ)
+  (equations : ∀ (x : F.Field) (i : Fin 42), F.equation x i ↔ ∀ (v : Test), E x i v = 0)
+  (consistency :
+    ∀ (t : F.Tape) (x : F.Field),
+      F.tends t x →
+        ∀ (i : Fin 42) (u : Test),
+          ∃ v,
+            (∀ᶠ (k : ℕ) in Filter.atTop, ‖v k‖ ≤ 1) ∧
+              Filter.Tendsto (fun k => (F.stage t k).source (v k)) Filter.atTop (nhds (E x i u)))
+  (curved : ∃ x, F.curved x ∧ ∀ (i : Fin 42) (u : Test), E x i u = 0) (control : ∃ t x i u, F.tends t x ∧ E x i u ≠ 0)
+  (b : ℕ → ℝ) (budget : ∀ (k : ℕ), D0.Resolution.width (q k) * b k ≤ C)
+  (rounding :
+    ∀ (x : F.Field),
+      (∀ (i : Fin 42) (u : Test), E x i u = 0) →
+        ∃ t, F.liftCandidate t ∧ F.tends t x ∧ ∀ (k : ℕ), D0.Resolution.peak C (q k) F t k ≤ b k) :
+  F.Conclusion
+D0.M1Test.both_checked (x : D0.M1Test.Pair) :
+  (D0.M1Test.twoCall.issued x ↔
+      D0.M1Test.deliver D0.M1Test.extra x = true ∧ D0.M1Test.deliver D0.M1Test.extra (true, true) = true) ∧
+    (D0.M1Test.twoCall.tests x D0.GRFinish.Reading.possible ↔
+        (D0.M1Test.family D0.M1Test.extra).tests x D0.GRFinish.Reading.possible ∧
+          (D0.M1Test.family D0.M1Test.extra).tests (true, true) D0.GRFinish.Reading.possible) ∧
+      ∀ (n : ℕ) (v : (D0.M1Test.twoCall.stage x n).V) (h : D0.M1Test.History),
+        (D0.M1Test.twoCall.stage x n).paid v =
+          ∑ c, ∑ i, (D0.M1Test.twoCharges x n (c, i, true) h - D0.M1Test.twoCharges x n (c, i, false) h) * v c i
+D0.M1Test.no_internal_sector :
+  (∃ F, D0.M1Test.preservesCall F ∧ F.Admission ∧ F.Limits ∧ ∃ t, F.issued t) ∧
+    ¬∃ F, D0.M1Test.preservesCall F ∧ F.Limits ∧ F.Admission ∧ F.Work
+D0.M1Test.no_sector (F : D0.GRFinish.Family) (access : D0.M1Test.preservesCall F) :
+  ¬F.Conclusion ∧ ¬(F.Limits ∧ F.Admission ∧ F.Work)
+D0.Delivery.obstruction (F : D0.GRFinish.Family) (aliases : F.Tape → ℕ → Bool) (a : F.Admission) (l : F.Limits)
+  (w : F.Work) (ok : ∃ t, F.issued t ∧ ∀ (k : ℕ), aliases t k = true)
+  (fail : ∃ x, F.solves x ∧ ∀ (t : F.Tape), F.tends t x → ∃ k, aliases t k = false) :
+  have H := D0.Delivery.atOnePort F aliases;
+  (∃ t, H.issued t) ∧
+    H.Work ∧
+      H.Limits ∧ (∀ (t : H.Tape), H.issued t → H.tests t D0.GRFinish.Reading.possible) ∧ ¬H.Admission ∧ ¬H.Conclusion
+D0.Physical.admission (F : D0.GRFinish.Family) (a : D0.Physical.Library) : (D0.Physical.served F a).Admission
+D0.Physical.first_and_second (b : D0.Physical.Bill) :
+  D0.Physical.firstStop b ∧ D0.Physical.secondStop b ↔ D0.Physical.literal b
+D0.Physical.late_without_early :
+  D0.Physical.secondStop D0.Physical.attenuated ∧
+    ¬D0.Physical.firstStop D0.Physical.attenuated ∧ ¬D0.Physical.literal D0.Physical.attenuated
+D0.Physical.early_without_late :
+  D0.Physical.firstStop D0.Physical.tilted ∧
+    ¬D0.Physical.secondStop D0.Physical.tilted ∧ ¬D0.Physical.literal D0.Physical.tilted
+D0.Physical.work {F : D0.GRFinish.Family} {C : ℝ} {q : ℕ → ℕ} (a : D0.Physical.Sequence F q C) : F.Work
+D0.Physical.eliminate {F : D0.GRFinish.Family} (a : D0.Physical.ChartData F) (t : F.Tape) (x : F.Field)
+  (tx : F.tends t x) (h : Filter.Tendsto (fun k => ‖(F.stage t k).source‖) Filter.atTop (nhds 0)) :
+  a.Y t x = 0 ∧ F.solves x
+D0.Physical.compiled {F : D0.GRFinish.Family} {q : ℕ → ℕ} {C : ℝ} (p : D0.Physical.Sequence F q C)
+  (a : D0.Physical.ChartData F) (b : D0.Physical.Mesh q C) (lift : D0.Physical.sampling p a b)
+  (lib : D0.Physical.Library) :
+  (D0.Physical.served F lib).Limits ∧
+    (D0.Physical.served F lib).Admission ∧ (D0.Physical.served F lib).Work ∧ (D0.Physical.served F lib).Conclusion
+D0.Physical.same_execution {F : D0.GRFinish.Family} {q : ℕ → ℕ} {C : ℝ} (p : D0.Physical.Sequence F q C)
+  (a : D0.Physical.ChartData F) (b : D0.Physical.Mesh q C) (lift : D0.Physical.sampling p a b)
+  (lib : D0.Physical.Library) (actual : ∀ (t : F.Tape), F.issued t ↔ F.tests t (D0.Physical.runs lib)) :
+  F.Limits ∧ F.Admission ∧ F.Work ∧ F.Conclusion
+D0.Physical.start_334 (C A : ℝ) (pos : 0 < C) (large : 0 ≤ A) : ∃ J b, b.A = A ∧ b.h = D0.Physical.standardMesh J
+D0.Resolution.necessary_rate (F : D0.GRFinish.Family) (t : F.Tape) {q : ℕ → ℕ} {C : ℝ} (pos : 0 < C) {p m M d e : ℕ → ℝ}
+  (pm : ∀ (k : ℕ), 0 < M k) (tape : F.tests t D0.GRFinish.Reading.bound) (pair : D0.Resolution.two_sided F t q C p m)
+  (accuracy : ∀ᶠ (k : ℕ) in Filter.atTop, D0.Resolution.width (q k) / M k * |d k - M k * (p k + m k)| ≤ e k)
+  (err : Filter.Tendsto e Filter.atTop (nhds 0)) {a : ℝ} (diag : Filter.Tendsto d Filter.atTop (nhds a)) (B : ℝ)
+  (posB : 0 < B) (strict : 2 * C < B * |a|) : ∀ᶠ (k : ℕ) in Filter.atTop, D0.Resolution.width (q k) / M k < B
+D0.Resolution.no_recovery (F : D0.GRFinish.Family) (x : F.Field) (solution : F.solves x) {q : ℕ → ℕ} {M : ℕ → ℝ}
+  (pm : ∀ (k : ℕ), 0 < M k) (high : ∃ B, 36 < B ∧ ∀ (K : ℕ), ∃ k ≥ K, B ≤ D0.Resolution.width (q k) / M k)
+  (all :
+    ∀ (t : F.Tape),
+      F.liftCandidate t →
+        F.tends t x →
+          ∃ p m d e,
+            D0.Resolution.two_sided F t q 18 p m ∧
+              (∀ᶠ (k : ℕ) in Filter.atTop, D0.Resolution.width (q k) / M k * |d k - M k * (p k + m k)| ≤ e k) ∧
+                Filter.Tendsto e Filter.atTop (nhds 0) ∧ Filter.Tendsto d Filter.atTop (nhds 1)) :
+  ¬F.Limits
+D0.OpenClock.full_price {I : Type} [Fintype I] [DecidableEq I] (e : Equiv.Perm I) (B C : D0.OpenClock.Op (Fin 33))
+  (β z : ℝ) (m : ℕ) (P U : D0.OpenClock.Op I) (stable : (D0.OpenClock.move e) P = P) :
+  D0.OpenClock.price B C β z m P ((D0.OpenClock.move e) U) = D0.OpenClock.price B C β z m P U
+D0.OpenClock.change_needed {I : Type} [Fintype I] [DecidableEq I] (e : Equiv.Perm I) (B C : D0.OpenClock.Op (Fin 33))
+  (β z : ℝ) (m : ℕ) (p : I → ℂ) (U : D0.OpenClock.Op I)
+  (different :
+    D0.OpenClock.price B C β z m (Matrix.diagonal p) ((D0.OpenClock.move e) U) ≠
+      D0.OpenClock.price B C β z m (Matrix.diagonal p) U) :
+  ∃ i, p (e i) ≠ p i
+D0.OpenClock.opened_result (F : D0.GRFinish.Family) (factor : F.Tape → ℕ → ℝ) (a : F.Admission) (l : F.Limits) :
+  have H := D0.OpenClock.opened F factor;
+  H.Admission ∧ H.Limits ∧ ¬H.Work ∧ ¬H.Conclusion
+'D0.GRFinish.Family.sameFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0GRExecution.first_reading_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Foundation.VerificationCore.one_strategy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.contact_exact' depends on axioms: [propext, Quot.sound]
+'D0.M1Test.free_iff' depends on axioms: [propext, Quot.sound]
+'D0.M1Test.ticks_pos' depends on axioms: [propext, Quot.sound]
+'D0.M1Test.receipt_injective' depends on axioms: [propext]
+'D0.M1Test.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.comparison_M1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.disjoint' depends on axioms: [propext]
+'D0.M1Test.can_disagree' depends on axioms: [propext]
+'D0.M1Test.profile_exact' depends on axioms: [propext]
+'D0.M1Test.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.newest_pos' depends on axioms: [propext, Quot.sound]
+'D0.M1Test.meter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.gain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.project_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.contrast_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.amount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.defect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.component_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.component_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.all_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.mixed_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.solves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.small_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.stationary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.work_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.possible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.contact_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.admission_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.limits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.endpoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.positive_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.without_admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.without_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.without_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.instrument_M1' depends on axioms: [propext, Quot.sound]
+'D0.M1Test.no_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.prior_eq' depends on axioms: [propext]
+'D0.M1Test.produced_M1' depends on axioms: [propext]
+'D0.M1Test.internal' depends on axioms: [propext]
+'D0.M1Test.catalogue_does_not_select' depends on axioms: [propext, Quot.sound]
+'D0.M1Test.paid_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.any_calibration_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.measured_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.confirmed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.generated_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.same_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.early_decoder' depends on axioms: [propext, Quot.sound]
+'D0.M1Test.decoded' depends on axioms: [propext]
+'D0.M1Test.read_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.read_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.one_public_strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.length_range' depends on axioms: [propext, Quot.sound]
+'D0.M1Test.pulse_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.positive_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.response_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.read_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.same_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.keep_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.port_twice' depends on axioms: [propext]
+'D0.M1Test.first_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.two_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.route_access' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.route_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.route_solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.route_issued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.main_issued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.routed_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.routed_admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.routed_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.routed_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.eight_successes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.no_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.GRFinish.Family.source_from_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.GRFinish.Family.images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.GRFinish.Family.exact_admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.GRFinish.Family.exact_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.access' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.disjoint_repetitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.score_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.peak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.cofinal_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.stable_often' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.refusal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.bounded_leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.all_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.single_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.single_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.history_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.bounded_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.sharp_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.record_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.old_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.single_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.raw_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.width_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.recurring_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.sharp_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.historic_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.uniform_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.weak_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.counted_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.limits_from_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.both_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.both_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.focus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.uncompensated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.both_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.detected_everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.no_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.no_internal_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Delivery.enough_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Delivery.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Delivery.same_questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Delivery.exactly_when' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Delivery.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Delivery.applied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.executable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.schedule_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.menu_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.unit_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.second_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.first_and_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.late_without_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.early_without_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.weighted_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.below_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.panel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.panel_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.same_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.usual_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.start_334' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.upper_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.necessary_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Resolution.no_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.heat_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.on_scene' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.full_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.stable_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.zero_at_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.no_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.change_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.OpenClock.opened_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FrameTest.boost_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FrameTest.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FrameTest.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FrameTest.time_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FrameTest.block_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FrameTest.time_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FrameTest.temporal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FrameTest.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FrameTest.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.FrameTest.no_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.ports_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.ports_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.ports_still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.ports_issue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.coverage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.M1Test.exact_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.GRFinish.Family.range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.GRFinish.Family.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.GRFinish.Family.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.GRFinish.Family.exact_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.GRFinish.Family.all_admissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.provides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.actual_admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.physical_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.actual_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.restricted_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.relay_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.exchange_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.same_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.remap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.relays_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.one_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.exchange_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.old_scale_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.scale_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.estimate_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.one_old_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.repeated_refusal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.no_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.constant_on_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Physical.from_one_address' depends on axioms: [propext, Classical.choice, Quot.sound]
