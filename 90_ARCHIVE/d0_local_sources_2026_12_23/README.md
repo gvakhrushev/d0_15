@@ -15,6 +15,7 @@
 | Когда одного подтверждения на старом регистре достаточно для полной цены | [Конечное чтение и предел](../d0_m1_necessity_2026_12_23/independence/HISTORY_RU.md) | [Проверка границы применимости](../d0_m1_necessity_2026_12_23/independence/LongRead.lean) |
 | Что дают две линии при росте разрешения | [Результат для φ](deliveries/M1-GR-Phi-a74fad38d/RESULT_RU.md.txt) | [Проверки M1](../d0_m1_necessity_2026_12_23/REPLAY_RU.md) |
 | Чем независимость двух линий отличается от двух порядков | [Растущая цепь, §6.7](../d0_m1_necessity_2026_12_23/tower/GR_TOWER_RU.md#67-что-вынуждают-две-независимые-линии) | [Повторить для №334 и №474](../d0_m1_necessity_2026_12_23/tower/GR_TOWER_RU.md#8-как-проверить-вывод) |
+| Как перейти от оплаченных проб к слабому пределу и где возникает поправка | [Условия и две волны](../d0_m1_necessity_2026_12_23/independence/CURRENT_RU.md) | [Вычисления](../d0_m1_necessity_2026_12_23/independence/waves.py) · [Lean](../d0_m1_necessity_2026_12_23/independence/WeakRows.lean) |
 | Что теряется при сокращении измерений | [Опыты №478](../../05_EXPERIMENTS/CausalIntervals/README.md) | [Издание с исходными расчётами](edition/README.md) |
 | Воспроизводится ли сверка №474 | [Отчёт](deliveries/474_review_20261223/REVIEW_RU.md) | [Исходный порядок проверки](deliveries/474_review_20261223/REPLAY_RU.md) |
 | Что давал более ранний опыт с первым разрывом | [Исходный текст](https://github.com/gvakhrushev/d0_15/blob/24c12a0c63efd979202411acb7bc408ca060f2c0/02_REGISTRY/research/D0_GR_FIRST_BREAK_RU.md) | [Версия с семью расчётами и Lean](https://github.com/gvakhrushev/d0_15/tree/24c12a0c63efd979202411acb7bc408ca060f2c0/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18) |
@@ -30,10 +31,11 @@ python3 -B "$A/verify.py"
 python3 -B "$D/issuance/check_issuance.py"
 ~~~
 
-Для научных расчётов нужны два разных окружения Python 3.11. Для издания установите [его версии](edition/requirements.txt) и выполните первую команду. Для остальных установите [версии M1](../d0_m1_necessity_2026_12_23/requirements.txt) и подготовьте Lean по инструкции выше. Для сравнения с №474 его коммит должен быть в локальной истории Git.
+Для научных расчётов нужны два разных окружения Python 3.11. Для издания и расчёта на замкнутой истории установите [версии издания](edition/requirements.txt) с NumPy 2.4.6 и выполните первые две команды. При NumPy 2.0.2 на macOS умножение матриц в проверке замкнутой истории выдаёт предупреждение. В указанных версиях проверка проходит с предупреждениями, превращёнными в ошибки. Для остальных расчётов установите [версии M1](../d0_m1_necessity_2026_12_23/requirements.txt) и подготовьте Lean по инструкции выше. Для сравнения с №474 его коммит должен быть в локальной истории Git.
 
 ~~~sh
 python3 -B "$A/edition/replay.py" --fields --supplement
+python3 -B -W error "$A/papers/check_d0_closed_history_pressure.py"
 
 python3 -B "$D/issuance/check_two_questions.py"
 python3 -B "$D/replay.py" --python-only
