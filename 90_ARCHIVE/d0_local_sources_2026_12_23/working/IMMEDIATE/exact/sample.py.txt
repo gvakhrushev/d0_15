@@ -1,0 +1,58 @@
+"""Prepare integer readouts of the finite wave. Always certify by exact issuance."""
+from probe import *
+from functools import reduce
+from flint import fmpz_mat
+from pathlib import Path
+import pickle,math
+def approximations(vals,exps):
+    sz=len(vals)+1
+    rows=[[1]+list(vals)]
+    for j,e in enumerate(exps):
+        v=[0]*sz
+        v[j+1]=1<<e
+        rows.append(v)
+    print('begin numerical rounding',sz,min(exps),max(exps),time.ctime(),flush=True)
+    A=fmpz_mat(rows)
+    red=A.lll()
+    print('end numerical rounding',time.ctime(),flush=True)
+    best=[]
+    for i in range(sz):
+        t=abs(int(red[i,0]))
+        if t:
+            diff=max(abs(int(x)).bit_length()-exps[j] for j,x in enumerate(list(red.tolist()[i])[1:]))
+            best.append((diff,t.bit_length(),t))
+    return min(best)
+def get_data(B,frame):
+    file=Path(f'pre-{int(frame)}-{B}.pkl')
+    if file.exists():return pickle.loads(file.read_bytes())
+    markers=c.literal_retention()
+    w,vals,_=proxy(markers,B,frame)
+    file.write_bytes(pickle.dumps((w,vals)))
+    return w,vals
+def trunc(v,s):
+    return ((v+(1<<(s-1)))>>s) if s>0 else v<<(-s)
+def centred(x,e):
+    return ((x+(1<<(e-1)))%(1<<e))-(1<<(e-1))
+def chooseR(bits,B=2600):
+    w,vals=get_data(B,False)
+    q=22
+    data=sorted({abs(centred(trunc(v,B-bits-q),bits)) for v in vals}-{0})
+    eps,k,t=approximations(data,[bits]*len(data))
+    R=t<<q
+    print('R',eps,k,R.bit_length(),max(abs(centred(v*R,B)).bit_length()-B for v in vals),flush=True)
+    Path('r'+str(bits)+'.hex').write_text(hex(R))
+def chooseM(bits,rfile,B=14400,excess=0):
+    R=int(Path(rfile).read_text(),0)
+    H=R.bit_length()+excess
+    w,vals=get_data(B,True)
+    data=sorted({abs(centred(trunc(v*R*a,2*B-bits),bits)) for v in vals}-{0})
+    seq=[centred(trunc(v*a,B-bits-H),bits+H) for v in w]
+    eps,k,t=approximations(seq+data,[bits+H]*len(w)+[bits]*len(data))
+    m=t*a
+    print("M",k,m.bit_length(),max(abs(centred(v*R*m,2*B)).bit_length()-2*B for v in vals),
+          max(abs(centred(x*m,B)*R).bit_length()-B for x in w),flush=True)
+    Path('m'+str(bits)+'.hex').write_text(hex(m))
+if __name__=='__main__':
+    if sys.argv[1]=='R':chooseR(*map(int,sys.argv[2:]))
+    elif sys.argv[1]=='M':chooseM(int(sys.argv[2]),sys.argv[3],*map(int,sys.argv[4:]))
+    elif sys.argv[1]=='prepare':get_data(int(sys.argv[2]),True)

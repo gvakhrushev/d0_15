@@ -1,0 +1,25 @@
+from probe import *
+from fractions import Fraction as Q
+import pickle
+markers=c.literal_retention()
+R=int(Path(sys.argv[1]).read_text(),0)
+m=int(Path(sys.argv[2]).read_text(),0)
+print('trial at',time.ctime(),m.bit_length(),R.bit_length(),flush=True)
+w=centre(m)
+read=build(m,w)
+s=inspect.getsource(c.issued_differences)
+s=s.replace('total = 0','total = np.zeros(2,dtype=object)').replace('total += term','total[A] += term')
+s=s.replace('result.append([experiment(k, i)-centre for i in (-1, 1)])','''result.append([experiment(k, i)-centre for i in (-1, 1)])
+        zz=result[-1]
+        unitC=32*(2*m*R)**4
+        if k%8==0: print('step',k,time.ctime(),flush=True)
+        if any(any(row) for row in zz):
+            print(k,[[t.bit_length() for t in row] for row in zz], [sum(row).bit_length() for row in zz],[[float(Q(x*a*n*n,unitC)) for x in row] for row in zz],flush=True)
+''')
+s=s.replace(", 'weighted threshold')",", ('weighted threshold',k,inc,key,pos,j,(unit//2-abs(col[pos,j]-unit*column[pos,j])).bit_length()-scale.bit_length()))")
+d=dict(vars(c),Q=Q,R=R,time=time)
+exec(s,d)
+result=d['issued_differences'](n,read,markers,widths=(m,m*R),frame_width=a)
+Path(sys.argv[2]+'.trial').write_bytes(pickle.dumps(result))
+print('balanced zeros',sum(sum(row)==0 for z in result for row in z),flush=True)
+print({(i,s0):tuple(x*a*n*n*8//(32*(2*m*R)**4) for x in z) for i,row in enumerate(result) for s0,z in zip((-1,1),row) if any(z)},flush=True)

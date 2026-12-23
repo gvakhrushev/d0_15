@@ -1,0 +1,20 @@
+import sys,os,json,subprocess
+from pathlib import Path
+sys.path.insert(0,"tools")
+import gr_team as g
+p=Path(sys.argv[2])
+file=Path(sys.argv[1])
+b,expected=g.lean_queries(file.read_bytes())
+(p/'D0GRAudit.lean').write_bytes(b)
+lean=subprocess.check_output(["elan","which","lean"],text=True).strip()
+run=subprocess.run([lean,"-j2","-M4096","-DwarningAsError=true","--json",str(p/"D0GRAudit.lean")],
+                   env=dict(os.environ,LEAN_PATH=g.lean_paths("HEAD")),capture_output=True)
+if run.returncode:
+    print(run.stderr.decode()[:850])
+    print('\n'.join(row for row in run.stdout.decode().splitlines() if '"severity":"information"' not in row)[:2900])
+    raise ValueError("Lean check")
+reports=g.lean_audit(run.stdout,expected)
+out='\n'.join(json.loads(row)['data'] for row in run.stdout.decode().splitlines())+"\n"
+(p/"lean-audit.log").write_text(out)
+print('Lean audit',len(reports),sorted(set().union(*[set(v) for v in reports.values()])))
+print(*list(reports)[-7:],sep="\n")

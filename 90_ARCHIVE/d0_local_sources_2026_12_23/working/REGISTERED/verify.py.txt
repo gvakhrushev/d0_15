@@ -1,0 +1,70 @@
+"""Check unit of change in a separate, temporary index."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import os,sys,subprocess,re,collections
+sys.path.insert(0,"tools")
+import gr_firewall
+home=Path(sys.argv[1])
+files=sys.argv[2:]
+m,f,c=map(Path,files)
+proof=(home/"PROOF_RU.md").read_text()
+def log(s):
+    print(s)
+    with (home/"review.log").open("a") as fo:
+        print(s,file=fo)
+(home/"review.log").write_text("")
+old=lambda x:subprocess.check_output(["git","show","HEAD:"+str(x)]).decode()
+for x in f,c:
+    check=gr_firewall.python_checks if x==c else gr_firewall.lean_checks
+    a=check(old(x))
+    b=check(x.read_text())
+    log(f"{x.name} recognized prior {len(a)} current {len(b)} added {len(b-a)} missing {len(a-b)}")
+    if a-b:
+        for row in a-b: print(str(row)[:210])
+    assert gr_firewall.changed_check(old(x),x.read_text(),str(x))
+    assert x.read_bytes()==(home/"2026-12-18"/x.name).read_bytes()
+tags=collections.Counter(re.findall(r"\\tag\{([^}]+)\}",proof))
+log(f"Numbered formulas {len(tags)}, repeated tags {sorted(t for t,n in tags.items() if n>1)}")
+anchors=re.findall('<a id="([^"]+)">',proof)
+missing=set(re.findall(r'\]\(#([^)]+)\)',proof))-set(anchors)
+log(f"Anchors {len(anchors)}, unresolved {missing}")
+for a in set(anchors):
+    assert anchors.count(a)==1
+for j,ln in enumerate(proof.splitlines(),1):
+    if ln.count("$")%2 and not ln.endswith('$$'):
+        print('odd dollars at',j,ln[:90])
+st=[]
+for k,e in re.findall(r'\\(begin|end)\{([^\}]+)\}',proof):
+    if k=="begin":st.append(e)
+    else:
+        a=st.pop()
+        if a!=e:print("Mismatched",e,a)
+assert not st and proof.count('$$')%2==0
+for j,text in enumerate(proof.split('$$')[1::2]):
+    if text.count("{")!=text.count("}"):print('Unbalanced formula braces',j,text[:105])
+log("Display formulas "+str(proof.count('$$')//2))
+assert gr_firewall.parts(old(m))[0]==gr_firewall.parts(m.read_text())[0]
+log("Physical inputs unchanged, GR_closed=false")
+for fn in [home/"PROOF_RU.md",home/"D0_GR_CLOSURE_CONTRACT_RU.md"]:
+    for target in sorted(set(re.findall(r'https://github.com/gvakhrushev/d0_15/blob/([0-9a-f]{40})/([^\s)#]+)',fn.read_text()))):
+        a,b=target
+        if subprocess.run(['git','cat-file','-e',a+':'+b],capture_output=True).returncode:print("Missing reference",a,b)
+with TemporaryDirectory(prefix="d0-recheck-") as idx:
+    env=dict(os.environ,GIT_INDEX_FILE=str(Path(idx)/"index"))
+    def run(*args):
+        return subprocess.check_output(args,env=env)
+    run("git","read-tree","HEAD")
+    run("git","add","--",*files)
+    run("git","diff","--cached","--check")
+    log(run("git","diff","--cached","--stat").decode())
+    r=subprocess.run(["python3","-B","tools/gr_assembly.py","firewall","--cached"],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    out=r.stdout.decode()+"exit="+str(r.returncode)+"\n"
+    (home/"firewall.log").write_text(out)
+    log(out[:1300])
+    patch=home/"RESEARCH.patch"
+    patch.write_bytes(run("git","diff","--cached","--binary","HEAD","--",*files))
+    for ref in ["HEAD"]:
+        run("git","read-tree",ref)
+        run("git","apply","--cached","--check","--whitespace=error",str(patch))
+        log("Patch applies in a temporary index at "+run("git","rev-parse",ref).decode().strip())
+
