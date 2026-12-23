@@ -67,6 +67,26 @@ def starts():
     print("starts: Z=1, q=1-p^5; late-only common attenuation fails early")
 
 
+def returned(tail):
+    # One joint input (x,x) per word. The left list is advanced, the
+    # right one retained. Read the actual return bit before using any bill.
+    return [int((tail[c], a, b) == (a, b, c))
+            for a, b, c in product(range(4), repeat=3)]
+
+
+def signed_answers(a, b):
+    # Re-pair already read lists. No change to the physical wiring.
+    def comparisons(right):
+        return (sum(x and not y for x, y in zip(a, right)),
+                sum(y and not x for x, y in zip(a, right)))
+    direct = comparisons(b)
+    other = comparisons(b[2:] + b[:2])
+    require(direct == (2, 0) and other == (4, 2), "unsigned count changes")
+    signed = direct[0] - direct[1]
+    require(signed == other[0]-other[1], "signed count survives")
+    print("direct / re-paired (10, 01):", direct, other, "signed:", signed)
+    return signed
+
 def action():
     # Interpolation is linear in the spectral price. Check the first
     # mismatch exactly, avoiding subtraction of almost equal floats.
@@ -87,7 +107,10 @@ def action():
     unit = np.arange(4)
     jmid, jwork = -math.log1p(-gr.z*gr.p), -math.log1p(-gr.z)
     prices = []
-    for turn, tail in enumerate((unit, np.array([0, 2, 1, 3]))):
+    tails = (unit, np.array([0, 2, 1, 3]))
+    signed = signed_answers(*(returned(tail) for tail in tails))
+    per_match = 2 * 33 * (6 - 4)
+    for turn, tail in enumerate(tails):
         clock = gr.complete_birth([unit, unit, tail], turn, mode="port")
         actual = gr.whole_receipt(clock, turn)
         n, m = int(clock["ones"]), int(clock["middle"])
@@ -96,10 +119,10 @@ def action():
         exact(sp.simplify(combined - n*j1 - m*jp))
         moment = float(33*combined.subs({jp: jmid, j1: jwork}))
         require(abs(actual - moment) < 1e-11, "complete feedback at each sign")
-        prices.append((n, m, actual))
+        prices.append((n, m, float(actual)))
     (n0, m0, j0), (n1, m1, j2) = prices
     require(m0 == m1 and 33*(n1-n0) == 264, "actual count with two passes")
-    require(abs((j2-j0) - 264*jwork) < 1e-11, "signed comparison")
+    require(abs((j2-j0)/(per_match*jwork) - signed) < 1e-9, "response from old bits")
     print("both clocks (unit, birth p, feedback):", prices, "gain 264*j(1)")
 
 

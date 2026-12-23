@@ -60,6 +60,32 @@ theorem second_use {T X V : Type*} [Fintype T] [Fintype X]
     exact le_of_mul_le_mul_left (by linarith : (1-p)*1 ≤ (1-p)*γ^2) d
   · rw [q, Z]
 
+/-- A signed comparison of two Boolean outcomes has only one nonzero
+    scale. The sign follows the offered versions, not the chosen pairing
+    of their names. H is the common part of the price, s the loss per
+    missing match from (Ск33б, Ск86я.5), L the scale in (Ск43в). -/
+theorem same_response {I : Type*} [Fintype I]
+    (a b : I → Bool) (pair : I ≃ I) (read : Bool → Bool → ℝ)
+    (reverse : ∀ x y, read x y = -read y x) (sensitive : read true false ≠ 0)
+    (H s L : ℝ) (paid : 0 < s) (scale : 0 < L) :
+    (∑ i, read (a i) (b (pair i))) / (read true false * L) =
+    ((H - s * (∑ i, if b i then (1:ℝ) else 0)) -
+     (H - s * (∑ i, if a i then (1:ℝ) else 0))) / (s * L) := by
+  let bit (x : Bool) : ℝ := if x then 1 else 0
+  have single (x y : Bool) : read x y = read true false * (bit x - bit y) := by
+    cases x <;> cases y <;> simp [bit] <;>
+      linarith [reverse false false, reverse true true, reverse false true]
+  have eq : (∑ i, read (a i) (b (pair i))) =
+      read true false * ((∑ i, bit (a i)) - ∑ i, bit (b i)) := by
+    have reindex : (∑ i, bit (b (pair i))) = ∑ i, bit (b i) :=
+      Equiv.sum_comp pair (fun i => bit (b i))
+    rw [← reindex, ← Finset.sum_sub_distrib, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => single _ _
+  rw [eq]
+  unfold bit
+  field_simp
+  ring
+
 /-- The two moments reproduce the entire price including births. No
     assertion about the spectrum of other devices is used. -/
 theorem same_action {I : Type*} [Fintype I] (p H : ℝ) (eigen : I → ℝ) (j : ℝ → ℝ)
@@ -81,5 +107,6 @@ theorem same_action {I : Type*} [Fintype I] (p H : ℝ) (eigen : I → ℝ) (j :
 
 #print axioms first_use
 #print axioms second_use
+#print axioms same_response
 #print axioms same_action
 end D0.TwoQuestions
