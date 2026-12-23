@@ -21,7 +21,8 @@ CLOCK = ROOT / ("02_REGISTRY/research/sources/d0_gr_2026-11-18/"
                 "followups/2026-12-18/D0GRExecution.lean")
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted "
-           "Sparse Recurrence Joint Presence OneReturn Criterion TwoPorts Rays").split()
+           "Sparse Recurrence Joint Presence OneReturn Criterion TwoPorts Rays "
+           "Packets Minimax Relay Chain Retained Orientation Intervals Harmonic").split()
 
 
 def run(*args, cwd=ROOT, env=None):
@@ -90,6 +91,11 @@ def checks():
     print(json.dumps({key: value for key, value in data.items() if key != "signed"},
                      sort_keys=True, ensure_ascii=False))
     print(f"{len(data['signed'])} profiles with both sides of all 74 rows")
+    other = json.loads(run(sys.executable, "-B", "-W", "error", str(HERE / "series.py")))
+    print(json.dumps({key: val for key, val in other.items() if key != "centres"}))
+    for row in other["centres"]:
+        if row["k"] == 12:
+            print(row["profile"], row["peak"], row["legible"])
 
 
 def main():
