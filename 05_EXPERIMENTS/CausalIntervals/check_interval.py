@@ -122,6 +122,40 @@ def tensors(weights):
     print("All ten symmetric generators recovered from nine boosts including one trace.")
 
 
+def amplification():
+    # Compose the linear maps BEFORE taking absolute values. Bounds are for
+    # directional errors that can vary independently in the stated boxes.
+    inv = study.invT
+    col = M([g[i, j] for i, j in study.indices])
+    tr = col.T*inv
+
+    def sums(A):
+        result = []
+        for row in A.tolist():
+            # The independent signs of the input attain the upper bound.
+            signs = M([sp.sign(x) for x in row])
+            top = sum(map(abs, row))
+            check(M(row).dot(signs) == top, "worst signs")
+            result.append(top)
+        return result
+
+    check(tr == M([[Q(28, 3)]+[-Q(8, 9)]*6+[0]*3]), "seven-row trace")
+    check(sums(inv/3-5*col*tr/42) == [Q(8, 45)]*3+[Q(188, 135)]*3
+          +[Q(89, 63)]+[Q(187, 189)]*3, "pair error")
+    check(sums(-60*inv+6*col*tr) == [32]*3+[Q(752, 3)]*3+[36]+[228]*3,
+          "matter error")
+    check(sums(-24*tr) == [352], "wave error")
+    # Restrict to future unit directions with gamma <= 2. The Hessian below
+    # gives readings in [-1,1] and trace six. Five rays attain the bound.
+    witness = sp.diag(1, -Q(5, 3), -Q(5, 3), -Q(5, 3))
+    rays = [e0]+[M([2, a, b, a*b]) for a in (-1, 1) for b in (-1, 1)]
+    check([contracted(witness, v) for v in rays] == [1, -1, -1, -1, -1]
+          and (g*witness).trace() == 6, "sharp bounded-boost trace")
+    check(5*e0*e0.T-sum((v*v.T/4 for v in rays[1:]), sp.zeros(4)) == g,
+          "matching contraction")
+    print("Sharp box bounds on ten directions and trace bound at bounded boost verified.")
+
+
 def three_chains():
     # Integrate the volume weights of both subintervals at fixed middle X.
     # Keep the mixed linear terms that come from all three volume factors.
@@ -142,6 +176,59 @@ def three_chains():
             d3 = 3*avg(v) - 2100*total
             check(d3 == (4*(g*ric).trace()+14*contracted(ric, L[:, 0]))/315, "triple sign")
     print("Three-chain curvature coefficients from 26 conformal integrations verified.")
+
+
+def four_chains():
+    """Curvature check at fixed second point X, without using the field equations."""
+    X, tip = study.X, study.q
+    weight = past*future**2/20
+    check(avg(weight) == Q(1, 705600), "flat four-chain integral")
+    # Cross moment of the ordered pair in a unit diamond, from its first point.
+    ct = 20*avg(future*t*(t+Q(1, 2))/2)
+    cs = 20*avg(future*x*x/2)
+    check((ct, cs) == (-Q(3, 140), Q(1, 105)), "two distinct endpoints")
+
+    p, m = (X-tip)/2, (X+tip)/2
+    def tensor(centre, v, time, space):
+        return centre*centre.T+(time+space)*v*v.T-space*contracted(g, v)*g
+    before = tensor(p, X+tip, Q(1, 60), Q(1, 30))
+    after = tensor(m, tip-X, Q(17, 420), Q(2, 105))
+    cross = tensor(m, tip-X, ct, cs)
+    # At order two only the time entry and spatial trace of H and of d*d.T
+    # survive the rotations. The early interval has one point, the late one two.
+    for i in (e0, M([0, 1, 0, 0])):
+        for d, H in [(sp.zeros(4, 1), i*i.T), (i, sp.zeros(4))]:
+            coeff = contracted(H, X)+(H*(before+2*after)).trace()
+            coeff += d.dot(p)*d.dot(X)+2*d.dot(p+X)*d.dot(m)+contracted(cross, d)
+            d4 = 4*avg(contracted(H, X))-705600*avg(weight*coeff)
+            ric, _ = study.geometry(d, H)
+            r, u = (g*ric).trace(), ric[0, 0]
+            d2, d3 = (2*r+6*u)/315, (4*r+14*u)/315
+            check(1485*d4 == 28*r+108*u and 33*d4+70*d2 == 84*d3,
+                  "fourth count predicted by pairs and triples")
+    print("Four-chain density and field-independent cancellation verified.")
+
+
+def fixed_volume():
+    # At a(1)=1 start a unit radial spacelike geodesic orthogonal to the observer.
+    # t''(0)=-H and a(t)^2*x'=1. Compare the boundary to a flat ball of the
+    # same volume. Work with area divided by 4*pi throughout.
+    s, H = sp.symbols("s H")
+    a = 1-H**2*s**2/2
+    x = s+H**2*s**3/3
+    area = sp.series((a*x)**2, s, 0, 6).removeO()
+    volume = sp.integrate(area, (s, 0, s))
+    r = s-H**2*s**3/15
+    check(sp.series(volume-r**3/3, s, 0, 7).removeO() == 0, "same volume")
+    def inferred(flat):
+        return sp.expand(-15*(area-flat)).coeff(s, 4)
+    check(inferred(r**2) == 3*H**2 and inferred(s**2) == 5*H**2, "different spheres")
+    for p, J, expected in [(Q(1, 3), Q(2, 9), 0), (Q(3, 4), Q(1, 2), Q(15, 16)),
+                           (Q(1, 2), 0, Q(3, 4))]:
+        v1, v2 = J/Q(60), 17*J/Q(420)
+        matter = (405*v1+315*v2)/13
+        check(inferred(r**2).subs(H, p)-matter == expected, "area with fields")
+    print("Equal volume, equal geodesic radius and the flat time slice distinguished.")
 
 
 def homogeneous(report=True):
@@ -215,5 +302,8 @@ if __name__ == "__main__":
     graphs()
     weights()
     tensors(moments())
+    amplification()
     three_chains()
+    four_chains()
+    fixed_volume()
     homogeneous()
