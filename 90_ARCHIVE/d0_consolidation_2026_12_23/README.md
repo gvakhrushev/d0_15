@@ -14,21 +14,23 @@ python3 -B -W error 90_ARCHIVE/d0_m1_necessity_2026_12_23/issuance/check_issuanc
 
 ### Полный расчёт с исходными версиями
 
-[Исследовательская редакция от 23 декабря](https://github.com/gvakhrushev/d0_15/tree/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_local_sources_2026_12_23) входит в историю основной ветки. Она сохраняет совместимые версии исходных данных, книг и расчётов. В актуальном дереве оставлены более новые книги, проверки, решения о приёмке и состояния задач. Слияние историй не присваивает результатам статус доказанной физической теории. Для одной принятой семьи A–D сохраняются 16/16, прирост 0 и общий флаг `GR_closed=false`.
+[Исследовательская редакция от 23 декабря](https://github.com/gvakhrushev/d0_15/tree/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_local_sources_2026_12_23) входит в историю основной ветки. Она сохраняет совместимые версии исходных данных, книг и расчётов. В актуальном дереве оставлены более новые книги, проверки, решения о приёмке и состояния задач. Слияние историй не присваивает результатам статус доказанной физической теории. Для одной принятой семьи A–D сохраняются 16/16, прирост 0 и общий флаг `GR_closed=false`.
 
 | Что проверить | Сохранённая версия |
 |---|---|
-| Выдача, отказ, две оплаты и оба предела | [№482, §2в](https://github.com/gvakhrushev/d0_15/blob/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_m1_necessity_2026_12_23/TWO_QUESTIONS_RU.md#что-обязано-произойти-при-успешной-выдаче) |
-| Калибровка на одной паре и общий коэффициент материи | [Гипотезы и контроль](https://github.com/gvakhrushev/d0_15/blob/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/PRICE_RU.md) |
-| Что остаётся видно при задержке выдачи на пять тактов | [Проверка с памятью и её условия](https://github.com/gvakhrushev/d0_15/blob/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/DELAY_RU.md) |
-| Когда на старом регистре сохраняется хотя бы один вопрос и как это связано с полной ценой | [Условия и границы вывода](https://github.com/gvakhrushev/d0_15/blob/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/REGISTER_RU.md) |
-| Когда одного старого ответа достаточно для стационарности полной цены | [Условия и границы вывода](https://github.com/gvakhrushev/d0_15/blob/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/HISTORY_RU.md) |
-| Допуск наблюдателей и смена имён | [Растущая история, §6.7](https://github.com/gvakhrushev/d0_15/blob/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/GR_TOWER_RU.md#67-что-вынуждают-две-независимые-линии) |
-| Две линии и перестановка наблюдателей | [Схема и проверка для 2 044 пар](https://github.com/gvakhrushev/d0_15/blob/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_local_sources_2026_12_23/README.md#проверка-без-изменения-оригиналов) |
-| Полевые измерения, часы и дополнительные опыты №478 | [Программы и входы](https://github.com/gvakhrushev/d0_15/tree/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/05_EXPERIMENTS/CausalIntervals) |
+| Выдача, отказ, две оплаты и оба предела | [№482, §2в](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_m1_necessity_2026_12_23/TWO_QUESTIONS_RU.md#что-обязано-произойти-при-успешной-выдаче) |
+| Повторная проверка старого ответа | [Отказ от передачи](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_local_sources_2026_12_23/papers/D0_refusal_RU.pdf) · [Сохранение записи](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_local_sources_2026_12_23/papers/D0_retention_RU.pdf) |
+| Калибровка на одной паре и общий коэффициент материи | [Гипотезы и контроль](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/PRICE_RU.md) |
+| Что остаётся видно при задержке выдачи на пять тактов | [Проверка с памятью и её условия](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/DELAY_RU.md) |
+| Когда на старом регистре сохраняется хотя бы один вопрос и как это связано с полной ценой | [Условия и границы вывода](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/REGISTER_RU.md) |
+| Когда одного старого ответа достаточно для стационарности полной цены | [Условия и границы вывода](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/HISTORY_RU.md) |
+| Когда разрешён порядок старых запросов по всей таблице | [Условия и границы вывода](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/ANSWER_RU.md) |
+| Допуск наблюдателей и смена имён | [Растущая история, §6.7](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/GR_TOWER_RU.md#67-что-вынуждают-две-независимые-линии) |
+| Две линии и перестановка наблюдателей | [Схема и проверка для 2 044 пар](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_local_sources_2026_12_23/README.md#проверка-без-изменения-оригиналов) |
+| Полевые измерения, часы и дополнительные опыты №478 | [Программы и входы](https://github.com/gvakhrushev/d0_15/tree/fd80d82e2faa65689bf332030b143ab346fb7b31/05_EXPERIMENTS/CausalIntervals) |
 | Более ранний локальный вариант №334 | [Первый разрыв, его цена и возврат](https://github.com/gvakhrushev/d0_15/blob/24c12a0c63efd979202411acb7bc408ca060f2c0/02_REGISTRY/research/D0_GR_FIRST_BREAK_RU.md) |
-| Предыдущие формулировки из сохранённых патчей | [Исходные тексты и способ сверки](https://github.com/gvakhrushev/d0_15/blob/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_local_sources_2026_12_23/README.md#редакции-из-патчей) |
-| Проверка №474, электронное издание, прежние редакции и исходные тексты | [Указатель и команды](https://github.com/gvakhrushev/d0_15/blob/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_local_sources_2026_12_23/README.md) |
+| Предыдущие формулировки из сохранённых патчей | [Исходные тексты и способ сверки](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_local_sources_2026_12_23/README.md#редакции-из-патчей) |
+| Проверка №474, электронное издание, прежние редакции и исходные тексты | [Указатель и команды](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_local_sources_2026_12_23/README.md) |
 
 Для полной проверки указателя нужна история Git. Из корня репозитория можно открыть расчёт в отдельной новой папке. Первая команда ничего не записывает. Вторая создаёт рабочее дерево на [точной версии](SNAPSHOT) без переключения текущей ветки.
 
@@ -41,7 +43,7 @@ python3 -B "$C/verify.py" --worktree ../d0-replay
 
 ### Как восстановить один расчёт без исходного ZIP
 
-Выберите имя из первого столбца [programs.tsv](programs.tsv). Например, в комплекте `M1-CAUSAL` проверяется доступ к старому ответу. Вторая команда запускает расчёт после установки [зависимостей](https://github.com/gvakhrushev/d0_15/blob/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_m1_necessity_2026_12_23/requirements.txt).
+Выберите имя из первого столбца [programs.tsv](programs.tsv). Например, в комплекте `M1-CAUSAL` проверяется доступ к старому ответу. Вторая команда запускает расчёт после установки [зависимостей](https://github.com/gvakhrushev/d0_15/blob/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_m1_necessity_2026_12_23/requirements.txt).
 
 ```sh
 python3 -B 90_ARCHIVE/d0_consolidation_2026_12_23/verify.py --bundle M1-CAUSAL ../d0-causal
@@ -54,5 +56,5 @@ python3 -B 90_ARCHIVE/d0_consolidation_2026_12_23/verify.py --bundle M1-CAUSAL .
 
 * [heads.tsv](heads.tsv) фиксирует 56 имён на GitHub и 85 локальных имён в начале сверки. В строках `updated` учтены последующие изменения. В `tracking` попали сохранённые локально ссылки на прежние ветки. `detached` указывает на отдельные рабочие копии без ветки. Разные имена могут вести к одному коммиту.
 * В столбце `source` метка `main` означает вхождение в базовую версию [bf6c70ee7](https://github.com/gvakhrushev/d0_15/commit/bf6c70ee79696d6ce29da66126431122ca9c2432), `2026-12-04` — в [предыдущий архив](../d0_branch_recovery_2026_12_04/README.md), `replay` — в объединённый расчёт, `revision` — в другую сохранённую редакцию. Чтобы открыть историческую версию, добавьте к команде с `--worktree` параметр `--commit` с полным идентификатором из таблицы.
-* [sources.tsv](sources.tsv) перечисляет 781 исходный файл с точными идентификаторами содержимого. Файлы лежат в [архиве](https://github.com/gvakhrushev/d0_15/tree/3b9289839d78bcd3195dc4e0a80d81c64d1baf12/90_ARCHIVE/d0_local_sources_2026_12_23) относительно столбца `file`. В четырёх инструкциях `portable` личные пути заменены переменными окружения. Промежуточные версии и фрагменты служат для сравнения. Воспроизведение законченных программ описано в соответствующих разделах.
+* [sources.tsv](sources.tsv) перечисляет 783 исходных файла с точными идентификаторами содержимого. Файлы лежат в [архиве](https://github.com/gvakhrushev/d0_15/tree/fd80d82e2faa65689bf332030b143ab346fb7b31/90_ARCHIVE/d0_local_sources_2026_12_23) относительно столбца `file`. В четырёх инструкциях `portable` личные пути заменены переменными окружения. Промежуточные версии и фрагменты служат для сравнения. Воспроизведение законченных программ описано в соответствующих разделах.
 * Для старых заявок №202, №317 и №402 сохранены редакции и предыдущий архив. Для №334, №458, №461 и №469 доступны отдельные версии вывода. Состояния задач и независимые решения в основной ветке остаются прежними. Проверка исходного адреса пока использует ветку №334 на GitHub.
