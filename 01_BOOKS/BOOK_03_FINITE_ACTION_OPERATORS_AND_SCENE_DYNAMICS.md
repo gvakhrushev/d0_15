@@ -1826,6 +1826,53 @@ Omit the levels in $H$ and put $S_k=\sum_{t\le k,\ t\notin H} e_t$. Inductively 
 
 Summing over the labels gives $\sum_{k\le m} I_k\ge\sum_{k\le m}(b_k)_+$ for **every** $m$. On omitted levels only $I_k\ge0$ is needed. Summation by parts preserves the bound for any decreasing nonnegative weights, in particular $\mu p^k$. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) verifies the inequalities from the cut and count conditions (`split_masked_sum`, `address_prefix_minimum` and `address_weighted_minimum`). The [independent finite check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) generates trees from the root and label allocations separately through cost 8. It compares 127,807 feasible pairs of count lists, including all 695 requested lists.
 
+### The work of choosing a question
+
+Consider the [single final test in Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#can-three-messages-be-enough). Start from any of four bit pairs. Letter $a$ flips the first bit and $b$ the second. The holder asks whether both bits are set at the end. The writer sends one exact message before learning the word. Hold the input, test, moves and decoder access fixed. Vary the public promise about the word.
+
+A word containing $i$ letters $a$ and $j$ letters $b$ singles out the initial pair $(1-i\bmod 2,1-j\bmod 2)$. Take $k$ distinct such pairs over the allowed words. Each addressed pair has its own answer row. All unaddressed pairs have the same zero row. Thus the exact message count is $\min(4,k+1)$.
+
+**Exact work.** Charge fixed positive amounts $\alpha,\beta$. Require total work **equal** to a known attainable $t$. Permit every word with this total. If $\alpha i+\beta j=t$ has one nonnegative integer solution, two messages suffice and are necessary. With two or more solutions the minimum is three.
+
+Indeed any three solutions are collinear. Their determinant of differences vanishes modulo two. In the binary plane any three distinct points are noncollinear, so at most two parities occur. If two different solutions have the same parity, their midpoint is another integer solution. Repeat on a shorter segment until the endpoints differ modulo two. This proves the exact count even for real charges. With unit charges every positive fixed length gives three. At prices one and two, every integer work total from two on gives three.
+
+**A deadline.** If all words of work at most two are possible, the empty word and the two single letters already require four messages. Even without the empty word, take the complete cut $aa,ab,b$ at deadline three from [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct). The three target pairs are distinct. At exact work three the words $aaa,ab,ba$ have only two targets.
+
+More generally, take the leaves of any finite full binary tree with at least one split. Two deepest siblings address distinct pairs of the same parity of bit sum. The parity of the bit sum equals the word length modulo two. If all leaf lengths have the same parity, there are just two targets and three messages suffice. Otherwise a third target occurs, forcing four. This test needs no probabilities.
+
+**Least mean work to make four messages necessary.** Now draw the request independently with probabilities $p,p^2$ and letter costs one and two. Require exact success on every leaf. Count only the work of drawing the word. Let $\mu=p+2p^2$. The following two trees attain the lower bounds.
+
+| Words | Last cost | Mean work |
+|---|---:|---:|
+| $aa,ab,b$ | 3 | $\mu(1+p)=\sqrt5$ |
+| $a,ba,bb$ | 4 | $\mu(1+p^2)=5p^2$ |
+
+The first split costs $\mu$ in expectation and leaves only two targets. At least one child must split again, costing another $\mu$ times its probability. At deadline three the expensive child cannot split. At any later integer deadline splitting that less probable child attains the unrestricted minimum. [Lean](../03_FORMALIZATION/D0/Synthesis/FutureQuestions.lean) verifies the count for arbitrary menus, the exact-work theorem and the two attained bounds (`menu_minimum`, `exact_work`, `price_of_four`, `attained`). The four-state task uses independent letters to choose the question. Sending the message, retaining the old name and executing the requested physical moves may carry separate costs.
+
+### How many readings identify the law?
+
+In the [four readings of Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#can-a-single-record-identify-the-operations) each terminal question uses a fresh copy of the same preparation. The detector is fixed and initially uncalibrated. Assume only a group of at most eight transformations. Require a test that never accepts a different law and always accepts the reference moves $i,j$ with any detector that separates the signs of each role. Charge one for $a$ and two for $b$. Impose a deadline **per word**, and count one reading per word. Intermediate bits are unavailable here.
+
+| Deadline | Fewest terminal readings for this test | Words |
+|---:|---:|---|
+| At most 3 | Impossible | None |
+| 4 | 5 | empty, $aa,bb,ab,ba$ |
+| 5 or more | 4 | $a,aaa,abb,bab$ |
+
+At deadline four require $aa,bb$ each to change the initial bit and $ab,ba$ to differ. As in Book 01 this proves that neither generator squares to the identity and the two do not commute. Both schedules meet the requirement. A constant detector cannot identify any law.
+
+**Lower bound.** It suffices to keep the two specified commands and consider eight admissible group laws. Use two bits $i,j$ for the role and one bit $s$ for the sign. Add the roles modulo two. To the sum of the signs of two factors with roles $(i,j),(k,l)$ add
+
+$$
+ uik+vjl+w jk,\qquad (u,v,w)\in\mathbb F_2^3.
+$$
+
+Bilinearity gives associativity, the zero triple is the identity and the square of every element is central of order at most two. Take $a,b$ on the first and second axes with sign zero. Their square signs are $u,v$ and their order difference is $w$. Only $(1,1,1)$ gives $Q_8$. The others commute or have an involution on one of these axes independent of the central sign.
+
+Read the sign with an unknown offset on each final role. This permits all sixteen detectors separating every sign pair. For a fixed word the role depends only on the two parities. Its sign is linear in $(u,v,w)$. The first reading on any role can be matched by choosing its offset. Each later reading of that role supplies at most one independent equation. Thus fewer than four readings leave a rival even if the observer chooses the next word adaptively. Match the replies on the observed branch, and the choices agree too.
+
+Four readings must all land on one role. To see $v$ one needs two occurrences of $b$. At cost four the only such word is $bb$. Its role is zero. No word of cost at most four ending on that role contains both letters, so $w$ stays hidden. Below four even $v$ is invisible. The [finite check](../04_CERTIFICATES/vp_q8_dedekind_minimality.py) tests the two schedules and all eight alternatives. These costs do not apply to the uninterrupted record, where each command also leaves an intermediate reading.
+
 ## Apparatus — sources & open obligations
 
 The endnotes identify the historical GOLDEN sources. The hypotheses and limits stated in the text govern their use.

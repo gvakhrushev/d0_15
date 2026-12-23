@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Exact finite controls for the Lean spectral scene recognition theorem.
+"""Book 02 §02.34a. Recognize a simple graph by rank or short histories.
 
-The strongest universal proof is D0.Synthesis.DenseOperatorSceneRigidity. This independent
-integer-arithmetic certificate exhausts all labelled simple graphs through six
-vertices, checks the scene under relabelling, and supplies a 33-vertex rival
-with the same second and third moments but higher rank. It does not use data
-fitting or floating-point eigenvalue thresholds.
+Run without arguments to check the two sharp thresholds, all comparison
+partitions and all simple graphs through six vertices. The universal proofs
+are in DenseOperatorSceneRigidity, WalkSceneRecognition and VerifiedScene.
 """
 from __future__ import annotations
 
 import argparse
 import itertools
+import json
 import math
 import random
 
@@ -76,6 +75,21 @@ def exhaustive_small_graphs():
             for bit, (i, j) in enumerate(pairs):
                 a[i][j] = a[j][i] = (mask >> bit) & 1
             tested += 1
+            record = count_walks(a)
+            # Independent count on unordered triples. B = 0 is equivalent
+            # to comparison by distinct rows, including disconnected cases.
+            one = sum(a[i][j]+a[j][k]+a[k][i] == 1 for i, j, k in triangles)
+            full = all(a[i][j] == (a[i] != a[j]) for i, j in pairs)
+            if (record["single_edge_triples"] != one or (one == 0) != full
+                    or (record["witness"] is None) != full):
+                raise ValueError(f"single-edge test at n={n}, mask={mask}")
+            if n == 6:
+                # Fixed parts {0,1}, {2,3}, {4,5}. No symmetry restriction.
+                cross = all(any(a[i+p][j+q] for p, q in itertools.product(range(2), repeat=2))
+                            for i, j in ((0, 2), (0, 4), (2, 4)))
+                same = all(a[i] == a[i+1] for i in (0, 2, 4))
+                if (cross and same) != all(a[i][j] == (i//2 != j//2) for i, j in pairs):
+                    raise ValueError(f"fixed parts at mask={mask}")
             if not all(map(any, a)):
                 continue
             triangle = next(((i, j, k) for i, j, k in triangles
@@ -94,11 +108,145 @@ def readings(a):
     return len(a), rank(a), *moments(a)
 
 
+
+def count_walks(a):
+    """Independent count by endpoints. Rows are indexed from zero."""
+    if not isinstance(a, list) or any(
+            not isinstance(r, list) or len(r) != len(a)
+            or any(type(b) is not int or b not in (0, 1) for b in r) for r in a):
+        raise ValueError("expected a square matrix of zeros and ones")
+    if any(r[i] or any(r[j] != a[j][i] for j in range(i)) for i, r in enumerate(a)):
+        raise ValueError("expected a simple undirected graph")
+    sites = set(range(len(a)))
+    neighbors = [{j for j, b in enumerate(row) if b} for row in a]
+    steps = walks = closed = gaps = 0
+    witness = None
+    for i, left in enumerate(neighbors):
+        for j in left:
+            right = neighbors[j]
+            steps += 1
+            walks += len(right)
+            closed += len(left & right)
+            missed = sites - left - right
+            gaps += len(missed)
+            if missed and witness is None:
+                witness = [i, j, min(missed)]
+    if (gaps != len(a)*steps - 2*walks + closed
+            or steps % 2 or closed % 6 or gaps % 2):
+        raise AssertionError("inconsistent ordered counts")
+    return dict(sites=len(a), edges=steps//2, triangles=closed//6, all_walks=walks,
+                no_return=walks-steps, single_edge_triples=gaps//2, witness=witness)
+
+
+def profile_sizes():
+    """All sorted positive multiplicities with 1287 triples of distinct rows."""
+    def extend(sizes, n, e, t):
+        if t == 1287:
+            yield sizes
+            return
+        # At least one more class is needed. It contributes k*e triangles.
+        for k in range(sizes[-1], (1287-t)//e+1):
+            yield from extend(sizes+(k,), n+k, e+n*k, t+e*k)
+
+    # For the first three sizes a <= b <= c we have a^3 <= a*b^2 <= 1287.
+    for a in itertools.count(1):
+        if a**3 > 1287:
+            break
+        for b in range(a, math.isqrt(1287//a)+1):
+            yield from extend((a, b), a+b, a*b, 0)
+
+
+def profile_table():
+    out = []
+    for sizes in profile_sizes():
+        n = sum(sizes)
+        edges = sum(math.prod(c) for c in itertools.combinations(sizes, 2))
+        triangles = sum(math.prod(c) for c in itertools.combinations(sizes, 3))
+        walks = sum(k*(n-k)**2 for k in sizes)
+        if triangles != 1287 or walks != n*edges+3*triangles:
+            raise AssertionError(sizes)
+        out.append(dict(sizes=sizes, sites=n, edges=edges, triangles=triangles,
+                        no_return=walks-2*edges, all_walks=walks))
+    return sorted(out, key=lambda r: r["edges"])
+
+
+def compatible(table, lo, hi, *, walks):
+    """Every nonreturn is counted once. Any subset of returns can be included."""
+    if not 0 <= lo <= hi:
+        raise ValueError("expected two ordered nonnegative integers")
+    if walks:
+        return [r for r in table if lo <= r["all_walks"] and r["no_return"] <= hi]
+    return [r for r in table if lo <= r["edges"] <= hi]
+
+
+def check_histories(scene, isolate, balanced):
+    observed = count_walks(scene)
+    if observed != dict(sites=33, edges=359, triangles=1287, all_walks=15708,
+                        no_return=14990, single_edge_triples=0, witness=None):
+        raise AssertionError(observed)
+    # Keep both other readings when one is removed. At exactly 18 missed
+    # ordered walks the third graph defeats both lower bounds.
+    rival = tripartite((10, 10, 13))
+    rival[0][10] = rival[10][0] = 0
+    for i, a in enumerate((isolate, balanced, rival)):
+        r = count_walks(a)
+        for key, bound in (("all_walks", 15691), ("no_return", 14973)):
+            holds = (r["sites"] <= 33, r["triangles"] <= 1287, r[key] >= bound)
+            if holds != tuple(j != i for j in range(3)):
+                raise AssertionError((r, holds))
+    r = count_walks(rival)
+    if (r["edges"], r["triangles"], r["all_walks"], r["no_return"],
+            r["single_edge_triples"]) != (359, 1287, 15690, 14972, 18):
+        raise AssertionError(r)
+    x, y, z = r["witness"]
+    if not (rival[x][y] and not rival[x][z] and not rival[y][z]):
+        raise AssertionError("bad rejection witness")
+    # A repeated path must never move 15690 distinct paths past 15691.
+    sample = [(i, j, k) for i, row in enumerate(rival) for j, left in enumerate(row)
+              if left for k, right in enumerate(rival[j]) if right]
+    sample.append(sample[0])
+    if (len(sample), len(set(sample))) != (15691, 15690):
+        raise AssertionError("distinct walks")
+    print("PASS 17 missing ordered walks allowed, 18 admit a rival", r)
+
+    table = profile_table()
+    if len(table) != 20 or len({q["sizes"] for q in table}) != 20:
+        raise AssertionError("profile count")
+    target = (9, 11, 13)
+    for walks, lo, hi in ((False, 330, 362), (True, 14719, 16565)):
+        def sizes(l, h):
+            return [q["sizes"] for q in compatible(table, l, h, walks=walks)]
+        if (sizes(lo, hi) != [target] or sizes(lo-1, lo-1) != [(3, 5, 6, 19)]
+                or sizes(hi+1, hi+1) != [(3, 3, 7, 24)]):
+            raise AssertionError((walks, lo, hi))
+    print("PASS full comparison, 20 partitions, four sharp endpoints")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mutate", action="store_true", help="Remove one edge. Must fail.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--mutate", action="store_true", help="remove one edge, must fail")
+    mode.add_argument("--matrix", type=argparse.FileType(), help="JSON adjacency matrix, - for stdin")
+    mode.add_argument("--edges", type=int, nargs=2, metavar=("LOW", "HIGH"),
+                      help="full comparison, 1287 triangles, inclusive edge count bounds")
+    mode.add_argument("--walks", type=int, nargs=2, metavar=("LOW", "HIGH"),
+                      help="same, with bounds on walks counting any subset of returns")
+    args = parser.parse_args()
+    if args.matrix or args.edges or args.walks:
+        try:
+            if args.matrix:
+                result = count_walks(json.load(args.matrix))
+            else:
+                matches = compatible(profile_table(), *(args.edges or args.walks),
+                                     walks=args.walks is not None)
+                result = dict(assumptions="full profile comparison, exactly 1287 triangles",
+                              matches=matches)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(result))
+        return 0
     scene = tripartite((9, 11, 13))
-    if parser.parse_args().mutate:
+    if args.mutate:
         scene[0][9] = scene[9][0] = 0
     if readings(scene) != (33, 3, 718, 7722):
         raise ValueError("wrong scene rank or moments")
@@ -127,6 +275,7 @@ def main() -> int:
             raise ValueError(f"{omitted} control: {measured}")
         print(f"PASS removing {omitted} admits {measured}")
 
+    check_histories(scene, isolate, balanced)
     triples = [t for t in itertools.combinations_with_replacement(range(1, 34), 3)
                if sum(t) <= 33 and sum(i*j for i, j in itertools.combinations(t, 2)) == 359]
     if triples != [(9, 11, 13)] or not (33**2 // 4 < 359 and 32**2 // 3 < 359):

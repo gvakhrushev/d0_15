@@ -28,8 +28,8 @@ structure ClaimMapEntry where
 
 def claimMap : List ClaimMapEntry :=
   [
-    { claimId := "D0-DENSE-OPERATOR-SCENE-RIGIDITY-001", moduleName := "D0.Synthesis.DenseOperatorSceneRigidity",
-      theoremName := "dense_passport_triangle;dense_passport_no_isolates;dense_operator_recovers_scene;recoveredGraphIso;scene_passport_inhabited",
+    { claimId := "D0-DENSE-OPERATOR-SCENE-RIGIDITY-001", moduleName := "D0.Synthesis.DenseOperatorSceneRigidity;D0.Synthesis.WalkSceneRecognition;D0.Synthesis.VerifiedScene",
+      theoremName := "dense_passport_triangle;dense_passport_no_isolates;dense_operator_recovers_scene;recoveredGraphIso;scene_passport_inhabited;loopCount_eq_trace;profile_balance;walks_recover_scene;profile_readings;verified_scene",
       leanStatus := "LEAN_PROVED", releaseStatus := "CORE-FORMALIZED", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001", moduleName := "D0.Synthesis.TopHodgeInverseSpectralRigidity",
       theoremName := "zoneRootPolynomial_vieta;zoneRootPolynomial_roots;unordered_nat_triple_eq_of_VET_eq;equal_topHodge_data_force_equal_VET;topHodge_inverse_spectral_rigidity;topHodge_data_do_not_choose_zone_labels;without_H_inverse_rigidity_fails;without_M2_inverse_rigidity_fails;without_D_inverse_rigidity_fails;topHodge_inverse_spectral_rigidity_synthesis",
@@ -586,8 +586,8 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-BOOK04-SELECTORS-002", moduleName := "D0.Matter.Book04CombinatorialSelectorOrigins",
       theoremName := "electroweak_selector_radius_from_omega8;proton_readout_selector_radius_from_high_gain;beta_unlock_selector_radius_from_weak_unlock",
       leanStatus := "LEAN_PROVED", releaseStatus := "CORE-FORMALIZED", status := ClaimStatus.leanCoreProved },
-    { claimId := "D0-Q8-DEDEKIND-MINIMALITY-001", moduleName := "D0.Claims.Q8DedekindMinimality;D0.Foundation.CascadeFloorOrderMemory",
-      theoremName := "Claims.q8_dedekind_minimality;Foundation.orderEncoded_quaternion_of_normal;Foundation.quaternion_subgroup_normal;Foundation.quaternion_table",
+    { claimId := "D0-Q8-DEDEKIND-MINIMALITY-001", moduleName := "D0.Claims.Q8DedekindMinimality;D0.Foundation.CascadeFloorOrderMemory;D0.Synthesis.OneRecord",
+      theoremName := "Claims.q8_dedekind_minimality;Foundation.orderEncoded_quaternion_of_normal;Foundation.quaternion_subgroup_normal;Foundation.quaternion_table;Foundation.quaternion_of_four;typed_step;trial_work;one_record;calibration;calibration_unique;seven_iff;identify_signed",
       leanStatus := "LEAN_PROVED", releaseStatus := "CORE-FORMALIZED", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-WINDOW44-GROUP-SPECTRUM-001", moduleName := "D0.Claims.Window44GroupSpectrum",
       theoremName := "window44_group_spectrum",
@@ -1381,8 +1381,8 @@ def claimMap : List ClaimMapEntry :=
     { claimId := "D0-INVARIANT-GENERATION-BRIDGE-001", moduleName := "D0.Claims.InvariantGenerationBridge",
       theoremName := "bridge_projector_eq;invariant_generation_bridge",
       leanStatus := "LEAN_PROVED", releaseStatus := "PROOF-TARGET", status := ClaimStatus.openObligation },
-    { claimId := "D0-GAP-E-PORT-EXHAUSTION-001", moduleName := "D0.Tower.PortPowerExhaustion",
-      theoremName := "port_power_exhaustion",
+    { claimId := "D0-GAP-E-PORT-EXHAUSTION-001", moduleName := "D0.Tower.PortPowerExhaustion;D0.Foundation.CascadeFloorOrderMemory;D0.Synthesis.FutureQuestions",
+      theoremName := "port_power_exhaustion;Foundation.sign_recovery_iff;Foundation.sign_recovery_quaternion;missing_one_iff;visible_depth;blind_iff_short;current_test;two_or_four;product_role;two_shifts;sign_blind;eight_iff;one_test_minima;role_extensions;outputs_eq_range;observed_extensions;menu_minimum;exact_work;exact_clocks;tree_minimum;price_of_four;attained",
       leanStatus := "LEAN_PROVED", releaseStatus := "PROOF-TARGET", status := ClaimStatus.openObligation },
     { claimId := "D0-DETECTION-SCENE-BOUND-EQUIVALENCE-001", moduleName := "D0.Synthesis.DetectionSceneBoundEquivalence",
       theoremName := "zone13Bound_iff_capabilityCount_le_two;zone13Bound_iff_primitiveCount_le_two;two_capabilities_seal_zone13;three_capabilities_reopen_zone17;third_port_alphabet_and_zone;three_capability_primitive_count;history_realizes_third_atom;history_outside_current_data_detector;current_data_detector_excludes_history;history_capability_reopens_gap_e;detection_scene_bound_equivalence",

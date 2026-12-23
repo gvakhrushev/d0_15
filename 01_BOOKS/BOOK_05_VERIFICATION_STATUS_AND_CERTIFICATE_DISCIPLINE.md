@@ -124,7 +124,7 @@ A finite exhaustive check can prove a finite theorem. A fit on the data used to 
 
 ## 05.5 Claim object schema
 
-Use the existing [registry](../02_REGISTRY/claims.csv) and linked proof, without a second status table.
+Read the [registry](../02_REGISTRY/claims.csv) alongside the cited proof. Run `python3 -B tools/research_find.py --status-since be88bf4e8` to compare the working register by ID with the snapshot of 20 December 2026. Any local commit can take its place. The counts cover all changes to declared statuses and explicit assumptions. Use `--limit` to show more than eight records and `--json` to see both statements. A change of status may reflect a narrower claim.
 
 - `claim_id`, `book` and `section` locate the statement. [Aliases](../02_REGISTRY/aliases.csv) preserve historical names. Follow a canonical target only when one is supplied.
 - `lean_module` and `lean_theorem` locate the formal statement. `python_cert` names a check. Verify the mathematical hypotheses even if a name resolves.

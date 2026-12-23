@@ -1,6 +1,6 @@
 import D0.Claims.Q8DedekindMinimality
 import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Index
+import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
 
@@ -8,12 +8,17 @@ import Mathlib.GroupTheory.SpecificGroups.Quaternion
 # Operation order and the eight-element bound
 
 Two commuting counters erase order. Both S₃ and Q₈ witness that order can
-be encoded. The second test in Book 01 §01.7.1A is normality. A nontrivial
+be encoded. Book 01 §01.7.1A first tests normality. A nontrivial
 commutator then lies in both cyclic subgroups. The size bound leaves
 only the shared square. This yields the two quaternion relations, an
 explicit isomorphism and a check against the actual signed-unit table.
 
-The operations and the normality requirement need a physical justification.
+Four terminal readings from the same preparation can also establish
+normality of the two required cycles. This needs no separate sign label.
+A further test compares every sign reading against all left translations.
+It uses the same shared-square proof with the sign in place of the
+commutator. The operations and the choice of required test still need
+a physical justification.
 -/
 
 namespace D0.Foundation
@@ -59,6 +64,59 @@ open Subgroup
 open scoped commutatorElement
 variable {G : Type*} [Group G] {x y z : G}
 
+
+/-! ## Complete future answers from one sign reading
+
+After the record is issued the holder may select any left translation.
+The same binary detector must work before and after a change of sign.
+Its calibration may be unknown to the designer of the test family,
+but the reader can use the chosen detector's actual response table. -/
+
+/-- A right period preserves the reading after every left translation. -/
+def periods (f : G → Bool) : Subgroup G where
+  carrier := {d | ∀ u, f (u*d) = f u}
+  one_mem' := fun u => by simp
+  mul_mem' := by
+    intro a b ha hb u
+    rw [← mul_assoc, hb (u*a), ha u]
+  inv_mem' := by
+    intro a ha u
+    simpa using (ha (u*a⁻¹)).symm
+
+/-- For every detector seeing the sign at even one point, distinct
+states must disagree on at least one permitted continuation. -/
+def SignRecovery (z : G) : Prop :=
+  ∀ f : G → Bool, (∃ u, f (u*z) ≠ f u) →
+    Function.Injective fun x u => f (u*x)
+
+/-- A failed test supplies a detector: membership in the cyclic subgroup
+of an offending difference. This equivalence does not require finiteness. -/
+theorem sign_recovery_iff (z : G) :
+    SignRecovery z ↔ ∀ d : G, d ≠ 1 → z ∈ zpowers d := by
+  classical
+  constructor
+  · intro ok d hd
+    by_contra bad
+    let S := zpowers d
+    let f := fun x => decide (x ∈ S)
+    have signal : f (1*z) ≠ f 1 := by simp [f,S,bad]
+    apply hd
+    apply ok f ⟨1,signal⟩
+    funext u
+    have same : u*d ∈ S ↔ u ∈ S :=
+      ⟨fun h => by simpa using S.mul_mem h (S.inv_mem (mem_zpowers d)),
+       fun h => S.mul_mem h (mem_zpowers d)⟩
+    simp [f,same]
+  · rintro test f ⟨v,hv⟩ x y e
+    by_contra ne
+    have diff : x⁻¹*y ≠ 1 := fun h => ne (inv_mul_eq_one.mp h)
+    have period : x⁻¹*y ∈ periods f := by
+      intro u
+      simpa [mul_assoc] using (congrFun e (u*x⁻¹)).symm
+    have stable : zpowers (x⁻¹*y) ≤ periods f := zpowers_le.mpr period
+    have hz : z ∈ periods f := stable (test _ diff)
+    exact hv (hz v)
+
 private theorem outside_powers (hxy : x * y ≠ y * x) : y ∉ zpowers x := by
   intro h
   obtain ⟨i, rfl⟩ := mem_zpowers_iff.mp h
@@ -66,20 +124,22 @@ private theorem outside_powers (hxy : x * y ≠ y * x) : y ∉ zpowers x := by
 
 variable [Finite G]
 
+private theorem proper_index (hxy : x * y ≠ y * x) : 2 ≤ (zpowers x).index := by
+  have nonzero := index_ne_zero_of_finite (H := zpowers x)
+  have not_one : (zpowers x).index ≠ 1 := by
+    intro e
+    apply outside_powers hxy
+    rw [index_eq_one.mp e]
+    exact mem_top y
+  omega
+
 /-- A nontrivial common power of a noncommuting pair must be their square.
 The cyclic subgroup is proper, and its first and last powers cannot be shared. -/
 private theorem shared_square (bound : Nat.card G ≤ 8) (hxy : x * y ≠ y * x)
     (hz : z ≠ 1) (hx : z ∈ zpowers x) (hy : z ∈ zpowers y) :
     orderOf x = 4 ∧ z = x^2 := by
   classical
-  have hidx : 2 ≤ (zpowers x).index := by
-    have nonzero := index_ne_zero_of_finite (H := zpowers x)
-    have not_one : (zpowers x).index ≠ 1 := by
-      intro e
-      apply outside_powers hxy
-      rw [index_eq_one.mp e]
-      exact mem_top y
-    omega
+  have hidx := proper_index hxy
   have hcard : orderOf x * 2 ≤ 8 := by
     rw [← Nat.card_zpowers]
     exact (Nat.mul_le_mul_left _ hidx).trans ((zpowers x).card_mul_index.le.trans bound)
@@ -151,14 +211,9 @@ private theorem quaternion_equiv (bound : Nat.card G ≤ 8) (hxy : x * y ≠ y *
   exact ⟨MulEquiv.ofBijective φ (inj.bijective_of_nat_card_le
     (by rw [Nat.card_eq_fintype_card (α := QuaternionGroup 2), QuaternionGroup.card]; exact bound))⟩
 
-/-- Book 01 §01.7.1A. For a finite group of size at most eight the extra normality
-condition singles out Q₈. It is enough to assume normality of cyclic subgroups. -/
-theorem orderEncoded_quaternion_of_normal (bound : Nat.card G ≤ 8)
-    (order : OrderEncoded G) (normal : ∀ a : G, (zpowers a).Normal) :
+private theorem from_pair (bound : Nat.card G ≤ 8) (hxy : x * y ≠ y * x)
+    (nx : (zpowers x).Normal) (ny : (zpowers y).Normal) :
     Nonempty (QuaternionGroup 2 ≃* G) := by
-  obtain ⟨x, y, hxy⟩ := order
-  letI : (zpowers x).Normal := normal x
-  letI : (zpowers y).Normal := normal y
   have hz : ⁅x,y⁆ ≠ 1 := mt commutatorElement_eq_one_iff_mul_comm.mp hxy
   have hx : ⁅x,y⁆ ∈ zpowers x :=
     commutator_le_left _ _ (commutator_mem_commutator (mem_zpowers x) (mem_zpowers y))
@@ -178,6 +233,45 @@ theorem orderEncoded_quaternion_of_normal (bound : Nat.card G ≤ 8)
       change x^4 = 1
       rw [← hx4, pow_orderOf_eq_one]
 
+/-- Book 01 §01.7.1A. For a finite group of size at most eight the extra normality
+condition singles out Q₈. It is enough to assume normality of cyclic subgroups. -/
+theorem orderEncoded_quaternion_of_normal (bound : Nat.card G ≤ 8)
+    (order : OrderEncoded G) (normal : ∀ a : G, (zpowers a).Normal) :
+    Nonempty (QuaternionGroup 2 ≃* G) := by
+  obtain ⟨x, y, hxy⟩ := order
+  exact from_pair bound hxy (normal x) (normal y)
+
+private theorem cycle_normal (bound : Nat.card G ≤ 8) (hxy : x * y ≠ y * x)
+    (hx : x^2 ≠ 1) : (zpowers x).Normal := by
+  have card : 3 ≤ orderOf x := by
+    have pos := orderOf_pos x
+    by_contra! lt
+    have eq := pow_orderOf_eq_one x
+    interval_cases orderOf x
+    · apply hx
+      rw [pow_two,show x = 1 by simpa using eq,one_mul]
+    · exact hx eq
+  have size := (zpowers x).card_mul_index.le.trans bound
+  rw [Nat.card_zpowers] at size
+  have lim := (Nat.mul_le_mul_right _ card).trans size
+  have idx := proper_index hxy
+  exact normal_of_index_eq_two (by omega)
+
+/-- Four terminal readings with a fixed preparation. Let f(g) read the
+state after g acts on it. The commands in x, xxx, xyy, yxy are given in
+chronological order. No group law is fitted to the readings here: G is
+already known to be a group of at most eight transformations. -/
+theorem quaternion_of_four (bound : Nat.card G ≤ 8) (f : G → Bool)
+    (aa : f x ≠ f (x^2 * x)) (bb : f x ≠ f (y^2 * x))
+    (order : f (y^2 * x) ≠ f (y * (x * y))) :
+    Nonempty (QuaternionGroup 2 ≃* G) := by
+  have xy : x * y ≠ y * x := by
+    intro e
+    exact order (by rw [pow_two,mul_assoc,e])
+  have hx : x^2 ≠ 1 := by intro e; exact aa (by rw [e,one_mul])
+  have hy : y^2 ≠ 1 := by intro e; exact bb (by rw [e,one_mul])
+  exact from_pair bound xy (cycle_normal bound xy hx) (cycle_normal bound xy.symm hy)
+
 /-- In Q₈ conjugation fixes or inverts the element, so every subgroup is normal. -/
 theorem quaternion_subgroup_normal (H : Subgroup (QuaternionGroup 2)) : H.Normal := by
   have action (a b : QuaternionGroup 2) : a*b*a⁻¹ = b ∨ a*b*a⁻¹ = b⁻¹ := by
@@ -189,6 +283,45 @@ theorem quaternion_subgroup_normal (H : Subgroup (QuaternionGroup 2)) : H.Normal
     exact hb
   · rw [h]
     exact H.inv_mem hb
+
+/-- For at most eight states, order sensitivity and this operational
+requirement classify the group without a normality hypothesis. -/
+theorem sign_recovery_quaternion (bound : Nat.card G ≤ 8) (order : OrderEncoded G)
+    (hne : z ≠ 1) (hsq : z^2 = 1) :
+    SignRecovery z ↔ Nonempty (QuaternionGroup 2 ≃* G) := by
+  rw [sign_recovery_iff]
+  constructor
+  · intro hit
+    obtain ⟨a,b,hab⟩ := order
+    have ha : a ≠ 1 := by rintro rfl; simp at hab
+    have hb : b ≠ 1 := by rintro rfl; simp at hab
+    have hba : a*b ≠ 1 := by
+      intro h
+      have eb := eq_inv_of_mul_eq_one_right h
+      rw [eb] at hab
+      simp at hab
+    have hax : a*b*a ≠ a*(a*b) := by
+      rw [mul_assoc]
+      exact fun e => hab (mul_left_cancel e).symm
+    obtain ⟨oa,ea⟩ := shared_square bound hab hne (hit _ ha) (hit _ hb)
+    obtain ⟨_,eb⟩ := shared_square bound (Ne.symm hab) hne (hit _ hb) (hit _ ha)
+    obtain ⟨_,eab⟩ := shared_square bound hax hne (hit _ hba) (hit _ ha)
+    apply quaternion_equiv bound hab oa (eb.symm.trans ea)
+    have e : a*b*a*b = b*b := by rw [mul_assoc (a*b),← pow_two,← pow_two,eab.symm,eb]
+    exact eq_mul_inv_of_mul_eq (mul_right_cancel e)
+  · rintro ⟨e⟩ d hd
+    have pairs : ∀ a b : QuaternionGroup 2,
+        a ≠ 1 → a^2 = 1 → b ≠ 1 → a = b ∨ a = b^2 := by
+      rintro (i|i) (j|j) <;> fin_cases i <;> fin_cases j <;> decide
+    have ne (v : G) (h : v ≠ 1) : e.symm v ≠ 1 := fun hv =>
+      h (e.symm.injective (hv.trans (map_one e.symm).symm))
+    have sq : (e.symm z)^2 = 1 := by rw [← map_pow,hsq,map_one]
+    rcases pairs _ _ (ne _ hne) sq (ne _ hd) with he | he
+    · rw [e.symm.injective he]
+      exact mem_zpowers d
+    · rw [← map_pow] at he
+      rw [e.symm.injective he]
+      exact (zpowers d).pow_mem (mem_zpowers d) 2
 
 end SmallGroups
 

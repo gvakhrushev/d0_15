@@ -301,6 +301,8 @@ def main(argv=None, root: Path = ROOT) -> int:
                       help="trace GR formulas and linked source equations (use LABEL@line for a paper label)")
     mode.add_argument("--claim", metavar="ID_OR_TEXT",
                       help="find claims by ID, exact book section (§07.31), text, assumption or topic label")
+    mode.add_argument("--status-since", metavar="REV",
+                      help="compare declared claim statuses and assumptions with a local Git commit")
     mode.add_argument("--graph", metavar="ID", help="look up a claim and its conceptual links")
     mode.add_argument("--imports", metavar="MODULE_OR_ID",
                       help="trace local Lean imports from a module, file or registered claim")
@@ -322,7 +324,18 @@ def main(argv=None, root: Path = ROOT) -> int:
         parser.error("--reverse requires --citations")
     if args.common is not None and args.citations is None:
         parser.error("--common requires --citations")
-    if args.claim is not None:
+    if args.status_since is not None:
+        if args.query or args.depth is not None or args.to is not None:
+            parser.error("use --status-since REV with --limit or --json")
+        if __package__:
+            from .research_claims import status_changes, render_changes
+        else:
+            from research_claims import status_changes, render_changes
+        try:
+            output = status_changes(root, args.status_since, args.limit)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+    elif args.claim is not None:
         if args.query or args.depth is not None or args.to is not None:
             parser.error("use --claim with one ID, book section (§07.31) or quoted phrase, --limit and/or --json")
         if __package__:
@@ -364,6 +377,8 @@ def main(argv=None, root: Path = ROOT) -> int:
         output = search(root, query, args.limit)
     if args.json:
         print(json.dumps(output, ensure_ascii=False, indent=2))
+    elif args.status_since is not None:
+        print(render_changes(output))
     elif args.claim is not None:
         print(render_claims(output))
         if output.get("research", {}).get("results"):
