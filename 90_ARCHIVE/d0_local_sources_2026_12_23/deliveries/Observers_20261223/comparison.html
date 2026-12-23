@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Две линии на одной записи · D0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f1;color:#152d33;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1090px;margin:auto;padding:30px 26px}header,footer,.spread,.buttons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{color:#425f61;font-size:13px;padding:0 0 14px;border-bottom:1px solid #c3cfcb}
+.brand{font-weight:750;letter-spacing:.08em}h1{font:500 clamp(32px,4.5vw,51px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:21px 0 8px}p{margin:6px 0 12px}.lead{font-size:17px;max-width:850px;color:#405659}
+h2{font-size:19px;line-height:1.35;margin:2px 0 13px;letter-spacing:-.015em}h3,.label{font-size:12px;color:#4f6a68;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin:0 0 7px}
+.identity{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;color:#304e50;background:#e2ece8;border-radius:12px;padding:11px 16px;margin-top:17px;font-size:14px}.identity span{flex:1 1 265px}.identity button{font-weight:650;border-color:#94bab1}.grid{display:grid;grid-template-columns:1.03fr 1fr;gap:16px;margin:17px 0}
+section{background:#fff;border:1px solid #d8dfdc;padding:22px;border-radius:15px;min-width:0}
+button{cursor:pointer;color:#173636;line-height:1.2;font-size:14px;font-family:inherit;font-weight:600;border-radius:9px;border:1px solid #cbd8d4;background:#fff;min-height:42px;padding:10px 13px;touch-action:manipulation}
+button:hover{border-color:#226760;background:#f2f8f6}button:focus-visible,a:focus-visible{outline:3px solid #d37c32;outline-offset:3px}button:disabled{opacity:.46;cursor:default}
+button[aria-pressed=true]{background:#104b46;border-color:#104b46;color:#fff}.buttons{justify-content:flex-start;gap:7px}.buttons button{flex-grow:1}
+p.note,small,footer{font-size:14px;color:#475f61}.muted{color:#52696b}strong,b{font-weight:700}
+.versions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.version{padding:15px 12px;border:1px solid #c7d9d3;border-radius:12px;background:#f3f8f6}.version.last{background:#fdf7f1;border-color:#efdbc8}
+.sign{display:flex;justify-content:center;gap:6px;margin:14px auto}.sign b,.nodes i,.root{display:inline-grid;place-items:center;font:600 23px/1.1 ui-monospace,Menlo,monospace;width:38px;height:38px;background:#fff;border:1px solid #bacfc9;border-radius:8px}
+.sign b.new,.nodes i.new{background:#f4d0af;color:#742d08;border:1px solid #d48d54}
+.read{font-size:14px;display:flex;justify-content:space-between;gap:4px;margin:4px 0}
+.status{border-left:3px solid #bc5f24;padding:1px 0 1px 12px;margin:15px 0 3px;font-size:15px}.status[data-proof=yes]{border-color:#1a8178}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding-top:14px;margin-top:18px;border-top:1px solid #d8dfdc}
+.stats b{display:block;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.stats span{display:block;font-size:13px;color:#4b6166}
+.chain{margin:21px 0 17px;display:grid;gap:10px}.nodes{display:flex;align-items:center;justify-content:center;gap:3px}
+.nodes i,.root{font-size:16px;width:32px;height:32px;min-width:0;font-style:normal;border-radius:50%}
+.root{background:#163c41;color:white;border-color:#163c41}
+.legend{display:flex;justify-content:space-between;align-items:center;color:#4f6666;letter-spacing:.02em;font-size:13px}.eq{font-family:ui-monospace,Menlo,monospace;font-weight:600;font-size:15px}
+.price{display:grid;grid-template-columns:1fr 1.04fr;gap:25px}
+table{font-size:14px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 5px;border-bottom:1px solid #dce3df;text-align:right}th{font-weight:600;color:#40585b;font-size:12px}td:first-child,th:first-child{text-align:left}
+tr[data-active=yes]{background:#e2f1eb;font-weight:680}td.err{color:#9a451c}a{color:#0e635d;text-decoration-thickness:1px;text-underline-offset:3px}
+footer{padding:18px 3px;align-items:baseline}footer nav{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:790px){.grid,.price{grid-template-columns:1fr}.grid{margin:14px 0}.price{gap:9px}main{padding:19px 14px}section{padding:16px}.read{font-size:13px}.nodes i,.root{width:26px;height:26px;font-size:14px}.version{padding:11px 9px}button{padding:9px 10px}.stats b{font-size:24px}h1{margin-top:19px}.lead{font-size:16px}table{font-size:13px}td,th{padding:8px 3px}}
+@media(max-width:380px){.versions{gap:7px}.read{font-size:11px}.version{padding:12px 6px}.stats{gap:7px}.stats span{font-size:12px}.nodes{gap:2px}.nodes i,.root{width:22px;height:22px}}
+</style>
+<main>
+<header><div class="brand">D0 &nbsp;/&nbsp; ПРЕДЕЛ ОТО</div><div>§ 6.7 &nbsp;·&nbsp; Одна запись &nbsp;·&nbsp; T = M²</div></header>
+<h1>Что видно до последнего бита?</h1>
+<p class="lead">Меняйте раннее сообщение и сторону роста. Две линии всегда верно сверяют оба знака после передачи. До неё получатель должен назначить полярность, пока ещё возможны две версии записи.</p>
+<div class="identity"><button id="rename" aria-pressed="false">Поменять имена O и A</button><span id="names"></span></div>
+<div class="grid">
+<section>
+<h2>1. Выберите раннее сообщение</h2>
+<div class="buttons" role="group" aria-label="Раннее сообщение">
+<button id="o" aria-pressed="true">Знак O</button>
+<button id="a" aria-pressed="false">Знак A</button>
+<button id="diff" aria-pressed="false">Различие</button>
+<button id="either" aria-pressed="false">Оба порядка</button>
+</div>
+<p id="wire" class="note"></p>
+<div class="versions">
+<div class="version">
+<h3>Версия 1</h3>
+<div class="sign" aria-label="Оба знака нулевые"><b>0</b><b>0</b></div>
+<div class="read">Ранний бит <b>0</b></div>
+<div class="read">Поздний бит <b>0</b></div>
+<div class="read">Линия I <b>равны</b></div>
+<div class="read">Линия II <b>равны</b></div>
+</div>
+<div class="version last">
+<h3>Версия 2</h3>
+<div class="sign" id="alt"></div>
+<div class="read">Ранний бит <b>0</b></div>
+<div class="read">Поздний бит <b>1</b></div>
+<div class="read">Линия I <b id="i"></b></div>
+<div class="read">Линия II <b id="ii"></b></div>
+</div>
+</div>
+<div aria-live="polite" id="verdict" class="status"></div>
+</section>
+<section>
+<h2>2. Продлите ту же цепь</h2>
+<div class="buttons">
+<button id="left">+ к O</button><button id="right">+ к A</button><button id="back">Отменить</button><button id="reset">Сначала</button>
+</div>
+<div class="chain">
+<div class="legend"><b id="lHead">Плечо O</b><span>R — общая опора</span><b id="rHead">Плечо A</b></div>
+<div id="before" class="nodes" aria-label="Цепь первой версии"></div>
+<div id="after" class="nodes" aria-label="Цепь второй версии"></div>
+<div class="legend"><span>Светлые остались прежними</span><span style="color:#943f0b">Медные изменились</span></div>
+</div>
+<p id="depth" class="eq"></p>
+<div class="stats" aria-live="polite">
+<div><span>Добавлений k</span><b id="k"></b></div>
+<div><span>Шагов за раз m</span><b id="m"></b></div>
+<div><span>Допуск 9/(8m)</span><b id="tol"></b></div>
+</div>
+<p class="note" id="path"></p>
+</section>
+</div>
+<section class="price">
+<div>
+<h2>3. Что происходит с уравнениями</h2>
+<p id="result"></p>
+<p class="note">При t = 1 у пробы (9) получается G₀₀ − T₀₀ = 15/64. В таблице подсчитаны узлы с отказом на сетке n = 256. В каждом проверены 74 координаты и оба знака.</p>
+<p class="note">Выделен наибольший доступный шаг из четырёх рассчитанных. Для предела важен рост m при продолжении цепи. Верхняя граница 8 добавлений относится только к рисунку.</p>
+</div>
+<div>
+<table><thead><tr><th>Шаг d</th><th>9/(8d)</th><th>Проба (9)</th><th>Решение (13)</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">Смена имён сохраняет все платежи и сроки. Смена раннего сообщения может изменить допуск при той же цене. Этот эффект разобран в формулах (11л) и (11м).</p>
+</div>
+</section>
+<footer><nav><a href="90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/GR_TOWER_RU.md#что-означает-симметрия-самих-наблюдателей">Симметрия</a><a href="90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/GR_TOWER_RU.md#67-что-вынуждают-две-независимые-линии">Доказательство</a><a href="90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/Tower.lean">Lean</a><a href="90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/observers.json">Данные</a></nav>
+<span>Условный результат &nbsp;·&nbsp; 4245f56ea</span></footer>
+</main>
+<script>
+const rows=[{"failed_signs": 0, "failed_sites": 0, "field": "C", "maximum": "1287257829220497102878363866092403689003/2722258935367507707706996859454145691648", "n": 256, "rows": [], "s": 1, "sha256_counts": "9fb08668a34a13353f3b1da14e7f2ff7f6f1458b24f6d50e7b99f032f474507b", "sites": 38416, "step": 1, "tolerance": "9/8"}, {"failed_signs": 0, "failed_sites": 0, "field": "C", "maximum": "5149031316156362804130909844449773811609/10889035741470030830827987437816582766592", "n": 256, "rows": [], "s": 1, "sha256_counts": "c4952e82dd07d7e7c4ae1750cc8343ad83bd45d33db3a185bb4f4ed06fee030c", "sites": 38416, "step": 2, "tolerance": "9/16"}, {"failed_signs": 153664, "failed_sites": 38416, "field": "C", "maximum": "643628914469096268937302651198642469513/1361129467683753853853498429727072845824", "n": 256, "rows": [64, 65], "s": 1, "sha256_counts": "5cc2a947c6a41b09e67e1b9e5b3d94ed3ef1c6ca678fd5180f649fb3a5293fe7", "sites": 38416, "step": 3, "tolerance": "3/8"}, {"failed_signs": 153664, "failed_sites": 38416, "field": "C", "maximum": "2574515657896424795517810088788326222985/5444517870735015415413993718908291383296", "n": 256, "rows": [64, 65], "s": 1, "sha256_counts": "841e9d3df8946b18be511466013ca3c4518ba4d53e7da913996147ee5b91f8cf", "sites": 38416, "step": 4, "tolerance": "9/32"}, {"failed_signs": 0, "failed_sites": 0, "field": "two", "maximum": "211425401944920980090098020115734482939066694988797/383123885216472214589586756787577295904684780545900544", "n": 256, "rows": [], "s": 1, "sha256_counts": "386863f8feb81e4bd4f2ce9a3afb79cee92f06b0c24eb41541b6aadc6e0070f0", "sites": 38416, "step": 1, "tolerance": "9/8"}, {"failed_signs": 0, "failed_sites": 0, "field": "two", "maximum": "211425382702340302192362205259987592580351624422915/383123885216472214589586756787577295904684780545900544", "n": 256, "rows": [], "s": 1, "sha256_counts": "c53097b4a46cb01cd7ae8801660bca0dd861713b5a1639d1f34d243a2cc6147c", "sites": 38416, "step": 2, "tolerance": "9/16"}, {"failed_signs": 0, "failed_sites": 0, "field": "two", "maximum": "211425390921489507225138735224125154504098039367049/383123885216472214589586756787577295904684780545900544", "n": 256, "rows": [], "s": 1, "sha256_counts": "93676bdf9fd42b08a8ebd515d3b786a7794e7877f50bcb3a8009ecb83d81a255", "sites": 38416, "step": 3, "tolerance": "3/8"}, {"failed_signs": 0, "failed_sites": 0, "field": "two", "maximum": "1691403040129110458843798763442420094911311974174669/3064991081731777716716694054300618367237478244367204352", "n": 256, "rows": [], "s": 1, "sha256_counts": "367e450d952512e3f204b4d759616f3ca6e7c7b7fa0ab35e24d99603cdf41e85", "sites": 38416, "step": 4, "tolerance": "9/32"}];
+const el=id=>document.getElementById(id);
+const fmt=f=>f.toLocaleString("ru-RU",{maximumFractionDigits:5});
+let historySides=["O","O"], selected="o", renamed=false;
+function redraw(){
+ const u=historySides.filter(e=>e==="O").length, v=historySides.length-u;
+ const active=selected==="either"?(u>=v?"a":"o"):selected;
+ const x=Number(active!=="o"), y=Number(active!=="a");
+ const m=x*(1+u)+y*(1+v);
+ const L=renamed?"A":"O", R=renamed?"O":"A";
+ el("o").textContent="Знак "+L;
+ el("a").textContent="Знак "+R;
+ el("left").textContent="+ к "+L;
+ el("right").textContent="+ к "+R;
+ el("lHead").textContent="Плечо "+L;
+ el("rHead").textContent="Плечо "+R;
+ el("rename").setAttribute("aria-pressed",String(renamed));
+ el("names").textContent="Слева "+L+", справа "+R+". "+(renamed?"Названия изменились. Провода, сроки и допуск прежние.":"Имена можно обменять, оставив историю и порядок доставки прежними.");
+ const trials=["o","a","diff","either"];
+ for(const id of trials)el(id).setAttribute("aria-pressed",String(id===selected));
+ const arrow=active==="o"?"Сначала знак "+L+", затем знак "+R+".":active==="a"?"Сначала знак "+R+", затем знак "+L+".":"Сначала различие "+L+" ⊕ "+R+", затем знак "+R+".";
+ el("wire").textContent=selected==="either"?"Два отдельных предъявления. "+arrow+" Показан больший шаг.":arrow+" Раннее сообщение одно и то же в обеих версиях.";
+ const badge=n=>'<b'+(n?' class="new"':'')+'>'+n+'</b>';
+ el("alt").innerHTML=badge(x)+badge(y);
+ el("i").textContent=el("ii").textContent=(x===y?"равны":"различны");
+ el("verdict").setAttribute("data-proof",x===y?"yes":"no");
+ el("verdict").textContent=x===y?"Один порядок достаточен. Сравнение доступно сразу, хотя ни один знак по отдельности ещё не виден.":"До поздней подачи версии неразличимы, а вердикты различаются. После неё обе линии дают верный ответ.";
+ const cell=n=>n?'<i class="new">1</i>':'<i>0</i>';
+ const chain=(p,q)=>cell(p).repeat(1+u)+'<span class="root">R</span>'+cell(q).repeat(1+v);
+ el("before").innerHTML=chain(0,0);
+ el("after").innerHTML=chain(x,y);
+ el("depth").textContent="m = "+({o:renamed?"1 + u":"1 + v",a:renamed?"1 + v":"1 + u",diff:"k + 2",either:"1 + max(u, v)"})[selected]+" = "+m;
+ el("k").textContent=historySides.length;
+ el("m").textContent=m;
+ el("tol").textContent=fmt(9/(8*m));
+ el("path").textContent="У O появилось u = "+(renamed?v:u)+", у A появилось v = "+(renamed?u:v)+". Внутри каждого плеча взяты равные знаки одной координаты. Если сменить версию, меняется всё плечо с новым корнем.";
+ el("left").disabled=el("right").disabled=historySides.length>=8;
+ el("back").disabled=historySides.length===0;
+ const d=Math.min(4,m);
+ const get=(field,j)=>rows.find(z=>z.field===field&&z.step===j);
+ const r=get("C",d);
+ el("result").textContent=r.failed_sites?"Шаг "+d+" обнаруживает нарушение во всех "+fmt(r.sites)+" узлах. Решение с двумя скалярными полями проходит проверку.":"При m = "+m+" проходят и решение с двумя полями, и история с ошибкой в уравнениях.";
+ el("rows").innerHTML=[1,2,3,4].map(j=>{
+ const a=get("C",j),b=get("two",j);
+ return '<tr data-active="'+(d===j?"yes":"no")+'"><td>'+j+'</td><td>'+fmt(9/(8*j))+'</td><td'+(a.failed_sites?' class="err"':'')+'>'+fmt(a.failed_sites)+'</td><td>'+fmt(b.failed_sites)+'</td></tr>'
+ }).join("");
+}
+el("rename").onclick=()=>{renamed=!renamed;redraw()};
+for(const mode of ["o","a","diff","either"])el(mode).onclick=()=>{selected=mode;redraw()};
+for(const side of ["left","right"])el(side).onclick=()=>{if(historySides.length<8)historySides.push(side==="left"?"O":"A");redraw()};
+el("back").onclick=()=>{historySides.pop();redraw()};
+el("reset").onclick=()=>{historySides=[];redraw()};
+redraw();
+</script></html>

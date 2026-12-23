@@ -711,10 +711,14 @@ variant		D0-GR-integrated-5Yp5G0.zip!D0-GR-integrated-5Yp5G0/logs/row_audit.py	0
 variant		D0-GR-integrated-5Yp5G0.zip!D0-GR-integrated-5Yp5G0/logs/rows.json	d9af294799fbcece2c3c19287b4723f815257806	deliveries/integrated-5Yp5G0/logs/rows.json.txt
 variant		D0-M1-GR-1b3bec7a4.zip!D0-M1-GR-1b3bec7a4/history/firewall-history.json	0dcab7762c1dbd94f11422bb943393da22af921b	deliveries/D0-M1-GR-1b3bec7a4/history/firewall-history.json.txt
 variant		D0-M1-GR-1b3bec7a4.zip!D0-M1-GR-1b3bec7a4/РЕЗУЛЬТАТ.md	cf17a3840ef9992c2ad96318528268f3982f212c	deliveries/D0-M1-GR-1b3bec7a4/РЕЗУЛЬТАТ.md.txt
+variant		D0-M1-GR-Phi-a74fad38d.zip!D0-M1-GR-Phi-a74fad38d/РЕЗУЛЬТАТ.md	f8c01add9848b29fa2f993306b40b10c335d74a9	deliveries/M1-GR-Phi-a74fad38d/RESULT_RU.md.txt
 variant		D0_GR_Closed_System_20261223.zip!D0_GR_Closed_System_20261223/START_RU.md	aab2f169a2c40153783621428d65f293e9ff93db	deliveries/Closed_System_20261223/START_RU.md.txt
 variant		D0_GR_Closed_System_20261223.zip!D0_GR_Closed_System_20261223/comparison.html	60868273a230c25ef199a8b41f4f35eb578a0927	deliveries/Closed_System_20261223/comparison.html
 variant		D0_GR_Closed_System_20261223.zip!D0_GR_Closed_System_20261223/run/provenance.json	7dc9e5baa4deafbe3b4e95dc706acfeed7c0a369	deliveries/Closed_System_20261223/run/provenance.json.txt
 variant		D0_GR_Closed_System_20261223.zip!D0_GR_Closed_System_20261223/run/remote.txt	f83132b6df103d8b9f9d397ccbb048418d95f4a8	deliveries/Closed_System_20261223/run/remote.txt
+variant		D0_GR_Observers_20261223.zip!D0_GR_Observers_20261223/START_RU.md	ca485d4e530003880f7085fda30ad57aa9c3065f	deliveries/Observers_20261223/START_RU.md.txt
+variant		D0_GR_Observers_20261223.zip!D0_GR_Observers_20261223/comparison.html	c15671cdb2113b7396c0968246b43414a8d1a68e	deliveries/Observers_20261223/comparison.html
+variant		D0_GR_Observers_20261223.zip!D0_GR_Observers_20261223/run/chart-test.cjs	4e2b8308eeae0654c2948d231248257ede7d364e	deliveries/Observers_20261223/run/chart-test.cjs
 variant		D0_GR_Tower_20261223.zip!D0_GR_Tower_20261223/START_RU.md	5ae8d7a6b8acd8d5ff93d4de0e62a8ad8cf0dd2a	deliveries/Tower_20261223/START_RU.md.txt
 variant		D0_GR_Tower_20261223.zip!D0_GR_Tower_20261223/run/ci.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	deliveries/Tower_20261223/run/ci.json.txt
 variant		D0_GR_Tower_20261223.zip!D0_GR_Tower_20261223/run/fw-cached2.json	4d4aeccaf882232ad63087ee029d736197a88904	deliveries/Tower_20261223/run/fw-cached2.json.txt
