@@ -185,7 +185,7 @@ def existing_execution(prs: list[dict], task_id: str, branch: str | None) -> tup
     return pr, matched_by
 
 
-def print_execution(pr: dict, matched_by: str) -> None:
+def print_execution(pr: dict, matched_by: str, stop_notice: str = "") -> None:
     lifecycle = metadata(pr.get("body") or "", "Lifecycle")
     lifecycle = lifecycle[0] if len(lifecycle) == 1 else "UNKNOWN"
     merge_state = pr.get("mergeable_state", "unknown")
@@ -194,12 +194,18 @@ def print_execution(pr: dict, matched_by: str) -> None:
     print(f"Merge state: {str(merge_state).upper()}")
     print(f"Head: {pr['head']['ref']} @ {pr['head']['sha']}")
     print(f"Resolved by: {matched_by}")
+    if stop_notice:
+        print(stop_notice)
+        print("The PR instructions below apply only to separate work or review.")
     if merge_state in {"dirty", "behind"}:
         print("Action: Update this PR against its base and resolve the merge state before resuming; do not create a new execution.")
     elif merge_state not in MERGE_STATES or merge_state == "unknown":
         print("Action: Recheck this PR's merge state before resuming; do not create a new execution.")
     elif pr["draft"] and lifecycle == "IN_PROGRESS":
-        print("Action: Resume this PR at its current head; do not create a new branch or PR.")
+        if stop_notice:
+            print("Action: Keep this PR for its existing evidence. Do not start another execution.")
+        else:
+            print("Action: Resume this PR at its current head; do not create a new branch or PR.")
     elif pr["draft"] and lifecycle == "BLOCKED":
         print("Action: Resolve the blocker in this PR before resuming; do not create a new execution.")
     elif not pr["draft"] and lifecycle == "REVIEW":
@@ -264,10 +270,11 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Repository: {REPO}\nTask: {args.task_id}")
                 check_blocks(brief, "local brief")
                 check_blocks(pr.get("body") or "", f"PR #{pr['number']}")
-                print_execution(pr, matched_by)
+                stop_notice, context = gr_assembly.handoff(assembly, args.task_id) if assembly else ("", "")
+                print_execution(pr, matched_by, stop_notice)
                 print_programme_focus()
                 if assembly:
-                    print(gr_assembly.context(assembly, args.task_id))
+                    print(context)
                     actions = gr_assembly.next_actions(assembly, prs)
                     action = next((a for a in actions if a["task"] == args.task_id), None)
                     if action and action["action"] == "resolve-overlap":

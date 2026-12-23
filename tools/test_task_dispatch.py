@@ -85,6 +85,55 @@ class DispatchTests(unittest.TestCase):
                 self.assertIn("missing application/changed route", out)
                 self.assertNotIn("verdict/PASS-FAIL", out)
 
+    def test_scoped_stop_in_dispatch_preserves_history_and_review(self):
+        import gr_assembly as gr
+
+        root, tid = gr.ROOT, gr.gr_firewall.TASK
+        model = gr.load(root)
+        decision = {"stop": True, "frontier": [], "quantifier": "one admitted family",
+                    "progress": {"accepted": 5, "required": 5}}
+
+        def run(*, state="clean", review=False, offline=False):
+            entry = pr(334, tid, "REVIEW" if review else "IN_PROGRESS", not review, gr.gr_firewall.BRANCH)
+            entry["mergeable_state"] = state
+            out = io.StringIO()
+            with patch.object(gr, "load", return_value=model), patch.object(dispatch, "open_prs", return_value=[entry]):
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(dispatch.main([tid] + (["--offline"] if offline else [])), 0)
+            return out.getvalue()
+
+        for kwargs, expected in [({}, "Keep this PR"), ({"state": "dirty"}, "Update this PR against its base"),
+                                 ({"offline": True}, "no launch authorized"), ({"review": True}, "Continue review")]:
+            with self.subTest(kwargs=kwargs), patch.object(gr, "finish", return_value=decision):
+                text = run(**kwargs)
+                self.assertIn(expected, text)
+                self.assertIn("5/5 accepted", text)
+                self.assertEqual(text.count(gr.GR_STOP), 1)
+                self.assertIn("one admitted family", text)
+                self.assertIn("RAW-216", text)
+                self.assertIn("finish --require-closed", text)
+                self.assertNotIn("Resume this PR", text)
+                self.assertNotIn("finish --target", text)
+                self.assertIn("original task", text)
+                for assumption in model["contract"]["task_bindings"][tid]["assumes"]:
+                    self.assertIn(assumption, text)
+
+        out = io.StringIO()
+        with patch.object(gr, "load", return_value=model), patch.object(gr, "finish", return_value=decision):
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(gr.main(["next", "--offline"]), 0)
+        actions = json.loads(out.getvalue())["actions"]
+        stopped = [row["task"] for row in actions if gr.GR_STOP in " ".join(row["reasons"])]
+        self.assertEqual(stopped, [tid])
+        self.assertTrue(all(row["action"] == "unverified-planning" for row in actions))
+
+        # Even an empty frontier cannot establish acceptance on its own.
+        with patch.object(gr, "finish", return_value={"stop": False, "frontier": []}):
+            text = run()
+        self.assertIn("Resume this PR", text)
+        self.assertIn("finish --target", text)
+        self.assertNotIn(gr.GR_STOP, text)
+
     def test_entry_points_and_generated_briefs_share_the_m1_method(self):
         import task_brief_scaffold
         import validate_agent_protocol
