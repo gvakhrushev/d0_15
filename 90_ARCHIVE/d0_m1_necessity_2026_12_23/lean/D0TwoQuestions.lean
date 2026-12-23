@@ -105,6 +105,81 @@ theorem same_action {I : Type*} [Fintype I] (p H : ℝ) (eigen : I → ℝ) (j :
   · rw [h, div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff d]
     ring
 
+/-! Timing. An answer is certified only if it is an assertion about the old
+    value. A local strategy may stay silent. Include all its settings and
+    memory in the context before reducing the visible input to one bit. -/
+
+/-- One common possible future transcript per pair suffices. The transcript
+    may be different for every pair. The reader is not required to speak
+    at the cut. -/
+theorem before_renewal {H V T : Type*} (visible : H → V) (old : H → Bool)
+    (possible : H → T → Prop) (read : V → T → Bool)
+    (correct : ∀ h t, possible h t → read (visible h) t = old h)
+    (overlap : ∀ h k, visible h = visible k → ∃ t, possible h t ∧ possible k t)
+    (h k : H) (same : visible h = visible k) : old h = old k := by
+  obtain ⟨t, ht, kt⟩ := overlap h k same
+  rw [← correct h t ht, ← correct k t kt, same]
+
+/-- If the bit varies at one old value it takes BOTH available signals.
+    Therefore the opposite old value cannot be certified even once.
+    'can' includes launch and the support of any private random choices. -/
+theorem one_certificate {A : Type*} (signal : Bool → A → Bool)
+    (can : Bool → Bool → Prop)
+    (sound : ∀ m a v, can (signal m a) v → m = v)
+    (m : Bool) (opposite : ∃ q, can q (!m)) (a b : A) :
+    signal m a = signal m b := by
+  obtain ⟨q, cert⟩ := opposite
+  have avoid (x : A) : signal m x ≠ q := by
+    intro eq
+    have bad := sound m x (!m) (eq.symm ▸ cert)
+    cases m <;> simp at bad
+  have left := avoid a
+  have right := avoid b
+  cases q <;> simp_all
+
+/-- At the old socket the two diagonal offers anchor the encoding.
+    No repeat duty on the off-diagonal inputs is assumed. -/
+theorem old_at_first_return (r : Bool → Bool → Bool)
+    (diagonal : ∀ a, r a a = a) (can : Bool → Bool → Prop)
+    (sound : ∀ a c v, can (r a c) v → a = v)
+    (witness : ∀ v, ∃ q, can q v) (a c : Bool) : r a c = a :=
+  (one_certificate r can sound a (witness (!a)) c a).trans (diagonal a)
+
+/-- The stopped fraction of e is positive. At the stop its prefix has
+    power U. The unselected portion follows the original late path of
+    power Z, equal to the other arm by the coherent test. On each of
+    two different, nonzero old e weights x and y, the physical effect
+    has the same coefficient d. The equations below are cross-multiplied
+    after cancelling each nonzero input weight. -/
+theorem receipt_cut {x y η U Z d : ℝ} (different : x ≠ y) (someStop : 0 < η)
+    (live : 0 < U)
+    (first : d * (Z + x * η * (U - Z)) = η * U)
+    (second : d * (Z + y * η * (U - Z)) = η * U) : U = Z := by
+  have nz : d ≠ 0 := by
+    intro h
+    rw [h, zero_mul] at first
+    exact (mul_pos someStop live).ne first
+  have eq := mul_left_cancel₀ nz (first.trans second.symm)
+  have h : (x-y) * η * (U-Z) = 0 := by
+    rw [sub_mul, sub_mul]
+    exact sub_eq_zero.mpr (add_left_cancel eq)
+  exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left
+    (mul_ne_zero (sub_ne_zero.mpr different) someStop.ne'))
+
+/-- With issuance before the first possibly charged step, this is exactly
+    the stopping hypothesis used by second_use. -/
+theorem first_receipt {x y η Z d : ℝ} (different : x ≠ y) (someStop : 0 < η)
+    (first : d * (Z + x * η * (1 - Z)) = η * 1)
+    (second : d * (Z + y * η * (1 - Z)) = η * 1) :
+    x / (x + (1-x) * Z) ≤ x := by
+  rw [← receipt_cut different someStop zero_lt_one first second]
+  simp
+
+#print axioms before_renewal
+#print axioms one_certificate
+#print axioms old_at_first_return
+#print axioms receipt_cut
+#print axioms first_receipt
 #print axioms first_use
 #print axioms second_use
 #print axioms same_response

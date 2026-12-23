@@ -67,6 +67,88 @@ def starts():
     print("starts: Z=1, q=1-p^5; late-only common attenuation fails early")
 
 
+def certificates():
+    # One bit at the turn. A support may contain 0, 1, both or neither.
+    # Waiting is always possible. No probability or compulsory launch assumed.
+    bits = range(2)
+    maxima = [-1]*3
+    for table in product(bits, repeat=4):
+        def Q(m, s):
+            return table[2*m+s]
+        for mask in product(bits, repeat=4):
+            def can(q, v):
+                return mask[2*q+v]
+            if any(can(Q(m, s), 1-m) for m, s in product(bits, repeat=2)):
+                continue
+            missing = sum(not any(can(Q(m, s), m) for s in bits) for m in bits)
+            for m in bits:
+                if Q(m, 0) != Q(m, 1):
+                    require(not any(can(q, 1-m) for q in bits), "false certificate possible")
+            for b in product(bits, repeat=2):
+                counts = [sum(b[m] == Q(m, s) for m in bits) for s in bits]
+                gap = abs(counts[1]-counts[0])
+                require(gap <= missing, "missing old values bound the difference")
+                maxima[missing] = max(maxima[missing], gap)
+    require(maxima == [0, 1, 2], "sharp with zero, one, two missing values")
+
+    # Refusal report §5. The local socket sees Q, not the successful
+    # earlier partner Y. Check BOTH possible signals, including after a miss.
+    for r in bits:
+        old_for_q = [set(), set()]
+        for m, s in product(bits, repeat=2):
+            x = (r, m, s, 0)
+            y = (None, x, None)
+            require((None, None, x) != y, "refusal after success")
+            q = m ^ (r & s)
+            require(y[1][1] == q ^ (r & s) == m, "old value accessible on Y or full word")
+            old_for_q[q].add(m)
+        require(old_for_q == ([{0, 1}, {0, 1}] if r else [{0}, {1}]), "same socket")
+    print("missing old values 0,1,2; maximal signed count gaps:", maxima)
+
+
+def receipt_cuts():
+    # A terminal fraction of the old e output is collected before the
+    # remaining work. The two preparations must see one early effect.
+    x, y, eta, U, Z = sp.symbols("x y eta U Z", positive=True)
+    def denominator(w):
+        return w*eta*U + w*(1-eta)*Z + (1-w)*Z
+    exact(denominator(x)-denominator(y) - (x-y)*eta*(U-Z))
+    # Put a single extra unit on both arms. Even a small stopped portion
+    # detects it only before the fee. Use exact golden arithmetic.
+    for cut, amount in product((sp.S.One, p**2), (sp.S.One, p**8)):
+        diff = (denominator(p)-denominator(p**2)).subs({U: cut, Z: p**2, eta: amount})
+        require(sp.simplify(diff).is_positive == (cut == 1), "first possible fee")
+    # Without unchanged continuation on the unselected e outcomes one may
+    # have stopped weight p^3, late e weight p^4 and late b weight p^2.
+    exact(p**3+p**4-p**2)
+
+
+def late_one_step(clock):
+    # Run the actual b path from its two birth rows to g, including
+    # all refusals and both calls. The held e has the same initial fee.
+    step, g = clock["S"], clock["g"]
+    end = g.shape[0]
+    def issue(fee):
+        state = np.zeros(step.shape[0])
+        state[:2] = fee*np.array([gr.a, gr.p])
+        for _ in range(clock["ticks"]-1):
+            gr.close(state[-end:], 0., "no earlier use of g")
+            state = step @ state[:-end]
+        gr.close(state[:-end], 0., "complete handoff")
+        return g @ state[-end:]
+    regular, charged = issue(1.), issue(gr.p)
+    gr.close(np.sum(regular**2), 1., "baseline raw power")
+    gr.close(charged, gr.p*regular, "all delivered amplitudes after one shared fee")
+    Z = np.sum(charged**2)
+    gr.close(Z, gr.p**2, "first charge on b")
+    for x in (gr.p, gr.p**2):
+        now = x/(x+(1-x)*Z)
+        later = x*gr.p**2/(x*gr.p**2+(1-x)*Z)
+        require(now > x, "a true early receipt detects the fee")
+        gr.close(later, x, "one step later the normalized receipt loses the fee")
+    print("one step late: both normalized shares unchanged; delivered b power:", float(Z))
+
+
 def returned(tail):
     # One joint input (x,x) per word. The left list is advanced, the
     # right one retained. Read the actual return bit before using any bill.
@@ -113,6 +195,7 @@ def action():
     for turn, tail in enumerate(tails):
         clock = gr.complete_birth([unit, unit, tail], turn, mode="port")
         actual = gr.whole_receipt(clock, turn)
+        late_one_step(clock)
         n, m = int(clock["ones"]), int(clock["middle"])
         tr, tr2 = n + m*p, n + m*p**2
         combined = sp.expand(g).coeff(t, 1)*tr + sp.expand(g).coeff(t, 2)*tr2
@@ -129,4 +212,6 @@ def action():
 if __name__ == "__main__":
     old_bit()
     starts()
+    certificates()
+    receipt_cuts()
     action()
