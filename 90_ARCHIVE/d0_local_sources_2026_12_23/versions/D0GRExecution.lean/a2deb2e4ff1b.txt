@@ -1,0 +1,360 @@
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/- Finite first-return certificate. The argument applies before assuming
+that a whole clock is unitary, has the intended root rank, or exposes its
+other input columns. Transport of the field equations is in the paper. -/
+
+namespace D0GRExecution
+
+open Matrix
+open scoped MatrixOrder
+
+section
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+noncomputable def visits (H Y : Matrix ι ι ℝ) : ℕ → Matrix ι ι ℝ
+  | 0 => 0
+  | n + 1 => H + Y * visits H Y n * Yᴴ
+
+theorem visits_eq (H Y : Matrix ι ι ℝ) (n : ℕ) :
+    visits H Y n = ∑ k ∈ Finset.range n, Y^k * H * (Y^k)ᴴ := by
+  induction n with
+  | zero => simp [visits]
+  | succ n ih =>
+    rw [visits, ih, Finset.sum_range_succ', add_comm, Matrix.mul_sum, Matrix.sum_mul]
+    simp only [pow_zero, Matrix.one_mul, Matrix.conjTranspose_one, Matrix.mul_one,
+      pow_succ', Matrix.conjTranspose_mul, Matrix.mul_assoc]
+
+theorem occupation_le (H Y : Matrix ι ι ℝ)
+    (supply : H + Y * Yᴴ ≤ 1) (n : ℕ) : visits H Y n ≤ 1 := by
+  induction n with
+  | zero => simpa only [visits] using (zero_le_one : (0 : Matrix ι ι ℝ) ≤ 1)
+  | succ n ih =>
+    have h := ((sub_nonneg.mpr ih).posSemidef.mul_mul_conjTranspose_same Y).nonneg
+    rw [Matrix.mul_sub, Matrix.mul_one, Matrix.sub_mul, sub_nonneg] at h
+    rw [visits]
+    exact (add_le_add le_rfl h).trans supply
+
+theorem full_occupancy (B : Matrix ι ι ℝ)
+    (bound : B ≤ 1) (observed : trace (1 : Matrix ι ι ℝ) - 1 < trace B) :
+    B.PosDef := by
+  have h := (sub_nonneg.mpr bound).posSemidef
+  have small : trace (1-B) < 1 := by rw [trace_sub]; linarith
+  have gt (i : ι) : h.1.eigenvalues i < 1 := by
+    rw [h.1.trace_eq_sum_eigenvalues] at small
+    simp only [RCLike.ofReal_real_eq_id, id_eq] at small
+    exact lt_of_le_of_lt
+      (Finset.single_le_sum (f := h.1.eigenvalues)
+        (fun j _ => h.eigenvalues_nonneg j) (Finset.mem_univ i)) small
+  let f := Unitary.conjStarAlgAut ℝ _ h.1.eigenvectorUnitary
+  have he : B = f (diagonal (fun i => 1 - h.1.eigenvalues i)) := by
+    have e : 1 - B = f (diagonal h.1.eigenvalues) := by
+      simpa [f] using h.1.spectral_theorem
+    rw [← diagonal_sub (fun _ : ι => (1 : ℝ)) h.1.eigenvalues, diagonal_one,
+      map_sub, map_one, ← e, sub_sub_cancel]
+  rw [he]
+  have pos := Matrix.PosDef.diagonal (fun i => sub_pos.mpr (gt i))
+  exact pos.mul_mul_conjTranspose_same
+    (B := (h.1.eigenvectorUnitary : Matrix ι ι ℝ))
+    (Matrix.vecMul_injective_iff_isUnit.mpr Unitary.isUnit_coe)
+
+theorem no_loss (A B : Matrix ι ι ℝ) (ha : 0 ≤ A) (hb : B.PosDef)
+    (h : trace (A * B) = 0) : A = 0 := by
+  obtain ⟨C, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp ha
+  change trace (Cᴴ * C * B) = 0 at h
+  rw [Matrix.mul_assoc, trace_mul_comm] at h
+  have zero := (hb.posSemidef.mul_mul_conjTranspose_same C).trace_eq_zero_iff.mp h
+  have first : C * B = 0 := by
+    by_contra hn
+    have zz : C * B * Cᴴ = 0 := zero
+    obtain ⟨D, hd⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hb.posSemidef.nonneg
+    change B = Dᴴ * D at hd
+    have zz' : (D * Cᴴ)ᴴ * (D * Cᴴ) = 0 := by
+      rw [conjTranspose_mul, conjTranspose_conjTranspose, ← Matrix.mul_assoc,
+        Matrix.mul_assoc C, ← hd, zz]
+    have z := trace_conjTranspose_mul_self_eq_zero_iff.mp (by rw [zz', trace_zero] :
+      trace ((D * Cᴴ)ᴴ * (D * Cᴴ)) = 0)
+    have w := congrArg Matrix.conjTranspose z
+    rw [conjTranspose_mul, conjTranspose_conjTranspose, conjTranspose_zero] at w
+    apply hn
+    rw [hd, ← Matrix.mul_assoc, w, Matrix.zero_mul]
+  have c : C = 0 := hb.isUnit.mul_left_inj.mp (by rw [first, Matrix.zero_mul])
+  rw [c, star_zero, Matrix.zero_mul]
+
+/-- One observed truncated mean crossing, with zero loss on actual visits.
+No upper bound on the later return times is needed for this implication. -/
+theorem first_return (M P H : Matrix ι ι ℝ) (n : ℕ)
+    (ph : Pᴴ = P) (pp : P*P = P) (hp : H*P = H) (hh : H*H = H)
+    (phit : P*H = H) (lo : H ≤ P)
+    (con : Mᴴ * M ≤ 1) (out : M * Mᴴ ≤ 1)
+    (observed : trace (1 : Matrix ι ι ℝ) - 1 < trace (visits H ((1-P)*M) (n+1)))
+    (loss : trace ((1-Mᴴ*M)*visits H ((1-P)*M) (n+1)) = 0) :
+    P = H ∧ Mᴴ*M = 1 ∧ (visits H ((1-P)*M) (n+1)).PosDef := by
+  let Y := (1-P)*M
+  have sq : (1-P)*(1-P) = 1-P := by
+    rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub P, Matrix.mul_one, pp, sub_self, sub_zero]
+  have s := ((sub_nonneg.mpr out).posSemidef.mul_mul_conjTranspose_same (1-P)).nonneg
+  rw [conjTranspose_sub, conjTranspose_one, ph, Matrix.mul_sub (1-P) 1 (M*Mᴴ),
+    Matrix.mul_one, Matrix.sub_mul, sq, sub_nonneg] at s
+  have supply : H+Y*Yᴴ ≤ 1 := by
+    have u : Y*Yᴴ ≤ 1-P := by
+      unfold Y
+      rw [conjTranspose_mul, conjTranspose_sub, conjTranspose_one, ph]
+      simpa only [Matrix.mul_assoc] using s
+    exact (add_le_add lo u).trans (by rw [add_sub_cancel])
+  have b := full_occupancy _ (occupation_le H Y supply (n+1)) observed
+  have uy : P*Y = 0 := by
+    unfold Y
+    rw [← Matrix.mul_assoc, Matrix.mul_sub, Matrix.mul_one, pp, sub_self, Matrix.zero_mul]
+  have pe : P * visits H Y (n+1) = H := by
+    rw [visits, Matrix.mul_add, phit, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+      uy, Matrix.zero_mul, Matrix.zero_mul, add_zero]
+  have he : H * visits H Y (n+1) = H := by
+    calc
+      _ = H * P * visits H Y (n+1) := by rw [hp]
+      _ = H := by rw [Matrix.mul_assoc, pe, hh]
+  refine ⟨b.isUnit.mul_left_inj.mp (pe.trans he.symm), ?_, b⟩
+  exact (sub_eq_zero.mp (no_loss _ _ (sub_nonneg.mpr con) b loss)).symm
+
+theorem intermediate_cut (H B V S : Matrix ι ι ℝ)
+    (full : B.PosDef) (vv : V*Vᴴ = 1)
+    (no_early_change : S * V * B = V * H * B) :
+    S = V * H * Vᴴ := by
+  have e := full.isUnit.mul_left_inj.mp no_early_change
+  rw [← e, Matrix.mul_assoc, vv, Matrix.mul_one]
+
+end
+
+theorem cannot_freeze {X : Type*} (T : X → X) (inj : Function.Injective T)
+    (x : X) (begun : T x ≠ x) (k : ℕ) : T^[k+1] x ≠ T^[k] x := by
+  rw [Function.iterate_succ_apply]
+  exact (inj.iterate k).ne begun
+
+theorem growth (b : ℝ) (n m : ℕ) (w : Fin m → ℝ)
+    (mass : ∑ j, w j = 1) (bound : ∀ j, w j ≤ b ^ n) :
+    1 ≤ (m : ℝ) * b ^ n := by
+  have h := Finset.sum_le_sum (s := Finset.univ) (fun j _ => bound j)
+  simpa [mass] using h
+
+section
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The old named sector has a definite response even when the other
+predicate has unknown rank. No commutation of the predicates is required. -/
+theorem old_name (P E : Matrix ι ι ℝ) (c : ℝ)
+    (pp : P*P = P) (ee : E*E = E) (hit : P*E*P = c • P) :
+    (P+E-1)*(P+E-1)*P = c • P := by
+  have a : (P+E-1)*P = E*P := by
+    rw [Matrix.sub_mul, Matrix.add_mul, Matrix.one_mul, pp, add_sub_cancel_left]
+  rw [Matrix.mul_assoc, a, ← Matrix.mul_assoc, Matrix.sub_mul, Matrix.add_mul,
+    Matrix.one_mul, ee, add_sub_cancel_right, hit]
+
+/-- On a self-adjoint clock, the change effect lies in the commutant of
+the two status measurements and of the next clock step. -/
+theorem change_commutes (A B D : Matrix ι ι ℝ)
+    (left : A*A+Bᴴ*B = 1) (right : D*D+B*Bᴴ = 1)
+    (cross : D*B = -(B*A)) :
+    (Bᴴ*B)*A = A*(Bᴴ*B) ∧ (B*Bᴴ)*D = D*(B*Bᴴ) ∧
+    (B*Bᴴ)*B = B*(Bᴴ*B) ∧ D*(D*B) = B*(A*A) := by
+  refine ⟨?_, ?_, Matrix.mul_assoc _ _ _, ?_⟩
+  · have h : Bᴴ*B = 1 - A*A := (eq_sub_iff_add_eq'.mpr left)
+    rw [h, Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one, Matrix.mul_assoc]
+  · have h : B*Bᴴ = 1 - D*D := (eq_sub_iff_add_eq'.mpr right)
+    rw [h, Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one, Matrix.mul_assoc]
+  · rw [cross, Matrix.mul_neg, ← Matrix.mul_assoc, cross, Matrix.neg_mul,
+      neg_neg, Matrix.mul_assoc]
+
+/-- No independent re-preparations. The trace weight on any prescribed
+history is obtained by iterating its two linear branch maps. -/
+theorem one_run {X : Type*} (mass : X → ℝ) (inSector : X → Prop)
+    (step : Bool → X → X) (p : Bool → ℝ)
+    (stable : ∀ b x, inSector x → inSector (step b x))
+    (ratio : ∀ b x, inSector x → mass (step b x) = mass x * p b)
+    (word : List Bool) (x : X) (hx : inSector x) :
+    mass (word.foldl (fun y b => step b y) x) = mass x * (word.map p).prod := by
+  induction word generalizing x with
+  | nil => simp
+  | cons b word ih =>
+    rw [List.foldl_cons, ih (step b x) (stable b x hx), ratio b x hx,
+        List.map_cons, List.prod_cons, mul_assoc]
+
+end
+
+/-- If every new finite level refines the old tests and splits every
+fibre, an old readout factoring through the projection cannot be final. -/
+theorem no_final_level {W V Y : Type*} (forget : V → W) (read : W → Y)
+    (two : ∀ w, ∃ a b, forget a = w ∧ forget b = w ∧ a ≠ b) (w : W) :
+    ∃ a b, forget a = w ∧ forget b = w ∧ a ≠ b ∧ (read ∘ forget) a = (read ∘ forget) b := by
+  obtain ⟨a, b, ha, hb, hn⟩ := two w
+  exact ⟨a, b, ha, hb, hn, by simp [ha, hb]⟩
+
+/-- No killing weight can coexist with a normalized fork above a live
+prefix on the same process. -/
+theorem no_terminal_mass (p w stop : ℝ) (split : p + p^2 = 1) (hp : 0 < p) (hw : 0 < w)
+    (all : stop + w*p + w*p^2 = w) : stop = 0 ∧ 0 < w*p ∧ 0 < w*p^2 := by
+  refine ⟨?_, by positivity, by positivity⟩
+  rw [add_assoc, ← mul_add, split, mul_one] at all
+  linarith
+
+/-- The angular current of two adjacent apertures is injective in the
+sector where keeping a status is more likely than changing it. -/
+theorem same_current (z x y : ℝ) (hz : 0 < z) (hu : z < 1)
+    (hx : x^2 ≤ 1) (hy : y^2 ≤ 1)
+    (h : x / (1 + (1-z)*x^2) = y / (1 + (1-z)*y^2)) : x = y := by
+  have a : 0 < 1-z := by linarith
+  have b : 0 < 1 + (1-z)*x^2 := by positivity
+  have c : 0 < 1 + (1-z)*y^2 := by positivity
+  have d : (1-z)*(x*y) ≤ (1-z)*1 :=
+    mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg (x - y)]) a.le
+  have e : 0 < 1 - (1-z)*x*y := by linarith
+  have f : (x-y)*(1-(1-z)*x*y) = 0 := by
+    have := (div_eq_div_iff b.ne' c.ne').mp h
+    linarith
+  exact sub_eq_zero.mp ((mul_eq_zero.mp f).resolve_right e.ne')
+
+/-- All histories of intermediate changes are present. Only their parity
+is observable at the end of the word. -/
+def oddMass (v : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | m+1 => oddMass v m * (1-v) + (1-oddMass v m) * v
+
+theorem parity (v : ℝ) (m : ℕ) : 1-2*oddMass v m = (1-2*v)^m := by
+  induction m with
+  | zero => simp [oddMass]
+  | succ m ih =>
+    rw [oddMass, pow_succ, ← ih]
+    ring
+
+theorem price_input (u v : ℝ) (m : ℕ) (hm : 0 < m)
+    (hu : u ≤ 1/2) (hv : v ≤ 1/2)
+    (same : oddMass u m = oddMass v m) : u = v := by
+  have e : (1-2*u)^m = (1-2*v)^m := by rw [← parity, ← parity, same]
+  rcases lt_trichotomy u v with a | a | a
+  · exact False.elim ((pow_lt_pow_left₀ (by linarith : 1-2*v < 1-2*u)
+      (by linarith) hm.ne').ne e.symm)
+  · exact a
+  · exact False.elim ((pow_lt_pow_left₀ (by linarith : 1-2*u < 1-2*v)
+      (by linarith) hm.ne').ne e)
+
+open scoped goldenRatio
+
+/-- The comparison lives over the two embeddings of the golden field. -/
+def paired (x y : ℝ) : Prop :=
+  ∃ a b : ℚ, x = a + (b : ℝ)*ψ ∧ y = a + (b : ℝ)*φ
+
+theorem pair_rat (a : ℚ) : paired a a := by
+  exact ⟨a, 0, by simp, by simp⟩
+
+theorem pair_add {x y a b : ℝ} (p : paired x y) (q : paired a b) :
+    paired (x+a) (y+b) := by
+  obtain ⟨c, d, rfl, rfl⟩ := p
+  obtain ⟨r, s, rfl, rfl⟩ := q
+  refine ⟨c+r, d+s, ?_, ?_⟩ <;> push_cast <;> ring
+
+theorem pair_mul {x y a b : ℝ} (p : paired x y) (q : paired a b) :
+    paired (x*a) (y*b) := by
+  obtain ⟨c, d, rfl, rfl⟩ := p
+  obtain ⟨r, s, rfl, rfl⟩ := q
+  have mul (u : ℝ) (hu : u^2 = u+1) :
+      (c + (d : ℝ)*u)*(r + (s : ℝ)*u) =
+      ((c*r+d*s : ℚ) : ℝ)+((c*s+d*r+d*s : ℚ) : ℝ)*u := by
+    push_cast
+    calc
+      _ = c*r + (c*(s : ℝ)+d*(r : ℝ))*u + d*(s : ℝ)*u^2 := by ring
+      _ = _ := by rw [hu]; ring
+  exact ⟨_, _, mul ψ Real.goldenConj_sq, mul φ Real.goldenRatio_sq⟩
+
+theorem pair_one {y : ℝ} (p : paired 1 y) : y = 1 := by
+  obtain ⟨a, b, hx, rfl⟩ := p
+  by_cases h : b = 0
+  · simp [h] at hx ⊢
+    exact hx.symm
+  have b0 : (b : ℝ) ≠ 0 := by exact_mod_cast h
+  exfalso
+  apply Real.goldenConj_irrational
+  refine ⟨(1-a)/b, ?_⟩
+  push_cast
+  apply (div_eq_iff b0).mpr
+  linarith
+
+noncomputable def turns (x : ℝ) : ℕ → ℝ
+  | 0 => 1
+  | 1 => x
+  | n+2 => 2*turns x (n+1)*x-turns x n
+
+theorem turns_paired {x y : ℝ} (h : paired x y) (n : ℕ) :
+    paired (turns x n) (turns y n) := by
+  have aux (m : ℕ) : paired (turns x m) (turns y m) ∧
+      paired (turns x (m+1)) (turns y (m+1)) := by
+    induction m with
+    | zero =>
+      exact ⟨by simpa [turns] using pair_rat 1, by simpa [turns] using h⟩
+    | succ m ih =>
+      have two : paired 2 2 := by simpa using pair_rat 2
+      have neg : paired (-1) (-1) := by simpa using pair_rat (-1)
+      refine ⟨ih.2, ?_⟩
+      simpa [turns, sub_eq_add_neg] using
+        pair_add (pair_mul (pair_mul two ih.2) h) (pair_mul neg ih.1)
+  exact (aux n).1
+
+theorem turns_cos (x : ℝ) (n : ℕ) : turns (Real.cos x) n = Real.cos (n*x) := by
+  have aux (m : ℕ) : turns (Real.cos x) m = Real.cos (m*x) ∧
+      turns (Real.cos x) (m+1) = Real.cos (((m : ℝ)+1)*x) := by
+    induction m with
+    | zero => simp [turns]
+    | succ m ih =>
+      constructor
+      · simpa using ih.2
+      rw [turns, ih.2, ih.1]
+      push_cast
+      have e := Real.cos_add_cos (((m : ℝ)+1+1)*x) (m*x)
+      rw [show (((m : ℝ)+1+1)*x+m*x)/2 = (m+1)*x by ring,
+        show (((m : ℝ)+1+1)*x-m*x)/2 = x by ring] at e
+      linarith
+  exact (aux n).1
+
+theorem turns_large (y : ℝ) (hy : 1 < y) (n : ℕ) : 1 < turns y (n+1) := by
+  have aux (m : ℕ) : 1 ≤ turns y m ∧ turns y m < turns y (m+1) := by
+    induction m with
+    | zero => simp [turns, hy]
+    | succ m ih =>
+      refine ⟨ih.1.trans ih.2.le, ?_⟩
+      rw [turns]
+      nlinarith [ih.1, ih.2, mul_pos (show 0 < turns y (m+1) by linarith [ih.1, ih.2])
+        (sub_pos.mpr hy)]
+  exact (aux n).1.trans_lt (aux n).2
+
+/-- At the actual neutral head weight, no finite number of moving modes
+has a combined angle equal to an integer multiple of pi. -/
+theorem no_winding_cancellation (θ : ℝ)
+    (flat : Real.sin θ ^ 2 = 4 * (φ⁻¹)^15)
+    (d : ℕ) (hd : 0 < d) (n : ℤ) : (d : ℝ)*θ ≠ (n : ℝ)*Real.pi := by
+  intro bad
+  have pow (k : ℕ) : paired (ψ^k) (φ^k) := by
+    induction k with
+    | zero => simpa using pair_rat 1
+    | succ k ih =>
+      rw [pow_succ, pow_succ]
+      exact pair_mul ih ⟨0, 1, by simp, by simp⟩
+  have main : paired (Real.cos (2*θ)) (1+8*φ^15) := by
+    rw [Real.cos_two_mul_eq_one_sub, flat, Real.inv_goldenRatio,
+      show 1 - 2*(4*(-ψ)^15) = 1+8*ψ^15 by ring]
+    exact pair_add (by simpa using pair_rat 1)
+      (pair_mul (by simpa using pair_rat 8) (pow 15))
+  have h := turns_paired main d
+  rw [turns_cos, show (d : ℝ)*(2*θ) = n*(2*Real.pi) by
+        rw [show (d : ℝ)*(2*θ) = 2*(d*θ) by ring, bad]; ring,
+        Real.cos_int_mul_two_pi] at h
+  have gt : 1 < 1+8*φ^15 := by
+    have := Real.goldenRatio_pos
+    linarith [show 0 < 8*φ^15 by positivity]
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hd.ne'
+  exact (turns_large _ gt k).ne (pair_one h).symm
+
+end D0GRExecution

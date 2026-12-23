@@ -18,7 +18,7 @@ $$
 
 ## 2. Вычисление общей части
 
-На двух прежних началах с одинаковым B проводим проверку [первой активной выдачи](../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#068f-phenomenological-time-as-the-feshbach-schur-archive-circulation-delay). Выделяем исход с оператором
+На двух прежних началах с одинаковым B проводим проверку [первой активной выдачи](https://github.com/gvakhrushev/d0_15/blob/bf6c70ee79696d6ce29da66126431122ca9c2432/01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#L442-L469). Выделяем исход с оператором
 $$
                 K_5=(QUQ)^4 Q R g .
 $$

@@ -1,0 +1,578 @@
+"""One finite D0 -> GR execution, including negative controls.
+
+The field word is contracted using the original ordered scene calculation.
+For explicit clock matrices we use the invariance of the two moving eigenvalues
+under orthogonal changes of the two head bases. No full circuit synthesis
+or physical precision budget is inferred from the field calculation.
+"""
+from pathlib import Path
+import math
+import sys
+
+import mpmath as mp
+import numpy as np
+from scipy.linalg import det, inv
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "2026-12-17"))
+import check_q8_source as scene
+from check_q8_exchange import need, scaled_weights
+
+
+p, a, z = scene.p, scene.a, scene.z
+KMAX = 4*p**3
+anchor = scene.old.a0
+mp.mp.dps = 85
+
+
+def close(x, y, msg, tol=3.e-11):
+    need(np.max(abs(np.asarray(x)-np.asarray(y))) <= tol, msg)
+
+
+def product(x, *factors):
+    # Explicit contractions avoid incorrect BLAS exception flags on Accelerate.
+    for y in factors:
+        x = np.einsum("ij,jk->ik", x, y)
+    return x
+
+
+def paid():
+    # Both entries of each paid column and both signs. The two outer
+    # half-frames are removed once. The shared endpoint is charged once.
+    g = np.array([[a, -p], [p, a]])
+    flips = np.array([[0., 1.], [1., 0.]])
+    work = [g, flips, g, flips]
+    endpoint = np.array([2, 3])
+    raw, actual = np.eye(2), np.eye(2)
+    for i, gate in enumerate(work):
+        other = endpoint[::-1]
+        draws = (np.array([[1, 2], [2, 1]]) if i % 2 == 0 else np.zeros((2, 2), dtype=int))
+        twice = draws + endpoint[None, :] + other[:, None]
+        need(not (twice[gate != 0] % 2).any(), "one integer charge on every live edge")
+        A = np.sign(gate)*p**(twice//2-endpoint[None, :]-other[:, None])
+        right = p**(endpoint/2 if not i else endpoint)
+        raw = product(A*right[None, :], raw)
+        actual = product(gate, actual)
+        close(p**(other[:, None]/2)*A*p**(endpoint[None, :]/2), gate, "local seam")
+        endpoint = other
+    close(p**(endpoint[:, None]/2)*raw, actual, "all paths, including destructive interference")
+    need(np.linalg.norm(raw-actual) > .1, "omitting the outer frames must fail")
+
+
+def execution(w, head):
+    d = len(w)
+    eye = np.eye(d)
+    H = np.diag([1.]*d+[0.]*d)
+    v = w-eye[0]
+    if np.linalg.norm(v) == 0:
+        W = eye
+    else:
+        W = eye-2*np.outer(v, v)/(v @ v)
+        W[:, -1] *= -1.
+    close(W[:, 0], w, "the old output including refusals")
+    sign = np.diag(1.-2.*head)
+    C = product(W.T, sign, W)
+    P = np.diag([1.]+[0.]*(d-1))
+    E = product(C, P, C.T)
+    ports = np.kron(np.array([[a, -p], [p, a]]), eye)
+    L = np.block([[eye-2*P, np.zeros_like(P)], [np.zeros_like(P), 2*E-eye]])
+    M = product(ports.T, L, ports)
+    close(product(M, M), np.eye(2*d), "closing the real comparison")
+    close(M[d:, :d], 2*a*p*(P+E-eye), "one equality comparison on the two ports")
+    # Implement the central sign by a constant change of basis and two X gates.
+    J = np.eye(2*d)[np.arange(2*d) ^ (d+1)]
+    signs, basis = np.linalg.eigh(J)
+    diagonal = np.concatenate((np.diag(eye-2*P), -np.diag(eye-2*P)))
+    perm = np.argsort(diagonal, kind="stable")
+    O = np.zeros_like(J)
+    O[:, perm] = basis
+    need(np.allclose(signs, diagonal[perm]), "orientation pairing")
+    if det(O) < 0:
+        O[:, 0] *= -1.
+    controlled = np.block([[eye, np.zeros_like(P)], [np.zeros_like(P), C.T]])
+    V = product(O, controlled, ports)
+    close(product(V.T, J, V), M, "the signed middle operation does not depend on w")
+    return (V, J, V.T), M, H
+
+
+def cut_and_tape(ops, M, H, bits):
+    d = len(M)//2
+    r = 1 << bits
+    record = np.zeros((r, r))
+    for i in range(r):
+        record[((i << 1) % r) + (i >> (bits-1)), i] = 1.
+    toggle = np.eye(r)[:, np.arange(r)^1]
+    copy = np.kron(H, product(record, toggle))+np.kron(np.eye(2*d)-H, record)
+    full = product(copy, np.kron(M, np.eye(r)))
+    start = np.kron(H, np.eye(r))
+    Y = product(np.eye(2*d)-H, M)
+    close(product(np.eye(2*d*r)-start, full), np.kron(Y, record), "the real no-return history")
+    close(product(full.T, full), np.eye(2*d*r), "copy and shift preserve both classes")
+    now = np.eye(2*d*r)
+    values = []
+    for pos, raw in enumerate((*ops, None)):
+        layer = np.kron(raw, np.eye(r)) if raw is not None else copy
+        active = product(now, start, now.T)
+        now = product(layer, now)
+        nxt = start if pos == len(ops) else product(now, start, now.T)
+        lost = product(np.eye(2*d*r)-nxt, layer, active)
+        values.extend(np.linalg.eigvalsh(product(lost.T, lost)))
+    F = product(M[d:, :d].T, M[d:, :d])
+    expected = np.repeat(np.linalg.eigvalsh(F), r)
+    close(np.sort(values)[-r*d:], expected, "nonzero leakage by address")
+    close(np.sort(values)[:-r*d], 0., "no uncounted intermediate leakage")
+    close(-np.log1p(-z*np.array(values)).sum(), -np.log1p(-z*expected).sum(),
+          "full determinant", 1.e-16)
+    # Starting from blank, the conditional map for each entire binary history
+    # has full rank from the old half to the selected final half.
+    images = set()
+    for code in range(1 << (2*bits)):
+        K = np.eye(d)
+        before, memory = 0, 0
+        for j in range(2*bits):
+            after = (code >> j) & 1
+            K = product(M[d*after:d*(after+1), d*before:d*(before+1)], K)
+            memory ^= 1-after
+            memory = ((memory << 1) % r) + (memory >> (bits-1))
+            before = after
+        images.add((before, memory))
+        need(np.linalg.svd(K, compute_uv=False)[-1] > 0., "attainable history")
+    need(len(images) == r*2, "every old tape and both statuses")
+    return len(values), len(expected)
+
+
+def saturation(M, rank, initial):
+    d = len(M)
+    H = np.diag([1.]*initial+[0.]*(d-initial))
+    Y = M.copy()
+    Y[:rank] = 0.
+    need(max(abs(np.linalg.eigvals(Y))) < 1, "no permanently hidden failure mode")
+    B, tail, limit = H, Y, 1
+    first = None
+    for _ in range(24):
+        if first is None and np.trace(B) > d-1:
+            first = limit
+        if np.linalg.norm(tail) < 1.e-14:
+            break
+        B = B+product(tail, B, tail.T)
+        tail = product(tail, tail)
+        limit *= 2
+    need(np.linalg.norm(tail) < 1.e-14, "unresolved first-return tail")
+    close(B - product(Y, B, Y.T), H, "occupation recursion")
+    return B, first
+
+
+def run_law(M, q, depth):
+    """The entire law on one blank start, without reset or intervention."""
+    d = len(M)//2
+    states = {(0, ()): np.eye(d)[0]}
+    f = KMAX*(1-2*q)**2
+    for _ in range(depth):
+        fresh = {}
+        for (before, word), x in states.items():
+            for after in (0, 1):
+                move = int(before != after)
+                B = M[after*d:(after+1)*d, before*d:(before+1)*d]
+                y = np.einsum("ij,j->i", B, x)
+                mass = f if move else 1.-f
+                need(abs(float(y @ y)-float(x @ x)*mass) < 1.e-12*float(x @ x),
+                     "branch mass on the same state, no reset")
+                fresh[after, word+(move,)] = y
+        states = fresh
+    counts = np.zeros(depth+1)
+    for (_, word), v in states.items():
+        counts[sum(word)] += float(v @ v)
+    close(counts.sum(), 1., "no terminal mass")
+    freq = np.arange(depth+1)/depth
+    close(counts @ freq, f, "readout of the two moving modes")
+    close(counts @ (freq-f)**2, f*(1-f)/depth, "uncertainty of that same history")
+    return counts
+
+
+def no_reset(M, q, head):
+    d = len(M)//2
+    law = run_law(M, q, 9)
+    F = product(M[d:, :d].T, M[d:, :d])
+    f = KMAX*(1-2*q)**2
+    close(-np.log1p(-z*np.linalg.eigvalsh(F)).sum(),
+          -(d-2)*np.log1p(-z*KMAX)-2*np.log1p(-z*f), "price from one running signal", 1.e-17)
+    # An imperfect specification of the second question. An extra accepted
+    # direction orthogonal to the two old axes is permanently dark to a switch.
+    _, axes = np.linalg.eigh(F)
+    line = np.outer(axes[:, -1], axes[:, -1])
+    ports = np.kron(np.array([[a, -p], [p, a]]), np.eye(d))
+    enlarged = M + 2*product(ports.T[:, d:], line, ports[d:])
+    close(product(enlarged, enlarged), np.eye(2*d), "unitary answer with one extra direction")
+    close(run_law(enlarged, q, 9), law, "an extra dark mode is invisible from blank")
+    Q = enlarged[d:, d:]
+    close(np.max(abs(np.linalg.eigvalsh(Q))), 1., "excluded by the full return threshold")
+    # More dangerous alternative. Keep the old bit, make its name twofold
+    # and run another comparison on the same width. No dark directions.
+    def arm(t):
+        return execution(np.array([math.sqrt(1-t), math.sqrt(t)]), head[:2])[1]
+    def doubled(t):
+        A, B = arm(q), arm(t)
+        x = np.zeros_like(M)
+        picks = [0, 1, d, d+1]
+        x[np.ix_(picks, picks)] = A
+        for j in range(2, d):
+            idx = [j, d+j]
+            x[np.ix_(idx, idx)] = [[p**3, -2*a*p], [-2*a*p, -p**3]]
+        picks = [2, 3, d+2, d+3]
+        x[np.ix_(picks, picks)] = B
+        close(product(x, x), np.eye(2*d), "two true predicates")
+        close(run_law(x, q, 9), law, "same process on the reported bit")
+        Bocc, n = saturation(x, d, d)
+        close(Bocc, np.eye(2*d), "same full mean even with a field-dependent duplicate")
+        need(n is not None, "no missing sector in the duplicate")
+        D = x[d:, :d]
+        return -np.log1p(-z*np.linalg.eigvalsh(product(D.T, D))).sum()
+    need(abs(doubled(.62)-doubled(.72)) > 1.e-8, "an incomplete old name changes the field source")
+    print("one blank, 9 steps", len(law), "count classes, switching", f,
+          "duplicate rejected only by completeness or additional runs", flush=True)
+
+
+M_STEPS = 32  # one short matrix realization of the analytical blocks
+WINDINGS = np.array([[0, 0], [-1, -1], [-1, 1], [1, 1]])
+
+
+def j_m(value, m):
+    t = np.arcsin(np.sqrt(value))
+    return -m*np.log1p(-z*np.sin(t/m)**2)
+
+
+def current(X, Y):
+    return product(product(Y, X)-product(X, Y), inv(np.eye(len(X))-z*product(Y-X, Y-X)))
+
+
+def unconstrained_clock(ops, M, H, q):
+    """All rotations of the intermediate projectors, including between modes."""
+    def expm(W):
+        vals, Q = np.linalg.eigh(1j*W)
+        out = product(Q*np.exp(-1j*vals)[None, :], Q.T.conj())
+        close(out.imag, 0., "real rotation")
+        return out.real
+
+    d, m = len(H)//2, M_STEPS
+    eye = np.eye(2*d)
+    # Work before the readout, actual prefixes. V and its adjoint are
+    # matrix blocks. They are not a count of the compiled D0 letters.
+    middle = ops[1]
+    steps = (ops[0],) + (middle,)*(m-3) + (ops[2], eye)
+    V = [eye]
+    for u in steps:
+        V.append(product(u, V[-1]))
+    close(V[-1], M, "same word on the physical stages")
+    R = product(M.T, H, M)
+    values, basis = np.linalg.eigh(product(R-H, R-H))
+    angles = np.arcsin(np.sqrt(values))
+    # The principal half logarithm of the product of two reflections.
+    factors = 2*angles/np.sin(2*angles)
+    principal = product(product(R, H)-product(H, R), basis*factors[None, :], basis.T)
+    close(expm(2*principal), product(2*R-eye, 2*H-eye), "exponential of the logarithm")
+    close(principal+principal.T, 0., "real logarithm")
+    def path(A):
+        Q = [expm(i*A/m) for i in range(m+1)]
+        P = [product(U, H, U.T) for U in Q]
+        close(P[-1], R, "terminal aperture")
+        return P
+
+    def analyse(P):
+        T = [current(X, Y) for X, Y in zip(P, P[1:])]
+        residual = max(np.linalg.norm(X-Y) for X, Y in zip(T, T[1:]))
+        cuts = [product(U, X, U.T) for U, X in zip(V, P)]
+        close(cuts[-1], H, "measurement in the same physical basis")
+        def cost(c):
+            value = 0.
+            for X, U, Y in zip(c, steps, c[1:]):
+                B = product(eye-Y, U, X)
+                value -= np.log1p(-z*np.linalg.eigvalsh(product(B.T, B))).sum()
+            return value
+        return residual, cuts, cost
+    P = path(principal)
+    r, cuts, cost = analyse(P)
+    need(r < 1.e-11, "all intermediate matrix equations")
+    u = KMAX*(1-2*q)**2
+    price = (d-2)*j_m(KMAX, m)+2*j_m(u, m)
+    close(cost(cuts), price, "sum of all stage prices", 1.e-17)
+    r0, _, _ = analyse([H]*m+[R])
+    need(r0 > .01, "the formerly locked aperture is not stationary when freed")
+    # One actual variation of the previous prescription, with no
+    # commutation imposed on the varied generators.
+    rng = np.random.default_rng(905)
+    var = rng.normal(size=(m-1, len(H), len(H)))
+    var -= var.transpose(0, 2, 1)
+    def rotate(ds, eps):
+        out = [ds[0]]
+        for W, X in zip(var, ds[1:-1]):
+            U = expm(W*eps)
+            out.append(product(U, X, U.T))
+        return out+[ds[-1]]
+    eps = 1.e-5
+    close((cost(rotate(cuts, eps))-cost(rotate(cuts, -eps)))/(2*eps), 0.,
+          "rotation in all independent memory columns", 2.e-13)
+    # An actual nonprincipal stationary branch, long only on the named plane.
+    t = math.asin(math.sqrt(u))
+    eig, base = np.linalg.eigh(product(R-H, R-H))
+    close(eig[:4], u, "two moving angles and both directions")
+    other = principal - (math.pi/t)*product(principal, base[:, :4], base[:, :4].T)
+    wrong, longcuts, _ = analyse(path(other))
+    need(wrong < 1.e-10 and abs(cost(longcuts)-price) > 1.e-7, "stationarity alone has another price")
+    def read_price(c):
+        # Back-propagate the observed end effect through the actual measured
+        # channel. The internal word or angles are not arguments of the inverse.
+        effect = eye-H
+        survive = H.copy()
+        reject = eye-H
+        for U, X in reversed(list(zip(steps, c[1:]))):
+            effect = product(U.T, product(X, effect, X)+product(eye-X, effect, eye-X), U)
+        for U, X in zip(steps, c[1:]):
+            survive = product(X, U, survive)
+            reject = product(eye-X, U, reject)
+        for side in (survive[:, :d], reject[:, d:]):
+            need(np.linalg.svd(side, compute_uv=False)[-1]**2 > .5, "uninterrupted transfer")
+        status = np.linalg.eigvalsh(effect[:d, :d])
+        need(0 < status.min() < status.max() < .5, "two outcomes on the full width")
+        inverted = -np.expm1(np.log1p(-2*status)/m)/2
+        close(-m*np.log1p(-z*inverted).sum(), cost(c), "price by the two actual endpoints", 1.e-16)
+        return effect[:d, :d]
+    need(np.linalg.norm(read_price(cuts)-read_price(longcuts)) > .1,
+         "the two stationary branches have operationally distinct prices")
+    # No observation of the intermediate record. Contract both outcomes
+    # before the next commanded gate, without inserting a reset.
+    def transfer(L):
+        # rho = L L*. Combine histories by QR, keeping squared norms positive
+        # even when the specified run of four changes has mass below 2e-14.
+        for U, X in zip(steps, cuts[1:]):
+            live = product(U, L)
+            all_branches = np.concatenate((product(X, live), product(eye-X, live)), axis=1)
+            L = np.linalg.qr(all_branches.T, mode="r").T
+        return L
+    rate = (1-math.cos(2*t/m)**m)/2
+    runs = [eye[:, :1]]
+    for _ in range(4):
+        out = []
+        for i, L in enumerate(runs):
+            ans = transfer(L)
+            for b, X in enumerate((H, eye-H)):
+                block = product(X, ans)
+                need(abs((block*block).sum()/(L*L).sum()-(rate if i % 2 != b else 1-rate)) < 2.e-10,
+                     "boundary transfer with intermediate answers erased")
+                out.append(block)
+        runs = out
+    reconstructed = (1-(1-2*rate)**(1/m))/2
+    close(reconstructed, math.sin(t/m)**2, "a single persistent rate gives the paid local angle")
+    # The stationary lift is also stationary against arbitrary changes
+    # mixing the record with work. No derivative restricted to tensor products.
+    both = [np.kron(X, np.eye(3)) for X in P]
+    currents = [current(X, Y) for X, Y in zip(both, both[1:])]
+    need(max(np.linalg.norm(x-currents[0]) for x in currents) < 1.e-10, "independent tape rotations")
+    print("free cuts", m, "matrix residual %.3g" % r, "locked residual %.3g" % r0,
+          "rate %.9g" % rate, "determinant %.9g" % price, "other %.9g" % cost(longcuts), flush=True)
+
+
+def clock_checks():
+    rng = np.random.default_rng(334)
+    for d in (4, 8, 16):
+        head = np.arange(d) % 2
+        for q in (anchor-.01, anchor, anchor+.01):
+            w = rng.normal(size=d)
+            for b, weight in ((0, 1-q), (1, q)):
+                mask = head == b
+                w[mask] *= math.sqrt(weight)/np.linalg.norm(w[mask])
+            ops, M, H = execution(w, head)
+            F = product(M[d:, :d].T, M[d:, :d])
+            close(np.linalg.eigvalsh(F), [KMAX*(1-2*q)**2]*2+[KMAX]*(d-2), "movement of two modes")
+            B, n = saturation(M, d, d)
+            close(B, np.eye(2*d), "all occupation eigenvalues")
+            need(n is not None, "finite crossing")
+            if d == 8 and q == anchor:
+                no_reset(M, q, head)
+                unconstrained_clock(ops, M, H, q)
+                size, rank = cut_and_tape(ops, M, H, 3)
+                # One extra accepting direction, preserving the first response
+                # of the old empty address exactly.
+                L = np.eye(2*d)
+                h = M[d:, 0].copy()
+                h[1] -= np.linalg.norm(h)
+                L[d:, d:] -= 2*np.outer(h, h)/(h @ h)
+                bad = product(L.T, M, L)
+                close(np.linalg.norm(bad[:d+1, 0])**2, np.linalg.norm(M[:d, 0])**2,
+                      "same first observation on the empty name")
+                Bbad, _ = saturation(bad, d+1, d)
+                need(np.trace(Bbad) <= 2*d-1+1.e-9, "hidden acceptance costs a dimension")
+                print("work", d, "truncated crossing by", n, "full mean", np.trace(B)/d,
+                      "hidden mean", np.trace(Bbad)/d, "F size", size, "nonzero", rank,
+                      "spectrum", np.linalg.eigvalsh(F), flush=True)
+    # H and Q alternate deterministically here. Full mean alone is insufficient.
+    B, _ = saturation(np.array([[0., 1.], [1., 0.]]), 1, 1)
+    close(B, np.eye(2), "a saturated deterministic two-cycle")
+    paid()
+
+
+def winding_derivatives(delta, m):
+    # Principal, long, opposed, and same-winding pair.
+    theta = math.asin(math.sqrt(KMAX)*(2*anchor-1+2*delta))
+    dt = 2*math.sqrt(KMAX)/math.cos(theta)
+    shifts = WINDINGS
+    angle = (theta+math.pi*shifts)/m
+    need(np.min(np.cos(angle)**(2*m)) > .5, "every tested branch passes the same survival test")
+    slope = z*dt*np.sum(np.sin(2*angle)/(1-z*np.sin(angle)**2), axis=1)
+    need(slope[0] > 0 > slope[1] and slope[2] > 0, "opposite windings cannot cancel here")
+    # Compute the actual nonprincipal local derivative independently.
+    def shifted(q):
+        t = math.asin(math.sqrt(KMAX)*(2*q-1))
+        return -m*np.log1p(-z*np.sin((t+math.pi*shifts)/m)**2).sum(axis=1)
+    dq = 1.e-5
+    tangent = (shifted(anchor+dq)-shifted(anchor-dq))/(2*dq)
+    need(np.max(abs(tangent/slope-1)) < 1.e-7, "independent signed branch derivatives")
+    return slope
+
+
+def bridge(offset, gain, h):
+    # Independent high precision 8 x 8 determinant, including all four
+    # work columns. No subtraction at double precision before differentiation.
+    P = (mp.sqrt(5)-1)/2
+    A, Z = mp.sqrt(P), mp.mpf(2)**-20
+    q0 = P**2+P**4
+    def determinant(delta):
+        q = q0+delta
+        W = mp.eye(4)
+        W[0, 0], W[0, 1] = mp.sqrt(1-q), -mp.sqrt(q)
+        W[1, 0], W[1, 1] = mp.sqrt(q), mp.sqrt(1-q)
+        C = W.T*mp.diag([1, -1, 1, -1])*W
+        J = mp.diag([-1, 1, 1, 1])
+        mask = mp.eye(8)
+        mask[:4, :4], mask[4:, 4:] = J, -C*J*C.T
+        G = mp.eye(8)
+        G[:4, :4], G[4:, 4:] = A*mp.eye(4), A*mp.eye(4)
+        G[:4, 4:], G[4:, :4] = -P*mp.eye(4), P*mp.eye(4)
+        D = (G.T*mask*G)[4:, :4]
+        F = D.T*D
+        m = M_STEPS
+        need(m & (m-1) == 0, "exact dyadic halving in the direct determinant")
+        for _ in range(m.bit_length()-1):
+            F = (mp.eye(4)-mp.sqrtm(mp.eye(4)-F))/2
+        return -m*mp.log(mp.det(mp.eye(4)-Z*F))
+    flat = mp.diff(determinant, 0)
+    delta = mp.mpf(float(offset))
+    need(delta != 0, "nonzero field comparison")
+    slope = mp.diff(determinant, delta)
+    x = 2*(q0+delta)-1
+    m = M_STEPS
+    angle = mp.asin(mp.sqrt(4*P**3)*x)
+    direct = 8*Z*4*P**3*x*mp.sin(2*angle/m)/(mp.sin(2*angle)*(1-Z*mp.sin(angle/m)**2))
+    need(abs(direct-slope) < mp.mpf("1e-68") and flat > 0, "price on the clock itself")
+    diff = determinant(delta)-determinant(0)
+    need(abs(diff/delta/flat-1) < mp.mpf("1e-9"), "resolved price difference")
+    gamma = 4*gain*scene.SLOPE*slope/h**2
+    need(abs(float(slope)/winding_derivatives(offset, m)[0]-1) < 1.e-13, 'actual common gain')
+    need(gamma > 0, "physical gain per work copy")
+    flat_angle = mp.asin(mp.sqrt(4*P**3)*(2*q0-1))
+    change = abs(mp.cos(2*angle/m)**m-mp.cos(2*flat_angle/m)**m)/2
+    need(change > 0, "distinguishable rate")
+    print("sufficient length for half-shift precision, 95 percent by variance bound",
+          mp.nstr(mp.ceil(20/change**2), 5), flush=True)
+    print("comparison", "dq", mp.nstr(delta, 6), "dprice", mp.nstr(diff, 6),
+          "Gamma per copy", mp.nstr(gamma, 6), flush=True)
+
+
+def source(h, sample, info, weights, inspect=False):
+    # The old transport and adjoint are reused. Only two moving modes
+    # remain after summing all translated starts and both measures.
+    pts, sizes, nb, spec, edge, opposite, marked = info
+    ans = np.zeros(74)
+    raw = []
+    gain = 4*sum(x for (n, _), x in weights.items() if n == 2)
+    for label in (0, 1):
+        block, db, ids = scene.links(h, sample, label, spec)
+        back, dback = scene.turn(block, db, ids, edge, opposite, sizes)
+        state = sample(h*pts/2)
+        col, out = scene.ends(state, label)
+        dcol, dout = (x.imag/scene.tiny for x in scene.ends(
+            state[0]+1j*scene.tiny*np.eye(74)[scene.rows], label))
+        out = out[:sizes[4]]
+        v = np.zeros(len(out))
+        d = np.zeros((len(out), len(scene.rows)))
+        data = sizes, nb, edge, block, db, ids, back, dback, col, dcol
+        for (n, powers), weight in weights.items():
+            if not n or n % 2:
+                continue
+            need(n in (2, 4), "no dropped longer even word")
+            f, df = scene.transport(powers, data)
+            C = scene.TEST[n-1]*weight/gain
+            v += np.einsum("xik,xgkj,gij->x", out, f[..., :4, :], C, optimize=True)
+            d[:len(df)] += np.einsum("xik,xgrkj,gij->xr", out[:len(df)],
+                                     df[..., :4, :], C, optimize=True)
+            d[0] += np.einsum("rik,gkj,gij->r", dout, f[0, :, :4], C)
+        offset = scene.SLOPE*gain*v
+        need(np.max(abs(offset)) < .01, "local reserve")
+        raw.append(offset)
+        # This time all locations and both marks are controlled BEFORE
+        # interference with one old reference. Do not take a pointwise slope.
+        dx = scene.SLOPE*gain*d
+        ans[scene.rows] += dx[marked == -1].sum(axis=0)
+        for axis in scene.AXES:
+            start = 16+24*label+6*axis
+            ans[start:start+6] += dx[marked == axis, :6].sum(axis=0)
+        need(not d[marked >= 0, 6:].any(), "all independent midpoint columns")
+    addresses = np.concatenate(raw)
+    width = (len(addresses)-1).bit_length()
+    first, second = np.ones(1), np.ones(1)
+    for _ in range(width):
+        first, second = np.kron(first, [a, p]), np.kron(second, [p, a])
+    weight = (a*p)**width
+    close(first*second, weight, "all addresses and both measures carry one overlap", 1.e-16)
+    padded = np.zeros(1 << width)
+    padded[:len(addresses)] = addresses
+    delta = math.fsum(float(x) for x in first*padded*second)
+    need(abs(delta-weight*math.fsum(float(x) for x in addresses)) < 1.e-32,
+         "no address omitted, unused labels have a zero comparison but full clock")
+    if inspect:
+        print("one answer", len(addresses), "entries", width, "bits, overlap", weight, flush=True)
+        bridge(delta, gain*weight, h)
+    # Differentiate the actual log terms independently by a complex
+    # displacement, then use the gain calculated on the unperturbed input.
+    slope = winding_derivatives(delta, M_STEPS)
+    gamma = 4*gain*scene.SLOPE*weight*abs(slope)/h**2
+    need(np.all(gamma > 0), "all signed comparisons have a positive scale")
+    step = 1.e-18
+    directed = anchor+delta+1j*step*weight*ans
+    theta = np.arcsin(math.sqrt(KMAX)*(2*directed-1))
+    beta = (theta[None, None, :]+math.pi*WINDINGS[:, :, None])/M_STEPS
+    cost = -M_STEPS*np.log1p(-z*np.sin(beta)**2).sum(axis=1)
+    covector = cost.imag/(step*h**4)
+    recovered = np.sign(slope[:, None])*covector/gamma[:, None]
+    close(recovered, ans/(4*gain*scene.SLOPE*h**2),
+          "same off-shell source after the physical normalization", 2.e-10)
+    return recovered[0]
+
+
+def main():
+    clock_checks()
+    weights = scaled_weights(scene.HORIZON, p, scene.c0)
+    info = scene.lattice()
+    state, gradient = scene.fixture()
+    target = scene.reference(state, gradient, scene.tiny)
+    time = 1.21
+    need(scene.independent_euler(time) < 1.e-12, "independent Einstein and matter equations")
+    need(abs(target).sum() > 1.e-4, "nonzero off-shell target")
+    for label, sample, expected in (
+            ("off", lambda x: state+product(x, gradient), target),
+            ("solution", lambda x: scene.field(time+np.einsum("ni,i->n", x, scene.P[0])), np.zeros(74))):
+        results = []
+        for width in (128, 256, 512):
+            h = 1/width
+            actual = source(h, sample, info, weights, inspect=(width == 128))
+            ref = expected.copy()
+            ref[16:64] /= h
+            omega = sample(np.zeros((1, 4)))[0, 16:64].reshape(8, 6)
+            jac = scene.derivative(scene.calibrated(h*omega, True), True)
+            error = abs(actual-scene.pull(ref, jac))
+            results.append([error[scene.rows].sum(), error[16:64].sum()])
+            print(label, width, " ".join("%.10g" % x for x in results[-1]), flush=True)
+        ratio = np.array(results[:-1])/np.array(results[1:])
+        need(np.all(ratio > (3.5, 1.8)) and np.all(ratio < (4.5, 2.3)), "all 74 rows")
+
+
+if __name__ == "__main__":
+    main()
