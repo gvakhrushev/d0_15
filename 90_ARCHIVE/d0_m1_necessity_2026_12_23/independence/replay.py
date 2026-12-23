@@ -47,7 +47,9 @@ MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted 
            "TailTransfer Pivotal Vital RestoreOld Windows Detection TagBit WindowFinish "
            "Columns ColumnFinish NewLight Quiet AnyRecord QuietFinish "
            "LocalCode Behind ExtraName AtTheCut OldAction Bright OneRoot Affinity CoarseRead "
-           "Dated BorrowedPair OneDate DatedFinish").split()
+           "Dated BorrowedPair OneDate DatedFinish "
+           "PrivateLine PrivateReader PublicOrigin PrivateDates SharedVerdict BlindFlag "
+           "ControlQuestion TwoOutputs Blackwell Frequencies").split()
 
 
 def run(*args, cwd=ROOT, env=None):
