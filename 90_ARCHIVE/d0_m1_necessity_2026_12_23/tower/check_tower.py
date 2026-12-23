@@ -528,12 +528,12 @@ def nested(n, j):
     return tuple(row)
 
 
-def older_values():
+def older_values(grids=(64, 256)):
     """Every coordinate of a coarse node and its outgoing links, including
     boundaries. Time links vanish and spatial midpoints have the same time.
     Two fresh issues use only one finer set of physical field values."""
     rows = []
-    for n in (64, 256):
+    for n in grids:
         m = 4 * n
         for j in range(-n // 32, n // 32 + 1):
             origin = nested(n, 2 * j)
@@ -695,12 +695,13 @@ def use_archive(file):
     pr = source
 
 
-def chain_port(turn, mode):
+def chain_port(turn, mode, paths=None):
     """Hold the arrival fixed and vary growth, or keep the path fixed
     and test both deliveries. In each case the last bit occupies y0."""
-    require(mode in ("ports", "fixed_socket", "either_edge", "observers", "early"),
+    require(mode in ("ports", "fixed_socket", "either_edge", "observers", "early", "growth"),
             "late delivery")
-    inspect = mode in ("observers", "early")
+    require((paths is not None) == (mode == "growth"), "one pair of occupied suffixes")
+    inspect = mode in ("observers", "early", "growth")
     fixed = mode == "fixed_socket" or inspect
     two = mode != "ports"
     moves, g, _, _ = port(turn)
@@ -742,7 +743,7 @@ def chain_port(turn, mode):
         starts = starts[live(Y1)[starts]]
     require(len(starts) == (64 if two else 128), "all old polarities and turn inputs")
 
-    def readers(diagonal, grow_from):
+    def readers(diagonal, ends):
         # X1 is born E (the complement of o, or o XOR a).
         # No access to Y0, even as a control, before the old exchange.
         early = [original[0], add(X1, X0)]
@@ -757,9 +758,11 @@ def chain_port(turn, mode):
             zero(op @ op - eye(len(w) + 1), "each line can act and restore alone")
         audits = first + second
         launch = early + [original[1], decode]
-        return launch + audits + audits[::-1] + [add(grow_from, Y2), add(Y2, Y1)]
+        # For the next edge use the previous tip on that same side.
+        source = Y2 if ends[0] == ends[1] else ends[1]
+        return launch + audits + audits[::-1] + [add(ends[0], Y2), add(source, Y1)]
 
-    def verify_readers(step, out, diagonal, grow_from):
+    def verify_readers(step, out, diagonal, ends):
         # Both last values and every initial value of polarity and old j.
         idx = np.r_[starts, starts + Y0]
         seen = out[idx]
@@ -780,8 +783,11 @@ def chain_port(turn, mode):
                 require(np.all(delta == (verdict if active else 0)), "independent result")
         if step == 14:
             u, v = digit(idx, Y2) - 1, digit(idx, Y1) - 1
-            root = o if grow_from == X1 else a
-            for pos, expected in [(X1, o), (X2, a), (Y2, root ^ u), (Y1, root ^ u ^ v)]:
+            tips = {X1: o, X2: a}
+            first = tips[ends[0]] ^ u
+            tips[ends[0]] = first
+            second = tips[ends[1]] ^ v
+            for pos, expected in [(X1, o), (X2, a), (Y2, first), (Y1, second)]:
                 require(np.array_equal(digit(seen, pos), expected + 1), "growth at the selected end")
 
     def check_cut(common):
@@ -844,8 +850,12 @@ def chain_port(turn, mode):
         if inspect:
             diagonal = mode == "observers" and pin == X2
             grow_from = pin if mode == "early" else X1
-            switches = readers(diagonal, grow_from)
-            if mode == "early":
+            ends = (grow_from, grow_from)
+            if mode == "growth":
+                ends = tuple(X2 if b else X1 for b in paths[len(frames)])
+                require(len(ends) == 2, "two actual extensions")
+            switches = readers(diagonal, ends)
+            if mode in ("early", "growth"):
                 if common is None:
                     common = switches[:12]
                     cut_result = {"early": check_cut(common)}
@@ -869,7 +879,7 @@ def chain_port(turn, mode):
             stage = op @ stage
             out = stage.tocsc().indices[1:] - 1
             if inspect:
-                verify_readers(r + 1, out, diagonal, grow_from)
+                verify_readers(r + 1, out, diagonal, ends)
             if not r:
                 left = digit(out[starts], X0)
                 right = digit(out[starts + Y0], X0)
@@ -889,11 +899,15 @@ def chain_port(turn, mode):
             digit(out[starts + Y0], i) - digit(out[starts], i) for i in bits
         )
         count = 1 if pin == X1 else (4 if mode == "observers" else 3)
+        if mode == "growth":
+            count = 1 + ends.count(X2)
         require(np.all(widths == count), "wrong size of the changed component")
         if two:
             expected = {X2 if fixed else pin} | ({Y1, Y2} if pin == X2 else set())
             if mode == "observers":
                 expected = {X2} if pin == X1 else set(bits)
+            if mode == "growth":
+                expected = {X2} | {cell for end, cell in zip(ends, (Y2, Y1)) if end == X2}
             for i in bits:
                 changed = digit(out[starts], i) != digit(out[starts + Y0], i)
                 require(np.all(changed == (i in expected)), "identity of each affected register")
@@ -1069,13 +1083,144 @@ def early():
     return dict(ports=ports, fields=fields)
 
 
+def ranks_of(order):
+    """The rank of the newest selected place among those already listed."""
+    return tuple(sum(y < x for y in order[:j]) for j, x in enumerate(order) if j)
+
+
+def realize(ranks):
+    # Insert the next place in the sorted order. All previous comparisons survive.
+    result = [0]
+    for a in ranks:
+        result = [j + int(j >= a) for j in result] + [a]
+    return tuple(result)
+
+
+def directions(ranks, r, i):
+    """At a single transition read only the occupied initial segment."""
+    require(i <= r and r + 2 <= len(ranks), "no future input")
+    active = ranks[:r+1] == (0,) * r + (1,)
+    return active and ranks[r+1] == i, active and ranks[r+1] == 0
+
+
+def prefix_banks():
+    # Iterate the actual orders, not independent bits or a table of lengths.
+    bank = {x: ((), ()) for x in permutations(range(2))}
+    result = [dict(k=0, orders=len(bank), maximum=[1, 1])]
+    r = i = 0
+    ports = {}
+    for k in range(6):
+        new = {}
+        late = [0, 0]
+        for order in permutations(range(k + 3)):
+            ranks = ranks_of(order)
+            require(realize(ranks) == order, "reconstruct the actual order")
+            old = tuple(x - int(x > order[-1]) for x in order[:-1])
+            require(ranks_of(old) == ranks[:-1], "all old relations preserved")
+            sides = directions(ranks, r, i)
+            # This transposition is for one transition only. The same
+            # occupied set and both counts of the raw letters are preserved.
+            other = list(ranks)
+            if ranks[r+1] in (0, i):
+                other[r+1] = i - ranks[r+1]
+            swapped = realize(other)
+            require(sorted(swapped) == list(range(k+3)) and
+                    directions(ranks_of(swapped), r, i) == sides[::-1],
+                    "preserve the one-step populations by exchanging two ranks")
+            paths = tuple(p + (side,) for p, side in zip(bank[old], sides))
+            new[order] = paths
+            for j in (0, 1):
+                late[j] += sides[j]
+                require(paths[j][:-1] == bank[old][j], "retained history")
+            if k == 2 and any(sides):
+                require(not any(p[0] for p in paths), "common first continuation")
+                suffixes = tuple(p[1:] for p in paths)
+                require(ports.setdefault(ranks[:3], suffixes) == suffixes, "all extensions")
+        size = len(new)
+        require(size == (k + 3) * len(bank), "all insertion ranks")
+        require(0 < late[0] == late[1] == size // math.factorial(r+3) < size, "two live sides")
+        maxima = [max(1 + sum(x[j]) for x in new.values()) for j in (0, 1)]
+        expect = 1 + (math.isqrt(8 * (k + 1) + 1) - 1) // 2
+        require(maxima == [2, expect], "largest lengths of actual questions")
+        result.append(dict(k=k + 1, orders=size, late=late, maximum=maxima,
+                           fraction=str(Q(late[0], size))))
+        if i == r:
+            r, i = r + 1, 0
+        else:
+            i += 1
+        bank = new
+    return result, ports
+
+
+def physical_paths():
+    """The two changing sectors of the first nontrivial block.
+    Port matrices are conditional on each legal header, not a pooled clock."""
+    levels, assignments = prefix_banks()
+    ports = []
+    for word, paths in sorted(assignments.items()):
+        pair = [chain_port(turn, "growth", paths) for turn in (0, 1)]
+        require(pair[1]["archive"][0] - pair[0]["archive"][0] == 8,
+                "charged response of both traversals")
+        require(pair[0]["contacts"] == pair[1]["contacts"], "same two orientations")
+        names = ["".join("A" if e else "O" for e in p) for p in paths]
+        ports.append(dict(ranks=word, order=realize(word), paths=names, turns=pair))
+    require(len(ports) == 2, "both sectors")
+    measured = [max(p["turns"][0]["contacts"][j]["distance"] for p in ports)
+                for j in (0, 1)]
+    require(measured == levels[3]["maximum"], "matrix and all-prefix answers")
+    return levels, ports
+
+
+def growth_and_gr():
+    """Keep the actual resolution, common refinement and every permitted sign."""
+    from concurrent.futures import ProcessPoolExecutor
+    from multiprocessing import get_context
+
+    levels, ports = physical_paths()
+    with contextlib.redirect_stdout(io.StringIO()):
+        markers = pr.literal_retention()
+    # Start with a nonempty interior already at k=0. All four
+    # issues come from the same J, including the first separation.
+    meshes = [4 ** (3 + k) for k in range(4)]
+    retained = older_values(meshes[:-1])
+    # The independent integer counts can be computed concurrently.
+    # On spawn, restore the same pinned kernel as the parent.
+    kernel = Path(pr.__file__).resolve()
+    other = kernel != ROOT / KERNEL
+    tasks = {}
+    fields = []
+    with ProcessPoolExecutor(max_workers=3, mp_context=get_context("spawn"),
+                             initializer=use_archive if other else None,
+                             initargs=(kernel,) if other else ()) as pool:
+        for k, n in enumerate(meshes):
+            for d in range(1, max(levels[k]["maximum"]) + 1):
+                for field in ("C", "two"):
+                    tasks[k, d, field] = pool.submit(changes, n, 1, d, field, markers)
+        for (k, d, field), task in tasks.items():
+            counts = task.result()
+            required = [d <= m for m in levels[k]["maximum"]]
+            if field == "C" and d == 3:
+                require(required == [False, True], "only the second law reaches three")
+                require(counts["failed_sites"] == counts["sites"] and
+                        counts["rows"] == [64, 65] and
+                        counts["failed_signs"] == 4 * counts["sites"],
+                        "both scalar equations and both orientations on every site")
+            else:
+                require(counts["failed_signs"] == 0, "all signs on every site pass")
+            fields.append(dict(k=k, required=required, **counts))
+            print(f"Growth, mesh {meshes[k]}, step {d}, field {field}",
+                  file=sys.stderr, flush=True)
+    return dict(laws=["distinct", "repeated"], levels=levels, ports=ports,
+                retained=retained, fields=fields)
+
+
 def main():
     import argparse
 
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
         "--only", choices=["tiny", "ports", "contacts", "old", "masks", "amplifiers",
-                           "nested", "internal", "observers", "early"]
+                           "nested", "internal", "observers", "early", "growth"]
     )
     ap.add_argument("--kernel474", type=Path)
     args = ap.parse_args()
@@ -1085,7 +1230,8 @@ def main():
         replay.inputs(ROOT)
     if args.kernel474:
         use_archive(args.kernel474.resolve())
-    checks = {"internal": internal, "observers": observers, "early": early}
+    checks = {"internal": internal, "observers": observers, "early": early,
+              "growth": growth_and_gr}
     if args.only in checks:
         with contextlib.redirect_stdout(io.StringIO()):
             result = checks[args.only]()

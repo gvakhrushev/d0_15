@@ -1568,15 +1568,12 @@ theorem actual_assembly [Nonempty I] (c : I → Contact S) (w : ℕ → List Boo
       exact ⟨t,ok,conv,(M.capacity t).mp (ad.required t issued)⟩
   exact ⟨both,ad,paid,M.sameFamily both ad paid⟩
 
-/-- Transfer the full source and the two limits along any actually
-accessible initial interval. No lower bound on its rate of growth. -/
-theorem window_assembly [Nonempty I] (c : I → Contact S) (w : ℕ → List Bool)
-    (b : Series p Nat.succ) (lib : Library) (a : ChartData F) (mesh : Mesh Nat.succ C)
+/-- Analytic estimates and rounded recoveries restrict to a shorter
+initial interval, without replacing the signed data or their payment. -/
+theorem restricted_data (b : Series p Nat.succ) (a : ChartData F) (mesh : Mesh Nat.succ C)
     (same : allSteps b) (lift : rounded b a mesh) (r : ℕ → ℕ) (le : ∀ k, r k ≤ k+1)
-    (go : Tendsto (fun k => width (r k)) atTop atTop)
-    (equal : (connected c w b lib).issued = (withSeries (restrictSteps b r le) lib).issued) :
-    (connected c w b lib).Limits ∧ (connected c w b lib).Admission ∧
-      (connected c w b lib).Work ∧ (connected c w b lib).Conclusion := by
+    (go : Tendsto (fun k => width (r k)) atTop atTop) :
+    ∃ m : Mesh r C, consistent (restrictSteps b r le) ∧ rounded (restrictSteps b r le) a m := by
   let z := restrictSteps b r le
   have cut (k) : width (r k) * (mesh.A * mesh.h k) ≤ C := by
     rcases le_total 0 (mesh.A * mesh.h k) with h|h
@@ -1594,7 +1591,19 @@ theorem window_assembly [Nonempty I] (c : I → Contact S) (w : ℕ → List Boo
     intro field sol
     obtain ⟨u,ok,conv,err⟩ := lift field sol
     exact ⟨u,ok,conv,fun k i d => err k i (widen r le k d)⟩
-  exact actual_assembly c w b lib z a m approx recovery equal
+  exact ⟨m,approx,recovery⟩
+
+/-- Transfer the full source and the two limits along any actually
+accessible initial interval. No lower bound on its rate of growth. -/
+theorem window_assembly [Nonempty I] (c : I → Contact S) (w : ℕ → List Bool)
+    (b : Series p Nat.succ) (lib : Library) (a : ChartData F) (mesh : Mesh Nat.succ C)
+    (same : allSteps b) (lift : rounded b a mesh) (r : ℕ → ℕ) (le : ∀ k, r k ≤ k+1)
+    (go : Tendsto (fun k => width (r k)) atTop atTop)
+    (equal : (connected c w b lib).issued = (withSeries (restrictSteps b r le) lib).issued) :
+    (connected c w b lib).Limits ∧ (connected c w b lib).Admission ∧
+      (connected c w b lib).Work ∧ (connected c w b lib).Conclusion := by
+  obtain ⟨m,approx,recovery⟩ := restricted_data b a mesh same lift r le go
+  exact actual_assembly c w b lib (restrictSteps b r le) a m approx recovery equal
 
 /-- Exact criterion for the two GR limits on every continuation of the
 same record in the fixed-plan class. The chart estimates, the rounded
@@ -1984,6 +1993,618 @@ theorem early_and_gr [Nonempty I] (c : I → Contact S)
     fun h => no (yes.2.2.2.2.1 t h),yes⟩
 
 
+/-- What is forced on a single growing chain: convergence iff the
+retained late component actually receives infinitely many new vertices. -/
+theorem one_chain (w : ℕ → List Bool) (g : growing w) :
+    Tendsto (fun k => (w k).count true) atTop atTop ↔
+      ∀ n, ∃ k ≥ n, w (k+1) = w k ++ [true] := by
+  have mono : Monotone (fun k => (w k).count true) := by
+    apply monotone_nat_of_le_succ
+    intro k
+    obtain ⟨e,h⟩ := g.2 k
+    cases e <;> simp [h]
+  constructor
+  · intro go n
+    by_contra! never
+    have flat : ∀ k ≥ n, (w k).count true = (w n).count true := by
+      intro k large
+      induction k,large using Nat.le_induction with
+      | base => rfl
+      | succ k kl ih =>
+        obtain ⟨e,h⟩ := g.2 k
+        cases e
+        · simp [h,ih]
+        · exact False.elim (never k kl h)
+    obtain ⟨k,kn,big⟩ := ((eventually_ge_atTop n).and
+      (go.eventually (eventually_ge_atTop ((w n).count true + 1)))).exists
+    change (w n).count true + 1 ≤ (w k).count true at big
+    rw [flat k kn] at big
+    omega
+  · intro often
+    have hit (d : ℕ) : ∃ k, d ≤ (w k).count true := by
+      induction d with
+      | zero => exact ⟨0,Nat.zero_le _⟩
+      | succ d ih =>
+        obtain ⟨n,b⟩ := ih
+        obtain ⟨k,kn,late⟩ := often n
+        have h : d ≤ (w k).count true := b.trans (mono kn)
+        exact ⟨k+1,by simpa [late] using h⟩
+    apply tendsto_atTop.mpr
+    intro d
+    obtain ⟨n,hn⟩ := hit d
+    filter_upwards [eventually_ge_atTop n] with k hk
+    exact hn.trans (mono hk)
+
+/-- The maximum is taken *within* the questions at each signed address.
+No averaging of independent field copies. -/
+def peak {X : Type} (w : X → ℕ → List Bool) (r : ℕ → ℕ) : Prop :=
+  ∀ k, (∀ h, (w h k).count true ≤ r k) ∧ ∃ h, (w h k).count true = r k
+
+theorem bank_criterion {X : Type} (w : X → ℕ → List Bool) (g : ∀ h, growing (w h))
+    (r : ℕ → ℕ) (bound : peak w r) :
+    (∀ k, r k ≤ k) ∧ (Tendsto (fun k => width (r k)) atTop atTop ↔
+      ∀ d, ∃ k h, d ≤ (w h k).count true) := by
+  have step (k : ℕ) : r k ≤ r (k+1) ∧ r (k+1) ≤ r k + 1 := by
+    constructor
+    · obtain ⟨h,e⟩ := (bound k).2
+      obtain ⟨u,m⟩ := (g h).2 k
+      have v := (bound (k+1)).1 h
+      cases u <;> simp [m,e] at v <;> omega
+    · obtain ⟨h,e⟩ := (bound (k+1)).2
+      obtain ⟨u,m⟩ := (g h).2 k
+      have v := (bound k).1 h
+      cases u <;> simp [m] at e <;> omega
+  have mono : Monotone r := monotone_nat_of_le_succ (fun k => (step k).1)
+  constructor
+  · intro k
+    induction k with
+    | zero =>
+      obtain ⟨h,e⟩ := (bound 0).2
+      rw [← e,(g h).1]
+      simp
+    | succ k ih => exact (step k).2.trans (Nat.succ_le_succ ih)
+  · constructor
+    · intro go d
+      obtain ⟨k,le⟩ := (go.eventually (eventually_ge_atTop (width d))).exists
+      obtain ⟨h,e⟩ := (bound k).2
+      exact ⟨k,h,by simpa [width,e] using le⟩
+    · intro hit
+      have big : Tendsto r atTop atTop := by
+        apply tendsto_atTop.mpr
+        intro d
+        obtain ⟨n,h,a⟩ := hit d
+        filter_upwards [eventually_ge_atTop n] with k hk
+        exact a.trans (((bound n).1 h).trans (mono hk))
+      exact tendsto_atTop_mono (f := fun k => (r k : ℝ)) (fun k => by simp [width])
+        ((tendsto_natCast_atTop_atTop (R := ℝ)).comp big)
+
+/-- A question may have more than one header. The common carrier,
+preparation, old data and signed fields live in Series, not in X. -/
+structure Questions (X : Type) where
+  path : X → ℕ → List Bool
+  grows : ∀ h, growing (path h)
+
+variable {X : Type} [Nonempty X]
+
+def maximumAt (w : Questions X) (k : ℕ) :=
+  sSup (Set.range fun h => (w.path h k).count true)
+
+theorem has_peak (w : Questions X) : peak w.path (maximumAt w) := by
+  intro k
+  have bound : BddAbove (Set.range fun h => (w.path h k).count true) := by
+    refine ⟨k,?_⟩
+    rintro j ⟨h,rfl⟩
+    induction k with
+    | zero => simp [(w.grows h).1]
+    | succ k ih =>
+      obtain ⟨e,eq⟩ := (w.grows h).2 k
+      change (w.path h k).count true ≤ k at ih
+      cases e <;> simp [eq] <;> omega
+  exact ⟨fun h => le_csSup bound ⟨h,rfl⟩, Nat.sSup_mem (Set.range_nonempty _) bound⟩
+
+theorem maximum_le (w : Questions X) (k : ℕ) : maximumAt w k ≤ k+1 :=
+  ((bank_criterion w.path w.grows _ (has_peak w)).1 k).trans (Nat.le_succ _)
+
+theorem routed_steps (w : Questions X) (k d : ℕ) :
+    (∃ h, available serial (w.path h k) d) ↔ d ≤ maximumAt w k := by
+  have u (h : X) := serial_range serial true (fun _ _ => Iff.rfl) (w.path h k) d
+  constructor
+  · rintro ⟨h,seen⟩
+    exact ((u h).mp seen).trans ((has_peak w k).1 h)
+  · intro small
+    obtain ⟨h,eq⟩ := (has_peak w k).2
+    exact ⟨h,(u h).mpr (small.trans_eq eq.symm)⟩
+
+def perHeader (w : Questions X) (b : Series p Nat.succ) (lib : Library) (t : F.Tape) :=
+  ∀ h, issuedAt serial (w.path h) b lib t
+
+def headerBank (w : Questions X) (b : Series p Nat.succ) (lib : Library) : Family :=
+  { F with
+    issued := perHeader w b lib
+    question := fun t k c j s => representative
+      (restrictSteps b (maximumAt w) (maximum_le w)) t k (c,j,s) }
+
+theorem header_bank_eq (w : Questions X) (b : Series p Nat.succ) (lib : Library) :
+    headerBank w b lib =
+      withSeries (restrictSteps b (maximumAt w) (maximum_le w)) lib := by
+  have eq : perHeader w b lib =
+      (withSeries (restrictSteps b (maximumAt w) (maximum_le w)) lib).issued := by
+    funext t
+    apply propext
+    constructor
+    · intro ok k i d
+      obtain ⟨h,a⟩ := (routed_steps w k d.val).mpr (Nat.le_of_lt_succ d.isLt)
+      exact ok h k i (widen _ (maximum_le w) k d) a
+    · intro ok h k i d a
+      have bound := (routed_steps w k d.val).mp ⟨h,a⟩
+      exact ok k i ⟨d.val,Nat.lt_succ_of_le bound⟩
+  unfold headerBank
+  rw [eq]
+  rfl
+
+theorem header_M1 (w : Questions X) (b : Series p Nat.succ) (l z : Library) :
+    (headerBank w b l).issued = (headerBank w b z).issued := by
+  have eq : runs l = runs z := by
+    funext x
+    exact congrArg (· = true) (schedule_invariant x _ _ (l.complete _) (z.complete _))
+  change perHeader w b l = perHeader w b z
+  unfold perHeader issuedAt
+  rw [eq]
+
+/-- All signed probes needed for a rounded recovery were already
+paid on the same tape. No single header must work at every depth. -/
+theorem header_limits (w : Questions X)
+    (hit : ∀ d, ∃ k h, d ≤ (w.path h k).count true)
+    (b : Series p Nat.succ) (lib : Library)
+    (a : ChartData F) (mesh : Mesh Nat.succ C)
+    (same : allSteps b) (lift : rounded b a mesh) :
+    (headerBank w b lib).Limits ∧ (headerBank w b lib).Admission ∧
+      (headerBank w b lib).Work ∧ (headerBank w b lib).Conclusion := by
+  rw [header_bank_eq]
+  have go := (bank_criterion w.path w.grows _ (has_peak w)).2.mpr hit
+  obtain ⟨m,approx,recovery⟩ :=
+    restricted_data b a mesh same lift (maximumAt w) (maximum_le w) go
+  exact assemble (restrictSteps b (maximumAt w) (maximum_le w)) lib a m approx recovery
+
+/-- An explicit bad tape inside a bounded acceptance window
+disproves the forward conclusion on this very same family. -/
+theorem bounded_failure (w : Questions X) (B : ℕ)
+    (bound : ∀ k h, (w.path h k).count true ≤ B)
+    (b : Series p Nat.succ) (lib : Library) (a : ChartData F)
+    (t : F.Tape) (x : F.Field) (tx : F.tends t x)
+    (bad : ∃ i u, a.E x i u ≠ 0)
+    (interior : ∀ k i d, d.val ≤ B → width B * |rate b t k i d| ≤ C) :
+    (headerBank w b lib).issued t ∧ ¬ F.stationary t ∧ ¬ (headerBank w b lib).Conclusion := by
+  have no : ¬ F.stationary t := by
+    intro stat
+    have sol := (eliminate a t x tx (F.recoverSource (work p) t stat)).2
+    obtain ⟨i,u,h⟩ := bad
+    exact h ((a.names x i).mp (sol i) u)
+  have issued : (headerBank w b lib).issued t := by
+    intro h k i d seen
+    have le : d.val ≤ B :=
+      ((serial_range serial true (fun _ _ => Iff.rfl) (w.path h k) _).mp seen).trans (bound k h)
+    apply (executable _ _ (lib.complete _)).mpr
+    apply (actual_gap b t k i d).mpr
+    exact (mul_le_mul_of_nonneg_right (show width d.val ≤ width B from
+      add_le_add_left (Nat.cast_le.mpr le) _) (abs_nonneg _)).trans (interior k i d le)
+  exact ⟨issued,no,fun valid => no (valid.2.1 t issued)⟩
+
+/-- The next block has r+1 positions. i have already been processed.
+The clock adds one occupied comparison at every transition. -/
+def advanceBlock (s : ℕ × ℕ) : ℕ × ℕ :=
+  if s.2 = s.1 then (s.1+1,0) else (s.1,s.2+1)
+
+def block : ℕ → ℕ × ℕ
+  | 0 => (0,0)
+  | k+1 => advanceBlock (block k)
+
+theorem block_time (k : ℕ) :
+    (block k).2 ≤ (block k).1 ∧
+      2*k = (block k).1 * ((block k).1+1) + 2*(block k).2 := by
+  induction k with
+  | zero => simp [block]
+  | succ k ih =>
+    rw [block,advanceBlock]
+    split <;> simp only <;> constructor
+    · omega
+    · nlinarith [ih.2]
+    · omega
+    · nlinarith [ih.2]
+
+theorem header_room (k : ℕ) : (block k).1+2 ≤ k+2 := by
+  obtain ⟨_,e⟩ := block_time k
+  have b : (block k).1 ≤ (block k).1 * (block k).1 := by
+    by_cases z : (block k).1 = 0
+    · simp [z]
+    · exact Nat.le_mul_of_pos_left _ (by omega)
+  nlinarith
+
+theorem blocks_grow : Tendsto (fun k => (block k).1) atTop atTop := by
+  refine tendsto_atTop.2 fun b => ?_
+  filter_upwards [eventually_ge_atTop ((b+2)^2)] with k large
+  obtain ⟨i,e⟩ := block_time k
+  by_contra! h
+  nlinarith
+
+/-- The ordered selected positions already appear in the issued
+question. Digit j is the rank of position j+1 among the first j+2.
+It takes j+2 values; the first (singleton) rank is omitted. -/
+abbrev Stream := ∀ j : ℕ, Fin (j+2)
+
+def cylinder (h : Stream) (r i : ℕ) : Prop :=
+  i ≤ r ∧ (∀ j < r, (h j).val = 0) ∧ (h r).val = 1 ∧ (h (r+1)).val = i
+
+theorem unique_cell {h : Stream} {r i s j : ℕ}
+    (a : cylinder h r i) (b : cylinder h s j) : (r,i) = (s,j) := by
+  have eq : r = s := by
+    rcases lt_trichotomy r s with u|u|u
+    · exact False.elim (Nat.zero_ne_one ((b.2.1 r u).symm.trans a.2.2.1))
+    · exact u
+    · exact False.elim (Nat.zero_ne_one ((a.2.1 s u).symm.trans b.2.2.1))
+  subst s
+  exact Prod.ext rfl (a.2.2.2.symm.trans b.2.2.2)
+
+def mark (r i : ℕ) : Stream := fun j =>
+  if j = r then ⟨1,by omega⟩
+  else if j = r+1 then ⟨i % (j+2), Nat.mod_lt _ (by omega)⟩ else 0
+
+theorem cell_present (r i : ℕ) (hi : i ≤ r) : cylinder (mark r i) r i := by
+  refine ⟨hi,fun j h => ?_,by simp [mark],?_⟩
+  · simp [mark,ne_of_lt h,ne_of_lt (show j < r+1 by omega)]
+  · simp [mark,Nat.mod_eq_of_lt (show i < r+1+2 by omega)]
+
+/-- A fixed position (true) or the current position (false). -/
+def targetSlot (keep : Bool) (s : ℕ × ℕ) : ℕ × ℕ :=
+  (s.1, if keep then 0 else s.2)
+
+def directs (keep : Bool) (h : Stream) (k : ℕ) : Bool := by
+  classical
+  let s := targetSlot keep (block k)
+  exact decide (cylinder h s.1 s.2)
+
+theorem directs_iff (keep : Bool) (h : Stream) (k : ℕ) :
+    directs keep h k = true ↔ cylinder h (block k).1 (if keep then 0 else (block k).2) := by
+  simp [directs,targetSlot]
+
+theorem causal_growth (keep : Bool) (k : ℕ) (x y : Stream)
+    (same : ∀ j < k+2, x j = y j) : directs keep x k = directs keep y k := by
+  have room := header_room k
+  have m : x (block k).1 = y (block k).1 := same _ (by omega)
+  apply Bool.eq_iff_iff.mpr
+  rw [directs_iff,directs_iff]
+  unfold cylinder
+  rw [m,same ((block k).1+1) (by omega)]
+  refine and_congr_right fun _ => and_congr ?_ Iff.rfl
+  exact forall_congr' fun j => forall_congr' fun h => by rw [same j (by omega)]
+
+/-- Only the actual order of the occupied positions is used. This
+rank is available at the time position j+1 appears. -/
+def ranksOf (x : ℕ → ℕ) : Stream := fun j =>
+  ⟨((Finset.range (j+1)).filter fun u => x u < x (j+1)).card,by
+    have b := Finset.card_filter_le (Finset.range (j+1)) (fun u => x u < x (j+1))
+    rw [Finset.card_range] at b
+    omega⟩
+
+def occupied (x : ℕ → ℕ) (n : ℕ) :=
+  Set.InjOn x ↑(Finset.range n) ∧ ∀ j < n, x j < n
+
+/-- Insert at a prescribed rank. Earlier entries retain all comparisons.
+No independent auxiliary input is needed to realise any finite demand. -/
+theorem physical_orders (h : Stream) (n : ℕ) :
+    ∃ x, occupied x (n+1) ∧ ∀ j < n, ranksOf x j = h j := by
+  induction n with
+  | zero => exact ⟨id,⟨fun _ _ _ _ e => e,fun _ b => b⟩,by simp⟩
+  | succ n ih =>
+    obtain ⟨x,⟨inj,small⟩,rank⟩ := ih
+    let a := (h n).val
+    have cap : a < n+2 := (h n).isLt
+    let y := fun j => if j = n+1 then a else if x j < a then x j else x j+1
+    have older (i j : ℕ) (u : i < n+1) (v : j < n+1) :
+        y i < y j ↔ x i < x j := by
+      simp only [y,ne_of_lt u,ne_of_lt v,if_false]
+      split_ifs <;> omega
+    have full : (Finset.range (n+1)).image x = Finset.range (n+1) := by
+      refine Finset.eq_of_subset_of_card_le ?_ (by rw [Finset.card_image_of_injOn inj])
+      intro z hz
+      obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hz
+      exact Finset.mem_range.mpr (small j (Finset.mem_range.mp hj))
+    refine ⟨y,⟨?_,?_⟩,?_⟩
+    · intro i hi j hj e
+      have ui := Finset.mem_range.mp hi
+      have uj := Finset.mem_range.mp hj
+      by_cases u : i = n+1
+      · simp only [y,u,if_true] at e
+        split_ifs at e <;> omega
+      by_cases v : j = n+1
+      · simp only [y,v,if_true] at e
+        split_ifs at e <;> omega
+      apply inj (Finset.mem_range.mpr (by omega)) (Finset.mem_range.mpr (by omega))
+      simp only [y,u,v,if_false] at e
+      split_ifs at e <;> omega
+    · intro i hi
+      by_cases u : i = n+1
+      · simp only [y,u,if_true]; omega
+      have b := small i (by omega)
+      simp only [y,u,if_false]
+      split <;> omega
+    · intro j hj
+      by_cases here : j = n
+      · subst j
+        let S := (Finset.range (n+1)).filter fun u => y u < y (n+1)
+        have image : S.image x = Finset.range a := by
+          ext z
+          constructor
+          · intro hz
+            obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp hz
+            obtain ⟨early,lt⟩ := Finset.mem_filter.mp hu
+            have v := Finset.mem_range.mp early
+            simp only [y,ne_of_lt v,if_false,if_true] at lt
+            apply Finset.mem_range.mpr
+            split_ifs at lt <;> omega
+          · intro hz
+            have lt := Finset.mem_range.mp hz
+            have mem : z ∈ (Finset.range (n+1)).image x := by
+              rw [full]
+              exact Finset.mem_range.mpr (by omega)
+            obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp mem
+            refine Finset.mem_image.mpr ⟨u,Finset.mem_filter.mpr ⟨hu,?_⟩,rfl⟩
+            simp [y,ne_of_lt (Finset.mem_range.mp hu),lt]
+        have sub : Set.InjOn x ↑S := inj.mono (fun _ v => (Finset.mem_filter.mp v).1)
+        apply Fin.ext
+        change S.card = a
+        rw [← Finset.card_image_of_injOn sub,image,Finset.card_range]
+      · rw [← rank j (by omega)]
+        apply Fin.ext
+        unfold ranksOf
+        simp only
+        congr 1
+        exact Finset.filter_congr fun i hi => older i (j+1)
+          (by have b := Finset.mem_range.mp hi; omega) (by omega)
+
+/-- Transpose two possible ranks at the single relevant digit.
+An involution on the occupied orders, internal to each prefix length. -/
+def swapSlot (r : ℕ) (i : Fin (r+1+2)) (h : Stream) : Stream :=
+  Function.update h (r+1) (Equiv.swap 0 i (h (r+1)))
+
+theorem same_marginals (k : ℕ) :
+    let r := (block k).1
+    let i : Fin (r+1+2) := ⟨(block k).2,by have h := (block_time k).1; dsimp [r]; omega⟩
+    r+1 < k+2 ∧ Function.Involutive (swapSlot r i) ∧
+    ∀ h, directs false h k = directs true (swapSlot r i h) k := by
+  intro r i
+  have room : r+2 ≤ k+2 := header_room k
+  have hi : i.val ≤ r := (block_time k).1
+  refine ⟨by omega,?_,?_⟩
+  · intro h
+    funext j
+    by_cases e : j = r+1
+    · subst j; simp [swapSlot]
+    · simp [swapSlot,e]
+  · intro h
+    apply Bool.eq_iff_iff.mpr
+    rw [directs_iff,directs_iff]
+    change cylinder h r i.val ↔ cylinder (swapSlot r i h) r 0
+    have pre : (∀ j < r, (swapSlot r i h j).val = 0) ↔ (∀ j < r, (h j).val = 0) :=
+      forall_congr' fun j => forall_congr' fun lt => by
+        simp [swapSlot,ne_of_lt (show j < r+1 by omega)]
+    unfold cylinder
+    rw [pre]
+    have e : (swapSlot r i h (r+1)).val = 0 ↔ (h (r+1)).val = i.val := by
+      change (swapSlot r i h (r+1)).val = (0 : Fin (r+1+2)).val ↔ _
+      rw [← Fin.ext_iff,← Fin.ext_iff]
+      simp [swapSlot,Equiv.swap_apply_eq_iff]
+    rw [e]
+    simp [swapSlot,hi]
+
+/-- An order can request A only in one block. The unused cell (0,1)
+also describes streams with no matching prefix. This classification
+is for the proof and is never used to decide a finite transition. -/
+theorem stream_cell (h : Stream) :
+    ∃ c : ℕ × ℕ, ∀ keep k,
+      directs keep h k = true ↔ c = targetSlot keep (block k) := by
+  by_cases hit : ∃ r i, cylinder h r i
+  · obtain ⟨r,i,yes⟩ := hit
+    refine ⟨(r,i),fun keep k => ?_⟩
+    rw [directs_iff]
+    exact ⟨fun g => unique_cell yes g,fun e => by
+      have t : cylinder h (r,i).1 (r,i).2 := yes
+      rw [e] at t
+      exact t⟩
+  · refine ⟨(0,1),fun keep k => ?_⟩
+    rw [directs_iff]
+    refine ⟨fun g => False.elim (hit ⟨_,_,g⟩),?_⟩
+    have bound := (block_time k).1
+    intro e
+    have u := congrArg Prod.fst e
+    have v := congrArg Prod.snd e
+    cases keep <;> simp [targetSlot] at u v
+    omega
+
+def route (keep : Bool) (h : Stream) : ℕ → List Bool
+  | 0 => []
+  | k+1 => route keep h k ++ [directs keep h k]
+
+theorem extends_route (keep : Bool) (h : Stream) : growing (route keep h) :=
+  ⟨rfl,fun k => ⟨directs keep h k,rfl⟩⟩
+
+def visits (keep : Bool) (c s : ℕ × ℕ) : ℕ :=
+  if keep then
+    if c.2 = 0 then
+      if c.1 < s.1 then c.1+1 else if c.1 = s.1 then s.2 else 0
+    else 0
+  else if c.2 ≤ c.1 ∧ (c.1 < s.1 ∨ (c.1 = s.1 ∧ c.2 < s.2)) then 1 else 0
+
+theorem visits_step (c s : ℕ × ℕ) (bound : s.2 ≤ s.1) (keep : Bool) :
+    visits keep c (advanceBlock s) =
+      visits keep c s + if c = targetSlot keep s then 1 else 0 := by
+  rcases c with ⟨r,i⟩
+  rcases s with ⟨n,j⟩
+  cases keep <;> simp only [advanceBlock,visits,targetSlot,Prod.mk.injEq,
+    Bool.false_eq_true,if_true,if_false] at * <;> split_ifs <;> simp only at * <;> omega
+
+theorem exact_visits (h : Stream) (c : ℕ × ℕ)
+    (known : ∀ keep k, directs keep h k = true ↔ c = targetSlot keep (block k))
+    (keep : Bool) (k : ℕ) :
+    (route keep h k).count true = visits keep c (block k) := by
+  induction k with
+  | zero => cases keep <;> simp [block,route,visits]
+  | succ k ih =>
+    rw [route,List.count_append,ih,block,visits_step c _ (block_time k).1]
+    apply congrArg (visits keep c (block k) + ·)
+    split
+    next h1 =>
+      rw [(known keep k).mpr h1]
+      rfl
+    next h1 =>
+      have en : directs keep h k = false := Bool.eq_false_iff.mpr
+        (fun e => h1 ((known keep k).mp e))
+      rw [en]
+      rfl
+
+/-- Each comparison bank has a finite maximal offset. The first
+unit comparison has offset zero. -/
+def ceiling (keep : Bool) (k : ℕ) :=
+  if keep then (block k).1 else if k = 0 then 0 else 1
+
+theorem late_visits_stop (h : Stream) :
+    (∀ k, (route false h k).count true ≤ 1) ∧
+    ∃ N, ∀ keep k, N ≤ k → directs keep h k = false := by
+  obtain ⟨c,known⟩ := stream_cell h
+  constructor
+  · intro k
+    rw [exact_visits h c known]
+    simp [visits]
+    split <;> omega
+  · obtain ⟨N,sub⟩ := eventually_atTop.1 (blocks_grow.eventually
+      (eventually_ge_atTop (c.1+1)))
+    refine ⟨N,fun keep k le => ?_⟩
+    have bound : c.1+1 ≤ (block k).1 := sub k le
+    cases eq : directs keep h k with
+    | false => rfl
+    | true =>
+      have e := congrArg Prod.fst ((known keep k).mp eq)
+      change c.1 = (block k).1 at e
+      omega
+
+theorem next_side_live (keep : Bool) (k : ℕ) :
+    (∃ h, directs keep h k = true) ∧ (∃ h, directs keep h k = false) := by
+  constructor
+  · exact ⟨_,(directs_iff _ _ _).mpr
+      (cell_present _ _ (by cases keep <;> simp [(block_time k).1]))⟩
+  · refine ⟨fun _ => 0,?_⟩
+    cases eq : directs keep (fun _ => 0) k with
+    | false => rfl
+    | true => exact False.elim (Nat.zero_ne_one ((directs_iff _ _ _).mp eq).2.2.1)
+
+theorem reaches_ceiling (keep : Bool) (k : ℕ) :
+    (∀ h, (route keep h k).count true ≤ ceiling keep k) ∧
+    ∃ h, (route keep h k).count true = ceiling keep k := by
+  obtain ⟨bound,time⟩ := block_time k
+  have z : (block k).1 = 0 ↔ k = 0 := by
+    constructor
+    · intro e
+      rw [e] at time
+      simp at time
+      omega
+    · rintro rfl
+      rfl
+  constructor
+  · intro h
+    obtain ⟨c,known⟩ := stream_cell h
+    rw [exact_visits h c known]
+    cases keep <;> simp only [ceiling,visits,Bool.false_eq_true,if_false,if_true] <;>
+      split_ifs <;> omega
+  · let r := (block k).1 - 1
+    let h := mark r 0
+    have cell : cylinder h r 0 := cell_present r 0 (Nat.zero_le _)
+    have known (keep j) : directs keep h j = true ↔ (r,0) = targetSlot keep (block j) := by
+      rw [directs_iff]
+      refine ⟨fun g => unique_cell cell g,fun e => ?_⟩
+      have t : cylinder h (r,0).1 (r,0).2 := cell
+      rw [e] at t
+      exact t
+    refine ⟨h,?_⟩
+    rw [exact_visits h (r,0) known]
+    cases keep <;> simp [ceiling,visits,r] <;> split_ifs <;> omega
+
+def schedule (keep : Bool) : Questions Stream :=
+  ⟨route keep,extends_route keep⟩
+
+theorem observed_maximum (keep : Bool) (k : ℕ) :
+    maximumAt (schedule keep) k = ceiling keep k := by
+  obtain ⟨upper,⟨i,hit⟩⟩ := has_peak (schedule keep) k
+  obtain ⟨cap,⟨j,reach⟩⟩ := reaches_ceiling keep k
+  exact le_antisymm (hit ▸ cap i) (reach ▸ upper j)
+
+theorem grows_without_recurrence :
+    Tendsto (fun k => width (ceiling true k)) atTop atTop ∧
+    ∀ h, ∃ N, ∀ k, N ≤ k → directs true h k = false := by
+  refine ⟨?_,fun h => ?_⟩
+  · have go := (tendsto_natCast_atTop_atTop (R := ℝ)).comp blocks_grow
+    refine tendsto_atTop_mono (f := fun k => ((block k).1 : ℝ)) (fun k => ?_) go
+    simp [width,ceiling]
+  · obtain ⟨N,stop⟩ := (late_visits_stop h).2
+    exact ⟨N,stop true⟩
+
+/-- Restriction to *physical* lists at stage k. The order is determined
+before reading the signs. No limit-ordering of the natural numbers is
+needed as a physical input. -/
+def onLists (keep : Bool) (b : Series p Nat.succ) (lib : Library) (t : F.Tape) :=
+  ∀ k x, occupied x (k+2) → ∀ i (d : Fin (k+2)),
+    available serial (route keep (ranksOf x) k) d.val → runs lib (b.read t k i d)
+
+theorem finite_route (keep : Bool) (k : ℕ) (x y : Stream)
+    (same : ∀ j < k+1, x j = y j) : route keep x k = route keep y k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [route,route,causal_growth keep k x y same,ih (fun j h => same j (by omega))]
+
+theorem list_admission (keep : Bool) (b : Series p Nat.succ) (lib : Library) :
+    (headerBank (schedule keep) b lib).issued = onLists keep b lib := by
+  funext t
+  apply propext
+  constructor
+  · exact fun ok k x _ i d seen => ok (ranksOf x) k i d seen
+  · intro ok h k i d seen
+    obtain ⟨x,ready,same⟩ := physical_orders h (k+1)
+    apply ok k x ready i d
+    rw [finite_route keep k _ h same]
+    exact seen
+/-- The same occupied input test at every signed address. For both laws
+each step has a live late continuation somewhere, and each fixed stream
+eventually ceases to extend that side. The regular two-step witness
+separates the actual GR conclusions. -/
+theorem growth_and_gr (b : Series p Nat.succ) (lib : Library)
+    (a : ChartData F) (mesh : Mesh Nat.succ C)
+    (same : allSteps b) (lift : rounded b a mesh)
+    (t : F.Tape) (x : F.Field) (tx : F.tends t x)
+    (bad : ∃ i u, a.E x i u ≠ 0)
+    (interior : ∀ k i d, d.val ≤ 1 → |rate b t k i d| ≤ C/2) :
+    (∀ keep, (headerBank (schedule keep) b lib).issued = onLists keep b lib) ∧
+    (∀ keep h, growing (route keep h)) ∧
+    (∀ keep k, (∃ h, directs keep h k = true) ∧ (∃ h, directs keep h k = false)) ∧
+    (∀ h, ∃ N, ∀ keep k, N ≤ k → directs keep h k = false) ∧
+    (∀ keep w, (headerBank (schedule keep) b lib).issued = (headerBank (schedule keep) b w).issued) ∧
+    (headerBank (schedule false) b lib).issued t ∧ ¬ (headerBank (schedule false) b lib).Conclusion ∧
+    ¬ (headerBank (schedule true) b lib).issued t ∧
+    (headerBank (schedule true) b lib).Limits ∧ (headerBank (schedule true) b lib).Admission ∧
+      (headerBank (schedule true) b lib).Work ∧ (headerBank (schedule true) b lib).Conclusion := by
+  have hit := (bank_criterion _ (extends_route true) _ (reaches_ceiling true)).2.mp
+    grows_without_recurrence.1
+  have yes := header_limits (schedule true) hit b lib a mesh same lift
+  have failure := bounded_failure (schedule false) 1
+    (fun k h => (late_visits_stop h).1 k) b lib a t x tx bad (by
+      intro k i d le
+      have step := interior k i d le
+      norm_num [width]
+      linarith)
+  exact ⟨fun keep => list_admission keep b lib,extends_route,next_side_live,fun h => (late_visits_stop h).2,
+    fun keep w => header_M1 (schedule keep) b lib w,failure.1,failure.2.2,
+    fun ok => failure.2.1 (yes.2.2.2.2.1 t ok),yes⟩
+
+
 end Internal
 
 
@@ -2070,6 +2691,7 @@ end D0.Tower
 #print axioms D0.Tower.union_paid
 #print axioms D0.Tower.connected_iff
 #print axioms D0.Tower.actual_assembly
+#print axioms D0.Tower.restricted_data
 #print axioms D0.Tower.window_assembly
 #print axioms D0.Tower.observers_and_gr
 #print axioms D0.Tower.sealed_strategies
@@ -2085,3 +2707,33 @@ end D0.Tower
 #print axioms D0.Tower.evidence_unchanged
 #print axioms D0.Tower.raw_limits
 #print axioms D0.Tower.early_and_gr
+#print axioms D0.Tower.one_chain
+#print axioms D0.Tower.bank_criterion
+#print axioms D0.Tower.has_peak
+#print axioms D0.Tower.maximum_le
+#print axioms D0.Tower.routed_steps
+#print axioms D0.Tower.header_bank_eq
+#print axioms D0.Tower.header_M1
+#print axioms D0.Tower.header_limits
+#print axioms D0.Tower.bounded_failure
+#print axioms D0.Tower.block_time
+#print axioms D0.Tower.header_room
+#print axioms D0.Tower.blocks_grow
+#print axioms D0.Tower.unique_cell
+#print axioms D0.Tower.cell_present
+#print axioms D0.Tower.directs_iff
+#print axioms D0.Tower.causal_growth
+#print axioms D0.Tower.physical_orders
+#print axioms D0.Tower.same_marginals
+#print axioms D0.Tower.stream_cell
+#print axioms D0.Tower.extends_route
+#print axioms D0.Tower.visits_step
+#print axioms D0.Tower.exact_visits
+#print axioms D0.Tower.late_visits_stop
+#print axioms D0.Tower.next_side_live
+#print axioms D0.Tower.reaches_ceiling
+#print axioms D0.Tower.observed_maximum
+#print axioms D0.Tower.grows_without_recurrence
+#print axioms D0.Tower.finite_route
+#print axioms D0.Tower.list_admission
+#print axioms D0.Tower.growth_and_gr

@@ -17,9 +17,38 @@ ensure = base.ensure
 PR474 = "e2d2f3ed6a44541d5c70debd2e624999b973cd02"
 
 
-def verify_lean(files, project, tmp):
-    base.check_lean(ROOT, project, files, tmp)
-    deps = base.check_mathlib(project, ROOT)
+def approved_consumer(files, tmp):
+    """Replace only the two GR modules, keeping the proved strategy lemma from #334."""
+    import subprocess
+
+    pins = {
+        "D0GRExecution.lean": "1787d3d35cd9b048f10ef3f02a09f9cef83eba63dc43d6bcfda4930d0217846d",
+        "GRFinish.lean": "7fe7f2508e9c2c0c0939aff16fa150b9d2a62ba5ff3e820241765f00c4469c65",
+    }
+    root = tmp / "consumer"
+    found = set()
+    for item in files:
+        src = ROOT / item
+        dst = root / item
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if src.name in pins:
+            packaged = ROOT / "pr474" / item
+            data = packaged.read_bytes() if packaged.is_file() else subprocess.check_output(
+                ["git", "show", PR474 + ":" + item], cwd=ROOT
+            )
+            ensure(sha256(data).hexdigest() == pins[src.name], "wrong consumer " + item)
+            found.add(src.name)
+            dst.write_bytes(data)
+        else:
+            dst.write_bytes(src.read_bytes())
+    ensure(found == set(pins), "missing GR consumer")
+    print("GR modules from", PR474, "with the strategy proof from", base.PIN, flush=True)
+    return root
+
+
+def verify_lean(files, project, tmp, inputs=ROOT):
+    base.check_lean(inputs, project, files, tmp)
+    deps = base.check_mathlib(project, inputs)
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(tmp / "lean")] + deps))
     # Use the independently authored criterion on the exact input cut.
     issued = HERE.parent / "issuance" / "D0IssuedComparison.lean"
@@ -70,19 +99,15 @@ def check_python(kernel=None):
     actual = subprocess.check_output(cmd, cwd=ROOT)
     ensure(actual == (HERE / "tower.json").read_bytes(), "changed tower calculation")
     print("Verified complete calculation on", PR474 if kernel else base.PIN, flush=True)
-    internal = subprocess.check_output(cmd + ["--only", "internal"], cwd=ROOT)
-    ensure(internal == (HERE / "internal.json").read_bytes(), "changed internal comparison")
-    print("Verified both sockets, closed paths and recovery bound on",
-          PR474 if kernel else base.PIN, flush=True)
-    readers = subprocess.check_output(cmd + ["--only", "observers"], cwd=ROOT)
-    ensure(readers == (HERE / "observers.json").read_bytes(), "changed observer comparison")
-    print("Verified both independent readers, joint price and signed probes on",
-          PR474 if kernel else base.PIN, flush=True)
-
-    early = subprocess.check_output(cmd + ["--only", "early"], cwd=ROOT)
-    ensure(early == (HERE / "early.json").read_bytes(), "changed early issue comparison")
-    print("Verified early evidence, two lawful growth histories and all signed probes on",
-          PR474 if kernel else base.PIN, flush=True)
+    for name, label in [
+        ("internal", "both sockets, closed paths and recovery bound"),
+        ("observers", "both independent readers, joint price and signed probes"),
+        ("early", "early evidence, two lawful growth histories and all signed probes"),
+        ("growth", "coherent prefixes, both allocations and both scalar equations"),
+    ]:
+        result = subprocess.check_output(cmd + ["--only", name], cwd=ROOT)
+        ensure(result == (HERE / (name + ".json")).read_bytes(), f"changed {name} calculation")
+        print("Verified", label, "on", PR474 if kernel else base.PIN, flush=True)
 
 
 def main():
@@ -92,14 +117,19 @@ def main():
     modes.add_argument("--lean-only", action="store_true")
     ap.add_argument("--lake", type=Path, default=ROOT / "03_FORMALIZATION")
     ap.add_argument("--also-474", action="store_true", help="repeat the same queries on PR 474")
+    ap.add_argument("--consumer-474", action="store_true",
+                    help="check Lean with D0GRExecution and GRFinish from #474")
     config = ap.parse_args()
+    if config.consumer_474 and config.python_only:
+        ap.error("--consumer-474 requires the Lean calculation")
     if config.lean_only and config.also_474:
         ap.error("--also-474 requires the Python calculation")
     files = base.inputs(ROOT)
     with TemporaryDirectory(prefix="d0-growing-receipts-") as out:
         tmp = Path(out).resolve()
         if not config.python_only:
-            verify_lean(files, config.lake.resolve(), tmp)
+            sources = approved_consumer(files, tmp) if config.consumer_474 else ROOT
+            verify_lean(files, config.lake.resolve(), tmp, sources)
         if not config.lean_only:
             check_python()
             if config.also_474:
