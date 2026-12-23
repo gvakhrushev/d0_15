@@ -1,19 +1,9 @@
+import D0IssuedComparison
 import GRFinish
-import D0.Foundation.VerifiabilityNecessity
 
 /-! What one compulsory, exact use of a binary record implies at a specified
     handover. Neither the handover nor this use is asserted by M1 alone. -/
 namespace D0.TwoQuestions
-
-/-- The only visible letter at the first return is r. The diagonal fixes
-    the encoding. No decoder is supplied with the other letter. -/
-theorem first_use (r : Bool → Bool → Bool) (read ask : Bool → Bool)
-    (live : ask false ≠ ask true) (diagonal : ∀ a, r a a = a)
-    (correct : ∀ a c, read (r a c) = ask a) (a c : Bool) : r a c = a := by
-  have own (b) : read b = ask b := by simpa only [diagonal] using correct b b
-  have eq := (own (r a c)).symm.trans (correct a c)
-  generalize r a c = b at *
-  cases b <;> cases a <;> simp_all
 
 /-- The yes effect acts as 1 or 0 on certain answers (Book 0 §00.3a).
     The same effect must answer at the old and delivered inputs. -/
@@ -106,107 +96,8 @@ theorem same_action {I : Type*} [Fintype I] (p H : ℝ) (eigen : I → ℝ) (j :
   · rw [h, div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff d]
     ring
 
-/-! Timing. An answer is certified only if it is an assertion about the old
-    value. A local strategy may stay silent. Include all its settings and
-    memory in the context before reducing the visible input to one bit. -/
-
-section Contract
-open D0.Foundation.VerifiabilityNecessity
-
-/-- Two occupied records exchange places, then return. On each handover
-    compare the actual local record with the requested reference. -/
-def handovers (P : VerificationProtocol) (l : P.Line) (k : P.Catalogue)
-    (h : P.State × P.State) (ref : P.State) : (P.Record × Bool) × Bool :=
-  let there := h.swap
-  let back := there.swap
-  ((P.record there.1, P.compare l k (P.record there.1) (P.record ref)),
-    P.compare l k (P.record back.1) (P.record ref))
-
-/-- Every nontrivial verification contract has this execution. Each line
-    uses its own inputs, including when the other copy is changed.
-    The other socket can check the old claim even if renewal is refused.
-    Neither a choice of catalogue nor one decoder for all physical inputs
-    can supply the old comparison at the first slot. -/
-theorem contract_and_delay {P : VerificationProtocol} (v : VerificationContract P) :
-    (∀ l k h y, (handovers P l k h y).1.2 = decide (h.2 ≠ y) ∧
-                (handovers P l k h.swap y).1.2 = decide (h.1 ≠ y) ∧
-                (handovers P l k h y).2 = decide (h.1 ≠ y)) ∧
-    (∀ (f g : P.Line → P.State × P.State) l k y, f l = g l →
-                handovers P l k (f l) y = handovers P l k (g l) y) ∧
-    (∀ l k, ¬ ∃ read : (P.Record × Bool) → P.State → Bool,
-      ∀ h y, read (handovers P l k h y).1 y = decide (h.1 ≠ y)) := by
-  refine ⟨fun l k h y => ⟨v.correct l k _ _, v.correct l k _ _, v.correct l k _ _⟩,
-    fun _ _ _ _ _ eq => by rw [eq], ?_⟩
-  rintro l k ⟨read, right⟩
-  obtain ⟨x, y, diff⟩ := v.state_nontrivial.exists_pair_ne
-  have a := right (x, y) y
-  have b := right (y, y) y
-  simp only [handovers, Prod.swap, diff, ne_eq, not_true_eq_false, decide_false] at a b
-  simp_all
-
-end Contract
-
 section Custody
 open D0GRExecution
-
-/-- At either occurrence of the same pass only an exchange of the two
-    letters is allowed. The other registers, including the marks, may move.
-    Vary just the first input at the second occurrence in separate trials. -/
-theorem other_end_iff {Y : Type*} (V : ((Bool × Y) × Bool) → ((Bool × Y) × Bool))
-    (pair : ∀ x, ((V x).1.1 = x.1.1 ∧ (V x).2 = x.2) ∨
-                 ((V x).1.1 = x.2 ∧ (V x).2 = x.1.1)) :
-    (∀ y c, (V ((false,y),c)).2 = (V ((true,y),c)).2) ↔
-    ∀ x, (V x).1.1 = x.1.1 := by
-  constructor
-  · intro independent
-    rintro ⟨⟨a,y⟩,c⟩
-    have eq : (V ((a,y),c)).2 = (V ((c,y),c)).2 := by
-      cases a <;> cases c <;> simp [independent]
-    have fixed : (V ((c,y),c)).2 = c := (pair ((c,y),c)).elim And.right And.right
-    rcases pair ((a,y),c) with good | ⟨moved,other⟩
-    · exact good.1
-    · exact moved.trans ((eq.trans fixed).symm.trans other)
-  · intro early y c
-    have fixed (a : Bool) : (V ((a,y),c)).2 = c := by
-      rcases pair ((a,y),c) with good | ⟨moved,other⟩
-      · exact good.2
-      · exact other.trans ((early _).symm.trans moved)
-    exact (fixed false).trans (fixed true).symm
-
-/-- One comparison total replaces all pairwise tests. The weights may
-    be the conditional masses within each of the two preparations.
-    Every lost letter creates a match at the opposite socket. -/
-theorem one_count_iff {Y : Type*} [Fintype Y]
-    (V : ((Bool × Y) × Bool) → ((Bool × Y) × Bool))
-    (pair : ∀ x, ((V x).1.1 = x.1.1 ∧ (V x).2 = x.2) ∨
-                 ((V x).1.1 = x.2 ∧ (V x).2 = x.1.1))
-    (w : ((Bool × Y) × Bool) → ℝ) (positive : ∀ x, 0 < w x) :
-    (∑ x, if x.1.1 = (V x).2 then w x else 0) ≤
-    (∑ x, if x.1.1 = x.2 then w x else 0) ↔
-    ∀ y c, (V ((false,y),c)).2 = (V ((true,y),c)).2 := by
-  rw [other_end_iff V pair, ← sub_nonpos, ← Finset.sum_sub_distrib]
-  have term (x) :
-      (if x.1.1 = (V x).2 then w x else 0) - (if x.1.1 = x.2 then w x else 0) =
-      if (V x).1.1 = x.1.1 then 0 else w x := by
-    rcases pair x with ⟨a,c⟩ | ⟨a,c⟩
-    · simp [a,c]
-    · by_cases h : x.1.1 = x.2
-      · simp [a,c,h]
-      · simp [a,c,h,Ne.symm h]
-  simp_rw [term]
-  have nn (x) (_ : x ∈ Finset.univ) :
-      (0:ℝ) ≤ if (V x).1.1 = x.1.1 then 0 else w x := by
-    split
-    · exact le_rfl
-    · exact (positive x).le
-  constructor
-  · intro bound x
-    have z := (Finset.sum_eq_zero_iff_of_nonneg nn).mp
-      (le_antisymm bound (Finset.sum_nonneg nn)) x (Finset.mem_univ _)
-    by_contra bad
-    exact (positive x).ne' (by simpa only [if_neg bad] using z)
-  · intro keep
-    simp [keep]
 
 /-- Substitute this independent test on the opposite wire directly into
     the old bound. No stopping action or new decoding circuit is used. -/
@@ -230,77 +121,6 @@ end Custody
 
 section SecondLine
 open D0.Foundation.VerifiabilityNecessity D0GRExecution D0.GRFinish
-
-/-- A record witnessed by successful preparations only. The success
-    predicate is fixed before choosing the test or its encoding. -/
-def usableOn (ok : Bool → Prop) (s : Bool → Bool) : Prop :=
-  ∃ P : VerificationProtocol, VerificationContract P ∧
-    ∃ (prepare : P.State → Bool) (code : Bool → P.Record),
-      ∀ u, ok (prepare u) ∧ P.record u = code (s (prepare u))
-
-theorem usableOn_iff (ok : Bool → Prop) (s : Bool → Bool) :
-    usableOn ok s ↔ (∀ c, ok c) ∧ s false ≠ s true := by
-  constructor
-  · rintro ⟨P, verified, prep, code, factors⟩
-    obtain ⟨x,y,different⟩ := verified.state_nontrivial.exists_pair_ne
-    have sep : s (prep x) ≠ s (prep y) := by
-      intro eq
-      apply different
-      apply record_injective verified
-      rw [(factors x).2, (factors y).2, eq]
-    have hx := (factors x).1
-    have hy := (factors y).1
-    generalize prep x = u at hx sep
-    generalize prep y = v at hy sep
-    cases u <;> cases v <;> simp_all [Bool.forall_bool, ne_comm]
-  · rintro ⟨success,distinct⟩
-    refine ⟨canonicalProtocol, canonicalProtocol_verifiable, id,
-      fun b => decide (b = s true), fun b => ⟨success _, ?_⟩⟩
-    change b = decide (s b = s true)
-    cases b <;> simp [distinct]
-
-def usable := usableOn (fun _ => True)
-
-theorem usable_iff (s : Bool → Bool) : usable s ↔ s false ≠ s true := by
-  simp [usable, usableOn_iff]
-
-/-- Only the first holder is tested. The equal input fixes the other
-    signal, so one unequal input is decisive. No detector on S is assumed. -/
-theorem unequal_iff (a : Bool) (out : Bool → Bool × Bool)
-    (pair : ∀ c, out c = (a,c) ∨ out c = (c,a)) :
-    (out (!a)).1 = a ↔ usable (fun c => (out c).2) := by
-  have diag : out a = (a,a) := (pair a).elim id id
-  rw [usable_iff]
-  rcases pair (!a) with keep | swap <;> cases a <;> simp_all
-
-/-- A faithful first answer on successful inputs leaves exactly one
-    issue: can BOTH preparations succeed with this fixed old context? -/
-theorem issued_iff (a : Bool) (out : Bool → Bool × Bool)
-    (pair : ∀ c, out c = (a,c) ∨ out c = (c,a))
-    (ok : Bool → Prop) (old : ∀ c, ok c → (out c).1 = a) :
-    usableOn ok (fun c => (out c).2) ↔ ∀ c, ok c := by
-  rw [usableOn_iff]
-  exact ⟨And.left, fun all =>
-    ⟨all, (usable_iff _).mp ((unequal_iff a out pair).mp (old _ (all _)))⟩⟩
-
-/-- An actual dependence forces a constant record for the second holder
-    with the first input fixed. This is a statement about one socket. -/
-theorem independent_iff_usable {Y : Type*} (V : ((Bool × Y) × Bool) → ((Bool × Y) × Bool))
-    (pair : ∀ x, ((V x).1.1 = x.1.1 ∧ (V x).2 = x.2) ∨
-                 ((V x).1.1 = x.2 ∧ (V x).2 = x.1.1)) :
-    (∀ y c, (V ((false,y),c)).2 = (V ((true,y),c)).2) ↔
-    ∀ a y, usable (fun c => (V ((a,y),c)).2) := by
-  have diag (a y) : (V ((a,y),a)).2 = a := (pair ((a,y),a)).elim And.right And.right
-  simp only [usable_iff]
-  constructor
-  · intro h a y
-    cases a <;> simp only [h y false, h y true, diag] <;>
-      have d := h y false <;> rw [diag] at d <;> simp [← d]
-  · intro h y c
-    have l := h false y
-    have r := h true y
-    rw [diag] at l r
-    cases c <;> rw [diag] <;> simp_all
 
 /-- On the interior witness, both marks initially AB, the first W
     leaves the address fixed. Use just one prior m and writing w common
@@ -373,42 +193,6 @@ theorem via_local_test (F : Family) (limits : F.Limits) (work : F.Work)
   exact F.sameFamily limits ⟨required,allowed⟩ work
 end SecondLine
 
-/-- One common possible future transcript per pair suffices. The transcript
-    may be different for every pair. The reader is not required to speak
-    at the cut. -/
-theorem before_renewal {H V T : Type*} (visible : H → V) (old : H → Bool)
-    (possible : H → T → Prop) (read : V → T → Bool)
-    (correct : ∀ h t, possible h t → read (visible h) t = old h)
-    (overlap : ∀ h k, visible h = visible k → ∃ t, possible h t ∧ possible k t)
-    (h k : H) (same : visible h = visible k) : old h = old k := by
-  obtain ⟨t, ht, kt⟩ := overlap h k same
-  rw [← correct h t ht, ← correct k t kt, same]
-
-/-- If the bit varies at one old value it takes BOTH available signals.
-    Therefore the opposite old value cannot be certified even once.
-    'can' includes launch and the support of any private random choices. -/
-theorem one_certificate {A : Type*} (signal : Bool → A → Bool)
-    (can : Bool → Bool → Prop)
-    (sound : ∀ m a v, can (signal m a) v → m = v)
-    (m : Bool) (opposite : ∃ q, can q (!m)) (a b : A) :
-    signal m a = signal m b := by
-  obtain ⟨q, cert⟩ := opposite
-  have avoid (x : A) : signal m x ≠ q := by
-    intro eq
-    have bad := sound m x (!m) (eq.symm ▸ cert)
-    cases m <;> simp at bad
-  have left := avoid a
-  have right := avoid b
-  cases q <;> simp_all
-
-/-- At the old socket the two diagonal offers anchor the encoding.
-    No repeat duty on the off-diagonal inputs is assumed. -/
-theorem old_at_first_return (r : Bool → Bool → Bool)
-    (diagonal : ∀ a, r a a = a) (can : Bool → Bool → Prop)
-    (sound : ∀ a c v, can (r a c) v → a = v)
-    (witness : ∀ v, ∃ q, can q v) (a c : Bool) : r a c = a :=
-  (one_certificate r can sound a (witness (!a)) c a).trans (diagonal a)
-
 /-- Before recombination, any event with no interference term has
     nonnegative branch weights u and v. It is impossible on one start
     only if it is impossible on the other, including a refusal. -/
@@ -456,26 +240,14 @@ theorem first_receipt {x y η Z d : ℝ} (different : x ≠ y) (someStop : 0 < �
   rw [← receipt_cut different someStop zero_lt_one first second]
   simp
 
-#print axioms contract_and_delay
-#print axioms other_end_iff
-#print axioms one_count_iff
 #print axioms other_end_bound
-#print axioms usableOn_iff
-#print axioms unequal_iff
-#print axioms issued_iff
-#print axioms usable_iff
-#print axioms independent_iff_usable
 #print axioms second_usable
 #print axioms localTest_iff
 #print axioms probe_loses_test
 #print axioms via_local_test
-#print axioms before_renewal
-#print axioms one_certificate
-#print axioms old_at_first_return
 #print axioms separate_arms
 #print axioms receipt_cut
 #print axioms first_receipt
-#print axioms first_use
 #print axioms second_use
 #print axioms same_response
 #print axioms same_action

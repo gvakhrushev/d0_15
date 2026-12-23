@@ -7,50 +7,16 @@ import sys
 import numpy as np
 import sympy as sp
 
-ROOT = Path(__file__).resolve().parents[2]
+from check_issuance import old_bit, one_hit, require
+
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "02_REGISTRY/research/sources/d0_gr_2026-11-18"
                        / "followups/2026-12-18"))
 import check_gr_execution as gr  # noqa: E402
 
 
-def require(value, message):
-    if not value:
-        raise AssertionError(message)
-
-
 def exact(value):
     require(sp.expand(value) == 0, f"nonzero: {sp.expand(value)}")
-
-
-def old_bit():
-    pairs = list(product(range(2), repeat=2))
-    # All diagonal-preserving deliveries, one visible bit, all decoders.
-    for u, v in pairs:
-        r = dict(zip(pairs, (0, u, v, 1)))
-        for ask in pairs:
-            possible = any(all(read[r[a, c]] == ask[a] for a, c in pairs)
-                           for read in pairs)
-            require(possible == (ask[0] == ask[1] or (u, v) == (0, 1)),
-                    "exact use of the former letter")
-    # Freeze the first context. Try every permitted exchange and
-    # every acceptance mask, including silence and selective refusal.
-    for a, exchange, ok in product(range(2), pairs, pairs):
-        r, s = zip(*((c, a) if exchange[c] else (a, c) for c in range(2)))
-        require((r[1-a] == a) == (s[0] != s[1]), "one unequal challenge")
-        if all(not ok[c] or r[c] == a for c in range(2)):
-            live = {s[c] for c in range(2) if ok[c]}
-            require((len(live) == 2) == all(ok), "successful preparations")
-    # Independent apparatuses can both return the required inequality.
-    # Neither receiver can decode a from that one bit alone.
-    def compare(a, c):
-        return int(a != c), c
-    for a, c in pairs:
-        require(compare(*compare(a, c)) == (a, c), "return")
-        for b, d in pairs:
-            require((compare(a, c)[0], compare(b, d)[0]) == (a ^ c, b ^ d),
-                    "independently variable inputs")
-    require(compare(0, 0)[0] == compare(1, 1)[0], "old letter is not visible")
-    print("first use: every nonconstant question forces the old letter at this cut")
 
 
 p = (sp.sqrt(5) - 1) / 2
@@ -94,6 +60,15 @@ def custody():
             swap = active & marked_now & (b != m) & (a != c)
             V = x ^ (257*swap) ^ (marked_now * (3 << (4+2*b)))
             require(np.array_equal(V[V], x), "both passes on every word")
+            # Older letters are fixed. Pair each moved word with its
+            # admissible reverse as a FIRST input at the same prefix.
+            prefix = x >> 9
+            require(np.array_equal(prefix[V], prefix), "same older record")
+            moved = a[V] != a
+            false_hits = [np.bincount(prefix[moved & (a[V] == v)], minlength=128)
+                          for v in (0, 1)]
+            require(np.array_equal(*false_hits), "every prefix loses both certificates or neither")
+            require(2*false_hits[0].sum() == moved.sum(), "each loss counted once")
             # V is onto. Pair actual first outputs differing only at a.
             # The true c after renewal is the low bit of the second output.
             depends = (V & 1) != (V[x ^ 256] & 1)
@@ -320,6 +295,7 @@ def action():
 
 if __name__ == "__main__":
     old_bit()
+    one_hit()
     starts()
     custody()
     check_family()
