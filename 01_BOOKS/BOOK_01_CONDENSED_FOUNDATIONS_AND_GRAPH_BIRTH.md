@@ -2048,7 +2048,7 @@ The quantities `L₅`, `round(φ⁵)`, `|Tr(T⁵)|` and `|det(T⁵−I)|` all gi
 
 **With an interval.** Suppose the centre of a step-two triple is a Lucas number in `[9,13]`. With `L₀=2` and `L₁=1`, the values `L₄=7`, `L₅=11` and `L₆=18` fix the centre. Later terms increase. The triple is `(9,11,13)` (`D0-SCENE-TRIPLE-UNIQUE-001`, [check](../04_CERTIFICATES/vp_scene_triple_unique.py)). From 9, a positive step preserving parity and never skipping 11 must be 2. A step of 4 preserves parity too (`D0-SCENE-STEP-PARITY-001`).
 
-**From a record.** [`scene_triple_from_record`](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) needs no interval or Lucas condition. The invariant address test below gives a base of nine. Take two full binary alphabets over that same base with distinct positive ranks `r<s` bounded by the number of primitive detector profiles. In the two-sided model below that number is two. Thus `r=1` and `s=2`, giving `(9,9+2,9+4)`. [The replay](../04_CERTIFICATES/window_forcing_check.py) checks these assumptions separately (`D0-WINDOW-9-13-DISSOLVE-001`).
+**From the order of operations.** For the same two-bit observation, [question timing](#how-many-messages-must-arrive-before-the-question) gives two exact minima. A known question needs just the answer. A later choice of either coordinate needs the pair. The two binary ranks in the following argument can therefore be derived for these tasks. [`scene_triple_from_record`](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) instead takes two full binary alphabets over the marked base of nine with distinct positive ranks `r<s` bounded by the number of primitive detector profiles. In the two-sided model below that number is two. Thus `r=1` and `s=2`, giving `(9,9+2,9+4)`. [The replay](../04_CERTIFICATES/window_forcing_check.py) checks these assumptions separately (`D0-WINDOW-9-13-DISSOLVE-001`).
 
 ### 01.19a.3 Declared gap
 
@@ -2112,7 +2112,7 @@ The centre of `Q₈` and its quotient by the centre have sizes 2 and 4. Identify
 
 **Which address survives?** Start with a rotating octet and `m` extra marks. Averaging a point marker over the octet gives the same matrix at every starting phase. Suppose [reading this average](../03_FORMALIZATION/D0/Core/WRecArchitecture.lean) selects one address (`ASSUMP-CLASS-RECORD-IS-ADDRESSABLE`), rotates with the phase and treats the marks as interchangeable. No octet address survives rotation. Selection therefore needs a mark. With two or more, exchanging the chosen mark with another contradicts uniqueness. One suffices (`D0-GAP-W-WITNESS-PLUS-ONE-001`). An invariant matrix can exist without selecting an address.
 
-**Which tests count?** In the [two-sided detector](../03_FORMALIZATION/D0/Synthesis/ConcretePhysicalDetectorRepresentation.lean) a comparison survives independent changes of the two histories. The only primitive profiles are membership and value (`D0-CONCRETE-PHYSICAL-DETECTOR-REPRESENTATION-001`). [If history counts](../04_CERTIFICATES/close_gap_e_dimensional_check.py), the third rank adds eight positions and admits size 17. Justify both the allowed tests and the full binary alphabet rule for a physical application (`D0-GAP-E-PORT-EXHAUSTION-001`). The algebra in `D0-DETECTION-QUADRATIC-001` alone supplies neither.
+**Which tests count?** In the [two-sided detector](../03_FORMALIZATION/D0/Synthesis/ConcretePhysicalDetectorRepresentation.lean) a comparison survives independent changes of the two histories. The only primitive profiles are membership and value (`D0-CONCRETE-PHYSICAL-DETECTOR-REPRESENTATION-001`). [If history counts](../04_CERTIFICATES/close_gap_e_dimensional_check.py), the third rank adds eight positions and admits size 17. The [test with a later question](#how-many-messages-must-arrive-before-the-question) replaces the full binary alphabet assumption for these two tasks. Identifying them with all physical extensions remains open (`D0-GAP-E-PORT-EXHAUSTION-001`). The algebra in `D0-DETECTION-QUADRATIC-001` alone supplies no such identification.
 
 ### Orbital rigidity for a fixed partition
 
@@ -2772,6 +2772,70 @@ Any positive $r_1$ costs at least $p^{D+1}$ in first-row error, strictly more th
 For the upper bound approximate each optimal row on its positive entries. The two counts for probability $z$ would ideally be $z F_{n+1},z F_n$. Reserve one positive entry for the remainders. For the others, choose the second count $v$ among $q=F_{n-c}$ consecutive integers starting at $\lfloor zF_n\rfloor$, with $c$ a sufficiently large fixed integer. Modulo one the values $vp$ come within $2/q$ of every point. Indeed the corresponding consecutive multiples of $F_{n-c-1}/q$ give an exact grid, and, after a common translation, each point moves by at most $p^{n-c}<1/q$. Choose $v$ and the integer $u$ so that $|u+vp-z/p^n|\le2/q$. Both count errors are $O(q)$. Since $q/F_n$ can be made as small as needed, the counts and the reserved remainders are nonnegative. Each error in probability is $O(p^n/q)=O(p^{2D})$. A stochastic input mixture preserves this order.
 
 For the lower bound, the finite minimum is attained and one subset comparison gives its value. Clear a common denominator $m$ for all channel entries and $\delta$. Then $b=m(\delta_D-\delta)p^{-2D}$ lies in $G$. It is bounded by the upper estimate. Its conjugate is bounded too. Each finite processor entry $p^n(u+pv)$ has conjugate of size $O(\varphi^{2n})$ by the two count bounds, cancelled by the conjugate of $p^{-2D}$. Thus both integer coefficients of $b$ stay bounded. This proves finiteness and, when zero is absent, the positive lower estimate.
+
+### How many messages must arrive before the question?
+
+Apply the order of operations in [§2 of the first study](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#2-что-обязан-знать-держатель) to the scene count. Use the same preparation and questions at two cuts. The writer sees an observation. At the cut a message passes to the holder. The holder receives the question including its reference and must answer it. The length, time, silence or refusal of the message counts if visible. In this comparison the holder has no other signal about the observation. Free recomputation of a known table is allowed. Count the least number of messages. This says nothing about their physical work yet.
+
+**Exact answers.** For a finite table $f(x,q)$ of Boolean answers, suppose some question takes both values. If the writer knows the question before writing, the minimum is two. Send the answer. If the question can be chosen **after** writing, the minimum is the number of distinct rows $f(x,\cdot)$. One message cannot serve two rows that disagree on a later question. The row number suffices. The lower bound survives private randomness at zero error since different rows then need disjoint message supports. With common randomness, fix a common draw on which all finitely many answers are correct.
+
+In the [detector of §01.20](#0120-capacity-closure-of-four-terminal-roles-abcd-ω8-and-v9), prepare all four pairs of current bits. Any allowed comparison ignores the two histories by the [catalogue test](../03_FORMALIZATION/D0/Synthesis/ConcretePhysicalDetectorRepresentation.lean). Equality of membership against a fixed reference and equality of value against the same reference separate the four pairs. Any further question of current data leaves this count unchanged. This gives
+
+$$
+ \text{question first}\ \longrightarrow 2,\qquad
+ \text{message first}\ \longrightarrow 4,\qquad
+ (9,9+2,9+4)=(9,11,13).
+$$
+
+[Lean](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) proves the two minima, the row equivalence and the resulting triple (`question_minima`, `answer_eq_iff`, `scene_triple_from_questions`). This removes the two ranks, their cap and the full binary alphabet premise of the [earlier calculation](../03_FORMALIZATION/D0/Tower/PortPowerExhaustion.lean). The physical application still needs the marked base, the two timings, actual access and the identification of each extension with **minimal** message capacity. A redundant fifth name changes no comparison.
+
+One can use fewer questions than the full detector. Separation of the four pairs is necessary and sufficient within this model. Asking for membership and, separately, whether both bits are set gives three rows. Both questions depend only on current data. If histories can also be queried independently the eight rows of three bits need eight messages. Merely observing two primitive profiles does not settle the timing or the availability of a question.
+
+**With errors, the menu matters.** Require success strictly above $1/2$ on *each* input and question. Use private randomness only. For $n\ge2$ prepared states, $n$ messages are necessary exactly when every nonconstant Boolean question is available up to negation.
+
+* Suppose fewer than $n$ messages suffice. Their conditional probability rows $P_x$ are linearly dependent. Choose nonzero coefficients $a_x$ with $\sum_x a_xP_x=0$. They sum to zero. Ask whether $a_x>0$, inverting the reply if necessary. Write $d_m$ for twice the probability of yes on message $m$ minus one. Each nonzero $a_x$ has $a_x(P_xd)>0$, contradicting the dependence. The question is fixed from the protocol before any run. [Lean](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) proves the rank implication and applies it to the concrete detector. Every Boolean function of the current pair passes the catalogue test by ignoring the history and the reference.
+* Let a cut $A\mid B$ and its complement be missing. Join the states by a tree with edges only across that cut. Send a uniformly chosen incident edge, one of $n-1$ messages. For any allowed question give state $x$ the desired sign $b_x\in\{1,-1\}$. Put $c_x=b_x$ on $A$ and $c_x=-b_x$ on $B$. Both signs occur in $c$. Prescribe the sum of incident edge scores at $x$ to be $t_x=b_x\#\{y:c_y\ne c_x\}$. The two sides have equal sums of $t_x$, each difference cancelling by pairs. Assign the required score at a leaf to its edge, subtract it from the neighbour and remove the leaf. Equality of the two sums persists, so the last equation holds. Divide all scores by their largest absolute value. Answer yes with probability $(1+d_m)/2$ for the resulting edge score $d_m$. The expected sign is correct with a strict margin at every state. All these choices are rational. By [§03.28](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#optimal-choices-with-finite-memory) finite machines implement them, and sufficiently late truncation preserves the strict advantage for finitely many questions.
+
+For four states there are seven nonconstant cuts up to negation. The [checker](../04_CERTIFICATES/vp_scene_triple_unique.py) tries all 128 menus and constructs the edge probabilities whenever a cut is absent. Run it with `--questions 3 5` to ask just the two coordinate questions, or `--questions 1 2 3 4 5 6 7` to retain all cuts. Bit $x$ of a mask is the answer on state $x$, numbered from zero.
+
+**How well can we read just two coordinates?** With no common randomness and exactly these two queries, three messages can guarantee probabilities $u,v\in[1/2,1]$ of correct answers on every input exactly when $uv\le1/2$. The three decoder points are the probabilities of answering one on each query. The four encoded rows lie in their convex hull. This hull must contain $[1-u,u]\times[1-v,v]$. Indeed in each linear direction the row for its pair of signs reaches at least the maximum of that functional on the rectangle. Conversely one can encode its corners. The [nested rectangles theorem of Fawzi and Parrilo, Proposition 4](https://arxiv.org/pdf/1404.3240#page=22) gives the condition after substituting $2u-1,2v-1$.
+
+An explicit decoder uses $(0,v),(1,v),(1/2,0)$. On second bit one send the corresponding first or second message. On second bit zero do so with probability $2u-1$, otherwise send the third. The second bit is correct then with probability $1-(2u-1)v\ge v$. Thus for equal accuracy the optimum is $1/\sqrt2$. Fixed finite machines driven by the golden letters can approach this value but cannot attain it. Their worst probability belongs to $\mathbb Q(\sqrt5)$, which excludes $1/\sqrt2$ by squaring the two rational coefficients. Requiring **all** cuts instead rules out even the slightest uniform advantage with three messages.
+
+### What does a shared preparation change?
+
+Let both parties see the same random seed before the message. Its $s$ values have fixed positive probabilities $\pi_j$ independent of the prepared state and question. Conditional on this seed the parties have only private randomness. Count only the $k$ possible messages sent *after* this preparation. The full list of Boolean questions on $n$ states can be answered strictly better than chance if and only if
+
+$$
+ n\le 1+s(k-1).
+$$
+
+For each seed discard one message coordinate. Use the row sum to recover this coordinate as one minus the others. Every expected signed answer is a linear functional of the remaining $s(k-1)$ entries and one common constant. The preceding rank proof applies to these vectors.
+
+For attainment assign states distinct names from a default and the pairs $(j,i)$ of a seed and a nondefault message. A pair sends $i$ at seed $j$ and the default message otherwise. For a question assign the desired signs $g_0,g_{ji}$ to the names, arbitrarily on unused ones. Put $t=\min_j\pi_j$ and $r=t/(2-t)$. Decode the default with score $rg_0$ and the other messages with
+
+$$
+ d_{ji}=rg_0+\frac r{\pi_j}(g_{ji}-g_0).
+$$
+
+Their magnitudes are bounded by $2r/\pi_j-r\le1$ and each state has its own expected sign times $r$. See [`shared_question_bound` and `shared_question_attainment`](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean). The optimal margin can be larger.
+
+**Sharp rates for the four current pairs.** When deleting any one seed makes the dimension too small, the worst signed margin is at most $t$. Otherwise even deleting a seed of mass $t$ preserves all strict signs since its contribution has magnitude at most $t$. For four states both rows below attain this bound. The probabilities in the last column use equally likely seeds.
+
+| Messages | Least seeds | What to transmit | Best worst success |
+|---:|---:|---|---:|
+| 3 | 2 | Use the seed to select one of two disjoint pairs. Name the state in that pair or send the third message. | $3/4$ |
+| 2 | 3 | Use the seed to choose membership, value or parity. Send that bit. | $2/3$ |
+
+For the first row answer exactly on the named pair. Otherwise guess fairly. For the second, a balanced cut gets an exact answer on its own seed and a fair guess on the other two. For a singleton answer yes if the transmitted bit matches the singleton's bit. Every other state differs on two of the three seeds. Negate for complements and answer constants directly. For unequal weights multiply each seed's scores by $t/\pi_j$. This gives worst success $(1+t)/2$ and proves optimality. The [check](../04_CERTIFICATES/vp_scene_triple_unique.py) uses every question at both equal and unequal weights.
+
+Finally give only the **preparation of the common seed** a deadline $D\ge2$ in golden work. Allow independent finite machines without a deadline for the replies. For three messages and two seeds the [attained imbalance](#when-can-the-same-processor-meet-a-deadline) gives $t_{\max}=(1-p^{E_D})/2$. The best worst-case success is therefore
+
+$$
+ \frac34-\frac{p^{E_D}}4.
+$$
+
+The private decoder probabilities lie in $\mathbb Q(p)$ and are realizable. A fresh independent draw unknown to the writer would leave the original private bound intact. The shared preparation helps because the writer can use it **before** issuing the message. It cannot restore a name lost before both parties saw it.
 
 ## Apparatus — sources & open obligations
 

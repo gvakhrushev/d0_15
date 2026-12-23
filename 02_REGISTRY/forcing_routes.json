@@ -23,7 +23,7 @@
         "D0-WINDOW-9-13-DISSOLVE-001"
       ],
       "independent": false,
-      "verdict": "A step does not fix either endpoint. The Lucas argument uses an interval. The address argument avoids the interval by requiring one invariant extra address and two positive binary ranks bounded by two. Neither derives those physical requirements."
+      "verdict": "The Lucas argument uses an interval. The address argument uses two ranks. For one marked address and two current bits the least message counts before and after a question give the same triple without ranks. See Book 01 section 01.25 for the timing, preparation and minimality assumptions."
     },
     {
       "section": "§01.6.1b §02.28",
@@ -176,7 +176,7 @@
         "D0-WINDOW-9-13-DISSOLVE-001"
       ],
       "independent": false,
-      "verdict": "A four-element alphabet gives the stated endpoint once its use is fixed. The two-profile bound depends on the permitted comparison. A history-sensitive comparison can exceed the bound."
+      "verdict": "A four-element alphabet gives the stated endpoint once its use is fixed. The current pair must be separated by later questions for four distinct minimum records. Asking for membership and conjunction gives only three. A history-sensitive comparison can exceed four."
     },
     {
       "section": "§01.6.1b §01.14",

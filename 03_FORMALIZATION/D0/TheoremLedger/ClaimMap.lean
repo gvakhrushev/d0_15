@@ -1322,7 +1322,7 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "transport_add;transport_readout;alpha_dressing_factor",
       leanStatus := "LEAN_PROVED", releaseStatus := "CORE-FORMALIZED", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-SCENE-TRIPLE-UNIQUE-001", moduleName := "D0.VNext2.SceneTripleUnique",
-      theoremName := "unique_lucas_in_window;scene_triple_unique;realized_primitive_card;scene_triple_from_record;record_criteria_realized",
+      theoremName := "unique_lucas_in_window;scene_triple_unique;realized_primitive_card;scene_triple_from_record;record_criteria_realized;after_minimum;before_minimum;answer_eq_iff;question_minima;scene_triple_from_questions;all_questions_independent;late_question_bound;shared_question_bound;shared_question_attainment",
       leanStatus := "LEAN_PROVED", releaseStatus := "CORE-FORMALIZED", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001", moduleName := "D0.VNext2.Rank3CubicSymmetricFunctions;D0.Combinatorics.TripartiteSignatureGeneral",
       theoremName := "VNext2.Rank3CubicSymmetricFunctions.cubic_coefficients;VNext2.Rank3CubicSymmetricFunctions.discriminant_positive;VNext2.Rank3CubicSymmetricFunctions.det_is_twice_product;Combinatorics.quotient_charpoly;Combinatorics.scene_characteristic",
