@@ -67,6 +67,39 @@ def starts():
     print("starts: Z=1, q=1-p^5; late-only common attenuation fails early")
 
 
+def custody():
+    # Independent expansion of (Ск86ю.1) on previous_letter's 256 x 256
+    # complete words. Bits 8 and 0 carry a and c. All other bits are live.
+    x = np.arange(256*256)
+    a, c = (x >> 8) & 1, x & 1
+    z0 = (x >> 2) & 3
+    valid = np.logical_and.reduce([np.isin((x >> j) & 3, (1, 2)) for j in (2, 4, 6)])
+    for m in (0, 1):
+        counts = []
+        for interior, wrong, claim in ((1, 0, 1), (0, 1, 1), (1, 1, 1), (1, 1, 0)):
+            active = valid & (z0 == 1) & bool(interior)
+            mark = ((x >> (6-2*m)) & 3) == 2
+            beta = (x >> 8) ^ (active & mark & (a != c))
+            agrees = (beta == 11) == claim
+            b = m ^ ((x >> 1) & wrong)
+            issued = valid & ((z0 == 1) == agrees)
+            swap = active & issued & (b != m) & (a != c)
+            V = x ^ (257*swap) ^ (issued * (3 << (4+2*b)))
+            require(np.array_equal(V[V], x), "both passes on every word")
+            # V is onto. Pair actual first outputs differing only at a.
+            # The true c after renewal is the low bit of the second output.
+            depends = (V & 1) != (V[x ^ 256] & 1)
+            require(np.array_equal(a[V] != a, depends & (a != c)), "opposite wire")
+            counts.append(int(depends[a == 0].sum()))
+            if interior and not wrong and m == 0:
+                # AB,AB and AB,BA with z = AB, the same last choice and c.
+                left, right = 10*256 + 0x54, 11*256 + 0x64
+                require((V[left] ^ V[right]) == 256 and (left ^ right) == 256+0x30,
+                        "even truthful early letters can control repayment of h1")
+        require(counts == [0, 0, 4, 1020], "same failures as the omitted-letter test")
+        print("second c depends on the resubmitted letter, m =", m, counts)
+
+
 def certificates():
     # One bit at the turn. A support may contain 0, 1, both or neither.
     # Waiting is always possible. No probability or compulsory launch assumed.
@@ -212,6 +245,7 @@ def action():
 if __name__ == "__main__":
     old_bit()
     starts()
+    custody()
     certificates()
     receipt_cuts()
     action()

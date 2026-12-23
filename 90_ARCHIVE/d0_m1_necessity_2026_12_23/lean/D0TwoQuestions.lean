@@ -124,16 +124,18 @@ def handovers (P : VerificationProtocol) (l : P.Line) (k : P.Catalogue)
 
 /-- Every nontrivial verification contract has this execution. Each line
     uses its own inputs, including when the other copy is changed.
+    The other socket can check the old claim even if renewal is refused.
     Neither a choice of catalogue nor one decoder for all physical inputs
     can supply the old comparison at the first slot. -/
 theorem contract_and_delay {P : VerificationProtocol} (v : VerificationContract P) :
     (∀ l k h y, (handovers P l k h y).1.2 = decide (h.2 ≠ y) ∧
+                (handovers P l k h.swap y).1.2 = decide (h.1 ≠ y) ∧
                 (handovers P l k h y).2 = decide (h.1 ≠ y)) ∧
     (∀ (f g : P.Line → P.State × P.State) l k y, f l = g l →
                 handovers P l k (f l) y = handovers P l k (g l) y) ∧
     (∀ l k, ¬ ∃ read : (P.Record × Bool) → P.State → Bool,
       ∀ h y, read (handovers P l k h y).1 y = decide (h.1 ≠ y)) := by
-  refine ⟨fun l k h y => ⟨v.correct l k _ _, v.correct l k _ _⟩,
+  refine ⟨fun l k h y => ⟨v.correct l k _ _, v.correct l k _ _, v.correct l k _ _⟩,
     fun _ _ _ _ _ eq => by rw [eq], ?_⟩
   rintro l k ⟨read, right⟩
   obtain ⟨x, y, diff⟩ := v.state_nontrivial.exists_pair_ne
@@ -143,6 +145,53 @@ theorem contract_and_delay {P : VerificationProtocol} (v : VerificationContract 
   simp_all
 
 end Contract
+
+section Custody
+open D0GRExecution
+
+/-- At either occurrence of the same pass only an exchange of the two
+    letters is allowed. The other registers, including the marks, may move.
+    Vary just the first input at the second occurrence in separate trials. -/
+theorem other_end_iff {Y : Type*} (V : ((Bool × Y) × Bool) → ((Bool × Y) × Bool))
+    (pair : ∀ x, ((V x).1.1 = x.1.1 ∧ (V x).2 = x.2) ∨
+                 ((V x).1.1 = x.2 ∧ (V x).2 = x.1.1)) :
+    (∀ y c, (V ((false,y),c)).2 = (V ((true,y),c)).2) ↔
+    ∀ x, (V x).1.1 = x.1.1 := by
+  constructor
+  · intro independent
+    rintro ⟨⟨a,y⟩,c⟩
+    have eq : (V ((a,y),c)).2 = (V ((c,y),c)).2 := by
+      cases a <;> cases c <;> simp [independent]
+    have fixed : (V ((c,y),c)).2 = c := (pair ((c,y),c)).elim And.right And.right
+    rcases pair ((a,y),c) with good | ⟨moved,other⟩
+    · exact good.1
+    · exact moved.trans ((eq.trans fixed).symm.trans other)
+  · intro early y c
+    have fixed (a : Bool) : (V ((a,y),c)).2 = c := by
+      rcases pair ((a,y),c) with good | ⟨moved,other⟩
+      · exact good.2
+      · exact other.trans ((early _).symm.trans moved)
+    exact (fixed false).trans (fixed true).symm
+
+/-- Substitute this independent test on the opposite wire directly into
+    the old bound. No stopping action or new decoding circuit is used. -/
+theorem other_end_bound {X Y : Type*} [Fintype X] (Z : Finset X)
+    (written : X → Bool → Bool) (late : Bool → X → Bool → Bool)
+    (V : Equiv.Perm ((Bool × Y) × Bool))
+    (pair : ∀ v, ((V v).1.1 = v.1.1 ∧ (V v).2 = v.2) ∨
+                 ((V v).1.1 = v.2 ∧ (V v).2 = v.1.1))
+    (independent : ∀ y c, (V ((false,y),c)).2 = (V ((true,y),c)).2)
+    (access : ∀ x ∉ Z, ∀ s m, ∃ v : (Bool × Y) × Bool, ∃ h : Bool → Bool,
+      v.1.1 ≠ v.2 ∧ (V v).1.1 = (pass_pair (true && marked h (late s x m) true m)
+        (pass_pair (true && h m) (v.1.1,v.2))).1) :
+    let kept := fun s => (Finset.univ : Finset (X × Bool)).filter
+        (fun t => late s t.1 t.2 = written t.1 t.2)
+    (kept false).card ≤ (kept true).card + 2*Z.card ∧
+      (kept true).card ≤ (kept false).card + 2*Z.card := by
+  have early := (other_end_iff V pair).mp independent
+  exact loss_to_full_unit Z written late V (fun v _ => early v) access Prod.fst early
+
+end Custody
 
 /-- One common possible future transcript per pair suffices. The transcript
     may be different for every pair. The reader is not required to speak
@@ -228,6 +277,8 @@ theorem first_receipt {x y η Z d : ℝ} (different : x ≠ y) (someStop : 0 < �
   simp
 
 #print axioms contract_and_delay
+#print axioms other_end_iff
+#print axioms other_end_bound
 #print axioms before_renewal
 #print axioms one_certificate
 #print axioms old_at_first_return
