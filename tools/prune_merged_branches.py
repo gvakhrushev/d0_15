@@ -31,6 +31,8 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 PROTECTED = {
     "main",
     "archive-d0v15-main",
+    # read_pin() in check_quantile_clock_execution.py resolves this exact remote ref.
+    "exp/a4d-joint-response-continuation-2026-10-16",
 }
 
 LEGACY_SAFE = {

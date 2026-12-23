@@ -1,6 +1,6 @@
 # Параллельный пилот D0 → ОТО
 
-Единый источник текущих результатов — [`main`](https://github.com/gvakhrushev/d0_15/tree/main/02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13). История прежней [общей ветки пилота](https://github.com/gvakhrushev/d0_15/tree/codex/d0-pilot-shared-20261118/02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13) сохранена; её материалы на момент переноса присутствовали в `main`. Исследовательская база [#334](https://github.com/gvakhrushev/d0_15/pull/334) остаётся открытой. Текущая научная граница `GR_closed=false` проверяется по исходному контракту A–D.
+Единый источник текущих результатов — [`main`](https://github.com/gvakhrushev/d0_15/tree/main/02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13). История прежней [общей ветки пилота](https://github.com/gvakhrushev/d0_15/tree/56d097dbae19d5dd9798150f5dd1ba3715dd33f6/02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13) сохранена. Её материалы на момент переноса присутствовали в `main`. Исходные данные [№334](https://github.com/gvakhrushev/d0_15/pull/334) сохранены по прежнему адресу. Текущая научная граница `GR_closed=false` проверяется по исходному контракту A–D.
 
 | Раздел | Кто ведёт | Откуда начинать |
 |---|---|---|
@@ -116,7 +116,7 @@ OPENBLAS_NUM_THREADS=1 python3 -B verify_portfolio.py --git-snapshot a7ab474b80c
 | B194, в работе | Единичная опора 0/1 через одно эхо: отличие фиксированного возврата от наилучшей коррекции при удержании реальных меток. | Open, `open/round194/` | `09c8a2915`, #334 `adb0fa7ef` |
 | B195, в работе | Полевые слова guarded writer через CX от заранее оплаченной единицы: тот же конечный инструмент и отсутствие старого PORT/Spin в локальных платежах маршрута. | Open, `open/round195/` | `e5d66f3e8`, #334 `adb0fa7ef` |
 
-Исходная история доступна по веткам [Directed](https://github.com/gvakhrushev/d0_15/commits/codex/d0-pilot-directed-20261113/) и [Open](https://github.com/gvakhrushev/d0_15/commits/codex/d0-pilot-open-20261113/). Снимки и квитанции прежних запусков сохраняют исходные SHA и могут содержать старые локальные пути. Исторические артефакты открывайте по соответствующему раунду в дереве `main`. Для старой сверки B121 отдельно получите закреплённый снимок PASS30.
+Исходная история доступна по зафиксированным версиям [Directed](https://github.com/gvakhrushev/d0_15/commits/1ec90ca27b653950058ead9309b3eb801080ce57/) и [Open](https://github.com/gvakhrushev/d0_15/commits/78d0c499bca970d36813a3a0aea58de016b246a6/). Снимки и квитанции прежних запусков сохраняют исходные SHA и могут содержать старые локальные пути. Исторические артефакты открывайте по соответствующему раунду в дереве `main`. Для старой сверки B121 отдельно получите закреплённый снимок PASS30.
 
 ```sh
 git fetch origin 4f99c2c46e646d21ae5b9b0491da17bd1b094da0
