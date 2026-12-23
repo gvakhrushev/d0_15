@@ -31,7 +31,8 @@ theorem Readings.paid {d : Bill} (h : Readings d) : d.calibrated := by
   | finite P M read one l c r pos hr gap time first last =>
     exact d.precise P M read one l c r pos hr gap time first last
 
-structure Price (s : Stage) where
+/-- The measured account, before testing its two endpoints. -/
+structure Account (s : Stage) where
   I : Type
   [finite : Fintype I]
   -- The sum runs over copies, nodes, all coordinates and both signs.
@@ -54,13 +55,17 @@ structure Price (s : Stage) where
   δ : I → ℝ
   coordinate : I → (s.V →L[ℝ] ℝ)
   bill : I → Bool → Bill
-  check : ∀ i b, Readings (bill i b)
   determinant : ∀ i, (∀ b, (bill i b).calibrated) → δ i = -2 * c * K i
   history : s.V →L[ℝ] ℝ
   work : s.paid = history + ∑ i, (side i * M * δ i) • coordinate i
   source : s.pull = ∑ i, (-(cell / count) * row i) • coordinate i
 
-attribute [instance] Price.finite
+attribute [instance] Account.finite
+
+/-- Attach the endpoint evidence only after the charge has been
+identified. This permits different experiments on the same data. -/
+structure Price (s : Stage) extends Account s where
+  check : ∀ i b, Readings (bill i b)
 
 namespace Price
 variable {s : Stage} (p : Price s)

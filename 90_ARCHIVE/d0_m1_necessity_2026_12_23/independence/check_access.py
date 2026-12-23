@@ -175,10 +175,11 @@ def physical_exchange():
     from borrowed_pair import verify
     from shared_question import check
     from local_mark import check as local
+    from issued_score import check as score
     return {"states_per_case": len(x), "ports": probe.ports, "cases": checks,
             **compare(probe, tables, (add, scale, power, mul)), **verify(probe, tables),
             **check(probe, tables, (add, scale, power, mul)),
-            **local(probe, tables, (add, scale, power, mul))}
+            **local(probe, tables, (add, scale, power, mul)), **score(probe, tables)}
 
 
 def price():
@@ -213,13 +214,15 @@ def price():
 
     # Measure the changed feedback on the actual old detector. Read the existing
     # comparison with the tilted input in both orders without altering a command.
-    readings = []
+    from issued_score import rebill
+    readings, codes = [], []
     def capture(frame, event, value):
         if (event == "return" and frame.f_code.co_name == "read_price" and
                 frame.f_back.f_code is clock.whole_receipt.__code__ and value is not None):
             loc = frame.f_back.f_locals
             if frame.f_locals["expected"] is loc["tilted"]:
                 readings.append(float(value))
+                codes.append(rebill(loc, (add, scale, power, mul), clock.p, clock.z))
     old = sys.getprofile()
     unit = np.arange(4)
     normal = []
@@ -235,7 +238,7 @@ def price():
     need(abs((normal[1]-normal[0])/step-264) < 2e-8, "both real passes")
     shifts = [float((x-y)/step) for x, y in zip(readings, normal)]
     need(min(map(abs, shifts)) > 1e-4, "a wrong payment changes feedback")
-    return {"timing_cases": runs, "tilted_power": z, "tilted_mean": q,
+    return {"timing_cases": runs, "recodings": codes, "tilted_power": z, "tilted_mean": q,
             "two_pass_change_in_j1": round((normal[1]-normal[0])/step, 8),
             "feedback_shift_in_j1": [round(k, 8) for k in shifts]}
 

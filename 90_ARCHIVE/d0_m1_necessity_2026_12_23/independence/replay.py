@@ -55,7 +55,9 @@ MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted 
            "RoleOrder OldOrder SameSwitch RolePorts OrderApplication "
            "SingleCall RowLoss ShiftOrder FourUses Contrast RankWeights MeasuredRank "
            "RankCapacity RankBound RankUse BlindWeight "
-           "LocalMark ReadBack MarkedTurn AddressCheck SpareAnswer MarkUse").split()
+           "LocalMark ReadBack MarkedTurn AddressCheck SpareAnswer MarkUse "
+           "BornBit BornLimit TwoColumns BornUse Peak OneScore PairedRead PrefixShift "
+           "ScoreBill Carried ScoredStage ScoredLimit").split()
 
 
 def run(*args, cwd=ROOT, env=None):
@@ -102,9 +104,9 @@ def audit(build, env):
 
 def lean(build, reuse):
     if not reuse:
-        run(sys.executable, "-B", "tools/lean_task_build.py", "narrow",
-            "D0.Foundation.VerifiabilityNecessity",
-            "D0.Representation.OrientationZoneDescentNoGo")
+        for module in ("D0.Foundation.VerifiabilityNecessity",
+                       "D0.Representation.OrientationZoneDescentNoGo"):
+            run(sys.executable, "-B", "tools/lean_task_build.py", "narrow", module)
     path = run("lake", "env", "printenv", "LEAN_PATH", cwd=FORMAL).strip().splitlines()[-1]
     env = dict(os.environ, LEAN_PATH=str(build) + os.pathsep + path)
     sources = [HERE / f"{m}.lean" for m in MODULES]
