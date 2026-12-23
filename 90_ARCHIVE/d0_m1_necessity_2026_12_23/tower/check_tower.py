@@ -694,12 +694,201 @@ def use_archive(file):
     pr = source
 
 
+def chain_port(turn, mode):
+    """Hold the arrival fixed and vary growth, or keep the path fixed
+    and test both deliveries. In each case the last bit occupies y0."""
+    require(mode in ("ports", "fixed_socket", "either_edge"), "type of late delivery")
+    fixed = mode == "fixed_socket"
+    two = mode != "ports"
+    moves, g, _, _ = port(turn)
+    original = moves[13:28]
+    require(len(original) == 15, "one paid traverse")
+    for m0, m1 in zip(original, moves[28:]):
+        zero(m0[0] - m1[0], "same two traversals")
+        require(np.array_equal(m0[1], m1[1]), "same cuts")
+    w = np.arange(64**2)
+    # x0 is the polarity and y0 the late input. With a fixed socket
+    # x1,x2 are the two old neighbours; y2,y1 are new relative entries.
+    X0, X1, X2, Y0, Y1, Y2 = (1024, 256, 64, 16, 4, 1)
+    bits = (X1, X2, Y2, Y1) if two else (X2, Y2, X1)
+
+    def digit(z, pos):
+        return (z // pos) % 4
+
+    def live(pos):
+        return np.isin(digit(w, pos), [1, 2])
+
+    def gate(dst):
+        require(np.array_equal(dst[dst], w), "involution, also on refusals")
+        return (pair(eye(1), perm(dst)), np.ones(len(w) + 1, dtype=bool), False)
+
+    def arrival(slot):
+        a, b = digit(w, slot), digit(w, Y0)
+        return gate(w + np.where(live(slot) & live(Y0), (b - a) * (slot - Y0), 0))
+
+    def add(src, dst):
+        a, b = digit(w, src), digit(w, dst)
+        return gate(w + np.where((a == 2) & live(dst), (3 - 2 * b) * dst, 0))
+
+    zero(arrival(X2)[0] - original[1][0], "head is the old physical exchange")
+    required = [0, 1, 2, 12, 13, 14]
+    require(all(original[i][1].all() for i in required), "open apparatus")
+    require(moves[12][1].all(), "open after growth")
+    starts = w[(digit(w, Y0) == 1) & live(X2) & live(Y2) & live(X1)]
+    if two:
+        starts = starts[live(Y1)[starts]]
+    require(len(starts) == (64 if two else 128), "all old polarities and turn inputs")
+    frames = []
+    controls = []
+    for pin in (X1, X2):
+        if fixed:
+            switches = [original[0], original[1], add(pin, Y2), add(Y2, Y1)]
+        elif two:
+            switches = [original[0], arrival(pin), add(X2, Y2), add(Y2, Y1)]
+        else:
+            switches = [original[0], arrival(pin), add(X2, Y2), add(Y2, X1)]
+        word = switches + original[3:12] + list(reversed(switches))
+        require(len(word) == 17, "no idle steps")
+        stage = eye(len(w) + 1)
+        for r, (op, _, _) in enumerate(switches):
+            stage = op @ stage
+            out = stage.tocsc().indices[1:] - 1
+            if not r:
+                left = digit(out[starts], X0)
+                right = digit(out[starts + Y0], X0)
+                require(np.array_equal(left, right), "late value not used by early answer")
+        widths = sum(
+            (digit(out[starts], i) != digit(out[starts + Y0], i)).astype(int) for i in bits
+        )
+        hold = (X0, Y0, X1 if fixed or pin == X2 else X2) if two else (X0, Y0, Y1)
+        for pos in hold:
+            require(
+                np.array_equal(digit(out[starts], pos), digit(out[starts + Y0], pos)),
+                "no other submitted data changed",
+            )
+        signed = sum(
+            digit(out[starts + Y0], i) - digit(out[starts], i) for i in bits
+        )
+        count = 1 if pin == X1 else 3
+        require(np.all(widths == count), "wrong size of the changed component")
+        if two:
+            expected = {X2 if fixed else pin} | ({Y1, Y2} if pin == X2 else set())
+            for i in bits:
+                changed = digit(out[starts], i) != digit(out[starts + Y0], i)
+                require(np.all(changed == (i in expected)), "identity of each affected register")
+        require(int(np.max(abs(signed))) == count, "attained with one orientation")
+        controls.append({"distance": count, "aligned": int(np.sum(abs(signed) == count))})
+        k = Tower().append(moves[:13] + 2 * word, g).seal()
+        frames.append(k)
+    a, b = frames
+    require(a.j == b.j and a.periods == b.periods and a.size == b.size, "equal price")
+    require(a.out[0][0] == b.out[0][0] == 51, "new receipts are paid")
+    require(bound(a.U - b.U) > 0.9, "physically different")
+    zero(a.P - b.P, "same physical cut")
+    zero(a.Q @ a.U @ a.Q - b.Q @ b.U @ b.Q, "all delayed directions")
+    return dict(
+        turn=turn, fixed=fixed, time=a.out[0][0], size=a.size, modes=425 * a.size,
+        archive=a.j, pairs=len(starts), contacts=controls
+    )
+
+
+def relative_versions():
+    """The suffix changes with no dependence on an outside reference.
+    Test the actual fibres of the turned correction as well as the
+    common old prefix. The other endpoint of the closed chain is free."""
+    results = []
+    for d in range(1, 9):
+        allbits = (1 << d) - 1
+        words = np.arange(1 << d)
+        edges = words ^ ((words << 1) & allbits)
+        inverse = np.argsort(edges)
+        require(np.array_equal(edges[inverse], words), "all occupied inputs")
+        # Complementing the reference and every vertex preserves all edges.
+        flipped = words ^ allbits
+        require(
+            np.array_equal(edges, flipped ^ ((flipped << 1) & allbits) ^ 1),
+            "no external orientation",
+        )
+        for j in range(d):
+            result = inverse[edges ^ (1 << j)]
+            diff = ((1 << (d - j)) - 1) << j
+            require(np.all((words ^ result) == diff), "physical pair")
+            require(np.array_equal(inverse[edges[result] ^ (1 << j)], words), "inverse exchange")
+            for r in range(j + 1):
+                mask = (1 << r) - 1
+                require(np.all((words & mask) == (result & mask)), "an earlier reading changed")
+            remainder = allbits ^ (1 << j)
+            match = ((edges[:, None] ^ edges[None, :]) & remainder) == 0
+            expect = (words[:, None] == words[None, :]) | (words[:, None] == result[None, :])
+            require(np.array_equal(match, expect), "the two possible versions")
+        delta = words[:, None] ^ words[None, :]
+        for z in words:
+            require(
+                np.array_equal(edges[z ^ delta], edges[z] ^ edges[:, None] ^ edges[None, :]),
+                "return in the same relative code",
+            )
+        results.append(dict(length=d, all_triples=len(words)**3, leaf=1, root=d))
+    return results
+
+
+def large_distances(markers):
+    """Same #334 integer code, both signs, no derivative estimate used
+    to decide admission. The two actual signs share their unshifted centre."""
+    frames = import_module("check_frames")
+    limits = import_module("check_limits")
+    rows = []
+    for n in (64, 256, 1024):
+        M = n**6
+        T = M*M
+        U = 32*(2*T)**4 // n**8
+        G = 576*(16*T)**3*(n//16)**4
+        require(Q(16*G, U) == Q(9, 8), "common bank")
+        for name in ("rest", "fixed", "moving", "vacuum"):
+            vacuum = name == "vacuum"
+            sample = limits.state(n, 0, 0, 0, 1) if vacuum else frames.inputs(n, name)
+            d = (2 if vacuum else 3) * n**3
+            require(d < 2*M, "signed margins")
+            a = pr.issued_differences(n, sample, markers, widths=(M, T), jump=d)
+            require(len(a) == 74 and all(len(p) == 2 for p in a), "both signs of all rows")
+            require(all(type(x) is int and x % 16 == 0 for p in a for x in p), "integer marks")
+            signed = [Q(sum(p), U) for p in a]
+            i = 29 if vacuum else 40
+            require(
+                abs(signed[i]) > Q(9, 4) and max(map(abs, a[i])) > 16*G,
+                "one contact must reject even if the first variation cancels",
+            )
+            if vacuum:
+                require(abs(signed[i] - 4) < Q(1, n), "vacuum has a nonzero even response")
+            else:
+                require(abs(signed[40] - signed[45] - 6) < Q(4, n), "frame comparison")
+            rows.append(dict(
+                n=n, frame=name, distance=d, row=i, both=[str(Q(z, U)) for z in a[i]],
+                even=str(signed[i]),
+                invariant=None if vacuum else str(signed[40]-signed[45]),
+                failures=sum(abs(x) > 16*G for p in a for x in p),
+                digest=sha256(str([[str(v) for v in row] for row in a]).encode()).hexdigest(),
+            ))
+    return rows
+
+
+def internal():
+    with contextlib.redirect_stdout(io.StringIO()):
+        markers = pr.literal_retention()
+    result = dict(versions=relative_versions())
+    for name in ("ports", "fixed_socket", "either_edge"):
+        result[name] = [chain_port(t, name) for t in (0, 1)]
+        require(result[name][1]["archive"][0] - result[name][0]["archive"][0] == 8,
+                "the same nonzero charged response on both assemblies")
+    result["upper"] = large_distances(markers)
+    return result
+
+
 def main():
     import argparse
 
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
-        "--only", choices=["tiny", "ports", "contacts", "old", "masks", "amplifiers", "nested"]
+        "--only", choices=["tiny", "ports", "contacts", "old", "masks", "amplifiers", "nested", "internal"]
     )
     ap.add_argument("--kernel474", type=Path)
     args = ap.parse_args()
@@ -709,6 +898,11 @@ def main():
         replay.inputs(ROOT)
     if args.kernel474:
         use_archive(args.kernel474.resolve())
+    if args.only == "internal":
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = internal()
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return
     outputs = {}
     for tag, fn in (
         ("tiny", tiny),

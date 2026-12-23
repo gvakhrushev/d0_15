@@ -56,6 +56,10 @@ def check_python(kernel=None):
     actual = subprocess.check_output(cmd, cwd=ROOT)
     ensure(actual == (HERE / "tower.json").read_bytes(), "changed tower calculation")
     print("Verified complete calculation on", PR474 if kernel else base.PIN, flush=True)
+    internal = subprocess.check_output(cmd + ["--only", "internal"], cwd=ROOT)
+    ensure(internal == (HERE / "internal.json").read_bytes(), "changed internal comparison")
+    print("Verified both sockets, closed paths and recovery bound on",
+          PR474 if kernel else base.PIN, flush=True)
 
 
 def main():

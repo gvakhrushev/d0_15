@@ -1,3 +1,4 @@
+import D0InvariantPair
 import D0Constant
 import D0OpenClock
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
@@ -519,6 +520,419 @@ theorem equal_cost (e : Equiv.Perm I) (B C : Op (Fin 33)) (β z : ℝ) (copies :
 
 end Cost
 
+section Internal
+
+/-- A chain consists only of comparisons of adjacent occupied bits.
+The first input is an occupied endpoint, with neither value prescribed. -/
+def edges (r : Bool) : List Bool → List Bool
+  | [] => []
+  | a :: as => (r ^^ a) :: edges a as
+
+def fromEdges (r : Bool) : List Bool → List Bool
+  | [] => []
+  | b :: bs => (r ^^ b) :: fromEdges (r ^^ b) bs
+
+theorem orientations (r : Bool) (xs : List Bool) :
+    edges (!r) (xs.map Bool.not) = edges r xs := by
+  induction xs generalizing r with
+  | nil => rfl
+  | cons a as ih =>
+    simp only [List.map_cons, edges, ih]
+    cases r <;> cases a <;> rfl
+
+theorem recover_all (r : Bool) (xs : List Bool) :
+    fromEdges r (edges r xs) = xs ∧ edges r (fromEdges r xs) = xs := by
+  induction xs generalizing r with
+  | nil => exact ⟨rfl,rfl⟩
+  | cons a as ih =>
+    have h : (r ^^ (r ^^ a)) = a := by cases r <;> cases a <;> rfl
+    simp only [fromEdges,edges,h,(ih a).1,(ih (r ^^ a)).2,and_self]
+
+theorem complete_comparison (r : Bool) (x y : List Bool) :
+    edges r x = edges r y ↔ x = y := by
+  constructor
+  · intro h
+    simpa only [(recover_all r x).1,(recover_all r y).1] using congrArg (fromEdges r) h
+  · rintro rfl
+    rfl
+
+theorem opposite (r : Bool) (w : List Bool) :
+    fromEdges (!r) w = (fromEdges r w).map Bool.not := by
+  induction w generalizing r with
+  | nil => rfl
+  | cons a as ih =>
+    have h : ((!r) ^^ a) = !(r ^^ a) := by cases r <;> cases a <;> rfl
+    simp only [fromEdges,h,ih,List.map_cons]
+
+theorem decoded_size (r : Bool) (w : List Bool) :
+    (fromEdges r w).length = w.length := by
+  induction w generalizing r <;> simp [fromEdges, *]
+
+def changed : List Bool → List Bool → ℕ
+  | a :: as, b :: bs => (if a = b then 0 else 1) + changed as bs
+  | _, _ => 0
+
+theorem changed_opposite (w : List Bool) :
+    changed w (w.map Bool.not) = w.length := by
+  induction w with
+  | nil => rfl
+  | cons a as ih => cases a <;> simp [changed,ih,Nat.add_comm]
+
+/-- Exact size of the component cut off by the last comparison. -/
+theorem component_size (r a : Bool) (pre post : List Bool) :
+    changed (fromEdges r (pre ++ a :: post)) (fromEdges r (pre ++ (!a) :: post))
+      = post.length + 1 := by
+  induction pre generalizing r with
+  | nil =>
+    have h : (r ^^ (!a)) = !(r ^^ a) := by cases r <;> cases a <;> rfl
+    have ne : (r ^^ a) ≠ !(r ^^ a) := by cases r <;> cases a <;> decide
+    simp only [List.nil_append,fromEdges,h,opposite,changed,if_neg ne,changed_opposite,
+      decoded_size,Nat.add_comm 1]
+  | cons a' as ih =>
+    simp [fromEdges,changed,ih]
+
+/-- Every changed position can point in the same direction.
+The reverse prepared orientation supplies the other sign. -/
+theorem aligned (r v : Bool) (n : ℕ) :
+    fromEdges r ((r ^^ v) :: List.replicate n false) = List.replicate (n+1) v := by
+  have h (m : ℕ) : fromEdges v (List.replicate m false) = List.replicate m v := by
+    induction m with
+    | zero => rfl
+    | succ m ih => simp [List.replicate_succ,fromEdges,ih]
+  have e : (r ^^ (r ^^ v)) = v := by cases r <;> cases v <;> rfl
+  simp only [fromEdges,e,h,List.replicate_succ]
+
+
+/-- Append a comparison to either end of the growing path. Every
+previously decoded request survives as the actual prefix. -/
+theorem fromEdges_prefix (r : Bool) (xs ys : List Bool) :
+    (fromEdges r (xs ++ ys)).take xs.length = fromEdges r xs := by
+  induction xs generalizing r with
+  | nil => rfl
+  | cons a as ih => simp [fromEdges,ih]
+
+theorem common_prefix (u v w : List Bool) :
+    changed (u ++ v) (u ++ w) = changed v w := by
+  induction u <;> simp [changed, *]
+
+/-- The same old socket a is always delivered last. The reference is
+the common occupied vertex. Its neighbours have relative values o and a. -/
+def arms (o a : Bool) (pre post : List Bool) :=
+  (o :: fromEdges o pre) ++ (a :: fromEdges a post)
+
+theorem fixed_socket (o a : Bool) (pre post : List Bool) :
+    changed (arms o a pre post) (arms o (!a) pre post) = post.length + 1 := by
+  rw [arms,arms,common_prefix]
+  simpa only [List.nil_append,fromEdges,Bool.false_xor] using
+    component_size false a [] post
+
+/-- Each prefix of the receipt list can index a chain. Both variants
+keep the same two original neighbours and the same withheld comparison.
+The integer d is the offset from the single step. -/
+def present (first : Bool) (n : ℕ) (d : Fin (n+1)) : Prop :=
+  ∃ (r a : Bool) (pre post : List Bool), pre.length + post.length ≤ n ∧
+    (if first then pre = [] else post = []) ∧
+    changed (arms r a pre post) (arms r (!a) pre post)
+      = d.val + 1
+
+theorem access_ends (first : Bool) (n : ℕ) (d : Fin (n+1)) :
+    present first n d ↔ first = true ∨ d = 0 := by
+  constructor
+  · rintro ⟨r,a,pre,post,_,side,eq⟩
+    rw [fixed_socket] at eq
+    cases first with
+    | true => exact Or.inl rfl
+    | false =>
+      right
+      have h : post = [] := side
+      simp [h] at eq
+      exact eq
+  · rintro (h|h)
+    · subst first
+      exact ⟨false,false,[],List.replicate d.val false,by simpa using Nat.le_of_lt_succ d.isLt,
+        rfl,by rw [fixed_socket,List.length_replicate]⟩
+    · subst d
+      exact ⟨false,false,[],[],by simp,by cases first <;> rfl,fixed_socket false false [] []⟩
+
+def inside (b : Series p q) (first : Bool) (lib : Library) : Family :=
+  { F with
+    issued := fun t => ∀ k i d, present first (q k) d → runs lib (b.read t k i d)
+    question := fun t k c j s =>
+      if first then representative b t k (c,j,s) else ask F t k (c,j,s) }
+
+theorem head_family (b : Series p q) (lib : Library) :
+    inside b true lib = withSeries b lib := by
+  simp only [inside,withSeries,access_ends,true_or,true_implies,if_true]
+
+theorem tail_family (b : Series p q) (lib : Library) :
+    inside b false lib = served F lib := by
+  have eq : (fun t => ∀ k i d, present false (q k) d → runs lib (b.read t k i d)) =
+      (fun t => F.tests t (runs lib)) := by
+    funext t
+    apply propext
+    constructor
+    · intro all k c j s
+      have h := all k (c,j,s) 0 ((access_ends _ _ _).mpr (Or.inr rfl))
+      rw [b.first] at h
+      exact h
+    · intro all k i d hd
+      have e : d = 0 := ((access_ends _ _ _).mp hd).resolve_left (by decide)
+      rw [e,b.first]
+      exact all k i.1 i.2.1 i.2.2
+  simp only [inside,eq,served,Bool.false_eq_true,if_false]
+
+/-- Same paid family, opposite verdict on the nonstationary tape.
+For the other endpoint every part of the original conclusion holds. -/
+theorem closed_comparison (b : Series p q) (a : ChartData F) (m : Mesh q C)
+    (same : consistent b) (lift : rounded b a m)
+    (t : F.Tape) (x : F.Field) (candidate : F.liftCandidate t)
+    (tx : F.tends t x) (bad : ∃ i u, a.E x i u ≠ 0)
+    (small : ∀ k i, |(p.panels t k).dK i / (p.panels t k).U| ≤ C) :
+    ∀ lib, (inside b false lib).issued t ∧ ¬ (inside b false lib).Conclusion ∧
+      ¬ (inside b true lib).issued t ∧ (inside b true lib).Conclusion := by
+  intro lib
+  obtain ⟨pass,fail,_,no⟩ := (separate b a m.positive m.go same t x candidate tx bad small).2 lib
+  refine ⟨?_,by rw [tail_family]; exact no,?_,by
+    rw [head_family]
+    exact (assemble b lib a m same lift).2.2.2⟩
+  · intro k i d hd
+    have h : d = 0 := ((access_ends _ _ _).mp hd).resolve_left (by decide)
+    rw [h,b.first]
+    exact pass k i.1 i.2.1 i.2.2
+  · intro all
+    exact fail (fun k i d => all k i d ((access_ends _ _ _).mpr (Or.inl rfl)))
+
+
+/-- Keep the two changes from the same centre. The Fin 74 entries
+number 40 belong to the temporal boost of the second ruler. -/
+def even40 (b : Series p q) (t : F.Tape) (k : ℕ) (d : Fin (q k + 1)) :=
+  width d.val * rate b t k (0,40,true) d + width d.val * rate b t k (0,40,false) d
+
+theorem paired_cap (b : Series p q) (lib : Library) (t : F.Tape)
+    (issued : (withSeries b lib).issued t) (k : ℕ) (d : Fin (q k + 1)) :
+    |even40 b t k d| ≤ 2*C := by
+  have h (s : Bool) : |width d.val * rate b t k (0,40,s) d| ≤ C := by
+    rw [abs_mul,abs_of_pos (width_pos d.val)]
+    exact (actual_gap b t k (0,40,s) d).mp
+      ((executable _ _ (lib.complete _)).mp (issued k (0,40,s) d))
+  rw [even40,two_mul]
+  exact (abs_add_le _ _).trans (add_le_add (h true) (h false))
+
+open D0.FrameTest in
+/-- In the 1/16 box s=1. On the expanding solution, no choice of a
+regular local Lorentz frame can absorb a distance asymptotic to ρ*n^3
+with ρ>9/4. The geometric convergence estimate is an explicit input. -/
+theorem distance_cap {p' : Sequence F (fun _ => 0) (9/8)}
+    (b : Series p' q) (lib : Library) (t : F.Tape)
+    (issued : (withSeries b lib).issued t)
+    (K : ℕ → ℕ) (d : ∀ j, Fin (q (K j) + 1)) (L : Mat) (hl : lorentz L)
+    (ρ : ℝ)
+    (limit : Tendsto (fun j => even40 b t (K j) (d j)) atTop
+      (𝓝 (ρ^2 * temporal (block L)))) :
+    ρ ≤ 9/4 := by
+  have z : |ρ^2 * temporal (block L)| ≤ 2*((9:ℝ)/8) :=
+    le_of_tendsto limit.abs (Eventually.of_forall fun j => paired_cap b lib t issued _ (d j))
+  rw [abs_mul,abs_of_nonneg (sq_nonneg ρ)] at z
+  nlinarith [mul_le_mul_of_nonneg_left (lower L hl) (sq_nonneg ρ)]
+
+open D0.FrameTest in
+/-- If every convergent tape for this solution has such a subsequence,
+both the backward obligation and the final equivalence are false. -/
+theorem no_unlimited_replay {p' : Sequence F (fun _ => 0) (9/8)}
+    (b : Series p' q) (lib : Library) (x : F.Field) (sol : F.solves x)
+    (all : ∀ t, F.tends t x → ∃ (K : ℕ → ℕ) (d : ∀ j, Fin (q (K j) + 1))
+      (L : Mat) (ρ : ℝ), lorentz L ∧ 9/4 < ρ ∧
+      Tendsto (fun j => even40 b t (K j) (d j)) atTop (𝓝 (ρ^2 * temporal (block L)))) :
+    ¬ (inside b true lib).Limits ∧ ¬ (inside b true lib).Conclusion := by
+  rw [head_family]
+  have ban (t : F.Tape) (tx : F.tends t x) (ok : (withSeries b lib).issued t) : False := by
+    obtain ⟨K,d,L,ρ,hl,large,h⟩ := all t tx
+    exact not_lt_of_ge (distance_cap b lib t ok K d L hl ρ h) large
+  constructor
+  · intro l
+    obtain ⟨t,c,tx,tests⟩ := l.backward x sol
+    exact ban t tx ((series_admission b lib).allowed t c
+      (((withSeries b lib).capacity t).mpr tests))
+  · intro h
+    obtain ⟨t,ok,tx,_⟩ := (h.2.2.2.2 x).mp sol
+    exact ban t tx ok
+
+/-- All descendants of an old comparison stay this far apart. Euclidean
+division agrees with the physical truncation on both signed half-lines. -/
+theorem retained_gap {i j x y L : ℤ} (pos : 0 < L) (hx : x / L = i) (hy : y / L = j) :
+    (j-i-1)*L+1 ≤ y-x := by
+  have l := (Int.ediv_eq_iff_of_pos pos).mp hx
+  have r := (Int.ediv_eq_iff_of_pos pos).mp hy
+  rw [sub_mul,sub_mul,one_mul]
+  omega
+
+theorem nearest_extensions (i j L : ℤ) (pos : 0 < L) :
+    ∃ x y : ℤ, x / L = i ∧ y / L = j ∧ y-x = (j-i-1)*L+1 := by
+  refine ⟨i*L+L-1,j*L,?_,?_,by ring⟩
+  · rw [Int.ediv_eq_iff_of_pos pos]
+    omega
+  · rw [Int.ediv_eq_iff_of_pos pos]
+    omega
+
+/-- Even if different fine witnesses may be used at each accuracy, an
+old pair can only persist as an infinitesimal at distance at most one. -/
+def closeExtensions (i j : ℤ) : Prop :=
+  ∀ b : ℕ, ∃ L x y : ℤ, 0 < L ∧ x / L = i ∧ y / L = j ∧ (b:ℤ)*|y-x| < L
+
+theorem refinable_iff {i j : ℤ} (lt : i < j) : closeExtensions i j ↔ j-i = 1 := by
+  constructor
+  · intro h
+    obtain ⟨L,x,y,pos,hx,hy,near⟩ := h 1
+    rw [Nat.cast_one,one_mul] at near
+    have lower := retained_gap pos hx hy
+    by_contra ne
+    have big : 1 ≤ j-i-1 := by omega
+    have w := mul_le_mul_of_nonneg_right big pos.le
+    rw [one_mul] at w
+    exact (not_le_of_gt near) (le_trans (by omega : L ≤ y-x) (le_abs_self _))
+  · intro eq b
+    have pos : 0 < (b:ℤ)+1 := by omega
+    obtain ⟨x,y,hx,hy,dist⟩ := nearest_extensions i j _ pos
+    refine ⟨_,x,y,pos,hx,hy,?_⟩
+    simp only [dist,eq,sub_self,zero_mul,zero_add,abs_one,mul_one]
+    omega
+
+/-- The contact of largest distance at each issue is itself required
+to reappear as a small perturbation on finer versions of the same value.
+Re-reading a receipt at its old scale is a different operation. -/
+def inherited (q : ℕ → ℕ) : Prop :=
+  ∀ k, ∃ i j : ℤ, j-i = (q k : ℤ)+1 ∧ closeExtensions i j
+
+theorem inherited_single (persistence : inherited q) (k : ℕ) : q k = 0 := by
+  obtain ⟨i,j,gap,near⟩ := persistence k
+  have h := (refinable_iff (i := i) (j := j) (by omega)).mp near
+  omega
+
+/-- The stronger interpretation of retention cannot restore the
+count implication or the original GR conclusion on the loose clock. -/
+theorem inherited_fails (b : Series p q) (persistence : inherited q)
+    (positive : 0 < C) (a : ChartData F) (lib : Library) (t : F.Tape) (x : F.Field)
+    (candidate : F.liftCandidate t) (tx : F.tends t x)
+    (bad : ∃ i u, a.E x i u ≠ 0)
+    (small : ∀ k i, |(p.panels t k).dK i / (p.panels t k).U| ≤ C) :
+    (withSeries b lib).issued t ∧ ¬ (withSeries b lib).Limits ∧
+      ¬ (withSeries b lib).Conclusion := by
+  obtain ⟨pass,no,_,_⟩ := loose p positive a lib t x candidate tx bad small
+  have ok : (withSeries b lib).issued t := by
+    intro k i d
+    have eq : d = 0 := by
+      apply Fin.ext
+      have e := inherited_single persistence k
+      have h := d.isLt
+      change d.val = 0
+      omega
+    rw [eq,b.first]
+    exact pass k i.1 i.2.1 i.2.2
+  refine ⟨ok,?_,fun h => no (h.2.1 t ok)⟩
+  intro limits
+  exact no ((F.transfer (work p) t).mpr (limits.count t
+    (((withSeries b lib).capacity t).mp ((series_admission b lib).required t ok))))
+
+/-- A prefix of the already issued trace realizes each intermediate count.
+The trace itself can be arbitrary. -/
+theorem subrequest (w : List Bool) (side : Bool) (n : ℕ) :
+    (∃ u v, w = u ++ v ∧ u.count side = n) ↔ n ≤ w.count side := by
+  constructor
+  · rintro ⟨u,v,rfl,rfl⟩
+    simp [List.count_append]
+  · intro h
+    induction w generalizing n with
+    | nil =>
+      have e : n = 0 := by simpa using h
+      exact ⟨[],[],rfl,by simp [e]⟩
+    | cons a w ih =>
+      by_cases eq : a = side
+      · subst a
+        rw [List.count_cons_self] at h
+        cases n with
+        | zero => exact ⟨[],_,rfl,rfl⟩
+        | succ n =>
+          obtain ⟨u,v,rfl,eq⟩ := ih n (by omega)
+          exact ⟨side :: u,v,rfl,by rw [List.count_cons_self,eq]⟩
+      · rw [List.count_cons_of_ne eq] at h
+        obtain ⟨u,v,rfl,e⟩ := ih n h
+        exact ⟨a :: u,v,rfl,by rw [List.count_cons_of_ne eq,e]⟩
+
+/-- Either of the two ORIGINAL edges can be withheld, one at a time,
+on the same path. The first list is the already accessible side.
+No other edge is made available as a late input. -/
+def offered (w : List Bool) (d : ℕ) : Prop :=
+  ∃ (late : Bool) (u v : List Bool) (o a : Bool) (xs ys : List Bool),
+    w = u ++ v ∧ xs.length = u.count (!late) ∧ ys.length = u.count late ∧
+    changed (arms o a xs ys) (arms o (!a) xs ys) = d+1
+
+def biggest (w : List Bool) := max (w.count false) (w.count true)
+
+theorem either_edge (w : List Bool) (d : ℕ) : offered w d ↔ d ≤ biggest w := by
+  rw [biggest,le_max_iff]
+  have eq : (d ≤ w.count false ∨ d ≤ w.count true) ↔ ∃ e : Bool, d ≤ w.count e := by
+    constructor
+    · rintro (h|h)
+      · exact ⟨false,h⟩
+      · exact ⟨true,h⟩
+    · rintro ⟨e,h⟩
+      cases e <;> simp_all
+  rw [eq]
+  constructor
+  · rintro ⟨e,u,v,o,a,xs,ys,h,_,y,z⟩
+    rw [fixed_socket,y] at z
+    exact ⟨e,(subrequest w e d).mp ⟨u,v,h,by omega⟩⟩
+  · rintro ⟨e,h⟩
+    obtain ⟨u,v,shaped,num⟩ := (subrequest w e d).mpr h
+    refine ⟨e,u,v,false,false,List.replicate (u.count (!e)) false,
+      List.replicate d false,shaped,List.length_replicate,?_,?_⟩
+    · rw [List.length_replicate,num]
+    · rw [fixed_socket,List.length_replicate]
+
+theorem both_bounds (w : List Bool) :
+    w.length ≤ 2 * biggest w ∧ biggest w ≤ w.length := by
+  have size : w.length = w.count false + w.count true := by
+    induction w with
+    | nil => rfl
+    | cons a w ih =>
+      cases a <;> simp [ih] <;> omega
+  unfold biggest
+  omega
+
+/-- A two-sided request removes even the asymptotic hypothesis on the
+attachment schedule. The regular analytic inputs are those of assemble. -/
+theorem either_limit (trace : ℕ → List Bool) (depths : ∀ k, (trace k).length = k)
+    (b : Series p (fun k => biggest (trace k))) (lib : Library)
+    (a : ChartData F) (A : ℝ) (pos : 0 < C) (nonneg : 0 ≤ A) (same : consistent b) :
+    (∀ k d, offered (trace k) d ↔ d ≤ biggest (trace k)) ∧
+    ∃ J : ℕ, ∃ mesh : Mesh (fun k => biggest (trace k)) C, mesh.A = A ∧
+      mesh.h = (fun k => (1/4 : ℝ)^J * (1/4 : ℝ)^k) ∧
+      (rounded b a mesh → (withSeries b lib).Conclusion) := by
+  refine ⟨fun k => either_edge (trace k),?_⟩
+  have go : Tendsto (fun k => width (biggest (trace k))) atTop atTop := by
+    refine tendsto_atTop_mono (f := fun k : ℕ => (k : ℝ) / 2) (fun k => ?_)
+      (tendsto_natCast_atTop_atTop.atTop_div_const (by norm_num))
+    have less := (both_bounds (trace k)).1
+    rw [depths] at less
+    have h : (k : ℝ) ≤ 2 * (biggest (trace k) : ℝ) := by exact_mod_cast less
+    unfold width
+    linarith
+  obtain ⟨J,budget⟩ := uniform_start C A pos nonneg
+  have cut (k : ℕ) : width (biggest (trace k)) *
+      (A * ((1/4 : ℝ)^J * (1/4 : ℝ)^k)) ≤ C := by
+    have u := (both_bounds (trace k)).2
+    rw [depths] at u
+    apply le_trans _ (budget k)
+    apply mul_le_mul_of_nonneg_right _ (by positivity)
+    exact add_le_add_left (Nat.cast_le.mpr u) _
+  let m : Mesh (fun k => biggest (trace k)) C :=
+    ⟨go,pos,(fun k => (1/4 : ℝ)^J * (1/4 : ℝ)^k),A,cut⟩
+  exact ⟨J,m,rfl,rfl,fun h => (assemble b lib a m same h).2.2.2⟩
+
+
+end Internal
+
+
 end
 end D0.Tower
 
@@ -548,3 +962,30 @@ end D0.Tower
 #print axioms D0.Tower.two_wirings
 #print axioms D0.Tower.delayed_block
 #print axioms D0.Tower.equal_cost
+#print axioms D0.Tower.orientations
+#print axioms D0.Tower.recover_all
+#print axioms D0.Tower.complete_comparison
+#print axioms D0.Tower.opposite
+#print axioms D0.Tower.decoded_size
+#print axioms D0.Tower.changed_opposite
+#print axioms D0.Tower.component_size
+#print axioms D0.Tower.aligned
+#print axioms D0.Tower.fromEdges_prefix
+#print axioms D0.Tower.common_prefix
+#print axioms D0.Tower.fixed_socket
+#print axioms D0.Tower.access_ends
+#print axioms D0.Tower.head_family
+#print axioms D0.Tower.tail_family
+#print axioms D0.Tower.closed_comparison
+#print axioms D0.Tower.paired_cap
+#print axioms D0.Tower.distance_cap
+#print axioms D0.Tower.no_unlimited_replay
+#print axioms D0.Tower.retained_gap
+#print axioms D0.Tower.nearest_extensions
+#print axioms D0.Tower.refinable_iff
+#print axioms D0.Tower.inherited_single
+#print axioms D0.Tower.inherited_fails
+#print axioms D0.Tower.subrequest
+#print axioms D0.Tower.either_edge
+#print axioms D0.Tower.both_bounds
+#print axioms D0.Tower.either_limit
