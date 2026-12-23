@@ -1,0 +1,164 @@
+# Research ledger
+
+Use this page to locate results and discarded routes. The [claim registry](claims.csv)
+defines release scope. The [assembly](gr_assembly/VIEW.md) records which results
+have been applied to the GR argument. The [work manifest](../00_WORK/manifest.json)
+tracks assignments.
+
+## Current gravity closure map
+
+**GR is open.** [The proposed application on two retained answers](research/D0_GR_CLOSURE_CONTRACT_RU.md#77а-сколько-старых-ответов-приходится-исправить)
+covers the three quoted premises for a local class with two scalar fields.
+[Revision a1242e63](https://github.com/gvakhrushev/d0_15/commit/a1242e6338b8087dc5ffcf5eb1dbdb6517fb5dcd) awaits independent review of physical access, the price on the same record and both limits.
+An empty premise list in `python3 -B tools/gr_assembly.py firewall` records the proposal only.
+
+**What changes the argument?** At fixed width the usual derivative along paths of exact permutations vanishes even when both signed comparisons in row 66 are [3/16](../90_ARCHIVE/d0_paid_existence_2026_12_21/NECESSITY_RU.md#L25-L89).
+An argument from ordinary stationarity must exhibit a physically variable quantity on that record, its actual scale and a test that sees the nonzero row.
+
+| Question | Evidence to reuse | Boundary |
+|---|---|---|
+| Which records must remain comparable? | [Verification](research/D0_VERIFICATION_CORE_COMPOSITION_2026_10_20.md), [operational transfer](research/D0_THEORY_TRANSFER_2026_10_20.md) and [a joint reading](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L2725-L2754) | A physical interpretation must provide the states, admissible actions and tests. |
+| Does equal memory fix the source? | [Immediate use](../90_ARCHIVE/d0_strategy_2026_12_21/registration/immediate/RESULT_RU.md) and [two exact sources](../90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/PROOF_RU.md#answer) | On the same wave, changing the delivery rule can leave four of 148 signed comparisons nonzero. [One mixed reading](../90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/PROOF_RU.md#one-field) can force equal rates. At a [sharp endpoint](../90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/PROOF_RU.md#endpoints) a zero angular derivative can still hide extra transfers. |
+| Do equal spectra fix the source? | [One wave and six orders](../90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md), [same price](../90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/PROOF_RU.md#same-spectrum) and [the retained sign](../90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/PROOF_RU.md#fixed-gains) | On the same wave, the same final action and spectra allow different weights. Read the sign on the paid cuts. Check whether [one joint answer](../90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/PROOF_RU.md#fixed-contact) is compulsory. |
+| What can a payment reveal? | [State change](../90_ARCHIVE/d0_paid_existence_2026_12_21/README.md), [order](../90_ARCHIVE/d0_paid_existence_2026_12_21/TRACE_RU.md), [continuations](../90_ARCHIVE/d0_paid_existence_2026_12_21/FUTURES_RU.md), [delayed rechecks](../90_ARCHIVE/d0_paid_existence_2026_12_21/RECHECK_RU.md) and [neutral work](../90_ARCHIVE/d0_paid_existence_2026_12_21/NEUTRAL_RU.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/f7fad2cabe9cff19e6a5ad987562629bab90fed8/90_ARCHIVE/d0_paid_existence_2026_12_21)) | Detection, calibration and losing a continuation have distinct hypotheses. Opening the clock can remove sensitivity to work. |
+| What would make a field change compulsory? | [Repeated requests](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#stop) and [random trials](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#count) | One additional unit of confirmation bounds the signed gain if every feasible request must be met. A future test need not change the actual order. |
+| Does the price select a continuation? | [Prospective execution](../03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157), [the field saddle](research/D0_GR_FIELD_SADDLE_RU.md), [repetition](../90_ARCHIVE/d0_paid_existence_2026_12_21/REPRODUCTION_RU.md) and [paired confirmations](../90_ARCHIVE/d0_paid_existence_2026_12_21/WORK_ORDER_RU.md) | Paired confirmations can order the bills for a specified task. [Equal weighted reports](../90_ARCHIVE/d0_paid_existence_2026_12_21/REPRESENTATION_RU.md) need not predict the same number of future confirmations. [Full verification](../90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#lapse) still admits a nonzero spatial residual. |
+| Which equations should the response reproduce? | [Nonlinear solution with matter](research/D0_GR_PRIMARY_POSITIVE_CASE.md) and [joint response](research/D0_GR_AFFINE_VACUUM_RU.md) | Keep internal variables until their equations are solved. |
+| What must actually be paid? | [History](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L143-L176) and [full action](research/D0_GR_CLOSURE_CONTRACT_RU.md#L318-L399) | The same preparation, retained state, clock and controls must realize both descriptions. |
+| How small must the error be? | [Full estimate and both directions](research/D0_GR_CLOSURE_CONTRACT_RU.md#L501-L514) | Control the residual after gain normalization and the physical lift. |
+| Has a proposed step been tested? | [Indexed results](research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md), [pilot](research/sources/d0_two_agent_pilot_2026-11-13/README.md), [20–22 December tests](../90_ARCHIVE/d0_strategy_2026_12_21/README.md) and [registration and return](../90_ARCHIVE/d0_strategy_2026_12_21/registration/README.md) ([source revision](https://github.com/gvakhrushev/d0_15/tree/0721872bbf2e4803abb568e0987388eb13137347/90_ARCHIVE/d0_strategy_2026_12_21)) | Check the original assumptions, subsequent corrections and acceptance separately. |
+
+[Карта доказательства](research/D0_RESEARCH_MAP_RU.md) · [Searchable claims](CLOSURE_CONTRACT.md) · [Earlier research index](research/RESEARCH_INDEX.md)
+
+## Historical investigations
+
+The 89 entries below point to the [unaltered ledger](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt)
+from [be88bf4e](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/RESEARCH_LEDGER.md).
+Each original row records the disposition, result and caveat at the time.
+Read old terms such as *terminal* and *pending* in that context. Search the
+identifiers here or in the full text. Use the current assembly for new work.
+
+<details>
+<summary>What was assumed in the early linear gravity models?</summary>
+
+- [A-X](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L11) · dynamics adequacy of A1
+- [A-EXT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L12) · continuum / spectral / TT bridge
+- [A-CPL](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L13) · weighted source/action coupling
+- [A-GRAV](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L14) · terminal gravity audit
+- [A-SEL](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L15) · exhaustive dynamics selector
+- [A-MTT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L16) · mode-labelled spin-2 readout
+- [A-RAD](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L17) · source-stratified radiative carrier
+- [A-STRESS](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L19) · quadratic matter→tensor source
+- [A-SOURCE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L21) · action/naturality selector
+- [A-NORM](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L23) · finite gravity relative normalization
+- [A-WEIGHT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L25) · A1 conformal-weight selector
+- [A-WEIGHT-DYN](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L27) · general-weight A1 reduced Hessian
+- [A-CAP](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L29) · Riesz leakage / shared-interface capacity selector
+- [A-PARENT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L31) · common finite parent action / generating-law selector
+
+</details>
+
+<details>
+<summary>Which continuum response and invariance hypotheses survive?</summary>
+
+- [E-ALLY](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L33) · Einstein characterization / alliance bridge
+- [E-LOR](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L35) · typed Lorentz-continuum reification
+- [E-LOV](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L37) · Lovelock natural-response antecedent
+- [E-SEED](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L39) · 4D local finite gravity response seed
+- [E-TORUS](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L41) · direct typed torus/Lorentz continuum route
+- [E-LIN](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L43) · finite linearized metric-response uniqueness
+- [E-T4NAT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L45) · torus local-universality / Lovelock reduction
+- [E-FRAME](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L47) · T4 frame/grid erasure and local naturality
+- [E-RAYSEL](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L49) · anisotropic finite-ray naturality selector
+- [E-RECON](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L51) · typed T4 response reconstruction
+- [E-NJET](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L53) · normal-coordinate finite-to-Einstein jet bridge
+- [E-PROV](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L55) · normal-sampling provenance and gauge status
+
+</details>
+
+<details>
+<summary>Which fields, matter states, Ward identities and clocks were constructed?</summary>
+
+- [E-MAT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L57) · same-carrier matter stress / Einstein coupling
+- [E-METPROV](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L59) · finite metric provenance carrier
+- [E-MATLOC](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L61) · local matter realization carrier
+- [E-METACT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L63) · metric action / gauge provenance
+- [E-CARMAT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L65) · CAR local matter state/action provenance
+- [E-LORSEL](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L67) · finite Lorentz response selector
+- [E-CARHODGE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L69) · full-metric CAR/Hodge matter action
+- [E-CDIFF](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L71) · centered cubical differential / Ward compatibility
+- [E-STATESEL](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L73) · matter state selection principle
+- [E-HWARD](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L75) · Hodge action Ward covariance
+- [E-PREP](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L77) · lowest-shell matter preparation bridge
+- [E-CARTAN2](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L79) · corrected Cartan / Ward architecture
+- [E-LSHELL-T4](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L81) · lowest-shell continuum stress passport
+- [E-STAGHODGE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L83) · staggered/primal-dual Hodge carrier
+- [E-LHAMP](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L85) · Lorentz Hamiltonian matter bridge
+- [E-PDH-PARENT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L87) · primal/dual Hodge parent Ward
+- [E-TIMEAXIS](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L89) · causal archive time-axis bridge
+- [E-CONN](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L91) · Cartan/chain connection realization
+- [E-SPHAM](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L93) · spatial CAR Hamiltonian and Lorentz stress
+- [E-CARDISP](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L95) · landed CAR dispersion truth repair
+- [E-SMCOMM](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L97) · SM gauge representation/commutant owner
+- [E-HODGE-CONN](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L136) · Hodge constitutive/connection closure
+
+</details>
+
+<details>
+<summary>Which comparisons, cuts and observations are fixed?</summary>
+
+- [E-RIESZ-CUT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L99) · scene opposite-cut weld
+- [E-M1-UNIV](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L101) · M1 carrier universality
+- [E-TYPED-ROLE-CUT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L103) · typed Role opposite cut
+- [E-M1-READOUT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L105) · M1 to Riesz representation
+- [E-ROLE-FOCK](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L107) · Role action on Fock space
+- [E-FN](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L109) · finite feedback operator
+- [E-OPCUT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L170) · operational system/apparatus cut and record
+
+</details>
+
+<details>
+<summary>How are paths, frames, curvature and the quotient related?</summary>
+
+- [E-A4D-SO2](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L111) · second-order Cartan/cell-energy integrability
+- [E-A4D-FRAME](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L113) · soldered creator/observer frame lift
+- [E-A4D-COMMON-CENTER](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L115) · common-center matter groupoid action
+- [E-A4D-ENDPOINT-OVERLAP](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L116) · endpoint/common-center comparison law
+- [E-A4D-PATH-WORD-ACTION](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L118) · path-resolved matter word synthesis
+- [E-A4D-CROSSED-CONSTITUTIVE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L120) · crossed path/background constitutive representation
+- [E-A4D-RELATIONAL-REFINEMENT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L122) · three-tower / two-seam roadmap
+- [E-A4D-CURVATURE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L125) · mixed-letter/affine plaquette curvature
+- [E-A4D-ACTION-GATE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L126) · curvature/action gravity gate
+- [E-A4D-AFFINE-CONJUGACY-INSERTION](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L128) · affine residual class and Role-bivector insertion gate
+- [E-A4D-STAR-VARIATION](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L129) · canonical star-density variation / physical quotient pressure
+- [E-A4D-FULL-AFFINE-SOLDER-QUOTIENT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L130) · full affine solder action / translation quotient
+- [E-A4D-LORENTZ-NONLINEAR-QUOTIENT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L131) · canonical star-density finite local-Lorentz quotient
+- [E-A4D-STAR-TRANSLATION-ONSHELL](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L132) · first Cartan-Hodge translation / constraint symmetry
+- [E-AFFINE-CARTAN](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L138) · affine path geometry and scalar closure
+- [E-A4D-AFFINE-RELATIVE-SOLDER-COMPLETION](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L152) · affine-shift/observer completion of the canonical star action
+- [E-A4D-AFFINE-TRANSLATION-CURVATURE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L153) · single-loop no-go / joint two-holonomy translational residual
+- [E-A4D-AFFINE-GAUGE-IMAGE-RESOLUTION](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L154) · rank-changing affine node-gauge quotient / image-incidence memory
+- [E-A4D-RESOLVED-AFFINE-QUOTIENT-VARIATION](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L155) · Grassmannian variation of the affine gauge-image resolution
+- [E-A4D-GRASSMANN-GRAPH-CLOSURE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L156) · canonical resolution of the rank-changing affine gauge-image graph
+
+</details>
+
+<details>
+<summary>Which perturbations, resonances and sources were tested?</summary>
+
+- [E-A4D-NONLINEAR-EINSTEIN-J2-BRIDGE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L158) · nonlinear star metric J² upper-wall provenance
+- [E-A4D-NONLINEAR-EINSTEIN-J2-BRIDGE-CONTINUATION](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L160) · corrected polarized H-J2-SMOOTH gate
+- [E-A4D-J2-SMOOTH-RESONANCE-CLOSURE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L161) · fixed-realization naked-star local J² theorem
+- [E-A4D-JOINT-REAL-CARRIER-GAUGE-TAXONOMY](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L163) · L4 real carrier / quotient-order correction
+- [E-LIN-SP-OWNER](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L165) · executable complementary Lorentz response owner
+- [E-A4D-Q0-HARMONIC-LIFT](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L167) · nonlinear metric-ray harmonic forcing
+- [E-FUGU-V5](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L168) · frozen-vector orbital residual scout
+- [E-A4D-Q0-STATIONARY-SHEET-STRESS](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L172) · real q0 stationary-sheet two-mode jet
+- [E-A4D-CHARACTER-DIVISOR](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L173) · rank stratification by phase counts
+- [E-A4D-ORTH3-SLOW-RESPONSE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L174) · Orth3 on the #275 slow solder
+- [E-A4D-DIAGONAL-SMITH](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L175) · local pole structure on the diagonal character curve
+- [E-A4D-BALANCED-MEMORY-PATH](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L176) · full-Lorentz q3300 preparation continuation
+- [E-A4D-CURVED-TENSOR-A4](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L177) · full curved tensor16 heat coefficient
+- [E-A4D-CAUSAL-METRIC-SOURCE](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L178) · full native causal metric/source bridge
+
+</details>

@@ -1,0 +1,905 @@
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/- The calibrated medium and the recorded comparison belong to the same
+clock. The complete field transport and error bounds are analytical. -/
+
+namespace D0GRExecution
+
+open Matrix
+open scoped MatrixOrder
+
+section
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+theorem no_loss (A B : Matrix ι ι ℝ) (ha : 0 ≤ A) (hb : B.PosDef)
+    (h : trace (A * B) = 0) : A = 0 := by
+  obtain ⟨C, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp ha
+  change trace (Cᴴ * C * B) = 0 at h
+  rw [Matrix.mul_assoc, trace_mul_comm] at h
+  have zero := (hb.posSemidef.mul_mul_conjTranspose_same C).trace_eq_zero_iff.mp h
+  have first : C * B = 0 := by
+    by_contra hn
+    have zz : C * B * Cᴴ = 0 := zero
+    obtain ⟨D, hd⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hb.posSemidef.nonneg
+    change B = Dᴴ * D at hd
+    have zz' : (D * Cᴴ)ᴴ * (D * Cᴴ) = 0 := by
+      rw [conjTranspose_mul, conjTranspose_conjTranspose, ← Matrix.mul_assoc,
+        Matrix.mul_assoc C, ← hd, zz]
+    have z := trace_conjTranspose_mul_self_eq_zero_iff.mp (by rw [zz', trace_zero] :
+      trace ((D * Cᴴ)ᴴ * (D * Cᴴ)) = 0)
+    have w := congrArg Matrix.conjTranspose z
+    rw [conjTranspose_mul, conjTranspose_conjTranspose, conjTranspose_zero] at w
+    apply hn
+    rw [hd, ← Matrix.mul_assoc, w, Matrix.zero_mul]
+  have c : C = 0 := hb.isUnit.mul_left_inj.mp (by rw [first, Matrix.zero_mul])
+  rw [c, star_zero, Matrix.zero_mul]
+
+end
+
+theorem cannot_freeze {X : Type*} (T : X → X) (inj : Function.Injective T)
+    (x : X) (begun : T x ≠ x) (k : ℕ) : T^[k+1] x ≠ T^[k] x := by
+  rw [Function.iterate_succ_apply]
+  exact (inj.iterate k).ne begun
+
+theorem growth (b : ℝ) (n m : ℕ) (w : Fin m → ℝ)
+    (mass : ∑ j, w j = 1) (bound : ∀ j, w j ≤ b ^ n) :
+    1 ≤ (m : ℝ) * b ^ n := by
+  have h := Finset.sum_le_sum (s := Finset.univ) (fun j _ => bound j)
+  simpa [mass] using h
+
+section
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The old named sector has a definite response even when the other
+predicate has unknown rank. No commutation of the predicates is required. -/
+theorem old_name (P E : Matrix ι ι ℝ) (c : ℝ)
+    (pp : P*P = P) (ee : E*E = E) (hit : P*E*P = c • P) :
+    (P+E-1)*(P+E-1)*P = c • P := by
+  have a : (P+E-1)*P = E*P := by
+    rw [Matrix.sub_mul, Matrix.add_mul, Matrix.one_mul, pp, add_sub_cancel_left]
+  rw [Matrix.mul_assoc, a, ← Matrix.mul_assoc, Matrix.sub_mul, Matrix.add_mul,
+    Matrix.one_mul, ee, add_sub_cancel_right, hit]
+
+/-- No independent re-preparations. The trace weight on any prescribed
+history is obtained by iterating its two linear branch maps. -/
+theorem one_run {X : Type*} (mass : X → ℝ) (inSector : X → Prop)
+    (step : Bool → X → X) (p : Bool → ℝ)
+    (stable : ∀ b x, inSector x → inSector (step b x))
+    (ratio : ∀ b x, inSector x → mass (step b x) = mass x * p b)
+    (word : List Bool) (x : X) (hx : inSector x) :
+    mass (word.foldl (fun y b => step b y) x) = mass x * (word.map p).prod := by
+  induction word generalizing x with
+  | nil => simp
+  | cons b word ih =>
+    rw [List.foldl_cons, ih (step b x) (stable b x hx), ratio b x hx,
+        List.map_cons, List.prod_cons, mul_assoc]
+
+end
+
+/-- If every new finite level refines the old tests and splits every
+fibre, an old readout factoring through the projection cannot be final. -/
+theorem no_final_level {W V Y : Type*} (forget : V → W) (read : W → Y)
+    (two : ∀ w, ∃ a b, forget a = w ∧ forget b = w ∧ a ≠ b) (w : W) :
+    ∃ a b, forget a = w ∧ forget b = w ∧ a ≠ b ∧ (read ∘ forget) a = (read ∘ forget) b := by
+  obtain ⟨a, b, ha, hb, hn⟩ := two w
+  exact ⟨a, b, ha, hb, hn, by simp [ha, hb]⟩
+
+/-- No killing weight can coexist with a normalized fork above a live
+prefix on the same process. -/
+theorem no_terminal_mass (p w stop : ℝ) (split : p + p^2 = 1) (hp : 0 < p) (hw : 0 < w)
+    (all : stop + w*p + w*p^2 = w) : stop = 0 ∧ 0 < w*p ∧ 0 < w*p^2 := by
+  refine ⟨?_, by positivity, by positivity⟩
+  rw [add_assoc, ← mul_add, split, mul_one] at all
+  linarith
+
+open scoped goldenRatio
+
+/-- The comparison lives over the two embeddings of the golden field. -/
+def paired (x y : ℝ) : Prop :=
+  ∃ a b : ℚ, x = a + (b : ℝ)*ψ ∧ y = a + (b : ℝ)*φ
+
+theorem pair_rat (a : ℚ) : paired a a := by
+  exact ⟨a, 0, by simp, by simp⟩
+
+theorem pair_add {x y a b : ℝ} (p : paired x y) (q : paired a b) :
+    paired (x+a) (y+b) := by
+  obtain ⟨c, d, rfl, rfl⟩ := p
+  obtain ⟨r, s, rfl, rfl⟩ := q
+  refine ⟨c+r, d+s, ?_, ?_⟩ <;> push_cast <;> ring
+
+theorem pair_mul {x y a b : ℝ} (p : paired x y) (q : paired a b) :
+    paired (x*a) (y*b) := by
+  obtain ⟨c, d, rfl, rfl⟩ := p
+  obtain ⟨r, s, rfl, rfl⟩ := q
+  have mul (u : ℝ) (hu : u^2 = u+1) :
+      (c + (d : ℝ)*u)*(r + (s : ℝ)*u) =
+      ((c*r+d*s : ℚ) : ℝ)+((c*s+d*r+d*s : ℚ) : ℝ)*u := by
+    push_cast
+    calc
+      _ = c*r + (c*(s : ℝ)+d*(r : ℝ))*u + d*(s : ℝ)*u^2 := by ring
+      _ = _ := by rw [hu]; ring
+  exact ⟨_, _, mul ψ Real.goldenConj_sq, mul φ Real.goldenRatio_sq⟩
+
+theorem pair_one {y : ℝ} (p : paired 1 y) : y = 1 := by
+  obtain ⟨a, b, hx, rfl⟩ := p
+  by_cases h : b = 0
+  · simp [h] at hx ⊢
+    exact hx.symm
+  have b0 : (b : ℝ) ≠ 0 := by exact_mod_cast h
+  exfalso
+  apply Real.goldenConj_irrational
+  refine ⟨(1-a)/b, ?_⟩
+  push_cast
+  apply (div_eq_iff b0).mpr
+  linarith
+
+noncomputable def turns (x : ℝ) : ℕ → ℝ
+  | 0 => 1
+  | 1 => x
+  | n+2 => 2*turns x (n+1)*x-turns x n
+
+theorem turns_paired {x y : ℝ} (h : paired x y) (n : ℕ) :
+    paired (turns x n) (turns y n) := by
+  have aux (m : ℕ) : paired (turns x m) (turns y m) ∧
+      paired (turns x (m+1)) (turns y (m+1)) := by
+    induction m with
+    | zero =>
+      exact ⟨by simpa [turns] using pair_rat 1, by simpa [turns] using h⟩
+    | succ m ih =>
+      have two : paired 2 2 := by simpa using pair_rat 2
+      have neg : paired (-1) (-1) := by simpa using pair_rat (-1)
+      refine ⟨ih.2, ?_⟩
+      simpa [turns, sub_eq_add_neg] using
+        pair_add (pair_mul (pair_mul two ih.2) h) (pair_mul neg ih.1)
+  exact (aux n).1
+
+theorem turns_cos (x : ℝ) (n : ℕ) : turns (Real.cos x) n = Real.cos (n*x) := by
+  have aux (m : ℕ) : turns (Real.cos x) m = Real.cos (m*x) ∧
+      turns (Real.cos x) (m+1) = Real.cos (((m : ℝ)+1)*x) := by
+    induction m with
+    | zero => simp [turns]
+    | succ m ih =>
+      constructor
+      · simpa using ih.2
+      rw [turns, ih.2, ih.1]
+      push_cast
+      have e := Real.cos_add_cos (((m : ℝ)+1+1)*x) (m*x)
+      rw [show (((m : ℝ)+1+1)*x+m*x)/2 = (m+1)*x by ring,
+        show (((m : ℝ)+1+1)*x-m*x)/2 = x by ring] at e
+      linarith
+  exact (aux n).1
+
+theorem turns_large (y : ℝ) (hy : 1 < y) (n : ℕ) : 1 < turns y (n+1) := by
+  have aux (m : ℕ) : 1 ≤ turns y m ∧ turns y m < turns y (m+1) := by
+    induction m with
+    | zero => simp [turns, hy]
+    | succ m ih =>
+      refine ⟨ih.1.trans ih.2.le, ?_⟩
+      rw [turns]
+      nlinarith [ih.1, ih.2, mul_pos (show 0 < turns y (m+1) by linarith [ih.1, ih.2])
+        (sub_pos.mpr hy)]
+  exact (aux n).1.trans_lt (aux n).2
+
+/-- For the actual clock angle no harmonic can vanish. The double
+angle is used twice to avoid choosing an orientation of the second root. -/
+theorem nonzero_clock_harmonic (θ : ℝ)
+    (clock : Real.sin θ = φ⁻¹) (d : ℕ) : Real.cos (d*θ) ≠ 0 := by
+  cases d with
+  | zero => simp
+  | succ n =>
+    have y : 1 < 2*(1-2*φ^2)^2-1 := by
+      have g := Real.one_lt_goldenRatio
+      nlinarith [sq_nonneg (φ^2 - 1), Real.goldenRatio_sq]
+    have sq : paired (ψ^2) (φ^2) := by
+      have s : paired ψ φ := ⟨0, 1, by simp, by simp⟩
+      simpa only [pow_two] using pair_mul s s
+    have cos2 : paired (Real.cos (2*θ)) (1-2*φ^2) := by
+      rw [Real.cos_two_mul_eq_one_sub, clock, Real.inv_goldenRatio, neg_sq]
+      simpa [sub_eq_add_neg] using pair_add (pair_rat 1) (pair_mul (pair_rat (-2)) sq)
+    have cos4 : paired (Real.cos (2*(2*θ))) (2*(1-2*φ^2)^2-1) := by
+      rw [Real.cos_two_mul]
+      simpa [sub_eq_add_neg, pow_two] using
+        pair_add (pair_mul (pair_rat 2) (pair_mul cos2 cos2)) (pair_rat (-1))
+    intro bad
+    have h := turns_paired cos4 (n+1)
+    rw [turns_cos, show ((↑(n+1) : ℝ)*(2*(2*θ))) = 2*(2*((↑(n+1) : ℝ)*θ)) by ring,
+        Real.cos_two_mul, Real.cos_two_mul, bad] at h
+    rw [show 2*(2*(0:ℝ)^2-1)^2-1 = 1 by norm_num] at h
+    exact (turns_large _ y n).ne (pair_one h).symm
+
+section
+variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
+
+/-- The true clock has blocks aW, -pX, pY, aZ. Unitarity gives the
+two cross equations. The free projection equation is used separately.
+The archive may start with a different dimension. A matrix invisible
+under every future return cannot have a nonzero invariant image. -/
+theorem common_transfer (W : Matrix ι ι ℝ) (X : Matrix ι κ ℝ)
+    (Y : Matrix κ ι ℝ) (Z : Matrix κ κ ℝ)
+    (ww : W * Wᴴ = 1) (wi : Wᴴ * W = 1) (yy : Yᴴ * Y = 1)
+    (cross₁ : Yᴴ * Z = Wᴴ * X) (cross₂ : Z * Xᴴ = Y * Wᴴ)
+    (rotation : Wᴴ * X = W * Yᴴ)
+    (visible : ∀ N : Matrix κ κ ℝ, X * N = 0 → Z * N = N * Z → N = 0) :
+    ∃ E : Matrix κ ι ℝ, Eᴴ * E = 1 ∧ E * Eᴴ = 1 ∧
+        Y = E * W ∧ X = W * Eᴴ ∧ Z = E * W * Eᴴ := by
+  let E := Y * Wᴴ
+  have iso : Eᴴ * E = 1 := by
+    unfold E
+    rw [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc,
+      ← Matrix.mul_assoc Yᴴ, yy, Matrix.one_mul, ww]
+  have y : Y = E * W := by
+    unfold E
+    rw [Matrix.mul_assoc, wi, Matrix.mul_one]
+  have x : X = W * Eᴴ := by
+    unfold E
+    rw [conjTranspose_mul, conjTranspose_conjTranspose, ← rotation,
+        ← Matrix.mul_assoc, ww, Matrix.one_mul]
+  have enter : Z * E = E * W := by
+    rw [x, conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc] at cross₂
+    have c := congrArg (fun A => A * W) cross₂
+    simp only [Matrix.mul_assoc, wi, Matrix.mul_one] at c
+    exact c.trans y
+  have leave : Eᴴ * Z = W * Eᴴ := by
+    calc
+      _ = W * (Yᴴ * Z) := by
+        unfold E
+        rw [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc]
+      _ = X := by rw [cross₁, ← Matrix.mul_assoc, ww, Matrix.one_mul]
+      _ = _ := x
+  have coiso : E * Eᴴ = 1 := by
+    apply sub_eq_zero.mp
+    apply visible
+    · rw [x, Matrix.mul_sub, Matrix.mul_one, ← Matrix.mul_assoc,
+        Matrix.mul_assoc W, iso, Matrix.mul_one, sub_self]
+    · rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, Matrix.one_mul,
+        ← Matrix.mul_assoc Z, enter, Matrix.mul_assoc E Eᴴ, leave, Matrix.mul_assoc]
+  refine ⟨E, iso, coiso, y, x, ?_⟩
+  rw [← enter, Matrix.mul_assoc, coiso, Matrix.mul_one]
+
+/-- A single faithful return with its reverse tests the entire scalar
+calibration, with no choice of eigenbasis or uniform preparation. -/
+theorem clock_moments (B ρ : Matrix ι ι ℝ) (p : ℝ)
+    (hρ : ρ.PosDef) (tb : Bᴴ = B) (tr : trace ρ = 1)
+    (one : trace (B * ρ) = p) (two : trace (B * B * ρ) = p^2) :
+    B = p • (1 : Matrix ι ι ℝ) := by
+  let T := B - p • (1 : Matrix ι ι ℝ)
+  have positive := Matrix.posSemidef_conjTranspose_mul_self T
+  have h : trace (Tᴴ * T * ρ) = 0 := by
+    unfold T
+    simp only [conjTranspose_sub, conjTranspose_smul, star_trivial, conjTranspose_one, tb,
+      Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_one,
+      Matrix.one_mul, trace_sub, trace_smul, smul_eq_mul, one, two, tr]
+    ring
+  have zero := no_loss _ _ positive.nonneg hρ h
+  exact sub_eq_zero.mp (Matrix.conjTranspose_mul_self_eq_zero.mp zero)
+
+/-- The first heat harmonic is sensitive to the actual order comparison,
+even though the return determinant of the calibrated clock is constant. -/
+theorem order_trace (P E : Matrix ι ι ℝ) (c : ℝ) (tp : trace P = 1)
+    (te : trace E = 1) (overlap : trace (P*E) = c) :
+    trace ((1 - (2:ℝ) • P) * (1 - (2:ℝ) • E)) =
+      (Fintype.card ι : ℝ) - 4*(1-c) := by
+  simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul,
+    Matrix.one_mul, Matrix.mul_one, trace_sub, trace_smul, trace_one, tp, te, overlap,
+    smul_eq_mul]
+  ring
+
+omit [DecidableEq κ] in
+/-- The active route and the route with one intervening rejection give
+the same normalized transported name. This forces the equation for free
+rotations over the entire space, without assuming equal port sizes. -/
+theorem witnessed_return (W : Matrix ι ι ℝ) (X : Matrix ι κ ℝ) (Y : Matrix κ ι ℝ)
+    (wi : Wᴴ * W = 1) (ww : W * Wᴴ = 1)
+    (xx : X * Xᴴ = 1) (yy : Yᴴ * Y = 1)
+    (return_eq : X * Y = W * W) : Wᴴ * X = W * Yᴴ := by
+  let L := Wᴴ * X
+  let R := W * Yᴴ
+  have ll : L * Lᴴ = 1 := by
+    unfold L
+    rw [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc,
+      ← Matrix.mul_assoc X, xx, Matrix.one_mul, wi]
+  have rr : R * Rᴴ = 1 := by
+    unfold R
+    rw [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc,
+      ← Matrix.mul_assoc Yᴴ, yy, Matrix.one_mul, ww]
+  have lr : L * Rᴴ = 1 := by
+    unfold L R
+    rw [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc,
+      ← Matrix.mul_assoc X, return_eq, Matrix.mul_assoc W W, ww, Matrix.mul_one, wi]
+  have rl := congrArg Matrix.conjTranspose lr
+  rw [conjTranspose_mul, conjTranspose_conjTranspose, conjTranspose_one] at rl
+  have h : (L-R) * (L-R)ᴴ = 0 := by
+    rw [conjTranspose_sub, Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, ll, rr, lr, rl,
+      sub_self]
+  exact sub_eq_zero.mp (Matrix.self_mul_conjTranspose_eq_zero.mp h)
+
+end
+
+
+section
+variable {ι σ : Type*} [Fintype σ]
+
+/-- Expected insertion on one conditioned lap. The two matrices for
+each stage already include the ordered prefix and suffix of the work. -/
+def inserts (r : σ → ℝ) (A B : σ → Matrix ι ι ℝ) : Matrix ι ι ℝ :=
+  ∑ i, (r i • A i + (1-r i) • B i)
+
+/-- Complementing every medium status leaves each transition probability
+unchanged. The two successive endpoint-conditioned laps use complementary
+weights. No relation between the two command variations is needed. -/
+theorem complementary_insertions (r : σ → ℝ) (A B : σ → Matrix ι ι ℝ) :
+    inserts r A B + inserts (fun i => 1-r i) A B = ∑ i, (A i + B i) := by
+  unfold inserts
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [add_add_add_comm, ← add_smul, ← add_smul,
+      add_sub_cancel, add_sub_cancel, one_smul, one_smul]
+
+variable [Fintype ι]
+
+/-- Each thermal harmonic of the full clock is determined by the
+two-lap response. H is the power W to j-2, including the inverse for the
+first harmonic. The statement allows noncommuting perturbations. -/
+theorem paired_clock_covector (W H : Matrix ι ι ℝ) (comm : W * H = H * W)
+    (r : σ → ℝ) (A B : σ → Matrix ι ι ℝ) :
+    trace (H * (W * inserts r A B + inserts (fun i => 1-r i) A B * W)) =
+      trace (H * W * (∑ i, (A i + B i))) := by
+  rw [← complementary_insertions r A B, Matrix.mul_add, Matrix.mul_add,
+      ← Matrix.mul_assoc H W, ← Matrix.mul_assoc H _ W,
+      trace_add, trace_add, trace_mul_comm _ W, ← Matrix.mul_assoc W H, comm]
+
+/-- A projection of the intermediate medium is unnecessary. Subtraction of
+the two direct contributions exposes the same paired covector using only
+the active output at one and two turns. The coefficient d is signed.
+The scalar factors on the two cross blocks are included in B and C. -/
+theorem active_output_covector (W H Y₁ Y₂ B C : Matrix ι ι ℝ)
+    (u d : ℝ) (r : σ → ℝ) (A D : σ → Matrix ι ι ℝ) (comm : W * H = H * W)
+    (step : Y₂ = u • (W * Y₁ + Y₁ * W) + (W * B + C * W))
+    (bc : B + C = d • (inserts r A D + inserts (fun i => 1-r i) A D)) :
+    trace (H * (Y₂ - u • (W * Y₁ + Y₁ * W))) =
+      d * trace (H * W * (∑ i, (A i + D i))) := by
+  rw [step, add_sub_cancel_left, Matrix.mul_add, trace_add,
+      ← Matrix.mul_assoc H W, ← Matrix.mul_assoc H C W, trace_mul_comm _ W,
+      ← Matrix.mul_assoc W H, comm, ← trace_add, ← Matrix.mul_add, bc,
+      complementary_insertions, Matrix.mul_smul, trace_smul, smul_eq_mul]
+
+/-- One real density response recovers the derivative on its reference.
+Here column vectors have one column indexed by Unit. -/
+theorem reference_response (v u : Matrix ι Unit ℝ)
+    (normal : vᴴ * v = 1) (tangent : uᴴ * v = 0) :
+    (u * vᴴ + v * uᴴ) * v = u := by
+  rw [Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_assoc v, normal,
+      tangent, Matrix.mul_one, Matrix.mul_zero, add_zero]
+
+end
+
+section
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- Half the sum of the identity and the two-sign comparison. The expression also applies to
+noncommuting projectors. One trace counts all the input columns. -/
+theorem order_harmonic (P E : Matrix ι ι ℝ) (pp : P * P = P) :
+    trace (E * P + (1-E) * (1-P)) =
+      (Fintype.card ι : ℝ) - trace P - trace E + 2 * trace (P * E * P) := by
+  have h : trace (P * E * P) = trace (E * P) := by
+    rw [Matrix.mul_assoc, trace_mul_comm, Matrix.mul_assoc, pp]
+  rw [h, Matrix.mul_sub, Matrix.mul_one, Matrix.sub_mul, Matrix.one_mul,
+    trace_add, trace_sub, trace_sub, trace_sub, trace_one]
+  ring
+
+/-- A sign invisible to arbitrary histories of sharp readout kills
+the whole first derivative. No assumption of equal ranks. -/
+theorem hidden_record_trace (P E : Matrix ι ι ℝ) (pp : P * P = P) :
+    trace ((P - (1-P)) * (E * P + (1-E) * (1-P))) =
+      trace E + trace P - (Fintype.card ι : ℝ) := by
+  have x : P * (P - (1-P)) = P := by
+    rw [Matrix.mul_sub, Matrix.mul_sub, pp, Matrix.mul_one, sub_self, sub_zero]
+  have y : (1-P) * (P - (1-P)) = -(1-P) := by
+    rw [Matrix.sub_mul, Matrix.one_mul, x, sub_right_comm, sub_self, zero_sub]
+  rw [trace_mul_comm, Matrix.add_mul, Matrix.mul_assoc, x,
+      Matrix.mul_assoc _ (1-P), y, Matrix.mul_neg, trace_add, trace_neg,
+      Matrix.mul_sub, Matrix.mul_one, Matrix.sub_mul, Matrix.one_mul,
+      trace_sub, trace_sub, trace_sub, trace_one]
+  ring
+
+/-- At every length, even with previous state correlations, the sharp
+history determines the product of effects when those effects commute with
+each branch. This applies to both circuits with the *same* F. -/
+theorem recorded_history {σ : Type*}
+    (M F : σ → Matrix ι ι ℝ)
+    (effect : ∀ i, (M i)ᴴ * M i = F i)
+    (central : ∀ i j, M i * F j = F j * M i)
+    (w : List σ) :
+    (w.map M).prodᴴ * (w.map M).prod = (w.map F).prod := by
+  induction w with
+  | nil => simp
+  | cons i t ih =>
+    have commute : (t.map M).prod * F i = F i * (t.map M).prod := by
+      clear ih
+      induction t with
+      | nil => simp
+      | cons j t ht =>
+        simp only [List.map_cons, List.prod_cons]
+        rw [Matrix.mul_assoc, ht, ← Matrix.mul_assoc, central j i,
+          Matrix.mul_assoc]
+    simp only [List.map_cons, List.prod_cons, conjTranspose_mul]
+    rw [Matrix.mul_assoc, ← Matrix.mul_assoc (M i)ᴴ, effect, ← commute,
+      ← Matrix.mul_assoc, ih]
+    have h := congrArg Matrix.conjTranspose commute
+    have self : (F i)ᴴ = F i := by
+      rw [← effect, conjTranspose_mul, conjTranspose_conjTranspose]
+    rw [conjTranspose_mul, conjTranspose_mul, self] at h
+    rw [← ih, Matrix.mul_assoc, commute, ← Matrix.mul_assoc, ← h, Matrix.mul_assoc]
+
+/-- Decomposing the two real port entries, an unambiguous certificate
+on each definite class leaves one real sign throughout that class. -/
+theorem unique_real_mark {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {x y : E} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
+    {a b : ℝ} (hb : b ≠ 0) (miss : a • x + b • y = 0) :
+    ∃ r : ℝ, (r = 1 ∨ r = -1) ∧ a + b*r = 0 ∧ y = r • x := by
+  let r := b⁻¹ * -a
+  have eq : y = r • x := by
+    have h : b • y = -(a • x) := eq_neg_of_add_eq_zero_left ((add_comm _ _).trans miss)
+    have same := congrArg (fun v : E => b⁻¹ • v) h
+    simpa only [inv_smul_smul₀ hb, r, mul_smul, neg_smul, smul_neg] using same
+  have valid : |r| = 1 := by
+    rw [eq, norm_smul, Real.norm_eq_abs, hx, mul_one] at hy
+    exact hy
+  refine ⟨r, ?_, ?_, eq⟩
+  · exact (abs_eq (by norm_num : (0:ℝ) ≤ 1)).mp valid
+  · rw [show r = b⁻¹ * -a by rfl, ← mul_assoc, mul_inv_cancel₀ hb, one_mul,
+        add_neg_cancel]
+
+/-- A sharp obstruction on the first unused component of a real recording
+cell. Y is the same addressed spin move in both words, and the total
+counts of X, W and Y agree. Word products are in reverse chronological order. -/
+theorem ordered_spin_words (X W Y : Matrix ι ι ℝ)
+    (xx : X * X = -1) (ww : W * W = -1) (yy : Y * Y = -1)
+    (good : W * Y = Y * W) (bad : X * Y = -(Y * X)) :
+    (Y*Y)*Y*(X*X)*(W*Y)*W = 1 ∧
+    (Y*Y)*Y*(W*W)*(X*Y)*X = -1 := by
+  constructor
+  · rw [xx, yy, good, Matrix.neg_mul, Matrix.one_mul, Matrix.mul_neg,
+      Matrix.mul_one, neg_neg, ← Matrix.mul_assoc, yy,
+      Matrix.neg_mul, Matrix.one_mul, Matrix.neg_mul, ww, neg_neg]
+  · rw [ww, yy, Matrix.neg_mul, Matrix.one_mul, Matrix.mul_neg,
+      Matrix.mul_one, neg_neg, bad, Matrix.mul_neg, ← Matrix.mul_assoc, yy]
+    simp only [Matrix.neg_mul, Matrix.one_mul, neg_neg, xx]
+
+omit [DecidableEq ι] in
+/-- Extending old inputs along the golden letter erases the orientation
+choice exactly, even if the input has a reference. -/
+theorem unused_column {κ : Type*} [Fintype κ]
+    (G V : Matrix ι ι ℝ) (J : Matrix ι κ ℝ)
+    (same : V * J = J) (back : Vᴴ * J = J) :
+    (G * V) * J = G * J ∧ Jᴴ * V = Jᴴ := by
+  have h := congrArg Matrix.conjTranspose back
+  rw [conjTranspose_mul, conjTranspose_conjTranspose] at h
+  exact ⟨by rw [Matrix.mul_assoc, same], h⟩
+
+/-- The field derivative of the common weight has no regular zero.
+For H C = M the tensor that would need to vanish is tr(M) I - 2 M. -/
+theorem frame_obstruction (M : Matrix (Fin 4) (Fin 4) ℝ)
+    (h : (trace M) • (1 : Matrix (Fin 4) (Fin 4) ℝ) = (2:ℝ) • M) : M = 0 := by
+  have t := congrArg trace h
+  rw [trace_smul, trace_smul, trace_one, smul_eq_mul, smul_eq_mul] at t
+  norm_num at t
+  have z : trace M = 0 := by linarith
+  rw [z, zero_smul] at h
+  exact (smul_eq_zero.mp h.symm).resolve_left (by norm_num)
+
+end
+
+
+section
+
+/-- The next readable result together with all the retained labels is
+the minimal refinement. Here 'same' is the equality of the retained
+profiles at this step, including the prescribed comparison. -/
+theorem minimal_birth {Ω Y B S : Type*} (q : Ω → Y) (answer : Ω → B)
+    (record : Ω → S) (reached : Function.Surjective record)
+    (same : ∀ x y, record x = record y ↔ q x = q y ∧ answer x = answer y) :
+    ∃ e : S ≃ Set.range (fun w => (q w, answer w)),
+      ∀ w, (e (record w)).val = (q w, answer w) := by
+  choose start spec using reached
+  let f : S → Set.range (fun w => (q w, answer w)) :=
+    fun s => ⟨(q (start s), answer (start s)), start s, rfl⟩
+  have h (w : Ω) : (f (record w)).val = (q w, answer w) :=
+    Prod.ext ((same _ _).mp (spec (record w))).1 ((same _ _).mp (spec (record w))).2
+  have inj : Function.Injective f := by
+    intro s t st
+    have eq : (q (start s), answer (start s)) = (q (start t), answer (start t)) :=
+      congrArg Subtype.val st
+    rw [← spec s, ← spec t]
+    exact (same _ _).mpr (Prod.mk.inj eq)
+  have surj : Function.Surjective f := by
+    rintro ⟨_, w, rfl⟩
+    exact ⟨record w, Subtype.ext (h w)⟩
+  exact ⟨Equiv.ofBijective f ⟨inj, surj⟩, h⟩
+
+variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+
+omit [DecidableEq κ] in
+/-- A full orthogonal clock has a coisometric first row. Retracting
+the original embedding forces this row on all columns, including
+those which only occur after the first record. -/
+theorem birth_row (C : Matrix ι κ ℝ) (J : Matrix κ ι ℝ)
+    (back : C * J = 1) (embed : Jᴴ * J = 1) (onto : C * Cᴴ = 1) :
+    C = Jᴴ := by
+  have h := congrArg Matrix.conjTranspose back
+  rw [conjTranspose_mul, conjTranspose_one] at h
+  have z : (Cᴴ-J)ᴴ * (Cᴴ-J) = 0 := by
+    rw [conjTranspose_sub, conjTranspose_conjTranspose, Matrix.sub_mul,
+      Matrix.mul_sub, Matrix.mul_sub, back, embed, onto, h, sub_self]
+  have t := trace_conjTranspose_mul_self_eq_zero_iff.mp
+    (by rw [z, trace_zero] : trace ((Cᴴ-J)ᴴ * (Cᴴ-J)) = 0)
+  have eq := congrArg Matrix.conjTranspose (sub_eq_zero.mp t)
+  rwa [conjTranspose_conjTranspose] at eq
+
+omit [DecidableEq κ] in
+/-- The trace with a variation at one occupied port is a return from
+that port. No cyclicity or minimality assumption is needed. -/
+theorem return_moment (V : Matrix ι ι ℝ) (J : Matrix ι κ ℝ)
+    (A : Matrix κ κ ℝ) (n : ℕ) :
+    trace (V^n * (V * (J * A * Jᴴ))) = trace ((Jᴴ * V^(n+1) * J) * A) := by
+  rw [← Matrix.mul_assoc, ← pow_succ, ← Matrix.mul_assoc, trace_mul_comm,
+    Matrix.mul_assoc, Matrix.mul_assoc]
+
+omit [DecidableEq κ] in
+/-- Equality of the derivatives of the transmitted real densities
+at consecutive instants leaves no free insertion on a spanning family.
+This is applied once for each incoming status. The dual rows express
+the reachability test, with no assumption of orthonormal visits. -/
+theorem reached_source (V A : Matrix ι ι ℝ)
+    (x : κ → Matrix ι Unit ℝ) (d : κ → Matrix Unit ι ℝ)
+    (full : ∑ i, x i * d i = 1)
+    (normal : ∀ i, (V * x i)ᴴ * (V * x i) = 1)
+    (tan : ∀ i, (A * x i)ᴴ * (V * x i) = 0)
+    (readout : ∀ i, A * x i * (V * x i)ᴴ + V * x i * (A * x i)ᴴ = 0) :
+    A = 0 := by
+  have killed (i : κ) : A * x i = 0 := by
+    have h := reference_response (V * x i) (A * x i) (normal i) (tan i)
+    rw [readout, Matrix.zero_mul] at h
+    exact h.symm
+  calc
+    _ = A * 1 := (Matrix.mul_one _).symm
+    _ = 0 := by
+      rw [← full, Matrix.mul_sum]
+      exact Finset.sum_eq_zero (fun i _ => by rw [← Matrix.mul_assoc, killed, Matrix.zero_mul])
+
+omit [DecidableEq ι] [DecidableEq κ] [Fintype κ] in
+/-- Two windows with a nonzero common overlap cannot carry
+different signs of one and the same isometric comparison. -/
+theorem overlap_sign (X Y : Matrix ι κ ℝ) (s t : ℝ)
+    (ns : s*s = 1) (hit : Xᴴ * Y ≠ 0)
+    (conserve : (s • X)ᴴ * (t • Y) = Xᴴ * Y) : s = t := by
+  rw [conjTranspose_smul, star_trivial, Matrix.smul_mul, Matrix.mul_smul,
+    smul_smul] at conserve
+  have zz : (s*t-1) • (Xᴴ * Y) = 0 := by rw [sub_smul, one_smul, conserve, sub_self]
+  have st := sub_eq_zero.mp ((smul_eq_zero.mp zz).resolve_right hit)
+  calc
+    s = s * (s*t) := by rw [st, mul_one]
+    _ = t := by rw [← mul_assoc, ns, one_mul]
+
+/-- Consecutive return lengths remove the finite sign ambiguity. -/
+theorem consecutive_returns {α : Type*} (r : ℕ → α) (n m : ℕ)
+    (one : ∀ i < n, r (i+1) = r (i+1+m))
+    (two : ∀ i < n, r i = r (i+(m+1))) :
+    ∀ i ≤ n, r i = r 0 := by
+  intro i hi
+  induction i with
+  | zero => rfl
+  | succ i ih =>
+    have valid : i < n := hi
+    rw [one i valid, show i+1+m = i+(m+1) by omega, ← two i valid]
+    exact ih valid.le
+
+end
+
+section
+
+variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+
+/-- Pull the actual second reflection out of the clock. For an individual
+parameter s, X = (I-sV)^{-1} sVJ is characterized by the linear equation
+below. No commutation or completeness assumption on the other states. -/
+theorem occupied_contact (V : Matrix ι ι ℝ) (J X : Matrix ι κ ℝ) (s : ℝ)
+    (power : (1 - s • V) * X = s • (V * J)) :
+    det (1 - s • (V * (1 - (2:ℝ) • (J * Jᴴ)))) =
+      det (1 - s • V) * det (1 + (2:ℝ) • (Jᴴ * X)) := by
+  have split : 1 - s • (V * (1 - (2:ℝ) • (J * Jᴴ))) =
+      (1 - s • V) * (1 + ((2:ℝ) • X) * Jᴴ) := by
+    rw [Matrix.mul_sub, Matrix.mul_one, Matrix.mul_smul, smul_sub,
+      Matrix.mul_add, Matrix.mul_one, ← Matrix.mul_assoc (1 - s • V),
+      Matrix.mul_smul, power, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_assoc V,
+      smul_comm (2:ℝ) s, sub_sub_eq_add_sub, add_sub_right_comm]
+  rw [split, det_mul, det_one_add_mul_comm, Matrix.mul_smul]
+
+omit [DecidableEq κ] in
+/-- An old label is recovered with certainty. Allow an arbitrary
+orthogonal change of coordinates on the old *output*. -/
+theorem old_membership (F : Matrix ι κ ℝ) (J : Matrix κ ι ℝ) (R : Matrix ι ι ℝ)
+    (same : F * J = R) (embed : Jᴴ * J = 1) (onto : F * Fᴴ = 1)
+    (faithful : Rᴴ * R = 1) :
+    Fᴴ * F = J * Jᴴ := by
+  have row : Rᴴ * F = Jᴴ := birth_row _ _ (by rw [Matrix.mul_assoc, same, faithful])
+    embed (by rw [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc,
+      ← Matrix.mul_assoc F, onto, Matrix.one_mul, faithful])
+  have rr : R * Rᴴ = 1 := mul_eq_one_comm.mp faithful
+  calc
+    _ = (Rᴴ * F)ᴴ * (Rᴴ * F) := by
+      rw [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc,
+        ← Matrix.mul_assoc R, rr, Matrix.one_mul]
+    _ = J * Jᴴ := by rw [row, conjTranspose_conjTranspose]
+
+/-- A normalized old transfer through an isometric carrier cannot
+store another answer in a hidden line if its compression is already
+the old orthogonal action. -/
+theorem old_relay (J : Matrix κ ι ℝ) (B : Matrix κ κ ℝ) (A : Matrix ι ι ℝ)
+    (input : Jᴴ * J = 1) (physical : Bᴴ * B = 1) (old : Aᴴ * A = 1)
+    (test : Jᴴ * B * J = A) : B * J = J * A := by
+  have h : Aᴴ * Jᴴ = (B * J)ᴴ := by
+    apply birth_row
+    · rw [Matrix.mul_assoc, ← Matrix.mul_assoc Jᴴ, test, old]
+    · rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Bᴴ, physical,
+          Matrix.one_mul, input]
+    · rw [conjTranspose_mul, conjTranspose_conjTranspose, conjTranspose_conjTranspose,
+          Matrix.mul_assoc, ← Matrix.mul_assoc Jᴴ, input, Matrix.one_mul, old]
+  rw [← conjTranspose_mul] at h
+  exact Matrix.conjTranspose_injective h.symm
+
+omit [DecidableEq κ] in
+/-- On the backward part the product is read in reverse. One ordered
+prefix then annihilates the entire central-odd sector. No dimension
+bound on the internal memory appears in the hypotheses. -/
+theorem old_prefix (R : Matrix κ ι ℝ) (X Y Z : Matrix ι ι ℝ)
+    (x y : Matrix κ κ ℝ)
+    (first : x * R = R * X) (second : y * R = R * Y)
+    (pair : y * x * R = R * (X * Y))
+    (order : Y * X = Z * (X * Y))
+    (unit : X * Y * (X * Y)ᴴ = 1) : R * Z = R := by
+  have matchXY : R * Z * (X * Y) = R * (X * Y) := by
+    rw [Matrix.mul_assoc, ← order, ← Matrix.mul_assoc R Y, ← second,
+      Matrix.mul_assoc, ← first, ← Matrix.mul_assoc, pair]
+  have h := congrArg (fun T => T * (X * Y)ᴴ) matchXY
+  simpa only [Matrix.mul_assoc (R * Z), Matrix.mul_assoc R (X * Y), unit, Matrix.mul_one] using h
+
+/-- For a positive transfer with the root filtered out, P is the
+missing row sum. Every finite sum of tails is bounded by the identity.
+This also applies if other outcomes are measured and pooled. -/
+theorem return_tails (F : Matrix ι ι ℝ →ₗ[ℝ] Matrix ι ι ℝ)
+    (P ρ : Matrix ι ι ℝ) (bound : ρ ≤ P)
+    (preserve : Monotone F) (root : F 1 = 1 - P) (n : ℕ) :
+    (∑ j ∈ Finset.range n, (F^[j]) ρ) ≤ 1 := by
+  have telescope (m : ℕ) :
+      (∑ j ∈ Finset.range m, (F^[j]) P) = 1 - (F^[m]) 1 := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Finset.sum_range_succ']
+      simp only [Function.iterate_succ_apply', Function.iterate_zero_apply]
+      rw [← map_sum, ih, map_sub, root]
+      abel
+  have z : F^[n] 0 = 0 := by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [Function.iterate_succ_apply', ih, map_zero]
+  have good : (0 : Matrix ι ι ℝ) ≤ F^[n] 1 := by
+    have h := (preserve.iterate n) (show (0 : Matrix ι ι ℝ) ≤ 1 from zero_le_one)
+    rwa [z] at h
+  exact (Finset.sum_le_sum (s := Finset.range n)
+    (fun j _ => (preserve.iterate j) bound)).trans
+      ((telescope n).le.trans (sub_le_self _ good))
+
+/-- Separation of the two eight-step orders on the first short
+return. No restriction on the working matrix beyond the bound on
+the recorded flip probability. -/
+theorem early_separation (p f : ℝ) (hp : 0 < p) (split : p+p^2=1)
+    (upper : f ≤ 4*p^3) :
+    80*p^23 ≤ 4*p^7*((p+16*p^8)*(1-f)+(p^13-4*p^12)*f-p^7) := by
+  have ps : p < 1 := by nlinarith [sq_pos_of_pos hp]
+  have id : (p+16*p^8)*(1-f)+(p^13-4*p^12)*f-p^7 =
+      20*p^16 + (p+16*p^8+(4-p)*p^12)*(4*p^3-f) := by
+    linear_combination (-16*p^14 - 16*p^12 + 16*p^11 - 32*p^10 - 16*p^9 -
+      16*p^8 - p^5 + p^4 - 2*p^3 - p^2 - p) * split
+  rw [id, mul_add, show 4*p^7*(20*p^16) = 80*p^23 by ring]
+  have lp : 0 < 4-p := by linarith
+  have gap := sub_nonneg.mpr upper
+  exact le_add_of_nonneg_right (by positivity)
+
+/-- Only P is initially presented. The masses of the recorded flip
+are p^3 times the squared output norms below. With the two opposed
+claims their sum is the complement of the signed full trace. -/
+theorem terminal_bit (P E H : Matrix ι ι ℝ)
+    (pp : P * P = P) (ps : Pᴴ = P)
+    (ee : E * E = E) (es : Eᴴ = E)
+    (hh : H * H = H) (hs : Hᴴ = H)
+    (rank : trace E = trace H) :
+    let D := fun F : Matrix ι ι ℝ => (1 - (2:ℝ) • F) * (1 - (2:ℝ) • P)
+    let X := (1-D E)*P
+    let Y := (1+D H)*P
+    trace (Xᴴ*X) + trace (Yᴴ*Y) = 4*trace P - (trace (D E) - trace (D H)) := by
+  have hP : (1 - (2:ℝ) • P) * P = -P := by
+    rw [Matrix.sub_mul, Matrix.one_mul, Matrix.smul_mul, pp, two_smul, sub_add_eq_sub_sub,
+      sub_self, zero_sub]
+  have start (F : Matrix ι ι ℝ) :
+      (1 - (2:ℝ) • F) * (1 - (2:ℝ) • P) * P = (2:ℝ) • (F * P) - P := by
+    rw [Matrix.mul_assoc, hP, Matrix.mul_neg, Matrix.sub_mul, Matrix.one_mul,
+      Matrix.smul_mul, neg_sub]
+  have tr (F : Matrix ι ι ℝ) : trace (P * (F * P)) = trace (F * P) := by
+    rw [trace_mul_comm, Matrix.mul_assoc, pp]
+  dsimp only
+  rw [Matrix.sub_mul, Matrix.add_mul, start E, start H, Matrix.one_mul, add_sub_cancel]
+  simp only [conjTranspose_sub, conjTranspose_smul, star_trivial, conjTranspose_mul, es, hs, ps,
+    Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul,
+    Matrix.one_mul, Matrix.mul_one, Matrix.mul_assoc, pp, trace_sub, trace_smul,
+    trace_one, smul_eq_mul]
+  rw [← Matrix.mul_assoc E E P, ee, ← Matrix.mul_assoc H H P, hh, tr E, tr H, rank]
+  ring
+
+/-- Interchanging the same two names costs no change to the quadratic
+part. The coefficient of the actual oriented trace is determined. -/
+theorem paired_return (U W K : Matrix ι ι ℝ)
+    (u : U * Uᴴ = 1) (w : W * Wᴴ = 1) (a b : ℝ) :
+    let A := Uᴴ * K * W
+    let B := Wᴴ * K * U
+    let f := fun X : Matrix ι ι ℝ => a • (1 : Matrix ι ι ℝ) + b • X
+    trace ((f A)ᴴ * f A) - trace ((f B)ᴴ * f B) = 2*a*b*trace (A-B) := by
+  have norm (C D : Matrix ι ι ℝ) (c : C * Cᴴ = 1) (d : D * Dᴴ = 1) :
+      trace ((Cᴴ * K * D)ᴴ * (Cᴴ * K * D)) = trace (Kᴴ * K) := by
+    rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose,
+      Matrix.mul_assoc Dᴴ, trace_mul_comm Dᴴ]
+    simp only [Matrix.mul_assoc]
+    rw [d, Matrix.mul_one, ← Matrix.mul_assoc C, c, Matrix.one_mul]
+  have expand (A : Matrix ι ι ℝ) :
+      trace ((a • (1 : Matrix ι ι ℝ) + b • A)ᴴ * (a • (1 : Matrix ι ι ℝ) + b • A)) =
+      a^2*trace (1 : Matrix ι ι ℝ) + 2*a*b*trace A + b^2*trace (Aᴴ*A) := by
+    simp only [conjTranspose_add, conjTranspose_smul, conjTranspose_one, star_trivial,
+      Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul,
+      Matrix.mul_one, trace_add, trace_smul, smul_eq_mul, trace_conjTranspose]
+    ring
+  dsimp only
+  rw [expand, expand, norm U W u w, norm W U w u, trace_sub]
+  ring
+
+end
+
+/-- Local scale and two independent relay variations. The last premise is
+supplied by the frame equation if the measured stress tensors differ. -/
+theorem selected_pair (m n u v A B : ℝ)
+    (scale : m*A+n*B = 0) (visible : m*A ≠ 0 ∨ n*B ≠ 0)
+    (first : u*A = 0) (second : v*B = 0)
+    (arc₁ : u^2 = 4*(1-m^2)) (arc₂ : v^2 = 4*(1-n^2))
+    (distinct : m+n = 0 → False) :
+    (m = 1 ∧ n = 1) ∨ (m = -1 ∧ n = -1) := by
+  have live₁ : m*A ≠ 0 := by
+    intro h
+    rcases visible with h₁ | h₂
+    · exact h₁ h
+    · exact h₂ (by linarith)
+  have live₂ : n*B ≠ 0 := by
+    intro h
+    exact live₁ (by linarith)
+  have extreme (x dx y : ℝ) (nz : x*y ≠ 0)
+      (stat : dx*y = 0) (arc : dx^2 = 4*(1-x^2)) : x = 1 ∨ x = -1 := by
+    have d : dx = 0 := (mul_eq_zero.mp stat).resolve_right (fun h => nz (by rw [h, mul_zero]))
+    rw [d] at arc
+    have h : (x-1)*(x- -1) = 0 := by linarith
+    exact (mul_eq_zero.mp h).imp sub_eq_zero.mp sub_eq_zero.mp
+  rcases extreme m u A live₁ first arc₁ with hm | hm <;>
+    rcases extreme n v B live₂ second arc₂ with hn | hn
+  · exact Or.inl ⟨hm, hn⟩
+  · exact False.elim (distinct (by linarith))
+  · exact False.elim (distinct (by linarith))
+  · exact Or.inr ⟨hm, hn⟩
+
+/-- The same old profile must remain sufficient after the next action.
+There is no assertion about an unobserved price in this premise. -/
+theorem old_quotient {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
+    (A : Matrix κ ι ℝ) (M : Matrix ι ι ℝ) (section_A : A * Aᴴ = 1)
+    (future : ∀ x y, A *ᵥ x = A *ᵥ y → A *ᵥ (M *ᵥ x) = A *ᵥ (M *ᵥ y)) :
+    A * M = (A * M * Aᴴ) * A := by
+  classical
+  apply Matrix.ext_of_mulVec_single
+  intro i
+  simp only [← Matrix.mulVec_mulVec]
+  apply future
+  rw [Matrix.mulVec_mulVec, section_A, Matrix.one_mulVec]
+
+/-- A branch that was read several times need not have been sampled
+several times. Consistency of its final amplitude under one retained
+split suffices to determine the midpoint. -/
+theorem retained_midpoint (p : ℝ) (pos : 0 < p) (small : p < 1)
+    (f : ℝ → ℝ) (refine : ∀ x y, f (p*x + (1-p)*y) = p*f x + (1-p)*f y)
+    (x y : ℝ) : 2*f ((x+y)/2) = f x+f y := by
+  let m := (x+y)/2
+  have id : p*(p*m+(1-p)*x)+(1-p)*(p*y+(1-p)*m) = m := by
+    unfold m
+    ring
+  have h := refine (p*m+(1-p)*x) (p*y+(1-p)*m)
+  rw [id, refine, refine] at h
+  have nz : p*(1-p) ≠ 0 := ne_of_gt (mul_pos pos (sub_pos.mpr small))
+  change 2*f m = _
+  apply mul_left_cancel₀ nz
+  linear_combination h
+
+/-- Any scalar curvature term is alternating in its two indices, even
+when the inserted scalar one-form has nonzero curl. -/
+theorem scalar_curvature_zero {ι : Type*} [Fintype ι]
+    (C F : ι → ι → ℝ) (symm : ∀ i j, C i j = C j i)
+    (skew : ∀ i j, F i j = -F j i) :
+    (∑ i, ∑ j, C i j * F i j) = 0 := by
+  have h : (∑ i, ∑ j, C i j * F i j) = -(∑ i, ∑ j, C i j * F i j) := by
+    conv_lhs => rw [Finset.sum_comm]
+    simp only [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl (fun j _ => Finset.sum_congr rfl (fun i _ => ?_))
+    rw [symm i j, skew i j, mul_neg]
+  linarith
+
+/-- The empty column and a sharp, common reading of the retained
+letter determine the whole operation. H may also be the difference
+of two tangent maps when the old frames have been aligned. -/
+theorem retained_column {ι κ σ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    [Fintype σ] (H : Matrix σ ι ℝ) (J T : Matrix ι κ ℝ)
+    (D : Matrix ι ι ℝ) (R : Matrix σ σ ℝ)
+    (basis : J * Jᴴ + T * Tᴴ = 1)
+    (contrast : D * J = T) (old : H * J = 0) (readout : H * D = R * H) :
+    H = 0 := by
+  have ht : H * T = 0 := by
+    rw [← contrast, ← Matrix.mul_assoc, readout, Matrix.mul_assoc, old, Matrix.mul_zero]
+  calc
+    H = H * (J * Jᴴ + T * Tᴴ) := by rw [basis, Matrix.mul_one]
+    _ = 0 := by rw [Matrix.mul_add, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+                       old, ht, Matrix.zero_mul, Matrix.zero_mul, zero_add]
+
+/-- A live compression equal to p times the identity cannot at the
+same time be the restriction of a commuting sharp observation. -/
+theorem incompatible_record {ι : Type*} [Fintype ι]
+    (C Q : Matrix ι ι ℝ) (p : ℝ) (hp : 0 < p) (small : p < 1) (live : C ≠ 0)
+    (cc : C * C = C) (qq : Q * Q = Q) (saturated : C * Q * C = p • C) :
+    C * Q ≠ Q * C := by
+  intro h
+  have eq : Q * C = p • C := by
+    rw [h, Matrix.mul_assoc, cc] at saturated
+    exact saturated
+  have hh : p • C = (p * p) • C := by
+    calc
+      p • C = Q * (Q * C) := by rw [← Matrix.mul_assoc, qq, eq]
+      _ = (p * p) • C := by rw [eq, Matrix.mul_smul, eq, mul_smul]
+  have z : (p - p * p) • C = 0 := by rw [sub_smul, hh.symm, sub_self]
+  have pos : 0 < p - p*p := by nlinarith
+  exact (smul_ne_zero (ne_of_gt pos) live) z
+
+/-- Two ordinary probabilities with a fixed golden reference determine
+the next ratio, including its sign. The denominator can be used on the
+whole interval whose overlap is certified independently. -/
+theorem old_probability_ratio (p a x y : ℝ)
+    (h : a^2 = p) (pos : 0 < p) (live : y ≠ 0) :
+    ((a*x + p*y)^2 - p*x^2 - p^2*y^2) / (2*a*p*y^2) = x/y := by
+  have ha : a ≠ 0 := by
+    intro h0
+    rw [h0, zero_pow (by decide : (2:ℕ) ≠ 0)] at h
+    exact (ne_of_gt pos) h.symm
+  rw [div_eq_div_iff (by positivity) live]
+  linear_combination x^2*y*h
+
+/-- Only the recovered ratios of consecutive amplitudes enter the
+two matrices. Their common normalization and its first change cancel. -/
+theorem old_response_change {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (S T F L dS dT dF : Matrix ι ι ℝ)
+    (inv : L * S = 1) (data : T = S * F)
+    (change : dT = dS * F + S * dF) (r : ℝ) :
+    L * ((dT + r • T) - (dS + r • S) * F) = dF := by
+  rw [data, change, Matrix.add_mul, Matrix.smul_mul, add_sub_add_right_eq_sub,
+      add_sub_cancel_left, ← Matrix.mul_assoc, inv, Matrix.one_mul]
+
+end D0GRExecution
