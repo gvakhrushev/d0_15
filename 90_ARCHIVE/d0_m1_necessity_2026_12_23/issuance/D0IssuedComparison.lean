@@ -148,6 +148,45 @@ def usable := usableOn (fun _ => True)
 theorem usable_iff (s : Bool → Bool) : usable s ↔ s false ≠ s true := by
   simp [usable, usableOn_iff]
 
+/-- Fix the data u seen without the second output. Each implementation
+    can produce both completions. The verifier confirms the rest of the
+    old word from u, including the fact of issue. This forces a separate
+    binary record in each implementation. A single old-word comparison
+    at one completion calibrates that record across implementations. -/
+theorem occupied_word {I X U : Type*} (V : I → X × Bool → U × Bool)
+    (ok : I → X × Bool → Prop) (x : X) (u : U) (s c : Bool)
+    (covers : ∀ i b, ∃ t, V i t = (u,b))
+    (old : ∀ i t, (V i t).1 = u → ok i t ∧ t.1 = x) :
+    (∀ i, usableOn (fun d => ok i (x,d) ∧ (V i (x,d)).1 = u)
+      (fun d => (V i (x,d)).2)) ∧
+    ((∀ i t, V i t = (u,s) → t.2 = c) ↔
+      ∀ i d, (V i (x,d)).2 = s ↔ d = c) := by
+  have lift (i b) : ∃ d, ok i (x,d) ∧ V i (x,d) = (u,b) := by
+    obtain ⟨⟨a,d⟩, h⟩ := covers i b
+    obtain ⟨yes, eq⟩ := old i (a,d) (congrArg Prod.fst h)
+    change a = x at eq
+    subst a
+    exact ⟨d, yes, h⟩
+  have both (i) : usableOn (fun d => ok i (x,d) ∧ (V i (x,d)).1 = u)
+      (fun d => (V i (x,d)).2) := by
+    obtain ⟨a, ha, fa⟩ := lift i false
+    obtain ⟨b, hb, fb⟩ := lift i true
+    rw [usableOn_iff]
+    cases a <;> cases b <;> simp_all [Bool.forall_bool]
+  refine ⟨both, ?_, ?_⟩
+  · intro exactAt i d
+    have same := ((usableOn_iff ..).mp (both i)).1 d
+    refine ⟨fun h => exactAt i (x,d) (Prod.ext same.2 h), ?_⟩
+    rintro rfl
+    obtain ⟨a, _, ha⟩ := lift i s
+    have ad : a = d := exactAt i (x,a) ha
+    subst a
+    exact congrArg Prod.snd ha
+  · rintro read i ⟨a,d⟩ h
+    have eq : a = x := (old i _ (congrArg Prod.fst h)).2
+    subst a
+    exact (read i d).mp (congrArg Prod.snd h)
+
 /-- Only the first holder is tested. The equal input fixes the other
     signal, so one unequal input is decisive. No detector on S is assumed. -/
 theorem unequal_iff (a : Bool) (out : Bool → Bool × Bool)
@@ -218,9 +257,9 @@ theorem one_hit {Y : Type*} (V : ((Bool × Y) × Bool) → ((Bool × Y) × Bool)
 /-- At this successful handover can all the other outputs, together with
     retained evidence e, settle q? Pull back the sole alternative by the
     very same operation. No constancy of the auxiliary registers is needed. -/
-theorem without_second_iff {Y E : Type*} (V : Y × Bool → Y × Bool)
+theorem without_second_iff {Y E Z : Type*} (V : Y × Bool → Y × Bool)
     (back : Function.Involutive V) (ok : Y × Bool → Prop)
-    (e : Y × Bool → E) (q : Y × Bool → Bool) (x : Y × Bool) (hx : ok x) :
+    (e : Y × Bool → E) (q : Y × Bool → Z) (x : Y × Bool) (hx : ok x) :
     let z := V ((V x).1, !(V x).2)
     (∃ b, ∀ t, ok t → e t = e x → (V t).1 = (V x).1 → q t = b) ↔
       (ok z → e z = e x → q z = q x) := by
@@ -237,6 +276,84 @@ theorem without_second_iff {Y E : Type*} (V : Y × Bool → Y × Bool)
         back.injective (by rw [back]; exact Prod.ext same other)
       subst t
       exact h ht he
+
+/-- Compare two actual results of one test. No reference verdict, inverse,
+    choice of input labels or further run is needed for this comparison.
+    Refusal counts if it is one of the reported results. -/
+theorem compare_second {Z : Type*} (q : Bool → Bool → Z)
+    (rename : ∀ a b, q (!a) (!b) = q a b)
+    (live : ∃ a b c d, q a b ≠ q c d) (r s u v : Bool) :
+    s = v ↔ (r = u ↔ q r s = q u v) := by
+  have diag : q true true = q false false := rename false false
+  have cross : q true false = q false true := rename false true
+  have distinct : q false false ≠ q false true := by
+    intro flat
+    have all (a b : Bool) : q a b = q false true := by
+      cases a <;> cases b <;> simp only [diag, cross, flat]
+    obtain ⟨a, b, c, d, diff⟩ := live
+    exact diff ((all a b).trans (all c d).symm)
+  cases r <;> cases s <;> cases u <;> cases v <;>
+    simp [diag, cross, distinct, Ne.symm distinct]
+
+/-- A verdict can include refusal. At fixed context it need only survive
+    a simultaneous renaming and have two distinct values somewhere.
+    The test need not be specified as equality in advance. -/
+theorem unmarked_iff {Y E Z : Type*}
+    (V : ((Bool × Y) × Bool) → ((Bool × Y) × Bool))
+    (back : Function.Involutive V) (legal : (Bool × Y) × Bool → Prop)
+    (e : (Bool × Y) × Bool → E) (q : Bool → Bool → Z)
+    (rename : ∀ a b, q (!a) (!b) = q a b)
+    (live : ∃ a b c d, q a b ≠ q c d)
+    (x : (Bool × Y) × Bool) (hx : legal x) :
+    let z := V ((V x).1, !(V x).2)
+    (∃ b, ∀ t, legal t → e t = e x → (V t).1 = (V x).1 →
+      q (V t).1.1 (V t).2 = b) ↔ ¬(legal z ∧ e z = e x) := by
+  have rule := without_second_iff V back legal e (fun t => q (V t).1.1 (V t).2) x hx
+  dsimp only at rule ⊢
+  rw [rule, back]
+  refine ⟨fun h a => ?_, fun h a b => (h ⟨a, b⟩).elim⟩
+  have same := (compare_second q rename live (V x).1.1 (!(V x).2) (V x).1.1 (V x).2).mpr
+    (iff_of_true rfl (h a.1 a.2))
+  exact Bool.not_ne_self _ same
+
+/-- A refusal must be detectable too. Fix everything the verifier sees
+    except S. Both second letters occur on successful inputs iff the opposite output
+    is possible and success follows from the remaining evidence alone.
+    Only the first letter is required to be correct on successful inputs. -/
+theorem confirm_iff_both {Y E : Type*}
+    (V : ((Bool × Y) × Bool) → ((Bool × Y) × Bool))
+    (pair : ∀ x, ((V x).1.1 = x.1.1 ∧ (V x).2 = x.2) ∨
+                 ((V x).1.1 = x.2 ∧ (V x).2 = x.1.1))
+    (back : Function.Involutive V) (legal : (Bool × Y) × Bool → Prop)
+    (e : (Bool × Y) × Bool → E) (issued : (Bool × Y) × Bool → Bool)
+    (first : ∀ t, legal t → issued t = true → (V t).1.1 = t.1.1)
+    (x : (Bool × Y) × Bool) (hx : legal x) (yes : issued x = true) :
+    let z := V ((V x).1, !(V x).2)
+    (legal z ∧ e z = e x ∧
+      ∃ b, ∀ t, legal t → e t = e x → (V t).1 = (V x).1 → issued t = b) ↔
+    ∃ t, legal t ∧ issued t = true ∧ e t = e x ∧ (V t).1 = (V x).1 ∧
+      t.1.1 = x.1.1 ∧ t.2 ≠ x.2 := by
+  have kept (t) (ht : legal t) (ok : issued t = true) : (V t).2 = t.2 := by
+    rcases pair t with h | h
+    · exact h.2
+    · exact h.2.trans ((first t ht ok).symm.trans h.1)
+  have criterion := without_second_iff V back legal e issued x hx
+  dsimp only at criterion ⊢
+  rw [criterion]
+  constructor
+  · rintro ⟨hz, he, sound⟩
+    have ok := (sound hz he).trans yes
+    refine ⟨_, hz, ok, he, by rw [back], ?_, ?_⟩
+    · rw [← first _ hz ok, back, first _ hx yes]
+    · rw [← kept _ hz ok, back, ← kept _ hx yes]
+      exact Bool.not_ne_self _
+  · rintro ⟨t, ht, ok, he, same, _, diff⟩
+    rw [← kept t ht ok, ← kept x hx yes] at diff
+    have flip : ∀ a b : Bool, a ≠ b → a = !b := by decide
+    have eq : V ((V x).1, !(V x).2) = t :=
+      back.injective (by rw [back]; exact Prod.ext same.symm (flip _ _ diff).symm)
+    rw [eq]
+    exact ⟨ht, he, fun _ _ => ok.trans yes.symm⟩
 
 /-- One common possible future transcript per pair suffices. The transcript
     may be different for every pair. The reader is not required to speak
@@ -284,6 +401,10 @@ theorem old_at_first_return (r : Bool → Bool → Bool)
 #print axioms independent_iff_usable
 #print axioms one_hit
 #print axioms without_second_iff
+#print axioms compare_second
+#print axioms unmarked_iff
+#print axioms occupied_word
+#print axioms confirm_iff_both
 #print axioms before_renewal
 #print axioms one_certificate
 #print axioms old_at_first_return

@@ -7,7 +7,7 @@ import sys
 import numpy as np
 import sympy as sp
 
-from check_issuance import old_bit, one_hit, require, without_second
+from check_issuance import old_bit, one_hit, require, unmarked_verdicts, without_second
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "02_REGISTRY/research/sources/d0_gr_2026-11-18"
@@ -42,6 +42,7 @@ def starts():
 
 
 def custody():
+    verdicts = unmarked_verdicts()
     # Independent expansion of (Ск86ю.1) on previous_letter's 256 x 256
     # complete words. Bits 8 and 0 carry a and c. All other bits are live.
     x = np.arange(256*256)
@@ -80,6 +81,17 @@ def custody():
             counts.append(excess)
             # Full M1 comparison at the handover is always accurate.
             require(np.array_equal(a[V] ^ c[V], a ^ c), "simultaneous comparison")
+            # No chosen meaning of the verdict. Check every invariant
+            # table with two answers and a possible refusal.
+            other = V[V ^ 1]
+            for table in verdicts:
+                values = np.asarray(table)[2*a + c]
+                require(np.array_equal(values[V], values), "exchange changed the question")
+                require(np.all(values[V] != values[V[other]]), "second output bypass")
+                # Use all four pairs actually observed, one representative per pair.
+                for i in (0, 1, 256, 257):
+                    same = (a[V] == a[i]) == (values[V] == values[i])
+                    require(np.array_equal(same, c[V] == c[i]), "two issued results")
             # A different task accepts exactly on agreement. Both old values
             # succeed, and R is faithful there, even if S loses the challenge.
             accepted = a[V] == c[V]
@@ -101,17 +113,26 @@ def custody():
                     "wrong internal response loses even a single local test")
             require(bool(silent.any()) == bool(excess), "same zero as the crossed count")
 
+            # Forget S. Decode the old word except c from both completions,
+            # without freezing any auxiliary OUTPUT on the full memory.
+            certified = (other >> 1) == (x >> 1)
+            require(np.all(V[x[certified] ^ 1] == (V[certified] ^ 1)),
+                    "the same u, both initial c and distinct S")
+            require(np.array_equal(certified[anchor], ~silent) and
+                    np.array_equal(certified[anchor+1], ~silent),
+                    "one old-word certificate exactly on the local test")
             if not excess:
                 # Every other output fixed. Reverse both completions.
                 # Even the whole old prefix including a cannot tell them apart.
-                other = V[V ^ 1]
                 require(np.array_equal(other[other], x) and
                         np.array_equal(V[other], V ^ 1), "two compatible completions")
                 require(np.array_equal(other >> 8, x >> 8) and
                         np.array_equal(c[other], 1-c), "old name fixed, verdict on c reversed")
+                require(np.array_equal(accepted[other], ~accepted),
+                        "without S, accepting a match would also certify a refusal")
                 # Stronger access: retain all the original marks except c.
                 # Directly rerun the alternative and compare with the criterion.
-                skip = (other >> 1) != (x >> 1)
+                skip = ~certified
                 require(np.array_equal(skip, (V[x ^ 1] >> 1) != (V >> 1)),
                         "same test with a retained preparation")
                 require(int(skip.sum()) == (16 if interior else 0),

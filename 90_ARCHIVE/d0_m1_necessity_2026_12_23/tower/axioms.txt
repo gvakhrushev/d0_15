@@ -81,3 +81,6 @@
 'D0.Tower.observers_and_gr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Tower.sealed_strategies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Tower.same_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Tower.exchange_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Tower.fixed_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Tower.physical_exchange_and_gr' depends on axioms: [propext, Classical.choice, Quot.sound]
