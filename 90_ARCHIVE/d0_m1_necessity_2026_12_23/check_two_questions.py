@@ -90,7 +90,11 @@ def custody():
             # The true c after renewal is the low bit of the second output.
             depends = (V & 1) != (V[x ^ 256] & 1)
             require(np.array_equal(a[V] != a, depends & (a != c)), "opposite wire")
-            counts.append(int(depends[a == 0].sum()))
+            # One comparison total. No reading of the first output in this statistic.
+            excess = int((c[V] == a).sum() - (c == a).sum())
+            require(excess == (a[V] != a).sum() == depends[a == 0].sum(), "one count")
+            require(excess == c[V][a == 1].sum() - c[V][a == 0].sum(), "two balanced arms")
+            counts.append(excess)
             if interior and not wrong and m == 0:
                 # AB,AB and AB,BA with z = AB, the same last choice and c.
                 left, right = 10*256 + 0x54, 11*256 + 0x64

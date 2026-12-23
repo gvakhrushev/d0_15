@@ -173,6 +173,41 @@ theorem other_end_iff {Y : Type*} (V : ((Bool × Y) × Bool) → ((Bool × Y) ×
       · exact other.trans ((early _).symm.trans moved)
     exact (fixed false).trans (fixed true).symm
 
+/-- One comparison total replaces all pairwise tests. The weights may
+    be the conditional masses within each of the two preparations.
+    Every lost letter creates a match at the opposite socket. -/
+theorem one_count_iff {Y : Type*} [Fintype Y]
+    (V : ((Bool × Y) × Bool) → ((Bool × Y) × Bool))
+    (pair : ∀ x, ((V x).1.1 = x.1.1 ∧ (V x).2 = x.2) ∨
+                 ((V x).1.1 = x.2 ∧ (V x).2 = x.1.1))
+    (w : ((Bool × Y) × Bool) → ℝ) (positive : ∀ x, 0 < w x) :
+    (∑ x, if x.1.1 = (V x).2 then w x else 0) ≤
+    (∑ x, if x.1.1 = x.2 then w x else 0) ↔
+    ∀ y c, (V ((false,y),c)).2 = (V ((true,y),c)).2 := by
+  rw [other_end_iff V pair, ← sub_nonpos, ← Finset.sum_sub_distrib]
+  have term (x) :
+      (if x.1.1 = (V x).2 then w x else 0) - (if x.1.1 = x.2 then w x else 0) =
+      if (V x).1.1 = x.1.1 then 0 else w x := by
+    rcases pair x with ⟨a,c⟩ | ⟨a,c⟩
+    · simp [a,c]
+    · by_cases h : x.1.1 = x.2
+      · simp [a,c,h]
+      · simp [a,c,h,Ne.symm h]
+  simp_rw [term]
+  have nn (x) (_ : x ∈ Finset.univ) :
+      (0:ℝ) ≤ if (V x).1.1 = x.1.1 then 0 else w x := by
+    split
+    · exact le_rfl
+    · exact (positive x).le
+  constructor
+  · intro bound x
+    have z := (Finset.sum_eq_zero_iff_of_nonneg nn).mp
+      (le_antisymm bound (Finset.sum_nonneg nn)) x (Finset.mem_univ _)
+    by_contra bad
+    exact (positive x).ne' (by simpa only [if_neg bad] using z)
+  · intro keep
+    simp [keep]
+
 /-- Substitute this independent test on the opposite wire directly into
     the old bound. No stopping action or new decoding circuit is used. -/
 theorem other_end_bound {X Y : Type*} [Fintype X] (Z : Finset X)
@@ -278,6 +313,7 @@ theorem first_receipt {x y η Z d : ℝ} (different : x ≠ y) (someStop : 0 < �
 
 #print axioms contract_and_delay
 #print axioms other_end_iff
+#print axioms one_count_iff
 #print axioms other_end_bound
 #print axioms before_renewal
 #print axioms one_certificate
