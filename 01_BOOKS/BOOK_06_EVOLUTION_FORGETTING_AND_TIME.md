@@ -1978,7 +1978,7 @@ $$
  \psi=-9000(A^2+B^2)-10800AB+6480(A+B)-1080 .
 $$
 
-The flat integrals give $\langle\psi^2\rangle=712800/7$. The linearized standard deviation of the energy estimate is about $319.1/(\tau^2\sqrt N)$. A single pass saves work. It still takes many points to resolve a small signal.
+The [flat integrals](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_clocks.py) give $\langle\psi^2\rangle=712800/7$. The linearized standard deviation of the energy estimate is about $319.1/(\tau^2\sqrt N)$. A single pass saves work. It still takes many points to resolve a small signal.
 
 For a deterministic comparison the errors in dimensionless moments must be $o(\tau^2)$. Uniform absolute errors $o(\tau^4)$ in both squared durations and $o(\tau^2)$ in the fields suffice with the correct measure and sample. A common constant clock factor preserves the zero test. A bias varying with the event need not. [Metric cell volumes and the cone boundary](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#comparing-one-issued-record-with-its-price) give an alternative on a regular grid.
 
@@ -1988,13 +1988,13 @@ For a deterministic comparison the errors in dimensionless moments must be $o(\t
 
 There is a sharper limitation even with fixed directions. In flat space let $g_{ij}=g(v_i,v_j)$. Add $c\,t^4(g_{ij}^2-1)/3$ to every squared chord time at $t=r$ and $t=r/2$. The estimate of every scalar product is unchanged. The inferred sectional data become $c(1-g_{ij}^2)$, precisely those of $R_{abcd}=c(g_{ac}g_{bd}-g_{ad}g_{bc})$. The Bianchi identity and the unused chord still agree. Constant fields now give the false result $E=-3cg$. Even the same-ray times are unaltered.
 
-The exact control uses $c=1$. It explains the fourth-order accuracy requirement on the squared times. A common change of unit acts on the radii as well. It cannot turn zero curvature into this signal.
+The [exact control](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py) uses $c=1$. It explains the fourth-order accuracy requirement on the squared times. A common change of unit acts on the radii as well. It cannot turn zero curvature into this signal.
 
 ## 06.42 A test using only the event order
 
 **Pairs and triples can both be right on the wrong order.** Here is a finite example. Take 25 chains of nine vertices each. Choose 202 different ordered pairs of chains. Add one arrow per pair, from the last of the bottom $a$ vertices of the first chain to the first of the top $b$ vertices of the second. Use $(a,b)=(2,4)$ on 200 pairs, $(4,4)$ on one and $(2,2)$ on one. Take the transitive closure.
 
-The central vertices form an antichain of size 25. No chain can cross twice. Each added arrow contributes $ab$ pairs and $ab(a+b-2)/2$ triples. If $C_k$ counts strict chains in increasing order and $f_k=C_k/(N)_k$ uses the falling factorial, the 225 events give
+The central vertices form an antichain of size 25. No chain can cross twice. Each added arrow contributes $ab$ pairs and $ab(a+b-2)/2$ triples. If $C_k$ counts strict chains in increasing order and $f_k=C_k/(N)_k$ uses the falling factorial, the [225 events](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_order.py) give
 
 $$
  C_2=2520,\quad C_3=5352,\quad C_4=6019,\qquad
@@ -2044,6 +2044,6 @@ $$
 
 Indeed one can split a smaller cover to size $w$. For each ordered composition of $N$ the expected number of labelled partitions is $N!\prod_i\chi_{n_i}$. The ratios $\chi_{k+1}/\chi_k$ decrease, so balancing maximizes the product. Divide by $w!$ and bound the probability of at least one partition by its expected count.
 
-For $N=225$ and $w=25$ this is below $3.15\cdot10^{-140}$. The bound is for a fixed sampling model and a fixed test. Selection after searching intervals, correlations or a different measure require their own analysis. The order command needs no clock to falsify this specific sampling model. A compatible order alone supplies neither volume nor a dynamical law.
+For $N=225$ and $w=25$ this is below $3.15\cdot10^{-140}$. The bound is for a fixed sampling model and a fixed test. Selection after searching intervals, correlations or a different measure require their own analysis. The [order command](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#проверить-только-порядок) needs no clock to falsify this specific sampling model. A compatible order alone supplies neither volume nor a dynamical law.
 
 For example, pass `{"N":5,"edges":[[0,1],[0,2],[1,3],[2,3],[3,4]]}` as the contents of `order.json` to `interval.py --order order.json`. The two chains `(0,1,3,4)` and `(2)` cover all events. The incomparable pair `(1,2)` proves that one chain cannot suffice.

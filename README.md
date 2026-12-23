@@ -226,6 +226,17 @@ python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_interval.py
 python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py
 ```
 
+The [supplementary calculations](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md)
+extend these checks to first receipts, delivered fields and clock readings.
+They are a research draft. The accepted A–D proof does not depend on them.
+Run them in a separate worktree to keep the version of the price calculation fixed.
+
+```sh
+git fetch --no-tags origin control/field-tests-20261223
+git worktree add --detach ../d0-readings 8b224f24bcc900be1c225366dca1ef5257d5f3db
+(cd ../d0-readings && python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py --receipts)
+```
+
 [Book 06](01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral-which-site-weights-preserve-the-differential)
 uses a scalar point probe to detect the failure of nilpotency for every
 strictly positive nonconstant site weight in the forward operator.

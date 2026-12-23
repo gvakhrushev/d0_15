@@ -129,7 +129,7 @@ The additional connection coefficient for this time-dependent profile is $\Gamma
 
 At $x=y=0$, $v=u/2$ is a unit timelike geodesic parametrized by $u$. The fields on it agree for every proper time with the [expanding circle](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) at $t=1+u$. There $R=2/(3t^2)$ and $b=-\Phi/t^2$. Both clocks see the same [curvature vector of the field curve](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve), $K=-9\Phi/2$. The spacetime scalar curvature distinguishes the two predictions $3b=RK$.
 
-At the sampled sites the integer calculation verifies identical pairs of scales and tests all 74 signed coordinates of the null example. The smooth solution gives a test for measurement. The exact grid theorem for the shifted vacuum below has a different profile.
+At the sampled sites the [integer calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py) verifies identical pairs of scales and tests all 74 signed coordinates of the null example. The smooth solution gives a test for measurement. The exact grid theorem for the shifted vacuum below has a different profile.
 
 ## 09.11 Curvature with zero price response
 
@@ -161,7 +161,7 @@ $$
  E_{uu}^{\rm corrected}=2\delta,\qquad R_{uxuy}^{\rm corrected}=-4 .
 $$
 
-The same integer calculation checks $\delta=0,1$ on both marks. The eighteen numbers determine this quadratic geometry. They leave the independent internal equations and the full price comparison in force.
+[The same integer calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py) checks $\delta=0,1$ on both marks. The eighteen numbers determine this quadratic geometry. They leave the independent internal equations and the full price comparison in force.
 
 ### Keep the same metric when testing the source
 
@@ -173,6 +173,6 @@ $$
  (\Delta s)^2=2\Delta u\,\Delta v-\Delta u\,[z^\top z']_{\rm start}^{\rm end}.
 $$
 
-Indeed the transverse integrand $z^\top H z-|z'|^2$ equals $-(z^\top z')'$. For an eigenvalue $k$ of $H$ set $S''=-kS$, $S(0)=0$, $S'(0)=1$, $C=S'$. For component endpoints $a,b$ the boundary difference is $(C(a^2+b^2)-2ab)/S$, with $C,S$ evaluated at $\Delta u$. This also covers negative $k$ via hyperbolic functions. The calculation reads the transverse quadratic coefficients from the issued coframes, solves these boundary problems, and feeds only the times and field values into [Book 07 §07.56](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature).
+Indeed the transverse integrand $z^\top H z-|z'|^2$ equals $-(z^\top z')'$. For an eigenvalue $k$ of $H$ set $S''=-kS$, $S(0)=0$, $S'(0)=1$, $C=S'$. For component endpoints $a,b$ the boundary difference is $(C(a^2+b^2)-2ab)/S$, with $C,S$ evaluated at $\Delta u$. This also covers negative $k$ via hyperbolic functions. The [calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py) reads the transverse quadratic coefficients from the issued coframes, solves these boundary problems, and feeds only the times and field values into [Book 07 §07.56](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature).
 
 This checks the two signs of every response against a metric prediction. For matter, the finite residuals can be nonzero. For vacuum the price differences vanish exactly while the reconstruction from chords still has a finite-radius error. Neither calculation is a detector observation.
