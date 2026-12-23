@@ -271,7 +271,11 @@ class Late:
         restored = np.zeros_like(part)
         restored[1+out] = part[1:]
         hit = self.retained @ (self.handoff @ restored)
-        close(2*float(hit@hit), d/p, "other preparation and one of the two labels")
+        # The retained column is real. Sum nonnegative squares explicitly
+        # to avoid platform-specific arithmetic flags from a BLAS dot.
+        need(hit.ndim == 1 and np.isrealobj(hit) and np.isfinite(hit).all(),
+             "finite real retained column")
+        close(2*float(np.square(hit).sum()), d/p, "other preparation and one of the two labels")
         return {"bad_addresses": len(bad), "old_deficit_max": float(f"{max(deficit):.12g}") if len(bad) else 0,
                 "retained_birth": float(f"{d:.12g}") if d > 1e-17 else 0,
                 "visible_at": (np.flatnonzero(ports.sum(axis=1) > 1e-17)+1).tolist(),
