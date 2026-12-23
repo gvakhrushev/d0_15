@@ -1,0 +1,431 @@
+D0.PhiTest.separation_iff (a : D0.PhiTest.Log) :
+  D0.PhiTest.separates a ↔ ∀ (r : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, D0.PhiTest.knows a k r
+D0.PhiTest.count_iff (a : D0.PhiTest.Log) :
+  D0.PhiTest.separates a ↔ Filter.Tendsto (D0.PhiTest.count a) Filter.atTop Filter.atTop
+D0.PhiTest.delta_shrinks :
+  D0.PhiTest.delta = (√5 - 2) / 2 ∧ Filter.Tendsto (fun j => D0.PhiTest.delta ^ (j + 1)) Filter.atTop (nhds 0)
+D0.PhiTest.single_rigid (x y : D0.PhiTest.Path) (all : ∀ (j : ℕ), D0.PhiTest.mass x j = D0.PhiTest.mass y j) : x = y
+D0.PhiTest.cross_natural {X Z Y W : Type} [Fintype X] [Fintype Z] [Fintype Y] [Fintype W] [DecidableEq X]
+  [DecidableEq Z] [DecidableEq Y] [DecidableEq W] (P : Matrix Y X ℝ) (Q : Matrix W Z ℝ) :
+  D0.PhiTest.project P Q * D0.PhiTest.permD X Z = D0.PhiTest.permD Y W * D0.PhiTest.project P Q ∧
+    D0.PhiTest.project P Q * ((D0.PhiTest.permD X Z).conjTranspose * D0.PhiTest.permD X Z) =
+      (D0.PhiTest.permD Y W).conjTranspose * D0.PhiTest.permD Y W * D0.PhiTest.project P Q
+D0.PhiTest.joint_gap {k : ℕ} (h : 3 ≤ k) :
+  have a := Finset.Iio ⟨32, ⋯⟩;
+  have b := Finset.Iio ⟨64, ⋯⟩;
+  have n := D0.PhiTest.startBits k;
+  have m := D0.PhiTest.tailBits k;
+  have l := D0.PhiTest.auxBits k;
+  (D0.PhiTest.scatter n m l a).card = D0.PhiTest.copies k ∧
+    (D0.PhiTest.scatter n m l b).card = 2 * D0.PhiTest.copies k ∧
+      (∀ (i : D0.PhiTest.Seat n m l),
+          ¬D0.PhiTest.lastSeat i →
+            (D0.PhiTest.cross i ∈ D0.PhiTest.scatter n m l a ↔ D0.PhiTest.cross i ∈ D0.PhiTest.scatter n m l b)) ∧
+        ∀ (x : D0.PhiTest.Word n),
+          ∃ i,
+            i.1.1 = x ∧
+              D0.PhiTest.lastSeat i ∧
+                (D0.PhiTest.cross i).1.1 = D0.PhiTest.ones n ∧
+                  D0.PhiTest.cross i ∉ D0.PhiTest.scatter n m l a ∧ D0.PhiTest.cross i ∈ D0.PhiTest.scatter n m l b
+D0.PhiTest.same_relay (k : ℕ) :
+  let r := D0.PhiTest.sheet k false true true;
+  have w := D0.PhiTest.fixedPlan k false true true;
+  D0.Physical.exchanges r w ∧
+    w.1 = w.2.1 ∧
+      D0.Physical.safe r w ∧
+        ¬D0.PhiTest.holds r (D0.PhiTest.localBlock k) w ∧
+          ↑(D0.PhiTest.copies k) - 1 ≤ |D0.PhiTest.flux r (D0.PhiTest.localBlock k) w|
+D0.PhiTest.separates_moving (x y : D0.PhiTest.Path) :
+  (∀ (k : ℕ),
+      (D0.PhiTest.trace (D0.PhiTest.oldEvent k (D0.PhiTest.front (D0.PhiTest.bits k) x))).2.2.1 =
+        (D0.PhiTest.trace (D0.PhiTest.oldEvent k (D0.PhiTest.front (D0.PhiTest.bits k) y))).2.2.1) →
+    x = y
+D0.PhiTest.paid_naturality (x : D0.M1Test.Pair) (n : ℕ) :
+  D0.M1Test.restriction (D0.PhiTest.keepTags n) * D0.M1Test.detector (D0.PhiTest.original x (n + 1)) =
+      D0.M1Test.detector (D0.PhiTest.original x n) * D0.M1Test.restriction (D0.PhiTest.keepTags n) ∧
+    D0.M1Test.restriction (D0.PhiTest.keepTags n) * D0.M1Test.response (D0.PhiTest.original x (n + 1)) =
+      D0.M1Test.response (D0.PhiTest.original x n) * D0.M1Test.restriction (D0.PhiTest.keepTags n)
+D0.PhiTest.detection_bill (x : D0.M1Test.Pair) (n : ℕ) (v : D0.M1Test.Bank n) :
+  (D0.PhiTest.expanded x n).paid v =
+    ∑ c, ∑ i, (D0.PhiTest.detection x n (c, i, true) - D0.PhiTest.detection x n (c, i, false)) * v c i
+D0.PhiTest.full_counterexample :
+  D0.Foundation.VerifiabilityNecessity.VerificationContract D0.PhiTest.protocol ∧
+    (∀ (line : (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem D0.PhiTest.protocol).Candidate),
+        D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible
+          (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem D0.PhiTest.protocol) line) ∧
+      D0.PhiTest.separates D0.PhiTest.readAll ∧
+        (∀ (x : D0.PhiTest.Path), Filter.Tendsto (D0.PhiTest.mass x) Filter.atTop (nhds 0)) ∧
+          Filter.Tendsto (fun k => ↑(D0.PhiTest.perRow k) / ↑(D0.PhiTest.slots k)) Filter.atTop (nhds 0) ∧
+            Filter.Tendsto (fun k => 16 / (16 * ↑(D0.PhiTest.copies k))) Filter.atTop (nhds 0) ∧
+              (∀ (k : ℕ), 16 * ↑(D0.PhiTest.perRow k) / (16 * ↑(D0.PhiTest.copies k)) = 18) ∧
+                D0.PhiTest.openClock.Admission ∧
+                  D0.PhiTest.openClock.Work ∧ ¬D0.PhiTest.openClock.Limits ∧ ¬D0.PhiTest.openClock.Conclusion
+D0.PhiTest.tracked_positive :
+  (D0.PhiTest.atOrigin D0.PhiTest.tracked).Limits ∧
+    (D0.PhiTest.atOrigin D0.PhiTest.tracked).Admission ∧
+      (D0.PhiTest.atOrigin D0.PhiTest.tracked).Work ∧ (D0.PhiTest.atOrigin D0.PhiTest.tracked).Conclusion
+D0.PhiTest.cut_iff (r : D0.GRFinish.Reading) (B : D0.PhiTest.Zone r) (near : D0.PhiTest.localized r B) :
+  D0.PhiTest.checked r B ↔ (D0.PhiTest.narrow r B).possible
+D0.PhiTest.allowance_iff (r : D0.GRFinish.Reading) (B : D0.PhiTest.Zone r) (near : D0.PhiTest.localized r B) (d : ℕ) :
+  (∃ w, D0.Physical.safe r w ∧ |D0.PhiTest.flux r B w| ≤ ↑d) ↔
+    D0.PhiTest.difference r ≤ min r.last.card ((r.last ∩ B).card + d)
+D0.PhiTest.scalar_iff {F : D0.GRFinish.Family} {t : F.Tape} {V : ℝ} {q : ℕ → ℕ} {X : Type} (r : D0.Physical.Component X)
+  (x : X) (a : (k : ℕ) → D0.Physical.Panel F t k (q k) V) (v : 0 < V)
+  (B : (k : ℕ) → D0.PhiTest.Zone (D0.Physical.ask F t k (D0.Physical.scaleIndex F t k)))
+  (w : (k : ℕ) → D0.Physical.Plan (D0.Physical.ask F t k (D0.Physical.scaleIndex F t k)))
+  (near : ∀ (k : ℕ), D0.PhiTest.localized (D0.Physical.ask F t k (D0.Physical.scaleIndex F t k)) (B k))
+  (ok : ∀ (k : ℕ), D0.Physical.safe (D0.Physical.ask F t k (D0.Physical.scaleIndex F t k)) (w k))
+  (shrink :
+    Filter.Tendsto (fun k => D0.PhiTest.share (D0.Physical.ask F t k (D0.Physical.scaleIndex F t k)) (B k)) Filter.atTop
+      (nhds 0))
+  {D L : ℝ} (volume : 0 < D) (ruler : 0 < L)
+  (law : Filter.Tendsto (D0.Physical.scaleBill a) Filter.atTop (nhds (3 * D * r.b₀ x / L))) :
+  r.c = 0 ↔
+    Filter.Tendsto (fun k => |D0.PhiTest.current (a k) (D0.Physical.scaleIndex F t k) (B k) (w k)|) Filter.atTop
+      (nhds 0)
+D0.PhiTest.reach_iff {r : D0.GRFinish.Reading} {N : ℕ} (d : D0.PhiTest.Layout r N) {b : ℕ} (small : b ≤ N) :
+  (∃ w, D0.Physical.exchanges r w ∧ D0.Physical.safe r w ∧ (D0.PhiTest.rangeOf d w).card ≤ b) ↔
+    D0.PhiTest.difference r ≤ b * d.perStart
+D0.PhiTest.any_plan {N : ℕ} {F : D0.GRFinish.Family} {t : F.Tape} {k j : ℕ} {V : ℝ} (a : D0.Physical.Panel F t k j V)
+  (i : D0.Resolution.Index F t k) (d : D0.PhiTest.Layout (D0.Physical.ask F t k i) N)
+  (w : D0.Physical.Plan (D0.Physical.ask F t k i)) (ok : D0.Physical.safe (D0.Physical.ask F t k i) w) :
+  |a.dK i / a.U| ≤ V / D0.Resolution.width j * D0.PhiTest.fraction N (D0.PhiTest.rangeOf d w).card
+D0.PhiTest.reach_scalar {F : D0.GRFinish.Family} {t : F.Tape} {V : ℝ} {X : Type} (r : D0.Physical.Component X) (x : X)
+  {q : ℕ → ℕ} (a : (k : ℕ) → D0.Physical.Panel F t k (q k) V) (v : 0 < V) (J : ℕ)
+  (d : (k : ℕ) → D0.PhiTest.Layout (D0.Physical.ask F t k (D0.Physical.scaleIndex F t k)) (D0.PhiTest.starts (J + k)))
+  (w : (k : ℕ) → D0.Physical.Plan (D0.Physical.ask F t k (D0.Physical.scaleIndex F t k)))
+  (ok : ∀ (k : ℕ), D0.Physical.safe (D0.Physical.ask F t k (D0.Physical.scaleIndex F t k)) (w k))
+  (locality :
+    Filter.Tendsto (fun k => D0.PhiTest.fraction (D0.PhiTest.starts (J + k)) (D0.PhiTest.rangeOf (d k) (w k)).card)
+      Filter.atTop (nhds 0))
+  {D L : ℝ} (volume : 0 < D) (ruler : 0 < L)
+  (law : Filter.Tendsto (D0.Physical.scaleBill a) Filter.atTop (nhds (3 * D * r.b₀ x / L))) :
+  r.c = 0 ∧ ∀ (y : X), r.b₀ y = 0 ∧ r.b₁₅ y = 0 ∧ ∀ (i j : Fin 4), r.E y i j = 0
+D0.PhiTest.on_actual_grid (A V : ℝ) (v : 0 < V) :
+  ∃ j₀ ≥ 3,
+    ∀ J ≥ j₀,
+      ∀ (h : 3 ≤ J) (F : D0.GRFinish.Family) (a : D0.Physical.Sequence F (fun x => 0) V) (c : D0.Physical.ChartData F)
+        (grid : D0.PhiTest.Grid F J) (l : D0.PhiTest.Log) (x : D0.PhiTest.Path),
+        D0.PhiTest.separates l →
+          (∀ (y : F.Field),
+              (∀ (i : Fin 42) (u : c.Test), c.E y i u = 0) →
+                ∃ t,
+                  F.liftCandidate t ∧
+                    F.tends t y ∧
+                      ∀ (k : ℕ) (i : D0.Resolution.Index F t k),
+                        have r := a.panels t k;
+                        |r.dK i / r.U - r.signed i| + |r.signed i| ≤ A * D0.Physical.standardMesh J k) →
+            have G := D0.PhiTest.atOrigin (D0.PhiTest.chosen h grid l x);
+            G.Limits ∧ G.Admission ∧ G.Work ∧ G.Conclusion
+D0.PhiTest.changed_test {I : Type} [DecidableEq I] (S : I → Bool) (j : I) (hj : S j = true) {v : I} (ne : v ≠ j)
+  (hv : S v = true) (x : I → Bool) :
+  D0.PhiTest.equalBefore j (D0.PhiTest.relative S j x) (D0.PhiTest.relative S j (D0.PhiTest.flipBlock S x)) ∧
+    ¬D0.PhiTest.atomic x (D0.PhiTest.flipBlock S x)
+D0.PhiTest.relative_question {I : Type} [DecidableEq I] (S : I → Bool) (j : I) (hj : S j = true) (x y : I → Bool) :
+  D0.PhiTest.equalBefore j (D0.PhiTest.relative S j x) (D0.PhiTest.relative S j y) ↔
+    y = x ∨ y = D0.PhiTest.flipBlock S x
+D0.PhiTest.trace_sum {n : ℕ} {R : Type} [AddCommMonoid R] (f : D0.PhiTest.Word n → R) :
+  ∑ w, f (D0.PhiTest.assign n w) = ∑ w, f w
+D0.PhiTest.zero_enough (n : ℕ) (f : ℕ → Prop) (eq : f 0) : D0.PhiTest.p ^ 2 ≤ D0.PhiTest.yes (2 * n) f
+D0.PhiTest.pair_sum (n : ℕ) (f : ℕ → Prop) :
+  D0.PhiTest.mismatch n f =
+    ∑ w,
+      ∑ v,
+        D0.PhiTest.weight w * D0.PhiTest.weight v * if f (D0.PhiTest.walk n w) ↔ f (D0.PhiTest.walk n v) then 0 else 1
+D0.PhiTest.large_test {n b : ℕ} (f : ℕ → Prop) (eq : f 0) (enough : b ≤ 2 * n)
+  (small : D0.PhiTest.mismatch (2 * n) f < 2 * D0.PhiTest.p ^ 2 * (D0.PhiTest.p ^ 2) ^ b) :
+  ∃ w, b ≤ D0.PhiTest.walk (2 * n) w ∧ f (D0.PhiTest.walk (2 * n) w)
+D0.PhiTest.finite_pressure {F : D0.GRFinish.Family} {V A : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l) (t : F.Tape) (k b : ℕ)
+  (enough : b ≤ 2 * D0.PhiTest.pairs l (J + k))
+  (small : D0.PhiTest.conflict s t k < 2 * D0.PhiTest.p ^ 2 * (D0.PhiTest.p ^ 2) ^ b) (i : D0.Resolution.Index F t k) :
+  ↑b * D0.PhiTest.unitBill a t k i ≤ V + A * D0.Physical.standardMesh J k
+D0.PhiTest.reproducible {F : D0.GRFinish.Family} {V A : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l) (sep : D0.PhiTest.separates l) (t : F.Tape)
+  (agrees : Filter.Tendsto (D0.PhiTest.conflict s t) Filter.atTop (nhds 0)) : F.stationary t
+D0.PhiTest.agreement_execution {F : D0.GRFinish.Family} {A V : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l) (chart : D0.Physical.ChartData F)
+  (sep : D0.PhiTest.separates l) (nonneg : 0 ≤ A)
+  (mesh : ∀ (k : ℕ), 2 ^ (J + k) * (3 * A * D0.Physical.standardMesh J k) ≤ V)
+  (samples :
+    ∀ (x : F.Field),
+      (∀ (i : Fin 42) (u : chart.Test), chart.E x i u = 0) →
+        ∃ t,
+          F.liftCandidate t ∧
+            F.tends t x ∧
+              ∀ (k : ℕ) (i : D0.Resolution.Index F t k),
+                D0.PhiTest.unitBill a t k i ≤ A * D0.Physical.standardMesh J k) :
+  (D0.PhiTest.compared s).Limits ∧
+    (D0.PhiTest.compared s).Admission ∧ (D0.PhiTest.compared s).Work ∧ (D0.PhiTest.compared s).Conclusion
+D0.PhiTest.exact_swap (n : ℕ) (f : ℕ → Prop) (eq : f 0) :
+  D0.PhiTest.swapMass (2 * n) f = 0 ↔ D0.PhiTest.mismatch (2 * n) f = 0
+D0.PhiTest.exchange_stationary {F : D0.GRFinish.Family} {A V : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l) (sep : D0.PhiTest.separates l) (t : F.Tape)
+  {r : ℝ} (hr : r < 2 * D0.PhiTest.p ^ 5) (few : ∀ᶠ (k : ℕ) in Filter.atTop, D0.PhiTest.exchanged s t k ≤ r) :
+  F.stationary t
+D0.PhiTest.one_exchange {F : D0.GRFinish.Family} {A V : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l) (t : F.Tape) :
+  (∀ (k : ℕ), D0.PhiTest.exchanged s t k = 0) ↔ (D0.PhiTest.compared s).issued t
+D0.PhiTest.exchange_value (m : ℕ) :
+  Filter.Tendsto (fun n => D0.PhiTest.swapMass (2 * n) (D0.PhiTest.untilStep m)) Filter.atTop
+    (nhds (2 * D0.PhiTest.p ^ 3 * (1 - D0.PhiTest.p ^ (2 * m + 1))))
+D0.PhiTest.tight :
+  Filter.Tendsto (fun n => D0.PhiTest.swapMass (2 * n) (D0.PhiTest.untilStep 0)) Filter.atTop
+    (nhds (2 * D0.PhiTest.p ^ 5))
+D0.PhiTest.extra_value {F : D0.GRFinish.Family} {A : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) 18} (u : D0.PhiTest.Assay a A J l) (sep : D0.PhiTest.separates l)
+  (t : F.Tape) (upper : ∀ᶠ (k : ℕ) in Filter.atTop, ∀ (i : D0.Resolution.Index F t k), D0.PhiTest.unitBill a t k i ≤ 2)
+  (scalar : Filter.Tendsto (D0.Physical.scaleBill (a.panels t)) Filter.atTop (nhds (-15 / 8))) :
+  Filter.Tendsto (D0.PhiTest.exchanged u t) Filter.atTop (nhds (2 * D0.PhiTest.p ^ 3 * (1 - D0.PhiTest.p ^ 9)))
+D0.PhiTest.from_old_subject {P : D0.Foundation.VerifiabilityNecessity.VerificationProtocol}
+  (v : D0.Foundation.VerifiabilityNecessity.VerificationContract P) {F : D0.GRFinish.Family} {A V : ℝ} {J : ℕ}
+  {l : D0.PhiTest.Log} {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l)
+  (sep : D0.PhiTest.separates l) (t : F.Tape)
+  (same : ∀ (k : ℕ), D0.PhiTest.oldSubject P (2 * D0.PhiTest.pairs l (J + k)) (D0.PhiTest.result s t k)) :
+  (D0.PhiTest.compared s).issued t ∧ F.stationary t
+D0.PhiTest.registered_separates (c : Bool) (f : ℕ → ℕ → Prop) (x y : D0.PhiTest.Path)
+  (e :
+    ∀ (n : ℕ),
+      D0.PhiTest.receipt (D0.PhiTest.actual (f n) c (D0.PhiTest.front (2 * n) x)) =
+        D0.PhiTest.receipt (D0.PhiTest.actual (f n) c (D0.PhiTest.front (2 * n) y))) :
+  x = y
+D0.PhiTest.different_subjects {P : D0.Foundation.VerifiabilityNecessity.VerificationProtocol}
+  (v : D0.Foundation.VerifiabilityNecessity.VerificationContract P) (n : ℕ) (h : 5 ≤ n) :
+  ¬D0.PhiTest.oldSubject P (2 * n) (D0.PhiTest.untilStep 4)
+D0.PhiTest.registered_counterexample :
+  D0.PhiTest.separates D0.PhiTest.readAll ∧
+    (∀ (n : ℕ),
+        D0.Foundation.VerifiabilityNecessity.VerificationContract (D0.PhiTest.registered (2 * n)) ∧
+          ∀
+            (i :
+              (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem
+                  (D0.PhiTest.registered (2 * n))).Candidate),
+            D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible
+              (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem (D0.PhiTest.registered (2 * n))) i) ∧
+      (∀ (n : ℕ) (w : D0.PhiTest.Word (2 * n)) (c i j : Bool),
+          (D0.PhiTest.registered (2 * n)).compare i j (D0.PhiTest.receipt (c, w, false))
+                (D0.PhiTest.receipt (D0.PhiTest.actual (D0.PhiTest.untilStep 4) c w)) =
+              true ↔
+            D0.PhiTest.output (D0.PhiTest.untilStep 4) c w) ∧
+        Filter.Tendsto (fun n => D0.PhiTest.swapMass (2 * n) (D0.PhiTest.untilStep 4)) Filter.atTop
+            (nhds (2 * D0.PhiTest.p ^ 3 * (1 - D0.PhiTest.p ^ 9))) ∧
+          2 * D0.PhiTest.p ^ 5 < 2 * D0.PhiTest.p ^ 3 * (1 - D0.PhiTest.p ^ 9)
+'D0.Physical.supported_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.front_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.old' does not depend on any axioms
+'D0.PhiTest.separation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.no_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.comparison_is_not_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.p_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.p_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.mass_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.both_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.mass_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.mass_shrinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.delta_shrinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.put_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.put_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.in_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.back' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.finite_iff' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.count_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.rate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.eventual_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.holds_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.signed_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.inside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.weak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.share_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.narrow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.current_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.current_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.scalar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.diff_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.diff_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.minimum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.out_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.allowance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.record_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.origin_admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.issue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.stationary_from_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.origin_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.phi_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.unchanged_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.usable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.counted_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.enough_starts' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.selected_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.automatic_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.on_actual_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.at_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.constrained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.reach_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.reach_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.measured_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.any_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.reach_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.enc_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.enc_inj' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.tag_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.read_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.tag_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.copies_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.many' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.all_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.native_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.unit_does_not_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.tiny_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.single_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.one_register' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.cross_twice' does not depend on any axioms
+'D0.PhiTest.cross_commutes' does not depend on any axioms
+'D0.PhiTest.two_registers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.cross_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.cross_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.scatter_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.pair_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.every_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.clip_ones' does not depend on any axioms
+'D0.PhiTest.old_seats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exact_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.joint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.wide_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.sheet_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.before_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.ledger_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.order_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.before_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.local_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.inside_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.local_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.late_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.original_not_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.actual_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.same_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.full_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.physical_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.actual_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.not_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.still_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.tracked_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.end_room' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.extra_multiple' depends on axioms: [propext]
+'D0.PhiTest.same_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.early_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.fixed_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.same_relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.trace_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.moving_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.separates_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.can_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.full_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.paid_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.all_pulses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.detection_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.positive_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.actual_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.unit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.avg_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.tail_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.tail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.geometric_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.yes_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.zero_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.identical_replays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.all_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.large_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.unanimous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.assign_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.signed_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.actual_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.inherited_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.equal_preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.neutral_pair' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.swap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.plain_can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exact_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.swap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.fixed_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.unbounded_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.balance_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.assay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.finite_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.peak_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.peak_from_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.agreement_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.reproducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.reads_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.compared_issued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.compared_admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.afford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.agreement_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.start_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.undo' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.additive' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.continued' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.toggled' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.relative_question' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.changed_test' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.relabel_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.finite_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exchange_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exchange_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.one_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.contraction_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exact_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.feedback_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.fixed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.swap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exchange_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.extra_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.agreement_by_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.from_old_subject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.recoverable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.register_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.both_truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.registered_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.different_subjects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.registered_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

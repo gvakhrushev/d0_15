@@ -67,9 +67,9 @@ theorem relays_iff {n : ℕ} (P Q : Relays n) :
 
 /-- Exchange precisely the two set differences. All common positions stay
 fixed. The proof works for any bijection between the differences. -/
-theorem one_layer (n : ℕ) :
-    reaches (n := n) (fun p => Function.Involutive p) := by
-  intro A B same
+theorem supported_exchange {n : ℕ} (A B : Finset (Fin n)) (same : A.card = B.card) :
+    ∃ p : Equiv.Perm (Fin n), Function.Involutive p ∧ A.image p = B ∧
+      ∀ x, x ∉ A → x ∉ B → p x = x := by
   let D := A \ B
   let E := B \ A
   obtain ⟨p,h⟩ := (exact_same_ranks D E).mpr (Finset.card_sdiff_comm same)
@@ -90,7 +90,7 @@ theorem one_layer (n : ℕ) :
     by_cases e : x ∈ E
     · simp [f,d,e,toD x e]
     simp [f,d,e]
-  refine ⟨invol.toPerm f,invol,Finset.eq_of_subset_of_card_le ?_ ?_⟩
+  refine ⟨invol.toPerm f,invol,Finset.eq_of_subset_of_card_le ?_ ?_,?_⟩
   · intro y hit
     obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hit
     change f x ∈ B
@@ -102,6 +102,16 @@ theorem one_layer (n : ℕ) :
     have b : x ∉ E := fun t => (Finset.mem_sdiff.mp t).2 hx
     simpa [f,d,b] using a
   · rw [Finset.card_image_of_injective _ (invol.toPerm f).injective,same]
+
+  · intro x ha hb
+    change f x = x
+    simp [f,D,E,ha,hb]
+
+theorem one_layer (n : ℕ) :
+    reaches (n := n) (fun p => Function.Involutive p) := by
+  intro A B same
+  obtain ⟨p,h,e,_⟩ := supported_exchange A B same
+  exact ⟨p,h,e⟩
 
 def exchanges (r : Reading) (w : Plan r) :=
   Function.Involutive w.1 ∧ Function.Involutive w.2.1

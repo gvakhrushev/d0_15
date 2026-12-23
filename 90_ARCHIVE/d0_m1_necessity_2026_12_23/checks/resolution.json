@@ -1,0 +1,438 @@
+{
+  "blocks": [
+    {
+      "active": [
+        1,
+        0
+      ],
+      "histories": 1048576,
+      "letters": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "live_names": 101920,
+      "remaining_mass": [
+        1720152,
+        -2783264
+      ]
+    },
+    {
+      "active": [
+        -1,
+        2
+      ],
+      "histories": 262144,
+      "letters": [
+        2,
+        4,
+        6
+      ],
+      "live_names": 184016,
+      "remaining_mass": [
+        93450,
+        -151204
+      ]
+    }
+  ],
+  "centres": [
+    {
+      "joint_mass_through_here": [
+        1,
+        0
+      ],
+      "lost_here": [
+        0,
+        0
+      ],
+      "n": 64,
+      "profile": "extra"
+    },
+    {
+      "joint_mass_through_here": [
+        1,
+        0
+      ],
+      "lost_here": [
+        0,
+        0
+      ],
+      "n": 64,
+      "profile": "wave"
+    },
+    {
+      "joint_mass_through_here": [
+        252,
+        -407
+      ],
+      "lost_here": [
+        -251,
+        407
+      ],
+      "n": 64,
+      "profile": "tight"
+    },
+    {
+      "joint_mass_through_here": [
+        -1596,
+        2584
+      ],
+      "lost_here": [
+        1597,
+        -2584
+      ],
+      "n": 256,
+      "profile": "extra"
+    },
+    {
+      "joint_mass_through_here": [
+        1,
+        0
+      ],
+      "lost_here": [
+        0,
+        0
+      ],
+      "n": 256,
+      "profile": "wave"
+    },
+    {
+      "joint_mass_through_here": [
+        -2741017,
+        4435059
+      ],
+      "lost_here": [
+        3011,
+        -4871
+      ],
+      "n": 256,
+      "profile": "tight"
+    },
+    {
+      "joint_mass_through_here": [
+        -342508364,
+        554190176
+      ],
+      "lost_here": [
+        -59288,
+        95930
+      ],
+      "n": 1024,
+      "profile": "extra"
+    },
+    {
+      "joint_mass_through_here": [
+        1,
+        0
+      ],
+      "lost_here": [
+        0,
+        0
+      ],
+      "n": 1024,
+      "profile": "wave"
+    },
+    {
+      "joint_mass_through_here": [
+        -381249632525,
+        616874863624
+      ],
+      "lost_here": [
+        -38443,
+        62203
+      ],
+      "n": 1024,
+      "profile": "tight"
+    },
+    {
+      "joint_mass_through_here": [
+        1844174980490588,
+        -2983937799635944
+      ],
+      "lost_here": [
+        1488190,
+        -2407942
+      ],
+      "n": 4096,
+      "profile": "extra"
+    },
+    {
+      "joint_mass_through_here": [
+        1,
+        0
+      ],
+      "lost_here": [
+        0,
+        0
+      ],
+      "n": 4096,
+      "profile": "wave"
+    },
+    {
+      "joint_mass_through_here": [
+        708237309897652048,
+        -1145952039515193325
+      ],
+      "lost_here": [
+        513449,
+        -830777
+      ],
+      "n": 4096,
+      "profile": "tight"
+    },
+    {
+      "joint_mass_through_here": [
+        211191914607842913833168,
+        -341715695984655254693904
+      ],
+      "lost_here": [
+        -31652099,
+        51214172
+      ],
+      "n": 16384,
+      "profile": "extra"
+    },
+    {
+      "joint_mass_through_here": [
+        1,
+        0
+      ],
+      "lost_here": [
+        0,
+        0
+      ],
+      "n": 16384,
+      "profile": "wave"
+    },
+    {
+      "joint_mass_through_here": [
+        18153692828136582906519108,
+        -29373292017250194576635923
+      ],
+      "lost_here": [
+        -7084570,
+        11463076
+      ],
+      "n": 16384,
+      "profile": "tight"
+    },
+    {
+      "joint_mass_through_here": [
+        -470896535747759006667284136196032,
+        761926600024453953815415878226176
+      ],
+      "lost_here": [
+        616276441,
+        -997156228
+      ],
+      "n": 65536,
+      "profile": "extra"
+    },
+    {
+      "joint_mass_through_here": [
+        1,
+        0
+      ],
+      "lost_here": [
+        0,
+        0
+      ],
+      "n": 65536,
+      "profile": "wave"
+    },
+    {
+      "joint_mass_through_here": [
+        -6581281359944773293263133377005954,
+        10648736929916773977861903808019551
+      ],
+      "lost_here": [
+        100201180,
+        -162128914
+      ],
+      "n": 65536,
+      "profile": "tight"
+    }
+  ],
+  "meter": {
+    "quarter_price": [
+      {
+        "a": 32,
+        "all_ranks": true,
+        "k": 0,
+        "keep_one": false,
+        "m": 8
+      },
+      {
+        "a": 38685626227668133590597632,
+        "all_ranks": true,
+        "k": 1,
+        "keep_one": false,
+        "m": 9671406556917033397649408
+      },
+      {
+        "a": 46768052394588893382517914646921056628989841375232,
+        "all_ranks": true,
+        "k": 2,
+        "keep_one": false,
+        "m": 11692013098647223345629478661730264157247460343808
+      },
+      {
+        "a": 56539106072908298546665520023773392506479484700019806659891398441363832832,
+        "all_ranks": true,
+        "k": 3,
+        "keep_one": false,
+        "m": 14134776518227074636666380005943348126619871175004951664972849610340958208
+      },
+      {
+        "a": 68351585149469122636640694597425667667286544715412888638305331450311031224980497600734786781970432,
+        "all_ranks": true,
+        "k": 4,
+        "keep_one": false,
+        "m": 17087896287367280659160173649356416916821636178853222159576332862577757806245124400183696695492608
+      },
+      {
+        "a": 82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032,
+        "all_ranks": true,
+        "k": 5,
+        "keep_one": false,
+        "m": 20657999024695268717247353376024094994637646342633788102645274852325180976134729557037162826241102651487225375781979947008
+      }
+    ],
+    "tables": [
+      {
+        "admitted": 5,
+        "depth": 1,
+        "k_zero": false,
+        "line_bit_tests": 4320,
+        "registrations": 2,
+        "tested_groups": 6
+      },
+      {
+        "admitted": 14,
+        "depth": 2,
+        "k_zero": false,
+        "line_bit_tests": 17280,
+        "registrations": 4,
+        "tested_groups": 20
+      },
+      {
+        "admitted": 44,
+        "depth": 3,
+        "k_zero": false,
+        "line_bit_tests": 69120,
+        "registrations": 8,
+        "tested_groups": 72
+      },
+      {
+        "admitted": 152,
+        "depth": 4,
+        "k_zero": false,
+        "line_bit_tests": 276480,
+        "registrations": 16,
+        "tested_groups": 272
+      },
+      {
+        "admitted": 560,
+        "depth": 5,
+        "k_zero": true,
+        "line_bit_tests": 1105920,
+        "registrations": 32,
+        "tested_groups": 1056
+      }
+    ]
+  },
+  "pulses": {
+    "energy": 14,
+    "filters_times_apertures": 126,
+    "signed_entries": 299592
+  },
+  "readout": {
+    "actions": 240,
+    "first_difference": [
+      {
+        "depth": 0,
+        "pointwise_gap": 1,
+        "weighted_gap": [
+          1,
+          0
+        ]
+      },
+      {
+        "depth": 1,
+        "pointwise_gap": 1,
+        "weighted_gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "depth": 2,
+        "pointwise_gap": 1,
+        "weighted_gap": [
+          1,
+          -1
+        ]
+      },
+      {
+        "depth": 3,
+        "pointwise_gap": 1,
+        "weighted_gap": [
+          -1,
+          2
+        ]
+      },
+      {
+        "depth": 4,
+        "pointwise_gap": 1,
+        "weighted_gap": [
+          2,
+          -3
+        ]
+      },
+      {
+        "depth": 5,
+        "pointwise_gap": 1,
+        "weighted_gap": [
+          -3,
+          5
+        ]
+      },
+      {
+        "depth": 6,
+        "pointwise_gap": 1,
+        "weighted_gap": [
+          5,
+          -8
+        ]
+      },
+      {
+        "depth": 7,
+        "pointwise_gap": 1,
+        "weighted_gap": [
+          -8,
+          13
+        ]
+      },
+      {
+        "depth": 8,
+        "pointwise_gap": 1,
+        "weighted_gap": [
+          13,
+          -21
+        ]
+      },
+      {
+        "depth": 9,
+        "pointwise_gap": 1,
+        "weighted_gap": [
+          -21,
+          34
+        ]
+      }
+    ],
+    "partitions": 15,
+    "refinements": 60
+  },
+  "ring": "a+b*p, p^2=1-p"
+}

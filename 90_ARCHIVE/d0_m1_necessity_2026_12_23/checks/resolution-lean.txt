@@ -1,0 +1,321 @@
+D0.PhiTest.subject_is_issue {F : D0.GRFinish.Family} {V A : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l)
+  {P : D0.Foundation.VerifiabilityNecessity.VerificationProtocol}
+  (v : D0.Foundation.VerifiabilityNecessity.VerificationContract P) (t : F.Tape) :
+  (∀ (k : ℕ), D0.PhiTest.oldSubject P (2 * D0.PhiTest.pairs l (J + k)) (D0.PhiTest.result s t k)) ↔
+    (D0.PhiTest.compared s).issued t
+D0.PhiTest.same_rule_iff {F : D0.GRFinish.Family} {V A : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l) (sep : D0.PhiTest.separates l) (t : F.Tape)
+  (v : 0 < V) :
+  Filter.Tendsto (D0.PhiTest.conflict s t) Filter.atTop (nhds 0) ↔
+    Filter.Tendsto (D0.Resolution.peak V 0 F t) Filter.atTop (nhds 0)
+D0.PhiTest.pulse_iff {I : Type} [Fintype I] {η : ℝ} (positive : 0 < η) (y : I → ℝ) (live : 0 < D0.PhiTest.energy y)
+  (n : ℕ) (f : ℕ → Prop) (ε : ℝ) :
+  (∃ r, D0.PhiTest.lostOnFailure f r ∧ D0.PhiTest.defect η y r ≤ ε * (η * D0.PhiTest.energy y)) ↔
+    1 - D0.PhiTest.yes n f ≤ ε
+D0.PhiTest.one_pulse {F : D0.GRFinish.Family} {V A : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l) (t : F.Tape) (u : D0.PhiTest.Pulses s t)
+  (eq :
+    ∀ (k : ℕ) (w : D0.PhiTest.Word (2 * D0.PhiTest.pairs l (J + k))) (i : Fin (u k).dim),
+      (u k).current w i = D0.PhiTest.activeLift (u k).η (u k).old w i) :
+  (D0.PhiTest.compared s).issued t
+D0.PhiTest.relative_limit {F : D0.GRFinish.Family} {V A : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l) (t : F.Tape) (u : D0.PhiTest.Pulses s t)
+  (tiny : Filter.Tendsto (fun k => D0.PhiTest.signalRatio (u k)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (D0.PhiTest.refused s t) Filter.atTop (nhds 0)
+D0.PhiTest.persists_iff {loss : ℕ → ℝ} {θ : ℝ} (low : ∀ (k : ℕ), 0 ≤ loss k) (high : ∀ (k : ℕ), loss k < 1)
+  (pos : 0 < θ) (le : θ ≤ 1) : D0.PhiTest.persists loss θ ↔ Summable loss
+D0.PhiTest.vanishing_branch {θ : ℝ} (m : ℕ) (pos : 0 < θ) (le : θ ≤ 1) :
+  have u := fun j => 1 - D0.PhiTest.yes (2 * j) (D0.PhiTest.untilStep m);
+  (∀ (k : ℕ), 0 < D0.PhiTest.remaining u θ k) ∧ Filter.Tendsto (D0.PhiTest.remaining u θ) Filter.atTop (nhds 0)
+D0.PhiTest.signal_or_history {F : D0.GRFinish.Family} {V A : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l) (t : F.Tape)
+  (visible :
+    (∃ u, Filter.Tendsto (fun k => D0.PhiTest.signalRatio (u k)) Filter.atTop (nhds 0)) ∨
+      ∃ θ, 0 < θ ∧ D0.PhiTest.persists (D0.PhiTest.refused s t) θ) :
+  Filter.Tendsto (D0.PhiTest.refused s t) Filter.atTop (nhds 0)
+D0.PhiTest.unchanged_family {F : D0.GRFinish.Family} {V A : ℝ} {J : ℕ} {l : D0.PhiTest.Log}
+  {a : D0.Physical.Sequence F (fun x => 0) V} (s : D0.PhiTest.Assay a A J l) (chart : D0.Physical.ChartData F)
+  (sep : D0.PhiTest.separates l) (v : 0 < V) (nonneg : 0 ≤ A)
+  (mesh : ∀ (k : ℕ), 2 ^ (J + k) * (3 * A * D0.Physical.standardMesh J k) ≤ V)
+  (samples :
+    ∀ (x : F.Field),
+      (∀ (i : Fin 42) (u : chart.Test), chart.E x i u = 0) →
+        ∃ t,
+          F.liftCandidate t ∧
+            F.tends t x ∧
+              ∀ (k : ℕ) (i : D0.Resolution.Index F t k), D0.PhiTest.unitBill a t k i ≤ A * D0.Physical.standardMesh J k)
+  (allowed : ∀ (t : F.Tape), F.liftCandidate t → F.available t → (D0.PhiTest.compared s).issued t → F.issued t)
+  (raw : ∀ (t : F.Tape), F.issued t → Filter.Tendsto (D0.PhiTest.refused s t) Filter.atTop (nhds 0)) :
+  F.Work ∧ F.Conclusion
+D0.PhiTest.resolution_iff {Y : Type} [MetricSpace Y] (l : D0.PhiTest.Log) (q : D0.PhiTest.Path → Y) :
+  D0.PhiTest.resolved l q ↔ Continuous q ∧ D0.PhiTest.distinguishes l q
+D0.PhiTest.old_cost_exact (k : ℕ) (x : D0.PhiTest.Path) :
+  (D0.PhiTest.detection (D0.PhiTest.profile x) k (0, 0, true) -
+          D0.PhiTest.detection (D0.PhiTest.profile x) k (0, 0, false)) /
+        ↑(D0.PhiTest.copies k) =
+      D0.PhiTest.paidAnswer x ∧
+    (D0.PhiTest.expanded (D0.PhiTest.profile x) k).normalized =
+      D0.M1Test.component (D0.PhiTest.paidAnswer x) ∘SL D0.M1Test.project k
+D0.PhiTest.perfect_is_not_zero :
+  D0.Foundation.VerifiabilityNecessity.VerificationContract D0.PhiTest.protocol ∧
+    (∀ (line : (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem D0.PhiTest.protocol).Candidate),
+        D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible
+          (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem D0.PhiTest.protocol) line) ∧
+      D0.PhiTest.separates D0.PhiTest.readAll ∧
+        D0.PhiTest.resolved D0.PhiTest.readAll D0.PhiTest.paidAnswer ∧
+          D0.PhiTest.openClock.Admission ∧
+            D0.PhiTest.openClock.Work ∧
+              (∃ x,
+                  D0.PhiTest.openClock.issued (D0.PhiTest.profile x) ∧
+                    D0.PhiTest.paidAnswer x = -1 ∧ ¬D0.PhiTest.openClock.stationary (D0.PhiTest.profile x)) ∧
+                ¬D0.PhiTest.openClock.Conclusion
+D0.PhiTest.one_failed_address {F : D0.GRFinish.Family} (g : F.Conclusion) (a : F.Admission) (t : F.Tape) (x : F.Field)
+  (candidate : F.liftCandidate t) (tx : F.tends t x) (wrong : ¬F.solves x) :
+  ∃ k i,
+    ↑(D0.Physical.ask F t k i).last.card <
+      |↑(D0.Physical.ask F t k i).left.card - ↑(D0.Physical.ask F t k i).right.card|
+D0.PhiTest.extension_obstruction {F G : D0.GRFinish.Family} {t : F.Tape} {x : F.Field} (oldOK : F.least t)
+  (tx : F.tends t x) (bad : ¬F.solves x) {u : G.Tape} {y : G.Field} (candidate : F.liftCandidate t → G.liftCandidate u)
+  (access : F.available t → G.available u) (limit : F.tends t x → G.tends u y) (equations : G.solves y → F.solves x)
+  (take : G.Admission) : ¬G.Conclusion ∧ ¬(G.Work ∧ G.Limits)
+D0.PhiTest.no_information_rescue {G : D0.GRFinish.Family} (u : G.Tape) (y : G.Field) (keep : G.liftCandidate u)
+  (answers : D0.PhiTest.openClock.available (false, true) → G.available u) (limit : G.tends u y)
+  (same : G.solves y → D0.PhiTest.openClock.solves (false, true)) (take : G.Admission) :
+  ¬G.Conclusion ∧ ¬(G.Work ∧ G.Limits)
+D0.PhiTest.band_obstruction {F : D0.GRFinish.Family} {V : ℝ} (v : 0 < V) (a : D0.Physical.Sequence F (fun x => 0) V)
+  (t : F.Tape) (x : F.Field) (candidate : F.liftCandidate t) (tx : F.tends t x) (wrong : ¬F.solves x)
+  (read : ∀ (k : ℕ) (i : D0.Resolution.Index F t k), D0.PhiTest.unitBill a t k i ≤ V) (admission : F.Admission) :
+  ¬F.Conclusion ∧ ¬(F.Work ∧ F.Limits) ∧ ¬F.Limits
+D0.PhiTest.veto_iff (l : D0.PhiTest.Log) (S : Set D0.PhiTest.Path) :
+  D0.PhiTest.finiteChecks l S ↔
+    IsClosed S ∧ ∀ (x y : D0.PhiTest.Path), (∀ (k : ℕ), D0.PhiTest.seen l k x = D0.PhiTest.seen l k y) → x ∈ S → y ∈ S
+D0.PhiTest.any_closed_band {Y : Type} [MetricSpace Y] {l : D0.PhiTest.Log} {q : D0.PhiTest.Path → Y}
+  (good : D0.PhiTest.resolved l q) {B : Set Y} (closed : IsClosed B) : D0.PhiTest.finiteChecks l (q ⁻¹' B)
+D0.PhiTest.calibrated_band (r e : ℕ → ℝ) (q b : ℝ) (error : ∀ (k : ℕ), |r k - q| ≤ e k)
+  (tiny : Filter.Tendsto e Filter.atTop (nhds 0)) : (∀ (k : ℕ), |r k| ≤ b + e k) ↔ |q| ≤ b
+D0.PhiTest.recorded_price (x : D0.PhiTest.Path) (k : ℕ) :
+  (∀ (sign : Bool),
+      (D0.PhiTest.trace (D0.PhiTest.sampleEvent x k sign)).2.2.1 = ↑(D0.PhiTest.seen D0.PhiTest.readAll k x)) ∧
+    (↑(D0.PhiTest.trace (D0.PhiTest.sampleEvent x k true)).2.2.2.2 -
+            ↑(D0.PhiTest.trace (D0.PhiTest.sampleEvent x k false)).2.2.2.2) /
+          ↑(D0.PhiTest.copies k) =
+        D0.PhiTest.paidAnswer x ∧
+      (D0.PhiTest.expanded (D0.PhiTest.profile x) k).normalized =
+        D0.M1Test.component (D0.PhiTest.paidAnswer x) ∘SL D0.M1Test.project k
+D0.PhiTest.constant_resolution {F : D0.GRFinish.Family} {j : ℕ → ℕ} {V : ℝ} (l : D0.PhiTest.Log)
+  (t : D0.PhiTest.Path → F.Tape) (a : (x : D0.PhiTest.Path) → (k : ℕ) → D0.Physical.Panel F (t x) k (j k) V) {X : Type}
+  (r : D0.PhiTest.Path → D0.Physical.Component X) (loc : X) (D L : D0.PhiTest.Path → ℝ)
+  (volume : ∀ (x : D0.PhiTest.Path), 0 < D x) (ruler : ∀ (x : D0.PhiTest.Path), 0 < L x)
+  (law :
+    ∀ (x : D0.PhiTest.Path),
+      Filter.Tendsto (D0.Physical.scaleBill (a x)) Filter.atTop (nhds (3 * D x * (r x).b₀ loc / L x)))
+  (u : (k : ℕ) → Fin (l.size k + 1) → ℝ)
+  (paid :
+    ∀ (k : ℕ) (x : D0.PhiTest.Path),
+      u k (D0.PhiTest.seen l k x) = -L x / (2 * D x * (r x).scale loc) * D0.Physical.scaleBill (a x) k) :
+  (D0.PhiTest.resolved l fun x => (r x).c) ↔ Continuous fun x => (r x).c
+'D0.PhiTest.subject_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.rejection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.subject_is_issue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.refusal_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.conflict_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.rare_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.small_refusal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.same_rule_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.lift_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.missed_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exact_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.pulse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.refuse_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.kept_pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.one_pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.relative_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.response_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.progress_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.positive_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.persists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.no_positive_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.vanishing_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.keeps_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.signal_or_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.old_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.unchanged_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.stage_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.resolution_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.observed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.old_cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exact_on_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.perfect_is_not_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.still_decodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.compulsory_refusal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.one_failed_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.extension_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.old_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.no_information_rescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.band_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.veto_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.any_closed_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.calibrated_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.recorded_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.constant_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+D0.PhiTest.true_width (k : ℕ) (x y : D0.PhiTest.Path)
+  (eq : D0.PhiTest.seen D0.PhiTest.readAll k x = D0.PhiTest.seen D0.PhiTest.readAll k y) :
+  dist (D0.PhiTest.priceFraction x) (D0.PhiTest.priceFraction y) ≤ (1 / 2) ^ D0.PhiTest.bits k
+D0.PhiTest.actual_resolution : D0.PhiTest.resolved D0.PhiTest.readAll D0.PhiTest.priceFraction
+D0.PhiTest.never_perfect (k : ℕ) :
+  (D0.PhiTest.seen D0.PhiTest.readAll k fun x => false) = D0.PhiTest.seen D0.PhiTest.readAll k (D0.PhiTest.after k) ∧
+    (D0.PhiTest.priceFraction fun x => false) ≠ D0.PhiTest.priceFraction (D0.PhiTest.after k)
+D0.PhiTest.every_return (x : D0.PhiTest.Path) (k : ℕ) (i : Fin 74) (s : Bool) :
+  D0.Physical.safe (D0.PhiTest.measureAt x k i s) (D0.PhiTest.meterPlan x k i s)
+D0.PhiTest.both_meters (x : D0.PhiTest.Path) (k : ℕ) (c : Fin (k + 1)) (i : Fin 74) (s : Bool) :
+  ∑ t, (D0.PhiTest.trace (D0.PhiTest.transaction x k (c, i, s) t)).1.length = (D0.PhiTest.measureAt x k i s).left.card ∧
+    D0.PhiTest.readPaper x k (c, i, s) = ↑(D0.PhiTest.measureAt x k i s).left.card
+D0.PhiTest.paper_kept (x : D0.PhiTest.Path) (k : ℕ) :
+  D0.M1Test.restriction (D0.PhiTest.keepTags k) * D0.M1Test.detector (D0.PhiTest.paper x (k + 1)) =
+      D0.M1Test.detector (D0.PhiTest.paper x k) * D0.M1Test.restriction (D0.PhiTest.keepTags k) ∧
+    D0.M1Test.restriction (D0.PhiTest.keepTags k) * D0.M1Test.response (D0.PhiTest.paper x (k + 1)) =
+      D0.M1Test.response (D0.PhiTest.paper x k) * D0.M1Test.restriction (D0.PhiTest.keepTags k)
+D0.PhiTest.same_registration (k : ℕ) (x y : D0.PhiTest.Path) :
+  D0.PhiTest.readPaper x k (0, 0, false) = D0.PhiTest.readPaper y k (0, 0, false) ↔
+    D0.PhiTest.seen D0.PhiTest.readAll k x = D0.PhiTest.seen D0.PhiTest.readAll k y
+D0.PhiTest.whole_bill (x : D0.PhiTest.Path) (k : ℕ) (v : D0.M1Test.Bank k) :
+  (D0.PhiTest.billStage x k).paid v =
+    ∑ c, ∑ i, (D0.PhiTest.readPaper x k (c, i, true) - D0.PhiTest.readPaper x k (c, i, false)) * v c i
+D0.PhiTest.calibrated_meter (x : D0.PhiTest.Path) (k : ℕ) :
+  (D0.PhiTest.billStage x k).normalized = (D0.PhiTest.billStage x k).pull
+D0.PhiTest.exact_diameter (k : ℕ) :
+  (∀ (x y : D0.PhiTest.Path),
+      D0.PhiTest.readPaper x k (0, 0, false) = D0.PhiTest.readPaper y k (0, 0, false) →
+        dist (D0.PhiTest.priceFraction x) (D0.PhiTest.priceFraction y) ≤ (1 / 2) ^ D0.PhiTest.bits k) ∧
+    ∃ x y,
+      D0.PhiTest.readPaper x k (0, 0, false) = D0.PhiTest.readPaper y k (0, 0, false) ∧
+        dist (D0.PhiTest.priceFraction x) (D0.PhiTest.priceFraction y) = (1 / 2) ^ D0.PhiTest.bits k
+D0.PhiTest.exactly_stationary (x : D0.PhiTest.Path) : D0.PhiTest.growing.stationary x ↔ ∀ (n : ℕ), x n = false
+D0.PhiTest.growing_failure :
+  D0.Foundation.VerifiabilityNecessity.VerificationContract D0.PhiTest.protocol ∧
+    (∀ (line : (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem D0.PhiTest.protocol).Candidate),
+        D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible
+          (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem D0.PhiTest.protocol) line) ∧
+      D0.PhiTest.separates D0.PhiTest.readAll ∧
+        D0.PhiTest.resolved D0.PhiTest.readAll D0.PhiTest.priceFraction ∧
+          (∀ (k : ℕ),
+              ∃ x y,
+                D0.PhiTest.readPaper x k (0, 0, false) = D0.PhiTest.readPaper y k (0, 0, false) ∧
+                  dist (D0.PhiTest.priceFraction x) (D0.PhiTest.priceFraction y) = (1 / 2) ^ D0.PhiTest.bits k) ∧
+            D0.PhiTest.growing.Admission ∧
+              D0.PhiTest.growing.Work ∧
+                (∀ (x : D0.PhiTest.growing.Tape), D0.PhiTest.growing.issued x) ∧
+                  ¬D0.PhiTest.growing.Limits ∧ ¬D0.PhiTest.growing.Conclusion
+D0.PhiTest.exact_permission (b : D0.PhiTest.Grouping) (x : D0.PhiTest.Path) :
+  (D0.PhiTest.guarded b).issued x ↔ ∀ (k : ℕ), D0.PhiTest.digits x (D0.PhiTest.bits k) ≤ D0.PhiTest.roomLeft b k
+D0.PhiTest.survives_if_bounded (b : D0.PhiTest.Grouping) (bad : ¬D0.PhiTest.fine b) :
+  ∃ x, (D0.PhiTest.guarded b).issued x ∧ 0 < D0.PhiTest.priceFraction x
+D0.PhiTest.full_classification (b : D0.PhiTest.Grouping) :
+  (D0.PhiTest.guarded b).Admission ∧
+    (D0.PhiTest.guarded b).Work ∧
+      ((D0.PhiTest.guarded b).Limits ↔ D0.PhiTest.fine b) ∧ ((D0.PhiTest.guarded b).Conclusion ↔ D0.PhiTest.fine b)
+D0.PhiTest.arb_late (b : D0.PhiTest.Grouping) :
+  D0.PhiTest.fine b ↔ ∀ (n : ℕ) (ε : ℝ), 0 < ε → ∃ k ≥ n, D0.PhiTest.aperture b k < ε
+D0.PhiTest.two_endpoints :
+  (D0.PhiTest.guarded D0.PhiTest.keepOne).stage = (D0.PhiTest.guarded D0.PhiTest.allRanks).stage ∧
+    (D0.PhiTest.guarded D0.PhiTest.keepOne).equation = (D0.PhiTest.guarded D0.PhiTest.allRanks).equation ∧
+      (D0.PhiTest.guarded D0.PhiTest.keepOne).tends = (D0.PhiTest.guarded D0.PhiTest.allRanks).tends ∧
+        (D0.PhiTest.guarded D0.PhiTest.keepOne).Conclusion ∧ ¬(D0.PhiTest.guarded D0.PhiTest.allRanks).Conclusion
+D0.PhiTest.field_from_cuts {F : D0.GRFinish.Family} {V : ℝ} {q : ℕ → ℕ} {u : ℕ → ℝ} (b : D0.PhiTest.Blocks F)
+  (a : D0.Physical.Sequence F q V) (c : D0.Physical.ChartData F) (t : F.Tape) (x : F.Field) (tx : F.tends t x)
+  (ok : D0.PhiTest.passed b t)
+  (high : ∀ᶠ (k : ℕ) in Filter.atTop, ∀ (i : D0.Resolution.Index F t k), D0.PhiTest.allowance b q V t k i ≤ u k)
+  (small : D0.PhiTest.smallCuts u) : c.Y t x = 0 ∧ F.solves x
+D0.PhiTest.field_test_iff {F : D0.GRFinish.Family} {V : ℝ} {q : ℕ → ℕ} {u : ℕ → ℝ} (b : D0.PhiTest.Blocks F)
+  (a : D0.Physical.Sequence F q V) (c : D0.Physical.ChartData F) (band : D0.PhiTest.commonBand b q V u)
+  (near : D0.PhiTest.smallAlternatives a) :
+  (∀ (t : F.Tape) (x : F.Field), F.tends t x → D0.PhiTest.passed b t → F.solves x) ↔ D0.PhiTest.smallCuts u
+D0.PhiTest.field_image {F : D0.GRFinish.Family} {V : ℝ} {q : ℕ → ℕ} {u : ℕ → ℝ} (b : D0.PhiTest.Blocks F)
+  (a : D0.Physical.Sequence F q V) (c : D0.Physical.ChartData F) (band : D0.PhiTest.commonBand b q V u)
+  (fine : D0.PhiTest.smallCuts u)
+  (samples :
+    ∀ (x : F.Field),
+      (∀ (i : Fin 42) (v : c.Test), c.E x i v = 0) →
+        ∃ t,
+          F.liftCandidate t ∧
+            F.tends t x ∧
+              ∀ᶠ (k : ℕ) in Filter.atTop,
+                ∀ (i : D0.Resolution.Index F t k), |(a.panels t k).dK i / (a.panels t k).U| ≤ u k)
+  (x : F.Field) : F.solves x ↔ ∃ t, F.liftCandidate t ∧ F.tends t x ∧ D0.PhiTest.passed b t
+D0.PhiTest.complete_band {F : D0.GRFinish.Family} {V : ℝ} {q : ℕ → ℕ} {u : ℕ → ℝ} (b : D0.PhiTest.Blocks F)
+  (a : D0.Physical.Sequence F q V) (c : D0.Physical.ChartData F) (band : D0.PhiTest.commonBand b q V u)
+  (tiny : Filter.Tendsto u Filter.atTop (nhds 0))
+  (samples :
+    ∀ (x : F.Field),
+      (∀ (i : Fin 42) (v : c.Test), c.E x i v = 0) →
+        ∃ t,
+          F.liftCandidate t ∧
+            F.tends t x ∧
+              ∀ (k : ℕ) (i : D0.Resolution.Index F t k),
+                have r := a.panels t k;
+                |r.dK i / r.U - r.signed i| + |r.signed i| ≤ D0.PhiTest.allowance b q V t k i) :
+  (D0.PhiTest.atOrigin b).Limits ∧
+    (D0.PhiTest.atOrigin b).Admission ∧ (D0.PhiTest.atOrigin b).Work ∧ (D0.PhiTest.atOrigin b).Conclusion
+'D0.PhiTest.digits_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.digits_agree' depends on axioms: [Quot.sound]
+'D0.PhiTest.width_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.price_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.true_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.ruler_grows' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.actual_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.lower_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.never_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.tick_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.between_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.measured_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.interval_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.every_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.every_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.paper_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.read_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.transaction_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.both_meters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.digits_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.same_registration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.whole_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.calibrated_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.actual_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exact_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.always_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.always_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.admitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.zero_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exactly_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.growing_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.in_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.group_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.room_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.exact_permission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.aperture_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.need_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.can_stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.no_issue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.zero_if_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.survives_if_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.fine_iff_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.both_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.guarded_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.zero_from_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.guarded_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.full_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.arb_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.two_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.along_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.along_observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.late_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.passed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.field_from_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.survives_on_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.field_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.field_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.complete_band' depends on axioms: [propext, Classical.choice, Quot.sound]

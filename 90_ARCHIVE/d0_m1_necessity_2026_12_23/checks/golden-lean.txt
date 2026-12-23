@@ -1,0 +1,173 @@
+D0.PhiTest.gold_interval (x : D0.PhiTest.Path) (n : ℕ) :
+  D0.PhiTest.basePrice x n ≤ D0.PhiTest.goldPrice x ∧ D0.PhiTest.goldPrice x ≤ D0.PhiTest.topPrice x n
+D0.PhiTest.late_value (r : ℕ) : D0.PhiTest.goldPrice (D0.PhiTest.goldenTail r) = D0.PhiTest.p ^ r
+D0.PhiTest.stamp_front (x y : D0.PhiTest.Path) (k : ℕ) :
+  D0.PhiTest.stamp x k = D0.PhiTest.stamp y k ↔ D0.PhiTest.front (k + 1) x = D0.PhiTest.front (k + 1) y
+D0.PhiTest.stamp_estimate (x : D0.PhiTest.Path) (k : ℕ) :
+  0 ≤ D0.PhiTest.stamped x k ∧
+    D0.PhiTest.stamped x k ≤ D0.PhiTest.goldPrice x ∧
+      D0.PhiTest.goldPrice x ≤ D0.PhiTest.stamped x k + ((1 / 2) ^ D0.PhiTest.bits k + D0.PhiTest.p ^ (k + 1))
+D0.PhiTest.stamped_limit (x : D0.PhiTest.Path) :
+  Filter.Tendsto (D0.PhiTest.stamped x) Filter.atTop (nhds (D0.PhiTest.goldPrice x))
+D0.PhiTest.golden_kept (x : D0.PhiTest.Path) (k : ℕ) :
+  D0.M1Test.restriction (D0.PhiTest.keepTags k) * D0.M1Test.detector (D0.PhiTest.goldenPaper x (k + 1)) =
+      D0.M1Test.detector (D0.PhiTest.goldenPaper x k) * D0.M1Test.restriction (D0.PhiTest.keepTags k) ∧
+    D0.M1Test.restriction (D0.PhiTest.keepTags k) * D0.M1Test.response (D0.PhiTest.goldenPaper x (k + 1)) =
+      D0.M1Test.response (D0.PhiTest.goldenPaper x k) * D0.M1Test.restriction (D0.PhiTest.keepTags k)
+D0.PhiTest.golden_charge (x : D0.PhiTest.Path) (k : ℕ) (c : Fin (k + 1)) (i : Fin 74) (s : Bool) :
+  have r := D0.PhiTest.measureAt (D0.PhiTest.inputAt x k) k i s;
+  ∑ t, (D0.PhiTest.trace (D0.PhiTest.transaction (D0.PhiTest.inputAt x k) k (c, i, s) t)).1.length = r.left.card ∧
+    D0.PhiTest.goldenRead x k (c, i, s) = ↑r.left.card
+D0.PhiTest.golden_bill (x : D0.PhiTest.Path) (k : ℕ) (v : D0.M1Test.Bank k) :
+  (D0.PhiTest.billStage (D0.PhiTest.inputAt x k) k).paid v =
+    ∑ c, ∑ i, (D0.PhiTest.goldenRead x k (c, i, true) - D0.PhiTest.goldenRead x k (c, i, false)) * v c i
+D0.PhiTest.golden_calibration (x : D0.PhiTest.Path) (k : ℕ) :
+  (D0.PhiTest.billStage (D0.PhiTest.inputAt x k) k).normalized =
+    D0.M1Test.component (-D0.PhiTest.stamped x k) ∘SL D0.M1Test.project k
+D0.PhiTest.only_paid_record (k : ℕ) (x y : D0.PhiTest.Path) :
+  (D0.PhiTest.goldenRead x k (0, 0, false) = D0.PhiTest.goldenRead y k (0, 0, false) ↔
+      D0.PhiTest.seen D0.PhiTest.goldenLog k x = D0.PhiTest.seen D0.PhiTest.goldenLog k y) ∧
+    (D0.PhiTest.seen D0.PhiTest.goldenLog k x = D0.PhiTest.seen D0.PhiTest.goldenLog k y ↔
+      D0.PhiTest.front (k + 1) x = D0.PhiTest.front (k + 1) y)
+D0.PhiTest.golden_separation :
+  D0.PhiTest.separates D0.PhiTest.goldenLog ∧ D0.PhiTest.resolved D0.PhiTest.goldenLog D0.PhiTest.goldPrice
+D0.PhiTest.true_gold_diameter (k : ℕ) :
+  (∀ (x y : D0.PhiTest.Path),
+      D0.PhiTest.goldenRead x k (0, 0, false) = D0.PhiTest.goldenRead y k (0, 0, false) →
+        dist (D0.PhiTest.goldPrice x) (D0.PhiTest.goldPrice y) ≤ D0.PhiTest.p ^ (k + 1)) ∧
+    ∃ x y,
+      D0.PhiTest.goldenRead x k (0, 0, false) = D0.PhiTest.goldenRead y k (0, 0, false) ∧
+        dist (D0.PhiTest.goldPrice x) (D0.PhiTest.goldPrice y) = D0.PhiTest.p ^ (k + 1)
+D0.PhiTest.golden_returns (x : D0.PhiTest.Path) : D0.PhiTest.goldenClock.issued x
+D0.PhiTest.gold_stationary (x : D0.PhiTest.Path) : D0.PhiTest.goldenClock.stationary x ↔ D0.PhiTest.goldPrice x = 0
+D0.PhiTest.golden_permission (b : D0.PhiTest.Grouping) (x : D0.PhiTest.Path) :
+  (D0.PhiTest.goldTest b).issued x ↔ ∀ (k : ℕ), D0.PhiTest.stamp x k ≤ D0.PhiTest.roomLeft b k
+D0.PhiTest.gold_test_iff (b : D0.PhiTest.Grouping) :
+  (∀ (x : (D0.PhiTest.goldTest b).Tape), (D0.PhiTest.goldTest b).issued x → (D0.PhiTest.goldTest b).stationary x) ↔
+    D0.PhiTest.fine b
+D0.PhiTest.golden_classification (b : D0.PhiTest.Grouping) :
+  (D0.PhiTest.goldTest b).Admission ∧
+    (D0.PhiTest.goldTest b).Work ∧
+      ((D0.PhiTest.goldTest b).Limits ↔ D0.PhiTest.fine b) ∧ ((D0.PhiTest.goldTest b).Conclusion ↔ D0.PhiTest.fine b)
+D0.PhiTest.stamp_test (b : D0.PhiTest.Grouping) (x : D0.PhiTest.Path) :
+  (D0.PhiTest.goldTest b).issued x ↔ ∀ (k : ℕ), D0.PhiTest.basePrice x (k + 1) < D0.PhiTest.aperture b k
+D0.PhiTest.gold_only (b : D0.PhiTest.Grouping) (h : D0.PhiTest.fine b) (x : D0.PhiTest.Path) :
+  (D0.PhiTest.goldTest b).issued x ↔ x = D0.PhiTest.plainPath
+D0.PhiTest.positive_cylinder (b : D0.PhiTest.Grouping) (bad : ¬D0.PhiTest.fine b) :
+  ∃ r,
+    0 < D0.PhiTest.mass (D0.PhiTest.goldenTail r) (r + 1) ∧
+      ∀ (x : D0.PhiTest.Path),
+        D0.PhiTest.front (r + 1) x = D0.PhiTest.front (r + 1) (D0.PhiTest.goldenTail r) →
+          (D0.PhiTest.goldTest b).issued x ∧
+            ¬(D0.PhiTest.goldTest b).stationary x ∧
+              D0.PhiTest.p ^ (r + 1) ≤ D0.PhiTest.goldPrice x ∧ D0.PhiTest.goldPrice x ≤ D0.PhiTest.p ^ r
+D0.PhiTest.nonzero_mass (k : ℕ) :
+  (∑ w, if 0 < D0.PhiTest.stamp (D0.PhiTest.stretch w) k then D0.PhiTest.weight w else 0) = 1 - D0.PhiTest.p ^ (k + 1)
+D0.PhiTest.golden_failure :
+  D0.Foundation.VerifiabilityNecessity.VerificationContract D0.PhiTest.protocol ∧
+    (∀ (line : (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem D0.PhiTest.protocol).Candidate),
+        D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible
+          (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem D0.PhiTest.protocol) line) ∧
+      D0.PhiTest.separates D0.PhiTest.goldenLog ∧
+        D0.PhiTest.resolved D0.PhiTest.goldenLog D0.PhiTest.goldPrice ∧
+          (∀ (k : ℕ) (x y : D0.PhiTest.Path),
+              D0.PhiTest.goldenRead x k (0, 0, false) = D0.PhiTest.goldenRead y k (0, 0, false) ↔
+                D0.PhiTest.front (k + 1) x = D0.PhiTest.front (k + 1) y) ∧
+            (∀ (k : ℕ),
+                ∃ x y,
+                  D0.PhiTest.goldenRead x k (0, 0, false) = D0.PhiTest.goldenRead y k (0, 0, false) ∧
+                    dist (D0.PhiTest.goldPrice x) (D0.PhiTest.goldPrice y) = D0.PhiTest.p ^ (k + 1)) ∧
+              (∀ (x : D0.PhiTest.goldenClock.Tape), D0.PhiTest.goldenClock.issued x) ∧
+                (∀ (x : D0.PhiTest.goldenClock.Tape), D0.PhiTest.goldenClock.stationary x ↔ x = D0.PhiTest.plainPath) ∧
+                  D0.PhiTest.goldenClock.Admission ∧
+                    D0.PhiTest.goldenClock.Work ∧ ¬D0.PhiTest.goldenClock.Limits ∧ ¬D0.PhiTest.goldenClock.Conclusion
+'D0.PhiTest.mass_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.base_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.top_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.plain_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.all_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.late_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.stamp_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.floor_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.cells_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.stamp_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.stamp_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.stamped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.pack_exact' depends on axioms: [propext, Quot.sound]
+'D0.PhiTest.input_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.input_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.read_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.only_paid_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.true_gold_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_permission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.low_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.stamp_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.zero_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.gold_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.positive_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.nonzero_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.nonzero_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.golden_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+D0.PhiTest.tally_raw (x : D0.PhiTest.Path) (k : ℕ) :
+  ↑(D0.PhiTest.tally x k) = D0.PhiTest.goldenRead x k (0, 0, false) ∧
+    D0.PhiTest.tally x k = D0.PhiTest.copies k + D0.PhiTest.stamp x k
+D0.PhiTest.tally_iff (x y : D0.PhiTest.Path) (k j : ℕ) :
+  D0.PhiTest.tally x k = D0.PhiTest.tally y j ↔ k = j ∧ D0.PhiTest.front (k + 1) x = D0.PhiTest.front (k + 1) y
+D0.PhiTest.tally_keeps (x y : D0.PhiTest.Path) (k j : ℕ) (e : D0.PhiTest.tally x k = D0.PhiTest.tally y j) (m : ℕ)
+  (early : m ≤ k) : D0.PhiTest.tally x m = D0.PhiTest.tally y m
+D0.PhiTest.written_exact (x : D0.PhiTest.Path) (k : ℕ) :
+  D0.PhiTest.singleCount (D0.PhiTest.written x k) = D0.PhiTest.tally x k
+D0.PhiTest.charge_verifies (C : Type) [Nonempty C] :
+  D0.Foundation.VerifiabilityNecessity.VerificationContract (D0.PhiTest.chargeProtocol C)
+D0.PhiTest.independent_counts (x y z : D0.PhiTest.Written × D0.PhiTest.Written) :
+  (D0.PhiTest.countPair x y).1 = (D0.PhiTest.countPair x z).1 ∧
+    (D0.PhiTest.countPair x y).2 = (D0.PhiTest.countPair z y).2 ∧
+      (D0.PhiTest.countPair x y).1 = decide (x.1 ≠ x.2) ∧ (D0.PhiTest.countPair x y).2 = decide (y.1 ≠ y.2)
+D0.PhiTest.paid_words_failure (C : Type) [Nonempty C] :
+  D0.Foundation.VerifiabilityNecessity.VerificationContract (D0.PhiTest.chargeProtocol C) ∧
+    (∀
+        (line :
+          (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem (D0.PhiTest.chargeProtocol C)).Candidate),
+        D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible
+          (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem (D0.PhiTest.chargeProtocol C)) line) ∧
+      (∀ (x : D0.PhiTest.Path) (k : ℕ),
+          (D0.PhiTest.chargeProtocol C).record (D0.PhiTest.written x k) = D0.PhiTest.tally x k) ∧
+        (∀ (x : D0.PhiTest.Path) (k : ℕ), ↑(D0.PhiTest.tally x k) = D0.PhiTest.goldenRead x k (0, 0, false)) ∧
+          (∀ (k : ℕ),
+              ∃ x y,
+                D0.PhiTest.tally x k = D0.PhiTest.tally y k ∧
+                  dist (D0.PhiTest.goldPrice x) (D0.PhiTest.goldPrice y) = D0.PhiTest.p ^ (k + 1)) ∧
+            (∀ (x : D0.PhiTest.goldenClock.Tape), D0.PhiTest.goldenClock.issued x) ∧
+              (∀ (x : D0.PhiTest.goldenClock.Tape), D0.PhiTest.goldenClock.stationary x ↔ x = D0.PhiTest.plainPath) ∧
+                D0.PhiTest.goldenClock.Admission ∧
+                  D0.PhiTest.goldenClock.Work ∧ ¬D0.PhiTest.goldenClock.Limits ∧ ¬D0.PhiTest.goldenClock.Conclusion
+'D0.PhiTest.tally_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.ordered_tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.tally_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.tally_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.written_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.single_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.charge_verifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.independent_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.PhiTest.paid_words_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

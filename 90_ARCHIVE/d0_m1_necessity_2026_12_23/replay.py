@@ -14,6 +14,13 @@ HERE = Path(__file__).resolve().parent
 PIN = "48cd60ffbfd11c680928a394749c80b2fd14a6d3"
 LIST_HASH = "c121a9a35c5f6473ca25e82f08c9d1abf0611f1f043acba9d912bcbb1cbba1c3"
 OUTPUTS = {
+    "golden.json": "200710fea5aa7582fe863645a1e70e34ac4f25139c30f2f7a984999aef5ad977",
+    "golden-lean.txt": "c57581e5f1ac34e083bc6b0f3255ef2197fd9fd28d04f1414c6309100dcb6a6e",
+    "resolution.json": "5d23f3a6ff971b4f26aea05ccf6685acc77941a374a0b72034ba076dc7f34b3e",
+    "resolution-lean.txt": "6d363a31a20dff8da290bf9c3993afa49883a211fefd2861366f9525c85a09ad",
+    "phi.json": "2b01aca73c19085ffbfd712e0f6274e78279d49283f8aa2083af164f6175cb31",
+    "repeat.json": "b1f6e0499d236f8b7858a9c3856b56dcc4e1d84c1a9cd760f5b9bcded4075911",
+    "phi-lean.txt": "eba0b72bd32107f658a0e5b68348232e2fb897040b6a451bec2cbb4a23277c95",
     "constant.json": "33e2a658f845e6670c575f7e82e3815997538049b2d198b8a8312e49583e6469",
     "responses.json": "7b3d8d35fc89fd58e3e43a5daa400bf2fa3fbf130820bdd8d6a6125b964a4c39",
     "lean.txt": "4991320d99d7b21b302e3627dfcc2ac38d566d77c17bdbd2d5ca9b7f5e431a1b",
@@ -28,7 +35,20 @@ ORDER = ["D0M1Device", "D0M1Price", "D0M1Independence", "D0M1Controls", "D0M1Det
          "D0Necessary", "D0Endpoint", "D0Resolution", "D0History", "D0RawLimit",
          "D0FromContacts", "D0NoSector", "D0OldDelivery", "D0FirstReturn", "D0Origin",
          "D0Switches", "D0PaidPanel", "D0PhysicalLimit", "D0TwoSided", "D0OpenClock",
-         "D0InvariantPair", "D0Constant", "D0M1Audit"]
+         "D0InvariantPair", "D0Constant",
+         "D0PhiAddress", "D0PhiCut", "D0PhiRate", "D0PhiFlow",
+         "D0PhiMinimum", "D0PhiLimit", "D0PhiLayout", "D0PhiReach",
+         "D0PhiNames", "D0PhiNatural", "D0PhiJoint", "D0PhiOpen",
+         "D0PhiRelay", "D0PhiWitness", "D0PhiReceipt", "D0PhiBalance",
+         "D0PhiRepeat", "D0PhiOrder", "D0PhiSwap", "D0PhiAssay",
+         "D0PhiAgreement", "D0PhiToggle", "D0PhiRobust", "D0PhiThreshold",
+         "D0PhiScalar", "D0PhiQuestion",
+         "D0PhiSingle", "D0PhiSignal", "D0PhiMemory", "D0PhiTransport",
+         "D0PhiPrice", "D0PhiExtension", "D0PhiDecision", "D0PhiDigits",
+         "D0PhiMeter", "D0PhiBill", "D0PhiGrowing", "D0PhiAperture",
+         "D0PhiVerdict", "D0PhiSector", "D0PhiCriterion",
+         "D0PhiInterval", "D0PhiQuantize", "D0PhiGoldenBill",
+         "D0PhiGoldenClock", "D0PhiGoldenVerdict", "D0PhiReceiptOnly", "D0M1Audit"]
 
 
 def ensure(ok, msg):
@@ -49,7 +69,32 @@ def run(argv, cwd=None, env=None):
     return output.stdout
 
 
+def calculations(root):
+    return [
+        ("check_clock.py","clock.json",[]), ("check_limits.py","limits.json",["--repo",root]),
+        ("check_frames.py","frames.json",["--repo",root]), ("check_relays.py","relays.json",[]),
+        ("check_constant.py","constant.json",["--repo",root]),
+        ("check_phi.py","phi.json",["--repo",root]),
+        ("check_repeat.py","repeat.json",["--repo",root]),
+        ("check_resolution.py","resolution.json",[]),
+        ("check_golden_price.py","golden.json",[])
+    ]
+
+
+def coverage(root):
+    cases = calculations(root)
+    programs = ["check_wave.py", *(row[0] for row in cases)]
+    reports = ["responses.json", *(row[1] for row in cases)]
+    expected = {name for name in OUTPUTS if name.endswith(".json")} - {"accepted-family.json"}
+    ensure(len(programs) == len(set(programs)) and
+           set(programs) == {path.name for path in HERE.glob("check_*.py")},
+           "Mismatch between archive and calculation list")
+    ensure(len(reports) == len(set(reports)) and set(reports) == expected,
+           "Missing or repeated calculation report")
+
+
 def inputs(root):
+    coverage(root)
     manifest = HERE / "SOURCES.sha256"
     ensure(digest(manifest) == LIST_HASH, "Changed list of upstream inputs")
     files = []
@@ -77,11 +122,7 @@ def check_result(root, tmp):
     ensure(dest.read_bytes() == previous.read_bytes(),
            "Exact geometry or integer counts changed")
     print(text, end="", flush=True)
-    for program, output, flags in [
-        ("check_clock.py","clock.json",[]), ("check_limits.py","limits.json",["--repo",root]),
-        ("check_frames.py","frames.json",["--repo",root]), ("check_relays.py","relays.json",[]),
-        ("check_constant.py","constant.json",["--repo",root])
-    ]:
+    for program, output, flags in calculations(root):
         data = run([sys.executable,"-B",HERE/program,*flags])
         ensure(data == (HERE/"checks"/output).read_text(encoding="utf-8"),
                "Unexpected result in "+program)
@@ -169,7 +210,11 @@ def check_lean(root, project, files, tmp):
         print(f"{num}/{len(items)} {path.stem}",flush=True)
         if path.stem=="D0M1Audit":
             audit(result)
-            ensure(result==(HERE/"checks/lean.txt").read_text(encoding="utf-8"),
+            baseline = (HERE/"checks/lean.txt").read_text(encoding="utf-8")
+            supplement = (HERE/"checks/phi-lean.txt").read_text(encoding="utf-8")
+            additional = (HERE/"checks/resolution-lean.txt").read_text(encoding="utf-8")
+            direct = (HERE/"checks/golden-lean.txt").read_text(encoding="utf-8")
+            ensure(result==baseline+supplement+additional+direct,
                    "The theorem types or printed axiom dependencies changed")
 
 
