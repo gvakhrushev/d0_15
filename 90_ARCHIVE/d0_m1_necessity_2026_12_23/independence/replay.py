@@ -45,7 +45,8 @@ MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted 
            "PointerFlow Allot CreditFlow ClockFlow GoldenFlow WorkFlow "
            "DetailFlow ExchangeFlow TowerFlow CheckFlow "
            "TailTransfer Pivotal Vital RestoreOld Windows Detection TagBit WindowFinish "
-           "Columns ColumnFinish").split()
+           "Columns ColumnFinish NewLight Quiet AnyRecord QuietFinish "
+           "LocalCode Behind ExtraName AtTheCut OldAction Bright OneRoot Affinity CoarseRead").split()
 
 
 def run(*args, cwd=ROOT, env=None):

@@ -89,7 +89,7 @@ def truth_table():
     return {"controlled_maps": 256, "channel_cases": runs}
 
 
-def physical_exchange():
+def occupied_switches():
     """Run previous_letter on its actual previous/fresh issue. Observe the
     finite permutations after the checks in the owner, before summary output.
     Each table uses all 2**16 occupied input words, not a sampled subset."""
@@ -125,7 +125,12 @@ def physical_exchange():
     finally:
         sys.settrace(prior)
     need(len(tables) == 8 and end == 65537, "missed a pair of actual controls")
-    x = np.arange(end-1)
+    return Late(grown, prev, path, clock.p), tables
+
+
+def physical_exchange():
+    probe, tables = occupied_switches()
+    x = np.arange(probe.old*probe.width)
     a, c = x >> 8 & 1, x & 1
     exponents = np.fromiter((16+ones(i) for i in range(len(x))), dtype=int)
     def mass(mask, condition=None):
@@ -140,7 +145,6 @@ def physical_exchange():
         need(mass(c == 1, b) == power(2), "the two preparations are independent")
     base = mass(a != c)
     need(base == scale(2, power(3)), "two opposite letters")
-    probe = Late(grown, prev, path, clock.p)
     checks = []
     for m, inside, wrong, claim, out, conflicts in tables:
         late = out[out]
@@ -166,7 +170,9 @@ def physical_exchange():
         answer = probe.test(out, a, c, lost)
         checks.append({"after_g": answer, "m": m, "interior": inside, "wrong": wrong, "claim": claim,
                        "loss_count": conflicts, "lost_mass": r, "gap": gap, "defect": defect})
-    return {"states_per_case": len(x), "ports": probe.ports, "cases": checks}
+    from first_port import compare
+    return {"states_per_case": len(x), "ports": probe.ports, "cases": checks,
+            **compare(probe, tables, (add, scale, power, mul))}
 
 
 def price():
@@ -327,12 +333,47 @@ def optimal_orders():
     return tested
 
 
-def signed_rows():
+def sparse_scale(markers):
+    """(Ск68) at the actual two threshold schedules. Every third issue
+    carries the sharp perturbation. The other issues are exactly flat."""
+    checks = []
+    for k in (15, 18, 19, 21, 24):
+        n = 4**k
+        r = 4**(k//3)
+        m = n**6
+
+        def scene(x):
+            row = [0]*74
+            row[0] = row[5] = row[10] = row[15] = row[64] = row[65] = m
+            if k % 3 == 0:
+                j = x[0]//2
+                row[5] += round(Q(n**4*j*r, r*r+j*j))
+            return tuple(row)
+
+        exact = Q(round(Q(n**4*r, r*r+1)), 2*n**4) if k % 3 == 0 else Q(0)
+        for power, s in ((2, isqrt(n)), (4, 2**(k//2))):
+            T = n**12*s
+            tau = Q(18, s)
+            raw = clock.issued_differences(n, scene, markers, widths=(m, T))
+            vals = [[Q(sign*int(d)*n**8, 32*(2*T)**4)
+                     for sign, d in zip((-1, 1), row)] for row in raw]
+            need(vals[29] == [exact, exact], "both signed readings at the true width")
+            need(len(vals) == 74, "keep all companion rows")
+            if k % 3:
+                need(max(abs(z) for row in vals for z in row) <= tau, "flat issue")
+            need((exact > tau) == (k >= 18 and k % 3 == 0 and power == 2),
+                 "separate pointwise feasibility from vanishing action")
+            checks.append({"k": k, "s": s, "link_29_over_tau": float(exact/tau)})
+    return checks
+
+
+def signed_rows(markers=None):
     # Work in the native ordering of (e,K,ell,y). Every numerator is
     # calculated by the original issued_differences on both endpoints.
     # Counts use a common multiplicity q=1, with D_2 kept explicitly.
     paper.mp.dps = 92
-    markers = clock.literal_retention()
+    if markers is None:
+        markers = clock.literal_retention()
     D = 11*13*(11+13)
     result = []
     for kind in ("extra", "line", "circle", "transverse", "radiation"):
@@ -396,10 +437,12 @@ def signed_rows():
 def main():
     paper.mp.dps = 92
     with contextlib.redirect_stdout(io.StringIO()):
+        markers = clock.literal_retention()
         evidence = {"controls": truth_table(), "physical": physical_exchange(),
                     "timing": price(), "collisions": coarse_moments(),
                     "finite": finite_gaps(),
-                    "order_trials": optimal_orders(), "signed": signed_rows()}
+                    "order_trials": optimal_orders(), "scale": sparse_scale(markers),
+                    "signed": signed_rows(markers)}
     print(json.dumps(evidence, ensure_ascii=False, indent=2, sort_keys=True))
 
 
