@@ -17,6 +17,8 @@ import sys
 
 import numpy as np
 
+from late import Late
+
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "05_EXPERIMENTS/CausalIntervals"))
 from check_price import clock, issued_base, paper, last_interior
@@ -138,6 +140,7 @@ def physical_exchange():
         need(mass(c == 1, b) == power(2), "the two preparations are independent")
     base = mass(a != c)
     need(base == scale(2, power(3)), "two opposite letters")
+    probe = Late(grown, prev, path, clock.p)
     checks = []
     for m, inside, wrong, claim, out, conflicts in tables:
         late = out[out]
@@ -160,9 +163,10 @@ def physical_exchange():
         need(defect == exact_defect, "Book 00 coincidence defect")
         need((gap != (0, 0)) == (conflicts > 0) == (inside and wrong),
              "first handover and error dates")
-        checks.append({"m": m, "interior": inside, "wrong": wrong, "claim": claim,
+        answer = probe.test(out, a, c, lost)
+        checks.append({"after_g": answer, "m": m, "interior": inside, "wrong": wrong, "claim": claim,
                        "loss_count": conflicts, "lost_mass": r, "gap": gap, "defect": defect})
-    return {"states_per_case": len(x), "cases": checks}
+    return {"states_per_case": len(x), "ports": probe.ports, "cases": checks}
 
 
 def price():

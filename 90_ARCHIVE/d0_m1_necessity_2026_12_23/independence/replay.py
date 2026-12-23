@@ -20,7 +20,8 @@ ASSEMBLY = ROOT / "02_REGISTRY/gr_assembly/GRFinish.lean"
 CLOCK = ROOT / ("02_REGISTRY/research/sources/d0_gr_2026-11-18/"
                 "followups/2026-12-18/D0GRExecution.lean")
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
-MODULES = "Fresh Switches Receipt Collisions Precision Work".split()
+MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted "
+           "Sparse Recurrence Joint Presence OneReturn Criterion TwoPorts Rays").split()
 
 
 def run(*args, cwd=ROOT, env=None):
