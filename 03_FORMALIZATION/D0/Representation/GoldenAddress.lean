@@ -5,8 +5,9 @@ import D0.Phi
 
 Book 01 §01.25. A bounded decision, a fresh sample inside a retained label,
 and the probability of recovering a lost bit have different tests.
-Book 03 §03.27. Integer cut inequalities give a lower bound for the cost of
-any grouping of words. The book constructs a matching finite tree.
+Book 01 also gives a fair draw that minimizes mean work without a clock limit.
+Book 03 §03.28 uses integer cut inequalities to bound the cost of any grouping
+of words and the last cost of a tree after three local improvements.
 -/
 
 namespace D0
@@ -26,7 +27,6 @@ private theorem p_range : 1 / 2 ≤ p ∧ p < 1 := by
   constructor
   · nlinarith [p_positive, p_unit_closure]
   · nlinarith [p_positive, p_unit_closure]
-
 
 theorem FiniteSplitEvent.compl {x z : ℝ} (h : FiniteSplitEvent x z) :
     FiniteSplitEvent x (1-z) := by
@@ -401,6 +401,261 @@ theorem parity_optimum {n : ℕ} (x : BitTree n) :
       exact le_of_mul_le_mul_left (he.le.trans hn) (pow_pos p_positive _)
     · rintro ⟨t, rfl⟩
       exact parity_abs n t
+
+/-! ## Fair decisions without a predetermined deadline -/
+
+/-- Expected work up to cost 3n. B and AA pay two, AB pays three and repeats. -/
+noncomputable def trialBill : ℕ → ℝ
+  | 0 => 0
+  | n+1 => 2 + p^3 + p^3 * trialBill n
+
+theorem trialBill_eq (n : ℕ) : trialBill n = (2+3*p/2) * (1-(p^3)^n) := by
+  induction n with
+  | zero => simp [trialBill]
+  | succ n ih =>
+    rw [trialBill, ih, pow_succ]
+    linear_combination (3*p^2/2 + 3*p/2) * p_unit_closure
+
+/-- r k is the mass of *one* answer still undelivered just before cost k.
+Every completed word at that cost removes exactly p^k. No assumption on
+future termination times is needed. Add the two inequalities for a bit. -/
+theorem fair_work_minimum (r : ℕ → ℝ) (hr : r 0 = 1/2) (hpos : ∀ k, 0 ≤ r k)
+    (hstep : ∀ k, ∃ a : ℕ, r (k+1) + a*p^k = r k) (n : ℕ) :
+    trialBill n ≤ 2 * ∑ k ∈ Finset.range (3*n), r (k+1) := by
+  induction n generalizing r with
+  | zero => simp [trialBill]
+  | succ n ih =>
+    have still (k : ℕ) (h : r k = 1/2) (hp : 1/2 < p^k) : r (k+1) = 1/2 := by
+      obtain ⟨a, ha⟩ := hstep k
+      by_cases hz : a = 0
+      · simpa [hz, h] using ha
+      have : (1 : ℝ) ≤ a := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hz
+      nlinarith [hpos (k+1)]
+    have h1 := still 0 hr (by norm_num)
+    have h2 := still 1 h1 (by rw [pow_one]; nlinarith [p_unit_closure, p_positive])
+    rw [show 3*(n+1) = 3 + 3*n by omega, Finset.sum_range_add]
+    have bill : ∑ k ∈ Finset.range 3, r (k+1) = 1 + r 3 := by
+      rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
+          Finset.sum_range_zero]
+      linarith
+    rw [bill]
+    obtain ⟨a, ha⟩ := hstep 2
+    have hp3 : 0 < p^3 := pow_pos p_positive 3
+    by_cases hz : a = 0
+    · simp only [hz, Nat.cast_zero, zero_mul, add_zero] at ha
+      have hsum : 0 ≤ ∑ k ∈ Finset.range (3*n), r (3+k+1) :=
+        Finset.sum_nonneg fun _ _ => hpos _
+      rw [trialBill_eq]
+      linarith [mul_nonneg (show 0 ≤ 2+3*p/2 by linarith [p_positive])
+        (pow_nonneg hp3.le (n+1)), show p < 2/3 by nlinarith [p_positive, p_unit_closure]]
+    have hone : a = 1 := by
+      by_contra! hn
+      have : (2 : ℝ) ≤ a := by exact_mod_cast (show 2 ≤ a by omega)
+      nlinarith [hpos 3, p_positive, p_unit_closure,
+        mul_le_mul_of_nonneg_right this (sq_nonneg p)]
+    have h3 : r 3 = p^3/2 := by
+      rw [hone, Nat.cast_one] at ha
+      linarith [congrArg (fun x => (p+1)*x) p_unit_closure]
+    let s (k : ℕ) := r (3+k) / p^3
+    have hs (k : ℕ) : ∃ a : ℕ, s (k+1) + a*p^k = s k := by
+      obtain ⟨b, hb⟩ := hstep (3+k)
+      rw [pow_add] at hb
+      refine ⟨b, ?_⟩
+      unfold s
+      rw [← Nat.add_assoc, ← hb]
+      rw [add_div, mul_left_comm (b : ℝ), mul_comm (p^3), mul_div_cancel_right₀ _ hp3.ne']
+    have base : s 0 = 1/2 := by
+      simp only [s, add_zero, h3]
+      rw [div_eq_iff hp3.ne']
+      ring
+    have ht := ih s base (fun k => div_nonneg (hpos _) hp3.le) hs
+    simp only [s, ← Nat.add_assoc, ← Finset.sum_div] at ht
+    rw [trialBill, h3]
+    rw [← mul_div_assoc, le_div_iff₀ hp3] at ht
+    linarith
+
+/-! ## A sufficient deadline for least expected work
+
+The coordinates at cost k count words of costs k−1 and k, even when the
+reading decided earlier. Expanding all earlier words to this cut gives an
+integer comparison between two trees without cancellation of real numbers. -/
+
+/-- Move one cut forward by one cost unit. -/
+def advance (c : ℕ × ℕ) : ℕ × ℕ := (c.1+c.2, c.1)
+
+/-- Counts at the cut from the leaves already assigned to one label. -/
+def leafCut (a : ℕ → ℕ) : ℕ → ℕ × ℕ
+  | 0 => (0, a 0)
+  | k+1 => ((advance (leafCut a k)).1, (leafCut a k).1 + a (k+1))
+
+private noncomputable def weight (c : ℕ × ℕ) : ℝ := c.2 - p*c.1
+
+private theorem advance_weight (c : ℕ × ℕ) (k : ℕ) :
+    weight (advance^[k] c) = (-p)^k * weight c := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', pow_succ, mul_comm ((-p)^k), mul_assoc, ← ih]
+    generalize advance^[k] c = x
+    unfold weight advance
+    push_cast
+    linear_combination -(x.1 : ℝ) * p_unit_closure
+
+private theorem leaf_step (a : ℕ → ℕ) (k : ℕ) :
+    weight (leafCut a (k+1)) = a (k+1) - p*weight (leafCut a k) := by
+  unfold weight
+  rw [leafCut]
+  simp only [advance, Nat.cast_add]
+  linear_combination -(↑(leafCut a k).1 : ℝ) * p_unit_closure
+
+-- The signed sum at a cut is a contracting recurrence with digits 0,1,2.
+private theorem small_digits {a : ℕ → ℕ} (ha : ∀ k, a k ≤ 2) (k : ℕ) :
+    -2 < weight (leafCut a k) ∧ weight (leafCut a k) < 2+2*p := by
+  induction k with
+  | zero =>
+    have h : (a 0 : ℝ) ≤ 2 := by exact_mod_cast ha 0
+    simp only [weight, leafCut, Nat.cast_zero, mul_zero, sub_zero]
+    constructor <;> linarith [Nat.cast_nonneg (α := ℝ) (a 0), p_positive]
+  | succ k ih =>
+    have h : (a (k+1) : ℝ) ≤ 2 := by exact_mod_cast ha (k+1)
+    rw [leaf_step]
+    constructor
+    · nlinarith [Nat.cast_nonneg (α := ℝ) (a (k+1)), p_unit_closure,
+        mul_lt_mul_of_pos_left ih.2 p_positive]
+    · linarith [mul_lt_mul_of_pos_left ih.1 p_positive]
+
+private theorem final_digit {a : ℕ → ℕ} (ha : ∀ k, a k ≤ 2) (k : ℕ)
+    (h3 : a k ≤ 1) (h1 : a (k+2) = 0) (h0 : 0 < a (k+3)) :
+    2*p^3 < weight (leafCut a (k+3)) := by
+  have aux : weight (leafCut a k) < 1+2*p := by
+    have h : (a k : ℝ) ≤ 1 := by exact_mod_cast h3
+    cases k with
+    | zero => simp only [weight, leafCut, Nat.cast_zero, mul_zero]; linarith [p_positive]
+    | succ k =>
+      rw [leaf_step]
+      linarith [mul_lt_mul_of_pos_left (small_digits ha k).1 p_positive]
+  have h : 1 ≤ (a (k+3) : ℝ) := by exact_mod_cast h0
+  have he : 1 - p^3*(1+2*p) = 2*p^3 := by
+    linear_combination (-2*p^2-p-1) * p_unit_closure
+  rw [show k+3 = k+1+1+1 from rfl, leaf_step, leaf_step, leaf_step, h1, Nat.cast_zero]
+  linarith only [he, h, mul_lt_mul_of_pos_left aux (pow_pos p_positive 3),
+    mul_nonneg (pow_pos p_positive 2).le (Nat.cast_nonneg (α := ℝ) (a (k+1)))]
+
+private theorem scaled_fib (n : ℕ) (hn : 2 ≤ n) : (Nat.fib n : ℝ) * p^n ≤ 2*p^3 := by
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hn
+  clear hn
+  induction n using Nat.twoStepInduction with
+  | zero =>
+    have h : 1 ≤ 2*p := by linarith [p_range.1]
+    rw [show Nat.fib (0+2) = 1 by decide, Nat.cast_one, one_mul, zero_add]
+    linarith only [mul_le_mul_of_nonneg_left h (sq_nonneg p)]
+  | one => rw [show Nat.fib (1+2) = 2 by decide, Nat.cast_ofNat]
+  | more n h0 h1 =>
+    rw [Nat.fib_add_two, Nat.cast_add, pow_succ, pow_succ]
+    rw [pow_succ] at h1
+    linarith only [mul_le_mul_of_nonneg_right h1 p_positive.le,
+      mul_le_mul_of_nonneg_right h0 (sq_nonneg p),
+      congrArg (fun x : ℝ => (2*p^3)*x) p_unit_closure]
+
+-- Any union of labels uses at most the two available counts at the early
+-- deadline d. Moving these counts to a later cut contracts the signed sum.
+private theorem late_cut {d k : ℕ} (hd : 3 ≤ d) (hk : 2*d ≤ k+1)
+    {u v : ℕ} (hu : u ≤ Nat.fib d) (hv : v ≤ Nat.fib (d-1)) :
+    |weight (advance^[k-d] (u,v))| ≤ 2*p^3 := by
+  rw [advance_weight, abs_mul, abs_pow, abs_neg, abs_of_pos p_positive, weight]
+  simp only
+  have hu' : (u : ℝ) ≤ Nat.fib d := by exact_mod_cast hu
+  have hv' : (v : ℝ) ≤ Nat.fib (d-1) := by exact_mod_cast hv
+  have bound (n c r : ℕ) (hn : 2 ≤ n) (hnr : n ≤ r) (hc : (c : ℝ) ≤ Nat.fib n) :
+      p^r * c ≤ 2*p^3 :=
+    calc
+      _ ≤ p^n * (Nat.fib n : ℝ) := mul_le_mul
+        (pow_le_pow_of_le_one p_positive.le p_range.2.le hnr) hc
+        (Nat.cast_nonneg _) (pow_nonneg p_positive.le _)
+      _ ≤ _ := by rw [mul_comm]; exact scaled_fib n hn
+  rw [← abs_of_nonneg (pow_nonneg p_positive.le (k-d)), ← abs_mul, abs_le]
+  have h1 := bound d u (k-d+1) (by omega) (by omega) hu'
+  have h2 := bound (d-1) v (k-d) (by omega) (by omega) hv'
+  rw [pow_succ] at h1
+  constructor <;> linarith only [h1, h2,
+    mul_nonneg (pow_nonneg p_positive.le (k-d)) (Nat.cast_nonneg (α := ℝ) v),
+    mul_nonneg (mul_nonneg (pow_nonneg p_positive.le (k-d)) p_positive.le)
+      (Nat.cast_nonneg (α := ℝ) u)]
+
+/-- For arbitrary label masses attainable by cost d, a finite schedule with
+no local improvement ends by cost 2d−2. Here I counts internal nodes and
+a counts leaves per label. The two cut coordinates match after refinement.
+The book gives the three exchanges behind htwo, hone and hsep. -/
+theorem deadline_bound {ι : Type*} (s : Finset ι) (I : ℕ → ℕ)
+    (a : ι → ℕ → ℕ) (u v : ι → ℕ) (d K : ℕ) (hd : 3 ≤ d)
+    (hu : ∑ i ∈ s, u i ≤ Nat.fib d) (hv : ∑ i ∈ s, v i ≤ Nat.fib (d-1))
+    (hcut : d ≤ K → ∀ i ∈ s, leafCut (a i) K = advance^[K-d] (u i, v i))
+    (hflow : ∀ k, (∑ i ∈ s, a i (k+2)) + I (k+2) = I k + I (k+1))
+    (hlast : I K = 0 ∧ I (K-1) = 0 ∧ 0 < I (K-2))
+    (htwo : ∀ i ∈ s, ∀ k, a i k ≤ 2)
+    (hone : ∀ i ∈ s, ∀ k, 0 < I k → a i (k+1) ≤ 1)
+    (hsep : ∀ i ∈ s, ∀ k, 0 < I k → a i (k+1) = 0 ∨ a i (k+2) = 0) :
+    K ≤ 2*d-2 := by
+  classical
+  by_contra! h
+  have hk : 2*d ≤ K+1 := by omega
+  specialize hcut (by omega)
+  have bound (t : Finset ι) (ht : t ⊆ s) :
+      -(2*p^3) ≤ (∑ i ∈ t, weight (leafCut (a i) K)) ∧
+      (∑ i ∈ t, weight (leafCut (a i) K)) ≤ 2*p^3 := by
+    have hsum : ∑ i ∈ t, weight (leafCut (a i) K) =
+        weight (advance^[K-d] (∑ i ∈ t, u i, ∑ i ∈ t, v i)) := by
+      simp_rw [Finset.sum_congr rfl (fun i hi => congrArg weight (hcut i (ht hi)))]
+      simp only [advance_weight]
+      simp only [weight, Nat.cast_sum, Finset.mul_sum, Finset.sum_sub_distrib, mul_sub]
+    rw [hsum]
+    exact abs_le.mp (late_cut hd hk
+      ((Finset.sum_le_sum_of_subset ht).trans hu) ((Finset.sum_le_sum_of_subset ht).trans hv))
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' (show 5 ≤ K by omega)
+  change I (k+5) = 0 ∧ I (k+4) = 0 ∧ 0 < I (k+3) at hlast
+  -- A last leaf forces a double occurrence three levels earlier.
+  have last : (∑ i ∈ s, a i (k+5)) ≠ 0 := by
+    have hx := hflow (k+3)
+    simp only [Nat.add_assoc, Nat.reduceAdd] at hx
+    omega
+  obtain ⟨i, hi, hi'⟩ := Finset.exists_ne_zero_of_sum_ne_zero last
+  have h4 := (hsep i hi (k+3) hlast.2.2).resolve_right hi'
+  have h1 : I (k+1) = 0 := by
+    by_contra! hpos
+    have hb := bound {i} (by simpa using hi)
+    rw [Finset.sum_singleton] at hb
+    exact (final_digit (htwo i hi) (k+2)
+      (hone i hi (k+1) (Nat.pos_of_ne_zero hpos)) h4 (Nat.pos_of_ne_zero hi')).not_ge hb.2
+  have h2 : 0 < I (k+2) := by
+    have hx := hflow (k+1)
+    simp only [Nat.add_assoc, Nat.reduceAdd] at hx
+    omega
+  have hz : 0 < I k := by have := hflow k; omega
+  -- The penultimate leaves now have two different labels. Neither can
+  -- occur at the last level. Their combined signed sum is too large.
+  have hsum : 2 ≤ ∑ i ∈ s, a i (k+4) := by
+    have hx := hflow (k+2)
+    simp only [Nat.add_assoc, Nat.reduceAdd] at hx
+    omega
+  obtain ⟨j, hj, hj'⟩ := Finset.exists_ne_zero_of_sum_ne_zero (show
+    (∑ i ∈ s, a i (k+4)) ≠ 0 by omega)
+  have more : (∑ i ∈ s.erase j, a i (k+4)) ≠ 0 := by
+    rw [← Finset.add_sum_erase s (fun i => a i (k+4)) hj] at hsum
+    have : a j (k+4) ≤ 1 := hone j hj (k+3) hlast.2.2
+    omega
+  obtain ⟨l, hl, hl'⟩ := Finset.exists_ne_zero_of_sum_ne_zero more
+  obtain ⟨hne, hl⟩ := Finset.mem_erase.mp hl
+  have neg (x : ι) (hx : x ∈ s) (hx' : a x (k+4) ≠ 0) :
+      weight (leafCut (a x) (k+5)) < -p * (2*p^3) := by
+    have he := (hsep x hx (k+3) hlast.2.2).resolve_left hx'
+    have ha := (hsep x hx (k+2) h2).resolve_right hx'
+    have hw := final_digit (htwo x hx) (k+1) (hone x hx k hz) ha (Nat.pos_of_ne_zero hx')
+    rw [leaf_step, he, Nat.cast_zero]
+    linarith only [mul_lt_mul_of_pos_left hw p_positive]
+  have both := bound {l,j} (Finset.insert_subset_iff.mpr ⟨hl, Finset.singleton_subset_iff.mpr hj⟩)
+  rw [Finset.sum_pair hne] at both
+  linarith only [neg l hl hl', neg j hj hj', both.1,
+    mul_le_mul_of_nonneg_right p_range.1 (pow_nonneg p_positive.le 3)]
 
 end GoldenAddress
 

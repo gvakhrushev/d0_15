@@ -1,12 +1,13 @@
-"""D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001. Books 00 §00.3b and 03 §03.27.
+"""D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001. Books 00 §00.3b, 01 §01.25 and 03 §§03.27–28.
 
 Count every deterministic event at each tested word length by its exact mass.
 Check the nearest events to a fair bit, all adjacent mass gaps, and the
-relative separation used for comparing two pooled readings. The books give
-the proof for arbitrary lengths.
+relative separation used for comparing two pooled readings. Also minimize work for any exact
+list of labels with or without a fixed deadline. The books give the proofs.
 """
 
 from functools import cache, cmp_to_key
+from itertools import chain, combinations_with_replacement, groupby, product
 from math import comb
 
 from golden_arithmetic import add, mul, positive, powphi, scale
@@ -187,9 +188,16 @@ def reading_plan(exponents):
     if any(nodes[-2:]):
         raise ValueError("the requested masses do not sum to one")
 
+    labels, price = allocate(requests, nodes, len(exponents))
+    return {"exponents": list(exponents), "deadline": deadline, "words": labels,
+            "signed_nodes": nodes, "mean_in_1_p": price}
+
+
+def allocate(requests, nodes, size):
+    """Assign actual words to requests, splitting shortages when necessary."""
     pool = [[] for _ in requests]
     pool[0].append("")
-    labels = [[] for _ in exponents]
+    labels = [[] for _ in range(size)]
     work = ZERO
     for k, (names, wanted, b) in enumerate(zip(pool, requests, nodes)):
         names.sort()
@@ -211,17 +219,130 @@ def reading_plan(exponents):
     a, b = mul(work, add(powphi(-1), scale(2, powphi(-2))))
     if int(a) != a or int(b) != b:
         raise AssertionError("nonintegral work coefficients")
-    return {"exponents": list(exponents), "deadline": deadline, "words": labels,
-            "signed_nodes": nodes, "mean_in_1_p": [int(a + b), int(b)]}
+    return labels, [int(a + b), int(b)]
+
+
+def deadline_counts(masses):
+    """The first cut at which every label has two nonnegative counts."""
+    if not masses or any(len(x) != 2 or any(type(n) is not int for n in x) for x in masses):
+        raise ValueError("supply integer pairs (a,b) for masses a+b*p")
+    if any(positive((b-a, -b)) for a, b in masses) or tuple(map(sum, zip(*masses))) != ONE:
+        raise ValueError("masses must be nonnegative and sum to one")
+    if ONE in masses:
+        return 0, tuple(masses)
+    d, counts = 1, tuple(masses)
+    while any(min(x) < 0 for x in counts):
+        d += 1
+        counts = tuple((a+b, a) for a, b in counts)
+    return d, counts
+
+
+def individual_counts(counts, cap):
+    """Take the earliest leaf affordable in both coordinates for each label.
+    These schedules always fit together for a binary law (Book 03 §03.28).
+    """
+    f, rows = fibonacci(cap), []
+    for m in range(cap, 1, -1):
+        u, v = f[m], f[m-1]
+        row = tuple(int(a >= u and b >= v) for a, b in counts)
+        rows.append(row)
+        counts = tuple((a-i*u, b-i*v) for (a, b), i in zip(counts, row))
+    rows.extend(zip(*counts))
+    return rows if min(schedule(map(sum, rows))) >= 0 else None
+
+
+def minimum_counts(counts, cap):
+    """Minimize work by the deadline cap. Counts are at costs cap−1 and cap.
+
+    At cost k, x slots can be used now and y are already headed to k+1.
+    A leaf debits its two cut counts. Every unused slot produces one of
+    each kind. The last two levels admit no further branching.
+    """
+    f = fibonacci(cap)
+
+    @cache
+    def best(m, x, y, left):
+        if m == 1:
+            if tuple(map(sum, zip(*left))) != (x, y):
+                raise AssertionError("unbalanced cut")
+            return ZERO, None
+        # Equal remaining masses can exchange names. Visit one ordering.
+        # With two levels still available the local exchanges give the caps.
+        u, v = f[m], f[m-1]
+        choices = []
+        for (a, b), group in groupby(left):
+            limit = min(x, 1 if y else 2, a//u, b//v)
+            choices.append(combinations_with_replacement(range(limit+1), len(list(group))))
+        cost = plan = None
+        for blocks in product(*choices):
+            row = tuple(chain.from_iterable(blocks))
+            split = x - sum(row)
+            if split < 0:
+                continue
+            rest = debit(left, row, m)
+            tail, _ = best(m-1, split+y, split, tuple(sorted(rest)))
+            # Work in units of one expected letter, using the basis (1,phi).
+            price = add((split, 0), mul((-1, 1), tail))
+            if cost is None or positive(sub(cost, price)):
+                cost, plan = price, row
+        return cost, plan
+
+    def debit(left, row, m):
+        return tuple((a-i*f[m], b-i*f[m-1]) for (a, b), i in zip(left, row))
+
+    rows, x, y = [], 1, 0
+    for m in range(cap, 1, -1):
+        _, plan = best(m, x, y, tuple(sorted(counts)))
+        row = [0]*len(counts)
+        for i, n in zip(sorted(range(len(counts)), key=counts.__getitem__), plan):
+            row[i] = n
+        rows.append(row)
+        x, y = x+y-sum(row), x-sum(row)
+        counts = debit(counts, row, m)
+    rows.extend(zip(*counts))
+    best.cache_clear()
+    return rows
+
+
+def mass_plan(masses, by=None):
+    """Exact finite search. Exponential in the general case. Use reading_plan
+    for large lists of single powers, for which no search is necessary.
+    """
+    masses = tuple(map(tuple, masses))
+    d, counts = deadline_counts(masses)
+    if by is not None and (type(by) is not int or by < d):
+        raise ValueError(f"the earliest possible deadline is {d}")
+    if d == 0:
+        rows = [tuple(a for a, _ in counts)]
+    else:
+        cap = 2*d-2 if by is None else min(2*d-2, by)
+        for _ in range(cap-d):
+            counts = tuple((a+b, a) for a, b in counts)
+        rows = individual_counts(counts, cap)
+        if rows is None:
+            if sum(x != ZERO for x in counts) <= 2:
+                raise AssertionError("two individual schedules must fit")
+            rows = minimum_counts(counts, cap)
+    requests = [[i for i, n in enumerate(row) for _ in range(n)] for row in rows]
+    while not requests[-1]:
+        requests.pop()
+    nodes = list(schedule(map(len, requests)))
+    words, price = allocate(requests, nodes, len(masses))
+    return {"masses_in_1_p": list(masses), "earliest_deadline": d,
+            "deadline": len(requests)-1, "words": words, "mean_in_1_p": price}
 
 
 def validate_plan(counts, best):
-    """Recompute masses, price and all prefixes from the actual words."""
     exponents = [k for k, count in enumerate(counts) for _ in range(count)]
     plan = reading_plan(exponents)
+    audit_words(plan, [powphi(-k) for k in exponents], len(counts)-1, internal=best)
+
+
+def audit_words(plan, masses, cap, expected=None, internal=None):
+    """Recompute label masses, work and internal counts from the words alone."""
     used, work = set(), ZERO
-    prices = [powphi(-k) for k in range(len(counts))]
-    for k, words in zip(exponents, plan["words"], strict=True):
+    prices = [(int(a), int(b)) for a, b in (powphi(-k) for k in range(cap+1))]
+    for wanted, words in zip(masses, plan["words"], strict=True):
         mass = ZERO
         for word in words:
             if word in used or set(word) - {"A", "B"}:
@@ -230,17 +351,21 @@ def validate_plan(counts, best):
             cost = len(word) + word.count("B")
             mass = add(mass, prices[cost])
             work = add(work, scale(cost, prices[cost]))
-        if mass != prices[k]:
+        if mass != wanted:
             raise AssertionError("wrong mass for a label")
     prefixes = {w[:i] for w in used for i in range(len(w))}
     if used & prefixes or len(prefixes) + 1 != len(used):
         raise AssertionError("incomplete prefix tree")
-    internal = [0] * len(counts)
+    if max(len(w)+w.count("B") for w in used) != plan["deadline"]:
+        raise AssertionError("wrong last leaf")
+    counts = [0] * (cap+1)
     for word in prefixes:
-        internal[len(word) + word.count("B")] += 1
+        counts[len(word) + word.count("B")] += 1
     a, b = plan["mean_in_1_p"]
-    if tuple(internal) != best or (a - b, b) != work:
+    if (internal is not None and tuple(counts) != internal) or (a-b, b) != work:
         raise AssertionError("wrong internal counts or mean work")
+    if expected is not None and work != expected:
+        raise AssertionError("suboptimal price for a pooled law")
 
 
 def check_pooling(d=8):
@@ -294,6 +419,74 @@ def check_pooling(d=8):
     trees.cache_clear()
 
 
+def check_masses():
+    """Independent reference. Build a tree from two smaller trees, identifying
+    any partial matching of their labels. Keep each law's cheapest tree.
+    """
+    p, q, letter = (-1, 1), (2, -1), (3, -1)  # basis 1,phi throughout
+
+    @cache
+    def join(left, right):
+        if not right:
+            return {left}
+        x, rest = right[0], right[1:]
+        results = {tuple(sorted(row+(x,))) for row in join(left, rest)}
+        for i, y in enumerate(left):
+            if i and left[i-1] == y:
+                continue
+            for row in join(left[:i]+left[i+1:], rest):
+                results.add(tuple(sorted(row+(add(x, y),))))
+        return results
+
+    first = {(ONE,): 0}
+    older = recent = {(ONE,): ZERO}
+    for d in range(2, 7):
+        current = {(ONE,): ZERO}
+        for la, ca in recent.items():
+            for lb, cb in older.items():
+                cost = add(letter, add(mul(p, ca), mul(q, cb)))
+                for law in join(tuple(mul(p, z) for z in la), tuple(mul(q, z) for z in lb)):
+                    if law not in current or positive(sub(current[law], cost)):
+                        current[law] = cost
+        for law, cost in current.items():
+            request = [(a+b, b) for a, b in law]
+            plan = mass_plan(request, d)
+            if plan["earliest_deadline"] != first.setdefault(law, d) or plan["deadline"] > d:
+                raise AssertionError("wrong deadline for a pooled law")
+            audit_words(plan, law, d, cost)
+        if len(current) != (2, 4, 16, 97, 1576)[d-2]:
+            raise AssertionError("incomplete list of pooled laws")
+        print(f"D={d} exact prices for {len(current)} laws by two constructions")
+        older, recent = recent, current
+        join.cache_clear()
+
+    conflict = ((-4, 7), (-4, 7), (9, -14))
+    third = mass_plan(conflict, 8)
+    audit_words(third, [(a-b, b) for a, b in conflict], 8, (49, -28))
+
+    # A gives alternate answers, with B continuing until the last trial.
+    u, v, work = p, q, letter
+    for d in range(2, 65):
+        plan = mass_plan([(a+b, b) for a, b in (u, v)])
+        if (plan["earliest_deadline"], plan["deadline"]) != (d, 2*d-2):
+            raise AssertionError("the sharp deadline is not attained")
+        audit_words(plan, (u, v), 2*d-2, work)
+        u, v, work = add(p, mul(q, v)), mul(q, u), add(letter, mul(q, work))
+
+    # The whole deadline versus work curve. At j=0 the final two levels
+    # are forced. A stops early, while B continues with the previous curve.
+    u, v, earlier = p, q, []
+    for d in range(2, 11):
+        costs = [add((d-1, 0), v)] + [add(letter, mul(q, t)) for t in earlier]
+        for j, expected in enumerate(costs):
+            pairs = [(a+b, b) for a, b in (u, v)]
+            plan = mass_plan(pairs, d+j)
+            if plan["deadline"] != d+j:
+                raise AssertionError("a deadline point is missing")
+            audit_words(plan, (u, v), d+j, expected)
+        u, v, earlier = add(p, mul(q, v)), mul(q, u), costs
+
+
 def main():
     for n in range(1, 7):
         check_events(n)
@@ -301,6 +494,7 @@ def main():
     for n in range(1, 12):
         check_deadline(n)
     check_pooling()
+    check_masses()
     print("PASS: golden readout symmetrization certificate verified.")
 
 
@@ -309,13 +503,25 @@ if __name__ == "__main__":
     import json
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--costs", type=int, nargs="+", metavar="K",
-                        help="return a minimum-work reading plan for masses p^K as JSON")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--costs", type=int, nargs="+", metavar="K",
+                        help="a minimum-work reading plan for masses p^K")
+    choice.add_argument("--masses", type=int, nargs="+", metavar="N",
+                        help="pairs a b for masses a+b*p (small lists, exponential search)")
+    parser.add_argument("--by", type=int, metavar="D", help="deadline for --masses")
     args = parser.parse_args()
-    if args.costs is None:
+    if args.by is not None and args.masses is None:
+        parser.error("--by requires --masses")
+    if args.costs is None and args.masses is None:
         main()
     else:
         try:
-            print(json.dumps(reading_plan(args.costs)))
+            if args.costs is not None:
+                result = reading_plan(args.costs)
+            else:
+                if len(args.masses) % 2:
+                    parser.error("each mass requires two coefficients")
+                result = mass_plan(list(zip(args.masses[::2], args.masses[1::2])), args.by)
+            print(json.dumps(result))
         except ValueError as exc:
             parser.error(str(exc))

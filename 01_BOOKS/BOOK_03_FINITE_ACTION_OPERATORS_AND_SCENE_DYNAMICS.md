@@ -1389,53 +1389,7 @@ At $j=16$ the lower bound still exceeds $0.05$ at $M=820{,}979{,}828$. The fixed
 
 **Why the qualifications matter.** With continuous charges, a common factor just below one passes both finite tests. Even on the grid, changing only the rarest $f_x$ to $p^k$ makes $\rho\le a$ and $0\le P-p\le pa/(1-a)$ for every $k\ge0$. The mean extra charge on that branch of the code is $k\mu_x$ in work units. As $j$ grows this can diverge while both errors vanish. Neither an unqualified fixed tolerance nor mere convergence of the two probabilities justifies the price identity.
 
-#### Minimum work with several words per answer
-
-Suppose a holder receives independent letters A and B at costs 1 and 2 with probabilities $p$ and $p^2$. A word of cost $k$ has mass $p^k$. Use a deterministic finite tree, charge for each completed letter, and allow several terminal words to give the same answer. Count every branch, including refusals. [Book 01 §01.25](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct) gives the feasibility test for any list and any deadline. Here we determine the least expected work when each requested mass is a power of $p$.
-
-**Example.** Four answers of mass $p^3$ and one of mass $p^6$ exhaust the unit mass. Only AAA, AB and BA have cost 3. Give the fourth answer the two words AAB and BBA, and the fifth BBB. This tree pays exactly $(p+2p^2)p^3$ more than the average of the requested exponents. The exact mean is $14-17p$. The following command returns these words and the two integer coefficients of the mean in the basis $1,p$.
-
-```sh
-python3 -B 04_CERTIFICATES/vp_golden_readout_symmetrization.py --costs 3 3 3 3 6
-```
-
-**Calculation.** Let $c_k$ answers request mass $p^k$. Define signed counts $b_k$ by
-
-$$
- b_{-1}=0,\qquad b_0=1-c_0,\qquad b_k=b_{k-1}+b_{k-2}-c_k\quad(k\ge1).
-$$
-
-For a whole word per answer, $b_k$ is the number of internal nodes at cost $k$ after allocating the leaves. Such a tree exists exactly when every $b_k$ is nonnegative. This uses the same alphabet as [prefix capacity](../02_REGISTRY/research/A4D_JONES34_GOLDEN_PAID_PRECISION_AND_INPUT_SCREENING_2026_10_22.md). For general unequal letter costs see [Golin and Rote, §§1–2](https://cse.hkust.edu.hk/~golin/pubs/Huffman2.pdf#page=5). Here even a negative schedule has finite support, since $1-\sum c_k t^k$ vanishes at $p$ and is divisible over the integers by its primitive quadratic $1-t-t^2$.
-
-Write $v_+=\max(v,0)$ and $\mu=p+2p^2$. The least expected work, allowing arbitrary groups of words, is
-
-$$
- W_{\min}=\mu\sum_{k\ge0}(b_k)_+p^k
- =\sum_{k\ge0} k c_k p^k +\mu\sum_{k\ge0}(-b_k)_+p^k .
-$$
-
-An internal node of cost $k$ requires another letter with probability $p^k$. The second equality follows by differentiating $1-\sum c_k t^k=(1-t-t^2)\sum b_k t^k$ at $p$. To attain the minimum, visit costs in order. When a count is negative, replace exactly $-b_k$ requests of cost $k$ by two of costs $k+1,k+2$ carrying the same label. The earlier counts have already been repaired, so there are enough requests. Each replacement raises only $b_k$ by one. Allocate the resulting leaves in order. If the largest requested exponent is $K$, the polynomial quotient has degree at most $K-2$. The tree also achieves the earliest possible deadline $K$, since a word for the smallest mass costs at least $K$.
-
-**A quick check before allocating levels.** For $L$ positive answers we must have $K\le2(L-1)$. Here is an induction on $L$. A single answer has cost zero. For $L>1$ all exponents are positive. Until there is an adjacent pair, replace equal exponents $(k,k)$ by $(k-1,k+2)$, which preserves the sum and cannot reduce its largest exponent. The sorted list decreases lexicographically, so the process terminates. Distinct nonadjacent exponents would give a total at most $\sum_{j=0}^{L-1}p^{2j+1}<1$. Hence we can merge an adjacent pair $(k,k+1)$ into $k-1$, losing at most two from the largest exponent. Induction gives the bound. Repeatedly splitting the last word attains it.
-
-**Why arbitrary regrouping cannot improve it.** For any normalized counts the undelivered mass at a cut is
-$1-\sum_{j\le k}c_jp^j=p^k(b_k+p b_{k-1})\ge0$.
-Thus the set $H$ of negative levels has no neighbours in it. For each label $i$ of requested exponent $j$, take all the words assigned to it in a competing tree. Their costs are at least $j$. Subtract $j$ from them to obtain a normalized list. Form its signed counts as above, then shift them up by $j$, padding with zeros. Denote this sequence by $e_{ik}$. The competing tree has internal counts
-
-$$
- I_k=b_k+\sum_i e_{ik}\ge0 .
-$$
-
-This follows by adding the polynomial identities for the labels. For one label suppress $i$. Its $e_k$ satisfies the same cut inequality. Whenever $e_k<0$, integrality gives $e_{k-1}+e_k\ge1$. Outside the starting level $j$ each $e_k$ is at most the sum of the two preceding counts. At $j$ it is at most one.
-
-Omit the levels in $H$ and put $S_k=\sum_{t\le k,\ t\notin H} e_t$. Inductively $S_k\ge0$ and $e_k\le S_k+1$, with zeros before the start.
-
-* At a retained level any negative $e_k$ is paid for by $S_{k-1}\ge e_{k-1}-1\ge-e_k$. The new upper bound follows from $S_{k-1}\ge0$.
-* At an omitted level the preceding level was retained. Hence $e_k\le e_{k-2}+e_{k-1}\le S_{k-2}+1+e_{k-1}=S_k+1$, with the starting bound used at $j$.
-
-Summing over the labels gives $\sum_{k\le m} I_k\ge\sum_{k\le m}(b_k)_+$ for **every** $m$. On omitted levels only $I_k\ge0$ is needed. Summation by parts preserves the bound for any decreasing nonnegative weights, in particular $\mu p^k$. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) verifies the inequalities from the cut and count conditions (`split_masked_sum`, `address_prefix_minimum` and `address_weighted_minimum`). The [independent finite check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) generates trees from the root and label allocations separately through cost 8. It compares 127,807 feasible pairs of count lists, including all 695 requested lists.
-
-This is the work of sampling a new label. A required disclosure of the original address, carrying a memory, transmitting a result and the physical charges along a history are separate operations.
+The work of producing a new label can be minimized [separately](#0328-least-work-to-draw-an-answer). It cannot replace the charge for the original history.
 
 ### From a changed address to the first variation
 
@@ -1651,6 +1605,134 @@ $$
 The first formula follows by varying $g=e^\top\eta e$. The coframe at the centre translates a tensor into the sixteen price coordinates. It enters after reconstruction. [The replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py) compares all 18 predictions with both signs, keeping the 56 internal responses separate.
 
 In fact $y_a$ occurs at the inlet and is absent from both leg maps. On the flat patch with $K=0$, $\ell=1$, replacing the first internal vector $0$ by $(1,0,0,0)$ throughout the patch preserves **every** reading above. The integer replay changes exactly three link rows, numbered 22, 29 and 36 from zero. Both signed readings of row 22 are $n/4$ at the tested widths. The 56 equations are essential to the use of this independent calculation. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains which component to check after reduction.
+
+## 03.28 Least work to draw an answer
+
+[Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct) asks whether the required frequencies can be produced in time. Here we minimize the mean work of drawing one new answer (`D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001`). We charge 1 for a completed A and 2 for a completed B. Their independent probabilities are $p$ and $p^2$, so a terminal word of cost $k$ carries mass $p^k$. The rule is deterministic given the letters. Count refusals among the answers. The cost of carrying memory, transmitting an answer or maintaining the original process is separate.
+
+### Earliest finish and least mean work
+
+Request probabilities $2p^2$ and $p^3$. At the first possible deadline, 3, the first answer uses B and AA. The other uses AB. The mean cost is $2+p^3=1+2p$. Waiting until cost 4 on some trials allows A and BB for the first answer and BA for the other. This lowers the mean to $5-5p$. The coefficient pairs below are in the basis $1,p$.
+
+```sh
+python3 -B 04_CERTIFICATES/vp_golden_readout_symmetrization.py --masses 2 -2 -1 2 --by 3
+python3 -B 04_CERTIFICATES/vp_golden_readout_symmetrization.py --masses 2 -2 -1 2
+```
+
+**Theorem.** For any finite probability list attainable by cost $D\ge2$, a least-mean-work tree exists with last cost at most $2D-2$. This bound is sharp for every $D$, even with two answers. Removing the deadline altogether and allowing almost sure termination gives the same minimum. A constant answer needs no letter.
+
+**Three improvements.** Write $I_k$ for the number of nodes at cost $k$ that continue and $a_{ik}$ for the number of leaves giving answer $i$. At cost $k\ge2$ the available slots number $I_{k-1}+I_{k-2}$. Any allocation satisfying these counts and the initial slots works. The children of an internal node need no further information about its name. Moving one internal node to a later cost strictly reduces mean work, since each contributes $(p+2p^2)p^k$.
+
+1. When $I_k>0$, merge two leaves of the same answer at costs $k+1,k+2$ into one at $k$ if possible. This removes one internal node at $k$.
+2. When $I_{j-1}>0$, replace two leaves of the same answer at cost $j$ by one at $j-1$ and one at $j+2$. This uses $2p=1+p^3$ and moves one internal node from $j-1$ to $j$.
+3. Suppose $I_{j-1}=0$ and there are three leaves of one answer at $j$. Then $I_{j-2}>0$ and at least one leaf exists at $j-1$. Split any such leaf into its two children with its own label. Replace the three leaves at $j$ by two of the same answer at $j-2,j+2$, using $3p^2=1+p^4$. Together the changes move one internal node from $j-2$ to $j$.
+
+All other internal counts are unchanged. Reallocate the names at each cost after a move. The number of leaves never increases. For a given number of leaves there are only finitely many full binary trees with these labels, so the improvements terminate. In particular $a_{ik}\le2$ after reduction.
+
+**Bounding the last cost.** The case $D=2$ only needs a single split. For $D\ge3$ suppose a reduced tree ends at $K\ge2D-1$. For one answer or a union of answers use its leaf counts $a_k$ to set
+
+$$
+ S_{-1}=0,\qquad S_k=a_k-pS_{k-1}.
+$$
+
+At the cost-$D$ cut let the same mass use $u\le F_D$ slots of cost $D-1$ and $v\le F_{D-1}$ of cost $D$. Moving a cut forward sends $(u,v)$ to $(u+v,u)$ and multiplies $v-pu$ by $-p$. Equality of the masses fixes both integer counts at a common cut, by irrationality. Consequently
+
+$$
+ |S_K|=p^{K-D}|v-pu|\le\max(F_{D-1}p^{D-1},F_Dp^D)\le 2p^3 .
+$$
+
+The last estimate starts at indices 2 and 3. Each next $F_jp^j$ is a weighted average with weights $p,p^2$.
+
+For a single answer, $-2<S_k<2+2p$ by induction. If it occurs at $m$, misses $m-1$ and occurs at most once at $m-3$, then
+
+$$
+ S_m\ge 1-p^3 S_{m-3}>1-p^3(1+2p)=2p^3.
+$$
+
+Take a last leaf. We have $I_{K-2}>0$ and $I_{K-1}=I_K=0$. Its answer cannot occur at $K-1$ by move 1. The estimate forces a double occurrence at $K-3$, hence $I_{K-4}=0$ by move 2. Slot counts now require $I_{K-3}>0$ and $I_{K-5}>0$.
+
+There are therefore at least two leaves at $K-1$, with distinct answers by move 2. Neither answer occurs at $K$ or $K-2$ by move 1, and each occurs at most once at $K-4$. Both have $S_{K-1}>2p^3$. Their union has $S_K<-4p^4<-2p^3$, contradicting the same cut bound. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) checks this implication from the integer cut, slot counts and the three local restrictions (`GoldenAddress.deadline_bound`).
+
+**An unbounded wait cannot improve the mean.** Let $W$ be the work of a rule with finite mean. Keep all decisions of cost below $k\ge D$. Both the target and the mass already allocated to an answer fit the cut at costs $k,k+1$. Their difference $r$ belongs to $\mathbb Z[p]$. Its conjugate under $p\mapsto-\varphi$ satisfies $|r'|\le2\varphi^{2k}$, since each of the two original conjugates has magnitude at most $\max(F_{k+1}\varphi^k,F_k\varphi^{k+1})\le\varphi^{2k}$. For $r>0$ the nonzero integer norm gives $r\ge p^{2k}/2$. Thus $r/p^{2k+2}$ exceeds one and its conjugate has magnitude below one. Both coefficients in $1,p$ are positive, as is seen by solving for them from the two values. Zero remainders take no slots.
+
+Extend the undecided branches to the cut at costs $2k+2,2k+3$. The resulting counts match the remainders in total, so allocate them as in Book 01. Additional expected work is at most $(2k+3)\Pr(W\ge k)$, which tends to zero by integrability. Every finite replacement can already be reduced to the stated bound. The finite minimum therefore applies even with no time limit.
+
+**Why the bound is sharp.** First ignore the tree and expand each answer separately in powers of $p$. Combine adjacent exponents and replace equal ones by the pair in move 2. Each change strictly lowers the mean for that answer. The sorted list decreases lexicographically at fixed length, and merging shortens it. This gives the unique finite expansion with no repeated or consecutive exponents. Indeed all terms strictly beyond $j$ in such an expansion sum to less than $p^j$, so the largest fitting mass must be taken first. Whenever the resulting leaves fit a tree they give the minimum.
+
+Take the two cut masses $U_D=F_Dp^{D-1}$ and $V_D=F_{D-1}p^D$. For $D\ge3$ they cannot finish one unit earlier, since the inverse cut map sends $(F_D,0)$ to $(0,F_D)$ but $(0,F_{D-1})$ to $(F_{D-1},-F_{D-1})$. Start with $U_2=p,V_2=p^2$. At the next stage A gives the first answer, while B runs the previous rule with the answers interchanged. This realizes $U_D=p+p^2V_{D-1}$ and $V_D=p^2U_{D-1}$. For each answer the exponents are distinct and nonconsecutive. The last word is $D-1$ consecutive B's. Any finite optimum must keep its cost $2D-2$.
+
+### A direct rule for two answers
+
+Let $H$ be the smaller of the allowed deadline and $2D-2$, using $2D-2$ if no limit was set. At cost $k$ with $m=H-k\ge2$ units left, a leaf uses
+
+$$
+ f_m=(F_m,F_{m-1})
+$$
+
+slots of the final cut. For each answer separately take one leaf whenever its remaining pair covers $f_m$ coordinate by coordinate, then subtract the pair. At $H-1,H$ use exactly the remaining counts.
+
+**Why this is optimal for one answer.** Ignore the other labels for now. Combining adjacent exponents and replacing duplicates at $k\le H-2$ as in move 2 strictly reduce the bill for the label while keeping the deadline. At a minimum there are no consecutive exponents and only the last two costs can have repetitions.
+
+If there is no leaf at $k$, the later leaves cannot cover $f_m$. Indeed, when $H-1$ is unused the first count is a sum of nonconsecutive Fibonacci numbers from indices $2,\ldots,m-1$, at most $F_m-1$ by induction. If $H-1$ is used, neither $H-2$ nor $H$ is used. The second count is then at most $F_{m-1}-1$ by the same argument. This forces the rule at each step.
+
+**Why two answers fit together.** There is no competition for two or more slots, and zero slots leave zero mass. With just one slot now, at most one more is already headed to the next level. The total remaining pair is at most $f_m+f_{m-1}$, strictly below $2f_m$ in at least one coordinate. Thus the two answers cannot both request that single slot. At the last two levels the cut totals agree. Computing all counts takes a single pass in $H$, before writing out the words.
+
+**The whole tradeoff in the sharp example.** For $U_D,V_D$ the first deadline $D$ forces all leaves to the last two levels, since each answer has just one nonzero coordinate there. With $j$ extra units, stop on A during the first $j$ stages and carry the two interchanged answers forward on B. The direct rule takes each such A as soon as it fits. What remains is the first deadline for $D-j$. For $0\le j\le D-2$ the minimum at cost limit $D+j$ is therefore
+
+$$
+ W_{D,j}=(p+2p^2)\sum_{r=0}^{j-1}p^{2r}
+ + p^{2j}(D-j-1+V_{D-j}).
+$$
+
+**Three answers can conflict.** At limit 8 give two answers $p^3+p^5$ each and the third $p^3+p^5+p^8$. Individual optima require three leaves at cost 5 after taking all three leaves of cost 3. Only two slots remain at 5. The third answer can instead use $p^3+2p^6$. Run `--masses -4 7 -4 7 9 -14 --by 8` to recover a joint minimum $21-28p$.
+
+The [program](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) first tries the individual schedules. If they conflict, it tests every affordable allocation, retaining the cheapest continuation for each remaining list and slot count. Moves 2 and 3 fit within the remaining time when $m\ge2$, so try at most two leaves per answer, or one when $I_{k-1}>0$. Equal remaining requests can exchange names. The search can grow exponentially. An independent computation joins two child trees in every possible matching of their answers and checks all 1,576 laws available by cost 6.
+
+### Minimum work with several words per answer
+
+When each answer has a mass of the form $p^k$, we can compute the minimum directly, without searching among trees.
+
+**Example.** Four answers of mass $p^3$ and one of mass $p^6$ exhaust the unit mass. Only AAA, AB and BA have cost 3. Give the fourth answer the two words AAB and BBA, and the fifth BBB. This tree pays exactly $(p+2p^2)p^3$ more than the average of the requested exponents. The exact mean is $14-17p$. The following command returns these words and the two integer coefficients of the mean in the basis $1,p$.
+
+```sh
+python3 -B 04_CERTIFICATES/vp_golden_readout_symmetrization.py --costs 3 3 3 3 6
+```
+
+**Calculation.** Let $c_k$ answers request mass $p^k$. Define signed counts $b_k$ by
+
+$$
+ b_{-1}=0,\qquad b_0=1-c_0,\qquad b_k=b_{k-1}+b_{k-2}-c_k\quad(k\ge1).
+$$
+
+For a whole word per answer, $b_k$ is the number of internal nodes at cost $k$ after allocating the leaves. Such a tree exists exactly when every $b_k$ is nonnegative. This uses the same alphabet as [prefix capacity](../02_REGISTRY/research/A4D_JONES34_GOLDEN_PAID_PRECISION_AND_INPUT_SCREENING_2026_10_22.md). For general unequal letter costs see [Golin and Rote, §§1–2](https://cse.hkust.edu.hk/~golin/pubs/Huffman2.pdf#page=5). Here even a negative schedule has finite support, since $1-\sum c_k t^k$ vanishes at $p$ and is divisible over the integers by its primitive quadratic $1-t-t^2$.
+
+Write $v_+=\max(v,0)$ and $\mu=p+2p^2$. The least expected work, allowing arbitrary groups of words, is
+
+$$
+ W_{\min}=\mu\sum_{k\ge0}(b_k)_+p^k
+ =\sum_{k\ge0} k c_k p^k +\mu\sum_{k\ge0}(-b_k)_+p^k .
+$$
+
+An internal node of cost $k$ requires another letter with probability $p^k$. The second equality follows by differentiating $1-\sum c_k t^k=(1-t-t^2)\sum b_k t^k$ at $p$. To attain the minimum, visit costs in order. When a count is negative, replace exactly $-b_k$ requests of cost $k$ by two of costs $k+1,k+2$ carrying the same label. The earlier counts have already been repaired, so there are enough requests. Each replacement raises only $b_k$ by one. Allocate the resulting leaves in order. If the largest requested exponent is $K$, the polynomial quotient has degree at most $K-2$. The tree also achieves the earliest possible deadline $K$, since a word for the smallest mass costs at least $K$.
+
+**A quick check before allocating levels.** For $L$ positive answers we must have $K\le2(L-1)$. Here is an induction on $L$. A single answer has cost zero. For $L>1$ all exponents are positive. Until there is an adjacent pair, replace equal exponents $(k,k)$ by $(k-1,k+2)$, which preserves the sum and cannot reduce its largest exponent. The sorted list decreases lexicographically, so the process terminates. Distinct nonadjacent exponents would give a total at most $\sum_{j=0}^{L-1}p^{2j+1}<1$. Hence we can merge an adjacent pair $(k,k+1)$ into $k-1$, losing at most two from the largest exponent. Induction gives the bound. Repeatedly splitting the last word attains it.
+
+**Why arbitrary regrouping cannot improve it.** For any normalized counts the undelivered mass at a cut is
+$1-\sum_{j\le k}c_jp^j=p^k(b_k+p b_{k-1})\ge0$.
+Thus the set $H$ of negative levels has no neighbours in it. For each label $i$ of requested exponent $j$, take all the words assigned to it in a competing tree. Their costs are at least $j$. Subtract $j$ from them to obtain a normalized list. Form its signed counts as above, then shift them up by $j$, padding with zeros. Denote this sequence by $e_{ik}$. The competing tree has internal counts
+
+$$
+ I_k=b_k+\sum_i e_{ik}\ge0 .
+$$
+
+This follows by adding the polynomial identities for the labels. For one label suppress $i$. Its $e_k$ satisfies the same cut inequality. Whenever $e_k<0$, integrality gives $e_{k-1}+e_k\ge1$. Outside the starting level $j$ each $e_k$ is at most the sum of the two preceding counts. At $j$ it is at most one.
+
+Omit the levels in $H$ and put $S_k=\sum_{t\le k,\ t\notin H} e_t$. Inductively $S_k\ge0$ and $e_k\le S_k+1$, with zeros before the start.
+
+* At a retained level any negative $e_k$ is paid for by $S_{k-1}\ge e_{k-1}-1\ge-e_k$. The new upper bound follows from $S_{k-1}\ge0$.
+* At an omitted level the preceding level was retained. Hence $e_k\le e_{k-2}+e_{k-1}\le S_{k-2}+1+e_{k-1}=S_k+1$, with the starting bound used at $j$.
+
+Summing over the labels gives $\sum_{k\le m} I_k\ge\sum_{k\le m}(b_k)_+$ for **every** $m$. On omitted levels only $I_k\ge0$ is needed. Summation by parts preserves the bound for any decreasing nonnegative weights, in particular $\mu p^k$. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) verifies the inequalities from the cut and count conditions (`split_masked_sum`, `address_prefix_minimum` and `address_weighted_minimum`). The [independent finite check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) generates trees from the root and label allocations separately through cost 8. It compares 127,807 feasible pairs of count lists, including all 695 requested lists.
 
 ## Apparatus — sources & open obligations
 

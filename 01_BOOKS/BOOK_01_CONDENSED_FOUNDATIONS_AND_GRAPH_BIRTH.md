@@ -2683,9 +2683,25 @@ The input distribution matters even for a deterministic clock. In the [four-posi
 Keep just the fact that two independent letters were different. The lost names AB and BA have equal mass $p^3$. There are two questions one can put to this holder.
 
 * **Which order occurred?** The signal is constant across the two histories. Even unlimited independent randomness leaves average error $1/2$ for equal priors. With at most $N\ge1$ fresh letters the best worst-case error is $1/2+p^{3N}/2$, by [Book 00 §00.3b](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003b-symmetrizing-the-golden-source-exact-price-and-parity-uniqueness). The two conditional errors are $q$ and $1-q$.
-* **Draw another name with the right frequencies.** A fair coin would suffice. A deterministic choice from those $N$ letters misses the conditional law in total variation by at least $p^{3N}/2$, attained by [parity](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) (`GoldenAddress.parity_optimum`). Multiplied by the probability $2p^3$ of this label the contribution is $p^{3N+3}$. With unbounded time one can read pairs until the first unequal pair. Its two orders are equiprobable, and the stopping time has no finite upper bound.
+* **Draw another name with the right frequencies.** A fair coin would suffice. A deterministic choice from those $N$ letters misses the conditional law in total variation by at least $p^{3N}/2$, attained by [parity](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) (`GoldenAddress.parity_optimum`). Multiplied by the probability $2p^3$ of this label the contribution is $p^{3N+3}$. An exact fresh choice with finite mean work is possible if we remove the deadline.
 
 Here and below a new trial uses independent A, B of probabilities $p,p^2$. A refusal counts as an outcome. A rule based on fresh letters and a supplied label can be tested by repeating the preparation without any access to the lost word.
+
+**Least mean work for a fresh fair choice.** Read B as one order and AA as the other. After AB start again. Both decisive words cost 2 and have mass $p^2$. A repeat costs 3 and has mass $p^3$. Each order has probability $p^2/(1-p^3)=1/2$. The mean work is
+
+$$
+ C=2+\frac{3p^3}{1-p^3}=2+\tfrac32 p .
+$$
+
+This is half the work of reading pairs until they differ. That rule spends $2(p+2p^2)$ per attempt and succeeds with probability $2p^3$. It also works at unknown nondegenerate weights. The shorter rule uses $p^2=1-p$.
+
+**Why no stopping rule costs less.** For each answer separately, cap the bill at $3n$ and count even the paths still waiting. No word of cost 0 or 1 fits in mass $1/2$. If there is no word of cost 2 for this answer, it contributes at least $3/2$ for $n\ge1$, more than $C/2$. Otherwise there is just one. Its remaining mass is $1/2-p^2=p^3/2$. Subtract 3 from all remaining costs and divide masses by $p^3$. This gives the same single-answer problem at cap $3(n-1)$, even if the shifted words need not form a tree. Starting at cap zero gives
+
+$$
+ \mathbb E\min(W,3n)\ \ge\ C(1-p^{3n}) .
+$$
+
+The proposed rule attains equality at every such cap. Let $n$ grow. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) checks the finite bound for any sequence of still undelivered masses and the exact geometric sum (`GoldenAddress.fair_work_minimum` and `trialBill_eq`). This part of `D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001` concerns one independent fresh choice without an auxiliary signal. The worst-case time is unbounded.
 
 **A binary answer.** The exact probabilities of bounded deterministic tests are the elements of $G=\mathbb Z+\mathbb Zp$ between zero and one. Each branch preserves $G$ because $p^2=1-p$. For the converse ask for the less likely answer, of probability $z=a+bp\le1/2$. If $|b|\le1$ only $0$ and $p^2$ are possible. Otherwise put the entire answer inside A. Its new conditional probability is
 
@@ -2703,7 +2719,7 @@ $$
 
 A finite probability list is attainable by $D$ exactly when it has such integer representations and all resulting counts are nonnegative. Stop each word on first reaching cost $n$. There are $F_{n+1}$ words of cost $n$ and $F_n$ of cost $n+1$, where $F_0=0,F_1=1$. An earlier decision can be extended to this cut. Splitting a word of cost $n$ would let a B child miss the deadline. The identity $z_i=u_i p^n+v_i p^{n+1}$ follows by repeated division by $p$. Irrationality makes the counts unique. They add to the available counts since $\sum_i z_i=1$, so disjoint allocations always work.
 
-The first successful $D$ is the least deadline. A constant answer takes zero work. For every positive mass in $G$ both counts eventually become positive since $u_i/F_{n+1}=a_i+b_i F_n/F_{n+1}\to z_i$ and $v_i$ is the previous first count. A zero mass uses no words.
+The first successful $D$ is the least deadline. [Book 03 §03.28](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#earliest-finish-and-least-mean-work) shows that a larger deadline can lower the mean work and that $2D-2$ always suffices for the minimum. A constant answer takes zero work. For every positive mass in $G$ both counts eventually become positive since $u_i/F_{n+1}=a_i+b_i F_n/F_{n+1}\to z_i$ and $v_i$ is the previous first count. A zero mass uses no words.
 
 **Can a holder sample the addresses inside a label?** Consider a positive label of mass $x$ from such a cut. To give a particular old word of cost $m$ its correct share a fresh test must have probability $p^m/x$. This is possible precisely when $x=p^j$ for an integer $0\le j\le m$. Thus one requested word already tests the label. When the test succeeds the entire conditional list lies in $G$, and the preceding allocation realizes it at a finite new deadline.
 
