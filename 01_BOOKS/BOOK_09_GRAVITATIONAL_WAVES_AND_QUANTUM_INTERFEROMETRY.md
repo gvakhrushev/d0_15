@@ -52,7 +52,7 @@ $$
 =|A_1|^2+|A_2|^2+2\Re\!\left(A_1\bar A_2 e^{i(\omega_1-\omega_2)t}\right).
 $$
 
-If the paths leave normalized records $r_1,r_2$, summing over the unobserved record multiplies the cross term inside the real part by $\langle r_2,r_1\rangle$. Orthogonal records erase the beat. Identical records recover the displayed formula. Thus even the presence of a beat depends on what records survive the measurement. Inferring a strain waveform from a quadratic intensity would require a detector model.
+If the paths leave normalized records $r_1,r_2$, summing over the unobserved record multiplies the cross term inside the real part by $\langle r_2,r_1\rangle$. Orthogonal records erase the beat. Identical records recover the displayed formula. Timing matters too. At $t_j=jh$ the beats with angular frequencies $\omega_1-\omega_2$ and $\omega_1-\omega_2+2\pi/h$ agree at every sample. The [same ambiguity for action phases](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#18-что-дают-другие-выводы-гравитации) lets $S(x)=2\pi\hbar x/h$ give unit phase at every $x=jh$ despite a nonzero signed difference $S(x+h)-S(x)=2\pi\hbar$. Inferring a strain waveform from intensity still requires a detector model.
 
 ## 09.05 Which quantity would be tested?
 

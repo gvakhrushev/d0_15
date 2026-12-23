@@ -185,6 +185,24 @@ class ResearchFindTests(unittest.TestCase):
     def rows(self, query):
         return finder.search(self.root, query, 10)["results"]
 
+    def test_study_links_are_traced_back_to_the_actual_book_line(self):
+        first = finder.STUDIES / "first.md"
+        second = finder.STUDIES / "second.md"
+        self.write(first, "# Study\n## 2. Нужна энергия?\n### Проверка\nEnergyCheck.\n## 3. Other\nElsewhere.\n")
+        self.write(second, "# Another study\n## 2. Нужна энергия?\nEnergyCheck.\n")
+        book = finder.BOOKS / "BOOK_07_EXAMPLE.md"
+        citation = f"{first}#2-нужна-энергия"
+        self.write(book, f"## 07.53 Project\n### Test\n[Energy](../{citation})\n"
+                   f"`[inline](../{citation})`\n```md\n[example](../{citation})\n```\n"
+                   f"[File](../{first}) [Revision](https://example.org/{citation})\n")
+        expected = [dict(section="§07.53", line=3, path=str(book), target=citation)]
+        self.assertEqual(self.rows("Нужна энергия")[0]["cited_by"], expected)
+        one, two = self.rows("EnergyCheck")
+        self.assertEqual(one["cited_by"], expected)
+        self.assertNotIn("cited_by", two)
+        self.assertNotIn("cited_by", self.rows("Elsewhere")[0])
+        self.assertEqual(one["links"], [])
+
     def test_formula_first_then_mentions_even_with_shortened_ranges(self):
         rows = self.rows("iw34")
         self.assertEqual([row["kind"] for row in rows], ["formula", "mention", "mention"])

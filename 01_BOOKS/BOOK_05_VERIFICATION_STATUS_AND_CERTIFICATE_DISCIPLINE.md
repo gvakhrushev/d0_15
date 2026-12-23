@@ -470,7 +470,7 @@ For the complementary channel the positive operator $QU^\dagger PUQ=(PUQ)^\dagge
 
 ## 05.30 Four ways to reject a gravity interpretation
 
-Use the [unchanged studies and programs](../90_ARCHIVE/d0_closure_2026_12_22/README.md) with the [joint tests](../05_EXPERIMENTS/CausalIntervals/README.md). They read a specific revision of the theory. A successful run checks the stated calculations. Scientific acceptance uses the [assembly](../02_REGISTRY/gr_assembly/VIEW.md).
+Use the [unchanged studies and programs](../90_ARCHIVE/d0_closure_2026_12_22/README.md) with the [joint tests](../05_EXPERIMENTS/CausalIntervals/README.md). The [first program](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#15-как-повторить-расчёты) can run its own examples, list directions or read supplied intervals. A successful run verifies the calculation on those inputs. Scientific acceptance uses the [assembly](../02_REGISTRY/gr_assembly/VIEW.md).
 
 | Proposed inference | Keep fixed | Decisive control |
 |---|---|---|
@@ -481,7 +481,7 @@ Use the [unchanged studies and programs](../90_ARCHIVE/d0_closure_2026_12_22/REA
 
 A finite accuracy claim needs an error bound. In [the two payment tests](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-precisely-must-the-two-probabilities-be-known), the rarest name sets the scale for the second test. A large extra charge there can escape a tolerance held fixed as the record grows.
 
-For each proposed repair, state the earliest measurement that distinguishes the two cases. Include failures and the full price of any additional reader. Record the raw orientation and normalization before comparing numerical values. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) can now reserve the rest direction for a check when a separate triple statistic supplies the trace. Correlated errors between these measurements still need a joint bound.
+For [each proposed repair](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#14-что-исправить-в-первую-очередь), state [the earliest measurement](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#20-следующая-проверка-в-репозитории) that distinguishes the two cases. Include failures and the full price of any additional reader. Record the raw orientation and normalization before comparing numerical values. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) can now reserve the rest direction for a check when a separate triple statistic supplies the trace. Correlated errors between these measurements still need a joint bound.
 
 ## Historical sources
 

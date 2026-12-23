@@ -1802,7 +1802,7 @@ At fixed entrance charge, $r$ is the absolute price change divided by the gain o
 
 **A conditional reduction.** The [closure study, §§3–12](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#7-остаётся-одна-константа) identifies a precise way in which local field tests can miss a solution of the wrong equations. The missing number can be checked at one point of a smooth connected region. [§07.54](#0754-what-one-causal-interval-can-measure) gives a second way to measure it. Neither calculation makes a probe compulsory.
 
-Use signature $(+---)$, $\det e>0$, $g=e^\mathsf T\eta e$ and a connected smooth patch. Keep **all 74** independent coordinates through the variation. Solve the 24 equations for the difference of the two connections and eight for $y_a$. Use the 24 common connection equations to obtain Levi-Civita transport. Only then pass from the 16 coframe components to a symmetric metric response, with the six frame rotations accounted for. Set
+Use signature $(+---)$, $\det e>0$, $g=e^\mathsf T\eta e$ and a [connected smooth patch](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#2-какую-задачу-здесь-решаем). Keep **all 74** independent coordinates through the variation. Solve the 24 equations for the difference of the two connections and eight for $y_a$. Use the 24 common connection equations to obtain Levi-Civita transport. Only then pass from the 16 coframe components to a symmetric metric response, with the six frame rotations accounted for. Set
 
 $$
 \begin{aligned}
@@ -1834,7 +1834,7 @@ The term $-3\Box_g\Sigma/2$ survives in $w$ even when a boundary integral drops 
 
 ### Nine mixed readings
 
-In an orthonormal frame $(u_0,u_1,u_2,u_3)$ take $E_{0i}$ and $E_{ij}$ for $i=1,2,3$ and $1\le i<j\le3$, respectively, giving six components in all. The normal $v=u_0+u_1+u_2+u_3$ has squared norm $-2$. It is orthogonal to each $z_i=u_0+u_i$. Subtract the known off-diagonal terms from $E(v,z_i)$ to obtain $d_i=E_{00}+E_{ii}$. Multiply the reading by $\sqrt2$ if a unit normal was used. Then
+For the [four sections](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#6-четыре-сечения-и-девять-чисел) choose an orthonormal frame $(u_0,u_1,u_2,u_3)$. Take $E_{0i}$ and $E_{ij}$ for $i=1,2,3$ and $1\le i<j\le3$, respectively, giving six components in all. The normal $v=u_0+u_1+u_2+u_3$ has squared norm $-2$. It is orthogonal to each $z_i=u_0+u_i$. Subtract the known off-diagonal terms from $E(v,z_i)$ to obtain $d_i=E_{00}+E_{ii}$. Multiply the reading by $\sqrt2$ if a unit normal was used. Then
 
 $$
  S_{00}=\tfrac14\sum_i d_i,\qquad
@@ -1864,7 +1864,7 @@ $$
 
 for a constant $C$ on the component. The forward implication uses connectedness. Substitution proves the converse. No division by a field gradient occurs.
 
-The missing direction changes $\mu=\det(e)e^{2\Sigma}=\sqrt{\det(\ell_0 e)\det(\ell_{15} e)}$. Nine trace-free metric variations, opposite scalar shifts and the common scaling of §03.27.1 span the 11 directions preserving this density among the 12 field coordinates. On this family $\delta W=-C\,\delta\int\mu\,d^4x$. Counting the same number of words, or conserving their Golden mass, does not establish conservation of $\mu$.
+[The missing direction](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#11-что-оставили-неподвижным) changes $\mu=\det(e)e^{2\Sigma}=\sqrt{\det(\ell_0 e)\det(\ell_{15} e)}$. Nine trace-free metric variations, opposite scalar shifts and the common scaling of §03.27.1 span the 11 directions preserving this density among the 12 field coordinates. On this family $\delta W=-C\,\delta\int\mu\,d^4x$. Counting the same number of words, or conserving their Golden mass, does not establish conservation of $\mu$.
 
 **A decisive test.** At any one interior point take a unit timelike $u$. An independent reading $E(u,u)=0$ sets $C=0$. On an initial spacelike slice this can be evaluated using [the Gauss constraint](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#9-откуда-получить-последнее-число) before any future acceleration is known. Equivalently use one scalar counter on the same record. Its limiting signed density for $W$ is
 
@@ -1874,13 +1874,13 @@ $$
 
 At fixed gain the price has the opposite sign. Either one-sided unit change whose normalized response tends to zero suffices here. This is where an actual right to a single interior comparison would matter **after** the other conditions have been established. [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) exhibits $C=15/16$ and a failure of a single calibration when the relative equation is dropped.
 
-A zero total flux of $\nabla\Sigma$ through **all** sides of a compact subregion of positive volume also fixes $C$. Integrate $b_+=-4Ce^{2\Sigma}/3$ and apply the divergence theorem. A chain of overlapping patches passes a zero calibration along if the same value of $e^{-2\Sigma}\lambda$ can be evaluated on each overlap. Appending a word to a clock does not guarantee either boundary condition.
+A zero total flux of $\nabla\Sigma$ through **all** sides of a compact subregion of positive volume also fixes $C$. Integrate $b_+=-4Ce^{2\Sigma}/3$ and apply the divergence theorem. [A chain of overlapping patches](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#19-как-интерпретировать-лишнюю-ветвь) passes a zero calibration along if the same value of $e^{-2\Sigma}\lambda$ can be evaluated on each overlap. Appending a word to a clock does not guarantee either boundary condition.
 
 If the whole metric equation is already known there is a shorter argument. For $E=0$, either $b_-=0$ or $w=0$ suffices. In the first case $b_+d\Sigma=0$. On the open set where $b_+\ne0$, $\Sigma$ would be locally constant, contradicting $b_+=\Box_g\Sigma$. In the second case $b_+=0$ and the same argument applies to $b_-dD=0$. The [circle example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) shows what the metric alone misses. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve) classifies the possible error and measures it on a regular field curve.
 
 ### What survives small errors
 
-Let $U$ be a fixed coordinate cube, with uniform bounds on $g,g^{-1},\Phi_a$ and their first derivatives. Use positive component $L^2(d^4x)$ norms. Choose bounded unit timelike $u$ and fixed $\rho\ge0$ of integral one in $L^2(U)$. With $A=\int\rho E(u,u)$,
+For a [stability estimate](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#12-как-контролировать-малые-ошибки) let $U$ be a fixed coordinate cube, with uniform bounds on $g,g^{-1},\Phi_a$ and their first derivatives. Use positive component $L^2(d^4x)$ norms. Choose bounded unit timelike $u$ and fixed $\rho\ge0$ of integral one in $L^2(U)$. With $A=\int\rho E(u,u)$,
 
 $$
  \|E\|_2+\|b_0\|_2+\|b_{15}\|_2
@@ -1893,7 +1893,7 @@ The estimate concerns smooth interpolants. Weak convergence of derivatives alone
 
 ## 07.54 What one causal interval can measure
 
-The [first study, §§6–13](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#6-как-выбрать-события-d0) reconstructs the metric response from ten directions and uses three more to test it. Combining its pair statistic with triples gives another option. Within **one** small interval we can test the timelike component $E(u,u)$, the trace, and both scalar equations. This directly measures the missing number in §07.53 under the hypotheses there. The reduction below uses no field value at the centre or at either tip.
+The [event study](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#6-как-выбрать-события-d0) uses [pair counts to recover the metric response](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#7-как-получить-тензор-из-долей-пар) from ten directions and uses three more to test it. Combining its pair statistic with triples gives another option. Within **one** small interval we can test the timelike component $E(u,u)$, the trace, and both scalar equations. This directly measures the missing number in §07.53 under the hypotheses there. The reduction below uses no field value at the centre or at either tip.
 
 ### What a sample must represent
 
@@ -2047,13 +2047,13 @@ $$
  A_a=\langle\Phi_a-\Phi_{a,c}\rangle/\tau^2 .
 $$
 
-Here $D$ denotes the quadratic reading, distinct from the field difference in §07.53. At leading order these are evaluations of symmetric tensors. The flat second moments give $D=J/20-g\operatorname{tr}_gJ/30$ and $A_a=\nabla^2\Phi_a/40-g b_a/60$. Moreover $P=3\operatorname{Ric}+g R$. Write $M$ for the inverse of the ten-row matrix with columns $2u^i u^j$ for $i<j$ and $(u^i)^2$ on the diagonal. Write $e$ for the column of the components of $\eta$ in that order. The trace row is
+Here $D$ denotes the quadratic reading, distinct from the field difference in §07.53. At leading order these are evaluations of symmetric tensors. [The flat second moments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#8-две-проверки-на-тех-же-событиях) give $D=J/20-g\operatorname{tr}_gJ/30$ and $A_a=\nabla^2\Phi_a/40-g b_a/60$. Moreover $P=3\operatorname{Ric}+g R$. Write $M$ for the inverse of the ten-row matrix with columns $2u^i u^j$ for $i<j$ and $(u^i)^2$ on the diagonal. Write $e$ for the column of the components of $\eta$ in that order. The trace row is
 
 $$
  L=e^\top M=(28/3,-8/9,-8/9,-8/9,-8/9,-8/9,-8/9,0,0,0).
 $$
 
-Apply the following matrices to the ten measured values before estimating the error,
+To [test the field equations directly](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#13-прямая-проверка-полевых-уравнений), apply the following matrices to the ten measured values before estimating the error,
 
 $$
  E=(M/3-5eL/42)P+(-60M+6eL)D,\qquad b_a=-24L A_a
@@ -2079,7 +2079,7 @@ $$
  E_{uu}=-\frac{15\delta A}{4\pi r^4}-\frac{405v_1+315v_2}{13}+o(1).
 $$
 
-The first identity uses $G_{uu}=315(5d_3-11d_2)/4+o(1)$. The second follows from the two field variances in §07.54. Fix the area unit independently of the metric equation.
+The first identity uses $G_{uu}=315(5d_3-11d_2)/4+o(1)$. The second follows from the two field variances in §07.54. Fix the area unit independently of the metric equation. This is a geometric check. A [balance law](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#12-почему-равновесие-требует-основания) between energy and entropy would need separate physical evidence.
 
 For a spatially flat expanding metric with $a(1)=1$ and $H=\dot a(1)$, a radial spacelike geodesic of length $s$ has $t''(0)=-H$ and $a(t)^2 x'=1$. Thus the areal radius $a(t)x=s-H^2s^3/6+O(s^5)$ and integration gives $r=s-H^2s^3/15+O(s^5)$. The equal-volume comparison returns $3H^2$. Using the geodesic radius $s$ directly returns $5H^2$, while an intrinsic ball on the flat constant-time slice gives zero. These are different surfaces and comparisons.
 
