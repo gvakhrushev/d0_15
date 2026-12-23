@@ -3,26 +3,15 @@
 from __future__ import annotations
 import argparse
 import gzip
-import hashlib
-import io
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
-import tarfile
 import unicodedata
-from assemble_archive import read_archive
+from assemble_archive import git_blob, indexed_blob, open_archive, safe_path
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 
-def safe_path(value: str) -> PurePosixPath:
-    p = PurePosixPath(value)
-    if p.is_absolute() or not p.parts or any(x in ("", ".", "..", ".git") for x in p.parts):
-        raise ValueError("unsafe path: " + value)
-    return p
-
-def git_blob(data: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -39,33 +28,17 @@ def main() -> int:
     args.destination.mkdir(parents=True, exist_ok=True)
     branch_index = json.loads((ROOT / "local_branch_blob_index.json").read_text(encoding="utf-8"))
     seen = set()
-    with tarfile.open(fileobj=io.BytesIO(read_archive("loose_d0")), mode="r:gz") as loose, \
-         tarfile.open(fileobj=io.BytesIO(read_archive("local_branches")), mode="r:gz") as local:
+    with open_archive("loose_d0") as loose, open_archive("local_branches") as local:
         def read_sha(sha: str) -> bytes:
             if sha in manifest["blobs"]:
-                info = manifest["blobs"][sha]
-                stream = loose.extractfile(info["archive_member"])
-                if stream is None:
-                    raise ValueError("missing loose blob: " + sha)
-                data = stream.read()
-                if hashlib.sha256(data).hexdigest() != info["sha256"]:
-                    raise ValueError("loose SHA-256 mismatch: " + sha)
-            elif sha in branch_index:
-                info = branch_index[sha]
-                if "archive_member" in info:
-                    stream = local.extractfile(info["archive_member"])
-                    if stream is None:
-                        raise ValueError("missing local branch blob: " + sha)
-                    data = stream.read()
-                    if hashlib.sha256(data).hexdigest() != info["sha256"]:
-                        raise ValueError("local SHA-256 mismatch: " + sha)
-                else:
-                    data = REPO.joinpath(*safe_path(info["branch_archive_path"]).parts).read_bytes()
-            else:
-                data = subprocess.check_output(["git", "-C", str(REPO), "cat-file", "blob", sha])
+                return indexed_blob(loose, manifest["blobs"][sha], sha)
+            if sha in branch_index:
+                return indexed_blob(local, branch_index[sha], sha)
+            data = subprocess.check_output(["git", "-C", str(REPO), "cat-file", "blob", sha])
             if git_blob(data) != sha:
                 raise ValueError("Git blob mismatch: " + sha)
             return data
+
         def write(path: PurePosixPath, sha: str) -> None:
             key = unicodedata.normalize("NFD", str(path)).casefold()
             if key in seen:
