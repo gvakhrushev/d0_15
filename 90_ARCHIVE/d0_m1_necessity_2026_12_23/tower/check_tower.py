@@ -698,9 +698,10 @@ def use_archive(file):
 def chain_port(turn, mode):
     """Hold the arrival fixed and vary growth, or keep the path fixed
     and test both deliveries. In each case the last bit occupies y0."""
-    require(mode in ("ports", "fixed_socket", "either_edge", "observers"), "late delivery")
-    inspect = mode == "observers"
-    fixed = mode in ("fixed_socket", "observers")
+    require(mode in ("ports", "fixed_socket", "either_edge", "observers", "early"),
+            "late delivery")
+    inspect = mode in ("observers", "early")
+    fixed = mode == "fixed_socket" or inspect
     two = mode != "ports"
     moves, g, _, _ = port(turn)
     original = moves[13:28]
@@ -740,7 +741,8 @@ def chain_port(turn, mode):
     if two:
         starts = starts[live(Y1)[starts]]
     require(len(starts) == (64 if two else 128), "all old polarities and turn inputs")
-    def readers(diagonal):
+
+    def readers(diagonal, grow_from):
         # X1 is born E (the complement of o, or o XOR a).
         # No access to Y0, even as a control, before the old exchange.
         early = [original[0], add(X1, X0)]
@@ -755,9 +757,9 @@ def chain_port(turn, mode):
             zero(op @ op - eye(len(w) + 1), "each line can act and restore alone")
         audits = first + second
         launch = early + [original[1], decode]
-        return launch + audits + audits[::-1] + [add(X1, Y2), add(Y2, Y1)]
+        return launch + audits + audits[::-1] + [add(grow_from, Y2), add(Y2, Y1)]
 
-    def verify_readers(step, out, diagonal):
+    def verify_readers(step, out, diagonal, grow_from):
         # Both last values and every initial value of polarity and old j.
         idx = np.r_[starts, starts + Y0]
         seen = out[idx]
@@ -778,14 +780,79 @@ def chain_port(turn, mode):
                 require(np.all(delta == (verdict if active else 0)), "independent result")
         if step == 14:
             u, v = digit(idx, Y2) - 1, digit(idx, Y1) - 1
-            for pos, expected in [(X1, o), (X2, a), (Y2, o ^ u), (Y1, o ^ u ^ v)]:
-                require(np.array_equal(digit(seen, pos), expected + 1), "same left growth")
+            root = o if grow_from == X1 else a
+            for pos, expected in [(X1, o), (X2, a), (Y2, root ^ u), (Y1, root ^ u ^ v)]:
+                require(np.array_equal(digit(seen, pos), expected + 1), "growth at the selected end")
+
+    def check_cut(common):
+        # Transpose AB/BA at the still sealed input, keep AA and BB.
+        # No conditioning on future acceptance. All proper pairs occur
+        # with the same other coordinates and equal incoming amplitude.
+        flip = gate(w + np.where(live(Y0), (3 - 2 * digit(w, Y0)) * Y0, 0))[0]
+        incoming = V.copy()
+        for op, _, born in moves[:13]:
+            if born:
+                incoming = op @ incoming
+        zero(flip @ incoming - incoming, "actual input is invariant under the late swap")
+        all_pairs = w[digit(w, Y0) == 1]
+        require(len(all_pairs) == 1024, "every filling of the other five positions")
+        require(np.all(incoming[1 + all_pairs] > 0), "both claims are live")
+        stage = eye(len(w) + 1)
+        for op, cut, born in common[:2]:
+            require(not born and cut.all(), "no hidden rejection between the two issues")
+            stage = op @ stage
+            zero(stage @ flip - flip @ stage, "no early gate reads the order of s")
+            dst = stage.tocsc().indices[1:] - 1
+            require(np.array_equal(dst[all_pairs] + Y0, dst[all_pairs + Y0]),
+                    "all other coordinates identical at each early stage")
+            require(np.array_equal(digit(dst, Y0), digit(w, Y0)), "s still at the same socket")
+        # Check each class separately. An adaptive decoder can choose
+        # either report or silence independently in every class. The
+        # truth is fixed, including its verdict, even on a wrong claim.
+        o = (digit(starts, X1) - 1) ^ 1
+        require(np.array_equal(digit(dst[starts], X1) - 1, 1 ^ o), "raw first sign")
+        require(len(set(dst[starts] - Y0)) == len(starts), "full exposed view")
+        # Read the verdict from both actual occupied targets, after
+        # delivery. It can label an error but cannot be used as early data.
+        for op, _, _ in common[2:8]:
+            stage = op @ stage
+        after = stage.tocsc().indices[1:] - 1
+        samples = np.stack((starts, starts + Y0))
+        left, right = [(digit(samples, pos) - 1) ^ (digit(after[samples], pos) - 1)
+                       for pos in (Y1, Y2)]
+        require(np.array_equal(left, right), "both audits agree on each claim")
+        require(np.array_equal(o ^ left, digit(samples, Y0) - 1),
+                "a visible verdict would fix the late input exactly")
+        sound = int(np.sum(left[0] == left[1]))
+        require(not sound, "no live class determines the verdict")
+        truths = range(4)
+        for truth in truths:
+            old = (truth >> 1) ^ (truth & 1)
+            for announced in (0, 1, old):
+                correct = (left == announced).sum(axis=0)
+                wrong = (left != announced).sum(axis=0)
+                require(np.all(correct == wrong), "each issued pair pays one error")
+        return dict(full_pairs=len(all_pairs), live_pairs=len(starts), fixed_truths=len(truths),
+                    correct_per_issued_pair=int(correct.min()),
+                    wrong_per_issued_pair=int(wrong.max()), sound_live_classes=sound)
 
     frames = []
     controls = []
+    common = None
+    cut_result = {}
     for pin in (X1, X2):
         if inspect:
-            switches = readers(pin == X2)
+            diagonal = mode == "observers" and pin == X2
+            grow_from = pin if mode == "early" else X1
+            switches = readers(diagonal, grow_from)
+            if mode == "early":
+                if common is None:
+                    common = switches[:12]
+                    cut_result = {"early": check_cut(common)}
+                else:
+                    for (u, p, birth), (v, q, fresh) in zip(common, switches[:12]):
+                        zero(u - v, "same physical action through both audits and their return")
+                        require(birth == fresh and np.array_equal(p, q), "same early cuts")
         elif fixed:
             switches = [original[0], original[1], add(pin, Y2), add(Y2, Y1)]
         elif two:
@@ -802,7 +869,7 @@ def chain_port(turn, mode):
             stage = op @ stage
             out = stage.tocsc().indices[1:] - 1
             if inspect:
-                verify_readers(r + 1, out, pin == X2)
+                verify_readers(r + 1, out, diagonal, grow_from)
             if not r:
                 left = digit(out[starts], X0)
                 right = digit(out[starts + Y0], X0)
@@ -821,11 +888,11 @@ def chain_port(turn, mode):
         signed = sum(
             digit(out[starts + Y0], i) - digit(out[starts], i) for i in bits
         )
-        count = 1 if pin == X1 else (4 if inspect else 3)
+        count = 1 if pin == X1 else (4 if mode == "observers" else 3)
         require(np.all(widths == count), "wrong size of the changed component")
         if two:
             expected = {X2 if fixed else pin} | ({Y1, Y2} if pin == X2 else set())
-            if inspect:
+            if mode == "observers":
                 expected = {X2} if pin == X1 else set(bits)
             for i in bits:
                 changed = digit(out[starts], i) != digit(out[starts + Y0], i)
@@ -849,7 +916,7 @@ def chain_port(turn, mode):
     zero(a.Q @ a.U @ a.Q - b.Q @ b.U @ b.Q, "all delayed directions")
     return dict(
         turn=turn, fixed=fixed, time=a.out[0][0], size=a.size, modes=425 * a.size,
-        archive=a.j, pairs=len(starts), contacts=controls
+        archive=a.j, pairs=len(starts), contacts=controls, **cut_result
     )
 
 
@@ -987,13 +1054,28 @@ def observers():
     return dict(codes=groups, ports=ports, fields=fields)
 
 
+def early():
+    """One serial wiring, two final tests, opposite internal growth, one price."""
+    ports = [chain_port(t, "early") for t in (0, 1)]
+    require(ports[1]["archive"][0] - ports[0]["archive"][0] == 8,
+            "same charged contrast on the two turns")
+    lengths = [item["distance"] for item in ports[0]["contacts"]]
+    require(lengths == [1, 3] == [item["distance"] for item in ports[1]["contacts"]],
+            "lengths read from both physical traversals")
+    with contextlib.redirect_stdout(io.StringIO()):
+        markers = pr.literal_retention()
+    fields = [changes(n, 1, d, field, markers)
+              for n in (64, 256) for d in lengths for field in ("C", "two")]
+    return dict(ports=ports, fields=fields)
+
+
 def main():
     import argparse
 
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
         "--only", choices=["tiny", "ports", "contacts", "old", "masks", "amplifiers",
-                           "nested", "internal", "observers"]
+                           "nested", "internal", "observers", "early"]
     )
     ap.add_argument("--kernel474", type=Path)
     args = ap.parse_args()
@@ -1003,9 +1085,10 @@ def main():
         replay.inputs(ROOT)
     if args.kernel474:
         use_archive(args.kernel474.resolve())
-    if args.only in ("internal", "observers"):
+    checks = {"internal": internal, "observers": observers, "early": early}
+    if args.only in checks:
         with contextlib.redirect_stdout(io.StringIO()):
-            result = observers() if args.only == "observers" else internal()
+            result = checks[args.only]()
         print(json.dumps(result, indent=2, sort_keys=True))
         return
     outputs = {}

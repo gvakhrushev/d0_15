@@ -1,3 +1,4 @@
+import D0IssuedComparison
 import D0.Foundation.PopperianBootstrap
 import D0.Foundation.VerificationCore
 import D0InvariantPair
@@ -1567,6 +1568,34 @@ theorem actual_assembly [Nonempty I] (c : I → Contact S) (w : ℕ → List Boo
       exact ⟨t,ok,conv,(M.capacity t).mp (ad.required t issued)⟩
   exact ⟨both,ad,paid,M.sameFamily both ad paid⟩
 
+/-- Transfer the full source and the two limits along any actually
+accessible initial interval. No lower bound on its rate of growth. -/
+theorem window_assembly [Nonempty I] (c : I → Contact S) (w : ℕ → List Bool)
+    (b : Series p Nat.succ) (lib : Library) (a : ChartData F) (mesh : Mesh Nat.succ C)
+    (same : allSteps b) (lift : rounded b a mesh) (r : ℕ → ℕ) (le : ∀ k, r k ≤ k+1)
+    (go : Tendsto (fun k => width (r k)) atTop atTop)
+    (equal : (connected c w b lib).issued = (withSeries (restrictSteps b r le) lib).issued) :
+    (connected c w b lib).Limits ∧ (connected c w b lib).Admission ∧
+      (connected c w b lib).Work ∧ (connected c w b lib).Conclusion := by
+  let z := restrictSteps b r le
+  have cut (k) : width (r k) * (mesh.A * mesh.h k) ≤ C := by
+    rcases le_total 0 (mesh.A * mesh.h k) with h|h
+    · apply le_trans _ (mesh.budget k)
+      exact mul_le_mul_of_nonneg_right (add_le_add_left (Nat.cast_le.mpr (le k)) _) h
+    · exact (mul_nonpos_of_nonneg_of_nonpos (width_pos _).le h).trans mesh.positive.le
+  let m : Mesh r C := ⟨go,mesh.positive,mesh.h,mesh.A,cut⟩
+  have approx : consistent z := by
+    intro tape
+    obtain ⟨e,lim,close⟩ := same tape
+    refine ⟨e,lim,?_⟩
+    filter_upwards [close] with k h
+    exact fun i => h i (widen r le k (Fin.last (r k)))
+  have recovery : rounded z a m := by
+    intro field sol
+    obtain ⟨u,ok,conv,err⟩ := lift field sol
+    exact ⟨u,ok,conv,fun k i d => err k i (widen r le k d)⟩
+  exact actual_assembly c w b lib z a m approx recovery equal
+
 /-- Exact criterion for the two GR limits on every continuation of the
 same record in the fixed-plan class. The chart estimates, the rounded
 recovery, and a single bad tape for the loose clock are explicit inputs. -/
@@ -1586,7 +1615,6 @@ theorem observers_and_gr [Nonempty I] (c : I → Contact S) (lib : Library)
   · intro yes w grow
     let r := fun k => spanAt c (w k)
     have le : ∀ k, r k ≤ k+1 := fun k => (span_bounds c w grow k).2
-    let z := restrictSteps b r le
     have go : Tendsto (fun k => width (r k)) atTop atTop := by
       refine tendsto_atTop_mono (f := fun k : ℕ => (k : ℝ) / 2) (fun k => ?_)
         (tendsto_natCast_atTop_atTop.atTop_div_const (by norm_num))
@@ -1594,23 +1622,7 @@ theorem observers_and_gr [Nonempty I] (c : I → Contact S) (lib : Library)
         exact_mod_cast (span_bounds c w grow k).1
       unfold width
       linarith
-    have cut (k) : width (r k) * (mesh.A * mesh.h k) ≤ C := by
-      rcases le_total 0 (mesh.A * mesh.h k) with h|h
-      · apply le_trans _ (mesh.budget k)
-        exact mul_le_mul_of_nonneg_right (add_le_add_left (Nat.cast_le.mpr (le k)) _) h
-      · exact (mul_nonpos_of_nonneg_of_nonpos (width_pos _).le h).trans mesh.positive.le
-    let m : Mesh r C := ⟨go,mesh.positive,mesh.h,mesh.A,cut⟩
-    have approx : consistent z := by
-      intro tape
-      obtain ⟨e,lim,close⟩ := same tape
-      refine ⟨e,lim,?_⟩
-      filter_upwards [close] with k h
-      exact fun i => h i (widen r le k (Fin.last (r k)))
-    have recovery : rounded z a m := by
-      intro field sol
-      obtain ⟨u,ok,conv,err⟩ := lift field sol
-      exact ⟨u,ok,conv,fun k i d => err k i (widen r le k d)⟩
-    exact (actual_assembly c w b lib z a m approx recovery
+    exact (window_assembly c w b lib a mesh same lift r le go
       (union_paid c yes w grow b lib)).2.2.2
   · intro every
     by_contra h
@@ -1775,6 +1787,203 @@ theorem physical_exchange_and_gr [Nonempty I] (c : I → Contact S) (lib : Libra
   exact ⟨grow,(fixed_incidence.2.2 h).1,(fixed_incidence.2.2 h).2,one,issued,fail⟩
 
 
+/-- At the input cut, h can contain the whole retained history.
+A reliable nonconstant comparison invariant under simultaneous
+renaming is impossible even on one class if the mate is still legal
+with the same evidence. The identity is just the input coordinates. -/
+theorem early_claim_iff {Y E Z : Type*}
+    (legal : (Bool × Y) × Bool → Prop) (e : (Bool × Y) × Bool → E)
+    (q : Bool → Bool → Z) (rename : ∀ a b, q (!a) (!b) = q a b)
+    (live : ∃ a b c d, q a b ≠ q c d)
+    (x : (Bool × Y) × Bool) (hx : legal x) :
+    (∃ b, ∀ t, legal t → e t = e x → t.1 = x.1 → q t.1.1 t.2 = b) ↔
+      ¬ (legal (x.1,!x.2) ∧ e (x.1,!x.2) = e x) :=
+  D0.TwoQuestions.unmarked_iff id (fun _ => rfl) legal e q rename live x hx
+
+/-- Include any extra early signals in S. Preserving the first
+operand and a genuine last input excludes even a partial verdict. -/
+theorem no_early_issue (c : Contact S) (raw : readable c.early (kept true)) :
+    ¬ oneCertificate c := by
+  rintro ⟨x,ok⟩
+  let e := fun t : (Bool × Unit) × Bool => c.early (t.1.1,t.2)
+  let z := ((x.1,()),x.2)
+  have test := early_claim_iff (fun _ => True) e (fun a b => a ^^ b)
+    (by decide) ⟨false,false,true,false,by decide⟩ z trivial
+  have heard : ∃ b, ∀ t, True → e t = e z → t.1 = z.1 → (t.1.1 ^^ t.2) = b :=
+    ⟨difference x,fun t _ he _ => (ok (t.1.1,t.2) he.symm).symm⟩
+  exact (test.mp heard) ⟨trivial,((operand_iff c true).mp raw (x.1,!x.2) x).mpr rfl⟩
+
+/-- Joint mass of the two possible announcements, with silence
+represented by the unused mass. Rates may depend on the full
+early view. Split each pair into correct and incorrect announcements. -/
+theorem risk_at_cut (c : Contact S) (raw : readable c.early (kept true))
+    (prob : S → Bool → ℝ) (mass : ℝ) (o : Bool) :
+    let answer := fun a verdict => mass * prob (c.early (o,a)) verdict
+    let right := answer false (o ^^ false) + answer true (o ^^ true)
+    let wrong := answer false (!(o ^^ false)) + answer true (!(o ^^ true))
+    let total := answer false false + answer false true + answer true false + answer true true
+    right = wrong ∧ 2 * wrong = total ∧ (wrong = 0 ↔ total = 0) := by
+  have h := ((operand_iff c true).mp raw (o,true) (o,false)).mpr rfl
+  dsimp only
+  rw [h]
+  have split (u v w : ℝ) (a : u = v) (b : 2 * v = w) :
+      u = v ∧ 2 * v = w ∧ (v = 0 ↔ w = 0) := by
+    refine ⟨a,b,?_⟩
+    rw [← b]
+    simp
+  apply split <;> cases o <;> simp <;> ring
+
+/-- Every plan can use the entire common past. If it still exposes
+the first letter and genuinely leaves the last open, all plans give
+the same actual paid interval, even for a sparse extension. -/
+theorem raw_range [Nonempty I] (c : I → Contact S)
+    (raw : ∀ i, readable (c i).early (kept true)) (w : List Bool) (d : ℕ) :
+    unionAt c w d ↔ d ≤ w.count true := by
+  have step (i : I) :=
+    serial_range (c i) true ((operand_iff _ _).mp (raw i)) w d
+  constructor
+  · rintro ⟨i,h⟩
+    exact (step i).mp h
+  · obtain ⟨i⟩ := ‹Nonempty I›
+    exact fun h => ⟨i,(step i).mpr h⟩
+
+/-- Additional evidence is its support at a fixed early transcript.
+It may be stochastic, depend on the prefix and both occupied tails,
+or disclose the last operand completely. We retain the first sign.
+The old unit probe is independent of the extra receipt. -/
+abbrev Evidence := List Bool → List Bool → List Bool → Roots → Prop
+
+def afterEvidence (w : List Bool) (d : ℕ) (e : Evidence) : Prop :=
+  d = 0 ∨ ∃ (r s u v : List Bool) (x y : Roots),
+    w = r ++ s ∧ u.length = r.count false ∧ v.length = r.count true ∧
+    x.1 = y.1 ∧ x ≠ y ∧ e r u v x ∧ e r u v y ∧
+    changed (decoded x u v) (decoded y u v) = d + 1
+
+/-- Any new transcript preserving the first operand is a restriction
+of the old pairs. A conclusive transcript contributes no pair at all.
+Neither binary final communication nor liveness of the refinement
+is required. -/
+theorem evidence_bound (w : List Bool) (d : ℕ) :
+    ((∃ e, afterEvidence w d e) ↔ available serial w d) ∧
+    ∀ e : Evidence, (∀ r u v x y, e r u v x → e r u v y → x.1 = y.1 →
+      difference x = difference y) → (afterEvidence w d e ↔ d = 0) := by
+  constructor
+  · constructor
+    · rintro ⟨e,rfl|⟨r,s,u,v,x,y,h,a,b,f,ne,_,_,size⟩⟩
+      · exact Or.inl rfl
+      exact Or.inr ⟨r,s,u,v,x,y,h,a,b,f,fun eq => ne (Prod.ext f eq),size⟩
+    · intro ok
+      refine ⟨fun _ _ _ _ => True,?_⟩
+      rcases ok with rfl|⟨r,s,u,v,x,y,h,a,b,f,ne,size⟩
+      · exact Or.inl rfl
+      exact Or.inr ⟨r,s,u,v,x,y,h,a,b,f,fun eq => ne (congrArg serial.last eq),
+        trivial,trivial,size⟩
+  · intro e sound
+    refine ⟨?_,Or.inl⟩
+    rintro (eq|⟨r,s,u,v,x,y,_,_,_,f,ne,l,t,_⟩)
+    · exact eq
+    have unique := (show ∀ a b : Roots, a.1 = b.1 → difference a = difference b →
+      a = b by decide) x y f (sound r u v x y l t f)
+    exact False.elim (ne unique)
+
+/-- Even allowing every support separately at every tape, level,
+coordinate and sign, keeping the same price per comparison, does not
+increase the test set. An actual extra signal need only realise a subset. -/
+def everyEvidence (w : ℕ → List Bool) (b : Series p Nat.succ) (lib : Library)
+    (t : F.Tape) :=
+  ∀ k i d (e : Evidence), afterEvidence (w k) d.val e → runs lib (b.read t k i d)
+
+theorem evidence_unchanged [Nonempty I] (c : I → Contact S)
+    (raw : ∀ i, readable (c i).early (kept true)) (w : ℕ → List Bool)
+    (b : Series p Nat.succ) (lib : Library) :
+    (connected c w b lib).issued = everyEvidence w b lib := by
+  have transfer (k d : ℕ) :
+      (∃ e, afterEvidence (w k) d e) ↔ unionAt c (w k) d := by
+    rw [(evidence_bound _ _).1,raw_range c raw,serial_range serial true (fun _ _ => Iff.rfl)]
+  funext t
+  apply propext
+  constructor
+  · intro ok k i d e access
+    obtain ⟨plan,yes⟩ := (transfer k d.val).mp ⟨e,access⟩
+    exact ok plan k i d yes
+  · intro ok plan k i d access
+    obtain ⟨e,yes⟩ := (transfer k d.val).mpr ⟨plan,access⟩
+    exact ok k i d e yes
+
+theorem raw_limits [Nonempty I] (c : I → Contact S)
+    (raw : ∀ i, readable (c i).early (kept true))
+    (w : ℕ → List Bool) (grow : growing w)
+    (go : Tendsto (fun k => width ((w k).count true)) atTop atTop)
+    (b : Series p Nat.succ) (lib : Library) (a : ChartData F) (mesh : Mesh Nat.succ C)
+    (same : allSteps b) (lift : rounded b a mesh) :
+    (connected c w b lib).Limits ∧ (connected c w b lib).Admission ∧
+      (connected c w b lib).Work ∧ (connected c w b lib).Conclusion := by
+  let r := fun k => (w k).count true
+  have le : ∀ k, r k ≤ k+1 := by
+    intro k
+    induction k with
+    | zero => simp [r,grow.1]
+    | succ k ih =>
+      obtain ⟨side,eq⟩ := grow.2 k
+      change (w k).count true ≤ k+1 at ih
+      cases side <;> simp [r,eq] <;> omega
+  refine window_assembly c w b lib a mesh same lift r le go ?_
+  funext tape
+  apply propext
+  constructor
+  · intro all k i d
+    have access := (raw_range c raw (w k) d.val).mpr (Nat.le_of_lt_succ d.isLt)
+    obtain ⟨plan,ok⟩ := access
+    exact all plan k i (widen r le k d) ok
+  · intro all plan k i d ok
+    have h := (raw_range c raw (w k) d.val).mp ⟨plan,ok⟩
+    exact all k i ⟨d.val,Nat.lt_succ_of_le h⟩
+
+/-- The same contact, with every plan retaining the first input.
+No early certificate is possible on either growth history. Both
+final readers work. One continuation admits the bad tape and the
+other has the full two limits with the same source. -/
+theorem early_and_gr [Nonempty I] (c : I → Contact S)
+    (raw : ∀ i, readable (c i).early (kept true))
+    (b : Series p Nat.succ) (lib : Library)
+    (a : ChartData F) (mesh : Mesh Nat.succ C)
+    (same : allSteps b) (lift : rounded b a mesh)
+    (t : F.Tape) (x : F.Field) (candidate : F.liftCandidate t)
+    (tx : F.tends t x) (bad : ∃ i u, a.E x i u ≠ 0)
+    (small : ∀ k i, |(p.panels t k).dK i / (p.panels t k).U| ≤ C) :
+    let w := fun side k => List.replicate k side
+    let M := fun side => connected c (w side) b lib
+    (∀ i, ¬ oneCertificate (c i)) ∧
+    (∀ i z, KillingTest (localTest z) ∧ FunctionalTuple (localTest z) ∧
+      ∀ (l : Bool) (cat : Roots), readable (fun y => ((c i).early y,(c i).last y))
+        (fun y => (localTest z).compare l cat y.1 y.2)) ∧
+    (∀ path, M1ClassAdmissible (verifierSet b path I S) c) ∧
+    (∀ side, growing (w side)) ∧
+    (∀ path, (connected c path b lib).issued = everyEvidence path b lib) ∧
+    everyEvidence (w false) b lib t ∧
+    (M false).issued t ∧ ¬ (M false).Conclusion ∧
+    ¬ (M true).issued t ∧ (M true).Limits ∧ (M true).Admission ∧
+      (M true).Work ∧ (M true).Conclusion := by
+  intro w M
+  have grow (side) : growing (w side) := ⟨rfl,fun k => ⟨side,List.replicate_succ' ..⟩⟩
+  have go : Tendsto (fun k => width ((w true k).count true)) atTop atTop := by
+    refine tendsto_atTop_mono (f := fun k : ℕ => (k : ℝ)) (fun k => ?_)
+      tendsto_natCast_atTop_atTop
+    simp [width,w]
+  have yes := raw_limits c raw (w true) (grow _) go b lib a mesh same lift
+  obtain ⟨ok,no,_,_⟩ := loose p mesh.positive a lib t x candidate tx bad small
+  have working : (M false).issued t := by
+    intro plan k j d access
+    have le := (raw_range c raw (w false k) d.val).mp ⟨plan,access⟩
+    have eq : d = 0 := Fin.ext (by simpa [w,List.count_replicate] using le)
+    rw [eq,b.first]
+    exact ok k j.1 j.2.1 j.2.2
+  exact ⟨fun i => no_early_issue (c i) (raw i),fun i => final_audit (c i),
+    menu_independent c b,grow,fun path => evidence_unchanged c raw path b lib,
+    (evidence_unchanged c raw (w false) b lib) ▸ working,working,fun h => no (h.2.1 t working),
+    fun h => no (yes.2.2.2.2.1 t h),yes⟩
+
+
 end Internal
 
 
@@ -1861,9 +2070,18 @@ end D0.Tower
 #print axioms D0.Tower.union_paid
 #print axioms D0.Tower.connected_iff
 #print axioms D0.Tower.actual_assembly
+#print axioms D0.Tower.window_assembly
 #print axioms D0.Tower.observers_and_gr
 #print axioms D0.Tower.sealed_strategies
 #print axioms D0.Tower.same_record
 #print axioms D0.Tower.exchange_criterion
 #print axioms D0.Tower.fixed_incidence
 #print axioms D0.Tower.physical_exchange_and_gr
+#print axioms D0.Tower.early_claim_iff
+#print axioms D0.Tower.no_early_issue
+#print axioms D0.Tower.risk_at_cut
+#print axioms D0.Tower.raw_range
+#print axioms D0.Tower.evidence_bound
+#print axioms D0.Tower.evidence_unchanged
+#print axioms D0.Tower.raw_limits
+#print axioms D0.Tower.early_and_gr
