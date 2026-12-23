@@ -97,7 +97,7 @@ def run():
         cursor, nonzero = zero, zero
         counts, good = [], 0
         for word, (left, width) in enumerate(cells):
-            check(cursor == left and width == powers[r+word.bit_count()],
+            check(cursor == left and width == powers[r+bin(word).count("1")],
                   "interval gap or wrong golden weight")
             cursor = plus(cursor, width)
             check(sign(width) > 0 and sign(plus(powers[r], times(-1, width))) >= 0,

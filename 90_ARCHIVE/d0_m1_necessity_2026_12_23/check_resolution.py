@@ -109,11 +109,11 @@ def pulse_check():
         for mask in range(2**(t//2)):
             # No monotonicity of admissible displacements.
             ok = [v == 0 or bool((2*mask) >> (v//2) & 1) for v in z]
-            bad = count_weight(Counter(i.bit_count() for i, q in enumerate(ok) if not q), t)
+            bad = count_weight(Counter(bin(i).count("1") for i, q in enumerate(ok) if not q), t)
             for eta in (ONE, p(3)):
                 best = distorted = ZERO
                 for w, serves in enumerate(ok):
-                    mass = mul(eta, p(t+w.bit_count()))
+                    mass = mul(eta, p(t+bin(w).count("1")))
                     for i, old in enumerate(y):
                         here = old if serves else 0
                         perturbed = here + (1 if i == 2 and serves else 0)
@@ -136,7 +136,7 @@ def horizon(lengths, gated):
         z = table(t)
         limit = 2*(stage % 2)
         ok = [v <= limit for v in z]
-        bad = count_weight(Counter(w.bit_count() for w, v in enumerate(ok) if not v), t)
+        bad = count_weight(Counter(bin(w).count("1") for w, v in enumerate(ok) if not v), t)
         expected = mul(expected, complement(mul(theta, bad)))
         blocks.append((total, (1 << t)-1, ok))
         total += t + 2*int(gated)
@@ -152,7 +152,7 @@ def horizon(lengths, gated):
             if not ok[word & mask]:
                 break
         else:
-            passed[history.bit_count()] += 1
+            passed[bin(history).count("1")] += 1
     measured = count_weight(passed, total)
     require(measured == expected and measured not in (ZERO, ONE), "unconditioned survival")
     return {"letters": lengths, "active": theta, "histories": 1 << total,
@@ -167,7 +167,7 @@ def signed_centres():
         # Independent unsigned walk. The other calculation uses a joint
         # recurrence for two signed assignments.
         ok = set(item["accepted_abs_sums"])
-        bad = count_weight(Counter(w.bit_count() for w, z in enumerate(table(t))
+        bad = count_weight(Counter(bin(w).count("1") for w, z in enumerate(table(t))
                                    if z not in ok), t)
         require(complement(bad) == tuple(item["mass"]["feedback"]), "absolute walk")
         require((bad == ZERO) == (mode == "wave" or (mode == "extra" and n == 64)),
