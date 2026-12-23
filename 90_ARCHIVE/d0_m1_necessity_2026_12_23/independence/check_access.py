@@ -17,7 +17,7 @@ import sys
 
 import numpy as np
 
-from late import Late
+from late import Late, ones
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "05_EXPERIMENTS/CausalIntervals"))
@@ -127,7 +127,7 @@ def physical_exchange():
     need(len(tables) == 8 and end == 65537, "missed a pair of actual controls")
     x = np.arange(end-1)
     a, c = x >> 8 & 1, x & 1
-    exponents = np.fromiter((16+i.bit_count() for i in range(len(x))), dtype=int)
+    exponents = np.fromiter((16+ones(i) for i in range(len(x))), dtype=int)
     def mass(mask, condition=None):
         shift = 0
         if condition is not None:
@@ -314,9 +314,9 @@ def optimal_orders():
         for left, right, before in product(range(1 << n), repeat=3):
             # The two choices of m lead to the same error count per polarity.
             # A one in before means that b equals m before the submission.
-            errors = ((left ^ before) & interior).bit_count() + \
-                     ((right ^ before) & interior).bit_count()
-            x, y = left.bit_count(), right.bit_count()
+            errors = ones((left ^ before) & interior) + \
+                     ones((right ^ before) & interior)
+            x, y = ones(left), ones(right)
             need(errors >= max(0, abs(x-y)-g), "arbitrary precommitted order")
             results[x, y] = min(results.get((x, y), 2*n), errors)
             tested += 1
