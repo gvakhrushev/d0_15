@@ -1,6 +1,7 @@
 """Replay the tower and verify its use of the pinned D0 and GR modules."""
 
 import argparse
+from hashlib import sha256
 from importlib import import_module
 import os
 from pathlib import Path
@@ -20,6 +21,19 @@ def verify_lean(files, project, tmp):
     base.check_lean(ROOT, project, files, tmp)
     deps = base.check_mathlib(project, ROOT)
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(tmp / "lean")] + deps))
+    # Use the independently authored criterion on the exact input cut.
+    issued = HERE.parent / "issuance" / "D0IssuedComparison.lean"
+    ensure(base.digest(issued) ==
+           "be1c8aca9f251fccd50eaf1214cd4e2048046bb9fcb61abdde93a4e146df333d",
+           "changed criterion from the indexed #485 snapshot")
+    evidence = base.run(
+        ["lean", "--root=" + str(issued.parent), "-DwarningAsError=true",
+         "-o", tmp / "lean" / "D0IssuedComparison.olean", issued],
+        cwd=project, env=env,
+    )
+    ensure(sha256(evidence.encode()).hexdigest() ==
+           "8da4a65c679ed4f5c00fa71ac53d5885b15d8ee0bca961e23857ac41d51f17d7",
+           "changed dependencies for the imported comparison")
     source = HERE / "Tower.lean"
     code = source.read_text(encoding="utf-8")
     ensure(
@@ -63,6 +77,11 @@ def check_python(kernel=None):
     readers = subprocess.check_output(cmd + ["--only", "observers"], cwd=ROOT)
     ensure(readers == (HERE / "observers.json").read_bytes(), "changed observer comparison")
     print("Verified both independent readers, joint price and signed probes on",
+          PR474 if kernel else base.PIN, flush=True)
+
+    early = subprocess.check_output(cmd + ["--only", "early"], cwd=ROOT)
+    ensure(early == (HERE / "early.json").read_bytes(), "changed early issue comparison")
+    print("Verified early evidence, two lawful growth histories and all signed probes on",
           PR474 if kernel else base.PIN, flush=True)
 
 

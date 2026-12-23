@@ -1,0 +1,176 @@
+{
+  "fields": [
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "C",
+      "maximum": "74276351004467352777581720925/158456325028528675187087900672",
+      "n": 64,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "67b48dc8dedb0948d107e0283494ca66bf5af756b5df1791534a83464e6ab5b3",
+      "sites": 16,
+      "step": 1,
+      "tolerance": "9/8"
+    },
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "two",
+      "maximum": "95614328730875631873411784646248048309/43556142965880123323311949751266331066368",
+      "n": 64,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "922952824efa3a7fdc69a8b1849d373f34100a7a676a41d820470839fff1aafd",
+      "sites": 16,
+      "step": 1,
+      "tolerance": "9/8"
+    },
+    {
+      "failed_signs": 64,
+      "failed_sites": 16,
+      "field": "C",
+      "maximum": "37138172564549114932772866977/79228162514264337593543950336",
+      "n": 64,
+      "rows": [
+        64,
+        65
+      ],
+      "s": 1,
+      "sha256_counts": "3d252ab45bcef259850a88df3a712659c30aa0ee948e9c07e1ddc015b342aa44",
+      "sites": 16,
+      "step": 3,
+      "tolerance": "3/8"
+    },
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "two",
+      "maximum": "143420770508688304786797725270295740711/65334214448820184984967924626899496599552",
+      "n": 64,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "7cc668a658e216aaf8044d11228ab2a90534969e00215a0a79c9920126f2720a",
+      "sites": 16,
+      "step": 3,
+      "tolerance": "3/8"
+    },
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "C",
+      "maximum": "1287257829220497102878363866092403689003/2722258935367507707706996859454145691648",
+      "n": 256,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "9fb08668a34a13353f3b1da14e7f2ff7f6f1458b24f6d50e7b99f032f474507b",
+      "sites": 38416,
+      "step": 1,
+      "tolerance": "9/8"
+    },
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "two",
+      "maximum": "211425401944920980090098020115734482939066694988797/383123885216472214589586756787577295904684780545900544",
+      "n": 256,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "386863f8feb81e4bd4f2ce9a3afb79cee92f06b0c24eb41541b6aadc6e0070f0",
+      "sites": 38416,
+      "step": 1,
+      "tolerance": "9/8"
+    },
+    {
+      "failed_signs": 153664,
+      "failed_sites": 38416,
+      "field": "C",
+      "maximum": "643628914469096268937302651198642469513/1361129467683753853853498429727072845824",
+      "n": 256,
+      "rows": [
+        64,
+        65
+      ],
+      "s": 1,
+      "sha256_counts": "5cc2a947c6a41b09e67e1b9e5b3d94ed3ef1c6ca678fd5180f649fb3a5293fe7",
+      "sites": 38416,
+      "step": 3,
+      "tolerance": "3/8"
+    },
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "two",
+      "maximum": "211425390921489507225138735224125154504098039367049/383123885216472214589586756787577295904684780545900544",
+      "n": 256,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "93676bdf9fd42b08a8ebd515d3b786a7794e7877f50bcb3a8009ecb83d81a255",
+      "sites": 38416,
+      "step": 3,
+      "tolerance": "3/8"
+    }
+  ],
+  "ports": [
+    {
+      "archive": [
+        20464,
+        4094
+      ],
+      "contacts": [
+        {
+          "aligned": 64,
+          "distance": 1
+        },
+        {
+          "aligned": 16,
+          "distance": 3
+        }
+      ],
+      "early": {
+        "correct_per_issued_pair": 1,
+        "fixed_truths": 4,
+        "full_pairs": 1024,
+        "live_pairs": 64,
+        "sound_live_classes": 0,
+        "wrong_per_issued_pair": 1
+      },
+      "fixed": true,
+      "modes": 275123750,
+      "pairs": 64,
+      "size": 647350,
+      "time": 91,
+      "turn": 0
+    },
+    {
+      "archive": [
+        20472,
+        4094
+      ],
+      "contacts": [
+        {
+          "aligned": 64,
+          "distance": 1
+        },
+        {
+          "aligned": 16,
+          "distance": 3
+        }
+      ],
+      "early": {
+        "correct_per_issued_pair": 1,
+        "fixed_truths": 4,
+        "full_pairs": 1024,
+        "live_pairs": 64,
+        "sound_live_classes": 0,
+        "wrong_per_issued_pair": 1
+      },
+      "fixed": true,
+      "modes": 275123750,
+      "pairs": 64,
+      "size": 647350,
+      "time": 91,
+      "turn": 1
+    }
+  ]
+}
