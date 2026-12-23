@@ -1,0 +1,165 @@
+{
+  "codes": {
+    "a": 8,
+    "o": 8,
+    "xor": 8
+  },
+  "fields": [
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "C",
+      "maximum": "74276351004467352777581720925/158456325028528675187087900672",
+      "n": 64,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "67b48dc8dedb0948d107e0283494ca66bf5af756b5df1791534a83464e6ab5b3",
+      "sites": 16,
+      "step": 1,
+      "tolerance": "9/8"
+    },
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "two",
+      "maximum": "95614328730875631873411784646248048309/43556142965880123323311949751266331066368",
+      "n": 64,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "922952824efa3a7fdc69a8b1849d373f34100a7a676a41d820470839fff1aafd",
+      "sites": 16,
+      "step": 1,
+      "tolerance": "9/8"
+    },
+    {
+      "failed_signs": 64,
+      "failed_sites": 16,
+      "field": "C",
+      "maximum": "297105386433267110982570282531/633825300114114700748351602688",
+      "n": 64,
+      "rows": [
+        64,
+        65
+      ],
+      "s": 1,
+      "sha256_counts": "3b5dc714951a2411bc28472f0485625a996b4a71274b1277b19cbb7459c24c85",
+      "sites": 16,
+      "step": 4,
+      "tolerance": "9/32"
+    },
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "two",
+      "maximum": "47806742233292683607774049509935398077/21778071482940061661655974875633165533184",
+      "n": 64,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "743d489f51207d8a4362f1dbd9b98e89b49cb7ab8b3e4703b1dbddaf20516041",
+      "sites": 16,
+      "step": 4,
+      "tolerance": "9/32"
+    },
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "C",
+      "maximum": "1287257829220497102878363866092403689003/2722258935367507707706996859454145691648",
+      "n": 256,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "9fb08668a34a13353f3b1da14e7f2ff7f6f1458b24f6d50e7b99f032f474507b",
+      "sites": 38416,
+      "step": 1,
+      "tolerance": "9/8"
+    },
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "two",
+      "maximum": "211425401944920980090098020115734482939066694988797/383123885216472214589586756787577295904684780545900544",
+      "n": 256,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "386863f8feb81e4bd4f2ce9a3afb79cee92f06b0c24eb41541b6aadc6e0070f0",
+      "sites": 38416,
+      "step": 1,
+      "tolerance": "9/8"
+    },
+    {
+      "failed_signs": 153664,
+      "failed_sites": 38416,
+      "field": "C",
+      "maximum": "2574515657896424795517810088788326222985/5444517870735015415413993718908291383296",
+      "n": 256,
+      "rows": [
+        64,
+        65
+      ],
+      "s": 1,
+      "sha256_counts": "841e9d3df8946b18be511466013ca3c4518ba4d53e7da913996147ee5b91f8cf",
+      "sites": 38416,
+      "step": 4,
+      "tolerance": "9/32"
+    },
+    {
+      "failed_signs": 0,
+      "failed_sites": 0,
+      "field": "two",
+      "maximum": "1691403040129110458843798763442420094911311974174669/3064991081731777716716694054300618367237478244367204352",
+      "n": 256,
+      "rows": [],
+      "s": 1,
+      "sha256_counts": "367e450d952512e3f204b4d759616f3ca6e7c7b7fa0ab35e24d99603cdf41e85",
+      "sites": 38416,
+      "step": 4,
+      "tolerance": "9/32"
+    }
+  ],
+  "ports": [
+    {
+      "archive": [
+        20464,
+        4094
+      ],
+      "contacts": [
+        {
+          "aligned": 64,
+          "distance": 1
+        },
+        {
+          "aligned": 8,
+          "distance": 4
+        }
+      ],
+      "fixed": true,
+      "modes": 275123750,
+      "pairs": 64,
+      "size": 647350,
+      "time": 91,
+      "turn": 0
+    },
+    {
+      "archive": [
+        20472,
+        4094
+      ],
+      "contacts": [
+        {
+          "aligned": 64,
+          "distance": 1
+        },
+        {
+          "aligned": 8,
+          "distance": 4
+        }
+      ],
+      "fixed": true,
+      "modes": 275123750,
+      "pairs": 64,
+      "size": 647350,
+      "time": 91,
+      "turn": 1
+    }
+  ]
+}
