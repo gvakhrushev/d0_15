@@ -1,5 +1,5 @@
 """Independent checks for two occupied letters, including selective refusal."""
-from itertools import product
+from itertools import permutations, product
 
 
 def require(value, message):
@@ -62,6 +62,31 @@ def one_hit():
     print("one conclusive old answer covers both letters on a reversible local test")
 
 
+def without_second():
+    # The reader sees the first output and one retained bit. Compute all
+    # possible verdicts without looking at the second output of this run.
+    words = range(4)
+    masks = list(product(range(2), repeat=4))
+    for v in permutations(words):
+        if any(v[v[x]] != x for x in words):
+            continue
+        for ok, evidence, ask in product(masks, repeat=3):
+            for x in words:
+                if not ok[x]:
+                    continue
+                first, saved = v[x] >> 1, evidence[x]
+                candidates = (v[2*first], v[2*first+1])
+                answers = {ask[t] for t in candidates if ok[t] and evidence[t] == saved}
+                direct = {ask[t] for t in words
+                          if ok[t] and evidence[t] == saved and v[t] >> 1 == first}
+                other = v[v[x] ^ 1]
+                need = ok[other] and evidence[other] == saved and ask[other] != ask[x]
+                require(answers == direct and (len(direct) == 2) == bool(need),
+                        "physical preimages and independent classification disagree")
+    print("omitting S: all decisions, retained bits and refusals on two bits")
+
+
 if __name__ == "__main__":
     old_bit()
     one_hit()
+    without_second()

@@ -7,7 +7,7 @@ import sys
 import numpy as np
 import sympy as sp
 
-from check_issuance import old_bit, one_hit, require
+from check_issuance import old_bit, one_hit, require, without_second
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "02_REGISTRY/research/sources/d0_gr_2026-11-18"
@@ -101,7 +101,27 @@ def custody():
                     "wrong internal response loses even a single local test")
             require(bool(silent.any()) == bool(excess), "same zero as the crossed count")
 
+            if not excess:
+                # Every other output fixed. Reverse both completions.
+                # Even the whole old prefix including a cannot tell them apart.
+                other = V[V ^ 1]
+                require(np.array_equal(other[other], x) and
+                        np.array_equal(V[other], V ^ 1), "two compatible completions")
+                require(np.array_equal(other >> 8, x >> 8) and
+                        np.array_equal(c[other], 1-c), "old name fixed, verdict on c reversed")
+                # Stronger access: retain all the original marks except c.
+                # Directly rerun the alternative and compare with the criterion.
+                skip = (other >> 1) != (x >> 1)
+                require(np.array_equal(skip, (V[x ^ 1] >> 1) != (V >> 1)),
+                        "same test with a retained preparation")
+                require(int(skip.sum()) == (16 if interior else 0),
+                        "marks can replace a read on some successful inputs")
+                require(not skip[anchor].any(), "both original marks AB remove this ambiguity")
+                print("omitting S for c if all other inputs retained:", m, interior, int(skip.sum()))
+
             if interior and not wrong and m == 0:
+                require(tuple(V[[0xA94, 0xA95, 0xAA5]]) == (0xA94, 0xAA5, 0xA95),
+                        "one retained mark can supply the missing bit")
                 # AB,AB and AB,BA with z = AB, the same last choice and c.
                 left, right = 10*256 + 0x54, 11*256 + 0x64
                 require((V[left] ^ V[right]) == 256 and (left ^ right) == 256+0x30,
@@ -296,6 +316,7 @@ def action():
 if __name__ == "__main__":
     old_bit()
     one_hit()
+    without_second()
     starts()
     custody()
     check_family()

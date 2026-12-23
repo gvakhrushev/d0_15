@@ -215,6 +215,28 @@ theorem one_hit {Y : Type*} (V : ((Bool × Y) × Bool) → ((Bool × Y) × Bool)
   exact (usableOn_iff ..).mpr ⟨ok, (usable_iff _).mp
     (((independent_iff_usable V pair).mp ((other_end_iff V pair).mpr keep)) a y)⟩
 
+/-- At this successful handover can all the other outputs, together with
+    retained evidence e, settle q? Pull back the sole alternative by the
+    very same operation. No constancy of the auxiliary registers is needed. -/
+theorem without_second_iff {Y E : Type*} (V : Y × Bool → Y × Bool)
+    (back : Function.Involutive V) (ok : Y × Bool → Prop)
+    (e : Y × Bool → E) (q : Y × Bool → Bool) (x : Y × Bool) (hx : ok x) :
+    let z := V ((V x).1, !(V x).2)
+    (∃ b, ∀ t, ok t → e t = e x → (V t).1 = (V x).1 → q t = b) ↔
+      (ok z → e z = e x → q z = q x) := by
+  dsimp only
+  constructor
+  · rintro ⟨b,h⟩ hz he
+    exact (h _ hz he (by rw [back])).trans (h x hx rfl rfl).symm
+  · intro h
+    refine ⟨q x, fun t ht he same => ?_⟩
+    have two : ∀ u v : Bool, u = v ∨ u = !v := by decide
+    rcases two (V t).2 (V x).2 with equal | other
+    · exact congrArg q (back.injective (Prod.ext same equal))
+    · have t_eq : t = V ((V x).1, !(V x).2) :=
+        back.injective (by rw [back]; exact Prod.ext same other)
+      subst t
+      exact h ht he
 
 /-- One common possible future transcript per pair suffices. The transcript
     may be different for every pair. The reader is not required to speak
@@ -261,6 +283,7 @@ theorem old_at_first_return (r : Bool → Bool → Bool)
 #print axioms usable_iff
 #print axioms independent_iff_usable
 #print axioms one_hit
+#print axioms without_second_iff
 #print axioms before_renewal
 #print axioms one_certificate
 #print axioms old_at_first_return
