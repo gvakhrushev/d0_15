@@ -12,6 +12,7 @@ import json
 
 from check_access import clock, issued_base, need, paper
 from tail import cutoff
+from flags import window
 
 
 def exhaustive():
@@ -128,6 +129,7 @@ def run():
         out["cut"][profile] = {n: [r[0]] + [f"{float(z):.10g}" for z in r[1:4]]
                                for n, r in data.items()}
         out[profile + "_first_bit_and_depth"] = {n: row[4:] for n, row in data.items()}
+        out[profile + "_endpoint"] = {n: window(r[1], r[3]) for n, r in data.items()}
         if profile == "extra":
             # For the local test the old register of one signed question
             # comprises g rows. Three fixed bits suffice for survival,

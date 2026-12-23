@@ -49,19 +49,15 @@ theorem trial_image (x : F.Field) : F.solves x ↔
   obtain ⟨b,_,j⟩ := (Printer.threshold ν letters _ (e t)).mp k
   exact resolve (d := d) s law t x h j (r.force t b)
 
-include law e letters lift in
-theorem trial_finish
-    (need : ∀ t, F.issued t → Printer.trial ν (r.a t) (s t))
-    (allow : ∀ t, F.liftCandidate t → Printer.trial ν (r.a t) (s t) → F.issued t)
+omit [CompleteSpace X] in
+include law in
+theorem support_finish
+    (check : ∀ t, F.issued t → r.repeatable t ∧ (s t).strong)
+    (build : ∀ x, F.solves x → ∃ t, F.issued t ∧ F.tends t x)
     (curved : ∃ x, F.curved x ∧ F.solves x)
     (wrong : ∃ t x, F.tends t x ∧ ¬ F.solves x ∧ (s t).strong) :
     F.Conclusion := by
-  have check (t) (h : F.issued t) := (Printer.threshold ν letters _ (e t)).mp (need t h)
   have paid (t) (h : F.issued t) := r.force t (check t h).1
-  have build (x) (h : F.solves x) : ∃ t, F.issued t ∧ F.tends t x := by
-    obtain ⟨t,c,v,b,j,k,a⟩ := lift x h
-    exact ⟨t,allow t c ((Printer.threshold ν letters _ (e t)).mpr
-      ⟨(r.test t b).mpr a,j,k⟩),v⟩
   refine ⟨d.work.positive,paid,?_,?_,fun x => ⟨?_,?_⟩⟩
   · obtain ⟨t,x,h,n,k⟩ := wrong
     exact ⟨t,x,h,n,fun a => n (resolve (d := d) s law t x h k a)⟩
@@ -72,7 +68,23 @@ theorem trial_finish
     obtain ⟨t,i,v⟩ := build x h
     exact ⟨t,i,v,paid t i⟩
   · rintro ⟨t,i,h,a⟩
-    exact resolve (d := d) s law t x h (check t i).2.2 a
+    exact resolve (d := d) s law t x h (check t i).2 a
+
+include law e letters lift in
+theorem trial_finish
+    (need : ∀ t, F.issued t → Printer.trial ν (r.a t) (s t))
+    (allow : ∀ t, F.liftCandidate t → Printer.trial ν (r.a t) (s t) → F.issued t)
+    (curved : ∃ x, F.curved x ∧ F.solves x)
+    (wrong : ∃ t x, F.tends t x ∧ ¬ F.solves x ∧ (s t).strong) :
+    F.Conclusion := by
+  refine r.support_finish s law ?_ ?_ curved wrong
+  · intro t h
+    have k := (Printer.threshold ν letters _ (e t)).mp (need t h)
+    exact ⟨k.1,k.2.2⟩
+  · intro x h
+    obtain ⟨t,c,v,b,j,k,a⟩ := lift x h
+    exact ⟨t,allow t c ((Printer.threshold ν letters _ (e t)).mpr
+      ⟨(r.test t b).mpr a,j,k⟩),v⟩
 
 end
 end D0.Independent.Registers
