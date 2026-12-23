@@ -27,6 +27,24 @@ def rows(name):
         return list(csv.DictReader(stream, delimiter='\t'))
 
 
+def verify_versions(commits):
+    """Check the actual program at both the original and the replay revision."""
+    table = git('show', f'{SNAPSHOT}:{ARCHIVE}/versions/checks.tsv')
+    versions = list(csv.DictReader(table.splitlines(), delimiter='\t'))
+    requests = {}
+    for row in versions:
+        for field in ('original', 'replay'):
+            rev = row[field]
+            require(rev in commits, f'Unindexed {field} revision: {rev}')
+            key = f"{rev}:{row['path']}"
+            require(requests.setdefault(key, row['blob']) == row['blob'],
+                    f'Conflicting versions for {key}')
+    require(requests, 'Missing historical programs')
+    objects = git('rev-parse', *requests).splitlines()
+    require(objects == list(requests.values()), 'Historical program content changed')
+    print(len(versions), 'historical programs match their original and replay revisions')
+
+
 def verify():
     require(re.fullmatch('[0-9a-f]{40}', SNAPSHOT), "Bad snapshot id")
     require(git('rev-parse', '--is-shallow-repository') == 'false',
@@ -59,6 +77,7 @@ def verify():
         require(tree.pop(name, None) == row['blob'], f'Missing or changed source: {name}')
     require(set(tree) == {'README.md', 'sources.tsv', 'verify.py'}, 'Unexpected archive content')
     print(len(rows('sources.tsv')), 'archive paths match the indexed Git objects')
+    verify_versions(ids)
     programs = rows('programs.tsv')
     seen = set()
     for row in programs:
