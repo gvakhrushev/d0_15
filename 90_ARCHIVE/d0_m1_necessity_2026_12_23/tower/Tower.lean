@@ -1,4 +1,6 @@
 import D0Constant
+import D0OpenClock
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import D0.Foundation.M1ClassAdmissibility
 
 /-!
@@ -409,6 +411,114 @@ theorem resolution (n a : ℕ → ℝ) (go : Tendsto n atTop atTop)
     have h : (9:ℝ)/8 = 0 := tendsto_nhds_unique tendsto_const_nhds lim
     norm_num at h
 
+
+section Pins
+variable {I : Type} [DecidableEq I]
+
+/-- Same set of controlled exchanges. The control pin is c and is never
+a target. The physical input bit j is delivered last. -/
+def wire (c : I) (mask x : I → Bool) : I → Bool :=
+  fun i => x i ^^ (x c && mask i)
+
+def flipAt (j : I) (x : I → Bool) : I → Bool :=
+  fun i => if i = j then !(x i) else x i
+
+omit [DecidableEq I] in
+theorem reversible (c : I) (mask : I → Bool) (hc : mask c = false) :
+    Function.Involutive (wire c mask) := by
+  intro x
+  funext i
+  simp [wire,hc]
+
+theorem early_pin (c j : I) (mask x : I → Bool) (hc : mask c = false)
+    (early : c ≠ j) :
+    wire c mask (flipAt j (wire c mask x)) = flipAt j x := by
+  funext i
+  by_cases h : i = j
+  · subst i
+    simp only [wire,flipAt,if_neg early,hc]
+    cases x j <;> cases x c <;> cases mask j <;> rfl
+  · simp [wire,flipAt,h,early,hc]
+
+theorem late_pin (j : I) (mask x : I → Bool) (hj : mask j = false) :
+    wire j mask (flipAt j (wire j mask x)) =
+      fun i => if i = j then !(x i) else x i ^^ mask i := by
+  funext i
+  by_cases h : i = j
+  · subst i
+    simp [wire,flipAt,hj]
+  · simp only [wire,flipAt,if_neg h,hj]
+    cases x j <;> cases x i <;> cases mask i <;> rfl
+
+/-- The earlier and later controls give genuinely distinct pairs in the
+same input space even though both preserve the equality count. -/
+theorem two_wirings (c j : I) (mask x : I → Bool)
+    (hc : mask c = false) (hj : mask j = false) (early : c ≠ j)
+    (nonempty : ∃ i, mask i = true) :
+    (∀ y, (wire j mask y = wire j mask x ↔ y = x) ∧
+      (wire c mask y = wire c mask x ↔ y = x)) ∧
+    wire j mask (flipAt j (wire j mask x)) ≠ wire c mask (flipAt j (wire c mask x)) := by
+  refine ⟨fun y => ⟨(reversible j mask hj).injective.eq_iff,
+    (reversible c mask hc).injective.eq_iff⟩,?_⟩
+  obtain ⟨i,hi⟩ := nonempty
+  have ne : i ≠ j := by intro eq; rw [eq,hj] at hi; contradiction
+  rw [early_pin c j mask x hc early, late_pin j mask x hj]
+  intro h
+  have f := congrFun h i
+  simp [ne,hi,flipAt] at f
+
+end Pins
+
+
+section Cost
+open D0.OpenClock Matrix
+variable {I : Type} [Fintype I] [DecidableEq I]
+
+/-- Express the determinant using the delayed-to-delayed block alone.
+All unobserved columns are retained. The projector is not conjugated. -/
+theorem delayed_block (P U : Op I) (z : ℂ)
+    (star : Pᴴ = P) (proj : P*P=P) (unit : U*Uᴴ=1) :
+    let Q := 1-P
+    feedback z P U = (1-z • (Q-(Q*U*Q)*(Q*U*Q)ᴴ)).det := by
+  let Q := 1-P
+  have self : Qᴴ = Q := by simp [Q,star]
+  have square : Q*Q=Q := by
+    unfold Q
+    rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one,proj,sub_self,sub_zero]
+  have r : Q*U*P*Uᴴ*Q = Q-(Q*U*Q)*(Q*U*Q)ᴴ := by
+    have h : P = 1-Q := by simp [Q]
+    have a : Q*U*Uᴴ*Q = Q := by
+      rw [Matrix.mul_assoc Q U, unit, Matrix.mul_one, square]
+    rw [h, Matrix.mul_sub (Q*U) 1 Q, Matrix.mul_one,
+      Matrix.sub_mul (Q*U) (Q*U*Q) Uᴴ, Matrix.sub_mul (Q*U*Uᴴ) (Q*U*Q*Uᴴ) Q, a]
+    simp only [conjTranspose_mul,self]
+    rw [← Matrix.mul_assoc (Q*U*Q), Matrix.mul_assoc (Q*U) Q Q, square,
+      Matrix.mul_assoc (Q*U*Q) Uᴴ Q]
+  change feedback z P U = (1-z • (Q-(Q*U*Q)*(Q*U*Q)ᴴ)).det
+  have l : (z • (P*Uᴴ*Q)) * (Q*U*P) = z • (P * Uᴴ * Q * U * P) := by
+    rw [Matrix.smul_mul, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+      Matrix.mul_assoc (P*Uᴴ) Q Q, square]
+  have g : (Q*U*P) * (z • (P*Uᴴ*Q)) = z • (Q*U*P*Uᴴ*Q) := by
+    rw [Matrix.mul_smul, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+      Matrix.mul_assoc (Q*U) P P, proj]
+  unfold feedback
+  change (1-z • (P * Uᴴ * Q * U * P)).det = _
+  rw [← l,det_one_sub_mul_comm,g,r]
+
+/-- Same scene and gain, same tariff on the whole clock. A rearrangement
+on the open passages can change a first delivery even when the block
+on delayed names is exactly fixed. No invariance of P under e is assumed. -/
+theorem equal_cost (e : Equiv.Perm I) (B C : Op (Fin 33)) (β z : ℝ) (copies : ℕ)
+    (P U : Op I) (star : Pᴴ=P) (proj : P*P=P) (unit : U*Uᴴ=1)
+    (same : (1-P)*move e U*(1-P) = (1-P)*U*(1-P)) :
+    price B C β z copies P (move e U) = price B C β z copies P U := by
+  have u : move e U * (move e U)ᴴ = 1 := by
+    rw [D0.OpenClock.adjoint, ← map_mul, unit, map_one]
+  rw [price,price,heat,delayed_block _ _ _ star proj u,delayed_block _ _ _ star proj unit]
+  rw [same]
+
+end Cost
+
 end
 end D0.Tower
 
@@ -432,3 +542,9 @@ end D0.Tower
 #print axioms D0.Tower.prefix_digits
 #print axioms D0.Tower.scales
 #print axioms D0.Tower.resolution
+#print axioms D0.Tower.reversible
+#print axioms D0.Tower.early_pin
+#print axioms D0.Tower.late_pin
+#print axioms D0.Tower.two_wirings
+#print axioms D0.Tower.delayed_block
+#print axioms D0.Tower.equal_cost

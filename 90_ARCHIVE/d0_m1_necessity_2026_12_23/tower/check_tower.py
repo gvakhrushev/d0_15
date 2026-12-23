@@ -389,11 +389,53 @@ def tiny():
     return rows
 
 
+def compare_pins(moves, g, late):
+    """Move the real control of the third gate of the #474 port to the
+    other occupied socket. Change both its uses in both paid traversals.
+    There is no change to the old counter or the cut on the work stages.
+    This small word checks the price and the input pairs. It has no grid."""
+    words = np.arange(64**2)
+    target, current, other = ((words // step) % 4 for step in (256, 64, 16))
+    live = np.isin(current, [1, 2]) & np.isin(other, [1, 2])
+
+    def gate(control):
+        flip = (control == 2) & np.isin(target, [1, 2])
+        return pair(eye(1), perm(words + np.where(flip, 256 * (3 - 2 * target), 0)))
+
+    early_moves = list(moves)
+    for index in (15, 25, 30, 40):
+        op, cut, birth = moves[index]
+        zero(op - gate(current), "actual occupied late switch")
+        require(not birth and cut.all() and moves[index - 1][1].all(), "pinned on open sockets")
+        early_moves[index] = (gate(np.where(live, other, current)), cut, birth)
+    early = Tower().append(early_moves, g).seal()
+    require(early.size == late.size and early.j == late.j, "equal full counts")
+    zero(early.P - late.P, "same physical cut")
+    zero(early.Q @ early.U @ early.Q - late.Q @ late.U @ late.Q, "same delayed block")
+    require(bound(early.U - late.U) > 0.9, "the transfers must differ")
+    # Compare full proper input words with the same early data, including
+    # all values of the carried target. The only changed input is y[0].
+    starts = words[(other == 1) & np.isin(current, [1, 2]) & np.isin(target, [1, 2])]
+    require(len(starts) == 256, "early data")
+    for entries, number in ((early_moves, 1), (moves, 2)):
+        pre = entries[15][0] @ entries[14][0] @ entries[13][0]
+        out = pre.tocsc().indices[1:] - 1
+
+        def decode(offset):
+            return np.stack([(out[starts + offset] // 4**j) % 4 for j in range(6)])
+
+        require(
+            np.all(np.sum(decode(0) != decode(16), axis=0) == number),
+            "different pairs at identical tariff",
+        )
+
+
 def ports():
     controls = []
     for turn in (0, 1):
         moves, g, (one, mid), c = port(turn)
         k = Tower().append(moves, g).seal()
+        compare_pins(moves, g, k)
         require(k.out[0][0] == old_socket(c) == 47, "first deadline")
         require(k.size == 286814, "full word without an inverse list swap")
         require(k.j == (one + 2048, mid + 2047), "added e-memory, all birth weights")
