@@ -1,4 +1,5 @@
 import D0GRExecution
+import D0.Foundation.VerifiabilityNecessity
 
 /-! What one compulsory, exact use of a binary record implies at a specified
     handover. Neither the handover nor this use is asserted by M1 alone. -/
@@ -109,6 +110,40 @@ theorem same_action {I : Type*} [Fintype I] (p H : ℝ) (eigen : I → ℝ) (j :
     value. A local strategy may stay silent. Include all its settings and
     memory in the context before reducing the visible input to one bit. -/
 
+section Contract
+open D0.Foundation.VerifiabilityNecessity
+
+/-- Two occupied records exchange places, then return. On each handover
+    compare the actual local record with the requested reference. -/
+def handovers (P : VerificationProtocol) (l : P.Line) (k : P.Catalogue)
+    (h : P.State × P.State) (ref : P.State) : (P.Record × Bool) × Bool :=
+  let there := h.swap
+  let back := there.swap
+  ((P.record there.1, P.compare l k (P.record there.1) (P.record ref)),
+    P.compare l k (P.record back.1) (P.record ref))
+
+/-- Every nontrivial verification contract has this execution. Each line
+    uses its own inputs, including when the other copy is changed.
+    Neither a choice of catalogue nor one decoder for all physical inputs
+    can supply the old comparison at the first slot. -/
+theorem contract_and_delay {P : VerificationProtocol} (v : VerificationContract P) :
+    (∀ l k h y, (handovers P l k h y).1.2 = decide (h.2 ≠ y) ∧
+                (handovers P l k h y).2 = decide (h.1 ≠ y)) ∧
+    (∀ (f g : P.Line → P.State × P.State) l k y, f l = g l →
+                handovers P l k (f l) y = handovers P l k (g l) y) ∧
+    (∀ l k, ¬ ∃ read : (P.Record × Bool) → P.State → Bool,
+      ∀ h y, read (handovers P l k h y).1 y = decide (h.1 ≠ y)) := by
+  refine ⟨fun l k h y => ⟨v.correct l k _ _, v.correct l k _ _⟩,
+    fun _ _ _ _ _ eq => by rw [eq], ?_⟩
+  rintro l k ⟨read, right⟩
+  obtain ⟨x, y, diff⟩ := v.state_nontrivial.exists_pair_ne
+  have a := right (x, y) y
+  have b := right (y, y) y
+  simp only [handovers, Prod.swap, diff, ne_eq, not_true_eq_false, decide_false] at a b
+  simp_all
+
+end Contract
+
 /-- One common possible future transcript per pair suffices. The transcript
     may be different for every pair. The reader is not required to speak
     at the cut. -/
@@ -145,6 +180,23 @@ theorem old_at_first_return (r : Bool → Bool → Bool)
     (witness : ∀ v, ∃ q, can q v) (a c : Bool) : r a c = a :=
   (one_certificate r can sound a (witness (!a)) c a).trans (diagonal a)
 
+/-- Before recombination, any event with no interference term has
+    nonnegative branch weights u and v. It is impossible on one start
+    only if it is impossible on the other, including a refusal. -/
+theorem separate_arms {a b u v : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) :
+    a * u + b * v = 0 ↔ b * u + a * v = 0 := by
+  have vanish (x y : ℝ) (hx : 0 < x) (hy : 0 < y) :
+      x*u + y*v = 0 ↔ u = 0 ∧ v = 0 := by
+    constructor
+    · intro h
+      have z := (add_eq_zero_iff_of_nonneg (mul_nonneg hx.le hu) (mul_nonneg hy.le hv)).mp h
+      exact ⟨(mul_eq_zero.mp z.1).resolve_left hx.ne',
+        (mul_eq_zero.mp z.2).resolve_left hy.ne'⟩
+    · rintro ⟨rfl, rfl⟩
+      simp
+  exact (vanish a b ha hb).trans (vanish b a hb ha).symm
+
 /-- The stopped fraction of e is positive. At the stop its prefix has
     power U. The unselected portion follows the original late path of
     power Z, equal to the other arm by the coherent test. On each of
@@ -175,9 +227,11 @@ theorem first_receipt {x y η Z d : ℝ} (different : x ≠ y) (someStop : 0 < �
   rw [← receipt_cut different someStop zero_lt_one first second]
   simp
 
+#print axioms contract_and_delay
 #print axioms before_renewal
 #print axioms one_certificate
 #print axioms old_at_first_return
+#print axioms separate_arms
 #print axioms receipt_cut
 #print axioms first_receipt
 #print axioms first_use
