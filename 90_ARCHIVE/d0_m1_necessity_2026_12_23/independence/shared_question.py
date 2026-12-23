@@ -6,6 +6,7 @@ import math
 import numpy as np
 from late import close, need
 from earlier import examples, on_words
+import phase_word
 
 
 def decision(p, r):
@@ -123,7 +124,8 @@ def check(probe, tables, arithmetic):
             need(np.array_equal(c != a, diff & (a in (1, 2))), "a nontrivial initial state suffices")
         checks.append({"flag_count": int(np.sum(diff)), "mass": exact, "r": r,
                        "optimal_joint": err, "unnamed_miss": detail,
-                       "earlier": on_words(w, diff, p)})
+                       "earlier": on_words(w, diff, p),
+                       "different_devices": phase_word.full(probe, out, first, last, r)})
     # Exhaustive finite memory test. Both second actions have to return
     # *every* occupied state on equal inputs. Test even non-bijections.
     n = 3
@@ -149,7 +151,7 @@ def check(probe, tables, arithmetic):
     twice = mark ^ np.ones_like(mark)  # remove every idle extension at the next level
     need(np.all(mark != 0) and np.all(twice == 0), "idle-child assumption")
     return {"joint_origin": checks, "gates": len(codes)**2, "comparison": tests(p),
-            "before_choice": examples(p)}
+            "before_choice": examples(p), "local_sign": phase_word.tests(p)}
 
 def pareto(p, r, ratio):
     """The least sum of the errors on ξ0 and ξ1 at fixed rate tolerance.

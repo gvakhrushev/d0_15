@@ -50,7 +50,8 @@ MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted 
            "Dated BorrowedPair OneDate DatedFinish "
            "PrivateLine PrivateReader PublicOrigin PrivateDates SharedVerdict BlindFlag "
            "ControlQuestion TwoOutputs Blackwell Frequencies "
-           "EarlierRecord EarlierPrice EarlierUse").split()
+           "EarlierRecord EarlierPrice EarlierUse "
+           "SignReference GoldenSigns SwitchSign SignedOrigin OriginFrame SignedBill SignPorts LocalTransfer").split()
 
 
 def run(*args, cwd=ROOT, env=None):

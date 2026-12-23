@@ -50,6 +50,7 @@ class Late:
         self.retained = R[np.concatenate(take), :]
         self.hidden = R[np.concatenate(hold), :]
         self.handoff = g
+        self.origins = R[:2, :].tocsr()
         # Measurements on actual pre-g inputs. g permutes the two lists.
         raw = np.r_[np.sqrt(p), p, S.data, g.data]
         before = np.empty(n+1)
