@@ -5,8 +5,12 @@
 | Вопрос | Что открыть | Как повторить |
 |---|---|---|
 | Какой выход необходим для выбранного вопроса | [Доказательство и два случая](../d0_m1_necessity_2026_12_23/issuance/README.md) | [Lean и проверка двух часов](../d0_m1_necessity_2026_12_23/TWO_QUESTIONS_RU.md#воспроизведение) |
+| Отказ от повторной передачи и срок старого ответа | [PDF](papers/D0_refusal_RU.pdf) · [Текст](papers/D0_refusal_RU.md) | [Предъявления на конечной записи](papers/d0_refusal_checks.py) |
+| Когда запись сохраняет прежнее различие | [PDF](papers/D0_retention_RU.pdf) · [Текст](papers/D0_retention_RU.md) | [Оба знака шага](papers/d0_retention_checks.py) |
+| Стратегия вывода и источники | [Недостающее уравнение](../d0_closure_2026_12_22/D0_closure_strategy_RU.pdf) · [Обзор](../d0_closure_2026_12_22/D0_research_RU.pdf) | [Код и условия](../d0_closure_2026_12_22/README.md) |
 | Что следует из M1 при изменении разрешения | [Исходные допущения](../d0_m1_necessity_2026_12_23/README.md) | [Входы и команды](../d0_m1_necessity_2026_12_23/REPLAY_RU.md) |
 | Когда можно обратиться ко второй букве | [Условия сравнения](../d0_m1_necessity_2026_12_23/independence/RESULT_RU.md), [оставленная запись](../d0_m1_necessity_2026_12_23/independence/RETAINED_RU.md), [задержка на пяти тактах](../d0_m1_necessity_2026_12_23/independence/DELAY_RU.md) и [общий коэффициент материи](../d0_m1_necessity_2026_12_23/independence/PRICE_RU.md) | [Расчёт и Lean](../d0_m1_necessity_2026_12_23/independence/replay.py) |
+| Почему при повторении важна одна и та же старая запись | [Общий ответ и порог при перестановке запросов](../d0_m1_necessity_2026_12_23/independence/ANSWER_RU.md) | [Проверка пар](../d0_m1_necessity_2026_12_23/independence/tail.py) |
 | Какое различие должно остаться на старом регистре | [Условие стационарности полной цены](../d0_m1_necessity_2026_12_23/independence/REGISTER_RU.md) | [Проверка на конечных объёмах](../d0_m1_necessity_2026_12_23/independence/volume.py) |
 | Когда одного подтверждения на старом регистре достаточно для полной цены | [Конечное чтение и предел](../d0_m1_necessity_2026_12_23/independence/HISTORY_RU.md) | [Проверка границы применимости](../d0_m1_necessity_2026_12_23/independence/LongRead.lean) |
 | Что дают две линии при росте разрешения | [Результат для φ](deliveries/M1-GR-Phi-a74fad38d/RESULT_RU.md.txt) | [Проверки M1](../d0_m1_necessity_2026_12_23/REPLAY_RU.md) |

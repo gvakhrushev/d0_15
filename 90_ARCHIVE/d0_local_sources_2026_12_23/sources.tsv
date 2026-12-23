@@ -80,7 +80,9 @@ historical	d55d7243cd820e5790cc4cbe482e645586f25ccc	02_REGISTRY/research/sources
 historical	d55d7243cd820e5790cc4cbe482e645586f25ccc	02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean	09161c530590b099d33a97253e0839a1d705f012	worktrees/paid-comparison/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean
 historical	d55d7243cd820e5790cc4cbe482e645586f25ccc	02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py	eb2d38541c109ffff0a63cf7421b712275ffd768	worktrees/paid-comparison/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py
 paper		D0_refusal_RU.md	c894547eb6e12de8ad739cf7d92e335a0be9ec78	papers/D0_refusal_RU.md
+paper		D0_refusal_RU.pdf	8bf7783ce3430798d31a7cb7aa71e9f1f6e04c4e	papers/D0_refusal_RU.pdf
 paper		D0_retention_RU.md	951b50e978d56be43c207296c71d8e56dfa6f09e	papers/D0_retention_RU.md
+paper		D0_retention_RU.pdf	d5fdfb3862f0cb67dc96a5fce5499ae8b98ff57c	papers/D0_retention_RU.pdf
 paper		D0_scalar_dynamics_RU.md	e476d9d558d125944b64eb0907124421d4f260d4	papers/D0_scalar_dynamics_RU.md
 paper		D0_stationarity_RU.md	59a25475606407ee16dc689e623e8822ebe724a0	papers/D0_stationarity_RU.md
 paper		check_d0_closed_history_pressure.py	648f16d3c7424cbed3f191f7dc92b97ab291f980	papers/check_d0_closed_history_pressure.py
