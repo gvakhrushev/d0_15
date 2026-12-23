@@ -1138,7 +1138,7 @@ $$
  B=2\frac{\ell_+ -\ell_c}{\ell_++\ell_c},\qquad D=B-A,\quad P=I-\frac{DD^\top}{D^\top D}.
 $$
 
-Each ratio is $2\tanh(\Delta\Phi/2)=\Delta\Phi+O(|\Delta\Phi|^3)$. For $E=\lambda g$ on the patch the rational estimator is
+Each ratio is $2\tanh(\Delta\Phi/2)=\Delta\Phi+O(|\Delta\Phi|^3)$. For $E=\lambda g$ on the patch the [rational estimator](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/delivery.py) is
 
 $$
  \widehat K=\frac{P(A+B)}{-A\cdot B},\qquad
@@ -1156,13 +1156,13 @@ $$
 
 Use $P(A+B)=2\det(B,A)(-D_2,D_1)/|D|^2$ in coordinates $1,2$. The determinant is $ac(a+c)\det(T,K)/2+O(ac(a+c)^2)$ and $-A\cdot B\sim ac$. Hence $\widehat K=K+O(a+c)$ even for unequal spacings. The second quotient gives the signed derivative along the tangent. For a smooth symmetric step $\pm h$ the errors are $O(h^2)$ by parity and Taylor expansion. With comparable spacings of order $h$, errors $o(h^2)$ in the scales and $o(h)$ in the two endpoint values of $\lambda$ suffice for convergence at a fixed nonzero speed.
 
-These are limits. Even with the metric fixed, reflecting a circular arc in its chord preserves its two endpoint readings and all kinetic tensors, while changing the curvature vector. The metric condition, the rank and the regularity have to be checked independently. The integer comparison keeps both signs and tests the two sectors before combining them.
+These are limits. Even with the metric fixed, reflecting a circular arc in its chord preserves its two endpoint readings and all kinetic tensors, while changing the curvature vector. The metric condition, the rank and the regularity have to be checked independently. The [integer comparison](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py) keeps both signs and tests the two sectors before combining them.
 
 ### Comparing the two field conventions
 
 In the [circle and line calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L22-L24) the logarithms are rotated by $U=\tfrac15\left(\begin{smallmatrix}3&-4\\4&3\end{smallmatrix}\right)$. In the [unrotated comparison](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L7239-L7323) the signed price has the opposite sign to the action $W$. First restore the sign of $W$. If $x_a$ is the local derivative density with respect to $\ell_a$, the covector in log coordinates is $z_a=\ell_a x_a$. Its limit is $3\det(e)b_a$ by §07.53. Thus $z'=Uz$ in the limit, while $x'=Ux$ generally fails.
 
-At the common centre of the circle $|z|^2\to 2$ in either convention. For both signs at $n=256,1024,4096$ the finite error $\|z'-Uz\|_\infty$ is below $3/(4n^2)$ for the circle and the line. Omitting the factors $\ell_a$ gives an error above $1/10$ for the circle on every tested mesh. This comparison does not rotate the physical addresses or exchange their payment rights.
+At the common centre of the circle $|z|^2\to 2$ in either convention. For both signs at $n=256,1024,4096$ the [finite error](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#три-показания-двух-полей) $\|z'-Uz\|_\infty$ is below $3/(4n^2)$ for the circle and the line. Omitting the factors $\ell_a$ gives an error above $1/10$ for the circle on every tested mesh. This comparison does not rotate the physical addresses or exchange their payment rights.
 
 ## Apparatus — sources & open obligations
 

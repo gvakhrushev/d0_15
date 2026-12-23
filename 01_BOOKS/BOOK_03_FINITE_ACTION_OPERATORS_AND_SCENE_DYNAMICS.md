@@ -1255,7 +1255,7 @@ The [four homogeneous preparations](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md
 
 On one clock with common preparation, gain and earlier issues, ask which names still admit the next two joint readings. For a one-step change of raw coordinate $j$ to side $s$, call the numbers gaining and losing this right $P_{js},Q_{js}$. Label the two sets by the **same inputs** before the change. Then $\Delta K_*=P_{js}-Q_{js}$. In the single-pass convention the heat is unchanged and the price change is $-c\Delta K_*$ with $c=m_c j(1)(2l-4)>0$. The two-pass clock doubles the price change and the gain together.
 
-For $a$ independent current copies, $M=n^6$, $h=1/n$, divide by $a\Gamma_h$ and the step $1/M$. Equations (Ск34–35) give the total current contribution
+For $a$ independent current copies, $M=n^6$ and $h=1/n$, take the single-pass gain $\Gamma_h=32c qD_2(2T)^4/h^2$ per copy. Divide the price differences by $a\Gamma_h$ and the signed step of size $1/M$. Equations (Ск34–35) give the total current contribution
 
 $$
  J_{\rm now}=\frac{h^4}{a}\sum_j\max_{s=\pm1}
@@ -1303,7 +1303,7 @@ Here $P_{<k}$ is the number of old copies. Both the change and the gain have dou
 
 #### How precisely must the two probabilities be known?
 
-Consider the same two readings with a finite error allowance. Keep the prescribed projection onto the old input, the same positive path weights in both repetitions, and all refusals. An arbitrary decoder or a second normalization would change the experiment. This is a test of the calibration. The reviewed proof above uses exact answers.
+Consider the same two readings with a finite error allowance. Keep the prescribed projection onto the old input, the same positive path weights in both repetitions, and all refusals. An arbitrary decoder or a second normalization would change the experiment. This is a [test of the calibration](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#точность-двух-показаний). The reviewed proof above uses exact answers.
 
 Give the list $F=(\gamma,(f_x)_x)$ the probabilities $\pi=(p,(p^2\mu_x)_x)$. Let $P$ be the early fraction at the stop and $\rho$ the total probability of a wrong answer **or refusal** on coherent input 0. The two quantities are
 
@@ -1501,7 +1501,7 @@ $$
 
 This tends to zero on a fixed window with $Nh^4$ bounded. The same bound controls the current covector error when the signs are available. A further lift needs the bound multiplied by its norm to vanish. Previous issues and changes of work still need their own controls.
 
-Run the inverse check. This is a diagnostic on reproducible ranked replies, including failed trials. It assumes access to the indicated preparations. It gives the early holder no extra wire. Counting retrospective queries says nothing about the physical cost of adding a new measurement.
+[Run the inverse check](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#что-видно-при-первом-возврате). This is a diagnostic on reproducible ranked replies, including failed trials. It assumes access to the indicated preparations. It gives the early holder no extra wire. Counting retrospective queries says nothing about the physical cost of adding a new measurement.
 
 ### 03.27.5 Read the field equations before the return
 
@@ -1563,7 +1563,7 @@ $$
  E_{\rm frame}=e^{-\top}E e^{-1}.
 $$
 
-The first formula follows by varying $g=e^\top\eta e$. The coframe at the centre translates a tensor into the sixteen price coordinates. It enters after reconstruction. The replay compares all 18 predictions with both signs, keeping the 56 internal responses separate.
+The first formula follows by varying $g=e^\top\eta e$. The coframe at the centre translates a tensor into the sixteen price coordinates. It enters after reconstruction. [The replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py) compares all 18 predictions with both signs, keeping the 56 internal responses separate.
 
 In fact $y_a$ occurs at the inlet and is absent from both leg maps. On the flat patch with $K=0$, $\ell=1$, replacing the first internal vector $0$ by $(1,0,0,0)$ throughout the patch preserves **every** reading above. The integer replay changes exactly three link rows, numbered 22, 29 and 36 from zero. Both signed readings of row 22 are $n/4$ at the tested widths. The 56 equations are essential to the use of this independent calculation. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains which component to check after reduction.
 
