@@ -6,3 +6,6 @@
 graphify-out/
 .DS_Store
 /05_EXPERIMENTS/_EXTERNAL_DATA_CACHE/
+
+# Nested Git worktrees own their files and index.
+/.claude/worktrees/
