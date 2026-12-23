@@ -58,6 +58,23 @@ If the paths leave normalized records $r_1,r_2$, summing over the unobserved rec
 
 The candidate fraction is $I_A=\varphi^{-1}$. An experiment would need to specify which pair of amplitudes forms this fraction. For the proposed spacing $I_f=\log\varphi$, [HorizonHumTransfer](../03_FORMALIZATION/D0/Gravity/HorizonHumTransfer.lean) gives $0<I_f<1$ and $2I_f=\log(\varphi+1)$ (`D0-HORIZON-HUM-TRANSFER-OBSERVABLE-OWNER-001`). Neither number has units of hertz. The old spacing proposal concerns residuals after accounting for the source waveform and detector transfer (`D0-HORIZON-HUM-EMPIRICAL-PASSPORT-001`).
 
+**One physical step or a change of scale?** A discrete scale symmetry $S(\lambda x)=S(x)$ gives a period $\ln\lambda$ in $\ln(x/x_0)$, as in $\cos(2\pi\ln(x/x_0)/\ln\lambda)$. It need not be the shortest period. Fix the observable and decide which peaks are consecutive before testing a step of size $\ln\varphi$. For any observed ratio $r>1$, choosing $X(x)=(x/x_0)^{\ln\varphi/\ln r}$ afterwards gives $X(rx)/X(x)=\varphi$.
+
+Take the larger over the smaller magnetic field at successive magnetoresistance peaks. A golden step in field would require $r=\varphi$. In inverse magnetic length, proportional to $\sqrt B$, it would require $r=\varphi^2$. [Wang et al. (2018), p. 4](https://doi.org/10.1126/sciadv.aau5096) report about $0.50$ **decades** in bulk ZrTe$_5$. Thus $r\simeq\sqrt{10}$ and the natural log spacing is about $1.15$.
+
+The [replay](../04_CERTIFICATES/vp_dsi_experimental.py) (`D0-DSI-EXPERIMENTAL-001`) takes the three published ranges, the [combined HfTe$_5$ range](https://doi.org/10.1093/nsr/nwz110) and [two ZrTe$_5$ flakes](https://www.nature.com/articles/s41535-020-00290-6#Fig2). Their intersection $[2.58,3.61]$ contains $\varphi^2$ and many other ratios. Only the thin flake's range includes $\varphi$. These widths come from Fourier peaks at half maximum. They give no confidence level or test of universality.
+
+**A sharp check on the same readings.** Suppose two lists start at one field and have exact ratios $a=3.38$ and $b=1.60$, using the flakes' reported central values as an illustration. Seek one nondecreasing calibration $y(B)$ in units of $\ln\varphi$, with each increment in $[1-e,1+e]$.
+
+* One step against two. Since $b^2<a$, monotonicity requires $2(1-e)\le1+e$, hence $e\ge1/3$. Equality is attained on these four fields by giving the two smaller steps size $2/3$ and the larger one $4/3$.
+* Two against five. Now $b^5<a^2$ gives $e\ge3/7$, attained with increments $10/7$ and $4/7$ since $b^2<a<b^3$.
+
+A common ratio in the reported overlap allows zero error. The printed summaries leave the actual matched readings undetermined.
+
+**For any finite nonempty set of increasing pairs**, give equal readings one vertex. Rescale increments from $[1-e,1+e]$ to $[1,R]$ with $R=(1+e)/(1-e)$ for $0\le e<1$. Draw an edge $u\to v$ of weight $w$ for the bound $y(v)-y(u)\le w$ in these units. Each observed step has forward weight $R$ and reverse weight $-1$. Add a zero weight edge backwards between adjacent ordered vertices.
+
+A cycle with $f$ forward and $q$ reverse step edges requires $fR\ge q$. Every cycle has $f>0$ because all other edges strictly decrease the reading. The largest $q/f$ over simple cycles suffices. At this value all cycles have nonnegative weight, so shortest distances from a new vertex with zero weight edges to all readings satisfy every bound. Multiplying these distances by $2/(1+R)$ realizes the least $e=(R-1)/(R+1)$. This test permits ties and uses only order and shared readings. A physical detector still needs an independently specified calibration.
+
 ## 09.06 Replaying the score table
 
 The [historical account](../05_EXPERIMENTS/GWOSC_LIGO/README.md#provenance) reports unsuccessful scans of raw frequencies, detector-frame features, modified ratios and a common exponent. The [surviving V10 table](../05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/mers_v10_population_alpha_sweep_raw.csv) allows a narrower independent check (`D0-NOGO-LIGO-DISCOVERY-001`).

@@ -515,15 +515,15 @@ The negative root of `p²+p−1` is `−φ`. For the reciprocal variable satisfy
 \psi=1-\varphi=\frac{1-\sqrt5}{2}.
 ```
 
-The direct and return branch weights are therefore
+The two weights are $p_+=\varphi^{-1}$ and $p_-=\varphi^{-2}$, with $p_++p_-=1$.
 
-```math
-p_+=\varphi^{-1},
-\qquad
-p_-=\varphi^{-2},
-\qquad
-p_++p_-=1.
-```
+**Can the length assumption be dropped?** Name the more likely outcome A. With $x=\Pr(A)$, the signed sums of the two masses form $G_x=\mathbb Z+\mathbb Zx$. If repeated trials have the same independent split, the two names AA, AB generate $xG_x$. [Book 06 §06.6.A](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) proves that $xG_x=G_x$ selects $p$. The requirement is exact reuse of both integer comparisons. A common rational span would miss a lost factor of two.
+
+- At $x=2-\sqrt2$, $x^2=4x-2$ gives $xG_x\subsetneq G_x$. The constant term of every element of $xG_x$ is even. The old total 1 cannot be recovered.
+- At $x=1/\sqrt2$, $2x^2=1$ gives $G_x\subsetneq xG_x$. The new mass $1/2$ has no integer representation in $G_x$. Even so the forward error can tend to zero. Write $(1-\sqrt2)^n=A_n+B_n\sqrt2$. Then $A_n$ is odd and $x^2-[(1-A_n)/2-B_nx]=(1-\sqrt2)^n/2$.
+- Dropping the choice of the larger branch admits $x=\sqrt2-1$, since $x^2=1-2x$ and $1=x(2+x)$.
+
+The number of available generators matters. For $r+r^3=1$ in $(0,1)$ the larger share $r$ preserves $\mathbb Z+\mathbb Zr+\mathbb Zr^2$ because $1/r=1+r^2$. The cubic has no rational root. For the broader problem of refining Bernoulli measures, [Akin, Dougherty, Mauldin and Yingst, Thm. 6.8](https://sites.math.unt.edu/~mauldin/papers/no142.pdf#page=47) characterize invertibility of both weights in $\mathbb Z[r]$. Here we test one branch on the original two generators.
 
 The detector asymmetry quantum is the centered half-gap
 
@@ -531,7 +531,7 @@ The detector asymmetry quantum is the centered half-gap
 \delta_0=\frac{p_+-p_-}{2}=\frac{\sqrt5-2}{2}=\frac1{2\varphi^3}.
 ```
 
-The full gap is `φ⁻³`. Keep the factor of two when using the half-gap `δ₀`. Both identities follow by substituting the exact root.
+The full gap is `φ⁻³`. Keep the factor of two when using the half-gap `δ₀`. Both identities follow by substituting the exact root. One can also test the return inside A with an actual event. Keep $x^2\in G_x$ and ask for a bounded fresh reading of conditional probability $u$ with $xu=1-x$. The first condition keeps every finite event in $G_x$ by induction. Then $1=x(1+u)$ provides the inverse. Conversely at $p$ a single fresh A works ([`finite_split_iff_golden`](../03_FORMALIZATION/D0/Phi.lean)). The cubic example above passes the event test with two fresh A's, but fails $x^2\in G_x$.
 
 ### 01.6.0 Which assumptions give superposition? [^b01-23]
 
@@ -568,7 +568,7 @@ The alternatives below change at least one rule in §01.6.
 | `p+p^α=1` for nonintegral `α` | new weighting rule beyond integer repetition |
 | `p+q=1` with independent `q` | return weight supplied separately |
 
-These alternatives are excluded within the stipulated grammar. A physical use must explain why that grammar applies.
+These alternatives are excluded within the stipulated grammar. A physical use must explain why that grammar applies. All these tests compare labels at a fixed resolution. Even for $p$, signed sums include $p(1-p)=2p-1$, smaller than either original mass. Nonnegative copies alone cannot make it.
 
 ### 01.6.1a Routes to `\varphi` and their shared premises [^b01-27]
 
@@ -1661,7 +1661,7 @@ Under exchange, `(1/2+s,1/2−s)` goes to the pair with `−s`. Independently, `
 
 ### Degree-2 from the detection act (the type-theoretic 2nd channel) [^b01-35]
 
-The quadratic recursion $C(x)=x^2-x-1$ at the head of this section has a proposed **type-theoretic** reading (`D0-DETECTION-QUADRATIC-001`, `PROOF-TARGET`): membership and value are the two named comparison kinds. Lean verifies the algebra $p+p^2=1$, the reduction $p^3=2p-1$, and the cardinality of the explicitly declared inductive type `{membership, value}`. It does **not** prove that these constructors exhaust every admissible comparison kind. The 2026-07-29 stress test `D0.Tower.NoExtensionBoundary` also kills the former algebraic shortcut: because $0<p=\varphi^{-1}<1$, the power ladder $n\mapsto p^n$ is strictly decreasing and injective, so $1,p,p^2,p^3$ are four distinct values even though $p^3\in\mathrm{span}\{1,p\}$. Linear dependence is not repetition.
+[The Lean theorem](../03_FORMALIZATION/D0/Tower/DetectionQuadratic.lean) `D0-DETECTION-QUADRATIC-001` is `CORE-FORMALIZED` for the **declared** type. Its constructors are membership and value. It counts them and uses $p+p^2=1$ and $p^3=2p-1$. The original comments call this forcing. The open step is to show that every physically admissible comparison has such a representation. In particular $0<p=\varphi^{-1}<1$ makes $n\mapsto p^n$ strictly decreasing (`D0.Tower.NoExtensionBoundary`). The two linear generators $1,p$ therefore accommodate infinitely many distinct readings.
 
 `D0-ADMISSIBLE-COMPARISON-GRAMMAR-BOUNDARY-001` treats membership and value as two capabilities. The nonempty subsets are the two singletons and their union. Only the singletons are indecomposable under union. Extending this conclusion to every physical comparison still requires a representation (`D0-TOWER-STOP-NOEXT-001`, `D0-P-DEGREE2-EXHAUSTION-001`).
 
@@ -2048,7 +2048,7 @@ The quantities `L₅`, `round(φ⁵)`, `|Tr(T⁵)|` and `|det(T⁵−I)|` all gi
 
 **With an interval.** Suppose the centre of a step-two triple is a Lucas number in `[9,13]`. With `L₀=2` and `L₁=1`, the values `L₄=7`, `L₅=11` and `L₆=18` fix the centre. Later terms increase. The triple is `(9,11,13)` (`D0-SCENE-TRIPLE-UNIQUE-001`, [check](../04_CERTIFICATES/vp_scene_triple_unique.py)). From 9, a positive step preserving parity and never skipping 11 must be 2. A step of 4 preserves parity too (`D0-SCENE-STEP-PARITY-001`).
 
-**From a record.** [`scene_triple_from_record`](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) needs no interval or Lucas condition. The invariant address test below gives a base of nine. Take two full binary alphabets over that same base with distinct positive ranks `r<s` bounded by the number of primitive detector profiles. In the two-sided model below that number is two. Thus `r=1` and `s=2`, giving `(9,9+2,9+4)`. [The replay](../04_CERTIFICATES/window_forcing_check.py) checks these assumptions separately (`D0-WINDOW-9-13-DISSOLVE-001`).
+**From the order of operations.** For the same two-bit observation, [question timing](#how-many-messages-must-arrive-before-the-question) gives two exact minima. A known question needs only its answer. A later choice of either coordinate requires the pair. These minima give the sizes of the two extensions when each uses exactly the messages its task needs. [`scene_triple_from_record`](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) instead takes two full binary alphabets over the marked base of nine with distinct positive ranks `r<s` bounded by the number of primitive detector profiles. In the two-sided model below that number is two. Thus `r=1` and `s=2`, giving `(9,9+2,9+4)`. [The replay](../04_CERTIFICATES/window_forcing_check.py) checks these assumptions separately (`D0-WINDOW-9-13-DISSOLVE-001`).
 
 ### 01.19a.3 Declared gap
 
@@ -2112,7 +2112,7 @@ The centre of `Q₈` and its quotient by the centre have sizes 2 and 4. Identify
 
 **Which address survives?** Start with a rotating octet and `m` extra marks. Averaging a point marker over the octet gives the same matrix at every starting phase. Suppose [reading this average](../03_FORMALIZATION/D0/Core/WRecArchitecture.lean) selects one address (`ASSUMP-CLASS-RECORD-IS-ADDRESSABLE`), rotates with the phase and treats the marks as interchangeable. No octet address survives rotation. Selection therefore needs a mark. With two or more, exchanging the chosen mark with another contradicts uniqueness. One suffices (`D0-GAP-W-WITNESS-PLUS-ONE-001`). An invariant matrix can exist without selecting an address.
 
-**Which tests count?** In the [two-sided detector](../03_FORMALIZATION/D0/Synthesis/ConcretePhysicalDetectorRepresentation.lean) a comparison survives independent changes of the two histories. The only primitive profiles are membership and value (`D0-CONCRETE-PHYSICAL-DETECTOR-REPRESENTATION-001`). [If history counts](../04_CERTIFICATES/close_gap_e_dimensional_check.py), the third rank adds eight positions and admits size 17. Justify both the allowed tests and the full binary alphabet rule for a physical application (`D0-GAP-E-PORT-EXHAUSTION-001`). The algebra in `D0-DETECTION-QUADRATIC-001` alone supplies neither.
+**Which tests count?** In the [two-sided detector](../03_FORMALIZATION/D0/Synthesis/ConcretePhysicalDetectorRepresentation.lean) a comparison survives independent changes of the two histories. The only primitive profiles are membership and value (`D0-CONCRETE-PHYSICAL-DETECTOR-REPRESENTATION-001`). [If history counts](../04_CERTIFICATES/close_gap_e_dimensional_check.py), the third rank adds eight positions and admits size 17. The [test with a later question](#how-many-messages-must-arrive-before-the-question) replaces the full binary alphabet assumption for these two tasks. Identifying them with all physical extensions remains open (`D0-GAP-E-PORT-EXHAUSTION-001`). The algebra in `D0-DETECTION-QUADRATIC-001` alone supplies no such identification.
 
 ### Orbital rigidity for a fixed partition
 
@@ -2670,13 +2670,172 @@ $$
  \min_D\max_h \tfrac12\sum_o|C(o\mid h)-(QD)(o\mid h)|.
 $$
 
-For the [two reference assignments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#3-что-теряется-при-подсчёте) both answers to the aggregate threshold are one. A named contact answers zero and one. Any processor of the constant output gives a common success probability $q$. The minimum of $\max(q,1-q)$ is $1/2$. Any extra preparation whose law is the same in both cases leaves the bound intact if its joint law with the available signal is also the same.
+For the [two reference assignments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#3-что-теряется-при-подсчёте) both answers to the aggregate threshold are one. A named contact answers zero and one. Any processor of the constant output gives a common success probability $q$. The minimum of $\max(q,1-q)$ is $1/2$. The [paid comparison](#when-can-the-same-processor-meet-a-deadline) below gives the exact loss for each deadline and a criterion for general finite channels. Any extra preparation whose law is the same in both cases leaves the bound intact if its joint law with the available signal is also the same.
 
 There is a simple test even when the processor may drop outcomes. Suppose the two columns of a response table correspond to two prior histories. All entries are positive. Divide each first-column entry by its second-column entry. Applying any common nonnegative matrix to the rows gives weighted averages of the old ratios on each nonzero output row. Thus the largest ratio divided by the smallest cannot increase. Changing the units of either column or either row cancels from this quotient. If a purported continuation strictly reduces it, no common processing can reproduce the old table up to these unit changes. Conditioning the processing on the hidden history changes the experiment.
 
 For a [staged protocol](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#4-как-проверять-протокол-по-стадиям), marginalize all future outputs before checking a prefix. Later choices cannot change the law already received. In addition, the local action must be a function of the actual predecessors available to its holder. A perfectly reversible global permutation may fail this second test. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) applies the distinction to causal order.
 
 The input distribution matters even for a deterministic clock. In the [four-position calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py), two permutations $P,R$ of 65,536 words disagree on 65,280 successors. The answers $[y=Px]$ and $[y=Rx]$ differ on two values of $y$ for each such $x$. The fraction is $255/8388608$ on independent uniform pairs but $255/256$ on uniform pairs $(x,Px)$. A small error measured on independent inputs may thus miss most errors on actual continuations. See the [order of events in the same two routes](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points).
+
+### What can fresh letters reconstruct?
+
+Keep just the fact that two independent letters were different. The lost names AB and BA have equal mass $p^3$. There are two questions one can put to this holder.
+
+* **Which order occurred?** The signal is constant across the two histories. Even unlimited independent randomness leaves average error $1/2$ for equal priors. With at most $N\ge1$ fresh letters the best worst-case error is $1/2+p^{3N}/2$, by [Book 00 §00.3b](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003b-symmetrizing-the-golden-source-exact-price-and-parity-uniqueness). The two conditional errors are $q$ and $1-q$.
+* **Draw another name with the right frequencies.** A fair coin would suffice. A deterministic choice from those $N$ letters misses the conditional law in total variation by at least $p^{3N}/2$, attained by [parity](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) (`GoldenAddress.parity_optimum`). Multiplied by the probability $2p^3$ of this label the contribution is $p^{3N+3}$. An exact fresh choice with finite mean work is possible if we remove the deadline.
+
+Here and below a new trial uses independent A, B of probabilities $p,p^2$. A refusal counts as an outcome. A rule based on fresh letters and a supplied label can be tested by repeating the preparation without any access to the lost word.
+
+**Least mean work for a fresh fair choice.** Read B as one order and AA as the other. After AB start again. Both decisive words cost 2 and have mass $p^2$. A repeat costs 3 and has mass $p^3$. Each order has probability $p^2/(1-p^3)=1/2$. The mean work is
+
+$$
+ C=2+\frac{3p^3}{1-p^3}=2+\tfrac32 p .
+$$
+
+This is half the work of reading pairs until they differ. That rule spends $2(p+2p^2)$ per attempt and succeeds with probability $2p^3$. It also works at unknown nondegenerate weights. The shorter rule uses $p^2=1-p$.
+
+**Why no stopping rule costs less.** For each answer separately, cap the bill at $3n$ and count even the paths still waiting. No word of cost 0 or 1 fits in mass $1/2$. If there is no word of cost 2 for this answer, it contributes at least $3/2$ for $n\ge1$, more than $C/2$. Otherwise there is just one. Its remaining mass is $1/2-p^2=p^3/2$. Subtract 3 from all remaining costs and divide masses by $p^3$. This gives the same single-answer problem at cap $3(n-1)$, even if the shifted words need not form a tree. Starting at cap zero gives
+
+$$
+ \mathbb E\min(W,3n)\ \ge\ C(1-p^{3n}) .
+$$
+
+The proposed rule attains equality at every such cap. Let $n$ grow. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) checks the finite bound for any sequence of still undelivered masses and the exact geometric sum (`GoldenAddress.fair_work_minimum` and `trialBill_eq`). This part of `D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001` concerns one independent fresh choice without an auxiliary signal. The worst-case time is unbounded.
+
+**A binary answer.** The exact probabilities of bounded deterministic tests are the elements of $G=\mathbb Z+\mathbb Zp$ between zero and one. Each branch preserves $G$ because $p^2=1-p$. For the converse ask for the less likely answer, of probability $z=a+bp\le1/2$. If $|b|\le1$ only $0$ and $p^2$ are possible. Otherwise put the entire answer inside A. Its new conditional probability is
+
+$$
+ z/p=(a+b)+ap,\qquad |a|\le1/2+p|b|<|b|.
+$$
+
+Repeat with the new less likely answer and take complements as needed. Only one branch ever needs another letter. This is the construction in [`finite_event_iff`](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean).
+
+**A list of answers by a given deadline.** Charge 1 for A and 2 for B, with the full charge due before each letter is available. Only completed letters may be used. Fix $D=n+1\ge2$. For each requested mass $z_i=a_i+b_i p$ compute
+
+$$
+ (u_i,v_i)=T^n(a_i,b_i),\qquad T(a,b)=(a+b,a).
+$$
+
+A finite probability list is attainable by $D$ exactly when it has such integer representations and all resulting counts are nonnegative. Stop each word on first reaching cost $n$. There are $F_{n+1}$ words of cost $n$ and $F_n$ of cost $n+1$, where $F_0=0,F_1=1$. An earlier decision can be extended to this cut. Splitting a word of cost $n$ would let a B child miss the deadline. The identity $z_i=u_i p^n+v_i p^{n+1}$ follows by repeated division by $p$. Irrationality makes the counts unique. They add to the available counts since $\sum_i z_i=1$, so disjoint allocations always work.
+
+The first successful $D$ is the least deadline. [Book 03 §03.28](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#earliest-finish-and-least-mean-work) shows that a larger deadline can lower the mean work and that $2D-2$ always suffices for the minimum. Its [exchange rule](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#a-direct-rule-for-any-number-of-answers) uses the same two counts to resolve competing requests for one word. A constant answer takes zero work. For every positive mass in $G$ both counts eventually become positive since $u_i/F_{n+1}=a_i+b_i F_n/F_{n+1}\to z_i$ and $v_i$ is the previous first count. A zero mass uses no words.
+
+**Can a holder sample the addresses inside a label?** Consider a positive label of mass $x$ from such a cut. To give a particular old word of cost $m$ its correct share a fresh test must have probability $p^m/x$. This is possible precisely when $x=p^j$ for an integer $0\le j\le m$. Thus one requested word already tests the label. When the test succeeds the entire conditional list lies in $G$, and the preceding allocation realizes it at a finite new deadline.
+
+Here is why. Both $p$ and $1/p=1+p$ belong to $G$. Existence of that test puts $x$ and $1/x$ in $G$. Every $y=c+dp$ satisfies $y^2=d^2+cd-c^2+(2c-d)y$. Applying this to $x$ and its inverse gives the two equations in [Book 06 §06.6.A](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split). Consequently no such $x$ is strictly between $p$ and 1. Divide by $p$ repeatedly, keeping both elements in $G$. The bound $x\ge p^m$ ensures that one reaches 1 within $m$ divisions. Conversely $p^{m-j}$ is the mass of $m-j$ successive A's. See [`exact_address_iff`](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean).
+
+The mixed label $2p^3$ fails this test. Its inverse is $(3+2p)/2$, outside $G$. The price of producing a new label, including the extra work forced by a shortage of whole words, is computed in [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#minimum-work-with-several-words-per-answer).
+
+### When can the same processor meet a deadline?
+
+Now apply the [comparison of experiments](#the-cost-of-replacing-an-experiment) with the independent letters of this section. The holder receives only the output of $Q$, then uses fresh letters. Charge the **extra** work of processing. Let $R$ be the common stochastic processor, $\delta$ the least worst-row total variation error between $C$ and $QR$, and $\delta_D$ the least error if every run must finish by cost $D$. Write $G=\mathbb Z[p]$ and $K=\mathbb Q(p)$ with $p=1/\varphi$.
+
+**A sharp error for a lost bit.** For the two reference assignments the statistical optimum uses probability $1/2$. At a paid deadline $D=n+1\ge2$ put
+
+$$
+ E_D=3\max(1,\lfloor 2n/3\rfloor),\qquad
+ \delta_D=\tfrac12(1+p^{E_D}).
+$$
+
+Thus $E_D$ starts $3,3,6,6,9,12$. Paying for another unit of work need not improve the best error.
+
+To prove this, minimize $z=|2q-1|$ over the attainable probabilities. The case $D=2$ follows from $0,p^2,p,1$. For $n\ge2$, compare the event and its complement by the [gap proof in Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-precisely-must-the-two-probabilities-be-known). It writes $z=p^{2n}|M-pL|$ with $|MF_n+LF_{n+1}|\le F_n$. When $L=0$ the factor is 1. Otherwise the integers have opposite signs. A factor below $\varphi^2=2+p$ needs $|M|=1$, then the bound forces $|L|=1$. Such a factor is $\varphi$.
+
+Also $z\equiv1\bmod 2G$. The powers of $p$ modulo $2G$ repeat $1,p,1+p$ with period three. Among exponents $2n,2n-1,2n-2$ only $E_D$ is possible. It is attainable. Write $p^{E_D-n}=u+vp$ by the Fibonacci recurrence. Since $1\le E_D-n\le n$, $|u|\le F_{n+1}$ and $|v|\le F_n$. Its coefficients have the parities of $p^{-n}=F_{n+1}+F_np$. So $(F_{n+1}+u)/2,(F_n+v)/2$ are valid counts for one event. The [check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) compares all attainable probabilities up to $D=12$.
+
+An independent [Lean proof](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) (`GoldenAddress.paid_bias_minimum`) gives the least absolute imbalance over both signed count columns with their bounds and parities. It shifts the counts $n$ times, then bounds the value at the other root $-\varphi$. For $n\ge2$ any value below $\varphi^2$ in the scaled comparison has second coefficient $0,1$ or $-1$. The parities again determine the minimum, and reversing the shift constructs a witness.
+
+**Two short experiments that need a long conversion.** Let the available signal and the required success probabilities be
+
+$$
+ Q=\begin{pmatrix}p&p^2&0\\p^3&0&2p^2\end{pmatrix},
+ \qquad C_{\rm yes}=\binom{0}{p^2}.
+$$
+
+Both can be generated by cost 3. In the second row of $Q$ use AB for the first output, B and AA for the last. A processor with success column $r$ needs $Qr=C_{\rm yes}$. Nonnegativity forces $r_1=r_2=0$, then $r_3=1/2$. The [fair repeat](#what-can-fresh-letters-reconstruct) realizes zero error with finite memory. No fixed deadline does. In fact
+
+$$
+ \delta_D=p^{E_D+2}\qquad(D\ge2).
+$$
+
+Any positive $r_1$ costs at least $p^{D+1}$ in first-row error, strictly more than this bound. With $r_1=0$ set $r_2=0$ and minimize $p^2|2r_3-1|$ by the preceding result. The signed solution $(\varphi,-\varphi^2,0)$ illustrates why just solving the equations over $G$ misses the obstruction.
+
+**A test for any two finite channels over $K$.** A finite machine always attains the statistical minimum if no deadline is set. A bounded deadline attains it exactly under the following arithmetic test.
+
+1. Find $\delta$ by linear programming. For every history and subset of output labels bound the target subset probability minus the processed one by the same error. These inequalities give total variation. Include row sums and nonnegativity. A minimizing vertex has entries in $K$ by linear elimination. Thus $\delta\in K$ and the [finite machine of Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#optimal-choices-with-finite-memory) can implement each row of this processor.
+2. Fix the optimal value. Keep the equations and all inequalities that are equalities **throughout** the optimal face. Check whether these equalities admit a signed solution over $G$. Substitute $a+bp$ for each entry, clear rational denominators and equate the coefficients of $1,p$. This is an integer linear system.
+3. Necessity follows from the finite cut. For sufficiency, average optimal points exhibiting strict slack in each remaining inequality. Around the average, a relative neighbourhood in the retained affine space is feasible. Its directions have a basis over $K$, which can be scaled to vectors over $G$. Starting at the signed solution, approximate the average with integer multiples of these vectors times $p^k$ for sufficiently large $k$. This gives a stochastic optimum over $G$, hence a common finite deadline.
+
+**If the test fails**, the gap $\delta_D-\delta$ is bounded above and below by positive constant multiples of $p^{2D}$ for all sufficiently large $D$. The constants may depend on both channels. In fact $(\delta_D-\delta)/p^{2D}$ takes only finitely many values.
+
+For the upper bound approximate each optimal row on its positive entries. The two counts for probability $z$ would ideally be $z F_{n+1},z F_n$. Reserve one positive entry for the remainders. For the others, choose the second count $v$ among $q=F_{n-c}$ consecutive integers starting at $\lfloor zF_n\rfloor$, with $c$ a sufficiently large fixed integer. Modulo one the values $vp$ come within $2/q$ of every point. Indeed the corresponding consecutive multiples of $F_{n-c-1}/q$ give an exact grid, and, after a common translation, each point moves by at most $p^{n-c}<1/q$. Choose $v$ and the integer $u$ so that $|u+vp-z/p^n|\le2/q$. Both count errors are $O(q)$. Since $q/F_n$ can be made as small as needed, the counts and the reserved remainders are nonnegative. Each error in probability is $O(p^n/q)=O(p^{2D})$. A stochastic input mixture preserves this order.
+
+For the lower bound, the finite minimum is attained and one subset comparison gives its value. Clear a common denominator $m$ for all channel entries and $\delta$. Then $b=m(\delta_D-\delta)p^{-2D}$ lies in $G$. It is bounded by the upper estimate. Its conjugate is bounded too. Each finite processor entry $p^n(u+pv)$ has conjugate of size $O(\varphi^{2n})$ by the two count bounds, cancelled by the conjugate of $p^{-2D}$. Thus both integer coefficients of $b$ stay bounded. This proves finiteness and, when zero is absent, the positive lower estimate.
+
+### How many messages must arrive before the question?
+
+Apply the order of operations in [§2 of the first study](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#2-что-обязан-знать-держатель) to the scene count. Use the same preparation and questions at two cuts. The writer sees an observation and sends the holder one message. The holder must answer the chosen question, which includes its reference. The writer learns the question before sending in the first experiment and has no access to it when sending in the second. The length, time, silence or refusal of the message counts if visible. In this comparison the holder has no other signal about the observation. Free recomputation of a known table is allowed. Count the least number of messages. This says nothing about their physical work yet.
+
+**Exact answers.** For a finite table $f(x,q)$ of Boolean answers, suppose some question takes both values. If the writer knows the question before writing, the minimum is two. Send the answer. If the question can be chosen **after** writing, the minimum is the number of distinct rows $f(x,\cdot)$. One message cannot serve two rows that disagree on a later question. The row number suffices. The lower bound survives private randomness at zero error since different rows then need disjoint message supports. With common randomness, fix a common draw on which all finitely many answers are correct.
+
+In the [detector of §01.20](#0120-capacity-closure-of-four-terminal-roles-abcd-ω8-and-v9), prepare all four pairs of current bits. Any allowed comparison ignores the two histories by the [catalogue test](../03_FORMALIZATION/D0/Synthesis/ConcretePhysicalDetectorRepresentation.lean). Equality of membership against a fixed reference and equality of value against the same reference separate the four pairs. Any further question of current data leaves this count unchanged. This gives
+
+$$
+ \text{question first}\ \longrightarrow 2,\qquad
+ \text{message first}\ \longrightarrow 4,\qquad
+ (9,9+2,9+4)=(9,11,13).
+$$
+
+[Lean](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) proves the two minima, the row equivalence and the resulting triple (`question_minima`, `answer_eq_iff`, `scene_triple_from_questions`). This removes the two ranks, their cap and the full binary alphabet premise of the [earlier calculation](../03_FORMALIZATION/D0/Tower/PortPowerExhaustion.lean). The physical application still needs the marked base, the two timings, actual access and the identification of each extension with **minimal** message capacity. A redundant fifth name changes no comparison.
+
+One can use fewer questions than the full detector. Separation of the four pairs is necessary and sufficient within this model. Asking for membership and, separately, whether both bits are set gives three rows. Both questions depend only on current data. If histories can also be queried independently the eight rows of three bits need eight messages. Merely observing two primitive profiles does not settle the timing or the availability of a question.
+
+**With errors, the menu matters.** Require success strictly above $1/2$ on *each* input and question. Use private randomness only. For $n\ge2$ prepared states, $n$ messages are necessary exactly when every nonconstant Boolean question is available up to negation.
+
+* Suppose fewer than $n$ messages suffice. Their conditional probability rows $P_x$ are linearly dependent. Choose nonzero coefficients $a_x$ with $\sum_x a_xP_x=0$. They sum to zero. Ask whether $a_x>0$, inverting the reply if necessary. Write $d_m$ for twice the probability of yes on message $m$ minus one. Each nonzero $a_x$ has $a_x(P_xd)>0$, contradicting the dependence. The question is fixed from the protocol before any run. [Lean](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean) proves the rank implication and applies it to the concrete detector. Every Boolean function of the current pair passes the catalogue test by ignoring the history and the reference.
+* Let a cut $A\mid B$ and its complement be missing. Join the states by a tree with edges only across that cut. Send a uniformly chosen incident edge, one of $n-1$ messages. For any allowed question give state $x$ the desired sign $b_x\in\{1,-1\}$. Put $c_x=b_x$ on $A$ and $c_x=-b_x$ on $B$. Both signs occur in $c$. Prescribe the sum of incident edge scores at $x$ to be $t_x=b_x\#\{y:c_y\ne c_x\}$. The two sides have equal sums of $t_x$, each difference cancelling by pairs. Assign the required score at a leaf to its edge, subtract it from the neighbour and remove the leaf. Equality of the two sums persists, so the last equation holds. Divide all scores by their largest absolute value. Answer yes with probability $(1+d_m)/2$ for the resulting edge score $d_m$. The expected sign is correct with a strict margin at every state. All these choices are rational. By [§03.28](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#optimal-choices-with-finite-memory) finite machines implement them, and sufficiently late truncation preserves the strict advantage for finitely many questions.
+
+For four states there are seven nonconstant cuts up to negation. The [checker](../04_CERTIFICATES/vp_scene_triple_unique.py) tries all 128 menus and constructs the edge probabilities whenever a cut is absent. Run it with `--questions 3 5` to ask just the two coordinate questions, or `--questions 1 2 3 4 5 6 7` to retain all cuts. Bit $x$ of a mask is the answer on state $x$, numbered from zero.
+
+**How well can we read just two coordinates?** With no common randomness and exactly these two queries, three messages can guarantee probabilities $u,v\in[1/2,1]$ of correct answers on every input exactly when $uv\le1/2$. The three decoder points are the probabilities of answering one on each query. The four encoded rows lie in their convex hull. This hull must contain $[1-u,u]\times[1-v,v]$. Indeed in each linear direction the row for its pair of signs reaches at least the maximum of that functional on the rectangle. Conversely one can encode its corners. The [nested rectangles theorem of Fawzi and Parrilo, Proposition 4](https://arxiv.org/pdf/1404.3240#page=22) gives the condition after substituting $2u-1,2v-1$.
+
+An explicit decoder uses $(0,v),(1,v),(1/2,0)$. On second bit one send the corresponding first or second message. On second bit zero do so with probability $2u-1$, otherwise send the third. The second bit is correct then with probability $1-(2u-1)v\ge v$. Thus for equal accuracy the optimum is $1/\sqrt2$. Fixed finite machines driven by the golden letters can approach this value but cannot attain it. Their worst probability belongs to $\mathbb Q(\sqrt5)$, which excludes $1/\sqrt2$ by squaring the two rational coefficients. Requiring **all** cuts instead rules out even the slightest uniform advantage with three messages.
+
+### What does a shared preparation change?
+
+Let both parties see the same random seed before the message. Its $s$ values have fixed positive probabilities $\pi_j$ independent of the prepared state and question. Conditional on this seed the parties have only private randomness. Count only the $k$ possible messages sent *after* this preparation. The full list of Boolean questions on $n$ states can be answered strictly better than chance if and only if
+
+$$
+ n\le 1+s(k-1).
+$$
+
+For each seed discard one message coordinate. Use the row sum to recover this coordinate as one minus the others. Every expected signed answer is a linear functional of the remaining $s(k-1)$ entries and one common constant. The preceding rank proof applies to these vectors.
+
+For attainment assign states distinct names from a default and the pairs $(j,i)$ of a seed and a nondefault message. A pair sends $i$ at seed $j$ and the default message otherwise. For a question assign the desired signs $g_0,g_{ji}$ to the names, arbitrarily on unused ones. Put $t=\min_j\pi_j$ and $r=t/(2-t)$. Decode the default with score $rg_0$ and the other messages with
+
+$$
+ d_{ji}=rg_0+\frac r{\pi_j}(g_{ji}-g_0).
+$$
+
+Their magnitudes are bounded by $2r/\pi_j-r\le1$ and each state has its own expected sign times $r$. See [`shared_question_bound` and `shared_question_attainment`](../03_FORMALIZATION/D0/VNext2/SceneTripleUnique.lean). The optimal margin can be larger.
+
+**Sharp rates for the four current pairs.** When deleting any one seed makes the dimension too small, the worst signed margin is at most $t$. Otherwise even deleting a seed of mass $t$ preserves all strict signs since its contribution has magnitude at most $t$. For four states both rows below attain this bound. The probabilities in the last column use equally likely seeds.
+
+| Messages | Least seeds | What to transmit | Best worst success |
+|---:|---:|---|---:|
+| 3 | 2 | Use the seed to select one of two disjoint pairs. Name the state in that pair or send the third message. | $3/4$ |
+| 2 | 3 | Use the seed to choose membership, value or parity. Send that bit. | $2/3$ |
+
+For the first row answer exactly on the named pair. Otherwise guess fairly. For the second, a balanced cut gets an exact answer on its own seed and a fair guess on the other two. For a singleton answer yes if the transmitted bit matches the singleton's bit. Every other state differs on two of the three seeds. Negate for complements and answer constants directly. For unequal weights multiply each seed's scores by $t/\pi_j$. This gives worst success $(1+t)/2$ and proves optimality. The [check](../04_CERTIFICATES/vp_scene_triple_unique.py) uses every question at both equal and unequal weights.
+
+Finally give only the **preparation of the common seed** a deadline $D\ge2$ in golden work. Allow independent finite machines without a deadline for the replies. For three messages and two seeds the [attained imbalance](#when-can-the-same-processor-meet-a-deadline) gives $t_{\max}=(1-p^{E_D})/2$. The best worst-case success is therefore
+
+$$
+ \frac34-\frac{p^{E_D}}4.
+$$
+
+The private decoder probabilities lie in $\mathbb Q(p)$ and are realizable. A fresh independent draw unknown to the writer would leave the original private bound intact. The shared preparation helps because the writer can use it **before** issuing the message. It cannot restore a name lost before both parties saw it.
 
 ## Apparatus — sources & open obligations
 

@@ -526,7 +526,7 @@ $$
 =\frac{N_e}{N_o}\frac{\bar W_o}{\bar W_e}\varphi^{o-e}.
 $$
 
-Thus any positive ratio is possible without the calibration constraints (`D0-RAW-DOUBLE-DETECTION-REDSHIFT-NOGO-001`, `D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001`). The telescope must independently realize the proposed gate and count protocol.
+Thus any positive ratio is possible without the calibration constraints (`D0-RAW-DOUBLE-DETECTION-REDSHIFT-NOGO-001`, `D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001`). The telescope must independently realize the proposed gate and count protocol. When several records must use one monotone calibration, [Book 09 §09.05](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0905-which-quantity-would-be-tested) gives the least relative error compatible with their order.
 
 ### 08.51.1 Two tests of the redshift proposal
 

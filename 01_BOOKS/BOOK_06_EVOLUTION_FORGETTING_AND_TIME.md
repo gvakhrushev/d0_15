@@ -290,23 +290,23 @@ for every $k$ in the intended sequence.
 
 ### 06.6.A Step weights and the golden split
 
-**The two weights [^b06-10].** Suppose a step allocates nonnegative shares $W_{\rm ext}$ to transport and $W_{\rm int}$ to memory. Assume
+**Two ways to specify the split [^b06-10].** Take $W_{\rm ext}=x$, $W_{\rm int}=1-x$, $1/2\le x<1$. If a write costs two repetitions of the same weight, $1-x=x^2$ and the [unique positive root](../03_FORMALIZATION/D0/Phi.lean#L7-L18) is $p=\varphi^{-1}$. Below we leave the return length free.
+
+**What must survive a prefix?** Keep signed differences between finite sums of the two masses. They form $G_x=\mathbb Zx+\mathbb Z(1-x)=\mathbb Z+\mathbb Zx$. Repeat the split independently after the larger outcome. The two new masses $x^2,x(1-x)$ generate $xG_x$. Allow the same comparisons in both directions, with the original unit. This means $xG_x=G_x$. Comparing masses by subtraction does not create a negative probability.
+
+**Two finite checks.** Both groups contain $x$. To translate the other generator each way, exhibit four integers satisfying
 
 $$
-W_{\rm ext}+W_{\rm int}=1,\qquad W_{\rm int}=W_{\rm ext}^2.
+x^2=a+bx,\qquad 1=x(c+dx).
 $$
 
-Then the unique pair is
+Given those counts, another observer can check the two equalities and translate every signed sum. For example, $m+nx$ goes to $na+(m+nb)x$ on multiplication by $x$. A real rescaling or a rational change of unit would change the test.
 
-$$
-W_{\rm ext}=\varphi^{-1},\qquad W_{\rm int}=\varphi^{-2}.
-$$
+**Why it works.** The first equality makes $x$ irrational. Otherwise choose the least positive integer $k$ with $kx=m$ integral. Then $0<m<k$ and $mx=ka+bm$ is integral. Substitution into the second equality now gives $ad=1$ and $c+bd=0$. If $a=-1$ then $2<b=x+1/x\le5/2$, impossible. Thus $a=1$ and $-3/2\le b=x-1/x<0$, so $b=-1$. Conversely $p$ works with $(a,b,c,d)=(1,-1,1,1)$. Even the other branch preserves the group since $p^2G_p=pG_p=G_p$. The ordered pair is $(p,p^2)$ and the first share gives $Q_N$ above.
 
-Since $x+x^2$ increases strictly for $x\ge0$, the [only solution](../03_FORMALIZATION/D0/Phi.lean#L7-L18) uses $W_{\rm ext}=p$. Dividing $\varphi^2=\varphi+1$ by $\varphi^2$ gives the same identity. Iterating the first share gives $Q_N$ above (`D0-PORT-GOLDEN-SPLIT-BRIDGE-001`).
+**Error tolerance.** If the integer map with columns $(0,1),(a,b)$ has an integer inverse, then $|a|=1$. Put $e=|x^2-a-bx|$. For $e<(1-x)^2$ only $(1,-1)$ is possible, with $|x-p|=e/(1+x+p)$. Indeed, for $a=1$ exclude $b\le-2$ and $b\ge0$ directly. For $a=-1$ exclude $b\le2$ and $b\ge3$. The pair $(-1,2)$ attains the threshold. An approximate fit alone cannot certify the integer inverse.
 
-The interpretation of a memory write as two successive uses of the transport weight is an input. Equal shares are also internally describable and normalized. Ruling them out
-requires the square relation or an equivalent operational condition. An argument based on
-the absence of an external catalogue must explain why the task imposes that condition.
+[Lean proofs](../03_FORMALIZATION/D0/Phi.lean) cover the generator test, equivalence, error and products. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21) tests each hypothesis. An equal split remains internally describable. M1 alone leaves open whether the device requires exact translation of these signed sums, which share represents transport and how many physical ports exist (`D0-PORT-GOLDEN-SPLIT-BRIDGE-001`).
 
 ### 06.6.B Finite depth and the observer's stopping rule
 

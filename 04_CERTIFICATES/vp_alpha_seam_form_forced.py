@@ -1,56 +1,27 @@
 #!/usr/bin/env python3
-"""vp_alpha_seam_form_forced.py — compute layer for D0-ALPHA-SEAM-FORM-FORCED-001 (candidate).
+"""D0-ALPHA-SEAM-FORM-FORCED-001. Check the candidate in Book 02 §02.13.h.
 
-SCOPE (object B ONLY — the dressing/holonomy form; see ALPHA_SEAM_NOGO_V2.md): this cert NEVER
-touches the moment-realization front (object A: (mu1,mu2,mu3), alg record, /D_Sigma, rho-family,
-zones 11/13, zeta/Dixmier) — that front is CLOSED by D0-ALPHA-SEAM-REALIZATION-NOGO-001 and its
-external owner ASSUMP-DIXMIER-TRACE is untouched here.
+S1 compares the exact coefficients of 1 and phi and checks the decimal
+formula. S2 distinguishes seven specified changes from that rounded value.
+S3 tests whether the product alone forces equal weights. S4 keeps the
+separate moment problem D0-ALPHA-SEAM-REALIZATION-NOGO-001 out of this test.
 
-CLAIM UNDER TEST (candidate, PROOF-TARGET): the dressing tuple
-    depth = phi^-17 = xi5 * phi^-12 (SPLIT: seam factor xi5=phi^-5 THE, D0-XI5-TORUS-DEFECT-001;
-                     transport factor phi^-12 + composition = OPEN sub-leg, prose 02.13.h:87)
-    channel = sin    (off-diagonal, G^2=-I; D0-Q8-SIN-CHANNEL-001, THE)
-    angle = 12/5     (D0-PI0-DISCRETE-ANGLE-001, THE)
-    form = linear 1+h*sin (N^2=0; D0-ALPHA-HOLONOMY-LINEAR-FORM-001, THE)
-    rate h_KS = ln(phi) (identification unowned - near-parents rows 285/243; OPEN leg 5)
-is the unique D0-admissible seam dressing of alpha_top^-1 = 359 phi^-2 - phi^-5 = 726 - 364 phi.
-"Forced" = unique fixed point of owned constraints, never a fit; the 9-digit agreement is a
-CONSEQUENCE (stays CHK, D0-ALPHA-HOLONOMY-002) and the last ~1e-8 stays HYP
-(D0-ALPHA-MEASUREMENT-LIMIT-001).
+D0.Spectral.SeamRateImport proves isometry at every turn. The entropy
+interpretation of the toral rate is a separate input in Book 01 §01.21.4.
+D0.heavy_branch_product in D0.Phi gives a sufficient condition for the product
+on a specified set of crossings. Its application to physical transport
+remains open. The same applies to the orientation, detector and rate.
 
-WHAT THIS CERT CHECKS (exact/mpmath, can-fail):
-  S1. Assembly: alpha_top^-1 computed EXACTLY in Q(phi) two independent ways (359 phi^-2 - phi^-5
-      vs 726 - 364 phi), then dressed: alpha_D0^-1 = alpha_top^-1 + phi^-17*(1 + ln(phi)*sin(12/5));
-      digits printed, compared to the FROZEN book value 137.035999151 (section 02.13.h) at 9 digits.
-      This check can fail (any leg change breaks it).
-  S2. SEPARATION (the falsifier surface F1-F4, each control CAN fail the conclusion): every rival
-      tuple — F1 exp-form, F2 cos-channel, F3 wrong depth (phi^-16 and phi^-18 = the TOTAL depths
-      of the registry-named seam family phi^-4/phi^-6, vp_xi5_cross_sector.py:60-64), F4 wrong
-      rate (h=1, h=ln2, h=phi^-1) — lands >= 1e-6 away from the frozen value: the NAMED-RIVAL
-      surface is separated. If any rival landed at <= 1e-6, S2 would FAIL.
-      SCOPE (skeptic #19 R4): S2 separates against NAMED rivals only; the CONTINUUM of rates
-      (e.g. h = 12/25 lands ~2e-7 from frozen) is NOT excluded by S2 — it is excluded by
-      F5/ownership (a free real rate is tuning: "zero free real coefficients", 02.13.h:79) and
-      by the row's open exhaustion obligation. Separation != exhaustion.
-  S3. HONESTY GUARD: THREE open obligations -> default rc=2 (HONEST-OPEN, the PROOF-TARGET
-      state): (i) leg 1b - the phi^-12 transport factor + composition are unowned prose;
-      (ii) leg 5 - the cross-scope identification of the registered multiplier rate (row 285)
-      with the owned rate value (row 243) is unowned; (iii) joint exhaustion is unowned.
-      --grant-ks-rate grants leg 5 + exhaustion as hypotheses -> rc=0 (sufficiency demo: MUT-A
-      pattern — IF the open leg is owned, the tuple is unique among the named surface).
-  S4. FIREWALL GUARD (F5 redirection clause): asserts this cert makes NO realization claim —
-      the moment tuple (1/3, 12288/5, 0) is never computed FROM the dressing; a textual guard
-      verifies this file contains no /D_Sigma or rho-normalization of the dressing. If F5 ever
-      SUCCEEDS elsewhere (an owned pi0-coefficient derivation with independent content beyond
-      the assembled form — hook (iv) verbatim), that does NOT falsify form-forcing — it REOPENS
-      the realization no-go via its hook (iv).
-
-rc=2 default (honest open), rc=0 with --grant-ks-rate, rc=1 any check fails.
+Return 2 for the registered open question and 1 on a failed check.
+--grant-ks-rate runs a conditional comparison only (success returns 0).
 """
-import sys
+import argparse
 from fractions import Fraction
+from pathlib import Path
 
 from mpmath import mp, mpf, sqrt, log, sin, power
+
+from golden_arithmetic import add, mul, positive, powphi, scale
 
 mp.dps = 40
 
@@ -59,20 +30,28 @@ FROZEN_BOOK_VALUE = mpf("137.035999151")   # section 02.13.h frozen value (objec
 CODATA_2018 = mpf("137.035999084")          # printed for context only; NEVER a pass/fail input
 
 
-def q_phi_eval(a: Fraction, b: Fraction):
-    """Evaluate a + b*phi exactly-symbolically then numerically (exact Q(phi) pair)."""
-    return mpf(a.numerator) / a.denominator + (mpf(b.numerator) / b.denominator) * PHI
+def crossing_control() -> bool:
+    """Eleven equal strict contractions and a different twelfth can give the same total."""
+    w = Fraction(2, 3)
+    # p < 2/3, hence u = p (p/w)^11 lies strictly between zero and p.
+    u = scale(1 / w**11, powphi(-12))
+    return (positive(u) and positive(add(powphi(-1), scale(-1, u)))
+            and positive(add((w, 0), scale(-1, powphi(-1))))
+            and mul(powphi(-5), scale(w**11, u)) == powphi(-17))
 
 
 def main() -> int:
-    grant = "--grant-ks-rate" in sys.argv
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--grant-ks-rate", action="store_true",
+                        help="compare the fixed tuple and seven alternatives assuming the toral rate")
+    grant = parser.parse_args().grant_ks_rate
     failures = []
 
-    # S1 — assembly, two independent exact routes to alpha_top^-1.
-    #   Route 1: 359*phi^-2 - phi^-5 ; Route 2: exact Q(phi) pair (726, -364).
+    # Compare exact pairs first, then evaluate the two numerical expressions.
+    exact = add(scale(359, powphi(-2)), scale(-1, powphi(-5)))
     r1 = 359 * power(PHI, -2) - power(PHI, -5)
-    r2 = q_phi_eval(Fraction(726), Fraction(-364))
-    ok_top = abs(r1 - r2) < mpf("1e-35")
+    r2 = 726 - 364 * PHI
+    ok_top = exact == (726, -364) and abs(r1 - r2) < mpf("1e-35")
     h_ks = log(PHI)
     dressing = power(PHI, -17) * (1 + h_ks * sin(mpf(12) / 5))
     alpha_d0 = r1 + dressing
@@ -83,7 +62,7 @@ def main() -> int:
     if not (ok_top and ok_nine):
         failures.append("S1")
 
-    # S2 — separation controls (each rival CAN fail the conclusion; all must land far).
+    # Each of these seven alternative expressions must miss the rounded value.
     rivals = {
         "F1-exp-form":      r1 + power(PHI, -17) * (mp.e ** (h_ks * sin(mpf(12) / 5))),
         "F2-cos-channel":   r1 + power(PHI, -17) * (1 + h_ks * mp.cos(mpf(12) / 5)),
@@ -103,8 +82,13 @@ def main() -> int:
     if not sep_ok:
         failures.append("S2")
 
-    # S4 — firewall guard (textual, self-referential): no realization language in this cert.
-    src = open(__file__, encoding="utf-8").read()
+    nonuniform = crossing_control()
+    print(f"S3 same product with unequal weights: {'PASS' if nonuniform else 'FAIL'}")
+    if not nonuniform:
+        failures.append("S3")
+
+    # Keep the original textual check separate from the arithmetic.
+    src = Path(__file__).read_text(encoding="utf-8")
     banned = ["D_Sigma-normal" + "ized dressing", "rho-normal" + "ized dressing",
               "real" + "izes mu2", "der" + "ives (1/3, 12288/5"]
     ok_fw = not any(b in src for b in banned)
@@ -116,20 +100,15 @@ def main() -> int:
         print(f"RESULT: FAIL {','.join(failures)} rc=1")
         return 1
 
-    # S3 — honesty: leg 5 + joint exhaustion are not owned.
+    print("D0-ALPHA-SEAM-FORM-FORCED-001 remains OPEN. Test which crossings are charged, "
+          "how the weights compose and which detector and rate are realized.")
     if grant:
-        print("RESULT: PASS (sufficiency demo under --grant-ks-rate: granted leg-5 h_KS=ln(phi) "
-              "ownership + named-surface exhaustion => tuple unique on the surface) rc=0")
+        print("PASS conditional comparison only (--grant-ks-rate). "
+              "The fixed tuple is distinguished from the seven listed alternatives.")
         return 0
-    print("RESULT: HONEST-OPEN rc=2 — assembly + separation PASS; ONE open obligation: "
-          "(i) leg 1b phi^-12 transport factor + composition unowned (four-door fork post "
-          "TransportTwelveForkCollapse). (ii) ADOPTED at assembly grade [post-skeptic #22, "
-          "SEAM_RATE_ADOPTION_MEMO.md; Lean D0.Spectral.SeamRateImport wired] — ceiling: "
-          "entropy reading stays the named external wrapper. (iii) DECOMPOSED "
-          "[EXHAUSTION_DECOMPOSITION_MEMO.md] — reduces to (i). The FORCED claim stays "
-          "PROOF-TARGET. This rc=2 is the registered state of D0-ALPHA-SEAM-FORM-FORCED-001.")
+    print("RESULT: HONEST-OPEN rc=2 Physical selection remains a PROOF-TARGET.")
     return 2
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
