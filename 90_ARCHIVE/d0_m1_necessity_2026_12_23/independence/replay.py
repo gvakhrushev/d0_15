@@ -22,7 +22,8 @@ CLOCK = ROOT / ("02_REGISTRY/research/sources/d0_gr_2026-11-18/"
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted "
            "Sparse Recurrence Joint Presence OneReturn Criterion TwoPorts Rays "
-           "Packets Minimax Relay Chain Retained Orientation Intervals Harmonic").split()
+           "Packets Minimax Relay Chain Retained Orientation Intervals Harmonic "
+           "Calibration Rates Menus Fold Detector Schedule Pricing TwoSided Uniform").split()
 
 
 def run(*args, cwd=ROOT, env=None):
@@ -86,6 +87,7 @@ def lean(build, reuse):
 
 
 def checks():
+    print(run(sys.executable, "-B", "-W", "error", str(HERE / "charges.py")).strip())
     raw = run(sys.executable, "-B", "-W", "error", str(HERE / "check_access.py"))
     data = json.loads(raw)
     print(json.dumps({key: value for key, value in data.items() if key != "signed"},

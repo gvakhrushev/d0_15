@@ -7,14 +7,13 @@ namespace D0.Independent
 open Filter Topology D0.GRFinish
 noncomputable section
 
-namespace Price
-variable {s : Stage} (p : Price s)
+namespace Response
+variable {s : Stage} (p : Response s)
 
 theorem paid_bound (eps old : ℝ) (row : ∀ i, |p.x i| ≤ eps)
     (history : ‖p.history‖ ≤ s.gain * old) :
     ‖s.normalized‖ ≤ old + p.size * eps := by
   have hg := p.positive
-  have hw : 0 < p.weight := div_pos p.volume p.copies
   rw [p.expand]
   apply (norm_add_le _ _).trans
   apply add_le_add
@@ -23,10 +22,11 @@ theorem paid_bound (eps old : ℝ) (row : ∀ i, |p.x i| ≤ eps)
   · apply (norm_sum_le _ _).trans
     rw [size,Finset.sum_mul]
     refine Finset.sum_le_sum fun i _ => ?_
+    have hw := p.strict i
     rw [norm_smul, Real.norm_eq_abs,abs_mul,abs_neg,abs_of_pos hw, mul_right_comm]
     exact mul_le_mul_of_nonneg_left (row i) (mul_nonneg hw.le (norm_nonneg _))
 
-end Price
+end Response
 
 variable {F : Family} {d : Record F} {t : F.Tape}
 

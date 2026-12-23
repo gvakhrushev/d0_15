@@ -13,6 +13,7 @@ import json
 from math import prod
 
 from check_access import clock, issued_base, need, paper
+from late import ones
 
 
 def placements(n=5):
@@ -20,19 +21,19 @@ def placements(n=5):
     full = (1 << n)-1
     best, known = defaultdict(int), defaultdict(int)
     samples = 0
-    groups = [(z, z.bit_count()) for z in range(1, full+1)]
+    groups = [(z, ones(z)) for z in range(1, full+1)]
     for u, v, w in product(range(full+1), repeat=3):
         # The zero and one output spins have opposite signs.
         # Unknown version. Both spins are visible to the auditor.
         plus = ~(u ^ w) & ~(v ^ w) & full
         minus = (u ^ w) & (v ^ w)
         need(plus | minus == full ^ (u ^ v), "blind iff the versions disagree")
-        a, b = u.bit_count(), v.bit_count()
+        a, b = ones(u), ones(v)
         samples += len(groups)
         # Same images, one rule chosen before the offered group.
         options = defaultdict(list)
         for z, size in groups:
-            pos, neg = (z & plus).bit_count(), (z & minus).bit_count()
+            pos, neg = ones(z & plus), ones(z & minus)
             options[size].append((abs(pos-neg), pos+neg))
         for size, scores in options.items():
             key = a, b, size
@@ -55,7 +56,7 @@ def endpoints(n=5):
     # At levels in hidden, the second of two offered ranks is blind.
     for rank, version, old in product(names, repeat=3):
         read = old ^ (version & rank & hidden) ^ (rank >> 1)
-        end = old.bit_count() % 2
+        end = ones(old) % 2
         both[rank, read].add(end)
         visible[rank, read, version] = end
     for (rank, _), facts in both.items():
@@ -69,7 +70,7 @@ def endpoints(n=5):
     # Relabel the internal pair at each common end.
     for bits in names:
         orbit = {bits ^ j ^ (j << 1) for j in range(1 << (n-1))}
-        need(orbit == {x for x in names if (bits ^ x).bit_count() % 2 == 0}, "two orbits")
+        need(orbit == {x for x in names if ones(bits ^ x) % 2 == 0}, "two orbits")
     # One reused hidden version can cancel in an even block.
     need(all(((u ^ s) ^ (v ^ s)) == (u ^ v)
              for u, v, s in product((0, 1), repeat=3)), "correlated alternative")

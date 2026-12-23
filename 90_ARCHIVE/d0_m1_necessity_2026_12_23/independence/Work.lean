@@ -90,11 +90,41 @@ theorem expand :
     ∑ i, (-p.weight * p.x i) • p.coordinate i := by
   simp only [Stage.normalized,p.work,smul_add,Finset.smul_sum,smul_smul,p.normalized]
 
+end Price
+
+/-- Common form of the normalized covector. The literal bill below
+uses uniform weights. Flat prices on a menu use the measured gains
+on each copy. Their finite discrepancies stay in history. -/
+structure Response (s : Stage) where
+  I : Type
+  [finite : Fintype I]
+  positive : 0 < s.gain
+  right : Function.RightInverse s.lift s.project
+  x : I → ℝ
+  row : I → ℝ
+  weight : I → ℝ
+  strict : ∀ i, 0 < weight i
+  coordinate : I → (s.V →L[ℝ] ℝ)
+  history : s.V →L[ℝ] ℝ
+  expand : s.normalized = s.gain⁻¹ • history +
+    ∑ i, (-weight i * x i) • coordinate i
+  source : s.pull = ∑ i, (-weight i * row i) • coordinate i
+
+attribute [instance] Response.finite
+
+def Price.response {s : Stage} (p : Price s) : Response s :=
+  ⟨p.I,p.positive,p.right,p.x,p.row,fun _ => p.weight,
+    fun _ => div_pos p.volume p.copies,p.coordinate,p.history,p.expand,p.source⟩
+
+namespace Response
+variable {s : Stage} (p : Response s)
+
+def size := ∑ i, p.weight i * ‖p.coordinate i‖
+
 theorem error_bound (eps old : ℝ) (row : ∀ i, |p.x i - p.row i| ≤ eps)
     (history : ‖p.history‖ ≤ s.gain * old) :
     ‖s.normalized - s.pull‖ ≤ old + p.size * eps := by
   have hg := p.positive
-  have hw : 0 < p.weight := div_pos p.volume p.copies
   rw [p.expand,p.source,add_sub_assoc,← Finset.sum_sub_distrib]
   apply (norm_add_le _ _).trans
   apply add_le_add
@@ -103,17 +133,24 @@ theorem error_bound (eps old : ℝ) (row : ∀ i, |p.x i - p.row i| ≤ eps)
   · apply (norm_sum_le _ _).trans
     rw [size,Finset.sum_mul]
     refine Finset.sum_le_sum fun i _ => ?_
-    change ‖(-p.weight * p.x i) • p.coordinate i - (-p.weight * p.row i) •
+    have hw := p.strict i
+    change ‖(-p.weight i * p.x i) • p.coordinate i - (-p.weight i * p.row i) •
       p.coordinate i‖ ≤ _
-    rw [← sub_smul (-p.weight * p.x i) (-p.weight * p.row i) (p.coordinate i),
+    rw [← sub_smul (-p.weight i * p.x i) (-p.weight i * p.row i) (p.coordinate i),
       ← mul_sub, norm_smul, Real.norm_eq_abs,abs_mul,abs_neg,
       abs_of_pos hw, mul_right_comm]
     exact mul_le_mul_of_nonneg_left (row i) (mul_nonneg hw.le (norm_nonneg _))
 
-end Price
+end Response
+
+theorem Price.error_bound {s : Stage} (p : Price s) (eps old : ℝ)
+    (row : ∀ i, |p.x i - p.row i| ≤ eps)
+    (history : ‖p.history‖ ≤ s.gain * old) :
+    ‖s.normalized - s.pull‖ ≤ old + p.size * eps :=
+  p.response.error_bound eps old row history
 
 structure Record (F : Family) where
-  stage : ∀ t n, Price (F.stage t n)
+  stage : ∀ t n, Response (F.stage t n)
   eps : F.Tape → ℕ → ℝ
   old : F.Tape → ℕ → ℝ
   stencil : ∀ t n i, |(stage t n).x i - (stage t n).row i| ≤ eps t n

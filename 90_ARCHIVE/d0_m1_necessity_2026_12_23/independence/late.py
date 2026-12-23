@@ -7,6 +7,10 @@ neither a conditional renormalization nor a replacement for the last swap.
 import numpy as np
 
 
+def ones(x):
+    return bin(x).count("1")
+
+
 def need(test, name):
     if not test:
         raise ArithmeticError(name)
@@ -182,7 +186,7 @@ class Late:
         # The complete unnormalised old records are identical, even with
         # a refusal symbol or a coherent choice of the old detector.
         key = np.arange(len(old))//self.width*(self.letters+1) + np.tile(
-            [i.bit_count() for i in range(self.width)], self.old)
+            [ones(i) for i in range(self.width)], self.old)
         bins = self.old * (self.letters+1)
         representative = np.full(bins, -1, dtype=int)
         good = np.flatnonzero(~lost)
