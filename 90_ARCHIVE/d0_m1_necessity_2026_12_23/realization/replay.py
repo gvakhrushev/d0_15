@@ -16,7 +16,8 @@ SOURCES = (COMMON / "D0GRExecution.lean", ROOT / "02_REGISTRY/gr_assembly/GRFini
            HERE.parent / "issuance/D0IssuedComparison.lean")
 ORDER = ("D0Response", "D0Comparison", "D0Paired", "D0Application", "D0Measurement",
          "D0Scale", "D0Schedule", "D0Full", "D0Threshold", "D0Occurrence", "D0Holder", "D0Cross",
-         "D0Rounding", "D0History", "D0Access", "D0AccessPrice", "D0AccessBound")
+         "D0Rounding", "D0History", "D0Access", "D0AccessPrice", "D0AccessBound",
+         "D0Origin", "D0Transfer", "D0Warning")
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 
 
@@ -70,11 +71,16 @@ def run_lean():
                     "Access.Setup.can_iff", "Access.Setup.forced", "Access.recover_local",
                     "Access.orbit", "Access.locked", "Access.counter", "Access.finish_linked",
                     "Access.exact_capacity", "Access.attained", "Access.audit_eq",
-                    "Access.ninth", "Access.survives", "Access.both_limits"):
+                    "Access.ninth", "Access.survives", "Access.both_limits",
+                    "Access.Origin.project", "Access.Origin.Word.components", "Access.Origin.price",
+                    "Access.Origin.finish", "Access.Origin.survives_growth", "Access.Origin.raw_power",
+                    "Access.Origin.fibre", "Access.Origin.transfer_iff", "Access.Origin.scaled",
+                    "Access.Origin.finish_transfer", "Access.Origin.sharp",
+                    "Access.Origin.warning_iff", "Access.Origin.finish_warning"):
             if target+end not in names:
                 raise SystemExit("missing audit target "+end)
         audit = Path(tmp) / "Audit.lean"
-        audit.write_text("import D0AccessBound\n" +
+        audit.write_text("import D0Warning\n" +
                          "".join("#print axioms "+n+"\n" for n in names), encoding="utf-8")
         result = lean(*options, "-DwarningAsError=true", str(audit))
         all_used = set()
@@ -99,7 +105,7 @@ def main():
     args = parser.parse_args()
     if not args.lean:
         for file in (HERE.parent / "issuance/check_issuance.py", HERE / "check_stencil.py",
-                     HERE / "check_realization.py"):
+                     HERE / "check_origin.py", HERE / "check_realization.py"):
             subprocess.run([sys.executable, "-B", "-W", "error", str(file)], cwd=ROOT, check=True)
     if not args.python:
         run_lean()
