@@ -32,6 +32,14 @@ def old_bit():
                            for read in pairs)
             require(possible == (ask[0] == ask[1] or (u, v) == (0, 1)),
                     "exact use of the former letter")
+    # Freeze the first context. Try every permitted exchange and
+    # every acceptance mask, including silence and selective refusal.
+    for a, exchange, ok in product(range(2), pairs, pairs):
+        r, s = zip(*((c, a) if exchange[c] else (a, c) for c in range(2)))
+        require((r[1-a] == a) == (s[0] != s[1]), "one unequal challenge")
+        if all(not ok[c] or r[c] == a for c in range(2)):
+            live = {s[c] for c in range(2) if ok[c]}
+            require((len(live) == 2) == all(ok), "successful preparations")
     # Independent apparatuses can both return the required inequality.
     # Neither receiver can decode a from that one bit alone.
     def compare(a, c):
@@ -82,9 +90,9 @@ def custody():
             beta = (x >> 8) ^ (active & mark & (a != c))
             agrees = (beta == 11) == claim
             b = m ^ ((x >> 1) & wrong)
-            issued = valid & ((z0 == 1) == agrees)
-            swap = active & issued & (b != m) & (a != c)
-            V = x ^ (257*swap) ^ (issued * (3 << (4+2*b)))
+            marked_now = valid & ((z0 == 1) == agrees)
+            swap = active & marked_now & (b != m) & (a != c)
+            V = x ^ (257*swap) ^ (marked_now * (3 << (4+2*b)))
             require(np.array_equal(V[V], x), "both passes on every word")
             # V is onto. Pair actual first outputs differing only at a.
             # The true c after renewal is the low bit of the second output.
@@ -97,6 +105,12 @@ def custody():
             counts.append(excess)
             # Full M1 comparison at the handover is always accurate.
             require(np.array_equal(a[V] ^ c[V], a ^ c), "simultaneous comparison")
+            # A different task accepts exactly on agreement. Both old values
+            # succeed, and R is faithful there, even if S loses the challenge.
+            accepted = a[V] == c[V]
+            require(np.array_equal(accepted, a == c) and
+                    np.array_equal(a[V][accepted], a[accepted]) and
+                    set(a[accepted]) == {0, 1}, "selective refusal")
             # Hold the old address fixed, h0=h1=z=AB. Offer both c on
             # each fixed choice. Can *any* record survive outside R?
             anchor = x[((x & 0xfc) == 0x54) & (c == 0)]
@@ -104,7 +118,11 @@ def custody():
             silent = (V[anchor] ^ V[anchor+1]) == 256
             require(np.array_equal(silent, c[V[anchor]] == c[V[anchor+1]]),
                     "all remaining bits agree when the second signal collapses")
-            require(np.array_equal(silent, (active & issued & (b != m))[anchor]),
+            unequal = anchor + (1-a[anchor])
+            require(np.array_equal(silent, a[V[unequal]] != a[unequal]),
+                    "only the old first holder reads the unequal challenge")
+            require(not accepted[unequal].any(), "agreement rejects that challenge")
+            require(np.array_equal(silent, (active & marked_now & (b != m))[anchor]),
                     "wrong internal response loses even a single local test")
             require(bool(silent.any()) == bool(excess), "same zero as the crossed count")
 

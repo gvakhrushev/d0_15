@@ -231,28 +231,57 @@ end Custody
 section SecondLine
 open D0.Foundation.VerifiabilityNecessity D0GRExecution D0.GRFinish
 
-/-- Could this signal alone carry even one nontrivial verification?
-    All other information available to this receiver is fixed. No
-    interpretation of the states or orientation of the bit is required. -/
-def usable (s : Bool → Bool) : Prop :=
+/-- A record witnessed by successful preparations only. The success
+    predicate is fixed before choosing the test or its encoding. -/
+def usableOn (ok : Bool → Prop) (s : Bool → Bool) : Prop :=
   ∃ P : VerificationProtocol, VerificationContract P ∧
     ∃ (prepare : P.State → Bool) (code : Bool → P.Record),
-      ∀ u, P.record u = code (s (prepare u))
+      ∀ u, ok (prepare u) ∧ P.record u = code (s (prepare u))
+
+theorem usableOn_iff (ok : Bool → Prop) (s : Bool → Bool) :
+    usableOn ok s ↔ (∀ c, ok c) ∧ s false ≠ s true := by
+  constructor
+  · rintro ⟨P, verified, prep, code, factors⟩
+    obtain ⟨x,y,different⟩ := verified.state_nontrivial.exists_pair_ne
+    have sep : s (prep x) ≠ s (prep y) := by
+      intro eq
+      apply different
+      apply record_injective verified
+      rw [(factors x).2, (factors y).2, eq]
+    have hx := (factors x).1
+    have hy := (factors y).1
+    generalize prep x = u at hx sep
+    generalize prep y = v at hy sep
+    cases u <;> cases v <;> simp_all [Bool.forall_bool, ne_comm]
+  · rintro ⟨success,distinct⟩
+    refine ⟨canonicalProtocol, canonicalProtocol_verifiable, id,
+      fun b => decide (b = s true), fun b => ⟨success _, ?_⟩⟩
+    change b = decide (s b = s true)
+    cases b <;> simp [distinct]
+
+def usable := usableOn (fun _ => True)
 
 theorem usable_iff (s : Bool → Bool) : usable s ↔ s false ≠ s true := by
-  constructor
-  · rintro ⟨P, verified, prep, code, factors⟩ equal
-    obtain ⟨x,y,different⟩ := verified.state_nontrivial.exists_pair_ne
-    apply different
-    apply record_injective verified
-    rw [factors, factors]
-    cases prep x <;> cases prep y <;> simp [equal]
-  · intro distinct
-    refine ⟨canonicalProtocol, canonicalProtocol_verifiable, id,
-      fun b => decide (b = s true), ?_⟩
-    change ∀ b : Bool, b = decide (s b = s true)
-    intro b
-    cases b <;> simp [distinct]
+  simp [usable, usableOn_iff]
+
+/-- Only the first holder is tested. The equal input fixes the other
+    signal, so one unequal input is decisive. No detector on S is assumed. -/
+theorem unequal_iff (a : Bool) (out : Bool → Bool × Bool)
+    (pair : ∀ c, out c = (a,c) ∨ out c = (c,a)) :
+    (out (!a)).1 = a ↔ usable (fun c => (out c).2) := by
+  have diag : out a = (a,a) := (pair a).elim id id
+  rw [usable_iff]
+  rcases pair (!a) with keep | swap <;> cases a <;> simp_all
+
+/-- A faithful first answer on successful inputs leaves exactly one
+    issue: can BOTH preparations succeed with this fixed old context? -/
+theorem issued_iff (a : Bool) (out : Bool → Bool × Bool)
+    (pair : ∀ c, out c = (a,c) ∨ out c = (c,a))
+    (ok : Bool → Prop) (old : ∀ c, ok c → (out c).1 = a) :
+    usableOn ok (fun c => (out c).2) ↔ ∀ c, ok c := by
+  rw [usableOn_iff]
+  exact ⟨And.left, fun all =>
+    ⟨all, (usable_iff _).mp ((unequal_iff a out pair).mp (old _ (all _)))⟩⟩
 
 /-- An actual dependence forces a constant record for the second holder
     with the first input fixed. This is a statement about one socket. -/
@@ -276,14 +305,20 @@ theorem independent_iff_usable {Y : Type*} (V : ((Bool × Y) × Bool) → ((Bool
 /-- On the interior witness, both marks initially AB, the first W
     leaves the address fixed. Use just one prior m and writing w common
     to the two late submissions. Only c is varied at the second input. -/
-def second (a m b c : Bool) : Bool :=
+def output (a m b c : Bool) : Bool × Bool :=
   let h := fun _ : Bool => false
-  (pass_pair (true && marked h b true m)
-    (pass_pair (true && h m) (a,c))).2
+  pass_pair (true && marked h b true m)
+    (pass_pair (true && h m) (a,c))
+
+def second (a m b c : Bool) : Bool := (output a m b c).2
 
 theorem second_usable (a m b : Bool) : usable (second a m b) ↔ b = m := by
-  rw [usable_iff]
-  simp only [second, paired_switch]
+  have pair (c) : output a m b c = (a,c) ∨ output a m b c = (c,a) := by
+    simp only [output, pass_pair]
+    split <;> simp
+  rw [show second a m b = fun c => (output a m b c).2 from rfl,
+    ← unequal_iff a _ pair]
+  simp only [output, paired_switch]
   cases b <;> cases m <;> simp [pass_pair]
 
 /-- Finite possibility on the original reading. The previous address
@@ -425,6 +460,9 @@ theorem first_receipt {x y η Z d : ℝ} (different : x ≠ y) (someStop : 0 < �
 #print axioms other_end_iff
 #print axioms one_count_iff
 #print axioms other_end_bound
+#print axioms usableOn_iff
+#print axioms unequal_iff
+#print axioms issued_iff
 #print axioms usable_iff
 #print axioms independent_iff_usable
 #print axioms second_usable
