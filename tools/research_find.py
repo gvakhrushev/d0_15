@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find claims, GR results, citations, conceptual prerequisites and Lean imports locally.
+"""Find claims, book sections, GR results, citations, prerequisites and Lean imports locally.
 
 Use gr_assembly.py for reviewed applications and pilot_status.py for pilot work.
 This reader neither executes the sources nor interprets a citation as acceptance.
@@ -19,7 +19,11 @@ else:
     from research_imports import imports, render_imports
 
 ROOT = Path(__file__).resolve().parents[1]
-RESEARCH = Path("02_REGISTRY/research")
+BOOKS = Path("01_BOOKS")
+REGISTRY = Path("02_REGISTRY")
+RESEARCH = REGISTRY / "research"
+STUDIES = Path("90_ARCHIVE/d0_closure_2026_12_22")
+NUMBERED = re.compile(r"(?:0[0-9]\.[\w-]+(?:\.[\w-]+)*|7\.\d+[а-яё]?(?:\.\d+)*)", re.I)
 GR = RESEARCH / "sources/d0_gr_2026-11-18"
 PAPER = RESEARCH / "A4D_NONVACUUM_SAME_REPRESENTATIVE_PAID_SOURCE_RESIDUAL_2026_10_20.md"
 INDEX = GR / "FOLLOWUPS_RU.md"
@@ -30,7 +34,10 @@ CONTRACT = RESEARCH / "A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md"
 HEADING = re.compile(r"^#{1,6}\s+(.+)")
 FENCE = re.compile(r"^ {0,3}(~~~+|```+)")
 KINDS = ("formula", "heading", "title", "mention")
-LINK = re.compile(r"\]\(([^():?#\s]+\.(?:md|lean|py))(#[^()\s]+)?\)")
+LINK = re.compile(r"\]\(([^():?#\s]+\.(?:md|lean|py|pdf))(#[^()\s]+)?\)")
+PINNED = re.compile(
+    r"\]\((https://github\.com/gvakhrushev/d0_15/blob/[0-9a-f]{40}/"
+    r"(?:[\w-][\w.-]*/)*[\w-][\w.-]*\.(?:md|lean|py|pdf)(?:#[\w.-]+)?)\)")
 DISPLAY = re.compile(r"\\(?:begin|end)\{(?:aligned|align\*?|split|gathered|equation\*?)\}")
 SNIPPET = 175
 
@@ -38,7 +45,12 @@ SNIPPET = 175
 def documents(root: Path):
     paths = [root / PAPER, root / INDEX, root / CONTRACT, root / GR / "README.md",
              *sorted((root / RESEARCH).glob("D0_GR_*.md")),
-             *sorted((root / GR / "followups").rglob("*.md"))]
+             *sorted((root / GR / "followups").rglob("*.md")),
+             *sorted((root / BOOKS).glob("BOOK_*.md")),
+             root / REGISTRY / "frontier/D0_RESEARCH_MONOGRAPH.md",
+             root / REGISTRY / "RESEARCH_LEDGER.md", root / RESEARCH / "D0_RESEARCH_MAP_RU.md",
+             *sorted((root / REGISTRY / "gr_assembly/reviews").glob("*.md")),
+             root / "05_EXPERIMENTS/CausalIntervals/README.md", *sorted((root / STUDIES).glob("*.md"))]
     for path in paths:
         if path.is_file() and path.resolve().is_relative_to(root):
             yield path.relative_to(root)
@@ -47,6 +59,10 @@ def documents(root: Path):
 def matcher(query: str):
     """Match an exact section, a label (including printed ranges), or literal text."""
     key = query.lstrip("§").strip()
+    if NUMBERED.fullmatch(key):
+        # A sentence may end in a period. A letter or a further component
+        # belongs to the section number (07.31, 07.31a and 07.31.1 differ).
+        return re.compile(r"(?<![\w.-])" + re.escape(key) + r"(?![\w-]|\.\w)", re.I).search
     if re.fullmatch(r"7[a-z]+(?:\.\d+)*", key, re.I):
         pattern = re.compile(r"(?<!\w)" + re.escape(key) + r"(?!\w|\.\d)", re.I)
         return pattern.search
@@ -70,9 +86,10 @@ def matcher(query: str):
     return match
 
 
-def sections(path: Path):
+def sections(path: Path, focus: str = ""):
     """Ignore fenced programs, including Python comments that look like headings."""
     title, lines, fence = "", [], ""
+    depth = 0
     with path.open(encoding="utf-8") as stream:
         for n, line in enumerate(stream, 1):
             if fence:
@@ -83,6 +100,14 @@ def sections(path: Path):
                 fence = opening[1]
                 continue
             if heading := HEADING.match(line.rstrip()):
+                level = len(line) - len(line.lstrip("#"))
+                label = heading[1].partition(" ")[0].rstrip(".").casefold()
+                # Include examples inside the selected section, stopping at
+                # a peer heading or a subsection with its own number.
+                if depth and level > depth and not NUMBERED.fullmatch(label):
+                    lines.append((n, line.rstrip()))
+                    continue
+                depth = level if focus and focus == label else 0
                 if lines:
                     yield title, lines
                 title, lines = heading[1], []
@@ -146,11 +171,17 @@ def search(root: Path, query: str, limit: int) -> dict:
     match = matcher(query)
     tag = re.compile(r"\\tag\{" + re.escape(query) + r"\}", re.I)
     condition = re.fullmatch(r"(?:условие|condition)\s+([A-D])", query, re.I)
+    key = query.lstrip("§").strip().casefold()
+    number = NUMBERED.fullmatch(key)
     hits = []
     files = list(documents(root))
     for path in files:
         intro = []
-        for title, lines in sections(root / path):
+        # Most numbered queries occur in only a handful of documents.
+        if number and key not in (root / path).read_text(encoding="utf-8").casefold():
+            continue
+        focus = key if number and path.parent == BOOKS else ""
+        for title, lines in sections(root / path, focus):
             if lines[0][1].startswith("# "):
                 intro = lines
             candidates = []
@@ -179,6 +210,10 @@ def search(root: Path, query: str, limit: int) -> dict:
             context = lines[i:i + 1]
             if kind in ("heading", "title"):
                 context = lines if path == CONTRACT else lines[:7]
+            primary = (number and (path.parent == BOOKS or path == ARGUMENT) and
+                       title.partition(" ")[0].rstrip(".").casefold() == key)
+            if primary:
+                context = lines
             targets = links(root, path, context)
             excerpt = snippet(line, pos)
             if kind == "formula":
@@ -190,20 +225,36 @@ def search(root: Path, query: str, limit: int) -> dict:
                         targets.append(target)
             row = dict(path=str(path), line=n, heading=title, kind=kind,
                        snippet=excerpt, links=list(dict.fromkeys(targets))[:5])
+            # Keep citations at a revision separate from files in this checkout.
+            pins = dict.fromkeys(url for _, text in context for url in PINNED.findall(text))
+            if pins:
+                row["pinned"] = list(pins)[:5]
             # Surface the paper, strategic roadmap and register before repeated mentions.
             priority = 0 if path in (ROUTE, INDEX) else 1 if path == PAPER else 2
             if path == ARGUMENT and PRICE.fullmatch(query):
                 # The current physical premises are listed here even when no formula is tagged.
                 priority, rank = -1, 0
+            if primary:
+                rank, priority = -1, 0
+            elif path.parent == STUDIES:
+                # An archived text is a source. Keep the current proof first.
+                priority = 3
             hits.append(((rank, priority, str(path), n), row))
     hits.sort(key=lambda item: item[0])
     return dict(query=query, documents=len(files), matching_sections=len(hits),
                 results=[row for _, row in hits[:limit]])
 
 
+def print_sources(row, indent):
+    for target in row["links"]:
+        print(indent + "→ " + target)
+    for url in row.get("pinned", ()):
+        print(indent + "→ Cited revision (not fetched) " + url)
+
+
 def main(argv=None, root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("query", nargs="*", help="IW34, §7fu, 7ic.33 or a literal phrase")
+    parser.add_argument("query", nargs="*", help="§07.53, IW34, §7fu, 7ic.33 or a literal phrase")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--citations", metavar="LABEL",
                       help="trace GR formulas and linked source equations (use LABEL@line for a paper label)")
@@ -275,9 +326,11 @@ def main(argv=None, root: Path = ROOT) -> int:
     elif args.claim is not None:
         print(render_claims(output))
         if output.get("research", {}).get("results"):
-            print("Separate research mentions, outside the claim registry")
+            print("Books and research sources outside the claim registry")
             for hit in output["research"]["results"]:
                 print(f"  {hit['path']}:{hit['line']}  {hit['heading']}")
+                if hit["kind"] == "heading" and Path(hit["path"]).parent == BOOKS:
+                    print_sources(hit, "    ")
     elif args.citations is not None:
         print(render_citations(output))
     elif args.graph is not None or args.imports is not None:
@@ -289,8 +342,7 @@ def main(argv=None, root: Path = ROOT) -> int:
             print(f"{row['path']}:{row['line']} [{row['kind']}] {row['heading']}")
             if row["snippet"]:
                 print("  " + row["snippet"])
-            for target in row["links"]:
-                print("  → " + target)
+            print_sources(row, "  ")
     return 0
 
 

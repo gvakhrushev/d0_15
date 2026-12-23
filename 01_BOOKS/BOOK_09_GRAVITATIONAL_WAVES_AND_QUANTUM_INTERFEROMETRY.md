@@ -103,7 +103,7 @@ An observable train needs nonzero reflectivity, a scattering response and separa
 
 The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.json) and [control matrix](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_NEGATIVE_CONTROL_MATRIX.csv) record what was proposed (`D0-HORIZONLESS-ECHO-PASSPORT-001`, `D0-ECHO-NEGATIVE-CONTROL-PROTOCOL-001`). The historical status string predates the present review. Without a numerical window, recovery threshold and statistical decision rule the comparison remains incomplete.
 
-**Back to gravity.** Even a successful wave search would leave the physical source, the independent equations and both limit arguments in [the GR closure contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) to be justified.
+**Back to gravity.** A comparison with detector strain requires propagation, calibration and an observation model. The [local family accepted in A–D](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) supplies a different test here. One can compare measured tidal curvature with the source on the very same history.
 
 ## 09.10 A scalar wave and a change in the metric source
 
@@ -115,3 +115,64 @@ $$
 $$
 
 This changes a null component even though the source trace stays zero. A pure metric term $Lg$ has zero trace-free part. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) separates the two errors with a timelike measurement. Equal absolute slopes would hide the weight error. The metric can also carry a free harmonic transverse profile. The local source comparison makes no prediction of measured detector strain without propagation and a calibrated readout.
+
+### Identical fields along a clock
+
+A whole worldline of two scalar readings need not decide either wave equation. In the chart of §09.11 choose $t=1+u>0$ and
+
+$$
+ f=\frac{x^2+y^2}{6t^2}+2xy,\qquad
+ \Phi=\frac{\sqrt{2}}3(\cos\log t,\sin\log t).
+$$
+
+The additional connection coefficient for this time-dependent profile is $\Gamma^v_{uu}=\partial_u f$. As $\partial_v f=0$, the only Ricci component is still $\operatorname{Ric}_{uu}=\Delta_{x,y} f=2/(3t^2)=3|\partial_u\Phi|^2$. Both fields solve their waves since $\sqrt{|\det g|}=1$ and $g^{\mu u}\partial_\mu=\partial_v$. This solves $E=0$ with $R=0$.
+
+At $x=y=0$, $v=u/2$ is a unit timelike geodesic parametrized by $u$. The fields on it agree for every proper time with the [expanding circle](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) at $t=1+u$. There $R=2/(3t^2)$ and $b=-\Phi/t^2$. Both clocks see the same [curvature vector of the field curve](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve), $K=-9\Phi/2$. The spacetime scalar curvature distinguishes the two predictions $3b=RK$.
+
+At the sampled sites the [integer calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py) verifies identical pairs of scales and tests all 74 signed coordinates of the null example. The smooth solution gives a test for measurement. The exact grid theorem for the shifted vacuum below has a different profile.
+
+## 09.11 Curvature with zero price response
+
+Which wave could a measurement still see if all the field equations hold? In the [shifted vacuum grid](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) use
+
+$$
+ g=2\,du\,dv+2f\,du^2-|dz|^2,\quad z=(x,y),\quad
+ f=\tfrac12 z^\top H z,\quad H=H^\top .
+$$
+
+The factor two multiplying $f$ matters. The nonconstant connection terms come from $\Gamma^i_{uu}=\partial_i f$ and $\Gamma^v_{ui}=\partial_i f$ for transverse $i$, with symmetry of the lower indices. Thus $R_{uiuj}=-H_{ij}$, $\operatorname{Ric}_{uu}=\operatorname{tr}H$ and $R=0$. The coframe has $du=e^0-e^1$. Consequently $R_{0203}=-H_{xy}$ in this frame. For $f=4xy$ the trace vanishes and $R_{0203}=-4$. The exact zeros of the 148 signed comparisons are compatible with nonzero tidal curvature.
+
+### Remove the finite error with eighteen signed readings
+
+For this chart take constant scales, transverse unit columns and identity transports in the transverse and $v$ directions. The linear part of the $u$ transport is the null rotation $I+N+N^2/2$ from (Ск21). With $b=e_v=(1,1,0,0)^\top$ its generator satisfies $N e_u=w$, $N b=0$, $N e_i=w_i b$ for transverse $i$. Here $w$ denotes a transverse vector in the frame and $|w|^2$ its positive Euclidean square. Since $N^3=0$ the Cayley formula is exact.
+
+Use just three [forward two-leg readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) at a start. Denote their signed squares divided by $h^2$ by $q_{uv},q_{ux},q_{uy}$. After the first leg the shift divided by $h$ is $e_u+w/2+|w|^2 b/4$. The second adds either $b$ or $e_i+w_i b$. Taking the signed squares gives
+
+$$
+ q_{uv}=2f+2+|w|^2/4,\quad q_{ui}=2f-1+|w|^2/4+w_i .
+$$
+
+Therefore $w_i=q_{ui}-q_{uv}+3$ and $2f=q_{uv}-2-|w|^2/4$. These equalities do not require the link to have the stationary value. Take the recovered heights at the centre, its four axial neighbours and the $+x,+y$ corner. For a quadratic $f$ the two centred second differences and the forward mixed difference give $H$ exactly. The independently extracted $w$ can now be checked against $h\nabla f$.
+
+For $f=4xy+\delta x^2$ on the shifted grid, $n^2f$ and $n^2 w_i$ are integers at the specified link, where $w=h\nabla f$. The denominator $4n^4$ divides $M=n^6$ for even $n$. Storing these squares to the nearest $1/M$ loses nothing. The averaged formula of §03.27.5 without this special correction reads $f+|w|^2/8$ in place of $f$. Its transverse Hessian is $H+h^2H^2/4$. This explains the entire finite bias,
+
+$$
+ E_{uu}^{\rm averaged}=2\delta+(8+\delta^2)h^2,\qquad
+ E_{uu}^{\rm corrected}=2\delta,\qquad R_{uxuy}^{\rm corrected}=-4 .
+$$
+
+[The same integer calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py) checks $\delta=0,1$ on both marks. The eighteen numbers determine this quadratic geometry. They leave the independent internal equations and the full price comparison in force.
+
+### Keep the same metric when testing the source
+
+In §09.10 take $f=2xy+\tfrac34(\alpha_0^2+\alpha_{15}^2)(x^2+y^2)$. Then $\operatorname{Ric}_{uu}=222/1225$. Both log fields are linear in $u$ and solve the wave equation. With the fields, $E=0$. Removing both gradients at the same metric adds $(222/1225)\,du\otimes du$ to $E$. In the original coframe coordinates of $W$ the two nonzero limiting readings are $-222/1225$ and $+222/1225$, in positions 1 and 5 counted from zero. Adding them would miss the error.
+
+**A direct geodesic check.** For a timelike chord use $u$ as parameter. Then $z''=-Hz$, so the squared proper time is
+
+$$
+ (\Delta s)^2=2\Delta u\,\Delta v-\Delta u\,[z^\top z']_{\rm start}^{\rm end}.
+$$
+
+Indeed the transverse integrand $z^\top H z-|z'|^2$ equals $-(z^\top z')'$. For an eigenvalue $k$ of $H$ set $S''=-kS$, $S(0)=0$, $S'(0)=1$, $C=S'$. For component endpoints $a,b$ the boundary difference is $(C(a^2+b^2)-2ab)/S$, with $C,S$ evaluated at $\Delta u$. This also covers negative $k$ via hyperbolic functions. The [calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py) reads the transverse quadratic coefficients from the issued coframes, solves these boundary problems, and feeds only the times and field values into [Book 07 §07.56](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature).
+
+This checks the two signs of every response against a metric prediction. For matter, the finite residuals can be nonzero. For vacuum the price differences vanish exactly while the reconstruction from chords still has a finite-radius error. Neither calculation is a detector observation.

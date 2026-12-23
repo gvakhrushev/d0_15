@@ -8,7 +8,7 @@
 
 * For the finite result, start with the [two-mode sector](#08122-the-two-roots), its exact change of basis in §08.12.5 and its Hodge origin in §08.12.6.
 * For observations, §§08.45–48 separate a detector diagnostic, an open CMB transfer, a failed galaxy model and a conditional distance comparison. §08.51 distinguishes these from tests of discrete redshift levels and drift.
-* For gravity, start with [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md) and [§7 of the closure argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений). A successful survey comparison cannot establish which comparisons a verifier must retain, what they cost on one clock, or which independent field equations follow. `GR_closed=false`.
+* [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) derives a local Einstein system under specified conditions. Neither a successful survey comparison nor the [one-family decision](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) identifies a cosmological history for our universe.
 
 ## 08.1 What an archive denotes
 
@@ -607,9 +607,13 @@ $$
 
 Thus $S=0$, $b_-=0$, and $2w=-4\lambda-3b_+=0$. The same factor in the energy and scalar errors gives $C=15/16$. At $t=1$ the initial energy comparison already separates $27/16$ from $12/16$. The [integer comparison](../05_EXPERIMENTS/CausalIntervals/check_price.py) tests both signs of the original coordinates. Its sign convention is that of $W$. At $n=256$ it gives about $-0.937501$ for $e^0{}_0$ and $-1.875000$ for $\ell_0$. The origin density in the [original resolution](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#13-проверка-по-74-показаниям-d0) has magnitude below $9\times10^{-7}$. At the [fixed old address](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) both signs fail. At $n=16,64,256$ the unmatched suffix reaches respectively 3, 6, 13 interior marks for the time column and 6, 13, 26 for the first scalar.
 
+This example also tests the [field curve formula](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve). At $t=1$ the tangent is $V=(-1/2,-1/2)$, the bend vanishes and $d\lambda/dt=-15/8$. Hence $3b=-\dot\lambda V/|V|^2=(-15/8,-15/8)$. On the $n=4096$ grid, using both sides of the temporal column at three starts predicts $-1.87500077$ for each component before consulting the scalar rows.
+
+The [two-leg measurement](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) gives $E_{00}=0.937499999741$ at $n=65536$ on either mark for this branch. The temporal price density tends to $-15/16$ in the sign of $W$. The first-return tolerance tends to zero. This is why the branch passes the restricted identities and eventually fails the full experiment.
+
 ### Controls with identical stress or zero trace
 
-At $a=t^{1/3}$ put $v=\log t$, $c=\sqrt2/3$. Compare the histories $c(1,v)$ and $c(\cos v,\sin v)$. Their values and first derivatives agree at $t=1$. Their kinetic tensors agree for every $t$. Both solve the metric equations. For homogeneous fields $\Box_g=t^{-2}\partial_v^2$ in this background. The straight history solves both wave equations. The circle gives $b=-\Phi/t^2$, with $\Phi\cdot b=-2/9$ at the centre. The common fixed rotation in the price calculation preserves this scalar.
+At $a=t^{1/3}$ put $v=\log t$, $c=\sqrt2/3$. Compare the histories $c(1,v)$ and $c(\cos v,\sin v)$. Their values and first derivatives agree at $t=1$. Their kinetic tensors agree for every $t$. Both solve the metric equations. For homogeneous fields $\Box_g=t^{-2}\partial_v^2$ in this background. The straight history solves both wave equations. The circle gives $b=-\Phi/t^2$, with $\Phi\cdot b=-2/9$ at the centre. The common fixed rotation in the price calculation preserves this scalar. The [same circular readings on another clock](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#identical-fields-along-a-clock) can have different spacetime gradients.
 
 At $a=\sqrt t$ with constant fields, $b=0$ and $w=0$ while $E_{00}=3/(4t^2)$ and $E_{ii}=1/(4t^2)$. Three coordinate normals see no mixed defect. The tilted section in §07.53 detects it. For a spatial test take $e=\operatorname{diag}(1,f,f,1)$ with $\log f=-3(x^2+y^2)/64$ and $\Phi=(x/4,y/4)$. The transverse curvature $-\Delta\log f=3/16$ matches the two spatial gradients. This example detects a wrong sign in the rotation coordinates which purely temporal data can miss.
 

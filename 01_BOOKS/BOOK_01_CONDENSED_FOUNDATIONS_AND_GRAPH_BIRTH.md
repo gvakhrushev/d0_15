@@ -2654,6 +2654,14 @@ Compute a deterministic finite table backwards from the deadline. At each step c
 
 There are three levels of information. The researcher can know the full profile of future answers. A holder has its local data at the deadline. One actual run supplies one transcript. For example, one query can ask either coordinate of an unknown two-bit word. Each pair of words is separated by some query. No single such query identifies all four words. With a uniform stored bit $r$, an early answer $r\oplus b$ has the same law for both values of $b$. Releasing $r$ later restores $b$ exactly. The first test that separates the histories is the joint reading after that release.
 
+For an exact Boolean answer $f$ on deterministic histories, the same permitted plan $\pi$ must work on **every** history. A decoder exists precisely when equal transcripts under this plan imply equal values of $f$. Necessity follows by applying the decoder. For sufficiency, assign each observed transcript its common answer and choose either answer off the image. For example, the parity of the two bits above cannot be recovered with one coordinate query.
+
+The [Lean proof at the source revision](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/03_FORMALIZATION/D0/Foundation/VerificationCore.lean#L500-L539) distinguishes the implication from equal represented states (`represented_deadline_eq`) from the existence of one plan (`one_strategy_iff`). The second proof uses classical decidability to test whether a fibre contains a true answer. It supplies no bound on the time or cost of a decoder.
+
+**A return that conceals its own error.** In the [gravity comparison](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы), an old holder must recover the first letter when its socket is connected again. It has no extra copy and cannot see the last new letter. Compare two inputs with all other visible data equal. If $AB$ has become $BA$ and $BB$ stays $BB$, the holder sees $B$ in both cases but owes different answers. The comparison error is at least $1/2$ in the worst case.
+
+The second pass restores the input even when the first answer was wrong. The holder can already ask on the first return. Reversibility of the full history therefore misses a required distinction. In [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) the same timing also matters for charging work. The old letter and the absolute scale of the price are tested in separate repetitions.
+
 ### The cost of replacing an experiment
 
 Let $C$ give the required answer law and $Q$ a proposed substitute. A common stochastic matrix $D$ can process the available output without seeing the hidden history. The finite [Blackwell comparison](https://arxiv.org/pdf/1701.07602) motivates the error
@@ -2668,7 +2676,7 @@ There is a simple test even when the processor may drop outcomes. Suppose the tw
 
 For a staged protocol, marginalize all future outputs before checking a prefix. Later choices cannot change the law already received. In addition, the local action must be a function of the actual predecessors available to its holder. A perfectly reversible global permutation may fail this second test. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) applies the distinction to causal order.
 
-The input distribution matters even for a deterministic clock. In the [four-position calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py), two permutations $P,R$ of 65,536 words disagree on 65,280 successors. The answers $[y=Px]$ and $[y=Rx]$ differ on two values of $y$ for each such $x$. The fraction is $255/8388608$ on independent uniform pairs but $255/256$ on uniform pairs $(x,Px)$. A small error measured on independent inputs may thus miss most errors on actual continuations.
+The input distribution matters even for a deterministic clock. In the [four-position calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py), two permutations $P,R$ of 65,536 words disagree on 65,280 successors. The answers $[y=Px]$ and $[y=Rx]$ differ on two values of $y$ for each such $x$. The fraction is $255/8388608$ on independent uniform pairs but $255/256$ on uniform pairs $(x,Px)$. A small error measured on independent inputs may thus miss most errors on actual continuations. See the [order of events in the same two routes](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points).
 
 ## Apparatus — sources & open obligations
 

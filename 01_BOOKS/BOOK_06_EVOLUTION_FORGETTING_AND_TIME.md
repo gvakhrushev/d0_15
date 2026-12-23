@@ -1725,17 +1725,17 @@ spacing $\log\varphi$ would require measured values, a fixed extraction procedur
 
 ### Which information is required by gravity?
 
-The [full argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений) uses results from this book at three distinct points.
+The [one-family argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) distinguishes three times.
 
-1. Identify what a later observer can vary (§06.6.B). In the [first check](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), the sender commits the bit before the last letter of the request arrives.
-  Read the unit increment before the reverse pass. Waiting for the full request lets the receiver reconstruct the answer by a different route.
-2. Identify the physical input **before** conditioning. A contraction on the entire space bounds the squared norm of each input column and each output row.
-   A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) between two children decreases the column norm while overloading the row due to wait.
-   [Two observers](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#switches) can choose when to collect a receipt. Counting the pair when both have received it differs from recounting it after the last handover. The [limit on causal influence](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#cones) concerns the number of sites a change can reach. It does not determine their prices.
-3. On refinement, include the internal equations, the old handovers and all boundary terms.
-   Equality of quadratic forms on a single cyclic projection cannot identify the full response.
+1. The old holder first sees the address again after one pass $V$. It can check its letter then, without access to the final new letter. After $V^2=I$ even a wrong first answer has disappeared.
+2. In the [stopped experiment](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price), one branch ends at handover. All outcomes, including refusals, enter a single normalization. Charging work performed after the handover to that earlier reading would erase the calibration.
+3. In the coherent repetition the holder checks the original input at the final recombination. Recording a branch in transit would change this experiment. Both repetitions use the same connections and prices.
 
-The observer may change which tests are available while the medium continues to evolve. The distinction
+A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) can decrease a column norm while overloading a row. [Changing when receipts are collected](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#switches) can also change the result. Both examples explain why the time of a test belongs to its specification.
+
+Refinement must preserve earlier handovers. [The joint argument](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) retains the internal equations and the boundary terms. Equality on one cyclic projection could hide a different full response.
+
+For physical time [the displacement before the return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) matters. The count of administrative steps does not supply that duration.
 at the end of this book is essential when using either a monotone archive amount or a purified readout.
 
 ## Sources and earlier formulations
@@ -1947,6 +1947,15 @@ For two comparable endpoints use only the interior events. Count strict pairs an
 
 For length $m$ per chain the counts are $10\binom m2$ and $10\binom m3$. A match of the pairs alone would accept the wrong order. These exclusions apply only to the indicated choices of event.
 
+**Two wires on the four-position clock.** Restrict the [two permutations](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py#L193-L224) to packets with each pair AB or BA. Gates 0 and 1 invert the control. Gates 2 and 3 conditionally invert the target. Starting with the control at site 0, end with the target one turn later. Form the interval by individual gate dependence. Both wires carry their own differences. Each conditional gate also passes a control difference to the target. The two additions cancel in the final bit, even though there is a path.
+
+| Order around the clock | Interior vertices | $f_2,f_3$ | After inserting a vertex on each interior edge |
+|---|---:|---|---|
+| 0, 1, 2, 3 | 4 | $5/12,1/12$ | $17/42,19/210$ |
+| 0, 2, 1, 3 | 5 | $3/10,1/30$ | $5/18,5/126$ |
+
+Restriction to the old vertices restores exactly the original order. The [two-wire test](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5978-L6035) has width two for any positive number of turns. Even counting only chains on each wire gives limiting lower bounds $1/4,1/24$. This rules out using those coordinates directly as a volume sample. [The next test](#0642-a-test-using-only-the-event-order) also handles interacting chains.
+
 **The measure must come from an independent registration rule.** On one coordinate region $\Omega^2\eta$ at constant intensity $\rho$ per physical volume and $\eta$ at intensity $\rho\Omega^4$ produce the same Poisson law in coordinates. Conformal rescaling preserves causal order. No count of chains can distinguish the resulting data. Separate the number of names, their Golden mass and the calibrated volume. Changing an encoding must not create new physical volume without a measured reason.
 
 **Sampling error.** For independent volume-uniform points in a flat diamond the pair kernel is half the indicator of comparability. Its variance is $9/400$ and the variance of its conditional mean given one point is $1/400$ by the two subinterval volumes in [§07.54](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure). Counting pairs that share one point gives
@@ -1958,3 +1967,83 @@ $$
 $$
 
 For $\tau=1/4$, a million points still give a standard deviation near $5.04$. Fixed-order chain statistics with bounded kernels have variance $O(1/N)$ under independent sampling because disjoint tuples are independent. Thus $N\tau^4\to\infty$ suffices in probability for both normalized count errors to vanish under these hypotheses. For the scalar means the common constant cancels and the field range is $O(\tau)$ on a smooth patch. The normalized weights have denominators converging to positive limits. A dependent sequence of D0 records needs its own error bounds and an actual rule for the physical endpoints.
+
+### Sampling two clock readings
+
+The [clock test in §07.55](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-clock-readings-per-event) needs volume averages of individual events. Suppose $N$ points are sampled independently and uniformly in physical volume. For bounded smooth fields and exact times, $N\tau^4\to\infty$ suffices for convergence in probability. Indeed the dimensionless times $A=a/\tau^2$ and $B=b/\tau^2$ are bounded, their half-sum has mean tending to $1/6$ and the estimated moments fluctuate by $O_P(N^{-1/2})$ before division by $\tau^2$. The same argument permits known bounded weights with nonvanishing mean if they correct the sampling measure.
+
+The constant matters. On a flat diamond with constant fields, differentiating the energy estimate times $\tau^2$ at the flat means gives the centred contribution of one point
+
+$$
+ \psi=-9000(A^2+B^2)-10800AB+6480(A+B)-1080 .
+$$
+
+The [flat integrals](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_clocks.py) give $\langle\psi^2\rangle=712800/7$. The linearized standard deviation of the energy estimate is about $319.1/(\tau^2\sqrt N)$. A single pass saves work. It still takes many points to resolve a small signal.
+
+For a deterministic comparison the errors in dimensionless moments must be $o(\tau^2)$. Uniform absolute errors $o(\tau^4)$ in both squared durations and $o(\tau^2)$ in the fields suffice with the correct measure and sample. A common constant clock factor preserves the zero test. A bias varying with the event need not. [Metric cell volumes and the cone boundary](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#comparing-one-issued-record-with-its-price) give an alternative on a regular grid.
+
+### When no volume sample is available
+
+[Five or seven geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature) avoid the choice of weights. The two radii must refer to the same launch directions. A change of order $r^2$ in their scalar products can contribute a finite false curvature after the two measurements are subtracted.
+
+There is a sharper limitation even with fixed directions. In flat space let $g_{ij}=g(v_i,v_j)$. Add $c\,t^4(g_{ij}^2-1)/3$ to every squared chord time at $t=r$ and $t=r/2$. The estimate of every scalar product is unchanged. The inferred sectional data become $c(1-g_{ij}^2)$, precisely those of $R_{abcd}=c(g_{ac}g_{bd}-g_{ad}g_{bc})$. The Bianchi identity and the unused chord still agree. Constant fields now give the false result $E=-3cg$. Even the same-ray times are unaltered.
+
+The [exact control](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py) uses $c=1$. It explains the fourth-order accuracy requirement on the squared times. A common change of unit acts on the radii as well. It cannot turn zero curvature into this signal.
+
+## 06.42 A test using only the event order
+
+**Pairs and triples can both be right on the wrong order.** Here is a finite example. Take 25 chains of nine vertices each. Choose 202 different ordered pairs of chains. Add one arrow per pair, from the last of the bottom $a$ vertices of the first chain to the first of the top $b$ vertices of the second. Use $(a,b)=(2,4)$ on 200 pairs, $(4,4)$ on one and $(2,2)$ on one. Take the transitive closure.
+
+The central vertices form an antichain of size 25. No chain can cross twice. Each added arrow contributes $ab$ pairs and $ab(a+b-2)/2$ triples. If $C_k$ counts strict chains in increasing order and $f_k=C_k/(N)_k$ uses the falling factorial, the [225 events](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_order.py) give
+
+$$
+ C_2=2520,\quad C_3=5352,\quad C_4=6019,\qquad
+ f_2=1/20,\quad f_3=1/2100,\quad f_4=6019/2495102400 .
+$$
+
+Count $C_4=\sum_{i<j}p_i q_j$ by its middle pair, using strict past and future sizes. The reference mean is $1/705600$. Substituting the first two fractions alone into §07.54 would return zero Ricci readings.
+
+### What a narrow order rules out
+
+The width is the maximum size of an antichain. It equals the least number of chains partitioning the events by [Dilworth's theorem](https://www.appliedcombinatorics.org/book/s_posets_dilworth.html). If width is at most $w\le N$, use $w$ chains, allowing empty parts. For $N=wq+s$, $0\le s<w$, define
+
+$$
+ M_k=(w-s)\binom qk+s\binom{q+1}k,\qquad W=w(w-1).
+$$
+
+This is the minimum from within-chain counts, by balancing lengths. The measured pair count makes the bound stronger. For $k\ge3$ and integer $0\le r\le(q-1)/2$,
+
+$$
+ C_k\ge M_k+W(k-1)\binom{r+1}k+
+ \binom r{k-2}\left(C_2-M_2-W\binom{r+1}2\right).
+$$
+
+**Proof.** For a cross pair $x<y$, let $i$ count predecessors of $x$ in its own chain and $j$ successors of $y$ in its chain. Extending on these two sides gives $\binom{i+j}{k-2}$ chains with exactly one crossing. Each has a unique crossing pair. Charge $\beta=\binom r{k-2}$ per cross pair. For each ordered pair of chains, at most $d+1$ pairs have $i+j=d$. The entire possible shortfall below this charge is at most
+
+$$
+ \sum_{d<r}(d+1)\left(\beta-\binom d{k-2}\right)
+ =\beta\binom{r+1}2-(k-1)\binom{r+1}k.
+$$
+
+It remains to balance $F(x)=\binom xk-\beta\binom x2$ on the lengths. The line through $F(q),F(q+1)$ lies below $F$ at every nonnegative integer. Indeed the second differences for the first binomial are $\binom j{k-2}$. To the right of $q+1$ these are at least $\beta$. For $x<q$, the excess of the first binomial over its line, divided by $\binom{q+1-x}2$, is the weighted mean of $\binom j{k-2}$ on $x\le j<q$ with weights $j+1-x$. The minimum occurs at $x=0$, since increasing $x$ shifts relative weight to the right. This minimum is $(2/k)\binom{q-1}{k-2}\ge\beta$ by the bound on $r$. The same quotient for $\binom x2$ is one. Summing the supporting line proves the inequality.
+
+### The sharp threshold for pairs and triples
+
+Suppose $N$ grows and $f_2\to1/20$. Put $w=24$, $r=\lfloor N/100\rfloor$ and $k=3$. The bound gives $\liminf f_3\ge26407/54000000>1/2100$. Hence at least **25 chains** are needed for both limits. If $f_4\to1/705600$ as well, using $w=35$, $r=\lfloor3N/400\rfloor$ and $k=4$ requires at least 36 chains.
+
+To attain the first threshold, put equal meshes on 25 chains of length $1/25$ in units of total mass. Join two different chains in the stated order when the distances $x$ from the bottom of the first and $y$ from the top of the second obey $x/a+y/b<1$. Use $(a,b)=(1/100,1/100)$ on 100 ordered pairs and $(7/500,1/140)$ on the other 500. Both distances are less than half a chain, so no two crossings compose. Each triangle adds area $ab/2$ to $f_2$ and integral $ab(a+b)/6$ of $x+y$ to $f_3$ in the limit. Adding the within-chain terms $1/50$ and $1/3750$ gives exactly $1/20$ and $1/2100$. Even the within-chain fourth fraction tends to $1/375000$, above the reference.
+
+### How unlikely is a small width?
+
+Fix the interval and condition on $N$ independent volume-uniform points in a flat four-dimensional diamond. For $k\le N$ the [flat chain integral, Eq. (9)](https://arxiv.org/pdf/1212.0631#page=5) gives $\chi_k=\mathbb E f_k=6\cdot12^{k-1}/[k(2k-1)!(2k+1)!]$. An unordered group of $k$ labels is a chain with probability $k!\chi_k$. Disjoint groups are independent. Counting partitions into $w$ nonempty chains therefore gives
+
+$$
+ \Pr(\mathrm{width}\le w\mid N)
+ \le\frac{N!}{w!}\binom{N-1}{w-1}\chi_q^{w-s}\chi_{q+1}^s .
+$$
+
+Indeed one can split a smaller cover to size $w$. For each ordered composition of $N$ the expected number of labelled partitions is $N!\prod_i\chi_{n_i}$. The ratios $\chi_{k+1}/\chi_k$ decrease, so balancing maximizes the product. Divide by $w!$ and bound the probability of at least one partition by its expected count.
+
+For $N=225$ and $w=25$ this is below $3.15\cdot10^{-140}$. The bound is for a fixed sampling model and a fixed test. Selection after searching intervals, correlations or a different measure require their own analysis. The [order command](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#проверить-только-порядок) needs no clock to falsify this specific sampling model. A compatible order alone supplies neither volume nor a dynamical law.
+
+For example, pass `{"N":5,"edges":[[0,1],[0,2],[1,3],[2,3],[3,4]]}` as the contents of `order.json` to `interval.py --order order.json`. The two chains `(0,1,3,4)` and `(2)` cover all events. The incomparable pair `(1,2)` proves that one chain cannot suffice.

@@ -4,7 +4,7 @@ Three questions separate a finite calculation from a particle prediction.
 
 1. **What is the state?** Give the space, transition and detector. Explain which records survive.
 2. **What selects the state?** Give the admissible alternatives and a score fixed before comparison. Show why this score applies.
-3. **What is measured?** Supply the map to an observable and the calibration. [Two scalar fields](#0425-distinguishing-a-matter-weight-from-a-volume-term) illustrate when a relative weight can be measured.
+3. **What is measured?** Supply the map to an observable and the calibration. [Two scalar fields](#0425-distinguishing-a-matter-weight-from-a-volume-term) illustrate when a relative weight can be measured. [Three pairs of readings](#0426-two-wave-equations-from-the-shape-of-a-curve) test both waves on a regular field curve.
 
 For example, the two cycles of lengths four and three give two exponents. Assigning them to three particles still needs another datum (§04.8). A degree count alone cannot supply it.
 
@@ -1080,7 +1080,7 @@ This [dilation](../04_CERTIFICATES/vp_edge_alpha_trace_constructive.py) realizes
 
 ## 04.25 Distinguishing a matter weight from a volume term
 
-The two scalar scales in [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) have fixed independent readings. Consider two explanations of an observed metric error. The [payment ambiguity](../02_REGISTRY/gr_assembly/reviews/same-gain-returns-do-not-fix-source.md) gives opposite changes to their weights at the same total gain. A missing variation of the volume gives an error proportional to the metric. The following test separates them.
+The two scalar scales in [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) have fixed independent readings. Consider two explanations of an observed metric error. The [payment ambiguity](../02_REGISTRY/gr_assembly/reviews/same-gain-returns-do-not-fix-source.md) gives opposite changes to their weights at the same total gain. A missing variation of the volume gives an error proportional to the metric. The [early and coherent readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) rule out that freedom on the admitted two-pass clock. The following test separates these errors in observations or proposed changes of the clock.
 
 Write $J_a=d\Phi_a\otimes d\Phi_a$ and $T_a=3(J_a-\tfrac12\operatorname{tr}_g(J_a)g)$. For this test suppose the measured error relative to equal weights has the form
 
@@ -1095,9 +1095,74 @@ $$
                          \tfrac34r\operatorname{tr}_g D_J .
 $$
 
-The [interval moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) give $J_a(u,u)$ and $\operatorname{tr}_gJ_a$ by applying the variance formula to each field separately. Use other directions to test the same two coefficients. An interval with $U(u,u)=0$ cannot identify $r$ this way. Require a measured lower bound on the denominator before using noisy data.
+The [interval moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) give $J_a(u,u)$ and $\operatorname{tr}_gJ_a$ by applying the variance formula to each field separately. Use other directions to test the same two coefficients. An interval with $U(u,u)=0$ cannot identify $r$ this way. Require a measured lower bound on the denominator before using noisy data. Alternatively use the field slopes on the [five geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature). The square on the rest ray estimates each longitudinal component and the signed weighted sum of squares estimates its trace.
 
 If **all** directions fail, $D_J$ is proportional to $g$. Its rank is at most two, whereas $g$ has rank four. Hence $D_J=0$ and the two gradients agree up to sign, including zero and null gradients. Conversely, this equality makes every value of $r$ invisible in the metric. The [extra expanding branch](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) has this degeneracy, while two unequal null slopes need not. This is an identification test for the stated form of $E$. The scalar equations and the origin of each physical coefficient remain independent checks.
+
+## 04.26 Two wave equations from the shape of a curve
+
+**What can the metric miss?** Use the smooth fields of [§07.53](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) after the internal equations. Put $\Phi=(\log\ell_0,\log\ell_{15})$, $b=\Box_g\Phi$ and write $R$ for the spacetime scalar curvature. Suppose first that the metric equation $E=0$ holds throughout the region. Then the two wave equations follow automatically wherever $d\Phi$ has rank two. At rank one there is one possible error, normal to the curve traced by the fields. Its **vector**, in the two original field coordinates, is
+
+$$
+ 3b=R K,\qquad K=\frac{d^2\gamma}{ds^2},
+$$
+
+where $\gamma$ is the field curve with Euclidean arc length $s$. A straight curve gives both waves. So does any bend carried by a null gradient. The [two circles](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#identical-fields-along-a-clock) have equal bending and different $R$.
+
+### Proof and the missing parallel component
+
+By Bianchi, $(\operatorname{div}_g E)(X)=-3 b\cdot d\Phi(X)$ for every $X$. This proves the rank-two assertion. Work on an open patch of constant rank one. Use one field with nonzero differential as a coordinate. The other is independent of all the remaining coordinates, so locally $\Phi=\gamma(s)$ with $ds\ne0$. Write $T=\gamma'$ and $J=ds\otimes ds$. Direct differentiation gives
+
+$$
+ b=T\Box_g s+K\,\operatorname{tr}_gJ,\qquad
+ T\cdot K=0,\qquad 3\operatorname{tr}_gJ=R+\operatorname{tr}_g E.
+$$
+
+The last equality is the trace of the metric residual. The first is the chain rule for the wave operator, obtained by contracting the Hessian with $g^{-1}$ of signature $(+---)$ (compare the [Riemannian composition formula, Lemma 1.1.5](https://d-nb.info/138522679X/34#page=18)). Thus along **any** smooth path of velocity $X$ with $V=d\Phi(X)\ne0$,
+
+$$
+ 3b=(R+\operatorname{tr}_g E)K
+     -(\operatorname{div}_g E)(X)\frac{V}{|V|^2}.
+$$
+
+Indeed $V$ spans the tangent line. Bianchi fixes the projection of $3b$ onto this line. Both terms are unchanged by a regular reparametrization. This proves the formula for $E=0$. Conversely, every unit-speed bending of a single harmonic field $s$ preserves $J$ and hence the metric equation. The new pair solves the waves exactly when $RK=0$.
+
+At rank zero on an open set the fields are constant. The open sets of locally constant rank together are dense, since in every open set a nonzero minor of maximal rank stays nonzero nearby, or the rank is zero throughout. Continuity of $b$ extends the zero test across rank changes. Do not divide by a small speed at a critical point or infer rank one from one path.
+
+### Three readings without a time calibration
+
+Take the two positive scales at three ordered events on a regular path, with the centre between the other two. Compute componentwise
+
+$$
+ A=2\frac{\ell_- -\ell_c}{\ell_-+\ell_c},\qquad
+ B=2\frac{\ell_+ -\ell_c}{\ell_++\ell_c},\qquad D=B-A,\quad P=I-\frac{DD^\top}{D^\top D}.
+$$
+
+Each ratio is $2\tanh(\Delta\Phi/2)=\Delta\Phi+O(|\Delta\Phi|^3)$. For $E=\lambda g$ on the patch the [rational estimator](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/delivery.py) is
+
+$$
+ \widehat K=\frac{P(A+B)}{-A\cdot B},\qquad
+ \widehat{3b}=(R_c+4\lambda_c)\widehat K
+              -(\lambda_+-\lambda_-)\frac{D}{|D|^2}.
+$$
+
+Here $\operatorname{div}_g E=d\lambda$. The two scale units cancel separately. Reversing the event order preserves the result. Require $A\cdot B<0$ and resolve both chords above noise.
+
+To see convergence, orient the curve along the path. For successive arc lengths $a,c>0$ shrinking to zero,
+
+$$
+ A=-aT+a^2K/2+O(a^3),\qquad B=cT+c^2K/2+O(c^3).
+$$
+
+Use $P(A+B)=2\det(B,A)(-D_2,D_1)/|D|^2$ in coordinates $1,2$. The determinant is $ac(a+c)\det(T,K)/2+O(ac(a+c)^2)$ and $-A\cdot B\sim ac$. Hence $\widehat K=K+O(a+c)$ even for unequal spacings. The second quotient gives the signed derivative along the tangent. For a smooth symmetric step $\pm h$ the errors are $O(h^2)$ by parity and Taylor expansion. With comparable spacings of order $h$, errors $o(h^2)$ in the scales and $o(h)$ in the two endpoint values of $\lambda$ suffice for convergence at a fixed nonzero speed.
+
+These are limits. Even with the metric fixed, reflecting a circular arc in its chord preserves its two endpoint readings and all kinetic tensors, while changing the curvature vector. The metric condition, the rank and the regularity have to be checked independently. The [integer comparison](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py) keeps both signs and tests the two sectors before combining them.
+
+### Comparing the two field conventions
+
+In the [circle and line calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L22-L24) the logarithms are rotated by $U=\tfrac15\left(\begin{smallmatrix}3&-4\\4&3\end{smallmatrix}\right)$. In the [unrotated comparison](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L7239-L7323) the signed price has the opposite sign to the action $W$. First restore the sign of $W$. If $x_a$ is the local derivative density with respect to $\ell_a$, the covector in log coordinates is $z_a=\ell_a x_a$. Its limit is $3\det(e)b_a$ by §07.53. Thus $z'=Uz$ in the limit, while $x'=Ux$ generally fails.
+
+At the common centre of the circle $|z|^2\to 2$ in either convention. For both signs at $n=256,1024,4096$ the [finite error](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#три-показания-двух-полей) $\|z'-Uz\|_\infty$ is below $3/(4n^2)$ for the circle and the line. Omitting the factors $\ell_a$ gives an error above $1/10$ for the circle on every tested mesh. This comparison does not rotate the physical addresses or exchange their payment rights.
 
 ## Apparatus — sources & open obligations
 
