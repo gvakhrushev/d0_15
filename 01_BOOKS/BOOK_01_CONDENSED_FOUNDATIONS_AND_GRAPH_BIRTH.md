@@ -515,15 +515,15 @@ The negative root of `p²+p−1` is `−φ`. For the reciprocal variable satisfy
 \psi=1-\varphi=\frac{1-\sqrt5}{2}.
 ```
 
-The direct and return branch weights are therefore
+The two weights are $p_+=\varphi^{-1}$ and $p_-=\varphi^{-2}$, with $p_++p_-=1$.
 
-```math
-p_+=\varphi^{-1},
-\qquad
-p_-=\varphi^{-2},
-\qquad
-p_++p_-=1.
-```
+**Can the length assumption be dropped?** Name the more likely outcome A. With $x=\Pr(A)$, the signed sums of the two masses form $G_x=\mathbb Z+\mathbb Zx$. If repeated trials have the same independent split, the two names AA, AB generate $xG_x$. [Book 06 §06.6.A](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) proves that $xG_x=G_x$ selects $p$. The requirement is exact reuse of both integer comparisons. A common rational span would miss a lost factor of two.
+
+- At $x=2-\sqrt2$, $x^2=4x-2$ gives $xG_x\subsetneq G_x$. The constant term of every element of $xG_x$ is even. The old total 1 cannot be recovered.
+- At $x=1/\sqrt2$, $2x^2=1$ gives $G_x\subsetneq xG_x$. The new mass $1/2$ has no integer representation in $G_x$. Even so the forward error can tend to zero. Write $(1-\sqrt2)^n=A_n+B_n\sqrt2$. Then $A_n$ is odd and $x^2-[(1-A_n)/2-B_nx]=(1-\sqrt2)^n/2$.
+- Dropping the choice of the larger branch admits $x=\sqrt2-1$, since $x^2=1-2x$ and $1=x(2+x)$.
+
+The number of available generators matters. For $r+r^3=1$ in $(0,1)$ the larger share $r$ preserves $\mathbb Z+\mathbb Zr+\mathbb Zr^2$ because $1/r=1+r^2$. The cubic has no rational root. For the broader problem of refining Bernoulli measures, [Akin, Dougherty, Mauldin and Yingst, Thm. 6.8](https://sites.math.unt.edu/~mauldin/papers/no142.pdf#page=47) characterize invertibility of both weights in $\mathbb Z[r]$. Here we test one branch on the original two generators.
 
 The detector asymmetry quantum is the centered half-gap
 
@@ -531,7 +531,7 @@ The detector asymmetry quantum is the centered half-gap
 \delta_0=\frac{p_+-p_-}{2}=\frac{\sqrt5-2}{2}=\frac1{2\varphi^3}.
 ```
 
-The full gap is `φ⁻³`. Keep the factor of two when using the half-gap `δ₀`. Both identities follow by substituting the exact root.
+The full gap is `φ⁻³`. Keep the factor of two when using the half-gap `δ₀`. Both identities follow by substituting the exact root. One can also test the return inside A with an actual event. Keep $x^2\in G_x$ and ask for a bounded fresh reading of conditional probability $u$ with $xu=1-x$. The first condition keeps every finite event in $G_x$ by induction. Then $1=x(1+u)$ provides the inverse. Conversely at $p$ a single fresh A works ([`finite_split_iff_golden`](../03_FORMALIZATION/D0/Phi.lean)). The cubic example above passes the event test with two fresh A's, but fails $x^2\in G_x$.
 
 ### 01.6.0 Which assumptions give superposition? [^b01-23]
 
@@ -568,7 +568,7 @@ The alternatives below change at least one rule in §01.6.
 | `p+p^α=1` for nonintegral `α` | new weighting rule beyond integer repetition |
 | `p+q=1` with independent `q` | return weight supplied separately |
 
-These alternatives are excluded within the stipulated grammar. A physical use must explain why that grammar applies.
+These alternatives are excluded within the stipulated grammar. A physical use must explain why that grammar applies. All these tests compare labels at a fixed resolution. Even for $p$, signed sums include $p(1-p)=2p-1$, smaller than either original mass. Nonnegative copies alone cannot make it.
 
 ### 01.6.1a Routes to `\varphi` and their shared premises [^b01-27]
 
@@ -2677,6 +2677,39 @@ There is a simple test even when the processor may drop outcomes. Suppose the tw
 For a [staged protocol](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#4-как-проверять-протокол-по-стадиям), marginalize all future outputs before checking a prefix. Later choices cannot change the law already received. In addition, the local action must be a function of the actual predecessors available to its holder. A perfectly reversible global permutation may fail this second test. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) applies the distinction to causal order.
 
 The input distribution matters even for a deterministic clock. In the [four-position calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py), two permutations $P,R$ of 65,536 words disagree on 65,280 successors. The answers $[y=Px]$ and $[y=Rx]$ differ on two values of $y$ for each such $x$. The fraction is $255/8388608$ on independent uniform pairs but $255/256$ on uniform pairs $(x,Px)$. A small error measured on independent inputs may thus miss most errors on actual continuations. See the [order of events in the same two routes](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points).
+
+### What can fresh letters reconstruct?
+
+Keep just the fact that two independent letters were different. The lost names AB and BA have equal mass $p^3$. There are two questions one can put to this holder.
+
+* **Which order occurred?** The signal is constant across the two histories. Even unlimited independent randomness leaves average error $1/2$ for equal priors. With at most $N\ge1$ fresh letters the best worst-case error is $1/2+p^{3N}/2$, by [Book 00 §00.3b](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003b-symmetrizing-the-golden-source-exact-price-and-parity-uniqueness). The two conditional errors are $q$ and $1-q$.
+* **Draw another name with the right frequencies.** A fair coin would suffice. A deterministic choice from those $N$ letters misses the conditional law in total variation by at least $p^{3N}/2$, attained by [parity](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) (`GoldenAddress.parity_optimum`). Multiplied by the probability $2p^3$ of this label the contribution is $p^{3N+3}$. With unbounded time one can read pairs until the first unequal pair. Its two orders are equiprobable, and the stopping time has no finite upper bound.
+
+Here and below a new trial uses independent A, B of probabilities $p,p^2$. A refusal counts as an outcome. A rule based on fresh letters and a supplied label can be tested by repeating the preparation without any access to the lost word.
+
+**A binary answer.** The exact probabilities of bounded deterministic tests are the elements of $G=\mathbb Z+\mathbb Zp$ between zero and one. Each branch preserves $G$ because $p^2=1-p$. For the converse ask for the less likely answer, of probability $z=a+bp\le1/2$. If $|b|\le1$ only $0$ and $p^2$ are possible. Otherwise put the entire answer inside A. Its new conditional probability is
+
+$$
+ z/p=(a+b)+ap,\qquad |a|\le1/2+p|b|<|b|.
+$$
+
+Repeat with the new less likely answer and take complements as needed. Only one branch ever needs another letter. This is the construction in [`finite_event_iff`](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean).
+
+**A list of answers by a given deadline.** Charge 1 for A and 2 for B, with the full charge due before each letter is available. Only completed letters may be used. Fix $D=n+1\ge2$. For each requested mass $z_i=a_i+b_i p$ compute
+
+$$
+ (u_i,v_i)=T^n(a_i,b_i),\qquad T(a,b)=(a+b,a).
+$$
+
+A finite probability list is attainable by $D$ exactly when it has such integer representations and all resulting counts are nonnegative. Stop each word on first reaching cost $n$. There are $F_{n+1}$ words of cost $n$ and $F_n$ of cost $n+1$, where $F_0=0,F_1=1$. An earlier decision can be extended to this cut. Splitting a word of cost $n$ would let a B child miss the deadline. The identity $z_i=u_i p^n+v_i p^{n+1}$ follows by repeated division by $p$. Irrationality makes the counts unique. They add to the available counts since $\sum_i z_i=1$, so disjoint allocations always work.
+
+The first successful $D$ is the least deadline. A constant answer takes zero work. For every positive mass in $G$ both counts eventually become positive since $u_i/F_{n+1}=a_i+b_i F_n/F_{n+1}\to z_i$ and $v_i$ is the previous first count. A zero mass uses no words.
+
+**Can a holder sample the addresses inside a label?** Consider a positive label of mass $x$ from such a cut. To give a particular old word of cost $m$ its correct share a fresh test must have probability $p^m/x$. This is possible precisely when $x=p^j$ for an integer $0\le j\le m$. Thus one requested word already tests the label. When the test succeeds the entire conditional list lies in $G$, and the preceding allocation realizes it at a finite new deadline.
+
+Here is why. Both $p$ and $1/p=1+p$ belong to $G$. Existence of that test puts $x$ and $1/x$ in $G$. Every $y=c+dp$ satisfies $y^2=d^2+cd-c^2+(2c-d)y$. Applying this to $x$ and its inverse gives the two equations in [Book 06 §06.6.A](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split). Consequently no such $x$ is strictly between $p$ and 1. Divide by $p$ repeatedly, keeping both elements in $G$. The bound $x\ge p^m$ ensures that one reaches 1 within $m$ divisions. Conversely $p^{m-j}$ is the mass of $m-j$ successive A's. See [`exact_address_iff`](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean).
+
+The mixed label $2p^3$ fails this test. Its inverse is $(3+2p)/2$, outside $G$. The price of producing a new label, including the extra work forced by a shortage of whole words, is computed in [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#minimum-work-with-several-words-per-answer).
 
 ## Apparatus — sources & open obligations
 

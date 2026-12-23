@@ -1055,15 +1055,15 @@ The proposed correction to the inverse coupling is
 \alpha_{D0}^{-1}=\alpha_{top}^{-1}+\varphi^{-17}\bigl(1+h_{KS}\,\sin\theta_{seam}\bigr)\simeq137.035999151.
 ```
 
-Each ingredient has a different status.
+**Which crossings count?** Under $m/n=12/5$ and $m+n=17$ the only integer address is $(12,5)$ (`D0-SEAM-RETURN-ADDRESS-RIGIDITY-001`). The second equation already supplies the total. Here is a test that avoids using it.
 
-- **Depth.** The identities `φ⁻⁵=φ⁵−11`, `φ⁻¹²=322−φ¹²` and `L₁₇=L₁₂L₅+L₇` relate returns of the same toral map (`D0-TORAL-COMPOSITION-SEVENTEEN-001`). Identifying the physical transport with that twelfth return remains open.
+- **Depth.** Suppose a recorded traversal uses twelve crossings once each and multiplies their weights. For each crossing test both translations of [Book 06 §06.6.A](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) on its larger branch. Then [`heavy_branch_product`](../03_FORMALIZATION/D0/Phi.lean) gives $p^{12}$ without assuming equal weights. With the fifth return this gives $p^{17}$, consistent with $\varphi^{-5}=\varphi^5-11$, $\varphi^{-12}=322-\varphi^{12}$ and $L_{17}=L_{12}L_5+L_7$ (`D0-TORAL-COMPOSITION-SEVENTEEN-001`). An actual traversal, product law and both translations still need evidence.
 - **Rate.** The rotation preserves norms (`D0-SEAM-HOLONOMY-001`). `D0.Spectral.SeamRateImport` uses `h_KS=log φ` from the toral model. `D0-IF-KS-FORMULA-FIX-001` supplies the radius. Book 01 §01.21.4 states the entropy assumptions.
 - **Angle.** With `π₀=(6/5)φ²` the product `2π₀(2−φ)` equals `12/5` (`D0-PI0-DISCRETE-ANGLE-001`, `D0.Geometry.Pi0DiscreteAngle`).
 - **Channel.** For $U(\theta)=\cos\theta\,I+\sin\theta\,G$, a linear detector $L$ reads $\sin\theta$ for all angles exactly when $L(I)=0$ and $L(G)=1$. Evaluate at $0,\pi/2$ for necessity. The entries $(1,0)$ and $(0,1)$ have opposite signs ([sine_detector](../03_FORMALIZATION/D0/Spectral/SeamHolonomy.lean), `D0-Q8-SIN-CHANNEL-001`). The measurement must fix the orientation and scale.
 - **Linear response.** For `N=[[0,1],[0,0]]` we have `N²=0` and `(I+sN)(I+tN)=I+(s+t)N`. The row sum is `1+s` (`D0-ALPHA-HOLONOMY-LINEAR-FORM-001`, `D0.Spectral.SeamTransportLinear`). Truncating a three-cycle to one crossing is extra input. Its [additive response](../03_FORMALIZATION/D0/Matter/TickS3BaryonAsymmetry.lean) is $3\delta_0$ exactly when the weights sum to three (`D0-BARYON-ASYMMETRY-DELTA0-001`). Unit weights and the normalized sizes $(9,11,13)/11$ give the same total.
 
-**Selection.** `D0-ALPHA-SEAM-FORM-FORCED-001` remains open. `vp_alpha_seam_form_forced.py` separates seven named alternatives. The multiplication of the two return factors, import of the toral rate (`D0-FIBONACCI-IF-FORCING-001`) and exhaustion of admissible alternatives require their stated hypotheses. The PMNS proposal in Book 04 uses different powers of `δ₀`.
+**Selection.** The product alone permits eleven weights $w=2/3$ and a twelfth $u=p(p/w)^{11}$ with $0<u<p<w<1$. This [exact control](../04_CERTIFICATES/vp_alpha_seam_form_forced.py) realizes the freedom in `D0-SEAM-CROSSING-WEIGHT-001`. The seven other formulas tested there miss the rounded value. Neither that comparison nor the toral rate (`D0-FIBONACCI-IF-FORCING-001`) establishes physical uniqueness. `D0-ALPHA-SEAM-FORM-FORCED-001` stays open. The PMNS proposal in Book 04 uses different powers of $\delta_0$.
 
 **Comparison.** `vp_seam_holonomy_alpha.py` gives `137.035999150979` (`D0-ALPHA-HOLONOMY-002`). The four tested changes of channel, response or depth each miss both references by more than `10⁻⁵`. They leave selection among other admissible rules open.
 

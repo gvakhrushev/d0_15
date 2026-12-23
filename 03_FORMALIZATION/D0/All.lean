@@ -620,6 +620,7 @@ import D0.Representation.CouplingAxisReadout
 import D0.Representation.FinitePathRepresentation
 import D0.Representation.FiniteProtocolClock
 import D0.Representation.GenerationGradingPresentCoreMaximality
+import D0.Representation.GoldenAddress
 import D0.Representation.GoldenCoherentMemory
 import D0.Representation.GoldenCoherentReadout
 import D0.Representation.GoldenOrderInterferometer

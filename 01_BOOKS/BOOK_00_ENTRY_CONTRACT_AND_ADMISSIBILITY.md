@@ -242,7 +242,7 @@ x=\frac1p=\varphi,
 \varphi^2=\varphi+1.
 ```
 
-The corresponding half-difference of weights is
+[Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) recovers these weights without specifying a return length. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-precisely-must-the-two-probabilities-be-known) treats finite precision. The corresponding half-difference is
 
 ```math
 \delta_0=\frac{\varphi^{-1}-\varphi^{-2}}{2}=\frac{\sqrt5-2}{2}.

@@ -46,15 +46,16 @@
       "verdict": "For positive x, x = 1 + 1/x becomes p + p² = 1 under p = 1/x. The choice of unit digit is decisive."
     },
     {
-      "section": "§01.6.1a §01.6.1c",
+      "section": "§01.6 §01.6.1a §01.6.1c §06.6.A",
       "object": "Branch count from the positive root",
       "claim_ids": [
         "D0-FOUND-001",
+        "D0-PORT-GOLDEN-SPLIT-BRIDGE-001",
         "D0-P-DEGREE2-EXHAUSTION-001",
         "D0-DETECTION-QUADRATIC-001"
       ],
       "independent": false,
-      "verdict": "A two-dimensional rational span still contains arbitrarily many distinct powers of p. It does not count available comparisons or independently choose a two-label detector."
+      "verdict": "An independent repetition of a given binary split takes G = Z + Zx to xG after the larger answer. Exact equality of these groups gives the golden weights, and conversely. An equivalent operational test asks for x^2 in G and one bounded event of total mass 1-x inside the larger outcome. A common rational span misses the index-two counterexample in Book 01. The group test needs operational justification and cannot supply the binary detector, select a physical port or count as a second observation of the same quadratic."
     },
     {
       "section": "§01.14",

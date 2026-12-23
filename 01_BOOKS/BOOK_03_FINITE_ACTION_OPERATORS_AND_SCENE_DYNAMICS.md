@@ -1315,23 +1315,60 @@ $$
 
 Indeed the correct amplitude is $p\gamma+p^2\sum_x\mu_x f_x$. Every component orthogonal to the old input counts against it. The second reading measures relative spread. Scaling the entire list leaves it unchanged.
 
-**A sharp finite test.** Suppose in addition that each $F_i^2$ is an integer power of $p$. Integral charges and credits with the word masses of (Ск27) suffice. Set $a=\min_i\pi_i=p^2\min_x\mu_x$. Then every factor is one if
+**A sharp finite test.** Only a gap around one matters. Fix $0<r<1$ and suppose
+
+- every squared factor below one is at most $r$,
+- if $\gamma^2>1$, then $\gamma^2\ge1/r$.
+
+The $f_x^2$ above one need no separation. Keep the prefix work bound $\sum_x\mu_x\log f_x^2\le0$ from the same code. With $a=\min_i\pi_i=p^2\min_x\mu_x$, every factor is one if
 
 $$
- \rho < \frac{a(1-a)(1-\sqrt p)^2}{1-a+ap},
- \qquad P<\frac{1}{1+p^2}.
+ \rho < \frac{a(1-a)(1-\sqrt r)^2}{1-a+ar},
+ \qquad P<\frac{1}{1+pr}.
 $$
 
-To prove this, divide a nonconstant list by its maximum. Entries below one have total mass $u\in[a,1-a]$ and mean $m\le\sqrt p$ within that group. Replacing them by $m$ preserves the mean and decreases the second moment or leaves it fixed. Thus
+The early test gives $Z>r$, so at least one $f_x$ is at least one. Suppose some entries of $F$ are below one. Split off these entries, of total mass $u\in[a,1-a]$. Replacing each group by its mean leaves the numerator $(\mathbb E_\pi F)^2$ unchanged and can only lower the second moment. Divide both means by the larger one. The other mean becomes $m\le\sqrt r$. Hence
 
 $$
  \rho\ \ge\ \frac{u(1-u)(1-m)^2}{1-u+um^2}
- \ \ge\ \frac{a(1-a)(1-\sqrt p)^2}{1-a+ap}.
+ \ \ge\ \frac{a(1-a)(1-\sqrt r)^2}{1-a+ar}.
 $$
 
-The last bound uses $u(1-u)\ge a(1-a)$ and $1-u+um^2\le1-a+ap$. The first strict test therefore forces a common factor. The logarithmic bound above gives $Z=\gamma^2\le1$. The second test gives $Z>p$, so $Z=1$. All the transition equalities and the normalized price comparison above follow under the same work assumptions at **both** settings.
+Here $u(1-u)\ge a(1-a)$ and $1-u+um^2\le1-a+ar$. The contradiction excludes every entry below one. The logarithmic bound then forces all $f_x=1$. If $\gamma>1$, separate the $f_x$ from $\gamma$ and use the same inequality with $m=1/\gamma$. Thus $\gamma=1$. The transition equalities and the normalized price comparison follow under the same work assumptions at **both** settings.
 
-Both thresholds are attained in the weight model. Put $\sqrt p$ at one least probable entry and one elsewhere, or put $\sqrt p$ everywhere. For a conditional word of length $j$ the least mass is $a=p^{2j+2}$. At $j=4$ the first threshold is about $0.000370$, at $j=16$ about $3.59\cdot10^{-9}$. A trial with no observed errors gives no deterministic upper bound on their probability.
+The two thresholds are attained in this weight model. Put $\sqrt r$ at one least probable entry and one elsewhere, or put $\sqrt r$ everywhere. Without the gap on $\gamma$ one can change it alone by an arbitrarily small amount. Without the lower gap on the $f_x^2$ one can move a single $f_x$ just below one.
+
+**Which gap is available?**
+
+1. For integer powers $F_i^2=p^{k_i}$, take $r=p$. Integral charges and credits with the word masses of (Ск27) suffice. For conditional words of length $j$ the least mass is $a=p^{2j+2}$. The threshold on $\rho$ is about $0.000370$ at $j=4$ and $3.59\cdot10^{-9}$ at $j=16$. The trial counts below use this case.
+2. If each squared factor is the probability of a nonempty event on $N\ge1$ independent golden letters, take $r=1-p^{2N}$. Missing one word costs at least the mass of the all-B word.
+3. If each squared factor is a ratio of two positive event probabilities on at most $N$ such letters, take $r=1-p^{3N-1}$. Shorter words can be extended without changing their probabilities. This case allows overlapping events and passes the inverse test on $\gamma^2$ by interchanging the events.
+
+These last two cases require the stated representation of the actual squared factors. Finite storage alone gives no gap.
+
+**Why the exponent changes for ratios.** Let $U<V$ be event masses on $N$ letters. Write $d=p^{3N}$. In the proof of [Book 00 §00.3b](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003b-symmetrizing-the-golden-source-exact-price-and-parity-uniqueness), replace the signs by the difference of the two indicators. The coefficients can now vanish. The algebraic norm of $V-U$ is still a nonzero integer. Conjugation $p\mapsto-\varphi$ gives $|(V-U)'|\le1/d$. Thus $V-U\ge d$, with equality only for complementary parity events. In that case $V=(1+d)/2\le p$.
+
+Otherwise $y=(V-U)/d>1$ belongs to $\mathbb Z[p]$ and $|y'|\le1$. If $y<\varphi$, the integer $yy'$ has absolute value one. The integer trace $y+y'$ would then lie strictly between 2 and 3 or strictly between 0 and 1. Hence $y\ge\varphi$. In both cases
+
+$$
+ \frac{V-U}{V}\ \ge\ \varphi d=p^{3N-1}.
+$$
+
+The coefficient $\varphi$ works uniformly in $N$ and cannot be increased. To see why it is approached at large depths, use the auxiliary law $P_*$ with the two letter probabilities exchanged. Under conjugation, the mass of a word becomes $(-1)^{\#A}P_*(w)/d$. Start with the event B. On four independent blocks replace the event by “both first blocks pass or both last blocks pass”. Its probability changes by $g(t)=2t^2-t^4$. Under $P_*$ the probability stays $p$. Under the original law it starts at $p^2$ and tends to zero since $0<g(t)<t$ for $0<t<p$.
+
+At depth $N=4^k$ include every word outside the resulting event in both selections. Inside, divide by parity. The signed difference has conjugate $p/d$ up to sign, hence absolute value $\varphi d$. Both masses tend to one. The [integer calculation](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) counts all event masses with multiplicities through $N=6$ and checks this construction through $N=1024$.
+
+**When the deadline counts work.** For the [cut at cost $n$](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct), use $D=n+1$ and $n\ge2$. In place of the bound for $N$ letters there is a sharp value at each such deadline. Put
+
+$$
+ d_D=p^{2n},\qquad V_*=1-\min(F_{n-1}p^n,F_np^{n+1}).
+$$
+
+Then $V-U\ge d_D$ and $(V-U)/V\ge d_D/V_*$. Both are attained together, so ratios use $r=1-d_D/V_*$. For $D=2$ direct inspection of $0,p^2,p,1$ gives minimum gaps $p^3,p^2$, respectively.
+
+Indeed $V-U=p^n(a+bp)$ with $|a|\le F_{n+1}$ and $|b|\le F_n$. Write $(a,b)=M u_n+L u_{n+1}$ in the integer basis $u_n=(F_{n-1},-F_n)$, $u_{n+1}=(F_n,-F_{n+1})$. The determinant alternates between 1 and $-1$ by the Fibonacci recurrence. The value of $u_n$ in the basis $1,p$ is $(-1)^n p^n$. Thus $|V-U|=d_D|M-pL|$. If $L\ne0$, the bound on $b$ forces $M$ and $L$ to be nonzero with opposite signs. The gap is at least $\varphi d_D$ unless the difference vector is $\pm u_n$.
+
+At the smallest gap, put $F_{n-1}$ words of cost $n$ in one event alone and $F_n$ of cost $n+1$ in the other alone. Include all remaining words in both. This maximizes $V$ at $V_*$. Since $F_{n-1}p^n\le p^2$ by induction, $V_*\ge p$ and the larger gaps cannot give a smaller ratio. The same [integer test](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) compares every pair of adjacent masses through $D=12$.
 
 **A fixed statistical test.** On one preselected setting use independent repetitions of each experiment with unchanged probabilities. Accept the calibration only if both of the following happen.
 
@@ -1351,6 +1388,54 @@ Prepare two independent streams of $M$ possible answers. With probability $(1-g)
 At $j=16$ the lower bound still exceeds $0.05$ at $M=820{,}979{,}828$. The fixed rule above uses $835{,}352{,}943$ trials in all and accepts the all-one list with probability above $0.96$. The gap is under $2\%$. This comparison concerns a model allowing the rare change. Reading a chosen address directly or measuring more than the two bits is a different experiment.
 
 **Why the qualifications matter.** With continuous charges, a common factor just below one passes both finite tests. Even on the grid, changing only the rarest $f_x$ to $p^k$ makes $\rho\le a$ and $0\le P-p\le pa/(1-a)$ for every $k\ge0$. The mean extra charge on that branch of the code is $k\mu_x$ in work units. As $j$ grows this can diverge while both errors vanish. Neither an unqualified fixed tolerance nor mere convergence of the two probabilities justifies the price identity.
+
+#### Minimum work with several words per answer
+
+Suppose a holder receives independent letters A and B at costs 1 and 2 with probabilities $p$ and $p^2$. A word of cost $k$ has mass $p^k$. Use a deterministic finite tree, charge for each completed letter, and allow several terminal words to give the same answer. Count every branch, including refusals. [Book 01 §01.25](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct) gives the feasibility test for any list and any deadline. Here we determine the least expected work when each requested mass is a power of $p$.
+
+**Example.** Four answers of mass $p^3$ and one of mass $p^6$ exhaust the unit mass. Only AAA, AB and BA have cost 3. Give the fourth answer the two words AAB and BBA, and the fifth BBB. This tree pays exactly $(p+2p^2)p^3$ more than the average of the requested exponents. The exact mean is $14-17p$. The following command returns these words and the two integer coefficients of the mean in the basis $1,p$.
+
+```sh
+python3 -B 04_CERTIFICATES/vp_golden_readout_symmetrization.py --costs 3 3 3 3 6
+```
+
+**Calculation.** Let $c_k$ answers request mass $p^k$. Define signed counts $b_k$ by
+
+$$
+ b_{-1}=0,\qquad b_0=1-c_0,\qquad b_k=b_{k-1}+b_{k-2}-c_k\quad(k\ge1).
+$$
+
+For a whole word per answer, $b_k$ is the number of internal nodes at cost $k$ after allocating the leaves. Such a tree exists exactly when every $b_k$ is nonnegative. This uses the same alphabet as [prefix capacity](../02_REGISTRY/research/A4D_JONES34_GOLDEN_PAID_PRECISION_AND_INPUT_SCREENING_2026_10_22.md). For general unequal letter costs see [Golin and Rote, §§1–2](https://cse.hkust.edu.hk/~golin/pubs/Huffman2.pdf#page=5). Here even a negative schedule has finite support, since $1-\sum c_k t^k$ vanishes at $p$ and is divisible over the integers by its primitive quadratic $1-t-t^2$.
+
+Write $v_+=\max(v,0)$ and $\mu=p+2p^2$. The least expected work, allowing arbitrary groups of words, is
+
+$$
+ W_{\min}=\mu\sum_{k\ge0}(b_k)_+p^k
+ =\sum_{k\ge0} k c_k p^k +\mu\sum_{k\ge0}(-b_k)_+p^k .
+$$
+
+An internal node of cost $k$ requires another letter with probability $p^k$. The second equality follows by differentiating $1-\sum c_k t^k=(1-t-t^2)\sum b_k t^k$ at $p$. To attain the minimum, visit costs in order. When a count is negative, replace exactly $-b_k$ requests of cost $k$ by two of costs $k+1,k+2$ carrying the same label. The earlier counts have already been repaired, so there are enough requests. Each replacement raises only $b_k$ by one. Allocate the resulting leaves in order. If the largest requested exponent is $K$, the polynomial quotient has degree at most $K-2$. The tree also achieves the earliest possible deadline $K$, since a word for the smallest mass costs at least $K$.
+
+**A quick check before allocating levels.** For $L$ positive answers we must have $K\le2(L-1)$. Here is an induction on $L$. A single answer has cost zero. For $L>1$ all exponents are positive. Until there is an adjacent pair, replace equal exponents $(k,k)$ by $(k-1,k+2)$, which preserves the sum and cannot reduce its largest exponent. The sorted list decreases lexicographically, so the process terminates. Distinct nonadjacent exponents would give a total at most $\sum_{j=0}^{L-1}p^{2j+1}<1$. Hence we can merge an adjacent pair $(k,k+1)$ into $k-1$, losing at most two from the largest exponent. Induction gives the bound. Repeatedly splitting the last word attains it.
+
+**Why arbitrary regrouping cannot improve it.** For any normalized counts the undelivered mass at a cut is
+$1-\sum_{j\le k}c_jp^j=p^k(b_k+p b_{k-1})\ge0$.
+Thus the set $H$ of negative levels has no neighbours in it. For each label $i$ of requested exponent $j$, take all the words assigned to it in a competing tree. Their costs are at least $j$. Subtract $j$ from them to obtain a normalized list. Form its signed counts as above, then shift them up by $j$, padding with zeros. Denote this sequence by $e_{ik}$. The competing tree has internal counts
+
+$$
+ I_k=b_k+\sum_i e_{ik}\ge0 .
+$$
+
+This follows by adding the polynomial identities for the labels. For one label suppress $i$. Its $e_k$ satisfies the same cut inequality. Whenever $e_k<0$, integrality gives $e_{k-1}+e_k\ge1$. Outside the starting level $j$ each $e_k$ is at most the sum of the two preceding counts. At $j$ it is at most one.
+
+Omit the levels in $H$ and put $S_k=\sum_{t\le k,\ t\notin H} e_t$. Inductively $S_k\ge0$ and $e_k\le S_k+1$, with zeros before the start.
+
+* At a retained level any negative $e_k$ is paid for by $S_{k-1}\ge e_{k-1}-1\ge-e_k$. The new upper bound follows from $S_{k-1}\ge0$.
+* At an omitted level the preceding level was retained. Hence $e_k\le e_{k-2}+e_{k-1}\le S_{k-2}+1+e_{k-1}=S_k+1$, with the starting bound used at $j$.
+
+Summing over the labels gives $\sum_{k\le m} I_k\ge\sum_{k\le m}(b_k)_+$ for **every** $m$. On omitted levels only $I_k\ge0$ is needed. Summation by parts preserves the bound for any decreasing nonnegative weights, in particular $\mu p^k$. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean) verifies the inequalities from the cut and count conditions (`split_masked_sum`, `address_prefix_minimum` and `address_weighted_minimum`). The [independent finite check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) generates trees from the root and label allocations separately through cost 8. It compares 127,807 feasible pairs of count lists, including all 695 requested lists.
+
+This is the work of sampling a new label. A required disclosure of the original address, carrying a memory, transmitting a result and the physical charges along a history are separate operations.
 
 ### From a changed address to the first variation
 
