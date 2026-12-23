@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 FORMAL = ROOT / "03_FORMALIZATION"
 ASSEMBLY = ROOT / "02_REGISTRY/gr_assembly/GRFinish.lean"
+SELECTION = ROOT / "90_ARCHIVE/d0_paid_existence_2026_12_21/Selection.lean"
 CLOCK = ROOT / ("02_REGISTRY/research/sources/d0_gr_2026-11-18/"
                 "followups/2026-12-18/D0GRExecution.lean")
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
@@ -42,7 +43,9 @@ MODULES = ("Fresh Switches Receipt Collisions Precision Work Ranks Probe Sorted 
            "Join WireBill NamedLink Anchor DirectFee OrderBill OrderCost SingleBranch CopyMean "
            "Flow PastFlow LogFlow PathCharge HistoryFlow PairedFlow Interfere "
            "PointerFlow Allot CreditFlow ClockFlow GoldenFlow WorkFlow "
-           "DetailFlow ExchangeFlow TowerFlow CheckFlow").split()
+           "DetailFlow ExchangeFlow TowerFlow CheckFlow "
+           "TailTransfer Pivotal Vital RestoreOld Windows Detection TagBit WindowFinish "
+           "Columns ColumnFinish").split()
 
 
 def run(*args, cwd=ROOT, env=None):
@@ -97,7 +100,7 @@ def lean(build, reuse):
     if set(sources) != set(HERE.glob("*.lean")):
         raise ValueError("The replay must include every local Lean module")
     if not reuse:
-        for src in [CLOCK, ASSEMBLY, *sources]:
+        for src in [CLOCK, ASSEMBLY, SELECTION, *sources]:
             options = ["-DwarningAsError=true"] if src in sources else []
             print(f"Compiling {src.name}", flush=True)
             run("lean", "-j2", *options, "-R", str(src.parent),
@@ -109,7 +112,7 @@ def checks():
     for check in ("charges.py", "delay.py", "observer.py", "volume.py", "history.py",
                   "tail.py", "currents.py", "periodic.py", "waves.py", "agreement.py", "flags.py",
                   "means.py", "memory.py", "sweep.py", "cuts.py", "old_zero.py",
-                  "wire_cycle.py", "raw_fee.py", "joined.py", "flow.py"):
+                  "wire_cycle.py", "raw_fee.py", "joined.py", "flow.py", "pivotal.py"):
         value = json.loads(run(sys.executable, "-B", "-W", "error", str(HERE / check)))
         print(check, json.dumps(value, sort_keys=True))
     raw = run(sys.executable, "-B", "-W", "error", str(HERE / "check_access.py"))

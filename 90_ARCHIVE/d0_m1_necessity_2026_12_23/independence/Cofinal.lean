@@ -7,13 +7,13 @@ namespace D0.Independent
 open Filter Topology D0.GRFinish
 noncomputable section
 
-theorem Sweep.subseq {v : ℕ → ℝ} (h : sporadic v) (p : ∀ n, 0 ≤ v n) :
+theorem Sweep.often_subseq {v : ℕ → ℝ} (h : often v) (p : ∀ n, 0 ≤ v n) :
     ∃ i : ℕ → ℕ, Tendsto i atTop atTop ∧ Tendsto (v ∘ i) atTop (𝓝 0) := by
   have c : MapClusterPt 0 atTop v := by
     apply mapClusterPt_iff_frequently.mpr
     intro s w
     obtain ⟨r,k,u⟩ := Metric.mem_nhds_iff.mp w
-    refine (Sweep.extract h p _ k).mono fun n q => u ?_
+    refine (h _ k).mono fun n q => u ?_
     simpa only [Metric.mem_ball,Real.dist_eq,sub_zero,abs_of_nonneg (p n)] using q
   obtain ⟨i,k,u⟩ := c.tendsto_subseq
   exact ⟨i,k.tendsto_atTop,u⟩
@@ -21,12 +21,12 @@ theorem Sweep.subseq {v : ℕ → ℝ} (h : sporadic v) (p : ∀ n, 0 ≤ v n) :
 variable {F : Family} {d : Ledger F} {t : F.Tape} {x : F.Field}
   (r : Registers d)
 
-theorem Registers.paid_subseq (h : Sweep.sporadic (r.charge t)) :
+theorem Registers.paid_often (h : Sweep.often (r.charge t)) :
     ∃ i : ℕ → ℕ, Tendsto i atTop atTop ∧
       Tendsto (fun n => (1 + ‖(F.stage t (i n)).lift‖) *
         ‖(F.stage t (i n)).normalized‖) atTop (𝓝 0) ∧
       Tendsto (fun n => ‖(F.stage t (i n)).source‖) atTop (𝓝 0) := by
-  obtain ⟨i,k,v⟩ := Sweep.subseq h (r.positive_charge t)
+  obtain ⟨i,k,v⟩ := Sweep.often_subseq h (r.positive_charge t)
   obtain ⟨C,g⟩ := r.upper t
   obtain ⟨B,b⟩ := r.lift t
   have a := (((d.past t).comp k).add (v.const_mul C)).const_mul B
@@ -56,6 +56,17 @@ theorem Registers.paid_subseq (h : Sweep.sporadic (r.charge t)) :
       rw [← mul_add]
       exact mul_le_mul_of_nonneg_left (norm_le_norm_add_norm_sub _ _) (by positivity)
 
+theorem Sweep.subseq {v : ℕ → ℝ} (h : sporadic v) (p : ∀ n, 0 ≤ v n) :
+    ∃ i : ℕ → ℕ, Tendsto i atTop atTop ∧ Tendsto (v ∘ i) atTop (𝓝 0) :=
+  Sweep.often_subseq (Sweep.extract h p) p
+
+theorem Registers.paid_subseq (h : Sweep.sporadic (r.charge t)) :
+    ∃ i : ℕ → ℕ, Tendsto i atTop atTop ∧
+      Tendsto (fun n => (1 + ‖(F.stage t (i n)).lift‖) *
+        ‖(F.stage t (i n)).normalized‖) atTop (𝓝 0) ∧
+      Tendsto (fun n => ‖(F.stage t (i n)).source‖) atTop (𝓝 0) :=
+  r.paid_often (Sweep.extract h (r.positive_charge t))
+
 namespace Expansion
 variable (a : Expansion F t x)
 
@@ -67,8 +78,8 @@ def stable :=
     (∀ u, Tendsto (a.linear u ∘ i) atTop (𝓝 0)) →
       ∀ z, Tendsto (a.insert z ∘ i) atTop (𝓝 0)
 
-theorem field (b : a.stable) (h : Sweep.sporadic (r.charge t)) : F.solves x := by
-  obtain ⟨i,k,_,d₀⟩ := r.paid_subseq h
+theorem field_often (b : a.stable) (h : Sweep.often (r.charge t)) : F.solves x := by
+  obtain ⟨i,k,_,d₀⟩ := r.paid_often h
   have path {u : ProbePath F t} (w : limited F t u) :
       Tendsto (observed F t u ∘ i) atTop (𝓝 0) := by
     obtain ⟨C,g⟩ := w
@@ -85,6 +96,9 @@ theorem field (b : a.stable) (h : Sweep.sporadic (r.charge t)) : F.solves x := b
   have d₂ := ((path (a.second z).1).sub (linear (a.compensate z))).sub (b i k linear z)
   simp only [sub_zero] at d₂
   exact tendsto_nhds_unique ((a.second z).2.comp k) d₂
+
+theorem field (b : a.stable) (h : Sweep.sporadic (r.charge t)) : F.solves x :=
+  a.field_often r b (Sweep.extract h (r.positive_charge t))
 
 end Expansion
 
