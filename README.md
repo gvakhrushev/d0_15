@@ -135,7 +135,9 @@ universal uniqueness of this apparatus, a global solution or the original
 [ProspectiveExecution](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157)
 optimality remains an input. The general flag stays `GR_closed=false`.
 
-[Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
+[When the second output is needed](90_ARCHIVE/d0_m1_necessity_2026_12_23/issuance/README.md)
+ · [Archived experiments and source versions](90_ARCHIVE/d0_consolidation_2026_12_23/README.md)
+ · [Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
  · [Accepted steps and open obligations](02_REGISTRY/gr_assembly/VIEW.md#obligations)
  · [Physical binding and field tests](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
  · [Order and field response](90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md)
@@ -234,7 +236,7 @@ They are a research draft. The accepted A–D proof does not depend on them.
 Run them in a separate worktree to keep the version of the price calculation fixed.
 
 ```sh
-git fetch --no-tags origin control/field-tests-20261223
+git fetch --no-tags origin main
 git worktree add --detach ../d0-readings 8b224f24bcc900be1c225366dca1ef5257d5f3db
 (cd ../d0-readings && python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py --receipts)
 ```

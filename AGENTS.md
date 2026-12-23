@@ -66,7 +66,7 @@ in Draft for review. A scoped exclusion can direct the next attempt within it.
 Other PRs show the change without a growth requirement. See the
 [metric and scope](02_REGISTRY/gr_assembly/README.md#gr-progress).
 
-For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) in [Draft PR #334](https://github.com/gvakhrushev/d0_15/pull/334). Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
+For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) from [PR #334](https://github.com/gvakhrushev/d0_15/pull/334). The [replay and version index](90_ARCHIVE/d0_consolidation_2026_12_23/README.md) preserves the different source revisions. Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
 
 **D0 → GR on #334.** Start with `python3 -B tools/gr_assembly.py firewall`
 and [the full argument](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
