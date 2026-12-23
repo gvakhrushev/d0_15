@@ -595,7 +595,7 @@ $$
 
 A vanishing contribution at **every** loop origin, vanishing mixed fluxes and a conserved relative scalar current can coexist with the wrong energy. This is a check on the local equations of [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing). It has no fitted dark-energy parameter.
 
-For $t>0$ use spatially flat slices with scale factor $a=t^{3/4}$ and $\Phi_0=\Phi_{15}=-\tfrac12\log t$. Write $H=\dot a/a$. In an orthonormal frame,
+For $t>0$ use [spatially flat slices](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#8-вселенная-которая-проходит-тест) with scale factor $a=t^{3/4}$ and $\Phi_0=\Phi_{15}=-\tfrac12\log t$. Write $H=\dot a/a$. In an orthonormal frame,
 
 $$
  \begin{aligned}
@@ -619,7 +619,7 @@ At $a=\sqrt t$ with constant fields, $b=0$ and $w=0$ while $E_{00}=3/(4t^2)$ and
 
 ### Why the relative current matters
 
-If only $S=w=0$ is known, then $d(e^{-2\Sigma}\lambda)=-\tfrac32e^{-2\Sigma}b_-\,dD$. Wherever $dD\ne0$, write $q=e^{-2\Sigma}\lambda=F(D)$ locally. This leaves a function free. For $F(D)=kD$, $k\ne0$, take homogeneous initial data $H=1$, $\Sigma=D=\dot D=0$, $\dot\Sigma=2$. With $u=\dot\Sigma$ and $v=\dot D$ solve
+If only $S=w=0$ is known, then $d(e^{-2\Sigma}\lambda)=-\tfrac32e^{-2\Sigma}b_-\,dD$. Wherever $dD\ne0$, write $q=e^{-2\Sigma}\lambda=F(D)$ locally. This [leaves a function free](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#10-если-не-проверять-отношение-мерок). For $F(D)=kD$, $k\ne0$, take homogeneous initial data $H=1$, $\Sigma=D=\dot D=0$, $\dot\Sigma=2$. With $u=\dot\Sigma$ and $v=\dot D$ solve
 
 $$
  \dot H=-3(u^2+v^2)/4,\qquad

@@ -12,9 +12,11 @@ from pathlib import Path
 import re
 
 if __package__:
+    from .book_markdown_audit import slug
     from .research_graph import graph, render_graph
     from .research_imports import imports, render_imports
 else:
+    from book_markdown_audit import slug
     from research_graph import graph, render_graph
     from research_imports import imports, render_imports
 
@@ -127,6 +129,32 @@ def links(root: Path, path: Path, lines: list) -> list[str]:
     return list(found)
 
 
+def study_citations(root: Path, files: list[Path]) -> dict:
+    """Index explicit book links to the studies by file and heading, never by title alone."""
+    uses = {}
+    for book in files:
+        if book.parent != BOOKS:
+            continue
+        section = ""
+        for title, lines in sections(root / book):
+            label = title.partition(" ")[0].rstrip(".")
+            if NUMBERED.fullmatch(label):
+                section = "§" + label
+            for n, line in lines:
+                if STUDIES.name not in line:
+                    continue
+                for name, fragment in LINK.findall(re.sub(r"`+[^`]*`+", "", line)):
+                    path = (root / BOOKS / name).resolve()
+                    if not fragment or path.suffix != ".md" or path.parent != root / STUDIES:
+                        continue
+                    if not path.is_file():
+                        continue
+                    target = str(path.relative_to(root)) + fragment
+                    uses.setdefault(target, []).append(
+                        dict(path=str(book), line=n, section=section, target=target))
+    return uses
+
+
 def snippet(line: str, offset: int) -> str:
     start = min(max(0, offset - SNIPPET // 3), max(0, len(line) - SNIPPET))
     return ("…" if start else "") + line[start:start + SNIPPET].strip() + (
@@ -175,8 +203,9 @@ def search(root: Path, query: str, limit: int) -> dict:
     number = NUMBERED.fullmatch(key)
     hits = []
     files = list(documents(root))
+    citations = None
     for path in files:
-        intro = []
+        intro, chapter = [], ""
         # Most numbered queries occur in only a handful of documents.
         if number and key not in (root / path).read_text(encoding="utf-8").casefold():
             continue
@@ -184,6 +213,9 @@ def search(root: Path, query: str, limit: int) -> dict:
         for title, lines in sections(root / path, focus):
             if lines[0][1].startswith("# "):
                 intro = lines
+                chapter = ""
+            elif lines[0][1].startswith("## "):
+                chapter = title
             candidates = []
             if path == CONTRACT and condition and title.startswith(condition[1].upper() + ". "):
                 candidates.append((KINDS.index("heading"), 0, 0))
@@ -239,6 +271,13 @@ def search(root: Path, query: str, limit: int) -> dict:
             elif path.parent == STUDIES:
                 # An archived text is a source. Keep the current proof first.
                 priority = 3
+                if citations is None:
+                    citations = study_citations(root, files)
+                # A subsection may be cited directly or via its containing chapter.
+                cited = [ref for heading in dict.fromkeys((title, chapter)) if heading
+                         for ref in citations.get(f"{path}#{slug(heading)}", ())]
+                if cited:
+                    row["cited_by"] = cited
             hits.append(((rank, priority, str(path), n), row))
     hits.sort(key=lambda item: item[0])
     return dict(query=query, documents=len(files), matching_sections=len(hits),
@@ -246,6 +285,8 @@ def search(root: Path, query: str, limit: int) -> dict:
 
 
 def print_sources(row, indent):
+    for ref in row.get("cited_by", ()):
+        print(f"{indent}← {ref['section']} {ref['path']}:{ref['line']} cites {ref['target']}")
     for target in row["links"]:
         print(indent + "→ " + target)
     for url in row.get("pinned", ()):
@@ -329,7 +370,7 @@ def main(argv=None, root: Path = ROOT) -> int:
             print("Books and research sources outside the claim registry")
             for hit in output["research"]["results"]:
                 print(f"  {hit['path']}:{hit['line']}  {hit['heading']}")
-                if hit["kind"] == "heading" and Path(hit["path"]).parent == BOOKS:
+                if hit.get("cited_by") or (hit["kind"] == "heading" and Path(hit["path"]).parent == BOOKS):
                     print_sources(hit, "    ")
     elif args.citations is not None:
         print(render_citations(output))

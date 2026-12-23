@@ -1354,7 +1354,7 @@ At $j=16$ the lower bound still exceeds $0.05$ at $M=820{,}979{,}828$. The fixed
 
 ### From a changed address to the first variation
 
-**What would fail without a common price?** Let $P$ labels gain a confirmation and $Q$ lose one at a fixed billing location. A tariff attached to each label lies in $[j_-,j_+]$, with $0\le j_-\le j_+$. Keep this tariff fixed across versions. Common labels cancel. The greatest absolute change allowed by the interval is
+**What would fail without a common price?** In the [address comparison](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#5-от-адресов-к-вариации-без-нового-бита), let $P$ labels gain a confirmation and $Q$ lose one at a fixed billing location. A tariff attached to each label lies in $[j_-,j_+]$, with $0\le j_-\le j_+$. Keep this tariff fixed across versions. Common labels cancel. The greatest absolute change allowed by the interval is
 
 $$
  \tfrac12(j_++j_-)|P-Q|+\tfrac12(j_+-j_-)(P+Q).
@@ -1389,7 +1389,7 @@ Here the colon contracts all matrix entries. The derivative acts on the **whole*
 
 ### 03.27.2 The relative scalar current
 
-For one sector let $x=x_0,\ldots,x_4=x$ be a square, $P_i$ the product of the first $i$ rotations and $(r_i,s_i)$ its directed steps. Multiplication of the affine blocks gives the translation
+For one sector let $x=x_0,\ldots,x_4=x$ be a square, $P_i$ the product of the first $i$ rotations and $(r_i,s_i)$ its directed steps. [Multiplication of the affine blocks](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#4-где-находится-скалярная-невязка) gives the translation
 
 $$
  \frac h2\sum_{i=0}^3 s_i
@@ -1441,7 +1441,7 @@ $$
 
 Each difference is the first setting minus the reciprocal setting. On the compact set a changed smooth loop costs at most $C h^2/M$ in rounding its inputs and $C h^2/T$ in rounding its output. Division by a quantity of order $h^5$ proves both estimates. Aligned inputs remove the first error and leave $O(h^9)$. The [joint replay](../05_EXPERIMENTS/CausalIntervals/check_price.py) uses the unaltered centre. It tests the proposed settings. The right to change several counters together, their actual common gain and the responses of all independent clock variables still require physical evidence.
 
-[Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) retains the divergence in this density. Dropping it before the local comparison would incorrectly eliminate a whole family of solutions.
+[Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) retains the divergence in this density. [Dropping it before the local comparison](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#5-почему-нельзя-убрать-дивергенцию) would incorrectly eliminate a whole family of solutions.
 
 ### 03.27.4 Which old address would fail first?
 

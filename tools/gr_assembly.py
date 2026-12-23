@@ -23,6 +23,7 @@ import gr_progress
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = "02_REGISTRY/gr_assembly"
 GR_GUIDE = "02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map"
+GR_STOP = "STOP. The declared GR assembly is discharged. Keep stronger questions separate."
 INTERFACE_FIELDS = {"carrier", "action", "variations", "source", "normalization", "refinement", "scope"}
 OUTCOMES = {"positive", "negative", "classification"}
 MODES = {"research", "proof", "verification"}
@@ -890,9 +891,15 @@ def repeated_inputs(model: dict, target: str | None = None) -> list[dict]:
 
 
 def context(model: dict, task_id: str) -> str:
+    stop_notice, details = handoff(model, task_id)
+    return f"{stop_notice}\n{details}" if stop_notice else details
+
+
+def handoff(model: dict, task_id: str) -> tuple[str, str]:
+    """Keep the current one-family decision separate from the registered task."""
     binding = model["contract"]["task_bindings"].get(task_id)
     if not binding:
-        return ""
+        return "", ""
     c, state = model["contract"], evaluate(model)
     iface = c["interfaces"][binding["interface"]]
     lines = [f"Assembly: {task_id}", f"Primary slot: {binding['slot']}",
@@ -913,12 +920,24 @@ def context(model: dict, task_id: str) -> str:
         lines.append(f"Reuse {rid}: {result['statement']}")
     lines.append("Read: " + c["route"] + "; " + DIRECTORY + "/README.md")
     lines.append("Before a new GR calculation, check " + GR_GUIDE)
-    lines.append("For #334 run python3 -B tools/gr_assembly.py firewall and identify the changed physical input.")
+    view = None
     if task_id == gr_firewall.TASK and (model["root"] / gr_firewall.ARGUMENT).is_file():
-        lines.append("One admitted family. Preflight: python3 -B tools/gr_assembly.py finish --target NAME")
-        lines.append("GR frontier: " + json.dumps(finish(model)["frontier"], ensure_ascii=False))
+        view = finish(model)
+    stop_notice = ""
+    if view and view["stop"]:
+        progress = view["progress"]
+        stop_notice = (f"{GR_STOP}\nA–D, {view['quantifier']}. "
+                       f"{progress['accepted']}/{progress['required']} accepted in this checkout. "
+                       "RAW-216 and public scientific review are separate.\n"
+                       "Verify with python3 -B tools/gr_assembly.py finish --require-closed")
+        lines.insert(0, "The following scope and assumptions belong to the original task.")
+    else:
+        lines.append("For #334 run python3 -B tools/gr_assembly.py firewall and identify the changed physical input.")
+        if view:
+            lines.append("One admitted family. Preflight: python3 -B tools/gr_assembly.py finish --target NAME")
+            lines.append("GR frontier: " + json.dumps(view["frontier"], ensure_ascii=False))
     lines.append("Check intake: python3 tools/gr_assembly.py template " + task_id)
-    return "\n".join(lines)
+    return stop_notice, "\n".join(lines)
 
 
 def readiness(model: dict, closed: set) -> set:
@@ -1434,7 +1453,7 @@ def firewall_focus(model: dict) -> dict:
                 "An empty proof list does not discharge the physical obligation.")
     view["finish"] = finish(model)
     if view["finish"]["stop"]:
-        step = "STOP. The declared GR assembly is discharged. Keep stronger questions separate."
+        step = GR_STOP
     elif any(r.get("quoted_for_review") for r in view["finish"]["frontier"]):
         step = "Review the quoted inputs on that same family. Do not submit them twice."
     view["next_check"] = step
@@ -1646,6 +1665,10 @@ def main(argv=None) -> int:
                     "authority": "Recommendations do not reserve execution or bypass CONTROL, prerequisites or WIP."}
             if gr_firewall.TASK in model["contract"]["task_bindings"] and (model["root"] / gr_firewall.ARGUMENT).is_file():
                 data["finish"] = finish(model)
+                if data["finish"]["stop"]:
+                    for row in actions:
+                        if row["task"] == gr_firewall.TASK:
+                            row["reasons"].append(GR_STOP + " The listed assumptions are from the original task.")
         elif args.command == "why":
             data = why(model, args.obligation)
         elif args.command == "search":

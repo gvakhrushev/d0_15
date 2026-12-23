@@ -2684,7 +2684,7 @@ $$
  \|D^+q\|_{-1,h}=\|q-\bar q\|_2 .
 $$
 
-For the centred difference the symbol is $i\sin(2\pi k_\mu/n)/h$. When $n$ is even, all choices with every component either $0$ or $n/2$ vanish. Removing the mean leaves fifteen invisible modes. In particular $(-1)^{j_0+j_1+j_2+j_3}$ has zero mean and unit magnitude at every site. The [periodic calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py) checks this failure at $n=4,8,16$.
+For the centred difference the symbol is $i\sin(2\pi k_\mu/n)/h$. When $n$ is even, all choices with every component either $0$ or $n/2$ vanish. Removing the mean leaves [fifteen invisible modes](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#17-как-не-потерять-чередующуюся-ошибку). In particular $(-1)^{j_0+j_1+j_2+j_3}$ has zero mean and unit magnitude at every site. The [periodic calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py) checks this failure at $n=4,8,16$.
 
 An interior patch with a collar needs a boundary estimate or controlled smooth interpolants. To transfer the argument to actual records, compute the error in the discrete contracted Bianchi identity from the independent rows before using this norm. A geometrically small distance between records alone gives no bound on that error.
 
