@@ -88,6 +88,10 @@ paper		d0_refusal_checks.py	b5b0a0f3740be24e2f790a44017d9bf8fc91515a	papers/d0_r
 paper		d0_retention_checks.py	d3ef870f3d9084c5535c3e765148cedffc1f21b1	papers/d0_retention_checks.py
 paper		d0_scalar_test.py	3897cbfd8f1f4cdd6e3af5a718bad026b67db0f7	papers/d0_scalar_test.py
 paper		d0_stationarity_test.py	cffbff446c35e07b2b955bc8da02c8dcd7564f22	papers/d0_stationarity_test.py
+portable		D0-GR-OCCUPIED.zip!D0-GR-OCCUPIED/CHECKS_RU.md	81544926daeddd90d04895ad412b5fa326e54b6d	deliveries/OCCUPIED/CHECKS_RU.md.txt
+portable		D0-GR-REGISTERED-v2.zip!D0-GR-REGISTERED/CHECKS_RU.md	74b77da826392cbbf3ca126b64fe26db8bf0cdaa	deliveries/REGISTERED-v2/CHECKS_RU.md.txt
+portable		D0-GR-REGISTERED.zip!D0-GR-REGISTERED/CHECKS_RU.md	b300a28c6ecb2946542bf4a75305a464c6e3c0ee	deliveries/REGISTERED/CHECKS_RU.md.txt
+portable		D0-GR-RETURN-LAW.zip!D0-GR-RETURN-LAW/CHECKS_RU.md	2b1c0e8e61e489d48dee789eab40135c4020bb06	deliveries/RETURN-LAW/CHECKS_RU.md.txt
 review		D0_GR_474_review_20261223.zip!D0_GR_474_review_20261223/REPLAY_RU.md	8354d0477d7ebec4b9acea289891a4685772841f	deliveries/474_review_20261223/REPLAY_RU.md
 review		D0_GR_474_review_20261223.zip!D0_GR_474_review_20261223/REVIEW_RU.md	d427165776dcc4929822b8f79db2d85d622634df	deliveries/474_review_20261223/REVIEW_RU.md
 review		D0_GR_474_review_20261223.zip!D0_GR_474_review_20261223/Receipt474.lean	cc5752ac3552c57be75105ddffca1ff690131c2e	deliveries/474_review_20261223/Receipt474.lean
@@ -113,6 +117,7 @@ review		D0_GR_474_review_20261223/SHA256SUMS	c929dc765cb95b19c2c9c67d8b0e4def6cd
 review		D0_GR_474_review_20261223/replay/progress.json	2e2e96cdbe0b3903ac76759aabb123fad2c9e315	deliveries/474_review_20261223/replay/progress.json
 scratch		D0-GR-IMMEDIATE/admission.lean	4539138e9c80d79abb1319aae970553debaa3e33	working/IMMEDIATE/admission.lean.txt
 scratch		D0-GR-IMMEDIATE/admission.py	d7dd095191c8b0734c8679cb92c5397883b5e6ee	working/IMMEDIATE/admission.py.txt
+scratch		D0-GR-IMMEDIATE/audit_new.py	9a0877e1a4973fbf118b3291b99c55bdfed1e8fb	working/IMMEDIATE/audit_new.py.txt
 scratch		D0-GR-IMMEDIATE/calibration.py	0c80a6408bdd51e7ac042623f83a8568cda005a6	working/IMMEDIATE/calibration.py.txt
 scratch		D0-GR-IMMEDIATE/capacity.md	06d044b5d766cf804368ab15a5ef12238567a7b8	working/IMMEDIATE/capacity.md.txt
 scratch		D0-GR-IMMEDIATE/charge.md	78e0b7fedef493393a439110c7a7ebd569adb9d9	working/IMMEDIATE/charge.md.txt
@@ -131,8 +136,11 @@ scratch		D0-GR-IMMEDIATE/exact/packet.lean	fa4fe1683519698d162c6fd2023afe8ac741a
 scratch		D0-GR-IMMEDIATE/exact/pairtry.py	2c442e0b1b865275028204469bd09a593720309d	working/IMMEDIATE/exact/pairtry.py.txt
 scratch		D0-GR-IMMEDIATE/exact/probe.py	2d13da22ba220007c69b5e7e0fe1ffc925f791d6	working/IMMEDIATE/exact/probe.py.txt
 scratch		D0-GR-IMMEDIATE/exact/rotated.py	76fe56a21180abf45cd46be0a1dea2058dfcd819	working/IMMEDIATE/exact/rotated.py.txt
+scratch		D0-GR-IMMEDIATE/exact/sample.py	4def607c2933c53b7b2e4d5c7b01e21426a3c318	working/IMMEDIATE/exact/sample.py.txt
+scratch		D0-GR-IMMEDIATE/exact/trial.py	05077e061bea92af6231597bbc1a5f9d907645f5	working/IMMEDIATE/exact/trial.py.txt
 scratch		D0-GR-IMMEDIATE/exact/tryrot.py	688eb5fe03dd79cce13889c17db2ae085629f099	working/IMMEDIATE/exact/tryrot.py.txt
 scratch		D0-GR-IMMEDIATE/exact/weighted/probe.py	89e4c2aed8b615c5b96fa4616aa0b396cafa0e85	working/IMMEDIATE/exact/weighted/probe.py.txt
+scratch		D0-GR-IMMEDIATE/exact/weighted/sample.py	b618435f561a2742dea16f58ee4728076cde15f7	working/IMMEDIATE/exact/weighted/sample.py.txt
 scratch		D0-GR-IMMEDIATE/excess.py	677ebbcfdf2f714030d63e06fe062e4761db3542	working/IMMEDIATE/excess.py.txt
 scratch		D0-GR-IMMEDIATE/expr.py	dc12489c9d4e8cef07217ed76097e42fe16884cb	working/IMMEDIATE/expr.py.txt
 scratch		D0-GR-IMMEDIATE/field.md	5f3233ccd4978e1382abbd01457d7a07aaea4ef8	working/IMMEDIATE/field.md.txt
@@ -169,6 +177,7 @@ scratch		D0-GR-IMMEDIATE/one/save56/lead.md	25674a024287ff1b4ac5aaa450ea2dd74381
 scratch		D0-GR-IMMEDIATE/one/second.md	fae5e0ea7482dc35f51bd8afa479c192215fbdd4	working/IMMEDIATE/one/second.md.txt
 scratch		D0-GR-IMMEDIATE/one/trace.py	4001552da79aa27ca6430b1edc36c91260da6f87	working/IMMEDIATE/one/trace.py.txt
 scratch		D0-GR-IMMEDIATE/one/unit/probe.py	8332b69708aac4908ae45213730c536da90761ac	working/IMMEDIATE/one/unit/probe.py.txt
+scratch		D0-GR-IMMEDIATE/one/unit/sample.py	5bff8986b20ba4e3a1df8c43e15e97dd6d1bdf06	working/IMMEDIATE/one/unit/sample.py.txt
 scratch		D0-GR-IMMEDIATE/opening.md	5f875e0eac393f9683df10c241a3e2b8be09f3f3	working/IMMEDIATE/opening.md.txt
 scratch		D0-GR-IMMEDIATE/receipt.lean	f4fed0b441bf35a9efa9d3b1f498bb1ff5d5bac0	working/IMMEDIATE/receipt.lean.txt
 scratch		D0-GR-IMMEDIATE/retained/append.md	43601e6d7e51807bae703a3fd9dc5396fe6effff	working/IMMEDIATE/retained/append.md.txt
@@ -200,6 +209,7 @@ scratch		D0-GR-OCCUPIED/bas4.py	9ef13c57a6c7b6ccc7e2e15e7fb6dad0c3d27301	working
 scratch		D0-GR-OCCUPIED/bas5.py	4804cb987f7b42afb43d298464f27c91757c7bc5	working/OCCUPIED/bas5.py.txt
 scratch		D0-GR-OCCUPIED/bas6.py	44c66f0a308a8c90f6bb453d6293ed106bef9222	working/OCCUPIED/bas6.py.txt
 scratch		D0-GR-OCCUPIED/bridge.py	889d9f4b92e81535044b6207348a5f647916e91f	working/OCCUPIED/bridge.py.txt
+scratch		D0-GR-OCCUPIED/build_test.py	512bcc91af616f45969b740ba0ac43bd740e4faf	working/OCCUPIED/build_test.py.txt
 scratch		D0-GR-OCCUPIED/clock.md	e22cf19b2c4a9422523df48a4af108a37ba08692	working/OCCUPIED/clock.md.txt
 scratch		D0-GR-OCCUPIED/clock.py	523ee8a1efe0ef9294c1b4f99b1f6f65c22c8369	working/OCCUPIED/clock.py.txt
 scratch		D0-GR-OCCUPIED/clockbasis.py	c1657d81f7fee9d9881128c0e5a5022f6b66518b	working/OCCUPIED/clockbasis.py.txt
@@ -271,6 +281,7 @@ scratch		D0-GR-OCCUPIED/tri.md	795362bb40c91f20305acd13d558f4f0fe150a7e	working/
 scratch		D0-GR-OCCUPIED/tworead.py	1fb82ba1f91b9f4dc0b7ff03f52453f61ebe8ba6	working/OCCUPIED/tworead.py.txt
 scratch		D0-GR-OCCUPIED/unpaid14.py	231907f7dddd29205cc214fec36dadc0130378d0	working/OCCUPIED/unpaid14.py.txt
 scratch		D0-GR-OCCUPIED/unpaid_interfaces.lean	00878eb9d3fa382db5fad5fb20980880bd5d638a	working/OCCUPIED/unpaid_interfaces.lean.txt
+scratch		D0-GR-OCCUPIED/verify.py	485804713718b0864d26855d01f71398df2c20e8	working/OCCUPIED/verify.py.txt
 scratch		D0-GR-OCCUPIED/what.lean	8379551f043e12d11bbc0464a080dcb7f28846ed	working/OCCUPIED/what.lean.txt
 scratch		D0-GR-OCCUPIED/xte.py	5bbbc413bbf4f28712bb2bc04f7caa3a358a2771	working/OCCUPIED/xte.py.txt
 scratch		D0-GR-REGISTERED/ProofTest.lean	0a4b822ce24f164b3fbd0cf12e4b19d5f940ec40	working/REGISTERED/ProofTest.lean.txt
@@ -300,6 +311,7 @@ scratch		D0-GR-REGISTERED/service.py	b9673b6c95d518f114affa57b6274deac2df970f	wo
 scratch		D0-GR-REGISTERED/symmetry.py	4463c1d74de16b6320dffafad0c4b1cce4b63eb7	working/REGISTERED/symmetry.py.txt
 scratch		D0-GR-REGISTERED/tower.md	2d6b7c86caa2767729750b0a6ff5fc987d86f126	working/REGISTERED/tower.md.txt
 scratch		D0-GR-REGISTERED/transfer.lean	260464fdc19b246b3dc5fe673a0007b17c21535c	working/REGISTERED/transfer.lean.txt
+scratch		D0-GR-REGISTERED/verify.py	6cdf0e1676cfd53e57b1637e902acbd7ad6bb840	working/REGISTERED/verify.py.txt
 scratch		D0-GR-REGISTERED/witness.lean	739f050bcde60f39201fab1720c8f13230d56607	working/REGISTERED/witness.lean.txt
 scratch		D0-GR-REGISTERED/zones.md	ffbd6e2007c12b508928868c3242289b301ff16a	working/REGISTERED/zones.md.txt
 scratch		D0-GR-RETURN-LAW/ABSOLUTE.md	3be19f010499b28574f661141b68efb5593f2949	working/RETURN-LAW/ABSOLUTE.md.txt
@@ -408,6 +420,7 @@ scratch		D0-GR-RETURN-LAW/twice-narrow.lean	226986f892d103465dd12f2139dd5ae486bb
 scratch		D0-GR-RETURN-LAW/two_reads.py	7d1e3f8a4ea68ad4a110d9c57a504d2562ff6d16	working/RETURN-LAW/two_reads.py.txt
 scratch		D0-GR-RETURN-LAW/typing.lean	963ce1eab47e584594321a9ac90c9f56e228fdc0	working/RETURN-LAW/typing.lean.txt
 scratch		D0-GR-RETURN-LAW/variations.py	4fd73df76809020ddfe3c403a0342594010917dc	working/RETURN-LAW/variations.py.txt
+scratch		D0-GR-RETURN-LAW/verify.py	59cc92683073d12f77d9c560879eec2ee3e5fcc7	working/RETURN-LAW/verify.py.txt
 scratch		D0-GR-RETURN-LAW/work/relay.py	821ea9b5c79ce6387603149140c54b89c68ee7f8	working/RETURN-LAW/work/relay.py.txt
 scratch		D0-GR-RETURN-LAW/work/short.py	04f9ad31b59211a745c22eab06d3296d6ddff874	working/RETURN-LAW/work/short.py.txt
 variant		02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md	75b1e3226624b8f3efbba22018ee68753cca48f2	versions/D0_GR_PHYSICAL_DYNAMICS_RU.md/75b1e3226624.txt
@@ -508,6 +521,7 @@ variant		D0-GR-M1-ACCESS/D0_GR_CLOSURE_CONTRACT_RU.md	ac69c909844c35011c9d833fdd
 variant		D0-GR-M1-ARITY.zip!D0-GR-M1-ARITY/Checked.lean	aff680fbd183067ebe69673b958cda577484a789	deliveries/M1-ARITY/Checked.lean.txt
 variant		D0-GR-M1-ARITY.zip!D0-GR-M1-ARITY/INPUTS.txt	43a0bcfd2a520538fbd95bb8eb603d927679647a	deliveries/M1-ARITY/INPUTS.txt
 variant		D0-GR-M1-ARITY.zip!D0-GR-M1-ARITY/PROOF_RU.md	6e6a92680395d5191980ca796a784b308d954855	deliveries/M1-ARITY/PROOF_RU.md.txt
+variant		D0-GR-M1-ARITY.zip!D0-GR-M1-ARITY/RESULT_RU.md	a0ff75f1d68e7ad183b23c6ccf375d81e9f74d15	deliveries/M1-ARITY/RESULT_RU.md.txt
 variant		D0-GR-M1-ARITY.zip!D0-GR-M1-ARITY/audit.py	d24292a25a56779394d13e25fbf5c55f0a5c40e3	deliveries/M1-ARITY/audit.py.txt
 variant		D0-GR-M1-ARITY.zip!D0-GR-M1-ARITY/lean-audit.txt	1e7a2a74d3b2560cc69773ea0bfa20fba1098289	deliveries/M1-ARITY/lean-audit.txt
 variant		D0-GR-M1-ARITY/2026-12-18/check_gr_execution.py	b05f761e35f25ce1a3f644205d9d38df4b4747e1	versions/check_gr_execution.py/b05f761e35f2.txt
@@ -544,6 +558,7 @@ variant		D0-GR-M1-EXCHANGE/D0GRExecution.lean	4cb5f9ecf03c59bf8d650bc277240864ea
 variant		D0-GR-M1-EXCHANGE/D0_GR_CLOSURE_CONTRACT_RU.md	baa427429539f5442bef64bf4e6b35622dbc93dd	versions/D0_GR_CLOSURE_CONTRACT_RU.md/baa427429539.txt
 variant		D0-GR-M1-EXECUTION.zip!D0-GR-M1-EXECUTION/Checked.lean	d5834f95de4f953539da4e73bb7c94326912ce8b	deliveries/M1-EXECUTION/Checked.lean.txt
 variant		D0-GR-M1-EXECUTION.zip!D0-GR-M1-EXECUTION/PROOF_RU.md	e586f6ea7f4f4008b4b4c8aaaa256f2e8f4914e9	deliveries/M1-EXECUTION/PROOF_RU.md.txt
+variant		D0-GR-M1-EXECUTION.zip!D0-GR-M1-EXECUTION/RESULT_RU.md	60b65d4fa0357fe9ac0455503f192cb462361352	deliveries/M1-EXECUTION/RESULT_RU.md.txt
 variant		D0-GR-M1-EXECUTION.zip!D0-GR-M1-EXECUTION/lean-audit.txt	d82e7409e53e2074d5dedc4d30db1ebdb07e3218	deliveries/M1-EXECUTION/lean-audit.txt
 variant		D0-GR-M1-GROWTH.zip!D0-GR-M1-GROWTH/Checked.lean	faad733b65ae9b90214fe3e403afa4d9d259e80b	deliveries/M1-GROWTH/Checked.lean.txt
 variant		D0-GR-M1-GROWTH.zip!D0-GR-M1-GROWTH/PROOF_RU.md	cab512e44d841c8b3d8f6d5cd0e778f7463aff23	deliveries/M1-GROWTH/PROOF_RU.md.txt
@@ -628,6 +643,7 @@ variant		D0-GR-M1-REGISTER-TRANSFER/D0_GR_CLOSURE_CONTRACT_RU.md	35e4f9817b634d4
 variant		D0-GR-M1-RELABEL.zip!D0-GR-M1-RELABEL/Checked.lean	d60575445cda632cab80fc8920ca100927963526	deliveries/M1-RELABEL/Checked.lean.txt
 variant		D0-GR-M1-RELABEL.zip!D0-GR-M1-RELABEL/INPUTS.txt	00d84adc6a2b80f061e021c7cb956a648c8b94d4	deliveries/M1-RELABEL/INPUTS.txt
 variant		D0-GR-M1-RELABEL.zip!D0-GR-M1-RELABEL/PROOF_RU.md	dd390c8aebfa329d8a0cba66f8e3324540e48643	deliveries/M1-RELABEL/PROOF_RU.md.txt
+variant		D0-GR-M1-RELABEL.zip!D0-GR-M1-RELABEL/RESULT_RU.md	2661f3aff29c4ce0d3be7f8717f6882ded280c90	deliveries/M1-RELABEL/RESULT_RU.md.txt
 variant		D0-GR-M1-RELABEL.zip!D0-GR-M1-RELABEL/audit.py	b5d560e4e4debe53442d5ce21ca12c02f39e6492	deliveries/M1-RELABEL/audit.py.txt
 variant		D0-GR-M1-RELABEL.zip!D0-GR-M1-RELABEL/lean-audit.txt	d8e3f049f07a81d10b66b29cdbd9cf57190a227a	deliveries/M1-RELABEL/lean-audit.txt
 variant		D0-GR-M1-RELABEL.zip!D0-GR-M1-RELABEL/replay.py	eb99e5b6b5444d1b1b6426b1e1339efa82da583c	deliveries/M1-RELABEL/replay.py.txt

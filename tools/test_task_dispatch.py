@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 import task_dispatch as dispatch
 from test_check_criteria import CriteriaTests
+from test_prune_merged_branches import PruneTests
 
 TASK = "EXP-TEST-001"
 BRANCH = "exp/test-001"
