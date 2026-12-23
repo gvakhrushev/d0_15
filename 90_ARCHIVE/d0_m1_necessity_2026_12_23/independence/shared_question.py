@@ -8,6 +8,7 @@ from late import close, need
 from earlier import examples, on_words
 import phase_word
 import role_order
+import one_call
 
 
 def decision(p, r):
@@ -126,6 +127,7 @@ def check(probe, tables, arithmetic):
         checks.append({"flag_count": int(np.sum(diff)), "mass": exact, "r": r,
                        "optimal_joint": err, "unnamed_miss": detail,
                        "earlier": on_words(w, diff, p),
+                       "drift": one_call.occupied(probe, out, first, last),
                        "one_direction": role_order.full(probe, out, first, last, arithmetic),
                        "different_devices": phase_word.full(probe, out, first, last, r)})
     # Exhaustive finite memory test. Both second actions have to return
@@ -154,7 +156,7 @@ def check(probe, tables, arithmetic):
     need(np.all(mark != 0) and np.all(twice == 0), "idle-child assumption")
     return {"joint_origin": checks, "gates": len(codes)**2, "comparison": tests(p),
             "before_choice": examples(p), "local_sign": phase_word.tests(p),
-            "exchange": role_order.program()}
+            "exchange": role_order.program(), "contrast": one_call.random_probes(q)}
 
 def pareto(p, r, ratio):
     """The least sum of the errors on ξ0 and ξ1 at fixed rate tolerance.

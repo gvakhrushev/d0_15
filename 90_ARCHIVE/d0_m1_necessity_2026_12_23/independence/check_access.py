@@ -18,6 +18,7 @@ import sys
 import numpy as np
 
 from late import Late, ones
+from one_call import budget
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "05_EXPERIMENTS/CausalIntervals"))
@@ -430,6 +431,7 @@ def signed_rows(markers=None):
                 e = min(gaps[64])
                 result.append({"profile": kind, "n": n, "side": "1/"+str(side),
                                "tau": str(tau), "failed": failed_rows,
+                               "rank_cost": budget(record, tau, g, n),
                                "mean_abs": f"{float(mean):.11g}",
                                "least_gap_average": f"{float(signal):.11g}",
                                "ell0_smallest_gap": f"{float(e):.11g}",
