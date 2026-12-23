@@ -1,50 +1,22 @@
 # D0 work flow: verification, theory transfer and composition
 
-Repository: `gvakhrushev/d0_15`. Start from the [architectural objective in the current scientific route](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#architectural-objective).
-D0 begins with the functions required for verification: distinction, retained
-record and independent comparison without an obligatory external catalogue.
-Work connects theories to that kernel, proves the required transfers and
-composes compatible results within their declared assumptions. General
-relativity is the first full specialization to complete; the original native
-physical closure remains part of that objective.
+Repository `gvakhrushev/d0_15`. Two observers need a distinction, a retained
+record and an independent comparison without a compulsory external catalogue.
+The [architectural objective](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#architectural-objective)
+connects theories to these operations and composes their results under explicit
+assumptions. The [current GR route](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#current-route-to-general-relativity)
+applies them to one family.
 
-The [current GR route](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#current-route-to-general-relativity)
-defines its remaining scientific transitions. This file defines execution.
-GitHub PRs hold durable work; `manifest.json` is the queue, not a live dashboard.
-Scientific acceptance and use in the parent argument are separate from a
-passing check.
+Every handoff uses the [M1 proof method](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
+and [prospective-minimality test](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution).
+State what a second observer can repeat and what changes in the parent proof.
+If a different programme uses `optimal`, a continuation requirement or a
+current/entropy law, keep it explicit until derived for that programme.
+The [Cost−Info pilot](../02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
+records earlier tests of shared histories, clocks and preparation costs.
 
-The [four-agent Cost−Info pilot](../02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
-tracks source reconstruction on a shared history, clock and preparation effects,
-and independent tests of equation equivalence. Its linked index records the
-evidence, unresolved premises and a reproducible check for each direction.
-
-Every handoff carries the [M1 proof method](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
-and the [shared prospective-minimality focus and closure roadmap](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution).
-The native front derives the complete Cost-Info/continuation law and why
-continuation is required or favoured; the existing `optimal` premise and
-conditional current/entropy assumptions must remain visible until discharged. Reuse the
-owned structural results and geometric tester. Their missing physical
-application is the work to finish. Independent conditional transfer/refinement
-work continues on its declared inputs. The dispatcher prints this focus for
-new, resumed, review and offline handoffs; it does not change launch authority.
-
-Before the next native application, consume the
-[global result composition](../02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md):
-operational geometry, Julia source, complete compiler/clock price and
-field-writer reachability now have explicit connecting maps. Its prospective/
-Julia application is the joint field-and-price/variation law and same-prefix
-two-ending valuation test; other native source routes use their own justified
-inputs. Keep its actual sensitivity, absolute Book
-anchor, continuation partition weights and source residuals. The global
-result-family map supplies the parent substitution for bounded work;
-this instruction creates no additional queue or scientific owner.
-
-For the active §7 line, [one admitted family is the target](../02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен).
-Run `python3 -B tools/gr_assembly.py finish` before opening more work.
-Use the same application for a stronger result and send a submitted premise
-to review. A second proof of a settled input needs a changed mathematical
-question or an explicit independent-review assignment.
+Use `manifest.json` for the queue and GitHub for live work and evidence.
+A passing check alone cannot establish scientific acceptance or applicability.
 
 [GR coverage](../02_REGISTRY/gr_assembly/README.md#gr-progress) comes from
 the accepted obligations of the existing graph. Each PR gets a comparison
@@ -62,50 +34,45 @@ The summary identifies each recorded reviewer and decision. The digest
 verifies the reviewed material. Reviewer independence and the physical
 argument still require scrutiny.
 
-## Default GR execution: finish the exact positive nonlinear example
+<a name="default-gr-execution-finish-the-exact-positive-nonlinear-example"></a>
+## Which GR result does the task use?
 
-Start from the [main-resident positive nonvacuum recovery](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-and its [complete mathematical proof](../02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md).
-On the configured original Golden-J2/Cartan carrier the existing
-16+24+2 independent interior Euler equations admit exact nonflat
-sourced Einstein solutions on **every** mesh, with actual CAR
-midpoint history and a common metric readout. This is the **default
-physical application and acceptance test** for the native GR route.
+Run `python3 -B tools/gr_assembly.py finish` on the checkout in use.
+The [decision for one family](../02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+and the Git status of [#334](https://github.com/gvakhrushev/d0_15/pull/334)
+answer different questions.
 
-For an existing or proposed gravity execution:
+* **`stop: true`** ends work on that target. To review it, follow the
+  [same record](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
+  through the [two limits](../02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md#4-как-получить-уравнения-эйнштейна-на-одной-семье-записей).
+  Keep both signs of the price at the actual gain. Of 74 variations, 32 fix
+  internal variables and 24 fix the common connection. The 18 others test
+  the coframe and fields. [Book 07, §07.53](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing)
+  shows why a reduced test can miss one constant per connected component
+  and when one independent energy reading detects it. This diagnostic adds
+  no premise to the assembly. Public scientific review remains separate.
+* **An open target** uses the existing application and `finish --target NAME`.
+  Check the original task assumptions against the current evidence. Submit
+  a pending substitution for independent review once. Before calculating,
+  identify the changed input and use the [backward search and forward proof](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#source-composition-first-backward-search-and-forward-proof)
+  in the same research line. Start no duplicate execution.
 
-1. Identify which actual complete **same-programme** source,
-   preparation/clock/controller/work/oldRIGHT/readout or refinement
-   premise is missing to turn that positive example into a physical
-   D0-selected result.
-2. Reuse the published all40, exact finite sourced family and
-   O(h²)/exact-polynomial recovery. Do NOT repeat root searches,
-   arbitrary rank surveys or single-profile Taylor calculations
-   unless the mathematical input genuinely changes.
-3. Test the exact same original coframe, proper links, CAR fields,
-   preparation, source and time alignment. Prove a source transport
-   or identify a scoped contradiction rather than fitting a
-   compensating stress or assigning a different action.
-4. Keep full D0/Book03 H+J+R compulsory selection, actual clocks,
-   all-GR soundness/recovery and raw216 explicitly OPEN.
-   This priority does not override queue, independent review,
-   verification rules, task ownership or scientific claim scope.
+**The earlier [positive case](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)**
+uses a prescribed CAR source. Its [midpoint proof](../02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md)
+gives exact nonflat roots on every admissible mesh of the Golden-J2/Cartan
+carrier. Reuse all40 and the two matter equations (16+24+2), the exact
+polynomial case and the O(h²) recovery under their hypotheses. Compulsory
+Book 03 H+J+R selection and clock costs for that original programme, recovery
+for all of GR and RAW-216 remain separate open questions.
 
-A completed conditional theorem is a **usable mathematical input**;
-this result is an imported research slice, not an accepted complete
-physical GR application. Continue [#334](https://github.com/gvakhrushev/d0_15/pull/334)
-for physical realization; no duplicate work item.
-
-Apply the [current backward-search/forward-proof strategy](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#source-composition-first-backward-search-and-forward-proof)
-inside that owner. Before a new calculation, substitute all already applicable
-results and choose the remaining physical operation, complete-source term or
-transport needed by the existing solution. Retain the actual source gain and
-norm, independent internal equations and same-execution semantics; an exact
-source equivalence or controlled remainder may suffice. The integrator states
-what the new result actually changes in the composed argument and applies it
-before dispatching another supporting construction. Existing conditional
-parallel work, forms, validation budgets and scientific acceptance rules stay
-in force; this focus creates no extra queue or status registry.
+For a transfer, use the [existing composition maps](../02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md).
+Match the coframe, links, fields, preparation, controller, work, oldRIGHT,
+clock, cut and readout. Carry every independent equation, the actual source
+gain, norm and refinement through the comparison. An exact source equivalence
+or a controlled remainder may suffice. For the prospective Julia route keep
+the absolute Book anchor, continuation weights, sensitivity and source
+residuals in the same-prefix two-ending test. A fitted stress cannot establish
+that transport.
 
 ## One integrator, parallel bounded work
 
