@@ -1,3 +1,5 @@
+import D0.Foundation.PopperianBootstrap
+import D0.Foundation.VerificationCore
 import D0InvariantPair
 import D0Constant
 import D0OpenClock
@@ -930,6 +932,745 @@ theorem either_limit (trace : ℕ → List Bool) (depths : ∀ k, (trace k).leng
   exact ⟨J,m,rfl,rfl,fun h => (assemble b lib a m same h).2.2.2⟩
 
 
+
+/- Fixed-time transfer of the two original signs. The early alphabet
+contains the full transcript of the holder who has to commit. -/
+open D0.Foundation.VerifiabilityNecessity D0.Foundation.PopperianBootstrap
+open D0.Foundation.VerificationCore
+
+abbrev Roots := Bool × Bool
+
+def difference (x : Roots) : Bool := x.1 ^^ x.2
+
+structure Contact (S : Type) where
+  early : Roots → S
+  last : Roots → Bool
+  recover : Function.Injective fun x => (early x, last x)
+  live : ∀ x, ∃ y, early x = early y ∧ last x ≠ last y
+
+variable {S : Type}
+
+/-- If a complete test of versions reads only these messages, no two
+distinct versions at fixed other data can have the same messages. -/
+theorem messages_separate {P : VerificationProtocol} (test : KillingTest P)
+    (v : Roots → P.State) (distinct : Function.Injective v)
+    (early : Roots → S) (last : Roots → Bool) (read : S × Bool → P.Record)
+    (through : ∀ x, read (early x,last x) = P.record (v x)) :
+    Function.Injective fun x => (early x,last x) := by
+  intro x y h
+  apply distinct
+  apply killingTest_record_injective test
+  rw [← through,← through]
+  exact congrArg read h
+
+def sameView (c : Contact S) (f : Roots → Bool) : Prop :=
+  ∀ x y, c.early x = c.early y ↔ f x = f y
+
+def changeBy (x r : Roots) : Roots := (x.1 ^^ r.1,x.2 ^^ r.2)
+
+/-- A live one-bit delivery pairs the four histories, even for an
+unbounded early alphabet. There is one common nonzero change mask. -/
+theorem pairing (c : Contact S) :
+    ∃ r : Roots, r ≠ (false,false) ∧
+      ∀ x y, c.early x = c.early y ↔ x = y ∨ y = changeBy x r := by
+  choose f same diff using c.live
+  have distinct (x) : x ≠ f x := fun h => diff x (congrArg c.last h)
+  have cell (x y) : c.early x = c.early y ↔ x = y ∨ y = f x := by
+    constructor
+    · intro eq
+      by_cases last : c.last x = c.last y
+      · exact Or.inl (c.recover (Prod.ext eq last))
+      · right
+        apply c.recover
+        refine Prod.ext (eq.symm.trans (same x)) ?_
+        exact (show ∀ a b d : Bool, a ≠ b → a ≠ d → b = d by decide)
+          _ _ _ last (diff x)
+    · rintro (rfl|rfl)
+      · rfl
+      · exact same x
+  have inv (x) : f (f x) = x :=
+    (((cell (f x) x).mp (same x).symm).resolve_left (distinct x).symm).symm
+  have cross (x z) : x = z ↔ f x = f z :=
+    ⟨congrArg f,fun h => (inv x).symm.trans ((congrArg f h).trans (inv z))⟩
+  have four : ∀ r x y : Roots, (false,false) ≠ r → x ≠ y →
+      (x = (false,false) ↔ y = r) → (x = r ↔ y = (false,false)) →
+      y = changeBy x r := by decide
+  refine ⟨f (false,false),(distinct _).symm,fun x y => ?_⟩
+  have other := cross x (f (false,false))
+  rw [inv] at other
+  rw [cell,four _ _ _ (distinct _) (distinct x) (cross x _) other]
+
+theorem three_views (c : Contact S) :
+    sameView c Prod.fst ∨ sameView c Prod.snd ∨ sameView c difference := by
+  obtain ⟨⟨o,a⟩,ne,eq⟩ := pairing c
+  cases o <;> cases a
+  · exact False.elim (ne rfl)
+  · left
+    exact fun x y => (eq x y).trans ((show ∀ x y : Roots,
+      x = y ∨ y = changeBy x (false,true) ↔ x.1 = y.1 by decide) x y)
+  · right; left
+    exact fun x y => (eq x y).trans ((show ∀ x y : Roots,
+      x = y ∨ y = changeBy x (true,false) ↔ x.2 = y.2 by decide) x y)
+  · right; right
+    exact fun x y => (eq x y).trans ((show ∀ x y : Roots,
+      x = y ∨ y = changeBy x (true,true) ↔ difference x = difference y by decide) x y)
+
+def readable {T : Type} (seen : Roots → T) (goal : Roots → Bool) : Prop :=
+  ∃ decoder : T → Bool, ∀ x, decoder (seen x) = goal x
+
+theorem one_view {T : Type} (seen : Roots → T) (goal : Roots → Bool) :
+    readable seen goal ↔ ∀ x y, seen x = seen y → goal x = goal y := by
+  simpa [readable] using one_strategy_iff (fun x (_ : Unit) => seen x) goal
+
+/-- Private side information stays with its own observer. It is not
+additional information at the common commitment port. -/
+def bilateral (c : Contact S) : Prop :=
+  readable (fun x => (x.1,c.early x)) difference ∧
+  readable (fun x => (x.2,c.early x)) difference
+
+theorem deadline (c : Contact S) :
+    (bilateral c ↔ sameView c difference) ∧
+    (readable c.early difference ↔ sameView c difference) ∧
+    ((¬ readable c.early Prod.fst ∧ ¬ readable c.early Prod.snd) ↔
+      sameView c difference) := by
+  have high : sameView c difference → readable c.early difference :=
+    fun h => (one_view _ _).mpr fun x y => (h x y).mp
+  have both : readable c.early difference → bilateral c := by
+    rintro ⟨f,h⟩
+    exact ⟨⟨fun z => f z.2,h⟩,⟨fun z => f z.2,h⟩⟩
+  have early : bilateral c → sameView c difference := by
+    intro h
+    rcases three_views c with ho|ha|hd
+    · have bad := (one_view _ _).mp h.1 (false,false) (false,true)
+        (Prod.ext rfl ((ho _ _).mpr rfl))
+      exact False.elim (Bool.false_ne_true bad)
+    · have bad := (one_view _ _).mp h.2 (false,false) (true,false)
+        (Prod.ext rfl ((ha _ _).mpr rfl))
+      exact False.elim (Bool.false_ne_true bad)
+    · exact hd
+  refine ⟨⟨early,fun h => both (high h)⟩,⟨fun h => early (both h),high⟩,?_,?_⟩
+  · intro h
+    rcases three_views c with ho|ha|hd
+    · exact False.elim (h.1 ((one_view _ _).mpr fun x y => (ho x y).mp))
+    · exact False.elim (h.2 ((one_view _ _).mpr fun x y => (ha x y).mp))
+    · exact hd
+  · intro h
+    have eq := (h (false,false) (true,true)).mpr rfl
+    exact ⟨fun a => Bool.false_ne_true ((one_view _ _).mp a _ _ eq),
+           fun a => Bool.false_ne_true ((one_view _ _).mp a _ _ eq)⟩
+
+/-- Exact D0 verdict on this pair, demanded at this specific deadline. -/
+theorem early_verdict {P : VerificationProtocol} (test : KillingTest P)
+    (v : Bool → P.State) (distinct : Function.Injective v)
+    (line : P.Line) (cat : P.Catalogue) (c : Contact S) :
+    readable c.early (fun x => P.compare line cat (P.record (v x.1)) (P.record (v x.2))) ↔
+      sameView c difference := by
+  have eq : (fun x : Roots => P.compare line cat (P.record (v x.1)) (P.record (v x.2))) =
+      difference := by
+    funext x
+    rw [test.verdict]
+    rcases x with ⟨l,r⟩
+    cases l <;> cases r <;> simp [difference,distinct.ne]
+  rw [eq]
+  exact (deadline c).2.1
+
+/-- A fixed early delivery, then the other occupied pair. -/
+def serial : Contact Bool where
+  early := Prod.fst
+  last := Prod.snd
+  recover := fun _ _ h => h
+  live x := ⟨(x.1,!x.2),rfl,by rcases x with ⟨u,v⟩; cases u <;> cases v <;> decide⟩
+
+/-- A fixed early comparison and the same late pair, not a choice of order. -/
+def diagonal : Contact Bool where
+  early := difference
+  last := Prod.snd
+  recover := by
+    intro x y eq
+    exact (show ∀ x y : Roots, (difference x,x.2) = (difference y,y.2) → x = y
+       by decide) x y eq
+  live x := ⟨(!x.1,!x.2),by rcases x with ⟨l,r⟩; cases l <;> cases r <;> decide⟩
+
+theorem one_schedule :
+    readable serial.early Prod.fst ∧ ¬ readable serial.early Prod.snd ∧
+    bilateral diagonal ∧ ¬ readable diagonal.early Prod.fst ∧
+    ¬ readable diagonal.early Prod.snd := by
+  have h : sameView diagonal difference := fun _ _ => Iff.rfl
+  exact ⟨⟨id,fun _ => rfl⟩,fun h' => Bool.false_ne_true
+    ((one_view _ _).mp h' (false,false) (false,true) rfl),
+    (deadline diagonal).1.mpr h,(deadline diagonal).2.2.mpr h⟩
+
+/-- On an arbitrary occupied private target, the two observers can
+execute the two controls in opposite orders. The same retained input
+pair is left intact. -/
+def hit (x : Roots) (l : Bool) (z : Roots) : Roots :=
+  if l then (z.1,(z.2 ^^ x.2) ^^ x.1) else ((z.1 ^^ x.1) ^^ x.2,z.2)
+
+def cellAt (l : Bool) (z : Roots) : Bool := if l then z.2 else z.1
+
+theorem independent_targets :
+    ∀ (x z : Roots) (l : Bool),
+      hit x l (hit x l z) = z ∧
+      hit x l (hit x (!l) z) = hit x (!l) (hit x l z) ∧
+      cellAt (!l) (hit x l z) = cellAt (!l) z ∧
+      (cellAt l z ^^ cellAt l (hit x l z)) = difference x := by decide
+
+def localTest (z : Roots) : VerificationProtocol where
+  State := Bool
+  Record := Bool
+  Line := Bool
+  Catalogue := Roots
+  stateDecidableEq := inferInstance
+  record := id
+  compare := fun l _ x y => cellAt l z ^^ cellAt l (hit (x,y) l z)
+
+/-- Compare on the final transcript on both lines. No line sees
+the other one's private target. The old contents may be arbitrary. -/
+theorem final_audit (c : Contact S) (z : Roots) :
+    KillingTest (localTest z) ∧ FunctionalTuple (localTest z) ∧
+    ∀ (l : Bool) (cat : Roots), readable (fun x => (c.early x,c.last x))
+      (fun x => (localTest z).compare l cat x.1 x.2) := by
+  have K : KillingTest (localTest z) := by
+    refine ⟨⟨true,false,Ne.symm Bool.false_ne_true⟩,⟨true,false,Ne.symm Bool.false_ne_true⟩,
+      ⟨(true,true)⟩,?_⟩
+    intro l _ x y
+    change (cellAt l z ^^ cellAt l (hit (x,y) l z)) = decide ((x : Bool) ≠ (y : Bool))
+    rw [(independent_targets (x,y) z l).2.2.2]
+    exact (show ∀ a b : Bool, difference (a,b) = decide (a ≠ b) by decide) x y
+  refine ⟨K,killingTest_forces_functional_tuple K,?_⟩
+  intro l cat
+  apply (one_view _ _).mpr
+  intro x y h
+  rw [c.recover h]
+
+/-- A final test cannot force that the second operand could have been
+delivered first. This fails even for occupied targets of either sign. -/
+theorem no_reverse_order :
+    ∃ c : Contact Bool, (∀ z, KillingTest (localTest z) ∧
+      ∀ (l : Bool) (cat : Roots), readable (fun x => (c.early x,c.last x))
+        (fun x => (localTest z).compare l cat x.1 x.2)) ∧
+      readable c.early Prod.fst ∧ ¬ readable c.early Prod.snd := by
+  refine ⟨serial,fun z => ⟨(final_audit serial z).1,(final_audit serial z).2.2⟩,
+    one_schedule.1,one_schedule.2.1⟩
+
+/-- A recipient with private access to either operand and the early
+comparison would already distinguish the two last values. -/
+theorem private_breaks_late (c : Contact S) (h : bilateral c) {x y : Roots}
+    (same : c.early x = c.early y) (late : c.last x ≠ c.last y) :
+    x.1 ≠ y.1 ∧ x.2 ≠ y.2 := by
+  have neq : x ≠ y := fun e => late (congrArg c.last e)
+  have eq := (((deadline c).1.mp h) x y).mp same
+  exact (show ∀ a b : Roots, a ≠ b → difference a = difference b →
+     a.1 ≠ b.1 ∧ a.2 ≠ b.2 by decide) _ _ neq eq
+
+def decoded (x : Roots) (u v : List Bool) := arms x.1 x.2 u v
+
+theorem all_changed (c : Contact S) (h : bilateral c) {x y : Roots}
+    (same : c.early x = c.early y) (late : c.last x ≠ c.last y) (u v : List Bool) :
+    decoded y u v = (decoded x u v).map Bool.not ∧
+    changed (decoded x u v) (decoded y u v) = u.length + v.length + 2 := by
+  obtain ⟨o,a⟩ := private_breaks_late c h same late
+  have flip : ∀ a b : Bool, a ≠ b → b = !a := by decide
+  have all : decoded y u v = (decoded x u v).map Bool.not := by
+    simp only [decoded,arms,flip _ _ o,flip _ _ a,opposite,List.map_append,List.map_cons]
+  refine ⟨all,?_⟩
+  rw [all,changed_opposite]
+  simp only [decoded,arms,List.length_append,List.length_cons,decoded_size]
+  omega
+
+theorem trace_size (w : List Bool) : w.count false + w.count true = w.length := by
+  induction w with
+  | nil => rfl
+  | cons a w ih => cases a <;> simp <;> omega
+
+/-- Offset d denotes d+1 signed steps of a *single* raw coordinate.
+A singleton is preserved by the original preparation. Larger headers
+use exactly the indicated prefix of one issued path. -/
+def available (c : Contact S) (w : List Bool) (d : ℕ) : Prop :=
+  d = 0 ∨ ∃ (r s u v : List Bool) (x y : Roots),
+    w = r ++ s ∧ u.length = r.count false ∧ v.length = r.count true ∧
+    c.early x = c.early y ∧ c.last x ≠ c.last y ∧
+    changed (decoded x u v) (decoded y u v) = d + 1
+
+theorem diagonal_range (c : Contact S) (h : bilateral c) (w : List Bool) (d : ℕ) :
+    available c w d ↔ d ≤ w.length + 1 := by
+  constructor
+  · rintro (rfl|⟨r,s,u,v,x,y,rfl,hu,hv,e,l,z⟩)
+    · omega
+    rw [(all_changed c h e l u v).2,hu,hv,trace_size] at z
+    rw [List.length_append]
+    omega
+  · intro hd
+    cases d with
+    | zero => exact Or.inl rfl
+    | succ d =>
+      let r := w.take d
+      have len : r.length = d := by simp [r,Nat.min_eq_left (show d ≤ w.length by omega)]
+      let u := List.replicate (r.count false) false
+      let v := List.replicate (r.count true) false
+      obtain ⟨y,e,l⟩ := c.live (false,false)
+      right
+      refine ⟨r,w.drop d,u,v,(false,false),y,(List.take_append_drop ..).symm,
+        List.length_replicate,List.length_replicate,e,l,?_⟩
+      rw [(all_changed c h e l u v).2]
+      simp only [u,v,List.length_replicate,trace_size,len]
+
+
+/-- true withholds the second operand, false the first. -/
+def kept (late : Bool) (x : Roots) := if late then x.1 else x.2
+def flipLate (late : Bool) (x : Roots) : Roots :=
+  if late then (x.1,!x.2) else (!x.1,x.2)
+
+theorem one_changed (late : Bool) (x : Roots) (u v : List Bool) :
+    changed (decoded x u v) (decoded (flipLate late x) u v)
+      = (if late then v.length else u.length) + 1 := by
+  cases late with
+  | true => exact fixed_socket x.1 x.2 u v
+  | false =>
+    have initialPart (r s : List Bool) :
+        changed (r ++ s) (r.map Bool.not ++ s) = r.length := by
+      induction r with
+      | nil =>
+        simpa only [List.nil_append,List.append_nil,List.map_nil,List.length_nil]
+          using common_prefix s [] []
+      | cons a r ih => cases a <;> simp [changed,ih,Nat.add_comm]
+    change changed (arms x.1 x.2 u v) (arms (!x.1) x.2 u v) = u.length + 1
+    rw [arms,arms,opposite]
+    have eq := initialPart (x.1 :: fromEdges x.1 u) (x.2 :: fromEdges x.2 v)
+    rw [List.length_cons,decoded_size] at eq
+    exact eq
+
+theorem serial_range (c : Contact S) (late : Bool) (h : sameView c (kept late))
+    (w : List Bool) (d : ℕ) : available c w d ↔ d ≤ w.count late := by
+  have flip (x y) (e : c.early x = c.early y) (ne : c.last x ≠ c.last y) :
+      y = flipLate late x := by
+    have xy : x ≠ y := fun same => ne (congrArg c.last same)
+    exact (show ∀ l : Bool, ∀ a b : Roots, kept l a = kept l b →
+      a ≠ b → b = flipLate l a by decide) _ _ _ ((h x y).mp e) xy
+  constructor
+  · rintro (rfl|⟨r,s,u,v,x,y,rfl,hu,hv,e,l,z⟩)
+    · omega
+    rw [flip x y e l,one_changed,hu,hv] at z
+    rw [List.count_append]
+    cases late <;> simp at z <;> omega
+  · intro hd
+    obtain ⟨r,s,rfl,eq⟩ := (subrequest w late d).mpr hd
+    obtain ⟨y,e,l⟩ := c.live (false,false)
+    refine Or.inr ⟨r,s,List.replicate (r.count false) false,List.replicate (r.count true) false,
+      (false,false),y,rfl,List.length_replicate,List.length_replicate,e,l,?_⟩
+    rw [flip _ _ e l,one_changed,List.length_replicate,List.length_replicate]
+    cases late <;> simp [eq]
+
+/-- Soundness of a single nonempty certificate for equality or
+inequality, allowing silence on all other inputs. -/
+def oneCertificate (c : Contact S) : Prop :=
+  ∃ x, ∀ y, c.early x = c.early y → difference x = difference y
+
+theorem one_certificate_iff (c : Contact S) : oneCertificate c ↔ bilateral c := by
+  rw [(deadline c).1]
+  constructor
+  · rintro ⟨x,ok⟩
+    have no (l) (h : sameView c (kept l)) : False := by
+      have e : kept l x = kept l (flipLate l x) :=
+        (show ∀ a b, kept a b = kept a (flipLate a b) by decide) _ _
+      exact (show ∀ a b, difference b ≠ difference (flipLate a b) by decide) l x
+        (ok _ ((h _ _).mpr e))
+    rcases three_views c with first|second|both
+    · exact False.elim (no true first)
+    · exact False.elim (no false second)
+    · exact both
+  · exact fun h => ⟨(false,false),fun y => (h _ y).mp⟩
+
+/-- All actual lengths under a given contact, for every sign and
+every component and copy. The comparison bank is that of Series. -/
+def issuedAt (c : Contact S) (trace : ℕ → List Bool) (b : Series p q)
+    (lib : Library) (t : F.Tape) :=
+  ∀ k i (d : Fin (q k + 1)), available c (trace k) d.val → runs lib (b.read t k i d)
+
+theorem one_order_limit (c : Contact S) (h : bilateral c)
+    (trace : ℕ → List Bool) (depths : ∀ k, (trace k).length = k)
+    (b : Series p Nat.succ) (lib : Library)
+    (a : ChartData F) (A : ℝ) (pos : 0 < C) (nonneg : 0 ≤ A) (same : consistent b) :
+    (∀ k d, available c (trace k) d ↔ d ≤ k+1) ∧
+    issuedAt c trace b lib = (withSeries b lib).issued ∧
+    ∃ J : ℕ, ∃ mesh : Mesh Nat.succ C, mesh.A = A ∧
+      mesh.h = (fun k => (1/4 : ℝ)^J * (1/4 : ℝ)^k) ∧
+      (rounded b a mesh → (withSeries b lib).Limits ∧ (withSeries b lib).Admission ∧
+        (withSeries b lib).Work ∧ (withSeries b lib).Conclusion) := by
+  have range (k d : ℕ) : available c (trace k) d ↔ d ≤ k+1 := by
+    rw [diagonal_range c h,depths]
+  refine ⟨range,?_,?_⟩
+  · funext t
+    exact propext ⟨fun ok k i d => ok k i d ((range k _).mpr (Nat.le_of_lt_succ d.isLt)),
+      fun ok k i d _ => ok k i d⟩
+  obtain ⟨J,budget⟩ := uniform_start C (2*A) pos (by positivity)
+  have go : Tendsto (fun k => width (Nat.succ k)) atTop atTop := by
+    apply tendsto_atTop_mono _ (historic_width A).1
+    intro k
+    simp [width]
+  have cut (k : ℕ) : width (Nat.succ k) *
+      (A * ((1/4 : ℝ)^J * (1/4 : ℝ)^k)) ≤ C := by
+    apply le_trans _ (budget k)
+    have w : width (Nat.succ k) ≤ width k * 2 := by
+      unfold width
+      push_cast
+      linarith [(Nat.cast_nonneg (α := ℝ) k)]
+    apply le_trans (mul_le_mul_of_nonneg_right w (by positivity))
+    exact le_of_eq (by ring)
+  let mesh : Mesh Nat.succ C :=
+    ⟨go,pos,(fun k => (1/4 : ℝ)^J * (1/4 : ℝ)^k),A,cut⟩
+  exact ⟨J,mesh,rfl,rfl,assemble b lib a mesh same⟩
+
+
+theorem operand_iff (c : Contact S) (l : Bool) :
+    readable c.early (kept l) ↔ sameView c (kept l) := by
+  rw [one_view]
+  refine ⟨fun know x y => ⟨know x y,?_⟩,fun h x y => (h x y).mp⟩
+  intro eq
+  obtain ⟨z,e,d⟩ := c.live x
+  have ne : x ≠ z := fun f => d (congrArg c.last f)
+  have two := (show ∀ s : Bool, ∀ a b t : Roots, a ≠ t → kept s a = kept s t →
+    kept s a = kept s b → a = b ∨ t = b by intro s; cases s <;> decide) l x y z ne (know _ _ e) eq
+  rcases two with rfl|rfl
+  · rfl
+  · exact e
+
+variable {I : Type}
+
+/-- A plan is selected before the input is disclosed. Every plan is
+a right on the *same* prepared record, at the same public deadline. -/
+def orders (c : I → Contact S) : Prop :=
+  ∀ l : Bool, ∃ plan, readable (c plan).early (kept l)
+
+def sufficient (c : I → Contact S) : Prop :=
+  (∃ plan, oneCertificate (c plan)) ∨ orders c
+
+def unionAt (c : I → Contact S) (w : List Bool) (d : ℕ) :=
+  ∃ plan, available (c plan) w d
+
+def spanAt (c : I → Contact S) (w : List Bool) : ℕ := by
+  classical
+  exact if ∃ i, oneCertificate (c i) then w.length + 1 else biggest w
+
+theorem menu_range (c : I → Contact S) (h : sufficient c) (w : List Bool) (d : ℕ) :
+    unionAt c w d ↔ d ≤ spanAt c w := by
+  classical
+  have bound (i : I) (ok : available (c i) w d) :
+      d ≤ biggest w ∨ oneCertificate (c i) ∧ d ≤ w.length + 1 := by
+    rcases three_views (c i) with first|second|both
+    · exact Or.inl (le_trans ((serial_range _ true first w d).mp ok) (le_max_right _ _))
+    · exact Or.inl (le_trans ((serial_range _ false second w d).mp ok) (le_max_left _ _))
+    · have b := (deadline (c i)).1.mpr both
+      exact Or.inr ⟨(one_certificate_iff _).mpr b,(diagonal_range _ b w d).mp ok⟩
+  unfold spanAt
+  split
+  next hit =>
+    obtain ⟨i,ok⟩ := hit
+    constructor
+    · rintro ⟨j,access⟩
+      exact (bound j access).elim (fun h' => (h'.trans (both_bounds w).2).trans
+        (Nat.le_succ _)) And.right
+    · exact fun hd => ⟨i,(diagonal_range _ ((one_certificate_iff _).mp ok) w d).mpr hd⟩
+  next missed =>
+    have order := h.resolve_left missed
+    constructor
+    · rintro ⟨j,access⟩
+      exact (bound j access).resolve_right (fun a => missed ⟨j,a.1⟩)
+    · intro hd
+      have each (l) (le : d ≤ w.count l) : unionAt c w d := by
+        obtain ⟨j,ok⟩ := order l
+        exact ⟨j,(serial_range _ l ((operand_iff _ _).mp ok) _ _).mpr le⟩
+      exact (le_max_iff.mp hd).elim (each false) (each true)
+
+/-- If neither resource is present, one fixed growing path defeats
+every allowed plan, even when the reader chooses the plan. -/
+theorem one_end (c : I → Contact S) (h : ¬ sufficient c) :
+    ∃ side : Bool, ∀ k d : ℕ, ∀ plan,
+      available (c plan) (List.replicate k side) d ↔ d = 0 := by
+  have no : ¬ orders c := fun yes => h (Or.inr yes)
+  unfold orders at no
+  push Not at no
+  obtain ⟨side,blocked⟩ := no
+  refine ⟨side,fun k d i => ?_⟩
+  have other : sameView (c i) (kept (!side)) := by
+    rcases three_views (c i) with first|second|both
+    · cases side
+      · exact first
+      · exact False.elim (blocked i ((operand_iff _ true).mpr first))
+    · cases side
+      · exact False.elim (blocked i ((operand_iff _ false).mpr second))
+      · exact second
+    · exact False.elim (h (Or.inl ⟨i,(one_certificate_iff _).mpr ((deadline _).1.mpr both)⟩))
+  rw [serial_range _ _ other]
+  cases side <;> simp [List.count_replicate]
+
+def growing (w : ℕ → List Bool) : Prop :=
+  w 0 = [] ∧ ∀ k, ∃ side, w (k+1) = w k ++ [side]
+
+theorem fixed_rights (c : Contact S) :
+    sufficient (fun _ : Unit => c) ↔ bilateral c := by
+  constructor
+  · rintro (⟨_,hit⟩|order)
+    · exact (one_certificate_iff _).mp hit
+    · obtain ⟨_,u⟩ := order true
+      obtain ⟨_,v⟩ := order false
+      obtain ⟨y,e,l⟩ := c.live (false,false)
+      have eq : (false,false) = y :=
+        Prod.ext ((one_view _ _).mp u _ _ e) ((one_view _ _).mp v _ _ e)
+      exact False.elim (l (congrArg c.last eq))
+  · exact fun h => Or.inl ⟨(),(one_certificate_iff _).mpr h⟩
+
+/-- Each length uses its original signed change and original last bank.
+The comparison stock outside the authorised range is never queried. -/
+def widen (q : ℕ → ℕ) (le : ∀ k, q k ≤ k+1) (k : ℕ)
+    (d : Fin (q k + 1)) : Fin (Nat.succ k + 1) :=
+  ⟨d.val,lt_of_lt_of_le d.isLt (Nat.succ_le_succ (le k))⟩
+
+def restrictSteps (b : Series p Nat.succ) (q : ℕ → ℕ) (le : ∀ k, q k ≤ k+1) :
+    Series p q where
+  read t k i d := b.read t k i (widen q le k d)
+  first t k i := b.first t k i
+  last t k i d := b.last t k i (widen q le k d)
+  change t k i d := b.change t k i (widen q le k d)
+  single t k i := b.single t k i
+  count t k i d := b.count t k i (widen q le k d)
+
+/-- Uniform version of (10), with both signs on every copy. -/
+def allSteps (b : Series p Nat.succ) :=
+  ∀ t, ∃ e : ℕ → ℝ, Tendsto e atTop (𝓝 0) ∧ ∀ᶠ k in atTop, ∀ i d,
+    |(p.panels t k).dK i / (p.panels t k).U - rate b t k i d| ≤ e k
+
+def connected (c : I → Contact S) (w : ℕ → List Bool)
+    (b : Series p Nat.succ) (lib : Library) : Family := by
+  classical
+  exact { F with
+    issued := fun t => ∀ i, issuedAt (c i) w b lib t
+    question := fun t k i j sign =>
+      let read := b.read t k (i,j,sign)
+      read (((List.finRange (k+2)).find? (fun d =>
+        decide (unionAt c (w k) d.val) && fails (read d))).getD 0) }
+
+/-- Same physical rights for all enumerations of the reversible
+assignments. This covers the intermediate two-order case as well. -/
+def verifierSet (b : Series p Nat.succ) (w : ℕ → List Bool)
+    (I S : Type) : CatalogueSystem where
+  Candidate := I → Contact S
+  Catalogue := Library
+  Output := F.Tape → Prop
+  eval plans lib := (connected plans w b lib).issued
+
+theorem menu_independent (c : I → Contact S) (b : Series p Nat.succ)
+    (w : ℕ → List Bool) : M1ClassAdmissible (verifierSet b w I S) c := by
+  intro left right
+  change Library at left right
+  have eq : runs left = runs right := by
+    funext x
+    exact congrArg (· = true) (schedule_invariant x _ _ (left.complete _) (right.complete _))
+  change (fun t => ∀ i, issuedAt (c i) w b left t) =
+    (fun t => ∀ i, issuedAt (c i) w b right t)
+  unfold issuedAt
+  rw [eq]
+
+theorem span_bounds (c : I → Contact S) (w : ℕ → List Bool) (grow : growing w)
+    (k : ℕ) : k ≤ 2 * spanAt c (w k) ∧ spanAt c (w k) ≤ k + 1 := by
+  have len : (w k).length = k := by
+    induction k with
+    | zero => rw [grow.1]; rfl
+    | succ k ih =>
+      obtain ⟨side,eq⟩ := grow.2 k
+      rw [eq,List.length_append,ih]
+      rfl
+  obtain ⟨l,r⟩ := both_bounds (w k)
+  unfold spanAt
+  split <;> omega
+
+theorem union_paid (c : I → Contact S) (yes : sufficient c)
+    (w : ℕ → List Bool) (grow : growing w)
+    (b : Series p Nat.succ) (lib : Library) :
+    (connected c w b lib).issued =
+      (withSeries (restrictSteps b (fun k => spanAt c (w k))
+        (fun k => (span_bounds c w grow k).2)) lib).issued := by
+  funext tape
+  apply propext
+  constructor
+  · intro all k i d
+    have access := (menu_range c yes (w k) d.val).mpr (Nat.le_of_lt_succ d.isLt)
+    obtain ⟨plan,ok⟩ := access
+    exact all plan k i (widen _ (fun k => (span_bounds c w grow k).2) k d) ok
+  · intro all plan k i d ok
+    have le := (menu_range c yes (w k) d.val).mp ⟨plan,ok⟩
+    exact all k i ⟨d.val,Nat.lt_succ_of_le le⟩
+
+/-- The actual list and the representative used by GRFinish accept the
+same tapes, including those off shell. No test is silently discarded. -/
+theorem connected_iff [Nonempty I] (c : I → Contact S) (w : ℕ → List Bool)
+    (b : Series p Nat.succ) (lib : Library) (t : F.Tape) :
+    (connected c w b lib).tests t Reading.possible ↔ (connected c w b lib).issued t := by
+  classical
+  have pos (k) : unionAt c (w k) 0 := by
+    obtain ⟨i⟩ := ‹Nonempty I›
+    exact ⟨i,Or.inl rfl⟩
+  have partialResult (k) (i : Index F t k) :
+      ((connected c w b lib).question t k i.1 i.2.1 i.2.2).possible ↔
+        ∀ d, unionAt c (w k) d.val → (b.read t k i d).possible := by
+    let r := b.read t k i
+    let f := fun d : Fin (k+2) => decide (unionAt c (w k) d.val) && fails (r d)
+    change (r (((List.finRange (k+2)).find? f).getD 0)).possible ↔ _
+    cases e : (List.finRange (k+2)).find? f with
+    | none =>
+      refine ⟨fun _ d ok => ?_,fun all => all 0 (pos k)⟩
+      by_contra bad
+      have hit : f d = true := Bool.and_eq_true_iff.mpr
+        ⟨decide_eq_true ok,(fails_iff _).mpr bad⟩
+      exact (List.find?_eq_none.mp e) d (List.mem_finRange d) hit
+    | some d =>
+      have found := List.find?_some e
+      unfold f at found
+      have yes := Bool.and_eq_true_iff.mp found
+      have ok := of_decide_eq_true yes.1
+      have no := (fails_iff _).mp yes.2
+      exact ⟨fun h => False.elim (no h),fun all => all d ok⟩
+  constructor
+  · intro h j k i d ok
+    exact (executable _ _ (lib.complete _)).mpr
+      ((partialResult k i).mp (h k i.1 i.2.1 i.2.2) d ⟨j,ok⟩)
+  · intro h k m n s
+    apply (partialResult k (m,n,s)).mpr
+    rintro d ⟨j,ok⟩
+    exact (executable _ _ (lib.complete _)).mp (h j k (m,n,s) d ok)
+
+/-- Transfer the original full price and both limits to the list of
+actual rights. The target family itself is passed to sameFamily. -/
+theorem actual_assembly [Nonempty I] (c : I → Contact S) (w : ℕ → List Bool)
+    (b : Series p Nat.succ) (lib : Library) (z : Series p q)
+    (a : ChartData F) (m : Mesh q C) (same : consistent z) (lift : rounded z a m)
+    (equal : (connected c w b lib).issued = (withSeries z lib).issued) :
+    (connected c w b lib).Limits ∧ (connected c w b lib).Admission ∧
+      (connected c w b lib).Work ∧ (connected c w b lib).Conclusion := by
+  let M := connected c w b lib
+  let Z := withSeries z lib
+  have ad : M.Admission := ⟨fun t => (connected_iff c w b lib t).mpr,
+    fun t _ => (connected_iff c w b lib t).mp⟩
+  have bill := work p
+  have paid : M.Work := ⟨bill.positive,bill.right,bill.residual⟩
+  have lim := two_limits z lib a m same lift
+  have both : M.Limits := by
+    refine ⟨lim.inhabited,lim.offShell,?_,lim.forward,?_⟩
+    · intro t ok
+      have issued := (connected_iff c w b lib t).mp ((M.capacity t).mpr ok)
+      rw [equal] at issued
+      exact lim.count t ((Z.capacity t).mp ((series_admission z lib).required t issued))
+    · intro y sol
+      obtain ⟨t,ok,conv,pass⟩ := lim.backward y sol
+      have issued := (series_admission z lib).allowed t ok ((Z.capacity t).mpr pass)
+      rw [← equal] at issued
+      exact ⟨t,ok,conv,(M.capacity t).mp (ad.required t issued)⟩
+  exact ⟨both,ad,paid,M.sameFamily both ad paid⟩
+
+/-- Exact criterion for the two GR limits on every continuation of the
+same record in the fixed-plan class. The chart estimates, the rounded
+recovery, and a single bad tape for the loose clock are explicit inputs. -/
+theorem observers_and_gr [Nonempty I] (c : I → Contact S) (lib : Library)
+    (b : Series p Nat.succ) (a : ChartData F) (mesh : Mesh Nat.succ C)
+    (same : allSteps b) (lift : rounded b a mesh)
+    (t : F.Tape) (x : F.Field) (candidate : F.liftCandidate t)
+    (tx : F.tends t x) (bad : ∃ i u, a.E x i u ≠ 0)
+    (small : ∀ k i, |(p.panels t k).dK i / (p.panels t k).U| ≤ C) :
+    (∀ i z, KillingTest (localTest z) ∧
+      ∀ (l : Bool) (cat : Roots), readable (fun y => ((c i).early y,(c i).last y))
+        (fun y => (localTest z).compare l cat y.1 y.2)) ∧
+    (∀ w, M1ClassAdmissible (verifierSet b w I S) c) ∧
+    (sufficient c ↔ ∀ w, growing w → (connected c w b lib).Conclusion) := by
+  refine ⟨fun i z => ⟨(final_audit (c i) z).1,(final_audit (c i) z).2.2⟩,
+    menu_independent c b,?_,?_⟩
+  · intro yes w grow
+    let r := fun k => spanAt c (w k)
+    have le : ∀ k, r k ≤ k+1 := fun k => (span_bounds c w grow k).2
+    let z := restrictSteps b r le
+    have go : Tendsto (fun k => width (r k)) atTop atTop := by
+      refine tendsto_atTop_mono (f := fun k : ℕ => (k : ℝ) / 2) (fun k => ?_)
+        (tendsto_natCast_atTop_atTop.atTop_div_const (by norm_num))
+      have u : (k : ℝ) ≤ 2 * (r k : ℝ) := by
+        exact_mod_cast (span_bounds c w grow k).1
+      unfold width
+      linarith
+    have cut (k) : width (r k) * (mesh.A * mesh.h k) ≤ C := by
+      rcases le_total 0 (mesh.A * mesh.h k) with h|h
+      · apply le_trans _ (mesh.budget k)
+        exact mul_le_mul_of_nonneg_right (add_le_add_left (Nat.cast_le.mpr (le k)) _) h
+      · exact (mul_nonpos_of_nonneg_of_nonpos (width_pos _).le h).trans mesh.positive.le
+    let m : Mesh r C := ⟨go,mesh.positive,mesh.h,mesh.A,cut⟩
+    have approx : consistent z := by
+      intro tape
+      obtain ⟨e,lim,close⟩ := same tape
+      refine ⟨e,lim,?_⟩
+      filter_upwards [close] with k h
+      exact fun i => h i (widen r le k (Fin.last (r k)))
+    have recovery : rounded z a m := by
+      intro field sol
+      obtain ⟨u,ok,conv,err⟩ := lift field sol
+      exact ⟨u,ok,conv,fun k i d => err k i (widen r le k d)⟩
+    exact (actual_assembly c w b lib z a m approx recovery
+      (union_paid c yes w grow b lib)).2.2.2
+  · intro every
+    by_contra h
+    obtain ⟨side,one⟩ := one_end c h
+    let w := fun k => List.replicate k side
+    have grow : growing w := ⟨rfl,fun k => ⟨side,List.replicate_succ' ..⟩⟩
+    obtain ⟨ok,nonstat,_,_⟩ := loose p mesh.positive a lib t x candidate tx bad small
+    apply nonstat
+    apply (every w grow).2.1 t
+    intro plan k i d hd
+    have e : d = 0 := Fin.ext ((one k d.val plan).mp hd)
+    rw [e,b.first]
+    exact ok k i.1 i.2.1 i.2.2
+
+/-- No adaptive relabelling of the transcript can obtain the second
+operand before that input arrives. Arbitrary plans may have arbitrary
+private data fixed in this comparison. -/
+theorem sealed_strategies {Strategy Signal : Type}
+    (view : Roots → Strategy → Signal)
+    (sealedInput : ∀ plan, view (false,false) plan = view (false,true) plan) :
+    ¬ ∃ plan, ∃ decode : Signal → Bool, ∀ x, decode (view x plan) = x.2 := by
+  intro h
+  obtain ⟨plan,ok⟩ := (one_strategy_iff view Prod.snd).mp h
+  exact Bool.false_ne_true (ok _ _ (sealedInput plan))
+
+/-- On an identical trace, with every final comparison correct, one
+physical connection issues a nonstationary tape, the other yields GR
+in both directions. Neither connection permits both delivery orders. -/
+theorem same_record (b : Series p Nat.succ) (lib : Library)
+    (a : ChartData F) (mesh : Mesh Nat.succ C)
+    (same : allSteps b) (lift : rounded b a mesh)
+    (t : F.Tape) (x : F.Field) (candidate : F.liftCandidate t)
+    (tx : F.tends t x) (bad : ∃ i u, a.E x i u ≠ 0)
+    (small : ∀ k i, |(p.panels t k).dK i / (p.panels t k).U| ≤ C) :
+    let w := fun k => List.replicate k false
+    let s := fun _ : Unit => serial
+    let d := fun _ : Unit => diagonal
+    ¬ orders s ∧ ¬ orders d ∧
+    (connected s w b lib).issued t ∧ ¬ (connected s w b lib).Conclusion ∧
+    ¬ (connected d w b lib).issued t ∧ (connected d w b lib).Conclusion := by
+  intro w s d
+  have grow : growing w := ⟨rfl,fun k => ⟨false,List.replicate_succ' ..⟩⟩
+  have yes := ((observers_and_gr d lib b a mesh same lift t x candidate tx bad small).2.2.mp
+    ((fixed_rights diagonal).mpr one_schedule.2.2.1)) w grow
+  obtain ⟨ok,no,_,_⟩ := loose p mesh.positive a lib t x candidate tx bad small
+  have working : (connected s w b lib).issued t := by
+    intro i k j r access
+    have le := (serial_range serial true (fun _ _ => Iff.rfl) (w k) r.val).mp access
+    have eq : r = 0 := Fin.ext (by simpa [w,List.count_replicate] using le)
+    rw [eq,b.first]
+    exact ok k j.1 j.2.1 j.2.2
+  refine ⟨?_,?_,working,fun h => no (h.2.1 t working),fun h => no (yes.2.1 t h),yes⟩
+  · intro h
+    obtain ⟨_,read⟩ := h false
+    exact one_schedule.2.1 read
+  · intro h
+    obtain ⟨_,read⟩ := h true
+    exact one_schedule.2.2.2.1 read
+
+
 end Internal
 
 
@@ -989,3 +1730,33 @@ end D0.Tower
 #print axioms D0.Tower.either_edge
 #print axioms D0.Tower.both_bounds
 #print axioms D0.Tower.either_limit
+#print axioms D0.Tower.messages_separate
+#print axioms D0.Tower.pairing
+#print axioms D0.Tower.three_views
+#print axioms D0.Tower.one_view
+#print axioms D0.Tower.deadline
+#print axioms D0.Tower.early_verdict
+#print axioms D0.Tower.one_schedule
+#print axioms D0.Tower.independent_targets
+#print axioms D0.Tower.final_audit
+#print axioms D0.Tower.no_reverse_order
+#print axioms D0.Tower.private_breaks_late
+#print axioms D0.Tower.all_changed
+#print axioms D0.Tower.trace_size
+#print axioms D0.Tower.diagonal_range
+#print axioms D0.Tower.one_changed
+#print axioms D0.Tower.serial_range
+#print axioms D0.Tower.one_certificate_iff
+#print axioms D0.Tower.one_order_limit
+#print axioms D0.Tower.operand_iff
+#print axioms D0.Tower.menu_range
+#print axioms D0.Tower.one_end
+#print axioms D0.Tower.fixed_rights
+#print axioms D0.Tower.menu_independent
+#print axioms D0.Tower.span_bounds
+#print axioms D0.Tower.union_paid
+#print axioms D0.Tower.connected_iff
+#print axioms D0.Tower.actual_assembly
+#print axioms D0.Tower.observers_and_gr
+#print axioms D0.Tower.sealed_strategies
+#print axioms D0.Tower.same_record

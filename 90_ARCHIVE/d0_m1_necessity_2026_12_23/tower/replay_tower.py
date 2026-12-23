@@ -60,6 +60,10 @@ def check_python(kernel=None):
     ensure(internal == (HERE / "internal.json").read_bytes(), "changed internal comparison")
     print("Verified both sockets, closed paths and recovery bound on",
           PR474 if kernel else base.PIN, flush=True)
+    readers = subprocess.check_output(cmd + ["--only", "observers"], cwd=ROOT)
+    ensure(readers == (HERE / "observers.json").read_bytes(), "changed observer comparison")
+    print("Verified both independent readers, joint price and signed probes on",
+          PR474 if kernel else base.PIN, flush=True)
 
 
 def main():
