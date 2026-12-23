@@ -109,6 +109,8 @@ def custody():
                         np.array_equal(V[other], V ^ 1), "two compatible completions")
                 require(np.array_equal(other >> 8, x >> 8) and
                         np.array_equal(c[other], 1-c), "old name fixed, verdict on c reversed")
+                require(np.array_equal(accepted[other], ~accepted),
+                        "without S, accepting a match would also certify a refusal")
                 # Stronger access: retain all the original marks except c.
                 # Directly rerun the alternative and compare with the criterion.
                 skip = (other >> 1) != (x >> 1)

@@ -71,6 +71,10 @@ def without_second():
         if any(v[v[x]] != x for x in words):
             continue
         for ok, evidence, ask in product(masks, repeat=3):
+            # For the issuance test, ok is eligibility BEFORE certification.
+            # The decision ask may still be a refusal on a legal input.
+            faithful = v[0] == 0 and v[3] == 3 and all(
+                not (ok[t] and ask[t]) or v[t] >> 1 == t >> 1 for t in words)
             for x in words:
                 if not ok[x]:
                     continue
@@ -83,6 +87,12 @@ def without_second():
                 need = ok[other] and evidence[other] == saved and ask[other] != ask[x]
                 require(answers == direct and (len(direct) == 2) == bool(need),
                         "physical preimages and independent classification disagree")
+                if faithful and ask[x]:
+                    two = {t & 1 for t in words if ok[t] and ask[t] and
+                           evidence[t] == saved and v[t] >> 1 == first and t >> 1 == x >> 1}
+                    compatible = ok[other] and evidence[other] == saved
+                    require((len(two) == 2) == (bool(compatible) and direct == {1}),
+                            "a confirmed issue must cover the compatible opposite bit")
     print("omitting S: all decisions, retained bits and refusals on two bits")
 
 
