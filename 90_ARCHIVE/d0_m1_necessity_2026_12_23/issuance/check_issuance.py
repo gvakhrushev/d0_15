@@ -62,6 +62,35 @@ def one_hit():
     print("one conclusive old answer covers both letters on a reversible local test")
 
 
+def occupied_words():
+    # Two possible implementations, each an arbitrary bijection on two bits.
+    # u alone must certify one old first bit on BOTH, before seeing S.
+    versions = list(permutations(range(4)))
+    common = mixed = 0
+    for left, right, u in product(versions, versions, range(2)):
+        steps = left, right
+        starts = {v.index(2*u+s) for v in steps for s in range(2)}
+        if len({t >> 1 for t in starts}) != 1:
+            continue
+        require(len(starts) == 2 and all({v[t] for t in starts} == {2*u, 2*u+1}
+                                         for v in steps), "one full occupied word")
+        for s, c in product(range(2), repeat=2):
+            exact = all(v.index(2*u+s) % 2 == c for v in steps)
+            reads = all((v[t] % 2 == s) == (t % 2 == c) for v in steps for t in starts)
+            require(exact == reads, "one comparison across implementations")
+        if left.index(2*u) == right.index(2*u):
+            common += 1
+        else:
+            mixed += 1
+    require(common == mixed == 32, "same old answer, two possible orientations")
+    # All three bits are occupied. Checking only a permits a swap of w and c.
+    move = {(a, w, c): (a, c, w) for a, w, c in product(range(2), repeat=3)}
+    require(set(move) == set(move.values()) and all(
+        move[t][0] == t[0] and move[t][2] == move[t[0], t[1], 1-t[2]][2] for t in move),
+        "a short certificate cannot fix the physical socket")
+    print("one old word: 32 common codes and 32 opposite codes on two implementations")
+
+
 def unmarked_verdicts():
     # 0, 1 and refusal. The output symbols have fixed meanings.
     live = []
@@ -121,5 +150,6 @@ def without_second():
 if __name__ == "__main__":
     old_bit()
     one_hit()
+    occupied_words()
     print("nonconstant verdicts on an unmarked pair:", len(unmarked_verdicts()))
     without_second()

@@ -113,6 +113,14 @@ def custody():
                     "wrong internal response loses even a single local test")
             require(bool(silent.any()) == bool(excess), "same zero as the crossed count")
 
+            # Forget S. Decode the old word except c from both completions,
+            # without freezing any auxiliary OUTPUT on the full memory.
+            certified = (other >> 1) == (x >> 1)
+            require(np.all(V[x[certified] ^ 1] == (V[certified] ^ 1)),
+                    "the same u, both initial c and distinct S")
+            require(np.array_equal(certified[anchor], ~silent) and
+                    np.array_equal(certified[anchor+1], ~silent),
+                    "one old-word certificate exactly on the local test")
             if not excess:
                 # Every other output fixed. Reverse both completions.
                 # Even the whole old prefix including a cannot tell them apart.
@@ -124,7 +132,7 @@ def custody():
                         "without S, accepting a match would also certify a refusal")
                 # Stronger access: retain all the original marks except c.
                 # Directly rerun the alternative and compare with the criterion.
-                skip = (other >> 1) != (x >> 1)
+                skip = ~certified
                 require(np.array_equal(skip, (V[x ^ 1] >> 1) != (V >> 1)),
                         "same test with a retained preparation")
                 require(int(skip.sum()) == (16 if interior else 0),
