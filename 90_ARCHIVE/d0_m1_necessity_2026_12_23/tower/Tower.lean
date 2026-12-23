@@ -1671,6 +1671,110 @@ theorem same_record (b : Series p Nat.succ) (lib : Library)
     exact one_schedule.2.2.2.1 read
 
 
+
+/-- Interchange just the two input signs in the early indistinguishability
+relation. Neither a wire nor a name for a message is specified. The two
+strategies can be identical. The already issued path is held fixed. -/
+def reflected (c : I → Contact S) : Prop :=
+  ∃ i j, ∀ x y, (c i).early x = (c i).early y ↔
+    (c j).early (Prod.swap x) = (c j).early (Prod.swap y)
+
+theorem exchange_criterion (c : I → Contact S) : reflected c ↔ sufficient c := by
+  constructor
+  · rintro ⟨i,j,swap⟩
+    rcases three_views (c i) with ho|ha|hd
+    · right
+      have other : sameView (c j) Prod.snd :=
+        fun x y => (swap x.swap y.swap).symm.trans (ho x.swap y.swap)
+      intro side
+      cases side
+      · exact ⟨j,(operand_iff _ false).mpr other⟩
+      · exact ⟨i,(operand_iff _ true).mpr ho⟩
+    · right
+      have other : sameView (c j) Prod.fst :=
+        fun x y => (swap x.swap y.swap).symm.trans (ha x.swap y.swap)
+      intro side
+      cases side
+      · exact ⟨i,(operand_iff _ false).mpr ha⟩
+      · exact ⟨j,(operand_iff _ true).mpr other⟩
+    · exact Or.inl ⟨i,(one_certificate_iff _).mpr ((deadline _).1.mpr hd)⟩
+  · rintro (⟨i,hit⟩|both)
+    · have h := (deadline _).1.mp ((one_certificate_iff _).mp hit)
+      have symm (x : Roots) : difference x.swap = difference x :=
+        (show ∀ a : Roots, difference a.swap = difference a by decide) x
+      refine ⟨i,i,fun x y => ?_⟩
+      rw [h,h,symm,symm]
+    · obtain ⟨i,hi⟩ := both true
+      obtain ⟨j,hj⟩ := both false
+      exact ⟨i,j,fun x y => ((operand_iff _ _).mp hi x y).trans
+        (((operand_iff _ _).mp hj x.swap y.swap).symm)⟩
+
+/-- The bit h names the side already at the open port. It is fixed by
+the incidence of the old record, not an action available to the recipient. -/
+def prior (h : Bool) : Contact Bool where
+  early := kept h
+  last := kept (!h)
+  recover := by
+    intro x y eq
+    have inj : ∀ l : Bool, ∀ a b : Roots,
+        (kept l a,kept (!l) a) = (kept l b,kept (!l) b) → a = b := by decide
+    exact inj _ _ _ eq
+  live x := ⟨flipLate h x,(show ∀ l : Bool, ∀ a : Roots, kept l a = kept l (flipLate l a) ∧
+    kept (!l) a ≠ kept (!l) (flipLate l a) by decide) h x⟩
+
+/-- A purely causal obstruction, independent of any analytic estimate.
+The two orders become available if the history label is incorrectly
+treated as a control. They are not available at either fixed history. -/
+theorem fixed_incidence :
+    (∀ h y, ((prior h).early y,(prior h).last y) =
+      ((prior (!h)).early y.swap,(prior (!h)).last y.swap)) ∧
+    orders prior ∧ ∀ h,
+      ¬ reflected (fun _ : Unit => prior h) ∧ ¬ orders (fun _ : Unit => prior h) := by
+  refine ⟨?_,fun side => ⟨side,id,fun _ => rfl⟩,?_⟩
+  · intro h y
+    cases h <;> rfl
+  · intro h
+    have no : ¬ reflected (fun _ : Unit => prior h) := by
+      rintro ⟨_,_,swap⟩
+      have eq := swap (false,false) (false,true)
+      cases h <;> simp [prior,kept] at eq
+    exact ⟨no,fun order => no ((exchange_criterion _).mpr (Or.inr order))⟩
+
+/-- The whole rule commutes with renaming the observers, including
+their old ports. At each individual record the reverse order is
+unavailable. The identical internal law extends the open side. -/
+theorem physical_exchange_and_gr [Nonempty I] (c : I → Contact S) (lib : Library)
+    (b : Series p Nat.succ) (a : ChartData F) (mesh : Mesh Nat.succ C)
+    (same : allSteps b) (lift : rounded b a mesh)
+    (t : F.Tape) (x : F.Field) (candidate : F.liftCandidate t)
+    (tx : F.tends t x) (bad : ∃ i u, a.E x i u ≠ 0)
+    (small : ∀ k i, |(p.panels t k).dK i / (p.panels t k).U| ≤ C) :
+    (reflected c ↔ ∀ w, growing w → (connected c w b lib).Conclusion) ∧
+    (∀ h y, ((prior h).early y,(prior h).last y) =
+      ((prior (!h)).early y.swap,(prior (!h)).last y.swap)) ∧
+    ∀ h, let family := fun _ : Unit => prior h
+         let w := fun k => List.replicate k (!h)
+         growing w ∧ ¬ reflected family ∧ ¬ orders family ∧
+           (∀ k d, available (prior h) (w k) d ↔ d = 0) ∧
+           (connected family w b lib).issued t ∧ ¬ (connected family w b lib).Conclusion := by
+  have law := (exchange_criterion c).trans
+    (observers_and_gr c lib b a mesh same lift t x candidate tx bad small).2.2
+  refine ⟨law,fixed_incidence.1,?_⟩
+  intro h family w
+  have grow : growing w := ⟨rfl,fun k => ⟨!h,List.replicate_succ' ..⟩⟩
+  have one (k d : ℕ) : available (prior h) (w k) d ↔ d = 0 := by
+    rw [serial_range _ h (fun _ _ => Iff.rfl)]
+    cases h <;> simp [w,List.count_replicate]
+  obtain ⟨ok,no,_,_⟩ := loose p mesh.positive a lib t x candidate tx bad small
+  have issued : (connected family w b lib).issued t := by
+    intro _ k j r access
+    have e : r = 0 := Fin.ext ((one k r.val).mp access)
+    rw [e,b.first]
+    exact ok k j.1 j.2.1 j.2.2
+  have fail : ¬ (connected family w b lib).Conclusion := fun result => no (result.2.1 t issued)
+  exact ⟨grow,(fixed_incidence.2.2 h).1,(fixed_incidence.2.2 h).2,one,issued,fail⟩
+
+
 end Internal
 
 
@@ -1760,3 +1864,6 @@ end D0.Tower
 #print axioms D0.Tower.observers_and_gr
 #print axioms D0.Tower.sealed_strategies
 #print axioms D0.Tower.same_record
+#print axioms D0.Tower.exchange_criterion
+#print axioms D0.Tower.fixed_incidence
+#print axioms D0.Tower.physical_exchange_and_gr
