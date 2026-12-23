@@ -66,12 +66,11 @@ def exhaustive():
     return size
 
 
-def totals(profile, n, marker):
+def count_window(profile, n, marker, base):
     # All time slices of a four-dimensional interior with its collar.
     # The inputs in d0_closure_checks.data for these profiles depend only
     # on time. Reuse the same stencil for spacelike translates exactly.
     need(profile in ("extra", "line") and n % 16 == 0, "homogeneous in three axes")
-    base = issued_base(profile, n)
     edge, T, D = n//8, n**12, 11*13*(11+13)
     cells = edge**4
     L = 16*T
@@ -105,6 +104,11 @@ def totals(profile, n, marker):
     tag = (S + count - 1)//count
     need(count*(tag-1) < S <= count*tag, "smallest erasing alphabet")
     need(tag*count < S*L, "larger whole-table denominator misses the same loss")
+    return tag, load, norm, high, S, count
+
+
+def totals(profile, n, marker):
+    tag, load, norm, high, S, count = count_window(profile, n, marker, issued_base(profile, n))
     first, depth = cutoff(S, count)
     need(first == depth and S % (1 << first) == 0, "exact early blocks")
     need(128*count < S <= 256*count if profile == 'extra' else first > 16,
