@@ -2670,7 +2670,7 @@ $$
  \min_D\max_h \tfrac12\sum_o|C(o\mid h)-(QD)(o\mid h)|.
 $$
 
-For the [two reference assignments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#3-что-теряется-при-подсчёте) both answers to the aggregate threshold are one. A named contact answers zero and one. Any processor of the constant output gives a common success probability $q$. The minimum of $\max(q,1-q)$ is $1/2$. Any extra preparation whose law is the same in both cases leaves the bound intact if its joint law with the available signal is also the same.
+For the [two reference assignments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#3-что-теряется-при-подсчёте) both answers to the aggregate threshold are one. A named contact answers zero and one. Any processor of the constant output gives a common success probability $q$. The minimum of $\max(q,1-q)$ is $1/2$. The [paid comparison](#when-can-the-same-processor-meet-a-deadline) below gives the exact loss for each deadline and a criterion for general finite channels. Any extra preparation whose law is the same in both cases leaves the bound intact if its joint law with the available signal is also the same.
 
 There is a simple test even when the processor may drop outcomes. Suppose the two columns of a response table correspond to two prior histories. All entries are positive. Divide each first-column entry by its second-column entry. Applying any common nonnegative matrix to the rows gives weighted averages of the old ratios on each nonzero output row. Thus the largest ratio divided by the smallest cannot increase. Changing the units of either column or either row cancels from this quotient. If a purported continuation strictly reduces it, no common processing can reproduce the old table up to these unit changes. Conditioning the processing on the hidden history changes the experiment.
 
@@ -2726,6 +2726,50 @@ The first successful $D$ is the least deadline. [Book 03 §03.28](BOOK_03_FINITE
 Here is why. Both $p$ and $1/p=1+p$ belong to $G$. Existence of that test puts $x$ and $1/x$ in $G$. Every $y=c+dp$ satisfies $y^2=d^2+cd-c^2+(2c-d)y$. Applying this to $x$ and its inverse gives the two equations in [Book 06 §06.6.A](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split). Consequently no such $x$ is strictly between $p$ and 1. Divide by $p$ repeatedly, keeping both elements in $G$. The bound $x\ge p^m$ ensures that one reaches 1 within $m$ divisions. Conversely $p^{m-j}$ is the mass of $m-j$ successive A's. See [`exact_address_iff`](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean).
 
 The mixed label $2p^3$ fails this test. Its inverse is $(3+2p)/2$, outside $G$. The price of producing a new label, including the extra work forced by a shortage of whole words, is computed in [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#minimum-work-with-several-words-per-answer).
+
+### When can the same processor meet a deadline?
+
+Now apply the [comparison of experiments](#the-cost-of-replacing-an-experiment) with the independent letters of this section. The holder receives only the output of $Q$, then uses fresh letters. Charge the **extra** work of processing. Let $R$ be the common stochastic processor, $\delta$ the least worst-row total variation error between $C$ and $QR$, and $\delta_D$ the least error if every run must finish by cost $D$. Write $G=\mathbb Z[p]$ and $K=\mathbb Q(p)$ with $p=1/\varphi$.
+
+**A sharp error for a lost bit.** For the two reference assignments the statistical optimum uses probability $1/2$. At a paid deadline $D=n+1\ge2$ put
+
+$$
+ E_D=3\max(1,\lfloor 2n/3\rfloor),\qquad
+ \delta_D=\tfrac12(1+p^{E_D}).
+$$
+
+Thus $E_D$ starts $3,3,6,6,9,12$. Paying for another unit of work need not improve the best error.
+
+To prove this, minimize $z=|2q-1|$ over the attainable probabilities. The case $D=2$ follows from $0,p^2,p,1$. For $n\ge2$, compare the event and its complement by the [gap proof in Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-precisely-must-the-two-probabilities-be-known). It writes $z=p^{2n}|M-pL|$ with $|MF_n+LF_{n+1}|\le F_n$. When $L=0$ the factor is 1. Otherwise the integers have opposite signs. A factor below $\varphi^2=2+p$ needs $|M|=1$, then the bound forces $|L|=1$. Such a factor is $\varphi$.
+
+Also $z\equiv1\bmod 2G$. The powers of $p$ modulo $2G$ repeat $1,p,1+p$ with period three. Among exponents $2n,2n-1,2n-2$ only $E_D$ is possible. It is attainable. Write $p^{E_D-n}=u+vp$ by the Fibonacci recurrence. Since $1\le E_D-n\le n$, $|u|\le F_{n+1}$ and $|v|\le F_n$. Its coefficients have the parities of $p^{-n}=F_{n+1}+F_np$. So $(F_{n+1}+u)/2,(F_n+v)/2$ are valid counts for one event. The [check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) compares all attainable probabilities up to $D=12$.
+
+**Two short experiments that need a long conversion.** Let the available signal and the required success probabilities be
+
+$$
+ Q=\begin{pmatrix}p&p^2&0\\p^3&0&2p^2\end{pmatrix},
+ \qquad C_{\rm yes}=\binom{0}{p^2}.
+$$
+
+Both can be generated by cost 3. In the second row of $Q$ use AB for the first output, B and AA for the last. A processor with success column $r$ needs $Qr=C_{\rm yes}$. Nonnegativity forces $r_1=r_2=0$, then $r_3=1/2$. The [fair repeat](#what-can-fresh-letters-reconstruct) realizes zero error with finite memory. No fixed deadline does. In fact
+
+$$
+ \delta_D=p^{E_D+2}\qquad(D\ge2).
+$$
+
+Any positive $r_1$ costs at least $p^{D+1}$ in first-row error, strictly more than this bound. With $r_1=0$ set $r_2=0$ and minimize $p^2|2r_3-1|$ by the preceding result. The signed solution $(\varphi,-\varphi^2,0)$ illustrates why just solving the equations over $G$ misses the obstruction.
+
+**A test for any two finite channels over $K$.** A finite machine always attains the statistical minimum if no deadline is set. A bounded deadline attains it exactly under the following arithmetic test.
+
+1. Find $\delta$ by linear programming. For every history and subset of output labels bound the target subset probability minus the processed one by the same error. These inequalities give total variation. Include row sums and nonnegativity. A minimizing vertex has entries in $K$ by linear elimination. Thus $\delta\in K$ and the [finite machine of Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#optimal-choices-with-finite-memory) can implement each row of this processor.
+2. Fix the optimal value. Keep the equations and all inequalities that are equalities **throughout** the optimal face. Check whether these equalities admit a signed solution over $G$. Substitute $a+bp$ for each entry, clear rational denominators and equate the coefficients of $1,p$. This is an integer linear system.
+3. Necessity follows from the finite cut. For sufficiency, average optimal points exhibiting strict slack in each remaining inequality. Around the average, a relative neighbourhood in the retained affine space is feasible. Its directions have a basis over $K$, which can be scaled to vectors over $G$. Starting at the signed solution, approximate the average with integer multiples of these vectors times $p^k$ for sufficiently large $k$. This gives a stochastic optimum over $G$, hence a common finite deadline.
+
+**If the test fails**, the gap $\delta_D-\delta$ is bounded above and below by positive constant multiples of $p^{2D}$ for all sufficiently large $D$. The constants may depend on both channels. In fact $(\delta_D-\delta)/p^{2D}$ takes only finitely many values.
+
+For the upper bound approximate each optimal row on its positive entries. The two counts for probability $z$ would ideally be $z F_{n+1},z F_n$. Reserve one positive entry for the remainders. For the others, choose the second count $v$ among $q=F_{n-c}$ consecutive integers starting at $\lfloor zF_n\rfloor$, with $c$ a sufficiently large fixed integer. Modulo one the values $vp$ come within $2/q$ of every point. Indeed the corresponding consecutive multiples of $F_{n-c-1}/q$ give an exact grid, and, after a common translation, each point moves by at most $p^{n-c}<1/q$. Choose $v$ and the integer $u$ so that $|u+vp-z/p^n|\le2/q$. Both count errors are $O(q)$. Since $q/F_n$ can be made as small as needed, the counts and the reserved remainders are nonnegative. Each error in probability is $O(p^n/q)=O(p^{2D})$. A stochastic input mixture preserves this order.
+
+For the lower bound, the finite minimum is attained and one subset comparison gives its value. Clear a common denominator $m$ for all channel entries and $\delta$. Then $b=m(\delta_D-\delta)p^{-2D}$ lies in $G$. It is bounded by the upper estimate. Its conjugate is bounded too. Each finite processor entry $p^n(u+pv)$ has conjugate of size $O(\varphi^{2n})$ by the two count bounds, cancelled by the conjugate of $p^{-2D}$. Thus both integer coefficients of $b$ stay bounded. This proves finiteness and, when zero is absent, the positive lower estimate.
 
 ## Apparatus — sources & open obligations
 

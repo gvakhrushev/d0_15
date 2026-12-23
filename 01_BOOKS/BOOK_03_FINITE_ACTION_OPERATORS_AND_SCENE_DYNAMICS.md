@@ -1619,7 +1619,7 @@ python3 -B 04_CERTIFICATES/vp_golden_readout_symmetrization.py --masses 2 -2 -1 
 python3 -B 04_CERTIFICATES/vp_golden_readout_symmetrization.py --masses 2 -2 -1 2
 ```
 
-**Theorem.** For any finite probability list attainable by cost $D\ge2$, a least-mean-work tree exists with last cost at most $2D-2$. This bound is sharp for every $D$, even with two answers. Removing the deadline altogether and allowing almost sure termination gives the same minimum. A constant answer needs no letter.
+**Theorem.** For any finite probability list attainable by cost $D\ge2$, a least-mean-work tree exists with last cost at most $2D-2$. This bound is sharp for every $D$, even with two answers. Removing the deadline altogether and allowing almost sure termination gives the same minimum. A constant answer needs no letter. If no deadline can produce the law, the [repeating rule](#optimal-choices-with-finite-memory) covers finite memory and arbitrary stopping times.
 
 **Three improvements.** Write $I_k$ for the number of nodes at cost $k$ that continue and $a_{ik}$ for the number of leaves giving answer $i$. At cost $k\ge2$ the available slots number $I_{k-1}+I_{k-2}$. Any allocation satisfying these counts and the initial slots works. The children of an internal node need no further information about its name. Moving one internal node to a later cost strictly reduces mean work, since each contributes $(p+2p^2)p^k$.
 
@@ -1737,6 +1737,48 @@ Consequently if $y=0$ the optimum satisfies every request, since the total pair 
 Finally, a conflict at $k$ uses every current slot. Each deferred request therefore gets at least one leaf at $k+1$. Compare deferring either of two candidates. Reserve one such leaf for the deferred one. Their two provisional remainders now compete for $v_{k+2}$ at $j=k+1$. The comparison proves the stated order. Pairwise exchanges implement the entire row without raising the optimum. Induction over the rows proves optimality for any number of answers.
 
 For $L$ labels this takes $O(LH(H+\log L))$ integer operations, including all comparisons. The counts give a complete construction up to the assignment of names within each level. Listing the actual words can take exponentially more space. The option `--counts` returns the counts and exact mean without writing out the words.
+
+### Optimal choices with finite memory
+
+A fixed deadline and a finite number of states impose different limits. Use a deterministic initial state, independent letters as above and no outside source of randomness. For a finite list of answers the following statements hold.
+
+* A bounded deadline suffices exactly for probabilities in $\mathbb Z[p]$ by [Book 01 §01.25](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct).
+* A finite machine terminating almost surely suffices exactly for probabilities in $\mathbb Q(p)$. In this case **a finite machine attains the minimum mean work among all stopping rules**. Its work also lies in $\mathbb Q(p)$.
+* With exact real comparisons the minimum exists for every probability list. This last assertion gives no algorithm for reading an unspecified real input.
+
+The input bias is fixed here. For the problem of one machine working at every unknown bias, see [Mossel and Peres](https://arxiv.org/abs/math/0304143).
+
+**Rule.** Replace each final pair $v_j$ in the [exchange rule](#a-direct-rule-for-any-number-of-answers) by the scalar $p^j$. At cost $k$ divide the unpaid probabilities by $p^k$ to get $z_i$. Request $\lfloor z_i\rfloor$ slots for answer $i$. After granting $a_i$ update $z_i$ to $(z_i-a_i)/p$. The total normalized mass is $x+py$ before rounding.
+
+To choose whom to defer, compare the two provisional remainders $w=(z_i-1)/p$ in $[0,1)$. The test is $w\ge p^2$. Passing beats failing. If both pass use $(w-p^2)/p$ and reverse the order. If both fail use $w/p^2$ and keep the order. Equal inputs tie. Unequal inputs separate in finite time because their distance increases by at least $1/p$ at every common test while both stay in $[0,1)$.
+
+**Why it ends.** If a split is needed, each answer has less than one current unit left. Hence $I_k+p I_{k-1}<L$ at such a level and $I_k\le L-1$ always. The unresolved probability after level $k$ is $p^k(I_k+p I_{k-1})$. Its geometric bound proves termination with finite mean.
+
+**Why it is optimal.** An optimum exists. Take trees approaching the infimum and select a subsequence stabilizing at every finite level, by successive extraction over the finite choices. Their mean bills are bounded, so the probability still undecided beyond cost $k$ is uniformly $O(1/k)$. All label masses pass to the limit. Every partial bill is bounded by the limiting mean. Their supremum gives the optimum.
+
+The exchange proof applies to this optimum with two details checked. First, if the withdrawal debt never clears, every later word of that label was removed. Each partial sum removed is at most $p^s$ by the outstanding nonnegative debt. Coverage forces equality in the limit. Repair negative counts as before. Even infinitely many repairs lose no mass. The resulting internal counts are bounded above by the original counts plus at most one increase per withdrawal. Thus $p^k I_k$ tends to zero by summability. Each label can only lose mass in the limit and the total is still one. Second, the comparison of two unequal remainders ends at the first different test, where the one-sided exchange applies. For equal remainders the two suffixes can exchange names. Hence every finite initial portion of the rule agrees with some optimum. This proves optimality of the whole rule.
+
+**Why finite memory suffices.** For inputs in $\mathbb Q(p)$ write $z_i=(u_i+v_i p)/d$ with integer coefficients and a common positive denominator. The update preserves this lattice because $1/p=1+p$. Just after a level with splits, the updated $z_i<1/p$. In a conflict the previous level had a split, so an unserved request leaves $z_i<1/p^2$ at the next level. This bound therefore holds throughout and at most two copies of a label are granted per level. Under $p\mapsto-\varphi$ the update gives $|(z_i')_{\rm next}|\le p(|z_i'|+2)$. Both real values stay bounded, hence so do the integers $u_i,v_i$. The slot counts are bounded too. With a fixed tie order the rows end or repeat.
+
+To execute the rows, remember the row and position of the current word. Assign stopping labels first in their listed order. Of the continuing slots, number the current one $i$ starting at zero. A moves to position $y+i$ in the next row. B moves to position $i$ two rows ahead. This puts earlier arrivals by B first. Take row numbers around the repeating block where needed. If repetition starts at $b$ with period $t$, its contribution to the mean is $\mu\sum_{j=b}^{b+t-1} I_jp^j/(1-p^t)$.
+
+Conversely, for a finite machine remove unreachable states. From each remaining state a terminating path has positive probability. Thus a fixed finite number of letters gives a common positive lower bound on the chance of termination. The transient matrix $T$ has $T^n\to0$. Solving with $I-T$ gives the absorption probabilities over $\mathbb Q(p)$.
+
+**Three equally likely answers cost more than four.** In the table a centred dot separates labels. Each list gives the costs of its stopping words in one block. One word at the period restarts the rule.
+
+| Answers | Costs per label | Period | Minimum mean |
+|---:|---|---:|---:|
+| 2 | 2 · 2 | 3 | $2+3p/2$ |
+| 3 | 3, 6, 7 · 3, 5 · 3, 5 | 8 | $2+3p$ |
+| 4 | 4, 5 · 3 · 3 · 3 | 6 | $2+11p/4$ |
+
+For example $p^4+p^5=p^3$ and $4p^3+p^6=1$. The extra answer lowers the mean by $p/4$ even though the entropy rises. Here work pays only for the fresh letters.
+
+```sh
+python3 -B 04_CERTIFICATES/vp_golden_readout_symmetrization.py --repeat 1/3 0 1/3 0 1/3 0
+```
+
+**Independent lower check.** For each uniform law the checker tries every feasible row, remembering only the cheapest bill for identical remaining tasks up to relabeling. In at most 5, 10 and 8 levels respectively each alternative either pays the proposed minimum $W$ already or returns to the initial task at cost level $j>0$ having paid at least $(1-p^j)W$. If the infimum were $V<W$, all these alternatives would cost at least $V+(1-p)(W-V)>V$, a contradiction. This check uses no priority comparisons.
 
 ### Minimum work with several words per answer
 

@@ -3,11 +3,14 @@
 Count every deterministic event at each tested word length by its exact mass.
 Check the nearest events to a fair bit, all adjacent mass gaps, and the
 relative separation used for comparing two pooled readings. Also minimize work for any exact
-list of labels with or without a fixed deadline. The books give the proofs.
+list of labels with or without a fixed deadline, including a repeated
+tail for rational coefficients. The books give the proofs.
 """
 
 from functools import cache, cmp_to_key
-from math import comb
+from fractions import Fraction
+from itertools import product
+from math import comb, lcm
 
 from golden_arithmetic import add, mul, positive, powphi, scale
 
@@ -123,6 +126,25 @@ def check_deadline(n):
         delta = powphi(-2 * n)
         excluded = min(scale(f[n - 1], x), scale(f[n], y), key=cmp_to_key(compare))
         largest = sub(ONE, excluded)
+    # Book 01.25. Compare all attainable success probabilities with 1/2.
+    exponent = 3 if n == 1 else 3*(2*n//3)
+    miss = powphi(-exponent)
+    costs = [scale(compare(g, ZERO), g) for g in (sub(scale(2, w), ONE) for w in masses)]
+    if min(costs, key=cmp_to_key(compare)) != miss or costs.count(miss) != 2:
+        raise AssertionError("paid fair-bit error")
+    if n <= 5:
+        # In the two-channel example the second entry can be zeroed since
+        # it only increases the first row's error. Try both other entries.
+        p, q, r = powphi(-1), powphi(-2), powphi(-3)
+        best = ONE
+        for first, third in product(masses, repeat=2):
+            one = mul(p, first)
+            two = add(mul(r, first), mul(q, sub(scale(2, third), ONE)))
+            error = max(one, scale(compare(two, ZERO), two), key=cmp_to_key(compare))
+            if compare(error, best) < 0:
+                best = error
+        if best != mul(q, miss):
+            raise AssertionError("wrong error for finite processing of the two channels")
     attained = False
     for u, v in zip(masses, masses[1:]):
         gap = sub(v, u)
@@ -256,6 +278,18 @@ def priority(rest, j, columns):
     return score
 
 
+def settle(row, slots, carry, key):
+    """Grant all affordable requests except the highest-priority excess."""
+    excess = sum(row) - slots
+    if excess > 0:
+        if not carry or max(row) != 1:
+            raise AssertionError("invalid conflict")
+        requests = [i for i, n in enumerate(row) if n]
+        for i in sorted(requests, key=key, reverse=True)[:excess]:
+            row[i] = 0
+    return slots - sum(row)
+
+
 def minimum_counts(counts, cap):
     """Optimal leaf counts by cost and label, without enumerating trees."""
     f = fibonacci(cap)
@@ -264,22 +298,13 @@ def minimum_counts(counts, cap):
     slots, carry = 1, 0
     for k, (u, v) in enumerate(columns[:-2]):
         row = [min(a//u, b//v) for a, b in counts]
-        excess = sum(row) - slots
-        if excess > 0:
-            # A split at k-1 made a slot at k+1. Every request at k is
-            # for one word. Decide which excess requests to defer.
-            if not carry or max(row) != 1:
-                raise AssertionError("invalid conflict at a Fibonacci cut")
-            candidates = [i for i, n in enumerate(row) if n]
 
-            def key(i):
-                a, b = counts[i]
-                return priority((a-u, b-v), k+1, columns)
+        def key(i):
+            a, b = counts[i]
+            return priority((a-u, b-v), k+1, columns)
 
-            for i in sorted(candidates, key=key, reverse=True)[:excess]:
-                row[i] = 0
+        split = settle(row, slots, carry, key)
         rows.append(tuple(row))
-        split = slots - sum(row)
         slots, carry = carry + split, split
         counts = [(a-n*u, b-n*v) for (a, b), n in zip(counts, row)]
     last = tuple(zip(*counts))
@@ -317,6 +342,75 @@ def mass_plan(masses, by=None, *, compact=False):
         words, price = allocate(requests, nodes, len(masses))
         result.update(words=words, mean_in_1_p=price)
     return result
+
+
+def repeat_plan(masses):
+    """Least work without a deadline. A row gives the numbers of slots
+    stopping with each label. At the end jump to repeat_from, if present.
+    Order incoming B slots before A slots and keep the order of the splits.
+    The pairs a,b for a+b*p are rational. All decisions use exact signs.
+    """
+    law = tuple(tuple(map(Fraction, pair)) for pair in masses)
+    if (not law or any(len(pair) != 2 for pair in law)
+            or tuple(map(sum, zip(*law))) != ONE
+            or any(positive((b-a, -b)) for a, b in law)):
+        raise ValueError("give nonnegative rational pairs a,b for a+b*p summing to one")
+    den = lcm(*(x.denominator for pair in law for x in pair))
+    left = tuple((int(a*den), int(b*den)) for a, b in law)
+
+    def advance(pair, n=0):
+        # Subtract n whole units, then divide by p.
+        a, b = pair
+        return a+b-n*den, a-n*den
+
+    def order(x, y):
+        # Compare the remainders after one provisional debit, scaled by p.
+        x, y = advance(x, 1), advance(y, 1)
+        sign = 1
+        while x != y:
+            a, b = x
+            c, d = y
+            # r >= 1-p iff p^2-r is not positive. positive uses basis 1,phi.
+            high = not positive((2*den-a+b, -den-b))
+            other = not positive((2*den-c+d, -den-d))
+            if high != other:
+                return sign if high else -sign
+            if high:
+                x, y = advance((a-den, b+den)), advance((c-den, d+den))
+                sign = -sign
+            else:
+                x, y = advance(advance(x)), advance(advance(y))
+        return 0
+
+    rows, splits, seen = [], [], {}
+    slots, carry = 1, 0
+    start = None
+    while slots or carry:
+        state = slots, carry, left
+        if state in seen:
+            start = seen[state]
+            break
+        seen[state] = len(rows)
+        # Each normalized remainder is below phi^2, so at most two units fit.
+        row = [sum(not positive((n*den-a+b, -b)) for n in (1, 2)) for a, b in left]
+        key = cmp_to_key(lambda i, j: order(left[i], left[j]))
+        split = settle(row, slots, carry, key)
+        rows.append(tuple(row))
+        splits.append(split)
+        slots, carry = carry + split, split
+        left = tuple(advance(pair, n) for pair, n in zip(left, row))
+
+    work = mean_work(splits)
+    if start is not None:
+        # Keep the prefix once and divide the first repeated block by 1-p^period.
+        x, y = mean_work(splits[:start])
+        a, b = work[0]-x, work[1]-y
+        u, v = powphi(start-len(rows))
+        c, d = 1-u-v, -v
+        norm = c*c-c*d-d*d
+        work = [x+((c-d)*a-b*d)/norm, y+(b*c-a*d)/norm]
+    return {"masses_in_1_p": law, "repeat_from": start, "counts_by_cost": rows,
+            "mean_in_1_p": work}
 
 
 def validate_plan(counts, best):
@@ -492,6 +586,84 @@ def check_masses():
         u, v, earlier = add(p, mul(q, v)), mul(q, u), costs
 
 
+def check_uniform(size, target, depth):
+    """Lower bound independent of the priority rule. Try every row until
+    the bill is high enough or the same preparation recurs. Equal demands
+    may exchange names. Pairs here are in the basis 1,phi.
+    """
+    unit = (3, -1)
+    root = 1, 0, (ONE,)*size  # demands scaled by size and current word mass
+    pending = {root: ZERO}
+    for k in range(depth):
+        step = mul(unit, powphi(-k))
+        later = powphi(-k-1)
+        remaining = {}
+        for (slots, carry, needs), paid in pending.items():
+            choices = [[n for n in range(slots+1) if compare(w, (size*n, 0)) >= 0]
+                       for w in needs]
+            for row in product(*choices):
+                split = slots - sum(row)
+                if split < 0:
+                    continue
+                bill = add(paid, scale(split, step))
+                if compare(bill, target) >= 0:
+                    continue
+                rest = tuple(sorted(mul((0, 1), sub(w, (size*n, 0)))
+                                    for w, n in zip(needs, row)))
+                state = split+carry, split, rest
+                if state == root:
+                    if compare(add(bill, mul(later, target)), target) < 0:
+                        raise AssertionError("cheaper return")
+                elif state not in remaining or compare(bill, remaining[state]) < 0:
+                    remaining[state] = bill
+        pending = remaining
+    if pending:
+        raise AssertionError("unresolved competing continuation")
+
+
+def check_repeat():
+    for size, work, period, depth in (
+        (2, (2, Fraction(3, 2)), 3, 5),
+        (3, (2, 3), 8, 10),
+        (4, (2, Fraction(11, 4)), 6, 8),
+    ):
+        law = [(Fraction(1, size), 0)]*size
+        plan = repeat_plan(law)
+        rows = plan["counts_by_cost"]
+        if (plan["repeat_from"] != 0 or len(rows) != period
+                or tuple(plan["mean_in_1_p"]) != work):
+            raise AssertionError("incorrect uniform price or repeat")
+        # Check the witnesses by summing stopping words in one block.
+        slots, carry = 1, 0
+        bill = ZERO
+        totals = [ZERO]*size
+        for k, row in enumerate(rows):
+            split = slots - sum(row)
+            if split < 0 or len(row) != size or min(row) < 0:
+                raise AssertionError("impossible row")
+            slots, carry = split+carry, split
+            totals = [add(x, scale(n, powphi(-k))) for x, n in zip(totals, row)]
+            bill = add(bill, scale(k*sum(row), powphi(-k)))
+        q = powphi(-period)
+        if (slots, carry) != (1, 0) or any(scale(size, x) != sub(ONE, q) for x in totals):
+            raise AssertionError("incorrect cycle probabilities")
+        a, b = work
+        target = a-b, b
+        if mul(target, sub(ONE, q)) != add(bill, scale(period, q)):
+            raise AssertionError("incorrect cycle work")
+        check_uniform(size, target, depth)
+        print(f"Uniform {size} answers, period {period}, minimum {a}+({b})p")
+
+    # A certain answer, an initial transient and a fractional coefficient.
+    point = repeat_plan([ZERO, ONE])
+    if point["repeat_from"] is not None or point["counts_by_cost"] != [(0, 1)]:
+        raise AssertionError("a constant answer needs no trial")
+    half = (0, Fraction(1, 2))
+    mix = repeat_plan([half, half, (1, -1)])
+    if (mix["repeat_from"], mix["mean_in_1_p"]) != (3, [Fraction(7, 2), Fraction(-1, 2)]):
+        raise AssertionError("wrong price for a transient and a fair repeat")
+
+
 def main():
     for n in range(1, 7):
         check_events(n)
@@ -500,6 +672,7 @@ def main():
         check_deadline(n)
     check_pooling()
     check_masses()
+    check_repeat()
     print("PASS: golden readout symmetrization certificate verified.")
 
 
@@ -513,6 +686,8 @@ if __name__ == "__main__":
                         help="a minimum-work reading plan for masses p^K")
     choice.add_argument("--masses", type=int, nargs="+", metavar="N",
                         help="pairs a b for masses a+b*p")
+    choice.add_argument("--repeat", nargs=argparse.REMAINDER, metavar="Q",
+                        help="rational pairs a b for a+b*p, allowing a repeating tail")
     parser.add_argument("--by", type=int, metavar="D", help="deadline for --masses")
     parser.add_argument("--counts", action="store_true", help="return counts per cost and label for --masses")
     args = parser.parse_args()
@@ -520,16 +695,20 @@ if __name__ == "__main__":
         parser.error("--counts requires --masses")
     if args.by is not None and args.masses is None:
         parser.error("--by requires --masses")
-    if args.costs is None and args.masses is None:
+    if args.costs is None and args.masses is None and args.repeat is None:
         main()
     else:
         try:
             if args.costs is not None:
                 result = reading_plan(args.costs)
+            elif args.repeat is not None:
+                if len(args.repeat) % 2:
+                    parser.error("each mass requires two coefficients")
+                result = repeat_plan(list(zip(args.repeat[::2], args.repeat[1::2])))
             else:
                 if len(args.masses) % 2:
                     parser.error("each mass requires two coefficients")
                 result = mass_plan(list(zip(args.masses[::2], args.masses[1::2])), args.by, compact=args.counts)
-            print(json.dumps(result))
-        except ValueError as exc:
+            print(json.dumps(result, default=str))
+        except (ValueError, ZeroDivisionError) as exc:
             parser.error(str(exc))
