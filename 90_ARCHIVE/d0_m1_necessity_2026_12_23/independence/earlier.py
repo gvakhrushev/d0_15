@@ -166,7 +166,7 @@ def examples(p):
         side = Z[0]+1j*Z[1]
         side /= np.linalg.norm(side, axis=1)[:, None]
         d = np.linalg.norm(side[:, None, :]-side[None, :, :], axis=2)**2
-        close(1-np.linalg.norm(prob@side)**2, .5*prob@d@prob, "complex private states")
+        close(1-np.linalg.norm(prob@side)**2, .5*np.sum(d*np.outer(prob, prob)), "complex private states")
         # A compensating phase is harmless. An extra input-dependent
         # phase without a corresponding detector change can be visible.
         phases = np.exp(1j*rng.normal(size=n))

@@ -183,7 +183,7 @@ def full(probe, perm, u, v, r):
     n = len(perm)
     need(np.array_equal(u[perm], v) and np.array_equal(v[perm], u), "second pair is reversed")
     G = np.array([[a, -b], [b, a]])
-    initial = np.vstack([np.eye(2)[0], np.sqrt(probe.weights[:, None])*np.eye(2)[1]]) @ G
+    initial = np.vstack([G[0], np.sqrt(probe.weights[:, None])*G[1]])
     close(initial[:, 0], probe.before, "initial origin zero")
     runs = {}
     for s, t in product((False, True), repeat=2):
@@ -199,7 +199,7 @@ def full(probe, perm, u, v, r):
         ans = G.T @ final
         m = r if s != t else 0.
         close(ans, np.eye(2)-2*m*np.outer(G[1], G[1]), "observed sign at both origins")
-        close(initial.T @ z, ans, "overlap from the retained inputs")
+        close(np.einsum("ti,tj->ij", initial, z), ans, "overlap from the retained inputs")
         close(1.-ans[0, 0]**2, 4*b*b*m*(1-b*b*m), "all wrong answers including refusals")
         residual = 1.-np.sum(ans*ans, axis=0)
         close(residual, 4*m*(1-m)*G[1]**2, "coarse rejection")
