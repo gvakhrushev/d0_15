@@ -56,6 +56,7 @@ jobs:
       - name: Replay Book 03 thresholds and check the status board
         run: |
           python -B tools/check_book_trials.py
+          python -B tools/test_tree_budget.py
           python -B tools/check_status_board.py
 
       - name: Install certificate dependencies
