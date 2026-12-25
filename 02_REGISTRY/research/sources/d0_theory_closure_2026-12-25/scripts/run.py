@@ -17,12 +17,12 @@ CHK = str(REPO / "90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py")
 FAST = {
     "core_checks": [], "hidden_symmetry": [], "direct_reading": [], "inner_rows": [],
     "deadline_general": [], "selection": [], "selection_full": [], "matter_scale": [],
-    "length_test": [], "first_question": [], "order_question": [], "order_names": [], "readings": [], "pass_price": [], "payment_balance": [],
+    "length_test": [], "first_question": [], "order_question": [], "order_names": [], "readings": [], "sign_questions": [], "pass_price": [], "payment_balance": [],
     "order_width": [], "consequences": [CHK], "exact_waves": [CHK, "16"],
     "staggered_A": [CHK, "A", "16"], "staggered_C": [CHK, "C", "16", "64"],
     "staggered_centres": [CHK, "A"], "one_axis": [CHK, "16"], "repaired_star": [CHK, "16"],
 }
-SLOW = {"lattice_modes": [], "retained_letters": [],
+SLOW = {"lattice_modes": [], "retained_letters": [], "flat_spectrum": [],
     "lattice_spectrum": [], "graviton_law": [], "disp3": [], "sigma": [], "sigma2": [], "axis": [],
     "corners": [], "joint_kernel": [], "closure_kernel": [], "gauge_check": [], "two_stars": [],
     "shell_waves": [], "weak_limit": [], "repo_crosscheck": [CHK], "density_check": ["2", "1"],
