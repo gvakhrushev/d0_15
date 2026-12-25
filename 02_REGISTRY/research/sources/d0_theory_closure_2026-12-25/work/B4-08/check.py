@@ -220,4 +220,5 @@ def t5():
     for _ in range(4): cur = [mul(x, g) for x in cur for g in (A, B)]; W += cur
     M = [[tr(mul(a, b)) for b in W] for a in W]; print('5) бесконечный регистр <A,B>, след: слов', len(W), ', показаний', sum(inertia(M)), ', знаки %d+%d' % inertia(M))
 
-for t in (t1, t2, t3, t4, t5): t()
+if __name__ == '__main__':
+    for t in (t1, t2, t3, t4, t5): t()
