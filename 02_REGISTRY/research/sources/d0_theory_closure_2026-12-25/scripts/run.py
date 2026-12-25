@@ -17,7 +17,7 @@ CHK = str(REPO / "90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py")
 FAST = {
     "core_checks": [], "hidden_symmetry": [], "direct_reading": [], "inner_rows": [],
     "deadline_general": [], "selection": [], "selection_full": [], "matter_scale": [],
-    "length_test": [], "first_question": [], "order_question": [], "pass_price": [], "payment_balance": [],
+    "length_test": [], "first_question": [], "order_question": [], "order_names": [], "pass_price": [], "payment_balance": [],
     "order_width": [], "consequences": [CHK], "exact_waves": [CHK, "16"],
     "staggered_A": [CHK, "A", "16"], "staggered_C": [CHK, "C", "16", "64"],
     "staggered_centres": [CHK, "A"], "one_axis": [CHK, "16"], "repaired_star": [CHK, "16"],
