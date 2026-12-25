@@ -738,7 +738,7 @@ D0 uses finite-registration terminology because its primitive object is a finite
 
 For comparison with another theory, specify the carrier, observable and units on both sides.
 
-## 00.23 Theory-improvement rule: no decorative layer
+## 00.14a Theory-improvement rule: no decorative layer
 
 An improvement resolves a concrete ambiguity. For a finite selector, identify its candidate set and explain how a tie is excluded. In Book 04, uniqueness of a CKM matrix at a fixed origin leaves the origin to be selected. In Book 07, a spin-2 quotient leaves the nonlinear dynamics to be derived.
 

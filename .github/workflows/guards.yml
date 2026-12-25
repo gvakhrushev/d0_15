@@ -46,6 +46,19 @@ jobs:
         if: github.event_name == 'pull_request'
         run: python -B tools/gr_assembly.py progress --ci
 
+      - name: Limit net tracked growth and historical copies
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python -B tools/check_tree_budget.py "$BASE" "$HEAD"
+
+      - name: Replay Book 03 thresholds and check the status board
+        run: |
+          python -B tools/check_book_trials.py
+          python -B tools/test_tree_budget.py
+          python -B tools/check_status_board.py
+
       - name: Install certificate dependencies
         run: pip install -r requirements.txt
 
