@@ -23,7 +23,7 @@ def steps():
                     if len(K) < 2: continue
                     Y = np.array([(1/g2(2*L, k, c)).mean() for k in K]); E = np.array([(1/g2(2*L, k, c)).std()/5 for k in K]); x = 1/g2(L, b, c); y, e = x.mean(), x.std()/5
                     if not Y[0] < y < Y[-1]: continue
-                    g = np.linspace(K[0]-.4, K[-1]+.4, 8000); o = [g[np.argmin(abs(np.polyval(np.polyfit(K, Y+E*rng.normal(size=len(K)), min(3, len(K)-1)), g)-y-e*rng.normal()))]-b for _ in range(200)]
+                    g = np.linspace(K[0]-.05, K[-1]+.05, 4000); o = [g[np.argmin(abs(np.polyval(np.polyfit(K, Y+E*rng.normal(size=len(K)), min(3, len(K)-1)), g)-y-e*rng.normal()))]-b for _ in range(200)]
                     r.append(f'c = {C[c]}: g2 = {1/y:6.3f}, delta = {np.mean(o):.3f} +- {np.std(o):.3f}')
                 if r: print(f'   {L}^4 -> {2*L}^4, beta = {b}:', '; '.join(r))
     print(f'   известная формула при слабой связи: {11*math.log(2)/(3*math.pi**2):.4f}')
