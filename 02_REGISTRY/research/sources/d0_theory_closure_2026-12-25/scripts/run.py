@@ -22,7 +22,7 @@ FAST = {
     "staggered_A": [CHK, "A", "16"], "staggered_C": [CHK, "C", "16", "64"],
     "staggered_centres": [CHK, "A"], "one_axis": [CHK, "16"], "repaired_star": [CHK, "16"],
 }
-SLOW = {"lattice_modes": [], "retained_letters": [], "flat_spectrum": [],
+SLOW = {"lattice_modes": [], "retained_letters": [], "flat_spectrum": [], "frame_rows": [], "rough_wave": [],
     "lattice_spectrum": [], "graviton_law": [], "disp3": [], "sigma": [], "sigma2": [], "axis": [],
     "corners": [], "joint_kernel": [], "closure_kernel": [], "gauge_check": [], "two_stars": [],
     "shell_waves": [], "weak_limit": [], "repo_crosscheck": [CHK], "density_check": ["2", "1"],
