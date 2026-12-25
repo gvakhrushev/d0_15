@@ -1,5 +1,11 @@
 # D0 — Finite Verification Theory
 
+**[Scientific status · GR_closed=false](02_REGISTRY/STATUS_BOARD.md)**
+
+The 16 accepted obligations cover one family. Codex reviewers shared the author's Git account. External scientific review is outstanding. Read [Book 05](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) for the evidence rules. The books rely on the [full argument in Russian](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md), the registry and executable proofs.
+
+Keep one live source per book in `01_BOOKS/`. Index historical versions by immutable commit and tag in [the archive](90_ARCHIVE/d0_branch_recovery_2026_12_04/README.md). Use release assets for future large bundles. CI limits net tracked growth to 20 MiB per PR.
+
 Two observers inside one system want to check the same fact. Which distinctions
 must the system retain so that either observer can check it again? D0 starts
 with this question and studies how far the resulting constraints determine a

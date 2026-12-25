@@ -34,6 +34,12 @@ class RecoveryTests(unittest.TestCase):
         for oid, name in originals.items():
             self.assertEqual(blob(read(ROOT / restore["safe_path"](name), oid)), oid)
 
+    def test_all_tagged_chunks_match_the_manifest(self):
+        restore = runpy.run_path(str(OLD / "assemble_archive.py"))
+        for name in ("local_recovery", "local_branches", "loose_d0"):
+            with self.subTest(name=name):
+                self.assertTrue(restore["read_archive"](name))
+
     def test_recover_a_published_bundle_without_overwriting(self):
         archive = runpy.run_path(str(NEW / "verify.py"))
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
