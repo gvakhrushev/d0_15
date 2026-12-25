@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Сколько показаний видит вопрос о порядке (docs/08, теоремы 5 и 6).
 
-1) ответ «слово замкнулось» на разных группах: все показания и те, от которых зависит порядок;
-2) одна буква из q значений: действия на неё, сколько показаний при видимом порядке;
-3) одна двузначная буква без знаков (перестановки и стирания): порядок в ответе не виден;
-4) уравнения при N показаниях: остаток после исключения связи и начала мерки."""
+1) ответ «слово замкнулось» на разных группах: все показания и те, от которых зависит порядок.
+   Некоммутативных групп из восьми и менее имён три: S3, D4, Q8;
+2) уравнения при N показаниях: остаток после исключения связи и начала мерки."""
 import itertools
 import numpy as np
 
@@ -45,27 +44,7 @@ for name, gen in groups.items():
     J = np.array(basis(list({v.tobytes(): v for v in J}.values())))
     print('  ', name, n, '|', sum(signs(B)), *signs(B), '|', sum(signs(J@B@J.T)), *signs(J@B@J.T))
 
-def algebra(gens):                                  # все суммы слов
-    q = len(gens[0]); V = basis([np.eye(q).ravel()]+[g.ravel().astype(float) for g in gens])
-    while True:
-        W = basis(V+[(a.reshape(q, q)@b.reshape(q, q)).ravel() for a in V for b in V])
-        if len(W) == len(V): return [w.reshape(q, q) for w in W]
-        V = W
-def look(gens):                                     # l = сколько значений буквы вернулось
-    A = algebra(gens); B = np.array([[np.trace(a@b) for b in A] for a in A])
-    seen = any(abs(np.trace((a@b-b@a)@c)) > 1e-7 for a in A for b in A for c in A)
-    return signs(B), seen
-rng = np.random.default_rng(4); print('2) значений у буквы | наборов действий, порядок виден | показаний тогда, плюс и минус')
-for q in (2, 3):
-    res = {}; hid = 0
-    for _ in range(600):
-        s, seen = look([rng.integers(-1, 2, (q, q)) for _ in range(2)])
-        if seen: res[s] = res.get(s, 0)+1
-        else: hid = max(hid, sum(s))
-    print('  ', q, '|', sum(res.values()), '|', ', '.join('%d = %d + %d' % (sum(k), *k) for k in sorted(res)), '; порядок не виден: не больше', hid)
-maps = [np.array(m) for m in ([[0, 1], [1, 0]], [[1, 1], [0, 0]], [[0, 0], [1, 1]])]
-print('3) перестановка и стирания без знаков: порядок виден', look(maps)[1], '; со знаком у одного значения', look(maps[:1]+[np.diag([1, -1])])[1])
-
+rng = np.random.default_rng(4)
 def rest(p, m):
     N = p+m; eta = np.array([1.]*p+[-1.]*m); pairs = list(itertools.combinations(range(N), 2)); U = len(pairs)*N
     def C(a, b, k):
@@ -81,5 +60,5 @@ def rest(p, m):
     for a in range(N):
         y = np.zeros(U+N); y[U+a] = 1; Q += eta[a]*np.outer(y, T[a]); lin += eta[a]*(N-1)*v[a]*y
     x = np.linalg.solve(Q+Q.T, -lin); return (x@Q@x+lin@x)/(eta@v**2)
-print('4) показаний, плюс и минус: остаток / |dPhi|^2 ; -(N-1)(N-2)')
+print('2) показаний, плюс и минус: остаток / |dPhi|^2 ; -(N-1)(N-2)')
 for p, m in ((3, 1), (1, 3), (5, 1), (6, 3)): print('  ', p+m, p, m, ':', '%.6f' % rest(p, m), ';', -(p+m-1)*(p+m-2))
