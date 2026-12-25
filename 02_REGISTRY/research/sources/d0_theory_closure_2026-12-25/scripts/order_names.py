@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Имена, порядок которых меняет ответ на противоположный (docs/08, теорема 5).
+"""Имена, у которых виден порядок (docs/08, теорема 5).
 
-1) связь B(u,v)=l(uv), обмен сторон l(gh)=l(hg), два порядка при любом продолжении w
-   дают l(yxw)=-l(xyw): сколько свободных чисел остаётся и сколько в группе коммутаторов;
-2) знаки формы B на именах без учёта знака;
-3) от противного: Q8 без обмена сторон; S3, если противоположность требовать только без продолжения."""
+Связь двух частей замкнутого слова B(u,v)=l(uv), l(gh)=l(hg), складывается по буквам.
+1) для каждого неделимого l: сколько независимых показаний (ранг B), сколько плюсов и минусов, виден ли порядок;
+2) случайные l: порядок виден, а независимых показаний меньше четырёх, не бывает;
+3) от противного: без обмена сторон у Q8 остаются четыре свободных числа."""
 import itertools
+import numpy as np
 import sympy as sp
 
 def close(gens, mul):
@@ -46,41 +47,48 @@ groups = {
 }
 def table(G, mul):
     ix = {g: i for i, g in enumerate(G)}; return [[ix[mul(a, b)] for b in G] for a in G]
-def info(t):
-    n = range(len(t)); e = next(i for i in n if all(t[i][j] == j for j in n)); inv = [t[i].index(e) for i in n]
-    com = {t[t[i][j]][t[inv[i]][inv[j]]] for i in n for j in n}; cen = [i for i in n if all(t[i][j] == t[j][i] for j in n)]
-    return e, com, cen
-def solve(t, swap=True, tail=True):
-    """Ответы l: при tail противоположность требуется с любым продолжением, иначе только l(коммутатор)=-l(1)."""
-    n = range(len(t)); e, com, _ = info(t); rows = set()
-    if swap: rows |= {(t[i][j], t[j][i], -1) for i in n for j in n}
-    if tail: rows |= {(t[t[i][j]][w], t[t[j][i]][w], 1) for i in n for j in n if t[i][j] != t[j][i] for w in n}
-    else: rows |= {(c, e, 1) for c in com if c != e}
-    R = []
-    for a, b, s in sorted(rows):
-        r = [0]*len(t); r[a] += 1; r[b] += s
-        if any(r): R.append(r)
-    return sp.Matrix(R).nullspace()
-def silent(t, l):                                  # имена, которые не меняют ни одного ответа
-    n = range(len(t)); return sum(all(l[t[k][g]] == l[g] for g in n) for k in n)
+def irreducible(t, rng):
+    """Вещественные неделимые l: коэффициенты минимальных центральных проекторов групповой алгебры."""
+    N = len(t); n = range(N); e = next(i for i in n if all(t[i][j] == j for j in n)); inv = [t[i].index(e) for i in n]
+    cls = {frozenset(t[t[inv[x]][g]][x] for x in n) for g in n}; M = np.zeros((N, N))
+    for c in sorted(cls, key=sorted):               # c и обратный класс с одним весом: сопряжённые пары не расходятся
+        r = rng.normal()
+        for g in c:
+            for k in (g, inv[g]):
+                for x in n: M[t[k][x], x] += r
+    w, V = np.linalg.eigh((M+M.T)/2); out = []; i = 0
+    while i < N:
+        j = i
+        while j < N and abs(w[j]-w[i]) < 1e-8: j += 1
+        P = V[:, i:j]@V[:, i:j].T; out.append(np.array([P[inv[g], e] for g in n])); i = j
+    return out
+def look(t, l):
+    n = range(len(t)); B = np.array([[l[t[i][j]] for j in n] for i in n]); w = np.linalg.eigvalsh(B)
+    seen = any(abs(l[t[t[i][j]][k]]-l[t[t[j][i]][k]]) > 1e-9 for i in n for j in n for k in n)
+    return int((w > 1e-9).sum()), int((w < -1e-9).sum()), seen
 
-print('1) имён | коммутаторов, не считая единицы | свободных чисел в l')
+rng = np.random.default_rng(2); every = {}
+print('1) группа, имён | неделимые l, при которых порядок виден: показаний = плюсов + минусов')
 for name, (G, mul) in groups.items():
-    t = table(G, mul); e, com, cen = info(t); k = len(solve(t))
-    assert (k > 0) == (len(com) == 2)
-    print('  ', name, len(G), len(com)-1, k)
+    t = table(G, mul); every[name] = (t, irreducible(t, rng)); rows = []
+    for l in every[name][1]:
+        p, m, seen = look(t, l); assert seen == (p+m >= 4)
+        if seen: rows.append('%d = %d + %d' % (p+m, p, m))
+    print('  ', name, len(G), '|', ', '.join(sorted(rows)))
 
-print('2) знаки + и - на именах без учёта знака')
-for name in ('D4', 'Q8', 'D4*D4', 'Q8*D4'):
-    G, mul = groups[name]; t = table(G, mul); e, com, cen = info(t); z = next(c for c in com if c != e)
-    (l,) = solve(t); l = l/l[e]; assert silent(t, l) == 1
-    rep = [i for i in range(len(G)) if i < t[z][i]]; B = [[l[t[i][j]] for j in rep] for i in rep]
-    assert all(B[i][j] == 0 for i in range(len(rep)) for j in range(len(rep)) if i != j)
-    d = [B[i][i] for i in range(len(rep))]; print('  ', name, 'имён', len(rep), ' плюс', d.count(1), ' минус', d.count(-1))
+low = 0; tried = 0
+for name, (t, ls) in every.items():
+    if len(t) > 16: continue
+    for _ in range(40):
+        l = sum(rng.normal()*(rng.random() < .5)*x for x in ls)
+        if np.ndim(l) == 0: continue
+        p, m, seen = look(t, l); tried += 1; low += seen and p+m < 4
+print('2) случайных l', tried, ', порядок виден при ранге меньше четырёх:', low)
 
-print('3) от противного')
-G, mul = groups['Q8']; t = table(G, mul)
-print('   Q8 без обмена сторон: свободных чисел', len(solve(t, swap=False)), 'вместо', len(solve(t)))
-G, mul = groups['S3']; t = table(G, mul); e, com, _ = info(t); sol = solve(t, tail=False)
-l = sum((v*(i+2) for i, v in enumerate(sol)), sp.zeros(len(G), 1))
-print('   S3 без продолжения: свободных чисел', len(sol), ', коммутаторов', len(com)-1, ', молчащих имён, кроме единицы', silent(t, l)-1)
+G, mul = groups['Q8']; t = table(G, mul); n = range(8)
+z = next(t[t[a][b]].index(t[b][a]) for a in n for b in n if t[a][b] != t[b][a])
+def free(swap):
+    R = [[(k == t[z][g])+(k == g) for k in n] for g in n]
+    if swap: R += [[(k == t[a][b])-(k == t[b][a]) for k in n] for a in n for b in n]
+    return len(sp.Matrix(R).nullspace())
+print('3) Q8, ответ меняет знак вместе с именем: свободных чисел', free(True), ', без обмена сторон', free(False))
