@@ -4,7 +4,8 @@
 1) все ответы g(a,b) по одной букве каждой доставки, которые равны нулю при a=b: точный счёт по порогам;
 2) сумма модулей меняется при повороте и бусте местной рамки, определитель нет;
 3) то же для показаний вдоль осей сетки: одна и та же плоская волна, сетка повёрнута в плоскости 2-3;
-4) вопрос по двум буквам может не зависеть от рамки: нужен отдельный довод."""
+4) одна и та же запись, шаги сложены в другие четыре шага: в пределе счёт со знаком не меняется, сумма модулей меняется;
+5) вопрос по двум буквам может не зависеть от рамки: нужен отдельный довод."""
 import itertools, random
 from fractions import Fraction as F
 import sympy as sp
@@ -49,6 +50,40 @@ for name, C, S in (('0', 1, 0), ('с tg = 1/2', F(3, 5), F(4, 5)), ('45 град
     H = {(2, 2): C, (3, 3): -C, (2, 3): S, (3, 2): S}; P = planes(H)
     print('3) поворот сетки', name, ': сумма со знаком', sum(P), ' сумма модулей', sum(map(abs, P)))
 
-# 4) Два адреса: свёртка двух разностей. Не зависит от рамки, но ведёт к квадрату кривизны.
+# 4) Запись на сетке с шагом h: столбцы e_i и связи U_i. Второй читатель складывает шаги той же записи
+#    в новый набор: вместо первого шага берёт первый и k раз второй (определитель 1, обратимо в целых числах).
+import numpy as np
+from scipy.linalg import expm
+r = np.random.default_rng(3); g = np.diag([1., -1, -1, -1])
+def lor(m): a = m-m.T; return g@a                   # алгебра Лоренца
+E0, E1 = np.eye(4)+.2*r.normal(size=(4, 4)), .3*r.normal(size=(4, 4, 4))
+W0 = [lor(.3*r.normal(size=(4, 4))) for _ in range(4)]; W1 = [[lor(.4*r.normal(size=(4, 4))) for _ in range(4)] for _ in range(4)]
+frame = lambda x: E0+np.tensordot(x, E1, 1)         # строка a, столбец i
+def link(x, i, h):
+    m = x.copy(); m[i] += h/2; return expm(h*(W0[i]+sum(m[j]*W1[i][j] for j in range(4))))
+def step(x, path, h):                               # составной шаг: столбец и связь
+    U = np.eye(4); v = np.zeros(4); x = x.copy()
+    for i in path: v = v+U@frame(x)[:, i]; U = U@link(x, i, h); x[i] += h
+    return v, U, x
+def count(paths, h):
+    x = np.zeros(4); S = [step(x, p, h) for p in paths]; sg = md = 0
+    for k, l in itertools.combinations(range(4), 2):
+        A = S[k][1]@step(S[k][2], paths[l], h)[1]; B = S[l][1]@step(S[l][2], paths[k], h)[1]
+        P = (A-B)@np.linalg.inv(B)@g/h**2; P = (P-P.T)/2   # разность двух порядков
+        i, j = [q for q in range(4) if q not in (k, l)]
+        for c, d in itertools.combinations(range(4), 2):
+            a, b = [q for q in range(4) if q not in (c, d)]; f = P[c, d]*(-1)**(i+j+a+b)
+            w = S[i][0][a]*S[j][0][b]-S[i][0][b]*S[j][0][a]
+            sg += w*f; md += abs(w*f)
+    return sg, md
+base = [(0,), (1,), (2,), (3,)]
+for k in (1, 2, 3):
+    new = [(0,)+(1,)*k]+base[1:]; out = []
+    for n in (16, 64, 256, 1024):
+        a, b = count(base, 1/n), count(new, 1/n); out.append((abs(b[0]/a[0]-1), abs(b[1]/a[1]-1)))
+    print('4) первый шаг и', k, 'раз второй, n = 16, 64, 256, 1024: сдвиг счёта со знаком', *['%.4f' % o[0] for o in out],
+          '; суммы модулей', *['%.4f' % o[1] for o in out])
+
+# 5) Два адреса: свёртка двух разностей. Не зависит от рамки, но ведёт к квадрату кривизны.
 v = M[:, 0]
-print('4) v.eta.v до и после:', (v.T*eta*v)[0], ((rot*boost*v).T*eta*(rot*boost*v))[0])
+print('5) v.eta.v до и после:', (v.T*eta*v)[0], ((rot*boost*v).T*eta*(rot*boost*v))[0])

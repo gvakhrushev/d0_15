@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Имена, порядок которых читается знаком (docs/08, теорема 5).
+"""Имена, порядок которых меняет ответ на противоположный (docs/08, теорема 5).
 
-1) знак s с s(xy)=-s(yx)!=0 при xy!=yx существует ровно тогда, когда коммутатор один;
-2) связь B(u,v)=l(uv), не зависящая от разбиения слова и меняющая знак вместе с именем:
-   сколько свободных чисел и какие знаки на диагонали."""
+1) связь B(u,v)=l(uv), обмен сторон l(gh)=l(hg), два порядка при любом продолжении w
+   дают l(yxw)=-l(xyw): сколько свободных чисел остаётся и сколько в группе коммутаторов;
+2) знаки формы B на именах без учёта знака;
+3) от противного: Q8 без обмена сторон; S3, если противоположность требовать только без продолжения."""
 import itertools
 import sympy as sp
 
@@ -49,39 +50,37 @@ def info(t):
     n = range(len(t)); e = next(i for i in n if all(t[i][j] == j for j in n)); inv = [t[i].index(e) for i in n]
     com = {t[t[i][j]][t[inv[i]][inv[j]]] for i in n for j in n}; cen = [i for i in n if all(t[i][j] == t[j][i] for j in n)]
     return e, com, cen
-def signed(t):
-    n = range(len(t)); adj = {i: set() for i in n}; col = {}
-    for i in n:
-        for j in n:
-            a, b = t[i][j], t[j][i]
-            if a != b: adj[a].add(b); adj[b].add(a)
-    for r in n:
-        if r in col: continue
-        col[r] = 1; st = [r]
-        while st:
-            a = st.pop()
-            for b in adj[a]:
-                if b not in col: col[b] = -col[a]; st.append(b)
-                elif col[b] == col[a]: return False
-    return True
-print('1) имён | коммутаторов, не считая единицы | знак порядка возможен')
-for name, (G, mul) in groups.items():
-    t = table(G, mul); e, com, cen = info(t); ok = signed(t)
-    assert ok == (len(com) == 2)
-    print('  ', name, len(G), len(com)-1, 'да' if ok else 'нет')
-
-print('2) связь B(u,v)=l(uv): свободных чисел, знаки + и - на именах без учёта знака')
-for name in ('D4', 'Q8', 'D4 и центр 4', 'D4*D4', 'Q8*D4'):
-    G, mul = groups[name]; t = table(G, mul); e, com, cen = info(t); z = next(c for c in com if c != e); n = len(G)
-    # l(zg)=-l(g), l(gh)=l(hg)
-    rows = {(t[i][j], t[j][i], -1) for i in range(n) for j in range(n)} | {(i, t[z][i], 1) for i in range(n)}
+def solve(t, swap=True, tail=True):
+    """Ответы l: при tail противоположность требуется с любым продолжением, иначе только l(коммутатор)=-l(1)."""
+    n = range(len(t)); e, com, _ = info(t); rows = set()
+    if swap: rows |= {(t[i][j], t[j][i], -1) for i in n for j in n}
+    if tail: rows |= {(t[t[i][j]][w], t[t[j][i]][w], 1) for i in n for j in n if t[i][j] != t[j][i] for w in n}
+    else: rows |= {(c, e, 1) for c in com if c != e}
     R = []
-    for a, b, s in rows:
-        r = [0]*n; r[a] += 1; r[b] += s
+    for a, b, s in sorted(rows):
+        r = [0]*len(t); r[a] += 1; r[b] += s
         if any(r): R.append(r)
-    null = sp.Matrix(R).nullspace()
-    if len(null) > 1: print('  ', name, 'свободных чисел', len(null)); continue
-    l = null[0]/null[0][e]; rep = [i for i in range(n) if i < t[z][i]]
-    B = [[l[t[i][j]] for j in rep] for i in rep]
+    return sp.Matrix(R).nullspace()
+def silent(t, l):                                  # имена, которые не меняют ни одного ответа
+    n = range(len(t)); return sum(all(l[t[k][g]] == l[g] for g in n) for k in n)
+
+print('1) имён | коммутаторов, не считая единицы | свободных чисел в l')
+for name, (G, mul) in groups.items():
+    t = table(G, mul); e, com, cen = info(t); k = len(solve(t))
+    assert (k > 0) == (len(com) == 2)
+    print('  ', name, len(G), len(com)-1, k)
+
+print('2) знаки + и - на именах без учёта знака')
+for name in ('D4', 'Q8', 'D4*D4', 'Q8*D4'):
+    G, mul = groups[name]; t = table(G, mul); e, com, cen = info(t); z = next(c for c in com if c != e)
+    (l,) = solve(t); l = l/l[e]; assert silent(t, l) == 1
+    rep = [i for i in range(len(G)) if i < t[z][i]]; B = [[l[t[i][j]] for j in rep] for i in rep]
     assert all(B[i][j] == 0 for i in range(len(rep)) for j in range(len(rep)) if i != j)
-    d = [B[i][i] for i in range(len(rep))]; print('  ', name, 'свободных чисел 1, имён', len(rep), ' плюс', d.count(1), ' минус', d.count(-1))
+    d = [B[i][i] for i in range(len(rep))]; print('  ', name, 'имён', len(rep), ' плюс', d.count(1), ' минус', d.count(-1))
+
+print('3) от противного')
+G, mul = groups['Q8']; t = table(G, mul)
+print('   Q8 без обмена сторон: свободных чисел', len(solve(t, swap=False)), 'вместо', len(solve(t)))
+G, mul = groups['S3']; t = table(G, mul); e, com, _ = info(t); sol = solve(t, tail=False)
+l = sum((v*(i+2) for i, v in enumerate(sol)), sp.zeros(len(G), 1))
+print('   S3 без продолжения: свободных чисел', len(sol), ', коммутаторов', len(com)-1, ', молчащих имён, кроме единицы', silent(t, l)-1)
