@@ -1,0 +1,4 @@
+names 64 sum of masses 1.0 Z 1.0 f all one True
+one step dearer by 1: Z=0.909830, early share exceeds p by 0.022046; mean loss 0.090170 <= bound 0.090170 (linear 0.093386)
+all steps of one stage dearer by 0.01: Z=0.990422, early share exceeds p by 0.002269; mean loss 0.009578 <= bound 0.009578 (linear 0.009613)
+random surcharges <=0.02: Z=0.908971, early share exceeds p by 0.022263; mean loss 0.091029 <= bound 0.091029 (linear 0.094308)

@@ -1,0 +1,7 @@
+invariant forms: 45
+seed 0 only dPhi_A.dPhi_B left: True  k = [[27.935, 17.771], [17.771, 4.879]]
+seed 1 only dPhi_A.dPhi_B left: True  k = [[21.438, -1.982], [-1.982, 44.791]]
+seed 2 only dPhi_A.dPhi_B left: True  k = [[-15.557, -1.816], [-1.816, 7.984]]
+seed 3 only dPhi_A.dPhi_B left: True  k = [[-73.248, 12.369], [12.369, 13.099]]
+seed 4 only dPhi_A.dPhi_B left: True  k = [[-23.762, -40.381], [-40.381, -53.071]]
+seed 5 only dPhi_A.dPhi_B left: True  k = [[-5.715, -4.613], [-4.613, -9.463]]
