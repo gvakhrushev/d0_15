@@ -45,7 +45,7 @@ def adj(a):
     return b, det
 
 
-def clock(n, slopes, check=None, edge_profiles=None):
+def clock(n, slopes, check=None, edge_profiles=None, *, experiment=None):
     m, T = n**6, isqrt(n**25)
     assert T % m == 0 and n == isqrt(n)**2
 
@@ -121,6 +121,8 @@ def clock(n, slopes, check=None, edge_profiles=None):
                               a[i:16:4],c[i:16:4],h))
         return s*u*volume(z,tuple(moves),r,t)
 
+    if experiment is not None:
+        return experiment(n,m,T,loops,cell)
     if slopes == 'tilted':
         return tilted_test(n,m,T,loops,cell,check)
     if edge_profiles is not None:
