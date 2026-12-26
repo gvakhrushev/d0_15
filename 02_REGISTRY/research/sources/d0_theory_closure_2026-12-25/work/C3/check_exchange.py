@@ -7,6 +7,7 @@ import sys
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
-    for script in ("exchange_geometry.py", "exchange_cell.py", "exchange_master.py", "exchange_jets.py"):
+    for script in ("exchange_geometry.py", "exchange_cell.py", "exchange_master.py", "exchange_jets.py",
+                   "exchange_flux.py"):
         print(f"== {script} ==", flush=True)
         run([sys.executable, "-B", "-W", "error", str(root/script)], cwd=root, check=True)

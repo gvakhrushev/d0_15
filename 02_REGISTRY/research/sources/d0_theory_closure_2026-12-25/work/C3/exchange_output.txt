@@ -43,3 +43,11 @@ n t_*/h at m=h^3, k=1/(4m), P(0)=m^2, P(t_*)=1 in mass units
 32 0.08393579
 64 0.02504536
 128 0.00727669
+== exchange_flux.py ==
+tilted operator (225), hybrid work (240), horizon flux = -P^2
+Wronskian (244), omitting the radial residual fails
+all l>=2: (236) and (245) exact, missing sphere storage rejected
+dipole flux exact, D1 >= -(A-2 beta)^2/(6 R^3)
+nonzero pure dipole endpoint model: Q = -2*v*y/81 D1 = -y**2/54
+completion of square (243) exact, l=2 negative sample = -6
+stationary comparison (242): polynomial certificate, limiting gain bound 3/20
