@@ -25,6 +25,36 @@ Transported reference sphere. C_q=52.4246586.
 16   -0.17448081   -0.17652281   2.044e-03   -0.08504052   -0.08533456   3.202e-06
 24   -0.17524545   -0.17652281   1.278e-03   -0.08519293   -0.08533456   1.427e-06
 Common tilt cancels within 2e-7. n=8 orders 18/26 agree within 2e-7.
+== vacuum_novikov.py ==
+Exact reference: Ricci equations, radial commutation, focusing and D log(a) OK.
+Schwarzschild m=1; q is the initial radial label. R=2, theta+ = 0.
+  q       t/m          initial r     theta-     D theta+   tilt at R=1
+     0        0.00000       0.50000    +0.000000   0.250000   0.000000
+ 0.125        0.50651       0.64160    -0.248069   0.250000   0.123091
+   0.5        2.41397       1.30902    -0.894427   0.250000   0.408248
+     1        7.27131       2.91421    -1.414214   0.250000   0.577350
+     2       33.70087       8.97214    -1.788854   0.250000   0.666667
+     4      218.84538      32.99242    -1.940285   0.250000   0.696311
+     8     1645.00189     128.99806    -1.984556   0.250000   0.704361
+    16    12942.10042     512.99951    -1.996105   0.250000   0.706417
+Finite differences: errors in D theta+ and a*d(rho+)/dv < 1e-16.
+The original throat label q=0 reaches R=0 at t/m=pi.
+== vacuum_chain.py ==
+Axis x=1/4..1/2, transported comparison spheres.
+Dust L=0.41651602, L''=-0.06831118; middle limit=+1.10555807, projected limit=+2.14912554, rate delta=+0.22160856, h^2 raw limit=-26.21232930
+ n       L           2*middle''    projected''   delta 2-1     h^2 raw''   least sampled J1''
+ 8    0.42393294    +1.10356005    +2.13035773    +0.22084233    -25.99871638   +2.276975
+12    0.42019873    +1.10564825    +2.14240396    +0.22122498    -26.11703427   +2.218950
+16    0.41895096    +1.10516931    +2.14462411    +0.22142669    -26.15864680   +2.187155
+24    0.41774648    +1.10541733    +2.14718037    +0.22152685    -26.18844723   +2.156450
+32    0.41726022    +1.10551465    +2.14809537    +0.22156012    -26.19889110   +2.141219
+Contiguous offset h/2. Two acceleration formulas agree within 5e-9.
+ n    length       shifted''    dust''
+ 8   0.41475961   -0.06810432  -0.06831118
+12   0.41548669   -0.06829572  -0.06831118
+16   0.41604780   -0.06827412  -0.06831118
+24   0.41629921   -0.06829971  -0.06831118
+32   0.41638367   -0.06831295  -0.06831118
 == vacuum_exact.py ==
 Schwarzschild: Riemann^2 = 48 m^2/s^6, F_* = 1/s^2
 BL ends=1: Ricci and g'''' 9/9, area jets 3/3, volume jet 1/1
