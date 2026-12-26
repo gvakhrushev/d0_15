@@ -82,3 +82,8 @@ tilted tube pullback exact; leaving out the area term fails
 all nu: boundary difference is a time derivative, including l=0,1
 the uncorrected shear leaves a nonzero remainder
 moving quadrupole in exact Schwarzschild: z=7U, y=2U, k=-U, K=4U, zeta=DU
+== exchange_mass.py ==
+all normal directions: leading d(mass)=0, k=A*mass/r^2; missing term detected
+variable M(v,r): Ric_vv+f Ric_vr=2 M_v/r^2; (1-x^2) Ric_xx=2 M_r
+r=R+t*P2(x): mass=m-(5R+m)t^2/(10R^2), Hawking=m+3m t^2/(10R^2) to order 2
+arbitrary V(v,r): normalized A=dV, kappa=(m/r^2)dV, all second derivatives cancel
