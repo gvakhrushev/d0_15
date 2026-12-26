@@ -93,7 +93,65 @@ def sign():
     print("stationary comparison (242): polynomial certificate, limiting gain bound 3/20")
 
 
+def overlap():
+    # A spatially constant trace-free tide has degree 2, a linear
+    # harmonic gradient (symmetric trace-free rank 3) has degree 3.
+    R, t = s.symbols("R t", positive=True)
+    ph, x, u, p, y = s.symbols("ph x u p y")
+    g = s.Function("g")(t)
+    for l in (2, 3):
+        n = l*(l+1)
+        m = n-2
+        k = s.Rational(-n*m, 4)
+        tide = g*R**(l+1)
+        ta = k*tide
+        tb = k*R*tide.diff(R)/n
+        ts = (ta+2*tb)/m
+        assert s.simplify(R*ta.diff(R)-n*tb) == 0
+        assert s.simplify(R*tb.diff(R)-(ta+m*ts)/2) == 0
+        assert s.simplify(tide.diff(R, 2)-n*tide/R**2) == 0
+
+        def stored(z, v):
+            return (v**2+u**2)/R+n*z*v/R**2+n*z**2/(2*R**3)
+
+        def derivative(d, q, v, w, axis):
+            return d.diff(axis)+d.diff(ph)*q+d.diff(x)*v+d.diff(u)*w
+
+        dc = stored(ph-tide, x-tide.diff(R))
+        d = stored(ph, x)
+        shifted = {ph: ph-tide, x: x-tide.diff(R)}
+        dt = derivative(d, u, y, p, t).subs(shifted)
+        dr = derivative(d, x, p+n*ph/R**2, y, R).subs(shifted)
+        assert s.simplify(derivative(dc, x, p+n*ph/R**2, y, R)-dr) == 0
+        error = derivative(dc, u, y, p, t)-dt
+        assert s.simplify(error+dc.diff(ph)*tide.diff(t)
+                          +dc.diff(x)*tide.diff(t, R)) == 0
+        assert s.expand(error) != 0 and s.simplify(error.subs(g, 1).doit()) == 0
+        assert s.expand(dt-derivative(d, u, y, p, t)) != 0
+        slope = s.Symbol("slope")
+        shifted_j = (x-slope*ph/R).subs(shifted)
+        assert s.expand(shifted_j-(x-slope*ph/R)-(slope-l-1)*tide/R) == 0
+        print("l =", l, "tidal correction: shifted radial identity, nonzero time cost, sign verified")
+
+    q, e = s.symbols("q e")
+    z = s.Rational(7, 10)  # h=s**z
+    inner = 1+4*q-2*z
+    outer = 4*z+2*q-3
+    mixed = 3*z-1+q-1
+    shell = 1+2*mixed-2*z
+    assert s.simplify(outer-shell) == 0
+    assert s.simplify(inner-2*outer) == 0
+    assert s.simplify(outer-2*(q-s.Rational(1, 10))) == 0
+    assert 1-z == mixed.subs(q, s.Rational(1, 5))
+    assert 4*(3*z-1)-1 == s.Rational(17, 5)
+    assert s.simplify((1-3*z+2*mixed+z).subs(q, e+s.Rational(1, 10))) == 2*e
+    assert (1-2*z) < 0  # omitting the bounded neighbour term fails in this estimate
+    print("h=s^(7/10), q=1/10+e: h-weighted powers in s = 2e, 4e, 2e")
+    print("uncorrected O(1) neighbour mismatch would give s^(-2/5) in this bound")
+
+
 if __name__ == "__main__":
     crossing()
     sphere()
     sign()
+    overlap()

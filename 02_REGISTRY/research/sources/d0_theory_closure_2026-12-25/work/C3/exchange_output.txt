@@ -51,6 +51,10 @@ dipole flux exact, D1 >= -(A-2 beta)^2/(6 R^3)
 nonzero pure dipole endpoint model: Q = -2*v*y/81 D1 = -y**2/54
 completion of square (243) exact, l=2 negative sample = -6
 stationary comparison (242): polynomial certificate, limiting gain bound 3/20
+l = 2 tidal correction: shifted radial identity, nonzero time cost, sign verified
+l = 3 tidal correction: shifted radial identity, nonzero time cost, sign verified
+h=s^(7/10), q=1/10+e: h-weighted powers in s = 2e, 4e, 2e
+uncorrected O(1) neighbour mismatch would give s^(-2/5) in this bound
 == exchange_red.py ==
 redshift at R=2m: S_RR/4 + S_VV - S_VR; missing A' loses coercivity
 inner cut: g(N,N)/m -> D/2-2K and g^RR/m -> -D/2
