@@ -23,7 +23,7 @@ class Delta:
         return s.d * (((n >= len(VN)) & (np.broadcast_to(r, n.shape) == er) & (np.abs(q - em).max(-1) < .1))[..., None, None] * G[t[..., 1]])
 def stencil(E):
     x = np.zeros((NV, 4)); x[:, 0] = GAP * np.arange(NV); d = 1e-4; R = []
-    for s in (d, -d): ge, gK, gP, gy = (32 * q for q in site_rows(Delta(E, s), x, 1., eta)); R.append(np.concatenate([ge.reshape(NV, 16), np.einsum('gij,mqij->mqg', G, gK[0]).reshape(NV, 24), gy[0], gP[0][:, None]], 1))
+    for s in (d, -d): ge, gK, gP, gy = (32 * q for q in site_rows(Delta(E, s), x, 1., eta)); R.append(np.concatenate([ge.reshape(NV, 16), np.einsum('gij,mqij->mqg', G @ np.linalg.inv(eta), gK[0]).reshape(NV, 24), gy[0], gP[0][:, None]], 1))
     return (R[0] - R[1]) / 2 / d                                          # NV x 45 строк: e, K, y, Phi
 ND = NODES[np.array(VN)[:, 0]]; NC = np.array(VN)[:, 1]; EM = np.array([EDGES[m][1] for m, _ in VE]); ER = np.array([EDGES[m][0] for m, _ in VE]); EG = np.array(VE)[:, 1]
 def one(T, k):
