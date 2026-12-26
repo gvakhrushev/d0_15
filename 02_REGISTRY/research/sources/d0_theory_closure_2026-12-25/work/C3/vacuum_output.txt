@@ -1,0 +1,18 @@
+== vacuum_exact.py ==
+Schwarzschild: Riemann^2 = 48 m^2/s^6, F_* = 1/s^2
+BL ends=1: Ricci and g'''' 9/9, area jets 3/3, volume jet 1/1
+BL ends=3: Ricci and g'''' 9/9, area jets 3/3, volume jet 1/1
+Cap: P = -27*u**4 + 33*u**2 - 4  integral 2*pi*int(u^3 P) = 9*pi/4
+== vacuum_spheres.py ==
+kind    n      r       R-Rdust      R''       dust''      R4        dust4       A4/lead
+middle  4  0.53033  -4.323e-03  -0.14075  -0.16682  +1.139e+01  -6.559e-02   0.88654
+middle  6  0.51370  +2.770e-03  -0.15819  -0.16436  +4.572e+01  -6.541e-02   0.91142
+middle  8  0.50775  -1.895e-03  -0.15073  -0.16343  +8.199e+01  -6.533e-02   0.92730
+       n=8  orders 9/13: abs delta R'' < 1e-8, relative delta R4 < 1e-7
+middle 12  0.50346  -1.320e-03  -0.16160  -0.16275  +1.919e+02  -6.526e-02   0.95694
+near    4  0.56344  -3.233e-03  -0.03338  -0.17121  +6.858e+03  -6.566e-02   0.38403
+near    6  0.62506  +3.211e-03  -0.00810  -0.17769  +8.757e+04  -6.494e-02   0.44441
+near    8  0.46836  -1.647e-03  +0.18307  -0.15673  +6.553e+05  -6.443e-02   0.36731
+       n=8  orders 9/13: abs delta R'' < 1e-8, relative delta R4 < 1e-7
+near   12  0.53381  -1.334e-03  +0.25250  -0.16731  +8.665e+06  -6.561e-02   0.44093
+Both acceleration integrals agree within 1e-8 on all eight surfaces.
