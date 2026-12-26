@@ -95,6 +95,21 @@ def two_paths():
         for s in ([1] + [0] * n, [0, 1] + [0] * (n - 1)): Pp, _ = path(p, s); H = P @ Uf @ inv(Pp) @ inv(U); h.append((Ew + P @ Ew) / 2 + P @ (Eu + Uf @ Eu) / 2 - H @ ((Eu + U @ Eu) / 2 + U @ (Ew + Pp @ Ew) / 2))
         F = path(p, [0, 1])[0] @ inv(path(p, [1, 0])[0]); z = inv(U) @ Eu + Eu + Ew; m = max(m, abs(h[0] - h[1] + U @ (I4 - inv(F)) @ z / 2).max())
     return m
+def no_curvature():
+    """Предложение 3. Вклад петли (w, t) в строку y вместе с обратной петлёй: S = (1 + H^-1) A - (1 + H) B. Два пути P' и оба порядка опоры; сумма изменений против (F + F^-1 - 2)(U^-1 E_w0 - E_w0 - 2 E_t)."""
+    rng = np.random.default_rng(6); E = I4 + .2 * rng.normal(size=(4, 4)); R = {}; m = [0, 0]
+    def L(x, r): return R.setdefault((tuple(x), r), rot(.7 * rng.normal(size=6)))
+    def path(x, seq):
+        x = np.array(x); M = np.eye(4)
+        for r in seq: M = M @ L(x, r); x = x + I4[r].astype(int)
+        return M, x
+    for t, rest in (([0], []), ([0], [2]), ([0], [0]), ([0], [1, 2]), ([2], []), ([2], [3]), ([2, 3], [0]), ([1], [0, 3])):
+        x = np.zeros(4, int); U, p = path(x, t); Et = E[:, t].sum(1); seq = ([0, 1] + rest, [1, 0] + rest); Ew0 = E[:, seq[0]].sum(1); Ew = Ew0 + Et
+        def S(i, j):                                                     # i: путь P и опоры, j: путь P'
+            Po, q = path(x, t + seq[i]); Uf, _ = path(q, t); Pp, _ = path(p, seq[j] + t); H = Po @ Uf @ inv(Pp) @ inv(U); A = Ew + Po @ Ew + Po @ Et + Po @ Uf @ Et; B = Et + U @ Et + U @ Ew + U @ Pp @ Ew; h2 = (Ew + Po @ Ew + Po @ (Et + Uf @ Et) - H @ (Et + U @ Et + U @ (Ew + Pp @ Ew)))
+            m[1] = max(m[1], abs((I4 + inv(H)) @ A - (I4 + H) @ B - (I4 + inv(H)) @ h2).max() / max(1, abs((I4 + inv(H)) @ A).max())); return (I4 + inv(H)) @ h2
+        F = path(p, seq[1])[0] @ inv(path(p, seq[0])[0]); d = inv(U) @ (S(0, 1) - S(0, 0) + S(1, 0) - S(1, 1)); z = (F + inv(F) - 2 * I4) @ (inv(U) @ Ew0 - Ew0 - 2 * Et); m[0] = max(m[0], abs(d - z).max() / abs(S(0, 0)).max() / max(1, abs(F).max(), abs(inv(U)).max()))
+    return m
 def record(a):
     """Две ступени B18: своя сетка и другие шаги, строки связи и y."""
     import tower3 as t3
@@ -109,7 +124,7 @@ if __name__ == '__main__':
         with ProcessPoolExecutor(3) as ex:
             for r in ex.map(record, [(1, .3, 1), (1, .3, 3), (1, 1., 2), (1, 1., 3), (0, 1., 1), (0, 1., 3)]): print(r[0], '| %.0e | %.0e %.0e | %.1e %.1e' % (r[1], *r[2], *r[3]), flush=True)
         sys.exit()
-    if not k: print('тождество разности путей: %.0e' % two_paths())
+    if not k: print('тождество разности путей: %.0e; тождество предложения 3: %.0e, запись S: %.0e' % (two_paths(), *no_curvature()))
     J = [((1, 1, 1, 2), fr, c, sd, 1) for fr in (0, 1) for c in (.3, 1.) for sd in range(2)]
     if k == 'search': J = [(sh, fr, c, sd, 1) for sh in ((1, 1, 2, 2), (1, 1, 1, 4)) for fr in (0, 1) for c in (.3, 1., 2.) for sd in range(3)] + [((1, 2, 2, 2), fr, 1., 0, 1) for fr in (0, 1)]
     print('ячейка, репер, размах, старт | остаток | y | K | обход клетки минус 1 | старый поворот минус 1')
