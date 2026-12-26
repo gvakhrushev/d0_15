@@ -118,3 +118,23 @@ k=12     5.17492e-06    5.43391e-01    1.07322e-01
 k=24     1.10494e-12    1.73447e+02    5.67037e-02
 k=48     1.48243e-26    2.04047e+08    2.91791e-02
 k=96     7.26759e-55    3.80698e+21    1.48056e-02
+== exchange_delay.py ==
+harmonic labels and full angular operator (476) exact
+wrong radial phase r-s: second derivatives survive; delayed phase: coefficient zero
+sums over radii, h=2^-k, q0=128*h^3, P_R=max(1,R/q0)
+ k    sum(M/R)   sum(R^2 P_R)   sum(M P_R/R)
+  8    0.0312347   0.0089286      0.0937500
+ 16    0.0312500   0.0089286      0.2187500
+ 32    0.0312500   0.0089286      0.4687500
+ 64    0.0312500   0.0089286      0.9687500
+128    0.0312500   0.0089286      1.9687500
+inner past radius for gamma=1, D=8: theta, gap x-theta
+       0  0.250000000
+   1e-10  0.249999995
+  0.0001  0.247537171
+     0.1  0.003804362
+     0.5  0.007081787
+       1  0.012509651
+       2  0.023512316
+minimum over subtracted constants: per-ring cost / h^3 -> A^2*v
+curvature test for bounded curvature: layer O(h^4), reference ring O(h^2)
