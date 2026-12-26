@@ -16,3 +16,30 @@ n poles |df-dpsi| after_W0 after_W1 err1/h^3 err_value/h^4 (max over three point
 32 137059 2.43593e+00 1.36737e-02 8.14388e-05 2.66859e+00 3.78411e-01
 48 462751 1.62379e+00 6.06855e-03 2.40833e-05 2.66342e+00 3.78071e-01
 endpoint powers, n=8 to 48: 1.001 2.008 3.010
+== exchange_master.py ==
+all l: R*L(B_l)/a_l = -w*q*(2*l+3*w+1)/Lambda
+direct l=2,3,5: verified, missing factor f rejected; l=2 limits -5/56 and -8
+rational primitive differentiated back, exact integral: 15674033/512512
+integral for A2/(12 h^4 m sum c_2k^2) at b/m=infinity: 30.58276294
+static subtraction, selected site (1/4,0,0), b=h/12, all neighbours
+n m/h^3 sum_c2^2 Hess_error A2_l2/h^7
+8 7.634249e-01 9.380148e-03 2.159160e-02 4.271471e-01
+12 7.677546e-01 7.941124e-03 9.635356e-03 1.003537e+00
+16 7.692801e-01 7.463081e-03 5.426735e-03 1.341076e+00
+24 7.703729e-01 7.129982e-03 2.413938e-03 1.648327e+00
+32 7.707560e-01 7.015060e-03 1.358232e-03 1.771708e+00
+48 7.710298e-01 6.933505e-03 6.037813e-04 1.865486e+00
+64 7.711257e-01 6.905065e-03 3.396509e-04 1.899478e+00
+continuum coefficient of h^7 at this site: 1.94410429
+== exchange_jets.py ==
+change of angular and radial gauge cancels in (215); deleting j fails
+quadratic source divided by R^3 at m/R -> 0: 8/3
+ADM l=2: linear acceleration = -L(B_2), order two is nonzero
+quadratic acceleration / (w R^3), horizon and infinity: -5/12544 -4/3
+frozen sphere: (218) exact, gradient and minimal graph factors 5/32, -5/14
+n t_*/h at m=h^3, k=1/(4m), P(0)=m^2, P(t_*)=1 in mass units
+8 0.82311228
+16 0.27076062
+32 0.08393579
+64 0.02504536
+128 0.00727669
