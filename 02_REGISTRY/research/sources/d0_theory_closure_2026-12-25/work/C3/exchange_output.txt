@@ -146,3 +146,9 @@ negative control: reversing the boundary commutator sign fails
 probe test: linear density variation (-8,0,0,0); orders 0,1,2 vanish
 omitting either amplitude leaves a term of order X^-2
 volume error sums as X^(-1/2); double Volterra ordering checked for k=1..5
+== exchange_target.py ==
+target data: r^-2 coefficient -1/4, after cancelling the inner factor 0
+metric 00 at fixed labels: leading coefficient -k^3 m^2/(4 R Q^2)
+second difference 11/18, error 1/16 tolerated; triangular weight norm^2 2 ell^3/3
+all cells, squared scaled norms for j=0,1,2: h^0, h^-4, h^-8
+spatial commutators preserve j>=1; derivative source gains h after integration
