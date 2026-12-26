@@ -87,3 +87,7 @@ all normal directions: leading d(mass)=0, k=A*mass/r^2; missing term detected
 variable M(v,r): Ric_vv+f Ric_vr=2 M_v/r^2; (1-x^2) Ric_xx=2 M_r
 r=R+t*P2(x): mass=m-(5R+m)t^2/(10R^2), Hawking=m+3m t^2/(10R^2) to order 2
 arbitrary V(v,r): normalized A=dV, kappa=(m/r^2)dV, all second derivatives cancel
+== exchange_spin.py ==
+four flat coordinate jets: 16 exact angular balances; omitting area breaks 12
+dipole: 2r^2 Ric_rphi'/(1-x^2)=(r^4 u')'; u=-2j/r^3 gives J=-8*pi*j
+rectangle: 7/(24 eps^2); moving tube: a-1 is quadratic, 2a*(alpha-S/2)^2
