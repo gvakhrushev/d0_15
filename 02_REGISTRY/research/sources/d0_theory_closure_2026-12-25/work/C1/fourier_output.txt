@@ -1,0 +1,16 @@
+blocks (+), (-): [15, 11, 11, 8] [9, 7, 7, 6] total 74
+scalar entries checked: 225 nonzero: 100
+row factors after 1/32, X2 sign in basis: [1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, 1, 1, 1, 1]
+GL(2) transverse infinitesimal changes: 4/4, local frame null vectors: 6/6
+odd: both vector determinants & last-column solves, tensor determinant: exact
+odd: scalar Schur reduction, both components and axis formula: exact
+odd: G=(1,2,7), k=(2π/3,0), rank 8 of 9, phi/z1 = -sqrt(3)*I/4
+J + (h2+h3)/2 and V: exact, first nine rows on axis & diagonal: exact, axis remainder +3 G11/8
+k=(π,π), K1=1: all rows zero, |plaquette|=2, clover=0. Pure phi also null.
+T lemma 1: G*7225 = [[25101, 19440], [19440, 15056]] det G = 7056/52200625
+s=(3/5,8/17), T=M=rows=0, phi = 84/7225 M0*M1 != 0
+T lemma 2: inner difference 0 at k, -7/7225 at k/2
+off lines: alias determinant 25*(x - y)*(x + y) sum rho=1, mixed sum=1/2+1/(xy)
+diagonal limit: det = -400, same rho
+axis: masses 7/10, 3/10, min sum of squares = 29/100
+z transport: axis obstruction 3+8u(1-u); diagonal obstruction 6 (scaled)

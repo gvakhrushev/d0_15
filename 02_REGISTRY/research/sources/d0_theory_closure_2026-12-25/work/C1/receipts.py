@@ -108,7 +108,7 @@ def reading(n, case):
 
     @lru_cache(None)
     def gauge(x):
-        if case == 'names':
+        if case in ('names', 'checker'):
             return I
         return frame(cusp(h*x[0])+h*x[1]/64, case == 'rotation')
 
@@ -120,7 +120,8 @@ def reading(n, case):
             f, g = cusp(h*x[0]), cusp(h*(x[0]+x[1]))
             e = add(e, (ZERO[0], (f+g, g, Q(0), Q(0)), ZERO[2], ZERO[3]))
         y = tuple(-4*v/(3*a**3) if case == 'matter' else Q(0) for v in I[1])
-        return tuple(snap(u, m) for row in e for u in row) + (snap(a, m),) + tuple(snap(u, m) for u in y)
+        ell = 1+Q((-1)**(x[0] % 2), isqrt(n)) if case == 'checker' else a
+        return tuple(snap(u, m) for row in e for u in row) + (snap(ell, m),) + tuple(snap(u, m) for u in y)
 
     @lru_cache(None)
     def link(x, r):
@@ -262,7 +263,7 @@ def probe(n, case, defect=False):
 if __name__ == '__main__':
     print('max |ΔŴ/(h^4 Δ)| at the origin, 74 coordinates, both signs')
     print('case          n      e(32)       ell,y(20)    K(96)       all(148)')
-    for case in ('boost', 'matter', 'rotation', 'names', 'defect'):
+    for case in ('boost', 'matter', 'rotation', 'names', 'checker', 'defect'):
         maxima = []
         for n in ((16, 64, 256) if case in ('boost', 'matter') else (64,)):
             rows = probe(n, 'boost' if case == 'defect' else case, case == 'defect')
@@ -276,4 +277,4 @@ if __name__ == '__main__':
         elif case == 'matter':
             assert maxima[0] > maxima[1] > maxima[2] > 0
         else:
-            assert peak*n**4 < 100
+            assert max(val*size**4 for val, size in zip(maxima, (16, 64, 256) if len(maxima) == 3 else (64,))) < 100
