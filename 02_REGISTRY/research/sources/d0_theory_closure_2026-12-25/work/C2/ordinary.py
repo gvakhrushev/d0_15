@@ -1,6 +1,6 @@
 """C2. Независимая проверка ранга вне линий и 29 внутренних строк с меркой."""
 import sympy as sp
-from symbol import compact, I, pairs
+from c2_symbol import compact, I, pairs
 
 g = sp.symbols("g0:4")
 s = sp.symbols("s0:3")+(sp.Integer(0),)

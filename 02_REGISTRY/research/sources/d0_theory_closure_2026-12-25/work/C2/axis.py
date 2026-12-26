@@ -1,7 +1,7 @@
 """C2. Ось без сдвига при свободном общем поле."""
 from itertools import product
 import sympy as sp
-from symbol import reduce_line, pairs
+from c2_symbol import reduce_line, pairs
 
 
 def check():

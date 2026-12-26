@@ -1,6 +1,6 @@
 """C2. Проверка миноров на линиях, включая предельные возмущения."""
 import sympy as sp
-from symbol import reduce_line
+from c2_symbol import reduce_line
 
 C, s, c, b = sp.symbols('C s c b')
 # Номера начиная с нуля. Три набора по 35 строк из общей матрицы.
@@ -11,7 +11,8 @@ rows = {
 }
 tests = {
     'axis + shift': (1, [15, 21, 5, 8, 35, 36]),
-    'axis + phi': (1, [15, 21, 35, 36, 0, 1]),
+    'axis + phi 1': (1, [15, 21, 35, 36, 11, 0]),
+    'axis + phi 2': (1, [15, 21, 35, 36, 11, 1]),
     'two': (2, [13, 19, 29, 11, 35, 36]),
     'three': (3, [12, 18, 26, 28, 35, 36])
 }
@@ -44,11 +45,13 @@ def transferred(tag):
     g = sp.diag(1, 2, 3, -1)
     if tag == 'axis + shift':
         g[0, 3] = g[3, 0] = 1
+    if tag.startswith('axis + phi'):
+        g = sp.Matrix([[-4, -1, -1, 0], [-1, -2, 0, 0], [-1, 0, -3, 0], [0, 0, 0, 1]])
     det, V = solution(g, f)
 
     def plug(x, sine):
         Q = V.subs(C, x)
-        if tag == 'axis + phi':
+        if tag.startswith('axis + phi'):
             # Строка A^0_j после умножения на s.
             for j in (0, 1):
                 Q[j, :] += Q[35+j, :]/(1-x)
@@ -73,7 +76,8 @@ def transferred(tag):
 def check():
     results = [transferred(tag) for tag in tests]
     positive = 11*(c*c-sp.Rational(1, 2))**2+sp.Rational(13, 4)
-    expected = [27*(4*c**2-13)**2/(128*b**2), 6561/(64*b**2),
+    expected = [27*(4*c**2-13)**2/(128*b**2),
+                -243*(2*c**2-5)/(64*b**2), 729*(2*c**2-5)/(128*b**2),
                 -243*c**3*positive/(512*b),
                 11*c**6*(c*c-1)**2*(5*c**2+4)**2/1024]
     for x, y in zip(results, expected):
