@@ -35,13 +35,14 @@ def cone(p):
     dr, dt = (np.cos(t), np.sin(t)), (-np.sin(t), np.cos(t))
     for c in range(2): D[..., 0, c] = np.cos(2 * t) * dr[c] - 2 * np.sin(2 * t) * dt[c]; D[..., 1, c] = np.sin(2 * t) * dr[c] + 2 * np.cos(2 * t) * dt[c]
     return D[..., [2, 0, 1, 3], :]                                             # плоскость (0, 1) пространственная, время идёт вдоль оси 2
-rng = np.random.default_rng(2); ok = True
-for title, kw in (('turn', dict(frame=turn)), ('names', dict(e=names)), ('phi', dict(phi=lambda p: .1 * rnd(p, 9, [0])))):
-    for j in (4, 8, 12):
-        h = 2.**-j; x = np.rint(rng.uniform(-1, 1, (200, 4)) / h) * h; r = Rec(h, **kw); m = max(abs(q).max() for q in site_rows(r, x, h, eta)) * h * h; e0, e1 = r.e(x), r.e(x + I[0] * h); g = lambda e: np.swapaxes(e, -1, -2) @ eta @ e
-        k = max(abs(r.K(x + I[q] * h / 2, q, 0)).max() for q in range(4)); print('%-5s шаг 2^-%-2d: строки %.0e; |K| до %.2f; скачок репера за шаг до %.2f, метрики до %.2f; det e от %.2f' % (title, j, m, k, abs(e1 - e0).max(), abs(g(e1) - g(e0)).max(), abs(np.linalg.det(e0)).min()))
-        w = m / h**2; print('      в мере контракта (плотность) %.1e' % w) if title == 'phi' else None; ok &= (w > .5) if title == 'phi' else (m < 1e-13 and abs(e1 - e0).max() > .1)
-for j in (5, 7, 9):
-    h = 2.**-j; r = Rec(h, e=cone); c = np.rint(np.array([1 / 3, 1 / 3, 0, 0]) / h) * h; near = c + h * np.array([(a, b, 0, 0) for a in range(-1, 2) for b in range(-1, 2)]); far = c + np.round(np.array([(.25, .1, 0, 0), (-.2, .2, 0, 0)]) / h) * h
-    R = [max(abs(q).max() * (h if i == 1 else 1) for i, q in enumerate(site_rows(r, z, h, eta))) for z in (near, far)]; d = np.linalg.det(cone(near)); print('cone  шаг 2^-%d: строки в мере контракта у оси %.1e, вдали %.1e; det e = %.2f..%.2f' % (j, R[0], R[1], d.min(), d.max())); ok &= R[0] > 1 and R[1] < 1
-print('все ожидания выполнены:', bool(ok)); sys.exit(not ok)
+if __name__ == '__main__':
+    rng = np.random.default_rng(2); ok = True
+    for title, kw in (('turn', dict(frame=turn)), ('names', dict(e=names)), ('phi', dict(phi=lambda p: .1 * rnd(p, 9, [0])))):
+        for j in (4, 8, 12):
+            h = 2.**-j; x = np.rint(rng.uniform(-1, 1, (200, 4)) / h) * h; r = Rec(h, **kw); m = max(abs(q).max() for q in site_rows(r, x, h, eta)) * h * h; e0, e1 = r.e(x), r.e(x + I[0] * h); g = lambda e: np.swapaxes(e, -1, -2) @ eta @ e
+            k = max(abs(r.K(x + I[q] * h / 2, q, 0)).max() for q in range(4)); print('%-5s шаг 2^-%-2d: строки %.0e; |K| до %.2f; скачок репера за шаг до %.2f, метрики до %.2f; det e от %.2f' % (title, j, m, k, abs(e1 - e0).max(), abs(g(e1) - g(e0)).max(), abs(np.linalg.det(e0)).min()))
+            w = m / h**2; print('      в мере контракта (плотность) %.1e' % w) if title == 'phi' else None; ok &= (w > .5) if title == 'phi' else (m < 1e-13 and abs(e1 - e0).max() > .1)
+    for j in (5, 7, 9):
+        h = 2.**-j; r = Rec(h, e=cone); c = np.rint(np.array([1 / 3, 1 / 3, 0, 0]) / h) * h; near = c + h * np.array([(a, b, 0, 0) for a in range(-1, 2) for b in range(-1, 2)]); far = c + np.round(np.array([(.25, .1, 0, 0), (-.2, .2, 0, 0)]) / h) * h
+        R = [max(abs(q).max() * (h if i == 1 else 1) for i, q in enumerate(site_rows(r, z, h, eta))) for z in (near, far)]; d = np.linalg.det(cone(near)); print('cone  шаг 2^-%d: строки в мере контракта у оси %.1e, вдали %.1e; det e = %.2f..%.2f' % (j, R[0], R[1], d.min(), d.max())); ok &= R[0] > 1 and R[1] < 1
+    print('все ожидания выполнены:', bool(ok)); sys.exit(not ok)
