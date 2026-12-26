@@ -1,0 +1,10 @@
+d=1 l=3: 2 settings x 4096 pairs, 256 fees, 33 indistinguishable pairs with reversed prices
+single minimax 1-Z = 0.08831942577789 attaining 2
+paired minimax 1-Z = 0.17663885155578 attaining 1
+one charged joint departure 1-Z = 0.00102140872521
+unit / pair early limits per u: 0.115521489380 0.231042978759
+unit / pair common limits per u: 0.225424859374 0.450849718747
+gain 0.690982949342, delta 0.447213713381, signed e00 at t=1.21 +/-0.118271395274
+n=16 d=102: u 2.1720327e-34, pair early lower 5.0183291e-35, e<=1.006130E-127
+n=64 d=152: u 1.097034e-50, pair early lower 2.5346201e-51, e<=2.024707E-190
+n=256 d=202: u 5.5408176e-67, pair early lower 1.280167e-67, e<=4.074459E-253
