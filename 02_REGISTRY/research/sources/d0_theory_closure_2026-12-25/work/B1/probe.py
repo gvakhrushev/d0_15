@@ -45,7 +45,7 @@ def adj(a):
     return b, det
 
 
-def clock(n, slopes, check=None, edge_profiles=None, *, experiment=None):
+def clock(n, slopes, check=None, edge_profiles=None, *, experiment=None, observe=None):
     m, T = n**6, isqrt(n**25)
     assert T % m == 0 and n == isqrt(n)**2
 
@@ -169,6 +169,8 @@ def clock(n, slopes, check=None, edge_profiles=None, *, experiment=None):
                 out = modified.setdefault(x,list(central[x]))
                 for b in (0,1):
                     out[b] += cell(loop,b,changed)-terms[loop,b]
+            if observe is not None:
+                observe(i,side,data,changed,central,modified)
             mingap = min(mingap,min(u-v for u,v in modified.values()))
             assert mingap > 0
             a,b = (sum(row[j]-central[x][j] for x,row in modified.items())
