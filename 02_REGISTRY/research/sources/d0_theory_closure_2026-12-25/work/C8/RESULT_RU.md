@@ -108,7 +108,10 @@ python3 -B check.py | diff -u check_output.txt -
 python3 -B coupling.py | diff -u coupling_output.txt -
 python3 -B vector.py | diff -u vector_output.txt -
 python3 -B recurrence.py | diff -u recurrence_output.txt -
+python3 -B edge.py | diff -u edge_output.txt -
 ```
+
+**Исправление к первой версии.** В [TANGENTS, §§1–3](TANGENTS_RU.md) множитель полусуммы в строке связи нельзя сокращать при компоненте π. [Отрицательный контроль](edge.py) и [вывод](edge_output.txt) дают пропущенную моду. Исправленный вывод исключает её и весь остаток вне 13 прямых с помощью хранения на всех сетках.
 
 [Вращающиеся поляризации](vector.py) и [результат](vector_output.txt) проверяют допустимые отношения частот, знаки поправки и нескомпенсированный вклад разных масштабов. [Проверка возвратов и накопления](recurrence.py) и [результат](recurrence_output.txt) проверяют разбиение направлений по плоскостям, 32768 центров после пяти уточнений и пример накопления, который проваливает внутренние строки.
 
