@@ -1,0 +1,10 @@
+средний уровень, место 1:
+-4*b0_3*beta*(t0 + t1)
+-4*b0_3*(2*b0_2*c2*k0 + 2*b1_2*c2*k1 + 2*b2_2*c2*k2 + beta*s0 + beta*s1)
+2*(2*alpha*b0_3*s0 + 2*alpha*b0_3*s1 + 4*b0_0*b0_3*c2*k0 + 2*b0_1*beta*t0 + 2*b0_1*beta*t1 + 4*b0_3*b1_0*c2*k1 + 4*b0_3*b2_0*c2*k2 - b0_3*beta*c2*k0*t0 - b0_3*beta*c2*k0*t1 + 2*b0_3*beta*s0*t0 - 2*b0_3*beta*s1*t1)
+-2*(-2*alpha*b0_3*t0 - 2*alpha*b0_3*t1 + 4*b0_1*b0_2*c2*k0 + 4*b0_1*b1_2*c2*k1 + 4*b0_1*b2_2*c2*k2 + 2*b0_1*beta*s0 + 2*b0_1*beta*s1 - 2*b0_2*b0_3*c2**2*k0**2 - 2*b0_3*b1_2*c2**2*k0*k1 - 2*b0_3*b2_2*c2**2*k0*k2 - b0_3*beta*c2*k0*s0 - b0_3*beta*c2*k0*s1 + b0_3*beta*s0**2 - b0_3*beta*s1**2 - b0_3*beta*t0**2 + b0_3*beta*t1**2)
+мелкий уровень, место 1, соседи 0 и c5 k:
+-4*b0_3*beta*(t0 + t1)
+-4*b0_3*(2*b0_2*c1*k0 + 2*b1_2*c1*k1 + 2*b2_2*c1*k2 + beta*s0 + beta*s1)
+2*(2*alpha*b0_3*s0 + 2*alpha*b0_3*s1 + 4*b0_0*b0_3*c1*k0 + 2*b0_1*beta*t0 + 2*b0_1*beta*t1 + 4*b0_3*b1_0*c1*k1 + 4*b0_3*b2_0*c1*k2 - b0_3*beta*c1*k0*t0 - b0_3*beta*c1*k0*t1 + 2*b0_3*beta*s0*t0 - 2*b0_3*beta*s1*t1)
+-2*(-2*alpha*b0_3*t0 - 2*alpha*b0_3*t1 + 4*b0_1*b0_2*c1*k0 + 4*b0_1*b1_2*c1*k1 + 4*b0_1*b2_2*c1*k2 + 2*b0_1*beta*s0 + 2*b0_1*beta*s1 - 2*b0_2*b0_3*c1**2*k0**2 - 2*b0_3*b1_2*c1**2*k0*k1 - 2*b0_3*b2_2*c1**2*k0*k2 + b0_3*beta*c1*c5*k0**2 - b0_3*beta*c1*k0*s0 - b0_3*beta*c1*k0*s1 - b0_3*beta*c5**2*k0**2 + b0_3*beta*s0**2 - b0_3*beta*s1**2 - b0_3*beta*t0**2 + b0_3*beta*t1**2)
