@@ -11,6 +11,10 @@ Transport check with nonzero extra flux and source: both signs agree.
 Exterior kernels: both divergence identities, normalized angular moment [11/120, 11/120, 49/60]
 ADM vs LL: 12 symbolic spatial flux components, determinant and shift included.
 Area: initial square and Schur complement. Squared projection with larger cross terms = 4/3.
+== common_slice.py ==
+Spatial constraints: all 8 free amplitudes, both null squares.
+Without the principal constraints the signs can reverse: 1/2, 2.
+b=h^(5/4), tau=sqrt(b): both bounds h^(1/8). Label speed alone can have mean square 1/2.
 == common_surface.py ==
 Initial B19 surface, p=(1/4,0,0), u=h^(3/2)/2. Full field.
 n    relative-P0      P1dot/P0        2*b1/A^9       difference     grad-excess/h^3
@@ -20,6 +24,16 @@ n    relative-P0      P1dot/P0        2*b1/A^9       difference     grad-excess/
 24   2.687028e-02  -7.512238e-02  -7.763698e-02   2.514601e-03   5.931778e-01
 32   1.736900e-02  -7.583364e-02  -7.747255e-02   1.638910e-03   5.596440e-01
 Gauss and dilation fluxes agree with both individual charges to <2e-10 (relative).
+== common_cell.py ==
+Exact upper bound for limiting raw flux / (h^3 psi^6): -2164526161/8388608000000 < 0
+Initial B19, p=(3/4,0,0), radii 0.24h--0.32h. All entries normalized by h^3.
+n     alpha*A^7         raw             volume         corrected-true     limiting bias
+ 8   3.19772381e-03  -3.54352287e-03  -6.71946841e-03  -2.17782633e-05  -6.73013266e-03
+12   3.19808713e-03  -3.53533087e-03  -6.72382904e-03  -9.58896992e-06  -6.73013266e-03
+16   3.19821007e-03  -3.53345062e-03  -6.72628215e-03  -5.37853609e-06  -6.73013266e-03
+24   3.19829533e-03  -3.53241547e-03  -6.72832486e-03  -2.38593841e-06  -6.73013266e-03
+32   3.19832457e-03  -3.53211347e-03  -6.72909681e-03  -1.34123413e-06  -6.73013266e-03
+The unsubtracted flux retains a nonzero volume term.
 == common_sum.py ==
 Spherical pair-force comparison only. sigma=(1-r^2)^8, 0<=t<=0.6.
 n  sites   max-force-defect   max-X-error   max-V-error  exterior-error(w)  exterior-error(m)
