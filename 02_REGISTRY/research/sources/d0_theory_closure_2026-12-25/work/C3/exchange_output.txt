@@ -105,3 +105,16 @@ d=1/512  |g_0r|=0.044194  |d_r g_0r|=45.254834  flux scale d^2=3.8147e-06
 signed symmetric density: (411), (413), all three accelerations (416) exact
 negative control: omitting the velocity-gradient term fails in all axes
 initial scalar constraint: J^0=-w*Delta(w)/(2*pi), arbitrary lapse cancels
+== exchange_front.py ==
+static chart: vacuum, harmonicity, induced metric and lapse exact
+initial g-S at order m^2/r^2: time, radial, tangential = -1/2,-1/2,+1/2
+flat scalar waves, zero mixed velocity and (443) exact
+third time derivatives / D4 (00,0r,rr,tangent) = [-3/2, 0, 3/2, 0] outgoing flux sign positive
+clock and label reset: all l=0,1,2 equations exact
+negative control: both l=0 and l=2 fail without the stationary correction
+sector powers checked through j=60; cap flux powers = h^(-7) L^(-10)
+h=2^-k   lambda/h       1/(h L^4)    M*L/lambda
+k=12     5.17492e-06    5.43391e-01    1.07322e-01
+k=24     1.10494e-12    1.73447e+02    5.67037e-02
+k=48     1.48243e-26    2.04047e+08    2.91791e-02
+k=96     7.26759e-55    3.80698e+21    1.48056e-02
