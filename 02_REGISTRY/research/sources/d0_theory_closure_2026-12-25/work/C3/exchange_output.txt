@@ -51,3 +51,10 @@ dipole flux exact, D1 >= -(A-2 beta)^2/(6 R^3)
 nonzero pure dipole endpoint model: Q = -2*v*y/81 D1 = -y**2/54
 completion of square (243) exact, l=2 negative sample = -6
 stationary comparison (242): polynomial certificate, limiting gain bound 3/20
+== exchange_red.py ==
+redshift at R=2m: S_RR/4 + S_VV - S_VR; missing A' loses coercivity
+inner cut: g(N,N)/m -> D/2-2K and g^RR/m -> -D/2
+divergence of two-form stress: all 144 value/derivative basis pairs
+moving pole at speed 3/5: both divergences zero; ignoring motion breaks both
+sphere geometry: both normal derivatives of radius cancel
+rank of the remaining map = 16, squared singular values: [(18, 8), (54, 8)]
