@@ -2,6 +2,15 @@
 Symbolic LL flux, arbitrary psi and grad(psi): all components agree.
 Exact rational check of (7), (12): equality. Dropping determinant term fails.
 Moving-surface cross term (21): 32 exact rational tests.
+== common_sign.py ==
+All 6 free harmonic amplitudes: Ricci correction = -(d^2+e^2)/2 xi*xi^T.
+Full Ricci symbol: arbitrary xi and 4 coordinate amplitudes give zero correction.
+Bounded boost: exact rest-energy square. Equal lab energy can mask 4 vs 5.
+Transport check with nonzero extra flux and source: both signs agree.
+== common_geometry.py ==
+Exterior kernels: both divergence identities, normalized angular moment [11/120, 11/120, 49/60]
+ADM vs LL: 12 symbolic spatial flux components, determinant and shift included.
+Area: initial square and Schur complement. Squared projection with larger cross terms = 4/3.
 == common_surface.py ==
 Initial B19 surface, p=(1/4,0,0), u=h^(3/2)/2. Full field.
 n    relative-P0      P1dot/P0        2*b1/A^9       difference     grad-excess/h^3
