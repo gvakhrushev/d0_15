@@ -6,6 +6,8 @@ import sys
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
-    for name in ("vacuum_exact.py", "vacuum_spheres.py"):
+    checks = ("vacuum_cells.py", "vacuum_tide.py", "vacuum_position.py",
+              "vacuum_exact.py", "vacuum_spheres.py", "vacuum_pair.py")
+    for name in checks:
         print("==", name, "==", flush=True)
         run([sys.executable, "-B", str(root/name)], cwd=root, check=True)
