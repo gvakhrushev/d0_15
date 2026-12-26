@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Проверки к RESULT_RU.md. 1) свободы против точных петель; 2) тождества определителя в случайных точках по модулю простого 2^61-1;
-3) связь формы с точными петлями. Нужны numpy, scipy. Запуск: python3 -B check.py"""
+3) частоты, где все k_r равны 0 или pi. Нужны numpy, scipy. Запуск: python3 -B check.py"""
 import itertools, os, random, sys
 import numpy as np
 D0 = os.path.dirname(os.path.abspath(__file__)); sys.path.append(os.path.join(D0, '..', 'B9')); sys.path.append(os.path.join(D0, '..', 'B11'))
@@ -60,7 +60,18 @@ def freedoms(rng):
             k = rng.uniform(-3, 3, 4); s = np.sin(k); C = np.cos(k/2)**2; z = rng.normal(size=4); q = s*(C.sum()-C); z -= q*(q@z)/(q@q); v = np.zeros(45, complex); v[:16] = (e@np.outer(z, s)).ravel(); v[16] = -s@z
             worst = max(worst, np.linalg.norm(H(k)@v)/np.linalg.norm(v)); en = max(en, abs(v.conj()@(Hp(k)-Hm(k))@v)/2/d)
     print('1) переименования: невязка строк %.0e, энергия при любом изменении репера %.0e' % (worst, en))
+def corners(rng):
+    """15 частот, где все k_r равны 0 или pi: энергия решений, связь которых есть чистый поворот рамки."""
+    worst = 0; d = 1e-4
+    for _ in range(2):
+        e = np.eye(4)+.3*rng.normal(size=(4, 4)); m = rng.normal(size=(4, 4)); H, Hp, Hm = exact(e), exact(e@(np.eye(4)+d*m)), exact(e@(np.eye(4)-d*m))
+        for n in itertools.product((0, 1), repeat=4):
+            if not any(n): continue
+            k = np.pi*np.array(n, float); s, vh = np.linalg.svd(H(k))[1:]; r = (s < 1e-9).sum(); N = vh[-r:].conj().T; G = np.vstack([2j*np.sin(x/2)*np.eye(6) for x in k]); q = np.linalg.qr(G)[0]
+            O = N[21:45]; z = np.linalg.svd(O-q@(q.conj().T@O)); X = N@z[2].conj().T[:, np.r_[z[1], np.zeros(r-len(z[1]))][:r] < 1e-8]; Q = X.conj().T@(Hp(k)-Hm(k))@X/2/d; worst = max(worst, abs(np.linalg.eigvalsh((Q+Q.conj().T)/2)).max())
+    print('3) 15 частот из 0 и pi, два репера: наибольшая энергия %.0e' % worst)
 if __name__ == '__main__':
     freedoms(np.random.default_rng(4)); rnd = random.Random(7); print('2) тождества по модулю 2^61-1: частоты, размер формы, все ли точки сошлись')
     for name, zero, eq in (('все k_r разные', (), 0), ('одно k_r = 0', (3,), 0), ('два k_r = 0', (2, 3), 0), ('линия, четыре', (), 1), ('линия, три', (3,), 1), ('линия, два', (2, 3), 1), ('линия, одно', (1, 2, 3), 1)):
         r = [identities(rnd, zero, eq) for _ in range(12)]; print('  ', name, r[0][0], all(x[1] for x in r))
+    corners(np.random.default_rng(1))
