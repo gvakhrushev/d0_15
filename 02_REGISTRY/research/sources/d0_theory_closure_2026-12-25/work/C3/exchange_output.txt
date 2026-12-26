@@ -76,3 +76,9 @@ radial coefficients: all 6 derivatives, k=3+1/f
 cutoff primitive: six entries, all four directions exact
 regular frame: 44 nonzero coefficients, all polynomial in f
 null pullback = -w(l) tr(chi)+2 det(chi), shear cost = 2 kappa_0^2
+== exchange_tube.py ==
+Q on llll, llln, llnn: 2|alpha|^2, 2|beta|^2, sec^2+mag^2
+tilted tube pullback exact; leaving out the area term fails
+all nu: boundary difference is a time derivative, including l=0,1
+the uncorrected shear leaves a nonzero remainder
+moving quadrupole in exact Schwarzschild: z=7U, y=2U, k=-U, K=4U, zeta=DU
