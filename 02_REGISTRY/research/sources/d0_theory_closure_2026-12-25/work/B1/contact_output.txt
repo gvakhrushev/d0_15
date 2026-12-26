@@ -1,0 +1,6 @@
+l=3 all 4096 input pairs; K 4 -> 2; one V
+fresh +4, continuing -4; transitions in delayed returns +4
+work full +0, waiting visits +0, late +88, direct -88
+l=4 all 65536 input pairs; K 4 -> 2; one V
+fresh +8, continuing -8; transitions in delayed returns +8
+work full +0, waiting visits +0, late +224, direct -224
