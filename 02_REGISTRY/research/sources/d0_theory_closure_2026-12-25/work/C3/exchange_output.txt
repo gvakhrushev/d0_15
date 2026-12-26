@@ -192,3 +192,7 @@ low modes (653) from metric variation: 2 monopole + 4 dipole identities
 beta = 1/16 lambda^2 L^21 exponent = 41/20 release exponent in h when m~h^3 = 45/16
 D/ell^(3/2) = sqrt(m); samples m=h^3,h^6,h^60: scaling OK
 negative control L=h/m for m=h^3: small remainder test fails
+== exchange_charge.py ==
+harmonic jet: div(U)=0; f^4 V_t = +curl(U); opposite sign residual 00: -96
+pole: trace and divergence zero; Lap(J)=-2D, Lap(D)=0, curl(D)=0, (a.grad)C=6D
+angular test: (682), (684) exact on a non-solenoidal polynomial
