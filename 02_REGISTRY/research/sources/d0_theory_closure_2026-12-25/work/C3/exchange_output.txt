@@ -152,3 +152,18 @@ metric 00 at fixed labels: leading coefficient -k^3 m^2/(4 R Q^2)
 second difference 11/18, error 1/16 tolerated; triangular weight norm^2 2 ell^3/3
 all cells, squared scaled norms for j=0,1,2: h^0, h^-4, h^-8
 spatial commutators preserve j>=1; derivative source gains h after integration
+== exchange_long.py ==
+logarithmic tilt: radial block (3.26) exact, determinant -1
+regular cone test: eikonal 0; flat retarded time leaves c^2-1
+hard source time integrals, beta=1/8, powers of m: 9/4 5/4 1/4
+beta=1/8, p=5/4, e=1/16, normalized time m^(-1/8), sum error m^1/8
+beta=1/16, p=3/2, e=13/32, normalized time m^(-1/16), sum error m^13/16
+bound for |E|/m at m=h^3, h exponents: separate 3/16, mixed 3/32
+bound for |E|/m at m=h^300, h exponents: separate 3/4, mixed -519/8
+beta=1/8, m=h^k; k, h, ell/h, m*(1+log(h/m))/ell, h^3/ell
+3 2^-12 1.34870e-06 7.79388e-01 4.41942e-02
+3 2^-24 1.81899e-12 6.69357e-02 1.95312e-03
+3 2^-36 2.45327e-18 4.39409e-03 8.63167e-05
+7 2^-12 3.06659e-19 3.51527e-02 1.94368e+11
+7 2^-24 9.40395e-38 4.80715e-05 3.77789e+22
+7 2^-36 2.88380e-56 4.96278e-08 7.34302e+33
