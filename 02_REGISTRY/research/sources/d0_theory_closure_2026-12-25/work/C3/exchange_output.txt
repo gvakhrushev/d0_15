@@ -1,0 +1,18 @@
+== exchange_geometry.py ==
+inhomogeneous dust: 2 Ric(G)=S, S00 = 1/44
+k=(1, 2, 3): Ric0=S/2, Ric1=C1=C2=0, omit K: nonzero Ric1 and C2
+k=(-1, 0, 2): Ric0=S/2, Ric1=C1=C2=0, omit K: nonzero Ric1 and C2
+k=(0, 3, 0): Ric0=S/2, Ric1=C1=C2=0, omit K: nonzero Ric1 and C2
+omit contracted connection: nonzero Ric1 in both radial tests
+at rest: K/(8*pi)=B W1, omitting contracted connection breaks (184)
+variable speed and shift: (191), (193) exact in 1+1, wrong flux rejected
+== exchange_cell.py ==
+two heat splits agree within 2e-12, trace Hess(P1)=P within 1e-13
+n poles |df-dpsi| after_W0 after_W1 err1/h^3 err_value/h^4 (max over three points)
+8 2103 9.75257e+00 2.21429e-01 5.29310e-03 2.71007e+00 3.84377e-01
+12 7123 6.49913e+00 9.79035e-02 1.55831e-03 2.69276e+00 3.81072e-01
+16 17071 4.87336e+00 5.49228e-02 6.55134e-04 2.68343e+00 3.79815e-01
+24 57747 3.24825e+00 2.43429e-02 1.93406e-04 2.67365e+00 3.78815e-01
+32 137059 2.43593e+00 1.36737e-02 8.14388e-05 2.66859e+00 3.78411e-01
+48 462751 1.62379e+00 6.06855e-03 2.40833e-05 2.66342e+00 3.78071e-01
+endpoint powers, n=8 to 48: 1.001 2.008 3.010

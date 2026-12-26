@@ -1,0 +1,12 @@
+"""Deterministic calculations for the C3 signal exchange problem."""
+
+from pathlib import Path
+from subprocess import run
+import sys
+
+
+if __name__ == "__main__":
+    root = Path(__file__).resolve().parent
+    for script in ("exchange_geometry.py", "exchange_cell.py"):
+        print(f"== {script} ==", flush=True)
+        run([sys.executable, "-B", "-W", "error", str(root/script)], cwd=root, check=True)
