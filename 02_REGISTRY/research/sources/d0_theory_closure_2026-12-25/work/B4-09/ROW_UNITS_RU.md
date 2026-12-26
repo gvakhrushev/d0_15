@@ -61,7 +61,7 @@
 | [NAMES_ENERGY](NAMES_ENERGY_RU.md) | На сетке такая запись есть | Не построена. Утверждения о гладких решениях остаются |
 | [STRETCH](STRETCH_RU.md) | Ошибка m_n; пример живёт при ε → 0 | Ошибка m_n/h; пример не живёт |
 | [RIGID](RIGID_RU.md), раздел 5 | Вывод о волнах через Σm_n·j_n | Не нужен: достаточно раздела 2 |
-| [FOUR_FULL](FOUR_FULL_RU.md) | Один допуск h·ε для всех строк | Для e и Φ допуск h²·ε |
+| [FOUR_RECORD](FOUR_RECORD_RU.md), прежняя FOUR_FULL | Один допуск h·ε для всех строк | Для e и Φ допуск h²·ε |
 | [REDUCED](REDUCED_RU.md), [WAVES](WAVES_RU.md), [FRAME_ROW](FRAME_ROW_RU.md), [TIME_THEOREM](TIME_THEOREM_RU.md), [NO_DUST](NO_DUST_RU.md), [FOUR_POINTS](FOUR_POINTS_RU.md), [LIGHT_SOURCE](LIGHT_SOURCE_RU.md) | Ссылаются на запись WAVE_NAMES с волнами | Ссылка как на пример записи не действует. Сами теоремы на ней не стоят |
 
 **Что снова открыто.** Утверждение «граница среднего квадрата связи в именах записи недостижима» этим построением не доказывается. Но само оно верно: простой пример есть в [FRAME_FREE](FRAME_FREE_RU.md).
