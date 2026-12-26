@@ -62,3 +62,8 @@ divergence of two-form stress: all 144 value/derivative basis pairs
 moving pole at speed 3/5: both divergences zero; ignoring motion breaks both
 sphere geometry: both normal derivatives of radius cancel
 rank of the remaining map = 16, squared singular values: [(18, 8), (54, 8)]
+== exchange_local.py ==
+pure coordinate jet: 36 component pairs cancel, raw sectional/mixed = (75, 9)
+all l>=2 radial pressure: time derivative and D/R have coefficient +1/8
+master radial multiplier exact including source, flat F=R gives bulk=e
+h-weighted exponents: outer=1/5, core=1/5, overlap_m=1/5, overlap_neighbours=3/5, no_calibration=-1/5, interpolation=2/15, absorbed=1/5
