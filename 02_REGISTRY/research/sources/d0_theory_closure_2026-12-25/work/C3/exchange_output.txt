@@ -196,3 +196,11 @@ negative control L=h/m for m=h^3: small remainder test fails
 harmonic jet: div(U)=0; f^4 V_t = +curl(U); opposite sign residual 00: -96
 pole: trace and divergence zero; Lap(J)=-2D, Lap(D)=0, curl(D)=0, (a.grad)C=6D
 angular test: (682), (684) exact on a non-solenoidal polynomial
+== exchange_net.py ==
+conformal tide: linear jet zero; full Hessian matches (705)-(706)
+delete gradient correction: b=(1,0,0) leaves xx defect 4
+symbolic nu: six overlap equations; (712) defect = lambda*(Y+z_t/R)*Lz/4
+l=2 exact wave: omit endpoint at t=R=1, uncancelled flux -456
+all l>=2: static tide solves overlap equation; (707) leading factors match
+dipole ring Gram determinant 17/1440 one-wall blind vector (1,-1)
+integrated D1 indefinite: determinant -45*log(2)/256 - 9/256
