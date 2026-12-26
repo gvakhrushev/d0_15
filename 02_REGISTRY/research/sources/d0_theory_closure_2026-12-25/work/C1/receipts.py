@@ -99,7 +99,7 @@ def base_e(a):
             (a, a, Q(0), Q(0)), (Q(0), Q(0), Q(0), a))
 
 
-def reading(n, case):
+def reading(n, case, offset=(0, 0)):
     """Фон до и после однократного округления. Индексы строк e внутренние."""
     h, m = Q(1, n), n**6
 
@@ -110,17 +110,19 @@ def reading(n, case):
     def gauge(x):
         if case in ('names', 'checker'):
             return I
-        return frame(cusp(h*x[0])+h*x[1]/64, case == 'rotation')
+        return frame(cusp(h*(x[0]+offset[0]))+h*(x[1]+offset[1])/64, case == 'rotation')
 
     @lru_cache(None)
     def node(x):
-        a = size(x[0]*h)
-        e = mul(gauge(x), base_e(a))
+        a = size((x[0]+offset[0])*h)
+        # У плоского и неплоского примеров разные продольные столбцы.
+        base = base_e(a) if case == 'matter' else tr((I[1], (Q(0), Q(1), Q(1), Q(0)), I[0], I[3]))
+        e = mul(gauge(x), base)
         if case == 'names':
-            f, g = cusp(h*x[0]), cusp(h*(x[0]+x[1]))
+            f, g = cusp(h*(x[0]+offset[0])), cusp(h*(x[0]+x[1]+sum(offset)))
             e = add(e, (ZERO[0], (f+g, g, Q(0), Q(0)), ZERO[2], ZERO[3]))
         y = tuple(-4*v/(3*a**3) if case == 'matter' else Q(0) for v in I[1])
-        ell = 1+Q((-1)**(x[0] % 2), isqrt(n)) if case == 'checker' else a
+        ell = 1+Q((-1)**((x[0]+offset[0]) % 2), isqrt(n)) if case == 'checker' else a
         return tuple(snap(u, m) for row in e for u in row) + (snap(ell, m),) + tuple(snap(u, m) for u in y)
 
     @lru_cache(None)
@@ -128,7 +130,7 @@ def reading(n, case):
         other = change(x, r, 1)
         k = ZERO
         if case == 'matter':
-            a = size(h*(x[0]+Q(r == 0, 2)))
+            a = size(h*(x[0]+offset[0]+Q(r == 0, 2)))
             col = tr(base_e(a))[r]
             k = tuple(tuple(2*h*(col[i]*I[1][j]+I[1][i]*col[j]*ETA[j])/(3*a**3)
                             for j in D) for i in D)
@@ -167,12 +169,10 @@ def skew(values):
     return tuple(map(tuple, a))
 
 
-def probe(n, case, defect=False):
+def probe(n, case, defect=False, offset=(0, 0)):
     """Считаем h^{-4}(Ŵ(x+δ)-Ŵ(x))/δ. Знак цены противоположен."""
     h, m, threshold = Q(1, n), n**6, n**12
-    if isqrt(n)**2 == n:
-        threshold *= isqrt(n)
-    node, link = reading(n, case)
+    node, link = reading(n, case, offset)
 
     @lru_cache(None)
     def edge(left, right, r, move, k):
@@ -192,7 +192,7 @@ def probe(n, case, defect=False):
         det, inv = inverse(e)
         assert det > 0
         z = tuple(tuple(v*sgn for v, sgn in zip(row, ETA))+(dot(y, row),) for row in inv)
-        # Каждая строка первых четырёх компонент Z имеет свой знак η.
+        # Здесь хранятся столбцы Z. Первые четыре компоненты имеют знаки η.
         return det, inv, z
 
     @lru_cache(maxsize=32768)
@@ -261,7 +261,7 @@ def probe(n, case, defect=False):
 
 
 if __name__ == '__main__':
-    print('max |ΔŴ/(h^4 Δ)| at the origin, 74 coordinates, both signs')
+    print('max |ΔŴ/(h^4 Δ)| at the origin, 74 coordinates, both signs, M=n^6, T=n^12')
     print('case          n      e(32)       ell,y(20)    K(96)       all(148)')
     for case in ('boost', 'matter', 'rotation', 'names', 'checker', 'defect'):
         maxima = []
@@ -278,3 +278,12 @@ if __name__ == '__main__':
             assert maxima[0] > maxima[1] > maxima[2] > 0
         else:
             assert max(val*size**4 for val, size in zip(maxima, (16, 64, 256) if len(maxima) == 3 else (64,))) < 100
+
+    print('matter at u=1/8, v=1/16, all 148 comparisons')
+    previous = None
+    for n in (16, 64, 256):
+        sample = probe(n, 'matter', offset=(n//8, n//16))
+        peak = max(map(abs, sample.values()))
+        assert 0 < peak and (previous is None or peak < previous)
+        previous = peak
+        print(f'n={n:3}  {float(peak):.6e}', flush=True)

@@ -269,29 +269,37 @@ def verify_even(mat):
 
 def verify_long(mat):
     """Точная проверка неравенства из Т §4, включая ненулевое поле."""
-    p, q = sp.Rational(3, 5), sp.Rational(8, 17)
-    x, y = sp.Rational(9, 10), sp.Rational(16, 17)
-    perp = sp.Matrix([q, -p])
-    vec = sp.diag(2+x, 2+y)*perp
-    L = sp.Matrix.hstack(perp, vec).adjugate()
-    positive = L.T*L
-    assert positive.det() > 0 and positive[0, 1] != 0 and positive[0, 0] != positive[1, 1]
-    mode = vec*sp.Matrix([[p, q]])
-    phi0 = -sp.trace(mode)
-    trial = sp.Matrix(list(mode)+[0, 0, phi0]+[0]*8)
-    sub = {A: positive[0, 0], B: positive[0, 1], D: positive[1, 1],
-           w: (3+sp.I)/sp.sqrt(10), v: (4+sp.I)/sp.sqrt(17)}
-    assert (mat.subs(sub)*trial).applyfunc(sp.simplify).is_zero_matrix
-    dg = positive*mode+mode.T*positive
-    assert q*q*dg[0, 0]-p*p*dg[1, 1] == 0 and dg[0, 0]*dg[1, 1] != 0
-    assert sp.trace(mode)+phi0 == 0 and phi0 == sp.Rational(84, 7225)
-    # |k| < 2 sqrt((1/3)^2+(1/4)^2) < 1
-    print('T lemma 1: G*7225 =', (7225*positive).tolist(), 'det G =', positive.det())
-    print('s=(3/5,8/17), T=M=rows=0, phi =', phi0, 'M0*M1 != 0')
-    # Сохранённая пара диагональных компонент, k заменено на k/2.
-    mh = (sp.Rational(1, 17)*p*p-sp.Rational(1, 10)*q*q)
-    assert mh != 0
-    print('T lemma 2: inner difference 0 at k,', mh, 'at k/2')
+    for a0, a1, l0, l1, expected in ((3, 4, 1, 1, sp.Rational(84, 7225)),
+                                      (2, 6, -3, 9, sp.Rational(1536, 34225))):
+        # tan(k_r/2) = 1/a_r, |k| < 1 проверяется сверху частичной суммой arctan.
+        t = [sp.Rational(1, m) for m in (a0, a1)]
+        assert 4*sum((b-b**3/3+b**5/5)**2 for b in t) < 1
+        p, q = (2*b/(1+b*b) for b in t)
+        x, y = (1/(1+b*b) for b in t)
+        perp = sp.Matrix([q, -p])
+        vec = sp.diag(2+x, 2+y)*perp
+        L = sp.diag(l0, l1)*sp.Matrix.hstack(perp, vec).adjugate()
+        positive = L.T*L
+        assert positive.det() > 0 and positive[0, 1] != 0 and positive[0, 0] != positive[1, 1]
+        mode = vec*sp.Matrix([[p, q]])
+        phi0 = -sp.trace(mode)
+        trial = sp.Matrix(list(mode)+[0, 0, phi0]+[0]*8)
+        sub = {A: positive[0, 0], B: positive[0, 1], D: positive[1, 1],
+               w: (a0+sp.I)/sp.sqrt(a0*a0+1), v: (a1+sp.I)/sp.sqrt(a1*a1+1)}
+        assert (mat.subs(sub)*trial).applyfunc(sp.simplify).is_zero_matrix
+        dg = positive*mode+mode.T*positive
+        assert q*q*dg[0, 0]-p*p*dg[1, 1] == 0 and dg[0, 0]*dg[1, 1] != 0
+        assert sp.trace(mode)+phi0 == 0 and phi0 == expected
+        if a0 == 2:
+            assert L.det() > 0 and max(map(abs, L)) < 8 and max(map(abs, L.inv())) < 8
+            print('threshold check: max |E| =', max(map(abs, L)), 'max |inv(E)| =', max(map(abs, L.inv())))
+        d = sp.ilcm(*(b.q for b in positive))
+        print(f'T lemma 1: G*{d} =', (d*positive).tolist(), 'det G =', positive.det())
+        print(f's=({p},{q}), T=M=rows=0, phi =', phi0, 'M0*M1 != 0')
+        # Сохранённая пара диагональных компонент, k заменено на k/2.
+        mh = ((1-y)*p*p-(1-x)*q*q)
+        assert mh != 0
+        print('T lemma 2: inner difference 0 at k,', mh, 'at k/2')
 
 
 def verify_alias():

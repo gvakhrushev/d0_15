@@ -10,6 +10,10 @@ k=(π,π), K1=1: all rows zero, |plaquette|=2, clover=0. Pure phi also null.
 T lemma 1: G*7225 = [[25101, 19440], [19440, 15056]] det G = 7056/52200625
 s=(3/5,8/17), T=M=rows=0, phi = 84/7225 M0*M1 != 0
 T lemma 2: inner difference 0 at k, -7/7225 at k/2
+threshold check: max |E| = 36/5 max |inv(E)| = 6845/1152
+T lemma 1: G*34225 = [[3516624, 1384560], [1384560, 545616]] det G = 1719926784/1171350625
+s=(4/5,12/37), T=M=rows=0, phi = 1536/34225 M0*M1 != 0
+T lemma 2: inner difference 0 at k, -128/34225 at k/2
 off lines: alias determinant 25*(x - y)*(x + y) sum rho=1, mixed sum=1/2+1/(xy)
 diagonal limit: det = -400, same rho
 axis: masses 7/10, 3/10, min sum of squares = 29/100
