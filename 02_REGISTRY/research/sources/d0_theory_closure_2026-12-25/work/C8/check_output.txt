@@ -1,0 +1,20 @@
+13 directions, 78 pairs, 16 normals: [('111', 12), ('112', 12), ('closed', 54)]
+profile j 3 mean B/h 0, second moment 147/512
+profile j 5 mean B/h 0, second moment 52855/131072
+profile j 7 mean B/h 0, second moment 14564487/33554432
+profile j 9 mean B/h 0, second moment 3795393735/8589934592
+limit of second moments 4/9
+W_i: three rank-six maps and their exact kernels
+one-level defect: 7 exact cases incl. 2pi/3. Filter needed on the axis
+equal cosines: storage gives 1-c^2, parent requires 2*(1-c^2)
+edge storage, half-angle tangent (2, 0, 0, 0) ranks 2 2
+edge storage, half-angle tangent (2, 3, 0, 0) ranks 4 5
+edge storage, half-angle tangent (2, 2, 0, 0) ranks 4 5
+edge storage, half-angle tangent (2, 3, 4, 0) ranks 8 9
+edge storage, half-angle tangent (2, 2, 2, 0) ranks 8 9
+111 two long directions: rank 5 without cubic condition, 6 with it
+211 two long directions: rank 5 without cubic condition, 6 with it
+all 45 single-sector rows at a shifted E against site_rows: absolute error < 1e-6
+two sectors, j 4 only passive K remains, common coefficient to 1e-9
+two sectors, j 6 only passive K remains, common coefficient to 1e-9
+two sectors, j 8 only passive K remains, common coefficient to 1e-9
