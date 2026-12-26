@@ -1,0 +1,112 @@
+{
+  "base": "256d3d715bcd45230117f159df82b8ba2faa845f",
+  "areas": {
+    "01_BOOKS": {
+      "files": 10,
+      "bytes": 1059677,
+      "lines": 15604,
+      "text": 10
+    },
+    ".github": {
+      "files": 6,
+      "bytes": 27839,
+      "lines": 641,
+      "text": 6
+    },
+    "root": {
+      "files": 5,
+      "bytes": 47065,
+      "lines": 829,
+      "text": 5
+    },
+    "00_WORK": {
+      "files": 8,
+      "bytes": 1605502,
+      "lines": 24666,
+      "text": 8
+    },
+    "02_REGISTRY": {
+      "files": 9613,
+      "bytes": 241373664,
+      "lines": 3136189,
+      "text": 9527
+    },
+    "03_FORMALIZATION": {
+      "files": 1059,
+      "bytes": 7762810,
+      "lines": 176438,
+      "text": 1059
+    },
+    "04_CERTIFICATES": {
+      "files": 551,
+      "bytes": 1898269,
+      "lines": 45206,
+      "text": 551
+    },
+    "05_EXPERIMENTS": {
+      "files": 109,
+      "bytes": 3630383,
+      "lines": 6953,
+      "text": 105
+    },
+    "90_ARCHIVE": {
+      "files": 348,
+      "bytes": 22727690,
+      "lines": 164171,
+      "text": 335
+    },
+    "tools": {
+      "files": 130,
+      "bytes": 1044839,
+      "lines": 21507,
+      "text": 130
+    }
+  },
+  "books": {
+    "BOOK_00": 808,
+    "BOOK_01": 3027,
+    "BOOK_02": 2776,
+    "BOOK_03": 1945,
+    "BOOK_04": 1239,
+    "BOOK_05": 510,
+    "BOOK_06": 2098,
+    "BOOK_07": 2367,
+    "BOOK_08": 639,
+    "BOOK_09": 195
+  },
+  "sections": 377,
+  "booklines": 15604,
+  "claims": 889,
+  "literal_absent": 302,
+  "lean": {
+    "LEAN_PROVED": 670,
+    "LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS": 25,
+    "PYTHON_CERTIFIED": 130,
+    "DEPRECATED": 6,
+    "OPEN": 57,
+    "UNPROVED": 1
+  },
+  "release": {
+    "CORE-FORMALIZED": 393,
+    "CORE_BRIDGE_SPLIT": 26,
+    "NO-GO": 133,
+    "PROOF-TARGET": 74,
+    "FORMALISM": 6,
+    "BRIDGE-ASSUMPTIONS-EXPLICIT": 20,
+    "NO_GO_PROVED": 6,
+    "CERT-CLOSED": 187,
+    "EXTERNAL-BACKGROUND": 1,
+    "DEPRECATED": 6,
+    "BRIDGE-CALIBRATION": 4,
+    "EMPIRICAL-PASSPORT": 16,
+    "PASSPORT-CLOSED": 17
+  },
+  "bridge": {
+    "False": 860,
+    "True": 29
+  },
+  "assumptions": 31,
+  "paths_unresolved": 0,
+  "names_unresolved": 0,
+  "lean_tokens": 63
+}
