@@ -178,3 +178,10 @@ beta 33/100, nu 1/100: m power in zeta 67/10000; h power in sum 251/5000
 m=h^3: power of h for |E|/ell 201/10000
 m=h^300: power of h for |E|/ell 201/200
 endpoint 1/3 at nu>0: h power -2*nu; insufficient
+== exchange_one.py ==
+16 commuted jets: all h^-2 and h^-1 terms cancel
+without (610), row t,x,y,z: 0 0 -24 4
+B19: Q(0)=2*pi*sigma*psi^-8*G0', ML=sigma*psi
+moving axes: 12x10 rank 9, kernel V tensor V after trace reversal
+added spatial stress (635): rejected
+reflection up to order two: exact; rates (630), (632), (604): 3/8 1/7 1/8
