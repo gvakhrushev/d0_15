@@ -1,0 +1,9 @@
+   det6 + 1024 s0^8 (det g sum s^2/g)^2 = 0
+   0 с
+   линия, ненулевых k_r: 1; форма от Y совпала тождественно: [True, True, True, True, True, True]
+   линия, ненулевых k_r: 2; форма от Y совпала тождественно: [True, True, True, True, True, True]
+   линия, ненулевых k_r: 3; форма от Y совпала тождественно: [True, True, True, True, True, True]
+   линия, ненулевых k_r: 4; форма от Y совпала тождественно: [True, True, True, True, True, True]
+   5 с
+   общий случай, форма от Y совпала тождественно: [True, True, True]
+   109 с
