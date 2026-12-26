@@ -2,6 +2,7 @@
 1. Полная вариация по (Ae, L_A K, (A - tr A) y): сумма строк rows.site_rows против петель, случайные большие буквы, репер с временем и сдвигом.
 2. Репер постоянный, K = 0: строка e на волне y есть  s_i C_j z_j - delta_ij C_i s.z  (с множителем), z = e^-1 y. Наименьшее сингулярное число, делённое на |s|.
 3. Та же волна в строке K: инъективность по z для полуразности.
+4. Сколько уточнений нужно, чтобы каждая компонента y стала видна строкой e (раздел 2, шаг 5).
 Запуск: time_row.py"""
 import itertools, sys
 import numpy as np
@@ -44,4 +45,13 @@ for r in (0, 1, 2):
         best = min(np.linalg.norm(M / np.linalg.norm(M) - q * X / np.linalg.norm(F)) for X in (F, F.reshape(4, 4, 4).swapaxes(0, 1).reshape(16, 4)) for q in (1, -1, 1j, -1j)); W.append(best); cm = C.min(); low.append(np.linalg.svd(M)[1][-1] / np.linalg.norm(s) / cm); lowK.append((np.linalg.svd(Q)[1][-1], cm))
 print('символ строки e: отличие от формулы не больше %.0e; наименьшее сингулярное число / (|s| min C) не меньше %.3f' % (max(W), min(low))); ok &= max(W) < 1e-9 and min(low) > 0
 lowK = np.array(lowK); print('строка K: наименьшее сингулярное число / min C не меньше %.3f' % (lowK[:, 0] / lowK[:, 1]).min()); ok &= (lowK[:, 0] > 0).all()
+def seen(k, j):
+    """z_j видно строкой e в окрестности k: C_j != 0 и (s_i != 0 при i != j, либо s_j != 0 и C_i != 0 при i != j). k в долях pi/8."""
+    S = [x % 8 != 0 for x in k]; C = [x % 16 != 8 for x in k]; o = [i for i in range(4) if i != j]
+    return C[j] and (any(S[i] for i in o) or (S[j] and any(C[i] for i in o)))
+def depth(k, j, d=0):
+    if seen(k, j): return d
+    return 9 if d == 4 else max(depth(tuple(x / 2 + 8 * b for x, b in zip(k, B)), j, d + 1) for B in itertools.product((0, 1), repeat=4))
+D = {n: max(depth(k + (0,) * (4 - n), j) for k in itertools.product(range(16), repeat=n) if any(k) for j in range(4)) for n in (3, 4)}
+print('уточнений до видимости каждой компоненты y, три и четыре активные координаты:', D[3], D[4]); ok &= max(D.values()) <= 2
 print('все ожидания выполнены:', bool(ok)); sys.exit(not ok)
