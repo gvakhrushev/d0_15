@@ -138,3 +138,11 @@ inner past radius for gamma=1, D=8: theta, gap x-theta
        2  0.023512316
 minimum over subtracted constants: per-ring cost / h^3 -> A^2*v
 curvature test for bounded curvature: layer O(h^4), reference ring O(h^2)
+== exchange_clock.py ==
+radial reduction and both stationary modes exact; slopes at infinity 1,0
+min_C integral_0^L (1-C*w)^2 dw = L/4; no finite-norm static choice
+variable matrix, mixed and angular coefficients: (510), (516), (517) exact
+negative control: reversing the boundary commutator sign fails
+probe test: linear density variation (-8,0,0,0); orders 0,1,2 vanish
+omitting either amplitude leaves a term of order X^-2
+volume error sums as X^(-1/2); double Volterra ordering checked for k=1..5

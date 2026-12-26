@@ -10,6 +10,6 @@ if __name__ == "__main__":
     for script in ("exchange_geometry.py", "exchange_cell.py", "exchange_master.py", "exchange_jets.py",
                    "exchange_flux.py", "exchange_red.py", "exchange_local.py", "exchange_cartan.py",
                    "exchange_tube.py", "exchange_mass.py", "exchange_spin.py", "exchange_time.py",
-                   "exchange_rate.py", "exchange_front.py", "exchange_delay.py"):
+                   "exchange_rate.py", "exchange_front.py", "exchange_delay.py", "exchange_clock.py"):
         print(f"== {script} ==", flush=True)
         run([sys.executable, "-B", "-W", "error", str(root/script)], cwd=root, check=True)
