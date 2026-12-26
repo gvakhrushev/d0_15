@@ -15,6 +15,17 @@ Area: initial square and Schur complement. Squared projection with larger cross 
 Spatial constraints: all 8 free amplitudes, both null squares.
 Without the principal constraints the signs can reverse: 1/2, 2.
 b=h^(5/4), tau=sqrt(b): both bounds h^(1/8). Label speed alone can have mean square 1/2.
+== common_tidal.py ==
+Einstein 3-form: 336 exact component equalities on the 21-dimensional test space.
+Annulus: Neumann projection and all mixed interpolation signs agree. Dropping u*deta fails.
+Bel-Robinson current: 10 Weyl components. Both radial cross terms vanish, transverse ones need not.
+Initial J^0: all harmonic 3-jets. Remainder 4 |grad f|^4 / f^6, coefficient 8*pi.
+8*pi*integral(sigma^2/psi^4) = 0.725011653. Actual regular parts, all poles.
+n= 4  sites=   251  coefficient=0.839167958  error=1.142e-01
+n= 8  sites=  2103  coefficient=0.752050012  error=2.704e-02
+n=16  sites= 17071  coefficient=0.731677886  error=6.666e-03
+n=32  sites=137059  coefficient=0.726672399  error=1.661e-03
+An arbitrary 1+1 coordinate pulse has identically zero curvature.
 == common_surface.py ==
 Initial B19 surface, p=(1/4,0,0), u=h^(3/2)/2. Full field.
 n    relative-P0      P1dot/P0        2*b1/A^9       difference     grad-excess/h^3
