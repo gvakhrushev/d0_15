@@ -1,0 +1,22 @@
+== symbol.py
+48 loops, free g, k3=0: exact 45x45 = 2025 nonzero = 462 difference block = 841
+6 frame rotations: zero
+24 exterior identities + 4 scalar identities: exact
+== ordinary.py
+sum: 8 directions; det6/base = -1024; mixed = 0; Z and e3 exact
+difference: det24 = 4294967296*g0**6*g1**6*g2**6*g3**6 passive z = 3*g3/4
+active 1 leading = -36*(x0 + 1)**2
+active 2 leading = -(x0 - 1)*(x0 + 1)**3*(x1 + 5)**2
+active 3: coefficient p0^3 p1 exact; 8P mod 2 = x1**3 + x1**2*x2
+== lines.py
+axis + shift minor35 = 5566277615616 rows6 = [15, 21, 5, 8, 35, 36] minor6 = 27*(4*c**2 - 13)**2/(128*b**2)
+axis + phi minor35 = 5566277615616 rows6 = [15, 21, 35, 36, 0, 1] minor6 = 6561/(64*b**2)
+two minor35 = 4174708211712*(C + 2) rows6 = [13, 19, 29, 11, 35, 36] minor6 = -243*c**3*(11*c**4 - 11*c**2 + 6)/(512*b)
+three minor35 = 6236292513792*(2*C + 1) rows6 = [12, 18, 26, 28, 35, 36] minor6 = 11*c**6*(c - 1)**2*(c + 1)**2*(5*c**2 + 4)**2/1024
+== axis.py
+axis: 45 lifted rows for symbolic shift-free g = 0
+axis: six lateral children, rank 9; columns (0, 1, 2, 3, 4, 5, 6, 8, 10) det 1179648
+== mean.py
+mean: all transfer moments verified
+mean: energy gap, diagonal and determinant exact
+mean: all 9 entries retained; energy ratio 2697777/12348196 < 1/4
