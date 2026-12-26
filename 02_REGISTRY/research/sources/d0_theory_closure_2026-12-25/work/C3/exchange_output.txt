@@ -67,3 +67,12 @@ pure coordinate jet: 36 component pairs cancel, raw sectional/mixed = (75, 9)
 all l>=2 radial pressure: time derivative and D/R have coefficient +1/8
 master radial multiplier exact including source, flat F=R gives bulk=e
 h-weighted exponents: outer=1/5, core=1/5, overlap_m=1/5, overlap_neighbours=3/5, no_calibration=-1/5, interpolation=2/15, absorbed=1/5
+== exchange_cartan.py ==
+two-form polarization and signed Maxwell source exact
+exact coefficient grid: 32 points, 400 source and 270 exterior components each
+SO(2) invariance, both Cartan cancellations and background Bianchi exact
+negative controls: deleting kernel term or principal term fails
+radial coefficients: all 6 derivatives, k=3+1/f
+cutoff primitive: six entries, all four directions exact
+regular frame: 44 nonzero coefficients, all polynomial in f
+null pullback = -w(l) tr(chi)+2 det(chi), shear cost = 2 kappa_0^2
