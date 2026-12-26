@@ -1,0 +1,22 @@
+== common_exact.py ==
+Symbolic LL flux, arbitrary psi and grad(psi): all components agree.
+Exact rational check of (7), (12): equality. Dropping determinant term fails.
+Moving-surface cross term (21): 32 exact rational tests.
+== common_surface.py ==
+Initial B19 surface, p=(1/4,0,0), u=h^(3/2)/2. Full field.
+n    relative-P0      P1dot/P0        2*b1/A^9       difference     grad-excess/h^3
+ 8   1.486027e-01  -6.790788e-02  -8.066217e-02   1.275429e-02   7.617434e-01
+12   7.802587e-02  -7.175001e-02  -7.876744e-02   7.017434e-03   6.866196e-01
+16   4.995127e-02  -7.351961e-02  -7.810738e-02   4.587765e-03   6.449397e-01
+24   2.687028e-02  -7.512238e-02  -7.763698e-02   2.514601e-03   5.931778e-01
+32   1.736900e-02  -7.583364e-02  -7.747255e-02   1.638910e-03   5.596440e-01
+Gauss and dilation fluxes agree with both individual charges to <2e-10 (relative).
+== common_sum.py ==
+Spherical pair-force comparison only. sigma=(1-r^2)^8, 0<=t<=0.6.
+n  sites   max-force-defect   max-X-error   max-V-error  exterior-error(w)  exterior-error(m)
+ 4    251   9.323737e-02   3.231138e-02   2.698001e-02   2.880846e-06   1.079602e-02
+ 6    895   5.363278e-02   1.487354e-02   1.309257e-02   1.540421e-07   1.171190e-02
+ 8   2103   3.133106e-02   8.430413e-03   7.333035e-03   5.166410e-08   1.204052e-02
+10   4139   1.960128e-02   5.434814e-03   5.205114e-03   2.113069e-08   1.219386e-02
+12   7123   1.401187e-02   3.791337e-03   3.477405e-03   1.018808e-08   1.227748e-02
+All direct forces checked on a small lattice and time integration rechecked at n=8.
