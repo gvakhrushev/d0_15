@@ -167,3 +167,14 @@ beta=1/8, m=h^k; k, h, ell/h, m*(1+log(h/m))/ell, h^3/ell
 7 2^-12 3.06659e-19 3.51527e-02 1.94368e+11
 7 2^-24 9.40395e-38 4.80715e-05 3.77789e+22
 7 2^-36 2.88380e-56 4.96278e-08 7.34302e+33
+== exchange_cone.py ==
+curl blocks from div and d: symmetric, speeds 0,+-1; inner signs: -7/4 -3/4 1/4
+four root energies after subtracting nu: 7/2 5/2 3/2 1/2
+timelike ratio > 1, cut radius 17/20, retarded margin 1/20
+beta 3/10, nu 1/20: m power in zeta 17/200; h power in sum 61/100
+m=h^3: power of h for |E|/ell 51/200
+m=h^300: power of h for |E|/ell 6
+beta 33/100, nu 1/100: m power in zeta 67/10000; h power in sum 251/5000
+m=h^3: power of h for |E|/ell 201/10000
+m=h^300: power of h for |E|/ell 201/200
+endpoint 1/3 at nu>0: h power -2*nu; insufficient
