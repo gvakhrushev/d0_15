@@ -23,10 +23,11 @@ def all_matchings():
         assert split==(len(means)==1)
         count += int(split)
     print('3 x 3 joint fees: 512 tables; constant means iff split;',count,'split')
-    # On a restricted set of permutations a nonseparable fee can be invisible.
+    # Only the support matters. Here its fee is identically zero, although
+    # the extension to the whole square is not a sum of endpoint functions.
     h = [[0,1,0],[0,0,1],[1,0,0]]
     perms = [(0,1,2),(2,0,1)]
-    assert all(sum(h[i][k] for i,k in enumerate(pi))==0 for pi in perms)
+    assert all(h[i][k]==0 for pi in perms for i,k in enumerate(pi))
     assert h[0][0]+h[1][1]!=h[0][1]+h[1][0]
     # A legal extra A on a change of word: zero at identity, positive on swap.
     for pi in permutations((0,1)):

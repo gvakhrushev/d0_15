@@ -1,0 +1,8 @@
+C1: windows d=2,4,7,11, 5 regimes, times with/without name filter, 5040 comparisons, 1008 exact
+C2: d=2, preserved uniform input, missing trace 3/4, conditional error 0.1
+C2: d=16, preserved uniform input, missing trace 45/4, conditional error 0.049342105
+C2: d=512, preserved uniform input, missing trace 1533/4, conditional error 0.0019379551
+C2: d=16384, preserved uniform input, missing trace 49149/4, conditional error 6.1020258e-05
+two swaps: same final delivery, first-time test on name 0 is different
+one unseen extra active input changes the archive rank by 1
+reset to the same name: ranks 2 and 2, occupied mass 2, delayed rank 1
