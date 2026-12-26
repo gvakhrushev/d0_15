@@ -1,0 +1,7 @@
+End of block 4 effective exponents 1/4 3/4
+End of block 16 effective exponents 5/8 3/8
+End of block 256 effective exponents 35/128 93/128
+End of block 65536 effective exponents 24515/32768 8253/32768
+Integer exponents: exact compensation through j=65536; unique labels at 3..38
+Two sensors, direct passive row with third wave and full two-coordinate FFT: bound 8
+One return can miss a group; powers restore the active sum; correlation identity exact
