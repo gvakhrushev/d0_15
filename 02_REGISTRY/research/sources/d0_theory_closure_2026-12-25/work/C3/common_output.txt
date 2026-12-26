@@ -26,6 +26,13 @@ n= 8  sites=  2103  coefficient=0.752050012  error=2.704e-02
 n=16  sites= 17071  coefficient=0.731677886  error=6.666e-03
 n=32  sites=137059  coefficient=0.726672399  error=1.661e-03
 An arbitrary 1+1 coordinate pulse has identically zero curvature.
+== common_moment.py ==
+Static lapse: both Hessian eigenvalues, trace, surface gravity and area radius agree.
+Affine charge: E=c/2, C=D/2. Omitting the derivative of the weight gives D/3.
+Area form: a=1e-06, max sampled tangential cost/margin=0.016355. Thin transition fails.
+Area form: a=1e-08, max sampled tangential cost/margin=0.027691. Thin transition fails.
+Area form: a=1e-10, max sampled tangential cost/margin=0.037047. Thin transition fails.
+Oscillating momentum control: (77) alone permits stress >=1/6. It violates (145).
 == common_surface.py ==
 Initial B19 surface, p=(1/4,0,0), u=h^(3/2)/2. Full field.
 n    relative-P0      P1dot/P0        2*b1/A^9       difference     grad-excess/h^3
