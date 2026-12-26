@@ -1,4 +1,5 @@
 13 directions, 78 pairs, 16 normals: [('111', 12), ('112', 12), ('closed', 54)]
+4 exact refinements: mixed difference survives, one bad midpoint detected
 profile j 3 mean B/h 0, second moment 147/512
 profile j 5 mean B/h 0, second moment 52855/131072
 profile j 7 mean B/h 0, second moment 14564487/33554432
@@ -14,6 +15,9 @@ edge storage, half-angle tangent (2, 3, 4, 0) ranks 8 9
 edge storage, half-angle tangent (2, 2, 2, 0) ranks 8 9
 111 two long directions: rank 5 without cubic condition, 6 with it
 211 two long directions: rank 5 without cubic condition, 6 with it
+small frequencies: det_6 = -1024, two z entries -3/4, 3/4, rank W3 = 3
+111 collision: rank 16 of 18, both null modes seen in each block
+dyadic coefficients exact through 32, all M^2 aliases for 111 and 211 through M=8
 all 45 single-sector rows at a shifted E against site_rows: absolute error < 1e-6
 two sectors, j 4 only passive K remains, common coefficient to 1e-9
 two sectors, j 6 only passive K remains, common coefficient to 1e-9

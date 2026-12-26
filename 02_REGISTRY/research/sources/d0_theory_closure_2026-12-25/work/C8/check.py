@@ -47,6 +47,142 @@ def directions():
     print("13 directions, 78 pairs, 16 normals:", sorted(counts.items()))
 
 
+def refinement_checks():
+    # Test (13),(14) before the continuity step. All arrays are exact
+    # integers, the lost factor 2 at each halving is budgeted in advance.
+    def shift(w, i, r=1):
+        return np.roll(w, -r, axis=i)
+
+    def mixed(w):
+        v = shift(w, 0)-w
+        return shift(v, 1)-v
+
+    def D(w):
+        return len(w)*(shift(w, 0)+shift(w, 0, -1)-shift(w, 1)-shift(w, 1, -1))
+
+    def grad(w):
+        return np.array([len(w)*(shift(w, i)-shift(w, i, -1))//2 for i in range(2)])
+
+    rng = np.random.default_rng(348)
+    w = rng.integers(-10, 11, (7, 7))*64
+    initial = mixed(D(w))
+    assert np.any(initial)
+    for j in range(4):
+        n = len(w)
+        c0, c1 = rng.integers(-4, 5, (2, n))*(64 >> j)
+        v = rng.integers(-10, 11, (2*n, 2*n))*(64 >> j)
+        v[1::2, ::2] = (w+shift(w, 0))//2+c0[None, :]
+        v[::2, 1::2] = (w+shift(w, 1))//2+c1[:, None]
+        a = grad(v)
+        assert np.array_equal(grad(w), a[:, ::2, ::2])
+        assert np.array_equal(D(v)[::2, ::2]-D(w), 4*n*(c0[None, :]-c1[:, None]))
+        q = a[0]-a[1]
+        difference = q[1::2, 1::2]-shift(shift(q, 0, -1), 1, -1)[::2, ::2]
+        s = 2**j
+        assert np.array_equal(initial, mixed(difference[::s, ::s]))
+        assert np.array_equal(initial, mixed(D(v)[::2*s, ::2*s]))
+        broken = v.copy()
+        broken[1, 0] += 2
+        assert not np.array_equal(grad(w), grad(broken)[:, ::2, ::2])
+        w = v
+    print("4 exact refinements: mixed difference survives, one bad midpoint detected")
+
+
+def limit_form():
+    # (20) on ker s, s=e_0. The 6 symmetric entries are followed by a
+    # spacelike and a timelike component. Project after fixing the z-plane.
+    g = sp.diag(-1, -1, -1, 1)
+    sym = sp.symbols("b0:6")
+    z1, z3 = sp.symbols("z1 z3")
+    z = sp.Matrix([0, z1, 0, z3])
+    B = sp.zeros(4)
+    for val, (i, j) in zip(sym, [(i, j) for i in (1, 2, 3) for j in range(i, 4)]):
+        B[i, j] = B[j, i] = val
+    for i, j, k in product((1, 2, 3), repeat=3):
+        B[i, j] -= sp.LeviCivita(i, j, k)*z[k]/4
+    W = [sp.Matrix(4, 4, lambda i, j:
+                   sum(sp.LeviCivita(0, i, j, v)*B[r, v] for v in (1, 2, 3))) for r in I]
+    assert sum((W[i][:, i] for i in I), sp.zeros(4, 1)) == -z/2
+    assert W[0].is_zero_matrix and all(w[:, 0].is_zero_matrix for w in W)
+    assert sp.Matrix([W[3][i, j] for i, j in PAIRS]).jacobian(sym).rank() == 3
+    D = sp.Matrix([w[a, b] for w in W for a, b in PAIRS] + list(z)).jacobian((*sym, z1, z3))
+    H0 = symbol(g, [0]*4)[17:, 1:]
+    Q = D.T*H0*D
+    assert Q[:6, 6:].is_zero_matrix and Q[6:, :6].is_zero_matrix
+    assert Q[:6, :6].det() == -1024 and Q[6:, 6:] == sp.diag(-3, 3)/4
+    print("small frequencies: det_6 = -1024, two z entries -3/4, 3/4, rank W3 = 3")
+
+
+def collision_test():
+    # Exact Laurent coefficients in (24). Four output 3-forms. Multiplying
+    # by x^2 y^2 clears the negative powers, all factors of 2i are common.
+    x, y = sp.symbols("x y")
+    roots = [x*y, x, y]
+    s = [r-1/r for r in roots]+[0]
+    c = [2-r-1/r for r in roots]
+    L = sp.symbols("l0:18")
+
+    def two_form(pair):
+        return sum(c[t]*L[t*6+PAIRS.index(pair)] for t in range(3))
+
+    expressions = []
+    for axes in combinations(I, 3):
+        f = sum((-1)**j*s[i]*two_form(tuple(a for a in axes if a != i))
+                for j, i in enumerate(axes))
+        expressions.extend(sp.Poly(sp.expand(x*x*y*y*f), x, y).coeffs())
+    A = sp.Matrix(expressions).jacobian(L)
+    K = sp.zeros(18, 2)
+    for i, a, b in [(0, 0, -1), (1, -1, -1), (6, -1, 0), (9, -1, -1),
+                    (13, 1, 0), (15, 0, 1)]:
+        K[i, 0], K[i, 1] = a, b
+    assert A.rank() == 16 and (A*K).is_zero_matrix
+    for t in range(3):
+        block = K[6*t:6*t+6, :]
+        assert block.rank() == 2
+        assert all(not any(block[r, :]) for r, pair in enumerate(PAIRS)
+                   if t not in pair or 3 in pair)
+    # The three scales have to be compared: with just one pattern a
+    # nontrivial solution survives even if each unknown is a simple form.
+    assert all(K[6*t:6*t+6, 0] != sp.zeros(6, 1) for t in range(3))
+    print("111 collision: rank 16 of 18, both null modes seen in each block")
+
+
+def harmonic_test():
+    # Fourier sum at every nonzero frequency, modulo the cyclotomic
+    # polynomial over Q. This also checks the sign and N^2 normalization.
+    X = sp.Symbol("X")
+    for j in (1, 2, 3, 4, 5):
+        n = 2**j
+        f = [min(i, n-i) for i in range(n)]
+        modulus = sp.Poly(X**(n//2)+1, X)
+        for p in range(1, n):
+            terms = [0]*n
+            for i, v in enumerate(f):
+                terms[i*p % n] += 2*v
+                terms[(i+1)*p % n] -= v
+                terms[(i-1)*p % n] -= v
+            terms[0] += 4*(p % 2)
+            assert sp.Poly.from_list(terms[::-1], X).rem(modulus).is_zero
+    for n, a, b in [((1, -1, -1), (1, 1, 0), (1, 0, 1)),
+                    ((-2, -1, -1), (0, 1, -1), (1, -1, -1))]:
+        a, b = sp.Matrix(a), sp.Matrix(b)
+        assert a.cross(b) == sp.Matrix(n)
+        assert len({(a[i], b[i]) for i in range(3)}) == 3
+        assert all((a[i], b[i]) != (-a[j], -b[j]) for i, j in combinations(range(3), 2))
+        for m in range(4):
+            # k=(a+2b)*2pi/8. Check the entire fiber of M on the active
+            # plane, including high-frequency preimages along the diagonals.
+            M, N = 2**m, 8*2**m
+            target = [int(t) for t in a+2*b]
+            allowed = {tuple((k+8*r) % N for k, r in zip(target, rs))
+                       for rs in product(range(M), repeat=3)
+                       if sum(z*(k+8*r) for z, k, r in zip(n, target, rs)) % N == 0}
+            mapped = {tuple(int(t) % N for t in (1+8*r)*a+(2+8*s)*b)
+                      for r, s in product(range(M), repeat=2)}
+            assert allowed == mapped and len(mapped) == M*M
+    print("dyadic coefficients exact through 32, all M^2 aliases for 111 and 211 through M=8")
+
+
 def moments():
     # f(t)=sum_m 2^(-m/2) dist(2^m t,Z). Each grid increment is in Q(sqrt(2)).
     for j in (3, 5, 7, 9):
@@ -278,11 +414,15 @@ def direct_symbol():
 
 if __name__ == "__main__":
     directions()
+    refinement_checks()
     moments()
     block_checks()
     for tangent in ([2, 0, 0, 0], [2, 3, 0, 0], [2, 2, 0, 0],
                     [2, 3, 4, 0], [2, 2, 2, 0]):
         pullback(G, tangent)
     threshold_test()
+    limit_form()
+    collision_test()
+    harmonic_test()
     direct_symbol()
     direct_rows()
