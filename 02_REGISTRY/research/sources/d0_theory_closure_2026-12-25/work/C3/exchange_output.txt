@@ -185,3 +185,10 @@ B19: Q(0)=2*pi*sigma*psi^-8*G0', ML=sigma*psi
 moving axes: 12x10 rank 9, kernel V tensor V after trace reversal
 added spatial stress (635): rejected
 reflection up to order two: exact; rates (630), (632), (604): 3/8 1/7 1/8
+== exchange_ray.py ==
+even inverse (647)-(648): K, xx, tx exact for symbolic nu
+shift (651): 7 identities; omitted time integral, tx residual (l=2,R=6): 4/15
+low modes (653) from metric variation: 2 monopole + 4 dipole identities
+beta = 1/16 lambda^2 L^21 exponent = 41/20 release exponent in h when m~h^3 = 45/16
+D/ell^(3/2) = sqrt(m); samples m=h^3,h^6,h^60: scaling OK
+negative control L=h/m for m=h^3: small remainder test fails
