@@ -702,3 +702,9 @@ clock map. Shift and all nine metric jet identities verified
 Weyl mean trace 0, missing trace without flux = -4*pi*rho. Radial acceleration residual 0
 nonlinear flux expansion. h^3 = m h^4 = 0, h^5 = -112*d**5*v**2/5 + 7*m**2/(2*d)
 L2 powers 11/2 9/2 7/2 3/2 -3/2 Morrey gain 1/200
+== exchange_angle.py ==
+transverse determinant A^2*z^2/r^4. Rank lost at z=0
+dyadic sums tested 5900 including zero and both sides of w*A=d
+line. M^3/w=1/16 and M^4/w=M/16. Dyadic harmonic lower bound verified
+retarded shells. 38910 lattice sites. Five widths verified
+physical powers in (2640) at eps=1/300 299/60 179/60 74/75
