@@ -408,3 +408,12 @@ finite sphere r=200 M=1, k_phi/(4*pi), k_N/(4*pi), ratio
 1/32 7 5.876585 0.000007
 1/64 7 5.867375 0.000007
 No lattice time evolution assumed in these checks.
+== exchange_space.py ==
+1253-1254: [dt,P]affine=0, [dt,P]x^2=2*Xdot*(x-X), exact
+1248: h |Nt|_Fourier |uxx|_Fourier lhs boundary lapse extension
+1/4 8.176777 3.946804 3.016691 -0.001953 -0.047413 -1.178097
+1/8 64.176777 3.825540 3.021156 0.035417 -0.049087 -1.178097
+1/16 512.176777 3.801979 3.021156 0.040179 -0.049087 -1.178097
+1/64 32768.176777 3.795079 3.021156 0.041575 -0.049087 -1.178097
+1/256 2097152.176777 3.794656 3.021156 0.041661 -0.049087 -1.178097
+all identities exact; deleting any displayed correction fails
