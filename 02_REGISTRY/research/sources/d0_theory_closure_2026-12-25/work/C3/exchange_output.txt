@@ -640,3 +640,15 @@ extra spatial derivative splits 181500 factorial tests 16383
 strip weights, top growth covered, adjacent ratio bounded
 ball volume 4*pi*R**3/3 relay exponent -1/20
 cube max-norm shell sum n=32 915526972259472239/72201776446800 bounds 12288 26624
+== exchange_relay.py ==
+radial current error 0 reversed source fails, angular tail telescopes
+causal filter and both changes of units exact, local dyadic sum < 10/3 through mu=2^-128
+admissible paths 1982 reverse symmetry and row bound, six-hop return 1
+two centres, Lambda=512^2, m=256, q=3 term > 10^100, q=2 term < 1
+Kirchhoff radial wave and cut identity exact, nonzero radial cutoff cost 2/35
+B19 n 4 atoms 251 |V(z)|/z^2 interior, edge 0.120850 0.030598 reversed dipole detected
+B19 n 8 atoms 2103 |V(z)|/z^2 interior, edge 0.146498 0.040074 reversed dipole detected
+B19 n 12 atoms 7123 |V(z)|/z^2 interior, edge 0.149709 0.020334 reversed dipole detected
+price h^3/2 value h^3 weighted curvature h^1
+price h^9/2 value h^6 weighted curvature h^7
+slow term direct/lifted exponents -1 5
