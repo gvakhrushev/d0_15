@@ -456,3 +456,15 @@ timelike symbol positive, principal symbol zero for aligned null transport
 1352: exact integrated terms 18304/77175 -195904/1528065 236672/7640325 -317392/2546775 -2656/231525 -14368/231525 29648/509355 sum=0
 1361,1363,1364: 12 exact jets, nonzero divergence term. Spikes +/-10^6 cancel at fixed d_t k.
 Negative control: fixing d_tt B instead changes Ric(normal,normal) and spatial current for all 3 seeds.
+== exchange_sweep.py ==
+1375 k=1 v=1 weight for exponent 1/3 = 1, for 1/4 = 1.000000
+1375 k=8 v=4.0625 weight for exponent 1/3 = 1, for 1/4 = 1.419706
+1375 k=1024 v=512 weight for exponent 1/3 = 1, for 1/4 = 4.756830
+1375 k=1000000000 v=5e+08 weight for exponent 1/3 = 1, for 1/4 = 149.534878
+1375: exact determinant and both quadratic-form bounds on 24 graphs
+1377: integral / (4*pi), log = 1/log(b/a)^2, linear limit = 1/3
+1367 h=1/16 ell/h^2=2.0 b/h=0.50000 speed=8192 variation=8
+1367 h=1/64 ell/h^2=4.0 b/h=0.25000 speed=524288 variation=16
+1367 h=1/256 ell/h^2=8.0 b/h=0.12500 speed=33554432 variation=32
+1367 h=1/1024 ell/h^2=16.0 b/h=0.06250 speed=2147483648 variation=64
+1381: exact solid angle flux 1 inside, 0 outside (5 spheres)
