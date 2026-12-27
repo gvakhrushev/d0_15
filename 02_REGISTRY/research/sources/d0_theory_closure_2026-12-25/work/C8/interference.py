@@ -170,11 +170,11 @@ def torus(j):
     return np.column_stack((n, np.zeros(len(n))))
 
 
-def actions(j):
+def actions(j, profiles=data):
     n = torus(j)
     h = 2.**(-j)
     rec = Four(j)
-    f, _ = data(j, n, 0.)
+    f, _ = profiles(j, n, 0.)
     fields = BASE@shape(f)
 
     def pos(x):
