@@ -36,3 +36,15 @@ d(E wedge E) -> dE: 24x24 |det|=16; contracted shift coefficient=3
 256 relative Lorentz maps: boost norm on areas and two-ruler edge identity exact
 Three self-dual sums give |s|^2 I - s s^t, all polynomial coefficients exact
 Reduced rank 38 at 12 substitutions, including four null axes; deletion ranks [37, 35, 16]
+--- check_metric.py ---
+f: all 24 two-restriction identities exact; one-restriction alias survives
+W: unequal directed edge factors 225601/57600, 150721/57600; boost excess 9/16
+possible disjoint nonempty masks at depths 1..5: [15, 50, 60, 24, 0]
+scale, n=64, parity=0: 148 original integer differences = 0
+scale, n=64, parity=1: 148 original integer differences = 0
+scale, n=16384, parity=0: 148 original integer differences = 0
+scale, n=16384, parity=1: 148 original integer differences = 0
+turn, n=64, parity=0: 148 original integer differences = 0
+turn, n=64, parity=1: 148 original integer differences = 0
+turn, n=16384, parity=0: 148 original integer differences = 0
+turn, n=16384, parity=1: 148 original integer differences = 0
