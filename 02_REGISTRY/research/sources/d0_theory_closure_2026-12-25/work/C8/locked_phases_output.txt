@@ -1,0 +1,30 @@
+112, all three sums, polynomial times d: 6*r*x + 18*s*y + 3*x**2 + 9*y**2
+Adjacent cancellations exact at 997 levels. Without the next level, none.
+                        i    i^p |tail|    (G_111)_0   |(G_i - G_(i+1))_0|
+                        3 0.00479557 1.164246e-04 2.803802e-05
+                        6 0.00455559 7.308006e-05 6.043911e-06
+                       87 0.00397594 1.372016e-05 4.233734e-08
+                     6571 0.00390776 1.376359e-06 5.244458e-11
+               3486784423 0.00390625 1.381062e-09 9.902116e-20
+ 717897987691852588770301 0.00390625 4.404422e-17 1.533791e-41
+Type, multiplicity, sine rank, signed vectors
+  011 2 0 12
+  012 2 1 24
+  112 3 1 24
+  113 2 1 24
+  123 2 2 48
+Unique primitive sums, gaps 2..8: 1344
+Shear, b-mode first component in units of i sin Q: -36*delta -27*delta
+ t          K(fit)      Y(fit)      K(series)   Y(series)
+0.010000    -2.465842   -1.854275   -2.456557   -1.867540
+0.005000    -2.186092   -1.641314   -2.184145   -1.648423
+0.002500    -2.062586   -1.547671   -2.062139   -1.551290
+0.001250    -2.004447   -1.503669   -2.004340   -1.505489
+0.000625    -1.976228   -1.482331   -1.976202   -1.483242
+ limit      -1.948557   -1.461418   -1.948557   -1.461418
+Stored frame, meters, two half-rotations through 15 refinements
+Complete period and 48 oriented loops, both meters
+  j  sites       full C6        (981)       max|gy|
+  3     27   0.00762135   0.00762133     0.005874
+  4    216   0.00761374   0.00761373     0.005868
+  5   1728   0.00760588   0.00760588     0.005864
