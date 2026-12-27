@@ -315,3 +315,13 @@ Three nonzero sines, first coefficient and D(4-7D) exact
 1024 (0, 0, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
 1024 (64, -32, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
 1024 after removing both fields and changing the internal solution [[0, 1, 4, 5], [0, 1, 4, 5]]
+--- check_critical.py ---
+old digit: m=4,16,36,100 critical moment 4; lower moments decay
+4 frames: constant angular rank 24, Schur 3G/4, full rank 28; deleted row 27
+one exact order-3 resonance on a Lorentz matrix: angular-origin rank 26
+two monomials: reverse divisors [36, 16, 4] orders after tests 3,3,1
+alternant recursion verified as polynomials, including powers 1,4,16
+64 -> 2304 148 signs, peak < 1/25 of threshold, 8 products within h^2
+2304 -> 36864 148 signs, peak < 1/25 of threshold, 8 products within h^2
+36864 -> 147456 148 signs, peak < 1/25 of threshold, 8 products within h^2
+147456 after removing both scalar fields: [[0, 1, 4, 5], [0, 1, 4, 5]]

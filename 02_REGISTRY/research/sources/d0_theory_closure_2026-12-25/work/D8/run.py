@@ -48,6 +48,7 @@ SUITE = (
     "stored_wave",
     "resonance",
     "regular",
+    "critical",
 )
 
 
