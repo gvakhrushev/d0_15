@@ -1,0 +1,14 @@
+011: two-generation determinant 360*c*(c**2 - 7)
+111: common numerator and even denominator, small-angle identity and exceptional orders
+Dyadic corner profiles. Mean square of the mixed row over h
+   3  0.08170087
+   6  0.09996881
+  10  0.10086381
+  14  0.10087791
+  limit 0.10087814
+Sampled all stored values and active rotation products through 12 refinements
+Whole cell, 48 oriented loops, both meters
+  j  sites       full C6        (981)       max|gy|
+  1     40   0.00788067   0.00788036      0.00720
+  2    320   0.00793772   0.00793764      0.00283
+  3   2560   0.00798599   0.00798597      0.00740
