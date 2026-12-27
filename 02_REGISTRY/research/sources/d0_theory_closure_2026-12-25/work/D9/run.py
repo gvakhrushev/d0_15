@@ -15,6 +15,8 @@ def main():
         "check_hodge.py",
         "check_projection.py",
         "check_metric.py",
+        "check_tail_free.py",
+        "check_tail_counter.py",
     ):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)

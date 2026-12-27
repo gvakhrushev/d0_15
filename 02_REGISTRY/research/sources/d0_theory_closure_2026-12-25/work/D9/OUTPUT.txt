@@ -48,3 +48,19 @@ turn, n=64, parity=0: 148 original integer differences = 0
 turn, n=64, parity=1: 148 original integer differences = 0
 turn, n=16384, parity=0: 148 original integer differences = 0
 turn, n=16384, parity=1: 148 original integer differences = 0
+--- check_tail_free.py ---
+All six skew components: 16 central frame secants, 4 origin secants and weighted scale secant exact.
+Incoming contribution cancelled, remaining root contribution doubled.
+Plane cutoff: both signs, disjoint difference layers.
+--- check_tail_counter.py ---
+n 64 support 88 norm2/n 7/1024 fresh centres 8
+n 64 site (2, 2, 2) 148 old comparisons, peak over slots 0
+n 64 site (3, 2, 2) 148 old comparisons, peak over slots 1/301989888
+n 64 site (3, 3, 2) 148 old comparisons, peak over slots 0
+n 64 site (8, 8, 8) 148 old comparisons, peak over slots 0
+n 256 support 1320 norm2/n 105/8192 fresh centres 32
+n 256 site (2, 2, 2) 148 old comparisons, peak over slots 0
+n 256 site (3, 2, 2) 148 old comparisons, peak over slots 1/77309411328
+n 256 site (3, 3, 2) 148 old comparisons, peak over slots 0
+n 256 site (8, 8, 8) 148 old comparisons, peak over slots 0
+n 1024 support 15928 norm2/n 1183/65536 fresh centres 128
