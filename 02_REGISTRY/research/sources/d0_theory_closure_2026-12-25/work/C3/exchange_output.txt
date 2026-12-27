@@ -665,3 +665,9 @@ LTB radial D'' + 4*pi*grad(rho) = 0; D'' at sample 36147200000000000000000/57998
 harmonic Z and 27 components of target at centre; sign failures 21
 tube residual, exact a/r mode, physical rescaling, time primitive OK
 exact shell sums 1652 naive endpoint factor 57 squared weak part/a < 2; no endpoint loss after parts
+== exchange_morrey.py ==
+stationary inverse and determinant OK. Spatial Killing flux power 3. Power 4 fails
+moving operator residual = 0. Dropping q'' term fails
+vacuum harmonic translation and H OK. d2/du2 G22(pi) = -17/512 B'(J)<0
+energy recurrence sum <= 58/7. Exact patch rescalings 6480
+Morrey powers 7917 fixed label threshold beta=1/3. Larger fails
