@@ -1,0 +1,19 @@
+Signed frequencies through j=111; direct 32^3, 64^3 squares and complex probes: OK
+ j     full square     tail A       gaps <=8       probe A
+ 12    0.194134937  0.194087551    0.163691396  -0.207909644
+ 24    0.241531044  0.241517509    0.082820851  -0.239841424
+ 48    0.265173567  0.265169994    0.041408508  -0.254602384
+ 96    0.276997134  0.276996218    0.020704009  -0.261733365
+192    0.282909562  0.282909330    0.010351975  -0.265240797
+384    0.285865945  0.285865886    0.005175984  -0.266980491
+768    0.287344179  0.287344164    0.002587991  -0.267846892
+Limits: square = 64*pi^2/2187, probe = -4*pi*sqrt(3)/81
+ j   gap     full square     tail B       probe B
+ 96    32    30.665824955 15.332912478   1.957863151
+768   256    30.665824955 15.332912478   1.957863151
+Limits on the active subsequence: square = 17*pi^4/54, probe = pi^2*sqrt(51)/36
+Stored frame and unlinked passive row at 20 sites x 5 levels, both sectors: OK
+Linked record: 48 orientations, both sectors, all sites
+ j       e part       K part       full C6    quadratic
+ 3 -0.007161463  0.014322938  0.007161476  0.007161458
+ 4 -0.007161459  0.014322922  0.007161463  0.007161458
