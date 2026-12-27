@@ -53,6 +53,7 @@ LOCAL = {
     "frame_rows": "frame_rows/check_rows.py",
     "relative": "relative/check.py",
     "mixed": "mixed_identity/check.py",
+    "passive_transfer": "mixed_identity/check_transfer.py",
     "passive_axes": "passive_axes/check.py",
     "stationary": "stationary/check_passive.py",
     "mass": "mass/check.py",
@@ -172,6 +173,7 @@ def main():
             extra = ["--issued"] if name == "issued" else []
             report = {"issued": "issued_expected.txt", "two": "two_expected.txt",
                       "independence": "independence_expected.txt",
+                      "passive_transfer": "transfer_expected.txt",
                       "twenty_four": "twenty_four_expected.txt"}
             expected = script.with_name(report.get(name, "expected.txt"))
             if not check(script.parent, script.name, extra, expected.read_text(), name):
