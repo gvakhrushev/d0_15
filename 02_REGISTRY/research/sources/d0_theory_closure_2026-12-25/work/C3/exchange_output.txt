@@ -258,3 +258,13 @@ two sphere quadratures, change of ratios below 1e-12
 tilt=-1.1 r_min=4.65650 V=0.22490 TV(sqrt(J))=0.34043 |J*E^3-1|<2e-9, power 2 fails
 tilt= 0.0 r_min=4.50056 V=0.23333 TV(sqrt(J))=0.33516 |J*E^3-1|<2e-9, power 2 fails
 tilt= 1.1 r_min=4.33634 V=0.26455 TV(sqrt(J))=0.35829 |J*E^3-1|<2e-9, power 2 fails
+== exchange_lapse.py ==
+895-898: metric/pi=-2/35, potential/pi=16/35, sum/pi=2/5
+906-907: sum/pi=2*(a+b)^3/5; b=a nonzero, b=-a zero
+903: zero-shift and graph first variations agree after integration
+B19 node (1/4,0,0), exact initial t^2 integrand / target, d=0,.375,1
+n= 4 holes=  251   0.9998874628 0.9999177450 0.9999427026
+n= 8 holes= 2103   0.9999947739 0.9999962047 0.9999973700
+n=12 holes= 7123   0.9999991460 0.9999993808 0.9999995715
+n=16 holes=17071   0.9999997647 0.9999998295 0.9999998821
+both quadrature rules agree within 1e-6
