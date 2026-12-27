@@ -216,3 +216,10 @@ ten currents conserved; internal time derivative in angular moment cancels
 moment ranks with 0,1,2,3 independent axis tilts: [3, 5, 6, 6]
 moving wall: correct static cancellation; omitting the radial endpoint loses 5/2
 weighted integral: earlier incoming unit and later outgoing unit give exp(1)-exp(2)
+== exchange_slide.py ==
+760: moving wall x momentum / energy -1/32 wall squared 1/32 moment identity exact
+null Ricci + zero screen: kernel 4; slice momentum + zero screen: kernel 1
+767: dimension 3 both projections exact for general symmetric input
+768: dimension 3 antisymmetry exact for symbolic covector and inverse metric
+767: dimension 4 both projections exact for general symmetric input
+768: dimension 4 antisymmetry exact for symbolic covector and inverse metric

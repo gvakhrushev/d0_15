@@ -13,6 +13,6 @@ if __name__ == "__main__":
                    "exchange_rate.py", "exchange_front.py", "exchange_delay.py", "exchange_clock.py",
                    "exchange_target.py", "exchange_long.py", "exchange_cone.py",
                    "exchange_one.py", "exchange_ray.py", "exchange_charge.py", "exchange_net.py", "exchange_shear.py",
-                   "exchange_high.py"):
+                   "exchange_high.py", "exchange_slide.py"):
         print(f"== {script} ==", flush=True)
         run([sys.executable, "-B", "-W", "error", str(root/script)], cwd=root, check=True)
