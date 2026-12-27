@@ -685,3 +685,10 @@ radial balance without 4pi. Delta = 4209633/286720 outer = -16375/768 inner = -1
 shell checks 1224 uncorrected logarithmic test factor 49
 slice L2 and L6 sums: diffuse and single-node concentration both pass
 early work integral upper bound 474 cases
+== exchange_kick.py ==
+theta sum C_lat = -1.4186487397, gradient coefficient = 0.9457658265
+direct nodal gradient test (4, 8, 16) = 0.91002714 0.93699117 0.94358163
+mixed gauge residuals 0. Pulse force / B before and after = 0, -2
+double divergence vs twice Einstein, second-jet components = 1000
+mixed radial flux tangential, normal, mean, integral/pi = -8 -8 -8 -32
+lowest powers wave, core, force = 1/2 11/2 5 (last term uses little-o)
