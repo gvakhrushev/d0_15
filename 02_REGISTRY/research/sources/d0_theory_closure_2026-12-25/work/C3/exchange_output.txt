@@ -611,3 +611,9 @@ cut identity OK, nonlinear interface second derivative coefficient a(1-a)U
 collar inequalities j=0..29 OK, physical exponents 7 (error), 3 (full)
 R=80, angle 0.067011183547846 Hessian eigenvalues 0.17975721613176 79.484159064757 79.82381509728
 direct optical times: three normal curvatures agree within 1e-11
+== exchange_order.py ==
+10 components: v**2*(c + 3*v)**3*(2*c + 3*v)*(3*v + y)**3*(3*v + 2*y)/6561
+three amplitude pairs: neutral kernel 2, no Jordan growth there
+each individual sign flip has positive growth, undamped system nilpotent
+escape identity and transverse derivative f/E OK, Weyl cancellations OK
+orders 160..330: no upper derivative beyond n, all relative losses <= -1
