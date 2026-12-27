@@ -697,3 +697,8 @@ clock law residual 0. Local changes alone leave -2 B. Annular force with unchang
 9 Hessian product identities. Cubic cutoff in the new squared lapse = 0
 radial test. Nodal gradient h^2 coefficient vanishes, h^3 allowed
 slice, sphere and volume tests = 1863
+== exchange_readout.py ==
+clock map. Shift and all nine metric jet identities verified
+Weyl mean trace 0, missing trace without flux = -4*pi*rho. Radial acceleration residual 0
+nonlinear flux expansion. h^3 = m h^4 = 0, h^5 = -112*d**5*v**2/5 + 7*m**2/(2*d)
+L2 powers 11/2 9/2 7/2 3/2 -3/2 Morrey gain 1/200
