@@ -116,3 +116,8 @@ two metrics x 3 phases: 24 angular zeros each; all 48 shifts; shear coefficients
 endpoint identity exact; static angular gap 2; cone longitudinal gaps 175/148 7/5 175/148 7/5
 48 loops: mixed derivatives K, y versus 16 D and phi, exact Laurent identity
 two rulers: 3 metrics x 4 supports, ranks 42/42; omit straight 38; all pi 33
+--- check_words.py ---
+Q8: compatible pairs of side rules 343, same-address 8, full 2, Sk19 8192
+Sk18-24: 4096 signed fillings, totals 7808 and 3072; unequal W N=427989744 perm=35065740 det=4538 changes=820909210
+Q16: all pairs differ but only 5/7 on the same address; Q8 x C2: 6/7; extra memory: 8 roles, all pairs
+post-loss event (4): Q8 3/32, D8 1/32 (without swap 3/32), Q8 x C2 3/64

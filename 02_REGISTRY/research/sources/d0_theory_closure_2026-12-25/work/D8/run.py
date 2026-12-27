@@ -22,6 +22,7 @@ SUITE = (
     "static",
     "static_law",
     "straight",
+    "words",
 )
 
 
