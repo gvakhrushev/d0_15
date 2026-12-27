@@ -144,3 +144,15 @@ M3 adaptive menu q=5: 15625 preparations (9225 distinct), two q-valued counters 
 At scale 1/32 only 5103 outputs, maximum multiplicity 7
 M3 X+Y/32: 19683 inputs decoded uniquely at denominator 1024
 Signed groups: square sums [2, 2, 2, -2], Q8 reconstruction for all 16 basis pairs
+--- check_energy.py ---
+Sk39: both lightlike charts, all polynomial coefficients agree; ranks 24 and 28
+48 loops: all 96 nonzero scalar coefficients of -8 D_i P_l on positive edges agree
+S: exact norm identity including overlaps, squared energy ratio 7/8 on even support
+n=64: 125 old sites x 3 axes, exact central curl, 888 signed outcomes passed
+n=256: 125 old sites x 3 axes, exact central curl, 888 signed outcomes passed
+n=1024: 125 old sites x 3 axes, exact central curl, 888 signed outcomes passed
+--- check_path.py ---
+0 0 {'tables': 3}
+0 1 {'tables': 3}
+1 0 {'tables': 3, 'need_other': 2}
+1 1 {'tables': 343, 'survive': 2, 'need_last': 26, 'missing_axis_example': 1, 'inactive_example': 1, 'need_active': 4, 'missing_side_example': 1, 'need_two_sides': 4}

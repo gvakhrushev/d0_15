@@ -26,6 +26,8 @@ SUITE = (
     "area",
     "blind",
     "one_name",
+    "energy",
+    "path",
 )
 
 
