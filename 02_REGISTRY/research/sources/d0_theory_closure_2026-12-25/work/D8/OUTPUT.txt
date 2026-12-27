@@ -129,3 +129,11 @@ mixed and null metric: Hessian 24, coefficient -4; derivative ranks 16,16
 n=64: 3 x 148 sides pass, all affine loops identical, S/h=256/259
 n=256: 3 x 148 sides pass, all affine loops identical, S/h=1024/1029
 n=1024: 3 x 148 sides pass, all affine loops identical, S/h=16384/4109
+--- check_blind.py ---
+48 loops: K matrices zero at 16 offsets, y coefficients exact; inverse=0
+48 loops: K matrices zero at 16 offsets, y coefficients exact; inverse=1
+shear: time boost -4 b^2; shift f b^2 (0,-4,-2,-2)
+16 components: vacuum G01=-8/f^2 G00=12/f^2; null profile G=2(q'^2-q'') du^2, box=0
+n=64: 16 x 148 sides pass; shear fails both signs 67,71; R,M kept 1:2 and 1:4, shift gap > h/5
+n=256: 16 x 148 sides pass; shear fails both signs 67,71; R,M kept 1:2 and 1:4, shift gap > h/5
+n=1024: 16 x 148 sides pass; shear fails both signs 67,71; R,M kept 1:2 and 1:4, shift gap > h/5

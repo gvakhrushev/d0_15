@@ -24,6 +24,7 @@ SUITE = (
     "straight",
     "words",
     "area",
+    "blind",
 )
 
 
