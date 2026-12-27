@@ -268,3 +268,13 @@ n= 8 holes= 2103   0.9999947739 0.9999962047 0.9999973700
 n=12 holes= 7123   0.9999991460 0.9999993808 0.9999995715
 n=16 holes=17071   0.9999997647 0.9999998295 0.9999998821
 both quadrature rules agree within 1e-6
+== exchange_chart.py ==
+918-923: outer flux 32/3 and twice Gaussian integral 16/3 in pi*M
+937: full quadratic identity -1/4 and +1/2 on 18 independent entries
+935: inverse-metric differentiation gives 2*T before subtracting T
+948: Clifford contraction and anticommutator exact
+n= 4 ends= 251 residual<5e-15 max|c-Phi|=0.00017758 min probe eig(G)=0.273693
+n= 6 ends= 895 residual<5e-15 max|c-Phi|=0.00003687 min probe eig(G)=0.347856
+n= 8 ends=2103 residual<5e-15 max|c-Phi|=0.00001115 min probe eig(G)=0.378553
+n=10 ends=4139 residual<5e-15 max|c-Phi|=0.00000458 min probe eig(G)=0.393713
+finite checks at t=0; future coverage not tested
