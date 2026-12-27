@@ -64,3 +64,11 @@ n 256 site (3, 2, 2) 148 old comparisons, peak over slots 1/77309411328
 n 256 site (3, 3, 2) 148 old comparisons, peak over slots 0
 n 256 site (8, 8, 8) 148 old comparisons, peak over slots 0
 n 1024 support 15928 norm2/n 1183/65536 fresh centres 128
+--- check_compact_threshold.py ---
+sign and angular Hessian, both orders and every base = 2016 -2264
+sign and angular Hessian, both orders and every base = 2016 2248
+signed y gradients in 81 stars, both loop orders and all four axes passed.
+44 refinements with varying even divisors: exact affine trap and diverging slope, mean controls passed.
+tent 9 sites * 148 original paid checks, worst fraction 8.27842288547092e-10
+slab 9 sites * 148 original paid checks, worst fraction 8.27842288547092e-10
+jump 9 sites * 148 original paid checks, worst fraction 8.27842288547092e-10
