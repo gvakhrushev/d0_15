@@ -177,21 +177,21 @@ def limits():
     assert abs(rms-3*sqrt(3)/2) < .04 and err < .06
 
 
-def total(i):
+def total(i, *, field_fn=fields, record=Record, commutator=bracket, phase=c):
     L = 3 << (i-3)
     h = 2.**(-i)
     sites = np.indices((L, L, L, 1)).reshape(4, -1).T
-    r = Record(i)
-    E, phi = fields(i, sites)
+    r = record(i)
+    E, phi = field_fn(i, sites)
     def ix(p):
         w = np.rint(np.ldexp(p[..., :3], i)).astype(np.int64) % L
         return (L*w[..., 0]+w[..., 1])*L+w[..., 2]
     r.e = lambda p: E[ix(p)]
     r.phi = lambda p, sector: phi[ix(p)]
     X = np.linalg.inv(E)
-    H = -np.linalg.det(E)*(X@bracket@X.transpose(0, 2, 1))[:, 1, 3]
+    H = -np.linalg.det(E)*(X@commutator@X.transpose(0, 2, 1))[:, 1, 3]
     assert min(H) > 0
-    target = 2*np.mean(H*(mu*np.cos(Q*((sites@c) % 3)))**2)
+    target = 2*np.mean(H*(mu*np.cos(Q*((sites@phase) % 3)))**2)
     data, penalty = [], []
     for n in np.array_split(sites, (len(sites)+127)//128):
         x = h*n
