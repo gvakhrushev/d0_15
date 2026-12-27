@@ -27,3 +27,8 @@ n=19342813113834066795298816 compression: original guard = inlet bound
 --- check_normal.py ---
 30 exact diagonal pairings, h/d up to 2^160; all three negative controls grow
 reverse Gram, symmetric rank-one norm, last vertex and even/odd split exact
+--- check_hodge.py ---
+48 loops: 24 angular and 12 ordered shift stencils, Laurent identities; complementary minors exact
+Hodge on areas: Laplacian symbol exact; at (1,1,0,0) Euclidean rank 6, Lorentz rank 4
+d(E wedge E) -> dE: 24x24 |det|=16; contracted shift coefficient=3
+15 parity modes erased by averaging; conformal steps allow inverse norm 4^16 before using rows
