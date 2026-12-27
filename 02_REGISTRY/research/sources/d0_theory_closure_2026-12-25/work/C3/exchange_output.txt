@@ -357,3 +357,18 @@ ell=0.0625 vol=0.196286 spread ratio upper bound=1.8864e-40
 1112: single puncture singular values times f^3 = 1, 1, 1+a/(r+a) exactly
 1119: determinant-one transport, damped derivative=0.231731 integral bound=0.538672 Cauchy bound=1.194905
 The flat quotient and the transport curve are not B19 evolutions.
+== exchange_shape.py ==
+Brill seed, Gaussian Fourier moments   Poisson 19/10  TT 19/5  ratio 2
+radial Gram [[827039/53625, -225162/3575], [-225162/3575, 183987/715]]  determinant 23548587/12780625
+l=2  H,B (1, 0)  Poisson 827039/53625  Gram 827039/53625
+l=2  H,B (0, 1)  Poisson 183987/715  Gram 183987/715
+l=2  H,B (1, 1)  Poisson 715564/4875  Gram 715564/4875
+l=2  H,B (4, 1)  Poisson 12209/53625  Gram 12209/53625
+l=2  H,B (5, 1)  Poisson 196/15  Gram 196/15
+radial limit L 0.2089776136  m/t^4 0.000259842345
+n= 4  holes=  251  leading local sum 0.187643606  ratio 0.8979125
+n= 6  holes=  895  leading local sum 0.195989975  ratio 0.9378515
+n= 8  holes= 2103  leading local sum 0.201088285  ratio 0.9622480
+n=12  holes= 7123  leading local sum 0.205269281  ratio 0.9822549
+n=16  holes=17071  leading local sum 0.206849962  ratio 0.9898188
+n=24  holes=57747  leading local sum 0.208018469  ratio 0.9954103
