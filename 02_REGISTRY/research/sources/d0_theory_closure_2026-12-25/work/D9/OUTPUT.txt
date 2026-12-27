@@ -32,3 +32,7 @@ reverse Gram, symmetric rank-one norm, last vertex and even/odd split exact
 Hodge on areas: Laplacian symbol exact; at (1,1,0,0) Euclidean rank 6, Lorentz rank 4
 d(E wedge E) -> dE: 24x24 |det|=16; contracted shift coefficient=3
 15 parity modes erased by averaging; conformal steps allow inverse norm 4^16 before using rows
+--- check_projection.py ---
+256 relative Lorentz maps: boost norm on areas and two-ruler edge identity exact
+Three self-dual sums give |s|^2 I - s s^t, all polynomial coefficients exact
+Reduced rank 38 at 12 substitutions, including four null axes; deletion ranks [37, 35, 16]
