@@ -1,14 +1,15 @@
+deferred [498, 502]
 #486 Net growth +9,158 bytes, limit 20,971,520
 #488 Net growth -546,990,960 bytes, limit 20,971,520
-aggregate Net growth +22,401,461 bytes, limit 20,971,520
+aggregate Net growth +25,544,454 bytes, limit 20,971,520
   over limit in this order
 stack #492 Net growth +3,253,191 bytes, limit 20,971,520
 stack #491 Net growth +6,509,741 bytes, limit 20,971,520
-stack #489 Net growth +10,493,720 bytes, limit 20,971,520
-base series Net growth +10,493,720 bytes, limit 20,971,520
-then #498 Net growth +6,731,737 bytes, limit 20,971,520
-retarget #498 Net growth +6,731,737 bytes, limit 20,971,520
-then #502 Net growth +5,176,004 bytes, limit 20,971,520
-retarget #502 Net growth +5,176,004 bytes, limit 20,971,520
-heads retained 23 identical tree df74f3a6c7401abdad5e71bfdc42623ff5a689e1
-synthetic only 2a9b91d6c01fb343eb1ef28cb85674d18bf14c65
+stack #489 Net growth +12,404,304 bytes, limit 20,971,520
+base series Net growth +12,404,304 bytes, limit 20,971,520
+then #498 Net growth +7,480,928 bytes, limit 20,971,520
+retarget #498 Net growth +7,480,928 bytes, limit 20,971,520
+then #502 Net growth +5,659,222 bytes, limit 20,971,520
+retarget #502 Net growth +5,659,222 bytes, limit 20,971,520
+heads retained 24 identical tree 909ca1816fe2d0646f4c581bb1ebe6bb388abf65
+synthetic only 3f99e6a9f26de087766a6747220f77931c5820f3

@@ -25,19 +25,20 @@ PINS = {
     495: "10ed0f348db911e4cce3ac319c643bcc1371d9be",
     496: "1c28a106512a599fcb6c4b86f04287956154ac55",
     497: "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1",
-    498: "2e7bde3a06fc0abf433231bd9f3f125c2e2f1241",
+    498: "007ac95990e752858d338789c6af86dee3d0dff8",
     499: "d27967d30fc92692a2c19c1779918ae5be20b024",
     500: "423b13e2baa76c49ce450f484a7a4def5a8a9456",
     501: "a8e8d7282f62b088fc19b301874760cf2bbf7d52",
-    502: "efb653453a471c388bce393ef76feb5eec5544ff",
+    502: "e6daed78cb62b339a4ad4014527c0f734b8b1d43",
     503: "edbecfb90baeaff520bf30a0744e77a845d34df1",
     504: "d8159bc852f792d0fa4f3295d66bed82216997e3",
     505: "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
     506: "823eb25671ccf4bfbf8e5902900e0fd6559cb555",
-    507: "fb67a25067c760a3653128d48a2eaa4d6d31ec08",
-    508: "b2378d1277a96deb79b0da6b532da6111365c798",
-    509: "4f672719d9ab226e67a14a69901e935587c5c731",
-    510: "a729097533c90c11067421632bf636e296852cdc",
+    507: "1bf77d6caf66d370db9c80f63b67a40aac0b9c6f",
+    508: "e63004df09a994c60b2d6e19789b43ac348bd210",
+    509: "98066ba5756130d9dbfb3011d887145fdb37fb9d",
+    510: "7793c2582e763167ebb6e2fcb05a56720ac40702",
+    511: "01e40bbb0a2928555179c975a9144b20de725840",
 }
 HOLD = [498, 502]
 PARENT = {
@@ -64,6 +65,7 @@ PARENT = {
     508: 489,
     509: 489,
     510: 489,
+    511: 489,
 }
 BUDGET = "5494f94f81e294fa1892788ab69f3f5c46b72fe3"
 ROOT = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
@@ -162,7 +164,12 @@ def current():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true")
-    refs = current() if parser.parse_args().live else PINS
+    parser.add_argument("--minimal", action="store_true",
+                        help="Defer only #498. Stop if the resulting stack exceeds its budget.")
+    args = parser.parse_args()
+    refs = current() if args.live else PINS
+    hold = HOLD[:1] if args.minimal else HOLD
+    print("deferred", hold)
     assert git("rev-parse", refs[488]+":tools/check_tree_budget.py") == BUDGET
     checker = git("cat-file", "blob", BUDGET)
     # A. Single cumulative change after the archive phase.
@@ -172,11 +179,11 @@ def main():
     budget(MAIN, snap, "#486", checker)
     budget(snap, archive, "#488", checker)
     budget(archive, allin, "aggregate", checker, negative=True)
-    # B. Keep the largest two follow-ups separate. Preserve all parents.
+    # B. Keep the largest follow-up(s) separate. Preserve all parents.
     series = dict(refs)
     for n in sorted(PARENT, reverse=True):
         parent = PARENT[n]
-        if not parent or n in HOLD:
+        if not parent or n in hold:
             continue
         series[parent] = merge(series[parent], series[n], n)
     for n in (492, 491, 489):
@@ -185,7 +192,7 @@ def main():
     core = merge(archive, series[489], 489)
     budget(archive, core, "base series", checker)
     tip = core
-    for n in HOLD:
+    for n in hold:
         trial = merge(tip, refs[n], n)
         budget(tip, trial, "then #"+str(n), checker)
         assert git("merge-base", tip, refs[n]) == git("merge-base", core, refs[n])
