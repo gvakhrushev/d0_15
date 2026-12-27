@@ -250,3 +250,11 @@ n= 8 holes= 2103 ADM=0.01981111 flux/target=0.9847943 relative_error/h^1.5=0.344
 n=12 holes= 7123 ADM=0.01981111 flux/target=0.9916912 relative_error/h^1.5=0.345389
 n=16 holes=17071 ADM=0.01981111 flux/target=0.9945943 relative_error/h^1.5=0.345963
 two sphere quadratures, change of ratios below 1e-12
+== exchange_max.py ==
+859-869: initial lapse 1/f, Q=2*pi*M, inner boundary term zero
+874,876: angle moments 1/3 and 2/15, coefficient 12*pi exact
+866,870: maximal slice, R=K^2, lapse, radial +2/r^3 and tangential -1/r^3
+873,875: canonical energy derivative and divergence 3*a exact
+tilt=-1.1 r_min=4.65650 V=0.22490 TV(sqrt(J))=0.34043 |J*E^3-1|<2e-9, power 2 fails
+tilt= 0.0 r_min=4.50056 V=0.23333 TV(sqrt(J))=0.33516 |J*E^3-1|<2e-9, power 2 fails
+tilt= 1.1 r_min=4.33634 V=0.26455 TV(sqrt(J))=0.35829 |J*E^3-1|<2e-9, power 2 fails
