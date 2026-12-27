@@ -793,3 +793,10 @@ time symbol: 100 entries, symmetric rank 6 normal speed squared 9 derivative of 
 local powers x,y,d = -1/4,-1,-3/2. Weighted powers 0,-1/2,-1
 oscillation exponent 1/6 cell mean squared gradient price rho
 flat harmonic axes: linear and nonlinear gradient powers 0,0 acceleration squared power -2/5
+== exchange_sharp.py ==
+3286: initial defect = commutator - a*N; two false cancellations rejected
+3292: outgoing phase, radial time-dependent test, first variation = 0
+3274–3302: test=3/200 weak=-9/1000 smoothing=-1/500 sum=-1/1000
+3304: worst high remainder exponent=-1/5; H^2/R^3 at fixed T=+3/4
+3320: flat outgoing shell, C_ann*space/(4*pi*norm) = 11 + 11*ell**2/(70*a**2*q**2)
+3320: C_ann*time/(4*pi*norm) = 11/a**2
