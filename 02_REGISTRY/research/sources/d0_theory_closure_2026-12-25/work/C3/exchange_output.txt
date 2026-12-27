@@ -679,3 +679,9 @@ n= 8 value error / h^2 = -0.839156, gradient mismatch / h^2 = -2.373583
 n=16 value error / h^2 = -0.844704, gradient mismatch / h^2 = -2.399397
 n=24 value error / h^2 = -0.845723, gradient mismatch / h^2 = -2.404138
 n=32 value error / h^2 = -0.846078, gradient mismatch / h^2 = -2.405795
+== exchange_budget.py ==
+general 3D commutator and signed local balance residuals = 0. Three changes to mixed terms detected
+radial balance without 4pi. Delta = 4209633/286720 outer = -16375/768 inner = -17/24 bulk = -1700607/286720
+shell checks 1224 uncorrected logarithmic test factor 49
+slice L2 and L6 sums: diffuse and single-node concentration both pass
+early work integral upper bound 474 cases
