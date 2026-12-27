@@ -204,3 +204,9 @@ l=2 exact wave: omit endpoint at t=R=1, uncancelled flux -456
 all l>=2: static tide solves overlap equation; (707) leading factors match
 dipole ring Gram determinant 17/1440 one-wall blind vector (1,-1)
 integrated D1 indefinite: determinant -45*log(2)/256 - 9/256
+== exchange_shear.py ==
+H4 -> H2 after rotation: shape (5, 9) nonzero 5-minors 24 gcd degree 0
+isotropic control rank 0; either nonzero single gap gives rank 5
+non-diagonal test: 5 exact identities (734); dropping the commutator fails all 5
+all nine cutoff components exact; unit jump for the Coulomb tensor returns +m
+radial shear: homogeneous rate 0; M/R0^3=4-r^2 gives 2 r^2/Gamma
