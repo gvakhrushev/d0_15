@@ -1,0 +1,12 @@
+Exact C2 pair: S (m-2B). Full trace ratio at f=-3/2: -19/2
+Forced factors on both children at 2pi/3: 2 -1
+Scalar recovery. Nodes by required depth: [7, 7, 9, 3]
+ steps  minus only    plus then minus    combined squared
+     1   -1.000000           2.000000            5.000000
+     3   -1.000000           0.914214            1.835788
+     8    1.000000          -0.697309            1.486239
+    20    1.000000          -0.703386            1.494751
+ i   storage   angular error   reading error  trace error   min trace
+10    0.98706      0.0931938        0.238667   4.4434e-05     9.49996
+14    0.69503      0.0198183        0.121866   1.8641e-07     9.50000
+18    0.23903      0.0128174          0.0305   1.4719e-06     9.50000
