@@ -49,6 +49,8 @@ SUITE = (
     "resonance",
     "regular",
     "critical",
+    "diagonal_counter",
+    "subcritical",
 )
 
 

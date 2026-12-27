@@ -325,3 +325,18 @@ alternant recursion verified as polynomials, including powers 1,4,16
 2304 -> 36864 148 signs, peak < 1/25 of threshold, 8 products within h^2
 36864 -> 147456 148 signs, peak < 1/25 of threshold, 8 products within h^2
 147456 after removing both scalar fields: [[0, 1, 4, 5], [0, 1, 4, 5]]
+--- check_diagonal_counter.py ---
+48 Cayley charts, stored frame, original angles, products, no adjacent defects on a face passed.
+64 8 stars, 1184 signed probes, peak < 1/75000000 of threshold
+256 8 stars, 1184 signed probes, peak < 1/75000000 of threshold
+9216 8 stars, 1184 signed probes, peak < 1/75000000 of threshold
+4951760157141521099596496896 8 stars, 1184 signed probes, peak < 1/75000000 of threshold
+one angle altered [[25, 26, 27, 31, 32, 33, 39], [25, 26, 27, 31, 32, 33, 39]]
+--- check_subcritical.py ---
+4 Laurent identities for arbitrary carrier frequency; old phases match mod 13
+four coordinates, trace-free span rank 15, trace added rank 16
+pure temporal output cancels; 7 complex systems rank 30, 560 rational residuals zero
+281474976710656 3 stars, 444 comparisons, peak < 1/80000 of threshold
+without correction: 10 frame rows and all 48 angles rejected on both sides
+18446744073709551616 3 stars, 444 comparisons, peak < 1/80000 of threshold
+without correction: 10 frame rows and all 48 angles rejected on both sides
