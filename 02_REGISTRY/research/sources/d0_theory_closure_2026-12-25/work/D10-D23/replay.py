@@ -23,12 +23,12 @@ ORIGINAL = SRC / "d0_gr_2026-11-18"
 C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
-    "B44-front": "4ae11c8b81c334b0a0ced5d0ce3b7a64c98c064b",
+    "B44-front": "eba6bf8058b7420b26455c297833d60ae1569126",
     "D3": "9c9522a9cc16dbf322d78dab67cb7f1266a05bc3",
-    "D4": "413fdd4cea6a489315c0171cf6623e289ed842f8",
-    "D8": "7c0440f471a6ca3df0068f98ec0fe3ee5348b9a6",
-    "D9": "98066ba5756130d9dbfb3011d887145fdb37fb9d",
-    "C8": "f28a2ebf4baaeb26559ee3d01f194e57cd21b3e0",
+    "D4": "a1e6d200fddce1b5e5a416d0132e31f7f46f21b0",
+    "D8": "5df99210a99a84b515dd10e314bf8f294a46d7f2",
+    "D9": "c1ff444fe5b7a6bee62da029870e2b62aaec7b22",
+    "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
     "B54": B,
     "B46": B,
@@ -48,6 +48,10 @@ LOCAL = {
     "jumps": "review_loop/check_review.py",
     "probes": "probes/check_probes.py",
     "equal": "probes_check/check_equal.py",
+    "frame_rows": "frame_rows/check_rows.py",
+    "relative": "relative/check.py",
+    "mixed": "mixed_identity/check.py",
+    "passive_axes": "passive_axes/check.py",
     "stationary": "stationary/check_passive.py",
     "mass": "mass/check.py",
     "refinement": "refinement/check_refinement.py",
@@ -66,14 +70,14 @@ LOCAL = {
 }
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
-    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners",
+    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout",
     "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell",
-    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div",
+    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
-          "addresses diagonal_counter longitudinal subcritical three",
-    "D9": "metric tail_free tail_counter",
-    "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks",
+          "addresses diagonal_counter longitudinal subcritical three golden",
+    "D9": "metric tail_free tail_counter compact_threshold",
+    "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks ring cubic_faces raw_scale",
     "C12": "check",
     "B54": "odd",
     "B46": "exact step",
