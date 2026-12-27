@@ -725,3 +725,9 @@ moving charge flux sign verified. Wrong sign fails. Static speed grows as h^(-3/
 wave divergence and two moving normals verified with shift. Frozen multiplier leaves a nonzero square
 27 clock projection derivatives vanish at rest. Nonzero shift gives a nonzero derivative
 40 exponent choices. At speed h^(1/2), transition costs h^(1/8) with beta=7/8, h^(-1/4) with beta=3/4
+== exchange_edge.py ==
+cap eigenvalues verified. Full punctured ball gives 0 inside and 4*l^3/(3*x^3) outside in axial units
+finite axial sums (signed, absolute), n=8,16,32,48 [(0.95537, 22.87081), (1.54967, 25.50483), (1.98354, 28.12899), (2.1637, 29.74884)]
+seam. All 9 values and normal derivatives agree. Omitting time correction fails. Relative acceleration -4*pi*rho
+tilted slice and all four gauge components verified. Spatial velocity unchanged, wrong sign fails
+fixed powers after subtracting the stationary field. First derivative 99/100 slice energy 1
