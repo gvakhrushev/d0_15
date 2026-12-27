@@ -230,3 +230,8 @@ null Ricci + zero screen: kernel 4; slice momentum + zero screen: kernel 1
 beta 0 h-powers for old L2 / new L2 / scaled H^-1 squared -1 0 0
 beta 1/4 h-powers for old L2 / new L2 / scaled H^-1 squared -1/2 1/2 1/2
 two phase probes, smaller Gram entry -sin(1/16)*cos(1/16) + 1/16
+== exchange_scales.py ==
+803: 64 TT energy entries exact including sign, boost and gauge
+801: projected connection rank 6 in null, spacelike and temporal tests
+808-810: ranks without centres, with centres, then with spin 42 45 48
+794-795: 16 exact saturated chains, 818: 18 harmonic radial ratios
