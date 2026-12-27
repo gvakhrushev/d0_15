@@ -1,0 +1,59 @@
+--- check_dimension.py ---
+affine n=64 d=4 fixed=4/3 box=4/3
+affine n=64 d=5 fixed=2/75 box=1/150
+n=64 d=2..9 both signs; null + refusal compatible only with d=4
+affine n=256 d=4 fixed=8/3 box=8/3
+affine n=256 d=5 fixed=4/75 box=1/300
+n=256 d=2..9 both signs; null + refusal compatible only with d=4
+--- check_calibration.py ---
+96 coefficients, ranks 47 80 92 95 96; off-plane addition detected only with mixed projectors
+interpolation nodes=5625 downward closed
+original 148 secants per preparation, cases=80 y-error<=32/n^4
+--- check_twotests.py ---
+64 old 67 -8/9 8/9
+64 A 68 -8/9 8/9
+64 B 67 -8/9 8/9
+64 old 67 -4/3 4/3
+64 A 68 -4/3 4/3
+64 B 67 -4/3 4/3
+256 old 67 -8/9 8/9
+256 A 68 -8/9 8/9
+256 B 67 -8/9 8/9
+256 old 67 -4/3 4/3
+256 A 68 -4/3 4/3
+256 B 67 -4/3 4/3
+--- check_orientation.py ---
+768 rational raw y cancellations; all 6 planes, 4 corners, both loop orders, both K profiles
+both signs of original y readings on 24 non-flat corner preparations
+--- check_symbol.py ---
+loops=48 Laurent variables=4 metric entries=10 rows=41x5 joined=74x9 exact
+controls: cos=1/3 rank=8 T4=17/81; zero rank=8; pi hides F; missing loop detected
+--- check_sparse.py ---
+48 signed orders: identities (1),(3), rectangle for m=2,4,6,16 verified in formal first order
+levels (3, 6, 12, 24, 48, 96, 192, 384, 768) 16 times right slopes 1/4 1/2 3/4 1 3/4 1/2 1/4 0
+levels (3, 5, 9, 17, 33, 65, 129, 257, 513) 16 times right slopes 1/8 1/4 3/8 1/2 5/8 3/4 7/8 1
+--- check_shear.py ---
+n=64 layer=1 c=1 power=1 K31=-32 omega31=-1/2 y67=0 rejected=[31, 38, 55, 62]
+n=64 layer=0 c=1 power=2 K31=1 omega31=1/64 y67=-1/512 rejected=[31, 38, 55, 62]
+n=64 layer=2 c=3 power=1 K31=0 omega31=0 y67=3/16 rejected=[67, 71]
+n=256 layer=1 c=1 power=1 K31=-128 omega31=-1/2 y67=0 rejected=[31, 38, 55, 62]
+n=256 layer=0 c=1 power=2 K31=1 omega31=1/256 y67=-1/2048 rejected=[31, 38, 55, 62]
+n=256 layer=2 c=3 power=1 K31=0 omega31=0 y67=3/16 rejected=[67, 71]
+n=1024 layer=2 c=1 power=1 K31=0 omega31=0 y67=1/16 rejected=[67, 71]
+four bases, 60 local preparations, each with 148 integer comparisons
+--- check_record.py ---
+dimension n=64 k=-1..5 both signs; sole pass 66 at k=3; 67/slots=16/9
+contrasts n=64 all j=1,2,3 both signs: row 66 fails then passes
+cusp n=64 all 148 pass; max/slots=0; S/h=2
+affine n=64 missed=66 both signs; S=0
+dimension n=256 k=-1..5 both signs; sole pass 66 at k=3; 67/slots=32/9
+contrasts n=256 all j=1,2,3 both signs: row 66 fails then passes
+cusp n=256 all 148 pass; max/slots=0; S/h=2
+affine n=256 missed=66 both signs; S=0
+vacuum n=64 missed=[] both signs; 0<S/h^2<64
+vacuum n=256 missed=[] both signs; 0<S/h^2<64
+material n=64 missed=[] both signs; 0<S/h^2<64
+material n=256 missed=[] both signs; 0<S/h^2<64
+removed n=64 missed=[1, 5] both signs; 0<S/h^2<64
+removed n=256 missed=[1, 5] both signs; 0<S/h^2<64
+straight products 1:4 checked on both rulers and both orientations

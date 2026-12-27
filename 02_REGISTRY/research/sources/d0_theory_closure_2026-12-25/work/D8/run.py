@@ -1,0 +1,45 @@
+"""Recompute D8 checks without altering recorded output. Run with python3 -B."""
+
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SUITE = (
+    "dimension",
+    "calibration",
+    "twotests",
+    "orientation",
+    "symbol",
+    "sparse",
+    "shear",
+    "record",
+)
+
+
+def check(case):
+    env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "PYTHONHASHSEED": "0"}
+    filename = f"check_{case}.py"
+    process = subprocess.run(
+        [sys.executable, "-B", filename],
+        cwd=HERE,
+        env=env,
+        stdout=subprocess.PIPE,
+        text=True,
+        check=True,
+    )
+    return f"--- {filename} ---\n{process.stdout.rstrip()}\n"
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Re-run with assertions enabled.")
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for output in pool.map(check, SUITE):
+            print(output, end="", flush=True)
+
+
+if __name__ == "__main__":
+    main()
