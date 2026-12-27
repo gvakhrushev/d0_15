@@ -354,3 +354,12 @@ Second moment versus occupied residue fraction: exact
 45+29 rows, common ranks 36 / 38 / 39, relative rank 29, two stationary forms: exact
 Cusp, 1332 signed integer checks, worst fraction 2.399855401111977e-09
 Centered blocks, three integer levels and all three diverging fourth moments: exact
+--- check_golden.py ---
+slots=3 Vx=0 wrong returns=7 gap>=81682/10^6 before rounding
+slots=3 Vx=1 wrong returns=7 gap>=81682/10^6 before rounding
+slots=3 Vx=2 wrong returns=5 gap>=81682/10^6 before rounding
+slots=4 Vx=1 wrong returns=34 gap>=13732/10^6 before rounding
+slots=4 Vx=2 wrong returns=27 gap>=13732/10^6 before rounding
+slots=3 pairings=15 surviving anchor checks=960 all checks=2
+slots=4 pairings=15 surviving anchor checks=960 all checks=2
+extra memory: 8 roles, 4096 starts; post-loss central generator fails both tests

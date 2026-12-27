@@ -54,6 +54,7 @@ SUITE = (
     "longitudinal",
     "addresses",
     "three",
+    "golden",
 )
 
 
