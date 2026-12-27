@@ -235,3 +235,8 @@ two phase probes, smaller Gram entry -sin(1/16)*cos(1/16) + 1/16
 801: projected connection rank 6 in null, spacelike and temporal tests
 808-810: ranks without centres, with centres, then with spin 42 45 48
 794-795: 16 exact saturated chains, 818: 18 harmonic radial ratios
+== exchange_witten.py ==
+831,834: Clifford relations exact, real Gram I6, ADM traces 4 0 0 0
+833: Kelvin reflection in dimension 3, gradient-square weight a^2/|x|^2
+837: arbitrary finite boost cancels before estimating components
+829: finite budget check, non-uniform diagonal countercheck exact
