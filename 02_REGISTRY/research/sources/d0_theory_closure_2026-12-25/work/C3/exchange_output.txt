@@ -652,3 +652,11 @@ B19 n 12 atoms 7123 |V(z)|/z^2 interior, edge 0.149709 0.020334 reversed dipole 
 price h^3/2 value h^3 weighted curvature h^1
 price h^9/2 value h^6 weighted curvature h^7
 slow term direct/lifted exponents -1 5
+== exchange_proper.py ==
+clock identity error 0 mass psi*sig shift omission detected
+spatial Riemann identities 729 Bianchi pairs 81 reversed curl failures 80
+tilted time matrix determinant 170 all leading minors positive
+static Schwarzschild Ricci zero, tidal limit xx -58496*c/14739 unit lapse x^2 Ricci -64/289
+Newton average and retarded Hessian exact, p=3 lower bound grows as J^(2/3)
+binomial time orders m=0..79, no terms below 2
+early shells through h=2^-64, sums <2 and <=2h+4t/3 (normalized)
