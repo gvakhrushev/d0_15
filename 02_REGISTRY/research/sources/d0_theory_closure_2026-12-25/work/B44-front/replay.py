@@ -8,7 +8,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 STUDIES = ("dimension", "d3", "d3b", "anti", "gain", "balance",
-           "window", "s_bridge", "mass")
+           "window", "null_front", "s_bridge", "mass")
 
 
 def main():
