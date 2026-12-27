@@ -18,6 +18,7 @@ SUITE = (
     "record",
     "cone",
     "sheets",
+    "vanish",
 )
 
 

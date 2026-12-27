@@ -72,3 +72,8 @@ cone n=256 affine rows 68,66,69 both signs, |signal|/cap=125/144
 cone n=256 affine rows 68,66,69 both signs, |signal|/cap=125/96
 cone n=1024 affine rows 68,66,69 both signs, |signal|/cap=125/144
 cone n=1024 affine rows 68,66,69 both signs, |signal|/cap=125/96
+--- check_vanish.py ---
+two K blocks: mean ranks 4+4, alternating rank 0; trace=3, resonance ranks 8/9 -> 5/5
+both null orientations: [V_r,V_t]=0; Q=(p^2+q^2)/2+3(f^2+g^2)
+n=64: alternating pair 148 signs pass, max normalized=0; one-site change first seen from adjacent node, both sides (7, 7)
+n=256: alternating pair 148 signs pass, max normalized=0; one-site change first seen from adjacent node, both sides (7, 7)
