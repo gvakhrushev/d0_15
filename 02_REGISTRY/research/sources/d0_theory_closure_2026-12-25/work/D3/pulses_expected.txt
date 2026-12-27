@@ -1,0 +1,8 @@
+14 independent readings / 228 inputs; 192+16+6 integral relations; remaining minor unit
+96 distinct opposite-word trials per meter kill all moments
+flat cubic exact through degree two; each reference site needed for the full quotient
+n 64 both sides of 4 thresholds; cubic yes, D8 no, sign-changing O(h^2) yes
+n 256 both sides of 4 thresholds; cubic yes, D8 no, sign-changing O(h^2) yes
+n 1024 both sides of 4 thresholds; cubic yes, D8 no, sign-changing O(h^2) yes
+n 4096 both sides of 4 thresholds; cubic yes, D8 no, sign-changing O(h^2) yes
+D3 pulses OK
