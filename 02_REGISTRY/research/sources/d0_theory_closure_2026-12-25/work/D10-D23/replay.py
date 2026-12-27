@@ -34,6 +34,8 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "one_start": "one_start/check.py",
+    "phases": "role_phases/check.py",
     "roles": "roles/check_roles.py",
     "order": "role_audit/check_order.py",
     "two": "roles/check_two.py",
