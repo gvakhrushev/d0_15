@@ -301,3 +301,12 @@ kinematic check only: flat metric, expanding first axis, T=1
 986: 1/h= 64 mean=44.0000000 count+=44 count-=44
 986: 1/h=128 mean=89.0000000 count+=89 count-=89
 axial ray: each full leg dt in [h,2h], |d log E| integrated = h
+== exchange_carry.py ==
+995: exact Clifford contraction, all 18 jets of a symmetric B
+994: (Delta-K^2)S^2 = 4*S*|Dchi|^2 + 2*|DS|^2; 988,998: 336,756
+two ends, Schwarzschild M=1, energies divided by 4*pi
+r0=1.950 spin=1 dot_energy=0.013034660 Q=0.638249882 defect<2e-9 omitted_term=0.0030731
+r0=1.800 spin=1 dot_energy=0.027048903 Q=0.877703306 defect<2e-9 omitted_term=0.0067107
+r0=1.625 spin=1 dot_energy=0.029525330 Q=0.983239686 defect<2e-9 omitted_term=0.0088586
+r0=1.510 spin=1 dot_energy=0.029652087 Q=0.999904861 defect<2e-9 omitted_term=0.0092549
+128/256 nodes agree within 1e-10; s^4<=N at all nodes
