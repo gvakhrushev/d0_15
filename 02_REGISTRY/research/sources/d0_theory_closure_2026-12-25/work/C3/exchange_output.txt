@@ -494,3 +494,8 @@ global 256/512 quadrature agreement <2e-9; finite tests only
 1455  poles 2 trace 1722112/158203125 off-diagonal 2076928/1423828125
 1455  poles 3 trace 2398883872000/6351461955384057 off-diagonal 68667424000/2117153985128019
 1458  integral/pi 777728/2078505 integral 1.175510557488
+== exchange_conform.py ==
+1467/1475  scale powers 4,0,-4; tr(DY^2), |DY|^2 69 79
+1481/1487/1488/1494  corrected ranks 2,2,2,2; reversed sign 3,3,3,3
+1493  curved variation div(P_dot) 31/32 -3/4 -1/8 connection terms required
+1495  five moving terms sum 49450/14161
