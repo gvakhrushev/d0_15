@@ -509,3 +509,12 @@ n=  4  log(h_J)=3.992208  J*e^(3/2)=0.2500000  log10(e*h_J^-4*8^J)=9.1542e+02
 n=  8  log(h_J)=7.999024  J*e^(3/2)=0.1250000  log10(e*h_J^-4*8^J)=2.9575e+04
 n= 32  log(h_J)=31.999985  J*e^(3/2)=0.0312500  log10(e*h_J^-4*8^J)=3.0303e+07
 n=128  log(h_J)=128.000000  J*e^(3/2)=0.0078125  log10(e*h_J^-4*8^J)=3.1030e+10
+== exchange_integral.py ==
+1549  period 1/64 V(r)/r^3 / pi 191/768 r*ratio vs unit 0.99481191
+1549  period 1/1024 V(r)/r^3 / pi 191/768 r*ratio vs unit 0.99479175
+1549  period 1/262144 V(r)/r^3 / pi 191/768 r*ratio vs unit 0.99479167
+1557/1558  units 4*pi, A^2 1/5 H0(db,db) 1/6 P(db,db) -1/5
+1562  K=0, integral P^2 4/5 Z'(0) -2/5
+1571/1575  commutator 4/7 2 8/7 metric derivative -28 scalar shortcut -202/7
+1572-1578  six integrated exponents 1 1 1 1 2 2
+1583/1584  end 22 frozen decay 1478766249/67108864 moving correction -11883749/335544320
