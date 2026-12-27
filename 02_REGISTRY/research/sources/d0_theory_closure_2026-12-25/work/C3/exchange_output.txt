@@ -417,3 +417,10 @@ No lattice time evolution assumed in these checks.
 1/64 32768.176777 3.795079 3.021156 0.041575 -0.049087 -1.178097
 1/256 2097152.176777 3.794656 3.021156 0.041661 -0.049087 -1.178097
 all identities exact; deleting any displayed correction fails
+== exchange_track.py ==
+1271,1274,1279: exact in 15 full 4D jets, N_t=0,+/-1000000, nonzero trace terms
+1270: 45 geodesic components, E=5/4, E+|U|^2/E=2E-1/E=17/10
+h=1/8: required/instantaneous flux at rest = 1.8777506
+h=1/16: required/instantaneous flux at rest = 1.9679693
+h=1/64: required/instantaneous flux at rest = 1.9979676
+h=1/256: required/instantaneous flux at rest = 1.9998729
