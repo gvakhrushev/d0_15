@@ -499,3 +499,13 @@ global 256/512 quadrature agreement <2e-9; finite tests only
 1481/1487/1488/1494  corrected ranks 2,2,2,2; reversed sign 3,3,3,3
 1493  curved variation div(P_dot) 31/32 -3/4 -1/8 connection terms required
 1495  five moving terms sum 49450/14161
+== exchange_critical.py ==
+1518  divided equation, coefficient of Y R + 2*b*n
+1521/1522  spatial and time terms -69 -14 -44 24 -112 -8 112 -21 sum -132
+1524  periodic mean 244/9 principal 959/36 remainder 17/36
+1535/1536  det 951/640 outer signs -5.0513445 0.9433063
+n=  2  log(h_J)=1.939988  J*e^(3/2)=0.5000000  log10(e*h_J^-4*8^J)=2.4325e+01
+n=  4  log(h_J)=3.992208  J*e^(3/2)=0.2500000  log10(e*h_J^-4*8^J)=9.1542e+02
+n=  8  log(h_J)=7.999024  J*e^(3/2)=0.1250000  log10(e*h_J^-4*8^J)=2.9575e+04
+n= 32  log(h_J)=31.999985  J*e^(3/2)=0.0312500  log10(e*h_J^-4*8^J)=3.0303e+07
+n=128  log(h_J)=128.000000  J*e^(3/2)=0.0078125  log10(e*h_J^-4*8^J)=3.1030e+10
