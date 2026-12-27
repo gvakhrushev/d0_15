@@ -32,6 +32,10 @@ SUITE = (
     "flat_double",
     "scalar",
     "scalar_alias",
+    "bianchi",
+    "impulse_identities",
+    "impulse",
+    "impulse_shear",
 )
 
 

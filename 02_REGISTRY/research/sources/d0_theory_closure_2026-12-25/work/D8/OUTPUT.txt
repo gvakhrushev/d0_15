@@ -181,3 +181,32 @@ n=1024 all 888 probes passed, trace-free parts zero, lost sign costs 2
 --- check_scalar_alias.py ---
 Child basis size 20 first remainder degree 4, second remainder 0
 Parent ideal is the unit ideal, pairs [(x0, x1), (x0, x2), (x0, x3), (x1, x2)]
+--- check_bianchi.py ---
+shifted exterior product: both product rules exact, premature removal of shifts rejected
+trace=False, shape=(256, 90), exact nullity=0
+trace=True, shape=(256, 126), exact nullity=20
+--- check_impulse_identities.py ---
+48 ordered signed loops: 16 frame, 24 spin and 4 inlet identities exact per ruler
+Only J01, X1/01, X2/02, X3/03 and inlet 0 can have nonzero coefficients
+--- check_impulse.py ---
+n=64, 65 sites x 148 original comparisons, max/threshold=0.0076090495
+n=64, calibrated products and children exact checks, integrated transverse pulse=1/4
+n=1024, 19 sites x 148 original comparisons, max/threshold=0.0077590942
+n=1024, calibrated products and children exact checks, integrated transverse pulse=1/4
+n=65536, 19 sites x 148 original comparisons, max/threshold=0.0078057316
+n=65536, calibrated products and children exact checks, integrated transverse pulse=1/4
+n=65536, t=2, omit correction 1, both sides reject [22, 29, 31, 46, 53, 55]
+n=65536, t=1, omit correction 2, both sides reject [1, 5]
+--- check_impulse_shear.py ---
+n=64 null-step row (2, 1), both refuse coordinate 15, half-difference/gain=8
+n=64 null-step row (1, 2), both refuse coordinate 15, half-difference/gain=-8
+n=64 null-step row (-2, 1), both refuse coordinate 15, half-difference/gain=-8
+n=64 null-step row (1, -2), both refuse coordinate 15, half-difference/gain=8
+n=1024 null-step row (2, 1), both refuse coordinate 15, half-difference/gain=128
+n=1024 null-step row (1, 2), both refuse coordinate 15, half-difference/gain=-128
+n=1024 null-step row (-2, 1), both refuse coordinate 15, half-difference/gain=-128
+n=1024 null-step row (1, -2), both refuse coordinate 15, half-difference/gain=128
+n=65536 null-step row (2, 1), both refuse coordinate 15, half-difference/gain=8192
+n=65536 null-step row (1, 2), both refuse coordinate 15, half-difference/gain=-8192
+n=65536 null-step row (-2, 1), both refuse coordinate 15, half-difference/gain=-8192
+n=65536 null-step row (1, -2), both refuse coordinate 15, half-difference/gain=8192
