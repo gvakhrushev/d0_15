@@ -1,0 +1,16 @@
+"""Reproduce the deterministic finite parts of the D9 proof."""
+
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main():
+    here = Path(__file__).resolve().parent
+    for filename in ("check_geometry.py", "check_corners.py", "check_range.py"):
+        print(f"--- {filename} ---", flush=True)
+        subprocess.run([sys.executable, "-B", str(here / filename)], check=True)
+
+
+if __name__ == "__main__":
+    main()

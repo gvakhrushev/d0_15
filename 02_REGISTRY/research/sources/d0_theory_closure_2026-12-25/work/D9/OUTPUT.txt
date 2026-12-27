@@ -1,0 +1,26 @@
+--- check_geometry.py ---
+Ricci from Christoffel: R=0, (1+x^0)^2 G00=15/4, matter=0
+active bases: 433 distinct words of up to two unit shears, raw frames fit, all delivered entries exceed 10 in modulus
+even lattice index=2; 0,4,8 interpolation determinant=64; 81 tensor monomials
+exact Gram expansion and rank-one split up to boost factor 2^80
+--- check_corners.py ---
+48 affine corners: shift nonzero, inverse frame and rank-one identity exact
+48 ordered loops: Gram cancellation, reversal and even/odd translation exact
+active tests: 240 primitive pairs; confluent determinant unit=B**(-8); order=14
+24 exact angular secant pairs on both orientations
+--- check_range.py ---
+120 exact pairs of secants including t=2/M
+n=64 constant, t=2/M: 148 original integer differences = 0
+n=64 compression: original guard = threshold reserve
+n=64 singular: original guard = threshold reserve
+n=64 singular: 167 exact output matrices, min |v|>54, all saturated signs cancel
+n=64 conformal: original guard = threshold reserve
+n=64 conformal: 167 exact output matrices, min |v|>30, all saturated signs cancel
+n=256 constant, t=2/M: 148 original integer differences = 0
+n=256 compression: original guard = threshold reserve
+n=256 singular: original guard = threshold reserve
+n=256 singular: 167 exact output matrices, min |v|>990, all saturated signs cancel
+n=256 conformal: original guard = threshold reserve
+n=256 conformal: 167 exact output matrices, min |v|>30, all saturated signs cancel
+n=19342813113834066795298816 constant, t=2/M: 148 original integer differences = 0
+n=19342813113834066795298816 compression: original guard = inlet bound
