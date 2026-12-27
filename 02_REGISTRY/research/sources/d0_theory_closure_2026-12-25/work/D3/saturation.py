@@ -49,7 +49,7 @@ def check_blocking(A):
         assert -L<=x<=L
         return F(2*(L*T+int(x*T))-2*L*T,2*T)
     k = int(A[1,i]*A[2,j]-A[1,j]*A[2,i]) % 3
-    for T in (4**19,16**19):
+    for T in (4**12*2,16**12*4):
         z = value((C**k*B)[a,l],T)-value((C**(-k)*B)[a,l],T)
         assert (1-z*z/(s*s))**2 == 0
     return i,j
