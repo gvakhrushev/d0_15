@@ -447,3 +447,12 @@ timelike symbol positive, principal symbol zero for aligned null transport
 1314 layers=8  L3^3=5.577414  max=1.345841  sum=3.865014  grad=0.905952
 1314 layers=64  L3^3=5.609038  max=1.345888  sum=7.356203  grad=1.581297
 1314 layers=512  L3^3=5.609590  max=1.345888  sum=11.001289  grad=2.272172
+== exchange_drift.py ==
+1339: 81 angular means zero, including four equal indices
+1342 c=0.250000 bulk=1.68589613 normal=1.16872848 GB=0.51716765 |difference|<5e-11
+1342 c=0.062500 bulk=0.47766748 normal=0.32219542 GB=0.15547207 |difference|<5e-11
+1342 c=0.015625 bulk=0.12355319 normal=0.08262236 GB=0.04093083 |difference|<5e-11
+1342 c=0.003906 bulk=0.03115873 normal=0.02078866 GB=0.01037008 |difference|<5e-11
+1352: exact integrated terms 18304/77175 -195904/1528065 236672/7640325 -317392/2546775 -2656/231525 -14368/231525 29648/509355 sum=0
+1361,1363,1364: 12 exact jets, nonzero divergence term. Spikes +/-10^6 cancel at fixed d_t k.
+Negative control: fixing d_tt B instead changes Ric(normal,normal) and spatial current for all 3 seeds.
