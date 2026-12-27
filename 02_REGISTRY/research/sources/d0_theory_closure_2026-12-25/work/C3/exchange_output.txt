@@ -714,3 +714,9 @@ shift-independent initial block verified. Trace determinant -2
 weighted energy minus initial 749568/175175 positive endpoint 524288/255255
 64 box derivatives. Early work exponents 523/75 12
 proper clock. Rest metric unchanged, third time derivative coefficient 2*f'*g00
+== exchange_onlytime.py ==
+Gamma-Gamma. 10 independent variations agree with -D*Einstein. Affine correction verified
+144 LL variations. Charge N^3/4. Correct flux cancels the volume source, reversed sign fails
+time row and wave energy identities verified. Omitting the lapse derivative fails
+smallest positive powers, integrated core and blow-up 3/4 1/8
+dyadic absorption verified on 39 ranges. beta=2/3 loses a strict power at the chosen radius
