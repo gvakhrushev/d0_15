@@ -328,3 +328,14 @@ No bound for later slices is inferred from these probes.
 1049: inserted Kelvin dipole 0.001 changes normalized z moment by -0.002
 1055: beta=1/3, delta=1/10 gives m^(3/10); beta=2/5 fails this bound
 These tests do not simulate nonlinear stability or repeated exchanges.
+== exchange_restart.py ==
+1068: time exponent 5/6 for L4, 1 for L6 (endpoint fails this argument)
+1079,1080: lower coefficient 7/36, retained 1/6 for power 6, 0 for 3
+1065: round cylinder r=3m/2, tr K=0, R=|K|^2, W^2=48 m^2/r^6 exact
+ell=0.25000000 base W2 integral=0.8028561 mean multiplicity=2.727947 lifted=2.1901487 Q=0.2633745
+ell=0.03125000 base W2 integral=0.1024398 mean multiplicity=21.379871 lifted=2.1901487 Q=0.2633745
+ell=0.00195312 base W2 integral=0.006404542 mean multiplicity=341.968044 lifted=2.1901487 Q=0.2633745
+ell=0.00006104 base W2 integral=0.0002001422 mean multiplicity=10942.963646 lifted=2.1901487 Q=0.2633745
+1084: conformal Dirichlet integrand identity exact, including divergence and Delta f
+1061: constant field, width r/5, width r^2 give r^3, 1/5, r respectively
+The quotient and artificial time windows do not determine the B19 lifetime.
