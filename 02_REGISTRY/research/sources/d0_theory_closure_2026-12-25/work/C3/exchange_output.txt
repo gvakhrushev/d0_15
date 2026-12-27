@@ -708,3 +708,9 @@ dyadic sums tested 5900 including zero and both sides of w*A=d
 line. M^3/w=1/16 and M^4/w=M/16. Dyadic harmonic lower bound verified
 retarded shells. 38910 lattice sites. Five widths verified
 physical powers in (2640) at eps=1/300 299/60 179/60 74/75
+== exchange_h1.py ==
+LL. Symmetric Hessian cancels in all 4 columns. Non-gradient control fails.
+shift-independent initial block verified. Trace determinant -2
+weighted energy minus initial 749568/175175 positive endpoint 524288/255255
+64 box derivatives. Early work exponents 523/75 12
+proper clock. Rest metric unchanged, third time derivative coefficient 2*f'*g00
