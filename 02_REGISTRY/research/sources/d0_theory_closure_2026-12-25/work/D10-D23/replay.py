@@ -37,6 +37,7 @@ LOCAL = {
     "roles": "roles/check_roles.py",
     "order": "role_audit/check_order.py",
     "two": "roles/check_two.py",
+    "independence": "roles/check_independence.py",
     "visible": "role_check/check_roles.py",
     "dimension": "dimension/check.py",
     "price": "price/check_price.py",
@@ -45,6 +46,7 @@ LOCAL = {
     "issued": "bianchi/check_covariance.py",
     "jumps": "review_loop/check_review.py",
     "probes": "probes/check_probes.py",
+    "equal": "probes_check/check_equal.py",
     "stationary": "stationary/check_passive.py",
     "mass": "mass/check.py",
     "refinement": "refinement/check_refinement.py",
@@ -149,7 +151,8 @@ def main():
         if not args.sources:
             script = HERE / LOCAL[name]
             extra = ["--issued"] if name == "issued" else []
-            report = {"issued": "issued_expected.txt", "two": "two_expected.txt"}
+            report = {"issued": "issued_expected.txt", "two": "two_expected.txt",
+                      "independence": "independence_expected.txt"}
             expected = script.with_name(report.get(name, "expected.txt"))
             if not check(script.parent, script.name, extra, expected.read_text(), name):
                 failed.append(name)
