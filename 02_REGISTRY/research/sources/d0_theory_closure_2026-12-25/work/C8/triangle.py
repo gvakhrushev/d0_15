@@ -210,14 +210,14 @@ def measured():
               f" {np.max(abs(third))/t**2:23.9f}")
 
 
-def original():
+def original(frame_fn=frame):
     site = np.indices((3, 3, 3, 1)).reshape(4, -1).T
     halo = np.indices((5, 5, 5, 1)).reshape(4, -1).T-np.array([1, 1, 1, 0])
     print("27 sites for active W. Maximum original residuals, 48 loops and both meters.")
     for i in (16, 17, 31):
         rec = Record(i)
         h = 2.**(-i)
-        E0, phi = frame(i, halo)
+        E0, phi = frame_fn(i, halo)
 
         def at(x):
             d = np.rint(x[..., :3]/h).astype(int)+1
