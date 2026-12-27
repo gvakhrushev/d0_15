@@ -298,3 +298,20 @@ no correction [[3, 7, 17, 18, 19, 20, 23, 24, 25, 26, 28, 34, 39, 41, 42, 43, 44
 phase 1 frequencies 78 orbits 26 rational rank 120 denominator 31920 rows 30720 exact residual zero
 j 17 five full issued stars, peak/slots < 1/40
 no correction [[2, 6, 17, 18, 19, 20, 23, 24, 25, 26, 28, 33, 34, 41, 42, 43, 44, 47, 48, 49, 50, 52, 57, 58], [2, 6, 17, 18, 19, 20, 23, 24, 25, 26, 28, 33, 34, 41, 42, 43, 44, 47, 48, 49, 50, 52, 57, 58]]
+--- check_resonance.py ---
+48 words, Laurent coefficients verified 240
+All 164 origin couplings agree in a non-diagonal frame
+Common and relative ranks [(35, 29), (36, 29), (36, 29), (36, 29), (35, 29)]
+Null counterexample of order 3 28 32
+Three nonzero sines, first coefficient and D(4-7D) exact
+--- check_regular.py ---
+56 distinct degrees below 181; metric, curvature, connection and wave exact
+64 (0, 0, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+64 (4, -2, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+64 after removing both fields and changing the internal solution [[0, 1, 4, 5], [0, 1, 4, 5]]
+256 (0, 0, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+256 (16, -8, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+256 after removing both fields and changing the internal solution [[0, 1, 4, 5], [0, 1, 4, 5]]
+1024 (0, 0, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+1024 (64, -32, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+1024 after removing both fields and changing the internal solution [[0, 1, 4, 5], [0, 1, 4, 5]]

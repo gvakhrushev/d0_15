@@ -46,6 +46,8 @@ SUITE = (
     "stored_temporal",
     "stored_transfer",
     "stored_wave",
+    "resonance",
+    "regular",
 )
 
 
