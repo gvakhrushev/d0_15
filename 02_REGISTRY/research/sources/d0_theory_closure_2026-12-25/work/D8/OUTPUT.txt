@@ -112,3 +112,7 @@ all 16 metric equations: residual 0mu=0 and ij=(9 delta_ij-6) beta^2/f^2; diverg
 from Levi-Civita connection: 2 f^8 Ric00=9 beta^2, 2 f^5 wave(Phi)=-3 beta^2
 all 16 metric equations: residual=diag(-3/f^6,-3/f^2,3,3) beta^2, divergence=wave(Phi)=0
 two metrics x 3 phases: 24 angular zeros each; all 48 shifts; shear coefficients (-3,-3,6) and (2,-1,-1)
+--- check_straight.py ---
+endpoint identity exact; static angular gap 2; cone longitudinal gaps 175/148 7/5 175/148 7/5
+48 loops: mixed derivatives K, y versus 16 D and phi, exact Laurent identity
+two rulers: 3 metrics x 4 supports, ranks 42/42; omit straight 38; all pi 33

@@ -21,6 +21,7 @@ SUITE = (
     "vanish",
     "static",
     "static_law",
+    "straight",
 )
 
 
