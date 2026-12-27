@@ -743,3 +743,10 @@ time dependent slope term and moving projection agree. Omitting either correctio
 9 dyadic windows of a unit square pulse. Weighted square bound < 9. Unweighted maximum average > 3
 L1 flux error 1/n times a speed pulse can cost 1. Clipping inequality checked on 175 pairs
 variable-time weight and ordered double integral agree. Reversed order fails
+== exchange_outercut.py ==
+Gamma Gamma pencil for 3 backgrounds, 6 directions and 10 entries: 180 exact. Omitting the second term fails on 141
+complementary minor with shift and integrated 8*pi*q/N^2 verified
+moving flux, acceleration and normalized derivative agree. Static current leaves u*L
+sample tau, mu, observation exponent, nu: 5/2 8/5 7/4 15/8 gain in the moving transition 1/8
+unweighted rescaled time power -3/8 good-time power 9/32
+p=2 allows an odd harmonic dipole. Initial monopole coefficient is +A*alpha
