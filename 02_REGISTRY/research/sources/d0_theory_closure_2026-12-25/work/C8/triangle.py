@@ -113,6 +113,8 @@ def frame(i, points):
 
 
 def storage():
+    anchor, _ = frame(16, np.zeros((1, 4), dtype=int))
+    assert np.allclose(anchor[0, 0], np.array([1., 2., 3., 16.])/16, rtol=0, atol=1.e-14)
     err = 16*amp(3)+4*amp(8)/(1-2**(-.25))
     assert err < .06
     print("Uniform bound on ||F-I||:", round(err, 9))

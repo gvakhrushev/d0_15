@@ -249,6 +249,8 @@ def frame(i, pts):
 
 
 def record():
+    anchor, _ = frame(16, np.zeros((1, 4), dtype=int))
+    assert np.allclose(anchor[0, 0], np.array([1., 2., 3., 16.])/16, rtol=0, atol=1.e-14)
     bound = 24*amp(3)+4*amp(8)/(1-2**(-.25))
     assert bound < .033
     print("Bound on spatial perturbation", round(bound, 9))
