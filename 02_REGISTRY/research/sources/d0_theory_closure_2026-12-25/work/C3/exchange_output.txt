@@ -720,3 +720,8 @@ Gamma-Gamma. 10 independent variations agree with -D*Einstein. Affine correction
 time row and wave energy identities verified. Omitting the lapse derivative fails
 smallest positive powers, integrated core and blow-up 3/4 1/8
 dyadic absorption verified on 39 ranges. beta=2/3 loses a strict power at the chosen radius
+== exchange_follow.py ==
+moving charge flux sign verified. Wrong sign fails. Static speed grows as h^(-3/4), transported speed zero
+wave divergence and two moving normals verified with shift. Frozen multiplier leaves a nonzero square
+27 clock projection derivatives vanish at rest. Nonzero shift gives a nonzero derivative
+40 exponent choices. At speed h^(1/2), transition costs h^(1/8) with beta=7/8, h^(-1/4) with beta=3/4
