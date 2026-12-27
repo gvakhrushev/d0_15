@@ -53,6 +53,7 @@ SUITE = (
     "subcritical",
     "longitudinal",
     "addresses",
+    "three",
 )
 
 

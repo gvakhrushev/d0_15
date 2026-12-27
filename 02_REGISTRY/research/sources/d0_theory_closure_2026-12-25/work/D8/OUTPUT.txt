@@ -346,3 +346,11 @@ all 15 active sets on each matrix: 60 independent difference and 60 common ranks
 --- check_addresses.py ---
 65536 words, sum 1, disjoint intervals, shifted digits, lengths [(16, 772), (17, 64764)]
 64 levels by induction: flat length 512 distinguished old lines at most 489
+--- check_three.py ---
+Clifford products and all projection identities: exact
+Fourth-order coefficient and cubic syzygy test: exact
+Full three probes, every two-probe deletion, diagonal and mixed frames: exact
+Second moment versus occupied residue fraction: exact
+45+29 rows, common ranks 36 / 38 / 39, relative rank 29, two stationary forms: exact
+Cusp, 1332 signed integer checks, worst fraction 2.399855401111977e-09
+Centered blocks, three integer levels and all three diverging fourth moments: exact
