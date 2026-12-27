@@ -1,0 +1,7 @@
+time reading plus nine boosts: det 768*g33**10
+homogeneous subsystem: all nine independent rotation columns cancel
+trace, double contraction and row 3: 28 inputs, independent phases, exact
+recover temporal skew matrix from its contraction and R+V: exact
+7 nonzero parity points, 56 children; longitudinal / transverse controls
+parity control: R+V=0 on its own does not suffice
+D4 passive identities OK
