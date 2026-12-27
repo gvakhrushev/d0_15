@@ -468,3 +468,19 @@ Negative control: fixing d_tt B instead changes Ric(normal,normal) and spatial c
 1367 h=1/256 ell/h^2=8.0 b/h=0.12500 speed=33554432 variation=32
 1367 h=1/1024 ell/h^2=16.0 b/h=0.06250 speed=2147483648 variation=64
 1381: exact solid angle flux 1 inside, 0 outside (5 spheres)
+== exchange_cap.py ==
+1389/90/91: sharp profile, 2*pi/15, 4*pi/105, 256*pi^2/315
+1397: conformal correction 4*f/W+2*|D log W|^2 exact; 1398: 22,42
+n= 3 ends=  93 capacity-vs-mass/h^3=0.0600602  failed fixed-zero flux=0.0098391
+n= 4 ends= 251 capacity-vs-mass/h^3=0.0899171  failed fixed-zero flux=0.0082455
+n= 5 ends= 485 capacity-vs-mass/h^3=0.1094649  failed fixed-zero flux=0.0062947
+n= 6 ends= 895 capacity-vs-mass/h^3=0.1229368  failed fixed-zero flux=0.0048010
+Schwarzschild m=1; delta=r_min-1.5, cap, cap_dot, |Dv|^3, F/cap, J, majorant
+    0.5 6.28318531 -0.00000000 0.41887902 0.00000000 0.00000000 0.00000000
+   0.25 4.73983530 -0.40729332 0.33042072 2.23345283 0.72542068 0.90000423
+   0.01 2.19394693 -0.09824737 0.12101239 5.72665606 0.77370786 0.98547713
+ 0.0001 1.24747589 -0.03177688 0.04598647 10.07343750 0.77376202 0.98557899
+  1e-08 0.66995375 -0.00916509 0.01447218 18.75707172 0.77376203 0.98557900
+  1e-12 0.45794703 -0.00428230 0.00696932 27.44066390 0.77376203 0.98557900
+1396: both weighted energies = cap/2; 1391: two derivatives agree within 4e-10
+global 256/512 quadrature agreement <2e-9; finite tests only
