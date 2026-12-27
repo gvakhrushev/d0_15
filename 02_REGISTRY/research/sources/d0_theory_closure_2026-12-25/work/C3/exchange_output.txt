@@ -757,3 +757,9 @@ dipole wave work per 4*pi: -483745/124416 pointwise asymmetric entries: 24
 both integrated forms symmetric. Factor 1/2 and momentum term retained
 tau, nu, lambda, lambda': 2 65/49 38/25 39/25 minimum strict margin 31/1250 tail gain at L=17 22/625
 radial Gram, degrees 0..63, max squared cosine: 27/28
+== exchange_lateslice.py ==
+lower exponent after (3032) 197/200 requested 49/50 crude tilted trace without velocity split 97/200
+tau=2, time integral powers 99/25 4 oscillatory norm power with only (2806) -301/100
+moving trace test: graph norm squared D, fixed-time maxima squared 256/315 256/105
+9 entries of the second form and the future normal agree. Omitting both product terms fails
+nested cone check up to 80 cuts. Total paid time stays below the available width at unit speed
