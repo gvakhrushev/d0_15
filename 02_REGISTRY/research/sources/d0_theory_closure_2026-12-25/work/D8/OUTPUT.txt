@@ -57,3 +57,18 @@ material n=256 missed=[] both signs; 0<S/h^2<64
 removed n=64 missed=[1, 5] both signs; 0<S/h^2<64
 removed n=256 missed=[1, 5] both signs; 0<S/h^2<64
 straight products 1:4 checked on both rulers and both orientations
+--- check_cone.py ---
+cone: 128 endpoint cases, det>=7/4, |e|<=7, |inverse|<=4
+cone: exact storage of affine steps, both curls, nonzero second difference through j=48
+cone: same developed position 15/16, different q_xx=25,49; eight positive right angles
+cone n=64: 25 x 148 signs pass, max/cap < 162258/10^12, unrounded shear |row 67|=2, rejected=[16, 38, 40, 62, 67, 71]
+cone n=256: 25 x 148 signs pass, max/cap < 867/10^12, unrounded shear |row 67|=2, rejected=[16, 38, 40, 62, 67, 71]
+cone n=1024: 25 x 148 signs pass, max/cap < 2/10^12, unrounded shear |row 67|=32, rejected=[16, 38, 40, 62, 67, 71]
+--- check_sheets.py ---
+one old receipt: V12=-2/5,2/7; opposite bits with the same c,f and initial bit
+cone n=64 affine rows 68,66,69 both signs, |signal|/cap=125/144
+cone n=64 affine rows 68,66,69 both signs, |signal|/cap=125/96
+cone n=256 affine rows 68,66,69 both signs, |signal|/cap=125/144
+cone n=256 affine rows 68,66,69 both signs, |signal|/cap=125/96
+cone n=1024 affine rows 68,66,69 both signs, |signal|/cap=125/144
+cone n=1024 affine rows 68,66,69 both signs, |signal|/cap=125/96

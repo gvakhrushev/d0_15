@@ -16,6 +16,8 @@ SUITE = (
     "sparse",
     "shear",
     "record",
+    "cone",
+    "sheets",
 )
 
 
