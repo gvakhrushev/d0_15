@@ -424,3 +424,14 @@ h=1/8: required/instantaneous flux at rest = 1.8777506
 h=1/16: required/instantaneous flux at rest = 1.9679693
 h=1/64: required/instantaneous flux at rest = 1.9979676
 h=1/256: required/instantaneous flux at rest = 1.9998729
+== exchange_compare.py ==
+1285: 48 components in 16 exact jets, including the momentum constraint
+1296-1297: variable coefficients exact; dropped commutator fails
+frequency, positive symbol with mu, H1(z0)+L2(P0), omitted lapse term
+1 8.87731 4.648968290 0.4815725
+4 67.037 2.353509040 0.6450021
+16 997.593 0.630428816 0.6589793
+64 15886.5 0.158316565 0.6598730
+256 254109 0.039590280 0.6599289
+1024 4.06566e+06 0.009897744 0.6599324
+timelike symbol positive, principal symbol zero for aligned null transport
