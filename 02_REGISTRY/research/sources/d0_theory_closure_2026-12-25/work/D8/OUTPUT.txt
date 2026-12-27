@@ -137,3 +137,10 @@ shear: time boost -4 b^2; shift f b^2 (0,-4,-2,-2)
 n=64: 16 x 148 sides pass; shear fails both signs 67,71; R,M kept 1:2 and 1:4, shift gap > h/5
 n=256: 16 x 148 sides pass; shear fails both signs 67,71; R,M kept 1:2 and 1:4, shift gap > h/5
 n=1024: 16 x 148 sides pass; shear fails both signs 67,71; R,M kept 1:2 and 1:4, shift gap > h/5
+--- check_one_name.py ---
+M2 nilpotent, ranks of ad and its powers: 2 1 0
+M2..M7 dimensions invisible to X and to (X,Y): s and 1; M3 trace witness 1
+M3 adaptive menu q=5: 15625 preparations (9225 distinct), two q-valued counters cover at most 6250
+At scale 1/32 only 5103 outputs, maximum multiplicity 7
+M3 X+Y/32: 19683 inputs decoded uniquely at denominator 1024
+Signed groups: square sums [2, 2, 2, -2], Q8 reconstruction for all 16 basis pairs

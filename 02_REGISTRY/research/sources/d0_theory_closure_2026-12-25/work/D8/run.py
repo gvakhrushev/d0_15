@@ -25,6 +25,7 @@ SUITE = (
     "words",
     "area",
     "blind",
+    "one_name",
 )
 
 
