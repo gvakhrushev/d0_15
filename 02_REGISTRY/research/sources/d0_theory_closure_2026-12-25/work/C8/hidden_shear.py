@@ -63,7 +63,7 @@ def identities():
     print("Determinant independent of the shear, F^t d=d, a cross v=-2d.")
 
 
-def mixed_rows(t, sgn, w):
+def mixed_rows(t, sgn, w, *, a=a, d=d):
     base = BASE.copy()
     base[0, :3] = 0
     D = sgn*Q
@@ -101,12 +101,13 @@ def mixed_rows(t, sgn, w):
     freq = D*d+t*a
     S, C = np.sin(freq), (1+np.cos(freq))/2
     r = np.sin(D)
-    Z = np.array([a[j]*sum(w[i]*(C[j]*S[i]-.25*r) for i in range(3)) -
-                  sum(a[i]*w[i]*(C[i]*S[j]-.25*r) for i in range(3))
+    Z = np.array([a[j]*sum(w[i]*(C[j]*S[i]-.25*r*d[i]) for i in range(3)) -
+                  sum(a[i]*w[i]*(C[i]*S[j]-.25*r*d[j]) for i in range(3))
                   for j in range(3)])
     expected = np.r_[-2j*((a@w)*S-a*(w@S)), 4j*Z/3]
     err = np.max(abs(G-expected))
     assert err < 5.e-8, (t, sgn, w, G, expected, err)
+    return G
 
 
 def all_rows():
