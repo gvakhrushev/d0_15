@@ -518,3 +518,11 @@ n=128  log(h_J)=128.000000  J*e^(3/2)=0.0078125  log10(e*h_J^-4*8^J)=3.1030e+10
 1571/1575  commutator 4/7 2 8/7 metric derivative -28 scalar shortcut -202/7
 1572-1578  six integrated exponents 1 1 1 1 2 2
 1583/1584  end 22 frozen decay 1478766249/67108864 moving correction -11883749/335544320
+== exchange_zero.py ==
+1603/1605/1607  point-density model 4/3 Riccati exact, shifted coefficient 1/4
+1612  rms oscillation, 65 scales 0.497963204
+1633/1637  k 1 0 0 curl^2 245/2 without half trace -3
+1633/1637  k 2 -1 3 curl^2 2185/28 without half trace 113
+1633/1637  k -3 4 2 curl^2 222813/58 without half trace -79
+1631  curved div(G)-Delta W-d sigma -82 10 -32
+1649/1663  m exponents 3/2 1 3/2 1 1/2 1 time loss 1 with 8/5 31/30
