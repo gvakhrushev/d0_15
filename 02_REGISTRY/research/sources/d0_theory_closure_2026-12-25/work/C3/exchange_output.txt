@@ -692,3 +692,8 @@ mixed gauge residuals 0. Pulse force / B before and after = 0, -2
 double divergence vs twice Einstein, second-jet components = 1000
 mixed radial flux tangential, normal, mean, integral/pi = -8 -8 -8 -32
 lowest powers wave, core, force = 1/2 11/2 5 (last term uses little-o)
+== exchange_retime.py ==
+clock law residual 0. Local changes alone leave -2 B. Annular force with unchanged nodal jet = -35
+9 Hessian product identities. Cubic cutoff in the new squared lapse = 0
+radial test. Nodal gradient h^2 coefficient vanishes, h^3 allowed
+slice, sphere and volume tests = 1863
