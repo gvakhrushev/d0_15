@@ -770,3 +770,8 @@ variable current, both sides 90 four nonzero corrections -825 1100 -4 -240
 radial identity on three axes, all four minors positive, dropping Y^0 fails
 double transfer 1219608 volume, divergence, time edge 6107088 8297832 -13185312 quadratic correction 282560
 retarded and advanced fluxes divided by 4 pi 4/45045 -4/45045
+== exchange_annulus.py ==
+rho exponents: squared error 1 uniform field 3/8 uniform velocity 1/8 largest local J exponent 2
+3 stationary quartics, 36 spatial moments, 30 variations, 3 charges and gauge terms exact
+time projection: -G00 3 nonzero shift, trace reversal retained
+harmonic flux 0 mass 3*a squared monopole gradient pi*a**2/(8*rho)
