@@ -210,3 +210,24 @@ n=65536 null-step row (2, 1), both refuse coordinate 15, half-difference/gain=81
 n=65536 null-step row (1, 2), both refuse coordinate 15, half-difference/gain=-8192
 n=65536 null-step row (-2, 1), both refuse coordinate 15, half-difference/gain=-8192
 n=65536 null-step row (1, -2), both refuse coordinate 15, half-difference/gain=8192
+--- check_signal.py ---
+M2, d=4: 48 signed loops, Y factor 4, scalar coefficient 6
+H, d=4: 48 signed loops, Y factor 4, scalar coefficient 6
+H plus R, d=5: 80 signed loops, Y factor 6, scalar coefficient 12
+M3, d=9: 288 signed loops, Y factor 14, scalar coefficient 56
+four spatial axes: 16 directions, E[s]=4/3, E[s^2]=8/5, signed centred moment=-8/45
+signed test on [0,3]: M(P1)=61/60, M(P16)=1.18894781
+three spatial axes: retarded front, all directional moments through order 64
+--- check_point.py ---
+paired null variables: 4*(2k+3)*tail=1, mass=1, var=1/92
+j=20 exact seed: refusals=[[64, 65], [64, 65]], other max/slots=0.11589934 log error<1e-15
+j=20 exact front: refusals=[[], []], other max/slots=1.02504005e-06
+j=44 wide seed: refusals=[[64, 65], [64, 65]], other max/slots=0.00184008965 log error<1e-15
+j=44 wide front: refusals=[[], []], other max/slots=6.08294098e-09
+j=112 wide seed: refusals=[[64, 65], [64, 65]], other max/slots=6.91317403e-12 log error<1e-15
+j=112 wide front: refusals=[[], []], other max/slots=2.28534679e-17
+j=44 remove both y at the front: both signs reject [16, 17, 22, 25, 29, 31, 38, 39, 40, 41, 46, 49, 53, 55, 62, 63]
+--- check_charge.py ---
+M2 frame det=4, G'=-2D; launcher polynomial jets at 1 exact through m=1,2,5,16,32
+M2 j=20 seed: thresholds=148, refusals=[[64, 65], [64, 65]], other max/slots=0.11589934
+M2 j=20 front: thresholds=148, refusals=[[], []], other max/slots=1.96448183e-06

@@ -36,6 +36,9 @@ SUITE = (
     "impulse_identities",
     "impulse",
     "impulse_shear",
+    "signal",
+    "point",
+    "charge",
 )
 
 
