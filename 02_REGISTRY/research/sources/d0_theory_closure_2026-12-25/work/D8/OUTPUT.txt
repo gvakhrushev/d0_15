@@ -121,3 +121,11 @@ Q8: compatible pairs of side rules 343, same-address 8, full 2, Sk19 8192
 Sk18-24: 4096 signed fillings, totals 7808 and 3072; unequal W N=427989744 perm=35065740 det=4538 changes=820909210
 Q16: all pairs differ but only 5/7 on the same address; Q8 x C2: 6/7; extra memory: 8 roles, all pairs
 post-loss event (4): Q8 3/32, D8 1/32 (without swap 3/32), Q8 x C2 3/64
+--- check_area.py ---
+weighted recoveries 171
+48 oriented loops: exact mixed angular symbol, including edge reversal
+mixed and null metric: Hessian 24, coefficient -4; derivative ranks 16,16
+4 nested children: frame, affine shift, L2 energy identities on 5460 edges
+n=64: 3 x 148 sides pass, all affine loops identical, S/h=256/259
+n=256: 3 x 148 sides pass, all affine loops identical, S/h=1024/1029
+n=1024: 3 x 148 sides pass, all affine loops identical, S/h=16384/4109
