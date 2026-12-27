@@ -660,3 +660,8 @@ static Schwarzschild Ricci zero, tidal limit xx -58496*c/14739 unit lapse x^2 Ri
 Newton average and retarded Hessian exact, p=3 lower bound grows as J^(2/3)
 binomial time orders m=0..79, no terms below 2
 early shells through h=2^-64, sums <2 and <=2h+4t/3 (normalized)
+== exchange_elliptic.py ==
+LTB radial D'' + 4*pi*grad(rho) = 0; D'' at sample 36147200000000000000000/57998064692731100928561649 reversed sign fails
+harmonic Z and 27 components of target at centre; sign failures 21
+tube residual, exact a/r mode, physical rescaling, time primitive OK
+exact shell sums 1652 naive endpoint factor 57 squared weak part/a < 2; no endpoint loss after parts
