@@ -484,3 +484,13 @@ Schwarzschild m=1; delta=r_min-1.5, cap, cap_dot, |Dv|^3, F/cap, J, majorant
   1e-12 0.45794703 -0.00428230 0.00696932 27.44066390 0.77376203 0.98557900
 1396: both weighted energies = cap/2; 1391: two derivatives agree within 4e-10
 global 256/512 quadrature agreement <2e-9; finite tests only
+== exchange_ricci.py ==
+1419  lapse cancellation exact, reversed coefficient rejected
+1448/1450  lambda 1 B_lambda 377/48 dJ 14123/384
+1448/1450  lambda 3 B_lambda 229/156 dJ 94967/27378
+1448/1450  lambda 7 B_lambda 19601/58104 dJ 355808249/562679136
+1433/1443  TT and gauge modes separated, p*=9/2
+1455  poles 1 trace 7/64 off-diagonal 0
+1455  poles 2 trace 1722112/158203125 off-diagonal 2076928/1423828125
+1455  poles 3 trace 2398883872000/6351461955384057 off-diagonal 68667424000/2117153985128019
+1458  integral/pi 777728/2078505 integral 1.175510557488
