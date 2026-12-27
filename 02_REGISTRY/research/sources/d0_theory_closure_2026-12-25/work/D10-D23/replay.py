@@ -59,6 +59,7 @@ LOCAL = {
     "twenty_four": "odd/check_twenty_four.py",
     "edge": "probes_edge/check_edge.py",
     "scales": "stationary_scales/check.py",
+    "shell": "role_shell/check_shell.py",
     "bridge": "role_bridge/check_bridge.py",
     "axes": "axes/check.py",
     "axes_symbol": "long_audit/check.py",
