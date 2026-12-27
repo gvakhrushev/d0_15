@@ -750,3 +750,10 @@ moving flux, acceleration and normalized derivative agree. Static current leaves
 sample tau, mu, observation exponent, nu: 5/2 8/5 7/4 15/8 gain in the moving transition 1/8
 unweighted rescaled time power -3/8 good-time power 9/32
 p=2 allows an odd harmonic dipole. Initial monopole coefficient is +A*alpha
+== exchange_multipole.py ==
+full nonlinear jets, Freud vs Ricci and polarized L: 32 equalities. Dropping d(g/D) fails on 32
+moving shift, 5 modes, 3 fluxes. Mean of all higher fluxes is zero
+dipole wave work per 4*pi: -483745/124416 pointwise asymmetric entries: 24
+both integrated forms symmetric. Factor 1/2 and momentum term retained
+tau, nu, lambda, lambda': 2 65/49 38/25 39/25 minimum strict margin 31/1250 tail gain at L=17 22/625
+radial Gram, degrees 0..63, max squared cosine: 27/28
