@@ -550,3 +550,14 @@ cone k 0 vertex 2 angular edge -37/96 bulk 0
 cone k 1/9 vertex 2 angular edge -901/2240 bulk -1083556391/1970749440
 clock jets exact, missed mixed term without spatial change t/8
 time margins: 99 cases, two arrivals: 98 cases
+== exchange_accel.py ==
+observer jet, zero linear metric, D/m and P/m jets: F=2*grad(U)/A^9
+slice density det 6 exact, missing 1/det rejected
+translated pole: D/E=0.210000, missing B term=0.140000
+continuum F_x(0.25)=-0.059993042
+n= 8 holes=  2103 F_x=-0.057801167 n*error=0.0175350
+n=12 holes=  7123 F_x=-0.059014694 n*error=0.0117402
+n=16 holes= 17071 F_x=-0.059441909 n*error=0.0088181
+n=24 holes= 57747 F_x=-0.059747837 n*error=0.0058849
+n=32 holes=137059 F_x=-0.059855064 n*error=0.0044153
+n=48 holes=462751 F_x=-0.059931702 n*error=0.0029443
