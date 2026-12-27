@@ -386,3 +386,25 @@ sign=+1 fixed=0 flat=0  direct -614087/2048  balance -614087/2048  lapse 939/64 
 sign=-1 fixed=0 flat=0  direct -825465/2048  balance -825465/2048  lapse -939/64  algebraic 99/32
 sign=+1 fixed=1 flat=0  direct 105689/2048  balance 105689/2048  lapse 939/64  algebraic -99/32
 sign=-1 fixed=0 flat=1  direct -3671/16384  balance -3671/16384  lapse 0  algebraic 0
+== exchange_cell_flow.py ==
+1223: k/(4*pi) = c(1+c), H/2-k/(4*pi) at e=c=t, t^2 coeff = -152/35 (cannot omit the remainder)
+1233: constant mode exact for n=1/(1+c/r); wrong sign fails
+finite sphere r=200 M=1, k_phi/(4*pi), k_N/(4*pi), ratio
+2.000 0.501256289 0.501256289 1.0000000
+1.900 0.501256268 0.744316018 1.4849012
+1.660 0.501256240 0.976120249 1.9473478
+1.502 0.501256236 1.005033575 2.0050296
+1227: h, degree, first/h, paired/h^3
+1/8 1 4.387185 0.879513
+1/16 1 4.238005 0.874619
+1/32 1 4.201070 0.873406
+1/64 1 4.191859 0.873103
+1/8 3 5.583690 0.013040
+1/16 3 5.434784 0.013029
+1/32 3 5.397866 0.013026
+1/64 3 5.388656 0.013026
+1/8 7 6.062292 0.000007
+1/16 7 5.913496 0.000007
+1/32 7 5.876585 0.000007
+1/64 7 5.867375 0.000007
+No lattice time evolution assumed in these checks.
