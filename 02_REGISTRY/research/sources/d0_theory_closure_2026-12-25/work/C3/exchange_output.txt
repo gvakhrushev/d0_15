@@ -278,3 +278,15 @@ n= 6 ends= 895 residual<5e-15 max|c-Phi|=0.00003687 min probe eig(G)=0.347856
 n= 8 ends=2103 residual<5e-15 max|c-Phi|=0.00001115 min probe eig(G)=0.378553
 n=10 ends=4139 residual<5e-15 max|c-Phi|=0.00000458 min probe eig(G)=0.393713
 finite checks at t=0; future coverage not tested
+== exchange_path.py ==
+959-960: Kelvin metric and initial inward end capacity 2*pi*m exact
+962: exact chord identity for arbitrary unit-scale triangle
+964,973: minimum crossing time >= 6*L^2*T/C; residual (2*sqrt(J)-1)^2
+970: profile 0.1*(1-r^2)^8, T=1/8; all positive nodes included
+n= 4 holes=   251 sum(m^1.5)=0.000472365 sum/h^1.5=0.00377892 sum(b^3)/L^3=0.0000260553
+n= 8 holes=  2103 sum(m^1.5)=0.000167772 sum/h^1.5=0.00379624 sum(b^3)/L^3=0.0000080331
+n=12 holes=  7123 sum(m^1.5)=0.000091403 sum/h^1.5=0.00379957 sum(b^3)/L^3=0.0000042206
+n=16 holes= 17071 sum(m^1.5)=0.000059387 sum/h^1.5=0.00380074 sum(b^3)/L^3=0.0000027006
+n=24 holes= 57747 sum(m^1.5)=0.000032333 sum/h^1.5=0.00380158 sum(b^3)/L^3=0.0000014514
+n=32 holes=137059 sum(m^1.5)=0.000021003 sum/h^1.5=0.00380187 sum(b^3)/L^3=0.0000009376
+regular parts compared with direct sums for n=4,8; error <1e-13
