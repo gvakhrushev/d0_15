@@ -561,3 +561,15 @@ n=16 holes= 17071 F_x=-0.059441909 n*error=0.0088181
 n=24 holes= 57747 F_x=-0.059747837 n*error=0.0058849
 n=32 holes=137059 F_x=-0.059855064 n*error=0.0044153
 n=48 holes=462751 F_x=-0.059931702 n*error=0.0029443
+== exchange_pass.py ==
+L=   8 tangent integral/pi=0.457406812 normalized=1.759729
+L=  64 tangent integral/pi=0.091196693 normalized=1.403403
+L= 512 tangent integral/pi=0.015487347 normalized=1.271098
+L=4096 tangent integral/pi=0.002444011 normalized=1.203529
+two cone integrations differ by less than 3e-13
+initial Cotton tensor: 27 identities, 12 failures without trace term
+mass units: sup L^-4 and spatial L2 L^-3, orders 1 through 64
+k=0.062500000 closest=0.062500000 exit=1.176406452 roof=1.187123612
+k=0.031250000 closest=0.031250000 exit=1.088631204 roof=1.093590038
+k=0.007812500 closest=0.007812500 exit=1.022237935 roof=1.023402423
+k=0.000976562 closest=0.000976562 exit=1.002782663 roof=1.002925474
