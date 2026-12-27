@@ -223,3 +223,10 @@ null Ricci + zero screen: kernel 4; slice momentum + zero screen: kernel 1
 768: dimension 3 antisymmetry exact for symbolic covector and inverse metric
 767: dimension 4 both projections exact for general symmetric input
 768: dimension 4 antisymmetry exact for symbolic covector and inverse metric
+== exchange_weak.py ==
+784: 12 surface coefficients exact, (energy, -ADM momentum)
+779-783: exact flat graph, nonzero K, zero ambient connection
+788: vacuum and harmonic coordinate exact
+beta 0 h-powers for old L2 / new L2 / scaled H^-1 squared -1 0 0
+beta 1/4 h-powers for old L2 / new L2 / scaled H^-1 squared -1/2 1/2 1/2
+two phase probes, smaller Gram entry -sin(1/16)*cos(1/16) + 1/16
