@@ -13,6 +13,6 @@ if __name__ == "__main__":
                    "exchange_rate.py", "exchange_front.py", "exchange_delay.py", "exchange_clock.py",
                    "exchange_target.py", "exchange_long.py", "exchange_cone.py",
                    "exchange_one.py", "exchange_ray.py", "exchange_charge.py", "exchange_net.py", "exchange_shear.py",
-                   "exchange_high.py", "exchange_slide.py", "exchange_weak.py", "exchange_scales.py", "exchange_witten.py", "exchange_true.py", "exchange_max.py", "exchange_lapse.py", "exchange_chart.py", "exchange_path.py", "exchange_gate.py", "exchange_carry.py", "exchange_life.py", "exchange_bridge.py", "exchange_restart.py", "exchange_push.py"):
+                   "exchange_high.py", "exchange_slide.py", "exchange_weak.py", "exchange_scales.py", "exchange_witten.py", "exchange_true.py", "exchange_max.py", "exchange_lapse.py", "exchange_chart.py", "exchange_path.py", "exchange_gate.py", "exchange_carry.py", "exchange_life.py", "exchange_bridge.py", "exchange_restart.py", "exchange_push.py", "exchange_spread.py"):
         print(f"== {script} ==", flush=True)
         run([sys.executable, "-B", "-W", "error", str(root/script)], cwd=root, check=True)

@@ -347,3 +347,13 @@ r0=1.66 value=0.6075355 derivative=-0.0034903 transport=0.0200561 K=-0.0235464
 r0=1.56 value=0.6017332 derivative=-0.0004855 transport=0.0220273 K=-0.0225128
 error < 3e-9; quadrature difference < 5e-8; freezing w fails by > 5e-4
 This tests the identity, not the many-hole evolution.
+== exchange_spread.py ==
+1108: flat quotient, differential=I at center, all three harmonic exactly
+ell=1.0000 vol=2.87979 spread ratio upper bound=0.14945
+ell=0.5000 vol=1.53807 spread ratio upper bound=0.00086564
+ell=0.2500 vol=0.781308 spread ratio upper bound=9.6614e-09
+ell=0.1250 vol=0.392188 spread ratio upper bound=3.8461e-19
+ell=0.0625 vol=0.196286 spread ratio upper bound=1.8864e-40
+1112: single puncture singular values times f^3 = 1, 1, 1+a/(r+a) exactly
+1119: determinant-one transport, damped derivative=0.231731 integral bound=0.538672 Cauchy bound=1.194905
+The flat quotient and the transport curve are not B19 evolutions.
