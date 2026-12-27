@@ -310,3 +310,14 @@ r0=1.800 spin=1 dot_energy=0.027048903 Q=0.877703306 defect<2e-9 omitted_term=0.
 r0=1.625 spin=1 dot_energy=0.029525330 Q=0.983239686 defect<2e-9 omitted_term=0.0088586
 r0=1.510 spin=1 dot_energy=0.029652087 Q=0.999904861 defect<2e-9 omitted_term=0.0092549
 128/256 nodes agree within 1e-10; s^4<=N at all nodes
+== exchange_life.py ==
+1021,1029: trace-free quartic = -|K|^4; 1034: 48/R^6 and 3/4 exact
+1017: finite difference=0.07749760 form=0.07749760 error<2e-9
+1033: B19; six axial probes at |y|=1/2, max error in m_i^4 W^2 from 3/4
+n= 4 nodes=   251 m(center)=0.0016039 err<1e-9 quarter=3.96e-08 m(min-alpha node)=9.4118e-11 err<1e-9
+n= 8 nodes=  2103 m(center)=0.0002017 err<1e-9 quarter=5.65e-10 m(min-alpha node)=1.7942e-16 err<1e-9
+n=12 nodes=  7123 m(center)=5.9834e-05 err<1e-9 quarter=4.83e-11 m(min-alpha node)=8.093e-20 err<1e-9
+n=16 nodes= 17071 m(center)=2.5253e-05 err<1e-9 quarter=8.52e-12 m(min-alpha node)=3.4218e-22 err<1e-9
+n=24 nodes= 57747 m(center)=7.4845e-06 err<1e-9 quarter=7.43e-13 m(min-alpha node)=1.5435e-25 err<1e-9
+n=32 nodes=137059 m(center)=3.1579e-06 err<1e-9 quarter=1.32e-13 m(min-alpha node)=6.5264e-28 err<1e-9
+No bound for later slices is inferred from these probes.
