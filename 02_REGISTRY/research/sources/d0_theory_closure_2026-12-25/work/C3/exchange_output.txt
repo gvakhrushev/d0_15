@@ -543,3 +543,10 @@ n=16 holes=17071 min alpha / h^19=256
 n=24 holes=57747 min alpha / h^19=256
 n=32 holes=137059 min alpha / h^19=256
 n=64 holes=1097911 min alpha / h^19=256
+== exchange_meet.py ==
+p 2 scaled jet 4 -9 lower-limit jet 4 at infinity 12
+p 3 scaled jet 4 -12 lower-limit jet 4 at infinity 24
+cone k 0 vertex 2 angular edge -37/96 bulk 0
+cone k 1/9 vertex 2 angular edge -901/2240 bulk -1083556391/1970749440
+clock jets exact, missed mixed term without spatial change t/8
+time margins: 99 cases, two arrivals: 98 cases
