@@ -39,6 +39,10 @@ SUITE = (
     "signal",
     "point",
     "charge",
+    "rosen",
+    "burnett",
+    "circle_identities",
+    "circle",
 )
 
 

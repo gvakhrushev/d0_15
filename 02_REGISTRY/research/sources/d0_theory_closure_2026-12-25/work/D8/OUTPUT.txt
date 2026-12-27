@@ -231,3 +231,51 @@ j=44 remove both y at the front: both signs reject [16, 17, 22, 25, 29, 31, 38, 
 M2 frame det=4, G'=-2D; launcher polynomial jets at 1 exact through m=1,2,5,16,32
 M2 j=20 seed: thresholds=148, refusals=[[64, 65], [64, 65]], other max/slots=0.11589934
 M2 j=20 front: thresholds=148, refusals=[[], []], other max/slots=1.96448183e-06
+--- check_rosen.py ---
+F and F^2 exact moments at 16 and 256 pieces: 4/7, 2/7, 7292/42987, 544/1323, 272/1323
+partition variation at 1,16,256,4096 periods: 2,4,8,16
+n=256: 740 signed comparisons pass, max/slots=0.0010695651, concentrated energy=2
+n=1024: 740 signed comparisons pass, max/slots=0.00093425875, concentrated energy=2
+remove spin on both rulers, rejected [[29, 31, 36, 38, 53, 55, 60, 62], [29, 31, 36, 38, 53, 55, 60, 62]]
+n=4096: 740 signed comparisons pass, max/slots=0.00044454538, concentrated energy=2
+n=16384: 740 signed comparisons pass, max/slots=0.00065737211, concentrated energy=2
+n=65536: 740 signed comparisons pass, max/slots=0.00032655598, concentrated energy=2
+--- check_burnett.py ---
+period 2: 0 signed walks with equal positive parity energies
+period 4: 0 signed walks with equal positive parity energies
+period 6: 6 signed walks with equal positive parity energies
+period 8: 32 signed walks with equal positive parity energies
+period 10: 110 signed walks with equal positive parity energies
+period 12: 366 signed walks with equal positive parity energies
+mean energy=3/32, G00=3/16, scalar source=0
+n=256: 888 pass, max/slots=0.00195311465, six-layer mean squared return/h=0.0937502158
+n=1024: 888 pass, max/slots=0.000976562176, six-layer mean squared return/h=0.0937500136
+n=4096: 888 pass, max/slots=0.00048828124, six-layer mean squared return/h=0.0937500009
+n=4096: omit second-order term, rejected [[1, 5], [1, 5]]
+n=16384: 888 pass, max/slots=0.000244140625, six-layer mean squared return/h=0.0937500001
+n=16384: omit second-order term, rejected [[1, 5], [1, 5]]
+--- check_circle_identities.py ---
+48 signed loops: all independent rows agree for arbitrary 2x2 transverse frame and null rotations
+phase identities: skew=0, C1^2=1-2ac+a^2, C2/C0=1+2a(1-c^2)/C1^2
+--- check_circle.py ---
+limiting G00=2*kappa^2= 9/32
+n=256, L=1: 444 pass, max/slots=2.5748417e-05, L^2*|delta p_2(0)|^2=0.281661987
+n=256, L=4: 444 pass, max/slots=1.73058144e-05, L^2*|delta p_2(0)|^2=0.144574883
+n=256, L=16: 444 pass, max/slots=1.72031504e-05, L^2*|delta p_2(0)|^2=0.147916967
+n=256, L=64: 444 pass, max/slots=1.76253049e-05, L^2*|delta p_2(0)|^2=0.177358834
+n=1024, L=1: 444 pass, max/slots=1.28743177e-05, L^2*|delta p_2(0)|^2=0.281352997
+omit compensating rotation: [[27, 51], [27, 51]]
+n=1024, L=5: 444 pass, max/slots=8.62675535e-06, L^2*|delta p_2(0)|^2=0.142578336
+omit compensating rotation: [[27, 51], [27, 51]]
+n=1024, L=32: 444 pass, max/slots=8.58745295e-06, L^2*|delta p_2(0)|^2=0.144093155
+omit compensating rotation: [[27, 51], [27, 51]]
+n=1024, L=204: 444 pass, max/slots=8.72822403e-06, L^2*|delta p_2(0)|^2=0.167958325
+omit compensating rotation: [[27, 51], [27, 51]]
+n=4096, L=1: 444 pass, max/slots=6.43715422e-06, L^2*|delta p_2(0)|^2=0.281275749
+n=4096, L=8: 444 pass, max/slots=4.2998907e-06, L^2*|delta p_2(0)|^2=0.141385169
+n=4096, L=64: 444 pass, max/slots=4.29200917e-06, L^2*|delta p_2(0)|^2=0.142315669
+n=4096, L=512: 444 pass, max/slots=4.31985066e-06, L^2*|delta p_2(0)|^2=0.156163747
+n=16384, L=1: 444 pass, max/slots=3.21857714e-06, L^2*|delta p_2(0)|^2=0.281256437
+n=16384, L=11: 444 pass, max/slots=2.14794436e-06, L^2*|delta p_2(0)|^2=0.140987627
+n=16384, L=128: 444 pass, max/slots=2.14578972e-06, L^2*|delta p_2(0)|^2=0.141459612
+n=16384, L=1489: 444 pass, max/slots=2.15321213e-06, L^2*|delta p_2(0)|^2=0.151425291
