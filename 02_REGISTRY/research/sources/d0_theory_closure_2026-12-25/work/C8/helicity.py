@@ -148,10 +148,10 @@ def torus(j):
     return np.stack((x+y, x, x*0, x*0), -1).reshape(-1, 4)
 
 
-def full_test(j, varying=True):
+def full_test(j, varying=True, *, family=Coupled, axis=1, phase=a+b, commutator=bracket):
     h = 2.**(-j)
     n = torus(j)
-    record = Coupled(j)
+    record = family(j)
     fields = record.e(h*n) if varying else np.broadcast_to(BASE, (len(n), 4, 4))
     phi = record.phi(h*n, 0)
 
@@ -168,11 +168,11 @@ def full_test(j, varying=True):
         ge, gk, _, _ = site_rows(record, x, h, ETA, (0, 15))
         de = (ge*E).sum((-1, -2))
         dk = np.zeros(len(x))
-        for i in (1, 3):
+        for i in (axis, 3):
             Ki = record.K(x+I[i]*h/2, i, 0)
             dk -= (gk[:, :, i]*(ETA@Ki)).sum((0, 2, 3))
-        corr = (inv@bracket@inv.transpose(0, 2, 1))[:, 1, 3]
-        mask = np.cos((2*np.pi*index(j)*h)*(nodes@(a+b)))
+        corr = (inv@commutator@inv.transpose(0, 2, 1))[:, axis, 3]
+        mask = np.cos((2*np.pi*index(j)*h)*(nodes@phase))
         pred = -2*np.linalg.det(E)*corr*(mu*mask)**2
         out.append(np.array([de, dk, pred]))
     return np.concatenate(out, axis=1).mean(axis=1)
