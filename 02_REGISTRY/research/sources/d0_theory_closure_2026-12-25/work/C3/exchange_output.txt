@@ -290,3 +290,14 @@ n=16 holes= 17071 sum(m^1.5)=0.000059387 sum/h^1.5=0.00380074 sum(b^3)/L^3=0.000
 n=24 holes= 57747 sum(m^1.5)=0.000032333 sum/h^1.5=0.00380158 sum(b^3)/L^3=0.0000014514
 n=32 holes=137059 sum(m^1.5)=0.000021003 sum/h^1.5=0.00380187 sum(b^3)/L^3=0.0000009376
 regular parts compared with direct sums for n=4,8; error <1e-13
+== exchange_gate.py ==
+kinematic check only: flat metric, expanding first axis, T=1
+985: normalized initial=0.0231829740 flux(power=0)=0.0468750000
+985: normalized initial=0.0231829740 flux(power=2)=0.0285895678
+985: normalized initial=0.0231829740 flux(power=3)=0.0231829740
+986: 1/h= 16 mean=11.0000000 count+=11 count-=11
+986: 1/h= 18 mean=12.4065970 count+=12 count-=13
+986: 1/h= 32 mean=22.0000000 count+=22 count-=22
+986: 1/h= 64 mean=44.0000000 count+=44 count-=44
+986: 1/h=128 mean=89.0000000 count+=89 count-=89
+axial ray: each full leg dt in [h,2h], |d log E| integrated = h
