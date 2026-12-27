@@ -240,3 +240,13 @@ two phase probes, smaller Gram entry -sin(1/16)*cos(1/16) + 1/16
 833: Kelvin reflection in dimension 3, gradient-square weight a^2/|x|^2
 837: arbitrary finite boost cancels before estimating components
 829: finite budget check, non-uniform diagonal countercheck exact
+== exchange_true.py ==
+847-852: Pauli action, Lorentz signs, determinant, inverse bound exact
+854: Dirac zero, single-column coefficient 6, six-pair coefficient 8
+857: one pole with constant background, full flux 4*pi*alpha/F^3
+858: unit determinant, w^2=1-q^2, exact
+n= 4 holes=  251 ADM=0.01981126 flux/target=0.9576072 relative_error/h^1.5=0.339142
+n= 8 holes= 2103 ADM=0.01981111 flux/target=0.9847943 relative_error/h^1.5=0.344066
+n=12 holes= 7123 ADM=0.01981111 flux/target=0.9916912 relative_error/h^1.5=0.345389
+n=16 holes=17071 ADM=0.01981111 flux/target=0.9945943 relative_error/h^1.5=0.345963
+two sphere quadratures, change of ratios below 1e-12
