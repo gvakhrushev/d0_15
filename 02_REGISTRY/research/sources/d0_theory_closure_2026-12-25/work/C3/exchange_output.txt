@@ -731,3 +731,9 @@ finite axial sums (signed, absolute), n=8,16,32,48 [(0.95537, 22.87081), (1.5496
 seam. All 9 values and normal derivatives agree. Omitting time correction fails. Relative acceleration -4*pi*rho
 tilted slice and all four gauge components verified. Spatial velocity unchanged, wrong sign fails
 fixed powers after subtracting the stationary field. First derivative 99/100 slice energy 1
+== exchange_radial.py ==
+transverse acceleration agrees with -M/R^3. Dropping the correction leaves +C33*rho. Opposite sign fails
+all three cofactor divergences vanish on Hessians. Removing trace fails
+finite sums (n, near, half) [(12, 3.434378, -0.329563), (24, 3.694933, -0.29525), (48, 3.88796, -0.288067), (72, 3.976092, -0.281293)]
+limit estimates from disk and tail (4.34973, 4.35526, -0.16647, -0.16094)
+exact Z2 lower bound 8690380/1000000 > 8*pi/3. Two limiting signs are opposite
