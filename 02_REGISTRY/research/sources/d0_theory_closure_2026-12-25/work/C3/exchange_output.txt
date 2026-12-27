@@ -775,3 +775,10 @@ rho exponents: squared error 1 uniform field 3/8 uniform velocity 1/8 largest lo
 3 stationary quartics, 36 spatial moments, 30 variations, 3 charges and gauge terms exact
 time projection: -G00 3 nonzero shift, trace reversal retained
 harmonic flux 0 mass 3*a squared monopole gradient pi*a**2/(8*rho)
+== exchange_weyl.py ==
+256 components, vacuum and Bianchi exact. Pure magnetic scalar -48
+shell scalar integral 56*pi*m**2/s**3 squared recovery factor 1568*pi**2/3 signed mass A*alpha
+gradient coefficient 48*pi*A**6 + 16*pi/A**2
+one surface with arbitrary radial derivatives: integral m
+10 stationary directions, arbitrary covector. L^2 4 N^2 3 cofactor derivative exact
+early h power 49/50 at s=h^(3/2), outer h power 1/3 in s^(5/2)/ell for s=h^(4/3)
