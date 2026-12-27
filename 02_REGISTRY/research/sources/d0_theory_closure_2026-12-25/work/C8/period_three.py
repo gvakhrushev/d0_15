@@ -194,7 +194,60 @@ def branches():
         print(f"{j:6} {p[0]:11.6f} {p[1]:18.6f} {value:19.6f}")
 
 
+class LongTurn(Data):
+    """A flat record, with a rotating frame and no power estimate on the axial difference."""
+
+    @staticmethod
+    def transform(a):
+        boost = (np.outer(P[:, 1], N)-np.outer(N, P[:, 1]))@ETA
+        return I+np.sinh(a)[..., None, None]*boost+(np.cosh(a)-1)[..., None, None]*(boost@boost)
+
+    def e(self, x):
+        w, sig, a, _ = profile(x[..., 0], self.i)
+        return self.transform(a)@(E0+(w-1)[..., None, None]*np.outer(z, R[0])
+                                  +sig[..., None, None]*np.outer(P[:, 0], I[0]))
+
+    def K(self, mid, r, sector):
+        s = mid[..., 0]
+        dh = self.h*I[r, 0]/2
+        a = profile(s-dh, self.i)[2]-profile(s+dh, self.i)[2]
+        boost = (np.outer(P[:, 1], N)-np.outer(N, P[:, 1]))@ETA
+        return (2*np.tanh(a/2))[..., None, None]*boost
+
+
+def longitudinal():
+    g = sp.Matrix(4, 4, lambda j, k: sp.Symbol("g%d%d" % tuple(sorted([j, k]))))
+    t = sp.Symbol("t", nonzero=True)
+    ax = sp.symbols("n0:6")
+    W = sum((a*wedge(EYE[:, j], EYE[:, k]) for a, (j, k) in zip(ax, PAIRS)), sp.zeros(4))
+    res = symbol(g, [t, 0, 0, 0])*sp.Matrix([0, *ax]+[0]*22)
+    zero(res[:17, :])
+    A = res[17:41, :].reshape(4, 6)/2
+    h = (W*g)[:3, 3]
+    zero(-A[:3, [2, 4, 5]]-h[0]*sp.eye(3)+h*EYE[:3, 0].T)
+    zero([res[44]-h[0], A[2, 3]-A[3, 4], -A[1, 3]-A[3, 5]])
+    D = wedge(*[EYE[:, j]-g[j, 3]/g[3, 3]*EYE[:, 3] for j in (1, 2)])
+    zero(g[3, :]*A*sp.Matrix([D[i, j] for i, j in PAIRS]))
+    s = sp.Symbol("s", nonzero=True)
+    zero([(1+s**-2)*(1+s)/4-(s+1/s)*(1+1/s)/4])
+    print("Free axial link. Both angular differences and normalized 12 sum are unchanged.")
+    print(" i    flat max   axial coefficient, scaled")
+    for i in [8, 11, 14]:
+        F = LongTurn(i)
+        m = 1 << i
+        x = np.arange(m)[:, None]*F.h*I[0]
+        r = rows(F, x[:18])
+        err = max(abs(y).max() for y in r)
+        # e_3 and e_0 are the third spatial and the time coordinates in the internal basis.
+        K = F.K(x+F.h*I[0]/2, 0, 0)[:, 3, 0]/F.h
+        amp = abs(np.fft.fft(np.roll(K, -1)-K)[m//4])/m
+        val = amp*pi*(i-2)*(i-1)/(2*eps)
+        print(f"{i:2}  {err:10.4g}       {val:18.12f}")
+        assert err < 1.e-6 and abs(val-1.) < 1.e-7
+
+
 if __name__ == "__main__":
     algebra()
     branches()
     trial()
+    longitudinal()

@@ -10,3 +10,8 @@ Scalar recovery. Nodes by required depth: [7, 7, 9, 3]
 10    0.98706      0.0931938        0.238667   4.4434e-05     9.49996
 14    0.69503      0.0198183        0.121866   1.8641e-07     9.50000
 18    0.23903      0.0128174          0.0305   1.4719e-06     9.50000
+Free axial link. Both angular differences and normalized 12 sum are unchanged.
+ i    flat max   axial coefficient, scaled
+ 8   4.263e-14           0.999999999865
+11   3.126e-13           0.999999999998
+14   2.046e-12           0.999999999998
