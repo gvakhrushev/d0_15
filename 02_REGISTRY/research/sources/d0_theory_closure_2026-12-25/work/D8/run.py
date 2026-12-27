@@ -51,6 +51,8 @@ SUITE = (
     "critical",
     "diagonal_counter",
     "subcritical",
+    "longitudinal",
+    "addresses",
 )
 
 

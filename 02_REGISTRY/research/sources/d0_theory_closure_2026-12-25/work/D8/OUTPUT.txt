@@ -340,3 +340,9 @@ pure temporal output cancels; 7 complex systems rank 30, 560 rational residuals 
 without correction: 10 frame rows and all 48 angles rejected on both sides
 18446744073709551616 3 stars, 444 comparisons, peak < 1/80000 of threshold
 without correction: 10 frame rows and all 48 angles rejected on both sides
+--- check_longitudinal.py ---
+4 Lorentz matrices: tensor, trace and 24 angular equations; 20 exact substitutions
+all 15 active sets on each matrix: 60 independent difference and 60 common ranks
+--- check_addresses.py ---
+65536 words, sum 1, disjoint intervals, shifted digits, lengths [(16, 772), (17, 64764)]
+64 levels by induction: flat length 512 distinguished old lines at most 489
