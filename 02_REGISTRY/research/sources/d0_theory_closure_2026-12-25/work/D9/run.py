@@ -7,7 +7,7 @@ import sys
 
 def main():
     here = Path(__file__).resolve().parent
-    for filename in ("check_geometry.py", "check_corners.py", "check_range.py"):
+    for filename in ("check_geometry.py", "check_corners.py", "check_range.py", "check_normal.py"):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)
 

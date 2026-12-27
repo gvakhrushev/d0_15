@@ -24,3 +24,6 @@ n=256 conformal: original guard = threshold reserve
 n=256 conformal: 167 exact output matrices, min |v|>30, all saturated signs cancel
 n=19342813113834066795298816 constant, t=2/M: 148 original integer differences = 0
 n=19342813113834066795298816 compression: original guard = inlet bound
+--- check_normal.py ---
+30 exact diagonal pairings, h/d up to 2^160; all three negative controls grow
+reverse Gram, symmetric rank-one norm, last vertex and even/odd split exact
