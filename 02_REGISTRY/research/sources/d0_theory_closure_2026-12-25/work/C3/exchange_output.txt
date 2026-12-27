@@ -372,3 +372,11 @@ n= 8  holes= 2103  leading local sum 0.201088285  ratio 0.9622480
 n=12  holes= 7123  leading local sum 0.205269281  ratio 0.9822549
 n=16  holes=17071  leading local sum 0.206849962  ratio 0.9898188
 n=24  holes=57747  leading local sum 0.208018469  ratio 0.9954103
+== exchange_reduce.py ==
+C at (1, 0, 0), eigenvalues C*C/|k|^2 [(0, 1), (1/2, 2), (2, 2)]
+C at (2, 3, -6), eigenvalues C*C/|k|^2 [(0, 1), (1/2, 2), (2, 2)]
+C at (9, -4, 8), eigenvalues C*C/|k|^2 [(0, 1), (1/2, 2), (2, 2)]
+Codazzi conformal correction   all 27 ordered components exact
+punctured cylinder   D(R) = 8*pi*R ratio 1/2
+compactly supported example   TT symbol trace=0 div=0 value at e3=diag(1,-1,0)
+one bridge   P=0 B=0   physical full curvature squared integral 256*pi/(5*m)
