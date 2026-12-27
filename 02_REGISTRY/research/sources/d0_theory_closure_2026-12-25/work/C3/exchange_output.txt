@@ -788,3 +788,8 @@ time symbol: 10 directions, C^0nu zero, 6 projected coefficients +1
 variable inner product, both transfers exact. Omitted terms at (1,2) -2248
 delta=rho^ 1/2 time width power 0 integral grad^2 power 0, integral c^2 power -1 peak c power -1/2
 delta=rho^ 2/3 time width power 2/3 integral grad^2 power 0, integral c^2 power -2/3 peak c power -2/3
+== exchange_gradonly.py ==
+time symbol: 100 entries, symmetric rank 6 normal speed squared 9 derivative of quadratic at 1 -14/3
+local powers x,y,d = -1/4,-1,-3/2. Weighted powers 0,-1/2,-1
+oscillation exponent 1/6 cell mean squared gradient price rho
+flat harmonic axes: linear and nonlinear gradient powers 0,0 acceleration squared power -2/5
