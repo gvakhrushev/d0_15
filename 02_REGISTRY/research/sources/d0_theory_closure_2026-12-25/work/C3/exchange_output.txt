@@ -782,3 +782,9 @@ gradient coefficient 48*pi*A**6 + 16*pi/A**2
 one surface with arbitrary radial derivatives: integral m
 10 stationary directions, arbitrary covector. L^2 4 N^2 3 cofactor derivative exact
 early h power 49/50 at s=h^(3/2), outer h power 1/3 in s^(5/2)/ell for s=h^(4/3)
+== exchange_spatial.py ==
+arbitrary shift magnitude: 36 pairs, skew entries before correction 4 after 0
+time symbol: 10 directions, C^0nu zero, 6 projected coefficients +1
+variable inner product, both transfers exact. Omitted terms at (1,2) -2248
+delta=rho^ 1/2 time width power 0 integral grad^2 power 0, integral c^2 power -1 peak c power -1/2
+delta=rho^ 2/3 time width power 2/3 integral grad^2 power 0, integral c^2 power -2/3 peak c power -2/3
