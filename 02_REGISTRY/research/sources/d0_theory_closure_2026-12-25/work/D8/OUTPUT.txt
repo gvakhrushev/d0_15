@@ -77,3 +77,38 @@ two K blocks: mean ranks 4+4, alternating rank 0; trace=3, resonance ranks 8/9 -
 both null orientations: [V_r,V_t]=0; Q=(p^2+q^2)/2+3(f^2+g^2)
 n=64: alternating pair 148 signs pass, max normalized=0; one-site change first seen from adjacent node, both sides (7, 7)
 n=256: alternating pair 148 signs pass, max normalized=0; one-site change first seen from adjacent node, both sides (7, 7)
+--- check_static.py ---
+all 74 projected letters exact at depths 1,3,7; direct old T without projection: 41375483600448537298782 41375483599964764800856
+n=16 slope=0: phases 0,1,2; 148 signs; max/cap=0
+n=16 slope=1: phases 0,1,2; 148 signs; max/cap=0.0139719645
+n=64 slope=0: phases 0,1,2; 148 signs; max/cap=0
+n=64 slope=1: phases 0,1,2; 148 signs; max/cap=0.00173674689
+n=256 slope=0: phases 0,1,2; 148 signs; max/cap=0
+n=256 slope=1: phases 0,1,2; 148 signs; max/cap=0.000217018856
+n=1024 slope=0: phases 0,1,2; 148 signs; max/cap=0
+n=1024 slope=1: phases 0,1,2; 148 signs; max/cap=2.71267749e-05
+n=64 phase=0 same metric/scales with temporal rotation removed: rejects [[16, 17, 18, 40, 41, 42], [16, 17, 18, 40, 41, 42]]
+n=64 phase=1 same metric/scales with temporal rotation removed: rejects [[16, 17, 18, 40, 41, 42], [16, 17, 18, 40, 41, 42]]
+n=64 phase=2 same metric/scales with temporal rotation removed: rejects [[16, 17, 18, 40, 41, 42], [16, 17, 18, 40, 41, 42]]
+n=64 phase=0 shear, |y_time|=3/16 up to 48/n^4: rejects [[66, 70], [66, 70]]
+n=64 phase=1 shear, |y_time|=3/16 up to 48/n^4: rejects [[66, 70], [66, 70]]
+n=64 phase=2 shear, |y_time|=3/8 up to 48/n^4: rejects [[66, 70], [66, 70]]
+n=256 phase=0 shear, |y_time|=3/16 up to 48/n^4: rejects [[66, 70], [66, 70]]
+n=256 phase=1 shear, |y_time|=3/16 up to 48/n^4: rejects [[66, 70], [66, 70]]
+n=256 phase=2 shear, |y_time|=3/8 up to 48/n^4: rejects [[66, 70], [66, 70]]
+conserved n=64 all phases pass, max/cap=0.00173674689
+conserved n=256 all phases pass, max/cap=0.000217018856
+conserved n=1024, phase=0, shear rejects [[66, 70], [66, 70]]
+conserved n=1024, phase=1, shear rejects [[66, 70], [66, 70]]
+conserved n=1024, phase=2, shear rejects [[66, 70], [66, 70]]
+conserved n=1024 all phases pass, max/cap=2.71267749e-05
+n=1024 basis 1: both time probes, absolute phase numerators (2, 1, 1) over 16
+n=1024 basis 2: both time probes, absolute phase numerators (0, 0, 0) over 16
+n=1024 basis 3: both time probes, absolute phase numerators (7, 5, 2) over 16
+both rulers, both signs: M,G retention <=16/n^6, flat exact; S>=3
+--- check_static_law.py ---
+three unimodular changes: signed phase sums and direction derivatives coincide; last kernel (-1,9,5)
+all 16 metric equations: residual 0mu=0 and ij=(9 delta_ij-6) beta^2/f^2; divergence=-6 wave(Phi) dPhi
+from Levi-Civita connection: 2 f^8 Ric00=9 beta^2, 2 f^5 wave(Phi)=-3 beta^2
+all 16 metric equations: residual=diag(-3/f^6,-3/f^2,3,3) beta^2, divergence=wave(Phi)=0
+two metrics x 3 phases: 24 angular zeros each; all 48 shifts; shear coefficients (-3,-3,6) and (2,-1,-1)

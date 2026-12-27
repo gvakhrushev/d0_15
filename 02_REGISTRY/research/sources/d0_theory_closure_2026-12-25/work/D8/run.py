@@ -19,6 +19,8 @@ SUITE = (
     "cone",
     "sheets",
     "vanish",
+    "static",
+    "static_law",
 )
 
 
