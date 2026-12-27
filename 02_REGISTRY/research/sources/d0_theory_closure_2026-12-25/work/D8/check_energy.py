@@ -96,10 +96,13 @@ def grid(j, center, scalar):
         p = tuple(t // 2 + c for t, c in zip(x[1:], center))
         if scalar:
             time = Fr(x[0] // 2, n)
-            f = 1 + (-1) ** sum(p) * (1 + time) / 8
+            f = 1 + (-1) ** (sum(p) % 2) * (1 + time) / 8
+            assert isinstance(f, Fr)
             for i in axes:
                 data[5 * i] = isqrt(int(m * m * f))
             data[64] = data[65] = isqrt(int(m * m / f))
+            assert data[0] ** 2 <= m * m * f < (data[0] + 1) ** 2
+            assert data[64] ** 2 <= m * m / f < (data[64] + 1) ** 2
         else:
             for i in XYZ:
                 val = field(j, p, i) * m

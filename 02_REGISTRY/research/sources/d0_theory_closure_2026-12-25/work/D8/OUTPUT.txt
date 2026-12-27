@@ -156,3 +156,28 @@ n=1024: 125 old sites x 3 axes, exact central curl, 888 signed outcomes passed
 0 1 {'tables': 3}
 1 0 {'tables': 3, 'need_other': 2}
 1 1 {'tables': 343, 'survive': 2, 'need_last': 26, 'missing_axis_example': 1, 'inactive_example': 1, 'need_active': 4, 'missing_side_example': 1, 'need_two_sides': 4}
+--- check_rectangles.py ---
+Strips: 4 noncommuting path lengths and all entries of the transported variation agree
+S: all nine covariance coefficients agree, disjoint sources, weak multiplier 1/121
+Concentrating array: h sum |b|^2=507/8192 at n=64; limiting derivative energy 9/8
+Dense array: 16 Ricci components, G00(0)=1/968, T00(0)=0
+n=64: both arrays, 432 old nodes; 8 exact edge stars; 1184 signed answers passed
+n=256: both arrays, 432 old nodes; 8 exact edge stars; 1184 signed answers passed
+n=1024: both arrays, 432 old nodes; 8 exact edge stars; 1184 signed answers passed
+--- check_flat_double.py ---
+Eight signed phases: all coefficients for arbitrary b, a, c agree before imposing the ODE
+48 affine paths, all 45 independent responses of one ruler agree exactly.
+n=64, eight 148-tests, peak/gain=0.002661962, threshold=0.140625
+n=256, eight 148-tests, peak/gain=0.00057585075, threshold=0.0703125
+n=1024, eight 148-tests, peak/gain=0.00013903923, threshold=0.03515625
+n=262144, control=0, missed=[[], []]
+n=262144, control=1, missed=[[1, 5, 22, 46], [1, 5, 22, 46]]
+n=262144, control=2, missed=[[22, 46], [22, 46]]
+n=262144, control=3, missed=[[22, 29, 31, 36, 38, 46, 53, 55, 60, 62], [22, 29, 31, 36, 38, 46, 53, 55, 60, 62]]
+--- check_scalar.py ---
+n=64 all 888 probes passed, trace-free parts zero, lost sign costs 2
+n=256 all 888 probes passed, trace-free parts zero, lost sign costs 2
+n=1024 all 888 probes passed, trace-free parts zero, lost sign costs 2
+--- check_scalar_alias.py ---
+Child basis size 20 first remainder degree 4, second remainder 0
+Parent ideal is the unit ideal, pairs [(x0, x1), (x0, x2), (x0, x3), (x1, x2)]

@@ -19,11 +19,12 @@ def signed(n, markers):
     def make(location, polarity=1):
         def read(address):
             p = tuple(x // 2 for x in address)
-            sign = polarity * (-1) ** sum(p)
+            sign = polarity * (-1) ** (sum(p) % 2)
             a = identity(m)
             a[66:74] = [sign * x * (m // 8) for x in v]
             if p == location:
                 a[66] += m // 4
+            assert all(isinstance(t, int) for t in a)
             return tuple(a)
 
         return read

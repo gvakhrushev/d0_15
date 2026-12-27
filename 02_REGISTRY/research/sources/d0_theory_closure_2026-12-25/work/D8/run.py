@@ -28,6 +28,10 @@ SUITE = (
     "one_name",
     "energy",
     "path",
+    "rectangles",
+    "flat_double",
+    "scalar",
+    "scalar_alias",
 )
 
 
