@@ -737,3 +737,9 @@ all three cofactor divergences vanish on Hessians. Removing trace fails
 finite sums (n, near, half) [(12, 3.434378, -0.329563), (24, 3.694933, -0.29525), (48, 3.88796, -0.288067), (72, 3.976092, -0.281293)]
 limit estimates from disk and tail (4.34973, 4.35526, -0.16647, -0.16094)
 exact Z2 lower bound 8690380/1000000 > 8*pi/3. Two limiting signs are opposite
+== exchange_l2time.py ==
+pole and extension powers 1/4 3/4 2 1 9/8 old r=h^2 loses 1/4
+time dependent slope term and moving projection agree. Omitting either correction fails
+9 dyadic windows of a unit square pulse. Weighted square bound < 9. Unweighted maximum average > 3
+L1 flux error 1/n times a speed pulse can cost 1. Clipping inequality checked on 175 pairs
+variable-time weight and ordered double integral agree. Reversed order fails
