@@ -339,3 +339,11 @@ ell=0.00006104 base W2 integral=0.0002001422 mean multiplicity=10942.963646 lift
 1084: conformal Dirichlet integrand identity exact, including divergence and Delta f
 1061: constant field, width r/5, width r^2 give r^3, 1/5, r respectively
 The quotient and artificial time windows do not determine the B19 lifetime.
+== exchange_push.py ==
+1097: tr(P)[phi] / (4*pi); d/dt vs transport + K, independent lapse and Wronskian
+r0=1.94 value=0.6539853 derivative=-0.0164579 transport=0.0059930 K=-0.0224509
+r0=1.80 value=0.6252370 derivative=-0.0113145 transport=0.0144296 K=-0.0257441
+r0=1.66 value=0.6075355 derivative=-0.0034903 transport=0.0200561 K=-0.0235464
+r0=1.56 value=0.6017332 derivative=-0.0004855 transport=0.0220273 K=-0.0225128
+error < 3e-9; quadrature difference < 5e-8; freezing w fails by > 5e-4
+This tests the identity, not the many-hole evolution.
