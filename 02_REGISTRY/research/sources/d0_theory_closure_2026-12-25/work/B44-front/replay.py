@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-STUDIES = ("dimension", "d3", "d3b", "anti", "gain", "balance",
+STUDIES = ("dimension", "d3", "d3b", "readers", "anti", "gain", "balance",
            "window", "null_front", "s_bridge", "mass")
 
 
