@@ -210,3 +210,9 @@ isotropic control rank 0; either nonzero single gap gives rank 5
 non-diagonal test: 5 exact identities (734); dropping the commutator fails all 5
 all nine cutoff components exact; unit jump for the Coulomb tensor returns +m
 radial shear: homogeneous rate 0; M/R0^3=4-r^2 gives 2 r^2/Gamma
+== exchange_high.py ==
+metric jet: translation divergence agrees in 4 components; rotation sign -2 Pi
+ten currents conserved; internal time derivative in angular moment cancels
+moment ranks with 0,1,2,3 independent axis tilts: [3, 5, 6, 6]
+moving wall: correct static cancellation; omitting the radial endpoint loses 5/2
+weighted integral: earlier incoming unit and later outgoing unit give exp(1)-exp(2)
