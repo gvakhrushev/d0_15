@@ -24,11 +24,11 @@ C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
     "B44-front": "4ae11c8b81c334b0a0ced5d0ce3b7a64c98c064b",
-    "D3": "7793c2582e763167ebb6e2fcb05a56720ac40702",
+    "D3": "9c9522a9cc16dbf322d78dab67cb7f1266a05bc3",
     "D4": "413fdd4cea6a489315c0171cf6623e289ed842f8",
-    "D8": "3d69643fbb77c12d0c19cc170503a6312af08591",
+    "D8": "7c0440f471a6ca3df0068f98ec0fe3ee5348b9a6",
     "D9": "98066ba5756130d9dbfb3011d887145fdb37fb9d",
-    "C8": "5cab7aa7179f6adf7515e8ccf113751a1dbc877c",
+    "C8": "f28a2ebf4baaeb26559ee3d01f194e57cd21b3e0",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
     "B54": B,
     "B46": B,
@@ -41,6 +41,7 @@ LOCAL = {
     "visible": "role_check/check_roles.py",
     "dimension": "dimension/check.py",
     "price": "price/check_price.py",
+    "price_corners": "price_corners/check.py",
     "loop": "loop/check_loop.py",
     "covariance": "bianchi/check_covariance.py",
     "issued": "bianchi/check_covariance.py",
@@ -59,17 +60,19 @@ LOCAL = {
     "edge": "probes_edge/check_edge.py",
     "scales": "stationary_scales/check.py",
     "bridge": "role_bridge/check_bridge.py",
+    "axes": "axes/check.py",
+    "axes_symbol": "long_audit/check.py",
 }
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
     "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners",
-    "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero",
+    "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell",
     "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
-          "addresses diagonal_counter longitudinal subcritical",
+          "addresses diagonal_counter longitudinal subcritical three",
     "D9": "metric tail_free tail_counter",
-    "C8": "plane_repair dual_plane stored_curl mixed_curl period_three",
+    "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks",
     "C12": "check",
     "B54": "odd",
     "B46": "exact step",
