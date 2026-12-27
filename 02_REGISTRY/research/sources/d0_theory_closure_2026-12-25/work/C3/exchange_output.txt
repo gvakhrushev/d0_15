@@ -435,3 +435,15 @@ frequency, positive symbol with mu, H1(z0)+L2(P0), omitted lapse term
 256 254109 0.039590280 0.6599289
 1024 4.06566e+06 0.009897744 0.6599324
 timelike symbol positive, principal symbol zero for aligned null transport
+== exchange_dini.py ==
+1309 c=0.250000  Hess=12.4971134 R+=43.3284393 R-=55.8255527  k/(4pi*c)=1.250000  |sum|<2e-9
+1309 c=0.062500  Hess=9.1735666 R+=47.1450619 R-=56.3186286  k/(4pi*c)=1.062500  |sum|<2e-9
+1309 c=0.015625  Hess=8.2965564 R+=48.1572353 R-=56.4537917  k/(4pi*c)=1.015625  |sum|<2e-9
+1309 c=0.003906  Hess=8.0743383 R+=48.4140545 R-=56.4883927  k/(4pi*c)=1.003906  |sum|<2e-9
+1314 exact radial Hessian integral incl. tail /(4pi*A^2*d^3) = 32768/2078505
+1314 h=2^-5  sum<=1.329698  height=9.7656e-05  |grad(d/2)|=2.885047
+1314 h=2^-10  sum<=1.486075  height=9.5367e-08  |grad(d/2)|=92.321501
+1314 h=2^-15  sum<=1.513719  height=9.3132e-11  |grad(d/2)|=2954.288023
+1314 layers=8  L3^3=5.577414  max=1.345841  sum=3.865014  grad=0.905952
+1314 layers=64  L3^3=5.609038  max=1.345888  sum=7.356203  grad=1.581297
+1314 layers=512  L3^3=5.609590  max=1.345888  sum=11.001289  grad=2.272172
