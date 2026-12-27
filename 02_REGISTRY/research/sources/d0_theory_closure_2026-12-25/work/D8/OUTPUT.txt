@@ -279,3 +279,22 @@ n=16384, L=1: 444 pass, max/slots=3.21857714e-06, L^2*|delta p_2(0)|^2=0.2812564
 n=16384, L=11: 444 pass, max/slots=2.14794436e-06, L^2*|delta p_2(0)|^2=0.140987627
 n=16384, L=128: 444 pass, max/slots=2.14578972e-06, L^2*|delta p_2(0)|^2=0.141459612
 n=16384, L=1489: 444 pass, max/slots=2.15321213e-06, L^2*|delta p_2(0)|^2=0.151425291
+--- check_stored_temporal.py ---
+raw 48
+K 24 exact
+E 16 exact
+Y 4 exact
+--- check_stored_transfer.py ---
+active 0 three-component exact lifts and old values checked through age seven
+active 1 three-component exact lifts and old values checked through age seven
+first unrestricted lift 0 1 energy 21 ratio 95/112 all later ratios 7/8
+first unrestricted lift 1 1 energy 27 ratio 83/96 all later ratios 7/8
+first unrestricted lift 1 2 energy 276 ratio 643/736 all later ratios 7/8
+orders of frequency products and opposite parity verified
+--- check_stored_wave.py ---
+phase 0 frequencies 78 orbits 26 rational rank 120 denominator 31920 rows 30720 exact residual zero
+j 16 five full issued stars, peak/slots < 1/40
+no correction [[3, 7, 17, 18, 19, 20, 23, 24, 25, 26, 28, 34, 39, 41, 42, 43, 44, 47, 48, 49, 50, 52, 58, 63], [3, 7, 17, 18, 19, 20, 23, 24, 25, 26, 28, 34, 39, 41, 42, 43, 44, 47, 48, 49, 50, 52, 58, 63]]
+phase 1 frequencies 78 orbits 26 rational rank 120 denominator 31920 rows 30720 exact residual zero
+j 17 five full issued stars, peak/slots < 1/40
+no correction [[2, 6, 17, 18, 19, 20, 23, 24, 25, 26, 28, 33, 34, 41, 42, 43, 44, 47, 48, 49, 50, 52, 57, 58], [2, 6, 17, 18, 19, 20, 23, 24, 25, 26, 28, 33, 34, 41, 42, 43, 44, 47, 48, 49, 50, 52, 57, 58]]

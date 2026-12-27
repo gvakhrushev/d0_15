@@ -43,6 +43,9 @@ SUITE = (
     "burnett",
     "circle_identities",
     "circle",
+    "stored_temporal",
+    "stored_transfer",
+    "stored_wave",
 )
 
 
