@@ -1,9 +1,9 @@
 """Dimension, from the number of addresses needed for a genuine refusal."""
 from fractions import Fraction as Q
 from math import factorial, isqrt
-from itertools import product
+from itertools import permutations, product
 
-from sympy import Matrix, diag, eye, zeros
+from sympy import Matrix, diag, eye, kronecker_product, zeros
 
 from check_gain import recorder
 
@@ -28,6 +28,55 @@ def nine():
     assert all(units[3*i]*C*units[j] == units[3*i+j]
                for i, j in product(range(3), repeat=2))
     print("12 обратимых имён. Девять считываемых осей, форма (6,3), порядок различим.")
+
+
+def order_algebras():
+    # A square-zero matrix ideal, visible in all eight directions.
+    units = [eye(2)[:, i]*eye(2)[j, :] for i, j in product(range(2), repeat=2)]
+    gram = Matrix([[(u*v).trace()/2 for v in units] for u in units])
+    full = kronecker_product(Matrix([[1, 1], [1, 0]]), gram)
+    assert full.rank() == 8
+    C = units[1]*units[2]-units[2]*units[1]
+    assert C*C == eye(2)
+    # One additional visible scalar with no order test.
+    assert diag(gram, 1).rank() == 5 and diag(C, 0)**2 == diag(1, 1, 0)
+    print("Двойные матрицы. Ранг 8, коммутатор обратим. Отдельный скаляр даёт 5 при ранге порядка 4.")
+
+    # A finite monoid of signed basis names, scalar unit and zero.
+    # The trace does not descend to the order quotient.
+    phi = {}
+    for face in ((1, 2, 3), (1, 4, 5)):
+        for i, j, k in permutations(face):
+            phi[i, j] = k if (i, j, k) in (face, face[1:]+face[:1], face[2:]+face[:2]) else -k
+
+    def mul(a, b):
+        if a*b == 0:
+            return 0
+        sign = 1 if a*b > 0 else -1
+        i, j = abs(a), abs(b)
+        if 12 in (i, j):
+            return sign*min(i, j)
+        if (i, j) in phi:
+            k = phi[i, j]
+            return sign*(k+(5 if k > 0 else -5))
+        return sign*11 if abs(i-j) == 5 and max(i, j) <= 10 else 0
+
+    def trace(a):
+        return (1 if a > 0 else -1) if abs(a) in (11, 12) else 0
+
+    names = range(1, 13)
+    for i, j, k in product(names, repeat=3):
+        assert mul(mul(i, j), k) == mul(i, mul(j, k))
+    B = Matrix([[trace(mul(i, j)) for j in names] for i in names])
+    assert B == B.T and B.rank() == 12
+    comm = {abs(mul(i, j)) for i, j in product(names, repeat=2) if mul(i, j) != mul(j, i)}
+    assert comm == set(range(6, 11))
+    ideal = {abs(mul(mul(i, a), j)) for a in comm for i, j in product(names, repeat=2)}-{0}
+    assert ideal == set(range(6, 12))
+    observable = B[5:11, :]
+    assert observable.rank() == 6
+    assert observable[:, 5:11] == zeros(6) and B[10, 11] == 1
+    print("Конечные необратимые имена. Порядок видит 6 направлений, произведение 12.")
 
 
 def dial(n, d, scale):
@@ -60,6 +109,7 @@ def four(n, scale):
 
 
 def main():
+    order_algebras()
     nine()
     for n in (64, 256):
         scale = n**12*isqrt(n)
