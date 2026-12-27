@@ -23,12 +23,12 @@ ORIGINAL = SRC / "d0_gr_2026-11-18"
 C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
-    "B44-front": "5c5d361996750e590efe2244e6e14c8d2b8fdb27",
+    "B44-front": "4ae11c8b81c334b0a0ced5d0ce3b7a64c98c064b",
     "D3": "7793c2582e763167ebb6e2fcb05a56720ac40702",
-    "D4": "2d7230a7d4275e15857e64ef24620bb0fca29256",
-    "D8": "aac40808a6636a46de2998b43b61d22fb61fca88",
+    "D4": "413fdd4cea6a489315c0171cf6623e289ed842f8",
+    "D8": "3d69643fbb77c12d0c19cc170503a6312af08591",
     "D9": "98066ba5756130d9dbfb3011d887145fdb37fb9d",
-    "C8": "18a2721b207ad7c680f7b4a214746e24632364f9",
+    "C8": "5cab7aa7179f6adf7515e8ccf113751a1dbc877c",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
     "B54": B,
     "B46": B,
@@ -51,16 +51,25 @@ LOCAL = {
     "mass": "mass/check.py",
     "refinement": "refinement/check_refinement.py",
     "referee": "referee/check_referee.py",
+    "paths": "path_test/check_paths.py",
+    "transfer": "stationary_transfer/check.py",
+    "law": "stationary_law/check.py",
+    "odd": "odd/check_odd.py",
+    "twenty_four": "odd/check_twenty_four.py",
+    "edge": "probes_edge/check_edge.py",
+    "scales": "stationary_scales/check.py",
+    "bridge": "role_bridge/check_bridge.py",
 }
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
-    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers",
+    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners",
     "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero",
-    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets",
+    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
-          "charge signal rosen burnett stored_temporal stored_transfer stored_wave",
+          "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
+          "addresses diagonal_counter longitudinal subcritical",
     "D9": "metric tail_free tail_counter",
-    "C8": "plane_repair dual_plane",
+    "C8": "plane_repair dual_plane stored_curl mixed_curl period_three",
     "C12": "check",
     "B54": "odd",
     "B46": "exact step",
@@ -152,7 +161,8 @@ def main():
             script = HERE / LOCAL[name]
             extra = ["--issued"] if name == "issued" else []
             report = {"issued": "issued_expected.txt", "two": "two_expected.txt",
-                      "independence": "independence_expected.txt"}
+                      "independence": "independence_expected.txt",
+                      "twenty_four": "twenty_four_expected.txt"}
             expected = script.with_name(report.get(name, "expected.txt"))
             if not check(script.parent, script.name, extra, expected.read_text(), name):
                 failed.append(name)
