@@ -605,3 +605,9 @@ max relative exponents (1943)-(1945), coefficient, lower: -1/3 -1/3 -1/3 -1 -3/2
 sum of cubic dyadic factors < 8/7 times largest (levels 0..30)
 turn 1 r_min 3.520617963151926 b 5.356958630741789 Binet endpoint error < 1e-29
 turn 2 r_min 3.018160368836138 b 5.196433501105725 Binet endpoint error < 1e-29
+== exchange_block.py ==
+linearized 4-Ricci: all 16 zero, opposite sign gives 2 Ric(gamma)
+cut identity OK, nonlinear interface second derivative coefficient a(1-a)U
+collar inequalities j=0..29 OK, physical exponents 7 (error), 3 (full)
+R=80, angle 0.067011183547846 Hessian eigenvalues 0.17975721613176 79.484159064757 79.82381509728
+direct optical times: three normal curvatures agree within 1e-11
