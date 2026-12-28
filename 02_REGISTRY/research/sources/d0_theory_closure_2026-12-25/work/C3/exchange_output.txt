@@ -1002,3 +1002,9 @@ gauge correction: all 4 displayed substitutions match
 4758/4768: trace reversal and time balance on 9 shifted or diagonal metrics; opposite sign leaves -2*n
 4737,4742,4754,4780: exponents 12nu,7nu,10nu,29nu,17nu; Morrey and initial margins positive
 4710/4785: line and normalized box = 1 while integral of spatial maximum reaches 4913
+== exchange_band.py ==
+4795/4796: 96 Ricci entries from second jets; 96 fail without inverse-metric minors
+4790: pure gauge gives 4 longitudinal matrices and B2=0; transverse (3,-3) gives B2=-9*k*k^T
+4799: two high frequencies at output (1,0): minor -1/1000000 ordinary product -999999/1000000
+4826: exact scalar identity; omitted terms leave C*Q*e or P**2*bx
+4810-4830: scale margins 4nu,3nu,8nu,7nu,nu/2; no time derivative of the unsmoothed speed
