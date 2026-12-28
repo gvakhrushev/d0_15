@@ -80,21 +80,33 @@ To preserve full referee-level transparency, we separate what is proved from wha
 ## Reproducibility Commands
 
 ```bash
-# 1. Compile all 9 D0.GRClosure Lean 4 modules (0 errors, 0 warnings, 0 sorry)
+# 1. Compile all 9 D0.GRClosure + 2 Track 11 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
 cd 03_FORMALIZATION
 lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.Q8EYMBianchi D0.GRClosure.Cech0GlobalContinuation \
   D0.GRClosure.NonlinearMeshLift D0.GRClosure.RAW216StencilThreshold \
   D0.GRClosure.GlobalSynthesis D0.GRClosure.RealizationPrototype \
-  D0.GRClosure.R5CliffordFockDichotomy
+  D0.GRClosure.R5CliffordFockDichotomy \
+  D0.Condensed.LightVerificationSheaf D0.Condensed.ColumnFiniteSolidTower
 
 # 2. Run all core Python certificates under strict warnings
 cd ..
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B -W error 04_CERTIFICATES/vp_assumptions_stratification_audit.py
 python3 -B -W error 04_CERTIFICATES/vp_track10_r5_selection_boundary.py
+python3 -B -W error 04_CERTIFICATES/vp_track11_light_condensed_audit.py
 
 # 3. Verify repository integrity, status board, and GRFinish Lean audit
 python3 -B tools/check_status_board.py
 python3 -B tools/validate_repo.py
 ```
+
+---
+
+## 7. Universal Verification Facade, Corpus Hygiene & Track 11 (`LightCondensed`)
+
+1. **Universal logic entry (`BOOK_00 §00.0`):** Independent repeatable verification by at least two independent verifiers without a hidden external oracle (two-detector coincidence as in LIGO; independent proof checking as in Perelman's proof) is stated cleanly before any D0-specific notation.
+2. **Priority-1 hygiene (`02_REGISTRY/INTERNAL_CATALOG_AUDIT.md`, `02_REGISTRY/LEGACY_CROSSWALK.md`, `90_ARCHIVE/millennium_legacy/`):** Target-fit selector modules (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`) and interface stubs (`MacroEinsteinInterface`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) are explicitly excluded from `Proof Spine` / `Theorem Owners`; `S_fb` is separated from quadratic constraint penalties; `SICalibrationClosure` is named `External Unit Convention Map`; 5 millennium sections are archived; and 306 legacy footnotes are centralized in `LEGACY_CROSSWALK.md`.
+3. **Track 11 — Non-decorative `LightCondensed` & `ColFinMat ZPhi` (`03_FORMALIZATION/D0/Condensed/`):**
+   - `LightVerificationSheaf.lean`: genuine `LightProfinite` / `LightCondSet` sheaves (`Mathlib.Condensed.Light`), continuous finite-stage observables with refinement invariance, and two-verifier equalizer descent.
+   - `ColumnFiniteSolidTower.lean`: verified `CommRing ZPhi`, multiplicative norm, column-finite solid operator ring `ColFinMat ZPhi`, $T_arphi^2 = T_arphi + I$, and explicit `SolidVsLiquidBoundary` separating the algebraic light-solid core from archimedean `p`-liquid bounds.

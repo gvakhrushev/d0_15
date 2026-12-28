@@ -69,6 +69,10 @@ From $p^2=1-p$ we get $(p-p^2)/2=p-1/2=(\sqrt5-2)/2$. A local summation index na
 | physical source | The full response to allowed field variations on the admitted process. Include the work of preparation, storage, settings and reading. |
 | gain | The normalization relating the response to the target equations. A gain tending to zero can amplify residual errors on division. |
 | ambient Hom | All maps in a larger category. Restrict to the maps allowed by the chosen operations and future tests before claiming uniqueness. |
+| `LightCondensed` / `LightProfinite` | Sequential profinite test spaces and sheaves in `Mathlib.Condensed.Light` (`LightVerificationSheaf.lean`); optional categorical packaging of D0 finite-stage observables and two-verifier equalizer descent. |
+| `ColFinMat ZPhi` (light solid) | Column-finite matrix ring over $\mathbb{Z}[\varphi]$ (`ColumnFiniteSolidTower.lean`), modeling the discrete/algebraic light-solid layer; distinct from archimedean `p`-liquid bounds required for continuum PDE limits. |
+| External Unit Convention Map | Book-keeping map (`SICalibrationClosure.lean`) copying external SI constants into output fields; not a dynamical closure theorem. |
+| `TARGET-FIT-ONLY` / `INTERFACE-STUB` | Formal modules excluded from `Proof Spine` and `Theorem Owners` because they encode pre-supplied targets/scores or repackage caller-supplied witnesses. |
 
 ## What a comparison establishes
 

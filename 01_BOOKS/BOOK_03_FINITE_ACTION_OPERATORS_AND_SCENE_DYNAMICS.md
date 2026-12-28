@@ -872,7 +872,7 @@ D0.Geometry.SpectralActionLadder.higher_powers_floor_bounded
 At $c=1$ the coefficient is less than one (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`). Setting $c=3\mu_2\log\varphi$ calibrates the answer (`perron_phi3_calibration_is_normalized`). `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001` asks for an independent derivation of $c$.
 
 **Withdrawn proposal (`D0-SOLID-PHI-CYCLOTOMIC-TRACE-001`, DEPRECATED).**
-The current [arithmetic proof](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean)
+The compiled `Mathlib.Condensed.Light` and column-finite solid-operator realization lives in [LightVerificationSheaf.lean](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) and [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) (explicitly separating the discrete/algebraic light solid layer from archimedean `p`-liquid bounds); the earlier [arithmetic check](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean)
 (`D0-ZPHI-ARITHMETIC-OWNER-001`) checks operations on integer pairs and the positive constant.
 The legacy name `solid_phi_cyclotomic_trace_owner` refers to that calculation.
 

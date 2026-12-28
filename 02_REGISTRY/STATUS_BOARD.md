@@ -38,3 +38,8 @@
 | [sin θ_C, фиксированный тест](../04_CERTIFICATES/vp_class5_aliasing_cabibbo.py) | 0.223607 | 0.22501 | −0.001403 | ошибка не задана |
 
 G использует электронную калибровку и выбранную глубину. Планковская длина повторяет ту же информацию. Для θ₂₃ нельзя продолжать локальную ошибку через границу октантов.
+
+## Итоги рефакторинга и Track 11 (`LightCondensed`)
+
+- Проведён аудит и поэтапная чистка корпуса ([INTERNAL_CATALOG_AUDIT.md](INTERNAL_CATALOG_AUDIT.md), [LEGACY_CROSSWALK.md](LEGACY_CROSSWALK.md), [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md)): универсальный логический фасад вынесен в `BOOK_00 §00.0`, целевые селекторные заглушки и пустые интерфейсы исключены из `Proof Spine` / `Theorem Owners`, 306 археологических сносок перенесены в единый указатель.
+- Добавлен и скомпилирован (0 ошибок, 0 предупреждений, 0 `sorry`) слой Track 11 на базе `Mathlib.Condensed.Light`: `D0.Condensed.LightVerificationSheaf` и `D0.Condensed.ColumnFiniteSolidTower` (сертификат `04_CERTIFICATES/vp_track11_light_condensed_audit.py`).
